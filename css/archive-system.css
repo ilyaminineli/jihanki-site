@@ -1577,14 +1577,15 @@ select {
 
 /* A transparent device-sized hit zone keeps the 34px face usable after
    the whole cabinet artboard is scaled down for a narrow screen. It stays
-   below the credit line and to the right of the centred wordmark. */
+   below the credit line and to the right of the centred wordmark. The UI has
+   its own non-uniform transform, so X and Y hit dimensions are calculated separately. */
 .home-sound-control .home-audio::before {
   content: "";
   position: absolute;
   top: 0;
   right: 0;
-  width: var(--sound-hit-size, 44px);
-  height: var(--sound-hit-size, 44px);
+  width: var(--sound-hit-width, 44px);
+  height: var(--sound-hit-height, 44px);
   border: 0;
   background: transparent;
 }
