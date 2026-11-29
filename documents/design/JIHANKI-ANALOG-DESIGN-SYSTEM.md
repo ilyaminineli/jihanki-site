@@ -110,3 +110,10 @@ The Museum uses three separate ideas and must label them distinctly:
 Create a shelf in **MY COLLECTION → SHELVES**. Open an archive record, choose a shelf in **ADD THIS WORK TO A SHELF**, and press **ADD TO SHELF**. From the Shelves tab, visitors can remove individual entries, delete a shelf without deleting the archive records, or export a print-ready exhibition card.
 
 Always explain the difference between Kept Works and Shelves in the interface. Avoid the ambiguous button label `ADD` when the action is specifically adding an archive work to a shelf.
+
+## 7. Machine artboard geometry
+
+The redesign artboard is 904 × 1656 px. The background photograph is 899 × 1646 px at (3, 8). Interactive hit areas must use the exact decimal geometry in `REDESIGN-TEST.md`; do not substitute rounded placeholder rectangles. The green Figma layers identify transparent hit-area positions, not extra physical plates to render over the photograph.
+
+Keep the COIN hit area on the circular metal acceptor and HOME on the lower rectangular control. Do not interchange their IDs or their handlers.
+
