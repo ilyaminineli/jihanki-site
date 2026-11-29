@@ -1,8 +1,5 @@
-# JIHANKI architecture
+# Architecture
 
-Implementation references that should remain useful after individual development tasks are complete.
-
-- [Runtime overview](RUNTIME-OVERVIEW.md) describes the page, stylesheets, catalogue and script responsibilities.
-- [Machine geometry](MACHINE-GEOMETRY.md) records the physical artboard and interactive hit areas.
-
-Project history and completed feature decisions remain in the roadmap. Temporary handoffs should be removed after their verified decisions have been transferred here.
+- [Runtime overview](RUNTIME-OVERVIEW.md) — application files and runtime rules.
+- [Machine geometry](MACHINE-GEOMETRY.md) — artboard coordinates and physical hit areas.
+- [M49 backend and operations decision](M49-BACKEND-AND-MODERATION-OPERATIONS-DECISION.md) — proposed Visitor Memory Exchange architecture; not activated.
