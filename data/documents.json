@@ -1896,7 +1896,15 @@
         "daily-2026-08-01",
         "daily-2026-08-03",
         "daily-2026-08-15",
-        "daily-2026-08-18"
+        "daily-2026-08-18",
+        "daily-2026-08-road-trip",
+        "photo-137",
+        "photo-151",
+        "photo-152",
+        "photo-153",
+        "photo-192",
+        "photo-196",
+        "photo-197"
       ],
       "tags": [
         "Japan",
@@ -1944,10 +1952,23 @@
         "Harajuku",
         "Takeshita-dori",
         "Fujiyama Museum",
-        "Kawaguchiko Museum of Art"
+        "Kawaguchiko Museum of Art",
+        "Dreamtonics",
+        "Lake Motosuko",
+        "本栖湖",
+        "Genko-an",
+        "源光庵",
+        "万物創造房",
+        "Banbutsu Sōzō-bō",
+        "Nintendo DS",
+        "Osaka Castle",
+        "大阪城",
+        "Ueno Castle",
+        "Iga-Ueno Castle",
+        "伊賀上野城"
       ],
       "notes": [
-        "Related archive records remain canonical for the first vending-machine encounter, the 22 July expedition, the Aokigahara project, the Mount Fuji account, the Nagahama photographs and the Katori account. This document adds trip-wide context without replacing those records.",
+        "Related archive records remain canonical for the first vending-machine encounter, the 22 July expedition, the Aokigahara project, the Mount Fuji account, the August road trip, the Nagahama photographs and the Katori account. This document adds trip-wide context without replacing those records.",
         "Dates and place statuses are stated only where supported. Unidentified locations and unverified historical associations remain unresolved."
       ],
       "sections": [
@@ -1977,6 +1998,10 @@
             },
             {
               "type": "paragraph",
+              "text": "[route context · August 2026] A road journey left the Fuji Five Lakes area for Kyoto and Osaka, then returned to Kawaguchiko. The existing August road-trip note preserves the confirmed destinations; the exact motorway sequence and intermediate stops are not reconstructed here."
+            },
+            {
+              "type": "paragraph",
               "text": "[visited · around 19–20 August] The journey ended by returning through Haneda Airport. No private lodging details or precise personal schedules are included."
             }
           ]
@@ -1988,6 +2013,14 @@
             {
               "type": "paragraph",
               "text": "[visited · 22 July 2026] The first night walk around Lake Saiko established a recurring image of the trip: quiet roads, very little visible activity, dark forest edges and vending machines glowing beside the road. The machines were ordinary infrastructure, but their isolation made them feel unusually present."
+            },
+            {
+              "type": "paragraph",
+              "text": "[visited · 24 July 2026] An earlier Aokigahara visit included two lava caves. They were busy, so a recorder was left among the trees to capture about an hour of forest ambience. This first daytime exploration is kept separate from the later night excursion and Ryugu Cave hike."
+            },
+            {
+              "type": "paragraph",
+              "text": "[visited · 24 July 2026] Lake Motosuko (本栖湖) was visited for the first time that evening. The lakeshore felt calm after a day of driving and exploration; no further route is inferred."
             },
             {
               "type": "paragraph",
@@ -2018,6 +2051,14 @@
             {
               "type": "paragraph",
               "text": "[visited · 24 July 2026] Akihabara was explored in search of independent music releases, unusual electronics, synthesizers and dōjin music. The district felt more oriented toward mainstream anime and game retail than the musical underground expected. This records a personal impression, not a general assessment of Akihabara."
+            },
+            {
+              "type": "paragraph",
+              "text": "[visited · 24 July 2026] The Akihabara visit also included purchases of headphones, a Hatsune Miku figure and a trackball. These are retained as trip recollections, not current shopping recommendations."
+            },
+            {
+              "type": "paragraph",
+              "text": "[visited · 24 July 2026] Dreamtonics headquarters was visited during the Tokyo excursion. I gave a short speech and received a pair of Miku glasses. No office address or private access details are recorded."
             },
             {
               "type": "paragraph",
@@ -2070,6 +2111,14 @@
             },
             {
               "type": "paragraph",
+              "text": "[visited · 24 July 2026] An informal visit to several local Shinto shrines took place in the Mount Fuji area. Their names and exact stops are not recorded. After dark, a nearby mountain summit was reached, but the mountain is not identified."
+            },
+            {
+              "type": "paragraph",
+              "text": "[visited · August 2026, exact date not recorded] Ueno Castle (Iga-Ueno Castle / 伊賀上野城) in Iga City, Mie Prefecture was visited during the regional road trip. Its nighttime keep and approach photographs are preserved in the existing August road-trip note."
+            },
+            {
+              "type": "paragraph",
               "text": "[visited · around 3 August 2026] The Japanese aircraft / warplane museum near the Mount Fuji area was visited. Its official institution name is still not identified in the archive."
             },
             {
@@ -2113,7 +2162,7 @@
             {
               "type": "link",
               "label": "Kawaguchiko Museum of Art — official website",
-              "href": "http://www.fkchannel.jp/kgmuse/"
+              "href": "https://www.fkchannel.jp/facility-01"
             },
             {
               "type": "paragraph",
@@ -2123,11 +2172,15 @@
         },
         {
           "id": "kyoto",
-          "title": "10–11 August — Kyoto",
+          "title": "8–13 August — Kyoto",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "[visited · 10–11 August 2026] The Kyoto journey included the temple remembered as the Golden Temple. The place is identified in the existing travel record as Kinkaku-ji (Rokuon-ji / the Golden Pavilion)."
+              "text": "[visited · 10–11 August 2026] The Kyoto journey included Kinkaku-ji (金閣寺; Rokuon-ji / the Golden Pavilion)."
+            },
+            {
+              "type": "paragraph",
+              "text": "[visited · 8 August 2026] Genko-an (源光庵) was also visited. Its guestbook entry is dated 8 August, and the veranda, garden and tatami-room photographs are identified in the existing August road-trip note. The separate note preserves the temple's historical ceiling account."
             },
             {
               "type": "paragraph",
@@ -2140,7 +2193,7 @@
             },
             {
               "type": "paragraph",
-              "text": "[planned visit · 11 August 2026] The shop directly beside the Japan Kanji Museum & Library was Banbutsu Sōzō-bō. The note placed its opening at 14:00 and used the Kanji Museum as the landmark immediately next door. The shop's identity is now confirmed; the available recollection records the plan, not whether the visit itself was completed."
+              "text": "[visited · 13 August 2026] The shop directly beside the Japan Kanji Museum & Library was Banbutsu Sōzō-bō (万物創造房). A Nintendo DS was bought there. An earlier note records an intended visit for its 14:00 opening on 11 August; the actual visit time is not recorded."
             },
             {
               "type": "paragraph",
@@ -2155,6 +2208,10 @@
             {
               "type": "paragraph",
               "text": "[visited · around 12 August 2026] Osaka was visited, including local shop activity involving Kasane Teto imagery. The experience is recorded as a personal encounter rather than a broad statement about the city or its shops."
+            },
+            {
+              "type": "paragraph",
+              "text": "[visited · August 2026, exact date not recorded] Osaka Castle (Osaka-jō / 大阪城) was visited during the road trip. Its moat and stone ramparts are documented in the existing archive photographs; no exact visit date is inferred."
             },
             {
               "type": "paragraph",
@@ -2275,8 +2332,8 @@
               "type": "list",
               "ordered": false,
               "items": [
-                "Aircraft / warplane museum visited around 3 August — official name not established.",
-                "Shrine visited around 3 August — name not recalled; no historical association is retained.",
+                "Aircraft / warplane museum visited around 3 August — official institution name not established.",
+                "Several Shinto shrines visited in the Mount Fuji area, including an unidentified shrine around 3 August — exact names are not recalled; no historical association is asserted.",
                 "Specific Kasane Teto / Vocal Synth retail location around Harajuku or Takeshita-dori — not identified; the Tokyu Hands mention is only a lead, and the recollection that Teto-related items were difficult to find remains uncertain."
               ]
             }
