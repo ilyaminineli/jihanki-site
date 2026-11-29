@@ -22,7 +22,7 @@ This is a continuation of the existing site. Do not replace it with a new dashbo
 ## Phase 2 — Interface hierarchy
 
 - Keep Search, Memory Map and Chronology as the main archive-discovery actions.
-- Keep the visible sound control as a 34 × 34 square tumbler in the upper-right CRT status area, below the credit readout. The first screenshot review caught it covering Chronology when vertically centred; it is now fixed near the top edge. A scale-aware transparent hit area preserves at least 44 CSS pixels on-screen without enlarging the visible face. It must not overlap Search, Memory Map or Chronology, create another content row or compete with archive browsing.
+- Keep the visible sound control as a 34 × 34 square tumbler in the upper-right CRT status area, below the credit readout. The first screenshot review caught it covering Chronology when vertically centred; it is now fixed near the top edge. A scale-aware transparent hit area accounts for both the cabinet scale and the CRT's non-uniform 2.307479 × 2.436441 transform, preserving a 44 × 44 CSS-pixel target without enlarging the visible face. It must not overlap Search, Memory Map or Chronology, create another content row or compete with archive browsing.
 - Keep My Collection and Sound Lab as secondary destinations.
 - Remove Daily Rotation as a visitor feature. Retain all catalogue records, the chronology index and the separate creative idea in research.
 - Reduce My Collection's primary navigation to Overview, Works, Objects and Shelves. Place Saved, Visit Trail and Care under More Views.
