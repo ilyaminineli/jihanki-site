@@ -165,7 +165,7 @@
         });
         chronology += '<details class="temporal-year" ' + (year === latestYear ? "open" : "") + '><summary>' +
           '<span class="temporal-year-number">' + year + '</span><span class="temporal-year-meta"><strong>' + entries.length +
-          ' + (entries.length === 1 ? ' record</strong><small>Open year</small>' : ' records</strong><small>Open year</small>')</span></summary>' +
+          (entries.length === 1 ? ' record</strong><small>Open year</small>' : ' records</strong><small>Open year</small>') + '</span></summary>' +
           '<div class="temporal-year-body"><div class="temporal-year-stamp" aria-hidden="true">' + String(year).slice(-2) + '</div>' +
           '<div class="temporal-year-months">' + records + '</div></div></details>';
       }
