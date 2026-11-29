@@ -60,6 +60,10 @@ GitHub Actions also checks JavaScript syntax and runs the maintained validators.
 | `css/machine-shell.css` | Fixed cabinet artwork layout, physical hit targets and CRT shell |
 | `css/archive-system.css` | Archive panels, collection, map and creative tools |
 | `css/jihanki-analog.css` | Shared typography, visual tokens and cross-module treatments |
+| `css/chronology.css` | Chronology and original-date browsing |
+| `css/sound-lab.css` | Sound Lab and Listening Room |
+| `css/memory-map.css` | Geographic memory map and relationship presentation |
+| `css/collection.css` | Personal collection, saved works and shelves |
 | `data/archive.js` | Archive catalogue and record metadata |
 | `data/media-manifest.json` | Local media integrity manifest |
 | `js/` | Runtime behavior, loaded in dependency order from `index.html` |
