@@ -62,7 +62,7 @@ try {
   archive.forEach((record, index) => {
     const prefix = "Record " + (record.id || "#" + (index + 1)) + ": ";
     validateRecordSchema(record).forEach(message => report(prefix + message));
-    if (/\\bphoto-\\d+\\b/i.test(String(record.description || ""))) {
+    if (/\bphoto-\d+\b/i.test(String(record.description || ""))) {
       report(prefix + "description contains a plain-text photo ID; use curated record relationships instead.");
     }
     for (const field of ["id", "title", "type", "category"]) {
