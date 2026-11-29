@@ -1395,7 +1395,7 @@
             },
             {
               "type": "paragraph",
-              "text": "**Shop photograph:** `addition_4 (11).jpg` / `photo-183`"
+              "text": "**Shop photograph:** `addition_4 (11).jpg`"
             },
             {
               "type": "paragraph",
@@ -1543,7 +1543,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The Japan photo catalogue contains 251 unique records (photo-01–photo-251) from 252 source files. addition_2 (8).jpg is an exact duplicate of addition_2 (3).jpg; the duplicate remains in the media manifest but has no second catalogue record."
+              "text": "The Japan photo catalogue contains 251 unique photo records from 252 source files. addition_2 (8).jpg is an exact duplicate of addition_2 (3).jpg; the duplicate remains in the media manifest but has no second catalogue record."
             },
             {
               "type": "list",
@@ -4740,7 +4740,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The present-day clearing in `addition_4 (1).jpg` is the Satyam 1 site. The earlier ridge/lookout photograph `taki_photos (47).png` (`photo-127`) shows the same place in an earlier state. The two photographs do not establish that the same building or viewpoint survives."
+              "text": "The present-day clearing in `addition_4 (1).jpg` is the Satyam 1 site. The earlier ridge/lookout photograph `taki_photos (47).png`  shows the same place in an earlier state. The two photographs do not establish that the same building or viewpoint survives."
             },
             {
               "type": "heading",
@@ -5074,7 +5074,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The photograph `addition_4 (20).jpg` (`photo-192`) is confirmed as Genko-an's guestbook. The page is dated 8 August 2026, and the lower entry is signed `エリ＆タキスマナ` (Eli & Takismana). It belongs with the Genko-an courtyard, engawa and tatami photographs `photo-151`–`photo-153` and the earlier round-window photograph `photo-137`."
+              "text": "The photograph `addition_4 (20).jpg` (`photo-192`) is confirmed as Genko-an's guestbook. The page is dated 8 August 2026, and the lower entry is signed `エリ＆タキスマナ` (Eli & Takismana). The related Genko-an courtyard, engawa, tatami and earlier round-window photographs remain connected in the archive."
             },
             {
               "type": "list",
@@ -5092,7 +5092,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Two separate castle visits took place: **Osaka Castle (Osaka-jo)** and **Ueno Castle (Iga-Ueno Castle, in Iga City, Mie Prefecture)**. The photographs `addition_4 (24).jpg` and `addition_4 (25).jpg` show Osaka Castle's moat and stone ramparts, including a sightseeing boat; they are catalogued as `photo-196`–`photo-197`. The earlier Sunpu Castle suggestion was incorrect and is withdrawn."
+              "text": "Two separate castle visits took place: **Osaka Castle (Osaka-jo)** and **Ueno Castle (Iga-Ueno Castle, in Iga City, Mie Prefecture)**. The photographs `addition_4 (24).jpg` and `addition_4 (25).jpg` show Osaka Castle's moat and stone ramparts, including a sightseeing boat. They remain connected as a two-frame archive sequence. The earlier Sunpu Castle suggestion was incorrect and is withdrawn."
             },
             {
               "type": "paragraph",
@@ -5305,7 +5305,13 @@
       ],
       "projectId": "japan-expedition",
       "recordIds": [
-        "dynakyris-japan-corroborations"
+        "dynakyris-japan-corroborations",
+        "daily-2026-08-road-trip",
+        "photo-22",
+        "mountain-remembers-mv",
+        "voice-takismana",
+        "voice-iirai",
+        "voice-eugene"
       ],
       "tags": [
         "DYNAKYRIS",
@@ -5323,30 +5329,16 @@
       ],
       "sections": [
         {
-          "id": "overview",
-          "title": "DYNAKYRIS — Selected Japan Diary Extracts",
-          "blocks": [
-            {
-              "type": "paragraph",
-              "text": "The entries below preserve DYNAKYRIS’s perspective alongside the main journey chronology. They are edited English summaries of diary entries, not verbatim quotations."
-            }
-          ]
-        },
-        {
           "id": "13-august-2026-kyoto-banbutsu-sozo-bo",
           "title": "13 August 2026 — Kyoto / Banbutsu Sōzō-bō",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "DYNAKYRIS describes visiting **万物創造房 (Banbutsu Sōzō-bō)**, the Kyoto shop run by **Banbutsu-san**. He recalls its unusual combination of retail and domestic space and compares it with an earlier visit of his own."
+              "text": "DYNAKYRIS describes visiting **万物創造房 (Banbutsu Sōzō-bō)**, the Kyoto shop run by **Banbutsu-san**. He recalls its unusual combination of retail and domestic space, compares it with an earlier visit of his own, and describes his personal connection with Banbutsu-san."
             },
             {
               "type": "paragraph",
               "text": "The same Kyoto entry describes prints and artwork previously shown in Moscow being carried through Japan and shared or left behind. It also mentions a black Nintendo DS Lite and Japanese game software, including **Daigasso! Band Brothers DX**."
-            },
-            {
-              "type": "paragraph",
-              "text": "The archive’s photograph **photo-22** records the Banbutsu Sōzō-bō shop interior. This diary entry preserves DYNAKYRIS’s personal account of the visit and his connection with Banbutsu-san."
             }
           ]
         },
@@ -5366,7 +5358,7 @@
         }
       ],
       "notes": [
-        "These are edited English summaries of DYNAKYRIS's diary entries, not verbatim quotations. The 13 August and 17 August entries remain separate and retain the author's perspective; archive editorial descriptions are not attributed to DYNAKYRIS."
+        "The entries below preserve DYNAKYRIS’s perspective alongside the main journey chronology. They are edited English summaries of diary entries, not verbatim quotations. The 13 August and 17 August entries remain separate; archive editorial descriptions are not attributed to DYNAKYRIS."
       ],
       "credits": [
         {
