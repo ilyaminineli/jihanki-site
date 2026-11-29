@@ -221,6 +221,24 @@ if (documentText) {
         source.path === "info.md" && source.gitBlobSha === "9f4a1e25fe015f03fcfd76118066d2fef2e65f0e")) {
         report("The original info.md path and exact Git blob SHA must remain in aokigahara-pentalogy provenance.");
       }
+      const projectStatement = (aokigaharaDossier?.sections || []).find(section => section.id === "project-statement");
+      const projectStatementText = (projectStatement?.blocks || []).map(block => block.text || "").join("\\n");
+      if (aokigaharaDossier?.title !== "FUJI SONIC PI — AOKIGAHARA PENTALOGY") {
+        report("Aokigahara dossier must use the public album title.");
+      }
+      if (!projectStatementText.includes("I left a recorder in the forest")) {
+        report("Aokigahara project statement must retain the field-recording origin in a personal, first-person account.");
+      }
+      const musicFlow = (aokigaharaDossier?.sections || []).find(section => section.id === "system-flow");
+      const musicFlowText = (musicFlow?.blocks || []).map(block => block.text || "").join("\\n");
+      if (musicFlow?.title !== "HOW THE MUSIC UNFOLDS" || /INITIAL CONDITIONS|INDEPENDENT PROCESSES|PROBABILISTIC EVENTS|STATE ACCUMULATION/i.test(musicFlowText)) {
+        report("Aokigahara's old SYSTEM FLOW ladder must remain replaced by the human-readable explanation.");
+      }
+      const mountainRemembers = (context.window.JIHANKI_ARCHIVE || []).find(record => record.id === "mountain-remembers-mv");
+      const mountainDescription = String(mountainRemembers?.description || "");
+      if (!["Mount Fuji", "Fuji Five Lakes", "Aokigahara", "Lake Saiko", "field recordings"].every(term => mountainDescription.includes(term))) {
+        report("The Mountain Remembers archive description must retain its journey locations and field-recording context.");
+      }
       const dynaDiary = payload.documents.find(document => document.id === "dynakyris-japan-corroborations");
       if (!dynaDiary?.notes?.some(note => note.toLowerCase().includes("not verbatim quotations"))) {
         report("DYNAKYRIS diary summaries must remain explicitly labelled as non-verbatim summaries.");
