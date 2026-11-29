@@ -164,17 +164,6 @@
   color: var(--jhk-text-strong);
 }
 
-.temporal-timeline-heading>div {
-  display: grid;
-  gap: 4px;
-}
-
-.temporal-timeline-heading>div>span {
-  color: #888;
-  font: 700 8px var(--jhk-font-mono);
-  letter-spacing: .13em;
-}
-
 .temporal-timeline-heading>strong {
   color: var(--jhk-text-strong);
   font: 400 24px/.95 var(--jhk-font-display);
@@ -440,15 +429,6 @@
 
 .temporal-unplaced .temporal-contact-sheet {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.temporal-footnote {
-  margin: 17px 0 2px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, .5);
-  color: #777;
-  font: 7px/1.55 var(--jhk-font-mono);
-  letter-spacing: .06em;
 }
 
 .temporal-empty {
