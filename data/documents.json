@@ -170,7 +170,7 @@
     },
     {
       "id": "aokigahara-pentalogy",
-      "title": "AOKIGAHARA / FUJI SONIC PI — Procedural Ambient Pentalogy",
+      "title": "FUJI SONIC PI — AOKIGAHARA PENTALOGY",
       "documentType": "project-dossier",
       "date": "2026",
       "status": "evolving",
@@ -226,7 +226,7 @@
             },
             {
               "type": "paragraph",
-              "text": "**2026 / ELI / SONIC PI / ALBUM**"
+              "text": "**2026 / ELI / SONIC PI / FIVE-PART AMBIENT WORK**"
             },
             {
               "type": "link",
@@ -235,11 +235,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The full interactive dossier is isolated from the JIHANKI runtime. It contains the project architecture, five environments, shared-state model, memory model, dissolution model, compositional principles and public renders."
-            },
-            {
-              "type": "paragraph",
-              "text": "The canonical long-form archive text is stored in data/documents.json. The separate project page provides a richer interactive presentation."
+              "text": "This page follows the five pieces from their starting points around Mount Fuji to the sounds and processes built in Sonic Pi. It also explains how fragments can return in altered form, and how the music is allowed to run down rather than stopping all at once."
             }
           ]
         },
@@ -249,37 +245,33 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "AOKIGAHARA is a procedural ambient sound system imagining the forest around Mount Fuji as a living memory."
+              "text": "FUJI SONIC PI — AOKIGAHARA PENTALOGY is a five-part ambient work made in Sonic Pi. It began with a field recording in Aokigahara: I left a recorder in the forest while I walked away to explore, then listened to what it had captured. Hearing the place from the recorder's unattended position became the starting point for the project."
             },
             {
               "type": "paragraph",
-              "text": "The work is not designed as a fixed sequence of songs. It is built as a network of interconnected generative processes that model environmental activity, human traces, memory, ritual and mechanical repetition."
+              "text": "The five parts are called Fujisan, Aokigahara, Saiko, Village and Shrine. They take their names and ideas from places and settings around Mount Fuji, but they are not attempts to recreate those places literally. The locations are real starting points; the connections between them, including the fictional Kagura Machine, belong to the work."
             },
             {
               "type": "paragraph",
-              "text": "Musical fragments can be stored, aged, mutated and recalled. Rhythms evolve through probabilistic interactions and micro-temporal variation. Human traces can become indistinguishable from environmental sounds, while a fictional Kagura Machine continues to reconstruct a ritual after its original meaning has disappeared."
+              "text": "The music is made from separate Sonic Pi processes that run alongside one another. They work at different speeds, share a few controls and can leave fragments for one another to pick up. When a fragment returns, it may have changed. As the performance continues, the processes become less active and the remaining sounds gradually disappear."
             },
             {
               "type": "paragraph",
-              "text": "The work is influenced by Japanese minimalism, experimental electronic music, procedural composition, and the atmosphere of the forests and lakes around Mount Fuji."
-            },
-            {
-              "type": "quote",
-              "text": "It begins as a landscape.\nIt becomes a memory.\nIt becomes a ritual.\nIt becomes a machine.\nEventually, it forgets itself."
+              "text": "I am less interested in reproducing the forest than in what happens to a sound after it has been recorded, stored, repeated and changed."
             }
           ]
         },
         {
           "id": "scientific-framing",
-          "title": "SCIENTIFIC FRAMING",
+          "title": "A NOTE ON THE LANGUAGE",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The word **scientific** is used as a method of description, not as a claim that the patches are literal ecological or neurological simulations."
+              "text": "Words such as **state**, **event**, **probability** and **decay** are used here in a practical compositional sense. They describe what the Sonic Pi patches do; they are not measurements of the forest, and the project is not a scientific simulation of an ecosystem or a human brain."
             },
             {
               "type": "paragraph",
-              "text": "The system uses scientific concepts as compositional models:"
+              "text": "These are the terms I use when describing the behaviour of the patches:"
             },
             {
               "type": "list",
@@ -297,81 +289,21 @@
             },
             {
               "type": "paragraph",
-              "text": "The system therefore resembles a distributed dynamical model: each process has local rules, while the resulting composition is determined by interaction over time."
+              "text": "The patches run side by side. Each follows its own rules and can respond to values shared with the others. The overall shape comes from how those separate processes affect one another over time."
             }
           ]
         },
         {
           "id": "system-flow",
-          "title": "SYSTEM FLOW",
+          "title": "HOW THE MUSIC UNFOLDS",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "INITIAL CONDITIONS"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
+              "text": "There is no fixed order of events for the patches to follow. Each one keeps running at its own pace, checking the current values before deciding whether to make a sound. One process can leave a fragment behind or change a shared value, which may affect what another process does next."
             },
             {
               "type": "paragraph",
-              "text": "INDEPENDENT PROCESSES"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "PROBABILISTIC EVENTS"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "STATE ACCUMULATION"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "MEMORY AND FEEDBACK"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "MUTATION AND REPETITION"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "RITUALISATION"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "DECAY AND FORGETTING"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "RESIDUAL SOUND"
+              "text": "Earlier sounds can return, but not necessarily in the same form. As the shared conditions change, events become less frequent and the performance is left with a few lingering sounds before silence."
             }
           ]
         },
@@ -383,126 +315,78 @@
               "type": "list",
               "ordered": true,
               "items": [
-                "Events arise from current conditions rather than from a predetermined timeline.",
-                "Random choices remain bounded by musical, temporal and timbral rules.",
-                "Previous events influence later events.",
-                "Multi-scale time allows micro-rhythms, gestures, memories and environmental changes to operate at different rates.",
-                "Silence and low event density are active structural conditions.",
-                "No single loop completely determines the form.",
-                "The ending is generated by loss of activity rather than imposed as an external stop."
+                "The patches respond to their current values instead of following a fixed arrangement.",
+                "Chance is used within limits set by the musical material and timing.",
+                "An event can affect what happens later.",
+                "Different time scales run at once, from small timing shifts to much slower changes.",
+                "Silence and sparse passages are part of the composition.",
+                "No single loop decides the entire form.",
+                "The ending comes from the processes losing activity, not from one hard stop."
               ]
             }
           ]
         },
         {
           "id": "shared-state-model",
-          "title": "SHARED STATE MODEL",
+          "title": "SHARED CONTROLS",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "**activity** — 0.0–1.0 — current event capacity"
+              "text": "The patches can read a small group of shared values. They are controls for the music, not measurements of anything outside the project."
             },
             {
               "type": "paragraph",
-              "text": "**memory_reliability** — 0.0–1.0 — probability of successful recall"
+              "text": "**activity** — 0.0–1.0 — how much capacity remains to create new events"
             },
             {
               "type": "paragraph",
-              "text": "**instability** — 0.0–1.0 — timing and parameter drift"
+              "text": "**memory_reliability** — 0.0–1.0 — how likely stored material is to return"
             },
             {
               "type": "paragraph",
-              "text": "**spectral_brightness** — 0.0–1.0 — high-frequency presence"
+              "text": "**instability** — 0.0–1.0 — how much timing and other parameters drift"
             },
             {
               "type": "paragraph",
-              "text": "**human_presence** — 0.0–1.0 — density of human traces"
+              "text": "**spectral_brightness** — 0.0–1.0 — the amount of high-frequency content"
             },
             {
               "type": "paragraph",
-              "text": "**ritual_intensity** — 0.0–1.0 — degree of patterned repetition"
+              "text": "**human_presence** — 0.0–1.0 — the amount of sound associated with people"
             },
             {
               "type": "paragraph",
-              "text": "**corruption** — 0.0–1.0 — deviation from remembered material"
+              "text": "**ritual_intensity** — 0.0–1.0 — how strongly repeated patterns shape the music"
             },
             {
               "type": "paragraph",
-              "text": "**residue** — 0.0–1.0 — surviving environmental activity"
+              "text": "**corruption** — 0.0–1.0 — how far remembered material has changed"
             },
             {
               "type": "paragraph",
-              "text": "**dissolution** — 0.0–1.0 — degree of systemic disappearance"
+              "text": "**residue** — 0.0–1.0 — how much activity remains"
             },
             {
               "type": "paragraph",
-              "text": "These values are compositional controls, not real measurements."
+              "text": "**dissolution** — 0.0–1.0 — how far the system has moved towards its ending"
             },
             {
               "type": "paragraph",
-              "text": "Earlier statement (info.md): the shared parameter vocabulary also included event density and spatial movement. These terms are preserved in the original statement below without assigning additional numerical ranges."
+              "text": "The first version of the project also mentioned event density and spatial movement. Those terms remain in the notes below, but I have not assigned them numeric ranges here."
             }
           ]
         },
         {
           "id": "event-model",
-          "title": "EVENT MODEL",
+          "title": "HOW A PATCH MAKES AN EVENT",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "READ STATE"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
+              "text": "A patch checks the current state, waits for its own time interval and then decides whether an event should happen. If it does, the sound or fragment can be stored, changed or passed to another process. The patch updates its values and continues."
             },
             {
               "type": "paragraph",
-              "text": "CALCULATE PROBABILITY"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "WAIT ACCORDING TO LOCAL TIME SCALE"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "POSSIBLY GENERATE AN EVENT"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "STORE, MODIFY OR TRANSMIT INFORMATION"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "UPDATE STATE"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "REPEAT"
-            },
-            {
-              "type": "paragraph",
-              "text": "For example, an imagined dissolution relationship can be expressed as:"
+              "text": "Dissolution can affect both the chance of an event and the time until the next attempt. The simple relationships below show the intended behaviour:"
             },
             {
               "type": "paragraph",
@@ -518,53 +402,45 @@
             },
             {
               "type": "paragraph",
-              "text": "The equations are not intended as numerical realism. They make the intended musical behaviour explicit and reproducible."
+              "text": "These are compositional controls, not equations intended to describe a real forest or natural process."
             }
           ]
         },
         {
           "id": "why-it-is-not-simply-random",
-          "title": "WHY IT IS NOT SIMPLY RANDOM",
+          "title": "RANDOMNESS, WITH A PAST",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Unconstrained randomness produces unrelated events."
+              "text": "Chance is part of the music, but it is not left on its own. The patches work within musical limits, and an event can change the conditions for events that happen later."
             },
             {
               "type": "paragraph",
-              "text": "AOKIGAHARA uses bounded choices, persistent state, recurrence, decay, mutation and cross-process response. The system therefore has history: the present is partly determined by what has already occurred."
-            },
-            {
-              "type": "paragraph",
-              "text": "A random generator forgets immediately."
-            },
-            {
-              "type": "paragraph",
-              "text": "AOKIGAHARA remembers imperfectly."
+              "text": "A fragment may return after some time, perhaps quieter, stretched or shifted. The music can therefore keep a sense of continuity without repeating a fixed sequence."
             }
           ]
         },
         {
           "id": "temporal-ecology",
-          "title": "TEMPORAL ECOLOGY",
+          "title": "TIME SCALES",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The system occupies several temporal scales:"
+              "text": "The patches do not all move at the same speed:"
             },
             {
               "type": "list",
               "ordered": false,
               "items": [
-                "milliseconds to fractions of a second — micro-timing and small deviations;",
-                "seconds — gestures, pulses and responses;",
-                "tens of seconds — phrases, echoes and ritual cycles;",
-                "minutes — memory survival, environmental change and dissolution."
+                "Fractions of a second — small timing shifts and tiny events.",
+                "Seconds — pulses, gestures and responses.",
+                "Tens of seconds — phrases, echoes and repeated patterns.",
+                "Minutes — gradual changes in memory, density and activity."
               ]
             },
             {
               "type": "paragraph",
-              "text": "This produces a temporal ecology in which geological, biological, human and ritual times can coexist without being reduced to a common beat."
+              "text": "These layers can overlap without being locked to one common beat."
             }
           ]
         },
@@ -583,7 +459,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Mass, pressure, long cycles and extremely slow transformation."
+              "text": "Weight, pressure and changes that unfold so slowly they are almost impossible to notice."
             },
             {
               "type": "heading",
@@ -596,7 +472,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Growth, density, decay, hidden activity and environmental memory."
+              "text": "Dense layers, small events, growth and decay, and activity that is easy to miss."
             },
             {
               "type": "heading",
@@ -609,7 +485,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Water, echoes, distance, reflection and memory returning from elsewhere."
+              "text": "Water, distance and reflection; sounds that seem to return from somewhere else."
             },
             {
               "type": "heading",
@@ -622,7 +498,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Human traces, infrastructure, mechanical repetition and abandoned routines."
+              "text": "Human traces, roads and infrastructure, and routines that can outlast the people who started them."
             },
             {
               "type": "heading",
@@ -635,14 +511,18 @@
             },
             {
               "type": "paragraph",
-              "text": "Bells, recurrence, ceremony and the fictional Kagura Machine."
+              "text": "Bells and repeated gestures, shaped around the fictional Kagura Machine."
             }
           ]
         },
         {
           "id": "geographic-relationship",
-          "title": "GEOGRAPHIC RELATIONSHIP",
+          "title": "THE PLACES BEHIND THE PIECES",
           "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The five names come from real places or settings around Mount Fuji. This diagram is not a route map; it shows how I have arranged the environments in the album. The connections between them are musical ideas, not claims about the geography."
+            },
             {
               "type": "paragraph",
               "text": "FUJISAN"
@@ -682,269 +562,105 @@
             {
               "type": "paragraph",
               "text": "ritual time"
-            },
-            {
-              "type": "paragraph",
-              "text": "The geography is real. The relationships between the sounds are fictional."
             }
           ]
         },
         {
           "id": "memory-model",
-          "title": "MEMORY MODEL",
+          "title": "SOUND AND MEMORY",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "GENERATED"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
+              "text": "Some patches can keep a fragment after it has played. The fragment is not simply replayed as a finished recording: the system can hold details such as pitch, duration, energy, age, position and timbre, then decide whether to bring it back."
             },
             {
               "type": "paragraph",
-              "text": "HEARD"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
+              "text": "When a fragment returns, some of those details may have shifted. It might be quieter, stretched, displaced or incomplete. The changed version can be stored again and become the source for a later return."
             },
             {
               "type": "paragraph",
-              "text": "STORED"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "AGED"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "MUTATED"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "RECALLED"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "ALTERED"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "STORED AGAIN"
-            },
-            {
-              "type": "paragraph",
-              "text": "A remembered event does not necessarily return unchanged. Repetition creates another opportunity for mutation."
+              "text": "I think of this less as a loop starting over and more as an imperfect act of remembering. The system keeps a trace, not an exact copy."
             }
           ]
         },
         {
           "id": "human-trace",
-          "title": "HUMAN TRACE",
+          "title": "HUMAN TRACES",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Human presence is treated as another process rather than a separate soundtrack."
+              "text": "People are present in this work mostly through traces rather than as a continuous foreground."
             },
             {
               "type": "paragraph",
-              "text": "Possible traces include footsteps, distant voices, vehicles, bicycles, machinery, vending machines, bells, infrastructure, electrical hum and recorded field sound."
+              "text": "The sound material and ideas include footsteps, distant voices, vehicles, bicycles, machinery, vending machines, bells, electrical hum and field recordings. Not every trace has to appear in every version."
             },
             {
               "type": "paragraph",
-              "text": "At sufficient procedural distance, the distinction between environmental sound and human sound should become uncertain."
+              "text": "A mechanical sound may begin to feel organic when it repeats. An organic texture may start to sound mechanical when it is broken into smaller patterns."
             },
             {
               "type": "paragraph",
-              "text": "A mechanical repetition may begin to sound organic."
-            },
-            {
-              "type": "paragraph",
-              "text": "An organic texture may begin to sound mechanical."
-            },
-            {
-              "type": "paragraph",
-              "text": "During the July 2026 field visit, Aokigahara was experienced as unusually calm and quiet. Isolated roads, tunnels, ordinary forest infrastructure and the sound of the surroundings became material for listening and visual research. This is a situated personal observation, not a general description of the forest."
+              "text": "During the July 2026 visit, Aokigahara felt unusually calm and quiet. Roads, tunnels, ordinary forest infrastructure and the sounds around them became part of my listening and visual research. That is my experience of one visit, not a general description of the forest."
             }
           ]
         },
         {
           "id": "ritual-and-the-kagura-machine",
-          "title": "RITUAL AND THE KAGURA MACHINE",
+          "title": "REPETITION AND THE KAGURA MACHINE",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "A repeated pattern can become meaningful because it continues."
+              "text": "One idea behind the Shrine part is that a pattern can continue after the reason for it has been forgotten. Repeated gestures can settle into a ritual; eventually, the ritual can become mechanical."
             },
             {
               "type": "paragraph",
-              "text": "Eventually its original meaning can disappear while the pattern survives."
-            },
-            {
-              "type": "paragraph",
-              "text": "REPETITION"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "PATTERN"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "RITUAL"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "AUTOMATION"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "MECHANICAL MEMORY"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "LOSS OF MEANING"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "RESIDUAL RITUAL"
-            },
-            {
-              "type": "paragraph",
-              "text": "The fictional Kagura Machine represents this transition from repetition to ritual machinery."
+              "text": "The Kagura Machine is fictional. It is my image for a system that keeps performing a ceremony without understanding what it once meant. It is not a description of an actual shrine or religious practice."
             }
           ]
         },
         {
           "id": "dissolution",
-          "title": "DISSOLUTION",
+          "title": "LETTING THE MUSIC RUN DOWN",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The system does not end simply because an external command says STOP."
+              "text": "I did not want the performance to end at a single command. In the final section, the conditions that allow the patches to make new sounds gradually change."
             },
             {
               "type": "paragraph",
-              "text": "Instead, the conditions that allow new events to occur gradually disappear."
+              "text": "Events become less frequent, stored fragments are harder to recall and timing becomes less stable. In the intended design, high-frequency details disappear early, while drones and reverberation can remain for longer. Existing loops are allowed to finish after their sound has decayed."
             },
             {
               "type": "paragraph",
-              "text": "ACTIVE"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
+              "text": "The music reaches silence because there is less and less left to happen, rather than because everything is cut off at once."
             },
             {
               "type": "paragraph",
-              "text": "UNSTABLE"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "FRAGMENTING"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "FORGETTING"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "RESIDUE"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "SILENCE"
-            },
-            {
-              "type": "paragraph",
-              "text": "During dissolution:"
+              "text": "As this happens:"
             },
             {
               "type": "list",
               "ordered": false,
               "items": [
-                "activity becomes sparse;",
-                "memory recall becomes less reliable;",
-                "timing becomes increasingly unstable;",
-                "high frequencies disappear first;",
-                "drones and reverberation remain longer;",
-                "micro-events mutate or fail to occur;",
-                "existing loops terminate after their remaining sound has decayed."
+                "Activity becomes sparse.",
+                "Memory recall becomes less reliable.",
+                "Timing becomes increasingly unstable.",
+                "High frequencies disappear first.",
+                "Drones and reverberation remain longer.",
+                "Small events may change or fail to occur.",
+                "Existing loops finish after their remaining sound has decayed."
               ]
-            },
-            {
-              "type": "paragraph",
-              "text": "The forest does not become quiet because something externally silences it. It becomes unable to produce new events."
             }
           ]
         },
         {
           "id": "public-renders-the-fuji-sonic-pi-album",
-          "title": "PUBLIC RENDERS — THE FUJI SONIC PI ALBUM",
+          "title": "PUBLIC RENDERS",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The four released pieces below are the public renders from the same Aokigahara project. The fifth environment, Shrine, remains part of the pentalogy but has no public render yet."
+              "text": "Four environments currently have public audio renders: Fujisan, Aokigahara, Saiko and Village. Shrine is the fifth part of the album, but its render is not ready yet."
             },
             {
               "type": "heading",
@@ -993,7 +709,7 @@
             },
             {
               "type": "paragraph",
-              "text": "**Render pending.** The Shrine environment remains part of the album's five-part structure."
+              "text": "**Render pending.** Shrine remains the fifth part of the album."
             }
           ]
         },
@@ -1003,7 +719,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The album is presented through JIHANKI as a single work. A separate external HQ release link can be added when the release page is available."
+              "text": "The five environments are collected here as one work. An external release link can be added when there is a public page to point to."
             }
           ]
         },
@@ -1013,21 +729,21 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "**EVOLVING / PROCEDURAL DEVELOPMENT**"
+              "text": "**IN PROGRESS**"
             },
             {
               "type": "paragraph",
-              "text": "New renders, observations and procedural ideas can be added without treating the architecture as finished."
+              "text": "Four environments have public renders. Shrine and the wider generative setup are still being developed."
             }
           ]
         },
         {
           "id": "original-process-categories",
-          "title": "Earlier process categories and audible results — info.md",
+          "title": "PROCESS CATEGORIES FROM THE FIRST PROJECT NOTE",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Earlier source title: AOKIGAHARA — Procedural Ambient Pentalogie. This supplementary section preserves the process taxonomy from the earlier project statement; it is retained as a versioned source rather than silently folded into later wording."
+              "text": "This list comes from the first project note. It records how I initially divided the sound world into different kinds of processes, and what each might contribute to the music."
             },
             {
               "type": "list",
@@ -1046,11 +762,11 @@
         },
         {
           "id": "original-inter-track-architecture",
-          "title": "Earlier inter-track architecture — info.md",
+          "title": "THE FIRST VERSION: FIVE TRACKS AND THEIR ROLES",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The earlier statement identifies five temporal environments as a geographic and conceptual system. The track, environmental, memory, time, human-presence and core-state labels are retained below in their original association."
+              "text": "The first note also gave each of the five tracks a role. I have kept those original labels here as part of the project's history; they are ways of thinking about the pieces, not descriptions of the locations themselves."
             },
             {
               "type": "list",
@@ -1067,61 +783,57 @@
         },
         {
           "id": "original-shared-vocabulary",
-          "title": "Earlier shared sonic vocabulary — info.md",
+          "title": "SHARED SONIC MATERIAL",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The tracks may share slow procedural evolution, probabilistic events, memory fragments, spatial movement, long reverberation, sparse bells, resonant percussion, drones, micro-rhythm and silence."
+              "text": "The first version suggested that the tracks could share some musical materials: slow changes, chance events, fragments of memory, spatial movement, long reverberation, sparse bells, resonant percussion, drones, small rhythmic details and silence."
             },
             {
               "type": "paragraph",
-              "text": "Their meanings must remain different: the same bell can be a distant reflection in Saiko, an abandoned routine in the Village, or an intentional gesture in the Shrine."
+              "text": "Their meanings should still differ. The same bell might sound like a distant reflection in Saiko, a routine left behind in the Village, or an intentional gesture in the Shrine."
             }
           ]
         },
         {
           "id": "original-runtime-philosophy",
-          "title": "Earlier runtime philosophy — info.md",
+          "title": "HOW THE FIRST VERSION WAS MEANT TO RUN",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The patches are intended to be started and allowed to evolve. They do not need to behave like conventional songs with a predetermined arrangement. A performance may be understood as a transition through changing system conditions:"
-            },
-            {
-              "type": "flow",
-              "text": "initialisation → emergence → accumulation → mutation → ritualisation → decay → forgetting → silence"
+              "text": "The first version imagined leaving the patches running and allowing them to change, rather than arranging them like a conventional song. A performance would develop as activity appeared, accumulated, changed and gradually faded into silence."
             },
             {
               "type": "paragraph",
-              "text": "The earlier project statement's runtime philosophy is preserved as an explicit source version."
+              "text": "That early idea is kept here because it explains why the project is built around processes rather than a fixed sequence."
             }
           ]
         },
         {
           "id": "sonic-pi-execution-constraints",
-          "title": "Sonic Pi execution constraints — info.md",
+          "title": "SONIC PI NOTES FOR LIVE PERFORMANCE",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Every live loop must eventually call sleep or sync, including branches in which no sound is produced."
+              "text": "Every live loop must eventually call `sleep` or `sync`, including branches in which no sound is produced."
             },
             {
               "type": "paragraph",
-              "text": "A residue loop must therefore wait even when its probability test fails. This prevents zero-time loops and allows the stopping system to remain stable during a long performance."
+              "text": "A patch still needs to wait when its probability test fails. Otherwise the loop can run without advancing time and destabilise a long performance."
             },
             {
               "type": "paragraph",
-              "text": "The master fade can be used when the performance workspace is dedicated to AOKIGAHARA. If other pieces are running in the same audio environment, a global mixer fade will affect them as well."
+              "text": "The master fade affects the whole Sonic Pi mixer. Use it only when AOKIGAHARA is the only piece running; otherwise it will affect other work in the same session as well."
             }
           ]
         },
         {
           "id": "original-dissolution-interface",
-          "title": "Earlier shared dissolution interface — info.md",
+          "title": "SHARED DISSOLUTION VALUES IN THE FIRST VERSION",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Child patches can read a shared dissolution value:"
+              "text": "In the early version, the child patches were meant to share one `dissolution` value. Each patch could use it to adjust its own activity:"
             },
             {
               "type": "list",
@@ -1135,7 +847,7 @@
             },
             {
               "type": "paragraph",
-              "text": "A patch can derive local behaviour from it:"
+              "text": "A patch could derive its own behaviour from that value:"
             },
             {
               "type": "flow",
@@ -1143,21 +855,21 @@
             },
             {
               "type": "paragraph",
-              "text": "These relationships are expressive models. They may be adjusted for musical effect."
+              "text": "These relationships are starting points for the music, not fixed formulae. They can be adjusted for a particular performance."
             }
           ]
         },
         {
           "id": "original-memory-mutation-model",
-          "title": "Earlier memory and mutation model — info.md",
+          "title": "THE FIRST VERSION: MEMORY AND MUTATION",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The earlier memory system replaces the fixed sequencer as the main model for melodic and rhythmic continuity. A conventional sequencer reproduces a prescribed order. A memory process stores traces and decides whether, when, and in what form they return."
+              "text": "I first planned to use a memory process instead of a fixed sequencer to create melodic and rhythmic continuity. Rather than replaying a prescribed order, a patch would keep fragments and decide whether, when and how to bring them back."
             },
             {
               "type": "paragraph",
-              "text": "A remembered fragment can be represented as a state record:"
+              "text": "A remembered fragment could be represented as a state record:"
             },
             {
               "type": "flow",
@@ -1165,11 +877,11 @@
             },
             {
               "type": "paragraph",
-              "text": "The exact implementation may vary, but the conceptual requirements are persistence, ageing, and the possibility of altered recall."
+              "text": "The exact code may change, but the important parts are that a fragment remains available for a while, grows older and can return in a different form."
             },
             {
               "type": "paragraph",
-              "text": "Ageing changes the likelihood and character of a recall. The earlier statement gives the simplified model:"
+              "text": "Ageing affects both the chance and the character of a recall. The early note used this simplified model:"
             },
             {
               "type": "flow",
@@ -1177,51 +889,47 @@
             },
             {
               "type": "paragraph",
-              "text": "Older material may become quieter, less frequent, less stable in pitch, or more spatially displaced. A memory does not necessarily disappear immediately; it becomes increasingly uncertain."
+              "text": "Older material may become quieter, less frequent, less stable in pitch or more displaced in space. It does not have to disappear immediately; it can become harder to recognise."
             },
             {
               "type": "paragraph",
-              "text": "A recalled fragment can be transformed by controlled variation. Mutation ensures that recurrence does not equal duplication: the remembered event and the current recollection gradually become different objects."
+              "text": "A recalled fragment can be changed before it is stored again. That way, a return is not a duplicate of the original: each version can become the source for the next."
             },
             {
               "type": "paragraph",
-              "text": "Memory is not recording. Each recall can become a new source for later recall, creating a chain:"
-            },
-            {
-              "type": "flow",
-              "text": "event → storage → ageing → recall → mutation → re-storage"
+              "text": "Memory here is not a recording. The system keeps altering what it remembers, so the version it carries forward is never quite the same as the one it first heard."
             },
             {
               "type": "paragraph",
-              "text": "This creates artificial biography. The system accumulates a past, but that past is continuously rewritten."
+              "text": "This gives the patches an invented history, but that history is not stable. Every new recall can change what happens next."
             },
             {
               "type": "paragraph",
-              "text": "Corruption is not failure in the technical sense. It is a compositional parameter that produces ambiguity between source and recollection. At higher corruption values, fragments may become incomplete, stretched, displaced, or combined with unrelated material."
+              "text": "Corruption is not a technical error in this model. It is a compositional control that makes the source harder to identify. At higher values, fragments may be incomplete, stretched, displaced or mixed with unrelated material."
             },
             {
               "type": "paragraph",
-              "text": "The desired result is not noise for its own sake, but the perceptual question: is this an original event, an echo, or a reconstruction?"
+              "text": "I am not trying to add noise for its own sake. I want a fragment to become difficult to place: is it the first sound, its echo, or something the system has made by remembering it?"
             },
             {
               "type": "paragraph",
-              "text": "During the stopping phase, memory reliability decreases before the sound disappears completely. New events become rare, recall becomes unreliable, timing drifts, and surviving material is increasingly experienced as residue. The system therefore loses its ability to produce new information before it reaches silence."
+              "text": "As the performance runs down, memory becomes unreliable before the sound disappears completely. New events grow rare, timing drifts, and whatever remains is heard more as residue than as a new idea."
             }
           ]
         },
         {
           "id": "original-patch-network",
-          "title": "Earlier child-patch network — info.md",
+          "title": "THE CHILD-PATCH NETWORK",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The project is organised as a network of child patches rather than as a linear arrangement. Each patch represents a process or layer of an imagined environment. The patches may operate independently, but they can exchange shared parameters such as activity, memory reliability, event density, instability, spatial movement, and ritual intensity."
+              "text": "The album is made from a network of child patches rather than one long arrangement. Each patch handles a layer of the imagined environment. They can run separately while sharing values such as activity, memory reliability, event density, instability, spatial movement and ritual intensity."
             }
           ]
         },
         {
           "id": "original-project-geography",
-          "title": "Earlier project geography diagram — info.md",
+          "title": "THE FIRST GEOGRAPHY DIAGRAM",
           "blocks": [
             {
               "type": "flow",
@@ -1229,15 +937,15 @@
             },
             {
               "type": "paragraph",
-              "text": "The geography is real, but the relationships between sounds are fictional. This is the earlier statement's diagram and topology, retained separately from the later dossier's simplified geographic relationship."
+              "text": "The places are real, but this diagram shows the musical roles I gave them. It is not a geographic route or a claim that the locations are connected in this order."
             }
           ]
         }
       ],
       "notes": [
-        "Scientific language in the source is a compositional framing, not a claim that patches literally simulate ecology or neuroscience.",
-        "The geography is real; the relationships between the sounds are fictional.",
-        "The fifth environment, Shrine, is part of the pentalogy but its public render remains pending."
+        "Terms such as state, event and decay describe compositional behaviour; the patches do not literally simulate an ecosystem or neurological process.",
+        "The locations are real starting points; the relationships between the sounds are fictional.",
+        "Shrine is the fifth environment, but its public render is still pending."
       ],
       "citations": []
     },
