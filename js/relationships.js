@@ -321,7 +321,6 @@
     { from: "First summit near Saiko", to: "Lake Saiko", kind: "near", label: "NEAR SAIKO" },
     { from: "Uno-Misaki Tunnel", to: "Yamanashi", kind: "within", label: "IN PREFECTURE" },
     { from: "Lake Yamanaka", to: "Yamanashi", kind: "within", label: "IN PREFECTURE" },
-    { from: "Lake Shōji", to: "Yamanashi", kind: "within", label: "IN PREFECTURE" },
     { from: "Fujisan Dragon Tower", to: "Tagonoura Minato Park", kind: "within", label: "INSIDE PARK" },
     { from: "Tagonoura Minato Park", to: "Fuji City", kind: "within", label: "IN CITY" },
     { from: "Tagonoura Port", to: "Fuji City", kind: "within", label: "IN CITY" },
