@@ -279,7 +279,7 @@ if (documentText) {
           ["daily-2026-07-26", "タキスマナ"],
           ["daily-2026-07-27", "甲斐の国"],
           ["daily-2026-07-28", "gakupo"],
-          ["daily-2026-07-29", "alltrails"],
+          ["daily-2026-07-29", "route previously recommended by koba-san"],
           ["daily-2026-07-31", "gakupo birthday"],
           ["daily-2026-08-01", "entering fuji"],
           ["daily-2026-08-02", "hanabi"],
