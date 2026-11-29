@@ -1502,11 +1502,12 @@ select {
    outside the navigation flow, so the CRT layout does not reflow around it. */
 .home-sound-control {
   position: absolute;
-  top: 56%;
+  top: 22px;
   right: 12px;
   z-index: 2;
   width: 34px;
   height: 34px;
+  pointer-events: none;
 }
 
 .home-sound-control .home-audio {
@@ -1515,6 +1516,8 @@ select {
   box-sizing: border-box;
   width: 34px;
   height: 34px;
+  min-width: 34px;
+  min-height: 34px;
   padding: 0;
   border: 1px solid rgba(225, 225, 225, .34);
   border-radius: 0;
@@ -1522,6 +1525,7 @@ select {
   color: rgba(235, 235, 235, .86);
   cursor: pointer;
   touch-action: manipulation;
+  pointer-events: auto;
 }
 
 .sound-switch-icon {
