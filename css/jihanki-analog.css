@@ -42,42 +42,6 @@
   line-height: 1.6;
 }
 
-.temporal-marquee {
-  border-color: var(--jhk-line);
-  color: var(--jhk-text-soft);
-  font: 7px/1.4 var(--jhk-font-mono);
-  letter-spacing: .14em;
-}
-
-.temporal-masthead {
-  padding: 12px 0 0;
-  border-bottom: 1px solid var(--jhk-line-strong);
-}
-
-.temporal-kicker,
-.temporal-subline {
-  color: var(--jhk-text-muted);
-  font: 7px/1.5 var(--jhk-font-mono);
-  letter-spacing: .1em;
-}
-
-.temporal-wordmark {
-  margin: 14px 0 8px;
-  color: var(--jhk-text-strong);
-  font: 700 clamp(42px, 10vw, 82px)/1 var(--jhk-font-mono);
-  letter-spacing: .045em;
-  -webkit-text-stroke: 0;
-}
-
-.temporal-wordmark span {
-  transform: none;
-}
-
-.temporal-subline {
-  padding: 8px 0 10px;
-  border-top: 1px solid var(--jhk-line-soft);
-}
-
 .temporal-nav {
   border-top: 1px solid var(--jhk-line);
 }
@@ -328,10 +292,6 @@
 }
 
 @media(max-width:620px) {
-  .temporal-wordmark {
-    font-size: clamp(34px, 10vw, 62px);
-    letter-spacing: .025em;
-  }
 
   .temporal-timeline-heading>div>strong {
     font-size: 17px;
@@ -339,9 +299,6 @@
 }
 
 @media(max-width:360px) {
-  .temporal-wordmark {
-    font-size: clamp(29px, 9.5vw, 42px);
-  }
 }
 
 /* MEMORY NETWORK: monochrome phosphor. Relation types and precision remain encoded structurally. */
@@ -584,8 +541,7 @@
 
 @media(prefers-reduced-motion:reduce) {
 
-  .temporal-marquee span,
-  .temporal-record-media img {
+.temporal-record-media img {
     animation: none !important;
     transition: none !important;
   }
@@ -940,8 +896,6 @@ html, body, button, input, select, textarea {
    dimensions and are enlarged only by the single screen transform above. */
 #screen-content .home-primary button,
 #screen-content .home-boot .home-actions button,
-#screen-content .home-archive-tools,
-#screen-content .home-archive-tools button,
 #screen-content .archive-title,
 #screen-content .archive-status,
 #screen-content .archive-item,
@@ -982,9 +936,6 @@ html, body, button, input, select, textarea {
   font-family: var(--jhk-font-ui);
 }
 
-.temporal-wordmark {
-  font-family: var(--jhk-font-mono);
-}
 
 .map-pin-jp,
 .map-region-label-jp,
