@@ -1158,7 +1158,6 @@ select {
 }
 
 
-/* The mute switch sits between the two secondary home actions. */
 .home-primary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1284,8 +1283,7 @@ select {
   background: transparent;
 }
 
-/* Credit tokens are a live representation of spendable balance.
-   Each additional coin is slightly smaller; dispensing removes one token. */
+/* Credit readout. */
 .credit-display {
   display: flex;
   align-items: center;
@@ -1342,7 +1340,7 @@ html.machine-scroll body {
 }
 
 
-/* explicit transaction result inside the active memory viewer. */
+/* Transaction result. */
 .transaction-confirmation {
   margin: 8px 0 14px;
   padding: 8px 10px;
@@ -1355,27 +1353,7 @@ html.machine-scroll body {
 }
 
 
-/* invisible physical hit areas for COIN and HOME.
-   Do not draw the 60×60 pointer/focus rectangle over the machine photograph.
-   Keyboard focus remains indicated by a small contour that follows the actual control. */
-#coin-button,
-#home-button,
-#coin-button:hover,
-#home-button:hover,
-#coin-button:focus,
-#home-button:focus,
-#coin-button:active,
-#home-button:active {
-  border-color: transparent !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: rgba(235, 235, 235, .68) !important;
-  text-shadow: 0 0 4px rgba(255, 255, 255, .10) !important;
-  outline: none !important;
-  transform: none !important;
-}
-
-/* refinement — unmarked physical hit zones; keep only the printed hardware labels. */
+/* COIN and HOME remain transparent hit areas over the photographed controls. */
 #coin-button,
 #home-button,
 #coin-button:hover,
@@ -1387,7 +1365,10 @@ html.machine-scroll body {
   border: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
+  color: rgba(235, 235, 235, .68) !important;
+  text-shadow: 0 0 4px rgba(255, 255, 255, .10) !important;
   outline: none !important;
+  transform: none !important;
 }
 
 #coin-button::after,
