@@ -84,12 +84,7 @@
       { id: "voice-eugene", kind: "shared-voice", label: "UTAU VOICE" }
     ],
     "aokigahara-pentalogy": [
-      { id: "aokigahara-shrine-restock", kind: "same-project", label: "PENTALOGY CHAPTER" },
       { id: "daily-2026-07-22", kind: "field-origin", label: "FIELD NOTE" },
-      { id: "daily-2026-07-26", kind: "field-origin", label: "FIELD NOTE" }
-    ],
-    "aokigahara-shrine-restock": [
-      { id: "aokigahara-pentalogy", kind: "same-project", label: "PARENT PROJECT" },
       { id: "daily-2026-07-26", kind: "field-origin", label: "FIELD NOTE" }
     ],
     "tunnel": [{ id: "daily-2026-07-25", kind: "source-observation", label: "FIELD NOTE" }],
