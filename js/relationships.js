@@ -133,7 +133,7 @@
     "photo-226": [{ id: "photo-227", kind: "same-region-reference", label: "LAKE YAMANAKA / NAVIGATION DISPLAY" }],
     "photo-227": [{ id: "photo-226", kind: "same-region-reference", label: "LAKE YAMANAKA / PARK SIGN" }],
     "photo-234": [{ id: "photo-193", kind: "same-locality", label: "KITAOJI SHINMACHI / EARLIER AREA PHOTOGRAPH" }],
-    "photo-246": [{ id: "voice-takismana", kind: "music-performance-equipment", label: "TAKISMANA / NINTENDO DS MUSIC USE" }, { id: "voice-takismana", kind: "music-performance-equipment", label: "SHARED CREATIVE HISTORY" }],
+    "photo-246": [{ id: "voice-takismana", kind: "music-performance-equipment", label: "TAKISMANA / NINTENDO DS MUSIC USE" }],
     "photo-248": [{ id: "photo-169", kind: "same-business-location", label: "MCDONALD’S 139 FUJIYOSHIDA / SAME BRANCH" }],
     "photo-249": [{ id: "photo-198", kind: "same-neighbourhood-context", label: "SHINSAIBASHI / UNDERGROUND PARKING AREA" }],
     "photo-247": [{ id: "photo-250", kind: "same-locality-outing", label: "MIYUKIHAMA / BEACH SIGN" }, { id: "photo-202", kind: "same-locality-outing", label: "MIYUKIHAMA / SCHOOL-SIGN STREET" }],
@@ -471,15 +471,35 @@
     const ids = new Set(allRecords().map(record => record.id));
     const unresolvedSources = Object.keys(LINKS).filter(id => !ids.has(id));
     const unresolvedTargets = [];
-    Object.entries(LINKS).forEach(([from, targets]) => targets.forEach(link => {
-      if (!ids.has(link.id)) unresolvedTargets.push({ from, to: link.id, source: "curated" });
-    }));
-    allRecords().forEach(item => metadataIds(item).forEach(to => {
-      if (!ids.has(to)) unresolvedTargets.push({ from: item.id, to, source: "metadata" });
-    }));
+    const duplicateEdges = [], selfLinks = [];
+    Object.entries(LINKS).forEach(([from, targets]) => {
+      const seen = new Set();
+      targets.forEach(link => {
+        if (!ids.has(link.id)) unresolvedTargets.push({ from, to: link.id, source: "curated" });
+        if (link.id === from) selfLinks.push({ from, to: link.id, source: "curated" });
+        if (seen.has(link.id)) duplicateEdges.push({ from, to: link.id, source: "curated" });
+        seen.add(link.id);
+      });
+    });
+    const duplicateMetadataEdges = [], selfMetadataLinks = [];
+    allRecords().forEach(item => {
+      const seen = new Set();
+      metadataIds(item).forEach(to => {
+        if (!ids.has(to)) unresolvedTargets.push({ from: item.id, to, source: "metadata" });
+        if (to === item.id) selfMetadataLinks.push({ from: item.id, to, source: "metadata" });
+        if (seen.has(to)) duplicateMetadataEdges.push({ from: item.id, to, source: "metadata" });
+        seen.add(to);
+      });
+    });
     const knownPlaces = new Set(window.JIHANKI_GEOGRAPHY?.places().map(place => place.name) || []);
     const unresolvedPlaces = PLACE_LINKS.filter(edge => !knownPlaces.has(edge.from) || !knownPlaces.has(edge.to));
-    return { unresolvedSources, unresolvedTargets, unresolvedPlaces };
+    const placeEdgeKeys = new Set(), duplicatePlaceEdges = [];
+    PLACE_LINKS.forEach(edge => {
+      const key = [edge.from, edge.to, edge.kind].join("|");
+      if (placeEdgeKeys.has(key)) duplicatePlaceEdges.push({ from: edge.from, to: edge.to, kind: edge.kind });
+      placeEdgeKeys.add(key);
+    });
+    return { unresolvedSources, unresolvedTargets, unresolvedPlaces, duplicateEdges, selfLinks, duplicateMetadataEdges, selfMetadataLinks, duplicatePlaceEdges };
   }
   window.JIHANKI_RELATIONSHIPS = {
     links, related, placeEdges, placeLinksFor, trails, validate,
