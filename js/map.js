@@ -29,6 +29,7 @@
     "Genko-an": [35.054, 135.735, "locality"],
     "Gokodai": [35.505, 138.685, "area"],
     "Haneda": [35.5514, 139.7885, "site"],
+    "Harajuku": [35.66871, 139.70534, "locality"],
     "Hard Off Kawaguchiko Store": [35.503, 138.765, "locality"],
     "Iyashi no Sato": [35.528, 138.670, "locality"],
     "Iga City": [34.768, 136.129, "locality"],
@@ -44,6 +45,8 @@
     "Katori Station": [35.89799, 140.532, "site"],
     "Kawaguchiko": [35.503, 138.755, "locality"],
     "Kawaguchiko Automobile Museum": [35.456, 138.744, "locality"],
+    "Kawaguchiko Motor and Aviation Museum": [35.45367, 138.74105, "site"],
+    "Kawaguchiko Museum of Art": [35.51917, 138.77056, "site"],
     "Kawaguchiko Music Forest Museum": [35.520, 138.772, "site"],
     "Kawaguchiko Nostalgic Toys Museum": [35.507, 138.760, "site"],
     "Kinkaku-ji": [35.03959, 135.72951, "site"],
@@ -51,12 +54,14 @@
     "Koyodai": [35.500, 138.680, "area"],
     "Kyoto": [35.0116, 135.7681, "locality"],
     "Lake Kawaguchi": [35.51667, 138.75, "site"],
+    "Lake Motosuko": [35.46389, 138.58556, "area"],
     "Lake Saiko": [35.49902, 138.68694, "site"],
     "Lake Shōji": [35.48967, 138.60705, "site"],
     "Lake Yamanaka": [35.42511, 138.84962, "site"],
     "McDonald’s 139 Fujiyoshida": [35.489, 138.806, "locality"],
     "Mie": [34.7303, 136.5086, "prefecture"],
     "Miyukihama": [35.250, 139.158, "locality"],
+    "Nipponbashi": [34.6605, 135.5057, "locality"],
     "Mount Ashiwada": [35.505, 138.686, "area"],
     "Mount Fuji": [35.3628, 138.7308, "site"],
     "Mt Fuji Station": [35.481, 138.795, "site"],
@@ -83,10 +88,12 @@
     "Senbon Kitaoji": [35.048, 135.744, "locality"],
     "Shinjuku": [35.69026, 139.70051, "site"],
     "Shinsaibashi": [34.675, 135.5013, "locality"],
+    "Shibuya": [35.658514, 139.70133, "locality"],
     "Shrines": [35.4726, 138.7921, "area"],
     "Sumida Ward": [35.710, 139.810, "area"],
     "Tagonoura Minato Park": [35.14084, 138.69377, "site"],
     "Tagonoura Port": [35.14084, 138.69377, "site"],
+    "Takeshita-dori": [35.6710, 139.7051, "site"],
     "Tenjoyama": [35.518, 138.777, "locality"],
     "Tokyo": [35.6812, 139.7671, "locality"],
     "Tokyo Skytree": [35.71005, 139.81071, "site"],
@@ -94,13 +101,17 @@
     "Ueno-ebisumachi": [34.7586, 136.1311, "locality"],
     "Uno-Misaki Tunnel": [35.466, 138.602, "area"],
     "Yamanashi": [35.6652, 138.571, "prefecture"],
+    "Shizuoka": [34.9756, 138.3831, "prefecture"],
     "Yokosawa Sabo": [35.501, 138.701, "area"]
   };
   const MAIN_LABELS = new Set([
     "Yamanashi", "Lake Saiko", "Kyoto", "Mount Fuji", "Tokyo", "Kawaguchiko", "Katori",
     "Kawaguchiko Nostalgic Toys Museum", "Lake Kawaguchi", "Fujikawaguchiko", "Osaka",
     "Akihabara", "First summit near Saiko", "Arakurayama Sengen Park", "Fuji City", "Kashima Jingū",
-    "Fuji Five Lakes", "Shinjuku", "Oishi Park"
+    "Fuji Five Lakes", "Shinjuku", "Oishi Park", "Shizuoka",
+    "Fujisan Dragon Tower", "Tagonoura Minato Park", "Kawaguchiko Motor and Aviation Museum",
+    "Kawaguchiko Museum of Art", "Lake Motosuko", "Harajuku", "Takeshita-dori", "Shibuya",
+    "Nipponbashi", "Katori Jingu", "Ueno Castle (Iga-Ueno)", "Koyodai", "Banbutsu Sōzō-bō"
   ]);
   const surfacePoint = name => {
     const value = GEO_COORDS[name];
@@ -119,11 +130,16 @@
     "Arakurayama Sengen Park": "新倉山浅間公園", "Fujisan Sengen Shrine": "北口本宮冨士浅間神社",
     "Kawaguchiko Nostalgic Toys Museum": "懐かし玩具館", "Kawaguchiko Automobile Museum": "河口湖自動車博物館",
     "Narusawa": "鳴沢村", "Kamo River": "鴨川", "Mount Fuji": "富士山", "Niikura Tunnel": "新倉河口湖トンネル",
-    "Yamanashi": "山梨県", "Tokyo": "東京", "Ryugu Cave": "竜宮洞穴", "Koyodai": "紅葉台", "Gokodai": "五湖台",
+    "Yamanashi": "山梨県", "Shizuoka": "静岡県", "Tokyo": "東京", "Ryugu Cave": "竜宮洞穴", "Koyodai": "紅葉台", "Gokodai": "五湖台",
     "Shrine": "神社", "Shrines": "神社群", "Haneda": "羽田", "Shinjuku": "新宿", "Katori": "香取",
     "Kashima Jingū": "鹿島神宮", "Katori Station": "香取駅", "Katori Jingu": "香取神宮", "Hard Off Kawaguchiko Store": "ハードオフ河口湖店",
     "Nojima Fujiyoshida Store": "ノジマ富士吉田店", "Iyashi no Sato": "西湖いやしの里根場",
     "Fujisan Museum": "富士山ミュージアム", "Kyoto": "京都", "Genko-an": "源光庵", "Kinkaku-ji": "金閣寺",
+    "Kawaguchiko Motor and Aviation Museum": "河口湖自動車博物館", "Kawaguchiko Museum of Art": "河口湖美術館",
+    "Lake Motosuko": "本栖湖", "Harajuku": "原宿", "Takeshita-dori": "竹下通り",
+    "Shibuya": "渋谷", "Nipponbashi": "でんでんタウン", "Fujisan Dragon Tower": "富士山ドラゴンタワー",
+    "Tagonoura Minato Park": "田子の浦みなと公園", "Katori Jingu": "香取神宮",
+    "Ueno Castle (Iga-Ueno)": "伊賀上野城", "Banbutsu Sōzō-bō": "万物創造房",
     "Japan Kanji Museum & Library": "漢字ミュージアム", "Kanji Museum": "漢字ミュージアム",
     "Banbutsu Sōzō-bō": "万物創造房", "Osaka": "大阪", "Osaka Castle": "大阪城",
     "Odawara Castle": "小田原城", "Ueno Castle (Iga-Ueno)": "伊賀上野城", "Ueno-ebisumachi": "上野恵美須町",
@@ -146,8 +162,8 @@
   // These are named sub-places already represented by a regional anchor on
   // the schematic. Keep them in the full index, but avoid drawing stacked pins.
   const DETAIL_ONLY = new Set([
-    "PICA Fuji Saiko", "Tagonoura Minato Park", "Tokyo Skytree", "Sumida Ward", "McDonald’s 139 Fujiyoshida", "Mt Fuji Station", "Otsuki–Fujiyoshida junction", "Yokosawa Sabo", "Kamikuishiki", "Mount Ashiwada", "Fujikawaguchiko",
-    "Kinkaku-ji", "Japan Kanji Museum & Library", "Kanji Museum", "Banbutsu Sōzō-bō", "Tenjoyama", "Tagonoura Port", "Kadoya Shoten", "Shinsaibashi", "CRYSTA Nagahori", "Kamikuishiki", "Senbon Kitaoji", "Kitaoji Shinmachi", "Demachiyanagi", "Sanjo", "Otsu", "Odawara", "Onsen Yurari", "Akihabara"
+    "PICA Fuji Saiko", "Tokyo Skytree", "Sumida Ward", "McDonald’s 139 Fujiyoshida", "Mt Fuji Station", "Otsuki–Fujiyoshida junction", "Yokosawa Sabo", "Kamikuishiki", "Mount Ashiwada", "Fujikawaguchiko",
+    "Kinkaku-ji", "Japan Kanji Museum & Library", "Kanji Museum", "Tenjoyama", "Tagonoura Port", "Kadoya Shoten", "Shinsaibashi", "CRYSTA Nagahori", "Kamikuishiki", "Senbon Kitaoji", "Kitaoji Shinmachi", "Demachiyanagi", "Sanjo", "Otsu", "Odawara", "Onsen Yurari"
   ]);
   function geographicLines(places) {
     const names = new Set(places.map(place => place.name));
