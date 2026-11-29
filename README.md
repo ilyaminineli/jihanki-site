@@ -1,130 +1,83 @@
-# JIHANKI — Interactive Archive
+# JIHANKI
 
-**JIHANKI (自販機)** is an interactive archive presented through the interface of a Japanese vending machine. It brings together photographs, field notes, travel memories, sound, music, video, creative projects and the relationships between them.
+**JIHANKI (自販機)** is an interactive memory archive presented through a Japanese vending machine.
 
-The project began during the July 2026 stay of **Ilya Minin (Eli) and Takismana** at **SAIKONEON**, near Lake Saiko in Yamanashi, Japan. Encounters with ordinary vending machines, roads, forests, tunnels, shrines and small settlements became the starting point for an archive that returns fragments of memory through a machine-like interface.
+The archive brings together photographs, field recordings, music, video, documents, travel notes and the relationships between them. The machine is the way visitors encounter those materials.
 
-The repository is the source archive. The vending machine is the way visitors encounter it.
+The project began during the July 2026 stay of Ilya Minin (Eli) and Takismana at SAIKONEON, near Lake Saiko in Yamanashi, Japan. Ordinary vending machines, roads, forests, tunnels, shrines and small settlements became part of the archive.
 
 - **Live site:** https://ilyaminineli.github.io/jihanki-site/
 - **Repository:** https://github.com/ilyaminineli/jihanki-site
 - **Residency:** https://saikoneon.com/
 
-## What the site contains
+## Visiting the archive
 
-- A fixed-coordinate, responsive vending-machine interface (904 × 1656 design space) with eight physical archive selectors.
-- A catalogue of texts, photographs, video, UTAU voicebanks, music, field recordings, notes and performances.
-- Credit-based dispensing, stock states and browser-local transaction receipts.
-- A searchable archive with typed relationships between works, people, photographs, notes and places.
-- A schematic memory map with geographic place anchors and an archive-network view. Approximate places remain visibly approximate; it is not a GPS route map.
-- A browser-local collection with acquired works, saved works, thematic shelves, serialized objects, a visit trail and separate backup/restore controls.
-- Chronology, daily archive rotation and a maintenance terminal.
-- Sound Lab with LIVE MIX and sequential ARCHIVE LISTENING.
-- Small optional archive experiences: Field Impressions, Memory Traces, Curator’s Cabinet and Quiet Signals.
-- Offline shell and requested-resource caching through a service worker.
-- A shared monochrome JIHANKI Analog UI system, using VT323 terminal-style lettering and Japanese Mincho for Japanese labels.
+The eight physical selectors open the main catalogue: photographs, video, music, sound, UTAU, documents, notes and performances.
 
-The visitor-facing machine remains intentionally restrained. There are no XP levels, leaderboards, streaks, daily missions or forced explanations for photographs. A title, date, place name or single sentence can be enough; some fragments are allowed to remain unexplained.
+Search, chronology and the memory map offer other ways to find material and follow documented relationships. My Collection, receipts and shelves are kept locally in the visitor's browser. Sound Lab provides a separate space for listening and live mixing.
 
-## How the repository is organised
+Optional experiences remain small and source-based. There are no XP levels, leaderboards, streaks, daily missions or requirements to complete the archive.
 
-| Path | Purpose |
-| --- | --- |
-| `index.html` | Machine shell, fixed physical controls, CRT and artifact viewer. The physical machine skin remains inline. |
-| `css/archive-system.css` | Archive panels, viewers and feature-specific interface styles. |
-| `css/jihanki-analog.css` | Shared palette, typography, surfaces, controls and design tokens. |
-| `data/archive.js` | Archive catalogue and record metadata. |
-| `data/media-manifest.json` | File size and Git blob fingerprint for local media assets. |
-| `js/` | Runtime modules, loaded in dependency order from `index.html`. |
-| `documents/` | Field notes, projects, scripts, research, design guidance, privacy decisions and roadmaps. |
-| `media/` | Source photographs, audio, music, video and interface sounds. |
-| `assets/` | Machine artwork, seasonal variants and Japan prefecture SVG. |
-| `projects/aokigahara/` | Standalone Aokigahara project experience. |
-| `scripts/` | Archive schema, media manifest and repository integrity tooling. |
-| `.github/workflows/` | GitHub Actions validation workflow. |
-| `sw.js` | Offline shell and runtime cache. |
+A photograph does not need a story to be worth keeping. A title, date, place name or one short sentence may be enough. Some fragments remain unexplained.
 
-### Runtime modules
+## Design
 
-The current `js/` directory separates category semantics, events, inventory, typed relationships, geography and map rendering, rotation and chronology, receipts, personal collection and museum functions, audio, listening room, markdown/media rendering, maintenance, anomalies, discovery, field impressions, memory traces, quiet signals, machine personality, interaction-state handling and the machine controller.
+JIHANKI is designed as a physical archive interface, not a generic dashboard or a retro terminal theme. The cabinet artwork supplies the machine's material character. Archive text remains readable, source photographs keep their original appearance, and the monochrome interface stays subordinate to the material it presents.
 
-The script order in `index.html` is the runtime dependency order. Do not remove a module merely because its milestone is complete: completed milestones describe implemented behaviour, not dead code.
+Typography has separate roles: VT323 for selected machine readouts, DotGothic16 for compact Japanese machine labels, Zen Antique for Japanese editorial text, and readable system/editorial faces for English interface and archive content.
 
-## Archive and editorial material
+See [the design principles](documents/design/JIHANKI-ANALOG-DESIGN-SYSTEM.md), [machine geometry](documents/architecture/MACHINE-GEOMETRY.md) and [runtime overview](documents/architecture/RUNTIME-OVERVIEW.md).
 
-Long-form source material is kept in Markdown so that it remains editable and can be read outside the interface.
+## Local development
 
-- `documents/notes/daily/` contains the chronological Japan journey chapters.
-- `documents/notes/photo-identification-register.md` tracks the 251 unique Japan photographs, source confidence and cross-collection relationships.
-- `documents/notes/photo-intake-2026-11-27*.md` preserves the filename-level intake records for additions 3, 4 and 5.
-- `documents/notes/photo-memory-prompts-2026-11-27.md` contains the remaining questions and unresolved identifications. Resolved questions should not be asked again.
-- `documents/notes/map-coordinate-register-2026-11-27.md` explains the map source, anchor precision and deliberately approximate locations.
-- `documents/notes/dynakyris-japan-corroborations-2026-11-27.md` preserves a separate traveller's corroborating perspective.
-- `documents/design/JIHANKI-ANALOG-DESIGN-SYSTEM.md` defines shared interface rules.
-- `documents/roadmap/` contains the implemented M35–M50 foundations and the M67–M72 liminal exploration programme.
+The site is static. It does not require a framework, package build step, backend or visitor account.
 
-Editorial registers and intake notes are archive provenance, not automatically visitor-facing memories. Do not add internal prompts, implementation instructions or analysis notes as public NOTES entries unless they are deliberately rewritten as an actual archive item.
-
-## Adding an archive entry
-
-1. Add the real document or media file to its appropriate folder.
-2. Add a record with a stable ID to `data/archive.js`.
-3. Add meaningful typed links in `js/relationships.js` and place metadata in `js/geography.js` or `js/map.js` only when the source supports them.
-4. Rebuild or check the media manifest when local media changes.
-5. Run the repository integrity validator.
-
-Example catalogue record:
-
-```javascript
-{
-  id: "my-new-entry",
-  title: "MY NEW ENTRY",
-  date: "2026-08-14",
-  type: "text",
-  category: "notes",
-  group: "FIELD NOTES",
-  file: "documents/notes/my-new-entry.md",
-  metadata: {
-    locations: ["Lake Saiko"],
-    related: []
-  }
-}
-```
-
-Do not infer capture dates, GPS coordinates, venue names or exact chronology from filenames, visual similarity or ordering. Keep uncertainty explicit. Distinguish a same-photo sequence, shared subject, source corroboration, actual geographic relationship and chronological journey link; these are not interchangeable.
-
-## Local development and validation
-
-The site is static: no framework, package build step, backend or visitor account is required. Use an HTTP server rather than opening the page using `file://`.
+Run a local HTTP server from the repository root:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open http://localhost:8000/.
+Open http://localhost:8000/.
 
-The current repository contains a compact set of maintained validation utilities:
+Run the maintained repository checks:
 
 ```bash
 node scripts/build-media-manifest.mjs --check
 node scripts/validate-archive.mjs
 ```
 
-The first command checks the exact local media manifest; omit `--check` when you intentionally want to regenerate it. The integrated validator checks catalogue schema, stable IDs, category mapping, stock states, local paths, typed relationship targets, media-manifest coverage, duplicate HTML IDs, runtime script references, required images and Markdown links/anchors.
+The manifest command checks media paths, sizes and Git blob fingerprints. The archive validator checks catalogue records, stable IDs, category mapping, stock states, local paths, typed relationships, manifest coverage, HTML IDs, runtime script references and Markdown links.
 
-GitHub Actions also checks JavaScript syntax on Node.js 22 and runs the maintained validators on relevant pushes and pull requests. The former standalone regression test scripts were removed during repository cleanup; they are not current commands. Physical iOS Safari and Android Chrome checks should still be performed manually before a release.
+GitHub Actions also checks JavaScript syntax and runs the maintained validators. Physical iOS Safari and Android Chrome testing is still required before a release.
 
-## Design and preservation rules
+## Repository map
 
-1. Keep the machine's 904 × 1656 artboard coordinate system and its proportional scaling.
-2. Keep catalogue data in `data/archive.js`, runtime behaviour in focused `js/` modules, styles in the shared CSS layers, and source material in `documents/` and `media/`.
-3. Keep all visitor collection, receipt and preference data browser-local unless a separately approved backend and consent model is introduced.
-4. Keep stable archive IDs when updating titles, media or metadata.
-5. Do not fabricate missing dates, places, routes, authorship or provenance.
-6. Do not overwrite archival masters when making web derivatives.
-7. Keep map lines typed and semantically distinct; a visual resemblance is not evidence of a shared location or event.
-8. Test desktop, phone portrait and short-landscape layouts after interface changes.
+| Path | Purpose |
+| --- | --- |
+| `index.html` | Physical machine shell, its fixed-coordinate controls and artifact viewer |
+| `css/` | Machine, archive and shared interface styles |
+| `data/archive.js` | Archive catalogue and record metadata |
+| `data/media-manifest.json` | Local media integrity manifest |
+| `js/` | Runtime behavior, loaded in dependency order from `index.html` |
+| `documents/notes/` | Travel records, editorial notes and source registers |
+| `documents/design/` | Visual identity and design principles |
+| `documents/architecture/` | Runtime structure and physical machine geometry |
+| `documents/roadmap/` | Development history and planned maintenance |
+| `media/` | Source photographs, audio, music and video |
+| `assets/` | Machine artwork and geographic reference artwork |
+| `projects/` | Standalone project dossiers |
+| `scripts/` | Repository validation and media-manifest tools |
+| `sw.js` | Offline shell and runtime cache |
 
-## Current status
+## Preservation rules
 
-**Experimental / actively developed.** The M67–M72 programme is implemented as optional, small-scale archive experiences. The broader roadmap remains open for maintenance, preservation, accessibility and carefully sourced additions. See [the roadmap index](documents/roadmap/README.md).
+1. Keep stable archive IDs when correcting titles, media or metadata.
+2. Do not invent capture dates, GPS coordinates, locations, routes, authorship or provenance.
+3. Preserve uncertainty where the source does not establish an exact place or date.
+4. Keep original media masters unchanged; create web derivatives separately.
+5. Keep visitor collection, receipts and preferences in the browser unless a separately approved backend and consent model is introduced.
+6. Do not turn internal research, intake prompts or implementation notes into public archive entries without deliberate editorial review.
+7. Preserve the original wording of first-person accounts and source material. Interface typography changes are not a reason to rewrite archival text.
+
+**Status:** Experimental and actively maintained.
