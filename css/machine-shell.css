@@ -1,10 +1,4 @@
-/* =========================================================
-   JIHANKI
-   Master coordinate system: 904 × 1656
-   This is the Figma/iPhone Pro Max composition.
-
-   All interactive coordinates use the supplied 904 × 1656 artboard.
-========================================================= */
+/* JIHANKI cabinet: fixed 904 × 1656 artboard. */
 
         * {
             box-sizing: border-box;
@@ -39,9 +33,7 @@
             transform-origin: center center;
         }
 
-        /* =========================================================
-   MACHINE IMAGE
-========================================================= */
+        /* Cabinet image. */
 
         #jihanki {
             position: absolute;
@@ -60,10 +52,7 @@
             pointer-events: none;
         }
 
-        /* =========================================================
-   SCREEN
-   EXACT FIGMA COORDINATES
-========================================================= */
+        /* CRT. */
 
         #screen {
             position: absolute;
@@ -122,9 +111,7 @@
             color: rgba(220, 220, 220, .84);
         }
 
-        /* =========================================================
-   START SCREEN
-========================================================= */
+        /* Home screen. */
 
         .boot {
             position: absolute;
@@ -173,10 +160,7 @@
             animation: none;
         }
 
-        /* =========================================================
-   PRODUCTS
-   EXACT FIGMA COORDINATES
-========================================================= */
+        /* Eight selectors. */
 
         #products {
             position: absolute;
@@ -260,7 +244,7 @@
             top: 630.5px;
         }
 
-        /* ROW 2 — your new Figma coordinates */
+        /* ROW 2 */
         #music {
             left: 81.44px;
             top: 951.5px;
@@ -281,10 +265,7 @@
             top: 951.5px;
         }
 
-        /* =========================================================
-   SIDE CONTROLS
-   EXACT FIGMA COORDINATES
-========================================================= */
+        /* Side controls. */
 
         #controls {
             position: absolute;
@@ -347,10 +328,7 @@
             height: 73.57px;
         }
 
-        /* =========================================================
-   MEMORY / PICK-UP
-   EXACT FIGMA COORDINATES
-========================================================= */
+        /* Memory / pick-up. */
 
         #memory-button {
             position: absolute;
@@ -391,9 +369,7 @@
             transform: scale(.98);
         }
 
-        /* =========================================================
-   ARCHIVE INSIDE CRT
-========================================================= */
+        /* CRT archive. */
 
         .archive {
             width: 100%;
@@ -460,9 +436,7 @@
             font-size: 6px;
         }
 
-        /* =========================================================
-   ARTIFACT / MEMORY VIEW
-========================================================= */
+        /* Archive viewer. */
 
         #artifact {
             position: fixed;
@@ -573,21 +547,11 @@
             background: #000;
         }
 
-        /* =========================================================
-   SMALLER PHONES
-   The canvas itself is still 429×932.
-   Only the scale changes.
-========================================================= */
+        /* Short viewports. */
 
         @media (max-height: 700px) {
             .artifact-window {
                 max-height: 84vh;
-            }
-        }
-
-        @media (max-width: 380px) {
-            #screen {
-                /* no geometry change — viewport scaling handles it */
             }
         }
 
