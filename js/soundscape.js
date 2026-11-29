@@ -90,7 +90,7 @@
     }
     row.dataset.installPlaying = "false";
     const indicator = row.querySelector("[data-install-track-status]");
-    if (indicator) indicator.textContent = "READY / OFF";
+    if (indicator) indicator.textContent = "Ready · off";
   }
 
   async function playTrack(root, row, runGeneration, rewind) {
@@ -129,7 +129,7 @@
       state.failed.delete(row.dataset.installTrack);
       state.active.add(row.dataset.installTrack);
       row.dataset.installPlaying = "true";
-      if (indicator) indicator.textContent = "PLAYING";
+      if (indicator) indicator.textContent = "Playing";
       updateStatus(root);
       return true;
     } catch (error) {
@@ -137,7 +137,7 @@
       state.active.delete(row.dataset.installTrack);
       state.failed.add(row.dataset.installTrack);
       row.dataset.installPlaying = "false";
-      if (indicator) indicator.textContent = "UNAVAILABLE";
+      if (indicator) indicator.textContent = "Unavailable";
       updateStatus(root);
       return false;
     }
@@ -156,7 +156,7 @@
         state.active.delete(row.dataset.installTrack);
         row.dataset.installPlaying = "false";
         const indicator = row.querySelector("[data-install-track-status]");
-        if (indicator) indicator.textContent = "ENDED";
+        if (indicator) indicator.textContent = "Ended";
         updateStatus(root);
       });
       audio.addEventListener("error", () => {
@@ -165,7 +165,7 @@
         state.failed.add(row.dataset.installTrack);
         row.dataset.installPlaying = "false";
         const indicator = row.querySelector("[data-install-track-status]");
-        if (indicator) indicator.textContent = "FILE ERROR";
+        if (indicator) indicator.textContent = "File error";
         updateStatus(root);
       });
     });
@@ -184,11 +184,11 @@
         '<article class="installation-track" data-install-track="' + esc(item.id) + '" data-install-playing="false">' +
         '<label class="installation-select"><input type="checkbox" data-install-select value="' + esc(item.id) + '" ' +
         (selected.has(item.id) ? "checked" : "") + '><span class="installation-track-copy"><strong>' + esc(item.title) + '</strong>' +
-        '<small>' + esc(String(item.machineCategory || item.category || "SOUND").toUpperCase()) + ' / ' + esc(item.date || "UNDATED") + '</small></span>' +
+        '<small>' + esc(String(item.machineCategory || item.category || "Sound").replace(/[-_]/g, " ")) + ' · ' + esc(item.date || "Undated") + '</small></span>' +
         '<span class="installation-index">' + String(index + 1).padStart(2, "0") + '</span></label>' +
         '<div class="installation-track-controls">' +
-        '<label class="installation-volume">LEVEL <input type="range" min="0" max="100" value="35" data-install-volume aria-label="Volume for ' + esc(item.title) + '"></label>' +
-        '<label class="installation-loop"><input type="checkbox" data-install-loop checked> LOOP</label>' +
+        '<label class="installation-volume">Level <input type="range" min="0" max="100" value="35" data-install-volume aria-label="Volume for ' + esc(item.title) + '"></label>' +
+        '<label class="installation-loop"><input type="checkbox" data-install-loop checked> Loop</label>' +
         '<small class="installation-track-status" data-install-track-status>READY / OFF</small>' +
         '</div><audio preload="none" src="' + esc(item.file) + '" hidden></audio></article>'
       ).join("") +
@@ -300,7 +300,7 @@
     state.active.clear();
     state.failed.clear();
     rows(root).forEach(row => stopTrack(root, row, true));
-    if (!quiet) setStatus(root, "STOPPED / THE ROOM IS QUIET");
+    if (!quiet) setStatus(root, "Stopped. The room is quiet.");
   }
 
   function dispose(root) {
