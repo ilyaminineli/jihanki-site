@@ -327,6 +327,7 @@
     if (!item) return;
     openSystemPanel("MEMORY ARCHAEOLOGY", '<div class="exploration-return"><button type="button" data-panel-back="' + esc(item.id) +
       '">RETURN TO MEMORY</button></div>' + window.JIHANKI_DISCOVERY.renderGraph(item.id));
+    artifactContent.querySelectorAll(".relation-media img").forEach(bindImageFallback);
   }
   function openSoundscape() {
     openSystemPanel("SOUND LAB", window.JIHANKI_SOUNDSCAPE.render(), "reading");
@@ -425,7 +426,7 @@
     image.dataset.imageFallbackBound = "1";
     const original = image.dataset.originalSrc || image.getAttribute("src") || "";
     image.dataset.originalSrc = original;
-    const host = image.closest("figure, .markdown-image-frame, .temporal-record-media");
+    const host = image.closest("figure, .markdown-image-frame, .temporal-record-media, .relation-media");
     let status = host?.querySelector(".artifact-media-status");
     if (!status && host) {
       status = document.createElement("span");
@@ -534,9 +535,18 @@
     const relationClass = kind => "relation-kind-" + String(kind || "related-record").replace(/[^a-z0-9-]/gi, "-");
     let html = '<section class="artifact-relations"><span class="artifact-section-label">CURATED RECORD RELATIONSHIPS</span>' +
       '<button type="button" class="relation-link archaeology-open" data-explore-id="' + esc(item.id) + '">TRACE CONNECTIONS / ' + links.length + ' LINKS ↗</button>';
-    if (links.length) html += links.slice(0, 8).map(link =>
-      '<button type="button" class="relation-link ' + relationClass(link.kind) + '" data-related-id="' + esc(link.item.id) + '"><small>' +
-      esc(link.label || link.kind) + '</small>' + esc(link.item.title) + '</button>').join("");
+    if (links.length) html += links.slice(0, 8).map(link => {
+      const target = link.item;
+      const imagePath = (target.category === "photo" || target.type === "image") ? (target.image || target.file || "") : "";
+      const preview = imagePath
+        ? '<span class="relation-media"><img src="' + esc(imagePath) + '" alt="" loading="lazy" decoding="async"></span>'
+        : '<span class="relation-media relation-media-empty" aria-hidden="true">RECORD</span>';
+      const category = String(target.machineCategory || target.category || target.type || "ARCHIVE").toUpperCase();
+      return '<button type="button" class="relation-link relation-card ' + relationClass(link.kind) + '" data-related-id="' + esc(target.id) +
+        '" aria-label="Open related archive record: ' + esc(target.title) + '"><span class="relation-card-preview">' + preview +
+        '</span><span class="relation-copy"><small>' + esc(link.label || link.kind) + '</small><strong>' + esc(target.title) +
+        '</strong><em>' + esc(category) + ' / ' + esc(target.date || "UNDATED") + '</em></span><span class="relation-arrow" aria-hidden="true">↗</span></button>';
+    }).join("");
     else html += '<span class="relation-empty">NO CURATED RECORD CONNECTIONS YET</span>';
     html += '</section>';
     const placeLinks = window.JIHANKI_RELATIONSHIPS?.placeLinksFor(item) || [];
@@ -592,6 +602,7 @@
     updateArtifactActions();
     artifactClose?.focus();
     announce("Opened memory: " + (item.title || "Untitled") + ". " + (unavailable ? window.JIHANKI_INVENTORY.label(item) : "Credit balance " + credits) + ".");
+    artifactContent.querySelectorAll(".relation-media img").forEach(bindImageFallback);
     await renderBody(item, renderToken);
   }
 
