@@ -26,9 +26,10 @@ Do not use VT323 or DotGothic16 for long paragraphs. Introduce another typeface 
 ## Machine controls
 
 - Keep the eight physical selectors, COIN, HOME and PICK UP aligned to the existing 904 × 1656 artboard.
-- Place the 34 × 34 sound tumbler between MY COLLECTION and SOUND LAB on the CRT home screen. Keep its expanded 44px touch target; do not float it over the primary navigation.
+- Place the 26 × 26 sound tumbler between My Collection and Sound Lab on the CRT home screen. Keep both home rows 26px high and preserve the switch's expanded 44px touch target.
 - When a location or record is opened from Memory Map, retain a visible **BACK TO MAP / EXPEDITION** action. It must restore the saved map mode and view. Closing a record with X must not discard that context.
 - Keep controls quiet at rest and clearly visible on keyboard focus.
+- Fade the ambient machine loop to silence while any foreground archive audio or video is playing. Restore the active panel level after it pauses or ends.
 
 ## Archive presentation
 
