@@ -4388,7 +4388,7 @@ const ARCHIVE = {
       "group": "JAPAN RECORDINGS / UPDATED RELEASES",
       "image": "media/photo/voicebanks/iiraiv3.jpg",
       "subtitle": "Third generation · v3.0 · 4 pitches",
-      "context": "Updated Japanese recording",
+      "context": "Re-recorded in Japan as Akatsuki / 暁",
       "description": "Third-generation voicebank with four pitches (C4, G3, F3, C3), additional samples and consonants, OpenUtau setup and refined Moresampler configurations.",
       "url": "https://github.com/ilyaminineli/Iirai/releases/tag/%E8%8C%9C%E9%9F%B3%E3%82%A4%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%BB%E6%9A%81"
     },
@@ -4983,11 +4983,11 @@ const ARCHIVE = {
     "author": "archive",
     "project": "japan-expedition",
     "group": "DAILY EXPEDITION",
-    "description": "A chronological archive of the 2026 Japan journey: routes, field observations, landscapes, local encounters and creative work.",
+    "description": "A chronological archive of the 2026 Japan journey: routes, field observations, landscapes, local encounters, field recording and voicebank work, including the Akatsuki and SPIDER recordings.",
     "documentId": "japan-trip-2026",
     "metadata": {
       "locations": ["Haneda","Tokyo","Akihabara","Harajuku","Takeshita-dori","Shibuya","Kawaguchiko","Kawaguchiko Museum of Art","Lake Saiko","Lake Motosuko","Aokigahara","Ryugu Cave","Mount Koyodai","Mount Fuji","Fuji Dragon Tower","Fujinokuni Tagonoura Minato Park","Fuji City","Shizuoka","Dreamtonics Headquarters","Kyoto","Genko-an","Kinkaku-ji","Japan Kanji Museum & Library","Banbutsu Sōzō-bō","万物創造房","Osaka","Osaka Castle","Denden Town","Nipponbashi","Ueno Castle","Iga City","Mie","Nagahama","Katori Shrine","Kawaguchiko Motor and Aviation Museum","Narusawa"],
-      "related": ["daily-2026-07-22","daily-2026-07-24","daily-2026-07-29","daily-2026-08-01","daily-2026-08-03","aokigahara-pentalogy","takismana-fujisan","takismana-katori","daily-2026-08-road-trip","photo-137","photo-151","photo-152","photo-153","photo-192","photo-196","photo-197"]
+      "related": ["daily-2026-07-22","daily-2026-07-24","daily-2026-07-29","daily-2026-08-01","daily-2026-08-03","aokigahara-pentalogy","takismana-fujisan","takismana-katori","daily-2026-08-road-trip","photo-137","photo-151","photo-152","photo-153","photo-192","photo-196","photo-197","voice-iirai","voice-spider"]
     }
     },
     {
