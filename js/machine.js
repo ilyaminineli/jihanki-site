@@ -710,10 +710,12 @@ const screen = document.getElementById("screen-content");
   function formatArchiveTimestamp(value) {
     const date = new Date(value);
     if (!Number.isFinite(date.getTime())) return "DATE UNAVAILABLE";
-    return new Intl.DateTimeFormat("en-GB", {
+    const parts = new Intl.DateTimeFormat("en-GB", {
       day: "2-digit", month: "short", year: "numeric",
       hour: "2-digit", minute: "2-digit", hourCycle: "h23"
-    }).format(date).replace(",", " /");
+    }).formatToParts(date);
+    const part = type => parts.find(item => item.type === type)?.value || "";
+    return part("day") + " " + part("month") + " " + part("year") + " / " + part("hour") + ":" + part("minute");
   }
 
   function museumRender(tab) {
