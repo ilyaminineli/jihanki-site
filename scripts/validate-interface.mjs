@@ -81,6 +81,8 @@ const soundButton = blockFor(archiveCss, ".home-sound-control .home-audio {");
 requireText(soundWrapper, /position:\s*absolute/, "Sound control must not take up a navigation row.");
 requireText(soundWrapper, /width:\s*34px/, "Sound control wrapper must stay square and compact.");
 requireText(soundWrapper, /height:\s*34px/, "Sound control wrapper must stay square and compact.");
+requireText(soundWrapper, /top:\s*22px/, "Sound control must stay in the upper CRT status area, not over the navigation.");
+if (/top:\s*56%/.test(soundWrapper)) issues.push("Sound control must not be vertically centred over the home action rows.");
 requireText(soundButton, /width:\s*34px/, "Sound tumbler visible width is not 34px.");
 requireText(soundButton, /height:\s*34px/, "Sound tumbler visible height is not 34px.");
 
