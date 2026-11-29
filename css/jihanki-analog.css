@@ -78,7 +78,7 @@
 
 @media(prefers-reduced-motion:reduce) {
 
-.temporal-record-media img {
+  .temporal-record-media img {
     animation: none !important;
     transition: none !important;
   }
@@ -296,7 +296,13 @@
 :root {
   --jhk-font-interface: var(--jhk-font-mono);
 }
-html, body, button, input, select, textarea {
+
+html,
+body,
+button,
+input,
+select,
+textarea {
   font-family: var(--jhk-font-interface);
   font-kerning: normal;
   font-feature-settings: "kern" 1, "liga" 0;
@@ -309,6 +315,7 @@ html, body, button, input, select, textarea {
   width: 899px;
   height: 1646px;
 }
+
 #machine-image {
   display: block;
   width: 899px;
@@ -324,6 +331,7 @@ html, body, button, input, select, textarea {
   width: 549.18px;
   height: 431.25px;
 }
+
 #screen-content {
   width: 238px;
   height: 177px;
@@ -331,6 +339,7 @@ html, body, button, input, select, textarea {
   transform: scale(2.307479, 2.436441);
   transform-origin: top left;
 }
+
 #screen .credit-display {
   top: 11.6px;
   right: 16.2px;
@@ -341,10 +350,12 @@ html, body, button, input, select, textarea {
 }
 
 /* Selector hit areas. */
-#products, #controls {
+#products,
+#controls {
   width: 904px;
   height: 1656px;
 }
+
 .product {
   width: 143.13px;
   height: 246.5px;
@@ -355,57 +366,110 @@ html, body, button, input, select, textarea {
   box-shadow:
     inset 0 0 13px rgba(0, 0, 0, .45),
     0 2px 5px rgba(0, 0, 0, .20);
-  color: rgba(235,235,235,.82);
+  color: rgba(235, 235, 235, .82);
   font-family: var(--jhk-font-mono);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: .08em;
-  text-shadow: 0 0 5px rgba(255,255,255,.25);
+  text-shadow: 0 0 5px rgba(255, 255, 255, .25);
 }
+
 .product::before {
   left: 14px;
   width: 7px;
   height: 7px;
 }
+
 .product:hover,
 .product:focus-visible,
 .product:active {
-  background: rgba(0,0,0,.55);
+  background: rgba(0, 0, 0, .55);
   color: #fff;
   box-shadow:
-    inset 0 0 13px rgba(0,0,0,.55),
-    0 0 8px rgba(255,255,255,.10);
+    inset 0 0 13px rgba(0, 0, 0, .55),
+    0 0 8px rgba(255, 255, 255, .10);
 }
-#video { left: 80.44px; top: 630.5px; width: 143.13px; height: 246.5px; }
-#photo { left: 239.44px; top: 630.5px; width: 143.13px; height: 246.5px; }
-#note { left: 398.44px; top: 630.5px; width: 143.13px; height: 246.5px; }
-#yokai { left: 557.44px; top: 630.5px; width: 143.13px; height: 246.5px; }
-#music { left: 81.44px; top: 951.5px; width: 143.13px; height: 246.5px; }
-#sound { left: 240.44px; top: 951.5px; width: 143.13px; height: 246.5px; }
-#text { left: 399.44px; top: 951.5px; width: 143.13px; height: 246.5px; }
-#other { left: 558.44px; top: 951.5px; width: 143.13px; height: 246.5px; }
+
+#video {
+  left: 80.44px;
+  top: 630.5px;
+  width: 143.13px;
+  height: 246.5px;
+}
+
+#photo {
+  left: 239.44px;
+  top: 630.5px;
+  width: 143.13px;
+  height: 246.5px;
+}
+
+#note {
+  left: 398.44px;
+  top: 630.5px;
+  width: 143.13px;
+  height: 246.5px;
+}
+
+#yokai {
+  left: 557.44px;
+  top: 630.5px;
+  width: 143.13px;
+  height: 246.5px;
+}
+
+#music {
+  left: 81.44px;
+  top: 951.5px;
+  width: 143.13px;
+  height: 246.5px;
+}
+
+#sound {
+  left: 240.44px;
+  top: 951.5px;
+  width: 143.13px;
+  height: 246.5px;
+}
+
+#text {
+  left: 399.44px;
+  top: 951.5px;
+  width: 143.13px;
+  height: 246.5px;
+}
+
+#other {
+  left: 558.44px;
+  top: 951.5px;
+  width: 143.13px;
+  height: 246.5px;
+}
 
 /* COIN and HOME hit areas. */
 .machine-control {
   border: 0;
   background: transparent;
-  color: rgba(235,235,235,.82);
+  color: rgba(235, 235, 235, .82);
   font-family: var(--jhk-font-mono);
   font-size: 14px;
-  text-shadow: 0 1px 4px rgba(0,0,0,.9);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .9);
 }
+
 #coin-button {
   left: 776.12px;
   top: 774.88px;
   width: 62.76px;
   height: 60.24px;
 }
+
 #home-button {
   left: 750.1px;
   top: 1234.22px;
   width: 114.8px;
   height: 73.57px;
 }
+
 #memory-button {
   left: 174.92px;
   top: 1354.35px;
@@ -417,26 +481,38 @@ html, body, button, input, select, textarea {
   font-family: var(--jhk-font-mono);
   font-size: 14px;
   letter-spacing: .14em;
-  color: rgba(220,220,220,.6);
+  color: rgba(220, 220, 220, .6);
 }
+
 #memory-button:hover,
 #memory-button:focus-visible {
   background: rgba(0, 0, 0, .10);
   border-color: transparent;
   box-shadow: none;
-  color: rgba(245,245,245,.9);
+  color: rgba(245, 245, 245, .9);
 }
+
 .boot-japanese {
   font-family: var(--jhk-font-japanese-dot) !important;
 }
-.boot-title, .boot-subtitle, .boot-loading,
-.archive, .archive-item, .archive-title, .archive-status {
+
+.boot-title,
+.boot-subtitle,
+.boot-loading,
+.archive,
+.archive-item,
+.archive-title,
+.archive-status {
   font-family: var(--jhk-font-mono);
 }
 
 /* Reduced motion. */
 @media (prefers-reduced-motion: reduce) {
-  .boot, .boot-loading { animation: none !important; }
+
+  .boot,
+  .boot-loading {
+    animation: none !important;
+  }
 }
 
 /* CRT home typography. */

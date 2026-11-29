@@ -620,7 +620,10 @@
 }
 
 /* Credits and focus states. */
-#artifact-close { width: 44px; height: 44px; }
+#artifact-close {
+  width: 44px;
+  height: 44px;
+}
 
 .credit-display {
   position: absolute;
@@ -1132,9 +1135,9 @@ select {
   -webkit-overflow-scrolling: touch;
 }
 
-  .artifact-window {
-    padding-bottom: calc(15px + env(safe-area-inset-bottom));
-  }
+.artifact-window {
+  padding-bottom: calc(15px + env(safe-area-inset-bottom));
+}
 }
 
 @media(orientation:landscape) and (max-height:620px) {
@@ -1194,7 +1197,7 @@ select {
   margin: 6px auto 0;
 }
 
-.home-boot .home-actions > button:not(.home-audio) {
+.home-boot .home-actions>button:not(.home-audio) {
   min-width: 0;
   height: 26px;
   min-height: 26px;
@@ -1207,8 +1210,8 @@ select {
   cursor: pointer;
 }
 
-.home-boot .home-actions > button:not(.home-audio):hover,
-.home-boot .home-actions > button:not(.home-audio):focus-visible {
+.home-boot .home-actions>button:not(.home-audio):hover,
+.home-boot .home-actions>button:not(.home-audio):focus-visible {
   border-color: var(--jhk-text);
   background: var(--jhk-panel-hover);
 }
@@ -1247,8 +1250,13 @@ select {
   stroke: none;
 }
 
-.sound-switch-icon .sound-wave { display: block; }
-.sound-switch-icon .sound-muted { display: none; }
+.sound-switch-icon .sound-wave {
+  display: block;
+}
+
+.sound-switch-icon .sound-muted {
+  display: none;
+}
 
 .home-boot .home-actions .home-audio[data-muted="true"] {
   color: var(--jhk-text-muted);

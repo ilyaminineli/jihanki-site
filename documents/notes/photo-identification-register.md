@@ -40,6 +40,7 @@ The map remains schematic. No GPS coordinates, exact road traces, private accomm
 The five-storey pagoda photographs and the Fuji / near-full-Moon / town-light views form one coherent group. The 26 July daily note records the night drive to Arakura Shrine, the empty mountain setting, the view of Fuji and the lights of towns below, and train sounds heard from the mountain. The distinctive pagoda is Chureito at Arakurayama Sengen Park. The earlier Eli night image (`photo-13`) shows the same Fuji / Moon / torii viewpoint and is now connected to the same place.
 
 Sources:
+
 - [Fujiyoshida Tourist Guide — Arakurayama Sengen Park and Chureito Pagoda](https://en.fujiyoshida.net/spot/index.php?p=12)
 - [Fujiyoshida Tourist Guide — Arakura Fuji Sengen Shrine](https://en.fujiyoshida.net/spot/index.php?p=27)
 
@@ -79,6 +80,7 @@ The 26 July daily note records a visit to the Kawaguchiko Retro Toys Museum and 
 The lake-view room (`photo-80`) may be connected with the Saiko residency, but no building name or exact location is confirmed.
 
 Source:
+
 - [Fuji Five Lakes Tourist Federation — Kawaguchiko Nostalgic Toys Museum](https://www.mt-fuji.gr.jp/en/art-museum/)
 
 ### Kawaguchiko Automobile Museum / Flight Hall, Narusawa
@@ -88,6 +90,7 @@ Source:
 The 3 August note’s generic phrase “Museum of Military Aircraft” is too broad. The outdoor aircraft photograph contains identifiable JASDF airframe markings that match aircraft documented at the Kawaguchiko Automobile Museum’s aviation collection / Flight Hall in Narusawa. The archive now uses the more specific venue and retains the source date. The displayed aircraft should be treated as preserved collection objects; the photo does not establish the full exhibition layout or a particular indoor gallery.
 
 Sources:
+
 - [Kawaguchiko Automobile Museum / Flight Hall visitor information](https://www.j-hangarspace.jp/aviation-museums)
 - [Aircraft collection and location notes](https://wrecks.hatenablog.com/entry/2021/04/25/222231)
 
@@ -104,6 +107,7 @@ The LUMINE 2 frontage and highway buses identify the scene as the Shinjuku Stati
 Kyoto Tower is visible behind the riverside buildings, and the photograph shows the city river and birds. This is identified as the Kamo River (Kamogawa), Kyoto. It is now connected to the August regional road-trip chapter rather than being indexed as generic Kyoto scenery.
 
 Source:
+
 - [Kamo River and Kyoto Tower photograph](https://commons.wikimedia.org/wiki/File:Kamo_River_and_Kyoto_Tower.jpg)
 
 ### Jihanki: machine, telephone, drink and night-road constellation
@@ -121,6 +125,7 @@ The exact position of each individual machine is not recorded. The photographs a
 Taki’s lantern photograph links to the five Eli images already indexed under the event. Official event material identifies the 2026 gathering at the Oishi Park special event venue on 16 August. The event is treated as one memory cluster across both photo batches, with the shared locations Oishi Park and Lake Kawaguchi.
 
 Sources:
+
 - [Official 2026 event gallery](https://www.town.fujikawaguchiko.lg.jp/upload/file/Coco_/COCO_2026.pdf)
 - [Event announcement and venue information](https://www.at-s.com/event/article/1850880)
 
@@ -161,7 +166,6 @@ The following photographs are now described and grouped, but not assigned a spec
 
 Keep confirmed places and relationships linked to their source records. Leave regional and unresolved locations approximate. Update this register only when new evidence or traveller confirmation changes an identification.
 
-
 ## Supplemental photo review
 
 The `addition_3` images are indexed as `photo-141`–`photo-172`; `addition_4` as `photo-173`–`photo-202`. The archive contains 202 unique Japan photo records across 203 source files. The source-aware addition_3 identifications and the unresolved-identification register is maintained separately:
@@ -170,6 +174,7 @@ The `addition_3` images are indexed as `photo-141`–`photo-172`; `addition_4` a
 - [Unresolved photo identifications](../research/photo-identification/unresolved-photo-identifications-2026-11-27.md)
 
 Cross-collection recheck:
+
 - `photo-137` (`taki_photos (62).png`) is now a strong visual match to Genko-an’s paired round and square windows.
 - `photo-06` (`taki_photos (35).png`) is tentatively related to the foggy lookout photographs `photo-170`–`photo-171`; the shared viewpoint remains unconfirmed.
 - `photo-135` (`taki_photos (60).png`) may show a Lake Kawaguchi sightseeing-boat landing, but the sign wording alone does not prove the lake.
@@ -183,7 +188,6 @@ Confirmed or strongly identifiable places include Fujisan Dragon Tower / Tagonou
 The Yamanashi forest marker (`photo-160`) bears the words 環境庁 (Environment Agency) and 山梨県 (Yamanashi Prefecture). The separate sign in `photo-162` names 横沢砂防堰堤 (Yokosawa Sabo Erosion-Control Structure) and Yamanashi Prefecture’s Tsuru Construction Office. The inscribed stone and reservoir remain unidentified. The foggy lookout (`photo-170`–`photo-171`) was later confirmed as Gokodai / Mount Ashiwada; the shrine approach, traditional roofed building, night torii and several urban infrastructure images also retain explicit uncertainty.
 
 The earlier “room of game memories” record (`photo-22`) is corrected to **Banbutsu Sōzō-bō**, the Kyoto shop 万物創造房. It is not a nostalgic-toys museum.
-
 
 ## Traveller identification update — 27 November 2026
 
@@ -210,7 +214,6 @@ The following corrections supersede earlier unresolved or tentative descriptions
 
 These are locality-level or regional associations where stated, not surveyed GPS pins or measured routes.
 
-
 ## Addition_4 — 30 newly catalogued photographs
 
 The `addition_4` folder is indexed as `photo-173`–`photo-202`. The batch adds Fugaku Wind Cave, Saiko East Gate, the Haneda–Shinjuku ticket, Tagonoura Port, Mt. Fuji Panoramic Ropeway, Kadoya Shoten, Osaka Castle and CRYSTA Nagahori. Unknown urban, transport, tunnel, arcade, waterfront and roadside frames remain deliberately unplaced.
@@ -220,7 +223,6 @@ The fireworks photographs `addition_4 (7).jpg` and `addition_4 (8).jpg` show the
 The visitor-book page `addition_4 (20).jpg` is dated 8 August 2026 and signed `エリ＆タキスマナ` (Eli & Takismana). The traveller later confirmed it as the Genko-an guestbook.
 
 See [Addition_4 photo intake](../research/photo-intake/photo-intake-2026-11-27-addition-4.md), [Unresolved photo identifications](../research/photo-identification/unresolved-photo-identifications-2026-11-27.md) and [DYNAKYRIS companion fieldnotes](./dynakyris-japan-corroborations-2026-11-27.md).
-
 
 ## Addition_4 — traveller confirmations, 27 November 2026
 
@@ -233,7 +235,6 @@ The Satyam history is corrected in the 3 August field note: Satyam 1 and the Sat
 The 49 photographs supplied in `addition_5.zip` on 27 November 2026 were already present in the repository's `media/photo/photos_from_japan/addition_5/` folder. They are now included in the media manifest and individually indexed as `photo-203`–`photo-251`. Their filename-by-filename register and traveller corrections are preserved in [Addition_5 — Japan photo intake](../research/photo-intake/photo-intake-2026-11-27-addition-5.md).
 
 Confirmed cross-collection links include Uno-Misaki Tunnel and its audiovisual work; Shiki and the existing `Shiki` video / sound takes; the first Saiko-area summit outing; the Kawaguchiko Retro Toys and Music Forest museums; the 31 July Gakupo birthday preparation; the Mount Fuji ascent; the first Tokyo / Shinjuku / Akihabara visit; Kyoto bus-stop details; the Takismana Nintendo DS music interface; McDonald's 139 Fujiyoshida; and the Miyukihama / Odawara photographs.
-
 
 ## Complete companion accounts — Katori and Mount Fuji
 

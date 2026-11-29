@@ -4,9 +4,8 @@ This register lists unresolved location, event and sequence details across the J
 
 ## Competing location and sequence candidates
 
-
-
 ### Night castle sequence — Osaka Castle or Ueno Castle?
+
 - **eli_photos (5).jpg** — photo-78, white castle above the night water.
 - **taki_photos (3).png** — photo-93, castle walls reflected after dark.
 - **taki_photos (4).png** — photo-94, castle roofline above the moat.
@@ -15,6 +14,7 @@ This register lists unresolved location, event and sequence details across the J
 You confirmed the newer nighttime castle pair **addition_3 (27).jpg** and **addition_3 (32).jpg** as Ueno Castle (Iga-Ueno). These older four frames remain unallocated between the two confirmed castle visits. Open point: separate the older frames by visit. The newer pair is confirmed as Ueno Castle.
 
 ### Foggy lookout — are these one place?
+
 - **taki_photos (35).png** — photo-06, figure and benches in fog.
 - **addition_3 (30).jpg** — photo-170, raised timber platform in fog.
 - **addition_3 (31).jpg** — photo-171, benches facing a cloud-filled valley.
@@ -22,6 +22,7 @@ You confirmed the newer nighttime castle pair **addition_3 (27).jpg** and **addi
 The resemblance is strong enough to cross-link them tentatively, but I cannot confirm that they are the same viewpoint. Open point: confirm whether these images show the same viewpoint or separate outings.
 
 ### Saiko ridge / timber lookout
+
 - **taki_photos (47).png** — photo-127, small wooden shelter in a green clearing.
 - **taki_photos (51).png** — photo-128, multi-level timber tower.
 - **taki_photos (53).png** — photo-130, stairs to the same tower.
@@ -29,6 +30,7 @@ The resemblance is strong enough to cross-link them tentatively, but I cannot co
 These fit the 27 July Saiko ridge / Manyōshū hiking chapter, but the exact named viewpoint is not established. Open point: identify the tower. Koyodai, Sankodai and Mount Ashiwada remain candidate locations.
 
 ### Lakeside and boat-pier images
+
 - **eli_photos (7).jpg** — photo-80, room with bicycles and a broad view over a lake; possibly the Lake Saiko residency/accommodation area. Open point: identify the building.
 - **taki_photos (44).png** — photo-124, boats on a quiet lake.
 - **taki_photos (58).png** — photo-134, town and lake from a high viewpoint.
@@ -39,6 +41,7 @@ These fit the 27 July Saiko ridge / Manyōshū hiking chapter, but the exact nam
 The pier in photo-135 resembles Lake Kawaguchi sightseeing-boat piers, but that sign wording is generic. Open point: confirm the pier location and identify the other lake views.
 
 ### Coast / harbour / ship installation
+
 - **taki_photos (1).png** — photo-91, stormy shore.
 - **taki_photos (2).png** — photo-92, red beacon at the end of a jetty.
 - **taki_photos (56).png** — photo-133, ship installation beside a rope-fenced waterfront.
@@ -46,6 +49,7 @@ The pier in photo-135 resembles Lake Kawaguchi sightseeing-boat piers, but that 
 Open point: determine whether the three photographs belong to one coastal outing.
 
 ### Restaurant, forest and water sequence
+
 - **addition_3 (29).jpg** — photo-169, McDonald’s meal with Mount Fuji visible through the window. Open point: identify the branch or town. This was later confirmed as McDonald’s 139 Fujiyoshida.
 - **addition_3 (20).jpg** — photo-160, Environment Agency / Yamanashi Prefecture forest marker.
 - **addition_3 (21).jpg** — photo-161, inscribed stone in the forest.
@@ -59,6 +63,7 @@ Open point: determine whether the Yamanashi images belong to one outing and iden
 No exact venue, road, station, shrine, hotel or town is supported for these entries.
 
 ### Unnamed shrines, temple approaches and ritual objects
+
 - **taki_photos (7).png** — photo-09, torii beside a water feature and road mirror.
 - **taki_photos (48).png** — photo-11, red torii after dusk.
 - **taki_photos (21).png** — photo-12, large shrine bell.
@@ -70,6 +75,7 @@ No exact venue, road, station, shrine, hotel or town is supported for these entr
 - **addition_3 (4).jpg** — photo-144, red torii beside a night road.
 
 ### Forest buildings, roads, stations and transport
+
 - **taki_photos (16).png** — photo-05, derelict hut above a forest path.
 - **taki_photos (57).png** — photo-08, old building against a forest wall.
 - **eli_photos (4).jpg** — photo-17, empty station platform.
@@ -89,6 +95,7 @@ No exact venue, road, station, shrine, hotel or town is supported for these entr
 - **addition_3 (28).jpg** — photo-168, rain-slicked intersection.
 
 ### Shops, accommodation, retail and machines
+
 - **addition_1 (6).jpg** — photo-29, old shop counter and mechanical register.
 - **addition_1 (7).jpg** — photo-30, Saizeriya and Kappa Sushi signs; town unknown.
 - **addition_1 (19).jpg** — photo-42, hotel corridor.
@@ -116,6 +123,7 @@ No exact venue, road, station, shrine, hotel or town is supported for these entr
 - **taki_photos (66).png** — photo-23, self-published CDs and cassette display; venue unknown.
 
 ### Early Jihanki / carried objects / roadside finds
+
 - **eli_photos (18).jpg** — photo-01, vending machine glow at night; exact machine/site unknown.
 - **taki_photos (24).png** — photo-02, single machine beneath a shelter; site unknown.
 - **taki_photos (49).png** — photo-03, phone booth and vending machine; site unknown.
@@ -126,6 +134,7 @@ No exact venue, road, station, shrine, hotel or town is supported for these entr
 - **taki_photos (55).png** — photo-132, flowers beside a roadside rest area; rest area unknown.
 
 ### Water, flowers, industry and festival displays
+
 - **eli_photos (21).jpg** — photo-90, industrial stacks and steam over a waterway.
 - **taki_photos (52).png** — photo-129, second view of the same industrial waterway; facility and city unknown.
 - **taki_photos (25).png** — photo-108, rain-darkened street seen through a car windscreen.
@@ -165,9 +174,6 @@ No exact venue, road, station, shrine, hotel or town is supported for these entr
 - photo-135 (taki_photos (60).png) is recorded as a possible Lake Kawaguchi boat-pier scene, not a confirmed lake attribution.
 - The older castle photographs remain unresolved individually; the newer night keep / approach pair is confirmed as Ueno Castle.
 
-
-
-
 ## Traveller-confirmed identifications — 27 November 2026
 
 These identifications supersede the earlier candidate descriptions. Uncertain exact positions remain unresolved.
@@ -190,11 +196,11 @@ These identifications supersede the earlier candidate descriptions. Uncertain ex
 - `addition_3 (22).jpg` (photo-162): Yokosawa Sabo near Lake Saiko / nearest mountain; exact position unknown.
 
 ## Still worth resolving
+
 - `taki_photos (35).png` (photo-06): foggy figure / timber lookout; do not assume it is either Gokodai or Satyam 1.
 - `addition_3 (20).jpg`–`(23).jpg` (photo-160–163): forest marker and reservoir still lack exact site names; photo-162 is broadly near Lake Saiko.
 - Remaining upper Mount Fuji photos have no summit station beyond broad ascent context.
 - Other thematic images and the twelve anonymous source pins remain open only where the files provide no stronger place evidence.
-
 
 ## Addition 4 — confirmed identifications and open details
 

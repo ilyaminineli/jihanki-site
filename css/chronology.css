@@ -438,7 +438,7 @@
 }
 
 @media(max-width:620px) {
-.temporal-nav button {
+  .temporal-nav button {
     font-size: 11px;
   }
 
@@ -504,7 +504,7 @@
 }
 
 @media(max-width:360px) {
-.temporal-lead-grid {
+  .temporal-lead-grid {
     grid-template-columns: 1fr;
   }
 
@@ -524,7 +524,7 @@
 }
 
 @media(prefers-reduced-motion:reduce) {
-.temporal-record-media img {
+  .temporal-record-media img {
     transition: none;
   }
 }

@@ -169,17 +169,17 @@ const DAILY_NOTES = [
     "file": "documents/notes/daily/2026-08-03.md"
   },
   {
-    "id":"person-koba-san",
-    "title":"Koba-san — local guide and friend",
-    "date":"2026",
-    "type":"text",
-    "category":"notes",
-    "author":"archive",
-    "project":"japan-expedition",
-    "group":"PEOPLE / LOCAL CONNECTIONS",
-    "description":"Local guide and friend who welcomed the travellers near Lake Saiko, shared a regional map and cultural recommendations, and later drove them to the former Kamikuishiki area.",
-    "file":"documents/notes/daily/2026-07-23.md",
-    "metadata":{"locations":["Lake Saiko","Satyam 1"],"related":["daily-2026-07-23","daily-2026-08-03"]}
+    "id": "person-koba-san",
+    "title": "Koba-san — local guide and friend",
+    "date": "2026",
+    "type": "text",
+    "category": "notes",
+    "author": "archive",
+    "project": "japan-expedition",
+    "group": "PEOPLE / LOCAL CONNECTIONS",
+    "description": "Local guide and friend who welcomed the travellers near Lake Saiko, shared a regional map and cultural recommendations, and later drove them to the former Kamikuishiki area.",
+    "file": "documents/notes/daily/2026-07-23.md",
+    "metadata": { "locations": ["Lake Saiko", "Satyam 1"], "related": ["daily-2026-07-23", "daily-2026-08-03"] }
 
   }
 ];
@@ -337,8 +337,8 @@ const UTAU_ARCHIVE = [
     "description": "Takismana's earlier voicebank, included as part of the connected project archive. The artist page and UTAU wiki references provide further information.",
     "url": "https://visingers.github.io/Julia-Baranyuk/Takismana/"
   },
-  
-  
+
+
 
 ];
 const ARCHIVE = {
@@ -3822,7 +3822,7 @@ const ARCHIVE = {
       "group": "Odawara / Miyukihama",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (30).jpg",
       "description": "A wet night crossing and school-front sign near Miyukihama, Odawara. The school name is lost in the photograph.",
-      "metadata": {"locations":["Miyukihama","Odawara"],"related":["photo-247","photo-250"]}
+      "metadata": { "locations": ["Miyukihama", "Odawara"], "related": ["photo-247", "photo-250"] }
     },
     {
       "id": "photo-203",
@@ -4629,7 +4629,7 @@ const ARCHIVE = {
       "group": "Odawara / Miyukihama",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (45).jpg",
       "description": "A residential street near Miyukihama, Odawara. The exact street is not identified.",
-      "metadata": {"locations":["Miyukihama","Odawara"],"related":["photo-202","photo-250"]}
+      "metadata": { "locations": ["Miyukihama", "Odawara"], "related": ["photo-202", "photo-250"] }
     },
     {
       "id": "photo-248",
@@ -4680,7 +4680,7 @@ const ARCHIVE = {
       "group": "Odawara / Miyukihama",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (48).jpg",
       "description": "A wooden MIYUKI BEACH sign from the Miyukihama outing in Odawara.",
-      "metadata": {"locations":["Miyukihama","Odawara"],"related":["photo-202","photo-247"]}
+      "metadata": { "locations": ["Miyukihama", "Odawara"], "related": ["photo-202", "photo-247"] }
     },
     {
       "id": "photo-251",
@@ -5161,7 +5161,7 @@ const ARCHIVE = {
       "description": "A dated chapter from the 2026 Japan journey.",
       "file": "documents/notes/daily/2026-07-29.md"
     },
-{
+    {
       "id": "daily-2026-07-31",
       "title": "GAKUPO BIRTHDAY",
       "date": "2026-07-31",

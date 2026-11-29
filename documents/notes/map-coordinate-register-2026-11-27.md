@@ -1,4 +1,5 @@
 # Japan geographic map coordinate register
+
 **Updated:** 27 November 2026
 
 The geographic map uses the traveller-supplied `japan.svg` as its base. The file contains 47 prefecture paths and carries the MapSVG geographic extent:
@@ -21,7 +22,7 @@ Marker size and style show the precision class. The index below the map remains 
 ## Deliberately approximate anchors
 
 | Map label | Current anchor | Why it remains approximate |
-|---|---:|---|
+| --- | ---: | --- |
 | First summit near Saiko | 35.4990, 138.6810 | Traveller-confirmed outing area only. The Mount Ashiwada / Koyodai direction sign is contextual evidence, not proof of the summit reached or exact trail. |
 | Satyam 1 | 35.4450, 138.5850 | Former Kamikuishiki area connected with Koba-san's 3 August visit; no exact compound coordinate is asserted. |
 | Uno-Misaki Tunnel | 35.4660, 138.6020 | Regional anchor for the named tunnel memory; not a surveyed entrance coordinate. |

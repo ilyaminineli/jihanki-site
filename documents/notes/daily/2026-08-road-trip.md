@@ -27,6 +27,7 @@ Sources: [Japan National Tourism Organization — Genko-an](https://www.japan.tr
 ### Genko-an guestbook — 8 August 2026
 
 The photograph `addition_4 (20).jpg` (`photo-192`) is confirmed as Genko-an's guestbook. The page is dated 8 August 2026, and the lower entry is signed `エリ＆タキスマナ` (Eli & Takismana). It belongs with the Genko-an courtyard, engawa and tatami photographs `photo-151`–`photo-153` and the earlier round-window photograph `photo-137`.
+
 - [Kyoto Travel — Genko-an Temple](https://kyoto.travel/en/destinations/genkoan-temple/)
 - [Kyoto Travel — Kinkaku-ji Temple](https://kyoto.travel/en/destinations/kinkakuji-temple-the-golden-pavilion/)
 
@@ -42,25 +43,3 @@ The traveller confirms the nighttime keep and approach photographs in `addition_
 ## Return to Kawaguchiko
 
 The journey returned to Kawaguchiko by car. No precise departure times, motorway sequence, stops, overnight schedule or mileage are reconstructed here because the available public-facing source does not establish them.
-
-## Additional Osaka urban context — CRYSTA Nagahori
-
-The new photograph `addition_4 (29).jpg` reads `CRYSTA 長堀` and `南5エレベーター`, identifying the South 5 elevator inside **CRYSTA Nagahori**, the underground mall directly connected to Shinsaibashi and Nagahoribashi stations. [Official CRYSTA Nagahori access information](https://global.crystaweb.jp/en/access/).
-
-## Addition_5 — further Kyoto locality details
-
-The traveller identifies:
-
-- `addition_5 (32).jpg` as the **Kitaoji Shinmachi (北大路新町) bus stop** in Kyoto.
-- `addition_5 (34).jpg` as a sticker photographed near a bus stop in Kyoto. Its exact stop and wording remain unknown; it is not assumed to be the same physical stop as `(32)`.
-
-These photographs add a second, smaller layer of street-level memory to the Kyoto journey.
-
-## Addition_5 — Kyoto and Osaka urban details
-
-Two traveller-confirmed photographs add small-scale context to the Kansai journey:
-
-- `addition_5 (32).jpg` identifies the **Kitaoji Shinmachi (北大路新町) bus stop** in Kyoto. It connects to the same local area already represented by `photo-193`.
-- `addition_5 (47).jpg` shows a poster photographed in an **Osaka underground parking lot near Shinsaibashi**. Its slogan reads `地球にやさしく、自分にきびしく！` — “Be kind to the Earth, be strict with yourself!” It is related at neighbourhood / scene level to the existing Shinsaibashi underground-parking photograph `photo-198`, but the archive does not claim that both images show the exact same car park.
-
-`addition_5 (44).jpg` separately documents a Nintendo DS music interface used by Takismana for music and a live event already represented in the archive. The exact event record remains to be matched; it should not be confused with the Osaka parking photograph.
