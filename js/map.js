@@ -111,7 +111,8 @@
     "Fuji Five Lakes", "Shinjuku", "Oishi Park", "Shizuoka",
     "Fujisan Dragon Tower", "Tagonoura Minato Park", "Kawaguchiko Motor and Aviation Museum",
     "Kawaguchiko Museum of Art", "Lake Motosuko", "Harajuku", "Takeshita-dori", "Shibuya",
-    "Nipponbashi", "Katori Jingu", "Ueno Castle (Iga-Ueno)", "Koyodai", "Banbutsu Sōzō-bō"
+    "Nipponbashi", "Katori Jingu", "Ueno Castle (Iga-Ueno)", "Koyodai", "Banbutsu Sōzō-bō",
+    "Kinkaku-ji", "Japan Kanji Museum & Library"
   ]);
   const surfacePoint = name => {
     const value = GEO_COORDS[name];
@@ -163,7 +164,7 @@
   // the schematic. Keep them in the full index, but avoid drawing stacked pins.
   const DETAIL_ONLY = new Set([
     "PICA Fuji Saiko", "Tokyo Skytree", "Sumida Ward", "McDonald’s 139 Fujiyoshida", "Mt Fuji Station", "Otsuki–Fujiyoshida junction", "Yokosawa Sabo", "Kamikuishiki", "Mount Ashiwada", "Fujikawaguchiko",
-    "Kinkaku-ji", "Japan Kanji Museum & Library", "Kanji Museum", "Tenjoyama", "Tagonoura Port", "Kadoya Shoten", "Shinsaibashi", "CRYSTA Nagahori", "Kamikuishiki", "Senbon Kitaoji", "Kitaoji Shinmachi", "Demachiyanagi", "Sanjo", "Otsu", "Odawara", "Onsen Yurari"
+    "Kanji Museum", "Tenjoyama", "Tagonoura Port", "Kadoya Shoten", "Shinsaibashi", "CRYSTA Nagahori", "Kamikuishiki", "Senbon Kitaoji", "Kitaoji Shinmachi", "Demachiyanagi", "Sanjo", "Otsu", "Odawara", "Onsen Yurari"
   ]);
   function geographicLines(places) {
     const names = new Set(places.map(place => place.name));
