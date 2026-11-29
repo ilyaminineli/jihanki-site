@@ -1,0 +1,1256 @@
+{
+  "schemaVersion": 1,
+  "description": "Canonical structured long-form archive content. The same JSON powers the archive reader and full-text search; Markdown source files are not runtime dependencies after migration.",
+  "documents": [
+    {
+      "id": "fuji-six-yokai",
+      "title": "富士山六体妖怪 / The Six Great Yōkai of Fuji",
+      "documentType": "creative-work",
+      "date": "2026",
+      "status": "published",
+      "languages": [
+        "ja",
+        "en"
+      ],
+      "projectId": "fuji-six-yokai-video",
+      "recordIds": [
+        "fuji-six-yokai-document",
+        "fuji-six-yokai-video"
+      ],
+      "tags": [
+        "Mount Fuji",
+        "yōkai",
+        "fiction",
+        "Japanese folklore homage",
+        "video script"
+      ],
+      "fictionStatus": "fictional",
+      "fictionNotice": "The six beings, attributed traditions and supporting documents are creative inventions, not historical folklore or real source traditions.",
+      "credits": [
+        {
+          "role": "Project, illustration, editing and script",
+          "name": "Ilya Minin (Eli)"
+        },
+        {
+          "role": "Audio",
+          "name": "Pos Eugene (friend)"
+        }
+      ],
+      "sourceDocuments": [
+        {
+          "path": "documents/yokai/fuji-six-yokai.md",
+          "gitBlobSha": "956dcbb9f62738011c00ea43ff99b1982f58a6a6",
+          "role": "creative archive text"
+        },
+        {
+          "path": "documents/scripts/fuji-six-yokai-script.md",
+          "gitBlobSha": "33a952aff43a0c7e21d41f5a12dc34da75fe5cc5",
+          "role": "video script; repeated opening and six-being list consolidated into shared fragments"
+        }
+      ],
+      "sharedFragments": {
+        "opening": [
+          {
+            "type": "paragraph",
+            "text": "富士山には、古くから「六大妖怪」が棲んでいる――。"
+          },
+          {
+            "type": "paragraph",
+            "text": "山麓に残る口伝や古い記録をもとに、\n富士山周辺に伝わるとされる六体の妖怪を紹介します。"
+          }
+        ],
+        "sixBeings": [
+          {
+            "type": "list",
+            "ordered": true,
+            "items": [
+              "上葉山",
+              "水好鬼",
+              "須賀山",
+              "江花師",
+              "下津賀",
+              "保外神"
+            ]
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "creative-archive-text",
+          "title": "Creative archive text",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "富士山には、古くから「六大妖怪」が棲んでいる――。\n\n山麓に残る口伝や古い記録をもとに、\n富士山周辺に伝わるとされる六体の妖怪を紹介します。"
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "六体"
+            },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "上葉山",
+                "水好鬼",
+                "須賀山",
+                "江花師",
+                "下津賀",
+                "保外神"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Archive note"
+            },
+            {
+              "type": "paragraph",
+              "text": "この資料に登場する妖怪・伝承・文献は創作です。\n\n実在する民間伝承や歴史資料ではありません。"
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Project context"
+            },
+            {
+              "type": "paragraph",
+              "text": "A yōkai could also be a vending machine glowing alone in the forest, a cave with sacred water, a forgotten field, a cloud of mist above Fuji, or a place where something happened but only the landscape remains."
+            },
+            {
+              "type": "paragraph",
+              "text": "The yōkai were not found.\n\nThey were gradually created."
+            }
+          ]
+        },
+        {
+          "id": "video-script",
+          "title": "Video script",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Project: Ilya Minin (Eli)\nAudio: Pos Eugene (friend)\nIllustration, editing and script: Ilya Minin (Eli)"
+            },
+            {
+              "type": "paragraph",
+              "text": "The opening narration and six-being list below are shared with the creative archive text above."
+            },
+            {
+              "type": "include-fragment",
+              "fragmentId": "opening"
+            },
+            {
+              "type": "include-fragment",
+              "fragmentId": "sixBeings"
+            },
+            {
+              "type": "paragraph",
+              "text": "この動画は、日本の妖怪伝承や怪談番組へのオマージュとして制作した創作作品です。"
+            },
+            {
+              "type": "paragraph",
+              "text": "※本動画に登場する妖怪・伝承・文献は創作です。\n実在する民間伝承や歴史資料ではありません。"
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "six-yokai-fiction-status",
+          "statement": "The six yōkai, attributed traditions and supporting documents are fictional inventions, not historical folklore.",
+          "status": "explicit-editorial-disclaimer",
+          "sourceDocumentPaths": [
+            "documents/yokai/fuji-six-yokai.md",
+            "documents/scripts/fuji-six-yokai-script.md"
+          ]
+        }
+      ],
+      "citations": []
+    },
+    {
+      "id": "aokigahara-pentalogy",
+      "title": "AOKIGAHARA / FUJI SONIC PI — Procedural Ambient Pentalogy",
+      "documentType": "project-dossier",
+      "date": "2026",
+      "status": "evolving",
+      "languages": [
+        "en"
+      ],
+      "projectId": "aokigahara-pentalogy",
+      "recordIds": [
+        "aokigahara-pentalogy",
+        "aokigahara-01-fujisan",
+        "aokigahara-02-aokigahara",
+        "aokigahara-03-saiko",
+        "aokigahara-04-village"
+      ],
+      "tags": [
+        "Aokigahara",
+        "Fuji Sonic Pi",
+        "procedural ambient",
+        "Sonic Pi",
+        "memory",
+        "ritual",
+        "Kagura Machine",
+        "five environments"
+      ],
+      "sourceDocuments": [
+        {
+          "path": "documents/projects/aokigahara.md",
+          "gitBlobSha": "cb941811a6a9c1a15e431c6606c5dffa86afb73b",
+          "role": "full project dossier; canonical content"
+        },
+        {
+          "path": "documents/projects/fuji-sonicpi.md",
+          "gitBlobSha": "2168302c8cf0048fa861d306b1c2c0520639d9f6",
+          "role": "historical pointer only; no unique project prose"
+        }
+      ],
+      "cover": "media/photo/releases/aokigahara_pentalogy.jpg",
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Overview",
+          "blocks": [
+            {
+              "type": "image",
+              "alt": "Aokigahara / Fuji Sonic Pi album cover",
+              "src": "media/photo/releases/aokigahara_pentalogy.jpg"
+            },
+            {
+              "type": "paragraph",
+              "text": "**2026 / ELI / SONIC PI / ALBUM**"
+            },
+            {
+              "type": "link",
+              "label": "OPEN FULL AOKIGAHARA DOSSIER →",
+              "href": "projects/aokigahara/index.html"
+            },
+            {
+              "type": "paragraph",
+              "text": "The full interactive dossier is isolated from the JIHANKI runtime. It contains the project architecture, five environments, shared-state model, memory model, dissolution model, compositional principles and public renders."
+            },
+            {
+              "type": "paragraph",
+              "text": "The Markdown archive remains the stable text version used by JIHANKI, while the dossier page provides the richer project presentation."
+            }
+          ]
+        },
+        {
+          "id": "project-statement",
+          "title": "PROJECT STATEMENT",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "AOKIGAHARA is a procedural ambient sound system imagining the forest around Mount Fuji as a living memory."
+            },
+            {
+              "type": "paragraph",
+              "text": "The work is not designed as a fixed sequence of songs. It is built as a network of interconnected generative processes that model environmental activity, human traces, memory, ritual and mechanical repetition."
+            },
+            {
+              "type": "paragraph",
+              "text": "Musical fragments can be stored, aged, mutated and recalled. Rhythms evolve through probabilistic interactions and micro-temporal variation. Human traces can become indistinguishable from environmental sounds, while a fictional Kagura Machine continues to reconstruct a ritual after its original meaning has disappeared."
+            },
+            {
+              "type": "paragraph",
+              "text": "The work is influenced by Japanese minimalism, experimental electronic music, procedural composition, and the atmosphere of the forests and lakes around Mount Fuji."
+            },
+            {
+              "type": "quote",
+              "text": "It begins as a landscape.\nIt becomes a memory.\nIt becomes a ritual.\nIt becomes a machine.\nEventually, it forgets itself."
+            }
+          ]
+        },
+        {
+          "id": "scientific-framing",
+          "title": "SCIENTIFIC FRAMING",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The word **scientific** is used as a method of description, not as a claim that the patches are literal ecological or neurological simulations."
+            },
+            {
+              "type": "paragraph",
+              "text": "The system uses scientific concepts as compositional models:"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "**State** — the current condition of a process.",
+                "**Event** — a discrete sonic action generated when conditions allow it.",
+                "**Probability** — a control mechanism determining whether an event occurs.",
+                "**Persistence** — retention of information across successive events.",
+                "**Decay** — gradual reduction of energy, reliability or density.",
+                "**Mutation** — controlled change applied to remembered material.",
+                "**Feedback** — a process responding to the activity of another process.",
+                "**Emergence** — audible structure produced by interactions rather than by a fixed score."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The system therefore resembles a distributed dynamical model: each process has local rules, while the resulting composition is determined by interaction over time."
+            }
+          ]
+        },
+        {
+          "id": "system-flow",
+          "title": "SYSTEM FLOW",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "INITIAL CONDITIONS"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "INDEPENDENT PROCESSES"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "PROBABILISTIC EVENTS"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "STATE ACCUMULATION"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "MEMORY AND FEEDBACK"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "MUTATION AND REPETITION"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "RITUALISATION"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "DECAY AND FORGETTING"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "RESIDUAL SOUND"
+            }
+          ]
+        },
+        {
+          "id": "compositional-principles",
+          "title": "COMPOSITIONAL PRINCIPLES",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Events arise from current conditions rather than from a predetermined timeline.",
+                "Random choices remain bounded by musical, temporal and timbral rules.",
+                "Previous events influence later events.",
+                "Multi-scale time allows micro-rhythms, gestures, memories and environmental changes to operate at different rates.",
+                "Silence and low event density are active structural conditions.",
+                "No single loop completely determines the form.",
+                "The ending is generated by loss of activity rather than imposed as an external stop."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shared-state-model",
+          "title": "SHARED STATE MODEL",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "**activity** — 0.0–1.0 — current event capacity"
+            },
+            {
+              "type": "paragraph",
+              "text": "**memory_reliability** — 0.0–1.0 — probability of successful recall"
+            },
+            {
+              "type": "paragraph",
+              "text": "**instability** — 0.0–1.0 — timing and parameter drift"
+            },
+            {
+              "type": "paragraph",
+              "text": "**spectral_brightness** — 0.0–1.0 — high-frequency presence"
+            },
+            {
+              "type": "paragraph",
+              "text": "**human_presence** — 0.0–1.0 — density of human traces"
+            },
+            {
+              "type": "paragraph",
+              "text": "**ritual_intensity** — 0.0–1.0 — degree of patterned repetition"
+            },
+            {
+              "type": "paragraph",
+              "text": "**corruption** — 0.0–1.0 — deviation from remembered material"
+            },
+            {
+              "type": "paragraph",
+              "text": "**residue** — 0.0–1.0 — surviving environmental activity"
+            },
+            {
+              "type": "paragraph",
+              "text": "**dissolution** — 0.0–1.0 — degree of systemic disappearance"
+            },
+            {
+              "type": "paragraph",
+              "text": "These values are compositional controls, not real measurements."
+            }
+          ]
+        },
+        {
+          "id": "event-model",
+          "title": "EVENT MODEL",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "READ STATE"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "CALCULATE PROBABILITY"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "WAIT ACCORDING TO LOCAL TIME SCALE"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "POSSIBLY GENERATE AN EVENT"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "STORE, MODIFY OR TRANSMIT INFORMATION"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "UPDATE STATE"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "REPEAT"
+            },
+            {
+              "type": "paragraph",
+              "text": "For example, an imagined dissolution relationship can be expressed as:"
+            },
+            {
+              "type": "paragraph",
+              "text": "activity = 1 - dissolution"
+            },
+            {
+              "type": "paragraph",
+              "text": "probability = base_probability × activity"
+            },
+            {
+              "type": "paragraph",
+              "text": "interval = base_interval × (1 + dissolution × instability_factor)"
+            },
+            {
+              "type": "paragraph",
+              "text": "The equations are not intended as numerical realism. They make the intended musical behaviour explicit and reproducible."
+            }
+          ]
+        },
+        {
+          "id": "why-it-is-not-simply-random",
+          "title": "WHY IT IS NOT SIMPLY RANDOM",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Unconstrained randomness produces unrelated events."
+            },
+            {
+              "type": "paragraph",
+              "text": "AOKIGAHARA uses bounded choices, persistent state, recurrence, decay, mutation and cross-process response. The system therefore has history: the present is partly determined by what has already occurred."
+            },
+            {
+              "type": "paragraph",
+              "text": "A random generator forgets immediately."
+            },
+            {
+              "type": "paragraph",
+              "text": "AOKIGAHARA remembers imperfectly."
+            }
+          ]
+        },
+        {
+          "id": "temporal-ecology",
+          "title": "TEMPORAL ECOLOGY",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The system occupies several temporal scales:"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "milliseconds to fractions of a second — micro-timing and small deviations;",
+                "seconds — gestures, pulses and responses;",
+                "tens of seconds — phrases, echoes and ritual cycles;",
+                "minutes — memory survival, environmental change and dissolution."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "This produces a temporal ecology in which geological, biological, human and ritual times can coexist without being reduced to a common beat."
+            }
+          ]
+        },
+        {
+          "id": "the-five-environments",
+          "title": "THE FIVE ENVIRONMENTS",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "01 — FUJISAN"
+            },
+            {
+              "type": "paragraph",
+              "text": "**Geological time**"
+            },
+            {
+              "type": "paragraph",
+              "text": "Mass, pressure, long cycles and extremely slow transformation."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "02 — AOKIGAHARA"
+            },
+            {
+              "type": "paragraph",
+              "text": "**Biological time**"
+            },
+            {
+              "type": "paragraph",
+              "text": "Growth, density, decay, hidden activity and environmental memory."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "03 — SAIKO"
+            },
+            {
+              "type": "paragraph",
+              "text": "**Reflective time**"
+            },
+            {
+              "type": "paragraph",
+              "text": "Water, echoes, distance, reflection and memory returning from elsewhere."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "04 — VILLAGE"
+            },
+            {
+              "type": "paragraph",
+              "text": "**Social time**"
+            },
+            {
+              "type": "paragraph",
+              "text": "Human traces, infrastructure, mechanical repetition and abandoned routines."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "05 — SHRINE"
+            },
+            {
+              "type": "paragraph",
+              "text": "**Ritual time**"
+            },
+            {
+              "type": "paragraph",
+              "text": "Bells, recurrence, ceremony and the fictional Kagura Machine."
+            }
+          ]
+        },
+        {
+          "id": "geographic-relationship",
+          "title": "GEOGRAPHIC RELATIONSHIP",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "FUJISAN"
+            },
+            {
+              "type": "flow",
+              "text": "↓ geological time"
+            },
+            {
+              "type": "flow",
+              "text": "AOKIGAHARA ←→ SAIKO"
+            },
+            {
+              "type": "paragraph",
+              "text": "biological time     reflective time"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "VILLAGE"
+            },
+            {
+              "type": "paragraph",
+              "text": "social time"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "SHRINE"
+            },
+            {
+              "type": "paragraph",
+              "text": "ritual time"
+            },
+            {
+              "type": "paragraph",
+              "text": "The geography is real. The relationships between the sounds are fictional."
+            }
+          ]
+        },
+        {
+          "id": "memory-model",
+          "title": "MEMORY MODEL",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "GENERATED"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "HEARD"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "STORED"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "AGED"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "MUTATED"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "RECALLED"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "ALTERED"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "STORED AGAIN"
+            },
+            {
+              "type": "paragraph",
+              "text": "A remembered event does not necessarily return unchanged. Repetition creates another opportunity for mutation."
+            }
+          ]
+        },
+        {
+          "id": "human-trace",
+          "title": "HUMAN TRACE",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Human presence is treated as another process rather than a separate soundtrack."
+            },
+            {
+              "type": "paragraph",
+              "text": "Possible traces include footsteps, distant voices, vehicles, bicycles, machinery, vending machines, bells, infrastructure, electrical hum and recorded field sound."
+            },
+            {
+              "type": "paragraph",
+              "text": "At sufficient procedural distance, the distinction between environmental sound and human sound should become uncertain."
+            },
+            {
+              "type": "paragraph",
+              "text": "A mechanical repetition may begin to sound organic."
+            },
+            {
+              "type": "paragraph",
+              "text": "An organic texture may begin to sound mechanical."
+            }
+          ]
+        },
+        {
+          "id": "ritual-and-the-kagura-machine",
+          "title": "RITUAL AND THE KAGURA MACHINE",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A repeated pattern can become meaningful because it continues."
+            },
+            {
+              "type": "paragraph",
+              "text": "Eventually its original meaning can disappear while the pattern survives."
+            },
+            {
+              "type": "paragraph",
+              "text": "REPETITION"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "PATTERN"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "RITUAL"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "AUTOMATION"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "MECHANICAL MEMORY"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "LOSS OF MEANING"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "RESIDUAL RITUAL"
+            },
+            {
+              "type": "paragraph",
+              "text": "The fictional Kagura Machine represents this transition from repetition to ritual machinery."
+            }
+          ]
+        },
+        {
+          "id": "dissolution",
+          "title": "DISSOLUTION",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The system does not end simply because an external command says STOP."
+            },
+            {
+              "type": "paragraph",
+              "text": "Instead, the conditions that allow new events to occur gradually disappear."
+            },
+            {
+              "type": "paragraph",
+              "text": "ACTIVE"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "UNSTABLE"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "FRAGMENTING"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "FORGETTING"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "RESIDUE"
+            },
+            {
+              "type": "flow",
+              "text": "↓"
+            },
+            {
+              "type": "paragraph",
+              "text": "SILENCE"
+            },
+            {
+              "type": "paragraph",
+              "text": "During dissolution:"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "activity becomes sparse;",
+                "memory recall becomes less reliable;",
+                "timing becomes increasingly unstable;",
+                "high frequencies disappear first;",
+                "drones and reverberation remain longer;",
+                "micro-events mutate or fail to occur;",
+                "existing loops terminate after their remaining sound has decayed."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The forest does not become quiet because something externally silences it. It becomes unable to produce new events."
+            }
+          ]
+        },
+        {
+          "id": "public-renders-the-fuji-sonic-pi-album",
+          "title": "PUBLIC RENDERS — THE FUJI SONIC PI ALBUM",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The four released pieces below are the public renders from the same Aokigahara project. The fifth environment, Shrine, remains part of the pentalogy but has no public render yet."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "01 — FUJISAN / GEOLOGICAL"
+            },
+            {
+              "type": "audio",
+              "label": "▶ PLAY FUJISAN",
+              "src": "media/music/fuji-sonicpi-01.opus"
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "02 — AOKIGAHARA / BIOLOGICAL"
+            },
+            {
+              "type": "audio",
+              "label": "▶ PLAY AOKIGAHARA",
+              "src": "media/music/fuji-sonicpi-02.opus"
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "03 — SAIKO / REFLECTIVE"
+            },
+            {
+              "type": "audio",
+              "label": "▶ PLAY SAIKO",
+              "src": "media/music/fuji-sonicpi-03.opus"
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "04 — VILLAGE / SOCIAL"
+            },
+            {
+              "type": "audio",
+              "label": "▶ PLAY VILLAGE",
+              "src": "media/music/fuji-sonicpi-04.opus"
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "05 — SHRINE / RITUAL"
+            },
+            {
+              "type": "paragraph",
+              "text": "**Render pending.** The Shrine environment remains part of the album's five-part structure."
+            }
+          ]
+        },
+        {
+          "id": "album-release",
+          "title": "ALBUM RELEASE",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The album is presented through JIHANKI as a single work. A separate external HQ release link can be added when the release page is available."
+            }
+          ]
+        },
+        {
+          "id": "status",
+          "title": "STATUS",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "**EVOLVING / PROCEDURAL DEVELOPMENT**"
+            },
+            {
+              "type": "paragraph",
+              "text": "New renders, observations and procedural ideas can be added without treating the architecture as finished."
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Scientific language in the source is a compositional framing, not a claim that patches literally simulate ecology or neuroscience.",
+        "The geography is real; the relationships between the sounds are fictional.",
+        "The fifth environment, Shrine, is part of the pentalogy but its public render remains pending."
+      ],
+      "citations": []
+    },
+    {
+      "id": "archive-rotation",
+      "title": "ARCHIVE ROTATION",
+      "documentType": "creative-concept",
+      "date": "2026",
+      "status": "retained-concept",
+      "implementationStatus": "retired-prototype",
+      "tags": [
+        "memory",
+        "tunnel",
+        "archive",
+        "time",
+        "sound",
+        "concept"
+      ],
+      "sourceDocuments": [
+        {
+          "path": "documents/research/concepts/archive-rotation.md",
+          "gitBlobSha": "6c5da69a37b16788d6408c6f4f0a6efccda772f0",
+          "role": "original concept note"
+        }
+      ],
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Overview",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "**Date:** 2026"
+            },
+            {
+              "type": "paragraph",
+              "text": "**Type:** Concept note"
+            },
+            {
+              "type": "paragraph",
+              "text": "**Tags:** memory, tunnel, archive, time, sound"
+            },
+            {
+              "type": "paragraph",
+              "text": "The tunnel is a recording device."
+            },
+            {
+              "type": "paragraph",
+              "text": "The walls remember footsteps, coins, engines and voices."
+            },
+            {
+              "type": "paragraph",
+              "text": "At night, the archive rotation takes place."
+            },
+            {
+              "type": "paragraph",
+              "text": "The past is overwritten."
+            }
+          ]
+        },
+        {
+          "id": "core-idea",
+          "title": "Core idea",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A place does not contain one memory."
+            },
+            {
+              "type": "paragraph",
+              "text": "It contains layers."
+            },
+            {
+              "type": "paragraph",
+              "text": "The JIHANKI archive should feel incomplete."
+            },
+            {
+              "type": "paragraph",
+              "text": "Every item is only a fragment."
+            },
+            {
+              "type": "paragraph",
+              "text": "The user should never be completely sure whether they are viewing documentation, fiction, memory, field recording, reconstruction, or an accidental trace."
+            }
+          ]
+        },
+        {
+          "id": "implementation-status",
+          "title": "Implementation status",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A date-based visitor-facing rotation was prototyped in the website and retired in M73. It is no longer part of the current home navigation or runtime. The earlier feature changed what was foregrounded, not the underlying catalogue; the category archive remained available."
+            },
+            {
+              "type": "paragraph",
+              "text": "The rotation described above belongs to the concept's fictional language. It is not a factual account of a real tunnel, and it is not an active daily task or reward system."
+            }
+          ]
+        }
+      ],
+      "citations": [],
+      "notes": [
+        "The visitor-facing date-based rotation prototype was retired in M73.",
+        "The concept's fictional rotation language is not an active task, reward system or current runtime instruction."
+      ]
+    },
+    {
+      "id": "kadoya-shoten-miura",
+      "title": "三浦正重さん — かどや商店 / Kadoya Shoten",
+      "documentType": "person-place-memory",
+      "date": "2026",
+      "status": "preserved",
+      "languages": [
+        "ja",
+        "en"
+      ],
+      "entityIds": [
+        "person-miura-masashige",
+        "Kadoya Shoten"
+      ],
+      "recordIds": [
+        "person-miura-masashige",
+        "photo-183",
+        "photo-29",
+        "dance-2"
+      ],
+      "tags": [
+        "Kadoya Shoten",
+        "かどや商店",
+        "Nagahama",
+        "Lake Kawaguchi",
+        "Miura",
+        "三浦正重"
+      ],
+      "sourceDocuments": [
+        {
+          "path": "documents/notes/contacts/kadoya-shoten-miura.md",
+          "gitBlobSha": "5bab6e674902b828a8bb1b06046b5f7d23572fe9",
+          "role": "person and shop memory"
+        }
+      ],
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Overview",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "**Shop:** かどや商店 / Kadoya Shoten"
+            },
+            {
+              "type": "paragraph",
+              "text": "**Area:** Nagahama, Lake Kawaguchi, Fujikawaguchiko, Yamanashi"
+            },
+            {
+              "type": "paragraph",
+              "text": "**Shop photograph:** `addition_4 (11).jpg` / `photo-183`"
+            },
+            {
+              "type": "paragraph",
+              "text": "The traveller identifies the photographed shop as the shop of the man they contacted in Saiko. He described himself in Japanese as:"
+            },
+            {
+              "type": "quote",
+              "text": "山梨県河口湖のかどや商店の三浦正重でさ"
+            },
+            {
+              "type": "paragraph",
+              "text": "The original wording is retained here rather than supplying an assumed romanized reading for the personal name. The sign in the photograph reads `かどや商店` and `河口湖の地酒`. A regional tourism listing gives the shop's address as Nagahama 1338-7, Fujikawaguchiko: [Fuji Five Lakes tourism listing](https://fujisan.ne.jp/sightseeing/1860/)."
+            }
+          ]
+        },
+        {
+          "id": "connected-archive-records",
+          "title": "Connected archive records",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "**`photo-183` — Kadoya Shoten:** the shop-front photograph from addition_4.",
+                "**`photo-29` — The old shop counter:** the traveller confirms that this interior photograph is from the same shop.",
+                "**`dance-2` — Performance fragment 02:** Takismana's performance was filmed at the same shop."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The archive keeps these as separate memories of one place and connects them to the person entry for 三浦正重さん."
+            },
+            {
+              "type": "paragraph",
+              "text": "The traveller also remembers 三浦さん with gratitude for the poster, other presents and the good memories from Japan."
+            }
+          ]
+        }
+      ],
+      "testimony": [
+        {
+          "id": "miura-self-introduction",
+          "speaker": "三浦正重さん",
+          "language": "ja",
+          "text": "山梨県河口湖のかどや商店の三浦正重でさ",
+          "context": "Original self-introduction retained as recorded in the source note.",
+          "handling": "No assumed romanized reading is supplied for the personal name."
+        }
+      ],
+      "claims": [
+        {
+          "id": "kadoya-shop-address",
+          "statement": "The Fuji Five Lakes tourism listing gives the shop address as Nagahama 1338-7, Fujikawaguchiko.",
+          "status": "externally-listed",
+          "citationIds": [
+            "fuji-five-lakes-kadoya-listing"
+          ]
+        },
+        {
+          "id": "kadoya-shared-place",
+          "statement": "The exterior photograph, the old shop counter and Takismana's Performance fragment 02 are identified as the same shop.",
+          "status": "traveller-confirmed",
+          "recordIds": [
+            "photo-183",
+            "photo-29",
+            "dance-2"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "id": "fuji-five-lakes-kadoya-listing",
+          "type": "regional-tourism-listing",
+          "title": "Fuji Five Lakes tourism listing — Kadoya Shoten",
+          "url": "https://fujisan.ne.jp/sightseeing/1860/",
+          "supports": [
+            "kadoya-shop-address"
+          ],
+          "context": "The source note uses this listing for the shop's Nagahama 1338-7 address."
+        }
+      ]
+    }
+  ]
+}

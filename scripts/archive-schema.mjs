@@ -8,14 +8,14 @@ const REQUIRED_BY_TYPE = {
   video: ["file"],
   image: ["file"],
   voicebank: ["image"],
-  project: ["file"],
+  project: [],
   audio: ["file"],
-  text: ["file"]
+  text: []
 };
 
 const OPTIONAL_STRINGS = [
   "author", "description", "group", "project", "subtitle", "context", "date",
-  "file", "image", "projectPath", "url"
+  "file", "image", "projectPath", "url", "documentId"
 ];
 
 function validArchiveDate(value) {
@@ -45,6 +45,10 @@ export function validateRecordSchema(record) {
       errors.push(type + " records require a non-empty " + field + " field");
     }
   });
+  if ((type === "project" || type === "text") &&
+    ![record.file, record.documentId].some(value => typeof value === "string" && value.trim())) {
+    errors.push(type + " records require either file or documentId");
+  }
 
   OPTIONAL_STRINGS.forEach(field => {
     if (record[field] !== undefined && record[field] !== null && typeof record[field] !== "string") {

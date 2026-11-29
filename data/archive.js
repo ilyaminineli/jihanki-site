@@ -4773,7 +4773,7 @@ const ARCHIVE = {
       "group": "ALBUM / PROCEDURAL PROJECT",
       "image": "media/photo/releases/aokigahara_pentalogy.jpg",
       "projectPath": "projects/aokigahara/index.html",
-      "file": "documents/projects/aokigahara.md",
+      "documentId": "aokigahara-pentalogy",
       "description": "One project and one five-environment album: Fujisan, Aokigahara, Saiko, Village and Shrine. Four public renders are available; the Shrine render remains pending.",
       "metadata": { "related": ["aokigahara-01-fujisan", "aokigahara-02-aokigahara", "aokigahara-03-saiko", "aokigahara-04-village"] }
     },
@@ -5309,7 +5309,7 @@ const ARCHIVE = {
       "project": "japan-expedition",
       "group": "PEOPLE / LOCAL CONNECTIONS",
       "description": "A person memory connected to かどや商店 in Nagahama. The archive brings together the shop-front photograph, the old shop counter and Takismana’s Performance fragment 02, which was filmed at the same shop. The traveller remembers 三浦正重さん with gratitude for the poster, other presents and good memories from Japan.",
-      "file": "documents/notes/contacts/kadoya-shoten-miura.md",
+      "documentId": "kadoya-shoten-miura",
       "metadata": {
         "locations": ["Kadoya Shoten", "Nagahama", "Fujikawaguchiko", "Yamanashi"],
         "related": ["photo-183", "photo-29", "dance-2"]
@@ -5374,26 +5374,26 @@ const ARCHIVE = {
   ],
   "text": [
     {
-      "id": "fuji-six-yokai-script",
-      "title": "FUJI SIX YŌKAI — VIDEO SCRIPT",
+      "id": "fuji-six-yokai-document",
+      "title": "富士山六体妖怪 / THE SIX GREAT YŌKAI OF FUJI",
       "date": "2026",
       "type": "text",
       "category": "text",
       "author": "eli",
-      "group": "YŌKAI / VIDEO DOCUMENTATION",
-      "file": "documents/scripts/fuji-six-yokai-script.md",
-      "description": "The script for the fictional six-yōkai documentary."
+      "group": "YŌKAI / CREATIVE WORK",
+      "documentId": "fuji-six-yokai",
+      "description": "Unified creative archive text and video script for six explicitly fictional yōkai; the repeated opening and six-being list are stored once."
     },
     {
-      "id": "fuji-six-yokai-document",
-      "title": "FUJI SIX YŌKAI — PROJECT DOCUMENT",
+      "id": "archive-rotation-concept",
+      "title": "ARCHIVE ROTATION — CONCEPT",
       "date": "2026",
       "type": "text",
       "category": "text",
       "author": "eli",
-      "group": "YŌKAI / VIDEO DOCUMENTATION",
-      "file": "documents/yokai/fuji-six-yokai.md",
-      "description": "The six invented beings and the project's evolving idea of contemporary yōkai."
+      "group": "ARCHIVE / CREATIVE CONCEPTS",
+      "documentId": "archive-rotation",
+      "description": "A poetic archive and memory concept. Its date-based visitor rotation prototype was retired in M73."
     },
     {
       "id": "jihanki-statement",

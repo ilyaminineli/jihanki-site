@@ -34,12 +34,10 @@
     "daily-2026-07-27": [{ id: "daily-2026-08-18", kind: "ritual-return", label: "LAST RECORDED RITUAL" }],
     "daily-2026-08-18": [{ id: "daily-2026-07-27", kind: "ritual-origin", label: "FIRST RECORDED RITUAL" }],
     "fuji-six-yokai-video": [
-      { id: "fuji-six-yokai-script", kind: "production-document", label: "SCRIPT" },
-      { id: "fuji-six-yokai-document", kind: "project-document", label: "PROJECT DOSSIER" }
+      { id: "fuji-six-yokai-document", kind: "creative-work-dossier", label: "SCRIPT / ARCHIVE TEXT" }
     ],
-    "fuji-six-yokai-script": [
-      { id: "fuji-six-yokai-video", kind: "production-document", label: "FILM" },
-      { id: "fuji-six-yokai-document", kind: "project-document", label: "PROJECT DOSSIER" }
+    "fuji-six-yokai-document": [
+      { id: "fuji-six-yokai-video", kind: "adapted-into-video", label: "VIDEO WORK" }
     ],
     "daily-2026-07-23": [
       { id: "daily-2026-08-03", kind: "later-visit-by-local-host", label: "KOBA-SAN / LATER DRIVE" }

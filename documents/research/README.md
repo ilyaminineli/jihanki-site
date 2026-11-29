@@ -1,13 +1,17 @@
 # Research
 
-Creative and editorial research that sits outside the structured archive.
+Research material is moved into the structured archive when it describes a durable memory, creative concept, project, evidence record or citation set.
 
-## Concepts
+## Structured concepts and project content
 
-- [Archive Rotation](concepts/archive-rotation.md) — an earlier artwork concept. The date-based visitor feature is retired.
+- **Archive Rotation** — retained as `archive-rotation` in `data/documents.json`. The note is a creative concept. Its date-based visitor prototype was retired in M73 and must not be interpreted as an active runtime instruction.
 
 ## Photo evidence
 
-Individual photo descriptions, identified locations, unresolved details, catalogue IDs and curated relationships are stored with the archive records in `data/archive.js`, `js/geography.js` and `js/relationships.js`.
+Individual photo descriptions, identified locations, unresolved details, catalogue IDs and curated relationships are maintained in `data/archive.js`, `js/geography.js` and `js/relationships.js`.
 
-External corroboration and batch-level provenance that are not part of the visitor catalogue are retained in the [photo identification evidence and source register](../notes/photo-identification-register.md).
+External corroboration and batch-level provenance not yet represented as claim/citation objects remain in the [photo identification evidence and source register](../notes/photo-identification-register.md). Research claims must retain the exact source, scope and uncertainty. A citation should support a specific claim rather than merely accompany a topic.
+
+## Migration
+
+Follow [Archive-native content migration](../migrations/archive-native-content.md). Distinguish traveller recollection, externally corroborated facts, inference, open questions and creative invention.

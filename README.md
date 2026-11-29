@@ -42,7 +42,7 @@ The current site behaviour has been confirmed in the browser. GitHub Actions run
 | --- | --- |
 | `index.html` | Cabinet, physical hit areas, CRT and archive viewer |
 | `assets/` | Cabinet artwork and geographic references |
-| `data/` | Archive catalogue and media manifest |
+| `data/` | Archive catalogue, structured long-form documents and media manifest |
 | `media/` | Source photographs, audio, music and video |
 | `js/` | Archive, map, collection, audio and navigation modules |
 | `css/` | Machine shell and view-specific styles |
@@ -54,6 +54,10 @@ The current site behaviour has been confirmed in the browser. GitHub Actions run
 | `documents/roadmap/` | Milestones and maintenance work |
 | `scripts/` | Integrity and interface checks |
 | `sw.js` | Offline shell and runtime cache |
+
+## Structured archive content
+
+Long-form visitor content, creative writing, research claims and source citations are consolidated in `data/documents.json`. Archive records use stable `documentId` references, and full-text search reads the same JSON that powers the document viewer. Markdown remains only while source material is awaiting migration or when it is an editorial or operational document rather than an archive item.
 
 ## Preservation
 

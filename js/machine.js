@@ -281,12 +281,13 @@
     artifact.classList.add("open"); artifact.setAttribute("aria-hidden", "false");
     artifactClose?.focus(); announce(title + " opened.");
   }
-  function openSearch(query) {
+  async function openSearch(query) {
+    await (window.JIHANKI_DOCUMENTS_READY || Promise.resolve(false));
     const value = String(query || "");
     const content = '<label class="archive-search-label" for="archive-search-input">SEARCH THE MEMORY CATALOGUE</label>' +
-      '<input id="archive-search-input" type="search" autocomplete="off" placeholder="A place, voice, sound, title…" value="' + esc(value) + '">' +
+      '<input id="archive-search-input" type="search" autocomplete="off" placeholder="A place, voice, sound, title…" aria-label="Search full archive text, citations, places and contributors" value="' + esc(value) + '">' +
       '<div id="archive-search-results" class="archive-search-results">' + window.JIHANKI_DISCOVERY.renderSearchResults(value) + '</div>' +
-      '<p class="exploration-footnote">Search includes titles, descriptions, dates, contributors and known locations.</p>';
+      '<p class="exploration-footnote">Search includes full document text, creative work, source citations, dates, contributors and known locations.</p>';
     openSystemPanel("ARCHIVE SEARCH", content);
     const input = artifactContent.querySelector("#archive-search-input");
     const touchFirst = !!(window.matchMedia?.("(pointer: coarse)").matches || navigator.maxTouchPoints > 0);
@@ -477,6 +478,19 @@
     }
     const coverHTML = item.image && (type === "project" || type === "audio") ?
       '<figure class="project-cover-frame"><img class="project-cover artifact-media" src="' + esc(item.image) + '" alt="' + title + '" loading="lazy" decoding="async"><figcaption class="artifact-media-status" aria-live="polite"></figcaption></figure>' : "";
+    if (item.documentId) {
+      await (window.JIHANKI_DOCUMENTS_READY || Promise.resolve(false));
+      if (renderToken !== artifactRenderToken || !artifact.classList.contains("open")) return;
+      const structuredHTML = window.JIHANKI_DOCUMENTS?.render(item.documentId) || "";
+      if (!structuredHTML) {
+        body.innerHTML = '<div class="artifact-text"><strong>STRUCTURED MEMORY COULD NOT BE READ.</strong><br><br>' + esc(item.documentId) + '</div>';
+        return;
+      }
+      body.innerHTML = coverHTML + '<div class="artifact-text markdown-rendered">' + structuredHTML + '</div>';
+      body.querySelectorAll("img").forEach(bindImageFallback);
+      window.JIHANKI_AUDIO.bindMedia(body);
+      return;
+    }
     if (type === "video" || /^(mp4|webm|mov)$/.test(extension)) {
       body.innerHTML = (window.JIHANKI_VIDEO ? window.JIHANKI_VIDEO.render(item) :
         '<video class="artifact-video" controls playsinline preload="metadata" src="' + esc(file) + '"></video>') +

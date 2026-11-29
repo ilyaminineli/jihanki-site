@@ -85,6 +85,87 @@ try {
   report("Archive initialisation failed: " + (error?.stack || error));
 }
 
+const documentText = read("data/documents.json");
+const structuredDocumentIds = new Set();
+if (documentText) {
+  try {
+    const payload = JSON.parse(documentText);
+    if (payload.schemaVersion !== 1 || !Array.isArray(payload.documents)) {
+      report("Structured documents must use schemaVersion 1 and contain a documents array.");
+    } else {
+      payload.documents.forEach((document) => {
+        if (!document || typeof document.id !== "string" || !document.id.trim()) {
+          report("Structured document is missing a stable ID.");
+          return;
+        }
+        if (structuredDocumentIds.has(document.id)) report("Duplicate structured document ID: " + document.id);
+        structuredDocumentIds.add(document.id);
+        if (!String(document.title || "").trim()) report("Structured document " + document.id + " is missing a title.");
+        if (!Array.isArray(document.sections)) report("Structured document " + document.id + " must have a sections array.");
+        if (document.sourceDocuments !== undefined && !Array.isArray(document.sourceDocuments)) {
+          report("Structured document " + document.id + " sourceDocuments must be an array.");
+        }
+        (document.sourceDocuments || []).forEach(source => {
+          if (!source || typeof source.path !== "string" || !/^[a-f0-9]{40}$/i.test(source.gitBlobSha || "")) {
+            report("Structured document " + document.id + " has invalid source provenance.");
+          }
+        });
+        const citationIds = new Set((document.citations || []).map(citation => citation.id));
+        const claimIds = new Set((document.claims || []).map(claim => claim.id));
+        (document.citations || []).forEach(citation => {
+          try {
+            const url = new URL(citation.url);
+            if (!["http:", "https:"].includes(url.protocol)) report("Unsafe citation URL in " + document.id + ": " + citation.url);
+          } catch (_) { report("Invalid citation URL in " + document.id + ": " + citation.url); }
+          if (!citation.id || !String(citation.title || "").trim()) report("Citation in " + document.id + " needs an ID and title.");
+          (citation.supports || []).forEach(id => {
+            if (!claimIds.has(id)) report("Citation points to an unknown claim: " + document.id + " -> " + id);
+          });
+        });
+        (document.claims || []).forEach(claim => {
+          if (!claim.id || !String(claim.statement || "").trim()) report("Claim in " + document.id + " needs an ID and statement.");
+          (claim.citationIds || []).forEach(id => {
+            if (!citationIds.has(id)) report("Claim points to an unknown citation: " + document.id + " -> " + id);
+          });
+        });
+        const visitBlocks = (blocks) => (blocks || []).forEach(block => {
+          if (!block || typeof block !== "object" || typeof block.type !== "string") {
+            report("Invalid content block in structured document " + document.id);
+            return;
+          }
+          if ((block.type === "image" || block.type === "audio") && typeof block.src === "string" && !/^https?:\/\//i.test(block.src)) {
+            const resolved = path.resolve(root, block.src);
+            if (!resolved.startsWith(root + path.sep) || !existsSync(resolved)) {
+              report("Structured document media path does not resolve: " + document.id + " -> " + block.src);
+            }
+          }
+          if (block.type === "list" && (!Array.isArray(block.items) || block.items.some(item => typeof item !== "string"))) {
+            report("Structured document list is invalid: " + document.id);
+          }
+          if (block.type === "include-fragment" && !Object.prototype.hasOwnProperty.call(document.sharedFragments || {}, block.fragmentId)) {
+            report("Missing shared fragment: " + document.id + " -> " + block.fragmentId);
+          }
+        });
+        (document.sections || []).forEach(section => {
+          if (!section || typeof section.id !== "string" || !Array.isArray(section.blocks)) {
+            report("Invalid section in structured document " + document.id);
+            return;
+          }
+          visitBlocks(section.blocks);
+        });
+        Object.values(document.sharedFragments || {}).forEach(visitBlocks);
+      });
+      (context.window.JIHANKI_ARCHIVE || []).forEach(record => {
+        if (record.documentId && !structuredDocumentIds.has(record.documentId)) {
+          report("Archive record references a missing structured document: " + record.id + " -> " + record.documentId);
+        }
+      });
+    }
+  } catch (error) {
+    report("Structured archive documents are invalid JSON: " + error.message);
+  }
+}
+
 const manifestText = read("data/media-manifest.json");
 if (manifestText) {
   try {

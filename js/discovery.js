@@ -1,7 +1,13 @@
 /* Archive search and typed memory archaeology. */
 (function () {
   const esc = value => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
-  function textFor(item) { const places = window.JIHANKI_GEOGRAPHY?.locations(item) || []; return [item.title, item.description, item.group, item.author, item.date, item.type, item.category, item.subtitle, item.context, ...(item.voices || []), ...places].filter(Boolean).join(" ").toLowerCase(); }
+  function textFor(item) {
+    const places = window.JIHANKI_GEOGRAPHY?.locations(item) || [];
+    const documentText = window.JIHANKI_DOCUMENTS?.searchText(item.documentId) || "";
+    return [item.title, item.description, item.group, item.author, item.date, item.type,
+      item.category, item.subtitle, item.context, ...(item.voices || []), ...(item.tags || []),
+      ...places, documentText].filter(Boolean).join(" ").toLowerCase();
+  }
   function search(query) {
     const words = String(query || "").trim().toLowerCase().split(/\s+/).filter(Boolean), all = window.JIHANKI_ARCHIVE || [];
     if (!words.length) return all.slice(0, 24);
