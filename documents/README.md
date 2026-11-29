@@ -13,7 +13,7 @@ Project records, research and engineering references.
 
 ## Research
 
-[Research index](research/README.md) contains photo intake records, unresolved identifications and project concepts. These support archive curation and are not visitor-facing entries.
+[Research index](research/README.md) contains creative project concepts. Photo-level facts and current uncertainties live with the catalogue records; source citations are retained in the photo identification register.
 
 ## Design and engineering
 
