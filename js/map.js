@@ -1,4 +1,4 @@
-/* M44 — Schematic geography and archive-memory network. Not a surveying or navigation map. */
+/* Schematic geography and archive-memory network. Not a surveying or navigation map. */
 (function () {
   const esc = value => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
   const MAP_SURFACE = { width: 2800, height: 3305 };
