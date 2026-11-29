@@ -81,10 +81,11 @@ requireText(machine, /setProperty\(["']--sound-hit-height["']/, "The sound hit h
 requireText(machine, /SCREEN_UI_SCALE = Object\.freeze\(\{ x: 2\.307479, y: 2\.436441 \}\)/, "Sound hit calculations must track the fixed inner CRT transform.");
 requireText(machine, /44 \/ \(scale \* SCREEN_UI_SCALE\.x\)/, "Sound hit width must account for both the artboard and inner CRT scale.");
 requireText(machine, /44 \/ \(scale \* SCREEN_UI_SCALE\.y\)/, "Sound hit height must account for both the artboard and inner CRT scale.");
-requireText(machine, /if \(artifactContent\.querySelector\("\\.memory-map-panel"\)\) mapReturnContext = null;/,
+const closeStart = machine.indexOf("function closeArtifact()");
+const closeEnd = machine.indexOf("function mediaMetadataMarkup(", closeStart);
+const closeArtifact = closeStart >= 0 && closeEnd > closeStart ? machine.slice(closeStart, closeEnd) : "";
+requireText(closeArtifact, /if \(artifactContent\.querySelector\("\\.memory-map-panel"\)\) mapReturnContext = null;/,
   "Closing the map itself must clear its map return context.");
-requireText(machine, /function closeArtifact\(\)[\s\S]*?if \(artifactContent\.querySelector\("\\.memory-map-panel"\)\) mapReturnContext = null;/,
-  "Closing a location or record must not clear its saved map context.");
 requireText(machine, /formatArchiveTimestamp\(entry\.visitedAt\)/,
   "Visit trail timestamps must use the explicit archive date formatter.");
 if (/new Date\(entry\.visitedAt\)\.toLocale/.test(machine)) {
