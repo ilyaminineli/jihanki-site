@@ -30,7 +30,7 @@ function checkUniqueLiteralKeys(source, startMarker, endMarker, label) {
     report("Could not inspect " + label + " object keys.");
     return;
   }
-  const keys = [...source.slice(start, end).matchAll(/^\\s*"([^"]+)"\\s*:/gm)].map(match => match[1]);
+  const keys = [...source.slice(start, end).matchAll(/^\s*"([^"]+)"\s*:/gm)].map(match => match[1]);
   const seen = new Set();
   keys.forEach(key => {
     if (seen.has(key)) report("Duplicate " + label + " key: " + key);
@@ -221,6 +221,21 @@ if (documentText) {
       if (!dynaDiary?.notes?.some(note => note.toLowerCase().includes("not verbatim quotations"))) {
         report("DYNAKYRIS diary summaries must remain explicitly labelled as non-verbatim summaries.");
       }
+      const repeatedLongText = new Map();
+      payload.documents.forEach(document => (document.sections || []).forEach(section => (section.blocks || []).forEach(block => {
+        if (!["paragraph", "quote"].includes(block.type) || typeof block.text !== "string") return;
+        const normalized = block.text.replace(/\s+/g, " ").trim().toLowerCase();
+        if (normalized.length < 120) return;
+        const references = repeatedLongText.get(normalized) || [];
+        references.push(document.id + "/" + section.id);
+        repeatedLongText.set(normalized, references);
+      })));
+      repeatedLongText.forEach((references, text) => {
+        const documents = new Set(references.map(reference => reference.split("/")[0]));
+        if (documents.size > 1) {
+          report("Repeated long paragraph/quote across documents: " + references.join(", "));
+        }
+      });
       const runtimeArchiveIds = new Set((context.window.JIHANKI_ARCHIVE || []).map(record => record.id));
       payload.documents.forEach(document => {
         (document.recordIds || []).forEach(recordId => {
@@ -285,7 +300,7 @@ if (documentText) {
       const connectedRefs = new Set();
       const collectConnectedRefs = value => {
         if (typeof value === "string") {
-          const matches = value.match(/\\b(?:photo|dance)-\\d+\\b/g) || [];
+          const matches = value.match(/\b(?:photo|dance)-\\d+\b/g) || [];
           matches.forEach(id => connectedRefs.add(id));
         } else if (Array.isArray(value)) {
           value.forEach(collectConnectedRefs);
