@@ -1,6 +1,4 @@
-/* M32 — Ambient machine states.
-   A single original loop changes level and playback character as the machine changes mode.
-   Visitor mute preference is local; media playback ducks rather than stops the ambience. */
+/* Ambient machine states. The loop changes level and playback character with the machine mode. */
 (function () {
   const SOUND = {
     button: "media/sound/jihanki-sfx/button-sound.opus",
@@ -18,7 +16,6 @@
     reading: { volume: 0.040, rate: 0.985 },
     dispensing: { volume: 0.145, rate: 1.010 },
     service: { volume: 0.035, rate: 0.975 },
-    rotation: { volume: 0.060, rate: 0.990 },
     collection: { volume: 0.060, rate: 0.990 },
     anomaly: { volume: 0.025, rate: 0.970 }
   };
