@@ -62,6 +62,9 @@ try {
   archive.forEach((record, index) => {
     const prefix = "Record " + (record.id || "#" + (index + 1)) + ": ";
     validateRecordSchema(record).forEach(message => report(prefix + message));
+    if (/\\bphoto-\\d+\\b/i.test(String(record.description || ""))) {
+      report(prefix + "description contains a plain-text photo ID; use curated record relationships instead.");
+    }
     for (const field of ["id", "title", "type", "category"]) {
       if (!String(record[field] || "").trim()) report(prefix + "missing required field " + field);
     }
@@ -322,6 +325,17 @@ if (documentText) {
       const ropewayBIds = new Set((context.window.JIHANKI_RELATIONSHIPS?.links(ropewayB) || []).map(link => link.id));
       if (!ropewayAIds.has("photo-187") || !ropewayBIds.has("photo-188")) {
         report("The photo-187 / photo-188 ropeway pair must remain linked in both directions.");
+      }
+      const dragonTower = archiveById.get("photo-184");
+      const dragonTowerIds = new Set((context.window.JIHANKI_RELATIONSHIPS?.links(dragonTower) || []).map(link => link.id));
+      ["photo-128", "photo-130"].forEach(id => {
+        if (!dragonTowerIds.has(id)) report("The Dragon Tower panorama is missing its curated image relationship: photo-184 -> " + id);
+      });
+
+      const machineSource = read("js/machine.js");
+      const discoverySource = read("js/discovery.js");
+      if (!machineSource.includes('class="relation-media"') || !discoverySource.includes('class="relation-media"')) {
+        report("Related archive records must render image thumbnails in both the record panel and Memory Archaeology.");
       }
 
       const migratedSourcePaths = new Set([
