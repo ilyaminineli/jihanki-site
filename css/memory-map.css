@@ -1,3 +1,266 @@
+.memory-map-panel {
+  width: 100%;
+}
+
+.map-eyebrow {
+  display: block;
+  color: #777;
+  font-size: 9px;
+  letter-spacing: .16em;
+}
+
+.map-mode-switch button {
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: #111;
+  color: #bbb;
+  padding: 7px 10px;
+  font: 10px var(--jhk-font-mono);
+  letter-spacing: .08em;
+  cursor: pointer;
+}
+
+.map-place-list button {
+  margin: 7px 5px 0 0;
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  background: #111;
+  color: #bbb;
+  cursor: pointer;
+  font: 10px var(--jhk-font-mono);
+}
+
+.map-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.map-toolbar>div:first-child {
+  display: grid;
+  gap: 6px;
+}
+
+.map-toolbar strong {
+  font-size: 15px;
+  letter-spacing: .1em;
+  font-weight: 400;
+}
+
+.map-mode-switch {
+  display: flex;
+  gap: 4px;
+}
+
+.map-mode-switch button {
+  padding: 6px 8px;
+  font-size: 9px;
+}
+
+.map-mode-switch button[aria-pressed="true"] {
+  border-color: rgba(255, 255, 255, .58);
+  color: #fff;
+}
+
+.map-canvas {
+  position: relative;
+  min-height: 340px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  overflow: hidden;
+  background: #050505;
+}
+
+.map-region-label {
+  position: absolute;
+  color: rgba(255, 255, 255, .2);
+  font-size: 8px;
+  letter-spacing: .18em;
+}
+
+.map-label-west {
+  left: 8px;
+  bottom: 8px;
+}
+
+.map-label-east {
+  right: 8px;
+  top: 8px;
+}
+
+.map-connections {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.map-connections line {
+  stroke: rgba(215, 215, 215, .22);
+  stroke-width: .38;
+  stroke-dasharray: 1.4 1.5;
+}
+
+.map-memory-mode .map-connections line {
+  stroke: rgba(240, 240, 240, .62);
+  stroke-width: .65;
+  stroke-dasharray: 2 1;
+}
+
+.map-pin {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-width: 75px;
+  padding: 4px 5px;
+  border: 0;
+  background: rgba(0, 0, 0, .74);
+  color: #ddd;
+  cursor: pointer;
+  text-align: center;
+  font: 9px var(--jhk-font-mono);
+}
+
+.map-pin-dot {
+  width: 7px;
+  height: 7px;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+}
+
+.map-pin strong {
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.map-pin small {
+  color: #777;
+  font-size: 7px;
+}
+
+.map-disclaimer {
+  color: #777;
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: .06em;
+}
+
+.map-place-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.map-place-list button {
+  margin: 0;
+}
+
+.map-place-list small {
+  color: #777;
+  margin-left: 4px;
+}
+
+.map-canvas {
+  isolation: isolate;
+}
+
+.map-place-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.map-place-list button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  margin: 0;
+  padding: 8px;
+  text-align: left;
+  width: 100%;
+  font-size: 9px;
+  overflow-wrap: anywhere;
+}
+
+.map-place-list button>span {
+  color: #777;
+  flex: 0 0 20px;
+}
+
+.map-place-list button>strong {
+  flex: 1;
+  font-weight: 400;
+}
+
+.map-place-list button>small {
+  color: #777;
+  white-space: nowrap;
+}
+
+.map-pin-index {
+  display: none;
+}
+
+@media(max-width:560px) {
+  .map-canvas {
+    min-height: 270px;
+  }
+
+  .map-pin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .55);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .88);
+  }
+
+  .map-pin-index {
+    display: block;
+    color: #eee;
+    font-size: 9px;
+    letter-spacing: .05em;
+  }
+
+  .map-pin-dot,
+  .map-pin strong,
+  .map-pin small {
+    display: none;
+  }
+
+  .map-place-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .map-place-list button {
+    min-height: 46px;
+  }
+
+  .map-toolbar {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .map-mode-switch button {
+    min-height: 40px;
+    min-width: 64px;
+  }
+}
+
 /* expedition trail cards */
 .map-trails-mode .map-connections line {
   stroke: rgba(230, 230, 230, .76);
