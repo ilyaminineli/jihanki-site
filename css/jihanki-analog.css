@@ -16,7 +16,6 @@
   --jhk-line-strong: rgba(225, 225, 225, .32);
   --jhk-phosphor: rgba(235, 235, 235, .82);
   --jhk-focus: rgba(235, 235, 235, .72);
-  --jhk-font-mono: "VT323", "Courier New", monospace;
   --jhk-font-japanese: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
   --jhk-radius: 0;
   --jhk-space-1: 4px;
@@ -782,7 +781,7 @@
 
 /* Landing cabinet geometry. The green layers in the supplied guide are the hit areas. */
 :root {
-  --jhk-font-interface: "VT323", "Courier New", monospace;
+  --jhk-font-interface: var(--jhk-font-mono);
   --jhk-font-mono: "VT323", "Courier New", monospace;
 }
 html, body, button, input, select, textarea {
