@@ -1,5 +1,4 @@
-/* JIHANKI machine controller. All user-facing interactions live here;
-   feature logic is delegated to the focused modules loaded before this file. */
+/* Cabinet and archive viewer controller. */
 (function () {
   "use strict";
   const MACHINE = Object.freeze({ width: 904, height: 1656 });
