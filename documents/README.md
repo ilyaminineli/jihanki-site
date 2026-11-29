@@ -1,29 +1,24 @@
 # JIHANKI documents
 
-Project records, research and engineering references.
+Archive records, source material and project writing.
 
-## Archive records
+## Travel and archive records
 
 - [Daily expedition archive](notes/daily/README.md)
 - [First JIHANKI field note](notes/first-jihanki.md)
 - [Kadoya Shoten and Miura](notes/contacts/kadoya-shoten-miura.md)
-- [Takismana's Katori and Fujisan accounts](notes/takismana-katori.md)
+- [Takismana's Katori account](notes/takismana-katori.md)
+- [Takismana's Fujisan account](notes/takismana-fujisan.md)
 - [DYNAKYRIS's Japan diary extracts](notes/dynakyris-japan-corroborations-2026-11-27.md)
+- [Nagahama Furusato Festival](notes/events/2026-08-15-nagahama-furusato-festival.md)
 - [Photo identification evidence and sources](notes/photo-identification-register.md)
 
-## Research
+## Projects and research
 
-[Research index](research/README.md) contains creative project concepts. Photo-level facts and current uncertainties live with the catalogue records; source citations are retained in the photo identification register.
+- [AOKIGAHARA / Fuji Sonic Pi](projects/aokigahara.md)
+- [Fuji Sonic Pi](projects/fuji-sonicpi.md)
+- [Research index](research/README.md)
+- [Fuji six-yōkai script](scripts/fuji-six-yokai-script.md)
+- [Fuji six-yōkai archive text](yokai/fuji-six-yokai.md)
 
-## Design and engineering
-
-- [Design principles](design/JIHANKI-ANALOG-DESIGN-SYSTEM.md)
-- [Architecture](architecture/README.md)
-- [Development roadmap](roadmap/README.md)
-
-## Privacy
-
-- [Visitor Memory Exchange privacy and moderation](privacy/M49-VISITOR-MEMORY-EXCHANGE-PRIVACY-AND-MODERATION.md)
-- [M49 backend and operations decision](architecture/M49-BACKEND-AND-MODERATION-OPERATIONS-DECISION.md)
-
-The Visitor Memory Exchange is not enabled. Its design documents do not describe an active service.
+Catalogue descriptions, photo identification state, place assignments, map anchors and typed relationships are maintained in the structured archive files.
