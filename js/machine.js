@@ -398,8 +398,8 @@ const screen = document.getElementById("screen-content");
   }
 
   function mediaMetadataMarkup(item, extension) {
-    return '<div class="media-metadata"><span>ARCHIVE / ' + esc(item.date || "UNDATED") + '</span><span>FORMAT / ' +
-      esc(String(extension || "UNKNOWN").toUpperCase()) + '</span><span>DURATION / <b data-media-duration>WAITING FOR METADATA</b></span></div>' +
+    return '<div class="media-metadata"><span>' + esc(item.date || "Undated") + '</span><span>' +
+      esc(String(extension || "Unknown").toUpperCase()) + '</span><span><b data-media-duration>Loading duration</b></span></div>' +
       '<div class="media-load-status" role="status" aria-live="polite"></div>';
   }
   function bindMediaMetadata(body) {
