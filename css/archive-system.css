@@ -153,8 +153,12 @@
   border: 1px solid rgba(255, 255, 255, .13);
   border-radius: 0;
   background: #050505;
+}
+
+#artifact-body audio.artifact-audio,
+#artifact-body .markdown-audio audio {
   filter: grayscale(1) contrast(.92);
-  box-shadow: inset 0 0 18px rgba(255, 255, 255, .025), 0 0 16px rgba(0, 0, 0, .65)
+  box-shadow: inset 0 0 14px rgba(255, 255, 255, .018);
 }
 
 #artifact-body audio.artifact-audio {
@@ -172,7 +176,7 @@
   max-height: 65vh;
   margin: 16px auto;
   border: 1px solid rgba(255, 255, 255, .12);
-  filter: grayscale(.2) contrast(.95)
+  filter: none
 }
 
 #artifact-body .artifact-caption {
@@ -1030,8 +1034,7 @@ video[controls]:focus-visible,
   margin: 0 auto 20px;
   padding: 14px 16px;
   border: 1px solid rgba(255, 255, 255, .24);
-  background: linear-gradient(135deg, rgba(255, 255, 255, .055), transparent 58%), #101010;
-  box-shadow: inset 0 0 22px rgba(255, 255, 255, .025);
+  background: #101010;
 }
 
 .collectible-top,
