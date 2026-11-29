@@ -24,6 +24,10 @@ All values are CSS pixels relative to the artboard. Preserve the decimal values.
 | HOME | 750.1 | 1234.22 | 114.8 | 73.57 |
 | MEMORY / PICK UP | 174.92 | 1354.35 | 553.15 | 172.3 |
 
+## CRT home controls
+
+Within the 238 × 177 logical CRT layout, both home navigation rows use 26px-high controls. The sound switch is 26 × 26px between My Collection and Sound Lab. Its transparent hit area expands with the CRT transform to a 44 CSS-pixel target.
+
 ## Interaction rules
 
 - COIN targets the circular physical acceptor.
