@@ -3563,6 +3563,708 @@
           ]
         }
       ]
+    },
+    {
+      "id": "daily-2026-07-25",
+      "title": "Water / Uno-Misaki — 25 July 2026",
+      "documentType": "travel-diary",
+      "date": "2026-07-25",
+      "status": "source-derived",
+      "languages": [
+        "en"
+      ],
+      "projectId": "japan-expedition",
+      "recordIds": [
+        "daily-2026-07-25"
+      ],
+      "tags": [
+        "Japan",
+        "Uno-Misaki Tunnel",
+        "Shiki",
+        "field recording"
+      ],
+      "sourceDocuments": [
+        {
+          "path": "documents/notes/daily/2026-07-25.md",
+          "gitBlobSha": "f69f6d31ac5bfbeb77503ebd27f594e0a8360ef1",
+          "role": "dated source-derived expedition chapter"
+        }
+      ],
+      "sections": [
+        {
+          "id": "15-30-onsen-yurari",
+          "title": "15:30 — Onsen Yurari",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Visit to Onsen Yurari after several days of forests, caves, driving and exploration."
+            },
+            {
+              "type": "paragraph",
+              "text": "Water had become one of the strongest recurring symbols of the expedition:"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Lake Saiko.",
+                "Lake Motosuko.",
+                "Cave springs.",
+                "Onsen."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "22-00-00-00-shojiko-night-drive-walk",
+          "title": "22:00–00:00 — Shojiko Night Drive / Walk",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Night drive and walk around Lake Shoji. White lilies appeared after the rain."
+            },
+            {
+              "type": "paragraph",
+              "text": "We had our first encounter with **Uno-Misaki Tunnel (宇の岬トンネル)**."
+            },
+            {
+              "type": "paragraph",
+              "text": "We took photographs inside and recorded the sounds. Julia decided to return to the tunnel to make project videos and record more sounds."
+            },
+            {
+              "type": "paragraph",
+              "text": "Eli still had some fever, so the walk was short."
+            },
+            {
+              "type": "paragraph",
+              "text": "On the way back came one of the longest and most detailed encounters with Shiki, with good video documentation."
+            },
+            {
+              "type": "paragraph",
+              "text": "Julia also remembered that her last performance before going to Japan had been about a deer. She interpreted this as possibly a premonition of Shiki."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Project material generated"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Uno-Misaki tunnel photographs.",
+                "Tunnel field recordings.",
+                "Plan for a return recording/video session.",
+                "Detailed Shiki documentation."
+              ]
+            },
+            {
+              "type": "divider"
+            },
+            {
+              "type": "paragraph",
+              "text": "**Later project connection:** Uno-Misaki became the basis for Julia's *Documentation of Julia Baranyuk*, where the tunnel is treated as a recording/archive device whose walls retain vibrations and memories."
+            }
+          ]
+        },
+        {
+          "id": "later-imaginative-reading-the-tunnel-that-remembers-6-augu",
+          "title": "Later imaginative reading — the tunnel that remembers (6 August)",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "On 6 August, Julia developed the tunnel idea into a more specific piece of speculative fiction. In her imagined version, the tunnel acts as a recording device: footsteps, coins, engines and bicycle movement accumulate as traces in its walls. Each sound seems to belong to a different layer of the area's past."
+            },
+            {
+              "type": "paragraph",
+              "text": "The fiction gives the tunnel a nightly **archive rotation**: older traces are overwritten, while new sounds enter the memory. A doubled image on a screen becomes two moments occupying the same frame; a camera-shutter sound suggests that the tunnel has recorded the passer-by in return. The tunnel is personified as an artist that wants to be noticed."
+            },
+            {
+              "type": "paragraph",
+              "text": "The imagined mica-and-vibration mechanism belongs to the artwork's fictional logic. It is not a factual claim about the real tunnel's construction, materials or recording technology. This later interpretation is part of Julia Baranyuk / Takismana's creative development of the field encounter, not a literal explanation of the place."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-07-26",
+      "title": "Toys / Rituals / Shrines — 26 July 2026",
+      "documentType": "travel-diary",
+      "date": "2026-07-26",
+      "status": "source-derived",
+      "languages": [
+        "en"
+      ],
+      "projectId": "japan-expedition",
+      "recordIds": [
+        "daily-2026-07-26"
+      ],
+      "tags": [
+        "Japan",
+        "shrines",
+        "ritual",
+        "Kawaguchiko"
+      ],
+      "sourceDocuments": [
+        {
+          "path": "documents/notes/daily/2026-07-26.md",
+          "gitBlobSha": "f84eb628d0914f766d0d6e78633eea4f0079bb95",
+          "role": "dated source-derived expedition chapter"
+        }
+      ],
+      "sections": [
+        {
+          "id": "12-00-extending-car-rental",
+          "title": "12:00 — Extending Car Rental",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The car rental was extended for another week."
+            }
+          ]
+        },
+        {
+          "id": "12-30-kawaguchiko-retro-toys-museum",
+          "title": "12:30 — Kawaguchiko Retro Toys Museum",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The museum contained many simple electronic toys that looked similar to Soviet electronic toys. There was also a simple video game on a Family Computer-like system connected to an old TV."
+            },
+            {
+              "type": "paragraph",
+              "text": "In the souvenir shop Julia found a lace for symbolic charms with kanji, UFO imagery and other motifs. Eli found an opossum."
+            },
+            {
+              "type": "paragraph",
+              "text": "We recorded the sound of the Kawaguchiko tower clock for the first time."
+            },
+            {
+              "type": "paragraph",
+              "text": "There were many monster toy figures aligned in long rows. In this arrangement they did not look scary at all, unlike how frightening they might appear in chaos."
+            },
+            {
+              "type": "paragraph",
+              "text": "The meaning was not yet clear, but it suggested something like **ordinary monsters**."
+            },
+            {
+              "type": "paragraph",
+              "text": "The eerie feeling of being inside a game continued."
+            }
+          ]
+        },
+        {
+          "id": "14-30-first-shrine-visit",
+          "title": "14:30 — First Shrine Visit",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "**Fujisan Sengen Shrine.**"
+            },
+            {
+              "type": "paragraph",
+              "text": "We began learning shrine rituals and bought two books for collecting shrine calligraphic pages."
+            },
+            {
+              "type": "paragraph",
+              "text": "They looked completely *onaji*, so we needed to sign them with our names. Julia spent a long time deciding which name to use and finally wrote the obtained name **タキスマナ (Takismana)**."
+            },
+            {
+              "type": "paragraph",
+              "text": "This became a turning point: the name became attached to something important within the expedition's ritual life."
+            }
+          ]
+        },
+        {
+          "id": "22-00-night-drive-arakura-shrine",
+          "title": "22:00 — Night Drive / Arakura Shrine",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "We drove to a local village and then Arakura Shrine."
+            },
+            {
+              "type": "paragraph",
+              "text": "The village itself was not impressive; we had already encountered it during the Lake Saiko night walk. What remained in the photographs were three jihankis, combining ordinary and surreal feelings: their lights shining in a completely empty parking area."
+            },
+            {
+              "type": "paragraph",
+              "text": "Arakura Shrine was 20–30 minutes away by car, high in the mountains and completely empty. The view included Fuji, an almost full Moon, and the lights of local towns and villages."
+            },
+            {
+              "type": "paragraph",
+              "text": "We recorded train sounds from the town that could be heard from the mountain."
+            },
+            {
+              "type": "paragraph",
+              "text": "We learned that the centre of a shrine should not be photographed. Later Koba-san told us that shrines should not be visited after sunset because the protective spirits are sleeping."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Recurring motifs reinforced"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Jihanki lights.",
+                "Night roads.",
+                "Shrines and ritual.",
+                "Sound travelling across distance.",
+                "The mountain as an active presence.",
+                "Rules and thresholds around sacred spaces."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-07-27",
+      "title": "Manyō / Mountain Ascent — 27 July 2026",
+      "documentType": "travel-diary",
+      "date": "2026-07-27",
+      "status": "source-derived",
+      "languages": [
+        "en"
+      ],
+      "projectId": "japan-expedition",
+      "recordIds": [
+        "daily-2026-07-27"
+      ],
+      "tags": [
+        "Japan",
+        "Mount Fuji",
+        "Manyōshū",
+        "mountain ascent"
+      ],
+      "sourceDocuments": [
+        {
+          "path": "documents/notes/daily/2026-07-27.md",
+          "gitBlobSha": "32b8e8029f98c91436eca517f3f6098ae98cfa24",
+          "role": "dated source-derived expedition chapter"
+        }
+      ],
+      "sections": [
+        {
+          "id": "08-00-morning-dance",
+          "title": "08:00 — Morning Dance",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Another regular Taki habit began: a morning dance in Saikoneon on the wooden stage in the mountain forest."
+            },
+            {
+              "type": "paragraph",
+              "text": "Taki's period of sadness disappeared for a couple of weeks."
+            }
+          ]
+        },
+        {
+          "id": "13-44-going-up-to-the-mountains",
+          "title": "13:44 — Going Up to the Mountains",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "We started ascending directly from Saikoneon. It was a challenging route."
+            },
+            {
+              "type": "paragraph",
+              "text": "Eli found a metal hook, which became our lucky thing during the day. With the hook he helped Taki climb the sliding ground of the mountain."
+            },
+            {
+              "type": "paragraph",
+              "text": "Eventually we found a trail. It led through the mountain ridge to two important checkpoints:"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "a stone with a Manyōshū tanka;",
+                "a viewpoint with a wooden construction where clouds were passing through the landscape."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "At the viewpoint we stopped to watch the running clouds, which seemed close enough to reach by hand, and recorded many videos. Some of these videos were later used by Taki in the project."
+            }
+          ]
+        },
+        {
+          "id": "the-manyoshu-stone",
+          "title": "The Manyōshū Stone",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The story connected with the stone was not yet finished within the project. The source preserves the archaic text because it remained important to the expedition."
+            },
+            {
+              "type": "paragraph",
+              "text": "The poem is traditionally associated with Mount Fuji and describes the mountain as something beyond ordinary language: a sacred and mysterious presence, impossible to name adequately."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Original archaic text"
+            },
+            {
+              "type": "paragraph",
+              "text": "なまよみの 甲斐の国  \nうち寄する 駿河の国と  \nこちごちの 国のみ中ゆ  \n出で立てる 富士の高嶺は"
+            },
+            {
+              "type": "paragraph",
+              "text": "天雲も い行きはばかり  \n飛ぶ鳥も 飛びも上らず  \n燃ゆる火を 雪もち消ち  \n降る雪を 火もち消ちつつ"
+            },
+            {
+              "type": "paragraph",
+              "text": "言ひも得ず 名付けも知らず  \nくすしくも います神かも  \n石花の海と 名付けてあるも  \nその山の つつめる海ぞ"
+            },
+            {
+              "type": "paragraph",
+              "text": "富士川と 人の渡るも  \nその山の 水のたぎちぞ  \n日の本の 大和の国の  \n鎮めとも います神かも"
+            },
+            {
+              "type": "paragraph",
+              "text": "宝とも なれる山かも  \n駿河なる 富士の高嶺は  \n見れど飽かぬかも"
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Poetic Russian translation preserved in the notes"
+            },
+            {
+              "type": "paragraph",
+              "text": "В стране Каи, что у края дорог,  \nВ стране Суруга, что волны ласкают,  \nПосередине этих земель  \nВозвышается Фудзи — высокая вершина."
+            },
+            {
+              "type": "paragraph",
+              "text": "Даже небесные облака,  \nИ те не смеют переступить её.  \nДаже летящие птицы,  \nНе могут взлететь выше неё."
+            },
+            {
+              "type": "paragraph",
+              "text": "Пылающий огонь снегом гасит,  \nПадающий снег огнём растапливает.  \nНи словом не высказать,  \nНи назвать, как должно,"
+            },
+            {
+              "type": "paragraph",
+              "text": "Великое божество, что там пребывает,  \nНепостижимое, сокрытое в горах.  \nМоре Иваси (морское побережье) — так названо это место,  \nПотому что оно окружено этой горой."
+            },
+            {
+              "type": "paragraph",
+              "text": "Река Фудзи, по которой переходят люди,  \nЭто воды, стекающие с той горы.  \nОна — хранительница земли Ямато,  \nСтраны, где восходит солнце."
+            },
+            {
+              "type": "paragraph",
+              "text": "Она — сокровище,  \nДрагоценность, что хранит Японию.  \nВ стране Суруга, на высокой вершине Фудзи,  \nСмотрю — и не могу наглядеться."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Modern version in the source notes"
+            },
+            {
+              "type": "paragraph",
+              "text": "なまよみの甲斐の国、  \n波が寄せる駿河の国、  \nその二つの国の真ん中から  \nそびえ立っている富士の高嶺は、"
+            },
+            {
+              "type": "paragraph",
+              "text": "空の雲さえも行く手を阻まれ、  \n空飛ぶ鳥も、その上へは飛び上がれない。  \n燃えさかる火を雪が消し、  \n降り積もる雪を火が消しながら、"
+            },
+            {
+              "type": "paragraph",
+              "text": "言葉では言い表せず、  \n名前を付けることもできないほど、  \n不思議で霊妙な神が  \nそこにいらっしゃるのだろう。"
+            },
+            {
+              "type": "paragraph",
+              "text": "「石花の海」と呼ばれている湖も、  \nこの山がせき止めた海であり、  \n「富士川」と呼ばれ、人々が渡る川も、  \nこの山から流れ出る激しい水なのだ。"
+            },
+            {
+              "type": "paragraph",
+              "text": "日本の、大和の国を鎮める神として  \nそこにいらっしゃるのだろう。  \n宝ともいうべき山である。"
+            },
+            {
+              "type": "paragraph",
+              "text": "駿河にある富士の高嶺は、  \nどれほど見ても、決して見飽きることがない。"
+            },
+            {
+              "type": "paragraph",
+              "text": "**巻3・320**"
+            },
+            {
+              "type": "paragraph",
+              "text": "不尽の嶺に 降り置く雪は  \n六月の 十五日に消ぬれば  \nその夜降りけり"
+            },
+            {
+              "type": "paragraph",
+              "text": "**Modern reading**"
+            },
+            {
+              "type": "paragraph",
+              "text": "ふじのねに ふりおくゆきは  \nみなづきの もちにきゆれば  \nそのよふりけり"
+            },
+            {
+              "type": "paragraph",
+              "text": "The source notes repeat this second poem as an additional Manyōshū reference."
+            }
+          ]
+        },
+        {
+          "id": "the-story-of-the-stone",
+          "title": "The Story of the Stone",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "According to the story recorded in the notes, the stone was installed in the 1960s by a professor of literature from outside Japan who walked this route with his Japanese friend. They stopped at the viewpoint with a beautiful view of Fuji, and the Japanese friend quoted the Manyōshū poem."
+            },
+            {
+              "type": "paragraph",
+              "text": "Several years later the friend died, and the professor installed the stone at exactly that place."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Observations"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Don't refuse a tool proposed to you in such a strange game called Life. It may be extremely useful. The metal hook became an example of this.",
+                "Death and memory are not always a graveyard. They can be poetic: an impression of admiration that was true a thousand years ago and is still true now."
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Ported from an explicitly labelled chronological section in the reconstruction. The daily index explicitly has no standalone 30 July chapter; none is created."
+      ]
+    },
+    {
+      "id": "daily-2026-07-28",
+      "title": "Tokyo / Accepted & Rejected Places — 28 July 2026",
+      "documentType": "travel-diary",
+      "date": "2026-07-28",
+      "status": "source-derived",
+      "languages": [
+        "en"
+      ],
+      "projectId": "japan-expedition",
+      "recordIds": [
+        "daily-2026-07-28"
+      ],
+      "tags": [
+        "Japan",
+        "Tokyo",
+        "Harajuku",
+        "independent music"
+      ],
+      "sourceDocuments": [
+        {
+          "path": "documents/notes/daily/2026-07-28.md",
+          "gitBlobSha": "c2887d7df970adf126feafb559c245483a35d835",
+          "role": "dated source-derived expedition chapter"
+        }
+      ],
+      "sections": [
+        {
+          "id": "second-trip-to-tokyo",
+          "title": "Second Trip to Tokyo",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The second trip was more organized than the first. We already knew the rules of the game: roads, parking, transportation, where to eat and what we wanted to do."
+            },
+            {
+              "type": "paragraph",
+              "text": "We arrived at Harajuku Station and first went to a large shrine and park. It was not bad, but it was spoiled by tourists, and the tremulous feeling we had experienced in local shrines was missing."
+            },
+            {
+              "type": "paragraph",
+              "text": "Suddenly our mood almost synchronously dropped. Something felt wrong, so we left."
+            },
+            {
+              "type": "paragraph",
+              "text": "Maybe Tokyo was simply not accepting us."
+            }
+          ]
+        },
+        {
+          "id": "harajuku-searching-for-independent-music",
+          "title": "Harajuku / Searching for Independent Music",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "We continued through the lively streets of Harajuku and bought some stylish clothes."
+            },
+            {
+              "type": "paragraph",
+              "text": "We were still looking for independent music shops, ordinary music shops, and other possible connections through which we could share our CDs, cassettes, drawings and comicbooks with Japanese people."
+            },
+            {
+              "type": "paragraph",
+              "text": "This time we were more lucky."
+            },
+            {
+              "type": "paragraph",
+              "text": "A girl in a music shop recognized **Gakupo** in Taki's earrings. That became the clue that allowed the conversation to continue."
+            },
+            {
+              "type": "paragraph",
+              "text": "We shared Eli's Kasane Teto drawings first — it always works — then our music, and then asked for further contacts with galleries, concerts and other places."
+            },
+            {
+              "type": "paragraph",
+              "text": "The gallery sidequest was not very successful, but it was still much better than the first attempt in Akihabara."
+            },
+            {
+              "type": "paragraph",
+              "text": "In the end we managed to leave jazz CDs in a good jazz music shop with a very friendly and jazz-loving guy. Hopefully they are now in good hands."
+            }
+          ]
+        },
+        {
+          "id": "the-way-back",
+          "title": "The Way Back",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The way back from Tokyo was long and difficult as always."
+            },
+            {
+              "type": "paragraph",
+              "text": "This time we stopped several times near jihankis and rivers to regain concentration."
+            },
+            {
+              "type": "paragraph",
+              "text": "The feeling that a jihanki was not simply a vending machine became stronger and stronger, although the idea had still not been clearly formulated."
+            },
+            {
+              "type": "paragraph",
+              "text": "That happened the next day."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Observations"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Places can accept or reject you through their atmosphere. Sudden mood changes became part of how we perceived locations.",
+                "**Gakupo** became another digital spirit and guide, opening doors that were otherwise difficult to enter.",
+                "**Jihanki** increasingly felt like a place with a friendly presence rather than ordinary infrastructure."
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Ported from an explicitly labelled chronological section in the reconstruction; preserved as a distinct date-specific source chapter."
+      ]
+    },
+    {
+      "id": "daily-2026-07-29",
+      "title": "Ryugu Cave / Koyodai — 29 July 2026",
+      "documentType": "travel-diary",
+      "date": "2026-07-29",
+      "status": "source-derived",
+      "languages": [
+        "en"
+      ],
+      "projectId": "japan-expedition",
+      "recordIds": [
+        "daily-2026-07-29"
+      ],
+      "tags": [
+        "Japan",
+        "Ryugu Cave",
+        "Mount Koyodai",
+        "yōkai"
+      ],
+      "sourceDocuments": [
+        {
+          "path": "documents/notes/daily/2026-07-29.md",
+          "gitBlobSha": "575ab78f2af3ae79739d2539c624e9c7e4127048",
+          "role": "dated source-derived expedition chapter"
+        }
+      ],
+      "sections": [
+        {
+          "id": "afternoon-hike",
+          "title": "Afternoon Hike",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "**Ryugu Cave – Mount Koyodai Loop, Fuji-Hakone-Izu National Park**"
+            },
+            {
+              "type": "paragraph",
+              "text": "The hike followed the route previously recommended by Koba-san."
+            },
+            {
+              "type": "paragraph",
+              "text": "The route incorporated features that had already become integral to the expedition:"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Underground spaces.",
+                "Mountain paths.",
+                "Forests.",
+                "Water sources.",
+                "Hidden locations away from major tourist routes."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Unlike the crowded caves visited earlier in Aokigahara, this route had a quieter and more intimate atmosphere. The first part was physically demanding and marked a transition from ordinary walking to venturing deeper into the mountains."
+            },
+            {
+              "type": "paragraph",
+              "text": "Ryugu Cave reinforced a recurring pattern: a place initially appears as a simple location on a map, then transforms into something else when entered."
+            },
+            {
+              "type": "paragraph",
+              "text": "The cave was not only a geological formation. It was also associated with water, worship and the relationship between humans and the natural world. This connected directly with Koba-san's explanation that a small shrine was dedicated to the spring inside the cave."
+            }
+          ]
+        },
+        {
+          "id": "evolution-of-the-yokai-concept",
+          "title": "Evolution of the Yōkai Concept",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The concept of yōkai evolved during the expedition. They were not necessarily creatures lurking somewhere."
+            },
+            {
+              "type": "paragraph",
+              "text": "They could also represent:"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "The atmosphere of a place.",
+                "Memories associated with a place.",
+                "The notion that landscapes have character."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Ryugu Cave reinforced a core belief: the most interesting places were often not famous tourist attractions, but locations where nature, history and human imagination overlapped."
+            },
+            {
+              "type": "paragraph",
+              "text": "**The yōkai were not found. They were gradually created.**"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
