@@ -662,6 +662,14 @@ if (!existsSync(path.join(root, "sw.js"))) report("Missing service worker: sw.js
 
 for (const [page, prefix] of [["index.html", "site"], ["projects/aokigahara/index.html", "AOKIGAHARA"]]) {
   const html = read(page);
+  if (page === "projects/aokigahara/index.html") {
+    if (!html.includes("HOW THE MUSIC RUNS") || !html.includes("I left a recorder in the forest")) {
+      report("AOKIGAHARA page must retain its revised project heading and first-person field-recording origin.");
+    }
+    if (/INITIAL CONDITIONS|INDEPENDENT PROCESSES|PROBABILISTIC EVENTS|STATE ACCUMULATION/.test(html)) {
+      report("AOKIGAHARA page must not restore the old SYSTEM FLOW text ladder.");
+    }
+  }
   for (const match of html.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi)) {
     const target = match[1];
     if (/^(https?:|data:)/i.test(target)) continue;
