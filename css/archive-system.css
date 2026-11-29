@@ -1,4 +1,4 @@
-/* Supplemental CRT, receipt and service-terminal styling. */
+/* CRT panels and service terminal. */
 #screen-content .archive {
   height: 100%;
   max-height: 100%;
@@ -557,7 +557,7 @@
   border: 1px solid rgba(255, 255, 255, .13)
 }
 
-/* Secondary home actions */
+
 .home-actions {
   display: flex;
   flex-wrap: wrap;
@@ -582,7 +582,7 @@
   background: rgba(255, 255, 255, .08)
 }
 
-/* Anonymous collection actions shared with the service terminal. */
+/* Collection actions. */
 .collection-actions {
   display: flex;
   justify-content: flex-end;
@@ -619,7 +619,7 @@
   }
 }
 
-/* Persistent credits, status announcements and accessible focus. */
+/* Credits and focus states. */
 #artifact-close { width: 44px; height: 44px; }
 
 .credit-display {
@@ -679,7 +679,7 @@ video[controls]:focus-visible,
   outline-offset: 3px !important
 }
 
-/* discovery, map, personality, collectibles and installation panels */
+/* Archive panels. */
 
 
 .home-actions button {
@@ -1090,7 +1090,7 @@ video[controls]:focus-visible,
 }
 
 
-/* device access, map composition and media recovery */
+/* Responsive layout and media recovery. */
 html.machine-scroll,
 html.machine-scroll body {
   height: auto;
@@ -1111,8 +1111,7 @@ select {
   touch-action: manipulation;
 }
 
-/* The cabinet's hit-area geometry belongs to the 904 × 1656 artboard
-   and is defined in jihanki-analog.css. Keep only the unpainted control surface here. */
+/* Transparent physical hit areas; geometry is defined in jihanki-analog.css. */
 #coin-button,
 #home-button {
   border-color: transparent !important;
@@ -1151,7 +1150,7 @@ select {
 }
 
 
-/* Sound Lab is the primary creative tool on the CRT home screen. */
+/* CRT home controls. */
 .home-boot .boot-loading {
   margin-top: 12px;
   max-width: 210px;
@@ -1285,7 +1284,7 @@ select {
   background: transparent;
 }
 
-/* Credit readout. */
+
 .credit-display {
   display: flex;
   align-items: center;
@@ -1318,7 +1317,7 @@ select {
   color: rgba(255, 255, 255, .7);
 }
 
-/* Mobile scaling is established before the controller's first resize callback. */
+/* Set mobile scale before the first resize. */
 html.machine-scroll #viewport {
   position: absolute;
   top: 12px;
@@ -1342,7 +1341,7 @@ html.machine-scroll body {
 }
 
 
-/* Transaction result. */
+
 .transaction-confirmation {
   margin: 8px 0 14px;
   padding: 8px 10px;
@@ -1355,7 +1354,7 @@ html.machine-scroll body {
 }
 
 
-/* COIN and HOME remain transparent hit areas over the photographed controls. */
+/* Physical COIN and HOME hit areas. */
 #coin-button,
 #home-button,
 #coin-button:hover,
@@ -1402,9 +1401,7 @@ html.machine-scroll body {
   opacity: .8;
 }
 
-/* keep the entire home masthead and its live status line inside the CRT.
-   Flex items with intrinsic text width can exceed max-width unless width/min-width
-   are also constrained. This is especially noticeable with Safari font metrics. */
+/* Bound intrinsic flex widths to prevent CRT overflow in Safari. */
 .home-boot {
   box-sizing: border-box;
   display: flex;
