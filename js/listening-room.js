@@ -1,7 +1,4 @@
-/* Listening Room.
-   A sequential archive player for existing public renders and sound fragments.
-   Sound Lab remains the place for live multi-layer mixing. No audio is generated,
-   uploaded, transformed or assigned new provenance here. */
+/* Sequential player for archived sources; Sound Lab owns live mixing. */
 (function () {
   "use strict";
 
