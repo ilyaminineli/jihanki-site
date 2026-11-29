@@ -160,6 +160,39 @@ if (documentText) {
           report("Archive record references a missing structured document: " + record.id + " -> " + record.documentId);
         }
       });
+      const documentContext = vm.createContext({
+        window: {},
+        URL,
+        location: { href: "https://jihanki.invalid/" },
+        fetch: async () => ({ ok: true, json: async () => payload }),
+        console: { error: (...args) => report("Structured document runtime: " + args.join(" ")) }
+      });
+      try {
+        vm.runInContext(read("js/archive-documents.js"), documentContext, { filename: "js/archive-documents.js" });
+        const loaded = await documentContext.window.JIHANKI_DOCUMENTS_READY;
+        if (!loaded) report("Structured document runtime failed to load data/documents.json.");
+        const searchText = documentContext.window.JIHANKI_DOCUMENTS?.searchText;
+        const renderDocument = documentContext.window.JIHANKI_DOCUMENTS?.render;
+        const searchChecks = [
+          ["fuji-six-yokai", "pos eugene"],
+          ["aokigahara-pentalogy", "kagura machine"],
+          ["archive-rotation", "retired in m73"],
+          ["kadoya-shoten-miura", "三浦正重"],
+          ["photo-identification-evidence", "photo-179"]
+        ];
+        searchChecks.forEach(([id, phrase]) => {
+          if (!searchText?.(id).includes(phrase)) report("Full-text search did not index " + phrase + " in " + id + ".");
+          if (!renderDocument?.(id)) report("Structured reader returned empty content for " + id + ".");
+        });
+        if (!searchText?.("kadoya-shoten-miura").includes("fujisan.ne.jp/sightseeing/1860")) {
+          report("Citation URL is missing from the structured search index.");
+        }
+        if (!renderDocument?.("kadoya-shoten-miura").includes("Original testimony")) {
+          report("The structured reader did not render original testimony.");
+        }
+      } catch (error) {
+        report("Structured document reader/search test failed: " + (error?.stack || error));
+      }
     }
   } catch (error) {
     report("Structured archive documents are invalid JSON: " + error.message);

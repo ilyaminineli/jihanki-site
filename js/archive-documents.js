@@ -85,10 +85,19 @@
   function textFor(document) {
     const sections = (document.sections || []).map(section => [section.title, expandBlocks(section.blocks, document, "text", new Set())].join(" "));
     const fragments = Object.values(document.sharedFragments || {}).map(blocks => expandBlocks(blocks, document, "text", new Set()));
-    const claims = (document.claims || []).map(claim => [claim.statement, claim.status, ...(claim.recordIds || []), ...(claim.citationIds || [])].filter(Boolean).join(" "));
-    const citations = (document.citations || []).map(source => [source.title, source.type, source.url, source.context, ...(source.supports || [])].filter(Boolean).join(" "));
+    const claims = (document.claims || []).map(claim => [claim.id, claim.statement, claim.status, ...(claim.recordIds || []), ...(claim.citationIds || [])].filter(Boolean).join(" "));
+    const citations = (document.citations || []).map(source => [source.id, source.title, source.type, source.url, source.context, ...(source.supports || [])].filter(Boolean).join(" "));
     const testimony = (document.testimony || []).map(entry => [entry.speaker, entry.text, entry.context, entry.handling].filter(Boolean).join(" "));
-    return [document.title, document.documentType, document.status, document.implementationStatus, ...(document.tags || []), sections.join(" "), fragments.join(" "), claims.join(" "), citations.join(" "), testimony.join(" ")].filter(Boolean).join(" ").toLowerCase();
+    const credits = (document.credits || []).map(credit => [credit.role, credit.name].filter(Boolean).join(" "));
+    const provenance = (document.sourceDocuments || []).map(source => [source.path, source.role].filter(Boolean).join(" "));
+    const identifiers = [document.id, document.projectId, document.cover, ...(document.recordIds || []), ...(document.entityIds || []), ...(document.languages || [])];
+    const notes = document.notes || [];
+    return [
+      document.title, document.documentType, document.status, document.implementationStatus,
+      document.fictionNotice, ...(document.tags || []), ...identifiers, ...notes,
+      sections.join(" "), fragments.join(" "), claims.join(" "), citations.join(" "),
+      testimony.join(" "), credits.join(" "), provenance.join(" ")
+    ].filter(Boolean).join(" ").toLowerCase();
   }
 
   function render(documentId) {
@@ -100,6 +109,16 @@
     }).join("");
     const credits = (document.credits || []).length
       ? '<section class="archive-document-credits"><h2>Credits</h2><ul>' + document.credits.map(credit => "<li><strong>" + inline(credit.role || "") + ":</strong> " + inline(credit.name || "") + "</li>").join("") + "</ul></section>" : "";
+    const testimony = (document.testimony || []).length
+      ? '<section class="archive-document-testimony"><h2>Original testimony</h2><ul>' +
+        document.testimony.map(entry => "<li>" + (entry.speaker ? "<strong>" + inline(entry.speaker) + "</strong>" : "") +
+          "<blockquote>" + inline(entry.text || "") + "</blockquote>" +
+          (entry.context ? "<p>" + inline(entry.context) + "</p>" : "") +
+          (entry.handling ? "<small>" + inline(entry.handling) + "</small>" : "") + "</li>").join("") +
+        "</ul></section>" : "";
+    const notes = (document.notes || []).length
+      ? '<section class="archive-document-notes"><h2>Archive notes</h2><ul>' +
+        document.notes.map(note => "<li>" + inline(note) + "</li>").join("") + "</ul></section>" : "";
     const claims = (document.claims || []).length
       ? '<section class="archive-document-evidence"><h2>Evidence and editorial status</h2><ul>' + document.claims.map(claim => "<li>" + inline(claim.statement || "") + (claim.status ? ' <small>[' + esc(claim.status) + "]</small>" : "") + "</li>").join("") + "</ul></section>" : "";
     const citations = (document.citations || []).length
@@ -108,7 +127,7 @@
           return '<li><a class="markdown-link" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + inline(source.title || source.url) + "</a>" + (source.context ? "<p>" + inline(source.context) + "</p>" : "") + "</li>";
         }).join("") + "</ol></section>" : "";
     const notice = document.fictionNotice ? '<p class="archive-document-notice">' + inline(document.fictionNotice) + "</p>" : "";
-    return notice + credits + sections + claims + citations;
+    return notice + credits + testimony + notes + sections + claims + citations;
   }
 
   const ready = fetch("data/documents.json", { cache: "no-cache" })
