@@ -34,7 +34,7 @@ node scripts/validate-archive.mjs
 node scripts/validate-interface.mjs
 ```
 
-GitHub Actions runs the same checks and JavaScript syntax validation. Physical browser and device review remains necessary before a release.
+The current site behaviour has been confirmed in the browser. GitHub Actions runs the manifest, archive, interface and JavaScript syntax checks.
 
 ## Repository map
 
