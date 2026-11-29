@@ -623,3 +623,36 @@
     height: 60px;
   }
 }
+
+
+/* Narrow CRT and phone widths: keep mixer transport and level controls readable. */
+@media(max-width:560px) {
+  .installation-track-controls {
+    padding-left: 0;
+  }
+
+  .installation-volume {
+    flex: 1 1 150px;
+  }
+
+  .installation-volume input {
+    flex: 1;
+    min-width: 80px;
+  }
+
+  .installation-track-status {
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
+
+  .installation-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 68px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .installation-track {
+    transition: none;
+  }
+}
