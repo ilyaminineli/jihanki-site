@@ -929,3 +929,17 @@ html, body, button, input, select, textarea {
 @media (prefers-reduced-motion: reduce) {
   .boot, .boot-loading { animation: none !important; }
 }
+
+/* The CRT home controls keep the original hierarchy, with VT323 in place of
+   the former Courier lettering. Their dimensions remain the old 238 × 177 UI
+   dimensions and are enlarged only by the single screen transform above. */
+#screen-content .home-primary button,
+#screen-content .home-boot .home-actions button,
+#screen-content .home-archive-tools,
+#screen-content .home-archive-tools button,
+#screen-content .archive-title,
+#screen-content .archive-status,
+#screen-content .archive-item,
+#screen-content .archive-item small {
+  font-family: var(--jhk-font-mono) !important;
+}
