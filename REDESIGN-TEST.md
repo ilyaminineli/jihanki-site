@@ -12,6 +12,26 @@ The cabinet shell now uses the supplied 904 × 1656 artboard. Archive data and t
 4. Check desktop, narrow mobile and landscape mobile.
 5. Test all eight product bays, the CRT, coin control, home control and pickup panel.
 
+## Exact Figma geometry
+
+All values below are artboard coordinates in CSS pixels. Keep the decimals; do not round them back to the earlier 904 × 1656 draft values.
+
+| Layer | X | Y | Width | Height |
+|---|---:|---:|---:|---:|
+| Cabinet image | 3 | 8 | 899 | 1646 |
+| CRT | 176.91 | 134.87 | 549.18 | 431.25 |
+| VIDEO | 80.44 | 630.5 | 143.13 | 246.5 |
+| PHOTO | 239.44 | 630.5 | 143.13 | 246.5 |
+| UTAU | 398.44 | 630.5 | 143.13 | 246.5 |
+| DOCS | 557.44 | 630.5 | 143.13 | 246.5 |
+| MUSIC | 81.44 | 951.5 | 143.13 | 246.5 |
+| SOUND | 240.44 | 951.5 | 143.13 | 246.5 |
+| NOTES | 399.44 | 951.5 | 143.13 | 246.5 |
+| PERFORMANCE | 558.44 | 951.5 | 143.13 | 246.5 |
+| COIN | 776.12 | 774.88 | 62.76 | 60.24 |
+| HOME | 750.1 | 1234.22 | 114.8 | 73.57 |
+| PICK UP | 174.92 | 1354.35 | 553.15 | 172.3 |
+
 ## Design decisions
 
 - Screen and hit areas use the exact decimal coordinates from the latest Figma CSS export.
