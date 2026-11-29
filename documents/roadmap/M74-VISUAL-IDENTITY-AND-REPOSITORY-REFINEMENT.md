@@ -1,20 +1,12 @@
 # M74: Visual Identity and Repository Refinement
 
-**Status:** Initial redesign implemented on the redesign branch. M75 continues the interface and editorial cleanup.
+**Status:** Implemented on the redesign branch.
 
-## Delivered
-
-- Established the shared monochrome visual tokens and typography roles.
+- Established shared monochrome tokens and typography roles.
 - Separated cabinet, Chronology, Sound Lab, Memory Map and Collection styles.
 - Removed the retired Daily Rotation runtime.
-- Reduced map glow and preserved source colour in archive media and album artwork.
-- Reorganised photo intake and research material without discarding provenance.
-- Added interface and repository validation.
+- Reduced map decoration and retained original media colour.
+- Organised research and photo-intake records.
+- Added archive and interface validation.
 
-## Boundaries
-
-The cabinet artwork and 904 × 1656 geometry remain unchanged. Archive records, source wording and original media are not design material to be rewritten.
-
-## Remaining review
-
-Automated checks cover repository integrity and interface contracts. Desktop Chrome and Firefox, iOS Safari, Android Chrome, keyboard navigation, sound playback and touch accuracy still require manual review.
+The cabinet artwork, artboard geometry and original archive material remain unchanged. M75 records the subsequent interface and editorial cleanup.
