@@ -148,7 +148,7 @@ const screen = document.getElementById("screen-content");
         ? "KEPT WORKS ARE BOOKMARKS. SHELVES ARE NAMED GROUPS YOU CURATE YOURSELF. ADDING A WORK TO A SHELF DOES NOT SPEND CREDITS."
         : "KEPT WORKS ARE BOOKMARKS. TO CREATE A NAMED GROUP, OPEN MY COLLECTION / SHELVES FIRST. SHELVES DO NOT SPEND CREDITS.") +
       '</p></div>' : "";
-    const returnToMuseum = currentView === "museum" ? '<button type="button" data-return-museum>RETURN TO MY MUSEUM</button>' : "";
+    const returnToMuseum = currentView === "museum" ? '<button type="button" data-return-museum>Return to my collection</button>' : "";
     actions.innerHTML = '<span class="artifact-credit-status">CREDIT BALANCE / ' + credits + '</span>' + transaction + dossier + museumTools + returnToMuseum;
   }
   function artifactFeedback(message) {
@@ -560,7 +560,7 @@ const screen = document.getElementById("screen-content");
     window.JIHANKI_EVENTS.record("memory-opened", { itemId: item.id });
     const status = window.JIHANKI_INVENTORY.status(item);
     const unavailable = !window.JIHANKI_INVENTORY.isAvailable(item);
-    const date = item.date || "UNDATED";
+    const date = item.date || "Undated";
     const author = item.author || "ARCHIVE";
     artifactContent.innerHTML =
       mapReturnMarkup() +
@@ -714,31 +714,32 @@ const screen = document.getElementById("screen-content");
 
   function museumRender(tab) {
     const museum = window.JIHANKI_MUSEUM, records = window.JIHANKI_COLLECTION.all(), objects = window.JIHANKI_COLLECTION.objects(), stats = museum.stats();
-    const storage = museum.storageAvailable ? "LOCAL / SAVED IN THIS BROWSER" : "SESSION ONLY / STORAGE UNAVAILABLE";
+    const storage = museum.storageAvailable
+      ? "Saved in this browser."
+      : "Browser storage unavailable; changes last for this session.";
     let content = "";
     if (tab === "overview") {
       const trailCount = museum.trail().length;
-      content = '<div class="museum-intro"><span>YOUR COLLECTION</span><p>Collected works, saved entries, objects and the records you have opened. This collection is stored in this browser.</p></div>' +
-        '<div class="museum-stats"><span><strong>' + records.length + '</strong> WORKS</span><span><strong>' + objects.length + '</strong> OBJECTS</span>' +
-        '<span><strong>' + stats.kept + '</strong> SAVED</span><span><strong>' + stats.visits + '</strong> VISITS</span></div>' +
-        '<section class="museum-trail-preview"><div><span>VISIT TRAIL</span><strong>' + trailCount + ' FRAGMENTS</strong></div>' +
-        '<p>A local list of the archive entries you have opened.</p>' +
-        '<button type="button" data-museum-tab="trail">OPEN VISIT TRAIL</button></section>' +
-        '<div class="museum-storage-note">' + storage + ' / NOTHING IS SENT TO A SERVER.</div>';
+      content = '<div class="museum-intro"><span>My collection</span><p>Collected works, saved entries and objects.</p></div>' +
+        '<div class="museum-stats"><span><strong>' + records.length + '</strong> Works</span><span><strong>' + objects.length + '</strong> Objects</span>' +
+        '<span><strong>' + stats.kept + '</strong> Saved</span><span><strong>' + stats.visits + '</strong> Visits</span></div>' +
+        '<section class="museum-trail-preview"><div><span>Visit trail</span><strong>' + trailCount + ' entries</strong></div>' +
+        '<button type="button" data-museum-tab="trail">View trail</button></section>' +
+        '<div class="museum-storage-note">' + storage + '</div>';
     } else if (tab === "works") {
       const pref = museum.preferences(), categories = [...new Set(records.map(record => String(record.category || "archive").toLowerCase()))].sort();
-      content = '<div class="museum-toolbar"><label>FIND A WORK<input id="museum-search" type="search" placeholder="Title, artist, year…" autocomplete="off"></label>' +
-        '<label>CATEGORY<select id="museum-category"><option value="all">ALL CATEGORIES</option>' + categories.map(value =>
+      content = '<div class="museum-toolbar"><label>Find a work<input id="museum-search" type="search" placeholder="Title, artist, year…" autocomplete="off"></label>' +
+        '<label>Category<select id="museum-category"><option value="all">All categories</option>' + categories.map(value =>
           '<option value="' + esc(value) + '" ' + (pref.category === value ? "selected" : "") + '>' + esc(value.toUpperCase()) + '</option>').join("") + '</select></label>' +
-        '<label>ORDER<select id="museum-sort"><option value="recent" ' + (pref.sort === "recent" ? "selected" : "") + '>RECENT</option>' +
-        '<option value="title" ' + (pref.sort === "title" ? "selected" : "") + '>TITLE</option><option value="oldest" ' + (pref.sort === "oldest" ? "selected" : "") + '>FIRST ACQUIRED</option>' +
-        '<option value="most" ' + (pref.sort === "most" ? "selected" : "") + '>MOST ACQUIRED</option></select></label></div>' +
+        '<label>Order<select id="museum-sort"><option value="recent" ' + (pref.sort === "recent" ? "selected" : "") + '>Recent</option>' +
+        '<option value="title" ' + (pref.sort === "title" ? "selected" : "") + '>Title</option><option value="oldest" ' + (pref.sort === "oldest" ? "selected" : "") + '>First acquired</option>' +
+        '<option value="most" ' + (pref.sort === "most" ? "selected" : "") + '>Most acquired</option></select></label></div>' +
         '<div id="museum-work-list" class="museum-list">' + museumWorkMarkup("", pref.category, pref.sort) + '</div>';
     } else if (tab === "more") {
       const moreLinks = [
-        ["kept", "SAVED WORKS", "Entries you chose to keep without purchasing them."],
-        ["trail", "VISIT TRAIL", "A browser-local list of archive entries you have opened."],
-        ["care", "BACKUP AND STORAGE", "Export, restore or clear selected local data."]
+        ["kept", "Saved works", "Entries you saved without purchasing."],
+        ["trail", "Visit trail", "Records you have opened."],
+        ["care", "Backup and storage", "Export, restore or clear local data."]
       ];
       content = '<div class="museum-more-list">' + moreLinks.map(([id, title, description]) =>
         '<button type="button" data-museum-tab="' + id + '" class="museum-more-item"><strong>' + title + '</strong><span>' + description + '</span></button>'
@@ -749,51 +750,51 @@ const screen = document.getElementById("screen-content");
       const souvenirs = objects.filter(object => !["field-impression", "memory-trace"].includes(object.kind));
       const objectRows = list => list.map(object => '<button type="button" class="museum-object-row" data-museum-object="' + esc(object.id) + '"><span class="museum-object-stamp">' +
         esc(object.stamp) + '</span><strong>' + esc(object.title) + '</strong><small>' + esc(object.serial) + ' / ' + esc(object.archiveDate) + '</small></button>').join("");
-      content = (souvenirs.length ? '<div class="museum-section-heading">SERIALIZED MEMORY OBJECTS / ' + souvenirs.length + '</div>' + objectRows(souvenirs) : "") +
-        (fieldPasses.length ? '<div class="museum-section-heading">FIELD IMPRESSIONS / ' + fieldPasses.length + '</div>' + objectRows(fieldPasses) : "") +
-        (memoryTraces.length ? '<div class="museum-section-heading">MEMORY TRACES / ' + memoryTraces.length + '</div>' + objectRows(memoryTraces) : "") +
-        (objects.length ? '<div class="museum-storage-note">OBJECTS, FIELD IMPRESSIONS AND TRACES ARE PRIVATE TO THIS BROWSER AND INCLUDED IN COLLECTION BACKUPS.</div>' :
-          '<div class="collection-empty">NO OBJECTS HAVE BEEN COLLECTED YET.</div>');
+      content = (souvenirs.length ? '<div class="museum-section-heading">Memory objects / ' + souvenirs.length + '</div>' + objectRows(souvenirs) : "") +
+        (fieldPasses.length ? '<div class="museum-section-heading">Field impressions / ' + fieldPasses.length + '</div>' + objectRows(fieldPasses) : "") +
+        (memoryTraces.length ? '<div class="museum-section-heading">Memory traces / ' + memoryTraces.length + '</div>' + objectRows(memoryTraces) : "") +
+        (objects.length ? '<div class="museum-storage-note">Objects are saved in this browser and included in collection backups.</div>' :
+          '<div class="collection-empty">No objects collected yet.</div>');
     } else if (tab === "kept") {
       const kept = museum.keptIds().map(id => byId(id)).filter(Boolean);
-      content = '<div class="museum-section-heading">WORKS YOU CHOSE TO KEEP / ' + kept.length + '</div>' +
+      content = '<div class="museum-section-heading">Saved works / ' + kept.length + '</div>' +
         (kept.length ? kept.map((item, index) => '<button type="button" class="museum-row" data-museum-open="' + esc(item.id) + '"><span>' +
           String(index + 1).padStart(2, "0") + ' / ' + esc(item.title) + '</span><small>' + esc(item.date || "UNDATED") + '</small></button>').join("") +
-          '<div class="museum-storage-note">KEPT WORKS ARE SEPARATE FROM PURCHASES. YOU CAN KEEP AN ENTRY WITHOUT DISPENSING IT.</div>' :
-          '<div class="collection-empty">KEEP A WORK FROM ITS MEMORY VIEW TO PLACE IT HERE.</div>');
+          '<div class="museum-storage-note">Saved works are separate from purchases.</div>' :
+          '<div class="collection-empty">Save a work from its memory view to see it here.</div>');
     } else if (tab === "trail") {
       const trail = museum.trail().slice(-100).reverse();
-      content = '<div class="museum-section-heading">RECENT VISIT TRAIL / ' + trail.length + '</div>' +
+      content = '<div class="museum-section-heading">Recent visits / ' + trail.length + '</div>' +
         (trail.length ? trail.map((entry, index) => '<button type="button" class="museum-row" data-museum-open="' + esc(entry.id) + '"><span>' +
           String(index + 1).padStart(2, "0") + ' / ' + esc(entry.title) + '</span><small>' + esc(entry.category || "ARCHIVE") + ' / ' + esc(formatArchiveTimestamp(entry.visitedAt)) + '</small></button>').join("") :
-          '<div class="collection-empty">YOUR VISIT TRAIL IS EMPTY.</div>') +
-        '<div class="museum-actions"><button type="button" data-museum-care="clear-trail">CLEAR VISIT TRAIL</button></div>';
+          '<div class="collection-empty">No visits recorded yet.</div>') +
+        '<div class="museum-actions"><button type="button" data-museum-care="clear-trail">Clear visit trail</button></div>';
     } else if (tab === "shelves") {
       const shelves = museum.shelves();
-      content = '<div class="museum-shelf-guide"><strong>SHELVES ARE YOUR OWN NAMED GROUPS OF MEMORIES.</strong><p>Create a shelf here, then open any archive work and choose ADD THIS WORK TO A SHELF. A work can appear on more than one shelf. This is a private browser-local selection: it does not purchase, move or remove the original archive item.</p><p>Use EXPORT EXHIBITION CARD to make a printable list of the works on a shelf.</p></div>' +
-        '<div class="museum-create-shelf"><label for="museum-shelf-name">NEW SHELF</label><div><input id="museum-shelf-name" maxlength="36" placeholder="e.g. Night journeys">' +
-        '<button type="button" data-museum-create-shelf>CREATE</button></div></div>' +
+      content = '<div class="museum-shelf-guide"><strong>Your shelves</strong><p>Create named groups here, then add a work from its memory view. A work can belong to more than one shelf. Shelves are local and do not change the catalogue or purchases.</p><p></p></div>' +
+        '<div class="museum-create-shelf"><label for="museum-shelf-name">New shelf</label><div><input id="museum-shelf-name" maxlength="36" placeholder="e.g. Night journeys">' +
+        '<button type="button" data-museum-create-shelf>Create</button></div></div>' +
         (shelves.length ? shelves.map(shelf => {
           const items = shelf.itemIds.map(id => byId(id)).filter(Boolean);
           return '<section class="museum-shelf"><header><div><strong>' + esc(shelf.name) + '</strong><small>' + items.length + ' WORKS</small></div>' +
-            '<button type="button" data-museum-delete-shelf="' + esc(shelf.id) + '" aria-label="Delete shelf ' + esc(shelf.name) + '">REMOVE</button></header>' +
+            '<button type="button" data-museum-delete-shelf="' + esc(shelf.id) + '" aria-label="Delete shelf ' + esc(shelf.name) + '">Remove</button></header>' +
             (items.length ? items.map(item => '<div class="museum-shelf-item"><button type="button" data-museum-open="' + esc(item.id) + '">' + esc(item.title) + '</button>' +
               '<button type="button" data-museum-remove-shelf-item="' + esc(shelf.id) + '" data-museum-remove-id="' + esc(item.id) + '" aria-label="Remove ' + esc(item.title) + ' from shelf">−</button></div>').join("") :
-              '<p class="museum-shelf-empty">EMPTY SHELF / ADD WORKS FROM THEIR MEMORY VIEW</p>') +
-            '<button type="button" class="museum-shelf-card-export" data-museum-export-shelf="' + esc(shelf.id) + '">EXPORT EXHIBITION CARD ↗</button></section>';
-        }).join("") : '<div class="collection-empty">NO SHELVES YET. NAME ONE ABOVE, THEN ADD WORKS FROM THEIR MEMORY VIEW.</div>');
+              '<p class="museum-shelf-empty">Empty shelf. Add works from their memory view.</p>') +
+            '<button type="button" class="museum-shelf-card-export" data-museum-export-shelf="' + esc(shelf.id) + '">Export exhibition card</button></section>';
+        }).join("") : '<div class="collection-empty">No shelves yet. Name one above, then add works from a memory view.</div>');
     } else {
-      content = '<div class="museum-care-section"><h2>BACKUP / RESTORE</h2><p>Export the private museum data separately from purchase records. Import merges the backup without deleting current data.</p>' +
-        '<button type="button" data-museum-care="export">EXPORT MY MUSEUM</button><button type="button" data-museum-care="import">IMPORT MY MUSEUM</button>' +
+      content = '<div class="museum-care-section"><h2>Backup and restore</h2><p>Export the private museum data separately from purchase records. Import merges the backup without deleting current data.</p>' +
+        '<button type="button" data-museum-care="export">Export museum</button><button type="button" data-museum-care="import">Import museum</button>' +
         '<input id="museum-import-file" type="file" accept="application/json,.json" hidden></div>' +
-        '<div class="museum-care-section"><h2>COLLECTION DATA</h2><p>Works and serialized objects are a separate data domain. Receipts remain untouched.</p>' +
-        '<button type="button" data-museum-care="export-collection">EXPORT WORKS + OBJECTS</button><button type="button" data-museum-care="import-collection">IMPORT WORKS + OBJECTS</button>' +
+        '<div class="museum-care-section"><h2>Collection data</h2><p>Works and objects are backed up separately from purchase receipts.</p>' +
+        '<button type="button" data-museum-care="export-collection">Export works and objects</button><button type="button" data-museum-care="import-collection">Import works and objects</button>' +
         '<input id="collection-import-file" type="file" accept="application/json,.json" hidden></div>' +
-        '<div class="museum-care-section"><h2>RESET / CLEAR</h2><p>Each action below affects only the named local data. Purchase receipts and the public archive are not cleared.</p>' +
-        '<button type="button" data-museum-care="clear-kept">CLEAR KEPT WORKS</button><button type="button" data-museum-care="clear-shelves">CLEAR SHELVES</button>' +
-        '<button type="button" data-museum-care="clear-trail">CLEAR VISIT TRAIL</button><button type="button" data-museum-care="clear-collection">CLEAR WORKS + OBJECTS</button>' +
-        '<button type="button" data-museum-care="reset-personality">RESET MACHINE PERSONALITY</button><button type="button" data-museum-care="reset-preferences">RESET MUSEUM VIEW</button></div>' +
-        '<div class="museum-storage-note">MUTE PREFERENCE / RECEIPTS / MACHINE PERSONALITY / MUSEUM / COLLECTION ARE STORED SEPARATELY IN THIS BROWSER.</div>';
+        '<div class="museum-care-section"><h2>Reset and clear</h2><p>Each action affects only its named local data. Receipts and the public archive remain.</p>' +
+        '<button type="button" data-museum-care="clear-kept">Clear saved works</button><button type="button" data-museum-care="clear-shelves">Clear shelves</button>' +
+        '<button type="button" data-museum-care="clear-trail">Clear visit trail</button><button type="button" data-museum-care="clear-collection">Clear works and objects</button>' +
+        '<button type="button" data-museum-care="reset-personality">Reset machine personality</button><button type="button" data-museum-care="reset-preferences">Reset museum view</button></div>' +
+        '<div class="museum-storage-note">Preferences, receipts, personality and collection data are stored separately in this browser.</div>';
     }
     return museumTabMarkup(tab) + '<div class="museum-content">' + content + '</div>';
   }
@@ -809,10 +810,10 @@ const screen = document.getElementById("screen-content");
     const fieldPass = object.kind === "field-impression", memoryTrace = object.kind === "memory-trace";
     const curatedRecord = fieldPass || memoryTrace;
     const sources = curatedRecord ? (object.sourceIds || []).map(id => byId(id)).filter(Boolean) : [];
-    const provenance = curatedRecord ? '<section class="museum-care-section"><h2>ARCHIVE FRAGMENTS</h2>' +
+    const provenance = curatedRecord ? '<section class="museum-care-section"><h2>Archive fragments</h2>' +
       sources.map(item => '<div class="museum-row"><span>' + esc(item.title || item.id) + '</span><small>' + esc(item.date || "UNDATED") + ' / ' + esc(item.id) + '</small></div>').join("") +
-      (fieldPass ? '<p>This is a record of fragments encountered in the archive, not evidence of a physical visit.</p>' : '<p>These records are connected by the archive’s curated Satyam 1 relationships.</p>') + '</section>' :
-      '<button type="button" data-object-source="' + esc(object.archiveId) + '">OPEN SOURCE MEMORY ↗</button>';
+      (fieldPass ? '<p>These are archive fragments, not proof of a physical visit.</p>' : '<p>These records are connected by the archive’s curated Satyam 1 relationships.</p>') + '</section>' :
+      '<button type="button" data-object-source="' + esc(object.archiveId) + '">Open source memory</button>';
     openSystemPanel(memoryTrace ? "MEMORY TRACE" : fieldPass ? "FIELD IMPRESSION" : "COLLECTIBLE MEMORY OBJECT", window.JIHANKI_COLLECTION.objectMarkup(object.archiveId, object.receiptCode) +
       '<div class="exploration-return">' + provenance + '<button type="button" data-return-museum>RETURN TO MY MUSEUM</button></div>', "collection", "museum");
   }
