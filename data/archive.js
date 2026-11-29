@@ -194,7 +194,7 @@ const DAILY_NOTES = [
     "description": "A chronological archive of the 2026 Japan journey: routes, field observations, landscapes, local encounters and creative work.",
     "documentId": "japan-trip-2026",
     "metadata": {
-      "locations": ["Haneda", "Tokyo", "Akihabara", "Harajuku", "Takeshita-dori", "Shibuya", "Kawaguchiko", "Lake Saiko", "Aokigahara", "Ryugu Cave", "Mount Koyodai", "Mount Fuji", "Fuji Dragon Tower", "Fujinokuni Tagonoura Minato Park", "Fuji City", "Shizuoka", "Kyoto", "Kinkaku-ji", "Japan Kanji Museum & Library", "Osaka", "Denden Town", "Nipponbashi", "Nagahama", "Katori Shrine"],
+      "locations": ["Haneda", "Tokyo", "Akihabara", "Harajuku", "Takeshita-dori", "Shibuya", "Kawaguchiko", "Kawaguchiko Museum of Art", "Lake Saiko", "Aokigahara", "Ryugu Cave", "Mount Koyodai", "Mount Fuji", "Fuji Dragon Tower", "Fujinokuni Tagonoura Minato Park", "Fuji City", "Shizuoka", "Kyoto", "Kinkaku-ji", "Japan Kanji Museum & Library", "Banbutsu Sōzō-bō", "Osaka", "Denden Town", "Nipponbashi", "Nagahama", "Katori Shrine"],
       "related": ["daily-2026-07-22", "daily-2026-07-24", "daily-2026-07-29", "daily-2026-08-01", "daily-2026-08-03", "daily-2026-08-15", "first-jihanki", "aokigahara-pentalogy", "takismana-fujisan", "takismana-katori"]
     }
   },
