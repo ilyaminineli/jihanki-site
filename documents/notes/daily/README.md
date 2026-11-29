@@ -29,7 +29,7 @@ The corresponding canonical document IDs follow the date labels below. The July 
 
 ## Companion first-person accounts
 
-- [DYNAKYRIS — selected Japan diary extracts](../dynakyris-japan-corroborations-2026-11-27.md) — `dynakyris-japan-corroborations`; the 13 and 17 August entries are edited English summaries, not verbatim quotations.
+- DYNAKYRIS — selected Japan diary extracts — migrated to the archive-native document `dynakyris-japan-corroborations` in `data/documents.json`; its original Markdown path and Git blob SHA remain in the document provenance. The 13 and 17 August entries are edited English summaries, not verbatim quotations.
 - [Nagahama Furusato Festival](../events/2026-08-15-nagahama-furusato-festival.md) — `event-2026-08-15-nagahama-furusato-festival`, linked to `photo-179` and `photo-180`.
 
 - [Takismana — Katori](../takismana-katori.md) — the final day in Japan, including the Kashima and Katori shrine visits and return to Tokyo. The source calls it the last day but does not give a calendar date.
