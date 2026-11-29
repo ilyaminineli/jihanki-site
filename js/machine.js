@@ -118,7 +118,7 @@ const screen = document.getElementById("screen-content");
   }
   function audioStateForView() {
     if (maintenanceActive || currentView === "service") return "service";
-    return ({ category: "browsing", location: "browsing", rotation: "rotation", collection: "collection", museum: "collection", exploration: "browsing", temporal: "idle" })[currentView] || "idle";
+    return ({ category: "browsing", location: "browsing", collection: "collection", museum: "collection", exploration: "browsing", temporal: "idle" })[currentView] || "idle";
   }
   function updateArtifactActions() {
     const actions = artifactContent.querySelector(".artifact-actions");
@@ -241,23 +241,20 @@ const screen = document.getElementById("screen-content");
     window.JIHANKI_AUDIO.setState("idle");
     updateCreditDisplay();
     const collectionCount = window.JIHANKI_COLLECTION.count();
-    const rotation = window.JIHANKI_ROTATION.current();
     const soundMuted = window.JIHANKI_AUDIO.isMuted();
-    const soundLabel = soundMuted ? "SOUND OFF" : "SOUND ON";
+    const soundLabel = soundMuted ? "SOUND / OFF" : "SOUND / ON";
     const machineLine = window.JIHANKI_QUIET_SIGNALS?.homeLine() || window.JIHANKI_PERSONALITY?.homeLine() || "SELECT A MEMORY";
     screen.innerHTML = '<div class="boot home-boot"><div class="home-wordmark-stack"><div class="boot-japanese">自販機</div><div class="boot-title">JIHANKI</div><div class="boot-subtitle">MEMORY ARCHIVE</div></div><div class="boot-loading">' + esc(machineLine) + '</div>' +
+      '<div class="home-sound-control">' +
+      '<button type="button" class="home-audio" data-home-action="audio" aria-label="Toggle background ambience and vending-machine sound effects" aria-pressed="' + (!soundMuted) + '">' + soundLabel + '</button></div>' +
       '<div class="home-primary">' +
       '<button type="button" data-home-action="search">SEARCH</button>' +
       '<button type="button" data-home-action="map">MEMORY MAP</button>' +
       '<button type="button" data-home-action="temporal">CHRONOLOGY</button></div>' +
       '<div class="home-actions">' +
       '<button type="button" data-home-action="collection">MY COLLECTION / ' + collectionCount + '</button>' +
-      '<button type="button" data-home-action="rotation">DAILY ROTATION / ' + rotation.items.length + '</button>' +
-      '<button type="button" data-home-action="installation">SOUND LAB</button></div>' +
-      '<div class="home-archive-tools"><span>MACHINE</span>' +
-      '<button type="button" class="home-audio" data-home-action="audio" aria-label="Toggle background ambience and vending-machine sound effects" aria-pressed="' + (!soundMuted) + '">' + soundLabel + '</button>' +
-      '</div></div>';
-    announce("JIHANKI home. Search, memory map and chronology are the main archive discovery routes. Collection, daily rotation and Sound Lab are available as supporting experiences. " + collectionCount + " collected works. " + machineLine);
+      '<button type="button" data-home-action="installation">SOUND LAB</button></div></div>';
+    announce("JIHANKI home. Sound control, search, memory map and chronology are available from the CRT. Collection and Sound Lab remain secondary destinations. " + collectionCount + " collected works. " + machineLine);
   }
   function showMessage(title, subtitle, footer) {
     const creditFeedback = title === "COIN ACCEPTED" ? "accepted" :
@@ -679,29 +676,6 @@ const screen = document.getElementById("screen-content");
     updateCreditDisplay();
   }
 
-  function showRotation() {
-    closeArtifact();
-    applyTransition("SHOW_ROTATION");
-    activeCategory = null;
-    window.JIHANKI_AUDIO.setState("rotation");
-    const current = window.JIHANKI_ROTATION.current();
-    const residue = window.JIHANKI_ROTATION.residue();
-    const row = (item, index, residueMode) =>
-      '<button class="archive-item' + (residueMode ? ' rotation-residue' : '') + '" type="button" data-archive-id="' + esc(item.id) + '">' +
-      String(index + 1).padStart(2, "0") + '&nbsp;&nbsp;' + esc(item.title || "UNTITLED") + stockTag(item) +
-      '<small>' + esc(item.date || "UNDATED") + (residueMode ? ' · RESIDUE' : '') + '</small>' +
-      (item.description ? '<div class="archive-description">' + esc(item.description) + '</div>' : '') + '</button>';
-    const today = current.items.map((item, index) => row(item, index, false)).join("");
-    const old = residue.map((item, index) => row(item, index, true)).join("");
-    screen.innerHTML = '<div class="archive rotation-screen"><div class="archive-header"><span class="archive-title">ARCHIVE ROTATION</span><span class="archive-status">' + esc(current.date) + '</span></div>' +
-      '<div class="archive-group">CURRENT / ' + current.items.length + ' FRAGMENTS</div>' + (today || '<div class="archive-item">NO MEMORY IN ROTATION</div>') +
-      '<div class="archive-group">RESIDUE / PREVIOUS CYCLE</div>' + (old || '<div class="archive-item">NO RESIDUE RETAINED</div>') +
-      '<div class="rotation-note">ROTATION CHANGES THE SURFACE, NOT THE ARCHIVE. ALL RECORDS REMAIN IN THEIR ORIGINAL CATEGORIES.</div></div>';
-    window.JIHANKI_EVENTS.record("rotation-opened", { date: current.date, current: current.items.map(item => item.id), residue: residue.map(item => item.id) });
-    announce("Archive rotation for " + current.date + ". " + current.items.length + " current fragments and " + residue.length + " residue fragments.");
-    updateCreditDisplay();
-  }
-
   function museumWorkMarkup(query, category, sort) {
     const needle = String(query || "").trim().toLowerCase();
     let records = window.JIHANKI_COLLECTION.all().map(record => ({ record, item: window.JIHANKI_COLLECTION.resolve(record) || record }));
@@ -1113,7 +1087,6 @@ const screen = document.getElementById("screen-content");
     const homeAction = event.target.closest("[data-home-action]");
     if (homeAction) {
       const action = homeAction.dataset.homeAction;
-      if (action === "rotation") { showRotation(); return; }
       if (action === "temporal") { openTemporalArchive(); return; }
       if (action === "collection") { showCollection(); return; }
       if (action === "map") { openMap("memory"); return; }
@@ -1236,7 +1209,7 @@ const screen = document.getElementById("screen-content");
   });
 
   window.JIHANKI_MACHINE = {
-    openItem, purchase, dispense, showCategory, showLocation, showRotation, showCollection,
+    openItem, purchase, dispense, showCategory, showLocation, showCollection,
     openSearch, openMap, openArchaeology, openSoundscape, openMuseum, openTemporalArchive,
     getState() {
       return {
