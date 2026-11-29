@@ -17,7 +17,8 @@ This is a continuation of the existing site. Do not replace it with a new dashbo
 - Avoid repeated rounded cards, generic gradients, decorative labels and unnecessary borders.
 - Let the source material determine its presentation.
 - Keep the map's 47-prefecture vector, typed relation lines and precision markers; remove decorative grid glow, scanlines and pin shadows that compete with the geography.
-- Preserve original colour in photo and video viewers. Use monochrome treatment for interface controls, not for source media.
+- Preserve original colour in photo, video and album artwork viewers. Use monochrome treatment for interface controls, not for source media.
+- Keep map labels and relationship lines legible through contrast and line style rather than phosphor glow or text halos.
 
 ## Phase 2 — Interface hierarchy
 
