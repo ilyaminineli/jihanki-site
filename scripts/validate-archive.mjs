@@ -326,10 +326,27 @@ if (documentText) {
       if (!ropewayAIds.has("photo-187") || !ropewayBIds.has("photo-188")) {
         report("The photo-187 / photo-188 ropeway pair must remain linked in both directions.");
       }
-      const dragonTower = archiveById.get("photo-184");
-      const dragonTowerIds = new Set((context.window.JIHANKI_RELATIONSHIPS?.links(dragonTower) || []).map(link => link.id));
-      ["photo-128", "photo-130"].forEach(id => {
-        if (!dragonTowerIds.has(id)) report("The Dragon Tower panorama is missing its curated image relationship: photo-184 -> " + id);
+      const curatedPhotoPairs = [
+        ["photo-14", "photo-137"],
+        ["photo-29", "photo-183"],
+        ["photo-130", "photo-128"],
+        ["photo-173", "photo-127"],
+        ["photo-182", "photo-181"],
+        ["photo-184", "photo-128"],
+        ["photo-184", "photo-130"],
+        ["photo-188", "photo-187"],
+        ["photo-206", "photo-251"],
+        ["photo-248", "photo-169"],
+        ["photo-251", "photo-206"]
+      ];
+      curatedPhotoPairs.forEach(([sourceId, targetId]) => {
+        const source = archiveById.get(sourceId);
+        const target = archiveById.get(targetId);
+        const linkedIds = new Set((context.window.JIHANKI_RELATIONSHIPS?.links(source) || []).map(link => link.id));
+        if (!linkedIds.has(targetId)) report("Missing curated photo relationship: " + sourceId + " -> " + targetId);
+        if (!target || !(target.category === "photo" || target.type === "image") || !(target.image || target.file)) {
+          report("Curated photo relationship has no image target: " + sourceId + " -> " + targetId);
+        }
       });
 
       const machineSource = read("js/machine.js");
