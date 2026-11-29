@@ -45,9 +45,10 @@ Run the maintained repository checks:
 ```bash
 node scripts/build-media-manifest.mjs --check
 node scripts/validate-archive.mjs
+node scripts/validate-interface.mjs
 ```
 
-The manifest command checks media paths, sizes and Git blob fingerprints. The archive validator checks catalogue records, stable IDs, category mapping, stock states, local paths, typed relationships, manifest coverage, HTML IDs, runtime script references and Markdown links.
+The manifest command checks media paths, sizes and Git blob fingerprints. The archive validator checks catalogue records, stable IDs, category mapping, stock states, local paths, typed relationships, manifest coverage, HTML IDs, runtime script references and Markdown links. The interface validator checks stylesheet and offline-cache references, fixed machine geometry, the square sound control, primary navigation and retired feature paths.
 
 GitHub Actions also checks JavaScript syntax and runs the maintained validators. Physical iOS Safari and Android Chrome testing is still required before a release.
 
