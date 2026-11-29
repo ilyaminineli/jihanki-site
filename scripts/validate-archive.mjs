@@ -337,7 +337,8 @@ if (documentText) {
         "Shizuoka", "Kawaguchiko Motor and Aviation Museum", "Kawaguchiko Museum of Art",
         "Lake Motosuko", "Harajuku", "Takeshita-dori", "Shibuya", "Nipponbashi",
         "Fujisan Dragon Tower", "Tagonoura Minato Park", "Katori Jingu",
-        "Ueno Castle (Iga-Ueno)", "Koyodai", "Banbutsu Sōzō-bō", "Akihabara"
+        "Ueno Castle (Iga-Ueno)", "Koyodai", "Banbutsu Sōzō-bō", "Akihabara",
+        "Kinkaku-ji", "Japan Kanji Museum & Library"
       ];
       const mapPositions = context.window.JIHANKI_MAP?.positions || {};
       const geographyPlaces = context.window.JIHANKI_GEOGRAPHY?.places?.() || [];
