@@ -1,4 +1,4 @@
-# M73 — Home and Chronology Clarity
+# M73: Home and Chronology Clarity
 
 **Status:** Implemented. The current sound-control placement and follow-up editorial cleanup are tracked in M75.
 
