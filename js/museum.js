@@ -1,4 +1,4 @@
-/* M47 — Visitor-specific personal museum. All state stays in this browser. */
+/* Visitor-specific personal museum. All state stays in this browser. */
 (function () {
   "use strict";
   const KEY = "jihanki.museum.v1", PREFS_KEY = "jihanki.museum.preferences.v1";
