@@ -983,11 +983,7 @@
 
 /* monochrome phosphor memory nodes, tuned to the JIHANKI CRT palette. */
 .memory-map-panel .map-canvas {
-  background:
-    radial-gradient(ellipse at 49% 50%, rgba(75, 75, 75, .12), transparent 68%),
-    repeating-linear-gradient(0deg, transparent 0 27px, rgba(157, 157, 157, .055) 28px),
-    repeating-linear-gradient(90deg, transparent 0 27px, rgba(157, 157, 157, .055) 28px),
-    #050505;
+  background: #050505;
 }
 
 .memory-map-panel .map-pan-layer {
@@ -1087,16 +1083,6 @@
   text-shadow: 0 0 4px rgba(159, 159, 159, .24);
 }
 
-.memory-map-panel .map-canvas::after {
-  content: "";
-  position: absolute;
-  z-index: 8;
-  inset: 0;
-  pointer-events: none;
-  opacity: .15;
-  background: repeating-linear-gradient(to bottom, rgba(238, 238, 238, .16) 0, rgba(238, 238, 238, .16) 1px, transparent 1px, transparent 4px);
-}
-
 @media(max-width:560px) {
   .memory-map-panel .map-canvas {
     height: 430px;
@@ -1120,12 +1106,7 @@
 
 /* fixed zoom console, mapped-pixel connections and analogue Japan phosphor relief. */
 .memory-map-panel .map-canvas {
-  background:
-    radial-gradient(ellipse at 52% 46%, rgba(99, 99, 99, .16), transparent 62%),
-    radial-gradient(ellipse at 48% 54%, rgba(33, 33, 33, .52), transparent 78%),
-    repeating-linear-gradient(0deg, transparent 0 27px, rgba(163, 163, 163, .045) 28px),
-    repeating-linear-gradient(90deg, transparent 0 27px, rgba(163, 163, 163, .045) 28px),
-    #040404;
+  background: #050505;
   isolation: isolate;
 }
 
@@ -1247,8 +1228,8 @@
   border: 1px solid rgba(180, 180, 180, .48);
   border-radius: 4px;
   background: rgba(6, 6, 6, .91);
-  box-shadow: 0 0 10px rgba(132, 132, 132, .22), inset 0 0 8px rgba(117, 117, 117, .12);
-  backdrop-filter: blur(5px);
+  box-shadow: none;
+  
 }
 
 .memory-map-panel .map-view-controls button {
@@ -1288,14 +1269,6 @@
   font: 8px var(--jhk-font-mono);
   text-align: center;
   letter-spacing: .05em;
-}
-
-.memory-map-panel .map-canvas::after {
-  opacity: .2;
-  mix-blend-mode: screen;
-  background:
-    repeating-linear-gradient(90deg, rgba(207, 207, 207, .035) 0, rgba(207, 207, 207, .035) 1px, transparent 1px, transparent 3px),
-    repeating-linear-gradient(to bottom, rgba(238, 238, 238, .13) 0, rgba(238, 238, 238, .13) 1px, transparent 1px, transparent 4px);
 }
 
 .memory-map-panel .map-legend .legend-near {
@@ -1351,17 +1324,13 @@
 
 /* use the supplied 47-prefecture SVG as the real geographic canvas. */
 .memory-map-panel .map-canvas {
-  background:
-    radial-gradient(ellipse at 52% 50%, rgba(72, 72, 72, .12), transparent 67%),
-    repeating-linear-gradient(0deg, transparent 0 25px, rgba(157, 157, 157, .035) 26px),
-    repeating-linear-gradient(90deg, transparent 0 25px, rgba(157, 157, 157, .035) 26px),
-    #050505;
+  background: #050505;
 }
 
 .memory-map-panel .map-pan-layer {
   width: 2800px;
   height: 3305px;
-  background: radial-gradient(ellipse at 54% 48%, rgba(34, 34, 34, .12), transparent 68%);
+  background: transparent;
 }
 
 .memory-map-panel .map-prefecture-backdrop {
@@ -1410,7 +1379,7 @@
   border: 1px solid rgba(231, 231, 231, .94);
   border-radius: 50%;
   background: #d4d4d4;
-  box-shadow: 0 0 4px rgba(218, 218, 218, .9), 0 0 11px rgba(170, 170, 170, .58);
+  box-shadow: none;
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
@@ -1585,7 +1554,7 @@
   border: 1px solid rgba(216, 216, 216, .75);
   border-radius: 50%;
   background: rgba(10, 10, 10, .88);
-  box-shadow: 0 0 4px rgba(185, 185, 185, .46);
+  box-shadow: none;
   transform: translate(-50%, -50%);
   cursor: pointer;
   -webkit-appearance: none;
@@ -1893,4 +1862,43 @@
 .map-place-index .map-place-list button {
   font-size: 9px;
   padding: 5px 6px;
+}
+
+
+/* The 47-prefecture vector is the map surface. Keep decoration behind the geography. */
+.memory-map-panel .map-canvas {
+  background: #050505;
+  background-image: none;
+}
+
+.memory-map-panel .map-pan-layer {
+  background: transparent;
+}
+
+.memory-map-panel .map-canvas::after {
+  display: none;
+}
+
+.memory-map-panel .map-pan-layer .map-pin-dot,
+.memory-map-panel .map-origin-dot,
+.memory-map-panel .map-pan-layer .map-pin-dot-only,
+.memory-map-panel .map-pan-layer .map-pin-dot-only span {
+  box-shadow: none;
+}
+
+.memory-map-panel .map-pan-layer .map-pin-place-card {
+  border-radius: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .55);
+}
+
+.memory-map-panel .map-pan-layer .map-pin-place-card:hover,
+.memory-map-panel .map-pan-layer .map-pin-place-card:focus-visible,
+.memory-map-panel .map-pan-layer .map-pin-place-card:active {
+  box-shadow: none;
+}
+
+.memory-map-panel .map-view-controls {
+  background: rgba(7, 7, 7, .96);
+  box-shadow: none;
+  backdrop-filter: none;
 }
