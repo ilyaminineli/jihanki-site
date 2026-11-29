@@ -183,25 +183,19 @@
       : "";
 
     return '<section class="temporal-archive">' +
-      '<div class="temporal-marquee" aria-hidden="true"><span>JIHANKI ARCHIVE / FIELD INDEX / SOUND / IMAGE / PLACE / MEMORY / JIHANKI ARCHIVE / FIELD INDEX / SOUND / IMAGE / PLACE / MEMORY /</span></div>' +
-      '<header class="temporal-masthead">' +
-      '<div class="temporal-kicker"><span>JHK / FIELD ARCHIVE</span><span>CHRONOLOGICAL REGISTER / VOL. 01</span></div>' +
-      '<h1 class="temporal-wordmark"><span>ARCHIVIO</span></h1>' +
-      '<div class="temporal-subline"><span>THE MACHINE REMEMBERS</span><span>SAIKO / FUJI / AOKIGAHARA / JAPAN</span></div>' +
-      '<nav class="temporal-nav" aria-label="Archive navigation">' +
-      '<button type="button" data-temporal-map>MAPPA ↗</button>' +
-      '<button type="button" data-temporal-random>RANDOM ↗</button>' +
-      '<button type="button" data-temporal-scroll>TIMELINE ↓</button>' +
-      '</nav></header>' +
+      '<nav class="temporal-nav" aria-label="Chronology tools">' +
+      '<button type="button" data-temporal-map>MAP</button>' +
+      '<button type="button" data-temporal-random>RANDOM RECORD</button>' +
+      '<button type="button" data-temporal-scroll>JUMP TO TIMELINE</button>' +
+      '</nav>' +
       '<div class="temporal-lead-grid">' +
       '<section class="temporal-now"><span class="temporal-section-label">VISITOR-LOCAL TIME / PRESENTATION ONLY</span>' +
       '<strong>' + escapeHtml(now.phase) + '</strong><p>' + escapeHtml(now.date) + ' / ' + escapeHtml(now.time) + '</p>' +
       '<small>READ IN THIS BROWSER / NOT TRANSMITTED / NOT SAVED</small></section>' +
       '<div class="temporal-locality"><span>THE ARCHIVE IS NOT A CLOCK</span><strong>' + all.length + ' FRAGMENTS</strong>' +
       '<p>Time changes the order of attention, never the underlying record.</p><small>RECORDED RANGE / ' + escapeHtml(range) + '</small></div></div>' +
-      '<section class="temporal-purpose"><strong>WHAT IS CHRONOLOGY?</strong>' +
-      '<p>This is a date index of the records preserved in JIHANKI, not a diary of your visits. Open a year or month to browse its original entries.</p>' +
-      '<p>THE HOURLY ECHO is one reading suggestion selected by this browser\'s local clock. It does not change an archive date, the daily rotation or your visit history.</p></section>' +
+      '<section class="temporal-purpose"><strong>ABOUT THIS INDEX</strong>' +
+      '<p>Browse preserved records by their original dates. Open a year or month to see its entries. Undated records remain separate.</p></section>' +
       companionMarkup +
       '<div class="temporal-summary"><span>' + all.length + ' RECORDS</span><span>' + imageCount + ' IMAGE SOURCES</span>' +
       '<span>' + dated.length + ' DATED / ' + unplaced.length + ' UNPLACED</span></div>' +
