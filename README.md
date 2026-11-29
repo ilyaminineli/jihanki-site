@@ -116,7 +116,7 @@ GitHub Actions also checks JavaScript syntax on Node.js 22 and runs the maintain
 
 ## Design and preservation rules
 
-1. Keep the machine's 429 × 932 internal coordinate system and its proportional scaling.
+1. Keep the machine's 904 × 1656 artboard coordinate system and its proportional scaling.
 2. Keep catalogue data in `data/archive.js`, runtime behaviour in focused `js/` modules, styles in the shared CSS layers, and source material in `documents/` and `media/`.
 3. Keep all visitor collection, receipt and preference data browser-local unless a separately approved backend and consent model is introduced.
 4. Keep stable archive IDs when updating titles, media or metadata.
