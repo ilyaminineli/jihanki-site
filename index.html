@@ -114,6 +114,107 @@
             pointer-events: none;
         }
 
+        /*
+         * Fluorescent tubes behind the JIHANKI product windows.
+         * Figma positions are relative to the 899 × 1646 machine image;
+         * the machine itself begins at (3px, 8px) on the 904 × 1656 canvas.
+         */
+        #machine-lights {
+            position: absolute;
+            left: 3px;
+            top: 8px;
+            width: 899px;
+            height: 1646px;
+            z-index: 8;
+            pointer-events: none;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .machine-light {
+            position: absolute;
+            left: calc(var(--light-x) / 899 * 100%);
+            top: calc(var(--light-y) / 1646 * 100%);
+            width: calc(66 / 899 * 100%);
+            height: calc(var(--light-h) / 1646 * 100%);
+            opacity: 0;
+            background:
+                linear-gradient(180deg,
+                    rgba(255, 255, 255, .08) 0%,
+                    rgba(255, 255, 255, .58) 22%,
+                    rgba(255, 255, 255, .94) 48%,
+                    rgba(255, 255, 255, .58) 78%,
+                    rgba(255, 255, 255, .08) 100%);
+            box-shadow:
+                0 0 3px rgba(235, 241, 246, .48),
+                0 0 9px rgba(220, 232, 242, .28),
+                0 0 19px rgba(215, 229, 241, .12);
+            transform: translateZ(0);
+            will-change: opacity, filter;
+            animation: fluorescent-life var(--cycle, 13s) linear infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        /* Soft spill gives the narrow tube light some room to illuminate the panel. */
+        .machine-light::after {
+            content: "";
+            position: absolute;
+            inset: -9px -7px;
+            background: inherit;
+            filter: blur(9px);
+            opacity: .42;
+            z-index: -1;
+        }
+
+        @keyframes fluorescent-life {
+            0%, 3%, 8%, 18%, 34%, 49%, 63%, 79%, 100% {
+                opacity: var(--glow, .52);
+                filter: brightness(1);
+            }
+            3.15%, 3.8% {
+                opacity: .08;
+                filter: brightness(.45);
+            }
+            8.12%, 8.5% {
+                opacity: .18;
+                filter: brightness(.65);
+            }
+            34.08%, 34.5% {
+                opacity: .22;
+                filter: brightness(.68);
+            }
+            49.08%, 49.35% {
+                opacity: .10;
+                filter: brightness(.5);
+            }
+            63.08%, 63.45% {
+                opacity: .2;
+                filter: brightness(.62);
+            }
+            79.08%, 79.3% {
+                opacity: .12;
+                filter: brightness(.5);
+            }
+        }
+
+        /* Each tube has a slightly different ballast age / flicker rhythm. */
+        .machine-light:nth-child(1) { --light-x: 116; --light-y: 621; --light-h: 12; --delay: -2.1s; --cycle: 14.7s; --glow: .46; }
+        .machine-light:nth-child(2) { --light-x: 276; --light-y: 621; --light-h: 12; --delay: -8.4s; --cycle: 17.3s; --glow: .54; }
+        .machine-light:nth-child(3) { --light-x: 434; --light-y: 621; --light-h: 12; --delay: -5.6s; --cycle: 12.9s; --glow: .49; }
+        .machine-light:nth-child(4) { --light-x: 595; --light-y: 621; --light-h: 12; --delay: -11.2s; --cycle: 16.1s; --glow: .44; }
+        .machine-light:nth-child(5) { --light-x: 116; --light-y: 946; --light-h: 11; --delay: -6.9s; --cycle: 18.2s; --glow: .50; }
+        .machine-light:nth-child(6) { --light-x: 276; --light-y: 946; --light-h: 11; --delay: -1.3s; --cycle: 13.8s; --glow: .45; }
+        .machine-light:nth-child(7) { --light-x: 434; --light-y: 946; --light-h: 11; --delay: -9.7s; --cycle: 15.4s; --glow: .53; }
+        .machine-light:nth-child(8) { --light-x: 595; --light-y: 946; --light-h: 11; --delay: -4.2s; --cycle: 19.1s; --glow: .47; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .machine-light {
+                animation: none;
+                opacity: .4;
+                filter: none;
+            }
+        }
+
         /* =========================================================
    SCREEN
    EXACT FIGMA COORDINATES
@@ -750,6 +851,16 @@
         <!-- Physical machine -->
         <div id="jihanki">
             <img id="machine-image" src="assets/jihanki_main.png" width="899" height="1646" alt="JIHANKI memory vending machine" draggable="false">
+            <div id="machine-lights" aria-hidden="true">
+                <span class="machine-light"></span>
+                <span class="machine-light"></span>
+                <span class="machine-light"></span>
+                <span class="machine-light"></span>
+                <span class="machine-light"></span>
+                <span class="machine-light"></span>
+                <span class="machine-light"></span>
+                <span class="machine-light"></span>
+            </div>
         </div>
 
         <!-- CRT -->
