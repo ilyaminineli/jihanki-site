@@ -98,8 +98,9 @@ if (/temporal-wordmark|temporal-marquee|@keyframes\s+temporal-marquee/.test(chro
 const chronologyImage = blockFor(chronologyCss, ".temporal-record-media img {");
 if (/filter:\s*grayscale/.test(chronologyImage)) issues.push("Chronology is altering the source photograph's original colour.");
 const artifactMedia = blockFor(archiveCss, "#artifact-body .artifact-media {");
-if (/filter:\\s*grayscale/.test(artifactMedia)) issues.push("Archive artifact images must retain their source colour.");
-if (/video\\.artifact-video[\\s\\S]*?filter:\\s*grayscale/.test(archiveCss)) issues.push("Archive video must retain its source colour.");
+if (/filter:\s*grayscale/.test(artifactMedia)) issues.push("Archive artifact images must retain their source colour.");
+const artifactVideo = blockFor(archiveCss, "#artifact-body video.artifact-video {");
+if (/filter:\s*grayscale/.test(artifactVideo)) issues.push("Archive video must retain its source colour.");
 if (/box-shadow\\s*:|gradient\\s*\\(/.test(mapCss)) issues.push("Memory Map should use the geographic source artwork, not glow or gradient decoration.");
 
 const tabsStart = machine.indexOf("function museumTabMarkup(");
