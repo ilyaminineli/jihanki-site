@@ -168,17 +168,30 @@
   cursor: not-allowed;
 }
 
+.map-expedition-return {
+  margin: 0 0 12px;
+}
+
 .map-expedition-return button {
-  border-color: var(--jhk-line-strong) !important;
-  background: var(--jhk-panel) !important;
-  color: var(--jhk-text-soft) !important;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--jhk-line-strong);
+  background: transparent;
+  color: var(--jhk-text);
+  font: 400 8px/1.25 var(--jhk-font-ui);
+  letter-spacing: .02em;
+  text-align: left;
+  cursor: pointer;
 }
 
 .map-expedition-return button:hover,
 .map-expedition-return button:focus-visible {
-  border-color: var(--jhk-focus) !important;
-  background: var(--jhk-panel-hover) !important;
-  color: var(--jhk-text-strong) !important;
+  border-color: var(--jhk-text);
+  background: var(--jhk-panel-hover);
+  color: var(--jhk-text-strong);
 }
 
 @media(max-width:480px) {
