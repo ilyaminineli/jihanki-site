@@ -39,7 +39,7 @@
       group: "AOKIGAHARA / PENTALOGY",
       description: "The fifth environment of the Aokigahara / Fuji Sonic Pi pentalogy. The composition and environment belong to the project; the public render is still pending.",
       projectPath: "projects/aokigahara/index.html",
-      file: "documents/projects/aokigahara.md",
+      documentId: "aokigahara-pentalogy",
       stock: {
         status: "restocking",
         quantity: 0,
