@@ -149,6 +149,18 @@ requireText(soundCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.in
 const artifactVideo = blockFor(archiveCss, "#artifact-body video.artifact-video {");
 if (/filter:\s*grayscale/.test(artifactVideo)) issues.push("Archive video must retain its source colour.");
 if (/box-shadow\s*:|gradient\s*\(/.test(mapCss)) issues.push("Memory Map should use the geographic source artwork, not glow or gradient decoration.");
+if (/drop-shadow\(|text-shadow:\s*[^;]+;|filter:\s*url\(#map-japan-glow\)/.test(mapCss)) {
+  issues.push("Memory Map should not add phosphor glow or artificial text halos.");
+}
+if (/min-height:\s*32px/.test(mapCss) && /\.memory-map-panel \.map-view-controls button/.test(mapCss)) {
+  const mobileMapControls = mapCss.slice(mapCss.lastIndexOf("@media(max-width:560px)"));
+  if (/\.memory-map-panel \.map-view-controls button\s*\{[^}]*min-height:\s*32px/.test(mobileMapControls)) {
+    issues.push("Mobile map zoom controls must not fall back to 32px targets.");
+  }
+}
+if (/\.listening-room-cover\s*\{[^}]*filter:\s*grayscale/.test(soundCss)) {
+  issues.push("Listening Room album artwork must preserve source colour.");
+}
 
 const artifactWindow = blockFor(shellCss, ".artifact-window {");
 if (!artifactWindow.includes("100dvh") || !artifactWindow.includes("overscroll-behavior: contain")) {
