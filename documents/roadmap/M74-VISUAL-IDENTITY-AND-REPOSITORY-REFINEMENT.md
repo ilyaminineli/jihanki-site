@@ -1,4 +1,4 @@
-# M74 — Visual Identity and Repository Refinement
+# M74: Visual Identity and Repository Refinement
 
 **Status:** Initial redesign implemented on the redesign branch. M75 continues the interface and editorial cleanup.
 
