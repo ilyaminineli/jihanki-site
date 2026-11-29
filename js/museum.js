@@ -3,7 +3,7 @@
   "use strict";
   const KEY = "jihanki.museum.v1", PREFS_KEY = "jihanki.museum.preferences.v1";
   const MAX_SHELVES = 12, MAX_ITEMS = 250, MAX_TRAIL = 500;
-  const tabs = ["overview", "works", "objects", "kept", "trail", "shelves", "care"];
+  const tabs = ["overview", "works", "objects", "shelves", "more", "kept", "trail", "care"];
   const fresh = () => ({ version: 1, kept: [], shelves: [], trail: [] });
   const freshPrefs = () => ({ version: 1, lastTab: "overview", sort: "recent", category: "all" });
   const array = value => Array.isArray(value) ? value : [];
