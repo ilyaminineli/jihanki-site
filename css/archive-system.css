@@ -1514,29 +1514,91 @@ select {
 
 
 /* personal museum */
-.museum-tabs {
+
+.museum-more-nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  padding: 0 0 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, .12);
+  justify-content: flex-end;
+  margin: 3px 0 11px;
 }
 
-.museum-tabs button {
-  min-height: 44px;
-  padding: 7px 9px;
-  border: 1px solid rgba(255, 255, 255, .14);
-  background: #101010;
+.museum-more-nav button {
+  min-height: 28px;
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
   color: #888;
-  font: 9px var(--jhk-font-mono);
+  font: 7px/1.2 var(--jhk-font-mono);
   letter-spacing: .08em;
   cursor: pointer;
 }
 
-.museum-tabs button[aria-pressed="true"] {
-  border-color: #bbb;
+.museum-more-nav button[aria-pressed="true"] {
   color: #eee;
-  background: #1a1a1a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.museum-more-list {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid rgba(255, 255, 255, .16);
+}
+
+.museum-more-item {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  min-height: 58px;
+  padding: 10px 2px;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .16);
+  background: transparent;
+  color: #ddd;
+  cursor: pointer;
+}
+
+.museum-more-item strong {
+  font: 500 9px/1.3 var(--jhk-font-ui);
+  letter-spacing: .04em;
+}
+
+.museum-more-item span {
+  color: #999;
+  font: 12px/1.45 var(--jhk-font-body);
+}
+
+.museum-more-item:hover,
+.museum-more-item:focus-visible {
+  color: #fff;
+  background: rgba(255, 255, 255, .025);
+}
+
+.museum-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  padding: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .22);
+}
+
+.museum-tabs button {
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px 3px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #888;
+  font: 8px/1.2 var(--jhk-font-ui);
+  letter-spacing: .025em;
+  cursor: pointer;
+}
+
+.museum-tabs button[aria-pressed="true"] {
+  border-bottom-color: #ddd;
+  color: #eee;
+  background: transparent;
 }
 
 .museum-content {
@@ -1544,9 +1606,10 @@ select {
 }
 
 .museum-intro {
-  padding: 14px;
-  border: 1px solid rgba(255, 255, 255, .16);
-  background: linear-gradient(120deg, rgba(255, 255, 255, .05), transparent);
+  padding: 6px 0 10px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .15);
+  background: transparent;
 }
 
 .museum-intro>span,
@@ -1557,38 +1620,34 @@ select {
 }
 
 .museum-intro p {
-  margin: 8px 0 0;
+  margin: 7px 0 0;
   max-width: 620px;
   color: #bbb;
-  font: 10px/1.65 var(--jhk-font-mono);
+  font: 13px/1.6 var(--jhk-font-body);
 }
 
 .museum-stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 5px;
-  margin: 10px 0 18px;
-}
-
-.museum-stats>div {
-  display: grid;
-  gap: 7px;
-  padding: 10px 8px;
-  border: 1px solid rgba(255, 255, 255, .1);
-  background: #0d0d0d;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 13px;
+  margin: 11px 0 14px;
+  padding: 0 0 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
 }
 
 .museum-stats span {
-  color: #777;
-  font-size: 8px;
-  line-height: 1.3;
-  letter-spacing: .08em;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: #888;
+  font: 7px/1.4 var(--jhk-font-mono);
+  letter-spacing: .04em;
 }
 
 .museum-stats strong {
   color: #eee;
-  font-size: 19px;
-  font-weight: 400;
+  font: 400 16px/1 var(--jhk-font-display);
 }
 
 .museum-section-heading {
@@ -1600,14 +1659,15 @@ select {
   display: grid;
   width: 100%;
   gap: 5px;
-  margin: 0 0 5px;
-  padding: 10px;
+  margin: 0;
+  padding: 9px 2px;
   text-align: left;
   color: #ddd;
-  border: 1px solid rgba(255, 255, 255, .1);
-  background: #0f0f0f;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .13);
+  background: transparent;
   cursor: pointer;
-  font: 11px var(--jhk-font-mono);
+  font: 13px/1.35 var(--jhk-font-ui);
 }
 
 .museum-row small,
@@ -1692,9 +1752,10 @@ select {
 }
 
 .museum-create-shelf {
-  padding: 12px;
+  padding: 8px 0 12px;
   margin-bottom: 14px;
-  border: 1px solid rgba(255, 255, 255, .13);
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .15);
 }
 
 .museum-create-shelf>div {
@@ -1720,10 +1781,11 @@ select {
 }
 
 .museum-shelf {
-  margin: 0 0 12px;
-  padding: 12px;
-  border: 1px solid rgba(255, 255, 255, .13);
-  background: #0d0d0d;
+  margin: 0 0 16px;
+  padding: 10px 0;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, .2);
+  background: transparent;
 }
 
 .museum-shelf header {
@@ -1865,9 +1927,10 @@ select {
 
 .museum-shelf-guide {
   margin: 0 0 14px;
-  padding: 12px;
-  border: 1px solid rgba(255, 255, 255, .13);
-  background: #0c0c0c;
+  padding: 0 0 10px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .14);
+  background: transparent;
 }
 
 .museum-shelf-guide strong {
@@ -1878,8 +1941,8 @@ select {
 
 .museum-shelf-guide p {
   margin: 7px 0 0;
-  color: #999;
-  font: 9px/1.6 var(--jhk-font-mono);
+  color: #aaa;
+  font: 13px/1.65 var(--jhk-font-body);
 }
 
 .museum-storage-note {
@@ -1893,14 +1956,13 @@ select {
 
 @media(max-width:560px) {
   .museum-tabs {
-    display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .museum-tabs button {
     min-width: 0;
-    padding: 7px 3px;
-    font-size: 8px;
+    padding: 6px 2px;
+    font-size: 7px;
   }
 
   .museum-stats {
