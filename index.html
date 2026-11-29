@@ -33,23 +33,21 @@
         content="JIHANKI, an interactive memory archive presented as a Japanese vending machine.">
 
     <script>
-        /* Match the 904 × 1656 layout guide before first paint. */
+        /* Apply the 904 × 1656 layout transform before the first paint. */
         (function () {
             try {
                 const root = document.documentElement;
                 const width = Math.max(1, root.clientWidth || window.innerWidth || 904);
                 const height = Math.max(1, window.visualViewport?.height || window.innerHeight || 1656);
-                const scaleX = width / 904;
-                const scaleY = height / 1656;
-                const narrowPhone = width <= 560;
+                const widthScale = Math.min(width / 904, 1);
+                const heightScale = Math.min(height / 1656, 1);
                 const shortLandscape = width > height && height < 620;
-                const scrollable = (narrowPhone || shortLandscape) && (1656 * Math.min(scaleX, 1) + 24 > height);
-                const scale = scrollable ? Math.min(scaleX, 1) : Math.min(scaleX, scaleY, 1);
-                root.style.setProperty("--scale", String(scale));
+                const scrollable = (width <= 560 || shortLandscape) && (1656 * widthScale + 24 > height);
+                root.style.setProperty("--scale", String(scrollable ? widthScale : Math.min(widthScale, heightScale)));
                 root.classList.toggle("machine-scroll", scrollable);
-            } catch (_) { /* The controller applies the same sizing after startup. */ }
+            } catch (_) {}
         })();
-    </script>
+    </script>>
 
     <title>自販機 — JIHANKI</title>
 
@@ -59,15 +57,7 @@
    Master coordinate system: 904 × 1656
    This is the Figma/iPhone Pro Max composition.
 
-   IMPORTANT:
-   The PNG itself starts at:
-       x = 0
-       y = 73
-       width = 429
-       height = 786
-
-   ALL interactive coordinates below remain VIEWPORT
-   coordinates, exactly as in Figma.
+   All interactive coordinates use the supplied 904 × 1656 artboard.
 ========================================================= */
 
         * {
