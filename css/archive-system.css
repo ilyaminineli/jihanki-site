@@ -924,11 +924,11 @@ video[controls]:focus-visible,
 .media-metadata {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px 16px;
+  gap: 4px 12px;
   margin: 12px 0 5px;
-  color: #777;
-  font-size: 9px;
-  letter-spacing: .08em;
+  color: var(--jhk-text-muted);
+  font: 9px/1.4 var(--jhk-font-ui);
+  letter-spacing: .01em;
 }
 
 .media-metadata b {
