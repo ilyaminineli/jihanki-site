@@ -1,5 +1,4 @@
-/* One authored, visitor-local signal after the curated Satyam 1 trace.
-   It is a quiet acknowledgement on a later return, not a reward or repeatable challenge. */
+/* One browser-local signal for the curated Satyam 1 trace. */
 (function () {
   "use strict";
 
