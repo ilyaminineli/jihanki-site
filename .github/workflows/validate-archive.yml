@@ -54,3 +54,6 @@ jobs:
 
       - name: Validate archive, relationships and local assets
         run: node scripts/validate-archive.mjs
+
+      - name: Validate interface hierarchy and shell geometry
+        run: node scripts/validate-interface.mjs
