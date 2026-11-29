@@ -34,7 +34,7 @@ These texts preserve Takismana’s complete original accounts. They are separate
 
 ## Cross-collection photo identification
 
-The [photo identification register](../photo-identification-register.md) records the full Japan image audit, new archive links and unresolved candidate locations.
+The [photo identification evidence and source register](../photo-identification-register.md) preserves external corroboration; individual photo descriptions and current unresolved details live with the archive records.
 
 ## Core mutation of the project
 
