@@ -22,7 +22,7 @@ const ARCHIVE = {
       "author": "eli",
       "group": "JAPAN / AUDIOVISUAL WORKS",
       "file": "media/video/山は覚えている｜The Mountain Remembers｜MV.mp4",
-      "description": "An experimental audiovisual work made from a journey through Mount Fuji, the Fuji Five Lakes, Aokigahara and Lake Saiko. It brings together footage from places visited, field recordings and fragments of memory: roads, forests, shrines, tunnels, lakes, vending machines, voices and distant mechanical sounds. The film is deliberately fragmented; it turns the journey into an imagined soundscape rather than a travel documentary.",
+      "description": "An experimental audiovisual work made from a journey through Mount Fuji, the Fuji Five Lakes, Aokigahara and Lake Saiko. It brings together footage from places I visited, field recordings and fragments of memory: roads, forests, shrines, tunnels, lakes, vending machines, voices and distant mechanical sounds. It is deliberately fragmented, not a documentary of Japan or a travel diary, but an imagined soundscape somewhere between field recording, experimental music, memory and folklore.",
       "voices": [
         "茜音イーライ (Akane Iirai)",
         "友人 (Eugene)",
