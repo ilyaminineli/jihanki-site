@@ -48,16 +48,16 @@
 
   function editorialMeta(value) {
     const source = String(value || "");
-    const marker = source.match(/^\\[([^\\]]+)\\]\\s*/);
+    const marker = source.match(/^\[([^\]]+)\]\s*/);
     if (!marker) return null;
-    const segments = marker[1].split(/\\s*·\\s*/).map(part => part.trim()).filter(Boolean);
-    const statusParts = (segments.shift() || "").split(/\\s*\\/\\s*/).map(part => part.trim()).filter(Boolean);
-    const key = (statusParts.shift() || "").toLowerCase().replace(/\\s+/g, " ");
+    const segments = marker[1].split(/\s*·\s*/).map(part => part.trim()).filter(Boolean);
+    const statusParts = (segments.shift() || "").split(/\s*\/\s*/).map(part => part.trim()).filter(Boolean);
+    const key = (statusParts.shift() || "").toLowerCase().replace(/\s+/g, " ");
     const presentation = EDITORIAL_STATUS[key];
     if (!presentation) return null;
 
     const details = [...statusParts, ...segments];
-    const datePattern = /\\b(?:around\\s+)?\\d{1,2}\\s+[A-Za-z]+(?:\\s+\\d{4})?|\\b(?:early|mid|late)\\s+[A-Za-z]+(?:\\s+\\d{4})?|\\b[A-Za-z]+\\s+\\d{4}\\b/i;
+    const datePattern = /\b(?:around\s+)?\d{1,2}\s+[A-Za-z]+(?:\s+\d{4})?|\b(?:early|mid|late)\s+[A-Za-z]+(?:\s+\d{4})?|\b[A-Za-z]+\s+\d{4}\b/i;
     const dates = details.filter(part => datePattern.test(part));
     const context = details.filter(part => !datePattern.test(part));
     return {
