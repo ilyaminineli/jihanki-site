@@ -567,7 +567,7 @@ if (documentText) {
             report("Katori source link has no readable anchor label: " + label);
           }
         });
-        if (/<a[^>]*>https?:\\/\\//i.test(katoriHtml) || katoriHtml.includes("[https://")) {
+        if (/<a[^>]*>https?:\/\//i.test(katoriHtml) || katoriHtml.includes("[https://")) {
           report("Katori account still displays raw URLs as link labels.");
         }
 
@@ -580,7 +580,7 @@ if (documentText) {
         ].forEach(fragment => {
           if (!tripHtml.includes(fragment)) report("Field-note metadata is not visibly formatted: " + fragment);
         });
-        if (/\\[(?:visited|subjective_observation|planned|recorded|completed)/i.test(tripHtml)) {
+        if (/\[(?:visited|subjective_observation|planned|recorded|completed)/i.test(tripHtml)) {
           report("Raw field-note status/date markers remain visible in the structured reader.");
         }
         const tripArchiveRecord = archiveById.get("japan-trip-2026");
