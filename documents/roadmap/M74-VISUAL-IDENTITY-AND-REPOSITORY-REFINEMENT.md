@@ -56,6 +56,7 @@ Automated checks cover:
 - Stylesheet references and service-worker cache coverage.
 - Fixed cabinet/CRT geometry.
 - Sound-control size, top-right position, non-overlap with primary actions and 44 CSS-pixel touch target.
+- Sound Lab's compact mixer transport, responsive track controls and reduced-motion behaviour.
 - Collection hierarchy and retired Daily Rotation paths.
 - Chronology presentation and source-photo/video colour treatment.
 - Map styles contain no gradient or shadow decoration.
