@@ -1,3 +1,3 @@
-The active machine artwork is assets/jihanki_main.png.
+The active cabinet artwork is `assets/jihanki_main.png`, used by `index.html`.
 
-This file is the source PNG used by index.html. Keep an untouched master copy outside the web-optimised delivery pipeline before replacing or compressing it.
+Preserve an untouched master before replacing or compressing this file.
