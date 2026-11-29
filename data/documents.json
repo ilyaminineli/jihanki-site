@@ -183,7 +183,8 @@
         "aokigahara-01-fujisan",
         "aokigahara-02-aokigahara",
         "aokigahara-03-saiko",
-        "aokigahara-04-village"
+        "aokigahara-04-village",
+        "jihanki-statement"
       ],
       "tags": [
         "Aokigahara",
@@ -205,6 +206,11 @@
           "path": "documents/projects/fuji-sonicpi.md",
           "gitBlobSha": "2168302c8cf0048fa861d306b1c2c0520639d9f6",
           "role": "historical pointer only; no unique project prose"
+        },
+        {
+          "path": "info.md",
+          "gitBlobSha": "9f4a1e25fe015f03fcfd76118066d2fef2e65f0e",
+          "role": "earlier original project statement; unique process, inter-track, runtime, dissolution and memory material retained in explicitly versioned supplemental sections"
         }
       ],
       "cover": "media/photo/releases/aokigahara_pentalogy.jpg",
@@ -233,7 +239,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The Markdown archive remains the stable text version used by JIHANKI, while the dossier page provides the richer project presentation."
+              "text": "The canonical long-form archive text is stored in data/documents.json. The separate project page provides a richer interactive presentation."
             }
           ]
         },
@@ -431,6 +437,10 @@
             {
               "type": "paragraph",
               "text": "These values are compositional controls, not real measurements."
+            },
+            {
+              "type": "paragraph",
+              "text": "Earlier statement (info.md): the shared parameter vocabulary also included event density and spatial movement. These terms are preserved in the original statement below without assigning additional numerical ranges."
             }
           ]
         },
@@ -1008,6 +1018,194 @@
             {
               "type": "paragraph",
               "text": "New renders, observations and procedural ideas can be added without treating the architecture as finished."
+            }
+          ]
+        },
+        {
+          "id": "original-process-categories",
+          "title": "Earlier process categories and audible results — info.md",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Earlier source title: AOKIGAHARA — Procedural Ambient Pentalogie. This supplementary section preserves the process taxonomy from the earlier project statement; it is retained as a versioned source rather than silently folded into later wording."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Environmental field — Maintains spatial and spectral continuity — drones, filtered noise, resonance",
+                "Ecological processes — Produces activity at different temporal scales — pulses, textures, microscopic events",
+                "Memory processes — Stores and recalls previous material — returning fragments and altered motifs",
+                "Human-trace processes — Introduces indirect signs of people — distant movement, voices, boats, objects",
+                "Rhythmic processes — Generates local temporal behaviour — irregular pulses and ghost events",
+                "Ritual processes — Organises repetition into cultural-like patterns — bells, calls, responses, ceremonial gestures",
+                "Dissolution process — Reduces the system's capacity for new activity — sparse residue, spectral darkening, silence"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "original-inter-track-architecture",
+          "title": "Earlier inter-track architecture — info.md",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The earlier statement identifies five temporal environments as a geographic and conceptual system. The track, environmental, memory, time, human-presence and core-state labels are retained below in their original association."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "青木ヶ原 — Forest — Ecological — Biological — Indirect — Recall",
+                "西湖 — Lake — Reflective — Fluid — Traces — Reflection",
+                "村 — Village — Collective — Social — Strong but absent — Forgetting",
+                "富士山 — Mountain — Geological — Deep time — Minimal — Pressure",
+                "神社 — Shrine — Ritual — Cyclical — Intentional — Invocation"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "original-shared-vocabulary",
+          "title": "Earlier shared sonic vocabulary — info.md",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The tracks may share slow procedural evolution, probabilistic events, memory fragments, spatial movement, long reverberation, sparse bells, resonant percussion, drones, micro-rhythm and silence."
+            },
+            {
+              "type": "paragraph",
+              "text": "Their meanings must remain different: the same bell can be a distant reflection in Saiko, an abandoned routine in the Village, or an intentional gesture in the Shrine."
+            }
+          ]
+        },
+        {
+          "id": "original-runtime-philosophy",
+          "title": "Earlier runtime philosophy — info.md",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The patches are intended to be started and allowed to evolve. They do not need to behave like conventional songs with a predetermined arrangement. A performance may be understood as a transition through changing system conditions:"
+            },
+            {
+              "type": "flow",
+              "text": "initialisation → emergence → accumulation → mutation → ritualisation → decay → forgetting → silence"
+            },
+            {
+              "type": "paragraph",
+              "text": "The earlier project statement's runtime philosophy is preserved as an explicit source version."
+            }
+          ]
+        },
+        {
+          "id": "sonic-pi-execution-constraints",
+          "title": "Sonic Pi execution constraints — info.md",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Every live loop must eventually call sleep or sync, including branches in which no sound is produced."
+            },
+            {
+              "type": "paragraph",
+              "text": "A residue loop must therefore wait even when its probability test fails. This prevents zero-time loops and allows the stopping system to remain stable during a long performance."
+            },
+            {
+              "type": "paragraph",
+              "text": "The master fade can be used when the performance workspace is dedicated to AOKIGAHARA. If other pieces are running in the same audio environment, a global mixer fade will affect them as well."
+            }
+          ]
+        },
+        {
+          "id": "original-dissolution-interface",
+          "title": "Earlier shared dissolution interface — info.md",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Child patches can read a shared dissolution value:"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "dissolution = 0.0 — normal operation",
+                "dissolution = 0.5 — fragmented activity",
+                "dissolution = 0.9 — isolated residue",
+                "dissolution = 1.0 — terminal state"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "A patch can derive local behaviour from it:"
+            },
+            {
+              "type": "flow",
+              "text": "activity = 1 - dissolution\nmemory_reliability = 1 - dissolution²\ninstability = dissolution²"
+            },
+            {
+              "type": "paragraph",
+              "text": "These relationships are expressive models. They may be adjusted for musical effect."
+            }
+          ]
+        },
+        {
+          "id": "original-memory-mutation-model",
+          "title": "Earlier memory and mutation model — info.md",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The earlier memory system replaces the fixed sequencer as the main model for melodic and rhythmic continuity. A conventional sequencer reproduces a prescribed order. A memory process stores traces and decides whether, when, and in what form they return."
+            },
+            {
+              "type": "paragraph",
+              "text": "A remembered fragment can be represented as a state record:"
+            },
+            {
+              "type": "flow",
+              "text": "fragment = {\n    pitch,\n    duration,\n    energy,\n    age,\n    position,\n    timbral_character\n}"
+            },
+            {
+              "type": "paragraph",
+              "text": "The exact implementation may vary, but the conceptual requirements are persistence, ageing, and the possibility of altered recall."
+            },
+            {
+              "type": "paragraph",
+              "text": "Ageing changes the likelihood and character of a recall. The earlier statement gives the simplified model:"
+            },
+            {
+              "type": "flow",
+              "text": "energy(t + 1) = energy(t) × decay_rate\nrecall_probability = initial_probability × memory_reliability"
+            },
+            {
+              "type": "paragraph",
+              "text": "Older material may become quieter, less frequent, less stable in pitch, or more spatially displaced. A memory does not necessarily disappear immediately; it becomes increasingly uncertain."
+            },
+            {
+              "type": "paragraph",
+              "text": "A recalled fragment can be transformed by controlled variation. Mutation ensures that recurrence does not equal duplication: the remembered event and the current recollection gradually become different objects."
+            },
+            {
+              "type": "paragraph",
+              "text": "Memory is not recording. Each recall can become a new source for later recall, creating a chain:"
+            },
+            {
+              "type": "flow",
+              "text": "event → storage → ageing → recall → mutation → re-storage"
+            },
+            {
+              "type": "paragraph",
+              "text": "This creates artificial biography. The system accumulates a past, but that past is continuously rewritten."
+            },
+            {
+              "type": "paragraph",
+              "text": "Corruption is not failure in the technical sense. It is a compositional parameter that produces ambiguity between source and recollection. At higher corruption values, fragments may become incomplete, stretched, displaced, or combined with unrelated material."
+            },
+            {
+              "type": "paragraph",
+              "text": "The desired result is not noise for its own sake, but the perceptual question: is this an original event, an echo, or a reconstruction?"
+            },
+            {
+              "type": "paragraph",
+              "text": "During the stopping phase, memory reliability decreases before the sound disappears completely. New events become rare, recall becomes unreliable, timing drifts, and surviving material is increasingly experienced as residue. The system therefore loses its ability to produce new information before it reaches silence."
             }
           ]
         }
@@ -1904,7 +2102,17 @@
         "photo-153",
         "photo-192",
         "photo-196",
-        "photo-197"
+        "photo-197",
+        "daily-2026-07-25",
+        "daily-2026-07-26",
+        "daily-2026-07-27",
+        "daily-2026-07-28",
+        "daily-2026-07-31",
+        "daily-2026-08-02",
+        "first-jihanki-note",
+        "dynakyris-japan-corroborations",
+        "takismana-fujisan",
+        "takismana-katori"
       ],
       "tags": [
         "Japan",

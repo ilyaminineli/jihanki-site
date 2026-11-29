@@ -10,7 +10,7 @@ const DAILY_NOTES = [
     "project": "japan-expedition",
     "group": "DAILY EXPEDITION",
     "description": "A dated chapter from the 2026 Japan journey.",
-    "file": "documents/notes/daily/2026-07-20.md"
+    "documentId": "daily-2026-07-20"
   },
   {
     "id": "daily-2026-07-21",
@@ -22,7 +22,7 @@ const DAILY_NOTES = [
     "project": "japan-expedition",
     "group": "DAILY EXPEDITION",
     "description": "A dated chapter from the 2026 Japan journey.",
-    "file": "documents/notes/daily/2026-07-21.md"
+    "documentId": "daily-2026-07-21"
   },
   {
     "id": "daily-2026-07-22",
@@ -34,7 +34,7 @@ const DAILY_NOTES = [
     "project": "japan-expedition",
     "group": "DAILY EXPEDITION",
     "description": "A dated chapter from the 2026 Japan journey.",
-    "file": "documents/notes/daily/2026-07-22.md"
+    "documentId": "daily-2026-07-22"
   },
   {
     "id": "daily-2026-07-23",
@@ -46,7 +46,7 @@ const DAILY_NOTES = [
     "project": "japan-expedition",
     "group": "DAILY EXPEDITION",
     "description": "A dated chapter from the 2026 Japan journey.",
-    "file": "documents/notes/daily/2026-07-23.md"
+    "documentId": "daily-2026-07-23"
   },
   {
     "id": "daily-2026-07-24",
@@ -58,7 +58,7 @@ const DAILY_NOTES = [
     "project": "japan-expedition",
     "group": "DAILY EXPEDITION",
     "description": "A dated chapter from the 2026 Japan journey.",
-    "file": "documents/notes/daily/2026-07-24.md"
+    "documentId": "daily-2026-07-24"
   },
   {
     "id": "daily-2026-07-25",
@@ -70,7 +70,7 @@ const DAILY_NOTES = [
     "project": "japan-expedition",
     "group": "DAILY EXPEDITION",
     "description": "A dated chapter from the 2026 Japan journey.",
-    "file": "documents/notes/daily/2026-07-25.md"
+    "documentId": "daily-2026-07-25"
   },
   {
     "id": "daily-2026-07-26",
@@ -82,7 +82,7 @@ const DAILY_NOTES = [
     "project": "japan-expedition",
     "group": "DAILY EXPEDITION",
     "description": "A dated chapter from the 2026 Japan journey.",
-    "file": "documents/notes/daily/2026-07-26.md"
+    "documentId": "daily-2026-07-26"
   },
   {
     "id": "daily-2026-07-27",
@@ -94,7 +94,7 @@ const DAILY_NOTES = [
     "project": "japan-expedition",
     "group": "DAILY EXPEDITION",
     "description": "A dated chapter from the 2026 Japan journey.",
-    "file": "documents/notes/daily/2026-07-27.md"
+    "documentId": "daily-2026-07-27"
   },
   {
     "id": "daily-2026-07-28",
@@ -106,7 +106,7 @@ const DAILY_NOTES = [
     "project": "japan-expedition",
     "group": "DAILY EXPEDITION",
     "description": "A dated chapter from the 2026 Japan journey.",
-    "file": "documents/notes/daily/2026-07-28.md"
+    "documentId": "daily-2026-07-28"
   },
   {
     "id": "daily-2026-07-29",
@@ -118,7 +118,7 @@ const DAILY_NOTES = [
     "project": "japan-expedition",
     "group": "DAILY EXPEDITION",
     "description": "A dated chapter from the 2026 Japan journey.",
-    "file": "documents/notes/daily/2026-07-29.md"
+    "documentId": "daily-2026-07-29"
   },
   {
     "id": "daily-2026-07-31",
@@ -130,7 +130,7 @@ const DAILY_NOTES = [
     "project": "japan-expedition",
     "group": "DAILY EXPEDITION",
     "description": "A dated chapter from the 2026 Japan journey.",
-    "file": "documents/notes/daily/2026-07-31.md"
+    "documentId": "daily-2026-07-31"
   },
   {
     "id": "daily-2026-08-01",
@@ -142,7 +142,7 @@ const DAILY_NOTES = [
     "project": "japan-expedition",
     "group": "DAILY EXPEDITION",
     "description": "A dated chapter from the 2026 Japan journey.",
-    "file": "documents/notes/daily/2026-08-01.md"
+    "documentId": "daily-2026-08-01"
   },
   {
     "id": "daily-2026-08-02",
@@ -154,7 +154,7 @@ const DAILY_NOTES = [
     "project": "japan-expedition",
     "group": "DAILY EXPEDITION",
     "description": "A dated chapter from the 2026 Japan journey.",
-    "file": "documents/notes/daily/2026-08-02.md"
+    "documentId": "daily-2026-08-02"
   },
   {
     "id": "daily-2026-08-03",
@@ -166,7 +166,7 @@ const DAILY_NOTES = [
     "project": "japan-expedition",
     "group": "DAILY EXPEDITION",
     "description": "A dated chapter from the 2026 Japan journey.",
-    "file": "documents/notes/daily/2026-08-03.md"
+    "documentId": "daily-2026-08-03"
   },
   {
     "id": "person-koba-san",
@@ -178,7 +178,7 @@ const DAILY_NOTES = [
     "project": "japan-expedition",
     "group": "PEOPLE / LOCAL CONNECTIONS",
     "description": "Local guide and friend who welcomed the travellers near Lake Saiko, shared a regional map and cultural recommendations, and later drove them to the former Kamikuishiki area.",
-    "file": "documents/notes/daily/2026-07-23.md",
+    "documentId": "daily-2026-07-23",
     "metadata": { "locations": ["Lake Saiko", "Satyam 1"], "related": ["daily-2026-07-23", "daily-2026-08-03"] }
 
   },
@@ -5038,7 +5038,7 @@ const ARCHIVE = {
       "project": "japan-expedition",
       "group": "DAILY EXPEDITION",
       "description": "A dated chapter from the 2026 Japan journey.",
-      "file": "documents/notes/daily/2026-07-20.md"
+      "documentId": "daily-2026-07-20"
     },
     {
       "id": "daily-2026-07-21",
@@ -5050,7 +5050,7 @@ const ARCHIVE = {
       "project": "japan-expedition",
       "group": "DAILY EXPEDITION",
       "description": "A dated chapter from the 2026 Japan journey.",
-      "file": "documents/notes/daily/2026-07-21.md"
+      "documentId": "daily-2026-07-21"
     },
     {
       "id": "daily-2026-07-22",
@@ -5062,7 +5062,7 @@ const ARCHIVE = {
       "project": "japan-expedition",
       "group": "DAILY EXPEDITION",
       "description": "A dated chapter from the 2026 Japan journey.",
-      "file": "documents/notes/daily/2026-07-22.md"
+      "documentId": "daily-2026-07-22"
     },
     {
       "id": "daily-2026-07-23",
@@ -5074,7 +5074,7 @@ const ARCHIVE = {
       "project": "japan-expedition",
       "group": "DAILY EXPEDITION",
       "description": "A dated chapter from the 2026 Japan journey.",
-      "file": "documents/notes/daily/2026-07-23.md",
+      "documentId": "daily-2026-07-23",
       "metadata": {
         "locations": [
           "Lake Saiko",
@@ -5095,7 +5095,7 @@ const ARCHIVE = {
       "project": "japan-expedition",
       "group": "DAILY EXPEDITION",
       "description": "A dated chapter from the 2026 Japan journey.",
-      "file": "documents/notes/daily/2026-07-24.md",
+      "documentId": "daily-2026-07-24",
       "metadata": {
         "related": [
           "photo-174"
@@ -5112,7 +5112,7 @@ const ARCHIVE = {
       "project": "japan-expedition",
       "group": "DAILY EXPEDITION",
       "description": "A dated chapter from the 2026 Japan journey.",
-      "file": "documents/notes/daily/2026-07-25.md"
+      "documentId": "daily-2026-07-25"
     },
     {
       "id": "daily-2026-07-26",
@@ -5124,7 +5124,7 @@ const ARCHIVE = {
       "project": "japan-expedition",
       "group": "DAILY EXPEDITION",
       "description": "A dated chapter from the 2026 Japan journey.",
-      "file": "documents/notes/daily/2026-07-26.md"
+      "documentId": "daily-2026-07-26"
     },
     {
       "id": "daily-2026-07-27",
@@ -5136,7 +5136,7 @@ const ARCHIVE = {
       "project": "japan-expedition",
       "group": "DAILY EXPEDITION",
       "description": "A dated chapter from the 2026 Japan journey.",
-      "file": "documents/notes/daily/2026-07-27.md"
+      "documentId": "daily-2026-07-27"
     },
     {
       "id": "daily-2026-07-28",
@@ -5148,7 +5148,7 @@ const ARCHIVE = {
       "project": "japan-expedition",
       "group": "DAILY EXPEDITION",
       "description": "A dated chapter from the 2026 Japan journey.",
-      "file": "documents/notes/daily/2026-07-28.md"
+      "documentId": "daily-2026-07-28"
     },
     {
       "id": "daily-2026-07-29",
@@ -5160,7 +5160,7 @@ const ARCHIVE = {
       "project": "japan-expedition",
       "group": "DAILY EXPEDITION",
       "description": "A dated chapter from the 2026 Japan journey.",
-      "file": "documents/notes/daily/2026-07-29.md"
+      "documentId": "daily-2026-07-29"
     },
     {
       "id": "daily-2026-07-31",
@@ -5172,7 +5172,7 @@ const ARCHIVE = {
       "project": "japan-expedition",
       "group": "DAILY EXPEDITION",
       "description": "A dated chapter from the 2026 Japan journey.",
-      "file": "documents/notes/daily/2026-07-31.md"
+      "documentId": "daily-2026-07-31"
     },
     {
       "id": "daily-2026-08-01",
@@ -5184,7 +5184,7 @@ const ARCHIVE = {
       "project": "japan-expedition",
       "group": "DAILY EXPEDITION",
       "description": "A dated chapter from the 2026 Japan journey.",
-      "file": "documents/notes/daily/2026-08-01.md"
+      "documentId": "daily-2026-08-01"
     },
     {
       "id": "daily-2026-08-02",
@@ -5196,7 +5196,7 @@ const ARCHIVE = {
       "project": "japan-expedition",
       "group": "DAILY EXPEDITION",
       "description": "A dated chapter from the 2026 Japan journey.",
-      "file": "documents/notes/daily/2026-08-02.md"
+      "documentId": "daily-2026-08-02"
     },
     {
       "id": "daily-2026-08-03",
@@ -5208,7 +5208,7 @@ const ARCHIVE = {
       "project": "japan-expedition",
       "group": "DAILY EXPEDITION",
       "description": "A dated chapter from the 2026 Japan journey.",
-      "file": "documents/notes/daily/2026-08-03.md",
+      "documentId": "daily-2026-08-03",
       "metadata": {
         "locations": [
           "Lake Saiko",
@@ -5236,7 +5236,7 @@ const ARCHIVE = {
       "project": "japan-expedition",
       "group": "REGIONAL ROAD TRAIL",
       "description": "A confirmed car journey from Kawaguchiko to Kyoto and Osaka and back, including Kyoto temple and shop visits, Osaka Castle and the return to Kawaguchiko.",
-      "file": "documents/notes/daily/2026-08-road-trip.md",
+      "documentId": "daily-2026-08-road-trip",
       "metadata": {
         "locations": ["Kawaguchiko", "Kyoto", "Osaka", "Genko-an"],
         "related": ["photo-191", "photo-192", "photo-196", "photo-197", "photo-201"]
@@ -5252,7 +5252,7 @@ const ARCHIVE = {
       "project": "japan-expedition",
       "group": "DAILY EXPEDITION",
       "description": "A closing field fragment about the recurring morning dance on the residency's wooden boards.",
-      "file": "documents/notes/daily/2026-08-18.md"
+      "documentId": "daily-2026-08-18"
 
 
 
@@ -5267,10 +5267,26 @@ const ARCHIVE = {
       "author": "shared",
       "group": "JIHANKI / PROJECT ORIGIN",
       "description": "The first night-time vending-machine encounter near SAIKONEON and the origin of the JIHANKI memory archive.",
-      "file": "documents/notes/first-jihanki.md",
+      "documentId": "first-jihanki-note",
       "metadata": {
         "locations": ["SAIKONEON", "Lake Saiko", "Yamanashi"],
         "related": ["daily-2026-07-22"]
+      }
+    },
+    {
+      "id": "dynakyris-japan-corroborations",
+      "title": "DYNAKYRIS — SELECTED JAPAN DIARY EXTRACTS",
+      "date": "2026-08",
+      "type": "text",
+      "category": "notes",
+      "author": "dynakyris",
+      "project": "japan-expedition",
+      "group": "TRAVEL ACCOUNTS / COMPANION DIARY",
+      "description": "Two edited English summaries of DYNAKYRIS's diary entries, not verbatim quotations: 13 August — Kyoto / Banbutsu Sōzō-bō and 17 August — The Mountain Remembers.",
+      "documentId": "dynakyris-japan-corroborations",
+      "metadata": {
+        "locations": ["Kyoto", "Banbutsu Sōzō-bō", "万物創造房", "Fuji Five Lakes", "Lake Saiko", "Aokigahara"],
+        "related": ["daily-2026-08-road-trip", "photo-22", "mountain-remembers-mv", "voice-takismana", "voice-iirai", "voice-eugene"]
       }
     },
     {
@@ -5294,7 +5310,7 @@ const ARCHIVE = {
       "project": "japan-expedition",
       "group": "PEOPLE / LOCAL CONNECTIONS",
       "description": "Local guide and friend who welcomed the travellers near Lake Saiko, shared a regional map and cultural recommendations, and later drove them to the former Kamikuishiki area.",
-      "file": "documents/notes/daily/2026-07-23.md",
+      "documentId": "daily-2026-07-23",
       "metadata": {
         "locations": ["Lake Saiko", "Satyam 1", "Kamikuishiki", "Yamanashi"],
         "related": ["daily-2026-07-23", "daily-2026-08-03"]
@@ -5342,7 +5358,7 @@ const ARCHIVE = {
       "project": "japan-expedition",
       "group": "EVENT / LAKE KAWAGUCHI",
       "description": "Fireworks above Lake Kawaguchi on a summer evening. Two frames from the Nagahama festival.",
-      "file": "documents/notes/events/2026-08-15-nagahama-furusato-festival.md",
+      "documentId": "event-2026-08-15-nagahama-furusato-festival",
       "metadata": {
         "locations": [
           "Nagahama",
@@ -5366,7 +5382,7 @@ const ARCHIVE = {
       "project": "japan-expedition",
       "group": "TRAVEL ACCOUNTS / KATORI",
       "description": "Takismana’s complete first-person account of the final day in Japan: the journey via Tokyo and Kashima to Katori Jingū, the return-ticket cash problem, the taxi to the airport and one last jihanki drink. The source does not give the exact date.",
-      "file": "documents/notes/takismana-katori.md",
+      "documentId": "takismana-katori",
       "metadata": {
         "locations": ["Lake Saiko", "Kawaguchiko", "Tokyo", "Kashima Jingū", "Katori Station", "Katori Jingu", "Katori"],
         "related": ["photo-32", "photo-33", "photo-34", "photo-35", "photo-36", "photo-37", "photo-68", "photo-69", "photo-70", "photo-71", "photo-72", "photo-73", "photo-74", "photo-38", "photo-39", "photo-40", "photo-41"]
@@ -5382,7 +5398,7 @@ const ARCHIVE = {
       "project": "japan-expedition",
       "group": "TRAVEL ACCOUNTS / MOUNT FUJI",
       "description": "Takismana’s complete first-person account of the 1 August Mount Fuji climb: the approach from Fujikawaguchiko, the ascent, summit shrine and crater, difficult descent, return buses and Fuji-view McDonald’s stop.",
-      "file": "documents/notes/takismana-fujisan.md",
+      "documentId": "takismana-fujisan",
       "metadata": {
         "locations": ["Fujikawaguchiko", "Mount Fuji", "Yamanashi"],
         "related": ["daily-2026-08-01", "photo-141", "photo-145", "photo-146", "photo-104", "photo-121", "photo-122", "photo-123", "photo-169"]
@@ -5421,7 +5437,7 @@ const ARCHIVE = {
       "category": "text",
       "author": "eli",
       "group": "PROJECT TEXTS",
-      "file": "info.md",
+      "documentId": "aokigahara-pentalogy",
       "description": "The original project statement describing the Aokigahara / Fuji Sonic Pi procedural ambient system."
     }
   ],

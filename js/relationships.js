@@ -1,6 +1,68 @@
 /* Typed archive links, geographic relationships and chronological trails. */
 (function () {
   const LINKS = {
+    "daily-2026-08-road-trip": [
+        {
+          "id": "dynakyris-japan-corroborations",
+          "kind": "companion-diary-context",
+          "label": "DYNAKYRIS / KYOTO AND THE MOUNTAIN REMEMBERS"
+        }
+      ],
+    
+    "dynakyris-japan-corroborations": [
+        {
+          "id": "daily-2026-08-road-trip",
+          "kind": "companion-diary-context",
+          "label": "KYOTO / 13 AUGUST"
+        },
+        {
+          "id": "photo-22",
+          "kind": "shop-interior-photograph",
+          "label": "BANBUTSU SŌZŌ-BŌ"
+        },
+        {
+          "id": "mountain-remembers-mv",
+          "kind": "audiovisual-account-context",
+          "label": "THE MOUNTAIN REMEMBERS"
+        },
+        {
+          "id": "voice-takismana",
+          "kind": "credited-utau-voice",
+          "label": "UTAU VOICE"
+        },
+        {
+          "id": "voice-iirai",
+          "kind": "credited-utau-voice",
+          "label": "UTAU VOICE"
+        },
+        {
+          "id": "voice-eugene",
+          "kind": "credited-utau-voice",
+          "label": "UTAU VOICE"
+        }
+      ],
+    
+    "daily-2026-07-22": [
+        {
+          "id": "first-jihanki-note",
+          "kind": "project-origin-memory",
+          "label": "FIRST JIHANKI / PROJECT ORIGIN"
+        }
+      ],
+    
+    "first-jihanki-note": [
+        {
+          "id": "daily-2026-07-22",
+          "kind": "origin-field-note",
+          "label": "FIRST NIGHT / 22 JULY"
+        },
+        {
+          "id": "aokigahara-pentalogy",
+          "kind": "archive-metaphor-origin",
+          "label": "MACHINE AS ARCHIVE INTERFACE"
+        }
+      ],
+    
     "mountain-remembers-mv": [
       { id: "voice-takismana", kind: "shared-voice", label: "UTAU VOICE" },
       { id: "voice-iirai", kind: "shared-voice", label: "UTAU VOICE" },
