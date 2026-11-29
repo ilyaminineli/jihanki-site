@@ -212,6 +212,10 @@ if (documentText) {
           ["japan-trip-2026", "ueno castle"],
           ["japan-trip-2026", "万物創造房"],
           ["japan-trip-2026", "nintendo ds"],
+          ["japan-trip-2026", "kawaguchiko motor and aviation museum"],
+          ["japan-trip-2026", "河口湖自動車博物館"],
+          ["japan-trip-2026", "hiko kan"],
+          ["japan-trip-2026", "unable to photograph them"],
         ];
         searchChecks.forEach(([id, phrase]) => {
           if (!searchText?.(id).includes(phrase)) report("Full-text search did not index " + phrase + " in " + id + ".");
