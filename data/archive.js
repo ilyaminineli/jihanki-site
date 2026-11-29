@@ -5280,8 +5280,8 @@ const ARCHIVE = {
       "category": "notes",
       "author": "shared",
       "group": "JIHANKI / MACHINE CONCEPT",
-      "description": "A concept note about JIHANKI's date-based archive rotation, fragments and residue.",
-      "file": "documents/notes/archive-rotation.md"
+      "description": "An earlier concept for foregrounding fragments and residue. Its date-based visitor feature is retired; the concept note remains in the research archive.",
+      "file": "documents/research/concepts/archive-rotation.md"
     },
     {
       "id": "person-koba-san",
