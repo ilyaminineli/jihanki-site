@@ -2136,7 +2136,9 @@
         "first-jihanki-note",
         "dynakyris-japan-corroborations",
         "takismana-fujisan",
-        "takismana-katori"
+        "takismana-katori",
+        "voice-iirai",
+        "voice-spider"
       ],
       "tags": [
         "Japan",
@@ -2203,7 +2205,11 @@
         "FUJI Retromobile Museum",
         "Air Museum HIKO KAN",
         "Hiko Kan",
-        "Narusawa"
+        "Narusawa",
+        "Akatsuki",
+        "暁",
+        "SPIDER",
+        "ガラス蜘蛛"
       ],
       "notes": [
         "Related archive records remain canonical for the first vending-machine encounter, the 22 July expedition, the Aokigahara project, the Mount Fuji account, the August road trip, the Nagahama photographs and the Katori account. This document adds trip-wide context without replacing those records.",
@@ -2538,7 +2544,11 @@
             },
             {
               "type": "paragraph",
-              "text": "[planned] A possible re-recording or update of Akane Iirai / 茜音イーライ was considered for the trip; the notes do not establish that this planned work was completed during the visit."
+              "text": "[completed · Akatsuki / 暁] Akane Iirai / 茜音イーライ was re-recorded as **Akatsuki / 暁**, the third-generation voicebank."
+            },
+            {
+              "type": "paragraph",
+              "text": "[recorded · Japan] **SPIDER / ガラス蜘蛛** was also recorded in Japan and developed as a Japanese CVVC voicebank."
             },
             {
               "type": "paragraph",
@@ -5530,7 +5540,23 @@
             },
             {
               "type": "paragraph",
-              "text": "Eli-san and I caught an early bus out of Kawaguchiko and reached Tokyo around eleven. We needed to get to the shrine by five and be at the airport that evening. Luckily, we could leave our suitcases at a luggage counter and have them sent straight to our hotel.\nIt took us a while at the bus terminal to find a route that worked: a bus to Kashima, then a local train. We bought one-way bus tickets because I wasn’t sure we’d come back the same way. We had about five hundred yen in cash between us, but until then we’d managed to pay for everything by card.\nEli-san watched Tokyo’s bridges and skyscrapers give way to open fields while I put on my headphones and made up tunes on my Nintendo. In Kashima, we had time to stop at Kashima Jingū before heading to the railway station.\nWe’d stopped in Kashima to catch a train, but the two shrines were part of a much older journey. Kashima Jingū, Katori Jingū, and Ikisu Jinja in Kamisu form a pilgrimage triangle ([https://www.tokyobus.or.jp/aroundtokyo/togokusansha-shinshoji/index_en.html](https://www.tokyobus.or.jp/aroundtokyo/togokusansha-shinshoji/index_en.html)) known as the Togoku Sansha, the three great shrines of eastern Japan ([https://www.japan.travel/japan-heritage/popular/edo-travelogue-hokuso-chiba-sakura-narita-sawara-choshi](https://www.japan.travel/japan-heritage/popular/edo-travelogue-hokuso-chiba-sakura-narita-sawara-choshi)). In the Edo period, pilgrims traveled along the Tone River by boat to visit the three, some of them on their way home from the Grand Shrine at Ise ([https://togokusuigo.com/en/visiting-three-shrines-in-togoku/](https://togokusuigo.com/en/visiting-three-shrines-in-togoku/)).\nAt the station, we found out that train tickets were cash only. We had enough to buy them, with a little left over for the way back."
+              "text": "Eli-san and I caught an early bus out of Kawaguchiko and reached Tokyo around eleven. We needed to get to the shrine by five and be at the airport that evening. Luckily, we could leave our suitcases at a luggage counter and have them sent straight to our hotel."
+            },
+            {
+              "type": "paragraph",
+              "text": "It took us a while at the bus terminal to find a route that worked: a bus to Kashima, then a local train. We bought one-way bus tickets because I wasn’t sure we’d come back the same way. We had about five hundred yen in cash between us, but until then we’d managed to pay for everything by card."
+            },
+            {
+              "type": "paragraph",
+              "text": "Eli-san watched Tokyo’s bridges and skyscrapers give way to open fields while I put on my headphones and made up tunes on my Nintendo. In Kashima, we had time to stop at Kashima Jingū before heading to the railway station."
+            },
+            {
+              "type": "paragraph",
+              "text": "We’d stopped in Kashima to catch a train, but the two shrines were part of a much older journey. Kashima Jingū, Katori Jingū, and Ikisu Jinja in Kamisu form a pilgrimage triangle ([Tokyo Bus Company overview](https://www.tokyobus.or.jp/aroundtokyo/togokusansha-shinshoji/index_en.html)) known as the Togoku Sansha, the three great shrines of eastern Japan ([Japan Heritage](https://www.japan.travel/japan-heritage/popular/edo-travelogue-hokuso-chiba-sakura-narita-sawara-choshi)). In the Edo period, pilgrims traveled along the Tone River by boat to visit the three, some of them on their way home from the Grand Shrine at Ise ([Togoku Suigo — visiting the three shrines](https://togokusuigo.com/en/visiting-three-shrines-in-togoku/))."
+            },
+            {
+              "type": "paragraph",
+              "text": "At the station, we found out that train tickets were cash only. We had enough to buy them, with a little left over for the way back."
             },
             {
               "type": "paragraph",
