@@ -1404,22 +1404,12 @@ select {
   touch-action: manipulation;
 }
 
+/* The cabinet's hit-area geometry belongs to the 904 × 1656 artboard
+   and is defined in jihanki-analog.css. Keep only the unpainted control surface here. */
 #coin-button,
 #home-button {
-  width: 60px !important;
-  height: 60px !important;
   border-color: transparent !important;
   background: transparent !important;
-}
-
-#coin-button {
-  left: 351.5px !important;
-  top: 423px !important;
-}
-
-#home-button {
-  left: 351.5px !important;
-  top: 646px !important;
 }
 
 #coin-button:hover,
@@ -5159,10 +5149,10 @@ html.machine-scroll body {
   }
 
   #memory-button:hover {
-    background: rgba(0, 0, 0, .58) !important;
-    border-color: rgba(255, 255, 255, .10) !important;
-    color: rgba(220, 220, 220, .52) !important;
-    box-shadow: inset 0 0 18px rgba(0, 0, 0, .75) !important;
+    background: transparent !important;
+    border-color: transparent !important;
+    color: rgba(235, 235, 235, .84) !important;
+    box-shadow: none !important;
   }
 }
 
