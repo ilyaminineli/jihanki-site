@@ -5281,7 +5281,7 @@ const ARCHIVE = {
       "author": "shared",
       "group": "JIHANKI / MACHINE CONCEPT",
       "description": "An earlier concept for foregrounding fragments and residue. Its date-based visitor feature is retired; the concept note remains in the research archive.",
-      "file": "documents/research/concepts/archive-rotation.md"
+      "documentId": "archive-rotation"
     },
     {
       "id": "person-koba-san",
@@ -5384,17 +5384,7 @@ const ARCHIVE = {
       "documentId": "fuji-six-yokai",
       "description": "Unified creative archive text and video script for six explicitly fictional yōkai; the repeated opening and six-being list are stored once."
     },
-    {
-      "id": "archive-rotation-concept",
-      "title": "ARCHIVE ROTATION — CONCEPT",
-      "date": "2026",
-      "type": "text",
-      "category": "text",
-      "author": "eli",
-      "group": "ARCHIVE / CREATIVE CONCEPTS",
-      "documentId": "archive-rotation",
-      "description": "A poetic archive and memory concept. Its date-based visitor rotation prototype was retired in M73."
-    },
+
     {
       "id": "jihanki-statement",
       "title": "AOKIGAHARA — ORIGINAL PROJECT STATEMENT",
