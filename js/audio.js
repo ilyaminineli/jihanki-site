@@ -1,4 +1,4 @@
-/* Ambient machine states. The loop changes level and playback character with the machine mode. */
+/* Ambient loop and foreground-media suppression. */
 (function () {
   const SOUND = {
     button: "media/sound/jihanki-sfx/button-sound.opus",
@@ -126,7 +126,7 @@
     } catch (_) { }
   }
 
-  // Gentle envelope keeps transitions audible without abrupt level jumps.
+  // Smooth ambient level changes.
   window.setInterval(() => {
     const target = targetVolume();
     const fade = target === 0 ? 0.24 : 0.16;
