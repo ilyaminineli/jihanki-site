@@ -1560,3 +1560,126 @@ html.machine-scroll body {
   text-align: center;
   line-height: 1.45;
 }
+
+/* Archive-native field-note metadata: visit dates and editorial status markers. */
+.archive-document-paragraph--tagged {
+  box-sizing: border-box;
+  margin: 13px 0 16px;
+  padding: 9px 11px 8px;
+  border-left: 2px solid rgba(220, 220, 220, .25);
+  background: linear-gradient(90deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .012) 72%, transparent);
+}
+
+.archive-document-paragraph--tagged > p {
+  margin: 0;
+}
+
+.archive-block-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 7px;
+  margin: 0 0 7px;
+  font-family: var(--jhk-font-mono);
+  font-size: 8px;
+  line-height: 1.4;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+}
+
+.archive-block-status,
+.archive-block-date,
+.archive-block-context {
+  display: inline-flex;
+  align-items: center;
+  min-height: 17px;
+  box-sizing: border-box;
+}
+
+.archive-block-status {
+  padding: 2px 6px;
+  border: 1px solid rgba(230, 230, 230, .27);
+  color: rgba(245, 245, 245, .84);
+  font-weight: 600;
+  letter-spacing: .105em;
+}
+
+.archive-block-date {
+  padding: 2px 0;
+  color: rgba(235, 235, 235, .65);
+  letter-spacing: .035em;
+  text-transform: none;
+}
+
+.archive-block-context {
+  padding: 2px 6px;
+  border: 1px solid rgba(255, 255, 255, .10);
+  color: rgba(225, 225, 225, .5);
+  font-size: 7px;
+  letter-spacing: .075em;
+}
+
+.archive-document-paragraph--visited {
+  border-left-color: rgba(190, 213, 192, .48);
+}
+
+.archive-document-paragraph--visited .archive-block-status,
+.archive-document-paragraph--completed .archive-block-status,
+.archive-document-paragraph--recorded .archive-block-status {
+  border-color: rgba(190, 213, 192, .35);
+  color: rgba(207, 225, 207, .9);
+}
+
+.archive-document-paragraph--observation {
+  border-left-color: rgba(180, 190, 203, .38);
+}
+
+.archive-document-paragraph--observation .archive-block-status,
+.archive-document-paragraph--context .archive-block-status,
+.archive-document-paragraph--reference .archive-block-status {
+  border-color: rgba(180, 190, 203, .25);
+  color: rgba(205, 211, 219, .78);
+}
+
+.archive-document-paragraph--planned {
+  border-left-color: rgba(205, 174, 125, .55);
+  background: linear-gradient(90deg, rgba(205, 174, 125, .065), rgba(255, 255, 255, .012) 72%, transparent);
+}
+
+.archive-document-paragraph--planned .archive-block-status {
+  border-color: rgba(205, 174, 125, .42);
+  color: rgba(222, 195, 154, .92);
+}
+
+.archive-document-paragraph--completed,
+.archive-document-paragraph--recorded {
+  border-left-color: rgba(190, 213, 192, .48);
+}
+
+.archive-document-paragraph--unverified {
+  border-left-color: rgba(202, 166, 128, .5);
+  border-left-style: dashed;
+}
+
+.archive-document-paragraph--unverified .archive-block-status {
+  border-color: rgba(202, 166, 128, .34);
+  color: rgba(217, 188, 157, .86);
+}
+
+@media(max-width:560px) {
+  .archive-document-paragraph--tagged {
+    margin: 11px 0 14px;
+    padding: 8px 9px 8px;
+  }
+
+  .archive-block-meta {
+    gap: 4px 6px;
+    font-size: 7px;
+  }
+
+  .archive-block-status,
+  .archive-block-date,
+  .archive-block-context {
+    min-height: 16px;
+  }
+}
