@@ -2765,39 +2765,77 @@ select {
 }
 
 
+/* A small cabinet-style tumbler. It is positioned beside the home message,
+   outside the navigation flow, so the CRT layout does not reflow around it. */
 .home-sound-control {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  margin: 8px auto 2px;
+  position: absolute;
+  top: 56%;
+  right: 12px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
 }
 
 .home-sound-control .home-audio {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: min(100%, 154px);
-  min-height: 36px;
-  padding: 7px 12px;
-  border: 1px solid rgba(235, 235, 235, .42);
-  background: rgba(0, 0, 0, .42);
-  color: rgba(245, 245, 245, .94);
-  font: 8px/1 var(--jhk-font-mono);
-  letter-spacing: .1em;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(225, 225, 225, .34);
+  border-radius: 0;
+  background: rgba(0, 0, 0, .45);
+  color: rgba(235, 235, 235, .86);
   cursor: pointer;
   touch-action: manipulation;
 }
 
-.home-sound-control .home-audio:hover,
-.home-sound-control .home-audio:focus-visible {
-  border-color: rgba(255, 255, 255, .78);
-  background: rgba(255, 255, 255, .08);
+.sound-switch-icon {
+  display: block;
+  width: 15px;
+  height: 15px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.sound-switch-icon .sound-speaker {
+  fill: currentColor;
+  stroke: none;
+}
+
+.sound-switch-icon .sound-wave {
+  display: block;
+}
+
+.sound-switch-icon .sound-muted {
+  display: none;
+}
+
+.home-sound-control .home-audio[data-muted="true"] {
+  color: rgba(220, 220, 220, .55);
+}
+
+.home-sound-control .home-audio[data-muted="true"] .sound-wave {
+  display: none;
+}
+
+.home-sound-control .home-audio[data-muted="true"] .sound-muted {
+  display: block;
+}
+
+.home-sound-control .home-audio:hover {
+  border-color: rgba(255, 255, 255, .64);
   color: #fff;
 }
 
 .home-sound-control .home-audio:focus-visible {
-  outline: 2px solid rgba(235, 235, 235, .72);
-  outline-offset: 3px;
+  outline: 2px solid var(--jhk-focus);
+  outline-offset: 2px;
 }
 
 .home-primary {
