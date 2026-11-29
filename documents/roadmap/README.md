@@ -27,11 +27,19 @@ The latest visitor-facing programme is [M67–M72 — Liminal Archive Exploratio
 | [M71](./M67-M72-LIMINAL-EXPLORATION.md#m71--listening-room) | Listening Room | Implemented |
 | [M72](./M67-M72-LIMINAL-EXPLORATION.md#m72--quiet-signals) | Quiet Signals | Implemented — one authored, browser-local response |
 
+## M73 — Home and chronology clarity
+
+The current interface refinement is [M73 — Home and Chronology Clarity](./M73-HOME-AND-CHRONOLOGY-CLARITY.md). It restores a visible sound control, removes the date-based Daily Rotation feature, and simplifies the Chronology presentation without removing archive records.
+
+| Milestone | Focus | Current state |
+| --- | --- | --- |
+| [M73](./M73-HOME-AND-CHRONOLOGY-CLARITY.md) | Sound access, home navigation and chronology clarity | Implemented on the redesign branch; CI and physical-device review tracked separately |
+
 ## Current priorities
 
 The completed feature set should now be treated as a maintenance and archive-quality baseline rather than an invitation to add more mechanics automatically.
 
-1. Check the deployed site on physical iOS Safari and Android Chrome, especially the fixed machine canvas, overlays, zoom, keyboard focus and map bounds.
+1. Check the deployed site on physical iOS Safari and Android Chrome, especially the fixed machine canvas, the new CRT sound control, chronology overlay, zoom, keyboard focus and map bounds.
 2. Keep media paths and manifest fingerprints exact as new material is added.
 3. Continue source-aware photo identification and typed relationship review without turning uncertain similarities into facts.
 4. Review overlays and small-screen overflow whenever a module changes.
