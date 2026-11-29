@@ -2,7 +2,8 @@
    feature logic is delegated to the focused modules loaded before this file. */
 (function () {
   "use strict";
-  const screen = document.getElementById("screen-content");
+  const MACHINE = Object.freeze({ width: 904, height: 1656 });
+const screen = document.getElementById("screen-content");
   const artifact = document.getElementById("artifact");
   const artifactContent = document.getElementById("artifact-content");
   const artifactClose = document.getElementById("artifact-close");
@@ -203,13 +204,13 @@
   }
 
   function resizeJihanki() {
-    const width = Math.max(1, document.documentElement.clientWidth || window.innerWidth || 429);
-    const height = Math.max(1, window.visualViewport?.height || window.innerHeight || 932);
+    const width = Math.max(1, document.documentElement.clientWidth || window.innerWidth || MACHINE.width);
+    const height = Math.max(1, window.visualViewport?.height || window.innerHeight || MACHINE.height);
     const narrowPhone = width <= 560;
     const shortLandscape = width > height && height < 620;
-    const widthScale = Math.min(width / 429, 1);
-    const fitScale = Math.min(width / 429, height / 932, 1);
-    const scrollable = (narrowPhone || shortLandscape) && (932 * widthScale + 24 > height);
+    const widthScale = Math.min(width / MACHINE.width, 1);
+    const fitScale = Math.min(width / MACHINE.width, height / MACHINE.height, 1);
+    const scrollable = (narrowPhone || shortLandscape) && (MACHINE.height * widthScale + 24 > height);
     const scale = scrollable ? widthScale : fitScale;
     document.documentElement.classList.toggle("machine-scroll", scrollable);
     document.body.classList.toggle("compact-canvas", scrollable);
@@ -220,7 +221,7 @@
       viewport.style.top = "12px";
       viewport.style.transform = "translateX(-50%) scale(" + scale + ")";
       viewport.style.transformOrigin = "top center";
-      document.body.style.minHeight = Math.ceil(932 * scale + 24) + "px";
+      document.body.style.minHeight = Math.ceil(MACHINE.height * scale + 24) + "px";
     } else {
       viewport.style.position = "";
       viewport.style.top = "";

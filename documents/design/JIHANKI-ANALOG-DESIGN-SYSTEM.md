@@ -36,9 +36,9 @@ The default palette is neutral grayscale. Do not use green phosphor, cyan, amber
 
 ## 3. Typography
 
-- **Interface / metadata / body:** `--jhk-font-mono` (Courier New stack).
+- **Interface / metadata / body:** `--jhk-font-mono`. VT323 is loaded by `css/jihanki-analog.css` and is the only English interface face. Use the same token in page-specific CSS, inline styles and generated views; do not hard-code Courier New or another mono family in components. Courier New is only a fallback when the external font cannot load. Japanese display text uses `--jhk-font-japanese`.
 - **Japanese place names:** `--jhk-font-japanese` is allowed where a Mincho face improves legibility or preserves Japanese character; keep Latin metadata in the mono face.
-- **Display hierarchy:** make hierarchy with size, weight, spacing and line breaks within the same type system. Do not introduce Impact, Arial Narrow, Helvetica, Georgia or generic sans-serif display headlines into archive UI.
+- **Display hierarchy:** make hierarchy with size, weight, spacing and line breaks within the same type system. Do not introduce a second contemporary geometric sans or a generic display face into archive UI.
 - **Body copy:** keep readable, but do not switch an entire page to a separate magazine or book typography system.
 - **Long archival text:** preserve the text and source formatting when it is part of the record; the surrounding interface remains JIHANKI.
 
@@ -110,3 +110,10 @@ The Museum uses three separate ideas and must label them distinctly:
 Create a shelf in **MY COLLECTION → SHELVES**. Open an archive record, choose a shelf in **ADD THIS WORK TO A SHELF**, and press **ADD TO SHELF**. From the Shelves tab, visitors can remove individual entries, delete a shelf without deleting the archive records, or export a print-ready exhibition card.
 
 Always explain the difference between Kept Works and Shelves in the interface. Avoid the ambiguous button label `ADD` when the action is specifically adding an archive work to a shelf.
+
+## 7. Machine artboard geometry
+
+The redesign artboard is 904 × 1656 px. The background photograph is 899 × 1646 px at (3, 8). Interactive hit areas must use the exact decimal geometry in `REDESIGN-TEST.md`; do not substitute rounded placeholder rectangles. The green Figma layers identify transparent hit-area positions, not extra physical plates to render over the photograph.
+
+Keep the COIN hit area on the circular metal acceptor and HOME on the lower rectangular control. Do not interchange their IDs or their handlers.
+

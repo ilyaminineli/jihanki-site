@@ -12,7 +12,7 @@ The repository is the source archive. The vending machine is the way visitors en
 
 ## What the site contains
 
-- A fixed-coordinate, responsive vending-machine interface (429 × 932 design space) with eight physical archive selectors.
+- A fixed-coordinate, responsive vending-machine interface (904 × 1656 design space) with eight physical archive selectors.
 - A catalogue of texts, photographs, video, UTAU voicebanks, music, field recordings, notes and performances.
 - Credit-based dispensing, stock states and browser-local transaction receipts.
 - A searchable archive with typed relationships between works, people, photographs, notes and places.
@@ -22,7 +22,7 @@ The repository is the source archive. The vending machine is the way visitors en
 - Sound Lab with LIVE MIX and sequential ARCHIVE LISTENING.
 - Small optional archive experiences: Field Impressions, Memory Traces, Curator’s Cabinet and Quiet Signals.
 - Offline shell and requested-resource caching through a service worker.
-- A shared monochrome JIHANKI Analog UI system.
+- A shared monochrome JIHANKI Analog UI system, using VT323 terminal-style lettering and Japanese Mincho for Japanese labels.
 
 The visitor-facing machine remains intentionally restrained. There are no XP levels, leaderboards, streaks, daily missions or forced explanations for photographs. A title, date, place name or single sentence can be enough; some fragments are allowed to remain unexplained.
 
@@ -116,7 +116,7 @@ GitHub Actions also checks JavaScript syntax on Node.js 22 and runs the maintain
 
 ## Design and preservation rules
 
-1. Keep the machine's 429 × 932 internal coordinate system and its proportional scaling.
+1. Keep the machine's 904 × 1656 artboard coordinate system and its proportional scaling.
 2. Keep catalogue data in `data/archive.js`, runtime behaviour in focused `js/` modules, styles in the shared CSS layers, and source material in `documents/` and `media/`.
 3. Keep all visitor collection, receipt and preference data browser-local unless a separately approved backend and consent model is introduced.
 4. Keep stable archive IDs when updating titles, media or metadata.

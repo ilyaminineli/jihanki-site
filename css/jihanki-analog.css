@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=VT323&display=swap");
+
 /* JIHANKI Analog UI System — shared visual tokens and component rules. */
 :root {
   color-scheme: dark;
@@ -16,7 +18,6 @@
   --jhk-line-strong: rgba(225, 225, 225, .32);
   --jhk-phosphor: rgba(235, 235, 235, .82);
   --jhk-focus: rgba(235, 235, 235, .72);
-  --jhk-font-mono: "Courier New", Courier, monospace;
   --jhk-font-japanese: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
   --jhk-radius: 0;
   --jhk-space-1: 4px;
@@ -24,6 +25,7 @@
   --jhk-space-3: 12px;
   --jhk-space-4: 16px;
   --jhk-border: 1px solid var(--jhk-line);
+  --jhk-font-mono: "VT323", "Courier New", monospace;
 }
 
 /* CHRONOLOGY: retain the large archive index, but use the machine's type and contrast. */
@@ -777,4 +779,168 @@
 
 #screen-content .location-archive .map-location-thumb {
   max-width: 100%;
+}
+
+
+/* Landing cabinet geometry. The green layers in the supplied guide are the hit areas. */
+:root {
+  --jhk-font-interface: var(--jhk-font-mono);
+}
+html, body, button, input, select, textarea {
+  font-family: var(--jhk-font-interface);
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 0;
+}
+
+/* Figma image_1: 899 × 1646 at (3, 8) on the 904 × 1656 artboard. */
+#jihanki {
+  left: 3px;
+  top: 8px;
+  width: 899px;
+  height: 1646px;
+}
+#machine-image {
+  display: block;
+  width: 899px;
+  height: 1646px;
+  object-fit: fill;
+  image-rendering: auto;
+}
+
+/* Figma CRT rectangle: (176.91, 134.87), 549.18 × 431.25.
+   Preserve the original 238 × 177 UI layout and scale X/Y independently to this aperture. */
+#screen {
+  left: 176.91px;
+  top: 134.87px;
+  width: 549.18px;
+  height: 431.25px;
+}
+#screen-content {
+  width: 238px;
+  height: 177px;
+  padding: 0;
+  transform: scale(2.307479, 2.436441);
+  transform-origin: top left;
+}
+#screen .credit-display {
+  top: 11.6px;
+  right: 16.2px;
+  font-family: var(--jhk-font-mono);
+  font-size: 6px;
+  transform: scale(2.307479, 2.436441);
+  transform-origin: top right;
+}
+
+/* Product windows. Keep the old translucent hit-area treatment, resized to
+   the eight green placement rectangles from the guide. */
+#products, #controls {
+  width: 904px;
+  height: 1656px;
+}
+.product {
+  width: 143.13px;
+  height: 246.5px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 0;
+  background: rgba(3, 3, 3, .34);
+  box-shadow:
+    inset 0 0 13px rgba(0, 0, 0, .45),
+    0 2px 5px rgba(0, 0, 0, .20);
+  color: rgba(235,235,235,.82);
+  font-family: var(--jhk-font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-shadow: 0 0 5px rgba(255,255,255,.25);
+}
+.product::before {
+  left: 14px;
+  width: 7px;
+  height: 7px;
+}
+.product:hover,
+.product:focus-visible,
+.product:active {
+  background: rgba(0,0,0,.55);
+  color: #fff;
+  box-shadow:
+    inset 0 0 13px rgba(0,0,0,.55),
+    0 0 8px rgba(255,255,255,.10);
+}
+#video { left: 80.44px; top: 630.5px; width: 143.13px; height: 246.5px; }
+#photo { left: 239.44px; top: 630.5px; width: 143.13px; height: 246.5px; }
+#note { left: 398.44px; top: 630.5px; width: 143.13px; height: 246.5px; }
+#yokai { left: 557.44px; top: 630.5px; width: 143.13px; height: 246.5px; }
+#music { left: 81.44px; top: 951.5px; width: 143.13px; height: 246.5px; }
+#sound { left: 240.44px; top: 951.5px; width: 143.13px; height: 246.5px; }
+#text { left: 399.44px; top: 951.5px; width: 143.13px; height: 246.5px; }
+#other { left: 558.44px; top: 951.5px; width: 143.13px; height: 246.5px; }
+
+/* The circle is COIN; the lower wide rectangle is HOME. */
+.machine-control {
+  border: 0;
+  background: transparent;
+  color: rgba(235,235,235,.82);
+  font-family: var(--jhk-font-mono);
+  font-size: 14px;
+  text-shadow: 0 1px 4px rgba(0,0,0,.9);
+}
+#coin-button {
+  left: 776.12px;
+  top: 774.88px;
+  width: 62.76px;
+  height: 60.24px;
+}
+#home-button {
+  left: 750.1px;
+  top: 1234.22px;
+  width: 114.8px;
+  height: 73.57px;
+}
+#memory-button {
+  left: 174.92px;
+  top: 1354.35px;
+  width: 553.15px;
+  height: 172.3px;
+  border: 1px solid rgba(255, 255, 255, .10);
+  background: rgba(0, 0, 0, .58);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, .75);
+  font-family: var(--jhk-font-mono);
+  font-size: 14px;
+  letter-spacing: .14em;
+  color: rgba(220,220,220,.76);
+}
+#memory-button:hover,
+#memory-button:focus-visible {
+  background: rgba(0, 0, 0, .72);
+  border-color: rgba(255, 255, 255, .18);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, .75);
+  color: rgba(245,245,245,.9);
+}
+.boot-japanese {
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif !important;
+}
+.boot-title, .boot-subtitle, .boot-loading,
+.archive, .archive-item, .archive-title, .archive-status {
+  font-family: var(--jhk-font-mono);
+}
+
+/* Reduced-motion users get the same layout without decorative flicker. */
+@media (prefers-reduced-motion: reduce) {
+  .boot, .boot-loading { animation: none !important; }
+}
+
+/* The CRT home controls keep the original hierarchy, with VT323 in place of
+   the former Courier lettering. Their dimensions remain the old 238 × 177 UI
+   dimensions and are enlarged only by the single screen transform above. */
+#screen-content .home-primary button,
+#screen-content .home-boot .home-actions button,
+#screen-content .home-archive-tools,
+#screen-content .home-archive-tools button,
+#screen-content .archive-title,
+#screen-content .archive-status,
+#screen-content .archive-item,
+#screen-content .archive-item small {
+  font-family: var(--jhk-font-mono) !important;
 }

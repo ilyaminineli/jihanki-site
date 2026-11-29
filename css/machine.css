@@ -78,7 +78,7 @@
 /* Make the hit areas visible, but still subtle */
 
 .slot span {
-    font-family: "Courier New", monospace;
+    font-family: var(--jhk-font-mono);
     font-size: clamp(7px, 2.15vw, 10px);
     font-weight: bold;
     letter-spacing: .08em;

@@ -23,7 +23,7 @@ body {
   min-height: 100vh;
   background: radial-gradient(circle at 50% 0, #181818 0, #080808 35%, #030303 100%);
   color: var(--text);
-  font-family: "Courier New", Courier, monospace;
+  font-family: var(--jhk-font-mono, "VT323", "Courier New", monospace);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
