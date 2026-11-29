@@ -39,6 +39,7 @@ Supported stock statuses are `new`, `available`, `low-stock`, `sold-out`, `resto
 - Record location metadata is used by the place index and map modules.
 - `js/geography.js` defines place information and `js/map.js` provides the schematic map and archive-network view.
 - Geographic containment, proximity, outlook, transit corridor, same-photo sequence, shared subject and chronological travel links have different meanings. Do not flatten them into a generic “related” line.
+- WGS84 place anchors and their `site`, `locality`, `area` or `prefecture` precision class are maintained in `js/map.js`. These are editorial map anchors, not photo EXIF coordinates or navigation instructions.
 - Approximate area anchors must remain approximate; they are not exact photo coordinates or navigation instructions.
 
 ## Runtime and visitor-local data
