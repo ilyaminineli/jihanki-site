@@ -1012,11 +1012,9 @@ video[controls]:focus-visible,
 @media(max-width:560px) {
   .artifact-window {
     width: 96vw;
-    max-height: 92vh;
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
     padding: 15px;
   }
-
-
 }
 
 @media(max-height:550px) and (orientation:landscape) {
@@ -1027,7 +1025,7 @@ video[controls]:focus-visible,
   }
 
   body.compact-landscape .artifact-window {
-    max-height: 94vh;
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
   }
 }
 
@@ -1148,7 +1146,7 @@ select {
   }
 
   .artifact-window {
-    max-height: calc(100dvh - 12px);
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
   }
 }
 
