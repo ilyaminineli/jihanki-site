@@ -96,7 +96,7 @@ requireText(machine, /Math\.max\(26, 44 \/ \(scale \* SCREEN_UI_SCALE\.y\)\)/, "
 
 const primaryButton = blockFor(archiveCss, ".home-primary button {");
 const soundActions = blockFor(archiveCss, ".home-boot .home-actions {");
-const secondaryButton = blockFor(archiveCss, ".home-boot .home-actions > button:not(.home-audio) {");
+const secondaryButton = blockFor(archiveCss, ".home-boot .home-actions>button:not(.home-audio) {");
 const soundButton = blockFor(archiveCss, ".home-boot .home-actions .home-audio {");
 const soundHitArea = blockFor(archiveCss, ".home-boot .home-actions .home-audio::before {");
 requireText(primaryButton, /height:\s*26px/, "Primary home buttons must remain 26px high.");
