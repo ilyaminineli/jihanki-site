@@ -52,6 +52,7 @@ try {
   vm.runInContext(read("js/categories.js"), context, { filename: "js/categories.js" });
   vm.runInContext(read("js/geography.js"), context, { filename: "js/geography.js" });
   vm.runInContext(read("js/relationships.js"), context, { filename: "js/relationships.js" });
+  vm.runInContext(read("js/map.js"), context, { filename: "js/map.js" });
 
   const archive = context.window.JIHANKI_ARCHIVE || [];
   const categories = context.window.JIHANKI_CATEGORIES;
@@ -224,6 +225,27 @@ if (documentText) {
       if (!dynaDiary?.notes?.some(note => note.toLowerCase().includes("not verbatim quotations"))) {
         report("DYNAKYRIS diary summaries must remain explicitly labelled as non-verbatim summaries.");
       }
+      const dynaArchiveRecord = (context.window.JIHANKI_ARCHIVE || []).find(record => record.id === "dynakyris-japan-corroborations");
+      const dynaSource = dynaDiary?.sourceDocuments?.find(source =>
+        source.path === "documents/notes/dynakyris-japan-corroborations-2026-11-27.md" &&
+        source.gitBlobSha === "c27283599fd4aa31428d0158482c228ac44a2b47");
+      if (!dynaSource) report("DYNAKYRIS diary source path and exact original Git blob SHA must remain in provenance.");
+      if (dynaArchiveRecord?.documentId !== "dynakyris-japan-corroborations") report("DYNAKYRIS archive record must point to its stable structured documentId.");
+      if (dynaDiary?.sections?.length !== 2 || dynaDiary?.sections?.some(section => section.id === "overview")) {
+        report("DYNAKYRIS diary should keep only its two separate dated sections; the repeated overview section must be removed.");
+      }
+      const dynaBodyText = [
+        ...(dynaDiary?.notes || []),
+        ...(dynaDiary?.sections || []).flatMap(section => (section.blocks || []).map(block => block.text || ""))
+      ].join(" ");
+      const dynaDisclaimerCount = (dynaBodyText.match(/not verbatim quotations/gi) || []).length;
+      if (dynaDisclaimerCount !== 1) report("DYNAKYRIS non-verbatim-summary disclaimer must appear exactly once.");
+      if (/\\bphoto-\\d+\\b/i.test((dynaDiary?.sections || []).flatMap(section => (section.blocks || []).map(block => block.text || "")).join(" "))) {
+        report("DYNAKYRIS diary prose must not contain plain-text photo IDs; use archive relationships.");
+      }
+      if (!dynaDiary?.recordIds?.includes("photo-22")) report("DYNAKYRIS diary document must retain the typed photo-22 relationship in recordIds.");
+      const dynaGraphIds = new Set((context.window.JIHANKI_RELATIONSHIPS?.links(dynaArchiveRecord) || []).map(link => link.id));
+      if (!dynaGraphIds.has("photo-22")) report("DYNAKYRIS diary is missing its curated photo-22 relationship.");
       const repeatedLongText = new Map();
       payload.documents.forEach(document => (document.sections || []).forEach(section => (section.blocks || []).forEach(block => {
         if (!["paragraph", "quote"].includes(block.type) || typeof block.text !== "string") return;
@@ -297,6 +319,49 @@ if (documentText) {
           report("Museum alias does not resolve to the canonical place description: " + alias);
         }
       });
+      const placeAliases = [
+        ["Fuji Dragon Tower", "Fujisan Dragon Tower"],
+        ["Fujinokuni Tagonoura Minato Park", "Tagonoura Minato Park"],
+        ["Dreamtonics Headquarters", "Akihabara"],
+        ["Denden Town", "Nipponbashi"],
+        ["Katori Shrine", "Katori Jingu"],
+        ["Mount Koyodai", "Koyodai"],
+        ["Ueno Castle", "Ueno Castle (Iga-Ueno)"],
+        ["万物創造房", "Banbutsu Sōzō-bō"]
+      ];
+      placeAliases.forEach(([alias, canonical]) => {
+        if (japanTripPlaces.includes(alias)) report("Place alias remains a separate map location: " + alias);
+        if (!japanTripPlaces.includes(canonical)) report("Place alias did not resolve to its canonical map location: " + alias + " -> " + canonical);
+      });
+      const requiredMapPlaces = [
+        "Shizuoka", "Kawaguchiko Motor and Aviation Museum", "Kawaguchiko Museum of Art",
+        "Lake Motosuko", "Harajuku", "Takeshita-dori", "Shibuya", "Nipponbashi",
+        "Fujisan Dragon Tower", "Tagonoura Minato Park", "Katori Jingu",
+        "Ueno Castle (Iga-Ueno)", "Koyodai", "Banbutsu Sōzō-bō", "Akihabara"
+      ];
+      const mapPositions = context.window.JIHANKI_MAP?.positions || {};
+      const geographyPlaces = context.window.JIHANKI_GEOGRAPHY?.places?.() || [];
+      const deliberatelyUnmapped = new Set([
+        "Demachiyanagi–Sanjo–Otsu transit corridor", "Japan / 2026 expedition",
+        "Kyoto–Osaka corridor", "Moscow", "Sheremetyevo"
+      ]);
+      geographyPlaces.forEach(place => {
+        if (!mapPositions[place.name] && !deliberatelyUnmapped.has(place.name)) {
+          report("Named geography location has no map coordinate or explicit non-point rationale: " + place.name);
+        }
+      });
+      const mapHtml = context.window.JIHANKI_MAP?.render("geography") || "";
+      requiredMapPlaces.forEach(place => {
+        if (!japanTripPlaces.includes(place)) report("Japan-trip geography is missing canonical map place: " + place);
+        if (!mapPositions[place]) report("Map coordinate is missing for named place: " + place);
+        if (!mapHtml.includes('aria-label="Open ' + place + ' archive location"')) {
+          report("Map does not render a visible, labelled pin for place: " + place);
+        }
+      });
+      if (!mapHtml.includes("静岡県")) report("Shizuoka's Japanese prefecture label is missing from the rendered map.");
+      if (context.window.JIHANKI_GEOGRAPHY?.locations(archiveById.get("first-jihanki-note")).includes("SAIKONEON")) {
+        report("SAIKONEON is a project/persona reference, not a geographic location.");
+      }
 
       const kadoyaDoc = payload.documents.find(document => document.id === "kadoya-shoten-miura");
       const connectedSection = kadoyaDoc?.sections?.find(section => /connected archive records/i.test(section.title));
@@ -451,6 +516,11 @@ if (documentText) {
           ["daily-2026-08-road-trip", "genko-an"],
           ["first-jihanki-note", "interface and metaphor"],
           ["dynakyris-japan-corroborations", "not verbatim quotations"],
+          ["dynakyris-japan-corroborations", "daigasso! band brothers dx"],
+          ["dynakyris-japan-corroborations", "personal connection with banbutsu-san"],
+          ["dynakyris-japan-corroborations", "landscapes becoming characters"],
+          ["dynakyris-japan-corroborations", "engraving-like treatment"],
+          ["dynakyris-japan-corroborations", "photo-22"],
           ["event-2026-08-15-nagahama-furusato-festival", "fireworks opened above the lake"],
           ["takismana-fujisan", "personality of her own"],
           ["takismana-katori", "respawn right here"],
@@ -468,6 +538,21 @@ if (documentText) {
         if (!renderDocument?.("kadoya-shoten-miura").includes("Original testimony")) {
           report("The structured reader did not render original testimony.");
         }
+        const dynaHtml = renderDocument?.("dynakyris-japan-corroborations") || "";
+        if (!dynaHtml) report("The DYNAKYRIS structured reader returned empty content.");
+        if (dynaHtml.includes("photo-22")) report("The DYNAKYRIS reader still contains a prose photo-22 ID instead of a relationship card.");
+        if ((dynaHtml.match(/not verbatim quotations/gi) || []).length !== 1) {
+          report("The DYNAKYRIS rendered reader must show its non-verbatim-summary disclaimer exactly once.");
+        }
+        [
+          "Daigasso! Band Brothers DX", "black Nintendo DS Lite", "personal connection with Banbutsu-san",
+          "memory rather than a travelogue", "landscapes becoming characters", "DYNAKYRIS appears in Katakana",
+          "frame-by-frame Photoshop animation", "engraving-like treatment"
+        ].forEach(phrase => {
+          if (!dynaHtml.toLowerCase().includes(phrase.toLowerCase())) {
+            report("The DYNAKYRIS structured reader lost migrated source detail: " + phrase);
+          }
+        });
       } catch (error) {
         report("Structured document reader/search test failed: " + (error?.stack || error));
       }
