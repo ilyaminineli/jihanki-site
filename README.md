@@ -22,7 +22,7 @@ The repository is the source archive. The vending machine is the way visitors en
 - Sound Lab with LIVE MIX and sequential ARCHIVE LISTENING.
 - Small optional archive experiences: Field Impressions, Memory Traces, Curator’s Cabinet and Quiet Signals.
 - Offline shell and requested-resource caching through a service worker.
-- A shared monochrome JIHANKI Analog UI system, using a typewriter-derived monospace face and Japanese Mincho for Japanese labels.
+- A shared monochrome JIHANKI Analog UI system, using VT323 terminal-style lettering and Japanese Mincho for Japanese labels.
 
 The visitor-facing machine remains intentionally restrained. There are no XP levels, leaderboards, streaks, daily missions or forced explanations for photographs. A title, date, place name or single sentence can be enough; some fragments are allowed to remain unexplained.
 
