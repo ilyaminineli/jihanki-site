@@ -5386,6 +5386,17 @@ const ARCHIVE = {
     },
 
     {
+      "id": "photo-identification-evidence",
+      "title": "PHOTO IDENTIFICATION / EXTERNAL EVIDENCE REGISTER",
+      "date": "2026-11-27",
+      "type": "text",
+      "category": "text",
+      "author": "archive",
+      "group": "RESEARCH / PHOTO EVIDENCE",
+      "documentId": "photo-identification-evidence",
+      "description": "A structured source and evidence register for 251 Japan photo records, preserving source-batch audits, location precision rules and 18 external corroboration citations."
+    },
+    {
       "id": "jihanki-statement",
       "title": "AOKIGAHARA — ORIGINAL PROJECT STATEMENT",
       "date": "2026",

@@ -10,7 +10,7 @@ This folder contains editorial working material and original source documents th
 - [Takismana's Fujisan account](notes/takismana-fujisan.md)
 - [DYNAKYRIS's Japan diary extracts](notes/dynakyris-japan-corroborations-2026-11-27.md)
 - [Nagahama Furusato Festival](notes/events/2026-08-15-nagahama-furusato-festival.md)
-- [Photo identification evidence and sources](notes/photo-identification-register.md)
+- Photo identification evidence and 18 external research citations — stored in `data/documents.json` as `photo-identification-evidence`.
 
 Kadoya Shoten / 三浦正重さん is preserved as the structured document `kadoya-shoten-miura` in `data/documents.json`, connected to the person, shop-front photograph, counter photograph and performance records.
 

@@ -1251,6 +1251,624 @@
           "context": "The source note uses this listing for the shop's Nagahama 1338-7 address."
         }
       ]
+    },
+    {
+      "id": "photo-identification-evidence",
+      "title": "PHOTO IDENTIFICATION / EXTERNAL EVIDENCE REGISTER",
+      "documentType": "research-evidence-register",
+      "date": "2026-11-27",
+      "status": "maintained",
+      "languages": [
+        "en"
+      ],
+      "recordIds": [
+        "photo-13",
+        "photo-46",
+        "photo-85",
+        "photo-101",
+        "photo-114",
+        "photo-116",
+        "photo-21",
+        "photo-100",
+        "photo-111",
+        "photo-126",
+        "photo-139",
+        "photo-24",
+        "photo-25",
+        "photo-26",
+        "photo-27",
+        "photo-28",
+        "photo-95",
+        "photo-137",
+        "photo-151",
+        "photo-152",
+        "photo-153",
+        "photo-192",
+        "photo-174",
+        "photo-175",
+        "photo-185",
+        "photo-186",
+        "photo-187",
+        "photo-188",
+        "photo-183",
+        "photo-179",
+        "photo-180",
+        "photo-201"
+      ],
+      "tags": [
+        "photo identification",
+        "external evidence",
+        "research provenance",
+        "Japan photo archive",
+        "location precision",
+        "EXIF audit"
+      ],
+      "sourceDocuments": [
+        {
+          "path": "documents/notes/photo-identification-register.md",
+          "gitBlobSha": "12f1d9fae0cb4b171b566435cd02afb499109e3f",
+          "role": "catalogue batch provenance, identification boundaries and external research citations"
+        }
+      ],
+      "sections": [
+        {
+          "id": "catalogue-and-source-batches",
+          "title": "Catalogue and source batches",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The Japan photo catalogue contains 251 unique records (photo-01–photo-251) from 252 source files. addition_2 (8).jpg is an exact duplicate of addition_2 (3).jpg; the duplicate remains in the media manifest but has no second catalogue record."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Original Eli/Takismana photographs and Additions 1–2 — photo-01–photo-140; includes the duplicate source file noted above.",
+                "addition_3 — photo-141–photo-172; 32 files, all 32 Git blob fingerprints are distinct from the earlier media manifest.",
+                "addition_4 — photo-173–photo-202; 30 JPEGs; no embedded EXIF capture dates or GPS coordinates, and no exact duplicate of an earlier photograph was found.",
+                "addition_5 — photo-203–photo-251; 49 JPEGs; no embedded capture dates or GPS coordinates."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The additional static images in media/photo/ are presentation artwork and voicebank portraits, not unindexed travel photographs. assets/jihanki_main.png is the cabinet artwork; assets/placeholder.png is the empty-frame fallback."
+            }
+          ]
+        },
+        {
+          "id": "identification-and-location-boundaries",
+          "title": "Identification and location boundaries",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "A readable sign, traveller confirmation, or corroborated landmark may establish a named place. A locality or regional association is not an exact camera position.",
+                "The site, locality, area and prefecture map precision classes are defined alongside the coordinates in js/map.js. They describe map-anchor precision, not EXIF accuracy.",
+                "Unknown dates, exact viewpoints, street addresses, individual buildings and event positions remain unknown where the source material does not establish them.",
+                "Similarity between photographs can be described as a tentative relationship; it is not proof that they share a place or outing.",
+                "The source catalogue is authoritative for visitor-facing descriptions and curated record links. This file is not a second photo catalogue."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "external-corroboration",
+          "title": "External corroboration",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The references in the source register support specific catalogue identifications. They are retained as research provenance; they do not replace the traveller's own account or imply more location precision than the photographs support."
+            }
+          ]
+        },
+        {
+          "id": "traveller-and-companion-accounts",
+          "title": "Traveller and companion accounts",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Traveller-confirmed corrections are reflected in the corresponding data/archive.js records and their curated relationships. These include the separation of Satyam 1 from the Satyam No. 7 chemical plant, the distinction between Odawara Castle and Ueno Castle (Iga-Ueno), the identification of Ueno-ebisumachi, the Lake Kawaguchi boat landing, and the Nagahama fireworks."
+            },
+            {
+              "type": "paragraph",
+              "text": "The source wording for the Kadoya Shoten contact is preserved in the structured document kadoya-shoten-miura. DYNAKYRIS's separate account of the Kyoto shop visit remains a first-person source. Takismana's Katori and Fujisan accounts remain separate first-person sources."
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "catalogue-size-and-duplicate",
+          "statement": "The catalogue contains 251 unique photo records from 252 source files; addition_2 (8).jpg duplicates addition_2 (3).jpg and has no second catalogue record.",
+          "status": "source-file-audit",
+          "recordIds": [
+            "photo-01",
+            "photo-251"
+          ]
+        },
+        {
+          "id": "addition-3-audit",
+          "statement": "addition_3 contains 32 files whose Git blob fingerprints are distinct from the earlier media manifest.",
+          "status": "source-file-audit",
+          "recordIds": [
+            "photo-141",
+            "photo-142",
+            "photo-143",
+            "photo-144",
+            "photo-145",
+            "photo-146",
+            "photo-147",
+            "photo-148",
+            "photo-149",
+            "photo-150",
+            "photo-151",
+            "photo-152",
+            "photo-153",
+            "photo-154",
+            "photo-155",
+            "photo-156",
+            "photo-157",
+            "photo-158",
+            "photo-159",
+            "photo-160",
+            "photo-161",
+            "photo-162",
+            "photo-163",
+            "photo-164",
+            "photo-165",
+            "photo-166",
+            "photo-167",
+            "photo-168",
+            "photo-169",
+            "photo-170",
+            "photo-171",
+            "photo-172"
+          ]
+        },
+        {
+          "id": "addition-4-audit",
+          "statement": "addition_4 contains 30 JPEGs with no embedded EXIF capture dates or GPS coordinates; no exact duplicate of an earlier photograph was found.",
+          "status": "source-file-audit",
+          "recordIds": [
+            "photo-173",
+            "photo-174",
+            "photo-175",
+            "photo-176",
+            "photo-177",
+            "photo-178",
+            "photo-179",
+            "photo-180",
+            "photo-181",
+            "photo-182",
+            "photo-183",
+            "photo-184",
+            "photo-185",
+            "photo-186",
+            "photo-187",
+            "photo-188",
+            "photo-189",
+            "photo-190",
+            "photo-191",
+            "photo-192",
+            "photo-193",
+            "photo-194",
+            "photo-195",
+            "photo-196",
+            "photo-197",
+            "photo-198",
+            "photo-199",
+            "photo-200",
+            "photo-201",
+            "photo-202"
+          ]
+        },
+        {
+          "id": "addition-5-audit",
+          "statement": "addition_5 contains 49 JPEGs with no embedded capture dates or GPS coordinates.",
+          "status": "source-file-audit",
+          "recordIds": [
+            "photo-203",
+            "photo-204",
+            "photo-205",
+            "photo-206",
+            "photo-207",
+            "photo-208",
+            "photo-209",
+            "photo-210",
+            "photo-211",
+            "photo-212",
+            "photo-213",
+            "photo-214",
+            "photo-215",
+            "photo-216",
+            "photo-217",
+            "photo-218",
+            "photo-219",
+            "photo-220",
+            "photo-221",
+            "photo-222",
+            "photo-223",
+            "photo-224",
+            "photo-225",
+            "photo-226",
+            "photo-227",
+            "photo-228",
+            "photo-229",
+            "photo-230",
+            "photo-231",
+            "photo-232",
+            "photo-233",
+            "photo-234",
+            "photo-235",
+            "photo-236",
+            "photo-237",
+            "photo-238",
+            "photo-239",
+            "photo-240",
+            "photo-241",
+            "photo-242",
+            "photo-243",
+            "photo-244",
+            "photo-245",
+            "photo-246",
+            "photo-247",
+            "photo-248",
+            "photo-249",
+            "photo-250",
+            "photo-251"
+          ]
+        },
+        {
+          "id": "photo-evidence-arakurayama-identification",
+          "statement": "The source register cites external references as corroboration for the listed identification of Arakurayama Sengen Park / Chureito Pagoda in records photo-13, photo-46, photo-85, photo-101, photo-114, photo-116. The references do not imply a more precise camera position than the catalogue states.",
+          "status": "external-corroboration-listed",
+          "recordIds": [
+            "photo-13",
+            "photo-46",
+            "photo-85",
+            "photo-101",
+            "photo-114",
+            "photo-116"
+          ],
+          "citationIds": [
+            "fujiyoshida-arakurayama-guide",
+            "arakura-fuji-sengen-shrine"
+          ]
+        },
+        {
+          "id": "photo-evidence-retro-toys-museum",
+          "statement": "The source register cites external references as corroboration for the listed identification of Kawaguchiko Retro Toys Museum in records photo-21, photo-100, photo-111. The references do not imply a more precise camera position than the catalogue states.",
+          "status": "external-corroboration-listed",
+          "recordIds": [
+            "photo-21",
+            "photo-100",
+            "photo-111"
+          ],
+          "citationIds": [
+            "kawaguchiko-nostalgic-toys"
+          ]
+        },
+        {
+          "id": "photo-evidence-automobile-flight-hall",
+          "statement": "The source register cites external references as corroboration for the listed identification of Kawaguchiko Automobile Museum / Flight Hall in records photo-126. The references do not imply a more precise camera position than the catalogue states.",
+          "status": "external-corroboration-listed",
+          "recordIds": [
+            "photo-126"
+          ],
+          "citationIds": [
+            "j-hangar-aviation-museums",
+            "aircraft-collection-notes"
+          ]
+        },
+        {
+          "id": "photo-evidence-kamo-river",
+          "statement": "The source register cites external references as corroboration for the listed identification of Kamo River, Kyoto in records photo-139. The references do not imply a more precise camera position than the catalogue states.",
+          "status": "external-corroboration-listed",
+          "recordIds": [
+            "photo-139"
+          ],
+          "citationIds": [
+            "kamo-river-reference"
+          ]
+        },
+        {
+          "id": "photo-evidence-lantern-floating",
+          "statement": "The source register cites external references as corroboration for the listed identification of Fuji Kawaguchiko Lantern Floating in records photo-24, photo-25, photo-26, photo-27, photo-28, photo-95. The references do not imply a more precise camera position than the catalogue states.",
+          "status": "external-corroboration-listed",
+          "recordIds": [
+            "photo-24",
+            "photo-25",
+            "photo-26",
+            "photo-27",
+            "photo-28",
+            "photo-95"
+          ],
+          "citationIds": [
+            "lantern-floating-2026-gallery",
+            "lantern-floating-announcement"
+          ]
+        },
+        {
+          "id": "photo-evidence-genko-an",
+          "statement": "The source register cites external references as corroboration for the listed identification of Genko-an in records photo-137, photo-151, photo-152, photo-153, photo-192. The references do not imply a more precise camera position than the catalogue states.",
+          "status": "external-corroboration-listed",
+          "recordIds": [
+            "photo-137",
+            "photo-151",
+            "photo-152",
+            "photo-153",
+            "photo-192"
+          ],
+          "citationIds": [
+            "kyoto-travel-genkoan",
+            "jnto-genkoan"
+          ]
+        },
+        {
+          "id": "photo-evidence-fugaku-wind-cave",
+          "statement": "The source register cites external references as corroboration for the listed identification of Fugaku Wind Cave in records photo-174. The references do not imply a more precise camera position than the catalogue states.",
+          "status": "external-corroboration-listed",
+          "recordIds": [
+            "photo-174"
+          ],
+          "citationIds": [
+            "yamanashi-fugaku-wind-cave"
+          ]
+        },
+        {
+          "id": "photo-evidence-senbon-kitaoji",
+          "statement": "The source register cites external references as corroboration for the listed identification of Senbon Kitaoji bus stop in records photo-175. The references do not imply a more precise camera position than the catalogue states.",
+          "status": "external-corroboration-listed",
+          "recordIds": [
+            "photo-175"
+          ],
+          "citationIds": [
+            "kyoto-bus-timetable"
+          ]
+        },
+        {
+          "id": "photo-evidence-tagonoura-port",
+          "statement": "The source register cites external references as corroboration for the listed identification of Tagonoura Port in records photo-185, photo-186. The references do not imply a more precise camera position than the catalogue states.",
+          "status": "external-corroboration-listed",
+          "recordIds": [
+            "photo-185",
+            "photo-186"
+          ],
+          "citationIds": [
+            "shizuoka-tagonoura-port"
+          ]
+        },
+        {
+          "id": "photo-evidence-fuji-panoramic-ropeway",
+          "statement": "The source register cites external references as corroboration for the listed identification of Mt. Fuji Panoramic Ropeway / Tenjoyama in records photo-187, photo-188. The references do not imply a more precise camera position than the catalogue states.",
+          "status": "external-corroboration-listed",
+          "recordIds": [
+            "photo-187",
+            "photo-188"
+          ],
+          "citationIds": [
+            "yamanashi-ropeway"
+          ]
+        },
+        {
+          "id": "photo-evidence-kadoya-shoten",
+          "statement": "The source register cites external references as corroboration for the listed identification of Kadoya Shoten in records photo-183. The references do not imply a more precise camera position than the catalogue states.",
+          "status": "external-corroboration-listed",
+          "recordIds": [
+            "photo-183"
+          ],
+          "citationIds": [
+            "fuji-five-lakes-kadoya-listing"
+          ]
+        },
+        {
+          "id": "photo-evidence-nagahama-furusato",
+          "statement": "The source register cites external references as corroboration for the listed identification of Nagahama Furusato Festival, 15 August 2026 in records photo-179, photo-180. The references do not imply a more precise camera position than the catalogue states.",
+          "status": "external-corroboration-listed",
+          "recordIds": [
+            "photo-179",
+            "photo-180"
+          ],
+          "citationIds": [
+            "fujikawaguchiko-nagahama-festival",
+            "walkerplus-nagahama-festival"
+          ]
+        },
+        {
+          "id": "photo-evidence-crysta-nagahori",
+          "statement": "The source register cites external references as corroboration for the listed identification of CRYSTA Nagahori in records photo-201. The references do not imply a more precise camera position than the catalogue states.",
+          "status": "external-corroboration-listed",
+          "recordIds": [
+            "photo-201"
+          ],
+          "citationIds": [
+            "crysta-nagahori-access"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "id": "fujiyoshida-arakurayama-guide",
+          "type": "external-reference",
+          "title": "Fujiyoshida Tourist Guide — Arakurayama Sengen Park and Chureito Pagoda",
+          "url": "https://en.fujiyoshida.net/spot/index.php?p=12",
+          "supports": [
+            "photo-evidence-arakurayama-identification"
+          ],
+          "context": "Listed in the source register as external corroboration for Arakurayama Sengen Park / Chureito Pagoda (records photo-13, photo-46, photo-85, photo-101, photo-114, photo-116). The register does not claim EXIF verification or exact camera-position proof."
+        },
+        {
+          "id": "arakura-fuji-sengen-shrine",
+          "type": "external-reference",
+          "title": "Arakura Fuji Sengen Shrine",
+          "url": "https://en.fujiyoshida.net/spot/index.php?p=27",
+          "supports": [
+            "photo-evidence-arakurayama-identification"
+          ],
+          "context": "Listed in the source register as external corroboration for Arakurayama Sengen Park / Chureito Pagoda (records photo-13, photo-46, photo-85, photo-101, photo-114, photo-116). The register does not claim EXIF verification or exact camera-position proof."
+        },
+        {
+          "id": "kawaguchiko-nostalgic-toys",
+          "type": "external-reference",
+          "title": "Fuji Five Lakes Tourist Federation — Kawaguchiko Nostalgic Toys Museum",
+          "url": "https://www.mt-fuji.gr.jp/en/art-museum/",
+          "supports": [
+            "photo-evidence-retro-toys-museum"
+          ],
+          "context": "Listed in the source register as external corroboration for Kawaguchiko Retro Toys Museum (records photo-21, photo-100, photo-111). The register does not claim EXIF verification or exact camera-position proof."
+        },
+        {
+          "id": "j-hangar-aviation-museums",
+          "type": "external-reference",
+          "title": "Aviation museums and Flight Hall information",
+          "url": "https://www.j-hangarspace.jp/aviation-museums",
+          "supports": [
+            "photo-evidence-automobile-flight-hall"
+          ],
+          "context": "Listed in the source register as external corroboration for Kawaguchiko Automobile Museum / Flight Hall (records photo-126). The register does not claim EXIF verification or exact camera-position proof."
+        },
+        {
+          "id": "aircraft-collection-notes",
+          "type": "external-reference",
+          "title": "Aircraft collection and location notes",
+          "url": "https://wrecks.hatenablog.com/entry/2021/04/25/222231",
+          "supports": [
+            "photo-evidence-automobile-flight-hall"
+          ],
+          "context": "Listed in the source register as external corroboration for Kawaguchiko Automobile Museum / Flight Hall (records photo-126). The register does not claim EXIF verification or exact camera-position proof."
+        },
+        {
+          "id": "kamo-river-reference",
+          "type": "external-reference",
+          "title": "Kamo River and Kyoto Tower reference photograph",
+          "url": "https://commons.wikimedia.org/wiki/File:Kamo_River_and_Kyoto_Tower.jpg",
+          "supports": [
+            "photo-evidence-kamo-river"
+          ],
+          "context": "Listed in the source register as external corroboration for Kamo River, Kyoto (records photo-139). The register does not claim EXIF verification or exact camera-position proof."
+        },
+        {
+          "id": "lantern-floating-2026-gallery",
+          "type": "external-reference",
+          "title": "Official 2026 event gallery",
+          "url": "https://www.town.fujikawaguchiko.lg.jp/upload/file/Coco_/COCO_2026.pdf",
+          "supports": [
+            "photo-evidence-lantern-floating"
+          ],
+          "context": "Listed in the source register as external corroboration for Fuji Kawaguchiko Lantern Floating (records photo-24, photo-25, photo-26, photo-27, photo-28, photo-95). The register does not claim EXIF verification or exact camera-position proof."
+        },
+        {
+          "id": "lantern-floating-announcement",
+          "type": "external-reference",
+          "title": "Event announcement and venue information",
+          "url": "https://www.at-s.com/event/article/1850880",
+          "supports": [
+            "photo-evidence-lantern-floating"
+          ],
+          "context": "Listed in the source register as external corroboration for Fuji Kawaguchiko Lantern Floating (records photo-24, photo-25, photo-26, photo-27, photo-28, photo-95). The register does not claim EXIF verification or exact camera-position proof."
+        },
+        {
+          "id": "kyoto-travel-genkoan",
+          "type": "external-reference",
+          "title": "Kyoto Travel — Genko-an",
+          "url": "https://kyoto.travel/en/destinations/genkoan-temple/",
+          "supports": [
+            "photo-evidence-genko-an"
+          ],
+          "context": "Listed in the source register as external corroboration for Genko-an (records photo-137, photo-151, photo-152, photo-153, photo-192). The register does not claim EXIF verification or exact camera-position proof."
+        },
+        {
+          "id": "jnto-genkoan",
+          "type": "external-reference",
+          "title": "JNTO — Genko-an Temple",
+          "url": "https://faq.japan-travel.jnto.go.jp/en/spot/1214/",
+          "supports": [
+            "photo-evidence-genko-an"
+          ],
+          "context": "Listed in the source register as external corroboration for Genko-an (records photo-137, photo-151, photo-152, photo-153, photo-192). The register does not claim EXIF verification or exact camera-position proof."
+        },
+        {
+          "id": "yamanashi-fugaku-wind-cave",
+          "type": "external-reference",
+          "title": "Yamanashi Official Travel Guide — Fugaku Wind Cave",
+          "url": "https://www.yamanashi-kankou.jp/english/recover/fugaku-wind-cave.html",
+          "supports": [
+            "photo-evidence-fugaku-wind-cave"
+          ],
+          "context": "Listed in the source register as external corroboration for Fugaku Wind Cave (records photo-174). The register does not claim EXIF verification or exact camera-position proof."
+        },
+        {
+          "id": "kyoto-bus-timetable",
+          "type": "external-reference",
+          "title": "Kyoto City Transport — bus timetable",
+          "url": "https://www2.city.kyoto.lg.jp/kotsu/busdia/hyperdia/menu222.htm",
+          "supports": [
+            "photo-evidence-senbon-kitaoji"
+          ],
+          "context": "Listed in the source register as external corroboration for Senbon Kitaoji bus stop (records photo-175). The register does not claim EXIF verification or exact camera-position proof."
+        },
+        {
+          "id": "shizuoka-tagonoura-port",
+          "type": "external-reference",
+          "title": "Shizuoka Prefecture — Tagonoura Port Management Office",
+          "url": "https://www.pref.shizuoka.jp/kensei/shisetsu/doboku/1008978.html",
+          "supports": [
+            "photo-evidence-tagonoura-port"
+          ],
+          "context": "Listed in the source register as external corroboration for Tagonoura Port (records photo-185, photo-186). The register does not claim EXIF verification or exact camera-position proof."
+        },
+        {
+          "id": "yamanashi-ropeway",
+          "type": "external-reference",
+          "title": "Yamanashi official tourism — ropeway location",
+          "url": "https://www.yamanashi-kankou.jp/fc/location/17/17009.html",
+          "supports": [
+            "photo-evidence-fuji-panoramic-ropeway"
+          ],
+          "context": "Listed in the source register as external corroboration for Mt. Fuji Panoramic Ropeway / Tenjoyama (records photo-187, photo-188). The register does not claim EXIF verification or exact camera-position proof."
+        },
+        {
+          "id": "fuji-five-lakes-kadoya-listing",
+          "type": "external-reference",
+          "title": "Fuji Five Lakes tourism listing — Kadoya Shoten",
+          "url": "https://fujisan.ne.jp/sightseeing/1860/",
+          "supports": [
+            "photo-evidence-kadoya-shoten"
+          ],
+          "context": "Listed in the source register as external corroboration for Kadoya Shoten (records photo-183). The register does not claim EXIF verification or exact camera-position proof."
+        },
+        {
+          "id": "fujikawaguchiko-nagahama-festival",
+          "type": "external-reference",
+          "title": "Fujikawaguchiko Town — Nagahama Furusato Festival",
+          "url": "https://www.town.fujikawaguchiko.lg.jp/ka/info.php?if_id=740",
+          "supports": [
+            "photo-evidence-nagahama-furusato"
+          ],
+          "context": "Listed in the source register as external corroboration for Nagahama Furusato Festival, 15 August 2026 (records photo-179, photo-180). The register does not claim EXIF verification or exact camera-position proof."
+        },
+        {
+          "id": "walkerplus-nagahama-festival",
+          "type": "external-reference",
+          "title": "2026 event listing",
+          "url": "https://www.walkerplus.com/event/ar0419e195711/data.html",
+          "supports": [
+            "photo-evidence-nagahama-furusato"
+          ],
+          "context": "Listed in the source register as external corroboration for Nagahama Furusato Festival, 15 August 2026 (records photo-179, photo-180). The register does not claim EXIF verification or exact camera-position proof."
+        },
+        {
+          "id": "crysta-nagahori-access",
+          "type": "external-reference",
+          "title": "CRYSTA Nagahori — official access information",
+          "url": "https://global.crystaweb.jp/en/access/",
+          "supports": [
+            "photo-evidence-crysta-nagahori"
+          ],
+          "context": "Listed in the source register as external corroboration for CRYSTA Nagahori (records photo-201). The register does not claim EXIF verification or exact camera-position proof."
+        }
+      ]
     }
   ]
 }

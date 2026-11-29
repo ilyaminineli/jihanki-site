@@ -84,6 +84,7 @@ Migrate coherent groups in separate commits. Keep CI green after each batch. Do 
 - `documents/projects/aokigahara.md` + `documents/projects/fuji-sonicpi.md` → `aokigahara-pentalogy` (full project dossier plus provenance for the pointer file).
 - `documents/research/concepts/archive-rotation.md` → `archive-rotation` (creative concept; retired prototype, not active instruction).
 - `documents/notes/contacts/kadoya-shoten-miura.md` → `kadoya-shoten-miura` (person/place memory, original Japanese self-introduction, existing photo/performance links and tourism citation).
+- `documents/notes/photo-identification-register.md` → `photo-identification-evidence` (251-record batch audit, location precision rules, 17 claims and 18 external research citations).
 
 ## Remaining migration candidates
 
@@ -92,7 +93,6 @@ Review these separately; do not delete them until migrated and validated:
 - Daily expedition notes under `documents/notes/daily/`.
 - `documents/notes/first-jihanki.md`, Takismana's Fujisan and Katori accounts, and DYNAKYRIS's Japan diary corroborations.
 - Event notes such as the Nagahama Furusato Festival.
-- Photo-identification external sources and batch provenance. Convert individual factual statements into claim/citation objects rather than a single undifferentiated paragraph.
 - Other project statements and research documents still referenced by `data/archive.js`.
 
 ## Reusable implementation prompt
