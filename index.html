@@ -191,7 +191,7 @@
 
             text-align: center;
 
-            animation: boot-flicker 5s infinite;
+            animation: none;
         }
 
         .boot-japanese {
@@ -224,45 +224,7 @@
             font-size: 7px;
             letter-spacing: .15em;
             opacity: .3;
-            animation: loading-blink 1.6s infinite;
-        }
-
-        @keyframes boot-flicker {
-
-            0%,
-            90%,
-            100% {
-                opacity: 1;
-            }
-
-            91% {
-                opacity: .72;
-            }
-
-            92% {
-                opacity: 1;
-            }
-
-            95% {
-                opacity: .88;
-            }
-        }
-
-        @keyframes loading-blink {
-
-            0%,
-            40% {
-                opacity: .12;
-            }
-
-            50% {
-                opacity: .55;
-            }
-
-            60%,
-            100% {
-                opacity: .25;
-            }
+            animation: none;
         }
 
         /* =========================================================
