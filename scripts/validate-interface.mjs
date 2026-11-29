@@ -76,8 +76,12 @@ requireText(home, /class="sound-switch-icon"/, "Sound switch icon is missing.");
 requireText(home, /data-muted=/, "Sound switch does not expose its mute state.");
 requireText(home, /aria-pressed=/, "Sound switch has no pressed state.");
 requireText(machine, /homeAction\.dataset\.muted\s*=\s*String\(muted\)/, "Sound click handler does not update the mute state.");
-requireText(machine, /setProperty\(["']--sound-hit-size["']/, "The sound hit area must be recalculated when the machine scales.");
-requireText(machine, /Math\.max\(34, 44 \/ scale\)/, "The sound hit area must remain at least 44 CSS pixels on screen.");
+requireText(machine, /setProperty\(["']--sound-hit-width["']/, "The sound hit width must be recalculated when the machine scales.");
+requireText(machine, /setProperty\(["']--sound-hit-height["']/, "The sound hit height must be recalculated when the machine scales.");
+requireText(machine, /SCREEN_UI_SCALE = Object\.freeze\(\{ x: 2\.307479, y: 2\.436441 \}\)/, "Sound hit calculations must track the fixed inner CRT transform.");
+requireText(machine, /44 \/ \(scale \* SCREEN_UI_SCALE\.x\)/, "Sound hit width must account for both the artboard and inner CRT scale.");
+requireText(machine, /44 \/ \(scale \* SCREEN_UI_SCALE\.y\)/, "Sound hit height must account for both the artboard and inner CRT scale.");
+requireText(analogCss, /transform:\s*scale\(2\.307479, 2\.436441\)/, "Inner CRT scale no longer matches the sound hit-area calculation.");
 const soundWrapper = blockFor(archiveCss, ".home-sound-control {");
 const soundButton = blockFor(archiveCss, ".home-sound-control .home-audio {");
 const soundHitArea = blockFor(archiveCss, ".home-sound-control .home-audio::before {");
@@ -91,8 +95,8 @@ requireText(soundWrapper, /pointer-events:\s*none/, "Sound-control wrapper must 
 requireText(soundButton, /pointer-events:\s*auto/, "Sound tumbler must remain interactive when its wrapper is pointer-transparent.");
 requireText(soundButton, /width:\s*34px/, "Sound tumbler visible width is not 34px.");
 requireText(soundButton, /height:\s*34px/, "Sound tumbler visible height is not 34px.");
-requireText(soundHitArea, /width:\s*var\(--sound-hit-size, 44px\)/, "Sound hit area must follow the live artboard scale.");
-requireText(soundHitArea, /height:\s*var\(--sound-hit-size, 44px\)/, "Sound hit area must remain square.");
+requireText(soundHitArea, /width:\s*var\(--sound-hit-width, 44px\)/, "Sound hit width must follow the live screen transform.");
+requireText(soundHitArea, /height:\s*var\(--sound-hit-height, 44px\)/, "Sound hit height must follow the live screen transform.");
 
 if (/showRotation|data-home-action=["']rotation|JIHANKI_ROTATION/i.test(machine)) issues.push("Retired Daily Rotation remains in machine.js.");
 if (/SHOW_ROTATION|rotation\s*:/i.test(interaction)) issues.push("Retired Daily Rotation remains in the interaction model.");
