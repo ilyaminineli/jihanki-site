@@ -181,7 +181,7 @@ Keep confirmed places and relationships linked to their source records. Leave re
 
 ## Supplemental photo review
 
-The `addition_3` images are indexed as `photo-141`–`photo-172`; `addition_4` as `photo-173`–`photo-202`. The archive contains 202 unique Japan photo records across 203 source files. The source-aware addition_3 identifications and the filename inventory of unresolved questions are maintained separately:
+The `addition_3` images are indexed as `photo-141`–`photo-172`; `addition_4` as `photo-173`–`photo-202`. The archive contains 202 unique Japan photo records across 203 source files. The source-aware addition_3 identifications and the unresolved-identification register is maintained separately:
 
 - [Addition_3 photo intake and identification](../research/photo-intake/photo-intake-2026-11-27.md)
 - [Unresolved photo identifications](../research/photo-identification/unresolved-photo-identifications-2026-11-27.md)
@@ -236,7 +236,7 @@ The fireworks photographs `addition_4 (7).jpg` and `addition_4 (8).jpg` are a ca
 
 The visitor-book page `addition_4 (20).jpg` is dated 8 August 2026 and signed `エリ＆タキスマナ` (Eli & Takismana). The traveller later confirmed it as the Genko-an guestbook.
 
-See [Addition_4 photo intake](../research/photo-intake/photo-intake-2026-11-27-addition-4.md), [Japan photo memory prompts](../research/photo-identification/photo-memory-prompts-2026-11-27.md) and [DYNAKYRIS companion fieldnotes](./dynakyris-japan-corroborations-2026-11-27.md).
+See [Addition_4 photo intake](../research/photo-intake/photo-intake-2026-11-27-addition-4.md), [Unresolved photo identifications](../research/photo-identification/unresolved-photo-identifications-2026-11-27.md) and [DYNAKYRIS companion fieldnotes](./dynakyris-japan-corroborations-2026-11-27.md).
 
 
 ## Addition_4 — traveller confirmations, 27 November 2026
