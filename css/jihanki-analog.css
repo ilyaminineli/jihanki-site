@@ -782,8 +782,8 @@
 
 /* Landing cabinet geometry. The 904 × 1656 artboard is authoritative. */
 :root {
-  --jhk-font-interface: "Cutive Mono", "Courier New", monospace;
-  --jhk-font-mono: "Cutive Mono", "Courier New", monospace;
+  --jhk-font-interface: "VT323", "Courier New", monospace;
+  --jhk-font-mono: "VT323", "Courier New", monospace;
 }
 html, body, button, input, select, textarea {
   font-family: var(--jhk-font-interface);
