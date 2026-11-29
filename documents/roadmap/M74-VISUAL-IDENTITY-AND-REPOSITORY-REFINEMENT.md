@@ -16,6 +16,8 @@ This is a continuation of the existing site. Do not replace it with a new dashbo
 - Keep the machine's geometry and hit areas tied to the 904 × 1656 artboard.
 - Avoid repeated rounded cards, generic gradients, decorative labels and unnecessary borders.
 - Let the source material determine its presentation.
+- Keep the map's 47-prefecture vector, typed relation lines and precision markers; remove decorative grid glow, scanlines and pin shadows that compete with the geography.
+- Preserve original colour in photo and video viewers. Use monochrome treatment for interface controls, not for source media.
 
 ## Phase 2 — Interface hierarchy
 
@@ -55,7 +57,8 @@ Automated checks cover:
 - Fixed cabinet/CRT geometry.
 - Sound-control size and accessibility state.
 - Collection hierarchy and retired Daily Rotation paths.
-- Chronology presentation and source-photo colour treatment.
+- Chronology presentation and source-photo/video colour treatment.
+- Map styles contain no gradient or shadow decoration.
 
 Manual checks still required:
 - Desktop Chrome and Firefox.
