@@ -792,7 +792,7 @@ html, body, button, input, select, textarea {
   font-feature-settings: "kern" 1, "liga" 0;
 }
 
-/* The cabinet image is positioned inside the 904 × 1656 artboard at (3, 8). */
+/* Figma image_1: 899 × 1646 at (3, 8) on the 904 × 1656 artboard. */
 #jihanki {
   left: 3px;
   top: 8px;
@@ -807,8 +807,8 @@ html, body, button, input, select, textarea {
   image-rendering: auto;
 }
 
-/* Screen hit area from image_6 in the guide: (175, 133), 553 × 435.
-   Preserve the original 238 × 177 CRT UI layout and scale it uniformly to fit. */
+/* Figma CRT rectangle: (176.91, 134.87), 549.18 × 431.25.
+   Preserve the original 238 × 177 UI layout and scale X/Y independently to this aperture. */
 #screen {
   left: 176.91px;
   top: 134.87px;
