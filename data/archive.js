@@ -182,6 +182,22 @@ const DAILY_NOTES = [
     "metadata": { "locations": ["Lake Saiko", "Satyam 1"], "related": ["daily-2026-07-23", "daily-2026-08-03"] }
 
   }
+  {
+    "id": "japan-trip-2026",
+    "title": "JAPAN / FIELD NOTES 2026",
+    "date": "2026",
+    "type": "text",
+    "category": "notes",
+    "author": "archive",
+    "project": "japan-expedition",
+    "group": "DAILY EXPEDITION",
+    "description": "A chronological archive of the 2026 Japan journey: routes, field observations, landscapes, local encounters and creative work.",
+    "documentId": "japan-trip-2026",
+    "metadata": {
+      "locations": ["Haneda", "Tokyo", "Akihabara", "Shibuya", "Kawaguchiko", "Lake Saiko", "Aokigahara", "Ryugu Cave", "Mount Koyodai", "Mount Fuji", "Kyoto", "Kinkaku-ji", "Japan Kanji Museum & Library", "Osaka", "Nagahama", "Katori Shrine"],
+      "related": ["daily-2026-07-22", "daily-2026-07-24", "daily-2026-07-29", "daily-2026-08-01", "daily-2026-08-03", "daily-2026-08-15", "first-jihanki", "aokigahara-pentalogy", "takismana-fujisan", "takismana-katori"]
+    }
+  },
 ];
 const VIDEO_ARCHIVE = [
   {
