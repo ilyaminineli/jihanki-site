@@ -23,6 +23,25 @@ const read = (relative) => {
 };
 const context = vm.createContext({ window: {} });
 
+function checkUniqueLiteralKeys(source, startMarker, endMarker, label) {
+  const start = source.indexOf(startMarker);
+  const end = source.indexOf(endMarker, start);
+  if (start < 0 || end < 0) {
+    report("Could not inspect " + label + " object keys.");
+    return;
+  }
+  const keys = [...source.slice(start, end).matchAll(/^\\s*"([^"]+)"\\s*:/gm)].map(match => match[1]);
+  const seen = new Set();
+  keys.forEach(key => {
+    if (seen.has(key)) report("Duplicate " + label + " key: " + key);
+    seen.add(key);
+  });
+}
+const geographySource = read("js/geography.js");
+checkUniqueLiteralKeys(geographySource, "const PLACE_BY_ID = {", "  const PLACE_ALIASES", "PLACE_BY_ID");
+checkUniqueLiteralKeys(geographySource, "const PLACES = {", "  function locations", "PLACES");
+
+
 try {
   vm.runInContext(read("data/archive.js"), context, { filename: "data/archive.js" });
   const sourceArchive = context.window.JIHANKI_ARCHIVE || [];
@@ -31,12 +50,13 @@ try {
   [...new Set(duplicateSourceIds)].forEach((id) => report("Duplicate source archive id: " + id));
 
   vm.runInContext(read("js/categories.js"), context, { filename: "js/categories.js" });
+  vm.runInContext(read("js/geography.js"), context, { filename: "js/geography.js" });
   vm.runInContext(read("js/relationships.js"), context, { filename: "js/relationships.js" });
 
   const archive = context.window.JIHANKI_ARCHIVE || [];
   const categories = context.window.JIHANKI_CATEGORIES;
   const validStock = new Set(["new", "available", "low-stock", "sold-out", "restocking", "archived", "withdrawn"]);
-  const ids = new Set();
+  const ids = new Set(), archiveTitles = new Set(), archiveMediaPaths = new Set();
 
   if (!archive.length) report("Archive is empty or failed to initialise.");
   archive.forEach((record, index) => {
@@ -48,6 +68,14 @@ try {
     if (record.id) {
       if (ids.has(record.id)) report(prefix + "duplicate runtime ID");
       ids.add(record.id);
+    }
+    if (record.title) {
+      if (archiveTitles.has(record.title)) report(prefix + "duplicate archive title: " + record.title);
+      archiveTitles.add(record.title);
+    }
+    if (record.file) {
+      if (archiveMediaPaths.has(record.file)) report(prefix + "media file is assigned to more than one archive record: " + record.file);
+      archiveMediaPaths.add(record.file);
     }
     if (categories?.categoryFor(record) === "unclassified") {
       report(prefix + "unknown physical category alias: " + record.category);
@@ -81,6 +109,15 @@ try {
       report("Unresolved " + source + " relationship: " + from + " -> " + to);
     });
   }
+  for (const [field, label] of [
+    ["duplicateEdges", "Duplicate curated relationship"],
+    ["selfLinks", "Self-referencing curated relationship"],
+    ["duplicateMetadataEdges", "Duplicate metadata relationship"],
+    ["selfMetadataLinks", "Self-referencing metadata relationship"],
+    ["duplicatePlaceEdges", "Duplicate geographic relationship"]
+  ]) {
+    (relationAudit?.[field] || []).forEach(edge => report(label + ": " + edge.from + " -> " + edge.to));
+  }
 } catch (error) {
   report("Archive initialisation failed: " + (error?.stack || error));
 }
@@ -102,6 +139,26 @@ if (documentText) {
         structuredDocumentIds.add(document.id);
         if (!String(document.title || "").trim()) report("Structured document " + document.id + " is missing a title.");
         if (!Array.isArray(document.sections)) report("Structured document " + document.id + " must have a sections array.");
+        for (const field of ["recordIds", "entityIds"]) {
+          const values = Array.isArray(document[field]) ? document[field] : [];
+          const seenValues = new Set();
+          values.forEach(value => {
+            if (seenValues.has(value)) report("Duplicate " + field + " value in " + document.id + ": " + value);
+            seenValues.add(value);
+          });
+        }
+        const sectionIds = new Set();
+        (document.sections || []).forEach(section => {
+          if (sectionIds.has(section.id)) report("Duplicate section ID in " + document.id + ": " + section.id);
+          sectionIds.add(section.id);
+        });
+        (document.claims || []).forEach(claim => {
+          const seenRecordIds = new Set();
+          (claim.recordIds || []).forEach(recordId => {
+            if (seenRecordIds.has(recordId)) report("Duplicate claim record ID in " + document.id + " / " + claim.id + ": " + recordId);
+            seenRecordIds.add(recordId);
+          });
+        });
         if (document.sourceDocuments !== undefined && !Array.isArray(document.sourceDocuments)) {
           report("Structured document " + document.id + " sourceDocuments must be an array.");
         }
@@ -202,6 +259,56 @@ if (documentText) {
         ["jihanki-statement", "aokigahara-pentalogy"]
       ];
       const archiveById = new Map((context.window.JIHANKI_ARCHIVE || []).map(record => [record.id, record]));
+      const museumAliases = [
+        "Kawaguchiko Automobile Museum",
+        "FUJI Retromobile Museum",
+        "FUJI Retromobile Museum & Air Museum HIKO KAN",
+        "Air Museum HIKO KAN",
+        "HIKO KAN",
+        "Hiko Kan",
+        "河口湖自動車博物館・飛行館"
+      ];
+      const japanTripPlaces = context.window.JIHANKI_GEOGRAPHY?.locations(archiveById.get("japan-trip-2026")) || [];
+      const canonicalMuseum = "Kawaguchiko Motor and Aviation Museum";
+      if (japanTripPlaces.filter(place => place === canonicalMuseum).length !== 1) {
+        report("Japan-trip geography must contain one canonical Kawaguchiko Motor and Aviation Museum entry.");
+      }
+      museumAliases.forEach(alias => {
+        if (japanTripPlaces.includes(alias)) report("Museum alias remains a separate geography place: " + alias);
+        if (context.window.JIHANKI_GEOGRAPHY?.description(alias) !== context.window.JIHANKI_GEOGRAPHY?.description(canonicalMuseum)) {
+          report("Museum alias does not resolve to the canonical place description: " + alias);
+        }
+      });
+
+      const kadoyaDoc = payload.documents.find(document => document.id === "kadoya-shoten-miura");
+      const connectedSection = kadoyaDoc?.sections?.find(section => /connected archive records/i.test(section.title));
+      const connectedRefs = new Set();
+      const collectConnectedRefs = value => {
+        if (typeof value === "string") {
+          const matches = value.match(/\\b(?:photo|dance)-\\d+\\b/g) || [];
+          matches.forEach(id => connectedRefs.add(id));
+        } else if (Array.isArray(value)) {
+          value.forEach(collectConnectedRefs);
+        } else if (value && typeof value === "object") {
+          Object.values(value).forEach(collectConnectedRefs);
+        }
+      };
+      collectConnectedRefs(connectedSection?.blocks || []);
+      const kadoyaRecord = archiveById.get("person-miura-masashige");
+      const kadoyaLinks = new Set((context.window.JIHANKI_RELATIONSHIPS?.links(kadoyaRecord) || []).map(link => link.id));
+      ["photo-183", "photo-29", "dance-2"].forEach(id => {
+        if (!connectedRefs.has(id)) report("Kadoya connected-record list is missing " + id + ".");
+        if (!(kadoyaDoc?.recordIds || []).includes(id)) report("Kadoya document recordIds is missing " + id + ".");
+        if (!kadoyaLinks.has(id)) report("Kadoya relationship graph is missing " + id + ".");
+      });
+      const ropewayA = archiveById.get("photo-188");
+      const ropewayB = archiveById.get("photo-187");
+      const ropewayAIds = new Set((context.window.JIHANKI_RELATIONSHIPS?.links(ropewayA) || []).map(link => link.id));
+      const ropewayBIds = new Set((context.window.JIHANKI_RELATIONSHIPS?.links(ropewayB) || []).map(link => link.id));
+      if (!ropewayAIds.has("photo-187") || !ropewayBIds.has("photo-188")) {
+        report("The photo-187 / photo-188 ropeway pair must remain linked in both directions.");
+      }
+
       const migratedSourcePaths = new Set([
         "documents/notes/daily/2026-07-20.md", "documents/notes/daily/2026-07-21.md",
         "documents/notes/daily/2026-07-22.md", "documents/notes/daily/2026-07-23.md",
@@ -277,6 +384,7 @@ if (documentText) {
           ["japan-trip-2026", "河口湖自動車博物館"],
           ["japan-trip-2026", "河口湖自動車博物館・飛行館"],
           ["japan-trip-2026", "fuji retromobile museum"],
+          ["japan-trip-2026", "Kawaguchiko Motor and Aviation Museum"],
           ["japan-trip-2026", "hiko kan"],
           ["japan-trip-2026", "unable to photograph them"],
           ["daily-2026-07-20", "sheremetyevo airport"],
