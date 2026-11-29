@@ -215,6 +215,7 @@ const screen = document.getElementById("screen-content");
     document.documentElement.classList.toggle("machine-scroll", scrollable);
     document.body.classList.toggle("compact-canvas", scrollable);
     document.documentElement.style.setProperty("--scale", String(scale));
+    document.documentElement.style.setProperty("--sound-hit-size", Math.max(34, 44 / scale) + "px");
     const viewport = document.getElementById("viewport");
     if (scrollable) {
       viewport.style.position = "absolute";
