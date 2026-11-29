@@ -1510,6 +1510,7 @@ select {
 }
 
 .home-sound-control .home-audio {
+  position: relative;
   display: grid;
   place-items: center;
   box-sizing: border-box;
@@ -1572,6 +1573,20 @@ select {
 .home-sound-control .home-audio:focus-visible {
   outline: 2px solid var(--jhk-focus);
   outline-offset: 2px;
+}
+
+/* A transparent device-sized hit zone keeps the 34px face usable after
+   the whole cabinet artboard is scaled down for a narrow screen. It stays
+   below the credit line and to the right of the centred wordmark. */
+.home-sound-control .home-audio::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--sound-hit-size, 44px);
+  height: var(--sound-hit-size, 44px);
+  border: 0;
+  background: transparent;
 }
 
 .home-primary {
