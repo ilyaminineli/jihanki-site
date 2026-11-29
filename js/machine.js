@@ -694,11 +694,11 @@ const screen = document.getElementById("screen-content");
   }
 
   function museumTabMarkup(tab) {
-    const tabs = [["overview", "OVERVIEW"], ["works", "WORKS"], ["objects", "OBJECTS"], ["shelves", "SHELVES"]];
+    const tabs = [["overview", "Overview"], ["works", "Works"], ["objects", "Objects"], ["shelves", "Shelves"]];
     const secondaryActive = ["more", "kept", "trail", "care"].includes(tab);
     return '<nav class="museum-tabs" aria-label="Personal collection sections">' + tabs.map(([id, label]) =>
       '<button type="button" data-museum-tab="' + id + '" aria-pressed="' + (tab === id ? "true" : "false") + '">' + label + '</button>').join("") +
-      '</nav><div class="museum-more-nav"><button type="button" data-museum-tab="more" aria-pressed="' + secondaryActive + '">MORE VIEWS</button></div>';
+      '</nav><div class="museum-more-nav"><button type="button" data-museum-tab="more" aria-pressed="' + secondaryActive + '">More views</button></div>';
   }
 
   function formatArchiveTimestamp(value) {
@@ -800,7 +800,7 @@ const screen = document.getElementById("screen-content");
   }
   function openMuseum(tab) {
     museumTab = ["overview", "works", "objects", "shelves", "more", "kept", "trail", "care"].includes(tab) ? tab : "overview";
-    openSystemPanel("MY COLLECTION", museumRender(museumTab), "collection", "museum");
+    openSystemPanel("My collection", museumRender(museumTab), "collection", "museum");
     window.JIHANKI_MUSEUM.setView(museumTab);
     window.JIHANKI_EVENTS.record("museum-opened", { tab: museumTab });
   }
@@ -814,8 +814,8 @@ const screen = document.getElementById("screen-content");
       sources.map(item => '<div class="museum-row"><span>' + esc(item.title || item.id) + '</span><small>' + esc(item.date || "UNDATED") + ' / ' + esc(item.id) + '</small></div>').join("") +
       (fieldPass ? '<p>These are archive fragments, not proof of a physical visit.</p>' : '<p>These records are connected by the archive’s curated Satyam 1 relationships.</p>') + '</section>' :
       '<button type="button" data-object-source="' + esc(object.archiveId) + '">Open source memory</button>';
-    openSystemPanel(memoryTrace ? "MEMORY TRACE" : fieldPass ? "FIELD IMPRESSION" : "COLLECTIBLE MEMORY OBJECT", window.JIHANKI_COLLECTION.objectMarkup(object.archiveId, object.receiptCode) +
-      '<div class="exploration-return">' + provenance + '<button type="button" data-return-museum>RETURN TO MY MUSEUM</button></div>', "collection", "museum");
+    openSystemPanel(memoryTrace ? "Memory trace" : fieldPass ? "Field impression" : "Collectible memory object", window.JIHANKI_COLLECTION.objectMarkup(object.archiveId, object.receiptCode) +
+      '<div class="exploration-return">' + provenance + '<button type="button" data-return-museum>Return to my collection</button></div>', "collection", "museum");
   }
   function handleMuseumCare(action) {
     const museum = window.JIHANKI_MUSEUM;
