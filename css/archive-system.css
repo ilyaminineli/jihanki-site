@@ -193,7 +193,7 @@
   background: #111;
   color: #ccc;
   padding: 7px 9px;
-  font: 9px "Courier New", monospace;
+  font: 9px var(--jhk-font-mono);
   letter-spacing: .08em;
   cursor: pointer
 }
@@ -237,7 +237,7 @@
   border: 1px solid rgba(255, 255, 255, .14);
   background: #0b0b0b;
   color: #ccc;
-  font: 9px "Courier New", monospace;
+  font: 9px var(--jhk-font-mono);
   cursor: pointer
 }
 
@@ -253,7 +253,7 @@
   padding: 16px 18px;
   background: #e9e7df;
   color: #181818;
-  font: 10px/1.5 "Courier New", monospace;
+  font: 10px/1.5 var(--jhk-font-mono);
   box-shadow: 0 7px 22px rgba(0, 0, 0, .45);
   position: relative
 }
@@ -343,7 +343,7 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  font: 7px/1.35 "Courier New", monospace;
+  font: 7px/1.35 var(--jhk-font-mono);
   color: rgba(230, 230, 230, .82)
 }
 
@@ -400,7 +400,7 @@
   border-bottom: 1px solid rgba(255, 255, 255, .08);
   text-align: left;
   color: #ccc;
-  font: 7px/1.35 "Courier New", monospace
+  font: 7px/1.35 var(--jhk-font-mono)
 }
 
 .service-record small {
@@ -481,7 +481,7 @@
   border-left: 2px solid rgba(255, 255, 255, .38);
   background: rgba(255, 255, 255, .025);
   color: rgba(255, 255, 255, .68);
-  font: 11px/1.65 "Courier New", monospace;
+  font: 11px/1.65 var(--jhk-font-mono);
   max-height: 34vh;
   overflow: auto
 }
@@ -562,7 +562,7 @@
   border: 1px solid rgba(255, 255, 255, .16);
   background: rgba(0, 0, 0, .34);
   color: rgba(235, 235, 235, .65);
-  font: 6px "Courier New", monospace;
+  font: 6px var(--jhk-font-mono);
   letter-spacing: .07em;
   cursor: pointer
 }
@@ -640,7 +640,7 @@
   border: 1px solid rgba(255, 255, 255, .16);
   background: #101010;
   color: #aaa;
-  font: 6px "Courier New", monospace;
+  font: 6px var(--jhk-font-mono);
   letter-spacing: .07em;
   cursor: pointer
 }
@@ -669,7 +669,7 @@
   right: 7px;
   z-index: 40;
   color: rgba(255, 255, 255, .56);
-  font: 6px "Courier New", monospace;
+  font: 6px var(--jhk-font-mono);
   letter-spacing: .1em;
   pointer-events: none;
   text-shadow: 0 0 5px rgba(255, 255, 255, .3)
@@ -680,7 +680,7 @@
   align-self: center;
   margin-right: auto;
   color: #888;
-  font: 9px "Courier New", monospace;
+  font: 9px var(--jhk-font-mono);
   letter-spacing: .08em
 }
 
@@ -688,7 +688,7 @@
   min-height: 1.4em;
   margin: 12px 0 3px;
   color: #bbb;
-  font: 10px/1.5 "Courier New", monospace;
+  font: 10px/1.5 var(--jhk-font-mono);
   letter-spacing: .04em
 }
 
@@ -740,7 +740,7 @@ video[controls]:focus-visible,
 
 .exploration-panel {
   color: #ddd;
-  font-family: "Courier New", monospace;
+  font-family: var(--jhk-font-mono);
 }
 
 .exploration-heading {
@@ -783,7 +783,7 @@ video[controls]:focus-visible,
   background: #111;
   color: #bbb;
   padding: 7px 10px;
-  font: 10px "Courier New", monospace;
+  font: 10px var(--jhk-font-mono);
   letter-spacing: .08em;
   cursor: pointer;
 }
@@ -802,7 +802,7 @@ video[controls]:focus-visible,
   background: #111;
   color: #eee;
   padding: 11px;
-  font: 13px "Courier New", monospace;
+  font: 13px var(--jhk-font-mono);
   outline-offset: 3px;
 }
 
@@ -822,7 +822,7 @@ video[controls]:focus-visible,
   background: #101010;
   border: 1px solid rgba(255, 255, 255, .1);
   cursor: pointer;
-  font: 12px "Courier New", monospace;
+  font: 12px var(--jhk-font-mono);
 }
 
 .search-result>span {
@@ -892,7 +892,7 @@ video[controls]:focus-visible,
 }
 
 .archaeology-node-copy strong {
-  font: 12px/1.4 "Courier New", monospace;
+  font: 12px/1.4 var(--jhk-font-mono);
 }
 
 .archaeology-node-copy small {
@@ -915,7 +915,7 @@ video[controls]:focus-visible,
   background: #111;
   color: #bbb;
   cursor: pointer;
-  font: 10px "Courier New", monospace;
+  font: 10px var(--jhk-font-mono);
 }
 
 .memory-map-panel {
@@ -1029,7 +1029,7 @@ video[controls]:focus-visible,
   color: #ddd;
   cursor: pointer;
   text-align: center;
-  font: 9px "Courier New", monospace;
+  font: 9px var(--jhk-font-mono);
 }
 
 .map-pin-dot {
@@ -1121,7 +1121,7 @@ video[controls]:focus-visible,
   border: 1px solid rgba(255, 255, 255, .13);
   color: #aaa;
   background: #090909;
-  font: 9px "Courier New", monospace;
+  font: 9px var(--jhk-font-mono);
   cursor: pointer;
 }
 
@@ -1153,7 +1153,7 @@ video[controls]:focus-visible,
   color: #ddd;
   padding: 5px 8px;
   cursor: pointer;
-  font: 9px "Courier New", monospace;
+  font: 9px var(--jhk-font-mono);
   margin-left: 6px;
 }
 
@@ -1178,7 +1178,7 @@ video[controls]:focus-visible,
   padding: 3px 4px;
   background: rgba(0, 0, 0, .82);
   color: #ddd;
-  font: 7px/1.35 "Courier New", monospace;
+  font: 7px/1.35 var(--jhk-font-mono);
   text-align: left;
 }
 
@@ -1366,7 +1366,7 @@ video[controls]:focus-visible,
   border: 1px solid rgba(255, 255, 255, .18);
   background: #111;
   color: #bbb;
-  font: 9px "Courier New", monospace;
+  font: 9px var(--jhk-font-mono);
   cursor: pointer;
 }
 
@@ -1551,7 +1551,7 @@ select {
   border: 1px solid rgba(255, 255, 255, .14);
   background: #101010;
   color: #888;
-  font: 9px "Courier New", monospace;
+  font: 9px var(--jhk-font-mono);
   letter-spacing: .08em;
   cursor: pointer;
 }
@@ -1630,7 +1630,7 @@ select {
   border: 1px solid rgba(255, 255, 255, .1);
   background: #0f0f0f;
   cursor: pointer;
-  font: 11px "Courier New", monospace;
+  font: 11px var(--jhk-font-mono);
 }
 
 .museum-row small,
@@ -1666,7 +1666,7 @@ select {
   color: #ddd;
   background: #0d0d0d;
   border: 1px solid rgba(255, 255, 255, .18);
-  font: 10px "Courier New", monospace;
+  font: 10px var(--jhk-font-mono);
 }
 
 .museum-list {
@@ -1738,7 +1738,7 @@ select {
   border: 1px solid rgba(255, 255, 255, .18);
   background: #111;
   color: #ddd;
-  font: 9px "Courier New", monospace;
+  font: 9px var(--jhk-font-mono);
   cursor: pointer;
 }
 
@@ -1862,7 +1862,7 @@ select {
   gap: 5px;
   min-width: 0;
   color: #777;
-  font: 8px/1.4 "Courier New", monospace;
+  font: 8px/1.4 var(--jhk-font-mono);
   letter-spacing: .08em;
 }
 
@@ -1883,7 +1883,7 @@ select {
   grid-column: 1 / -1;
   margin: 0;
   color: #777;
-  font: 8px/1.55 "Courier New", monospace;
+  font: 8px/1.55 var(--jhk-font-mono);
 }
 
 .museum-shelf-guide {
@@ -1895,14 +1895,14 @@ select {
 
 .museum-shelf-guide strong {
   color: #ddd;
-  font: 9px/1.4 "Courier New", monospace;
+  font: 9px/1.4 var(--jhk-font-mono);
   letter-spacing: .08em;
 }
 
 .museum-shelf-guide p {
   margin: 7px 0 0;
   color: #999;
-  font: 9px/1.6 "Courier New", monospace;
+  font: 9px/1.6 var(--jhk-font-mono);
 }
 
 .museum-storage-note {
@@ -1966,7 +1966,7 @@ select {
 /* M50 — static chronology and visitor-local time */
 .temporal-archive {
   color: #ddd;
-  font-family: "Courier New", monospace;
+  font-family: var(--jhk-font-mono);
 }
 
 .temporal-now {
@@ -2141,7 +2141,7 @@ select {
 }
 
 .temporal-record strong {
-  font: 11px/1.45 "Courier New", monospace;
+  font: 11px/1.45 var(--jhk-font-mono);
   overflow-wrap: anywhere;
 }
 
@@ -2237,7 +2237,7 @@ select {
   border-bottom: 1px solid rgba(255, 255, 255, .7);
   padding: 6px 0 5px;
   color: #eee;
-  font: 700 8px/1.2 "Courier New", monospace;
+  font: 700 8px/1.2 var(--jhk-font-mono);
   letter-spacing: .18em;
 }
 
@@ -2270,7 +2270,7 @@ select {
   align-items: center;
   gap: 10px;
   color: #aaa;
-  font: 700 8px/1.35 "Courier New", monospace;
+  font: 700 8px/1.35 var(--jhk-font-mono);
   letter-spacing: .14em;
 }
 
@@ -2354,7 +2354,7 @@ select {
 .temporal-section-label,
 .temporal-locality>span {
   color: #aaa;
-  font: 700 8px/1.4 "Courier New", monospace;
+  font: 700 8px/1.4 var(--jhk-font-mono);
   letter-spacing: .12em;
 }
 
@@ -2368,13 +2368,13 @@ select {
 .temporal-now p {
   margin: 5px 0 11px;
   color: #ddd;
-  font: 10px/1.5 "Courier New", monospace;
+  font: 10px/1.5 var(--jhk-font-mono);
 }
 
 .temporal-now>small,
 .temporal-locality>small {
   color: #888;
-  font: 7px/1.5 "Courier New", monospace;
+  font: 7px/1.5 var(--jhk-font-mono);
   letter-spacing: .07em;
 }
 
@@ -2389,7 +2389,7 @@ select {
 .temporal-locality>p {
   margin: 5px 0 12px;
   color: #aaa;
-  font: 10px/1.5 "Courier New", monospace;
+  font: 10px/1.5 var(--jhk-font-mono);
 }
 
 .temporal-echo {
@@ -2430,7 +2430,7 @@ select {
 .temporal-echo>p {
   margin: 7px 0 0;
   color: #888;
-  font: 8px/1.5 "Courier New", monospace;
+  font: 8px/1.5 var(--jhk-font-mono);
 }
 
 .temporal-summary {
@@ -2442,7 +2442,7 @@ select {
   border-top: 1px solid rgba(255, 255, 255, .4);
   border-bottom: 1px solid rgba(255, 255, 255, .4);
   color: #aaa;
-  font: 700 8px/1.35 "Courier New", monospace;
+  font: 700 8px/1.35 var(--jhk-font-mono);
   letter-spacing: .08em;
 }
 
@@ -2464,7 +2464,7 @@ select {
 
 .temporal-timeline-heading>div>span {
   color: #888;
-  font: 700 8px "Courier New", monospace;
+  font: 700 8px var(--jhk-font-mono);
   letter-spacing: .13em;
 }
 
@@ -2477,7 +2477,7 @@ select {
 .temporal-timeline-heading>small {
   color: #888;
   text-align: right;
-  font: 7px/1.4 "Courier New", monospace;
+  font: 7px/1.4 var(--jhk-font-mono);
   letter-spacing: .07em;
 }
 
@@ -2528,7 +2528,7 @@ select {
 
 .temporal-year-meta small {
   color: #888;
-  font: 7px "Courier New", monospace;
+  font: 7px var(--jhk-font-mono);
   letter-spacing: .11em;
 }
 
@@ -2582,7 +2582,7 @@ select {
 
 .temporal-month-header small {
   color: #777;
-  font: 7px "Courier New", monospace;
+  font: 7px var(--jhk-font-mono);
   letter-spacing: .08em;
 }
 
@@ -2651,7 +2651,7 @@ select {
   right: 7px;
   bottom: 6px;
   color: #888;
-  font: 7px "Courier New", monospace;
+  font: 7px var(--jhk-font-mono);
 }
 
 .temporal-record-copy {
@@ -2664,7 +2664,7 @@ select {
 
 .temporal-record-date {
   color: #888;
-  font: 7px/1.35 "Courier New", monospace;
+  font: 7px/1.35 var(--jhk-font-mono);
   letter-spacing: .04em;
 }
 
@@ -2677,7 +2677,7 @@ select {
 
 .temporal-record-copy small {
   color: #888;
-  font: 7px/1.35 "Courier New", monospace;
+  font: 7px/1.35 var(--jhk-font-mono);
   letter-spacing: .05em;
   overflow-wrap: anywhere;
 }
@@ -2714,7 +2714,7 @@ select {
 }
 
 .temporal-gap span {
-  font: 7px/1.5 "Courier New", monospace;
+  font: 7px/1.5 var(--jhk-font-mono);
   letter-spacing: .07em;
 }
 
@@ -2737,7 +2737,7 @@ select {
 
 .temporal-unplaced>summary small {
   color: #777;
-  font: 7px "Courier New", monospace;
+  font: 7px var(--jhk-font-mono);
 }
 
 .temporal-unplaced .temporal-contact-sheet {
@@ -2749,7 +2749,7 @@ select {
   padding-top: 10px;
   border-top: 1px solid rgba(255, 255, 255, .5);
   color: #777;
-  font: 7px/1.55 "Courier New", monospace;
+  font: 7px/1.55 var(--jhk-font-mono);
   letter-spacing: .06em;
 }
 
@@ -2757,7 +2757,7 @@ select {
   padding: 14px;
   border: 1px dashed rgba(255, 255, 255, .35);
   color: #888;
-  font: 8px/1.6 "Courier New", monospace;
+  font: 8px/1.6 var(--jhk-font-mono);
 }
 
 @media(max-width:620px) {
@@ -2900,7 +2900,7 @@ select {
   border: 1px solid rgba(255, 255, 255, .7);
   background: rgba(255, 255, 255, .08);
   color: #fff;
-  font: 700 8px/1 "Courier New", monospace;
+  font: 700 8px/1 var(--jhk-font-mono);
   letter-spacing: .12em;
   cursor: pointer;
   box-shadow: inset 0 0 10px rgba(255, 255, 255, .035), 0 0 8px rgba(255, 255, 255, .08);
@@ -2946,7 +2946,7 @@ select {
   gap: 5px;
   margin: 4px auto 0;
   color: #666;
-  font: 5px/1.2 "Courier New", monospace;
+  font: 5px/1.2 var(--jhk-font-mono);
   letter-spacing: .08em;
 }
 
@@ -3015,7 +3015,7 @@ select {
   align-items: center;
   gap: 8px;
   color: #777;
-  font: 8px "Courier New", monospace;
+  font: 8px var(--jhk-font-mono);
   letter-spacing: .12em;
 }
 
@@ -3102,7 +3102,7 @@ select {
 
 .installation-track-copy strong {
   color: #eee;
-  font: 12px/1.35 "Courier New", monospace;
+  font: 12px/1.35 var(--jhk-font-mono);
   overflow-wrap: anywhere;
 }
 
@@ -3114,7 +3114,7 @@ select {
 
 .installation-index {
   color: #777;
-  font: 9px "Courier New", monospace;
+  font: 9px var(--jhk-font-mono);
   text-align: right;
 }
 
@@ -3149,7 +3149,7 @@ select {
 .installation-track-status {
   margin-left: auto;
   color: #777;
-  font: 7px "Courier New", monospace;
+  font: 7px var(--jhk-font-mono);
   letter-spacing: .06em;
 }
 
@@ -3188,7 +3188,7 @@ select {
 .installation-status {
   min-height: 2.8em;
   color: #999;
-  font: 8px/1.5 "Courier New", monospace;
+  font: 8px/1.5 var(--jhk-font-mono);
 }
 
 /* One visit-history interface: Collection owns the trail; Machine Memory is no longer a second screen. */
@@ -3235,7 +3235,7 @@ select {
   background: #111;
   color: #ddd;
   text-align: left;
-  font: 9px "Courier New", monospace;
+  font: 9px var(--jhk-font-mono);
   cursor: pointer;
 }
 
@@ -3306,7 +3306,7 @@ html.machine-scroll body {
   border-left: 2px solid rgba(255, 255, 255, .42);
   background: rgba(255, 255, 255, .035);
   color: #ddd;
-  font: 9px/1.5 "Courier New", monospace;
+  font: 9px/1.5 var(--jhk-font-mono);
   letter-spacing: .08em;
   overflow-wrap: anywhere
 }
@@ -3335,14 +3335,14 @@ html.machine-scroll body {
 
 .map-trail-card>strong {
   color: #eee;
-  font: 12px/1.5 "Courier New", monospace;
+  font: 12px/1.5 var(--jhk-font-mono);
   letter-spacing: .04em;
 }
 
 .map-trail-card p {
   margin: 0;
   color: #888;
-  font: 10px/1.6 "Courier New", monospace;
+  font: 10px/1.6 var(--jhk-font-mono);
 }
 
 .map-trail-stops {
@@ -3364,11 +3364,11 @@ html.machine-scroll body {
 
 .map-trail-stops button span {
   color: #777;
-  font: 8px "Courier New", monospace;
+  font: 8px var(--jhk-font-mono);
 }
 
 .map-trail-stops button strong {
-  font: 9px "Courier New", monospace;
+  font: 9px var(--jhk-font-mono);
 }
 
 .map-trail-open {
@@ -3378,7 +3378,7 @@ html.machine-scroll body {
   background: #151515;
   color: #ddd;
   cursor: pointer;
-  font: 9px "Courier New", monospace;
+  font: 9px var(--jhk-font-mono);
   letter-spacing: .08em;
 }
 
@@ -3397,7 +3397,7 @@ html.machine-scroll body {
 .map-pin-reference-intro p {
   margin: 7px 0 0;
   color: #888;
-  font: 10px/1.6 "Courier New", monospace;
+  font: 10px/1.6 var(--jhk-font-mono);
 }
 
 .map-pin-reference {
@@ -3418,12 +3418,12 @@ html.machine-scroll body {
 
 .map-pin-reference strong {
   color: #ddd;
-  font: 11px/1.4 "Courier New", monospace;
+  font: 11px/1.4 var(--jhk-font-mono);
 }
 
 .map-pin-reference small {
   color: #8e8e8e;
-  font: 8px "Courier New", monospace;
+  font: 8px var(--jhk-font-mono);
   text-transform: uppercase;
   letter-spacing: .08em;
 }
@@ -3431,12 +3431,12 @@ html.machine-scroll body {
 .map-pin-reference p {
   margin: 0;
   color: #888;
-  font: 9px/1.55 "Courier New", monospace;
+  font: 9px/1.55 var(--jhk-font-mono);
 }
 
 .map-pin-reference a {
   color: #ddd;
-  font: 9px "Courier New", monospace;
+  font: 9px var(--jhk-font-mono);
   text-decoration: underline;
   text-underline-offset: 3px;
   white-space: nowrap;
@@ -3533,7 +3533,7 @@ html.machine-scroll body {
 .map-pan-layer .map-pin small {
   display: block;
   color: #858585;
-  font: 7px/1.2 "Courier New", monospace;
+  font: 7px/1.2 var(--jhk-font-mono);
   letter-spacing: .08em;
 }
 
@@ -3567,7 +3567,7 @@ html.machine-scroll body {
   .map-pan-layer .map-pin-index {
     display: block;
     color: #f2f2f2;
-    font: 5.5px/1 "Courier New", monospace;
+    font: 5.5px/1 var(--jhk-font-mono);
   }
 
   .map-pan-layer .map-pin-dot,
@@ -3617,7 +3617,7 @@ html.machine-scroll body {
   gap: 8px 16px;
   padding: 7px 0 10px;
   color: #777;
-  font: 7px "Courier New", monospace;
+  font: 7px var(--jhk-font-mono);
   letter-spacing: .1em;
 }
 
@@ -3902,7 +3902,7 @@ html.machine-scroll body {
   padding: 6px 0;
   border-bottom: 1px solid rgba(255, 255, 255, .07);
   color: #bbb;
-  font: 9px "Courier New", monospace;
+  font: 9px var(--jhk-font-mono);
 }
 
 .relation-place-edge small {
@@ -3919,7 +3919,7 @@ html.machine-scroll body {
   align-items: center;
   padding: 6px 0;
   border-bottom: 1px solid rgba(255, 255, 255, .07);
-  font: 9px "Courier New", monospace;
+  font: 9px var(--jhk-font-mono);
 }
 
 .archaeology-place-edge span {
@@ -4219,7 +4219,7 @@ html.machine-scroll body {
   margin: 12px 0;
   padding-left: 22px;
   color: #888;
-  font: 9px/1.55 "Courier New", monospace;
+  font: 9px/1.55 var(--jhk-font-mono);
 }
 
 .map-trail-stages li {
@@ -4277,7 +4277,7 @@ html.machine-scroll body {
   overflow: hidden;
   margin-top: 4px;
   color: #999;
-  font: 7px/1.3 "Courier New", monospace;
+  font: 7px/1.3 var(--jhk-font-mono);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -4346,7 +4346,7 @@ html.machine-scroll body {
   display: block;
   max-width: 100%;
   color: #b9b9b9;
-  font: 600 13px/1.2 "Courier New", monospace;
+  font: 600 13px/1.2 var(--jhk-font-mono);
   letter-spacing: .045em;
   text-shadow: 0 0 5px rgba(179, 179, 179, .42);
   white-space: normal;
@@ -4356,7 +4356,7 @@ html.machine-scroll body {
 .memory-map-panel .map-pin-count {
   display: block;
   color: rgba(186, 186, 186, .72);
-  font: 8px/1 "Courier New", monospace;
+  font: 8px/1 var(--jhk-font-mono);
   letter-spacing: .2em;
   text-shadow: 0 0 4px rgba(173, 173, 173, .35);
 }
@@ -4576,7 +4576,7 @@ html.machine-scroll body {
   border-radius: 2px;
   background: rgba(19, 19, 19, .9);
   color: #d3d3d3;
-  font: 12px/1 "Courier New", monospace;
+  font: 12px/1 var(--jhk-font-mono);
   cursor: pointer;
   touch-action: manipulation;
 }
@@ -4599,7 +4599,7 @@ html.machine-scroll body {
 .memory-map-panel .map-view-controls output {
   min-width: 39px;
   color: rgba(201, 201, 201, .78);
-  font: 8px "Courier New", monospace;
+  font: 8px var(--jhk-font-mono);
   text-align: center;
   letter-spacing: .05em;
 }
@@ -5096,7 +5096,7 @@ html.machine-scroll body {
 
 /* M65 — visible sound switch, restrained physical controls and map return. */
 #archive-search-input {
-  font: 16px/1.35 "Courier New", monospace !important;
+  font: 16px/1.35 var(--jhk-font-mono) !important;
   min-height: 44px;
   touch-action: manipulation;
 }
@@ -5126,7 +5126,7 @@ html.machine-scroll body {
   border: 1px solid rgba(220, 220, 220, .34);
   background: rgba(0, 0, 0, .52);
   color: rgba(245, 245, 245, .9);
-  font: 6px/1 "Courier New", monospace;
+  font: 6px/1 var(--jhk-font-mono);
   letter-spacing: .08em;
   opacity: 1;
   touch-action: manipulation;
@@ -5178,7 +5178,7 @@ html.machine-scroll body {
   border: 1px solid var(--jhk-line-strong, rgba(220, 220, 220, .32));
   background: var(--jhk-panel, #0d0d0d);
   color: var(--jhk-text-soft, #aaa);
-  font: 9px/1.35 var(--jhk-font-mono, "Courier New", monospace);
+  font: 9px/1.35 var(--jhk-font-mono);
   letter-spacing: .09em;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -5209,7 +5209,7 @@ html.machine-scroll body {
   color: #aaa;
   cursor: pointer;
   list-style: none;
-  font: 9px/1.3 "Courier New", monospace;
+  font: 9px/1.3 var(--jhk-font-mono);
   letter-spacing: .12em;
 }
 
@@ -5251,7 +5251,7 @@ html.machine-scroll body {
   justify-content: space-between;
   gap: 8px;
   color: #777;
-  font: 8px "Courier New", monospace;
+  font: 8px var(--jhk-font-mono);
   letter-spacing: .1em;
 }
 
@@ -5263,14 +5263,14 @@ html.machine-scroll body {
 .listening-room h2 {
   margin: 0;
   color: #eee;
-  font: 400 20px/1.2 "Courier New", monospace;
+  font: 400 20px/1.2 var(--jhk-font-mono);
   letter-spacing: .1em;
 }
 
 .listening-room-intro {
   margin: 0;
   color: #999;
-  font: 10px/1.65 "Courier New", monospace;
+  font: 10px/1.65 var(--jhk-font-mono);
 }
 
 .listening-now {
@@ -5289,13 +5289,13 @@ html.machine-scroll body {
 
 .listening-now-meta strong {
   color: #eee;
-  font: 12px/1.4 "Courier New", monospace;
+  font: 12px/1.4 var(--jhk-font-mono);
   overflow-wrap: anywhere;
 }
 
 .listening-now-meta small {
   color: #777;
-  font: 9px/1.5 "Courier New", monospace;
+  font: 9px/1.5 var(--jhk-font-mono);
 }
 
 .listening-now audio {
@@ -5319,7 +5319,7 @@ html.machine-scroll body {
   border: 1px solid rgba(255, 255, 255, .22);
   background: #151515;
   color: #ccc;
-  font: 8px "Courier New", monospace;
+  font: 8px var(--jhk-font-mono);
   letter-spacing: .06em;
   cursor: pointer;
 }
@@ -5338,7 +5338,7 @@ html.machine-scroll body {
 .listening-status {
   min-height: 2.8em;
   color: #888;
-  font: 8px/1.5 "Courier New", monospace;
+  font: 8px/1.5 var(--jhk-font-mono);
 }
 
 .listening-album-note {
@@ -5367,19 +5367,19 @@ html.machine-scroll body {
 
 .listening-album-note span {
   color: #777;
-  font: 7px "Courier New", monospace;
+  font: 7px var(--jhk-font-mono);
   letter-spacing: .1em;
 }
 
 .listening-album-note strong {
   color: #ddd;
-  font: 10px/1.4 "Courier New", monospace;
+  font: 10px/1.4 var(--jhk-font-mono);
 }
 
 .listening-album-note small,
 .listening-album-note a {
   color: #888;
-  font: 8px/1.5 "Courier New", monospace;
+  font: 8px/1.5 var(--jhk-font-mono);
 }
 
 .listening-album-note a {
@@ -5413,14 +5413,14 @@ html.machine-scroll body {
 
 .listening-room-index {
   color: #777;
-  font: 7px "Courier New", monospace;
+  font: 7px var(--jhk-font-mono);
   letter-spacing: .1em;
 }
 
 .listening-room-card h3 {
   margin: 0;
   color: #eee;
-  font: 11px/1.4 "Courier New", monospace;
+  font: 11px/1.4 var(--jhk-font-mono);
   overflow-wrap: anywhere;
 }
 
@@ -5465,7 +5465,7 @@ html.machine-scroll body {
 
 .listening-track-number {
   color: #777;
-  font: 8px "Courier New", monospace;
+  font: 8px var(--jhk-font-mono);
 }
 
 .listening-track-copy {
@@ -5476,19 +5476,19 @@ html.machine-scroll body {
 
 .listening-track-copy strong {
   color: inherit;
-  font: 9px/1.4 "Courier New", monospace;
+  font: 9px/1.4 var(--jhk-font-mono);
   overflow-wrap: anywhere;
 }
 
 .listening-track-copy small {
   color: #777;
-  font: 7px/1.4 "Courier New", monospace;
+  font: 7px/1.4 var(--jhk-font-mono);
   overflow-wrap: anywhere;
 }
 
 .listening-track-action {
   color: #777;
-  font: 7px "Courier New", monospace;
+  font: 7px var(--jhk-font-mono);
 }
 
 .listening-pending {
@@ -5501,13 +5501,13 @@ html.machine-scroll body {
 
 .listening-pending span {
   color: #aaa;
-  font: 8px "Courier New", monospace;
+  font: 8px var(--jhk-font-mono);
 }
 
 .listening-pending small,
 .listening-room-footnote {
   color: #777;
-  font: 8px/1.5 "Courier New", monospace;
+  font: 8px/1.5 var(--jhk-font-mono);
 }
 
 .listening-room-footnote {
@@ -5637,7 +5637,7 @@ html.machine-scroll body {
   border: 1px solid rgba(255, 255, 255, .18);
   background: #101010;
   color: #888;
-  font: 8px "Courier New", monospace;
+  font: 8px var(--jhk-font-mono);
   letter-spacing: .08em;
   cursor: pointer;
 }
