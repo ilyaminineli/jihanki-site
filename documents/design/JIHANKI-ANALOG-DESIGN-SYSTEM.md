@@ -40,6 +40,8 @@ Keep the existing cabinet artwork and exact hit-area geometry. Interactive targe
 
 Resting controls should be visually quiet. Hover and focus states must remain visible, but should not create large bright rectangles or artificial hardware. Preserve usable touch targets independently of their visible treatment.
 
+Album artwork in Listening Room remains in its source colour; only native playback controls may use a restrained monochrome treatment.
+
 The home sound control is a single square tumbler in the upper-right status area of the CRT, below the credit readout. It is absolutely positioned and must never overlap Search, Memory Map or Chronology. Its visible face stays icon-only; its mute state is conveyed accessibly without turning it into a large labelled action. The visible face remains 34px in artboard coordinates, while its transparent hit area expands inversely with the machine scale to preserve a minimum 44 CSS-pixel target on screen.
 
 The CRT may have restrained scanlines and screen glare. Flicker and animation should be subtle, purposeful and disabled or reduced for visitors who request reduced motion. Do not apply CRT effects to every archive panel.
