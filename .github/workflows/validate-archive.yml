@@ -57,3 +57,10 @@ jobs:
 
       - name: Validate interface hierarchy and shell geometry
         run: node scripts/validate-interface.mjs
+
+      - name: Check source files for syntax errors
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check js/machine.js
+          node --check scripts/validate-interface.mjs
