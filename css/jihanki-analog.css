@@ -16,7 +16,7 @@
   --jhk-line-strong: rgba(225, 225, 225, .32);
   --jhk-phosphor: rgba(235, 235, 235, .82);
   --jhk-focus: rgba(235, 235, 235, .72);
-  --jhk-font-mono: "Cutive Mono", "Courier New", monospace;
+  --jhk-font-mono: "VT323", "Courier New", monospace;
   --jhk-font-japanese: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
   --jhk-radius: 0;
   --jhk-space-1: 4px;
@@ -817,9 +817,22 @@ html, body, button, input, select, textarea {
 #screen-content {
   width: 50%;
   height: 50%;
-  padding: 5.5%;
+  padding: 0;
   zoom: 2;
   transform-origin: top left;
+}
+#screen-content .home-boot {
+  padding-top: 25px;
+}
+#screen-content .boot-japanese {
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif !important;
+}
+#screen-content .boot-title,
+#screen-content .boot-subtitle,
+#screen-content .boot-loading,
+#screen-content .archive,
+#screen-content .archive-item {
+  font-family: "VT323", "Courier New", monospace;
 }
 #screen .credit-display {
   zoom: 2;
@@ -839,8 +852,8 @@ html, body, button, input, select, textarea {
   box-shadow: none;
   color: rgba(235,235,235,.82);
   font-family: var(--jhk-font-mono);
-  font-size: 15px;
-  letter-spacing: .12em;
+  font-size: 22px;
+  letter-spacing: .045em;
   text-shadow: 0 1px 4px rgba(0,0,0,.9);
 }
 .product::before {
@@ -862,20 +875,21 @@ html, body, button, input, select, textarea {
   background: transparent;
   color: rgba(235,235,235,.82);
   font-family: var(--jhk-font-mono);
-  font-size: 14px;
+  font-size: 22px;
+  letter-spacing: .035em;
   text-shadow: 0 1px 4px rgba(0,0,0,.9);
 }
 #coin-button {
-  left: 748px;
-  top: 1232px;
-  width: 119px;
-  height: 78px;
-}
-#home-button {
   left: 774px;
   top: 773px;
   width: 67px;
   height: 64px;
+}
+#home-button {
+  left: 748px;
+  top: 1232px;
+  width: 119px;
+  height: 78px;
 }
 #memory-button {
   left: 173px;
@@ -886,8 +900,8 @@ html, body, button, input, select, textarea {
   background: transparent;
   box-shadow: none;
   font-family: var(--jhk-font-mono);
-  font-size: 14px;
-  letter-spacing: .14em;
+  font-size: 20px;
+  letter-spacing: .06em;
   color: rgba(220,220,220,.76);
 }
 #memory-button:hover,
