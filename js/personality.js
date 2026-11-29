@@ -1,4 +1,4 @@
-/* M45 — Quiet, browser-local machine adaptation.
+/* Quiet, browser-local machine adaptation.
    Stores aggregate interaction signals only; the Collection's Visit Trail is the sole visit-history list. */
 (function () {
   "use strict";
