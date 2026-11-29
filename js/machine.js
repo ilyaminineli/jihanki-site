@@ -3,6 +3,7 @@
 (function () {
   "use strict";
   const MACHINE = Object.freeze({ width: 904, height: 1656 });
+  const SCREEN_UI_SCALE = Object.freeze({ x: 2.307479, y: 2.436441 });
 const screen = document.getElementById("screen-content");
   const artifact = document.getElementById("artifact");
   const artifactContent = document.getElementById("artifact-content");
@@ -215,7 +216,8 @@ const screen = document.getElementById("screen-content");
     document.documentElement.classList.toggle("machine-scroll", scrollable);
     document.body.classList.toggle("compact-canvas", scrollable);
     document.documentElement.style.setProperty("--scale", String(scale));
-    document.documentElement.style.setProperty("--sound-hit-size", Math.max(34, 44 / scale) + "px");
+    document.documentElement.style.setProperty("--sound-hit-width", Math.max(34, 44 / (scale * SCREEN_UI_SCALE.x)) + "px");
+    document.documentElement.style.setProperty("--sound-hit-height", Math.max(34, 44 / (scale * SCREEN_UI_SCALE.y)) + "px");
     const viewport = document.getElementById("viewport");
     if (scrollable) {
       viewport.style.position = "absolute";
