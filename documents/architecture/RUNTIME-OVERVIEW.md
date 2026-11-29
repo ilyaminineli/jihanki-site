@@ -12,7 +12,8 @@ JIHANKI is a static website. It does not require a framework, build process, vis
 | --- | --- |
 | `data/archive.js` | Curated catalogue records and metadata |
 | `data/media-manifest.json` | Local media size and Git blob fingerprint checks |
-| `css/jihanki-analog.css` | Shared palette, typography roles and common presentation |
+| `css/machine-shell.css` | Fixed cabinet shell, Figma geometry and physical hit targets |
+| `css/jihanki-analog.css` | Shared palette, typography roles and cross-module presentation |
 | `css/archive-system.css` | Archive panels, viewers and feature-specific styles |
 | `index.html` | Cabinet composition, physical hit areas and artifact overlay |
 | `js/categories.js` | Category mapping and catalogue selection |
