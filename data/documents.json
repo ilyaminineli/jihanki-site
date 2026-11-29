@@ -1932,7 +1932,19 @@
         "field recording",
         "travel diary",
         "audio-visual work",
-        "Vocal Synth"
+        "Vocal Synth",
+        "Fuji Dragon Tower",
+        "富士山ドラゴンタワー",
+        "Fujinokuni Tagonoura Minato Park",
+        "ふじのくに田子の浦みなと公園",
+        "Fuji City",
+        "Shizuoka",
+        "Denden Town",
+        "Nipponbashi",
+        "Harajuku",
+        "Takeshita-dori",
+        "Fujiyama Museum",
+        "Kawaguchiko Museum of Art"
       ],
       "notes": [
         "Related archive records remain canonical for the first vending-machine encounter, the 22 July expedition, the Aokigahara project, the Mount Fuji account, the Nagahama photographs and the Katori account. This document adds trip-wide context without replacing those records.",
@@ -2009,7 +2021,7 @@
             },
             {
               "type": "paragraph",
-              "text": "[visited · late July] A possible shop near Tokyu Hands was mentioned as a lead for Kasane Teto and other Vocal Synth material. The specific shop was not confirmed as a visit and is not named here."
+              "text": "[unverified lead · 28 July 2026] The Vocal Synth / Kasane Teto shop lead came up while discussing Harajuku and Takeshita-dori, after noting the clothing shops and malls along that street. The suggestion was that a Tokyu Hands branch with a Teto-related shop might be somewhere around there. No shop name, exact address, confirmed stock or visit was established; this remains a lead, not a verified destination."
             },
             {
               "type": "paragraph",
@@ -2058,11 +2070,11 @@
             },
             {
               "type": "paragraph",
-              "text": "[visited · around 3 August 2026] A museum focused on Japanese aircraft or warplanes was visited. Its official name has not been established from the available record."
+              "text": "[visited · around 3 August 2026] The Japanese aircraft / warplane museum near the Mount Fuji area was visited. Its official institution name is still not identified in the archive."
             },
             {
               "type": "paragraph",
-              "text": "[unverified · around 3 August 2026] An unnamed shrine was described as having an association with Aum Shinrikyo. The exact site and the historical association are not verified here and should not be treated as established fact."
+              "text": "[unidentified · around 3 August 2026] A shrine was visited during the regional excursion. Its name and any historical association are not recalled, so no association is asserted here."
             },
             {
               "type": "paragraph",
@@ -2070,19 +2082,42 @@
             },
             {
               "type": "paragraph",
-              "text": "[unidentified] A children's playground in the Mount Fuji area had a sculptural composition that appeared to show creatures overwhelmed by a tsunami. The location and intended subject remain unidentified."
+              "text": "[visited · place identified] The unusual playground / sculptural feature previously remembered as a tsunami-like scene is at the same site as Fuji Dragon Tower: Fujinokuni Tagonoura Minato Park in Fuji City, Shizuoka Prefecture."
             },
             {
               "type": "paragraph",
-              "text": "[unidentified] A surreal observation tower, referred to as Dragon Tower, was remembered for its view toward the Pacific Ocean. Its official name and exact location have not been established."
+              "text": "[visited · place identified] The observation tower is Fuji Dragon Tower (富士山ドラゴンタワー), in Fujinokuni Tagonoura Minato Park (ふじのくに田子の浦みなと公園), Fuji City, Shizuoka Prefecture. The official municipal description gives its height as 37.76 m, one-hundredth of Mount Fuji's 3,776 m summit height. Its octagonal form refers to the eight peaks of the summit, and Fujihinoki is used for the spiral-staircase handrails. It functions as an observation facility and as a tsunami evacuation tower. The park looks toward Mount Fuji and Suruga Bay; the remembered panorama also includes the Izu Peninsula and the port / industrial area, especially after dark."
             },
             {
               "type": "paragraph",
-              "text": "[visited · around 17 August 2026] An art museum was visited, but its name is not confirmed in the archive."
+              "text": "[visited · 17 August 2026] An art museum was visited. The supplied Fuji Five Lakes Tourism Association page is a regional art-museum directory listing several different venues, rather than a page for one specific museum. Its listed options include Fujiyama Museum, Kawaguchiko Museum of Art, Yamanashi Gem Museum, the Okada Koyo Photo Art Museum / Koike Kunio Etegami Museum, Kawaguchiko Muse Museum and Kawaguchiko Konohana Art Museum. The exact museum visited remains unidentified until matched to a photograph or another memory."
             },
             {
               "type": "paragraph",
               "text": "[cross-reference] The existing Fuji project and field notes remain the canonical locations for the creative work and the longer separate Mount Fuji account."
+            },
+            {
+              "type": "link",
+              "label": "Fuji City — Tagonoura District / Fuji Dragon Tower",
+              "href": "https://www.city.fuji.shizuoka.jp/1015059054/p001267.html"
+            },
+            {
+              "type": "link",
+              "label": "Route 3776 — official sea-to-summit route information",
+              "href": "https://www.fujisan-kkb.jp/english/climbing/3776.html"
+            },
+            {
+              "type": "paragraph",
+              "text": "[route context] Fujinokuni Tagonoura Minato Park is an official starting point for the approximately 42 km Mt. Fuji Tourism Climbing Route 3776, which begins at sea level and reaches the 3,776 m summit. The tower / park visit is distinct from the Mount Fuji summit climb recorded elsewhere."
+            },
+            {
+              "type": "link",
+              "label": "Fuji Five Lakes Tourism Association — Art Museum directory",
+              "href": "https://www.mt-fuji.gr.jp/en/art-museum/"
+            },
+            {
+              "type": "paragraph",
+              "text": "[visit reference] Admission to the park and parking were understood to be free. Fuji City lists park parking hours as 08:00–17:00; the tower is described in the park guide as a daylight-use facility. These are place-reference details and should be rechecked before a future visit."
             }
           ]
         },
@@ -2105,7 +2140,7 @@
             },
             {
               "type": "paragraph",
-              "text": "[unidentified] A shop next to the Kanji Museum was visited or noted, but its identity remains unresolved. It is kept separate from the independently documented Kyoto shop Banbutsu Sōzō-bō; the two are not assumed to be the same place."
+              "text": "[unidentified shop · 11 August 2026] The trip note refers to a shop directly beside the Japan Kanji Museum & Library. The plan was to go there for its 14:00 opening; the museum was given as the landmark immediately next door. The shop's name and type are not preserved in the accessible note, so it remains unnamed and separate from Banbutsu Sōzō-bō."
             },
             {
               "type": "paragraph",
@@ -2131,7 +2166,7 @@
             },
             {
               "type": "paragraph",
-              "text": "[suggested · visit unconfirmed] Denden Town / Nipponbashi is retained as a relevant electronics and otaku-culture area, but this archive does not mark it as visited."
+              "text": "[visited · 12 August 2026, around midday] Denden Town / Nipponbashi was visited. The earlier uncertainty about whether this area was reached is resolved by the traveler's confirmation."
             }
           ]
         },
