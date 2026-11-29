@@ -2350,6 +2350,1219 @@
           ]
         }
       ]
+    },
+    {
+      "id": "daily-2026-07-20",
+      "title": "Departure — 20 July 2026",
+      "documentType": "travel-diary",
+      "date": "2026-07-20",
+      "status": "source-derived",
+      "languages": [
+        "en"
+      ],
+      "projectId": "japan-expedition",
+      "recordIds": [
+        "daily-2026-07-20"
+      ],
+      "tags": [
+        "Japan",
+        "departure",
+        "travel",
+        "chronology"
+      ],
+      "sourceDocuments": [
+        {
+          "path": "documents/notes/daily/2026-07-20.md",
+          "gitBlobSha": "1116a74ad10a43a4bb43f834846d15a392104e49",
+          "role": "dated source-derived expedition chapter"
+        }
+      ],
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Departure — 20 July 2026",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "**Phase:** I — Departure"
+            }
+          ]
+        },
+        {
+          "id": "16-33-sheremetyevo-airport-moscow",
+          "title": "16:33 — Sheremetyevo Airport, Moscow",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Waiting for registration before departure."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Notes"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Beginning of the expedition.",
+                "Transitional space.",
+                "The last environment before entering Japan."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "20-39-takeoff",
+          "title": "20:39 — Takeoff",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Takeoff on the Chinese flight."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Notes"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "The journey officially begins.",
+                "First long movement toward Japan."
+              ]
+            },
+            {
+              "type": "divider"
+            },
+            {
+              "type": "paragraph",
+              "text": "**Archive status:** source reconstruction from the Yokai Project events document. No additional interpretation has been added."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-07-21",
+      "title": "Transit / Arrival — 21 July 2026",
+      "documentType": "travel-diary",
+      "date": "2026-07-21",
+      "status": "source-derived",
+      "languages": [
+        "en"
+      ],
+      "projectId": "japan-expedition",
+      "recordIds": [
+        "daily-2026-07-21"
+      ],
+      "tags": [
+        "Japan",
+        "arrival",
+        "transit",
+        "Tokyo"
+      ],
+      "sourceDocuments": [
+        {
+          "path": "documents/notes/daily/2026-07-21.md",
+          "gitBlobSha": "282a06f3e1b932936c1f8f2a2b55baec9e521205",
+          "role": "dated source-derived expedition chapter"
+        }
+      ],
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Transit / Arrival — 21 July 2026",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "**Phase:** II — Transit; III — Arrival in Japan"
+            }
+          ]
+        },
+        {
+          "id": "10-28-beijing-airport",
+          "title": "10:28 — Beijing Airport",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Several hours of waiting during the layover. We managed to bypass the Chinese internet restrictions and reconnect to Telegram."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "What happened"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Long period of suspension.",
+                "Last encounter with digital boundaries.",
+                "½ of the *Kwaidan* movie."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "15-31-departure-from-beijing",
+          "title": "15:31 — Departure from Beijing",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Departure from Beijing on the flight to Haneda. The original document notes that this timestamp should be verified later."
+            }
+          ]
+        },
+        {
+          "id": "19-43-haneda-airport",
+          "title": "19:43 — Haneda Airport",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Arrival to Japan. One of the first images encountered was a wallpaper featuring Hatsune Miku welcoming us to Tokyo."
+            },
+            {
+              "type": "paragraph",
+              "text": "Before meeting Japan itself, we were welcomed by one of its digital spirits."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Possible themes"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Artificial beings.",
+                "Contemporary folklore.",
+                "The first guardian of Japan."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "21-15-haneda-shinjuku",
+          "title": "21:15 — Haneda → Shinjuku",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Bus from Haneda toward Shinjuku Station. A transition from the airport into the city."
+            }
+          ]
+        },
+        {
+          "id": "22-12-shinjuku",
+          "title": "22:12 — Shinjuku",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Shinjuku Station was difficult to navigate and very hot. Finding the right bus was challenging."
+            },
+            {
+              "type": "paragraph",
+              "text": "The first struggle with a Japanese smart toilet became the **Tokyo Toilet Incident**: an ordinary object suddenly became unreadable, requiring help from a passerby."
+            },
+            {
+              "type": "paragraph",
+              "text": "The encounter became a reminder that even ordinary infrastructure can become alien when its interface and rules are unfamiliar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-07-22",
+      "title": "Entering the Territory — 22 July 2026",
+      "documentType": "travel-diary",
+      "date": "2026-07-22",
+      "status": "source-derived",
+      "languages": [
+        "en"
+      ],
+      "projectId": "japan-expedition",
+      "recordIds": [
+        "daily-2026-07-22"
+      ],
+      "tags": [
+        "Japan",
+        "Saiko",
+        "SAIKONEON",
+        "jihanki",
+        "Aokigahara"
+      ],
+      "sourceDocuments": [
+        {
+          "path": "documents/notes/daily/2026-07-22.md",
+          "gitBlobSha": "dfb87b7d638e40c367418181b114266441da79da",
+          "role": "dated source-derived expedition chapter"
+        },
+        {
+          "path": "documents/notes/expedition-2026-07-22.md",
+          "gitBlobSha": "85a7d329d511e2026e93950f294c21bc6b4a9be7",
+          "role": "supplementary expedition observations; retained as a distinct section"
+        }
+      ],
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Entering the Territory — 22 July 2026",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "**Phase:** IV — Entering the Territory; V — Orientation; VI — First Signs"
+            }
+          ]
+        },
+        {
+          "id": "01-30-arrival-near-lake-saiko",
+          "title": "01:30 — Arrival near Lake Saiko",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Meeting with the mysterious Koba-san, who picked us up by car and drove us to the apartments in Saikoneon."
+            },
+            {
+              "type": "paragraph",
+              "text": "First visit to conbini 7/11: semi-automatic cash desk, tasty noodles, zundamon and Kagome Kagome juice."
+            },
+            {
+              "type": "paragraph",
+              "text": "We put together CDs, cassettes and microcassettes and photographed the materials."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Possible themes"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Guide.",
+                "Gatekeeper.",
+                "The first local figure.",
+                "Smart cash machine.",
+                "Reference to previous works.",
+                "CDs, cassettes, printed materials."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "02-00-first-night-walk",
+          "title": "02:00 — First Night Walk",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The first encounter was with a **jihanki**, a Japanese vending machine. A ghostly view near the hotel and an empty parked bus surrounded it."
+            },
+            {
+              "type": "paragraph",
+              "text": "The first thing needed to use a jihanki is learning how to operate it and learning about its needs. It would not accept paper money, only coins, and not all coins were accepted."
+            },
+            {
+              "type": "paragraph",
+              "text": "At night, the vending machine felt less like a shop than an illuminated object existing alone in darkness."
+            }
+          ]
+        },
+        {
+          "id": "14-00-discussion-with-koba-san",
+          "title": "14:00 — Discussion with Koba-san",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Discussion about our plans and first exploration of the surrounding area."
+            }
+          ]
+        },
+        {
+          "id": "15-00-bicycle-ride-around-kawaguchiko",
+          "title": "15:00 — Bicycle Ride Around Kawaguchiko",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "We explored tunnels and discovered that every tunnel has its own name."
+            },
+            {
+              "type": "paragraph",
+              "text": "Other events:"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "First purchase of Seven Stars cigarettes as another checkpoint.",
+                "Meeting the owner of a small local shop.",
+                "The shopkeeper unexpectedly gave us a local juice that we immediately loved."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "15-45-three-jihanki",
+          "title": "15:45 — Three Jihanki",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "During the bike ride we came across three vending machines. One was working. Two sold cigarettes and alcohol. Another alcohol vending machine no longer functioned and stood nearby, partially hidden behind flower pots."
+            },
+            {
+              "type": "paragraph",
+              "text": "The inactive machine looked intentionally concealed rather than simply abandoned. The contrast between active and silent machines made them feel less like infrastructure and more like individual presences."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Possible themes"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Machines with different states of life.",
+                "Objects that slowly disappear from use without disappearing from the landscape."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "16-36-the-wooden-recording-room",
+          "title": "16:36 — The Wooden Recording Room",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "We discovered a small detached wooden room that seemed to exist purely as an enclosed space. We immediately decided to use it as a recording location."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Observations"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "It was unclear who had built it or for what purpose.",
+                "It felt like an accidental studio waiting to be used.",
+                "Architecture without an obvious function."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "18-22-supermarket-dinner",
+          "title": "18:22 — Supermarket / Dinner",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Trip to the larger supermarket with Koba-san. Dinner outdoors in nature. Purchased Orion beer, recommended by a friend back in Moscow."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Possible theme"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Establishing temporary rituals."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "20-55-long-walk-around-lake-saiko",
+          "title": "20:55 — Long Walk Around Lake Saiko",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Eerie empty roads and more jihankis. They were not all the same: different models, colours, sounds, goods and accepted money."
+            },
+            {
+              "type": "paragraph",
+              "text": "During the walk we fully realised how close we were living to Aokigahara Forest."
+            },
+            {
+              "type": "paragraph",
+              "text": "Inside the forest we discovered an old public telephone booth."
+            },
+            {
+              "type": "paragraph",
+              "text": "The first appearance of **Shiki**, local deer, also occurred. We would see them almost every night afterwards."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Observation"
+            },
+            {
+              "type": "paragraph",
+              "text": "The phone booth appeared almost detached from ordinary infrastructure, standing quietly among the trees."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Possible themes"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Communication across worlds.",
+                "Forgotten infrastructure.",
+                "Threshold objects.",
+                "The forest beginning to reveal itself."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "23-00-jihanki-in-the-darkness",
+          "title": "23:00 — Jihanki in the Darkness",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Later that night we came across more vending machines standing alone in total darkness. Their glow transformed the surrounding landscape completely."
+            },
+            {
+              "type": "paragraph",
+              "text": "This became one of the project's first conceptual turning points: the jihanki itself could be interpreted as a supernatural entity."
+            },
+            {
+              "type": "paragraph",
+              "text": "Julia remembered an old poem, **“Hibangana”**, about the red spider lily, and decided to find the original text and create a song based on it. White lilies were also growing freely along the roads, giving the night air a strong fragrance."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Possible themes"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Vending machines as contemporary yōkai.",
+                "Islands of light.",
+                "Autonomous presences in the night landscape.",
+                "Flowers, especially lilies."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "00-39-first-communal-washing-room-encounter",
+          "title": "00:39 — First Communal Washing Room Encounter",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Encounter with an enormous spider and cricket."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Possible themes"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Insects as night guardians.",
+                "Telephone booth with strange sounds as a portal."
+              ]
+            },
+            {
+              "type": "divider"
+            },
+            {
+              "type": "paragraph",
+              "text": "**Project turning point:** ordinary infrastructure began to behave like a cast of entities rather than background scenery."
+            }
+          ]
+        },
+        {
+          "id": "later-development-gonshan-higanbana-6-8-august",
+          "title": "Later development — GONSHAN / Higanbana (6–8 August)",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The red spider lily thread did not end with the first night walk. In messages from 6 August, Julia returned to the poem and shared its Japanese text alongside a Russian reading. Visual references for the flower followed. On 7–8 August, the chat records vocal takes, caption/subtitle material and UST project files being exchanged."
+            },
+            {
+              "type": "paragraph",
+              "text": "This is the production trail behind the existing archive work **GONSHAN — 彼岸花 / Higanbana**: a remembered poem became a shared vocal and visual project during the residency. The messages support an active development phase, but do not establish a precise completion or release date. The poem and lyrics are not reproduced here."
+            }
+          ]
+        },
+        {
+          "id": "expedition-overview",
+          "title": "Expedition note — Expedition note",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "**Date:** 2026-07-22  \n**Location:** Kawaguchiko / Saiko  \n**Type:** Expedition note  \n**Tags:** tunnels, jihanki, telephone booth, deer, infrastructure"
+            }
+          ]
+        },
+        {
+          "id": "expedition-14-00-orientation",
+          "title": "Expedition note — 14:00 — Orientation",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Discussion with Koba-san about our plans."
+            }
+          ]
+        },
+        {
+          "id": "expedition-15-00-bicycle-ride",
+          "title": "Expedition note — 15:00 — Bicycle ride",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Exploration of tunnels and the discovery that every tunnel has its own name."
+            },
+            {
+              "type": "paragraph",
+              "text": "We also encountered several vending machines."
+            }
+          ]
+        },
+        {
+          "id": "expedition-20-55-lake-saiko",
+          "title": "Expedition note — 20:55 — Lake Saiko",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A long walk around the entire Lake Saiko."
+            },
+            {
+              "type": "paragraph",
+              "text": "Eerie empty roads."
+            },
+            {
+              "type": "paragraph",
+              "text": "More jihankis appeared on the way. They were not the same: different models, colours, sounds, goods and accepted money."
+            },
+            {
+              "type": "paragraph",
+              "text": "Inside the forest we discovered an old public telephone booth."
+            }
+          ]
+        },
+        {
+          "id": "expedition-possible-themes",
+          "title": "Expedition note — Possible themes",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Communication across worlds",
+                "Forgotten infrastructure",
+                "Threshold objects",
+                "Infrastructure becoming supernatural through isolation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-07-23",
+      "title": "The Local Map — 23 July 2026",
+      "documentType": "travel-diary",
+      "date": "2026-07-23",
+      "status": "source-derived",
+      "languages": [
+        "en"
+      ],
+      "projectId": "japan-expedition",
+      "recordIds": [
+        "daily-2026-07-23"
+      ],
+      "tags": [
+        "Japan",
+        "Saiko",
+        "Koba-san",
+        "map pins",
+        "Fujisan"
+      ],
+      "sourceDocuments": [
+        {
+          "path": "documents/notes/daily/2026-07-23.md",
+          "gitBlobSha": "e6dc2bac519a92070361ae2fce901cce2eff4052",
+          "role": "dated source-derived expedition chapter"
+        },
+        {
+          "path": "documents/notes/daily/2026-07-31-map-pins.md",
+          "gitBlobSha": "387806ad122c60d5e32a0637e1e878f3994a0999",
+          "role": "later place-reference register; original URLs and unresolved pins preserved"
+        }
+      ],
+      "sections": [
+        {
+          "id": "10-18-message-from-koba-san",
+          "title": "10:18 — Message from Koba-san",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "After discussing our plans, Koba-san sent a detailed guide to the Saiko area and surrounding places."
+            },
+            {
+              "type": "paragraph",
+              "text": "It was more than a tourist recommendation. It became the first real map of the landscape from someone who lived there. Until then, we had mostly stumbled upon vending machines in the dark, forgotten infrastructure, forest paths and strange encounters. Now we received a local person's interpretation of the mountain."
+            }
+          ]
+        },
+        {
+          "id": "recommended-places-around-saiko",
+          "title": "Recommended Places Around Saiko",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Iyashi no Sato"
+            },
+            {
+              "type": "paragraph",
+              "text": "A reconstructed traditional village on the opposite side of Lake Saiko. Koba-san emphasised traditional crafts, handmade objects and local culture."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Possible connection:**"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Preserved memory.",
+                "Artificial reconstruction of the past.",
+                "Whether tradition remains alive when recreated."
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Ryugu Cave"
+            },
+            {
+              "type": "paragraph",
+              "text": "A small and less famous cave near Saiko, recommended for its atmosphere and the small shrine dedicated to spring water flowing from the cave."
+            },
+            {
+              "type": "paragraph",
+              "text": "This became important because it represented a relationship with nature in which water sources, mountains, forests and natural formations can become objects of respect and worship."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Possible themes:**"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Natural places as living entities.",
+                "Water spirits.",
+                "Caves as entrances between worlds."
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Kitaguchi Hongu Fuji Sengen Shrine"
+            },
+            {
+              "type": "paragraph",
+              "text": "A major sacred place connected with Mt. Fuji worship. Koba-san offered to take us there together with the Fujisan Museum."
+            },
+            {
+              "type": "paragraph",
+              "text": "**Possible themes:**"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Fuji as a sacred mountain.",
+                "Pilgrimage.",
+                "Human relationships with landscape."
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Fujisan Museum"
+            },
+            {
+              "type": "paragraph",
+              "text": "A museum dedicated to the history of Mt. Fuji worship from the Yamanashi side. Koba-san noted that it did not focus heavily on yōkai, but thought we might appreciate its connection with animism and traditional views of nature."
+            },
+            {
+              "type": "paragraph",
+              "text": "This marked an important distinction: the project was not only about monsters or ghosts. It was gradually becoming about the Japanese idea that landscapes themselves can possess presence."
+            }
+          ]
+        },
+        {
+          "id": "koba-san-s-cultural-recommendations",
+          "title": "Koba-san's Cultural Recommendations",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Koba-san shared that as a child he loved *GeGeGe no Kitarō* and other anime about yōkai. As an adult his interests shifted toward modern Japanese ghost stories and horror films."
+            },
+            {
+              "type": "paragraph",
+              "text": "Recommendations included:"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "*Ju-On: Origins*",
+                "Modern Japanese ghost stories",
+                "*Pom Poko*",
+                "*Spirited Away*",
+                "*Hakaba Kitarō*",
+                "Films by Akio Jissoji, especially his feature films rather than his *Ultraman* work."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The physical guide to Saiko therefore became a cultural map of Japanese supernatural imagination as well."
+            },
+            {
+              "type": "divider"
+            },
+            {
+              "type": "paragraph",
+              "text": "**Archive status:** this file preserves the source document's observations and possible themes without turning the recommendations into claims about actual folklore."
+            }
+          ]
+        },
+        {
+          "id": "confirmed-visits-second-pass-correction",
+          "title": "Confirmed visits — second-pass correction",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The earlier version of this note preserved several entries from Koba-san's local guide as recommendations. The later editorial confirmation for this archive establishes that **Iyashi no Sato** and **Fujisan Museum** were visited during the trip. They should therefore appear in the Memory Map as visited places, not as unfulfilled suggestions."
+            },
+            {
+              "type": "paragraph",
+              "text": "The same confirmation establishes visits to **Kawaguchiko Music Forest Museum**, **Hard Off Kawaguchiko Store (ハードオフ河口湖店)** and **Nojima Fujiyoshida Store (ノジマ富士吉田店)**. The latter became an especially consequential stop: Eli's MacBook had failed during the Japan stay, so a **Lenovo IdeaPad Slim 5** was purchased there; Julia also bought a laptop. The Lenovo subsequently made it possible for Eli to complete *The Six Great Yōkai of Fuji* and *The Mountain Remembers* videos. This turns Nojima from a retail stop into part of the material history of the works preserved in this archive."
+            },
+            {
+              "type": "paragraph",
+              "text": "The archive distinguishes this confirmed visit history from the original date-stamped chat, where some of these places first appear as pins or suggestions. The correction is an explicit first-person confirmation from the travellers, not an inference from a map link."
+            }
+          ]
+        },
+        {
+          "id": "geographic-source-pins",
+          "title": "Geographic source pins",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The guide and chat contain direct map pins for several local places. Preserve the original links as external references rather than replacing them with guessed coordinates:"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Iyashi no Sato — <https://maps.app.goo.gl/PpFDtRPYaYdSCYjQ9>",
+                "Ryugu Cave — <https://maps.app.goo.gl/kDepTqim3VRiKg1c8>",
+                "Kitaguchi Hongu Fuji Sengen Shrine — <https://maps.app.goo.gl/u8iXfSBv5e1FHRNA7>",
+                "Fujisan Museum — <https://maps.app.goo.gl/3hBBwXbYHGsHksJZ7>"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Additional local pins shared in the chat are also valid visit references according to the travellers' correction. Their named identities should remain unresolved until the actual pin destinations are checked; do not invent labels for them."
+            }
+          ]
+        },
+        {
+          "id": "a-later-journey-with-koba-san-satyam-1-kamikuishiki",
+          "title": "A later journey with Koba-san — Satyam 1 / Kamikuishiki",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The local map Koba-san shared here became more than a set of recommendations. On 3 August, Koba-san drove us from the Saiko area to the former Kamikuishiki Aum compound, where we visited the memorial field associated with Satyam 1. The drive was about half an hour from where Takismana and I were living. The later account and historical correction are preserved in [3 August — The Hidden History Near Fuji](./2026-08-03.md)."
+            },
+            {
+              "type": "paragraph",
+              "text": "This is a guide-to-later-visit connection: the 23 July note records Koba-san's local guidance; the 3 August note records the subsequent visit. It is not a claim that every recommended place in this note was visited on the same day."
+            }
+          ]
+        },
+        {
+          "id": "map-pins-overview",
+          "title": "Map-pin register — Map-pin register",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "This register preserves named stops established during the journey. A few early references do not carry enough context to identify a precise destination; those remain unresolved rather than being assigned guessed names or coordinates."
+            }
+          ]
+        },
+        {
+          "id": "map-pins-confirmed-named-stops",
+          "title": "Map-pin register — Confirmed named stops",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Iyashi no Sato, Ryugu Cave, Kitaguchi Hongu Fuji Sengen Shrine, Fujisan Museum, Oishi Park and Lake Kawaguchi, Katori Jingu and Katori Station."
+            }
+          ]
+        },
+        {
+          "id": "map-pins-identification-policy",
+          "title": "Map-pin register — Identification policy",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Photographs are assigned to a place only when a visible sign, recognisable landmark, traveller confirmation or reliable place reference supports the identification. Regional context and thematic similarities are not treated as exact locations. Map positions remain schematic."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-07-24",
+      "title": "Tokyo / The Invisible City — 24 July 2026",
+      "documentType": "travel-diary",
+      "date": "2026-07-24",
+      "status": "source-derived",
+      "languages": [
+        "en"
+      ],
+      "projectId": "japan-expedition",
+      "recordIds": [
+        "daily-2026-07-24"
+      ],
+      "tags": [
+        "Japan",
+        "Tokyo",
+        "Akihabara",
+        "Aokigahara",
+        "Mount Fuji"
+      ],
+      "sourceDocuments": [
+        {
+          "path": "documents/notes/daily/2026-07-24.md",
+          "gitBlobSha": "0d707c43f6c8f0edf06817db1e287bf865e0e4ef",
+          "role": "dated source-derived expedition chapter"
+        }
+      ],
+      "sections": [
+        {
+          "id": "12-13-kawaguchiko-station",
+          "title": "12:13 — Kawaguchiko Station",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "We travelled to Kawaguchiko Station in the Fuji Five Lakes area. Again, the most catchy signs around the bus stop were jihankis. In daylight they looked kawaii, friendly and ordinary."
+            },
+            {
+              "type": "paragraph",
+              "text": "The personal Thursday ritual of drinking coffee with cinnamon continued, bringing a familiar habit into an unfamiliar environment."
+            }
+          ]
+        },
+        {
+          "id": "13-10-rental-car",
+          "title": "13:10 — Rental Car",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Julia rented a compact Honda for four days. The car transformed the scale of the expedition. Until then we had mainly explored by bicycle around Lake Saiko; now the Mount Fuji region, and eventually Tokyo, became accessible."
+            },
+            {
+              "type": "paragraph",
+              "text": "The car was simple and practical. Its fuel consumption was unexpectedly low, and the experience made Eli want to learn to drive."
+            },
+            {
+              "type": "paragraph",
+              "text": "Every road around Mount Fuji became a possible route."
+            }
+          ]
+        },
+        {
+          "id": "fuji-area-shrine-pilgrimage",
+          "title": "Fuji-area shrine pilgrimage",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The day gradually turned into an impromptu pilgrimage to several local Shinto shrines. After dark, reaching the summit of one surrounding mountain produced an intense feeling that was difficult to explain. Nothing supernatural happened, but the atmosphere felt as if the landscape had shifted into another dimension."
+            },
+            {
+              "type": "paragraph",
+              "text": "In retrospect, this was one of the first moments when the journey stopped feeling like tourism and started feeling like an expedition."
+            }
+          ]
+        },
+        {
+          "id": "13-55-first-exploration-of-aokigahara",
+          "title": "13:55 — First Exploration of Aokigahara",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "We visited Aokigahara Forest and its lava caves for the first time and explored two caves. They were impressive but crowded, making isolation difficult."
+            },
+            {
+              "type": "paragraph",
+              "text": "Before going deeper into the forest, an audio recorder was placed behind some trees. We walked further for about an hour. When we returned, the recorder had captured around an hour of uninterrupted forest ambience."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Themes"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Listening instead of observing.",
+                "The forest as an autonomous actor.",
+                "Delegating perception to machines."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "17-05-otsuka-and-the-beginning-of-the-concept",
+          "title": "17:05 — Otsuka and the Beginning of the Concept",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "We encountered vending machines carrying the name Otsuka. Initially we assumed Otsuka referred only to the company. Exploring further, we noticed nearby names: Otsuki, Mount Eboshidake, Yamanakaka, and Lake Motosuko."
+            },
+            {
+              "type": "paragraph",
+              "text": "This coincidence sparked one of the project's first major conceptual ideas:"
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "The Six Great Yōkai of Mount Fuji"
+            },
+            {
+              "type": "paragraph",
+              "text": "Instead of documenting isolated legends, we began imagining the Fuji region as a constellation of contemporary yōkai, each connected to a landscape, infrastructure or recurring encounter."
+            },
+            {
+              "type": "paragraph",
+              "text": "Lake Motosuko immediately stood out as a place worth revisiting."
+            },
+            {
+              "type": "paragraph",
+              "text": "**This was the first moment when the project transformed from documentation into mythology.**"
+            }
+          ]
+        },
+        {
+          "id": "18-09-lake-motosuko",
+          "title": "18:09 — Lake Motosuko",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "First visit to Lake Motosuko. After buying ice cream with zundamon-like filling, we spent the evening quietly on the lakeshore."
+            },
+            {
+              "type": "paragraph",
+              "text": "Unlike the intensity of Aokigahara, the lake felt calm."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Observations"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Evening light over the water.",
+                "Silence after a long day of movement.",
+                "Strong fatigue after the first days in Japan.",
+                "The lake remained in memory long after leaving."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "19-33-first-close-encounter-with-shiki",
+          "title": "19:33 — First Close Encounter with Shiki",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "On the road we had our first close meeting with Shiki, when we managed to look closely and make videos."
+            },
+            {
+              "type": "paragraph",
+              "text": "The encounter remained undefined, but significant enough to record. Rather than explaining it immediately, its meaning remained open."
+            }
+          ]
+        },
+        {
+          "id": "09-38-departure-for-tokyo",
+          "title": "09:38 — Departure for Tokyo",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The first road trip to Tokyo began. The transition from the forests around Mount Fuji to the metropolis became another threshold within the expedition."
+            }
+          ]
+        },
+        {
+          "id": "12-06-entering-tokyo",
+          "title": "12:06 — Entering Tokyo",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Mountains, forests and lakes gradually gave way to dense urban infrastructure."
+            }
+          ]
+        },
+        {
+          "id": "12-20-arrival",
+          "title": "12:20 — Arrival",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "We parked the car using a difficult parking system; a man on a motorbike helped us. We stopped at McDonald's and entered Tokyo's dense metro system."
+            },
+            {
+              "type": "paragraph",
+              "text": "Japanese McDonald's discoveries included ShakaChiki chicken and edamame salad."
+            }
+          ]
+        },
+        {
+          "id": "14-45-akihabara",
+          "title": "14:45 — Akihabara",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Akihabara felt overwhelmingly geared toward tourists and surprisingly disconnected from what we had been searching for. We acquired:"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "High-quality headphones.",
+                "A Hatsune Miku figure.",
+                "A trackball."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The Miku figure echoed the image that welcomed us at Haneda: a digital presence had crossed from the screen into the journey."
+            }
+          ]
+        },
+        {
+          "id": "18-05-searching-for-the-invisible-akihabara",
+          "title": "18:05 — Searching for the Invisible Akihabara",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "We searched for independent music releases, obscure electronics, synthesizers and dōjin music. Instead we repeatedly encountered anime merchandise, figurines, games and dōjinshi."
+            },
+            {
+              "type": "paragraph",
+              "text": "The word 同人 (dōjin) was repeatedly understood as 同人誌 (dōjinshi), so we began asking for **同人の音楽** or **自分出版**."
+            },
+            {
+              "type": "paragraph",
+              "text": "The district had become overwhelmingly mainstream. Despite being associated internationally with otaku culture and electronics, we did not find the musical underground we had imagined."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Observations"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Expectation collided with reality.",
+                "The underground remained hidden.",
+                "Language became an obstacle.",
+                "Absence proved more meaningful than discovery.",
+                "The invisible underground.",
+                "The disappearance of cultural spaces."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "18-30-dreamtonics-headquarters",
+          "title": "18:30 — Dreamtonics Headquarters",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "We visited Dreamtonics headquarters. Eli gave a speech and obtained a pair of Miku glasses, which unexpectedly became part of his visual identity."
+            },
+            {
+              "type": "paragraph",
+              "text": "A digital character had crossed from the screen into the physical journey itself."
+            }
+          ]
+        },
+        {
+          "id": "22-40-03-00-return-to-saikoneon",
+          "title": "22:40–03:00 — Return to Saikoneon",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The return from Tokyo began smoothly. We found a free road to drive without payment. Miku's figure was on the car's front panel."
+            },
+            {
+              "type": "paragraph",
+              "text": "Julia noticed that leaving Tokyo's districts and suburbs felt like leaving endless loops: every quarter looked similar to another and seemed never to end. From this point, the song **“Looping rooms”** became a symbol of leaving Tokyo."
+            },
+            {
+              "type": "paragraph",
+              "text": "After leaving the Tokyo districts, the road looked strangely game-like. Eli remembered having played a computer game with a similar road. The feeling of being inside a game became a recurring sensation during the trip."
+            },
+            {
+              "type": "paragraph",
+              "text": "Later Eli developed a strong headache and fever and, while fever-talking, mentioned yōkai and ways of communicating with them. Julia reached Saikoneon extremely tired and running on adrenaline."
+            },
+            {
+              "type": "divider"
+            },
+            {
+              "type": "paragraph",
+              "text": "**Project shift:** the journey began connecting physical landscape, digital spirits, infrastructure and the feeling of navigating a game."
+            }
+          ]
+        },
+        {
+          "id": "addition-5-photographic-cross-references",
+          "title": "Addition_5 photographic cross-references",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The traveller confirms that `addition_5 (22).jpg`, showing a Bamiyan restaurant sign, was photographed somewhere on the first journey from Kawaguchiko to Tokyo. The exact branch and road position remain unknown, so it is connected only to this broad travel sequence."
+            },
+            {
+              "type": "paragraph",
+              "text": "`addition_5 (42).jpg` is confirmed as **Akihabara, Tokyo**. This strengthens the existing Akihabara section of the day's account without assigning the other retail / street photographs in Addition_5 to the same district."
+            },
+            {
+              "type": "paragraph",
+              "text": "`addition_5 (2).jpg` is a misty lake panorama that the traveller tentatively remembers as possibly Lake Motosu. That identification remains uncertain and is not added as a confirmed photo location."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
