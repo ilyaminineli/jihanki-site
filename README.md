@@ -12,7 +12,7 @@ The repository is the source archive. The vending machine is the way visitors en
 
 ## What the site contains
 
-- A fixed-coordinate, responsive vending-machine interface (429 × 932 design space) with eight physical archive selectors.
+- A fixed-coordinate, responsive vending-machine interface (904 × 1656 design space) with eight physical archive selectors.
 - A catalogue of texts, photographs, video, UTAU voicebanks, music, field recordings, notes and performances.
 - Credit-based dispensing, stock states and browser-local transaction receipts.
 - A searchable archive with typed relationships between works, people, photographs, notes and places.
