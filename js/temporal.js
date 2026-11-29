@@ -1,5 +1,4 @@
-/* M50 — Temporal archive.
-   Static catalogue + visitor-local clock. No requests, cookies or persistent visitor state. */
+/* Chronology index. Static catalogue and visitor-local clock; no visitor state is transmitted or persisted. */
 (function () {
   "use strict";
 
