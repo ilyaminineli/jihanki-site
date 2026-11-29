@@ -133,7 +133,7 @@ const screen = document.getElementById("screen-content");
       transaction = '<button type="button" data-action="' + action + '">' + label + '</button>';
     }
     const dossier = item.projectPath
-      ? '<a class="markdown-link" href="' + esc(item.projectPath) + '" target="_blank" rel="noopener noreferrer">OPEN PROJECT DOSSIER ↗</a>'
+      ? '<a class="markdown-link" href="' + esc(item.projectPath) + '" target="_blank" rel="noopener noreferrer">OPEN PROJECT DOSSIER</a>'
       : "";
     const kept = window.JIHANKI_MUSEUM?.isKept(item.id) || false;
     const shelves = window.JIHANKI_MUSEUM?.shelves() || [];
@@ -149,7 +149,7 @@ const screen = document.getElementById("screen-content");
         ? "KEPT WORKS ARE BOOKMARKS. SHELVES ARE NAMED GROUPS YOU CURATE YOURSELF. ADDING A WORK TO A SHELF DOES NOT SPEND CREDITS."
         : "KEPT WORKS ARE BOOKMARKS. TO CREATE A NAMED GROUP, OPEN MY COLLECTION / SHELVES FIRST. SHELVES DO NOT SPEND CREDITS.") +
       '</p></div>' : "";
-    const returnToMuseum = currentView === "museum" ? '<button type="button" data-return-museum>← RETURN TO MY MUSEUM</button>' : "";
+    const returnToMuseum = currentView === "museum" ? '<button type="button" data-return-museum>RETURN TO MY MUSEUM</button>' : "";
     actions.innerHTML = '<span class="artifact-credit-status">CREDIT BALANCE / ' + credits + '</span>' + transaction + dossier + museumTools + returnToMuseum;
   }
   function artifactFeedback(message) {
@@ -166,7 +166,7 @@ const screen = document.getElementById("screen-content");
   }
   function showInteractionFeedback(title, subtitle, footer) {
     if (artifact.classList.contains("open")) {
-      artifactFeedback([title, subtitle, footer].filter(Boolean).join(" — "));
+      artifactFeedback([title, subtitle, footer].filter(Boolean).join(". "));
       updateArtifactActions();
       return;
     }
@@ -178,7 +178,7 @@ const screen = document.getElementById("screen-content");
     const feedbackInArtifact = source === "artifact" || artifact.classList.contains("open");
     if (credits >= interactionModel.LIMITS.credits) {
       applyTransition("INSERT_CREDIT", { source: source || "physical" });
-      if (feedbackInArtifact) artifactFeedback("CREDIT LIMIT REACHED — DISPENSE A MEMORY FIRST");
+      if (feedbackInArtifact) artifactFeedback("CREDIT LIMIT REACHED. DISPENSE A MEMORY FIRST");
       else showMessage("CREDIT LIMIT", "MAXIMUM 9 CREDITS", "DISPENSE A MEMORY FIRST");
       updateArtifactActions();
       window.JIHANKI_EVENTS.record("coin-rejected", { credits, reason: "credit-limit", source: source || "physical" });
@@ -190,10 +190,10 @@ const screen = document.getElementById("screen-content");
     updateCreditDisplay();
     window.JIHANKI_AUDIO.setState("dispensing", 850);
     if (Date.now() < serviceArmedUntil) {
-      if (feedbackInArtifact) artifactFeedback("SERVICE SEQUENCE READY — HOLD MEMORY / PICK UP");
+      if (feedbackInArtifact) artifactFeedback("SERVICE SEQUENCE READY. HOLD MEMORY / PICK UP");
       else showMessage("SERVICE SEQUENCE READY", "HOLD MEMORY / PICK UP", "INTERNAL SERVICE");
     } else if (feedbackInArtifact) {
-      artifactFeedback("COIN ACCEPTED — " + credits + " CREDIT" + (credits === 1 ? "" : "S") + " AVAILABLE");
+      artifactFeedback("COIN ACCEPTED / " + credits + " CREDIT" + (credits === 1 ? "" : "S") + " AVAILABLE");
       updateArtifactActions();
     } else {
       showMessage("COIN ACCEPTED", credits + " CREDIT" + (credits === 1 ? "" : "S"), "PICK UP TO DISPENSE A MEMORY");
@@ -243,20 +243,21 @@ const screen = document.getElementById("screen-content");
     const collectionCount = window.JIHANKI_COLLECTION.count();
     const rotation = window.JIHANKI_ROTATION.current();
     const soundMuted = window.JIHANKI_AUDIO.isMuted();
-    const soundLabel = soundMuted ? "SOUND / OFF" : "SOUND / ON";
+    const soundLabel = soundMuted ? "SOUND OFF" : "SOUND ON";
     const machineLine = window.JIHANKI_QUIET_SIGNALS?.homeLine() || window.JIHANKI_PERSONALITY?.homeLine() || "SELECT A MEMORY";
     screen.innerHTML = '<div class="boot home-boot"><div class="home-wordmark-stack"><div class="boot-japanese">自販機</div><div class="boot-title">JIHANKI</div><div class="boot-subtitle">MEMORY ARCHIVE</div></div><div class="boot-loading">' + esc(machineLine) + '</div>' +
-      '<div class="home-primary"><button type="button" data-home-action="installation">ENTER SOUND LAB ↗</button></div>' +
-      '<div class="home-actions">' +
-      '<button type="button" data-home-action="collection">COLLECTION / ' + collectionCount + '</button>' +
-      '<button type="button" data-home-action="map">MEMORY MAP</button>' +
+      '<div class="home-primary">' +
       '<button type="button" data-home-action="search">SEARCH</button>' +
-      '<button type="button" class="home-audio" data-home-action="audio" aria-label="Toggle background ambience and vending-machine sound effects" aria-pressed="' + (!soundMuted) + '">' + soundLabel + '</button></div>' +
-      '<div class="home-archive-tools"><span>ARCHIVE</span>' +
-      '<button type="button" data-home-action="rotation">ROTATION / ' + rotation.items.length + '</button>' +
-      '<button type="button" data-home-action="temporal">CHRONOLOGY</button>' +
+      '<button type="button" data-home-action="map">MEMORY MAP</button>' +
+      '<button type="button" data-home-action="temporal">CHRONOLOGY</button></div>' +
+      '<div class="home-actions">' +
+      '<button type="button" data-home-action="collection">MY COLLECTION / ' + collectionCount + '</button>' +
+      '<button type="button" data-home-action="rotation">DAILY ROTATION / ' + rotation.items.length + '</button>' +
+      '<button type="button" data-home-action="installation">SOUND LAB</button></div>' +
+      '<div class="home-archive-tools"><span>MACHINE</span>' +
+      '<button type="button" class="home-audio" data-home-action="audio" aria-label="Toggle background ambience and vending-machine sound effects" aria-pressed="' + (!soundMuted) + '">' + soundLabel + '</button>' +
       '</div></div>';
-    announce("JIHANKI home. Sound Lab, collection, memory map, search and archive chronology. " + collectionCount + " collected works. " + machineLine);
+    announce("JIHANKI home. Search, memory map and chronology are the main archive discovery routes. Collection, daily rotation and Sound Lab are available as supporting experiences. " + collectionCount + " collected works. " + machineLine);
   }
   function showMessage(title, subtitle, footer) {
     const creditFeedback = title === "COIN ACCEPTED" ? "accepted" :
@@ -315,7 +316,7 @@ const screen = document.getElementById("screen-content");
   }
   function mapReturnMarkup() {
     return mapReturnContext
-      ? '<div class="map-expedition-return"><button type="button" data-return-map>← BACK TO MAP / EXPEDITION</button></div>'
+      ? '<div class="map-expedition-return"><button type="button" data-return-map>BACK TO MAP / EXPEDITION</button></div>'
       : "";
   }
   function returnToMap() {
@@ -327,7 +328,7 @@ const screen = document.getElementById("screen-content");
   function openArchaeology(item) {
     if (!item) return;
     openSystemPanel("MEMORY ARCHAEOLOGY", '<div class="exploration-return"><button type="button" data-panel-back="' + esc(item.id) +
-      '">← RETURN TO MEMORY</button></div>' + window.JIHANKI_DISCOVERY.renderGraph(item.id));
+      '">RETURN TO MEMORY</button></div>' + window.JIHANKI_DISCOVERY.renderGraph(item.id));
   }
   function openSoundscape() {
     openSystemPanel("SOUND LAB", window.JIHANKI_SOUNDSCAPE.render(), "reading");
@@ -713,7 +714,7 @@ const screen = document.getElementById("screen-content");
       const object = window.JIHANKI_COLLECTION.objectFor(entry.record.id), item = entry.item;
       return '<button class="archive-item museum-record" type="button" data-museum-open="' + esc(item.id) + '"><span class="museum-record-number">' +
         String(index + 1).padStart(2, "0") + '</span><span class="museum-record-title">' + esc(item.title || "UNTITLED") + '</span>' +
-        '<span class="collection-count">×' + Number(entry.record.purchaseCount || 1) + '</span><small>' + esc(item.date || "UNDATED") + ' / ' +
+        '<span class="collection-count">x' + Number(entry.record.purchaseCount || 1) + '</span><small>' + esc(item.date || "UNDATED") + ' / ' +
         esc(item.machineCategory || item.category || item.type || "ARCHIVE") + (object ? ' / OBJECT ' + esc(object.serial) : "") + '</small></button>';
     }).join("") || '<div class="collection-empty museum-empty">NO WORKS MATCH THIS VIEW.</div>';
   }
@@ -779,7 +780,7 @@ const screen = document.getElementById("screen-content");
         (shelves.length ? shelves.map(shelf => {
           const items = shelf.itemIds.map(id => byId(id)).filter(Boolean);
           return '<section class="museum-shelf"><header><div><strong>' + esc(shelf.name) + '</strong><small>' + items.length + ' WORKS</small></div>' +
-            '<button type="button" data-museum-delete-shelf="' + esc(shelf.id) + '" aria-label="Delete shelf ' + esc(shelf.name) + '">×</button></header>' +
+            '<button type="button" data-museum-delete-shelf="' + esc(shelf.id) + '" aria-label="Delete shelf ' + esc(shelf.name) + '">REMOVE</button></header>' +
             (items.length ? items.map(item => '<div class="museum-shelf-item"><button type="button" data-museum-open="' + esc(item.id) + '">' + esc(item.title) + '</button>' +
               '<button type="button" data-museum-remove-shelf-item="' + esc(shelf.id) + '" data-museum-remove-id="' + esc(item.id) + '" aria-label="Remove ' + esc(item.title) + ' from shelf">−</button></div>').join("") :
               '<p class="museum-shelf-empty">EMPTY SHELF / ADD WORKS FROM THEIR MEMORY VIEW</p>') +
