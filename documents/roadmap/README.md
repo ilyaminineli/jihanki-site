@@ -35,6 +35,18 @@ The current interface refinement is [M73 — Home and Chronology Clarity](./M73-
 | --- | --- | --- |
 | [M73](./M73-HOME-AND-CHRONOLOGY-CLARITY.md) | Sound access, home navigation and chronology clarity | Implemented; CI passed, physical-device review remains |
 
+## M74 — Visual identity and repository refinement
+
+The current programme is [M74 — Visual Identity and Repository Refinement](./M74-VISUAL-IDENTITY-AND-REPOSITORY-REFINEMENT.md). It continues the physical archive redesign without changing the cabinet artwork or its fixed geometry.
+
+| Phase | Focus | Current state |
+| --- | --- | --- |
+| 1 | Visual identity | Implemented in the redesign branch; physical-device review remains |
+| 2 | Interface hierarchy | Core navigation and Collection hierarchy refined |
+| 3 | CSS and JavaScript cleanup | Stylesheet modules separated; regression checks added; deeper review ongoing |
+| 4 | Documentation | README, design, architecture and research material reorganised |
+| 5 | Quality verification | Automated checks added; desktop/mobile device testing remains |
+
 ## Current priorities
 
 The completed feature set should now be treated as a maintenance and archive-quality baseline rather than an invitation to add more mechanics automatically.
