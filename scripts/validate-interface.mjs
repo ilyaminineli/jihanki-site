@@ -150,6 +150,20 @@ const artifactVideo = blockFor(archiveCss, "#artifact-body video.artifact-video 
 if (/filter:\s*grayscale/.test(artifactVideo)) issues.push("Archive video must retain its source colour.");
 if (/box-shadow\s*:|gradient\s*\(/.test(mapCss)) issues.push("Memory Map should use the geographic source artwork, not glow or gradient decoration.");
 
+const artifactWindow = blockFor(shellCss, ".artifact-window {");
+if (!artifactWindow.includes("100dvh") || !artifactWindow.includes("overscroll-behavior: contain")) {
+  issues.push("Artifact viewer must remain bounded by the dynamic viewport and contain its scroll.");
+}
+if (/max-height:\s*9[24]vh/.test(archiveCss)) issues.push("Artifact viewer must not rely on legacy fixed vh sizing on mobile.");
+const mapZoom = blockFor(mapCss, ".memory-map-panel .map-view-controls button {");
+requireText(mapZoom, /min-height:\s*44px/, "Map zoom controls must retain a 44px touch target.");
+requireText(mapZoom, /min-width:\s*44px/, "Map zoom controls must retain a 44px touch target.");
+const collectionTabs = blockFor(collectionCss, ".museum-tabs button {");
+requireText(collectionTabs, /min-height:\s*44px/, "Collection tabs must retain 44px touch targets.");
+const collectionMore = blockFor(collectionCss, ".museum-more-nav button {");
+requireText(collectionMore, /min-height:\s*44px/, "Collection More Views control must retain a 44px touch target.");
+
+
 const tabsStart = machine.indexOf("function museumTabMarkup(");
 const tabsEnd = machine.indexOf("function museumRender(", tabsStart);
 const tabsMarkup = tabsStart >= 0 && tabsEnd > tabsStart ? machine.slice(tabsStart, tabsEnd) : "";
