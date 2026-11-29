@@ -355,7 +355,8 @@ if (documentText) {
       requiredMapPlaces.forEach(place => {
         if (!japanTripPlaces.includes(place)) report("Japan-trip geography is missing canonical map place: " + place);
         if (!mapPositions[place]) report("Map coordinate is missing for named place: " + place);
-        if (!mapHtml.includes('aria-label="Open ' + place + ' archive location"')) {
+        const mapLabel = place.replaceAll("&", "&amp;");
+        if (!mapHtml.includes('aria-label="Open ' + mapLabel + ' archive location"')) {
           report("Map does not render a visible, labelled pin for place: " + place);
         }
       });
