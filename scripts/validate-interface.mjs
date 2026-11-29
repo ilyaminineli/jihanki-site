@@ -101,7 +101,7 @@ const artifactMedia = blockFor(archiveCss, "#artifact-body .artifact-media {");
 if (/filter:\s*grayscale/.test(artifactMedia)) issues.push("Archive artifact images must retain their source colour.");
 const artifactVideo = blockFor(archiveCss, "#artifact-body video.artifact-video {");
 if (/filter:\s*grayscale/.test(artifactVideo)) issues.push("Archive video must retain its source colour.");
-if (/box-shadow\\s*:|gradient\\s*\\(/.test(mapCss)) issues.push("Memory Map should use the geographic source artwork, not glow or gradient decoration.");
+if (/box-shadow\s*:|gradient\s*\(/.test(mapCss)) issues.push("Memory Map should use the geographic source artwork, not glow or gradient decoration.");
 
 const tabsStart = machine.indexOf("function museumTabMarkup(");
 const tabsEnd = machine.indexOf("function museumRender(", tabsStart);
