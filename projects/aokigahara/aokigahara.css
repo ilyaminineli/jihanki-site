@@ -41,9 +41,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(5, 5, 5, .92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 
@@ -58,21 +56,22 @@ a {
 
 .nav a {
   flex: 0 0 auto;
-  padding: 6px 9px;
-  border: 1px solid #222;
-  text-decoration: none;
+  padding: 6px 3px;
+  border: 0;
   color: var(--muted);
-  font-size: 11px;
-  letter-spacing: .08em;
-  transition: .15s;
+  font-size: 12px;
+  letter-spacing: .025em;
+  text-decoration: none;
+  transition: color .15s ease;
 }
 
 .nav a:hover,
 .nav a:focus-visible {
   color: #fff;
-  border-color: #555;
-  background: #101010;
+  background: transparent;
   outline: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .hero {
@@ -129,7 +128,7 @@ a {
 .meta div,
 .card {
   border: 1px solid var(--line);
-  background: linear-gradient(145deg, #0d0d0d, #070707);
+  background: var(--panel);
   padding: 14px;
 }
 
@@ -460,9 +459,7 @@ a {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--line);
-  box-shadow: 0 10px 32px rgba(0, 0, 0, .35);
-  filter: grayscale(.08) contrast(.97)
+  border: 0;
 }
 
 .release-cover figcaption {
