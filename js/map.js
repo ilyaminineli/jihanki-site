@@ -1,4 +1,4 @@
-/* Schematic geography and archive-memory network. Not a surveying or navigation map. */
+/* Schematic geography and archive network. */
 (function () {
   const esc = value => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
   const MAP_SURFACE = { width: 2800, height: 3305 };
@@ -153,9 +153,7 @@
       .map(edge => ({ from: edge.from, to: edge.to, kind: edge.kind, label: edge.label }));
   }
 
-  /* Geographic WGS84 anchors are projected onto the supplied Japan SVG. Labels move only to avoid collisions; hairline leaders retain the map position.
-     Pins keep their regional relationships but are separated by their real label
-     rectangles, not merely by their anchor points. */
+  /* Project WGS84 anchors onto the Japan SVG; declutter labels without moving markers. */
   function labelMetrics(name, count = 1) {
     const jp = subLabelFor(name) || name;
     const english = subLabelFor(name) ? name : "";
