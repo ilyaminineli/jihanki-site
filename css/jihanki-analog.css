@@ -780,26 +780,52 @@
 }
 
 
-/* Cabinet labels. IBM Plex Mono is an optional local face; the design stays usable
-   with the system monospace stack when it is not installed. */
+/* Landing cabinet geometry. The 904 × 1656 artboard is authoritative. */
 :root {
-  --jhk-font-interface: "IBM Plex Mono", "BIZ UDゴシック", "Yu Gothic", monospace;
+  --jhk-font-interface: "Cutive Mono", "Courier New", monospace;
+  --jhk-font-mono: "Cutive Mono", "Courier New", monospace;
 }
 html, body, button, input, select, textarea {
   font-family: var(--jhk-font-interface);
   font-kerning: normal;
   font-feature-settings: "kern" 1, "liga" 0;
 }
+
+/* The guide places the 899 × 1646 cabinet image at (3, 8) on the artboard. */
+#jihanki {
+  left: 3px;
+  top: 8px;
+  width: 899px;
+  height: 1646px;
+}
 #machine-image {
+  display: block;
+  width: 899px;
+  height: 1646px;
   object-fit: fill;
   image-rendering: auto;
 }
+
+/* The CRT is 553 × 435 on the artboard. Keep the old internal UI scale:
+   half-size layout coordinates, then zoom the complete screen content by 2. */
 #screen {
   left: 175px;
   top: 133px;
   width: 553px;
   height: 435px;
 }
+#screen-content {
+  width: 50%;
+  height: 50%;
+  padding: 5.5%;
+  zoom: 2;
+  transform-origin: top left;
+}
+#screen .credit-display {
+  zoom: 2;
+  font-family: var(--jhk-font-mono);
+}
+
 #products, #controls {
   width: 904px;
   height: 1656px;
@@ -811,7 +837,8 @@ html, body, button, input, select, textarea {
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  color: rgba(235,235,235,.76);
+  color: rgba(235,235,235,.82);
+  font-family: var(--jhk-font-mono);
   font-size: 15px;
   letter-spacing: .12em;
   text-shadow: 0 1px 4px rgba(0,0,0,.9);
@@ -829,10 +856,12 @@ html, body, button, input, select, textarea {
 #sound { left: 238px; top: 950px; }
 #text { left: 397px; top: 950px; }
 #other { left: 556px; top: 950px; }
+
 .machine-control {
   border: 0;
   background: transparent;
-  color: rgba(235,235,235,.78);
+  color: rgba(235,235,235,.82);
+  font-family: var(--jhk-font-mono);
   font-size: 14px;
   text-shadow: 0 1px 4px rgba(0,0,0,.9);
 }
@@ -856,15 +885,23 @@ html, body, button, input, select, textarea {
   border: 0;
   background: transparent;
   box-shadow: none;
+  font-family: var(--jhk-font-mono);
   font-size: 14px;
   letter-spacing: .14em;
-  color: rgba(220,220,220,.72);
+  color: rgba(220,220,220,.76);
 }
-#screen-content { padding: 5.5%; }
+#memory-button:hover,
+#memory-button:focus-visible {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: rgba(245,245,245,.9);
+}
 .boot-japanese { font-family: var(--jhk-font-japanese); }
 .boot-title { letter-spacing: .22em; }
 .boot-subtitle, .boot-loading { letter-spacing: .16em; }
 
+/* The machine texture already supplies the cabinet's contrast and depth. */
 @media (prefers-reduced-motion: reduce) {
   .boot, .boot-loading { animation: none !important; }
 }
