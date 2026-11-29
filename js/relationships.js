@@ -1,4 +1,4 @@
-/* M45 — Typed archive links, geographic relationships and chronological trails. */
+/* Typed archive links, geographic relationships and chronological trails. */
 (function () {
   const LINKS = {
     "mountain-remembers-mv": [
