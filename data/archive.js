@@ -840,13 +840,17 @@ const ARCHIVE = {
     },
     {
       "id": "photo-29",
-      "title": "The old shop counter",
+      "title": "The old shop counter — Kadoya Shoten (かどや商店)",
       "date": "2026",
       "type": "image",
       "category": "photo",
-      "group": "Unidentified shop interiors",
+      "group": "Kadoya Shoten / shop interior",
       "file": "media/photo/photos_from_japan/addition_1/addition_1 (6).jpg",
-      "description": "A crowded old-fashioned counter with a mechanical register, shelves and Japanese signs; the establishment is not identified."
+      "description": "The old-fashioned counter inside Kadoya Shoten (かどや商店), the same Nagahama shop identified in photo-183. The traveller confirms that the counter and the shop-front photograph belong to the same place.",
+      "metadata": {
+        "locations": ["Kadoya Shoten", "Nagahama", "Fujikawaguchiko", "Yamanashi"],
+        "related": ["person-miura-masashige", "photo-183", "dance-2"]
+      }
     },
     {
       "id": "photo-30",
@@ -3423,7 +3427,7 @@ const ARCHIVE = {
           "Fujikawaguchiko",
           "Yamanashi"
         ],
-        "related": []
+        "related": ["person-miura-masashige", "photo-29", "dance-2"]
       }
     },
     {
@@ -5296,6 +5300,22 @@ const ARCHIVE = {
       }
     },
     {
+      "id": "person-miura-masashige",
+      "title": "三浦正重さん — かどや商店",
+      "date": "2026",
+      "type": "text",
+      "category": "notes",
+      "author": "archive",
+      "project": "japan-expedition",
+      "group": "PEOPLE / LOCAL CONNECTIONS",
+      "description": "A person memory connected to かどや商店 in Nagahama. The archive brings together the shop-front photograph, the old shop counter and Takismana’s Performance fragment 02, which was filmed at the same shop. The traveller remembers 三浦正重さん with gratitude for the poster, other presents and good memories from Japan.",
+      "file": "documents/notes/contacts/kadoya-shoten-miura.md",
+      "metadata": {
+        "locations": ["Kadoya Shoten", "Nagahama", "Fujikawaguchiko", "Yamanashi"],
+        "related": ["photo-183", "photo-29", "dance-2"]
+      }
+    },
+    {
       "id": "event-2026-08-15-nagahama-furusato-festival",
       "title": "NAGAHAMA FURUSATO FESTIVAL — 15 AUGUST 2026",
       "date": "2026-08-15",
@@ -5318,8 +5338,39 @@ const ARCHIVE = {
           "photo-180"
         ]
       }
-
-    }
+    },
+    {
+      "id": "takismana-katori",
+      "title": "KATORI — THE LAST DAY IN JAPAN",
+      "date": "2026",
+      "type": "text",
+      "category": "notes",
+      "author": "takismana",
+      "project": "japan-expedition",
+      "group": "TRAVEL ACCOUNTS / KATORI",
+      "description": "Takismana’s complete first-person account of the final day in Japan: the journey via Tokyo and Kashima to Katori Jingū, the return-ticket cash problem, the taxi to the airport and one last jihanki drink. The source does not give the exact date.",
+      "file": "documents/notes/takismana-katori.md",
+      "metadata": {
+        "locations": ["Lake Saiko", "Kawaguchiko", "Tokyo", "Kashima Jingū", "Katori Station", "Katori Jingu", "Katori"],
+        "related": ["photo-32", "photo-33", "photo-34", "photo-35", "photo-36", "photo-37", "photo-68", "photo-69", "photo-70", "photo-71", "photo-72", "photo-73", "photo-74", "photo-38", "photo-39", "photo-40", "photo-41"]
+      }
+    },
+    {
+      "id": "takismana-fujisan",
+      "title": "FUJISAN — THE 1 AUGUST CLIMB",
+      "date": "2026-08-01",
+      "type": "text",
+      "category": "notes",
+      "author": "takismana",
+      "project": "japan-expedition",
+      "group": "TRAVEL ACCOUNTS / MOUNT FUJI",
+      "description": "Takismana’s complete first-person account of the 1 August Mount Fuji climb: the approach from Fujikawaguchiko, the ascent, summit shrine and crater, difficult descent, return buses and Fuji-view McDonald’s stop.",
+      "file": "documents/notes/takismana-fujisan.md",
+      "metadata": {
+        "locations": ["Fujikawaguchiko", "Mount Fuji", "Yamanashi"],
+        "related": ["daily-2026-08-01", "photo-141", "photo-145", "photo-146", "photo-104", "photo-121", "photo-122", "photo-123", "photo-169"]
+      }
+    },
   ],
   "text": [
     {
@@ -5375,9 +5426,13 @@ const ARCHIVE = {
       "type": "video",
       "category": "performance",
       "author": "takismana",
-      "group": "DANCE / MOVEMENT STUDIES",
+      "group": "KADOYA SHOTEN / PERFORMANCE",
       "file": "media/video/julia_dances/julia_dance_2.mp4",
-      "description": "A short performance fragment from the Japan trip. Individual location and context are left open until the clip is reviewed."
+      "description": "A short performance by Takismana filmed inside Kadoya Shoten (かどや商店) in Nagahama. The traveller confirms that the performance was recorded at the same shop as the exterior photograph and the old shop counter.",
+      "metadata": {
+        "locations": ["Kadoya Shoten", "Nagahama", "Fujikawaguchiko", "Yamanashi"],
+        "related": ["person-miura-masashige", "photo-183", "photo-29"]
+      }
     },
     {
       "id": "dance-3",
