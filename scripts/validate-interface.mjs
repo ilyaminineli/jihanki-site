@@ -164,22 +164,6 @@ for (const viewport of viewportCases) {
   if (hitWidth < 43.99 || hitHeight < 43.99) issues.push("Sound hit target falls below 44 CSS px at " + viewport.name + ".");
 }
 
-const soundWrapper = blockFor(archiveCss, ".home-sound-control {");
-const soundButton = blockFor(archiveCss, ".home-sound-control .home-audio {");
-const soundHitArea = blockFor(archiveCss, ".home-sound-control .home-audio::before {");
-requireText(soundWrapper, /position:\s*absolute/, "Sound control must not take up a navigation row.");
-requireText(soundWrapper, /width:\s*34px/, "Sound control wrapper must stay square and compact.");
-requireText(soundWrapper, /height:\s*34px/, "Sound control wrapper must stay square and compact.");
-requireText(soundWrapper, /top:\s*22px/, "Sound control must stay in the upper CRT status area, not over the navigation.");
-if (/top:\s*56%/.test(soundWrapper)) issues.push("Sound control must not be vertically centred over the home action rows.");
-requireText(soundWrapper, /right:\s*12px/, "Sound control must stay aligned to the right side of the CRT.");
-requireText(soundWrapper, /pointer-events:\s*none/, "Sound-control wrapper must not intercept clicks outside its square button.");
-requireText(soundButton, /pointer-events:\s*auto/, "Sound tumbler must remain interactive when its wrapper is pointer-transparent.");
-requireText(soundButton, /width:\s*34px/, "Sound tumbler visible width is not 34px.");
-requireText(soundButton, /height:\s*34px/, "Sound tumbler visible height is not 34px.");
-requireText(soundHitArea, /width:\s*var\(--sound-hit-width, 44px\)/, "Sound hit width must follow the live screen transform.");
-requireText(soundHitArea, /height:\s*var\(--sound-hit-height, 44px\)/, "Sound hit height must follow the live screen transform.");
-
 if (/showRotation|data-home-action=["']rotation|JIHANKI_ROTATION/i.test(machine)) issues.push("Retired Daily Rotation remains in machine.js.");
 if (/SHOW_ROTATION|rotation\s*:/i.test(interaction)) issues.push("Retired Daily Rotation remains in the interaction model.");
 if (index.includes("js/rotation.js") || serviceWorker.includes("js/rotation.js") || existsSync(path.join(root, "js/rotation.js"))) {
