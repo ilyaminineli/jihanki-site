@@ -108,9 +108,7 @@ const screen = document.getElementById("screen-content");
       return;
     }
 
-    // A coin/limit message is no longer a live description of the machine
-    // once a purchase or refund changes the transaction state. Keep the CRT
-    // balance in step with the token counter instead of leaving a stale snapshot.
+    // Keep the credit message synchronized with the current transaction state.
     title.textContent = "CREDIT BALANCE";
     subtitle.textContent = displayedCredits + " / " + limit + " CREDITS";
     footer.textContent = displayedCredits > 0
@@ -634,8 +632,7 @@ const screen = document.getElementById("screen-content");
   }
 
   function dispense() {
-    // Explicitly selected catalogue items are purchased as selected.
-    // The physical PICK UP button with no selection chooses a fresh random memory.
+    // A selected record is dispensed as-is; otherwise PICK UP chooses an available record.
     if (selectedId && currentView !== "idle" && activeArtifact?.item?.id === selectedId) {
       const selected = allItems().find(item => String(item.id) === String(selectedId));
       if (selected) { purchase(selected); return; }
