@@ -19,8 +19,8 @@
     <meta property="og:image" content="https://ilyaminineli.github.io/jihanki-site/assets/jihanki_main.png">
     <meta property="og:image:secure_url" content="https://ilyaminineli.github.io/jihanki-site/assets/jihanki_main.png">
     <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="927">
-    <meta property="og:image:height" content="1698">
+    <meta property="og:image:width" content="899">
+    <meta property="og:image:height" content="1646">
     <meta property="og:image:alt"
         content="JIHANKI, an interactive memory archive presented as a Japanese vending machine.">
 
@@ -48,6 +48,10 @@
             } catch (_) {}
         })();
     </script>>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&display=swap" rel="stylesheet">
 
     <title>自販機 — JIHANKI</title>
 
@@ -99,17 +103,17 @@
 
         #jihanki {
             position: absolute;
-            left: 0;
-            top: 0;
-            width: 904px;
-            height: 1656px;
+            left: 3px;
+            top: 8px;
+            width: 899px;
+            height: 1646px;
             z-index: 1;
         }
 
         #machine-image {
             display: block;
-            width: 904px;
-            height: 1656px;
+            width: 899px;
+            height: 1646px;
             user-select: none;
             pointer-events: none;
         }
@@ -750,7 +754,7 @@
 
         <!-- Physical machine -->
         <div id="jihanki">
-            <img id="machine-image" src="assets/jihanki_main.png" width="904" height="1656" alt="JIHANKI memory vending machine" draggable="false">
+            <img id="machine-image" src="assets/jihanki_main.png" width="899" height="1646" alt="JIHANKI memory vending machine" draggable="false">
         </div>
 
         <!-- CRT -->
