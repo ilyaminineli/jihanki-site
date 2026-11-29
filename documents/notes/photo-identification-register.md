@@ -174,22 +174,17 @@ The following photographs are now described and grouped, but not assigned a spec
 - The 20 July map pins: twelve original short Google Maps links remain individually preserved in the map register but the source export contains no place-name captions for them.
 - The 2 August fireworks / Hanabi experience remains a confirmed event chapter, but no photograph or source currently establishes the exact festival or venue.
 
-## Editorial next steps
+## Identification standard
 
-1. Keep the named place records and photo-to-photo links added in `data/archive.js`.
-2. Use the new named locations in `js/geography.js` and the schematic map positions in `js/map.js`.
-3. Preserve unresolved candidates as grouped photographs, not false location pins.
-4. Revisit the castle, harbour, industrial waterfront, sightseeing-boat landing, ridge lookout, and twelve unlabeled map pins only when a better date, photo, itinerary line, or original Google Maps destination is available.
-
-This register is a source-aware identification layer, not a claim that every photograph has a verified GPS location. It should be updated when the original travellers confirm a provisional match.
+Keep confirmed places and relationships linked to their source records. Leave regional and unresolved locations approximate. Update this register only when new evidence or traveller confirmation changes an identification.
 
 
-## Supplemental photo review and memory prompts
+## Supplemental photo review
 
-The 32 images in `addition_3` remain indexed as `photo-141`–`photo-172`; the 30 images in `addition_4` are now indexed as `photo-173`–`photo-202`. The archive contains 202 unique Japan photo records across 203 source files. The source-aware addition_3 identifications and the filename inventory of unresolved questions are maintained separately:
+The `addition_3` images are indexed as `photo-141`–`photo-172`; `addition_4` as `photo-173`–`photo-202`. The archive contains 202 unique Japan photo records across 203 source files. The source-aware addition_3 identifications and the filename inventory of unresolved questions are maintained separately:
 
 - [Addition_3 photo intake and identification](../research/photo-intake/photo-intake-2026-11-27.md)
-- [Filename-based photo memory prompts](../research/photo-identification/photo-memory-prompts-2026-11-27.md)
+- [Unresolved photo identifications](../research/photo-identification/unresolved-photo-identifications-2026-11-27.md)
 
 Cross-collection recheck:
 - `photo-137` (`taki_photos (62).png`) is now a strong visual match to Genko-an’s paired round and square windows.
@@ -200,9 +195,9 @@ Cross-collection recheck:
 
 The `addition_3` folder is now represented by `photo-141`–`photo-172`. All 32 source files have Git blob fingerprints distinct from the existing manifest.
 
-Confirmed or strongly identifiable places include Fujisan Dragon Tower / Tagonoura Minato Park (`photo-147`–`photo-148`), Kinkaku-ji (`photo-150`), Genko-an (`photo-151`–`photo-153`), PICA Fuji Saiko (`photo-154`), Sumida Ward / Tokyo (`photo-157`) and Tokyo Skytree (`photo-158`), Japan Kanji Museum & Library (`photo-166`), and Ueno Castle at night (`photo-167`, `photo-172`). The McDonald’s with a Mount Fuji view is `photo-169`, but the branch is unknown.
+Confirmed or strongly identifiable places include Fujisan Dragon Tower / Tagonoura Minato Park (`photo-147`–`photo-148`), Kinkaku-ji (`photo-150`), Genko-an (`photo-151`–`photo-153`), PICA Fuji Saiko (`photo-154`), Sumida Ward / Tokyo (`photo-157`) and Tokyo Skytree (`photo-158`), Japan Kanji Museum & Library (`photo-166`), and Ueno Castle at night (`photo-167`, `photo-172`). The Mount Fuji-view McDonald’s photograph is `photo-169`, later confirmed as McDonald’s 139 Fujiyoshida.
 
-The Yamanashi forest marker (`photo-160`) bears the words 環境庁 (Environment Agency) and 山梨県 (Yamanashi Prefecture). The separate sign in `photo-162` names 横沢砂防堰堤 (Yokosawa Sabo Erosion-Control Structure) and Yamanashi Prefecture’s Tsuru Construction Office. The inscribed stone and reservoir remain unidentified. The foggy lookout (`photo-170`–`photo-171`) is not assigned to Gokodai or Koyodai; the shrine approach, traditional roofed building, night torii and several urban infrastructure images also retain explicit uncertainty.
+The Yamanashi forest marker (`photo-160`) bears the words 環境庁 (Environment Agency) and 山梨県 (Yamanashi Prefecture). The separate sign in `photo-162` names 横沢砂防堰堤 (Yokosawa Sabo Erosion-Control Structure) and Yamanashi Prefecture’s Tsuru Construction Office. The inscribed stone and reservoir remain unidentified. The foggy lookout (`photo-170`–`photo-171`) was later confirmed as Gokodai / Mount Ashiwada; the shrine approach, traditional roofed building, night torii and several urban infrastructure images also retain explicit uncertainty.
 
 The earlier “room of game memories” record (`photo-22`) is corrected to **Banbutsu Sōzō-bō**, the Kyoto shop 万物創造房. It is not a nostalgic-toys museum.
 
@@ -239,14 +234,14 @@ The `addition_4` folder is indexed as `photo-173`–`photo-202`. The batch adds 
 
 The fireworks photographs `addition_4 (7).jpg` and `addition_4 (8).jpg` are a candidate, not a confirmed match, for the 15 August 2026 Oku-Kawaguchi / Nagahama Furusato Festival. DYNAKYRIS's companion fieldnote describes a local celebration the previous evening; the 2026 event listing places fireworks at Nagahama Shinsui Park. No festival pin is added until the traveller confirms it.
 
-The visitor-book page `addition_4 (20).jpg` is dated 8 August 2026 and signed `エリ＆タキスマナ` (Eli & Takismana). It is catalogued as a Kyoto visitor-book memory, but its venue is not assigned to Genko-an until the traveller confirms the book's location.
+The visitor-book page `addition_4 (20).jpg` is dated 8 August 2026 and signed `エリ＆タキスマナ` (Eli & Takismana). The traveller later confirmed it as the Genko-an guestbook.
 
 See [Addition_4 photo intake](../research/photo-intake/photo-intake-2026-11-27-addition-4.md), [Japan photo memory prompts](../research/photo-identification/photo-memory-prompts-2026-11-27.md) and [DYNAKYRIS companion fieldnotes](./dynakyris-japan-corroborations-2026-11-27.md).
 
 
 ## Addition_4 — traveller confirmations, 27 November 2026
 
-The traveller has confirmed the principal unresolved labels in the 30-image intake. Key updates: photo-173 is the present-day Satyam 1 clearing and is connected to photo-127 and Koba-san's 3 August visit; photo-175 is Senbon Kitaoji; photo-179–180 are the Nagahama Furusato Festival fireworks on 15 August; photo-181–182 are in Niikura Tunnel; photo-183 is Kadoya Shoten, Miura's shop; photo-184 is the Dragon Tower waterfront view; photo-190 and photo-194 belong to the Demachiyanagi–Sanjo–Otsu transit corridor; photo-193 is near Kitaoji Shinmachi; photo-198 is underground parking near Shinsaibashi; photo-199–200 are near Shinsaibashi; photo-202 is near Miyukihama, Odawara. The Genko-an guestbook is photo-192. Exact details still unknown are listed in the updated memory-prompt document.
+The traveller has confirmed the principal unresolved labels in the 30-image intake. Key updates: photo-173 is the present-day Satyam 1 clearing and is connected to photo-127 and Koba-san's 3 August visit; photo-175 is Senbon Kitaoji; photo-179–180 are the Nagahama Furusato Festival fireworks on 15 August; photo-181–182 are in Niikura Tunnel; photo-183 is Kadoya Shoten, Miura's shop; photo-184 is the Dragon Tower waterfront view; photo-190 and photo-194 belong to the Demachiyanagi–Sanjo–Otsu transit corridor; photo-193 is near Kitaoji Shinmachi; photo-198 is underground parking near Shinsaibashi; photo-199–200 are near Shinsaibashi; photo-202 is near Miyukihama, Odawara. The Genko-an guestbook is photo-192. Open details are listed in the unresolved identification register.
 
 The Satyam history is corrected in the 3 August field note: Satyam 1 and the Satyam No. 7 chemical plant are distinct sites within the wider former Kamikuishiki compound. The mist/cloud above Fuji is retained as a traveller observation only.
 
@@ -259,7 +254,7 @@ Confirmed cross-collection links include Uno-Misaki Tunnel and its audiovisual w
 
 ## Complete companion accounts — Katori and Mount Fuji
 
-The visitor archive now includes two separate, complete first-person accounts by Takismana. Their source wording is preserved in full; the following links describe how they connect to the existing photo register.
+Takismana’s complete first-person accounts are preserved separately:
 
 ### Katori — final day in Japan
 
