@@ -479,6 +479,9 @@ if (documentText) {
           ["japan-trip-2026", "ukiyo-e"],
           ["japan-trip-2026", "banbutsu"],
           ["japan-trip-2026", "teto-related items"],
+          ["japan-trip-2026", "re-recorded as akatsuki"],
+          ["japan-trip-2026", "spider / ガラス蜘蛛"],
+          ["japan-trip-2026", "recorded in japan"],
           ["japan-trip-2026", "fuji dragon tower"],
           ["japan-trip-2026", "tagonoura minato park"],
           ["japan-trip-2026", "denden town"],
@@ -554,6 +557,48 @@ if (documentText) {
           if (!dynaHtml.toLowerCase().includes(phrase.toLowerCase())) {
             report("The DYNAKYRIS structured reader lost migrated source detail: " + phrase);
           }
+        });
+
+        const katoriHtml = renderDocument?.("takismana-katori") || "";
+        [
+          "Tokyo Bus Company overview", "Japan Heritage", "Togoku Suigo — visiting the three shrines"
+        ].forEach(label => {
+          if (!katoriHtml.includes(">" + label + "</a>")) {
+            report("Katori source link has no readable anchor label: " + label);
+          }
+        });
+        if (/<a[^>]*>https?:\\/\\//i.test(katoriHtml) || katoriHtml.includes("[https://")) {
+          report("Katori account still displays raw URLs as link labels.");
+        }
+
+        const tripHtml = renderDocument?.("japan-trip-2026") || "";
+        [
+          "archive-document-paragraph--visited", "archive-document-paragraph--observation",
+          "archive-document-paragraph--planned", "archive-document-paragraph--completed",
+          "archive-document-paragraph--recorded", "archive-block-meta", "archive-block-date",
+          'archive-block-date">around 19 August 2026</span>'
+        ].forEach(fragment => {
+          if (!tripHtml.includes(fragment)) report("Field-note metadata is not visibly formatted: " + fragment);
+        });
+        if (/\\[(?:visited|subjective_observation|planned|recorded|completed)/i.test(tripHtml)) {
+          report("Raw field-note status/date markers remain visible in the structured reader.");
+        }
+        const tripArchiveRecord = archiveById.get("japan-trip-2026");
+        const tripDocument = payload.documents.find(document => document.id === "japan-trip-2026");
+        ["voice-iirai", "voice-spider"].forEach(id => {
+          if (!tripDocument?.recordIds?.includes(id)) report("Japan trip document is missing voicebank record link: " + id);
+          if (!tripArchiveRecord?.metadata?.related?.includes(id)) report("Japan trip archive record is missing voicebank relation: " + id);
+          if (!(context.window.JIHANKI_RELATIONSHIPS?.links(tripArchiveRecord) || []).some(link => link.id === id)) {
+            report("Japan trip relationship graph is missing voicebank link: " + id);
+          }
+        });
+        const tripSearch = searchText?.("japan-trip-2026") || "";
+        ["Akatsuki", "SPIDER / ガラス蜘蛛", "recorded in Japan"].forEach(phrase => {
+          if (!tripSearch.includes(phrase.toLowerCase())) report("Japan voicebank recording detail is missing from full-text search: " + phrase);
+        });
+        const archiveCss = read("css/archive-system.css");
+        [".archive-block-meta", ".archive-block-status", ".archive-block-date", ".archive-document-paragraph--planned"].forEach(selector => {
+          if (!archiveCss.includes(selector)) report("Archive field-note status design rule is missing: " + selector);
         });
       } catch (error) {
         report("Structured document reader/search test failed: " + (error?.stack || error));
