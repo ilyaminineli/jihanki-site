@@ -28,6 +28,59 @@
     return text.replace(/@@JHDOC(\d+)@@/g, (_, index) => tokens[Number(index)]);
   }
 
+  const EDITORIAL_STATUS = Object.freeze({
+    "visited": { label: "VISITED", tone: "visited" },
+    "subjective_observation": { label: "PERSONAL OBSERVATION", tone: "observation" },
+    "unverified lead": { label: "UNVERIFIED LEAD", tone: "unverified" },
+    "planned": { label: "PLANNED", tone: "planned" },
+    "completed": { label: "COMPLETED", tone: "completed" },
+    "recorded": { label: "RECORDED", tone: "recorded" },
+    "cross-reference": { label: "RELATED ACCOUNT", tone: "reference" },
+    "route context": { label: "ROUTE CONTEXT", tone: "context" },
+    "visit reference": { label: "VISIT REFERENCE", tone: "reference" },
+    "research_required": { label: "RESEARCH REQUIRED", tone: "unverified" },
+    "unidentified": { label: "UNIDENTIFIED", tone: "unverified" },
+    "status unclear": { label: "STATUS UNCLEAR", tone: "unverified" },
+    "soundtrack": { label: "SOUNDTRACK", tone: "context" },
+    "creative work": { label: "CREATIVE WORK", tone: "context" },
+    "archive development": { label: "ARCHIVE DEVELOPMENT", tone: "context" }
+  });
+
+  function editorialMeta(value) {
+    const source = String(value || "");
+    const marker = source.match(/^\\[([^\\]]+)\\]\\s*/);
+    if (!marker) return null;
+    const segments = marker[1].split(/\\s*·\\s*/).map(part => part.trim()).filter(Boolean);
+    const statusParts = (segments.shift() || "").split(/\\s*\\/\\s*/).map(part => part.trim()).filter(Boolean);
+    const key = (statusParts.shift() || "").toLowerCase().replace(/\\s+/g, " ");
+    const presentation = EDITORIAL_STATUS[key];
+    if (!presentation) return null;
+
+    const details = [...statusParts, ...segments];
+    const datePattern = /\\b(?:around\\s+)?\\d{1,2}\\s+[A-Za-z]+(?:\\s+\\d{4})?|\\b(?:early|mid|late)\\s+[A-Za-z]+(?:\\s+\\d{4})?|\\b[A-Za-z]+\\s+\\d{4}\\b/i;
+    const dates = details.filter(part => datePattern.test(part));
+    const context = details.filter(part => !datePattern.test(part));
+    return {
+      ...presentation,
+      date: dates.join(" · "),
+      context: context.join(" · "),
+      text: source.slice(marker[0].length).trim()
+    };
+  }
+
+  function paragraphBlock(value) {
+    const meta = editorialMeta(value);
+    if (!meta) return "<p>" + inline(value || "") + "</p>";
+    const date = meta.date
+      ? '<span class="archive-block-date">' + esc(meta.date) + "</span>" : "";
+    const context = meta.context
+      ? '<span class="archive-block-context">' + esc(meta.context) + "</span>" : "";
+    return '<div class="archive-document-paragraph archive-document-paragraph--tagged archive-document-paragraph--' + meta.tone + '">' +
+      '<div class="archive-block-meta" aria-label="Entry status and date">' +
+      '<span class="archive-block-status">' + esc(meta.label) + "</span>" + date + context +
+      "</div><p>" + inline(meta.text) + "</p></div>";
+  }
+
   function sectionIndex(document) {
     return new Map((document.sections || []).map(section => [section.id, section]));
   }
@@ -52,7 +105,7 @@
         return [block.text, block.label, block.alt, block.href, block.src, ...(Array.isArray(block.items) ? block.items : [])].filter(Boolean).join(" ");
       }
       switch (block.type) {
-        case "paragraph": return "<p>" + inline(block.text || "") + "</p>";
+        case "paragraph": return paragraphBlock(block.text || "");
         case "quote": return "<blockquote>" + inline(block.text || "") + "</blockquote>";
         case "heading": {
           const level = Math.min(4, Math.max(3, Number(block.level) || 3));
