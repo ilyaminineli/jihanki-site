@@ -49,6 +49,10 @@
       { id: "photo-127", kind: "field-visit-photograph", label: "SATYAM 1 / EARLIER VIEW" },
       { id: "photo-173", kind: "field-visit-photograph", label: "SATYAM 1 / PRESENT-DAY CLEARING" }
     ],
+    "photo-06": [
+      { id: "photo-170", kind: "possible-same-viewpoint", label: "POSSIBLE SAME VIEWPOINT" },
+      { id: "photo-171", kind: "possible-same-viewpoint", label: "POSSIBLE SAME VIEWPOINT" }
+    ],
     "photo-127": [
       { id: "photo-173", kind: "same-site-context", label: "SAME SATYAM 1 PLACE / PRESENT-DAY VIEW" },
       { id: "daily-2026-08-03", kind: "field-visit-context", label: "KOBA-SAN VISIT / 3 AUGUST" }
