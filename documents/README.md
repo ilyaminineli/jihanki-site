@@ -9,8 +9,7 @@ Project records, research and engineering references.
 - [Kadoya Shoten and Miura](notes/contacts/kadoya-shoten-miura.md)
 - [Takismana's Katori and Fujisan accounts](notes/takismana-katori.md)
 - [DYNAKYRIS's Japan diary extracts](notes/dynakyris-japan-corroborations-2026-11-27.md)
-- [Photo identification register](notes/photo-identification-register.md)
-- [Japan map coordinate register](notes/map-coordinate-register-2026-11-27.md)
+- [Photo identification evidence and sources](notes/photo-identification-register.md)
 
 ## Research
 
