@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - "data/**"
+      - "*.md"
+      - "**/*.md"
+      - "**/*.txt"
       - "js/categories.js"
       - "js/**"
       - "css/**"
@@ -15,6 +18,9 @@ on:
   pull_request:
     paths:
       - "data/**"
+      - "*.md"
+      - "**/*.md"
+      - "**/*.txt"
       - "js/categories.js"
       - "js/**"
       - "css/**"
