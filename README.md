@@ -62,7 +62,8 @@ GitHub Actions also checks JavaScript syntax and runs the maintained validators.
 | `data/archive.js` | Archive catalogue and record metadata |
 | `data/media-manifest.json` | Local media integrity manifest |
 | `js/` | Runtime behavior, loaded in dependency order from `index.html` |
-| `documents/notes/` | Travel records, editorial notes and source registers |
+| `documents/notes/` | Travel records, editorial notes and the maintained identification register |
+| `documents/research/` | Internal photo-intake provenance, unresolved questions and concept history |
 | `documents/design/` | Visual identity and design principles |
 | `documents/architecture/` | Runtime structure and physical machine geometry |
 | `documents/roadmap/` | Development history and planned maintenance |
