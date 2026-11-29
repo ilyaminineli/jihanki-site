@@ -13,6 +13,10 @@ This folder contains archive source material, research, project documents and en
 
 These are editorial and provenance documents. Working prompts, unresolved questions and internal analysis are not automatically visitor-facing archive entries.
 
+## Research and engineering
+
+- [Research index](research/README.md) contains working photo-intake registers, unresolved identification questions and concept records. These are not visitor-facing archive entries.
+
 ## Design and engineering
 
 - [Design principles](design/JIHANKI-ANALOG-DESIGN-SYSTEM.md) describe visual identity, typography and archive presentation.
