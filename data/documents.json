@@ -4799,6 +4799,446 @@
       "notes": [
         "The date is retained at month precision only. Unrecorded departure times, motorway sequence, stop schedule and mileage are not reconstructed."
       ]
+    },
+    {
+      "id": "first-jihanki-note",
+      "title": "First Jihanki — Project Origin",
+      "documentType": "field-note",
+      "date": "2026-07-22",
+      "status": "source-derived",
+      "languages": [
+        "en"
+      ],
+      "projectId": "japan-expedition",
+      "recordIds": [
+        "first-jihanki-note"
+      ],
+      "tags": [
+        "JIHANKI",
+        "project origin",
+        "SAIKONEON",
+        "jihanki",
+        "memory archive"
+      ],
+      "sourceDocuments": [
+        {
+          "path": "documents/notes/first-jihanki.md",
+          "gitBlobSha": "8c33e983aef6186060fcec1036b2d95059c3aaa7",
+          "role": "source-derived field / project-origin note"
+        }
+      ],
+      "sections": [
+        {
+          "id": "overview",
+          "title": "First Jihanki — Project Origin",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "**Date:** 2026-07-22  \n**Time:** 02:00  \n**Location:** SAIKONEON / Lake Saiko, Yamanashi, Japan  \n**Participants:** Ilya Minin (Eli) & Julia Baranyuk  \n**Type:** Field note  \n**Tags:** jihanki, night, infrastructure, threshold, saikoneon, japan-expedition"
+            }
+          ]
+        },
+        {
+          "id": "origin",
+          "title": "Origin",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The JIHANKI project began at **SAIKONEON**, an artist-in-residence on the shore of Lake Saiko, during the July 2026 Japan stay shared by Ilya Minin (Eli) and Julia Baranyuk."
+            },
+            {
+              "type": "paragraph",
+              "text": "SAIKONEON is a place built around research, creation, exchange, and encounters between artists. The landscape around the residence — the lake, forest, mountain roads, small settlements, and isolated infrastructure — became part of the material of the trip rather than simply its backdrop."
+            },
+            {
+              "type": "paragraph",
+              "text": "JIHANKI emerged from that environment as a way of preserving the strange encounters that happened there. The project takes one ordinary object encountered during the stay, the Japanese vending machine, and turns it into a fictional archive interface."
+            },
+            {
+              "type": "paragraph",
+              "text": "The name **JIHANKI (自販機)** refers to the Japanese word for vending machine. The physical machines encountered around Saiko became the conceptual seed of the project."
+            }
+          ]
+        },
+        {
+          "id": "the-first-night-time-walk",
+          "title": "The first night-time walk",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The first encounter was with a jihanki, a Japanese vending machine."
+            },
+            {
+              "type": "paragraph",
+              "text": "At approximately 02:00, during a night walk around SAIKONEON and Lake Saiko, the machine appeared as an isolated illuminated object in the darkness."
+            },
+            {
+              "type": "paragraph",
+              "text": "What initially looked like ordinary infrastructure suddenly felt detached from its practical purpose. It had a screen, lights, sounds, buttons, money, and a mechanism for returning something to a person — but at night it could also be experienced as a small autonomous system occupying an otherwise empty landscape."
+            },
+            {
+              "type": "paragraph",
+              "text": "That encounter became the starting point for the JIHANKI archive."
+            }
+          ]
+        },
+        {
+          "id": "observation",
+          "title": "Observation",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "At night, the vending machine felt less like a shop than an illuminated object existing alone in darkness."
+            },
+            {
+              "type": "paragraph",
+              "text": "Its isolation was important. The machine was not interesting because it was unusual technology; it was interesting because an everyday technological object became uncanny through context, distance, darkness, and repetition."
+            },
+            {
+              "type": "paragraph",
+              "text": "During the following walks around Saiko, more vending machines appeared. They were not identical: different models, colours, sounds, products, interfaces, and accepted forms of payment. The repeated object therefore became a kind of local vocabulary."
+            }
+          ]
+        },
+        {
+          "id": "possible-themes",
+          "title": "Possible themes",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Communication across worlds",
+                "Forgotten infrastructure",
+                "Threshold objects",
+                "Machines that feel animate",
+                "The uncanny transformation of ordinary infrastructure",
+                "Memory stored in physical interfaces",
+                "The relationship between landscape and human-made systems"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "from-encounter-to-archive",
+          "title": "From encounter to archive",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The vending machine became more than a subject of observation. It became a model for how the whole trip could be remembered."
+            },
+            {
+              "type": "paragraph",
+              "text": "A vending machine accepts a small input and returns a selected object. JIHANKI reinterprets that mechanism as an archive:"
+            },
+            {
+              "type": "flow",
+              "text": "small action\n    ↓\nmachine responds\n    ↓\na memory appears\n    ↓\nthe visitor chooses another memory"
+            },
+            {
+              "type": "paragraph",
+              "text": "Instead of purchasing a drink or snack, the visitor enters the machine and receives fragments of the journey: photographs, sounds, music, field notes, scripts, videos, experiments, and observations."
+            },
+            {
+              "type": "paragraph",
+              "text": "The machine is therefore both **interface and metaphor**."
+            }
+          ]
+        },
+        {
+          "id": "jihanki-project-connection",
+          "title": "JIHANKI project connection",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The vending machine becomes an archive interface: an object that accepts a small payment and returns a fragment of memory."
+            },
+            {
+              "type": "paragraph",
+              "text": "The final website deliberately preserves the feeling of a machine rather than presenting the material as a conventional documentation page. The archive is the hidden body of the project; the vending machine is the visible surface through which it is accessed."
+            }
+          ]
+        },
+        {
+          "id": "place-of-origin",
+          "title": "Place of origin",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "**SAIKONEON**  \nLake Saiko, Fujikawaguchiko, Yamanashi, Japan  \nArtist-in-residence founded in April 2019"
+            },
+            {
+              "type": "paragraph",
+              "text": "Official site: [https://saikoneon.com/](https://saikoneon.com/)"
+            },
+            {
+              "type": "paragraph",
+              "text": "The project should be understood as originating from the specific experience of being at Saiko and moving through its surrounding landscape, together with Julia Baranyuk, rather than as an abstract website concept designed independently of the journey."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dynakyris-japan-corroborations",
+      "title": "DYNAKYRIS — Selected Japan Diary Extracts",
+      "documentType": "companion-diary-summary",
+      "date": "2026-08",
+      "status": "source-derived",
+      "languages": [
+        "en"
+      ],
+      "projectId": "japan-expedition",
+      "recordIds": [
+        "dynakyris-japan-corroborations"
+      ],
+      "tags": [
+        "DYNAKYRIS",
+        "Kyoto",
+        "Banbutsu Sōzō-bō",
+        "The Mountain Remembers",
+        "UTAU"
+      ],
+      "sourceDocuments": [
+        {
+          "path": "documents/notes/dynakyris-japan-corroborations-2026-11-27.md",
+          "gitBlobSha": "c27283599fd4aa31428d0158482c228ac44a2b47",
+          "role": "edited English summaries of diary entries; not verbatim quotations"
+        }
+      ],
+      "sections": [
+        {
+          "id": "overview",
+          "title": "DYNAKYRIS — Selected Japan Diary Extracts",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The entries below preserve DYNAKYRIS’s perspective alongside the main journey chronology. They are edited English summaries of diary entries, not verbatim quotations."
+            }
+          ]
+        },
+        {
+          "id": "13-august-2026-kyoto-banbutsu-sozo-bo",
+          "title": "13 August 2026 — Kyoto / Banbutsu Sōzō-bō",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "DYNAKYRIS describes visiting **万物創造房 (Banbutsu Sōzō-bō)**, the Kyoto shop run by **Banbutsu-san**. He recalls its unusual combination of retail and domestic space and compares it with an earlier visit of his own."
+            },
+            {
+              "type": "paragraph",
+              "text": "The same Kyoto entry describes prints and artwork previously shown in Moscow being carried through Japan and shared or left behind. It also mentions a black Nintendo DS Lite and Japanese game software, including **Daigasso! Band Brothers DX**."
+            },
+            {
+              "type": "paragraph",
+              "text": "The archive’s photograph **photo-22** records the Banbutsu Sōzō-bō shop interior. This diary entry preserves DYNAKYRIS’s personal account of the visit and his connection with Banbutsu-san."
+            }
+          ]
+        },
+        {
+          "id": "17-august-2026-the-mountain-remembers",
+          "title": "17 August 2026 — The Mountain Remembers",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "DYNAKYRIS describes *The Mountain Remembers* as a work of memory rather than a travelogue. He associates it with Fuji Five Lakes, Saiko, Aokigahara, roads, shrines, tunnels, vending machines and field recordings, and describes landscapes becoming characters in recollection."
+            },
+            {
+              "type": "paragraph",
+              "text": "He names **Akane Iirai, Eugene and Takismana** among the three UTAU voices and notes that DYNAKYRIS appears in Katakana in the credits. His account also describes source imagery, redrawing, frame-by-frame Photoshop animation, engraving-like treatment and analog distortion."
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "These are edited English summaries of DYNAKYRIS's diary entries, not verbatim quotations. The 13 August and 17 August entries remain separate and retain the author's perspective; archive editorial descriptions are not attributed to DYNAKYRIS."
+      ]
+    },
+    {
+      "id": "event-2026-08-15-nagahama-furusato-festival",
+      "title": "Nagahama Furusato Festival",
+      "documentType": "event-memory",
+      "date": "2026-08-15",
+      "status": "source-derived",
+      "languages": [
+        "en"
+      ],
+      "projectId": "japan-expedition",
+      "recordIds": [
+        "event-2026-08-15-nagahama-furusato-festival"
+      ],
+      "tags": [
+        "Nagahama",
+        "Lake Kawaguchi",
+        "fireworks",
+        "festival"
+      ],
+      "sourceDocuments": [
+        {
+          "path": "documents/notes/events/2026-08-15-nagahama-furusato-festival.md",
+          "gitBlobSha": "ff35b0fab4b436cfeee0d4d3c47511a2de4b553b",
+          "role": "brief source-derived event memory"
+        }
+      ],
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Nagahama Furusato Festival",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "**15 August 2026 · Lake Kawaguchi**"
+            },
+            {
+              "type": "paragraph",
+              "text": "Fireworks opened above the lake that evening. Two photographs remain: different moments from the same festival, taken in Nagahama."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "takismana-fujisan",
+      "title": "Fujisan",
+      "documentType": "first-person-account",
+      "date": "2026-08-01",
+      "status": "source-derived",
+      "languages": [
+        "en"
+      ],
+      "projectId": "japan-expedition",
+      "recordIds": [
+        "takismana-fujisan"
+      ],
+      "tags": [
+        "Takismana",
+        "Mount Fuji",
+        "climb",
+        "crater",
+        "goshuin"
+      ],
+      "sourceDocuments": [
+        {
+          "path": "documents/notes/takismana-fujisan.md",
+          "gitBlobSha": "c3dc78fe22a37710210ec24fef6f69f521a81083",
+          "role": "original first-person account; authorial voice and wording preserved"
+        }
+      ],
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Fujisan",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "I knew climbing Mount Fuji would be an unusual experience. But what surprised me most wasn’t how hard it was to get up there. It was how differently I saw the same mountain over the course of a single day."
+            },
+            {
+              "type": "paragraph",
+              "text": "We left the car in Fujikawaguchiko. By the time we’d found the right stop and waited for the bus, I was itching to get on the trail. The bus climbed through the forest for nearly an hour, and when we got off, the trailhead was already crowded. Then I found out they wouldn’t let me start without long pants. I had to buy a pair on the spot. The trail fee wasn’t cheap either, and by the time we finally set out, I no longer thought we’d make it to the top. In the mountains, it’s better to give yourself some leeway. We’d go as far as we could, as long as we could get back down before dark."
+            },
+            {
+              "type": "paragraph",
+              "text": "But Eli-san and I found a good pace. Rocky stretches gave way to bare slopes where volcanic gravel slid underfoot with every step. Some of the little stones were black, some reddish, some golden. The water in our backpacks was running out fast, and at each station it cost a little more. Near the top, the price of a bottle was already astronomical, although even up there we found our old friends, the jihanki vending machines."
+            },
+            {
+              "type": "paragraph",
+              "text": "On the last stretch I started to feel dizzy. I’d been up to around three thousand meters before, but never this high (4000 meters). I could see that Eli-san was tired too, though he was still in good spirits. And we made it."
+            },
+            {
+              "type": "paragraph",
+              "text": "It was cooler up there, and the wind was strong. We stopped at the shrine, bought goshuin slips, and walked to the edge of the crater. I wanted to go all the way around it, but I knew we wouldn’t make it down before dark if we did."
+            },
+            {
+              "type": "paragraph",
+              "text": "That was where I first felt that Fuji-san had a personality of her own. Until then, the day had been all stations, bottles of water, gravel underfoot, and people on the trail. At the crater, none of it seemed to matter anymore. I felt the presence of a woman of immense strength. That day, she’d been kind to us. And I realized how much I loved her."
+            },
+            {
+              "type": "paragraph",
+              "text": "Going down was harder than going up. We did more sliding than walking on the loose gravel, as though we were on skis or skates. We took the wrong turn at a fork and ended up on a trail leading into the neighboring prefecture. We wouldn’t be taking the same bus back. But right then, the important thing was just to get down."
+            },
+            {
+              "type": "paragraph",
+              "text": "Eli-san’s leg started hurting, and every step was a struggle for him. When we finally left the gravel behind, we reached a place where we could sit down, buy water, and tend to our sore, blistered feet. By then it didn’t matter what a bottle cost. We walked on through the woods. It was a little easier there, though the bus stop still felt a long way off."
+            },
+            {
+              "type": "paragraph",
+              "text": "It took several buses to get back to Fujikawaguchiko. On one of them, Eli-san fell asleep with his head on my shoulder. After everything that had happened that day, there was something deeply comforting about it."
+            },
+            {
+              "type": "paragraph",
+              "text": "It wasn’t until we got back in the car that I realized how hungry and tired we were. We drove to our McDonald’s, the one with the view of Fuji. I couldn’t tell whether to call it lunch or dinner. We sat by the window and looked at the mountain. A few hours earlier, we’d been standing at the crater in the blazing sun and wind. Now we were safely down, and we could just sit and look at Fuji-san."
+            }
+          ]
+        }
+      ],
+      "credits": [
+        {
+          "role": "Author / first-person narrator",
+          "name": "Takismana"
+        }
+      ]
+    },
+    {
+      "id": "takismana-katori",
+      "title": "Katori",
+      "documentType": "first-person-account",
+      "date": "2026",
+      "status": "source-derived",
+      "languages": [
+        "en"
+      ],
+      "projectId": "japan-expedition",
+      "recordIds": [
+        "takismana-katori"
+      ],
+      "tags": [
+        "Takismana",
+        "Katori Jingū",
+        "Kashima Jingū",
+        "Togoku Sansha",
+        "return journey"
+      ],
+      "sourceDocuments": [
+        {
+          "path": "documents/notes/takismana-katori.md",
+          "gitBlobSha": "1940df5ce4b84c9c72f2d786705ae5073ba51cab",
+          "role": "original first-person account; authorial voice and wording preserved"
+        }
+      ],
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Katori",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "I left Katori until our last day in Japan, even though it was one of the places I’d wanted to visit from the start. I practice a Japanese martial art that takes its name from Katori, where it began, and I wanted to see the place for myself. I thought it was somewhere near Tokyo. I was sure we had time."
+            },
+            {
+              "type": "paragraph",
+              "text": "Eli-san and I caught an early bus out of Kawaguchiko and reached Tokyo around eleven. We needed to get to the shrine by five and be at the airport that evening. Luckily, we could leave our suitcases at a luggage counter and have them sent straight to our hotel.\nIt took us a while at the bus terminal to find a route that worked: a bus to Kashima, then a local train. We bought one-way bus tickets because I wasn’t sure we’d come back the same way. We had about five hundred yen in cash between us, but until then we’d managed to pay for everything by card.\nEli-san watched Tokyo’s bridges and skyscrapers give way to open fields while I put on my headphones and made up tunes on my Nintendo. In Kashima, we had time to stop at Kashima Jingū before heading to the railway station.\nWe’d stopped in Kashima to catch a train, but the two shrines were part of a much older journey. Kashima Jingū, Katori Jingū, and Ikisu Jinja in Kamisu form a pilgrimage triangle ([https://www.tokyobus.or.jp/aroundtokyo/togokusansha-shinshoji/index_en.html](https://www.tokyobus.or.jp/aroundtokyo/togokusansha-shinshoji/index_en.html)) known as the Togoku Sansha, the three great shrines of eastern Japan ([https://www.japan.travel/japan-heritage/popular/edo-travelogue-hokuso-chiba-sakura-narita-sawara-choshi](https://www.japan.travel/japan-heritage/popular/edo-travelogue-hokuso-chiba-sakura-narita-sawara-choshi)). In the Edo period, pilgrims traveled along the Tone River by boat to visit the three, some of them on their way home from the Grand Shrine at Ise ([https://togokusuigo.com/en/visiting-three-shrines-in-togoku/](https://togokusuigo.com/en/visiting-three-shrines-in-togoku/)).\nAt the station, we found out that train tickets were cash only. We had enough to buy them, with a little left over for the way back."
+            },
+            {
+              "type": "paragraph",
+              "text": "It was about a half-hour walk from Katori Station to the shrine. Under the blazing sun, that half hour seemed to go on forever. Our bags were heavy, and there was nowhere to buy water or stop and rest. The heat made the whole thing feel slightly unreal: that morning we left our place on Saiko Lake, we’d been on a bus to Tokyo with our suitcases, and now we were walking in full sun toward a place I’d only ever seen in photographs.\nKatori Jingū moved me more than I’d expected. We didn’t get to see the dojo, and the shops were closed, so I didn’t buy a bokken, the wooden practice sword I’d been hoping for. But we dropped a few coins into the offering box, and I pasted a goshuin, a slip of paper bearing the shrine’s seal and calligraphy, into my book. We didn’t have enough left for one for Eli-san. But finally we found shade and walked the rest of the way through the woods."
+            },
+            {
+              "type": "paragraph",
+              "text": "Back in Kashima, there was a bus to Tokyo every half hour. The trouble was, we couldn’t buy a ticket by card, and there wasn’t enough money on our transport cards. I ran all over Kashima trying to find a way to buy that ticket. At 7-Eleven I learned that I could top up a transport card, but only with cash. We asked the driver if we could pay when we got to Tokyo. He said no.\nThe sun was sinking, and the last bus would leave soon. I kept picturing us stranded there without any money while our plane took off without us. We noticed a taxi. I knew it would be expensive, but we had to make that flight or risk overstaying our visas. I prayed the payment would go through. It did. Converted to rubles, the fare came to about twenty-five thousand.\nBy the time we got into the taxi, I were absolutely nervous. Eli-san held my hand the whole way. He fell asleep without letting go. I still couldn’t quite believe we were actually on our way to the airport.\nThat taxi felt like a portal into another world. Two hours earlier, I’d been afraid we’d have nowhere to sleep but a bench at a small-town railway station. Now we were in a Tokyo airport that looked like the future, with a cool, comfortable room waiting for us and our suitcases already there. We had time to eat, rest, and go up to the observation deck. For the first time all day I felt completely at ease.\nWe found a few coins in one of our bags and spent them on one last drink from a jihanki. I’d always thought of jihanki as respawn points. If anything happened to us on the way, I thought, it would be a good place to respawn right here, on a Tokyo airport observation deck after dark, with a jihanki beside me."
+            }
+          ]
+        }
+      ],
+      "credits": [
+        {
+          "role": "Author / first-person narrator",
+          "name": "Takismana"
+        }
+      ],
+      "notes": [
+        "The source calls this the last day in Japan but does not state a calendar date; date precision is therefore retained as year-only."
+      ]
     }
   ]
 }
