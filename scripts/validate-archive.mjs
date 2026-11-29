@@ -155,6 +155,14 @@ if (documentText) {
         });
         Object.values(document.sharedFragments || {}).forEach(visitBlocks);
       });
+      const runtimeArchiveIds = new Set((context.window.JIHANKI_ARCHIVE || []).map(record => record.id));
+      payload.documents.forEach(document => {
+        (document.recordIds || []).forEach(recordId => {
+          if (!runtimeArchiveIds.has(recordId)) {
+            report("Structured document references a missing archive record: " + document.id + " -> " + recordId);
+          }
+        });
+      });
       (context.window.JIHANKI_ARCHIVE || []).forEach(record => {
         if (record.documentId && !structuredDocumentIds.has(record.documentId)) {
           report("Archive record references a missing structured document: " + record.id + " -> " + record.documentId);
