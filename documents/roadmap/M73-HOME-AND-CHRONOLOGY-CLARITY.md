@@ -1,6 +1,6 @@
 # M73 — Home and Chronology Clarity
 
-**Status:** Implemented on the redesign branch; automated validation pending. Physical-device review remains manual.
+**Status:** Implemented; automated CI checks passed on the latest code commit. Physical-device review remains manual.
 
 ## Goal
 
