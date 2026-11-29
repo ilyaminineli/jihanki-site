@@ -351,4 +351,17 @@
   --jhk-border: 1px solid var(--jhk-line);
   --jhk-divider: 1px solid var(--jhk-line-soft);
   --jhk-label-tracking: .02em;
+
+  /* Export documents: shared paper and print-ink palette. */
+  --jhk-color-rgb-250-249-245: #faf9f5;
+  --jhk-export-page: var(--jhk-color-gray-238);
+  --jhk-export-paper: var(--jhk-color-rgb-250-249-245);
+  --jhk-export-white: var(--jhk-color-gray-255);
+  --jhk-export-ink: var(--jhk-color-gray-23);
+  --jhk-export-ink-strong: var(--jhk-color-gray-17);
+  --jhk-export-muted: var(--jhk-color-gray-102);
+  --jhk-export-subtle: var(--jhk-color-gray-119);
+  --jhk-export-edge: var(--jhk-color-gray-170);
+  --jhk-export-soft-rule: var(--jhk-color-gray-221);
+  --jhk-export-dark-rule: var(--jhk-color-gray-85);
 }
