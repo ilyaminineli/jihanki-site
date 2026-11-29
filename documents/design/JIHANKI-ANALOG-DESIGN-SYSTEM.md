@@ -32,7 +32,7 @@ Typography has distinct jobs. No single typeface should be used everywhere.
 
 Use DotGothic16 selectively. Its pixel character belongs to small machine labels, not long paragraphs. Zen Antique supplies a different, more literary Japanese voice. VT323 should not be the default font for every English sentence.
 
-Do not replace these roles with IBM Plex Sans or another generic product-dashboard typeface. New typefaces should be introduced only when a specific typographic role requires them.
+Only introduce another typeface when a distinct typographic role needs it.
 
 ## The machine
 
