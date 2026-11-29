@@ -62,15 +62,15 @@
     const active = state.active.size;
     if (!state.running) return;
     if (!selected) {
-      setStatus(root, "NO FRAGMENTS SELECTED / THE ROOM IS QUIET");
+      setStatus(root, "No layers selected. The room is quiet.");
     } else if (active) {
       const failed = state.failed.size;
-      setStatus(root, "PLAYING / " + active + " OF " + selected + " SELECTED LAYERS" +
+      setStatus(root, "Playing " + active + " of " + selected + " selected layers" +
         (failed ? " / " + failed + " FAILED" : ""));
     } else if (state.failed.size) {
-      setStatus(root, "NO TRACK STARTED / CHECK FILE AND BROWSER PLAYBACK PERMISSIONS");
+      setStatus(root, "Playback did not start. Check the audio file and browser permissions.");
     } else {
-      setStatus(root, "STARTING / " + selected + " SELECTED LAYERS");
+      setStatus(root, "Starting " + selected + " selected layers.");
     }
   }
 
@@ -176,10 +176,10 @@
     const initialMix = list.filter(item => item.group !== "AOKIGAHARA / PENTALOGY").slice(0, Math.min(3, list.length));
     const selected = new Set(initialMix.map(item => item.id));
     return '<section class="sound-installation">' +
-      '<div class="sound-lab-masthead"><span>JHK / SOUND LABORATORY</span><span>' + list.length + ' SOURCE FRAGMENTS</span></div>' +
-      '<h2>BUILD A LIVING ARCHIVE</h2>' +
+      '<div class="sound-lab-masthead"><span>Sound lab</span><span>' + list.length + ' sources</span></div>' +
+      '<h2>Build a mix</h2>' +
       '<p class="sound-lab-explainer">Layer field recordings, environmental sound and music into a small listening environment. The installation is local to this page; nothing is uploaded.</p>' +
-      '<div class="sound-lab-instructions"><strong>LIVE SELECTION</strong><span>CHECK / ADD A LAYER</span><span>UNCHECK / REMOVE IT IMMEDIATELY</span><span>START / REBUILD THE MIX FROM THE CURRENT SELECTION</span></div>' +
+      '<p class="sound-lab-explainer">Select the layers you want to hear, then start the mix.</p>' +
       '<div class="installation-tracks">' +
       list.map((item, index) =>
         '<article class="installation-track" data-install-track="' + esc(item.id) + '" data-install-playing="false">' +
@@ -196,17 +196,17 @@
       '</div><div class="installation-transport"><div class="installation-actions">' +
       '<button type="button" data-install-action="start">START INSTALLATION ↗</button>' +
       '<button type="button" data-install-action="stop">STOP</button>' +
-      '</div><div class="installation-status" role="status" aria-live="polite">READY / SELECT THE LAYERS YOU WANT TO HEAR</div></div></section>';
+      '</div><div class="installation-status" role="status" aria-live="polite">Select layers to begin.</div></div></section>';
   }
 
   function render() {
     const mix = renderInstallation();
     const archive = window.JIHANKI_LISTENING_ROOM?.render() ||
-      '<section class="listening-room"><p>ARCHIVE LISTENING IS NOT AVAILABLE.</p></section>';
+      '<section class="listening-room"><p>Archive listening is unavailable.</p></section>';
     return '<section class="sound-suite" data-sound-suite data-sound-mode="mix">' +
       '<div class="sound-suite-tabs" role="tablist" aria-label="Sound Lab modes">' +
       '<button type="button" role="tab" id="sound-suite-tab-mix" aria-controls="sound-suite-panel-mix" aria-selected="true" aria-pressed="true" data-sound-suite-mode="mix">LIVE MIX</button>' +
-      '<button type="button" role="tab" id="sound-suite-tab-archive" aria-controls="sound-suite-panel-archive" aria-selected="false" aria-pressed="false" data-sound-suite-mode="archive">ARCHIVE LISTENING</button>' +
+      '<button type="button" role="tab" id="sound-suite-tab-archive" aria-controls="sound-suite-panel-archive" aria-selected="false" aria-pressed="false" data-sound-suite-mode="archive">Archive listening</button>' +
       '</div>' +
       '<div class="sound-suite-panel" id="sound-suite-panel-mix" role="tabpanel" aria-labelledby="sound-suite-tab-mix" data-sound-suite-panel="mix">' + mix + '</div>' +
       '<div class="sound-suite-panel" id="sound-suite-panel-archive" role="tabpanel" aria-labelledby="sound-suite-tab-archive" data-sound-suite-panel="archive" hidden>' + archive + '</div>' +
@@ -254,10 +254,10 @@
     allRows.forEach(row => stopTrack(root, row, true));
     const selected = selectedRows(root);
     if (!selected.length) {
-      setStatus(root, "SELECT AT LEAST ONE SOUND FRAGMENT");
+      setStatus(root, "Select at least one sound fragment.");
       return 0;
     }
-    setStatus(root, "REBUILDING / " + selected.length + " SELECTED LAYERS");
+    setStatus(root, "Rebuilding the mix with " + selected.length + " layers.");
     await Promise.all(selected.map(row => playTrack(root, row, generation, true)));
     if (state.generation === generation) updateStatus(root);
     return state.active.size;
