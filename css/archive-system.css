@@ -1498,8 +1498,7 @@ select {
 }
 
 
-/* A small cabinet-style tumbler. It is positioned beside the home message,
-   outside the navigation flow, so the CRT layout does not reflow around it. */
+/* The sound tumbler sits below the credit readout, outside the home action rows. */
 .home-sound-control {
   position: absolute;
   top: 22px;
