@@ -23,6 +23,7 @@
   --jhk-space-3: 12px;
   --jhk-space-4: 16px;
   --jhk-border: 1px solid var(--jhk-line);
+  --jhk-font-mono: "VT323", "Courier New", monospace;
 }
 
 /* CHRONOLOGY: retain the large archive index, but use the machine's type and contrast. */
@@ -782,7 +783,6 @@
 /* Landing cabinet geometry. The green layers in the supplied guide are the hit areas. */
 :root {
   --jhk-font-interface: var(--jhk-font-mono);
-  --jhk-font-mono: "VT323", "Courier New", monospace;
 }
 html, body, button, input, select, textarea {
   font-family: var(--jhk-font-interface);
@@ -817,7 +817,7 @@ html, body, button, input, select, textarea {
   width: 238px;
   height: 177px;
   padding: 0;
-  transform: scale(2.32);
+  transform: scale(2.323529, 2.457627);
   transform-origin: top left;
 }
 #screen .credit-display {
