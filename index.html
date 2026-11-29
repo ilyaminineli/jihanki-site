@@ -73,7 +73,7 @@
             padding: 0;
             overflow: hidden;
             background: #171717;
-            font-family: var(--jhk-font-mono);
+            font-family: var(--jhk-font-ui);
         }
 
         button {
@@ -146,12 +146,12 @@
             inset: 0;
             pointer-events: none;
             z-index: 30;
-
-            background:
-                repeating-linear-gradient(0deg,
-                    transparent 0px,
-                    transparent 2px,
-                    rgba(255, 255, 255, .035) 3px);
+            background: repeating-linear-gradient(
+                0deg,
+                transparent 0,
+                transparent 3px,
+                rgba(255, 255, 255, .012) 4px
+            );
         }
 
         #screen::after {
@@ -163,7 +163,7 @@
 
             background:
                 linear-gradient(110deg,
-                    rgba(255, 255, 255, .035),
+                    rgba(255, 255, 255, .016),
                     transparent 35%);
         }
 
@@ -195,10 +195,7 @@
         }
 
         .boot-japanese {
-            font-family:
-                "Yu Mincho",
-                "Hiragino Mincho ProN",
-                serif;
+            font-family: var(--jhk-font-japanese-dot);
 
             font-size: 27px;
             letter-spacing: .28em;
@@ -289,11 +286,8 @@
 
             padding: 0;
 
-            border: 1px solid rgba(255, 255, 255, .13);
-
-            /* More visible than the previous version, but still
-       transparent enough for the physical machine to show. */
-            background: rgba(3, 3, 3, .34);
+            border: 1px solid transparent;
+            background: transparent;
 
             color: rgba(235, 235, 235, .82);
 
@@ -305,36 +299,14 @@
             cursor: pointer;
             pointer-events: auto;
 
-            text-shadow: 0 0 5px rgba(255, 255, 255, .25);
-
-            box-shadow:
-                inset 0 0 13px rgba(0, 0, 0, .45),
-                0 2px 5px rgba(0, 0, 0, .20);
+            text-shadow: 0 0 2px rgba(0, 0, 0, .65);
+            box-shadow: none;
 
             transition:
                 background .15s ease,
                 color .15s ease,
                 box-shadow .15s ease,
                 transform .08s ease;
-        }
-
-        .product::before {
-            content: "";
-
-            position: absolute;
-            left: 14px;
-            top: 50%;
-
-            width: 7px;
-            height: 7px;
-
-            transform: translateY(-50%);
-
-            border-radius: 50%;
-
-            background: rgba(220, 220, 220, .38);
-
-            box-shadow: 0 0 4px rgba(255, 255, 255, .12);
         }
 
         .product-label {
@@ -350,18 +322,9 @@
         .product:hover,
         .product:focus-visible,
         .product:active {
-            background: rgba(0, 0, 0, .55);
+            background: rgba(0, 0, 0, .12);
             color: #fff;
-
-            box-shadow:
-                inset 0 0 13px rgba(0, 0, 0, .55),
-                0 0 8px rgba(255, 255, 255, .10);
-        }
-
-        .product:hover::before,
-        .product:focus-visible::before {
-            background: rgba(255, 255, 255, .9);
-            box-shadow: 0 0 7px rgba(255, 255, 255, .7);
+            box-shadow: none;
         }
 
         .product:active {
@@ -615,6 +578,7 @@
             position: relative;
 
             box-sizing: border-box;
+            font-family: var(--jhk-font-ui);
             width: min(720px, calc(100vw - 24px));
             max-width: 100%;
             min-width: 0;
@@ -632,9 +596,7 @@
 
             border: 1px solid rgba(255, 255, 255, .14);
 
-            box-shadow:
-                0 0 40px rgba(0, 0, 0, .9),
-                inset 0 0 30px rgba(255, 255, 255, .025);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, .58);
         }
 
         #artifact-close {
@@ -664,20 +626,25 @@
 
         .artifact-title {
             margin: 0 0 8px;
-            font-size: 18px;
-            letter-spacing: .12em;
+            font-family: var(--jhk-font-display);
+            font-size: 24px;
+            font-weight: 400;
+            letter-spacing: .015em;
         }
 
         .artifact-meta {
             margin-bottom: 18px;
-            color: #777;
-            font-size: 11px;
+            color: #999;
+            font-family: var(--jhk-font-ui);
+            font-size: 12px;
+            line-height: 1.5;
         }
 
         .artifact-text {
             white-space: pre-wrap;
-            line-height: 1.65;
-            font-size: 13px;
+            font-family: var(--jhk-font-body);
+            line-height: 1.7;
+            font-size: 15px;
         }
 
         .artifact-media {
