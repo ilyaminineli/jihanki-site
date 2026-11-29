@@ -267,8 +267,8 @@
     { label: "Unlabelled source pin 12", detail: "The 20 July export includes only a Google Maps short link; no place name or caption is present.", source: "20 July / later pins", url: "https://maps.app.goo.gl/QAQmrA2nJrF9uDhH7?g_st=it", status: "name not present in source" }
   ];
   function pinsMarkup() {
-    return '<div class="map-pin-reference-intro"><span class="map-eyebrow">SOURCE-LINK REGISTER / 20–31 JUL 2026</span><p>Captioned pins have descriptive labels. The original short links are preserved below. Pins with no source caption remain individually numbered and are not given invented place names.</p><button type="button" class="map-trail-open" data-map-pin-note="daily-2026-07-31-map-pins">OPEN COMPLETE FIELD NOTE ↗</button></div>' +
-      PIN_REFERENCES.map((pin, index) => '<article class="map-pin-reference"><div><span class="map-eyebrow">' + String(index + 1).padStart(2, "0") + ' / ' + esc(pin.source) + '</span><strong>' + esc(pin.label) + '</strong><small>' + esc(pin.status) + '</small><p>' + esc(pin.detail) + '</p></div><a href="' + esc(pin.url) + '" target="_blank" rel="noopener noreferrer">OPEN ORIGINAL MAP PIN ↗</a></article>').join("");
+    return '<div class="map-pin-reference-intro"><span class="map-eyebrow">Source links · 20–31 Jul 2026</span><p>Pins with captions are named. Unlabelled source links remain numbered; no place names have been inferred.</p><button type="button" class="map-trail-open" data-map-pin-note="daily-2026-07-31-map-pins">Open field note</button></div>' +
+      PIN_REFERENCES.map((pin, index) => '<article class="map-pin-reference"><div><span class="map-eyebrow">' + String(index + 1).padStart(2, "0") + ' / ' + esc(pin.source) + '</span><strong>' + esc(pin.label) + '</strong><small>' + esc(pin.status) + '</small><p>' + esc(pin.detail) + '</p></div><a href="' + esc(pin.url) + '" target="_blank" rel="noopener noreferrer">Open original pin</a></article>').join("");
   }
   function render(mode) {
     const selected = mode === "memory" ? "memory" : mode === "trails" ? "trails" : mode === "pins" ? "pins" : "geography";
@@ -316,36 +316,36 @@
       return '<button class="map-pin map-pin-place-card map-pin-precision-' + precision + '" style="left:' + (p[0] / MAP_SURFACE.width * 100) + '%;top:' + (p[1] / MAP_SURFACE.height * 100) + '%;width:' + metric.width + 'px;height:' + metric.height + 'px" type="button" data-map-place="' + esc(place.name) +
         '" aria-label="Open ' + esc(place.name) + ' archive location" title="' + esc(place.name) + '"><span class="map-pin-jp">' + esc(metric.jp) + '</span>' +
         (metric.english ? '<span class="map-pin-en">' + esc(metric.english) + '</span>' : '') +
-        '<span class="map-pin-count">' + Number(place.count || 0) + ' RECORDS</span></button>';
+        '<span class="map-pin-count">' + Number(place.count || 0) + ' records</span></button>';
     }).join("");
     const key = indexPlaces.map((place, index) => '<button type="button" data-map-place="' + esc(place.name) + '"><span>' +
       String(index + 1).padStart(2, "0") + '</span><strong>' + esc(place.name) + '</strong><small>' + place.count + '</small></button>').join("");
-    const precisionLegend = '<span><i class="legend-precision-site"></i> NAMED SITE</span><span><i class="legend-precision-locality"></i> LOCALITY</span><span><i class="legend-precision-area"></i> APPROX. AREA</span><span><i class="legend-precision-prefecture"></i> PREFECTURE</span>';
+    const precisionLegend = '<span><i class="legend-precision-site"></i> Named site</span><span><i class="legend-precision-locality"></i> Locality</span><span><i class="legend-precision-area"></i> Approximate area</span><span><i class="legend-precision-prefecture"></i> Prefecture</span>';
     const legend = selected === "memory"
-      ? '<span><i class="legend-place"></i> WITHIN / ADMINISTRATIVE AREA</span><span><i class="legend-near"></i> NEAR / LOCAL REFERENCE</span><span><i class="legend-connected"></i> OVERLOOKS / CONNECTED</span><span><i class="legend-transit"></i> TRANSIT CORRIDOR</span>' + precisionLegend + '<span>PHOTO SEQUENCES ARE RECORD LINKS, NOT GEOGRAPHIC LINES</span>'
+      ? '<span><i class="legend-place"></i> Within an administrative area</span><span><i class="legend-near"></i> Near a local reference</span><span><i class="legend-connected"></i> Overlook or connected</span><span><i class="legend-transit"></i> Transit corridor</span>' + precisionLegend + '<span>Photo sequences link records, not places</span>'
       : selected === "trails"
-        ? '<span><i class="legend-trail"></i> ORDERED VISIT / TRAVEL SEQUENCE</span><span>SCHEMATIC ORDER ONLY / NOT A GPS ROUTE</span>'
-        : '<span><i class="legend-place"></i> MAP ANCHOR</span>' + precisionLegend + '<span>FULL PLACE NAMES / RECORD COUNTS BELOW</span>';
-    return '<section class="memory-map-panel"><div class="map-toolbar"><div><span class="map-eyebrow">JHK / GEOGRAPHIC MEMORY</span><strong>' +
-      (selected === "memory" ? "MEMORY NETWORK" : selected === "trails" ? "TRAVEL TRAILS" : selected === "pins" ? "SOURCE PINS" : "PLACE INDEX") +
+        ? '<span><i class="legend-trail"></i> Ordered visit or travel sequence</span><span>Schematic order, not a GPS route</span>'
+        : '<span><i class="legend-place"></i> Map anchor</span>' + precisionLegend + '<span>Place names and record counts below</span>';
+    return '<section class="memory-map-panel"><div class="map-toolbar"><div><span class="map-eyebrow">Geographic memory</span><strong>' +
+      (selected === "memory" ? "Memory network" : selected === "trails" ? "Travel trails" : selected === "pins" ? "Source pins" : "Place index") +
       '</strong></div><div class="map-mode-switch"><button type="button" data-map-mode="geography" ' + (selected === "geography" ? 'aria-pressed="true"' : "") +
-      '>PLACE</button><button type="button" data-map-mode="memory" ' + (selected === "memory" ? 'aria-pressed="true"' : "") +
-      '>MEMORY</button><button type="button" data-map-mode="trails" ' + (selected === "trails" ? 'aria-pressed="true"' : "") +
-      '>TRAILS</button><button type="button" data-map-mode="pins" ' + (selected === "pins" ? 'aria-pressed="true"' : "") +
-      '>PINS</button></div></div>' + (selected === "pins" ? '<div class="map-pin-references">' + pinsMarkup() + '</div>' :
+      '>Places</button><button type="button" data-map-mode="memory" ' + (selected === "memory" ? 'aria-pressed="true"' : "") +
+      '>Memory</button><button type="button" data-map-mode="trails" ' + (selected === "trails" ? 'aria-pressed="true"' : "") +
+      '>Trails</button><button type="button" data-map-mode="pins" ' + (selected === "pins" ? 'aria-pressed="true"' : "") +
+      '>Pins</button></div></div>' + (selected === "pins" ? '<div class="map-pin-references">' + pinsMarkup() + '</div>' :
         '<div class="map-legend">' + legend + '</div><div class="map-canvas ' + (selected === "memory" ? "map-memory-mode" : selected === "trails" ? "map-trails-mode" : "map-place-mode") +
         '"><div class="map-pan-layer" style="width:' + MAP_SURFACE.width + 'px;height:' + MAP_SURFACE.height + 'px">' +
-        '<div class="map-region-label map-label-west">JAPAN / 47 PREFECTURES</div><div class="map-region-label map-label-east">WGS84 ANCHORS / APPROXIMATE</div>' +
+        '<div class="map-region-label map-label-west">Japan · 47 prefectures</div><div class="map-region-label map-label-east">Approximate WGS84 anchors</div>' +
         '<div class="map-prefecture-backdrop"><img src="assets/maps/japan-prefectures.svg" alt="" aria-hidden="true"></div>' +
         '<svg class="map-leaders" viewBox="0 0 ' + MAP_SURFACE.width + ' ' + MAP_SURFACE.height + '" aria-hidden="true">' + leaders + '</svg>' +
         '<svg class="map-connections" viewBox="0 0 ' + MAP_SURFACE.width + ' ' + MAP_SURFACE.height + '" preserveAspectRatio="none" aria-hidden="true">' +
         '<defs><marker id="map-route-arrow" markerWidth="16" markerHeight="16" refX="13" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z"></path></marker></defs>' +
         paths + '</svg>' + origins + nodes + '</div>' +
-        '<div class="map-view-controls" role="group" aria-label="Map zoom controls"><button type="button" data-map-zoom="out" aria-label="Zoom out" title="Zoom out">−</button><output data-map-zoom-level>100%</output><button type="button" data-map-zoom="in" aria-label="Zoom in" title="Zoom in">+</button><button type="button" data-map-fit title="Centre all visible places">FIT / CENTRE</button></div></div><p class="map-disclaimer">' +
-        (selected === "memory" ? "Lines describe named geographical relationships such as containment, outlooks and transit corridors. They are not shared-photo links." :
-          selected === "trails" ? "Arrows preserve the documented order of visits or travel. They are not measured roads, walking paths or exact transfer itineraries." :
-            "SCHEMATIC / PAN TO EXPLORE / RELATIVE POSITION ONLY / NOT TO SCALE.") +
-        '</p><details class="map-place-index"><summary>PLACE INDEX / ' + indexPlaces.length + ' LOCATIONS</summary><div class="map-place-list" aria-label="地名一覧">' + key + '</div></details>' + (selected === "trails" ? '<div class="map-trail-list">' + trailMarkup() + '</div>' : "")) +
+        '<div class="map-view-controls" role="group" aria-label="Map zoom controls"><button type="button" data-map-zoom="out" aria-label="Zoom out" title="Zoom out">−</button><output data-map-zoom-level>100%</output><button type="button" data-map-zoom="in" aria-label="Zoom in" title="Zoom in">+</button><button type="button" data-map-fit title="Centre all visible places">Centre map</button></div></div><p class="map-disclaimer">' +
+        (selected === "memory" ? "Lines show geographical relationships such as containment, outlook and transit. Photo links are separate." :
+          selected === "trails" ? "Arrows show the recorded order of visits or travel. They are not measured routes." :
+            "Schematic positions, not to scale. Pan to explore.") +
+        '</p><details class="map-place-index"><summary>Place index · ' + indexPlaces.length + '</summary><div class="map-place-list" aria-label="地名一覧">' + key + '</div></details>' + (selected === "trails" ? '<div class="map-trail-list">' + trailMarkup() + '</div>' : "")) +
       '</section>';
   }
   function bind(root) {
