@@ -1,4 +1,4 @@
-/* personal museum */
+/* Personal collection. */
 
 .museum-more-nav {
   display: flex;
@@ -479,7 +479,7 @@
   }
 }
 
-/* One visit-history interface: Collection owns the trail; Machine Memory is no longer a second screen. */
+/* Visit trail preview. */
 .museum-trail-preview {
   display: grid;
   gap: 8px;
@@ -536,7 +536,7 @@
   border-color: rgba(255, 255, 255, .65);
 }
 
-/* Count and empty states for the visitor's personal collection. */
+/* Collection counts and empty states. */
 .collection-count {
   position: absolute;
   right: 7px;
