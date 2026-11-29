@@ -181,7 +181,7 @@ const DAILY_NOTES = [
     "file": "documents/notes/daily/2026-07-23.md",
     "metadata": { "locations": ["Lake Saiko", "Satyam 1"], "related": ["daily-2026-07-23", "daily-2026-08-03"] }
 
-  }
+  },
   {
     "id": "japan-trip-2026",
     "title": "JAPAN / FIELD NOTES 2026",
@@ -194,8 +194,8 @@ const DAILY_NOTES = [
     "description": "A chronological archive of the 2026 Japan journey: routes, field observations, landscapes, local encounters and creative work.",
     "documentId": "japan-trip-2026",
     "metadata": {
-      "locations": ["Haneda", "Tokyo", "Akihabara", "Harajuku", "Takeshita-dori", "Shibuya", "Kawaguchiko", "Kawaguchiko Museum of Art", "Lake Saiko", "Aokigahara", "Ryugu Cave", "Mount Koyodai", "Mount Fuji", "Fuji Dragon Tower", "Fujinokuni Tagonoura Minato Park", "Fuji City", "Shizuoka", "Kyoto", "Kinkaku-ji", "Japan Kanji Museum & Library", "Banbutsu Sōzō-bō", "Osaka", "Denden Town", "Nipponbashi", "Nagahama", "Katori Shrine"],
-      "related": ["daily-2026-07-22", "daily-2026-07-24", "daily-2026-07-29", "daily-2026-08-01", "daily-2026-08-03", "daily-2026-08-15", "first-jihanki", "aokigahara-pentalogy", "takismana-fujisan", "takismana-katori"]
+      "locations": ["Haneda","Tokyo","Akihabara","Harajuku","Takeshita-dori","Shibuya","Kawaguchiko","Kawaguchiko Museum of Art","Lake Saiko","Lake Motosuko","Aokigahara","Ryugu Cave","Mount Koyodai","Mount Fuji","Fuji Dragon Tower","Fujinokuni Tagonoura Minato Park","Fuji City","Shizuoka","Dreamtonics Headquarters","Kyoto","Genko-an","Kinkaku-ji","Japan Kanji Museum & Library","Banbutsu Sōzō-bō","万物創造房","Osaka","Osaka Castle","Denden Town","Nipponbashi","Ueno Castle","Iga City","Mie","Nagahama","Katori Shrine"],
+      "related": ["daily-2026-07-22","daily-2026-07-24","daily-2026-07-29","daily-2026-08-01","daily-2026-08-03","aokigahara-pentalogy","takismana-fujisan","takismana-katori","daily-2026-08-road-trip","photo-137","photo-151","photo-152","photo-153","photo-192","photo-196","photo-197"]
     }
   },
 ];
