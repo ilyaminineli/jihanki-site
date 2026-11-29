@@ -18,7 +18,7 @@ The cabinet shell now uses the supplied 904 × 1656 artboard. Archive data and t
 - The green placement layers define the hit areas: COIN is the circular target at (774, 773), 67 × 64; HOME is the lower rectangular target at (748, 1232), 119 × 78. The action labels and handlers remain attached to their corresponding physical controls.
 - Controls are transparent over the cabinet image. The artwork provides its own metal, recesses and physical labels.
 - Shared analog tokens and existing archive styles remain in place.
-- The interface uses VT323 for the machine's English labels and CRT. Japanese labels retain the Mincho stack, with system Japanese fallback for other Japanese content. VT323 loads from Google Fonts; offline visitors fall back to Courier New.
+- The original CRT home layout is retained at its former 238 × 177 logical size and scaled uniformly into the new screen area. Product selectors retain the old translucent hit-area treatment at the eight new guide rectangles. English labels use VT323; Japanese lettering retains Mincho.
 - No global replacement of em dashes, multiplication signs or arrows was applied to source writing or archival records. Those characters are not, by themselves, evidence of generated text.
 
 ## Validation status
