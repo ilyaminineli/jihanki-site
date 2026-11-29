@@ -29,7 +29,7 @@ All 32 source files now have catalogue records and are included in the media man
 - `photo-137` (`taki_photos (62).png`) shows the paired round and square windows associated with Genko-an in Kyoto. It is now linked to the confirmed interior sequence `photo-151`–`photo-153`. Kyoto Travel and JNTO describe these signature windows: [Kyoto Travel — Genko-an](https://kyoto.travel/en/destinations/genkoan-temple/) and [JNTO — Genkoan Temple](https://faq.japan-travel.jnto.go.jp/en/spot/1214/).
 - `photo-06` (`taki_photos (35).png`) appears to share the foggy bench/lookout setting of `addition_3 (30).jpg` and `addition_3 (31).jpg`. The archive records this only as a tentative relationship.
 - `photo-135` (`taki_photos (60).png`) has a generic `遊覧船のりば` sign. Lake Kawaguchi is a candidate because of the pier style, but the location is not confirmed.
-- The full filename-by-filename memory prompt list is in [photo-memory-prompts-2026-11-27.md](../photo-identification/photo-memory-prompts-2026-11-27.md).
+- The full filename-by-filename memory prompt list is in [unresolved-photo-identifications-2026-11-27.md](../photo-identification/unresolved-photo-identifications-2026-11-27.md).
 
 
 ## Traveller confirmations — 27 November 2026
