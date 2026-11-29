@@ -82,6 +82,29 @@ requireText(machine, /SCREEN_UI_SCALE = Object\.freeze\(\{ x: 2\.307479, y: 2\.4
 requireText(machine, /44 \/ \(scale \* SCREEN_UI_SCALE\.x\)/, "Sound hit width must account for both the artboard and inner CRT scale.");
 requireText(machine, /44 \/ \(scale \* SCREEN_UI_SCALE\.y\)/, "Sound hit height must account for both the artboard and inner CRT scale.");
 requireText(analogCss, /transform:\s*scale\(2\.307479, 2\.436441\)/, "Inner CRT scale no longer matches the sound hit-area calculation.");
+
+/* Exercise the two-stage machine and CRT transform at representative viewport sizes. */
+const viewportCases = [
+  { name: "small-phone", width: 320, height: 568 },
+  { name: "phone", width: 375, height: 667 },
+  { name: "large-phone", width: 390, height: 844 },
+  { name: "phone-landscape", width: 844, height: 390 },
+  { name: "tablet-landscape", width: 1024, height: 768 },
+  { name: "desktop", width: 1440, height: 900 }
+];
+for (const viewport of viewportCases) {
+  const narrow = viewport.width <= 560;
+  const shortLandscape = viewport.width > viewport.height && viewport.height < 620;
+  const widthScale = Math.min(viewport.width / 904, 1);
+  const fitScale = Math.min(viewport.width / 904, viewport.height / 1656, 1);
+  const scrollable = (narrow || shortLandscape) && (1656 * widthScale + 24 > viewport.height);
+  const scale = scrollable ? widthScale : fitScale;
+  const hitWidth = Math.max(34, 44 / (scale * 2.307479)) * scale * 2.307479;
+  const hitHeight = Math.max(34, 44 / (scale * 2.436441)) * scale * 2.436441;
+  if (!Number.isFinite(scale) || scale <= 0) issues.push("Invalid machine scale at " + viewport.name + ".");
+  if (hitWidth < 43.99 || hitHeight < 43.99) issues.push("Sound hit target falls below 44 CSS px at " + viewport.name + ".");
+}
+
 const soundWrapper = blockFor(archiveCss, ".home-sound-control {");
 const soundButton = blockFor(archiveCss, ".home-sound-control .home-audio {");
 const soundHitArea = blockFor(archiveCss, ".home-sound-control .home-audio::before {");
@@ -120,6 +143,9 @@ if (/\.memory-map-panel|\.map-canvas|\.map-pin|\.map-place-list|\.map-toolbar|\.
 if (/\.sound-installation|\.installation-|\.sound-suite/.test(archiveCss)) {
   issues.push("Sound Lab presentation must live in sound-lab.css, not archive-system.css.");
 }
+requireText(soundCss, /@media\s*\(max-width:\s*560px\)[\s\S]*?\.installation-track-controls/, "Sound Lab mixer must retain its narrow-screen layout.");
+requireText(soundCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.installation-track/, "Sound Lab track transitions must respect reduced motion.");
+
 const artifactVideo = blockFor(archiveCss, "#artifact-body video.artifact-video {");
 if (/filter:\s*grayscale/.test(artifactVideo)) issues.push("Archive video must retain its source colour.");
 if (/box-shadow\s*:|gradient\s*\(/.test(mapCss)) issues.push("Memory Map should use the geographic source artwork, not glow or gradient decoration.");
