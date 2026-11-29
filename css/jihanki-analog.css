@@ -779,10 +779,11 @@
   max-width: 100%;
 }
 
-/* Landing shell lettering: understated printed labels, not a generic terminal theme. */
+
+/* Cabinet labels. IBM Plex Mono is an optional local face; the design stays usable
+   with the system monospace stack when it is not installed. */
 :root {
   --jhk-font-interface: "IBM Plex Mono", "BIZ UDゴシック", "Yu Gothic", monospace;
-  --jhk-font-japanese: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
 }
 html, body, button, input, select, textarea {
   font-family: var(--jhk-font-interface);
@@ -860,15 +861,10 @@ html, body, button, input, select, textarea {
   color: rgba(220,220,220,.72);
 }
 #screen-content { padding: 5.5%; }
-#credit-display { font-size: 10px; }
 .boot-japanese { font-family: var(--jhk-font-japanese); }
 .boot-title { letter-spacing: .22em; }
 .boot-subtitle, .boot-loading { letter-spacing: .16em; }
 
-/* Preserve a little empty breathing room around the actual cabinet on wide displays. */
-@media (min-width: 905px) {
-  #viewport { max-width: 100vw; }
-}
 @media (prefers-reduced-motion: reduce) {
   .boot, .boot-loading { animation: none !important; }
 }
