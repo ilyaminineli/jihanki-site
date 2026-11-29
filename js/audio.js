@@ -129,7 +129,8 @@
   // Gentle envelope keeps transitions audible without abrupt level jumps.
   window.setInterval(() => {
     const target = targetVolume();
-    const next = loop.volume + (target - loop.volume) * 0.16;
+    const fade = target === 0 ? 0.24 : 0.16;
+    const next = loop.volume + (target - loop.volume) * fade;
     try { loop.volume = Math.abs(target - next) < 0.001 ? target : next; } catch (_) { }
   }, 60);
 
