@@ -1,4 +1,4 @@
-/* M72 — One authored, visitor-local signal after the curated Satyam 1 trace.
+/* One authored, visitor-local signal after the curated Satyam 1 trace.
    It is a quiet acknowledgement on a later return, not a reward or repeatable challenge. */
 (function () {
   "use strict";
