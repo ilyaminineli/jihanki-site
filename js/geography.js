@@ -64,7 +64,15 @@
     "Air Museum HIKO KAN": "Kawaguchiko Motor and Aviation Museum",
     "HIKO KAN": "Kawaguchiko Motor and Aviation Museum",
     "Hiko Kan": "Kawaguchiko Motor and Aviation Museum",
-    "河口湖自動車博物館・飛行館": "Kawaguchiko Motor and Aviation Museum"
+    "河口湖自動車博物館・飛行館": "Kawaguchiko Motor and Aviation Museum",
+    "Fuji Dragon Tower": "Fujisan Dragon Tower",
+    "Fujinokuni Tagonoura Minato Park": "Tagonoura Minato Park",
+    "Dreamtonics Headquarters": "Akihabara",
+    "Denden Town": "Nipponbashi",
+    "Katori Shrine": "Katori Jingu",
+    "Mount Koyodai": "Koyodai",
+    "Ueno Castle": "Ueno Castle (Iga-Ueno)",
+    "万物創造房": "Banbutsu Sōzō-bō"
   });
   const canonicalPlace = place => PLACE_ALIASES[String(place || "")] || String(place || "");
   const PLACES = {
@@ -82,7 +90,13 @@
     "Kawaguchiko Motor and Aviation Museum": "河口湖自動車博物館・飛行館 in Narusawa; also called FUJI Retromobile Museum & Air Museum HIKO KAN. The automobile collection and seasonal aviation hall are parts of the same museum complex.",
     "Narusawa": "Yamanashi locality of the Kawaguchiko Motor and Aviation Museum and its seasonal aviation hall",
     "Onsen Yurari": "Traveller identifies addition_5 (1) as the Onsen Yurari no Nenba entrance; linked to the Onsen Yurari visit in the 25 July field note",
-    "Akihabara": "Tokyo district confirmed by the traveller for addition_5 (42); other nearby retail and arcade photographs are not automatically assigned here",
+    "Akihabara": "Tokyo district confirmed by the traveller for addition_5 (42). Dreamtonics lists its company office at 4-7-11 Sotokanda; the map uses an Akihabara-area anchor, not an exact building or visitor entrance.",
+    "Harajuku": "Tokyo neighbourhood around Harajuku Station; the possible Tokyu Hands / Teto shop lead remains unverified.",
+    "Takeshita-dori": "Shopping street in Harajuku, Tokyo, beginning opposite the JR Harajuku Station Takeshita Exit.",
+    "Shibuya": "Tokyo district associated with the late-July cassette and gallery exchanges; the map anchor is the central Shibuya area.",
+    "Nipponbashi": "Osaka shopping district also known as Denden Town; the archive's 12 August visit is recorded at district level.",
+    "Kawaguchiko Museum of Art": "Art museum on the north-eastern shore of Lake Kawaguchi; the 17 August visit included ukiyo-e works that could not be photographed.",
+    "Lake Motosuko": "本栖湖, one of the Fuji Five Lakes; the first visit is recorded on the evening of 24 July."
     "First summit near Saiko": "Traveller-confirmed descriptive location for the first summit outing near Saiko; the precise summit name and trail remain unresolved",
     "Uno-Misaki Tunnel": "Tunnel named by the addition_5 portal sign; the traveller confirms the entrance and interior photographs belong to the 25 July visit",
     "Lake Yamanaka": "Named by the addition_5 national-park sign and navigation display; exact photographic camera position is not established",
