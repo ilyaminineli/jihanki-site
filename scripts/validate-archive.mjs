@@ -196,7 +196,14 @@ if (documentText) {
           ["japan-trip-2026", "nipponbashi"],
           ["japan-trip-2026", "harajuku"],
           ["japan-trip-2026", "takeshita-dori"],
-          ["japan-trip-2026", "tokyu hands"]
+          ["japan-trip-2026", "tokyu hands"],
+          ["japan-trip-2026", "dreamtonics"],
+          ["japan-trip-2026", "lake motosuko"],
+          ["japan-trip-2026", "genko-an"],
+          ["japan-trip-2026", "osaka castle"],
+          ["japan-trip-2026", "ueno castle"],
+          ["japan-trip-2026", "万物創造房"],
+          ["japan-trip-2026", "nintendo ds"],
         ];
         searchChecks.forEach(([id, phrase]) => {
           if (!searchText?.(id).includes(phrase)) report("Full-text search did not index " + phrase + " in " + id + ".");
