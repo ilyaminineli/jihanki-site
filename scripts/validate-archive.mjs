@@ -178,7 +178,14 @@ if (documentText) {
           ["aokigahara-pentalogy", "kagura machine"],
           ["archive-rotation", "retired in m73"],
           ["kadoya-shoten-miura", "三浦正重"],
-          ["photo-identification-evidence", "photo-179"]
+          ["photo-identification-evidence", "photo-179"],
+          ["japan-trip-2026", "ryugu cave"],
+          ["japan-trip-2026", "lake saiko"],
+          ["japan-trip-2026", "kanji museum"],
+          ["japan-trip-2026", "katori shrine"],
+          ["japan-trip-2026", "nagahama furusato festival"],
+          ["japan-trip-2026", "dragon tower"],
+          ["japan-trip-2026", "kawaguchiko"]
         ];
         searchChecks.forEach(([id, phrase]) => {
           if (!searchText?.(id).includes(phrase)) report("Full-text search did not index " + phrase + " in " + id + ".");
