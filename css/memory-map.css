@@ -1097,7 +1097,7 @@
   }
 }
 
-/* Location records reached from the map show the newly catalogued photographs in context. */
+/* Place-specific archive photos. */
 #screen-content .map-location-record {
   width: 100%;
   text-align: left;
@@ -1574,7 +1574,7 @@
 }
 
 
-/* use the supplied 47-prefecture SVG as the real geographic canvas. */
+/* Prefecture SVG backdrop. */
 .memory-map-panel .map-canvas {
   background: #050505;
 }
@@ -1766,7 +1766,7 @@
 }
 
 
-/* precise map anchors plus a small labelled memory-hub layer. */
+/* Place anchors and memory hubs. */
 .memory-map-panel .map-pan-layer .map-pin-place-card {
   z-index: 4;
   min-width: 0;
@@ -1939,7 +1939,7 @@
 }
 
 
-/* the vector already supplies the geography; remove the legacy orbit decoration. */
+/* Map canvas decoration. */
 .memory-map-panel .map-canvas::before {
   display: none !important;
 }
@@ -2001,7 +2001,7 @@
 }
 
 
-/* visible sound switch, restrained physical controls and map return. */
+/* Shared physical and return controls. */
 #archive-search-input {
   font: 16px/1.35 var(--jhk-font-mono) !important;
   min-height: 44px;
