@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Zen+Antique&display=swap");
 
-/* JIHANKI Analog UI System — shared visual tokens and component rules. */
+/* Shared visual tokens. */
 :root {
   color-scheme: dark;
   --jhk-ink: #050505;
@@ -35,7 +35,7 @@
   --jhk-divider: 1px solid var(--jhk-line-soft);
 }
 
-/* Museum and collectible text shares the same terminal face. */
+/* Collection typography. */
 .museum-content,
 .museum-intro,
 .collectible-object {
@@ -59,7 +59,7 @@
   font: italic 10px/1.65 var(--jhk-font-mono);
 }
 
-/* Shared controls use squared corners and a restrained keyboard focus indication. */
+/* Shared control shape and focus. */
 .temporal-archive button,
 .memory-map-panel button,
 .museum-content button,
@@ -84,7 +84,7 @@
   }
 }
 
-/* Japanese map labels retain their native display character; their Latin metadata stays terminal mono. */
+/* Japanese place names and Latin metadata. */
 .memory-map-panel .map-pin-mobile-label {
   color: var(--jhk-text-strong) !important;
   font: 8px/1.25 var(--jhk-font-japanese) !important;
@@ -92,7 +92,7 @@
 }
 
 
-/* Modal / artifact geometry: keep every archive surface inside the visual viewport. */
+/* Archive viewer geometry. */
 #artifact {
   box-sizing: border-box;
   padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
@@ -228,7 +228,7 @@
 }
 
 
-/* Location archive inside the CRT: reserve the physical credit-counter corner. */
+/* Location archive layout. */
 #screen-content .location-archive {
   box-sizing: border-box;
   width: 100%;
@@ -292,7 +292,7 @@
 }
 
 
-/* Landing cabinet geometry. The green layers in the supplied guide are the hit areas. */
+/* Cabinet artboard and hit areas. */
 :root {
   --jhk-font-interface: var(--jhk-font-mono);
 }
@@ -302,7 +302,7 @@ html, body, button, input, select, textarea {
   font-feature-settings: "kern" 1, "liga" 0;
 }
 
-/* Figma image_1: 899 × 1646 at (3, 8) on the 904 × 1656 artboard. */
+/* Cabinet image on the artboard. */
 #jihanki {
   left: 3px;
   top: 8px;
@@ -317,8 +317,7 @@ html, body, button, input, select, textarea {
   image-rendering: auto;
 }
 
-/* Figma CRT rectangle: (176.91, 134.87), 549.18 × 431.25.
-   Preserve the original 238 × 177 UI layout and scale X/Y independently to this aperture. */
+/* CRT aperture and independent X/Y scaling. */
 #screen {
   left: 176.91px;
   top: 134.87px;
@@ -341,8 +340,7 @@ html, body, button, input, select, textarea {
   transform-origin: top right;
 }
 
-/* Product windows. Keep the old translucent hit-area treatment, resized to
-   the eight green placement rectangles from the guide. */
+/* Selector hit areas. */
 #products, #controls {
   width: 904px;
   height: 1656px;
@@ -387,7 +385,7 @@ html, body, button, input, select, textarea {
 #text { left: 399.44px; top: 951.5px; width: 143.13px; height: 246.5px; }
 #other { left: 558.44px; top: 951.5px; width: 143.13px; height: 246.5px; }
 
-/* The circle is COIN; the lower wide rectangle is HOME. */
+/* COIN and HOME hit areas. */
 .machine-control {
   border: 0;
   background: transparent;
@@ -436,14 +434,12 @@ html, body, button, input, select, textarea {
   font-family: var(--jhk-font-mono);
 }
 
-/* Reduced-motion users get the same layout without decorative flicker. */
+/* Reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   .boot, .boot-loading { animation: none !important; }
 }
 
-/* The CRT home controls keep the original hierarchy, with VT323 in place of
-   the former Courier lettering. Their dimensions remain the old 238 × 177 UI
-   dimensions and are enlarged only by the single screen transform above. */
+/* CRT home typography. */
 #screen-content .home-primary button,
 #screen-content .home-boot .home-actions button,
 #screen-content .archive-title,
@@ -454,7 +450,7 @@ html, body, button, input, select, textarea {
 }
 
 
-/* Reading and display roles. VT323 remains reserved for the machine itself. */
+/* Reading and display typography. */
 .markdown-rendered,
 .markdown-rendered p,
 .markdown-rendered li,
