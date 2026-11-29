@@ -2,23 +2,24 @@
 
 Branch: `redesign/2026-machine-scale-typography`
 
-The cabinet shell now uses the supplied 904 × 1656 artboard. Archive data and the existing interaction modules are retained.
+The cabinet shell now uses the supplied 904 × 1656 artboard. Archive data and the existing interaction modules are retained. The guide image is 899 × 1646 and sits at artboard coordinate (3, 8).
 
 ## Local test
 
 1. Check out this branch.
-2. Run the same local static-server workflow used for the main branch.
-3. Check desktop, narrow mobile and landscape mobile.
-4. Test all eight product bays, the CRT, coin control, home control and pickup panel.
+2. Replace `assets/jihanki_main.png` with the supplied `jihanki_main.png` extracted from the latest HTML guide. Keep the filename unchanged.
+3. Run the same local static-server workflow used for the main branch.
+4. Check desktop, narrow mobile and landscape mobile.
+5. Test all eight product bays, the CRT, coin control, home control and pickup panel.
 
 ## Design decisions
 
 - Screen and hit areas use the uploaded guide's artboard coordinates.
 - Controls are transparent over the cabinet image. The artwork provides its own metal, recesses and physical labels.
 - Shared analog tokens and existing archive styles remain in place.
-- The interface remains system monospace with Japanese Mincho fallback. IBM Plex Mono is an optional local face, not a remote font dependency.
+- The interface uses Cutive Mono, a typewriter-derived monospace with Courier New fallback. Japanese labels retain the Mincho stack. Cutive Mono is loaded from Google Fonts; offline visitors fall back to Courier New.
 - No global replacement of em dashes, multiplication signs or arrows was applied to source writing or archival records. Those characters are not, by themselves, evidence of generated text.
 
 ## Validation status
 
-The branch was updated through GitHub's file API. A browser/device rendering session and the full automated test workflow were not run here. Check pixel alignment, touch accuracy and cross-browser layout locally before merging.
+The branch was updated through GitHub's file API. A browser/device rendering session and the full automated test workflow were not run here. The replacement cabinet PNG is provided separately and still needs to be copied into the local branch at `assets/jihanki_main.png`. Check pixel alignment, touch accuracy and cross-browser layout locally before merging.
