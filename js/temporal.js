@@ -127,6 +127,7 @@
     const latestYear = yearNumbers[0] || null;
     const lowestYear = yearNumbers.length ? yearNumbers[yearNumbers.length - 1] : null;
     const now = localMoment(new Date());
+    const phaseLabel = now.phase.charAt(0) + now.phase.slice(1).toLowerCase();
     const dayPool = ordered(all);
     const companion = dayPool.length ? dayPool[hash(now.dayKey + ":" + now.hour + ":" + now.phase + ":" + dayPool.length) % dayPool.length] : null;
     const imageCount = all.filter(item => !!localAsset(item)).length;
@@ -189,7 +190,7 @@
       '</nav>' +
       '<div class="temporal-lead-grid">' +
       '<section class="temporal-now"><span class="temporal-section-label">Local time</span>' +
-      '<strong>' + escapeHtml(now.phase) + '</strong><p>' + escapeHtml(now.date) + ' / ' + escapeHtml(now.time) + '</p></section>' +
+      '<strong>' + escapeHtml(phaseLabel) + '</strong><p>' + escapeHtml(now.date) + ' / ' + escapeHtml(now.time) + '</p></section>' +
       '<div class="temporal-locality"><span>Catalogue</span><strong>' + all.length + ' records</strong>' +
       '<small>' + escapeHtml(range) + '</small></div></div>' +
       '<p class="temporal-purpose">Browse by original date. Undated records remain separate.</p>' +
