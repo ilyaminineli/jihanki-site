@@ -1,5 +1,4 @@
-/* M35 — deterministic machine state and transaction transition contract.
-   Rendering stays in machine.js; this module is the single authority for legal state changes. */
+/* Machine state and transaction transition contract. Rendering stays in machine.js. */
 (function () {
   "use strict";
 
