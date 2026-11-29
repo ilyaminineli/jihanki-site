@@ -1,14 +1,14 @@
-# Addition_5 — Japan photo intake and cross-collection analysis
+# Addition 5: photo identification
 
-**Source:** traveller-supplied `addition_5.zip`, inspected 27 November 2026  
+**Source:** traveller-supplied `addition_5.zip`, reviewed 27 November 2026  
 **Files:** 49 JPEGs (`addition_5 (1).jpg`–`addition_5 (49).jpg`)  
-**Catalogue status:** all 49 photographs are now catalogued as `photo-203`–`photo-251`  
+**Catalogue:** `photo-203`–`photo-251`  
 **Metadata:** no embedded capture date or GPS coordinates found in the 49 files  
-**Important implementation note:** the ZIP was supplied to the review, but the 49 binary files are not yet present under `media/photo/photos_from_japan/addition_5/` in the repository. Do not create archive photo records pointing at missing files. Add the binaries first, then allocate the proposed IDs in filename order and update `data/media-manifest.json`.
+
 
 ## Traveller-confirmed filename register
 
-The following records incorporate the traveller's answers. Confidence refers to the level of identification, not to the existence of embedded metadata.
+The register preserves traveller identifications and unresolved details. Confidence describes the evidence for each identification; the JPEGs contain no embedded capture dates or GPS coordinates.
 
 | Original filename | Proposed ID | Confirmed reading / subject | Archive treatment |
 |---|---:|---|---|
