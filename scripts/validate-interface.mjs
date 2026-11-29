@@ -97,6 +97,13 @@ requireText(machine, /formatArchiveTimestamp\(entry\.visitedAt\)/,
 if (/new Date\(entry\.visitedAt\)\.toLocale/.test(machine)) {
   issues.push("Visit trail timestamp must not inherit the browser locale.");
 }
+if (/new Intl\.DateTimeFormat\(undefined/.test(temporal)) {
+  issues.push("Chronology date formatting must not inherit the browser locale.");
+}
+requireText(temporal, /new Intl\.DateTimeFormat\(["']en-GB["'], \{ weekday:/,
+  "Chronology visitor-local date must use the explicit English locale.");
+requireText(temporal, /new Intl\.DateTimeFormat\(["']en-GB["'], \{ hour:/,
+  "Chronology visitor-local time must use the explicit English locale.");
 
 requireText(analogCss, /transform:\s*scale\(2\.307479, 2\.436441\)/, "Inner CRT scale no longer matches the sound hit-area calculation.");
 
