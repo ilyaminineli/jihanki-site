@@ -15,9 +15,10 @@ The cabinet shell now uses the supplied 904 × 1656 artboard. Archive data and t
 ## Design decisions
 
 - Screen and hit areas use the uploaded guide's artboard coordinates.
+- The green placement layers define the hit areas: COIN is the circular target at (774, 773), 67 × 64; HOME is the lower rectangular target at (748, 1232), 119 × 78. The action labels and handlers remain attached to their corresponding physical controls.
 - Controls are transparent over the cabinet image. The artwork provides its own metal, recesses and physical labels.
 - Shared analog tokens and existing archive styles remain in place.
-- The interface uses Cutive Mono, a typewriter-derived monospace with Courier New fallback. Japanese labels retain the Mincho stack. Cutive Mono is loaded from Google Fonts; offline visitors fall back to Courier New.
+- The interface uses VT323 for the machine's English labels and CRT. Japanese labels retain the Mincho stack, with system Japanese fallback for other Japanese content. VT323 loads from Google Fonts; offline visitors fall back to Courier New.
 - No global replacement of em dashes, multiplication signs or arrows was applied to source writing or archival records. Those characters are not, by themselves, evidence of generated text.
 
 ## Validation status
