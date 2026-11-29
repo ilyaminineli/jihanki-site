@@ -81,6 +81,14 @@ requireText(machine, /setProperty\(["']--sound-hit-height["']/, "The sound hit h
 requireText(machine, /SCREEN_UI_SCALE = Object\.freeze\(\{ x: 2\.307479, y: 2\.436441 \}\)/, "Sound hit calculations must track the fixed inner CRT transform.");
 requireText(machine, /44 \/ \(scale \* SCREEN_UI_SCALE\.x\)/, "Sound hit width must account for both the artboard and inner CRT scale.");
 requireText(machine, /44 \/ \(scale \* SCREEN_UI_SCALE\.y\)/, "Sound hit height must account for both the artboard and inner CRT scale.");
+requireText(machine, /if \(artifactContent\.querySelector\("\\.memory-map-panel"\)\) mapReturnContext = null;/,
+  "Closing a map-origin record must preserve its map return context.");
+requireText(machine, /formatArchiveTimestamp\(entry\.visitedAt\)/,
+  "Visit trail timestamps must use the explicit archive date formatter.");
+if (/new Date\(entry\.visitedAt\)\.toLocale/.test(machine)) {
+  issues.push("Visit trail timestamp must not inherit the browser locale.");
+}
+
 requireText(analogCss, /transform:\s*scale\(2\.307479, 2\.436441\)/, "Inner CRT scale no longer matches the sound hit-area calculation.");
 
 /* Exercise the two-stage machine and CRT transform at representative viewport sizes. */
