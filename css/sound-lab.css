@@ -444,7 +444,7 @@
   width: 76px;
   height: 76px;
   object-fit: cover;
-  filter: grayscale(1);
+  filter: none;
 }
 
 .listening-album-note>div {
