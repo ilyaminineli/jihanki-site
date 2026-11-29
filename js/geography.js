@@ -96,7 +96,7 @@
     "Shibuya": "Tokyo district associated with the late-July cassette and gallery exchanges; the map anchor is the central Shibuya area.",
     "Nipponbashi": "Osaka shopping district also known as Denden Town; the archive's 12 August visit is recorded at district level.",
     "Kawaguchiko Museum of Art": "Art museum on the north-eastern shore of Lake Kawaguchi; the 17 August visit included ukiyo-e works that could not be photographed.",
-    "Lake Motosuko": "本栖湖, one of the Fuji Five Lakes; the first visit is recorded on the evening of 24 July."
+    "Lake Motosuko": "本栖湖, one of the Fuji Five Lakes; the first visit is recorded on the evening of 24 July.",
     "First summit near Saiko": "Traveller-confirmed descriptive location for the first summit outing near Saiko; the precise summit name and trail remain unresolved",
     "Uno-Misaki Tunnel": "Tunnel named by the addition_5 portal sign; the traveller confirms the entrance and interior photographs belong to the 25 July visit",
     "Lake Yamanaka": "Named by the addition_5 national-park sign and navigation display; exact photographic camera position is not established",
