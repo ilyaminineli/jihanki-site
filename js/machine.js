@@ -214,8 +214,8 @@ const screen = document.getElementById("screen-content");
     document.documentElement.classList.toggle("machine-scroll", scrollable);
     document.body.classList.toggle("compact-canvas", scrollable);
     document.documentElement.style.setProperty("--scale", String(scale));
-    document.documentElement.style.setProperty("--sound-hit-width", Math.max(34, 44 / (scale * SCREEN_UI_SCALE.x)) + "px");
-    document.documentElement.style.setProperty("--sound-hit-height", Math.max(34, 44 / (scale * SCREEN_UI_SCALE.y)) + "px");
+    document.documentElement.style.setProperty("--sound-hit-width", Math.max(26, 44 / (scale * SCREEN_UI_SCALE.x)) + "px");
+    document.documentElement.style.setProperty("--sound-hit-height", Math.max(26, 44 / (scale * SCREEN_UI_SCALE.y)) + "px");
     const viewport = document.getElementById("viewport");
     if (scrollable) {
       viewport.style.position = "absolute";
