@@ -242,11 +242,12 @@ const screen = document.getElementById("screen-content");
     updateCreditDisplay();
     const collectionCount = window.JIHANKI_COLLECTION.count();
     const soundMuted = window.JIHANKI_AUDIO.isMuted();
-    const soundLabel = soundMuted ? "SOUND / OFF" : "SOUND / ON";
+    const soundLabel = soundMuted ? "SOUND OFF" : "SOUND ON";
+    const soundIcon = '<svg class="sound-switch-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="sound-speaker" d="M3 9v6h4l5 4V5L7 9H3z"/><path class="sound-wave" d="M15 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/><path class="sound-muted" d="m16 9 5 6m0-6-5 6"/></svg>';
     const machineLine = window.JIHANKI_QUIET_SIGNALS?.homeLine() || window.JIHANKI_PERSONALITY?.homeLine() || "SELECT A MEMORY";
     screen.innerHTML = '<div class="boot home-boot"><div class="home-wordmark-stack"><div class="boot-japanese">自販機</div><div class="boot-title">JIHANKI</div><div class="boot-subtitle">MEMORY ARCHIVE</div></div><div class="boot-loading">' + esc(machineLine) + '</div>' +
       '<div class="home-sound-control">' +
-      '<button type="button" class="home-audio" data-home-action="audio" aria-label="Toggle background ambience and vending-machine sound effects" aria-pressed="' + (!soundMuted) + '">' + soundLabel + '</button></div>' +
+      '<button type="button" class="home-audio" data-home-action="audio" data-muted="' + soundMuted + '" aria-label="' + (soundMuted ? "Enable" : "Mute") + ' background ambience and vending-machine sounds" title="' + (soundMuted ? "Sound off. Activate to enable." : "Sound on. Activate to mute.") + '" aria-pressed="' + (!soundMuted) + '">' + soundIcon + '<span class="sr-only">' + soundLabel + '</span></button></div>' +
       '<div class="home-primary">' +
       '<button type="button" data-home-action="search">SEARCH</button>' +
       '<button type="button" data-home-action="map">MEMORY MAP</button>' +
@@ -1095,9 +1096,11 @@ const screen = document.getElementById("screen-content");
       if (action === "audio") {
         const muted = window.JIHANKI_AUDIO.toggleMute();
         window.JIHANKI_EVENTS.record("ambient-control", { muted });
-        homeAction.textContent = muted ? "SOUND / OFF" : "SOUND / ON";
+        homeAction.dataset.muted = String(muted);
         homeAction.setAttribute("aria-pressed", String(!muted));
-        homeAction.setAttribute("aria-label", "Toggle background ambience and vending-machine sound effects");
+        homeAction.setAttribute("aria-label", (muted ? "Enable" : "Mute") + " background ambience and vending-machine sounds");
+        homeAction.title = muted ? "Sound off. Activate to enable." : "Sound on. Activate to mute.";
+        homeAction.querySelector(".sr-only").textContent = muted ? "SOUND OFF" : "SOUND ON";
         return;
       }
     }
