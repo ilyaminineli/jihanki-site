@@ -1,6 +1,6 @@
 # M73 — Home and Chronology Clarity
 
-**Status:** Implemented; automated CI checks passed on the latest code commit. Physical-device review remains manual.
+**Status:** Implemented; the interface is being refined further in M74. Physical-device review remains manual.
 
 ## Goal
 
@@ -11,8 +11,8 @@ Make the home screen's sound control immediately discoverable and keep the Chron
 ### Home screen
 
 - Keep Search, Memory Map and Chronology as the primary archive-discovery actions.
-- Put the ambience and machine-sound toggle on its own clearly visible row above those actions.
-- Use an explicit `SOUND / ON` and `SOUND / OFF` label, with `aria-pressed` reflecting the actual mute state.
+- Use a compact square sound tumbler beside the home message, outside the navigation flow.
+- Keep the icon's mute state and `aria-pressed` value synchronized. Expose the state through the accessible label and tooltip.
 - Keep My Collection and Sound Lab as secondary destinations.
 - Remove Daily Rotation from the home screen and retire the feature. The archive remains available through its original categories, search, map and chronology.
 
@@ -30,7 +30,7 @@ Daily Rotation is retired as a visitor feature, not merely hidden. Remove its re
 
 ## Acceptance criteria
 
-- The sound toggle is visible on its own row before Search, Map and Chronology.
+- The sound toggle is a square control and does not push Search, Map or Chronology out of their original layout.
 - Its text and accessible pressed state stay synchronized after every toggle.
 - Search, Map, Chronology, My Collection and Sound Lab continue to open their existing views.
 - No Daily Rotation entry, state transition, renderer, script load or cached asset remains.
