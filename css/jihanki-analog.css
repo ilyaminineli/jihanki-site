@@ -810,16 +810,16 @@ html, body, button, input, select, textarea {
 /* Screen hit area from image_6 in the guide: (175, 133), 553 × 435.
    Preserve the original 238 × 177 CRT UI layout and scale it uniformly to fit. */
 #screen {
-  left: 175px;
-  top: 133px;
-  width: 553px;
-  height: 435px;
+  left: 176.91px;
+  top: 134.87px;
+  width: 549.18px;
+  height: 431.25px;
 }
 #screen-content {
   width: 238px;
   height: 177px;
   padding: 0;
-  transform: scale(2.323529, 2.457627);
+  transform: scale(2.307479, 2.436441);
   transform-origin: top left;
 }
 #screen .credit-display {
@@ -827,7 +827,7 @@ html, body, button, input, select, textarea {
   right: 16.2px;
   font-family: var(--jhk-font-mono);
   font-size: 6px;
-  transform: scale(2.32);
+  transform: scale(2.307479, 2.436441);
   transform-origin: top right;
 }
 
@@ -868,14 +868,14 @@ html, body, button, input, select, textarea {
     inset 0 0 13px rgba(0,0,0,.55),
     0 0 8px rgba(255,255,255,.10);
 }
-#video { left: 78px; top: 629px; }
-#photo { left: 237px; top: 629px; }
-#note { left: 396px; top: 629px; }
-#yokai { left: 555px; top: 629px; }
-#music { left: 79px; top: 950px; }
-#sound { left: 238px; top: 950px; }
-#text { left: 397px; top: 950px; }
-#other { left: 556px; top: 950px; }
+#video { left: 80.44px; top: 630.5px; width: 143.13px; height: 246.5px; }
+#photo { left: 239.44px; top: 630.5px; width: 143.13px; height: 246.5px; }
+#note { left: 398.44px; top: 630.5px; width: 143.13px; height: 246.5px; }
+#yokai { left: 557.44px; top: 630.5px; width: 143.13px; height: 246.5px; }
+#music { left: 81.44px; top: 951.5px; width: 143.13px; height: 246.5px; }
+#sound { left: 240.44px; top: 951.5px; width: 143.13px; height: 246.5px; }
+#text { left: 399.44px; top: 951.5px; width: 143.13px; height: 246.5px; }
+#other { left: 558.44px; top: 951.5px; width: 143.13px; height: 246.5px; }
 
 /* The circle is COIN; the lower wide rectangle is HOME. */
 .machine-control {
@@ -887,22 +887,22 @@ html, body, button, input, select, textarea {
   text-shadow: 0 1px 4px rgba(0,0,0,.9);
 }
 #coin-button {
-  left: 774px;
-  top: 773px;
-  width: 67px;
-  height: 64px;
+  left: 776.12px;
+  top: 774.88px;
+  width: 62.76px;
+  height: 60.24px;
 }
 #home-button {
-  left: 748px;
-  top: 1232px;
-  width: 119px;
-  height: 78px;
+  left: 750.1px;
+  top: 1234.22px;
+  width: 114.8px;
+  height: 73.57px;
 }
 #memory-button {
-  left: 173px;
-  top: 1352px;
-  width: 557px;
-  height: 177px;
+  left: 174.92px;
+  top: 1354.35px;
+  width: 553.15px;
+  height: 172.3px;
   border: 1px solid rgba(255, 255, 255, .10);
   background: rgba(0, 0, 0, .58);
   box-shadow: inset 0 0 18px rgba(0, 0, 0, .75);
