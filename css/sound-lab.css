@@ -263,7 +263,7 @@
   font: 8px/1.5 var(--jhk-font-mono);
 }
 
-/* Archive Listening: sequential playback inside the shared Sound Lab panel. */
+/* Sequential archive playback. */
 .listening-room {
   display: grid;
   gap: 14px;
