@@ -300,7 +300,7 @@ if (documentText) {
       const connectedRefs = new Set();
       const collectConnectedRefs = value => {
         if (typeof value === "string") {
-          const matches = value.match(/\b(?:photo|dance)-\\d+\b/g) || [];
+          const matches = value.match(/\b(?:photo|dance)-\d+\b/g) || [];
           matches.forEach(id => connectedRefs.add(id));
         } else if (Array.isArray(value)) {
           value.forEach(collectConnectedRefs);
