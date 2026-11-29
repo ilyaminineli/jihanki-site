@@ -39,8 +39,6 @@ The map remains schematic. No GPS coordinates, exact road traces, private accomm
 
 The five-storey pagoda photographs and the Fuji / near-full-Moon / town-light views form one coherent group. The 26 July daily note records the night drive to Arakura Shrine, the empty mountain setting, the view of Fuji and the lights of towns below, and train sounds heard from the mountain. The distinctive pagoda is Chureito at Arakurayama Sengen Park. The earlier Eli night image (`photo-13`) shows the same Fuji / Moon / torii viewpoint and is now connected to the same place.
 
-This connection also makes the site’s “shrine / ritual / mountain” theme stronger: it records not simply a landmark photograph, but an observed night visit and a listening point above the town.
-
 Sources:
 - [Fujiyoshida Tourist Guide — Arakurayama Sengen Park and Chureito Pagoda](https://en.fujiyoshida.net/spot/index.php?p=12)
 - [Fujiyoshida Tourist Guide — Arakura Fuji Sengen Shrine](https://en.fujiyoshida.net/spot/index.php?p=27)
@@ -51,11 +49,14 @@ Sources:
 
 The crater, exposed lava ridge and summit torii images are a single ascent sequence. The 1 August chapter confirms the climb. The torii is catalogued as a summit threshold, not attributed to a particular shrine building or sub-shrine because the photograph does not establish that finer name.
 
-### Saiko ridge — Manyōshū stone and wooden lookout
+### Saiko ridge and Fujisan Dragon Tower
 
 **Records:** `photo-127`, `photo-128`, `photo-130`
 
-The wooden lookout structures fit the 27 July Saiko ridge / Manyōshū hiking chapter. Japan’s Agency for Cultural Affairs / Japan Tourism Agency describes the broader trail sequence from the Manyōshū poem stone through Koyodai and Sankodai toward Mt. Ashiwada, with a distinctive observation tower farther along the route. The archive links these photographs to that hiking chapter but does **not** claim that the pictured platform is a particular tower or exact summit.
+- `photo-127` is the Satyam 1 ridge lookout in former Kamikuishiki village, Yamanashi. The exact position within the former compound is not established.
+- `photo-128` and `photo-130` show Fujisan Dragon Tower at Tagonoura Minato Park, Fuji City, Shizuoka. They are not part of the Saiko ridge sequence.
+
+The 27 July account records the Manyōshū stone and Saiko ridge outing. The Japan Tourism Agency describes the wider route through Koyodai and Sankodai toward Mount Ashiwada; the archive does not assign an exact summit or trail position to the photographs.
 
 Source:
 - [Japan Tourism Agency — Koyodai, Sankodai, and Mt. Ashiwada: Mt. Fuji from the Tokai Nature Trail](https://www.mlit.go.jp/tagengo-db/en/R1-00143.html)
@@ -72,13 +73,13 @@ The photograph previously captioned only as “Water at the shrine” shows a su
 
 The sign in Eli’s photograph reads `西湖いやしの里根場` and identifies Saiko Iyashi no Sato Nenba. This name can now replace a generic village label. The 23 July daily note independently records the visit. It is linked to the Lake Saiko field day, not assigned to an invented exact camera position.
 
-### Kawaguchiko nostalgic toys, monster figures, games and records
+### Kawaguchiko Retro Toys Museum
 
-**Records:** `photo-21`, `photo-22`, `photo-99`, `photo-100`, `photo-111`
+**Records:** `photo-21`, `photo-100`, `photo-111`
 
-The monster figures in orderly rows and the extensive wall of Japanese record sleeves fit the 26 July museum visit. The daily note calls the venue “Kawaguchiko Retro Toys Museum” and specifically records electronic toys, a Family Computer-like game, and rows of monsters. Regional visitor listings use the “Kawaguchiko Nostalgic Toys Museum” wording and describe a collection that includes toys, records, advertisements and giveaway premiums. The archive keeps the diary’s wording visible in the description while using a shared place label for the connected images.
+The 26 July daily note records a visit to the Kawaguchiko Retro Toys Museum and describes electronic toys, a Family Computer-like game, monster figures and Japanese records. The connected photographs are assigned to this visit. The separate arcade-cabinet photograph (`photo-99`) remains unplaced; its venue and city are unknown.
 
-The arcade-cabinet photograph (`photo-99`) is grouped under retro play, but it is not assigned to this museum: its cabinets are a separate venue, and neither the venue nor city is confirmed by the photograph. The lake-view room (`photo-80`) is a possible residency interior, but no building name or dated note confirms its exact location, so it is kept unplaced.
+The lake-view room (`photo-80`) may be connected with the Saiko residency, but no building name or exact location is confirmed.
 
 Source:
 - [Fuji Five Lakes Tourist Federation — Kawaguchiko Nostalgic Toys Museum](https://www.mt-fuji.gr.jp/en/art-museum/)
@@ -112,7 +113,7 @@ Source:
 
 **Records:** legacy `photo-01`–`photo-04`; new `photo-98`, `photo-107`, `photo-113`, `photo-131`
 
-The forest telephone booth in `photo-98` corresponds closely to the 22 July note about discovering an old public phone during the Lake Saiko walk. Additional isolated vending machines, a single machine under a rest shelter and carried BOSS coffee link the machine photographs to the objects and pauses around them. Together they are more than a catalogue of vending equipment: they form a recurring system of light, shelter, communication, roadside pause and perceived presence.
+The forest telephone booth in `photo-98` corresponds closely to the 22 July note about discovering an old public phone during the Lake Saiko walk. Additional isolated vending machines, a single machine under a rest shelter and carried BOSS coffee link the machine photographs to the objects and pauses around them. The exact position of each machine is not recorded. The photographs are grouped thematically rather than assigned to a named shop or road.
 
 The exact position of each individual machine is not recorded. The photographs are grouped and cross-linked thematically instead of being assigned to a named shop or road.
 
@@ -138,23 +139,17 @@ Several different water scenes should remain distinct in the archive: storm coas
 
 ### Records, toys, games and physical media
 
-The retro museum photographs and the separate arcade image give the journey a second layer of machine history: not only contemporary vending infrastructure, but also obsolete games, toys, monster figures, records and the material culture of listening. This sits naturally beside the July 28 attempt to leave CDs and cassettes with independent music shops, but the photographs alone do not prove that the record display was part of a music-shop visit.
+The retro museum photographs, the separate arcade image and the Kyoto shop photograph `photo-22` remain distinct. The arcade venue is unknown; `photo-22` is Banbutsu Sōzō-bō in Kyoto.
 
 ### Framed landscapes and ordinary rituals
 
 The room in `photo-137` shows the paired circular and square garden windows associated with Genko-an. This is now a strong visual match to the traveller-confirmed Kyoto visit and is linked to the additional Genko-an interior images (`photo-151`–`photo-153`). The earlier Fuji image (`photo-14`) is a separate rectangular multi-pane wooden lattice view. The flower still lifes (`photo-96`, `photo-112`), roadside stone marker (`photo-106`), lanterns and summit torii extend the project’s interest in small ritual objects and the act of framing a landscape. These are editorial groupings, not identifications of a particular shrine or botanical species.
 
-## Kansai castle visits: Osaka Castle and Ueno Castle
+## Odawara Castle and Ueno-ebisumachi
 
 **Records:** `photo-78`, `photo-93`, `photo-94`, `photo-140`
 
-**Traveller confirmation (27 November 2026):** the journey included visits to **Osaka Castle (Osaka-jo)** and **Ueno Castle (Iga-Ueno Castle, Iga City, Mie Prefecture)**. These are two distinct places. The previous Sunpu Castle comparison was incorrect and is withdrawn.
-
-The four photographs show illuminated white-plastered castle structures, moat-side ramparts, reflections and a close stairway view. They remain grouped as one Kansai castle sequence while the exact frame-to-castle allocation is checked. The imagery is compatible with the two confirmed castle visits, but the photographs alone do not yet establish which individual frame belongs to Osaka and which to Iga-Ueno. The archive therefore does not assign all four images to both places or invent a split.
-
-Sources:
-- [JNTO — Iga Ueno Castle](https://faq.japan-travel.jnto.go.jp/en/spot/1214/)
-- [JNTO — Osaka Castle](https://faq.japan-travel.jnto.go.jp/en/spot/1087/)
+Traveller confirmation (27 November 2026): `photo-78`, `photo-93` and `photo-94` show **Odawara Castle**. `photo-140` is **Ueno-ebisumachi**, not Ueno Castle. Keep these records separate from the later Iga-Ueno Castle night photographs, `photo-167` and `photo-172`.
 
 ## Regional or thematic records that remain unresolved
 
@@ -163,7 +158,7 @@ The following photographs are now described and grouped, but not assigned a spec
 - The storm coast, red beacon and ship-shaped park installation (`photo-91`, `photo-92`, `photo-133`): coastal setting likely; exact shore or harbour unknown.
 - Industrial smokestacks and water reflections (`photo-90`, `photo-129`): same scene from two cameras; factory and city unknown.
 - Sightseeing-boat boarding sign (`photo-135`): the Japanese text identifies a boat landing, not the lake or operator.
-- Multi-level wooden lookout (`photo-127`, `photo-128`, `photo-130`): connected to the Saiko ridge hike, exact platform or summit unknown.
+- `photo-127` is the Satyam 1 ridge lookout; `photo-128` and `photo-130` are Fujisan Dragon Tower in Tagonoura Minato Park.
 - Lake-view accommodation or residency interior (`photo-80`): Lake Saiko is plausible from the trip context, but the building and exact location remain unconfirmed.
 - Arcade cabinets (`photo-99`): retro-play theme only; venue and city are not established.
 - Open lake panoramas (`photo-124`, `photo-134`, `photo-136`): Fuji Five Lakes region only; the individual lake is not certain.
@@ -232,7 +227,7 @@ These are locality-level or regional associations where stated, not surveyed GPS
 
 The `addition_4` folder is indexed as `photo-173`–`photo-202`. The batch adds Fugaku Wind Cave, Saiko East Gate, the Haneda–Shinjuku ticket, Tagonoura Port, Mt. Fuji Panoramic Ropeway, Kadoya Shoten, Osaka Castle and CRYSTA Nagahori. Unknown urban, transport, tunnel, arcade, waterfront and roadside frames remain deliberately unplaced.
 
-The fireworks photographs `addition_4 (7).jpg` and `addition_4 (8).jpg` are a candidate, not a confirmed match, for the 15 August 2026 Oku-Kawaguchi / Nagahama Furusato Festival. DYNAKYRIS's companion fieldnote describes a local celebration the previous evening; the 2026 event listing places fireworks at Nagahama Shinsui Park. No festival pin is added until the traveller confirms it.
+The fireworks photographs `addition_4 (7).jpg` and `addition_4 (8).jpg` show the **Nagahama Furusato Festival** fireworks on 15 August 2026, confirmed by the traveller. The archive links them to the event record; their exact camera position remains unspecified.
 
 The visitor-book page `addition_4 (20).jpg` is dated 8 August 2026 and signed `エリ＆タキスマナ` (Eli & Takismana). The traveller later confirmed it as the Genko-an guestbook.
 
