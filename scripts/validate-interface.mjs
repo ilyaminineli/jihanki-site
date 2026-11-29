@@ -84,10 +84,14 @@ requireText(machine, /44 \/ \(scale \* SCREEN_UI_SCALE\.y\)/, "Sound hit height 
 const closeStart = machine.indexOf("function closeArtifact()");
 const closeEnd = machine.indexOf("function mediaMetadataMarkup(", closeStart);
 const closeArtifact = closeStart >= 0 && closeEnd > closeStart ? machine.slice(closeStart, closeEnd) : "";
-requireText(closeArtifact, /if \(artifactContent\.querySelector\("\\.memory-map-panel"\)\) mapReturnContext = null;/,
+const mapContextClear = closeArtifact.indexOf("if (artifactContent.querySelector(\".memory-map-panel\")) mapReturnContext = null;");
+requireText(closeArtifact, /if \(artifactContent\.querySelector\("\.memory-map-panel"\)\) mapReturnContext = null;/,
   "Closing the map itself must clear its map return context.");
 requireText(closeArtifact, /Keep the map snapshot while closing a location or record opened from it\./,
   "Closing a location or record must preserve its saved map context.");
+if (mapContextClear >= 0 && closeArtifact.indexOf("Keep the map snapshot while closing a location or record opened from it.") > mapContextClear) {
+  issues.push("Map-return context must be preserved before the map-clear condition.");
+}
 requireText(machine, /formatArchiveTimestamp\(entry\.visitedAt\)/,
   "Visit trail timestamps must use the explicit archive date formatter.");
 if (/new Date\(entry\.visitedAt\)\.toLocale/.test(machine)) {
