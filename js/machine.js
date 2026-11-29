@@ -389,7 +389,9 @@ const screen = document.getElementById("screen-content");
     window.JIHANKI_AUDIO.clearMedia();
     activeArtifact = null;
     if (wasOpen) {
-      if (!artifactContent.querySelector(".memory-map-panel")) mapReturnContext = null;
+      // Keep the map snapshot while closing a location or record opened from it.
+      // Clear it only when the visitor closes the map itself.
+      if (artifactContent.querySelector(".memory-map-panel")) mapReturnContext = null;
       applyTransition("CLOSE_OVERLAY");
     }
     window.JIHANKI_AUDIO.setState(audioStateForView());
