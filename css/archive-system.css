@@ -704,8 +704,7 @@ video[controls]:focus-visible,
   padding-bottom: 10px;
 }
 
-.exploration-heading>span,
-.map-eyebrow {
+.exploration-heading>span {
   display: block;
   color: #777;
   font-size: 9px;
@@ -732,9 +731,7 @@ video[controls]:focus-visible,
   margin-bottom: 12px;
 }
 
-.exploration-return button,
-.map-mode-switch button,
-.installation-actions button {
+.exploration-return button {
   border: 1px solid rgba(255, 255, 255, .18);
   background: #111;
   color: #bbb;
@@ -863,8 +860,7 @@ video[controls]:focus-visible,
   border-top: 1px solid rgba(255, 255, 255, .1);
 }
 
-.archaeology-places button,
-.map-place-list button {
+.archaeology-places button {
   margin: 7px 5px 0 0;
   padding: 6px 8px;
   border: 1px solid rgba(255, 255, 255, .12);
@@ -872,161 +868,6 @@ video[controls]:focus-visible,
   color: #bbb;
   cursor: pointer;
   font: 10px var(--jhk-font-mono);
-}
-
-.memory-map-panel {
-  width: 100%;
-}
-
-.map-toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.map-toolbar>div:first-child {
-  display: grid;
-  gap: 6px;
-}
-
-.map-toolbar strong {
-  font-size: 15px;
-  letter-spacing: .1em;
-  font-weight: 400;
-}
-
-.map-mode-switch {
-  display: flex;
-  gap: 4px;
-}
-
-.map-mode-switch button {
-  padding: 6px 8px;
-  font-size: 9px;
-}
-
-.map-mode-switch button[aria-pressed="true"] {
-  border-color: rgba(255, 255, 255, .58);
-  color: #fff;
-}
-
-.map-canvas {
-  position: relative;
-  min-height: 340px;
-  border: 1px solid rgba(255, 255, 255, .14);
-  overflow: hidden;
-  background: radial-gradient(ellipse at 46% 55%, rgba(140, 140, 140, .13), transparent 52%),
-    repeating-linear-gradient(0deg, transparent 0 23px, rgba(255, 255, 255, .035) 24px),
-    repeating-linear-gradient(90deg, transparent 0 23px, rgba(255, 255, 255, .035) 24px), #080808;
-}
-
-.map-canvas:before {
-  content: "";
-  position: absolute;
-  left: 28%;
-  top: 18%;
-  width: 43%;
-  height: 68%;
-  border-radius: 47% 53% 58% 42%;
-  border: 1px dashed rgba(255, 255, 255, .1);
-  transform: rotate(-18deg);
-}
-
-.map-region-label {
-  position: absolute;
-  color: rgba(255, 255, 255, .2);
-  font-size: 8px;
-  letter-spacing: .18em;
-}
-
-.map-label-west {
-  left: 8px;
-  bottom: 8px;
-}
-
-.map-label-east {
-  right: 8px;
-  top: 8px;
-}
-
-.map-connections {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.map-connections line {
-  stroke: rgba(215, 215, 215, .22);
-  stroke-width: .38;
-  stroke-dasharray: 1.4 1.5;
-}
-
-.map-memory-mode .map-connections line {
-  stroke: rgba(240, 240, 240, .62);
-  stroke-width: .65;
-  stroke-dasharray: 2 1;
-}
-
-.map-pin {
-  position: absolute;
-  z-index: 2;
-  transform: translate(-50%, -50%);
-  display: grid;
-  justify-items: center;
-  gap: 3px;
-  min-width: 75px;
-  padding: 4px 5px;
-  border: 0;
-  background: rgba(0, 0, 0, .74);
-  color: #ddd;
-  cursor: pointer;
-  text-align: center;
-  font: 9px var(--jhk-font-mono);
-}
-
-.map-pin-dot {
-  width: 7px;
-  height: 7px;
-  border: 1px solid #ddd;
-  border-radius: 50%;
-  box-shadow: 0 0 8px rgba(255, 255, 255, .28);
-}
-
-.map-pin strong {
-  font-size: 9px;
-  font-weight: 400;
-  line-height: 1.2;
-}
-
-.map-pin small {
-  color: #777;
-  font-size: 7px;
-}
-
-.map-disclaimer {
-  color: #777;
-  font-size: 9px;
-  line-height: 1.5;
-  letter-spacing: .06em;
-}
-
-.map-place-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px;
-}
-
-.map-place-list button {
-  margin: 0;
-}
-
-.map-place-list small {
-  color: #777;
-  margin-left: 4px;
 }
 
 .collectible-object {
@@ -1142,83 +983,10 @@ video[controls]:focus-visible,
   margin: 0;
 }
 
-.memory-map-panel button:hover,
 .search-result:hover,
 .archaeology-node:hover {
   background: #1b1b1b;
   color: #fff;
-}
-
-.sound-installation h2 {
-  font-size: 18px;
-  letter-spacing: .1em;
-  font-weight: 400;
-  margin: 10px 0 6px;
-}
-
-.sound-installation>p {
-  color: #777;
-  font-size: 11px;
-  line-height: 1.6;
-}
-
-.installation-tracks {
-  display: grid;
-  gap: 8px;
-  margin: 16px 0;
-}
-
-.installation-track {
-  padding: 10px;
-  border: 1px solid rgba(255, 255, 255, .12);
-  background: #0e0e0e;
-}
-
-.installation-track>label:first-child {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  cursor: pointer;
-}
-
-.installation-track>label:first-child span {
-  display: grid;
-  gap: 5px;
-}
-
-.installation-track strong {
-  font-size: 11px;
-  font-weight: 400;
-}
-
-.installation-track small {
-  color: #777;
-  font-size: 9px;
-}
-
-.installation-volume,
-.installation-loop {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: #777;
-  font-size: 8px;
-  margin: 9px 12px 0 0;
-}
-
-.installation-volume input {
-  width: 90px;
-}
-
-.installation-actions {
-  display: flex;
-  gap: 6px;
-}
-
-.installation-status {
-  margin-top: 12px;
-  color: #999;
-  font-size: 10px;
 }
 
 .artifact-relations .relation-link small {
@@ -1248,21 +1016,7 @@ video[controls]:focus-visible,
     padding: 15px;
   }
 
-  .map-canvas {
-    min-height: 300px;
-  }
 
-  .map-pin {
-    min-width: 65px;
-  }
-
-  .map-pin strong {
-    font-size: 8px;
-  }
-
-  .map-pin small {
-    font-size: 6px;
-  }
 }
 
 @media(max-height:550px) and (orientation:landscape) {
@@ -1380,98 +1134,6 @@ select {
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
-
-.map-canvas {
-  isolation: isolate;
-}
-
-.map-place-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5px;
-  margin-top: 10px;
-}
-
-.map-place-list button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 42px;
-  margin: 0;
-  padding: 8px;
-  text-align: left;
-  width: 100%;
-  font-size: 9px;
-  overflow-wrap: anywhere;
-}
-
-.map-place-list button>span {
-  color: #777;
-  flex: 0 0 20px;
-}
-
-.map-place-list button>strong {
-  flex: 1;
-  font-weight: 400;
-}
-
-.map-place-list button>small {
-  color: #777;
-  white-space: nowrap;
-}
-
-.map-pin-index {
-  display: none;
-}
-
-@media(max-width:560px) {
-  .map-canvas {
-    min-height: 270px;
-  }
-
-  .map-pin {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
-    padding: 0;
-    border: 1px solid rgba(255, 255, 255, .55);
-    border-radius: 50%;
-    background: rgba(0, 0, 0, .88);
-  }
-
-  .map-pin-index {
-    display: block;
-    color: #eee;
-    font-size: 9px;
-    letter-spacing: .05em;
-  }
-
-  .map-pin-dot,
-  .map-pin strong,
-  .map-pin small {
-    display: none;
-  }
-
-  .map-place-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .map-place-list button {
-    min-height: 46px;
-  }
-
-  .map-toolbar {
-    align-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  .map-mode-switch button {
-    min-height: 40px;
-    min-width: 64px;
-  }
 
   .artifact-window {
     padding-bottom: calc(15px + env(safe-area-inset-bottom));
@@ -1688,33 +1350,6 @@ html.machine-scroll body {
     width: 100%;
   }
 
-  .installation-track-controls {
-    padding-left: 0;
-  }
-
-  .installation-volume {
-    flex: 1 1 150px;
-  }
-
-  .installation-volume input {
-    flex: 1;
-    min-width: 80px;
-  }
-
-  .installation-track-status {
-    flex: 1 1 100%;
-    margin-left: 0;
-  }
-
-  .installation-actions {
-    grid-template-columns: minmax(0, 1fr) 68px;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  .installation-track {
-    transition: none;
-  }
 }
 
 
@@ -1794,67 +1429,6 @@ html.machine-scroll body {
 #home-button:focus-visible::after {
   opacity: .8;
 }
-
-.sound-suite {
-  display: grid;
-  gap: 12px;
-  color: #ddd;
-}
-
-.sound-suite-tabs {
-  position: sticky;
-  top: 0;
-  z-index: 4;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5px;
-  padding: 5px 0 8px;
-  background: linear-gradient(#080808 82%, rgba(8, 8, 8, 0));
-}
-
-.sound-suite-tabs button {
-  min-height: 42px;
-  padding: 8px 7px;
-  border: 1px solid rgba(255, 255, 255, .18);
-  background: #101010;
-  color: #888;
-  font: 8px var(--jhk-font-mono);
-  letter-spacing: .08em;
-  cursor: pointer;
-}
-
-.sound-suite-tabs button[aria-selected="true"] {
-  border-color: rgba(255, 255, 255, .58);
-  background: #e8e8e8;
-  color: #080808;
-}
-
-.sound-suite-panel[hidden] {
-  display: none !important;
-}
-
-.sound-suite-panel {
-  min-width: 0;
-}
-
-.sound-suite-panel .sound-installation,
-.sound-suite-panel .listening-room {
-  min-width: 0;
-}
-
-@media(max-width:380px) {
-  .sound-suite-tabs {
-    gap: 4px;
-  }
-
-  .sound-suite-tabs button {
-    min-height: 44px;
-    padding: 7px 4px;
-    font-size: 7px;
-    letter-spacing: .04em;
-  }
-}
-
 
 /* keep the entire home masthead and its live status line inside the CRT.
    Flex items with intrinsic text width can exceed max-width unless width/min-width
