@@ -1,6 +1,9 @@
 /* Schematic geography and archive network. */
 (function () {
   const esc = value => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
+  // Source: traveller-supplied japan.svg, copied to assets/maps/japan-prefectures.svg.
+  // Its geographic extent is linearly normalized to this portrait surface; this
+  // is a schematic SVG overlay, not a GIS reprojection or navigation track.
   const MAP_SURFACE = { width: 2800, height: 3305 };
   const GEO_VIEWBOX = { minLon: 123.658963, maxLon: 145.820743, minLat: 24.217586, maxLat: 45.523885 };
   // Coordinates are WGS84 lat/lon. "site" entries are sourced place coordinates;
