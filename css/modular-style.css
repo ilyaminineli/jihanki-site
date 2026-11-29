@@ -1,0 +1,53 @@
+/* jihanki-analog.css */
+:root {
+    color-scheme: dark;
+    --jhk-ink: #050505;
+    --jhk-screen: #080808;
+    --jhk-panel: #0d0d0d;
+    --jhk-panel-raised: #121212;
+    --jhk-panel-hover: #191919;
+    --jhk-text: #dddddd;
+    --jhk-text-strong: #eeeeee;
+    --jhk-text-soft: #aaaaaa;
+    --jhk-text-muted: #777777;
+    --jhk-text-faint: #555555;
+    --jhk-line: rgba(225, 225, 225, .14);
+    --jhk-line-soft: rgba(225, 225, 225, .08);
+    --jhk-line-strong: rgba(225, 225, 225, .32);
+    --jhk-phosphor: rgba(235, 235, 235, .82);
+    --jhk-focus: rgba(235, 235, 235, .72);
+    --jhk-font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --jhk-font-body: Georgia, "Times New Roman", "Zen Antique", serif;
+    --jhk-font-display: "Zen Antique", "Yu Mincho", "Hiragino Mincho ProN", serif;
+    --jhk-font-japanese: "Zen Antique", "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+    --jhk-font-japanese-dot: "DotGothic16", "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+    --jhk-radius: 0;
+    --jhk-space-1: 4px;
+    --jhk-space-2: 8px;
+    --jhk-space-3: 12px;
+    --jhk-space-4: 16px;
+    --jhk-border: 1px solid var(--jhk-line);
+    --jhk-font-mono: "VT323", "Courier New", monospace;
+    --jhk-font-meta: 9px/1.4 var(--jhk-font-ui);
+    --jhk-label-tracking: .02em;
+    --jhk-divider: 1px solid var(--jhk-line-soft);
+}
+
+/* collection.css */
+:root {}
+
+/* memory-map.css */
+:root {}
+
+/* sound-lab.css */
+:root {}
+
+/* archive-system.css */
+:root {}
+
+/* machine-shell.css */
+:root {}
+
+/* chronology.css */
+:root {}
+/* other modular elements like fonts etc. Idea is to declare all the style in one file to optimise this process and just call all design elements and modules from that file */
