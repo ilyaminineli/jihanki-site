@@ -33,7 +33,7 @@ The current interface refinement is [M73 — Home and Chronology Clarity](./M73-
 
 | Milestone | Focus | Current state |
 | --- | --- | --- |
-| [M73](./M73-HOME-AND-CHRONOLOGY-CLARITY.md) | Sound access, home navigation and chronology clarity | Implemented on the redesign branch; CI and physical-device review tracked separately |
+| [M73](./M73-HOME-AND-CHRONOLOGY-CLARITY.md) | Sound access, home navigation and chronology clarity | Implemented; CI passed, physical-device review remains |
 
 ## Current priorities
 
