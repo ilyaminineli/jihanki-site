@@ -34,7 +34,7 @@ These texts preserve Takismana’s complete original accounts. They are separate
 
 ## Cross-collection photo identification
 
-The [photo identification evidence and source register](../photo-identification-register.md) preserves external corroboration; individual photo descriptions and current unresolved details live with the archive records.
+The [structured photo identification evidence and external citations](../../../data/documents.json) preserve research provenance; individual photo descriptions and current unresolved details live with the archive records.
 
 ## Core mutation of the project
 
