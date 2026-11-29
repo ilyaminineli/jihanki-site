@@ -26,9 +26,18 @@
   function graph(id) { const root = (window.JIHANKI_ARCHIVE || []).find(item => item.id === id); return root ? { root, links: links(root) } : null; }
   function renderGraph(id) {
     const data = graph(id); if (!data) return '<p class="exploration-empty">THIS RECORD IS NO LONGER IN THE LIVE CATALOGUE.</p>';
-    const rows = data.links.map((link, index) => '<button class="archaeology-node" type="button" data-related-id="' + esc(link.item.id) + '">' +
-      '<span class="archaeology-index">' + String(index + 1).padStart(2, "0") + '</span><span class="archaeology-node-copy"><strong>' + esc(link.item.title) +
-      '</strong><small>' + esc(link.label || link.kind) + (link.evidence ? " / " + esc(link.evidence) : "") + '</small></span><span class="archaeology-arrow">↗</span></button>').join("");
+    const rows = data.links.map((link, index) => {
+      const item = link.item;
+      const imagePath = (item.category === "photo" || item.type === "image") ? (item.image || item.file || "") : "";
+      const preview = imagePath
+        ? '<span class="relation-media"><img src="' + esc(imagePath) + '" alt="" loading="lazy" decoding="async"></span>'
+        : '<span class="relation-media relation-media-empty" aria-hidden="true">RECORD</span>';
+      return '<button class="archaeology-node" type="button" data-related-id="' + esc(item.id) + '">' +
+        '<span class="archaeology-index">' + String(index + 1).padStart(2, "0") + '</span>' + preview +
+        '<span class="archaeology-node-copy"><strong>' + esc(item.title) +
+        '</strong><small>' + esc(link.label || link.kind) + (link.evidence ? " / " + esc(link.evidence) : "") + '</small></span>' +
+        '<span class="archaeology-arrow" aria-hidden="true">↗</span></button>';
+    }).join("");
     const places = window.JIHANKI_GEOGRAPHY?.locations(data.root) || [];
     const placeLinks = window.JIHANKI_RELATIONSHIPS?.placeLinksFor(data.root) || [];
     const geoRows = placeLinks.slice(0, 8).map(edge => '<div class="archaeology-place-edge"><span>' + esc(edge.label || edge.kind) + '</span><strong>' + esc(edge.from) + '</strong><small>' + esc(edge.kind) + '</small><strong>' + esc(edge.to) + '</strong></div>').join("");
