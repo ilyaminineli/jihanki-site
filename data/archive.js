@@ -276,7 +276,7 @@ const ARCHIVE = {
     {
       "id": "photo-14",
       "title": "Mount Fuji through a wooden lattice window",
-      "description": "Mount Fuji is framed by the multi-pane wooden lattice of an old building. This is a rectangular window composition, distinct from the circular garden window in photo-137.",
+      "description": "Mount Fuji is framed by the multi-pane wooden lattice of an old building. The composition is rectangular, unlike the circular garden window.",
       "date": "2026",
       "type": "image",
       "category": "photo",
@@ -505,7 +505,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Kadoya Shoten / shop interior",
       "file": "media/photo/photos_from_japan/addition_1/addition_1 (6).jpg",
-      "description": "The old-fashioned counter inside Kadoya Shoten (かどや商店), the same Nagahama shop as photo-183.",
+      "description": "The old-fashioned counter inside Kadoya Shoten (かどや商店), a Nagahama shop.",
       "metadata": {
         "locations": ["Kadoya Shoten", "Nagahama", "Fujikawaguchiko", "Yamanashi"],
         "related": ["person-miura-masashige", "photo-183", "dance-2"]
@@ -2046,7 +2046,7 @@ const ARCHIVE = {
       "group": "Fujisan Dragon Tower / Tagonoura Minato Park",
       "author": "taki",
       "file": "media/photo/photos_from_japan/taki_photos (53).png",
-      "description": "Stairs at Fujisan Dragon Tower, Tagonoura Minato Park, Fuji City, Shizuoka; the same tower as photo-128.",
+      "description": "Stairs at Fujisan Dragon Tower, Tagonoura Minato Park, Fuji City, Shizuoka.",
       "metadata": {
         "related": [
           "photo-128"
@@ -2871,7 +2871,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Satyam 1 / former Kamikuishiki compound",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (1).jpg",
-      "description": "Present-day grassy clearing and tree at the Satyam 1 site in former Kamikuishiki. This is the current landscape counterpart to photo-127. The image does not show the former Satyam No. 7 sarin-production plant.",
+      "description": "Present-day grassy clearing and tree at the Satyam 1 site in former Kamikuishiki. The image does not show the former Satyam No. 7 sarin-production plant.",
       "metadata": {
         "locations": [
           "Satyam 1",
@@ -3058,7 +3058,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Niikura Tunnel / emergency infrastructure",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (10).jpg",
-      "description": "Close view of the R-7 emergency SOS telephone inside Niikura Tunnel. The paired hydrant cabinet appears in photo-181.",
+      "description": "Close view of the R-7 emergency SOS telephone inside Niikura Tunnel.",
       "metadata": {
         "locations": [
           "Niikura Tunnel",
@@ -3097,7 +3097,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Fujisan Dragon Tower / Tagonoura Minato Park",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (12).jpg",
-      "description": "Night waterfront panorama from Fujisan Dragon Tower at Tagonoura Minato Park, Fuji City, Shizuoka. It belongs with the earlier Dragon Tower photographs, photo-128 and photo-130.",
+      "description": "Night waterfront panorama from Fujisan Dragon Tower at Tagonoura Minato Park, Fuji City, Shizuoka.",
       "metadata": {
         "locations": [
           "Fujisan Dragon Tower",
@@ -3186,7 +3186,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Tenjoyama / Mt. Fuji Panoramic Ropeway",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (16).jpg",
-      "description": "Ropeway cable/station structure with Lake Kawaguchi beyond; paired with photo-187.",
+      "description": "Ropeway cable and station structure with Lake Kawaguchi beyond.",
       "metadata": {
         "locations": [
           "Mt. Fuji Panoramic Ropeway",
@@ -3312,7 +3312,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Kyoto–Otsu / connecting transit corridor",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (22).jpg",
-      "description": "Exit 8 / escalator sign for the connecting passage serving Demachiyanagi, Sanjo and Otsu. It is separate from photo-198’s Osaka underground parking facility; the station-level camera position is unassigned.",
+      "description": "Exit 8 / escalator sign for the connecting passage serving Demachiyanagi, Sanjo and Otsu. This is a Kyoto transit connection; the exact station-level camera position is unassigned.",
       "metadata": {
         "locations": [
           "Demachiyanagi–Sanjo–Otsu transit corridor",
@@ -3535,7 +3535,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Uno-Misaki Tunnel / passage and field recording",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (4).jpg",
-      "description": "Interior of Uno-Misaki Tunnel (宇の岬トンネル), photographed during the 25 July visit. It belongs with the named portal in photo-251 and the Tunnel audiovisual work.",
+      "description": "Interior of Uno-Misaki Tunnel (宇の岬トンネル), photographed during the 25 July visit.",
       "metadata": {
         "locations": [
           "Uno-Misaki Tunnel",
@@ -4087,7 +4087,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Kyoto / street details",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (34).jpg",
-      "description": "A sticker photographed near a bus stop in Kyoto. The exact stop and sticker wording remain unidentified; it is not assumed to be the same stop as photo-234.",
+      "description": "A sticker photographed near a bus stop in Kyoto. The exact stop and sticker wording remain unidentified.",
       "metadata": {
         "locations": [
           "Kyoto"
@@ -4298,7 +4298,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Yamanashi / Fujiyoshida roadside",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (46).jpg",
-      "description": "McDonald’s 139 Fujiyoshida (１３９富士吉田店), the same branch shown in photo-169.",
+      "description": "McDonald’s 139 Fujiyoshida (１３９富士吉田店).",
       "metadata": {
         "locations": [
           "McDonald’s 139 Fujiyoshida",
@@ -4349,7 +4349,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Uno-Misaki Tunnel / passage and field recording",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (49).jpg",
-      "description": "The portal sign names 宇の岬トンネル (Uno-Misaki Tunnel). It was photographed during the 25 July visit; the interior in photo-206 is the same tunnel.",
+      "description": "The portal sign names 宇の岬トンネル (Uno-Misaki Tunnel). It was photographed during the 25 July visit.",
       "metadata": {
         "locations": [
           "Uno-Misaki Tunnel",
