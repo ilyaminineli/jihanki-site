@@ -824,7 +824,7 @@ video[controls]:focus-visible,
 .archaeology-node {
   width: 100%;
   display: grid;
-  grid-template-columns: 30px 1fr 18px;
+  grid-template-columns: 30px 56px minmax(0, 1fr) 18px;
   align-items: center;
   text-align: left;
   gap: 8px;
@@ -999,6 +999,82 @@ video[controls]:focus-visible,
   letter-spacing: .1em;
   margin-bottom: 4px;
 }
+
+.artifact-relations .relation-card {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 14px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 4px 0;
+  padding: 6px;
+  text-align: left;
+  white-space: normal;
+}
+
+.relation-card-preview {
+  display: block;
+  min-width: 0;
+}
+
+.relation-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #090909;
+  border: 1px solid rgba(255, 255, 255, .12);
+}
+
+.artifact-relations .relation-media {
+  width: 76px;
+  height: 52px;
+}
+
+.relation-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.relation-media-empty {
+  display: grid;
+  place-items: center;
+  color: #666;
+  font: 7px/1.3 var(--jhk-font-mono);
+  letter-spacing: .08em;
+}
+
+.relation-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.artifact-relations .relation-copy strong {
+  color: #ddd;
+  font: 10px/1.4 var(--jhk-font-mono);
+  overflow-wrap: anywhere;
+}
+
+.relation-copy em {
+  color: #777;
+  font: normal 8px/1.35 var(--jhk-font-mono);
+}
+
+.relation-arrow {
+  color: #777;
+  font: 12px/1 var(--jhk-font-mono);
+  justify-self: end;
+}
+
+.archaeology-node .relation-media {
+  width: 56px;
+  height: 42px;
+}
+
 
 .relation-empty {
   display: block;
