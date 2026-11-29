@@ -1230,6 +1230,26 @@ select {
   touch-action: manipulation;
 }
 
+.sound-switch-icon {
+  display: block;
+  width: 15px;
+  height: 15px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.sound-switch-icon .sound-speaker {
+  fill: currentColor;
+  stroke: none;
+}
+
+.sound-switch-icon .sound-wave { display: block; }
+.sound-switch-icon .sound-muted { display: none; }
+
 .home-boot .home-actions .home-audio[data-muted="true"] {
   color: var(--jhk-text-muted);
 }
