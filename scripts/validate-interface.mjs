@@ -1,0 +1,128 @@
+#!/usr/bin/env node
+/**
+ * Interface regression checks for the physical archive shell and its main views.
+ * Uses Node's standard library only.
+ */
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+
+const root = process.cwd();
+const issues = [];
+const read = (file) => {
+  const full = path.join(root, file);
+  if (!existsSync(full)) {
+    issues.push("Missing required file: " + file);
+    return "";
+  }
+  return readFileSync(full, "utf8");
+};
+const requireText = (source, pattern, label) => {
+  if (!pattern.test(source)) issues.push(label);
+};
+const blockFor = (source, selector) => {
+  const start = source.indexOf(selector);
+  if (start < 0) return "";
+  const end = source.indexOf("}", start);
+  return end < 0 ? "" : source.slice(start, end + 1);
+};
+
+const index = read("index.html");
+const shellCss = read("css/machine-shell.css");
+const archiveCss = read("css/archive-system.css");
+const analogCss = read("css/jihanki-analog.css");
+const chronologyCss = read("css/chronology.css");
+const soundCss = read("css/sound-lab.css");
+const mapCss = read("css/memory-map.css");
+const collectionCss = read("css/collection.css");
+const serviceWorker = read("sw.js");
+const machine = read("js/machine.js");
+const interaction = read("js/interaction-model.js");
+const museum = read("js/museum.js");
+const audio = read("js/audio.js");
+const temporal = read("js/temporal.js");
+
+if (/<style\b/i.test(index)) issues.push("index.html still contains inline CSS; keep shell styles in their stylesheet.");
+const styleLinks = [...index.matchAll(/<link\b[^>]*\brel=["']stylesheet["'][^>]*\bhref=["']([^"']+)["'][^>]*>/gi)]
+  .map(match => match[1]);
+if (!styleLinks.length) issues.push("No linked stylesheets found in index.html.");
+const shellArray = serviceWorker.match(/const SHELL\s*=\s*\[([\s\S]*?)\];/);
+const cachedPaths = shellArray ? [...shellArray[1].matchAll(/["']([^"']+)["']/g)].map(match => match[1]) : [];
+if (!shellArray) issues.push("Service-worker SHELL asset list could not be parsed.");
+for (const href of styleLinks) {
+  if (!existsSync(path.join(root, href))) issues.push("Stylesheet link does not resolve: " + href);
+  if (!cachedPaths.includes("./" + href.replace(/^\.\//, ""))) issues.push("Stylesheet missing from service-worker shell cache: " + href);
+}
+
+const viewport = blockFor(shellCss, "#viewport");
+requireText(viewport, /width:\s*904px/, "Machine artboard width changed from 904px.");
+requireText(viewport, /height:\s*1656px/, "Machine artboard height changed from 1656px.");
+const cabinet = blockFor(shellCss, "#jihanki");
+requireText(cabinet, /left:\s*3px/, "Cabinet X position changed.");
+requireText(cabinet, /top:\s*8px/, "Cabinet Y position changed.");
+requireText(cabinet, /width:\s*899px/, "Cabinet width changed.");
+requireText(cabinet, /height:\s*1646px/, "Cabinet height changed.");
+const screen = blockFor(shellCss, "#screen");
+requireText(screen, /left:\s*176\.91px/, "CRT left coordinate changed.");
+requireText(screen, /top:\s*134\.87px/, "CRT top coordinate changed.");
+requireText(screen, /width:\s*549\.18px/, "CRT width changed.");
+requireText(screen, /height:\s*431\.25px/, "CRT height changed.");
+
+const homeStart = machine.indexOf("function showHome()");
+const homeEnd = machine.indexOf("function showMessage(", homeStart);
+const home = homeStart >= 0 && homeEnd > homeStart ? machine.slice(homeStart, homeEnd) : "";
+requireText(home, /class="home-sound-control"/, "Home screen sound control wrapper is missing.");
+requireText(home, /class="home-audio"/, "Home screen sound button is missing.");
+requireText(home, /class="sound-switch-icon"/, "Sound switch icon is missing.");
+requireText(home, /data-muted=/, "Sound switch does not expose its mute state.");
+requireText(home, /aria-pressed=/, "Sound switch has no pressed state.");
+requireText(machine, /homeAction\.dataset\.muted\s*=\s*String\(muted\)/, "Sound click handler does not update the mute state.");
+const soundWrapper = blockFor(archiveCss, ".home-sound-control {");
+const soundButton = blockFor(archiveCss, ".home-sound-control .home-audio {");
+requireText(soundWrapper, /position:\s*absolute/, "Sound control must not take up a navigation row.");
+requireText(soundWrapper, /width:\s*34px/, "Sound control wrapper must stay square and compact.");
+requireText(soundWrapper, /height:\s*34px/, "Sound control wrapper must stay square and compact.");
+requireText(soundButton, /width:\s*34px/, "Sound tumbler visible width is not 34px.");
+requireText(soundButton, /height:\s*34px/, "Sound tumbler visible height is not 34px.");
+
+if (/showRotation|data-home-action=["']rotation|JIHANKI_ROTATION/i.test(machine)) issues.push("Retired Daily Rotation remains in machine.js.");
+if (/SHOW_ROTATION|rotation\s*:/i.test(interaction)) issues.push("Retired Daily Rotation remains in the interaction model.");
+if (index.includes("js/rotation.js") || serviceWorker.includes("js/rotation.js") || existsSync(path.join(root, "js/rotation.js"))) {
+  issues.push("Retired rotation runtime is still linked, cached or present.");
+}
+if (/rotation\s*:\s*\{/.test(audio)) issues.push("An unused rotation audio profile remains.");
+
+if (/ARCHIVIO|temporal-marquee|daily rotation/i.test(temporal)) issues.push("Chronology still contains retired decorative masthead or rotation copy.");
+if (/temporal-wordmark|temporal-marquee|@keyframes\s+temporal-marquee/.test(chronologyCss)) {
+  issues.push("Retired Chronology wordmark or marquee styles remain.");
+}
+const chronologyImage = blockFor(chronologyCss, ".temporal-record-media img {");
+if (/filter:\s*grayscale/.test(chronologyImage)) issues.push("Chronology is altering the source photograph's original colour.");
+
+const tabsStart = machine.indexOf("function museumTabMarkup(");
+const tabsEnd = machine.indexOf("function museumRender(", tabsStart);
+const tabsMarkup = tabsStart >= 0 && tabsEnd > tabsStart ? machine.slice(tabsStart, tabsEnd) : "";
+for (const tab of ['["overview", "OVERVIEW"]', '["works", "WORKS"]', '["objects", "OBJECTS"]', '["shelves", "SHELVES"]']) {
+  if (!tabsMarkup.includes(tab)) issues.push("Primary Collection tab is missing: " + tab);
+}
+requireText(tabsMarkup, /MORE VIEWS/, "Secondary Collection views are not grouped under More Views.");
+requireText(machine, /tab === "more"/, "More Views does not have a renderer.");
+for (const selector of [".museum-tabs", ".museum-more-list", ".museum-shelf", ".museum-trail-preview"]) {
+  if (!collectionCss.includes(selector)) issues.push("Collection stylesheet is missing " + selector + ".");
+}
+const fonts = analogCss;
+requireText(fonts, /family=DotGothic16/, "DotGothic16 font is not loaded.");
+requireText(fonts, /family=Zen\+Antique/, "Zen Antique font is not loaded.");
+requireText(fonts, /family=VT323/, "VT323 font is not loaded.");
+requireText(fonts, /--jhk-font-japanese-dot:\s*["']DotGothic16/, "Japanese DotGothic role is missing.");
+requireText(fonts, /--jhk-font-display:\s*["']Zen Antique/, "Zen Antique display role is missing.");
+if (/IBM Plex Sans/i.test(archiveCss + analogCss + chronologyCss + soundCss + mapCss + collectionCss)) {
+  issues.push("IBM Plex Sans should not be reintroduced as a global interface font.");
+}
+
+if (issues.length) {
+  console.error("JIHANKI interface validation failed:");
+  for (const issue of issues) console.error(" - " + issue);
+  process.exit(1);
+}
+console.log("JIHANKI interface validation passed.");
+console.log("Checked stylesheet links and offline cache, 904×1656 shell geometry, square sound switch, retired rotation paths, chronology presentation, Collection hierarchy and type roles.");
