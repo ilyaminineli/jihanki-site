@@ -222,10 +222,10 @@ requireText(collectionMore, /min-height:\s*44px/, "Collection More Views control
 const tabsStart = machine.indexOf("function museumTabMarkup(");
 const tabsEnd = machine.indexOf("function museumRender(", tabsStart);
 const tabsMarkup = tabsStart >= 0 && tabsEnd > tabsStart ? machine.slice(tabsStart, tabsEnd) : "";
-for (const tab of ['["overview", "OVERVIEW"]', '["works", "WORKS"]', '["objects", "OBJECTS"]', '["shelves", "SHELVES"]']) {
+for (const tab of ['["overview", "Overview"]', '["works", "Works"]', '["objects", "Objects"]', '["shelves", "Shelves"]']) {
   if (!tabsMarkup.includes(tab)) issues.push("Primary Collection tab is missing: " + tab);
 }
-requireText(tabsMarkup, /MORE VIEWS/, "Secondary Collection views are not grouped under More Views.");
+requireText(tabsMarkup, /More views/, "Secondary Collection views are not grouped under More Views.");
 requireText(machine, /tab === "more"/, "More Views does not have a renderer.");
 for (const selector of [".museum-tabs", ".museum-more-list", ".museum-shelf", ".museum-trail-preview"]) {
   if (!collectionCss.includes(selector)) issues.push("Collection stylesheet is missing " + selector + ".");
