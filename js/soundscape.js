@@ -1,4 +1,4 @@
-/* M48 — Live, visitor-operated sound installation.
+/* Live, visitor-operated sound installation.
    Selection changes are immediate; a restart reconciles every track from current UI state. */
 (function () {
   "use strict";
