@@ -21,9 +21,9 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(circle at 50% 0, #181818 0, #080808 35%, #030303 100%);
+  background: var(--bg);
   color: var(--text);
-  font-family: var(--jhk-font-mono, "VT323", "Courier New", monospace);
+  font-family: var(--jhk-font-ui, system-ui, sans-serif);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -93,6 +93,8 @@ a {
 }
 
 .hero h1 {
+  font-family: var(--jhk-font-display, Georgia, serif);
+  font-weight: 400;
   margin: 12px 0 8px;
   font-size: clamp(34px, 8vw, 72px);
   line-height: .95;
