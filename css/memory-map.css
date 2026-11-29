@@ -531,7 +531,7 @@
 }
 
 
-/* geographic memory: readable location tags and differentiated archive-density nodes. */
+/* Map labels and nodes. */
 .map-toolbar {
   align-items: center;
   flex-wrap: wrap;
@@ -922,9 +922,7 @@
   line-height: 1.2;
 }
 
-/* keep Japanese framed place labels on mobile instead of numbered dots.
-   Desktop retains the compact English/Japanese tag. Mobile uses the Japanese
-   label as the visible hit target, with the English place name kept in aria/title. */
+/* Keep Japanese names as mobile hit targets; retain English in aria and title. */
 .map-pin-mobile-label {
   display: none;
 }
@@ -1014,8 +1012,7 @@
 }
 
 
-/* one restrained Japanese pin style across desktop and touch.
-   The map is a larger pannable surface; the lower index carries full names and counts. */
+/* Japanese place markers; full names and counts remain in the lower index. */
 .memory-map-panel .map-canvas {
   height: min(64vh, 600px);
   min-height: 430px;
@@ -1156,7 +1153,7 @@
   }
 }
 
-/* Saiko summit trail evidence: documentary stages and directly openable source frames. */
+/* Saiko trail evidence. */
 .map-trail-stages {
   display: grid;
   gap: 8px;
@@ -1239,7 +1236,7 @@
 }
 
 
-/* monochrome phosphor memory nodes, tuned to the JIHANKI CRT palette. */
+/* Memory nodes. */
 .memory-map-panel .map-canvas {
   background: #050505;
 }
@@ -1359,7 +1356,7 @@
 }
 
 
-/* fixed zoom console, mapped-pixel connections and analogue Japan phosphor relief. */
+/* Zoom controls and map connections. */
 .memory-map-panel .map-canvas {
   background: #050505;
   isolation: isolate;
@@ -2120,7 +2117,7 @@
 }
 
 
-/* The 47-prefecture vector is the map surface. Keep decoration behind the geography. */
+/* Keep decoration behind the prefecture map. */
 .memory-map-panel .map-canvas {
   background: #050505;
   background-image: none;
