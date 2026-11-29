@@ -178,8 +178,7 @@
     return '<section class="sound-installation">' +
       '<div class="sound-lab-masthead"><span>Sound lab</span><span>' + list.length + ' sources</span></div>' +
       '<h2>Build a mix</h2>' +
-      '<p class="sound-lab-explainer">Layer field recordings, environmental sound and music into a small listening environment. The installation is local to this page; nothing is uploaded.</p>' +
-      '<p class="sound-lab-explainer">Select the layers you want to hear, then start the mix.</p>' +
+      '<p class="sound-lab-explainer">Choose the sounds you want to hear, then start the mix. Nothing is uploaded.</p>' +
       '<div class="installation-tracks">' +
       list.map((item, index) =>
         '<article class="installation-track" data-install-track="' + esc(item.id) + '" data-install-playing="false">' +
@@ -194,8 +193,8 @@
         '</div><audio preload="none" src="' + esc(item.file) + '" hidden></audio></article>'
       ).join("") +
       '</div><div class="installation-transport"><div class="installation-actions">' +
-      '<button type="button" data-install-action="start">START INSTALLATION ↗</button>' +
-      '<button type="button" data-install-action="stop">STOP</button>' +
+      '<button type="button" data-install-action="start">Start mix</button>' +
+      '<button type="button" data-install-action="stop">Stop</button>' +
       '</div><div class="installation-status" role="status" aria-live="polite">Select layers to begin.</div></div></section>';
   }
 
@@ -205,7 +204,7 @@
       '<section class="listening-room"><p>Archive listening is unavailable.</p></section>';
     return '<section class="sound-suite" data-sound-suite data-sound-mode="mix">' +
       '<div class="sound-suite-tabs" role="tablist" aria-label="Sound Lab modes">' +
-      '<button type="button" role="tab" id="sound-suite-tab-mix" aria-controls="sound-suite-panel-mix" aria-selected="true" aria-pressed="true" data-sound-suite-mode="mix">LIVE MIX</button>' +
+      '<button type="button" role="tab" id="sound-suite-tab-mix" aria-controls="sound-suite-panel-mix" aria-selected="true" aria-pressed="true" data-sound-suite-mode="mix">Live mix</button>' +
       '<button type="button" role="tab" id="sound-suite-tab-archive" aria-controls="sound-suite-panel-archive" aria-selected="false" aria-pressed="false" data-sound-suite-mode="archive">Archive listening</button>' +
       '</div>' +
       '<div class="sound-suite-panel" id="sound-suite-panel-mix" role="tabpanel" aria-labelledby="sound-suite-tab-mix" data-sound-suite-panel="mix">' + mix + '</div>' +
