@@ -778,3 +778,97 @@
 #screen-content .location-archive .map-location-thumb {
   max-width: 100%;
 }
+
+/* Landing shell lettering: understated printed labels, not a generic terminal theme. */
+:root {
+  --jhk-font-interface: "IBM Plex Mono", "BIZ UDゴシック", "Yu Gothic", monospace;
+  --jhk-font-japanese: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+}
+html, body, button, input, select, textarea {
+  font-family: var(--jhk-font-interface);
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 0;
+}
+#machine-image {
+  object-fit: fill;
+  image-rendering: auto;
+}
+#screen {
+  left: 175px;
+  top: 133px;
+  width: 553px;
+  height: 435px;
+}
+#products, #controls {
+  width: 904px;
+  height: 1656px;
+}
+.product {
+  width: 148px;
+  height: 250px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: rgba(235,235,235,.76);
+  font-size: 15px;
+  letter-spacing: .12em;
+  text-shadow: 0 1px 4px rgba(0,0,0,.9);
+}
+.product::before {
+  left: 14px;
+  width: 7px;
+  height: 7px;
+}
+#video { left: 78px; top: 629px; }
+#photo { left: 237px; top: 629px; }
+#note { left: 396px; top: 629px; }
+#yokai { left: 555px; top: 629px; }
+#music { left: 79px; top: 950px; }
+#sound { left: 238px; top: 950px; }
+#text { left: 397px; top: 950px; }
+#other { left: 556px; top: 950px; }
+.machine-control {
+  border: 0;
+  background: transparent;
+  color: rgba(235,235,235,.78);
+  font-size: 14px;
+  text-shadow: 0 1px 4px rgba(0,0,0,.9);
+}
+#coin-button {
+  left: 748px;
+  top: 1232px;
+  width: 119px;
+  height: 78px;
+}
+#home-button {
+  left: 774px;
+  top: 773px;
+  width: 67px;
+  height: 64px;
+}
+#memory-button {
+  left: 173px;
+  top: 1352px;
+  width: 557px;
+  height: 177px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 14px;
+  letter-spacing: .14em;
+  color: rgba(220,220,220,.72);
+}
+#screen-content { padding: 5.5%; }
+#credit-display { font-size: 10px; }
+.boot-japanese { font-family: var(--jhk-font-japanese); }
+.boot-title { letter-spacing: .22em; }
+.boot-subtitle, .boot-loading { letter-spacing: .16em; }
+
+/* Preserve a little empty breathing room around the actual cabinet on wide displays. */
+@media (min-width: 905px) {
+  #viewport { max-width: 100vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boot, .boot-loading { animation: none !important; }
+}
