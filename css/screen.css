@@ -1,13 +1,10 @@
 /*
     SCREEN TYPOGRAPHY PATCH
-
-    The screen itself remains at the original Figma coordinates.
-    Only typography/readability is increased.
 */
 
 .machine-screen {
-    background: rgba(5, 5, 5, .10);
-    color: rgba(255, 255, 255, .84);
+    background: var(--jhk-color-gray-5-a-1000);
+    color: var(--jhk-color-gray-255-a-8400);
     font-size: clamp(8px, 2.35vw, 12px);
     line-height: 1.5;
 }
@@ -26,8 +23,6 @@
     font-size: .78em;
     opacity: .55;
 }
-
-/* Archive entries become readable on a phone */
 
 .archive-item {
     font-size: clamp(8px, 2.25vw, 11px);

@@ -471,7 +471,6 @@ a {
   text-transform: uppercase
 }
 
-/* Project cards point to the canonical audio players in the public-renders section. */
 .env-output {
   border-top: 1px solid var(--line-soft);
   padding-top: 9px;

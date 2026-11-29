@@ -7,7 +7,6 @@ projects/
 └── aokigahara/
     ├── index.html       # presentation / interactive dossier
     ├── data.js          # project state / metadata
-    ├── aokigahara.css   # project-only presentation styling
     ├── renders/         # future MP3 renders
     ├── notes/           # future detailed documentation
     └── images/          # future project visuals

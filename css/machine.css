@@ -1,11 +1,5 @@
 /*
     JIHANKI MACHINE — COORDINATE PATCH
-
-    Original Figma coordinate system:
-    429 × 786
-
-    Every interactive element is positioned against that exact
-    coordinate system. The entire machine scales as one object.
 */
 
 .jihanki {
@@ -40,7 +34,7 @@
     z-index: 5;
 }
 
-/* SCREEN — EXACT FIGMA */
+/* SCREEN */
 
 .machine-screen {
     left: calc(98 / 429 * 100%);
@@ -51,7 +45,7 @@
     overflow: hidden;
 }
 
-/* FIRST ROW — EXACT FIGMA */
+/* FIRST ROW */
 
 .slot {
     width: calc(62 / 429 * 100%);
@@ -60,8 +54,8 @@
     border: 0;
     padding: 0;
 
-    background: rgba(255, 255, 255, .025);
-    color: rgba(255, 255, 255, .62);
+    background: var(--jhk-color-gray-255-a-0250);
+    color: var(--jhk-color-gray-255-a-6200);
 
     cursor: pointer;
 
@@ -75,35 +69,26 @@
         box-shadow .12s ease;
 }
 
-/* Make the hit areas visible, but still subtle */
-
 .slot span {
     font-family: var(--jhk-font-mono);
     font-size: clamp(7px, 2.15vw, 10px);
     font-weight: bold;
     letter-spacing: .08em;
     opacity: .65;
-    text-shadow: 0 0 7px rgba(255, 255, 255, .22);
+    text-shadow: 0 0 7px var(--jhk-color-gray-255-a-2200);
 }
 
 .slot:hover,
 .slot:active {
-    background: rgba(255, 255, 255, .13);
-    color: rgba(255, 255, 255, .95);
-    box-shadow: inset 0 0 12px rgba(255, 255, 255, .08);
+    background: var(--jhk-color-gray-255-a-1300);
+    color: var(--jhk-color-gray-255-a-9500);
+    box-shadow: inset 0 0 12px var(--jhk-color-gray-255-a-0800);
 }
 
 .slot:hover span,
 .slot:active span {
     opacity: 1;
 }
-
-/* Figma:
-   Good 1  left 36  top 373
-   Good 2  left 118 top 373
-   Good 3  left 193 top 373
-   Good 4  left 268 top 373
-*/
 
 .slot-1 {
     left: calc(36 / 429 * 100%);
@@ -125,13 +110,6 @@
     top: calc(373 / 786 * 100%);
 }
 
-/* SECOND ROW
-   Good 5  left 42  top 528
-   Good 6  left 117 top 528
-   Good 7  left 192 top 528
-   Good 8  left 269 top 528
-*/
-
 .slot-5 {
     left: calc(42 / 429 * 100%);
     top: calc(528 / 786 * 100%);
@@ -152,14 +130,14 @@
     top: calc(528 / 786 * 100%);
 }
 
-/* SIDE CONTROLS — EXACT FIGMA */
+/* SIDE CONTROLS */
 
 .control {
     border: 0;
     padding: 0;
 
-    background: rgba(255, 255, 255, .025);
-    color: rgba(255, 255, 255, .55);
+    background: var(--jhk-color-gray-255-a-0250);
+    color: var(--jhk-color-gray-255-a-5500);
 
     cursor: pointer;
 
@@ -176,16 +154,9 @@
 
 .control:hover,
 .control:active {
-    background: rgba(255, 255, 255, .13);
-    color: #fff;
+    background: var(--jhk-color-gray-255-a-1300);
+    color: var(--jhk-color-gray-255);
 }
-
-/* Coin:
-   width 49
-   height 38
-   left 357
-   top 434
-*/
 
 .coin {
     left: calc(357 / 429 * 100%);
@@ -194,26 +165,12 @@
     height: calc(38 / 786 * 100%);
 }
 
-/* Home:
-   width 49
-   height 38
-   left 357
-   top 657
-*/
-
 .home {
     left: calc(357 / 429 * 100%);
     top: calc(657 / 786 * 100%);
     width: calc(49 / 429 * 100%);
     height: calc(38 / 786 * 100%);
 }
-
-/* MEMORY:
-   width 258
-   height 80
-   left 85
-   top 717
-*/
 
 .memory-label {
     left: calc(85 / 429 * 100%);
@@ -225,7 +182,7 @@
     align-items: center;
     justify-content: center;
 
-    color: rgba(255, 255, 255, .2);
+    color: var(--jhk-color-gray-255-a-2000);
     font-size: clamp(8px, 2.3vw, 12px);
     letter-spacing: .3em;
 
@@ -257,10 +214,8 @@
     }
 }
 
-/* Keyboard users still get a visible target */
-
 .slot:focus-visible,
 .control:focus-visible {
-    outline: 1px solid rgba(255, 255, 255, .8);
+    outline: 1px solid var(--jhk-color-gray-255-a-8000);
     outline-offset: 1px;
 }

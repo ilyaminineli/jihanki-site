@@ -1,0 +1,215 @@
+/* SCREEN */
+
+#screen {
+    position: absolute;
+
+    left: 176.91px;
+    top: 134.87px;
+    width: 549.18px;
+    height: 431.25px;
+
+    overflow: hidden;
+
+    background: var(--jhk-color-gray-0-a-3000);
+
+    border: 1px solid var(--jhk-color-gray-255-a-0800);
+
+    box-shadow:
+        inset 0 0 30px var(--jhk-color-gray-0-a-8200),
+        0 0 10px var(--jhk-color-gray-0-a-6000);
+
+    z-index: 20;
+}
+
+#screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 30;
+
+    background:
+        repeating-linear-gradient(0deg,
+            var(--jhk-transparent) 0px,
+            var(--jhk-transparent) 2px,
+            var(--jhk-color-gray-255-a-0350) 3px);
+}
+
+#screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 31;
+
+    background:
+        linear-gradient(110deg,
+            var(--jhk-color-gray-255-a-0350),
+            var(--jhk-transparent) 35%);
+}
+
+#screen-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 20;
+    overflow: hidden;
+    color: var(--jhk-color-gray-220-a-8400);
+}
+
+/* START SCREEN  */
+
+.boot {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    animation: boot-flicker 5s infinite;
+}
+
+.boot-japanese {
+    font-family:
+        "Yu Mincho",
+        "Hiragino Mincho ProN",
+        serif;
+
+    font-size: 27px;
+    letter-spacing: .28em;
+    margin-left: .28em;
+
+    text-shadow: 0 0 7px var(--jhk-color-gray-220-a-1800);
+}
+
+.boot-title {
+    margin-top: 4px;
+    font-size: 16px;
+    letter-spacing: .30em;
+    margin-left: .30em;
+}
+
+.boot-subtitle {
+    margin-top: 5px;
+    font-size: 7px;
+    letter-spacing: .28em;
+    margin-left: .28em;
+    opacity: .42;
+}
+
+.boot-loading {
+    margin-top: 25px;
+    font-size: 7px;
+    letter-spacing: .15em;
+    opacity: .3;
+    animation: loading-blink 1.6s infinite;
+}
+
+@keyframes boot-flicker {
+
+    0%,
+    90%,
+    100% {
+        opacity: 1;
+    }
+
+    91% {
+        opacity: .72;
+    }
+
+    92% {
+        opacity: 1;
+    }
+
+    95% {
+        opacity: .88;
+    }
+}
+
+@keyframes loading-blink {
+
+    0%,
+    40% {
+        opacity: .12;
+    }
+
+    50% {
+        opacity: .55;
+    }
+
+    60%,
+    100% {
+        opacity: .25;
+    }
+}
+
+/* ARCHIVE INSIDE CRT */
+
+.archive {
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.archive::-webkit-scrollbar {
+    display: none;
+}
+
+.archive-header {
+    display: flex;
+    justify-content: space-between;
+
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+
+    border-bottom: 1px solid var(--jhk-color-gray-255-a-1000);
+}
+
+.archive-title {
+    font-size: 9px;
+    letter-spacing: .15em;
+}
+
+.archive-status {
+    font-size: 7px;
+    opacity: .40;
+}
+
+.archive-item {
+    display: block;
+    width: 100%;
+
+    margin-bottom: 5px;
+    padding: 7px;
+
+    border: 1px solid var(--jhk-color-gray-255-a-0800);
+
+    background: var(--jhk-color-gray-0-a-3000);
+
+    color: var(--jhk-color-gray-220-a-7200);
+
+    font-family: var(--jhk-font-mono);
+    font-size: 8px;
+
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.archive-item:hover {
+    background: var(--jhk-color-gray-255-a-0600);
+    color: var(--jhk-color-gray-255);
+}
+
+.archive-item small {
+    display: block;
+    margin-top: 3px;
+    opacity: .40;
+    font-size: 6px;
+}

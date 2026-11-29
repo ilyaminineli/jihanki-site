@@ -1,0 +1,139 @@
+/* ARTIFACT / MEMORY VIEW */
+
+#artifact {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: var(--jhk-color-gray-0-a-9700);
+}
+
+#artifact.open {
+    display: flex;
+}
+
+.artifact-window {
+    position: relative;
+
+    box-sizing: border-box;
+    width: min(720px, calc(100vw - 24px));
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    padding: clamp(14px, 2.5vw, 22px);
+
+    background: var(--jhk-color-gray-9);
+    color: var(--jhk-color-gray-221);
+
+    border: 1px solid var(--jhk-color-gray-255-a-1400);
+
+    box-shadow:
+        0 0 40px var(--jhk-color-gray-0-a-9000),
+        inset 0 0 30px var(--jhk-color-gray-255-a-0250);
+}
+
+#artifact-close {
+    position: sticky;
+    top: 0;
+    float: right;
+
+    width: 30px;
+    height: 30px;
+
+    border: 1px solid var(--jhk-color-gray-255-a-1500);
+
+    background: var(--jhk-color-gray-17);
+    color: var(--jhk-color-gray-170);
+
+    cursor: pointer;
+}
+
+#artifact-content {
+    clear: both;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding-top: 12px;
+}
+
+.artifact-title {
+    margin: 0 0 8px;
+    font-size: 18px;
+    letter-spacing: .12em;
+}
+
+.artifact-meta {
+    margin-bottom: 18px;
+    color: var(--jhk-color-gray-119);
+    font-size: 11px;
+}
+
+.artifact-text {
+    white-space: pre-wrap;
+    line-height: 1.65;
+    font-size: 13px;
+}
+
+.artifact-media {
+    display: block;
+    max-width: 100%;
+    max-height: 65vh;
+    margin: 0 auto;
+}
+
+.artifact-audio {
+    width: 100%;
+}
+
+.artifact-video {
+    display: block;
+    width: 100%;
+    max-height: 70vh;
+    background: var(--jhk-color-gray-0);
+}
+
+@media (max-height: 700px) {
+    .artifact-window {
+        max-height: 84vh;
+    }
+}
+
+@media (max-width: 380px) {
+    #screen {}
+}
+
+.archive-external-link {
+    color: var(--jhk-color-gray-221);
+    text-decoration: underline;
+    letter-spacing: .08em;
+    font-size: 11px
+}
+
+.voicebank-artifact {
+    max-width: 620px;
+    margin: auto
+}
+
+.voicebank-artifact .artifact-media {
+    max-height: 42vh
+}
+
+.voicebank-subtitle,
+.voicebank-context {
+    color: var(--jhk-color-gray-153);
+    font-size: 11px;
+    letter-spacing: .08em
+}

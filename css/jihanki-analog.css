@@ -1,34 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=VT323&display=swap");
 
-/* JIHANKI Analog UI System — shared visual tokens and component rules. */
-:root {
-  color-scheme: dark;
-  --jhk-ink: #050505;
-  --jhk-screen: #080808;
-  --jhk-panel: #0d0d0d;
-  --jhk-panel-raised: #121212;
-  --jhk-panel-hover: #191919;
-  --jhk-text: #dddddd;
-  --jhk-text-strong: #eeeeee;
-  --jhk-text-soft: #aaaaaa;
-  --jhk-text-muted: #777777;
-  --jhk-text-faint: #555555;
-  --jhk-line: rgba(225, 225, 225, .14);
-  --jhk-line-soft: rgba(225, 225, 225, .08);
-  --jhk-line-strong: rgba(225, 225, 225, .32);
-  --jhk-phosphor: rgba(235, 235, 235, .82);
-  --jhk-focus: rgba(235, 235, 235, .72);
-  --jhk-font-japanese: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
-  --jhk-radius: 0;
-  --jhk-space-1: 4px;
-  --jhk-space-2: 8px;
-  --jhk-space-3: 12px;
-  --jhk-space-4: 16px;
-  --jhk-border: 1px solid var(--jhk-line);
-  --jhk-font-mono: "VT323", "Courier New", monospace;
-}
-
-/* CHRONOLOGY: retain the large archive index, but use the machine's type and contrast. */
+/* JIHANKI Analog UI System */
 .temporal-archive {
   margin: 0;
   padding: 0 0 8px;
@@ -223,7 +195,7 @@
 }
 
 .temporal-year-stamp {
-  color: transparent;
+  color: var(--jhk-transparent);
   font: 700 28px/1 var(--jhk-font-mono);
   -webkit-text-stroke: 1px var(--jhk-text-muted);
 }
@@ -251,7 +223,7 @@
 }
 
 .temporal-record-media {
-  background: repeating-linear-gradient(0deg, transparent 0 17px, rgba(255, 255, 255, .035) 18px), var(--jhk-panel-raised);
+  background: repeating-linear-gradient(0deg, var(--jhk-transparent) 0 17px, var(--jhk-color-gray-255-a-0350) 18px), var(--jhk-panel-raised);
 }
 
 .temporal-record-placeholder {
@@ -340,17 +312,16 @@
   }
 }
 
-/* MEMORY NETWORK: monochrome phosphor. Relation types and precision remain encoded structurally. */
 .memory-map-panel .map-canvas {
   background:
-    radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, .055), transparent 68%),
-    repeating-linear-gradient(0deg, transparent 0 27px, rgba(220, 220, 220, .035) 28px),
-    repeating-linear-gradient(90deg, transparent 0 27px, rgba(220, 220, 220, .025) 28px),
-    #070707 !important;
+    radial-gradient(ellipse at 50% 50%, var(--jhk-color-gray-255-a-0550), var(--jhk-transparent) 68%),
+    repeating-linear-gradient(0deg, var(--jhk-transparent) 0 27px, var(--jhk-color-gray-220-a-0350) 28px),
+    repeating-linear-gradient(90deg, var(--jhk-transparent) 0 27px, var(--jhk-color-gray-220-a-0250) 28px),
+    var(--jhk-color-gray-7) !important;
 }
 
 .memory-map-panel .map-pan-layer {
-  background: transparent !important;
+  background: var(--jhk-transparent) !important;
 }
 
 .memory-map-panel .map-prefecture-backdrop {
@@ -367,32 +338,32 @@
 }
 
 .memory-map-panel .japan-land-glow {
-  stroke: rgba(230, 230, 230, .13) !important;
+  stroke: var(--jhk-color-gray-230-a-1300) !important;
   filter: none !important;
 }
 
 .memory-map-panel .japan-land {
-  fill: rgba(220, 220, 220, .025) !important;
-  stroke: rgba(220, 220, 220, .18) !important;
+  fill: var(--jhk-color-gray-220-a-0250) !important;
+  stroke: var(--jhk-color-gray-220-a-1800) !important;
 }
 
 .memory-map-panel .japan-islet {
-  fill: rgba(220, 220, 220, .025) !important;
-  stroke: rgba(220, 220, 220, .16) !important;
+  fill: var(--jhk-color-gray-220-a-0250) !important;
+  stroke: var(--jhk-color-gray-220-a-1600) !important;
 }
 
 .memory-map-panel .map-pan-layer .map-pin-place-card {
-  border: 1px solid rgba(220, 220, 220, .48) !important;
+  border: 1px solid var(--jhk-color-gray-220-a-4800) !important;
   border-radius: 0 !important;
-  background: rgba(5, 5, 5, .94) !important;
+  background: var(--jhk-color-gray-5-a-9400) !important;
   color: var(--jhk-text) !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .62) !important;
+  box-shadow: 0 2px 8px var(--jhk-color-gray-0-a-6200) !important;
 }
 
 .memory-map-panel .map-pan-layer .map-pin-jp {
   color: var(--jhk-text-strong) !important;
   font-family: var(--jhk-font-japanese) !important;
-  text-shadow: 0 0 2px rgba(255, 255, 255, .16) !important;
+  text-shadow: 0 0 2px var(--jhk-color-gray-255-a-1600) !important;
 }
 
 .memory-map-panel .map-pan-layer .map-pin-en {
@@ -410,89 +381,89 @@
 .memory-map-panel .map-pan-layer .map-pin-place-card:focus-visible,
 .memory-map-panel .map-pan-layer .map-pin-place-card:hover,
 .memory-map-panel .map-pan-layer .map-pin-place-card:active {
-  border-color: rgba(245, 245, 245, .78) !important;
-  background: rgba(20, 20, 20, .98) !important;
-  box-shadow: 0 0 7px rgba(255, 255, 255, .12) !important;
-  outline: 1px solid rgba(225, 225, 225, .25) !important;
+  border-color: var(--jhk-color-gray-245-a-7800) !important;
+  background: var(--jhk-color-gray-20-a-9800) !important;
+  box-shadow: 0 0 7px var(--jhk-color-gray-255-a-1200) !important;
+  outline: 1px solid var(--jhk-color-gray-225-a-2500) !important;
   outline-offset: 2px;
 }
 
 .memory-map-panel .map-pan-layer .map-pin-dot-only {
-  border-color: rgba(220, 220, 220, .72) !important;
-  background: rgba(5, 5, 5, .94) !important;
-  box-shadow: 0 0 4px rgba(255, 255, 255, .12) !important;
+  border-color: var(--jhk-color-gray-220-a-7200) !important;
+  background: var(--jhk-color-gray-5-a-9400) !important;
+  box-shadow: 0 0 4px var(--jhk-color-gray-255-a-1200) !important;
 }
 
 .memory-map-panel .map-pan-layer .map-pin-dot-only span {
-  background: rgba(235, 235, 235, .82) !important;
+  background: var(--jhk-color-gray-235-a-8200) !important;
   box-shadow: none !important;
 }
 
 .memory-map-panel .map-pan-layer .map-pin-dot-only:focus-visible,
 .memory-map-panel .map-pan-layer .map-pin-dot-only:hover {
-  border-color: #eee !important;
-  background: #181818 !important;
-  box-shadow: 0 0 7px rgba(255, 255, 255, .18) !important;
-  outline: 1px solid rgba(235, 235, 235, .24) !important;
+  border-color: var(--jhk-color-gray-238) !important;
+  background: var(--jhk-color-gray-24) !important;
+  box-shadow: 0 0 7px var(--jhk-color-gray-255-a-1800) !important;
+  outline: 1px solid var(--jhk-color-gray-235-a-2400) !important;
 }
 
 .memory-map-panel .map-connections line,
 .memory-map-panel .map-leader {
-  stroke: rgba(215, 215, 215, .42) !important;
+  stroke: var(--jhk-color-gray-215-a-4200) !important;
   filter: none !important;
 }
 
 .memory-map-panel .map-memory-mode .map-connections line.map-edge-within {
-  stroke: rgba(225, 225, 225, .28) !important;
+  stroke: var(--jhk-color-gray-225-a-2800) !important;
 }
 
 .memory-map-panel .map-memory-mode .map-connections line.map-edge-near {
-  stroke: rgba(225, 225, 225, .42) !important;
+  stroke: var(--jhk-color-gray-225-a-4200) !important;
 }
 
 .memory-map-panel .map-memory-mode .map-connections line.map-edge-located-on {
-  stroke: rgba(235, 235, 235, .55) !important;
+  stroke: var(--jhk-color-gray-235-a-5500) !important;
 }
 
 .memory-map-panel .map-memory-mode .map-connections line.map-edge-overlooks,
 .memory-map-panel .map-memory-mode .map-connections line.map-edge-connected-to {
-  stroke: rgba(235, 235, 235, .68) !important;
+  stroke: var(--jhk-color-gray-235-a-6800) !important;
 }
 
 .memory-map-panel .map-memory-mode .map-connections line.map-edge-transit-corridor {
-  stroke: rgba(245, 245, 245, .72) !important;
+  stroke: var(--jhk-color-gray-245-a-7200) !important;
 }
 
 .memory-map-panel .map-connections line.map-edge-chronology {
-  stroke: rgba(245, 245, 245, .78) !important;
+  stroke: var(--jhk-color-gray-245-a-7800) !important;
   filter: none !important;
 }
 
 .memory-map-panel .map-pan-layer .map-region-label {
-  color: rgba(220, 220, 220, .32) !important;
+  color: var(--jhk-color-gray-220-a-3200) !important;
   text-shadow: none !important;
 }
 
 .memory-map-panel .map-origin-dot {
-  border-color: rgba(235, 235, 235, .78) !important;
-  background: rgba(225, 225, 225, .66) !important;
-  box-shadow: 0 0 5px rgba(255, 255, 255, .18) !important;
+  border-color: var(--jhk-color-gray-235-a-7800) !important;
+  background: var(--jhk-color-gray-225-a-6600) !important;
+  box-shadow: 0 0 5px var(--jhk-color-gray-255-a-1800) !important;
 }
 
 .memory-map-panel .map-origin-precision-site,
 .memory-map-panel .map-origin-precision-locality,
 .memory-map-panel .map-origin-precision-area,
 .memory-map-panel .map-origin-precision-prefecture {
-  background: rgba(220, 220, 220, .14) !important;
-  border-color: rgba(225, 225, 225, .52) !important;
+  background: var(--jhk-color-gray-220-a-1400) !important;
+  border-color: var(--jhk-color-gray-225-a-5200) !important;
   box-shadow: none !important;
 }
 
 .memory-map-panel .map-view-controls {
   border-color: var(--jhk-line-strong) !important;
   border-radius: 0 !important;
-  background: rgba(7, 7, 7, .94) !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .55) !important;
+  background: var(--jhk-color-gray-7-a-9400) !important;
+  box-shadow: 0 2px 8px var(--jhk-color-gray-0-a-5500) !important;
   backdrop-filter: none !important;
 }
 
@@ -521,23 +492,22 @@
 .memory-map-panel .map-legend .legend-precision-locality,
 .memory-map-panel .map-legend .legend-precision-area,
 .memory-map-panel .map-legend .legend-precision-prefecture {
-  border-color: rgba(225, 225, 225, .58) !important;
-  background: rgba(225, 225, 225, .12) !important;
+  border-color: var(--jhk-color-gray-225-a-5800) !important;
+  background: var(--jhk-color-gray-225-a-1200) !important;
   box-shadow: none !important;
 }
 
 .memory-map-panel .map-legend .legend-near,
 .memory-map-panel .map-legend .legend-connected {
-  border-top-color: rgba(220, 220, 220, .58) !important;
+  border-top-color: var(--jhk-color-gray-220-a-5800) !important;
 }
 
 .memory-map-panel .map-canvas::after {
   opacity: .1 !important;
   mix-blend-mode: normal !important;
-  background: repeating-linear-gradient(to bottom, rgba(230, 230, 230, .08) 0, rgba(230, 230, 230, .08) 1px, transparent 1px, transparent 4px) !important;
+  background: repeating-linear-gradient(to bottom, var(--jhk-color-gray-230-a-0800) 0, var(--jhk-color-gray-230-a-0800) 1px, var(--jhk-transparent) 1px, var(--jhk-transparent) 4px) !important;
 }
 
-/* Museum and collectible text shares the same terminal face. */
 .museum-content,
 .museum-intro,
 .collectible-object {
@@ -561,7 +531,6 @@
   font: italic 10px/1.65 var(--jhk-font-mono);
 }
 
-/* Shared controls use squared corners and a restrained keyboard focus indication. */
 .temporal-archive button,
 .memory-map-panel button,
 .museum-content button,
@@ -587,21 +556,18 @@
   }
 }
 
-/* Japanese map labels retain their native display character; their Latin metadata stays terminal mono. */
 .memory-map-panel .map-pin-mobile-label {
   color: var(--jhk-text-strong) !important;
   font: 8px/1.25 var(--jhk-font-japanese) !important;
   letter-spacing: .025em;
 }
 
-
-/* Modal / artifact geometry: keep every archive surface inside the visual viewport. */
 #artifact {
   box-sizing: border-box;
   padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
   overflow: hidden;
   overscroll-behavior: contain;
-  background: rgba(0, 0, 0, .97);
+  background: var(--jhk-color-gray-0-a-9700);
 }
 
 #artifact .artifact-window {
@@ -717,8 +683,6 @@
   }
 }
 
-
-/* Location archive inside the CRT: reserve the physical credit-counter corner. */
 #screen-content .location-archive {
   box-sizing: border-box;
   width: 100%;
@@ -781,24 +745,24 @@
   max-width: 100%;
 }
 
-
-/* Landing cabinet geometry. The green layers in the supplied guide are the hit areas. */
-:root {
-  --jhk-font-interface: var(--jhk-font-mono);
-}
-html, body, button, input, select, textarea {
+html,
+body,
+button,
+input,
+select,
+textarea {
   font-family: var(--jhk-font-interface);
   font-kerning: normal;
   font-feature-settings: "kern" 1, "liga" 0;
 }
 
-/* Figma image_1: 899 × 1646 at (3, 8) on the 904 × 1656 artboard. */
 #jihanki {
   left: 3px;
   top: 8px;
   width: 899px;
   height: 1646px;
 }
+
 #machine-image {
   display: block;
   width: 899px;
@@ -807,14 +771,13 @@ html, body, button, input, select, textarea {
   image-rendering: auto;
 }
 
-/* Figma CRT rectangle: (176.91, 134.87), 549.18 × 431.25.
-   Preserve the original 238 × 177 UI layout and scale X/Y independently to this aperture. */
 #screen {
   left: 176.91px;
   top: 134.87px;
   width: 549.18px;
   height: 431.25px;
 }
+
 #screen-content {
   width: 238px;
   height: 177px;
@@ -822,6 +785,7 @@ html, body, button, input, select, textarea {
   transform: scale(2.307479, 2.436441);
   transform-origin: top left;
 }
+
 #screen .credit-display {
   top: 11.6px;
   right: 16.2px;
@@ -831,109 +795,169 @@ html, body, button, input, select, textarea {
   transform-origin: top right;
 }
 
-/* Product windows. Keep the old translucent hit-area treatment, resized to
-   the eight green placement rectangles from the guide. */
-#products, #controls {
+#products,
+#controls {
   width: 904px;
   height: 1656px;
 }
+
 .product {
   width: 143.13px;
   height: 246.5px;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, .13);
+  border: 1px solid var(--jhk-color-gray-255-a-1300);
   border-radius: 0;
-  background: rgba(3, 3, 3, .34);
+  background: var(--jhk-color-gray-3-a-3400);
   box-shadow:
-    inset 0 0 13px rgba(0, 0, 0, .45),
-    0 2px 5px rgba(0, 0, 0, .20);
-  color: rgba(235,235,235,.82);
+    inset 0 0 13px var(--jhk-color-gray-0-a-4500),
+    0 2px 5px var(--jhk-color-gray-0-a-2000);
+  color: var(--jhk-color-gray-235-a-8200);
   font-family: var(--jhk-font-mono);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: .08em;
-  text-shadow: 0 0 5px rgba(255,255,255,.25);
+  text-shadow: 0 0 5px var(--jhk-color-gray-255-a-2500);
 }
+
 .product::before {
   left: 14px;
   width: 7px;
   height: 7px;
 }
+
 .product:hover,
 .product:focus-visible,
 .product:active {
-  background: rgba(0,0,0,.55);
-  color: #fff;
+  background: var(--jhk-color-gray-0-a-5500);
+  color: var(--jhk-color-gray-255);
   box-shadow:
-    inset 0 0 13px rgba(0,0,0,.55),
-    0 0 8px rgba(255,255,255,.10);
+    inset 0 0 13px var(--jhk-color-gray-0-a-5500),
+    0 0 8px var(--jhk-color-gray-255-a-1000);
 }
-#video { left: 80.44px; top: 630.5px; width: 143.13px; height: 246.5px; }
-#photo { left: 239.44px; top: 630.5px; width: 143.13px; height: 246.5px; }
-#note { left: 398.44px; top: 630.5px; width: 143.13px; height: 246.5px; }
-#yokai { left: 557.44px; top: 630.5px; width: 143.13px; height: 246.5px; }
-#music { left: 81.44px; top: 951.5px; width: 143.13px; height: 246.5px; }
-#sound { left: 240.44px; top: 951.5px; width: 143.13px; height: 246.5px; }
-#text { left: 399.44px; top: 951.5px; width: 143.13px; height: 246.5px; }
-#other { left: 558.44px; top: 951.5px; width: 143.13px; height: 246.5px; }
 
-/* The circle is COIN; the lower wide rectangle is HOME. */
+#video {
+  left: 80.44px;
+  top: 630.5px;
+  width: 143.13px;
+  height: 246.5px;
+}
+
+#photo {
+  left: 239.44px;
+  top: 630.5px;
+  width: 143.13px;
+  height: 246.5px;
+}
+
+#note {
+  left: 398.44px;
+  top: 630.5px;
+  width: 143.13px;
+  height: 246.5px;
+}
+
+#yokai {
+  left: 557.44px;
+  top: 630.5px;
+  width: 143.13px;
+  height: 246.5px;
+}
+
+#music {
+  left: 81.44px;
+  top: 951.5px;
+  width: 143.13px;
+  height: 246.5px;
+}
+
+#sound {
+  left: 240.44px;
+  top: 951.5px;
+  width: 143.13px;
+  height: 246.5px;
+}
+
+#text {
+  left: 399.44px;
+  top: 951.5px;
+  width: 143.13px;
+  height: 246.5px;
+}
+
+#other {
+  left: 558.44px;
+  top: 951.5px;
+  width: 143.13px;
+  height: 246.5px;
+}
+
 .machine-control {
   border: 0;
-  background: transparent;
-  color: rgba(235,235,235,.82);
+  background: var(--jhk-transparent);
+  color: var(--jhk-color-gray-235-a-8200);
   font-family: var(--jhk-font-mono);
   font-size: 14px;
-  text-shadow: 0 1px 4px rgba(0,0,0,.9);
+  text-shadow: 0 1px 4px var(--jhk-color-gray-0-a-9000);
 }
+
 #coin-button {
   left: 776.12px;
   top: 774.88px;
   width: 62.76px;
   height: 60.24px;
 }
+
 #home-button {
   left: 750.1px;
   top: 1234.22px;
   width: 114.8px;
   height: 73.57px;
 }
+
 #memory-button {
   left: 174.92px;
   top: 1354.35px;
   width: 553.15px;
   height: 172.3px;
-  border: 1px solid rgba(255, 255, 255, .10);
-  background: rgba(0, 0, 0, .58);
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, .75);
+  border: 1px solid var(--jhk-color-gray-255-a-1000);
+  background: var(--jhk-color-gray-0-a-5800);
+  box-shadow: inset 0 0 18px var(--jhk-color-gray-0-a-7500);
   font-family: var(--jhk-font-mono);
   font-size: 14px;
   letter-spacing: .14em;
-  color: rgba(220,220,220,.76);
+  color: var(--jhk-color-gray-220-a-7600);
 }
+
 #memory-button:hover,
 #memory-button:focus-visible {
-  background: rgba(0, 0, 0, .72);
-  border-color: rgba(255, 255, 255, .18);
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, .75);
-  color: rgba(245,245,245,.9);
+  background: var(--jhk-color-gray-0-a-7200);
+  border-color: var(--jhk-color-gray-255-a-1800);
+  box-shadow: inset 0 0 18px var(--jhk-color-gray-0-a-7500);
+  color: var(--jhk-color-gray-245-a-9000);
 }
+
 .boot-japanese {
   font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif !important;
 }
-.boot-title, .boot-subtitle, .boot-loading,
-.archive, .archive-item, .archive-title, .archive-status {
+
+.boot-title,
+.boot-subtitle,
+.boot-loading,
+.archive,
+.archive-item,
+.archive-title,
+.archive-status {
   font-family: var(--jhk-font-mono);
 }
 
-/* Reduced-motion users get the same layout without decorative flicker. */
 @media (prefers-reduced-motion: reduce) {
-  .boot, .boot-loading { animation: none !important; }
+
+  .boot,
+  .boot-loading {
+    animation: none !important;
+  }
 }
 
-/* The CRT home controls keep the original hierarchy, with VT323 in place of
-   the former Courier lettering. Their dimensions remain the old 238 × 177 UI
-   dimensions and are enlarged only by the single screen transform above. */
 #screen-content .home-primary button,
 #screen-content .home-boot .home-actions button,
 #screen-content .home-archive-tools,
