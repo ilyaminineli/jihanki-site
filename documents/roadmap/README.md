@@ -16,7 +16,7 @@ The roadmap records implemented work and current maintenance. Completed mileston
 | --- | --- | --- |
 | [M73](./M73-HOME-AND-CHRONOLOGY-CLARITY.md) | Home navigation and Chronology | Implemented |
 | [M74](./M74-VISUAL-IDENTITY-AND-REPOSITORY-REFINEMENT.md) | Visual system and repository structure | Initial redesign implemented |
-| [M75](./M75-INTERFACE-AND-EDITORIAL-CLEANUP.md) | Control placement, navigation recovery, hierarchy and editorial cleanup | In progress |
+| [M75](./M75-INTERFACE-AND-EDITORIAL-CLEANUP.md) | Control placement, media audio ducking, navigation recovery, hierarchy and editorial cleanup | Implemented; manual device review remains |
 
 ## Current work
 
