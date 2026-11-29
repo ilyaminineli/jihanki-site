@@ -30,6 +30,9 @@
   --jhk-space-4: 16px;
   --jhk-border: 1px solid var(--jhk-line);
   --jhk-font-mono: "VT323", "Courier New", monospace;
+  --jhk-font-meta: 9px/1.4 var(--jhk-font-ui);
+  --jhk-label-tracking: .02em;
+  --jhk-divider: 1px solid var(--jhk-line-soft);
 }
 
 /* Museum and collectible text shares the same terminal face. */
