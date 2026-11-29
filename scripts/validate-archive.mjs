@@ -196,7 +196,7 @@ if (documentText) {
           ["japan-trip-2026", "nipponbashi"],
           ["japan-trip-2026", "harajuku"],
           ["japan-trip-2026", "takeshita-dori"],
-          ["japan-trip-2026", "takeshita-dori"]
+          ["japan-trip-2026", "tokyu hands"]
         ];
         searchChecks.forEach(([id, phrase]) => {
           if (!searchText?.(id).includes(phrase)) report("Full-text search did not index " + phrase + " in " + id + ".");
