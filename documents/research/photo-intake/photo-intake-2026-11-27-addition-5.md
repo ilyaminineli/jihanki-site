@@ -8,13 +8,13 @@
 
 ## Traveller-confirmed filename register
 
-The register preserves traveller identifications and unresolved details. Confidence describes the evidence for each identification; the JPEGs contain no embedded capture dates or GPS coordinates.
+The JPEGs contain no embedded capture dates or GPS coordinates. Confirmed and unresolved details are recorded separately.
 
-| Original filename | Proposed ID | Confirmed reading / subject | Archive treatment |
+| Original filename | Catalogue ID | Subject / identification | Archive note |
 |---|---:|---|---|
 | `addition_5 (1).jpg` | photo-203 | Entrance identified by the traveller as **Onsen Yurari no Nenba**. The visible vertical sign reads `お食事処 ふじざくら` (Fuji Zakura dining place). | Connect to the Onsen Yurari visit in the 25 July note. Preserve the traveller's wording; do not infer a more precise address from the sign alone. |
 | `addition_5 (2).jpg` | photo-204 | Misty lake and mountain panorama. The traveller does not remember the lake; **Lake Motosu is only a possibility**. | Keep as an unresolved lake view. Do not place it at Lake Motosu yet. |
-| `addition_5 (3).jpg` | photo-205 | A row of illuminated **boats**. | Correct the earlier “capsule-like objects” description. Exact lake, attraction and event remain unknown. |
+| `addition_5 (3).jpg` | photo-205 | A row of illuminated **boats**. | Exact lake, attraction and event remain unknown. |
 | `addition_5 (4).jpg` | photo-206 | Tunnel interior confirmed as **Uno-Misaki Tunnel (宇の岬トンネル)**. | Same tunnel and 25 July visit as the named entrance in `addition_5 (49).jpg`; connect to the existing `tunnel` audiovisual work and 25 July field note. |
 | `addition_5 (5).jpg` | photo-207 | Deer confirmed by the traveller as **Shiki**. | Connect to the Shiki encounter memory, Shiki audiovisual work and Shiki field recordings. The exact date and whether the two deer frames show one or separate encounters are not established. |
 | `addition_5 (6).jpg` | photo-208 | Fire-hose cabinet, hydrant and mailbox. | Subject identified; place remains unknown. |
