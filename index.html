@@ -19,8 +19,8 @@
     <meta property="og:image" content="https://ilyaminineli.github.io/jihanki-site/assets/jihanki_main.png">
     <meta property="og:image:secure_url" content="https://ilyaminineli.github.io/jihanki-site/assets/jihanki_main.png">
     <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="429">
-    <meta property="og:image:height" content="786">
+    <meta property="og:image:width" content="927">
+    <meta property="og:image:height" content="1698">
     <meta property="og:image:alt"
         content="JIHANKI, an interactive memory archive presented as a Japanese vending machine.">
 
@@ -33,16 +33,18 @@
         content="JIHANKI, an interactive memory archive presented as a Japanese vending machine.">
 
     <script>
-        /* Apply the 429 x 932 machine scale before the first mobile paint. */
+        /* Match the 904 × 1656 layout guide before first paint. */
         (function () {
             try {
                 const root = document.documentElement;
-                const width = Math.max(1, root.clientWidth || window.innerWidth || 429);
-                const height = Math.max(1, window.innerHeight || 932);
-                const widthScale = Math.min(width / 429, 1);
+                const width = Math.max(1, root.clientWidth || window.innerWidth || 904);
+                const height = Math.max(1, window.visualViewport?.height || window.innerHeight || 1656);
+                const scaleX = width / 904;
+                const scaleY = height / 1656;
+                const narrowPhone = width <= 560;
                 const shortLandscape = width > height && height < 620;
-                const scrollable = (width <= 560 || shortLandscape) && (932 * widthScale + 24 > height);
-                const scale = scrollable ? widthScale : Math.min(widthScale, height / 932, 1);
+                const scrollable = (narrowPhone || shortLandscape) && (1656 * Math.min(scaleX, 1) + 24 > height);
+                const scale = scrollable ? Math.min(scaleX, 1) : Math.min(scaleX, scaleY, 1);
                 root.style.setProperty("--scale", String(scale));
                 root.classList.toggle("machine-scroll", scrollable);
             } catch (_) { /* The controller applies the same sizing after startup. */ }
@@ -54,7 +56,7 @@
     <style>
         /* =========================================================
    JIHANKI
-   Master coordinate system: 429 × 932
+   Master coordinate system: 904 × 1656
    This is the Figma/iPhone Pro Max composition.
 
    IMPORTANT:
@@ -92,8 +94,8 @@
             position: fixed;
             left: 50%;
             top: 50%;
-            width: 429px;
-            height: 932px;
+            width: 904px;
+            height: 1656px;
 
             transform:
                 translate(-50%, -50%) scale(var(--scale, 1));
@@ -108,16 +110,16 @@
         #jihanki {
             position: absolute;
             left: 0;
-            top: 73px;
-            width: 429px;
-            height: 786px;
+            top: 0;
+            width: 904px;
+            height: 1656px;
             z-index: 1;
         }
 
         #machine-image {
             display: block;
-            width: 429px;
-            height: 786px;
+            width: 904px;
+            height: 1656px;
             user-select: none;
             pointer-events: none;
         }
@@ -130,10 +132,10 @@
         #screen {
             position: absolute;
 
-            left: 98px;
-            top: 151px;
-            width: 238px;
-            height: 177px;
+            left: 175px;
+            top: 133px;
+            width: 553px;
+            height: 435px;
 
             overflow: hidden;
 
@@ -284,8 +286,8 @@
         #products {
             position: absolute;
             inset: 0;
-            width: 429px;
-            height: 932px;
+            width: 904px;
+            height: 1656px;
             z-index: 50;
             pointer-events: none;
         }
@@ -293,8 +295,8 @@
         .product {
             position: absolute;
 
-            width: 62px;
-            height: 85px;
+            width: 148px;
+            height: 250px;
 
             padding: 0;
 
@@ -307,7 +309,7 @@
             color: rgba(235, 235, 235, .82);
 
             font-family: "Courier New", monospace;
-            font-size: 8px;
+            font-size: 15px;
             font-weight: 600;
             letter-spacing: .08em;
 
@@ -331,11 +333,11 @@
             content: "";
 
             position: absolute;
-            left: 7px;
+            left: 14px;
             top: 50%;
 
-            width: 5px;
-            height: 5px;
+            width: 7px;
+            height: 7px;
 
             transform: translateY(-50%);
 
@@ -379,44 +381,44 @@
 
         /* ROW 1 */
         #video {
-            left: 36px;
-            top: 373px;
+            left: 78px;
+            top: 629px;
         }
 
         #photo {
-            left: 118px;
-            top: 373px;
+            left: 237px;
+            top: 629px;
         }
 
         #note {
-            left: 193px;
-            top: 373px;
+            left: 396px;
+            top: 629px;
         }
 
         #yokai {
-            left: 268px;
-            top: 373px;
+            left: 555px;
+            top: 629px;
         }
 
         /* ROW 2 — your new Figma coordinates */
         #music {
-            left: 42px;
-            top: 528px;
+            left: 79px;
+            top: 950px;
         }
 
         #sound {
-            left: 117px;
-            top: 528px;
+            left: 238px;
+            top: 950px;
         }
 
         #text {
-            left: 192px;
-            top: 528px;
+            left: 397px;
+            top: 950px;
         }
 
         #other {
-            left: 269px;
-            top: 528px;
+            left: 556px;
+            top: 950px;
         }
 
         /* =========================================================
@@ -427,8 +429,8 @@
         #controls {
             position: absolute;
             inset: 0;
-            width: 429px;
-            height: 932px;
+            width: 904px;
+            height: 1656px;
             z-index: 60;
             pointer-events: none;
         }
@@ -445,7 +447,7 @@
             color: rgba(235, 235, 235, .75);
 
             font-family: "Courier New", monospace;
-            font-size: 7px;
+            font-size: 12px;
             letter-spacing: .08em;
 
             cursor: pointer;
@@ -471,18 +473,18 @@
 
         /* Coin */
         #coin-button {
-            left: 357px;
-            top: 434px;
-            width: 49px;
-            height: 38px;
+            left: 748px;
+            top: 1232px;
+            width: 119px;
+            height: 78px;
         }
 
         /* Home */
         #home-button {
-            left: 357px;
-            top: 657px;
-            width: 49px;
-            height: 38px;
+            left: 774px;
+            top: 773px;
+            width: 67px;
+            height: 64px;
         }
 
         /* =========================================================
@@ -493,11 +495,10 @@
         #memory-button {
             position: absolute;
 
-            left: 85px;
-            top: 717px;
-
-            width: 258px;
-            height: 80px;
+            left: 173px;
+            top: 1352px;
+            width: 557px;
+            height: 177px;
 
             z-index: 60;
 
@@ -508,7 +509,7 @@
             color: rgba(220, 220, 220, .52);
 
             font-family: "Courier New", monospace;
-            font-size: 8px;
+            font-size: 14px;
             letter-spacing: .14em;
 
             cursor: pointer;
@@ -759,7 +760,7 @@
 
         <!-- Physical machine -->
         <div id="jihanki">
-            <img id="machine-image" src="assets/jihanki_main.png" alt="JIHANKI memory vending machine" draggable="false">
+            <img id="machine-image" src="assets/jihanki_main.png" width="904" height="1656" alt="JIHANKI memory vending machine" draggable="false">
         </div>
 
         <!-- CRT -->
