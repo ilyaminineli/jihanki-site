@@ -1,5 +1,4 @@
-/* M37 — Runtime archive record contracts.
-   Deliberately validates structure and field types, not editorial completeness. */
+/* Archive record schema. */
 
 const STOCK_STATES = new Set([
   "new", "available", "low-stock", "sold-out", "restocking", "archived", "withdrawn"
