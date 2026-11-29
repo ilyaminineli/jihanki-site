@@ -82,7 +82,9 @@ requireText(machine, /SCREEN_UI_SCALE = Object\.freeze\(\{ x: 2\.307479, y: 2\.4
 requireText(machine, /44 \/ \(scale \* SCREEN_UI_SCALE\.x\)/, "Sound hit width must account for both the artboard and inner CRT scale.");
 requireText(machine, /44 \/ \(scale \* SCREEN_UI_SCALE\.y\)/, "Sound hit height must account for both the artboard and inner CRT scale.");
 requireText(machine, /if \(artifactContent\.querySelector\("\\.memory-map-panel"\)\) mapReturnContext = null;/,
-  "Closing a map-origin record must preserve its map return context.");
+  "Closing the map itself must clear its map return context.");
+requireText(machine, /function closeArtifact\(\)[\s\S]*?if \(artifactContent\.querySelector\("\\.memory-map-panel"\)\) mapReturnContext = null;/,
+  "Closing a location or record must not clear its saved map context.");
 requireText(machine, /formatArchiveTimestamp\(entry\.visitedAt\)/,
   "Visit trail timestamps must use the explicit archive date formatter.");
 if (/new Date\(entry\.visitedAt\)\.toLocale/.test(machine)) {
