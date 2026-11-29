@@ -16,7 +16,7 @@ The cabinet shell now uses the supplied 904 × 1656 artboard. Archive data and t
 
 - Screen and hit areas use the uploaded guide's artboard coordinates.
 - The green placement layers define the hit areas: COIN is the circular target at (774, 773), 67 × 64; HOME is the lower rectangular target at (748, 1232), 119 × 78. The action labels and handlers remain attached to their corresponding physical controls.
-- Controls are transparent over the cabinet image. The artwork provides its own metal, recesses and physical labels.
+- Product selectors keep the old translucent outlined hit-area treatment. COIN and HOME remain unpainted hit targets over the printed hardware; the pickup control retains the old subtle dark overlay.
 - Shared analog tokens and existing archive styles remain in place.
 - The original CRT home layout is retained at its former 238 × 177 logical size and scaled uniformly into the new screen area. Product selectors retain the old translucent hit-area treatment at the eight new guide rectangles. English labels use VT323; Japanese lettering retains Mincho.
 - No global replacement of em dashes, multiplication signs or arrows was applied to source writing or archival records. Those characters are not, by themselves, evidence of generated text.
