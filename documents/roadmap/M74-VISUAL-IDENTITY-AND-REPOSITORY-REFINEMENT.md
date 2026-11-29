@@ -57,6 +57,8 @@ Automated checks cover:
 - Fixed cabinet/CRT geometry.
 - Sound-control size, top-right position, non-overlap with primary actions and 44 CSS-pixel touch target.
 - Sound Lab's compact mixer transport, responsive track controls and reduced-motion behaviour.
+- Dynamic viewport and safe-area overlay bounds for mobile Safari.
+- 44px touch targets for Memory Map zoom controls and Collection tabs.
 - Collection hierarchy and retired Daily Rotation paths.
 - Chronology presentation and source-photo/video colour treatment.
 - Map styles contain no gradient or shadow decoration.
