@@ -49,17 +49,14 @@ Sources:
 
 The crater, exposed lava ridge and summit torii images are a single ascent sequence. The 1 August chapter confirms the climb. The torii is catalogued as a summit threshold, not attributed to a particular shrine building or sub-shrine because the photograph does not establish that finer name.
 
-### Saiko ridge and Fujisan Dragon Tower
+### Satyam 1 and Fujisan Dragon Tower
 
 **Records:** `photo-127`, `photo-128`, `photo-130`
 
-- `photo-127` is the Satyam 1 ridge lookout in former Kamikuishiki village, Yamanashi. The exact position within the former compound is not established.
-- `photo-128` and `photo-130` show Fujisan Dragon Tower at Tagonoura Minato Park, Fuji City, Shizuoka. They are not part of the Saiko ridge sequence.
+- `photo-127` shows the Satyam 1 ridge lookout in former Kamikuishiki village, Yamanashi. The exact position within the former compound is not established.
+- `photo-128` and `photo-130` show Fujisan Dragon Tower at Tagonoura Minato Park, Fuji City, Shizuoka.
 
-The 27 July account records the Manyōshū stone and Saiko ridge outing. The Japan Tourism Agency describes the wider route through Koyodai and Sankodai toward Mount Ashiwada; the archive does not assign an exact summit or trail position to the photographs.
-
-Source:
-- [Japan Tourism Agency — Koyodai, Sankodai, and Mt. Ashiwada: Mt. Fuji from the Tokai Nature Trail](https://www.mlit.go.jp/tagengo-db/en/R1-00143.html)
+The 27 July account separately records the Manyōshū stone and Saiko ridge outing.
 
 ### Fujisan Sengen Shrine — 26 July daytime visit
 
@@ -127,23 +124,14 @@ Sources:
 - [Official 2026 event gallery](https://www.town.fujikawaguchiko.lg.jp/upload/file/Coco_/COCO_2026.pdf)
 - [Event announcement and venue information](https://www.at-s.com/event/article/1850880)
 
-## Cross-collection visual themes worth preserving
+## Cross-collection groupings
 
-### Night infrastructure as a presence
-
-The forest telephone booth, vending machines, tunnel exit marker, pedestrian signals, road mirrors, bus terminal, and isolated streetlights form a visual vocabulary of infrastructure at the edge of human activity. This reinforces the Jihanki concept already present in the sound and video projects: mundane machines and road objects gain a different character when encountered at night, in rain, or in an otherwise empty landscape.
-
-### Water as a recurring boundary
-
-Several different water scenes should remain distinct in the archive: storm coast and harbour beacon (`photo-91`–`photo-92`), night lake and reflected beam (`photo-97`, `photo-109`, `photo-120`, `photo-125`), stream and bridge (`photo-117`–`photo-118`), industrial waterway and steam (`photo-90`, `photo-129`), and the Kyoto river (`photo-139`). Their similarity is thematic, not proof that they share a place.
-
-### Records, toys, games and physical media
-
-The retro museum photographs, the separate arcade image and the Kyoto shop photograph `photo-22` remain distinct. The arcade venue is unknown; `photo-22` is Banbutsu Sōzō-bō in Kyoto.
-
-### Framed landscapes and ordinary rituals
-
-The room in `photo-137` shows the paired circular and square garden windows associated with Genko-an. This is now a strong visual match to the traveller-confirmed Kyoto visit and is linked to the additional Genko-an interior images (`photo-151`–`photo-153`). The earlier Fuji image (`photo-14`) is a separate rectangular multi-pane wooden lattice view. The flower still lifes (`photo-96`, `photo-112`), roadside stone marker (`photo-106`), lanterns and summit torii extend the project’s interest in small ritual objects and the act of framing a landscape. These are editorial groupings, not identifications of a particular shrine or botanical species.
+| Group | Records | Editorial note |
+| --- | --- | --- |
+| Night infrastructure | `photo-98`, `photo-107`, `photo-113`, `photo-131` and earlier machine photographs | Group thematically; do not infer exact shop or road locations. |
+| Water scenes | `photo-90`–`photo-92`, `photo-97`, `photo-109`, `photo-117`–`photo-120`, `photo-125`, `photo-129`, `photo-139` | Keep coast, harbour, lakes, stream, industrial waterway and Kyoto river as separate places. |
+| Toys, games and physical media | Kawaguchiko Retro Toys Museum, `photo-99`, `photo-22` | The museum, unplaced arcade and Kyoto shop are distinct records. |
+| Framed landscapes and objects | Genko-an, `photo-14`, `photo-96`, `photo-106`, `photo-112`, summit torii | Keep visual groupings separate from unverified shrine or species identifications. |
 
 ## Odawara Castle and Ueno-ebisumachi
 
