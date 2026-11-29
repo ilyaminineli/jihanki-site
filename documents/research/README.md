@@ -1,24 +1,24 @@
-# Research and working provenance
+# Research
 
-This folder contains internal identification work and concept records that support the archive. These documents are useful for maintaining source confidence and historical context, but they are not visitor-facing archive entries or interface copy.
+Internal references for identifying and maintaining JIHANKI archive material. Entries preserve original filenames, catalogue IDs, evidence and unresolved details. They are not visitor-facing archive content.
 
-## Photo identification work
+## Photo identification
 
-- [Addition 3 intake](photo-intake/photo-intake-2026-11-27.md) preserves the filename-level review for `photo-141`–`photo-172`.
-- [Addition 4 intake](photo-intake/photo-intake-2026-11-27-addition-4.md) preserves the review and traveller confirmations for `photo-173`–`photo-202`.
-- [Addition 5 intake](photo-intake/photo-intake-2026-11-27-addition-5.md) preserves the review and traveller confirmations for `photo-203`–`photo-251`.
-- [Open photo-identification questions](photo-identification/photo-memory-prompts-2026-11-27.md) records unresolved place and sequence questions. Treat each as a question, not as established metadata.
+- [Addition 3 intake](photo-intake/photo-intake-2026-11-27.md) — `photo-141`–`photo-172`.
+- [Addition 4 intake](photo-intake/photo-intake-2026-11-27-addition-4.md) — `photo-173`–`photo-202`.
+- [Addition 5 intake](photo-intake/photo-intake-2026-11-27-addition-5.md) — `photo-203`–`photo-251`.
+- [Unresolved photo identifications](photo-identification/unresolved-photo-identifications-2026-11-27.md) — open place and sequence details.
 
-The maintained [cross-collection photo identification register](../notes/photo-identification-register.md) is the concise reference for confidence, known corrections and curated relationships. Keep uncertain locations uncertain. Do not promote a visual resemblance into a factual relationship.
+The [cross-collection identification register](../notes/photo-identification-register.md) is the main reference for confirmed links and confidence. Keep unverified places and relationships unresolved.
 
 ## Concepts
 
-- [Archive Rotation](concepts/archive-rotation.md) preserves an earlier creative concept about layers of memory and a fictional tunnel archive. The date-based visitor feature was retired; the artwork concept remains distinct from the current site navigation.
+- [Archive Rotation](concepts/archive-rotation.md) — an earlier artwork concept. The date-based visitor feature is retired.
 
-## Handling rules
+## Source handling
 
-- Preserve traveller-confirmed statements and the original filename-to-record mappings.
-- Do not rewrite first-person source accounts as interface copy.
-- Do not display intake prompts or unresolved questions as archive records.
-- When a question is resolved, update the maintained identification register and the relevant archive metadata. Preserve unresolved details rather than guessing.
-- Keep concept writing separate from factual descriptions of real locations and structures.
+- Retain original filenames and stable catalogue IDs.
+- Attribute traveller confirmations and external evidence.
+- Keep visual resemblance separate from factual identification.
+- Update the main register when an open detail is resolved.
+- Do not turn research notes into archive records without editorial review.
