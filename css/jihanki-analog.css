@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=VT323&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Zen+Antique&display=swap");
 
 /* JIHANKI Analog UI System — shared visual tokens and component rules. */
 :root {
@@ -18,7 +18,11 @@
   --jhk-line-strong: rgba(225, 225, 225, .32);
   --jhk-phosphor: rgba(235, 235, 235, .82);
   --jhk-focus: rgba(235, 235, 235, .72);
-  --jhk-font-japanese: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  --jhk-font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --jhk-font-body: Georgia, "Times New Roman", "Zen Antique", serif;
+  --jhk-font-display: "Zen Antique", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --jhk-font-japanese: "Zen Antique", "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  --jhk-font-japanese-dot: "DotGothic16", "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
   --jhk-radius: 0;
   --jhk-space-1: 4px;
   --jhk-space-2: 8px;
@@ -34,8 +38,8 @@
   padding: 0 0 8px;
   color: var(--jhk-text);
   background: var(--jhk-screen);
-  font-family: var(--jhk-font-mono);
-  line-height: 1.5;
+  font-family: var(--jhk-font-ui);
+  line-height: 1.6;
 }
 
 .temporal-marquee {
@@ -919,7 +923,7 @@ html, body, button, input, select, textarea {
   color: rgba(245,245,245,.9);
 }
 .boot-japanese {
-  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif !important;
+  font-family: var(--jhk-font-japanese-dot) !important;
 }
 .boot-title, .boot-subtitle, .boot-loading,
 .archive, .archive-item, .archive-title, .archive-status {
@@ -943,4 +947,47 @@ html, body, button, input, select, textarea {
 #screen-content .archive-item,
 #screen-content .archive-item small {
   font-family: var(--jhk-font-mono) !important;
+}
+
+
+/* Reading and display roles. VT323 remains reserved for the machine itself. */
+.markdown-rendered,
+.markdown-rendered p,
+.markdown-rendered li,
+.artifact-text,
+.temporal-purpose,
+.temporal-now p,
+.temporal-locality>p,
+.temporal-echo>p,
+.temporal-footnote,
+.museum-shelf-guide p {
+  font-family: var(--jhk-font-body);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.artifact-title,
+.exploration-heading h1 {
+  font-family: var(--jhk-font-display);
+  letter-spacing: .015em;
+}
+
+.exploration-panel,
+.museum-content,
+.museum-intro,
+.collectible-object {
+  font-family: var(--jhk-font-ui);
+}
+
+.temporal-wordmark {
+  font-family: var(--jhk-font-mono);
+}
+
+.map-pin-jp,
+.map-region-label-jp,
+.boot-japanese {
+  font-family: var(--jhk-font-japanese-dot);
 }
