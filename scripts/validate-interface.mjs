@@ -86,6 +86,8 @@ const closeEnd = machine.indexOf("function mediaMetadataMarkup(", closeStart);
 const closeArtifact = closeStart >= 0 && closeEnd > closeStart ? machine.slice(closeStart, closeEnd) : "";
 requireText(closeArtifact, /if \(artifactContent\.querySelector\("\\.memory-map-panel"\)\) mapReturnContext = null;/,
   "Closing the map itself must clear its map return context.");
+requireText(closeArtifact, /Keep the map snapshot while closing a location or record opened from it\./,
+  "Closing a location or record must preserve its saved map context.");
 requireText(machine, /formatArchiveTimestamp\(entry\.visitedAt\)/,
   "Visit trail timestamps must use the explicit archive date formatter.");
 if (/new Date\(entry\.visitedAt\)\.toLocale/.test(machine)) {
