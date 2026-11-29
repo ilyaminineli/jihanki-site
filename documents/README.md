@@ -1,40 +1,26 @@
 # JIHANKI documents
 
-Markdown is the editable format for field notes, project texts, research, scripts and internal documentation. Preserve source wording and identify whether a text is a first-hand account, a traveller's recollection, an external corroboration or an editorial inference.
+This folder contains archive source material, research, project documents and engineering references. Keep editorial records separate from working prompts and implementation notes.
 
-## Visitor-facing archive material
+## Archive and source records
 
-Only deliberately curated memories should be added to the public catalogue in `data/archive.js`. Internal registers, prompts, implementation notes and working analysis are not automatically visitor-facing entries.
+- [Daily Japan expedition archive](notes/daily/README.md) contains the chronological travel chapters.
+- [三浦正重さん and かどや商店](notes/contacts/kadoya-shoten-miura.md) records the contact memory and related shop photographs.
+- [Takismana's Katori account](notes/takismana-katori.md) and [Fujisan account](notes/takismana-fujisan.md) preserve first-person travel recollections.
+- [Photo identification register](notes/photo-identification-register.md) tracks source confidence and cross-collection relationships.
+- Photo intake registers for additions 3, 4 and 5 preserve filename-level identification work.
+- [Japan map coordinate register](notes/map-coordinate-register-2026-11-27.md) records map sources and location precision.
+- [Traveller corroborations](notes/dynakyris-japan-corroborations-2026-11-27.md) preserve a separate perspective.
 
-## Editorial and source registers
+These are editorial and provenance documents. Working prompts, unresolved questions and internal analysis are not automatically visitor-facing archive entries.
 
-- [Daily Japan expedition archive](notes/daily/README.md) — chronological source-derived travel chapters.
-- [三浦正重さん — かどや商店](notes/contacts/kadoya-shoten-miura.md) — contact memory and the connected shop photographs / performance record.
-- [Takismana — Katori](notes/takismana-katori.md) and [Takismana — Fujisan](notes/takismana-fujisan.md) — complete first-person travel accounts, preserved in their original wording and connected to the visitor archive.
-- [Cross-collection photo identification register](notes/photo-identification-register.md) — 251 unique Japan photographs, confidence levels, corrections and relationships.
-- [Addition 3 photo intake](notes/photo-intake-2026-11-27.md) — filename-level register for photos 141–172.
-- [Addition 4 photo intake](notes/photo-intake-2026-11-27-addition-4.md) — filename-level register for photos 173–202.
-- [Addition 5 photo intake](notes/photo-intake-2026-11-27-addition-5.md) — filename-level register for photos 203–251 and the traveller-confirmed cross-collection links.
-- [Photo memory prompts](notes/photo-memory-prompts-2026-11-27.md) — unresolved identification questions; resolved answers are retained to prevent asking them again.
-- [Japan map coordinate register](notes/map-coordinate-register-2026-11-27.md) — source SVG, coordinate transform and precision classes.
-- [DYNAKYRIS Japan corroborations](notes/dynakyris-japan-corroborations-2026-11-27.md) — a separate traveller's perspective, preserved as edited summaries.
+## Design and engineering
 
-These documents are editorial provenance. Do not place their working titles, filenames or analysis prompts into the vending machine as visitor-facing memories unless intentionally adapted.
+- [Design principles](design/JIHANKI-ANALOG-DESIGN-SYSTEM.md) describe visual identity, typography and archive presentation.
+- [Architecture index](architecture/README.md) links to the runtime overview and physical machine geometry.
+- [Development roadmap](roadmap/README.md) preserves implementation history and current maintenance priorities.
+- [Visitor memory exchange privacy model](privacy/M49-VISITOR-MEMORY-EXCHANGE-PRIVACY-AND-MODERATION.md) and its backend decision record document a future feature that is not enabled.
 
-## Design and architecture
+## Editorial principles
 
-- [JIHANKI Analog UI System](design/JIHANKI-ANALOG-DESIGN-SYSTEM.md) — shared palette, typography, surfaces, controls, map treatment and interaction states.
-- [Development roadmap](roadmap/README.md) — current status index and validation guidance.
-- [M41–M50 implementation map](roadmap/M41-M50-IMPLEMENTATION-MAP.md) — technical decisions and feature acceptance history.
-- [M67–M72 liminal archive exploration](roadmap/M67-M72-LIMINAL-EXPLORATION.md) — implemented optional archive experiences.
-- [M49 visitor memory exchange privacy model](privacy/M49-VISITOR-MEMORY-EXCHANGE-PRIVACY-AND-MODERATION.md) and [backend / moderation operations decision](privacy/M49-BACKEND-AND-MODERATION-OPERATIONS-DECISION.md) — future backend decision record; the feature is not enabled.
-
-## Editorial format
-
-A short record can be enough. Use fields only where they add useful context:
-
-- **Date:** YYYY-MM-DD, year or unknown
-- **Place:** named place or appropriately broad area
-- **Source:** who supplied or confirmed the account, when relevant
-
-Do not force every photograph to have a story, every story to have a conclusion, or every uncertain location to receive a named pin. Preserve uncertainty rather than decorating it with invented detail.
+A short record can be enough. Use a date, place or source detail only when it adds useful context. Keep the original precision of dates and locations. Do not force every photograph to have a story or every story to have a conclusion. Preserve uncertainty rather than filling gaps with invented detail.
