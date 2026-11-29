@@ -707,6 +707,15 @@ const screen = document.getElementById("screen-content");
       '</nav><div class="museum-more-nav"><button type="button" data-museum-tab="more" aria-pressed="' + secondaryActive + '">MORE VIEWS</button></div>';
   }
 
+  function formatArchiveTimestamp(value) {
+    const date = new Date(value);
+    if (!Number.isFinite(date.getTime())) return "DATE UNAVAILABLE";
+    return new Intl.DateTimeFormat("en-GB", {
+      day: "2-digit", month: "short", year: "numeric",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+    }).format(date).replace(",", " /");
+  }
+
   function museumRender(tab) {
     const museum = window.JIHANKI_MUSEUM, records = window.JIHANKI_COLLECTION.all(), objects = window.JIHANKI_COLLECTION.objects(), stats = museum.stats();
     const storage = museum.storageAvailable ? "LOCAL / SAVED IN THIS BROWSER" : "SESSION ONLY / STORAGE UNAVAILABLE";
@@ -760,7 +769,7 @@ const screen = document.getElementById("screen-content");
       const trail = museum.trail().slice(-100).reverse();
       content = '<div class="museum-section-heading">RECENT VISIT TRAIL / ' + trail.length + '</div>' +
         (trail.length ? trail.map((entry, index) => '<button type="button" class="museum-row" data-museum-open="' + esc(entry.id) + '"><span>' +
-          String(index + 1).padStart(2, "0") + ' / ' + esc(entry.title) + '</span><small>' + esc(entry.category || "ARCHIVE") + ' / ' + esc(new Date(entry.visitedAt).toLocaleString()) + '</small></button>').join("") :
+          String(index + 1).padStart(2, "0") + ' / ' + esc(entry.title) + '</span><small>' + esc(entry.category || "ARCHIVE") + ' / ' + esc(formatArchiveTimestamp(entry.visitedAt)) + '</small></button>').join("") :
           '<div class="collection-empty">YOUR VISIT TRAIL IS EMPTY.</div>') +
         '<div class="museum-actions"><button type="button" data-museum-care="clear-trail">CLEAR VISIT TRAIL</button></div>';
     } else if (tab === "shelves") {
