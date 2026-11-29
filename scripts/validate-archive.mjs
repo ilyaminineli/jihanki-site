@@ -240,7 +240,7 @@ if (documentText) {
       ].join(" ");
       const dynaDisclaimerCount = (dynaBodyText.match(/not verbatim quotations/gi) || []).length;
       if (dynaDisclaimerCount !== 1) report("DYNAKYRIS non-verbatim-summary disclaimer must appear exactly once.");
-      if (/\\bphoto-\\d+\\b/i.test((dynaDiary?.sections || []).flatMap(section => (section.blocks || []).map(block => block.text || "")).join(" "))) {
+      if (/\bphoto-\d+\b/i.test((dynaDiary?.sections || []).flatMap(section => (section.blocks || []).map(block => block.text || "")).join(" "))) {
         report("DYNAKYRIS diary prose must not contain plain-text photo IDs; use archive relationships.");
       }
       if (!dynaDiary?.recordIds?.includes("photo-22")) report("DYNAKYRIS diary document must retain the typed photo-22 relationship in recordIds.");
