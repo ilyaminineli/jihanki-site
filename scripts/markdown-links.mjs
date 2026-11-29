@@ -1,4 +1,4 @@
-/* M37 — repository-wide Markdown relative-link validation. */
+/* Repository Markdown link and anchor validation. */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 
