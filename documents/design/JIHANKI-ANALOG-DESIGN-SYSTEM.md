@@ -36,7 +36,7 @@ The default palette is neutral grayscale. Do not use green phosphor, cyan, amber
 
 ## 3. Typography
 
-- **Interface / metadata / body:** `--jhk-font-mono` (VT323, with Courier New and system monospace fallbacks). Use it for machine labels and CRT text at a size that remains readable on mobile. Japanese characters retain the system Mincho / Gothic fallback stack.
+- **Interface / metadata / body:** `--jhk-font-mono`. VT323 is loaded by `css/jihanki-analog.css` and is the only English interface face. Use the same token in page-specific CSS, inline styles and generated views; do not hard-code Courier New or another mono family in components. Courier New is only a fallback when the external font cannot load. Japanese display text uses `--jhk-font-japanese`.
 - **Japanese place names:** `--jhk-font-japanese` is allowed where a Mincho face improves legibility or preserves Japanese character; keep Latin metadata in the mono face.
 - **Display hierarchy:** make hierarchy with size, weight, spacing and line breaks within the same type system. Do not introduce a second contemporary geometric sans or a generic display face into archive UI.
 - **Body copy:** keep readable, but do not switch an entire page to a separate magazine or book typography system.
