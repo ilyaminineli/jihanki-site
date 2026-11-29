@@ -90,18 +90,30 @@ requireText(machine, /setProperty\(["']--sound-hit-width["']/, "The sound hit wi
 requireText(machine, /setProperty\(["']--sound-hit-height["']/, "The sound hit height must be recalculated when the machine scales.");
 requireText(machine, /SCREEN_UI_SCALE = Object\.freeze\(\{ x: 2\.307479, y: 2\.436441 \}\)/, "Sound hit calculations must track the fixed inner CRT transform.");
 requireText(machine, /44 \/ \(scale \* SCREEN_UI_SCALE\.x\)/, "Sound hit width must account for both the artboard and inner CRT scale.");
+requireText(machine, /Math\.max\(26, 44 \/ \(scale \* SCREEN_UI_SCALE\.x\)\)/, "Sound hit width must retain its 44px target around the 26px switch.");
 requireText(machine, /44 \/ \(scale \* SCREEN_UI_SCALE\.y\)/, "Sound hit height must account for both the artboard and inner CRT scale.");
+requireText(machine, /Math\.max\(26, 44 \/ \(scale \* SCREEN_UI_SCALE\.y\)\)/, "Sound hit height must retain its 44px target around the 26px switch.");
 
+const primaryButton = blockFor(archiveCss, ".home-primary button {");
 const soundActions = blockFor(archiveCss, ".home-boot .home-actions {");
+const secondaryButton = blockFor(archiveCss, ".home-boot .home-actions > button:not(.home-audio) {");
 const soundButton = blockFor(archiveCss, ".home-boot .home-actions .home-audio {");
 const soundHitArea = blockFor(archiveCss, ".home-boot .home-actions .home-audio::before {");
-requireText(soundActions, /grid-template-columns:\s*minmax\(0,\s*1fr\)\s*34px\s*minmax\(0,\s*1fr\)/,
-  "Secondary home actions must make a centred square space for the sound switch.");
-requireText(soundActions, /gap:\s*8px/, "The sound touch area needs separation from adjacent actions.");
-requireText(soundButton, /width:\s*34px/, "Sound tumbler visible width must remain 34px.");
-requireText(soundButton, /height:\s*34px/, "Sound tumbler visible height must remain 34px.");
+requireText(primaryButton, /height:\s*26px/, "Primary home buttons must remain 26px high.");
+requireText(soundActions, /grid-template-columns:\s*minmax\(0,\s*1fr\)\s*26px\s*minmax\(0,\s*1fr\)/,
+  "Secondary home actions must centre a 26px square sound switch.");
+requireText(secondaryButton, /height:\s*26px/, "Secondary home buttons must match the primary row height.");
+requireText(soundButton, /width:\s*26px/, "Sound tumbler visible width must match the primary controls.");
+requireText(soundButton, /height:\s*26px/, "Sound tumbler visible height must match the primary controls.");
 requireText(soundHitArea, /width:\s*var\(--sound-hit-width, 44px\)/, "Sound hit width must follow the live screen transform.");
 requireText(soundHitArea, /height:\s*var\(--sound-hit-height, 44px\)/, "Sound hit height must follow the live screen transform.");
+requireText(audio, /if \(muted \|\| activeMedia\.size > 0\) return 0;/, "Ambient audio must fade to silence while foreground audio or video plays.");
+requireText(audio, /const fade = target === 0 \? 0\.24 : 0\.16;/, "Ambient audio must fade out smoothly and restore gradually.");
+requireText(audio, /media\.addEventListener\("play", \(\) => activeMedia\.add\(media\)\)/, "Foreground playback must activate ambient suppression.");
+for (const event of ["pause", "ended", "emptied", "abort", "error"]) {
+  requireText(audio, new RegExp('media\\.addEventListener\\("' + event + '", release\\)'), "Ambient suppression must release on media " + event + ".");
+}
+requireText(machine, /window\.JIHANKI_AUDIO\.bindMedia\(body\)/, "Archive audio and video elements must be registered with ambient suppression.");
 
 const closeStart = machine.indexOf("function closeArtifact(");
 const closeEnd = machine.indexOf("function mediaMetadataMarkup(", closeStart);
@@ -158,8 +170,8 @@ for (const viewport of viewportCases) {
   const fitScale = Math.min(viewport.width / 904, viewport.height / 1656, 1);
   const scrollable = (narrow || shortLandscape) && (1656 * widthScale + 24 > viewport.height);
   const scale = scrollable ? widthScale : fitScale;
-  const hitWidth = Math.max(34, 44 / (scale * 2.307479)) * scale * 2.307479;
-  const hitHeight = Math.max(34, 44 / (scale * 2.436441)) * scale * 2.436441;
+  const hitWidth = Math.max(26, 44 / (scale * 2.307479)) * scale * 2.307479;
+  const hitHeight = Math.max(26, 44 / (scale * 2.436441)) * scale * 2.436441;
   if (!Number.isFinite(scale) || scale <= 0) issues.push("Invalid machine scale at " + viewport.name + ".");
   if (hitWidth < 43.99 || hitHeight < 43.99) issues.push("Sound hit target falls below 44 CSS px at " + viewport.name + ".");
 }
