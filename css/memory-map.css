@@ -1483,22 +1483,22 @@
   gap: 5px;
   padding: 5px;
   border: 1px solid rgba(180, 180, 180, .48);
-  border-radius: 4px;
-  background: rgba(6, 6, 6, .91);
+  border-radius: 0;
+  background: rgba(6, 6, 6, .96);
   
   
 }
 
 .memory-map-panel .map-view-controls button {
   display: inline-flex;
-  min-width: 30px;
-  min-height: 30px;
+  min-width: 44px;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
   padding: 4px 8px;
   border: 1px solid rgba(183, 183, 183, .42);
-  border-radius: 2px;
-  background: rgba(19, 19, 19, .9);
+  border-radius: 0;
+  background: rgba(19, 19, 19, .96);
   color: #d3d3d3;
   font: 12px/1 var(--jhk-font-mono);
   cursor: pointer;
