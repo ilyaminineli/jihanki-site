@@ -241,7 +241,7 @@ The fireworks photographs `addition_4 (7).jpg` and `addition_4 (8).jpg` are a ca
 
 The visitor-book page `addition_4 (20).jpg` is dated 8 August 2026 and signed `エリ＆タキスマナ` (Eli & Takismana). It is catalogued as a Kyoto visitor-book memory, but its venue is not assigned to Genko-an until the traveller confirms the book's location.
 
-See [Addition_4 photo intake](../research/photo-intake/photo-intake-2026-11-27-addition-4.md), [Japan photo memory prompts](./photo-memory-prompts-2026-11-27.md) and [DYNAKYRIS companion fieldnotes](./dynakyris-japan-corroborations-2026-11-27.md).
+See [Addition_4 photo intake](../research/photo-intake/photo-intake-2026-11-27-addition-4.md), [Japan photo memory prompts](../research/photo-identification/photo-memory-prompts-2026-11-27.md) and [DYNAKYRIS companion fieldnotes](./dynakyris-japan-corroborations-2026-11-27.md).
 
 
 ## Addition_4 — traveller confirmations, 27 November 2026
