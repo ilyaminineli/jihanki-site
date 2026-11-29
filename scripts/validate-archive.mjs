@@ -399,7 +399,7 @@ if (documentText) {
           ["japan-trip-2026", "河口湖自動車博物館"],
           ["japan-trip-2026", "河口湖自動車博物館・飛行館"],
           ["japan-trip-2026", "fuji retromobile museum"],
-          ["japan-trip-2026", "Kawaguchiko Motor and Aviation Museum"],
+          ["japan-trip-2026", "kawaguchiko motor and aviation museum"],
           ["japan-trip-2026", "hiko kan"],
           ["japan-trip-2026", "unable to photograph them"],
           ["daily-2026-07-20", "sheremetyevo airport"],
