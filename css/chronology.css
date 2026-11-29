@@ -533,7 +533,6 @@
 /* Archive text stays readable at every size. */
 .temporal-now p,
 .temporal-locality>p,
-.temporal-echo>p,
-.temporal-footnote {
+.temporal-echo>p {
   font-family: var(--jhk-font-body);
 }
