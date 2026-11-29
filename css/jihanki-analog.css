@@ -902,9 +902,9 @@ html, body, button, input, select, textarea {
   top: 1352px;
   width: 557px;
   height: 177px;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
+  border: 1px solid rgba(255, 255, 255, .10);
+  background: rgba(0, 0, 0, .58);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, .75);
   font-family: var(--jhk-font-mono);
   font-size: 14px;
   letter-spacing: .14em;
@@ -912,9 +912,9 @@ html, body, button, input, select, textarea {
 }
 #memory-button:hover,
 #memory-button:focus-visible {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
+  background: rgba(0, 0, 0, .72);
+  border-color: rgba(255, 255, 255, .18);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, .75);
   color: rgba(245,245,245,.9);
 }
 .boot-japanese {
