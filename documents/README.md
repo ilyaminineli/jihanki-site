@@ -13,9 +13,9 @@ This folder contains archive source material, research, project documents and en
 
 These are editorial and provenance documents. Working prompts, unresolved questions and internal analysis are not automatically visitor-facing archive entries.
 
-## Research and engineering
+## Research
 
-- [Research index](research/README.md) contains working photo-intake registers, unresolved identification questions and concept records. These are not visitor-facing archive entries.
+- [Research index](research/README.md) contains photo-intake provenance, unresolved identification questions and concept records. These documents support curation but are not visitor-facing archive entries.
 
 ## Design and engineering
 
