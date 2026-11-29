@@ -188,8 +188,8 @@ This register is a source-aware identification layer, not a claim that every pho
 
 The 32 images in `addition_3` remain indexed as `photo-141`–`photo-172`; the 30 images in `addition_4` are now indexed as `photo-173`–`photo-202`. The archive contains 202 unique Japan photo records across 203 source files. The source-aware addition_3 identifications and the filename inventory of unresolved questions are maintained separately:
 
-- [Addition_3 photo intake and identification](./photo-intake-2026-11-27.md)
-- [Filename-based photo memory prompts](./photo-memory-prompts-2026-11-27.md)
+- [Addition_3 photo intake and identification](../research/photo-intake/photo-intake-2026-11-27.md)
+- [Filename-based photo memory prompts](../research/photo-identification/photo-memory-prompts-2026-11-27.md)
 
 Cross-collection recheck:
 - `photo-137` (`taki_photos (62).png`) is now a strong visual match to Genko-an’s paired round and square windows.
@@ -241,7 +241,7 @@ The fireworks photographs `addition_4 (7).jpg` and `addition_4 (8).jpg` are a ca
 
 The visitor-book page `addition_4 (20).jpg` is dated 8 August 2026 and signed `エリ＆タキスマナ` (Eli & Takismana). It is catalogued as a Kyoto visitor-book memory, but its venue is not assigned to Genko-an until the traveller confirms the book's location.
 
-See [Addition_4 photo intake](./photo-intake-2026-11-27-addition-4.md), [Japan photo memory prompts](./photo-memory-prompts-2026-11-27.md) and [DYNAKYRIS companion fieldnotes](./dynakyris-japan-corroborations-2026-11-27.md).
+See [Addition_4 photo intake](../research/photo-intake/photo-intake-2026-11-27-addition-4.md), [Japan photo memory prompts](./photo-memory-prompts-2026-11-27.md) and [DYNAKYRIS companion fieldnotes](./dynakyris-japan-corroborations-2026-11-27.md).
 
 
 ## Addition_4 — traveller confirmations, 27 November 2026
@@ -252,7 +252,7 @@ The Satyam history is corrected in the 3 August field note: Satyam 1 and the Sat
 
 ## Addition_5 — traveller-confirmed intake
 
-The 49 photographs supplied in `addition_5.zip` on 27 November 2026 were already present in the repository's `media/photo/photos_from_japan/addition_5/` folder. They are now included in the media manifest and individually indexed as `photo-203`–`photo-251`. Their filename-by-filename register and traveller corrections are preserved in [Addition_5 — Japan photo intake](./photo-intake-2026-11-27-addition-5.md).
+The 49 photographs supplied in `addition_5.zip` on 27 November 2026 were already present in the repository's `media/photo/photos_from_japan/addition_5/` folder. They are now included in the media manifest and individually indexed as `photo-203`–`photo-251`. Their filename-by-filename register and traveller corrections are preserved in [Addition_5 — Japan photo intake](../research/photo-intake/photo-intake-2026-11-27-addition-5.md).
 
 Confirmed cross-collection links include Uno-Misaki Tunnel and its audiovisual work; Shiki and the existing `Shiki` video / sound takes; the first Saiko-area summit outing; the Kawaguchiko Retro Toys and Music Forest museums; the 31 July Gakupo birthday preparation; the Mount Fuji ascent; the first Tokyo / Shinjuku / Akihabara visit; Kyoto bus-stop details; the Takismana Nintendo DS music interface; McDonald's 139 Fujiyoshida; and the Miyukihama / Odawara photographs.
 
