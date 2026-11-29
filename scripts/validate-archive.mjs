@@ -168,6 +168,58 @@ if (documentText) {
           report("Archive record references a missing structured document: " + record.id + " -> " + record.documentId);
         }
       });
+      const expectedDocumentMappings = [
+        ["daily-2026-07-20", "daily-2026-07-20"],
+        ["daily-2026-07-21", "daily-2026-07-21"],
+        ["daily-2026-07-22", "daily-2026-07-22"],
+        ["daily-2026-07-23", "daily-2026-07-23"],
+        ["daily-2026-07-24", "daily-2026-07-24"],
+        ["daily-2026-07-25", "daily-2026-07-25"],
+        ["daily-2026-07-26", "daily-2026-07-26"],
+        ["daily-2026-07-27", "daily-2026-07-27"],
+        ["daily-2026-07-28", "daily-2026-07-28"],
+        ["daily-2026-07-29", "daily-2026-07-29"],
+        ["daily-2026-07-31", "daily-2026-07-31"],
+        ["daily-2026-08-01", "daily-2026-08-01"],
+        ["daily-2026-08-02", "daily-2026-08-02"],
+        ["daily-2026-08-03", "daily-2026-08-03"],
+        ["daily-2026-08-18", "daily-2026-08-18"],
+        ["daily-2026-08-road-trip", "daily-2026-08-road-trip"],
+        ["first-jihanki-note", "first-jihanki-note"],
+        ["dynakyris-japan-corroborations", "dynakyris-japan-corroborations"],
+        ["event-2026-08-15-nagahama-furusato-festival", "event-2026-08-15-nagahama-furusato-festival"],
+        ["takismana-fujisan", "takismana-fujisan"],
+        ["takismana-katori", "takismana-katori"],
+        ["jihanki-statement", "aokigahara-pentalogy"]
+      ];
+      const archiveById = new Map((context.window.JIHANKI_ARCHIVE || []).map(record => [record.id, record]));
+      const migratedSourcePaths = new Set([
+        "documents/notes/daily/2026-07-20.md", "documents/notes/daily/2026-07-21.md",
+        "documents/notes/daily/2026-07-22.md", "documents/notes/daily/2026-07-23.md",
+        "documents/notes/daily/2026-07-24.md", "documents/notes/daily/2026-07-25.md",
+        "documents/notes/daily/2026-07-26.md", "documents/notes/daily/2026-07-27.md",
+        "documents/notes/daily/2026-07-28.md", "documents/notes/daily/2026-07-29.md",
+        "documents/notes/daily/2026-07-31.md", "documents/notes/daily/2026-08-01.md",
+        "documents/notes/daily/2026-08-02.md", "documents/notes/daily/2026-08-03.md",
+        "documents/notes/daily/2026-08-18.md", "documents/notes/daily/2026-08-road-trip.md",
+        "documents/notes/first-jihanki.md",
+        "documents/notes/events/2026-08-15-nagahama-furusato-festival.md",
+        "documents/notes/takismana-fujisan.md", "documents/notes/takismana-katori.md",
+        "info.md"
+      ]);
+      expectedDocumentMappings.forEach(([recordId, documentId]) => {
+        const record = archiveById.get(recordId);
+        if (!record) report("Missing migrated archive catalogue record: " + recordId);
+        else {
+          if (record.documentId !== documentId) report("Migrated record has incorrect documentId: " + recordId + " -> " + (record.documentId || "(missing)"));
+          if (record.file && migratedSourcePaths.has(record.file)) report("Migrated catalogue record still depends on Markdown: " + recordId + " -> " + record.file);
+        }
+      });
+      if (structuredDocumentIds.has("daily-2026-07-30")) report("A standalone 30 July chapter must not be invented.");
+      for (let day = 4; day <= 17; day++) {
+        const date = "2026-08-" + String(day).padStart(2, "0");
+        if (structuredDocumentIds.has("daily-" + date)) report("An unsupported standalone August chapter was created: " + date);
+      }
       const documentContext = vm.createContext({
         window: {},
         URL,
@@ -218,6 +270,28 @@ if (documentText) {
           ["japan-trip-2026", "fuji retromobile museum"],
           ["japan-trip-2026", "hiko kan"],
           ["japan-trip-2026", "unable to photograph them"],
+          ["daily-2026-07-20", "sheremetyevo airport"],
+          ["daily-2026-07-21", "tokyo toilet incident"],
+          ["daily-2026-07-22", "higanbana"],
+          ["daily-2026-07-23", "ppfdtrpyaydscyjq9"],
+          ["daily-2026-07-24", "six great yōkai of mount fuji"],
+          ["daily-2026-07-25", "uno-misaki tunnel"],
+          ["daily-2026-07-26", "タキスマナ"],
+          ["daily-2026-07-27", "甲斐の国"],
+          ["daily-2026-07-28", "gakupo"],
+          ["daily-2026-07-29", "alltrails"],
+          ["daily-2026-07-31", "gakupo birthday"],
+          ["daily-2026-08-01", "entering fuji"],
+          ["daily-2026-08-02", "hanabi"],
+          ["daily-2026-08-03", "satyam no. 7"],
+          ["daily-2026-08-18", "last dance on the boards"],
+          ["daily-2026-08-road-trip", "genko-an"],
+          ["first-jihanki-note", "interface and metaphor"],
+          ["dynakyris-japan-corroborations", "not verbatim quotations"],
+          ["event-2026-08-15-nagahama-furusato-festival", "fireworks opened above the lake"],
+          ["takismana-fujisan", "personality of her own"],
+          ["takismana-katori", "respawn right here"],
+          ["aokigahara-pentalogy", "timbral_character"],
         ];
         searchChecks.forEach(([id, phrase]) => {
           if (!searchText?.(id).includes(phrase)) report("Full-text search did not index " + phrase + " in " + id + ".");

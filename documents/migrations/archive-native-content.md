@@ -86,14 +86,23 @@ Migrate coherent groups in separate commits. Keep CI green after each batch. Do 
 - `documents/notes/contacts/kadoya-shoten-miura.md` → `kadoya-shoten-miura` (person/place memory, original Japanese self-introduction, existing photo/performance links and tourism citation).
 - `documents/notes/photo-identification-register.md` → `photo-identification-evidence` (251-record batch audit, location precision rules, 17 claims and 18 external research citations).
 
+## Second migrated batch — Japan expedition and Aokigahara statement
+
+The following sources are now represented in `data/documents.json`, with original paths and exact Git blob SHAs in `sourceDocuments`:
+
+- Date-specific expedition chapters from 20–29 July, 31 July, 1–3 August and 18 August, plus the August road-trip chapter. There is no 30 July chapter and no inferred daily chapter for 4–17 August.
+- `documents/notes/expedition-2026-07-22.md` is preserved as a distinct supplemental section in `daily-2026-07-22`; `documents/notes/daily/2026-07-31-map-pins.md` is preserved as a distinct map-pin register in `daily-2026-07-23`.
+- `documents/notes/first-jihanki.md` → `first-jihanki-note` (separate project-origin field note).
+- Takismana's complete first-person accounts → `takismana-fujisan` and `takismana-katori` (separate original voices; Katori remains year-only).
+- `documents/notes/dynakyris-japan-corroborations-2026-11-27.md` → `dynakyris-japan-corroborations` (two distinct edited English diary summaries, not verbatim quotations).
+- `documents/notes/events/2026-08-15-nagahama-furusato-festival.md` → `event-2026-08-15-nagahama-furusato-festival`, connected with `photo-179` and `photo-180`.
+- `info.md` is merged into the existing `aokigahara-pentalogy` document; it is not a separate Aokigahara document. Its unique process categories, inter-track architecture, runtime constraints, dissolution interface and memory model are labelled as earlier-statement material.
+
+The source Markdown files are intentionally retained as provenance copies. They are no longer referenced as catalogue runtime files, but deletion is deferred until the full repository validators and live-site/browser rendering can be run and inspected.
+
 ## Remaining migration candidates
 
-Review these separately; do not delete them until migrated and validated:
-
-- Daily expedition notes under `documents/notes/daily/`.
-- `documents/notes/first-jihanki.md`, Takismana's Fujisan and Katori accounts, and DYNAKYRIS's Japan diary corroborations.
-- Event notes such as the Nagahama Furusato Festival.
-- Other project statements and research documents still referenced by `data/archive.js`.
+Review any other visitor-facing project statements or research documents still referenced by `data/archive.js`. Keep operational and navigation Markdown, including READMEs and this migration guide, as Markdown.
 
 ## Reusable implementation prompt
 
