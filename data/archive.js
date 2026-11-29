@@ -4927,7 +4927,7 @@ const ARCHIVE = {
       "description": "The first night-time vending-machine encounter near SAIKONEON and the origin of the JIHANKI memory archive.",
       "documentId": "first-jihanki-note",
       "metadata": {
-        "locations": ["SAIKONEON", "Lake Saiko", "Yamanashi"],
+        "locations": ["Lake Saiko", "Yamanashi"],
         "related": ["daily-2026-07-22"]
       }
     },
