@@ -113,6 +113,13 @@ const chronologyImage = blockFor(chronologyCss, ".temporal-record-media img {");
 if (/filter:\s*grayscale/.test(chronologyImage)) issues.push("Chronology is altering the source photograph's original colour.");
 const artifactMedia = blockFor(archiveCss, "#artifact-body .artifact-media {");
 if (/filter:\s*grayscale/.test(artifactMedia)) issues.push("Archive artifact images must retain their source colour.");
+
+if (/\.memory-map-panel|\.map-canvas|\.map-pin|\.map-place-list|\.map-toolbar|\.map-mode-switch|\.map-eyebrow/.test(archiveCss)) {
+  issues.push("Memory Map presentation must live in memory-map.css, not archive-system.css.");
+}
+if (/\.sound-installation|\.installation-|\.sound-suite/.test(archiveCss)) {
+  issues.push("Sound Lab presentation must live in sound-lab.css, not archive-system.css.");
+}
 const artifactVideo = blockFor(archiveCss, "#artifact-body video.artifact-video {");
 if (/filter:\s*grayscale/.test(artifactVideo)) issues.push("Archive video must retain its source colour.");
 if (/box-shadow\s*:|gradient\s*\(/.test(mapCss)) issues.push("Memory Map should use the geographic source artwork, not glow or gradient decoration.");
