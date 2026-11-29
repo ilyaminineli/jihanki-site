@@ -343,7 +343,7 @@ if (documentText) {
       const geographyPlaces = context.window.JIHANKI_GEOGRAPHY?.places?.() || [];
       const deliberatelyUnmapped = new Set([
         "Demachiyanagi–Sanjo–Otsu transit corridor", "Japan / 2026 expedition",
-        "Kyoto–Osaka corridor", "Moscow", "Sheremetyevo"
+        "Kyoto–Osaka corridor", "Moscow", "Sheremetyevo", "Shrine"
       ]);
       geographyPlaces.forEach(place => {
         if (!mapPositions[place.name] && !deliberatelyUnmapped.has(place.name)) {
