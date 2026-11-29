@@ -1,6 +1,4 @@
-/* JIHANKI CATEGORY CONTRACT
-   One explicit mapping connects physical selectors to archive records.
-   Unknown categories stay visible to service diagnostics, never silently mixed. */
+/* Physical selectors map to explicit archive categories. */
 (function () {
   const CATEGORIES = {
     video: { label: "VIDEO", aliases: ["video"] },
