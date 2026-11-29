@@ -4,31 +4,28 @@
 <head>
    <meta charset="utf-8">
    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-   <title>AOKIGAHARA / FUJI SONIC PI — Procedural Ambient Pentalogy</title>
+   <title>FUJI SONIC PI — AOKIGAHARA PENTALOGY</title>
    <link rel="stylesheet" href="../../css/jihanki-analog.css">
    <link rel="stylesheet" href="aokigahara.css">
 </head>
 
 <body>
    <header class="top">
-      <div class="wrap nav"><a href="#overview">OVERVIEW</a><a href="#architecture">SYSTEM</a><a
+      <div class="wrap nav"><a href="#overview">OVERVIEW</a><a href="#architecture">HOW IT WORKS</a><a
             href="#environments">PENTALOGY</a><a href="#state">STATE</a><a href="#memory">MEMORY</a><a
             href="#dissolution">DISSOLUTION</a><a href="#audio">AUDIO</a></div>
    </header>
    <main class="wrap">
       <section class="hero" id="overview">
          <div class="eyebrow">2026 / ELI / SONIC PI / ALBUM</div>
-         <h1>AOKIGAHARA</h1>
-         <h2>FUJI SONIC PI / PROCEDURAL AMBIENT PENTALOGY</h2>
+         <h1>FUJI SONIC PI</h1>
+         <h2>AOKIGAHARA / FIVE-PART AMBIENT WORK</h2>
          <figure class="release-cover"><img src="../../media/photo/releases/aokigahara_pentalogy.jpg"
                alt="Aokigahara / Fuji Sonic Pi album cover">
             <figcaption>ALBUM COVER / JIHANKI RELEASE ARCHIVE</figcaption>
          </figure>
-         <p class="lead">A procedural ambient sound system imagining the forest around Mount Fuji as a living memory. It
-            is not a fixed sequence of songs: it is a network of generative processes that accumulate, remember, mutate,
-            ritualise and eventually forget.</p>
-         <div class="quote"><span>It begins as a landscape.</span><span>It becomes a memory.</span><span>It becomes a
-               ritual.</span><span>It becomes a machine.</span><span>Eventually, it forgets itself.</span></div>
+         <p class="lead">A five-part ambient work made in Sonic Pi, starting with a field recording from Aokigahara. I left a recorder in the forest while I walked away to explore, then listened to what it had captured. That recording became the starting point for a project about sounds that return, change and gradually disappear.</p>
+         <div class="note">The places are real starting points. The connections between them, including the Kagura Machine, are part of the work’s fiction.</div>
          <div class="meta">
             <div>
                <div class="label">status</div>
@@ -52,25 +49,17 @@
          <div class="module-header">
             <h2 class="module-title">01 / PROJECT STATEMENT</h2><span class="module-index">ORIGIN / CONCEPT</span>
          </div>
-         <p class="lead">The project began with a simple act of listening. During the first exploration of Aokigahara, a
-            recorder was left in the forest while the forest was explored without it. The returned recording suggested a
-            different relationship between observer and environment: the machine had listened without human intention.
-         </p>
-         <p class="lead">AOKIGAHARA extends that idea into procedural composition. Instead of reproducing the forest
-            literally, the system asks what might happen if a musical environment could remember, forget, mutate its own
-            history, and continue a ritual after its meaning had disappeared.</p>
-         <div class="note">The scientific vocabulary used here describes compositional behaviour. It is not a claim that
-            Sonic Pi is a literal ecological, geological or neurological simulation.</div>
+         <p class="lead">The five parts are called Fujisan, Aokigahara, Saiko, Village and Shrine. They take their names and ideas from places and settings around Mount Fuji, but they are not attempts to recreate those places literally. The locations are real starting points; the links between them are part of the album’s imagined structure.</p>
+          <p class="lead">The patches run at different speeds, share a few controls and can leave fragments for one another to pick up. When a fragment returns, it may have changed. As the performance continues, the processes become less active and the remaining sounds gradually disappear.</p>
+          <p class="lead">I am less interested in reproducing the forest than in what happens to a sound after it has been recorded, stored, repeated and changed.</p>
+          <div class="note">The terms used in this dossier describe the music-making code. The project is not a scientific simulation of the forest.</div>
       </section>
       <section class="section" id="architecture">
          <div class="module-header">
-            <h2 class="module-title">02 / SYSTEM ARCHITECTURE</h2><span class="module-index">PROCESS / EMERGENCE</span>
+            <h2 class="module-title">02 / HOW THE MUSIC RUNS</h2><span class="module-index">PATCHES / INTERACTION</span>
          </div>
-         <p class="lead">The project behaves as a distributed system rather than a linear arrangement. Each process
-            follows local rules while responding to shared conditions. The global composition emerges from their
-            interaction.</p>
-         <div class="flow">
-            <div>INITIAL CONDITIONS</div>
+         <p class="lead">There is no fixed order of events for the patches to follow. Each one keeps running at its own pace, checking the current values before deciding whether to make a sound. One process can leave a fragment behind or change a shared value, which may affect what another process does next.</p>
+          <p class="lead">Earlier sounds can return, but not necessarily in the same form. As the shared conditions change, events become less frequent and the performance is left with a few lingering sounds before silence.</p>
             <div>↓</div>
             <div>INDEPENDENT PROCESSES</div>
             <div>↓</div>
@@ -91,35 +80,20 @@
             <div>SILENCE</div>
          </div>
          <h3>EVENT MODEL</h3>
-         <div class="architecture">READ STATE
-            ↓
-            CALCULATE PROBABILITY
-            ↓
-            WAIT ACCORDING TO LOCAL TIME SCALE
-            ↓
-            POSSIBLY GENERATE EVENT
-            ↓
-            STORE / MODIFY / TRANSMIT INFORMATION
-            ↓
-            UPDATE STATE
-            ↓
-            REPEAT</div>
+         <p class="lead">A patch checks the current state, waits for its own time interval and then decides whether an event should happen. If it does, the sound or fragment can be stored, changed or passed to another process. The patch updates its values and continues.</p>
       </section>
       <section class="section" id="environments">
          <div class="module-header">
-            <h2 class="module-title">03 / THE FIVE ENVIRONMENTS</h2><span class="module-index">PENTALOGY /
-               GEOGRAPHY</span>
+            <h2 class="module-title">03 / THE FIVE ENVIRONMENTS</h2><span class="module-index">FIVE PLACES / FIVE IDEAS</span>
          </div>
-         <p class="lead">The tracks form a geographic and conceptual system. Their relationships are fictional, but
-            their starting points are locations encountered around Mount Fuji.</p>
+         <p class="lead">The five environments begin with places or settings around Mount Fuji. They are not sound portraits: each takes a different idea of time and human presence as its starting point, and some of the links between them are deliberately fictional.</p>
          <div class="grid5" id="environment-grid"></div>
       </section>
       <section class="section" id="state">
          <div class="module-header">
             <h2 class="module-title">04 / SHARED STATE</h2><span class="module-index">PARAMETERS / DYNAMICS</span>
          </div>
-         <p class="lead">These values are compositional controls, not real measurements. They describe the current
-            conceptual condition of the system.</p>
+         <p class="lead">These controls describe one possible state of the patches. They are values used by the music, not readings from the forest or the lake.</p>
          <div class="state" id="state-grid"></div>
          <div class="table-wrap" style="margin-top:25px">
             <table class="table">
@@ -170,34 +144,15 @@
          <div class="module-header">
             <h2 class="module-title">05 / MEMORY</h2><span class="module-index">PERSISTENCE / MUTATION</span>
          </div>
-         <p class="lead">A fragment may be generated, stored, aged, mutated and recalled. Repetition therefore does not
-            guarantee identity.</p>
-         <div class="architecture">GENERATED
-            ↓
-            HEARD
-            ↓
-            STORED
-            ↓
-            AGED
-            ↓
-            MUTATED
-            ↓
-            RECALLED
-            ↓
-            ALTERED
-            ↓
-            STORED AGAIN</div>
+         <p class="lead">Some patches can keep a fragment after it has played. When it returns, it may be quieter, stretched, shifted or incomplete; the altered version can be stored again. The same event does not have to come back in the same form.</p>
          <h3>WHY IT IS NOT SIMPLY RANDOM</h3>
-         <p class="lead">Unconstrained randomness produces unrelated events. AOKIGAHARA uses bounded choices, persistent
-            state, recurrence, decay, mutation and cross-process response. The present behaviour is partly determined by
-            what has already occurred.</p>
+         <p class="lead">Chance is used, but it is not left on its own. Events are limited by the rules of each patch, and what has already happened can influence what comes next. That gives the music continuity without forcing it into a fixed arrangement.</p>
       </section>
       <section class="section" id="dissolution">
          <div class="module-header">
             <h2 class="module-title">06 / DISSOLUTION</h2><span class="module-index">DECAY / FORGETTING</span>
          </div>
-         <p class="lead">The system does not end because an external command silences it. The conditions required to
-            generate new events gradually disappear.</p>
+         <p class="lead">I did not want the performance to stop at a single command. In the ending section, the conditions that allow the patches to make new sounds gradually change.</p>
          <div class="dissolve">
             <div>ACTIVE</div>
             <div>UNSTABLE</div>
@@ -206,9 +161,7 @@
             <div>RESIDUE</div>
             <div>SILENCE</div>
          </div>
-         <p class="lead" style="margin-top:20px">During dissolution, activity becomes sparse, memory recall becomes
-            unreliable, timing becomes increasingly unstable, high frequencies disappear first, while drones and
-            reverberation survive longer. Existing loops terminate only after their remaining sound has decayed.</p>
+         <p class="lead" style="margin-top:20px">Events become less frequent, stored fragments are harder to recall and timing becomes less stable. In the intended design, high-frequency details disappear early, while drones and reverberation can remain for longer. The music reaches silence because there is less and less left to happen, rather than because everything is cut off at once.</p>
       </section>
       <section class="section">
          <div class="module-header">
@@ -226,35 +179,35 @@
                <tbody>
                   <tr>
                      <td>01</td>
-                     <td>Events arise from current conditions rather than a predetermined timeline.</td>
+                     <td>The patches respond to their current values instead of following a fixed arrangement.</td>
                   </tr>
                   <tr>
                      <td>02</td>
-                     <td>Random choices remain bounded by musical, temporal and timbral rules.</td>
+                     <td>Chance is used within limits set by the musical material and timing.</td>
                   </tr>
                   <tr>
                      <td>03</td>
-                     <td>Previous events influence later events.</td>
+                     <td>An event can affect what happens later.</td>
                   </tr>
                   <tr>
                      <td>04</td>
-                     <td>Different temporal scales coexist.</td>
+                     <td>Different time scales run at once, from small timing shifts to much slower changes.</td>
                   </tr>
                   <tr>
                      <td>05</td>
-                     <td>Silence and low event density are active structural conditions.</td>
+                     <td>Silence and sparse passages are part of the composition.</td>
                   </tr>
                   <tr>
                      <td>06</td>
-                     <td>No single loop completely determines the form.</td>
+                     <td>No single loop decides the entire form.</td>
                   </tr>
                   <tr>
                      <td>07</td>
-                     <td>Memory may return in altered form.</td>
+                     <td>A remembered fragment may return in an altered form.</td>
                   </tr>
                   <tr>
                      <td>08</td>
-                     <td>The ending is produced by loss of activity rather than an imposed stop.</td>
+                     <td>The ending comes from the processes losing activity, not from one hard stop.</td>
                   </tr>
                </tbody>
             </table>
@@ -264,12 +217,11 @@
          <div class="module-header">
             <h2 class="module-title">08 / PUBLIC RENDERS</h2><span class="module-index">AUDIO / ARCHIVE</span>
          </div>
-         <p class="lead">The JIHANKI archive stores the public-facing remains of the system. Sonic Pi source code
-            remains outside this archive; the public layer consists of renders and documentation.</p>
+         <p class="lead">Four environments currently have public audio renders: Fujisan, Aokigahara, Saiko and Village. Shrine is the fifth part of the album, but its render is not ready yet.</p>
          <div class="audio-list" id="audio-list"></div>
       </section>
       <footer class="footer">
-         <div>AOKIGAHARA / PROCEDURAL AMBIENT PENTALOGY</div>
+         <div>FUJI SONIC PI / AOKIGAHARA PENTALOGY</div>
          <div>ARCHIVED THROUGH JIHANKI</div><a class="back" href="../../index.html">← RETURN TO JIHANKI</a>
       </footer>
    </main>
