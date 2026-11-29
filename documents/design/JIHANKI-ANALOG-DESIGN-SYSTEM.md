@@ -36,9 +36,9 @@ The default palette is neutral grayscale. Do not use green phosphor, cyan, amber
 
 ## 3. Typography
 
-- **Interface / metadata / body:** `--jhk-font-mono` (Courier New stack).
+- **Interface / metadata / body:** `--jhk-font-mono` (Cutive Mono, with Courier New and system monospace fallbacks). The letterforms are based on older typewriter faces; keep the type size restrained and avoid wide tracking in long text.
 - **Japanese place names:** `--jhk-font-japanese` is allowed where a Mincho face improves legibility or preserves Japanese character; keep Latin metadata in the mono face.
-- **Display hierarchy:** make hierarchy with size, weight, spacing and line breaks within the same type system. Do not introduce Impact, Arial Narrow, Helvetica, Georgia or generic sans-serif display headlines into archive UI.
+- **Display hierarchy:** make hierarchy with size, weight, spacing and line breaks within the same type system. Do not introduce a second contemporary geometric sans or a generic display face into archive UI.
 - **Body copy:** keep readable, but do not switch an entire page to a separate magazine or book typography system.
 - **Long archival text:** preserve the text and source formatting when it is part of the record; the surrounding interface remains JIHANKI.
 
