@@ -155,6 +155,15 @@ if (documentText) {
         });
         Object.values(document.sharedFragments || {}).forEach(visitBlocks);
       });
+      const aokigaharaDossier = payload.documents.find(document => document.id === "aokigahara-pentalogy");
+      if (!aokigaharaDossier?.sourceDocuments?.some(source =>
+        source.path === "info.md" && source.gitBlobSha === "9f4a1e25fe015f03fcfd76118066d2fef2e65f0e")) {
+        report("The original info.md path and exact Git blob SHA must remain in aokigahara-pentalogy provenance.");
+      }
+      const dynaDiary = payload.documents.find(document => document.id === "dynakyris-japan-corroborations");
+      if (!dynaDiary?.notes?.some(note => note.toLowerCase().includes("not verbatim quotations"))) {
+        report("DYNAKYRIS diary summaries must remain explicitly labelled as non-verbatim summaries.");
+      }
       const runtimeArchiveIds = new Set((context.window.JIHANKI_ARCHIVE || []).map(record => record.id));
       payload.documents.forEach(document => {
         (document.recordIds || []).forEach(recordId => {
@@ -292,6 +301,8 @@ if (documentText) {
           ["takismana-fujisan", "personality of her own"],
           ["takismana-katori", "respawn right here"],
           ["aokigahara-pentalogy", "timbral_character"],
+          ["aokigahara-pentalogy", "network of child patches"],
+          ["aokigahara-pentalogy", "strong but absent"],
         ];
         searchChecks.forEach(([id, phrase]) => {
           if (!searchText?.(id).includes(phrase)) report("Full-text search did not index " + phrase + " in " + id + ".");

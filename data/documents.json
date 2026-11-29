@@ -1208,6 +1208,30 @@
               "text": "During the stopping phase, memory reliability decreases before the sound disappears completely. New events become rare, recall becomes unreliable, timing drifts, and surviving material is increasingly experienced as residue. The system therefore loses its ability to produce new information before it reaches silence."
             }
           ]
+        },
+        {
+          "id": "original-patch-network",
+          "title": "Earlier child-patch network — info.md",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The project is organised as a network of child patches rather than as a linear arrangement. Each patch represents a process or layer of an imagined environment. The patches may operate independently, but they can exchange shared parameters such as activity, memory reliability, event density, instability, spatial movement, and ritual intensity."
+            }
+          ]
+        },
+        {
+          "id": "original-project-geography",
+          "title": "Earlier project geography diagram — info.md",
+          "blocks": [
+            {
+              "type": "flow",
+              "text": "                         FUJISAN\n                       geological time\n                             │\n                             ▼\nAOKIGAHARA ─────────────── SAIKO\n biological time          reflective time\n       │                        │\n       └──────── VILLAGE ───────┘\n                  social time\n                       │\n                       ▼\n                    SHRINE\n                  ritual time"
+            },
+            {
+              "type": "paragraph",
+              "text": "The geography is real, but the relationships between sounds are fictional. This is the earlier statement's diagram and topology, retained separately from the later dossier's simplified geographic relationship."
+            }
+          ]
         }
       ],
       "notes": [
@@ -4808,9 +4832,15 @@
       ],
       "claims": [
         {
-          "id": "satyam1-traveller-identification",
+          "id": "satyam1-traveller-photo-identification",
           "statement": "The traveller identifies the present-day clearing and the earlier ridge/lookout photograph as the Satyam 1 place in the former Kamikuishiki area.",
           "status": "traveller-confirmed",
+          "citationIds": []
+        },
+        {
+          "id": "satyam1-museum-place-name",
+          "statement": "The Tokyo Photographic Art Museum catalogue uses the Satyam 1 place-name for a 1995 photograph from Kamikuishiki-mura.",
+          "status": "externally-listed",
           "citationIds": [
             "tokyo-photographic-art-museum"
           ]
@@ -4876,7 +4906,7 @@
           "url": "https://museumcollection.tokyo/en/works/106135/",
           "context": "A 1995 photograph catalogued with the title “Aum Shinrikyo Satyam 1, Kamikuishiki-mura (now Fujikawaguchiko-machi), Yamanashi Prefecture”; it supports the place-name, not identification of Satyam 1 as the sarin plant.",
           "supports": [
-            "satyam1-traveller-identification"
+            "satyam1-museum-place-name"
           ]
         },
         {
