@@ -695,9 +695,11 @@ const screen = document.getElementById("screen-content");
   }
 
   function museumTabMarkup(tab) {
-    const tabs = [["overview", "OVERVIEW"], ["works", "WORKS"], ["objects", "OBJECTS"], ["kept", "SAVED"], ["trail", "VISIT TRAIL"], ["shelves", "SHELVES"], ["care", "CARE"]];
-    return '<nav class="museum-tabs" aria-label="Personal museum sections">' + tabs.map(([id, label]) =>
-      '<button type="button" data-museum-tab="' + id + '" aria-pressed="' + (tab === id ? "true" : "false") + '">' + label + '</button>').join("") + '</nav>';
+    const tabs = [["overview", "OVERVIEW"], ["works", "WORKS"], ["objects", "OBJECTS"], ["shelves", "SHELVES"]];
+    const secondaryActive = ["more", "kept", "trail", "care"].includes(tab);
+    return '<nav class="museum-tabs" aria-label="Personal collection sections">' + tabs.map(([id, label]) =>
+      '<button type="button" data-museum-tab="' + id + '" aria-pressed="' + (tab === id ? "true" : "false") + '">' + label + '</button>').join("") +
+      '</nav><div class="museum-more-nav"><button type="button" data-museum-tab="more" aria-pressed="' + secondaryActive + '">MORE VIEWS</button></div>';
   }
 
   function museumRender(tab) {
@@ -706,12 +708,12 @@ const screen = document.getElementById("screen-content");
     let content = "";
     if (tab === "overview") {
       const trailCount = museum.trail().length;
-      content = '<div class="museum-intro"><span>JHK / YOUR PRIVATE COLLECTION</span><p>Works you have dispensed, fragments you have chosen to save, collectible objects and a single visit trail. Everything stays in this browser.</p></div>' +
-        '<div class="museum-stats"><div><span>COLLECTED WORKS</span><strong>' + records.length + '</strong></div><div><span>OBJECTS</span><strong>' + objects.length +
-        '</strong></div><div><span>SAVED</span><strong>' + stats.kept + '</strong></div><div><span>VISITS</span><strong>' + stats.visits + '</strong></div></div>' +
-        '<section class="museum-trail-preview"><div><span>YOUR VISIT TRAIL</span><strong>' + trailCount + ' RECORDED FRAGMENTS</strong></div>' +
-        '<p>A chronological list of the memories you have opened. This is the only visit-history view; the separate Machine Memory screen has been removed.</p>' +
-        '<button type="button" data-museum-tab="trail">OPEN VISIT TRAIL ↗</button></section>' +
+      content = '<div class="museum-intro"><span>YOUR COLLECTION</span><p>Collected works, saved entries, objects and the records you have opened. This collection is stored in this browser.</p></div>' +
+        '<div class="museum-stats"><span><strong>' + records.length + '</strong> WORKS</span><span><strong>' + objects.length + '</strong> OBJECTS</span>' +
+        '<span><strong>' + stats.kept + '</strong> SAVED</span><span><strong>' + stats.visits + '</strong> VISITS</span></div>' +
+        '<section class="museum-trail-preview"><div><span>VISIT TRAIL</span><strong>' + trailCount + ' FRAGMENTS</strong></div>' +
+        '<p>A local list of the archive entries you have opened.</p>' +
+        '<button type="button" data-museum-tab="trail">OPEN VISIT TRAIL</button></section>' +
         '<div class="museum-storage-note">' + storage + ' / NOTHING IS SENT TO A SERVER.</div>';
     } else if (tab === "works") {
       const pref = museum.preferences(), categories = [...new Set(records.map(record => String(record.category || "archive").toLowerCase()))].sort();
@@ -722,6 +724,15 @@ const screen = document.getElementById("screen-content");
         '<option value="title" ' + (pref.sort === "title" ? "selected" : "") + '>TITLE</option><option value="oldest" ' + (pref.sort === "oldest" ? "selected" : "") + '>FIRST ACQUIRED</option>' +
         '<option value="most" ' + (pref.sort === "most" ? "selected" : "") + '>MOST ACQUIRED</option></select></label></div>' +
         '<div id="museum-work-list" class="museum-list">' + museumWorkMarkup("", pref.category, pref.sort) + '</div>';
+    } else if (tab === "more") {
+      const moreLinks = [
+        ["kept", "SAVED WORKS", "Entries you chose to keep without purchasing them."],
+        ["trail", "VISIT TRAIL", "A browser-local list of archive entries you have opened."],
+        ["care", "BACKUP AND STORAGE", "Export, restore or clear selected local data."]
+      ];
+      content = '<div class="museum-more-list">' + moreLinks.map(([id, title, description]) =>
+        '<button type="button" data-museum-tab="' + id + '" class="museum-more-item"><strong>' + title + '</strong><span>' + description + '</span></button>'
+      ).join("") + '</div>';
     } else if (tab === "objects") {
       const fieldPasses = objects.filter(object => object.kind === "field-impression");
       const memoryTraces = objects.filter(object => object.kind === "memory-trace");
@@ -777,7 +788,7 @@ const screen = document.getElementById("screen-content");
     return museumTabMarkup(tab) + '<div class="museum-content">' + content + '</div>';
   }
   function openMuseum(tab) {
-    museumTab = ["overview", "works", "objects", "kept", "trail", "shelves", "care"].includes(tab) ? tab : "overview";
+    museumTab = ["overview", "works", "objects", "shelves", "more", "kept", "trail", "care"].includes(tab) ? tab : "overview";
     openSystemPanel("MY COLLECTION", museumRender(museumTab), "collection", "museum");
     window.JIHANKI_MUSEUM.setView(museumTab);
     window.JIHANKI_EVENTS.record("museum-opened", { tab: museumTab });
