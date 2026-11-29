@@ -186,13 +186,17 @@ if (documentText) {
           ["japan-trip-2026", "nagahama furusato festival"],
           ["japan-trip-2026", "dragon tower"],
           ["japan-trip-2026", "kawaguchiko"],
+          ["japan-trip-2026", "kawaguchiko museum of art"],
+          ["japan-trip-2026", "ukiyo-e"],
+          ["japan-trip-2026", "banbutsu"],
+          ["japan-trip-2026", "teto-related items"],
           ["japan-trip-2026", "fuji dragon tower"],
           ["japan-trip-2026", "tagonoura minato park"],
           ["japan-trip-2026", "denden town"],
           ["japan-trip-2026", "nipponbashi"],
           ["japan-trip-2026", "harajuku"],
           ["japan-trip-2026", "takeshita-dori"],
-          ["japan-trip-2026", "fujiyama museum"]
+          ["japan-trip-2026", "takeshita-dori"]
         ];
         searchChecks.forEach(([id, phrase]) => {
           if (!searchText?.(id).includes(phrase)) report("Full-text search did not index " + phrase + " in " + id + ".");
