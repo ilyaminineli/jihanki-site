@@ -70,28 +70,63 @@ requireText(screen, /height:\s*431\.25px/, "CRT height changed.");
 const homeStart = machine.indexOf("function showHome()");
 const homeEnd = machine.indexOf("function showMessage(", homeStart);
 const home = homeStart >= 0 && homeEnd > homeStart ? machine.slice(homeStart, homeEnd) : "";
-requireText(home, /class="home-sound-control"/, "Home screen sound control wrapper is missing.");
+requireText(home, /class="home-primary"/, "Primary home navigation is missing.");
+requireText(home, /class="home-actions"/, "Secondary home actions are missing.");
 requireText(home, /class="home-audio"/, "Home screen sound button is missing.");
 requireText(home, /class="sound-switch-icon"/, "Sound switch icon is missing.");
 requireText(home, /data-muted=/, "Sound switch does not expose its mute state.");
 requireText(home, /aria-pressed=/, "Sound switch has no pressed state.");
+const collectionPosition = home.indexOf('data-home-action="collection"');
+const audioPosition = home.indexOf('class="home-audio"');
+const labPosition = home.indexOf('data-home-action="installation"');
+if (!(collectionPosition >= 0 && collectionPosition < audioPosition && audioPosition < labPosition)) {
+  issues.push("Sound switch must sit between My Collection and Sound Lab.");
+}
+if (/home-sound-control/.test(home + archiveCss)) {
+  issues.push("The old floating CRT sound-control wrapper must be removed.");
+}
 requireText(machine, /homeAction\.dataset\.muted\s*=\s*String\(muted\)/, "Sound click handler does not update the mute state.");
 requireText(machine, /setProperty\(["']--sound-hit-width["']/, "The sound hit width must be recalculated when the machine scales.");
 requireText(machine, /setProperty\(["']--sound-hit-height["']/, "The sound hit height must be recalculated when the machine scales.");
 requireText(machine, /SCREEN_UI_SCALE = Object\.freeze\(\{ x: 2\.307479, y: 2\.436441 \}\)/, "Sound hit calculations must track the fixed inner CRT transform.");
 requireText(machine, /44 \/ \(scale \* SCREEN_UI_SCALE\.x\)/, "Sound hit width must account for both the artboard and inner CRT scale.");
 requireText(machine, /44 \/ \(scale \* SCREEN_UI_SCALE\.y\)/, "Sound hit height must account for both the artboard and inner CRT scale.");
-const closeStart = machine.indexOf("function closeArtifact()");
+
+const soundActions = blockFor(archiveCss, ".home-boot .home-actions {");
+const soundButton = blockFor(archiveCss, ".home-boot .home-actions .home-audio {");
+const soundHitArea = blockFor(archiveCss, ".home-boot .home-actions .home-audio::before {");
+requireText(soundActions, /grid-template-columns:\s*minmax\(0,\s*1fr\)\s*34px\s*minmax\(0,\s*1fr\)/,
+  "Secondary home actions must make a centred square space for the sound switch.");
+requireText(soundActions, /gap:\s*8px/, "The sound touch area needs separation from adjacent actions.");
+requireText(soundButton, /width:\s*34px/, "Sound tumbler visible width must remain 34px.");
+requireText(soundButton, /height:\s*34px/, "Sound tumbler visible height must remain 34px.");
+requireText(soundHitArea, /width:\s*var\(--sound-hit-width, 44px\)/, "Sound hit width must follow the live screen transform.");
+requireText(soundHitArea, /height:\s*var\(--sound-hit-height, 44px\)/, "Sound hit height must follow the live screen transform.");
+
+const closeStart = machine.indexOf("function closeArtifact(");
 const closeEnd = machine.indexOf("function mediaMetadataMarkup(", closeStart);
 const closeArtifact = closeStart >= 0 && closeEnd > closeStart ? machine.slice(closeStart, closeEnd) : "";
-const mapContextClear = closeArtifact.indexOf("if (artifactContent.querySelector(\".memory-map-panel\")) mapReturnContext = null;");
-requireText(closeArtifact, /if \(artifactContent\.querySelector\("\.memory-map-panel"\)\) mapReturnContext = null;/,
+requireText(closeArtifact, /!preserveMapReturn\s*&&\s*artifactContent\.querySelector\("\.memory-map-panel"\)/,
   "Closing the map itself must clear its map return context.");
-requireText(closeArtifact, /Keep the map snapshot while closing a location or record opened from it\./,
-  "Closing a location or record must preserve its saved map context.");
-if (mapContextClear >= 0 && closeArtifact.indexOf("Keep the map snapshot while closing a location or record opened from it.") > mapContextClear) {
-  issues.push("Map-return context must be preserved before the map-clear condition.");
+const locationStart = machine.indexOf("function showLocation(");
+const locationEnd = machine.indexOf("function museumWorkMarkup(", locationStart);
+const locationView = locationStart >= 0 && locationEnd > locationStart ? machine.slice(locationStart, locationEnd) : "";
+requireText(locationView, /closeArtifact\(\{ preserveMapReturn: true \}\)/,
+  "Opening a location from the map must preserve its saved map state.");
+requireText(locationView, /mapReturnMarkup\(\)/,
+  "A location reached from the map must retain its return button.");
+const returnMarkupStart = machine.indexOf("function mapReturnMarkup()");
+const returnMarkupEnd = machine.indexOf("function returnToMap(", returnMarkupStart);
+const returnMarkup = returnMarkupStart >= 0 && returnMarkupEnd > returnMarkupStart
+  ? machine.slice(returnMarkupStart, returnMarkupEnd) : "";
+requireText(returnMarkup, /BACK TO MAP \/ EXPEDITION/, "The map return button label is missing.");
+if ((machine.match(/mapReturnMarkup\(\) \+/g) || []).length < 2) {
+  issues.push("The map return button must appear in both location and record views.");
 }
+requireText(machine, /data-return-map[\s\S]*?returnToMap\(\)/,
+  "The map return button must invoke the saved map view.");
+requireText(analogCss, /\.map-expedition-return button[\s\S]*?min-height:\s*32px/,
+  "The map return button must have a visible, usable treatment.");
 requireText(machine, /formatArchiveTimestamp\(entry\.visitedAt\)/,
   "Visit trail timestamps must use the explicit archive date formatter.");
 if (/new Date\(entry\.visitedAt\)\.toLocale/.test(machine)) {
