@@ -1965,7 +1965,13 @@
         "大阪城",
         "Ueno Castle",
         "Iga-Ueno Castle",
-        "伊賀上野城"
+        "伊賀上野城",
+        "Kawaguchiko Motor and Aviation Museum",
+        "河口湖自動車博物館",
+        "FUJI Retromobile Museum",
+        "Air Museum HIKO KAN",
+        "Hiko Kan",
+        "Narusawa"
       ],
       "notes": [
         "Related archive records remain canonical for the first vending-machine encounter, the 22 July expedition, the Aokigahara project, the Mount Fuji account, the August road trip, the Nagahama photographs and the Katori account. This document adds trip-wide context without replacing those records.",
@@ -2119,7 +2125,12 @@
             },
             {
               "type": "paragraph",
-              "text": "[visited · around 3 August 2026] The Japanese aircraft / warplane museum near the Mount Fuji area was visited. Its official institution name is still not identified in the archive."
+              "text": "[visited · around 3 August 2026] The Kawaguchiko Motor and Aviation Museum (河口湖自動車博物館・飛行館), also known as FUJI Retromobile Museum & Air Museum HIKO KAN, was visited. It is in Narusawa Village, Yamanashi Prefecture. The motor museum and aviation hall are part of the same museum complex."
+            },
+            {
+              "type": "link",
+              "label": "FUJI Retromobile Museum & Air Museum HIKO KAN — official information",
+              "href": "https://www.car-airmuseum.com/en/guidance/index.html"
             },
             {
               "type": "paragraph",
@@ -2139,7 +2150,7 @@
             },
             {
               "type": "paragraph",
-              "text": "[visited · 17 August 2026] Kawaguchiko Museum of Art (河口湖美術館) was the museum visited. I remember seeing some ukiyo-e (浮世絵) works there. The specific works or exhibition are not identified in this recollection."
+              "text": "[visited · 17 August 2026] Kawaguchiko Museum of Art (河口湖美術館) was the art museum visited. Ukiyo-e (浮世絵) works were part of what we saw there, but we were unable to photograph them. The specific works or exhibition are not identified in this recollection."
             },
             {
               "type": "paragraph",
@@ -2332,7 +2343,6 @@
               "type": "list",
               "ordered": false,
               "items": [
-                "Aircraft / warplane museum visited around 3 August — official institution name not established.",
                 "Several Shinto shrines visited in the Mount Fuji area, including an unidentified shrine around 3 August — exact names are not recalled; no historical association is asserted.",
                 "Specific Kasane Teto / Vocal Synth retail location around Harajuku or Takeshita-dori — not identified; the Tokyu Hands mention is only a lead, and the recollection that Teto-related items were difficult to find remains uncertain."
               ]
