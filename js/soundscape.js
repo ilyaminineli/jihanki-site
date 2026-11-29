@@ -1,5 +1,4 @@
-/* Live, visitor-operated sound installation.
-   Selection changes are immediate; a restart reconciles every track from current UI state. */
+/* Live multi-track listening mixer. */
 (function () {
   "use strict";
 
