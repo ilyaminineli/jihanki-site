@@ -177,7 +177,7 @@ const DAILY_NOTES = [
     "author": "archive",
     "project": "japan-expedition",
     "group": "PEOPLE / LOCAL CONNECTIONS",
-    "description": "Local guide and friend who welcomed the travellers near Lake Saiko, shared a regional map and cultural recommendations, and later drove them to the former Kamikuishiki area.",
+    "description": "Local guide and friend who welcomed the visitors near Lake Saiko, shared a regional map and cultural recommendations, and later drove them to the former Kamikuishiki area.",
     "documentId": "daily-2026-07-23",
     "metadata": { "locations": ["Lake Saiko", "Satyam 1"], "related": ["daily-2026-07-23", "daily-2026-08-03"] }
 
@@ -342,6 +342,7 @@ const UTAU_ARCHIVE = [
 
 
 ];
+/* The active catalogue below is the single source for all archive collections. */
 const ARCHIVE = {
   "videos": [
     {
@@ -516,7 +517,7 @@ const ARCHIVE = {
     {
       "id": "photo-07",
       "title": "Forest floor near Arakurayama Sengen Park",
-      "description": "The traveller confirms this is not Aokigahara. It was photographed somewhere near Arakurayama Sengen Park; the exact path or forest parcel is not known.",
+      "description": "Not Aokigahara. Photographed somewhere near Arakurayama Sengen Park; the exact path and forest parcel are unknown.",
       "date": "2026",
       "type": "image",
       "category": "photo",
@@ -667,7 +668,7 @@ const ARCHIVE = {
     {
       "id": "photo-18",
       "title": "Niikura Tunnel (新倉河口湖トンネル)",
-      "description": "The traveller corrects the earlier Uno-Misaki Tunnel identification: this is Niikura Tunnel (新倉河口湖トンネル).",
+      "description": "Niikura Tunnel (新倉河口湖トンネル), not Uno-Misaki Tunnel.",
       "date": "2026",
       "type": "image",
       "category": "photo",
@@ -847,7 +848,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Kadoya Shoten / shop interior",
       "file": "media/photo/photos_from_japan/addition_1/addition_1 (6).jpg",
-      "description": "The old-fashioned counter inside Kadoya Shoten (かどや商店), the same Nagahama shop identified in photo-183. The traveller confirms that the counter and the shop-front photograph belong to the same place.",
+      "description": "The old-fashioned counter inside Kadoya Shoten (かどや商店), the same Nagahama shop as photo-183.",
       "metadata": {
         "locations": ["Kadoya Shoten", "Nagahama", "Fujikawaguchiko", "Yamanashi"],
         "related": ["person-miura-masashige", "photo-183", "dance-2"]
@@ -1576,7 +1577,7 @@ const ARCHIVE = {
       "group": "Yamanashi / Otsuki–Fujiyoshida junction",
       "author": "eli",
       "file": "media/photo/photos_from_japan/eli_photos (10).jpg",
-      "description": "The traveller confirms this is the Otsuki–Fujiyoshida junction. No geotag is available, so the archive retains the junction-level name without an exact pin.",
+      "description": "Otsuki–Fujiyoshida junction. No geotag is available; the record keeps only junction-level precision.",
       "metadata": {
         "locations": [
           "Yamanashi",
@@ -1648,7 +1649,7 @@ const ARCHIVE = {
       "group": "Fujiyoshida / Mt. Fuji Station",
       "author": "eli",
       "file": "media/photo/photos_from_japan/eli_photos (19).jpg",
-      "description": "The traveller identifies this Yamanashi road junction as Mt. Fuji Station. The archive records the station-area association without inventing a geotag or exact camera position.",
+      "description": "Yamanashi road junction associated with Mt. Fuji Station. No geotag or exact camera position is available.",
       "metadata": {
         "locations": [
           "Mt Fuji Station",
@@ -2324,7 +2325,7 @@ const ARCHIVE = {
       "group": "Satyam 1 / former Kamikuishiki compound",
       "author": "taki",
       "file": "media/photo/photos_from_japan/taki_photos (47).png",
-      "description": "Traveller-identified Satyam 1 viewpoint in the former Kamikuishiki area. This earlier ridge/lookout photograph is now paired with addition_4 (1).jpg, which the traveller identifies as the same Satyam 1 place in its cleared present-day appearance. Both belong to the Koba-san visit recorded on 3 August 2026; the sarin-production plant was a separate building, Satyam No. 7, elsewhere in the wider Aum facility complex.",
+      "description": "Earlier ridge/lookout photograph of Satyam 1 in former Kamikuishiki. Paired with addition_4 (1).jpg, which shows the cleared present-day site. Both belong to the 3 August Koba-san visit. The sarin-production plant was Satyam No. 7, a separate building in the wider complex.",
       "metadata": {
         "related": [
           "daily-2026-07-27",
@@ -2388,7 +2389,7 @@ const ARCHIVE = {
       "group": "Fujisan Dragon Tower / Tagonoura Minato Park",
       "author": "taki",
       "file": "media/photo/photos_from_japan/taki_photos (53).png",
-      "description": "The traveller confirms this is the same Fujisan Dragon Tower as the previous image, at Tagonoura Minato Park, Fuji City, Shizuoka.",
+      "description": "Stairs at Fujisan Dragon Tower, Tagonoura Minato Park, Fuji City, Shizuoka; the same tower as photo-128.",
       "metadata": {
         "related": [
           "photo-128"
@@ -2507,7 +2508,7 @@ const ARCHIVE = {
       "group": "Kyoto / Genko-an temple interiors",
       "author": "taki",
       "file": "media/photo/photos_from_japan/taki_photos (62).png",
-      "description": "A tatami room frames a garden through the paired circular and square windows associated with Genko-an's Window of Enlightenment and Window of Confusion. This is a strong visual match to the traveller-confirmed Genko-an visit in Kyoto.",
+      "description": "A tatami room frames the garden through the paired circular and square windows associated with Genko-an’s Window of Enlightenment and Window of Confusion. A strong visual match for the Kyoto visit.",
       "metadata": {
         "locations": [
           "Genko-an",
@@ -2565,7 +2566,7 @@ const ARCHIVE = {
       "group": "Ueno-ebisumachi / place fragment",
       "author": "taki",
       "file": "media/photo/photos_from_japan/taki_photos (68).png",
-      "description": "Identified by the traveller as Ueno-ebisumachi. This is a place-name correction, not an attribution to Ueno Castle (Iga-Ueno).",
+      "description": "Ueno-ebisumachi. This place-name correction is not a reference to Ueno Castle (Iga-Ueno).",
       "metadata": {
         "related": [],
         "locations": [
@@ -2581,7 +2582,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Mount Fuji / upper ascent",
       "file": "media/photo/photos_from_japan/addition_3/addition_3 (1).jpg",
-      "description": "A mountain toilet and rest facility on the upper Mount Fuji approach. The traveller cannot recall which summit station; it may have been in the upper-middle section. Exact station remains unknown.",
+      "description": "A mountain toilet and rest facility on the upper Mount Fuji approach. The station is not recalled; it may have been in the upper-middle section. Exact station unknown.",
       "metadata": {
         "locations": [
           "Mount Fuji"
@@ -2737,7 +2738,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Kyoto / way to Kinkaku-ji",
       "file": "media/photo/photos_from_japan/addition_3/addition_3 (9).jpg",
-      "description": "A Kyoto road sign pointing toward Kinkaku-ji. The traveller recalls this road as the way to Kinkaku-ji, one of the intended destinations; the exact intersection is not recorded.",
+      "description": "Kyoto road sign pointing toward Kinkaku-ji. The road led toward one of the intended destinations; the exact intersection is not recorded.",
       "metadata": {
         "locations": [
           "Kyoto",
@@ -2775,7 +2776,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Kyoto / Genko-an",
       "file": "media/photo/photos_from_japan/addition_3/addition_3 (11).jpg",
-      "description": "A view across Genko-an’s traditional veranda and planted courtyard. The traveller confirms this as Genko-an.",
+      "description": "A view across Genko-an’s traditional veranda and planted courtyard.",
       "metadata": {
         "locations": [
           "Genko-an",
@@ -2795,7 +2796,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Kyoto / Genko-an",
       "file": "media/photo/photos_from_japan/addition_3/addition_3 (12).jpg",
-      "description": "A broad engawa opens onto Genko-an’s garden, with timber posts, a small tree and carefully arranged stones. Confirmed by the traveller as Genko-an.",
+      "description": "A broad engawa opens onto Genko-an’s garden, with timber posts, a small tree and carefully arranged stones.",
       "metadata": {
         "locations": [
           "Genko-an",
@@ -2993,7 +2994,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Saiko area / Yokosawa Sabo",
       "file": "media/photo/photos_from_japan/addition_3/addition_3 (22).jpg",
-      "description": "The sign identifies Yokosawa Sabo (横沢砂防堰堤) and Yamanashi Prefecture’s Tsuru Construction Office. The traveller places it somewhere near Lake Saiko and the nearest mountain; exact site coordinates are not recalled.",
+      "description": "The sign names Yokosawa Sabo (横沢砂防堰堤) and Yamanashi Prefecture’s Tsuru Construction Office. The structure is somewhere near Lake Saiko and the nearest mountain; exact coordinates are unavailable.",
       "metadata": {
         "locations": [
           "Yokosawa Sabo",
@@ -3093,7 +3094,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Iga-Ueno / Ueno Castle at night",
       "file": "media/photo/photos_from_japan/addition_3/addition_3 (27).jpg",
-      "description": "A lit stairway and vermilion bridge lead toward an illuminated white structure. The traveller confirms this nighttime castle approach as Ueno Castle (Iga-Ueno).",
+      "description": "Nighttime approach to Ueno Castle (Iga-Ueno), with a lit stairway and vermilion bridge leading toward an illuminated white structure.",
       "metadata": {
         "locations": [
           "Ueno Castle (Iga-Ueno)",
@@ -3134,7 +3135,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Fujiyoshida / roadside food stop",
       "file": "media/photo/photos_from_japan/addition_3/addition_3 (29).jpg",
-      "description": "Identified by the traveller as McDonald’s 139 Fujiyoshida (１３９富士吉田店), with Mount Fuji visible through the window.",
+      "description": "McDonald’s 139 Fujiyoshida (１３９富士吉田店), with Mount Fuji visible through the window.",
       "metadata": {
         "locations": [
           "McDonald’s 139 Fujiyoshida",
@@ -3152,7 +3153,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Gokodai / Mount Ashiwada",
       "file": "media/photo/photos_from_japan/addition_3/addition_3 (30).jpg",
-      "description": "Identified by the traveller as Gokodai (Mount Ashiwada), Yamanashi, Japan. This is the foggy viewpoint previously left unnamed.",
+      "description": "Gokodai, Mount Ashiwada, Yamanashi, Japan — the foggy viewpoint previously left unnamed.",
       "metadata": {
         "locations": [
           "Gokodai",
@@ -3192,7 +3193,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Iga-Ueno / Ueno Castle",
       "file": "media/photo/photos_from_japan/addition_3/addition_3 (32).jpg",
-      "description": "The illuminated keep and massive stone rampart identify Ueno Castle (Iga-Ueno). The traveller confirms this as the nighttime castle visit.",
+      "description": "Ueno Castle (Iga-Ueno), with its illuminated keep and massive stone rampart at night.",
       "metadata": {
         "locations": [
           "Ueno Castle (Iga-Ueno)",
@@ -3213,7 +3214,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Satyam 1 / former Kamikuishiki compound",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (1).jpg",
-      "description": "The traveller identifies this present-day grassy clearing and tree as the Satyam 1 place in the former Kamikuishiki Aum compound. It is the current landscape counterpart to the earlier Satyam 1 lookout photograph, photo-127, and belongs to the Koba-san visit on 3 August 2026. This photograph does not show the former Satyam No. 7 sarin-production plant.",
+      "description": "Present-day grassy clearing and tree at the Satyam 1 site in former Kamikuishiki. This is the current landscape counterpart to photo-127. The image does not show the former Satyam No. 7 sarin-production plant.",
       "metadata": {
         "locations": [
           "Satyam 1",
@@ -3257,7 +3258,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Kyoto / public transport",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (3).jpg",
-      "description": "The traveller identifies the Kyoto City Bus stop as Senbon Kitaoji (千本北大路). Kyoto City Transport's official timetable page confirms the stop name and its bus-stop information.",
+      "description": "Kyoto City Bus stop Senbon Kitaoji (千本北大路). Kyoto City Transport’s official timetable lists the stop.",
       "metadata": {
         "locations": [
           "Senbon Kitaoji",
@@ -3277,7 +3278,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Tokyo area / urban infrastructure",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (4).jpg",
-      "description": "The traveller places this city skyline near Tokyo. The exact city, ward and camera position remain unidentified.",
+      "description": "City skyline near Tokyo; the exact city, ward and camera position remain unidentified.",
       "metadata": {
         "locations": [
           "Tokyo"
@@ -3336,7 +3337,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Nagahama Furusato Festival / fireworks",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (7).jpg",
-      "description": "The traveller confirms this fireworks photograph was taken at the Nagahama Furusato Festival on 15 August 2026, on the Lake Kawaguchi shore.",
+      "description": "Fireworks at the Nagahama Furusato Festival on 15 August 2026, on the Lake Kawaguchi shore.",
       "metadata": {
         "locations": [
           "Nagahama",
@@ -3358,7 +3359,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Nagahama Furusato Festival / fireworks",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (8).jpg",
-      "description": "Second frame from the same fireworks event. The traveller confirms both addition_4 (7).jpg and addition_4 (8).jpg were taken at the Nagahama Furusato Festival on 15 August 2026.",
+      "description": "Second frame from the Nagahama Furusato Festival on 15 August 2026. Both addition_4 (7).jpg and addition_4 (8).jpg were taken at this event.",
       "metadata": {
         "locations": [
           "Nagahama",
@@ -3380,7 +3381,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Niikura Tunnel / emergency infrastructure",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (9).jpg",
-      "description": "The traveller identifies this 消火栓 26 fire-hydrant cabinet and R-7 emergency telephone installation as being inside Niikura Tunnel (新倉河口湖トンネル).",
+      "description": "The 消火栓 26 fire-hydrant cabinet and R-7 emergency telephone are inside Niikura Tunnel (新倉河口湖トンネル).",
       "metadata": {
         "locations": [
           "Niikura Tunnel",
@@ -3400,7 +3401,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Niikura Tunnel / emergency infrastructure",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (10).jpg",
-      "description": "Close view of the R-7 emergency SOS telephone inside Niikura Tunnel (新倉河口湖トンネル), as identified by the traveller. The paired hydrant cabinet appears in photo-181.",
+      "description": "Close view of the R-7 emergency SOS telephone inside Niikura Tunnel. The paired hydrant cabinet appears in photo-181.",
       "metadata": {
         "locations": [
           "Niikura Tunnel",
@@ -3420,7 +3421,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Nagahama / local shop and contact",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (11).jpg",
-      "description": "The shop sign reads かどや商店 and 河口湖の地酒. The traveller identifies this as the shop of the man they contacted in Saiko, who introduced himself with the words: 「山梨県河口湖のかどや商店の三浦正重でさ」. His exact Japanese self-introduction is retained without assuming a romanized reading. The regional tourism listing places the shop at Nagahama 1338-7, Fujikawaguchiko.",
+      "description": "The shop sign reads かどや商店 and 河口湖の地酒. This is the shop of the man contacted in Saiko, who introduced himself in Japanese as: 「山梨県河口湖のかどや商店の三浦正重でさ」. The original wording is retained without assuming a romanized reading for his name. A regional tourism listing gives the address as Nagahama 1338-7, Fujikawaguchiko.",
       "metadata": {
         "locations": [
           "Kadoya Shoten",
@@ -3439,7 +3440,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Fujisan Dragon Tower / Tagonoura Minato Park",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (12).jpg",
-      "description": "The traveller identifies this night waterfront panorama as the view from Fujisan Dragon Tower at Tagonoura Minato Park, Fuji City, Shizuoka. It belongs with the earlier Dragon Tower photographs, photo-128 and photo-130.",
+      "description": "Night waterfront panorama from Fujisan Dragon Tower at Tagonoura Minato Park, Fuji City, Shizuoka. It belongs with the earlier Dragon Tower photographs, photo-128 and photo-130.",
       "metadata": {
         "locations": [
           "Fujisan Dragon Tower",
@@ -3567,7 +3568,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Kyoto–Otsu / connecting transit corridor",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (18).jpg",
-      "description": "The traveller identifies this underground stairway/passage photograph with the connecting passage context serving Demachiyanagi, Sanjo and Otsu. The photograph is not assigned to one exact station entrance or a specific transfer point.",
+      "description": "Underground stairway/passage in the connecting transit corridor serving Demachiyanagi, Sanjo and Otsu. No exact station entrance or transfer point is assigned.",
       "metadata": {
         "locations": [
           "Demachiyanagi–Sanjo–Otsu transit corridor",
@@ -3609,7 +3610,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Kyoto / Genko-an visitor-book memory",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (20).jpg",
-      "description": "The traveller confirms this is the Genko-an guestbook. The page is dated 8 August 2026; the lower entry is signed エリ＆タキスマナ (Eli & Takismana) and thanks the hosts for the visit and the building's history.",
+      "description": "Genko-an guestbook, dated 8 August 2026. The lower entry is signed エリ＆タキスマナ (Eli & Takismana) and thanks the hosts for the visit and the building’s history.",
       "metadata": {
         "locations": [
           "Genko-an",
@@ -3632,7 +3633,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Kyoto / Jihanki and bus-stop area",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (21).jpg",
-      "description": "The alcohol vending machine marked 酒 was photographed in Kyoto near the Kitaoji Shinmachi bus stop (北大路新町), as identified by the traveller. This is a location-specific addition to the Jihanki archive rather than only a thematic comparison.",
+      "description": "The alcohol vending machine marked 酒 was photographed in Kyoto near the Kitaoji Shinmachi bus stop (北大路新町). This is a location-specific addition to the Jihanki archive, not only a thematic comparison.",
       "metadata": {
         "locations": [
           "Kitaoji Shinmachi",
@@ -3654,7 +3655,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Kyoto–Otsu / connecting transit corridor",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (22).jpg",
-      "description": "The traveller identifies this Exit 8 / escalator sign with the connecting passage context serving Demachiyanagi, Sanjo and Otsu. It is not the same underground complex as photo-198, which is an Osaka parking facility. The precise station-level camera position is not assigned.",
+      "description": "Exit 8 / escalator sign for the connecting passage serving Demachiyanagi, Sanjo and Otsu. It is separate from photo-198’s Osaka underground parking facility; the station-level camera position is unassigned.",
       "metadata": {
         "locations": [
           "Demachiyanagi–Sanjo–Otsu transit corridor",
@@ -3677,7 +3678,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Kansai / Kyoto–Osaka journey",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (23).jpg",
-      "description": "The traveller places this indoor crane/prize-machine arcade somewhere along the journey between Kyoto and Osaka. The exact town and venue are not remembered; it is not assigned to a named arcade.",
+      "description": "Indoor crane/prize-machine arcade somewhere along the journey between Kyoto and Osaka. The exact town and venue are unknown; it is not assigned to a named arcade.",
       "metadata": {
         "locations": [
           "Kyoto–Osaka corridor"
@@ -3736,7 +3737,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Osaka / Shinsaibashi urban infrastructure",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (26).jpg",
-      "description": "The traveller identifies this long tiled underground passage as underground parking in Osaka near Shinsaibashi. It is separate from the Kyoto–Otsu transit-corridor photographs and is not the CRYSTA Nagahori mall interior.",
+      "description": "Long tiled underground passage in the underground parking area near Shinsaibashi, Osaka. Separate from the Kyoto–Otsu transit-corridor photographs and not the CRYSTA Nagahori mall interior.",
       "metadata": {
         "locations": [
           "Shinsaibashi",
@@ -3757,7 +3758,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Osaka / Shinsaibashi urban context",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (27).jpg",
-      "description": "The traveller identifies this modern high-rise at a road junction as being in Osaka near Shinsaibashi. The precise street and building remain unknown.",
+      "description": "Modern high-rise at a road junction near Shinsaibashi, Osaka. The exact street and building are unknown.",
       "metadata": {
         "locations": [
           "Shinsaibashi",
@@ -3778,7 +3779,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Osaka / Shinsaibashi urban context",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (28).jpg",
-      "description": "The traveller identifies this glass-fronted building and Coca-Cola clock/sign as being in Osaka near Shinsaibashi. The exact business, street and camera point remain unidentified.",
+      "description": "Glass-fronted building with a Coca-Cola clock/sign near Shinsaibashi, Osaka. The exact business, street and camera point are unknown.",
       "metadata": {
         "locations": [
           "Shinsaibashi",
@@ -3833,7 +3834,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Yamanashi / Onsen Yurari",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (1).jpg",
-      "description": "The traveller identifies this entrance as Onsen Yurari no Nenba. The vertical sign reads お食事処 ふじざくら (Fuji Zakura dining place).",
+      "description": "Entrance to Onsen Yurari no Nenba. The vertical sign reads お食事処 ふじざくら (Fuji Zakura dining place).",
       "metadata": {
         "locations": [
           "Onsen Yurari",
@@ -3852,7 +3853,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Fuji Five Lakes / unidentified lake view",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (2).jpg",
-      "description": "A misty lake and mountain panorama. The traveller tentatively remembers Lake Motosu, but is not confident; the lake remains unidentified.",
+      "description": "Misty lake and mountain panorama. Lake Motosu is a tentative recollection, not a confirmed identification; the lake remains unidentified.",
       "metadata": {
         "related": [
           "daily-2026-07-24"
@@ -3867,7 +3868,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Water / boats and night lights",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (3).jpg",
-      "description": "A row of illuminated boats. The traveller corrects the earlier interpretation as capsule-like objects; the water venue and event are not yet identified."
+      "description": "A row of illuminated boats. The earlier capsule-like interpretation is corrected; the water venue and event remain unidentified."
     },
     {
       "id": "photo-206",
@@ -3877,7 +3878,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Uno-Misaki Tunnel / passage and field recording",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (4).jpg",
-      "description": "The traveller confirms this is the interior of Uno-Misaki Tunnel (宇の岬トンネル), photographed during the 25 July visit. It belongs with the named portal in photo-251 and the Tunnel audiovisual work.",
+      "description": "Interior of Uno-Misaki Tunnel (宇の岬トンネル), photographed during the 25 July visit. It belongs with the named portal in photo-251 and the Tunnel audiovisual work.",
       "metadata": {
         "locations": [
           "Uno-Misaki Tunnel",
@@ -3898,7 +3899,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Lake Saiko / Shiki encounters",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (5).jpg",
-      "description": "The traveller confirms this deer is Shiki. The photograph is connected to the first Shiki appearance near Saiko on 22 July and the first close encounter on 24 July, but this frame is not individually dated.",
+      "description": "Shiki, the deer encountered near Saiko. The photo sequence connects to the first appearance on 22 July and the first close encounter on 24 July; this frame is not individually dated.",
       "metadata": {
         "locations": [
           "Lake Saiko",
@@ -3931,7 +3932,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Kawaguchiko / Retro Toys Museum",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (7).jpg",
-      "description": "The blue character / statue at the entrance to Kawaguchiko Retro Toys Museum, confirmed by the traveller.",
+      "description": "Blue character/statue at the entrance to Kawaguchiko Retro Toys Museum.",
       "metadata": {
         "locations": [
           "Kawaguchiko Nostalgic Toys Museum",
@@ -3951,7 +3952,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Kawaguchiko / Retro Toys Museum",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (8).jpg",
-      "description": "A tinplate-car making / assembly display inside Kawaguchiko Retro Toys Museum, confirmed by the traveller.",
+      "description": "Tinplate-car making/assembly display inside Kawaguchiko Retro Toys Museum.",
       "metadata": {
         "locations": [
           "Kawaguchiko Nostalgic Toys Museum",
@@ -4091,7 +4092,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Mountain trails / water infrastructure",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (15).jpg",
-      "description": "A small spillway / water channel. The traveller places it near the rope trail; the exact trail and whether this means a rope-assisted path or a ropeway are not yet established."
+      "description": "Small spillway/water channel near the rope trail. The exact trail, and whether this means a rope-assisted path or a ropeway, remain unresolved."
     },
     {
       "id": "photo-218",
@@ -4111,7 +4112,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Saiko / first summit outing",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (17).jpg",
-      "description": "A red boundary marker in woodland, photographed during the first summit outing near Saiko, confirmed by the traveller.",
+      "description": "Red boundary marker in woodland, photographed during the first summit outing near Saiko.",
       "metadata": {
         "locations": [
           "First summit near Saiko",
@@ -4131,7 +4132,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Saiko / first summit outing",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (18).jpg",
-      "description": "A weathered wooden direction sign with 山中湖 (Yamanakako) and 明神山 (Myojin-yama) visible. The traveller confirms this belongs to the first summit outing near Saiko; it does not by itself establish the summit's official name.",
+      "description": "Weathered wooden direction sign with 山中湖 (Yamanakako) and 明神山 (Myojin-yama) visible. It belongs to the first summit outing near Saiko, but does not establish the summit’s official name.",
       "metadata": {
         "locations": [
           "First summit near Saiko",
@@ -4201,7 +4202,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Saiko / first summit outing",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (21).jpg",
-      "description": "A wooden direction sign attached to a tree reads 足和田山・紅葉台 and includes the English name Mt. Ashiwada. It is part of the traveller-confirmed first-summit outing photo set; the sign supplies directional context, but does not establish which summit was reached or the exact trail taken.",
+      "description": "A wooden sign attached to a tree reads 足和田山・紅葉台 and includes the English name Mt. Ashiwada. It belongs to the first summit outing; the sign supplies directional context but does not establish which summit was reached or the exact trail.",
       "metadata": {
         "locations": [
           "First summit near Saiko",
@@ -4283,7 +4284,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Lake Saiko / Shiki encounters",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (26).jpg",
-      "description": "The traveller confirms this deer is Shiki. The photograph is connected to the Shiki encounters recorded on 22 and 24 July, but this frame is not individually dated.",
+      "description": "Shiki, the deer photographed during the 22–24 July encounters. The exact date of this frame is unknown.",
       "metadata": {
         "locations": [
           "Lake Saiko",
@@ -4322,7 +4323,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Kawaguchiko / Music Forest Museum",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (28).jpg",
-      "description": "A formal hall and instrument display at Kawaguchiko Music Forest Museum, identified by the traveller.",
+      "description": "Formal hall and instrument display at Kawaguchiko Music Forest Museum.",
       "metadata": {
         "locations": [
           "Kawaguchiko Music Forest Museum",
@@ -4376,7 +4377,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Gakupo birthday / 31 July",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (31).jpg",
-      "description": "Food preparation for the Gakupo birthday celebration on 31 July 2026, confirmed by the traveller.",
+      "description": "Food preparation for the Gakupo birthday celebration on 31 July 2026.",
       "metadata": {
         "related": [
           "daily-2026-07-31"
@@ -4391,7 +4392,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Kyoto / Kitaoji Shinmachi",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (32).jpg",
-      "description": "The Kitaoji Shinmachi (北大路新町) bus stop in Kyoto, identified by the traveller.",
+      "description": "Kitaoji Shinmachi (北大路新町) bus stop in Kyoto.",
       "metadata": {
         "locations": [
           "Kitaoji Shinmachi",
@@ -4484,7 +4485,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Tokyo / Akihabara",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (37).jpg",
-      "description": "The entrance / arrival into Akihabara, confirmed by the traveller.",
+      "description": "Entrance/arrival into Akihabara.",
       "metadata": {
         "locations": [
           "Akihabara",
@@ -4503,7 +4504,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Tokyo / Akihabara",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (38).jpg",
-      "description": "An electronics / gaming retail scene in Akihabara, confirmed by the traveller. The specific shop is not identified.",
+      "description": "Electronics/gaming retail scene in Akihabara. The specific shop is not identified.",
       "metadata": {
         "locations": [
           "Akihabara",
@@ -4541,7 +4542,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Tokyo / Akihabara",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (40).jpg",
-      "description": "A busy shopping street in Akihabara, confirmed by the traveller. The exact street is not identified.",
+      "description": "Busy shopping street in Akihabara. The exact street is not identified.",
       "metadata": {
         "locations": [
           "Akihabara",
@@ -4560,7 +4561,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Tokyo / Akihabara nightlife",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (41).jpg",
-      "description": "A club in Akihabara, confirmed by the traveller. The venue name is not yet known.",
+      "description": "Club interior in Akihabara; the venue name is unknown.",
       "metadata": {
         "locations": [
           "Akihabara",
@@ -4579,7 +4580,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Tokyo / Akihabara",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (42).jpg",
-      "description": "An Akihabara street / district scene, confirmed by the traveller.",
+      "description": "Akihabara street/district scene.",
       "metadata": {
         "locations": [
           "Akihabara",
@@ -4640,7 +4641,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Yamanashi / Fujiyoshida roadside",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (46).jpg",
-      "description": "McDonald's 139 Fujiyoshida (１３９富士吉田店), confirmed by the traveller as the same branch shown in photo-169.",
+      "description": "McDonald’s 139 Fujiyoshida (１３９富士吉田店), the same branch shown in photo-169.",
       "metadata": {
         "locations": [
           "McDonald’s 139 Fujiyoshida",
@@ -4691,7 +4692,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Uno-Misaki Tunnel / passage and field recording",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (49).jpg",
-      "description": "The tunnel portal sign reads 宇の岬トンネル (Uno-Misaki Tunnel). The traveller confirms this was photographed during the 25 July visit and that the interior in photo-206 is the same tunnel.",
+      "description": "The portal sign names 宇の岬トンネル (Uno-Misaki Tunnel). It was photographed during the 25 July visit; the interior in photo-206 is the same tunnel.",
       "metadata": {
         "locations": [
           "Uno-Misaki Tunnel",
@@ -5328,7 +5329,7 @@ const ARCHIVE = {
     "description": "A chronological archive of the 2026 Japan journey: routes, field observations, landscapes, local encounters and creative work.",
     "documentId": "japan-trip-2026",
     "metadata": {
-      "locations": ["Haneda","Tokyo","Akihabara","Harajuku","Takeshita-dori","Shibuya","Kawaguchiko","Kawaguchiko Museum of Art","Lake Saiko","Lake Motosuko","Aokigahara","Ryugu Cave","Mount Koyodai","Mount Fuji","Fuji Dragon Tower","Fujinokuni Tagonoura Minato Park","Fuji City","Shizuoka","Dreamtonics Headquarters","Kyoto","Genko-an","Kinkaku-ji","Japan Kanji Museum & Library","Banbutsu Sōzō-bō","万物創造房","Osaka","Osaka Castle","Denden Town","Nipponbashi","Ueno Castle","Iga City","Mie","Nagahama","Katori Shrine","Kawaguchiko Motor and Aviation Museum","河口湖自動車博物館・飛行館","FUJI Retromobile Museum & Air Museum HIKO KAN","Narusawa"],
+      "locations": ["Haneda","Tokyo","Akihabara","Harajuku","Takeshita-dori","Shibuya","Kawaguchiko","Kawaguchiko Museum of Art","Lake Saiko","Lake Motosuko","Aokigahara","Ryugu Cave","Mount Koyodai","Mount Fuji","Fuji Dragon Tower","Fujinokuni Tagonoura Minato Park","Fuji City","Shizuoka","Dreamtonics Headquarters","Kyoto","Genko-an","Kinkaku-ji","Japan Kanji Museum & Library","Banbutsu Sōzō-bō","万物創造房","Osaka","Osaka Castle","Denden Town","Nipponbashi","Ueno Castle","Iga City","Mie","Nagahama","Katori Shrine","Kawaguchiko Motor and Aviation Museum","Narusawa"],
       "related": ["daily-2026-07-22","daily-2026-07-24","daily-2026-07-29","daily-2026-08-01","daily-2026-08-03","aokigahara-pentalogy","takismana-fujisan","takismana-katori","daily-2026-08-road-trip","photo-137","photo-151","photo-152","photo-153","photo-192","photo-196","photo-197"]
     }
     },
@@ -5341,7 +5342,7 @@ const ARCHIVE = {
       "author": "archive",
       "project": "japan-expedition",
       "group": "PEOPLE / LOCAL CONNECTIONS",
-      "description": "A person memory connected to かどや商店 in Nagahama. The archive brings together the shop-front photograph, the old shop counter and Takismana’s Performance fragment 02, which was filmed at the same shop. The traveller remembers 三浦正重さん with gratitude for the poster, other presents and good memories from Japan.",
+      "description": "A person memory connected to かどや商店 in Nagahama. The archive brings together the shop-front photograph, the old shop counter and Takismana’s Performance fragment 02, filmed at the same shop. 三浦正重さん is remembered with gratitude for the poster, other presents and good memories from Japan.",
       "documentId": "kadoya-shoten-miura",
       "metadata": {
         "locations": ["Kadoya Shoten", "Nagahama", "Fujikawaguchiko", "Yamanashi"],
@@ -5462,7 +5463,7 @@ const ARCHIVE = {
       "author": "takismana",
       "group": "KADOYA SHOTEN / PERFORMANCE",
       "file": "media/video/julia_dances/julia_dance_2.mp4",
-      "description": "A short performance by Takismana filmed inside Kadoya Shoten (かどや商店) in Nagahama. The traveller confirms that the performance was recorded at the same shop as the exterior photograph and the old shop counter.",
+      "description": "A short performance by Takismana filmed inside Kadoya Shoten (かどや商店) in Nagahama. It was recorded at the same shop as the exterior photograph and the old shop counter.",
       "metadata": {
         "locations": ["Kadoya Shoten", "Nagahama", "Fujikawaguchiko", "Yamanashi"],
         "related": ["person-miura-masashige", "photo-183", "photo-29"]
@@ -5499,5 +5500,3 @@ const JIHANKI_ARCHIVE = [
 ];
 window.ARCHIVE = ARCHIVE;
 window.JIHANKI_ARCHIVE = JIHANKI_ARCHIVE;
-window.VIDEO_ARCHIVE = VIDEO_ARCHIVE;
-window.UTAU_ARCHIVE = UTAU_ARCHIVE;

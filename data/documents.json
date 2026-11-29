@@ -1399,7 +1399,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The traveller identifies the photographed shop as the shop of the man they contacted in Saiko. He described himself in Japanese as:"
+              "text": "The photographed shop is the shop of the man contacted in Saiko. His recorded self-introduction was:"
             },
             {
               "type": "quote",
@@ -1420,17 +1420,17 @@
               "ordered": false,
               "items": [
                 "**`photo-183` — Kadoya Shoten:** the shop-front photograph from addition_4.",
-                "**`photo-29` — The old shop counter:** the traveller confirms that this interior photograph is from the same shop.",
+                "**`photo-29` — The old shop counter:** the interior photograph from the same shop.",
                 "**`dance-2` — Performance fragment 02:** Takismana's performance was filmed at the same shop."
               ]
             },
             {
               "type": "paragraph",
-              "text": "The archive keeps these as separate memories of one place and connects them to the person entry for 三浦正重さん."
+              "text": "These are separate records of one place, linked to the person entry for 三浦正重さん."
             },
             {
               "type": "paragraph",
-              "text": "The traveller also remembers 三浦さん with gratitude for the poster, other presents and the good memories from Japan."
+              "text": "三浦さん is remembered with gratitude for the poster, other presents and good memories from Japan."
             }
           ]
         }
@@ -1584,7 +1584,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The references in the source register support specific catalogue identifications. They are retained as research provenance; they do not replace the traveller's own account or imply more location precision than the photographs support."
+              "text": "The references in this register support specific catalogue identifications. They are retained as research provenance and do not imply more location precision than the photographs support."
             }
           ]
         },
@@ -1594,7 +1594,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Traveller-confirmed corrections are reflected in the corresponding data/archive.js records and their curated relationships. These include the separation of Satyam 1 from the Satyam No. 7 chemical plant, the distinction between Odawara Castle and Ueno Castle (Iga-Ueno), the identification of Ueno-ebisumachi, the Lake Kawaguchi boat landing, and the Nagahama fireworks."
+              "text": "Later first-person corrections are reflected in the corresponding data/archive.js records and curated relationships. They distinguish Satyam 1 from the Satyam No. 7 chemical plant, Odawara Castle from Ueno Castle (Iga-Ueno), and record Ueno-ebisumachi, the Lake Kawaguchi boat landing and the Nagahama fireworks."
             },
             {
               "type": "paragraph",
@@ -2345,7 +2345,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "[visited · 1 August 2026] I climbed Mount Fuji and reached the summit. This is a concise first-person trip recollection. A separate, longer Mount Fuji account in the archive preserves another traveller's perspective and is not merged into this entry."
+              "text": "[visited · 1 August 2026] I climbed Mount Fuji and reached the summit. A separate, longer Mount Fuji account preserves a distinct first-person perspective and is not merged into this entry."
             },
             {
               "type": "paragraph",
@@ -2466,7 +2466,7 @@
             },
             {
               "type": "paragraph",
-              "text": "[visited · 12 August 2026, around midday] Denden Town / Nipponbashi was visited. The earlier uncertainty about whether this area was reached is resolved by the traveler's confirmation."
+              "text": "[visited · 12 August 2026, around midday] Denden Town / Nipponbashi was visited."
             }
           ]
         },
@@ -3383,15 +3383,15 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The earlier version of this note preserved several entries from Koba-san's local guide as recommendations. The later editorial confirmation for this archive establishes that **Iyashi no Sato** and **Fujisan Museum** were visited during the trip. They should therefore appear in the Memory Map as visited places, not as unfulfilled suggestions."
+              "text": "Several places first appeared here as recommendations from Koba-san. **Iyashi no Sato** and **Fujisan Museum** were later visited and should appear in the Memory Map as visited places, not unfulfilled suggestions."
             },
             {
               "type": "paragraph",
-              "text": "The same confirmation establishes visits to **Kawaguchiko Music Forest Museum**, **Hard Off Kawaguchiko Store (ハードオフ河口湖店)** and **Nojima Fujiyoshida Store (ノジマ富士吉田店)**. The latter became an especially consequential stop: Eli's MacBook had failed during the Japan stay, so a **Lenovo IdeaPad Slim 5** was purchased there; Julia also bought a laptop. The Lenovo subsequently made it possible for Eli to complete *The Six Great Yōkai of Fuji* and *The Mountain Remembers* videos. This turns Nojima from a retail stop into part of the material history of the works preserved in this archive."
+              "text": "Other visits included **Kawaguchiko Music Forest Museum**, **Hard Off Kawaguchiko Store (ハードオフ河口湖店)** and **Nojima Fujiyoshida Store (ノジマ富士吉田店)**. At Nojima, Eli bought a **Lenovo IdeaPad Slim 5** after his MacBook failed; Julia also bought a laptop. The Lenovo later made it possible to complete *The Six Great Yōkai of Fuji* and *The Mountain Remembers* videos. Nojima therefore became part of the material history of both works."
             },
             {
               "type": "paragraph",
-              "text": "The archive distinguishes this confirmed visit history from the original date-stamped chat, where some of these places first appear as pins or suggestions. The correction is an explicit first-person confirmation from the travellers, not an inference from a map link."
+              "text": "Some places first appear as map pins or suggestions in the date-stamped material. The visit history here is kept separate from those suggestions; a map pin alone is not treated as proof of a visit."
             }
           ]
         },
@@ -3415,7 +3415,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Additional local pins shared in the chat are also valid visit references according to the travellers' correction. Their named identities should remain unresolved until the actual pin destinations are checked; do not invent labels for them."
+              "text": "Additional local pins are retained as visit references. Their destinations remain unresolved until the pin URLs are checked; no names or coordinates are inferred."
             }
           ]
         },
@@ -3459,7 +3459,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Photographs are assigned to a place only when a visible sign, recognisable landmark, traveller confirmation or reliable place reference supports the identification. Regional context and thematic similarities are not treated as exact locations. Map positions remain schematic."
+              "text": "A photograph is assigned to a place only when a visible sign, recognisable landmark, dated visit note or reliable place reference supports it. Regional context and thematic similarities alone do not establish an exact location. Map positions remain schematic."
             }
           ]
         }
@@ -3782,7 +3782,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The traveller confirms that `addition_5 (22).jpg`, showing a Bamiyan restaurant sign, was photographed somewhere on the first journey from Kawaguchiko to Tokyo. The exact branch and road position remain unknown, so it is connected only to this broad travel sequence."
+              "text": "`addition_5 (22).jpg` shows a Bamiyan restaurant sign and was photographed somewhere on the first journey from Kawaguchiko to Tokyo. The branch and road position are unknown, so the reference remains at the travel-sequence level."
             },
             {
               "type": "paragraph",
@@ -3790,7 +3790,7 @@
             },
             {
               "type": "paragraph",
-              "text": "`addition_5 (2).jpg` is a misty lake panorama that the traveller tentatively remembers as possibly Lake Motosu. That identification remains uncertain and is not added as a confirmed photo location."
+              "text": "`addition_5 (2).jpg` is a misty lake panorama. Lake Motosu is a tentative recollection, not a confirmed identification, so the lake remains unassigned."
             }
           ]
         }
@@ -4740,7 +4740,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The present-day clearing in `addition_4 (1).jpg` is the Satyam 1 place as it looks now, according to the traveller's identification. The earlier ridge/lookout photograph `taki_photos (47).png` (`photo-127`) is also identified as Satyam 1. The two photographs show the place in different visual states; they are not evidence that the same building or viewpoint survives."
+              "text": "The present-day clearing in `addition_4 (1).jpg` is the Satyam 1 site. The earlier ridge/lookout photograph `taki_photos (47).png` (`photo-127`) shows the same place in an earlier state. The two photographs do not establish that the same building or viewpoint survives."
             },
             {
               "type": "heading",
@@ -4753,7 +4753,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The Ministry of Justice's location archive identifies **Satyam No. 7 (第7サティアン)** in the Kamikuishiki compound as the chemical plant intended for sarin production. Its incident summary describes the plant as nearly completed and put into operation as part of an attempt to produce sarin on a very large scale. An academic history of the site, however, describes the chemical plant as never completed. For that reason this archive calls No. 7 the *planned / near-completed sarin plant* and does not claim that the proposed industrial output was successfully manufactured. It is kept distinct from the traveller-identified Satyam 1 location."
+              "text": "The Ministry of Justice's location archive identifies **Satyam No. 7 (第7サティアン)** in the Kamikuishiki compound as the chemical plant intended for sarin production and describes it as nearly completed. An academic history, however, describes the plant as never completed. The archive therefore calls No. 7 the *planned / near-completed sarin plant* and does not claim that sarin was successfully manufactured there. Satyam No. 7 is separate from the Satyam 1 site described above."
             },
             {
               "type": "paragraph",
@@ -4761,7 +4761,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Public historical accounts describe the former compound buildings being demolished and the land later becoming a public park. An academic history notes that a memorial was erected there, but that the stone itself only says **“cenotaph” (慰霊碑)** and does not explain its purpose. The traveller's memory of a memorial at the site is retained; the archive does not assert that the stone's inscription specifically identifies the Tokyo subway victims."
+              "text": "Public historical accounts describe the former compound buildings being demolished and the land later becoming a public park. An academic history notes that a memorial was erected there, but the stone itself says only **“cenotaph” (慰霊碑)** and does not explain its purpose. The archive does not attribute a specific victim dedication to the inscription."
             },
             {
               "type": "paragraph",
@@ -4822,7 +4822,7 @@
             },
             {
               "type": "paragraph",
-              "text": "**Archive status:** traveller recollection and historical context are deliberately separated. Satyam 1 is the traveller-identified photo location; Satyam No. 7 is the sarin-production plant identified in official historical records. The cloud is an observed atmospheric feature, not a claimed consequence of the site's history."
+              "text": "**Archive note:** the visit account and external historical sources are kept distinct. Satyam 1 is the former lookout/site shown in the photographs; Satyam No. 7 is the planned / near-completed sarin-production plant in official records. The cloud was an observed atmospheric feature, not a consequence attributed to the site's history."
             }
           ]
         }
@@ -4833,7 +4833,7 @@
       "claims": [
         {
           "id": "satyam1-traveller-photo-identification",
-          "statement": "The traveller identifies the present-day clearing and the earlier ridge/lookout photograph as the Satyam 1 place in the former Kamikuishiki area.",
+          "statement": "The present-day clearing and the earlier ridge/lookout photograph show the Satyam 1 site in the former Kamikuishiki area.",
           "status": "traveller-confirmed",
           "citationIds": []
         },
@@ -5044,7 +5044,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The traveller confirms visits to **Genko-an** and **Kinkaku-ji (Rokuon-ji / the Golden Pavilion)**. The veranda, garden and tatami-room photographs in `addition_3` are confirmed as Genko-an. The Golden Pavilion photograph is Kinkaku-ji. The Kyoto visit also included the **Japan Kanji Museum & Library (Kanji Museum)**, identified by the 2025 “Kanji of the Year” display (熊) in the newly supplied photograph. The Kyoto shop 万物創造房 (Banbutsu Sōzō-bō) is a separate shop visit, not a museum."
+              "text": "**Genko-an** and **Kinkaku-ji (Rokuon-ji / the Golden Pavilion)** were visited. The veranda, garden and tatami-room photographs in `addition_3` show Genko-an; the Golden Pavilion photograph is Kinkaku-ji. The **Japan Kanji Museum & Library (Kanji Museum)** was also visited; the 2025 “Kanji of the Year” display (熊) identifies it in the supplied photograph. The Kyoto shop 万物創造房 (Banbutsu Sōzō-bō) is a separate stop, not a museum."
             },
             {
               "type": "heading",
@@ -5092,11 +5092,11 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The traveller confirms two separate castle visits: **Osaka Castle (Osaka-jo)** and **Ueno Castle (Iga-Ueno Castle, in Iga City, Mie Prefecture)**. The new photographs `addition_4 (24).jpg` and `addition_4 (25).jpg` show Osaka Castle's moat and stone ramparts, including a sightseeing boat; they are catalogued as `photo-196`–`photo-197`. The earlier photo-register suggestion of Sunpu Castle was incorrect and is withdrawn."
+              "text": "Two separate castle visits took place: **Osaka Castle (Osaka-jo)** and **Ueno Castle (Iga-Ueno Castle, in Iga City, Mie Prefecture)**. The photographs `addition_4 (24).jpg` and `addition_4 (25).jpg` show Osaka Castle's moat and stone ramparts, including a sightseeing boat; they are catalogued as `photo-196`–`photo-197`. The earlier Sunpu Castle suggestion was incorrect and is withdrawn."
             },
             {
               "type": "paragraph",
-              "text": "The traveller confirms the nighttime keep and approach photographs in `addition_3` as **Ueno Castle (Iga-Ueno Castle)**. The new night sequence is linked to that place. The older four-image moat / turret / stairway sequence remains grouped separately until its individual frames can be confidently allocated between Osaka Castle and Ueno Castle."
+              "text": "The nighttime keep and approach photographs in `addition_3` show **Ueno Castle (Iga-Ueno Castle)**. The night sequence is linked to that place. The older four-image moat / turret / stairway sequence remains grouped separately until its individual frames can be allocated confidently between Osaka Castle and Ueno Castle."
             },
             {
               "type": "list",
@@ -5211,15 +5211,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "At night, the vending machine felt less like a shop than an illuminated object existing alone in darkness."
-            },
-            {
-              "type": "paragraph",
-              "text": "Its isolation was important. The machine was not interesting because it was unusual technology; it was interesting because an everyday technological object became uncanny through context, distance, darkness, and repetition."
-            },
-            {
-              "type": "paragraph",
-              "text": "During the following walks around Saiko, more vending machines appeared. They were not identical: different models, colours, sounds, products, interfaces, and accepted forms of payment. The repeated object therefore became a kind of local vocabulary."
+              "text": "The first-night vending-machine scene is also recorded in the 22 July expedition chapter (`daily-2026-07-22`)."
             }
           ]
         },
