@@ -8,7 +8,6 @@ This folder contains archive source material, research, project documents and en
 - [三浦正重さん and かどや商店](notes/contacts/kadoya-shoten-miura.md) records the contact memory and related shop photographs.
 - [Takismana's Katori account](notes/takismana-katori.md) and [Fujisan account](notes/takismana-fujisan.md) preserve first-person travel recollections.
 - [Photo identification register](notes/photo-identification-register.md) tracks source confidence and cross-collection relationships.
-- Photo intake registers for additions 3, 4 and 5 preserve filename-level identification work.
 - [Japan map coordinate register](notes/map-coordinate-register-2026-11-27.md) records map sources and location precision.
 - [Traveller corroborations](notes/dynakyris-japan-corroborations-2026-11-27.md) preserve a separate perspective.
 
