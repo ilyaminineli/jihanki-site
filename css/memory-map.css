@@ -191,7 +191,7 @@
   background: rgba(0, 0, 0, .82);
   color: #eee;
   text-align: center;
-  box-shadow: 0 2px 7px rgba(0, 0, 0, .58);
+  
 }
 
 .map-pan-layer .map-pin-index {
@@ -204,7 +204,7 @@
   height: 7px;
   border: 1px solid rgba(245, 245, 245, .88);
   border-radius: 50%;
-  box-shadow: 0 0 7px rgba(255, 255, 255, .24);
+  
 }
 
 .map-pan-layer .map-pin strong {
@@ -247,7 +247,7 @@
     border: 1px solid rgba(255, 255, 255, .7);
     border-radius: 50%;
     background: rgba(0, 0, 0, .94);
-    box-shadow: 0 1px 5px rgba(0, 0, 0, .6);
+    
   }
 
   .map-pan-layer .map-pin-index {
@@ -325,7 +325,7 @@
   width: 11px;
   height: 11px;
   background: rgba(255, 255, 255, .15);
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, .07);
+  
 }
 
 .map-legend .legend-link {
@@ -371,7 +371,7 @@
   width: 8px;
   height: 8px;
   margin: 0 2px;
-  box-shadow: none;
+  
 }
 
 .map-pin-copy {
@@ -424,7 +424,7 @@
 
 .map-pin-cluster {
   border-color: rgba(255, 255, 255, .48);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, .055);
+  
 }
 
 .map-pin-cluster .map-pin-dot {
@@ -432,7 +432,7 @@
   height: 12px;
   flex-basis: 12px;
   background: rgba(255, 255, 255, .2);
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, .07);
+  
 }
 
 .map-pin:focus-visible {
@@ -690,7 +690,7 @@
     border-radius: 2px;
     background: rgba(5, 5, 5, .93);
     color: #f2f2f2;
-    box-shadow: 0 2px 7px rgba(0, 0, 0, .58);
+    
     text-align: center;
     transform: translate(-50%, -50%);
     touch-action: manipulation;
@@ -792,7 +792,7 @@
   background: rgba(3, 3, 3, .94);
   color: #eee;
   text-align: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .62);
+  
   transform: translate(-50%, -50%);
   cursor: pointer;
   -webkit-appearance: none;
@@ -1003,10 +1003,7 @@
   border-radius: 11px;
   background: rgba(6, 6, 6, .94);
   color: #f3f3f3;
-  box-shadow:
-    0 0 4px rgba(195, 195, 195, .8),
-    0 0 13px rgba(158, 158, 158, .38),
-    inset 0 0 13px rgba(129, 129, 129, .13);
+  
   text-align: center;
   transform: translate(-50%, -50%);
   transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
@@ -1049,7 +1046,7 @@
   z-index: 7;
   border-color: #e7e7e7;
   background: rgba(12, 12, 12, .98);
-  box-shadow: 0 0 6px rgba(218, 218, 218, .95), 0 0 22px rgba(180, 180, 180, .56), inset 0 0 16px rgba(180, 180, 180, .2);
+  
   outline: 1px solid rgba(222, 222, 222, .35);
   outline-offset: 3px;
 }
@@ -1228,7 +1225,7 @@
   border: 1px solid rgba(180, 180, 180, .48);
   border-radius: 4px;
   background: rgba(6, 6, 6, .91);
-  box-shadow: none;
+  
   
 }
 
@@ -1379,7 +1376,7 @@
   border: 1px solid rgba(231, 231, 231, .94);
   border-radius: 50%;
   background: #d4d4d4;
-  box-shadow: none;
+  
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
@@ -1394,7 +1391,7 @@
   width: 9px;
   height: 9px;
   background: rgba(193, 193, 193, .85);
-  box-shadow: 0 0 4px rgba(218, 218, 218, .72), 0 0 13px rgba(170, 170, 170, .45);
+  
 }
 
 .memory-map-panel .map-origin-precision-area,
@@ -1403,7 +1400,7 @@
   height: 12px;
   border: 1px dashed rgba(202, 202, 202, .82);
   background: rgba(81, 81, 81, .34);
-  box-shadow: 0 0 7px rgba(170, 170, 170, .34);
+  
 }
 
 .memory-map-panel .map-origin-precision-prefecture {
@@ -1420,7 +1417,7 @@
   border: 1.5px solid rgba(188, 188, 188, .82);
   border-radius: 6px;
   background: rgba(6, 6, 6, .91);
-  box-shadow: 0 0 3px rgba(195, 195, 195, .48), 0 0 9px rgba(158, 158, 158, .22), inset 0 0 9px rgba(129, 129, 129, .1);
+  
 }
 
 .memory-map-panel .map-pan-layer .map-pin-jp {
@@ -1445,7 +1442,7 @@
 
 .memory-map-panel .map-pan-layer .map-pin-precision-locality {
   border-color: rgba(172, 172, 172, .72);
-  box-shadow: 0 0 3px rgba(195, 195, 195, .34), 0 0 7px rgba(158, 158, 158, .16), inset 0 0 7px rgba(129, 129, 129, .08);
+  
 }
 
 .memory-map-panel .map-pan-layer .map-pin-precision-area,
@@ -1453,7 +1450,7 @@
   border-style: dashed;
   border-color: rgba(172, 172, 172, .58);
   background: rgba(6, 6, 6, .84);
-  box-shadow: 0 0 4px rgba(158, 158, 158, .15), inset 0 0 6px rgba(129, 129, 129, .05);
+  
 }
 
 .memory-map-panel .map-connections line {
@@ -1523,7 +1520,7 @@
   padding: 7px 9px 6px;
   border: 1.5px solid rgba(188, 188, 188, .82);
   background: rgba(6, 6, 6, .91);
-  box-shadow: 0 0 3px rgba(195, 195, 195, .48), 0 0 9px rgba(158, 158, 158, .22), inset 0 0 9px rgba(129, 129, 129, .1);
+  
 }
 
 .memory-map-panel .map-pan-layer .map-pin-place-card .map-pin-jp {
@@ -1554,7 +1551,7 @@
   border: 1px solid rgba(216, 216, 216, .75);
   border-radius: 50%;
   background: rgba(10, 10, 10, .88);
-  box-shadow: none;
+  
   transform: translate(-50%, -50%);
   cursor: pointer;
   -webkit-appearance: none;
@@ -1568,7 +1565,7 @@
   height: 4px;
   border-radius: 50%;
   background: #cacaca;
-  box-shadow: 0 0 5px rgba(197, 197, 197, .72);
+  
   pointer-events: none;
 }
 
@@ -1623,7 +1620,7 @@
   background: rgba(24, 24, 24, .98);
   outline: 1px solid rgba(222, 222, 222, .42);
   outline-offset: 3px;
-  box-shadow: 0 0 8px rgba(218, 218, 218, .9), 0 0 16px rgba(180, 180, 180, .5);
+  
 }
 
 @media(max-width:560px) {
@@ -1653,7 +1650,7 @@
   height: 6px;
   border: 1px solid rgba(231, 231, 231, .95);
   background: #d4d4d4;
-  box-shadow: 0 0 5px rgba(185, 185, 185, .62);
+  
 }
 
 .memory-map-panel .map-legend .legend-precision-locality {
@@ -1771,14 +1768,14 @@
   #home-button:hover {
     background: transparent !important;
     border-color: transparent !important;
-    box-shadow: none !important;
+    
   }
 
   #memory-button:hover {
     background: transparent !important;
     border-color: transparent !important;
     color: rgba(235, 235, 235, .84) !important;
-    box-shadow: none !important;
+    
   }
 }
 
@@ -1883,22 +1880,22 @@
 .memory-map-panel .map-origin-dot,
 .memory-map-panel .map-pan-layer .map-pin-dot-only,
 .memory-map-panel .map-pan-layer .map-pin-dot-only span {
-  box-shadow: none;
+  
 }
 
 .memory-map-panel .map-pan-layer .map-pin-place-card {
   border-radius: 0;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .55);
+  
 }
 
 .memory-map-panel .map-pan-layer .map-pin-place-card:hover,
 .memory-map-panel .map-pan-layer .map-pin-place-card:focus-visible,
 .memory-map-panel .map-pan-layer .map-pin-place-card:active {
-  box-shadow: none;
+  
 }
 
 .memory-map-panel .map-view-controls {
   background: rgba(7, 7, 7, .96);
-  box-shadow: none;
+  
   backdrop-filter: none;
 }
