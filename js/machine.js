@@ -3,7 +3,7 @@
   "use strict";
   const MACHINE = Object.freeze({ width: 904, height: 1656 });
   const SCREEN_UI_SCALE = Object.freeze({ x: 2.307479, y: 2.436441 });
-const screen = document.getElementById("screen-content");
+  const screen = document.getElementById("screen-content");
   const artifact = document.getElementById("artifact");
   const artifactContent = document.getElementById("artifact-content");
   const artifactClose = document.getElementById("artifact-close");

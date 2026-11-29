@@ -45,7 +45,7 @@
                 const scrollable = (width <= 560 || shortLandscape) && (1656 * widthScale + 24 > height);
                 root.style.setProperty("--scale", String(scrollable ? widthScale : Math.min(widthScale, heightScale)));
                 root.classList.toggle("machine-scroll", scrollable);
-            } catch (_) {}
+            } catch (_) { }
         })();
     </script>
 
@@ -66,7 +66,8 @@
 
         <!-- Physical machine -->
         <div id="jihanki">
-            <img id="machine-image" src="assets/jihanki_main.png" width="899" height="1646" alt="JIHANKI memory vending machine" draggable="false">
+            <img id="machine-image" src="assets/jihanki_main.png" width="899" height="1646"
+                alt="JIHANKI memory vending machine" draggable="false">
         </div>
 
         <!-- CRT -->

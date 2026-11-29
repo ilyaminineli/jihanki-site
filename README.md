@@ -24,7 +24,7 @@ The site is static. From the repository root, run:
 python -m http.server 8000
 ```
 
-Open http://localhost:8000/.
+Open <http://localhost:8000/>.
 
 Run the repository checks:
 
