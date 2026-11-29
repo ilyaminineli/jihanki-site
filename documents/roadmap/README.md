@@ -41,11 +41,11 @@ The current programme is [M74 — Visual Identity and Repository Refinement](./M
 
 | Phase | Focus | Current state |
 | --- | --- | --- |
-| 1 | Visual identity | Implemented in the redesign branch; physical-device review remains |
-| 2 | Interface hierarchy | Core navigation and Collection hierarchy refined |
-| 3 | CSS and JavaScript cleanup | Stylesheet modules separated; regression checks added; deeper review ongoing |
+| 1 | Visual identity | First pass implemented; device review remains |
+| 2 | Interface hierarchy | Core navigation, sound control and Collection hierarchy implemented |
+| 3 | CSS and JavaScript cleanup | Main stylesheet modules separated; obsolete runtime removed; further selector cleanup remains |
 | 4 | Documentation | README, design, architecture and research material reorganised |
-| 5 | Quality verification | Automated checks added; desktop/mobile device testing remains |
+| 5 | Quality verification | CI and regression checks passed; desktop/mobile device testing remains |
 
 ## Current priorities
 
