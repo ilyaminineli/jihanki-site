@@ -824,6 +824,9 @@ html, body, button, input, select, textarea {
 #screen-content .home-boot {
   padding-top: 25px;
 }
+#screen-content * {
+  font-family: "VT323", "Yu Gothic", "Meiryo", monospace !important;
+}
 #screen-content .boot-japanese {
   font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif !important;
 }
