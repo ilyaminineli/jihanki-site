@@ -1,9 +1,8 @@
-/* JIHANKI DESIGN TOKENS — one source of truth for the static-site UI.
-   Load before component stylesheets. Keep literal palette values here. */
+/* JIHANKI DESIGN TOKENS */
 :root {
   color-scheme: dark;
 
-  /* Exact color primitives retained from the existing interface. */
+  /* Color primitives */
   --jhk-color-gray-5: #050505;
   --jhk-color-gray-8: #080808;
   --jhk-color-gray-13: #0d0d0d;
@@ -95,8 +94,8 @@
   --jhk-color-gray-230-a-0800: rgba(230, 230, 230, .08);
   --jhk-color-gray-0-a-5800: rgba(0, 0, 0, .58);
   --jhk-color-gray-0-a-7500: rgba(0, 0, 0, .75);
-  --jhk-color-gray-220-a-7600: rgba(220,220,220,.76);
-  --jhk-color-gray-245-a-9000: rgba(245,245,245,.9);
+  --jhk-color-gray-220-a-7600: rgba(220, 220, 220, .76);
+  --jhk-color-gray-245-a-9000: rgba(245, 245, 245, .9);
   --jhk-color-gray-204: #ccc;
   --jhk-color-gray-34: #222;
   --jhk-color-gray-11: #0b0b0b;

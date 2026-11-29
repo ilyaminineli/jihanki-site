@@ -1,11 +1,5 @@
 /*
     JIHANKI MACHINE — COORDINATE PATCH
-
-    Original Figma coordinate system:
-    429 × 786
-
-    Every interactive element is positioned against that exact
-    coordinate system. The entire machine scales as one object.
 */
 
 .jihanki {
@@ -40,7 +34,7 @@
     z-index: 5;
 }
 
-/* SCREEN — EXACT FIGMA */
+/* SCREEN */
 
 .machine-screen {
     left: calc(98 / 429 * 100%);
@@ -75,8 +69,6 @@
         box-shadow .12s ease;
 }
 
-/* Make the hit areas visible, but still subtle */
-
 .slot span {
     font-family: var(--jhk-font-mono);
     font-size: clamp(7px, 2.15vw, 10px);
@@ -98,13 +90,6 @@
     opacity: 1;
 }
 
-/* Figma:
-   Good 1  left 36  top 373
-   Good 2  left 118 top 373
-   Good 3  left 193 top 373
-   Good 4  left 268 top 373
-*/
-
 .slot-1 {
     left: calc(36 / 429 * 100%);
     top: calc(373 / 786 * 100%);
@@ -124,13 +109,6 @@
     left: calc(268 / 429 * 100%);
     top: calc(373 / 786 * 100%);
 }
-
-/* SECOND ROW
-   Good 5  left 42  top 528
-   Good 6  left 117 top 528
-   Good 7  left 192 top 528
-   Good 8  left 269 top 528
-*/
 
 .slot-5 {
     left: calc(42 / 429 * 100%);
@@ -152,7 +130,7 @@
     top: calc(528 / 786 * 100%);
 }
 
-/* SIDE CONTROLS — EXACT FIGMA */
+/* SIDE CONTROLS */
 
 .control {
     border: 0;
@@ -180,13 +158,6 @@
     color: var(--jhk-color-gray-255);
 }
 
-/* Coin:
-   width 49
-   height 38
-   left 357
-   top 434
-*/
-
 .coin {
     left: calc(357 / 429 * 100%);
     top: calc(434 / 786 * 100%);
@@ -194,26 +165,12 @@
     height: calc(38 / 786 * 100%);
 }
 
-/* Home:
-   width 49
-   height 38
-   left 357
-   top 657
-*/
-
 .home {
     left: calc(357 / 429 * 100%);
     top: calc(657 / 786 * 100%);
     width: calc(49 / 429 * 100%);
     height: calc(38 / 786 * 100%);
 }
-
-/* MEMORY:
-   width 258
-   height 80
-   left 85
-   top 717
-*/
 
 .memory-label {
     left: calc(85 / 429 * 100%);
@@ -256,8 +213,6 @@
         opacity: .09;
     }
 }
-
-/* Keyboard users still get a visible target */
 
 .slot:focus-visible,
 .control:focus-visible {

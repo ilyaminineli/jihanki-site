@@ -1,8 +1,5 @@
 /*
     SCREEN TYPOGRAPHY PATCH
-
-    The screen itself remains at the original Figma coordinates.
-    Only typography/readability is increased.
 */
 
 .machine-screen {
@@ -26,8 +23,6 @@
     font-size: .78em;
     opacity: .55;
 }
-
-/* Archive entries become readable on a phone */
 
 .archive-item {
     font-size: clamp(8px, 2.25vw, 11px);

@@ -1,4 +1,4 @@
-/* Supplemental CRT, receipt and service-terminal styling. */
+/* Supplemental CRT, receipt and service-terminal. */
 #screen-content .archive {
   height: 100%;
   max-height: 100%;
@@ -548,7 +548,6 @@
   border: 1px solid var(--jhk-color-gray-255-a-1300)
 }
 
-/* M28 — daily rotating fragments and non-destructive residue */
 .home-actions {
   display: flex;
   justify-content: center;
@@ -598,7 +597,6 @@
   letter-spacing: .06em
 }
 
-/* M33 — anonymous visitor collection */
 .collection-summary {
   margin: -3px 0 7px;
   color: var(--jhk-color-gray-255-a-4000);
@@ -662,7 +660,6 @@
   }
 }
 
-/* M35 / M38 — persistent credits, status announcements and accessible focus. */
 .credit-display {
   position: absolute;
   top: 5px;
@@ -720,7 +717,6 @@ video[controls]:focus-visible,
   outline-offset: 3px !important
 }
 
-/* M43–M48 — discovery, map, personality, collectibles and installation panels */
 .home-actions {
   flex-wrap: wrap;
   max-width: 220px;
@@ -1382,8 +1378,6 @@ video[controls]:focus-visible,
   }
 }
 
-
-/* M42 — device access, map composition and media recovery */
 html.machine-scroll,
 html.machine-scroll body {
   height: auto;
@@ -1404,8 +1398,6 @@ select {
   touch-action: manipulation;
 }
 
-/* The cabinet's hit-area geometry belongs to the 904 × 1656 artboard
-   and is defined in jihanki-analog.css. Keep only the unpainted control surface here. */
 #coin-button,
 #home-button {
   border-color: var(--jhk-transparent) !important;
@@ -1535,8 +1527,6 @@ select {
   }
 }
 
-
-/* M47 — personal museum */
 .museum-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -1962,8 +1952,6 @@ select {
   }
 }
 
-
-/* M50 — static chronology and visitor-local time */
 .temporal-archive {
   color: var(--jhk-color-gray-221);
   font-family: var(--jhk-font-mono);
@@ -2219,8 +2207,6 @@ select {
   }
 }
 
-
-/* M50 / VISUAL INDEX — monochrome archive typography, contact sheets and timeline */
 .temporal-archive {
   margin: 0;
   padding: 0 0 8px;
@@ -2879,8 +2865,6 @@ select {
   }
 }
 
-
-/* M48 — Sound Lab is the primary creative tool on the CRT home screen. */
 .home-boot .boot-loading {
   margin-top: 12px;
   max-width: 210px;
@@ -2970,8 +2954,6 @@ select {
   margin-top: 2px;
 }
 
-/* Credit tokens are a live representation of spendable balance.
-   Each additional coin is slightly smaller; dispensing removes one token. */
 .credit-display {
   display: flex;
   align-items: center;
@@ -3004,7 +2986,6 @@ select {
   color: var(--jhk-color-gray-255-a-7000);
 }
 
-/* Sound Lab — readable source cards, clear state and immediate controls. */
 .sound-installation {
   color: var(--jhk-color-gray-221);
 }
@@ -3191,7 +3172,6 @@ select {
   font: 8px/1.5 var(--jhk-font-mono);
 }
 
-/* One visit-history interface: Collection owns the trail; Machine Memory is no longer a second screen. */
 .museum-trail-preview {
   display: grid;
   gap: 8px;
@@ -3248,7 +3228,6 @@ select {
   border-color: var(--jhk-color-gray-255-a-6500);
 }
 
-/* Mobile scaling is established before the controller's first resize callback. */
 html.machine-scroll #viewport {
   position: absolute;
   top: 12px;
@@ -3298,8 +3277,6 @@ html.machine-scroll body {
   }
 }
 
-
-/* M35 — explicit transaction result inside the active memory viewer. */
 .transaction-confirmation {
   margin: 8px 0 14px;
   padding: 8px 10px;
@@ -3311,8 +3288,6 @@ html.machine-scroll body {
   overflow-wrap: anywhere
 }
 
-
-/* M51 — expedition trail cards */
 .map-trails-mode .map-connections line {
   stroke: var(--jhk-color-gray-230-a-7600);
   stroke-width: .8;
@@ -3382,8 +3357,6 @@ html.machine-scroll body {
   letter-spacing: .08em;
 }
 
-
-/* M52 — source-linked place references */
 .map-pin-references {
   display: grid;
   gap: 7px;
@@ -3453,8 +3426,6 @@ html.machine-scroll body {
   }
 }
 
-
-/* M53 — preserve the desktop map scale on touch screens; pan the clipped map instead. */
 .map-canvas {
   touch-action: none;
   cursor: grab;
@@ -3489,7 +3460,6 @@ html.machine-scroll body {
   }
 }
 
-/* M54.1 — compact desktop label tiles, touch-sized numbered dots on phones. */
 .map-pan-layer .map-pin {
   display: grid;
   justify-items: center;
@@ -3585,8 +3555,6 @@ html.machine-scroll body {
   }
 }
 
-
-/* M51 — geographic memory: readable location tags and differentiated archive-density nodes. */
 .map-toolbar {
   align-items: center;
   flex-wrap: wrap;
@@ -3800,8 +3768,6 @@ html.machine-scroll body {
   }
 }
 
-
-/* M45 — Relationship types are visually distinct; photo links are not map geography. */
 .map-connections line {
   fill: none;
   stroke: var(--jhk-color-gray-215-a-2800);
@@ -3934,8 +3900,6 @@ html.machine-scroll body {
   text-align: center;
 }
 
-
-/* Keep pin labels inside the viewport when schematic anchors touch map edges. */
 .map-pin-edge-left {
   transform: translate(0, -50%);
 }
@@ -3968,8 +3932,6 @@ html.machine-scroll body {
   transform: translate(-100%, -100%);
 }
 
-
-/* Small-screen map safety: bound long place labels and anchor them inwards early. */
 .memory-map-panel .map-pin {
   width: fit-content;
   max-width: min(140px, 58vw);
@@ -3978,9 +3940,6 @@ html.machine-scroll body {
   line-height: 1.2;
 }
 
-/* M54.2 — keep Japanese framed place labels on mobile instead of numbered dots.
-   Desktop retains the compact English/Japanese tag. Mobile uses the Japanese
-   label as the visible hit target, with the English place name kept in aria/title. */
 .map-pin-mobile-label {
   display: none;
 }
@@ -4069,9 +4028,6 @@ html.machine-scroll body {
   }
 }
 
-
-/* M55 — one restrained Japanese pin style across desktop and touch.
-   The map is a larger pannable surface; the lower index carries full names and counts. */
 .memory-map-panel .map-canvas {
   height: min(64vh, 600px);
   min-height: 430px;
@@ -4156,7 +4112,6 @@ html.machine-scroll body {
   }
 }
 
-/* Location records reached from the map show the newly catalogued photographs in context. */
 #screen-content .map-location-record {
   width: 100%;
   text-align: left;
@@ -4212,7 +4167,6 @@ html.machine-scroll body {
   }
 }
 
-/* Saiko summit trail evidence: documentary stages and directly openable source frames. */
 .map-trail-stages {
   display: grid;
   gap: 8px;
@@ -4294,8 +4248,6 @@ html.machine-scroll body {
   }
 }
 
-
-/* M56 — monochrome phosphor memory nodes, tuned to the JIHANKI CRT palette. */
 .memory-map-panel .map-canvas {
   background:
     radial-gradient(ellipse at 49% 50%, var(--jhk-color-gray-75-a-1200), var(--jhk-transparent) 68%),
@@ -4431,8 +4383,6 @@ html.machine-scroll body {
   }
 }
 
-
-/* M58 — fixed zoom console, mapped-pixel connections and analogue Japan phosphor relief. */
 .memory-map-panel .map-canvas {
   background:
     radial-gradient(ellipse at 52% 46%, var(--jhk-color-gray-99-a-1600), var(--jhk-transparent) 62%),
@@ -4662,8 +4612,6 @@ html.machine-scroll body {
   }
 }
 
-
-/* M59 — use the supplied 47-prefecture SVG as the real geographic canvas. */
 .memory-map-panel .map-canvas {
   background:
     radial-gradient(ellipse at 52% 50%, var(--jhk-color-gray-72-a-1200), var(--jhk-transparent) 67%),
@@ -4858,8 +4806,6 @@ html.machine-scroll body {
   }
 }
 
-
-/* M60 — precise map anchors plus a small labelled memory-hub layer. */
 .memory-map-panel .map-pan-layer .map-pin-place-card {
   z-index: 4;
   min-width: 0;
@@ -4991,8 +4937,6 @@ html.machine-scroll body {
   }
 }
 
-
-/* M61 — precision legend and matching card outlines. */
 .memory-map-panel .map-legend .legend-precision-site {
   width: 6px;
   height: 6px;
@@ -5031,8 +4975,6 @@ html.machine-scroll body {
   border-color: var(--jhk-color-gray-172-a-7200);
 }
 
-
-/* M62 — the vector already supplies the geography; remove the legacy orbit decoration. */
 .memory-map-panel .map-canvas::before {
   display: none !important;
 }
@@ -5050,8 +4992,6 @@ html.machine-scroll body {
   }
 }
 
-
-/* M63 — mobile pinch navigation and high-contrast geographic relationships. */
 .memory-map-panel .map-canvas {
   touch-action: none;
 }
@@ -5093,8 +5033,6 @@ html.machine-scroll body {
   display: none !important;
 }
 
-
-/* M65 — visible sound switch, restrained physical controls and map return. */
 #archive-search-input {
   font: 16px/1.35 var(--jhk-font-mono) !important;
   min-height: 44px;
@@ -5194,7 +5132,6 @@ html.machine-scroll body {
 }
 
 
-/* M66 — Keep the full place register available without overwhelming the map. */
 .map-place-index {
   margin-top: 10px;
   border-top: 1px solid var(--jhk-color-gray-255-a-1200);
@@ -5238,7 +5175,6 @@ html.machine-scroll body {
   padding: 5px 6px;
 }
 
-/* M71 — Archive Listening: sequential playback inside the shared Sound Lab panel. */
 .listening-room {
   display: grid;
   gap: 14px;
@@ -5535,7 +5471,6 @@ html.machine-scroll body {
   }
 }
 
-/* Keep the ambience control reachable after the fixed-size machine is scaled on phones. */
 .home-archive-tools button.home-audio {
   box-sizing: border-box;
   display: inline-flex;
@@ -5549,10 +5484,6 @@ html.machine-scroll body {
   border: 1px solid var(--jhk-color-gray-255-a-2000);
 }
 
-
-/* M73 — invisible physical hit areas for COIN and HOME.
-   Do not draw the 60×60 pointer/focus rectangle over the machine photograph.
-   Keyboard focus remains indicated by a small contour that follows the actual control. */
 #coin-button,
 #home-button,
 #coin-button:hover,
@@ -5570,7 +5501,6 @@ html.machine-scroll body {
   transform: none !important;
 }
 
-/* M73 refinement — unmarked physical hit zones; keep only the printed hardware labels. */
 #coin-button,
 #home-button,
 #coin-button:hover,
@@ -5674,10 +5604,6 @@ html.machine-scroll body {
   }
 }
 
-
-/* M74 — keep the entire home masthead and its live status line inside the CRT.
-   Flex items with intrinsic text width can exceed max-width unless width/min-width
-   are also constrained. This is especially noticeable with Safari font metrics. */
 .home-boot {
   box-sizing: border-box;
   display: flex;
