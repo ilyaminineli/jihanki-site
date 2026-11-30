@@ -17,14 +17,7 @@
       "A Takismana audiovisual work preserved in the current JIHANKI archive. The repository README identifies it as part of the same developing video body but does not yet provide a complete project statement, so the archive intentionally avoids inventing a fuller interpretation.",
   };
 
-  const esc = value => window.JIHANKI_MARKDOWN.escape(value);
-  function render(item) {
-    const description = D[item.id] || item.description || "";
-    const voices = Array.isArray(item.voices) ? item.voices.join(" · ") : "";
-    return '<div class="video-artifact"><div class="video-artifact-meta">VIDEO / ARCHIVE</div>' +
-      (description ? '<section class="video-artifact-description"><span class="video-artifact-description-label">DESCRIPTION</span>' + esc(description) + '</section>' : '') +
-      (voices ? '<div class="video-artifact-voices">UTAU VOICES / ' + esc(voices) + '</div>' : '') +
-      '<video class="video-artifact-frame" controls playsinline preload="metadata" src="' + esc(item.file) + '"></video></div>';
-  }
-  window.JIHANKI_VIDEO = { render, description(item) { return D[item?.id] || item?.description || ""; } };
+  window.JIHANKI_VIDEO = {
+    description(item) { return D[item?.id] || item?.description || ""; }
+  };
 })();

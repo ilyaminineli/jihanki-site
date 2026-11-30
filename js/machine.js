@@ -403,31 +403,6 @@
     if (wasOpen) announce("Closed record. Returned to " + currentView + ".");
   }
 
-  function mediaMetadataMarkup(item, extension) {
-    return '<div class="media-metadata"><span>' + esc(item.date || "Undated") + '</span><span>' +
-      esc(String(extension || "Unknown").toUpperCase()) + '</span><span><b data-media-duration>Loading duration</b></span></div>' +
-      '<div class="media-load-status" role="status" aria-live="polite"></div>';
-  }
-  function bindMediaMetadata(body) {
-    const media = body.querySelector("audio,video"); if (!media) return;
-    media.addEventListener("loadedmetadata", () => {
-      const status = body.querySelector(".media-load-status");
-      if (status) status.textContent = "";
-      const target = body.querySelector("[data-media-duration]");
-      if (target) {
-        const seconds = Number(media.duration);
-        if (Number.isFinite(seconds)) {
-          const whole = Math.floor(seconds), minutes = Math.floor(whole / 60), remainder = whole % 60;
-          target.textContent = minutes + ":" + String(remainder).padStart(2, "0");
-        } else target.textContent = "LIVE / UNKNOWN";
-      }
-    });
-    media.addEventListener("error", () => {
-      const status = body.querySelector(".media-load-status");
-      if (status) status.innerHTML = 'MEDIA COULD NOT BE LOADED. <button type="button" data-media-retry>RETRY</button>';
-    });
-  }
-
   function bindImageFallback(image) {
     if (!image || image.dataset.imageFallbackBound === "1") return;
     image.dataset.imageFallbackBound = "1";
@@ -499,16 +474,17 @@
       window.JIHANKI_AUDIO.bindMedia(body);
       return;
     }
-    if (type === "video" || /^(mp4|webm|mov)$/.test(extension)) {
-      body.innerHTML = (window.JIHANKI_VIDEO ? window.JIHANKI_VIDEO.render(item) :
-        '<video class="artifact-video" controls playsinline preload="metadata" src="' + esc(file) + '"></video>') +
-        mediaMetadataMarkup(item, extension);
-      bindMediaMetadata(body); window.JIHANKI_AUDIO.bindMedia(body); return;
-    }
-    if (type === "audio" || type === "music" || type === "sound" || /^(mp3|wav|ogg|m4a|aac|flac|opus)$/.test(extension)) {
-      body.innerHTML = '<audio class="artifact-audio" controls playsinline preload="metadata" src="' + esc(file) + '"></audio>' +
-        mediaMetadataMarkup(item, extension);
-      bindMediaMetadata(body); window.JIHANKI_AUDIO.bindMedia(body); return;
+    if (type === "video" || /^(mp4|webm|mov)$/.test(extension) ||
+      type === "audio" || type === "music" || type === "sound" || /^(mp3|wav|ogg|m4a|aac|flac|opus)$/.test(extension)) {
+      const mediaMarkup = window.JIHANKI_MEDIA_RECORD?.render(item) || "";
+      if (!mediaMarkup) {
+        body.textContent = "MEDIA PLAYER COULD NOT BE INITIALISED.";
+        return;
+      }
+      body.innerHTML = mediaMarkup;
+      window.JIHANKI_MEDIA_RECORD.bind(body);
+      window.JIHANKI_AUDIO.bindMedia(body);
+      return;
     }
     if (type === "image" || type === "photo" || /^(png|jpe?g|webp|gif)$/.test(extension)) {
       body.innerHTML = '<figure class="artifact-photo"><img class="artifact-media" src="' + esc(file) + '" alt="' + title + '" loading="eager" decoding="async">' +
