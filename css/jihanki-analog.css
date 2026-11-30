@@ -776,10 +776,10 @@ textarea {
 }
 
 #screen-content {
-  width: 238px;
-  height: 177px;
+  width: var(--jhk-crt-content-width);
+  height: var(--jhk-crt-content-height);
   padding: 0;
-  transform: scale(2.307479, 2.436441);
+  transform: scale(var(--jhk-crt-scale-x), var(--jhk-crt-scale-y));
   transform-origin: top left;
 }
 
@@ -788,7 +788,7 @@ textarea {
   right: 16.2px;
   font-family: var(--jhk-font-mono);
   font-size: 6px;
-  transform: scale(2.307479, 2.436441);
+  transform: scale(var(--jhk-crt-scale-x), var(--jhk-crt-scale-y));
   transform-origin: top right;
 }
 
