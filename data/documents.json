@@ -881,110 +881,6 @@
       "citations": []
     },
     {
-      "id": "archive-rotation",
-      "title": "ARCHIVE ROTATION",
-      "documentType": "creative-concept",
-      "date": "2026",
-      "status": "retained-concept",
-      "implementationStatus": "retired-prototype",
-      "tags": [
-        "memory",
-        "tunnel",
-        "archive",
-        "time",
-        "sound",
-        "concept"
-      ],
-      "sourceDocuments": [
-        {
-          "path": "documents/research/concepts/archive-rotation.md",
-          "gitBlobSha": "6c5da69a37b16788d6408c6f4f0a6efccda772f0",
-          "role": "original concept note"
-        }
-      ],
-      "sections": [
-        {
-          "id": "overview",
-          "title": "Overview",
-          "blocks": [
-            {
-              "type": "paragraph",
-              "text": "**Date:** 2026"
-            },
-            {
-              "type": "paragraph",
-              "text": "**Type:** Concept note"
-            },
-            {
-              "type": "paragraph",
-              "text": "**Tags:** memory, tunnel, archive, time, sound"
-            },
-            {
-              "type": "paragraph",
-              "text": "The tunnel is a recording device."
-            },
-            {
-              "type": "paragraph",
-              "text": "The walls remember footsteps, coins, engines and voices."
-            },
-            {
-              "type": "paragraph",
-              "text": "At night, the archive rotation takes place."
-            },
-            {
-              "type": "paragraph",
-              "text": "The past is overwritten."
-            }
-          ]
-        },
-        {
-          "id": "core-idea",
-          "title": "Core idea",
-          "blocks": [
-            {
-              "type": "paragraph",
-              "text": "A place does not contain one memory."
-            },
-            {
-              "type": "paragraph",
-              "text": "It contains layers."
-            },
-            {
-              "type": "paragraph",
-              "text": "The JIHANKI archive should feel incomplete."
-            },
-            {
-              "type": "paragraph",
-              "text": "Every item is only a fragment."
-            },
-            {
-              "type": "paragraph",
-              "text": "The user should never be completely sure whether they are viewing documentation, fiction, memory, field recording, reconstruction, or an accidental trace."
-            }
-          ]
-        },
-        {
-          "id": "implementation-status",
-          "title": "Implementation status",
-          "blocks": [
-            {
-              "type": "paragraph",
-              "text": "A date-based visitor-facing rotation was prototyped in the website and retired in M73. It is no longer part of the current home navigation or runtime. The earlier feature changed what was foregrounded, not the underlying catalogue; the category archive remained available."
-            },
-            {
-              "type": "paragraph",
-              "text": "The rotation described above belongs to the concept's fictional language. It is not a factual account of a real tunnel, and it is not an active daily task or reward system."
-            }
-          ]
-        }
-      ],
-      "citations": [],
-      "notes": [
-        "The visitor-facing date-based rotation prototype was retired in M73.",
-        "The concept's fictional rotation language is not an active task, reward system or current runtime instruction."
-      ]
-    },
-    {
       "id": "kadoya-shoten-miura",
       "title": "三浦正重さん — かどや商店 / Kadoya Shoten",
       "documentType": "person-place-memory",
@@ -1452,7 +1348,7 @@
             },
             {
               "type": "paragraph",
-              "text": "[visited · 8 August 2026] Genko-an (源光庵) was also visited. Its guestbook entry is dated 8 August, and the veranda, garden and tatami-room photographs are identified in the existing August road-trip note. The separate note preserves the temple's historical ceiling account."
+              "text": "[visited · 8 August 2026] Genko-an (源光庵) was visited. Photographs of its veranda, garden and tatami rooms are grouped with the visit, alongside the guestbook entry. The temple's historical ceiling account is recorded separately."
             },
             {
               "type": "paragraph",
@@ -3020,7 +2916,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The fiction gives the tunnel a nightly **archive rotation**: older traces are overwritten, while new sounds enter the memory. A doubled image on a screen becomes two moments occupying the same frame; a camera-shutter sound suggests that the tunnel has recorded the passer-by in return. The tunnel is personified as an artist that wants to be noticed."
+              "text": "In the fictional version, the tunnel keeps traces of people passing through it: footsteps, engines, voices and fragments of sound. Sometimes two moments appear on the screen at once, as though the place has kept an image of the person who just passed by."
             },
             {
               "type": "paragraph",
@@ -4179,7 +4075,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "**Genko-an** and **Kinkaku-ji (Rokuon-ji / the Golden Pavilion)** were visited. The veranda, garden and tatami-room photographs in `addition_3` show Genko-an; the Golden Pavilion photograph is Kinkaku-ji. The **Japan Kanji Museum & Library (Kanji Museum)** was also visited; the 2025 “Kanji of the Year” display (熊) identifies it in the supplied photograph. The Kyoto shop 万物創造房 (Banbutsu Sōzō-bō) is a separate stop, not a museum."
+              "text": "Genko-an and Kinkaku-ji (Rokuon-ji / the Golden Pavilion) were both visited in Kyoto. The veranda, garden and tatami-room photographs belong to Genko-an; the Golden Pavilion photographs are from Kinkaku-ji. The Japan Kanji Museum & Library was another stop, and 万物創造房 (Banbutsu Sōzō-bō) was a separate shop nearby."
             },
             {
               "type": "heading",
@@ -4209,7 +4105,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The photograph `addition_4 (20).jpg` is confirmed as Genko-an's guestbook. The page is dated 8 August 2026, and the lower entry is signed `エリ＆タキスマナ` (Eli & Takismana). The related Genko-an courtyard, engawa, tatami and earlier round-window photographs remain connected in the archive."
+              "text": "A page in Genko-an's guestbook, dated 8 August 2026. The lower entry is signed `エリ＆タキスマナ` (Eli & Takismana). The courtyard, engawa, tatami-room and round-window photographs are grouped with the visit."
             },
             {
               "type": "list",
@@ -4227,7 +4123,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Two separate castle visits took place: **Osaka Castle (Osaka-jo)** and **Ueno Castle (Iga-Ueno Castle, in Iga City, Mie Prefecture)**. The photographs `addition_4 (24).jpg` and `addition_4 (25).jpg` show Osaka Castle's moat and stone ramparts, including a sightseeing boat. They remain connected as a two-frame archive sequence. The earlier Sunpu Castle suggestion was incorrect and is withdrawn."
+              "text": "**Osaka Castle (Osaka-jō / 大阪城)** and **Ueno Castle (Iga-Ueno Castle / 伊賀上野城, Iga City, Mie Prefecture)** were separate visits. Two photographs show Osaka Castle's moat, stone ramparts and sightseeing boat; they are kept together as a short sequence."
             },
             {
               "type": "paragraph",
