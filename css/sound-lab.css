@@ -1,5 +1,5 @@
 /* Sound Lab and Archive Listening.
-   Two listening activities, each with its own visual grammar. */
+   Field mixing stays abstract; music remains a curated release catalogue. */
 
 .sound-suite {
   display: grid;
@@ -23,14 +23,7 @@
 }
 
 .sound-section-kicker,
-.field-mix-head {
-  color: var(--jhk-text-muted);
-  font: 9px/1.3 var(--jhk-font-label);
-  letter-spacing: .045em;
-}
-
-.field-source-heading,
-.field-source-group summary small,
+.field-mix-head,
 .archive-work-kind,
 .archive-player-copy > span,
 .archive-player-footer,
@@ -68,135 +61,156 @@
   font: 12px/1.55 var(--jhk-font-body);
 }
 
-/* FIELD MIX — sources stay in the archive; only chosen layers appear in the mix. */
+/* The user chooses broad source families; the archive rotates the actual recordings. */
 
 .field-mix {
   display: grid;
-  gap: 9px;
+  gap: 10px;
   padding: 11px 0 12px;
   border-top: 1px solid var(--jhk-line-strong);
   border-bottom: 1px solid var(--jhk-line-strong);
 }
 
-.field-mix-head,
-.field-source-heading {
+.field-mix-head {
   display: flex;
-  align-items: baseline;
   justify-content: space-between;
   gap: 10px;
 }
 
-.field-mix-head > span:first-child,
-.field-source-heading > span {
+.field-mix-head span:first-child {
   color: var(--jhk-text-strong);
 }
 
-.field-mix-head > span:last-child,
-.field-source-heading small {
+.field-mix-head span:last-child {
   text-align: right;
 }
 
-.field-mix-layers {
+.field-source-grid {
   display: grid;
-  gap: 0;
-}
-
-.field-mix-empty {
-  margin: 2px 0 5px;
-  color: var(--jhk-text-muted);
-  font: 11px/1.5 var(--jhk-font-body);
-}
-
-.field-mix-empty[hidden] {
-  display: none !important;
-}
-
-.field-mix-layer {
-  display: grid;
-  gap: 7px;
-  padding: 9px 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 14px;
   border-top: 1px solid var(--jhk-line-soft);
 }
 
-.field-mix-layer[data-install-playing="true"] {
-  border-top-color: var(--jhk-line-strong);
+.field-source {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  padding: 11px 0 10px;
+  border-bottom: 1px solid var(--jhk-line-soft);
 }
 
-.field-layer-main {
+.field-source-toggle {
+  position: relative;
   display: grid;
-  grid-template-columns: 22px minmax(0, 1fr) auto;
+  grid-template-columns: 24px minmax(0, 1fr);
   align-items: center;
   gap: 8px;
-}
-
-.field-layer-number {
-  color: var(--jhk-text-muted);
-  font: 10px var(--jhk-font-label);
-}
-
-.field-layer-copy {
-  display: grid;
-  gap: 3px;
-  min-width: 0;
-}
-
-.field-layer-copy strong {
-  color: var(--jhk-text-strong);
-  font: 12px/1.3 var(--jhk-font-reading);
-  overflow-wrap: anywhere;
-}
-
-.field-layer-copy small {
-  color: var(--jhk-text-muted);
-  font: 9px/1.3 var(--jhk-font-label);
-  letter-spacing: .025em;
-}
-
-.field-layer-main button,
-.field-source-item button {
-  min-width: 58px;
   min-height: 32px;
-  padding: 5px 8px;
-  border: 1px solid var(--jhk-line);
-  background: transparent;
-  color: var(--jhk-text-soft);
-  font: 9px var(--jhk-font-label);
+  margin: 0;
   cursor: pointer;
 }
 
-.field-layer-main button:hover,
-.field-source-item button:hover,
-.field-source-item button[aria-pressed="true"] {
-  border-color: var(--jhk-line-strong);
-  color: var(--jhk-text-strong);
+.field-source-toggle input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-.field-layer-level {
+.field-source-switch {
+  position: relative;
+  display: block;
+  width: 23px;
+  height: 13px;
+  border: 1px solid var(--jhk-line-strong);
+  background: transparent;
+}
+
+.field-source-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  background: var(--jhk-text-muted);
+  transition: transform .14s ease, background .14s ease;
+}
+
+.field-source-toggle input:checked + .field-source-switch::after {
+  transform: translateX(10px);
+  background: var(--jhk-text-strong);
+}
+
+.field-source-toggle input:focus-visible + .field-source-switch {
+  outline: 1px solid var(--jhk-text-strong);
+  outline-offset: 3px;
+}
+
+.field-source-heading {
   display: grid;
-  grid-template-columns: 38px minmax(70px, 1fr) 34px;
+  gap: 2px;
+  min-width: 0;
+}
+
+.field-source-heading strong {
+  color: var(--jhk-text-strong);
+  font: 15px/1 var(--jhk-font-label);
+  letter-spacing: .02em;
+}
+
+.field-source-heading small {
+  color: var(--jhk-text-muted);
+  font: 10px/1.35 var(--jhk-font-body);
+  overflow-wrap: anywhere;
+}
+
+.field-source-detail {
+  display: grid;
+  gap: 5px;
+  padding-left: 32px;
+  min-width: 0;
+}
+
+.field-source-level {
+  display: grid;
+  grid-template-columns: 34px minmax(45px, 1fr) 29px;
   align-items: center;
-  gap: 8px;
-  padding-left: 30px;
+  gap: 6px;
   color: var(--jhk-text-muted);
   font: 9px var(--jhk-font-label);
 }
 
-.field-layer-level input {
+.field-source-level input {
   width: 100%;
   min-width: 0;
   margin: 0;
   accent-color: var(--jhk-text-strong);
 }
 
-.field-layer-level output {
+.field-source-level output {
   text-align: right;
   font: 9px var(--jhk-font-label);
   font-variant-numeric: tabular-nums;
 }
 
+.field-source-current {
+  min-height: 1.3em;
+  color: var(--jhk-text-muted);
+  font: 9px/1.3 var(--jhk-font-body);
+  overflow-wrap: anywhere;
+}
+
 .field-mix-actions {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 78px 78px;
+  grid-template-columns: minmax(0, 1fr) 78px;
   gap: 6px;
   margin-top: 3px;
 }
@@ -229,91 +243,19 @@
   font: 10px/1.4 var(--jhk-font-body);
 }
 
-.field-source-collection {
-  display: grid;
-  gap: 8px;
+@media(max-width:380px) {
+  .field-source-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .field-source {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-.field-source-groups {
-  display: grid;
-  border-top: 1px solid var(--jhk-line);
-}
-
-.field-source-group {
-  border-bottom: 1px solid var(--jhk-line-soft);
-}
-
-.field-source-group summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  min-height: 43px;
-  padding: 6px 2px;
-  color: var(--jhk-text-strong);
-  font: 12px/1.3 var(--jhk-font-reading);
-  cursor: pointer;
-  list-style: none;
-}
-
-.field-source-group summary::-webkit-details-marker {
-  display: none;
-}
-
-.field-source-group summary::before {
-  content: "+";
-  flex: 0 0 12px;
-  color: var(--jhk-text-muted);
-  font: 14px/1 var(--jhk-font-label);
-}
-
-.field-source-group[open] summary::before {
-  content: "−";
-}
-
-.field-source-group summary > span {
-  min-width: 0;
-  flex: 1 1 auto;
-}
-
-.field-source-group summary small {
-  flex: 0 0 auto;
-  text-align: right;
-}
-
-.field-source-list {
-  display: grid;
-  gap: 0;
-  margin: 0;
-  padding: 0 0 5px 20px;
-  list-style: none;
-}
-
-.field-source-item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 8px;
-  min-height: 47px;
-  padding: 6px 0;
-  border-top: 1px solid var(--jhk-line-soft);
-}
-
-.field-source-copy {
-  display: grid;
-  gap: 3px;
-  min-width: 0;
-}
-
-.field-source-copy strong {
-  color: var(--jhk-text);
-  font: 11px/1.35 var(--jhk-font-reading);
-  overflow-wrap: anywhere;
-}
-
-.field-source-copy small {
-  color: var(--jhk-text-muted);
-  font: 10px/1.4 var(--jhk-font-body);
+@media(prefers-reduced-motion:reduce) {
+  .field-source-switch::after {
+    transition: none;
+  }
 }
 
 /* ARCHIVE LISTENING — a release shelf and one shared player, not another mixer. */
