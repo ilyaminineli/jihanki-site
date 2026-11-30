@@ -8,7 +8,11 @@
     home: "media/sound/jihanki-sfx/homebutton.opus",
     homeFallback: "media/sound/jihanki-sfx/homebutton.opus",
     loop: "media/sound/jihanki-sfx/jihanki-music-loop.opus",
-    loopFallback: "media/sound/jihanki-sfx/jihanki-music-loop.opus"
+    loopFallback: "media/sound/jihanki-sfx/jihanki-music-loop.opus",
+    coinDrop: "media/sound/jihanki-sfx/additional/coin_drop.opus",
+    ticket: "media/sound/jihanki-sfx/additional/obtain_ticket.opus",
+    pickupClose: "media/sound/jihanki-sfx/additional/pickup_close.opus",
+    takeOff: "media/sound/jihanki-sfx/additional/take_off.opus"
   };
   const PROFILES = {
     idle: { volume: 0.095, rate: 1.000 },
@@ -132,6 +136,19 @@
       if (promise?.catch) promise.catch(() => { });
     } catch (_) { }
   }
+  function eventCue(name) {
+    if (muted) return;
+    const src = SOUND[name];
+    if (!src) return;
+    try {
+      const cue = new Audio(src);
+      cue.preload = "none";
+      cue.volume = name === "coinDrop" ? 0.48 : 0.42;
+      const promise = cue.play();
+      if (promise?.catch) promise.catch(() => { });
+      window.JIHANKI_EVENTS?.record("machine-audio-cue", { cue: name });
+    } catch (_) { }
+  }
 
   // Smooth ambient level changes.
   window.setInterval(() => {
@@ -146,7 +163,7 @@
       return { state: machineState, muted, foregroundCount: activeMedia.size, targetVolume: targetVolume() };
     },
     toggleMute, isMuted() { return muted; },
-    duck, clearMedia, sfx, bindMedia, suppressForPanel,
+    duck, clearMedia, sfx, eventCue, bindMedia, suppressForPanel,
     stop() { loop.pause(); requested = false; }
   };
   document.addEventListener("pointerdown", start, { passive: true, once: true });
