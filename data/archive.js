@@ -4852,7 +4852,7 @@ const ARCHIVE = {
       "description": "Music-box chord."
     }
   ],
-  "sound": [
+  "fieldSound": [
     {
       "id": "eli-texture-aoki-bird-1",
       "title": "Aokigahara — Bird 1",
@@ -5891,7 +5891,7 @@ const ARCHIVE = {
 };
 const JIHANKI_ARCHIVE = [
   ...ARCHIVE.videos, ...ARCHIVE.photos, ...ARCHIVE.utau,
-  ...ARCHIVE.music, ...ARCHIVE.sound, ...ARCHIVE.notes,
+  ...ARCHIVE.music, ...ARCHIVE.sound, ...ARCHIVE.fieldSound, ...ARCHIVE.notes,
   ...ARCHIVE.text, ...ARCHIVE.performance
 ];
 window.ARCHIVE = ARCHIVE;
