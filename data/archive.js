@@ -1384,7 +1384,7 @@ const ARCHIVE = {
       "group": "Odawara Castle / illuminated moat",
       "author": "taki",
       "file": "media/photo/photos_from_japan/taki_photos (3).png",
-      "description": "Night view of Odawara Castle: illuminated moat, stone ishigaki walls and reflections. The earlier Osaka/Ueno castle ambiguity is withdrawn.",
+      "description": "Odawara Castle at night, with the illuminated moat and stone ramparts reflected in the water.",
       "metadata": {
         "related": [
           "photo-78",
@@ -1405,7 +1405,7 @@ const ARCHIVE = {
       "group": "Odawara Castle / illuminated moat",
       "author": "taki",
       "file": "media/photo/photos_from_japan/taki_photos (4).png",
-      "description": "Night view of Odawara Castle, with the illuminated keep and moat reflection. The earlier Osaka/Ueno castle ambiguity is withdrawn.",
+      "description": "The illuminated keep of Odawara Castle rises above the moat after dark.",
       "metadata": {
         "related": [
           "photo-78",
@@ -4945,17 +4945,6 @@ const ARCHIVE = {
         "locations": ["Kyoto", "Banbutsu Sōzō-bō", "万物創造房", "Fuji Five Lakes", "Lake Saiko", "Aokigahara"],
         "related": ["daily-2026-08-road-trip", "mountain-remembers-mv", "voice-takismana", "voice-iirai", "voice-eugene"]
       }
-    },
-    {
-      "id": "archive-rotation",
-      "title": "ARCHIVE ROTATION",
-      "date": "2026",
-      "type": "text",
-      "category": "notes",
-      "author": "shared",
-      "group": "JIHANKI / MACHINE CONCEPT",
-      "description": "An earlier concept for foregrounding fragments and residue. Its date-based visitor feature is retired; the concept note remains in the research archive.",
-      "documentId": "archive-rotation"
     },
     {
       "id": "person-koba-san",
