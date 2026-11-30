@@ -496,8 +496,8 @@ requireText(soundscape, /Field textures \/ Aokigahara/, "Sound Lab must include 
 requireText(soundscape, /Field textures \/ Roadside/, "Sound Lab must include the roadside field textures.");
 requireText(soundscape, /eventTracks\.length/, "Festival listening must handle an empty event collection.");
 requireText(machine, /eventCue\?\.\("coinDrop"\)/, "Physical coin input must use the recorded coin-drop cue.");
-requireText(machine, /eventCue\?\.\("ticket"\)/, "A successful purchase must issue the recorded ticket cue.");
-requireText(machine, /eventCue\?\.\("pickupClose"\)/, "A completed dispense must close with the recorded pickup cue.");
+requireText(machine, /eventSequence\?\.\(\["ticket",\s*"takeOff",\s*"pickupClose"\]\)/, "A completed purchase must play the ticket, item-removal and pickup-close sequence.");
+requireText(audio, /function eventSequence\(names\)/, "Machine transaction cues must play sequentially rather than overlap.");
 requireText(audio, /coin_drop\.opus/, "Machine audio must reference the additional coin-drop recording.");
 requireText(audio, /obtain_ticket\.opus/, "Machine audio must reference the additional ticket recording.");
 requireText(audio, /pickup_close\.opus/, "Machine audio must reference the additional pickup closure recording.");
