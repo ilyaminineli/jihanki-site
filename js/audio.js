@@ -147,7 +147,7 @@
       return { state: machineState, muted, foregroundCount: activeMedia.size, targetVolume: targetVolume() };
     },
     toggleMute, isMuted() { return muted; },
-    duck, clearMedia, sfx, bindMedia, suppressForPanel, suppressForPanel,
+    duck, clearMedia, sfx, bindMedia, suppressForPanel,
     stop() { loop.pause(); requested = false; }
   };
   document.addEventListener("pointerdown", start, { passive: true, once: true });
