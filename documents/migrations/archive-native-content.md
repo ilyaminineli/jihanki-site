@@ -2,108 +2,89 @@
 
 ## Goal
 
-Make the visitor archive complete and searchable without requiring Markdown files at runtime. Catalogue metadata, long-form text, creative work, research claims, evidence and citations must have one canonical structured representation. The record reader and full-text search must consume the same data.
+Keep the visitor archive complete, searchable and independent of Markdown source files. Catalogue metadata, long-form text, event memories, creative work, research claims and citations have canonical structured representations. The archive reader and full-text search consume the same JSON document store.
 
-This is not a blind file-format conversion. The purpose is to preserve the source, its distinctions and its provenance, not merely to copy Markdown syntax into JSON.
+This is not a blind file-format conversion. The aim is to preserve wording, distinctions, links, provenance and uncertainty, not simply copy Markdown syntax into JSON.
 
 ## Canonical architecture
 
-- `data/archive.js` — stable visitor-facing catalogue records, IDs, media references, dates, categories, stock state, locations and links.
-- `data/documents.json` — canonical long-form text, project dossiers, creative work, selected travel narratives, research claims, evidence and citations.
+- `data/archive.js` — stable visitor-facing catalogue records, IDs, media references, dates, categories, stock state, locations and catalogue-level metadata.
+- `data/documents.json` — canonical long-form text, field notes, trip chapters, event memories, companion accounts, creative dossiers, claims and citations.
 - `js/archive-documents.js` — JSON loader, safe renderer and full-text extraction.
-- `js/discovery.js` — searches catalogue metadata and the full text/citations extracted from JSON.
-- `js/relationships.js` and `js/geography.js` — typed record links and place indexing remain separate responsibilities.
+- `js/discovery.js` — searches catalogue metadata and the full text and citations extracted from JSON.
+- `js/relationships.js` — typed record-to-record links.
+- `js/geography.js` and `js/map.js` — place indexing and schematic map presentation.
 
-A catalogue record opens a long-form document via `documentId`. After migration it must not depend on a Markdown `file` path.
+Catalogue records open long-form documents through `documentId`. No Japan travel-note Markdown file is required by the reader or search system.
 
-## Document model
+## Document model and provenance
 
-Each document in `data/documents.json` should contain:
+Each structured document should use:
 
-- `id`: stable, unique ID, not derived from a mutable title.
+- `id`: stable, unique identifier.
 - `title`, `documentType`, `date`, `status`, optional languages and tags.
-- `recordIds`, `projectId` or `entityIds` to connect it to existing archive records.
-- `sourceDocuments`: original file path, Git blob SHA and role. This is provenance, not a runtime file dependency.
+- `recordIds`, `projectId` or `entityIds` to connect it to archive records and projects.
 - `sections`: ordered sections with typed blocks such as paragraph, quote, heading, list, flow, image, audio, link or shared-fragment reference.
 - `claims`: individual assertions with clear epistemic status, e.g. traveller-confirmed, externally-listed, uncertain, inferred or fictional.
 - `citations`: stable citation ID, source type, title, URL, contextual note and the claim IDs the source supports.
 - `testimony`: original wording, speaker, language and handling notes where exact wording matters.
+- `sourceDocuments`: only for source files that remain in the repository and genuinely support a working project or creative dossier.
+- `sourceProvenance`: historical Git blob hashes and source roles for migrated material. This is audit metadata, not a file path or runtime dependency.
 
-Creative work must retain its authorial structure, credits, language, and explicit distinction between invention, homage and factual folklore. Research must distinguish recollection from independent corroboration. Do not silently correct an uncertain date, place, route, name reading, attribution or translation.
+Creative work retains its authorial structure, credits, language and explicit distinction between invention, homage and factual folklore. Research distinguishes recollection from independent corroboration. Do not silently correct an uncertain date, place, route, name reading, attribution or translation.
 
-## Step-by-step workflow
+## Preservation and validation rules
 
-### 1. Inventory and classify
+Before retiring a source document:
 
-Inspect the complete source file and identify:
-- all matching archive record IDs, relationship edges, incoming links and navigation references;
-- unique prose, repeated passages, variants, credits, dates, claims, uncertainty and citation sources;
-- images, audio, video and external links;
-- whether this is a visitor archive item, project dossier, source testimony, research document, internal instruction, temporary work log or editorial index.
+1. Inspect the complete source and matching archive records, relationship edges, incoming links and navigation references.
+2. Preserve unique prose, headings, lists, quotations, original language, credits, dates, claims, citation sources, media references and uncertainty.
+3. Merge only genuine duplicates. Keep distinct perspectives and versions as separate documents or explicitly labelled sections.
+4. Connect the structured document to existing catalogue records with stable IDs and `documentId`; connect photos, videos, people, places and projects through typed relationships where supported.
+5. Check that document IDs, record IDs, claim/citation references and relationship targets resolve. Do not infer an exact location or event from general geographic proximity.
+6. Check that the reader and full-text search consume the structured JSON, and that no retired Markdown path remains in the live catalogue or document text.
+7. Validate JSON and JavaScript syntax, local media references, the media manifest and repository checks before merging or publishing.
 
-Do not move every internal instruction into the visitor-facing catalogue. Classify first.
+A source hash may be retained in `sourceProvenance` after its source file is deleted. The hash is historical provenance, not a promise that a Markdown copy remains in the working tree.
 
-### 2. Group genuine duplicates
+## Migrated content
 
-Combine files only when they are demonstrably versions of the same project/document. Identify exact repeated passages. Store shared text once and reference it from other sections with a shared-fragment block. Preserve genuinely different versions as separately labelled variants. Do not discard differences merely because two documents have the same opening.
+### Creative and project documents
 
-### 3. Convert the full source into structured JSON
+- **The Six Great Yōkai of Fuji** — the creative archive text and video script are unified as `fuji-six-yokai`, retaining credits and an explicit fiction notice.
+- **AOKIGAHARA / Fuji Sonic Pi** — the canonical dossier is `aokigahara-pentalogy`; the earlier project statement is preserved as labelled supplemental material.
+- **Archive Rotation** — retained as `archive-rotation`, an earlier creative concept. Its visitor-facing date-rotation prototype was retired in M73.
 
-Create/update the document object. Preserve the complete original language and order. Represent section headings, quotations, lists, links and media as typed blocks. Store local media paths relative to the repository root. Put research citations in citation objects and attach them to specific claims. Keep the exact source path and Git blob SHA in `sourceDocuments`.
+### Japan expedition and event archive
 
-Do not invent missing text or expand sparse notes with general knowledge. If a source contains uncertainty, preserve that uncertainty. If the source is creative, explicitly mark it as fiction where required.
+The canonical overview is `japan-trip-2026`; date-specific chapters remain individual structured documents. The trip overview also carries the chronology policy and recurring motifs that were previously kept in a separate editorial index.
 
-### 4. Connect archive entities and records
+The structured Japan archive preserves:
 
-Add or update the catalogue record with `documentId`. Keep existing stable archive IDs wherever possible. Connect existing photo, video, person, place and project records using typed relationships. Do not duplicate an existing entity or infer a relationship only because two records share a location.
+- The dated travel chapters for 20–29 July, 31 July, 1–3 August and 18 August, plus the separate August road-trip account. There is no standalone 30 July chapter. The 27 and 28 July chapters are carried from explicitly labelled chronological source sections, not inferred from empty calendar dates. No daily chapters are invented for the sparse 4–17 August interval.
+- The 22 July supplemental expedition observations within the same day's document, without flattening them into a summary.
+- The separate first-night vending-machine account as `first-jihanki-note`, connected to the 22 July chapter and the Aokigahara project.
+- Takismana's complete first-person Fujisan and Katori accounts as `takismana-fujisan` and `takismana-katori`. Their original voice remains separate from the overview; the Katori account is not assigned an unsupported exact date.
+- DYNAKYRIS's selected 13 and 17 August diary entries as `dynakyris-japan-corroborations`. These are identified as edited English summaries, not verbatim quotations.
+- The Nagahama Furusato Festival on 15 August 2026 as `event-2026-08-15-nagahama-furusato-festival`, explicitly connected to `photo-179` and `photo-180`. The separate 2 August Hanabi chapter is not conflated with this named festival.
+- The Kadoya Shoten / 三浦正重さん person-and-place memory as `kadoya-shoten-miura`, connected to the person record, shop-front and counter photographs, performance fragment and regional tourism citation.
 
-### 5. Implement the reader and full-text search
+Content-sensitive distinctions remain explicit:
 
-The document reader must render the JSON blocks. Search must index all section text, quotations, list entries, claims, citation titles, source context and testimony. A search result must open the same canonical JSON document. Do not keep a second hand-maintained search corpus.
+- The 27 July Manyōshū stone section retains the original archaic Japanese poem, the Russian poetic translation, the modern Japanese version, the second poem and the story recorded about the stone. The stone story remains an attributed account, not independent verification.
+- The 3 August visit distinguishes Satyam 1 from Satyam No. 7. Official archival material and the cited academic account are represented as separate claims; the difference over whether the planned sarin plant was near-complete or never completed is not silently resolved. The observed cloud is not attributed to the former compound.
+- The Kyoto account calls Genko-an a temple and preserves the Fushimi Castle ceiling history without asserting unsupported room-specific casualty or plank counts. Osaka Castle and Ueno Castle (Iga-Ueno) remain separate visits.
+- Kadoya Shoten's original Japanese self-introduction is retained without guessing a romanized reading for the personal name.
+- Unidentified places, approximate routes, tentative photo matches and unresolved dates remain unresolved rather than being completed with guesses.
 
-### 6. Validate before deleting the Markdown source
+### Notes-tree retirement
 
-Before deletion:
-- compare the source with the JSON and confirm every unique paragraph, heading, list, quote, credit, source URL and uncertainty has been represented;
-- ensure every document has stable provenance (source path + Git blob SHA);
-- verify all `documentId`, citation, claim, archive record and relationship references resolve;
-- verify local image/audio paths and external citation URLs;
-- search distinctive phrases, Japanese names, place names, claim wording and source titles;
-- open the record in the live website and inspect its rendering;
-- run manifest, archive, interface and JavaScript syntax checks.
+The visitor-facing and editorial material formerly grouped under the notes tree has been migrated into `data/documents.json`, catalogue records and typed relationships. This includes the daily chronology, 22 July supplement, 23 July map-pin register, first Jihanki origin, companion accounts, the festival event and the two complete Takismana accounts. The daily editorial index's date policy and recurring motifs now live in the Japan trip overview.
 
-Only after all checks pass may the source Markdown be deleted. Remove its old path from the catalogue and indexes; keep the path and Git blob SHA in the JSON provenance entry.
+The source Markdown files in that notes tree have been removed from this branch after migration. Their Git blob hashes and source roles remain in `sourceProvenance`; no deleted source path is used as a runtime link.
 
-### 7. Migrate incrementally
+## Current repository boundary
 
-Migrate coherent groups in separate commits. Keep CI green after each batch. Do not delete a document merely because a catalogue summary or another file links to it. Keep `main` untouched and work only on the current redesign branch.
+This migration retires the Japan expedition notes tree. It does not remove unrelated project, script, research-concept or visual-presentation source material elsewhere in the repository. Those files must be reviewed as separate migration candidates rather than deleted as a side effect of the notes cleanup.
 
-## First migrated batch
-
-- `documents/yokai/fuji-six-yokai.md` + `documents/scripts/fuji-six-yokai-script.md` → `fuji-six-yokai` (single creative document; shared opening and six-being list, credits, fiction notices).
-- `documents/projects/aokigahara.md` + `documents/projects/fuji-sonicpi.md` → `aokigahara-pentalogy` (full project dossier plus provenance for the pointer file).
-- `documents/research/concepts/archive-rotation.md` → `archive-rotation` (creative concept; retired prototype, not active instruction).
-- `documents/notes/contacts/kadoya-shoten-miura.md` → `kadoya-shoten-miura` (person/place memory, original Japanese self-introduction, existing photo/performance links and tourism citation).
-- `documents/notes/photo-identification-register.md` → `photo-identification-evidence` (251-record batch audit, location precision rules, 17 claims and 18 external research citations).
-
-## Second migrated batch — Japan expedition and Aokigahara statement
-
-The following sources are now represented in `data/documents.json`, with original paths and exact Git blob SHAs in `sourceDocuments`:
-
-- Date-specific expedition chapters from 20–29 July, 31 July, 1–3 August and 18 August, plus the August road-trip chapter. There is no 30 July chapter and no inferred daily chapter for 4–17 August.
-- `documents/notes/expedition-2026-07-22.md` is preserved as a distinct supplemental section in `daily-2026-07-22`; `documents/notes/daily/2026-07-31-map-pins.md` is preserved as a distinct map-pin register in `daily-2026-07-23`.
-- `documents/notes/first-jihanki.md` → `first-jihanki-note` (separate project-origin field note).
-- Takismana's complete first-person accounts → `takismana-fujisan` and `takismana-katori` (separate original voices; Katori remains year-only).
-- `documents/notes/dynakyris-japan-corroborations-2026-11-27.md` → `dynakyris-japan-corroborations` (two distinct edited English diary summaries, not verbatim quotations).
-- `documents/notes/events/2026-08-15-nagahama-furusato-festival.md` → `event-2026-08-15-nagahama-furusato-festival`, connected with `photo-179` and `photo-180`.
-- `info.md` is merged into the existing `aokigahara-pentalogy` document; it is not a separate Aokigahara document. Its unique process categories, inter-track architecture, runtime constraints, dissolution interface and memory model are labelled as earlier-statement material.
-
-The source Markdown files are intentionally retained as provenance copies. They are no longer referenced as catalogue runtime files, but deletion is deferred until the full repository validators and live-site/browser rendering can be run and inspected.
-
-## Remaining migration candidates
-
-Review any other visitor-facing project statements or research documents still referenced by `data/archive.js`. Keep operational and navigation Markdown, including READMEs and this migration guide, as Markdown.
-
-## Reusable implementation prompt
-
-> Continue the JIHANKI archive-native content migration on the existing redesign branch. Inspect the complete Markdown source, matching archive record, relationships and all references. Migrate the full content into `data/documents.json` using the established schema. Preserve section structure, exact wording, credits, language, provenance (original path and Git blob SHA), uncertainty, claims, citations and media links. Connect it through a stable `documentId`; make the reader and full-text search consume the same JSON. Keep recollection, independent evidence, inference and fiction distinct. Merge only genuine duplicates and label distinct variants. Run all validators and inspect the live rendering. Delete the Markdown source only after every unique detail is represented, distinctive phrases and citations are searchable, the record opens correctly, and no obsolete references remain. Keep `main` untouched; commit only to the current redesign branch.
+Keep changes on the existing redesign branch; do not modify `main`.
