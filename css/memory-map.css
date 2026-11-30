@@ -10,7 +10,7 @@
 }
 
 .map-mode-switch button {
-  border: 1px solid rgba(255, 255, 255, .18);
+  border: 1px solid var(--jhk-line);
   background: var(--jhk-panel);
   color: var(--jhk-text);
   padding: 7px 10px;
@@ -22,7 +22,7 @@
 .map-place-list button {
   margin: 7px 5px 0 0;
   padding: 6px 8px;
-  border: 1px solid rgba(255, 255, 255, .12);
+  border: 1px solid var(--jhk-line-soft);
   background: var(--jhk-panel);
   color: var(--jhk-text);
   cursor: pointer;
@@ -58,16 +58,16 @@
 }
 
 .map-mode-switch button[aria-pressed="true"] {
-  border-color: rgba(255, 255, 255, .58);
-  color: #fff;
+  border-color: var(--jhk-focus);
+  color: var(--jhk-text-strong);
 }
 
 .map-canvas {
   position: relative;
   min-height: 340px;
-  border: 1px solid rgba(255, 255, 255, .14);
+  border: 1px solid var(--jhk-line);
   overflow: hidden;
-  background: #050505;
+  background: var(--jhk-ink);
 }
 
 .map-region-label {
@@ -96,13 +96,13 @@
 }
 
 .map-connections line {
-  stroke: rgba(215, 215, 215, .22);
+  stroke: var(--jhk-color-gray-215-a-2200);
   stroke-width: .38;
   stroke-dasharray: 1.4 1.5;
 }
 
 .map-memory-mode .map-connections line {
-  stroke: rgba(240, 240, 240, .62);
+  stroke: var(--jhk-color-gray-240-a-6200);
   stroke-width: .65;
   stroke-dasharray: 2 1;
 }
@@ -117,8 +117,8 @@
   min-width: 75px;
   padding: 4px 5px;
   border: 0;
-  background: rgba(0, 0, 0, .74);
-  color: #ddd;
+  background: var(--jhk-color-gray-0-a-7400);
+  color: var(--jhk-text);
   cursor: pointer;
   text-align: center;
   font: 9px var(--jhk-font-mono);
@@ -127,7 +127,7 @@
 .map-pin-dot {
   width: 7px;
   height: 7px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--jhk-text);
   border-radius: 50%;
 }
 
@@ -189,7 +189,7 @@
 }
 
 .map-place-list button>span {
-  color: #777;
+  color: var(--jhk-text-muted);
   flex: 0 0 20px;
 }
 
@@ -199,7 +199,7 @@
 }
 
 .map-place-list button>small {
-  color: #777;
+  color: var(--jhk-text-muted);
   white-space: nowrap;
 }
 
@@ -220,14 +220,14 @@
     height: 36px;
     min-width: 36px;
     padding: 0;
-    border: 1px solid rgba(255, 255, 255, .55);
+    border: 1px solid var(--jhk-color-gray-255-a-5500);
     border-radius: 50%;
-    background: rgba(0, 0, 0, .88);
+    background: var(--jhk-color-gray-0-a-8800);
   }
 
   .map-pin-index {
     display: block;
-    color: #eee;
+    color: var(--jhk-text-strong);
     font-size: 9px;
     letter-spacing: .05em;
   }
@@ -274,19 +274,19 @@
   display: grid;
   gap: 8px;
   padding: 12px;
-  border: 1px solid rgba(255, 255, 255, .18);
-  background: #0d0d0d;
+  border: 1px solid var(--jhk-line);
+  background: var(--jhk-panel);
 }
 
 .map-trail-card>strong {
-  color: #eee;
+  color: var(--jhk-text-strong);
   font: 12px/1.5 var(--jhk-font-mono);
   letter-spacing: .04em;
 }
 
 .map-trail-card p {
   margin: 0;
-  color: #888;
+  color: var(--jhk-text-muted);
   font: 10px/1.6 var(--jhk-font-mono);
 }
 
@@ -300,15 +300,15 @@
   display: grid;
   gap: 3px;
   padding: 7px;
-  border: 1px solid rgba(255, 255, 255, .15);
-  background: #111;
-  color: #bbb;
+  border: 1px solid var(--jhk-color-gray-255-a-1500);
+  background: var(--jhk-color-gray-17);
+  color: var(--jhk-text-soft);
   cursor: pointer;
   text-align: left;
 }
 
 .map-trail-stops button span {
-  color: #777;
+  color: var(--jhk-text-muted);
   font: 8px var(--jhk-font-mono);
 }
 
@@ -319,9 +319,9 @@
 .map-trail-open {
   justify-self: start;
   padding: 7px 9px;
-  border: 1px solid rgba(255, 255, 255, .2);
-  background: #151515;
-  color: #ddd;
+  border: 1px solid var(--jhk-color-gray-255-a-2000);
+  background: var(--jhk-color-gray-21);
+  color: var(--jhk-text);
   cursor: pointer;
   font: 9px var(--jhk-font-mono);
   letter-spacing: .08em;
@@ -341,7 +341,7 @@
 
 .map-pin-reference-intro p {
   margin: 7px 0 0;
-  color: #888;
+  color: var(--jhk-text-muted);
   font: 10px/1.6 var(--jhk-font-mono);
 }
 
@@ -351,8 +351,8 @@
   align-items: center;
   gap: 12px;
   padding: 10px;
-  border: 1px solid rgba(255, 255, 255, .14);
-  background: #0d0d0d;
+  border: 1px solid var(--jhk-line);
+  background: var(--jhk-panel);
 }
 
 .map-pin-reference>div {
@@ -362,7 +362,7 @@
 }
 
 .map-pin-reference strong {
-  color: #ddd;
+  color: var(--jhk-text);
   font: 11px/1.4 var(--jhk-font-mono);
 }
 
@@ -375,12 +375,12 @@
 
 .map-pin-reference p {
   margin: 0;
-  color: #888;
+  color: var(--jhk-text-muted);
   font: 9px/1.55 var(--jhk-font-mono);
 }
 
 .map-pin-reference a {
-  color: #ddd;
+  color: var(--jhk-text);
   font: 9px var(--jhk-font-mono);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -444,8 +444,8 @@
   padding: 4px 5px;
   border: 1px solid rgba(255, 255, 255, .16);
   border-radius: 0;
-  background: rgba(0, 0, 0, .82);
-  color: #eee;
+  background: var(--jhk-color-gray-0-a-8200);
+  color: var(--jhk-text-strong);
   text-align: center;
 
 }
@@ -465,7 +465,7 @@
 
 .map-pan-layer .map-pin strong {
   display: block;
-  color: #eee;
+  color: var(--jhk-text-strong);
   font: 9px/1.25 "Noto Serif JP", "Yu Mincho", serif;
   font-weight: 400;
   white-space: normal;
@@ -482,9 +482,9 @@
 .map-pan-layer .map-pin:focus-visible,
 .map-pan-layer .map-pin:hover {
   z-index: 5;
-  border-color: rgba(255, 255, 255, .72);
-  background: rgba(23, 23, 23, .96);
-  outline: 1px solid rgba(255, 255, 255, .25);
+  border-color: var(--jhk-color-gray-255-a-7200);
+  background: var(--jhk-color-gray-23-a-9600);
+  outline: 1px solid var(--jhk-color-gray-255-a-2500);
   outline-offset: 2px;
 }
 
@@ -500,15 +500,15 @@
     max-width: 16px;
     aspect-ratio: 1;
     padding: 0;
-    border: 1px solid rgba(255, 255, 255, .7);
+    border: 1px solid var(--jhk-color-gray-255-a-7000);
     border-radius: 50%;
-    background: rgba(0, 0, 0, .94);
+    background: var(--jhk-color-gray-0-a-9400);
 
   }
 
   .map-pan-layer .map-pin-index {
     display: block;
-    color: #f2f2f2;
+    color: var(--jhk-color-gray-242);
     font: 5.5px/1 var(--jhk-font-mono);
   }
 
@@ -548,7 +548,7 @@
 
 .map-mode-switch button {
   min-width: 66px;
-  background: #0b0b0b;
+  background: var(--jhk-color-gray-11);
   border: 1px solid var(--jhk-line);
   color: var(--jhk-text-soft);
   font: 10px/1.2 var(--jhk-font-ui);
@@ -575,14 +575,14 @@
   display: inline-block;
   width: 8px;
   height: 8px;
-  border: 1px solid #bdbdbd;
+  border: 1px solid var(--jhk-color-gray-189);
   border-radius: 50%;
 }
 
 .map-legend .legend-memory {
   width: 11px;
   height: 11px;
-  background: rgba(255, 255, 255, .15);
+  background: var(--jhk-color-gray-255-a-1500);
 
 }
 
@@ -590,7 +590,7 @@
   width: 18px;
   height: 0;
   border: 0;
-  border-top: 1px dashed #aaa;
+  border-top: 1px dashed var(--jhk-text-soft);
   border-radius: 0;
 }
 
@@ -608,7 +608,7 @@
 }
 
 .map-place-mode .map-connections line {
-  stroke: rgba(220, 220, 220, .15);
+  stroke: var(--jhk-color-gray-220-a-1500);
   stroke-dasharray: 1 2;
 }
 
@@ -620,7 +620,7 @@
   gap: 5px;
   padding: 4px 6px;
   border: 1px solid rgba(255, 255, 255, .16);
-  background: rgba(5, 5, 5, .93);
+  background: var(--jhk-color-gray-5-a-9300);
   text-align: left;
 }
 
@@ -667,18 +667,18 @@
 }
 
 .map-pin-active {
-  border-color: rgba(255, 255, 255, .28);
+  border-color: var(--jhk-color-gray-255-a-2800);
 }
 
 .map-pin-active .map-pin-dot {
   width: 9px;
   height: 9px;
   flex-basis: 9px;
-  background: rgba(255, 255, 255, .1);
+  background: var(--jhk-color-gray-255-a-1000);
 }
 
 .map-pin-cluster {
-  border-color: rgba(255, 255, 255, .48);
+  border-color: var(--jhk-color-gray-255-a-4800);
 
 }
 
@@ -686,7 +686,7 @@
   width: 12px;
   height: 12px;
   flex-basis: 12px;
-  background: rgba(255, 255, 255, .2);
+  background: var(--jhk-color-gray-255-a-2000);
 
 }
 
@@ -696,8 +696,8 @@
 }
 
 .map-pin:hover {
-  background: #1a1a1a;
-  border-color: #999;
+  background: var(--jhk-color-gray-26);
+  border-color: var(--jhk-text-soft);
 }
 
 @media(max-width:560px) {
@@ -799,38 +799,38 @@
   height: 2px;
   margin-right: 5px;
   vertical-align: middle;
-  background: #bbb;
+  background: var(--jhk-text-soft);
   border-top: 1px dashed #555;
 }
 
 .map-trails-mode .map-trail-card {
-  border-left: 2px solid rgba(255, 255, 255, .42);
+  border-left: 2px solid var(--jhk-color-gray-255-a-4200);
 }
 
 .map-trail-card p {
   max-width: 720px;
-  color: #888;
+  color: var(--jhk-text-muted);
   font-size: 9px;
   line-height: 1.6;
 }
 
 .relation-link.relation-kind-same-photo-sequence,
 .relation-link.relation-kind-same-event-photo-sequence {
-  border-left: 2px solid rgba(255, 255, 255, .76);
+  border-left: 2px solid var(--jhk-color-gray-255-a-7600);
 }
 
 .relation-link.relation-kind-same-site-context,
 .relation-link.relation-kind-field-visit-context {
-  border-left: 2px solid rgba(190, 190, 190, .55);
+  border-left: 2px solid var(--jhk-color-gray-190-a-5500);
 }
 
 .relation-link.relation-kind-companion-event-corroboration,
 .relation-link.relation-kind-companion-source {
-  border-left: 2px dotted rgba(210, 210, 210, .7);
+  border-left: 2px dotted var(--jhk-color-gray-210-a-7000);
 }
 
 .relation-link.relation-kind-same-neighbourhood {
-  border-left: 2px dashed rgba(160, 160, 160, .6);
+  border-left: 2px dashed var(--jhk-color-gray-160-a-6000);
 }
 
 .relation-place-edge {
@@ -839,14 +839,14 @@
   align-items: center;
   gap: 5px 9px;
   padding: 6px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, .07);
-  color: #bbb;
+  border-bottom: 1px solid var(--jhk-color-gray-255-a-0700);
+  color: var(--jhk-text-soft);
   font: 9px var(--jhk-font-mono);
 }
 
 .relation-place-edge small {
   flex-basis: 100%;
-  color: #777;
+  color: var(--jhk-text-muted);
   font-size: 8px;
   letter-spacing: .1em;
 }
@@ -857,19 +857,19 @@
   gap: 5px 8px;
   align-items: center;
   padding: 6px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, .07);
+  border-bottom: 1px solid var(--jhk-color-gray-255-a-0700);
   font: 9px var(--jhk-font-mono);
 }
 
 .archaeology-place-edge span {
   grid-column: 1/-1;
-  color: #777;
+  color: var(--jhk-text-muted);
   font-size: 8px;
   letter-spacing: .1em;
 }
 
 .archaeology-place-edge small {
-  color: #888;
+  color: var(--jhk-text-muted);
   text-align: center;
 }
 
@@ -932,10 +932,10 @@
     min-height: 28px;
     max-width: 124px;
     padding: 5px 7px;
-    border: 1px solid rgba(255, 255, 255, .42);
+    border: 1px solid var(--jhk-color-gray-255-a-4200);
     border-radius: 0;
-    background: rgba(5, 5, 5, .93);
-    color: #f2f2f2;
+    background: var(--jhk-color-gray-5-a-9300);
+    color: var(--jhk-color-gray-242);
 
     text-align: center;
     transform: translate(-50%, -50%);
@@ -951,7 +951,7 @@
   .map-pan-layer .map-pin-mobile-label {
     display: block;
     max-width: 110px;
-    color: #f2f2f2;
+    color: var(--jhk-color-gray-242);
     font: 8px/1.25 var(--jhk-font-japanese);
     letter-spacing: .035em;
     white-space: normal;
@@ -962,9 +962,9 @@
   .map-pan-layer .map-pin:focus-visible,
   .map-pan-layer .map-pin:hover,
   .map-pan-layer .map-pin:active {
-    border-color: rgba(255, 255, 255, .9);
+    border-color: var(--jhk-color-gray-255-a-9000);
     background: rgba(23, 23, 23, .98);
-    outline: 1px solid rgba(255, 255, 255, .28);
+    outline: 1px solid var(--jhk-color-gray-255-a-2800);
     outline-offset: 2px;
   }
 
@@ -1030,10 +1030,10 @@
   max-width: none;
   height: auto;
   padding: 5px 8px;
-  border: 1px solid rgba(255, 255, 255, .42);
+  border: 1px solid var(--jhk-color-gray-255-a-4200);
   border-radius: 0;
-  background: rgba(3, 3, 3, .94);
-  color: #eee;
+  background: var(--jhk-color-gray-3-a-9400);
+  color: var(--jhk-text-strong);
   text-align: center;
 
   transform: translate(-50%, -50%);
@@ -1047,7 +1047,7 @@
   display: block;
   width: 100%;
   max-width: 100%;
-  color: #eee;
+  color: var(--jhk-text-strong);
   font: 10px/1.3 "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
   font-weight: 400;
   letter-spacing: .02em;
@@ -1069,8 +1069,8 @@
 .memory-map-panel .map-pan-layer .map-pin:active {
   z-index: 6;
   border-color: rgba(255, 255, 255, .92);
-  background: rgba(22, 22, 22, .98);
-  outline: 1px solid rgba(255, 255, 255, .3);
+  background: var(--jhk-color-gray-22-a-9800);
+  outline: 1px solid var(--jhk-color-gray-255-a-3000);
   outline-offset: 2px;
 }
 
@@ -1104,8 +1104,8 @@
   width: 88px;
   height: 66px;
   object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, .18);
-  background: #080808;
+  border: 1px solid var(--jhk-line);
+  background: var(--jhk-screen);
 }
 
 #screen-content .map-location-copy {
@@ -1116,7 +1116,7 @@
 
 #screen-content .map-location-copy strong {
   display: block;
-  color: #ddd;
+  color: var(--jhk-text);
   font-size: 9px;
   line-height: 1.35;
   font-weight: 400;
@@ -1124,7 +1124,7 @@
 
 #screen-content .map-location-copy small {
   display: block;
-  color: #777;
+  color: var(--jhk-text-muted);
   font-size: 7px;
   letter-spacing: .06em;
 }
@@ -1147,7 +1147,7 @@
   gap: 8px;
   margin: 12px 0;
   padding-left: 22px;
-  color: #888;
+  color: var(--jhk-text-muted);
   font: 9px/1.55 var(--jhk-font-mono);
 }
 
@@ -1156,7 +1156,7 @@
 }
 
 .map-trail-stages li::marker {
-  color: #ddd;
+  color: var(--jhk-text);
 }
 
 .map-trail-stages strong {
@@ -1186,9 +1186,9 @@
 .map-trail-photo-grid button {
   min-width: 0;
   padding: 4px;
-  border: 1px solid rgba(255, 255, 255, .18);
-  background: #080808;
-  color: #aaa;
+  border: 1px solid var(--jhk-line);
+  background: var(--jhk-screen);
+  color: var(--jhk-text-soft);
   cursor: pointer;
   text-align: left;
 }
@@ -1198,14 +1198,14 @@
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  background: #111;
+  background: var(--jhk-color-gray-17);
 }
 
 .map-trail-photo-grid button>span {
   display: block;
   overflow: hidden;
   margin-top: 4px;
-  color: #999;
+  color: var(--jhk-text-soft);
   font: 7px/1.3 var(--jhk-font-mono);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1213,8 +1213,8 @@
 
 .map-trail-photo-grid button:focus-visible,
 .map-trail-photo-grid button:hover {
-  border-color: rgba(255, 255, 255, .72);
-  outline: 1px solid rgba(255, 255, 255, .24);
+  border-color: var(--jhk-color-gray-255-a-7200);
+  outline: 1px solid var(--jhk-color-gray-255-a-2400);
 }
 
 @media(max-width:560px) {
@@ -1225,7 +1225,7 @@
 
 /* Memory nodes. */
 .memory-map-panel .map-canvas {
-  background: #050505;
+  background: var(--jhk-ink);
 }
 
 .memory-map-panel .map-pan-layer {
@@ -1244,7 +1244,7 @@
   border: 2px solid rgba(188, 188, 188, .86);
   border-radius: 0;
   background: rgba(6, 6, 6, .94);
-  color: #f3f3f3;
+  color: var(--jhk-color-gray-243);
 
   text-align: center;
   transform: translate(-50%, -50%);
@@ -1254,7 +1254,7 @@
 .memory-map-panel .map-pin-jp {
   display: block;
   max-width: 100%;
-  color: #f6f6f6;
+  color: var(--jhk-color-gray-246);
   font: 600 27px/1.15 "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
   letter-spacing: .025em;
 
@@ -1276,7 +1276,7 @@
 
 .memory-map-panel .map-pin-count {
   display: block;
-  color: rgba(186, 186, 186, .72);
+  color: var(--jhk-color-gray-186-a-7200);
   font: 8px/1 var(--jhk-font-mono);
   letter-spacing: .2em;
 
@@ -1286,7 +1286,7 @@
 .memory-map-panel .map-pan-layer .map-pin:hover,
 .memory-map-panel .map-pan-layer .map-pin:active {
   z-index: 7;
-  border-color: #e7e7e7;
+  border-color: var(--jhk-color-gray-231);
   background: rgba(12, 12, 12, .98);
 
   outline: 1px solid rgba(222, 222, 222, .35);
@@ -1294,31 +1294,31 @@
 }
 
 .memory-map-panel .map-memory-mode .map-connections line {
-  stroke: rgba(177, 177, 177, .58);
+  stroke: var(--jhk-color-gray-177-a-5800);
   stroke-width: .56;
   stroke-dasharray: 2.2 2;
 
 }
 
 .memory-map-panel .map-connections line.map-edge-within {
-  stroke: rgba(172, 172, 172, .4);
+  stroke: var(--jhk-color-gray-172-a-4000);
   stroke-width: .48;
   stroke-dasharray: none;
 }
 
 .memory-map-panel .map-connections line.map-edge-overlooks,
 .memory-map-panel .map-connections line.map-edge-connected-to {
-  stroke: rgba(191, 191, 191, .7);
+  stroke: var(--jhk-color-gray-191-a-7000);
   stroke-dasharray: 2.2 2.2;
 }
 
 .memory-map-panel .map-connections line.map-edge-transit-corridor {
-  stroke: rgba(202, 202, 202, .78);
+  stroke: var(--jhk-color-gray-202-a-7800);
   stroke-dasharray: 4 2 1 2;
 }
 
 .memory-map-panel .map-pan-layer .map-region-label {
-  color: rgba(178, 178, 178, .32);
+  color: var(--jhk-color-gray-178-a-3200);
 
 }
 
@@ -1343,7 +1343,7 @@
 }
 
 .memory-map-panel .map-canvas {
-  background: #050505;
+  background: var(--jhk-ink);
   isolation: isolate;
 }
 
@@ -1365,7 +1365,7 @@
 
 .memory-map-panel .japan-land-glow {
   fill: none;
-  stroke: #aeaeae;
+  stroke: var(--jhk-color-gray-174);
   stroke-width: 54;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -1381,8 +1381,8 @@
 }
 
 .memory-map-panel .japan-islet {
-  fill: rgba(98, 98, 98, .12);
-  stroke: rgba(170, 170, 170, .28);
+  fill: var(--jhk-color-gray-98-a-1200);
+  stroke: var(--jhk-color-gray-170-a-2800);
   stroke-width: 6;
 }
 
@@ -1398,7 +1398,7 @@
 
 .memory-map-panel .map-connections line {
   fill: none;
-  stroke: rgba(194, 194, 194, .58);
+  stroke: var(--jhk-color-gray-194-a-5800);
   stroke-width: 4;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -1406,44 +1406,44 @@
 }
 
 .memory-map-panel .map-memory-mode .map-connections line.map-edge-within {
-  stroke: rgba(167, 167, 167, .52);
+  stroke: var(--jhk-color-gray-167-a-5200);
   stroke-width: 3;
   stroke-dasharray: none;
 
 }
 
 .memory-map-panel .map-memory-mode .map-connections line.map-edge-near {
-  stroke: rgba(202, 202, 202, .72);
+  stroke: var(--jhk-color-gray-202-a-7200);
   stroke-width: 4;
   stroke-dasharray: 3 12;
 }
 
 .memory-map-panel .map-memory-mode .map-connections line.map-edge-located-on {
-  stroke: rgba(185, 185, 185, .75);
+  stroke: var(--jhk-color-gray-185-a-7500);
   stroke-width: 5;
   stroke-dasharray: 14 8;
 }
 
 .memory-map-panel .map-memory-mode .map-connections line.map-edge-overlooks {
-  stroke: rgba(213, 213, 213, .84);
+  stroke: var(--jhk-color-gray-213-a-8400);
   stroke-width: 5;
   stroke-dasharray: 2 9;
 }
 
 .memory-map-panel .map-memory-mode .map-connections line.map-edge-connected-to {
-  stroke: rgba(191, 191, 191, .76);
+  stroke: var(--jhk-color-gray-191-a-7600);
   stroke-width: 4;
   stroke-dasharray: 12 7;
 }
 
 .memory-map-panel .map-memory-mode .map-connections line.map-edge-transit-corridor {
-  stroke: rgba(214, 214, 214, .82);
+  stroke: var(--jhk-color-gray-214-a-8200);
   stroke-width: 5;
   stroke-dasharray: 20 8 3 8;
 }
 
 .memory-map-panel .map-connections line.map-edge-chronology {
-  stroke: rgba(223, 223, 223, .92);
+  stroke: var(--jhk-color-gray-223-a-9200);
   stroke-width: 7;
   stroke-dasharray: 16 11;
 
@@ -1479,7 +1479,7 @@
   border: 1px solid rgba(183, 183, 183, .42);
   border-radius: 0;
   background: rgba(19, 19, 19, .96);
-  color: #d3d3d3;
+  color: var(--jhk-color-gray-211);
   font: 12px/1 var(--jhk-font-mono);
   cursor: pointer;
   touch-action: manipulation;
@@ -1493,8 +1493,8 @@
 
 .memory-map-panel .map-view-controls button:active,
 .memory-map-panel .map-view-controls button:focus-visible {
-  border-color: #e7e7e7;
-  background: #222222;
+  border-color: var(--jhk-color-gray-231);
+  background: var(--jhk-color-gray-34);
   color: #fbfbfb;
   outline: 1px solid rgba(222, 222, 222, .3);
   outline-offset: 1px;
@@ -1512,7 +1512,7 @@
   width: 17px;
   height: 0;
   border: 0;
-  border-top: 1px dotted #cccccc;
+  border-top: 1px dotted var(--jhk-color-gray-204);
   border-radius: 0;
 }
 
@@ -1520,7 +1520,7 @@
   width: 17px;
   height: 0;
   border: 0;
-  border-top: 1px dashed #bfbfbf;
+  border-top: 1px dashed var(--jhk-color-gray-191);
   border-radius: 0;
 }
 
@@ -1561,7 +1561,7 @@
 
 /* Prefecture SVG backdrop. */
 .memory-map-panel .map-canvas {
-  background: #050505;
+  background: var(--jhk-ink);
 }
 
 .memory-map-panel .map-pan-layer {
@@ -1615,7 +1615,7 @@
   height: 8px;
   border: 1px solid rgba(231, 231, 231, .94);
   border-radius: 50%;
-  background: #d4d4d4;
+  background: var(--jhk-color-gray-212);
 
   transform: translate(-50%, -50%);
   pointer-events: none;
@@ -1624,7 +1624,7 @@
 .memory-map-panel .map-origin-precision-site {
   width: 6px;
   height: 6px;
-  background: #eaeaea;
+  background: var(--jhk-color-gray-234);
 }
 
 .memory-map-panel .map-origin-precision-locality {
@@ -1804,7 +1804,7 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #cacaca;
+  background: var(--jhk-color-gray-202);
 
   pointer-events: none;
 }
@@ -1818,7 +1818,7 @@
 .memory-map-panel .map-pan-layer .map-pin-dot-only.map-pin-precision-site span {
   width: 3px;
   height: 3px;
-  background: #eaeaea;
+  background: var(--jhk-color-gray-234);
 }
 
 .memory-map-panel .map-pan-layer .map-pin-dot-only.map-pin-precision-locality {
@@ -1838,7 +1838,7 @@
 .memory-map-panel .map-pan-layer .map-pin-dot-only.map-pin-precision-area span {
   width: 4px;
   height: 4px;
-  background: #b3b3b3;
+  background: var(--jhk-color-gray-179);
 }
 
 .memory-map-panel .map-pan-layer .map-pin-dot-only.map-pin-precision-prefecture {
@@ -1887,7 +1887,7 @@
   width: 6px;
   height: 6px;
   border: 1px solid rgba(231, 231, 231, .95);
-  background: #d4d4d4;
+  background: var(--jhk-color-gray-212);
 
 }
 
@@ -1945,7 +1945,7 @@
 }
 
 .memory-map-panel .map-memory-mode .map-connections line {
-  stroke: rgba(255, 255, 255, .96);
+  stroke: var(--jhk-color-gray-255-a-9600);
   stroke-width: 5;
   opacity: .96;
   stroke-dasharray: 3 3;
@@ -1953,26 +1953,26 @@
 }
 
 .memory-map-panel .map-memory-mode .map-connections line.map-edge-within {
-  stroke: rgba(243, 243, 243, .96);
+  stroke: var(--jhk-color-gray-243-a-9600);
   stroke-width: 4;
   stroke-dasharray: none;
 }
 
 .memory-map-panel .map-memory-mode .map-connections line.map-edge-near {
-  stroke: rgba(255, 255, 255, .98);
+  stroke: var(--jhk-color-gray-255-a-9800);
   stroke-width: 5;
   stroke-dasharray: 2 6;
 }
 
 .memory-map-panel .map-memory-mode .map-connections line.map-edge-overlooks,
 .memory-map-panel .map-memory-mode .map-connections line.map-edge-connected-to {
-  stroke: rgba(242, 242, 242, .98);
+  stroke: var(--jhk-color-gray-242-a-9800);
   stroke-width: 5;
   stroke-dasharray: 10 5;
 }
 
 .memory-map-panel .map-memory-mode .map-connections line.map-edge-transit-corridor {
-  stroke: rgba(246, 246, 246, .98);
+  stroke: var(--jhk-color-gray-246-a-9800);
   stroke-width: 6;
   stroke-dasharray: 14 5 2 5;
 }
@@ -2035,8 +2035,8 @@
   max-width: 100%;
   padding: 9px 12px;
   border: 1px solid var(--jhk-line-strong, rgba(220, 220, 220, .32));
-  background: var(--jhk-panel, #0d0d0d);
-  color: var(--jhk-text-soft, #aaa);
+  background: var(--jhk-panel, var(--jhk-panel));
+  color: var(--jhk-text-soft, var(--jhk-text-soft));
   font: 9px/1.35 var(--jhk-font-mono);
   letter-spacing: .09em;
   white-space: normal;
@@ -2049,12 +2049,12 @@
 .map-expedition-return button:focus-visible {
   border-color: var(--jhk-focus, rgba(235, 235, 235, .72));
   background: var(--jhk-panel-hover, #191919);
-  color: var(--jhk-text-strong, #eee);
+  color: var(--jhk-text-strong, var(--jhk-text-strong));
 }
 
 .map-place-index {
   margin-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, .12);
+  border-top: 1px solid var(--jhk-line-soft);
 }
 
 .map-place-index>summary {
@@ -2063,7 +2063,7 @@
   justify-content: space-between;
   min-height: 34px;
   padding: 7px 2px;
-  color: #aaa;
+  color: var(--jhk-text-soft);
   cursor: pointer;
   list-style: none;
   font: 9px/1.3 var(--jhk-font-mono);
@@ -2076,7 +2076,7 @@
 
 .map-place-index>summary::after {
   content: "＋";
-  color: #777;
+  color: var(--jhk-text-muted);
   font-size: 12px;
 }
 
@@ -2096,7 +2096,7 @@
 }
 
 .memory-map-panel .map-canvas {
-  background: #050505;
+  background: var(--jhk-ink);
   background-image: none;
 }
 
