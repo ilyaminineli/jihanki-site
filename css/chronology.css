@@ -260,7 +260,7 @@
   gap: 10px;
   margin: 0 0 7px;
   padding: 7px 0 6px;
-  border-top: 1px solid rgba(255, 255, 255, .35);
+  border-top: 1px solid var(--jhk-color-gray-255-a-3500);
 }
 
 .temporal-month-header h3 {
