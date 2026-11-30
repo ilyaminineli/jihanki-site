@@ -216,7 +216,7 @@
             },
             {
               "type": "paragraph",
-              "text": "This page follows the five pieces from their starting points around Mount Fuji to the sounds and processes built in Sonic Pi. It also explains how fragments can return in altered form, and how the music is allowed to run down rather than stopping all at once."
+              "text": "This page introduces the five pieces, their starting points around Mount Fuji and the Sonic Pi processes behind them. It also explains how fragments return in altered form and how the performance gradually runs down."
             }
           ]
         },
@@ -226,7 +226,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "FUJI SONIC PI — AOKIGAHARA PENTALOGY is a five-part ambient work made in Sonic Pi. It began with a recording in Aokigahara. I left a recorder in the forest while I walked away to explore; listening back later, I heard the place from somewhere I had not stood. That recording became the starting point."
+              "text": "FUJI SONIC PI — AOKIGAHARA PENTALOGY is a five-part ambient work made in Sonic Pi. It began with a recording in Aokigahara. We left a recorder in the forest while we walked away to explore. Listening back, we heard the place from somewhere we had not stood. That recording became the starting point."
             },
             {
               "type": "paragraph",
@@ -238,7 +238,7 @@
             },
             {
               "type": "paragraph",
-              "text": "I am more interested in what happens to a sound after it has been recorded, stored, repeated and changed than in reproducing the forest itself."
+              "text": "We are more interested in what happens to a sound after it has been recorded, stored, repeated and changed than in reproducing the forest itself."
             }
           ]
         },
@@ -252,7 +252,7 @@
             },
             {
               "type": "paragraph",
-              "text": "These are the terms I use when describing the behaviour of the patches:"
+              "text": "These are the terms we use when describing the behaviour of the patches:"
             },
             {
               "type": "list",
@@ -353,7 +353,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The first version of the project also mentioned event density and spatial movement. Those terms remain in the notes below, but I have not assigned them numeric ranges here."
+              "text": "The first version of the project also mentioned event density and spatial movement. Those terms remain in the notes below, but we have not assigned them numeric ranges here."
             }
           ]
         },
@@ -502,7 +502,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Some patches can keep a fragment after it has played. The fragment is not simply replayed as a finished recording: the system can hold details such as pitch, duration, energy, age, position and timbre, then decide whether to bring it back."
+              "text": "Some patches keep details of a sound after it has played: pitch, duration, energy, age, position and timbre. A patch can use those values to shape a later return."
             },
             {
               "type": "paragraph",
@@ -510,7 +510,7 @@
             },
             {
               "type": "paragraph",
-              "text": "I think of this less as a loop starting over and more as an imperfect act of remembering. The system keeps a trace, not an exact copy."
+              "text": "We think of this less as a loop starting over and more as an imperfect act of remembering. The system keeps a trace, not an exact copy."
             }
           ]
         },
@@ -532,7 +532,7 @@
             },
             {
               "type": "paragraph",
-              "text": "During the July 2026 visit, Aokigahara felt unusually calm and quiet. Roads, tunnels, ordinary forest infrastructure and the sounds around them became part of my listening and visual research. That is my experience of one visit, not a general description of the forest."
+              "text": "During our July 2026 visit, Aokigahara felt unusually calm and quiet. Roads, tunnels, ordinary forest infrastructure and the sounds around them became part of our listening and visual research. This is our experience of one visit, not a general description of the forest."
             }
           ]
         },
@@ -546,7 +546,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The Kagura Machine is fictional. It is my image for a system that keeps performing a ceremony without understanding what it once meant. It is not a description of an actual shrine or religious practice."
+              "text": "The Kagura Machine is fictional. It is our image for a system that keeps performing a ceremony without understanding what it once meant. It is not a description of an actual shrine or religious practice."
             }
           ]
         },
@@ -556,7 +556,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "I did not want the performance to end at a single command. In the final section, the conditions that allow the patches to make new sounds gradually change."
+              "text": "We did not want the performance to end at a single command. In the final section, the conditions that allow the patches to make new sounds gradually change."
             },
             {
               "type": "paragraph",
@@ -564,7 +564,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The music reaches silence because there is less and less left to happen, rather than because everything is cut off at once."
+              "text": "As the patches lose activity, new sounds become rarer until the remaining drones and reverberation fade."
             },
             {
               "type": "paragraph",
@@ -674,7 +674,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "This list comes from the first project note. It records how I initially divided the sound world into different kinds of processes, and what each might contribute to the music."
+              "text": "This list comes from the first project note. It records how we initially divided the sound world into different kinds of processes, and what each might contribute to the music."
             },
             {
               "type": "list",
@@ -697,7 +697,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The first note also gave each of the five tracks a role. I have kept those original labels here as part of the project's history; they are ways of thinking about the pieces, not descriptions of the locations themselves."
+              "text": "The first note also gave each of the five tracks a role. We have kept those original labels here as part of the project's history; they are ways of thinking about the pieces, not descriptions of the locations themselves."
             },
             {
               "type": "list",
@@ -732,11 +732,11 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The first version imagined leaving the patches running and allowing them to change, rather than arranging them like a conventional song. A performance would develop as activity appeared, accumulated, changed and gradually faded into silence."
+              "text": "In the first version, we planned to let the patches run continuously and change while they played. A performance would develop as activity appeared, accumulated and gradually faded into silence."
             },
             {
               "type": "paragraph",
-              "text": "That early idea is kept here because it explains why the project is built around processes rather than a fixed sequence."
+              "text": "The piece still follows that idea: the patches run independently and shape the music through their interactions."
             }
           ]
         },
@@ -796,7 +796,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "I first planned to use a memory process instead of a fixed sequencer to create melodic and rhythmic continuity. Rather than replaying a prescribed order, a patch would keep fragments and decide whether, when and how to bring them back."
+              "text": "We first planned to use a memory process instead of a fixed sequencer to create melodic and rhythmic continuity. A patch would keep fragments and decide whether, when and how to bring them back, instead of replaying a prescribed order."
             },
             {
               "type": "paragraph",
@@ -840,7 +840,7 @@
             },
             {
               "type": "paragraph",
-              "text": "I am not trying to add noise for its own sake. I want a fragment to become difficult to place: is it the first sound, its echo, or something the system has made by remembering it?"
+              "text": "We are not trying to add noise for its own sake. We want a fragment to become difficult to place: is it the first sound, its echo, or something the system has made by remembering it?"
             },
             {
               "type": "paragraph",
@@ -854,7 +854,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The album is made from a network of child patches rather than one long arrangement. Each patch handles a layer of the imagined environment. They can run separately while sharing values such as activity, memory reliability, event density, instability, spatial movement and ritual intensity."
+              "text": "The album is built from a network of child patches. Each patch handles a layer of the imagined environment. They run independently and share values such as activity, memory reliability, event density, instability, spatial movement and ritual intensity."
             }
           ]
         },
@@ -868,7 +868,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The places are real, but this diagram shows the musical roles I gave them. It is not a geographic route or a claim that the locations are connected in this order."
+              "text": "The places are real, but this diagram shows the musical roles we gave them. It is not a geographic route or a claim that the locations are connected in this order."
             }
           ]
         }
@@ -937,7 +937,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The original wording is retained here rather than supplying an assumed romanized reading for the personal name. The sign in the photograph reads `かどや商店` and `河口湖の地酒`. A regional tourism listing gives the shop's address as Nagahama 1338-7, Fujikawaguchiko: [Fuji Five Lakes tourism listing](https://fujisan.ne.jp/sightseeing/1860/)."
+              "text": "The sign in the photograph reads `かどや商店` and `河口湖の地酒`. We have not confirmed a romanized reading for the personal name. A regional tourism listing gives the shop's address as Nagahama 1338-7, Fujikawaguchiko: [Fuji Five Lakes tourism listing](https://fujisan.ne.jp/sightseeing/1860/)."
             }
           ]
         },
@@ -949,7 +949,7 @@
               "type": "list",
               "ordered": false,
               "items": [
-                "**`photo-183` — Kadoya Shoten:** the shop-front photograph from addition_4.",
+                "**`photo-183` — Kadoya Shoten:** the shop-front photograph shown above.",
                 "**`photo-29` — The old shop counter:** the interior photograph from the same shop.",
                 "**`dance-2` — Performance fragment 02:** Takismana's performance was filmed at the same shop."
               ]
@@ -1195,7 +1195,7 @@
             },
             {
               "type": "paragraph",
-              "text": "[subjective_observation] Jihanki became a recurring visual marker and a personal metaphor for save points, orientation and the return of memories. Different machines had different designs, sounds, goods and interfaces. The first encounter and the JIHANKI project's origin are preserved in the existing FIRST JIHANKI and 22 July expedition records rather than retold here."
+              "text": "[subjective_observation] We started noticing vending machines throughout the trip. They became a kind of save point: somewhere to stop, get our bearings and move on. Different machines had different designs, sounds, goods and interfaces. The first encounter and the project's origin are described in the FIRST JIHANKI and 22 July expedition records."
             },
             {
               "type": "paragraph",
@@ -1383,7 +1383,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "[visited · around 12 August 2026] Osaka was visited, including local shop activity involving Kasane Teto imagery. The experience is recorded as a personal encounter rather than a broad statement about the city or its shops."
+              "text": "[visited · around 12 August 2026] We saw Kasane Teto imagery in local shops in Osaka."
             },
             {
               "type": "paragraph",
@@ -1392,10 +1392,6 @@
             {
               "type": "paragraph",
               "text": "[status unclear · later August recollection] Releases, cassettes, discs, Teto-related items and comic books had been placed or distributed across three locations in Japan. The available stock was later described as gone; the records do not establish whether it was sold, given away, moved or otherwise removed."
-            },
-            {
-              "type": "paragraph",
-              "text": "[subjective_observation] The Osaka city impressions remain personal observations."
             },
             {
               "type": "paragraph",
@@ -1457,7 +1453,7 @@
             },
             {
               "type": "paragraph",
-              "text": "[subjective_observation · cultural question] I noticed vehicles with repeated 8s on their number plates, including 888-style combinations. I associated the number with good fortune or eternity, but this remains a personal cultural impression rather than a researched explanation."
+              "text": "[subjective_observation · cultural question] We noticed vehicles with repeated 8s on their number plates, including combinations such as 888. We wondered whether the numbers were linked to good fortune or eternity, but this is a personal impression, not a researched explanation."
             }
           ]
         },
@@ -1576,7 +1572,7 @@
             },
             {
               "type": "paragraph",
-              "text": "These motifs are preserved as observations and interpretations from the expedition notes. They do not turn subjective responses into objective properties of the places."
+              "text": "These motifs come from the expedition notes. They describe what we noticed and how we interpreted it, not objective properties of the places."
             }
           ]
         }
@@ -1765,7 +1761,7 @@
             {
               "type": "heading",
               "level": 3,
-              "text": "Possible themes"
+              "text": "Hatsune Miku at Haneda"
             },
             {
               "type": "list",
@@ -1867,7 +1863,7 @@
             {
               "type": "heading",
               "level": 3,
-              "text": "Possible themes"
+              "text": "Our first evening at Saikoneon"
             },
             {
               "type": "list",
@@ -1944,12 +1940,12 @@
             },
             {
               "type": "paragraph",
-              "text": "The inactive machine looked intentionally concealed rather than simply abandoned. The contrast between active and silent machines made them feel less like infrastructure and more like individual presences."
+              "text": "We wondered whether someone had tried to hide the inactive machine behind the flower pots, or whether it had simply been left there."
             },
             {
               "type": "heading",
               "level": 3,
-              "text": "Possible themes"
+              "text": "Working and unused machines"
             },
             {
               "type": "list",
@@ -1972,7 +1968,7 @@
             {
               "type": "heading",
               "level": 3,
-              "text": "Observations"
+              "text": "The room's unknown purpose"
             },
             {
               "type": "list",
@@ -1996,7 +1992,7 @@
             {
               "type": "heading",
               "level": 3,
-              "text": "Possible theme"
+              "text": "Dinner with Koba-san"
             },
             {
               "type": "list",
@@ -2030,16 +2026,16 @@
             {
               "type": "heading",
               "level": 3,
-              "text": "Observation"
+              "text": "The telephone booth in the forest"
             },
             {
               "type": "paragraph",
-              "text": "The phone booth appeared almost detached from ordinary infrastructure, standing quietly among the trees."
+              "text": "The old public telephone booth stood alone among the trees."
             },
             {
               "type": "heading",
               "level": 3,
-              "text": "Possible themes"
+              "text": "The phone booth and the forest at night"
             },
             {
               "type": "list",
@@ -2063,7 +2059,7 @@
             },
             {
               "type": "paragraph",
-              "text": "This became one of the project's first conceptual turning points: the jihanki itself could be interpreted as a supernatural entity."
+              "text": "That night, we began talking about the vending machines as characters in the project."
             },
             {
               "type": "paragraph",
@@ -2072,7 +2068,7 @@
             {
               "type": "heading",
               "level": 3,
-              "text": "Possible themes"
+              "text": "Vending machines and lilies after dark"
             },
             {
               "type": "list",
@@ -2097,7 +2093,7 @@
             {
               "type": "heading",
               "level": 3,
-              "text": "Possible themes"
+              "text": "Spider and cricket in the washing room"
             },
             {
               "type": "list",
@@ -2112,7 +2108,7 @@
             },
             {
               "type": "paragraph",
-              "text": "**Project turning point:** ordinary infrastructure began to behave like a cast of entities rather than background scenery."
+              "text": "We started treating vending machines, phone booths and other everyday objects as characters in the project."
             }
           ]
         },
@@ -2270,7 +2266,7 @@
             },
             {
               "type": "paragraph",
-              "text": "**Possible connection:**"
+              "text": "**Tradition and reconstruction**"
             },
             {
               "type": "list",
@@ -2292,11 +2288,11 @@
             },
             {
               "type": "paragraph",
-              "text": "This became important because it represented a relationship with nature in which water sources, mountains, forests and natural formations can become objects of respect and worship."
+              "text": "Koba-san told us that a small shrine inside the cave is dedicated to the spring."
             },
             {
               "type": "paragraph",
-              "text": "**Possible themes:**"
+              "text": "**The spring shrine and Ryugu Cave**"
             },
             {
               "type": "list",
@@ -2318,7 +2314,7 @@
             },
             {
               "type": "paragraph",
-              "text": "**Possible themes:**"
+              "text": "**Fuji worship and pilgrimage**"
             },
             {
               "type": "list",
@@ -2340,7 +2336,7 @@
             },
             {
               "type": "paragraph",
-              "text": "This marked an important distinction: the project was not only about monsters or ghosts. It was gradually becoming about the Japanese idea that landscapes themselves can possess presence."
+              "text": "Koba-san's recommendations took us beyond yōkai stories. We began thinking about how a place can seem to have a presence of its own."
             }
           ]
         },
@@ -2370,14 +2366,14 @@
             },
             {
               "type": "paragraph",
-              "text": "The physical guide to Saiko therefore became a cultural map of Japanese supernatural imagination as well."
+              "text": "His recommendations gave us more places to visit and films to watch while we worked on the yōkai project."
             },
             {
               "type": "divider"
             },
             {
               "type": "paragraph",
-              "text": "**Archive status:** this file preserves the source document's observations and possible themes without turning the recommendations into claims about actual folklore."
+              "text": "These are Koba-san's recommendations, not evidence of actual local folklore about the six fictional yōkai."
             }
           ]
         },
@@ -2629,7 +2625,7 @@
             {
               "type": "heading",
               "level": 3,
-              "text": "Observations"
+              "text": "Evening at Lake Motosuko"
             },
             {
               "type": "list",
@@ -2653,7 +2649,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The encounter remained undefined, but significant enough to record. Rather than explaining it immediately, its meaning remained open."
+              "text": "We could not identify what we saw. We wrote it down because we didn't want to forget the details."
             }
           ]
         },
@@ -2733,7 +2729,7 @@
             {
               "type": "heading",
               "level": 3,
-              "text": "Observations"
+              "text": "Our search for dōjin music"
             },
             {
               "type": "list",
@@ -3296,7 +3292,7 @@
             {
               "type": "heading",
               "level": 3,
-              "text": "Observations"
+              "text": "What the story brought up for us"
             },
             {
               "type": "list",
@@ -3374,7 +3370,7 @@
             },
             {
               "type": "paragraph",
-              "text": "We were still looking for independent music shops, ordinary music shops, and other possible connections through which we could share our CDs, cassettes, drawings and comicbooks with Japanese people."
+              "text": "We were still looking for independent and ordinary music shops where we could share our CDs, cassettes, drawings and comics with people in Japan."
             },
             {
               "type": "paragraph",
@@ -3412,7 +3408,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The feeling that a jihanki was not simply a vending machine became stronger and stronger, although the idea had still not been clearly formulated."
+              "text": "By then, the machines were starting to feel like characters in the trip. We had not worked out why yet."
             },
             {
               "type": "paragraph",
@@ -3421,7 +3417,7 @@
             {
               "type": "heading",
               "level": 3,
-              "text": "Observations"
+              "text": "On the way back"
             },
             {
               "type": "list",
@@ -3505,7 +3501,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The cave was not only a geological formation. It was also associated with water, worship and the relationship between humans and the natural world. This connected directly with Koba-san's explanation that a small shrine was dedicated to the spring inside the cave."
+              "text": "Koba-san told us that a small shrine inside the cave is dedicated to the spring. We began thinking about how caves, water and shrines were linked in the places he told us about."
             }
           ]
         },
@@ -3644,7 +3640,7 @@
             {
               "type": "heading",
               "level": 3,
-              "text": "Possible themes"
+              "text": "Fuji as the main subject"
             },
             {
               "type": "list",
@@ -3752,27 +3748,42 @@
       "recordIds": [
         "daily-2026-08-03",
         "photo-173",
-        "photo-127"
+        "photo-127",
+        "photo-126",
+        "photo-252",
+        "photo-253",
+        "photo-254",
+        "photo-255",
+        "photo-256",
+        "photo-257",
+        "photo-258",
+        "photo-259"
       ],
       "tags": [
         "Japan",
         "Satyam 1",
         "Kamikuishiki",
         "memory",
-        "historical research"
+        "historical research",
+        "Kawaguchiko Motor and Aviation Museum",
+        "Narusawa",
+        "aviation",
+        "Battleship Yamato",
+        "Pearl Harbor",
+        "Tokyo air raid"
       ],
       "sections": [
         {
           "id": "museum-of-military-aircraft",
-          "title": "Museum of Military Aircraft",
+          "title": "Kawaguchiko Motor and Aviation Museum",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "We visited a museum dedicated to military aircraft."
+              "text": "We visited the Kawaguchiko Motor and Aviation Museum in Narusawa. The automobile collection and seasonal aviation hall are parts of the same museum complex; these photographs are from the aviation hall."
             },
             {
               "type": "paragraph",
-              "text": "The atmosphere was distinctly Japanese: a mixture of technology, history, preservation and memory."
+              "text": "The hall contained several aircraft. The photographs show a pale-blue aircraft marked J-BAAI, a light-coloured aircraft marked カ-753, and close views of other aircraft in the collection."
             },
             {
               "type": "paragraph",
@@ -3780,7 +3791,61 @@
             },
             {
               "type": "paragraph",
-              "text": "The visit reinforced the idea that Japan's relationship with technology is not only futuristic and digital. It also encompasses preserved machinery, historical memory and artefacts carrying stories from previous generations."
+              "text": "The other displays included a framed photograph labelled “Battleship ‘YAMATO’ on trials, 1941”, an issue of Smithsonian Air & Space titled “Pearl Harbor 75”, and an image captioned 東京大空襲 1945年3月10日 (Tokyo air raid, 10 March 1945)."
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/taki_photos (46).png",
+              "alt": "Outdoor aircraft display at the Kawaguchiko Motor and Aviation Museum",
+              "caption": "Outdoor aircraft display · photo-126"
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (1).jpg",
+              "alt": "Aircraft displayed together in the aviation hall, including a pale-blue aircraft marked J-BAAI",
+              "caption": "Aviation hall / hangar overview · photo-252"
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (2).jpg",
+              "alt": "Framed photograph captioned Battleship YAMATO on trials, 1941",
+              "caption": "Battleship Yamato / trials, 1941 · photo-253"
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (3).jpg",
+              "alt": "Close view of a dark-green aircraft and its red roundel",
+              "caption": "Aircraft fuselage / red roundel · photo-254"
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (4).jpg",
+              "alt": "Underside of a light-coloured aircraft marked カ-753",
+              "caption": "Aircraft marking / カ-753 · photo-255"
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (5).jpg",
+              "alt": "Display case containing the Pearl Harbor 75 issue and aviation objects",
+              "caption": "Pearl Harbor 75 / display case · photo-256"
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (6).jpg",
+              "alt": "Green aircraft with propeller and exposed engine",
+              "caption": "Aircraft engine and propeller · photo-257"
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (7).jpg",
+              "alt": "Framed image captioned Tokyo air raid, 10 March 1945",
+              "caption": "Tokyo air raid / 10 March 1945 · photo-258"
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (8).jpg",
+              "alt": "Propeller and engine assembly displayed in front of Japanese flags",
+              "caption": "Propeller and engine assembly · photo-259"
             }
           ]
         },
@@ -4072,7 +4137,9 @@
       "projectId": "japan-expedition",
       "recordIds": [
         "daily-2026-08-road-trip",
-        "photo-22"
+        "photo-22",
+        "photo-167",
+        "photo-172"
       ],
       "tags": [
         "Japan",
@@ -4177,7 +4244,19 @@
             },
             {
               "type": "paragraph",
-              "text": "The nighttime keep and approach photographs in `addition_3` show **Ueno Castle (Iga-Ueno Castle)**. The night sequence is linked to that place. The older four-image moat / turret / stairway sequence remains grouped separately until its individual frames can be allocated confidently between Osaka Castle and Ueno Castle."
+              "text": "The photographs below show the nighttime approach to Ueno Castle and its illuminated keep. Both are linked to the castle records in the archive. The older four-image moat / turret / stairway sequence remains grouped separately until its individual frames can be allocated confidently between Osaka Castle and Ueno Castle."
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/addition_3/addition_3 (27).jpg",
+              "alt": "Nighttime approach to Ueno Castle, with a lit stairway and vermilion bridge",
+              "caption": "Ueno Castle — nighttime approach · photo-167"
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/addition_3/addition_3 (32).jpg",
+              "alt": "Ueno Castle illuminated at night, with its keep and stone rampart",
+              "caption": "Ueno Castle — illuminated keep · photo-172"
             },
             {
               "type": "list",
@@ -4254,7 +4333,7 @@
             },
             {
               "type": "paragraph",
-              "text": "SAIKONEON is a place built around research, creation, exchange, and encounters between artists. The landscape around the residence — the lake, forest, mountain roads, small settlements, and isolated infrastructure — became part of the material of the trip rather than simply its backdrop."
+              "text": "During our stay at SAIKONEON, we spent time around Lake Saiko, in the forest, on the mountain roads and in nearby settlements. We used what we saw and heard there in our photographs, recordings and notes."
             },
             {
               "type": "paragraph",
@@ -4335,7 +4414,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Instead of purchasing a drink or snack, the visitor enters the machine and receives fragments of the journey: photographs, sounds, music, field notes, scripts, videos, experiments, and observations."
+              "text": "Each selector opens a different part of the trip: photographs, sounds, music, field notes, scripts, videos, experiments and observations."
             },
             {
               "type": "paragraph",
@@ -4353,7 +4432,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The final website deliberately preserves the feeling of a machine rather than presenting the material as a conventional documentation page. The archive is the hidden body of the project; the vending machine is the visible surface through which it is accessed."
+              "text": "We built the website around the vending-machine cabinet. The archive sits behind the interface; visitors open it using the machine's physical selectors."
             }
           ]
         },
@@ -4371,7 +4450,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The project should be understood as originating from the specific experience of being at Saiko and moving through its surrounding landscape, together with Julia Baranyuk, rather than as an abstract website concept designed independently of the journey."
+              "text": "JIHANKI grew out of our stay near Lake Saiko and the trips we made around the area with Julia Baranyuk."
             }
           ]
         }

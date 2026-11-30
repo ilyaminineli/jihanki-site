@@ -19,7 +19,7 @@
       category: item.machineCategory || item.category || item.type || "archive",
       archiveDate: item.date || "UNDATED", purchasedAt: now.toISOString(),
       purchasedLabel: now.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }), author: item.author || "ARCHIVE",
-      statement: "MEMORY PRESERVED."
+      statement: "ITEM DISPENSED."
     };
     try { const list = all(); list.push(receipt); localStorage.setItem(KEY, JSON.stringify(list.slice(-500))); } catch (_) { }
     window.JIHANKI_EVENTS?.record("receipt-generated", { code, itemId: item.id });

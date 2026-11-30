@@ -21,7 +21,7 @@ const ARCHIVE = {
       "author": "eli",
       "group": "JAPAN / AUDIOVISUAL WORKS",
       "file": "media/video/山は覚えている｜The Mountain Remembers｜MV.mp4",
-      "description": "A fragmented music video made from footage gathered around Mount Fuji, the Fuji Five Lakes, Aokigahara and Lake Saiko. Cedar paths, old roads, lake reflections, caves, shrines, tunnels and vending machines pass through the song alongside field recordings and three UTAU voices. The lyrics return to lost names, echoes, old prayers and voices the mountain seems to keep. It is not a travel diary; the real places become part of an imagined landscape of memory.",
+      "description": "A music video assembled from footage around Mount Fuji, the Fuji Five Lakes, Aokigahara and Lake Saiko. Cedar paths, roads, lakes, caves, shrines, tunnels and vending machines appear alongside field recordings and three UTAU voices. The lyrics return to lost names, old prayers and voices the mountain seems to keep.",
       "voices": [
         "茜音イーライ (Akane Iirai)",
         "友人 (Eugene)",
@@ -159,7 +159,7 @@ const ARCHIVE = {
     {
       "id": "photo-06",
       "title": "A figure at the foggy lookout",
-      "description": "A solitary figure stands in dense fog beside benches and a raised timber structure. It resembles the foggy lookout photographs in addition_3 (30) and (31), but the shared viewpoint and exact location are not yet confirmed.",
+      "description": "A solitary figure stands in dense fog beside benches and a raised timber structure. The related Gokodai photographs show a similar fogbound lookout and benches; whether this frame was taken from the same viewpoint remains unconfirmed.",
       "date": "2026",
       "type": "image",
       "category": "photo",
@@ -1562,7 +1562,7 @@ const ARCHIVE = {
       "group": "Forest roads / night passages",
       "author": "taki",
       "file": "media/photo/photos_from_japan/taki_photos (14).png",
-      "description": "A narrow forest road recedes into darkness between dense trees. The photograph is kept as a night-drive memory rather than assigned to a named route."
+      "description": "A narrow forest road disappears between dense trees at night. The route has not been identified."
     },
     {
       "id": "photo-103",
@@ -1622,7 +1622,7 @@ const ARCHIVE = {
       "group": "Roadside markers / memorials",
       "author": "taki",
       "file": "media/photo/photos_from_japan/taki_photos (20).png",
-      "description": "A small stone marker or roadside memorial stands beneath a tree. Its inscription is not legible, so it remains a visual record rather than a named shrine or monument."
+      "description": "A small stone marker stands beneath a tree. The inscription cannot be read."
     },
     {
       "id": "photo-107",
@@ -1674,7 +1674,7 @@ const ARCHIVE = {
       "group": "Roads / signals after dark",
       "author": "taki",
       "file": "media/photo/photos_from_japan/taki_photos (27).png",
-      "description": "A winding road is marked by red lights and traffic signals in the dark. The sequence adds to the archive's recurring road-as-threshold motif."
+      "description": "Red lights and traffic signals mark a bend in the road at night."
     },
     {
       "id": "photo-111",
@@ -1724,7 +1724,7 @@ const ARCHIVE = {
       "group": "Machines after dark",
       "author": "taki",
       "file": "media/photo/photos_from_japan/taki_photos (31).png",
-      "description": "A small group of illuminated vending machines stands apart from the surrounding dark landscape. This joins the first-night Jihanki photographs as another machine cluster at the edge of ordinary space.",
+      "description": "Several illuminated vending machines stand apart from the surrounding darkness. Similar machines appear in the photographs from our first night near SAIKONEON.",
       "metadata": {
         "related": [
           "photo-01",
@@ -1981,7 +1981,7 @@ const ARCHIVE = {
       "group": "Satyam 1 / former Kamikuishiki compound",
       "author": "taki",
       "file": "media/photo/photos_from_japan/taki_photos (47).png",
-      "description": "Earlier ridge/lookout photograph of Satyam 1 in former Kamikuishiki. Paired with addition_4 (1).jpg, which shows the cleared present-day site. Both belong to the 3 August Koba-san visit. The sarin-production plant was Satyam No. 7, a separate building in the wider complex.",
+      "description": "Earlier ridge/lookout photograph of Satyam 1 in former Kamikuishiki. Paired with the related archive photograph of the cleared present-day site. Both belong to the 3 August Koba-san visit. The sarin-production plant was Satyam No. 7, a separate building in the wider complex.",
       "metadata": {
         "related": [
           "daily-2026-07-27",
@@ -3015,7 +3015,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Nagahama Furusato Festival / fireworks",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (8).jpg",
-      "description": "Second frame from the Nagahama Furusato Festival on 15 August 2026. Both addition_4 (7).jpg and addition_4 (8).jpg were taken at this event.",
+      "description": "Second frame from the Nagahama Furusato Festival on 15 August 2026. The first fireworks frame is linked in the related records; both photographs were taken at this event.",
       "metadata": {
         "locations": [
           "Nagahama",
@@ -3289,7 +3289,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Kyoto / Jihanki and bus-stop area",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (21).jpg",
-      "description": "The alcohol vending machine marked 酒 was photographed in Kyoto near the Kitaoji Shinmachi bus stop (北大路新町). This is a location-specific addition to the Jihanki archive, not only a thematic comparison.",
+      "description": "An alcohol vending machine marked 酒 beside the Kitaoji Shinmachi bus stop (北大路新町) in Kyoto.",
       "metadata": {
         "locations": [
           "Kitaoji Shinmachi",
@@ -4360,6 +4360,174 @@ const ARCHIVE = {
           "tunnel"
         ]
       }
+    },
+    {
+      "id": "photo-252",
+      "title": "Kawaguchiko Motor and Aviation Museum — hangar overview",
+      "date": "2026-08-03",
+      "type": "image",
+      "category": "photo",
+      "group": "Kawaguchiko / aviation collection",
+      "file": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (1).jpg",
+      "description": "Several aircraft are displayed together in the aviation hall. The pale-blue aircraft in the foreground carries the marking J-BAAI; more aircraft and smaller models are visible behind it.",
+      "metadata": {
+        "locations": [
+          "Kawaguchiko Motor and Aviation Museum",
+          "Narusawa",
+          "Yamanashi"
+        ],
+        "related": [
+          "daily-2026-08-03",
+          "photo-126"
+        ]
+      }
+    },
+    {
+      "id": "photo-253",
+      "title": "Battleship Yamato — trials photograph, 1941",
+      "date": "2026-08-03",
+      "type": "image",
+      "category": "photo",
+      "group": "Kawaguchiko / historical displays",
+      "file": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (2).jpg",
+      "description": "A framed historical photograph bears the caption “Battleship ‘YAMATO’ on trials, 1941”.",
+      "metadata": {
+        "locations": [
+          "Kawaguchiko Motor and Aviation Museum",
+          "Narusawa",
+          "Yamanashi"
+        ],
+        "related": [
+          "daily-2026-08-03",
+          "photo-126"
+        ]
+      }
+    },
+    {
+      "id": "photo-254",
+      "title": "Aircraft fuselage and red roundel",
+      "date": "2026-08-03",
+      "type": "image",
+      "category": "photo",
+      "group": "Kawaguchiko / aviation collection",
+      "file": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (3).jpg",
+      "description": "Close view of a dark-green aircraft in the aviation hall, showing its large red roundel and glazed cockpit windows. The aircraft model is not identified here.",
+      "metadata": {
+        "locations": [
+          "Kawaguchiko Motor and Aviation Museum",
+          "Narusawa",
+          "Yamanashi"
+        ],
+        "related": [
+          "daily-2026-08-03",
+          "photo-126"
+        ]
+      }
+    },
+    {
+      "id": "photo-255",
+      "title": "Aircraft marked カ-753",
+      "date": "2026-08-03",
+      "type": "image",
+      "category": "photo",
+      "group": "Kawaguchiko / aviation collection",
+      "file": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (4).jpg",
+      "description": "View from below of a light-coloured aircraft with red roundels and the marking カ-753 on its fuselage.",
+      "metadata": {
+        "locations": [
+          "Kawaguchiko Motor and Aviation Museum",
+          "Narusawa",
+          "Yamanashi"
+        ],
+        "related": [
+          "daily-2026-08-03",
+          "photo-126"
+        ]
+      }
+    },
+    {
+      "id": "photo-256",
+      "title": "Pearl Harbor 75 — display case",
+      "date": "2026-08-03",
+      "type": "image",
+      "category": "photo",
+      "group": "Kawaguchiko / historical displays",
+      "file": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (5).jpg",
+      "description": "A display case contains an issue of Smithsonian Air & Space titled “Pearl Harbor 75”, a pair of goggles and other objects.",
+      "metadata": {
+        "locations": [
+          "Kawaguchiko Motor and Aviation Museum",
+          "Narusawa",
+          "Yamanashi"
+        ],
+        "related": [
+          "daily-2026-08-03",
+          "photo-126"
+        ]
+      }
+    },
+    {
+      "id": "photo-257",
+      "title": "Aircraft propeller and engine — green aircraft",
+      "date": "2026-08-03",
+      "type": "image",
+      "category": "photo",
+      "group": "Kawaguchiko / aviation collection",
+      "file": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (6).jpg",
+      "description": "A close view of a green aircraft with its propeller and exposed engine. A yellow stripe runs along the wing.",
+      "metadata": {
+        "locations": [
+          "Kawaguchiko Motor and Aviation Museum",
+          "Narusawa",
+          "Yamanashi"
+        ],
+        "related": [
+          "daily-2026-08-03",
+          "photo-126"
+        ]
+      }
+    },
+    {
+      "id": "photo-258",
+      "title": "Tokyo air raid — 10 March 1945",
+      "date": "2026-08-03",
+      "type": "image",
+      "category": "photo",
+      "group": "Kawaguchiko / historical displays",
+      "file": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (7).jpg",
+      "description": "A framed image in the museum is captioned 東京大空襲 1945年3月10日 (Tokyo air raid, 10 March 1945). An illustrated Japanese magazine cover hangs above it.",
+      "metadata": {
+        "locations": [
+          "Kawaguchiko Motor and Aviation Museum",
+          "Narusawa",
+          "Yamanashi"
+        ],
+        "related": [
+          "daily-2026-08-03",
+          "photo-126"
+        ]
+      }
+    },
+    {
+      "id": "photo-259",
+      "title": "Propeller and engine assembly on display",
+      "date": "2026-08-03",
+      "type": "image",
+      "category": "photo",
+      "group": "Kawaguchiko / historical displays",
+      "file": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (8).jpg",
+      "description": "A large propeller and corroded engine assembly are displayed in front of Japanese flags and printed material. The photograph does not identify the assembly's exact origin.",
+      "metadata": {
+        "locations": [
+          "Kawaguchiko Motor and Aviation Museum",
+          "Narusawa",
+          "Yamanashi"
+        ],
+        "related": [
+          "daily-2026-08-03",
+          "photo-126"
+        ]
+      }
     }
   ],
   "utau": [
@@ -4871,6 +5039,8 @@ const ARCHIVE = {
           "Lake Saiko",
           "Satyam 1",
           "Kamikuishiki",
+          "Kawaguchiko Motor and Aviation Museum",
+          "Narusawa",
           "Fujikawaguchiko",
           "Yamanashi",
           "Mount Fuji"
@@ -4878,10 +5048,18 @@ const ARCHIVE = {
         "related": [
           "daily-2026-07-23",
           "photo-127",
-          "photo-173"
+          "photo-173",
+          "photo-126",
+          "photo-252",
+          "photo-253",
+          "photo-254",
+          "photo-255",
+          "photo-256",
+          "photo-257",
+          "photo-258",
+          "photo-259"
         ]
       }
-
     },
     {
       "id": "daily-2026-08-road-trip",
@@ -4923,7 +5101,7 @@ const ARCHIVE = {
       "category": "notes",
       "author": "shared",
       "group": "JIHANKI / PROJECT ORIGIN",
-      "description": "The first night-time vending-machine encounter near SAIKONEON and the origin of the JIHANKI memory archive.",
+      "description": "The vending machines we saw near SAIKONEON on our first night in Japan. That encounter became the starting point for JIHANKI.",
       "documentId": "first-jihanki-note",
       "metadata": {
         "locations": ["Lake Saiko", "Yamanashi"],
@@ -4971,7 +5149,7 @@ const ARCHIVE = {
       "author": "archive",
       "project": "japan-expedition",
       "group": "DAILY EXPEDITION",
-      "description": "A chronological archive of the 2026 Japan journey: routes, field observations, landscapes, local encounters, field recording and voicebank work, including the Akatsuki and SPIDER recordings.",
+      "description": "Field notes from our 2026 trip to Japan: travel, places we visited, field recordings, music and voicebank work, including the Akatsuki and SPIDER recordings.",
       "documentId": "japan-trip-2026",
       "metadata": {
         "locations": ["Haneda", "Tokyo", "Akihabara", "Harajuku", "Takeshita-dori", "Shibuya", "Kawaguchiko", "Kawaguchiko Museum of Art", "Lake Saiko", "Lake Motosuko", "Aokigahara", "Ryugu Cave", "Mount Koyodai", "Mount Fuji", "Fuji Dragon Tower", "Fujinokuni Tagonoura Minato Park", "Fuji City", "Shizuoka", "Dreamtonics Headquarters", "Kyoto", "Genko-an", "Kinkaku-ji", "Japan Kanji Museum & Library", "Banbutsu Sōzō-bō", "万物創造房", "Osaka", "Osaka Castle", "Denden Town", "Nipponbashi", "Ueno Castle", "Iga City", "Mie", "Nagahama", "Katori Shrine", "Kawaguchiko Motor and Aviation Museum", "Narusawa"],
@@ -4987,7 +5165,7 @@ const ARCHIVE = {
       "author": "archive",
       "project": "japan-expedition",
       "group": "PEOPLE / LOCAL CONNECTIONS",
-      "description": "A person memory connected to かどや商店 in Nagahama. The archive brings together the shop-front photograph, the old shop counter and Takismana’s Performance fragment 02, filmed at the same shop. 三浦正重さん is remembered with gratitude for the poster, other presents and good memories from Japan.",
+      "description": "A note about 三浦正重さん of かどや商店 in Nagahama. The linked records include the shop-front photograph, the old counter inside and Takismana’s Performance fragment 02, filmed at the shop. We remember 三浦正重さん with gratitude for the poster, the gifts and the kindness shown to us in Japan.",
       "documentId": "kadoya-shoten-miura",
       "metadata": {
         "locations": ["Kadoya Shoten", "Nagahama", "Fujikawaguchiko", "Yamanashi"],

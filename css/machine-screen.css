@@ -62,7 +62,7 @@
 }
 
 
-/* Credit counter is a physical-screen overlay; scale it with the CRT content. */
+/* Credit counter */
 #screen .credit-display {
     top: 11.6px;
     right: 16.2px;
@@ -226,7 +226,6 @@
     font-size: 6px;
 }
 
-/* All CRT copy is digital. Japanese glyphs use the dedicated Japanese stack. */
 #screen-content .boot-title,
 #screen-content .boot-subtitle,
 #screen-content .boot-loading,
@@ -249,7 +248,7 @@
 }
 
 
-/* HOME VIEW: keep this variant authoritative after the generic .boot layout. */
+/* HOME VIEW */
 #screen-content .boot.home-boot {
     box-sizing: border-box;
     display: flex;
@@ -327,7 +326,6 @@
     line-height: 1.45;
 }
 
-/* Category screens share this bounded, vertically scrollable CRT viewport. */
 #screen-content .archive {
     box-sizing: border-box;
     width: 100%;
@@ -342,7 +340,6 @@
     scrollbar-width: none;
 }
 
-/* Hide the visual rail without disabling native wheel or touch scrolling. */
 #screen-content .archive::-webkit-scrollbar {
     display: none;
     width: 0;

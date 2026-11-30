@@ -21,7 +21,7 @@
       const ambient = window.JIHANKI_AUDIO?.getState() || { state: "unknown", muted: false };
       body = '<div class="service-grid"><div>ARCHIVE ITEMS<strong>' + all.length + '</strong></div><div>TRANSACTIONS<strong>' + receipts.length + '</strong></div><div>EVENTS<strong>' + events.length + '</strong></div><div>COLLECTED WORKS<strong>' + (collection?.count() || 0) + '</strong></div></div>' +
         '<div class="service-subhead">STOCK SUMMARY</div>' + Object.entries(summary).map(([k, v]) => '<div class="service-line"><span>' + esc(k.toUpperCase()) + '</span><strong>' + v + '</strong></div>').join("") +
-        '<div class="service-subhead">ROTATION / ' + esc(rotation.date) + '</div><div class="service-line"><span>FEATURED FRAGMENTS</span><strong>' + rotation.featured + '</strong></div><div class="service-line"><span>RESIDUE</span><strong>' + rotation.residue + '</strong></div>' +
+        '<div class="service-subhead">ROTATION / ' + esc(rotation.date) + '</div><div class="service-line"><span>CURRENT ITEMS</span><strong>' + rotation.featured + '</strong></div><div class="service-line"><span>ITEMS ROTATED OUT</span><strong>' + rotation.residue + '</strong></div>' +
         '<div class="service-subhead">AMBIENT STATE</div><div class="service-line"><span>' + esc(ambient.state.toUpperCase()) + '</span><strong>' + (ambient.muted ? 'MUTED' : 'ACTIVE') + '</strong></div>' +
         '<div class="service-note">LOCAL SERVICE TERMINAL / VISITOR DATA STAYS IN THIS BROWSER</div>';
     } else if (section === "inventory") {
@@ -33,14 +33,14 @@
       const residue = window.JIHANKI_ROTATION?.residue() || [];
       body = '<div class="service-subhead">CURRENT / ' + esc(current.date) + '</div>' +
         current.items.map(item => '<button class="service-record service-record-button" type="button" data-service-item="' + esc(item.id) + '"><span>' + esc(item.title) + '</span><small>' + esc(item.id) + '</small></button>').join("") +
-        '<div class="service-subhead">RESIDUE / PREVIOUS CYCLE</div>' +
+        '<div class="service-subhead">PREVIOUS CYCLE ITEMS</div>' +
         residue.map(item => '<button class="service-record service-record-button" type="button" data-service-item="' + esc(item.id) + '"><span>' + esc(item.title) + '</span><small>' + esc(item.id) + ' · ROTATED OUT</small></button>').join("") +
-        '<div class="service-note">ROTATION CHANGES THE SURFACE, NEVER THE MASTER ARCHIVE.</div>';
+        '<div class="service-note">Rotation changes which items appear in the current cycle. The source records remain unchanged.</div>';
     } else if (section === "collection") {
       const records = window.JIHANKI_COLLECTION?.all() || [];
       body = '<div class="service-subhead">' + records.length + ' WORKS / ' + (window.JIHANKI_COLLECTION?.totalPurchases() || 0) + ' ACQUISITIONS</div>' +
         records.map(record => '<button class="service-record service-record-button" type="button" data-service-item="' + esc(record.id) + '"><span>' + esc(record.title) + '</span><small>' + esc(record.id) + ' · ×' + Number(record.purchaseCount || 1) + '</small></button>').join("") +
-        (records.length ? '' : '<div class="service-note">NO MEMORIES COLLECTED YET</div>') +
+        (records.length ? '' : '<div class="service-note">NO ITEMS COLLECTED YET</div>') +
         '<div class="collection-actions"><button type="button" data-maint-collection-action="export">EXPORT</button><button type="button" data-maint-collection-action="clear">CLEAR</button></div>';
     } else if (section === "ambient") {
       const ambient = window.JIHANKI_AUDIO?.getState() || { state: "unknown", muted: false, foregroundCount: 0, targetVolume: 0 };

@@ -223,8 +223,8 @@ if (documentText) {
       if (aokigaharaDossier?.title !== "FUJI SONIC PI — AOKIGAHARA PENTALOGY") {
         report("Aokigahara dossier must use the public album title.");
       }
-      if (!projectStatementText.includes("I left a recorder in the forest")) {
-        report("Aokigahara project statement must retain the field-recording origin in a personal, first-person account.");
+      if (!projectStatementText.includes("We left a recorder in the forest")) {
+        report("Aokigahara project statement must retain the field-recording origin in a shared first-person account.");
       }
       const musicFlow = (aokigaharaDossier?.sections || []).find(section => section.id === "system-flow");
       const musicFlowText = (musicFlow?.blocks || []).map(block => block.text || "").join("\\n");
@@ -578,9 +578,18 @@ if (documentText) {
         ["daily-2026-08-03", "koba-san-drives-us-to-satyam-1-the-former-kamikuishiki-com", "photo-173"],
         ["daily-2026-08-03", "koba-san-drives-us-to-satyam-1-the-former-kamikuishiki-com", "photo-127"],
         ["daily-2026-08-road-trip", "kyoto-a-hotel-a-friend-and-a-nintendo-ds", "photo-22"],
+        ["daily-2026-08-road-trip", "castle-visits-osaka-castle-and-ueno-castle", "photo-167"],
+        ["daily-2026-08-road-trip", "castle-visits-osaka-castle-and-ueno-castle", "photo-172"],
         ["photo-identification-evidence", "nagahama-furusato-event-evidence", "photo-179"],
         ["photo-identification-evidence", "nagahama-furusato-event-evidence", "photo-180"]
       ];
+      const unlinkedPhotoReferences = (context.window.JIHANKI_ARCHIVE || []).filter(record =>
+        /addition_\d+\s*\(\s*\d+\s*\)(?:\.jpe?g)?/i.test(String(record.description || ""))
+      );
+      if (unlinkedPhotoReferences.length) {
+        report("Archive descriptions still expose raw photo-folder references: " +
+          unlinkedPhotoReferences.map(record => record.id).join(" | "));
+      }
       documentPhotoBlocks.forEach(([documentId, sectionId, recordId]) => {
         const document = payload.documents.find(entry => entry.id === documentId);
         const section = document?.sections?.find(entry => entry.id === sectionId);
@@ -705,8 +714,8 @@ if (!existsSync(path.join(root, "sw.js"))) report("Missing service worker: sw.js
 for (const [page, prefix] of [["index.html", "site"], ["projects/aokigahara/index.html", "AOKIGAHARA"]]) {
   const html = read(page);
   if (page === "projects/aokigahara/index.html") {
-    if (!html.includes("HOW THE MUSIC RUNS") || !html.includes("I left a recorder in the forest")) {
-      report("AOKIGAHARA page must retain its revised project heading and first-person field-recording origin.");
+    if (!html.includes("HOW THE MUSIC RUNS") || !html.includes("We left a recorder in the forest")) {
+      report("AOKIGAHARA page must retain its revised project heading and shared first-person field-recording origin.");
     }
     if (/INITIAL CONDITIONS|INDEPENDENT PROCESSES|PROBABILISTIC EVENTS|STATE ACCUMULATION/.test(html)) {
       report("AOKIGAHARA page must not restore the old SYSTEM FLOW text ladder.");

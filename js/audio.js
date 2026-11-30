@@ -33,6 +33,7 @@
   let stateGeneration = 0;
   const activeMedia = new Set();
   const boundMedia = new WeakSet();
+  const panelSuppression = new Set();
 
   try { muted = localStorage.getItem(MUTE_KEY) === "1"; } catch (_) { }
   loop.src = fallback ? SOUND.loopFallback : SOUND.loop;
@@ -51,6 +52,7 @@
 
   function targetVolume() {
     if (muted || activeMedia.size > 0) return 0;
+    if (panelSuppression.size > 0) return 0;
     const profile = PROFILES[machineState] || PROFILES.idle;
     return profile.volume * (manualDuck ? 0.28 : 1);
   }
@@ -111,6 +113,11 @@
     activeMedia.clear();
     manualDuck = false;
   }
+  function suppressForPanel(panelId, enabled) {
+    if (!panelId) return;
+    if (enabled) panelSuppression.add(panelId);
+    else panelSuppression.delete(panelId);
+  }
   function sfx(name) {
     if (muted) return;
     const now = Date.now();
@@ -139,7 +146,7 @@
       return { state: machineState, muted, foregroundCount: activeMedia.size, targetVolume: targetVolume() };
     },
     toggleMute, isMuted() { return muted; },
-    duck, clearMedia, sfx, bindMedia,
+    duck, clearMedia, sfx, bindMedia, suppressForPanel,
     stop() { loop.pause(); requested = false; }
   };
   document.addEventListener("pointerdown", start, { passive: true, once: true });

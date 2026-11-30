@@ -24,10 +24,10 @@
   }
   function message(item) {
     const s = status(item);
-    if (s === "restocking") return item.stock?.note || "THIS MEMORY IS BEING PREPARED.";
-    if (s === "sold-out") return item.stock?.note || "THIS MEMORY IS TEMPORARILY OUT OF STOCK.";
-    if (s === "archived" || s === "withdrawn") return "THIS MEMORY IS PRESERVED, BUT NOT IN CIRCULATION.";
-    return "MEMORY AVAILABLE.";
+    if (s === "restocking") return item.stock?.note || "RESTOCKING IN PROGRESS. PLEASE CHECK BACK LATER.";
+    if (s === "sold-out") return item.stock?.note || "OUT OF STOCK. PLEASE TRY AGAIN LATER.";
+    if (s === "archived" || s === "withdrawn") return "NOT AVAILABLE FOR DISPENSING.";
+    return "IN STOCK.";
   }
   window.JIHANKI_INVENTORY = {
     status, label, message, isAvailable,

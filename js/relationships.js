@@ -30,6 +30,16 @@
         "id": "dynakyris-japan-corroborations",
         "kind": "companion-diary-context",
         "label": "SAME SHOP / SEPARATE VISIT ACCOUNTS"
+      },
+      {
+        "id": "photo-167",
+        "kind": "documented-visit-photograph",
+        "label": "UENO CASTLE / NIGHT APPROACH"
+      },
+      {
+        "id": "photo-172",
+        "kind": "documented-visit-photograph",
+        "label": "UENO CASTLE / ILLUMINATED KEEP"
       }
     ],
 
@@ -138,11 +148,20 @@
     "daily-2026-08-03": [
       { id: "daily-2026-07-23", kind: "guide-to-later-visit", label: "KOBA-SAN'S LOCAL MAP" },
       { id: "photo-127", kind: "field-visit-photograph", label: "SATYAM 1 / EARLIER VIEW" },
-      { id: "photo-173", kind: "field-visit-photograph", label: "SATYAM 1 / PRESENT-DAY CLEARING" }
+      { id: "photo-173", kind: "field-visit-photograph", label: "SATYAM 1 / PRESENT-DAY CLEARING" },
+      { id: "photo-126", kind: "museum-visit-photograph", label: "KAWAGUCHIKO / OUTDOOR AIRCRAFT DISPLAY" },
+      { id: "photo-252", kind: "museum-visit-photograph", label: "MUSEUM / HANGAR OVERVIEW" },
+      { id: "photo-253", kind: "museum-visit-photograph", label: "BATTLESHIP YAMATO / TRIALS PHOTOGRAPH" },
+      { id: "photo-254", kind: "museum-visit-photograph", label: "AVIATION HALL / AIRCRAFT FUSELAGE" },
+      { id: "photo-255", kind: "museum-visit-photograph", label: "AVIATION HALL / AIRCRAFT MARKED カ-753" },
+      { id: "photo-256", kind: "museum-visit-photograph", label: "PEARL HARBOR 75 / DISPLAY CASE" },
+      { id: "photo-257", kind: "museum-visit-photograph", label: "AVIATION HALL / ENGINE AND PROPELLER" },
+      { id: "photo-258", kind: "museum-visit-photograph", label: "TOKYO AIR RAID / 10 MARCH 1945" },
+      { id: "photo-259", kind: "museum-visit-photograph", label: "MUSEUM / PROPELLER AND ENGINE ASSEMBLY" }
     ],
     "photo-06": [
-      { id: "photo-170", kind: "possible-same-viewpoint", label: "POSSIBLE SAME VIEWPOINT" },
-      { id: "photo-171", kind: "possible-same-viewpoint", label: "POSSIBLE SAME VIEWPOINT" }
+      { id: "photo-170", kind: "possible-same-viewpoint", label: "GOKODAI / FOGGY VIEWPOINT" },
+      { id: "photo-171", kind: "possible-same-viewpoint", label: "GOKODAI / BENCHES ABOVE THE CLOUDS" }
     ],
     "photo-127": [
       { id: "photo-173", kind: "same-site-context", label: "SAME SATYAM 1 PLACE / PRESENT-DAY VIEW" },
@@ -339,6 +358,62 @@
       { id: "person-miura-masashige", kind: "shop-contact-memory", label: "三浦正重さん / KADOYA SHOTEN" },
       { id: "photo-183", kind: "filming-location-photograph", label: "KADOYA SHOTEN / EXTERIOR" },
       { id: "photo-29", kind: "filming-location-interior", label: "KADOYA SHOTEN / THE OLD SHOP COUNTER" }
+    ],
+    "photo-252": [
+      { id: "daily-2026-08-03", kind: "museum-visit-photograph", label: "3 AUGUST / MUSEUM VISIT" },
+      { id: "photo-126", kind: "same-museum-visit", label: "KAWAGUCHIKO / OUTDOOR AIRCRAFT DISPLAY" },
+      { id: "photo-254", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" },
+      { id: "photo-255", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" },
+      { id: "photo-257", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" }
+    ],
+    "photo-253": [
+      { id: "daily-2026-08-03", kind: "museum-visit-photograph", label: "3 AUGUST / MUSEUM VISIT" },
+      { id: "photo-126", kind: "same-museum-visit", label: "KAWAGUCHIKO / OUTDOOR AIRCRAFT DISPLAY" },
+      { id: "photo-256", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" },
+      { id: "photo-258", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" },
+      { id: "photo-259", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" }
+    ],
+    "photo-254": [
+      { id: "daily-2026-08-03", kind: "museum-visit-photograph", label: "3 AUGUST / MUSEUM VISIT" },
+      { id: "photo-126", kind: "same-museum-visit", label: "KAWAGUCHIKO / OUTDOOR AIRCRAFT DISPLAY" },
+      { id: "photo-252", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" },
+      { id: "photo-255", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" },
+      { id: "photo-257", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" }
+    ],
+    "photo-255": [
+      { id: "daily-2026-08-03", kind: "museum-visit-photograph", label: "3 AUGUST / MUSEUM VISIT" },
+      { id: "photo-126", kind: "same-museum-visit", label: "KAWAGUCHIKO / OUTDOOR AIRCRAFT DISPLAY" },
+      { id: "photo-252", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" },
+      { id: "photo-254", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" },
+      { id: "photo-257", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" }
+    ],
+    "photo-256": [
+      { id: "daily-2026-08-03", kind: "museum-visit-photograph", label: "3 AUGUST / MUSEUM VISIT" },
+      { id: "photo-126", kind: "same-museum-visit", label: "KAWAGUCHIKO / OUTDOOR AIRCRAFT DISPLAY" },
+      { id: "photo-253", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" },
+      { id: "photo-258", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" },
+      { id: "photo-259", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" }
+    ],
+    "photo-257": [
+      { id: "daily-2026-08-03", kind: "museum-visit-photograph", label: "3 AUGUST / MUSEUM VISIT" },
+      { id: "photo-126", kind: "same-museum-visit", label: "KAWAGUCHIKO / OUTDOOR AIRCRAFT DISPLAY" },
+      { id: "photo-252", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" },
+      { id: "photo-254", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" },
+      { id: "photo-255", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" }
+    ],
+    "photo-258": [
+      { id: "daily-2026-08-03", kind: "museum-visit-photograph", label: "3 AUGUST / MUSEUM VISIT" },
+      { id: "photo-126", kind: "same-museum-visit", label: "KAWAGUCHIKO / OUTDOOR AIRCRAFT DISPLAY" },
+      { id: "photo-253", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" },
+      { id: "photo-256", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" },
+      { id: "photo-259", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" }
+    ],
+    "photo-259": [
+      { id: "daily-2026-08-03", kind: "museum-visit-photograph", label: "3 AUGUST / MUSEUM VISIT" },
+      { id: "photo-126", kind: "same-museum-visit", label: "KAWAGUCHIKO / OUTDOOR AIRCRAFT DISPLAY" },
+      { id: "photo-253", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" },
+      { id: "photo-256", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" },
+      { id: "photo-258", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" }
     ]
   };
 
@@ -374,7 +449,9 @@
     { from: "Katori Station", to: "Katori Jingu", kind: "near", label: "APPROX. HALF-HOUR WALK / TAKISMANA’S ACCOUNT" },
     { from: "Katori Station", to: "Katori", kind: "within", label: "KATORI LOCALITY" },
     { from: "Katori Jingu", to: "Katori", kind: "within", label: "KATORI LOCALITY" },
-    { from: "Kashima Jingū", to: "Katori Jingu", kind: "connected-to", label: "TOGOKU SANSHA / TWO SHRINES VISITED IN THE ACCOUNT" }
+    { from: "Kashima Jingū", to: "Katori Jingu", kind: "connected-to", label: "TOGOKU SANSHA / TWO SHRINES VISITED IN THE ACCOUNT" },
+    { from: "Kawaguchiko Motor and Aviation Museum", to: "Narusawa", kind: "within", label: "IN NARUSAWA" },
+    { from: "Narusawa", to: "Yamanashi", kind: "within", label: "IN PREFECTURE" }
   ];
 
   const TRAILS = [
@@ -413,8 +490,8 @@
       stages: [
         { title: "DEPARTURE / SAIKONEON", detail: "The ascent began directly from the Saikoneon residence. Lake Saiko is retained as regional context, not as a precise trailhead coordinate." },
         { title: "ASCENT / FINDING THE RIDGE TRAIL", detail: "The ground was steep and sliding. Eli found a metal hook and used it to help Taki climb; a trail was eventually found through the ridge." },
-        { title: "MANYŌSHŪ STONE", detail: "One of the two important checkpoints recorded in the daily note. The stone preserves a tanka associated with Mount Fuji." },
-        { title: "CLOUD VIEWPOINT", detail: "The second recorded checkpoint: a viewpoint with a wooden structure, where clouds passed through the landscape and several videos were recorded." }
+        { title: "MANYŌSHŪ STONE", detail: "The first checkpoint in the daily note. The stone carries a tanka associated with Mount Fuji." },
+        { title: "CLOUD VIEWPOINT", detail: "The second checkpoint: a wooden viewpoint where clouds moved across the view. Several videos were recorded here." }
       ],
       photoIds: ["photo-219", "photo-220", "photo-221", "photo-222", "photo-223"]
     },
@@ -450,7 +527,7 @@
       stops: ["Fujikawaguchiko", "Mount Fuji", "McDonald’s 139 Fujiyoshida"],
       mode: "1 AUGUST / BUS, SUMMIT CLIMB AND RETURN",
       mapLine: false,
-      description: "The 1 August daily chapter and Takismana’s complete account describe the bus approach, ascent to the summit shrine and crater, difficult descent on the wrong trail, several buses back to Fujikawaguchiko and the Fuji-view McDonald’s stop. The trailhead and exact descent route are not identified, so this is an ordered memory sequence rather than a plotted hiking route.",
+      description: "The 1 August chapter and Takismana’s account describe the bus to the trailhead, the climb to the summit shrine and crater, a difficult descent on the wrong trail, several buses back to Fujikawaguchiko and the McDonald’s stop with a view of Fuji. The trailhead and descent route are unknown; the stops below follow the order of the account and are not a mapped hiking route.",
       stages: [
         { title: "APPROACH / FUJIKAWAGUCHIKO", detail: "The car was left in Fujikawaguchiko before the bus climbed through the forest to the crowded trailhead. The exact trailhead is not named." },
         { title: "ASCENT / VOLCANIC GRAVEL", detail: "The account recalls rocky slopes, loose volcanic gravel, increasingly expensive water and vending machines at the upper stations." },
