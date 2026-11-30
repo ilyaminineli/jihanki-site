@@ -4865,7 +4865,8 @@ const ARCHIVE = {
       "description": "Single bird recording from the Aokigahara field session.",
       "metadata": {
         "sourceSet": "eli-textures",
-        "role": "soundscape"
+        "role": "soundscape",
+        "locations": ["Aokigahara"]
       }
     },
     {
@@ -4880,7 +4881,8 @@ const ARCHIVE = {
       "description": "Birds and crickets recorded together in the forest.",
       "metadata": {
         "sourceSet": "eli-textures",
-        "role": "soundscape"
+        "role": "soundscape",
+        "locations": ["Aokigahara"]
       }
     },
     {
@@ -4895,7 +4897,8 @@ const ARCHIVE = {
       "description": "Bird activity with a crow in the same forest soundscape.",
       "metadata": {
         "sourceSet": "eli-textures",
-        "role": "soundscape"
+        "role": "soundscape",
+        "locations": ["Aokigahara"]
       }
     },
     {
@@ -4910,7 +4913,8 @@ const ARCHIVE = {
       "description": "Birds with people audible in the surrounding environment.",
       "metadata": {
         "sourceSet": "eli-textures",
-        "role": "soundscape"
+        "role": "soundscape",
+        "locations": ["Aokigahara"]
       }
     },
     {
@@ -4925,7 +4929,8 @@ const ARCHIVE = {
       "description": "Birds with a nearby dialogue trace.",
       "metadata": {
         "sourceSet": "eli-textures",
-        "role": "soundscape"
+        "role": "soundscape",
+        "locations": ["Aokigahara"]
       }
     },
     {
@@ -4940,7 +4945,8 @@ const ARCHIVE = {
       "description": "A denser, more active bird recording from the forest.",
       "metadata": {
         "sourceSet": "eli-textures",
-        "role": "soundscape"
+        "role": "soundscape",
+        "locations": ["Aokigahara"]
       }
     },
     {
@@ -4955,7 +4961,8 @@ const ARCHIVE = {
       "description": "Cricket recording from the forest.",
       "metadata": {
         "sourceSet": "eli-textures",
-        "role": "soundscape"
+        "role": "soundscape",
+        "locations": ["Aokigahara"]
       }
     },
     {
@@ -4970,7 +4977,8 @@ const ARCHIVE = {
       "description": "Long-form Japanese cricket recording from the forest.",
       "metadata": {
         "sourceSet": "eli-textures",
-        "role": "soundscape"
+        "role": "soundscape",
+        "locations": ["Aokigahara"]
       }
     },
     {
@@ -4985,7 +4993,8 @@ const ARCHIVE = {
       "description": "Rain recorded during the Aokigahara field session.",
       "metadata": {
         "sourceSet": "eli-textures",
-        "role": "soundscape"
+        "role": "soundscape",
+        "locations": ["Aokigahara"]
       }
     },
     {
@@ -5000,7 +5009,8 @@ const ARCHIVE = {
       "description": "Wind recorded during the Aokigahara field session.",
       "metadata": {
         "sourceSet": "eli-textures",
-        "role": "soundscape"
+        "role": "soundscape",
+        "locations": ["Aokigahara"]
       }
     },
     {
@@ -5121,7 +5131,8 @@ const ARCHIVE = {
       "metadata": {
         "sourceSet": "nagahama-furusato-festival",
         "eventId": "event-2026-08-15-nagahama-furusato-festival",
-        "role": "event-voice"
+        "role": "event-voice",
+        "locations": ["Nagahama","Lake Kawaguchi","Fujikawaguchiko","Yamanashi"]
       }
     },
     {
@@ -5137,7 +5148,8 @@ const ARCHIVE = {
       "metadata": {
         "sourceSet": "nagahama-furusato-festival",
         "eventId": "event-2026-08-15-nagahama-furusato-festival",
-        "role": "event-voice"
+        "role": "event-voice",
+        "locations": ["Nagahama","Lake Kawaguchi","Fujikawaguchiko","Yamanashi"]
       }
     },
     {
@@ -5153,7 +5165,8 @@ const ARCHIVE = {
       "metadata": {
         "sourceSet": "nagahama-furusato-festival",
         "eventId": "event-2026-08-15-nagahama-furusato-festival",
-        "role": "event-voice"
+        "role": "event-voice",
+        "locations": ["Nagahama","Lake Kawaguchi","Fujikawaguchiko","Yamanashi"]
       }
     },
     {
@@ -5168,7 +5181,8 @@ const ARCHIVE = {
       "description": "Short car-related voice recording.",
       "metadata": {
         "sourceSet": "eli-fx",
-        "role": "field-effect"
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
       }
     },
     {
@@ -5183,7 +5197,8 @@ const ARCHIVE = {
       "description": "A mechanical rattling sound with a voice.",
       "metadata": {
         "sourceSet": "eli-fx",
-        "role": "field-effect"
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
       }
     },
     {
@@ -5198,7 +5213,8 @@ const ARCHIVE = {
       "description": "Can-opening sound.",
       "metadata": {
         "sourceSet": "eli-fx",
-        "role": "field-effect"
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
       }
     },
     {
@@ -5213,7 +5229,8 @@ const ARCHIVE = {
       "description": "Applause recorded at Uno-Misaki, take 1.",
       "metadata": {
         "sourceSet": "eli-fx",
-        "role": "field-effect"
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
       }
     },
     {
@@ -5228,7 +5245,8 @@ const ARCHIVE = {
       "description": "Applause recorded at Uno-Misaki, take 2.",
       "metadata": {
         "sourceSet": "eli-fx",
-        "role": "field-effect"
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
       }
     },
     {
@@ -5243,7 +5261,8 @@ const ARCHIVE = {
       "description": "Applause recorded at Uno-Misaki, take 3.",
       "metadata": {
         "sourceSet": "eli-fx",
-        "role": "field-effect"
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
       }
     },
     {
@@ -5258,7 +5277,8 @@ const ARCHIVE = {
       "description": "Applause recorded at Uno-Misaki, take 4.",
       "metadata": {
         "sourceSet": "eli-fx",
-        "role": "field-effect"
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
       }
     },
     {
@@ -5273,7 +5293,8 @@ const ARCHIVE = {
       "description": "Coins recorded at Uno-Misaki.",
       "metadata": {
         "sourceSet": "eli-fx",
-        "role": "field-effect"
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
       }
     },
     {
@@ -5288,7 +5309,8 @@ const ARCHIVE = {
       "description": "Motorbike bell recording.",
       "metadata": {
         "sourceSet": "eli-fx",
-        "role": "field-effect"
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
       }
     },
     {
@@ -5303,7 +5325,8 @@ const ARCHIVE = {
       "description": "Longer motorbike bell recording.",
       "metadata": {
         "sourceSet": "eli-fx",
-        "role": "field-effect"
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
       }
     },
     {
@@ -5318,7 +5341,8 @@ const ARCHIVE = {
       "description": "Footsteps recorded at Uno-Misaki, take 1.",
       "metadata": {
         "sourceSet": "eli-fx",
-        "role": "field-effect"
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
       }
     },
     {
@@ -5333,7 +5357,8 @@ const ARCHIVE = {
       "description": "Footsteps recorded at Uno-Misaki, take 2.",
       "metadata": {
         "sourceSet": "eli-fx",
-        "role": "field-effect"
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
       }
     },
     {
