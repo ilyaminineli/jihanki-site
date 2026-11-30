@@ -1,4 +1,4 @@
-/* Physical selectors map to explicit archive categories. */
+/* Physical selectors map. */
 (function () {
   const CATEGORIES = {
     video: { label: "VIDEO", aliases: ["video"] },

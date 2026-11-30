@@ -1,4 +1,4 @@
-/* Small safe Markdown renderer for the archive's intentionally simple dialect. */
+/* Small safe Markdown renderer. */
 (function () {
   const esc = value => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
   function safeURL(path, base) {

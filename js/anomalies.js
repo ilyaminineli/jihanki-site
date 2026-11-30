@@ -1,4 +1,4 @@
-/* Rare authored machine responses. They never alter or erase archive data. */
+/* Rare authored machine responses. */
 (function () {
   const RESPONSES = [
     ["UNREGISTERED MEMORY DETECTED", "SOURCE NOT FOUND"],

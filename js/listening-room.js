@@ -1,4 +1,4 @@
-/* Sequential player for archived sources; Sound Lab owns live mixing. */
+/* Sequential player for archived sources */
 (function () {
   "use strict";
 

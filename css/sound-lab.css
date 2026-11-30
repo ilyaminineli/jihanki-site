@@ -560,8 +560,6 @@
   }
 }
 
-
-/* Narrow CRT and phone widths: keep mixer transport and level controls readable. */
 @media(max-width:560px) {
   .installation-track-controls {
     padding-left: 0;

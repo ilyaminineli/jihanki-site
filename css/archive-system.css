@@ -3860,7 +3860,6 @@ html.machine-scroll body {
   border-left: 2px dashed var(--jhk-color-gray-160-a-6000);
 }
 
-/* Related records are secondary references, not full-size hero images. */
 .artifact-relations .relation-card {
   display: grid;
   grid-template-columns: 56px minmax(0, 1fr) 18px;
@@ -5806,7 +5805,6 @@ html.machine-scroll body {
   line-height: 1.45;
 }
 
-/* Structured archive field-note metadata. */
 .archive-document-paragraph--tagged {
   box-sizing: border-box;
   margin: 13px 0 16px;
@@ -5815,7 +5813,7 @@ html.machine-scroll body {
   background: var(--jhk-color-gray-255-a-0250);
 }
 
-.archive-document-paragraph--tagged > p {
+.archive-document-paragraph--tagged>p {
   margin: 0;
 }
 

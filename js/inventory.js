@@ -1,4 +1,4 @@
-/* Catalogue-authored stock rules. Purchases never change shared stock on a static site. */
+/* Catalogue-authored stock rules */
 (function () {
   const UNAVAILABLE = new Set(["sold-out", "restocking", "archived", "withdrawn"]);
   const LABELS = {

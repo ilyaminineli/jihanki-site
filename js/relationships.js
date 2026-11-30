@@ -24,69 +24,69 @@
       { id: "takismana-fujisan", kind: "overview-chapter", label: "TAKISMANA / FUJISAN ACCOUNT" },
       { id: "takismana-katori", kind: "overview-chapter", label: "TAKISMANA / KATORI ACCOUNT" }
     ],
-    
+
     "daily-2026-08-road-trip": [
-        {
-          "id": "dynakyris-japan-corroborations",
-          "kind": "companion-diary-context",
-          "label": "SAME SHOP / SEPARATE VISIT ACCOUNTS"
-        }
-      ],
-    
+      {
+        "id": "dynakyris-japan-corroborations",
+        "kind": "companion-diary-context",
+        "label": "SAME SHOP / SEPARATE VISIT ACCOUNTS"
+      }
+    ],
+
     "dynakyris-japan-corroborations": [
-        {
-          "id": "daily-2026-08-road-trip",
-          "kind": "companion-diary-context",
-          "label": "AUGUST ROAD TRIP / SEPARATE VISIT"
-        },
-        {
-          "id": "photo-22",
-          "kind": "same-shop-separate-visit-context",
-          "label": "SAME SHOP / SEPARATE VISIT"
-        },
-        {
-          "id": "mountain-remembers-mv",
-          "kind": "audiovisual-account-context",
-          "label": "THE MOUNTAIN REMEMBERS"
-        },
-        {
-          "id": "voice-takismana",
-          "kind": "credited-utau-voice",
-          "label": "UTAU VOICE"
-        },
-        {
-          "id": "voice-iirai",
-          "kind": "credited-utau-voice",
-          "label": "UTAU VOICE"
-        },
-        {
-          "id": "voice-eugene",
-          "kind": "credited-utau-voice",
-          "label": "UTAU VOICE"
-        }
-      ],
-    
+      {
+        "id": "daily-2026-08-road-trip",
+        "kind": "companion-diary-context",
+        "label": "AUGUST ROAD TRIP / SEPARATE VISIT"
+      },
+      {
+        "id": "photo-22",
+        "kind": "same-shop-separate-visit-context",
+        "label": "SAME SHOP / SEPARATE VISIT"
+      },
+      {
+        "id": "mountain-remembers-mv",
+        "kind": "audiovisual-account-context",
+        "label": "THE MOUNTAIN REMEMBERS"
+      },
+      {
+        "id": "voice-takismana",
+        "kind": "credited-utau-voice",
+        "label": "UTAU VOICE"
+      },
+      {
+        "id": "voice-iirai",
+        "kind": "credited-utau-voice",
+        "label": "UTAU VOICE"
+      },
+      {
+        "id": "voice-eugene",
+        "kind": "credited-utau-voice",
+        "label": "UTAU VOICE"
+      }
+    ],
+
     "daily-2026-07-22": [
-        {
-          "id": "first-jihanki-note",
-          "kind": "project-origin-memory",
-          "label": "FIRST JIHANKI / PROJECT ORIGIN"
-        }
-      ],
-    
+      {
+        "id": "first-jihanki-note",
+        "kind": "project-origin-memory",
+        "label": "FIRST JIHANKI / PROJECT ORIGIN"
+      }
+    ],
+
     "first-jihanki-note": [
-        {
-          "id": "daily-2026-07-22",
-          "kind": "origin-field-note",
-          "label": "FIRST NIGHT / 22 JULY"
-        },
-        {
-          "id": "aokigahara-pentalogy",
-          "kind": "archive-metaphor-origin",
-          "label": "MACHINE AS ARCHIVE INTERFACE"
-        }
-      ],
-    
+      {
+        "id": "daily-2026-07-22",
+        "kind": "origin-field-note",
+        "label": "FIRST NIGHT / 22 JULY"
+      },
+      {
+        "id": "aokigahara-pentalogy",
+        "kind": "archive-metaphor-origin",
+        "label": "MACHINE AS ARCHIVE INTERFACE"
+      }
+    ],
+
     "shiawase-ga-kowai-document": [
       { id: "voice-eugene", kind: "features-voicebank", label: "友人 / EUGENE" }
     ],

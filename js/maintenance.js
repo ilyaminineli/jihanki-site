@@ -1,4 +1,4 @@
-/* Hidden service terminal. It is an Easter egg, not an access-control boundary. */
+/* Hidden service terminal. It's an Easter egg, not an access-control boundary. */
 (function () {
   const esc = value => window.JIHANKI_MARKDOWN.escape(value);
   function button(label, section) {

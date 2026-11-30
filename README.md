@@ -1,6 +1,6 @@
 # JIHANKI
 
-JIHANKI (自販機) is an interactive memory archive presented through a Japanese vending machine. It brings together photographs, field recordings, music, video, documents, travel notes and the relationships between them.
+JIHANKI (自販機) is an interactive memory archive presented through a Japanese vending machine.
 
 The project began during the July 2026 stay of Ilya Minin (Eli) and Takismana at SAIKONEON, near Lake Saiko in Yamanashi, Japan.
 
@@ -15,26 +15,6 @@ The eight physical selectors open photographs, video, music, sound, UTAU, docume
 My Collection, saved works, shelves and receipts stay in the visitor's browser. Sound Lab is a separate listening and mixing space.
 
 A photograph does not need a story to be worth keeping. A title, date, place or short note can be enough.
-
-## Run locally
-
-The site is static. From the repository root, run:
-
-```bash
-python -m http.server 8000
-```
-
-Open <http://localhost:8000/>.
-
-Run the repository checks:
-
-```bash
-node scripts/build-media-manifest.mjs --check
-node scripts/validate-archive.mjs
-node scripts/validate-interface.mjs
-```
-
-The current site behaviour has been confirmed in the browser. GitHub Actions runs the manifest, archive, interface and JavaScript syntax checks.
 
 ## Repository map
 

@@ -1,4 +1,4 @@
-/* Local collection and serialized memory objects. No visitor data is transmitted. */
+/* Local collection and serialized memory objects. */
 (function () {
   const KEY = "jihanki.collection.v1", OBJECTS_KEY = "jihanki.collectibles.v1";
   let memory = [], objectMemory = [], storageAvailable = true;

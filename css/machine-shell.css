@@ -52,11 +52,6 @@ button {
     pointer-events: none;
 }
 
-/*
-         * Fluorescent tubes behind the JIHANKI product windows.
-         * Figma positions are relative to the 899 × 1646 machine image;
-         * the machine itself begins at (3px, 8px) on the 904 × 1656 canvas.
-         */
 #machine-lights {
     position: absolute;
     left: 3px;

@@ -497,56 +497,6 @@
           ]
         },
         {
-          "id": "geographic-relationship",
-          "title": "THE PLACES BEHIND THE PIECES",
-          "blocks": [
-            {
-              "type": "paragraph",
-              "text": "The five names come from real places or settings around Mount Fuji. This diagram is not a route map; it shows how I have arranged the environments in the album. The connections between them are musical ideas, not claims about the geography."
-            },
-            {
-              "type": "paragraph",
-              "text": "FUJISAN"
-            },
-            {
-              "type": "flow",
-              "text": "↓ geological time"
-            },
-            {
-              "type": "flow",
-              "text": "AOKIGAHARA ←→ SAIKO"
-            },
-            {
-              "type": "paragraph",
-              "text": "biological time     reflective time"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "VILLAGE"
-            },
-            {
-              "type": "paragraph",
-              "text": "social time"
-            },
-            {
-              "type": "flow",
-              "text": "↓"
-            },
-            {
-              "type": "paragraph",
-              "text": "SHRINE"
-            },
-            {
-              "type": "paragraph",
-              "text": "ritual time"
-            }
-          ]
-        },
-        {
           "id": "memory-model",
           "title": "SOUND AND MEMORY",
           "blocks": [

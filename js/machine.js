@@ -254,7 +254,7 @@
       '<div class="home-archive-tools"><span>ARCHIVE</span><button type="button" data-home-action="temporal">CHRONOLOGY</button></div></div>';
     announce("JIHANKI home. Sound Lab, collection, memory map, search and archive chronology. " + collectionCount + " collected works. " + machineLine);
   }
-function showMessage(title, subtitle, footer) {
+  function showMessage(title, subtitle, footer) {
     const creditFeedback = title === "COIN ACCEPTED" ? "accepted" :
       title === "CREDIT LIMIT" ? "limit" : null;
     const feedbackAttribute = creditFeedback ? ' data-credit-feedback="' + creditFeedback + '"' : "";

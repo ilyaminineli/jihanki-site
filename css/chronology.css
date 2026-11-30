@@ -529,8 +529,6 @@
   }
 }
 
-
-/* Archive text stays readable at every size. */
 .temporal-now p,
 .temporal-locality>p,
 .temporal-echo>p {

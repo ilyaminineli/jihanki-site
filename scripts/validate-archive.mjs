@@ -1,8 +1,5 @@
 #!/usr/bin/env node
-/**
- * JIHANKI repository integrity check.
- * Uses only Node's standard library; no build dependencies are required.
- */
+/* JIHANKI repository integrity check. */
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import vm from "node:vm";

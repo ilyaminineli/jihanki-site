@@ -1,5 +1,4 @@
-/* Quiet, browser-local machine adaptation.
-   Stores aggregate interaction signals only; the Collection's Visit Trail is the sole visit-history list. */
+/* Quiet, browser-local machine adaptation */
 (function () {
   "use strict";
   const KEY = "jihanki.personality.v1";

@@ -1,4 +1,4 @@
-/* One quiet, archive-only field impression. No GPS or physical-visit claims. */
+/* One quiet, archive-only field impression. */
 (function () {
   const TRAIL_ID = "saiko-first-summit-2026-07-27";
   const trail = (window.JIHANKI_MAP?.trails || []).find(entry => entry.id === TRAIL_ID);
@@ -28,7 +28,6 @@
     if (entry.type === "memory-opened" && sourceIds.includes(entry.detail?.itemId)) check();
   });
 
-  // Existing local reading history counts as already encountered archive material.
   check();
   window.JIHANKI_FIELD_IMPRESSIONS = {
     check,

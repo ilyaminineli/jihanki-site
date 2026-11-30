@@ -1,4 +1,4 @@
-/* Geographic index from named archive records. Map positions are schematic, not surveyed coordinates. */
+/* Geographic index from named archive records */
 (function () {
   const PLACE_BY_ID = {
     "fuji-six-yokai-video": ["Mount Fuji", "Yamanashi", "Nojima Fujiyoshida Store"],
@@ -132,9 +132,9 @@
     "Osaka Castle": "Osaka-jo; one of the two castle visits confirmed by the traveller",
     "Ueno Castle (Iga-Ueno)": "Ueno Castle in Iga City, Mie Prefecture; a separate visit confirmed by the traveller",
     "Tokyo": "Urban expedition notes",
-"Ryugu Cave": "Expedition notes",
+    "Ryugu Cave": "Expedition notes",
     "Koyodai": "Expedition notes", "Haneda": "Arrival and departure records", "Shinjuku": "Urban expedition notes",
-"Shrine": "Ritual and Shrine project material",
+    "Shrine": "Ritual and Shrine project material",
     "Sheremetyevo": "Departure records", "Moscow": "Departure records", "Shrines": "Ritual observations",
 
     "Odawara Castle": "Castle confirmed in the illuminated moat and stone-rampart photographs",
@@ -156,7 +156,7 @@
     "CRYSTA Nagahori": "Underground shopping mall in Shinsaibashi, Osaka; photo identifies the South 5 elevator",
     "Shinsaibashi": "Osaka district context for the CRYSTA Nagahori elevator, underground parking and nearby urban photographs",
     "Satyam 1": "Site in the former Kamikuishiki Aum compound. addition_4 (1) shows the cleared field today; photo-127 records an earlier lookout. Separate from the Satyam No. 7 sarin-production plant.",
-    "Kamikuishiki": "Former village area now within Fujikawaguchiko; location of Aum Shinrikyo’s former multi-building compound at Fujigamine", 
+    "Kamikuishiki": "Former village area now within Fujikawaguchiko; location of Aum Shinrikyo’s former multi-building compound at Fujigamine",
     "Senbon Kitaoji": "Kyoto City Bus stop 千本北大路; named by the traveller and listed by Kyoto City Transport",
     "Kitaoji Shinmachi": "Kyoto bus-stop area 北大路新町; location remembered for the alcohol vending machine photograph",
     "Demachiyanagi–Sanjo–Otsu transit corridor": "Traveller-identified connecting passage / transit corridor context linking Demachiyanagi, Sanjo and Otsu; no exact camera station is assigned",

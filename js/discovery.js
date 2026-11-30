@@ -5,8 +5,8 @@
     const places = window.JIHANKI_GEOGRAPHY?.locations(item) || [];
     const documentText = window.JIHANKI_DOCUMENTS?.searchText(item.documentId) || "";
     return [item.title, item.description, item.group, item.author, item.date, item.type,
-      item.category, item.subtitle, item.context, ...(item.voices || []), ...(item.tags || []),
-      ...places, documentText].filter(Boolean).join(" ").toLowerCase();
+    item.category, item.subtitle, item.context, ...(item.voices || []), ...(item.tags || []),
+    ...places, documentText].filter(Boolean).join(" ").toLowerCase();
   }
   function search(query) {
     const words = String(query || "").trim().toLowerCase().split(/\s+/).filter(Boolean), all = window.JIHANKI_ARCHIVE || [];

@@ -1,14 +1,8 @@
 /* Schematic geography and archive network. */
 (function () {
   const esc = value => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
-  // Source: traveller-supplied japan.svg, copied to assets/maps/japan-prefectures.svg.
-  // Its geographic extent is linearly normalized to this portrait surface; this
-  // is a schematic SVG overlay, not a GIS reprojection or navigation track.
   const MAP_SURFACE = { width: 2800, height: 3305 };
   const GEO_VIEWBOX = { minLon: 123.658963, maxLon: 145.820743, minLat: 24.217586, maxLat: 45.523885 };
-  // Coordinates are WGS84 lat/lon. "site" entries are sourced place coordinates;
-  // "locality" entries are town/area anchors; "area" entries preserve uncertain
-  // archive locations without pretending to be exact photo GPS.
   const GEO_COORDS = {
     "Akihabara": [35.70189, 139.77437, "site"],
     "Aokigahara": [35.484, 138.653, "area"],
@@ -173,7 +167,6 @@
       .map(edge => ({ from: edge.from, to: edge.to, kind: edge.kind, label: edge.label }));
   }
 
-  /* Project WGS84 anchors onto the Japan SVG; declutter labels without moving markers. */
   function labelMetrics(name, count = 1) {
     const jp = subLabelFor(name) || name;
     const english = subLabelFor(name) ? name : "";

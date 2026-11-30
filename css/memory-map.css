@@ -398,8 +398,6 @@
   }
 }
 
-
-/* preserve the desktop map scale on touch screens; pan the clipped map instead. */
 .map-canvas {
   touch-action: none;
   cursor: grab;
@@ -434,7 +432,6 @@
   }
 }
 
-/* compact desktop label tiles, touch-sized numbered dots on phones. */
 .map-pan-layer .map-pin {
   display: grid;
   justify-items: center;
@@ -744,8 +741,6 @@
   }
 }
 
-
-/* Relationship types are visually distinct; photo links are not map geography. */
 .map-connections line {
   fill: none;
   stroke: rgba(215, 215, 215, .28);
@@ -878,8 +873,6 @@
   text-align: center;
 }
 
-
-/* Keep pin labels inside the viewport when schematic anchors touch map edges. */
 .map-pin-edge-left {
   transform: translate(0, -50%);
 }
@@ -912,8 +905,6 @@
   transform: translate(-100%, -100%);
 }
 
-
-/* Small-screen map safety: bound long place labels and anchor them inwards early. */
 .memory-map-panel .map-pin {
   width: fit-content;
   max-width: min(140px, 58vw);
@@ -922,7 +913,6 @@
   line-height: 1.2;
 }
 
-/* Keep Japanese names as mobile hit targets; retain English in aria and title. */
 .map-pin-mobile-label {
   display: none;
 }
@@ -1011,8 +1001,6 @@
   }
 }
 
-
-/* Japanese place markers; full names and counts remain in the lower index. */
 .memory-map-panel .map-canvas {
   height: min(64vh, 600px);
   min-height: 430px;
@@ -1235,7 +1223,6 @@
   }
 }
 
-
 /* Memory nodes. */
 .memory-map-panel .map-canvas {
   background: #050505;
@@ -1355,8 +1342,6 @@
   }
 }
 
-
-/* Zoom controls and map connections. */
 .memory-map-panel .map-canvas {
   background: #050505;
   isolation: isolate;
@@ -1898,8 +1883,6 @@
   }
 }
 
-
-/* precision legend and matching card outlines. */
 .memory-map-panel .map-legend .legend-precision-site {
   width: 6px;
   height: 6px;
@@ -1957,8 +1940,6 @@
   }
 }
 
-
-/* mobile pinch navigation and high-contrast geographic relationships. */
 .memory-map-panel .map-canvas {
   touch-action: none;
 }
@@ -2071,8 +2052,6 @@
   color: var(--jhk-text-strong, #eee);
 }
 
-
-/* Keep the full place register available without overwhelming the map. */
 .map-place-index {
   margin-top: 10px;
   border-top: 1px solid rgba(255, 255, 255, .12);
@@ -2116,8 +2095,6 @@
   padding: 5px 6px;
 }
 
-
-/* Keep decoration behind the prefecture map. */
 .memory-map-panel .map-canvas {
   background: #050505;
   background-image: none;

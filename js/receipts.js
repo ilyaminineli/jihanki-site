@@ -1,4 +1,4 @@
-/* Anonymous, browser-local purchase tickets. Codes are per-browser, not global IDs. */
+/* Anonymous, browser-local purchase tickets */
 (function () {
   const KEY = "jihanki.receipts.v1";
   const SEQ = "jihanki.receipt-sequence.v1";
