@@ -325,10 +325,15 @@
       const channelId = channel?.dataset.fieldChannel;
       if (!channelId) return;
       audio.addEventListener("ended", () => {
-        const generation = state.generation;
-        advance(scope, channelId, generation);
+        const channelState = state.channels.get(channelId);
+        if (!state.running || !channelState || !channelState.currentId) return;
+        advance(scope, channelId, channelState.generation);
       });
       audio.addEventListener("error", () => {
+        const channelState = state.channels.get(channelId);
+        const enabled = channel?.querySelector("[data-field-enabled]")?.checked;
+        if (!state.running || !enabled || !channelState ||
+          channelState.generation !== state.generation || !channelState.currentId) return;
         state.active.delete(channelId);
         state.failed.add(channelId);
         setCurrent(scope, channelId, "SOURCE ERROR");
