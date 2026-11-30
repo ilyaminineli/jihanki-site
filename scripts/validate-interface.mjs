@@ -320,7 +320,7 @@ requireText(archiveCss, /\.artifact-relations \.relation-copy strong\s*\{[^}]*fo
   "Related-record titles must use the display typeface while metadata remains terminal.");
 const fontStylesheets = [shellCss, screenCss, artifactCss, archiveCss, analogCss, chronologyCss, soundCss, mapCss, collectionCss, aokigaharaCss];
 const declaredFontTokens = new Set([...tokenCss.matchAll(/(--jhk-font-[\w-]+)\s*:/g)].map(match => match[1]));
-const referencedFontTokens = new Set(fontStylesheets.join("\n").match(/var\((--jhk-font-[\w-]+)/g)?.map(value => value.slice(4, -1)) || []);
+const referencedFontTokens = new Set(fontStylesheets.join("\n").match(/var\((--jhk-font-[\w-]+)/g)?.map(value => value.slice(4)) || []);
 for (const token of referencedFontTokens) {
   if (!declaredFontTokens.has(token)) issues.push("Undefined shared font token: " + token);
 }
