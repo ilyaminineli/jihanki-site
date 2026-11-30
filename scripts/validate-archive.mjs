@@ -196,22 +196,6 @@ const structuredDocumentIds = new Set();
 if (documentText) {
   try {
     const payload = JSON.parse(documentText);
-    const festivalDocumentForLinks = payload.documents.find(document => document.id === festivalEventId);
-    if (!festivalDocumentForLinks) {
-      report("Nagahama festival structured event document is missing.");
-    } else {
-      for (const id of [festivalEventId, "photo-179", "photo-180", "nagahama-vox-song_1", "nagahama-vox-song_2", "nagahama-vox-story"]) {
-        if (!(festivalDocumentForLinks.recordIds || []).includes(id)) {
-          report("Nagahama event document recordIds must include its exact event material: " + id);
-        }
-      }
-    }
-    const festivalSearchText = documentContext.window.JIHANKI_DOCUMENTS?.searchText?.(festivalEventId) || "";
-    if (!festivalSearchText.includes("nagahama furusato festival") ||
-        !festivalSearchText.includes("photo-179") || !festivalSearchText.includes("photo-180")) {
-      report("Nagahama event material must remain discoverable through the structured document full-text index.");
-    }
-
     if (payload.schemaVersion !== 1 || !Array.isArray(payload.documents)) {
       report("Structured documents must use schemaVersion 1 and contain a documents array.");
     } else {
@@ -569,6 +553,22 @@ if (documentText) {
         vm.runInContext(read("js/archive-documents.js"), documentContext, { filename: "js/archive-documents.js" });
         const loaded = await documentContext.window.JIHANKI_DOCUMENTS_READY;
         if (!loaded) report("Structured document runtime failed to load data/documents.json.");
+        const festivalDocumentForLinks = payload.documents.find(document => document.id === festivalEventId);
+    if (!festivalDocumentForLinks) {
+              report("Nagahama festival structured event document is missing.");
+            } else {
+          for (const id of [festivalEventId, "photo-179", "photo-180", "nagahama-vox-song_1", "nagahama-vox-song_2", "nagahama-vox-story"]) {
+            if (!(festivalDocumentForLinks.recordIds || []).includes(id)) {
+              report("Nagahama event document recordIds must include its exact event material: " + id);
+            }
+          }
+            }
+        const festivalSearchText = documentContext.window.JIHANKI_DOCUMENTS?.searchText?.(festivalEventId) || "";
+        if (!festivalSearchText.includes("nagahama furusato festival") ||
+            !festivalSearchText.includes("photo-179") || !festivalSearchText.includes("photo-180")) {
+              report("Nagahama event material must remain discoverable through the structured document full-text index.");
+            }
+
         const searchText = documentContext.window.JIHANKI_DOCUMENTS?.searchText;
         const renderDocument = documentContext.window.JIHANKI_DOCUMENTS?.render;
         if (documentContext.window.JIHANKI_DOCUMENTS?.get?.("archive-rotation")) report("Retired archive concept should not be exposed as a live document.");
