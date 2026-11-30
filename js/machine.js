@@ -252,7 +252,7 @@
     const soundLabel = soundMuted ? "SOUND / OFF" : "SOUND / ON";
     const machineLine = window.JIHANKI_QUIET_SIGNALS?.homeLine() || window.JIHANKI_PERSONALITY?.homeLine() || "SELECT A MEMORY";
     screen.innerHTML = '<div class="boot home-boot"><div class="home-wordmark-stack"><div class="boot-japanese">自販機</div><div class="boot-title">JIHANKI</div></div><div class="boot-loading">' + esc(machineLine) + '</div>' +
-      '<div class="home-primary"><button type="button" data-home-action="map">OPEN MEMORY MAP</button></div>' +
+      '<div class="home-primary"><button type="button" data-home-action="map">MEMORY MAP</button></div>' +
       '<div class="home-actions">' +
       '<button type="button" data-home-action="collection">COLLECTION / ' + collectionCount + '</button>' +
       '<button type="button" data-home-action="installation">SOUND LAB</button>' +

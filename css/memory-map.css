@@ -1751,8 +1751,6 @@
   }
 }
 
-
-/* Place anchors and memory hubs. */
 .memory-map-panel .map-pan-layer .map-pin-place-card {
   z-index: 4;
   min-width: 0;

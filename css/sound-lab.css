@@ -24,7 +24,7 @@
 
 .sound-section-kicker,
 .archive-work-kind,
-.archive-player-copy > span,
+.archive-player-copy>span,
 .archive-player-footer,
 .listening-room-kicker {
   color: var(--jhk-text-muted);
@@ -65,8 +65,6 @@
   color: var(--jhk-text-soft);
   font: 12px/1.55 var(--jhk-font-body);
 }
-
-/* The user chooses broad source families; the archive rotates the actual recordings. */
 
 .field-mix {
   display: grid;
@@ -149,12 +147,12 @@
   transition: transform .14s ease, background .14s ease;
 }
 
-.field-source-toggle input:checked + .field-source-switch::after {
+.field-source-toggle input:checked+.field-source-switch::after {
   transform: translateX(10px);
   background: var(--jhk-text-strong);
 }
 
-.field-source-toggle input:focus-visible + .field-source-switch {
+.field-source-toggle input:focus-visible+.field-source-switch {
   outline: 1px solid var(--jhk-text-strong);
   outline-offset: 3px;
 }
@@ -252,6 +250,7 @@
   .field-source-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+
   .field-source {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -263,7 +262,7 @@
   }
 }
 
-/* ARCHIVE LISTENING — a release shelf and one shared player, not another mixer. */
+/* ARCHIVE LISTENING */
 
 .listening-room {
   padding-top: 18px;
@@ -309,7 +308,7 @@
   gap: 8px;
 }
 
-.archive-player-footer > div {
+.archive-player-footer>div {
   display: flex;
   gap: 5px;
 }
@@ -390,7 +389,7 @@
 }
 
 .archive-work-actions button,
-.archive-work--session > button {
+.archive-work--session>button {
   min-height: 34px;
   padding: 6px 10px;
   border: 1px solid var(--jhk-line-strong);
@@ -484,7 +483,7 @@
   padding-top: 4px;
 }
 
-.archive-session-list > h3 {
+.archive-session-list>h3 {
   margin: 0;
   color: var(--jhk-text-muted);
   font: 10px var(--jhk-font-label);
@@ -507,21 +506,26 @@
   .field-mix-actions {
     grid-template-columns: minmax(0, 1fr) 60px 68px;
   }
+
   .field-layer-level {
     padding-left: 22px;
   }
+
   .archive-work-header {
     grid-template-columns: 76px minmax(0, 1fr);
     gap: 9px;
   }
+
   .listening-room-cover {
     width: 76px;
   }
+
   .archive-work--session {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
   }
-  .archive-work--session > button {
+
+  .archive-work--session>button {
     width: 100%;
   }
 }

@@ -7,7 +7,8 @@
    <title>FUJI SONIC PI — AOKIGAHARA PENTALOGY</title>
    <link rel="preconnect" href="https://fonts.googleapis.com">
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Zen+Antique&display=swap">
+   <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Zen+Antique&display=swap">
    <link rel="stylesheet" href="../../css/modular-style.css">
    <link rel="stylesheet" href="../../css/jihanki-analog.css">
    <link rel="stylesheet" href="../../css/aokigahara.css">
@@ -28,8 +29,11 @@
                alt="Aokigahara / Fuji Sonic Pi album cover">
             <figcaption>ALBUM COVER / JIHANKI RELEASE ARCHIVE</figcaption>
          </figure>
-         <p class="lead">A five-part ambient work made in Sonic Pi. It began with a recording in Aokigahara. We left a recorder in the forest while we walked away to explore. Listening back, we heard the place from somewhere we had not stood. That recording became the starting point.</p>
-         <div class="note">The places are real starting points. The connections between them, including the Kagura Machine, are part of the work’s fiction.</div>
+         <p class="lead">A five-part ambient work made in Sonic Pi. It began with a recording in Aokigahara. We left a
+            recorder in the forest while we walked away to explore. Listening back, we heard the place from somewhere we
+            had not stood. That recording became the starting point.</p>
+         <div class="note">The places are real starting points. The connections between them, including the Kagura
+            Machine, are part of the work’s fiction.</div>
          <div class="meta">
             <div>
                <div class="label">status</div>
@@ -53,33 +57,46 @@
          <div class="module-header">
             <h2 class="module-title">01 / PROJECT STATEMENT</h2><span class="module-index">ORIGIN / CONCEPT</span>
          </div>
-         <p class="lead">The five parts are Fujisan, Aokigahara, Saiko, Village and Shrine. They take their names and starting points from places and settings around Mount Fuji, but they do not try to recreate those places literally. The places are real; the links between them and the Kagura Machine belong to the work.</p>
-          <p class="lead">The patches run at different speeds, share a few controls and can leave fragments for one another to pick up. When a fragment returns, it may have changed. As the performance continues, the processes become less active and the remaining sounds gradually disappear.</p>
-          <p class="lead">We are more interested in what happens to a sound after it has been recorded, stored, repeated and changed than in reproducing the forest itself.</p>
-          <div class="note">These terms describe the Sonic Pi patches. They do not model the forest.</div>
+         <p class="lead">The five parts are Fujisan, Aokigahara, Saiko, Village and Shrine. They take their names and
+            starting points from places and settings around Mount Fuji, but they do not try to recreate those places
+            literally. The places are real; the links between them and the Kagura Machine belong to the work.</p>
+         <p class="lead">The patches run at different speeds, share a few controls and can leave fragments for one
+            another to pick up. When a fragment returns, it may have changed. As the performance continues, the
+            processes become less active and the remaining sounds gradually disappear.</p>
+         <p class="lead">We are more interested in what happens to a sound after it has been recorded, stored, repeated
+            and changed than in reproducing the forest itself.</p>
+         <div class="note">These terms describe the Sonic Pi patches. They do not model the forest.</div>
       </section>
       <section class="section" id="architecture">
          <div class="module-header">
             <h2 class="module-title">02 / HOW THE MUSIC RUNS</h2><span class="module-index">PATCHES / INTERACTION</span>
          </div>
-         <p class="lead">The patches do not follow a fixed order. Each keeps running at its own pace, checking the current values before deciding whether to make a sound. One process can leave a fragment behind or change a shared value; another may respond to it later.</p>
-          <p class="lead">Sounds can return after a while, but not always in the same shape. As the conditions change, new events become less frequent. Eventually only a few traces remain, and those fade too.</p>
-            
-          <h3>EVENT MODEL</h3>
-         <p class="lead">A patch checks the current state, waits for its own time interval and then decides whether an event should happen. If it does, the sound or fragment can be stored, changed or passed to another process. The patch updates its values and continues.</p>
+         <p class="lead">The patches do not follow a fixed order. Each keeps running at its own pace, checking the
+            current values before deciding whether to make a sound. One process can leave a fragment behind or change a
+            shared value; another may respond to it later.</p>
+         <p class="lead">Sounds can return after a while, but not always in the same shape. As the conditions change,
+            new events become less frequent. Eventually only a few traces remain, and those fade too.</p>
+
+         <h3>EVENT MODEL</h3>
+         <p class="lead">A patch checks the current state, waits for its own time interval and then decides whether an
+            event should happen. If it does, the sound or fragment can be stored, changed or passed to another process.
+            The patch updates its values and continues.</p>
       </section>
       <section class="section" id="environments">
          <div class="module-header">
-            <h2 class="module-title">03 / THE FIVE ENVIRONMENTS</h2><span class="module-index">FUJISAN / AOKIGAHARA / SAIKO / VILLAGE / SHRINE</span>
+            <h2 class="module-title">03 / THE FIVE ENVIRONMENTS</h2><span class="module-index">FUJISAN / AOKIGAHARA /
+               SAIKO / VILLAGE / SHRINE</span>
          </div>
-         <p class="lead">Each part begins with a place or setting around Mount Fuji. We use a different idea of time or human presence for each one; some of the links between places are fictional.</p>
+         <p class="lead">Each part begins with a place or setting around Mount Fuji. We use a different idea of time or
+            human presence for each one; some of the links between places are fictional.</p>
          <div class="grid5" id="environment-grid"></div>
       </section>
       <section class="section" id="state">
          <div class="module-header">
             <h2 class="module-title">04 / SHARED STATE</h2><span class="module-index">PARAMETERS / DYNAMICS</span>
          </div>
-         <p class="lead">These controls describe one possible state of the patches. They are values used by the music, not readings from the forest or the lake.</p>
+         <p class="lead">These controls describe one possible state of the patches. They are values used by the music,
+            not readings from the forest or the lake.</p>
          <div class="state" id="state-grid"></div>
          <div class="table-wrap" style="margin-top:25px">
             <table class="table">
@@ -130,15 +147,19 @@
          <div class="module-header">
             <h2 class="module-title">05 / MEMORY</h2><span class="module-index">PERSISTENCE / MUTATION</span>
          </div>
-         <p class="lead">Some patches can keep a fragment after it has played. When it returns, it may be quieter, stretched, shifted or incomplete; the altered version can be stored again. The same event does not have to come back in the same form.</p>
+         <p class="lead">Some patches can keep a fragment after it has played. When it returns, it may be quieter,
+            stretched, shifted or incomplete; the altered version can be stored again. The same event does not have to
+            come back in the same form.</p>
          <h3>HOW CHANCE WORKS</h3>
-         <p class="lead">Each patch uses chance within its own rules. An event can change the conditions for the next one, so the music can develop without following a fixed arrangement.</p>
+         <p class="lead">Each patch uses chance within its own rules. An event can change the conditions for the next
+            one, so the music can develop without following a fixed arrangement.</p>
       </section>
       <section class="section" id="dissolution">
          <div class="module-header">
             <h2 class="module-title">06 / DISSOLUTION</h2><span class="module-index">DECAY / FORGETTING</span>
          </div>
-         <p class="lead">We did not want the performance to stop at a single command. In the ending section, the conditions that allow the patches to make new sounds gradually change.</p>
+         <p class="lead">We did not want the performance to stop at a single command. In the ending section, the
+            conditions that allow the patches to make new sounds gradually change.</p>
          <div class="dissolve">
             <div>ACTIVE</div>
             <div>UNSTABLE</div>
@@ -147,7 +168,8 @@
             <div>RESIDUE</div>
             <div>SILENCE</div>
          </div>
-         <p class="lead" style="margin-top:20px">As the patches lose activity, new sounds become rarer. High-frequency details disappear first; drones and reverberation can continue for longer, then fade.</p>
+         <p class="lead" style="margin-top:20px">As the patches lose activity, new sounds become rarer. High-frequency
+            details disappear first; drones and reverberation can continue for longer, then fade.</p>
       </section>
       <section class="section">
          <div class="module-header">
@@ -203,7 +225,8 @@
          <div class="module-header">
             <h2 class="module-title">08 / PUBLIC RENDERS</h2><span class="module-index">AUDIO / ARCHIVE</span>
          </div>
-         <p class="lead">Four environments currently have public audio renders: Fujisan, Aokigahara, Saiko and Village. Shrine is the fifth part of the album, but its render is not ready yet.</p>
+         <p class="lead">Four environments currently have public audio renders: Fujisan, Aokigahara, Saiko and Village.
+            Shrine is the fifth part of the album, but its render is not ready yet.</p>
          <div class="audio-list" id="audio-list"></div>
       </section>
       <footer class="footer">

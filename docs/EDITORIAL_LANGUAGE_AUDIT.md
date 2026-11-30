@@ -9,6 +9,7 @@
 The aim is not to make JIHANKI sound more literary, more academic or more “human” by adding personality everywhere. It is to let the actual material carry the writing.
 
 Prefer:
+
 - What is visibly in a photograph, what happened, where it happened, who made the work, what can be heard, and what the source actually says.
 - First-person plural statements when they reflect our shared recollection or artistic interpretation.
 - Short, plain captions for catalogue entries.
@@ -16,6 +17,7 @@ Prefer:
 - The vending-machine voice only in machine UI, receipts, service messages and intentional fiction.
 
 Avoid:
+
 - A symbolic interpretation appended to every photograph.
 - A paragraph that says an event is meaningful without saying what happened.
 - Repeated “not X, but Y” framing when a direct statement would do.
@@ -32,7 +34,7 @@ The Wikipedia guide itself warns that these are potential signs, not proof; the 
 This is the highest-priority content file. It contains long-form travel chapters, project statements, research notes and several layers of older material. It is also where the site most often slips into abstract summary language.
 
 | Current wording / heading | Why it feels generic | Direction to take |
-|---|---|---|
+| --- | --- | --- |
 | `Possible themes` (repeated across several expedition documents) | Reads like a planning prompt or LLM analysis heading, not a finished archive entry. | Replace with a heading drawn from the actual place or object: “Vending machines at night”, “Roadside shrines”, “The cave spring”, “Shop signs and Teto goods”. Where the list is private analysis, remove the heading from the public view. |
 | `Possible theme` | Same issue, singular. The hedge is doing no useful work as a title. | Name the subject, or omit the heading. |
 | `Observations` (several records) | Too broad to distinguish a personal impression, factual note or field report. | Use “What I noticed”, “On the walk to…”, “At the station”, or a concrete subject heading. Do not mechanically replace every instance with the same phrase. |
@@ -70,7 +72,7 @@ This is the highest-priority content file. It contains long-form travel chapters
 Captions should normally identify what is in frame and any confirmed context. A visitor can decide what it means.
 
 | Current wording | Why it feels generic | Suggested direction |
-|---|---|---|
+| --- | --- | --- |
 | `A fragmented music video… It is not a travel diary; the real places become part of an imagined landscape of memory.` | Ends with an abstract thesis after already describing the footage and lyrics. | “A music video assembled from footage around Mount Fuji, the Fuji Five Lakes, Aokigahara and Lake Saiko. Cedar paths, roads, caves, shrines and vending machines appear alongside field recordings and three UTAU voices. The lyrics return to lost names, old prayers and voices on the mountain.” |
 | `The photograph is kept as a night-drive memory rather than assigned to a named route.` | Explains cataloguing policy, not the photograph. | “A narrow road disappears between the trees at night. The route has not been identified.” |
 | `…so it remains a visual record rather than a named shrine or monument.` | “Visual record” is filler. | “A small stone marker stands beneath a tree. The inscription is too blurred to read.” |
@@ -87,7 +89,7 @@ Captions should normally identify what is in frame and any confirmed context. A 
 This file contains several conspicuously overwritten descriptions. It deserves a dedicated creative-writing pass, not a mechanical trim.
 
 | Current wording | Concern | Suggested direction |
-|---|---|---|
+| --- | --- | --- |
 | `The visuals are created using the digital collage technique… creating the sensation of piecing together scattered fragments of memory.` | Explains the technique, then explains its symbolic effect in generic language. | “The video layers old newspaper clippings, footprints and photographs of crimson higanbana (spider lilies) into a moving collage.” |
 | `This is an audiovisual exploration of the memory of walls. The mica in the concrete absorbs the vibrations of decades…` | “Audiovisual exploration” is generic; the mica sentence invents a physical metaphor unless it is clearly the artist’s stated fiction. | “A piece about the sounds that seem to linger in old walls: footsteps, coins at a toll booth and a courier’s bicycle.” Keep decade/date details only if they belong to the artwork’s own text. |
 | `…it’s not a special effect, but the archives of the past coming to the surface.` | Strong “not X but Y” construction, and “archives of the past” is inflated. | “When the figure doubles, the image suggests an earlier version of the room appearing over the present one.” Or use a plain production description if that is what the video shows. |
@@ -98,7 +100,7 @@ This file contains several conspicuously overwritten descriptions. It deserves a
 The current Aokigahara prose is already much stronger than the earlier “SYSTEM FLOW” copy. Do not revert to abstract process diagrams. A few repeated explanatory moves can still be tightened.
 
 | Current wording | Concern | Suggested direction |
-|---|---|---|
+| --- | --- | --- |
 | `FIVE PLACES / FIVE IDEAS` | “Five ideas” is generic and does not identify the places. | “FUJISAN / AOKIGAHARA / SAIKO / VILLAGE / SHRINE”. |
 | `The five environments… They are not sound portraits: each takes a different idea of time and human presence as its starting point…` | Defensive “not sound portraits” framing. | “Each part starts from a place near Mount Fuji and a different sense of time or human presence. Some of the links between the places are fictional.” |
 | `WHY IT IS NOT SIMPLY RANDOM` | Defensive section title. | “HOW CHANCE WORKS” or “CHANCE AND RECALL”. |
@@ -125,7 +127,7 @@ Preserve exact uncertainty statements about unknown trailheads, unidentified loc
 These phrases are not automatically wrong. Some are part of the vending-machine fiction and give the interface a consistent voice. Review them as a group rather than replacing them globally.
 
 | File | Current wording | Recommendation |
-|---|---|---|
+| --- | --- | --- |
 | `js/receipts.js` | `MEMORY PRESERVED.` | Keep only if the receipt should sound like the machine has archived the item. Otherwise “ITEM RECORDED” is more direct. |
 | `js/inventory.js` | `THIS MEMORY IS BEING PREPARED.`, `THIS MEMORY IS PRESERVED, BUT NOT IN CIRCULATION.`, `MEMORY AVAILABLE.` | “Memory” is on-theme, but repetition makes every transaction sound the same. Use stock language for ordinary states: “RESTOCKING”, “OUT OF STOCK”, “ARCHIVED / NOT FOR DISPENSING”. |
 | `js/anomalies.js` | `UNREGISTERED MEMORY DETECTED`, `THE MACHINE REMEMBERS`, `RECORD PRESERVED AS FRAGMENT` | Keep as rare anomaly messages. They work better when used sparingly. |

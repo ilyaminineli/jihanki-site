@@ -374,7 +374,7 @@
   --jhk-export-dark-rule: var(--jhk-color-gray-85);
 }
 
-/* Global type defaults: English uses VT323; Japanese glyphs fall through to Zen Antique. */
+/* Global type defaults */
 html,
 body {
   font-family: var(--jhk-font-reading);
