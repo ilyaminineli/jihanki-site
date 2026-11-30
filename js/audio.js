@@ -51,7 +51,8 @@
   });
 
   function targetVolume() {
-    if (muted || activeMedia.size > 0 || panelSuppression.size > 0) return 0;
+    if (muted || activeMedia.size > 0) return 0;
+    if (panelSuppression.size > 0) return 0;
     const profile = PROFILES[machineState] || PROFILES.idle;
     return profile.volume * (manualDuck ? 0.28 : 1);
   }
