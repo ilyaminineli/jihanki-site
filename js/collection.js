@@ -3,14 +3,14 @@
   const KEY = "jihanki.collection.v1", OBJECTS_KEY = "jihanki.collectibles.v1";
   let memory = [], objectMemory = [], storageAvailable = true;
   const STAMPS = {
-    video: "MOVING IMAGE / ARCHIVE", photo: "LIGHT TRACE / ARCHIVE", utau: "VOICE TRACE / ARCHIVE",
-    text: "PAPER TRACE / ARCHIVE", notes: "FIELD NOTE / ARCHIVE", music: "SOUND OBJECT / ARCHIVE",
-    sound: "FIELD SOUND / ARCHIVE", performance: "GESTURE / ARCHIVE"
+    video: "VIDEO / ARCHIVE", photo: "PHOTO / ARCHIVE", utau: "UTAU / ARCHIVE",
+    text: "DOCUMENT / ARCHIVE", notes: "FIELD NOTE / ARCHIVE", music: "MUSIC / ARCHIVE",
+    sound: "SOUND / ARCHIVE", performance: "PERFORMANCE / ARCHIVE"
   };
   const LINES = [
-    "A place remains after the journey.", "This fragment was returned by the machine.",
-    "The archive remembers imperfectly.", "A small object from a larger memory.",
-    "Nothing here is quite finished.", "The signal survived the distance."
+    "ISSUED BY THE JIHANKI MACHINE.", "ADDED TO YOUR LOCAL COLLECTION.",
+    "ONE ITEM FROM THE JIHANKI ARCHIVE.", "COLLECTED THROUGH THE PICK-UP SLOT.",
+    "KEEP THIS WITH YOUR OTHER RECORDS.", "FILED UNDER ITS ORIGINAL ARCHIVE DATE."
   ];
   const esc = value => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
   function read() { try { const raw = localStorage.getItem(KEY); if (raw == null) return memory.slice(); const parsed = JSON.parse(raw); return Array.isArray(parsed) ? parsed : []; } catch (_) { storageAvailable = false; return memory.slice(); } }
@@ -24,8 +24,8 @@
     const code = receipt?.code || ("LOCAL-" + Date.now().toString(36).toUpperCase());
     const hash = Array.from(code).reduce((value, char) => (value * 31 + char.charCodeAt(0)) >>> 0, 7);
     return {
-      id: "OBJ-" + code, archiveId: item.id, receiptCode: receipt?.code || "", title: item.title || "UNTITLED MEMORY",
-      category, stamp: STAMPS[category] || "ARCHIVE FRAGMENT", inscription: LINES[hash % LINES.length],
+      id: "OBJ-" + code, archiveId: item.id, receiptCode: receipt?.code || "", title: item.title || "UNTITLED ITEM",
+      category, stamp: STAMPS[category] || "ARCHIVE ITEM", inscription: LINES[hash % LINES.length],
       serial: String(hash % 9999).padStart(4, "0"), createdAt: new Date().toISOString(), archiveDate: item.date || "UNDATED"
     };
   }
@@ -43,7 +43,7 @@
     const object = {
       id, archiveId, receiptCode: "", title, category: "field-impression",
       stamp: String(definition.stamp || "FIELD IMPRESSION").slice(0, 100),
-      inscription: String(definition.inscription || "A fragment encountered in the archive.").slice(0, 240),
+      inscription: String(definition.inscription || "A record from the JIHANKI archive.").slice(0, 240),
       serial: String(definition.serial || "LOCAL FIELD").slice(0, 40),
       createdAt: new Date().toISOString(), archiveDate: String(definition.archiveDate || "UNDATED").slice(0, 40),
       kind, sourceIds
@@ -79,10 +79,10 @@
   function objectFor(archiveId, receiptCode) { const list = objects(); return (receiptCode && list.find(object => object.receiptCode === receiptCode)) || list.find(object => object.archiveId === archiveId) || null; }
   function objectMarkup(archiveId, receiptCode) {
     const object = objectFor(archiveId, receiptCode); if (!object) return "";
-    return '<section class="collectible-object" aria-label="Collected memory object"><div class="collectible-top"><span>自販機 / JIHANKI</span><span>' + esc(object.stamp) + '</span></div>' +
+    return '<section class="collectible-object" aria-label="Collected archive item"><div class="collectible-top"><span>自販機 / JIHANKI</span><span>' + esc(object.stamp) + '</span></div>' +
       '<div class="collectible-title">' + esc(object.title) + '</div><div class="collectible-inscription">“' + esc(object.inscription) + '”</div>' +
       '<div class="collectible-bottom"><span>ARCHIVE ' + esc(object.archiveDate) + '</span><strong>NO. ' + esc(object.serial) + '</strong></div>' +
-      '<button type="button" data-collectible-download="' + esc(object.id) + '">SAVE MEMORY OBJECT</button></section>';
+      '<button type="button" data-collectible-download="' + esc(object.id) + '">SAVE COLLECTIBLE</button></section>';
   }
   function downloadObject(id) {
     const object = objects().find(entry => entry.id === id); if (!object) return false;
@@ -139,7 +139,7 @@
       if (seen.has(object.id)) return;
       mergedObjects.push({
         id: object.id, archiveId: object.archiveId, receiptCode: String(object.receiptCode || ""), title: object.title,
-        category: String(object.category || "archive"), stamp: String(object.stamp || "ARCHIVE FRAGMENT"), inscription: String(object.inscription || ""),
+        category: String(object.category || "archive"), stamp: String(object.stamp || "ARCHIVE ITEM"), inscription: String(object.inscription || ""),
         serial: String(object.serial || "0000"), createdAt: String(object.createdAt || new Date().toISOString()), archiveDate: String(object.archiveDate || "UNDATED"),
         ...(object.kind === "field-impression" ? { kind: "field-impression", sourceIds: Array.isArray(object.sourceIds) ? object.sourceIds.filter(id => typeof id === "string").slice(0, 20) : [] } : {})
       });
