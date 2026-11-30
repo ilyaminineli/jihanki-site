@@ -34,6 +34,7 @@
   const activeMedia = new Set();
   const boundMedia = new WeakSet();
   const panelSuppression = new Set();
+  const panelSuppression = new Set();
 
   try { muted = localStorage.getItem(MUTE_KEY) === "1"; } catch (_) { }
   loop.src = fallback ? SOUND.loopFallback : SOUND.loop;
@@ -146,7 +147,7 @@
       return { state: machineState, muted, foregroundCount: activeMedia.size, targetVolume: targetVolume() };
     },
     toggleMute, isMuted() { return muted; },
-    duck, clearMedia, sfx, bindMedia, suppressForPanel,
+    duck, clearMedia, sfx, bindMedia, suppressForPanel, suppressForPanel,
     stop() { loop.pause(); requested = false; }
   };
   document.addEventListener("pointerdown", start, { passive: true, once: true });
