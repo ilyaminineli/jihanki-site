@@ -757,8 +757,11 @@ video[controls]:focus-visible,
 .exploration-heading h1 {
   margin: 6px 0 0;
   color: var(--jhk-text-strong);
-  font: 400 17px/1.2 var(--jhk-font-display);
+  font-family: var(--jhk-font-display);
+  font-size: 17px;
+  line-height: 1.2;
   letter-spacing: .12em;
+  font-weight: 400;
   font-synthesis: none;
 }
 
