@@ -128,14 +128,22 @@ These phrases are not automatically wrong. Some are part of the vending-machine 
 
 | File | Current wording | Recommendation |
 | --- | --- | --- |
-| `js/receipts.js` | `MEMORY PRESERVED.` | Keep only if the receipt should sound like the machine has archived the item. Otherwise “ITEM RECORDED” is more direct. |
-| `js/inventory.js` | `THIS MEMORY IS BEING PREPARED.`, `THIS MEMORY IS PRESERVED, BUT NOT IN CIRCULATION.`, `MEMORY AVAILABLE.` | “Memory” is on-theme, but repetition makes every transaction sound the same. Use stock language for ordinary states: “RESTOCKING”, “OUT OF STOCK”, “ARCHIVED / NOT FOR DISPENSING”. |
-| `js/anomalies.js` | `UNREGISTERED MEMORY DETECTED`, `THE MACHINE REMEMBERS`, `RECORD PRESERVED AS FRAGMENT` | Keep as rare anomaly messages. They work better when used sparingly. |
-| `js/machine.js` | `PLEASE WAIT FOR THE CURRENT MEMORY`, `MEMORY NOT IN CIRCULATION`, `THIS RECORD IS PRESERVED ONLY` | Use ordinary transaction language for errors and stock states. Let the machine become uncanny only in anomaly states. |
-| `js/maintenance.js` | `FEATURED FRAGMENTS`, `RESIDUE`, `ROTATION CHANGES THE SURFACE, NEVER THE MASTER ARCHIVE.` | Internal service mode can keep technical machine language. The final sentence is a slogan; consider “Rotation does not alter the source records.” |
-| `js/personality.js` | `NIGHT CIRCUIT / MEMORY SIGNALS ACTIVE` | Good as a rare personality line. Avoid using “memory” in every ambient status. |
-| `js/memory-traces.js` | `An earlier view, the visit with Koba-san, and a later view of the clearing. Three fragments connected by the archive.` | “Three fragments connected by the archive” is vague. Try: “A photograph from before the visit, the 3 August visit with Koba-san, and a later photograph of the clearing.” |
-| `js/relationships.js` | Relationship labels such as `POSSIBLE SAME VIEWPOINT` | Keep uncertainty where meaningful. Prefer “MAY BE THE SAME VIEWPOINT” only where two images are genuinely being compared; otherwise explain what prompted the link. |
+| `js/receipts.js` | `ITEM DISPENSED.` | Use a literal transaction confirmation on the receipt. Keep `MEMORY ARCHIVE` as the installation identity. |
+| `js/inventory.js` | `RESTOCKING IN PROGRESS`, `OUT OF STOCK`, `NOT AVAILABLE FOR DISPENSING`, `IN STOCK` | Stock states now use normal vending-machine language. The category names and archive concept remain separate. |
+| `js/anomalies.js` | `UNREGISTERED MEMORY DETECTED`, `THE MACHINE REMEMBERS`, `RECORD PRESERVED AS FRAGMENT` | Keep these as rare anomaly messages. Their uncanny wording is intentional and works because it is not used for ordinary transactions. |
+| `js/machine.js` | Purchase, stock, loading and error messages | Use `ITEM`, `RECORD` and `TRANSACTION` for ordinary operations. Keep `MEMORY MAP`, `MEMORY ARCHIVE`, `MEMORY ARCHAEOLOGY` and the physical `MEMORY / PICK UP` control as established installation language. |
+| `js/maintenance.js` | `CURRENT ITEMS`, `PREVIOUS CYCLE ITEMS`, `ITEMS ROTATED OUT` | Service mode should describe the actual stock rotation. The internal `residue` state remains unchanged in code. |
+| `js/collection.js` | Collectible-object stamps and inscriptions | Replace abstract generated aphorisms with brief statements about issue, collection and filing. Keep `memory-trace` as the named curated feature. |
+| `js/personality.js` | `NIGHT CIRCUIT / MEMORY SIGNALS ACTIVE` | Keep as a rare personality line. The machine can still speak strangely when it is meant to. |
+| `js/quiet-signals.js` | `THE CLEARING REMAINS / NO FURTHER DETAILS AVAILABLE` | Keep as the single curated Satyam 1 signal. It is specific to that trace, not general stock or navigation copy. |
+| `js/memory-traces.js` | `MEMORY TRACE / SATYAM 1` and its trace title | Keep: this is a deliberately named, curated object with source records and a defined trigger. |
+
+The UI vocabulary is now divided by purpose:
+
+- **Installation identity:** keep “MEMORY ARCHIVE”, “MEMORY MAP”, “MEMORY ARCHAEOLOGY” and the physical “MEMORY / PICK UP” control.
+- **Ordinary operations:** use “item”, “record”, “transaction”, “in stock”, “out of stock” and “not available for dispensing”.
+- **Deliberate fiction:** keep “THE MACHINE REMEMBERS” and the rare anomaly / Satyam 1 signal language. Do not use those lines for routine errors.
+- **Implementation vocabulary:** do not rename event types such as `memory-opened` or `memory-dispensed`, object kinds such as `memory-trace`, storage keys, CSS selectors or archive IDs as part of copy editing.
 
 Do not rename code identifiers, event names, schema values or CSS selectors as part of a copy edit unless every reference has been audited. Examples include `memory-opened`, `memory-dispensed`, `memory-trace`, `project-dossier`, and `possible-same-viewpoint`. These are implementation vocabulary, not reader-facing prose.
 
