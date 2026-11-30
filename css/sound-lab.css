@@ -33,7 +33,13 @@
   gap: 12px;
   color: var(--jhk-text);
 }
-.sound-installation h2, .listening-room h2 {
+.sound-installation h2 {
+  margin: 0;
+  color: var(--jhk-text-strong);
+  font: 400 21px/1.15 var(--jhk-font-label);
+  letter-spacing: .025em;
+}
+.listening-room h2 {
   margin: 0;
   color: var(--jhk-text-strong);
   font: 400 21px/1.15 var(--jhk-font-label);
