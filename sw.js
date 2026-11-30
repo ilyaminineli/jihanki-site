@@ -1,7 +1,7 @@
 // Bump both cache namespaces when the app shell changes so existing visitors do not
 // receive stale runtime assets after the next service-worker update.
-const SHELL_CACHE = "jihanki-shell-v44";
-const RUNTIME_CACHE = "jihanki-runtime-v44";
+const SHELL_CACHE = "jihanki-shell-v45";
+const RUNTIME_CACHE = "jihanki-runtime-v45";
 const SHELL = [
   "./", "./index.html", "./css/machine-shell.css", "./assets/jihanki_main.png", "./assets/placeholder.png", "./css/archive-system.css", "./css/jihanki-analog.css", "./css/chronology.css", "./css/sound-lab.css", "./css/memory-map.css", "./css/collection.css",
   "./data/archive.js", "./data/documents.json", "./js/archive-documents.js", "./js/categories.js", "./js/events.js", "./js/inventory.js", "./js/relationships.js",
@@ -11,7 +11,6 @@ const SHELL = [
   "./css/modular-style.css",
   "./css/machine-screen.css",
   "./css/artifact.css",
-  "./css/archive-documents.css"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(SHELL_CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
