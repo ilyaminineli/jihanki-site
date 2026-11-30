@@ -450,8 +450,22 @@ for (const [selector, label] of [
 }
 requireText(mediaRecordCss, /\.media-record-description p\s*\{[^}]*var\(--jhk-font-body\)/s,
   "Media descriptions must use the shared digital reading font.");
-requireText(mediaRecordCss, /\.media-record-player--audio\s*\{[^}]*color-scheme:\s*dark/s,
-  "Audio controls must use the dark native playback scheme.");
+requireText(mediaRecordCss, /\.media-record-controls\s*\{[^}]*display:\s*grid/s,
+  "Audio and video must use the shared custom control surface.");
+requireText(mediaRecordCss, /\.media-record-control\s*\{[^}]*border-radius:\s*0[^}]*var\(--jhk-font-label\)/s,
+  "Playback buttons must use square JIHANKI controls and VT323 labels.");
+requireText(mediaRecordCss, /\.media-record-range::-webkit-slider-runnable-track\s*\{[^}]*height:\s*2px[^}]*border-radius:\s*0/s,
+  "Playback seeking must use a thin, square-edged CRT progress rail.");
+requireText(mediaRecordCss, /\.media-record-range::-moz-range-thumb\s*\{[^}]*border-radius:\s*0/s,
+  "Firefox playback range handles must remain square.");
+requireText(mediaRecord, /data-media-play/,"Custom playback must expose a play/pause control.");
+requireText(mediaRecord, /data-media-seek/,"Custom playback must expose an accessible seek control.");
+requireText(mediaRecord, /data-media-volume/,"Custom playback must expose an accessible volume control.");
+requireText(mediaRecord, /data-media-fullscreen/,"Video playback must expose a fullscreen control.");
+requireText(mediaRecord, /media\.removeAttribute\("controls"\)/,
+  "The browser-native control bar must be removed after custom controls are bound.");
+requireText(mediaRecord, /media\.addEventListener\("timeupdate"/,
+  "Custom playback time and seek position must follow native media events.");
 requireText(mediaRecord, /window\.JIHANKI_MEDIA_RECORD\s*=\s*Object\.freeze\(\{ render, bind, mediaKind \}\)/,
   "Audio and video records must share the media-record renderer.");
 requireText(machine, /window\.JIHANKI_MEDIA_RECORD\?\.render\(item\)/,
