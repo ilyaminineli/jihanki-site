@@ -55,7 +55,7 @@
     z-index: 20;
     overflow: hidden;
     color: var(--jhk-color-gray-220-a-8400);
-    font-family: var(--jhk-font-mono);
+    font-family: var(--jhk-font-reading);
 }
 
 /* START SCREEN  */
@@ -210,4 +210,29 @@
     margin-top: 3px;
     opacity: .40;
     font-size: 6px;
+}
+
+/* All CRT copy is digital. Japanese glyphs use the dedicated Japanese stack. */
+#screen-content .boot-title,
+#screen-content .boot-subtitle,
+#screen-content .boot-loading,
+#screen-content .archive,
+#screen-content .archive-item,
+#screen-content .archive-title,
+#screen-content .archive-status {
+    font-family: var(--jhk-font-reading);
+}
+
+#screen-content .boot-japanese {
+    font-family: var(--jhk-font-japanese);
+}
+
+#screen-content button,
+#screen-content input,
+#screen-content select,
+#screen-content textarea,
+#screen-content .home-primary button,
+#screen-content .home-boot .home-actions button,
+#screen-content .home-archive-tools button {
+    font-family: var(--jhk-font-label);
 }
