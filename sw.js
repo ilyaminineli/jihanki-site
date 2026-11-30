@@ -1,9 +1,9 @@
 // Bump both cache namespaces when the app shell changes so existing visitors do not
 // receive stale runtime assets after the next service-worker update.
-const SHELL_CACHE = "jihanki-shell-v46";
-const RUNTIME_CACHE = "jihanki-runtime-v46";
+const SHELL_CACHE = "jihanki-shell-v47";
+const RUNTIME_CACHE = "jihanki-runtime-v47";
 const SHELL = [
-  "./", "./index.html", "./css/machine-shell.css", "./assets/jihanki_main.png", "./assets/placeholder.png", "./css/archive-system.css", "./css/jihanki-analog.css",
+  "./", "./index.html", "./css/machine-shell.css", "./assets/jihanki_main.png", "./assets/placeholder.png", "./css/archive-system.css", "./css/jihanki-analog.css", "./css/collection.css", "./css/chronology.css", "./css/memory-map.css", "./css/sound-lab.css", "./css/aokigahara.css",
   "./data/archive.js", "./data/documents.json", "./js/archive-documents.js", "./js/categories.js", "./js/events.js", "./js/inventory.js", "./js/relationships.js",
   "./js/geography.js", "./js/temporal.js", "./js/receipts.js", "./js/collection.js", "./js/museum.js", "./js/audio.js",
   "./js/markdown.js", "./js/maintenance.js", "./js/anomalies.js", "./js/video.js", "./js/personality.js",
