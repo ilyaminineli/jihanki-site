@@ -2995,12 +2995,8 @@ const ARCHIVE = {
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (7).jpg",
       "description": "Fireworks at the Nagahama Furusato Festival on 15 August 2026, on the Lake Kawaguchi shore.",
       "metadata": {
-        "locations": [
-          "Nagahama",
-          "Lake Kawaguchi",
-          "Fujikawaguchiko",
-          "Yamanashi"
-        ],
+        "eventId": "event-2026-08-15-nagahama-furusato-festival",
+        "locations": ["Nagahama"],
         "related": [
           "photo-180",
           "event-2026-08-15-nagahama-furusato-festival"
@@ -3017,12 +3013,8 @@ const ARCHIVE = {
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (8).jpg",
       "description": "Second frame from the Nagahama Furusato Festival on 15 August 2026. The first fireworks frame is linked in the related records; both photographs were taken at this event.",
       "metadata": {
-        "locations": [
-          "Nagahama",
-          "Lake Kawaguchi",
-          "Fujikawaguchiko",
-          "Yamanashi"
-        ],
+        "eventId": "event-2026-08-15-nagahama-furusato-festival",
+        "locations": ["Nagahama"],
         "related": [
           "photo-179",
           "event-2026-08-15-nagahama-furusato-festival"
@@ -5132,7 +5124,7 @@ const ARCHIVE = {
         "sourceSet": "nagahama-furusato-festival",
         "eventId": "event-2026-08-15-nagahama-furusato-festival",
         "role": "event-voice",
-        "locations": ["Nagahama","Lake Kawaguchi","Fujikawaguchiko","Yamanashi"]
+        "locations": ["Nagahama"]
       }
     },
     {
@@ -5149,7 +5141,7 @@ const ARCHIVE = {
         "sourceSet": "nagahama-furusato-festival",
         "eventId": "event-2026-08-15-nagahama-furusato-festival",
         "role": "event-voice",
-        "locations": ["Nagahama","Lake Kawaguchi","Fujikawaguchiko","Yamanashi"]
+        "locations": ["Nagahama"]
       }
     },
     {
@@ -5166,7 +5158,7 @@ const ARCHIVE = {
         "sourceSet": "nagahama-furusato-festival",
         "eventId": "event-2026-08-15-nagahama-furusato-festival",
         "role": "event-voice",
-        "locations": ["Nagahama","Lake Kawaguchi","Fujikawaguchiko","Yamanashi"]
+        "locations": ["Nagahama"]
       }
     },
     {
@@ -5754,12 +5746,8 @@ const ARCHIVE = {
       "description": "Fireworks above Lake Kawaguchi on a summer evening. Two frames from the Nagahama festival.",
       "documentId": "event-2026-08-15-nagahama-furusato-festival",
       "metadata": {
-        "locations": [
-          "Nagahama",
-          "Lake Kawaguchi",
-          "Fujikawaguchiko",
-          "Yamanashi"
-        ],
+        "eventId": "event-2026-08-15-nagahama-furusato-festival",
+        "locations": ["Nagahama"],
         "related": [
           "photo-179",
           "photo-180"

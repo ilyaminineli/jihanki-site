@@ -246,11 +246,11 @@
       { id: "event-2026-08-15-nagahama-furusato-festival", kind: "event-documentation", label: "NAGAHAMA FURUSATO FESTIVAL" },
     ],
     "event-2026-08-15-nagahama-furusato-festival": [
-      { id: "photo-179", kind: "event-photograph", label: "FIREWORKS / EVENT PHOTOGRAPH" },
-      { id: "photo-180", kind: "event-photograph", label: "FIREWORKS / EVENT PHOTOGRAPH" },
-      { id: "nagahama-vox-song_1", kind: "event-audio-recording", label: "NAGAHAMA / EVENT AUDIO" },
-      { id: "nagahama-vox-song_2", kind: "event-audio-recording", label: "NAGAHAMA / EVENT AUDIO" },
-      { id: "nagahama-vox-story", kind: "event-audio-recording", label: "NAGAHAMA / EVENT AUDIO" }
+      { id: "photo-179", kind: "event-photograph", label: "FIREWORKS / FIRST EVENT FRAME" },
+      { id: "photo-180", kind: "event-photograph", label: "FIREWORKS / SECOND EVENT FRAME" },
+      { id: "nagahama-vox-song_1", kind: "event-audio-recording", label: "SONG 1 / EVENT VOICE RECORDING" },
+      { id: "nagahama-vox-song_2", kind: "event-audio-recording", label: "SONG 2 / EVENT VOICE RECORDING" },
+      { id: "nagahama-vox-story", kind: "event-audio-recording", label: "SPOKEN STORY / EVENT VOICE RECORDING" }
     ],
     "photo-181": [
       { id: "photo-182", kind: "same-tunnel-installation", label: "NIIKURA TUNNEL / R-7 TELEPHONE" },
