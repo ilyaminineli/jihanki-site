@@ -3936,7 +3936,8 @@ html.machine-scroll body {
 .artifact-relations .relation-copy strong {
   min-width: 0;
   color: var(--jhk-color-gray-238);
-  font: 11px/1.35 var(--jhk-font-mono);
+  font: 400 11px/1.35 var(--jhk-font-display);
+  font-synthesis: none;
   overflow-wrap: anywhere;
 }
 

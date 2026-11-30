@@ -13,7 +13,6 @@ body {
     padding: 0;
     overflow: hidden;
     background: var(--jhk-color-gray-23);
-    font-family: var(--jhk-font-mono);
 }
 
 button {

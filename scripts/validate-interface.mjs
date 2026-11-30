@@ -34,6 +34,8 @@ const chronologyCss = read("css/chronology.css");
 const soundCss = read("css/sound-lab.css");
 const mapCss = read("css/memory-map.css");
 const collectionCss = read("css/collection.css");
+const aokigaharaCss = read("css/aokigahara.css");
+const aokigaharaIndex = read("projects/aokigahara/index.html");
 const serviceWorker = read("sw.js");
 const machine = read("js/machine.js");
 const interaction = read("js/interaction-model.js");
@@ -49,6 +51,7 @@ const shellArray = serviceWorker.match(/const SHELL\s*=\s*\[([\s\S]*?)\];/);
 const cachedPaths = shellArray ? [...shellArray[1].matchAll(/["']([^"']+)["']/g)].map(match => match[1]) : [];
 if (!shellArray) issues.push("Service-worker SHELL asset list could not be parsed.");
 for (const href of styleLinks) {
+  if (/^https?:\/\//i.test(href)) continue;
   if (!existsSync(path.join(root, href))) issues.push("Stylesheet link does not resolve: " + href);
   if (!cachedPaths.includes("./" + href.replace(/^\.\//, ""))) issues.push("Stylesheet missing from service-worker shell cache: " + href);
 }
@@ -297,6 +300,22 @@ if (soundHeadingRules.length < 2 || soundHeadingRules.some((match) => !/font-fam
 }
 requireText(archiveCss, /\.sound-lab-explainer\s*\{[^}]*font-family:\s*var\(--jhk-font-body\)\s*!important/s,
   "Sound Lab explanatory text must preserve the shared body typeface.");
+if (/html,\s*body\s*\{[^}]*font-family\s*:/s.test(shellCss)) {
+  issues.push("Machine shell must not override the global page font; modular-style.css owns the root type.");
+}
+requireText(screenCss, /#screen-content\s*\{[^}]*font-family:\s*var\(--jhk-font-mono\)/s,
+  "The physical CRT needs an explicit terminal font after the global body font is restored.");
+if (/css\/aokigahara\.css/.test(index)) {
+  issues.push("The standalone Aokigahara stylesheet must not be loaded into the global JIHANKI shell.");
+}
+requireText(aokigaharaIndex, /href="\.\.\/\.\.\/css\/modular-style\.css"/,
+  "The standalone Aokigahara page must load the shared design tokens.");
+requireText(aokigaharaIndex, /href="https:\/\/fonts\.googleapis\.com\/css2\?family=DotGothic16&family=VT323&family=Zen\+Antique&display=swap"/,
+  "The standalone Aokigahara page must load the shared font families.");
+requireText(aokigaharaCss, /body\s*\{[^}]*font-family:\s*var\(--jhk-font-body\)/s,
+  "Aokigahara reading text must use the shared body typeface.");
+requireText(archiveCss, /\.artifact-relations \.relation-copy strong\s*\{[^}]*font:\s*400 11px\/1\.35 var\(--jhk-font-display\)/s,
+  "Related-record titles must use the display typeface while metadata remains terminal.");
 if (/IBM Plex Sans/i.test(archiveCss + analogCss + chronologyCss + soundCss + mapCss + collectionCss)) {
   issues.push("IBM Plex Sans should not be reintroduced as a global interface font.");
 }

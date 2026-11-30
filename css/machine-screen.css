@@ -55,6 +55,7 @@
     z-index: 20;
     overflow: hidden;
     color: var(--jhk-color-gray-220-a-8400);
+    font-family: var(--jhk-font-mono);
 }
 
 /* START SCREEN  */
@@ -74,10 +75,7 @@
 }
 
 .boot-japanese {
-    font-family:
-        "Yu Mincho",
-        "Hiragino Mincho ProN",
-        serif;
+    font-family: var(--jhk-font-japanese);
 
     font-size: 27px;
     letter-spacing: .28em;
