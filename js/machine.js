@@ -144,7 +144,7 @@
       '</select></label><button type="button" data-museum-add-shelf aria-label="Add this work to the selected shelf" ' +
       (shelves.length ? "" : "disabled") + '>ADD TO SHELF</button><p class="museum-shelf-help">' +
       (shelves.length
-        ? "KEPT WORKS ARE BOOKMARKS. SHELVES ARE NAMED GROUPS YOU CURATE YOURSELF. ADDING A WORK TO A SHELF DOES NOT SPEND CREDITS."
+        ? "KEPT WORKS ARE BOOKMARKS. SHELVES YOU CURATE YOURSELF. ADDING A WORK TO A SHELF DOESN'T SPEND CREDITS."
         : "KEPT WORKS ARE BOOKMARKS. TO CREATE A NAMED GROUP, OPEN MY COLLECTION / SHELVES FIRST. SHELVES DO NOT SPEND CREDITS.") +
       '</p></div>' : "";
     const returnToMuseum = currentView === "museum" ? '<button type="button" data-return-museum>Return to my collection</button>' : "";
@@ -244,14 +244,14 @@
     const soundMuted = window.JIHANKI_AUDIO.isMuted();
     const soundLabel = soundMuted ? "SOUND / OFF" : "SOUND / ON";
     const machineLine = window.JIHANKI_QUIET_SIGNALS?.homeLine() || window.JIHANKI_PERSONALITY?.homeLine() || "SELECT A MEMORY";
-    screen.innerHTML = '<div class="boot home-boot"><div class="home-wordmark-stack"><div class="boot-japanese">自販機</div><div class="boot-title">JIHANKI</div><div class="boot-subtitle">MEMORY ARCHIVE</div></div><div class="boot-loading">' + esc(machineLine) + '</div>' +
+    screen.innerHTML = '<div class="boot home-boot"><div class="home-wordmark-stack"><div class="boot-japanese">自販機</div><div class="boot-title">JIHANKI</div></div><div class="boot-loading">' + esc(machineLine) + '</div>' +
       '<div class="home-primary"><button type="button" data-home-action="installation">ENTER SOUND LAB ↗</button></div>' +
       '<div class="home-actions">' +
       '<button type="button" data-home-action="collection">COLLECTION / ' + collectionCount + '</button>' +
       '<button type="button" data-home-action="map">MEMORY MAP</button>' +
       '<button type="button" data-home-action="search">SEARCH</button>' +
       '<button type="button" class="home-audio" data-home-action="audio" data-muted="' + soundMuted + '" aria-label="Toggle background ambience and vending-machine sound effects" aria-pressed="' + (!soundMuted) + '">' + soundLabel + '</button></div>' +
-      '<div class="home-archive-tools"><span>ARCHIVE</span><button type="button" data-home-action="temporal">CHRONOLOGY</button></div></div>';
+      '<div class="home-archive-tools"><span></span><button type="button" data-home-action="temporal">CHRONOLOGY</button></div></div>';
     announce("JIHANKI home. Sound Lab, collection, memory map, search and archive chronology. " + collectionCount + " collected works. " + machineLine);
   }
   function showMessage(title, subtitle, footer) {
@@ -273,7 +273,7 @@
     activeCategory = null;
     window.JIHANKI_AUDIO.setState(state || "browsing");
     artifactRenderToken += 1; activeArtifact = null; lastFocusedElement = document.activeElement;
-    artifactContent.innerHTML = '<div class="exploration-panel"><div class="exploration-heading"><span>JHK / ARCHIVE INTERFACE</span><h1>' +
+    artifactContent.innerHTML = '<div class="exploration-panel"><div class="exploration-heading"><span></span><h1>' +
       esc(title) + '</h1></div>' + content + '</div>';
     artifactContent.querySelectorAll("img").forEach(bindImageFallback);
     artifact.classList.add("open"); artifact.setAttribute("aria-hidden", "false");

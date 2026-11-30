@@ -175,7 +175,6 @@
     const initialMix = list.filter(item => item.group !== "AOKIGAHARA / PENTALOGY").slice(0, Math.min(3, list.length));
     const selected = new Set(initialMix.map(item => item.id));
     return '<section class="sound-installation">' +
-      '<div class="sound-lab-masthead"><span>Sound lab</span><span>' + list.length + ' sources</span></div>' +
       '<h2>Build a mix</h2>' +
       '<p class="sound-lab-explainer">Choose the sounds you want to hear, then start the mix. Nothing is uploaded.</p>' +
       '<div class="installation-tracks">' +

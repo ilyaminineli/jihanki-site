@@ -337,7 +337,7 @@
       : selected === "trails"
         ? '<span><i class="legend-trail"></i> Ordered visit or travel sequence</span><span>Schematic order, not a GPS route</span>'
         : '<span><i class="legend-place"></i> Map anchor</span>' + precisionLegend + '<span>Place names and record counts below</span>';
-    return '<section class="memory-map-panel"><div class="map-toolbar"><div><span class="map-eyebrow">Geographic memory</span><strong>' +
+    return '<section class="memory-map-panel"><div class="map-toolbar"><div><span class="map-eyebrow"></span><strong>' +
       (selected === "memory" ? "Memory network" : selected === "trails" ? "Travel trails" : selected === "pins" ? "Source pins" : "Place index") +
       '</strong></div><div class="map-mode-switch"><button type="button" data-map-mode="geography" ' + (selected === "geography" ? 'aria-pressed="true"' : "") +
       '>Places</button><button type="button" data-map-mode="memory" ' + (selected === "memory" ? 'aria-pressed="true"' : "") +
