@@ -211,7 +211,7 @@
             },
             {
               "type": "link",
-              "label": "OPEN FULL AOKIGAHARA DOSSIER →",
+              "label": "OPEN FULL AOKIGAHARA DOSSIER —",
               "href": "projects/aokigahara/index.html"
             },
             {
@@ -1546,7 +1546,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Across the expedition notes, the project's focus develops through a sequence: **yōkai folklore → strange encounters → contemporary infrastructure → landscape as presence → memory archive → created mythology**. This is an editorial reading of the recorded development, not a claim that every stage began or ended on a single date."
+              "text": "Across the expedition notes, the project's focus develops through a sequence: **yōkai folklore — strange encounters — contemporary infrastructure — landscape as presence — memory archive — created mythology**. This is an editorial reading of the recorded development, not a claim that every stage began or ended on a single date."
             },
             {
               "type": "heading",
@@ -1780,7 +1780,7 @@
         },
         {
           "id": "21-15-haneda-shinjuku",
-          "title": "21:15 — Haneda → Shinjuku",
+          "title": "21:15 — Haneda — Shinjuku",
           "blocks": [
             {
               "type": "paragraph",
@@ -1802,7 +1802,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The encounter became a reminder that even ordinary infrastructure can become alien when its interface and rules are unfamiliar."
+              "text": "Even ordinary infrastructure can become alien when its interface and rules are unfamiliar."
             }
           ]
         }
@@ -2048,7 +2048,7 @@
                 "Communication across worlds.",
                 "Forgotten infrastructure.",
                 "Threshold objects.",
-                "The forest beginning to reveal itself."
+                "Forest reveal itself."
               ]
             }
           ]

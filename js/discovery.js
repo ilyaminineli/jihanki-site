@@ -36,7 +36,7 @@
         '<span class="archaeology-index">' + String(index + 1).padStart(2, "0") + '</span>' + preview +
         '<span class="archaeology-node-copy"><strong>' + esc(item.title) +
         '</strong><small>' + esc(link.label || link.kind) + (link.evidence ? " / " + esc(link.evidence) : "") + '</small></span>' +
-        '<span class="archaeology-arrow" aria-hidden="true">↗</span></button>';
+        '<span class="archaeology-arrow" aria-hidden="true"></span></button>';
     }).join("");
     const places = window.JIHANKI_GEOGRAPHY?.locations(data.root) || [];
     const placeLinks = window.JIHANKI_RELATIONSHIPS?.placeLinksFor(data.root) || [];

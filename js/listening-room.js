@@ -49,7 +49,7 @@
       '<header class="listening-room-card-header"><div><span class="listening-room-index">ROOM ' +
       String(index + 1).padStart(2, "0") + ' / ' + room.tracks.length + ' SOURCE' +
       (room.tracks.length === 1 ? "" : "S") + '</span><h3>' + esc(room.label) + '</h3></div>' +
-      '<button type="button" data-listening-play-room="' + esc(room.id) + '">PLAY SET ↗</button></header>' +
+      '<button type="button" data-listening-play-room="' + esc(room.id) + '">PLAY SET</button></header>' +
       '<ol class="listening-room-track-list">' + room.tracks.map((item, trackIndex) =>
         '<li><button type="button" data-listening-play-track="' + esc(item.id) + '" data-listening-room-id="' + esc(room.id) +
         '" aria-pressed="false"><span class="listening-track-number">' + String(trackIndex + 1).padStart(2, "0") +
@@ -77,7 +77,7 @@
       '<audio data-listening-audio controls preload="none" aria-label="Listening Room audio player"></audio>' +
       '<div class="listening-transport">' +
       '<button type="button" data-listening-action="previous" disabled>← PREVIOUS</button>' +
-      '<button type="button" data-listening-action="next" disabled>NEXT →</button>' +
+      '<button type="button" data-listening-action="next" disabled>NEXT —</button>' +
       '<button type="button" data-listening-action="stop" disabled>STOP</button>' +
       '</div>' +
       '<div class="listening-status" data-listening-status role="status" aria-live="polite">READY / NO SOURCE SELECTED</div>' +
@@ -85,7 +85,7 @@
       (project ? '<section class="listening-album-note">' + cover +
         '<div><span>ALBUM / PROCEDURAL PROJECT</span><strong>' + esc(project.title) +
         '</strong><small>Four released environments are playable below. The fifth render is not available.</small>' +
-        (project.projectPath ? '<a href="' + esc(project.projectPath) + '" target="_blank" rel="noopener noreferrer">OPEN FULL DOSSIER ↗</a>' : '') +
+        (project.projectPath ? '<a href="' + esc(project.projectPath) + '" target="_blank" rel="noopener noreferrer">OPEN FULL DOSSIER</a>' : '') +
         '</div></section>' : '') +
       '<div class="listening-room-sections">' + list.map(renderRoom).join("") + '</div>' +
       '<p class="listening-room-footnote">The queue advances through the selected room in catalogue order. Playback is local to this page; no listening history or saved mix is created.</p>' +

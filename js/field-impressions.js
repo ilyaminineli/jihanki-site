@@ -7,7 +7,7 @@
 
   const definition = {
     id: TRAIL_ID,
-    title: "SAIKONEON → FIRST SUMMIT NEAR SAIKO",
+    title: "SAIKONEON — FIRST SUMMIT NEAR SAIKO",
     stamp: "FIELD IMPRESSION / YAMANASHI",
     inscription: "Five photographs encountered in the archive. A record of looking, not proof of travel.",
     serial: "SAIKO / 27 JUL 2026",

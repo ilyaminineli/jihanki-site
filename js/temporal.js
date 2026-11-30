@@ -42,8 +42,8 @@
 
   function dateLabel(parsed) {
     if (!parsed) return "DATE NOT PARSED";
-    if (parsed.precision === "year") return parsed.year + " (year only)";
-    if (parsed.precision === "month") return MONTHS[parsed.month - 1] + " " + parsed.year + " (month only)";
+    if (parsed.precision === "year") return parsed.year;
+    if (parsed.precision === "month") return MONTHS[parsed.month - 1] + " " + parsed.year;
     const date = new Date(0);
     date.setUTCHours(0, 0, 0, 0);
     date.setUTCFullYear(parsed.year, parsed.month - 1, parsed.day);

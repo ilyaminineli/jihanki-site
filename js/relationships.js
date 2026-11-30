@@ -249,7 +249,7 @@
       { id: "daily-2026-07-23", kind: "field-context", label: "SAIKO / KOBA-SAN LOCAL MAP" }
     ],
     "photo-178": [
-      { id: "daily-2026-07-21", kind: "ticket-evidence", label: "HANEDA → SHINJUKU ARRIVAL TICKET" }
+      { id: "daily-2026-07-21", kind: "ticket-evidence", label: "HANEDA — SHINJUKU ARRIVAL TICKET" }
     ],
     "daily-2026-07-21": [
       { id: "photo-178", kind: "ticket-evidence", label: "AIRPORT LIMOUSINE TICKET" }
@@ -381,7 +381,7 @@
     {
       id: "arrival-2026-07-21",
       kind: "arrival-sequence",
-      title: "HANEDA → SHINJUKU → KAWAGUCHIKO",
+      title: "HANEDA — SHINJUKU — KAWAGUCHIKO",
       stops: ["Haneda", "Shinjuku", "Kawaguchiko"],
       mode: "ARRIVAL / AIRPORT LIMOUSINE THEN CONTINUATION",
       description: "The 21 July ticket confirms Haneda Terminal 3 to Shinjuku Station West Exit at 21:00. The onward arrival in Kawaguchiko is recorded in the daily note; no unrecorded transfer time or exact route is invented."
@@ -389,7 +389,7 @@
     {
       id: "koba-satyam-visit-2026-08-03",
       kind: "host-led-field-visit",
-      title: "SAIKO RESIDENCY → SATYAM 1",
+      title: "SAIKO RESIDENCY — SATYAM 1",
       stops: ["Lake Saiko", "Satyam 1"],
       mode: "CAR / DRIVEN BY KOBA-SAN",
       description: "On 3 August Koba-san drove the travellers to the former Kamikuishiki compound. The traveller recalls roughly half an hour from the Saiko residence. This is a visit sequence, not a plotted road route."
@@ -397,7 +397,7 @@
     {
       id: "kansai-road-loop",
       kind: "confirmed-car-loop",
-      title: "KAWAGUCHIKO → KYOTO → OSAKA → KAWAGUCHIKO",
+      title: "KAWAGUCHIKO — KYOTO — OSAKA — KAWAGUCHIKO",
       stops: ["Kawaguchiko", "Kyoto", "Osaka", "Kawaguchiko"],
       mode: "CONFIRMED CAR JOURNEY",
       description: "A long drive away from the lakes. Kyoto, Osaka, small discoveries — then the road back to Kawaguchiko."
@@ -405,7 +405,7 @@
     {
       id: "saiko-first-summit-2026-07-27",
       kind: "hiking-sequence",
-      title: "SAIKONEON → FIRST SUMMIT NEAR SAIKO",
+      title: "SAIKONEON — FIRST SUMMIT NEAR SAIKO",
       stops: ["Lake Saiko", "First summit near Saiko"],
       mode: "27 JULY / DOCUMENTED HIKING OUTING",
       mapLine: false,
@@ -421,7 +421,7 @@
     {
       id: "first-tokyo-road-trip-2026-07-24",
       kind: "first-car-journey",
-      title: "KAWAGUCHIKO → TOKYO → AKIHABARA",
+      title: "KAWAGUCHIKO — TOKYO — AKIHABARA",
       stops: ["Kawaguchiko", "Tokyo", "Akihabara", "Shinjuku"],
       mode: "FIRST CAR JOURNEY TO TOKYO",
       description: "The 24 July daily chapter records the first road trip from Kawaguchiko to Tokyo, the Akihabara visit and the later descent / transit toward Shinjuku. Addition_5 (22) places a Bamiyan sign somewhere along the journey, not at a confirmed stop; no exact road or intermediate route is drawn."
@@ -429,7 +429,7 @@
     {
       id: "takismana-katori-final-day",
       kind: "final-day-memory-sequence",
-      title: "LAKE SAIKO → TOKYO → KASHIMA → KATORI → TOKYO",
+      title: "LAKE SAIKO — TOKYO — KASHIMA — KATORI — TOKYO",
       stops: ["Lake Saiko", "Tokyo", "Kashima Jingū", "Katori Station", "Katori Jingu", "Katori Station", "Tokyo"],
       mode: "FINAL-DAY / BUS, LOCAL TRAIN AND TAXI",
       mapLine: false,
@@ -446,7 +446,7 @@
     {
       id: "takismana-fujisan-climb-2026-08-01",
       kind: "summit-climb-memory-sequence",
-      title: "FUJIKAWAGUCHIKO → MOUNT FUJI / SUMMIT → FUJI-VIEW MCDONALD’S",
+      title: "FUJIKAWAGUCHIKO — MOUNT FUJI / SUMMIT — FUJI-VIEW MCDONALD’S",
       stops: ["Fujikawaguchiko", "Mount Fuji", "McDonald’s 139 Fujiyoshida"],
       mode: "1 AUGUST / BUS, SUMMIT CLIMB AND RETURN",
       mapLine: false,

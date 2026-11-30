@@ -252,7 +252,7 @@
     const soundLabel = soundMuted ? "SOUND / OFF" : "SOUND / ON";
     const machineLine = window.JIHANKI_QUIET_SIGNALS?.homeLine() || window.JIHANKI_PERSONALITY?.homeLine() || "SELECT A MEMORY";
     screen.innerHTML = '<div class="boot home-boot"><div class="home-wordmark-stack"><div class="boot-japanese">自販機</div><div class="boot-title">JIHANKI</div></div><div class="boot-loading">' + esc(machineLine) + '</div>' +
-      '<div class="home-primary"><button type="button" data-home-action="installation">ENTER SOUND LAB ↗</button></div>' +
+      '<div class="home-primary"><button type="button" data-home-action="installation">ENTER SOUND LAB</button></div>' +
       '<div class="home-actions">' +
       '<button type="button" data-home-action="collection">COLLECTION / ' + collectionCount + '</button>' +
       '<button type="button" data-home-action="map">MEMORY MAP</button>' +
@@ -477,7 +477,7 @@
     const title = esc(item.title || "UNTITLED");
     if (item.type === "voicebank" || item.machineCategory === "utau" && item.image) {
       const image = item.image ? '<figure class="voicebank-image"><img class="artifact-media" src="' + esc(item.image) + '" alt="' + title + '" loading="eager" decoding="async"><figcaption class="artifact-media-status" aria-live="polite"></figcaption></figure>' : "";
-      const link = item.url ? '<p><a class="markdown-link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">OPEN VOICEBANK RELEASE ↗</a></p>' : "";
+      const link = item.url ? '<p><a class="markdown-link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">OPEN VOICEBANK RELEASE</a></p>' : "";
       body.innerHTML = image + '<p class="voicebank-subtitle">' + esc(item.subtitle || "") + '</p><p class="voicebank-context">' + esc(item.context || "") + '</p><div class="artifact-text">' + esc(item.description || "") + '</div>' + link;
       bindImageFallback(body.querySelector(".voicebank-image img"));
       return;
@@ -539,7 +539,7 @@
     const links = window.JIHANKI_DISCOVERY.links(item), locations = window.JIHANKI_GEOGRAPHY.locations(item);
     const relationClass = kind => "relation-kind-" + String(kind || "related-record").replace(/[^a-z0-9-]/gi, "-");
     let html = '<section class="artifact-relations"><span class="artifact-section-label">CURATED RECORD RELATIONSHIPS</span>' +
-      '<button type="button" class="relation-link archaeology-open" data-explore-id="' + esc(item.id) + '">TRACE CONNECTIONS / ' + links.length + ' LINKS ↗</button>';
+      '<button type="button" class="relation-link archaeology-open" data-explore-id="' + esc(item.id) + '">TRACE CONNECTIONS / ' + links.length + ' LINKS</button>';
     if (links.length) html += links.slice(0, 8).map(link => {
       const target = link.item;
       const imagePath = (target.category === "photo" || target.type === "image") ? (target.image || target.file || "") : "";
@@ -550,18 +550,18 @@
       return '<button type="button" class="relation-link relation-card ' + relationClass(link.kind) + '" data-related-id="' + esc(target.id) +
         '" aria-label="Open related archive record: ' + esc(target.title) + '"><span class="relation-card-preview">' + preview +
         '</span><span class="relation-copy"><small>' + esc(link.label || link.kind) + '</small><strong>' + esc(target.title) +
-        '</strong><em>' + esc(category) + ' / ' + esc(target.date || "UNDATED") + '</em></span><span class="relation-arrow" aria-hidden="true">↗</span></button>';
+        '</strong><em>' + esc(category) + ' / ' + esc(target.date || "UNDATED") + '</em></span><span class="relation-arrow" aria-hidden="true"></span></button>';
     }).join("");
     else html += '<span class="relation-empty">NO CURATED RECORD CONNECTIONS YET</span>';
     html += '</section>';
     const placeLinks = window.JIHANKI_RELATIONSHIPS?.placeLinksFor(item) || [];
-    if (placeLinks.length) html += '<section class="artifact-relations artifact-geographic-relations"><span class="artifact-section-label">GEOGRAPHIC RELATIONSHIPS / NOT SHARED PHOTO LINKS</span>' +
+    if (placeLinks.length) html += '<section class="artifact-relations artifact-geographic-relations"><span class="artifact-section-label">GEOGRAPHIC RELATIONS</span>' +
       placeLinks.slice(0, 8).map(edge => '<div class="relation-place-edge"><small>' + esc(edge.label || edge.kind) + ' / ' + esc(edge.kind) + '</small><strong>' +
-        esc(edge.from) + '</strong><span>→</span><strong>' + esc(edge.to) + '</strong></div>').join("") +
-      '<button type="button" class="location-link location-map-link" data-open-map="memory">OPEN GEOGRAPHIC RELATIONS ↗</button></section>';
+        esc(edge.from) + '</strong><span>—</span><strong>' + esc(edge.to) + '</strong></div>').join("") +
+      '<button type="button" class="location-link location-map-link" data-open-map="memory">OPEN GEOGRAPHIC RELATIONS</button></section>';
     if (locations.length) html += '<section class="artifact-locations"><span class="artifact-section-label">LOCATION INDEX</span>' +
       locations.map(place => '<button type="button" class="location-link" data-place="' + esc(place) + '">' + esc(place) + '</button>').join("") +
-      '<button type="button" class="location-link location-map-link" data-open-map="geography">OPEN PLACE MAP ↗</button></section>';
+      '<button type="button" class="location-link location-map-link" data-open-map="geography">OPEN PLACE MAP</button></section>';
     return html;
   }
 
