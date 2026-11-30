@@ -14,7 +14,7 @@
     kind: "memory-trace",
     title: "SATYAM 1 / THEN — THE VISIT — NOW",
     stamp: "MEMORY TRACE / SATYAM 1",
-    inscription: "An earlier view, the visit with Koba-san, and a later view of the clearing. Three fragments connected by the archive.",
+    inscription: "A photograph from before the visit, the 3 August visit with Koba-san, and a later photograph of the clearing.",
     serial: "SATYAM 1 / 03 AUG 2026",
     archiveDate: "3 AUGUST 2026",
     sourceIds
