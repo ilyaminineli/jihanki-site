@@ -98,6 +98,32 @@ try {
     }
   });
 
+
+  const eliSoundGroups = [
+    ["eli-texture-aoki-bird-1", "media/sound/eli/textures/aoki_bird_1.opus"],
+    ["eli-texture-aoki-birds-and-crickets", "media/sound/eli/textures/aoki_birds_and_crickets.opus"],
+    ["eli-melody-music-box", "media/sound/eli/melodies/music_box.opus"],
+    ["nagahama-vox-song_1", "media/sound/eli/vox/song_1.opus"],
+    ["eli-fx-uno-misaki-coins", "media/sound/eli/fx/uno_misaki_coins.opus"],
+    ["jihanki-sfx-coin-drop", "media/sound/jihanki-sfx/additional/coin_drop.opus"],
+    ["jihanki-sfx-obtain-ticket", "media/sound/jihanki-sfx/additional/obtain_ticket.opus"],
+    ["jihanki-sfx-pickup-close", "media/sound/jihanki-sfx/additional/pickup_close.opus"],
+    ["jihanki-sfx-take-off", "media/sound/jihanki-sfx/additional/take_off.opus"]
+  ];
+  for (const [id, file] of eliSoundGroups) {
+    const record = archive.find(item => item.id === id);
+    if (!record) report("Missing new sound catalogue record: " + id);
+    else if (record.file !== file) report("Incorrect sound catalogue path: " + id + " -> " + record.file);
+    if (!existsSync(path.join(root, file))) report("Missing source sound asset: " + file);
+  }
+  const festivalRecords = archive.filter(item =>
+    item.metadata?.eventId === "event-2026-08-15-nagahama-furusato-festival"
+  );
+  if (festivalRecords.length !== 3) report("Nagahama Furusato Festival must retain its three individual voice recordings.");
+  if (festivalRecords.some(item => item.group !== "Nagahama Furusato Festival / 15 August 2026")) {
+    report("Nagahama voice recordings must remain grouped under the dated event collection.");
+  }
+
   const unknown = categories?.unknown?.() || [];
   if (unknown.length) report("Unclassified records: " + unknown.map((record) => record.id).join(", "));
 
