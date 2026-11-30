@@ -165,7 +165,17 @@
         "aokigahara-02-aokigahara",
         "aokigahara-03-saiko",
         "aokigahara-04-village",
-        "jihanki-statement"
+        "jihanki-statement",
+        "eli-texture-aoki-bird-1",
+        "eli-texture-aoki-birds-and-crickets",
+        "eli-texture-aoki-birds-and-crow",
+        "eli-texture-aoki-birds-and-people",
+        "eli-texture-aoki-birds-dialogue",
+        "eli-texture-aoki-birds-intensive",
+        "eli-texture-aoki-cricket",
+        "eli-texture-aoki-long-japanese-cricket",
+        "eli-texture-aoki-rain",
+        "eli-texture-aoki-wind"
       ],
       "tags": [
         "Aokigahara",
@@ -2495,7 +2505,17 @@
         "daily-2026-07-24",
         "photo-224",
         "photo-244",
-        "photo-204"
+        "photo-204",
+        "eli-texture-aoki-bird-1",
+        "eli-texture-aoki-birds-and-crickets",
+        "eli-texture-aoki-birds-and-crow",
+        "eli-texture-aoki-birds-and-people",
+        "eli-texture-aoki-birds-dialogue",
+        "eli-texture-aoki-birds-intensive",
+        "eli-texture-aoki-cricket",
+        "eli-texture-aoki-long-japanese-cricket",
+        "eli-texture-aoki-rain",
+        "eli-texture-aoki-wind"
       ],
       "tags": [
         "Japan",
@@ -2846,7 +2866,19 @@
       ],
       "projectId": "japan-expedition",
       "recordIds": [
-        "daily-2026-07-25"
+        "daily-2026-07-25",
+        "eli-fx-car-voice",
+        "eli-fx-garagara-and-voice",
+        "eli-fx-open-can",
+        "eli-fx-uno-misaki-clap-1",
+        "eli-fx-uno-misaki-clap-2",
+        "eli-fx-uno-misaki-clap-3",
+        "eli-fx-uno-misaki-clap-4",
+        "eli-fx-uno-misaki-coins",
+        "eli-fx-uno-misaki-motobell",
+        "eli-fx-uno-misaki-motobell-long",
+        "eli-fx-uno-misaki-step-1",
+        "eli-fx-uno-misaki-step-2"
       ],
       "tags": [
         "Japan",
@@ -4562,7 +4594,10 @@
       "recordIds": [
         "event-2026-08-15-nagahama-furusato-festival",
         "photo-179",
-        "photo-180"
+        "photo-180",
+        "nagahama-vox-song_1",
+        "nagahama-vox-song_2",
+        "nagahama-vox-story"
       ],
       "tags": [
         "Nagahama",
