@@ -688,6 +688,37 @@ if (documentText) {
             report("Japan trip relationship graph is missing voicebank link: " + id);
           }
         });
+        const soundRelationshipChecks = [
+          { source: "aokigahara-pentalogy", targets: ["eli-texture-aoki-bird-1","eli-texture-aoki-birds-and-crickets","eli-texture-aoki-birds-and-crow","eli-texture-aoki-birds-and-people","eli-texture-aoki-birds-dialogue","eli-texture-aoki-birds-intensive","eli-texture-aoki-cricket","eli-texture-aoki-long-japanese-cricket","eli-texture-aoki-rain","eli-texture-aoki-wind"], document: "aokigahara-pentalogy" },
+          { source: "daily-2026-07-24", targets: ["eli-texture-aoki-bird-1","eli-texture-aoki-birds-and-crickets","eli-texture-aoki-birds-and-crow","eli-texture-aoki-birds-and-people","eli-texture-aoki-birds-dialogue","eli-texture-aoki-birds-intensive","eli-texture-aoki-cricket","eli-texture-aoki-long-japanese-cricket","eli-texture-aoki-rain","eli-texture-aoki-wind"], document: "daily-2026-07-24" },
+          { source: "daily-2026-07-25", targets: ["eli-fx-car-voice","eli-fx-garagara-and-voice","eli-fx-open-can","eli-fx-uno-misaki-clap-1","eli-fx-uno-misaki-clap-2","eli-fx-uno-misaki-clap-3","eli-fx-uno-misaki-clap-4","eli-fx-uno-misaki-coins","eli-fx-uno-misaki-motobell","eli-fx-uno-misaki-motobell-long","eli-fx-uno-misaki-step-1","eli-fx-uno-misaki-step-2"], document: "daily-2026-07-25" },
+          { source: "tunnel", targets: ["eli-fx-car-voice","eli-fx-garagara-and-voice","eli-fx-open-can","eli-fx-uno-misaki-clap-1","eli-fx-uno-misaki-clap-2","eli-fx-uno-misaki-clap-3","eli-fx-uno-misaki-clap-4","eli-fx-uno-misaki-coins","eli-fx-uno-misaki-motobell","eli-fx-uno-misaki-motobell-long","eli-fx-uno-misaki-step-1","eli-fx-uno-misaki-step-2"] },
+          { source: "event-2026-08-15-nagahama-furusato-festival", targets: ["nagahama-vox-song_1","nagahama-vox-song_2","nagahama-vox-story"], document: "event-2026-08-15-nagahama-furusato-festival" }
+        ];
+        for (const check of soundRelationshipChecks) {
+          const sourceRecord = archiveById.get(check.source);
+          const connected = new Set((context.window.JIHANKI_RELATIONSHIPS?.links(sourceRecord) || []).map(link => link.id));
+          for (const targetId of check.targets) {
+            if (!connected.has(targetId)) report("Sound archive relationship is missing: " + check.source + " -> " + targetId);
+            if (check.document) {
+              const document = payload.documents.find(entry => entry.id === check.document);
+              if (!(document?.recordIds || []).includes(targetId)) {
+                report("Structured document recordIds are missing sound material: " + check.document + " -> " + targetId);
+              }
+            }
+          }
+        }
+        const soundLocationChecks = [
+          ...[["eli-texture-aoki-bird-1","Aokigahara"],["eli-texture-aoki-birds-and-crickets","Aokigahara"],["eli-texture-aoki-birds-and-crow","Aokigahara"],["eli-texture-aoki-birds-and-people","Aokigahara"],["eli-texture-aoki-birds-dialogue","Aokigahara"],["eli-texture-aoki-birds-intensive","Aokigahara"],["eli-texture-aoki-cricket","Aokigahara"],["eli-texture-aoki-long-japanese-cricket","Aokigahara"],["eli-texture-aoki-rain","Aokigahara"],["eli-texture-aoki-wind","Aokigahara"]],
+          ...[["eli-fx-car-voice","Uno-Misaki Tunnel"],["eli-fx-garagara-and-voice","Uno-Misaki Tunnel"],["eli-fx-open-can","Uno-Misaki Tunnel"],["eli-fx-uno-misaki-clap-1","Uno-Misaki Tunnel"],["eli-fx-uno-misaki-clap-2","Uno-Misaki Tunnel"],["eli-fx-uno-misaki-clap-3","Uno-Misaki Tunnel"],["eli-fx-uno-misaki-clap-4","Uno-Misaki Tunnel"],["eli-fx-uno-misaki-coins","Uno-Misaki Tunnel"],["eli-fx-uno-misaki-motobell","Uno-Misaki Tunnel"],["eli-fx-uno-misaki-motobell-long","Uno-Misaki Tunnel"],["eli-fx-uno-misaki-step-1","Uno-Misaki Tunnel"],["eli-fx-uno-misaki-step-2","Uno-Misaki Tunnel"]],
+          ...[["nagahama-vox-song_1","Nagahama"],["nagahama-vox-song_2","Nagahama"],["nagahama-vox-story","Nagahama"]]
+        ];
+        for (const [recordId, expectedPlace] of soundLocationChecks) {
+          const record = archiveById.get(recordId);
+          const places = context.window.JIHANKI_GEOGRAPHY?.locations(record) || [];
+          if (!places.includes(expectedPlace)) report("Sound record is missing its verified location: " + recordId + " -> " + expectedPlace);
+        }
+
         const tripSearch = searchText?.("japan-trip-2026") || "";
         ["Akatsuki", "SPIDER / ガラス蜘蛛", "recorded in Japan"].forEach(phrase => {
           if (!tripSearch.includes(phrase.toLowerCase())) report("Japan voicebank recording detail is missing from full-text search: " + phrase);
