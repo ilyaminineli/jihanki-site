@@ -172,9 +172,9 @@ requireText(temporal, /new Intl\.DateTimeFormat\(["']en-GB["'], \{ weekday:/,
 requireText(temporal, /new Intl\.DateTimeFormat\(["']en-GB["'], \{ hour:/,
   "Chronology visitor-local time must use the explicit English locale.");
 
-const crtScaleX = Number.parseFloat(tokenCss.match(/--jhk-crt-scale-x:\s*([\\d.]+)/)?.[1] || "NaN");
-const crtScaleY = Number.parseFloat(tokenCss.match(/--jhk-crt-scale-y:\s*([\\d.]+)/)?.[1] || "NaN");
-requireText(analogCss, /transform:\s*scale\(var\\(--jhk-crt-scale-x\\), var\\(--jhk-crt-scale-y\\)\)/,
+const crtScaleX = Number.parseFloat(tokenCss.match(/--jhk-crt-scale-x:\s*([\d.]+)/)?.[1] || "NaN");
+const crtScaleY = Number.parseFloat(tokenCss.match(/--jhk-crt-scale-y:\s*([\d.]+)/)?.[1] || "NaN");
+requireText(analogCss, /transform:\s*scale\(var\(--jhk-crt-scale-x\), var\(--jhk-crt-scale-y\)\)/,
   "The CRT scale must consume the shared CSS coordinate tokens.");
 if (!Number.isFinite(crtScaleX) || !Number.isFinite(crtScaleY) || crtScaleX <= 0 || crtScaleY <= 0) {
   issues.push("Shared CRT scale tokens must be positive finite numbers.");
