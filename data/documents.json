@@ -502,7 +502,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Some patches can keep a fragment after it has played. The fragment is not simply replayed as a finished recording: the system can hold details such as pitch, duration, energy, age, position and timbre, then decide whether to bring it back."
+              "text": "Some patches keep details of a sound after it has played: pitch, duration, energy, age, position and timbre. A patch can use those values to shape a later return."
             },
             {
               "type": "paragraph",
@@ -564,7 +564,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The music reaches silence because there is less and less left to happen, rather than because everything is cut off at once."
+              "text": "As the patches lose activity, new sounds become rarer until the remaining drones and reverberation fade."
             },
             {
               "type": "paragraph",
@@ -732,11 +732,11 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The first version imagined leaving the patches running and allowing them to change, rather than arranging them like a conventional song. A performance would develop as activity appeared, accumulated, changed and gradually faded into silence."
+              "text": "In the first version, we planned to let the patches run continuously and change while they played. A performance would develop as activity appeared, accumulated and gradually faded into silence."
             },
             {
               "type": "paragraph",
-              "text": "That early idea is kept here because it explains why the project is built around processes rather than a fixed sequence."
+              "text": "The piece still follows that idea: the patches run independently and shape the music through their interactions."
             }
           ]
         },
@@ -854,7 +854,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The album is made from a network of child patches rather than one long arrangement. Each patch handles a layer of the imagined environment. They can run separately while sharing values such as activity, memory reliability, event density, instability, spatial movement and ritual intensity."
+              "text": "The album uses several child patches, each responsible for a layer of the imagined environment. They run independently and share values such as activity, memory reliability, event density, instability, spatial movement and ritual intensity."
             }
           ]
         },
@@ -937,7 +937,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The original wording is retained here rather than supplying an assumed romanized reading for the personal name. The sign in the photograph reads `かどや商店` and `河口湖の地酒`. A regional tourism listing gives the shop's address as Nagahama 1338-7, Fujikawaguchiko: [Fuji Five Lakes tourism listing](https://fujisan.ne.jp/sightseeing/1860/)."
+              "text": "The sign in the photograph reads `かどや商店` and `河口湖の地酒`. We have not confirmed a romanized reading for the personal name. A regional tourism listing gives the shop's address as Nagahama 1338-7, Fujikawaguchiko: [Fuji Five Lakes tourism listing](https://fujisan.ne.jp/sightseeing/1860/)."
             }
           ]
         },
@@ -1195,7 +1195,7 @@
             },
             {
               "type": "paragraph",
-              "text": "[subjective_observation] Jihanki became a recurring visual marker and a personal metaphor for save points, orientation and the return of memories. Different machines had different designs, sounds, goods and interfaces. The first encounter and the JIHANKI project's origin are preserved in the existing FIRST JIHANKI and 22 July expedition records rather than retold here."
+              "text": "[subjective_observation] We started noticing vending machines throughout the trip. They became a kind of save point: somewhere to stop, get our bearings and move on. Different machines had different designs, sounds, goods and interfaces. The first encounter and the project's origin are described in the FIRST JIHANKI and 22 July expedition records."
             },
             {
               "type": "paragraph",
@@ -1576,7 +1576,7 @@
             },
             {
               "type": "paragraph",
-              "text": "These motifs are preserved as observations and interpretations from the expedition notes. They do not turn subjective responses into objective properties of the places."
+              "text": "These motifs come from the expedition notes. They describe what we noticed and how we interpreted it, not objective properties of the places."
             }
           ]
         }
@@ -3374,7 +3374,7 @@
             },
             {
               "type": "paragraph",
-              "text": "We were still looking for independent music shops, ordinary music shops, and other possible connections through which we could share our CDs, cassettes, drawings and comicbooks with Japanese people."
+              "text": "We were still looking for independent and ordinary music shops where we could share our CDs, cassettes, drawings and comics with people in Japan."
             },
             {
               "type": "paragraph",
@@ -3412,7 +3412,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The feeling that a jihanki was not simply a vending machine became stronger and stronger, although the idea had still not been clearly formulated."
+              "text": "By then, the machines were starting to feel like characters in the trip. We had not worked out why yet."
             },
             {
               "type": "paragraph",
@@ -3505,7 +3505,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The cave was not only a geological formation. It was also associated with water, worship and the relationship between humans and the natural world. This connected directly with Koba-san's explanation that a small shrine was dedicated to the spring inside the cave."
+              "text": "Koba-san told us that a small shrine inside the cave is dedicated to the spring. We began thinking about how caves, water and shrines were linked in the places he told us about."
             }
           ]
         },
@@ -4268,7 +4268,7 @@
             },
             {
               "type": "paragraph",
-              "text": "SAIKONEON is a place built around research, creation, exchange, and encounters between artists. The landscape around the residence — the lake, forest, mountain roads, small settlements, and isolated infrastructure — became part of the material of the trip rather than simply its backdrop."
+              "text": "During our stay at SAIKONEON, we spent time around Lake Saiko, in the forest, on the mountain roads and in nearby settlements. We used what we saw and heard there in our photographs, recordings and notes."
             },
             {
               "type": "paragraph",
@@ -4349,7 +4349,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Instead of purchasing a drink or snack, the visitor enters the machine and receives fragments of the journey: photographs, sounds, music, field notes, scripts, videos, experiments, and observations."
+              "text": "Each selector opens a different part of the trip: photographs, sounds, music, field notes, scripts, videos, experiments and observations."
             },
             {
               "type": "paragraph",
@@ -4367,7 +4367,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The final website deliberately preserves the feeling of a machine rather than presenting the material as a conventional documentation page. The archive is the hidden body of the project; the vending machine is the visible surface through which it is accessed."
+              "text": "We built the website around the vending-machine cabinet. The archive sits behind the interface; visitors open it using the machine's physical selectors."
             }
           ]
         },
@@ -4385,7 +4385,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The project should be understood as originating from the specific experience of being at Saiko and moving through its surrounding landscape, together with Julia Baranyuk, rather than as an abstract website concept designed independently of the journey."
+              "text": "JIHANKI grew out of our stay near Lake Saiko and the trips we made around the area with Julia Baranyuk."
             }
           ]
         }
