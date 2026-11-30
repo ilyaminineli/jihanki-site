@@ -553,6 +553,7 @@ if (documentText) {
         vm.runInContext(read("js/archive-documents.js"), documentContext, { filename: "js/archive-documents.js" });
         const loaded = await documentContext.window.JIHANKI_DOCUMENTS_READY;
         if (!loaded) report("Structured document runtime failed to load data/documents.json.");
+        const festivalEventId = "event-2026-08-15-nagahama-furusato-festival";
         const festivalDocumentForLinks = payload.documents.find(document => document.id === festivalEventId);
     if (!festivalDocumentForLinks) {
               report("Nagahama festival structured event document is missing.");
