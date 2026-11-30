@@ -372,8 +372,10 @@ if (homeLayoutRule < 0 || homeLayoutRule < screenCss.lastIndexOf(".boot {")) {
 }
 requireText(screenCss, /#screen-content \.boot\.home-boot\s*\{[^}]*justify-content:\s*flex-start;[^}]*align-items:\s*stretch;[^}]*height:\s*100%/s,
   "The home screen must fill the CRT and retain its own top-aligned layout.");
-requireText(screenCss, /#screen-content \.archive\s*\{[^}]*min-height:\s*0;[^}]*overflow-y:\s*auto;[^}]*-webkit-overflow-scrolling:\s*touch;[^}]*touch-action:\s*pan-y/s,
-  "Category archives must remain vertically touch-scrollable inside the CRT.");
+requireText(screenCss, /#screen-content \.archive\s*\{[^}]*min-height:\s*0;[^}]*overflow-y:\s*auto;[^}]*-webkit-overflow-scrolling:\s*touch;[^}]*touch-action:\s*pan-y;[^}]*scrollbar-width:\s*none/s,
+  "Category archives must remain vertically touch-scrollable while hiding the Firefox scrollbar.");
+requireText(screenCss, /#screen-content \.archive::-webkit-scrollbar\s*\{[^}]*display:\s*none/s,
+  "Category archives must hide the visible WebKit scrollbar without disabling scrolling.");
 requireText(screenCss, /#screen-content \.archive-item\s*\{[^}]*touch-action:\s*pan-y/s,
   "Archive rows must allow vertical touch gestures to reach their scroll container.");
 
