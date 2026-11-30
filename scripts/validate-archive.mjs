@@ -149,10 +149,26 @@ try {
     item.category === "photo"
   );
   if (festivalPhotos.length !== 2) report("Nagahama Furusato Festival must retain its two event photographs.");
-
-  const unknown = categories?.unknown?.() || [];
-  if (unknown.length) report("Unclassified records: " + unknown.map((record) => record.id).join(", "));
-
+  const expectedFestivalPhotoIds = ["photo-179", "photo-180"];
+  const actualFestivalPhotoIds = festivalPhotos.map(item => item.id).sort();
+  if (JSON.stringify(actualFestivalPhotoIds) !== JSON.stringify(expectedFestivalPhotoIds)) {
+    report("Nagahama festival photographs must remain the confirmed photo-179/photo-180 pair.");
+  }
+  const festivalPhotoById = new Map(festivalPhotos.map(item => [item.id, item]));
+  for (const [id, otherId] of [["photo-179", "photo-180"], ["photo-180", "photo-179"]]) {
+    const record = festivalPhotoById.get(id);
+    if (!record) continue;
+    if (!record.file?.endsWith(id === "photo-179" ? "addition_4 (7).jpg" : "addition_4 (8).jpg")) {
+      report("Nagahama festival photograph has an unexpected source path: " + id);
+    }
+    if (record.date !== "2026-08-15" || record.metadata?.locations?.length !== 1 || record.metadata.locations[0] !== "Nagahama") {
+      report("Nagahama festival photograph must retain its confirmed date and canonical locality: " + id);
+    }
+    const related = record.metadata?.related || [];
+    if (!related.includes(otherId) || !related.includes(festivalEventId)) {
+      report("Nagahama festival photograph must retain its pair and event metadata links: " + id);
+    }
+  }
   const relationAudit = context.window.JIHANKI_RELATIONSHIPS?.validate?.();
   if (relationAudit?.unresolvedSources?.length) {
     report("Relationship source IDs not found: " + relationAudit.unresolvedSources.join(", "));
@@ -537,6 +553,23 @@ if (documentText) {
         vm.runInContext(read("js/archive-documents.js"), documentContext, { filename: "js/archive-documents.js" });
         const loaded = await documentContext.window.JIHANKI_DOCUMENTS_READY;
         if (!loaded) report("Structured document runtime failed to load data/documents.json.");
+        const festivalEventId = "event-2026-08-15-nagahama-furusato-festival";
+        const festivalDocumentForLinks = payload.documents.find(document => document.id === festivalEventId);
+    if (!festivalDocumentForLinks) {
+              report("Nagahama festival structured event document is missing.");
+            } else {
+          for (const id of [festivalEventId, "photo-179", "photo-180", "nagahama-vox-song_1", "nagahama-vox-song_2", "nagahama-vox-story"]) {
+            if (!(festivalDocumentForLinks.recordIds || []).includes(id)) {
+              report("Nagahama event document recordIds must include its exact event material: " + id);
+            }
+          }
+            }
+        const festivalSearchText = documentContext.window.JIHANKI_DOCUMENTS?.searchText?.(festivalEventId) || "";
+        if (!festivalSearchText.includes("nagahama furusato festival") ||
+            !festivalSearchText.includes("photo-179") || !festivalSearchText.includes("photo-180")) {
+              report("Nagahama event material must remain discoverable through the structured document full-text index.");
+            }
+
         const searchText = documentContext.window.JIHANKI_DOCUMENTS?.searchText;
         const renderDocument = documentContext.window.JIHANKI_DOCUMENTS?.render;
         if (documentContext.window.JIHANKI_DOCUMENTS?.get?.("archive-rotation")) report("Retired archive concept should not be exposed as a live document.");

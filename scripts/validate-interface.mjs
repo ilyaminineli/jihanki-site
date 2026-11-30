@@ -495,6 +495,8 @@ requireText(soundscape, /eventId === "event-2026-08-15-nagahama-furusato-festiva
 requireText(soundscape, /Field textures \/ Aokigahara/, "Sound Lab must include the Aokigahara field textures.");
 requireText(soundscape, /Field textures \/ Roadside/, "Sound Lab must include the roadside field textures.");
 requireText(soundscape, /eventTracks\.length/, "Festival listening must handle an empty event collection.");
+if (!soundscape.includes("!item?.metadata?.eventId") && !soundscape.includes("!item.metadata?.eventId")) issues.push("Event recordings must remain excluded from automatic Sound Lab mixes.");
+requireText(soundscape, /eventCollectionMarkup/, "Festival recordings must remain on their dedicated event listening surface.");
 requireText(machine, /eventCue\?\.\("coinDrop"\)/, "Physical coin input must use the recorded coin-drop cue.");
 requireText(machine, /eventSequence\?\.\(\["ticket",\s*"takeOff",\s*"pickupClose"\]\)/, "A completed purchase must play the ticket, item-removal and pickup-close sequence.");
 requireText(audio, /function eventSequence\(names\)/, "Machine transaction cues must play sequentially rather than overlap.");
