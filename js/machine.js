@@ -896,6 +896,7 @@
   });
 
   document.getElementById("coin-button").addEventListener("click", () => {
+    window.JIHANKI_AUDIO?.eventCue?.("coinDrop");
     acceptCoin("physical");
   });
 
@@ -920,7 +921,9 @@
     if (serviceActivated) { serviceActivated = false; return; }
     if (maintenanceActive) { exitMaintenance(); return; }
     window.JIHANKI_AUDIO.start(); window.JIHANKI_AUDIO.sfx("button");
+    window.JIHANKI_AUDIO?.eventCue?.("takeOff");
     dispense();
+    window.JIHANKI_AUDIO?.eventCue?.("pickupClose");
     if (!artifact.classList.contains("open")) window.JIHANKI_ANOMALIES.maybe("pickup");
   });
 
