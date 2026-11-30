@@ -1,8 +1,8 @@
 # JIHANKI — Editorial language audit
 
-**Scope:** visitor-facing English text in the current `main` tree, reviewed for generic, over-explained or AI-sounding phrasing.  
+**Scope:** visitor-facing English text on `fix/sound-lab-audio-preview`, reviewed for generic, over-explained or AI-sounding phrasing.  
 **Reference:** [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) (used as a diagnostic checklist, not a detector or list of banned words).  
-**Branch:** `refactor/editorial-language-audit`
+**Branch:** `fix/sound-lab-audio-preview`
 
 ## Editorial direction
 
@@ -10,7 +10,7 @@ The aim is not to make JIHANKI sound more literary, more academic or more “hum
 
 Prefer:
 - What is visibly in a photograph, what happened, where it happened, who made the work, what can be heard, and what the source actually says.
-- First-person statements when they are genuinely Eli's interpretation or recollection.
+- First-person plural statements when they reflect our shared recollection or artistic interpretation.
 - Short, plain captions for catalogue entries.
 - Uncertainty stated once, concretely: what cannot be identified and why.
 - The vending-machine voice only in machine UI, receipts, service messages and intentional fiction.
@@ -43,11 +43,11 @@ This is the highest-priority content file. It contains long-form travel chapters
 | `Expedition note — Possible themes` | Combines a useful source label with an unfinished analytical heading. | “Expedition note — [place / subject / date]”. |
 | `**Archive status:** this file preserves the source document's observations and possible themes without turning the recommendations into claims about actual folklore.` | Meta-commentary about editorial handling; it tells visitors how careful the archive is rather than showing them the facts. | Keep this as an internal note or replace with: “The suggested films are viewing references, not evidence for the fictional yokai.” |
 | `The travel chapters are source-derived recollections, not independent historical verification. A suggested theme remains a possible theme; an encounter left unidentified remains unidentified; an approximate date or location is not made more precise without evidence.` | Overloaded procedural disclaimer and three-part parallel construction. | “These chapters follow the travellers’ notes. Dates and places remain approximate where the notes do not give a precise answer.” Put any source-specific caveat beside the affected record. |
-| `The encounter remained undefined, but significant enough to record. Rather than explaining it immediately, its meaning remained open.` | “Significant enough” claims importance without evidence; “meaning remained open” is a polished but empty conclusion. | “I could not identify what I saw. I wrote it down because I did not want to forget the details.” Adjust to the actual encounter and first-person source. |
-| `This marked an important distinction: the project was not only about monsters or ghosts. It was gradually becoming about the Japanese idea that landscapes themselves can possess presence.` | Abstract and overconfident. “The Japanese idea” generalises a personal artistic impression into a national cultural claim. | “At this point I was thinking less about individual monsters and more about the feeling that a place might have a presence of its own.” Keep this explicitly as the artist’s thought, not a claim about Japan as a whole. |
+| `The encounter remained undefined, but significant enough to record. Rather than explaining it immediately, its meaning remained open.` | “Significant enough” claims importance without evidence; “meaning remained open” is a polished but empty conclusion. | “We could not identify what we saw. We wrote it down so we would not forget the details.” Adjust to the actual encounter and first-person source. |
+| `This marked an important distinction: the project was not only about monsters or ghosts. It was gradually becoming about the Japanese idea that landscapes themselves can possess presence.` | Abstract and overconfident. “The Japanese idea” generalises a personal artistic impression into a national cultural claim. | “At this point we were thinking less about individual monsters and more about the feeling that a place might have a presence of its own.” Keep this as our artistic impression, not a claim about Japan as a whole. |
 | `The visit reinforced the idea that Japan's relationship with technology is not only futuristic and digital. It also encompasses preserved machinery, historical memory and artefacts carrying stories from previous generations.` | Generic culture-summary sentence, abstract contrast and tidy trio. | Describe the actual visit: the museum, machines, objects, labels, and what could or could not be photographed. Then add one personal sentence if needed. |
 | `The cave was not only a geological formation. It was also associated with water, worship and the relationship between humans and the natural world. This connected directly with Koba-san's explanation that a small shrine was dedicated to the spring inside the cave.` | Repeats the “not only…but also” template and adds broad language before the useful detail. | “Inside the cave, Koba-san pointed out a small shrine dedicated to the spring.” Add geological detail only if it helps the visitor understand the place. |
-| `Jihanki became a recurring visual marker and a personal metaphor for save points, orientation and the return of memories.` | “Recurring visual marker” and the abstract trio sound like outside analysis of the artist’s experience. | “I started noticing vending machines everywhere. They became a kind of save point during the trip.” Keep only if this matches the original note. |
+| `Jihanki became a recurring visual marker and a personal metaphor for save points, orientation and the return of memories.` | “Recurring visual marker” and the abstract trio sound like outside analysis of the artist’s experience. | “We started noticing vending machines everywhere. They became a kind of save point during the trip.” Keep only if this matches the original note. |
 | `The feeling that a jihanki was not simply a vending machine became stronger and stronger, although the idea had still not been clearly formulated.` | Awkward “not simply” contrast and “stronger and stronger” filler. | “I kept feeling there was something more to the machines, though I could not yet explain what.” |
 | `The project should be understood as originating from the specific experience of being at Saiko and moving through its surrounding landscape, together with Julia Baranyuk, rather than as an abstract website concept designed independently of the journey.` | Defensive, abstract explanation of origin. | “JIHANKI began during the stay at SAIKONEON near Lake Saiko, while Eli Minin and Julia Baranyuk were travelling around the area.” Confirm names and wording against the source record. |
 | `SAIKONEON is a place built around research, creation, exchange, and encounters between artists. The landscape around the residence — the lake, forest, mountain roads, small settlements, and isolated infrastructure — became part of the material of the trip rather than simply its backdrop.` | Promotional-sounding description and overbuilt contrast. | “At SAIKONEON, we worked, recorded sounds and travelled around Lake Saiko, the forest and nearby roads.” Replace with activities that are documented. |
@@ -178,7 +178,7 @@ These are search leads, not banned phrases. “Rather than” is appropriate whe
 - Do not remove explicit uncertainty where it protects against false identification.
 - Do not flatten creative writing into sterile cataloguing. Descriptions of songs and videos can remain poetic; they should sound like the artist’s imagery, not a universal art-critical template.
 - Do not remove machine-fiction language from deliberately fictional UI states simply because it contains words like “memory”, “archive”, “fragment” or “residue”.
-- Make edits on this branch only. Leave `main` unchanged.
+- Make edits on `fix/sound-lab-audio-preview` only. Leave `main` unchanged.
 
 ## Reference
 
