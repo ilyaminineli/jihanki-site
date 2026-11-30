@@ -1674,7 +1674,7 @@ const ARCHIVE = {
       "group": "Roads / signals after dark",
       "author": "taki",
       "file": "media/photo/photos_from_japan/taki_photos (27).png",
-      "description": "A winding road is marked by red lights and traffic signals in the dark. The sequence adds to the archive's recurring road-as-threshold motif."
+      "description": "A winding road is marked by red lights and traffic signals in the dark. Red traffic lights mark a bend in the road at night."
     },
     {
       "id": "photo-111",
