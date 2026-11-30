@@ -143,31 +143,31 @@
     ],
     "tunnel": [
       { id: "daily-2026-07-25", kind: "source-observation", label: "FIELD NOTE" },
-      { id: "eli-fx-car-voice", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" }
-      { id: "eli-fx-garagara-and-voice", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" }
-      { id: "eli-fx-open-can", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" }
-      { id: "eli-fx-uno-misaki-clap-1", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" }
-      { id: "eli-fx-uno-misaki-clap-2", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" }
-      { id: "eli-fx-uno-misaki-clap-3", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" }
-      { id: "eli-fx-uno-misaki-clap-4", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" }
-      { id: "eli-fx-uno-misaki-coins", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" }
-      { id: "eli-fx-uno-misaki-motobell", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" }
-      { id: "eli-fx-uno-misaki-motobell-long", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" }
-      { id: "eli-fx-uno-misaki-step-1", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" }
+      { id: "eli-fx-car-voice", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" },
+      { id: "eli-fx-garagara-and-voice", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" },
+      { id: "eli-fx-open-can", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" },
+      { id: "eli-fx-uno-misaki-clap-1", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" },
+      { id: "eli-fx-uno-misaki-clap-2", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" },
+      { id: "eli-fx-uno-misaki-clap-3", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" },
+      { id: "eli-fx-uno-misaki-clap-4", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" },
+      { id: "eli-fx-uno-misaki-coins", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" },
+      { id: "eli-fx-uno-misaki-motobell", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" },
+      { id: "eli-fx-uno-misaki-motobell-long", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" },
+      { id: "eli-fx-uno-misaki-step-1", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" },
       { id: "eli-fx-uno-misaki-step-2", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" }
     ],
     "daily-2026-07-25": [
-      { id: "eli-fx-car-voice", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" }
-      { id: "eli-fx-garagara-and-voice", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" }
-      { id: "eli-fx-open-can", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" }
-      { id: "eli-fx-uno-misaki-clap-1", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" }
-      { id: "eli-fx-uno-misaki-clap-2", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" }
-      { id: "eli-fx-uno-misaki-clap-3", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" }
-      { id: "eli-fx-uno-misaki-clap-4", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" }
-      { id: "eli-fx-uno-misaki-coins", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" }
-      { id: "eli-fx-uno-misaki-motobell", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" }
-      { id: "eli-fx-uno-misaki-motobell-long", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" }
-      { id: "eli-fx-uno-misaki-step-1", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" }
+      { id: "eli-fx-car-voice", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" },
+      { id: "eli-fx-garagara-and-voice", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" },
+      { id: "eli-fx-open-can", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" },
+      { id: "eli-fx-uno-misaki-clap-1", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" },
+      { id: "eli-fx-uno-misaki-clap-2", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" },
+      { id: "eli-fx-uno-misaki-clap-3", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" },
+      { id: "eli-fx-uno-misaki-clap-4", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" },
+      { id: "eli-fx-uno-misaki-coins", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" },
+      { id: "eli-fx-uno-misaki-motobell", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" },
+      { id: "eli-fx-uno-misaki-motobell-long", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" },
+      { id: "eli-fx-uno-misaki-step-1", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" },
       { id: "eli-fx-uno-misaki-step-2", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" }
     ],
     "daily-2026-07-27": [{ id: "daily-2026-08-18", kind: "ritual-return", label: "LAST RECORDED RITUAL" }],
