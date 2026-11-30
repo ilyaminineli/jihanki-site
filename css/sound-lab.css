@@ -23,7 +23,12 @@
 }
 
 .sound-section-kicker,
-.field-mix-head,
+.field-mix-head {
+  color: var(--jhk-text-muted);
+  font: 9px/1.3 var(--jhk-font-label);
+  letter-spacing: .045em;
+}
+
 .field-source-heading,
 .field-source-group summary small,
 .archive-work-kind,
@@ -35,7 +40,13 @@
   letter-spacing: .045em;
 }
 
-.sound-installation h2,
+.sound-installation h2 {
+  margin: 0;
+  color: var(--jhk-text-strong);
+  font: 400 23px/1.05 var(--jhk-font-label);
+  letter-spacing: .015em;
+}
+
 .listening-room h2 {
   margin: 0;
   color: var(--jhk-text-strong);
@@ -43,7 +54,13 @@
   letter-spacing: .015em;
 }
 
-.sound-lab-explainer,
+.sound-lab-explainer {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--jhk-text-soft);
+  font: 12px/1.55 var(--jhk-font-body);
+}
+
 .listening-room-intro {
   max-width: 58ch;
   margin: 0;
