@@ -317,7 +317,7 @@
   text-align: left;
   border: 0;
   background: transparent;
-  color: #ccc;
+  color: var(--jhk-color-gray-204);
   cursor: pointer;
 }
 
