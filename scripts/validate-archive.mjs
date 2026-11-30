@@ -133,13 +133,22 @@ try {
       report("Legacy Shiki field recording was lost from the runtime archive: " + id);
     }
   }
+  const festivalEventId = "event-2026-08-15-nagahama-furusato-festival";
   const festivalRecords = archive.filter(item =>
-    item.metadata?.eventId === "event-2026-08-15-nagahama-furusato-festival"
+    item.metadata?.eventId === festivalEventId &&
+    item.type === "audio" &&
+    item.metadata?.role === "event-voice"
   );
   if (festivalRecords.length !== 3) report("Nagahama Furusato Festival must retain its three individual voice recordings.");
   if (festivalRecords.some(item => item.group !== "Nagahama Furusato Festival / 15 August 2026")) {
     report("Nagahama voice recordings must remain grouped under the dated event collection.");
   }
+  const festivalPhotos = archive.filter(item =>
+    item.metadata?.eventId === festivalEventId &&
+    item.type === "image" &&
+    item.category === "photo"
+  );
+  if (festivalPhotos.length !== 2) report("Nagahama Furusato Festival must retain its two event photographs.");
 
   const unknown = categories?.unknown?.() || [];
   if (unknown.length) report("Unclassified records: " + unknown.map((record) => record.id).join(", "));
