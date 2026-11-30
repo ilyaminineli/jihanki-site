@@ -26,7 +26,7 @@
 .museum-more-list {
   display: grid;
   gap: 0;
-  border-top: 1px solid rgba(255, 255, 255, .16);
+  border-top: 1px solid var(--jhk-line);
 }
 
 .museum-more-item {
@@ -37,7 +37,7 @@
   padding: 10px 2px;
   text-align: left;
   border: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, .16);
+  border-bottom: 1px solid var(--jhk-line);
   background: transparent;
   color: var(--jhk-text);
   cursor: pointer;
@@ -56,7 +56,7 @@
 .museum-more-item:hover,
 .museum-more-item:focus-visible {
   color: var(--jhk-text-strong);
-  background: rgba(255, 255, 255, .025);
+  background: var(--jhk-color-gray-255-a-0250);
 }
 
 .museum-tabs {
@@ -64,7 +64,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0;
   padding: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, .22);
+  border-bottom: 1px solid var(--jhk-color-gray-255-a-2200);
 }
 
 .museum-tabs button {
@@ -146,7 +146,7 @@
   text-align: left;
   color: var(--jhk-text);
   border: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, .13);
+  border-bottom: 1px solid var(--jhk-color-gray-255-a-1300);
   background: transparent;
   cursor: pointer;
   font: 13px/1.35 var(--jhk-font-ui);
@@ -335,7 +335,7 @@
 .museum-care-section {
   padding: 12px;
   margin-bottom: 10px;
-  border: 1px solid rgba(255, 255, 255, .13);
+  border: 1px solid var(--jhk-color-gray-255-a-1300);
   background: var(--jhk-panel);
 }
 
@@ -533,7 +533,7 @@
 
 .museum-tabs button[aria-pressed="true"] {
   color: var(--jhk-text-strong);
-  border-color: rgba(255, 255, 255, .65);
+  border-color: var(--jhk-color-gray-255-a-6500);
 }
 
 /* Collection counts and empty states. */
@@ -546,7 +546,7 @@
 }
 
 .collection-empty {
-  color: rgba(255, 255, 255, .45);
+  color: var(--jhk-color-gray-255-a-4500);
   text-align: center;
   padding: 14px 5px;
 }
