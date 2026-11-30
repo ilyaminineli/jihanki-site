@@ -460,27 +460,6 @@ requireText(video, /window\.JIHANKI_VIDEO\s*=\s*\{[\s\S]*?description\(item\)/,
   "Video descriptions must remain in their dedicated content module.");
 requireText(archiveCss, /#artifact-body \.artifact-caption\s*\{[^}]*var\(--jhk-font-body\)/s,
   "Artifact image captions must use the shared digital reading font.");
-for (const [selector, label] of [
-  [".media-record-kicker", "VIDEO / ARCHIVE metadata"],
-  [".media-record-description-label", "Media description labels"],
-  [".media-record-voices", "Video voice metadata"],
-  [".media-record-meta", "Media metadata"],
-  [".media-load-status", "Media load status"]
-]) {
-  const block = blockFor(mediaRecordCss, selector + " {");
-  if (!/var\(--jhk-font-label\)/.test(block)) issues.push(label + " must use VT323.");
-}
-requireText(mediaRecordCss, /\.media-record-description p\s*\{[^}]*var\(--jhk-font-body\)/s,
-  "Media descriptions must use the shared digital reading font.");
-requireText(mediaRecordCss, /\.media-record-player--audio\s*\{[^}]*color-scheme:\s*dark/s,
-  "Audio controls must use the dark native playback scheme.");
-requireText(mediaRecord, /window\.JIHANKI_MEDIA_RECORD\s*=\s*Object\.freeze\(\{ render, bind, mediaKind \}\)/,
-  "Audio and video records must share the media-record renderer.");
-requireText(machine, /window\.JIHANKI_MEDIA_RECORD\?\.render\(item\)/,
-  "Archive audio and video must use the shared media-record renderer.");
-requireText(video, /window\.JIHANKI_VIDEO\s*=\s*\{[\s\S]*?description\(item\)/,
-  "Video descriptions must remain in their dedicated content module.");
-
 requireText(collectionCss, /\.museum-object-stamp\s*\{[^}]*var\(--jhk-font-label\)/s,
   "Collection stamps must use VT323.");
 requireText(soundCss, /\.listening-room-intro\s*\{[^}]*var\(--jhk-font-body\)/s,
