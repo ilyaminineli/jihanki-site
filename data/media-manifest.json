@@ -1358,9 +1358,184 @@
       "gitBlobSha": "80a61a88d17edbd2952059879b71538d90115ee0"
     },
     {
-      "path": "media/sound/Session with Tongue Drums.opus",
-      "size": 7046784,
-      "gitBlobSha": "d15266ecdfaedf3133a2da6c41fa757c2a3017c0"
+      "path": "media/sound/eli/fx/car_voice.opus",
+      "size": 37510,
+      "gitBlobSha": "ef7368bd709319e7ae2320881ed4a9c3cf74abb2"
+    },
+    {
+      "path": "media/sound/eli/fx/garagara_and_voice.opus",
+      "size": 39502,
+      "gitBlobSha": "02bbf70df0b25a1badb6ee9b2160f469b153f592"
+    },
+    {
+      "path": "media/sound/eli/fx/open_can.opus",
+      "size": 37571,
+      "gitBlobSha": "e358aad783b9f3396596476d7646e6d619bfd4ff"
+    },
+    {
+      "path": "media/sound/eli/fx/uno_misaki_clap_1.opus",
+      "size": 61178,
+      "gitBlobSha": "fab9078241597ece107bd9d469b2e02d27dd0304"
+    },
+    {
+      "path": "media/sound/eli/fx/uno_misaki_clap_2.opus",
+      "size": 56802,
+      "gitBlobSha": "8eba147070588663c786e87ed8037e3f9369d587"
+    },
+    {
+      "path": "media/sound/eli/fx/uno_misaki_clap_3.opus",
+      "size": 40553,
+      "gitBlobSha": "2075f07f1e484e9255f97b316ca02fad110aaf57"
+    },
+    {
+      "path": "media/sound/eli/fx/uno_misaki_clap_4.opus",
+      "size": 70660,
+      "gitBlobSha": "06d5c9924d94071119fa3aada74e85ae139debce"
+    },
+    {
+      "path": "media/sound/eli/fx/uno_misaki_coins.opus",
+      "size": 191946,
+      "gitBlobSha": "353a7c19c519fd0ee8113dbb4ccb0aa82ef9b925"
+    },
+    {
+      "path": "media/sound/eli/fx/uno_misaki_motobell_long.opus",
+      "size": 302950,
+      "gitBlobSha": "e05eaf0567d5cfd12bd766f5fe6e89c4fd6e1221"
+    },
+    {
+      "path": "media/sound/eli/fx/uno_misaki_motobell.opus",
+      "size": 57021,
+      "gitBlobSha": "7a91f7ed3411d39edfce8657be5fb66ce37dc048"
+    },
+    {
+      "path": "media/sound/eli/fx/uno_misaki_step_1.opus",
+      "size": 86649,
+      "gitBlobSha": "16fdf03d17b5fdc49f5a3dc43419eba92e307426"
+    },
+    {
+      "path": "media/sound/eli/fx/uno_misaki_step_2.opus",
+      "size": 53265,
+      "gitBlobSha": "676a2f653b4cd5618656567676c50610d67ed9e0"
+    },
+    {
+      "path": "media/sound/eli/melodies/drums_energetic_1.opus",
+      "size": 149140,
+      "gitBlobSha": "ce3239b10fc3f8c0f726dd517b4fbf45e7d59376"
+    },
+    {
+      "path": "media/sound/eli/melodies/drums_energetic_2.opus",
+      "size": 133248,
+      "gitBlobSha": "b8676a9b312b139978b23a99095f10c6da68738e"
+    },
+    {
+      "path": "media/sound/eli/melodies/music_box.opus",
+      "size": 270686,
+      "gitBlobSha": "5a6637bab1840d59eeb8fb0d911c331aa285e8ec"
+    },
+    {
+      "path": "media/sound/eli/melodies/steel_tongue_drum.opus",
+      "size": 721612,
+      "gitBlobSha": "2ce07bd523cbb30b24e099675e551d006ab97297"
+    },
+    {
+      "path": "media/sound/eli/textures/aoki_bird_1.opus",
+      "size": 135964,
+      "gitBlobSha": "a43e66e2f5dfefe0dfce9feebc6c1332f6fe18a9"
+    },
+    {
+      "path": "media/sound/eli/textures/aoki_birds_and_crickets.opus",
+      "size": 132074,
+      "gitBlobSha": "9bbc3c1ca3e00ce3ae28f470c8c38668ba9cf248"
+    },
+    {
+      "path": "media/sound/eli/textures/aoki_birds_and_crow.opus",
+      "size": 690984,
+      "gitBlobSha": "8bea0d56dbdf4983ac863aa3dd16b46871cbe04c"
+    },
+    {
+      "path": "media/sound/eli/textures/aoki_birds_and_people.opus",
+      "size": 581561,
+      "gitBlobSha": "177dad64425673a3ea89a0862f13437544782bab"
+    },
+    {
+      "path": "media/sound/eli/textures/aoki_birds_dialogue.opus",
+      "size": 362265,
+      "gitBlobSha": "f80b30ff5e02ffd1e957579152b1d7db74d6b247"
+    },
+    {
+      "path": "media/sound/eli/textures/aoki_birds_intensive.opus",
+      "size": 408435,
+      "gitBlobSha": "1b7e09082d4ab30a3764ad1ee8ff7d30cbd442ac"
+    },
+    {
+      "path": "media/sound/eli/textures/aoki_cricket.opus",
+      "size": 236923,
+      "gitBlobSha": "e323c26b27c1a0c1d97eaf6c6ccd79a16cb6c7da"
+    },
+    {
+      "path": "media/sound/eli/textures/aoki_long_japanese_cricket.opus",
+      "size": 385005,
+      "gitBlobSha": "535c3f33fe822fcbc9ed85af75565da3f901b71c"
+    },
+    {
+      "path": "media/sound/eli/textures/aoki_rain.opus",
+      "size": 440424,
+      "gitBlobSha": "45c8fbfa081c8e443f8a32a0a463beed7257fb74"
+    },
+    {
+      "path": "media/sound/eli/textures/aoki_wind.opus",
+      "size": 149159,
+      "gitBlobSha": "024d707474fdedf7cfd7f2981942ff2882587e0e"
+    },
+    {
+      "path": "media/sound/eli/textures/bicycle.opus",
+      "size": 165561,
+      "gitBlobSha": "3e3e2bf2fcde0be5b3f6d9c40b9e8002cfb47a71"
+    },
+    {
+      "path": "media/sound/eli/textures/long_cricket.opus",
+      "size": 380516,
+      "gitBlobSha": "a8a6f3e7159b3aad8e6d89daea680f325135b097"
+    },
+    {
+      "path": "media/sound/eli/textures/road_crickets.opus",
+      "size": 989835,
+      "gitBlobSha": "de44ce506a44189ef3b997ae11dbdaafd849cfc0"
+    },
+    {
+      "path": "media/sound/eli/vox/song_1.opus",
+      "size": 598301,
+      "gitBlobSha": "ca5ab551977c63fe21a2def377a235af92223d38"
+    },
+    {
+      "path": "media/sound/eli/vox/song_2.opus",
+      "size": 713511,
+      "gitBlobSha": "14b4dd70bdffc8e59fc89fdf20c4af1fea2c26b1"
+    },
+    {
+      "path": "media/sound/eli/vox/story.opus",
+      "size": 447238,
+      "gitBlobSha": "4efca5f0b36b94ded32b188847dacae756e047a5"
+    },
+    {
+      "path": "media/sound/jihanki-sfx/additional/coin_drop.opus",
+      "size": 83332,
+      "gitBlobSha": "4587a2541b172721e099d045ea924898599190b9"
+    },
+    {
+      "path": "media/sound/jihanki-sfx/additional/obtain_ticket.opus",
+      "size": 94198,
+      "gitBlobSha": "6341fa3aeba5e50043f08b1959dc2d19efb4b065"
+    },
+    {
+      "path": "media/sound/jihanki-sfx/additional/pickup_close.opus",
+      "size": 23343,
+      "gitBlobSha": "cd834131f949508a8724544a8a8d7fa20a15d651"
+    },
+    {
+      "path": "media/sound/jihanki-sfx/additional/take_off.opus",
+      "size": 15539,
+      "gitBlobSha": "f2d8b8ee029e44b41531b6eb0a0979a57295283d"
     },
     {
       "path": "media/sound/jihanki-sfx/button-sound.opus",
@@ -1368,19 +1543,9 @@
       "gitBlobSha": "b3f75e37c4478145d9d415e74753a8c466384bcc"
     },
     {
-      "path": "media/sound/jihanki-sfx/button-sound.opus",
-      "size": 50580,
-      "gitBlobSha": "e3ea255d3c117d75c50ad83b62c64a865a83df3e"
-    },
-    {
       "path": "media/sound/jihanki-sfx/entering-money.opus",
       "size": 17403,
       "gitBlobSha": "b51fe1e9f7094ee00f7d5ccee1af6cd1b75ed48d"
-    },
-    {
-      "path": "media/sound/jihanki-sfx/entering-money.opus",
-      "size": 253492,
-      "gitBlobSha": "d001d266501c75ac96a41dcf5b49bbb15017468f"
     },
     {
       "path": "media/sound/jihanki-sfx/homebutton.opus",
@@ -1388,24 +1553,29 @@
       "gitBlobSha": "7a2cd023d3cd1e469761fa83c4f5a000ac6131a8"
     },
     {
-      "path": "media/sound/jihanki-sfx/homebutton.opus",
-      "size": 950012,
-      "gitBlobSha": "30a94fa489934bd68c2185f1ed9f7d406f44c6f6"
-    },
-    {
       "path": "media/sound/jihanki-sfx/jihanki-music-loop.opus",
       "size": 596732,
       "gitBlobSha": "1a0cd6749bad67d96c838351ab812a8bf5adfd42"
     },
     {
-      "path": "media/sound/jihanki-sfx/jihanki-music-loop.opus",
-      "size": 8667180,
-      "gitBlobSha": "8aeb56fc40380f1812a3a935d150106c10345128"
+      "path": "media/sound/Session with Tongue Drums.opus",
+      "size": 7046784,
+      "gitBlobSha": "d15266ecdfaedf3133a2da6c41fa757c2a3017c0"
     },
     {
       "path": "media/sound/taki/Alarm (fully isolated).opus",
       "size": 558358,
       "gitBlobSha": "a766427755e0142e7ab40dae234f0f66f6594b7b"
+    },
+    {
+      "path": "media/sound/taki/ame 1.opus",
+      "size": 114382,
+      "gitBlobSha": "bed1076188d16a1bae5230fec9604ec10a56802d"
+    },
+    {
+      "path": "media/sound/taki/ame 2.opus",
+      "size": 312200,
+      "gitBlobSha": "9bee719209baad74fc0e5db7457ffdf311a37ba7"
     },
     {
       "path": "media/sound/taki/Ararm.opus",
@@ -1438,6 +1608,11 @@
       "gitBlobSha": "2fbe9ae4b5dcf128abda2e252723ff1c58d26259"
     },
     {
+      "path": "media/sound/taki/door.opus",
+      "size": 28008,
+      "gitBlobSha": "d7803215557c068138e724b23820339298ef2499"
+    },
+    {
       "path": "media/sound/taki/Melody (ambience).opus",
       "size": 250684,
       "gitBlobSha": "212b99b63148a054f25af7673a250a762418ca67"
@@ -1448,14 +1623,14 @@
       "gitBlobSha": "fea3cb91bd9725e94fbe0b4155c9346feaf6bf51"
     },
     {
-      "path": "media/sound/taki/Music Box Loop.opus",
-      "size": 28091,
-      "gitBlobSha": "97aaaa3a033625dba4375bd476b9662f682c6f9d"
-    },
-    {
       "path": "media/sound/taki/Music Box chord.opus",
       "size": 31667,
       "gitBlobSha": "10a2d2b6faa8a4802fa182414fecef7c3982d361"
+    },
+    {
+      "path": "media/sound/taki/Music Box Loop.opus",
+      "size": 28091,
+      "gitBlobSha": "97aaaa3a033625dba4375bd476b9662f682c6f9d"
     },
     {
       "path": "media/sound/taki/Ring.opus",
@@ -1473,21 +1648,6 @@
       "gitBlobSha": "1bbb2b972491ff723ead208f2541351d90e1d0ae"
     },
     {
-      "path": "media/sound/taki/ame 1.opus",
-      "size": 114382,
-      "gitBlobSha": "bed1076188d16a1bae5230fec9604ec10a56802d"
-    },
-    {
-      "path": "media/sound/taki/ame 2.opus",
-      "size": 312200,
-      "gitBlobSha": "9bee719209baad74fc0e5db7457ffdf311a37ba7"
-    },
-    {
-      "path": "media/sound/taki/door.opus",
-      "size": 28008,
-      "gitBlobSha": "d7803215557c068138e724b23820339298ef2499"
-    },
-    {
       "path": "media/video/Endless_road_MV_Taki_Iirai.mp4",
       "size": 32746766,
       "gitBlobSha": "7f748e8fb6df4fb681c6d297c9bf1673e03b4561"
@@ -1501,21 +1661,6 @@
       "path": "media/video/Hotaru.mp4",
       "size": 47377594,
       "gitBlobSha": "d0e58469e49372d4d5699e0bcd84e792a64fa674"
-    },
-    {
-      "path": "media/video/README.txt",
-      "size": 7293,
-      "gitBlobSha": "d2b1e6cb80effb59a7b36c34ff3102136eba005e"
-    },
-    {
-      "path": "media/video/Shiki.mp4",
-      "size": 58050990,
-      "gitBlobSha": "ad91f24e10a9e887f43aa847399f2789462cb9a9"
-    },
-    {
-      "path": "media/video/Tunnel.mp4",
-      "size": 65430527,
-      "gitBlobSha": "12c4405833fe75e07f54480f099be2bf655e2ae6"
     },
     {
       "path": "media/video/julia_dances/julia_dance_1.mp4",
@@ -1536,6 +1681,21 @@
       "path": "media/video/julia_dances/julia_dance_4.mp4",
       "size": 11195270,
       "gitBlobSha": "f7cf78ff2ab689a9f4c77ba4fa34de26a34a1074"
+    },
+    {
+      "path": "media/video/README.txt",
+      "size": 7293,
+      "gitBlobSha": "d2b1e6cb80effb59a7b36c34ff3102136eba005e"
+    },
+    {
+      "path": "media/video/Shiki.mp4",
+      "size": 58050990,
+      "gitBlobSha": "ad91f24e10a9e887f43aa847399f2789462cb9a9"
+    },
+    {
+      "path": "media/video/Tunnel.mp4",
+      "size": 65430527,
+      "gitBlobSha": "12c4405833fe75e07f54480f099be2bf655e2ae6"
     },
     {
       "path": "media/video/富士山六大妖怪　(saikoneon　動画).mp4",
