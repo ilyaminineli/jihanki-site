@@ -4,10 +4,10 @@
 
   const AUDIO_EXT = /\.(mp3|wav|ogg|m4a|aac|flac|opus)$/i;
   const CHANNELS = [
-    { id: "air", label: "AIR", description: "Birds / rain", groups: ["Environment / weather"], enabled: true },
-    { id: "voices", label: "VOICES", description: "Voices / animal traces", groups: ["Voices / animal traces"], enabled: false },
-    { id: "machine", label: "MACHINE", description: "Door / alarms / signals", groups: ["Environment / contact", "Objects / signals"], enabled: true },
-    { id: "tones", label: "TONES", description: "Music box / melodic fragments", groups: ["Musical fragments"], enabled: false }
+    { id: "forest", label: "FOREST", description: "Aokigahara birds, insects, rain and wind", groups: ["Field textures / Aokigahara"], enabled: true, defaultLevel: 24 },
+    { id: "surroundings", label: "SURROUNDINGS", description: "Roadside, bicycle and passing activity", groups: ["Field textures / Roadside"], enabled: false, defaultLevel: 22 },
+    { id: "traces", label: "TRACES", description: "People, dialogue and found effects", groups: ["Field effects / Uno-Misaki", "Environment / contact", "Objects / signals"], enabled: false, defaultLevel: 16 },
+    { id: "tones", label: "TONES", description: "Musical fragments and instrument recordings", groups: ["Musical fragments", "Musical fragments / Eli"], enabled: false, defaultLevel: 18 }
   ];
 
   const runtimes = new WeakMap();
@@ -20,7 +20,9 @@
   function tracks() {
     return (window.JIHANKI_ARCHIVE || []).filter(item =>
       item && item.type === "audio" && item.category === "sound" &&
-      typeof item.file === "string" && AUDIO_EXT.test(item.file)
+      typeof item.file === "string" && AUDIO_EXT.test(item.file) &&
+      !item.metadata?.eventId &&
+      !String(item.group || "").startsWith("JIHANKI /")
     );
   }
 
@@ -37,19 +39,9 @@
   function runtime(root) {
     let state = runtimes.get(root);
     if (!state) {
-      state = {
-        running: false,
-        generation: 0,
-        active: new Set(),
-        failed: new Set(),
-        channels: new Map()
-      };
+      state = { running: false, generation: 0, active: new Set(), failed: new Set(), channels: new Map() };
       CHANNELS.forEach(channel => state.channels.set(channel.id, {
-        order: [],
-        index: 0,
-        currentId: null,
-        lastId: null,
-        generation: 0
+        order: [], index: 0, currentId: null, lastId: null, generation: 0
       }));
       runtimes.set(root, state);
     }
@@ -79,6 +71,7 @@
 
   function channelMarkup(channel) {
     const count = itemsFor(channel).length;
+    const level = channel.defaultLevel;
     return '<article class="field-source" data-field-channel="' + channel.id + '">' +
       '<label class="field-source-toggle">' +
       '<input type="checkbox" data-field-enabled aria-label="Include ' + esc(channel.label) + ' source"' +
@@ -88,14 +81,39 @@
       '<small>' + esc(channel.description) + '</small></span></label>' +
       '<div class="field-source-detail">' +
       '<label class="field-source-level"><span>LEVEL</span>' +
-      '<input type="range" min="0" max="100" value="28" style="--field-progress:28%" data-field-volume aria-label="' + esc(channel.label) + ' source level" aria-valuetext="28 percent">' +
-      '<output data-field-level>28%</output></label>' +
+      '<input type="range" min="0" max="100" value="' + level + '" style="--field-progress:' + level + '%" data-field-volume aria-label="' + esc(channel.label) + ' source level" aria-valuetext="' + level + ' percent">' +
+      '<output data-field-level>' + level + '%</output></label>' +
       '<span class="field-source-current" data-field-current>' + count + ' RECORDINGS / AUTO</span>' +
       '</div><audio data-field-audio preload="none" hidden></audio></article>';
   }
 
+  function eventCollectionMarkup() {
+    const eventTracks = (window.JIHANKI_ARCHIVE || []).filter(item =>
+      item?.metadata?.eventId === "event-2026-08-15-nagahama-furusato-festival" &&
+      item.type === "audio" && item.file && AUDIO_EXT.test(item.file)
+    );
+    return '<section class="festival-audio" aria-labelledby="festival-audio-heading">' +
+      '<header class="festival-audio-heading">' +
+      '<span class="sound-section-kicker">EVENT RECORDINGS / 15 AUGUST 2026</span>' +
+      '<h3 id="festival-audio-heading">Nagahama Furusato Festival</h3>' +
+      '<p>Three recordings from the festival: two songs and a spoken story. Preserved as event listening, not used as anonymous mixer material.</p>' +
+      '</header>' +
+      (eventTracks.length
+        ? '<div class="festival-audio-list">' + eventTracks.map((item, index) =>
+          '<article class="festival-audio-track" data-festival-track="' + esc(item.id) + '">' +
+          '<span class="festival-audio-number">' + String(index + 1).padStart(2, "0") + '</span>' +
+          '<div><strong>' + esc(item.title) + '</strong><small>' + esc(item.description) + '</small></div>' +
+          '<button type="button" data-festival-play="' + esc(item.id) + '" aria-pressed="false">PLAY</button>' +
+          '</article>'
+        ).join("") + '</div>'
+        : '<p class="listening-empty">Festival recordings are not catalogued yet.</p>') +
+      '<audio data-festival-audio preload="none" hidden></audio>' +
+      '<p class="festival-audio-status" data-festival-status role="status" aria-live="polite">Select a recording to listen.</p>' +
+      '</section>';
+  }
+
   function render() {
-    const count = tracks().length;
+    const count = CHANNELS.reduce((sum, channel) => sum + itemsFor(channel).length, 0);
     const archive = window.JIHANKI_LISTENING_ROOM?.render() ||
       '<section class="listening-room"><p>Archive Listening is unavailable.</p></section>';
     return '<div class="sound-suite">' +
@@ -103,7 +121,7 @@
       '<header class="sound-section-heading">' +
       '<span class="sound-section-kicker">SOUND LAB / FIELD MIX</span>' +
       '<h2 id="sound-lab-heading">Field mix</h2>' +
-      '<p class="sound-lab-explainer">Choose a few kinds of sound. JIHANKI selects the recordings and lets each source move through its own shuffled sequence.</p>' +
+      '<p class="sound-lab-explainer">Choose source families, not individual files. JIHANKI moves through a shuffled set of field recordings while keeping each layer independent.</p>' +
       '</header>' +
       '<section class="field-mix" aria-label="Automatic field mix">' +
       '<div class="field-mix-head"><span>FIELD SOURCES</span><span>' + count + ' RECORDINGS</span></div>' +
@@ -112,9 +130,10 @@
       '<button type="button" data-install-action="start">MAKE A MIX</button>' +
       '<button type="button" data-install-action="stop" disabled>STOP</button>' +
       '</div>' +
-      '<p class="field-mix-status" data-install-status role="status" aria-live="polite">AIR and MACHINE are ready. Add or remove source families, then make a mix.</p>' +
+      '<p class="field-mix-status" data-install-status role="status" aria-live="polite">FOREST is ready. Add another source family or make a mix.</p>' +
       '</section>' +
       '</section>' +
+      eventCollectionMarkup() +
       archive +
       '</div>';
   }
@@ -170,7 +189,8 @@
     state.active.delete(id);
     state.failed.delete(id);
     channelState.currentId = null;
-    setCurrent(scope, id, itemsFor(CHANNELS.find(entry => entry.id === id)).length + " RECORDINGS / AUTO");
+    const config = CHANNELS.find(entry => entry.id === id);
+    setCurrent(scope, id, itemsFor(config).length + " RECORDINGS / AUTO");
   }
 
   function stop(root, quiet) {
@@ -241,7 +261,7 @@
     }
 
     const level = element.querySelector("[data-field-volume]");
-    audio.volume = Math.max(0, Math.min(100, Number(level?.value ?? 28))) / 100;
+    audio.volume = Math.max(0, Math.min(100, Number(level?.value ?? channel.defaultLevel))) / 100;
     audio.loop = false;
     audio.src = item.file;
     channelState.currentId = item.id;
@@ -314,7 +334,59 @@
 
     updateControls(scope);
     updateStatus(scope);
+    window.JIHANKI_EVENTS?.record("field-mix-started", {
+      sources: selected.map(channel => channel.id)
+    });
     return state.active.size;
+  }
+
+  function bindFestival(scope) {
+    const section = scope.querySelector(".festival-audio");
+    if (!section || section.dataset.bound === "true") return;
+    section.dataset.bound = "true";
+    const audio = section.querySelector("[data-festival-audio]");
+    const status = section.querySelector("[data-festival-status]");
+    if (!audio) return;
+
+    function stopFestival() {
+      try { audio.pause(); audio.currentTime = 0; } catch (_) { }
+      audio.removeAttribute("src");
+      audio.load();
+      section.querySelectorAll("[data-festival-play]").forEach(button => button.setAttribute("aria-pressed", "false"));
+    }
+
+    section.addEventListener("click", event => {
+      const button = event.target.closest?.("[data-festival-play]");
+      if (!button || !section.contains(button)) return;
+      const item = (window.JIHANKI_ARCHIVE || []).find(record => record.id === button.dataset.festivalPlay);
+      if (!item?.file) return;
+      const sameTrack = audio.dataset.trackId === item.id;
+      if (sameTrack && !audio.paused) {
+        audio.pause();
+        if (status) status.textContent = "Paused " + item.title + ".";
+        button.setAttribute("aria-pressed", "false");
+        return;
+      }
+      window.JIHANKI_SOUNDSCAPE?.stop?.(document, true);
+      window.JIHANKI_LISTENING_ROOM?.stop?.(document, true);
+      stopFestival();
+      audio.src = item.file;
+      audio.dataset.trackId = item.id;
+      audio.volume = 0.85;
+      audio.load();
+      const promise = audio.play();
+      if (status) status.textContent = "Playing " + item.title + ".";
+      button.setAttribute("aria-pressed", "true");
+      if (promise?.catch) promise.catch(() => {
+        if (status) status.textContent = "Playback could not start. Select PLAY to try again.";
+        button.setAttribute("aria-pressed", "false");
+      });
+    });
+    audio.addEventListener("ended", stopFestival);
+    audio.addEventListener("error", () => {
+      if (status) status.textContent = "This recording could not be loaded.";
+      stopFestival();
+    });
   }
 
   function bind(root) {
@@ -324,6 +396,7 @@
     const state = runtime(scope);
 
     CHANNELS.forEach(channel => setChannelVolume(scope, channel.id));
+    bindFestival(scope.parentElement || scope);
 
     scope.querySelectorAll("[data-field-audio]").forEach(audio => {
       const channel = audio.closest("[data-field-channel]");
@@ -350,7 +423,10 @@
       const action = event.target.closest?.("[data-install-action]");
       if (!action || !scope.contains(action)) return;
       if (action.dataset.installAction === "start") start(scope);
-      else if (action.dataset.installAction === "stop") stop(scope, false);
+      else if (action.dataset.installAction === "stop") {
+        stop(scope, false);
+        window.JIHANKI_EVENTS?.record("field-mix-stopped", {});
+      }
     });
 
     scope.addEventListener("change", event => {
@@ -386,24 +462,29 @@
       if (id) setChannelVolume(scope, id);
     });
 
-    window.JIHANKI_AUDIO?.bindMedia(scope);
+    window.JIHANKI_AUDIO?.bindMedia(scope.parentElement || scope);
     updateControls(scope);
     return true;
   }
 
   function dispose(root) {
-    stop(root, true);
+    const scope = installationRoot(root);
+    if (scope) {
+      stop(scope, true);
+      const festival = scope.parentElement?.querySelector(".festival-audio audio");
+      if (festival) {
+        try { festival.pause(); } catch (_) { }
+        festival.removeAttribute("src");
+        festival.load();
+      }
+    }
   }
 
   function getState(root) {
     const scope = installationRoot(root);
     if (!scope) return { running: false, activeIds: [], failedIds: [] };
     const state = runtime(scope);
-    return {
-      running: state.running,
-      activeIds: [...state.active],
-      failedIds: [...state.failed]
-    };
+    return { running: state.running, activeIds: [...state.active], failedIds: [...state.failed] };
   }
 
   window.JIHANKI_SOUNDSCAPE = { tracks, render, bind, start, stop, dispose, getState };
