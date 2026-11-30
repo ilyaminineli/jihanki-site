@@ -578,9 +578,18 @@ if (documentText) {
         ["daily-2026-08-03", "koba-san-drives-us-to-satyam-1-the-former-kamikuishiki-com", "photo-173"],
         ["daily-2026-08-03", "koba-san-drives-us-to-satyam-1-the-former-kamikuishiki-com", "photo-127"],
         ["daily-2026-08-road-trip", "kyoto-a-hotel-a-friend-and-a-nintendo-ds", "photo-22"],
+        ["daily-2026-08-road-trip", "castle-visits-osaka-castle-and-ueno-castle", "photo-167"],
+        ["daily-2026-08-road-trip", "castle-visits-osaka-castle-and-ueno-castle", "photo-172"],
         ["photo-identification-evidence", "nagahama-furusato-event-evidence", "photo-179"],
         ["photo-identification-evidence", "nagahama-furusato-event-evidence", "photo-180"]
       ];
+      const unlinkedPhotoReferences = (context.window.JIHANKI_ARCHIVE || []).filter(record =>
+        /addition_\d+\s*\(\s*\d+\s*\)(?:\.jpe?g)?/i.test(String(record.description || ""))
+      );
+      if (unlinkedPhotoReferences.length) {
+        report("Archive descriptions still expose raw photo-folder references: " +
+          unlinkedPhotoReferences.map(record => record.id).join(" | "));
+      }
       documentPhotoBlocks.forEach(([documentId, sectionId, recordId]) => {
         const document = payload.documents.find(entry => entry.id === documentId);
         const section = document?.sections?.find(entry => entry.id === sectionId);
