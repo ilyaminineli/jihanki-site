@@ -141,7 +141,7 @@
 }
 
 .markdown-audio-label {
-  font-size: 10px;
+  font: 10px/1.4 var(--jhk-font-label);
   letter-spacing: .1em;
   color: var(--jhk-color-gray-170);
   margin-bottom: 7px
@@ -245,7 +245,7 @@
   display: block;
   margin-bottom: 7px;
   color: var(--jhk-color-gray-119);
-  font-size: 9px;
+  font: 9px/1.4 var(--jhk-font-label);
   letter-spacing: .14em
 }
 
@@ -490,7 +490,7 @@
 .video-artifact-meta {
   margin: 0 0 8px;
   color: var(--jhk-color-gray-255-a-3500);
-  font-size: 8px;
+  font: 8px/1.4 var(--jhk-font-label);
   letter-spacing: .11em;
   text-transform: uppercase
 }
@@ -501,7 +501,7 @@
   border-left: 2px solid var(--jhk-color-gray-255-a-3800);
   background: var(--jhk-color-gray-255-a-0250);
   color: var(--jhk-color-gray-255-a-6800);
-  font: 11px/1.65 var(--jhk-font-mono);
+  font: 11px/1.65 var(--jhk-font-body);
   max-height: 34vh;
   overflow: auto
 }
@@ -510,7 +510,7 @@
   display: block;
   margin-bottom: 7px;
   color: var(--jhk-color-gray-255-a-3200);
-  font-size: 8px;
+  font: 8px/1.4 var(--jhk-font-label);
   letter-spacing: .16em;
   text-transform: uppercase
 }
@@ -518,7 +518,7 @@
 .video-artifact-voices {
   margin: -7px 0 13px;
   color: var(--jhk-color-gray-255-a-4200);
-  font-size: 8px;
+  font: 8px/1.4 var(--jhk-font-label);
   letter-spacing: .12em;
   text-transform: uppercase
 }
@@ -750,7 +750,7 @@ video[controls]:focus-visible,
 .map-eyebrow {
   display: block;
   color: var(--jhk-color-gray-119);
-  font-size: 9px;
+  font: 9px/1.4 var(--jhk-font-label);
   letter-spacing: .16em;
 }
 
@@ -1196,11 +1196,11 @@ video[controls]:focus-visible,
 }
 
 .sound-installation h2 {
-  font-family: var(--jhk-font-display);
   font-size: 18px;
   letter-spacing: .1em;
   font-weight: 400;
   margin: 10px 0 6px;
+  font-family: var(--jhk-font-label);
 }
 
 .sound-installation>p {
@@ -1817,7 +1817,7 @@ select {
 .museum-care-section h2 {
   margin: 0 0 7px;
   color: var(--jhk-color-gray-170);
-  font-size: 11px;
+  font: 11px/1.35 var(--jhk-font-label);
   font-weight: 400;
   letter-spacing: .12em;
 }
@@ -1825,8 +1825,7 @@ select {
 .museum-care-section p,
 .museum-storage-note {
   color: var(--jhk-color-gray-119);
-  font-size: 10px;
-  line-height: 1.5;
+  font: 10px/1.5 var(--jhk-font-body);
 }
 
 .museum-care-section button {
@@ -3013,11 +3012,11 @@ select {
 .sound-installation h2 {
   margin: 12px 0 6px;
   color: var(--jhk-color-gray-241);
-  font-family: var(--jhk-font-display);
   font-size: 21px;
   letter-spacing: .1em;
   font-weight: 400;
   font-synthesis: none;
+  font-family: var(--jhk-font-label);
 }
 
 .sound-lab-explainer {
@@ -3930,6 +3929,7 @@ html.machine-scroll body {
 
 .artifact-relations .relation-copy small {
   margin: 0;
+  font: 8px/1.35 var(--jhk-font-label);
   overflow-wrap: anywhere;
 }
 

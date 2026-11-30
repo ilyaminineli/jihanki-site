@@ -155,7 +155,7 @@ a {
 
 .section h2 {
   margin: 0 0 20px;
-  font-family: var(--jhk-font-display);
+  font-family: var(--jhk-font-label);
   font-weight: 400;
   font-size: 20px;
   letter-spacing: .1em;
@@ -163,7 +163,7 @@ a {
 
 .section h3 {
   margin: 26px 0 10px;
-  font-family: var(--jhk-font-display);
+  font-family: var(--jhk-font-label);
   font-weight: 400;
   font-size: 14px;
   letter-spacing: .08em;
@@ -188,6 +188,8 @@ a {
 
 .module-title {
   margin: 0 !important;
+  font-family: var(--jhk-font-label);
+  font-weight: 400;
 }
 
 .lead {
@@ -479,6 +481,7 @@ a {
 .release-cover figcaption {
   margin-top: 7px;
   color: var(--muted);
+  font-family: var(--jhk-font-label);
   font-size: 9px;
   letter-spacing: .14em;
   text-transform: uppercase

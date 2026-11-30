@@ -269,18 +269,20 @@ requireText(index, /rel="preconnect" href="https:\/\/fonts\.googleapis\.com"/,
   "Google Fonts should be preconnected from the document head.");
 requireText(index, /rel="preconnect" href="https:\/\/fonts\.gstatic\.com" crossorigin/,
   "Google font files should use an early gstatic preconnect.");
-requireText(tokenCss, /--jhk-font-ui:\s*var\(--jhk-font-mono\)/,
-  "Interface typography must use the terminal font token.");
+requireText(tokenCss, /--jhk-font-label:\s*var\(--jhk-font-mono\)/,
+  "English labels must use the central VT323 label token.");
+requireText(tokenCss, /--jhk-font-ui:\s*var\(--jhk-font-label\)/,
+  "Interface typography must use the shared VT323 label token.");
 requireText(tokenCss, /--jhk-font-body:\s*["']Zen Antique["']/,
   "Zen Antique must be the primary body font, not a trailing fallback.");
-requireText(tokenCss, /--jhk-font-meta:\s*9px\/1\.4 var\(--jhk-font-mono\)/,
-  "Metadata typography must use the terminal font token.");
+requireText(tokenCss, /--jhk-font-meta:\s*9px\/1\.4 var\(--jhk-font-label\)/,
+  "Metadata typography must use the shared VT323 label token.");
 requireText(tokenCss, /html,\s*body\s*\{[^}]*font-family:\s*var\(--jhk-font-body\)/s,
   "The page baseline must inherit the shared body font.");
 requireText(tokenCss, /--jhk-font-japanese-dot:\s*["']DotGothic16/, "Japanese DotGothic role is missing.");
 requireText(tokenCss, /--jhk-font-display:\s*["']Zen Antique/, "Zen Antique display role is missing.");
 requireText(tokenCss, /--jhk-font-body:\s*["']Zen Antique/, "Zen Antique must remain the first-choice body font.");
-requireText(tokenCss, /--jhk-font-ui:\s*var\(--jhk-font-mono\)/, "Terminal UI must use the shared VT323 role.");
+requireText(tokenCss, /--jhk-font-ui:\s*var\(--jhk-font-label\)/, "Terminal UI must use the shared VT323 role.");
 requireText(archiveCss, /\.markdown-rendered\s*\{[^}]*font-family:\s*var\(--jhk-font-body\)/s,
   "Markdown note containers must explicitly use the shared body font.");
 requireText(archiveCss, /\.markdown-rendered h1,[\s\S]*?font-family:\s*var\(--jhk-font-display\)/,
@@ -295,8 +297,8 @@ requireText(analogCss, /button,\s*input,\s*select,\s*textarea\s*\{[^}]*font-fami
 requireText(archiveCss, /\.exploration-heading h1\s*\{[^}]*font-family:\s*var\(--jhk-font-display\)/s,
   "Exploration and Memory Map panel headings must use the display typeface.");
 const soundHeadingRules = [...archiveCss.matchAll(/\.sound-installation h2\s*\{([^}]*)\}/g)];
-if (soundHeadingRules.length < 2 || soundHeadingRules.some((match) => !/font-family:\s*var\(--jhk-font-display\)/.test(match[1]))) {
-  issues.push("All legacy Sound Lab heading overrides must preserve the display typeface.");
+if (soundHeadingRules.length < 2 || soundHeadingRules.some((match) => !/var\(--jhk-font-label\)/.test(match[1]))) {
+  issues.push("All legacy Sound Lab heading overrides must use the VT323 label typeface.");
 }
 requireText(archiveCss, /\.sound-lab-explainer\s*\{[^}]*font-family:\s*var\(--jhk-font-body\)\s*!important/s,
   "Sound Lab explanatory text must preserve the shared body typeface.");
@@ -316,6 +318,50 @@ requireText(aokigaharaCss, /body\s*\{[^}]*font-family:\s*var\(--jhk-font-body\)/
   "Aokigahara reading text must use the shared body typeface.");
 requireText(archiveCss, /\.artifact-relations \.relation-copy strong\s*\{[^}]*font:\s*400 11px\/1\.35 var\(--jhk-font-display\)/s,
   "Related-record titles must use the display typeface while metadata remains terminal.");
+const fontStylesheets = [shellCss, screenCss, artifactCss, archiveCss, analogCss, chronologyCss, soundCss, mapCss, collectionCss, aokigaharaCss];
+const declaredFontTokens = new Set([...tokenCss.matchAll(/(--jhk-font-[\w-]+)\s*:/g)].map(match => match[1]));
+const referencedFontTokens = new Set(fontStylesheets.join("\n").match(/var\((--jhk-font-[\w-]+)/g)?.map(value => value.slice(4, -1)) || []);
+for (const token of referencedFontTokens) {
+  if (!declaredFontTokens.has(token)) issues.push("Undefined shared font token: " + token);
+}
+if (/(?:font-family|font)\s*:[^;]*(?:system-ui|Arial|Georgia|Times New Roman|Courier New|Noto Serif JP|Yu Mincho|sans-serif|serif|monospace)/i.test(fontStylesheets.join("\n"))) {
+  issues.push("Component styles must use shared JIHANKI font tokens, not local font stacks.");
+}
+const expectedStyleOrder = ["css/modular-style.css", "css/archive-system.css", "css/jihanki-analog.css",
+  "css/machine-shell.css", "css/machine-screen.css", "css/artifact.css", "css/collection.css",
+  "css/chronology.css", "css/memory-map.css", "css/sound-lab.css"].map(href => styleLinks.indexOf(href));
+if (expectedStyleOrder.some((position, index) => position < 0 || (index > 0 && position <= expectedStyleOrder[index - 1]))) {
+  issues.push("Legacy CSS layers must load before the extracted component stylesheets.");
+}
+const mapToolbarRules = [...mapCss.matchAll(/\.map-toolbar strong\s*\{([^}]*)\}/g)];
+if (!mapToolbarRules.length || mapToolbarRules.some(match => !/var\(--jhk-font-label\)/.test(match[1]))) {
+  issues.push("Memory Network is an English UI label and must use VT323.");
+}
+const soundModuleRules = [...soundCss.matchAll(/\.sound-installation h2\s*\{([^}]*)\}/g)];
+if (!soundModuleRules.length || soundModuleRules.some(match => !/var\(--jhk-font-label\)/.test(match[1]))) {
+  issues.push("Build a mix must use VT323 in the modular Sound Lab stylesheet.");
+}
+for (const [selector, label] of [
+  [".artifact-section-label", "Artifact section labels"],
+  [".video-artifact-meta", "VIDEO / ARCHIVE metadata"],
+  [".video-artifact-description-label", "Video description labels"],
+  [".video-artifact-voices", "Video voice metadata"]
+]) {
+  const block = blockFor(archiveCss, selector + " {");
+  if (!/var\(--jhk-font-label\)/.test(block)) issues.push(label + " must use VT323.");
+}
+requireText(archiveCss, /\.video-artifact-description\s*\{[^}]*var\(--jhk-font-body\)/s,
+  "Video descriptions are prose and must use Zen Antique body typography.");
+requireText(archiveCss, /\.markdown-audio-label\s*\{[^}]*var\(--jhk-font-label\)/s,
+  "Audio labels must use VT323.");
+requireText(chronologyCss, /\.temporal-now>strong\s*\{[^}]*var\(--jhk-font-label\)/s,
+  "Chronology phase labels must use VT323.");
+requireText(chronologyCss, /\.temporal-timeline-heading>strong\s*\{[^}]*var\(--jhk-font-label\)/s,
+  "Timeline is an English interface label and must use VT323.");
+requireText(chronologyCss, /\.temporal-month-header h3\s*\{[^}]*var\(--jhk-font-label\)/s,
+  "Month headings are English interface labels and must use VT323.");
+requireText(aokigaharaCss, /\.module-title\s*\{[^}]*font-family:\s*var\(--jhk-font-label\)/s,
+  "Aokigahara module headings must use VT323.");
 if (/IBM Plex Sans/i.test(archiveCss + analogCss + chronologyCss + soundCss + mapCss + collectionCss)) {
   issues.push("IBM Plex Sans should not be reintroduced as a global interface font.");
 }

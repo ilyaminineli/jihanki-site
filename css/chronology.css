@@ -70,7 +70,7 @@
 .temporal-now>strong {
   margin: 8px 0 2px;
   color: var(--jhk-text-strong);
-  font: 400 clamp(30px, 5.4vw, 46px)/1.0 var(--jhk-font-display);
+  font: 400 clamp(30px, 5.4vw, 46px)/1.0 var(--jhk-font-label);
   letter-spacing: .015em;
 }
 
@@ -90,7 +90,7 @@
   display: block;
   margin: 8px 0 0;
   color: var(--jhk-text);
-  font: 400 clamp(20px, 3vw, 25px)/1 var(--jhk-font-display);
+  font: 400 clamp(20px, 3vw, 25px)/1 var(--jhk-font-label);
   letter-spacing: 0;
   text-align: right;
 }
@@ -166,7 +166,7 @@
 
 .temporal-timeline-heading>strong {
   color: var(--jhk-text-strong);
-  font: 400 24px/.95 var(--jhk-font-display);
+  font: 400 24px/.95 var(--jhk-font-label);
   letter-spacing: .01em;
 }
 
@@ -268,7 +268,7 @@
   padding: 0;
   border: 0;
   color: var(--jhk-text-strong);
-  font: 400 17px/1 var(--jhk-font-display);
+  font: 400 17px/1 var(--jhk-font-label);
   letter-spacing: .08em;
 }
 

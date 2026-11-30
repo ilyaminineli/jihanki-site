@@ -337,9 +337,10 @@
   --jhk-font-body: "Zen Antique", Georgia, "Times New Roman", serif;
   --jhk-font-japanese: var(--jhk-font-display);
   --jhk-font-japanese-dot: "DotGothic16", "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
-  --jhk-font-ui: var(--jhk-font-mono);
-  --jhk-font-interface: var(--jhk-font-mono);
-  --jhk-font-meta: 9px/1.4 var(--jhk-font-mono);
+  --jhk-font-label: var(--jhk-font-mono);
+  --jhk-font-ui: var(--jhk-font-label);
+  --jhk-font-interface: var(--jhk-font-label);
+  --jhk-font-meta: 9px/1.4 var(--jhk-font-label);
 
   /* Shape, spacing, and shared borders */
   --jhk-radius: 0;

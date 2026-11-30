@@ -44,7 +44,7 @@
 }
 
 .map-toolbar strong {
-  font: 400 17px/1.2 var(--jhk-font-display);
+  font: 400 17px/1.2 var(--jhk-font-label);
   letter-spacing: .01em;
 }
 
@@ -537,7 +537,7 @@
 
 .map-toolbar strong {
   color: var(--jhk-text-strong);
-  font: 400 17px/1.2 var(--jhk-font-display);
+  font: 400 17px/1.2 var(--jhk-font-label);
   letter-spacing: .01em;
   text-transform: none;
 }

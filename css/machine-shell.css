@@ -17,6 +17,7 @@ body {
 
 button {
     font: inherit;
+    font-family: var(--jhk-font-interface);
 }
 
 #viewport {
