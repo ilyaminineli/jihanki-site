@@ -617,6 +617,7 @@
       return false;
     }
     updateCreditDisplay();
+    window.JIHANKI_AUDIO?.eventCue?.("ticket");
     lastDispensed = item.id;
     try {
       const receipt = window.JIHANKI_RECEIPTS.create(item);
@@ -626,6 +627,7 @@
       window.JIHANKI_EVENTS.record("memory-dispensed", {
         itemId: item.id, receipt: receipt.code, creditsRemaining: credits
       });
+      window.JIHANKI_AUDIO?.eventCue?.("pickupClose");
       openItem(item, receipt);
       return true;
     } catch (error) {
