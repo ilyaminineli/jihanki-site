@@ -4,10 +4,10 @@
 
   const AUDIO_EXT = /\.(mp3|wav|ogg|m4a|aac|flac|opus)$/i;
   const CHANNELS = [
-    { id: "forest", label: "FOREST", description: "Aokigahara birds, insects, rain and wind", groups: ["Field textures / Aokigahara"], enabled: true, defaultLevel: 24 },
-    { id: "surroundings", label: "SURROUNDINGS", description: "Roadside, bicycle and passing activity", groups: ["Field textures / Roadside"], enabled: false, defaultLevel: 22 },
-    { id: "traces", label: "TRACES", description: "People, dialogue and found effects", groups: ["Field effects / Uno-Misaki", "Environment / contact", "Objects / signals"], enabled: false, defaultLevel: 16 },
-    { id: "tones", label: "TONES", description: "Musical fragments and instrument recordings", groups: ["Musical fragments", "Musical fragments / Eli"], enabled: false, defaultLevel: 18 }
+    { id: "air", label: "AIR", description: "Aokigahara forest and roadside textures", groups: ["Field textures / Aokigahara", "Field textures / Roadside"], enabled: true, defaultLevel: 28 },
+    { id: "machine", label: "MACHINE", description: "Contact, object and mechanical recordings", groups: ["Environment / contact", "Objects / signals"], enabled: true, defaultLevel: 28 },
+    { id: "voices", label: "VOICES", description: "Human traces and found field effects", groups: ["Voices / animal traces", "Field effects / Uno-Misaki"], enabled: false, defaultLevel: 28 },
+    { id: "tones", label: "TONES", description: "Musical fragments and instrument recordings", groups: ["Musical fragments", "Musical fragments / Eli"], enabled: false, defaultLevel: 28 }
   ];
 
   const runtimes = new WeakMap();
@@ -81,7 +81,7 @@
       '<small>' + esc(channel.description) + '</small></span></label>' +
       '<div class="field-source-detail">' +
       '<label class="field-source-level"><span>LEVEL</span>' +
-      '<input type="range" min="0" max="100" value="' + level + '" style="--field-progress:' + level + '%" data-field-volume aria-label="' + esc(channel.label) + ' source level" aria-valuetext="' + level + ' percent">' +
+      '<input type="range" min="0" max="100" value="' + level + '" style="--field-progress:28%" data-field-volume aria-label="' + esc(channel.label) + ' source level" aria-valuetext="' + level + ' percent">' +
       '<output data-field-level>' + level + '%</output></label>' +
       '<span class="field-source-current" data-field-current>' + count + ' RECORDINGS / AUTO</span>' +
       '</div><audio data-field-audio preload="none" hidden></audio></article>';
@@ -130,7 +130,7 @@
       '<button type="button" data-install-action="start">MAKE A MIX</button>' +
       '<button type="button" data-install-action="stop" disabled>STOP</button>' +
       '</div>' +
-      '<p class="field-mix-status" data-install-status role="status" aria-live="polite">FOREST is ready. Add another source family or make a mix.</p>' +
+      '<p class="field-mix-status" data-install-status role="status" aria-live="polite">AIR and MACHINE are ready. Add another source family or make a mix.</p>' +
       '</section>' +
       '</section>' +
       eventCollectionMarkup() +
