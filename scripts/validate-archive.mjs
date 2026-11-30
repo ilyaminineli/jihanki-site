@@ -438,7 +438,7 @@ if (documentText) {
       const prosePhotoFilenames = payload.documents.flatMap(document =>
         (document.sections || []).flatMap(section =>
           (section.blocks || []).filter(block => block.type === "paragraph" &&
-            /(?:addition_[1-9]\\s*\\(\\d+\\)\\.(?:jpg|jpeg|png)|taki_photos\\s*\\(\\d+\\)\\.(?:jpg|jpeg|png))/i.test(String(block.text || "")))
+            /(?:addition_[1-9]\s*\(\d+\)\.(?:jpg|jpeg|png)|taki_photos\s*\(\d+\)\.(?:jpg|jpeg|png))/i.test(String(block.text || "")))
             .map(block => document.id + "/" + section.id + ": " + block.text)
         )
       );
