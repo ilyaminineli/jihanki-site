@@ -223,8 +223,8 @@ if (documentText) {
       if (aokigaharaDossier?.title !== "FUJI SONIC PI — AOKIGAHARA PENTALOGY") {
         report("Aokigahara dossier must use the public album title.");
       }
-      if (!projectStatementText.includes("I left a recorder in the forest")) {
-        report("Aokigahara project statement must retain the field-recording origin in a personal, first-person account.");
+      if (!projectStatementText.includes("We left a recorder in the forest")) {
+        report("Aokigahara project statement must retain the field-recording origin in a shared first-person account.");
       }
       const musicFlow = (aokigaharaDossier?.sections || []).find(section => section.id === "system-flow");
       const musicFlowText = (musicFlow?.blocks || []).map(block => block.text || "").join("\\n");
@@ -714,8 +714,8 @@ if (!existsSync(path.join(root, "sw.js"))) report("Missing service worker: sw.js
 for (const [page, prefix] of [["index.html", "site"], ["projects/aokigahara/index.html", "AOKIGAHARA"]]) {
   const html = read(page);
   if (page === "projects/aokigahara/index.html") {
-    if (!html.includes("HOW THE MUSIC RUNS") || !html.includes("I left a recorder in the forest")) {
-      report("AOKIGAHARA page must retain its revised project heading and first-person field-recording origin.");
+    if (!html.includes("HOW THE MUSIC RUNS") || !html.includes("We left a recorder in the forest")) {
+      report("AOKIGAHARA page must retain its revised project heading and shared first-person field-recording origin.");
     }
     if (/INITIAL CONDITIONS|INDEPENDENT PROCESSES|PROBABILISTIC EVENTS|STATE ACCUMULATION/.test(html)) {
       report("AOKIGAHARA page must not restore the old SYSTEM FLOW text ladder.");
