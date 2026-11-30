@@ -148,7 +148,16 @@
     "daily-2026-08-03": [
       { id: "daily-2026-07-23", kind: "guide-to-later-visit", label: "KOBA-SAN'S LOCAL MAP" },
       { id: "photo-127", kind: "field-visit-photograph", label: "SATYAM 1 / EARLIER VIEW" },
-      { id: "photo-173", kind: "field-visit-photograph", label: "SATYAM 1 / PRESENT-DAY CLEARING" }
+      { id: "photo-173", kind: "field-visit-photograph", label: "SATYAM 1 / PRESENT-DAY CLEARING" },
+      { id: "photo-126", kind: "museum-visit-photograph", label: "KAWAGUCHIKO / OUTDOOR AIRCRAFT DISPLAY" },
+      { id: "photo-252", kind: "museum-visit-photograph", label: "MUSEUM / HANGAR OVERVIEW" },
+      { id: "photo-253", kind: "museum-visit-photograph", label: "BATTLESHIP YAMATO / TRIALS PHOTOGRAPH" },
+      { id: "photo-254", kind: "museum-visit-photograph", label: "AVIATION HALL / AIRCRAFT FUSELAGE" },
+      { id: "photo-255", kind: "museum-visit-photograph", label: "AVIATION HALL / AIRCRAFT MARKED カ-753" },
+      { id: "photo-256", kind: "museum-visit-photograph", label: "PEARL HARBOR 75 / DISPLAY CASE" },
+      { id: "photo-257", kind: "museum-visit-photograph", label: "AVIATION HALL / ENGINE AND PROPELLER" },
+      { id: "photo-258", kind: "museum-visit-photograph", label: "TOKYO AIR RAID / 10 MARCH 1945" },
+      { id: "photo-259", kind: "museum-visit-photograph", label: "MUSEUM / PROPELLER AND ENGINE ASSEMBLY" }
     ],
     "photo-06": [
       { id: "photo-170", kind: "possible-same-viewpoint", label: "GOKODAI / FOGGY VIEWPOINT" },
@@ -349,6 +358,62 @@
       { id: "person-miura-masashige", kind: "shop-contact-memory", label: "三浦正重さん / KADOYA SHOTEN" },
       { id: "photo-183", kind: "filming-location-photograph", label: "KADOYA SHOTEN / EXTERIOR" },
       { id: "photo-29", kind: "filming-location-interior", label: "KADOYA SHOTEN / THE OLD SHOP COUNTER" }
+    ],
+    "photo-252": [
+      { id: "daily-2026-08-03", kind: "museum-visit-photograph", label: "3 AUGUST / MUSEUM VISIT" },
+      { id: "photo-126", kind: "same-museum-visit", label: "KAWAGUCHIKO / OUTDOOR AIRCRAFT DISPLAY" },
+      { id: "photo-254", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" },
+      { id: "photo-255", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" },
+      { id: "photo-257", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" }
+    ],
+    "photo-253": [
+      { id: "daily-2026-08-03", kind: "museum-visit-photograph", label: "3 AUGUST / MUSEUM VISIT" },
+      { id: "photo-126", kind: "same-museum-visit", label: "KAWAGUCHIKO / OUTDOOR AIRCRAFT DISPLAY" },
+      { id: "photo-256", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" },
+      { id: "photo-258", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" },
+      { id: "photo-259", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" }
+    ],
+    "photo-254": [
+      { id: "daily-2026-08-03", kind: "museum-visit-photograph", label: "3 AUGUST / MUSEUM VISIT" },
+      { id: "photo-126", kind: "same-museum-visit", label: "KAWAGUCHIKO / OUTDOOR AIRCRAFT DISPLAY" },
+      { id: "photo-252", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" },
+      { id: "photo-255", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" },
+      { id: "photo-257", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" }
+    ],
+    "photo-255": [
+      { id: "daily-2026-08-03", kind: "museum-visit-photograph", label: "3 AUGUST / MUSEUM VISIT" },
+      { id: "photo-126", kind: "same-museum-visit", label: "KAWAGUCHIKO / OUTDOOR AIRCRAFT DISPLAY" },
+      { id: "photo-252", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" },
+      { id: "photo-254", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" },
+      { id: "photo-257", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" }
+    ],
+    "photo-256": [
+      { id: "daily-2026-08-03", kind: "museum-visit-photograph", label: "3 AUGUST / MUSEUM VISIT" },
+      { id: "photo-126", kind: "same-museum-visit", label: "KAWAGUCHIKO / OUTDOOR AIRCRAFT DISPLAY" },
+      { id: "photo-253", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" },
+      { id: "photo-258", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" },
+      { id: "photo-259", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" }
+    ],
+    "photo-257": [
+      { id: "daily-2026-08-03", kind: "museum-visit-photograph", label: "3 AUGUST / MUSEUM VISIT" },
+      { id: "photo-126", kind: "same-museum-visit", label: "KAWAGUCHIKO / OUTDOOR AIRCRAFT DISPLAY" },
+      { id: "photo-252", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" },
+      { id: "photo-254", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" },
+      { id: "photo-255", kind: "same-aviation-collection", label: "AVIATION HALL / AIRCRAFT COLLECTION" }
+    ],
+    "photo-258": [
+      { id: "daily-2026-08-03", kind: "museum-visit-photograph", label: "3 AUGUST / MUSEUM VISIT" },
+      { id: "photo-126", kind: "same-museum-visit", label: "KAWAGUCHIKO / OUTDOOR AIRCRAFT DISPLAY" },
+      { id: "photo-253", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" },
+      { id: "photo-256", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" },
+      { id: "photo-259", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" }
+    ],
+    "photo-259": [
+      { id: "daily-2026-08-03", kind: "museum-visit-photograph", label: "3 AUGUST / MUSEUM VISIT" },
+      { id: "photo-126", kind: "same-museum-visit", label: "KAWAGUCHIKO / OUTDOOR AIRCRAFT DISPLAY" },
+      { id: "photo-253", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" },
+      { id: "photo-256", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" },
+      { id: "photo-258", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" }
     ]
   };
 
@@ -384,7 +449,9 @@
     { from: "Katori Station", to: "Katori Jingu", kind: "near", label: "APPROX. HALF-HOUR WALK / TAKISMANA’S ACCOUNT" },
     { from: "Katori Station", to: "Katori", kind: "within", label: "KATORI LOCALITY" },
     { from: "Katori Jingu", to: "Katori", kind: "within", label: "KATORI LOCALITY" },
-    { from: "Kashima Jingū", to: "Katori Jingu", kind: "connected-to", label: "TOGOKU SANSHA / TWO SHRINES VISITED IN THE ACCOUNT" }
+    { from: "Kashima Jingū", to: "Katori Jingu", kind: "connected-to", label: "TOGOKU SANSHA / TWO SHRINES VISITED IN THE ACCOUNT" },
+    { from: "Kawaguchiko Motor and Aviation Museum", to: "Narusawa", kind: "within", label: "IN NARUSAWA" },
+    { from: "Narusawa", to: "Yamanashi", kind: "within", label: "IN PREFECTURE" }
   ];
 
   const TRAILS = [

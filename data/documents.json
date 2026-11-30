@@ -3748,27 +3748,42 @@
       "recordIds": [
         "daily-2026-08-03",
         "photo-173",
-        "photo-127"
+        "photo-127",
+        "photo-126",
+        "photo-252",
+        "photo-253",
+        "photo-254",
+        "photo-255",
+        "photo-256",
+        "photo-257",
+        "photo-258",
+        "photo-259"
       ],
       "tags": [
         "Japan",
         "Satyam 1",
         "Kamikuishiki",
         "memory",
-        "historical research"
+        "historical research",
+        "Kawaguchiko Motor and Aviation Museum",
+        "Narusawa",
+        "aviation",
+        "Battleship Yamato",
+        "Pearl Harbor",
+        "Tokyo air raid"
       ],
       "sections": [
         {
           "id": "museum-of-military-aircraft",
-          "title": "Museum of Military Aircraft",
+          "title": "Kawaguchiko Motor and Aviation Museum",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "We visited a museum dedicated to military aircraft."
+              "text": "We visited the Kawaguchiko Motor and Aviation Museum in Narusawa. The automobile collection and seasonal aviation hall are parts of the same museum complex; these photographs are from the aviation hall."
             },
             {
               "type": "paragraph",
-              "text": "The atmosphere was distinctly Japanese: a mixture of technology, history, preservation and memory."
+              "text": "The hall contained several aircraft. The photographs show a pale-blue aircraft marked J-BAAI, a light-coloured aircraft marked カ-753, and close views of other aircraft in the collection."
             },
             {
               "type": "paragraph",
@@ -3776,7 +3791,61 @@
             },
             {
               "type": "paragraph",
-              "text": "The visit reinforced the idea that Japan's relationship with technology is not only futuristic and digital. It also encompasses preserved machinery, historical memory and artefacts carrying stories from previous generations."
+              "text": "The other displays included a framed photograph labelled “Battleship ‘YAMATO’ on trials, 1941”, an issue of Smithsonian Air & Space titled “Pearl Harbor 75”, and an image captioned 東京大空襲 1945年3月10日 (Tokyo air raid, 10 March 1945)."
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/taki_photos (46).png",
+              "alt": "Outdoor aircraft display at the Kawaguchiko Motor and Aviation Museum",
+              "caption": "Outdoor aircraft display · photo-126"
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (1).jpg",
+              "alt": "Aircraft displayed together in the aviation hall, including a pale-blue aircraft marked J-BAAI",
+              "caption": "Aviation hall / hangar overview · photo-252"
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (2).jpg",
+              "alt": "Framed photograph captioned Battleship YAMATO on trials, 1941",
+              "caption": "Battleship Yamato / trials, 1941 · photo-253"
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (3).jpg",
+              "alt": "Close view of a dark-green aircraft and its red roundel",
+              "caption": "Aircraft fuselage / red roundel · photo-254"
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (4).jpg",
+              "alt": "Underside of a light-coloured aircraft marked カ-753",
+              "caption": "Aircraft marking / カ-753 · photo-255"
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (5).jpg",
+              "alt": "Display case containing the Pearl Harbor 75 issue and aviation objects",
+              "caption": "Pearl Harbor 75 / display case · photo-256"
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (6).jpg",
+              "alt": "Green aircraft with propeller and exposed engine",
+              "caption": "Aircraft engine and propeller · photo-257"
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (7).jpg",
+              "alt": "Framed image captioned Tokyo air raid, 10 March 1945",
+              "caption": "Tokyo air raid / 10 March 1945 · photo-258"
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (8).jpg",
+              "alt": "Propeller and engine assembly displayed in front of Japanese flags",
+              "caption": "Propeller and engine assembly · photo-259"
             }
           ]
         },

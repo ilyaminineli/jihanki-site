@@ -4360,6 +4360,174 @@ const ARCHIVE = {
           "tunnel"
         ]
       }
+    },
+    {
+      "id": "photo-252",
+      "title": "Kawaguchiko Motor and Aviation Museum — hangar overview",
+      "date": "2026-08-03",
+      "type": "image",
+      "category": "photo",
+      "group": "Kawaguchiko / aviation collection",
+      "file": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (1).jpg",
+      "description": "Several aircraft are displayed together in the aviation hall. The pale-blue aircraft in the foreground carries the marking J-BAAI; more aircraft and smaller models are visible behind it.",
+      "metadata": {
+        "locations": [
+          "Kawaguchiko Motor and Aviation Museum",
+          "Narusawa",
+          "Yamanashi"
+        ],
+        "related": [
+          "daily-2026-08-03",
+          "photo-126"
+        ]
+      }
+    },
+    {
+      "id": "photo-253",
+      "title": "Battleship Yamato — trials photograph, 1941",
+      "date": "2026-08-03",
+      "type": "image",
+      "category": "photo",
+      "group": "Kawaguchiko / historical displays",
+      "file": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (2).jpg",
+      "description": "A framed historical photograph bears the caption “Battleship ‘YAMATO’ on trials, 1941”.",
+      "metadata": {
+        "locations": [
+          "Kawaguchiko Motor and Aviation Museum",
+          "Narusawa",
+          "Yamanashi"
+        ],
+        "related": [
+          "daily-2026-08-03",
+          "photo-126"
+        ]
+      }
+    },
+    {
+      "id": "photo-254",
+      "title": "Aircraft fuselage and red roundel",
+      "date": "2026-08-03",
+      "type": "image",
+      "category": "photo",
+      "group": "Kawaguchiko / aviation collection",
+      "file": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (3).jpg",
+      "description": "Close view of a dark-green aircraft in the aviation hall, showing its large red roundel and glazed cockpit windows. The aircraft model is not identified here.",
+      "metadata": {
+        "locations": [
+          "Kawaguchiko Motor and Aviation Museum",
+          "Narusawa",
+          "Yamanashi"
+        ],
+        "related": [
+          "daily-2026-08-03",
+          "photo-126"
+        ]
+      }
+    },
+    {
+      "id": "photo-255",
+      "title": "Aircraft marked カ-753",
+      "date": "2026-08-03",
+      "type": "image",
+      "category": "photo",
+      "group": "Kawaguchiko / aviation collection",
+      "file": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (4).jpg",
+      "description": "View from below of a light-coloured aircraft with red roundels and the marking カ-753 on its fuselage.",
+      "metadata": {
+        "locations": [
+          "Kawaguchiko Motor and Aviation Museum",
+          "Narusawa",
+          "Yamanashi"
+        ],
+        "related": [
+          "daily-2026-08-03",
+          "photo-126"
+        ]
+      }
+    },
+    {
+      "id": "photo-256",
+      "title": "Pearl Harbor 75 — display case",
+      "date": "2026-08-03",
+      "type": "image",
+      "category": "photo",
+      "group": "Kawaguchiko / historical displays",
+      "file": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (5).jpg",
+      "description": "A display case contains an issue of Smithsonian Air & Space titled “Pearl Harbor 75”, a pair of goggles and other objects.",
+      "metadata": {
+        "locations": [
+          "Kawaguchiko Motor and Aviation Museum",
+          "Narusawa",
+          "Yamanashi"
+        ],
+        "related": [
+          "daily-2026-08-03",
+          "photo-126"
+        ]
+      }
+    },
+    {
+      "id": "photo-257",
+      "title": "Aircraft propeller and engine — green aircraft",
+      "date": "2026-08-03",
+      "type": "image",
+      "category": "photo",
+      "group": "Kawaguchiko / aviation collection",
+      "file": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (6).jpg",
+      "description": "A close view of a green aircraft with its propeller and exposed engine. A yellow stripe runs along the wing.",
+      "metadata": {
+        "locations": [
+          "Kawaguchiko Motor and Aviation Museum",
+          "Narusawa",
+          "Yamanashi"
+        ],
+        "related": [
+          "daily-2026-08-03",
+          "photo-126"
+        ]
+      }
+    },
+    {
+      "id": "photo-258",
+      "title": "Tokyo air raid — 10 March 1945",
+      "date": "2026-08-03",
+      "type": "image",
+      "category": "photo",
+      "group": "Kawaguchiko / historical displays",
+      "file": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (7).jpg",
+      "description": "A framed image in the museum is captioned 東京大空襲 1945年3月10日 (Tokyo air raid, 10 March 1945). An illustrated Japanese magazine cover hangs above it.",
+      "metadata": {
+        "locations": [
+          "Kawaguchiko Motor and Aviation Museum",
+          "Narusawa",
+          "Yamanashi"
+        ],
+        "related": [
+          "daily-2026-08-03",
+          "photo-126"
+        ]
+      }
+    },
+    {
+      "id": "photo-259",
+      "title": "Propeller and engine assembly on display",
+      "date": "2026-08-03",
+      "type": "image",
+      "category": "photo",
+      "group": "Kawaguchiko / historical displays",
+      "file": "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (8).jpg",
+      "description": "A large propeller and corroded engine assembly are displayed in front of Japanese flags and printed material. The photograph does not identify the assembly's exact origin.",
+      "metadata": {
+        "locations": [
+          "Kawaguchiko Motor and Aviation Museum",
+          "Narusawa",
+          "Yamanashi"
+        ],
+        "related": [
+          "daily-2026-08-03",
+          "photo-126"
+        ]
+      }
     }
   ],
   "utau": [
@@ -4871,6 +5039,8 @@ const ARCHIVE = {
           "Lake Saiko",
           "Satyam 1",
           "Kamikuishiki",
+          "Kawaguchiko Motor and Aviation Museum",
+          "Narusawa",
           "Fujikawaguchiko",
           "Yamanashi",
           "Mount Fuji"
@@ -4878,10 +5048,18 @@ const ARCHIVE = {
         "related": [
           "daily-2026-07-23",
           "photo-127",
-          "photo-173"
+          "photo-173",
+          "photo-126",
+          "photo-252",
+          "photo-253",
+          "photo-254",
+          "photo-255",
+          "photo-256",
+          "photo-257",
+          "photo-258",
+          "photo-259"
         ]
       }
-
     },
     {
       "id": "daily-2026-08-road-trip",
