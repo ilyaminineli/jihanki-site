@@ -226,9 +226,9 @@ if (/max-height:\s*9[24]vh/.test(artifactCss)) issues.push("Artifact viewer must
 const mapZoom = blockFor(mapCss, ".memory-map-panel .map-view-controls button {");
 requireText(mapZoom, /min-height:\s*44px/, "Map zoom controls must retain a 44px touch target.");
 requireText(mapZoom, /min-width:\s*44px/, "Map zoom controls must retain a 44px touch target.");
-const collectionTabs = blockFor(collectionCss, ".museum-tabs button {");
+const collectionTabs = blockFor(archiveCss, ".museum-tabs button {");
 requireText(collectionTabs, /min-height:\s*44px/, "Collection tabs must retain 44px touch targets.");
-const collectionMore = blockFor(collectionCss, ".museum-more-nav button {");
+const collectionMore = blockFor(archiveCss, ".museum-more-nav button {");
 requireText(collectionMore, /min-height:\s*44px/, "Collection More Views control must retain a 44px touch target.");
 
 
@@ -241,7 +241,7 @@ for (const tab of ['["overview", "Overview"]', '["works", "Works"]', '["objects"
 requireText(tabsMarkup, /More views/, "Secondary Collection views are not grouped under More Views.");
 requireText(machine, /tab === "more"/, "More Views does not have a renderer.");
 for (const selector of [".museum-tabs", ".museum-more-list", ".museum-shelf", ".museum-trail-preview"]) {
-  if (!collectionCss.includes(selector)) issues.push("Collection stylesheet is missing " + selector + ".");
+  if (!archiveCss.includes(selector)) issues.push("Active archive stylesheet is missing " + selector + ".");
 }
 const fonts = analogCss + "\n" + tokenCss;
 requireText(fonts, /family=DotGothic16/, "DotGothic16 font is not loaded.");
