@@ -2,13 +2,13 @@
 (function () {
   const SOUND = {
     button: "media/sound/jihanki-sfx/button-sound.opus",
-    buttonFallback: "media/sound/jihanki-sfx/button-sound.wav",
+    buttonFallback: "media/sound/jihanki-sfx/button-sound.opus",
     coin: "media/sound/jihanki-sfx/entering-money.opus",
-    coinFallback: "media/sound/jihanki-sfx/entering-money.wav",
+    coinFallback: "media/sound/jihanki-sfx/entering-money.opus",
     home: "media/sound/jihanki-sfx/homebutton.opus",
-    homeFallback: "media/sound/jihanki-sfx/homebutton.wav",
+    homeFallback: "media/sound/jihanki-sfx/homebutton.opus",
     loop: "media/sound/jihanki-sfx/jihanki-music-loop.opus",
-    loopFallback: "media/sound/jihanki-sfx/jihanki-music-loop.wav"
+    loopFallback: "media/sound/jihanki-sfx/jihanki-music-loop.opus"
   };
   const PROFILES = {
     idle: { volume: 0.095, rate: 1.000 },

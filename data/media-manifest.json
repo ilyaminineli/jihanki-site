@@ -1368,7 +1368,7 @@
       "gitBlobSha": "b3f75e37c4478145d9d415e74753a8c466384bcc"
     },
     {
-      "path": "media/sound/jihanki-sfx/button-sound.wav",
+      "path": "media/sound/jihanki-sfx/button-sound.opus",
       "size": 50580,
       "gitBlobSha": "e3ea255d3c117d75c50ad83b62c64a865a83df3e"
     },
@@ -1378,7 +1378,7 @@
       "gitBlobSha": "b51fe1e9f7094ee00f7d5ccee1af6cd1b75ed48d"
     },
     {
-      "path": "media/sound/jihanki-sfx/entering-money.wav",
+      "path": "media/sound/jihanki-sfx/entering-money.opus",
       "size": 253492,
       "gitBlobSha": "d001d266501c75ac96a41dcf5b49bbb15017468f"
     },
@@ -1388,7 +1388,7 @@
       "gitBlobSha": "7a2cd023d3cd1e469761fa83c4f5a000ac6131a8"
     },
     {
-      "path": "media/sound/jihanki-sfx/homebutton.wav",
+      "path": "media/sound/jihanki-sfx/homebutton.opus",
       "size": 950012,
       "gitBlobSha": "30a94fa489934bd68c2185f1ed9f7d406f44c6f6"
     },
@@ -1398,92 +1398,92 @@
       "gitBlobSha": "1a0cd6749bad67d96c838351ab812a8bf5adfd42"
     },
     {
-      "path": "media/sound/jihanki-sfx/jihanki-music-loop.wav",
+      "path": "media/sound/jihanki-sfx/jihanki-music-loop.opus",
       "size": 8667180,
       "gitBlobSha": "8aeb56fc40380f1812a3a935d150106c10345128"
     },
     {
-      "path": "media/sound/samples_cleaned/Alarm (fully isolated).opus",
+      "path": "media/sound/taki/Alarm (fully isolated).opus",
       "size": 558358,
       "gitBlobSha": "a766427755e0142e7ab40dae234f0f66f6594b7b"
     },
     {
-      "path": "media/sound/samples_cleaned/Ararm.opus",
+      "path": "media/sound/taki/Ararm.opus",
       "size": 458421,
       "gitBlobSha": "06fb158813b660384d01c99d7479d4d92253f41a"
     },
     {
-      "path": "media/sound/samples_cleaned/Bird 1 (cut).opus",
+      "path": "media/sound/taki/Bird 1 (cut).opus",
       "size": 52041,
       "gitBlobSha": "81d7015742a2eae583778b483ec6bd9d718e9975"
     },
     {
-      "path": "media/sound/samples_cleaned/Bird 1 (full).opus",
+      "path": "media/sound/taki/Bird 1 (full).opus",
       "size": 148189,
       "gitBlobSha": "b6f5fcc68afbd40645926fa056edc67db85f6329"
     },
     {
-      "path": "media/sound/samples_cleaned/Dialogue reconstruct 1.opus",
+      "path": "media/sound/taki/Dialogue reconstruct 1.opus",
       "size": 109525,
       "gitBlobSha": "dc4c099617d14c93216d153a5c54c8c68e4c8ade"
     },
     {
-      "path": "media/sound/samples_cleaned/Dialogue reconstruct 2.opus",
+      "path": "media/sound/taki/Dialogue reconstruct 2.opus",
       "size": 118126,
       "gitBlobSha": "14b910ff8ff4b5100bb78b01b41aa8a068d88de8"
     },
     {
-      "path": "media/sound/samples_cleaned/Do, MusicBox.opus",
+      "path": "media/sound/taki/Do, MusicBox.opus",
       "size": 27177,
       "gitBlobSha": "2fbe9ae4b5dcf128abda2e252723ff1c58d26259"
     },
     {
-      "path": "media/sound/samples_cleaned/Melody (ambience).opus",
+      "path": "media/sound/taki/Melody (ambience).opus",
       "size": 250684,
       "gitBlobSha": "212b99b63148a054f25af7673a250a762418ca67"
     },
     {
-      "path": "media/sound/samples_cleaned/Melody (isolated).opus",
+      "path": "media/sound/taki/Melody (isolated).opus",
       "size": 300671,
       "gitBlobSha": "fea3cb91bd9725e94fbe0b4155c9346feaf6bf51"
     },
     {
-      "path": "media/sound/samples_cleaned/Music Box Loop.opus",
+      "path": "media/sound/taki/Music Box Loop.opus",
       "size": 28091,
       "gitBlobSha": "97aaaa3a033625dba4375bd476b9662f682c6f9d"
     },
     {
-      "path": "media/sound/samples_cleaned/Music Box chord.opus",
+      "path": "media/sound/taki/Music Box chord.opus",
       "size": 31667,
       "gitBlobSha": "10a2d2b6faa8a4802fa182414fecef7c3982d361"
     },
     {
-      "path": "media/sound/samples_cleaned/Ring.opus",
+      "path": "media/sound/taki/Ring.opus",
       "size": 141447,
       "gitBlobSha": "53b9ee82bd1683514b461ccbc29c600e438ca59c"
     },
     {
-      "path": "media/sound/samples_cleaned/Shiki 1.opus",
+      "path": "media/sound/taki/Shiki 1.opus",
       "size": 49310,
       "gitBlobSha": "1d924647ce855da2227c2a2aa082bfe93d297e55"
     },
     {
-      "path": "media/sound/samples_cleaned/Shiki 2.opus",
+      "path": "media/sound/taki/Shiki 2.opus",
       "size": 37238,
       "gitBlobSha": "1bbb2b972491ff723ead208f2541351d90e1d0ae"
     },
     {
-      "path": "media/sound/samples_cleaned/ame 1.opus",
+      "path": "media/sound/taki/ame 1.opus",
       "size": 114382,
       "gitBlobSha": "bed1076188d16a1bae5230fec9604ec10a56802d"
     },
     {
-      "path": "media/sound/samples_cleaned/ame 2.opus",
+      "path": "media/sound/taki/ame 2.opus",
       "size": 312200,
       "gitBlobSha": "9bee719209baad74fc0e5db7457ffdf311a37ba7"
     },
     {
-      "path": "media/sound/samples_cleaned/door.opus",
+      "path": "media/sound/taki/door.opus",
       "size": 28008,
       "gitBlobSha": "d7803215557c068138e724b23820339298ef2499"
     },

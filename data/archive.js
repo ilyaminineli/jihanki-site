@@ -4672,7 +4672,7 @@ const ARCHIVE = {
       "category": "sound",
       "author": "field archive",
       "group": "Environment / weather",
-      "file": "media/sound/samples_cleaned/Bird 1 (full).opus",
+      "file": "media/sound/taki/Bird 1 (full).opus",
       "description": "Full bird recording."
     },
     {
@@ -4683,7 +4683,7 @@ const ARCHIVE = {
       "category": "sound",
       "author": "field archive",
       "group": "Environment / weather",
-      "file": "media/sound/samples_cleaned/Bird 1 (cut).opus",
+      "file": "media/sound/taki/Bird 1 (cut).opus",
       "description": "Short edited bird fragment."
     },
     {
@@ -4694,7 +4694,7 @@ const ARCHIVE = {
       "category": "sound",
       "author": "field archive",
       "group": "Environment / weather",
-      "file": "media/sound/samples_cleaned/ame 1.opus",
+      "file": "media/sound/taki/ame 1.opus",
       "description": "Rain recording, take 1."
     },
     {
@@ -4705,7 +4705,7 @@ const ARCHIVE = {
       "category": "sound",
       "author": "field archive",
       "group": "Environment / weather",
-      "file": "media/sound/samples_cleaned/ame 2.opus",
+      "file": "media/sound/taki/ame 2.opus",
       "description": "Rain recording, take 2."
     },
     {
@@ -4716,7 +4716,7 @@ const ARCHIVE = {
       "category": "sound",
       "author": "field archive",
       "group": "Environment / contact",
-      "file": "media/sound/samples_cleaned/door.opus",
+      "file": "media/sound/taki/door.opus",
       "description": "Door sound."
     },
     {
@@ -4727,7 +4727,7 @@ const ARCHIVE = {
       "category": "sound",
       "author": "field archive",
       "group": "Voices / animal traces",
-      "file": "media/sound/samples_cleaned/Dialogue reconstruct 1.opus",
+      "file": "media/sound/taki/Dialogue reconstruct 1.opus",
       "description": "Reconstructed dialogue fragment, take 1."
     },
     {
@@ -4738,7 +4738,7 @@ const ARCHIVE = {
       "category": "sound",
       "author": "field archive",
       "group": "Voices / animal traces",
-      "file": "media/sound/samples_cleaned/Dialogue reconstruct 2.opus",
+      "file": "media/sound/taki/Dialogue reconstruct 2.opus",
       "description": "Reconstructed dialogue fragment, take 2."
     },
     {
@@ -4749,7 +4749,7 @@ const ARCHIVE = {
       "category": "sound",
       "author": "field archive",
       "group": "Voices / animal traces",
-      "file": "media/sound/samples_cleaned/Shiki 1.opus",
+      "file": "media/sound/taki/Shiki 1.opus",
       "description": "Shiki recording, take 1."
     },
     {
@@ -4760,7 +4760,7 @@ const ARCHIVE = {
       "category": "sound",
       "author": "field archive",
       "group": "Voices / animal traces",
-      "file": "media/sound/samples_cleaned/Shiki 2.opus",
+      "file": "media/sound/taki/Shiki 2.opus",
       "description": "Shiki recording, take 2."
     },
     {
@@ -4771,7 +4771,7 @@ const ARCHIVE = {
       "category": "sound",
       "author": "field archive",
       "group": "Objects / signals",
-      "file": "media/sound/samples_cleaned/Alarm (fully isolated).opus",
+      "file": "media/sound/taki/Alarm (fully isolated).opus",
       "description": "Isolated alarm sample."
     },
     {
@@ -4782,7 +4782,7 @@ const ARCHIVE = {
       "category": "sound",
       "author": "field archive",
       "group": "Objects / signals",
-      "file": "media/sound/samples_cleaned/Ararm.opus",
+      "file": "media/sound/taki/Ararm.opus",
       "description": "Additional alarm sample; original filename retained."
     },
     {
@@ -4793,7 +4793,7 @@ const ARCHIVE = {
       "category": "sound",
       "author": "field archive",
       "group": "Objects / signals",
-      "file": "media/sound/samples_cleaned/Ring.opus",
+      "file": "media/sound/taki/Ring.opus",
       "description": "Ring sample."
     },
     {
@@ -4804,7 +4804,7 @@ const ARCHIVE = {
       "category": "sound",
       "author": "field archive",
       "group": "Musical fragments",
-      "file": "media/sound/samples_cleaned/Do, MusicBox.opus",
+      "file": "media/sound/taki/Do, MusicBox.opus",
       "description": "Single music-box tone."
     },
     {
@@ -4815,7 +4815,7 @@ const ARCHIVE = {
       "category": "sound",
       "author": "field archive",
       "group": "Musical fragments",
-      "file": "media/sound/samples_cleaned/Melody (ambience).opus",
+      "file": "media/sound/taki/Melody (ambience).opus",
       "description": "Melody with ambient layer."
     },
     {
@@ -4826,7 +4826,7 @@ const ARCHIVE = {
       "category": "sound",
       "author": "field archive",
       "group": "Musical fragments",
-      "file": "media/sound/samples_cleaned/Melody (isolated).opus",
+      "file": "media/sound/taki/Melody (isolated).opus",
       "description": "Isolated melody fragment."
     },
     {
@@ -4837,7 +4837,7 @@ const ARCHIVE = {
       "category": "sound",
       "author": "field archive",
       "group": "Musical fragments",
-      "file": "media/sound/samples_cleaned/Music Box Loop.opus",
+      "file": "media/sound/taki/Music Box Loop.opus",
       "description": "Looping music-box fragment."
     },
     {
@@ -4848,7 +4848,7 @@ const ARCHIVE = {
       "category": "sound",
       "author": "field archive",
       "group": "Musical fragments",
-      "file": "media/sound/samples_cleaned/Music Box chord.opus",
+      "file": "media/sound/taki/Music Box chord.opus",
       "description": "Music-box chord."
     }
   ],
