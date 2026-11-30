@@ -401,6 +401,50 @@ if (documentText) {
         if (!(kadoyaDoc?.recordIds || []).includes(id)) report("Kadoya document recordIds is missing " + id + ".");
         if (!kadoyaLinks.has(id)) report("Kadoya relationship graph is missing " + id + ".");
       });
+      const documentPhotoBlocks = [
+        ["kadoya-shoten-miura", "overview", "photo-183"],
+        ["kadoya-shoten-miura", "connected-archive-records", "photo-29"],
+        ["daily-2026-07-24", "addition-5-photographic-cross-references", "photo-224"],
+        ["daily-2026-07-24", "addition-5-photographic-cross-references", "photo-244"],
+        ["daily-2026-07-24", "addition-5-photographic-cross-references", "photo-204"],
+        ["daily-2026-08-03", "koba-san-drives-us-to-satyam-1-the-former-kamikuishiki-com", "photo-173"],
+        ["daily-2026-08-03", "koba-san-drives-us-to-satyam-1-the-former-kamikuishiki-com", "photo-127"],
+        ["daily-2026-08-road-trip", "kyoto-a-hotel-a-friend-and-a-nintendo-ds", "photo-22"],
+        ["photo-identification-evidence", "nagahama-furusato-event-evidence", "photo-179"],
+        ["photo-identification-evidence", "nagahama-furusato-event-evidence", "photo-180"]
+      ];
+      documentPhotoBlocks.forEach(([documentId, sectionId, recordId]) => {
+        const document = payload.documents.find(entry => entry.id === documentId);
+        const section = document?.sections?.find(entry => entry.id === sectionId);
+        const record = archiveById.get(recordId);
+        const imageBlock = section?.blocks?.find(block => block.type === "image" && block.src === record?.file && String(block.alt || "").trim());
+        if (!record || !(record.category === "photo" || record.type === "image") || !record.file) {
+          report("Document photograph reference has no canonical image record: " + documentId + " -> " + recordId);
+          return;
+        }
+        if (!(document?.recordIds || []).includes(recordId)) {
+          report("Document is missing its photo record relationship: " + documentId + " -> " + recordId);
+        }
+        if (!imageBlock) report("Document does not render the canonical photograph: " + documentId + " -> " + recordId);
+        const rendered = renderDocument?.(documentId) || "";
+        const expectedSrc = new URL(record.file, "https://jihanki.invalid/").href;
+        if (!rendered.includes('src="' + expectedSrc + '"')) {
+          report("Structured document reader omitted image element for " + documentId + " -> " + recordId);
+        }
+        if (imageBlock?.caption && !rendered.includes("markdown-image-caption")) {
+          report("Photograph caption did not render for " + documentId + " -> " + recordId);
+        }
+      });
+      const prosePhotoFilenames = payload.documents.flatMap(document =>
+        (document.sections || []).flatMap(section =>
+          (section.blocks || []).filter(block => block.type === "paragraph" &&
+            /(?:addition_[1-9]\\s*\\(\\d+\\)\\.(?:jpg|jpeg|png)|taki_photos\\s*\\(\\d+\\)\\.(?:jpg|jpeg|png))/i.test(String(block.text || "")))
+            .map(block => document.id + "/" + section.id + ": " + block.text)
+        )
+      );
+      if (prosePhotoFilenames.length) {
+        report("Raw photo filenames remain as paragraph labels instead of rendered images: " + prosePhotoFilenames.join(" | "));
+      }
       const ropewayA = archiveById.get("photo-188");
       const ropewayB = archiveById.get("photo-187");
       const ropewayAIds = new Set((context.window.JIHANKI_RELATIONSHIPS?.links(ropewayA) || []).map(link => link.id));
