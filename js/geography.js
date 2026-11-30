@@ -7,7 +7,6 @@
     "gonshan": ["Japan / 2026 expedition"], "tunnel": ["Niikura Tunnel", "Yamanashi"],
     "hotaru": ["Japan / 2026 expedition"],
     "aokigahara-pentalogy": ["Mount Fuji", "Aokigahara", "Lake Saiko", "Fuji Five Lakes"],
-    "aokigahara-shrine-restock": ["Mount Fuji", "Shrine"],
     "daily-2026-07-20": ["Sheremetyevo", "Moscow"],
     "daily-2026-07-21": ["Haneda", "Shinjuku", "Kawaguchiko"],
     "daily-2026-07-22": ["Lake Saiko", "Aokigahara"],
