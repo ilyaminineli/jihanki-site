@@ -229,13 +229,11 @@
   height: 2px;
   border: 0;
   border-radius: 0;
-  background: linear-gradient(
-    90deg,
-    var(--jhk-text-soft) 0,
-    var(--jhk-text-soft) var(--media-progress),
-    var(--jhk-line-strong) var(--media-progress),
-    var(--jhk-line-strong) 100%
-  );
+  background: linear-gradient(90deg,
+      var(--jhk-text-soft) 0,
+      var(--jhk-text-soft) var(--media-progress),
+      var(--jhk-line-strong) var(--media-progress),
+      var(--jhk-line-strong) 100%);
 }
 
 .media-record-range::-moz-range-track {

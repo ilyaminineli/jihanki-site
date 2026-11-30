@@ -19,8 +19,6 @@
   }
   function links(item) {
     if (!item) return [];
-    // Record-to-record links are explicitly curated and typed. Shared geography
-    // is presented separately as place context; it is not treated as a memory edge.
     return (window.JIHANKI_RELATIONSHIPS?.links(item) || []).filter(link => link.item).slice(0, 12);
   }
   function graph(id) { const root = (window.JIHANKI_ARCHIVE || []).find(item => item.id === id); return root ? { root, links: links(root) } : null; }

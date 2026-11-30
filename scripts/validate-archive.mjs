@@ -569,49 +569,49 @@ if (documentText) {
         if (!renderDocument?.("kadoya-shoten-miura").includes("Original testimony")) {
           report("The structured reader did not render original testimony.");
         }
-      const documentPhotoBlocks = [
-        ["kadoya-shoten-miura", "overview", "photo-183"],
-        ["kadoya-shoten-miura", "connected-archive-records", "photo-29"],
-        ["daily-2026-07-24", "addition-5-photographic-cross-references", "photo-224"],
-        ["daily-2026-07-24", "addition-5-photographic-cross-references", "photo-244"],
-        ["daily-2026-07-24", "addition-5-photographic-cross-references", "photo-204"],
-        ["daily-2026-08-03", "koba-san-drives-us-to-satyam-1-the-former-kamikuishiki-com", "photo-173"],
-        ["daily-2026-08-03", "koba-san-drives-us-to-satyam-1-the-former-kamikuishiki-com", "photo-127"],
-        ["daily-2026-08-road-trip", "kyoto-a-hotel-a-friend-and-a-nintendo-ds", "photo-22"],
-        ["daily-2026-08-road-trip", "castle-visits-osaka-castle-and-ueno-castle", "photo-167"],
-        ["daily-2026-08-road-trip", "castle-visits-osaka-castle-and-ueno-castle", "photo-172"],
-        ["photo-identification-evidence", "nagahama-furusato-event-evidence", "photo-179"],
-        ["photo-identification-evidence", "nagahama-furusato-event-evidence", "photo-180"]
-      ];
-      const unlinkedPhotoReferences = (context.window.JIHANKI_ARCHIVE || []).filter(record =>
-        /addition_\d+\s*\(\s*\d+\s*\)(?:\.jpe?g)?/i.test(String(record.description || ""))
-      );
-      if (unlinkedPhotoReferences.length) {
-        report("Archive descriptions still expose raw photo-folder references: " +
-          unlinkedPhotoReferences.map(record => record.id).join(" | "));
-      }
-      documentPhotoBlocks.forEach(([documentId, sectionId, recordId]) => {
-        const document = payload.documents.find(entry => entry.id === documentId);
-        const section = document?.sections?.find(entry => entry.id === sectionId);
-        const record = archiveById.get(recordId);
-        const imageBlock = section?.blocks?.find(block => block.type === "image" && block.src === record?.file && String(block.alt || "").trim());
-        if (!record || !(record.category === "photo" || record.type === "image") || !record.file) {
-          report("Document photograph reference has no canonical image record: " + documentId + " -> " + recordId);
-          return;
+        const documentPhotoBlocks = [
+          ["kadoya-shoten-miura", "overview", "photo-183"],
+          ["kadoya-shoten-miura", "connected-archive-records", "photo-29"],
+          ["daily-2026-07-24", "addition-5-photographic-cross-references", "photo-224"],
+          ["daily-2026-07-24", "addition-5-photographic-cross-references", "photo-244"],
+          ["daily-2026-07-24", "addition-5-photographic-cross-references", "photo-204"],
+          ["daily-2026-08-03", "koba-san-drives-us-to-satyam-1-the-former-kamikuishiki-com", "photo-173"],
+          ["daily-2026-08-03", "koba-san-drives-us-to-satyam-1-the-former-kamikuishiki-com", "photo-127"],
+          ["daily-2026-08-road-trip", "kyoto-a-hotel-a-friend-and-a-nintendo-ds", "photo-22"],
+          ["daily-2026-08-road-trip", "castle-visits-osaka-castle-and-ueno-castle", "photo-167"],
+          ["daily-2026-08-road-trip", "castle-visits-osaka-castle-and-ueno-castle", "photo-172"],
+          ["photo-identification-evidence", "nagahama-furusato-event-evidence", "photo-179"],
+          ["photo-identification-evidence", "nagahama-furusato-event-evidence", "photo-180"]
+        ];
+        const unlinkedPhotoReferences = (context.window.JIHANKI_ARCHIVE || []).filter(record =>
+          /addition_\d+\s*\(\s*\d+\s*\)(?:\.jpe?g)?/i.test(String(record.description || ""))
+        );
+        if (unlinkedPhotoReferences.length) {
+          report("Archive descriptions still expose raw photo-folder references: " +
+            unlinkedPhotoReferences.map(record => record.id).join(" | "));
         }
-        if (!(document?.recordIds || []).includes(recordId)) {
-          report("Document is missing its photo record relationship: " + documentId + " -> " + recordId);
-        }
-        if (!imageBlock) report("Document does not render the canonical photograph: " + documentId + " -> " + recordId);
-        const rendered = renderDocument?.(documentId) || "";
-        const expectedSrc = new URL(record.file, "https://jihanki.invalid/").href;
-        if (!rendered.includes('src="' + expectedSrc + '"')) {
-          report("Structured document reader omitted image element for " + documentId + " -> " + recordId);
-        }
-        if (imageBlock?.caption && !rendered.includes("markdown-image-caption")) {
-          report("Photograph caption did not render for " + documentId + " -> " + recordId);
-        }
-      });
+        documentPhotoBlocks.forEach(([documentId, sectionId, recordId]) => {
+          const document = payload.documents.find(entry => entry.id === documentId);
+          const section = document?.sections?.find(entry => entry.id === sectionId);
+          const record = archiveById.get(recordId);
+          const imageBlock = section?.blocks?.find(block => block.type === "image" && block.src === record?.file && String(block.alt || "").trim());
+          if (!record || !(record.category === "photo" || record.type === "image") || !record.file) {
+            report("Document photograph reference has no canonical image record: " + documentId + " -> " + recordId);
+            return;
+          }
+          if (!(document?.recordIds || []).includes(recordId)) {
+            report("Document is missing its photo record relationship: " + documentId + " -> " + recordId);
+          }
+          if (!imageBlock) report("Document does not render the canonical photograph: " + documentId + " -> " + recordId);
+          const rendered = renderDocument?.(documentId) || "";
+          const expectedSrc = new URL(record.file, "https://jihanki.invalid/").href;
+          if (!rendered.includes('src="' + expectedSrc + '"')) {
+            report("Structured document reader omitted image element for " + documentId + " -> " + recordId);
+          }
+          if (imageBlock?.caption && !rendered.includes("markdown-image-caption")) {
+            report("Photograph caption did not render for " + documentId + " -> " + recordId);
+          }
+        });
 
         const dynaHtml = renderDocument?.("dynakyris-japan-corroborations") || "";
         if (!dynaHtml) report("The DYNAKYRIS structured reader returned empty content.");

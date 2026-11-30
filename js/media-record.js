@@ -43,10 +43,10 @@
       '<div class="media-record-time" aria-live="off"><output data-media-current>0:00</output><span aria-hidden="true">/</span><output data-media-total>--:--</output></div>' +
       '<input class="media-record-range media-record-range--seek" type="range" min="0" max="1000" step="1" value="0" data-media-seek aria-label="Playback position" aria-valuetext="0:00 of --:--" disabled>' +
       '<div class="media-record-volume">' +
-        '<button class="media-record-control media-record-control--mute" type="button" data-media-mute aria-label="Mute" title="Mute">' + ICON_VOLUME + '</button>' +
-        '<input class="media-record-range media-record-range--volume" type="range" min="0" max="1" step="0.01" value="1" data-media-volume aria-label="Volume" aria-valuetext="100 percent">' +
+      '<button class="media-record-control media-record-control--mute" type="button" data-media-mute aria-label="Mute" title="Mute">' + ICON_VOLUME + '</button>' +
+      '<input class="media-record-range media-record-range--volume" type="range" min="0" max="1" step="0.01" value="1" data-media-volume aria-label="Volume" aria-valuetext="100 percent">' +
       '</div>' + fullScreen +
-    '</div>';
+      '</div>';
   }
 
   function render(item) {
@@ -63,17 +63,17 @@
 
     const descriptionMarkup = description
       ? '<div class="media-record-description" id="' + esc(descriptionId) + '">' +
-        '<span class="media-record-description-label">DESCRIPTION</span>' +
-        '<p>' + esc(description) + '</p></div>'
+      '<span class="media-record-description-label">DESCRIPTION</span>' +
+      '<p>' + esc(description) + '</p></div>'
       : "";
     const voicesMarkup = voices.length
       ? '<div class="media-record-voices"><span class="media-record-voices-label">UTAU VOICES</span>' +
-        '<span class="media-record-voices-value">' + esc(voices.join(" · ")) + '</span></div>'
+      '<span class="media-record-voices-value">' + esc(voices.join(" · ")) + '</span></div>'
       : "";
     const player = kind === "video"
       ? '<video class="media-record-player media-record-player--video" controls playsinline preload="metadata" aria-label="Video playback for ' + esc(title) + '" ' +
-        (description ? 'aria-describedby="' + esc(descriptionId) + '" ' : "") +
-        'src="' + esc(item.file) + '"></video>'
+      (description ? 'aria-describedby="' + esc(descriptionId) + '" ' : "") +
+      'src="' + esc(item.file) + '"></video>'
       : '<audio class="media-record-player media-record-player--audio" controls preload="metadata" tabindex="-1" aria-hidden="true" src="' + esc(item.file) + '"></audio>';
 
     const stage = kind === "video"
@@ -82,18 +82,18 @@
 
     return '<div class="media-record media-record--' + kind + '">' +
       '<div class="media-record-intro">' +
-        '<div class="media-record-kicker"><span>' + formatLabel(item, kind) + '</span><i aria-hidden="true"></i></div>' +
-        descriptionMarkup + voicesMarkup +
+      '<div class="media-record-kicker"><span>' + formatLabel(item, kind) + '</span><i aria-hidden="true"></i></div>' +
+      descriptionMarkup + voicesMarkup +
       '</div>' +
       '<div class="media-record-stage media-record-stage--' + kind + '">' + stage + '</div>' +
       '<div class="media-record-footer">' +
-        '<div class="media-record-meta" aria-label="Media file information">' +
-          '<span><small>FORMAT</small><b>' + esc(extension) + '</b></span>' +
-          '<span><small>DURATION</small><b data-media-duration>--:--</b></span>' +
-        '</div>' +
-        '<div class="media-load-status" role="status" aria-live="polite"></div>' +
+      '<div class="media-record-meta" aria-label="Media file information">' +
+      '<span><small>FORMAT</small><b>' + esc(extension) + '</b></span>' +
+      '<span><small>DURATION</small><b data-media-duration>--:--</b></span>' +
       '</div>' +
-    '</div>';
+      '<div class="media-load-status" role="status" aria-live="polite"></div>' +
+      '</div>' +
+      '</div>';
   }
 
   function formatTime(value) {

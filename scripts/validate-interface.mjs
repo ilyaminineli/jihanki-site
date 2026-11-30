@@ -468,10 +468,10 @@ requireText(mediaRecordCss, /\.media-record-range::-webkit-slider-runnable-track
   "Playback seeking must use a thin, square-edged CRT progress rail.");
 requireText(mediaRecordCss, /\.media-record-range::-moz-range-thumb\s*\{[^}]*border-radius:\s*0/s,
   "Firefox playback range handles must remain square.");
-requireText(mediaRecord, /data-media-play/,"Custom playback must expose a play/pause control.");
-requireText(mediaRecord, /data-media-seek/,"Custom playback must expose an accessible seek control.");
-requireText(mediaRecord, /data-media-volume/,"Custom playback must expose an accessible volume control.");
-requireText(mediaRecord, /data-media-fullscreen/,"Video playback must expose a fullscreen control.");
+requireText(mediaRecord, /data-media-play/, "Custom playback must expose a play/pause control.");
+requireText(mediaRecord, /data-media-seek/, "Custom playback must expose an accessible seek control.");
+requireText(mediaRecord, /data-media-volume/, "Custom playback must expose an accessible volume control.");
+requireText(mediaRecord, /data-media-fullscreen/, "Video playback must expose a fullscreen control.");
 requireText(mediaRecord, /media\.removeAttribute\("controls"\)/,
   "The browser-native control bar must be removed after custom controls are bound.");
 requireText(mediaRecord, /"timeupdate"/,
