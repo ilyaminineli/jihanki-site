@@ -34,6 +34,8 @@ function checkUniqueLiteralKeys(source, startMarker, endMarker, label) {
     seen.add(key);
   });
 }
+const archiveSource = read("data/archive.js");
+checkUniqueLiteralKeys(archiveSource, "const ARCHIVE = {", "const JIHANKI_ARCHIVE", "ARCHIVE");
 const geographySource = read("js/geography.js");
 checkUniqueLiteralKeys(geographySource, "const PLACE_BY_ID = {", "  const PLACE_ALIASES", "PLACE_BY_ID");
 checkUniqueLiteralKeys(geographySource, "const PLACES = {", "  function locations", "PLACES");
@@ -115,6 +117,12 @@ try {
     if (!record) report("Missing new sound catalogue record: " + id);
     else if (record.file !== file) report("Incorrect sound catalogue path: " + id + " -> " + record.file);
     if (!existsSync(path.join(root, file))) report("Missing source sound asset: " + file);
+  }
+  const legacyShikiRecordIds = ["sound-08", "sound-09"];
+  for (const id of legacyShikiRecordIds) {
+    if (!archive.some(record => record.id === id)) {
+      report("Legacy Shiki field recording was lost from the runtime archive: " + id);
+    }
   }
   const festivalRecords = archive.filter(item =>
     item.metadata?.eventId === "event-2026-08-15-nagahama-furusato-festival"
