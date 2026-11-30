@@ -1152,11 +1152,9 @@
         window.JIHANKI_EVENTS.record("ambient-control", { muted });
         homeAction.dataset.muted = String(muted);
         homeAction.setAttribute("aria-pressed", String(!muted));
-        homeAction.textContent = muted ? "SOUND / OFF" : "SOUND / ON";
-        homeAction.dataset.muted = String(muted);
-        homeAction.setAttribute("aria-pressed", String(!muted));
         homeAction.setAttribute("aria-label", (muted ? "Enable" : "Mute") + " background ambience and vending-machine sounds");
         homeAction.title = muted ? "Sound off. Activate to enable." : "Sound on. Activate to mute.";
+        homeAction.textContent = muted ? "SOUND / OFF" : "SOUND / ON";
         return;
       }
     }
