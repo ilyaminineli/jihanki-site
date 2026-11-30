@@ -76,8 +76,8 @@
   const canonicalPlace = place => PLACE_ALIASES[String(place || "")] || String(place || "");
   const PLACES = {
     "Mount Fuji": "Mountain and surrounding landscape records",
-    "Aokigahara": "Forest, memory and procedural sound records",
-    "Lake Saiko": "Residency, lakeside observations and field material",
+    "Aokigahara": "Forest walks, photographs and the Aokigahara pentalogy",
+    "Lake Saiko": "Our stay at SAIKONEON, lakeside walks and field recordings",
     "Lake Kawaguchi": "The separate lake identified in the 2026 lantern-floating photographs",
     "Oishi Park": "Lake Kawaguchi lantern-floating event venue; identified by event signage and official 2026 event information",
     "Fuji Five Lakes": "Regional audiovisual and expedition records",
@@ -152,7 +152,7 @@
     "Tenjoyama": "Mountain route and station area of the Mt. Fuji Panoramic Ropeway",
     "Tagonoura Port": "Fuji City port named on the tsunami-hazard map and port-management-office marker",
     "Nagahama": "Western shore district of Lake Kawaguchi, also known as Oku-Kawaguchiko",
-    "Kadoya Shoten": "Local sake shop at Nagahama 1338-7, Fujikawaguchiko; the archive connects its shop-front photo, the old counter inside, Takismana’s performance filmed there and the person memory for 三浦正重さん",
+    "Kadoya Shoten": "Local sake shop at Nagahama 1338-7, Fujikawaguchiko; the archive links the shop-front photograph, the old counter inside, Takismana’s performance filmed there and our note about 三浦正重さん",
     "CRYSTA Nagahori": "Underground shopping mall in Shinsaibashi, Osaka; photo identifies the South 5 elevator",
     "Shinsaibashi": "Osaka district context for the CRYSTA Nagahori elevator, underground parking and nearby urban photographs",
     "Satyam 1": "Site in the former Kamikuishiki Aum compound. addition_4 (1) shows the cleared field today; photo-127 records an earlier lookout. Separate from the Satyam No. 7 sarin-production plant.",
