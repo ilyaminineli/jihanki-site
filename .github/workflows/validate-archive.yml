@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - "data/**"
+      - "*.md"
+      - "**/*.md"
+      - "**/*.txt"
       - "js/categories.js"
       - "js/**"
       - "css/**"
@@ -15,6 +18,9 @@ on:
   pull_request:
     paths:
       - "data/**"
+      - "*.md"
+      - "**/*.md"
+      - "**/*.txt"
       - "js/categories.js"
       - "js/**"
       - "css/**"
@@ -54,3 +60,13 @@ jobs:
 
       - name: Validate archive, relationships and local assets
         run: node scripts/validate-archive.mjs
+
+      - name: Validate interface hierarchy and shell geometry
+        run: node scripts/validate-interface.mjs
+
+      - name: Check source files for syntax errors
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check js/machine.js
+          node --check scripts/validate-interface.mjs

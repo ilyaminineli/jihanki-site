@@ -1,4 +1,4 @@
-/* M69 — One curated Satyam 1 memory trace. */
+/* One curated Satyam 1 memory trace. */
 (function () {
   const TRACE_ID = "satyam-1-then-visit-now";
   const sourceIds = ["photo-127", "daily-2026-08-03", "photo-173"];

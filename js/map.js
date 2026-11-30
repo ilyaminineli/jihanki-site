@@ -1,6 +1,9 @@
-/* M44 — Schematic geography and archive-memory network. Not a surveying or navigation map. */
+/* Schematic geography and archive network. */
 (function () {
   const esc = value => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
+  // Source: traveller-supplied japan.svg, copied to assets/maps/japan-prefectures.svg.
+  // Its geographic extent is linearly normalized to this portrait surface; this
+  // is a schematic SVG overlay, not a GIS reprojection or navigation track.
   const MAP_SURFACE = { width: 2800, height: 3305 };
   const GEO_VIEWBOX = { minLon: 123.658963, maxLon: 145.820743, minLat: 24.217586, maxLat: 45.523885 };
   // Coordinates are WGS84 lat/lon. "site" entries are sourced place coordinates;
@@ -19,13 +22,14 @@
     "Gion": [35.0036, 135.7778, "locality"],
     "Fuji Five Lakes": [35.465, 138.72, "area"],
     "Fujikawaguchiko": [35.501, 138.755, "locality"],
-    "Fujisan Dragon Tower": [35.151, 138.682, "locality"],
+    "Fujisan Dragon Tower": [35.13632, 138.69432, "site"],
     "Fujisan Museum": [35.477, 138.804, "locality"],
     "Fujisan Sengen Shrine": [35.4726, 138.7921, "site"],
     "Fujiyoshida": [35.487, 138.807, "locality"],
     "Genko-an": [35.054, 135.735, "locality"],
     "Gokodai": [35.505, 138.685, "area"],
     "Haneda": [35.5514, 139.7885, "site"],
+    "Harajuku": [35.66871, 139.70534, "locality"],
     "Hard Off Kawaguchiko Store": [35.503, 138.765, "locality"],
     "Iyashi no Sato": [35.528, 138.670, "locality"],
     "Iga City": [34.768, 136.129, "locality"],
@@ -41,6 +45,8 @@
     "Katori Station": [35.89799, 140.532, "site"],
     "Kawaguchiko": [35.503, 138.755, "locality"],
     "Kawaguchiko Automobile Museum": [35.456, 138.744, "locality"],
+    "Kawaguchiko Motor and Aviation Museum": [35.45367, 138.74105, "site"],
+    "Kawaguchiko Museum of Art": [35.51917, 138.77056, "site"],
     "Kawaguchiko Music Forest Museum": [35.520, 138.772, "site"],
     "Kawaguchiko Nostalgic Toys Museum": [35.507, 138.760, "site"],
     "Kinkaku-ji": [35.03959, 135.72951, "site"],
@@ -48,12 +54,14 @@
     "Koyodai": [35.500, 138.680, "area"],
     "Kyoto": [35.0116, 135.7681, "locality"],
     "Lake Kawaguchi": [35.51667, 138.75, "site"],
+    "Lake Motosuko": [35.46389, 138.58556, "area"],
     "Lake Saiko": [35.49902, 138.68694, "site"],
     "Lake Shōji": [35.48967, 138.60705, "site"],
     "Lake Yamanaka": [35.42511, 138.84962, "site"],
     "McDonald’s 139 Fujiyoshida": [35.489, 138.806, "locality"],
     "Mie": [34.7303, 136.5086, "prefecture"],
     "Miyukihama": [35.250, 139.158, "locality"],
+    "Nipponbashi": [34.6605, 135.5057, "locality"],
     "Mount Ashiwada": [35.505, 138.686, "area"],
     "Mount Fuji": [35.3628, 138.7308, "site"],
     "Mt Fuji Station": [35.481, 138.795, "site"],
@@ -80,10 +88,12 @@
     "Senbon Kitaoji": [35.048, 135.744, "locality"],
     "Shinjuku": [35.69026, 139.70051, "site"],
     "Shinsaibashi": [34.675, 135.5013, "locality"],
+    "Shibuya": [35.658514, 139.70133, "locality"],
     "Shrines": [35.4726, 138.7921, "area"],
     "Sumida Ward": [35.710, 139.810, "area"],
-    "Tagonoura Minato Park": [35.14084, 138.69377, "site"],
+    "Tagonoura Minato Park": [35.136265, 138.694415, "site"],
     "Tagonoura Port": [35.14084, 138.69377, "site"],
+    "Takeshita-dori": [35.6710, 139.7051, "site"],
     "Tenjoyama": [35.518, 138.777, "locality"],
     "Tokyo": [35.6812, 139.7671, "locality"],
     "Tokyo Skytree": [35.71005, 139.81071, "site"],
@@ -91,13 +101,18 @@
     "Ueno-ebisumachi": [34.7586, 136.1311, "locality"],
     "Uno-Misaki Tunnel": [35.466, 138.602, "area"],
     "Yamanashi": [35.6652, 138.571, "prefecture"],
+    "Shizuoka": [34.9756, 138.3831, "prefecture"],
     "Yokosawa Sabo": [35.501, 138.701, "area"]
   };
   const MAIN_LABELS = new Set([
     "Yamanashi", "Lake Saiko", "Kyoto", "Mount Fuji", "Tokyo", "Kawaguchiko", "Katori",
     "Kawaguchiko Nostalgic Toys Museum", "Lake Kawaguchi", "Fujikawaguchiko", "Osaka",
     "Akihabara", "First summit near Saiko", "Arakurayama Sengen Park", "Fuji City", "Kashima Jingū",
-    "Fuji Five Lakes", "Shinjuku", "Oishi Park"
+    "Fuji Five Lakes", "Shinjuku", "Oishi Park", "Shizuoka",
+    "Fujisan Dragon Tower", "Tagonoura Minato Park", "Kawaguchiko Motor and Aviation Museum",
+    "Kawaguchiko Museum of Art", "Lake Motosuko", "Harajuku", "Takeshita-dori", "Shibuya",
+    "Nipponbashi", "Katori Jingu", "Ueno Castle (Iga-Ueno)", "Koyodai", "Banbutsu Sōzō-bō",
+    "Kinkaku-ji", "Japan Kanji Museum & Library"
   ]);
   const surfacePoint = name => {
     const value = GEO_COORDS[name];
@@ -116,11 +131,16 @@
     "Arakurayama Sengen Park": "新倉山浅間公園", "Fujisan Sengen Shrine": "北口本宮冨士浅間神社",
     "Kawaguchiko Nostalgic Toys Museum": "懐かし玩具館", "Kawaguchiko Automobile Museum": "河口湖自動車博物館",
     "Narusawa": "鳴沢村", "Kamo River": "鴨川", "Mount Fuji": "富士山", "Niikura Tunnel": "新倉河口湖トンネル",
-    "Yamanashi": "山梨県", "Tokyo": "東京", "Ryugu Cave": "竜宮洞穴", "Koyodai": "紅葉台", "Gokodai": "五湖台",
+    "Yamanashi": "山梨県", "Shizuoka": "静岡県", "Tokyo": "東京", "Ryugu Cave": "竜宮洞穴", "Koyodai": "紅葉台", "Gokodai": "五湖台",
     "Shrine": "神社", "Shrines": "神社群", "Haneda": "羽田", "Shinjuku": "新宿", "Katori": "香取",
     "Kashima Jingū": "鹿島神宮", "Katori Station": "香取駅", "Katori Jingu": "香取神宮", "Hard Off Kawaguchiko Store": "ハードオフ河口湖店",
     "Nojima Fujiyoshida Store": "ノジマ富士吉田店", "Iyashi no Sato": "西湖いやしの里根場",
     "Fujisan Museum": "富士山ミュージアム", "Kyoto": "京都", "Genko-an": "源光庵", "Kinkaku-ji": "金閣寺",
+    "Kawaguchiko Motor and Aviation Museum": "河口湖自動車博物館", "Kawaguchiko Museum of Art": "河口湖美術館",
+    "Lake Motosuko": "本栖湖", "Harajuku": "原宿", "Takeshita-dori": "竹下通り",
+    "Shibuya": "渋谷", "Nipponbashi": "でんでんタウン", "Fujisan Dragon Tower": "富士山ドラゴンタワー",
+    "Tagonoura Minato Park": "田子の浦みなと公園", "Katori Jingu": "香取神宮",
+    "Ueno Castle (Iga-Ueno)": "伊賀上野城", "Banbutsu Sōzō-bō": "万物創造房",
     "Japan Kanji Museum & Library": "漢字ミュージアム", "Kanji Museum": "漢字ミュージアム",
     "Banbutsu Sōzō-bō": "万物創造房", "Osaka": "大阪", "Osaka Castle": "大阪城",
     "Odawara Castle": "小田原城", "Ueno Castle (Iga-Ueno)": "伊賀上野城", "Ueno-ebisumachi": "上野恵美須町",
@@ -143,8 +163,8 @@
   // These are named sub-places already represented by a regional anchor on
   // the schematic. Keep them in the full index, but avoid drawing stacked pins.
   const DETAIL_ONLY = new Set([
-    "PICA Fuji Saiko", "Tagonoura Minato Park", "Tokyo Skytree", "Sumida Ward", "McDonald’s 139 Fujiyoshida", "Mt Fuji Station", "Otsuki–Fujiyoshida junction", "Yokosawa Sabo", "Kamikuishiki", "Mount Ashiwada", "Fujikawaguchiko",
-    "Kinkaku-ji", "Japan Kanji Museum & Library", "Kanji Museum", "Banbutsu Sōzō-bō", "Tenjoyama", "Tagonoura Port", "Kadoya Shoten", "Shinsaibashi", "CRYSTA Nagahori", "Kamikuishiki", "Senbon Kitaoji", "Kitaoji Shinmachi", "Demachiyanagi", "Sanjo", "Otsu", "Odawara", "Onsen Yurari", "Akihabara"
+    "PICA Fuji Saiko", "Tokyo Skytree", "Sumida Ward", "McDonald’s 139 Fujiyoshida", "Mt Fuji Station", "Otsuki–Fujiyoshida junction", "Yokosawa Sabo", "Kamikuishiki", "Mount Ashiwada", "Fujikawaguchiko",
+    "Kanji Museum", "Tenjoyama", "Tagonoura Port", "Kadoya Shoten", "Shinsaibashi", "CRYSTA Nagahori", "Kamikuishiki", "Senbon Kitaoji", "Kitaoji Shinmachi", "Demachiyanagi", "Sanjo", "Otsu", "Odawara", "Onsen Yurari"
   ]);
   function geographicLines(places) {
     const names = new Set(places.map(place => place.name));
@@ -153,9 +173,7 @@
       .map(edge => ({ from: edge.from, to: edge.to, kind: edge.kind, label: edge.label }));
   }
 
-  /* Geographic WGS84 anchors are projected onto the supplied Japan SVG. Labels move only to avoid collisions; hairline leaders retain the map position.
-     Pins keep their regional relationships but are separated by their real label
-     rectangles, not merely by their anchor points. */
+  /* Project WGS84 anchors onto the Japan SVG; declutter labels without moving markers. */
   function labelMetrics(name, count = 1) {
     const jp = subLabelFor(name) || name;
     const english = subLabelFor(name) ? name : "";
@@ -267,8 +285,8 @@
     { label: "Unlabelled source pin 12", detail: "The 20 July export includes only a Google Maps short link; no place name or caption is present.", source: "20 July / later pins", url: "https://maps.app.goo.gl/QAQmrA2nJrF9uDhH7?g_st=it", status: "name not present in source" }
   ];
   function pinsMarkup() {
-    return '<div class="map-pin-reference-intro"><span class="map-eyebrow">SOURCE-LINK REGISTER / 20–31 JUL 2026</span><p>Captioned pins have descriptive labels. The original short links are preserved below. Pins with no source caption remain individually numbered and are not given invented place names.</p><button type="button" class="map-trail-open" data-map-pin-note="daily-2026-07-31-map-pins">OPEN COMPLETE FIELD NOTE ↗</button></div>' +
-      PIN_REFERENCES.map((pin, index) => '<article class="map-pin-reference"><div><span class="map-eyebrow">' + String(index + 1).padStart(2, "0") + ' / ' + esc(pin.source) + '</span><strong>' + esc(pin.label) + '</strong><small>' + esc(pin.status) + '</small><p>' + esc(pin.detail) + '</p></div><a href="' + esc(pin.url) + '" target="_blank" rel="noopener noreferrer">OPEN ORIGINAL MAP PIN ↗</a></article>').join("");
+    return '<div class="map-pin-reference-intro"><span class="map-eyebrow">Source links · 20–31 Jul 2026</span><p>Pins with captions are named. Unlabelled source links remain numbered; no place names have been inferred.</p><button type="button" class="map-trail-open" data-map-pin-note="daily-2026-07-31-map-pins">Open field note</button></div>' +
+      PIN_REFERENCES.map((pin, index) => '<article class="map-pin-reference"><div><span class="map-eyebrow">' + String(index + 1).padStart(2, "0") + ' / ' + esc(pin.source) + '</span><strong>' + esc(pin.label) + '</strong><small>' + esc(pin.status) + '</small><p>' + esc(pin.detail) + '</p></div><a href="' + esc(pin.url) + '" target="_blank" rel="noopener noreferrer">Open original pin</a></article>').join("");
   }
   function render(mode) {
     const selected = mode === "memory" ? "memory" : mode === "trails" ? "trails" : mode === "pins" ? "pins" : "geography";
@@ -316,36 +334,36 @@
       return '<button class="map-pin map-pin-place-card map-pin-precision-' + precision + '" style="left:' + (p[0] / MAP_SURFACE.width * 100) + '%;top:' + (p[1] / MAP_SURFACE.height * 100) + '%;width:' + metric.width + 'px;height:' + metric.height + 'px" type="button" data-map-place="' + esc(place.name) +
         '" aria-label="Open ' + esc(place.name) + ' archive location" title="' + esc(place.name) + '"><span class="map-pin-jp">' + esc(metric.jp) + '</span>' +
         (metric.english ? '<span class="map-pin-en">' + esc(metric.english) + '</span>' : '') +
-        '<span class="map-pin-count">' + Number(place.count || 0) + ' RECORDS</span></button>';
+        '<span class="map-pin-count">' + Number(place.count || 0) + ' records</span></button>';
     }).join("");
     const key = indexPlaces.map((place, index) => '<button type="button" data-map-place="' + esc(place.name) + '"><span>' +
       String(index + 1).padStart(2, "0") + '</span><strong>' + esc(place.name) + '</strong><small>' + place.count + '</small></button>').join("");
-    const precisionLegend = '<span><i class="legend-precision-site"></i> NAMED SITE</span><span><i class="legend-precision-locality"></i> LOCALITY</span><span><i class="legend-precision-area"></i> APPROX. AREA</span><span><i class="legend-precision-prefecture"></i> PREFECTURE</span>';
+    const precisionLegend = '<span><i class="legend-precision-site"></i> Named site</span><span><i class="legend-precision-locality"></i> Locality</span><span><i class="legend-precision-area"></i> Approximate area</span><span><i class="legend-precision-prefecture"></i> Prefecture</span>';
     const legend = selected === "memory"
-      ? '<span><i class="legend-place"></i> WITHIN / ADMINISTRATIVE AREA</span><span><i class="legend-near"></i> NEAR / LOCAL REFERENCE</span><span><i class="legend-connected"></i> OVERLOOKS / CONNECTED</span><span><i class="legend-transit"></i> TRANSIT CORRIDOR</span>' + precisionLegend + '<span>PHOTO SEQUENCES ARE RECORD LINKS, NOT GEOGRAPHIC LINES</span>'
+      ? '<span><i class="legend-place"></i> Within an administrative area</span><span><i class="legend-near"></i> Near a local reference</span><span><i class="legend-connected"></i> Overlook or connected</span><span><i class="legend-transit"></i> Transit corridor</span>' + precisionLegend + '<span>Photo sequences link records, not places</span>'
       : selected === "trails"
-        ? '<span><i class="legend-trail"></i> ORDERED VISIT / TRAVEL SEQUENCE</span><span>SCHEMATIC ORDER ONLY / NOT A GPS ROUTE</span>'
-        : '<span><i class="legend-place"></i> MAP ANCHOR</span>' + precisionLegend + '<span>FULL PLACE NAMES / RECORD COUNTS BELOW</span>';
-    return '<section class="memory-map-panel"><div class="map-toolbar"><div><span class="map-eyebrow">JHK / GEOGRAPHIC MEMORY</span><strong>' +
-      (selected === "memory" ? "MEMORY NETWORK" : selected === "trails" ? "TRAVEL TRAILS" : selected === "pins" ? "SOURCE PINS" : "PLACE INDEX") +
+        ? '<span><i class="legend-trail"></i> Ordered visit or travel sequence</span><span>Schematic order, not a GPS route</span>'
+        : '<span><i class="legend-place"></i> Map anchor</span>' + precisionLegend + '<span>Place names and record counts below</span>';
+    return '<section class="memory-map-panel"><div class="map-toolbar"><div><span class="map-eyebrow">Geographic memory</span><strong>' +
+      (selected === "memory" ? "Memory network" : selected === "trails" ? "Travel trails" : selected === "pins" ? "Source pins" : "Place index") +
       '</strong></div><div class="map-mode-switch"><button type="button" data-map-mode="geography" ' + (selected === "geography" ? 'aria-pressed="true"' : "") +
-      '>PLACE</button><button type="button" data-map-mode="memory" ' + (selected === "memory" ? 'aria-pressed="true"' : "") +
-      '>MEMORY</button><button type="button" data-map-mode="trails" ' + (selected === "trails" ? 'aria-pressed="true"' : "") +
-      '>TRAILS</button><button type="button" data-map-mode="pins" ' + (selected === "pins" ? 'aria-pressed="true"' : "") +
-      '>PINS</button></div></div>' + (selected === "pins" ? '<div class="map-pin-references">' + pinsMarkup() + '</div>' :
+      '>Places</button><button type="button" data-map-mode="memory" ' + (selected === "memory" ? 'aria-pressed="true"' : "") +
+      '>Memory</button><button type="button" data-map-mode="trails" ' + (selected === "trails" ? 'aria-pressed="true"' : "") +
+      '>Trails</button><button type="button" data-map-mode="pins" ' + (selected === "pins" ? 'aria-pressed="true"' : "") +
+      '>Pins</button></div></div>' + (selected === "pins" ? '<div class="map-pin-references">' + pinsMarkup() + '</div>' :
         '<div class="map-legend">' + legend + '</div><div class="map-canvas ' + (selected === "memory" ? "map-memory-mode" : selected === "trails" ? "map-trails-mode" : "map-place-mode") +
         '"><div class="map-pan-layer" style="width:' + MAP_SURFACE.width + 'px;height:' + MAP_SURFACE.height + 'px">' +
-        '<div class="map-region-label map-label-west">JAPAN / 47 PREFECTURES</div><div class="map-region-label map-label-east">WGS84 ANCHORS / APPROXIMATE</div>' +
+        '<div class="map-region-label map-label-west">Japan · 47 prefectures</div><div class="map-region-label map-label-east">Approximate WGS84 anchors</div>' +
         '<div class="map-prefecture-backdrop"><img src="assets/maps/japan-prefectures.svg" alt="" aria-hidden="true"></div>' +
         '<svg class="map-leaders" viewBox="0 0 ' + MAP_SURFACE.width + ' ' + MAP_SURFACE.height + '" aria-hidden="true">' + leaders + '</svg>' +
         '<svg class="map-connections" viewBox="0 0 ' + MAP_SURFACE.width + ' ' + MAP_SURFACE.height + '" preserveAspectRatio="none" aria-hidden="true">' +
         '<defs><marker id="map-route-arrow" markerWidth="16" markerHeight="16" refX="13" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z"></path></marker></defs>' +
         paths + '</svg>' + origins + nodes + '</div>' +
-        '<div class="map-view-controls" role="group" aria-label="Map zoom controls"><button type="button" data-map-zoom="out" aria-label="Zoom out" title="Zoom out">−</button><output data-map-zoom-level>100%</output><button type="button" data-map-zoom="in" aria-label="Zoom in" title="Zoom in">+</button><button type="button" data-map-fit title="Centre all visible places">FIT / CENTRE</button></div></div><p class="map-disclaimer">' +
-        (selected === "memory" ? "Lines describe named geographical relationships such as containment, outlooks and transit corridors. They are not shared-photo links." :
-          selected === "trails" ? "Arrows preserve the documented order of visits or travel. They are not measured roads, walking paths or exact transfer itineraries." :
-            "SCHEMATIC / PAN TO EXPLORE / RELATIVE POSITION ONLY / NOT TO SCALE.") +
-        '</p><details class="map-place-index"><summary>PLACE INDEX / ' + indexPlaces.length + ' LOCATIONS</summary><div class="map-place-list" aria-label="地名一覧">' + key + '</div></details>' + (selected === "trails" ? '<div class="map-trail-list">' + trailMarkup() + '</div>' : "")) +
+        '<div class="map-view-controls" role="group" aria-label="Map zoom controls"><button type="button" data-map-zoom="out" aria-label="Zoom out" title="Zoom out">−</button><output data-map-zoom-level>100%</output><button type="button" data-map-zoom="in" aria-label="Zoom in" title="Zoom in">+</button><button type="button" data-map-fit title="Centre all visible places">Centre map</button></div></div><p class="map-disclaimer">' +
+        (selected === "memory" ? "Lines show geographical relationships such as containment, outlook and transit. Photo links are separate." :
+          selected === "trails" ? "Arrows show the recorded order of visits or travel. They are not measured routes." :
+            "Schematic positions, not to scale. Pan to explore.") +
+        '</p><details class="map-place-index"><summary>Place index · ' + indexPlaces.length + '</summary><div class="map-place-list" aria-label="地名一覧">' + key + '</div></details>' + (selected === "trails" ? '<div class="map-trail-list">' + trailMarkup() + '</div>' : "")) +
       '</section>';
   }
   function bind(root) {

@@ -1,10 +1,9 @@
-/* M35 — deterministic machine state and transaction transition contract.
-   Rendering stays in machine.js; this module is the single authority for legal state changes. */
+/* Machine state and transaction transition contract. Rendering stays in machine.js. */
 (function () {
   "use strict";
 
   const VIEWS = Object.freeze([
-    "idle", "category", "location", "rotation", "exploration", "temporal", "museum", "service"
+    "idle", "category", "location", "exploration", "temporal", "museum", "service"
   ]);
   const OVERLAYS = Object.freeze(["none", "panel", "record"]);
   const LIMITS = Object.freeze({ credits: 9 });
@@ -12,7 +11,6 @@
     NAVIGATE_HOME: { from: "*", view: "idle", overlay: "none", clearsSelection: true },
     BROWSE_CATEGORY: { from: "*", view: "category", overlay: "none", clearsSelection: true },
     SHOW_LOCATION: { from: "*", view: "location", overlay: "none", clearsSelection: true },
-    SHOW_ROTATION: { from: "*", view: "rotation", overlay: "none", clearsSelection: true },
     OPEN_PANEL: { from: "*", view: "payload.view", overlay: "panel", clearsSelection: true },
     OPEN_RECORD: { from: "*", view: "same", overlay: "record", selectsRecord: true },
     CLOSE_OVERLAY: { from: "*", view: "same", overlay: "none" },
@@ -75,7 +73,6 @@
       case "NAVIGATE_HOME":
       case "BROWSE_CATEGORY":
       case "SHOW_LOCATION":
-      case "SHOW_ROTATION":
       case "ENTER_SERVICE":
       case "EXIT_SERVICE":
         state.view = definition.view;

@@ -1,6 +1,4 @@
-/* JIHANKI CATEGORY CONTRACT
-   One explicit mapping connects physical selectors to archive records.
-   Unknown categories stay visible to service diagnostics, never silently mixed. */
+/* Physical selectors map to explicit archive categories. */
 (function () {
   const CATEGORIES = {
     video: { label: "VIDEO", aliases: ["video"] },
@@ -41,7 +39,7 @@
       group: "AOKIGAHARA / PENTALOGY",
       description: "The fifth environment of the Aokigahara / Fuji Sonic Pi pentalogy. The composition and environment belong to the project; the public render is still pending.",
       projectPath: "projects/aokigahara/index.html",
-      file: "documents/projects/aokigahara.md",
+      documentId: "aokigahara-pentalogy",
       stock: {
         status: "restocking",
         quantity: 0,

@@ -1,6 +1,98 @@
-/* M45 — Typed archive links, geographic relationships and chronological trails. */
+/* Typed archive links, geographic relationships and chronological trails. */
 (function () {
   const LINKS = {
+    "japan-trip-2026": [
+      { id: "daily-2026-07-20", kind: "overview-chapter", label: "20 JULY / DEPARTURE" },
+      { id: "daily-2026-07-21", kind: "overview-chapter", label: "21 JULY / ARRIVAL" },
+      { id: "daily-2026-07-22", kind: "overview-chapter", label: "22 JULY / FIRST NIGHT AT SAIKO" },
+      { id: "daily-2026-07-23", kind: "overview-chapter", label: "23 JULY / KOBA-SAN'S LOCAL MAP" },
+      { id: "daily-2026-07-24", kind: "overview-chapter", label: "24 JULY / AOKIGAHARA AND TOKYO" },
+      { id: "daily-2026-07-25", kind: "overview-chapter", label: "25 JULY / UNO-MISAKI TUNNEL" },
+      { id: "daily-2026-07-26", kind: "overview-chapter", label: "26 JULY / SHRINES AND RITUALS" },
+      { id: "daily-2026-07-27", kind: "overview-chapter", label: "27 JULY / MANYŌSHŪ STONE" },
+      { id: "daily-2026-07-28", kind: "overview-chapter", label: "28 JULY / HARAJUKU AND MUSIC EXCHANGE" },
+      { id: "daily-2026-07-29", kind: "overview-chapter", label: "29 JULY / RYUGU CAVE AND KOYODAI" },
+      { id: "daily-2026-07-31", kind: "overview-chapter", label: "31 JULY / GAKUPO BIRTHDAY" },
+      { id: "daily-2026-08-01", kind: "overview-chapter", label: "1 AUGUST / MOUNT FUJI" },
+      { id: "daily-2026-08-02", kind: "overview-chapter", label: "2 AUGUST / HANABI" },
+      { id: "daily-2026-08-03", kind: "overview-chapter", label: "3 AUGUST / SATYAM 1 AND HIDDEN HISTORY" },
+      { id: "daily-2026-08-18", kind: "overview-chapter", label: "18 AUGUST / LAST MORNING DANCE" },
+      { id: "daily-2026-08-road-trip", kind: "overview-chapter", label: "AUGUST / KYOTO AND OSAKA ROAD JOURNEY" },
+      { id: "event-2026-08-15-nagahama-furusato-festival", kind: "overview-chapter", label: "15 AUGUST / NAGAHAMA FURUSATO FESTIVAL" },
+      { id: "first-jihanki-note", kind: "overview-chapter", label: "FIRST JIHANKI / PROJECT ORIGIN" },
+      { id: "dynakyris-japan-corroborations", kind: "overview-chapter", label: "DYNAKYRIS / SELECTED DIARY EXTRACTS" },
+      { id: "takismana-fujisan", kind: "overview-chapter", label: "TAKISMANA / FUJISAN ACCOUNT" },
+      { id: "takismana-katori", kind: "overview-chapter", label: "TAKISMANA / KATORI ACCOUNT" }
+    ],
+    
+    "daily-2026-08-road-trip": [
+        {
+          "id": "dynakyris-japan-corroborations",
+          "kind": "companion-diary-context",
+          "label": "DYNAKYRIS / KYOTO AND THE MOUNTAIN REMEMBERS"
+        }
+      ],
+    
+    "dynakyris-japan-corroborations": [
+        {
+          "id": "daily-2026-08-road-trip",
+          "kind": "companion-diary-context",
+          "label": "KYOTO / 13 AUGUST"
+        },
+        {
+          "id": "photo-22",
+          "kind": "shop-interior-photograph",
+          "label": "BANBUTSU SŌZŌ-BŌ"
+        },
+        {
+          "id": "mountain-remembers-mv",
+          "kind": "audiovisual-account-context",
+          "label": "THE MOUNTAIN REMEMBERS"
+        },
+        {
+          "id": "voice-takismana",
+          "kind": "credited-utau-voice",
+          "label": "UTAU VOICE"
+        },
+        {
+          "id": "voice-iirai",
+          "kind": "credited-utau-voice",
+          "label": "UTAU VOICE"
+        },
+        {
+          "id": "voice-eugene",
+          "kind": "credited-utau-voice",
+          "label": "UTAU VOICE"
+        }
+      ],
+    
+    "daily-2026-07-22": [
+        {
+          "id": "first-jihanki-note",
+          "kind": "project-origin-memory",
+          "label": "FIRST JIHANKI / PROJECT ORIGIN"
+        }
+      ],
+    
+    "first-jihanki-note": [
+        {
+          "id": "daily-2026-07-22",
+          "kind": "origin-field-note",
+          "label": "FIRST NIGHT / 22 JULY"
+        },
+        {
+          "id": "aokigahara-pentalogy",
+          "kind": "archive-metaphor-origin",
+          "label": "MACHINE AS ARCHIVE INTERFACE"
+        }
+      ],
+    
+    "shiawase-ga-kowai-document": [
+      { id: "voice-eugene", kind: "features-voicebank", label: "友人 / EUGENE" }
+    ],
+    "voice-eugene": [
+      { id: "shiawase-ga-kowai-document", kind: "featured-in", label: "しあわせがこわい" }
+    ],
     "mountain-remembers-mv": [
       { id: "voice-takismana", kind: "shared-voice", label: "UTAU VOICE" },
       { id: "voice-iirai", kind: "shared-voice", label: "UTAU VOICE" },
@@ -22,24 +114,23 @@
       { id: "voice-eugene", kind: "shared-voice", label: "UTAU VOICE" }
     ],
     "aokigahara-pentalogy": [
-      { id: "aokigahara-shrine-restock", kind: "same-project", label: "PENTALOGY CHAPTER" },
       { id: "daily-2026-07-22", kind: "field-origin", label: "FIELD NOTE" },
-      { id: "daily-2026-07-26", kind: "field-origin", label: "FIELD NOTE" }
-    ],
-    "aokigahara-shrine-restock": [
-      { id: "aokigahara-pentalogy", kind: "same-project", label: "PARENT PROJECT" },
       { id: "daily-2026-07-26", kind: "field-origin", label: "FIELD NOTE" }
     ],
     "tunnel": [{ id: "daily-2026-07-25", kind: "source-observation", label: "FIELD NOTE" }],
     "daily-2026-07-27": [{ id: "daily-2026-08-18", kind: "ritual-return", label: "LAST RECORDED RITUAL" }],
     "daily-2026-08-18": [{ id: "daily-2026-07-27", kind: "ritual-origin", label: "FIRST RECORDED RITUAL" }],
     "fuji-six-yokai-video": [
-      { id: "fuji-six-yokai-script", kind: "production-document", label: "SCRIPT" },
-      { id: "fuji-six-yokai-document", kind: "project-document", label: "PROJECT DOSSIER" }
+      { id: "fuji-six-yokai-document", kind: "creative-work-dossier", label: "SCRIPT / ARCHIVE TEXT" }
     ],
-    "fuji-six-yokai-script": [
-      { id: "fuji-six-yokai-video", kind: "production-document", label: "FILM" },
-      { id: "fuji-six-yokai-document", kind: "project-document", label: "PROJECT DOSSIER" }
+    "fuji-six-yokai-document": [
+      { id: "fuji-six-yokai-video", kind: "adapted-into-video", label: "VIDEO WORK" }
+    ],
+    "daily-2026-08-01": [
+      { id: "takismana-fujisan", kind: "full-first-person-account", label: "TAKISMANA / FUJISAN" }
+    ],
+    "takismana-fujisan": [
+      { id: "daily-2026-08-01", kind: "date-chapter-context", label: "1 AUGUST / MOUNT FUJI" }
     ],
     "daily-2026-07-23": [
       { id: "daily-2026-08-03", kind: "later-visit-by-local-host", label: "KOBA-SAN / LATER DRIVE" }
@@ -48,6 +139,10 @@
       { id: "daily-2026-07-23", kind: "guide-to-later-visit", label: "KOBA-SAN'S LOCAL MAP" },
       { id: "photo-127", kind: "field-visit-photograph", label: "SATYAM 1 / EARLIER VIEW" },
       { id: "photo-173", kind: "field-visit-photograph", label: "SATYAM 1 / PRESENT-DAY CLEARING" }
+    ],
+    "photo-06": [
+      { id: "photo-170", kind: "possible-same-viewpoint", label: "POSSIBLE SAME VIEWPOINT" },
+      { id: "photo-171", kind: "possible-same-viewpoint", label: "POSSIBLE SAME VIEWPOINT" }
     ],
     "photo-127": [
       { id: "photo-173", kind: "same-site-context", label: "SAME SATYAM 1 PLACE / PRESENT-DAY VIEW" },
@@ -69,7 +164,7 @@
     "photo-226": [{ id: "photo-227", kind: "same-region-reference", label: "LAKE YAMANAKA / NAVIGATION DISPLAY" }],
     "photo-227": [{ id: "photo-226", kind: "same-region-reference", label: "LAKE YAMANAKA / PARK SIGN" }],
     "photo-234": [{ id: "photo-193", kind: "same-locality", label: "KITAOJI SHINMACHI / EARLIER AREA PHOTOGRAPH" }],
-    "photo-246": [{ id: "voice-takismana", kind: "music-performance-equipment", label: "TAKISMANA / NINTENDO DS MUSIC USE" }, { id: "voice-takismana", kind: "music-performance-equipment", label: "SHARED CREATIVE HISTORY" }],
+    "photo-246": [{ id: "voice-takismana", kind: "music-performance-equipment", label: "TAKISMANA / NINTENDO DS MUSIC USE" }],
     "photo-248": [{ id: "photo-169", kind: "same-business-location", label: "MCDONALD’S 139 FUJIYOSHIDA / SAME BRANCH" }],
     "photo-249": [{ id: "photo-198", kind: "same-neighbourhood-context", label: "SHINSAIBASHI / UNDERGROUND PARKING AREA" }],
     "photo-247": [{ id: "photo-250", kind: "same-locality-outing", label: "MIYUKIHAMA / BEACH SIGN" }, { id: "photo-202", kind: "same-locality-outing", label: "MIYUKIHAMA / SCHOOL-SIGN STREET" }],
@@ -262,7 +357,6 @@
     { from: "First summit near Saiko", to: "Lake Saiko", kind: "near", label: "NEAR SAIKO" },
     { from: "Uno-Misaki Tunnel", to: "Yamanashi", kind: "within", label: "IN PREFECTURE" },
     { from: "Lake Yamanaka", to: "Yamanashi", kind: "within", label: "IN PREFECTURE" },
-    { from: "Lake Shōji", to: "Yamanashi", kind: "within", label: "IN PREFECTURE" },
     { from: "Fujisan Dragon Tower", to: "Tagonoura Minato Park", kind: "within", label: "INSIDE PARK" },
     { from: "Tagonoura Minato Park", to: "Fuji City", kind: "within", label: "IN CITY" },
     { from: "Tagonoura Port", to: "Fuji City", kind: "within", label: "IN CITY" },
@@ -407,15 +501,35 @@
     const ids = new Set(allRecords().map(record => record.id));
     const unresolvedSources = Object.keys(LINKS).filter(id => !ids.has(id));
     const unresolvedTargets = [];
-    Object.entries(LINKS).forEach(([from, targets]) => targets.forEach(link => {
-      if (!ids.has(link.id)) unresolvedTargets.push({ from, to: link.id, source: "curated" });
-    }));
-    allRecords().forEach(item => metadataIds(item).forEach(to => {
-      if (!ids.has(to)) unresolvedTargets.push({ from: item.id, to, source: "metadata" });
-    }));
+    const duplicateEdges = [], selfLinks = [];
+    Object.entries(LINKS).forEach(([from, targets]) => {
+      const seen = new Set();
+      targets.forEach(link => {
+        if (!ids.has(link.id)) unresolvedTargets.push({ from, to: link.id, source: "curated" });
+        if (link.id === from) selfLinks.push({ from, to: link.id, source: "curated" });
+        if (seen.has(link.id)) duplicateEdges.push({ from, to: link.id, source: "curated" });
+        seen.add(link.id);
+      });
+    });
+    const duplicateMetadataEdges = [], selfMetadataLinks = [];
+    allRecords().forEach(item => {
+      const seen = new Set();
+      metadataIds(item).forEach(to => {
+        if (!ids.has(to)) unresolvedTargets.push({ from: item.id, to, source: "metadata" });
+        if (to === item.id) selfMetadataLinks.push({ from: item.id, to, source: "metadata" });
+        if (seen.has(to)) duplicateMetadataEdges.push({ from: item.id, to, source: "metadata" });
+        seen.add(to);
+      });
+    });
     const knownPlaces = new Set(window.JIHANKI_GEOGRAPHY?.places().map(place => place.name) || []);
     const unresolvedPlaces = PLACE_LINKS.filter(edge => !knownPlaces.has(edge.from) || !knownPlaces.has(edge.to));
-    return { unresolvedSources, unresolvedTargets, unresolvedPlaces };
+    const placeEdgeKeys = new Set(), duplicatePlaceEdges = [];
+    PLACE_LINKS.forEach(edge => {
+      const key = [edge.from, edge.to, edge.kind].join("|");
+      if (placeEdgeKeys.has(key)) duplicatePlaceEdges.push({ from: edge.from, to: edge.to, kind: edge.kind });
+      placeEdgeKeys.add(key);
+    });
+    return { unresolvedSources, unresolvedTargets, unresolvedPlaces, duplicateEdges, selfLinks, duplicateMetadataEdges, selfMetadataLinks, duplicatePlaceEdges };
   }
   window.JIHANKI_RELATIONSHIPS = {
     links, related, placeEdges, placeLinksFor, trails, validate,

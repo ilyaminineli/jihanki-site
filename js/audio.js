@@ -1,6 +1,4 @@
-/* M32 — Ambient machine states.
-   A single original loop changes level and playback character as the machine changes mode.
-   Visitor mute preference is local; media playback ducks rather than stops the ambience. */
+/* Ambient loop and foreground-media suppression. */
 (function () {
   const SOUND = {
     button: "media/sound/jihanki-sfx/button-sound.opus",
@@ -18,7 +16,6 @@
     reading: { volume: 0.040, rate: 0.985 },
     dispensing: { volume: 0.145, rate: 1.010 },
     service: { volume: 0.035, rate: 0.975 },
-    rotation: { volume: 0.060, rate: 0.990 },
     collection: { volume: 0.060, rate: 0.990 },
     anomaly: { volume: 0.025, rate: 0.970 }
   };
@@ -35,6 +32,7 @@
   let stableState = "idle";
   let stateGeneration = 0;
   const activeMedia = new Set();
+  const boundMedia = new WeakSet();
 
   try { muted = localStorage.getItem(MUTE_KEY) === "1"; } catch (_) { }
   loop.src = fallback ? SOUND.loopFallback : SOUND.loop;
@@ -52,9 +50,9 @@
   });
 
   function targetVolume() {
+    if (muted || activeMedia.size > 0) return 0;
     const profile = PROFILES[machineState] || PROFILES.idle;
-    const ducked = manualDuck || activeMedia.size > 0;
-    return muted ? 0 : profile.volume * (ducked ? 0.28 : 1);
+    return profile.volume * (manualDuck ? 0.28 : 1);
   }
   function start() {
     requested = true;
@@ -98,11 +96,15 @@
   function bindMedia(root) {
     if (!root) return;
     root.querySelectorAll("audio,video").forEach(media => {
-      media.addEventListener("play", () => activeMedia.add(media));
+      if (boundMedia.has(media)) return;
+      boundMedia.add(media);
       const release = () => activeMedia.delete(media);
+      media.addEventListener("play", () => activeMedia.add(media));
       media.addEventListener("pause", release);
       media.addEventListener("ended", release);
       media.addEventListener("emptied", release);
+      media.addEventListener("abort", release);
+      media.addEventListener("error", release);
     });
   }
   function clearMedia() {
@@ -124,10 +126,11 @@
     } catch (_) { }
   }
 
-  // Gentle envelope keeps transitions audible without abrupt level jumps.
+  // Smooth ambient level changes.
   window.setInterval(() => {
     const target = targetVolume();
-    const next = loop.volume + (target - loop.volume) * 0.16;
+    const fade = target === 0 ? 0.24 : 0.16;
+    const next = loop.volume + (target - loop.volume) * fade;
     try { loop.volume = Math.abs(target - next) < 0.001 ? target : next; } catch (_) { }
   }, 60);
 

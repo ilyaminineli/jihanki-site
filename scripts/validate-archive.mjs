@@ -23,6 +23,25 @@ const read = (relative) => {
 };
 const context = vm.createContext({ window: {} });
 
+function checkUniqueLiteralKeys(source, startMarker, endMarker, label) {
+  const start = source.indexOf(startMarker);
+  const end = source.indexOf(endMarker, start);
+  if (start < 0 || end < 0) {
+    report("Could not inspect " + label + " object keys.");
+    return;
+  }
+  const keys = [...source.slice(start, end).matchAll(/^\s*"([^"]+)"\s*:/gm)].map(match => match[1]);
+  const seen = new Set();
+  keys.forEach(key => {
+    if (seen.has(key)) report("Duplicate " + label + " key: " + key);
+    seen.add(key);
+  });
+}
+const geographySource = read("js/geography.js");
+checkUniqueLiteralKeys(geographySource, "const PLACE_BY_ID = {", "  const PLACE_ALIASES", "PLACE_BY_ID");
+checkUniqueLiteralKeys(geographySource, "const PLACES = {", "  function locations", "PLACES");
+
+
 try {
   vm.runInContext(read("data/archive.js"), context, { filename: "data/archive.js" });
   const sourceArchive = context.window.JIHANKI_ARCHIVE || [];
@@ -31,23 +50,36 @@ try {
   [...new Set(duplicateSourceIds)].forEach((id) => report("Duplicate source archive id: " + id));
 
   vm.runInContext(read("js/categories.js"), context, { filename: "js/categories.js" });
+  vm.runInContext(read("js/geography.js"), context, { filename: "js/geography.js" });
   vm.runInContext(read("js/relationships.js"), context, { filename: "js/relationships.js" });
+  vm.runInContext(read("js/map.js"), context, { filename: "js/map.js" });
 
   const archive = context.window.JIHANKI_ARCHIVE || [];
   const categories = context.window.JIHANKI_CATEGORIES;
   const validStock = new Set(["new", "available", "low-stock", "sold-out", "restocking", "archived", "withdrawn"]);
-  const ids = new Set();
+  const ids = new Set(), archiveTitles = new Set(), archiveMediaPaths = new Set();
 
   if (!archive.length) report("Archive is empty or failed to initialise.");
   archive.forEach((record, index) => {
     const prefix = "Record " + (record.id || "#" + (index + 1)) + ": ";
     validateRecordSchema(record).forEach(message => report(prefix + message));
+    if (/\bphoto-\d+\b/i.test(String(record.description || ""))) {
+      report(prefix + "description contains a plain-text photo ID; use curated record relationships instead.");
+    }
     for (const field of ["id", "title", "type", "category"]) {
       if (!String(record[field] || "").trim()) report(prefix + "missing required field " + field);
     }
     if (record.id) {
       if (ids.has(record.id)) report(prefix + "duplicate runtime ID");
       ids.add(record.id);
+    }
+    if (record.title) {
+      if (archiveTitles.has(record.title)) report(prefix + "duplicate archive title: " + record.title);
+      archiveTitles.add(record.title);
+    }
+    if (record.file) {
+      if (archiveMediaPaths.has(record.file)) report(prefix + "media file is assigned to more than one archive record: " + record.file);
+      archiveMediaPaths.add(record.file);
     }
     if (categories?.categoryFor(record) === "unclassified") {
       report(prefix + "unknown physical category alias: " + record.category);
@@ -81,8 +113,519 @@ try {
       report("Unresolved " + source + " relationship: " + from + " -> " + to);
     });
   }
+  for (const [field, label] of [
+    ["duplicateEdges", "Duplicate curated relationship"],
+    ["selfLinks", "Self-referencing curated relationship"],
+    ["duplicateMetadataEdges", "Duplicate metadata relationship"],
+    ["selfMetadataLinks", "Self-referencing metadata relationship"],
+    ["duplicatePlaceEdges", "Duplicate geographic relationship"]
+  ]) {
+    (relationAudit?.[field] || []).forEach(edge => report(label + ": " + edge.from + " -> " + edge.to));
+  }
 } catch (error) {
   report("Archive initialisation failed: " + (error?.stack || error));
+}
+
+const documentText = read("data/documents.json");
+const structuredDocumentIds = new Set();
+if (documentText) {
+  try {
+    const payload = JSON.parse(documentText);
+    if (payload.schemaVersion !== 1 || !Array.isArray(payload.documents)) {
+      report("Structured documents must use schemaVersion 1 and contain a documents array.");
+    } else {
+      payload.documents.forEach((document) => {
+        if (!document || typeof document.id !== "string" || !document.id.trim()) {
+          report("Structured document is missing a stable ID.");
+          return;
+        }
+        if (structuredDocumentIds.has(document.id)) report("Duplicate structured document ID: " + document.id);
+        structuredDocumentIds.add(document.id);
+        if (!String(document.title || "").trim()) report("Structured document " + document.id + " is missing a title.");
+        if (!Array.isArray(document.sections)) report("Structured document " + document.id + " must have a sections array.");
+        for (const field of ["recordIds", "entityIds"]) {
+          const values = Array.isArray(document[field]) ? document[field] : [];
+          const seenValues = new Set();
+          values.forEach(value => {
+            if (seenValues.has(value)) report("Duplicate " + field + " value in " + document.id + ": " + value);
+            seenValues.add(value);
+          });
+        }
+        const sectionIds = new Set();
+        (document.sections || []).forEach(section => {
+          if (sectionIds.has(section.id)) report("Duplicate section ID in " + document.id + ": " + section.id);
+          sectionIds.add(section.id);
+        });
+        (document.claims || []).forEach(claim => {
+          const seenRecordIds = new Set();
+          (claim.recordIds || []).forEach(recordId => {
+            if (seenRecordIds.has(recordId)) report("Duplicate claim record ID in " + document.id + " / " + claim.id + ": " + recordId);
+            seenRecordIds.add(recordId);
+          });
+        });
+        if (document.sourceDocuments !== undefined && !Array.isArray(document.sourceDocuments)) {
+          report("Structured document " + document.id + " sourceDocuments must be an array.");
+        }
+        (document.sourceDocuments || []).forEach(source => {
+          if (!source || typeof source.path !== "string" || !/^[a-f0-9]{40}$/i.test(source.gitBlobSha || "")) {
+            report("Structured document " + document.id + " has invalid source provenance.");
+          }
+        });
+        const citationIds = new Set((document.citations || []).map(citation => citation.id));
+        const claimIds = new Set((document.claims || []).map(claim => claim.id));
+        (document.citations || []).forEach(citation => {
+          try {
+            const url = new URL(citation.url);
+            if (!["http:", "https:"].includes(url.protocol)) report("Unsafe citation URL in " + document.id + ": " + citation.url);
+          } catch (_) { report("Invalid citation URL in " + document.id + ": " + citation.url); }
+          if (!citation.id || !String(citation.title || "").trim()) report("Citation in " + document.id + " needs an ID and title.");
+          (citation.supports || []).forEach(id => {
+            if (!claimIds.has(id)) report("Citation points to an unknown claim: " + document.id + " -> " + id);
+          });
+        });
+        (document.claims || []).forEach(claim => {
+          if (!claim.id || !String(claim.statement || "").trim()) report("Claim in " + document.id + " needs an ID and statement.");
+          (claim.citationIds || []).forEach(id => {
+            if (!citationIds.has(id)) report("Claim points to an unknown citation: " + document.id + " -> " + id);
+          });
+        });
+        const visitBlocks = (blocks) => (blocks || []).forEach(block => {
+          if (!block || typeof block !== "object" || typeof block.type !== "string") {
+            report("Invalid content block in structured document " + document.id);
+            return;
+          }
+          if ((block.type === "image" || block.type === "audio") && typeof block.src === "string" && !/^https?:\/\//i.test(block.src)) {
+            const resolved = path.resolve(root, block.src);
+            if (!resolved.startsWith(root + path.sep) || !existsSync(resolved)) {
+              report("Structured document media path does not resolve: " + document.id + " -> " + block.src);
+            }
+          }
+          if (block.type === "list" && (!Array.isArray(block.items) || block.items.some(item => typeof item !== "string"))) {
+            report("Structured document list is invalid: " + document.id);
+          }
+          if (block.type === "include-fragment" && !Object.prototype.hasOwnProperty.call(document.sharedFragments || {}, block.fragmentId)) {
+            report("Missing shared fragment: " + document.id + " -> " + block.fragmentId);
+          }
+        });
+        (document.sections || []).forEach(section => {
+          if (!section || typeof section.id !== "string" || !Array.isArray(section.blocks)) {
+            report("Invalid section in structured document " + document.id);
+            return;
+          }
+          visitBlocks(section.blocks);
+        });
+        Object.values(document.sharedFragments || {}).forEach(visitBlocks);
+      });
+      const aokigaharaDossier = payload.documents.find(document => document.id === "aokigahara-pentalogy");
+      if (!aokigaharaDossier?.sourceDocuments?.some(source =>
+        source.path === "info.md" && source.gitBlobSha === "9f4a1e25fe015f03fcfd76118066d2fef2e65f0e")) {
+        report("The original info.md path and exact Git blob SHA must remain in aokigahara-pentalogy provenance.");
+      }
+      const projectStatement = (aokigaharaDossier?.sections || []).find(section => section.id === "project-statement");
+      const projectStatementText = (projectStatement?.blocks || []).map(block => block.text || "").join("\\n");
+      if (aokigaharaDossier?.title !== "FUJI SONIC PI — AOKIGAHARA PENTALOGY") {
+        report("Aokigahara dossier must use the public album title.");
+      }
+      if (!projectStatementText.includes("I left a recorder in the forest")) {
+        report("Aokigahara project statement must retain the field-recording origin in a personal, first-person account.");
+      }
+      const musicFlow = (aokigaharaDossier?.sections || []).find(section => section.id === "system-flow");
+      const musicFlowText = (musicFlow?.blocks || []).map(block => block.text || "").join("\\n");
+      if (musicFlow?.title !== "HOW THE MUSIC UNFOLDS" || /INITIAL CONDITIONS|INDEPENDENT PROCESSES|PROBABILISTIC EVENTS|STATE ACCUMULATION/i.test(musicFlowText)) {
+        report("Aokigahara's old SYSTEM FLOW ladder must remain replaced by the human-readable explanation.");
+      }
+      const mountainRemembers = (context.window.JIHANKI_ARCHIVE || []).find(record => record.id === "mountain-remembers-mv");
+      const mountainDescription = String(mountainRemembers?.description || "");
+      if (!["Mount Fuji", "Fuji Five Lakes", "Aokigahara", "Lake Saiko", "field recordings"].every(term => mountainDescription.includes(term))) {
+        report("The Mountain Remembers archive description must retain its journey locations and field-recording context.");
+      }
+      const dynaDiary = payload.documents.find(document => document.id === "dynakyris-japan-corroborations");
+      if (!dynaDiary?.notes?.some(note => note.toLowerCase().includes("not verbatim quotations"))) {
+        report("DYNAKYRIS diary summaries must remain explicitly labelled as non-verbatim summaries.");
+      }
+      const dynaArchiveRecord = (context.window.JIHANKI_ARCHIVE || []).find(record => record.id === "dynakyris-japan-corroborations");
+      const dynaSource = dynaDiary?.sourceDocuments?.find(source =>
+        source.path === "documents/notes/dynakyris-japan-corroborations-2026-11-27.md" &&
+        source.gitBlobSha === "c27283599fd4aa31428d0158482c228ac44a2b47");
+      if (!dynaSource) report("DYNAKYRIS diary source path and exact original Git blob SHA must remain in provenance.");
+      if (dynaArchiveRecord?.documentId !== "dynakyris-japan-corroborations") report("DYNAKYRIS archive record must point to its stable structured documentId.");
+      if (dynaDiary?.sections?.length !== 2 || dynaDiary?.sections?.some(section => section.id === "overview")) {
+        report("DYNAKYRIS diary should keep only its two separate dated sections; the repeated overview section must be removed.");
+      }
+      const dynaBodyText = [
+        ...(dynaDiary?.notes || []),
+        ...(dynaDiary?.sections || []).flatMap(section => (section.blocks || []).map(block => block.text || ""))
+      ].join(" ");
+      const dynaDisclaimerCount = (dynaBodyText.match(/not verbatim quotations/gi) || []).length;
+      if (dynaDisclaimerCount !== 1) report("DYNAKYRIS non-verbatim-summary disclaimer must appear exactly once.");
+      if (/\bphoto-\d+\b/i.test((dynaDiary?.sections || []).flatMap(section => (section.blocks || []).map(block => block.text || "")).join(" "))) {
+        report("DYNAKYRIS diary prose must not contain plain-text photo IDs; use archive relationships.");
+      }
+      if (!dynaDiary?.recordIds?.includes("photo-22")) report("DYNAKYRIS diary document must retain the typed photo-22 relationship in recordIds.");
+      const dynaGraphIds = new Set((context.window.JIHANKI_RELATIONSHIPS?.links(dynaArchiveRecord) || []).map(link => link.id));
+      if (!dynaGraphIds.has("photo-22")) report("DYNAKYRIS diary is missing its curated photo-22 relationship.");
+      const repeatedLongText = new Map();
+      payload.documents.forEach(document => (document.sections || []).forEach(section => (section.blocks || []).forEach(block => {
+        if (!["paragraph", "quote"].includes(block.type) || typeof block.text !== "string") return;
+        const normalized = block.text.replace(/\s+/g, " ").trim().toLowerCase();
+        if (normalized.length < 120) return;
+        const references = repeatedLongText.get(normalized) || [];
+        references.push(document.id + "/" + section.id);
+        repeatedLongText.set(normalized, references);
+      })));
+      repeatedLongText.forEach((references, text) => {
+        const documents = new Set(references.map(reference => reference.split("/")[0]));
+        if (documents.size > 1) {
+          report("Repeated long paragraph/quote across documents: " + references.join(", "));
+        }
+      });
+      const runtimeArchiveIds = new Set((context.window.JIHANKI_ARCHIVE || []).map(record => record.id));
+      payload.documents.forEach(document => {
+        (document.recordIds || []).forEach(recordId => {
+          if (!runtimeArchiveIds.has(recordId)) {
+            report("Structured document references a missing archive record: " + document.id + " -> " + recordId);
+          }
+        });
+      });
+      (context.window.JIHANKI_ARCHIVE || []).forEach(record => {
+        if (record.documentId && !structuredDocumentIds.has(record.documentId)) {
+          report("Archive record references a missing structured document: " + record.id + " -> " + record.documentId);
+        }
+      });
+      const expectedDocumentMappings = [
+        ["daily-2026-07-20", "daily-2026-07-20"],
+        ["daily-2026-07-21", "daily-2026-07-21"],
+        ["daily-2026-07-22", "daily-2026-07-22"],
+        ["daily-2026-07-23", "daily-2026-07-23"],
+        ["daily-2026-07-24", "daily-2026-07-24"],
+        ["daily-2026-07-25", "daily-2026-07-25"],
+        ["daily-2026-07-26", "daily-2026-07-26"],
+        ["daily-2026-07-27", "daily-2026-07-27"],
+        ["daily-2026-07-28", "daily-2026-07-28"],
+        ["daily-2026-07-29", "daily-2026-07-29"],
+        ["daily-2026-07-31", "daily-2026-07-31"],
+        ["daily-2026-08-01", "daily-2026-08-01"],
+        ["daily-2026-08-02", "daily-2026-08-02"],
+        ["daily-2026-08-03", "daily-2026-08-03"],
+        ["daily-2026-08-18", "daily-2026-08-18"],
+        ["daily-2026-08-road-trip", "daily-2026-08-road-trip"],
+        ["first-jihanki-note", "first-jihanki-note"],
+        ["dynakyris-japan-corroborations", "dynakyris-japan-corroborations"],
+        ["event-2026-08-15-nagahama-furusato-festival", "event-2026-08-15-nagahama-furusato-festival"],
+        ["takismana-fujisan", "takismana-fujisan"],
+        ["takismana-katori", "takismana-katori"],
+        ["jihanki-statement", "aokigahara-pentalogy"]
+      ];
+      const archiveById = new Map((context.window.JIHANKI_ARCHIVE || []).map(record => [record.id, record]));
+      const museumAliases = [
+        "Kawaguchiko Automobile Museum",
+        "FUJI Retromobile Museum",
+        "FUJI Retromobile Museum & Air Museum HIKO KAN",
+        "Air Museum HIKO KAN",
+        "HIKO KAN",
+        "Hiko Kan",
+        "河口湖自動車博物館・飛行館"
+      ];
+      const japanTripPlaces = context.window.JIHANKI_GEOGRAPHY?.locations(archiveById.get("japan-trip-2026")) || [];
+      const canonicalMuseum = "Kawaguchiko Motor and Aviation Museum";
+      if (japanTripPlaces.filter(place => place === canonicalMuseum).length !== 1) {
+        report("Japan-trip geography must contain one canonical Kawaguchiko Motor and Aviation Museum entry.");
+      }
+      museumAliases.forEach(alias => {
+        if (japanTripPlaces.includes(alias)) report("Museum alias remains a separate geography place: " + alias);
+        if (context.window.JIHANKI_GEOGRAPHY?.description(alias) !== context.window.JIHANKI_GEOGRAPHY?.description(canonicalMuseum)) {
+          report("Museum alias does not resolve to the canonical place description: " + alias);
+        }
+      });
+      const placeAliases = [
+        ["Fuji Dragon Tower", "Fujisan Dragon Tower"],
+        ["Fujinokuni Tagonoura Minato Park", "Tagonoura Minato Park"],
+        ["Dreamtonics Headquarters", "Akihabara"],
+        ["Denden Town", "Nipponbashi"],
+        ["Katori Shrine", "Katori Jingu"],
+        ["Mount Koyodai", "Koyodai"],
+        ["Ueno Castle", "Ueno Castle (Iga-Ueno)"],
+        ["万物創造房", "Banbutsu Sōzō-bō"]
+      ];
+      placeAliases.forEach(([alias, canonical]) => {
+        if (japanTripPlaces.includes(alias)) report("Place alias remains a separate map location: " + alias);
+        if (!japanTripPlaces.includes(canonical)) report("Place alias did not resolve to its canonical map location: " + alias + " -> " + canonical);
+      });
+      const requiredMapPlaces = [
+        "Shizuoka", "Kawaguchiko Motor and Aviation Museum", "Kawaguchiko Museum of Art",
+        "Lake Motosuko", "Harajuku", "Takeshita-dori", "Shibuya", "Nipponbashi",
+        "Fujisan Dragon Tower", "Tagonoura Minato Park", "Katori Jingu",
+        "Ueno Castle (Iga-Ueno)", "Koyodai", "Banbutsu Sōzō-bō", "Akihabara",
+        "Kinkaku-ji", "Japan Kanji Museum & Library"
+      ];
+      const mapPositions = context.window.JIHANKI_MAP?.positions || {};
+      const geographyPlaces = context.window.JIHANKI_GEOGRAPHY?.places?.() || [];
+      const deliberatelyUnmapped = new Set([
+        "Demachiyanagi–Sanjo–Otsu transit corridor", "Japan / 2026 expedition",
+        "Kyoto–Osaka corridor", "Moscow", "Sheremetyevo", "Shrine"
+      ]);
+      geographyPlaces.forEach(place => {
+        if (!mapPositions[place.name] && !deliberatelyUnmapped.has(place.name)) {
+          report("Named geography location has no map coordinate or explicit non-point rationale: " + place.name);
+        }
+      });
+      const mapHtml = context.window.JIHANKI_MAP?.render("geography") || "";
+      requiredMapPlaces.forEach(place => {
+        if (!japanTripPlaces.includes(place)) report("Japan-trip geography is missing canonical map place: " + place);
+        if (!mapPositions[place]) report("Map coordinate is missing for named place: " + place);
+        const mapLabel = place.replaceAll("&", "&amp;");
+        if (!mapHtml.includes('aria-label="Open ' + mapLabel + ' archive location"')) {
+          report("Map does not render a visible, labelled pin for place: " + place);
+        }
+      });
+      if (!mapHtml.includes("静岡県")) report("Shizuoka's Japanese prefecture label is missing from the rendered map.");
+      if (context.window.JIHANKI_GEOGRAPHY?.locations(archiveById.get("first-jihanki-note")).includes("SAIKONEON")) {
+        report("SAIKONEON is a project/persona reference, not a geographic location.");
+      }
+
+      const kadoyaDoc = payload.documents.find(document => document.id === "kadoya-shoten-miura");
+      const connectedSection = kadoyaDoc?.sections?.find(section => /connected archive records/i.test(section.title));
+      const connectedRefs = new Set();
+      const collectConnectedRefs = value => {
+        if (typeof value === "string") {
+          const matches = value.match(/\b(?:photo|dance)-\d+\b/g) || [];
+          matches.forEach(id => connectedRefs.add(id));
+        } else if (Array.isArray(value)) {
+          value.forEach(collectConnectedRefs);
+        } else if (value && typeof value === "object") {
+          Object.values(value).forEach(collectConnectedRefs);
+        }
+      };
+      collectConnectedRefs(connectedSection?.blocks || []);
+      const kadoyaRecord = archiveById.get("person-miura-masashige");
+      const kadoyaLinks = new Set((context.window.JIHANKI_RELATIONSHIPS?.links(kadoyaRecord) || []).map(link => link.id));
+      ["photo-183", "photo-29", "dance-2"].forEach(id => {
+        if (!connectedRefs.has(id)) report("Kadoya connected-record list is missing " + id + ".");
+        if (!(kadoyaDoc?.recordIds || []).includes(id)) report("Kadoya document recordIds is missing " + id + ".");
+        if (!kadoyaLinks.has(id)) report("Kadoya relationship graph is missing " + id + ".");
+      });
+      const ropewayA = archiveById.get("photo-188");
+      const ropewayB = archiveById.get("photo-187");
+      const ropewayAIds = new Set((context.window.JIHANKI_RELATIONSHIPS?.links(ropewayA) || []).map(link => link.id));
+      const ropewayBIds = new Set((context.window.JIHANKI_RELATIONSHIPS?.links(ropewayB) || []).map(link => link.id));
+      if (!ropewayAIds.has("photo-187") || !ropewayBIds.has("photo-188")) {
+        report("The photo-187 / photo-188 ropeway pair must remain linked in both directions.");
+      }
+      const curatedPhotoPairs = [
+        ["photo-14", "photo-137"],
+        ["photo-29", "photo-183"],
+        ["photo-130", "photo-128"],
+        ["photo-173", "photo-127"],
+        ["photo-182", "photo-181"],
+        ["photo-184", "photo-128"],
+        ["photo-184", "photo-130"],
+        ["photo-188", "photo-187"],
+        ["photo-206", "photo-251"],
+        ["photo-248", "photo-169"],
+        ["photo-251", "photo-206"]
+      ];
+      curatedPhotoPairs.forEach(([sourceId, targetId]) => {
+        const source = archiveById.get(sourceId);
+        const target = archiveById.get(targetId);
+        const linkedIds = new Set((context.window.JIHANKI_RELATIONSHIPS?.links(source) || []).map(link => link.id));
+        if (!linkedIds.has(targetId)) report("Missing curated photo relationship: " + sourceId + " -> " + targetId);
+        if (!target || !(target.category === "photo" || target.type === "image") || !(target.image || target.file)) {
+          report("Curated photo relationship has no image target: " + sourceId + " -> " + targetId);
+        }
+      });
+
+      const machineSource = read("js/machine.js");
+      const discoverySource = read("js/discovery.js");
+      if (!machineSource.includes('class="relation-media"') || !discoverySource.includes('class="relation-media"')) {
+        report("Related archive records must render image thumbnails in both the record panel and Memory Archaeology.");
+      }
+
+      const migratedSourcePaths = new Set([
+        "documents/notes/daily/2026-07-20.md", "documents/notes/daily/2026-07-21.md",
+        "documents/notes/daily/2026-07-22.md", "documents/notes/daily/2026-07-23.md",
+        "documents/notes/daily/2026-07-24.md", "documents/notes/daily/2026-07-25.md",
+        "documents/notes/daily/2026-07-26.md", "documents/notes/daily/2026-07-27.md",
+        "documents/notes/daily/2026-07-28.md", "documents/notes/daily/2026-07-29.md",
+        "documents/notes/daily/2026-07-31.md", "documents/notes/daily/2026-08-01.md",
+        "documents/notes/daily/2026-08-02.md", "documents/notes/daily/2026-08-03.md",
+        "documents/notes/daily/2026-08-18.md", "documents/notes/daily/2026-08-road-trip.md",
+        "documents/notes/first-jihanki.md",
+        "documents/notes/events/2026-08-15-nagahama-furusato-festival.md",
+        "documents/notes/takismana-fujisan.md", "documents/notes/takismana-katori.md",
+        "info.md"
+      ]);
+      expectedDocumentMappings.forEach(([recordId, documentId]) => {
+        const record = archiveById.get(recordId);
+        if (!record) report("Missing migrated archive catalogue record: " + recordId);
+        else {
+          if (record.documentId !== documentId) report("Migrated record has incorrect documentId: " + recordId + " -> " + (record.documentId || "(missing)"));
+          if (record.file && migratedSourcePaths.has(record.file)) report("Migrated catalogue record still depends on Markdown: " + recordId + " -> " + record.file);
+        }
+      });
+      if (structuredDocumentIds.has("daily-2026-07-30")) report("A standalone 30 July chapter must not be invented.");
+      for (let day = 4; day <= 17; day++) {
+        const date = "2026-08-" + String(day).padStart(2, "0");
+        if (structuredDocumentIds.has("daily-" + date)) report("An unsupported standalone August chapter was created: " + date);
+      }
+      const documentContext = vm.createContext({
+        window: {},
+        URL,
+        location: { href: "https://jihanki.invalid/" },
+        fetch: async () => ({ ok: true, json: async () => payload }),
+        console: { error: (...args) => report("Structured document runtime: " + args.join(" ")) }
+      });
+      try {
+        vm.runInContext(read("js/archive-documents.js"), documentContext, { filename: "js/archive-documents.js" });
+        const loaded = await documentContext.window.JIHANKI_DOCUMENTS_READY;
+        if (!loaded) report("Structured document runtime failed to load data/documents.json.");
+        const searchText = documentContext.window.JIHANKI_DOCUMENTS?.searchText;
+        const renderDocument = documentContext.window.JIHANKI_DOCUMENTS?.render;
+        const searchChecks = [
+          ["fuji-six-yokai", "pos eugene"],
+          ["aokigahara-pentalogy", "kagura machine"],
+          ["archive-rotation", "retired in m73"],
+          ["kadoya-shoten-miura", "三浦正重"],
+          ["photo-identification-evidence", "photo-179"],
+          ["japan-trip-2026", "ryugu cave"],
+          ["japan-trip-2026", "lake saiko"],
+          ["japan-trip-2026", "kanji museum"],
+          ["japan-trip-2026", "katori shrine"],
+          ["japan-trip-2026", "nagahama furusato festival"],
+          ["japan-trip-2026", "dragon tower"],
+          ["japan-trip-2026", "kawaguchiko"],
+          ["japan-trip-2026", "kawaguchiko museum of art"],
+          ["japan-trip-2026", "ukiyo-e"],
+          ["japan-trip-2026", "banbutsu"],
+          ["japan-trip-2026", "teto-related items"],
+          ["japan-trip-2026", "re-recorded as"],
+          ["japan-trip-2026", "akatsuki"],
+          ["japan-trip-2026", "spider / ガラス蜘蛛"],
+          ["japan-trip-2026", "recorded in japan"],
+          ["japan-trip-2026", "fuji dragon tower"],
+          ["japan-trip-2026", "tagonoura minato park"],
+          ["japan-trip-2026", "denden town"],
+          ["japan-trip-2026", "nipponbashi"],
+          ["japan-trip-2026", "harajuku"],
+          ["japan-trip-2026", "takeshita-dori"],
+          ["japan-trip-2026", "tokyu hands"],
+          ["japan-trip-2026", "dreamtonics"],
+          ["japan-trip-2026", "lake motosuko"],
+          ["japan-trip-2026", "genko-an"],
+          ["japan-trip-2026", "osaka castle"],
+          ["japan-trip-2026", "ueno castle"],
+          ["japan-trip-2026", "万物創造房"],
+          ["japan-trip-2026", "nintendo ds"],
+          ["japan-trip-2026", "kawaguchiko motor and aviation museum"],
+          ["japan-trip-2026", "河口湖自動車博物館"],
+          ["japan-trip-2026", "河口湖自動車博物館・飛行館"],
+          ["japan-trip-2026", "fuji retromobile museum"],
+          ["japan-trip-2026", "kawaguchiko motor and aviation museum"],
+          ["japan-trip-2026", "hiko kan"],
+          ["japan-trip-2026", "unable to photograph them"],
+          ["daily-2026-07-20", "sheremetyevo airport"],
+          ["daily-2026-07-21", "tokyo toilet incident"],
+          ["daily-2026-07-22", "higanbana"],
+          ["daily-2026-07-23", "ppfdtrpyaydscyjq9"],
+          ["daily-2026-07-24", "six great yōkai of mount fuji"],
+          ["daily-2026-07-25", "uno-misaki tunnel"],
+          ["daily-2026-07-26", "タキスマナ"],
+          ["daily-2026-07-27", "甲斐の国"],
+          ["daily-2026-07-28", "gakupo"],
+          ["daily-2026-07-29", "route previously recommended by koba-san"],
+          ["daily-2026-07-31", "gakupo birthday"],
+          ["daily-2026-08-01", "entering fuji"],
+          ["daily-2026-08-02", "hanabi"],
+          ["daily-2026-08-03", "satyam no. 7"],
+          ["daily-2026-08-18", "last dance on the boards"],
+          ["daily-2026-08-road-trip", "genko-an"],
+          ["first-jihanki-note", "interface and metaphor"],
+          ["dynakyris-japan-corroborations", "not verbatim quotations"],
+          ["dynakyris-japan-corroborations", "daigasso! band brothers dx"],
+          ["dynakyris-japan-corroborations", "personal connection with banbutsu-san"],
+          ["dynakyris-japan-corroborations", "landscapes becoming characters"],
+          ["dynakyris-japan-corroborations", "engraving-like treatment"],
+          ["dynakyris-japan-corroborations", "photo-22"],
+          ["event-2026-08-15-nagahama-furusato-festival", "fireworks opened above the lake"],
+          ["takismana-fujisan", "personality of her own"],
+          ["takismana-katori", "respawn right here"],
+          ["aokigahara-pentalogy", "timbral_character"],
+          ["aokigahara-pentalogy", "network of child patches"],
+          ["aokigahara-pentalogy", "strong but absent"],
+        ];
+        searchChecks.forEach(([id, phrase]) => {
+          if (!searchText?.(id).includes(phrase)) report("Full-text search did not index " + phrase + " in " + id + ".");
+          if (!renderDocument?.(id)) report("Structured reader returned empty content for " + id + ".");
+        });
+        if (!searchText?.("kadoya-shoten-miura").includes("fujisan.ne.jp/sightseeing/1860")) {
+          report("Citation URL is missing from the structured search index.");
+        }
+        if (!renderDocument?.("kadoya-shoten-miura").includes("Original testimony")) {
+          report("The structured reader did not render original testimony.");
+        }
+        const dynaHtml = renderDocument?.("dynakyris-japan-corroborations") || "";
+        if (!dynaHtml) report("The DYNAKYRIS structured reader returned empty content.");
+        if (dynaHtml.includes("photo-22")) report("The DYNAKYRIS reader still contains a prose photo-22 ID instead of a relationship card.");
+        if ((dynaHtml.match(/not verbatim quotations/gi) || []).length !== 1) {
+          report("The DYNAKYRIS rendered reader must show its non-verbatim-summary disclaimer exactly once.");
+        }
+        [
+          "Daigasso! Band Brothers DX", "black Nintendo DS Lite", "personal connection with Banbutsu-san",
+          "memory rather than a travelogue", "landscapes becoming characters", "DYNAKYRIS appears in Katakana",
+          "frame-by-frame Photoshop animation", "engraving-like treatment"
+        ].forEach(phrase => {
+          if (!dynaHtml.toLowerCase().includes(phrase.toLowerCase())) {
+            report("The DYNAKYRIS structured reader lost migrated source detail: " + phrase);
+          }
+        });
+
+        const katoriHtml = renderDocument?.("takismana-katori") || "";
+        [
+          "Tokyo Bus Company overview", "Japan Heritage", "Togoku Suigo — visiting the three shrines"
+        ].forEach(label => {
+          if (!katoriHtml.includes(">" + label + "</a>")) {
+            report("Katori source link has no readable anchor label: " + label);
+          }
+        });
+        if (/<a[^>]*>https?:\/\//i.test(katoriHtml) || katoriHtml.includes("[https://")) {
+          report("Katori account still displays raw URLs as link labels.");
+        }
+
+        const tripHtml = renderDocument?.("japan-trip-2026") || "";
+        [
+          "archive-document-paragraph--visited", "archive-document-paragraph--observation",
+          "archive-document-paragraph--planned", "archive-document-paragraph--completed",
+          "archive-document-paragraph--recorded", "archive-block-meta", "archive-block-date",
+          'archive-block-date">around 19 August 2026</span>'
+        ].forEach(fragment => {
+          if (!tripHtml.includes(fragment)) report("Field-note metadata is not visibly formatted: " + fragment);
+        });
+        if (/\[(?:visited|subjective_observation|planned|recorded|completed)/i.test(tripHtml)) {
+          report("Raw field-note status/date markers remain visible in the structured reader.");
+        }
+        const tripArchiveRecord = archiveById.get("japan-trip-2026");
+        const tripDocument = payload.documents.find(document => document.id === "japan-trip-2026");
+        ["voice-iirai", "voice-spider"].forEach(id => {
+          if (!tripDocument?.recordIds?.includes(id)) report("Japan trip document is missing voicebank record link: " + id);
+          if (!tripArchiveRecord?.metadata?.related?.includes(id)) report("Japan trip archive record is missing voicebank relation: " + id);
+          if (!(context.window.JIHANKI_RELATIONSHIPS?.links(tripArchiveRecord) || []).some(link => link.id === id)) {
+            report("Japan trip relationship graph is missing voicebank link: " + id);
+          }
+        });
+        const tripSearch = searchText?.("japan-trip-2026") || "";
+        ["Akatsuki", "SPIDER / ガラス蜘蛛", "recorded in Japan"].forEach(phrase => {
+          if (!tripSearch.includes(phrase.toLowerCase())) report("Japan voicebank recording detail is missing from full-text search: " + phrase);
+        });
+        const archiveCss = read("css/archive-documents.css");
+        [".archive-block-meta", ".archive-block-status", ".archive-block-date", ".archive-document-paragraph--planned"].forEach(selector => {
+          if (!archiveCss.includes(selector)) report("Archive field-note status design rule is missing: " + selector);
+        });
+      } catch (error) {
+        report("Structured document reader/search test failed: " + (error?.stack || error));
+      }
+    }
+  } catch (error) {
+    report("Structured archive documents are invalid JSON: " + error.message);
+  }
 }
 
 const manifestText = read("data/media-manifest.json");
@@ -119,6 +662,14 @@ if (!existsSync(path.join(root, "sw.js"))) report("Missing service worker: sw.js
 
 for (const [page, prefix] of [["index.html", "site"], ["projects/aokigahara/index.html", "AOKIGAHARA"]]) {
   const html = read(page);
+  if (page === "projects/aokigahara/index.html") {
+    if (!html.includes("HOW THE MUSIC RUNS") || !html.includes("I left a recorder in the forest")) {
+      report("AOKIGAHARA page must retain its revised project heading and first-person field-recording origin.");
+    }
+    if (/INITIAL CONDITIONS|INDEPENDENT PROCESSES|PROBABILISTIC EVENTS|STATE ACCUMULATION/.test(html)) {
+      report("AOKIGAHARA page must not restore the old SYSTEM FLOW text ladder.");
+    }
+  }
   for (const match of html.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi)) {
     const target = match[1];
     if (/^(https?:|data:)/i.test(target)) continue;

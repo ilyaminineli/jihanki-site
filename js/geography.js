@@ -7,7 +7,6 @@
     "gonshan": ["Japan / 2026 expedition"], "tunnel": ["Niikura Tunnel", "Yamanashi"],
     "hotaru": ["Japan / 2026 expedition"],
     "aokigahara-pentalogy": ["Mount Fuji", "Aokigahara", "Lake Saiko", "Fuji Five Lakes"],
-    "aokigahara-shrine-restock": ["Mount Fuji", "Shrine"],
     "daily-2026-07-20": ["Sheremetyevo", "Moscow"],
     "daily-2026-07-21": ["Haneda", "Shinjuku", "Kawaguchiko"],
     "daily-2026-07-22": ["Lake Saiko", "Aokigahara"],
@@ -41,7 +40,6 @@
     "photo-180": ["Nagahama", "Lake Kawaguchi", "Fujikawaguchiko", "Yamanashi"],
     "photo-181": ["Niikura Tunnel", "Yamanashi"],
     "photo-182": ["Niikura Tunnel", "Yamanashi"],
-    "photo-183": ["Kadoya Shoten", "Nagahama", "Fujikawaguchiko", "Yamanashi"],
     "photo-184": ["Fujisan Dragon Tower", "Tagonoura Minato Park", "Fuji City", "Shizuoka"],
     "photo-190": ["Demachiyanagi–Sanjo–Otsu transit corridor", "Demachiyanagi", "Sanjo", "Otsu", "Kyoto", "Shiga"],
     "photo-192": ["Genko-an", "Kyoto"],
@@ -57,6 +55,25 @@
     "daily-2026-08-03": ["Lake Saiko", "Satyam 1", "Kamikuishiki", "Fujikawaguchiko", "Yamanashi", "Mount Fuji"],
 
   };
+  const PLACE_ALIASES = Object.freeze({
+    "Kawaguchiko Motor and Aviation Museum": "Kawaguchiko Motor and Aviation Museum",
+    "Kawaguchiko Automobile Museum": "Kawaguchiko Motor and Aviation Museum",
+    "FUJI Retromobile Museum": "Kawaguchiko Motor and Aviation Museum",
+    "FUJI Retromobile Museum & Air Museum HIKO KAN": "Kawaguchiko Motor and Aviation Museum",
+    "Air Museum HIKO KAN": "Kawaguchiko Motor and Aviation Museum",
+    "HIKO KAN": "Kawaguchiko Motor and Aviation Museum",
+    "Hiko Kan": "Kawaguchiko Motor and Aviation Museum",
+    "河口湖自動車博物館・飛行館": "Kawaguchiko Motor and Aviation Museum",
+    "Fuji Dragon Tower": "Fujisan Dragon Tower",
+    "Fujinokuni Tagonoura Minato Park": "Tagonoura Minato Park",
+    "Dreamtonics Headquarters": "Akihabara",
+    "Denden Town": "Nipponbashi",
+    "Katori Shrine": "Katori Jingu",
+    "Mount Koyodai": "Koyodai",
+    "Ueno Castle": "Ueno Castle (Iga-Ueno)",
+    "万物創造房": "Banbutsu Sōzō-bō"
+  });
+  const canonicalPlace = place => PLACE_ALIASES[String(place || "")] || String(place || "");
   const PLACES = {
     "Mount Fuji": "Mountain and surrounding landscape records",
     "Aokigahara": "Forest, memory and procedural sound records",
@@ -69,10 +86,16 @@
     "Fujisan Sengen Shrine": "The first shrine visit recorded on 26 July; the red torii and water channel appear in the photo sequence",
     "Kamo River": "Kyoto riverside photographs with Kyoto Tower in view",
     "Kawaguchiko Nostalgic Toys Museum": "Toy, monster-figure, electronic-game and Japanese record displays; called Kawaguchiko Retro Toys Museum in the expedition note",
-    "Kawaguchiko Automobile Museum": "Automobile collection and seasonal Flight Hall aircraft displays in Narusawa",
-    "Narusawa": "Yamanashi locality of the Kawaguchiko Automobile Museum / Flight Hall",
+    "Kawaguchiko Motor and Aviation Museum": "河口湖自動車博物館・飛行館 in Narusawa; also called FUJI Retromobile Museum & Air Museum HIKO KAN. The automobile collection and seasonal aviation hall are parts of the same museum complex.",
+    "Narusawa": "Yamanashi locality of the Kawaguchiko Motor and Aviation Museum and its seasonal aviation hall",
     "Onsen Yurari": "Traveller identifies addition_5 (1) as the Onsen Yurari no Nenba entrance; linked to the Onsen Yurari visit in the 25 July field note",
-    "Akihabara": "Tokyo district confirmed by the traveller for addition_5 (42); other nearby retail and arcade photographs are not automatically assigned here",
+    "Akihabara": "Tokyo district confirmed by the traveller for addition_5 (42). Dreamtonics lists its company office at 4-7-11 Sotokanda; the map uses an Akihabara-area anchor, not an exact building or visitor entrance.",
+    "Harajuku": "Tokyo neighbourhood around Harajuku Station; the possible Tokyu Hands / Teto shop lead remains unverified.",
+    "Takeshita-dori": "Shopping street in Harajuku, Tokyo, beginning opposite the JR Harajuku Station Takeshita Exit.",
+    "Shibuya": "Tokyo district associated with the late-July cassette and gallery exchanges; the map anchor is the central Shibuya area.",
+    "Nipponbashi": "Osaka shopping district also known as Denden Town; the archive's 12 August visit is recorded at district level.",
+    "Kawaguchiko Museum of Art": "Art museum on the north-eastern shore of Lake Kawaguchi; the 17 August visit included ukiyo-e works that could not be photographed.",
+    "Lake Motosuko": "本栖湖, one of the Fuji Five Lakes; the first visit is recorded on the evening of 24 July.",
     "First summit near Saiko": "Traveller-confirmed descriptive location for the first summit outing near Saiko; the precise summit name and trail remain unresolved",
     "Uno-Misaki Tunnel": "Tunnel named by the addition_5 portal sign; the traveller confirms the entrance and interior photographs belong to the 25 July visit",
     "Lake Yamanaka": "Named by the addition_5 national-park sign and navigation display; exact photographic camera position is not established",
@@ -109,16 +132,13 @@
     "Osaka Castle": "Osaka-jo; one of the two castle visits confirmed by the traveller",
     "Ueno Castle (Iga-Ueno)": "Ueno Castle in Iga City, Mie Prefecture; a separate visit confirmed by the traveller",
     "Tokyo": "Urban expedition notes",
-    "Uno-Misaki Tunnel": "Tunnel recordings and audiovisual work", "Ryugu Cave": "Expedition notes",
+"Ryugu Cave": "Expedition notes",
     "Koyodai": "Expedition notes", "Haneda": "Arrival and departure records", "Shinjuku": "Urban expedition notes",
-    "Yamanashi": "Regional archive records", "Shrine": "Ritual and Shrine project material",
+"Shrine": "Ritual and Shrine project material",
     "Sheremetyevo": "Departure records", "Moscow": "Departure records", "Shrines": "Ritual observations",
 
-    "Odawara": "Kanagawa city containing Odawara Castle; the illuminated moat and ishigaki photographs are identified there",
     "Odawara Castle": "Castle confirmed in the illuminated moat and stone-rampart photographs",
     "Ueno-ebisumachi": "Traveller-supplied place name for taki_photos (68).png; it is not Ueno Castle",
-    "Satyam 1": "Ridge lookout in the former village of Kamikuishiki, Yamanashi Prefecture, near Mount Fuji",
-    "Kamikuishiki": "Former village area in Yamanashi associated with the Satyam 1 ridge lookout",
     "Gokodai": "Foggy viewpoint on Mount Ashiwada, Yamanashi, confirmed by the traveller",
     "Mount Ashiwada": "Mountain associated with the confirmed Gokodai viewpoint",
     "Fujikawaguchiko": "Town containing the confirmed Lake Kawaguchi sightseeing-boat landing",
@@ -135,8 +155,8 @@
     "Kadoya Shoten": "Local sake shop at Nagahama 1338-7, Fujikawaguchiko; the archive connects its shop-front photo, the old counter inside, Takismana’s performance filmed there and the person memory for 三浦正重さん",
     "CRYSTA Nagahori": "Underground shopping mall in Shinsaibashi, Osaka; photo identifies the South 5 elevator",
     "Shinsaibashi": "Osaka district context for the CRYSTA Nagahori elevator, underground parking and nearby urban photographs",
-    "Satyam 1": "Traveller-identified place in the former Kamikuishiki Aum compound; addition_4 (1) shows the present-day cleared field, while photo-127 records an earlier lookout. It is not the Satyam No. 7 sarin-production plant.",
-    "Kamikuishiki": "Former village area now within Fujikawaguchiko; site of Aum Shinrikyo's former multi-building compound at Fujigamine",
+    "Satyam 1": "Site in the former Kamikuishiki Aum compound. addition_4 (1) shows the cleared field today; photo-127 records an earlier lookout. Separate from the Satyam No. 7 sarin-production plant.",
+    "Kamikuishiki": "Former village area now within Fujikawaguchiko; location of Aum Shinrikyo’s former multi-building compound at Fujigamine", 
     "Senbon Kitaoji": "Kyoto City Bus stop 千本北大路; named by the traveller and listed by Kyoto City Transport",
     "Kitaoji Shinmachi": "Kyoto bus-stop area 北大路新町; location remembered for the alcohol vending machine photograph",
     "Demachiyanagi–Sanjo–Otsu transit corridor": "Traveller-identified connecting passage / transit corridor context linking Demachiyanagi, Sanjo and Otsu; no exact camera station is assigned",
@@ -146,18 +166,18 @@
     "Shiga": "Prefecture containing Otsu",
     "Kyoto–Osaka corridor": "Regional travel context only; the arcade photograph is somewhere between Kyoto and Osaka, exact venue unknown",
     "Miyukihama": "Beach area in Odawara, Kanagawa; the school sign and nearby residential street belong to this outing",
-    "Odawara": "Kanagawa city; location of Miyukihama and the castle photographs",
+    "Odawara": "Kanagawa city containing Odawara Castle and Miyukihama; location of the illuminated moat and ishigaki photographs, plus the school-sign and residential-street sequence",
     "Japan / 2026 expedition": "Material whose precise location is not recorded"
   };
   function locations(item) {
     const existing = Array.isArray(item?.metadata?.locations) ? item.metadata.locations : [];
     const mapped = PLACE_BY_ID[item?.id] || [];
-    const unique = [...new Set([...existing, ...mapped])];
+    const unique = [...new Set([...existing, ...mapped].map(canonicalPlace))];
     if (item?.metadata && Array.isArray(item.metadata.locations)) item.metadata.locations = unique;
     return unique;
   }
   function entries(place) {
-    const key = String(place || "").toLowerCase();
+    const key = canonicalPlace(place).toLowerCase();
     return (window.JIHANKI_ARCHIVE || []).filter(item => locations(item).some(location => location.toLowerCase() === key));
   }
   window.JIHANKI_GEOGRAPHY = {
@@ -167,7 +187,7 @@
       return Object.keys(counts).sort().map(name => ({ name, description: PLACES[name] || "Archive records", count: counts[name] }));
     },
     locations, entries,
-    description(place) { return PLACES[place] || "Archive records associated with this location."; }
+    description(place) { return PLACES[canonicalPlace(place)] || "Archive records associated with this location."; }
   };
   (window.JIHANKI_ARCHIVE || []).forEach(locations);
 })();

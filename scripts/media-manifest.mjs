@@ -1,4 +1,4 @@
-/* M37 — exact media manifest coverage and Git-blob fingerprint verification. */
+/* Media manifest coverage and fingerprint checks. */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";

@@ -1,40 +1,33 @@
 # JIHANKI documents
 
-Markdown is the editable format for field notes, project texts, research, scripts and internal documentation. Preserve source wording and identify whether a text is a first-hand account, a traveller's recollection, an external corroboration or an editorial inference.
+This directory contains internal project documentation, creative source material and migration records. Visitor-facing Japan travel notes are maintained in structured JSON; the former `documents/notes/` source tree has been migrated and removed on this branch.
 
-## Visitor-facing archive material
+## Canonical archive data
 
-Only deliberately curated memories should be added to the public catalogue in `data/archive.js`. Internal registers, prompts, implementation notes and working analysis are not automatically visitor-facing entries.
+- `data/archive.js` is the catalogue: stable record IDs, dates, descriptions, media paths and catalogue-level links.
+- `data/documents.json` is the canonical source for long-form text, field notes, event memories, companion accounts, creative dossiers, claims and citations.
+- `js/relationships.js` contains explicit typed links between archive records. Shared geography alone is not treated as a relationship.
+- `js/geography.js` and `js/map.js` provide the location index and schematic map. Their precision labels distinguish sites, localities and broad areas.
+- `data/media-manifest.json` records the media files and their integrity identifiers.
 
-## Editorial and source registers
+## Japan expedition documents
 
-- [Daily Japan expedition archive](notes/daily/README.md) — chronological source-derived travel chapters.
-- [三浦正重さん — かどや商店](notes/contacts/kadoya-shoten-miura.md) — contact memory and the connected shop photographs / performance record.
-- [Takismana — Katori](notes/takismana-katori.md) and [Takismana — Fujisan](notes/takismana-fujisan.md) — complete first-person travel accounts, preserved in their original wording and connected to the visitor archive.
-- [Cross-collection photo identification register](notes/photo-identification-register.md) — 251 unique Japan photographs, confidence levels, corrections and relationships.
-- [Addition 3 photo intake](notes/photo-intake-2026-11-27.md) — filename-level register for photos 141–172.
-- [Addition 4 photo intake](notes/photo-intake-2026-11-27-addition-4.md) — filename-level register for photos 173–202.
-- [Addition 5 photo intake](notes/photo-intake-2026-11-27-addition-5.md) — filename-level register for photos 203–251 and the traveller-confirmed cross-collection links.
-- [Photo memory prompts](notes/photo-memory-prompts-2026-11-27.md) — unresolved identification questions; resolved answers are retained to prevent asking them again.
-- [Japan map coordinate register](notes/map-coordinate-register-2026-11-27.md) — source SVG, coordinate transform and precision classes.
-- [DYNAKYRIS Japan corroborations](notes/dynakyris-japan-corroborations-2026-11-27.md) — a separate traveller's perspective, preserved as edited summaries.
+The overview is `japan-trip-2026`; date-specific chapters remain separate documents so chronology and individual recollections are not flattened into one essay.
 
-These documents are editorial provenance. Do not place their working titles, filenames or analysis prompts into the vending machine as visitor-facing memories unless intentionally adapted.
+- The first vending-machine encounter and JIHANKI origin are preserved in `first-jihanki-note`, linked with the 22 July chapter and the Aokigahara project dossier.
+- Takismana's complete first-person accounts remain separate as `takismana-fujisan` and `takismana-katori`. Their wording and perspective are not merged into the overview.
+- DYNAKYRIS's selected 13 and 17 August diary entries are preserved in `dynakyris-japan-corroborations` as edited English summaries, not verbatim quotations.
+- The 15 August Nagahama Furusato Festival is a separate event document, `event-2026-08-15-nagahama-furusato-festival`, connected to photographs `photo-179` and `photo-180`. The earlier 2 August Hanabi chapter remains distinct; its venue and event name are not inferred.
+- Kadoya Shoten / 三浦正重さん is preserved in `kadoya-shoten-miura`, connected to the person, shop-front photograph, counter photograph and performance records.
+- The 22 July expedition supplement is a distinct section in `daily-2026-07-22`; the later map-pin register is a distinct section in `daily-2026-07-23`.
+- The overview preserves the chronology limits and recurring project motifs. It does not infer a 30 July chapter or fill the sparse 4–17 August interval with invented daily entries.
 
-## Design and architecture
+## Projects and creative works
 
-- [JIHANKI Analog UI System](design/JIHANKI-ANALOG-DESIGN-SYSTEM.md) — shared palette, typography, surfaces, controls, map treatment and interaction states.
-- [Development roadmap](roadmap/README.md) — current status index and validation guidance.
-- [M41–M50 implementation map](roadmap/M41-M50-IMPLEMENTATION-MAP.md) — technical decisions and feature acceptance history.
-- [M67–M72 liminal archive exploration](roadmap/M67-M72-LIMINAL-EXPLORATION.md) — implemented optional archive experiences.
-- [M49 visitor memory exchange privacy model](privacy/M49-VISITOR-MEMORY-EXCHANGE-PRIVACY-AND-MODERATION.md) and [backend / moderation operations decision](privacy/M49-BACKEND-AND-MODERATION-OPERATIONS-DECISION.md) — future backend decision record; the feature is not enabled.
+- **AOKIGAHARA / Fuji Sonic Pi** — the canonical dossier is `aokigahara-pentalogy`. The earlier `info.md` statement is merged into clearly labelled supplemental sections. The [interactive project dossier](../projects/aokigahara/index.html) remains a visual presentation.
+- **The Six Great Yōkai of Fuji** — creative archive text and video script are unified as `fuji-six-yokai`.
+- **Archive Rotation** — retained as `archive-rotation`, an earlier creative concept whose visitor-facing date-rotation prototype was retired in M73.
 
-## Editorial format
+## Internal documentation
 
-A short record can be enough. Use fields only where they add useful context:
-
-- **Date:** YYYY-MM-DD, year or unknown
-- **Place:** named place or appropriately broad area
-- **Source:** who supplied or confirmed the account, when relevant
-
-Do not force every photograph to have a story, every story to have a conclusion, or every uncertain location to receive a named pin. Preserve uncertainty rather than decorating it with invented detail.
+See [Archive-native content migration](migrations/archive-native-content.md) for the schema, migration history and preservation rules. It is a development record, not a runtime content source.

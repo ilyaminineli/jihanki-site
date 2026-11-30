@@ -1,5 +1,4 @@
-/* M48 — Live, visitor-operated sound installation.
-   Selection changes are immediate; a restart reconciles every track from current UI state. */
+/* Live multi-track listening mixer. */
 (function () {
   "use strict";
 
@@ -62,15 +61,15 @@
     const active = state.active.size;
     if (!state.running) return;
     if (!selected) {
-      setStatus(root, "NO FRAGMENTS SELECTED / THE ROOM IS QUIET");
+      setStatus(root, "No layers selected. The room is quiet.");
     } else if (active) {
       const failed = state.failed.size;
-      setStatus(root, "PLAYING / " + active + " OF " + selected + " SELECTED LAYERS" +
+      setStatus(root, "Playing " + active + " of " + selected + " selected layers" +
         (failed ? " / " + failed + " FAILED" : ""));
     } else if (state.failed.size) {
-      setStatus(root, "NO TRACK STARTED / CHECK FILE AND BROWSER PLAYBACK PERMISSIONS");
+      setStatus(root, "Playback did not start. Check the audio file and browser permissions.");
     } else {
-      setStatus(root, "STARTING / " + selected + " SELECTED LAYERS");
+      setStatus(root, "Starting " + selected + " selected layers.");
     }
   }
 
@@ -90,7 +89,7 @@
     }
     row.dataset.installPlaying = "false";
     const indicator = row.querySelector("[data-install-track-status]");
-    if (indicator) indicator.textContent = "READY / OFF";
+    if (indicator) indicator.textContent = "Ready · off";
   }
 
   async function playTrack(root, row, runGeneration, rewind) {
@@ -129,7 +128,7 @@
       state.failed.delete(row.dataset.installTrack);
       state.active.add(row.dataset.installTrack);
       row.dataset.installPlaying = "true";
-      if (indicator) indicator.textContent = "PLAYING";
+      if (indicator) indicator.textContent = "Playing";
       updateStatus(root);
       return true;
     } catch (error) {
@@ -137,7 +136,7 @@
       state.active.delete(row.dataset.installTrack);
       state.failed.add(row.dataset.installTrack);
       row.dataset.installPlaying = "false";
-      if (indicator) indicator.textContent = "UNAVAILABLE";
+      if (indicator) indicator.textContent = "Unavailable";
       updateStatus(root);
       return false;
     }
@@ -156,7 +155,7 @@
         state.active.delete(row.dataset.installTrack);
         row.dataset.installPlaying = "false";
         const indicator = row.querySelector("[data-install-track-status]");
-        if (indicator) indicator.textContent = "ENDED";
+        if (indicator) indicator.textContent = "Ended";
         updateStatus(root);
       });
       audio.addEventListener("error", () => {
@@ -165,7 +164,7 @@
         state.failed.add(row.dataset.installTrack);
         row.dataset.installPlaying = "false";
         const indicator = row.querySelector("[data-install-track-status]");
-        if (indicator) indicator.textContent = "FILE ERROR";
+        if (indicator) indicator.textContent = "File error";
         updateStatus(root);
       });
     });
@@ -176,37 +175,36 @@
     const initialMix = list.filter(item => item.group !== "AOKIGAHARA / PENTALOGY").slice(0, Math.min(3, list.length));
     const selected = new Set(initialMix.map(item => item.id));
     return '<section class="sound-installation">' +
-      '<div class="sound-lab-masthead"><span>JHK / SOUND LABORATORY</span><span>' + list.length + ' SOURCE FRAGMENTS</span></div>' +
-      '<h2>BUILD A LIVING ARCHIVE</h2>' +
-      '<p class="sound-lab-explainer">Layer field recordings, environmental sound and music into a small listening environment. The installation is local to this page; nothing is uploaded.</p>' +
-      '<div class="sound-lab-instructions"><strong>LIVE SELECTION</strong><span>CHECK / ADD A LAYER</span><span>UNCHECK / REMOVE IT IMMEDIATELY</span><span>START / REBUILD THE MIX FROM THE CURRENT SELECTION</span></div>' +
+      '<div class="sound-lab-masthead"><span>Sound lab</span><span>' + list.length + ' sources</span></div>' +
+      '<h2>Build a mix</h2>' +
+      '<p class="sound-lab-explainer">Choose the sounds you want to hear, then start the mix. Nothing is uploaded.</p>' +
       '<div class="installation-tracks">' +
       list.map((item, index) =>
         '<article class="installation-track" data-install-track="' + esc(item.id) + '" data-install-playing="false">' +
         '<label class="installation-select"><input type="checkbox" data-install-select value="' + esc(item.id) + '" ' +
         (selected.has(item.id) ? "checked" : "") + '><span class="installation-track-copy"><strong>' + esc(item.title) + '</strong>' +
-        '<small>' + esc(String(item.machineCategory || item.category || "SOUND").toUpperCase()) + ' / ' + esc(item.date || "UNDATED") + '</small></span>' +
+        '<small>' + esc(String(item.machineCategory || item.category || "Sound").replace(/[-_]/g, " ")) + ' · ' + esc(item.date || "Undated") + '</small></span>' +
         '<span class="installation-index">' + String(index + 1).padStart(2, "0") + '</span></label>' +
         '<div class="installation-track-controls">' +
-        '<label class="installation-volume">LEVEL <input type="range" min="0" max="100" value="35" data-install-volume aria-label="Volume for ' + esc(item.title) + '"></label>' +
-        '<label class="installation-loop"><input type="checkbox" data-install-loop checked> LOOP</label>' +
+        '<label class="installation-volume">Level <input type="range" min="0" max="100" value="35" data-install-volume aria-label="Volume for ' + esc(item.title) + '"></label>' +
+        '<label class="installation-loop"><input type="checkbox" data-install-loop checked> Loop</label>' +
         '<small class="installation-track-status" data-install-track-status>READY / OFF</small>' +
         '</div><audio preload="none" src="' + esc(item.file) + '" hidden></audio></article>'
       ).join("") +
       '</div><div class="installation-transport"><div class="installation-actions">' +
-      '<button type="button" data-install-action="start">START INSTALLATION ↗</button>' +
-      '<button type="button" data-install-action="stop">STOP</button>' +
-      '</div><div class="installation-status" role="status" aria-live="polite">READY / SELECT THE LAYERS YOU WANT TO HEAR</div></div></section>';
+      '<button type="button" data-install-action="start">Start mix</button>' +
+      '<button type="button" data-install-action="stop">Stop</button>' +
+      '</div><div class="installation-status" role="status" aria-live="polite">Select layers to begin.</div></div></section>';
   }
 
   function render() {
     const mix = renderInstallation();
     const archive = window.JIHANKI_LISTENING_ROOM?.render() ||
-      '<section class="listening-room"><p>ARCHIVE LISTENING IS NOT AVAILABLE.</p></section>';
+      '<section class="listening-room"><p>Archive listening is unavailable.</p></section>';
     return '<section class="sound-suite" data-sound-suite data-sound-mode="mix">' +
       '<div class="sound-suite-tabs" role="tablist" aria-label="Sound Lab modes">' +
-      '<button type="button" role="tab" id="sound-suite-tab-mix" aria-controls="sound-suite-panel-mix" aria-selected="true" aria-pressed="true" data-sound-suite-mode="mix">LIVE MIX</button>' +
-      '<button type="button" role="tab" id="sound-suite-tab-archive" aria-controls="sound-suite-panel-archive" aria-selected="false" aria-pressed="false" data-sound-suite-mode="archive">ARCHIVE LISTENING</button>' +
+      '<button type="button" role="tab" id="sound-suite-tab-mix" aria-controls="sound-suite-panel-mix" aria-selected="true" aria-pressed="true" data-sound-suite-mode="mix">Live mix</button>' +
+      '<button type="button" role="tab" id="sound-suite-tab-archive" aria-controls="sound-suite-panel-archive" aria-selected="false" aria-pressed="false" data-sound-suite-mode="archive">Archive listening</button>' +
       '</div>' +
       '<div class="sound-suite-panel" id="sound-suite-panel-mix" role="tabpanel" aria-labelledby="sound-suite-tab-mix" data-sound-suite-panel="mix">' + mix + '</div>' +
       '<div class="sound-suite-panel" id="sound-suite-panel-archive" role="tabpanel" aria-labelledby="sound-suite-tab-archive" data-sound-suite-panel="archive" hidden>' + archive + '</div>' +
@@ -254,10 +252,10 @@
     allRows.forEach(row => stopTrack(root, row, true));
     const selected = selectedRows(root);
     if (!selected.length) {
-      setStatus(root, "SELECT AT LEAST ONE SOUND FRAGMENT");
+      setStatus(root, "Select at least one sound fragment.");
       return 0;
     }
-    setStatus(root, "REBUILDING / " + selected.length + " SELECTED LAYERS");
+    setStatus(root, "Rebuilding the mix with " + selected.length + " layers.");
     await Promise.all(selected.map(row => playTrack(root, row, generation, true)));
     if (state.generation === generation) updateStatus(root);
     return state.active.size;
@@ -301,7 +299,7 @@
     state.active.clear();
     state.failed.clear();
     rows(root).forEach(row => stopTrack(root, row, true));
-    if (!quiet) setStatus(root, "STOPPED / THE ROOM IS QUIET");
+    if (!quiet) setStatus(root, "Stopped. The room is quiet.");
   }
 
   function dispose(root) {
