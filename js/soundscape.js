@@ -207,7 +207,8 @@
     const channelState = state.channels.get(channelId);
     const element = channelElement(scope, channelId);
     const enabled = element?.querySelector("[data-field-enabled]")?.checked;
-    if (!channel || !channelState || !state.running || state.generation !== generation || !enabled) return;
+    if (!channel || !channelState || !state.running || state.generation !== generation ||
+      channelState.generation !== generation || !enabled) return;
 
     channelState.index += 1;
     if (channelState.index >= channelState.order.length) {
@@ -226,7 +227,7 @@
     const audio = element?.querySelector("[data-field-audio]");
     const enabled = element?.querySelector("[data-field-enabled]")?.checked;
     if (!channel || !channelState || !audio || !state.running ||
-      state.generation !== generation || !enabled) return false;
+      state.generation !== generation || channelState.generation !== generation || !enabled) return false;
 
     const item = channelState.order[channelState.index];
     if (!item) {
@@ -248,12 +249,14 @@
       const promise = audio.play();
       if (promise && typeof promise.then === "function") {
         promise.then(() => {
-          if (state.generation !== generation || !state.running) return;
+          if (state.generation !== generation || channelState.generation !== generation ||
+            channelState.currentId !== item.id || !state.running) return;
           state.failed.delete(channelId);
           state.active.add(channelId);
           updateStatus(scope);
         }).catch(() => {
-          if (state.generation !== generation || !state.running) return;
+          if (state.generation !== generation || channelState.generation !== generation ||
+            channelState.currentId !== item.id || !state.running) return;
           state.active.delete(channelId);
           state.failed.add(channelId);
           setCurrent(scope, channelId, "SOURCE UNAVAILABLE");
@@ -350,11 +353,16 @@
         if (toggle.checked) {
           const channelConfig = CHANNELS.find(entry => entry.id === id);
           const channelState = state.channels.get(id);
+          channelState.generation = state.generation;
           channelState.order = shuffle(itemsFor(channelConfig), channelState.lastId);
           channelState.index = 0;
           playChannel(scope, id, state.generation);
         } else {
           stopChannel(scope, id);
+          if (!enabledChannels(scope).length) {
+            stop(scope, true);
+            setStatus(scope, "No source families selected. Choose one to make a mix.");
+          }
         }
       }
       updateControls(scope);
