@@ -22,7 +22,10 @@
       { id: "first-jihanki-note", kind: "overview-chapter", label: "FIRST JIHANKI / PROJECT ORIGIN" },
       { id: "dynakyris-japan-corroborations", kind: "overview-chapter", label: "DYNAKYRIS / SELECTED DIARY EXTRACTS" },
       { id: "takismana-fujisan", kind: "overview-chapter", label: "TAKISMANA / FUJISAN ACCOUNT" },
-      { id: "takismana-katori", kind: "overview-chapter", label: "TAKISMANA / KATORI ACCOUNT" }
+      { id: "takismana-katori", kind: "overview-chapter", label: "TAKISMANA / KATORI ACCOUNT" },
+      { id: "eli-texture-bicycle", kind: "field-recording", label: "ROADSIDES / JAPAN EXPEDITION TEXTURES" },
+      { id: "eli-texture-long-cricket", kind: "field-recording", label: "ROADSIDES / JAPAN EXPEDITION TEXTURES" },
+      { id: "eli-texture-road-crickets", kind: "field-recording", label: "ROADSIDES / JAPAN EXPEDITION TEXTURES" }
     ],
 
     "daily-2026-08-road-trip": [
@@ -125,9 +128,48 @@
     ],
     "aokigahara-pentalogy": [
       { id: "daily-2026-07-22", kind: "field-origin", label: "FIELD NOTE" },
-      { id: "daily-2026-07-26", kind: "field-origin", label: "FIELD NOTE" }
+      { id: "daily-2026-07-26", kind: "field-origin", label: "FIELD NOTE" },
+      { id: "daily-2026-07-24", kind: "recording-session", label: "24 JULY / RECORDER LEFT IN AOKIGAHARA" },
+      { id: "eli-texture-aoki-bird-1", kind: "field-recording-reference", label: "AOKIGAHARA / FIELD RECORDING" },
+      { id: "eli-texture-aoki-birds-and-crickets", kind: "field-recording-reference", label: "AOKIGAHARA / FIELD RECORDING" },
+      { id: "eli-texture-aoki-birds-and-crow", kind: "field-recording-reference", label: "AOKIGAHARA / FIELD RECORDING" },
+      { id: "eli-texture-aoki-birds-and-people", kind: "field-recording-reference", label: "AOKIGAHARA / FIELD RECORDING" },
+      { id: "eli-texture-aoki-birds-dialogue", kind: "field-recording-reference", label: "AOKIGAHARA / FIELD RECORDING" },
+      { id: "eli-texture-aoki-birds-intensive", kind: "field-recording-reference", label: "AOKIGAHARA / FIELD RECORDING" },
+      { id: "eli-texture-aoki-cricket", kind: "field-recording-reference", label: "AOKIGAHARA / FIELD RECORDING" },
+      { id: "eli-texture-aoki-long-japanese-cricket", kind: "field-recording-reference", label: "AOKIGAHARA / FIELD RECORDING" },
+      { id: "eli-texture-aoki-rain", kind: "field-recording-reference", label: "AOKIGAHARA / FIELD RECORDING" },
+      { id: "eli-texture-aoki-wind", kind: "field-recording-reference", label: "AOKIGAHARA / FIELD RECORDING" }
     ],
-    "tunnel": [{ id: "daily-2026-07-25", kind: "source-observation", label: "FIELD NOTE" }],
+    "tunnel": [
+      { id: "daily-2026-07-25", kind: "source-observation", label: "FIELD NOTE" },
+      { id: "eli-fx-car-voice", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" },
+      { id: "eli-fx-garagara-and-voice", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" },
+      { id: "eli-fx-open-can", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" },
+      { id: "eli-fx-uno-misaki-clap-1", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" },
+      { id: "eli-fx-uno-misaki-clap-2", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" },
+      { id: "eli-fx-uno-misaki-clap-3", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" },
+      { id: "eli-fx-uno-misaki-clap-4", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" },
+      { id: "eli-fx-uno-misaki-coins", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" },
+      { id: "eli-fx-uno-misaki-motobell", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" },
+      { id: "eli-fx-uno-misaki-motobell-long", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" },
+      { id: "eli-fx-uno-misaki-step-1", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" },
+      { id: "eli-fx-uno-misaki-step-2", kind: "field-recording-reference", label: "UNO-MISAKI / FIELD RECORDING" }
+    ],
+    "daily-2026-07-25": [
+      { id: "eli-fx-car-voice", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" },
+      { id: "eli-fx-garagara-and-voice", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" },
+      { id: "eli-fx-open-can", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" },
+      { id: "eli-fx-uno-misaki-clap-1", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" },
+      { id: "eli-fx-uno-misaki-clap-2", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" },
+      { id: "eli-fx-uno-misaki-clap-3", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" },
+      { id: "eli-fx-uno-misaki-clap-4", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" },
+      { id: "eli-fx-uno-misaki-coins", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" },
+      { id: "eli-fx-uno-misaki-motobell", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" },
+      { id: "eli-fx-uno-misaki-motobell-long", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" },
+      { id: "eli-fx-uno-misaki-step-1", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" },
+      { id: "eli-fx-uno-misaki-step-2", kind: "field-recording", label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT" }
+    ],
     "daily-2026-07-27": [{ id: "daily-2026-08-18", kind: "ritual-return", label: "LAST RECORDED RITUAL" }],
     "daily-2026-08-18": [{ id: "daily-2026-07-27", kind: "ritual-origin", label: "FIRST RECORDED RITUAL" }],
     "fuji-six-yokai-video": [
@@ -204,8 +246,11 @@
       { id: "event-2026-08-15-nagahama-furusato-festival", kind: "event-documentation", label: "NAGAHAMA FURUSATO FESTIVAL" },
     ],
     "event-2026-08-15-nagahama-furusato-festival": [
-      { id: "photo-179", kind: "event-photograph", label: "FIREWORKS / FRAME 1" },
-      { id: "photo-180", kind: "event-photograph", label: "FIREWORKS / FRAME 2" },
+      { id: "photo-179", kind: "event-photograph", label: "FIREWORKS / EVENT PHOTOGRAPH" },
+      { id: "photo-180", kind: "event-photograph", label: "FIREWORKS / EVENT PHOTOGRAPH" },
+      { id: "nagahama-vox-song_1", kind: "event-audio-recording", label: "NAGAHAMA / EVENT AUDIO" },
+      { id: "nagahama-vox-song_2", kind: "event-audio-recording", label: "NAGAHAMA / EVENT AUDIO" },
+      { id: "nagahama-vox-story", kind: "event-audio-recording", label: "NAGAHAMA / EVENT AUDIO" }
     ],
     "photo-181": [
       { id: "photo-182", kind: "same-tunnel-installation", label: "NIIKURA TUNNEL / R-7 TELEPHONE" },
@@ -261,7 +306,16 @@
       { id: "daily-2026-07-24", kind: "field-visit-photograph", label: "AOKIGAHARA CAVE VISIT" }
     ],
     "daily-2026-07-24": [
-      { id: "photo-174", kind: "field-visit-photograph", label: "FUGAKU WIND CAVE / SIGNED LOCATION" }
+      { id: "eli-texture-aoki-bird-1", kind: "field-recording", label: "AOKIGAHARA / RECORDER LEFT IN THE FOREST" },
+      { id: "eli-texture-aoki-birds-and-crickets", kind: "field-recording", label: "AOKIGAHARA / RECORDER LEFT IN THE FOREST" },
+      { id: "eli-texture-aoki-birds-and-crow", kind: "field-recording", label: "AOKIGAHARA / RECORDER LEFT IN THE FOREST" },
+      { id: "eli-texture-aoki-birds-and-people", kind: "field-recording", label: "AOKIGAHARA / RECORDER LEFT IN THE FOREST" },
+      { id: "eli-texture-aoki-birds-dialogue", kind: "field-recording", label: "AOKIGAHARA / RECORDER LEFT IN THE FOREST" },
+      { id: "eli-texture-aoki-birds-intensive", kind: "field-recording", label: "AOKIGAHARA / RECORDER LEFT IN THE FOREST" },
+      { id: "eli-texture-aoki-cricket", kind: "field-recording", label: "AOKIGAHARA / RECORDER LEFT IN THE FOREST" },
+      { id: "eli-texture-aoki-long-japanese-cricket", kind: "field-recording", label: "AOKIGAHARA / RECORDER LEFT IN THE FOREST" },
+      { id: "eli-texture-aoki-rain", kind: "field-recording", label: "AOKIGAHARA / RECORDER LEFT IN THE FOREST" },
+      { id: "eli-texture-aoki-wind", kind: "field-recording", label: "AOKIGAHARA / RECORDER LEFT IN THE FOREST" }
     ],
     "photo-177": [
       { id: "daily-2026-07-22", kind: "field-context", label: "SAIKO / LOCAL TRANSPORT CONTEXT" },

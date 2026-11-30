@@ -488,6 +488,22 @@ requireText(collectionCss, /\.museum-object-stamp\s*\{[^}]*var\(--jhk-font-label
   "Collection stamps must use VT323.");
 requireText(soundCss, /\.listening-room-intro\s*\{[^}]*var\(--jhk-font-body\)/s,
   "Listening Room intro must use the shared digital reading font.");
+
+requireText(soundscape, /data-festival-play/, "Nagahama festival recordings must have individual playback controls.");
+requireText(soundscape, /eventId === "event-2026-08-15-nagahama-furusato-festival"/,
+  "Festival voice recordings must be selected through their dated event relationship.");
+requireText(soundscape, /Field textures \/ Aokigahara/, "Sound Lab must include the Aokigahara field textures.");
+requireText(soundscape, /Field textures \/ Roadside/, "Sound Lab must include the roadside field textures.");
+requireText(soundscape, /eventTracks\.length/, "Festival listening must handle an empty event collection.");
+requireText(machine, /eventCue\?\.\("coinDrop"\)/, "Physical coin input must use the recorded coin-drop cue.");
+requireText(machine, /eventSequence\?\.\(\["ticket",\s*"takeOff",\s*"pickupClose"\]\)/, "A completed purchase must play the ticket, item-removal and pickup-close sequence.");
+requireText(audio, /function eventSequence\(names\)/, "Machine transaction cues must play sequentially rather than overlap.");
+requireText(audio, /coin_drop\.opus/, "Machine audio must reference the additional coin-drop recording.");
+requireText(audio, /obtain_ticket\.opus/, "Machine audio must reference the additional ticket recording.");
+requireText(audio, /pickup_close\.opus/, "Machine audio must reference the additional pickup closure recording.");
+requireText(audio, /take_off\.opus/, "Machine audio must reference the additional item-removal recording.");
+requireText(soundCss, /\.festival-audio-track\s*\{/s, "Event recordings must have a dedicated listening layout.");
+
 requireText(mapCss, /\.map-trail-card p\s*\{[^}]*var\(--jhk-font-body\)/s,
   "Map trail descriptions must use the shared digital reading font.");
 requireText(archiveCss, /\.markdown-audio-label\s*\{[^}]*var\(--jhk-font-label\)/s,

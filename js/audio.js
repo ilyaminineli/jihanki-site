@@ -8,7 +8,11 @@
     home: "media/sound/jihanki-sfx/homebutton.opus",
     homeFallback: "media/sound/jihanki-sfx/homebutton.opus",
     loop: "media/sound/jihanki-sfx/jihanki-music-loop.opus",
-    loopFallback: "media/sound/jihanki-sfx/jihanki-music-loop.opus"
+    loopFallback: "media/sound/jihanki-sfx/jihanki-music-loop.opus",
+    coinDrop: "media/sound/jihanki-sfx/additional/coin_drop.opus",
+    ticket: "media/sound/jihanki-sfx/additional/obtain_ticket.opus",
+    pickupClose: "media/sound/jihanki-sfx/additional/pickup_close.opus",
+    takeOff: "media/sound/jihanki-sfx/additional/take_off.opus"
   };
   const PROFILES = {
     idle: { volume: 0.095, rate: 1.000 },
@@ -132,6 +136,50 @@
       if (promise?.catch) promise.catch(() => { });
     } catch (_) { }
   }
+  function eventCue(name) {
+    if (muted) return;
+    const src = SOUND[name];
+    if (!src) return;
+    try {
+      const cue = new Audio(src);
+      cue.preload = "none";
+      cue.volume = name === "coinDrop" ? 0.48 : 0.42;
+      const promise = cue.play();
+      if (promise?.catch) promise.catch(() => { });
+      window.JIHANKI_EVENTS?.record("machine-audio-cue", { cue: name });
+    } catch (_) { }
+  }
+
+  function eventSequence(names) {
+    if (muted || !Array.isArray(names)) return;
+    const queue = names.filter(name => Object.prototype.hasOwnProperty.call(SOUND, name));
+    let index = 0;
+
+    function playNext() {
+      if (muted || index >= queue.length) return;
+      const name = queue[index++];
+      let advanced = false;
+      const advance = () => {
+        if (advanced) return;
+        advanced = true;
+        playNext();
+      };
+      try {
+        const cue = new Audio(SOUND[name]);
+        cue.preload = "auto";
+        cue.volume = name === "coinDrop" ? 0.48 : 0.42;
+        cue.addEventListener("ended", advance, { once: true });
+        cue.addEventListener("error", advance, { once: true });
+        const promise = cue.play();
+        if (promise?.catch) promise.catch(advance);
+        window.JIHANKI_EVENTS?.record("machine-audio-cue", { cue: name, sequence: true });
+      } catch (_) {
+        advance();
+      }
+    }
+
+    playNext();
+  }
 
   // Smooth ambient level changes.
   window.setInterval(() => {
@@ -146,7 +194,7 @@
       return { state: machineState, muted, foregroundCount: activeMedia.size, targetVolume: targetVolume() };
     },
     toggleMute, isMuted() { return muted; },
-    duck, clearMedia, sfx, bindMedia, suppressForPanel,
+    duck, clearMedia, sfx, eventCue, eventSequence, bindMedia, suppressForPanel,
     stop() { loop.pause(); requested = false; }
   };
   document.addEventListener("pointerdown", start, { passive: true, once: true });

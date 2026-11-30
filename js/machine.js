@@ -179,7 +179,6 @@
   }
   function acceptCoin(source) {
     window.JIHANKI_AUDIO.start();
-    window.JIHANKI_AUDIO.sfx("coin");
     const feedbackInArtifact = source === "artifact" || artifact.classList.contains("open");
     if (credits >= interactionModel.LIMITS.credits) {
       applyTransition("INSERT_CREDIT", { source: source || "physical" });
@@ -192,6 +191,7 @@
     recordSequence("COIN");
     const credit = applyTransition("INSERT_CREDIT", { source: source || "physical" });
     if (!credit.accepted) return false;
+    window.JIHANKI_AUDIO?.eventCue?.("coinDrop");
     updateCreditDisplay();
     window.JIHANKI_AUDIO.setState("dispensing", 850);
     if (Date.now() < serviceArmedUntil) {
@@ -623,6 +623,7 @@
       window.JIHANKI_COLLECTION.add(item, receipt);
       const completed = applyTransition("PURCHASE_COMPLETE", { itemId: item.id, receiptCode: receipt.code });
       if (!completed.accepted) throw new Error("Transaction state could not be completed: " + completed.reason);
+      window.JIHANKI_AUDIO?.eventSequence?.(["ticket", "takeOff", "pickupClose"]);
       window.JIHANKI_EVENTS.record("memory-dispensed", {
         itemId: item.id, receipt: receipt.code, creditsRemaining: credits
       });

@@ -4852,6 +4852,576 @@ const ARCHIVE = {
       "description": "Music-box chord."
     }
   ],
+  "fieldSound": [
+    {
+      "id": "eli-texture-aoki-bird-1",
+      "title": "Aokigahara — Bird 1",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field textures / Aokigahara",
+      "file": "media/sound/eli/textures/aoki_bird_1.opus",
+      "description": "Single bird recording from the Aokigahara field session.",
+      "metadata": {
+        "sourceSet": "eli-textures",
+        "role": "soundscape",
+        "locations": ["Aokigahara"]
+      }
+    },
+    {
+      "id": "eli-texture-aoki-birds-and-crickets",
+      "title": "Aokigahara — Birds and crickets",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field textures / Aokigahara",
+      "file": "media/sound/eli/textures/aoki_birds_and_crickets.opus",
+      "description": "Birds and crickets recorded together in the forest.",
+      "metadata": {
+        "sourceSet": "eli-textures",
+        "role": "soundscape",
+        "locations": ["Aokigahara"]
+      }
+    },
+    {
+      "id": "eli-texture-aoki-birds-and-crow",
+      "title": "Aokigahara — Birds and crow",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field textures / Aokigahara",
+      "file": "media/sound/eli/textures/aoki_birds_and_crow.opus",
+      "description": "Bird activity with a crow in the same forest soundscape.",
+      "metadata": {
+        "sourceSet": "eli-textures",
+        "role": "soundscape",
+        "locations": ["Aokigahara"]
+      }
+    },
+    {
+      "id": "eli-texture-aoki-birds-and-people",
+      "title": "Aokigahara — Birds and people",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field textures / Aokigahara",
+      "file": "media/sound/eli/textures/aoki_birds_and_people.opus",
+      "description": "Birds with people audible in the surrounding environment.",
+      "metadata": {
+        "sourceSet": "eli-textures",
+        "role": "soundscape",
+        "locations": ["Aokigahara"]
+      }
+    },
+    {
+      "id": "eli-texture-aoki-birds-dialogue",
+      "title": "Aokigahara — Birds and dialogue",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field textures / Aokigahara",
+      "file": "media/sound/eli/textures/aoki_birds_dialogue.opus",
+      "description": "Birds with a nearby dialogue trace.",
+      "metadata": {
+        "sourceSet": "eli-textures",
+        "role": "soundscape",
+        "locations": ["Aokigahara"]
+      }
+    },
+    {
+      "id": "eli-texture-aoki-birds-intensive",
+      "title": "Aokigahara — Dense bird activity",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field textures / Aokigahara",
+      "file": "media/sound/eli/textures/aoki_birds_intensive.opus",
+      "description": "A denser, more active bird recording from the forest.",
+      "metadata": {
+        "sourceSet": "eli-textures",
+        "role": "soundscape",
+        "locations": ["Aokigahara"]
+      }
+    },
+    {
+      "id": "eli-texture-aoki-cricket",
+      "title": "Aokigahara — Cricket",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field textures / Aokigahara",
+      "file": "media/sound/eli/textures/aoki_cricket.opus",
+      "description": "Cricket recording from the forest.",
+      "metadata": {
+        "sourceSet": "eli-textures",
+        "role": "soundscape",
+        "locations": ["Aokigahara"]
+      }
+    },
+    {
+      "id": "eli-texture-aoki-long-japanese-cricket",
+      "title": "Aokigahara — Long Japanese cricket",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field textures / Aokigahara",
+      "file": "media/sound/eli/textures/aoki_long_japanese_cricket.opus",
+      "description": "Long-form Japanese cricket recording from the forest.",
+      "metadata": {
+        "sourceSet": "eli-textures",
+        "role": "soundscape",
+        "locations": ["Aokigahara"]
+      }
+    },
+    {
+      "id": "eli-texture-aoki-rain",
+      "title": "Aokigahara — Rain",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field textures / Aokigahara",
+      "file": "media/sound/eli/textures/aoki_rain.opus",
+      "description": "Rain recorded during the Aokigahara field session.",
+      "metadata": {
+        "sourceSet": "eli-textures",
+        "role": "soundscape",
+        "locations": ["Aokigahara"]
+      }
+    },
+    {
+      "id": "eli-texture-aoki-wind",
+      "title": "Aokigahara — Wind",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field textures / Aokigahara",
+      "file": "media/sound/eli/textures/aoki_wind.opus",
+      "description": "Wind recorded during the Aokigahara field session.",
+      "metadata": {
+        "sourceSet": "eli-textures",
+        "role": "soundscape",
+        "locations": ["Aokigahara"]
+      }
+    },
+    {
+      "id": "eli-texture-bicycle",
+      "title": "Bicycle",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field textures / Roadside",
+      "file": "media/sound/eli/textures/bicycle.opus",
+      "description": "A bicycle passing through the recorded roadside environment.",
+      "metadata": {
+        "sourceSet": "eli-textures",
+        "role": "soundscape"
+      }
+    },
+    {
+      "id": "eli-texture-long-cricket",
+      "title": "Long cricket",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field textures / Roadside",
+      "file": "media/sound/eli/textures/long_cricket.opus",
+      "description": "Long-form cricket recording.",
+      "metadata": {
+        "sourceSet": "eli-textures",
+        "role": "soundscape"
+      }
+    },
+    {
+      "id": "eli-texture-road-crickets",
+      "title": "Roadside crickets",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field textures / Roadside",
+      "file": "media/sound/eli/textures/road_crickets.opus",
+      "description": "Crickets recorded alongside the road.",
+      "metadata": {
+        "sourceSet": "eli-textures",
+        "role": "soundscape"
+      }
+    },
+    {
+      "id": "eli-melody-drums-energetic-1",
+      "title": "Energetic drums 1",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Musical fragments / Eli",
+      "file": "media/sound/eli/melodies/drums_energetic_1.opus",
+      "description": "Percussive musical phrase, take 1.",
+      "metadata": {
+        "sourceSet": "eli-melodies",
+        "role": "musical-fragment"
+      }
+    },
+    {
+      "id": "eli-melody-drums-energetic-2",
+      "title": "Energetic drums 2",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Musical fragments / Eli",
+      "file": "media/sound/eli/melodies/drums_energetic_2.opus",
+      "description": "Percussive musical phrase, take 2.",
+      "metadata": {
+        "sourceSet": "eli-melodies",
+        "role": "musical-fragment"
+      }
+    },
+    {
+      "id": "eli-melody-music-box",
+      "title": "Music box",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Musical fragments / Eli",
+      "file": "media/sound/eli/melodies/music_box.opus",
+      "description": "Music-box melodic fragment.",
+      "metadata": {
+        "sourceSet": "eli-melodies",
+        "role": "musical-fragment"
+      }
+    },
+    {
+      "id": "eli-melody-steel-tongue-drum",
+      "title": "Steel tongue drum",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Musical fragments / Eli",
+      "file": "media/sound/eli/melodies/steel_tongue_drum.opus",
+      "description": "Steel tongue-drum musical fragment.",
+      "metadata": {
+        "sourceSet": "eli-melodies",
+        "role": "musical-fragment"
+      }
+    },
+    {
+      "id": "nagahama-vox-song_1",
+      "title": "Nagahama — Song 1",
+      "date": "2026-08-15",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Nagahama Furusato Festival / 15 August 2026",
+      "file": "media/sound/eli/vox/song_1.opus",
+      "description": "Vocal performance recording from the Nagahama Furusato Festival, 15 August 2026.",
+      "metadata": {
+        "sourceSet": "nagahama-furusato-festival",
+        "eventId": "event-2026-08-15-nagahama-furusato-festival",
+        "role": "event-voice",
+        "locations": ["Nagahama","Lake Kawaguchi","Fujikawaguchiko","Yamanashi"]
+      }
+    },
+    {
+      "id": "nagahama-vox-song_2",
+      "title": "Nagahama — Song 2",
+      "date": "2026-08-15",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Nagahama Furusato Festival / 15 August 2026",
+      "file": "media/sound/eli/vox/song_2.opus",
+      "description": "Vocal performance recording from the Nagahama Furusato Festival, 15 August 2026.",
+      "metadata": {
+        "sourceSet": "nagahama-furusato-festival",
+        "eventId": "event-2026-08-15-nagahama-furusato-festival",
+        "role": "event-voice",
+        "locations": ["Nagahama","Lake Kawaguchi","Fujikawaguchiko","Yamanashi"]
+      }
+    },
+    {
+      "id": "nagahama-vox-story",
+      "title": "Nagahama — Story",
+      "date": "2026-08-15",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Nagahama Furusato Festival / 15 August 2026",
+      "file": "media/sound/eli/vox/story.opus",
+      "description": "Spoken story recording from the Nagahama Furusato Festival, 15 August 2026.",
+      "metadata": {
+        "sourceSet": "nagahama-furusato-festival",
+        "eventId": "event-2026-08-15-nagahama-furusato-festival",
+        "role": "event-voice",
+        "locations": ["Nagahama","Lake Kawaguchi","Fujikawaguchiko","Yamanashi"]
+      }
+    },
+    {
+      "id": "eli-fx-car-voice",
+      "title": "Car voice",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field effects / Uno-Misaki",
+      "file": "media/sound/eli/fx/car_voice.opus",
+      "description": "Short car-related voice recording.",
+      "metadata": {
+        "sourceSet": "eli-fx",
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
+      }
+    },
+    {
+      "id": "eli-fx-garagara-and-voice",
+      "title": "Garagara and voice",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field effects / Uno-Misaki",
+      "file": "media/sound/eli/fx/garagara_and_voice.opus",
+      "description": "A mechanical rattling sound with a voice.",
+      "metadata": {
+        "sourceSet": "eli-fx",
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
+      }
+    },
+    {
+      "id": "eli-fx-open-can",
+      "title": "Opening a can",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field effects / Uno-Misaki",
+      "file": "media/sound/eli/fx/open_can.opus",
+      "description": "Can-opening sound.",
+      "metadata": {
+        "sourceSet": "eli-fx",
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
+      }
+    },
+    {
+      "id": "eli-fx-uno-misaki-clap-1",
+      "title": "Uno-Misaki — applause 1",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field effects / Uno-Misaki",
+      "file": "media/sound/eli/fx/uno_misaki_clap_1.opus",
+      "description": "Applause recorded at Uno-Misaki, take 1.",
+      "metadata": {
+        "sourceSet": "eli-fx",
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
+      }
+    },
+    {
+      "id": "eli-fx-uno-misaki-clap-2",
+      "title": "Uno-Misaki — applause 2",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field effects / Uno-Misaki",
+      "file": "media/sound/eli/fx/uno_misaki_clap_2.opus",
+      "description": "Applause recorded at Uno-Misaki, take 2.",
+      "metadata": {
+        "sourceSet": "eli-fx",
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
+      }
+    },
+    {
+      "id": "eli-fx-uno-misaki-clap-3",
+      "title": "Uno-Misaki — applause 3",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field effects / Uno-Misaki",
+      "file": "media/sound/eli/fx/uno_misaki_clap_3.opus",
+      "description": "Applause recorded at Uno-Misaki, take 3.",
+      "metadata": {
+        "sourceSet": "eli-fx",
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
+      }
+    },
+    {
+      "id": "eli-fx-uno-misaki-clap-4",
+      "title": "Uno-Misaki — applause 4",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field effects / Uno-Misaki",
+      "file": "media/sound/eli/fx/uno_misaki_clap_4.opus",
+      "description": "Applause recorded at Uno-Misaki, take 4.",
+      "metadata": {
+        "sourceSet": "eli-fx",
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
+      }
+    },
+    {
+      "id": "eli-fx-uno-misaki-coins",
+      "title": "Uno-Misaki — coins",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field effects / Uno-Misaki",
+      "file": "media/sound/eli/fx/uno_misaki_coins.opus",
+      "description": "Coins recorded at Uno-Misaki.",
+      "metadata": {
+        "sourceSet": "eli-fx",
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
+      }
+    },
+    {
+      "id": "eli-fx-uno-misaki-motobell",
+      "title": "Uno-Misaki — motorbike bell",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field effects / Uno-Misaki",
+      "file": "media/sound/eli/fx/uno_misaki_motobell.opus",
+      "description": "Motorbike bell recording.",
+      "metadata": {
+        "sourceSet": "eli-fx",
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
+      }
+    },
+    {
+      "id": "eli-fx-uno-misaki-motobell-long",
+      "title": "Uno-Misaki — motorbike bell (long)",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field effects / Uno-Misaki",
+      "file": "media/sound/eli/fx/uno_misaki_motobell_long.opus",
+      "description": "Longer motorbike bell recording.",
+      "metadata": {
+        "sourceSet": "eli-fx",
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
+      }
+    },
+    {
+      "id": "eli-fx-uno-misaki-step-1",
+      "title": "Uno-Misaki — footsteps 1",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field effects / Uno-Misaki",
+      "file": "media/sound/eli/fx/uno_misaki_step_1.opus",
+      "description": "Footsteps recorded at Uno-Misaki, take 1.",
+      "metadata": {
+        "sourceSet": "eli-fx",
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
+      }
+    },
+    {
+      "id": "eli-fx-uno-misaki-step-2",
+      "title": "Uno-Misaki — footsteps 2",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "Field effects / Uno-Misaki",
+      "file": "media/sound/eli/fx/uno_misaki_step_2.opus",
+      "description": "Footsteps recorded at Uno-Misaki, take 2.",
+      "metadata": {
+        "sourceSet": "eli-fx",
+        "role": "field-effect",
+        "locations": ["Uno-Misaki Tunnel","Yamanashi"]
+      }
+    },
+    {
+      "id": "jihanki-sfx-coin-drop",
+      "title": "Coin drop",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "JIHANKI / Machine interactions",
+      "file": "media/sound/jihanki-sfx/additional/coin_drop.opus",
+      "description": "Coin drops into the vending machine.",
+      "metadata": {
+        "sourceSet": "jihanki-sfx-additional",
+        "role": "machine-cue"
+      }
+    },
+    {
+      "id": "jihanki-sfx-obtain-ticket",
+      "title": "Ticket issued",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "JIHANKI / Machine interactions",
+      "file": "media/sound/jihanki-sfx/additional/obtain_ticket.opus",
+      "description": "The machine issues a ticket.",
+      "metadata": {
+        "sourceSet": "jihanki-sfx-additional",
+        "role": "machine-cue"
+      }
+    },
+    {
+      "id": "jihanki-sfx-pickup-close",
+      "title": "Pickup slot closes",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "JIHANKI / Machine interactions",
+      "file": "media/sound/jihanki-sfx/additional/pickup_close.opus",
+      "description": "The pickup slot closes.",
+      "metadata": {
+        "sourceSet": "jihanki-sfx-additional",
+        "role": "machine-cue"
+      }
+    },
+    {
+      "id": "jihanki-sfx-take-off",
+      "title": "Item taken",
+      "date": "2026",
+      "type": "audio",
+      "category": "sound",
+      "author": "eli",
+      "group": "JIHANKI / Machine interactions",
+      "file": "media/sound/jihanki-sfx/additional/take_off.opus",
+      "description": "An item is removed from the pickup slot.",
+      "metadata": {
+        "sourceSet": "jihanki-sfx-additional",
+        "role": "machine-cue"
+      }
+    }
+  ],
   "notes": [
     {
       "id": "daily-2026-07-20",
@@ -5321,7 +5891,7 @@ const ARCHIVE = {
 };
 const JIHANKI_ARCHIVE = [
   ...ARCHIVE.videos, ...ARCHIVE.photos, ...ARCHIVE.utau,
-  ...ARCHIVE.music, ...ARCHIVE.sound, ...ARCHIVE.notes,
+  ...ARCHIVE.music, ...ARCHIVE.sound, ...ARCHIVE.fieldSound, ...ARCHIVE.notes,
   ...ARCHIVE.text, ...ARCHIVE.performance
 ];
 window.ARCHIVE = ARCHIVE;
