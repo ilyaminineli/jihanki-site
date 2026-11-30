@@ -325,6 +325,9 @@ requireText(machine, /getPropertyValue\("--jhk-crt-scale-x"\)/,
   "Machine hit-target calculations must read the shared horizontal CRT scale.");
 requireText(machine, /getPropertyValue\("--jhk-crt-scale-y"\)/,
   "Machine hit-target calculations must read the shared vertical CRT scale.");
+if (/2\.307479|2\.436441/.test(machine)) {
+  issues.push("Measured CRT scale values must live only in the shared CSS tokens.");
+}
 
 requireText(tokenCss, /html,\s*body\s*\{[^}]*font-family:\s*var\(--jhk-font-reading\)/s,
   "The page baseline must inherit the shared digital reading font.");
