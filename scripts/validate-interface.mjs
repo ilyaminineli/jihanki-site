@@ -256,10 +256,12 @@ requireText(machine, /tab === "more"/, "More Views does not have a renderer.");
 for (const selector of [".museum-tabs", ".museum-more-list", ".museum-shelf", ".museum-trail-preview"]) {
   if (!archiveCss.includes(selector)) issues.push("Active archive stylesheet is missing " + selector + ".");
 }
-const fonts = tokenCss;
-requireText(fonts, /^@import url\("https:\/\/fonts\.googleapis\.com\/css2\?family=DotGothic16.*family=VT323.*family=Zen\+Antique.*display=swap"\);/s,
-  "Google font loading must be owned by modular-style.css.");
-if (/fonts\.googleapis\.com/.test(analogCss)) issues.push("Font loading must not be duplicated in a component stylesheet.");
+const fonts = index;
+requireText(fonts, /href="https:\/\/fonts\.googleapis\.com\/css2\?family=DotGothic16&family=VT323&family=Zen\+Antique&display=swap"[^>]*rel="stylesheet"/,
+  "Google font families must be requested directly from the document head.");
+if (/fonts\.googleapis\.com/.test(tokenCss + analogCss)) {
+  issues.push("Font requests must stay in index.html; design tokens only define font roles.");
+}
 requireText(index, /rel="preconnect" href="https:\/\/fonts\.googleapis\.com"/,
   "Google Fonts should be preconnected from the document head.");
 requireText(index, /rel="preconnect" href="https:\/\/fonts\.gstatic\.com" crossorigin/,
@@ -272,11 +274,16 @@ requireText(tokenCss, /--jhk-font-meta:\s*9px\/1\.4 var\(--jhk-font-mono\)/,
   "Metadata typography must use the terminal font token.");
 requireText(tokenCss, /html,\s*body\s*\{[^}]*font-family:\s*var\(--jhk-font-body\)/s,
   "The page baseline must inherit the shared body font.");
-requireText(fonts, /family=DotGothic16/, "DotGothic16 font is not loaded.");
-requireText(fonts, /family=Zen\+Antique/, "Zen Antique font is not loaded.");
-requireText(fonts, /family=VT323/, "VT323 font is not loaded.");
-requireText(fonts, /--jhk-font-japanese-dot:\s*["']DotGothic16/, "Japanese DotGothic role is missing.");
-requireText(fonts, /--jhk-font-display:\s*["']Zen Antique/, "Zen Antique display role is missing.");
+requireText(tokenCss, /--jhk-font-japanese-dot:\s*["']DotGothic16/, "Japanese DotGothic role is missing.");
+requireText(tokenCss, /--jhk-font-display:\s*["']Zen Antique/, "Zen Antique display role is missing.");
+requireText(tokenCss, /--jhk-font-body:\s*["']Zen Antique/, "Zen Antique must remain the first-choice body font.");
+requireText(tokenCss, /--jhk-font-ui:\s*var\(--jhk-font-mono\)/, "Terminal UI must use the shared VT323 role.");
+requireText(archiveCss, /\.markdown-rendered\s*\{[^}]*font-family:\s*var\(--jhk-font-body\)/s,
+  "Markdown note containers must explicitly use the shared body font.");
+requireText(archiveCss, /\.markdown-rendered h1,[\s\S]*?font-family:\s*var\(--jhk-font-display\)/,
+  "Markdown note headings must explicitly use the shared display font.");
+requireText(artifactCss, /\.voicebank-artifact,[\s\S]*?font-family:\s*var\(--jhk-font-body\)/,
+  "Voicebank artifact text must explicitly use the shared body font.");
 if (/IBM Plex Sans/i.test(archiveCss + analogCss + chronologyCss + soundCss + mapCss + collectionCss)) {
   issues.push("IBM Plex Sans should not be reintroduced as a global interface font.");
 }
@@ -287,4 +294,4 @@ if (issues.length) {
   process.exit(1);
 }
 console.log("JIHANKI interface validation passed.");
-console.log("Checked stylesheet links and offline cache, shared font loading and type roles, 904×1656 shell geometry, sound switch, chronology and Collection hierarchy.");
+console.log("Checked stylesheet links and offline cache, explicit artifact and Markdown fonts, shared font loading, 904×1656 shell geometry, Sound Lab, chronology and Collection.");

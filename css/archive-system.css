@@ -74,7 +74,27 @@
 }
 
 .markdown-rendered {
-  overflow-wrap: anywhere
+  overflow-wrap: anywhere;
+  font-family: var(--jhk-font-body);
+  font-size: 12px;
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+.markdown-rendered p,
+.markdown-rendered li,
+.markdown-rendered blockquote {
+  font-family: var(--jhk-font-body);
+}
+
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6 {
+  font-family: var(--jhk-font-display);
+  font-weight: 400;
 }
 
 .markdown-rendered p {

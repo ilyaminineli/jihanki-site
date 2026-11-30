@@ -75,6 +75,7 @@
     color: var(--jhk-text-strong);
     font: 400 18px/1.35 var(--jhk-font-display);
     letter-spacing: .12em;
+    font-synthesis: none;
 }
 
 .artifact-meta {
@@ -86,6 +87,17 @@
 .artifact-text {
     white-space: pre-wrap;
     font: 12px/1.65 var(--jhk-font-body);
+    font-synthesis: none;
+}
+
+.voicebank-artifact,
+.voicebank-artifact .voicebank-subtitle,
+.voicebank-artifact .voicebank-context {
+    font-family: var(--jhk-font-body);
+}
+
+.voicebank-artifact .artifact-title {
+    font-family: var(--jhk-font-display);
 }
 
 .artifact-media {
