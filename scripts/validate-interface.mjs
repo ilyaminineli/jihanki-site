@@ -86,7 +86,8 @@ requireText(home, /class="boot-japanese">自販機/, "The generated home screen 
 requireText(home, /class="boot-title">JIHANKI/, "The generated home screen must retain its English VT323 wordmark.");
 requireText(home, /class="boot-loading"/, "The generated home screen must retain its CRT status line.");
 requireText(home, /class="home-primary"/, "Primary home navigation is missing.");
-requireText(home, /data-home-action="installation">ENTER SOUND LAB/, "Main home menu must retain its Sound Lab primary action.");
+requireText(home, /data-home-action="map">OPEN MEMORY MAP/, "Main home menu must retain Memory Map as its primary action.");
+requireText(home, /data-home-action="installation">SOUND LAB/, "Sound Lab must remain available in the secondary home action row.");
 requireText(home, /class="home-actions"/, "Secondary home actions are missing.");
 requireText(home, /data-home-action="collection"/, "Collection action is missing from the home row.");
 requireText(home, /data-home-action="map"/, "Memory Map action is missing from the home row.");
@@ -109,10 +110,10 @@ const searchPosition = home.indexOf('data-home-action="search"');
 const audioPosition = home.indexOf('class="home-audio"');
 const soundLabPosition = home.indexOf('data-home-action="installation"');
 const chronologyPosition = home.indexOf('data-home-action="temporal"');
-if (!(soundLabPosition >= 0 && soundLabPosition < collectionPosition &&
-  collectionPosition < mapPosition && mapPosition < searchPosition &&
+if (!(mapPosition >= 0 && mapPosition < collectionPosition &&
+  collectionPosition < soundLabPosition && soundLabPosition < searchPosition &&
   searchPosition < audioPosition && audioPosition < chronologyPosition)) {
-  issues.push("Home menu destinations must retain the original main order and hierarchy.");
+  issues.push("Home menu must place Memory Map first and Sound Lab in the secondary action row.");
 }
 if (/home-sound-control/.test(home + archiveCss)) {
   issues.push("The old floating CRT sound-control wrapper must be removed.");
@@ -123,7 +124,7 @@ const primaryButton = blockFor(archiveCss, ".home-primary button {");
 const soundActions = blockFor(archiveCss, ".home-boot .home-actions {");
 const secondaryButton = blockFor(archiveCss, ".home-boot .home-actions button {");
 const soundButton = blockFor(archiveCss, ".home-boot .home-actions button.home-audio {");
-requireText(primaryButton, /min-height:\s*21px/, "Main Sound Lab primary action must retain its original 21px button height.");
+requireText(primaryButton, /min-height:\s*21px/, "Main Memory Map primary action must retain its original 21px button height.");
 requireText(primaryButton, /width:\s*100%/, "Main Sound Lab primary action must use the full row width.");
 requireText(soundActions, /grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/,
   "The four secondary home actions must remain in the original four-column row.");
@@ -229,10 +230,15 @@ requireText(archiveCss, /\.archaeology-node\s*\{[^}]*grid-template-columns:\s*24
 if (/filter:\s*grayscale/.test(artifactMedia)) issues.push("Archive artifact images must retain their source colour.");
 
 requireText(soundCss, /@media\s*\(max-width:\s*560px\)[\s\S]*?\.field-mix-actions/, "Field mixer controls must retain their narrow-screen layout.");
-requireText(soundCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.field-mix-layer/, "Field mixer transitions must respect reduced motion.");
+requireText(soundCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.field-source-switch/, "Field source transitions must respect reduced motion.");
 requireText(soundscape, /item\.category === "sound"/, "Sound Lab must use field-recording and sound-fragment sources only.");
-requireText(soundscape, /selectedIds:\s*\[\]/, "A new field mix must begin empty.");
-requireText(soundscape, /data-install-add/, "Field recordings must be added deliberately to a mix.");
+requireText(soundscape, /id: "air"[^}]*enabled: true/, "The field mixer must begin with a usable outdoor source.");
+requireText(soundscape, /id: "machine"[^}]*enabled: true/, "The field mixer must begin with a usable machine source.");
+requireText(soundscape, /id: "voices"[^}]*enabled: false/, "The voice source must remain optional at first launch.");
+requireText(soundscape, /function shuffle\(/, "The field mixer must select recordings automatically.");
+requireText(soundscape, /audio\.addEventListener\("ended"/, "Field sources must advance through their shuffled recordings.");
+requireText(soundscape, /data-field-channel/, "Field mix controls must represent abstract source families.");
+if (/data-install-add|data-install-remove|data-install-select/.test(soundscape)) issues.push("The field mixer must not expose individual sample selection as track rows.");
 if (/sound-suite-tabs|data-sound-suite-mode|Live mix/.test(soundscape)) issues.push("The old tabbed Sound Suite must not return.");
 requireText(listeningRoom, /item\.category === "music"/, "Archive Listening must contain musical works rather than field samples.");
 requireText(listeningRoom, /AOKIGAHARA \/ PENTALOGY/, "Archive Listening must preserve the pentalogy as one album.");
