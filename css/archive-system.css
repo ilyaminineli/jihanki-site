@@ -1166,6 +1166,18 @@ video[controls]:focus-visible,
 
 .markdown-image-frame {
   display: block;
+  margin: 12px 0 16px;
+}
+
+.markdown-image-frame .markdown-image {
+  margin: 0;
+}
+
+.markdown-image-caption {
+  margin-top: 5px;
+  color: var(--jhk-color-gray-170);
+  font: 9px/1.4 var(--jhk-font-label);
+  letter-spacing: .035em;
 }
 
 .temporal-record-media>.temporal-image-status {

@@ -57,12 +57,13 @@ jobs:
             node --check "$source"
           done
 
-      - name: Validate media manifest
-        run: node scripts/build-media-manifest.mjs --check
+      - name: Validate interface hierarchy and shell geometry
+        run: node scripts/validate-interface.mjs
 
       - name: Validate archive, relationships and local assets
         run: node scripts/validate-archive.mjs
 
-      - name: Validate interface hierarchy and shell geometry
-        run: node scripts/validate-interface.mjs
+      - name: Validate media manifest
+        run: node scripts/build-media-manifest.mjs --check
+
 

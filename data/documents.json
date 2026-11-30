@@ -922,8 +922,10 @@
               "text": "**Area:** Nagahama, Lake Kawaguchi, Fujikawaguchiko, Yamanashi"
             },
             {
-              "type": "paragraph",
-              "text": "**Shop photograph:** `addition_4 (11).jpg`"
+              "type": "image",
+              "src": "media/photo/photos_from_japan/addition_4/addition_4 (11).jpg",
+              "alt": "Kadoya Shoten (かどや商店), shop-front photograph",
+              "caption": "Kadoya Shoten — shop front · photo-183"
             },
             {
               "type": "paragraph",
@@ -959,6 +961,12 @@
             {
               "type": "paragraph",
               "text": "三浦さん is remembered with gratitude for the poster, other presents and good memories from Japan."
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/addition_1/addition_1 (6).jpg",
+              "alt": "The old shop counter inside Kadoya Shoten",
+              "caption": "The old shop counter · photo-29"
             }
           ]
         }
@@ -2488,7 +2496,10 @@
       ],
       "projectId": "japan-expedition",
       "recordIds": [
-        "daily-2026-07-24"
+        "daily-2026-07-24",
+        "photo-224",
+        "photo-244",
+        "photo-204"
       ],
       "tags": [
         "Japan",
@@ -2787,15 +2798,33 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "`addition_5 (22).jpg` shows a Bamiyan restaurant sign and was photographed somewhere on the first journey from Kawaguchiko to Tokyo. The branch and road position are unknown, so the reference remains at the travel-sequence level."
+              "text": "A Bamiyan restaurant sign was photographed somewhere on the first journey from Kawaguchiko to Tokyo. The branch and road position are unknown, so the reference remains at the travel-sequence level."
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/addition_5/addition_5 (22).jpg",
+              "alt": "Bamiyan restaurant sign photographed during the Kawaguchiko to Tokyo journey",
+              "caption": "Bamiyan sign · somewhere along Kawaguchiko–Tokyo · photo-224"
             },
             {
               "type": "paragraph",
-              "text": "`addition_5 (42).jpg` is confirmed as **Akihabara, Tokyo**. This strengthens the existing Akihabara section of the day's account without assigning the other retail / street photographs in Addition_5 to the same district."
+              "text": "This photograph is confirmed as **Akihabara, Tokyo**. It strengthens the existing Akihabara section of the day's account without assigning the other retail / street photographs in Addition_5 to the same district."
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/addition_5/addition_5 (42).jpg",
+              "alt": "Night street scene in Akihabara, Tokyo",
+              "caption": "Akihabara, Tokyo · photo-244"
             },
             {
               "type": "paragraph",
-              "text": "`addition_5 (2).jpg` is a misty lake panorama. Lake Motosu is a tentative recollection, not a confirmed identification, so the lake remains unassigned."
+              "text": "This is a misty lake panorama. Lake Motosu is a tentative recollection, not a confirmed identification, so the lake remains unassigned."
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/addition_5/addition_5 (2).jpg",
+              "alt": "Misty lake and mountain panorama; the lake is unidentified",
+              "caption": "Misty lake panorama · exact lake unidentified · photo-204"
             }
           ]
         }
@@ -3695,7 +3724,7 @@
             },
             {
               "type": "paragraph",
-              "text": "**Archive distinction:** This is the separate, unnamed fireworks night recorded on 2 August. The Nagahama Furusato Festival is a different event, recorded on 15 August and linked to photographs `photo-179` and `photo-180`."
+              "text": "**Archive distinction:** This is the separate, unnamed fireworks night recorded on 2 August. The Nagahama Furusato Festival is a different event, recorded on 15 August and documented in its own photo-identification record."
             }
           ]
         }
@@ -3721,7 +3750,9 @@
       ],
       "projectId": "japan-expedition",
       "recordIds": [
-        "daily-2026-08-03"
+        "daily-2026-08-03",
+        "photo-173",
+        "photo-127"
       ],
       "tags": [
         "Japan",
@@ -3767,7 +3798,19 @@
             },
             {
               "type": "paragraph",
-              "text": "The present-day clearing in `addition_4 (1).jpg` is the Satyam 1 site. The earlier ridge/lookout photograph `taki_photos (47).png`  shows the same place in an earlier state. The two photographs do not establish that the same building or viewpoint survives."
+              "text": "The present-day clearing shown here is the Satyam 1 site. The earlier ridge/lookout photograph shows the same place in an earlier state. The two photographs do not establish that the same building or viewpoint survives."
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/addition_4/addition_4 (1).jpg",
+              "alt": "Present-day grassy clearing and tree at the Satyam 1 site",
+              "caption": "Satyam 1 — the cleared field today · photo-173"
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/taki_photos (47).png",
+              "alt": "Earlier ridge and lookout photograph of the Satyam 1 site",
+              "caption": "Satyam 1 — earlier ridge / lookout · photo-127"
             },
             {
               "type": "heading",
@@ -4028,7 +4071,8 @@
       ],
       "projectId": "japan-expedition",
       "recordIds": [
-        "daily-2026-08-road-trip"
+        "daily-2026-08-road-trip",
+        "photo-22"
       ],
       "tags": [
         "Japan",
@@ -4055,7 +4099,13 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "In Kyoto, Takismana found a Nintendo DS at **万物創造房 (Banbutsu Sōzō-bō)**, the shop run by **Banbutsu-san**. This paragraph records the August road-trip visit. DYNAKYRIS's diary also discusses the shop, but refers to an earlier visit of his own; it is retained as a separate companion account, not as evidence that the two visits were one event. The shop-interior photograph **photo-22** is catalogued with this road-trip record and is not attributed to DYNAKYRIS's earlier visit."
+              "text": "In Kyoto, Takismana found a Nintendo DS at **万物創造房 (Banbutsu Sōzō-bō)**, the shop run by **Banbutsu-san**. This paragraph records the August road-trip visit. DYNAKYRIS's diary also discusses the shop, but refers to an earlier visit of his own; it is retained as a separate companion account, not as evidence that the two visits were one event. The shop-interior photograph is catalogued with this road-trip record and is not attributed to DYNAKYRIS's earlier visit."
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/taki_photos (63).png",
+              "alt": "Interior photograph of 万物創造房 (Banbutsu Sōzō-bō), the Kyoto shop",
+              "caption": "万物創造房 — Kyoto shop interior · photo-22"
             }
           ]
         },
@@ -4418,8 +4468,7 @@
           "role": "original companion-diary source for the two edited English summaries; source wording is not quoted verbatim"
         }
       ],
-      "testimony": [
-      ]
+      "testimony": []
     },
     {
       "id": "event-2026-08-15-nagahama-furusato-festival",
@@ -4746,7 +4795,19 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The two fireworks photographs, photo-179 and photo-180, are traveller-confirmed as different moments from the Nagahama Furusato Festival on 15 August 2026, beside Lake Kawaguchi. Their canonical descriptions and location metadata remain on the individual photograph records."
+              "text": "The two fireworks photographs are traveller-confirmed as different moments from the Nagahama Furusato Festival on 15 August 2026, beside Lake Kawaguchi. Their canonical descriptions and location metadata remain on the individual photograph records."
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/addition_4/addition_4 (7).jpg",
+              "alt": "Fireworks over Lake Kawaguchi at the Nagahama Furusato Festival",
+              "caption": "Nagahama Furusato Festival · 15 August 2026 · first frame · photo-179"
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/addition_4/addition_4 (8).jpg",
+              "alt": "Second fireworks frame from the Nagahama Furusato Festival",
+              "caption": "Nagahama Furusato Festival · 15 August 2026 · second frame · photo-180"
             },
             {
               "type": "paragraph",

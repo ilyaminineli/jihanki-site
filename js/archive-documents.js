@@ -120,7 +120,8 @@
         }
         case "image": {
           const src = safeURL(block.src);
-          return '<figure class="markdown-image-frame"><img class="markdown-image" src="' + esc(src) + '" alt="' + esc(block.alt || "") + '" loading="lazy" decoding="async"></figure>';
+          const caption = block.caption ? '<figcaption class="markdown-image-caption">' + inline(block.caption) + '</figcaption>' : "";
+          return '<figure class="markdown-image-frame"><img class="markdown-image" src="' + esc(src) + '" alt="' + esc(block.alt || "") + '" loading="lazy" decoding="async">' + caption + '</figure>';
         }
         case "audio": {
           const src = safeURL(block.src);

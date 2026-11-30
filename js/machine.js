@@ -2,7 +2,15 @@
 (function () {
   "use strict";
   const MACHINE = Object.freeze({ width: 904, height: 1656 });
-  const SCREEN_UI_SCALE = Object.freeze({ x: 2.307479, y: 2.436441 });
+  const SCREEN_UI_SCALE = (() => {
+    const tokens = getComputedStyle(document.documentElement);
+    const x = Number.parseFloat(tokens.getPropertyValue("--jhk-crt-scale-x"));
+    const y = Number.parseFloat(tokens.getPropertyValue("--jhk-crt-scale-y"));
+    return Object.freeze({
+      x: Number.isFinite(x) && x > 0 ? x : 1,
+      y: Number.isFinite(y) && y > 0 ? y : 1
+    });
+  })();
   const screen = document.getElementById("screen-content");
   const artifact = document.getElementById("artifact");
   const artifactContent = document.getElementById("artifact-content");

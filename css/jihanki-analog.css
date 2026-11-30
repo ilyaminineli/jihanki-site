@@ -775,23 +775,6 @@ textarea {
   height: 431.25px;
 }
 
-#screen-content {
-  width: 238px;
-  height: 177px;
-  padding: 0;
-  transform: scale(2.307479, 2.436441);
-  transform-origin: top left;
-}
-
-#screen .credit-display {
-  top: 11.6px;
-  right: 16.2px;
-  font-family: var(--jhk-font-mono);
-  font-size: 6px;
-  transform: scale(2.307479, 2.436441);
-  transform-origin: top right;
-}
-
 #products,
 #controls {
   width: 904px;
@@ -933,35 +916,3 @@ textarea {
   color: var(--jhk-color-gray-245-a-9000);
 }
 
-.boot-japanese {
-  font-family: var(--jhk-font-japanese) !important;
-}
-
-.boot-title,
-.boot-subtitle,
-.boot-loading,
-.archive,
-.archive-item,
-.archive-title,
-.archive-status {
-  font-family: var(--jhk-font-mono);
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-  .boot,
-  .boot-loading {
-    animation: none !important;
-  }
-}
-
-#screen-content .home-primary button,
-#screen-content .home-boot .home-actions button,
-#screen-content .home-archive-tools,
-#screen-content .home-archive-tools button,
-#screen-content .archive-title,
-#screen-content .archive-status,
-#screen-content .archive-item,
-#screen-content .archive-item small {
-  font-family: var(--jhk-font-mono) !important;
-}

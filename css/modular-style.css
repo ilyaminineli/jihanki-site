@@ -2,6 +2,12 @@
 :root {
   color-scheme: dark;
 
+  /* CRT logical surface and the measured physical-screen mapping. */
+  --jhk-crt-content-width: 238px;
+  --jhk-crt-content-height: 177px;
+  --jhk-crt-scale-x: 2.307479;
+  --jhk-crt-scale-y: 2.436441;
+
   /* Color primitives */
   --jhk-color-gray-5: #050505;
   --jhk-color-gray-8: #080808;
@@ -331,13 +337,15 @@
   --jhk-focus: var(--jhk-color-gray-235-a-7200);
   --jhk-transparent: transparent;
 
-  /* Typography */
-  --jhk-font-mono: "VT323", "Courier New", monospace;
-  --jhk-font-display: "Zen Antique", "Yu Mincho", "Hiragino Mincho ProN", serif;
-  --jhk-font-body: "Zen Antique", Georgia, "Times New Roman", serif;
-  --jhk-font-japanese: var(--jhk-font-display);
-  --jhk-font-japanese-dot: "DotGothic16", "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
-  --jhk-font-label: var(--jhk-font-mono);
+  /* Typography: VT323 for Latin text, Japanese typefaces for CJK glyphs. */
+  --jhk-font-terminal: "VT323", "Zen Antique", "DotGothic16", "Yu Mincho", "Hiragino Mincho ProN", "Courier New", monospace;
+  --jhk-font-japanese: "Zen Antique", "DotGothic16", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --jhk-font-japanese-dot: "DotGothic16", "Zen Antique", "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+  --jhk-font-reading: "VT323", "Zen Antique", "DotGothic16", "Yu Mincho", "Hiragino Mincho ProN", "Courier New", monospace;
+  --jhk-font-mono: var(--jhk-font-reading);
+  --jhk-font-display: var(--jhk-font-reading);
+  --jhk-font-body: var(--jhk-font-reading);
+  --jhk-font-label: var(--jhk-font-terminal);
   --jhk-font-ui: var(--jhk-font-label);
   --jhk-font-interface: var(--jhk-font-label);
   --jhk-font-meta: 9px/1.4 var(--jhk-font-label);
@@ -366,15 +374,15 @@
   --jhk-export-dark-rule: var(--jhk-color-gray-85);
 }
 
-/* Global type defaults: content uses Zen Antique; controls use the JIHANKI terminal face. */
+/* Global type defaults: English uses VT323; Japanese glyphs fall through to Zen Antique. */
 html,
 body {
-  font-family: var(--jhk-font-body);
+  font-family: var(--jhk-font-reading);
 }
 
 button,
 input,
 select,
 textarea {
-  font-family: var(--jhk-font-ui);
+  font-family: var(--jhk-font-label);
 }
