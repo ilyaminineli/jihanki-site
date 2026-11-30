@@ -5912,3 +5912,13 @@ html.machine-scroll body {
     min-height: 16px;
   }
 }
+
+/* More Views navigation — retained in the active archive stylesheet. */
+.museum-more-nav { display: flex; justify-content: flex-end; margin: 3px 0 11px; }
+.museum-more-nav button { min-height: 44px; padding: 8px 2px; border: 0; background: transparent; color: var(--jhk-text-muted); font: 10px/1.2 var(--jhk-font-ui); letter-spacing: var(--jhk-label-tracking); cursor: pointer; }
+.museum-more-nav button[aria-pressed="true"] { color: #eee; text-decoration: underline; text-underline-offset: 3px; }
+.museum-more-list { display: grid; gap: 0; border-top: 1px solid rgba(255, 255, 255, .16); }
+.museum-more-item { display: grid; gap: 4px; width: 100%; min-height: 58px; padding: 10px 2px; text-align: left; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .16); background: transparent; color: #ddd; cursor: pointer; }
+.museum-more-item strong { font: 500 10px/1.35 var(--jhk-font-ui); letter-spacing: var(--jhk-label-tracking); }
+.museum-more-item span { color: #999; font: 12px/1.45 var(--jhk-font-body); }
+.museum-more-item:hover, .museum-more-item:focus-visible { color: #fff; background: rgba(255, 255, 255, .025); }

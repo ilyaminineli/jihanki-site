@@ -18,7 +18,7 @@
       id: code, code, itemId: item.id, title: item.title || "UNTITLED",
       category: item.machineCategory || item.category || item.type || "archive",
       archiveDate: item.date || "UNDATED", purchasedAt: now.toISOString(),
-      purchasedLabel: now.toLocaleString(), author: item.author || "ARCHIVE",
+      purchasedLabel: now.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }), author: item.author || "ARCHIVE",
       statement: "MEMORY PRESERVED."
     };
     try { const list = all(); list.push(receipt); localStorage.setItem(KEY, JSON.stringify(list.slice(-500))); } catch (_) { }
@@ -45,9 +45,74 @@
     const receipt = get(id); if (!receipt) return false;
     const win = window.open("", "_blank", "width=420,height=680");
     if (!win) { window.alert("Allow pop-ups to print this receipt."); return false; }
-    const tokenStylesheet = esc(new URL("css/modular-style.css", window.location.href).href);
-    win.document.write('<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="' + tokenStylesheet + '"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet"><title>' + esc(receipt.code) + '</title><style>:root{color-scheme:light}body{margin:0;padding:28px;background:var(--jhk-export-page);font:12px/1.5 var(--jhk-font-mono)}.ticket{width:280px;margin:auto;padding:22px 18px;background:var(--jhk-export-white);color:var(--jhk-export-ink-strong);box-shadow:0 2px 12px var(--jhk-export-edge)}.center{text-align:center}.rule{border-top:1px dashed var(--jhk-export-dark-rule);margin:12px 0}.row{margin:9px 0}.row span{display:block;color:var(--jhk-export-muted);font-size:10px}.code{font-size:18px;letter-spacing:1px;text-align:center;margin:14px 0}@media print{body{background:var(--jhk-export-white);padding:0}.ticket{box-shadow:none}}</style></head><body><main class="ticket"><div class="center">自販機<br><b>JIHANKI</b><br>MEMORY ARCHIVE</div><div class="rule"></div><div class="center">PURCHASE RECEIPT</div><div class="row"><span>ITEM</span><b>' + esc(receipt.title) + '</b></div><div class="row"><span>CATEGORY</span>' + esc(receipt.category) + '</div><div class="row"><span>ARCHIVE DATE</span>' + esc(receipt.archiveDate) + '</div><div class="row"><span>TRANSACTION</span>' + esc(receipt.purchasedLabel) + '</div><div class="row"><span>ARCHIVE CODE</span></div><div class="code">' + esc(receipt.code) + '</div><div class="rule"></div><div class="center">' + esc(receipt.statement) + '</div></main><script>window.addEventListener("load",()=>window.print())<\/script></body></html>');
-    win.document.close();
+    const doc = win.document;
+    doc.documentElement.lang = "en";
+    doc.title = receipt.code;
+    const charset = doc.createElement("meta");
+    charset.setAttribute("charset", "utf-8");
+    doc.head.appendChild(charset);
+    const tokenStylesheet = doc.createElement("link");
+    tokenStylesheet.rel = "stylesheet";
+    tokenStylesheet.href = new URL("css/modular-style.css", window.location.href).href;
+    doc.head.appendChild(tokenStylesheet);
+    const fontPreconnect = doc.createElement("link");
+    fontPreconnect.rel = "preconnect";
+    fontPreconnect.href = "https://fonts.googleapis.com";
+    doc.head.appendChild(fontPreconnect);
+    const fontFilePreconnect = doc.createElement("link");
+    fontFilePreconnect.rel = "preconnect";
+    fontFilePreconnect.href = "https://fonts.gstatic.com";
+    fontFilePreconnect.crossOrigin = "anonymous";
+    doc.head.appendChild(fontFilePreconnect);
+    const fontStylesheet = doc.createElement("link");
+    fontStylesheet.rel = "stylesheet";
+    fontStylesheet.href = "https://fonts.googleapis.com/css2?family=VT323&display=swap";
+    doc.head.appendChild(fontStylesheet);
+    const printStyles = doc.createElement("style");
+    printStyles.textContent = [
+      ":root{color-scheme:light}",
+      "body{margin:0;padding:28px;background:var(--jhk-export-page);font:12px/1.5 var(--jhk-font-mono)}",
+      ".ticket{width:280px;margin:auto;padding:22px 18px;background:var(--jhk-export-white);color:var(--jhk-export-ink-strong);box-shadow:0 2px 12px var(--jhk-export-edge)}",
+      ".center{text-align:center}",
+      ".rule{border-top:1px dashed var(--jhk-export-dark-rule);margin:12px 0}",
+      ".row{margin:9px 0}",
+      ".row span{display:block;color:var(--jhk-export-muted);font-size:10px}",
+      ".code{font-size:18px;letter-spacing:1px;text-align:center;margin:14px 0}",
+      "@media print{body{background:var(--jhk-export-white);padding:0}.ticket{box-shadow:none}}"
+    ].join("");
+    doc.head.appendChild(printStyles);
+    const ticket = doc.createElement("main");
+    ticket.className = "ticket";
+    doc.body.appendChild(ticket);
+    const heading = doc.createElement("div");
+    heading.className = "center";
+    heading.appendChild(doc.createTextNode("自販機"));
+    heading.appendChild(doc.createElement("br"));
+    const brand = doc.createElement("b");
+    brand.textContent = "JIHANKI";
+    heading.appendChild(brand);
+    heading.appendChild(doc.createElement("br"));
+    heading.appendChild(doc.createTextNode("MEMORY ARCHIVE"));
+    ticket.appendChild(heading);
+    const addRule = () => { const rule = doc.createElement("div"); rule.className = "rule"; ticket.appendChild(rule); };
+    const addRow = (label, value, emphasize) => {
+      const row = doc.createElement("div"); row.className = "row";
+      const labelNode = doc.createElement("span"); labelNode.textContent = label; row.appendChild(labelNode);
+      if (value !== undefined) { const valueNode = doc.createElement(emphasize ? "b" : "span"); valueNode.textContent = String(value); row.appendChild(valueNode); }
+      ticket.appendChild(row);
+    };
+    addRule();
+    const receiptHeading = doc.createElement("div"); receiptHeading.className = "center"; receiptHeading.textContent = "PURCHASE RECEIPT"; ticket.appendChild(receiptHeading);
+    addRow("ITEM", receipt.title, true);
+    addRow("CATEGORY", receipt.category, false);
+    addRow("ARCHIVE DATE", receipt.archiveDate, false);
+    addRow("TRANSACTION", receipt.purchasedLabel, false);
+    addRow("ARCHIVE CODE");
+    const code = doc.createElement("div"); code.className = "code"; code.textContent = receipt.code; ticket.appendChild(code);
+    addRule();
+    const statement = doc.createElement("div"); statement.className = "center"; statement.textContent = receipt.statement; ticket.appendChild(statement);
+    const printWhenReady = () => win.requestAnimationFrame(() => win.print());
+    if (doc.fonts?.ready) doc.fonts.ready.then(printWhenReady, printWhenReady); else printWhenReady();
     window.JIHANKI_EVENTS?.record("receipt-print-dialog-opened", { code: receipt.code });
     window.dispatchEvent(new CustomEvent("jihanki:receipt-printed", { detail: { receiptCode: receipt.code } }));
     return true;

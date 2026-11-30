@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - "data/**"
+      - "assets/**"
+      - "media/**"
       - "*.md"
       - "**/*.md"
       - "**/*.txt"
@@ -40,10 +42,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -51,7 +53,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for source in js/*.js sw.js scripts/*.mjs; do
+          for source in js/*.js projects/aokigahara/*.js sw.js scripts/*.mjs; do
             node --check "$source"
           done
 
@@ -64,9 +66,3 @@ jobs:
       - name: Validate interface hierarchy and shell geometry
         run: node scripts/validate-interface.mjs
 
-      - name: Check source files for syntax errors
-        shell: bash
-        run: |
-          set -euo pipefail
-          node --check js/machine.js
-          node --check scripts/validate-interface.mjs

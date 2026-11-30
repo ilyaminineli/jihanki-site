@@ -1,3 +1,32 @@
+# Video and performance archive
+
+The authoritative catalogue titles, IDs and file assignments are maintained in `data/archive.js`. This file preserves supplemental descriptions; it is not a separate runtime catalogue.
+
+## Main video records
+
+| File | Catalogue ID | Title |
+| --- | --- | --- |
+| `山は覚えている｜The Mountain Remembers｜MV.mp4` | `mountain-remembers-mv` | 山は覚えている / The Mountain Remembers |
+| `富士山六大妖怪　(saikoneon　動画).mp4` | `fuji-six-yokai-video` | 富士山六大妖怪 / The Six Great Yōkai of Fuji |
+| `Endless_road_MV_Taki_Iirai.mp4` | `endless-road` | Endless Road |
+| `Gonshan.mp4` | `gonshan` | GONSHAN — 彼岸花 / Higanbana |
+| `Tunnel.mp4` | `tunnel` | TUNNEL — UNO-MISAKI |
+| `Hotaru.mp4` | `hotaru` | HOTARU |
+| `Shiki.mp4` | `shiki` | SHIKI |
+
+## Performance records
+
+| File | Catalogue ID | Current catalogue note |
+| --- | --- | --- |
+| `julia_dances/julia_dance_1.mp4` | `dance-1` | Performance fragment 01; individual location and context are not yet assigned. |
+| `julia_dances/julia_dance_2.mp4` | `dance-2` | Takismana performing inside Kadoya Shoten in Nagahama. |
+| `julia_dances/julia_dance_3.mp4` | `dance-3` | Performance fragment 03; individual location and context are not yet assigned. |
+| `julia_dances/julia_dance_4.mp4` | `dance-4` | Performance fragment 04; individual location and context are not yet assigned. |
+
+The four performance fragments are catalogue entries under the PERFORMANCE selector, separate from the seven main VIDEO records.
+
+## Supplemental work descriptions
+
 1. 富士山を取り巻く風景を、音と映像で辿る旅。
 
 道路、森、神社、トンネル、湖、自動販売機。
@@ -111,7 +140,10 @@ Hotaru is a conceptual audiovisual exploration that combines the aesthetics of l
 Music and lyrics: Takismana (Yulia Baranyuk)
 Video: Takismana (Yulia Baranyuk)—dance, editing
 Varvara Andreeva—cinematographer
-
 6. Shiki
 
-Shiki
+A Takismana audiovisual work preserved in the JIHANKI video archive. Further production details are not specified in the repository notes.
+
+7. Endless Road
+
+A journey-based music video built from Japan-trip footage. The catalogue credits Akane Iirai and Takismana as voices.

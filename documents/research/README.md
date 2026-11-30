@@ -4,10 +4,12 @@ Research material is moved into the structured archive when it describes a durab
 
 ## Structured concepts and project content
 
-- **Archive Rotation** — retained as `archive-rotation` in `data/documents.json`. The note is a creative concept. Its date-based visitor prototype was retired in M73 and must not be interpreted as an active runtime instruction.
+- **Archive Rotation** — retained as `archive-rotation` in `data/documents.json`. The note is a creative concept. Its date-based visitor prototype was retired; it is not an active runtime instruction.
 
 ## Photo evidence
 
-Individual photo descriptions, identified locations, unresolved details, catalogue IDs and curated relationships are maintained in `data/archive.js`, `js/geography.js` and `js/relationships.js`.
+Individual photo descriptions, identified locations, unresolved details, catalogue IDs and curated relationships are maintained in `data/archive.js`, `js/geography.js` and `js/relationships.js.
 
-Photo identification batch provenance and 18 external corroboration citations are now structured in `data/documents.json` as `photo-identification-evidence`. Each external source is attached to a claim and the relevant photo-record IDs. The document preserves the warning that citations corroborate a catalogue identification but do not establish an exact camera position. Research claims must retain the exact source, scope and uncertainty.
+The current internal-only `photo-identification-evidence` document in `data/documents.json` contains one claim about photographs `photo-179` and `photo-180` from the 15 August 2026 Nagahama Furusato Festival, supported by two public event references. It is deliberately unlisted and is not a visitor-facing archive entry or a general-purpose register of every photo identification.
+
+Those event references corroborate the named festival and date; they do not establish an exact camera position. Research claims must retain their exact source, scope and uncertainty.

@@ -21,23 +21,43 @@ A photograph does not need a story to be worth keeping. A title, date, place or 
 | Path | Contents |
 | --- | --- |
 | `index.html` | Cabinet, physical hit areas, CRT and archive viewer |
-| `assets/` | Cabinet artwork and geographic references |
-| `data/` | Archive catalogue, structured long-form documents and media manifest |
+| `assets/` | Cabinet artwork, placeholder and geographic reference artwork |
+| `data/archive.js` | Stable visitor-facing catalogue records and media references |
+| `data/documents.json` | Long-form archive documents, project dossiers, claims and citations |
+| `data/media-manifest.json` | Exact inventory of files under `media/` |
 | `media/` | Source photographs, audio, music and video |
-| `js/` | Archive, map, collection, audio and navigation modules |
-| `css/` | Machine shell and view-specific styles |
-| `projects/` | Standalone project dossiers |
-| `documents/notes/` | Travel records and editorial archive notes |
-| `documents/research/` | Intake records, source checks and unresolved identifications |
-| `documents/design/` | Visual principles |
-| `documents/architecture/` | Runtime and machine geometry |
-| `documents/roadmap/` | Milestones and maintenance work |
-| `scripts/` | Integrity and interface checks |
-| `sw.js` | Offline shell and runtime cache |
+| `js/` | Archive, map, collection, audio, relationship and navigation modules |
+| `css/` | Active machine/archive styles and retained view-specific CSS extraction sources |
+| `projects/aokigahara/` | Standalone FUJI SONIC PI / AOKIGAHARA dossier |
+| `documents/research/README.md` | Current research and photo-evidence handling notes |
+| `scripts/` | Media-manifest generation and integrity/interface validators |
+| `.github/workflows/validate-archive.yml` | Automated Node syntax and archive validation |
+| `sw.js` | Offline app-shell and runtime caching |
+
+The previous travel-note, design, architecture and roadmap Markdown folders have been retired. Long-form visitor-facing archive material is stored in `data/documents.json`; remaining Markdown and text files are maintainer documentation or supplemental project/media notes, not runtime archive dependencies.
+
+Only the stylesheets linked by `index.html` or a project page are active. The chronology, collection, map and sound view CSS files are retained as extraction/reference files and are not currently linked into the main page.
 
 ## Structured archive content
 
-Long-form visitor content, creative writing, research claims and source citations are consolidated in `data/documents.json`. Archive records use stable `documentId` references, and full-text search reads the same JSON that powers the document viewer. Markdown remains only while source material is awaiting migration or when it is an editorial or operational document rather than an archive item.
+`data/archive.js` defines catalogue records and their stable IDs. Long-form visitor content, creative writing, research claims, testimony and source citations are stored in `data/documents.json`. Catalogue records open that content through `documentId`, and full-text search indexes the same structured documents.
+
+Historical Markdown source paths and Git blob SHAs may remain in provenance fields for traceability. They are not runtime dependencies.
+
+## Local checks
+
+Run these commands from the repository root:
+
+```sh
+for source in js/*.js projects/aokigahara/*.js sw.js scripts/*.mjs; do
+  node --check "$source"
+done
+node scripts/build-media-manifest.mjs --check
+node scripts/validate-archive.mjs
+node scripts/validate-interface.mjs
+```
+
+After adding, removing or replacing files under `media/`, regenerate the manifest with `node scripts/build-media-manifest.mjs` before committing.
 
 ## Preservation
 
