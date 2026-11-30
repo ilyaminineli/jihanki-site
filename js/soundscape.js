@@ -1,18 +1,31 @@
-/* Live multi-track listening mixer. */
+/* Semi-automatic field mixer for the JIHANKI sound archive. */
 (function () {
   "use strict";
+
+  const AUDIO_EXT = /\.(mp3|wav|ogg|m4a|aac|flac|opus)$/i;
+  const CHANNELS = [
+    { id: "air", label: "AIR", description: "Birds / rain", groups: ["Environment / weather"], enabled: true },
+    { id: "voices", label: "VOICES", description: "Voices / animal traces", groups: ["Voices / animal traces"], enabled: false },
+    { id: "machine", label: "MACHINE", description: "Door / alarms / signals", groups: ["Environment / contact", "Objects / signals"], enabled: true },
+    { id: "tones", label: "TONES", description: "Music box / melodic fragments", groups: ["Musical fragments"], enabled: false }
+  ];
+
+  const runtimes = new WeakMap();
+  const bound = new WeakSet();
 
   const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
   })[char]);
-  const runtimes = new WeakMap();
-  const trackStates = new WeakMap();
 
   function tracks() {
     return (window.JIHANKI_ARCHIVE || []).filter(item =>
-      ["music", "sound"].includes(item.machineCategory || item.category) &&
-      item.file && /\.(mp3|wav|ogg|m4a|aac|flac|opus)$/i.test(item.file)
+      item && item.type === "audio" && item.category === "sound" &&
+      typeof item.file === "string" && AUDIO_EXT.test(item.file)
     );
+  }
+
+  function itemsFor(channel) {
+    return tracks().filter(item => channel.groups.includes(String(item.group || "")));
   }
 
   function installationRoot(root) {
@@ -22,301 +35,371 @@
   }
 
   function runtime(root) {
-    let value = runtimes.get(root);
-    if (!value) {
-      value = { running: false, generation: 0, active: new Set(), failed: new Set() };
-      runtimes.set(root, value);
+    let state = runtimes.get(root);
+    if (!state) {
+      state = {
+        running: false,
+        generation: 0,
+        active: new Set(),
+        failed: new Set(),
+        channels: new Map()
+      };
+      CHANNELS.forEach(channel => state.channels.set(channel.id, {
+        order: [],
+        index: 0,
+        currentId: null,
+        lastId: null,
+        generation: 0
+      }));
+      runtimes.set(root, state);
     }
-    return value;
+    return state;
   }
 
-  function trackState(audio) {
-    let value = trackStates.get(audio);
-    if (!value) {
-      value = { generation: 0 };
-      trackStates.set(audio, value);
+  function channelElement(root, id) {
+    return installationRoot(root)?.querySelector('[data-field-channel="' + id + '"]') || null;
+  }
+
+  function enabledChannels(root) {
+    return CHANNELS.filter(channel => channelElement(root, channel.id)?.querySelector("[data-field-enabled]")?.checked);
+  }
+
+  function shuffle(items, lastId) {
+    const result = items.slice();
+    for (let index = result.length - 1; index > 0; index -= 1) {
+      const swap = Math.floor(Math.random() * (index + 1));
+      [result[index], result[swap]] = [result[swap], result[index]];
     }
-    return value;
-  }
-
-  function rows(root) {
-    const scope = installationRoot(root);
-    return [...(scope?.querySelectorAll(".installation-track") || [])];
-  }
-
-  function selectedRows(root) {
-    return rows(root).filter(row => row.querySelector("[data-install-select]")?.checked);
-  }
-
-  function setStatus(root, message) {
-    const target = installationRoot(root)?.querySelector(".installation-status");
-    if (target) target.textContent = message;
-  }
-
-  function updateStatus(root) {
-    root = installationRoot(root);
-    if (!root) return;
-    const state = runtime(root);
-    const selected = selectedRows(root).length;
-    const active = state.active.size;
-    if (!state.running) return;
-    if (!selected) {
-      setStatus(root, "No layers selected. The room is quiet.");
-    } else if (active) {
-      const failed = state.failed.size;
-      setStatus(root, "Playing " + active + " of " + selected + " selected layers" +
-        (failed ? " / " + failed + " FAILED" : ""));
-    } else if (state.failed.size) {
-      setStatus(root, "Playback did not start. Check the audio file and browser permissions.");
-    } else {
-      setStatus(root, "Starting " + selected + " selected layers.");
+    if (result.length > 1 && result[0].id === lastId) {
+      const swap = 1 + Math.floor(Math.random() * (result.length - 1));
+      [result[0], result[swap]] = [result[swap], result[0]];
     }
+    return result;
   }
 
-  function stopTrack(root, row, rewind) {
-    root = installationRoot(root);
-    if (!root) return;
-    const audio = row?.querySelector("audio");
-    if (!audio) return;
-    const meta = trackState(audio);
-    meta.generation += 1;
-    const state = runtime(root);
-    state.active.delete(row.dataset.installTrack);
-    state.failed.delete(row.dataset.installTrack);
-    try { audio.pause(); } catch (_) { }
-    if (rewind !== false) {
-      try { audio.currentTime = 0; } catch (_) { }
-    }
-    row.dataset.installPlaying = "false";
-    const indicator = row.querySelector("[data-install-track-status]");
-    if (indicator) indicator.textContent = "Ready · off";
-  }
-
-  async function playTrack(root, row, runGeneration, rewind) {
-    const state = runtime(root);
-    const selector = row.querySelector("[data-install-select]");
-    const audio = row.querySelector("audio");
-    if (!selector?.checked || !audio || !state.running || state.generation !== runGeneration) {
-      stopTrack(root, row, true);
-      updateStatus(root);
-      return false;
-    }
-
-    const meta = trackState(audio);
-    const token = ++meta.generation;
-    const volume = row.querySelector("[data-install-volume]");
-    const loop = row.querySelector("[data-install-loop]");
-    audio.loop = !!loop?.checked;
-    audio.volume = Math.max(0, Math.min(100, Number(volume?.value ?? 35))) / 100;
-    if (rewind !== false) {
-      try { audio.currentTime = 0; } catch (_) { }
-    }
-
-    row.dataset.installPlaying = "pending";
-    const indicator = row.querySelector("[data-install-track-status]");
-    if (indicator) indicator.textContent = "STARTING…";
-
-    try {
-      const promise = audio.play();
-      if (promise && typeof promise.then === "function") await promise;
-      // A stale play promise must never pause a newer play attempt on this same element.
-      if (meta.generation !== token) return false;
-      if (!state.running || state.generation !== runGeneration || !selector.checked) {
-        try { audio.pause(); } catch (_) { }
-        return false;
-      }
-      state.failed.delete(row.dataset.installTrack);
-      state.active.add(row.dataset.installTrack);
-      row.dataset.installPlaying = "true";
-      if (indicator) indicator.textContent = "Playing";
-      updateStatus(root);
-      return true;
-    } catch (error) {
-      if (meta.generation !== token || state.generation !== runGeneration) return false;
-      state.active.delete(row.dataset.installTrack);
-      state.failed.add(row.dataset.installTrack);
-      row.dataset.installPlaying = "false";
-      if (indicator) indicator.textContent = "Unavailable";
-      updateStatus(root);
-      return false;
-    }
-  }
-
-  function bind(root) {
-    bindSuite(root);
-    root = installationRoot(root);
-    if (!root) return;
-    rows(root).forEach(row => {
-      const audio = row.querySelector("audio");
-      if (!audio || audio.dataset.installBound === "true") return;
-      audio.dataset.installBound = "true";
-      audio.addEventListener("ended", () => {
-        const state = runtime(root);
-        state.active.delete(row.dataset.installTrack);
-        row.dataset.installPlaying = "false";
-        const indicator = row.querySelector("[data-install-track-status]");
-        if (indicator) indicator.textContent = "Ended";
-        updateStatus(root);
-      });
-      audio.addEventListener("error", () => {
-        const state = runtime(root);
-        state.active.delete(row.dataset.installTrack);
-        state.failed.add(row.dataset.installTrack);
-        row.dataset.installPlaying = "false";
-        const indicator = row.querySelector("[data-install-track-status]");
-        if (indicator) indicator.textContent = "File error";
-        updateStatus(root);
-      });
-    });
-  }
-
-  function renderInstallation() {
-    const list = tracks();
-    const initialMix = list.filter(item => item.group !== "AOKIGAHARA / PENTALOGY").slice(0, Math.min(3, list.length));
-    const selected = new Set(initialMix.map(item => item.id));
-    return '<section class="sound-installation">' +
-      '<h2>Build a mix</h2>' +
-      '<p class="sound-lab-explainer">Choose the sounds you want to hear, then start the mix. Nothing is uploaded.</p>' +
-      '<div class="installation-tracks">' +
-      list.map((item, index) =>
-        '<article class="installation-track" data-install-track="' + esc(item.id) + '" data-install-playing="false">' +
-        '<label class="installation-select"><input type="checkbox" data-install-select value="' + esc(item.id) + '" ' +
-        (selected.has(item.id) ? "checked" : "") + '><span class="installation-track-copy"><strong>' + esc(item.title) + '</strong>' +
-        '<small>' + esc(String(item.machineCategory || item.category || "Sound").replace(/[-_]/g, " ")) + ' · ' + esc(item.date || "Undated") + '</small></span>' +
-        '<span class="installation-index">' + String(index + 1).padStart(2, "0") + '</span></label>' +
-        '<div class="installation-track-controls">' +
-        '<label class="installation-volume">Level <input type="range" min="0" max="100" value="35" data-install-volume aria-label="Volume for ' + esc(item.title) + '"></label>' +
-        '<label class="installation-loop"><input type="checkbox" data-install-loop checked> Loop</label>' +
-        '<small class="installation-track-status" data-install-track-status>READY / OFF</small>' +
-        '</div><audio preload="none" src="' + esc(item.file) + '" hidden></audio></article>'
-      ).join("") +
-      '</div><div class="installation-transport"><div class="installation-actions">' +
-      '<button type="button" data-install-action="start">Start mix</button>' +
-      '<button type="button" data-install-action="stop">Stop</button>' +
-      '</div><div class="installation-status" role="status" aria-live="polite">Select layers to begin.</div></div></section>';
+  function channelMarkup(channel) {
+    const count = itemsFor(channel).length;
+    return '<article class="field-source" data-field-channel="' + channel.id + '">' +
+      '<label class="field-source-toggle">' +
+      '<input type="checkbox" data-field-enabled aria-label="Include ' + esc(channel.label) + ' source"' +
+      (channel.enabled ? " checked" : "") + '>' +
+      '<span class="field-source-switch" aria-hidden="true"></span>' +
+      '<span class="field-source-heading"><strong>' + esc(channel.label) + '</strong>' +
+      '<small>' + esc(channel.description) + '</small></span></label>' +
+      '<div class="field-source-detail">' +
+      '<label class="field-source-level"><span>LEVEL</span>' +
+      '<input type="range" min="0" max="100" value="28" data-field-volume aria-label="' + esc(channel.label) + ' source level">' +
+      '<output data-field-level>28%</output></label>' +
+      '<span class="field-source-current" data-field-current>' + count + ' RECORDINGS / AUTO</span>' +
+      '</div><audio data-field-audio preload="none" hidden></audio></article>';
   }
 
   function render() {
-    const mix = renderInstallation();
+    const count = tracks().length;
     const archive = window.JIHANKI_LISTENING_ROOM?.render() ||
-      '<section class="listening-room"><p>Archive listening is unavailable.</p></section>';
-    return '<section class="sound-suite" data-sound-suite data-sound-mode="mix">' +
-      '<div class="sound-suite-tabs" role="tablist" aria-label="Sound Lab modes">' +
-      '<button type="button" role="tab" id="sound-suite-tab-mix" aria-controls="sound-suite-panel-mix" aria-selected="true" aria-pressed="true" data-sound-suite-mode="mix">Live mix</button>' +
-      '<button type="button" role="tab" id="sound-suite-tab-archive" aria-controls="sound-suite-panel-archive" aria-selected="false" aria-pressed="false" data-sound-suite-mode="archive">Archive listening</button>' +
+      '<section class="listening-room"><p>Archive Listening is unavailable.</p></section>';
+    return '<div class="sound-suite">' +
+      '<section class="sound-installation" aria-labelledby="sound-lab-heading">' +
+      '<header class="sound-section-heading">' +
+      '<span class="sound-section-kicker">SOUND LAB / FIELD MIX</span>' +
+      '<h2 id="sound-lab-heading">Field mix</h2>' +
+      '<p class="sound-lab-explainer">Choose a few kinds of sound. JIHANKI selects the recordings and lets each source move through its own shuffled sequence.</p>' +
+      '</header>' +
+      '<section class="field-mix" aria-label="Automatic field mix">' +
+      '<div class="field-mix-head"><span>FIELD SOURCES</span><span>' + count + ' RECORDINGS</span></div>' +
+      '<div class="field-source-grid">' + CHANNELS.map(channelMarkup).join("") + '</div>' +
+      '<div class="field-mix-actions">' +
+      '<button type="button" data-install-action="start">MAKE A MIX</button>' +
+      '<button type="button" data-install-action="stop" disabled>STOP</button>' +
       '</div>' +
-      '<div class="sound-suite-panel" id="sound-suite-panel-mix" role="tabpanel" aria-labelledby="sound-suite-tab-mix" data-sound-suite-panel="mix">' + mix + '</div>' +
-      '<div class="sound-suite-panel" id="sound-suite-panel-archive" role="tabpanel" aria-labelledby="sound-suite-tab-archive" data-sound-suite-panel="archive" hidden>' + archive + '</div>' +
-      '</section>';
+      '<p class="field-mix-status" data-install-status role="status" aria-live="polite">AIR and MACHINE are ready. Add or remove source families, then make a mix.</p>' +
+      '</section>' +
+      '</section>' +
+      archive +
+      '</div>';
   }
 
-  const suiteBindings = new WeakSet();
-  function bindSuite(root) {
-    const suite = root?.matches?.(".sound-suite") ? root : root?.querySelector?.(".sound-suite");
-    if (!suite || suiteBindings.has(suite)) return;
-    suiteBindings.add(suite);
-    suite.addEventListener("click", event => {
-      const tab = event.target.closest?.("[data-sound-suite-mode]");
-      if (!tab || !suite.contains(tab)) return;
-      const mode = tab.dataset.soundSuiteMode;
-      if (!["mix", "archive"].includes(mode) || suite.dataset.soundMode === mode) return;
-
-      // The two modes share one player surface. Never let a hidden mode keep sounding.
-      stop(suite, true);
-      window.JIHANKI_LISTENING_ROOM?.stop(suite, true);
-
-      suite.dataset.soundMode = mode;
-      suite.querySelectorAll("[data-sound-suite-mode]").forEach(button => {
-        const selected = button.dataset.soundSuiteMode === mode;
-        button.setAttribute("aria-selected", String(selected));
-        button.setAttribute("aria-pressed", String(selected));
-      });
-      suite.querySelectorAll("[data-sound-suite-panel]").forEach(panel => {
-        panel.hidden = panel.dataset.soundSuitePanel !== mode;
-      });
-    });
+  function setStatus(root, message) {
+    const target = installationRoot(root)?.querySelector("[data-install-status]");
+    if (target) target.textContent = message;
   }
 
-  async function start(root) {
-    root = installationRoot(root);
-    if (!root) return 0;
-    const state = runtime(root);
+  function setCurrent(root, id, message) {
+    const target = channelElement(root, id)?.querySelector("[data-field-current]");
+    if (target) target.textContent = message;
+  }
+
+  function updateControls(root) {
+    const scope = installationRoot(root);
+    if (!scope) return;
+    const state = runtime(scope);
+    const startButton = scope.querySelector('[data-install-action="start"]');
+    const stopButton = scope.querySelector('[data-install-action="stop"]');
+    if (startButton) {
+      startButton.disabled = state.running || enabledChannels(scope).length === 0;
+      startButton.textContent = state.running ? "MIX RUNNING" : "MAKE A MIX";
+    }
+    if (stopButton) stopButton.disabled = !state.running;
+  }
+
+  function setChannelVolume(root, id) {
+    const channel = channelElement(root, id);
+    const audio = channel?.querySelector("[data-field-audio]");
+    const input = channel?.querySelector("[data-field-volume]");
+    const output = channel?.querySelector("[data-field-level]");
+    if (!channel || !input) return;
+    const value = Math.max(0, Math.min(100, Number(input.value)));
+    if (audio) audio.volume = value / 100;
+    if (output) output.textContent = Math.round(value) + "%";
+  }
+
+  function stopChannel(root, id) {
+    const scope = installationRoot(root);
+    const state = runtime(scope);
+    const channelState = state.channels.get(id);
+    const channel = channelElement(scope, id);
+    const audio = channel?.querySelector("[data-field-audio]");
+    if (!audio || !channelState) return;
+    channelState.generation += 1;
+    try { audio.pause(); audio.currentTime = 0; } catch (_) { }
+    audio.removeAttribute("src");
+    audio.load();
+    state.active.delete(id);
+    state.failed.delete(id);
+    channelState.currentId = null;
+    setCurrent(scope, id, itemsFor(CHANNELS.find(entry => entry.id === id)).length + " RECORDINGS / AUTO");
+  }
+
+  function stop(root, quiet) {
+    const scope = installationRoot(root);
+    if (!scope) return;
+    const state = runtime(scope);
+    state.running = false;
+    state.generation += 1;
+    CHANNELS.forEach(channel => stopChannel(scope, channel.id));
+    updateControls(scope);
+    if (!quiet) setStatus(scope, "Mix stopped.");
+  }
+
+  function updateStatus(root) {
+    const scope = installationRoot(root);
+    if (!scope) return;
+    const state = runtime(scope);
+    const active = state.active.size;
+    const enabled = enabledChannels(scope).length;
+    if (state.failed.size) {
+      setStatus(scope, active
+        ? active + " source families playing. " + state.failed.size + " could not be loaded."
+        : "The selected recordings could not be loaded. Check the source files.");
+    } else if (active) {
+      setStatus(scope, "Playing " + active + " of " + enabled + " selected source families.");
+    } else if (state.running) {
+      setStatus(scope, "Starting the selected source families.");
+    } else {
+      setStatus(scope, enabled + (enabled === 1 ? " source family ready." : " source families ready."));
+    }
+  }
+
+  function advance(root, channelId, generation) {
+    const scope = installationRoot(root);
+    const state = runtime(scope);
+    const channel = CHANNELS.find(entry => entry.id === channelId);
+    const channelState = state.channels.get(channelId);
+    const element = channelElement(scope, channelId);
+    const enabled = element?.querySelector("[data-field-enabled]")?.checked;
+    if (!channel || !channelState || !state.running || state.generation !== generation ||
+      channelState.generation !== generation || !enabled) return;
+
+    channelState.index += 1;
+    if (channelState.index >= channelState.order.length) {
+      channelState.order = shuffle(itemsFor(channel), channelState.lastId);
+      channelState.index = 0;
+    }
+    playChannel(scope, channelId, generation);
+  }
+
+  function playChannel(root, channelId, generation) {
+    const scope = installationRoot(root);
+    const state = runtime(scope);
+    const channel = CHANNELS.find(entry => entry.id === channelId);
+    const channelState = state.channels.get(channelId);
+    const element = channelElement(scope, channelId);
+    const audio = element?.querySelector("[data-field-audio]");
+    const enabled = element?.querySelector("[data-field-enabled]")?.checked;
+    if (!channel || !channelState || !audio || !state.running ||
+      state.generation !== generation || channelState.generation !== generation || !enabled) return false;
+
+    const item = channelState.order[channelState.index];
+    if (!item) {
+      state.failed.add(channelId);
+      setCurrent(scope, channelId, "NO RECORDING AVAILABLE");
+      updateStatus(scope);
+      return false;
+    }
+
+    const level = element.querySelector("[data-field-volume]");
+    audio.volume = Math.max(0, Math.min(100, Number(level?.value ?? 28))) / 100;
+    audio.loop = false;
+    audio.src = item.file;
+    channelState.currentId = item.id;
+    channelState.lastId = item.id;
+    setCurrent(scope, channelId, item.title || "UNTITLED RECORDING");
+
+    try {
+      const promise = audio.play();
+      if (promise && typeof promise.then === "function") {
+        promise.then(() => {
+          if (state.generation !== generation || channelState.generation !== generation ||
+            channelState.currentId !== item.id || !state.running) return;
+          state.failed.delete(channelId);
+          state.active.add(channelId);
+          updateStatus(scope);
+        }).catch(() => {
+          if (state.generation !== generation || channelState.generation !== generation ||
+            channelState.currentId !== item.id || !state.running) return;
+          state.active.delete(channelId);
+          state.failed.add(channelId);
+          setCurrent(scope, channelId, "SOURCE UNAVAILABLE");
+          updateStatus(scope);
+        });
+      } else {
+        state.active.add(channelId);
+        state.failed.delete(channelId);
+        updateStatus(scope);
+      }
+    } catch (_) {
+      state.active.delete(channelId);
+      state.failed.add(channelId);
+      setCurrent(scope, channelId, "SOURCE UNAVAILABLE");
+      updateStatus(scope);
+    }
+    return true;
+  }
+
+  function start(root) {
+    const scope = installationRoot(root);
+    if (!scope) return 0;
+    const selected = enabledChannels(scope);
+    if (!selected.length) {
+      setStatus(scope, "Choose at least one source family before making a mix.");
+      return 0;
+    }
+
+    window.JIHANKI_LISTENING_ROOM?.stop?.(document, true);
+    stop(scope, true);
+    const state = runtime(scope);
     state.running = true;
     state.generation += 1;
     const generation = state.generation;
     state.active.clear();
     state.failed.clear();
 
-    const allRows = rows(root);
-    allRows.forEach(row => stopTrack(root, row, true));
-    const selected = selectedRows(root);
-    if (!selected.length) {
-      setStatus(root, "Select at least one sound fragment.");
-      return 0;
-    }
-    setStatus(root, "Rebuilding the mix with " + selected.length + " layers.");
-    await Promise.all(selected.map(row => playTrack(root, row, generation, true)));
-    if (state.generation === generation) updateStatus(root);
+    CHANNELS.forEach(channel => {
+      const channelState = state.channels.get(channel.id);
+      channelState.order = [];
+      channelState.index = 0;
+      if (!selected.some(entry => entry.id === channel.id)) return;
+      channelState.order = shuffle(itemsFor(channel), channelState.lastId);
+      channelState.generation = generation;
+      if (!channelState.order.length) {
+        state.failed.add(channel.id);
+        setCurrent(scope, channel.id, "NO RECORDINGS IN THIS SOURCE");
+        return;
+      }
+      playChannel(scope, channel.id, generation);
+    });
+
+    updateControls(scope);
+    updateStatus(scope);
     return state.active.size;
   }
 
-  function setSelection(input) {
-    const row = input?.closest(".installation-track");
-    const root = installationRoot(input?.closest(".sound-installation"));
-    if (!row || !root) return false;
-    const state = runtime(root);
-    if (input.checked && state.running) {
-      playTrack(root, row, state.generation, true);
-    } else {
-      stopTrack(root, row, true);
-      updateStatus(root);
-    }
-    return true;
-  }
+  function bind(root) {
+    const scope = installationRoot(root);
+    if (!scope || bound.has(scope)) return false;
+    bound.add(scope);
+    const state = runtime(scope);
 
-  function setLoop(input) {
-    const row = input?.closest(".installation-track");
-    const audio = row?.querySelector("audio");
-    if (!row || !audio) return false;
-    audio.loop = !!input.checked;
-    return true;
-  }
+    scope.querySelectorAll("[data-field-audio]").forEach(audio => {
+      const channel = audio.closest("[data-field-channel]");
+      const channelId = channel?.dataset.fieldChannel;
+      if (!channelId) return;
+      audio.addEventListener("ended", () => {
+        const channelState = state.channels.get(channelId);
+        if (!state.running || !channelState || !channelState.currentId) return;
+        advance(scope, channelId, channelState.generation);
+      });
+      audio.addEventListener("error", () => {
+        const channelState = state.channels.get(channelId);
+        const enabled = channel?.querySelector("[data-field-enabled]")?.checked;
+        if (!state.running || !enabled || !channelState ||
+          channelState.generation !== state.generation || !channelState.currentId) return;
+        state.active.delete(channelId);
+        state.failed.add(channelId);
+        setCurrent(scope, channelId, "SOURCE ERROR");
+        updateStatus(scope);
+      });
+    });
 
-  function setVolume(input) {
-    const audio = input?.closest(".installation-track")?.querySelector("audio");
-    if (!audio) return false;
-    audio.volume = Math.max(0, Math.min(100, Number(input.value))) / 100;
-    return true;
-  }
+    scope.addEventListener("click", event => {
+      const action = event.target.closest?.("[data-install-action]");
+      if (!action || !scope.contains(action)) return;
+      if (action.dataset.installAction === "start") start(scope);
+      else if (action.dataset.installAction === "stop") stop(scope, false);
+    });
 
-  function stop(root, quiet) {
-    root = installationRoot(root);
-    if (!root) return;
-    const state = runtime(root);
-    state.running = false;
-    state.generation += 1;
-    state.active.clear();
-    state.failed.clear();
-    rows(root).forEach(row => stopTrack(root, row, true));
-    if (!quiet) setStatus(root, "Stopped. The room is quiet.");
+    scope.addEventListener("change", event => {
+      const toggle = event.target.closest?.("[data-field-enabled]");
+      if (!toggle || !scope.contains(toggle)) return;
+      const channel = toggle.closest("[data-field-channel]");
+      const id = channel?.dataset.fieldChannel;
+      if (!id) return;
+      if (state.running) {
+        if (toggle.checked) {
+          const channelConfig = CHANNELS.find(entry => entry.id === id);
+          const channelState = state.channels.get(id);
+          channelState.generation = state.generation;
+          channelState.order = shuffle(itemsFor(channelConfig), channelState.lastId);
+          channelState.index = 0;
+          playChannel(scope, id, state.generation);
+        } else {
+          stopChannel(scope, id);
+          if (!enabledChannels(scope).length) {
+            stop(scope, true);
+            setStatus(scope, "No source families selected. Choose one to make a mix.");
+          }
+        }
+      }
+      updateControls(scope);
+      updateStatus(scope);
+    });
+
+    scope.addEventListener("input", event => {
+      const volume = event.target.closest?.("[data-field-volume]");
+      if (!volume || !scope.contains(volume)) return;
+      const id = volume.closest("[data-field-channel]")?.dataset.fieldChannel;
+      if (id) setChannelVolume(scope, id);
+    });
+
+    window.JIHANKI_AUDIO?.bindMedia(scope);
+    updateControls(scope);
+    return true;
   }
 
   function dispose(root) {
-    root = installationRoot(root);
-    if (root) stop(root, true);
+    stop(root, true);
   }
 
   function getState(root) {
-    root = installationRoot(root);
-    if (!root) return { running: false, selectedIds: [], activeIds: [], failedIds: [] };
-    const state = runtime(root);
+    const scope = installationRoot(root);
+    if (!scope) return { running: false, activeIds: [], failedIds: [] };
+    const state = runtime(scope);
     return {
       running: state.running,
-      selectedIds: selectedRows(root).map(row => row.dataset.installTrack),
       activeIds: [...state.active],
       failedIds: [...state.failed]
     };
   }
 
-  window.JIHANKI_SOUNDSCAPE = { render, bind, start, stop, dispose, setSelection, setLoop, setVolume, getState, tracks };
+  window.JIHANKI_SOUNDSCAPE = { tracks, render, bind, start, stop, dispose, getState };
 })();
