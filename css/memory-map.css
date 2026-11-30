@@ -288,7 +288,7 @@
 .map-trail-card p {
   margin: 0;
   color: var(--jhk-text-muted);
-  font: 10px/1.6 var(--jhk-font-mono);
+  font: 10px/1.6 var(--jhk-font-body);
 }
 
 .map-trail-stops {

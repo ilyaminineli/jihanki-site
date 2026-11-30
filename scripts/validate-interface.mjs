@@ -352,6 +352,18 @@ for (const [selector, label] of [
 }
 requireText(archiveCss, /\.video-artifact-description\s*\{[^}]*var\(--jhk-font-body\)/s,
   "Video descriptions are prose and must use Zen Antique body typography.");
+requireText(archiveCss, /#artifact-body \.artifact-caption\s*\{[^}]*var\(--jhk-font-body\)/s,
+  "Artifact image captions are reading copy and must use Zen Antique.");
+requireText(archiveCss, /\.media-metadata\s*\{[^}]*var\(--jhk-font-label\)/s,
+  "Media metadata must use VT323.");
+requireText(archiveCss, /\.media-load-status\s*\{[^}]*var\(--jhk-font-label\)/s,
+  "Media load status must use VT323.");
+requireText(collectionCss, /\.museum-object-stamp\s*\{[^}]*var\(--jhk-font-label\)/s,
+  "Collection stamps must use VT323.");
+requireText(soundCss, /\.listening-room-intro\s*\{[^}]*var\(--jhk-font-body\)/s,
+  "Listening Room intro is prose and must use Zen Antique.");
+requireText(mapCss, /\.map-trail-card p\s*\{[^}]*var\(--jhk-font-body\)/s,
+  "Map trail descriptions are prose and must use Zen Antique.");
 requireText(archiveCss, /\.markdown-audio-label\s*\{[^}]*var\(--jhk-font-label\)/s,
   "Audio labels must use VT323.");
 requireText(chronologyCss, /\.temporal-now>strong\s*\{[^}]*var\(--jhk-font-label\)/s,

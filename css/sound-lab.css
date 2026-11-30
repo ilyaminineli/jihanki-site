@@ -180,7 +180,7 @@
 
 .installation-track-copy small {
   color: var(--jhk-text-muted);
-  font-size: 8px;
+  font: 8px/1.35 var(--jhk-font-label);
   letter-spacing: .08em;
 }
 
@@ -288,14 +288,14 @@
 .listening-room h2 {
   margin: 0;
   color: var(--jhk-text-strong);
-  font: 400 20px/1.2 var(--jhk-font-mono);
+  font: 400 20px/1.2 var(--jhk-font-label);
   letter-spacing: .1em;
 }
 
 .listening-room-intro {
   margin: 0;
   color: var(--jhk-text-soft);
-  font: 10px/1.65 var(--jhk-font-mono);
+  font: 10px/1.65 var(--jhk-font-body);
 }
 
 .listening-now {

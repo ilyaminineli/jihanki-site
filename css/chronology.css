@@ -63,7 +63,7 @@
 .temporal-section-label,
 .temporal-locality>span {
   color: var(--jhk-text-muted);
-  font: 400 9px/1.4 var(--jhk-font-ui);
+  font: 400 9px/1.4 var(--jhk-font-label);
   letter-spacing: .02em;
 }
 
