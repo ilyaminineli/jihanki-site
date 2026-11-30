@@ -201,7 +201,7 @@ try {
           report("Nagahama event material must remain discoverable through the structured document full-text index.");
         }
 
-  const relationAudit = context.window.JIHANKI_RELATIONSHIPS?.validate?.();
+        const relationAudit = context.window.JIHANKI_RELATIONSHIPS?.validate?.();
   if (relationAudit?.unresolvedSources?.length) {
     report("Relationship source IDs not found: " + relationAudit.unresolvedSources.join(", "));
   }
