@@ -257,7 +257,7 @@
       '<button type="button" data-home-action="collection">COLLECTION / ' + collectionCount + '</button>' +
       '<button type="button" data-home-action="map">MEMORY MAP</button>' +
       '<button type="button" data-home-action="search">SEARCH</button>' +
-      '<button type="button" class="home-audio" data-home-action="audio" data-muted="' + soundMuted + '" aria-label="Toggle background ambience and vending-machine sound effects" aria-pressed="' + (!soundMuted) + '">' + soundLabel + '</button></div>' +
+      '<button type="button" class="home-audio" data-home-action="audio" data-muted="' + soundMuted + '" aria-label="' + (soundMuted ? "Enable" : "Mute") + ' background ambience and vending-machine sounds" aria-pressed="' + (!soundMuted) + '" title="' + (soundMuted ? "Sound off. Activate to enable." : "Sound on. Activate to mute.") + '">' + soundLabel + '</button></div>' +
       '<div class="home-archive-tools"><span></span><button type="button" data-home-action="temporal">CHRONOLOGY</button></div></div>';
     announce("JIHANKI home. Sound Lab, collection, memory map, search and archive chronology. " + collectionCount + " collected works. " + machineLine);
   }
@@ -279,6 +279,7 @@
     applyTransition("OPEN_PANEL", { view: view || "exploration" });
     activeCategory = null;
     window.JIHANKI_AUDIO.setState(state || "browsing");
+    window.JIHANKI_AUDIO.suppressForPanel("artifact-panel", true);
     artifactRenderToken += 1; activeArtifact = null; lastFocusedElement = document.activeElement;
     artifactContent.innerHTML = '<div class="exploration-panel"><div class="exploration-heading"><span></span><h1>' +
       esc(title) + '</h1></div>' + content + '</div>';
@@ -390,6 +391,7 @@
     }
     artifactContent.querySelectorAll("audio,video").forEach(media => { try { media.pause(); } catch (_) { } });
     window.JIHANKI_AUDIO.clearMedia();
+    window.JIHANKI_AUDIO.suppressForPanel("artifact-panel", false);
     activeArtifact = null;
     if (wasOpen) {
       if (!preserveMapReturn && artifactContent.querySelector(".memory-map-panel")) mapReturnContext = null;
@@ -572,6 +574,7 @@
     if (artifact.classList.contains("open")) {
       artifactContent.querySelectorAll("audio,video").forEach(media => { try { media.pause(); } catch (_) { } });
       window.JIHANKI_AUDIO.clearMedia();
+      window.JIHANKI_AUDIO.suppressForPanel("artifact-panel", true);
     } else {
       lastFocusedElement = document.activeElement;
     }
@@ -1149,9 +1152,11 @@
         window.JIHANKI_EVENTS.record("ambient-control", { muted });
         homeAction.dataset.muted = String(muted);
         homeAction.setAttribute("aria-pressed", String(!muted));
+        homeAction.textContent = muted ? "SOUND / OFF" : "SOUND / ON";
+        homeAction.dataset.muted = String(muted);
+        homeAction.setAttribute("aria-pressed", String(!muted));
         homeAction.setAttribute("aria-label", (muted ? "Enable" : "Mute") + " background ambience and vending-machine sounds");
         homeAction.title = muted ? "Sound off. Activate to enable." : "Sound on. Activate to mute.";
-        homeAction.querySelector(".sr-only").textContent = muted ? "SOUND OFF" : "SOUND ON";
         return;
       }
     }
