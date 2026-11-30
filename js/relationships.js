@@ -40,6 +40,11 @@
           "label": "AUGUST ROAD TRIP / SEPARATE VISIT"
         },
         {
+          "id": "photo-22",
+          "kind": "same-shop-separate-visit-context",
+          "label": "SAME SHOP / SEPARATE VISIT"
+        },
+        {
           "id": "mountain-remembers-mv",
           "kind": "audiovisual-account-context",
           "label": "THE MOUNTAIN REMEMBERS"
