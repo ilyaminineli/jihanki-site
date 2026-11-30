@@ -10,7 +10,7 @@
       { id: "daily-2026-07-25", kind: "overview-chapter", label: "25 JULY / UNO-MISAKI TUNNEL" },
       { id: "daily-2026-07-26", kind: "overview-chapter", label: "26 JULY / SHRINES AND RITUALS" },
       { id: "daily-2026-07-27", kind: "overview-chapter", label: "27 JULY / MANYŌSHŪ STONE" },
-      { id: "daily-2026-07-28", kind: "overview-chapter", label: "28 JULY / HAR AJUKU AND MUSIC EXCHANGE" },
+      { id: "daily-2026-07-28", kind: "overview-chapter", label: "28 JULY / HARAJUKU AND MUSIC EXCHANGE" },
       { id: "daily-2026-07-29", kind: "overview-chapter", label: "29 JULY / RYUGU CAVE AND KOYODAI" },
       { id: "daily-2026-07-31", kind: "overview-chapter", label: "31 JULY / GAKUPO BIRTHDAY" },
       { id: "daily-2026-08-01", kind: "overview-chapter", label: "1 AUGUST / MOUNT FUJI" },
