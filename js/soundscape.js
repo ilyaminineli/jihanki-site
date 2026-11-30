@@ -71,6 +71,8 @@
   function render() {
     const list = tracks();
     const groups = groupedTracks();
+    const archive = window.JIHANKI_LISTENING_ROOM?.render() ||
+      '<section class="listening-room"><p>Archive Listening is unavailable.</p></section>';
     return '<div class="sound-suite">' +
       '<section class="sound-installation" aria-labelledby="sound-lab-heading">' +
       '<header class="sound-section-heading">' +
@@ -94,6 +96,7 @@
       '<div class="field-source-groups">' + groups.map(renderGroup).join("") + '</div>' +
       '</section>' +
       '</section>' +
+      archive +
       '</div>';
   }
 
