@@ -1812,7 +1812,7 @@
 .memory-map-panel .map-pan-layer .map-pin-dot-only.map-pin-precision-site {
   width: 9px;
   height: 9px;
-  border-color: rgba(231, 231, 231, .92);
+  border-color: var(--jhk-color-gray-231-a-9200);
 }
 
 .memory-map-panel .map-pan-layer .map-pin-dot-only.map-pin-precision-site span {
@@ -1824,7 +1824,7 @@
 .memory-map-panel .map-pan-layer .map-pin-dot-only.map-pin-precision-locality {
   width: 12px;
   height: 12px;
-  border-color: rgba(195, 195, 195, .82);
+  border-color: var(--jhk-color-gray-195-a-8200);
 }
 
 .memory-map-panel .map-pan-layer .map-pin-dot-only.map-pin-precision-area {
@@ -1858,7 +1858,7 @@
   z-index: 6;
   border-color: var(--jhk-color-gray-244);
   background: var(--jhk-color-gray-24-a-9800);
-  outline: 1px solid rgba(222, 222, 222, .42);
+  outline: 1px solid var(--jhk-color-gray-222-a-4200);
   outline-offset: 3px;
 
 }
@@ -1902,7 +1902,7 @@
   width: 11px;
   height: 11px;
   border: 1px dashed var(--jhk-color-gray-202-a-9000);
-  background: rgba(81, 81, 81, .25);
+  background: var(--jhk-color-gray-81-a-2500);
 }
 
 .memory-map-panel .map-legend .legend-precision-prefecture {
