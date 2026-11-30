@@ -174,7 +174,7 @@ requireText(temporal, /new Intl\.DateTimeFormat\(["']en-GB["'], \{ hour:/,
 
 const crtScaleX = Number.parseFloat(tokenCss.match(/--jhk-crt-scale-x:\s*([\d.]+)/)?.[1] || "NaN");
 const crtScaleY = Number.parseFloat(tokenCss.match(/--jhk-crt-scale-y:\s*([\d.]+)/)?.[1] || "NaN");
-requireText(analogCss, /transform:\s*scale\(var\(--jhk-crt-scale-x\), var\(--jhk-crt-scale-y\)\)/,
+requireText(screenCss, /transform:\s*scale\(var\(--jhk-crt-scale-x\), var\(--jhk-crt-scale-y\)\)/,
   "The CRT scale must consume the shared CSS coordinate tokens.");
 if (!Number.isFinite(crtScaleX) || !Number.isFinite(crtScaleY) || crtScaleX <= 0 || crtScaleY <= 0) {
   issues.push("Shared CRT scale tokens must be positive finite numbers.");
@@ -317,10 +317,13 @@ for (const [token, expected] of [
   requireText(tokenCss, new RegExp(token + ":\\s*" + escaped + "(?:;|\\s)"),
     "Shared CRT geometry token is missing or changed: " + token + ".");
 }
-requireText(analogCss, /#screen-content\s*\{[^}]*width:\s*var\(--jhk-crt-content-width\)[^}]*height:\s*var\(--jhk-crt-content-height\)[^}]*transform:\s*scale\(var\(--jhk-crt-scale-x\),\s*var\(--jhk-crt-scale-y\)\)/s,
-  "The CRT content surface must consume the shared coordinate system.");
-requireText(analogCss, /#screen \.credit-display\s*\{[^}]*transform:\s*scale\(var\(--jhk-crt-scale-x\),\s*var\(--jhk-crt-scale-y\)\)/s,
+requireText(screenCss, /#screen-content\s*\{[^}]*width:\s*var\(--jhk-crt-content-width\)[^}]*height:\s*var\(--jhk-crt-content-height\)[^}]*transform:\s*scale\(var\(--jhk-crt-scale-x\),\s*var\(--jhk-crt-scale-y\)\)/s,
+  "machine-screen.css must own the CRT logical size and transform.");
+requireText(screenCss, /#screen \.credit-display\s*\{[^}]*transform:\s*scale\(var\(--jhk-crt-scale-x\),\s*var\(--jhk-crt-scale-y\)\)/s,
   "The credit display must use the same CRT scale as the content.");
+if (/^#screen-content\s*\{/m.test(analogCss)) {
+  issues.push("jihanki-analog.css must not override the CRT content box or transform.");
+}
 requireText(machine, /getPropertyValue\("--jhk-crt-scale-x"\)/,
   "Machine hit-target calculations must read the shared horizontal CRT scale.");
 requireText(machine, /getPropertyValue\("--jhk-crt-scale-y"\)/,
