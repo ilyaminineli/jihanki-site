@@ -192,6 +192,14 @@ if (/temporal-wordmark|temporal-marquee|@keyframes\s+temporal-marquee/.test(chro
 const chronologyImage = blockFor(chronologyCss, ".temporal-record-media img {");
 if (/filter:\s*grayscale/.test(chronologyImage)) issues.push("Chronology is altering the source photograph's original colour.");
 const artifactMedia = blockFor(archiveCss, "#artifact-body .artifact-media {");
+
+requireText(archiveCss, /\.artifact-relations \.relation-card\s*\{[^}]*display:\s*grid[^}]*grid-template-columns:\s*56px minmax\(0,\s*1fr\) 18px/s,
+  "Curated related records must remain compact horizontal rows.");
+requireText(archiveCss, /\.artifact-relations \.relation-media img,\s*\.archaeology-node \.relation-media img\s*\{[^}]*object-fit:\s*cover/s,
+  "Related-record images must be cropped inside fixed thumbnail frames.");
+requireText(archiveCss, /\.archaeology-node\s*\{[^}]*grid-template-columns:\s*24px 52px minmax\(0,\s*1fr\) 16px/s,
+  "Memory Archaeology thumbnails must remain compact in their list rows.");
+
 if (/filter:\s*grayscale/.test(artifactMedia)) issues.push("Archive artifact images must retain their source colour.");
 
 /* Transitional design boundary: main's established archive-system.css remains authoritative. The separate feature stylesheets are retained for a later extraction pass. */

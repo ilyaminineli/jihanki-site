@@ -389,7 +389,7 @@ const ARCHIVE = {
     {
       "id": "photo-22",
       "title": "Banbutsu Sōzō-bō — Kyoto shop interior",
-      "description": "An interior view of 万物創造房 (Banbutsu Sōzō-bō), the Kyoto shop run by Banbutsu-san and connected to DYNAKYRIS’s diary account of the visit. It is a shop visit, not a museum or nostalgic-toys collection.",
+      "description": "An interior photograph of 万物創造房 (Banbutsu Sōzō-bō), the Kyoto shop run by Banbutsu-san. It is catalogued with the August road-trip record; it is not treated as a photograph of DYNAKYRIS’s separate earlier visit.",
       "date": "2026",
       "type": "image",
       "category": "photo",
@@ -4944,7 +4944,7 @@ const ARCHIVE = {
       "documentId": "dynakyris-japan-corroborations",
       "metadata": {
         "locations": ["Kyoto", "Banbutsu Sōzō-bō", "万物創造房", "Fuji Five Lakes", "Lake Saiko", "Aokigahara"],
-        "related": ["daily-2026-08-road-trip", "photo-22", "mountain-remembers-mv", "voice-takismana", "voice-iirai", "voice-eugene"]
+        "related": ["daily-2026-08-road-trip", "mountain-remembers-mv", "voice-takismana", "voice-iirai", "voice-eugene"]
       }
     },
     {

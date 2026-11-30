@@ -3860,6 +3860,133 @@ html.machine-scroll body {
   border-left: 2px dashed var(--jhk-color-gray-160-a-6000);
 }
 
+/* Related records are secondary references, not full-size hero images. */
+.artifact-relations .relation-card {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 5px 0;
+  padding: 7px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.artifact-relations .relation-card-preview {
+  display: block;
+  width: 56px;
+  height: 68px;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--jhk-color-gray-8);
+}
+
+.artifact-relations .relation-media,
+.archaeology-node .relation-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--jhk-color-gray-8);
+}
+
+.artifact-relations .relation-media img,
+.archaeology-node .relation-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+.artifact-relations .relation-media-empty,
+.archaeology-node .relation-media-empty {
+  display: grid;
+  place-items: center;
+  color: var(--jhk-color-gray-119);
+  font: 8px var(--jhk-font-mono);
+  letter-spacing: .1em;
+}
+
+.artifact-relations .relation-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.artifact-relations .relation-copy small {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.artifact-relations .relation-copy strong {
+  min-width: 0;
+  color: var(--jhk-color-gray-238);
+  font: 11px/1.35 var(--jhk-font-mono);
+  overflow-wrap: anywhere;
+}
+
+.artifact-relations .relation-copy em {
+  color: var(--jhk-color-gray-119);
+  font: normal 8px/1.35 var(--jhk-font-mono);
+  letter-spacing: .04em;
+  overflow-wrap: anywhere;
+}
+
+.artifact-relations .relation-arrow {
+  justify-self: end;
+  color: var(--jhk-color-gray-119);
+  font-size: 11px;
+}
+
+.archaeology-node {
+  grid-template-columns: 24px 52px minmax(0, 1fr) 16px;
+  min-width: 0;
+}
+
+.archaeology-node .relation-media {
+  width: 52px;
+  height: 64px;
+  min-width: 52px;
+}
+
+.archaeology-node-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  .artifact-relations .relation-card {
+    grid-template-columns: 50px minmax(0, 1fr) 14px;
+    gap: 8px;
+    padding: 6px;
+  }
+
+  .artifact-relations .relation-card-preview {
+    width: 50px;
+    height: 60px;
+  }
+
+  .archaeology-node {
+    grid-template-columns: 20px 46px minmax(0, 1fr) 14px;
+    gap: 6px;
+    padding: 7px 6px;
+  }
+
+  .archaeology-node .relation-media {
+    width: 46px;
+    height: 56px;
+    min-width: 46px;
+  }
+}
+
+
 .relation-place-edge {
   display: flex;
   flex-wrap: wrap;

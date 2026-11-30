@@ -4209,7 +4209,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "In Kyoto, Takismana found a Nintendo DS at **万物創造房 (Banbutsu Sōzō-bō)**, the shop run by **Banbutsu-san**. DYNAKYRIS remembers the visit and the exchange of artworks and music."
+              "text": "In Kyoto, Takismana found a Nintendo DS at **万物創造房 (Banbutsu Sōzō-bō)**, the shop run by **Banbutsu-san**. This paragraph records the August road-trip visit. DYNAKYRIS's diary also discusses the shop, but refers to an earlier visit of his own; it is retained as a separate companion account, not as evidence that the two visits were one event. The shop-interior photograph **photo-22** is catalogued with this road-trip record and is not attributed to DYNAKYRIS's earlier visit."
             }
           ]
         },
@@ -4503,7 +4503,6 @@
       "recordIds": [
         "dynakyris-japan-corroborations",
         "daily-2026-08-road-trip",
-        "photo-22",
         "mountain-remembers-mv",
         "voice-takismana",
         "voice-iirai",
@@ -4523,7 +4522,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "DYNAKYRIS describes visiting **万物創造房 (Banbutsu Sōzō-bō)**, the Kyoto shop run by **Banbutsu-san**. He recalls its unusual combination of retail and domestic space, compares it with an earlier visit of his own, and describes his personal connection with Banbutsu-san."
+              "text": "DYNAKYRIS's diary account discusses **万物創造房 (Banbutsu Sōzō-bō)**, the Kyoto shop run by **Banbutsu-san**, including its unusual combination of retail and domestic space and his personal connection with Banbutsu-san. The account also refers to an earlier visit of his own. That earlier visit is distinct from the August road-trip visit documented elsewhere in this archive; the two are not merged into a single event."
             },
             {
               "type": "paragraph",
@@ -4547,7 +4546,8 @@
         }
       ],
       "notes": [
-        "The entries below preserve DYNAKYRIS’s perspective alongside the main journey chronology. They are edited English summaries of diary entries, not verbatim quotations. The 13 August and 17 August entries remain separate; archive editorial descriptions are not attributed to DYNAKYRIS."
+        "The entries below preserve DYNAKYRIS’s perspective alongside the main journey chronology. They are edited English summaries of diary entries, not verbatim quotations. The 13 August and 17 August entries remain separate; archive editorial descriptions are not attributed to DYNAKYRIS.",
+        "Attribution correction: DYNAKYRIS's Banbutsu Sōzō-bō account includes a reference to an earlier visit of his own. That visit must remain distinct from the separate August road-trip visit recorded in the current journey archive. The shop photograph photo-22 belongs to the road-trip record and is not direct visual evidence of DYNAKYRIS's earlier visit."
       ],
       "credits": [
         {
@@ -4569,6 +4569,14 @@
           "path": "documents/notes/dynakyris-japan-corroborations-2026-11-27.md",
           "gitBlobSha": "c27283599fd4aa31428d0158482c228ac44a2b47",
           "role": "original companion-diary source for the two edited English summaries; source wording is not quoted verbatim"
+        }
+      ],
+      "testimony": [
+        {
+          "speaker": "DYNAKYRIS",
+          "text": "The screenshot that you showed from the screenshot that you gave earlier, it was weird. It was just weird in the sense that GPT seems to conflate your visit, or rather my visit that I once had with the visit you are currently had or the visit associated with that entry. It’s weird. It’s a very GPT thing. I don’t know. that just seems like, just seems like it might be some kind of error um yeah uh it’s a very it’s very gpt sort of thing",
+          "context": "Reaction to an archive screenshot/result that appeared to merge his earlier visit with the separate visit represented by the current August road-trip entry.",
+          "handling": "Preserved as an attribution correction, not as an additional itinerary detail. Keep the two visit accounts distinct. The road-trip photograph photo-22 and the current journey record must not be attributed to DYNAKYRIS's earlier visit."
         }
       ]
     },

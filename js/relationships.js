@@ -29,7 +29,7 @@
         {
           "id": "dynakyris-japan-corroborations",
           "kind": "companion-diary-context",
-          "label": "DYNAKYRIS / KYOTO AND THE MOUNTAIN REMEMBERS"
+          "label": "SAME SHOP / SEPARATE VISIT ACCOUNTS"
         }
       ],
     
@@ -37,12 +37,7 @@
         {
           "id": "daily-2026-08-road-trip",
           "kind": "companion-diary-context",
-          "label": "KYOTO / 13 AUGUST"
-        },
-        {
-          "id": "photo-22",
-          "kind": "shop-interior-photograph",
-          "label": "BANBUTSU SŌZŌ-BŌ"
+          "label": "AUGUST ROAD TRIP / SEPARATE VISIT"
         },
         {
           "id": "mountain-remembers-mv",
