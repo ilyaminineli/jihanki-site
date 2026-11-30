@@ -142,12 +142,12 @@
 
 
 .installation-track[data-install-playing="true"] {
-  border-color: rgba(255, 255, 255, .65);
+  border-color: var(--jhk-color-gray-255-a-6500);
   background: var(--jhk-color-gray-21);
 }
 
 .installation-track[data-install-playing="pending"] {
-  border-color: rgba(255, 255, 255, .35);
+  border-color: var(--jhk-color-gray-255-a-3500);
 }
 
 .installation-select {
@@ -196,7 +196,7 @@
   flex-wrap: wrap;
   gap: 8px 12px;
   padding: 7px 0 0 32px;
-  border-top: 1px solid rgba(255, 255, 255, .08);
+  border-top: 1px solid var(--jhk-line-soft);
 }
 
 .installation-volume,
@@ -230,7 +230,7 @@
   bottom: 0;
   z-index: 3;
   padding: 10px 0 3px;
-  background: linear-gradient(180deg, rgba(8, 8, 8, 0), var(--jhk-screen) 20%);
+  background: linear-gradient(180deg, var(--jhk-transparent), var(--jhk-screen) 20%);
 }
 
 .installation-actions {
@@ -242,7 +242,7 @@
 .installation-actions button {
   min-height: 44px;
   padding: 9px;
-  border: 1px solid rgba(255, 255, 255, .35);
+  border: 1px solid var(--jhk-color-gray-255-a-3500);
   background: var(--jhk-color-gray-23);
   color: var(--jhk-text-strong);
 }
@@ -341,9 +341,9 @@
 .listening-room-card-header button {
   min-height: 40px;
   padding: 7px;
-  border: 1px solid rgba(255, 255, 255, .22);
+  border: 1px solid var(--jhk-color-gray-255-a-2200);
   background: var(--jhk-color-gray-21);
-  color: #ccc;
+  color: var(--jhk-color-gray-204);
   font: 8px var(--jhk-font-mono);
   letter-spacing: .06em;
   cursor: pointer;
@@ -408,7 +408,7 @@
 }
 
 .listening-album-note a {
-  color: #ccc;
+  color: var(--jhk-color-gray-204);
   text-decoration: underline;
 }
 
@@ -475,7 +475,7 @@
   width: 100%;
   min-height: 48px;
   padding: 6px;
-  border: 1px solid rgba(255, 255, 255, .08);
+  border: 1px solid var(--jhk-line-soft);
   background: var(--jhk-color-gray-16);
   color: var(--jhk-text-soft);
   text-align: left;
