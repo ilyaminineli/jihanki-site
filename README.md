@@ -37,10 +37,3 @@ My Collection, saved works, shelves and receipts stay in the visitor's browser. 
 `data/archive.js` defines catalogue records and their stable IDs. Long-form visitor content, creative writing, research claims, testimony and source citations are stored in `data/documents.json`. Catalogue records open that content through `documentId`, and full-text search indexes the same structured documents.
 
 **Status:** Experimental and actively maintained.
-
-
-## Sound archive
-
-For a repeatable, evidence-led way to discover and implement links between new material and existing memories, use the [Archive Relationship Discovery Prompt](docs/ARCHIVE_RELATIONSHIP_DISCOVERY_PROMPT.md).
-
-The sound archive preserves source recordings under `media/sound/`. The Eli field recordings are grouped by role: `eli/textures/` for Aokigahara and roadside environments, `eli/fx/` for short field effects, `eli/melodies/` for musical fragments, and `eli/vox/` for the Nagahama Furusato Festival recordings. The four files under `jihanki-sfx/additional/` are the physical transaction cues for coin drop, ticket issue, item removal and pickup-slot closure. Sound Lab mixes field-source families; the 15 August 2026 festival recordings remain a separate event collection rather than being treated as anonymous ambience.
