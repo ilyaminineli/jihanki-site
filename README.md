@@ -12,7 +12,7 @@ The project began during the July 2026 stay of Eli Minin Eli and Takismana at SA
 
 The eight physical selectors open photographs, video, music, sound, UTAU, documents, notes and performances. Search, Chronology and Memory Map provide other ways to find records.
 
-My Collection, saved works, shelves and receipts stay in the visitor's browser. Sound Lab is a separate listening and mixing space.
+My Collection, saved works, shelves and receipts stay in the visitor's browser. Sound Lab is a field-recording mixer; Archive Listening is a separate catalogue for the site's musical works.
 
 ## Repository map
 
