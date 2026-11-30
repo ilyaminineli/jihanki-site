@@ -167,7 +167,7 @@
   max-height: 65vh;
   margin: 16px auto;
   border: 1px solid var(--jhk-color-gray-255-a-1200);
-  filter: grayscale(.2) contrast(.95)
+  filter: none
 }
 
 #artifact-body .artifact-caption {

@@ -28,6 +28,9 @@ const blockFor = (source, selector) => {
 
 const index = read("index.html");
 const shellCss = read("css/machine-shell.css");
+const screenCss = read("css/machine-screen.css");
+const artifactCss = read("css/artifact.css");
+const tokenCss = read("css/modular-style.css");
 const archiveCss = read("css/archive-system.css");
 const analogCss = read("css/jihanki-analog.css");
 const chronologyCss = read("css/chronology.css");
@@ -61,7 +64,7 @@ requireText(cabinet, /left:\s*3px/, "Cabinet X position changed.");
 requireText(cabinet, /top:\s*8px/, "Cabinet Y position changed.");
 requireText(cabinet, /width:\s*899px/, "Cabinet width changed.");
 requireText(cabinet, /height:\s*1646px/, "Cabinet height changed.");
-const screen = blockFor(shellCss, "#screen");
+const screen = blockFor(screenCss, "#screen");
 requireText(screen, /left:\s*176\.91px/, "CRT left coordinate changed.");
 requireText(screen, /top:\s*134\.87px/, "CRT top coordinate changed.");
 requireText(screen, /width:\s*549\.18px/, "CRT width changed.");
@@ -71,42 +74,41 @@ const homeStart = machine.indexOf("function showHome()");
 const homeEnd = machine.indexOf("function showMessage(", homeStart);
 const home = homeStart >= 0 && homeEnd > homeStart ? machine.slice(homeStart, homeEnd) : "";
 requireText(home, /class="home-primary"/, "Primary home navigation is missing.");
+requireText(home, /data-home-action="installation">ENTER SOUND LAB/, "Main home menu must retain its Sound Lab primary action.");
 requireText(home, /class="home-actions"/, "Secondary home actions are missing.");
-requireText(home, /class="home-audio"/, "Home screen sound button is missing.");
-requireText(home, /class="sound-switch-icon"/, "Sound switch icon is missing.");
-requireText(home, /data-muted=/, "Sound switch does not expose its mute state.");
-requireText(home, /aria-pressed=/, "Sound switch has no pressed state.");
+requireText(home, /data-home-action="collection"/, "Collection action is missing from the home row.");
+requireText(home, /data-home-action="map"/, "Memory Map action is missing from the home row.");
+requireText(home, /data-home-action="search"/, "Search action is missing from the home row.");
+requireText(home, /class="home-audio"/, "Home screen sound control is missing.");
+requireText(home, /data-muted=/, "Sound control does not expose its mute state.");
+requireText(home, /aria-pressed=/, "Sound control has no pressed state.");
+requireText(home, /data-home-action="temporal">CHRONOLOGY/, "Chronology action is missing from archive tools.");
 const collectionPosition = home.indexOf('data-home-action="collection"');
+const mapPosition = home.indexOf('data-home-action="map"');
+const searchPosition = home.indexOf('data-home-action="search"');
 const audioPosition = home.indexOf('class="home-audio"');
-const labPosition = home.indexOf('data-home-action="installation"');
-if (!(collectionPosition >= 0 && collectionPosition < audioPosition && audioPosition < labPosition)) {
-  issues.push("Sound switch must sit between My Collection and Sound Lab.");
+const soundLabPosition = home.indexOf('data-home-action="installation"');
+const chronologyPosition = home.indexOf('data-home-action="temporal"');
+if (!(soundLabPosition >= 0 && soundLabPosition < collectionPosition &&
+      collectionPosition < mapPosition && mapPosition < searchPosition &&
+      searchPosition < audioPosition && audioPosition < chronologyPosition)) {
+  issues.push("Home menu destinations must retain the original main order and hierarchy.");
 }
 if (/home-sound-control/.test(home + archiveCss)) {
   issues.push("The old floating CRT sound-control wrapper must be removed.");
 }
-requireText(machine, /homeAction\.dataset\.muted\s*=\s*String\(muted\)/, "Sound click handler does not update the mute state.");
-requireText(machine, /setProperty\(["']--sound-hit-width["']/, "The sound hit width must be recalculated when the machine scales.");
-requireText(machine, /setProperty\(["']--sound-hit-height["']/, "The sound hit height must be recalculated when the machine scales.");
-requireText(machine, /SCREEN_UI_SCALE = Object\.freeze\(\{ x: 2\.307479, y: 2\.436441 \}\)/, "Sound hit calculations must track the fixed inner CRT transform.");
-requireText(machine, /44 \/ \(scale \* SCREEN_UI_SCALE\.x\)/, "Sound hit width must account for both the artboard and inner CRT scale.");
-requireText(machine, /Math\.max\(26, 44 \/ \(scale \* SCREEN_UI_SCALE\.x\)\)/, "Sound hit width must retain its 44px target around the 26px switch.");
-requireText(machine, /44 \/ \(scale \* SCREEN_UI_SCALE\.y\)/, "Sound hit height must account for both the artboard and inner CRT scale.");
-requireText(machine, /Math\.max\(26, 44 \/ \(scale \* SCREEN_UI_SCALE\.y\)\)/, "Sound hit height must retain its 44px target around the 26px switch.");
-
+requireText(machine, /homeAction\.dataset\.muted\s*=\s*String\(muted\)/,
+  "Sound click handler does not update the mute state.");
 const primaryButton = blockFor(archiveCss, ".home-primary button {");
 const soundActions = blockFor(archiveCss, ".home-boot .home-actions {");
-const secondaryButton = blockFor(archiveCss, ".home-boot .home-actions>button:not(.home-audio) {");
-const soundButton = blockFor(archiveCss, ".home-boot .home-actions .home-audio {");
-const soundHitArea = blockFor(archiveCss, ".home-boot .home-actions .home-audio::before {");
-requireText(primaryButton, /height:\s*26px/, "Primary home buttons must remain 26px high.");
-requireText(soundActions, /grid-template-columns:\s*minmax\(0,\s*1fr\)\s*26px\s*minmax\(0,\s*1fr\)/,
-  "Secondary home actions must centre a 26px square sound switch.");
-requireText(secondaryButton, /height:\s*26px/, "Secondary home buttons must match the primary row height.");
-requireText(soundButton, /width:\s*26px/, "Sound tumbler visible width must match the primary controls.");
-requireText(soundButton, /height:\s*26px/, "Sound tumbler visible height must match the primary controls.");
-requireText(soundHitArea, /width:\s*var\(--sound-hit-width, 44px\)/, "Sound hit width must follow the live screen transform.");
-requireText(soundHitArea, /height:\s*var\(--sound-hit-height, 44px\)/, "Sound hit height must follow the live screen transform.");
+const secondaryButton = blockFor(archiveCss, ".home-boot .home-actions button {");
+const soundButton = blockFor(archiveCss, ".home-boot .home-actions button.home-audio {");
+requireText(primaryButton, /min-height:\s*21px/, "Main Sound Lab primary action must retain its original 21px button height.");
+requireText(primaryButton, /width:\s*100%/, "Main Sound Lab primary action must use the full row width.");
+requireText(soundActions, /grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/,
+  "The four secondary home actions must remain in the original four-column row.");
+requireText(secondaryButton, /min-height:\s*20px/, "Secondary home actions must retain their compact 20px height.");
+requireText(soundButton, /min-height:\s*20px/, "The sound toggle must match the compact secondary action row.");
 requireText(audio, /if \(muted \|\| activeMedia\.size > 0\) return 0;/, "Ambient audio must fade to silence while foreground audio or video plays.");
 requireText(audio, /const fade = target === 0 \? 0\.24 : 0\.16;/, "Ambient audio must fade out smoothly and restore gradually.");
 requireText(audio, /media\.addEventListener\("play", \(\) => activeMedia\.add\(media\)\)/, "Foreground playback must activate ambient suppression.");
@@ -212,11 +214,11 @@ if (/\.listening-room-cover\s*\{[^}]*filter:\s*grayscale/.test(soundCss)) {
   issues.push("Listening Room album artwork must preserve source colour.");
 }
 
-const artifactWindow = blockFor(shellCss, ".artifact-window {");
+const artifactWindow = blockFor(artifactCss, ".artifact-window {");
 if (!artifactWindow.includes("100dvh") || !artifactWindow.includes("overscroll-behavior: contain")) {
   issues.push("Artifact viewer must remain bounded by the dynamic viewport and contain its scroll.");
 }
-if (/max-height:\s*9[24]vh/.test(archiveCss)) issues.push("Artifact viewer must not rely on legacy fixed vh sizing on mobile.");
+if (/max-height:\s*9[24]vh/.test(artifactCss)) issues.push("Artifact viewer must not rely on legacy fixed vh sizing on mobile.");
 const mapZoom = blockFor(mapCss, ".memory-map-panel .map-view-controls button {");
 requireText(mapZoom, /min-height:\s*44px/, "Map zoom controls must retain a 44px touch target.");
 requireText(mapZoom, /min-width:\s*44px/, "Map zoom controls must retain a 44px touch target.");
@@ -237,7 +239,7 @@ requireText(machine, /tab === "more"/, "More Views does not have a renderer.");
 for (const selector of [".museum-tabs", ".museum-more-list", ".museum-shelf", ".museum-trail-preview"]) {
   if (!collectionCss.includes(selector)) issues.push("Collection stylesheet is missing " + selector + ".");
 }
-const fonts = analogCss;
+const fonts = analogCss + "\n" + tokenCss;
 requireText(fonts, /family=DotGothic16/, "DotGothic16 font is not loaded.");
 requireText(fonts, /family=Zen\+Antique/, "Zen Antique font is not loaded.");
 requireText(fonts, /family=VT323/, "VT323 font is not loaded.");

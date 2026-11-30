@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=VT323&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Zen+Antique&display=swap");
 
 /* JIHANKI Analog UI System */
 .temporal-archive {
@@ -641,6 +641,7 @@
 }
 
 .map-expedition-return button {
+  min-height: 32px;
   border-color: var(--jhk-line-strong) !important;
   background: var(--jhk-panel) !important;
   color: var(--jhk-text-soft) !important;
