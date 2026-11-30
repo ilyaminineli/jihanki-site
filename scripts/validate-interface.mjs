@@ -33,6 +33,8 @@ const archiveCss = read("css/archive-system.css");
 const analogCss = read("css/jihanki-analog.css");
 const chronologyCss = read("css/chronology.css");
 const soundCss = read("css/sound-lab.css");
+const soundscape = read("js/soundscape.js");
+const listeningRoom = read("js/listening-room.js");
 const mapCss = read("css/memory-map.css");
 const collectionCss = read("css/collection.css");
 const aokigaharaCss = read("css/aokigahara.css");
@@ -87,7 +89,8 @@ requireText(home, /class="boot-japanese">自販機/, "The generated home screen 
 requireText(home, /class="boot-title">JIHANKI/, "The generated home screen must retain its English VT323 wordmark.");
 requireText(home, /class="boot-loading"/, "The generated home screen must retain its CRT status line.");
 requireText(home, /class="home-primary"/, "Primary home navigation is missing.");
-requireText(home, /data-home-action="installation">ENTER SOUND LAB/, "Main home menu must retain its Sound Lab primary action.");
+requireText(home, /data-home-action="map">MEMORY MAP/, "Main home menu must retain Memory Map as its primary action.");
+requireText(home, /data-home-action="installation">SOUND LAB/, "Sound Lab must remain available in the secondary home action row.");
 requireText(home, /class="home-actions"/, "Secondary home actions are missing.");
 requireText(home, /data-home-action="collection"/, "Collection action is missing from the home row.");
 requireText(home, /data-home-action="map"/, "Memory Map action is missing from the home row.");
@@ -110,10 +113,10 @@ const searchPosition = home.indexOf('data-home-action="search"');
 const audioPosition = home.indexOf('class="home-audio"');
 const soundLabPosition = home.indexOf('data-home-action="installation"');
 const chronologyPosition = home.indexOf('data-home-action="temporal"');
-if (!(soundLabPosition >= 0 && soundLabPosition < collectionPosition &&
-  collectionPosition < mapPosition && mapPosition < searchPosition &&
+if (!(mapPosition >= 0 && mapPosition < collectionPosition &&
+  collectionPosition < soundLabPosition && soundLabPosition < searchPosition &&
   searchPosition < audioPosition && audioPosition < chronologyPosition)) {
-  issues.push("Home menu destinations must retain the original main order and hierarchy.");
+  issues.push("Home menu must place Memory Map first and Sound Lab in the secondary action row.");
 }
 if (/home-sound-control/.test(home + archiveCss)) {
   issues.push("The old floating CRT sound-control wrapper must be removed.");
@@ -124,7 +127,7 @@ const primaryButton = blockFor(archiveCss, ".home-primary button {");
 const soundActions = blockFor(archiveCss, ".home-boot .home-actions {");
 const secondaryButton = blockFor(archiveCss, ".home-boot .home-actions button {");
 const soundButton = blockFor(archiveCss, ".home-boot .home-actions button.home-audio {");
-requireText(primaryButton, /min-height:\s*21px/, "Main Sound Lab primary action must retain its original 21px button height.");
+requireText(primaryButton, /min-height:\s*21px/, "Main Memory Map primary action must retain its original 21px button height.");
 requireText(primaryButton, /width:\s*100%/, "Main Sound Lab primary action must use the full row width.");
 requireText(soundActions, /grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/,
   "The four secondary home actions must remain in the original four-column row.");
@@ -229,8 +232,20 @@ requireText(archiveCss, /\.archaeology-node\s*\{[^}]*grid-template-columns:\s*24
 
 if (/filter:\s*grayscale/.test(artifactMedia)) issues.push("Archive artifact images must retain their source colour.");
 
-requireText(soundCss, /@media\s*\(max-width:\s*560px\)[\s\S]*?\.installation-track-controls/, "Sound Lab mixer must retain its narrow-screen layout.");
-requireText(soundCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.installation-track/, "Sound Lab track transitions must respect reduced motion.");
+requireText(soundCss, /@media\s*\(max-width:\s*560px\)[\s\S]*?\.field-mix-actions/, "Field mixer controls must retain their narrow-screen layout.");
+requireText(soundCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.field-source-switch/, "Field source transitions must respect reduced motion.");
+requireText(soundscape, /item\.category === "sound"/, "Sound Lab must use field-recording and sound-fragment sources only.");
+requireText(soundscape, /id: "air"[^}]*enabled: true/, "The field mixer must begin with a usable outdoor source.");
+requireText(soundscape, /id: "machine"[^}]*enabled: true/, "The field mixer must begin with a usable machine source.");
+requireText(soundscape, /id: "voices"[^}]*enabled: false/, "The voice source must remain optional at first launch.");
+requireText(soundscape, /function shuffle\(/, "The field mixer must select recordings automatically.");
+requireText(soundscape, /audio\.addEventListener\("ended"/, "Field sources must advance through their shuffled recordings.");
+requireText(soundscape, /data-field-channel/, "Field mix controls must represent abstract source families.");
+if (/data-install-add|data-install-remove|data-install-select/.test(soundscape)) issues.push("The field mixer must not expose individual sample selection as track rows.");
+if (/sound-suite-tabs|data-sound-suite-mode|Live mix/.test(soundscape)) issues.push("The old tabbed Sound Suite must not return.");
+requireText(listeningRoom, /item\.category === "music"/, "Archive Listening must contain musical works rather than field samples.");
+requireText(listeningRoom, /AOKIGAHARA \/ PENTALOGY/, "Archive Listening must preserve the pentalogy as one album.");
+requireText(listeningRoom, /data-listening-play-work/, "Archive Listening must provide work-level playback.");
 
 const artifactVideo = blockFor(archiveCss, "#artifact-body video.artifact-video {");
 if (/filter:\s*grayscale/.test(artifactVideo)) issues.push("Archive video must retain its source colour.");
@@ -356,12 +371,12 @@ requireText(analogCss, /button,\s*input,\s*select,\s*textarea\s*\{[^}]*font-fami
   "Form controls must retain the terminal typeface.");
 requireText(archiveCss, /\.exploration-heading h1\s*\{[^}]*font-family:\s*var\(--jhk-font-display\)/s,
   "Exploration and Memory Map panel headings must use the display typeface.");
-const soundHeadingRules = [...archiveCss.matchAll(/\.sound-installation h2\s*\{([^}]*)\}/g)];
-if (soundHeadingRules.length < 2 || soundHeadingRules.some((match) => !/var\(--jhk-font-label\)/.test(match[1]))) {
-  issues.push("All legacy Sound Lab heading overrides must use the VT323 label typeface.");
-}
-requireText(archiveCss, /\.sound-lab-explainer\s*\{[^}]*font-family:\s*var\(--jhk-font-body\)\s*!important/s,
-  "Sound Lab explanatory text must preserve the shared body typeface.");
+requireText(soundCss, /\.sound-installation h2\s*\{[^}]*var\(--jhk-font-label\)/s,
+  "Field Mix heading must use the VT323 label typeface.");
+requireText(soundCss, /\.listening-room h2\s*\{[^}]*var\(--jhk-font-label\)/s,
+  "Archive Listening heading must use the VT323 label typeface.");
+requireText(soundCss, /\.sound-lab-explainer\s*\{[^}]*var\(--jhk-font-body\)/s,
+  "Field Mix explanatory text must use the shared body typeface.");
 if (/html,\s*body\s*\{[^}]*font-family\s*:/s.test(shellCss)) {
   issues.push("Machine shell must not override the global page font; modular-style.css owns the root type.");
 }
@@ -406,8 +421,8 @@ if (/(?:font-family|font)\s*:[^;]*(?:system-ui|Arial|Georgia|Times New Roman|Cou
   issues.push("Component styles must use shared JIHANKI font tokens, not local font stacks.");
 }
 const expectedStyleOrder = ["css/modular-style.css", "css/archive-system.css", "css/jihanki-analog.css",
-  "css/machine-shell.css", "css/machine-screen.css", "css/artifact.css", "css/media-record.css", "css/collection.css",
-  "css/chronology.css", "css/memory-map.css", "css/sound-lab.css"].map(href => styleLinks.indexOf(href));
+  "css/machine-shell.css", "css/machine-screen.css", "css/artifact.css", "css/media-record.css",
+  "css/collection.css", "css/chronology.css", "css/memory-map.css", "css/sound-lab.css"].map(href => styleLinks.indexOf(href));
 if (expectedStyleOrder.some((position, index) => position < 0 || (index > 0 && position <= expectedStyleOrder[index - 1]))) {
   issues.push("Legacy CSS layers must load before the extracted component stylesheets.");
 }
@@ -415,10 +430,8 @@ const mapToolbarRules = [...mapCss.matchAll(/\.map-toolbar strong\s*\{([^}]*)\}/
 if (!mapToolbarRules.length || mapToolbarRules.some(match => !/var\(--jhk-font-label\)/.test(match[1]))) {
   issues.push("Memory Network is an English UI label and must use VT323.");
 }
-const soundModuleRules = [...soundCss.matchAll(/\.sound-installation h2\s*\{([^}]*)\}/g)];
-if (!soundModuleRules.length || soundModuleRules.some(match => !/var\(--jhk-font-label\)/.test(match[1]))) {
-  issues.push("Build a mix must use VT323 in the modular Sound Lab stylesheet.");
-}
+requireText(soundCss, /\.field-mix-head\s*\{[^}]*var\(--jhk-font-label\)/s,
+  "Field mixer labels must use VT323 in the modular Sound Lab stylesheet.");
 for (const [selector, label] of [
   [".artifact-section-label", "Artifact section labels"]
 ]) {

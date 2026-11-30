@@ -58,7 +58,7 @@
     const transaction = interactionState.transaction;
     if (!transaction?.receiptCode || !["dispensed", "receipt-download-started", "print-dialog-opened"].includes(transaction.status)) return "";
     const label = transaction.status === "receipt-download-started" ? "RECEIPT DOWNLOAD STARTED" :
-      transaction.status === "print-dialog-opened" ? "PRINT DIALOG OPENED" : "MEMORY DISPENSED / RECEIPT CREATED";
+      transaction.status === "print-dialog-opened" ? "PRINT DIALOG OPENED" : "ITEM DISPENSED / RECEIPT CREATED";
     return '<div class="transaction-confirmation" role="status" aria-live="polite" data-transaction-confirmation>' +
       label + ' / ' + esc(transaction.receiptCode) + '</div>';
   }
@@ -67,7 +67,7 @@
     if (!target) return;
     const transaction = interactionState.transaction;
     target.textContent = (transaction.status === "receipt-download-started" ? "RECEIPT DOWNLOAD STARTED" :
-      transaction.status === "print-dialog-opened" ? "PRINT DIALOG OPENED" : "MEMORY DISPENSED / RECEIPT CREATED") +
+      transaction.status === "print-dialog-opened" ? "PRINT DIALOG OPENED" : "ITEM DISPENSED / RECEIPT CREATED") +
       " / " + transaction.receiptCode;
   }
   function updateCreditDisplay() {
@@ -104,13 +104,13 @@
     if (accepted) {
       title.textContent = "COIN ACCEPTED";
       subtitle.textContent = displayedCredits + " CREDIT" + (displayedCredits === 1 ? "" : "S");
-      footer.textContent = "PICK UP TO DISPENSE A MEMORY";
+      footer.textContent = "PICK UP YOUR ITEM";
       return;
     }
     if (atLimit) {
       title.textContent = "CREDIT LIMIT";
       subtitle.textContent = displayedCredits + " / " + limit + " CREDITS";
-      footer.textContent = "DISPENSE A MEMORY FIRST";
+      footer.textContent = "DISPENSE AN ITEM FIRST";
       return;
     }
 
@@ -118,7 +118,7 @@
     title.textContent = "CREDIT BALANCE";
     subtitle.textContent = displayedCredits + " / " + limit + " CREDITS";
     footer.textContent = displayedCredits > 0
-      ? "PICK UP TO DISPENSE A MEMORY"
+      ? "PICK UP YOUR ITEM"
       : "INSERT A COIN TO CONTINUE";
   }
   function audioStateForView() {
@@ -134,11 +134,11 @@
     let transaction = "";
     if (live && !unavailable && !receipt) {
       const action = credits > 0 ? "purchase-current" : "insert-credit-current";
-      const label = credits > 0 ? "DISPENSE THIS MEMORY · 1 CREDIT" : "INSERT 1 CREDIT";
+      const label = credits > 0 ? "DISPENSE THIS ITEM · 1 CREDIT" : "INSERT 1 CREDIT";
       transaction = '<button type="button" data-action="' + action + '">' + label + '</button>';
     }
     const dossier = item.projectPath
-      ? '<a class="markdown-link" href="' + esc(item.projectPath) + '" target="_blank" rel="noopener noreferrer">OPEN PROJECT DOSSIER</a>'
+      ? '<a class="markdown-link" href="' + esc(item.projectPath) + '" target="_blank" rel="noopener noreferrer">OPEN PROJECT PAGE</a>'
       : "";
     const kept = window.JIHANKI_MUSEUM?.isKept(item.id) || false;
     const shelves = window.JIHANKI_MUSEUM?.shelves() || [];
@@ -183,8 +183,8 @@
     const feedbackInArtifact = source === "artifact" || artifact.classList.contains("open");
     if (credits >= interactionModel.LIMITS.credits) {
       applyTransition("INSERT_CREDIT", { source: source || "physical" });
-      if (feedbackInArtifact) artifactFeedback("CREDIT LIMIT REACHED. DISPENSE A MEMORY FIRST");
-      else showMessage("CREDIT LIMIT", "MAXIMUM 9 CREDITS", "DISPENSE A MEMORY FIRST");
+      if (feedbackInArtifact) artifactFeedback("CREDIT LIMIT REACHED. DISPENSE AN ITEM FIRST");
+      else showMessage("CREDIT LIMIT", "MAXIMUM 9 CREDITS", "DISPENSE AN ITEM FIRST");
       updateArtifactActions();
       window.JIHANKI_EVENTS.record("coin-rejected", { credits, reason: "credit-limit", source: source || "physical" });
       return false;
@@ -195,13 +195,13 @@
     updateCreditDisplay();
     window.JIHANKI_AUDIO.setState("dispensing", 850);
     if (Date.now() < serviceArmedUntil) {
-      if (feedbackInArtifact) artifactFeedback("SERVICE SEQUENCE READY. HOLD MEMORY / PICK UP");
-      else showMessage("SERVICE SEQUENCE READY", "HOLD MEMORY / PICK UP", "INTERNAL SERVICE");
+      if (feedbackInArtifact) artifactFeedback("SERVICE SEQUENCE READY. HOLD / PICK UP");
+      else showMessage("SERVICE SEQUENCE READY", "HOLD / PICK UP", "INTERNAL SERVICE");
     } else if (feedbackInArtifact) {
       artifactFeedback("COIN ACCEPTED / " + credits + " CREDIT" + (credits === 1 ? "" : "S") + " AVAILABLE");
       updateArtifactActions();
     } else {
-      showMessage("COIN ACCEPTED", credits + " CREDIT" + (credits === 1 ? "" : "S"), "PICK UP TO DISPENSE A MEMORY");
+      showMessage("COIN ACCEPTED", credits + " CREDIT" + (credits === 1 ? "" : "S"), "PICK UP YOUR ITEM");
     }
     window.JIHANKI_EVENTS.record("coin-accepted", { credits, source: source || "physical" });
     if (!feedbackInArtifact && source !== "artifact" && window.JIHANKI_ANOMALIES.maybe("coin")) return true;
@@ -252,14 +252,14 @@
     const soundLabel = soundMuted ? "SOUND / OFF" : "SOUND / ON";
     const machineLine = window.JIHANKI_QUIET_SIGNALS?.homeLine() || window.JIHANKI_PERSONALITY?.homeLine() || "SELECT A MEMORY";
     screen.innerHTML = '<div class="boot home-boot"><div class="home-wordmark-stack"><div class="boot-japanese">自販機</div><div class="boot-title">JIHANKI</div></div><div class="boot-loading">' + esc(machineLine) + '</div>' +
-      '<div class="home-primary"><button type="button" data-home-action="installation">ENTER SOUND LAB</button></div>' +
+      '<div class="home-primary"><button type="button" data-home-action="map">MEMORY MAP</button></div>' +
       '<div class="home-actions">' +
       '<button type="button" data-home-action="collection">COLLECTION / ' + collectionCount + '</button>' +
-      '<button type="button" data-home-action="map">MEMORY MAP</button>' +
+      '<button type="button" data-home-action="installation">SOUND LAB</button>' +
       '<button type="button" data-home-action="search">SEARCH</button>' +
-      '<button type="button" class="home-audio" data-home-action="audio" data-muted="' + soundMuted + '" aria-label="Toggle background ambience and vending-machine sound effects" aria-pressed="' + (!soundMuted) + '">' + soundLabel + '</button></div>' +
+      '<button type="button" class="home-audio" data-home-action="audio" data-muted="' + soundMuted + '" aria-label="' + (soundMuted ? "Enable" : "Mute") + ' background ambience and vending-machine sounds" aria-pressed="' + (!soundMuted) + '" title="' + (soundMuted ? "Sound off. Activate to enable." : "Sound on. Activate to mute.") + '">' + soundLabel + '</button></div>' +
       '<div class="home-archive-tools"><span></span><button type="button" data-home-action="temporal">CHRONOLOGY</button></div></div>';
-    announce("JIHANKI home. Sound Lab, collection, memory map, search and archive chronology. " + collectionCount + " collected works. " + machineLine);
+    announce("JIHANKI home. Memory Map, collection, Sound Lab, search and archive chronology. " + collectionCount + " collected works. " + machineLine);
   }
   function showMessage(title, subtitle, footer) {
     const creditFeedback = title === "COIN ACCEPTED" ? "accepted" :
@@ -279,6 +279,7 @@
     applyTransition("OPEN_PANEL", { view: view || "exploration" });
     activeCategory = null;
     window.JIHANKI_AUDIO.setState(state || "browsing");
+    window.JIHANKI_AUDIO.suppressForPanel("artifact-panel", true);
     artifactRenderToken += 1; activeArtifact = null; lastFocusedElement = document.activeElement;
     artifactContent.innerHTML = '<div class="exploration-panel"><div class="exploration-heading"><span></span><h1>' +
       esc(title) + '</h1></div>' + content + '</div>';
@@ -289,7 +290,7 @@
   async function openSearch(query) {
     await (window.JIHANKI_DOCUMENTS_READY || Promise.resolve(false));
     const value = String(query || "");
-    const content = '<label class="archive-search-label" for="archive-search-input">SEARCH THE MEMORY CATALOGUE</label>' +
+    const content = '<label class="archive-search-label" for="archive-search-input">SEARCH THE ARCHIVE</label>' +
       '<input id="archive-search-input" type="search" autocomplete="off" placeholder="A place, voice, sound, title…" aria-label="Search full archive text, citations, places and contributors" value="' + esc(value) + '">' +
       '<div id="archive-search-results" class="archive-search-results">' + window.JIHANKI_DISCOVERY.renderSearchResults(value) + '</div>' +
       '<p class="exploration-footnote">Search includes full document text, creative work, source citations, dates, contributors and known locations.</p>';
@@ -331,7 +332,7 @@
   function openArchaeology(item) {
     if (!item) return;
     openSystemPanel("MEMORY ARCHAEOLOGY", '<div class="exploration-return"><button type="button" data-panel-back="' + esc(item.id) +
-      '">RETURN TO MEMORY</button></div>' + window.JIHANKI_DISCOVERY.renderGraph(item.id));
+      '">RETURN TO RECORD</button></div>' + window.JIHANKI_DISCOVERY.renderGraph(item.id));
     artifactContent.querySelectorAll(".relation-media img").forEach(bindImageFallback);
   }
   function openSoundscape() {
@@ -371,7 +372,7 @@
     const title = window.JIHANKI_CATEGORIES.config[activeCategory]?.label || String(activeCategory).toUpperCase();
     const availableCount = window.JIHANKI_INVENTORY.available(list).length;
     screen.innerHTML = '<div class="archive"><div class="archive-header"><span class="archive-title">' + esc(title) + '</span><span class="archive-status">' + availableCount + ' / ' + list.length + ' AVAILABLE</span></div>' +
-      (list.length ? body : '<div class="archive-item">NO MEMORY RECORDED</div>') + '</div>';
+      (list.length ? body : '<div class="archive-item">NO RECORDS HERE</div>') + '</div>';
     window.JIHANKI_EVENTS.record("category-opened", { category: activeCategory, count: list.length });
     announce(title + " archive. " + list.length + " records, " + availableCount + " available.");
     updateCreditDisplay();
@@ -390,6 +391,7 @@
     }
     artifactContent.querySelectorAll("audio,video").forEach(media => { try { media.pause(); } catch (_) { } });
     window.JIHANKI_AUDIO.clearMedia();
+    window.JIHANKI_AUDIO.suppressForPanel("artifact-panel", false);
     activeArtifact = null;
     if (wasOpen) {
       if (!preserveMapReturn && artifactContent.querySelector(".memory-map-panel")) mapReturnContext = null;
@@ -398,7 +400,7 @@
     window.JIHANKI_AUDIO.setState(audioStateForView());
     if (wasOpen && lastFocusedElement && lastFocusedElement.isConnected) lastFocusedElement.focus();
     lastFocusedElement = null;
-    if (wasOpen) announce("Closed memory. Returned to " + currentView + ".");
+    if (wasOpen) announce("Closed record. Returned to " + currentView + ".");
   }
 
   function bindImageFallback(image) {
@@ -464,7 +466,7 @@
       if (renderToken !== artifactRenderToken || !artifact.classList.contains("open")) return;
       const structuredHTML = window.JIHANKI_DOCUMENTS?.render(item.documentId) || "";
       if (!structuredHTML) {
-        body.innerHTML = '<div class="artifact-text"><strong>STRUCTURED MEMORY COULD NOT BE READ.</strong><br><br>' + esc(item.documentId) + '</div>';
+        body.innerHTML = '<div class="artifact-text"><strong>ARCHIVE DOCUMENT COULD NOT BE READ.</strong><br><br>' + esc(item.documentId) + '</div>';
         return;
       }
       body.innerHTML = coverHTML + '<div class="artifact-text markdown-rendered">' + structuredHTML + '</div>';
@@ -504,7 +506,7 @@
         return;
       } catch (error) {
         if (renderToken !== artifactRenderToken || !artifact.classList.contains("open")) return;
-        body.innerHTML = '<div class="artifact-text"><strong>MEMORY COULD NOT BE READ.</strong><br><br>' + esc(file) + '<br>' + esc(error.message) + '</div>';
+        body.innerHTML = '<div class="artifact-text"><strong>RECORD COULD NOT BE READ.</strong><br><br>' + esc(file) + '<br>' + esc(error.message) + '</div>';
         return;
       }
     }
@@ -514,8 +516,8 @@
   function renderRelations(item) {
     const links = window.JIHANKI_DISCOVERY.links(item), locations = window.JIHANKI_GEOGRAPHY.locations(item);
     const relationClass = kind => "relation-kind-" + String(kind || "related-record").replace(/[^a-z0-9-]/gi, "-");
-    let html = '<section class="artifact-relations"><span class="artifact-section-label">CURATED RECORD RELATIONSHIPS</span>' +
-      '<button type="button" class="relation-link archaeology-open" data-explore-id="' + esc(item.id) + '">TRACE CONNECTIONS / ' + links.length + ' LINKS</button>';
+    let html = '<section class="artifact-relations"><span class="artifact-section-label">RELATED RECORDS</span>' +
+      '<button type="button" class="relation-link archaeology-open" data-explore-id="' + esc(item.id) + '">OPEN CONNECTION MAP / ' + links.length + ' LINKS</button>';
     if (links.length) html += links.slice(0, 8).map(link => {
       const target = link.item;
       const imagePath = (target.category === "photo" || target.type === "image") ? (target.image || target.file || "") : "";
@@ -528,13 +530,13 @@
         '</span><span class="relation-copy"><small>' + esc(link.label || link.kind) + '</small><strong>' + esc(target.title) +
         '</strong><em>' + esc(category) + ' / ' + esc(target.date || "UNDATED") + '</em></span><span class="relation-arrow" aria-hidden="true"></span></button>';
     }).join("");
-    else html += '<span class="relation-empty">NO CURATED RECORD CONNECTIONS YET</span>';
+    else html += '<span class="relation-empty">NO RELATED RECORDS YET</span>';
     html += '</section>';
     const placeLinks = window.JIHANKI_RELATIONSHIPS?.placeLinksFor(item) || [];
     if (placeLinks.length) html += '<section class="artifact-relations artifact-geographic-relations"><span class="artifact-section-label">GEOGRAPHIC RELATIONS</span>' +
       placeLinks.slice(0, 8).map(edge => '<div class="relation-place-edge"><small>' + esc(edge.label || edge.kind) + ' / ' + esc(edge.kind) + '</small><strong>' +
         esc(edge.from) + '</strong><span>—</span><strong>' + esc(edge.to) + '</strong></div>').join("") +
-      '<button type="button" class="location-link location-map-link" data-open-map="memory">OPEN GEOGRAPHIC RELATIONS</button></section>';
+      '<button type="button" class="location-link location-map-link" data-open-map="memory">OPEN MEMORY MAP</button></section>';
     if (locations.length) html += '<section class="artifact-locations"><span class="artifact-section-label">LOCATION INDEX</span>' +
       locations.map(place => '<button type="button" class="location-link" data-place="' + esc(place) + '">' + esc(place) + '</button>').join("") +
       '<button type="button" class="location-link location-map-link" data-open-map="geography">OPEN PLACE MAP</button></section>';
@@ -548,6 +550,7 @@
     if (artifact.classList.contains("open")) {
       artifactContent.querySelectorAll("audio,video").forEach(media => { try { media.pause(); } catch (_) { } });
       window.JIHANKI_AUDIO.clearMedia();
+      window.JIHANKI_AUDIO.suppressForPanel("artifact-panel", true);
     } else {
       lastFocusedElement = document.activeElement;
     }
@@ -573,7 +576,7 @@
       (window.JIHANKI_COLLECTION?.objectMarkup(item.id, receipt?.code) || "") +
       '<h1 class="artifact-title">' + esc(item.title || "UNTITLED") + '</h1>' +
       '<div class="artifact-meta">' + esc(author) + ' / ' + esc(date) + ' / ' + esc(item.machineCategory || item.category || item.type || "ARCHIVE") + '</div>' +
-      '<div id="artifact-body">LOADING MEMORY...</div>' +
+      '<div id="artifact-body">LOADING RECORD...</div>' +
       (unavailable ? '<div class="artifact-unavailable"><strong>' + esc(window.JIHANKI_INVENTORY.label(item)) + '</strong><br>' + esc(window.JIHANKI_INVENTORY.message(item)) + '</div>' : '') +
       renderRelations(item) +
       '<div class="artifact-feedback" role="status" aria-live="polite"></div>' +
@@ -582,7 +585,7 @@
     artifact.setAttribute("aria-hidden", "false");
     updateArtifactActions();
     artifactClose?.focus();
-    announce("Opened memory: " + (item.title || "Untitled") + ". " + (unavailable ? window.JIHANKI_INVENTORY.label(item) : "Credit balance " + credits) + ".");
+    announce("Opened record: " + (item.title || "Untitled") + ". " + (unavailable ? window.JIHANKI_INVENTORY.label(item) : "Credit balance " + credits) + ".");
     artifactContent.querySelectorAll(".relation-media img").forEach(bindImageFallback);
     await renderBody(item, renderToken);
   }
@@ -600,13 +603,13 @@
         if (artifact.classList.contains("open")) {
           artifactFeedback("NO CREDIT — INSERT A COIN BEFORE DISPENSING");
           updateArtifactActions();
-        } else showMessage("NO CREDIT", "INSERT A COIN FIRST", "ONE COIN / ONE MEMORY");
+        } else showMessage("NO CREDIT", "INSERT A COIN FIRST", "ONE COIN / ONE ITEM");
       } else if (outcome.reason === "transaction-busy") {
-        showInteractionFeedback("TRANSACTION IN PROGRESS", "PLEASE WAIT FOR THE CURRENT MEMORY", "NO CREDIT WAS TAKEN");
+        showInteractionFeedback("TRANSACTION IN PROGRESS", "PLEASE WAIT FOR THE CURRENT TRANSACTION", "NO CREDIT WAS TAKEN");
       } else if (outcome.reason === "not-in-live-catalogue") {
-        showInteractionFeedback("MEMORY NOT IN CIRCULATION", "THIS RECORD IS PRESERVED ONLY", "TRANSACTION CANCELLED");
+        showInteractionFeedback("ARCHIVED RECORD", "NOT AVAILABLE FOR DISPENSING", "TRANSACTION CANCELLED");
       } else {
-        showInteractionFeedback(window.JIHANKI_INVENTORY.label(item), window.JIHANKI_INVENTORY.message(item), "MEMORY NOT DISPENSED");
+        showInteractionFeedback(window.JIHANKI_INVENTORY.label(item), window.JIHANKI_INVENTORY.message(item), "ITEM NOT DISPENSED");
       }
       window.JIHANKI_EVENTS.record("purchase-blocked", {
         itemId: item.id, reason: outcome.reason, status: stockStatus, creditsRemaining: credits
@@ -652,8 +655,8 @@
     if (!pool.length) {
       const categoryItems = activeCategory ? window.JIHANKI_CATEGORIES.items(activeCategory) : allItems();
       const unavailable = categoryItems.find(item => !window.JIHANKI_INVENTORY.isAvailable(item));
-      if (unavailable) showInteractionFeedback(window.JIHANKI_INVENTORY.label(unavailable), window.JIHANKI_INVENTORY.message(unavailable), "SELECT ANOTHER MEMORY");
-      else showInteractionFeedback("SOLD OUT", "NO MEMORY IN STOCK", "PLEASE RETURN LATER");
+      if (unavailable) showInteractionFeedback(window.JIHANKI_INVENTORY.label(unavailable), window.JIHANKI_INVENTORY.message(unavailable), "SELECT ANOTHER ITEM");
+      else showInteractionFeedback("SOLD OUT", "NO ITEMS IN STOCK", "PLEASE RETURN LATER");
       return;
     }
     const item = window.JIHANKI_PERSONALITY?.choose(pool, lastDispensed) || pool[Math.floor(Math.random() * pool.length)];
@@ -675,7 +678,7 @@
     }).join("");
     screen.innerHTML = '<div class="archive location-archive"><div class="archive-header"><span class="archive-title">' + esc(place.toUpperCase()) + '</span><span class="archive-status">' + records.length + ' RECORDS</span></div>' +
       mapReturnMarkup() +
-      (records.length ? html : '<div class="archive-item">NO MEMORY RECORDED</div>') + '</div>';
+      (records.length ? html : '<div class="archive-item">NO RECORDS FOR THIS LOCATION</div>') + '</div>';
     window.JIHANKI_EVENTS.record("location-opened", { place, count: records.length });
     announce(place + ". " + records.length + " associated records.");
     updateCreditDisplay();
@@ -755,7 +758,7 @@
       const souvenirs = objects.filter(object => !["field-impression", "memory-trace"].includes(object.kind));
       const objectRows = list => list.map(object => '<button type="button" class="museum-object-row" data-museum-object="' + esc(object.id) + '"><span class="museum-object-stamp">' +
         esc(object.stamp) + '</span><strong>' + esc(object.title) + '</strong><small>' + esc(object.serial) + ' / ' + esc(object.archiveDate) + '</small></button>').join("");
-      content = (souvenirs.length ? '<div class="museum-section-heading">Memory objects / ' + souvenirs.length + '</div>' + objectRows(souvenirs) : "") +
+      content = (souvenirs.length ? '<div class="museum-section-heading">Collectible objects / ' + souvenirs.length + '</div>' + objectRows(souvenirs) : "") +
         (fieldPasses.length ? '<div class="museum-section-heading">Field impressions / ' + fieldPasses.length + '</div>' + objectRows(fieldPasses) : "") +
         (memoryTraces.length ? '<div class="museum-section-heading">Memory traces / ' + memoryTraces.length + '</div>' + objectRows(memoryTraces) : "") +
         (objects.length ? '<div class="museum-storage-note">Objects are saved in this browser and included in collection backups.</div>' :
@@ -766,7 +769,7 @@
         (kept.length ? kept.map((item, index) => '<button type="button" class="museum-row" data-museum-open="' + esc(item.id) + '"><span>' +
           String(index + 1).padStart(2, "0") + ' / ' + esc(item.title) + '</span><small>' + esc(item.date || "UNDATED") + '</small></button>').join("") +
           '<div class="museum-storage-note">Saved works are separate from purchases.</div>' :
-          '<div class="collection-empty">Save a work from its memory view to see it here.</div>');
+          '<div class="collection-empty">Save a work while viewing its record to add it here.</div>');
     } else if (tab === "trail") {
       const trail = museum.trail().slice(-100).reverse();
       content = '<div class="museum-section-heading">Recent visits / ' + trail.length + '</div>' +
@@ -776,7 +779,7 @@
         '<div class="museum-actions"><button type="button" data-museum-care="clear-trail">Clear visit trail</button></div>';
     } else if (tab === "shelves") {
       const shelves = museum.shelves();
-      content = '<div class="museum-shelf-guide"><strong>Your shelves</strong><p>Create named groups here, then add a work from its memory view. A work can belong to more than one shelf. Shelves are local and do not change the catalogue or purchases.</p><p></p></div>' +
+      content = '<div class="museum-shelf-guide"><strong>Your shelves</strong><p>Create named groups here, then add a work from its record view. A work can belong to more than one shelf. Shelves are local and do not change the catalogue or purchases.</p><p></p></div>' +
         '<div class="museum-create-shelf"><label for="museum-shelf-name">New shelf</label><div><input id="museum-shelf-name" maxlength="36" placeholder="e.g. Night journeys">' +
         '<button type="button" data-museum-create-shelf>Create</button></div></div>' +
         (shelves.length ? shelves.map(shelf => {
@@ -785,9 +788,9 @@
             '<button type="button" data-museum-delete-shelf="' + esc(shelf.id) + '" aria-label="Delete shelf ' + esc(shelf.name) + '">Remove</button></header>' +
             (items.length ? items.map(item => '<div class="museum-shelf-item"><button type="button" data-museum-open="' + esc(item.id) + '">' + esc(item.title) + '</button>' +
               '<button type="button" data-museum-remove-shelf-item="' + esc(shelf.id) + '" data-museum-remove-id="' + esc(item.id) + '" aria-label="Remove ' + esc(item.title) + ' from shelf">−</button></div>').join("") :
-              '<p class="museum-shelf-empty">Empty shelf. Add works from their memory view.</p>') +
+              '<p class="museum-shelf-empty">Empty shelf. Add works from their record views.</p>') +
             '<button type="button" class="museum-shelf-card-export" data-museum-export-shelf="' + esc(shelf.id) + '">Export exhibition card</button></section>';
-        }).join("") : '<div class="collection-empty">No shelves yet. Name one above, then add works from a memory view.</div>');
+        }).join("") : '<div class="collection-empty">No shelves yet. Name one above, then add works from their record pages.</div>');
     } else {
       content = '<div class="museum-care-section"><h2>Backup and restore</h2><p>Export the private museum data separately from purchase records. Import merges the backup without deleting current data.</p>' +
         '<button type="button" data-museum-care="export">Export museum</button><button type="button" data-museum-care="import">Import museum</button>' +
@@ -818,8 +821,8 @@
     const provenance = curatedRecord ? '<section class="museum-care-section"><h2>Archive fragments</h2>' +
       sources.map(item => '<div class="museum-row"><span>' + esc(item.title || item.id) + '</span><small>' + esc(item.date || "UNDATED") + ' / ' + esc(item.id) + '</small></div>').join("") +
       (fieldPass ? '<p>These are archive fragments, not proof of a physical visit.</p>' : '<p>These records are connected by the archive’s curated Satyam 1 relationships.</p>') + '</section>' :
-      '<button type="button" data-object-source="' + esc(object.archiveId) + '">Open source memory</button>';
-    openSystemPanel(memoryTrace ? "Memory trace" : fieldPass ? "Field impression" : "Collectible memory object", window.JIHANKI_COLLECTION.objectMarkup(object.archiveId, object.receiptCode) +
+      '<button type="button" data-object-source="' + esc(object.archiveId) + '">OPEN SOURCE RECORD</button>';
+    openSystemPanel(memoryTrace ? "Memory trace" : fieldPass ? "Field impression" : "Collectible object", window.JIHANKI_COLLECTION.objectMarkup(object.archiveId, object.receiptCode) +
       '<div class="exploration-return">' + provenance + '<button type="button" data-return-museum>Return to my collection</button></div>', "collection", "museum");
   }
   function handleMuseumCare(action) {
@@ -853,7 +856,7 @@
     const pattern = controlSequence.map(entry => entry.key).join(",");
     if (pattern === "HOME,HOME,HOME,COIN,COIN") {
       serviceArmedUntil = now + 8000;
-      showMessage("SERVICE SEQUENCE READY", "HOLD MEMORY / PICK UP", "INTERNAL SERVICE");
+      showMessage("SERVICE SEQUENCE READY", "HOLD / PICK UP", "INTERNAL SERVICE");
       window.JIHANKI_EVENTS.record("service-sequence-armed", {});
     }
   }
@@ -1127,7 +1130,7 @@
         homeAction.setAttribute("aria-pressed", String(!muted));
         homeAction.setAttribute("aria-label", (muted ? "Enable" : "Mute") + " background ambience and vending-machine sounds");
         homeAction.title = muted ? "Sound off. Activate to enable." : "Sound on. Activate to mute.";
-        homeAction.querySelector(".sr-only").textContent = muted ? "SOUND OFF" : "SOUND ON";
+        homeAction.textContent = muted ? "SOUND / OFF" : "SOUND / ON";
         return;
       }
     }
