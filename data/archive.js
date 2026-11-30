@@ -11,7 +11,7 @@ const ARCHIVE = {
       "author": "eli",
       "group": "JAPAN / AUDIOVISUAL WORKS",
       "file": "media/video/富士山六大妖怪　(saikoneon　動画).mp4",
-      "description": "A fictional documentary-style homage to Japanese yōkai folklore. The six beings and their supporting folklore are creative inventions, not historical folklore."
+      "description": "A deadpan fictional yokai documentary modelled on Japanese folklore programmes and kaidan broadcasts. Six invented beings are presented as though they belonged to old local traditions; the creatures, stories and records are fictional, not real folklore."
     },
     {
       "id": "mountain-remembers-mv",
@@ -22,7 +22,7 @@ const ARCHIVE = {
       "author": "eli",
       "group": "JAPAN / AUDIOVISUAL WORKS",
       "file": "media/video/山は覚えている｜The Mountain Remembers｜MV.mp4",
-      "description": "An experimental audiovisual work made from a journey through Mount Fuji, the Fuji Five Lakes, Aokigahara and Lake Saiko. It brings together footage from places I visited, field recordings and fragments of memory: roads, forests, shrines, tunnels, lakes, vending machines, voices and distant mechanical sounds. It is deliberately fragmented, not a documentary of Japan or a travel diary, but an imagined soundscape somewhere between field recording, experimental music, memory and folklore.",
+      "description": "A fragmented music video made from footage gathered around Mount Fuji, the Fuji Five Lakes, Aokigahara and Lake Saiko. Cedar paths, old roads, lake reflections, caves, shrines, tunnels and vending machines pass through the song alongside field recordings and three UTAU voices. The lyrics return to lost names, echoes, old prayers and voices the mountain seems to keep. It is not a travel diary; the real places become part of an imagined landscape of memory.",
       "voices": [
         "茜音イーライ (Akane Iirai)",
         "友人 (Eugene)",
@@ -5073,9 +5073,23 @@ const ARCHIVE = {
       "author": "eli",
       "group": "YŌKAI / CREATIVE WORK",
       "documentId": "fuji-six-yokai",
-      "description": "Unified creative archive text and video script for six explicitly fictional yōkai; the repeated opening and six-being list are stored once."
+      "description": "Project note and video context for Six Yokai of Mount Fuji. The documentary-style narration is fictional; none of the six beings or attributed traditions are real folklore."
     },
 
+    {
+      "id": "shiawase-ga-kowai-document",
+      "title": "しあわせがこわい / I’M AFRAID OF HAPPINESS",
+      "date": "2026",
+      "type": "text",
+      "category": "text",
+      "author": "eli",
+      "group": "UTAU / ORIGINAL SONGS",
+      "documentId": "shiawase-ga-kowai",
+      "description": "Project note, lyric context and credits for the original UTAU song featuring 友人 (Eugene).",
+      "metadata": {
+        "related": ["voice-eugene"]
+      }
+    },
     {
       "id": "photo-identification-evidence",
       "title": "PHOTO IDENTIFICATION / EXTERNAL EVIDENCE REGISTER",

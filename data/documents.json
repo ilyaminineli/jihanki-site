@@ -4,7 +4,7 @@
   "documents": [
     {
       "id": "fuji-six-yokai",
-      "title": "富士山六体妖怪 / The Six Great Yōkai of Fuji",
+      "title": "富士山六大妖怪 / Six Yokai of Mount Fuji",
       "documentType": "creative-work",
       "date": "2026",
       "status": "published",
@@ -21,19 +21,20 @@
         "Mount Fuji",
         "yōkai",
         "fiction",
-        "Japanese folklore homage",
-        "video script"
+        "folklore television homage",
+        "kaidan",
+        "video"
       ],
       "fictionStatus": "fictional",
-      "fictionNotice": "The six beings, attributed traditions and supporting documents are creative inventions, not historical folklore or real source traditions.",
+      "fictionNotice": "The six yokai, their attributed oral traditions and the old records described in the film are fictional inventions. They are not real Japanese folklore, historical documents or documented local traditions.",
       "credits": [
         {
-          "role": "Project, illustration, editing and script",
+          "role": "Illustration, script and editing",
           "name": "Ilya Minin (Eli)"
         },
         {
-          "role": "Audio",
-          "name": "Pos Eugene (friend)"
+          "role": "Voice",
+          "name": "Pos Eugene (友人 / Eugene)"
         }
       ],
       "sourceDocuments": [
@@ -76,21 +77,25 @@
       },
       "sections": [
         {
-          "id": "creative-archive-text",
-          "title": "Creative archive text",
+          "id": "project-overview",
+          "title": "Project",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "富士山には、古くから「六大妖怪」が棲んでいる――。\n\n山麓に残る口伝や古い記録をもとに、\n富士山周辺に伝わるとされる六体の妖怪を紹介します。"
+              "text": "富士山六大妖怪 — Six Yokai of Mount Fuji is a fictional yokai documentary made as an homage to Japanese folklore programmes, kaidan broadcasts and the slightly uncanny style of old educational television."
+            },
+            {
+              "type": "paragraph",
+              "text": "The film is presented as though it were introducing creatures preserved in local stories and old records. That documentary voice is part of the fiction: the six yokai, the oral traditions attributed to them and the historical documents mentioned in the narration were invented for this work."
             },
             {
               "type": "heading",
               "level": 3,
-              "text": "六体"
+              "text": "The six"
             },
             {
               "type": "list",
-              "ordered": true,
+              "ordered": false,
               "items": [
                 "上葉山",
                 "水好鬼",
@@ -101,56 +106,36 @@
               ]
             },
             {
-              "type": "heading",
-              "level": 3,
-              "text": "Archive note"
+              "type": "paragraph",
+              "text": "The closing line gives the game away: even when asked, local people had never heard of them."
             },
             {
               "type": "paragraph",
-              "text": "この資料に登場する妖怪・伝承・文献は創作です。\n\n実在する民間伝承や歴史資料ではありません。"
-            },
-            {
-              "type": "heading",
-              "level": 3,
-              "text": "Project context"
-            },
-            {
-              "type": "paragraph",
-              "text": "A yōkai could also be a vending machine glowing alone in the forest, a cave with sacred water, a forgotten field, a cloud of mist above Fuji, or a place where something happened but only the landscape remains."
-            },
-            {
-              "type": "paragraph",
-              "text": "The yōkai were not found.\n\nThey were gradually created."
+              "text": "Created in Japan as part of the Saikoneon project. Part of the ELI LAB digital art archive."
             }
           ]
         },
         {
-          "id": "video-script",
-          "title": "Video script",
+          "id": "video-context",
+          "title": "Video context",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Project: Ilya Minin (Eli)\nAudio: Pos Eugene (friend)\nIllustration, editing and script: Ilya Minin (Eli)"
+              "text": "The narration moves from Mount Fuji’s familiar status as a sacred mountain to the supposed six beings said to inhabit its foothills. Each is given a small territory and a characteristic sign: a windless whirl of fallen leaves, a change in spring-water levels, stones moved in thick fog, a voice travelling through flowers, footprints on an empty old road, or an unseen protective boundary."
             },
             {
               "type": "paragraph",
-              "text": "The opening narration and six-being list below are shared with the creative archive text above."
-            },
-            {
-              "type": "include-fragment",
-              "fragmentId": "opening"
-            },
-            {
-              "type": "include-fragment",
-              "fragmentId": "sixBeings"
-            },
+              "text": "The straight-faced presentation is intentional. The film borrows the authority and pacing of a folklore television segment, then lets the fictional premise sit beside real landscapes without asking the viewer to mistake invention for recorded tradition."
+            }
+          ]
+        },
+        {
+          "id": "credits",
+          "title": "Credits",
+          "blocks": [
             {
               "type": "paragraph",
-              "text": "この動画は、日本の妖怪伝承や怪談番組へのオマージュとして制作した創作作品です。"
-            },
-            {
-              "type": "paragraph",
-              "text": "※本動画に登場する妖怪・伝承・文献は創作です。\n実在する民間伝承や歴史資料ではありません。"
+              "text": "Illustration / Script / Editing: イリヤ・ミニン (Ilya Minin / Eli)\nVoice: ポス・ユージーン (友人 / Eugene)"
             }
           ]
         }
@@ -158,12 +143,8 @@
       "claims": [
         {
           "id": "six-yokai-fiction-status",
-          "statement": "The six yōkai, attributed traditions and supporting documents are fictional inventions, not historical folklore.",
-          "status": "explicit-editorial-disclaimer",
-          "sourceDocumentPaths": [
-            "documents/yokai/fuji-six-yokai.md",
-            "documents/scripts/fuji-six-yokai-script.md"
-          ]
+          "statement": "The six yokai, oral traditions and historical records narrated in the film were invented for the artwork.",
+          "status": "explicit-editorial-disclaimer"
         }
       ],
       "citations": []
@@ -245,19 +226,19 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "FUJI SONIC PI — AOKIGAHARA PENTALOGY is a five-part ambient work made in Sonic Pi. It started with a recording in Aokigahara. I left a recorder in the forest while I walked away to explore; when I listened back, I was hearing the place from somewhere I hadn't stood. That recording became the starting point for the project."
+              "text": "FUJI SONIC PI — AOKIGAHARA PENTALOGY is a five-part ambient work made in Sonic Pi. It began with a recording in Aokigahara. I left a recorder in the forest while I walked away to explore; listening back later, I heard the place from somewhere I had not stood. That recording became the starting point."
             },
             {
               "type": "paragraph",
-              "text": "The five parts are called Fujisan, Aokigahara, Saiko, Village and Shrine. They take their names and ideas from places and settings around Mount Fuji, but they are not attempts to recreate those places literally. The locations are real starting points; the connections between them, including the fictional Kagura Machine, belong to the work."
+              "text": "The five parts are Fujisan, Aokigahara, Saiko, Village and Shrine. They take their names and starting points from places and settings around Mount Fuji, but they do not try to recreate those places literally. The places are real; the links between them, and the Kagura Machine, belong to the work."
             },
             {
               "type": "paragraph",
-              "text": "The music is made from separate Sonic Pi processes that run alongside one another. They work at different speeds, share a few controls and can leave fragments for one another to pick up. When a fragment returns, it may have changed. As the performance continues, the processes become less active and the remaining sounds gradually disappear."
+              "text": "The music is built from separate Sonic Pi processes running alongside one another. They move at different speeds, share a few controls and can leave fragments for another process to pick up. A fragment may return changed. As the performance runs on, the processes become less active and the remaining sounds gradually disappear."
             },
             {
               "type": "paragraph",
-              "text": "I am less interested in reproducing the forest than in what happens to a sound after it has been recorded, stored, repeated and changed."
+              "text": "I am more interested in what happens to a sound after it has been recorded, stored, repeated and changed than in reproducing the forest itself."
             }
           ]
         },
@@ -299,11 +280,11 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "There is no fixed order of events for the patches to follow. Each one keeps running at its own pace, checking the current values before deciding whether to make a sound. One process can leave a fragment behind or change a shared value, which may affect what another process does next."
+              "text": "The patches do not follow a fixed order. Each keeps running at its own pace, checking the current values before deciding whether to make a sound. One process can leave a fragment behind or change a shared value; another may respond to it later."
             },
             {
               "type": "paragraph",
-              "text": "Earlier sounds can return, but not necessarily in the same form. As the shared conditions change, events become less frequent and the performance is left with a few lingering sounds before silence."
+              "text": "Sounds can return after a while, but not always in the same shape. As the conditions change, new events become less frequent. Eventually only a few traces remain, and those fade too."
             }
           ]
         },
@@ -5285,6 +5266,91 @@
       ],
       "notes": [
         "The source calls this the last day in Japan but does not state a calendar date; date precision is therefore retained as year-only."
+      ]
+    },
+    {
+      "id": "shiawase-ga-kowai",
+      "title": "しあわせがこわい / I’m Afraid of Happiness",
+      "documentType": "creative-work",
+      "date": "2026",
+      "status": "published",
+      "languages": [
+        "ja",
+        "en"
+      ],
+      "projectId": "shiawase-ga-kowai",
+      "recordIds": [
+        "shiawase-ga-kowai-document"
+      ],
+      "tags": [
+        "UTAU",
+        "original song",
+        "Eugene",
+        "友人",
+        "memory",
+        "Forest of White Bells"
+      ],
+      "credits": [
+        {
+          "role": "Song, lyrics, tuning and character design",
+          "name": "Ilya Minin (Eli)"
+        },
+        {
+          "role": "Voicebank setup and retouching",
+          "name": "Eikton"
+        },
+        {
+          "role": "Voicebank",
+          "name": "友人 (Eugene)"
+        },
+        {
+          "role": "Engine",
+          "name": "UTAU"
+        }
+      ],
+      "sections": [
+        {
+          "id": "song",
+          "title": "Song",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "しあわせがこわい (I’m Afraid of Happiness) is an original UTAU song featuring 友人 (Eugene), an androgynous voicebank built from restored fragments, preserved phonemes and heavily processed memory."
+            },
+            {
+              "type": "paragraph",
+              "text": "In the Forest of White Bells, a forgotten voice searches for something it cannot quite remember: warmth, freedom, a name, or perhaps happiness itself. The song moves through fox footprints, bells, birds, red fruit, moonlight and a voice that keeps returning from somewhere beyond the past."
+            },
+            {
+              "type": "paragraph",
+              "text": "Eugene was the fourth UTAUloid developed by Eli. Rather than presenting the voice as something complete, this work treats it as unfinished — a voice still trying to remember itself."
+            }
+          ]
+        },
+        {
+          "id": "credits",
+          "title": "Credits",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Voicebank: 友人 (Eugene)\nSong / Lyrics / Tuning / Character Design: Ilya Minin (Eli)\nVoicebank setup & retouching: Eikton\nEngine: UTAU"
+            }
+          ]
+        },
+        {
+          "id": "lyric-imagery",
+          "title": "Lyric imagery",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The subtitles return to a handful of images: a white-bell forest, a voice that has lost its laugh, fox tracks that stop, a bird in a cage looking at the sky, a red fruit tasted for the first time, a hand not yet touched, and bells that keep sounding after the voice has gone."
+            },
+            {
+              "type": "paragraph",
+              "text": "The refrain does not resolve into a simple answer. Near the end, the voice admits that it would still like to try touching happiness, even while remaining afraid of it."
+            }
+          ]
+        }
       ]
     }
   ]

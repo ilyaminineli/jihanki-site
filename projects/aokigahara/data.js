@@ -5,8 +5,8 @@ window.AOKIGAHARA = {
   year: "2026",
   author: "ELI / ILYA MININ",
   engine: "SONIC PI",
-  status: "IN PROGRESS",
-  phase: "COMPOSITION AND SOUND DESIGN",
+  status: "EVOLVING",
+  phase: "PROCEDURAL DEVELOPMENT",
 
   environments: [
     {

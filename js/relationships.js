@@ -63,6 +63,12 @@
         }
       ],
     
+    "shiawase-ga-kowai-document": [
+      { id: "voice-eugene", kind: "features-voicebank", label: "友人 / EUGENE" }
+    ],
+    "voice-eugene": [
+      { id: "shiawase-ga-kowai-document", kind: "featured-in", label: "しあわせがこわい" }
+    ],
     "mountain-remembers-mv": [
       { id: "voice-takismana", kind: "shared-voice", label: "UTAU VOICE" },
       { id: "voice-iirai", kind: "shared-voice", label: "UTAU VOICE" },
