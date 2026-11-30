@@ -7,8 +7,8 @@
     const x = Number.parseFloat(tokens.getPropertyValue("--jhk-crt-scale-x"));
     const y = Number.parseFloat(tokens.getPropertyValue("--jhk-crt-scale-y"));
     return Object.freeze({
-      x: Number.isFinite(x) && x > 0 ? x : 2.307479,
-      y: Number.isFinite(y) && y > 0 ? y : 2.436441
+      x: Number.isFinite(x) && x > 0 ? x : 1,
+      y: Number.isFinite(y) && y > 0 ? y : 1
     });
   })();
   const screen = document.getElementById("screen-content");
