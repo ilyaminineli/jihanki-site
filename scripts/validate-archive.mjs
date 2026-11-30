@@ -477,10 +477,10 @@ if (documentText) {
         if (!loaded) report("Structured document runtime failed to load data/documents.json.");
         const searchText = documentContext.window.JIHANKI_DOCUMENTS?.searchText;
         const renderDocument = documentContext.window.JIHANKI_DOCUMENTS?.render;
+        if (documentContext.window.JIHANKI_DOCUMENTS?.get?.("archive-rotation")) report("Retired archive concept should not be exposed as a live document.");
         const searchChecks = [
           ["fuji-six-yokai", "pos eugene"],
           ["aokigahara-pentalogy", "kagura machine"],
-          ["archive-rotation", "retired in m73"],
           ["kadoya-shoten-miura", "三浦正重"],
           ["photo-identification-evidence", "photo-179"],
           ["japan-trip-2026", "ryugu cave"],
