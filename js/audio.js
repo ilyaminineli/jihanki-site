@@ -34,7 +34,6 @@
   const activeMedia = new Set();
   const boundMedia = new WeakSet();
   const panelSuppression = new Set();
-  const panelSuppression = new Set();
 
   try { muted = localStorage.getItem(MUTE_KEY) === "1"; } catch (_) { }
   loop.src = fallback ? SOUND.loopFallback : SOUND.loop;
