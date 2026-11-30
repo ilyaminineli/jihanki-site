@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description"
+        content="An interactive archive disguised as a Japanese vending machine, preserving photographs, field recordings, experimental music, videos, texts and memories from Japan.">
+    <link rel="canonical" href="https://ilyaminineli.github.io/jihanki-site/">
+
+    <!-- Link previews: Open Graph (Telegram, Discord, Facebook) and X/Twitter. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="JIHANKI">
+    <meta property="og:title" content="JIHANKI — Interactive Archive">
+    <meta property="og:description"
+        content="An interactive archive disguised as a Japanese vending machine, preserving photographs, field recordings, experimental music, videos, texts and memories from Japan.">
+    <meta property="og:url" content="https://ilyaminineli.github.io/jihanki-site/">
+    <meta property="og:image" content="https://ilyaminineli.github.io/jihanki-site/media/photo/link_preview.png">
+    <meta property="og:image:secure_url"
+        content="https://ilyaminineli.github.io/jihanki-site/media/photo/link_preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt"
+        content="JIHANKI, an interactive memory archive presented as a Japanese vending machine.">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="JIHANKI — Interactive Archive">
+    <meta name="twitter:description"
+        content="An interactive archive disguised as a Japanese vending machine, preserving photographs, field recordings, experimental music, videos, texts and memories from Japan.">
+    <meta name="twitter:image" content="https://ilyaminineli.github.io/jihanki-site/media/photo/link_preview.png">
+    <meta name="twitter:image:alt"
+        content="JIHANKI, an interactive memory archive presented as a Japanese vending machine.">
+
+    <script>
+        (function () {
+            try {
+                const root = document.documentElement;
+                const width = Math.max(1, root.clientWidth || window.innerWidth || 904);
+                const height = Math.max(1, window.visualViewport?.height || window.innerHeight || 1656);
+                const widthScale = Math.min(width / 904, 1);
+                const heightScale = Math.min(height / 1656, 1);
+                const shortLandscape = width > height && height < 620;
+                const scrollable = (width <= 560 || shortLandscape) && (1656 * widthScale + 24 > height);
+                root.style.setProperty("--scale", String(scrollable ? widthScale : Math.min(widthScale, heightScale)));
+                root.classList.toggle("machine-scroll", scrollable);
+            } catch (_) { }
+        })();
+    </script>
+
+    <title>自販機 — JIHANKI</title>
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Zen+Antique&display=swap">
+    <link rel="stylesheet" href="css/modular-style.css">
+    <link rel="stylesheet" href="css/archive-system.css">
+    <link rel="stylesheet" href="css/jihanki-analog.css">
+    <link rel="stylesheet" href="css/machine-shell.css">
+    <link rel="stylesheet" href="css/machine-screen.css">
+    <link rel="stylesheet" href="css/artifact.css">
+    <link rel="stylesheet" href="css/media-record.css">
+    <link rel="stylesheet" href="css/collection.css">
+    <link rel="stylesheet" href="css/chronology.css">
+    <link rel="stylesheet" href="css/memory-map.css">
+    <link rel="stylesheet" href="css/sound-lab.css">
+</head>
+
+<body>
+
+    <div id="viewport">
+
+        <!-- Physical machine -->
+        <div id="jihanki">
+            <img id="machine-image" src="assets/jihanki_main.png" width="899" height="1646"
+                alt="JIHANKI memory vending machine" draggable="false">
+            <div id="machine-lights" aria-hidden="true">
+                <span class="machine-light"></span>
+                <span class="machine-light"></span>
+                <span class="machine-light"></span>
+                <span class="machine-light"></span>
+                <span class="machine-light"></span>
+                <span class="machine-light"></span>
+                <span class="machine-light"></span>
+                <span class="machine-light"></span>
+            </div>
+        </div>
+
+        <!-- CRT -->
+        <div id="screen">
+            <div id="screen-content">
+                <div class="boot">
+                    <div class="boot-japanese">自販機</div>
+                    <div class="boot-title">JIHANKI</div>
+                    <div class="boot-subtitle">MEMORY ARCHIVE</div>
+                    <div class="boot-loading">SELECT A MEMORY</div>
+                </div>
+            </div>
+            <div id="credit-display" class="credit-display" role="status" aria-live="polite" aria-atomic="true">CREDITS
+                / 0</div>
+        </div>
+
+        <!-- Eight archive slots -->
+        <div id="products">
+
+            <button class="product" id="video" data-category="video">
+                <span class="product-label">VIDEO</span>
+            </button>
+
+            <button class="product" id="photo" data-category="photo">
+                <span class="product-label">PHOTO</span>
+            </button>
+
+            <button class="product" id="note" data-category="utau">
+                <span class="product-label">UTAU</span>
+            </button>
+
+            <button class="product" id="yokai" data-category="text">
+                <span class="product-label">DOCS</span>
+            </button>
+
+            <button class="product" id="music" data-category="music">
+                <span class="product-label">MUSIC</span>
+            </button>
+
+            <button class="product" id="sound" data-category="sound">
+                <span class="product-label">SOUND</span>
+            </button>
+
+            <button class="product" id="text" data-category="text-index">
+                <span class="product-label">NOTES</span>
+            </button>
+
+            <button class="product" id="other" data-category="performance">
+                <span class="product-label">PERFORMANCE</span>
+            </button>
+
+        </div>
+
+        <!-- Coin hit target is the physical circular acceptor; Home is the lower rectangular control. -->
+        <div id="controls">
+
+            <button id="coin-button" class="machine-control" type="button" aria-label="Insert coin">
+                COIN
+            </button>
+
+            <button id="home-button" class="machine-control" type="button" aria-label="Home">
+                HOME
+            </button>
+
+        </div>
+
+        <!-- Pick-up slot -->
+        <button id="memory-button" type="button">
+            MEMORY / PICK UP
+        </button>
+
+    </div>
+
+    <div id="machine-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Large artifact viewer -->
+    <div id="artifact" role="dialog" aria-modal="true" aria-label="JIHANKI archive record" aria-hidden="true"
+        tabindex="-1">
+        <div class="artifact-window">
+
+            <button id="artifact-close" type="button" aria-label="Close">
+                ×
+            </button>
+
+            <div id="artifact-content"></div>
+
+        </div>
+    </div>
+
+    <script src="data/archive.js"></script>
+    <script src="js/archive-documents.js"></script>
+    <script src="js/categories.js"></script>
+    <script src="js/events.js"></script>
+    <script src="js/inventory.js"></script>
+    <script src="js/relationships.js"></script>
+    <script src="js/geography.js"></script>
+    <script src="js/temporal.js"></script>
+    <script src="js/receipts.js"></script>
+    <script src="js/collection.js"></script>
+    <script src="js/museum.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/markdown.js"></script>
+    <script src="js/maintenance.js"></script>
+    <script src="js/anomalies.js"></script>
+    <script src="js/video.js"></script>
+    <script src="js/media-record.js"></script>
+    <script src="js/personality.js"></script>
+    <script src="js/discovery.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/field-impressions.js"></script>
+    <script src="js/memory-traces.js"></script>
+    <script src="js/quiet-signals.js"></script>
+    <script src="js/soundscape.js"></script>
+    <script src="js/listening-room.js"></script>
+    <script src="js/interaction-model.js"></script>
+    <script src="js/machine.js"></script>
+    <script>
+        if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+            window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {
+                const status = document.getElementById("machine-announcer");
+                if (status) status.textContent = "OFFLINE CACHE UNAVAILABLE";
+            }));
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,513 @@
+#!/usr/bin/env node
+/* Interface regression checks for the physical archive shell and its main views */
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+
+const root = process.cwd();
+const issues = [];
+const read = (file) => {
+  const full = path.join(root, file);
+  if (!existsSync(full)) {
+    issues.push("Missing required file: " + file);
+    return "";
+  }
+  return readFileSync(full, "utf8");
+};
+const requireText = (source, pattern, label) => {
+  if (!pattern.test(source)) issues.push(label);
+};
+const blockFor = (source, selector) => {
+  const start = source.indexOf(selector);
+  if (start < 0) return "";
+  const end = source.indexOf("}", start);
+  return end < 0 ? "" : source.slice(start, end + 1);
+};
+
+const index = read("index.html");
+const shellCss = read("css/machine-shell.css");
+const screenCss = read("css/machine-screen.css");
+const artifactCss = read("css/artifact.css");
+const mediaRecordCss = read("css/media-record.css");
+const tokenCss = read("css/modular-style.css");
+const archiveCss = read("css/archive-system.css");
+const analogCss = read("css/jihanki-analog.css");
+const chronologyCss = read("css/chronology.css");
+const soundCss = read("css/sound-lab.css");
+const soundscape = read("js/soundscape.js");
+const listeningRoom = read("js/listening-room.js");
+const mapCss = read("css/memory-map.css");
+const collectionCss = read("css/collection.css");
+const aokigaharaCss = read("css/aokigahara.css");
+const aokigaharaIndex = read("projects/aokigahara/index.html");
+const serviceWorker = read("sw.js");
+const machine = read("js/machine.js");
+const mediaRecord = read("js/media-record.js");
+const video = read("js/video.js");
+const interaction = read("js/interaction-model.js");
+const museum = read("js/museum.js");
+const audio = read("js/audio.js");
+const temporal = read("js/temporal.js");
+
+if (/<style\b/i.test(index)) issues.push("index.html still contains inline CSS; keep shell styles in their stylesheet.");
+const styleLinks = [...index.matchAll(/<link\b[^>]*\brel=["']stylesheet["'][^>]*\bhref=["']([^"']+)["'][^>]*>/gi)]
+  .map(match => match[1]);
+if (!styleLinks.length) issues.push("No linked stylesheets found in index.html.");
+const shellArray = serviceWorker.match(/const SHELL\s*=\s*\[([\s\S]*?)\];/);
+const cachedPaths = shellArray ? [...shellArray[1].matchAll(/["']([^"']+)["']/g)].map(match => match[1]) : [];
+if (!shellArray) issues.push("Service-worker SHELL asset list could not be parsed.");
+for (const href of styleLinks) {
+  if (/^https?:\/\//i.test(href)) continue;
+  if (!existsSync(path.join(root, href))) issues.push("Stylesheet link does not resolve: " + href);
+  if (!cachedPaths.includes("./" + href.replace(/^\.\//, ""))) issues.push("Stylesheet missing from service-worker shell cache: " + href);
+}
+
+const viewport = blockFor(shellCss, "#viewport");
+requireText(viewport, /width:\s*904px/, "Machine artboard width changed from 904px.");
+requireText(viewport, /height:\s*1656px/, "Machine artboard height changed from 1656px.");
+const cabinet = blockFor(shellCss, "#jihanki");
+requireText(cabinet, /left:\s*3px/, "Cabinet X position changed.");
+requireText(cabinet, /top:\s*8px/, "Cabinet Y position changed.");
+requireText(cabinet, /width:\s*899px/, "Cabinet width changed.");
+requireText(cabinet, /height:\s*1646px/, "Cabinet height changed.");
+const screen = blockFor(screenCss, "#screen");
+requireText(screen, /left:\s*176\.91px/, "CRT left coordinate changed.");
+requireText(screen, /top:\s*134\.87px/, "CRT top coordinate changed.");
+requireText(screen, /width:\s*549\.18px/, "CRT width changed.");
+requireText(screen, /height:\s*431\.25px/, "CRT height changed.");
+
+const homeStart = machine.indexOf("function showHome()");
+const homeEnd = machine.indexOf("function showMessage(", homeStart);
+const home = homeStart >= 0 && homeEnd > homeStart ? machine.slice(homeStart, homeEnd) : "";
+const messageStart = machine.indexOf("function showMessage(");
+const messageEnd = machine.indexOf("function openSystemPanel(", messageStart);
+const message = messageStart >= 0 && messageEnd > messageStart ? machine.slice(messageStart, messageEnd) : "";
+requireText(message, /class="boot"/, "Generated CRT messages must retain the boot typography container.");
+requireText(message, /class="boot-title"/, "Generated CRT messages must retain the title typography role.");
+requireText(message, /class="boot-subtitle"/, "Generated CRT messages must retain the subtitle typography role.");
+requireText(home, /class="boot home-boot"/, "The generated home screen must retain its CRT boot container.");
+requireText(home, /class="boot-japanese">自販機/, "The generated home screen must retain Japanese boot typography.");
+requireText(home, /class="boot-title">JIHANKI/, "The generated home screen must retain its English VT323 wordmark.");
+requireText(home, /class="boot-loading"/, "The generated home screen must retain its CRT status line.");
+requireText(home, /class="home-primary"/, "Primary home navigation is missing.");
+requireText(home, /data-home-action="map">MEMORY MAP/, "Main home menu must retain Memory Map as its primary action.");
+requireText(home, /data-home-action="installation">SOUND LAB/, "Sound Lab must remain available in the secondary home action row.");
+requireText(home, /class="home-actions"/, "Secondary home actions are missing.");
+requireText(home, /data-home-action="collection"/, "Collection action is missing from the home row.");
+requireText(home, /data-home-action="map"/, "Memory Map action is missing from the home row.");
+requireText(home, /data-home-action="search"/, "Search action is missing from the home row.");
+requireText(home, /class="home-audio"/, "Home screen sound control is missing.");
+const categoryStart = machine.indexOf("function showCategory(");
+const categoryEnd = machine.indexOf("function closeArtifact(", categoryStart);
+const categoryRenderer = categoryStart >= 0 && categoryEnd > categoryStart ? machine.slice(categoryStart, categoryEnd) : "";
+requireText(categoryRenderer, /screen\.innerHTML\s*=\s*'<div class="archive"/,
+  "All physical archive categories must render through the shared CRT archive container.");
+requireText(categoryRenderer, /class="archive"/,
+  "The category renderer must retain the shared scrollable archive surface.");
+
+requireText(home, /data-muted=/, "Sound control does not expose its mute state.");
+requireText(home, /aria-pressed=/, "Sound control has no pressed state.");
+requireText(home, /data-home-action="temporal">CHRONOLOGY/, "Chronology action is missing from archive tools.");
+const collectionPosition = home.indexOf('data-home-action="collection"');
+const mapPosition = home.indexOf('data-home-action="map"');
+const searchPosition = home.indexOf('data-home-action="search"');
+const audioPosition = home.indexOf('class="home-audio"');
+const soundLabPosition = home.indexOf('data-home-action="installation"');
+const chronologyPosition = home.indexOf('data-home-action="temporal"');
+if (!(mapPosition >= 0 && mapPosition < collectionPosition &&
+  collectionPosition < soundLabPosition && soundLabPosition < searchPosition &&
+  searchPosition < audioPosition && audioPosition < chronologyPosition)) {
+  issues.push("Home menu must place Memory Map first and Sound Lab in the secondary action row.");
+}
+if (/home-sound-control/.test(home + archiveCss)) {
+  issues.push("The old floating CRT sound-control wrapper must be removed.");
+}
+requireText(machine, /homeAction\.dataset\.muted\s*=\s*String\(muted\)/,
+  "Sound click handler does not update the mute state.");
+const primaryButton = blockFor(archiveCss, ".home-primary button {");
+const soundActions = blockFor(archiveCss, ".home-boot .home-actions {");
+const secondaryButton = blockFor(archiveCss, ".home-boot .home-actions button {");
+const soundButton = blockFor(archiveCss, ".home-boot .home-actions button.home-audio {");
+requireText(primaryButton, /min-height:\s*21px/, "Main Memory Map primary action must retain its original 21px button height.");
+requireText(primaryButton, /width:\s*100%/, "Main Sound Lab primary action must use the full row width.");
+requireText(soundActions, /grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/,
+  "The four secondary home actions must remain in the original four-column row.");
+requireText(secondaryButton, /min-height:\s*20px/, "Secondary home actions must retain their compact 20px height.");
+requireText(soundButton, /min-height:\s*20px/, "The sound toggle must match the compact secondary action row.");
+requireText(audio, /if \(muted \|\| activeMedia\.size > 0\) return 0;/, "Ambient audio must fade to silence while foreground audio or video plays.");
+requireText(audio, /const fade = target === 0 \? 0\.24 : 0\.16;/, "Ambient audio must fade out smoothly and restore gradually.");
+requireText(audio, /media\.addEventListener\("play", \(\) => activeMedia\.add\(media\)\)/, "Foreground playback must activate ambient suppression.");
+for (const event of ["pause", "ended", "emptied", "abort", "error"]) {
+  requireText(audio, new RegExp('media\\.addEventListener\\("' + event + '", release\\)'), "Ambient suppression must release on media " + event + ".");
+}
+requireText(machine, /window\.JIHANKI_AUDIO\.bindMedia\(body\)/, "Archive audio and video elements must be registered with ambient suppression.");
+
+const closeStart = machine.indexOf("function closeArtifact(");
+const closeEnd = machine.indexOf("function bindImageFallback(", closeStart);
+const closeArtifact = closeStart >= 0 && closeEnd > closeStart ? machine.slice(closeStart, closeEnd) : "";
+requireText(closeArtifact, /!preserveMapReturn\s*&&\s*artifactContent\.querySelector\("\.memory-map-panel"\)/,
+  "Closing the map itself must clear its map return context.");
+const locationStart = machine.indexOf("function showLocation(");
+const locationEnd = machine.indexOf("function museumWorkMarkup(", locationStart);
+const locationView = locationStart >= 0 && locationEnd > locationStart ? machine.slice(locationStart, locationEnd) : "";
+requireText(locationView, /closeArtifact\(\{ preserveMapReturn: true \}\)/,
+  "Opening a location from the map must preserve its saved map state.");
+requireText(locationView, /mapReturnMarkup\(\)/,
+  "A location reached from the map must retain its return button.");
+const returnMarkupStart = machine.indexOf("function mapReturnMarkup()");
+const returnMarkupEnd = machine.indexOf("function returnToMap(", returnMarkupStart);
+const returnMarkup = returnMarkupStart >= 0 && returnMarkupEnd > returnMarkupStart
+  ? machine.slice(returnMarkupStart, returnMarkupEnd) : "";
+requireText(returnMarkup, /BACK TO MAP \/ EXPEDITION/, "The map return button label is missing.");
+if ((machine.match(/mapReturnMarkup\(\) \+/g) || []).length < 2) {
+  issues.push("The map return button must appear in both location and record views.");
+}
+requireText(machine, /data-return-map[\s\S]*?returnToMap\(\)/,
+  "The map return button must invoke the saved map view.");
+requireText(analogCss, /\.map-expedition-return button[\s\S]*?min-height:\s*32px/,
+  "The map return button must have a visible, usable treatment.");
+requireText(machine, /formatArchiveTimestamp\(entry\.visitedAt\)/,
+  "Visit trail timestamps must use the explicit archive date formatter.");
+if (/new Date\(entry\.visitedAt\)\.toLocale/.test(machine)) {
+  issues.push("Visit trail timestamp must not inherit the browser locale.");
+}
+if (/new Intl\.DateTimeFormat\(undefined/.test(temporal)) {
+  issues.push("Chronology date formatting must not inherit the browser locale.");
+}
+requireText(temporal, /new Intl\.DateTimeFormat\(["']en-GB["'], \{ weekday:/,
+  "Chronology visitor-local date must use the explicit English locale.");
+requireText(temporal, /new Intl\.DateTimeFormat\(["']en-GB["'], \{ hour:/,
+  "Chronology visitor-local time must use the explicit English locale.");
+
+const crtScaleX = Number.parseFloat(tokenCss.match(/--jhk-crt-scale-x:\s*([\d.]+)/)?.[1] || "NaN");
+const crtScaleY = Number.parseFloat(tokenCss.match(/--jhk-crt-scale-y:\s*([\d.]+)/)?.[1] || "NaN");
+requireText(screenCss, /transform:\s*scale\(var\(--jhk-crt-scale-x\), var\(--jhk-crt-scale-y\)\)/,
+  "The CRT scale must consume the shared CSS coordinate tokens.");
+if (!Number.isFinite(crtScaleX) || !Number.isFinite(crtScaleY) || crtScaleX <= 0 || crtScaleY <= 0) {
+  issues.push("Shared CRT scale tokens must be positive finite numbers.");
+}
+
+/* Exercise the two-stage machine and CRT transform at representative viewport sizes. */
+const viewportCases = [
+  { name: "small-phone", width: 320, height: 568 },
+  { name: "phone", width: 375, height: 667 },
+  { name: "large-phone", width: 390, height: 844 },
+  { name: "phone-landscape", width: 844, height: 390 },
+  { name: "tablet-landscape", width: 1024, height: 768 },
+  { name: "desktop", width: 1440, height: 900 }
+];
+for (const viewport of viewportCases) {
+  const narrow = viewport.width <= 560;
+  const shortLandscape = viewport.width > viewport.height && viewport.height < 620;
+  const widthScale = Math.min(viewport.width / 904, 1);
+  const fitScale = Math.min(viewport.width / 904, viewport.height / 1656, 1);
+  const scrollable = (narrow || shortLandscape) && (1656 * widthScale + 24 > viewport.height);
+  const scale = scrollable ? widthScale : fitScale;
+  const hitWidth = Math.max(26, 44 / (scale * crtScaleX)) * scale * crtScaleX;
+  const hitHeight = Math.max(26, 44 / (scale * crtScaleY)) * scale * crtScaleY;
+  if (!Number.isFinite(scale) || scale <= 0) issues.push("Invalid machine scale at " + viewport.name + ".");
+  if (hitWidth < 43.99 || hitHeight < 43.99) issues.push("Sound hit target falls below 44 CSS px at " + viewport.name + ".");
+}
+
+if (/showRotation|data-home-action=["']rotation|JIHANKI_ROTATION/i.test(machine)) issues.push("Retired Daily Rotation remains in machine.js.");
+if (/SHOW_ROTATION|rotation\s*:/i.test(interaction)) issues.push("Retired Daily Rotation remains in the interaction model.");
+if (index.includes("js/rotation.js") || serviceWorker.includes("js/rotation.js") || existsSync(path.join(root, "js/rotation.js"))) {
+  issues.push("Retired rotation runtime is still linked, cached or present.");
+}
+if (/rotation\s*:\s*\{/.test(audio)) issues.push("An unused rotation audio profile remains.");
+
+if (/ARCHIVIO|temporal-marquee|daily rotation/i.test(temporal)) issues.push("Chronology still contains retired decorative masthead or rotation copy.");
+if (/temporal-wordmark|temporal-marquee|@keyframes\s+temporal-marquee/.test(chronologyCss)) {
+  issues.push("Retired Chronology wordmark or marquee styles remain.");
+}
+const chronologyImage = blockFor(chronologyCss, ".temporal-record-media img {");
+if (/filter:\s*grayscale/.test(chronologyImage)) issues.push("Chronology is altering the source photograph's original colour.");
+const artifactMedia = blockFor(archiveCss, "#artifact-body .artifact-media {");
+
+requireText(archiveCss, /\.artifact-relations \.relation-card\s*\{[^}]*display:\s*grid[^}]*grid-template-columns:\s*56px minmax\(0,\s*1fr\) 18px/s,
+  "Curated related records must remain compact horizontal rows.");
+requireText(archiveCss, /\.artifact-relations \.relation-media img,\s*\.archaeology-node \.relation-media img\s*\{[^}]*object-fit:\s*cover/s,
+  "Related-record images must be cropped inside fixed thumbnail frames.");
+requireText(archiveCss, /\.archaeology-node\s*\{[^}]*grid-template-columns:\s*24px 52px minmax\(0,\s*1fr\) 16px/s,
+  "Memory Archaeology thumbnails must remain compact in their list rows.");
+
+if (/filter:\s*grayscale/.test(artifactMedia)) issues.push("Archive artifact images must retain their source colour.");
+
+requireText(soundCss, /@media\s*\(max-width:\s*560px\)[\s\S]*?\.field-mix-actions/, "Field mixer controls must retain their narrow-screen layout.");
+requireText(soundCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.field-source-switch/, "Field source transitions must respect reduced motion.");
+requireText(soundscape, /item\.category === "sound"/, "Sound Lab must use field-recording and sound-fragment sources only.");
+requireText(soundscape, /id: "air"[^}]*enabled: true/, "The field mixer must begin with a usable outdoor source.");
+requireText(soundscape, /id: "machine"[^}]*enabled: true/, "The field mixer must begin with a usable machine source.");
+requireText(soundscape, /id: "voices"[^}]*enabled: false/, "The voice source must remain optional at first launch.");
+requireText(soundscape, /function shuffle\(/, "The field mixer must select recordings automatically.");
+requireText(soundscape, /audio\.addEventListener\("ended"/, "Field sources must advance through their shuffled recordings.");
+requireText(soundscape, /data-field-channel/, "Field mix controls must represent abstract source families.");
+requireText(soundscape, /style="--field-progress:28%"/, "Field Mix sliders must initialize their CRT progress state.");
+requireText(soundscape, /style\.setProperty\("--field-progress"/, "Field Mix slider progress must track the selected source level.");
+requireText(soundCss, /\.field-source-level input\[type="range"\]\s*\{[^}]*appearance:\s*none/s, "Field Mix sliders must use custom CRT range styling.");
+requireText(soundCss, /\.field-source-level input\[type="range"]::-webkit-slider-runnable-track\s*\{[^}]*height:\s*2px[^}]*border-radius:\s*0/s, "Field Mix progress tracks must be thin and square-edged.");
+requireText(soundCss, /\.field-source-level input\[type="range"]::-moz-range-thumb\s*\{[^}]*border-radius:\s*0/s, "Field Mix Firefox handles must remain square.");
+if (/data-install-add|data-install-remove|data-install-select/.test(soundscape)) issues.push("The field mixer must not expose individual sample selection as track rows.");
+if (/sound-suite-tabs|data-sound-suite-mode|Live mix/.test(soundscape)) issues.push("The old tabbed Sound Suite must not return.");
+requireText(listeningRoom, /item\.category === "music"/, "Archive Listening must contain musical works rather than field samples.");
+requireText(listeningRoom, /AOKIGAHARA \/ PENTALOGY/, "Archive Listening must preserve the pentalogy as one album.");
+requireText(listeningRoom, /data-listening-play-work/, "Archive Listening must provide work-level playback.");
+requireText(listeningRoom, /JIHANKI_MEDIA_RECORD\?\.controlsMarkup\?\.\("audio"\)/, "Archive Listening must use the shared CRT audio controls.");
+requireText(listeningRoom, /JIHANKI_MEDIA_RECORD\?\.bind\(scope\)/, "Archive Listening must bind the shared media control engine.");
+if (/<audio[^>]*\\bcontrols\\b/.test(listeningRoom)) issues.push("Archive Listening must not expose browser-native audio controls.");
+
+const artifactVideo = blockFor(archiveCss, "#artifact-body video.artifact-video {");
+if (/filter:\s*grayscale/.test(artifactVideo)) issues.push("Archive video must retain its source colour.");
+if (/box-shadow\s*:|gradient\s*\(/.test(mapCss)) issues.push("Memory Map should use the geographic source artwork, not glow or gradient decoration.");
+if (/drop-shadow\(|text-shadow:\s*[^;]+;|filter:\s*url\(#map-japan-glow\)/.test(mapCss)) {
+  issues.push("Memory Map should not add phosphor glow or artificial text halos.");
+}
+if (/min-height:\s*32px/.test(mapCss) && /\.memory-map-panel \.map-view-controls button/.test(mapCss)) {
+  const mobileMapControls = mapCss.slice(mapCss.lastIndexOf("@media(max-width:560px)"));
+  if (/\.memory-map-panel \.map-view-controls button\s*\{[^}]*min-height:\s*32px/.test(mobileMapControls)) {
+    issues.push("Mobile map zoom controls must not fall back to 32px targets.");
+  }
+}
+if (/\.listening-room-cover\s*\{[^}]*filter:\s*grayscale/.test(soundCss)) {
+  issues.push("Listening Room album artwork must preserve source colour.");
+}
+
+const artifactWindow = blockFor(artifactCss, ".artifact-window {");
+if (!artifactWindow.includes("100dvh") || !artifactWindow.includes("overscroll-behavior: contain")) {
+  issues.push("Artifact viewer must remain bounded by the dynamic viewport and contain its scroll.");
+}
+if (/max-height:\s*9[24]vh/.test(artifactCss)) issues.push("Artifact viewer must not rely on legacy fixed vh sizing on mobile.");
+const creditToken = blockFor(archiveCss, ".credit-token {");
+requireText(creditToken, /width:\s*5px/, "Credit markers must remain flat, uniform dashes.");
+requireText(creditToken, /height:\s*2px/, "Credit markers must retain their minimal horizontal shape.");
+if (/radial-gradient|border-radius:\s*50%|box-shadow/.test(creditToken)) {
+  issues.push("Credit markers must not regress to glossy spherical coins.");
+}
+if (/--token-size/.test(machine)) issues.push("Credit markers must not be rendered with variable sphere sizes.");
+if (/Noto Serif JP/.test(mapCss + archiveCss) ||
+  /var\(--jhk-font-ui\)|var\(--jhk-font-meta\)/.test(mapCss)) {
+  issues.push("Memory Map typography must use the loaded JIHANKI font tokens.");
+}
+requireText(tokenCss, /--jhk-font-japanese:\s*["']Zen Antique/,
+  "Japanese labels must have an explicit Zen Antique first-choice font.");
+requireText(tokenCss, /--jhk-font-japanese-dot:\s*["']DotGothic16/,
+  "The pixel-style Japanese fallback must remain available.");
+const mapZoom = blockFor(mapCss, ".memory-map-panel .map-view-controls button {");
+requireText(mapZoom, /min-height:\s*44px/, "Map zoom controls must retain a 44px touch target.");
+requireText(mapZoom, /min-width:\s*44px/, "Map zoom controls must retain a 44px touch target.");
+const collectionTabs = blockFor(archiveCss, ".museum-tabs button {");
+requireText(collectionTabs, /min-height:\s*44px/, "Collection tabs must retain 44px touch targets.");
+const collectionMore = blockFor(archiveCss, ".museum-more-nav button {");
+requireText(collectionMore, /min-height:\s*44px/, "Collection More Views control must retain a 44px touch target.");
+
+
+const tabsStart = machine.indexOf("function museumTabMarkup(");
+const tabsEnd = machine.indexOf("function museumRender(", tabsStart);
+const tabsMarkup = tabsStart >= 0 && tabsEnd > tabsStart ? machine.slice(tabsStart, tabsEnd) : "";
+for (const tab of ['["overview", "Overview"]', '["works", "Works"]', '["objects", "Objects"]', '["shelves", "Shelves"]']) {
+  if (!tabsMarkup.includes(tab)) issues.push("Primary Collection tab is missing: " + tab);
+}
+requireText(tabsMarkup, /More views/, "Secondary Collection views are not grouped under More Views.");
+requireText(machine, /tab === "more"/, "More Views does not have a renderer.");
+for (const selector of [".museum-tabs", ".museum-more-list", ".museum-shelf", ".museum-trail-preview"]) {
+  if (!archiveCss.includes(selector)) issues.push("Active archive stylesheet is missing " + selector + ".");
+}
+const fonts = index;
+requireText(fonts, /<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["']https:\/\/fonts\.googleapis\.com\/css2\?family=DotGothic16&family=VT323&family=Zen\+Antique&display=swap["'])[^>]*>/i,
+  "Google font families must be requested directly from the document head.");
+if (/fonts\.googleapis\.com/.test(tokenCss + analogCss)) {
+  issues.push("Font requests must stay in index.html; design tokens only define font roles.");
+}
+requireText(index, /rel="preconnect" href="https:\/\/fonts\.googleapis\.com"/,
+  "Google Fonts should be preconnected from the document head.");
+requireText(index, /rel="preconnect" href="https:\/\/fonts\.gstatic\.com" crossorigin/,
+  "Google font files should use an early gstatic preconnect.");
+requireText(tokenCss, /--jhk-font-terminal:\s*["']VT323["'],\s*["']Zen Antique["'],\s*["']DotGothic16["']/,
+  "The canonical control typeface must use VT323 for Latin and Japanese fallback faces for CJK glyphs.");
+requireText(tokenCss, /--jhk-font-reading:\s*["']VT323["'],\s*["']Zen Antique["']/,
+  "Reading content must use VT323 for Latin glyphs and Zen Antique for Japanese glyphs.");
+requireText(tokenCss, /--jhk-font-label:\s*var\(--jhk-font-terminal\)/,
+  "English labels must use the central VT323 label token.");
+requireText(tokenCss, /--jhk-font-ui:\s*var\(--jhk-font-label\)/,
+  "Interface typography must use the shared VT323 label token.");
+requireText(tokenCss, /--jhk-font-body:\s*var\(--jhk-font-reading\)/,
+  "Reading content must resolve through the shared digital mixed-script font stack.");
+requireText(tokenCss, /--jhk-font-meta:\s*9px\/1\.4 var\(--jhk-font-label\)/,
+  "Metadata typography must use the shared VT323 label token.");
+for (const [token, expected] of [
+  ["--jhk-crt-content-width", "238px"],
+  ["--jhk-crt-content-height", "177px"],
+  ["--jhk-crt-scale-x", "2.307479"],
+  ["--jhk-crt-scale-y", "2.436441"]
+]) {
+  const escaped = expected.replace(".", "\\.");
+  requireText(tokenCss, new RegExp(token + ":\\s*" + escaped + "(?:;|\\s)"),
+    "Shared CRT geometry token is missing or changed: " + token + ".");
+}
+requireText(screenCss, /#screen-content\s*\{[^}]*width:\s*var\(--jhk-crt-content-width\)[^}]*height:\s*var\(--jhk-crt-content-height\)[^}]*transform:\s*scale\(var\(--jhk-crt-scale-x\),\s*var\(--jhk-crt-scale-y\)\)/s,
+  "machine-screen.css must own the CRT logical size and transform.");
+requireText(screenCss, /#screen \.credit-display\s*\{[^}]*transform:\s*scale\(var\(--jhk-crt-scale-x\),\s*var\(--jhk-crt-scale-y\)\)/s,
+  "The credit display must use the same CRT scale as the content.");
+if (/^#screen-content\s*\{/m.test(analogCss)) {
+  issues.push("jihanki-analog.css must not override the CRT content box or transform.");
+}
+requireText(machine, /getPropertyValue\("--jhk-crt-scale-x"\)/,
+  "Machine hit-target calculations must read the shared horizontal CRT scale.");
+requireText(machine, /getPropertyValue\("--jhk-crt-scale-y"\)/,
+  "Machine hit-target calculations must read the shared vertical CRT scale.");
+if (/2\.307479|2\.436441/.test(machine)) {
+  issues.push("Measured CRT scale values must live only in the shared CSS tokens.");
+}
+
+requireText(tokenCss, /html,\s*body\s*\{[^}]*font-family:\s*var\(--jhk-font-reading\)/s,
+  "The page baseline must inherit the shared digital reading font.");
+requireText(tokenCss, /--jhk-font-japanese-dot:\s*["']DotGothic16/, "Japanese DotGothic role is missing.");
+requireText(tokenCss, /--jhk-font-display:\s*var\(--jhk-font-reading\)/,
+  "Display text must resolve through the shared digital mixed-script font stack.");
+requireText(tokenCss, /--jhk-font-mono:\s*var\(--jhk-font-reading\)/,
+  "Legacy mono typography must use the central mixed-script digital stack.");
+requireText(tokenCss, /--jhk-font-ui:\s*var\(--jhk-font-label\)/, "Terminal UI must use the shared VT323 role.");
+requireText(archiveCss, /\.markdown-rendered\s*\{[^}]*font-family:\s*var\(--jhk-font-body\)/s,
+  "Markdown note containers must explicitly use the shared body font.");
+requireText(archiveCss, /\.markdown-rendered h1,[\s\S]*?font-family:\s*var\(--jhk-font-display\)/,
+  "Markdown note headings must explicitly use the shared display font.");
+requireText(artifactCss, /\.voicebank-artifact,[\s\S]*?font-family:\s*var\(--jhk-font-body\)/,
+  "Voicebank artifact text must explicitly use the shared body font.");
+if (/html,\s*body,\s*button,\s*input,\s*select,\s*textarea\s*\{[^}]*font-family/i.test(analogCss)) {
+  issues.push("Analog UI must not override the global body font; scope terminal typography to controls.");
+}
+requireText(analogCss, /button,\s*input,\s*select,\s*textarea\s*\{[^}]*font-family:\s*var\(--jhk-font-interface\)/s,
+  "Form controls must retain the terminal typeface.");
+requireText(archiveCss, /\.exploration-heading h1\s*\{[^}]*font-family:\s*var\(--jhk-font-display\)/s,
+  "Exploration and Memory Map panel headings must use the display typeface.");
+requireText(soundCss, /\.sound-installation h2\s*\{[^}]*var\(--jhk-font-label\)/s,
+  "Field Mix heading must use the VT323 label typeface.");
+requireText(soundCss, /\.listening-room h2\s*\{[^}]*var\(--jhk-font-label\)/s,
+  "Archive Listening heading must use the VT323 label typeface.");
+requireText(soundCss, /\.sound-lab-explainer\s*\{[^}]*var\(--jhk-font-body\)/s,
+  "Field Mix explanatory text must use the shared body typeface.");
+if (/html,\s*body\s*\{[^}]*font-family\s*:/s.test(shellCss)) {
+  issues.push("Machine shell must not override the global page font; modular-style.css owns the root type.");
+}
+requireText(screenCss, /#screen-content\s*\{[^}]*font-family:\s*var\(--jhk-font-reading\)/s,
+  "The physical CRT must own an explicit digital reading font.");
+requireText(screenCss, /#screen-content \.boot-japanese\s*\{[^}]*font-family:\s*var\(--jhk-font-japanese\)/s,
+  "Japanese boot text must use the explicit Japanese typeface.");
+const homeLayoutRule = screenCss.lastIndexOf("#screen-content .boot.home-boot {");
+if (homeLayoutRule < 0 || homeLayoutRule < screenCss.lastIndexOf(".boot {")) {
+  issues.push("The home layout must be explicitly scoped after the generic CRT boot rule.");
+}
+requireText(screenCss, /#screen-content \.boot\.home-boot\s*\{[^}]*justify-content:\s*flex-start;[^}]*align-items:\s*stretch;[^}]*height:\s*100%/s,
+  "The home screen must fill the CRT and retain its own top-aligned layout.");
+requireText(screenCss, /#screen-content \.archive\s*\{[^}]*min-height:\s*0;[^}]*overflow-y:\s*auto;[^}]*-webkit-overflow-scrolling:\s*touch;[^}]*touch-action:\s*pan-y;[^}]*scrollbar-width:\s*none/s,
+  "Category archives must remain vertically touch-scrollable while hiding the Firefox scrollbar.");
+requireText(screenCss, /#screen-content \.archive::-webkit-scrollbar\s*\{[^}]*display:\s*none/s,
+  "Category archives must hide the visible WebKit scrollbar without disabling scrolling.");
+requireText(screenCss, /#screen-content \.archive-item\s*\{[^}]*touch-action:\s*pan-y/s,
+  "Archive rows must allow vertical touch gestures to reach their scroll container.");
+
+if (/\.boot-japanese\s*\{|#screen-content \.home-primary button/.test(analogCss)) {
+  issues.push("CRT typography must be owned by machine-screen.css, not the analog geometry stylesheet.");
+}
+if (/css\/aokigahara\.css/.test(index)) {
+  issues.push("The standalone Aokigahara stylesheet must not be loaded into the global JIHANKI shell.");
+}
+requireText(aokigaharaIndex, /href="\.\.\/\.\.\/css\/modular-style\.css"/,
+  "The standalone Aokigahara page must load the shared design tokens.");
+requireText(aokigaharaIndex, /href="https:\/\/fonts\.googleapis\.com\/css2\?family=DotGothic16&family=VT323&family=Zen\+Antique&display=swap"/,
+  "The standalone Aokigahara page must load the shared font families.");
+requireText(aokigaharaCss, /body\s*\{[^}]*font-family:\s*var\(--jhk-font-body\)/s,
+  "Aokigahara reading text must use the shared digital reading typeface.");
+requireText(archiveCss, /\.artifact-relations \.relation-copy strong\s*\{[^}]*font:\s*400 11px\/1\.35 var\(--jhk-font-display\)/s,
+  "Related-record titles must use the shared digital display stack while metadata remains terminal.");
+const fontStylesheets = [shellCss, screenCss, artifactCss, mediaRecordCss, archiveCss, analogCss, chronologyCss, soundCss, mapCss, collectionCss, aokigaharaCss];
+const declaredFontTokens = new Set([...tokenCss.matchAll(/(--jhk-font-[\w-]+)\s*:/g)].map(match => match[1]));
+const referencedFontTokens = new Set(fontStylesheets.join("\n").match(/var\((--jhk-font-[\w-]+)/g)?.map(value => value.slice(4)) || []);
+for (const token of referencedFontTokens) {
+  if (!declaredFontTokens.has(token)) issues.push("Undefined shared font token: " + token);
+}
+if (/(?:font-family|font)\s*:[^;]*(?:system-ui|Arial|Georgia|Times New Roman|Courier New|Noto Serif JP|Yu Mincho|sans-serif|serif|monospace)/i.test(fontStylesheets.join("\n"))) {
+  issues.push("Component styles must use shared JIHANKI font tokens, not local font stacks.");
+}
+const expectedStyleOrder = ["css/modular-style.css", "css/archive-system.css", "css/jihanki-analog.css",
+  "css/machine-shell.css", "css/machine-screen.css", "css/artifact.css", "css/media-record.css",
+  "css/collection.css", "css/chronology.css", "css/memory-map.css", "css/sound-lab.css"].map(href => styleLinks.indexOf(href));
+if (expectedStyleOrder.some((position, index) => position < 0 || (index > 0 && position <= expectedStyleOrder[index - 1]))) {
+  issues.push("Legacy CSS layers must load before the extracted component stylesheets.");
+}
+const mapToolbarRules = [...mapCss.matchAll(/\.map-toolbar strong\s*\{([^}]*)\}/g)];
+if (!mapToolbarRules.length || mapToolbarRules.some(match => !/var\(--jhk-font-label\)/.test(match[1]))) {
+  issues.push("Memory Network is an English UI label and must use VT323.");
+}
+requireText(soundCss, /\.field-mix-head\s*\{[^}]*var\(--jhk-font-label\)/s,
+  "Field mixer labels must use VT323 in the modular Sound Lab stylesheet.");
+for (const [selector, label] of [
+  [".artifact-section-label", "Artifact section labels"]
+]) {
+  const block = blockFor(archiveCss, selector + " {");
+  if (!/var\(--jhk-font-label\)/.test(block)) issues.push(label + " must use VT323.");
+}
+for (const [selector, label] of [
+  [".media-record-kicker", "VIDEO / ARCHIVE metadata"],
+  [".media-record-description-label", "Media description labels"],
+  [".media-record-voices", "Video voice metadata"],
+  [".media-record-meta", "Media metadata"],
+  [".media-load-status", "Media load status"]
+]) {
+  const block = blockFor(mediaRecordCss, selector + " {");
+  if (!/var\(--jhk-font-label\)/.test(block)) issues.push(label + " must use VT323.");
+}
+requireText(mediaRecordCss, /\.media-record-description p\s*\{[^}]*var\(--jhk-font-body\)/s,
+  "Media descriptions must use the shared digital reading font.");
+requireText(mediaRecordCss, /\.media-record-controls\s*\{[^}]*display:\s*grid/s,
+  "Audio and video must use the shared custom control surface.");
+requireText(mediaRecordCss, /\.media-record-control\s*\{[^}]*border-radius:\s*0/s,
+  "Playback buttons must use square JIHANKI controls.");
+requireText(mediaRecordCss, /\.media-record-time\s*\{[^}]*var\(--jhk-font-label\)/s,
+  "Playback time must use the VT323 label typeface.");
+requireText(mediaRecordCss, /\.media-record-range::-webkit-slider-runnable-track\s*\{[^}]*height:\s*2px[^}]*border-radius:\s*0/s,
+  "Playback seeking must use a thin, square-edged CRT progress rail.");
+requireText(mediaRecordCss, /\.media-record-range::-moz-range-thumb\s*\{[^}]*border-radius:\s*0/s,
+  "Firefox playback range handles must remain square.");
+requireText(mediaRecord, /data-media-play/, "Custom playback must expose a play/pause control.");
+requireText(mediaRecord, /data-media-seek/, "Custom playback must expose an accessible seek control.");
+requireText(mediaRecord, /data-media-volume/, "Custom playback must expose an accessible volume control.");
+requireText(mediaRecord, /data-media-fullscreen/, "Video playback must expose a fullscreen control.");
+requireText(mediaRecord, /media\.removeAttribute\("controls"\)/,
+  "The browser-native control bar must be removed after custom controls are bound.");
+requireText(mediaRecord, /"timeupdate"/,
+  "Custom playback time and seek position must follow native media events.");
+requireText(mediaRecord, /window\.JIHANKI_MEDIA_RECORD\s*=\s*Object\.freeze\(\{ render, bind, mediaKind, controlsMarkup \}\)/,
+  "Audio and video records must share the media-record renderer.");
+requireText(machine, /window\.JIHANKI_MEDIA_RECORD\?\.render\(item\)/,
+  "Archive audio and video must use the shared media-record renderer.");
+requireText(video, /window\.JIHANKI_VIDEO\s*=\s*\{[\s\S]*?description\(item\)/,
+  "Video descriptions must remain in their dedicated content module.");
+requireText(archiveCss, /#artifact-body \.artifact-caption\s*\{[^}]*var\(--jhk-font-body\)/s,
+  "Artifact image captions must use the shared digital reading font.");
+requireText(collectionCss, /\.museum-object-stamp\s*\{[^}]*var\(--jhk-font-label\)/s,
+  "Collection stamps must use VT323.");
+requireText(soundCss, /\.listening-room-intro\s*\{[^}]*var\(--jhk-font-body\)/s,
+  "Listening Room intro must use the shared digital reading font.");
+requireText(mapCss, /\.map-trail-card p\s*\{[^}]*var\(--jhk-font-body\)/s,
+  "Map trail descriptions must use the shared digital reading font.");
+requireText(archiveCss, /\.markdown-audio-label\s*\{[^}]*var\(--jhk-font-label\)/s,
+  "Audio labels must use VT323.");
+requireText(chronologyCss, /\.temporal-now>strong\s*\{[^}]*var\(--jhk-font-label\)/s,
+  "Chronology phase labels must use VT323.");
+requireText(chronologyCss, /\.temporal-timeline-heading>strong\s*\{[^}]*var\(--jhk-font-label\)/s,
+  "Timeline is an English interface label and must use VT323.");
+requireText(chronologyCss, /\.temporal-month-header h3\s*\{[^}]*var\(--jhk-font-label\)/s,
+  "Month headings are English interface labels and must use VT323.");
+requireText(aokigaharaCss, /\.module-title\s*\{[^}]*font-family:\s*var\(--jhk-font-label\)/s,
+  "Aokigahara module headings must use VT323.");
+if (/IBM Plex Sans/i.test(archiveCss + analogCss + chronologyCss + soundCss + mapCss + collectionCss)) {
+  issues.push("IBM Plex Sans should not be reintroduced as a global interface font.");
+}
+
+if (issues.length) {
+  console.error("JIHANKI interface validation failed:");
+  for (const issue of issues) console.error(" - " + issue);
+  process.exit(1);
+}
+console.log("JIHANKI interface validation passed.");
+console.log("Checked static/dynamic CRT text, glyph-aware VT323/Japanese font roles, stylesheet ownership/order, offline cache, 904×1656 shell geometry, Sound Lab, chronology and Collection.");

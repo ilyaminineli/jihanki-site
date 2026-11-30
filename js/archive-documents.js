@@ -1,0 +1,207 @@
+/* Canonical structured document loader, reader and full-text source for JIHANKI. */
+(function () {
+  "use strict";
+  const esc = value => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
+  const documents = new Map();
+
+  function safeURL(value) {
+    const raw = String(value || "").trim();
+    if (!raw || /^(javascript|data|vbscript):/i.test(raw) || raw.startsWith("//")) return "#";
+    try {
+      const url = new URL(raw, new URL("./", location.href));
+      return ["http:", "https:"].includes(url.protocol) ? url.href : "#";
+    } catch (_) { return "#"; }
+  }
+
+  function inline(value) {
+    let text = esc(value);
+    const tokens = [];
+    const token = html => { const key = "@@JHDOC" + tokens.length + "@@"; tokens.push(html); return key; };
+    text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) =>
+      token('<a class="markdown-link" href="' + esc(safeURL(href)) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>'));
+    const tick = String.fromCharCode(96);
+    const codePattern = new RegExp(tick + "([^" + tick + "]+)" + tick, "g");
+    text = text.replace(codePattern, (_, code) => token("<code>" + code + "</code>"));
+    text = text.replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>").replace(/__([^_\n]+?)__/g, "<strong>$1</strong>");
+    text = text.replace(/\*([^*\n]+?)\*/g, "<em>$1</em>").replace(/_([^_\n]+?)_/g, "<em>$1</em>");
+    text = text.replace(/\n/g, "<br>");
+    return text.replace(/@@JHDOC(\d+)@@/g, (_, index) => tokens[Number(index)]);
+  }
+
+  const EDITORIAL_STATUS = Object.freeze({
+    "visited": { label: "VISITED", tone: "visited" },
+    "subjective_observation": { label: "PERSONAL OBSERVATION", tone: "observation" },
+    "unverified lead": { label: "UNVERIFIED LEAD", tone: "unverified" },
+    "planned": { label: "PLANNED", tone: "planned" },
+    "completed": { label: "COMPLETED", tone: "completed" },
+    "recorded": { label: "RECORDED", tone: "recorded" },
+    "cross-reference": { label: "RELATED ACCOUNT", tone: "reference" },
+    "route context": { label: "ROUTE CONTEXT", tone: "context" },
+    "visit reference": { label: "VISIT REFERENCE", tone: "reference" },
+    "research_required": { label: "RESEARCH REQUIRED", tone: "unverified" },
+    "unidentified": { label: "UNIDENTIFIED", tone: "unverified" },
+    "status unclear": { label: "STATUS UNCLEAR", tone: "unverified" },
+    "soundtrack": { label: "SOUNDTRACK", tone: "context" },
+    "creative work": { label: "CREATIVE WORK", tone: "context" },
+    "archive development": { label: "ARCHIVE DEVELOPMENT", tone: "context" }
+  });
+
+  function editorialMeta(value) {
+    const source = String(value || "");
+    const marker = source.match(/^\[([^\]]+)\]\s*/);
+    if (!marker) return null;
+    const segments = marker[1].split(/\s*·\s*/).map(part => part.trim()).filter(Boolean);
+    const statusParts = (segments.shift() || "").split(/\s*\/\s*/).map(part => part.trim()).filter(Boolean);
+    const key = (statusParts.shift() || "").toLowerCase().replace(/\s+/g, " ");
+    const presentation = EDITORIAL_STATUS[key];
+    if (!presentation) return null;
+
+    const details = [...statusParts, ...segments];
+    const datePattern = /\b(?:around\s+)?\d{1,2}\s+[A-Za-z]+(?:\s+\d{4})?|\b(?:early|mid|late)\s+[A-Za-z]+(?:\s+\d{4})?|\b[A-Za-z]+\s+\d{4}\b/i;
+    const dates = details.filter(part => datePattern.test(part));
+    const context = details.filter(part => !datePattern.test(part));
+    return {
+      ...presentation,
+      date: dates.join(" · "),
+      context: context.join(" · "),
+      text: source.slice(marker[0].length).trim()
+    };
+  }
+
+  function paragraphBlock(value) {
+    const meta = editorialMeta(value);
+    if (!meta) return "<p>" + inline(value || "") + "</p>";
+    const date = meta.date
+      ? '<span class="archive-block-date">' + esc(meta.date) + "</span>" : "";
+    const context = meta.context
+      ? '<span class="archive-block-context">' + esc(meta.context) + "</span>" : "";
+    return '<div class="archive-document-paragraph archive-document-paragraph--tagged archive-document-paragraph--' + meta.tone + '">' +
+      '<div class="archive-block-meta" aria-label="Entry status and date">' +
+      '<span class="archive-block-status">' + esc(meta.label) + "</span>" + date + context +
+      "</div><p>" + inline(meta.text) + "</p></div>";
+  }
+
+  function sectionIndex(document) {
+    return new Map((document.sections || []).map(section => [section.id, section]));
+  }
+
+  function expandBlocks(blocks, document, mode, stack) {
+    return (blocks || []).map(block => {
+      if (!block || typeof block !== "object") return "";
+      if (block.type === "include-fragment") {
+        const id = String(block.fragmentId || "");
+        if (stack.has("fragment:" + id)) return "";
+        const next = new Set(stack); next.add("fragment:" + id);
+        return expandBlocks(document.sharedFragments?.[id] || [], document, mode, next);
+      }
+      if (block.type === "include-section") {
+        const id = String(block.sectionId || "");
+        if (stack.has("section:" + id)) return "";
+        const next = new Set(stack); next.add("section:" + id);
+        const section = sectionIndex(document).get(id);
+        return section ? expandBlocks(section.blocks, document, mode, next) : "";
+      }
+      if (mode === "text") {
+        return [block.text, block.label, block.alt, block.href, block.src, ...(Array.isArray(block.items) ? block.items : [])].filter(Boolean).join(" ");
+      }
+      switch (block.type) {
+        case "paragraph": return paragraphBlock(block.text || "");
+        case "quote": return "<blockquote>" + inline(block.text || "") + "</blockquote>";
+        case "heading": {
+          const level = Math.min(4, Math.max(3, Number(block.level) || 3));
+          return "<h" + level + ">" + inline(block.text || "") + "</h" + level + ">";
+        }
+        case "flow": return '<pre class="archive-document-flow">' + esc(block.text || "") + "</pre>";
+        case "divider": return "<hr>";
+        case "list": {
+          const tag = block.ordered ? "ol" : "ul";
+          const items = Array.isArray(block.items) ? block.items : [];
+          return "<" + tag + ">" + items.map(item => "<li>" + inline(item) + "</li>").join("") + "</" + tag + ">";
+        }
+        case "image": {
+          const src = safeURL(block.src);
+          const caption = block.caption ? '<figcaption class="markdown-image-caption">' + inline(block.caption) + '</figcaption>' : "";
+          return '<figure class="markdown-image-frame"><img class="markdown-image" src="' + esc(src) + '" alt="' + esc(block.alt || "") + '" loading="lazy" decoding="async">' + caption + '</figure>';
+        }
+        case "audio": {
+          const src = safeURL(block.src);
+          return '<div class="markdown-audio"><div class="markdown-audio-label">' + inline(block.label || "AUDIO") + '</div><audio controls preload="metadata" src="' + esc(src) + '"></audio></div>';
+        }
+        case "link": {
+          const href = safeURL(block.href);
+          return '<p><a class="markdown-link" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + inline(block.label || href) + "</a></p>";
+        }
+        default: return "";
+      }
+    }).join("");
+  }
+
+  function textFor(document) {
+    const sections = (document.sections || []).map(section => [section.title, expandBlocks(section.blocks, document, "text", new Set())].join(" "));
+    const fragments = Object.values(document.sharedFragments || {}).map(blocks => expandBlocks(blocks, document, "text", new Set()));
+    const claims = (document.claims || []).map(claim => [claim.id, claim.statement, claim.status, ...(claim.recordIds || []), ...(claim.citationIds || [])].filter(Boolean).join(" "));
+    const citations = (document.citations || []).map(source => [source.id, source.title, source.type, source.url, source.context, ...(source.supports || [])].filter(Boolean).join(" "));
+    const testimony = (document.testimony || []).map(entry => [entry.speaker, entry.text, entry.context, entry.handling].filter(Boolean).join(" "));
+    const credits = (document.credits || []).map(credit => [credit.role, credit.name].filter(Boolean).join(" "));
+    const provenance = (document.sourceDocuments || []).map(source => [source.path, source.role].filter(Boolean).join(" "));
+    const identifiers = [document.id, document.projectId, document.cover, ...(document.recordIds || []), ...(document.entityIds || []), ...(document.languages || [])];
+    const notes = document.notes || [];
+    return [
+      document.title, document.documentType, document.status, document.implementationStatus,
+      document.fictionNotice, ...(document.tags || []), ...identifiers, ...notes,
+      sections.join(" "), fragments.join(" "), claims.join(" "), citations.join(" "),
+      testimony.join(" "), credits.join(" "), provenance.join(" ")
+    ].filter(Boolean).join(" ").toLowerCase();
+  }
+
+  function render(documentId) {
+    const document = documents.get(String(documentId || ""));
+    if (!document) return "";
+    const sections = (document.sections || []).map(section => {
+      const content = expandBlocks(section.blocks, document, "html", new Set());
+      return '<section class="archive-document-section">' + (section.title ? "<h2>" + inline(section.title) + "</h2>" : "") + content + "</section>";
+    }).join("");
+    const credits = (document.credits || []).length
+      ? '<section class="archive-document-credits"><h2>Credits</h2><ul>' + document.credits.map(credit => "<li><strong>" + inline(credit.role || "") + ":</strong> " + inline(credit.name || "") + "</li>").join("") + "</ul></section>" : "";
+    const testimony = (document.testimony || []).length
+      ? '<section class="archive-document-testimony"><h2>Original testimony</h2><ul>' +
+      document.testimony.map(entry => "<li>" + (entry.speaker ? "<strong>" + inline(entry.speaker) + "</strong>" : "") +
+        "<blockquote>" + inline(entry.text || "") + "</blockquote>" +
+        (entry.context ? "<p>" + inline(entry.context) + "</p>" : "") +
+        (entry.handling ? "<small>" + inline(entry.handling) + "</small>" : "") + "</li>").join("") +
+      "</ul></section>" : "";
+    const notes = (document.notes || []).length
+      ? '<section class="archive-document-notes"><h2>Archive notes</h2><ul>' +
+      document.notes.map(note => "<li>" + inline(note) + "</li>").join("") + "</ul></section>" : "";
+    const claims = (document.claims || []).length
+      ? '<section class="archive-document-evidence"><h2>Evidence and editorial status</h2><ul>' + document.claims.map(claim => "<li>" + inline(claim.statement || "") + (claim.status ? ' <small>[' + esc(claim.status) + "]</small>" : "") + "</li>").join("") + "</ul></section>" : "";
+    const citations = (document.citations || []).length
+      ? '<section class="archive-document-citations"><h2>Sources and citations</h2><ol>' + document.citations.map(source => {
+        const href = safeURL(source.url);
+        return '<li><a class="markdown-link" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + inline(source.title || source.url) + "</a>" + (source.context ? "<p>" + inline(source.context) + "</p>" : "") + "</li>";
+      }).join("") + "</ol></section>" : "";
+    const notice = document.fictionNotice ? '<p class="archive-document-notice">' + inline(document.fictionNotice) + "</p>" : "";
+    return notice + credits + testimony + notes + sections + claims + citations;
+  }
+
+  const ready = fetch("data/documents.json", { cache: "no-cache" })
+    .then(response => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+    .then(payload => {
+      if (!payload || payload.schemaVersion !== 1 || !Array.isArray(payload.documents)) throw new Error("Unsupported structured document schema");
+      payload.documents.forEach(document => {
+        if (!document || typeof document.id !== "string" || !document.id.trim() || documents.has(document.id)) throw new Error("Invalid or duplicate structured document ID");
+        if (!Array.isArray(document.sections)) throw new Error("Missing sections array: " + document.id);
+        documents.set(document.id, document);
+      });
+      return true;
+    })
+    .catch(error => { console.error("JIHANKI structured documents could not be loaded:", error); return false; });
+
+  window.JIHANKI_DOCUMENTS_READY = ready;
+  window.JIHANKI_DOCUMENTS = {
+    get(id) { return documents.get(String(id || "")) || null; },
+    searchText(id) { const document = documents.get(String(id || "")); return document ? textFor(document) : ""; },
+    render,
+    ids() { return [...documents.keys()]; }
+  };
+})();
