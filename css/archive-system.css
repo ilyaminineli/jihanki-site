@@ -756,9 +756,10 @@ video[controls]:focus-visible,
 
 .exploration-heading h1 {
   margin: 6px 0 0;
-  font-size: 17px;
+  color: var(--jhk-text-strong);
+  font: 400 17px/1.2 var(--jhk-font-display);
   letter-spacing: .12em;
-  font-weight: 400;
+  font-synthesis: none;
 }
 
 .exploration-empty,
@@ -1192,6 +1193,7 @@ video[controls]:focus-visible,
 }
 
 .sound-installation h2 {
+  font-family: var(--jhk-font-display);
   font-size: 18px;
   letter-spacing: .1em;
   font-weight: 400;
@@ -3008,13 +3010,16 @@ select {
 .sound-installation h2 {
   margin: 12px 0 6px;
   color: var(--jhk-color-gray-241);
+  font-family: var(--jhk-font-display);
   font-size: 21px;
   letter-spacing: .1em;
   font-weight: 400;
+  font-synthesis: none;
 }
 
 .sound-lab-explainer {
   color: var(--jhk-color-gray-170) !important;
+  font-family: var(--jhk-font-body) !important;
   font-size: 11px;
   line-height: 1.65 !important;
 }

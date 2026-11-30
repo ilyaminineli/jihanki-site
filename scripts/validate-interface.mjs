@@ -284,6 +284,19 @@ requireText(archiveCss, /\.markdown-rendered h1,[\s\S]*?font-family:\s*var\(--jh
   "Markdown note headings must explicitly use the shared display font.");
 requireText(artifactCss, /\.voicebank-artifact,[\s\S]*?font-family:\s*var\(--jhk-font-body\)/,
   "Voicebank artifact text must explicitly use the shared body font.");
+if (/html,\s*body,\s*button,\s*input,\s*select,\s*textarea\s*\{[^}]*font-family/i.test(analogCss)) {
+  issues.push("Analog UI must not override the global body font; scope terminal typography to controls.");
+}
+requireText(analogCss, /button,\s*input,\s*select,\s*textarea\s*\{[^}]*font-family:\s*var\(--jhk-font-interface\)/s,
+  "Form controls must retain the terminal typeface.");
+requireText(archiveCss, /\.exploration-heading h1\s*\{[^}]*font-family:\s*var\(--jhk-font-display\)/s,
+  "Exploration and Memory Map panel headings must use the display typeface.");
+const soundHeadingRules = [...archiveCss.matchAll(/\.sound-installation h2\s*\{([^}]*)\}/g)];
+if (soundHeadingRules.length < 2 || soundHeadingRules.some((match) => !/font-family:\s*var\(--jhk-font-display\)/.test(match[1]))) {
+  issues.push("All legacy Sound Lab heading overrides must preserve the display typeface.");
+}
+requireText(archiveCss, /\.sound-lab-explainer\s*\{[^}]*font-family:\s*var\(--jhk-font-body\)\s*!important/s,
+  "Sound Lab explanatory text must preserve the shared body typeface.");
 if (/IBM Plex Sans/i.test(archiveCss + analogCss + chronologyCss + soundCss + mapCss + collectionCss)) {
   issues.push("IBM Plex Sans should not be reintroduced as a global interface font.");
 }
