@@ -281,8 +281,8 @@ requireText(index, /rel="preconnect" href="https:\/\/fonts\.googleapis\.com"/,
   "Google Fonts should be preconnected from the document head.");
 requireText(index, /rel="preconnect" href="https:\/\/fonts\.gstatic\.com" crossorigin/,
   "Google font files should use an early gstatic preconnect.");
-requireText(tokenCss, /--jhk-font-terminal:\s*["']VT323["']/,
-  "The canonical English typeface must be VT323.");
+requireText(tokenCss, /--jhk-font-terminal:\s*["']VT323["'],\s*["']Zen Antique["'],\s*["']DotGothic16["']/,
+  "The canonical control typeface must use VT323 for Latin and Japanese fallback faces for CJK glyphs.");
 requireText(tokenCss, /--jhk-font-reading:\s*["']VT323["'],\s*["']Zen Antique["']/,
   "Reading content must use VT323 for Latin glyphs and Zen Antique for Japanese glyphs.");
 requireText(tokenCss, /--jhk-font-label:\s*var\(--jhk-font-terminal\)/,
