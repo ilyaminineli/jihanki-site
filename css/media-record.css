@@ -1,0 +1,223 @@
+/* AUDIO / VIDEO RECORD BODY */
+.media-record {
+  width: 100%;
+  max-width: 900px;
+  min-width: 0;
+  margin: 0 auto;
+  color: var(--jhk-text);
+}
+
+.media-record-intro {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+
+.media-record-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: var(--jhk-text-muted);
+  font: 8px/1.4 var(--jhk-font-label);
+  letter-spacing: .12em;
+}
+
+.media-record-kicker i {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 12px;
+  height: 1px;
+  background: var(--jhk-line-soft);
+}
+
+.media-record-description {
+  max-width: 76ch;
+  padding-left: 10px;
+  border-left: 1px solid var(--jhk-line-strong);
+  color: var(--jhk-text-soft);
+}
+
+.media-record-description-label {
+  display: block;
+  margin: 0 0 4px;
+  color: var(--jhk-text-muted);
+  font: 8px/1.4 var(--jhk-font-label);
+  letter-spacing: .13em;
+}
+
+.media-record-description p {
+  margin: 0;
+  font: 11px/1.65 var(--jhk-font-body);
+  overflow-wrap: anywhere;
+}
+
+.media-record-voices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 12px;
+  color: var(--jhk-text-soft);
+  font: 8px/1.45 var(--jhk-font-label);
+  letter-spacing: .08em;
+}
+
+.media-record-voices-label {
+  color: var(--jhk-text-muted);
+  letter-spacing: .12em;
+}
+
+.media-record-voices-value {
+  color: var(--jhk-text);
+}
+
+.media-record-stage {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--jhk-line);
+  background: var(--jhk-ink);
+}
+
+.media-record-stage--video {
+  padding: 7px;
+}
+
+.media-record-player {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.media-record-player--video {
+  max-height: 68vh;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: var(--jhk-color-gray-0);
+  object-fit: contain;
+}
+
+.media-record-stage--audio {
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+  padding: 12px;
+  background: var(--jhk-panel);
+}
+
+.media-record-player--audio {
+  height: 42px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color-scheme: dark;
+  accent-color: var(--jhk-text-strong);
+  filter: grayscale(1) contrast(.94);
+}
+
+.media-record-player--audio::-webkit-media-controls-panel {
+  border-radius: 0;
+  background: var(--jhk-panel-raised);
+}
+
+.media-record-player--audio::-webkit-media-controls-enclosure {
+  border-radius: 0;
+  background: var(--jhk-panel-raised);
+}
+
+.media-record-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin: 9px 0 0;
+}
+
+.media-record-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  color: var(--jhk-text-muted);
+  font: 8px/1.4 var(--jhk-font-label);
+  letter-spacing: .08em;
+}
+
+.media-record-meta span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.media-record-meta small {
+  color: var(--jhk-text-faint);
+  font: inherit;
+  font-size: 7px;
+}
+
+.media-record-meta b {
+  color: var(--jhk-text-soft);
+  font-weight: 400;
+}
+
+.media-load-status {
+  margin: 2px 0;
+  color: var(--jhk-text-muted);
+  font: 9px/1.4 var(--jhk-font-label);
+}
+
+.media-load-status:empty {
+  display: none;
+}
+
+.media-load-status button {
+  margin-left: 6px;
+  padding: 5px 8px;
+  border: 1px solid var(--jhk-line-strong);
+  background: var(--jhk-panel);
+  color: var(--jhk-text);
+  font: 9px/1.2 var(--jhk-font-label);
+  cursor: pointer;
+}
+
+.media-load-status button:hover,
+.media-load-status button:focus-visible {
+  border-color: var(--jhk-focus);
+  color: var(--jhk-text-strong);
+}
+
+@media (max-width: 560px) {
+  .media-record-intro {
+    gap: 8px;
+    margin-bottom: 11px;
+  }
+
+  .media-record-description p {
+    font-size: 10px;
+  }
+
+  .media-record-stage--video {
+    padding: 4px;
+  }
+
+  .media-record-player--video {
+    max-height: 58vh;
+  }
+
+  .media-record-stage--audio {
+    min-height: 64px;
+    padding: 8px;
+  }
+
+  .media-record-player--audio {
+    height: 40px;
+  }
+
+  .media-record-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

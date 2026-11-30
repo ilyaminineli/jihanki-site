@@ -27,6 +27,7 @@ const index = read("index.html");
 const shellCss = read("css/machine-shell.css");
 const screenCss = read("css/machine-screen.css");
 const artifactCss = read("css/artifact.css");
+const mediaRecordCss = read("css/media-record.css");
 const tokenCss = read("css/modular-style.css");
 const archiveCss = read("css/archive-system.css");
 const analogCss = read("css/jihanki-analog.css");
@@ -38,6 +39,8 @@ const aokigaharaCss = read("css/aokigahara.css");
 const aokigaharaIndex = read("projects/aokigahara/index.html");
 const serviceWorker = read("sw.js");
 const machine = read("js/machine.js");
+const mediaRecord = read("js/media-record.js");
+const video = read("js/video.js");
 const interaction = read("js/interaction-model.js");
 const museum = read("js/museum.js");
 const audio = read("js/audio.js");
@@ -136,7 +139,7 @@ for (const event of ["pause", "ended", "emptied", "abort", "error"]) {
 requireText(machine, /window\.JIHANKI_AUDIO\.bindMedia\(body\)/, "Archive audio and video elements must be registered with ambient suppression.");
 
 const closeStart = machine.indexOf("function closeArtifact(");
-const closeEnd = machine.indexOf("function mediaMetadataMarkup(", closeStart);
+const closeEnd = machine.indexOf("function bindImageFallback(", closeStart);
 const closeArtifact = closeStart >= 0 && closeEnd > closeStart ? machine.slice(closeStart, closeEnd) : "";
 requireText(closeArtifact, /!preserveMapReturn\s*&&\s*artifactContent\.querySelector\("\.memory-map-panel"\)/,
   "Closing the map itself must clear its map return context.");
@@ -393,7 +396,7 @@ requireText(aokigaharaCss, /body\s*\{[^}]*font-family:\s*var\(--jhk-font-body\)/
   "Aokigahara reading text must use the shared digital reading typeface.");
 requireText(archiveCss, /\.artifact-relations \.relation-copy strong\s*\{[^}]*font:\s*400 11px\/1\.35 var\(--jhk-font-display\)/s,
   "Related-record titles must use the shared digital display stack while metadata remains terminal.");
-const fontStylesheets = [shellCss, screenCss, artifactCss, archiveCss, analogCss, chronologyCss, soundCss, mapCss, collectionCss, aokigaharaCss];
+const fontStylesheets = [shellCss, screenCss, artifactCss, mediaRecordCss, archiveCss, analogCss, chronologyCss, soundCss, mapCss, collectionCss, aokigaharaCss];
 const declaredFontTokens = new Set([...tokenCss.matchAll(/(--jhk-font-[\w-]+)\s*:/g)].map(match => match[1]));
 const referencedFontTokens = new Set(fontStylesheets.join("\n").match(/var\((--jhk-font-[\w-]+)/g)?.map(value => value.slice(4)) || []);
 for (const token of referencedFontTokens) {
@@ -403,7 +406,7 @@ if (/(?:font-family|font)\s*:[^;]*(?:system-ui|Arial|Georgia|Times New Roman|Cou
   issues.push("Component styles must use shared JIHANKI font tokens, not local font stacks.");
 }
 const expectedStyleOrder = ["css/modular-style.css", "css/archive-system.css", "css/jihanki-analog.css",
-  "css/machine-shell.css", "css/machine-screen.css", "css/artifact.css", "css/collection.css",
+  "css/machine-shell.css", "css/machine-screen.css", "css/artifact.css", "css/media-record.css", "css/collection.css",
   "css/chronology.css", "css/memory-map.css", "css/sound-lab.css"].map(href => styleLinks.indexOf(href));
 if (expectedStyleOrder.some((position, index) => position < 0 || (index > 0 && position <= expectedStyleOrder[index - 1]))) {
   issues.push("Legacy CSS layers must load before the extracted component stylesheets.");
@@ -417,22 +420,33 @@ if (!soundModuleRules.length || soundModuleRules.some(match => !/var\(--jhk-font
   issues.push("Build a mix must use VT323 in the modular Sound Lab stylesheet.");
 }
 for (const [selector, label] of [
-  [".artifact-section-label", "Artifact section labels"],
-  [".video-artifact-meta", "VIDEO / ARCHIVE metadata"],
-  [".video-artifact-description-label", "Video description labels"],
-  [".video-artifact-voices", "Video voice metadata"]
+  [".artifact-section-label", "Artifact section labels"]
 ]) {
   const block = blockFor(archiveCss, selector + " {");
   if (!/var\(--jhk-font-label\)/.test(block)) issues.push(label + " must use VT323.");
 }
-requireText(archiveCss, /\.video-artifact-description\s*\{[^}]*var\(--jhk-font-body\)/s,
-  "Video descriptions must use the shared digital reading font.");
+for (const [selector, label] of [
+  [".media-record-kicker", "VIDEO / ARCHIVE metadata"],
+  [".media-record-description-label", "Media description labels"],
+  [".media-record-voices", "Video voice metadata"],
+  [".media-record-meta", "Media metadata"],
+  [".media-load-status", "Media load status"]
+]) {
+  const block = blockFor(mediaRecordCss, selector + " {");
+  if (!/var\(--jhk-font-label\)/.test(block)) issues.push(label + " must use VT323.");
+}
+requireText(mediaRecordCss, /\.media-record-description p\s*\{[^}]*var\(--jhk-font-body\)/s,
+  "Media descriptions must use the shared digital reading font.");
+requireText(mediaRecordCss, /\.media-record-player--audio\s*\{[^}]*color-scheme:\s*dark/s,
+  "Audio controls must use the dark native playback scheme.");
+requireText(mediaRecord, /window\.JIHANKI_MEDIA_RECORD\s*=\s*Object\.freeze\(\{ render, bind, mediaKind \}\)/,
+  "Audio and video records must share the media-record renderer.");
+requireText(machine, /window\.JIHANKI_MEDIA_RECORD\?\.render\(item\)/,
+  "Archive audio and video must use the shared media-record renderer.");
+requireText(video, /window\.JIHANKI_VIDEO\s*=\s*\{[\s\S]*?description\(item\)/,
+  "Video descriptions must remain in their dedicated content module.");
 requireText(archiveCss, /#artifact-body \.artifact-caption\s*\{[^}]*var\(--jhk-font-body\)/s,
   "Artifact image captions must use the shared digital reading font.");
-requireText(archiveCss, /\.media-metadata\s*\{[^}]*var\(--jhk-font-label\)/s,
-  "Media metadata must use VT323.");
-requireText(archiveCss, /\.media-load-status\s*\{[^}]*var\(--jhk-font-label\)/s,
-  "Media load status must use VT323.");
 requireText(collectionCss, /\.museum-object-stamp\s*\{[^}]*var\(--jhk-font-label\)/s,
   "Collection stamps must use VT323.");
 requireText(soundCss, /\.listening-room-intro\s*\{[^}]*var\(--jhk-font-body\)/s,
