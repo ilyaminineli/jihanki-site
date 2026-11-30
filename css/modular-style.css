@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Zen+Antique&display=swap");
+
 /* JIHANKI DESIGN TOKENS */
 :root {
   color-scheme: dark;
@@ -332,14 +334,14 @@
   --jhk-transparent: transparent;
 
   /* Typography */
-  --jhk-font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --jhk-font-body: Georgia, "Times New Roman", "Zen Antique", serif;
+  --jhk-font-mono: "VT323", "Courier New", monospace;
   --jhk-font-display: "Zen Antique", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --jhk-font-body: "Zen Antique", Georgia, "Times New Roman", serif;
   --jhk-font-japanese: var(--jhk-font-display);
   --jhk-font-japanese-dot: "DotGothic16", "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
-  --jhk-font-mono: "VT323", "Courier New", monospace;
+  --jhk-font-ui: var(--jhk-font-mono);
   --jhk-font-interface: var(--jhk-font-mono);
-  --jhk-font-meta: 9px/1.4 var(--jhk-font-ui);
+  --jhk-font-meta: 9px/1.4 var(--jhk-font-mono);
 
   /* Shape, spacing, and shared borders */
   --jhk-radius: 0;
@@ -363,4 +365,17 @@
   --jhk-export-edge: var(--jhk-color-gray-170);
   --jhk-export-soft-rule: var(--jhk-color-gray-221);
   --jhk-export-dark-rule: var(--jhk-color-gray-85);
+}
+
+/* Global type defaults: content uses Zen Antique; controls use the JIHANKI terminal face. */
+html,
+body {
+  font-family: var(--jhk-font-body);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--jhk-font-ui);
 }

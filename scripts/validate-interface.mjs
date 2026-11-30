@@ -256,7 +256,22 @@ requireText(machine, /tab === "more"/, "More Views does not have a renderer.");
 for (const selector of [".museum-tabs", ".museum-more-list", ".museum-shelf", ".museum-trail-preview"]) {
   if (!archiveCss.includes(selector)) issues.push("Active archive stylesheet is missing " + selector + ".");
 }
-const fonts = analogCss + "\n" + tokenCss;
+const fonts = tokenCss;
+requireText(fonts, /^@import url\("https:\/\/fonts\.googleapis\.com\/css2\?family=DotGothic16.*family=VT323.*family=Zen\+Antique.*display=swap"\);/s,
+  "Google font loading must be owned by modular-style.css.");
+if (/fonts\.googleapis\.com/.test(analogCss)) issues.push("Font loading must not be duplicated in a component stylesheet.");
+requireText(index, /rel="preconnect" href="https:\/\/fonts\.googleapis\.com"/,
+  "Google Fonts should be preconnected from the document head.");
+requireText(index, /rel="preconnect" href="https:\/\/fonts\.gstatic\.com" crossorigin/,
+  "Google font files should use an early gstatic preconnect.");
+requireText(tokenCss, /--jhk-font-ui:\s*var\(--jhk-font-mono\)/,
+  "Interface typography must use the terminal font token.");
+requireText(tokenCss, /--jhk-font-body:\s*["']Zen Antique["']/,
+  "Zen Antique must be the primary body font, not a trailing fallback.");
+requireText(tokenCss, /--jhk-font-meta:\s*9px\/1\.4 var\(--jhk-font-mono\)/,
+  "Metadata typography must use the terminal font token.");
+requireText(tokenCss, /html,\s*body\s*\{[^}]*font-family:\s*var\(--jhk-font-body\)/s,
+  "The page baseline must inherit the shared body font.");
 requireText(fonts, /family=DotGothic16/, "DotGothic16 font is not loaded.");
 requireText(fonts, /family=Zen\+Antique/, "Zen Antique font is not loaded.");
 requireText(fonts, /family=VT323/, "VT323 font is not loaded.");
@@ -272,4 +287,4 @@ if (issues.length) {
   process.exit(1);
 }
 console.log("JIHANKI interface validation passed.");
-console.log("Checked stylesheet links and offline cache, 904×1656 shell geometry, square sound switch, retired rotation paths, chronology presentation, Collection hierarchy and type roles.");
+console.log("Checked stylesheet links and offline cache, shared font loading and type roles, 904×1656 shell geometry, sound switch, chronology and Collection hierarchy.");
