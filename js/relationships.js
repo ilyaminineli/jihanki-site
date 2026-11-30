@@ -30,6 +30,16 @@
         "id": "dynakyris-japan-corroborations",
         "kind": "companion-diary-context",
         "label": "SAME SHOP / SEPARATE VISIT ACCOUNTS"
+      },
+      {
+        "id": "photo-167",
+        "kind": "documented-visit-photograph",
+        "label": "UENO CASTLE / NIGHT APPROACH"
+      },
+      {
+        "id": "photo-172",
+        "kind": "documented-visit-photograph",
+        "label": "UENO CASTLE / ILLUMINATED KEEP"
       }
     ],
 
@@ -141,8 +151,8 @@
       { id: "photo-173", kind: "field-visit-photograph", label: "SATYAM 1 / PRESENT-DAY CLEARING" }
     ],
     "photo-06": [
-      { id: "photo-170", kind: "possible-same-viewpoint", label: "POSSIBLE SAME VIEWPOINT" },
-      { id: "photo-171", kind: "possible-same-viewpoint", label: "POSSIBLE SAME VIEWPOINT" }
+      { id: "photo-170", kind: "possible-same-viewpoint", label: "GOKODAI / FOGGY VIEWPOINT" },
+      { id: "photo-171", kind: "possible-same-viewpoint", label: "GOKODAI / BENCHES ABOVE THE CLOUDS" }
     ],
     "photo-127": [
       { id: "photo-173", kind: "same-site-context", label: "SAME SATYAM 1 PLACE / PRESENT-DAY VIEW" },
