@@ -172,7 +172,13 @@ requireText(temporal, /new Intl\.DateTimeFormat\(["']en-GB["'], \{ weekday:/,
 requireText(temporal, /new Intl\.DateTimeFormat\(["']en-GB["'], \{ hour:/,
   "Chronology visitor-local time must use the explicit English locale.");
 
-requireText(analogCss, /transform:\s*scale\(2\.307479, 2\.436441\)/, "Inner CRT scale no longer matches the sound hit-area calculation.");
+const crtScaleX = Number.parseFloat(tokenCss.match(/--jhk-crt-scale-x:\s*([\\d.]+)/)?.[1] || "NaN");
+const crtScaleY = Number.parseFloat(tokenCss.match(/--jhk-crt-scale-y:\s*([\\d.]+)/)?.[1] || "NaN");
+requireText(analogCss, /transform:\s*scale\(var\\(--jhk-crt-scale-x\\), var\\(--jhk-crt-scale-y\\)\)/,
+  "The CRT scale must consume the shared CSS coordinate tokens.");
+if (!Number.isFinite(crtScaleX) || !Number.isFinite(crtScaleY) || crtScaleX <= 0 || crtScaleY <= 0) {
+  issues.push("Shared CRT scale tokens must be positive finite numbers.");
+}
 
 /* Exercise the two-stage machine and CRT transform at representative viewport sizes. */
 const viewportCases = [
@@ -190,8 +196,8 @@ for (const viewport of viewportCases) {
   const fitScale = Math.min(viewport.width / 904, viewport.height / 1656, 1);
   const scrollable = (narrow || shortLandscape) && (1656 * widthScale + 24 > viewport.height);
   const scale = scrollable ? widthScale : fitScale;
-  const hitWidth = Math.max(26, 44 / (scale * 2.307479)) * scale * 2.307479;
-  const hitHeight = Math.max(26, 44 / (scale * 2.436441)) * scale * 2.436441;
+  const hitWidth = Math.max(26, 44 / (scale * crtScaleX)) * scale * crtScaleX;
+  const hitHeight = Math.max(26, 44 / (scale * crtScaleY)) * scale * crtScaleY;
   if (!Number.isFinite(scale) || scale <= 0) issues.push("Invalid machine scale at " + viewport.name + ".");
   if (hitWidth < 43.99 || hitHeight < 43.99) issues.push("Sound hit target falls below 44 CSS px at " + viewport.name + ".");
 }
