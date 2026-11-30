@@ -854,7 +854,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The album uses several child patches, each responsible for a layer of the imagined environment. They run independently and share values such as activity, memory reliability, event density, instability, spatial movement and ritual intensity."
+              "text": "The album is built from a network of child patches. Each patch handles a layer of the imagined environment. They run independently and share values such as activity, memory reliability, event density, instability, spatial movement and ritual intensity."
             }
           ]
         },
