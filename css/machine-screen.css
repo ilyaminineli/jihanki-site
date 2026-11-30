@@ -50,13 +50,28 @@
 
 #screen-content {
     position: relative;
-    width: 100%;
-    height: 100%;
+    width: var(--jhk-crt-content-width);
+    height: var(--jhk-crt-content-height);
+    padding: 0;
     z-index: 20;
     overflow: hidden;
     color: var(--jhk-color-gray-220-a-8400);
     font-family: var(--jhk-font-reading);
+    transform: scale(var(--jhk-crt-scale-x), var(--jhk-crt-scale-y));
+    transform-origin: top left;
 }
+
+
+/* Credit counter is a physical-screen overlay; scale it with the CRT content. */
+#screen .credit-display {
+    top: 11.6px;
+    right: 16.2px;
+    font-family: var(--jhk-font-mono);
+    font-size: 6px;
+    transform: scale(var(--jhk-crt-scale-x), var(--jhk-crt-scale-y));
+    transform-origin: top right;
+}
+
 
 /* START SCREEN  */
 
