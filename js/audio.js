@@ -111,7 +111,6 @@
   }
   function clearMedia() {
     activeMedia.clear();
-    panelSuppression.clear();
     manualDuck = false;
   }
   function suppressForPanel(panelId, enabled) {
