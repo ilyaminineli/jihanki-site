@@ -272,7 +272,7 @@ for (const selector of [".museum-tabs", ".museum-more-list", ".museum-shelf", ".
   if (!archiveCss.includes(selector)) issues.push("Active archive stylesheet is missing " + selector + ".");
 }
 const fonts = index;
-requireText(fonts, /href="https:\/\/fonts\.googleapis\.com\/css2\?family=DotGothic16&family=VT323&family=Zen\+Antique&display=swap"[^>]*rel="stylesheet"/,
+requireText(fonts, /<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["']https:\/\/fonts\.googleapis\.com\/css2\?family=DotGothic16&family=VT323&family=Zen\+Antique&display=swap["'])[^>]*>/i,
   "Google font families must be requested directly from the document head.");
 if (/fonts\.googleapis\.com/.test(tokenCss + analogCss)) {
   issues.push("Font requests must stay in index.html; design tokens only define font roles.");
