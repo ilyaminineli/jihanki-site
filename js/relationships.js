@@ -423,8 +423,8 @@
       stages: [
         { title: "DEPARTURE / SAIKONEON", detail: "The ascent began directly from the Saikoneon residence. Lake Saiko is retained as regional context, not as a precise trailhead coordinate." },
         { title: "ASCENT / FINDING THE RIDGE TRAIL", detail: "The ground was steep and sliding. Eli found a metal hook and used it to help Taki climb; a trail was eventually found through the ridge." },
-        { title: "MANYŌSHŪ STONE", detail: "One of the two important checkpoints recorded in the daily note. The stone preserves a tanka associated with Mount Fuji." },
-        { title: "CLOUD VIEWPOINT", detail: "The second recorded checkpoint: a viewpoint with a wooden structure, where clouds passed through the landscape and several videos were recorded." }
+        { title: "MANYŌSHŪ STONE", detail: "The first checkpoint in the daily note. The stone carries a tanka associated with Mount Fuji." },
+        { title: "CLOUD VIEWPOINT", detail: "The second checkpoint: a wooden viewpoint where clouds moved across the view. Several videos were recorded here." }
       ],
       photoIds: ["photo-219", "photo-220", "photo-221", "photo-222", "photo-223"]
     },
@@ -460,7 +460,7 @@
       stops: ["Fujikawaguchiko", "Mount Fuji", "McDonald’s 139 Fujiyoshida"],
       mode: "1 AUGUST / BUS, SUMMIT CLIMB AND RETURN",
       mapLine: false,
-      description: "The 1 August daily chapter and Takismana’s complete account describe the bus approach, ascent to the summit shrine and crater, difficult descent on the wrong trail, several buses back to Fujikawaguchiko and the Fuji-view McDonald’s stop. The trailhead and exact descent route are not identified, so this is an ordered memory sequence rather than a plotted hiking route.",
+      description: "The 1 August chapter and Takismana’s account describe the bus to the trailhead, the climb to the summit shrine and crater, a difficult descent on the wrong trail, several buses back to Fujikawaguchiko and the McDonald’s stop with a view of Fuji. The trailhead and descent route are unknown; the stops below follow the order of the account and are not a mapped hiking route.",
       stages: [
         { title: "APPROACH / FUJIKAWAGUCHIKO", detail: "The car was left in Fujikawaguchiko before the bus climbed through the forest to the crowded trailhead. The exact trailhead is not named." },
         { title: "ASCENT / VOLCANIC GRAVEL", detail: "The account recalls rocky slopes, loose volcanic gravel, increasingly expensive water and vending machines at the upper stations." },
