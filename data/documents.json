@@ -4563,6 +4563,13 @@
           "migrationStatus": "historical-source-not-present-on-redesign-branch",
           "runtimeDependency": false
         }
+      ],
+      "sourceDocuments": [
+        {
+          "path": "documents/notes/dynakyris-japan-corroborations-2026-11-27.md",
+          "gitBlobSha": "c27283599fd4aa31428d0158482c228ac44a2b47",
+          "role": "original companion-diary source for the two edited English summaries; source wording is not quoted verbatim"
+        }
       ]
     },
     {
@@ -4857,6 +4864,112 @@
               "text": "The refrain does not resolve into a simple answer. Near the end, the voice admits that it would still like to try touching happiness, even while remaining afraid of it."
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "photo-identification-evidence",
+      "title": "Internal photo identification evidence — event and location checks",
+      "documentType": "internal-research-note",
+      "date": "2026-11-27",
+      "status": "internal",
+      "visibility": "internal",
+      "languages": [
+        "en"
+      ],
+      "recordIds": [
+        "photo-179",
+        "photo-180"
+      ],
+      "tags": [
+        "internal curation",
+        "photo identification",
+        "event corroboration"
+      ],
+      "notes": [
+        "Internal curation data only. This document is deliberately not attached to a catalogue record and is not a visitor-facing archive entry.",
+        "The former cross-collection photo register has been retired as a public document. Photo descriptions, confirmed locations and curated connections remain in the individual archive records."
+      ],
+      "sections": [
+        {
+          "id": "nagahama-furusato-event-evidence",
+          "title": "Nagahama Furusato Festival — 15 August 2026",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The two fireworks photographs, photo-179 and photo-180, are traveller-confirmed as different moments from the Nagahama Furusato Festival on 15 August 2026, beside Lake Kawaguchi. Their canonical descriptions and location metadata remain on the individual photograph records."
+            },
+            {
+              "type": "paragraph",
+              "text": "The event document `event-2026-08-15-nagahama-furusato-festival` is connected to both photographs through the structured record graph. The separate 2 August Hanabi memory is not conflated with this named event."
+            },
+            {
+              "type": "paragraph",
+              "text": "The register records corroborating public event references, not proof of camera GPS or a more precise viewpoint. The archive keeps the supported locality and event date without inventing a camera position."
+            }
+          ]
+        },
+        {
+          "id": "supporting-sources",
+          "title": "Supporting public references",
+          "blocks": [
+            {
+              "type": "link",
+              "label": "Fujikawaguchiko Town — Nagahama Furusato Festival",
+              "href": "https://www.town.fujikawaguchiko.lg.jp/ka/info.php?if_id=740"
+            },
+            {
+              "type": "link",
+              "label": "Walkerplus — 2026 Nagahama Furusato Festival listing",
+              "href": "https://www.walkerplus.com/event/ar0419e195711/data.html"
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "nagahama-photo-event-identification",
+          "statement": "photo-179 and photo-180 are traveller-confirmed photographs from the Nagahama Furusato Festival on 15 August 2026; the exact camera position is not asserted.",
+          "status": "traveller-confirmed",
+          "recordIds": [
+            "photo-179",
+            "photo-180"
+          ],
+          "citationIds": [
+            "fujikawaguchiko-nagahama-festival",
+            "walkerplus-nagahama-festival"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "id": "fujikawaguchiko-nagahama-festival",
+          "type": "municipal-event-reference",
+          "title": "Fujikawaguchiko Town — Nagahama Furusato Festival",
+          "url": "https://www.town.fujikawaguchiko.lg.jp/ka/info.php?if_id=740",
+          "supports": [
+            "nagahama-photo-event-identification"
+          ],
+          "context": "Public event reference retained as corroboration for the named festival and date; it does not establish a photograph's exact camera position."
+        },
+        {
+          "id": "walkerplus-nagahama-festival",
+          "type": "event-listing",
+          "title": "Walkerplus — 2026 Nagahama Furusato Festival listing",
+          "url": "https://www.walkerplus.com/event/ar0419e195711/data.html",
+          "supports": [
+            "nagahama-photo-event-identification"
+          ],
+          "context": "Secondary event listing retained as corroboration for the named festival and date."
+        }
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown",
+          "gitBlobSha": "04b8e8d1b676fb24b10900ad39d3c99cbbcc10e5",
+          "role": "historical cross-collection photo identification register from main; consulted during migration, not a runtime dependency",
+          "migrationStatus": "source material condensed into this internal-only evidence note; no visitor-facing catalogue entry",
+          "runtimeDependency": false
         }
       ]
     }
