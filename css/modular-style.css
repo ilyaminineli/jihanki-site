@@ -332,7 +332,7 @@
   --jhk-transparent: transparent;
 
   /* Typography: VT323 for Latin text, Japanese typefaces for CJK glyphs. */
-  --jhk-font-terminal: "VT323", "Courier New", monospace;
+  --jhk-font-terminal: "VT323", "Zen Antique", "DotGothic16", "Yu Mincho", "Hiragino Mincho ProN", "Courier New", monospace;
   --jhk-font-japanese: "Zen Antique", "DotGothic16", "Yu Mincho", "Hiragino Mincho ProN", serif;
   --jhk-font-japanese-dot: "DotGothic16", "Zen Antique", "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
   --jhk-font-reading: "VT323", "Zen Antique", "DotGothic16", "Yu Mincho", "Hiragino Mincho ProN", "Courier New", monospace;
