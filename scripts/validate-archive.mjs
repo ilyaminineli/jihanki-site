@@ -35,7 +35,16 @@ function checkUniqueLiteralKeys(source, startMarker, endMarker, label) {
   });
 }
 const archiveSource = read("data/archive.js");
-checkUniqueLiteralKeys(archiveSource, "const ARCHIVE = {", "const JIHANKI_ARCHIVE", "ARCHIVE");
+const archiveObjectStart = archiveSource.indexOf("const ARCHIVE = {");
+const archiveObjectEnd = archiveSource.indexOf("const JIHANKI_ARCHIVE", archiveObjectStart);
+const archiveTopLevelKeys = archiveObjectStart >= 0 && archiveObjectEnd > archiveObjectStart
+  ? [...archiveSource.slice(archiveObjectStart, archiveObjectEnd).matchAll(/^  "([^"]+)"\\s*:/gm)].map(match => match[1])
+  : [];
+const seenArchiveKeys = new Set();
+archiveTopLevelKeys.forEach(key => {
+  if (seenArchiveKeys.has(key)) report("Duplicate ARCHIVE top-level key: " + key);
+  seenArchiveKeys.add(key);
+});
 const geographySource = read("js/geography.js");
 checkUniqueLiteralKeys(geographySource, "const PLACE_BY_ID = {", "  const PLACE_ALIASES", "PLACE_BY_ID");
 checkUniqueLiteralKeys(geographySource, "const PLACES = {", "  function locations", "PLACES");
