@@ -2,7 +2,7 @@
 .temporal-archive {
   margin: 0;
   padding: 0 0 8px;
-  color: #f0f0f0;
+  color: var(--jhk-color-gray-240);
   background: var(--jhk-ink);
   font-family: var(--jhk-font-ui);
   line-height: 1.6;
@@ -355,7 +355,7 @@
 }
 
 .temporal-record-copy strong {
-  color: #f1f1f1;
+  color: var(--jhk-color-gray-241);
   font: 500 13px/1.35 var(--jhk-font-ui);
   letter-spacing: .035em;
   overflow-wrap: anywhere;
