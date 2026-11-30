@@ -938,7 +938,7 @@ textarea {
 }
 
 .boot-japanese {
-  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif !important;
+  font-family: var(--jhk-font-japanese) !important;
 }
 
 .boot-title,

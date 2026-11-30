@@ -335,7 +335,7 @@
   --jhk-font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --jhk-font-body: Georgia, "Times New Roman", "Zen Antique", serif;
   --jhk-font-display: "Zen Antique", "Yu Mincho", "Hiragino Mincho ProN", serif;
-  --jhk-font-japanese: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  --jhk-font-japanese: var(--jhk-font-display);
   --jhk-font-japanese-dot: "DotGothic16", "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
   --jhk-font-mono: "VT323", "Courier New", monospace;
   --jhk-font-interface: var(--jhk-font-mono);

@@ -223,6 +223,18 @@ if (!artifactWindow.includes("100dvh") || !artifactWindow.includes("overscroll-b
   issues.push("Artifact viewer must remain bounded by the dynamic viewport and contain its scroll.");
 }
 if (/max-height:\s*9[24]vh/.test(artifactCss)) issues.push("Artifact viewer must not rely on legacy fixed vh sizing on mobile.");
+const creditToken = blockFor(archiveCss, ".credit-token {");
+requireText(creditToken, /width:\s*5px/, "Credit markers must remain flat, uniform dashes.");
+requireText(creditToken, /height:\s*2px/, "Credit markers must retain their minimal horizontal shape.");
+if (/radial-gradient|border-radius:\s*50%|box-shadow/.test(creditToken)) {
+  issues.push("Credit markers must not regress to glossy spherical coins.");
+}
+if (/--token-size/.test(machine)) issues.push("Credit markers must not be rendered with variable sphere sizes.");
+if (/Noto Serif JP|var\(--jhk-font-ui\)|var\(--jhk-font-meta\)/.test(mapCss + archiveCss)) {
+  issues.push("Memory Map typography must use the loaded JIHANKI font tokens.");
+}
+requireText(tokenCss, /--jhk-font-japanese:\s*var\(--jhk-font-display\)/,
+  "Japanese labels must resolve through the loaded display font.");
 const mapZoom = blockFor(mapCss, ".memory-map-panel .map-view-controls button {");
 requireText(mapZoom, /min-height:\s*44px/, "Map zoom controls must retain a 44px touch target.");
 requireText(mapZoom, /min-width:\s*44px/, "Map zoom controls must retain a 44px touch target.");

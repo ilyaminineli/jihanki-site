@@ -66,10 +66,9 @@
     const displayedCredits = Math.max(0, Math.min(interactionModel.LIMITS.credits, Number(interactionState.credits) || 0));
     credits = displayedCredits;
     if (creditDisplay) {
-      const tokens = Array.from({ length: displayedCredits }, (_, index) => {
-        const size = Math.max(4.5, 12 - index * 0.8);
-        return '<i class="credit-token" data-credit-token aria-hidden="true" style="--token-size:' + size + 'px"></i>';
-      }).join("");
+      const tokens = Array.from({ length: displayedCredits }, () =>
+        '<i class="credit-token" data-credit-token aria-hidden="true"></i>'
+      ).join("");
       creditDisplay.innerHTML = '<span class="credit-token-stack" aria-hidden="true">' + tokens + '</span>' +
         '<span class="credit-count">CREDITS / ' + displayedCredits + '</span>';
       creditDisplay.setAttribute("aria-label", "Credits / " + displayedCredits);
