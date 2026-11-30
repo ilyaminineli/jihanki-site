@@ -1,4 +1,4 @@
-/* Visitor-specific personal museum. All state stays in this browser. */
+/* M47 — Visitor-specific personal museum. All state stays in this browser. */
 (function () {
   "use strict";
   const KEY = "jihanki.museum.v1", PREFS_KEY = "jihanki.museum.preferences.v1";
@@ -44,8 +44,10 @@
     const esc = value => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
     const records = shelf.itemIds.map(id => (window.JIHANKI_ARCHIVE || []).find(item => item.id === id)).filter(Boolean);
     const entries = records.map((item, index) => "<li><span>" + String(index + 1).padStart(2, "0") + "</span><div><strong>" + esc(item.title || item.id) + "</strong><small>" + esc(item.date || "UNDATED") + " / " + esc(item.id) + "</small></div></li>").join("");
+    const tokenStylesheet = esc(new URL("css/modular-style.css", window.location.href).href);
     return "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>" + esc(shelf.name) + " — JIHANKI</title>" +
-      "<style>*{box-sizing:border-box}body{margin:0;padding:48px 24px;background:#eee;color:#171717;font:14px/1.5 Georgia,serif}.card{max-width:720px;margin:auto;padding:42px;border:1px solid #aaa;background:#faf9f5}.mark{font:10px monospace;letter-spacing:.18em;color:#666}.rule{height:1px;background:#aaa;margin:24px 0}.title{font-size:clamp(28px,6vw,48px);font-weight:400;line-height:1.05;overflow-wrap:anywhere}ol{list-style:none;padding:0;margin:30px 0}li{display:flex;gap:18px;padding:13px 0;border-bottom:1px solid #ddd}li>span,small{font:10px monospace;color:#777}li div{display:grid;gap:4px}li strong{font-weight:400;font-size:16px}.foot{font:10px monospace;color:#777;letter-spacing:.1em}@media print{body{padding:0;background:#fff}.card{border:0;max-width:none;padding:18mm} }</style>" +
+      "<link rel=\"stylesheet\" href=\"" + tokenStylesheet + "\">" +
+      "<style>:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;padding:48px 24px;background:var(--jhk-export-page);color:var(--jhk-export-ink);font:14px/1.5 var(--jhk-font-body)}.card{max-width:720px;margin:auto;padding:42px;border:1px solid var(--jhk-export-edge);background:var(--jhk-export-paper)}.mark{font:10px monospace;letter-spacing:.18em;color:var(--jhk-export-muted)}.rule{height:1px;background:var(--jhk-export-edge);margin:24px 0}.title{font-size:clamp(28px,6vw,48px);font-weight:400;line-height:1.05;overflow-wrap:anywhere}ol{list-style:none;padding:0;margin:30px 0}li{display:flex;gap:18px;padding:13px 0;border-bottom:1px solid var(--jhk-export-soft-rule)}li>span,small{font:10px monospace;color:var(--jhk-export-subtle)}li div{display:grid;gap:4px}li strong{font-weight:400;font-size:16px}.foot{font:10px monospace;color:var(--jhk-export-subtle);letter-spacing:.1em}@media print{body{padding:0;background:var(--jhk-export-white)}.card{border:0;max-width:none;padding:18mm} }</style>" +
       "<body><main class=\"card\"><div class=\"mark\">自販機 / JIHANKI — PERSONAL CABINET</div><div class=\"rule\"></div><h1 class=\"title\">" + esc(shelf.name) + "</h1><p class=\"foot\">A SMALL EXHIBITION / " + records.length + " WORKS</p><div class=\"rule\"></div><ol>" + entries + "</ol><div class=\"rule\"></div><p class=\"foot\">ARRANGED FROM THE JIHANKI ARCHIVE · " + new Date().toISOString().slice(0, 10) + "</p></main></body></html>";
   }
   function exportShelfCard(shelfId) {

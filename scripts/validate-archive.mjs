@@ -615,7 +615,7 @@ if (documentText) {
         ["Akatsuki", "SPIDER / ガラス蜘蛛", "recorded in Japan"].forEach(phrase => {
           if (!tripSearch.includes(phrase.toLowerCase())) report("Japan voicebank recording detail is missing from full-text search: " + phrase);
         });
-        const archiveCss = read("css/archive-system.css");
+        const archiveCss = read("css/archive-documents.css");
         [".archive-block-meta", ".archive-block-status", ".archive-block-date", ".archive-document-paragraph--planned"].forEach(selector => {
           if (!archiveCss.includes(selector)) report("Archive field-note status design rule is missing: " + selector);
         });
