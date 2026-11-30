@@ -1,6 +1,30 @@
 /* Typed archive links, geographic relationships and chronological trails. */
 (function () {
   const LINKS = {
+    "japan-trip-2026": [
+      { id: "daily-2026-07-20", kind: "overview-chapter", label: "20 JULY / DEPARTURE" },
+      { id: "daily-2026-07-21", kind: "overview-chapter", label: "21 JULY / ARRIVAL" },
+      { id: "daily-2026-07-22", kind: "overview-chapter", label: "22 JULY / FIRST NIGHT AT SAIKO" },
+      { id: "daily-2026-07-23", kind: "overview-chapter", label: "23 JULY / KOBA-SAN'S LOCAL MAP" },
+      { id: "daily-2026-07-24", kind: "overview-chapter", label: "24 JULY / AOKIGAHARA AND TOKYO" },
+      { id: "daily-2026-07-25", kind: "overview-chapter", label: "25 JULY / UNO-MISAKI TUNNEL" },
+      { id: "daily-2026-07-26", kind: "overview-chapter", label: "26 JULY / SHRINES AND RITUALS" },
+      { id: "daily-2026-07-27", kind: "overview-chapter", label: "27 JULY / MANYŌSHŪ STONE" },
+      { id: "daily-2026-07-28", kind: "overview-chapter", label: "28 JULY / HAR AJUKU AND MUSIC EXCHANGE" },
+      { id: "daily-2026-07-29", kind: "overview-chapter", label: "29 JULY / RYUGU CAVE AND KOYODAI" },
+      { id: "daily-2026-07-31", kind: "overview-chapter", label: "31 JULY / GAKUPO BIRTHDAY" },
+      { id: "daily-2026-08-01", kind: "overview-chapter", label: "1 AUGUST / MOUNT FUJI" },
+      { id: "daily-2026-08-02", kind: "overview-chapter", label: "2 AUGUST / HANABI" },
+      { id: "daily-2026-08-03", kind: "overview-chapter", label: "3 AUGUST / SATYAM 1 AND HIDDEN HISTORY" },
+      { id: "daily-2026-08-18", kind: "overview-chapter", label: "18 AUGUST / LAST MORNING DANCE" },
+      { id: "daily-2026-08-road-trip", kind: "overview-chapter", label: "AUGUST / KYOTO AND OSAKA ROAD JOURNEY" },
+      { id: "event-2026-08-15-nagahama-furusato-festival", kind: "overview-chapter", label: "15 AUGUST / NAGAHAMA FURUSATO FESTIVAL" },
+      { id: "first-jihanki-note", kind: "overview-chapter", label: "FIRST JIHANKI / PROJECT ORIGIN" },
+      { id: "dynakyris-japan-corroborations", kind: "overview-chapter", label: "DYNAKYRIS / SELECTED DIARY EXTRACTS" },
+      { id: "takismana-fujisan", kind: "overview-chapter", label: "TAKISMANA / FUJISAN ACCOUNT" },
+      { id: "takismana-katori", kind: "overview-chapter", label: "TAKISMANA / KATORI ACCOUNT" }
+    ],
+    
     "daily-2026-08-road-trip": [
         {
           "id": "dynakyris-japan-corroborations",
@@ -101,6 +125,12 @@
     ],
     "fuji-six-yokai-document": [
       { id: "fuji-six-yokai-video", kind: "adapted-into-video", label: "VIDEO WORK" }
+    ],
+    "daily-2026-08-01": [
+      { id: "takismana-fujisan", kind: "full-first-person-account", label: "TAKISMANA / FUJISAN" }
+    ],
+    "takismana-fujisan": [
+      { id: "daily-2026-08-01", kind: "date-chapter-context", label: "1 AUGUST / MOUNT FUJI" }
     ],
     "daily-2026-07-23": [
       { id: "daily-2026-08-03", kind: "later-visit-by-local-host", label: "KOBA-SAN / LATER DRIVE" }
