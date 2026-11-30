@@ -32,6 +32,8 @@ const archiveCss = read("css/archive-system.css");
 const analogCss = read("css/jihanki-analog.css");
 const chronologyCss = read("css/chronology.css");
 const soundCss = read("css/sound-lab.css");
+const soundscape = read("js/soundscape.js");
+const listeningRoom = read("js/listening-room.js");
 const mapCss = read("css/memory-map.css");
 const collectionCss = read("css/collection.css");
 const aokigaharaCss = read("css/aokigahara.css");
@@ -226,8 +228,15 @@ requireText(archiveCss, /\.archaeology-node\s*\{[^}]*grid-template-columns:\s*24
 
 if (/filter:\s*grayscale/.test(artifactMedia)) issues.push("Archive artifact images must retain their source colour.");
 
-requireText(soundCss, /@media\s*\(max-width:\s*560px\)[\s\S]*?\.installation-track-controls/, "Sound Lab mixer must retain its narrow-screen layout.");
-requireText(soundCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.installation-track/, "Sound Lab track transitions must respect reduced motion.");
+requireText(soundCss, /@media\s*\(max-width:\s*560px\)[\s\S]*?\.field-mix-actions/, "Field mixer controls must retain their narrow-screen layout.");
+requireText(soundCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.field-mix-layer/, "Field mixer transitions must respect reduced motion.");
+requireText(soundscape, /item\.category === "sound"/, "Sound Lab must use field-recording and sound-fragment sources only.");
+requireText(soundscape, /selectedIds:\s*\[\]/, "A new field mix must begin empty.");
+requireText(soundscape, /data-install-add/, "Field recordings must be added deliberately to a mix.");
+if (/sound-suite-tabs|data-sound-suite-mode|Live mix/.test(soundscape)) issues.push("The old tabbed Sound Suite must not return.");
+requireText(listeningRoom, /item\.category === "music"/, "Archive Listening must contain musical works rather than field samples.");
+requireText(listeningRoom, /AOKIGAHARA \/ PENTALOGY/, "Archive Listening must preserve the pentalogy as one album.");
+requireText(listeningRoom, /data-listening-play-work/, "Archive Listening must provide work-level playback.");
 
 const artifactVideo = blockFor(archiveCss, "#artifact-body video.artifact-video {");
 if (/filter:\s*grayscale/.test(artifactVideo)) issues.push("Archive video must retain its source colour.");
@@ -353,12 +362,12 @@ requireText(analogCss, /button,\s*input,\s*select,\s*textarea\s*\{[^}]*font-fami
   "Form controls must retain the terminal typeface.");
 requireText(archiveCss, /\.exploration-heading h1\s*\{[^}]*font-family:\s*var\(--jhk-font-display\)/s,
   "Exploration and Memory Map panel headings must use the display typeface.");
-const soundHeadingRules = [...archiveCss.matchAll(/\.sound-installation h2\s*\{([^}]*)\}/g)];
-if (soundHeadingRules.length < 2 || soundHeadingRules.some((match) => !/var\(--jhk-font-label\)/.test(match[1]))) {
-  issues.push("All legacy Sound Lab heading overrides must use the VT323 label typeface.");
-}
-requireText(archiveCss, /\.sound-lab-explainer\s*\{[^}]*font-family:\s*var\(--jhk-font-body\)\s*!important/s,
-  "Sound Lab explanatory text must preserve the shared body typeface.");
+requireText(soundCss, /\.sound-installation h2\s*\{[^}]*var\(--jhk-font-label\)/s,
+  "Field Mix heading must use the VT323 label typeface.");
+requireText(soundCss, /\.listening-room h2\s*\{[^}]*var\(--jhk-font-label\)/s,
+  "Archive Listening heading must use the VT323 label typeface.");
+requireText(soundCss, /\.sound-lab-explainer\s*\{[^}]*var\(--jhk-font-body\)/s,
+  "Field Mix explanatory text must use the shared body typeface.");
 if (/html,\s*body\s*\{[^}]*font-family\s*:/s.test(shellCss)) {
   issues.push("Machine shell must not override the global page font; modular-style.css owns the root type.");
 }
@@ -412,10 +421,8 @@ const mapToolbarRules = [...mapCss.matchAll(/\.map-toolbar strong\s*\{([^}]*)\}/
 if (!mapToolbarRules.length || mapToolbarRules.some(match => !/var\(--jhk-font-label\)/.test(match[1]))) {
   issues.push("Memory Network is an English UI label and must use VT323.");
 }
-const soundModuleRules = [...soundCss.matchAll(/\.sound-installation h2\s*\{([^}]*)\}/g)];
-if (!soundModuleRules.length || soundModuleRules.some(match => !/var\(--jhk-font-label\)/.test(match[1]))) {
-  issues.push("Build a mix must use VT323 in the modular Sound Lab stylesheet.");
-}
+requireText(soundCss, /\.field-mix-head\s*\{[^}]*var\(--jhk-font-label\)/s,
+  "Field mixer labels must use VT323 in the modular Sound Lab stylesheet.");
 for (const [selector, label] of [
   [".artifact-section-label", "Artifact section labels"],
   [".video-artifact-meta", "VIDEO / ARCHIVE metadata"],
