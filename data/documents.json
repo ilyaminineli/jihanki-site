@@ -949,7 +949,7 @@
               "type": "list",
               "ordered": false,
               "items": [
-                "**`photo-183` — Kadoya Shoten:** the shop-front photograph from addition_4.",
+                "**`photo-183` — Kadoya Shoten:** the shop-front photograph shown above.",
                 "**`photo-29` — The old shop counter:** the interior photograph from the same shop.",
                 "**`dance-2` — Performance fragment 02:** Takismana's performance was filmed at the same shop."
               ]
@@ -4072,7 +4072,9 @@
       "projectId": "japan-expedition",
       "recordIds": [
         "daily-2026-08-road-trip",
-        "photo-22"
+        "photo-22",
+        "photo-167",
+        "photo-172"
       ],
       "tags": [
         "Japan",
@@ -4177,7 +4179,19 @@
             },
             {
               "type": "paragraph",
-              "text": "The nighttime keep and approach photographs in `addition_3` show **Ueno Castle (Iga-Ueno Castle)**. The night sequence is linked to that place. The older four-image moat / turret / stairway sequence remains grouped separately until its individual frames can be allocated confidently between Osaka Castle and Ueno Castle."
+              "text": "The photographs below show the nighttime approach to Ueno Castle and its illuminated keep. Both are linked to the castle records in the archive. The older four-image moat / turret / stairway sequence remains grouped separately until its individual frames can be allocated confidently between Osaka Castle and Ueno Castle."
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/addition_3/addition_3 (27).jpg",
+              "alt": "Nighttime approach to Ueno Castle, with a lit stairway and vermilion bridge",
+              "caption": "Ueno Castle — nighttime approach · photo-167"
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/addition_3/addition_3 (32).jpg",
+              "alt": "Ueno Castle illuminated at night, with its keep and stone rampart",
+              "caption": "Ueno Castle — illuminated keep · photo-172"
             },
             {
               "type": "list",
