@@ -269,5 +269,5 @@
     syncFullscreenButtons();
   }
 
-  window.JIHANKI_MEDIA_RECORD = Object.freeze({ render, bind, mediaKind });
+  window.JIHANKI_MEDIA_RECORD = Object.freeze({ render, bind, mediaKind, controlsMarkup });
 })();

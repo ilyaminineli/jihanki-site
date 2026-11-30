@@ -87,7 +87,10 @@
       '<div class="archive-player-copy"><span>NOW PLAYING</span>' +
       '<strong data-listening-title>Choose a work below</strong>' +
       '<small data-listening-description>The player will stay here while you move through the archive.</small></div>' +
-      '<audio data-listening-audio controls preload="none" aria-label="Archive listening player"></audio>' +
+      '<div class="media-record-audio-source"><audio class="media-record-player media-record-player--audio" data-listening-audio preload="none" tabindex="-1" aria-hidden="true"></audio></div>' +
+      '<div class="archive-player-controls">' +
+      (window.JIHANKI_MEDIA_RECORD?.controlsMarkup?.("audio") || '<p>Custom audio controls are unavailable.</p>') +
+      '</div>' +
       '<div class="archive-player-footer"><span data-listening-position>NO SELECTION</span>' +
       '<div><button type="button" data-listening-action="previous" disabled>PREVIOUS</button>' +
       '<button type="button" data-listening-action="next" disabled>NEXT</button>' +
@@ -116,6 +119,8 @@
     const previous = scope.querySelector('[data-listening-action="previous"]');
     const next = scope.querySelector('[data-listening-action="next"]');
     const stopButton = scope.querySelector('[data-listening-action="stop"]');
+    window.JIHANKI_MEDIA_RECORD?.bind(scope);
+    window.JIHANKI_AUDIO?.bindMedia(scope);
     let queue = [];
     let index = -1;
     let generation = 0;

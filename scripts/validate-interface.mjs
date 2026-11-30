@@ -241,11 +241,19 @@ requireText(soundscape, /id: "voices"[^}]*enabled: false/, "The voice source mus
 requireText(soundscape, /function shuffle\(/, "The field mixer must select recordings automatically.");
 requireText(soundscape, /audio\.addEventListener\("ended"/, "Field sources must advance through their shuffled recordings.");
 requireText(soundscape, /data-field-channel/, "Field mix controls must represent abstract source families.");
+requireText(soundscape, /style="--field-progress:28%"/, "Field Mix sliders must initialize their CRT progress state.");
+requireText(soundscape, /style\.setProperty\("--field-progress"/, "Field Mix slider progress must track the selected source level.");
+requireText(soundCss, /\.field-source-level input\[type="range"\]\s*\{[^}]*appearance:\s*none/s, "Field Mix sliders must use custom CRT range styling.");
+requireText(soundCss, /\.field-source-level input\[type="range"]::-webkit-slider-runnable-track\s*\{[^}]*height:\s*2px[^}]*border-radius:\s*0/s, "Field Mix progress tracks must be thin and square-edged.");
+requireText(soundCss, /\.field-source-level input\[type="range"]::-moz-range-thumb\s*\{[^}]*border-radius:\s*0/s, "Field Mix Firefox handles must remain square.");
 if (/data-install-add|data-install-remove|data-install-select/.test(soundscape)) issues.push("The field mixer must not expose individual sample selection as track rows.");
 if (/sound-suite-tabs|data-sound-suite-mode|Live mix/.test(soundscape)) issues.push("The old tabbed Sound Suite must not return.");
 requireText(listeningRoom, /item\.category === "music"/, "Archive Listening must contain musical works rather than field samples.");
 requireText(listeningRoom, /AOKIGAHARA \/ PENTALOGY/, "Archive Listening must preserve the pentalogy as one album.");
 requireText(listeningRoom, /data-listening-play-work/, "Archive Listening must provide work-level playback.");
+requireText(listeningRoom, /JIHANKI_MEDIA_RECORD\?\.controlsMarkup\?\.\("audio"\)/, "Archive Listening must use the shared CRT audio controls.");
+requireText(listeningRoom, /JIHANKI_MEDIA_RECORD\?\.bind\(scope\)/, "Archive Listening must bind the shared media control engine.");
+if (/<audio[^>]*\\bcontrols\\b/.test(listeningRoom)) issues.push("Archive Listening must not expose browser-native audio controls.");
 
 const artifactVideo = blockFor(archiveCss, "#artifact-body video.artifact-video {");
 if (/filter:\s*grayscale/.test(artifactVideo)) issues.push("Archive video must retain its source colour.");
@@ -468,7 +476,7 @@ requireText(mediaRecord, /media\.removeAttribute\("controls"\)/,
   "The browser-native control bar must be removed after custom controls are bound.");
 requireText(mediaRecord, /"timeupdate"/,
   "Custom playback time and seek position must follow native media events.");
-requireText(mediaRecord, /window\.JIHANKI_MEDIA_RECORD\s*=\s*Object\.freeze\(\{ render, bind, mediaKind \}\)/,
+requireText(mediaRecord, /window\.JIHANKI_MEDIA_RECORD\s*=\s*Object\.freeze\(\{ render, bind, mediaKind, controlsMarkup \}\)/,
   "Audio and video records must share the media-record renderer.");
 requireText(machine, /window\.JIHANKI_MEDIA_RECORD\?\.render\(item\)/,
   "Archive audio and video must use the shared media-record renderer.");

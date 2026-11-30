@@ -88,7 +88,7 @@
       '<small>' + esc(channel.description) + '</small></span></label>' +
       '<div class="field-source-detail">' +
       '<label class="field-source-level"><span>LEVEL</span>' +
-      '<input type="range" min="0" max="100" value="28" data-field-volume aria-label="' + esc(channel.label) + ' source level">' +
+      '<input type="range" min="0" max="100" value="28" style="--field-progress:28%" data-field-volume aria-label="' + esc(channel.label) + ' source level" aria-valuetext="28 percent">' +
       '<output data-field-level>28%</output></label>' +
       '<span class="field-source-current" data-field-current>' + count + ' RECORDINGS / AUTO</span>' +
       '</div><audio data-field-audio preload="none" hidden></audio></article>';
@@ -149,8 +149,11 @@
     const output = channel?.querySelector("[data-field-level]");
     if (!channel || !input) return;
     const value = Math.max(0, Math.min(100, Number(input.value)));
-    if (audio) audio.volume = value / 100;
-    if (output) output.textContent = Math.round(value) + "%";
+    const rounded = Math.round(value);
+    if (audio) audio.volume = rounded / 100;
+    if (output) output.textContent = rounded + "%";
+    input.style.setProperty("--field-progress", rounded + "%");
+    input.setAttribute("aria-valuetext", rounded + " percent");
   }
 
   function stopChannel(root, id) {
@@ -319,6 +322,8 @@
     if (!scope || bound.has(scope)) return false;
     bound.add(scope);
     const state = runtime(scope);
+
+    CHANNELS.forEach(channel => setChannelVolume(scope, channel.id));
 
     scope.querySelectorAll("[data-field-audio]").forEach(audio => {
       const channel = audio.closest("[data-field-channel]");
