@@ -1,7 +1,7 @@
 .installation-actions button {
-  border: 1px solid rgba(255, 255, 255, .18);
-  background: #111;
-  color: #bbb;
+  border: 1px solid var(--jhk-line);
+  background: var(--jhk-color-gray-17);
+  color: var(--jhk-text-soft);
   padding: 7px 10px;
   font: 10px var(--jhk-font-mono);
   letter-spacing: .08em;
@@ -9,7 +9,7 @@
 }
 
 .sound-installation>p {
-  color: #777;
+  color: var(--jhk-text-muted);
   font-size: 11px;
   line-height: 1.6;
 }
@@ -22,8 +22,8 @@
 
 .installation-track {
   padding: 9px;
-  border: 1px solid rgba(255, 255, 255, .15);
-  background: #0e0e0e;
+  border: 1px solid var(--jhk-color-gray-255-a-1500);
+  background: var(--jhk-color-gray-14);
   transition: border-color .15s, background .15s;
 }
 
@@ -45,14 +45,14 @@
 }
 
 .installation-track small {
-  color: #777;
+  color: var(--jhk-text-muted);
   font-size: 9px;
 }
 
 .sound-suite {
   display: grid;
   gap: 12px;
-  color: #ddd;
+  color: var(--jhk-text);
 }
 
 .sound-suite-tabs {
@@ -63,24 +63,24 @@
   grid-template-columns: 1fr 1fr;
   gap: 5px;
   padding: 5px 0 8px;
-  background: #080808;
+  background: var(--jhk-screen);
 }
 
 .sound-suite-tabs button {
   min-height: 42px;
   padding: 8px 7px;
-  border: 1px solid rgba(255, 255, 255, .18);
-  background: #101010;
-  color: #888;
+  border: 1px solid var(--jhk-line);
+  background: var(--jhk-color-gray-16);
+  color: var(--jhk-text-muted);
   font: 8px var(--jhk-font-mono);
   letter-spacing: .08em;
   cursor: pointer;
 }
 
 .sound-suite-tabs button[aria-selected="true"] {
-  border-color: rgba(255, 255, 255, .58);
-  background: #e8e8e8;
-  color: #080808;
+  border-color: var(--jhk-focus);
+  background: var(--jhk-color-gray-232);
+  color: var(--jhk-screen);
 }
 
 .sound-suite-panel[hidden] {
@@ -111,7 +111,7 @@
 
 /* Sound Lab */
 .sound-installation {
-  color: #ddd;
+  color: var(--jhk-text);
 }
 
 .sound-lab-masthead {
@@ -143,7 +143,7 @@
 
 .installation-track[data-install-playing="true"] {
   border-color: rgba(255, 255, 255, .65);
-  background: #151515;
+  background: var(--jhk-color-gray-21);
 }
 
 .installation-track[data-install-playing="pending"] {
@@ -163,7 +163,7 @@
 .installation-loop input {
   width: 17px;
   height: 17px;
-  accent-color: #ddd;
+  accent-color: var(--jhk-text);
 }
 
 .installation-track-copy {
@@ -173,19 +173,19 @@
 }
 
 .installation-track-copy strong {
-  color: #eee;
+  color: var(--jhk-text-strong);
   font: 12px/1.35 var(--jhk-font-mono);
   overflow-wrap: anywhere;
 }
 
 .installation-track-copy small {
-  color: #777;
+  color: var(--jhk-text-muted);
   font-size: 8px;
   letter-spacing: .08em;
 }
 
 .installation-index {
-  color: #777;
+  color: var(--jhk-text-muted);
   font: 9px var(--jhk-font-mono);
   text-align: right;
 }
@@ -205,13 +205,13 @@
   align-items: center;
   gap: 6px;
   margin: 0;
-  color: #888;
+  color: var(--jhk-text-muted);
   font-size: 8px;
 }
 
 .installation-volume input {
   width: 100px;
-  accent-color: #ddd;
+  accent-color: var(--jhk-text);
 }
 
 .installation-loop {
@@ -220,7 +220,7 @@
 
 .installation-track-status {
   margin-left: auto;
-  color: #777;
+  color: var(--jhk-text-muted);
   font: 7px var(--jhk-font-mono);
   letter-spacing: .06em;
 }
@@ -230,7 +230,7 @@
   bottom: 0;
   z-index: 3;
   padding: 10px 0 3px;
-  background: linear-gradient(180deg, rgba(8, 8, 8, 0), #080808 20%);
+  background: linear-gradient(180deg, rgba(8, 8, 8, 0), var(--jhk-screen) 20%);
 }
 
 .installation-actions {
@@ -243,23 +243,23 @@
   min-height: 44px;
   padding: 9px;
   border: 1px solid rgba(255, 255, 255, .35);
-  background: #171717;
-  color: #eee;
+  background: var(--jhk-color-gray-23);
+  color: var(--jhk-text-strong);
 }
 
 .installation-actions button:first-child {
-  background: #eee;
-  color: #080808;
+  background: var(--jhk-text-strong);
+  color: var(--jhk-screen);
   font-weight: 700;
 }
 
 .installation-actions button:hover {
-  border-color: #fff;
+  border-color: var(--jhk-text-strong);
 }
 
 .installation-status {
   min-height: 2.8em;
-  color: #999;
+  color: var(--jhk-text-soft);
   font: 8px/1.5 var(--jhk-font-mono);
 }
 
@@ -267,7 +267,7 @@
 .listening-room {
   display: grid;
   gap: 14px;
-  color: #ddd;
+  color: var(--jhk-text);
 }
 
 .listening-room-masthead,
@@ -275,7 +275,7 @@
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  color: #777;
+  color: var(--jhk-text-muted);
   font: 8px var(--jhk-font-mono);
   letter-spacing: .1em;
 }
@@ -287,14 +287,14 @@
 
 .listening-room h2 {
   margin: 0;
-  color: #eee;
+  color: var(--jhk-text-strong);
   font: 400 20px/1.2 var(--jhk-font-mono);
   letter-spacing: .1em;
 }
 
 .listening-room-intro {
   margin: 0;
-  color: #999;
+  color: var(--jhk-text-soft);
   font: 10px/1.65 var(--jhk-font-mono);
 }
 
@@ -302,8 +302,8 @@
   display: grid;
   gap: 9px;
   padding: 12px;
-  border: 1px solid rgba(255, 255, 255, .24);
-  background: #0d0d0d;
+  border: 1px solid var(--jhk-color-gray-255-a-2400);
+  background: var(--jhk-panel);
 }
 
 .listening-now-meta {
@@ -313,13 +313,13 @@
 }
 
 .listening-now-meta strong {
-  color: #eee;
+  color: var(--jhk-text-strong);
   font: 12px/1.4 var(--jhk-font-mono);
   overflow-wrap: anywhere;
 }
 
 .listening-now-meta small {
-  color: #777;
+  color: var(--jhk-text-muted);
   font: 9px/1.5 var(--jhk-font-mono);
 }
 
@@ -342,7 +342,7 @@
   min-height: 40px;
   padding: 7px;
   border: 1px solid rgba(255, 255, 255, .22);
-  background: #151515;
+  background: var(--jhk-color-gray-21);
   color: #ccc;
   font: 8px var(--jhk-font-mono);
   letter-spacing: .06em;
@@ -356,13 +356,13 @@
 
 .listening-transport button:not(:disabled):hover,
 .listening-room-card-header button:hover {
-  border-color: #eee;
-  color: #fff;
+  border-color: var(--jhk-text-strong);
+  color: var(--jhk-text-strong);
 }
 
 .listening-status {
   min-height: 2.8em;
-  color: #888;
+  color: var(--jhk-text-muted);
   font: 8px/1.5 var(--jhk-font-mono);
 }
 
@@ -371,8 +371,8 @@
   grid-template-columns: 76px minmax(0, 1fr);
   gap: 12px;
   padding: 10px;
-  border: 1px solid rgba(255, 255, 255, .12);
-  background: #0c0c0c;
+  border: 1px solid var(--jhk-line-soft);
+  background: var(--jhk-color-gray-12);
 }
 
 .listening-room-cover {
@@ -391,19 +391,19 @@
 }
 
 .listening-album-note span {
-  color: #777;
+  color: var(--jhk-text-muted);
   font: 7px var(--jhk-font-mono);
   letter-spacing: .1em;
 }
 
 .listening-album-note strong {
-  color: #ddd;
+  color: var(--jhk-text);
   font: 10px/1.4 var(--jhk-font-mono);
 }
 
 .listening-album-note small,
 .listening-album-note a {
-  color: #888;
+  color: var(--jhk-text-muted);
   font: 8px/1.5 var(--jhk-font-mono);
 }
 
@@ -419,8 +419,8 @@
 
 .listening-room-card {
   padding: 10px;
-  border: 1px solid rgba(255, 255, 255, .14);
-  background: #0b0b0b;
+  border: 1px solid var(--jhk-line);
+  background: var(--jhk-color-gray-11);
 }
 
 .listening-room-card-header {
@@ -437,14 +437,14 @@
 }
 
 .listening-room-index {
-  color: #777;
+  color: var(--jhk-text-muted);
   font: 7px var(--jhk-font-mono);
   letter-spacing: .1em;
 }
 
 .listening-room-card h3 {
   margin: 0;
-  color: #eee;
+  color: var(--jhk-text-strong);
   font: 11px/1.4 var(--jhk-font-mono);
   overflow-wrap: anywhere;
 }
@@ -476,20 +476,20 @@
   min-height: 48px;
   padding: 6px;
   border: 1px solid rgba(255, 255, 255, .08);
-  background: #101010;
-  color: #bbb;
+  background: var(--jhk-color-gray-16);
+  color: var(--jhk-text-soft);
   text-align: left;
   cursor: pointer;
 }
 
 .listening-room-track-list button[aria-pressed="true"] {
-  border-color: rgba(255, 255, 255, .55);
-  background: #1a1a1a;
-  color: #fff;
+  border-color: var(--jhk-color-gray-255-a-5500);
+  background: var(--jhk-color-gray-26);
+  color: var(--jhk-text-strong);
 }
 
 .listening-track-number {
-  color: #777;
+  color: var(--jhk-text-muted);
   font: 8px var(--jhk-font-mono);
 }
 
@@ -506,13 +506,13 @@
 }
 
 .listening-track-copy small {
-  color: #777;
+  color: var(--jhk-text-muted);
   font: 7px/1.4 var(--jhk-font-mono);
   overflow-wrap: anywhere;
 }
 
 .listening-track-action {
-  color: #777;
+  color: var(--jhk-text-muted);
   font: 7px var(--jhk-font-mono);
 }
 
@@ -521,17 +521,17 @@
   gap: 4px;
   margin-top: 8px;
   padding: 8px;
-  border: 1px dashed rgba(255, 255, 255, .18);
+  border: 1px dashed var(--jhk-line);
 }
 
 .listening-pending span {
-  color: #aaa;
+  color: var(--jhk-text-soft);
   font: 8px var(--jhk-font-mono);
 }
 
 .listening-pending small,
 .listening-room-footnote {
-  color: #777;
+  color: var(--jhk-text-muted);
   font: 8px/1.5 var(--jhk-font-mono);
 }
 
