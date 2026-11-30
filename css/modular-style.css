@@ -2,6 +2,12 @@
 :root {
   color-scheme: dark;
 
+  /* CRT logical surface and the measured physical-screen mapping. */
+  --jhk-crt-content-width: 238px;
+  --jhk-crt-content-height: 177px;
+  --jhk-crt-scale-x: 2.307479;
+  --jhk-crt-scale-y: 2.436441;
+
   /* Color primitives */
   --jhk-color-gray-5: #050505;
   --jhk-color-gray-8: #080808;
