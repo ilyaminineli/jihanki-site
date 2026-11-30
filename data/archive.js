@@ -159,7 +159,7 @@ const ARCHIVE = {
     {
       "id": "photo-06",
       "title": "A figure at the foggy lookout",
-      "description": "A solitary figure stands in dense fog beside benches and a raised timber structure. It resembles the foggy lookout photographs in addition_3 (30) and (31), but the shared viewpoint and exact location are not yet confirmed.",
+      "description": "A solitary figure stands in dense fog beside benches and a raised timber structure. The related Gokodai photographs show a similar fogbound lookout and benches; whether this frame was taken from the same viewpoint remains unconfirmed.",
       "date": "2026",
       "type": "image",
       "category": "photo",
@@ -1981,7 +1981,7 @@ const ARCHIVE = {
       "group": "Satyam 1 / former Kamikuishiki compound",
       "author": "taki",
       "file": "media/photo/photos_from_japan/taki_photos (47).png",
-      "description": "Earlier ridge/lookout photograph of Satyam 1 in former Kamikuishiki. Paired with addition_4 (1).jpg, which shows the cleared present-day site. Both belong to the 3 August Koba-san visit. The sarin-production plant was Satyam No. 7, a separate building in the wider complex.",
+      "description": "Earlier ridge/lookout photograph of Satyam 1 in former Kamikuishiki. Paired with the related archive photograph of the cleared present-day site. Both belong to the 3 August Koba-san visit. The sarin-production plant was Satyam No. 7, a separate building in the wider complex.",
       "metadata": {
         "related": [
           "daily-2026-07-27",
@@ -3015,7 +3015,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Nagahama Furusato Festival / fireworks",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (8).jpg",
-      "description": "Second frame from the Nagahama Furusato Festival on 15 August 2026. Both addition_4 (7).jpg and addition_4 (8).jpg were taken at this event.",
+      "description": "Second frame from the Nagahama Furusato Festival on 15 August 2026. The first fireworks frame is linked in the related records; both photographs were taken at this event.",
       "metadata": {
         "locations": [
           "Nagahama",
