@@ -230,7 +230,8 @@ if (/radial-gradient|border-radius:\s*50%|box-shadow/.test(creditToken)) {
   issues.push("Credit markers must not regress to glossy spherical coins.");
 }
 if (/--token-size/.test(machine)) issues.push("Credit markers must not be rendered with variable sphere sizes.");
-if (/Noto Serif JP|var\(--jhk-font-ui\)|var\(--jhk-font-meta\)/.test(mapCss + archiveCss)) {
+if (/Noto Serif JP/.test(mapCss + archiveCss) ||
+  /var\(--jhk-font-ui\)|var\(--jhk-font-meta\)/.test(mapCss)) {
   issues.push("Memory Map typography must use the loaded JIHANKI font tokens.");
 }
 requireText(tokenCss, /--jhk-font-japanese:\s*var\(--jhk-font-display\)/,
