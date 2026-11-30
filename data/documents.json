@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Canonical structured long-form archive content. The same JSON powers the archive reader and full-text search; Markdown source files are not runtime dependencies after migration.",
+  "description": "Canonical structured long-form archive content. The archive reader and full-text search consume this JSON; no Markdown note files are required at runtime.",
   "documents": [
     {
       "id": "fuji-six-yokai",
@@ -1062,13 +1062,6 @@
         "Miura",
         "三浦正重"
       ],
-      "sourceDocuments": [
-        {
-          "path": "documents/notes/contacts/kadoya-shoten-miura.md",
-          "gitBlobSha": "5bab6e674902b828a8bb1b06046b5f7d23572fe9",
-          "role": "person and shop memory"
-        }
-      ],
       "sections": [
         {
           "id": "overview",
@@ -1164,6 +1157,15 @@
             "kadoya-shop-address"
           ],
           "context": "The source note uses this listing for the shop's Nagahama 1338-7 address."
+        }
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown",
+          "gitBlobSha": "5bab6e674902b828a8bb1b06046b5f7d23572fe9",
+          "role": "person and shop memory",
+          "migrationStatus": "historical-source-not-present-on-redesign-branch",
+          "runtimeDependency": false
         }
       ]
     },
@@ -1661,6 +1663,77 @@
               ]
             }
           ]
+        },
+        {
+          "id": "chronology-and-source-limits",
+          "title": "Chronology and source limits",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The date-specific archive does not invent a chapter for every calendar day. There is no standalone 30 July 2026 chapter in the source material."
+            },
+            {
+              "type": "paragraph",
+              "text": "The 27 and 28 July chapters are carried from explicitly labelled chronological sections in the reconstructed expedition material. They are not inferred from an otherwise empty date gap."
+            },
+            {
+              "type": "paragraph",
+              "text": "The later chat reconstruction is sparse for 4–17 August and omits most attached media. No daily chapters are inferred for that interval. Separate, supported records remain available for the 15 August Nagahama Furusato Festival, DYNAKYRIS's selected 13 and 17 August diary summaries, and the August road journey."
+            },
+            {
+              "type": "paragraph",
+              "text": "The travel chapters are source-derived recollections, not independent historical verification. A suggested theme remains a possible theme; an encounter left unidentified remains unidentified; an approximate date or location is not made more precise without evidence."
+            }
+          ]
+        },
+        {
+          "id": "project-evolution-and-recurring-motifs",
+          "title": "Project evolution and recurring motifs",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Across the expedition notes, the project's focus develops through a sequence: **yōkai folklore → strange encounters → contemporary infrastructure → landscape as presence → memory archive → created mythology**. This is an editorial reading of the recorded development, not a claim that every stage began or ended on a single date."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Recurring motifs"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Thresholds and transitions.",
+                "Tunnels and passages between places.",
+                "Guides and local knowledge, especially Koba-san.",
+                "Jihanki vending machines as recurring presences and memory interfaces.",
+                "Unexpected gifts and small acts of hospitality.",
+                "Artificial spirits and digital characters, including Hatsune Miku and Gakupo.",
+                "Forest infrastructure, especially the old public telephone booth.",
+                "Aokigahara as a latent presence in the landscape.",
+                "Night walks and isolated roads.",
+                "Everyday objects becoming uncanny through context.",
+                "Small rituals: vending-machine stops, cigarettes, cycling and repeated routines.",
+                "The feeling of navigating a game.",
+                "Shrines, pilgrimage and rules around sacred spaces, kept as personal recollection where not independently documented.",
+                "The Manyōshū stone and the relationship between memory, death and landscape.",
+                "Places that seemed to accept or reject visitors through atmosphere."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "These motifs are preserved as observations and interpretations from the expedition notes. They do not turn subjective responses into objective properties of the places."
+            }
+          ]
+        }
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown-editorial-index",
+          "gitBlobSha": "e0d22933b5e887e0fd8bebfbe5491811056d6b36",
+          "role": "chronology policy, recurring motifs and editorial rules migrated into structured sections",
+          "migrationStatus": "migrated-to-json; source-file-removed",
+          "runtimeDependency": false
         }
       ]
     },
@@ -1682,13 +1755,6 @@
         "departure",
         "travel",
         "chronology"
-      ],
-      "sourceDocuments": [
-        {
-          "path": "documents/notes/daily/2026-07-20.md",
-          "gitBlobSha": "1116a74ad10a43a4bb43f834846d15a392104e49",
-          "role": "dated source-derived expedition chapter"
-        }
       ],
       "sections": [
         {
@@ -1755,6 +1821,15 @@
             }
           ]
         }
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown",
+          "gitBlobSha": "1116a74ad10a43a4bb43f834846d15a392104e49",
+          "role": "dated source-derived expedition chapter",
+          "migrationStatus": "migrated-to-json; source-file-removed",
+          "runtimeDependency": false
+        }
       ]
     },
     {
@@ -1775,13 +1850,6 @@
         "arrival",
         "transit",
         "Tokyo"
-      ],
-      "sourceDocuments": [
-        {
-          "path": "documents/notes/daily/2026-07-21.md",
-          "gitBlobSha": "282a06f3e1b932936c1f8f2a2b55baec9e521205",
-          "role": "dated source-derived expedition chapter"
-        }
       ],
       "sections": [
         {
@@ -1884,6 +1952,15 @@
             }
           ]
         }
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown",
+          "gitBlobSha": "282a06f3e1b932936c1f8f2a2b55baec9e521205",
+          "role": "dated source-derived expedition chapter",
+          "migrationStatus": "migrated-to-json; source-file-removed",
+          "runtimeDependency": false
+        }
       ]
     },
     {
@@ -1905,18 +1982,6 @@
         "SAIKONEON",
         "jihanki",
         "Aokigahara"
-      ],
-      "sourceDocuments": [
-        {
-          "path": "documents/notes/daily/2026-07-22.md",
-          "gitBlobSha": "dfb87b7d638e40c367418181b114266441da79da",
-          "role": "dated source-derived expedition chapter"
-        },
-        {
-          "path": "documents/notes/expedition-2026-07-22.md",
-          "gitBlobSha": "85a7d329d511e2026e93950f294c21bc6b4a9be7",
-          "role": "supplementary expedition observations; retained as a distinct section"
-        }
       ],
       "sections": [
         {
@@ -2283,6 +2348,22 @@
             }
           ]
         }
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown",
+          "gitBlobSha": "dfb87b7d638e40c367418181b114266441da79da",
+          "role": "dated source-derived expedition chapter",
+          "migrationStatus": "migrated-to-json; source-file-removed",
+          "runtimeDependency": false
+        },
+        {
+          "format": "markdown",
+          "gitBlobSha": "85a7d329d511e2026e93950f294c21bc6b4a9be7",
+          "role": "supplementary expedition observations; retained as a distinct section",
+          "migrationStatus": "migrated-to-json; source-file-removed",
+          "runtimeDependency": false
+        }
       ]
     },
     {
@@ -2304,18 +2385,6 @@
         "Koba-san",
         "map pins",
         "Fujisan"
-      ],
-      "sourceDocuments": [
-        {
-          "path": "documents/notes/daily/2026-07-23.md",
-          "gitBlobSha": "e6dc2bac519a92070361ae2fce901cce2eff4052",
-          "role": "dated source-derived expedition chapter"
-        },
-        {
-          "path": "documents/notes/daily/2026-07-31-map-pins.md",
-          "gitBlobSha": "387806ad122c60d5e32a0637e1e878f3994a0999",
-          "role": "later place-reference register; original URLs and unresolved pins preserved"
-        }
       ],
       "sections": [
         {
@@ -2506,7 +2575,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The local map Koba-san shared here became more than a set of recommendations. On 3 August, Koba-san drove us from the Saiko area to the former Kamikuishiki Aum compound, where we visited the memorial field associated with Satyam 1. The drive was about half an hour from where Takismana and I were living. The later account and historical correction are preserved in [3 August — The Hidden History Near Fuji](./2026-08-03.md)."
+              "text": "The local map Koba-san shared here became more than a set of recommendations. On 3 August, Koba-san drove us from the Saiko area to the former Kamikuishiki Aum compound, where we visited the memorial field associated with Satyam 1. The drive was about half an hour from where Takismana and I were living. The later account and historical correction are preserved in the structured archive chapter **Machines / Memory / The Hidden History — 3 August 2026**."
             },
             {
               "type": "paragraph",
@@ -2544,6 +2613,22 @@
             }
           ]
         }
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown",
+          "gitBlobSha": "e6dc2bac519a92070361ae2fce901cce2eff4052",
+          "role": "dated source-derived expedition chapter",
+          "migrationStatus": "migrated-to-json; source-file-removed",
+          "runtimeDependency": false
+        },
+        {
+          "format": "markdown",
+          "gitBlobSha": "387806ad122c60d5e32a0637e1e878f3994a0999",
+          "role": "later place-reference register; original URLs and unresolved pins preserved",
+          "migrationStatus": "migrated-to-json; source-file-removed",
+          "runtimeDependency": false
+        }
       ]
     },
     {
@@ -2565,13 +2650,6 @@
         "Akihabara",
         "Aokigahara",
         "Mount Fuji"
-      ],
-      "sourceDocuments": [
-        {
-          "path": "documents/notes/daily/2026-07-24.md",
-          "gitBlobSha": "0d707c43f6c8f0edf06817db1e287bf865e0e4ef",
-          "role": "dated source-derived expedition chapter"
-        }
       ],
       "sections": [
         {
@@ -2875,6 +2953,15 @@
             }
           ]
         }
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown",
+          "gitBlobSha": "0d707c43f6c8f0edf06817db1e287bf865e0e4ef",
+          "role": "dated source-derived expedition chapter",
+          "migrationStatus": "migrated-to-json; source-file-removed",
+          "runtimeDependency": false
+        }
       ]
     },
     {
@@ -2895,13 +2982,6 @@
         "Uno-Misaki Tunnel",
         "Shiki",
         "field recording"
-      ],
-      "sourceDocuments": [
-        {
-          "path": "documents/notes/daily/2026-07-25.md",
-          "gitBlobSha": "f69f6d31ac5bfbeb77503ebd27f594e0a8360ef1",
-          "role": "dated source-derived expedition chapter"
-        }
       ],
       "sections": [
         {
@@ -2998,6 +3078,15 @@
             }
           ]
         }
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown",
+          "gitBlobSha": "f69f6d31ac5bfbeb77503ebd27f594e0a8360ef1",
+          "role": "dated source-derived expedition chapter",
+          "migrationStatus": "migrated-to-json; source-file-removed",
+          "runtimeDependency": false
+        }
       ]
     },
     {
@@ -3018,13 +3107,6 @@
         "shrines",
         "ritual",
         "Kawaguchiko"
-      ],
-      "sourceDocuments": [
-        {
-          "path": "documents/notes/daily/2026-07-26.md",
-          "gitBlobSha": "f84eb628d0914f766d0d6e78633eea4f0079bb95",
-          "role": "dated source-derived expedition chapter"
-        }
       ],
       "sections": [
         {
@@ -3132,6 +3214,15 @@
             }
           ]
         }
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown",
+          "gitBlobSha": "f84eb628d0914f766d0d6e78633eea4f0079bb95",
+          "role": "dated source-derived expedition chapter",
+          "migrationStatus": "migrated-to-json; source-file-removed",
+          "runtimeDependency": false
+        }
       ]
     },
     {
@@ -3152,13 +3243,6 @@
         "Mount Fuji",
         "Manyōshū",
         "mountain ascent"
-      ],
-      "sourceDocuments": [
-        {
-          "path": "documents/notes/daily/2026-07-27.md",
-          "gitBlobSha": "32b8e8029f98c91436eca517f3f6098ae98cfa24",
-          "role": "dated source-derived expedition chapter"
-        }
       ],
       "sections": [
         {
@@ -3352,6 +3436,15 @@
       ],
       "notes": [
         "Ported from an explicitly labelled chronological section in the reconstruction. The daily index explicitly has no standalone 30 July chapter; none is created."
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown",
+          "gitBlobSha": "32b8e8029f98c91436eca517f3f6098ae98cfa24",
+          "role": "dated source-derived expedition chapter",
+          "migrationStatus": "migrated-to-json; source-file-removed",
+          "runtimeDependency": false
+        }
       ]
     },
     {
@@ -3372,13 +3465,6 @@
         "Tokyo",
         "Harajuku",
         "independent music"
-      ],
-      "sourceDocuments": [
-        {
-          "path": "documents/notes/daily/2026-07-28.md",
-          "gitBlobSha": "c2887d7df970adf126feafb559c245483a35d835",
-          "role": "dated source-derived expedition chapter"
-        }
       ],
       "sections": [
         {
@@ -3476,6 +3562,15 @@
       ],
       "notes": [
         "Ported from an explicitly labelled chronological section in the reconstruction; preserved as a distinct date-specific source chapter."
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown",
+          "gitBlobSha": "c2887d7df970adf126feafb559c245483a35d835",
+          "role": "dated source-derived expedition chapter",
+          "migrationStatus": "migrated-to-json; source-file-removed",
+          "runtimeDependency": false
+        }
       ]
     },
     {
@@ -3496,13 +3591,6 @@
         "Ryugu Cave",
         "Mount Koyodai",
         "yōkai"
-      ],
-      "sourceDocuments": [
-        {
-          "path": "documents/notes/daily/2026-07-29.md",
-          "gitBlobSha": "575ab78f2af3ae79739d2539c624e9c7e4127048",
-          "role": "dated source-derived expedition chapter"
-        }
       ],
       "sections": [
         {
@@ -3577,6 +3665,15 @@
             }
           ]
         }
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown",
+          "gitBlobSha": "575ab78f2af3ae79739d2539c624e9c7e4127048",
+          "role": "dated source-derived expedition chapter",
+          "migrationStatus": "migrated-to-json; source-file-removed",
+          "runtimeDependency": false
+        }
       ]
     },
     {
@@ -3597,13 +3694,6 @@
         "Gakupo",
         "birthday",
         "digital presence"
-      ],
-      "sourceDocuments": [
-        {
-          "path": "documents/notes/daily/2026-07-31.md",
-          "gitBlobSha": "02747f57f356f57bfbe96979b76bf5c38a75e533",
-          "role": "date-specific source-derived travel chapter"
-        }
       ],
       "sections": [
         {
@@ -3633,6 +3723,15 @@
             }
           ]
         }
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown",
+          "gitBlobSha": "02747f57f356f57bfbe96979b76bf5c38a75e533",
+          "role": "date-specific source-derived travel chapter",
+          "migrationStatus": "migrated-to-json; source-file-removed",
+          "runtimeDependency": false
+        }
       ]
     },
     {
@@ -3653,13 +3752,6 @@
         "Mount Fuji",
         "climb",
         "pilgrimage"
-      ],
-      "sourceDocuments": [
-        {
-          "path": "documents/notes/daily/2026-08-01.md",
-          "gitBlobSha": "d0ffad6ccb56b0fc25c587d1b0098d6cad22bc5e",
-          "role": "date-specific source-derived travel chapter"
-        }
       ],
       "sections": [
         {
@@ -3696,6 +3788,15 @@
             }
           ]
         }
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown",
+          "gitBlobSha": "d0ffad6ccb56b0fc25c587d1b0098d6cad22bc5e",
+          "role": "date-specific source-derived travel chapter",
+          "migrationStatus": "migrated-to-json; source-file-removed",
+          "runtimeDependency": false
+        }
       ]
     },
     {
@@ -3716,13 +3817,6 @@
         "Hanabi",
         "fireworks",
         "ritual"
-      ],
-      "sourceDocuments": [
-        {
-          "path": "documents/notes/daily/2026-08-02.md",
-          "gitBlobSha": "5e03e9f299234a67cb7708c5c51eea54a1e8f3bd",
-          "role": "date-specific source-derived travel chapter"
-        }
       ],
       "sections": [
         {
@@ -3755,6 +3849,15 @@
             }
           ]
         }
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown",
+          "gitBlobSha": "5e03e9f299234a67cb7708c5c51eea54a1e8f3bd",
+          "role": "date-specific source-derived travel chapter",
+          "migrationStatus": "migrated-to-json; source-file-removed",
+          "runtimeDependency": false
+        }
       ]
     },
     {
@@ -3776,13 +3879,6 @@
         "Kamikuishiki",
         "memory",
         "historical research"
-      ],
-      "sourceDocuments": [
-        {
-          "path": "documents/notes/daily/2026-08-03.md",
-          "gitBlobSha": "e817dc423b5c4945c2f75908e2542f96bf0f7710",
-          "role": "date-specific source-derived travel chapter"
-        }
       ],
       "sections": [
         {
@@ -4001,6 +4097,15 @@
             "memorial-inscription-boundary"
           ]
         }
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown",
+          "gitBlobSha": "e817dc423b5c4945c2f75908e2542f96bf0f7710",
+          "role": "date-specific source-derived travel chapter",
+          "migrationStatus": "migrated-to-json; source-file-removed",
+          "runtimeDependency": false
+        }
       ]
     },
     {
@@ -4021,13 +4126,6 @@
         "SAIKONEON",
         "morning dance",
         "residency"
-      ],
-      "sourceDocuments": [
-        {
-          "path": "documents/notes/daily/2026-08-18.md",
-          "gitBlobSha": "7e2e71b3b280e8d69a96bbf8b8efcff0a7d2bf75",
-          "role": "date-specific source-derived travel chapter"
-        }
       ],
       "sections": [
         {
@@ -4058,6 +4156,15 @@
             }
           ]
         }
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown",
+          "gitBlobSha": "7e2e71b3b280e8d69a96bbf8b8efcff0a7d2bf75",
+          "role": "date-specific source-derived travel chapter",
+          "migrationStatus": "migrated-to-json; source-file-removed",
+          "runtimeDependency": false
+        }
       ]
     },
     {
@@ -4080,13 +4187,6 @@
         "Osaka",
         "Genko-an",
         "Banbutsu Sōzō-bō"
-      ],
-      "sourceDocuments": [
-        {
-          "path": "documents/notes/daily/2026-08-road-trip.md",
-          "gitBlobSha": "b8d5e99521075fc45026a29f6a609e4f41a7daa3",
-          "role": "date-specific source-derived travel chapter"
-        }
       ],
       "sections": [
         {
@@ -4202,6 +4302,15 @@
       ],
       "notes": [
         "The date is retained at month precision only. Unrecorded departure times, motorway sequence, stop schedule and mileage are not reconstructed."
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown",
+          "gitBlobSha": "b8d5e99521075fc45026a29f6a609e4f41a7daa3",
+          "role": "date-specific source-derived travel chapter",
+          "migrationStatus": "migrated-to-json; source-file-removed",
+          "runtimeDependency": false
+        }
       ]
     },
     {
@@ -4223,13 +4332,6 @@
         "SAIKONEON",
         "jihanki",
         "memory archive"
-      ],
-      "sourceDocuments": [
-        {
-          "path": "documents/notes/first-jihanki.md",
-          "gitBlobSha": "8c33e983aef6186060fcec1036b2d95059c3aaa7",
-          "role": "source-derived field / project-origin note"
-        }
       ],
       "sections": [
         {
@@ -4373,6 +4475,15 @@
             }
           ]
         }
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown",
+          "gitBlobSha": "8c33e983aef6186060fcec1036b2d95059c3aaa7",
+          "role": "source-derived field / project-origin note",
+          "migrationStatus": "migrated-to-json; source-file-removed",
+          "runtimeDependency": false
+        }
       ]
     },
     {
@@ -4400,13 +4511,6 @@
         "Banbutsu Sōzō-bō",
         "The Mountain Remembers",
         "UTAU"
-      ],
-      "sourceDocuments": [
-        {
-          "path": "documents/notes/dynakyris-japan-corroborations-2026-11-27.md",
-          "gitBlobSha": "c27283599fd4aa31428d0158482c228ac44a2b47",
-          "role": "edited English summaries of diary entries; not verbatim quotations"
-        }
       ],
       "sections": [
         {
@@ -4446,6 +4550,15 @@
           "role": "Author of the source diary entries summarized here",
           "name": "DYNAKYRIS"
         }
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown",
+          "gitBlobSha": "c27283599fd4aa31428d0158482c228ac44a2b47",
+          "role": "edited English summaries of diary entries; not verbatim quotations",
+          "migrationStatus": "historical-source-not-present-on-redesign-branch",
+          "runtimeDependency": false
+        }
       ]
     },
     {
@@ -4459,20 +4572,15 @@
       ],
       "projectId": "japan-expedition",
       "recordIds": [
-        "event-2026-08-15-nagahama-furusato-festival"
+        "event-2026-08-15-nagahama-furusato-festival",
+        "photo-179",
+        "photo-180"
       ],
       "tags": [
         "Nagahama",
         "Lake Kawaguchi",
         "fireworks",
         "festival"
-      ],
-      "sourceDocuments": [
-        {
-          "path": "documents/notes/events/2026-08-15-nagahama-furusato-festival.md",
-          "gitBlobSha": "ff35b0fab4b436cfeee0d4d3c47511a2de4b553b",
-          "role": "brief source-derived event memory"
-        }
       ],
       "sections": [
         {
@@ -4488,6 +4596,15 @@
               "text": "Fireworks opened above the lake that evening. Two photographs remain: different moments from the same festival, taken in Nagahama."
             }
           ]
+        }
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown",
+          "gitBlobSha": "ff35b0fab4b436cfeee0d4d3c47511a2de4b553b",
+          "role": "brief source-derived event memory",
+          "migrationStatus": "migrated-to-json; source-file-removed",
+          "runtimeDependency": false
         }
       ]
     },
@@ -4510,13 +4627,6 @@
         "climb",
         "crater",
         "goshuin"
-      ],
-      "sourceDocuments": [
-        {
-          "path": "documents/notes/takismana-fujisan.md",
-          "gitBlobSha": "c3dc78fe22a37710210ec24fef6f69f521a81083",
-          "role": "original first-person account; authorial voice and wording preserved"
-        }
       ],
       "sections": [
         {
@@ -4571,6 +4681,15 @@
           "role": "Author / first-person narrator",
           "name": "Takismana"
         }
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown",
+          "gitBlobSha": "c3dc78fe22a37710210ec24fef6f69f521a81083",
+          "role": "original first-person account; authorial voice and wording preserved",
+          "migrationStatus": "migrated-to-json; source-file-removed",
+          "runtimeDependency": false
+        }
       ]
     },
     {
@@ -4592,13 +4711,6 @@
         "Kashima Jingū",
         "Togoku Sansha",
         "return journey"
-      ],
-      "sourceDocuments": [
-        {
-          "path": "documents/notes/takismana-katori.md",
-          "gitBlobSha": "1940df5ce4b84c9c72f2d786705ae5073ba51cab",
-          "role": "original first-person account; authorial voice and wording preserved"
-        }
       ],
       "sections": [
         {
@@ -4648,6 +4760,15 @@
       ],
       "notes": [
         "The source calls this the last day in Japan but does not state a calendar date; date precision is therefore retained as year-only."
+      ],
+      "sourceProvenance": [
+        {
+          "format": "markdown",
+          "gitBlobSha": "1940df5ce4b84c9c72f2d786705ae5073ba51cab",
+          "role": "original first-person account; authorial voice and wording preserved",
+          "migrationStatus": "migrated-to-json; source-file-removed",
+          "runtimeDependency": false
+        }
       ]
     },
     {
