@@ -74,7 +74,7 @@
     animation: boot-flicker 5s infinite;
 }
 
-.boot-japanese {
+#screen-content .boot-japanese {
     font-family: var(--jhk-font-japanese);
 
     font-size: 27px;
@@ -192,7 +192,6 @@
 
     color: var(--jhk-color-gray-220-a-7200);
 
-    font-family: var(--jhk-font-mono);
     font-size: 8px;
 
     text-align: left;
@@ -223,9 +222,6 @@
     font-family: var(--jhk-font-reading);
 }
 
-#screen-content .boot-japanese {
-    font-family: var(--jhk-font-japanese);
-}
 
 #screen-content button,
 #screen-content input,
