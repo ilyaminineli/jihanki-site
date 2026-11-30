@@ -90,6 +90,14 @@ requireText(home, /data-home-action="collection"/, "Collection action is missing
 requireText(home, /data-home-action="map"/, "Memory Map action is missing from the home row.");
 requireText(home, /data-home-action="search"/, "Search action is missing from the home row.");
 requireText(home, /class="home-audio"/, "Home screen sound control is missing.");
+const categoryStart = machine.indexOf("function showCategory(");
+const categoryEnd = machine.indexOf("function closeArtifact(", categoryStart);
+const categoryRenderer = categoryStart >= 0 && categoryEnd > categoryStart ? machine.slice(categoryStart, categoryEnd) : "";
+requireText(categoryRenderer, /screen\.innerHTML\s*=\s*'<div class="archive"/,
+  "All physical archive categories must render through the shared CRT archive container.");
+requireText(categoryRenderer, /class="archive"/,
+  "The category renderer must retain the shared scrollable archive surface.");
+
 requireText(home, /data-muted=/, "Sound control does not expose its mute state.");
 requireText(home, /aria-pressed=/, "Sound control has no pressed state.");
 requireText(home, /data-home-action="temporal">CHRONOLOGY/, "Chronology action is missing from archive tools.");
@@ -293,6 +301,25 @@ requireText(tokenCss, /--jhk-font-body:\s*var\(--jhk-font-reading\)/,
   "Reading content must resolve through the shared digital mixed-script font stack.");
 requireText(tokenCss, /--jhk-font-meta:\s*9px\/1\.4 var\(--jhk-font-label\)/,
   "Metadata typography must use the shared VT323 label token.");
+for (const [token, expected] of [
+  ["--jhk-crt-content-width", "238px"],
+  ["--jhk-crt-content-height", "177px"],
+  ["--jhk-crt-scale-x", "2.307479"],
+  ["--jhk-crt-scale-y", "2.436441"]
+]) {
+  const escaped = expected.replace(".", "\\.");
+  requireText(tokenCss, new RegExp(token + ":\\s*" + escaped + "(?:;|\\s)"),
+    "Shared CRT geometry token is missing or changed: " + token + ".");
+}
+requireText(analogCss, /#screen-content\s*\{[^}]*width:\s*var\(--jhk-crt-content-width\)[^}]*height:\s*var\(--jhk-crt-content-height\)[^}]*transform:\s*scale\(var\(--jhk-crt-scale-x\),\s*var\(--jhk-crt-scale-y\)\)/s,
+  "The CRT content surface must consume the shared coordinate system.");
+requireText(analogCss, /#screen \.credit-display\s*\{[^}]*transform:\s*scale\(var\(--jhk-crt-scale-x\),\s*var\(--jhk-crt-scale-y\)\)/s,
+  "The credit display must use the same CRT scale as the content.");
+requireText(machine, /getPropertyValue\("--jhk-crt-scale-x"\)/,
+  "Machine hit-target calculations must read the shared horizontal CRT scale.");
+requireText(machine, /getPropertyValue\("--jhk-crt-scale-y"\)/,
+  "Machine hit-target calculations must read the shared vertical CRT scale.");
+
 requireText(tokenCss, /html,\s*body\s*\{[^}]*font-family:\s*var\(--jhk-font-reading\)/s,
   "The page baseline must inherit the shared digital reading font.");
 requireText(tokenCss, /--jhk-font-japanese-dot:\s*["']DotGothic16/, "Japanese DotGothic role is missing.");
@@ -327,6 +354,17 @@ requireText(screenCss, /#screen-content\s*\{[^}]*font-family:\s*var\(--jhk-font-
   "The physical CRT must own an explicit digital reading font.");
 requireText(screenCss, /#screen-content \.boot-japanese\s*\{[^}]*font-family:\s*var\(--jhk-font-japanese\)/s,
   "Japanese boot text must use the explicit Japanese typeface.");
+const homeLayoutRule = screenCss.lastIndexOf("#screen-content .boot.home-boot {");
+if (homeLayoutRule < 0 || homeLayoutRule < screenCss.lastIndexOf(".boot {")) {
+  issues.push("The home layout must be explicitly scoped after the generic CRT boot rule.");
+}
+requireText(screenCss, /#screen-content \.boot\.home-boot\s*\{[^}]*justify-content:\s*flex-start;[^}]*align-items:\s*stretch;[^}]*height:\s*100%/s,
+  "The home screen must fill the CRT and retain its own top-aligned layout.");
+requireText(screenCss, /#screen-content \.archive\s*\{[^}]*min-height:\s*0;[^}]*overflow-y:\s*auto;[^}]*-webkit-overflow-scrolling:\s*touch;[^}]*touch-action:\s*pan-y/s,
+  "Category archives must remain vertically touch-scrollable inside the CRT.");
+requireText(screenCss, /#screen-content \.archive-item\s*\{[^}]*touch-action:\s*pan-y/s,
+  "Archive rows must allow vertical touch gestures to reach their scroll container.");
+
 if (/\.boot-japanese\s*\{|#screen-content \.home-primary button/.test(analogCss)) {
   issues.push("CRT typography must be owned by machine-screen.css, not the analog geometry stylesheet.");
 }
