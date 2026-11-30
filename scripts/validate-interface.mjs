@@ -73,6 +73,16 @@ requireText(screen, /height:\s*431\.25px/, "CRT height changed.");
 const homeStart = machine.indexOf("function showHome()");
 const homeEnd = machine.indexOf("function showMessage(", homeStart);
 const home = homeStart >= 0 && homeEnd > homeStart ? machine.slice(homeStart, homeEnd) : "";
+const messageStart = machine.indexOf("function showMessage(");
+const messageEnd = machine.indexOf("function openSystemPanel(", messageStart);
+const message = messageStart >= 0 && messageEnd > messageStart ? machine.slice(messageStart, messageEnd) : "";
+requireText(message, /class="boot"/, "Generated CRT messages must retain the boot typography container.");
+requireText(message, /class="boot-title"/, "Generated CRT messages must retain the title typography role.");
+requireText(message, /class="boot-subtitle"/, "Generated CRT messages must retain the subtitle typography role.");
+requireText(home, /class="boot home-boot"/, "The generated home screen must retain its CRT boot container.");
+requireText(home, /class="boot-japanese">自販機/, "The generated home screen must retain Japanese boot typography.");
+requireText(home, /class="boot-title">JIHANKI/, "The generated home screen must retain its English VT323 wordmark.");
+requireText(home, /class="boot-loading"/, "The generated home screen must retain its CRT status line.");
 requireText(home, /class="home-primary"/, "Primary home navigation is missing.");
 requireText(home, /data-home-action="installation">ENTER SOUND LAB/, "Main home menu must retain its Sound Lab primary action.");
 requireText(home, /class="home-actions"/, "Secondary home actions are missing.");
@@ -237,8 +247,10 @@ if (/Noto Serif JP/.test(mapCss + archiveCss) ||
   /var\(--jhk-font-ui\)|var\(--jhk-font-meta\)/.test(mapCss)) {
   issues.push("Memory Map typography must use the loaded JIHANKI font tokens.");
 }
-requireText(tokenCss, /--jhk-font-japanese:\s*var\(--jhk-font-display\)/,
-  "Japanese labels must resolve through the loaded display font.");
+requireText(tokenCss, /--jhk-font-japanese:\s*["']Zen Antique/,
+  "Japanese labels must have an explicit Zen Antique first-choice font.");
+requireText(tokenCss, /--jhk-font-japanese-dot:\s*["']DotGothic16/,
+  "The pixel-style Japanese fallback must remain available.");
 const mapZoom = blockFor(mapCss, ".memory-map-panel .map-view-controls button {");
 requireText(mapZoom, /min-height:\s*44px/, "Map zoom controls must retain a 44px touch target.");
 requireText(mapZoom, /min-width:\s*44px/, "Map zoom controls must retain a 44px touch target.");
@@ -269,19 +281,25 @@ requireText(index, /rel="preconnect" href="https:\/\/fonts\.googleapis\.com"/,
   "Google Fonts should be preconnected from the document head.");
 requireText(index, /rel="preconnect" href="https:\/\/fonts\.gstatic\.com" crossorigin/,
   "Google font files should use an early gstatic preconnect.");
-requireText(tokenCss, /--jhk-font-label:\s*var\(--jhk-font-mono\)/,
+requireText(tokenCss, /--jhk-font-terminal:\s*["']VT323["']/,
+  "The canonical English typeface must be VT323.");
+requireText(tokenCss, /--jhk-font-reading:\s*["']VT323["'],\s*["']Zen Antique["']/,
+  "Reading content must use VT323 for Latin glyphs and Zen Antique for Japanese glyphs.");
+requireText(tokenCss, /--jhk-font-label:\s*var\(--jhk-font-terminal\)/,
   "English labels must use the central VT323 label token.");
 requireText(tokenCss, /--jhk-font-ui:\s*var\(--jhk-font-label\)/,
   "Interface typography must use the shared VT323 label token.");
-requireText(tokenCss, /--jhk-font-body:\s*["']Zen Antique["']/,
-  "Zen Antique must be the primary body font, not a trailing fallback.");
+requireText(tokenCss, /--jhk-font-body:\s*var\(--jhk-font-reading\)/,
+  "Reading content must resolve through the shared digital mixed-script font stack.");
 requireText(tokenCss, /--jhk-font-meta:\s*9px\/1\.4 var\(--jhk-font-label\)/,
   "Metadata typography must use the shared VT323 label token.");
-requireText(tokenCss, /html,\s*body\s*\{[^}]*font-family:\s*var\(--jhk-font-body\)/s,
-  "The page baseline must inherit the shared body font.");
+requireText(tokenCss, /html,\s*body\s*\{[^}]*font-family:\s*var\(--jhk-font-reading\)/s,
+  "The page baseline must inherit the shared digital reading font.");
 requireText(tokenCss, /--jhk-font-japanese-dot:\s*["']DotGothic16/, "Japanese DotGothic role is missing.");
-requireText(tokenCss, /--jhk-font-display:\s*["']Zen Antique/, "Zen Antique display role is missing.");
-requireText(tokenCss, /--jhk-font-body:\s*["']Zen Antique/, "Zen Antique must remain the first-choice body font.");
+requireText(tokenCss, /--jhk-font-display:\s*var\(--jhk-font-reading\)/,
+  "Display text must resolve through the shared digital mixed-script font stack.");
+requireText(tokenCss, /--jhk-font-mono:\s*var\(--jhk-font-reading\)/,
+  "Legacy mono typography must use the central mixed-script digital stack.");
 requireText(tokenCss, /--jhk-font-ui:\s*var\(--jhk-font-label\)/, "Terminal UI must use the shared VT323 role.");
 requireText(archiveCss, /\.markdown-rendered\s*\{[^}]*font-family:\s*var\(--jhk-font-body\)/s,
   "Markdown note containers must explicitly use the shared body font.");
@@ -305,8 +323,13 @@ requireText(archiveCss, /\.sound-lab-explainer\s*\{[^}]*font-family:\s*var\(--jh
 if (/html,\s*body\s*\{[^}]*font-family\s*:/s.test(shellCss)) {
   issues.push("Machine shell must not override the global page font; modular-style.css owns the root type.");
 }
-requireText(screenCss, /#screen-content\s*\{[^}]*font-family:\s*var\(--jhk-font-mono\)/s,
-  "The physical CRT needs an explicit terminal font after the global body font is restored.");
+requireText(screenCss, /#screen-content\s*\{[^}]*font-family:\s*var\(--jhk-font-reading\)/s,
+  "The physical CRT must own an explicit digital reading font.");
+requireText(screenCss, /#screen-content \.boot-japanese\s*\{[^}]*font-family:\s*var\(--jhk-font-japanese\)/s,
+  "Japanese boot text must use the explicit Japanese typeface.");
+if (/\.boot-japanese\s*\{|#screen-content \.home-primary button/.test(analogCss)) {
+  issues.push("CRT typography must be owned by machine-screen.css, not the analog geometry stylesheet.");
+}
 if (/css\/aokigahara\.css/.test(index)) {
   issues.push("The standalone Aokigahara stylesheet must not be loaded into the global JIHANKI shell.");
 }
@@ -315,9 +338,9 @@ requireText(aokigaharaIndex, /href="\.\.\/\.\.\/css\/modular-style\.css"/,
 requireText(aokigaharaIndex, /href="https:\/\/fonts\.googleapis\.com\/css2\?family=DotGothic16&family=VT323&family=Zen\+Antique&display=swap"/,
   "The standalone Aokigahara page must load the shared font families.");
 requireText(aokigaharaCss, /body\s*\{[^}]*font-family:\s*var\(--jhk-font-body\)/s,
-  "Aokigahara reading text must use the shared body typeface.");
+  "Aokigahara reading text must use the shared digital reading typeface.");
 requireText(archiveCss, /\.artifact-relations \.relation-copy strong\s*\{[^}]*font:\s*400 11px\/1\.35 var\(--jhk-font-display\)/s,
-  "Related-record titles must use the display typeface while metadata remains terminal.");
+  "Related-record titles must use the shared digital display stack while metadata remains terminal.");
 const fontStylesheets = [shellCss, screenCss, artifactCss, archiveCss, analogCss, chronologyCss, soundCss, mapCss, collectionCss, aokigaharaCss];
 const declaredFontTokens = new Set([...tokenCss.matchAll(/(--jhk-font-[\w-]+)\s*:/g)].map(match => match[1]));
 const referencedFontTokens = new Set(fontStylesheets.join("\n").match(/var\((--jhk-font-[\w-]+)/g)?.map(value => value.slice(4)) || []);
@@ -351,9 +374,9 @@ for (const [selector, label] of [
   if (!/var\(--jhk-font-label\)/.test(block)) issues.push(label + " must use VT323.");
 }
 requireText(archiveCss, /\.video-artifact-description\s*\{[^}]*var\(--jhk-font-body\)/s,
-  "Video descriptions are prose and must use Zen Antique body typography.");
+  "Video descriptions must use the shared digital reading font.");
 requireText(archiveCss, /#artifact-body \.artifact-caption\s*\{[^}]*var\(--jhk-font-body\)/s,
-  "Artifact image captions are reading copy and must use Zen Antique.");
+  "Artifact image captions must use the shared digital reading font.");
 requireText(archiveCss, /\.media-metadata\s*\{[^}]*var\(--jhk-font-label\)/s,
   "Media metadata must use VT323.");
 requireText(archiveCss, /\.media-load-status\s*\{[^}]*var\(--jhk-font-label\)/s,
@@ -361,9 +384,9 @@ requireText(archiveCss, /\.media-load-status\s*\{[^}]*var\(--jhk-font-label\)/s,
 requireText(collectionCss, /\.museum-object-stamp\s*\{[^}]*var\(--jhk-font-label\)/s,
   "Collection stamps must use VT323.");
 requireText(soundCss, /\.listening-room-intro\s*\{[^}]*var\(--jhk-font-body\)/s,
-  "Listening Room intro is prose and must use Zen Antique.");
+  "Listening Room intro must use the shared digital reading font.");
 requireText(mapCss, /\.map-trail-card p\s*\{[^}]*var\(--jhk-font-body\)/s,
-  "Map trail descriptions are prose and must use Zen Antique.");
+  "Map trail descriptions must use the shared digital reading font.");
 requireText(archiveCss, /\.markdown-audio-label\s*\{[^}]*var\(--jhk-font-label\)/s,
   "Audio labels must use VT323.");
 requireText(chronologyCss, /\.temporal-now>strong\s*\{[^}]*var\(--jhk-font-label\)/s,
@@ -384,4 +407,4 @@ if (issues.length) {
   process.exit(1);
 }
 console.log("JIHANKI interface validation passed.");
-console.log("Checked stylesheet links and offline cache, explicit artifact and Markdown fonts, shared font loading, 904×1656 shell geometry, Sound Lab, chronology and Collection.");
+console.log("Checked static/dynamic CRT text, glyph-aware VT323/Japanese font roles, stylesheet ownership/order, offline cache, 904×1656 shell geometry, Sound Lab, chronology and Collection.");
