@@ -21,7 +21,7 @@ const ARCHIVE = {
       "author": "eli",
       "group": "JAPAN / AUDIOVISUAL WORKS",
       "file": "media/video/山は覚えている｜The Mountain Remembers｜MV.mp4",
-      "description": "A fragmented music video made from footage gathered around Mount Fuji, the Fuji Five Lakes, Aokigahara and Lake Saiko. Cedar paths, old roads, lake reflections, caves, shrines, tunnels and vending machines pass through the song alongside field recordings and three UTAU voices. The lyrics return to lost names, echoes, old prayers and voices the mountain seems to keep. It is not a travel diary; the real places become part of an imagined landscape of memory.",
+      "description": "A music video assembled from footage around Mount Fuji, the Fuji Five Lakes, Aokigahara and Lake Saiko. Cedar paths, roads, lakes, caves, shrines, tunnels and vending machines appear alongside field recordings and three UTAU voices. The lyrics return to lost names, old prayers and voices the mountain seems to keep.",
       "voices": [
         "茜音イーライ (Akane Iirai)",
         "友人 (Eugene)",
@@ -1562,7 +1562,7 @@ const ARCHIVE = {
       "group": "Forest roads / night passages",
       "author": "taki",
       "file": "media/photo/photos_from_japan/taki_photos (14).png",
-      "description": "A narrow forest road recedes into darkness between dense trees. The photograph is kept as a night-drive memory rather than assigned to a named route."
+      "description": "A narrow forest road disappears between dense trees at night. The route has not been identified."
     },
     {
       "id": "photo-103",
@@ -1622,7 +1622,7 @@ const ARCHIVE = {
       "group": "Roadside markers / memorials",
       "author": "taki",
       "file": "media/photo/photos_from_japan/taki_photos (20).png",
-      "description": "A small stone marker or roadside memorial stands beneath a tree. Its inscription is not legible, so it remains a visual record rather than a named shrine or monument."
+      "description": "A small stone marker stands beneath a tree. The inscription cannot be read."
     },
     {
       "id": "photo-107",
@@ -1674,7 +1674,7 @@ const ARCHIVE = {
       "group": "Roads / signals after dark",
       "author": "taki",
       "file": "media/photo/photos_from_japan/taki_photos (27).png",
-      "description": "A winding road is marked by red lights and traffic signals in the dark. Red traffic lights mark a bend in the road at night."
+      "description": "Red lights and traffic signals mark a bend in the road at night."
     },
     {
       "id": "photo-111",
@@ -1724,7 +1724,7 @@ const ARCHIVE = {
       "group": "Machines after dark",
       "author": "taki",
       "file": "media/photo/photos_from_japan/taki_photos (31).png",
-      "description": "A small group of illuminated vending machines stands apart from the surrounding dark landscape. This joins the first-night Jihanki photographs as another machine cluster at the edge of ordinary space.",
+      "description": "Several illuminated vending machines stand apart from the surrounding darkness. Similar machines appear in the photographs from our first night near SAIKONEON.",
       "metadata": {
         "related": [
           "photo-01",
@@ -3289,7 +3289,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Kyoto / Jihanki and bus-stop area",
       "file": "media/photo/photos_from_japan/addition_4/addition_4 (21).jpg",
-      "description": "The alcohol vending machine marked 酒 was photographed in Kyoto near the Kitaoji Shinmachi bus stop (北大路新町). This is a location-specific addition to the Jihanki archive, not only a thematic comparison.",
+      "description": "An alcohol vending machine marked 酒 beside the Kitaoji Shinmachi bus stop (北大路新町) in Kyoto.",
       "metadata": {
         "locations": [
           "Kitaoji Shinmachi",
@@ -4923,7 +4923,7 @@ const ARCHIVE = {
       "category": "notes",
       "author": "shared",
       "group": "JIHANKI / PROJECT ORIGIN",
-      "description": "The first night-time vending-machine encounter near SAIKONEON and the origin of the JIHANKI memory archive.",
+      "description": "The vending machines we saw near SAIKONEON on our first night in Japan. That encounter became the starting point for JIHANKI.",
       "documentId": "first-jihanki-note",
       "metadata": {
         "locations": ["Lake Saiko", "Yamanashi"],
@@ -4971,7 +4971,7 @@ const ARCHIVE = {
       "author": "archive",
       "project": "japan-expedition",
       "group": "DAILY EXPEDITION",
-      "description": "A chronological archive of the 2026 Japan journey: routes, field observations, landscapes, local encounters, field recording and voicebank work, including the Akatsuki and SPIDER recordings.",
+      "description": "Field notes from our 2026 trip to Japan: travel, places we visited, field recordings, music and voicebank work, including the Akatsuki and SPIDER recordings.",
       "documentId": "japan-trip-2026",
       "metadata": {
         "locations": ["Haneda", "Tokyo", "Akihabara", "Harajuku", "Takeshita-dori", "Shibuya", "Kawaguchiko", "Kawaguchiko Museum of Art", "Lake Saiko", "Lake Motosuko", "Aokigahara", "Ryugu Cave", "Mount Koyodai", "Mount Fuji", "Fuji Dragon Tower", "Fujinokuni Tagonoura Minato Park", "Fuji City", "Shizuoka", "Dreamtonics Headquarters", "Kyoto", "Genko-an", "Kinkaku-ji", "Japan Kanji Museum & Library", "Banbutsu Sōzō-bō", "万物創造房", "Osaka", "Osaka Castle", "Denden Town", "Nipponbashi", "Ueno Castle", "Iga City", "Mie", "Nagahama", "Katori Shrine", "Kawaguchiko Motor and Aviation Museum", "Narusawa"],
@@ -4987,7 +4987,7 @@ const ARCHIVE = {
       "author": "archive",
       "project": "japan-expedition",
       "group": "PEOPLE / LOCAL CONNECTIONS",
-      "description": "A person memory connected to かどや商店 in Nagahama. The archive brings together the shop-front photograph, the old shop counter and Takismana’s Performance fragment 02, filmed at the same shop. 三浦正重さん is remembered with gratitude for the poster, other presents and good memories from Japan.",
+      "description": "A note about 三浦正重さん of かどや商店 in Nagahama. The linked records include the shop-front photograph, the old counter inside and Takismana’s Performance fragment 02, filmed at the shop. We remember 三浦正重さん with gratitude for the poster, the gifts and the kindness shown to us in Japan.",
       "documentId": "kadoya-shoten-miura",
       "metadata": {
         "locations": ["Kadoya Shoten", "Nagahama", "Fujikawaguchiko", "Yamanashi"],
