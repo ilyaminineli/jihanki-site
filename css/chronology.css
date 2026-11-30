@@ -3,7 +3,7 @@
   margin: 0;
   padding: 0 0 8px;
   color: #f0f0f0;
-  background: #050505;
+  background: var(--jhk-ink);
   font-family: var(--jhk-font-ui);
   line-height: 1.6;
 }
@@ -116,7 +116,7 @@
 }
 
 .temporal-echo .temporal-section-label strong {
-  color: #eee;
+  color: var(--jhk-text-strong);
   font-weight: 700;
 }
 
@@ -201,7 +201,7 @@
 
 .temporal-year-number {
   display: block;
-  color: #fff;
+  color: var(--jhk-text-strong);
   font: 400 clamp(65px, 14vw, 126px)/.84 var(--jhk-font-display);
   letter-spacing: -.035em;
 }
@@ -238,7 +238,7 @@
   padding-top: 7px;
   color: transparent;
   font: 700 38px/.9 var(--jhk-font-mono);
-  -webkit-text-stroke: 1px rgba(255, 255, 255, .55);
+  -webkit-text-stroke: 1px var(--jhk-color-gray-255-a-5500);
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   text-align: center;
@@ -267,13 +267,13 @@
   margin: 0;
   padding: 0;
   border: 0;
-  color: #fff;
+  color: var(--jhk-text-strong);
   font: 400 17px/1 var(--jhk-font-display);
   letter-spacing: .08em;
 }
 
 .temporal-month-header small {
-  color: #777;
+  color: var(--jhk-text-muted);
   font: 7px var(--jhk-font-mono);
   letter-spacing: .08em;
 }
@@ -294,9 +294,9 @@
   padding: 0;
   overflow: hidden;
   border: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, .2);
+  border-bottom: 1px solid var(--jhk-color-gray-255-a-2000);
   background: transparent;
-  color: #eee;
+  color: var(--jhk-text-strong);
   text-align: left;
   cursor: pointer;
 }
@@ -309,7 +309,7 @@
   width: 100%;
   aspect-ratio: 4/3;
   overflow: hidden;
-  background: #111;
+  background: var(--jhk-color-gray-17);
 }
 
 .temporal-record-media img {
@@ -327,7 +327,7 @@
 }
 
 .temporal-record-placeholder {
-  color: #777;
+  color: var(--jhk-text-muted);
   font: 700 24px var(--jhk-font-mono);
   letter-spacing: .12em;
 }
@@ -336,7 +336,7 @@
   position: absolute;
   right: 7px;
   bottom: 6px;
-  color: #888;
+  color: var(--jhk-text-muted);
   font: 7px var(--jhk-font-mono);
 }
 
@@ -349,7 +349,7 @@
 }
 
 .temporal-record-date {
-  color: #888;
+  color: var(--jhk-text-muted);
   font: 7px/1.35 var(--jhk-font-mono);
   letter-spacing: .04em;
 }
@@ -362,19 +362,19 @@
 }
 
 .temporal-record-copy small {
-  color: #888;
+  color: var(--jhk-text-muted);
   font: 7px/1.35 var(--jhk-font-mono);
   letter-spacing: .05em;
   overflow-wrap: anywhere;
 }
 
 .temporal-record:hover {
-  border-color: rgba(255, 255, 255, .55);
+  border-color: var(--jhk-color-gray-255-a-5500);
   background: transparent;
 }
 
 .temporal-record:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--jhk-text-strong);
   outline-offset: 2px;
 }
 
@@ -423,7 +423,7 @@
 }
 
 .temporal-unplaced>summary small {
-  color: #777;
+  color: var(--jhk-text-muted);
   font: 7px var(--jhk-font-mono);
 }
 
