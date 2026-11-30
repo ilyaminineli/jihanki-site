@@ -21,7 +21,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(circle at 50% 0, #181818 0, var(--jhk-screen) 35%, #030303 100%);
+  background: radial-gradient(circle at 50% 0, var(--jhk-color-gray-24) 0, var(--jhk-screen) 35%, #030303 100%);
   color: var(--text);
   font-family: var(--jhk-font-mono, "VT323", "Courier New", monospace);
   line-height: 1.6;
@@ -41,7 +41,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(5, 5, 5, .92);
+  background: var(--jhk-color-gray-5-a-9400);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
@@ -59,7 +59,7 @@ a {
 .nav a {
   flex: 0 0 auto;
   padding: 6px 9px;
-  border: 1px solid #222;
+  border: 1px solid var(--jhk-color-gray-34);
   text-decoration: none;
   color: var(--muted);
   font-size: 11px;
@@ -70,7 +70,7 @@ a {
 .nav a:hover,
 .nav a:focus-visible {
   color: var(--jhk-text-strong);
-  border-color: #555;
+  border-color: var(--jhk-text-faint);
   background: var(--jhk-color-gray-16);
   outline: none;
 }
@@ -127,7 +127,7 @@ a {
 .meta div,
 .card {
   border: 1px solid var(--line);
-  background: linear-gradient(145deg, var(--jhk-panel), #070707);
+  background: linear-gradient(145deg, var(--jhk-panel), var(--jhk-color-gray-7));
   padding: 14px;
 }
 
@@ -169,7 +169,7 @@ a {
 }
 
 .module-index {
-  color: #555;
+  color: var(--jhk-text-faint);
   font-size: 10px;
   letter-spacing: .16em;
   white-space: nowrap;
@@ -186,10 +186,10 @@ a {
 }
 
 .note {
-  border-left: 2px solid #666;
+  border-left: 2px solid var(--jhk-color-gray-102);
   padding: 12px 16px;
   color: var(--jhk-text-soft);
-  background: #090909;
+  background: var(--jhk-color-gray-9);
 }
 
 .grid5 {
@@ -227,7 +227,7 @@ a {
 
 .flow div {
   padding: 10px 14px;
-  border-left: 2px solid #555;
+  border-left: 2px solid var(--jhk-text-faint);
   background: var(--jhk-color-gray-11);
   font-size: 12px;
 }
@@ -257,7 +257,7 @@ a {
 
 .bar {
   height: 8px;
-  border: 1px solid #333;
+  border: 1px solid var(--jhk-color-gray-34);
   background: var(--jhk-screen);
 }
 
@@ -317,7 +317,7 @@ a {
   align-items: center;
   padding: 12px;
   border: 1px solid var(--line);
-  background: linear-gradient(145deg, var(--jhk-panel), #070707);
+  background: linear-gradient(145deg, var(--jhk-panel), var(--jhk-color-gray-7));
 }
 
 .audio-row strong {
@@ -328,7 +328,7 @@ a {
 .audio-row small {
   display: block;
   margin-top: 3px;
-  color: #666;
+  color: var(--jhk-color-gray-102);
 }
 
 .audio-row audio,
@@ -350,7 +350,7 @@ a {
 
 .footer {
   padding: 45px 0 80px;
-  color: #666;
+  color: var(--jhk-color-gray-102);
   font-size: 11px;
 }
 
@@ -358,7 +358,7 @@ a {
   display: inline-block;
   margin-top: 15px;
   padding: 9px 12px;
-  border: 1px solid #333;
+  border: 1px solid var(--jhk-color-gray-34);
   text-decoration: none;
   transition: .15s;
 }
@@ -366,7 +366,7 @@ a {
 .back:hover,
 .back:focus-visible {
   color: var(--jhk-text-strong);
-  border-color: #666;
+  border-color: var(--jhk-color-gray-102);
   outline: none;
 }
 
@@ -459,7 +459,7 @@ a {
   width: 100%;
   height: auto;
   border: 1px solid var(--line);
-  box-shadow: 0 10px 32px rgba(0, 0, 0, .35);
+  box-shadow: 0 10px 32px var(--jhk-color-gray-0-a-3400);
   filter: grayscale(.08) contrast(.97)
 }
 
