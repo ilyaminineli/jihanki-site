@@ -199,12 +199,13 @@ test("physical round-button activation uses one shared button cue without duplic
     "physical controls must continue to reuse the production hotspot action path");
 
   const actionStart = host.indexOf("function performHotspot(spotId) {");
-  const actionEnd = host.indexOf("\\nfunction addScreenReturnControl()", actionStart);
+  const actionEnd = host.indexOf("function addScreenReturnControl()", actionStart);
   assert.ok(actionStart >= 0 && actionEnd > actionStart,
     "the accepted hotspot result path must remain separately identifiable");
   const performHotspot = host.slice(actionStart, actionEnd);
-  const operateCue = performHotspot.indexOf('window.JIHANKI_AUDIO.sfx("button")');
-  assert.ok(operateCue > performHotspot.indexOf("const result = engine.performAction(spotId)"),
+  const operationResult = performHotspot.indexOf("const result = engine.performAction(spotId)");
+  const operationCue = performHotspot.indexOf('window.JIHANKI_AUDIO.sfx("button")');
+  assert.ok(operationResult >= 0 && operationCue > operationResult,
     "the operation-specific cue must remain after engine acceptance, never before it");
   assert.ok(performHotspot.includes('spot.action === "operate"') &&
     performHotspot.includes("spot.flagId"),
