@@ -1,50 +1,28 @@
-/* Machine-hosted Cabinet Forecourt adapter.
-   The original index.html cabinet owns the application. This module only changes
-   the CRT content and temporarily routes existing physical controls to the game engine. */
-
+/* Host adapter: JIHANKI remains the application and the cabinet remains the world.
+   This module mounts only the game-world display in the original CRT. */
 const screen = document.getElementById("screen-content");
+const artifact = document.getElementById("artifact");
+const artifactContent = document.getElementById("artifact-content");
+const artifactClose = document.getElementById("artifact-close");
 const machineAnnouncer = document.getElementById("machine-announcer");
-const selectors = Array.from(document.querySelectorAll("#products .product"));
-const coinButton = document.getElementById("coin-button");
 const homeButton = document.getElementById("home-button");
 const pickupButton = document.getElementById("memory-button");
-const archiveHomeObserver = new MutationObserver(() => ensureGameEntry());
 
-let world;
-let engine;
-let active = false;
-let currentView = "scene";
+let engine = null;
+let world = null;
+let gameMode = false;
+let gameViewDisplayed = false;
 let currentRecordId = null;
 let notice = "";
+let notebookReturnMarkup = null;
 let lastSnapshot = null;
-let originalSelectorState = [];
 
-const FORECOURT_SELECTORS = [
-  { label: "FACE", actionId: "cabinet-face" },
-  { label: "PHOTO", actionId: "photo-two" },
-  { label: "LISTEN", actionId: "forecourt-hum" },
-  { label: "SEAM", actionId: "service-seam" },
-  { label: "WAIT", actionId: "forecourt-wait" },
-  { label: "STATUS", panel: "status" }
-];
-
-const CHANNEL_SELECTORS = [
-  { label: "RELAY", actionId: "relay-plate" },
-  { label: "PIPE", actionId: "return-pipe" },
-  { label: "USE SLIP", actionId: "slip-slot" },
-  { label: "COOLING", actionId: "cooling-switch" },
-  { label: "COMPARE", actionId: "three-cut-marks" },
-  { label: "WAIT", actionId: "channel-wait" }
-];
-
-const PANEL_SELECTORS = [
-  { label: "BACK", panel: "back" },
-  { label: "—", disabled: true },
-  { label: "—", disabled: true },
-  { label: "—", disabled: true },
-  { label: "—", disabled: true },
-  { label: "—", disabled: true }
-];
+const screenObserver = new MutationObserver(() => {
+  if (!gameMode || !screen) return;
+  gameViewDisplayed = Boolean(screen.querySelector(".crt-game"));
+  if (!gameViewDisplayed) ensureArchiveReturnControls();
+});
+const artifactObserver = new MutationObserver(() => ensureArtifactTraceAction());
 
 function escapeHTML(value) {
   return String(value == null ? "" : value).replace(/[&<>"']/g, character => ({
@@ -52,440 +30,450 @@ function escapeHTML(value) {
   })[character]);
 }
 
-function say(message) {
+function announce(message) {
   notice = String(message || "");
   if (machineAnnouncer) machineAnnouncer.textContent = notice;
-  if (active) render();
 }
 
-function getScene() {
-  return lastSnapshot && lastSnapshot.currentScene;
+function snapshot() {
+  lastSnapshot = engine.getSnapshot();
+  return lastSnapshot;
 }
 
-function getSceneSpots(scene) {
-  return scene && Array.isArray(scene.spots) ? scene.spots :
-    (scene && Array.isArray(scene.hotspots) ? scene.hotspots : []);
+function machineDisplay() {
+  return snapshot().machineDisplay;
 }
 
-function getSpot(id) {
-  return getSceneSpots(getScene()).find(spot => spot.id === id) || null;
+function currentScene() {
+  return snapshot().currentScene;
 }
 
-function actionSelectors() {
-  if (currentView !== "scene") return PANEL_SELECTORS;
-  const scene = getScene();
-  return scene && scene.id === "machine-interior" ? CHANNEL_SELECTORS : FORECOURT_SELECTORS;
+function machineInMaintenance() {
+  return Boolean(window.JIHANKI_MACHINE?.getState?.().maintenanceActive);
 }
 
-function updatePhysicalLabels() {
-  const actions = actionSelectors();
-  selectors.forEach((button, index) => {
-    const label = button.querySelector(".product-label");
-    if (!label) return;
-    const panelLabel = index === 6 ? "POCKET" : index === 7 ? "NOTEBOOK" : null;
-    const item = actions[index];
-    const nextLabel = panelLabel || item?.label || "—";
-    label.textContent = nextLabel;
-    button.setAttribute("aria-label", "Selector " + (index + 1) + ": " + nextLabel);
-    button.title = nextLabel;
-    button.disabled = Boolean(item && item.disabled);
-    button.setAttribute("aria-disabled", String(button.disabled));
-  });
-  if (pickupButton) {
-    pickupButton.setAttribute("aria-label",
-      getScene()?.id === "cabinet-forecourt" ? "Collect the paper from the physical pickup slot" : "Open the machine's Pocket");
-    pickupButton.dataset.gameLabel = getScene()?.id === "cabinet-forecourt" ? "COLLECT / CARBON SLIP" : "POCKET / RETRIEVED MATERIAL";
-  }
-  if (coinButton) {
-    coinButton.setAttribute("aria-label", "Machine credits are reserved for archive purchases; game exploration does not require a coin");
-  }
-  if (homeButton) homeButton.setAttribute("aria-label", currentView === "scene" ? "Return to the previous machine state or cabinet home" : "Close this CRT view");
+function recordById(id) {
+  return (window.JIHANKI_ARCHIVE || []).find(item => String(item.id) === String(id)) || null;
 }
 
-function setAudioForScene() {
-  if (!window.JIHANKI_AUDIO) return;
-  const scene = getScene();
-  window.JIHANKI_AUDIO.setState(currentView === "record" ? "reading" :
-    currentView === "pocket" || currentView === "notebook" || currentView === "status" ? "collection" :
-    scene?.id === "machine-interior" ? "service" : "idle");
+function audioProfileForScene() {
+  const display = machineDisplay();
+  if (display.sceneId === "machine-interior") return "service";
+  return "idle";
 }
 
-function statusLine() {
-  const persistence = lastSnapshot?.persistence;
-  if (!persistence?.available) return "SESSION STORAGE UNAVAILABLE / PROGRESS MAY NOT SURVIVE RELOAD";
-  if (persistence.readOnly) return "SAVE FROM A NEWER VERSION / THIS SESSION IS READ-ONLY";
-  return "LOCAL GAME SAVE / ARCHIVE AND PURCHASE DATA UNCHANGED";
+function renderHotspots(display) {
+  return (display.hotspots || []).map(spot => {
+    const position = spot.position || {};
+    const x = Number.isFinite(Number(position.x)) ? Math.min(96, Math.max(4, Number(position.x))) : 50;
+    const y = Number.isFinite(Number(position.y)) ? Math.min(91, Math.max(8, Number(position.y))) : 50;
+    const label = spot.shortLabel || spot.label || spot.id;
+    const pickup = spot.id === "pickup-tray";
+    return '<button type="button" class="crt-game-hotspot' + (pickup ? ' crt-game-hotspot-pickup' : '') +
+      '" data-game-hotspot="' + escapeHTML(spot.id) + '" style="--hotspot-x:' + x + '%;--hotspot-y:' + y + '%"' +
+      ' aria-label="' + escapeHTML(spot.label || spot.id) + '" title="' + escapeHTML(spot.label || spot.id) + '">' +
+      '<span class="crt-game-hotspot-mark" aria-hidden="true"></span><span class="crt-game-hotspot-label">' +
+      escapeHTML(label) + '</span></button>';
+  }).join("");
+}
+
+function questSummary(snapshotValue) {
+  const quest = (snapshotValue.quests || []).find(item => item.id === "quest-three-marks");
+  if (!quest) return "NO ACTIVE DISCOVERY";
+  const status = quest.progress?.status;
+  if (status === "complete") return "THREE MARKS / RECORDED";
+  if (status === "ready") return "THREE MARKS / READY TO COMPARE";
+  if (status === "locked") return "OPTIONAL DISCOVERY / NOT YET OPEN";
+  return "OPTIONAL DISCOVERY / IN PROGRESS";
 }
 
 function renderScene() {
-  const scene = getScene();
-  if (!scene) return '<section class="crt-game-empty">MACHINE DISPLAY / NO SCENE DATA</section>';
-  const isInterior = scene.id === "machine-interior";
-  const title = escapeHTML(scene.title || "MACHINE");
-  const subtitle = escapeHTML(scene.subtitle || "MACHINE DISPLAY");
-  const description = escapeHTML(scene.description || "");
-  const layer = escapeHTML(String(scene.truthLayer || "fictional").toUpperCase());
-  const controls = actionSelectors().map((item, index) =>
-    '<li><span class="crt-game-key">' + String(index + 1).padStart(2, "0") + '</span><span>' +
-    escapeHTML(item.label || "—") + '</span></li>'
-  ).join("");
-  const sceneArt = isInterior
-    ? '<div class="crt-game-art crt-game-art-channel" aria-hidden="true"><span class="crt-pipe crt-pipe-one"></span><span class="crt-pipe crt-pipe-two"></span><span class="crt-relay-marks">···</span><span class="crt-channel-index">RETURN / 03</span></div>'
-    : '<div class="crt-game-art crt-game-art-forecourt" aria-hidden="true"><span class="crt-lamp"></span><span class="crt-road-line"></span><span class="crt-forecourt-index">SURFACE / 01</span></div>';
-  const inventoryCount = lastSnapshot?.inventory?.length || 0;
-  const notebookCount = lastSnapshot?.notebookEntries?.length || 0;
-  const quest = (lastSnapshot?.quests || []).find(item => item.id === "quest-three-marks");
-  const questLine = quest
-    ? (quest.progress?.status === "complete" ? "THREE MARKS / RECORDED" :
-      quest.progress?.status === "ready" ? "THREE MARKS / READY TO COMPARE" :
-      quest.status === "locked" ? "OPTIONAL DISCOVERY / NOT YET OPEN" : "OPTIONAL DISCOVERY / IN PROGRESS")
-    : "NO ACTIVE DISCOVERY";
-  return '<section class="crt-game-scene">' +
-    '<div class="crt-game-meta"><span>JIHANKI / MACHINE-WORLD</span><span>' + layer + '</span></div>' +
-    '<h1>' + title + '</h1><p class="crt-game-subtitle">' + subtitle + '</p>' +
-    sceneArt +
-    '<p class="crt-game-description">' + description + '</p>' +
-    '<div class="crt-game-progress"><span>' + questLine + '</span><span>POCKET ' + inventoryCount + ' / NOTES ' + notebookCount + '</span></div>' +
-    '<div class="crt-game-selector-heading">USE THE CABINET SELECTORS</div><ol class="crt-game-selector-legend">' + controls + '</ol>' +
-    '<p class="crt-game-hardware-note">PICKUP SLOT: ' + escapeHTML(pickupButton?.dataset.gameLabel || "PHYSICAL CONTROL") +
-      ' &nbsp; / &nbsp; COIN: ARCHIVE PURCHASES ONLY &nbsp; / &nbsp; HOME: RETURN</p>' +
-    '<div class="crt-game-notice" role="status" aria-live="polite">' + escapeHTML(notice || "THE MACHINE IS THE PLACE. SELECT A PHYSICAL CONTROL TO CONTINUE.") + '</div>' +
-    '<p class="crt-game-save-line">' + escapeHTML(statusLine()) + '</p>' +
-    '</section>';
+  const data = snapshot();
+  const display = data.machineDisplay;
+  const interior = display.sceneId === "machine-interior";
+  const inventoryCount = (data.inventory || []).length;
+  const noteCount = (data.notebookEntries || []).length;
+  const stage = interior ? "crt-return-channel" : "crt-forecourt";
+  const truth = String(display.truthLayer || "fictional").toUpperCase();
+  return '<main class="crt-game" aria-label="JIHANKI machine display / game-world state">' +
+    '<header class="crt-game-header"><div><span class="crt-game-kicker">JIHANKI / MACHINE DISPLAY</span>' +
+    '<h1>' + escapeHTML(display.title || "CABINET FORECOURT") + '</h1>' +
+    '<p class="crt-game-subtitle">' + escapeHTML(display.subtitle || display.layer || "CRT TRACE") + '</p></div>' +
+    '<span class="crt-game-truth">' + escapeHTML(truth) + '</span></header>' +
+    '<p class="crt-game-description">' + escapeHTML(display.description || "") + '</p>' +
+    '<section class="crt-game-stage ' + stage + '" aria-label="Interactive machine-world view">' +
+    '<div class="crt-game-stage-grid" aria-hidden="true"></div>' +
+    '<span class="crt-game-stage-label" aria-hidden="true">' + (interior ? 'RETURN / INTERNAL' : 'SURFACE / FORECOURT') + '</span>' +
+    renderHotspots(display) + '</section>' +
+    '<div class="crt-game-status"><span>' + escapeHTML(questSummary(data)) + '</span><span>POCKET ' + inventoryCount + ' / NOTES ' + noteCount + '</span></div>' +
+    '<nav class="crt-game-tools" aria-label="Game display sections">' +
+    '<button type="button" data-game-panel="pocket">POCKET / ' + inventoryCount + '</button>' +
+    '<button type="button" data-game-panel="notebook">FIELD NOTEBOOK / ' + noteCount + '</button>' +
+    '<button type="button" data-game-panel="status">SAVE / STATUS</button></nav>' +
+    '<p class="crt-game-notice" role="status" aria-live="polite">' + escapeHTML(notice || "SELECT A MARK WITHIN THE CRT. THE CABINET CONTROLS REMAIN ACTIVE.") + '</p>' +
+    '<p class="crt-game-footnote">' + escapeHTML(data.persistence?.available ? "GAME SAVE / LOCAL AND VERSIONED" : "SESSION ONLY / BROWSER STORAGE UNAVAILABLE") +
+    ' &nbsp; · &nbsp; PHOTO AND ARCHIVE DATA REMAIN CANONICAL</p></main>';
 }
 
-function renderRecord() {
-  const record = (window.JIHANKI_ARCHIVE || []).find(item => String(item.id) === String(currentRecordId));
-  if (!record) return renderPanel("record-missing");
-  const title = escapeHTML(record.title || "ARCHIVE RECORD");
-  const date = escapeHTML(record.date || "DATE NOT RECORDED");
-  const description = escapeHTML(record.description || "");
-  const file = record.file ? new URL(record.file, document.baseURI).href : "";
-  const media = file
-    ? '<figure class="crt-game-record-figure"><img src="' + escapeHTML(file) + '" alt="' + title + '" loading="lazy"><figcaption>DOCUMENTARY SOURCE / ' + escapeHTML(record.id) + '</figcaption></figure>'
-    : '<p class="crt-game-no-media">NO LOCAL IMAGE FILE IS REGISTERED FOR THIS RECORD.</p>';
-  return '<section class="crt-game-panel">' +
-    '<div class="crt-game-meta"><span>ARCHIVE / CANONICAL RECORD</span><span>DOCUMENTARY</span></div>' +
-    '<h2>' + title + '</h2><p class="crt-game-subtitle">' + date + ' / ' + escapeHTML(record.id) + '</p>' +
-    media + '<p class="crt-game-description">' + description + '</p>' +
-    '<p class="crt-game-notice">' + escapeHTML(notice || "SOURCE RECORD / THE ARCHIVE REMAINS CANONICAL.") + '</p>' +
-    '<button type="button" class="crt-game-back" data-game-back>RETURN TO MACHINE DISPLAY</button>' +
-    '</section>';
+function renderPocket() {
+  const data = snapshot();
+  const inventory = data.inventory || [];
+  const list = inventory.length
+    ? inventory.map(item => '<li><strong>' + escapeHTML(item.name) + '</strong><span>' +
+        escapeHTML(String(item.truthLayer || "fictional").toUpperCase()) + '</span><p>' +
+        escapeHTML(item.description || item.inspectText || "") + '</p></li>').join("")
+    : '<li class="crt-game-empty-item">NOTHING HAS BEEN RETRIEVED YET.</li>';
+  return '<main class="crt-game crt-game-panel"><div class="crt-game-kicker">MACHINE / POCKET</div>' +
+    '<h2>POCKET</h2><p class="crt-game-description">Game objects retrieved from this machine encounter. They are separate from the archive collection and purchase receipts.</p>' +
+    '<ul class="crt-game-list">' + list + '</ul>' +
+    '<button type="button" class="crt-game-back" data-game-return>BACK TO MACHINE DISPLAY</button></main>';
 }
 
-function renderPanel(panel) {
-  if (panel === "record-missing") {
-    return '<section class="crt-game-panel"><h2>RECORD UNAVAILABLE</h2><p>The canonical archive record could not be resolved.</p><button type="button" data-game-back>RETURN</button></section>';
-  }
-  if (panel === "pocket") {
-    const items = lastSnapshot?.inventory || [];
-    const list = items.length
-      ? items.map(item => '<li><strong>' + escapeHTML(item.name) + '</strong><span>' +
-          escapeHTML(String(item.truthLayer || "fictional").toUpperCase()) + '</span><p>' +
-          escapeHTML(item.description || item.inspectText || "") + '</p></li>').join("")
-      : '<li class="crt-game-empty-item">NOTHING HAS BEEN RETRIEVED YET.</li>';
-    return '<section class="crt-game-panel"><div class="crt-game-meta"><span>MACHINE / POCKET</span><span>' + items.length + ' OBJECTS</span></div>' +
-      '<h2>POCKET</h2><p class="crt-game-description">Material traces collected during this machine encounter. Game objects remain outside the archive collection.</p>' +
-      '<ul class="crt-game-object-list">' + list + '</ul>' +
-      '<button type="button" class="crt-game-back" data-game-back>RETURN TO MACHINE DISPLAY</button></section>';
-  }
-  if (panel === "notebook") {
-    const entries = lastSnapshot?.notebookEntries || [];
-    const list = entries.length
-      ? entries.slice().reverse().map(entry => '<li><span>' + escapeHTML(String(entry.truthLayer || "interpretive").toUpperCase()) +
-          ' / ' + escapeHTML(entry.kind || "NOTE") + '</span><p>' + escapeHTML(entry.text) + '</p></li>').join("")
-      : '<li class="crt-game-empty-item">THE NOTEBOOK IS EMPTY. DISCOVERIES WILL APPEAR HERE.</li>';
-    return '<section class="crt-game-panel"><div class="crt-game-meta"><span>MACHINE / FIELD NOTEBOOK</span><span>' + entries.length + ' ENTRIES</span></div>' +
-      '<h2>FIELD NOTEBOOK</h2><p class="crt-game-description">Authored discoveries are labelled fictional. Visitor impressions are interpretive and remain separate from documentary archive records.</p>' +
-      '<ul class="crt-game-notebook-list">' + list + '</ul>' +
-      '<p class="crt-game-muted">VISITOR-WRITTEN IMPRESSIONS REQUIRE THE ENGINE NOTE API / SEE WEB DEVELOPER HANDOFF.</p>' +
-      '<button type="button" class="crt-game-back" data-game-back>RETURN TO MACHINE DISPLAY</button></section>';
-  }
-  if (panel === "status") {
-    return '<section class="crt-game-panel"><div class="crt-game-meta"><span>MACHINE / INTERNAL STATUS</span><span>GAME SAVE v1</span></div>' +
-      '<h2>MACHINE STATUS</h2><p class="crt-game-description">' + escapeHTML(statusLine()) + '</p>' +
-      '<p class="crt-game-description">Game progress is stored separately from archive collections, coin credits and purchase receipts.</p>' +
-      '<div class="crt-game-data-actions"><button type="button" data-game-export>EXPORT GAME SAVE</button>' +
-      '<label class="crt-game-file-label">IMPORT GAME SAVE<input type="file" data-game-import accept="application/json,.json"></label>' +
-      '<button type="button" data-game-reset>RESET GAME SAVE</button></div>' +
-      '<button type="button" class="crt-game-back" data-game-back>RETURN TO MACHINE DISPLAY</button></section>';
-  }
-  return '<section class="crt-game-panel"><h2>MACHINE DISPLAY</h2><button type="button" data-game-back>RETURN</button></section>';
+function renderNotebook() {
+  const data = snapshot();
+  const entries = data.notebookEntries || [];
+  const list = entries.length
+    ? entries.slice().reverse().map(entry => '<li><span>' +
+        escapeHTML(String(entry.truthLayer || "interpretive").toUpperCase()) + ' / ' + escapeHTML(entry.kind || "NOTE") +
+        '</span><p>' + escapeHTML(entry.text) + '</p></li>').join("")
+    : '<li class="crt-game-empty-item">THE FIELD NOTEBOOK IS EMPTY. AUTHORED DISCOVERIES WILL APPEAR HERE.</li>';
+  const returnLabel = notebookReturnMarkup ? "BACK TO NOTES ARCHIVE" : "BACK TO MACHINE DISPLAY";
+  return '<main class="crt-game crt-game-panel"><div class="crt-game-kicker">MACHINE / FIELD NOTEBOOK</div>' +
+    '<h2>FIELD NOTEBOOK</h2><p class="crt-game-description">A game-local record of authored discoveries. Fictional game notes are not documentary archive records or purchase receipts.</p>' +
+    '<ul class="crt-game-list">' + list + '</ul>' +
+    '<p class="crt-game-muted">VISITOR-WRITTEN IMPRESSIONS ARE NOT AVAILABLE IN THE CURRENT ENGINE API; SEE WEB DEVELOPER HANDOFF.</p>' +
+    '<button type="button" class="crt-game-back" data-game-notebook-return>' + returnLabel + '</button></main>';
 }
 
-function render() {
-  if (!active || !screen) return;
-  lastSnapshot = engine.getSnapshot();
-  updatePhysicalLabels();
-  const content = currentView === "scene" ? renderScene() :
-    currentView === "record" ? renderRecord() : renderPanel(currentView);
-  screen.innerHTML = '<main class="crt-game" aria-label="JIHANKI machine-world display">' + content + '</main>';
-  setAudioForScene();
+function renderStatus() {
+  const data = snapshot();
+  const storage = data.persistence?.readOnly ? "READ-ONLY / SAVE FROM A NEWER VERSION" :
+    data.persistence?.available ? "LOCAL VERSIONED SAVE AVAILABLE" : "LOCAL STORAGE UNAVAILABLE / SESSION ONLY";
+  return '<main class="crt-game crt-game-panel"><div class="crt-game-kicker">MACHINE / GAME STATE</div>' +
+    '<h2>SAVE / STATUS</h2><p class="crt-game-description">' + escapeHTML(storage) + '</p>' +
+    '<p class="crt-game-description">This save contains game scenes, inventory, quest progress and Field Notebook entries only. It does not contain machine credits, purchase receipts, archive collections or canonical archive records.</p>' +
+    '<div class="crt-game-data-actions"><button type="button" data-game-export>EXPORT GAME SAVE</button>' +
+    '<label class="crt-game-file-label">IMPORT GAME SAVE<input type="file" data-game-import accept="application/json,.json"></label>' +
+    '<button type="button" data-game-reset>RESET GAME SAVE</button></div>' +
+    '<button type="button" class="crt-game-back" data-game-return>BACK TO MACHINE DISPLAY</button></main>';
 }
 
-function restoreSelectors() {
-  selectors.forEach((button, index) => {
-    const original = originalSelectorState[index];
-    if (!original) return;
-    const label = button.querySelector(".product-label");
-    if (label) label.textContent = original.label;
-    button.disabled = original.disabled;
-    if (original.ariaLabel == null) button.removeAttribute("aria-label");
-    else button.setAttribute("aria-label", original.ariaLabel);
-    if (original.title == null) button.removeAttribute("title");
-    else button.setAttribute("title", original.title);
-    button.removeAttribute("aria-disabled");
-  });
-  if (pickupButton) {
-    pickupButton.removeAttribute("data-game-label");
-    pickupButton.setAttribute("aria-label", "Memory / pick up");
-  }
-  if (coinButton) coinButton.setAttribute("aria-label", "Insert coin");
-  if (homeButton) homeButton.setAttribute("aria-label", "Home");
-}
-
-function enterGame() {
-  if (!engine || active) return;
-  active = true;
-  originalSelectorState = selectors.map(button => ({
-    label: button.querySelector(".product-label")?.textContent || "",
-    disabled: button.disabled,
-    ariaLabel: button.getAttribute("aria-label"),
-    title: button.getAttribute("title")
-  }));
-  currentView = "scene";
-  currentRecordId = null;
-  notice = "THE CABINET REMAINS AROUND THIS DISPLAY. ITS SELECTORS ARE NOW MACHINE-WORLD CONTROLS.";
+function renderGame(panel) {
+  if (!engine || !screen) return;
+  const data = snapshot();
+  gameViewDisplayed = true;
+  let html;
+  if (panel === "pocket") html = renderPocket();
+  else if (panel === "notebook") html = renderNotebook();
+  else if (panel === "status") html = renderStatus();
+  else html = renderScene();
+  screen.innerHTML = html;
   if (window.JIHANKI_AUDIO) {
-    window.JIHANKI_AUDIO.start();
-    window.JIHANKI_AUDIO.setState(getScene()?.id === "machine-interior" ? "service" : "idle");
+    if (panel === "pocket" || panel === "notebook" || panel === "status") window.JIHANKI_AUDIO.setState("collection");
+    else window.JIHANKI_AUDIO.setState(audioProfileForScene());
   }
-  render();
 }
 
-function leaveGameAndReturnHome() {
-  active = false;
-  currentView = "scene";
-  currentRecordId = null;
-  restoreSelectors();
-  if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.setState("idle");
-  // Re-dispatch HOME only after the adapter has released the control. The original
-  // machine handler remains the sole owner of the archive HOME transition.
-  homeButton.click();
+function enterGameMode() {
+  if (!engine) return;
+  gameMode = true;
+  notebookReturnMarkup = null;
+  notice = "FOLLOW RETURN TRACE / THE DISPLAY CHANGES INSIDE THE ORIGINAL JIHANKI CABINET.";
+  renderGame();
 }
 
-function closePanel() {
-  if (currentView === "scene") return false;
-  currentView = "scene";
-  currentRecordId = null;
-  notice = "RETURNED TO THE MACHINE DISPLAY.";
-  render();
-  return true;
+function restoreGameDisplay(message) {
+  notebookReturnMarkup = null;
+  if (message) notice = message;
+  renderGame();
 }
 
-function runAction(actionId) {
-  const spot = getSpot(actionId);
-  if (!spot) {
-    say("THAT SELECTOR HAS NO ACTION IN THIS MACHINE STATE.");
+function performHotspot(spotId) {
+  const data = snapshot();
+  const display = data.machineDisplay;
+  const spot = (display.hotspots || []).find(item => item.id === spotId);
+  if (!spot) return;
+  if (spot.id === "pickup-tray") {
+    announce("A CARBON SLIP IS WAITING AT THE PHYSICAL PICKUP SHUTTER. PRESS MEMORY / PICK UP ON THE CABINET TO RETRIEVE IT.");
+    if (pickupButton) pickupButton.focus();
     return;
   }
-  const wasCollected = spot.action === "collect" &&
-    lastSnapshot.inventoryObjectIds.includes(spot.objectId);
-  const result = engine.performAction(actionId);
+  const result = engine.performAction(spotId);
   if (!result.accepted) {
-    if (result.reason === "quest-conditions-not-met") notice = spot.incompleteText ||
-      "THE COMPARISON IS NOT READY. INSPECT THE RELAY, COLLECT THE SLIP AND READ THE PIPE RESPONSE.";
-    else notice = "ACTION NOT ACCEPTED / " + String(result.reason || "UNKNOWN REASON").toUpperCase();
-  } else if (spot.action === "archive-record") {
-    currentRecordId = result.result?.recordId || spot.archiveRecordId || null;
-    currentView = "record";
-    notice = "OPENED FROM THE CANONICAL ARCHIVE / DOCUMENTARY SOURCE.";
-  } else if (spot.action === "enter") {
-    currentView = "scene";
-    notice = spot.response || "THE MACHINE DISPLAY CHANGES.";
-  } else if (spot.action === "collect" && !wasCollected && !result.result?.alreadyCollected) {
-    notice = spot.response || "OBJECT COLLECTED.";
-    if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.eventSequence(["takeOff", "pickupClose"]);
+    notice = result.reason === "quest-conditions-not-met"
+      ? (spot.incompleteText || "THE COMPARISON IS NOT READY. INSPECT THE RELAY, RETRIEVE THE SLIP AND SELECT LISTEN AT THE RETURN PIPE.")
+      : (spot.missingObjectText || ("ACTION NOT ACCEPTED / " + String(result.reason || "UNKNOWN").toUpperCase()));
+    renderGame();
+    return;
+  }
+  if (spot.action === "archive-record") {
+    const record = recordById(spot.archiveRecordId || result.result?.recordId);
+    if (record && window.JIHANKI_MACHINE?.openItem) {
+      notice = "OPENING CANONICAL ARCHIVE RECORD / " + String(record.id).toUpperCase();
+      window.JIHANKI_MACHINE.openItem(record);
+      return;
+    }
+  }
+  if (spot.action === "operate" && spot.flagId) {
+    const active = Boolean(snapshot().flags?.[spot.flagId]);
+    notice = active ? (spot.onText || spot.response || "RELAY OPERATED.") :
+      (spot.offText || spot.response || "RELAY RETURNED TO IDLE.");
   } else {
-    notice = result.result?.response || spot.response ||
-      (result.result?.alreadyCompleted ? "THIS DISCOVERY IS ALREADY RECORDED." : "MACHINE RESPONSE RECORDED.");
+    notice = result.result?.response || spot.response || "MACHINE RESPONSE RECORDED.";
   }
-  lastSnapshot = engine.getSnapshot();
-  render();
+  renderGame();
 }
 
-function activateSelector(index) {
-  if (!active) return;
-  if (window.JIHANKI_AUDIO) {
-    window.JIHANKI_AUDIO.start();
-    window.JIHANKI_AUDIO.sfx("button");
+function addScreenReturnControl() {
+  if (!gameMode || !screen || gameViewDisplayed || machineInMaintenance()) return;
+  if (screen.querySelector("[data-back-to-trace]")) return;
+  let group = screen.querySelector(".crt-game-context-actions");
+  if (!group) {
+    group = document.createElement("div");
+    group.className = "crt-game-context-actions";
+    screen.append(group);
   }
-  if (currentView !== "scene") {
-    if (index === 0) { closePanel(); return; }
-    if (index === 6) { currentView = "pocket"; render(); return; }
-    if (index === 7) { currentView = "notebook"; render(); return; }
-    return;
+  const back = document.createElement("button");
+  back.type = "button";
+  back.dataset.backToTrace = "true";
+  back.textContent = "BACK TO TRACE";
+  group.append(back);
+  const machineState = window.JIHANKI_MACHINE?.getState?.();
+  if (machineState?.activeCategory === "text-index") {
+    const notebook = document.createElement("button");
+    notebook.type = "button";
+    notebook.dataset.openGameNotebook = "true";
+    notebook.textContent = "GAME FIELD NOTEBOOK";
+    group.append(notebook);
   }
-  if (index === 6) { currentView = "pocket"; render(); return; }
-  if (index === 7) { currentView = "notebook"; render(); return; }
-  const item = actionSelectors()[index];
-  if (!item) return;
-  if (item.panel) { currentView = item.panel; render(); return; }
-  runAction(item.actionId);
 }
 
-function handleHome() {
-  if (!active) return;
-  if (currentView !== "scene") {
-    if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.sfx("home");
-    closePanel();
+function ensureArchiveReturnControls() {
+  if (screen.querySelector(".crt-game")) {
+    gameViewDisplayed = true;
     return;
   }
-  const scene = getScene();
-  if (scene?.id === "machine-interior") {
-    if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.sfx("home");
-    runAction("channel-return");
-    return;
-  }
-  leaveGameAndReturnHome();
+  gameViewDisplayed = false;
+  addScreenReturnControl();
 }
 
-function intercept(target, handler, type) {
-  if (!target) return;
-  target.addEventListener(type || "click", event => {
-    if (!active) return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    handler(event);
+function ensureArtifactTraceAction() {
+  if (!artifact || !artifact.classList.contains("open") || !currentRecordId) return;
+  const actions = artifactContent?.querySelector(".artifact-actions");
+  if (!actions || actions.querySelector("[data-game-trace-action]")) return;
+  if (!gameMode && currentRecordId !== "photo-02") return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "crt-game-record-action";
+  button.dataset.gameTraceAction = gameMode ? "back" : "follow";
+  button.textContent = gameMode ? "BACK TO TRACE" : "FOLLOW RETURN TRACE";
+  actions.append(button);
+}
+
+function handleTraceAction(action) {
+  if (artifact?.classList.contains("open")) artifactClose?.click();
+  if (action === "follow") enterGameMode();
+  else restoreGameDisplay("RETURNED TO THE SAVED MACHINE-WORLD TRACE.");
+}
+
+window.addEventListener("jihanki:event", event => {
+  const entry = event.detail;
+  if (entry?.type !== "memory-opened") return;
+  currentRecordId = String(entry.detail?.itemId || "");
+  queueMicrotask(ensureArtifactTraceAction);
+});
+
+if (artifactContent) {
+  artifactObserver.observe(artifactContent, { childList: true, subtree: true });
+}
+if (artifact) {
+  artifactObserver.observe(artifact, { attributes: true, attributeFilter: ["class"] });
+  artifact.addEventListener("transitionend", () => {
+    if (!artifact.classList.contains("open")) currentRecordId = null;
+  });
+}
+
+if (screen) {
+  screenObserver.observe(screen, { childList: true, subtree: true });
+  screen.addEventListener("click", event => {
+    const traceAction = event.target.closest("[data-game-hotspot]");
+    const back = event.target.closest("[data-back-to-trace]");
+    const openNotebook = event.target.closest("[data-open-game-notebook]");
+    const panel = event.target.closest("[data-game-panel]");
+    const gameBack = event.target.closest("[data-game-return]");
+    const notebookBack = event.target.closest("[data-game-notebook-return]");
+    if (traceAction) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      performHotspot(traceAction.dataset.gameHotspot);
+      return;
+    }
+    if (back) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      restoreGameDisplay("RETURNED FROM THE ARCHIVE VIEW TO THE SAME MACHINE SCENE.");
+      return;
+    }
+    if (openNotebook) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      notebookReturnMarkup = screen.innerHTML;
+      renderGame("notebook");
+      return;
+    }
+    if (panel) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      notebookReturnMarkup = null;
+      renderGame(panel.dataset.gamePanel);
+      return;
+    }
+    if (gameBack) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      restoreGameDisplay("RETURNED TO THE MACHINE DISPLAY.");
+      return;
+    }
+    if (notebookBack) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      if (notebookReturnMarkup) {
+        const markup = notebookReturnMarkup;
+        notebookReturnMarkup = null;
+        screen.innerHTML = markup;
+        ensureArchiveReturnControls();
+      } else restoreGameDisplay("RETURNED TO THE MACHINE DISPLAY.");
+      return;
+    }
+    const exportButton = event.target.closest("[data-game-export]");
+    if (exportButton) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      const data = engine.exportSave();
+      const blob = new Blob([data], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "jihanki-game-save.json";
+      link.click();
+      URL.revokeObjectURL(url);
+      announce("GAME SAVE EXPORTED. ARCHIVE RECORDS AND MACHINE TRANSACTIONS WERE NOT INCLUDED.");
+      return;
+    }
+    const resetButton = event.target.closest("[data-game-reset]");
+    if (resetButton) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      if (!window.confirm("Reset only the Cabinet Forecourt game save? Archive records, collections, receipts and credits will remain unchanged.")) return;
+      const result = engine.reset();
+      if (result.accepted) {
+        notebookReturnMarkup = null;
+        notice = "GAME SAVE RESET. THE CANONICAL ARCHIVE AND MACHINE TRANSACTIONS ARE UNCHANGED.";
+        renderGame();
+      } else announce("RESET NOT AVAILABLE / " + String(result.reason || "UNKNOWN REASON"));
+    }
+  }, true);
+
+  screen.addEventListener("change", event => {
+    if (!gameMode) return;
+    const input = event.target.closest("[data-game-import]");
+    if (!input || !input.files?.[0]) return;
+    input.files[0].text().then(raw => {
+      const result = engine.importSave(raw);
+      if (result.accepted) {
+        notice = "GAME SAVE IMPORTED.";
+        notebookReturnMarkup = null;
+        renderGame();
+      } else announce("IMPORT REJECTED / " + String(result.reason || "INVALID SAVE").toUpperCase());
+    }).catch(() => announce("IMPORT FAILED / FILE COULD NOT BE READ."));
+    input.value = "";
   }, true);
 }
 
-selectors.forEach((button, index) => intercept(button, () => activateSelector(index)));
-intercept(coinButton, () => {
-  say("NO COIN IS REQUIRED. THE CREDIT CONTROL REMAINS RESERVED FOR ARCHIVE PURCHASES; GAME PROGRESS DOES NOT SPEND MACHINE CREDITS.");
-});
-intercept(homeButton, handleHome);
-intercept(pickupButton, () => {
-  if (currentView !== "scene") { currentView = "pocket"; render(); return; }
-  if (getScene()?.id === "cabinet-forecourt") runAction("pickup-tray");
-  else { currentView = "pocket"; render(); }
-}, "click");
-intercept(pickupButton, () => {}, "pointerdown");
-
-document.addEventListener("keydown", event => {
-  if (!active || event.ctrlKey || event.metaKey || event.altKey) return;
-  const target = event.target;
-  if (target && target.matches?.("input, textarea, select, [contenteditable='true']")) {
-    if (event.key !== "Escape") return;
-  }
-  if (event.key === "Escape") {
+if (artifactContent) {
+  artifactContent.addEventListener("click", event => {
+    const action = event.target.closest("[data-game-trace-action]");
+    if (!action) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    handleHome();
-    return;
-  }
-  const key = event.key;
-  const next = key === "ArrowRight" || key === "ArrowDown" || ["d", "s"].includes(key.toLowerCase());
-  const previous = key === "ArrowLeft" || key === "ArrowUp" || ["a", "w"].includes(key.toLowerCase());
-  if (!next && !previous) return;
-  const enabled = selectors.filter(button => !button.disabled);
-  if (!enabled.length) return;
-  const currentIndex = enabled.indexOf(document.activeElement);
-  const delta = next ? 1 : -1;
-  const targetIndex = currentIndex < 0 ? (next ? 0 : enabled.length - 1) :
-    (currentIndex + delta + enabled.length) % enabled.length;
-  event.preventDefault();
-  event.stopImmediatePropagation();
-  enabled[targetIndex].focus();
-}, true);
-
-screen.addEventListener("click", event => {
-  if (!active) return;
-  const back = event.target.closest("[data-game-back]");
-  if (back) { currentView = "scene"; currentRecordId = null; notice = "RETURNED TO THE MACHINE DISPLAY."; render(); return; }
-  const exportButton = event.target.closest("[data-game-export]");
-  if (exportButton) {
-    const data = engine.exportSave();
-    const blob = new Blob([data], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "jihanki-game-save.json";
-    link.click();
-    URL.revokeObjectURL(url);
-    say("GAME SAVE EXPORTED. ARCHIVE COLLECTIONS AND PURCHASE RECEIPTS WERE NOT INCLUDED.");
-    return;
-  }
-  const resetButton = event.target.closest("[data-game-reset]");
-  if (resetButton) {
-    if (!window.confirm("Reset only the Cabinet Forecourt game save? Archive collections, receipts and credits remain unchanged.")) return;
-    const result = engine.reset();
-    if (result.accepted) {
-      currentView = "scene";
-      currentRecordId = null;
-      notice = "GAME SAVE RESET. THE ORIGINAL ARCHIVE AND MACHINE PURCHASE DATA ARE UNCHANGED.";
-      render();
-    } else say("RESET NOT AVAILABLE / " + String(result.reason || "UNKNOWN REASON"));
-  }
-});
-
-screen.addEventListener("change", event => {
-  if (!active) return;
-  const importInput = event.target.closest("[data-game-import]");
-  if (!importInput || !importInput.files?.[0]) return;
-  importInput.files[0].text().then(raw => {
-    const result = engine.importSave(raw);
-    if (result.accepted) {
-      currentView = "scene";
-      currentRecordId = null;
-      notice = "GAME SAVE IMPORTED.";
-      render();
-    } else say("IMPORT REJECTED / " + String(result.reason || "INVALID SAVE").toUpperCase());
-  }).catch(() => say("IMPORT FAILED / FILE COULD NOT BE READ."));
-  importInput.value = "";
-});
-
-function ensureGameEntry() {
-  if (active || !screen) return;
-  const homePrimary = screen.querySelector(".home-primary");
-  if (!homePrimary || homePrimary.querySelector("[data-jhk-game-entry]")) return;
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "jhk-game-entry";
-  button.dataset.jhkGameEntry = "true";
-  button.innerHTML = '<span>OPEN MACHINE TRACE</span><small>CABINET FORECOURT / CRT STUDY</small>';
-  button.addEventListener("click", event => {
-    event.preventDefault();
-    event.stopPropagation();
-    enterGame();
-  });
-  homePrimary.append(button);
+    handleTraceAction(action.dataset.gameTraceAction);
+  }, true);
 }
 
-async function boot() {
-  if (!screen || !window.JIHANKI_GAME_ENGINE) {
-    if (machineAnnouncer) machineAnnouncer.textContent = "MACHINE-WORLD DISPLAY UNAVAILABLE / GAME ENGINE NOT LOADED.";
-    return;
+if (homeButton) {
+  homeButton.addEventListener("click", event => {
+    if (!gameMode || machineInMaintenance()) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (artifact?.classList.contains("open")) artifactClose?.click();
+    const result = engine.returnToStart();
+    if (result.accepted) {
+      notice = "HOME / RETURNED TO THE STABLE CABINET FORECOURT. GAME PROGRESS IS PRESERVED.";
+      if (window.JIHANKI_AUDIO) {
+        window.JIHANKI_AUDIO.sfx("home");
+        window.JIHANKI_AUDIO.setState("idle");
+      }
+      notebookReturnMarkup = null;
+      renderGame();
+    } else announce("HOME RETURN FAILED / " + String(result.reason || "UNKNOWN REASON"));
+  }, true);
+}
+
+if (pickupButton) {
+  pickupButton.addEventListener("click", event => {
+    if (!gameMode || !gameViewDisplayed || machineInMaintenance()) return;
+    const sceneId = snapshot().machineDisplay.sceneId;
+    if (sceneId !== "cabinet-forecourt") {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      announce("NO GAME DELIVERY IS WAITING AT THE SHUTTER IN THIS MACHINE STATE. RETURN TO THE FORECOURT OR OPEN AN ARCHIVE CATEGORY.");
+      return;
+    }
+    const held = (snapshot().inventory || []).some(item => item.id === "obj-carbon-slip");
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (held) {
+      announce("THE CARBON SLIP HAS ALREADY BEEN RETRIEVED. NO SECOND GAME ITEM IS WAITING AT PICKUP.");
+      return;
+    }
+    const spot = (snapshot().machineDisplay.hotspots || []).find(item => item.id === "pickup-tray");
+    if (!spot) {
+      announce("NO GAME DELIVERY IS CURRENTLY PENDING.");
+      return;
+    }
+    if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.sfx("button");
+    const result = engine.performAction("pickup-tray");
+    if (result.accepted && !result.result?.alreadyCollected) {
+      notice = spot.response || "CARBON SLIP RETRIEVED.";
+      if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.eventSequence(["takeOff", "pickupClose"]);
+      renderGame();
+    } else {
+      notice = "THE PICKUP COULD NOT BE COMPLETED / " + String(result.reason || "ALREADY COLLECTED").toUpperCase();
+      renderGame();
+    }
+  }, true);
+}
+
+document.addEventListener("keydown", event => {
+  if (!gameMode || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.key === "Escape" && gameViewDisplayed && !machineInMaintenance()) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const result = engine.returnToStart();
+    if (result.accepted) {
+      notice = "RETURNED TO THE STABLE CABINET FORECOURT.";
+      if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.setState("idle");
+      renderGame();
+    }
   }
+}, true);
+
+async function boot() {
+  if (!screen || !window.JIHANKI_GAME_ENGINE) return;
   try {
     const response = await fetch(new URL("../../data/game/world.json", import.meta.url), { cache: "no-cache" });
     if (!response.ok) throw new Error("world-definition-fetch-failed");
     world = await response.json();
-    engine = window.JIHANKI_GAME_ENGINE.create({
-      world,
-      objects: world.objects,
-      quests: world.quests
-    });
+    engine = window.JIHANKI_GAME_ENGINE.create({ world, objects: world.objects, quests: world.quests });
     lastSnapshot = engine.getSnapshot();
-    engine.subscribe(snapshot => {
-      lastSnapshot = snapshot;
-      if (active) render();
+    engine.subscribe(nextSnapshot => {
+      lastSnapshot = nextSnapshot;
+      if (gameViewDisplayed) renderGame();
     });
-    archiveHomeObserver.observe(screen, { childList: true, subtree: true });
-    ensureGameEntry();
   } catch (error) {
-    if (machineAnnouncer) machineAnnouncer.textContent =
-      "MACHINE-WORLD DISPLAY UNAVAILABLE / " + String(error.message || error).toUpperCase();
+    announce("MACHINE-WORLD ENGINE UNAVAILABLE / " + String(error.message || error).toUpperCase());
   }
 }
 
