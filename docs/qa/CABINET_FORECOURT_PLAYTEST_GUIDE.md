@@ -9,9 +9,9 @@ This is a test protocol, not a walkthrough. Do not explain the machine-world mod
 ## 0. Owner quick start
 
 **Tested branch:** `game-design`  
-**QA-tested commit:** `af3b46a614ac9ac678dbfa15b7cc59f897268c35`  
-**QA baseline:** run #93 — 82/82 passed  
-**Archive validator:** run #1303 — passed  
+**Latest completed QA baseline:** run #151, ID `46732213246`, commit `7a19f9c0b005f15d8105bed8f918fdadaedf4575` — 89/89 passed  
+**Previous completed baseline:** run #149, ID `46732001479`, commit `f4df04a0cb84f0d21264531835a75be416b62f02` — passed (sound-event contract assertions included)  
+**Archive validator:** latest observed runs fail at two Design-owned relative documentation links; see the QA report for exact paths. JavaScript syntax, game-state and interface-geometry stages passed before the archive-link failure.  
 **Entry point:** `index.html` on the local static server
 
 This is a static HTML/CSS/JavaScript application. No package install or build step is required for the owner playtest.
@@ -76,7 +76,24 @@ The eight tall archive selectors and the eight smaller game-action buttons are s
 | `button_7` | POCKET — game inventory | POCKET — game inventory |
 | `button_8` | NOTEBOOK — game Field Notebook | NOTEBOOK — game Field Notebook |
 
-The live bank is in the original `#viewport` and uses the same responsive `--scale` transform as the cabinet. It is hidden and disabled outside active game-mode CRT scenes. The following manual test is still required; source-level and automated checks do not prove actual touch or visual behaviour.
+The live bank is in the original `#viewport` and uses the same responsive `--scale` transform as the cabinet. It is hidden and disabled outside active game-mode CRT scenes. Each circular face now displays a decorative inline SVG pictogram only; the full action wording remains in the native button's `aria-label` and `title`. Do not expect visible microtext on the round controls. Source-level and automated checks do not prove actual visual clarity or physical touch response.
+
+### Pictogram appearance and accessible names
+
+Verify the pictogram is visible, the circular hit area remains transparent, and the button has the exact scene-specific accessible name and title:
+
+| Button | Cabinet Forecourt `aria-label` / title | Return Channel `aria-label` / title |
+|---|---|---|
+| 1 | Inspect cabinet face | Inspect the relay plate |
+| 2 | Open the documentary photograph | Listen at the return pipe |
+| 3 | Listen to the forecourt signal | Use the Carbon Slip at the slot |
+| 4 | Enter the Return Channel | Operate the cooling relay |
+| 5 | Wait at the Forecourt | Compare the three marks |
+| 6 | Open game status | Wait by the return pipe |
+| 7 | Open the game Pocket | Open the game Pocket |
+| 8 | Open the game Field Notebook | Open the game Field Notebook |
+
+The SVG itself should be decorative (`aria-hidden="true"`, `focusable="false"`); accessible wording belongs to the native button. Verify that the face has no small visible text, that focus is visible, and that switching scenes updates both the accessible name and `title`.
 
 ## Mandatory architecture and machine-control gate
 
@@ -101,7 +118,7 @@ For each selector, confirm the original label/category, open the canonical archi
 
 ### Additional physical game-action bank
 
-The eight smaller buttons are separate from the archive selectors. Verify the visible label, accessible name and action in both game scenes:
+The eight smaller buttons are separate from the archive selectors. Verify the pictogram-only face, full accessible name/title and action in both game scenes. The exact wording is listed in the Pictogram appearance and accessible names table above:
 
 | Button | Cabinet Forecourt | Return Channel |
 | --- | --- | --- |
@@ -118,18 +135,31 @@ For each scene, test pointer/touch and keyboard activation. Confirm the physical
 
 Outside active game-mode CRT scenes, the action bank must be hidden, `aria-hidden`, and disabled. Verify it remains unavailable while ordinary archive content or a record dialog occupies the CRT, and during maintenance/service. The bank must never intercept the original archive selectors, COIN, HOME, MEMORY / PICK UP, archive purchases or maintenance long-hold.
 
+### Compact CRT scene and secondary panels
+
+The game remains inside the original `#screen-content` CRT. Verify the compact layout and disclosure behaviour without opening a separate game page or adding another modal:
+
+- The scene stage is 78px high. Long orientation text is behind the collapsed **READ ORIENTATION** disclosure.
+- Pocket item descriptions are behind **INSPECT OBJECT**.
+- Field Notebook initially shows the two latest entries; older entries are behind **EARLIER ENTRIES**. The optional Field Impression composer is collapsed by default.
+- Save / Status keeps save scope and export/import/reset controls behind their respective disclosures.
+- Each secondary panel has a clear return action; the return control remains sticky at the bottom of the CRT panel.
+- The CRT stays the single scroll container. Check that disclosure summaries, panel content and return actions do not clip or overlap at desktop and mobile sizes.
+
+Current machine-window reuse remains partial: the existing `openSystemPanel()` is private inside `js/machine.js`, and the public machine API does not yet expose a game-panel dialog adapter. Do not ask a tester to expect these long-form panels in the existing `#artifact` window yet, and do not create/toggle a second modal. C4 remains IN_PROGRESS pending a machine-owned public adapter and browser/device evidence.
+
 ### Other physical controls
 
 | Physical surface | QA action | Pass condition |
 | --- | --- | --- |
 | PHOTO / trace entry | From archive home, activate PHOTO, open `photo-02`, then activate FOLLOW RETURN TRACE. | The contextual record action enters the saved Forecourt in the same CRT; no generic home launcher, page, route or iframe appears. |
 | COIN | Press in archive mode and during the game trace. | The original accepted-credit handler remains active. Credits are archive credits, never game currency or quest requirements. |
-| HOME | Press from Return Channel, a game panel, and an archive subview while game mode is active; separately test ordinary archive mode. | Game-mode HOME returns to stable `cabinet-forecourt` and preserves progress. Outside game mode, original HOME-to-archive-home behaviour remains. No URL change or reload. |
+| HOME | Press from Return Channel, a game panel, and an archive subview while game mode is active; separately test ordinary archive mode. | Game-mode HOME exits to the ordinary JIHANKI home rendered by the original machine; game save is preserved. Re-enter via PHOTO → `photo-02` → FOLLOW RETURN TRACE and verify resume. Outside game mode, original HOME-to-archive-home behaviour remains. No URL change or reload. |
 | MEMORY / PICK UP — pending | In Forecourt with Carbon Slip waiting, activate the physical pickup control, not the CRT hotspot. | Collects `obj-carbon-slip` once via `pickup-tray`, stored only in game save. No archive stock, credit, receipt or collection mutation. |
 | MEMORY / PICK UP — already held | Press again after collection. | Explicit already-retrieved response; no duplicate object, pickup sequence or random archive dispense. |
 | MEMORY / PICK UP — Return Channel | Press in the internal scene. | Opens the game-local POCKET panel; does not invoke archive `dispense()`. |
 | MEMORY / PICK UP — archive/service | Test ordinary archive mode, open an archive category, arm maintenance long-hold, and test while an archive purchase is pending. | The game adapter yields to archive/service/purchase ownership. No combined transactions. Original maintenance `pointerdown` path remains. |
-| CRT / return context | Visit Forecourt, Return Channel, Pocket/Notebook, and archive category/record views during game mode. | Cabinet and controls remain present. BACK TO TRACE restores the exact prior game scene; HOME returns to stable Forecourt. |
+| CRT / return context | Visit Forecourt, Return Channel, Pocket/Notebook, and archive category/record views during game mode. | Cabinet and controls remain present. BACK TO TRACE restores the exact prior game scene after temporary archive viewing. Physical HOME exits to ordinary JIHANKI home. The in-world `channel-return` action moves from Return Channel to Forecourt. |
 | Application location | Observe URL before/after transitions. | Remains in the original `index.html` application. |
 
 Do not invent an action mapping. Use the authored mappings above. Missing labels, incorrect dispatch, a hidden return path, or control ownership conflicts are integration blockers.
@@ -208,9 +238,11 @@ Do not teach the controls unless the participant cannot proceed after a reasonab
 4. Ask the participant to return to the cabinet.
 5. Observe whether their location and any relevant state are preserved correctly.
 
-**Known limitation:** the current engine exposes authored discovery notes but does not yet expose a visitor-written Field Impression API. Do not ask the participant to enter text into a control that is not present. Record whether this omission is confusing or materially affects the intended experience; the design lists visitor-authored impressions as an interpretive, browser-local game notebook entry.
+**Current implementation:** Field Notebook includes a collapsed **LEAVE A FIELD IMPRESSION / INTERPRETIVE** composer with a 500-character limit. A submitted impression is stored as an interpretive visitor entry in the game-owned save/notebook model. It is not added to canonical Notes and does not mutate archive records, archive collection, credits, receipts or stock. It is an optional interpretive note, not a quest condition.
 
-**Pass signals:** authored response is tied to a real action; documentary and interpretive/fictional layers are legible; the participant can return to the cabinet reliably. Treat the missing visitor-written impression as a separate P1 design/runtime gap, not as a failed attempt by the participant.
+**Owner-scope boundary:** the implementation exists, but the project owner has not yet decided whether visitor-authored Field Impression belongs in the frozen vertical slice or should be deferred. `JH-OWN-001` remains BLOCKED. Do not present the control's existence as owner approval, and do not make it compulsory. Record whether a participant notices it, understands its interpretive status and expects it to be part of the experience. Do not ask a participant to write one as a required task while the owner decision is unresolved.
+
+**Pass signals:** if the owner confirms it is in scope, the collapsed composer can be opened, text is capped at 500 characters, saved game state preserves the note, and the entry remains interpretive/game-local rather than appearing in canonical Notes or archive data. A missing owner decision is a scope blocker, not a participant usability failure.
 
 ### F. Persistence and audio — approximately 1–2 minutes
 
