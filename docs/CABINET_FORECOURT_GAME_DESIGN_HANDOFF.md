@@ -130,9 +130,10 @@ Source-level checks performed:
 - Parse-checked the updated `data/game/world.json` before committing.
 
 CI status at the latest run inspected before this revision:
-- Archive validation passed on commit `a824d4ae5fd306492bb4e69161ff8e1ee9a082f1`.
-- QA baseline reported 71/73 tests passing. The selector test failed because the design document still described the superseded selector remapping and had the wrong heading. The pending-purchase test failed because the adapter had not yet introduced a `purchasePending` guard; the Web Developer added that guard and a named delivery predicate in commit `d34341b675e0285b73bcfba0ec73bc5faedd32c7`.
-- A fresh QA run after this document correction is required. The pending-transaction ordering also requires verification after the Web fix.
+- Archive validation passed on Game Designer commit `932fbd375141be6f70a0bbc73865e167b76474e2`.
+- QA baseline reported 72/73 tests passing on the same commit. The only failure was the selector table's exact three-column header text; the selector mapping content was present but the header did not match QA's required `| Existing selector | Existing label / category | Meaning while game mode is active |`.
+- The pending purchase/dispense guard and physical pickup ordering now pass the automated assertion: the host returns without consuming the event while `purchasePending` is true, leaving the original `js/machine.js` dispense handler available.
+- The present documentation correction aligns the table header and combines label/category in the required column. A fresh QA run is required to confirm the final result.
 
 Not performed by this role:
 - No local checkout or local `git status`.

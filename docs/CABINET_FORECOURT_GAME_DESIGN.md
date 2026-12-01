@@ -79,16 +79,16 @@ Game state remains separate from archive state: opening an archive category or r
 
 The physical selector bank retains its original labels, IDs, categories, hit areas and machine-owned event handlers in both ordinary archive mode and game mode. The game adapter does not relabel the buttons, replace their categories with puzzle verbs or intercept their clicks.
 
-| Existing selector | Original label | Existing category | Function while the game is active |
-|---|---|---|---|
-| `#video` | VIDEO | `video` | Opens the canonical video archive in the same CRT. The current game scene remains the return context. |
-| `#photo` | PHOTO | `photo` | Opens the canonical photo archive in the same CRT. Opening `photo-02` exposes FOLLOW RETURN TRACE in its record viewer. |
-| `#note` | UTAU | `utau` | Opens the existing UTAU and vocal-work archive. |
-| `#yokai` | DOCS | `text` | Opens the existing documents and text archive. |
-| `#music` | MUSIC | `music` | Opens the existing music archive. |
-| `#sound` | SOUND | `sound` | Opens the existing sound archive/listening material through the shared machine audio owner. |
-| `#text` | NOTES | `text-index` | Opens the canonical Notes archive. The host may add a separately labelled GAME FIELD NOTEBOOK action here; game entries remain a separate state domain. |
-| `#other` | PERFORMANCE | `performance` | Opens the existing performance archive. |
+| Existing selector | Existing label / category | Meaning while game mode is active |
+|---|---|---|
+| `#video` | VIDEO / `video` | Opens the canonical video archive in the same CRT. The current game scene remains the return context. |
+| `#photo` | PHOTO / `photo` | Opens the canonical photo archive in the same CRT. Opening `photo-02` exposes FOLLOW RETURN TRACE in its record viewer. |
+| `#note` | UTAU / `utau` | Opens the existing UTAU and vocal-work archive. |
+| `#yokai` | DOCS / `text` | Opens the existing documents and text archive. |
+| `#music` | MUSIC / `music` | Opens the existing music archive. |
+| `#sound` | SOUND / `sound` | Opens the existing sound archive/listening material through the shared machine audio owner. |
+| `#text` | NOTES / `text-index` | Opens the canonical Notes archive. The host may add a separately labelled GAME FIELD NOTEBOOK action here; game entries remain a separate state domain. |
+| `#other` | PERFORMANCE / `performance` | Opens the existing performance archive. |
 
 The selector bank remains machine navigation, not a second game controller. Scene-specific actions such as inspect, listen, use, operate, compare, enter and wait are exposed as labelled hotspots within the CRT content. They do not overwrite the physical selector controls.
 
