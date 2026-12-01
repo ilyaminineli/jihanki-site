@@ -1,13 +1,26 @@
 # Game Designer — Persistent Role Handoff
 
-**Status:** Game Designer portion of JH-DES-001 refreshed in the canonical design document and this handoff. JH-DES-002 remains **BLOCKED** on the project owner's Field Impression decision. This is not a gameplay, browser-QA or release sign-off.
+## 0. Continuation update — authored world correction (1 December 2026)
+
+**Starting branch HEAD for this continuation:** `5488d869dfc4f49c1e05788f5860d957f2ebd55d`.  
+**Authored-data commit:** `8c3dabad01f7f0fad075491866eb590fe3d9054f` — changed only `data/game/world.json`.  
+**Design-document status commit:** `0a32f4a5d6da600dbaa3dd64c880f062dd45811d` — refreshed the source-status paragraph in `docs/design/CABINET_FORECOURT_GAME_DESIGN.md`.  
+**Current branch HEAD before this handoff update:** `0a32f4a5d6da600dbaa3dd64c880f062dd45811d`.
+
+JH-UI-001 C1 requires physical HOME to exit game mode to ordinary JIHANKI home; BACK TO TRACE remains an in-mode archive return and `channel-return` remains the scene exit from Return Channel to Forecourt. Both scene `orientation` strings had still contradicted that decision. This role corrected those authored descriptions in the Game Designer-owned combined world file.
+
+The edit preserved the scene IDs (`cabinet-forecourt`, `machine-interior`), all 13 hotspot IDs, both object IDs, `quest-three-marks` and its three deterministic completion conditions. No runtime, schema, engine or QA file was changed. The JSON was parsed and structural invariants were checked from the remote content; the repository validator and test suite were not executed because no local checkout is available.
+
+JH-DES-002 remains blocked on JH-OWN-001. The current Field Impression source route does not constitute the project owner's decision to include it in the approved slice.
+
+**Status:** Game Designer has refreshed the design specification and handoff, and corrected the authored physical-HOME orientation in the canonical world data. JH-DES-002 remains **BLOCKED** on the project owner's Field Impression decision. This is not a gameplay, browser-QA or release sign-off.
 
 **Repository:** `ilyaminineli/jihanki-site`  
 **Locked write branch:** `game-design` only  
 **First HEAD inspected in this session:** `33c7c47083404e4d5de615c0000f1ce250e566f6`  
 **Base HEAD before the first design update:** `40d7bf5ec605da61ba87a2446ea39075ca697893`  
-**Latest shared HEAD inspected before this handoff write:** `3e15302b54bd624eac8b0127979899658cb6fba3`  
-**Current role's design commits:** `2410f48c1928a238fb90174feed639c37197c3a2` (initial spec reconciliation); `353abb51a049d34a3fdee2bcfab45b759f64fad3` (restored and completed spec, including current icon and Field Impression status). The handoff update commit SHA is returned in the session's final repository record.  
+**Latest shared HEAD inspected before this continuation update:** `0a32f4a5d6da600dbaa3dd64c880f062dd45811d`  
+**Current role's commits:** `2410f48c1928a238fb90174feed639c37197c3a2` (initial spec reconciliation); `353abb51a049d34a3fdee2bcfab45b759f64fad3` (restored and completed spec); `8c3dabad01f7f0fad075491866eb590fe3d9054f` (corrected both scene-orientation strings in `data/game/world.json`); `0a32f4a5d6da600dbaa3dd64c880f062dd45811d` (synced the design document's source-status paragraph to the authored-data correction).  
 **Branch-history correction:** `8f071b2d9648d63050546cd27e8ae0e2e5c59ae4` is an accidentally empty-file documentation commit immediately corrected by `353abb51a049d34a3fdee2bcfab45b759f64fad3`. Shared history was not rewritten. The canonical design file was re-fetched and verified after restoration.  
 **Local checkout:** unavailable. Source inspection and writes were performed through remote GitHub operations. No local `git status` or clean-working-tree claim is made.
 
@@ -17,11 +30,13 @@
 
 **Task IDs:** `JH-DES-001`, `JH-DES-002`.  
 **Feature IDs:** `JH-FTR-002`–`JH-FTR-008`, `JH-FTR-013`, `JH-FTR-018`.  
-**Allowed paths for this assignment:** `docs/design/CABINET_FORECOURT_GAME_DESIGN.md`; `docs/agents/handoffs/game-designer.md`.
+**Allowed paths for this assignment:** `data/game/world.json` (actual repository path for the combined scene/object/quest definition); `docs/design/CABINET_FORECOURT_GAME_DESIGN.md`; `docs/agents/handoffs/game-designer.md`.
 
-- **JH-DES-001:** Game Designer design/handoff refresh is now present in both allowed files. Work Board state still reads `handoff-refresh-needed`; the Integration Coordinator owns Board/Registry reconciliation.
+**Data-layout note:** older task wording names separate `data/game-world.json`, `data/game-objects.json` and `data/game-quests.json`. Those separate paths are not present in the current repository. The active content is consolidated in `data/game/world.json`, which contains scenes, objects and quests. Preserve this existing arrangement; do not create duplicate data files.
+
+- **JH-DES-001:** Game Designer design/handoff refresh is present; the authored scene orientation correction is committed in `data/game/world.json`. Work Board state still reads `handoff-refresh-needed`; the Integration Coordinator owns Board/Registry reconciliation.
 - **JH-DES-002:** Field Impression implement/defer recommendation is documented, but task remains **BLOCKED** on explicit owner decision JH-OWN-001.
-- Do not edit the shared Work Board, Feature Registry, owner-correction ledger, QA-owned test/report/guide, Systems runtime/world data or Web runtime in this task.
+- Do not edit the shared Work Board, Feature Registry, owner-correction ledger, QA-owned test/report/guide, Systems engine/save/runtime code or Web runtime. The authored content file `data/game/world.json` is within this Game Designer scope.
 
 Reviewed `docs/README.md`, owner-correction index and its full relevant brief, Work Board, Feature Registry, Agent Delegation Guide, own handoff, current design/QA/Systems/Sound handoffs, required project specifications, machine integration contract, design template, relevant scene/engine/host/CSS/HTML/tests and recent shared-branch contributions. The indexed applicable brief is **JH-UI-001 — Machine Mode, HOME Lifecycle and CRT Integration**. Its current per-item ledger is the authority: C1 **IN_PROGRESS**, C2 **IN_PROGRESS**, C3 **IN_PROGRESS**, C4 **OPEN**, C5 **BLOCKED**. Do not mark any item solved from design documentation or source presence alone.
 
@@ -111,7 +126,7 @@ The live host renders a required **LEAVE A FIELD IMPRESSION** text area inside t
 
 **Required handoffs**
 - **Web Developer:** finish C4, keep the shared JIHANKI window/audio/host ownership, and supply browser evidence for C1–C3. Do not create a second modal or archive renderer.
-- **Systems Engineer:** `data/game/world.json` still has two orientation strings describing HOME as returning to Forecourt (Forecourt near line 23; Return Channel near line 102). These conflict with the live machine-owned HOME exit. Correct the authored text within the Systems/approved data task while preserving stable scene/hotspot IDs. Refresh the Systems handoff for `recordImpression()`, save/read-only/session-only behaviour.
+- **Systems Engineer:** the stale Forecourt/Return Channel HOME descriptions in `data/game/world.json` were corrected by Game Design commit `8c3dabad01f7f0fad075491866eb590fe3d9054f`; no Systems runtime edit is requested for those authored strings. The Systems handoff should still record the `recordImpression()` API, save/read-only/session-only behaviour and the unresolved JH-OWN-001 decision.
 - **QA Engineer:** `tests/cabinet-host-interaction.test.mjs` still expects `Game action button 8: NOTEBOOK`; the host now supplies `Open the game Field Notebook`. Reconcile this assertion. Add explicit assertions for glyph inventory, SVG accessibility attributes and all full scene-specific names. `tests/game-action-bank-handoff.test.mjs` currently checks IDs, labels, geometry, dispatch and visibility/accessibility sync but needs icon-specific assertions.
 - **QA Engineer / Integration Coordinator:** QA report and playtest guide still have stale HOME and Field Impression statements; QA owns these documents. Work Board and Feature Registry still have stale HOME/Field Impression status; Integration Coordinator owns those shared tracking files.
 - **Integration Coordinator:** reconcile JH-DES-001 and JH-DES-002 against the refreshed design and this handoff, and update FTR-010 (old HOME path) / FTR-018 (claims no active input route). Do not ask Game Design to edit coordinator-owned tracking.
@@ -119,16 +134,16 @@ The live host renders a required **LEAVE A FIELD IMPRESSION** text area inside t
 
 ## 8. Verification record
 
-**Remote source inspection performed:** owner-correction index and full JH-UI-001 brief; Work Board; Feature Registry; required project/design specifications; integration contract; design and role handoffs; canonical index/host/CSS/world/engine/audio/test sources; QA report and playtest guide; latest branch commit history. Current design file content was re-fetched and verified after the restoration.
+**Remote source inspection performed:** owner-correction index and full JH-UI-001 brief; Work Board; Feature Registry; required project/design specifications; integration contract; design and role handoffs; canonical index/host/CSS/world/engine/audio/test sources; QA report and playtest guide; latest branch commit history. Current design file was re-fetched after the authored-data correction and its source-status reference was updated.
 
-**Tests run by this role:** none. No local checkout was available, so no local command execution or `git status` was possible. The owner brief records a historical QA baseline of **87/87** at commit `9a44601dbe87ef79fdb131be41d7e90dd236ff04`; that run predates the later icon-only source updates and does not prove current-head test success. No CI result for the latest icon implementation is claimed. No browser, mobile/touch, screen-reader, audible playback, visual-contrast or unfamiliar-player session was performed.
+**Tests run by this role:** no repository test command or `scripts/validate-game.mjs` execution. No local checkout was available, so no local command execution or `git status` was possible. The world JSON was parsed and structurally checked through remote source content: both scene IDs, all 13 hotspot IDs, both object IDs, the quest ID and all three completion conditions were unchanged; only the two orientation strings changed. The owner brief records a historical QA baseline of **87/87** at commit `9a44601dbe87ef79fdb131be41d7e90dd236ff04`; that run predates the later icon-only source updates and does not prove current-head test success. No CI result for the latest icon implementation is claimed. No browser, mobile/touch, screen-reader, audible playback, visual-contrast or unfamiliar-player session was performed.
 
 ## 9. Remaining work in priority order
 
 1. QA updates the stale accessible-name assertion and adds SVG/accessibility mapping checks, then runs the full suite and validators on the latest `game-design` HEAD.
 2. Verify C1–C3 in a real browser/device: ordinary home baseline, contextual entry, both scenes, all 16 action variants, eight round icons, original archive selectors, COIN, MEMORY / PICK UP, maintenance/transaction guards, record dialog/Escape, HOME, BACK TO TRACE, save/re-entry, keyboard, touch, screen reader and reduced motion. Save screenshots and viewport/device details.
 3. Implement C4 only after a bounded interaction note states current owner/API, entry, close, prior scene/panel context and focus restoration. Keep compact summaries in CRT; use existing `#artifact`/`openSystemPanel()` for long-form system content; use `openItem()` only for canonical archive records.
-4. Systems updates the two stale world orientation strings and the Systems handoff; QA updates its report/playtest guide; Integration Coordinator updates the Work Board/Registry after owner decision.
+4. Game Designer has corrected both world orientation strings in `data/game/world.json` at `8c3dabad01f7f0fad075491866eb590fe3d9054f`. Systems should refresh its own save/Field Impression handoff; QA updates its report/playtest guide; Integration Coordinator updates the Work Board/Registry after owner decision.
 5. Keep JH-DES-002 blocked until JH-OWN-001 is explicit; close C5 only after C1–C4 and integrated browser/device acceptance at an exact SHA.
 
 ## 10. Do not redo / continuation constraints
