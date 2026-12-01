@@ -71,14 +71,38 @@
     opacity: .36;
 }
 
-#game-action-1 { left: 126px; top: 883px; }
-#game-action-2 { left: 282px; top: 883px; }
-#game-action-3 { left: 437px; top: 883px; }
-#game-action-4 { left: 593px; top: 883px; }
-#game-action-5 { left: 126px; top: 1213px; }
-#game-action-6 { left: 282px; top: 1213px; }
-#game-action-7 { left: 437px; top: 1213px; }
-#game-action-8 { left: 593px; top: 1213px; }
+#game-action-1 {
+    left: 126px;
+    top: 883px;
+}
+#game-action-2 {
+    left: 282px;
+    top: 883px;
+}
+#game-action-3 {
+    left: 437px;
+    top: 883px;
+}
+#game-action-4 {
+    left: 593px;
+    top: 883px;
+}
+#game-action-5 {
+    left: 126px;
+    top: 1213px;
+}
+#game-action-6 {
+    left: 282px;
+    top: 1213px;
+}
+#game-action-7 {
+    left: 437px;
+    top: 1213px;
+}
+#game-action-8 {
+    left: 593px;
+    top: 1213px;
+}
 
 @media (prefers-reduced-motion: reduce) {
     .game-action-button {
