@@ -214,9 +214,9 @@ test("subscriptions receive scene, inspection, object and quest changes", async 
   const unsubscribe = engine.subscribe((snapshot, event) => {
     received.push({ scene: snapshot.currentSceneId, type: event.type, types: event.events.map((item) => item.type) });
   });
+  engine.collect("carbon-slip");
   engine.enterScene("machine-interior");
   engine.inspect("relay-plate");
-  engine.collect("carbon-slip");
   engine.performAction("return-pipe");
   assert.ok(received.some((item) => item.type === "scene-entered"));
   assert.ok(received.some((item) => item.types.includes("hotspot-inspected")));
@@ -263,8 +263,8 @@ test("action conditions and flag conditions are evaluated from state only", asyn
     { type: "action-performed", actionId: "return-pipe" }
   ];
   const engine = api.create(game);
-  engine.enterScene("machine-interior");
   engine.collect("carbon-slip");
+  engine.enterScene("machine-interior");
   engine.useObject("carbon-slip", "paper-slot");
   assert.equal(engine.getSnapshot().questProgress["three-marks"].status, "active");
   engine.performAction("return-pipe");

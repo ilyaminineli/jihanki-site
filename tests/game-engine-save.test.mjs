@@ -142,7 +142,7 @@ test("storage denial falls back to volatile memory without breaking interactions
   const engine = api.create({ ...definition(), storage: denied });
   assert.equal(engine.getSnapshot().persistence.available, false);
   assert.equal(engine.collect("paper").accepted, true);
-  assert.deepEqual(engine.getSnapshot().inventoryObjectIds, ["paper"]);
+  assert.deepEqual(plain(engine.getSnapshot().inventoryObjectIds), ["paper"]);
   assert.equal(engine.save().accepted, false);
 });
 
