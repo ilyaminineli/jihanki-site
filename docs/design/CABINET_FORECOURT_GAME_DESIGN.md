@@ -431,6 +431,27 @@ Carbon Slip retrieval may play the existing `takeOff` + `pickupClose` sequence o
 
 The current owner-level HOME lifecycle, action-bank pictogram, CRT visual-system and window-reuse requirements are recorded in [JH-UI-001](../implementation/owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md). They supersede any earlier wording in this document. The corresponding game-design contract is consolidated in §§1, 3, 5, 6 and 9 above. At the current owner-ledger snapshot, the original correction ledger remains **C1 IN_PROGRESS, C2 IN_PROGRESS, C3 IN_PROGRESS, C4 IN_PROGRESS and C5 BLOCKED**. C1's machine-owned HOME exit is implemented in source, with browser/re-entry checks pending; C2's SVG glyphs, transparent icon slots and full accessible names have automated source assertions, while visual/keyboard/touch acceptance remains pending; C3's monochrome-token substitution is committed in `40d7bf5ec605da61ba87a2446ea39075ca697893` (68 literal colours replaced, with contrast/browser evidence pending); C4's compact CRT/disclosure presentation is implemented, but further machine-window reuse remains dependent on a public machine-owned dialog adapter/API and browser/device acceptance. Exact-HEAD QA run #182 (`46747680592`, 90/90) and archive/reference run #1422 (`46747680280`, all stages passed; 361 archive records and 341 media assets) both passed at branch HEAD `8a0089b1980296a553f95cf30950be09feaabe15`. No owner-correction item is marked SOLVED: browser/device evidence remains missing. The Field Impression route is implemented in host/engine source, but JH-DES-002 remains blocked on JH-OWN-001. This design refresh does not solve any UI correction.
 
+## 14. Role of Cabinet Forecourt in the integrated art game
+
+Cabinet Forecourt is the first authored investigation in JIHANKI's one continuous art-game experience. It is not a separate game product, an optional app attached to the archive or a destination that visitors reach after leaving the machine.
+
+Its purpose is to demonstrate how an actual archive encounter can deepen into exploration:
+
+1. The visitor reaches the encounter through the existing JIHANKI machine and its archive/navigation systems.
+2. A canonical record, place, sound, receipt or relationship provides the entry point.
+3. The scene presents an authored spatial or operational context inside the existing CRT.
+4. Physical machine controls and existing archive functions remain usable.
+5. The visitor inspects the canonical source through the existing artifact viewer where detail is needed.
+6. Relationships, geography, chronology, listening, collection and receipts remain available as meaningful ways to continue.
+7. Game state records fictional objects, investigation conditions and scene progress without changing the archive record or purchase ledger.
+8. The visitor can return to the prior trace or ordinary JIHANKI home without losing progress.
+
+The vertical slice should prove that the game uses the archive rather than merely linking to it. At minimum, it should connect one actual source record, one evidence-aware relationship, one machine interaction, one discovered game object, one receipt or trace, and one visitor-visible consequence.
+
+All text and content follow the five rules in the Art Game Design Bible and Development Milestones: show material before interpreting it; distinguish documentary, recollection, interpretation and fiction; reserve machine voice for machine communication; make connections concrete; reward attention rather than completionism.
+
+Cabinet Forecourt is successful when a visitor feels they have explored a part of JIHANKI itself, and when the archive remains present in every step—not when the visitor feels they have entered a second application.
+
 ## Owner-correction briefs — current owner decisions and verification
 
 Before using this document as the basis for a new task, implementation, design revision or QA pass, read the [Owner-Correction Briefs index](../implementation/owner-correction-briefs/README.md) and inspect every relevant brief. These briefs collect explicit owner findings from review of the integrated application, including bugs, incorrect UI/design, confusing interactions and implementation suggestions. A relevant brief supersedes conflicting older instructions or assumptions in this document. Record related brief/item IDs in the task and handoff. Track resolution in the original brief; mark an item SOLVED only after the requested change is actually implemented and verified at an exact commit SHA. For UI/interaction changes, include representative real-browser/device evidence. Do not mark a defect solved from documentation edits or automated tests alone.
