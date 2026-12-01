@@ -187,3 +187,31 @@ The Systems-owned unit suites are:
 They exercise deterministic action and quest progression, object use/collection, the public engine API, CRT snapshot data, HOME return, subscription events, validation, versioned persistence, migration, recovery, future-version protection, import/export, volatile-storage fallback and game-only reset.
 
 These are engine/unit checks. They do not certify that the Web Developer has completed the actual cabinet/CRT integration, that physical controls are wired correctly, or that the application has been visually verified in a browser.
+
+
+## 11. Verification checkpoint — 1 December 2026
+
+**Systems implementation commits:**
+
+- \`c8af72c\` — initial public engine API, deterministic condition/state modules, save/recovery manager, JSON schemas and Systems unit tests.
+- \`1904f65\` — derived \`machineDisplay\` CRT snapshot and unconditional \`returnToStart()\`; added machine-host integration contract and HOME tests.
+- \`1d7085f\` — aligned Systems test coverage with the explicit compare-to-complete quest rule.
+
+**Verified CI on the machine-host correction branch:**
+
+- Archive/reference integrity run [#46671167344](https://github.com/ilyaminineli/jihanki-site/actions/runs/46671167344), commit \`67df9c6\`: **passed**.
+- QA baseline run [#46671167244](https://github.com/ilyaminineli/jihanki-site/actions/runs/46671167244), same commit: **62 passed, 5 failed, 2 TODO (69 total)**. All Systems-owned engine and save tests pass in this run. No Systems-owned assertion is among the five failures.
+
+The remaining QA failures belong to the Web Developer's host integration and are now separated into explicit P0 checks:
+
+1. \`index.html\` still provides a launch path to \`game.html\`.
+2. \`game.html\` is still a separately playable \`.game-page\` application.
+3. \`sw.js\` still precaches the standalone game page and game-only stylesheet.
+4. The current entry script still does not mount game rendering into the existing \`#screen-content\` CRT surface.
+5. The existing coin control is not yet bound through the integrated machine-host game-mode path.
+
+The two TODOs retained by QA concern the old standalone app's ArrowLeft/ArrowRight focus handling and the renderer not yet loading/exposing the shared engine factory. The Systems factory itself is exposed by the ordered scripts documented in Section 2; Web integration must load those scripts and call it from the machine host.
+
+**Current integration status:** the Systems side of the engine/CRT boundary is ready for the Web Developer to consume. The actual player-facing migration is not complete while the above P0 checks fail. The original cabinet is not yet the host for the playable loop, and no browser-level acceptance is claimed. The Web Developer must complete the host migration before the overall architecture can pass QA.
+
+At the last branch inspection for this checkpoint, branch HEAD was \`b353bef03cd5b37895b5834d5423f55af27e9fc0\`. The QA and Sound commits after \`1d7085f\` were preserved. No Web-owned files, \`js/interaction-model.js\`, \`js/machine.js\`, CSS, \`index.html\`, \`game.html\`, \`sw.js\`, sound handoff or QA-owned files were edited by Systems.
