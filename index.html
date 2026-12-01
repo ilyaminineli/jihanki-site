@@ -60,6 +60,7 @@
     <link rel="stylesheet" href="css/archive-system.css">
     <link rel="stylesheet" href="css/jihanki-analog.css">
     <link rel="stylesheet" href="css/machine-shell.css">
+    <link rel="stylesheet" href="css/game-action-buttons.css">
     <link rel="stylesheet" href="css/machine-screen.css">
     <link rel="stylesheet" href="css/artifact.css">
     <link rel="stylesheet" href="css/media-record.css">
@@ -141,6 +142,18 @@
                 <span class="product-label">PERFORMANCE</span>
             </button>
 
+        </div>
+
+        <!-- Secondary eight-button game-action bank; enabled only during active CRT gameplay. -->
+        <div id="game-action-buttons" aria-label="Cabinet game actions" aria-hidden="true" hidden>
+            <button id="button_1" class="game-action-button" type="button" data-game-control="1" disabled><span data-game-action-label></span></button>
+            <button id="button_2" class="game-action-button" type="button" data-game-control="2" disabled><span data-game-action-label></span></button>
+            <button id="button_3" class="game-action-button" type="button" data-game-control="3" disabled><span data-game-action-label></span></button>
+            <button id="button_4" class="game-action-button" type="button" data-game-control="4" disabled><span data-game-action-label></span></button>
+            <button id="button_5" class="game-action-button" type="button" data-game-control="5" disabled><span data-game-action-label></span></button>
+            <button id="button_6" class="game-action-button" type="button" data-game-control="6" disabled><span data-game-action-label></span></button>
+            <button id="button_7" class="game-action-button" type="button" data-game-control="7" disabled><span data-game-action-label></span></button>
+            <button id="button_8" class="game-action-button" type="button" data-game-control="8" disabled><span data-game-action-label></span></button>
         </div>
 
         <!-- Coin hit target is the physical circular acceptor; Home is the lower rectangular control. -->
