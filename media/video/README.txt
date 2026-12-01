@@ -23,7 +23,7 @@ The authoritative catalogue titles, IDs and file assignments are maintained in `
 | `julia_dances/julia_dance_3.mp4` | `dance-3` | Performance fragment 03; individual location and context are not yet assigned. |
 | `julia_dances/julia_dance_4.mp4` | `dance-4` | Performance fragment 04; individual location and context are not yet assigned. |
 
-The four performance fragments are catalogue entries under the PERFORMANCE selector, separate from the seven main VIDEO records.
+The four performance fragments are catalogue entries under the PERF selector, separate from the seven main VIDEO records.
 
 ## Supplemental work descriptions
 

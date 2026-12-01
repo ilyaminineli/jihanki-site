@@ -23,7 +23,7 @@ The latest QA and archive checks both pass on the exact audited source HEAD. Thi
 | --- | --- | --- |
 | Architecture | \`index.html\` is the canonical application; game scenes occupy \`#screen-content\`. | Current HTML and cabinet host; architecture tests; \`game.html\` is redirect-only. |
 | Entry | Optional game mode is entered through PHOTO → canonical \`photo-02\` → FOLLOW RETURN TRACE. | Current host trace action and approved design. |
-| Archive selectors | Eight tall selectors retain VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERFORMANCE. | Current HTML and machine handlers; distinct from game-action buttons. |
+| Archive selectors | Eight tall selectors retain VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF. | Current HTML and machine handlers; distinct from game-action buttons. |
 | Additional controls | Eight small native physical buttons exist; each maps to a scene-specific hotspot or CRT panel. SVG faces are decorative and button names are in aria-label/title. | Current HTML/CSS/host and QA assertions. Browser/focus/touch still pending. |
 | Geometry | \`css/layout/jihanki_layout.css\` is a measurement export; live controls are in markup and \`css/game-action-buttons.css\`. | Source inspection. No second coordinate system. |
 | HOME | During game mode, host calls machine-owned \`JIHANKI_MACHINE.exitGameMode()\`; machine applies \`EXIT_GAME_MODE\` and renders normal JIHANKI home. Game save remains intact. | Current host/machine source and JH-UI-001. Old \`returnToStart()\` wording is superseded. |

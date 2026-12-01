@@ -480,7 +480,7 @@ Canonical entry is:
 
 **Original JIHANKI home → original PHOTO selector → canonical archive record `photo-02` (“A single machine under shelter”) → `FOLLOW RETURN TRACE` → Cabinet Forecourt inside the same CRT.**
 
-The eight original tall `.product` selectors remain VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERFORMANCE in both modes. They remain machine-owned archive navigation, not game actions. COIN remains archive credit. MEMORY / PICK UP remains the original machine transfer control, with archive transaction and maintenance arbitration preserved.
+The eight original tall `.product` selectors remain VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF in both modes. They remain machine-owned archive navigation, not game actions. COIN remains archive credit. MEMORY / PICK UP remains the original machine transfer control, with archive transaction and maintenance arbitration preserved.
 
 ## 3. Authored world, quest and truth layers
 

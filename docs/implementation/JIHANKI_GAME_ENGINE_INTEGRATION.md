@@ -91,7 +91,7 @@ The existing tall .product controls remain archive navigation, not game-action b
 | #music | MUSIC / music | Opens the canonical music archive; no game action is dispatched |
 | #sound | SOUND / sound | Opens sound/listening archive content through the shared audio owner; no game action is dispatched |
 | #text | NOTES / text-index | Opens canonical Notes; the host may expose a separate game Field Notebook panel |
-| #other | PERFORMANCE / performance | Opens the canonical performance archive; no game action is dispatched |
+| #other | PERF / performance | Opens the canonical performance archive; no game action is dispatched |
 
 The Game Designer's current control contract deliberately keeps these selectors archive-owned in ordinary and game mode. Opening a category temporarily replaces CRT content, not game state. BACK TO TRACE restores the exact saved scene context. The engine must not receive these selector clicks as puzzle actions, relabel these controls, or copy an archive navigation action into quest state.
 
@@ -326,7 +326,7 @@ Key measurements:
 
 - Cabinet artwork: 899 × 1646 at x=3, y=8.
 - CRT: 549.18 × 431.25 at x=176.91, y=134.87.
-- Existing tall archive selector slots: eight areas approximately 143.13 × 246.5, across two rows; keep paired with VIDEO/PHOTO/UTAU/DOCS/MUSIC/SOUND/NOTES/PERFORMANCE.
+- Existing tall archive selector slots: eight areas approximately 143.13 × 246.5, across two rows; keep paired with VIDEO/PHOTO/UTAU/DOCS/MUSIC/SOUND/NOTES/PERF.
 - Slot lamps: eight indicators in two rows, each approximately 66 × 11/12.
 - Additional game-action controls: eight hit areas, each 62.76 × 60.24, at x=126/282/437/593 and y=883/1213.
 - COIN: 62.76 × 60.24 at x=776.12, y=774.88.

@@ -8,7 +8,7 @@
     music: { label: "MUSIC", aliases: ["music"] },
     sound: { label: "SOUND", aliases: ["sound"] },
     notes: { label: "NOTES", aliases: ["notes", "note"] },
-    performance: { label: "PERFORMANCE", aliases: ["performance"] }
+    performance: { label: "PERF", aliases: ["performance"] }
   };
   const ALIAS_TO_CATEGORY = {};
   Object.entries(CATEGORIES).forEach(([key, cfg]) => {

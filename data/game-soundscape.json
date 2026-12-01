@@ -112,7 +112,7 @@
         "maximumOneCuePerSelectorActivation": true,
         "currentSelectorControlsRemainArchiveNavigation": true,
         "labelsAndCategoriesComeFromIndexMarkup": true,
-        "note": "This cue belongs to the original VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERFORMANCE selectors. The game does not relabel or replace them."
+        "note": "This cue belongs to the original VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF selectors. The game does not relabel or replace them."
       }
     },
     {
@@ -343,7 +343,7 @@
           },
           {
             "id": "other",
-            "label": "PERFORMANCE",
+            "label": "PERF",
             "category": "performance"
           }
         ],
@@ -485,7 +485,7 @@
     "Do not add another Audio player, persistent loop, audio context, game-only mute control or game-only mute preference.",
     "The game renderer is mounted inside #screen-content; game.html is only a redirect-only compatibility stub and is not the audio host.",
     "Do not import data/game-soundscape.json as a second runtime controller unless the Web Developer explicitly makes it authoritative; current direct calls are the runtime source of truth.",
-    "The eight original product selectors retain their existing VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERFORMANCE categories in both archive and game modes; each explicit activation plays one shared button cue.",
+    "The eight original product selectors retain their existing VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF categories in both archive and game modes; each explicit activation plays one shared button cue.",
     "COIN stays machine-owned and inserts archive credit only. Its coinDrop cue plays only after the canonical credit transition is accepted; it is not game currency or a quest shortcut.",
     "In game mode, physical HOME calls the machine-owned JIHANKI_MACHINE.exitGameMode() transition. On acceptance the original machine renders normal JIHANKI home, the game save is preserved, and the host emits one home cue plus the idle profile. Rejected exits do not sound; BACK TO TRACE remains a separate in-mode return.",
     "In game-mode Forecourt, the first accepted Carbon Slip pickup plays button then takeOff/pickupClose. It never plays ticket and never mutates archive stock, credits, receipts or collection.",

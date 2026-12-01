@@ -5879,7 +5879,7 @@ const ARCHIVE = {
       "type": "video",
       "category": "performance",
       "author": "takismana",
-      "group": "KADOYA SHOTEN / PERFORMANCE",
+      "group": "KADOYA SHOTEN / PERF",
       "file": "media/video/julia_dances/julia_dance_2.mp4",
       "description": "A short performance by Takismana filmed inside Kadoya Shoten (かどや商店) in Nagahama. It was recorded at the same shop as the exterior photograph and the old shop counter.",
       "metadata": {

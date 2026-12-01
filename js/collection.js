@@ -5,7 +5,7 @@
   const STAMPS = {
     video: "VIDEO / ARCHIVE", photo: "PHOTO / ARCHIVE", utau: "UTAU / ARCHIVE",
     text: "DOCUMENT / ARCHIVE", notes: "FIELD NOTE / ARCHIVE", music: "MUSIC / ARCHIVE",
-    sound: "SOUND / ARCHIVE", performance: "PERFORMANCE / ARCHIVE"
+    sound: "SOUND / ARCHIVE", performance: "PERF / ARCHIVE"
   };
   const LINES = [
     "ISSUED BY THE JIHANKI MACHINE.", "ADDED TO YOUR LOCAL COLLECTION.",

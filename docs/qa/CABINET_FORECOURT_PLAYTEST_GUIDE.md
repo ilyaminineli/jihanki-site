@@ -65,7 +65,7 @@ The supplied `css/layout/jihanki_layout.css` is a measurement export, not the st
 | Original archive slots | Eight `.product` buttons; 143.13 × 246.5 each |
 | Additional game-action buttons | Eight buttons; 62.76 × 60.24 each; x=126/282/437/593 and y=883/1213 |
 
-The eight tall archive selectors and the eight smaller game-action buttons are separate banks. The original selectors keep VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERFORMANCE. The additional buttons have this source-level mapping:
+The eight tall archive selectors and the eight smaller game-action buttons are separate banks. The original selectors keep VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF. The additional buttons have this source-level mapping:
 
 | Button | Forecourt | Return Channel |
 | --- | --- | --- |
@@ -114,7 +114,7 @@ The original eight tall selector buttons remain archive navigation in both ordin
 | `#music` | MUSIC / `music` |
 | `#sound` | SOUND / `sound` |
 | `#text` | NOTES / `text-index` |
-| `#other` | PERFORMANCE / `performance` |
+| `#other` | PERF / `performance` |
 
 For each selector, confirm the original label/category, open the canonical archive category inside the same CRT, and verify **BACK TO TRACE** restores the exact previous game scene. No archive-category activation should silently advance a quest or alter the game inventory.
 

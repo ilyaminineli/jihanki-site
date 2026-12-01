@@ -71,7 +71,7 @@
       "label": "performance video",
       "record": {
         "id": "fixture-performance",
-        "title": "PERFORMANCE",
+        "title": "PERF",
         "type": "video",
         "category": "performance",
         "file": "media/video/performance.mp4"
@@ -177,7 +177,7 @@
       "label": "wrong performance type",
       "record": {
         "id": "bad-performance",
-        "title": "PERFORMANCE",
+        "title": "PERF",
         "type": "audio",
         "category": "performance",
         "file": "audio.opus"

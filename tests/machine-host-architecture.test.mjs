@@ -229,7 +229,7 @@ test("the eight physical selectors preserve archive navigation inside game mode"
     "| \`#music\` | MUSIC / \`music\` |",
     "| \`#sound\` | SOUND / \`sound\` |",
     "| \`#text\` | NOTES / \`text-index\` |",
-    "| \`#other\` | PERFORMANCE / \`performance\` |"
+    "| \`#other\` | PERF / \`performance\` |"
   ];
   for (const row of selectorRows) {
     assert.ok(design.includes(row), "Game Design §5 must preserve " + row);
@@ -242,7 +242,7 @@ test("the eight physical selectors preserve archive navigation inside game mode"
   const htmlSelectors = [
     ['video','video','VIDEO'], ['photo','photo','PHOTO'], ['note','utau','UTAU'],
     ['yokai','text','DOCS'], ['music','music','MUSIC'], ['sound','sound','SOUND'],
-    ['text','text-index','NOTES'], ['other','performance','PERFORMANCE']
+    ['text','text-index','NOTES'], ['other','performance','PERF']
   ];
   for (const [id, category, label] of htmlSelectors) {
     const opening = '<button class="product" id="' + id + '" data-category="' + category + '">';

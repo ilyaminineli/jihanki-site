@@ -10,7 +10,7 @@
 
 The existing `index.html` application is the canonical environment. The physical cabinet remains visible as the persistent frame. Every game scene is content rendered inside the original CRT, `#screen-content`. Scenes are not browser pages, external rooms, separate applications, full-page shells or destinations reached through a launcher.
 
-The eight physical selectors keep their original labels, IDs, archive categories and machine-owned click handlers in both ordinary archive mode and game mode. They continue to open VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERFORMANCE content inside the same cabinet display. When an archive category temporarily occupies the CRT, the host adds **BACK TO TRACE** to restore the active game scene. Game-specific actions remain in-CRT hotspots and panels; they do not replace the physical archive selector bank.
+The eight physical selectors keep their original labels, IDs, archive categories and machine-owned click handlers in both ordinary archive mode and game mode. They continue to open VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF content inside the same cabinet display. When an archive category temporarily occupies the CRT, the host adds **BACK TO TRACE** to restore the active game scene. Game-specific actions remain in-CRT hotspots and panels; they do not replace the physical archive selector bank.
 
 COIN remains the original machine-owned credit input. **Physical HOME is the machine-mode exit, not an in-game scene return:** while game mode is active it calls the machine-owned `JIHANKI_MACHINE.exitGameMode()` / `EXIT_GAME_MODE` transition and restores ordinary JIHANKI home. The game save is preserved. **BACK TO TRACE** is the separate in-mode return from an archive view to the saved game scene. MEMORY / PICK UP retrieves the Carbon Slip in Forecourt, opens the game Pocket in Return Channel, and yields to archive transactions or maintenance when those systems own the action.
 
@@ -126,7 +126,7 @@ The physical selector bank retains its original labels, IDs, categories, hit are
 | `#music` | MUSIC / `music` | Opens the existing music archive. |
 | `#sound` | SOUND / `sound` | Opens the existing sound archive/listening material through the shared machine audio owner. |
 | `#text` | NOTES / `text-index` | Opens canonical Notes. The host may add a separate GAME FIELD NOTEBOOK action in this CRT view; game entries remain a separate state domain. |
-| `#other` | PERFORMANCE / `performance` | Opens the existing performance archive. |
+| `#other` | PERF / `performance` | Opens the existing performance archive. |
 
 The original `js/machine.js` selector handler reads each button's `data-category` and opens the canonical archive category. The game host does not attach a competing click handler to `.product` elements or mutate their labels/categories.
 
@@ -155,7 +155,7 @@ The layout file gives positions but no labels or gameplay semantics. The followi
 | `button_7` | **POCKET** — open game inventory | **POCKET** — open game inventory |
 | `button_8` | **NOTEBOOK** — open game Field Notebook | **NOTEBOOK** — open game Field Notebook |
 
-Buttons 1–4 occupy the upper row; buttons 5–8 occupy the lower row. Their numbers follow the original left-to-right, top-to-bottom layout. The eight archive selectors remain separately mapped as VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERFORMANCE.
+Buttons 1–4 occupy the upper row; buttons 5–8 occupy the lower row. Their numbers follow the original left-to-right, top-to-bottom layout. The eight archive selectors remain separately mapped as VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF.
 
 The eight controls are not text labels printed on the cabinet buttons. Following owner correction JH-UI-001-C2, each active control should remain a transparent hit area with one restrained, abstract inline SVG pictogram. Do not add connector lines, filled disks, permanent borders or tiny overlaid words. The pictogram is decorative/action recognition only: the button's native accessible name and title must state the complete action in ordinary language. SVGs use `aria-hidden="true"`, `focusable="false"`, a consistent viewBox and stroke weight, simple silhouettes, and no essential information conveyed by colour. Keep a clear visible focus treatment for keyboard use; hidden or inactive controls remain unavailable to assistive technology.
 

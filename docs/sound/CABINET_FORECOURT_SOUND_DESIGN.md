@@ -54,7 +54,7 @@ The physical selectors retain their archive meanings in both ordinary archive mo
 | Selector 5 | `#music` — MUSIC / `music` | Same one `button` cue | Opens the music archive |
 | Selector 6 | `#sound` — SOUND / `sound` | Same one `button` cue | Opens the sound archive/listening material |
 | Selector 7 | `#text` — NOTES / `text-index` | Same one `button` cue | Opens canonical Notes; the game Field Notebook remains separate |
-| Selector 8 | `#other` — PERFORMANCE / `performance` | Same one `button` cue | Opens the performance archive |
+| Selector 8 | `#other` — PERF / `performance` | Same one `button` cue | Opens the performance archive |
 | COIN | `#coin-button` | `coinDrop` only after the original `INSERT_CREDIT` transition is accepted; then `dispensing` for 850 ms | Still inserts archive credit. It is not game currency or a quest shortcut |
 | HOME | `#home-button` | One `home` cue after an accepted mode exit, then `idle` | In game mode, HOME delegates to `JIHANKI_MACHINE.exitGameMode()`; the original machine renders normal JIHANKI home and the game save is preserved. Rejected exits do not sound |
 | MEMORY / PICK UP | `#memory-button` | Archive mode: existing button cue and archive dispense path | Forecourt: button cue, then Carbon Slip pickup sequence on first accepted collection. Return Channel: button cue and opens Pocket. Already-held Carbon Slip: button cue only |

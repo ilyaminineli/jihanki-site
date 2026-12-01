@@ -80,7 +80,7 @@ The canonical [Feature Registry](../agents/FEATURE_REGISTRY.md) contains the ful
 | Feature ID | Feature | Current visitor route / implementation | Current verdict |
 | --- | --- | --- | --- |
 | JH-FTR-001 | Persistent cabinet host | Original site; \`index.html\`, \`#jihanki\`, \`#screen-content\` | Implemented; browser verification pending |
-| JH-FTR-002 | Eight original archive selectors | Physical VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES, PERFORMANCE bank | Implemented; browser verification pending |
+| JH-FTR-002 | Eight original archive selectors | Physical VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES, PERF bank | Implemented; browser verification pending |
 | JH-FTR-003 | Contextual trace entry | PHOTO → \`photo-02\` → FOLLOW RETURN TRACE | Implemented; browser verification pending |
 | JH-FTR-004 | Cabinet Forecourt scene | Follow trace; in-CRT hotspots and game-action bank | Implemented; browser verification pending |
 | JH-FTR-005 | Return Channel scene | Forecourt SEAM; in-CRT return / machine HOME | Implemented; browser verification pending |
@@ -116,7 +116,7 @@ All coordinates below use the original 904 × 1656 \`#viewport\` coordinate syst
 | Row 2, col 1 | \`#music.product\` | MUSIC | 81.44, 951.5, 143.13 × 246.5 | Opens MUSIC category |
 | Row 2, col 2 | \`#sound.product\` | SOUND | 240.44, 951.5, 143.13 × 246.5 | Opens SOUND category |
 | Row 2, col 3 | \`#text.product\` | NOTES | 399.44, 951.5, 143.13 × 246.5 | Opens canonical Notes; game notebook is separate |
-| Row 2, col 4 | \`#other.product\` | PERFORMANCE | 558.44, 951.5, 143.13 × 246.5 | Opens PERFORMANCE category |
+| Row 2, col 4 | \`#other.product\` | PERF | 558.44, 951.5, 143.13 × 246.5 | Opens PERF category |
 
 These remain the original archive controls in both ordinary and game mode. They are not relabelled as game quest controls. During temporary category navigation in game mode, the archive can occupy the CRT and BACK TO TRACE restores the prior game view. The machine owns each selector's native action.
 

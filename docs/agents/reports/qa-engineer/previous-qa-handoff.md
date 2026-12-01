@@ -38,7 +38,7 @@ This is a source-level and automated pass. No real-browser, physical-device, scr
 ### Original eight archive selectors
 
 The original selector elements/labels/categories and machine-owned handlers remain unchanged in archive and game mode:
-VIDEO/video, PHOTO/photo, UTAU/utau, DOCS/text, MUSIC/music, SOUND/sound, NOTES/text-index and PERFORMANCE/performance. Archive category views use BACK TO TRACE to restore the previous game scene.
+VIDEO/video, PHOTO/photo, UTAU/utau, DOCS/text, MUSIC/music, SOUND/sound, NOTES/text-index and PERF/performance. Archive category views use BACK TO TRACE to restore the previous game scene.
 
 ### Additional physical game-action bank
 

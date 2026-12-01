@@ -229,7 +229,7 @@ The current shared HEAD above is the source revision inspected before this hando
 **Eight additional round game controls**
 - Container: `#game-action-buttons`.
 - Buttons: `#game-action-1` through `#game-action-8`, with `data-game-control="button_1"` through `button_8`.
-- They are separate from the eight tall archive selectors. The original selectors continue to own VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERFORMANCE.
+- They are separate from the eight tall archive selectors. The original selectors continue to own VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF.
 - Visibility condition: engine exists, game mode is active, a game CRT view is displayed, a scene action map exists, maintenance is inactive and the archive record dialog is closed. Outside those conditions the bank is hidden and `aria-hidden`; each action button is disabled when unavailable.
 - Current measured cabinet-canvas coordinates remain unchanged (left/top, px): 1=(126,883), 2=(282,883), 3=(437,883), 4=(593,883), 5=(126,1213), 6=(282,1213), 7=(437,1213), 8=(593,1213). Each hit area remains 62.76 × 60.24 px and inherits the original 904 × 1656 `#viewport` scale.
 - The host defines 13 inline SVG glyph templates covering the 16 Forecourt/Return Channel action variants. Every SVG is `aria-hidden="true"` and `focusable="false"`; the button itself receives the complete approved `aria-label` and `title`. SVGs are decorative and do not replace semantic names.

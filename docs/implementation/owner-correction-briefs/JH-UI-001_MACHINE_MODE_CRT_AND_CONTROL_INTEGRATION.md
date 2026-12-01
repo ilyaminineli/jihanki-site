@@ -113,7 +113,7 @@ The Game Designer must also audit whether other existing archive records or map 
 
 ### 2.3 Keep the cabinet and its two button banks distinct
 
-- The eight tall physical selectors remain VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERFORMANCE. They remain archive navigation in every mode.
+- The eight tall physical selectors remain VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF. They remain archive navigation in every mode.
 - The additional eight small round controls are game actions. Their geometry is defined by css/layout/jihanki_layout.css.
 - COIN remains the machine's archive-credit input.
 - HOME is the machine-level exit from game mode to normal JIHANKI home.
@@ -211,7 +211,7 @@ Use the positions from css/layout/jihanki_layout.css; do not edit that reference
 | 7 | POCKET panel | POCKET panel |
 | 8 | FIELD NOTEBOOK panel | FIELD NOTEBOOK panel |
 
-The original tall VIDEO/PHOTO/UTAU/DOCS/MUSIC/SOUND/NOTES/PERFORMANCE selectors remain archive navigation. Do not confuse the two banks.
+The original tall VIDEO/PHOTO/UTAU/DOCS/MUSIC/SOUND/NOTES/PERF selectors remain archive navigation. Do not confuse the two banks.
 
 ## 6. Reuse the existing JIHANKI design system
 
