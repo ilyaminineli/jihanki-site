@@ -133,7 +133,7 @@ test("scene transitions follow declared exits and return to the starting cabinet
   assert.deepEqual(plain(returned.snapshot.visitedSceneIds), ["cabinet-forecourt", "machine-interior"]);
 });
 
-test("physical HOME returns to the starting CRT view without requiring a scene exit or clearing progress", async () => {
+test("engine returnToStart returns to the configured starting scene without requiring a declared exit or clearing progress", async () => {
   const api = await loadApi();
   const game = definition();
   game.world.scenes[1].exits = [];
