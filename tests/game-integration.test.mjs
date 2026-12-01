@@ -155,7 +155,7 @@ test("game shell, archive entry, focus, mobile and reduced-motion hooks are pres
   assert.match(gameHtml, /id="import-file"[^>]*accept="application\/json/);
   assert.match(gameHtml, /type="module" src="\.\/js\/game\/app\.mjs"/);
 
-  assert.match(archiveHtml, /href="\.\/game\.html"[^>]*CABINET FORECOURT/);
+  assert.match(archiveHtml, /<a[^>]+href="\.\/game\.html"[^>]*>[^<]*CABINET FORECOURT/);
   assert.match(archiveHtml, /href="css\/forecourt-entry\.css"/);
 
   assert.match(css, /:focus-visible/);
