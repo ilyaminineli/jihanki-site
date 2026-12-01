@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
+const plain = value => JSON.parse(JSON.stringify(value));
+
 const apiPromise = (async () => {
   const context = vm.createContext({ console });
   context.window = context;
@@ -50,7 +52,7 @@ test("save persists across engine instances in a distinct namespaced key", async
   assert.equal(storage.getItem("jihanki.collection.v1"), null);
   const reloaded = api.create({ ...definition(), storage });
   assert.equal(reloaded.getSnapshot().currentSceneId, "interior");
-  assert.deepEqual(reloaded.getSnapshot().inventoryObjectIds, ["paper"]);
+  assert.deepEqual(plain(reloaded.getSnapshot().inventoryObjectIds), ["paper"]);
 });
 
 test("export and validated import preserve state without changing archive keys", async () => {
@@ -62,7 +64,7 @@ test("export and validated import preserve state without changing archive keys",
   engine.reset();
   const imported = engine.importSave(exported);
   assert.equal(imported.accepted, true);
-  assert.deepEqual(imported.snapshot.inventoryObjectIds, ["paper"]);
+  assert.deepEqual(plain(imported.snapshot.inventoryObjectIds), ["paper"]);
   assert.equal(storage.getItem("jihanki.collection.v1"), "unchanged");
   const rejected = engine.importSave("{bad-json");
   assert.equal(rejected.accepted, false);
@@ -98,7 +100,7 @@ test("version-zero state migrates while preserving valid scene and inventory", a
   }));
   const engine = api.create({ ...definition(), storage });
   assert.equal(engine.getSnapshot().currentSceneId, "interior");
-  assert.deepEqual(engine.getSnapshot().inventoryObjectIds, ["paper"]);
+  assert.deepEqual(plain(engine.getSnapshot().inventoryObjectIds), ["paper"]);
   assert.equal(engine.save().accepted, true);
 });
 
@@ -156,9 +158,9 @@ test("non-persistent objects remain in the current session but are omitted from 
   assert.equal(engine.collect("temporary-token").accepted, true);
   assert.ok(engine.getSnapshot().inventoryObjectIds.includes("temporary-token"));
   const exported = JSON.parse(engine.exportSave());
-  assert.deepEqual(exported.state.inventoryObjectIds, []);
+  assert.deepEqual(plain(exported.state.inventoryObjectIds), []);
   const reloaded = api.create({ ...content, storage });
-  assert.deepEqual(reloaded.getSnapshot().inventoryObjectIds, []);
+  assert.deepEqual(plain(reloaded.getSnapshot().inventoryObjectIds), []);
 });
 
 test("reset on volatile storage does not falsely report persistent storage", async () => {

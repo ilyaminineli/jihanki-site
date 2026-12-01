@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
+const plain = value => JSON.parse(JSON.stringify(value));
+
 async function loadApi() {
   const context = vm.createContext({ console });
   context.window = context;
@@ -35,6 +37,7 @@ function definition() {
           hotspots: [
             { id: "relay-plate", action: "inspect", label: "Relay plate" },
             { id: "return-pipe", action: "listen", label: "Return pipe" },
+            { id: "compare-marks", action: "compare", questId: "three-marks", label: "Compare marks" },
             { id: "paper-slot", action: "use", requiredObjectId: "carbon-slip", label: "Paper slot", flagOnUse: "paper-seated" },
             { id: "return-home", action: "enter", targetSceneId: "cabinet-forecourt", label: "Return" }
           ]
@@ -101,8 +104,8 @@ test("the public API is exposed and creates an isolated initial state", async ()
   const engine = api.create(definition());
   const snapshot = engine.getSnapshot();
   assert.equal(snapshot.currentSceneId, "cabinet-forecourt");
-  assert.deepEqual(snapshot.visitedSceneIds, ["cabinet-forecourt"]);
-  assert.deepEqual(snapshot.inventoryObjectIds, []);
+  assert.deepEqual(plain(snapshot.visitedSceneIds), ["cabinet-forecourt"]);
+  assert.deepEqual(plain(snapshot.inventoryObjectIds), []);
   assert.equal(snapshot.persistence.readOnly, false);
   for (const method of ["getSnapshot", "subscribe", "enterScene", "inspect", "collect", "useObject", "performAction", "save", "exportSave", "importSave", "reset"]) {
     assert.equal(typeof engine[method], "function", method);
@@ -121,7 +124,7 @@ test("scene transitions follow declared exits and return to the starting cabinet
   const returned = engine.enterScene("cabinet-forecourt");
   assert.equal(returned.accepted, true);
   assert.equal(returned.snapshot.currentSceneId, "cabinet-forecourt");
-  assert.deepEqual(returned.snapshot.visitedSceneIds, ["cabinet-forecourt", "machine-interior"]);
+  assert.deepEqual(plain(returned.snapshot.visitedSceneIds), ["cabinet-forecourt", "machine-interior"]);
 });
 
 test("inspection is limited to the current scene and retains canonical archive IDs", async () => {
@@ -130,7 +133,7 @@ test("inspection is limited to the current scene and retains canonical archive I
   assert.equal(engine.inspect("relay-plate").reason, "hotspot-not-in-current-scene");
   const opened = engine.performAction("photo-record");
   assert.equal(opened.accepted, true);
-  assert.deepEqual(opened.snapshot.viewedArchiveRecordIds, ["photo-02"]);
+  assert.deepEqual(plain(opened.snapshot.viewedArchiveRecordIds), ["photo-02"]);
   assert.equal(opened.snapshot.inventoryObjectIds.length, 0);
   const inspected = engine.inspect("cabinet-face");
   assert.equal(inspected.accepted, true);
@@ -145,12 +148,12 @@ test("collection is location-aware, idempotent and separate from archive record 
   assert.equal(notHere.reason, "object-not-available-in-current-scene");
   const first = engine.collect("carbon-slip");
   assert.equal(first.accepted, true);
-  assert.deepEqual(first.snapshot.inventoryObjectIds, ["carbon-slip"]);
+  assert.deepEqual(plain(first.snapshot.inventoryObjectIds), ["carbon-slip"]);
   const repeated = engine.collect("carbon-slip");
   assert.equal(repeated.accepted, true);
   assert.equal(repeated.result.alreadyCollected, true);
   assert.equal(repeated.snapshot.inventoryObjectIds.length, 1);
-  assert.deepEqual(repeated.snapshot.viewedArchiveRecordIds, []);
+  assert.deepEqual(plain(repeated.snapshot.viewedArchiveRecordIds), []);
 });
 
 test("object use checks inventory and the target use contract", async () => {
@@ -167,7 +170,7 @@ test("object use checks inventory and the target use contract", async () => {
   const used = engine.useObject("carbon-slip", "paper-slot");
   assert.equal(used.accepted, true);
   assert.equal(used.snapshot.flags["paper-seated"], true);
-  assert.deepEqual(used.snapshot.usedObjectTargets, [{ objectId: "carbon-slip", targetId: "paper-slot" }]);
+  assert.deepEqual(plain(used.snapshot.usedObjectTargets), [{ objectId: "carbon-slip", targetId: "paper-slot" }]);
 });
 
 test("ordered quest progression requires all three deterministic conditions", async () => {
@@ -183,7 +186,7 @@ test("ordered quest progression requires all three deterministic conditions", as
   const snapshot = engine.getSnapshot();
   progress = snapshot.questProgress["three-marks"];
   assert.equal(progress.status, "ready");
-  assert.deepEqual(progress.completedStageIds, ["alignment"]);
+  assert.deepEqual(plain(progress.completedStageIds), ["alignment"]);
   assert.ok(!snapshot.inventoryObjectIds.includes("rubbing"), "conditions alone do not grant the reward");
   const compared = engine.performAction("compare-marks");
   assert.equal(compared.accepted, true);
@@ -231,7 +234,7 @@ test("snapshots are detached copies and cannot mutate private engine state", asy
   const snapshot = engine.getSnapshot();
   snapshot.inventoryObjectIds.push("forged-object");
   snapshot.currentScene.title = "Overwritten";
-  assert.deepEqual(engine.getSnapshot().inventoryObjectIds, []);
+  assert.deepEqual(plain(engine.getSnapshot().inventoryObjectIds), []);
   assert.equal(engine.getSnapshot().currentScene.title, "Cabinet Forecourt");
 });
 
