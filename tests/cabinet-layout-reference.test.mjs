@@ -100,8 +100,10 @@ test("the measured game-action bank geometry is implemented inside the shared ca
   assert.ok(bankMatch, "the secondary action bank must exist in the original cabinet DOM");
   const bank = bankMatch[0];
   const container = cssRule(css, "#game-action-buttons");
-  near(px(container, "left"), 0, 0.01, "game-action bank left");
-  near(px(container, "top"), 0, 0.01, "game-action bank top");
+  assert.match(container, /(?:^|\\n)\\s*left:\\s*0(?:px)?\\s*;/,
+    "game-action bank left must be zero on the shared machine canvas");
+  assert.match(container, /(?:^|\\n)\\s*top:\\s*0(?:px)?\\s*;/,
+    "game-action bank top must be zero on the shared machine canvas");
   near(px(container, "width"), 904, 0.01, "game-action bank canvas width");
   near(px(container, "height"), 1656, 0.01, "game-action bank canvas height");
 
