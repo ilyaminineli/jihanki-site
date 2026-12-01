@@ -10,9 +10,8 @@ async function readProjectFile(relativePath) {
 
 async function collectModuleGraph(relativePath, visited = new Set()) {
   const fileUrl = new URL(relativePath, root);
-  const key = fileUrl.href;
-  if (visited.has(key)) return "";
-  visited.add(key);
+  if (visited.has(fileUrl.href)) return "";
+  visited.add(fileUrl.href);
 
   const source = await readFile(fileUrl, "utf8");
   const imports = [
@@ -23,11 +22,26 @@ async function collectModuleGraph(relativePath, visited = new Set()) {
     const specifier = match[1];
     if (!specifier.startsWith(".")) continue;
     const dependencyUrl = new URL(specifier, fileUrl);
-    const dependencyPath = new URL(dependencyUrl.pathname, "file:///");
-    const relative = dependencyPath.pathname.replace(/^\//, "");
+    const relative = dependencyUrl.pathname.replace(/^\//, "");
     dependencies.push(await collectModuleGraph(relative, visited));
   }
   return [source, ...dependencies].join("\n");
+}
+
+async function readLegacyGamePage() {
+  try {
+    return await readProjectFile("game.html");
+  } catch (error) {
+    if (error && error.code === "ENOENT") return null;
+    throw error;
+  }
+}
+
+async function integratedGameModules() {
+  const html = await readProjectFile("index.html");
+  const moduleTag = html.match(/<script\b(?=[^>]*type=["']module["'])(?=[^>]*src=["']([^"']+)["'])[^>]*>/i);
+  assert.ok(moduleTag, "index.html must load the integrated game module from the machine application");
+  return collectModuleGraph(moduleTag[1].replace(/^\.\//, ""));
 }
 
 test("the canonical index entry preserves the original physical JIHANKI cabinet", async () => {
@@ -48,9 +62,8 @@ test("the canonical index entry preserves the original physical JIHANKI cabinet"
   assert.equal(selectorCount, 8, "all eight existing physical selectors must remain available");
 });
 
-test("gameplay does not navigate away into a standalone page, iframe or replacement shell (P0)", async () => {
+test("index.html does not launch a separate game application (P0)", async () => {
   const html = await readProjectFile("index.html");
-  const serviceWorker = await readProjectFile("sw.js");
 
   assert.doesNotMatch(
     html,
@@ -61,27 +74,40 @@ test("gameplay does not navigate away into a standalone page, iframe or replacem
   assert.doesNotMatch(
     html,
     /class=["'][^"']*(?:game-shell|game-page|game-header|game-footer)[^"']*["']/i,
-    "P0: the original page must not be replaced by a game-only shell"
-  );
-  assert.doesNotMatch(
-    serviceWorker,
-    /["'][./]*game\.html["']/i,
-    "the offline application shell must not precache a separate playable game page"
+    "P0: index.html must not contain a replacement game shell"
   );
 });
 
-test("the game renderer mounts in the existing CRT and uses the physical machine controls", async () => {
-  const html = await readProjectFile("index.html");
-  const moduleTag = html.match(/<script\b(?=[^>]*type=["']module["'])(?=[^>]*src=["']([^"']+)["'])[^>]*>/i);
-  assert.ok(moduleTag, "index.html must load the integrated game module from the machine application");
-  const entryPath = moduleTag[1].replace(/^\.\//, "");
-  const gameModules = await collectModuleGraph(entryPath);
+test("game.html is not retained as a separately playable application (P0)", async () => {
+  const html = await readLegacyGamePage();
+  if (html === null) return;
+
+  assert.doesNotMatch(html, /class=["'][^"']*game-page[^"']*["']/i);
+  assert.doesNotMatch(html, /class=["'][^"']*game-shell[^"']*["']/i);
+  assert.doesNotMatch(html, /id="game-interface"/i);
+  assert.doesNotMatch(html, /id="begin-game"/i);
+  assert.doesNotMatch(html, /src=["'][^"']*js\/game\/app\.mjs["']/i);
+});
+
+test("the offline application shell does not precache a separate game page or game-only stylesheet (P0)", async () => {
+  const serviceWorker = await readProjectFile("sw.js");
+
+  assert.doesNotMatch(serviceWorker, /["'][./]*game\.html["']/i);
+  assert.doesNotMatch(serviceWorker, /["'][./]*css\/game\.css["']/i);
+});
+
+test("the game renderer mounts in the existing CRT content surface", async () => {
+  const gameModules = await integratedGameModules();
 
   assert.match(
     gameModules,
     /(?:#screen-content|screen-content)/,
     "game rendering must target the existing CRT content surface"
   );
+});
+
+test("the integrated renderer reuses the eight selectors, coin, HOME and pickup controls", async () => {
+  const gameModules = await integratedGameModules();
 
   for (const control of ["coin-button", "home-button", "memory-button"]) {
     assert.ok(
@@ -93,11 +119,6 @@ test("the game renderer mounts in the existing CRT and uses the physical machine
     gameModules,
     /\.product|#products|data-category/,
     "the integrated game module must bind the existing selector bank"
-  );
-  assert.doesNotMatch(
-    gameModules,
-    /(?:window\.)?location\.(?:href|assign|replace)|window\.open\s*\(/,
-    "game transitions must be machine-state changes, not browser navigation"
   );
 });
 
@@ -115,4 +136,14 @@ test("the archive and machine runtime remain loaded by the canonical entry point
   ]) {
     assert.ok(html.includes(required), "the original application must continue loading " + required);
   }
+});
+
+test("game-world transitions do not use browser navigation", async () => {
+  const gameModules = await integratedGameModules();
+
+  assert.doesNotMatch(
+    gameModules,
+    /(?:window\.)?location\.(?:href|assign|replace)|window\.open\s*\(/,
+    "scene transitions must be machine-state changes, not browser navigation"
+  );
 });
