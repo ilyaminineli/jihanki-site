@@ -80,7 +80,7 @@ test("game page boots from the canonical archive and completes the current three
     assert.ok(!beforeListening.usedSpotIds.includes("slip-slot"), "seating the slip is optional, not a quest condition");
 
     clickSpot(browser, "return-pipe");
-    assert.match(ui["interaction-message"].textContent, /three pulses/i);
+    assert.match(ui["interaction-message"].textContent, /three soft pulses/i);
     const afterListening = JSON.parse(storage.getItem("jihanki.game.save.v1"));
     assert.ok(afterListening.heardSpotIds.includes("return-pipe"));
 
