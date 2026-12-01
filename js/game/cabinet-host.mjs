@@ -426,32 +426,20 @@ if (pickupButton) {
   pickupButton.addEventListener("click", event => {
     if (!gameMode || !gameViewDisplayed || machineInMaintenance()) return;
     const machineState = window.JIHANKI_MACHINE?.getState?.();
-    if (machineState?.purchasePending || machineState?.transaction?.status === "pending") {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.sfx("button");
-      announce("AN ARCHIVE TRANSACTION IS STILL IN PROGRESS. THE GAME DELIVERY WILL REMAIN AT THE SHUTTER UNTIL IT FINISHES.");
-      return;
-    }
+    if (machineState?.purchasePending || machineState?.transaction?.status === "pending") return;
     const data = snapshot();
     const sceneId = data.machineDisplay.sceneId;
+    if (sceneId !== "cabinet-forecourt") return;
+    const held = (data.inventory || []).some(item => item.id === "obj-carbon-slip");
+    if (held) return;
+    const spot = (data.machineDisplay.hotspots || []).find(item => item.id === "pickup-tray");
+    if (!spot || !pendingGameDelivery(data)) return;
+
+    // Only consume the physical pickup event after every archive, service and game
+    // guard proves that the Carbon Slip is the item actually waiting at the shutter.
     event.preventDefault();
     event.stopImmediatePropagation();
     if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.sfx("button");
-    if (sceneId !== "cabinet-forecourt") {
-      announce("NO GAME DELIVERY IS WAITING AT THE SHUTTER IN THIS MACHINE STATE. RETURN TO THE FORECOURT OR OPEN AN ARCHIVE CATEGORY.");
-      return;
-    }
-    const held = (data.inventory || []).some(item => item.id === "obj-carbon-slip");
-    if (held) {
-      announce("THE CARBON SLIP HAS ALREADY BEEN RETRIEVED. NO SECOND GAME ITEM IS WAITING AT PICKUP.");
-      return;
-    }
-    const spot = (data.machineDisplay.hotspots || []).find(item => item.id === "pickup-tray");
-    if (!spot || !pendingGameDelivery(data)) {
-      announce("NO GAME DELIVERY IS CURRENTLY PENDING.");
-      return;
-    }
     const result = engine.performAction("pickup-tray");
     if (result.accepted && !result.result?.alreadyCollected) {
       notice = spot.response || "CARBON SLIP RETRIEVED.";
