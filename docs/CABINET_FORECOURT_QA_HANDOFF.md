@@ -4,7 +4,7 @@
 **Status:** **READY WITH KNOWN LIMITATIONS**  
 **Branch:** `docs/art-game-direction-and-milestones`  
 **QA-tested source/test commit:** `af3b46a614ac9ac678dbfa15b7cc59f897268c35`  
-**Latest branch head before this handoff update:** `677de93e18db269025cceb06a4b0671386317025`  
+**Latest branch head before this handoff update:** `11f12eb514d6584b85cd4776ab52ea306f93743d`  
 **Canonical application:** `index.html`  
 **PR #18:** open/draft; no merge or deployment by QA.
 
@@ -19,7 +19,7 @@ The automated machine-host and game-action-bank QA gates pass. The latest QA bas
 - 0 skipped
 
 Archive validator #1303 (ID `46687387123`) passed on `af3b46a`. Archive validator #1304 (ID `46687969631`) passed on documentation head `9b898e3`; archive validator #1309 (ID `46689430326`) passed on the latest documentation head `802d106`.
-Archive validator #1310 (ID `46689654830`) passed on report head `024c1a8`; #1311 (ID `46689665817`) passed on role-handoff head `bb8bf62`; and #1312 (ID `46689805200`) passed on the latest agent-handoff head `c7a13e6`.
+Archive validator #1310 (ID `46689654830`) passed on report head `024c1a8`; #1311 (ID `46689665817`) passed on role-handoff head `bb8bf62`; and #1312 (ID `46689805200`) passed on the latest agent-handoff head `c7a13e6`. Archive validator #1313 (ID `46690141561`) passed on `677de93`; #1314 (ID `46690240345`) passed on `3693ef1`; #1315 (ID `46690256620`) passed on `d4b55e2`; and #1316 (ID `46690465442`) passed on `11f12eb`.
 
 Changes after QA baseline #93 were QA-owned documentation and handoff updates only. Runtime and QA test source remained unchanged after the tested commit.
 
@@ -132,7 +132,7 @@ Prioritize:
 
 - Shared branch remains `docs/art-game-direction-and-milestones`.
 - PR #18 remains open/draft.
-- Branch comparison at report preparation: 161 ahead, 2 behind `main`.
+- Branch comparison at report preparation: 164 ahead, 2 behind `main`.
 - No merge, deploy, reset, force-push or main history repair was performed by QA.
 - The previously disclosed two accidental QA-only commits on `main` remain owner-controlled; QA has not rewritten or reverted them.
 
