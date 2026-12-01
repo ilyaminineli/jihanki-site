@@ -1,39 +1,27 @@
 # JIHANKI — Current QA Report
 
-**Date:** 1 December 2026  
+**Date:** 2 December 2026  
 **Role:** QA Engineer  
 **Status:** **AUTOMATED REGRESSION PASS; INTEGRATED BROWSER ACCEPTANCE PENDING**  
 **Repository:** `ilyaminineli/jihanki-site`  
 **Locked branch:** `game-design` only  
-**QA continuation starting HEAD:** `17d68c26de2f6939cee038913d96bfb8a6d4dc58`  
-**Latest inspected source HEAD before this report update:** `95876aceb51e0f154372ef2df24359e9cd61a94d`  
+**QA continuation starting HEAD:** `595e906ab33365f901181ec77fb2eb8b9714b76c`  
+**Latest inspected source HEAD before this report update:** `453f9ffa4d654e49b645a01691b12945cccf874b`  
 **Canonical player-facing application:** `index.html`; game host inside `#screen-content`  
 **Local checkout:** unavailable. This pass used remote GitHub source inspection and branch-targeted commits; no local `git status` is claimed.  
 **Release state:** no merge or deployment performed by QA.
 
 ## 1. Current QA outcome
 
-The latest completed QA baseline before this report update is **run #154**, ID `46732669654`, at `95876aceb51e0f154372ef2df24359e9cd61a94d`: **89 passed, 0 failed, 0 skipped, 0 TODO**. The run includes the refreshed QA handoff and playtest guide. The preceding QA baseline runs also passed:
+The latest verified QA baseline for the focused sound-dispatch change is **run ID `46746210207`**, at commit `162ae890eee72050f83bbe4b02109b3012df3047`: **90 tests, 90 passed, 0 failed, 0 cancelled, 0 skipped, 0 TODO**. The Actions job `Browser-state and archive regression tests` completed successfully. The new test is subtest 90, **“cabinet host emits exactly one button cue only for accepted flagged operate hotspots.”** The workflow command is `node --test tests/*.test.mjs` on Node.js 22.
 
-- Run #153, ID `46732492268`, at `b6a447f2aa34288d3d4e3db888c01d1ea13e0631`: **89/89**.
-- Run #152, ID `46732490856`, at `b60a10d923eb6d3843e2f92a4b1c8ea29e94361b`: **89/89**.
-- Run #151, ID `46732213246`, at `7a19f9c0b005f15d8105bed8f918fdadaedf4575`: **89/89**.
-- Run #149, ID `46732001479`, at `f4df04a0cb84f0d21264531835a75be416b62f02`: **89/89**, including the exact Systems event vocabulary and sound-map cue assertions.
-- Run #144, ID `46731377174`, at `38698bc1e78be6f02122eb7f72fb795c706145aa`: **89/89**.
-- Run #143, ID `46731350801`, at `04bdab2c70009bb80099974e4aa22a41aa82f045`: **89/89**.
-
-The workflow executes `node --test tests/*.test.mjs` on Node.js 22. These are GitHub Actions source/regression results; they are not real-browser or device acceptance.
+The tested commit `162ae...` is an ancestor of the currently inspected branch HEAD `453f9ffa4d654e49b645a01691b12945cccf874b`; the only intervening commit changes the Web Developer handoff. Thus the QA source/test files at the current branch tip match the verified test commit. These GitHub Actions results do not constitute real-browser or device acceptance. This environment had no local checkout, so QA did not run the Node command locally.
 
 ### Archive validator result
 
-The latest archive validator, run #1394 / ID `46732669642` at `95876aceb51e0f154372ef2df24359e9cd61a94d`, failed in archive/reference integrity. The same two links also failed on preceding recent heads (runs #1393 / `46732492318`, #1391 / `46732213201` and #1389 / `46732001456`). JavaScript syntax, game-world/game-state validation and interface hierarchy/shell geometry passed before the archive/reference step failed. Media-manifest validation was skipped.
+Archive/reference validator run ID `46746210181` at the same tested commit `162ae890eee72050f83bbe4b02109b3012df3047` completed successfully. All steps passed: JavaScript syntax, Cabinet Forecourt world/game-state tests, interface hierarchy/shell geometry, archive/relationship/local-asset integrity and media-manifest validation. The logs confirm **361 runtime archive records** and a current media manifest of **341 assets**.
 
-The failure reported two unresolved relative documentation links, both outside QA ownership:
-
-- `docs/design/research/LIMINAL_ART_GAME_REFERENCE_STUDY.md:279` points to `../implementation/owner-correction-briefs/README.md`, which does not resolve from `docs/design/research/`.
-- `docs/design/templates/ART_GAME_MECHANIC_DESIGN_TEMPLATE.md:71` points to the same unresolved target from `docs/design/templates/`.
-
-These are Game Designer-owned documentation paths. QA has not edited them. Route the link repairs to the Game Designer and Integration Coordinator; do not treat the archive validator as green while these remain unresolved.
+This supersedes the earlier archive failures recorded in runs #1389–#1394. The two Design-owned relative documentation links were repaired in Design commits `fb3501cb14d214773098e763d9d17eb9d3495e73` and `f7ef9ce3a97c2fed348abc281aa59f64fba26a54`. The older failure details below are retained only as historical evidence; they are not the current archive-validation status.
 
 ## 2. QA-owned changes in this continuation
 
@@ -41,7 +29,7 @@ These are Game Designer-owned documentation paths. QA has not edited them. Route
 |---|---|
 | `tests/cabinet-host-interaction.test.mjs` | Verifies the eight icon-only controls in Forecourt and Return Channel: complete native accessible names and title text, decorative non-focusable SVGs, and no microtext. |
 | `tests/game-action-bank-handoff.test.mjs` | Verifies eight icon slots, all 13 glyph templates, all 16 scene-specific accessible names and glyph references, plus compact CRT scene/panel disclosure contracts. |
-| `tests/soundscape-handoff.test.mjs` | Verifies the exact Systems event vocabulary, the object/operation payloads, matching sound-map cues, direct host-result dispatch contract and actual engine source emission. |
+| `tests/soundscape-handoff.test.mjs` | Verifies the exact Systems event vocabulary, object/operation payloads, matching sound-map cues and engine source emission; the 2 December continuation adds direct execution of production `performHotspot()` with exact sound-call assertions for accepted/rejected, flagged/unflagged and operate/non-operate cases. |
 | `.github/workflows/qa-baseline.yml` | Watches `docs/**` and `css/crt-game.css` for both push and pull-request events, as well as existing runtime/test paths. |
 
 Relevant QA commits:
@@ -51,7 +39,19 @@ Relevant QA commits:
 - `04bdab2c70009bb80099974e4aa22a41aa82f045` — compact CRT and panel disclosure assertions.
 - `38698bc1e78be6f02122eb7f72fb795c706145aa` — add `css/crt-game.css` to both workflow path-filter groups.
 - `f4df04a0cb84f0d21264531835a75be416b62f02` — assert Systems `object-collected` and `machine-operated` event names and sound-map cue mapping.
+- `47c19329d2b7c0976212183c38f7f2c841409b2d` — add focused accepted-operation cue call-count regression.
+- `162ae890eee72050f83bbe4b02109b3012df3047` — correct the production-function extraction boundary; this exact commit passed QA run `46746210207` (90/90).
 - Earlier workflow docs-path correction: `005d6724c2e3d243a48192b6630d35d6ba3bc7c8`.
+
+
+
+### JH-QA-003 — focused sound dispatch coverage (2 December 2026)
+
+- **Task / feature:** JH-QA-003 / JH-FTR-016. Related owner correction review: JH-UI-001 C1–C5; C1–C4 remain IN_PROGRESS and C5 remains BLOCKED. No correction item was marked SOLVED.
+- **Visitor access path:** `index.html` → original cabinet → `#screen-content` → Return Channel → `cooling-switch` hotspot. `js/game/cabinet-host.mjs` `performHotspot()` calls `engine.performAction(spotId)` and dispatches `JIHANKI_AUDIO.sfx("button")` only after an accepted result when `spot.action === "operate"` and `spot.flagId` is truthy.
+- **QA addition:** `tests/soundscape-handoff.test.mjs` executes the production `performHotspot()` function with isolated engine/audio stubs. The test is **not player-facing**; no visitor control, DOM ID, handler or runtime API was added or changed.
+- **Commit sequence:** initial test `47c19329d2b7c0976212183c38f7f2c841409b2d`; function-boundary correction `162ae890eee72050f83bbe4b02109b3012df3047`. Intervening Web-owned handoff commits `cb8fb4f81a3b07e1770747a699be1a897bf98eaa` and `453f9ffa4d654e49b645a01691b12945cccf874b` were preserved; QA did not modify Web-owned paths.
+- **Verification:** QA Actions run `46746210207` — 90/90 passed at `162ae...`; archive validator run `46746210181` — all stages passed at `162ae...`. No local checkout/test run was available. No browser/device, screen-reader or audible playback session was performed.
 
 ## 3. Integrated architecture and controls
 
@@ -63,7 +63,7 @@ The current scene/panel layout uses a 78px stage, a collapsed READ ORIENTATION d
 
 ## 4. Owner-correction status
 
-The owner-correction index was reviewed; the only indexed applicable brief is **JH-UI-001 — Machine Mode, HOME Lifecycle and CRT Integration**. The latest per-item ledger read in this pass records:
+The owner-correction index and the full applicable **JH-UI-001 — Machine Mode, HOME Lifecycle and CRT Integration** brief were reviewed. Its original correction ledger remains authoritative; the latest recorded per-item states are:
 
 | Item | Status | QA interpretation |
 |---|---|---|
@@ -79,7 +79,7 @@ No correction is marked SOLVED by QA. The original brief remains the sole resolu
 
 The visitor Field Impression form is now present in the game-local Field Notebook as a collapsed interpretive composer, with a 500-character limit. The current host stores it in the game-owned save/notebook model; it is not canonical Notes and does not mutate archive records, collection, receipts, credits or stock. This is an implementation fact, **not** the project owner's decision to include the feature in the frozen slice. `JH-OWN-001` remains blocked pending an explicit implement/defer decision. QA must not describe the composer as approved scope until that decision is recorded.
 
-The previous sound-map/source mismatch has been reconciled: the accepted flagged machine operation maps to `machine-operated` / one `button` cue; first accepted Carbon Slip pickup maps to `object-collected` / `takeOff` then `pickupClose`. The updated QA sound test verifies those exact names and payloads. Real audible playback, balance, shared mute persistence and the one-shot mute tail still require a real browser/audio device.
+The Sound Designer's map and active host agree: an accepted flagged `operate` hotspot emits one `button` cue; first accepted Carbon Slip pickup maps to `object-collected` / `takeOff` then `pickupClose`. The QA test checks the event vocabulary and map, and directly executes production `performHotspot()` across four cases: accepted flagged operate (one cue), rejected operate (no cue), accepted unflagged operate (no cue), and accepted flagged inspect (no cue). It also asserts the cue follows the accepted engine result. QA run `46746210207` passed all 90 tests. This is deterministic source-level regression only. Real audible output, balance, mute persistence and the in-progress one-shot tail still require a real browser/audio device.
 
 ## 6. Verification not performed
 
@@ -98,13 +98,15 @@ No real-browser session, representative desktop/mobile viewport capture, physica
 
 All QA writes in this continuation explicitly targeted `game-design`. No other branch was created or written; no merge, deployment, force-push, reset or history rewrite was performed. QA-owned edits were confined to `tests/`, `.github/workflows/qa-baseline.yml`, this report, the playtest guide and the QA role handoff.
 
-PR #18 is currently reported by the repository connector as **closed, unmerged**. Older Work Board and handoff entries still say open/draft; that contradiction is coordinator-owned. The Work Board also still contains stale QA task descriptions for the old doc-path filters and the earlier baseline. QA did not edit the Work Board, Feature Registry, owner-correction index or owner-correction ledger.
+PR #18 is currently reported by the repository connector as **closed, unmerged**; older metadata conflicts remain coordinator-owned. The Integration Coordinator owns the Work Board and Feature Registry; QA did not edit either, the owner-correction index or the original JH-UI-001 ledger. JH-QA-003 is the assigned QA task for this continuation.
 
-**QA conclusion:** the latest completed integrated baseline is 89/89 at `38698bc1`; the newer sound-contract assertion commit is awaiting its own CI result. Automated regression coverage is substantially updated, but browser/device acceptance remains outstanding. This is not an overall game release approval.
+**QA conclusion:** the focused sound-dispatch regression passed within QA run `46746210207` (90/90), and archive/reference validation passed run `46746210181`. Both are tied to `162ae...`; the current branch tip `453f...` contains only an intervening Web handoff update. Integrated browser/device, accessibility and audible-playback acceptance remain outstanding. This is not an overall game release approval.
 
 ---
 
-## Historical QA stabilization snapshot — superseded by the current status
+## Historical QA stabilization snapshot — superseded by the 2 December 2026 continuation
+
+The active status, 90/90 QA run and fully green archive validation are recorded above. Historical entries below may mention earlier link failures and older run IDs; do not treat them as current evidence.
 
 **Date:** 1 December 2026  
 **Role:** QA Engineer  
