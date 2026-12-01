@@ -1,17 +1,85 @@
 # QA Engineer — Current Handoff
 
-**Current status:** Automated QA baseline **89/89 passed** at the latest completed documented branch snapshot; current integrated browser/device acceptance remains **owner-test-needed / incomplete**. Not a release sign-off.
+**Current status:** JH-QA-003 focused sound-dispatch regression is implemented and verified by GitHub Actions (**90/90 passed** at `162ae890eee72050f83bbe4b02109b3012df3047`). Archive/reference validation also passed all stages at that commit. Integrated browser/device, screen-reader and audible-playback acceptance remains **owner-test-needed / incomplete**. Not a release sign-off.
 **Repository:** `ilyaminineli/jihanki-site`
 **Locked branch:** `game-design` only
-**First branch HEAD inspected in this continuation:** `5488d869dfc4f49c1e05788f5860d957f2ebd55d`
-**Latest shared HEAD inspected before this handoff update:** `b6a447f2aa34288d3d4e3db888c01d1ea13e0631`
-**Canonical player-facing application:** `index.html`; game CRT host: `#screen-content`
-**Local checkout:** unavailable; no local `git status` or local test execution is claimed.
-**QA baseline latest verified:** run #151, ID `46732213246`, commit `7a19f9c0b005f15d8105bed8f918fdadaedf4575` — 89 passed, 0 failed, 0 skipped, 0 TODO.
-**Archive validator latest verified:** run #1391, ID `46732213201`, same commit — failed at archive/reference integrity on the two Design-owned relative links described below; preceding syntax, game-state and interface-geometry steps passed.
-**PR context:** PR #18 is reported by the repository connector as closed and unmerged. Older Board/handoffs disagree; Integration Coordinator owns the reconciliation.
+**First branch HEAD inspected in this continuation:** `595e906ab33365f901181ec77fb2eb8b9714b76c`
+**Latest shared HEAD inspected before this handoff update:** `2086a41039a8279b9a0249109c72255bac51dfcb`
+**Last QA-tested source/test commit:** `162ae890eee72050f83bbe4b02109b3012df3047`
+**QA baseline:** Actions run ID `46746210207` — 90 tests, 90 passed, 0 failed, 0 cancelled, 0 skipped, 0 TODO.
+**Archive/reference validation:** Actions run ID `46746210181` on the same commit — all stages passed; 361 records / 341 assets.
+**QA report refresh:** commit `111c919133468152ddf74c427d493a8af05cd88a`.
+**Playtest guide refresh:** commit `2086a41039a8279b9a0249109c72255bac51dfcb`.
+**Canonical player-facing application:** `index.html`; game CRT host: `#screen-content`.
+**Local checkout:** unavailable; no local `git status` or local test execution is claimed. Tests were run by GitHub Actions, not locally.
+**PR context:** PR #18 is reported by the repository connector as closed and unmerged. The Integration Coordinator owns reconciliation of older conflicting metadata.
 
-## Current continuation — 1 December 2026
+## Current continuation — 2 December 2026
+
+### Assigned task and scope
+
+- **Task:** JH-QA-003 — QA evidence refresh and focused audio-host assertion.
+- **Feature:** JH-FTR-016 — Shared machine audio.
+- **Related owner-correction brief:** JH-UI-001 — Machine Mode, HOME Lifecycle and CRT Integration; QA reviewed the index and the complete originating brief. C1–C4 remain IN_PROGRESS; C5 remains BLOCKED. No correction item was marked SOLVED.
+- **Allowed paths:** `tests/soundscape-handoff.test.mjs`, `.github/workflows/qa-baseline.yml` only if a new workflow defect is found, `docs/qa/CABINET_FORECOURT_QA_REPORT.md`, `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`, and this role handoff. Only the test and the two QA documents plus this handoff were changed. The workflow required no change.
+- The Integration Coordinator alone owns `docs/agents/WORK_BOARD.md` and `docs/agents/FEATURE_REGISTRY.md`; neither was edited. The original JH-UI-001 ledger and its index were not edited.
+
+### Current production path and QA implementation
+
+The tested visitor path is the existing machine-hosted route: `index.html` → original cabinet → `#screen-content` → Return Channel → authored `cooling-switch` hotspot. The active production handler is `performHotspot(spotId)` in `js/game/cabinet-host.mjs`:
+
+1. It locates the hotspot in the current engine snapshot.
+2. It calls `engine.performAction(spotId)`.
+3. It returns without sound if the action is rejected.
+4. It dispatches exactly one `window.JIHANKI_AUDIO.sfx("button")` only after acceptance and only when `spot.action === "operate"` and `spot.flagId` is truthy.
+
+The QA regression in `tests/soundscape-handoff.test.mjs` extracts and executes that production function using isolated engine/audio stubs. It verifies: accepted flagged `operate` → one button cue; rejected `operate` → zero; accepted unflagged `operate` → zero; accepted flagged non-`operate` → zero; and the cue occurs after the engine command. The extraction is guarded by stable function-boundary markers so a refactor that changes the boundary fails visibly rather than silently testing a substitute implementation.
+
+**Visitor accessibility and control declaration:** QA added no player-facing control, DOM ID, selector, action name, accessible label, handler, API, coordinate or responsive rule. The existing `cooling-switch` hotspot is authored in the Return Channel world data, is available only while that scene is rendered in the CRT, and uses its authored label “Operate the cooling relay”. The new automated test is **not player-facing**. No runtime implementation was changed.
+
+### QA-owned commits
+
+- `47c19329d2b7c0976212183c38f7f2c841409b2d` — `qa: assert accepted operation cue dispatch`; added the focused call-count regression.
+- `162ae890eee72050f83bbe4b02109b3012df3047` — `qa: fix host test function boundary`; corrected the newline delimiter used to extract production `performHotspot()`. This is the exact source/test commit verified by the Actions runs below.
+- `111c919133468152ddf74c427d493a8af05cd88a` — refreshed `docs/qa/CABINET_FORECOURT_QA_REPORT.md` with current automated/archive evidence and the regression details.
+- `2086a41039a8279b9a0249109c72255bac51dfcb` — refreshed `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md` with verified run IDs, archive status and manual audio checks.
+
+Other agents' concurrent work was preserved. Web handoff commits `cb8fb4f81a3b07e1770747a699be1a897bf98eaa` and `453f9ffa4d654e49b645a01691b12945cccf874b` changed only Web-owned handoff material between QA commits; QA did not modify those files.
+
+### Verification performed
+
+| Check | Exact evidence | Result |
+|---|---|---|
+| QA regression baseline | Actions run ID `46746210207`, tested commit `162ae890eee72050f83bbe4b02109b3012df3047` | **90 tests passed; 0 failed, 0 cancelled, 0 skipped, 0 TODO.** New sound-dispatch test is subtest 90. |
+| Archive/reference validator | Actions run ID `46746210181`, same tested commit | **Success.** JavaScript syntax, world/game-state tests, interface hierarchy/shell geometry, archive/relationships/local assets and media manifest all passed; 361 records and 341 assets. |
+| Workflow command | QA job log | `node --test tests/*.test.mjs`, Node.js 22; executed by GitHub Actions. |
+| Branch/source inspection | GitHub remote compare and commit inspection | `game-design` existed and was the only write target; test commit and later documentation-only commits were preserved. |
+
+The QA run and archive validator are tied to `162ae...`. The then-current shared branch tip before this handoff update was `2086a...`; intervening changes were handoff/documentation-only. No local checkout was available, so no local `git status` or local test execution is claimed.
+
+### Remaining acceptance and dependencies
+
+- **JH-UI-001 C1 — IN_PROGRESS:** real-browser HOME/Escape guards, game-save preservation and PHOTO re-entry remain untested.
+- **C2 — IN_PROGRESS:** visual pictogram clarity, keyboard traversal, touch response and screen-reader announcement remain untested.
+- **C3 — IN_PROGRESS:** desktop/mobile CRT contrast and readability screenshots remain untested.
+- **C4 — IN_PROGRESS:** compact CRT exists, but the public machine-owned dialog adapter/close/return/focus contract from Systems JH-SYS-003 and browser verification remain outstanding.
+- **C5 — BLOCKED:** integrated acceptance depends on C1–C4 and recorded browser/device evidence.
+- **JH-OWN-001 remains BLOCKED:** project-owner decision required on whether the implemented optional Field Impression composer is included in the frozen slice or deferred. Its presence in source is not scope approval.
+- **JH-OWN-002 remains owner-test-needed:** project owner must perform and record integrated browser/device acceptance using the refreshed playtest guide.
+- **Sound acceptance remains incomplete:** Sound Designer / owner must audition actual playback, balance, shared mute persistence and the already-playing one-shot mute tail on a real browser/audio device. The regression verifies call counts and ordering, not audible output.
+
+### Next concrete QA work
+
+1. Re-check new commits and Actions on `game-design` before claiming any subsequent exact-HEAD baseline. The refreshed report/guide/handoff are documentation changes and must not be mistaken for a new runtime acceptance.
+2. When the Systems-owned dialog adapter decision is integrated, add or update only QA-owned assertions for its agreed public contract; do not edit machine/System/Web runtime.
+3. Join the independent desktop/mobile, keyboard/touch and screen-reader regression pass after a browser/device environment and evidence are available.
+4. Keep JH-UI-001 correction statuses unchanged until the original brief has exact implementation, automated and applicable browser/device evidence. Do not update the Work Board or Feature Registry; send coordinator the completed evidence for alignment.
+
+**Continuation rule:** JH-QA-003's focused test and QA evidence refresh are committed and CI-verified. The overall integrated game is not signed off; browser/device, accessibility and physical-audio checks remain open.
+
+---
+
+## Previous continuation — 1 December 2026 (historical snapshot)
 
 ### Assigned QA work and outcome
 
@@ -95,7 +163,7 @@ Sound map and source now agree on `object-collected` and `machine-operated`; QA 
 4. Keep JH-UI-001-C1–C4 IN_PROGRESS and C5 BLOCKED until evidence is recorded in the original brief.
 5. Keep JH-OWN-001 / Field Impression scope blocked until the project owner makes an explicit implement/defer decision.
 
-**Continuation rule:** this is the active QA snapshot. The earlier handoff is retained below as historical evidence only.
+**Historical note:** this 1 December handoff is retained as historical evidence. Its branch SHAs and test run IDs are superseded by the 2 December continuation above.
 
 ---
 
