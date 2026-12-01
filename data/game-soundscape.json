@@ -424,7 +424,10 @@
       "loadedByCanonicalIndex": false,
       "disposition": "The old app.mjs audio calls are not the active runtime. Current sound behaviour belongs to js/audio.js plus js/machine.js and js/game/cabinet-host.mjs."
     },
-    "nextIntegrationStep": "No new audio owner or audio event bus is required for the current slice. If the Web Developer chooses to add button feedback for accepted machine-operated hotspots, use the existing host subscription's event argument or the accepted performHotspot result and emit one JIHANKI_AUDIO.sfx('button') only for that action. Do not replay the selector or pickup control cue."
+    "nextIntegrationStep": "No new audio owner or audio event bus is required for the current slice. If the Web Developer chooses to add button feedback for accepted machine-operated hotspots, use the existing host subscription's event argument or the accepted performHotspot result and emit one JIHANKI_AUDIO.sfx('button') only for that action. Do not replay the selector or pickup control cue.",
+    "systemsEngineLoadedByIndex": true,
+    "gameRendererLoadedByIndex": true,
+    "engineSubscriptionUsesEventPayload": false
   },
   "integrationEvents": {
     "status": "proposed-contract-align-with-systems-engineer-before-wiring",
