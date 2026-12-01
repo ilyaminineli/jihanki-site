@@ -86,7 +86,7 @@ test("the existing eight archive selectors align with the supplied eight slot me
   }
 });
 
-test("the additional eight small-button measurements are preserved as reference geometry, not invented control mappings", async () => {
+test("the raw eight-button measurements remain separate from live CSS and DOM wiring", async () => {
   const reference = await readProjectFile("css/layout/jihanki_layout.css");
   const html = await readProjectFile("index.html");
 
@@ -103,12 +103,12 @@ test("the additional eight small-button measurements are preserved as reference 
     assert.equal(px(measured, "top"), rows[row], "button_" + index + " row");
   }
 
-  // The export gives these controls generic positional names only. It supplies
-  // no HTML IDs, category labels or semantic action mapping. Keep it out of the
-  // live cascade until the owner/Web Developer confirms what these controls are.
+  // This file is geometry-only. The semantic button_1…button_8 mapping lives in
+  // CABINET_FORECOURT_GAME_DESIGN.md; the separate runtime handoff test records
+  // that HTML/CSS/JS controls are not implemented yet. Do not load this raw export.
   for (const selectorId of ["video", "photo", "note", "yokai", "music", "sound", "text", "other"]) {
     assert.equal(reference.includes("#" + selectorId), false,
-      "generic button_" + "n" + " measurements must not invent a selector mapping");
+      "the raw measurement file must not redefine archive selector IDs");
   }
   assert.equal(reference.includes("data-category"), false,
     "the measurement export does not define archive categories");
