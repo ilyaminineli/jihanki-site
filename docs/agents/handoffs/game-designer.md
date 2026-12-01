@@ -2,7 +2,7 @@
 
 ## 0.2 Continuation update — compact CRT, shared QA and current branch state (1 December 2026)
 
-**Latest shared branch HEAD inspected before this handoff update:** `f4df04a0cb84f0d21264531835a75be416b62f02`. This HEAD includes the Game Designer correction/design updates, Web compact-panel host/CSS source, owner-ledger C4 status update, QA icon/accessible-name fixes, QA workflow trigger update, and Systems/Sound handoff updates. No other role's files were changed by Game Design.
+**Latest shared branch HEAD inspected before this handoff update:** `7a19f9c0b005f15d8105bed8f918fdadaedf4575`. This HEAD includes the Game Designer correction/design updates, Web compact-panel host/CSS source, owner-ledger C4 status update, QA icon/accessible-name fixes, QA workflow trigger update, and Systems/Sound handoff updates. No other role's files were changed by Game Design.
 
 **Current Game Designer commits**
 - `8c3dabad01f7f0fad075491866eb590fe3d9054f` — changed only `data/game/world.json`: corrected both physical-HOME orientation strings while preserving all scene/hotspot/object/quest IDs and the three quest conditions.
@@ -16,11 +16,11 @@
 - JH-UI-001-C4 is **IN_PROGRESS** in the original correction ledger, not SOLVED. The next requirement is a machine-owned public dialog adapter/API with clear ownership, open/close behavior, prior game scene/panel context and focus restoration, followed by browser/device acceptance. Game Design has documented the content placement contract; it does not own the machine API.
 
 **Current CI evidence**
-- Latest completed QA baseline inspected before this handoff update: GitHub Actions run `46731862060`, head `df5c6a35b26f0e47ac06ff33168a68c5785ab9cc`: **89 tests, 89 passed, 0 failed, 0 skipped, 0 TODO**. A newer QA run on the current branch tip `f4df04a0cb84f0d21264531835a75be416b62f02` was in progress at the time of this handoff refresh.
-- Archive/reference integrity runs on recent heads repeatedly fail on two relative links outside the files changed in this Game Designer continuation:
+- GitHub Actions run `46732213246`, branch HEAD `7a19f9c0b005f15d8105bed8f918fdadaedf4575`: **89 tests, 89 passed, 0 failed, 0 skipped, 0 TODO**. This run includes the refreshed QA report and is the latest completed QA baseline inspected for this handoff.
+- Archive/reference integrity run `46732213201` on the same HEAD failed on two relative links outside the files changed in this Game Designer continuation:
   - `docs/design/research/LIMINAL_ART_GAME_REFERENCE_STUDY.md:279` → `../implementation/owner-correction-briefs/README.md` (target does not exist);
   - `docs/design/templates/ART_GAME_MECHANIC_DESIGN_TEMPLATE.md:71` → the same unresolved relative target.
-  Report these to the relevant document owner / Integration Coordinator rather than editing unrelated files here. The latest archive-integrity run on the current branch tip was still in progress when this handoff was prepared.
+  Report these to the relevant document owner / Integration Coordinator rather than editing unrelated files here.
 - This role did not execute a local test or validator command and did not perform real-browser/device/screen-reader/unfamiliar-player acceptance. The CI result is external repository evidence, not a claim of manual testing.
 
 **Tracking boundary:** the owner-correction ledger remains C1 **IN_PROGRESS**, C2 **IN_PROGRESS**, C3 **IN_PROGRESS**, C4 **IN_PROGRESS**, C5 **BLOCKED**. JH-DES-002 remains **BLOCKED** on JH-OWN-001 (owner implement/defer decision for Field Impression). Work Board and Feature Registry remain Integration Coordinator-owned and were not edited.
