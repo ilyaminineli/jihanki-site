@@ -1,6 +1,6 @@
 /* Transparent hit areas for the eight existing round cabinet buttons.
    Coordinates come from css/layout/jihanki_layout.css on the 904 x 1656 canvas.
-   The machine artwork remains visible; these overlays add only scene labels and interaction. */
+   The machine artwork remains visible; these overlays add only restrained inline SVG action marks. */
 #game-action-buttons {
     position: absolute;
     left: 0;
@@ -31,28 +31,59 @@
     border: 1px solid transparent;
     border-radius: 50%;
     background: transparent;
-    color: var(--jhk-color-gray-235-a-8400);
+    color: var(--jhk-color-gray-235-a-8200);
     font-family: var(--jhk-font-mono);
-    font-size: 6px;
+    font-size: 0;
     font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: .01em;
+    line-height: 0;
+    letter-spacing: 0;
     text-align: center;
     text-transform: uppercase;
-    text-shadow: 0 1px 2px var(--jhk-color-gray-0-a-9400);
-    overflow-wrap: anywhere;
+    text-shadow: none;
+    overflow-wrap: normal;
     cursor: pointer;
     pointer-events: auto;
     touch-action: manipulation;
 }
 
-.game-action-button:hover,
+.game-action-button:hover {
+    border-color: var(--jhk-color-gray-255-a-1800);
+    background: var(--jhk-color-gray-0-a-1200);
+    color: var(--jhk-color-gray-255);
+}
+
 .game-action-button:focus-visible {
     border-color: var(--jhk-color-gray-255-a-4200);
-    background: var(--jhk-color-gray-0-a-2000);
     color: var(--jhk-color-gray-255);
     outline: 2px solid var(--jhk-color-gray-235-a-7500);
     outline-offset: 2px;
+}
+
+.game-action-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    pointer-events: none;
+    opacity: .88;
+}
+
+.game-action-glyph {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.game-action-button:focus-visible .game-action-icon,
+.game-action-button:hover .game-action-icon {
+    opacity: 1;
 }
 
 .game-action-button:active {
