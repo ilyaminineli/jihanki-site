@@ -209,11 +209,12 @@ The engine does not play audio. The host can react to scene/action events using 
 - The engine only emits state/action events. It does not instantiate playback, set mute preferences or play cues.
 - The host uses the existing window.JIHANKI_AUDIO owner. The soundscape remains outside Systems engine ownership.
 
-**QA Engineer — latest CI is green; action-bank acceptance is still needed**
+**QA Engineer — automated checks are green; action-bank acceptance material needs one update**
 
-- QA added geometry checks for the supplied layout reference and fixed an initial regular-expression syntax error in the new test. The subsequent baseline is green.
-- Add tests for the newly documented scene-dependent physical button labels/actions, shared engine-path equivalence, inactive behaviour outside game mode, keyboard/touch accessibility and exact 904 × 1656 layout scaling.
-- Update the previous assertion that no button_1 markup exists when the Web implementation is added.
+- QA added geometry checks for the supplied layout reference and fixed an initial regular-expression syntax error in the new test. Subsequent baseline runs are green.
+- The current docs/CABINET_FORECOURT_PLAYTEST_GUIDE.md still says the small button array has no declared action semantics and asks the owner to clarify whether it is a separate bank. That is now superseded by the Game Designer's mapping in docs/CABINET_FORECOURT_GAME_DESIGN.md §5. Update the guide to test the eight new buttons with their scene-dependent labels/actions.
+- Add tests for the newly documented labels/actions, shared engine-path equivalence, inactive behaviour outside game mode, keyboard/touch accessibility and exact 904 × 1656 layout scaling.
+- Update the current assertion that no button_1 markup exists when the Web implementation is added.
 - Keep automated/source checks distinct from real-browser, physical-device or unfamiliar-player testing.
 
 ## 10. Systems-owned verification
@@ -231,8 +232,8 @@ These are engine/unit checks. They do not certify that the Web Developer has com
 ## 11. Final verification checkpoint — 1 December 2026
 
 **Latest inspected shared branch:** docs/art-game-direction-and-milestones  
-**Latest inspected HEAD:** 71dbfa40091a31b345b82084e83a5766dc81f89a  
-**Latest inspected commit message:** design: map new cabinet game-action button bank
+**Latest inspected HEAD:** ba7b083feb60096ac07347326ee5521a8bf31abb  
+**Latest inspected commit message:** sound: record final runtime metadata commit
 
 ### Systems implementation
 
@@ -248,12 +249,13 @@ It already supports every new Game Designer engine-bound button mapping through 
 
 ### CI evidence
 
-- QA baseline run #78 / run ID 46683086513, commit 813091bd886bbd1afe201f04855341aaf1bf4588: **success**.
-- Archive validator run #1273 / run ID 46683086165, same commit: **success**. JavaScript syntax, Cabinet Forecourt world/game-state validation, interface hierarchy/shell geometry, archive/relationships/local assets and media-manifest steps passed.
-- QA baseline run #77 / run ID 46683068760, commit e4fc778e574145f8a28faa86924bd184933e473b: **success**.
-- Archive validator run #1272 / run ID 46683068798, same commit: **success**.
-- The first QA runs after introducing tests/cabinet-layout-reference.test.mjs (runs #75 and #76) failed because the new QA test file contained an invalid regular-expression literal. QA corrected that test in e4fc778; subsequent baseline runs #77 and #78 passed.
-- The latest HEAD 71dbfa40091a31b345b82084e83a5766dc81f89a changes only docs/CABINET_FORECOURT_GAME_DESIGN.md and docs/CABINET_FORECOURT_GAME_DESIGN_HANDOFF.md relative to the prior tested snapshot. It adds the new button semantics but does not include the physical DOM/CSS implementation, so CI #78/#1273 do not certify those not-yet-implemented controls.
+- QA baseline run #79 / run ID 46683660764, commit 71e2c3fd9a1cb5fdb8e1095b8ddcbe9264fef2ca: **success**.
+- Archive validator run #1278 / run ID 46683661167, same commit: **success**.
+- Archive validator run #1279 / run ID 46683692794, Systems handoff commit bdd00cefae1e3e8bccef247947ec4e8a8ec5cd3b: **success**.
+- Archive validator run #1280 / run ID 46683703470, latest branch HEAD ba7b083feb60096ac07347326ee5521a8bf31abb: **success**.
+- QA baseline run #78 / run ID 46683086513 and archive validator #1273 / run ID 46683086165 passed on commit 813091bd886bbd1afe201f04855341aaf1bf4588.
+- QA baseline run #77 / run ID 46683068760 and archive validator #1272 / run ID 46683068798 passed after QA fixed an invalid regular-expression literal in the new layout-reference test (commit e4fc778e574145f8a28faa86924bd184933e473b). The earlier runs #75 and #76 failed on that QA test-file parse error; it was not a runtime or Systems failure.
+- The latest HEAD includes the Game Designer's new button mapping, Sound Designer soundscape/handoff metadata updates and this Systems handoff. The Sound commits after the tested baseline changed the soundscape source metadata and Sound handoff document only; the latest archive validator #1280 passed. The new button implementation itself is still absent from the canonical DOM/host, so the passing checks do not certify the physical action bank.
 
 ### Verification boundary
 
@@ -296,7 +298,7 @@ The Game Designer has now supplied the semantic layer in docs/CABINET_FORECOURT_
 
 These mappings reuse the existing engine API/hotspots/panels. They add no new quest condition, object, reward or save field. The engine is capable of dispatching all hotspot operations with performAction(actionId); the host retains rendering ownership for panels. The PHOTO action must still use the existing archive record viewer for canonical photo-02. In-CRT hotspots remain alternate inputs and must not be removed.
 
-**Integration status of the new bank:** design semantics are now documented, but at latest inspected HEAD the canonical index.html still does not contain button_1–button_8 elements, the current host adapter does not listen for these controls, and current CSS does not position them. Thus they are **documented and mapped, not implemented or verified**. This is a Web-owned implementation task; Systems should not add DOM/UI bindings or modify Web files.
+**Integration status of the new bank:** design semantics are now documented, but at latest inspected HEAD the canonical index.html still does not contain button_1–button_8 elements, the current host adapter does not listen for these controls, and current CSS does not position them. Thus they are **documented and mapped, not implemented or verified**. This is a Web-owned implementation task; Systems should not add DOM/UI bindings or modify Web files. The QA playtest guide also still describes the bank as semantically unresolved; QA should update it from the now-approved design table.
 
 The QA layout-reference test was corrected in commit e4fc778 to assert the supplied measurements without assuming semantic mapping. When Web adds the new button elements, QA must replace its current "button_1 is absent" assertion with checks for the actual IDs, coordinates, responsive scaling, accessible labels, game-mode activation and scene-specific engine dispatch.
 
@@ -321,7 +323,7 @@ No new gameplay feature or engine mechanism was added in the final round. The Sy
 
 - **P0:** none identified in Systems engine/API. Latest source validators and QA runs pass on the last code snapshot.
 - **P1 — Web Developer:** implement the separate eight-button bank in the existing cabinet DOM/CSS, with scene-specific accessible labels and exact engine/panel routing from Section 4. The new game-action controls are designed but not yet present in index.html or wired in the host. In-CRT hotspots remain a functional alternate input, so the slice can be explored, but the declared physical-control design is incomplete.
-- **P1 — QA Engineer:** update the layout test to verify the newly implemented controls once Web adds them; currently it asserts no button_1 element exists. Add semantic dispatch and accessibility tests for both scenes.
+- **P1 — QA Engineer:** update docs/CABINET_FORECOURT_PLAYTEST_GUIDE.md: it still describes the new bank as unresolved, which is outdated after the Game Designer's mapping. Update the layout test to verify the newly implemented controls once Web adds them; currently it asserts no button_1 element exists. Add semantic dispatch and accessibility tests for both scenes.
 - **P2 — owner/visual review:** verify the new lamp and slot registration against cabinet artwork at real desktop/mobile sizes; layout sheet slot coordinates vary by sub-pixel/approximately 1px from existing live selector CSS. Do not move archive hit areas solely to match rounded measurements without checking artwork.
 - **Systems P0/P1:** none found. No Systems code change is required for the new semantic bank because every mapped hotspot/panel path already exists.
 
