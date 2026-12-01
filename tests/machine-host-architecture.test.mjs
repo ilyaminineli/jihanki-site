@@ -174,66 +174,73 @@ test("the integrated host adapter is loaded from the original cabinet applicatio
     "the in-CRT cabinet adapter must be in the canonical module graph");
 });
 
-test("HOME performs the two-stage return without discarding game progress", async () => {
+test("physical HOME returns to the stable Forecourt CRT state and preserves game progress", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
+  const machine = await readProjectFile("js/machine.js");
   const handlerStart = host.indexOf("if (homeButton)");
   const handlerEnd = host.indexOf("if (pickupButton)", handlerStart);
-  assert.ok(handlerStart >= 0 && handlerEnd > handlerStart, "the physical HOME adapter must be present");
+  assert.ok(handlerStart >= 0 && handlerEnd > handlerStart, "the game-mode HOME adapter must be present");
   const handler = host.slice(handlerStart, handlerEnd);
 
+  assert.match(handler, /!gameMode\s*\|\|\s*machineInMaintenance\(\)/,
+    "the game-mode HOME adapter must defer to normal machine/service behaviour outside active gameplay");
   assert.match(handler, /engine\.returnToStart\s*\(/,
-    "HOME from Return Channel must return to the stable Forecourt scene");
-  assert.match(handler, /sceneId|currentScene|machineDisplay/,
-    "HOME must distinguish the Return Channel from the Forecourt");
-  assert.match(handler, /gameMode\s*=\s*false/,
-    "HOME from the Forecourt must exit the temporary game presentation");
-  assert.match(handler, /homeButton\.click\(\)|JIHANKI_MACHINE.*(?:home|showHome)/,
-    "after leaving game mode, the original machine HOME path must restore archive home");
-  assert.doesNotMatch(handler, /engine\.reset\s*\(/,
-    "HOME must preserve the game save rather than reset it");
+    "HOME must call the engine's stable return operation");
+  assert.match(handler, /ensureMachineGameView\(\)/,
+    "HOME must keep the cabinet in its game presentation while returning to the Forecourt");
+  assert.match(handler, /renderGame\(\)/,
+    "the CRT must render the returned Forecourt state in place");
+  assert.doesNotMatch(handler, /gameMode\s*=\s*false|engine\.reset\s*\(/,
+    "HOME must not exit game mode or reset the game save");
+  assert.match(machine, /getElementById\(["']home-button["']\)[\s\S]*?showHome\(\)/,
+    "the original HOME-to-archive-home handler must remain available outside game mode");
 });
-test("the eight physical selectors implement the approved state-specific machine-world map", async () => {
+test("the eight physical selectors preserve archive navigation inside game mode", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   const design = await readProjectFile("docs/CABINET_FORECOURT_GAME_DESIGN.md");
   const html = await readProjectFile("index.html");
   const machine = await readProjectFile("js/machine.js");
 
-  const authoredRows = [
-    "| 1 / \`#video\` | FACE |",
-    "| 2 / \`#photo\` | PHOTO |",
-    "| 3 / \`#note\` | LISTEN |",
-    "| 4 / \`#yokai\` | SEAM |",
-    "| 5 / \`#music\` | WAIT |",
-    "| 6 / \`#sound\` | STATUS |",
-    "| 7 / \`#text\` | POCKET |",
-    "| 8 / \`#other\` | NOTEBOOK |",
-    "| 1 / \`#video\` | RELAY |",
-    "| 2 / \`#photo\` | PIPE |",
-    "| 3 / \`#note\` | USE SLIP |",
-    "| 4 / \`#yokai\` | COOLING |",
-    "| 5 / \`#music\` | COMPARE |",
-    "| 6 / \`#sound\` | WAIT |"
+  const selectorRows = [
+    "| \`#video\` | VIDEO / \`video\` |",
+    "| \`#photo\` | PHOTO / \`photo\` |",
+    "| \`#note\` | UTAU / \`utau\` |",
+    "| \`#yokai\` | DOCS / \`text\` |",
+    "| \`#music\` | MUSIC / \`music\` |",
+    "| \`#sound\` | SOUND / \`sound\` |",
+    "| \`#text\` | NOTES / \`text-index\` |",
+    "| \`#other\` | PERFORMANCE / \`performance\` |"
   ];
-  for (const row of authoredRows) {
-    assert.ok(design.includes(row), "Game Design §5 must define " + row);
-  }
-  for (const id of ["video", "photo", "note", "yokai", "music", "sound", "text", "other"]) {
-    assert.ok(html.includes('id="' + id + '"'), "physical selector #" + id + " must remain present");
+  for (const row of selectorRows) {
+    assert.ok(design.includes(row), "Game Design §5 must preserve " + row);
   }
 
-  assert.match(host, /querySelectorAll\(["']\.product["']\)|getElementById\(["']products["']\)/,
-    "the game host must bind the original physical selector bank");
-  for (const label of ["FACE", "PHOTO", "LISTEN", "SEAM", "WAIT", "STATUS", "POCKET", "NOTEBOOK", "RELAY", "PIPE", "USE SLIP", "COOLING", "COMPARE"]) {
-    assert.ok(host.includes(label), "the game host must implement the authored in-CRT selector label " + label);
+  const bank = html.match(/<div id="products">([\s\S]*?)<\/div>/);
+  assert.ok(bank, "the original physical selector bank must remain in index.html");
+  assert.equal([...bank[1].matchAll(/class="product"/g)].length, 8,
+    "all eight original physical selectors must remain");
+  const htmlSelectors = [
+    ['video','video','VIDEO'], ['photo','photo','PHOTO'], ['note','utau','UTAU'],
+    ['yokai','text','DOCS'], ['music','music','MUSIC'], ['sound','sound','SOUND'],
+    ['text','text-index','NOTES'], ['other','performance','PERFORMANCE']
+  ];
+  for (const [id, category, label] of htmlSelectors) {
+    const button = bank[1].match(new RegExp('<button[^>]*id="' + id + '"[^>]*data-category="' + category + '"[\\\\s\\\\S]*?<span class="product-label">' + label + '</span>'));
+    assert.ok(button, "selector #" + id + " must preserve its label and archive category");
   }
-  assert.match(host, /gameMode/,
-    "selector behaviour must distinguish ordinary archive mode from game mode");
-  assert.match(host, /engine\.performAction|renderGame\(["'](?:pocket|notebook|status)["']\)/,
-    "selectors must dispatch to the current game action or game panel");
-  assert.match(host, /aria-label|setAttribute/,
-    "state-specific selector labels must remain accessible");
+
   assert.match(machine, /querySelectorAll\(["']\.product["']\)/,
-    "the original machine must retain ordinary archive selector handling");
+    "the original machine remains the owner of selector click events");
+  assert.match(machine, /const category = button\.dataset\.category;[\s\S]*showCategory\(category\)/,
+    "selectors must continue opening their canonical archive categories");
+  assert.doesNotMatch(host, /querySelectorAll\(["']\.product["']\)|addEventListener\(["']click["'][\s\S]*?\.product/,
+    "the game host must not replace or intercept the physical archive selector handlers");
+  assert.match(host, /function addScreenReturnControl[\s\S]*BACK TO TRACE/,
+    "when an archive category occupies the CRT in game mode, the host must add BACK TO TRACE");
+  assert.match(host, /function ensureArchiveReturnControls[\s\S]*gameViewDisplayed = false/,
+    "the host must distinguish an archive CRT view from the game scene without discarding its saved scene");
+  assert.match(host, /FOLLOW RETURN TRACE/,
+    "the canonical photo-02 viewer must offer the contextual trace entry");
 });
 test("COIN remains machine-owned archive credit and is never game currency", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
