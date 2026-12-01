@@ -20,7 +20,7 @@
       "truthLayer": "fictional",
       "environment": "crt-forecourt",
       "description": "The CRT presents a quiet roadside signal connected by an authored trace to the documentary archive. This is a fictional display state inside the original JIHANKI machine. The physical cabinet remains visible around the screen; it is not redrawn inside the CRT or replaced by another interface.",
-      "orientation": "The eight physical selectors retain their original archive labels and categories while the game is active. PHOTO opens the canonical photo-02 record; FOLLOW RETURN TRACE in that record viewer enters or resumes this Forecourt CRT state. The Carbon Slip waits behind the physical pickup shutter. HOME returns the game display to the stable Forecourt state and preserves progress.",
+      "orientation": "PHOTO opens canonical photo-02; FOLLOW RETURN TRACE enters or resumes this CRT view. Physical HOME exits to ordinary JIHANKI home without clearing the game save; BACK TO TRACE restores the saved game view after archive browsing.",
       "entryConditions": [],
       "exits": [
         "machine-interior"
@@ -99,7 +99,7 @@
       "truthLayer": "fictional",
       "environment": "crt-return-channel",
       "description": "The CRT presents a compact diagram of an internal return path: a relay plate, a pipe and a paper slot. This is a fictional view into the machine's internal geography, not a separate walkable room or a second game application. The physical cabinet remains the frame.",
-      "orientation": "The eight physical selectors continue to open their original archive categories inside the same cabinet; BACK TO TRACE restores this scene afterwards. Use labelled CRT hotspots to inspect the relay, read the return-pipe listening clue, seat the slip or compare the marks. MEMORY / PICK UP opens the game Pocket in Return Channel. HOME returns the CRT to stable Forecourt without clearing game progress.",
+      "orientation": "BACK TO TRACE restores this view after archive browsing; MEMORY / PICK UP opens the game Pocket. Physical HOME exits to ordinary JIHANKI home without clearing the game save; use the channel-return hotspot to return to Forecourt.",
       "entryConditions": [],
       "exits": [
         "cabinet-forecourt"
