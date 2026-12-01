@@ -1,0 +1,161 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { createBrowserHarness } from "./helpers/browser-harness.mjs";
+
+const configUrl = new URL("../data/game-soundscape.json", import.meta.url);
+const manifestUrl = new URL("../data/media-manifest.json", import.meta.url);
+
+class FakeAudio {
+  static instances = [];
+
+  constructor(src = "") {
+    this.src = src;
+    this.paused = true;
+    this.loop = false;
+    this.preload = "";
+    this.volume = 1;
+    this.playbackRate = 1;
+    this.muted = false;
+    this.listeners = new Map();
+    FakeAudio.instances.push(this);
+  }
+
+  canPlayType() { return "probably"; }
+  addEventListener(name, callback) {
+    const callbacks = this.listeners.get(name) || [];
+    callbacks.push(callback);
+    this.listeners.set(name, callbacks);
+  }
+  emit(name) {
+    for (const callback of this.listeners.get(name) || []) callback();
+  }
+  play() {
+    this.paused = false;
+    return Promise.resolve();
+  }
+  pause() { this.paused = true; }
+  load() {}
+}
+
+function fakeDocument() {
+  const listeners = new Map();
+  return {
+    hidden: false,
+    addEventListener(name, callback) {
+      const callbacks = listeners.get(name) || [];
+      callbacks.push(callback);
+      listeners.set(name, callbacks);
+    },
+    emit(name) {
+      for (const callback of listeners.get(name) || []) callback();
+    }
+  };
+}
+
+test("soundscape handoff references existing shared audio APIs and archive sources", async () => {
+  const config = JSON.parse(await readFile(configUrl, "utf8"));
+  const manifest = JSON.parse(await readFile(manifestUrl, "utf8"));
+  const harness = createBrowserHarness();
+  await harness.load("data/archive.js");
+
+  const archive = harness.window.JIHANKI_ARCHIVE;
+  const byId = new Map(archive.map(record => [record.id, record]));
+  const manifestPaths = new Set(manifest.files.map(entry => entry.path));
+
+  assert.equal(config.schemaVersion, 1);
+  assert.equal(config.id, "cabinet-forecourt-soundscape");
+  assert.equal(config.sceneId, "cabinet-forecourt");
+  assert.equal(config.classification, "interpretive");
+  assert.equal(config.activation.autoplay, false);
+  assert.equal(config.activation.start, "after-first-explicit-user-gesture");
+  assert.equal(config.activation.runtimeApi, "JIHANKI_AUDIO.start");
+
+  assert.equal(config.activation.mute.runtimeApi, "JIHANKI_AUDIO.toggleMute");
+  assert.equal(config.activation.mute.readApi, "JIHANKI_AUDIO.isMuted");
+  assert.equal(config.activation.mute.preferenceKey, "jihanki.audio.muted.v1");
+
+  const cues = new Map(config.cues.map(cue => [cue.id, cue]));
+  assert.deepEqual(cues.get("control-operated").args, ["button"]);
+  assert.deepEqual(cues.get("coin-accepted").args, ["coinDrop"]);
+  assert.deepEqual(cues.get("machine-item-taken").args, [["takeOff", "pickupClose"]]);
+  assert.deepEqual(cues.get("receipt-issued").args, ["ticket"]);
+
+  const expectedSourceIds = [
+    "jihanki-sfx-coin-drop",
+    "jihanki-sfx-take-off",
+    "jihanki-sfx-pickup-close",
+    "jihanki-sfx-obtain-ticket",
+    "eli-texture-road-crickets"
+  ];
+  for (const id of expectedSourceIds) {
+    assert.ok(byId.has(id), "sound source archive ID should exist: " + id);
+    const record = byId.get(id);
+    const sourcePath = record.file || record.image;
+    assert.ok(sourcePath, "sound source should have a source media path: " + id);
+    assert.ok(manifestPaths.has(sourcePath), "sound source should be in media manifest: " + sourcePath);
+  }
+
+  assert.equal(config.optionalFieldListening.enabled, false);
+  assert.equal(config.optionalFieldListening.progression.required, false);
+  assert.equal(config.integrationEvents.status, "proposed-contract-align-with-systems-engineer-before-wiring");
+});
+
+test("shared machine audio module exposes soundscape APIs, profiles and existing cue keys", async () => {
+  FakeAudio.instances = [];
+  const document = fakeDocument();
+  const events = [];
+  const window = {
+    setInterval() { return 1; },
+    setTimeout() { return 1; },
+    JIHANKI_EVENTS: { record(type, detail) { events.push({ type, detail }); } }
+  };
+  const harness = createBrowserHarness({
+    window,
+    globals: { Audio: FakeAudio, document }
+  });
+
+  await harness.load("js/audio.js");
+
+  const audio = harness.window.JIHANKI_AUDIO;
+  assert.ok(audio);
+  for (const method of [
+    "start", "setState", "getState", "toggleMute", "isMuted",
+    "sfx", "eventCue", "eventSequence", "stop"
+  ]) assert.equal(typeof audio[method], "function");
+
+  assert.equal(audio.getState().state, "idle");
+  assert.equal(audio.setState("service"), "service");
+  assert.equal(audio.getState().state, "service");
+  assert.equal(audio.setState("idle"), "idle");
+
+  const loop = FakeAudio.instances[0];
+  assert.equal(loop.loop, true);
+  assert.match(loop.src, /jihanki-music-loop\.opus$/);
+
+  const countBeforeMute = FakeAudio.instances.length;
+  audio.toggleMute(true);
+  assert.equal(audio.isMuted(), true);
+  audio.eventCue("coinDrop");
+  audio.sfx("button");
+  assert.equal(FakeAudio.instances.length, countBeforeMute, "muted cues must not create new audio instances");
+
+  audio.toggleMute(false);
+  assert.equal(audio.isMuted(), false);
+  audio.eventCue("coinDrop");
+  assert.match(FakeAudio.instances.at(-1).src, /coin_drop\.opus$/);
+
+  audio.sfx("button");
+  assert.match(FakeAudio.instances.at(-1).src, /button-sound\.opus$/);
+
+  const countBeforeSequence = FakeAudio.instances.length;
+  audio.eventSequence(["takeOff", "pickupClose"]);
+  assert.equal(FakeAudio.instances.length, countBeforeSequence + 1);
+  assert.match(FakeAudio.instances.at(-1).src, /take_off\.opus$/);
+  FakeAudio.instances.at(-1).emit("ended");
+  assert.equal(FakeAudio.instances.length, countBeforeSequence + 2);
+  assert.match(FakeAudio.instances.at(-1).src, /pickup_close\.opus$/);
+
+  assert.ok(events.some(event => event.type === "ambient-muted"));
+  assert.ok(events.some(event => event.type === "ambient-unmuted"));
+});
