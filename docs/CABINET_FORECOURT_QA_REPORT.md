@@ -3,8 +3,9 @@
 **Date:** 1 December 2026  
 **Role:** QA Engineer  
 **Target branch:** `docs/art-game-direction-and-milestones`  
-**Latest shared branch inspected before this report update:** `d1bd36dfa94fc96bb66f22bae4cc50a0316cdee2`  
-**Branch comparison at inspection:** 70 commits ahead, 2 behind `main`  
+**Latest branch HEAD at this report update:** `a18f23d0a05c4756bb73183a7e6342209991ea41`  
+**Branch comparison at inspection:** 73 commits ahead, 2 behind `main`  
+**Application runtime snapshot last rechecked:** `d1bd36dfa94fc96bb66f22bae4cc50a0316cdee2` (subsequent commits were QA workflow/documentation only; runtime entry and game-host files were unchanged)  
 **PR #18:** open, draft, unmerged  
 **Deployment:** none initiated  
 **Architecture acceptance:** <strong>NOT PASSED — P0 failure remains</strong>
@@ -29,7 +30,7 @@ The physical cabinet artwork, CRT, eight selectors, coin control, HOME and picku
 
 ### QA baseline workflow
 
-**Run #47**, run ID `46672049945`, commit `ae9040dc2279053ffc10ee3d1f62bd8b50efded1`:
+**Run #48**, run ID `46672799797`, commit `d9321b66824f5ccd7eb60eec93925838a72ee213`:
 
 | Result | Count |
 |---|---:|
@@ -38,6 +39,8 @@ The physical cabinet artwork, CRT, eight selectors, coin control, HOME and picku
 | Failed | 6 |
 | TODO | 0 |
 | Skipped | 0 |
+
+Run #48 is the latest completed QA workflow. Its only changes after commit `ae9040d` were workflow trigger coverage; the subsequent QA handoff-document update did not alter runtime or test source.
 
 The six failing assertions are all machine-host architecture gates:
 
@@ -52,9 +55,9 @@ The Sound Designer's latest configuration update changed the shape of the activa
 
 ### Archive validator
 
-Archive validator run #1222 at commit `ae9040dc2279053ffc10ee3d1f62bd8b50efded1` passed. Run #1224 at `46fd4f98d97b63e778a5653bc4a4c4c2e22a4efe` also passed.
+Archive validator run #1225 at commit `d1bd36dfa94fc96bb66f22bae4cc50a0316cdee2` passed, and run #1226 at commit `9e3ec00fc801cc3f7a97a60bae058064cb96f6e5` passed.
 
-These are repository/archive and authored game-data integrity results. They do not certify machine-hosted rendering or real-browser gameplay. A later validator run was pending at the time of this report update.
+These are repository/archive and authored game-data integrity results. They do not certify machine-hosted rendering or real-browser gameplay. The latest validator was not rerun after the final documentation/workflow-only commits.
 
 ## 3. Architecture inspection
 
@@ -120,7 +123,7 @@ The earlier `game.html` interaction flow remains covered only as a legacy state/
 - `tests/machine-host-architecture.test.mjs` — P0 tests for the original cabinet, CRT mount, separate-page prohibition, service-worker shell, existing physical controls, archive runtime, navigation and engine load order.
 - `tests/game-integration.test.mjs` — removed assertions that treated the standalone shell and launch link as accepted; retained the legacy state/save harness but no longer labels it host acceptance.
 - `tests/soundscape-handoff.test.mjs` — aligned assertions with the Sound Designer's updated original-document activation contract.
-- `.github/workflows/qa-baseline.yml` — added application entry, game runtime, machine integration, CRT/shell styles and service-worker paths to QA triggers.
+- `.github/workflows/qa-baseline.yml` — added application entry, game runtime, machine integration, CRT/shell styles, service worker, Systems engine modules, world/schema JSON and game soundscape paths to QA triggers.
 - `docs/CABINET_FORECOURT_PLAYTEST_GUIDE.md` — added physical selector, coin, HOME, pickup, CRT and URL-stability checks; leaves semantic mapping to the Game Designer.
 - `docs/CABINET_FORECOURT_QA_HANDOFF.md` — added the current cross-agent responsibilities, P0 blockers and QA exit criteria.
 - This report.
