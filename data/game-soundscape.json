@@ -509,7 +509,7 @@
     "noHoverOnlyFeedback": true,
     "silentFallback": "Missing, blocked or muted audio does not block any game action or progression.",
     "soundNotRequiredForComprehension": true,
-    "currentMuteLimitation": "The shared mute API mutes the loop and prevents new SFX calls, but it does not stop a one-shot Audio object that is already playing. For eventSequence, muting prevents the next cue but cannot cancel the cue already playing."
+    "currentMuteLimitation": "The shared toggleMute() preference mutes the ambient loop and prevents new sfx(), eventCue() and eventSequence() audio instances from being created. The current runtime does not retain handles to already-playing one-shot Audio objects, so an active clip may continue until its ended or error event. eventSequence() checks muted before starting each item: if mute is still active when the current clip ends, the remaining queue is suppressed; if sound is re-enabled before the current clip ends, the sequence may continue. This is source-observed behaviour, not an audible-device measurement."
   },
   "architectureStatus": "original-cabinet-crt-host-integrated-real-browser-audio-verification-pending",
   "cabinetHostProfiles": {
