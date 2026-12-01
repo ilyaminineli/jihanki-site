@@ -450,9 +450,24 @@ if (pickupButton) {
     if (machineState?.purchasePending || machineState?.transaction?.status === "pending") return;
     const data = snapshot();
     const sceneId = data.machineDisplay.sceneId;
-    if (sceneId !== "cabinet-forecourt") return;
     const held = (data.inventory || []).some(item => item.id === "obj-carbon-slip");
-    if (held) return;
+
+    if (sceneId === "machine-interior") {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.sfx("button");
+      renderGame("pocket");
+      return;
+    }
+    if (sceneId !== "cabinet-forecourt") return;
+    if (held) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.sfx("button");
+      announce("THE CARBON SLIP IS ALREADY RETRIEVED. IT IS IN THE GAME POCKET; NO SECOND ITEM IS WAITING AT THE SHUTTER.");
+      return;
+    }
+
     const spot = (data.machineDisplay.hotspots || []).find(item => item.id === "pickup-tray");
     if (!spot || !pendingGameDelivery(data)) return;
 
