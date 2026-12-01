@@ -44,8 +44,9 @@
   function announce(message) {
     if (announcer) announcer.textContent = String(message || "");
   }
+  const desktopArtifactMedia = window.matchMedia("(min-width: 761px)");
   function setArtifactWideMode(enabled, announceChange = false) {
-    const wide = Boolean(enabled);
+    const wide = Boolean(enabled) && desktopArtifactMedia.matches;
     artifactWindow?.classList.toggle("artifact-window--wide", wide);
     if (artifactWidthToggle) {
       artifactWidthToggle.setAttribute("aria-pressed", String(wide));
@@ -57,6 +58,14 @@
         : "Machine window returned to standard width.");
     }
   }
+  function syncArtifactWidthToggle() {
+    if (!artifactWidthToggle) return;
+    const desktop = desktopArtifactMedia.matches;
+    artifactWidthToggle.hidden = !desktop;
+    if (!desktop) setArtifactWideMode(false);
+  }
+  syncArtifactWidthToggle();
+  desktopArtifactMedia.addEventListener("change", syncArtifactWidthToggle);
   function applyTransition(eventName, payload = {}) {
     const outcome = interactionModel.transition(interactionState, eventName, payload);
     interactionState = outcome.state;
@@ -1020,6 +1029,7 @@
 
   document.getElementById("artifact-close").addEventListener("click", closeArtifact);
   artifactWidthToggle?.addEventListener("click", () => {
+    if (!desktopArtifactMedia.matches) return;
     const isWide = artifactWindow?.classList.contains("artifact-window--wide");
     setArtifactWideMode(!isWide, true);
   });
