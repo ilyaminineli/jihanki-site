@@ -388,7 +388,7 @@ if (gameActionBank) {
         machineInMaintenance() || artifact?.classList.contains("open")) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    const index = Number(button.dataset.gameControl) - 1;
+    const index = Number(String(button.dataset.gameControl || "").replace("button_", "")) - 1;
     const action = GAME_ACTIONS_BY_SCENE[snapshot().machineDisplay.sceneId]?.[index];
     if (!action) return;
     if (action.panel) renderGame(action.panel);
