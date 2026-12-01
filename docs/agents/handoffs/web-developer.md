@@ -705,3 +705,10 @@ The role/task prompt does not override the owner-approved one-cabinet architectu
 5. **Integration Coordinator:** reconcile the shared Work Board/Feature Registry evidence to current branch HEAD and current CI runs; Web does not edit those files.
 
 **Current JH-WEB-001 status:** source increment implemented and automated workflows passed; overall task remains **owner-test-needed** because browser/device acceptance and the C4 dependency remain outstanding.
+
+
+### Handoff commit reference
+
+- **Substantive Web handoff refresh commit:** `dede193a89f3696db05f80c2dbd3b86a28d1c09b` (based on shared HEAD `4a0349b632fdf415fc58c12b6c395ad0f4570b69`).
+- Exact-HEAD verification on that handoff commit: QA run `46748885546` — **90/90 passed**; archive/reference run `46748885531` — **all stages passed**.
+- This follow-up changes only this Web-owned handoff file; it does not alter runtime code, QA tests, other role files, Work Board, Feature Registry or the original correction states.
