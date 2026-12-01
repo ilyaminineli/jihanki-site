@@ -36,3 +36,16 @@ Avoid:
 - “Your route” when referring to a click history;
 - “The machine remembers you” unless the relevant state is actually stored and its persistence is explained;
 - “Discover the hidden truth” where the material offers no such answer.
+
+
+## Liminal art-game language
+
+| Term | Meaning in JIHANKI | Use carefully |
+| --- | --- | --- |
+| **Liminal art game** | The artistic form: an exploratory work shaped by thresholds, transitions, absence, recurrence and uncertain context. | It does not mean that the work must be horror, a maze or a conventional game with objectives. |
+| **Liminality** | The quality of being between states, places, purposes or moments: travelling/stopping, arriving/leaving, familiar/unfamiliar, documented/remembered. | Do not reduce it to empty corridors or a visual filter. |
+| **Dream logic** | Associative transitions and altered context that make one fragment lead unexpectedly to another. | The archive's factual claims remain grounded; dreamlike presentation is not permission to invent events. |
+| **Threshold** | A point of transition between spaces, states or contexts; the vending machine itself can operate as one. | Use for a concrete interaction or an intentional concept, not as a decorative synonym for every object. |
+| **Drift** | Open-ended movement through the archive without a compulsory destination. | The visitor must retain orientation and a way back. |
+| **Machine state** | A defined condition of the machine or interface that can respond to visitor actions or archive conditions. | Document triggers, persistence and reset behaviour. |
+| **Dream chart / visitor path** | A visual record of the actual fragments encountered by one visitor. | It is not a psychological diagnosis, a score or a geographical route. |
