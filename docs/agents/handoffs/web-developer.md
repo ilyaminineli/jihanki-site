@@ -1,6 +1,146 @@
 # Web Developer — Persistent Role Handoff
 
-## Current continuation status — 1 December 2026
+## Final integration round — Web stabilization and owner playtest handoff (1 December 2026)
+
+**Role:** Web Developer  
+**Final Web status:** **READY WITH KNOWN LIMITATIONS** for the project owner's independent manual playtest. This is not overall project acceptance or release approval.  
+**Repository:** `ilyaminineli/jihanki-site`  
+**Locked write branch:** `game-design` only  
+**Starting HEAD for this stabilization continuation:** `8173f1ae52598a0f1f455703a47a8500a699129d`  
+**Latest shared HEAD inspected before this handoff update:** `52b88796d242a14199aa53d6430ec0f8f3d00f9d`  
+**Latest completed integrated CI source SHA:** `d9d6b142dd07ae7e5867fac4ebdde93a390e462f`  
+**Latest Web runtime commit:** `e1c622a3d6c5d1bfeb7c7a1332b13ccd083ad291`  
+**Latest Web CRT stylesheet commit:** `80ea6391e1edec150fb6e8aa514395c7de10f6b9`  
+**Web owner-correction ledger commits:** `f70d18b0acd17e275df5e92b27d42e4f7333fb58` and `52b88796d242a14199aa53d6430ec0f8f3d00f9d`. This handoff refresh follows them.  
+**Local checkout:** unavailable. All inspection and writes used the remote repository API; no local `git status`, local test execution or clean-working-tree claim is made.
+
+### 1. Role, task and owner-correction review
+
+This is the final coordinated stabilization round, not a new development phase. The role remains Web Developer. The Web-owned paths are the cabinet game host/renderer, game presentation CSS, application script/style integration and service-worker shell integration. The canonical player-facing application remains `index.html` and the original cabinet's `#screen-content` CRT. No separate game shell, page, iframe, route, modal or navigation destination has been created.
+
+Reviewed the required documentation index, Work Board, Feature Registry, owner-correction index, full applicable brief, Machine Integration Contract, all five role handoffs, QA report and playtest guide, active HTML/CSS/host/machine/audio/engine/world/save/service-worker sources, recent cross-role commits and the current archive/QA validation jobs.
+
+The applicable owner correction is **JH-UI-001 — Machine Mode, HOME Lifecycle and CRT Integration**. Its original ledger remains authoritative:
+- C1 — **IN_PROGRESS** (physical HOME lifecycle source is corrected; browser/return/resume acceptance pending).
+- C2 — **IN_PROGRESS** (pictograms and accessible names are in source and automated assertions; visual/keyboard/touch acceptance pending).
+- C3 — **IN_PROGRESS** (CRT uses the existing monochrome tokens; contrast/readability screenshots pending).
+- C4 — **IN_PROGRESS** (compact CRT/disclosure work is committed; machine-window reuse still awaits a public machine-owned dialog adapter and browser/device verification).
+- C5 — **BLOCKED** (integrated acceptance depends on C1–C4 and real browser/device evidence).
+
+The original owner-correction ledger was updated by Web in commits `f70d18b0acd17e275df5e92b27d42e4f7333fb58` and `52b88796d242a14199aa53d6430ec0f8f3d00f9d` to include the latest completed QA and archive-validator evidence. No correction item was marked SOLVED. The brief index still calls the brief “ready for specialist assignment”, which conflicts with its active item ledger; the folder index, Work Board and Feature Registry are Integration Coordinator-owned and were not edited by Web.
+
+### 2. Repository state and Web-owned work
+
+**Branch:** `game-design`. The latest shared branch HEAD inspected before this handoff update is `52b88796d242a14199aa53d6430ec0f8f3d00f9d`. The latest completed CI source snapshot is `d9d6b142dd07ae7e5867fac4ebdde93a390e462f`. The later commits up to the inspected HEAD change only the Sound Designer handoff and the Web-owned JH-UI-001 evidence ledger; no Web runtime, application HTML, CSS, service-worker or test source changed after the tested snapshot.
+
+Web implementation already integrated on this branch:
+- `js/game/cabinet-host.mjs` — physical HOME and active-scene Escape delegate to `JIHANKI_MACHINE.exitGameMode()`; BACK TO TRACE remains distinct; game progress is preserved on mode exit. The host renders existing authored scenes/actions and maps the eight round controls to their scene-specific actions with accessible names and inline SVG glyphs.
+- `index.html` — keeps the original cabinet and CRT, loads the eight round-control slots, and loads the machine/game scripts before the cabinet-host ES module.
+- `css/game-action-buttons.css` — icon-only physical game-action overlays retain their measured geometry and visible keyboard focus.
+- `css/crt-game.css` — existing JIHANKI monochrome style tokens; compact scene and panel presentation; 78px stage; disclosures for longer content; sticky return control.
+- `sw.js` — shell/runtime cache namespace v65 includes the canonical shell, active game CSS, host, world and schema data.
+
+**No Web runtime, application HTML, stylesheet or service-worker source change was necessary in this final stabilization pass.** The source audit did not identify a Web-owned change that could safely complete the outstanding machine-dialog adapter without crossing the Systems owner boundary.
+
+### 3. Integrated architecture and current behavior
+
+**Canonical entry and script order**
+- The original `index.html` remains the application entry.
+- The original archive/audio modules and `js/interaction-model.js` / `js/machine.js` load first, followed by game conditions/state/save/engine scripts, then `js/game/cabinet-host.mjs` as an ES module.
+- The host fetches `data/game/world.json`, creates `window.JIHANKI_GAME_ENGINE`, subscribes to snapshots, and renders into the existing `#screen-content`. Scene changes do not navigate the browser.
+- `game.html` is a short redirect to `index.html`; it is not a playable game page and must not be used as the player-facing entry.
+
+**HOME, return and physical controls**
+- Physical HOME in game mode calls the machine-owned `JIHANKI_MACHINE.exitGameMode()`, which uses the existing `EXIT_GAME_MODE` transition and returns to ordinary JIHANKI home without clearing the game save.
+- Escape on the active game scene follows that same safe machine exit path; an open archive artifact retains its existing close behavior.
+- BACK TO TRACE restores the saved in-mode game scene after archive browsing; it is not physical HOME.
+- The eight original tall selector buttons remain archive navigation. The eight small round buttons are the separate game-action bank and only become active in a valid game CRT scene when maintenance and artifact-view guards allow it.
+- The physical MEMORY / PICK UP control retains its transaction/maintenance/game arbitration. The Carbon Slip pickup is guarded and repeat-safe by the engine; Pocket access in Return Channel uses the same physical control without duplicating the item.
+- The shared `JIHANKI_AUDIO` remains the sole audio owner. Game entry does not create a separate player or mute preference.
+
+**Compact CRT and machine-window boundary**
+- Scene orientation is collapsed under READ ORIENTATION; the duplicate text action row is removed.
+- Pocket has a compact item list and per-object INSPECT OBJECT disclosure.
+- Field Notebook shows two recent entries and keeps older history and the already-present Field Impression composer in disclosures.
+- Save / Status exposes storage status first; scope and save tools remain in disclosures.
+- Return controls remain sticky; `.crt-game` is the only CRT scroll container.
+- **C4 blocker:** `openSystemPanel()` remains private inside `js/machine.js`; it is not exposed by `window.JIHANKI_MACHINE`. The private function owns the artifact window's focus restoration, Tab trap, Escape close and audio-suppression lifecycle. Web must not toggle `#artifact` directly, invent a second modal, or bypass the owner. Compact CRT disclosures are the current safe fallback until Systems/machine ownership provides an agreed public dialog adapter with open/close, prior-scene/panel return context and focus restoration.
+
+**Service worker**
+- Current cache names are `jihanki-shell-v65` and `jihanki-runtime-v65`.
+- The shell includes `index.html`, `css/game-action-buttons.css`, `css/crt-game.css`, `js/game/cabinet-host.mjs`, `data/game/world.json` and `data/game/schemas.json`, along with the existing machine/audio/engine assets.
+- The app registers the worker on HTTPS or localhost. No cache bump was needed because Web assets were not changed in this continuation.
+
+### 4. Verification — exact evidence and limits
+
+**Remote GitHub Actions evidence**
+- **QA baseline run #165 / ID `46735463025`**, source commit `d9d6b142dd07ae7e5867fac4ebdde93a390e462f`: job and test step completed successfully; workflow command `node --test tests/*.test.mjs`, Node.js 22; log summary: **89 passed, 0 failed, 0 cancelled, 0 skipped, 0 TODO**.
+- **Archive/reference run #1405 / ID `46735463064`**, same source commit: all job stages completed successfully — JavaScript syntax; Cabinet Forecourt world/game-state validation; interface hierarchy/shell geometry; archive, relationships and local assets; media-manifest check. Log confirms **361 runtime archive records** and **341 media assets**; Markdown relative links/anchors, HTML IDs and script references validated.
+- Both Actions jobs were independently checked for successful job and step conclusions; the QA and archive job logs were also inspected. These are remote CI results, not locally executed commands or browser/device acceptance.
+- The previous archive validator failure (run #1394 / ID `46732669642` at `95876aceb51e0f154372ef2df24359e9cd61a94d`) came from two Design-owned relative links. Game Design corrected them in commits `fb3501cb14d214773098e763d9d17eb9d3495e73` and `f7ef9ce3a97c2fed348abc281aa59f64fba26a54`; the later archive validator run above passed.
+- The suite includes a legacy fake-browser test for `js/game/app.mjs` (`tests/game-integration.test.mjs` with `tests/helpers/fake-game-browser.mjs`). Its own source explicitly says it is not cabinet-host acceptance. It is not proof of rendering or interaction in a real browser.
+- The latest tested source commit is `d9d6b142`; subsequent changes through the inspected branch HEAD are only role-handoff and correction-ledger documentation. Web did not rerun tests locally and did not perform a real browser/device session.
+
+**Source verification performed by Web**
+- Re-fetched current branch versions of `index.html`, `js/game/cabinet-host.mjs`, `js/machine.js`, `js/audio.js`, `js/game-engine.js`, `js/game-save.js`, `data/game/world.json`, `sw.js`, the QA guide/report and all role handoffs.
+- Confirmed script order, world data fetch, host target `#screen-content`, public machine API list and private dialog blocker, current service-worker v65 assets, three game-only reset keys, the physical HOME vs BACK TO TRACE distinction, and the legacy `game.html` redirect.
+- **No local command run by Web:** no local checkout was available. In particular, Web did not run `node --test tests/*.test.mjs`, `node scripts/validate-game.mjs`, `node scripts/validate-interface.mjs` or `node scripts/validate-archive.mjs`.
+- No screenshot or manual validation exists from Web for desktop, mobile, touch, keyboard-only, screen-reader, contrast, audible playback/mute or offline reload.
+
+### 5. Defects, unresolved items and priorities
+
+- **P0:** none identified by the remote source review and passing automated CI. This does not rule out a browser-only critical failure because no live browser session was available.
+- **P1 — C4 machine-window reuse:** existing public machine API does not expose a dialog adapter. Current compact disclosures are present, but long-form views have not been moved to the existing `#artifact` window. Systems/machine owner must supply and document the public API and return/focus contract before Web can integrate it safely.
+- **P1 — browser/device acceptance:** C1–C4 remain IN_PROGRESS until representative desktop/mobile verification covers first entry, both scenes, 16 action variants, visible pictograms/focus, keyboard, touch, reduced motion, HOME/Escape, BACK TO TRACE, pending transaction/maintenance arbitration, archive overlay close/return, save/re-entry and readable CRT content.
+- **P2 — sound mute tail and test coverage:** the Sound handoff notes a one-shot already playing may finish its short tail after mute. It also identifies a missing host-level call-count assertion for exactly one `sfx("button")` after an accepted flagged `operate`, and no cue after rejected, unflagged or non-`operate` actions. Sound owns audio design; QA owns the test assertion. Verify audible playback/mute on device.
+- **P2 — QA guide and tracking drift:** QA's current playtest guide still references baseline #151 and an old archive-validator failure, while later QA runs #164/#165 and archive runs #1404/#1405 have passed. QA owns the guide/report/handoff and should reconcile their current evidence. The Work Board and Feature Registry still contain stale descriptions/statuses for HOME, CRT layout, action icons, Field Impression and role tasks; the Integration Coordinator owns those files and the owner-correction index.
+- **Owner decision JH-OWN-001:** Field Impression is implemented in source as an optional, collapsed, game-local interpretive note with a 500-character bound; it is not a canonical archive record or quest condition. The owner has not decided whether it belongs in the frozen slice or should be deferred. Do not present it as approved, make it compulsory, or turn it into a progression gate.
+
+### 6. Owner playtest instructions
+
+**Prerequisites:** repository checkout; Python 3 for a local static server (Windows launcher may be `py`); a modern browser with ES-module support. No package installation, npm build or bundler is required for the owner playtest. Node.js 22 is only needed to reproduce the automated test suite.
+
+From the repository root:
+
+```bash
+git checkout game-design
+git pull --ff-only origin game-design
+python -m http.server 8000
+```
+
+Open `http://localhost:8000/`. This is the canonical `index.html` application.
+
+1. Confirm the ordinary JIHANKI home appears on first load; game mode is not the default start screen.
+2. Select PHOTO, open canonical record `photo-02`, then activate FOLLOW RETURN TRACE. The cabinet remains the frame and only the CRT content changes.
+3. Check both scenes, mapped physical game controls, in-CRT hotspots, Pocket, Field Notebook and Save / Status.
+4. Verify channel-return returns from Return Channel to Forecourt; physical HOME exits to ordinary JIHANKI home; BACK TO TRACE returns from archive browsing to the prior game scene.
+5. Save progress, reload and re-enter through the same PHOTO → `photo-02` → FOLLOW RETURN TRACE path. Check that game state resumes and archive collection/receipts/credits remain separate.
+6. Exercise original archive selectors, COIN, MEMORY / PICK UP, pending transaction and maintenance arbitration before using any reset.
+
+**Reset only the game save**
+- Preferred route: while in game mode open SAVE / STATUS → RESET GAME SAVE → confirm.
+- Technical recovery only, remove only these keys from this local origin's `localStorage`: `jihanki.game-engine.save.v1`, `jihanki.game-engine.backup.v1` and `jihanki.game-engine.recovery.v1`.
+- Never call `localStorage.clear()`, clear all site data or remove the archive/receipt/collection keys. Prefer the in-game reset because it also resets in-memory engine state.
+- After updating to a newer commit, hard reload. If stale shell assets persist, unregister only the JIHANKI service worker in browser developer tools, then reload. Do not clear all browser storage.
+
+**What to capture:** branch/commit SHA, browser/version, viewport dimensions/orientation, first-load home, Forecourt, Return Channel, Pocket, Notebook, Save/Status, artifact overlay and post-HOME state; any failed interaction should include reproduction steps and whether it loses state or traps the visitor.
+
+### 7. Dependencies and coordination
+
+- **Systems Engineer:** owns `js/machine.js`. If C4 requires using the existing artifact dialog for long-form game panels, expose a reviewed public machine-owned dialog adapter with an explicit entry contract, close behavior, prior scene/panel return context, focus restoration, Tab/Escape handling and shared audio suppression. No Web shortcut to the private method.
+- **QA Engineer:** update the QA report, playtest guide and QA handoff with runs #165 / `46735463025` and #1405 / `46735463064`; note the guide's stale #151 reference; rerun current-head automation after later source/test changes; complete real-browser desktop/mobile, keyboard, touch, reduced-motion and audio checks. Add the focused host-level accepted/rejected flagged-`operate` cue assertion noted by Sound.
+- **Game Designer:** authored scene HOME wording and the two design-document links are now aligned/fixed. No new scene or content change is requested.
+- **Sound Designer:** preserve the shared audio owner and accepted-result cue mapping; perform audible playback, mute and one-shot tail verification on device.
+- **Integration Coordinator:** reconcile `docs/agents/WORK_BOARD.md`, `docs/agents/FEATURE_REGISTRY.md` and the owner-correction index against the current source/hand-offs. Existing stale references include JH-SYS-001 handoff status, JH-SYS-002 / JH-FTR-018 Field Impression availability, JH-FTR-004 CRT state, JH-FTR-006 icon/text status, JH-FTR-010 old HOME semantics, JH-QA-001 old baseline and JH-QA-002 old path-filter task. Work Board's PR #18 state also conflicts with QA/Sound/Game Designer handoffs; coordinator must reconcile.
+- **Project owner:** decide JH-OWN-001 (Field Impression implement or defer) and carry out JH-OWN-002 independent manual acceptance. Do not mark owner testing complete before that happens.
+
+### 8. Final recommendation
+
+**Web contribution: READY WITH KNOWN LIMITATIONS** for the project's independent owner playtest. The canonical cabinet-hosted implementation is integrated, the latest completed QA baseline and archive validator pass on the tested source snapshot, and the owner has clear local launch and game-only reset instructions. C1–C4 browser/device acceptance, C4 public machine-dialog reuse, JH-OWN-001, QA guide refresh and Coordinator tracking reconciliation remain open. Overall readiness and release acceptance belong to the project owner.
+
+---
+
+## Previous continuation snapshot — superseded by final integration-round update above
 
 **Role:** Web Developer  
 **Task:** JH-WEB-001 — cabinet host and physical action-bank owner test  
