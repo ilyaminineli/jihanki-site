@@ -122,6 +122,32 @@ test("the integrated renderer reuses the eight selectors, coin, HOME and pickup 
   );
 });
 
+test("index.html loads the public game engine before the cabinet host adapter", async () => {
+  const html = await readProjectFile("index.html");
+  const requiredScripts = [
+    "js/game-conditions.js",
+    "js/game-state.js",
+    "js/game-save.js",
+    "js/game-engine.js"
+  ];
+  const positions = requiredScripts.map(path => html.indexOf(path));
+
+  assert.ok(positions.every(position => position >= 0),
+    "the canonical host must load all Systems-owned engine scripts");
+  assert.deepEqual(
+    positions,
+    [...positions].sort((a, b) => a - b),
+    "engine dependencies must load in the Systems contract order"
+  );
+
+  const hostAdapterPosition = html.indexOf("js/game/entry.mjs");
+  assert.ok(hostAdapterPosition >= 0, "the integrated cabinet adapter must be loaded");
+  assert.ok(
+    hostAdapterPosition > positions[positions.length - 1],
+    "the host adapter must load only after the public engine factory is ready"
+  );
+});
+
 test("the archive and machine runtime remain loaded by the canonical entry point", async () => {
   const html = await readProjectFile("index.html");
 
