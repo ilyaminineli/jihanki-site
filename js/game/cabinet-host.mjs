@@ -177,16 +177,37 @@ function renderGame(panel) {
   }
 }
 
+function machineGameViewIsActive() {
+  return window.JIHANKI_MACHINE?.getState?.().currentView === "game";
+}
+
+function ensureMachineGameView() {
+  if (machineGameViewIsActive()) return true;
+  const result = window.JIHANKI_MACHINE?.enterGameMode?.();
+  if (!result?.accepted) {
+    announce("THE MACHINE CANNOT ENTER GAME MODE / " + String(result?.reason || "MACHINE TRANSITION UNAVAILABLE").toUpperCase());
+    return false;
+  }
+  return true;
+}
+
 function enterGameMode() {
-  if (!engine) return;
+  if (!engine) return false;
+  const result = window.JIHANKI_MACHINE?.enterGameMode?.();
+  if (!result?.accepted) {
+    announce("FOLLOW RETURN TRACE UNAVAILABLE / " + String(result?.reason || "MACHINE TRANSITION UNAVAILABLE").toUpperCase());
+    return false;
+  }
   gameMode = true;
   notebookReturnMarkup = null;
   notice = "FOLLOW RETURN TRACE / THE DISPLAY CHANGES INSIDE THE ORIGINAL JIHANKI CABINET.";
   renderGame();
+  return true;
 }
 
 function restoreGameDisplay(message) {
   notebookReturnMarkup = null;
+  if (!ensureMachineGameView()) return;
   if (message) notice = message;
   renderGame();
 }
@@ -248,7 +269,7 @@ function addScreenReturnControl() {
   back.textContent = "BACK TO TRACE";
   group.append(back);
   const machineState = window.JIHANKI_MACHINE?.getState?.();
-  if (machineState?.activeCategory === "text-index") {
+  if (machineState?.activeCategory === "text-index" || machineState?.activeCategory === "notes") {
     const notebook = document.createElement("button");
     notebook.type = "button";
     notebook.dataset.openGameNotebook = "true";
@@ -410,7 +431,7 @@ if (homeButton) {
     event.stopImmediatePropagation();
     if (artifact?.classList.contains("open")) artifactClose?.click();
     const result = engine.returnToStart();
-    if (result.accepted) {
+    if (result.accepted && ensureMachineGameView()) {
       notice = "HOME / RETURNED TO THE STABLE CABINET FORECOURT. GAME PROGRESS IS PRESERVED.";
       if (window.JIHANKI_AUDIO) {
         window.JIHANKI_AUDIO.sfx("home");
@@ -458,7 +479,7 @@ document.addEventListener("keydown", event => {
     event.preventDefault();
     event.stopImmediatePropagation();
     const result = engine.returnToStart();
-    if (result.accepted) {
+    if (result.accepted && ensureMachineGameView()) {
       notice = "RETURNED TO THE STABLE CABINET FORECOURT.";
       if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.setState("idle");
       renderGame();
