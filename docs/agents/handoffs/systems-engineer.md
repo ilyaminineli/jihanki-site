@@ -1,8 +1,92 @@
 # Systems Engineer — Persistent Handoff
 
+## Final integration round update — 1 December 2026
+
+**Final-round Systems status: READY WITH KNOWN LIMITATIONS** for the project owner's independent manual playtest. This classification applies only to the Systems-owned engine/state/save contract; it is not an overall game acceptance or release decision.
+
+**Locked branch:** `game-design` only  
+**Branch HEAD inspected before this handoff update:** `c8ffa92f0d656bf4f0e39fe879899d092bfb373e` (`design: record final handoff commit reference`)  
+**Systems commit in this round:** `b718559b9e488c05a62a8d7c89d9cee50fb48085` — changed only the title of one Systems-owned engine test; no runtime behaviour or assertion was changed.  
+**Systems runtime / schema changes in this round:** none. The latest source SHAs are listed in §2 below and remained unchanged across the inspected concurrent integration commits.
+
+### Final-round task and ownership review
+
+This pass followed the final integration/stabilization prompt and retained the assigned Systems Engineer role. I re-read `docs/README.md`, the Work Board, Feature Registry, owner-correction index and full JH-UI-001 brief, the binding Machine Integration Contract, all available specialist handoffs, the latest QA report and playtest guide, plus the active engine, save, schema, world-data and host integration sources.
+
+The applicable owner correction is **JH-UI-001 — Machine Mode, HOME Lifecycle and CRT Integration**. Its current ledger is C1 **IN_PROGRESS**, C2 **IN_PROGRESS**, C3 **IN_PROGRESS**, C4 **IN_PROGRESS**, C5 **BLOCKED**. Systems does not own those UI acceptance items and has not marked any correction solved. The compact CRT disclosure work exists in the Web host/CSS; reuse of the existing machine window remains dependent on a machine-owned public dialog adapter. Browser/device acceptance remains outstanding.
+
+The one-application contract remains binding: `index.html` is the only player-facing application; game scenes remain inside the original cabinet's `#screen-content` CRT. No standalone game shell, playable `game.html`, iframe or alternate route was introduced.
+
+### Engine and host reconciliation
+
+Systems-owned source remains at these exact blob SHAs:
+
+| Path | Current blob SHA | Final-round result |
+| --- | --- | --- |
+| `js/game-conditions.js` | `c454a510acb7ea14fca5321904d8bb34c5e3944b` | No change; condition evaluator and reference validation retained. |
+| `js/game-state.js` | `9f55a17bc77773ec4335c78058c6d0ed67beae69` | No change; bounded, validated game-only state retained. |
+| `js/game-save.js` | `adba768adfedcbcb427e13a3fb4e5467fcc967d6` | No change; versioned storage, migration, backup/recovery and reset isolation retained. |
+| `js/game-engine.js` | `212ad896940e38cb334676ff1744fcd85b8f8c7d` | No change; public API and game progression retained. |
+| `schemas/game-world.schema.json` | `1aac2e59db3dff16740deb3cb3ccee45200a8a0c` | No change. |
+| `schemas/game-objects.schema.json` | `f58cc88f15843220e66cf1ac93334d14bc8b9b68` | No change. |
+| `schemas/game-quest.schema.json` | `7d76639b491fcbd805ec0263865a714f63ef624d` | No change. |
+| `schemas/game-save.schema.json` | `82953b5db5e88700d962bcce15737b183968e6ae` | No change. |
+| `tests/game-engine-core.test.mjs` | `63bbea6bd83e7c746afb1497f9d30c449bd0b5f3` | One test title clarified; assertions unchanged. |
+| `tests/game-engine-save.test.mjs` | `80378333ed2851090e9fb1369ee50b509576ef9b` | No change. |
+
+The host remains Web-owned at `js/game/cabinet-host.mjs` blob `cdaa7711cda9823be190cf87ac5618d3b86155db`. It constructs the engine from the current composite `data/game/world.json`; the host's Field Notebook form calls `engine.recordImpression()`. No Systems change to the host, world data, machine controller or audio module was made.
+
+**Important HOME distinction:** engine `returnToStart()` returns to the configured starting *game-world scene* and preserves game progress. It is not physical cabinet HOME. Physical HOME and active-scene Escape are Web/machine-owned and use `JIHANKI_MACHINE.exitGameMode()`, preserving the engine save. The Systems-owned test title previously said “physical HOME” while calling `engine.returnToStart()`; commit `b718559b9e488c05a62a8d7c89d9cee50fb48085` corrects that title to identify the in-world engine method. Its setup and assertions are unchanged.
+
+### Current public engine and state contract
+
+The active API remains version 1: `getSnapshot`, `subscribe`, `enterScene`, `returnToStart`, `inspect`, `collect`, `useObject`, `performAction`, `recordImpression`, `save`, `exportSave`, `importSave`, `reset`.
+
+The engine remains responsible for deterministic condition evaluation, scene-local inspection, repeat-safe object acquisition/use, authored quest progression and isolated game state. Relevant event vocabulary used by the current Sound/Web contract includes `object-collected` and `machine-operated`; `sound-heard` records selection of Listen and is not proof of audible playback. The engine remains audio-agnostic; the existing machine audio API remains the only sound/mute owner.
+
+The save remains `jihanki-game-engine-save`, schema version 1, using only:
+- `jihanki.game-engine.save.v1`
+- `jihanki.game-engine.backup.v1`
+- `jihanki.game-engine.recovery.v1`
+
+The engine continues to validate import format/schema/world/state, migrate version 0, preserve invalid data for recovery, preserve future-version saves read-only, use volatile memory when storage is unavailable, and reset only the game namespace. The notebook remains bounded to 100 entries and 500 characters per entry; the event log remains bounded to 100 entries. Game inventory/notebook/quest state is not canonical archive Notes, Collection, receipts, credit, stock or machine view state.
+
+### Field Impression — implemented, owner scope unresolved
+
+The active host/engine contains the bounded Field Impression route. `recordImpression(value)` trims input, rejects blank text and text above 500 characters, and stores accepted content as `kind: "visitor-impression"`, `truthLayer: "interpretive"`, `sourceRecordIds: []` in the game-local notebook/save. It does not mutate canonical Notes or archive data, credits, receipts, collection or stock.
+
+This source implementation is not an approval decision. **JH-OWN-001 remains BLOCKED** pending the project owner's explicit implement/defer decision. The Work Board and Feature Registry still contain stale Field Impression statements and are Integration Coordinator-owned; QA-owned documents now describe the live route and pending decision. Systems did not edit shared tracking files or duplicate the issue tracker. No additional Field Impression feature work should be started while the owner decision remains unresolved.
+
+### Verification — exact remote evidence
+
+The following GitHub Actions jobs ran on the exact inspected branch commit `b718559b9e488c05a62a8d7c89d9cee50fb48085`:
+
+| Workflow | Run ID | Result | Evidence |
+| --- | --- | --- | --- |
+| JIHANKI QA baseline | `46734630959` | **PASS** | `node --test tests/*.test.mjs`; 89 tests, 89 passed, 0 failed, 0 skipped, 0 TODO. Node.js 22. The run includes Systems engine/core and save tests. |
+| Archive and reference integrity | `46734631028` | **PASS** | JavaScript syntax checks; `node scripts/validate-game.mjs`; `node --test tests/game-core.test.mjs` (14/14); `node scripts/validate-interface.mjs`; `node scripts/validate-archive.mjs`; `node scripts/build-media-manifest.mjs --check`. Archive validation covered 361 runtime archive records and 341 media assets. |
+
+The previously reported two broken relative links in Game Designer-owned documents were repaired by Game Design commits `fb3501cb14d214773098e763d9d17eb9d3495e73` and `f7ef9ce3a97c2fed348abc281aa59f64fba26a54`; the archive validator then passed on the exact Systems test commit above.
+
+**Verification boundary:** these are remote GitHub Actions results, not commands executed locally by this Systems session. A local clone was unavailable (GitHub DNS/network resolution failed), so no local `git status`, local Node run or working-tree cleanliness claim is made. No real-browser session, mobile/touch-device pass, screen-reader test, audio audition, offline/quota test or unfamiliar-player playtest was performed by Systems. QA's 89/89 baseline does not replace these checks.
+
+### Remaining status and owner-playtest focus
+
+- **P0 in Systems scope:** none found in the inspected engine/state/save implementation.
+- **P1 in Systems scope:** none confirmed by the current engine/schema/test review or exact-head automation.
+- **P2 in Systems scope:** no runtime defect identified; only the test-title clarification above.
+- **External gates:** JH-OWN-001 Field Impression implement/defer decision; JH-UI-001 C1–C4 browser/device acceptance and C5 integrated acceptance; owner JH-OWN-002 manual playtest. These are not Systems-owned defects.
+- **Owner should exercise first:** contextual entry and save resume; Return Channel → Forecourt via the in-world action versus physical HOME to ordinary JIHANKI home; Carbon Slip repeat-safe pickup; deterministic Three Marks conditions and repeat-safe reward; save/reload; export/import; corrupt/future-version recovery; reset isolation; storage-unavailable feedback. Treat Field Impression as optional/unapproved until JH-OWN-001 is resolved.
+- **Systems recommendation:** the Systems subsystem is ready for independent owner testing with the limitations above. Do not infer that the whole application is ready for release.
+
+The Work Board currently still records JH-SYS-001 as `handoff-refresh-needed` and JH-SYS-002 as `blocked`; the Integration Coordinator owns that reconciliation. This handoff does not edit the Work Board or Feature Registry.
+
+---
+
+
 **Task:** JH-SYS-001 — Systems canonical handoff refresh  
 **Role:** Systems Engineer  
-**Status:** **SOURCE REVIEW COMPLETE — HANDOFF REFRESHED; AUTOMATED / BROWSER ACCEPTANCE NOT RUN BY THIS ROLE**  
+**Previous snapshot status:** SOURCE REVIEW COMPLETE — HANDOFF REFRESHED (superseded by the final-round update above)  
 **Repository:** `ilyaminineli/jihanki-site`  
 **Locked branch:** `game-design`  
 **Inspected base HEAD:** `8c3dabad01f7f0fad075491866eb590fe3d9054f`  
@@ -27,7 +111,7 @@ Systems relevance:
 - **JH-UI-001-C4 — compact CRT / existing machine windows:** keep engine scene, inventory, quest and notebook state separate from machine view/dialog state. Opening or closing an existing machine window must not mutate or reset game progress.
 - **JH-UI-001-C5 — integrated acceptance:** still an integration/QA gate, not something the Systems unit suite can sign off.
 
-The current owner brief records C1 as **IN_PROGRESS** (host change and assertions committed, browser/device acceptance pending), C2 and C3 as **IN_PROGRESS**, C4 as **OPEN**, and C5 as **BLOCKED**. No correction is marked solved by this handoff.
+The final-round correction ledger records C1–C4 as **IN_PROGRESS** and C5 as **BLOCKED**. No correction is marked solved by this handoff.
 
 ## 2. Current runtime layout and load order
 
