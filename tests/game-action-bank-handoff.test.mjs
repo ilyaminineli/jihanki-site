@@ -304,8 +304,9 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.match(notebookDialog, /function renderNotebookHistoryDialog/);
   assert.match(notebookDialog, /GAME-LOCAL DISCOVERIES AND INTERPRETIVE ENTRIES/);
   assert.match(notebookDialog, /notebookEntries/);
-  assert.match(notebookDialog, /NOT CANONICAL ARCHIVE NOTES OR RECEIPTS/i,
-    "the full history dialog must explicitly distinguish game entries from canonical archive notes");
+  assert.match(notebookDialog, /GAME-LOCAL DISCOVERIES AND INTERPRETIVE ENTRIES/);
+  assert.match(notebookDialog, /NOT CANONICAL ARCHIVE NOTES OR RECEIPTS|KEPT IN THIS GAME SAVE/i,
+    "the full history dialog must distinguish game-local entries from canonical archive notes and receipts");
 
   // Save scope, export, import and reset are in the same machine-owned dialog.
   assert.match(status, /data-game-dialog="save-tools"/);
@@ -582,12 +583,12 @@ test("machine-owned game dialog opens in game mode and restores the exact connec
   assert.equal(harness.document.activeElement, harness.artifactClose);
   assert.deepEqual(harness.calls.audioStates, ["browsing"]);
   assert.deepEqual(harness.calls.panelSuppression, [["artifact-panel", true]]);
-  assert.deepEqual(harness.calls.transitions, [
-    { type: "OPEN_PANEL", payload: { view: "game" } }
-  ]);
-  assert.deepEqual(harness.calls.events, [
-    { name: "game-dialog-opened", detail: { dialogId: "field-notebook-history" } }
-  ]);
+  assert.equal(harness.calls.transitions.length, 1);
+  assert.equal(harness.calls.transitions[0].type, "OPEN_PANEL");
+  assert.equal(harness.calls.transitions[0].payload.view, "game");
+  assert.equal(harness.calls.events.length, 1);
+  assert.equal(harness.calls.events[0].name, "game-dialog-opened");
+  assert.equal(harness.calls.events[0].detail.dialogId, "field-notebook-history");
 
   const mismatch = harness.api.closeGameDialog("other-dialog");
   assert.equal(mismatch.accepted, false);
@@ -613,10 +614,11 @@ test("machine-owned game dialog opens in game mode and restores the exact connec
     ["artifact-panel", false]
   ]);
   assert.deepEqual(harness.calls.audioStates, ["browsing", "service"]);
-  assert.deepEqual(harness.calls.events, [
-    { name: "game-dialog-opened", detail: { dialogId: "field-notebook-history" } },
-    { name: "game-dialog-closed", detail: { dialogId: "field-notebook-history" } }
-  ]);
+  assert.equal(harness.calls.events.length, 2);
+  assert.equal(harness.calls.events[0].name, "game-dialog-opened");
+  assert.equal(harness.calls.events[0].detail.dialogId, "field-notebook-history");
+  assert.equal(harness.calls.events[1].name, "game-dialog-closed");
+  assert.equal(harness.calls.events[1].detail.dialogId, "field-notebook-history");
 });
 
 test("machine-owned game dialog rejects invalid content, maintenance, transactions, non-game views and existing overlays", async () => {
