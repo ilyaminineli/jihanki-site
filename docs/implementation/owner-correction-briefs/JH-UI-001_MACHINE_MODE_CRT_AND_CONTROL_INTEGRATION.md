@@ -1,7 +1,7 @@
 # JH-UI-001 — Machine Mode, HOME Lifecycle and CRT Integration
 
 **Type:** Owner-approved corrective implementation brief  
-**Status:** Ready for specialist assignment  
+**Status:** IN PROGRESS — C1 host correction committed; acceptance verification remains open  
 **Priority:** P0 — navigation/lifecycle; P1 — visual integration and responsive refinement  
 **Accountable lead:** Web Developer  
 **Supporting roles:** Game Designer, Systems Engineer, QA Engineer; Integration Coordinator owns reconciliation  
@@ -13,7 +13,7 @@
 
 ---
 
-**Resolution state:** OPEN — the corrections below are not considered solved until implementation and verification evidence are recorded.
+**Resolution state:** OPEN — C1 has a committed source correction and regression assertions, but has not been executed or browser/device verified. C2–C4 remain open; C5 remains blocked.
 
 ## 0. Correction resolution ledger
 
@@ -21,7 +21,7 @@ Keep this ledger current as implementation proceeds. Do not mark an item SOLVED 
 
 | Correction item | Required result | Status | Required evidence before SOLVED |
 | --- | --- | --- | --- |
-| JH-UI-001-C1 — HOME lifecycle | Physical HOME exits game mode to normal JIHANKI home; BACK TO TRACE remains distinct; saved game state survives exit/re-entry. | OPEN | Host/machine implementation commit; state-transition tests; browser verification of HOME, BACK TO TRACE and resume behaviour. |
+| JH-UI-001-C1 — HOME lifecycle | Physical HOME exits game mode to normal JIHANKI home; BACK TO TRACE remains distinct; saved game state survives exit/re-entry. | IN_PROGRESS | Host correction `1bcb2883d379c47645654a1a378e323ce30c474b`; interaction regression assertions `a16c40d77d9a5bd3a430b1be40f3c30af8094675`; architecture assertions `17d68c26de2f6939cee038913d96bfb8a6d4dc58`. Tests not executed; browser/device verification pending. |
 | JH-UI-001-C2 — Round-control pictograms | Eight small round game controls use restrained inline SVG pictograms over transparent hit areas; accessible names, keyboard/touch operation and scene action mappings remain intact. | OPEN | HTML/CSS/host commit; automated mapping/accessibility checks; browser/device screenshots and interaction verification. |
 | JH-UI-001-C3 — CRT visual parity | Game CRT reuses existing JIHANKI colour, type and surface tokens; no competing green theme. | OPEN | Styling commit; token/contrast checks; screenshots compared with the ordinary JIHANKI home and archive surfaces. |
 | JH-UI-001-C4 — Compact CRT and module reuse | Scene/panels fit the real CRT; longer content and established archive/system functions use existing machine windows/modules rather than duplicate implementations. | OPEN | Renderer/integration commit; checks for module reuse and return context; desktop/mobile browser verification. |
@@ -30,6 +30,16 @@ Keep this ledger current as implementation proceeds. Do not mark an item SOLVED 
 **Status update rule:** the accountable owner updates the relevant item status and evidence after implementation/verification. The Integration Coordinator reconciles the folder index and Work Board. The overall brief status changes to SOLVED only when C1–C5 are all SOLVED. Deferred work remains not solved unless the project owner formally changes the brief's scope.
 
 ---
+
+## Current implementation update — 1 December 2026
+
+- **C1 is IN_PROGRESS, not SOLVED.** Physical HOME and Escape from an active game scene now delegate to the existing machine-owned `JIHANKI_MACHINE.exitGameMode()` path. The original machine renders normal JIHANKI home; BACK TO TRACE is unchanged.
+- Pending archive transactions can reject the exit. In that case the host announces that the pending transaction must finish or be cancelled, without clearing the game view or playing the HOME cue. Maintenance remains the machine's owner.
+- On accepted exit, only transient host presentation state is cleared. The game engine/save is not reset.
+- Runtime commit: `1bcb2883d379c47645654a1a378e323ce30c474b`.
+- Regression assertion commits: `a16c40d77d9a5bd3a430b1be40f3c30af8094675`, `17d68c26de2f6939cee038913d96bfb8a6d4dc58`.
+- The Sound Designer's later commit `0eda845286b255b5f7c38c7bdc7cc29168cf9f28` reconciles the shared cue map to the machine-owned HOME exit and accepted operation cue.
+- **Not yet verified:** the test suite was not executed in this environment; no browser/device screenshots, desktop/mobile interaction checks, or save/re-entry manual test were performed. No CI status was returned for the current head.
 
 ## 1. Why this task exists
 
