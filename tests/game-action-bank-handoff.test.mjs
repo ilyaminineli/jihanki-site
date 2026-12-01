@@ -84,6 +84,8 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
   assert.ok(bankStart >= 0 && bankEnd > bankStart,
     "the eight-button action bank must be a separate cabinet element");
   const bank = html.slice(bankStart, bankEnd + 6);
+  assert.match(bank, /role="group"/,
+    "the eight scene-specific controls must expose a semantic group to assistive technology");
   assert.match(bank, /aria-label="Cabinet game actions"/);
   assert.match(bank, /aria-hidden="true"/);
   assert.match(bank, /\shidden(?:\s|>)/,
