@@ -5,7 +5,7 @@
 **Status:** **READY WITH KNOWN LIMITATIONS** for the project owner's independent browser test  
 **Target branch:** `docs/art-game-direction-and-milestones`  
 **QA-tested source/test commit:** `af3b46a614ac9ac678dbfa15b7cc59f897268c35`  
-**Latest branch head inspected before this report update:** `c7a13e6e441d185840f2f85127ba125159300787`  
+**Latest branch head inspected before this report update:** `d4b55e2c0073b43ffc4e8cee7a1129017f81f551`  
 **PR #18:** open/draft, unmerged  
 **Branch comparison at inspection:** 160 commits ahead, 2 behind `main`  
 **Deployment:** none
@@ -21,6 +21,8 @@ The original machine-host architecture and new physical game-action bank pass th
 - **Archive validator run #1310**, ID `46689654830`, QA report head `024c1a8362847e02af727f0a7c8cb12fb448d801`: **success**.
 - **Archive validator run #1311**, ID `46689665817`, QA handoff head `bb8bf62f3a99c9b0f18d08383fe747e700941ba8`: **success**.
 - **Archive validator run #1312**, ID `46689805200`, latest role-handoff head `c7a13e6e441d185840f2f85127ba125159300787`: **success**.
+- **Archive validator run #1313**, ID `46690141561`, QA report/guide head `677de93e18db269025cceb06a4b0671386317025`: **success**.
+- **Archive validator run #1315**, ID `46690256620`, latest QA role-handoff head `d4b55e2c0073b43ffc4e8cee7a1129017f81f551`: **success**.
 
 All commits after QA run #93 changed QA-owned documentation and handoff files only. Runtime and QA test source at the tested commit remained unchanged. Archive validation was rerun on the later documentation heads.
 
