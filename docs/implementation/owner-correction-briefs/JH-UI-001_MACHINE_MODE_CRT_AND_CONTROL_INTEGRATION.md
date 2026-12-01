@@ -21,9 +21,9 @@ Keep this ledger current as implementation proceeds. Do not mark an item SOLVED 
 
 | Correction item | Required result | Status | Required evidence before SOLVED |
 | --- | --- | --- | --- |
-| JH-UI-001-C1 — HOME lifecycle | Physical HOME exits game mode to normal JIHANKI home; BACK TO TRACE remains distinct; saved game state survives exit/re-entry. | IN_PROGRESS | Host correction `1bcb2883d379c47645654a1a378e323ce30c474b`; interaction regression assertions `a16c40d77d9a5bd3a430b1be40f3c30af8094675`; architecture assertions `17d68c26de2f6939cee038913d96bfb8a6d4dc58`. Tests not executed; browser/device verification pending. |
+| JH-UI-001-C1 — HOME lifecycle | Physical HOME exits game mode to normal JIHANKI home; BACK TO TRACE remains distinct; saved game state survives exit/re-entry. | IN_PROGRESS | Host correction `1bcb2883d379c47645654a1a378e323ce30c474b`; interaction assertions `a16c40d77d9a5bd3a430b1be40f3c30af8094675`; architecture assertions `17d68c26de2f6939cee038913d96bfb8a6d4dc58`. QA baseline later reports 87/87 tests passed at `9a44601d`; this includes the updated regression tests. Real-browser/device verification pending. |
 | JH-UI-001-C2 — Round-control pictograms | Eight small round game controls use restrained inline SVG pictograms over transparent hit areas; accessible names, keyboard/touch operation and scene action mappings remain intact. | OPEN | HTML/CSS/host commit; automated mapping/accessibility checks; browser/device screenshots and interaction verification. |
-| JH-UI-001-C3 — CRT visual parity | Game CRT reuses existing JIHANKI colour, type and surface tokens; no competing green theme. | OPEN | Styling commit; token/contrast checks; screenshots compared with the ordinary JIHANKI home and archive surfaces. |
+| JH-UI-001-C3 — CRT visual parity | Game CRT reuses existing JIHANKI colour, type and surface tokens; no competing green theme. | IN_PROGRESS | Styling commit `40d7bf5ec605da61ba87a2446ea39075ca697893`; 68 literal colour values replaced with existing monochrome tokens; source check found zero remaining hex/RGB colour literals. Contrast review and side-by-side browser screenshots remain pending. |
 | JH-UI-001-C4 — Compact CRT and module reuse | Scene/panels fit the real CRT; longer content and established archive/system functions use existing machine windows/modules rather than duplicate implementations. | OPEN | Renderer/integration commit; checks for module reuse and return context; desktop/mobile browser verification. |
 | JH-UI-001-C5 — Integrated acceptance | All four corrections coexist without regressions to archive selectors, COIN, MEMORY / PICK UP, maintenance, archive records, audio, persistence and responsive behaviour. | BLOCKED | Final tested HEAD SHA; automated regression results; recorded real-browser/device test matrix and screenshots. Depends on C1–C4. |
 
@@ -40,6 +40,13 @@ Keep this ledger current as implementation proceeds. Do not mark an item SOLVED 
 - Regression assertion commits: `a16c40d77d9a5bd3a430b1be40f3c30af8094675`, `17d68c26de2f6939cee038913d96bfb8a6d4dc58`.
 - The Sound Designer's later commit `0eda845286b255b5f7c38c7bdc7cc29168cf9f28` reconciles the shared cue map to the machine-owned HOME exit and accepted operation cue.
 - **Not yet verified:** the test suite was not executed in this environment; no browser/device screenshots, desktop/mobile interaction checks, or save/re-entry manual test were performed. No CI status was returned for the current head.
+
+## Current implementation update — 1 December 2026 (continued)
+
+- **C1 — IN_PROGRESS:** physical HOME and Escape use `JIHANKI_MACHINE.exitGameMode()`; pending transaction rejection preserves the current game view, maintenance retains machine ownership, accepted exit returns to original JIHANKI home without resetting the engine save. Runtime commit `1bcb2883d379c47645654a1a378e323ce30c474b`; regression assertion commits `a16c40d77d9a5bd3a430b1be40f3c30af8094675` and `17d68c26de2f6939cee038913d96bfb8a6d4dc58`.
+- **C3 — IN_PROGRESS:** `css/crt-game.css` now uses existing JIHANKI monochrome tokens in place of its green-tinted literal palette. Commit `40d7bf5ec605da61ba87a2446ea39075ca697893`. Source-level replacement covered 68 colour literals; no raw hex/RGB colours remain in this stylesheet. Visual contrast and native-CRT browser screenshots remain unverified.
+- QA's baseline run `46724567855` at commit `9a44601dbe87ef79fdb131be41d7e90dd236ff04` reported 87 passed, 0 failed, 0 skipped, 0 TODO. This is historical to that tested SHA, not a fresh run after C3.
+- C2 remains open pending an approved pictogram mapping from Game Design. C4 remains open pending a small interaction/design note and coordination on existing machine-window APIs. C5 remains blocked until C1–C4 are solved and integrated acceptance is verified.
 
 ## 1. Why this task exists
 
