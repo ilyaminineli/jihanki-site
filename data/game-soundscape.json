@@ -4,28 +4,28 @@
   "status": "runtime-bindings-audited",
   "sceneId": "cabinet-forecourt",
   "classification": "interpretive",
-  "intent": "A restrained roadside machine soundscape: one existing low-level machine bed, brief mechanical responses to deliberate operations, and silence between them. No conventional level music or random ambience.",
+  "intent": "One restrained sound identity for the original JIHANKI cabinet. The existing machine loop and operations remain the audio world in both archive and future CRT game-world states. No separate game player, game-only mute preference, conventional level music, random ambience or decorative sound layer.",
   "activation": {
-    "autoplay": false,
-    "start": "after-first-explicit-user-gesture",
+    "application": "index.html",
+    "start": "The original js/audio.js document pointerdown gesture and existing cabinet controls; no separate game start screen or page transition is an audio activation step.",
     "runtimeApi": "JIHANKI_AUDIO.start",
-    "actualEntryPoint": {
-      "page": "game.html",
-      "control": "#begin-game",
-      "handler": "js/game/app.mjs:startAmbient",
-      "order": [
-        "JIHANKI_AUDIO.setState(current scene profile)",
-        "JIHANKI_AUDIO.start"
-      ]
+    "hostModule": "js/audio.js",
+    "currentHostEvidence": {
+      "indexLoadsSharedAudioModule": true,
+      "indexLoadsGameEntryModule": true,
+      "gameEntryModulePurpose": "Currently only stops archive audio surfaces before the legacy external link navigates away; it does not mount the game renderer.",
+      "gameRendererLoadedByIndex": false,
+      "legacyPlayableDestination": "game.html",
+      "legacyDestinationIsApproved": false
     },
     "mute": {
       "runtimeApi": "JIHANKI_AUDIO.toggleMute",
       "readApi": "JIHANKI_AUDIO.isMuted",
       "preferenceKey": "jihanki.audio.muted.v1",
       "owner": "js/audio.js",
-      "control": "game.html#mute-toggle",
-      "handler": "js/game/app.mjs:toggleMute",
-      "rule": "Reuse the application's shared mute state and preference; do not add a game-only mute key."
+      "control": "Original cabinet HOME sound setting and maintenance ambient setting",
+      "handler": "js/machine.js",
+      "rule": "Archive and game-world states must reuse the same host preference and control. Do not add game-only mute UI or a second preference."
     }
   },
   "ambience": [
@@ -42,33 +42,33 @@
       "defaultEnabled": true,
       "referenceLevel": 0.095,
       "levelOwner": "js/audio.js PROFILES.idle",
-      "scope": "cabinet-forecourt",
-      "note": "The loop is already part of the cabinet runtime. Reuse it; do not instantiate a second player or layer another continuous bed."
+      "scope": "one-original-cabinet-across-archive-and-crt-game-states",
+      "note": "Reuse the original machine loop across every CRT state. Never instantiate another ambient player or stop/recreate the loop on an in-cabinet scene transition."
     }
   ],
   "sceneProfiles": [
     {
       "sceneId": "cabinet-forecourt",
-      "sceneRole": "cabinet-forecourt",
+      "sceneRole": "stable-cabinet-forecourt",
       "api": "JIHANKI_AUDIO.setState",
       "state": "idle",
-      "runtimeCondition": "startAmbient() when currentSceneId is not machine-interior; returnToStart() after returning to cabinet",
-      "reason": "The machine is present but not demanding attention."
+      "runtimeCondition": "Target CRT profile when the player is at the stable forecourt/cabinet state; not yet wired because the game renderer is not mounted in index.html.",
+      "reason": "The original machine is present without demanding attention."
     },
     {
       "sceneId": "machine-interior",
-      "sceneRole": "machine-interior",
+      "sceneRole": "internal-machine-space",
       "api": "JIHANKI_AUDIO.setState",
       "state": "service",
-      "runtimeCondition": "startAmbient() or an accepted scene transition when currentSceneId === machine-interior",
-      "reason": "The interior is quieter and more enclosed through an existing machine profile, without adding a new source."
+      "runtimeCondition": "Target CRT profile when an accepted game-state transition enters an internal machine space.",
+      "reason": "Reuse the existing quiet, enclosed service profile; do not add a second interior loop."
     },
     {
       "sceneRole": "return-to-cabinet",
       "api": "JIHANKI_AUDIO.setState",
       "state": "idle",
-      "runtimeCondition": "returnToStart()",
-      "reason": "Restore the forecourt baseline after a return transition."
+      "runtimeCondition": "Target profile when HOME or the agreed return operation restores the stable cabinet state.",
+      "reason": "Restore the original cabinet baseline without stopping or restarting the loop."
     }
   ],
   "cues": [
@@ -83,12 +83,8 @@
       "args": [
         "button"
       ],
-      "policy": {
-        "explicitActivationOnly": true,
-        "neverOnHoverOrFocus": true,
-        "maximumOneCuePerAcceptedOperation": true,
-        "throttle": "Existing JIHANKI_AUDIO.sfx 45 ms guard; no game-specific debounce is added."
-      }
+      "architectureScope": "legacy-separate-page-only",
+      "migrationRule": "Preserve the tactile meaning when migrating to the CRT, but do not replay this cue if the original machine control handler already emitted its button feedback."
     },
     {
       "id": "machine-item-taken",
@@ -108,11 +104,13 @@
         "jihanki-sfx-take-off",
         "jihanki-sfx-pickup-close"
       ],
+      "architectureScope": "legacy-separate-page-only",
       "policy": {
         "onlyForTheCarbonSlipRetrievedFromTheMachinePickupTray": true,
         "maximumOneSequenceOnFirstCollection": true,
         "doNotUseForObjectsCollectedElsewhereInTheWorld": true,
-        "doNotReplayWhenAlreadyHeld": true
+        "doNotReplayWhenAlreadyHeld": true,
+        "migrationRule": "When the integrated interaction uses the original memory/pickup control or the canonical dispense transaction, use the cabinet's existing sequence instead of replaying this legacy game-only sequence."
       }
     },
     {
@@ -130,7 +128,9 @@
       "policy": {
         "onlyWhenTheGameActuallyAcceptsACoin": true,
         "maximumOneCuePerAcceptedCoin": true,
-        "currentSliceHasNoCoinAcceptanceAction": true,
+        "currentSeparateGameSliceHasNoCoinAcceptanceAction": true,
+        "originalCabinetAlreadyImplementsAcceptedCreditSound": true,
+        "reuseOriginalCabinetAcceptCoinHandler": true,
         "doNotSimulateATransactionOnlyToPlayThisCue": true
       }
     },
@@ -149,8 +149,10 @@
       "policy": {
         "onlyWhenAGameReceiptIsActuallyCreated": true,
         "maximumOneCuePerReceipt": true,
-        "currentSliceHasNoGameReceiptEvent": true,
-        "doNotConfuseNotebookEntriesOrTheCarbonSlipWithMachineReceipts": true
+        "currentSeparateGameSliceHasNoGameReceiptEvent": true,
+        "originalCabinetAlreadyPlaysTicketCueAsPartOfSuccessfulDispenseSequence": true,
+        "doNotConfuseNotebookEntriesOrTheCarbonSlipWithMachineReceipts": true,
+        "doNotDuplicateTheOriginalCabinetReceiptAndPickupSequence": true
       }
     }
   ],
@@ -189,66 +191,125 @@
   },
   "runtimeIntegration": {
     "status": "verified-against-current-source",
-    "page": "game.html",
+    "page": "index.html",
     "audioModule": "js/audio.js",
-    "adapter": "js/game/app.mjs",
-    "stateModule": "js/game/core.mjs",
+    "adapter": "js/machine.js",
+    "stateModule": "js/interaction-model.js",
     "configLoadedByRuntime": false,
-    "contractStyle": "The current page calls JIHANKI_AUDIO directly from app.mjs. There is no custom game-audio event bus and game-soundscape.json is a declarative integration specification, not a runtime-loaded configuration.",
+    "contractStyle": "The original application owns one JIHANKI_AUDIO instance and makes direct calls from js/machine.js. The game renderer is not yet mounted in the CRT. The soundscape JSON is a declarative handoff, not a runtime-loaded configuration or a second audio owner.",
     "activeBindings": [
       {
-        "trigger": "Explicit click on #begin-game",
-        "function": "startAmbient()",
+        "trigger": "First pointerdown in the original application document",
+        "function": "js/audio.js start()",
         "calls": [
-          "JIHANKI_AUDIO.setState",
           "JIHANKI_AUDIO.start"
-        ]
-      },
-      {
-        "trigger": "Accepted spot action where spot.action === operate",
-        "function": "interact(spot)",
-        "calls": [
-          "JIHANKI_AUDIO.sfx(button)"
         ],
-        "currentSpotId": "cooling-switch"
+        "note": "The existing user-gesture start path; do not add a separate game start screen."
       },
       {
-        "trigger": "First accepted collection at pickup-tray",
-        "function": "interact(spot)",
+        "trigger": "Activation of one of the eight .product selectors",
+        "function": "js/machine.js selector click handler",
         "calls": [
-          "JIHANKI_AUDIO.eventSequence(takeOff, pickupClose)"
+          "JIHANKI_AUDIO.start",
+          "JIHANKI_AUDIO.sfx(button)",
+          "JIHANKI_AUDIO.setState(browsing)"
         ],
-        "currentObjectId": "obj-carbon-slip"
+        "note": "One cue for a physical selector activation, not hover or focus."
       },
       {
-        "trigger": "Scene transition",
-        "function": "interact(spot)",
+        "trigger": "Accepted physical coin insertion",
+        "function": "acceptCoin(source)",
+        "condition": "applyTransition(INSERT_CREDIT).accepted === true",
         "calls": [
-          "JIHANKI_AUDIO.setState(service when machine-interior; otherwise idle)"
-        ]
+          "JIHANKI_AUDIO.eventCue(coinDrop)",
+          "JIHANKI_AUDIO.setState(dispensing, 850)"
+        ],
+        "note": "Credit-limit and other rejected insertions do not play the acceptance cue."
       },
       {
-        "trigger": "Return to cabinet",
-        "function": "returnToStart()",
+        "trigger": "Physical HOME control",
+        "function": "showHome() through the HOME handler",
         "calls": [
+          "JIHANKI_AUDIO.sfx(home)",
           "JIHANKI_AUDIO.setState(idle)"
-        ]
+        ],
+        "note": "This is the cabinet's stable return path."
       },
       {
-        "trigger": "Click on #mute-toggle",
-        "function": "toggleMute()",
+        "trigger": "Memory / pickup control activation",
+        "function": "memoryButton click handler",
+        "calls": [
+          "JIHANKI_AUDIO.sfx(button)",
+          "dispense()"
+        ],
+        "note": "The button response may occur even when a dispense is subsequently blocked; the transaction sequence below is success-only."
+      },
+      {
+        "trigger": "Successful dispense after receipt creation, collection update and PURCHASE_COMPLETE",
+        "function": "purchase(item)",
+        "calls": [
+          "JIHANKI_AUDIO.eventSequence(ticket, takeOff, pickupClose)"
+        ],
+        "note": "One canonical machine receipt/pickup sequence; not a cue on receipt download or print."
+      },
+      {
+        "trigger": "Archive record opening",
+        "function": "openItem(item, receipt)",
+        "calls": [
+          "JIHANKI_AUDIO.sfx(button)",
+          "JIHANKI_AUDIO.setState(reading)"
+        ],
+        "note": "Receipt views use the existing short dispensing profile before returning to the view profile."
+      },
+      {
+        "trigger": "Archive view change",
+        "function": "audioStateForView()",
+        "calls": [
+          "JIHANKI_AUDIO.setState"
+        ],
+        "note": "Category/location/exploration=browsing; collection/museum=collection; temporal/home=idle; maintenance/service=service."
+      },
+      {
+        "trigger": "Maintenance entry and exit",
+        "function": "enterMaintenance() / exitMaintenance()",
+        "calls": [
+          "JIHANKI_AUDIO.setState(service)",
+          "JIHANKI_AUDIO.sfx(home)",
+          "JIHANKI_AUDIO.setState(idle)"
+        ],
+        "note": "Reuse the cabinet's existing service transition and HOME return."
+      },
+      {
+        "trigger": "HOME or maintenance ambient mute control",
+        "function": "js/machine.js shared mute handlers",
         "calls": [
           "JIHANKI_AUDIO.toggleMute",
           "JIHANKI_AUDIO.isMuted"
-        ]
+        ],
+        "note": "All settings use the same jihanki.audio.muted.v1 preference."
       }
     ],
+    "legacySeparatePage": {
+      "page": "game.html",
+      "adapter": "js/game/app.mjs",
+      "entryModuleInOriginalIndex": "js/game/entry.mjs",
+      "entryModuleCurrentBehaviour": "Stops existing archive audio surfaces and the loop when the external forecourt link is clicked; it does not mount game rendering in the CRT.",
+      "directGameCalls": [
+        "startAmbient() starts the loop from #begin-game",
+        "interact(spot) plays button for accepted operate actions",
+        "first Carbon Slip pickup plays takeOff then pickupClose",
+        "scene transitions select service or idle",
+        "a separate #mute-toggle reads and changes the shared localStorage preference"
+      ],
+      "disposition": "Salvage game state and useful cue semantics, but migrate them into the existing cabinet host and its control handlers. Do not keep this page as the playable destination or embed it."
+    },
     "nonBindings": [
-      "The sound-heard state in core.mjs records a listening action and provides text; it does not play a separate field recording.",
-      "There is no accepted-coin action in the current slice.",
-      "There is no game receipt-issued event in the current slice; notebook entries and the Carbon Slip are not machine receipts."
+      "index.html loads js/game/entry.mjs, but that module currently only performs cleanup before external page navigation; it does not load the game renderer or game core into the CRT.",
+      "data/game-soundscape.json is not imported by the current runtime.",
+      "The original cabinet already implements accepted coin and successful receipt/pickup sounds; a migrated game action must not create a second cue path for the same operation.",
+      "The legacy forecourt-hum and return-pipe listen actions record sound-heard and provide text; they do not start a separate field recording."
     ],
-    "nextIntegrationStep": "If the soundscape JSON is intended to become authoritative runtime data rather than a declarative specification, the Web Developer must load it in app.mjs and resolve the existing direct calls from the definition. This is a Web Developer-owned change and is not made by the Sound Designer."
+    "nextIntegrationStep": "The Web Developer must mount the renderer inside the original CRT and route its accepted actions through the existing machine controls and this single JIHANKI_AUDIO owner. If semantic game-state notifications are required, the Systems Engineer and Web Developer must agree on them; the audio adapter must not duplicate canonical coin or dispense actions."
   },
   "integrationEvents": {
     "status": "proposed-contract-align-with-systems-engineer-before-wiring",
@@ -256,28 +317,58 @@
       "game.machine.coin.accepted",
       "game.receipt.issued"
     ],
-    "note": "Only the reserved coin and receipt events remain proposed. The active control and pickup cues are wired directly through source-level conditions in js/game/app.mjs; these labels are not emitted by a custom event bus."
+    "note": "These remain proposed semantic names for game-state integration only; they are not emitted by a custom sound bus. The original cabinet already implements accepted-credit and receipt/dispense operations with their audio. The integrated game must reuse those host operations and must not emit duplicate coin/ticket/pickup cues."
   },
   "integrationRules": [
-    "Do not create another ambient Audio player. The current game entry uses the existing js/audio.js loop.",
-    "Do not use the randomized Sound Lab field-mix shuffle as game ambience or as a deterministic puzzle signal.",
-    "Do not add a continuous field-recording layer until its content and loop seam have been auditioned.",
+    "JIHANKI_AUDIO in the original index.html application is the only sound owner for archive and game-world states.",
+    "Do not add another Audio player, persistent loop, audio context, game-only mute control or game-only mute preference.",
+    "Do not use game.html, a second shell or an iframe as the playable sound host; game scenes must remain inside the original CRT and cabinet.",
+    "Use JIHANKI_AUDIO.setState for accepted CRT scene/view changes; do not stop and recreate the ambient loop between internal and external machine states.",
+    "Route coin, HOME, selectors, memory/pickup, receipt and maintenance actions through the existing machine-control semantics. Do not double-fire a cue when the host handler already played it.",
+    "Do not play coin or ticket cues for rejected/blocked transactions, notebook entries, impressions or objects that are not actual machine receipts/dispenses.",
+    "Do not use the randomized Sound Lab field-mix shuffle as game ambience or a deterministic puzzle signal.",
+    "Do not add continuous field-recording layers until the source content and loop seam have been auditioned.",
     "Never play a cue on hover, focus movement, passive scene load, idle timers or random events.",
-    "The cooling relay operation may play one button cue when accepted; first collection of the Carbon Slip may play one pickup sequence.",
-    "Do not play coin or ticket cues until the game actually models coin acceptance or a machine-issued game receipt.",
     "All clues, interactions, transitions, inventory changes and returns must remain understandable with sound muted or unavailable.",
-    "Any future custom Audio element must check the shared mute state, stop when muted or when leaving the scene, and never create a second persistent mute preference.",
-    "The current game.html does not load js/soundscape.js or js/listening-room.js; do not add those surfaces to the game page merely to control audio that it does not instantiate.",
-    "Do not call JIHANKI_AUDIO.bindMedia for the optional ducked field clip: the current binding path suppresses the ambience loop completely while media is active."
+    "Any future custom Audio element must use the shared mute state, stop when muted or when leaving the relevant CRT state, and never create a second persistent mute preference.",
+    "Keep eli-texture-road-crickets disabled until it is auditioned and a mute-safe, scene-scoped playback adapter exists.",
+    "Do not call JIHANKI_AUDIO.bindMedia for the optional ducked field clip: the current binding path suppresses the ambience loop completely while bound media is active."
   ],
   "accessibility": {
     "sharedMuteControl": true,
     "sharedMutePreference": "jihanki.audio.muted.v1",
+    "sharedMachineAudioOwner": "js/audio.js",
+    "noGameOnlyMuteControl": true,
     "reducedMotionIndependent": true,
     "keyboardAndTouchParity": true,
     "noHoverOnlyFeedback": true,
     "silentFallback": "Missing, blocked or muted audio does not block any game action or progression.",
     "soundNotRequiredForComprehension": true,
-    "currentMuteLimitation": "The existing mute API mutes the continuous loop and prevents new SFX calls, but it does not stop a one-shot Audio object that is already playing. For eventSequence, a muted state prevents the next cue in the sequence but cannot cancel the currently playing cue. The app exposes the shared mute control; it does not add active one-shot cancellation."
+    "currentMuteLimitation": "The existing mute API mutes the continuous loop and prevents new SFX calls, but it does not stop a one-shot Audio object that is already playing. For eventSequence, a muted state prevents the next cue in the sequence but cannot cancel the currently playing cue."
+  },
+  "architectureStatus": "original-cabinet-audio-audited-game-renderer-not-yet-mounted-in-crt",
+  "cabinetHostProfiles": {
+    "idle": "Stable cabinet/home and forecourt",
+    "browsing": "Archive category, location and exploration browsing",
+    "reading": "Archive record, clue or detailed inspection",
+    "dispensing": "Transient accepted-credit or successful receipt/dispense transaction only",
+    "service": "Maintenance and internal machine space",
+    "collection": "Collection and Museum",
+    "anomaly": "Only a deterministic, explicitly authored anomaly state; not random background ambience"
+  },
+  "cabinetHostControlContract": {
+    "selectorCount": 8,
+    "selectorClass": ".product",
+    "coinControl": "#coin-button",
+    "homeControl": "#home-button",
+    "pickupControl": "#memory-button",
+    "sharedSoundControl": "Existing HOME screen and maintenance ambient settings",
+    "canonicalSuccessfulDispenseSequence": [
+      "ticket",
+      "takeOff",
+      "pickupClose"
+    ],
+    "canonicalAcceptedCoinCue": "coinDrop",
+    "duplicatePrevention": "The integrated game must reuse the canonical machine handler whenever it represents the same coin insertion, HOME operation or machine dispense. Never play both legacy game and cabinet sequences for one action."
   }
 }
