@@ -2,8 +2,9 @@
 
 **Role:** Sound Designer  
 **Branch:** `game-design`  
-**Source base inspected for this Sound reconciliation:** `005d6724c2e3d243a48192b6630d35d6ba3bc7c8`  
-**Latest Sound cue-map commit:** `0eda845286b255b5f7c38c7bdc7cc29168cf9f28`  
+**Latest shared source snapshot re-audited:** `e1c622a3d6c5d1bfeb7c7a1332b13ccd083ad291`  
+**Sound-map event-contract commit:** `9803169835023dcfcb0d45b5c80d9bbf8f410c8a`  
+**Earlier Sound commits:** `0eda845286b255b5f7c38c7bdc7cc29168cf9f28`, `9a44601dbe87ef79fdb131be41d7e90dd236ff04`, `f7e7627c0d9c417e08c6ee2a7a1703a8aafe3aeb`  
 **Task / feature:** `JH-SND-001` / `JH-FTR-016`  
 **Final-round status:** **READY WITH KNOWN LIMITATIONS** — the source-level audio integration is aligned to the machine-hosted build; real-browser and audible playback verification remain for the owner  
 **Scope:** Soundscape definition and documentation only. No application, CSS, game-engine, machine-control, archive, audio-runtime or QA-owned source files changed.
@@ -149,37 +150,53 @@ Do not enable it until it has been auditioned and a scene-scoped player can resp
 
 The current `js/game/cabinet-host.mjs` `performHotspot(spotId)` path first calls `engine.performAction(spotId)`. Rejected results return before any cue. After an accepted result, the host emits exactly one `JIHANKI_AUDIO.sfx("button")` when the authored hotspot has `spot.action === "operate"` and a truthy `spot.flagId`.
 
-This direct action-result call is the active sound binding. The engine snapshot subscription is used to render state and does not dispatch this cue. Do not add a second event listener for `machine-operated`; doing so would risk duplicate feedback. Unflagged operations, other hotspot types and rejected actions remain silent. The sound map records this as implemented in the Web-owned host adapter; no audio runtime change was required from Sound Design.
+This direct action-result call is the active sound binding. The Systems engine emits the exact event type `machine-operated` with `detail.hotspotId`; the sound map uses that event name verbatim. The current Web host does not dispatch audio from the subscription payload: it emits one `JIHANKI_AUDIO.sfx("button")` after the accepted `performHotspot()` result, and only when the hotspot is `operate` with a truthy `flagId`. Unflagged operations, other hotspot types and rejected actions remain silent. Do not add a second event listener for this cue.
+
+### Systems engine event-contract alignment
+
+The sound map uses the Systems contract's exact engine event types for the two game actions that have cues:
+
+- `machine-operated` — `detail.hotspotId` identifies the accepted `cooling-switch` action. The Web host emits one `button` cue directly after the accepted command result when the hotspot has a `flagId`.
+- `object-collected` — `detail.objectId === "obj-carbon-slip"` identifies the accepted Carbon Slip collection. The Web host emits `takeOff` then `pickupClose` only after the physical pickup action succeeds and the item was not already held.
+- `scene-entered` changes only the existing ambience profile; it adds no transition sting.
+- `sound-heard` records the visitor's Listen selection and written response; it does not start another recording or imply that playback was audible.
+- `machine-home` is emitted by the engine's `returnToStart()` game-scene method. The current physical HOME path does **not** call that method: it exits game mode through `JIHANKI_MACHINE.exitGameMode()` and uses the host's one HOME cue only after acceptance.
+
+The Systems public subscription supplies `(snapshot, event)`, with `event.type`, `event.detail` and `event.events`. The current Web host subscription uses snapshots for rendering; machine-operation and pickup cues remain direct accepted-result calls. This is intentional: do not wire the same cues a second time from `engine.subscribe()`.
 
 ## 8. Verification evidence and boundary
 
 ### Source checks performed in this final pass
 
-Inspected the remote `game-design` source base at `005d6724c2e3d243a48192b6630d35d6ba3bc7c8` and rechecked the current host during this reconciliation. The sound-map update is recorded at `0eda845286b255b5f7c38c7bdc7cc29168cf9f28`. Checked:
+Re-audited the shared remote `game-design` branch at `e1c622a3d6c5d1bfeb7c7a1332b13ccd083ad291`, including the current Sound map and the changed Web/Systems/Game Design files. The Sound-map event-alignment commit is `9803169835023dcfcb0d45b5c80d9bbf8f410c8a`. Checked:
 
 - `index.html` loads the one shared audio module and the in-CRT game host.
 - `js/audio.js` owns the single loop, existing profiles, shared mute preference and audio methods.
 - `js/machine.js` owns the original selectors, accepted coin insertion, ordinary HOME, archive pickup, record reading and successful archive dispense.
-- `js/game/cabinet-host.mjs` mounts inside the CRT; accepted flagged `operate` hotspots emit one button cue from the accepted action-result path; HOME/Escape delegate to the machine-owned mode exit and emit one cue only after acceptance.
-- `data/game/world.json` still contains the Forecourt `pickup-tray` collect action for `obj-carbon-slip` and the Return Channel `cooling-switch` operate action.
+- `js/game/cabinet-host.mjs` at `cdaa7711cda9823be190cf87ac5618d3b86155db` keeps the direct accepted-result cue path and machine-owned HOME exit.
+- `js/game-engine.js` at `212ad896940e38cb334676ff1744fcd85b8f8c7d` emits `object-collected`, `machine-operated`, `scene-entered`, `sound-heard` and the other documented public events.
+- `data/game/world.json` at `4125ef335183374f6c1cb5618a4ca7d9d2efe307` retains stable `pickup-tray` / `obj-carbon-slip` and `cooling-switch` / `cooling-relay-on` semantics; its authored orientation strings now match the machine-owned HOME lifecycle.
+- `js/audio.js` at `221db3edfc26470dbb3867306f4fad61c178c913` remains the sole shared audio owner and mute preference implementation.
 - Machine-cue source IDs resolve in `data/archive.js`, and their file paths are present in `data/media-manifest.json`.
 - The supplementary `css/layout/jihanki_layout.css` reference and current active index stylesheet list.
 - The current QA report, test file, QA handoff, Web Developer handoff, Game Designer handoff, Systems integration contract and owner playtest guide.
 
-### Automated evidence available from QA
+### Automated evidence available from GitHub Actions
 
-**Historical QA evidence only (from the previous role handoff; not rerun on the current branch):**
+At the audited branch HEAD `e1c622a3d6c5d1bfeb7c7a1332b13ccd083ad291`:
 
-- QA baseline run **#73**, commit `28eba61cffd89e9d4313df5b90b5bd3b55377489`: **76 passed, 0 failed, 0 TODO, 0 skipped**.
-- Archive validator run **#1263**, commit `5b19b7aedb6b89f143e95e90611fd42f5598f386`: **success**.
+- QA baseline run **46730538492** completed **success**: **88 passed, 0 failed, 0 skipped, 0 TODO**. This includes the updated action-bank and accessible pictogram regression tests plus the Sound handoff tests.
+- Archive validation run **46730538565** completed **failure** in `node scripts/validate-archive.mjs` because of two unresolved relative documentation links outside Sound ownership:
+  - `docs/design/research/LIMINAL_ART_GAME_REFERENCE_STUDY.md:279` → `../implementation/owner-correction-briefs/README.md` (target does not exist).
+  - `docs/design/templates/ART_GAME_MECHANIC_DESIGN_TEMPLATE.md:71` → the same unresolved target.
 
-These historical results do not certify the current branch HEAD. No automated test or CI workflow was run by this Sound Designer pass.
+The syntax check, game-world/game-state tests, interface hierarchy/shell validator and QA regression suite passed. Archive/reference integrity failed; media-manifest validation was skipped. This Sound Designer role did not run a local Node command or modify the failing files.
 
 ### Not performed by this role
 
 - No local checkout or local `git status` was available; the repository was inspected and updated through remote GitHub file/commit operations.
-- No real-browser playback or audible mix audition was performed.
-- No physical touch-device, screen-reader or desktop/mobile layout session was performed.
+- No real-browser playback or audible mix audition was performed by Sound Design.
+- No physical touch-device, screen-reader or desktop/mobile layout session was performed by Sound Design.
 - No unfamiliar-player 5–10-minute session was performed.
 
 These limitations are not represented as successful browser or device verification. The project owner should use the existing `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md` for the independent browser/device pass.
@@ -195,7 +212,7 @@ These limitations are not represented as successful browser or device verificati
 
 **Systems Engineer**
 
-- Keep the engine audio-agnostic. The host may consume its accepted result/event, but the engine must not own or instantiate audio.
+- Keep the engine audio-agnostic. Its public event types are `object-collected` and `machine-operated` for the two mapped game cues; the engine must not own or instantiate audio. The current host dispatches from accepted command results, not the subscription payload.
 - If Carbon Slip provenance expands beyond `pickup-tray`, expose the originating hotspot/action to the host rather than broadening the sound trigger by object ID alone.
 
 **Game Designer**
@@ -204,8 +221,8 @@ These limitations are not represented as successful browser or device verificati
 
 **QA Engineer**
 
-- Keep `tests/soundscape-handoff.test.mjs` aligned with the shared audio owner and stable source IDs; retain its legacy `integrationEvents.status` expectation until the QA-owned test is deliberately updated.
-- Add an automated assertion for the soundscape's `machine-operated` cue mapping and, where practical, one-call/no-call coverage for accepted flagged operate versus rejected/unflagged actions.
+- Keep `tests/soundscape-handoff.test.mjs` aligned with the shared audio owner, stable source IDs and exact Systems event names `object-collected` / `machine-operated`; retain its legacy `integrationEvents.status` expectation until the QA-owned test is deliberately updated.
+- Add an automated assertion for both mapped event names and, where practical, one-call/no-call coverage for accepted Carbon Slip pickup and accepted flagged operate versus rejected/unflagged actions.
 - Browser-test one shared loop, selector feedback, accepted/rejected COIN, machine-operated action, HOME/Escape, first/repeat Carbon Slip pickup, archive purchase sequence, shared mute persistence and sound-off progression.
 
 ## 10. Changed-file boundary
@@ -222,9 +239,9 @@ No runtime, CSS, archive, game-engine, world/quest, service-worker or QA-owned s
 ## 11. Owner-correction and task tracking
 
 - Registered task: `JH-SND-001`; feature: `JH-FTR-016` (shared machine audio).
-- Reviewed `docs/implementation/owner-correction-briefs/README.md` and the full `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md` brief. No item directly changes the soundscape. `JH-UI-001-C5` remains a cross-cutting acceptance gate covering audio and is still `BLOCKED` until C1–C4 and integrated verification are complete.
-- `JH-UI-001-C1` is the current HOME authority. The implementation now delegates to the machine-owned exit path; do not reintroduce a Forecourt-return cue description. The originating correction ledger remains owned by the Web lead/coordinator and was not edited here.
-- The live soundscape remains internal metadata, not a visitor-facing destination. Sound is encountered through the original `index.html` cabinet controls and contextual game mode; the shared mute remains the original JIHANKI sound setting and `jihanki.audio.muted.v1` preference.
+- Reviewed the current owner-correction index and full `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md` brief. No correction item directly changes the soundscape event map. `JH-UI-001-C1`, C2 and C3 remain `IN_PROGRESS`; C4 remains `OPEN`; C5 remains `BLOCKED` pending integrated browser/device acceptance. Sound's HOME wording follows C1 and does not treat `machine-home` as the physical HOME route.
+- The canonical game world now carries the corrected HOME orientation: physical HOME exits to ordinary JIHANKI home; `channel-return` remains the in-world Return Channel → Forecourt transition; BACK TO TRACE is the archive-view return.
+- The live soundscape remains internal machine metadata, not a separate player-facing destination. The only audio owner and mute preference remain the original JIHANKI `js/audio.js` subsystem.
 
 ## Owner-correction briefs — current owner decisions and verification
 
