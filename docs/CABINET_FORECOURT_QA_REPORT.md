@@ -78,7 +78,7 @@ The QA contribution adds a no-dependency Node.js test command: node --test tests
 | tests/soundscape-handoff.test.mjs | Soundscape handoff schema/activation metadata; stable sound-source IDs and manifest paths; shared audio API/profile/cue-key compatibility; mute prevents new cue instances; one-shot sequence behavior. |
 | tests/helpers/browser-harness.mjs | Isolated VM harness and controllable localStorage test double. |
 
-**Latest confirmed QA result:** workflow run 46651780981, “JIHANKI QA baseline tests”, completed successfully: 18 tests, 18 passed, zero failed, zero skipped. Runtime was approximately 130 ms on Node.js 22.23.5.
+**Latest confirmed QA result:** workflow run 46652051399, “JIHANKI QA baseline tests”, completed successfully: 18 tests, 18 passed, zero failed, zero skipped. Runtime was approximately 130 ms on Node.js 22.23.5.
 
 The initial test attempt found a QA assertion using the wrong field name for the Satyam chapter provenance. The document schema uses sourceProvenance. The assertion was corrected and the final run passed; no source-document or production runtime changes were required.
 
