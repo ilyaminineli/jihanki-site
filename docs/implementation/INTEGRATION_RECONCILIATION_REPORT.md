@@ -3,6 +3,7 @@
 **Date:** 1 December 2026  
 **Branch:** `docs/art-game-direction-and-milestones`  
 **Audit base HEAD:** `6351ac3b698881cdab27f07db47f70256946dbc2`  
+**Coordinator documentation commit:** `3bf36b6dd52540d31b8bc9bab43762420c5e8cc3` (atomic audit/registry/board/index update).  
 **PR #18:** open / draft / unmerged.
 
 ## 1. Outcome
