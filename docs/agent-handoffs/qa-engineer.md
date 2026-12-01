@@ -46,6 +46,10 @@ Command executed by the workflow: `node --test tests/*.test.mjs`, Node.js 22.
 - Run #1310, ID `46689654830`, report head `024c1a8`: success.
 - Run #1311, ID `46689665817`, QA handoff head `bb8bf62`: success.
 - Run #1312, ID `46689805200`, agent-handoff parent `c7a13e6`: success.
+- Run #1313, ID `46690141561`, QA report/guide head `677de93`: success.
+- Run #1314, ID `46690240345`, QA handoff head `3693ef1`: success.
+- Run #1315, ID `46690256620`, report metadata head `d4b55e2`: success.
+- Run #1316, ID `46690465442`, QA report/handoff parent `11f12eb`: success.
 
 The validator passed syntax, game-world/game-state validation, interface hierarchy/shell geometry, archive/relationship/local-asset integrity and media-manifest validation. QA test source and runtime did not change after run #93; later commits were QA documentation/handoff updates.
 
@@ -108,7 +112,7 @@ The full owner manual test matrix, including the new action-bank controls, is in
 
 ## 6. Branch discipline
 
-The shared branch is 161 commits ahead and 2 behind `main` at the latest inspected head used for this handoff. PR #18 remains open/draft. QA has not merged, deployed, reset, force-pushed or rewritten shared history.
+The shared branch is 164 commits ahead and 2 behind `main` at the latest inspected head used for this handoff. PR #18 remains open/draft. QA has not merged, deployed, reset, force-pushed or rewritten shared history.
 
 The previously disclosed two accidental QA-only commits on `main` remain owner-controlled; QA has not reverted or rewritten them.
 
