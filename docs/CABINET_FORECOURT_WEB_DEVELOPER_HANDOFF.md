@@ -117,14 +117,21 @@ Automated CI results for the final Web Developer commit were not returned by the
 
 No local repository checkout was available in this workflow, so local \`git status\` cleanliness is not certified. No real desktop/mobile browser session, screenshot, keyboard/touch playtest or unfamiliar-player session was performed. No merge or deployment was made.
 
-## 8. QA handoff — reconcile stale assertions before acceptance
+## 8. QA handoff — current acceptance contract
 
-The current QA test file \`tests/machine-host-architecture.test.mjs\` contains two assertions that conflict with the latest Game Designer contract in \`docs/CABINET_FORECOURT_GAME_DESIGN.md\`:
+The QA Engineer has updated `tests/machine-host-architecture.test.mjs` to match the latest Game Designer contract. The current suite contains 17 architecture tests and now verifies:
 
-1. **HOME / two-stage return:** the test expects a Forecourt HOME press to set \`gameMode = false\` and invoke the original archive HOME path. The current Game Design §6 says HOME always calls \`engine.returnToStart()\`, returns to the stable Forecourt CRT state, preserves progress and keeps game mode active. Update the test to the latter contract.
-2. **State-specific selector remapping:** the test expects the physical selectors to become FACE/PHOTO/LISTEN/SEAM/WAIT/STATUS/POCKET/NOTEBOOK and RELAY/PIPE/USE SLIP/COOLING/COMPARE/WAIT. The latest Game Design §5 says the original labels, IDs, categories and machine-owned handlers remain intact in game mode; scene actions are CRT hotspots, not relabelled physical selectors. Update the test to verify that contract rather than the earlier remapping.
+- HOME calls `engine.returnToStart()`, keeps game mode active and renders the Forecourt CRT in place.
+- The original eight selector labels, IDs, categories and machine-owned event handlers remain unchanged; category views receive **BACK TO TRACE**.
+- COIN remains machine-owned archive credit.
+- MEMORY / PICK UP yields during maintenance and pending archive purchases, retrieves only a pending Forecourt Carbon Slip, opens Pocket in Return Channel, and prevents accidental second dispensing once the slip is already held.
+- Contextual entry is through the canonical PHOTO record, and game-world transitions do not use browser navigation.
 
-The same QA file's Return Channel Pocket and second-pickup expectations have been implemented. QA should now rerun the full regression suite against the updated branch and add browser verification of the HOME, selector/category return and purchase-pending pickup sequence.
+This resolves the earlier test/design disagreement. The current host and design source were checked against the updated QA assertions rather than the superseded HOME-exit and selector-remapping expectations.
+
+A separate source-level verification pass after the latest Web changes reported **21/21 checks passed**. It covered module syntax, the engine script order, original selector/category ownership, machine game-view transitions, HOME/pickup routing, purchase-priority guards, service long-hold preservation, the legacy redirect and service-worker cache paths. The in-memory machine model check confirmed entry from idle and category, rejection while a purchase is pending, and preservation of pending purchase state on attempted game exit.
+
+The source-level pass is not the full Node regression suite. No CI status or PR workflow run was returned for the latest branch head inspected during this handoff update. QA should run the full suite and complete the browser checks below before declaring acceptance.
 
 ## 9. Dependencies and remaining blockers
 
