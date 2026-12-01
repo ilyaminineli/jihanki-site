@@ -258,8 +258,14 @@
       '<button type="button" data-home-action="installation">SOUND LAB</button>' +
       '<button type="button" data-home-action="search">SEARCH</button>' +
       '<button type="button" class="home-audio" data-home-action="audio" data-muted="' + soundMuted + '" aria-label="' + (soundMuted ? "Enable" : "Mute") + ' background ambience and vending-machine sounds" aria-pressed="' + (!soundMuted) + '" title="' + (soundMuted ? "Sound off. Activate to enable." : "Sound on. Activate to mute.") + '">' + soundLabel + '</button></div>' +
+      '<section class="home-trace-guide" aria-label="New Cabinet Forecourt trace">' +
+      '<span class="home-trace-kicker">NEW / CABINET FORECOURT TRACE</span>' +
+      '<span class="home-trace-route">PHOTO → A SINGLE MACHINE UNDER SHELTER → FOLLOW RETURN TRACE</span>' +
+      '<button type="button" data-home-action="photo-trace" aria-label="Open the Photo archive to find the Cabinet Forecourt trace">OPEN PHOTO ARCHIVE</button>' +
+      '<span class="home-trace-extra">8 PHYSICAL ACTION BUTTONS + FIELD NOTEBOOK INSIDE</span>' +
+      '</section>' +
       '<div class="home-archive-tools"><span></span><button type="button" data-home-action="temporal">CHRONOLOGY</button></div></div>';
-    announce("JIHANKI home. Memory Map, collection, Sound Lab, search and archive chronology. " + collectionCount + " collected works. " + machineLine);
+    announce("JIHANKI home. Memory Map, collection, Sound Lab, search and archive chronology. New trace: open the Photo archive, select A single machine under shelter, then choose Follow Return Trace. " + collectionCount + " collected works. " + machineLine);
   }
   function showMessage(title, subtitle, footer) {
     const creditFeedback = title === "COIN ACCEPTED" ? "accepted" :
@@ -1119,6 +1125,9 @@
     const homeAction = event.target.closest("[data-home-action]");
     if (homeAction) {
       const action = homeAction.dataset.homeAction;
+      // This is an archive shortcut, not a direct game-launch control. The
+      // contextual FOLLOW RETURN TRACE action remains attached to canonical photo-02.
+      if (action === "photo-trace") { showCategory("photo"); return; }
       if (action === "temporal") { openTemporalArchive(); return; }
       if (action === "collection") { showCollection(); return; }
       if (action === "map") { openMap("memory"); return; }

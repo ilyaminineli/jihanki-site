@@ -177,9 +177,39 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
   assert.match(serviceWorker, /jihanki-shell-v\d+/,
     "the updated service-worker shell must have a versioned cache");
   assert.match(css, /:focus-visible/);
+  assert.match(css, /border-radius:\s*50%/,
+    "the eight overlays must follow the actual round physical button faces in the cabinet artwork");
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/,
     "button feedback must respect reduced-motion preferences");
 });
+test("the home CRT makes the canonical trace route discoverable without adding a separate game launcher", async () => {
+  const machine = await readProjectFile("js/machine.js");
+  const host = await readProjectFile("js/game/cabinet-host.mjs");
+  const styles = await readProjectFile("css/archive-system.css");
+  const start = machine.indexOf("function showHome()");
+  const end = machine.indexOf("function showMessage", start);
+  assert.ok(start >= 0 && end > start, "the existing JIHANKI home renderer must remain the entry surface");
+  const home = machine.slice(start, end);
+  assert.match(home, /home-trace-guide/);
+  assert.match(home, /PHOTO → A SINGLE MACHINE UNDER SHELTER → FOLLOW RETURN TRACE/);
+  assert.match(home, /data-home-action="photo-trace"/);
+  assert.match(home, /8 PHYSICAL ACTION BUTTONS \+ FIELD NOTEBOOK INSIDE/);
+  assert.match(styles, /\.home-trace-guide/);
+
+  const clickStart = machine.indexOf('screen.addEventListener("click"');
+  const clickEnd = machine.indexOf('const collectibleOpen', clickStart);
+  const clickHandler = machine.slice(clickStart, clickEnd);
+  assert.match(clickHandler, /action === "photo-trace"\) \{ showCategory\("photo"\); return; \}/,
+    "the home shortcut must open the canonical PHOTO archive, not launch a second game page");
+  assert.doesNotMatch(clickHandler, /enterGameMode|renderGame/,
+    "the home shortcut must not bypass the canonical photo record");
+
+  assert.match(host, /currentRecordId !== "photo-02"/,
+    "the trace must remain contextual to the documentary photo-02 record");
+  assert.match(host, /metadata\.insertAdjacentElement\("afterend", button\)/,
+    "FOLLOW RETURN TRACE must be placed beside the record metadata, before long media can push it below the fold");
+});
+
 test("the cabinet and future action bank share the existing responsive 904 by 1656 viewport scale", async () => {
   const index = await readProjectFile("index.html");
   const shell = await readProjectFile("css/machine-shell.css");

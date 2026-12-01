@@ -2772,6 +2772,55 @@ select {
   opacity: 1;
 }
 
+.home-trace-guide {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 214px);
+  margin: 14px auto 0;
+  padding: 8px 9px 7px;
+  border: 1px solid var(--jhk-color-gray-255-a-1400);
+  background: var(--jhk-color-gray-0-a-2200);
+  text-align: center;
+}
+
+.home-trace-kicker {
+  color: var(--jhk-color-gray-235-a-8200);
+  font: 700 6px/1.3 var(--jhk-font-mono);
+  letter-spacing: .13em;
+}
+
+.home-trace-route {
+  color: var(--jhk-color-gray-153);
+  font: 6px/1.5 var(--jhk-font-mono);
+  letter-spacing: .035em;
+}
+
+.home-trace-guide button {
+  width: 100%;
+  min-height: 24px;
+  padding: 5px 7px;
+  border: 1px solid var(--jhk-color-gray-255-a-4200);
+  background: var(--jhk-color-gray-255-a-0800);
+  color: var(--jhk-color-gray-255-a-9200);
+  font: 700 6px/1.2 var(--jhk-font-mono);
+  letter-spacing: .1em;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.home-trace-guide button:hover,
+.home-trace-guide button:focus-visible {
+  border-color: var(--jhk-color-gray-255-a-8200);
+  background: var(--jhk-color-gray-255-a-1600);
+  color: var(--jhk-color-gray-255);
+}
+
+.home-trace-extra {
+  color: var(--jhk-color-gray-119);
+  font: 5px/1.3 var(--jhk-font-mono);
+  letter-spacing: .06em;
+}
+
 .home-archive-tools {
   display: flex;
   justify-content: center;

@@ -26,26 +26,28 @@
     min-width: 0;
     min-height: 0;
     margin: 0;
-    padding: 3px;
+    padding: 4px;
     overflow: hidden;
-    border: 1px solid var(--jhk-color-gray-255-a-1200);
-    border-radius: 1px;
+    border: 1px solid var(--jhk-color-gray-255-a-2200);
+    border-radius: 50%;
     background:
-        linear-gradient(155deg, var(--jhk-color-gray-3-a-3400), var(--jhk-color-gray-0-a-8200));
-    color: var(--jhk-color-gray-235-a-7500);
+        radial-gradient(circle at 34% 27%, var(--jhk-color-gray-90-a-3000), var(--jhk-color-gray-3-a-8800) 72%);
+    color: var(--jhk-color-gray-235-a-9000);
     font-family: var(--jhk-font-mono);
-    font-size: 8px;
-    font-weight: 600;
+    font-size: 6.5px;
+    font-weight: 700;
     line-height: 1.05;
-    letter-spacing: .025em;
+    letter-spacing: .015em;
     text-align: center;
     text-transform: uppercase;
     overflow-wrap: anywhere;
     cursor: pointer;
     pointer-events: auto;
+    touch-action: manipulation;
     box-shadow:
-        inset 0 0 7px var(--jhk-color-gray-0-a-6500),
-        0 1px 3px var(--jhk-color-gray-0-a-4500);
+        0 0 0 2px var(--jhk-color-gray-0-a-6500),
+        inset 0 0 7px var(--jhk-color-gray-0-a-8500),
+        0 1px 3px var(--jhk-color-gray-0-a-6000);
     transition:
         color .15s ease,
         border-color .15s ease,

@@ -364,15 +364,21 @@ function ensureArchiveReturnControls() {
 
 function ensureArtifactTraceAction() {
   if (!artifact || !artifact.classList.contains("open") || !currentRecordId) return;
-  const actions = artifactContent?.querySelector(".artifact-actions");
-  if (!actions || actions.querySelector("[data-game-trace-action]")) return;
+  const metadata = artifactContent?.querySelector(".artifact-meta");
+  if (!metadata || artifactContent.querySelector("[data-game-trace-action]")) return;
   if (!gameMode && currentRecordId !== "photo-02") return;
   const button = document.createElement("button");
   button.type = "button";
   button.className = "crt-game-record-action";
   button.dataset.gameTraceAction = gameMode ? "back" : "follow";
   button.textContent = gameMode ? "BACK TO TRACE" : "FOLLOW RETURN TRACE";
-  actions.append(button);
+  button.setAttribute("aria-label", gameMode
+    ? "Return to the Cabinet Forecourt trace"
+    : "Enter the Cabinet Forecourt trace from this canonical photograph");
+  button.title = gameMode ? "Return to the saved machine-world trace" : "Enter the optional trace inside the original JIHANKI CRT";
+  // Put the contextual route beside the record metadata, before a large image
+  // or long body can push it below the first visible part of the record viewer.
+  metadata.insertAdjacentElement("afterend", button);
 }
 
 function handleTraceAction(action) {
