@@ -86,36 +86,42 @@ test("the existing eight archive selectors align with the supplied eight slot me
   }
 });
 
-test("the raw eight-button measurements remain separate from live CSS and DOM wiring", async () => {
+test("the measured game-action bank geometry is implemented inside the shared cabinet viewport", async () => {
   const reference = await readProjectFile("css/layout/jihanki_layout.css");
   const html = await readProjectFile("index.html");
+  const css = await readProjectFile("css/game-action-buttons.css");
 
-  const columns = [126, 282, 437, 593];
-  const rows = [883, 1213];
-
-  for (let index = 1; index <= 8; index += 1) {
-    const measured = measurementBlock(reference, "button_" + index);
-    const column = (index - 1) % 4;
-    const row = Math.floor((index - 1) / 4);
-    assert.equal(px(measured, "width"), 62.76, "button_" + index + " width");
-    assert.equal(px(measured, "height"), 60.24, "button_" + index + " height");
-    assert.equal(px(measured, "left"), columns[column], "button_" + index + " column");
-    assert.equal(px(measured, "top"), rows[row], "button_" + index + " row");
-  }
-
-  // This file is geometry-only. The semantic button_1…button_8 mapping lives in
-  // CABINET_FORECOURT_GAME_DESIGN.md; the separate runtime handoff test records
-  // that HTML/CSS/JS controls are not implemented yet. Do not load this raw export.
-  for (const selectorId of ["video", "photo", "note", "yokai", "music", "sound", "text", "other"]) {
-    assert.equal(reference.includes("#" + selectorId), false,
-      "the raw measurement file must not redefine archive selector IDs");
-  }
-  assert.equal(reference.includes("data-category"), false,
-    "the measurement export does not define archive categories");
-  assert.equal(reference.includes("aria-label"), false,
-    "the measurement export does not define accessible control names");
-  assert.equal(html.includes('id="button_1"'), false,
-    "the current application does not yet contain separately mapped button_1 markup");
+  assert.ok(html.includes('href="css/game-action-buttons.css"'),
+    "the implemented controls must load their dedicated CSS");
   assert.equal(html.includes("css/layout/jihanki_layout.css"), false,
-    "the raw measurement export must not be loaded directly as a stylesheet");
+    "the raw measurement export must not be loaded as executable CSS");
+
+  const bankMatch = html.match(/<div id="game-action-buttons"[\s\S]*?<\/div>/);
+  assert.ok(bankMatch, "the secondary action bank must exist in the original cabinet DOM");
+  const bank = bankMatch[0];
+  const container = cssRule(css, "#game-action-buttons");
+  near(px(container, "left"), 0, 0.01, "game-action bank left");
+  near(px(container, "top"), 0, 0.01, "game-action bank top");
+  near(px(container, "width"), 904, 0.01, "game-action bank canvas width");
+  near(px(container, "height"), 1656, 0.01, "game-action bank canvas height");
+
+  const commonButton = cssRule(css, ".game-action-button");
+  for (let index = 1; index <= 8; index += 1) {
+    const name = "button_" + index;
+    const id = "game-action-" + index;
+    const measured = measurementBlock(reference, name);
+    const buttonRule = cssRule(css, "#" + id);
+    const buttonStart = bank.indexOf('<button id="' + id + '"');
+    assert.ok(buttonStart >= 0, id + " must exist in the action bank markup");
+    const buttonEnd = bank.indexOf("</button>", buttonStart);
+    assert.ok(buttonEnd > buttonStart, id + " must be a complete button element");
+    const buttonMarkup = bank.slice(buttonStart, buttonEnd);
+    assert.ok(buttonMarkup.includes('data-game-control="' + name + '"'),
+      id + " must refer to its measured layout position");
+
+    near(px(commonButton, "width"), px(measured, "width"), 0.01, id + " width");
+    near(px(commonButton, "height"), px(measured, "height"), 0.01, id + " height");
+    near(px(buttonRule, "left"), px(measured, "left"), 0.01, id + " horizontal position");
+    near(px(buttonRule, "top"), px(measured, "top"), 0.01, id + " vertical position");
+  }
 });
