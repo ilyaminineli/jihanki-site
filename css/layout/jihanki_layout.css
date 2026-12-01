@@ -1,0 +1,277 @@
+/* JIHANKI Layout measurements */
+
+/* jihanki_img */
+position: absolute;
+width: 899px;
+height: 1646px;
+left: 3px;
+top: 8px;
+background: url(.png);
+
+
+/* screen */
+position: absolute;
+width: 549.18px;
+height: 431.25px;
+left: 176.91px;
+top: 134.87px;
+border: 1px solid #000306;
+
+/* pick_up */
+position: absolute;
+width: 553.15px;
+height: 172.3px;
+left: 174.92px;
+top: 1354.35px;
+border: 1px solid #000306;
+
+/* home_button */
+position: absolute;
+width: 114.8px;
+height: 73.57px;
+left: 750.1px;
+top: 1234.22px;
+border: 1px solid #000306;
+
+/* coin_insert */
+position: absolute;
+width: 62.76px;
+height: 60.24px;
+left: 776.12px;
+top: 774.88px;
+border: 1px solid #000306;
+
+/* buttons_array */
+position: absolute;
+width: 529.76px;
+height: 390.24px;
+left: 126px;
+top: 883px;
+
+
+
+/* button_8 */
+position: absolute;
+width: 62.76px;
+height: 60.24px;
+left: 593px;
+top: 1213px;
+border: 1px solid #000306;
+
+/* button_7 */
+position: absolute;
+width: 62.76px;
+height: 60.24px;
+left: 437px;
+top: 1213px;
+border: 1px solid #000306;
+
+/* button_6 */
+position: absolute;
+width: 62.76px;
+height: 60.24px;
+left: 282px;
+top: 1213px;
+border: 1px solid #000306;
+
+/* button_5 */
+position: absolute;
+width: 62.76px;
+height: 60.24px;
+left: 126px;
+top: 1213px;
+border: 1px solid #000306;
+
+/* button_4 */
+position: absolute;
+width: 62.76px;
+height: 60.24px;
+left: 593px;
+top: 883px;
+border: 1px solid #000306;
+
+/* button_3 */
+position: absolute;
+width: 62.76px;
+height: 60.24px;
+left: 437px;
+top: 883px;
+border: 1px solid #000306;
+
+/* button_2 */
+position: absolute;
+width: 62.76px;
+height: 60.24px;
+left: 282px;
+top: 883px;
+border: 1px solid #000306;
+
+/* button_1 */
+position: absolute;
+width: 62.76px;
+height: 60.24px;
+left: 126px;
+top: 883px;
+border: 1px solid #000306;
+
+/* lamps_array */
+position: absolute;
+width: 544px;
+height: 332px;
+left: 120px;
+top: 629px;
+
+
+
+/* lamp_8 */
+position: absolute;
+width: 66px;
+height: 11px;
+left: 597px;
+top: 950px;
+
+background: #D9D9D9;
+
+
+/* lamp_7 */
+position: absolute;
+width: 66px;
+height: 11px;
+left: 438px;
+top: 950px;
+
+background: #D9D9D9;
+
+
+/* lamp_6 */
+position: absolute;
+width: 66px;
+height: 11px;
+left: 279px;
+top: 950px;
+
+background: #D9D9D9;
+
+
+/* lamp_5 */
+position: absolute;
+width: 66px;
+height: 11px;
+left: 120px;
+top: 950px;
+
+background: #D9D9D9;
+
+
+/* lamp_4 */
+position: absolute;
+width: 66px;
+height: 12px;
+left: 598px;
+top: 629px;
+
+background: #D9D9D9;
+
+
+/* lamp_3 */
+position: absolute;
+width: 66px;
+height: 12px;
+left: 437px;
+top: 629px;
+
+background: #D9D9D9;
+
+
+/* lamp_2 */
+position: absolute;
+width: 66px;
+height: 12px;
+left: 279px;
+top: 629px;
+
+background: #D9D9D9;
+
+
+/* lamp_1 */
+position: absolute;
+width: 66px;
+height: 12px;
+left: 120px;
+top: 629px;
+
+background: #D9D9D9;
+
+
+/* slots_array */
+position: absolute;
+width: 620.13px;
+height: 568.5px;
+left: 81px;
+top: 630.5px;
+
+
+
+/* slot_8 */
+position: absolute;
+width: 143.13px;
+height: 246.5px;
+left: 558px;
+top: 952.5px;
+border: 1px solid #000000;
+
+/* slot_7 */
+position: absolute;
+width: 143.13px;
+height: 246.5px;
+left: 399px;
+top: 952.5px;
+border: 1px solid #000000;
+
+/* slot_6 */
+position: absolute;
+width: 143.13px;
+height: 246.5px;
+left: 240px;
+top: 952.5px;
+border: 1px solid #000000;
+
+/* slot_5 */
+position: absolute;
+width: 143.13px;
+height: 246.5px;
+left: 81px;
+top: 952.5px;
+border: 1px solid #000000;
+
+/* slot_4 */
+position: absolute;
+width: 143.13px;
+height: 246.5px;
+left: 557.44px;
+top: 630.5px;
+border: 1px solid #000000;
+
+/* slot_3 */
+position: absolute;
+width: 143.13px;
+height: 246.5px;
+left: 398.44px;
+top: 630.5px;
+border: 1px solid #000000;
+
+/* slot_2 */
+position: absolute;
+width: 143.13px;
+height: 246.5px;
+left: 240px;
+top: 630.5px;
+border: 1px solid #000000;
+
+/* slot_1 */
+position: absolute;
+width: 143.13px;
+height: 246.5px;
+left: 81px;
+top: 630.5px;
+border: 1px solid #000000;
