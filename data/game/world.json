@@ -123,7 +123,7 @@
             "x": 75,
             "y": 39
           },
-          "response": "Three soft pulses travel through the pipe, then a pause. A visual listening trace appears in your field record; hearing the audio is not required."
+          "response": "Three soft pulses travel through the pipe, then a pause. Their rhythm is described here as well; listening is optional."
         },
         {
           "id": "slip-slot",
@@ -136,7 +136,7 @@
             "y": 74
           },
           "flagOnUse": "carbon-slip-seated",
-          "response": "The slip rests in the slot. Its three cuts line up with the marks, but the panel has not yet been compared."
+          "response": "The slip rests in the narrow slot. Its three cuts sit beside the plate's three marks. The alignment can now be compared."
         },
         {
           "id": "cooling-switch",
@@ -155,7 +155,7 @@
           "label": "Compare the three marks",
           "action": "compare",
           "questId": "quest-three-marks",
-          "incompleteText": "The marks can wait. Inspect the plate, listen to the return pipe and keep the paper slip.",
+          "incompleteText": "The comparison can wait. Collect the paper slip, inspect the relay plate and seat the slip in its slot. Listening at the pipe and operating the relay are optional; nothing is timed.",
           "position": {
             "x": 49,
             "y": 53
@@ -191,8 +191,8 @@
       "name": "Carbon Slip",
       "kind": "paper-fragment",
       "truthLayer": "fictional",
-      "description": "A thin, blank paper slip with three shallow cuts. It is an authored game object, not an item documented in the Japan trip archive.",
-      "inspectText": "The paper is light enough to bend. The three cuts are spaced like the marks on the relay plate.",
+      "description": "A thin, blank paper slip with three shallow cuts. It is an authored fictional game object, not an item documented in the Japan trip archive. Its cuts are spaced to match the three marks on the relay plate.",
+      "inspectText": "The paper bends easily. The three cuts match the spacing of the relay plate's three marks.",
       "sourceRecordIds": [],
       "stackable": false,
       "persistent": true,
@@ -237,11 +237,11 @@
           "spotId": "relay-plate"
         },
         {
-          "type": "sound-heard",
-          "spotId": "return-pipe"
+          "type": "flag-set",
+          "flag": "carbon-slip-seated"
         }
       ],
-      "completionText": "The three marks settle into one alignment. A rubbing appears in the field notebook: a record of this fictional machine-space discovery.",
+      "completionText": "The slip sits against the relay plate. The three marks settle into alignment. A rubbing appears in the field notebook: a record of this fictional machine-space discovery.",
       "rewards": [
         {
           "type": "add-object",
@@ -253,7 +253,8 @@
         }
       ],
       "sourceRecordIds": [],
-      "notes": "Optional. The three authored conditions are deterministic. The source photograph in the forecourt remains a separate documentary archive fragment."
+      "notes": "Optional and fictional. The three deterministic conditions are collecting the slip, inspecting the relay plate and seating the slip in its slot (carbon-slip-seated). The return-pipe sound and cooling relay are optional atmosphere, not progression gates. The documentary source photograph in the forecourt remains separate.",
+      "optional": true
     }
   ]
 }
