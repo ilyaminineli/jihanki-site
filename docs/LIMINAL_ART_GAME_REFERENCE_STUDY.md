@@ -210,3 +210,39 @@ Do not ask only whether visitors liked the atmosphere. Find out which interactio
 This study describes design interpretations of the referenced games. It is not a complete historical account of their development. The cited pages are starting points for further reading, and community documentation should be treated as secondary research rather than official documentation.
 
 The aim is not to build a collage of references. The aim is to identify which qualities are useful to JIHANKI, then make an experience that could only have emerged from its own archive and the specific journey behind it.
+
+
+## 10. JIHANKI's selected model: the machine is the world
+
+The project has selected the machine-world interpretation. The machine is not a portal or a lobby for a separate fictional world. Its internal system is the world the visitor explores.
+
+The relevant lessons from the references therefore need to be reinterpreted:
+
+- From **LSD**, take associative movement and a record of encounters, but place those paths inside the machine's internal geography.
+- From **GERMS**, take the sense of traversable place and quiet infrastructure, but build regions from actual archive places and events rather than inventing a disconnected town.
+- From **Garage**, take the idea of coherent internal machine logic, but make the cabinet's existing functions — stock, selection, dispensing, receipt, collection and maintenance — the rules of the world.
+- From **Yume Nikki**, take open-ended exploration and permission not to explain everything, while retaining JIHANKI's factual archive and clear controls.
+
+### The machine-world is not a 3D requirement
+
+The world can remain an HTML interface, a schematic network, a set of room-like archive clusters, a CRT presentation or an evolving combination of these. A literal 3D machine interior is not necessary. The conceptual test is whether all the parts feel like one system.
+
+### Copyright and reference imagery
+
+Yume Nikki's original game was distributed as freeware, but freeware availability does not itself grant permission to reproduce its sprites, tiles, character art, music or other assets in another website.
+
+A reference cabinet or research page may discuss the game and link to legitimate sources. Reproducing original sprites as decorative art on JIHANKI should wait for an applicable licence or explicit permission from the relevant rights holder. Attribution is important, but does not replace permission.
+
+For JIHANKI's own visual language, prefer original pixel objects and characters developed from high-level qualities — constrained palettes, small-scale silhouettes, sparse animation, strange proportions, and environmental objects with ambiguous purposes — rather than tracing or recolouring recognisable Yume Nikki assets.
+
+### About Kikiyama
+
+Kikiyama is a pseudonymous creator whose personal identity remains largely private in public reporting. A 2026 AUTOMATON WEST article uses singular *they* in English and reports that Kikiyama made the original pixel art and music and drew on an actual dream journal. That reporting does not establish a public non-binary self-identification. Do not state the creator's gender identity as fact unless a reliable first-person source confirms it.
+
+A 2018 interview with the PLAYISM team about the reimagining reports that Kikiyama's only concrete creative instruction was: “Don't explain anything.” This is a useful artistic principle for JIHANKI, but it is one creator's choice, not evidence that Japanese people as a whole prefer non-linear or plotless storytelling.
+
+**Research**
+- [AUTOMATON WEST — Kikiyama created Yume Nikki's pixel art and music solo, drawing on an actual dream diary (23 October 2026)](https://automaton-media.com/en/news/yume-nikki-creator-kikiyama-created-all-of-the-games-pixel-art-and-music-solo-drawing-inspiration-from-their-actual-dream-diary-according-to-rpg-maker-producer/)
+- [Operation Rainfall — GDC 2018 interview with the PLAYISM team](https://operationrainfall.com/2018/05/14/yumenikki-dream-diary-gdc-playism-kikiyama/)
+- [Royal College of Psychiatrists — Yume Nikki and the mystery around Kikiyama](https://www.rcpsych.ac.uk/news-and-features/blogs/detail/cultural-blog/2020/07/29/yume-nikki-insights-into-social-isolation-through-playing-a-video-game)
+- [Yume Nikki Index — Project Yume Nikki and its official collaborations](https://yume.wiki/Yume_Nikki:Project_Yume_Nikki)
