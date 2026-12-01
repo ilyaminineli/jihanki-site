@@ -1705,17 +1705,17 @@ const ARCHIVE = {
         ]
       }
     },
-        {
-      "id": "photo-112",
-      "title": "A field bindweed brought back from a run",
-      "date": "2026",
-      "type": "image",
-      "category": "photo",
-      "group": "Flowers / everyday still lifes",
-      "author": "taki",
-      "file": "media/photo/photos_from_japan/taki_photos (30).png",
-      "description": "A small flower placed in a glass of water. Julia identifies it from memory as field bindweed (Convolvulus), the first flower she brought home from a run around Lake Saiko to make Eli happy. She remembers reaching it close to the water and scratching her legs, then keeping it in water for several days. This is a separate flower memory from the pale lily in photo-96."
-    },
+                {
+          "id": "photo-112",
+          "title": "A field bindweed brought back from a run",
+          "date": "2026",
+          "type": "image",
+          "category": "photo",
+          "group": "Flowers / everyday still lifes",
+          "author": "taki",
+          "file": "media/photo/photos_from_japan/taki_photos (30).png",
+          "description": "A small flower placed in a glass of water. Julia identifies it from memory as field bindweed (Convolvulus), the first flower she brought home from a run around Lake Saiko to make Eli happy. She remembers reaching it close to the water and scratching her legs, then keeping it in water for several days. This is a separate flower memory from the pale lily described elsewhere in the archive."
+        },
     {
       "id": "photo-113",
       "title": "Vending machines beyond the tree line",
@@ -1810,22 +1810,22 @@ const ARCHIVE = {
         ]
       }
     },
-        {
-      "id": "photo-118",
-      "title": "The stream below the road bridge",
-      "date": "2026",
-      "type": "image",
-      "category": "photo",
-      "group": "Rivers / bridges and infrastructure",
-      "author": "taki",
-      "file": "media/photo/photos_from_japan/taki_photos (37).png",
-      "description": "A stream or waterway below a road bridge, likely photographed at the same unnamed stop as photo-117. Julia remembers pausing there at night during a long return drive to rest or regain alertness. The shared stop is probable, not a confirmed exact location.",
-      "metadata": {
-        "related": [
-          "photo-117"
-        ]
-      }
-    },
+                {
+          "id": "photo-118",
+          "title": "The stream below the road bridge",
+          "date": "2026",
+          "type": "image",
+          "category": "photo",
+          "group": "Rivers / bridges and infrastructure",
+          "author": "taki",
+          "file": "media/photo/photos_from_japan/taki_photos (37).png",
+          "description": "A stream or waterway below a road bridge, likely photographed during the same unnamed stop as the related water-channel image. Julia remembers pausing there at night during a long return drive to rest or regain alertness. The shared stop is probable, not a confirmed exact location.",
+          "metadata": {
+            "related": [
+              "photo-117"
+            ]
+          }
+        },
     {
       "id": "photo-119",
       "title": "Stone lantern at a wooded roadside",
@@ -2793,24 +2793,24 @@ const ARCHIVE = {
         ]
       }
     },
-        {
-      "id": "photo-169",
-      "title": "McDonald’s 139 Fujiyoshida",
-      "date": "2026",
-      "type": "image",
-      "category": "photo",
-      "group": "Fujiyoshida / roadside food stop",
-      "file": "media/photo/photos_from_japan/addition_3/addition_3 (29).jpg",
-      "description": "McDonald’s 139 Fujiyoshida, with Mount Fuji visible through the window. Julia remembers it as their favourite McDonald’s during the stay; Saizeriya, pictured among the signs in photo-30, was their second-favourite restaurant.",
-      "metadata": {
-        "locations": [
-          "McDonald’s 139 Fujiyoshida",
-          "Fujiyoshida",
-          "Mount Fuji"
-        ],
-        "related": []
-      }
-    },
+                {
+          "id": "photo-169",
+          "title": "McDonald’s 139 Fujiyoshida",
+          "date": "2026",
+          "type": "image",
+          "category": "photo",
+          "group": "Fujiyoshida / roadside food stop",
+          "file": "media/photo/photos_from_japan/addition_3/addition_3 (29).jpg",
+          "description": "McDonald’s 139 Fujiyoshida, with Mount Fuji visible through the window. Julia remembers it as their favourite McDonald’s during the stay; Saizeriya, pictured among the roadside signs elsewhere in the archive, was their second-favourite restaurant.",
+          "metadata": {
+            "locations": [
+              "McDonald’s 139 Fujiyoshida",
+              "Fujiyoshida",
+              "Mount Fuji"
+            ],
+            "related": []
+          }
+        },
         {
       "id": "photo-170",
       "title": "Gokodai — clouds crossing the lookout",
@@ -2831,26 +2831,26 @@ const ARCHIVE = {
         ]
       }
     },
-        {
-      "id": "photo-171",
-      "title": "Gokodai — benches above the clouds",
-      "date": "2026",
-      "type": "image",
-      "category": "photo",
-      "group": "Gokodai / Mount Ashiwada",
-      "file": "media/photo/photos_from_japan/addition_3/addition_3 (31).jpg",
-      "description": "Another view of the Gokodai lookout on Mount Ashiwada. Julia's recollection of this outing describes strong wind and clouds passing through the viewpoint, not fog; she sheltered between the rocks before continuing to photograph the surroundings. This remains a separate frame from photo-170.",
-      "metadata": {
-        "locations": [
-          "Gokodai",
-          "Mount Ashiwada",
-          "Yamanashi"
-        ],
-        "related": [
-          "photo-170"
-        ]
-      }
-    },
+                {
+          "id": "photo-171",
+          "title": "Gokodai — benches above the clouds",
+          "date": "2026",
+          "type": "image",
+          "category": "photo",
+          "group": "Gokodai / Mount Ashiwada",
+          "file": "media/photo/photos_from_japan/addition_3/addition_3 (31).jpg",
+          "description": "Another view of the Gokodai lookout on Mount Ashiwada. Julia's recollection of this outing describes strong wind and clouds passing through the viewpoint, not fog; she sheltered between the rocks before continuing to photograph the surroundings. This remains a distinct frame from its companion photograph.",
+          "metadata": {
+            "locations": [
+              "Gokodai",
+              "Mount Ashiwada",
+              "Yamanashi"
+            ],
+            "related": [
+              "photo-170"
+            ]
+          }
+        },
     {
       "id": "photo-172",
       "title": "Ueno Castle illuminated at night",
