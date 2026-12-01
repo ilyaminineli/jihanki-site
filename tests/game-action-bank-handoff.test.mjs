@@ -185,6 +185,30 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/,
     "button feedback must respect reduced-motion preferences");
 });
+test("physical round-button activation uses one shared button cue without duplicating accepted operation feedback", async () => {
+  const host = await readProjectFile("js/game/cabinet-host.mjs");
+  const start = host.indexOf("if (gameActionBank)");
+  const end = host.indexOf("if (screen)", start);
+  assert.ok(start >= 0 && end > start, "the production physical action-bank handler must exist");
+  const handler = host.slice(start, end);
+
+  assert.match(handler, /window\\.JIHANKI_AUDIO\\.start\\(\\);[\\s\\S]*?window\\.JIHANKI_AUDIO\\.sfx\\(["']button["']\\);/,
+    "an enabled physical round-button activation must start the shared audio owner and emit one tactile button cue");
+  assert.match(handler, /action\\.hotspot\\)\\s*performHotspot\\(action\\.hotspot\\)/,
+    "physical controls must continue to reuse the production hotspot action path");
+
+  const actionStart = host.indexOf("function performHotspot(spotId) {");
+  const actionEnd = host.indexOf("\\nfunction addScreenReturnControl()", actionStart);
+  assert.ok(actionStart >= 0 && actionEnd > actionStart,
+    "the accepted hotspot result path must remain separately identifiable");
+  const performHotspot = host.slice(actionStart, actionEnd);
+  assert.match(performHotspot, /if \(spot\\.action === ["']operate["'] && spot\\.flagId\\) \{[\\s\\S]*?JIHANKI_AUDIO\\) window\\.JIHANKI_AUDIO\\.sfx\\(["']button["']\\)/,
+    "the cooling relay's additional cue must remain tied to an accepted flagged operation");
+  assert.ok(performHotspot.indexOf("const result = engine.performAction(spotId)") <
+    performHotspot.indexOf('window.JIHANKI_AUDIO.sfx("button")'),
+    "the operation-specific cue must remain after engine acceptance, never before it");
+});
+
 test("the eight round controls use decorative SVG glyphs and full scene-specific accessible names", async () => {
   const index = await readProjectFile("index.html");
   const host = await readProjectFile("js/game/cabinet-host.mjs");
