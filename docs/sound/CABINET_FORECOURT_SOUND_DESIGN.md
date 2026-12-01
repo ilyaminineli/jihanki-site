@@ -2,7 +2,7 @@
 
 **Role:** Sound Designer  
 **Branch:** `game-design`  
-**Latest shared source snapshot re-audited:** `e1c622a3d6c5d1bfeb7c7a1332b13ccd083ad291`  
+**Latest shared source snapshot re-audited:** `38698bc1e78be6f02122eb7f72fb795c706145aa`  
 **Sound-map event-contract commit:** `9803169835023dcfcb0d45b5c80d9bbf8f410c8a`  
 **Earlier Sound commits:** `0eda845286b255b5f7c38c7bdc7cc29168cf9f28`, `9a44601dbe87ef79fdb131be41d7e90dd236ff04`, `f7e7627c0d9c417e08c6ee2a7a1703a8aafe3aeb`  
 **Task / feature:** `JH-SND-001` / `JH-FTR-016`  
@@ -168,7 +168,7 @@ The Systems public subscription supplies `(snapshot, event)`, with `event.type`,
 
 ### Source checks performed in this final pass
 
-Re-audited the shared remote `game-design` branch at `e1c622a3d6c5d1bfeb7c7a1332b13ccd083ad291`, including the current Sound map and the changed Web/Systems/Game Design files. The Sound-map event-alignment commit is `9803169835023dcfcb0d45b5c80d9bbf8f410c8a`. Checked:
+Re-audited the shared remote `game-design` branch at `38698bc1e78be6f02122eb7f72fb795c706145aa`, including the current Sound map and the changed Web/Systems/Game Design/QA files. The Sound-map event-alignment commit is `9803169835023dcfcb0d45b5c80d9bbf8f410c8a`; this evidence refresh does not change runtime audio code. Checked:
 
 - `index.html` loads the one shared audio module and the in-CRT game host.
 - `js/audio.js` owns the single loop, existing profiles, shared mute preference and audio methods.
@@ -183,14 +183,14 @@ Re-audited the shared remote `game-design` branch at `e1c622a3d6c5d1bfeb7c7a1332
 
 ### Automated evidence available from GitHub Actions
 
-At the audited branch HEAD `e1c622a3d6c5d1bfeb7c7a1332b13ccd083ad291`:
+At the audited branch HEAD `38698bc1e78be6f02122eb7f72fb795c706145aa`:
 
-- QA baseline run **46730538492** completed **success**: **88 passed, 0 failed, 0 skipped, 0 TODO**. This includes the updated action-bank and accessible pictogram regression tests plus the Sound handoff tests.
-- Archive validation run **46730538565** completed **failure** in `node scripts/validate-archive.mjs` because of two unresolved relative documentation links outside Sound ownership:
+- QA baseline run **46731377174** completed **success**: **89 passed, 0 failed, 0 skipped, 0 TODO**. The regression suite included the shared-audio handoff/API checks and the updated compact-CRT/pictogram tests. It does not yet assert the new exact `object-collected` / `machine-operated` event names as a dedicated sound-map test.
+- Archive validation run **46731351125** completed **failure** in `node scripts/validate-archive.mjs` because of two unresolved relative documentation links outside Sound ownership:
   - `docs/design/research/LIMINAL_ART_GAME_REFERENCE_STUDY.md:279` → `../implementation/owner-correction-briefs/README.md` (target does not exist).
   - `docs/design/templates/ART_GAME_MECHANIC_DESIGN_TEMPLATE.md:71` → the same unresolved target.
 
-The syntax check, game-world/game-state tests, interface hierarchy/shell validator and QA regression suite passed. Archive/reference integrity failed; media-manifest validation was skipped. This Sound Designer role did not run a local Node command or modify the failing files.
+The QA regression suite passed. Archive/reference integrity failed at the unresolved relative links; media-manifest validation was skipped. This Sound Designer role did not run a local Node command or modify the failing files.
 
 ### Not performed by this role
 
