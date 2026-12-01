@@ -1242,8 +1242,34 @@
     }
   });
 
+  function enterGameMode() {
+    if (maintenanceActive) return { accepted: false, reason: "machine-in-service" };
+    if (interactionState.purchasePending || interactionState.transaction.status === "pending") {
+      return { accepted: false, reason: "transaction-busy" };
+    }
+    if (artifact.classList.contains("open")) closeArtifact();
+    const outcome = applyTransition("ENTER_GAME_MODE");
+    if (outcome.accepted) {
+      activeCategory = null;
+      mapReturnContext = null;
+      window.JIHANKI_AUDIO.setState("idle");
+    }
+    return outcome;
+  }
+
+  function exitGameMode() {
+    const outcome = applyTransition("EXIT_GAME_MODE");
+    if (!outcome.accepted) return outcome;
+    if (artifact.classList.contains("open")) closeArtifact();
+    activeCategory = null;
+    mapReturnContext = null;
+    showHome();
+    return outcome;
+  }
+
   window.JIHANKI_MACHINE = {
     openItem, purchase, dispense, showCategory, showLocation, showCollection,
+    enterGameMode, exitGameMode,
     openSearch, openMap, openArchaeology, openSoundscape, openMuseum, openTemporalArchive,
     getState() {
       return {
