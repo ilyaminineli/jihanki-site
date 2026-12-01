@@ -1317,17 +1317,16 @@ const ARCHIVE = {
         ]
       }
     },
-        {
-      "id": "photo-86",
-      "title": "Mount Fuji behind a stone lantern",
-      "date": "2026",
-      "type": "image",
-      "category": "photo",
-      "group": "Fuji / shrine and landscape",
-      "author": "eli",
-      "file": "media/photo/photos_from_japan/eli_photos (16).jpg",
-      "description": "A stone lantern frames Mount Fuji, with a white lily flowering beside it. Julia identifies this as the same nearby-village outing as the bell, shrine and carefully maintained rock garden; the photograph was made for the lily. She thinks the village may have been Nagahama but cannot confirm the name. Her spoken recollection does not establish which traveller pressed the shutter."
-    },
+                {
+          "id": "photo-86",
+          "title": "Mount Fuji behind a stone lantern",
+          "date": "2026",
+          "type": "image",
+          "category": "photo",
+          "group": "Fuji / shrine and landscape",
+          "file": "media/photo/photos_from_japan/eli_photos (16).jpg",
+          "description": "A stone lantern frames Mount Fuji, with a white lily flowering beside it. Julia identifies this as the same nearby-village outing as the bell, shrine and carefully maintained rock garden; the photograph was made for the lily. She thinks the village may have been Nagahama but cannot confirm the name. Her spoken recollection does not establish which traveller pressed the shutter."
+        },
     {
       "id": "photo-87",
       "title": "The bend in the wooded road",
@@ -1977,17 +1976,16 @@ const ARCHIVE = {
         ]
       }
     },
-        {
-      "id": "photo-125",
-      "title": "Light inside a cave passage — identity unconfirmed",
-      "date": "2026",
-      "type": "image",
-      "category": "photo",
-      "group": "Caves / unidentified Koba-san visit",
-      "author": "taki",
-      "file": "media/photo/photos_from_japan/taki_photos (45).png",
-      "description": "A dark, circular rock passage with a bright light near its centre. Julia doubts that this is moonlight or water and remembers instead photographing a tunnel-like interior in a cave that Koba-san took them to. The image does not identify the cave; check the original metadata and photographer before assigning a location. It should not be catalogued as a night-lake photograph."
-    },
+                {
+          "id": "photo-125",
+          "title": "Light inside a cave passage — identity unconfirmed",
+          "date": "2026",
+          "type": "image",
+          "category": "photo",
+          "group": "Caves / unidentified Koba-san visit",
+          "file": "media/photo/photos_from_japan/taki_photos (45).png",
+          "description": "A dark, circular rock passage with a bright light near its centre. Julia doubts that this is moonlight or water and remembers instead photographing a tunnel-like interior in a cave that Koba-san took them to. The image does not identify the cave; check the original metadata and photographer before assigning a location. It should not be catalogued as a night-lake photograph."
+        },
     {
       "id": "photo-126",
       "title": "Aircraft preserved at the Kawaguchiko Automobile Museum",
