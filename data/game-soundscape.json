@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "cabinet-forecourt-soundscape",
-  "status": "ready-for-integration",
+  "status": "runtime-bindings-audited",
   "sceneId": "cabinet-forecourt",
   "classification": "interpretive",
   "intent": "A restrained roadside machine soundscape: one existing low-level machine bed, brief mechanical responses to deliberate operations, and silence between them. No conventional level music or random ambience.",
@@ -9,11 +9,22 @@
     "autoplay": false,
     "start": "after-first-explicit-user-gesture",
     "runtimeApi": "JIHANKI_AUDIO.start",
+    "actualEntryPoint": {
+      "page": "game.html",
+      "control": "#begin-game",
+      "handler": "js/game/app.mjs:startAmbient",
+      "order": [
+        "JIHANKI_AUDIO.setState(current scene profile)",
+        "JIHANKI_AUDIO.start"
+      ]
+    },
     "mute": {
       "runtimeApi": "JIHANKI_AUDIO.toggleMute",
       "readApi": "JIHANKI_AUDIO.isMuted",
       "preferenceKey": "jihanki.audio.muted.v1",
       "owner": "js/audio.js",
+      "control": "game.html#mute-toggle",
+      "handler": "js/game/app.mjs:toggleMute",
       "rule": "Reuse the application's shared mute state and preference; do not add a game-only mute key."
     }
   },
@@ -37,21 +48,26 @@
   ],
   "sceneProfiles": [
     {
+      "sceneId": "cabinet-forecourt",
       "sceneRole": "cabinet-forecourt",
       "api": "JIHANKI_AUDIO.setState",
       "state": "idle",
+      "runtimeCondition": "startAmbient() when currentSceneId is not machine-interior; returnToStart() after returning to cabinet",
       "reason": "The machine is present but not demanding attention."
     },
     {
+      "sceneId": "machine-interior",
       "sceneRole": "machine-interior",
       "api": "JIHANKI_AUDIO.setState",
       "state": "service",
+      "runtimeCondition": "startAmbient() or an accepted scene transition when currentSceneId === machine-interior",
       "reason": "The interior is quieter and more enclosed through an existing machine profile, without adding a new source."
     },
     {
       "sceneRole": "return-to-cabinet",
       "api": "JIHANKI_AUDIO.setState",
       "state": "idle",
+      "runtimeCondition": "returnToStart()",
       "reason": "Restore the forecourt baseline after a return transition."
     }
   ],
@@ -59,6 +75,10 @@
     {
       "id": "control-operated",
       "event": "game.machine.control.used",
+      "runtimeStatus": "implemented-direct-call",
+      "runtimeFile": "js/game/app.mjs",
+      "runtimeFunction": "interact(spot)",
+      "runtimeCondition": "result.accepted === true && spot.action === operate",
       "api": "JIHANKI_AUDIO.sfx",
       "args": [
         "button"
@@ -66,26 +86,17 @@
       "policy": {
         "explicitActivationOnly": true,
         "neverOnHoverOrFocus": true,
-        "maximumOneCuePerActivation": true,
-        "suggestedDebounceMs": 180
-      }
-    },
-    {
-      "id": "coin-accepted",
-      "event": "game.machine.coin.accepted",
-      "api": "JIHANKI_AUDIO.eventCue",
-      "args": [
-        "coinDrop"
-      ],
-      "sourceArchiveId": "jihanki-sfx-coin-drop",
-      "policy": {
-        "onlyWhenTheGameActuallyAcceptsACoin": true,
-        "maximumOneCuePerAcceptedCoin": true
+        "maximumOneCuePerAcceptedOperation": true,
+        "throttle": "Existing JIHANKI_AUDIO.sfx 45 ms guard; no game-specific debounce is added."
       }
     },
     {
       "id": "machine-item-taken",
       "event": "game.machine.item.taken",
+      "runtimeStatus": "implemented-direct-call",
+      "runtimeFile": "js/game/app.mjs",
+      "runtimeFunction": "interact(spot)",
+      "runtimeCondition": "result.accepted === true && spot.id === pickup-tray && spot.action === collect && alreadyHeld === false",
       "api": "JIHANKI_AUDIO.eventSequence",
       "args": [
         [
@@ -98,25 +109,65 @@
         "jihanki-sfx-pickup-close"
       ],
       "policy": {
-        "onlyForAnItemRetrievedFromTheMachinePickupSlot": true,
-        "maximumOneSequencePerItem": true,
-        "doNotUseForObjectsCollectedElsewhereInTheWorld": true
+        "onlyForTheCarbonSlipRetrievedFromTheMachinePickupTray": true,
+        "maximumOneSequenceOnFirstCollection": true,
+        "doNotUseForObjectsCollectedElsewhereInTheWorld": true,
+        "doNotReplayWhenAlreadyHeld": true
+      }
+    },
+    {
+      "id": "coin-accepted",
+      "event": "game.machine.coin.accepted",
+      "runtimeStatus": "reserved-not-present-in-current-vertical-slice",
+      "runtimeFile": null,
+      "runtimeFunction": null,
+      "runtimeCondition": null,
+      "api": "JIHANKI_AUDIO.eventCue",
+      "args": [
+        "coinDrop"
+      ],
+      "sourceArchiveId": "jihanki-sfx-coin-drop",
+      "policy": {
+        "onlyWhenTheGameActuallyAcceptsACoin": true,
+        "maximumOneCuePerAcceptedCoin": true,
+        "currentSliceHasNoCoinAcceptanceAction": true,
+        "doNotSimulateATransactionOnlyToPlayThisCue": true
       }
     },
     {
       "id": "receipt-issued",
       "event": "game.receipt.issued",
+      "runtimeStatus": "reserved-not-present-in-current-vertical-slice",
+      "runtimeFile": null,
+      "runtimeFunction": null,
+      "runtimeCondition": null,
       "api": "JIHANKI_AUDIO.eventCue",
       "args": [
         "ticket"
       ],
       "sourceArchiveId": "jihanki-sfx-obtain-ticket",
       "policy": {
-        "onlyWhenAReceiptIsActuallyCreated": true,
+        "onlyWhenAGameReceiptIsActuallyCreated": true,
         "maximumOneCuePerReceipt": true,
-        "useForOptionalDiscoveryReceiptsToo": true,
-        "noAdditionalVictoryStinger": true
+        "currentSliceHasNoGameReceiptEvent": true,
+        "doNotConfuseNotebookEntriesOrTheCarbonSlipWithMachineReceipts": true
       }
+    }
+  ],
+  "listeningActions": [
+    {
+      "spotId": "forecourt-hum",
+      "sceneId": "cabinet-forecourt",
+      "runtimeAction": "sound-heard",
+      "audioPlayback": "existing machine-bed only",
+      "note": "The listen action records that the visitor attended to the ambience and displays a text response. It does not start an additional field recording."
+    },
+    {
+      "spotId": "return-pipe",
+      "sceneId": "machine-interior",
+      "runtimeAction": "sound-heard",
+      "audioPlayback": "existing machine-bed only",
+      "note": "The listening trace has a written equivalent. No separate pulse recording or sound-only clue is played."
     }
   ],
   "optionalFieldListening": {
@@ -136,25 +187,87 @@
     "provenanceNote": "The source record describes crickets recorded alongside a road, in the Field textures / Roadside group. It does not identify the exact road or confirm that this is the Cabinet Forecourt. Treat it as an interpretive candidate, not documentary sound from this exact site.",
     "activationGate": "Keep disabled until the recording is auditioned and the game audio adapter can stop active custom playback immediately when the shared mute control is used."
   },
+  "runtimeIntegration": {
+    "status": "verified-against-current-source",
+    "page": "game.html",
+    "audioModule": "js/audio.js",
+    "adapter": "js/game/app.mjs",
+    "stateModule": "js/game/core.mjs",
+    "configLoadedByRuntime": false,
+    "contractStyle": "The current page calls JIHANKI_AUDIO directly from app.mjs. There is no custom game-audio event bus and game-soundscape.json is a declarative integration specification, not a runtime-loaded configuration.",
+    "activeBindings": [
+      {
+        "trigger": "Explicit click on #begin-game",
+        "function": "startAmbient()",
+        "calls": [
+          "JIHANKI_AUDIO.setState",
+          "JIHANKI_AUDIO.start"
+        ]
+      },
+      {
+        "trigger": "Accepted spot action where spot.action === operate",
+        "function": "interact(spot)",
+        "calls": [
+          "JIHANKI_AUDIO.sfx(button)"
+        ],
+        "currentSpotId": "cooling-switch"
+      },
+      {
+        "trigger": "First accepted collection at pickup-tray",
+        "function": "interact(spot)",
+        "calls": [
+          "JIHANKI_AUDIO.eventSequence(takeOff, pickupClose)"
+        ],
+        "currentObjectId": "obj-carbon-slip"
+      },
+      {
+        "trigger": "Scene transition",
+        "function": "interact(spot)",
+        "calls": [
+          "JIHANKI_AUDIO.setState(service when machine-interior; otherwise idle)"
+        ]
+      },
+      {
+        "trigger": "Return to cabinet",
+        "function": "returnToStart()",
+        "calls": [
+          "JIHANKI_AUDIO.setState(idle)"
+        ]
+      },
+      {
+        "trigger": "Click on #mute-toggle",
+        "function": "toggleMute()",
+        "calls": [
+          "JIHANKI_AUDIO.toggleMute",
+          "JIHANKI_AUDIO.isMuted"
+        ]
+      }
+    ],
+    "nonBindings": [
+      "The sound-heard state in core.mjs records a listening action and provides text; it does not play a separate field recording.",
+      "There is no accepted-coin action in the current slice.",
+      "There is no game receipt-issued event in the current slice; notebook entries and the Carbon Slip are not machine receipts."
+    ],
+    "nextIntegrationStep": "If the soundscape JSON is intended to become authoritative runtime data rather than a declarative specification, the Web Developer must load it in app.mjs and resolve the existing direct calls from the definition. This is a Web Developer-owned change and is not made by the Sound Designer."
+  },
   "integrationEvents": {
     "status": "proposed-contract-align-with-systems-engineer-before-wiring",
     "events": [
-      "game.machine.control.used",
       "game.machine.coin.accepted",
-      "game.machine.item.taken",
       "game.receipt.issued"
     ],
-    "note": "These event names are proposed sound-design integration labels, not events verified in the current game runtime. Align them with the systems engineer's final event contract."
+    "note": "Only the reserved coin and receipt events remain proposed. The active control and pickup cues are wired directly through source-level conditions in js/game/app.mjs; these labels are not emitted by a custom event bus."
   },
   "integrationRules": [
-    "On game entry, stop Sound Lab and Archive Listening playback so those surfaces do not overlap the game soundscape.",
-    "Use JIHANKI_SOUNDSCAPE.stop(document, true) and JIHANKI_LISTENING_ROOM.stop(document, true) where the modules are present.",
-    "Do not use the randomized Sound Lab field-mix shuffle as the game ambience or as a deterministic puzzle signal.",
+    "Do not create another ambient Audio player. The current game entry uses the existing js/audio.js loop.",
+    "Do not use the randomized Sound Lab field-mix shuffle as game ambience or as a deterministic puzzle signal.",
     "Do not add a continuous field-recording layer until its content and loop seam have been auditioned.",
     "Never play a cue on hover, focus movement, passive scene load, idle timers or random events.",
-    "Deduplicate cues by the actual operation or stable receipt/item ID in the game runtime.",
+    "The cooling relay operation may play one button cue when accepted; first collection of the Carbon Slip may play one pickup sequence.",
+    "Do not play coin or ticket cues until the game actually models coin acceptance or a machine-issued game receipt.",
     "All clues, interactions, transitions, inventory changes and returns must remain understandable with sound muted or unavailable.",
     "Any future custom Audio element must check the shared mute state, stop when muted or when leaving the scene, and never create a second persistent mute preference.",
+    "The current game.html does not load js/soundscape.js or js/listening-room.js; do not add those surfaces to the game page merely to control audio that it does not instantiate.",
     "Do not call JIHANKI_AUDIO.bindMedia for the optional ducked field clip: the current binding path suppresses the ambience loop completely while media is active."
   ],
   "accessibility": {
@@ -165,6 +278,6 @@
     "noHoverOnlyFeedback": true,
     "silentFallback": "Missing, blocked or muted audio does not block any game action or progression.",
     "soundNotRequiredForComprehension": true,
-    "currentMuteLimitation": "The existing mute API mutes the continuous loop and prevents new SFX calls, but it does not stop a one-shot Audio object that is already playing. Runtime integration must either accept that brief tail or request a core audio-engine change from its owner; this sound-design assignment does not modify js/audio.js."
+    "currentMuteLimitation": "The existing mute API mutes the continuous loop and prevents new SFX calls, but it does not stop a one-shot Audio object that is already playing. For eventSequence, a muted state prevents the next cue in the sequence but cannot cancel the currently playing cue. The app exposes the shared mute control; it does not add active one-shot cancellation."
   }
 }

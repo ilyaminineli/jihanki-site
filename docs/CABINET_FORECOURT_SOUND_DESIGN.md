@@ -2,9 +2,9 @@
 
 **Role:** Sound Designer  
 **Branch:** `docs/art-game-direction-and-milestones`  
-**Baseline at handoff:** `8fb39c654087149ce2fce34f6ac1228dee865ff2`  
-**Status:** Design and data handoff ready; runtime wiring, listening audition and browser playback validation pending  
-**Scope:** Additive soundscape definition and sound-design documentation only
+**Latest branch inspected:** `a7be2ff123021316b8339666614cdade50294fee`  
+**Status:** Runtime call sites source-audited; soundscape JSON remains a declarative handoff and is not loaded by the game page  
+**Scope:** Soundscape definition and documentation only; no runtime, UI, archive, QA or original-media edits
 
 ## 1. Artistic intent
 
@@ -14,186 +14,185 @@ The design is deliberately sparse:
 
 - one existing, low-level cabinet loop;
 - brief mechanical responses to deliberate machine operations;
-- a short paper/ticket cue when the machine issues a receipt;
 - silence between interactions.
 
 No new music cue, generic “Japan ambience”, horror drone, jump scare, random sound event or continuous decorative layer is proposed. Waiting is allowed to remain quiet. Sound may invite attention, but it must never become the only way to identify an object, understand a clue, complete a condition or return to the cabinet.
 
-The machine is the world: the low hum is its operating presence, while receipt and pickup sounds are audible evidence of its systems responding.
+The machine is the world: the low hum is its operating presence, while receipt and pickup sounds are audible evidence of its systems responding. The current vertical slice only uses the pickup sound; it does not model an actual game receipt.
 
-## 2. Existing audio architecture audit
+## 2. Current runtime architecture — verified against the branch
 
-### `js/audio.js` — cabinet audio owner
+### `game.html`
 
-The application already exposes `window.JIHANKI_AUDIO`. It owns the cabinet loop, state profiles, short sound effects, temporary ducking, foreground-media suppression and the global mute preference.
+The playable page is a separate document. It loads:
 
-Relevant public methods inspected:
+- `data/archive.js`;
+- `js/events.js`;
+- `js/audio.js`;
+- `js/game/app.mjs` as a module.
+
+It does not load the archive Sound Lab (`js/soundscape.js`) or Archive Listening (`js/listening-room.js`). Do not add a second audio player or those unrelated listening surfaces to the game page.
+
+### `js/audio.js` — shared cabinet audio owner
+
+The existing `window.JIHANKI_AUDIO` API owns the persistent cabinet loop, state profiles, short effects, temporary ducking, foreground-media suppression and the shared mute preference.
+
+Methods used by the current slice:
 
 | Method | Current role | Forecourt use |
 |---|---|---|
-| `start()` | Starts the existing cabinet loop | Call only after an explicit player gesture |
-| `setState(name)` | Selects an existing machine ambience profile | Use `idle` in the forecourt and `service` in the internal machine space |
-| `sfx(name)` | Plays a short cabinet interaction effect | One brief response to explicit control operation |
-| `eventCue(name)` | Plays one named machine cue | Coin accepted or receipt issued |
-| `eventSequence(names)` | Plays a list of known cues sequentially | Pickup action, if the item really comes from the machine tray |
-| `duck(value)` | Reduces the loop to 28% of its current profile | Future optional foreground recording only |
-| `toggleMute()` / `isMuted()` | Controls and reads the existing shared mute state | Reuse the cabinet's existing control and preference |
+| `start()` | Starts the existing cabinet loop | Called after the visitor activates the entry control |
+| `setState(name)` | Selects an existing machine ambience profile | `idle` outside; `service` inside the Return Channel |
+| `sfx(name)` | Plays a short interaction effect | One button cue for an accepted operation |
+| `eventSequence(names)` | Plays known cues sequentially | Pickup slot sequence for the Carbon Slip |
+| `toggleMute()` / `isMuted()` | Controls and reads shared mute state | The game mute button and label |
+| `stop()` | Stops the persistent loop | Called on pagehide and game reset |
 
-Existing profiles inspected:
+The loop is already defined inside the audio module as `media/sound/jihanki-sfx/jihanki-music-loop.opus`. It loops at a very low level. The existing `idle` profile volume is 0.095; `service` is 0.035. The game reuses these profiles and does not create another player.
 
-| Profile | Loop volume | Playback rate | Forecourt role |
-|---|---:|---:|---|
-| `idle` | 0.095 | 1.000 | Cabinet Forecourt baseline |
-| `browsing` | 0.070 | 0.995 | Not required for the first sound pass |
-| `reading` | 0.040 | 0.985 | Not required for the first sound pass |
-| `dispensing` | 0.145 | 1.010 | Existing transaction behaviour only |
-| `service` | 0.035 | 0.975 | Internal machine space |
-| `collection` | 0.060 | 0.990 | Not required for the first sound pass |
-| `anomaly` | 0.025 | 0.970 | Do not use as a generic secret cue |
+The shared mute preference is `jihanki.audio.muted.v1`. The game UI reads it through `isMuted()` and changes it through `toggleMute()`. There is no game-only mute key. The audio module also starts the loop after its first document pointer gesture; the game itself calls `startAmbient()` from the explicit `#begin-game` activation path.
 
-The loop is already defined by the audio module as `media/sound/jihanki-sfx/jihanki-music-loop.opus`. It loops at a very low level and is started only after a user gesture in the existing application. The soundscape reuses that runtime owner and profile; it does not create another player for the same file.
+### `js/game/app.mjs` — actual sound call sites
 
-The shared mute key is `jihanki.audio.muted.v1`. The current cabinet interface already has a mute control and keyboard handling in `js/machine.js`. The game should reuse that control and preference rather than inventing a second game-only toggle.
+The current integration is direct and source-level, not an event bus. The engine/core state functions do not publish a browser-facing sound event bus. The UI adapter calls the existing global audio API after accepted state transitions.
 
-**Mute limitation that integration must account for:** the current API mutes its continuous loop and prevents new SFX calls, but it does not track or stop a one-shot `Audio` object that is already playing. The sound designer does not change the core audio engine in this task. The integrator must decide whether the short audible tail is acceptable or ask the audio-engine owner for a separately scoped change that cancels active cues on mute. Do not claim that the existing API instantly stops every in-flight sound.
+| Runtime trigger | Actual call site | Audible result |
+|---|---|---|
+| Visitor activates `#begin-game` | `startAmbient()` | Selects the current scene profile, then starts the existing loop |
+| Accepted spot where `spot.action === "operate"` | `interact(spot)` | `JIHANKI_AUDIO.sfx("button")` |
+| First accepted collection from `pickup-tray` | `interact(spot)` | `JIHANKI_AUDIO.eventSequence(["takeOff", "pickupClose"])` |
+| A scene changes to `machine-interior` | `interact(spot)` | Sets `service` |
+| A scene changes back to the forecourt | `interact(spot)` | Sets `idle` |
+| Visitor uses RETURN TO CABINET | `returnToStart()` | Restores `idle` |
+| Visitor activates `#mute-toggle` | `toggleMute()` | Toggles the shared audio preference and updates the button |
 
-### `js/soundscape.js` — existing Sound Lab field mixer
+The current interactive operation that exercises the button cue is `cooling-switch`. The pickup source is `pickup-tray`, which collects the game object `obj-carbon-slip`. The pickup sequence is guarded by `!alreadyHeld`, so revisiting the tray does not replay the sequence after the object has been collected.
 
-The current module is a dedicated archive field-mix interface. It selects source families and shuffles tracks. That is useful for open listening, but it is not a deterministic game soundscape and must not be used as essential puzzle logic or as the forecourt's continuous bed.
+The existing `JIHANKI_AUDIO.sfx()` implementation has a global 45 ms throttle. The game does not add its own debounce.
 
-The module exposes a stop method. On game entry, stop any existing mixer playback through `JIHANKI_SOUNDSCAPE.stop(document, true)` if present.
+### Listen actions are state records, not custom playback
 
-### `js/listening-room.js` — curated Archive Listening
+The two world hotspots `forecourt-hum` and `return-pipe` use the `listen` action. In `js/game/core.mjs`, this records the hotspot in `heardSpotIds`, appends a `sound-heard` state event and refreshes quest conditions. The response is textual. It does **not** start a separate field-recording clip or play an isolated pulse.
 
-This remains the separate curated music/listening surface. It also exposes a stop method. On game entry, stop it through `JIHANKI_LISTENING_ROOM.stop(document, true)` if present, so archive listening does not continue underneath the game.
+The machine bed remains audible while sound is enabled. The return-pipe description supplies a visual/text equivalent, so no essential clue depends on hearing the mix or distinguishing a sound.
 
-### `index.html`, `sw.js` and CSS
+### The soundscape JSON is not loaded by the runtime
 
-The existing page loads the archive and sound modules directly. The service worker already allows common audio extensions and caches relevant sound modules. This sound-design contribution does not change script loading order, service-worker cache versions, CSS, deployment or the existing player UI. The game/runtime integrator should add any required game-specific loading and offline-cache entries once its module contract is established.
+`game.html` and `js/game/app.mjs` do not currently fetch or import `data/game-soundscape.json`; nor does `data/game/world.json` refer to a soundscape ID. The JSON is an integration specification and source map, while the active calls currently live directly in `app.mjs`.
+
+This distinction matters: editing the JSON alone does not change live playback. If the project wants the soundscape file to become authoritative runtime data, that loader/adapter change belongs to the Web Developer. This Sound Designer contribution records the exact existing call sites and does not edit the renderer/application module.
 
 ## 3. Existing source inventory and provenance
 
-The archive currently exposes 53 records across its sound and field-sound groups. The media manifest contains 341 media-file entries. The following existing archive records were selected or considered for the forecourt. Configuration references their stable IDs rather than duplicating their descriptions and media paths.
+The archive currently exposes 53 records across its sound and field-sound groups. The media manifest contains 341 media-file entries. Configuration references stable archive IDs rather than copying descriptions or media paths into a second source catalogue.
 
-| Stable archive ID | Existing source description / context | Decision |
+| Stable archive ID | Existing archive context | Current decision |
 |---|---|---|
-| `jihanki-sfx-coin-drop` | Coin drops into the vending machine; JIHANKI / Machine interactions; author recorded as Eli | Use only when the game actually accepts a coin |
-| `jihanki-sfx-obtain-ticket` | The machine issues a ticket; JIHANKI / Machine interactions; author recorded as Eli | Use when the game creates a receipt |
-| `jihanki-sfx-take-off` | An item is removed from the pickup slot; JIHANKI / Machine interactions; author recorded as Eli | Use only for an item retrieved from the machine's pickup slot |
-| `jihanki-sfx-pickup-close` | The pickup slot closes; JIHANKI / Machine interactions; author recorded as Eli | Follow the pickup sound for a machine-issued object |
-| `eli-texture-road-crickets` | Crickets recorded alongside a road; Field textures / Roadside; author Eli | Optional Listen candidate only; disabled pending audition and mute integration |
-| `eli-texture-bicycle` | Bicycle passing through a recorded roadside environment; exact site not identified in the record | Do not place in the forecourt; keep as a candidate for a later route scene |
-| `eli-texture-aoki-wind`, `eli-texture-aoki-rain` | Field textures explicitly associated with Aokigahara | Do not transplant into the forecourt as if recorded there |
-| `eli-fx-car-voice`, `eli-fx-garagara-and-voice` | Field effects associated with Uno-Misaki Tunnel; one contains voice | Exclude from this scene |
-| `nagahama-vox-song_1`, `nagahama-vox-song_2`, `nagahama-vox-story` | Event-specific recordings from Nagahama Furusato Festival, 15 August 2026 | Keep in their dated listening context; do not use as anonymous ambience or game voice material |
-| `sound-01`, `sound-03` | Broad bird and rain recordings in the field archive | Not selected: the current record context does not establish a forecourt-specific location |
+| `jihanki-sfx-take-off` | Item removed from the machine pickup slot; author recorded as Eli | Active: first collection at `pickup-tray` |
+| `jihanki-sfx-pickup-close` | Pickup slot closes; author recorded as Eli | Active: follows `takeOff` |
+| `jihanki-sfx-coin-drop` | Coin drops into the vending machine; author recorded as Eli | Reserved: no coin acceptance action in the slice |
+| `jihanki-sfx-obtain-ticket` | Machine issues a ticket; author recorded as Eli | Reserved: no game receipt-issued action in the slice |
+| `eli-texture-road-crickets` | Roadside field texture; “Crickets recorded alongside the road”; author Eli | Optional Listen candidate only; disabled pending audition and mute-safe playback |
+| `eli-texture-bicycle` | Bicycle passing through a recorded roadside environment | Not used; exact site is not identified in this record |
+| `eli-texture-aoki-wind`, `eli-texture-aoki-rain` | Field textures associated with Aokigahara | Not transplanted into the forecourt as if recorded there |
+| `eli-fx-car-voice`, `eli-fx-garagara-and-voice` | Field effects associated with Uno-Misaki Tunnel; one contains voice | Excluded from this scene |
+| `nagahama-vox-song_1`, `nagahama-vox-song_2`, `nagahama-vox-story` | Event-specific Nagahama Furusato Festival recordings, 15 August 2026 | Kept in dated listening context; not used as anonymous ambience or game voice material |
+| `sound-01`, `sound-03` | Broad bird and rain recordings in the field archive | Not selected: current source context does not establish a forecourt-specific location |
 
-The four machine cue IDs and the optional roadside candidate were rechecked against the current `data/archive.js` records and `data/media-manifest.json`. Each ID resolves to an archive record, and each record's media path is listed in the manifest.
+The four machine-operation source IDs and the optional roadside candidate were rechecked against `data/archive.js` and `data/media-manifest.json`. Each stable ID resolves to a source record, and each source path is present in the manifest.
 
 ### Provenance, consent and rights
 
-No participant voice recording is used in this proposal. No original field recording is edited, renamed, copied or overwritten. No Yume Nikki, LSD: Dream Emulator or other reference-game audio is used.
+No participant voice recording is used in the current slice. No original field recording is edited, renamed, copied or overwritten. No Yume Nikki, LSD: Dream Emulator or other reference-game audio is used.
 
-The current source records attribute the selected cues and candidate to Eli. The inspected records and manifest establish that the source files exist, but they do not provide a separate licence statement. This handoff treats them as existing project assets for internal JIHANKI use; it does not assert a broader redistribution licence.
+The selected source records are attributed to Eli. The inspected archive and manifest establish the source paths, but do not supply a separate licence statement; this handoff does not claim a broader redistribution licence.
 
-The roadside crickets record does **not** identify the exact road and does not establish that it was captured at the Cabinet Forecourt. If it is used, present it as an interpreted listening association, not as documentary audio from the exact scene. It remains disabled until auditioned.
+The roadside crickets record does **not** identify the exact road and does not establish that it was captured at the Cabinet Forecourt. Keep the candidate disabled and do not present it as documentary audio from the exact scene.
 
-## 4. Sound layers and transitions
+## 4. Active cues, reserved cues and scene profiles
 
-### Layer A — machine bed
+### Active cue A — cooling relay
 
-Use the existing `JIHANKI_AUDIO` loop and the `idle` profile while the visitor is in Cabinet Forecourt. Do not layer a new music track or an unverified field recording on top.
+When `applySpotAction()` accepts the `cooling-switch` operation, `interact(spot)` calls `JIHANKI_AUDIO.sfx("button")`. This is a brief tactile response to a real machine operation. It is not played on hotspot hover, focus or scene load.
 
-When the player enters the internal machine room, select the existing `service` profile. On a reliable return to the cabinet, restore `idle`. The profile change itself is the transition; no sting or rising horror effect is needed.
+### Active cue B — Carbon Slip pickup
 
-Do not infer that reduced motion means reduced sound. Motion preference and sound preference are separate.
+When the visitor first collects `obj-carbon-slip` from the `pickup-tray`, the app calls `JIHANKI_AUDIO.eventSequence(["takeOff", "pickupClose"])`. This is specific to the machine pickup slot. It is not used for the Return-Channel Rubbing or other world objects, and the guard prevents replay when the object is already held.
 
-### Layer B — optional roadside listening texture
+### Ambient scene states
 
-`eli-texture-road-crickets` is the closest metadata match because its archive group is Roadside and its description says it was recorded alongside a road. The record does not establish that it came from this exact forecourt.
+- Cabinet Forecourt: `idle`.
+- Return Channel (`machine-interior`): `service`.
+- Return to cabinet: `idle`.
 
-Keep this layer **disabled** for the first runtime integration. After the recording has been auditioned, it may be offered through a deliberate **Listen** action as one non-looping clip. Suggested initial gain is 0.14 as a listening-test starting point, not a measured loudness value. It is optional and must not unlock essential progression.
+These are existing profiles, not new engine states. The existing loop continues through the transition; no sting or rising horror effect is needed.
+
+### Reserved cue A — coin acceptance
+
+The archive has a coin-drop source, but the vertical slice does not model coin acceptance. Do not play the cue merely because the scene begins or because the player interacts with the cabinet. It stays reserved until a real accepted-coin state exists.
+
+### Reserved cue B — machine receipt
+
+The archive has a ticket-issued source, but the current slice has no machine receipt issuance event. The Carbon Slip is an object and the field notebook is a player-authored impression surface; neither should be misrepresented as a machine transaction receipt. Do not play the ticket cue in the current game.
+
+## 5. Optional roadside listening candidate
+
+`eli-texture-road-crickets` is the closest metadata match because its archive group is Roadside and its description says it was recorded alongside a road. The source record does not establish that it came from this exact forecourt.
+
+Keep it **disabled**. After the recording has been auditioned, a future explicit Listen control may play one non-looping clip. Suggested initial gain 0.14 is a test starting point, not a measured loudness value. It is optional and must not unlock essential progression.
 
 Before enabling it, the game audio adapter must:
 1. check `JIHANKI_AUDIO.isMuted()` before playback;
-2. stop active custom playback immediately when the shared mute control is used;
+2. stop active custom playback immediately when the visitor mutes sound;
 3. stop the clip when the scene closes or the player returns to the cabinet;
 4. call `JIHANKI_AUDIO.duck(true)` while it plays and `duck(false)` when it ends;
-5. avoid `JIHANKI_AUDIO.bindMedia` for this clip if gentle ducking is intended, because that existing binding path suppresses the ambient loop completely while bound media is active.
+5. avoid `JIHANKI_AUDIO.bindMedia` for this clip if gentle ducking is intended, because the existing binding path suppresses the ambient loop completely while bound media is active.
 
-If this adapter is not available, leave the clip disabled. The game remains complete without it.
+If this adapter is not available, leave the clip disabled. The current game remains complete without it.
 
-### Layer C — deterministic machine-operation cues
+## 6. Accessibility and known audio-engine limitation
 
-The following event labels are **proposed integration contract names**. They are not confirmed events in the current runtime. The systems engineer must align these with the final game event/state model before wiring the JSON.
+**Mute:** reuse the current game button and `jihanki.audio.muted.v1` preference. Do not create a second mute flag. The game UI reads the shared state during render and changes it through `JIHANKI_AUDIO.toggleMute()`.
 
-| Proposed event | Existing API call | Archive source | Audible meaning |
-|---|---|---|---|
-| `game.machine.control.used` | `JIHANKI_AUDIO.sfx("button")` | Existing button sound path in `js/audio.js` | One tactile confirmation of a deliberate control operation |
-| `game.machine.coin.accepted` | `JIHANKI_AUDIO.eventCue("coinDrop")` | `jihanki-sfx-coin-drop` | The machine has physically accepted the coin |
-| `game.machine.item.taken` | `JIHANKI_AUDIO.eventSequence(["takeOff", "pickupClose"])` | `jihanki-sfx-take-off`, then `jihanki-sfx-pickup-close` | An item has been removed from the machine's pickup slot |
-| `game.receipt.issued` | `JIHANKI_AUDIO.eventCue("ticket")` | `jihanki-sfx-obtain-ticket` | The machine has printed and issued a receipt |
+**No autoplay:** the game app starts its ambient loop from the explicit `#begin-game` action. The existing audio module also has a one-time document pointerdown start handler; browser audio still only starts following a player gesture, not on page load.
 
-Do not fire the pickup sequence for an object found on the ground or collected elsewhere in the world. It represents a particular physical operation of this machine.
+**Reduced motion:** motion preference and sound preference remain independent. The game can reduce visual motion without changing its audio choice.
 
-If the optional discovery produces a receipt, it should use the ordinary receipt-issued event. Do not add a separate celebratory or achievement sound. This keeps the cue tied to the machine's operation rather than an XP-like reward.
+**Keyboard and touch:** the same explicit action path is used by pointer/touch and keyboard activation of the buttons. Hover or focus movement does not play operation cues.
 
-## 5. Mix, timing and repetition rules
+**Sound-off parity:** scene transitions, inspect, collect, compare, notebook response and return remain available when muted. The `listen` interactions also provide written responses; sound is not a progression gate.
 
-- Keep one continuous bed only. Use the current `idle` volume of 0.095; do not raise it to compete with other material.
-- Use `service` for the internal machine room and return to `idle` on exit.
-- Keep operation cues short and event-driven. No sound on hover, focus movement, passive scene load, idle timers or random events.
-- Use a suggested 180 ms debounce for generic repeated control activation; deduplicate receipt/item cues by stable operation or object ID in the game runtime.
-- A physical operation should produce one cue or one authored sequence, never both a sequence and a second confirmation for the same state change.
-- Do not randomize essential sound events. A failed or blocked audio request is a silent fallback, not a failed quest.
-- Stop Sound Lab and Archive Listening when the game takes audio focus. Do not stack all three listening experiences.
-- Keep silence between events; do not fill every pause with a new layer.
-- A sound may invite attention, but every game-relevant clue must have a visual, textual or state-based counterpart.
+**One-shot mute limitation:** `toggleMute()` mutes the continuous loop and prevents new cue requests, but it does not retain references to one-shot `Audio` objects already playing. Muting during a cue may therefore allow that short cue to finish. For an `eventSequence`, the muted check prevents the next cue from starting, but cannot cancel the current cue. Strict immediate cancellation requires a separately owned audio-engine change; it is not part of this Sound Designer assignment.
 
-## 6. Accessibility and player control
+## 7. Verification and remaining integration work
 
-**Mute:** reuse the existing cabinet mute control and `jihanki.audio.muted.v1` preference. Do not store a second mute flag. The existing API's in-flight one-shot limitation must be documented in the runtime QA result; ask the audio-engine owner for a separate change if strict immediate cancellation is required.
+### Source checks performed against the live branch
 
-**No autoplay:** do not play a new soundscape on page load. Start the existing loop only after an explicit player action. If the browser blocks audio, continue silently.
+- Confirmed that `game.html` loads `js/audio.js` and `js/game/app.mjs`, but not the Sound Lab or Archive Listening modules.
+- Confirmed the actual `startAmbient()`, `interact(spot)`, `toggleMute()` and `returnToStart()` call sites.
+- Confirmed `cooling-switch` is the active `operate` hotspot and `pickup-tray` collects `obj-carbon-slip`.
+- Confirmed the two `listen` spots record `sound-heard` state and render text rather than play another audio file.
+- Confirmed the four machine cue source records and the roadside candidate resolve by stable ID and their files are present in `data/media-manifest.json`.
+- Confirmed the QA handoff test currently asserts the existing cue argument structure and the legacy proposed-event status; the JSON preserves those compatibility fields.
 
-**Reduced motion:** motion settings must not change the visitor's sound preference. Sound must remain independent of animation and flashing UI states.
+### Not performed
 
-**Keyboard and touch:** the same explicit action produces the same cue whether activated through keyboard or touch. Hover is never the only way to discover or hear something.
+- No acoustic audition or browser/device playback test was performed by this task.
+- The optional roadside recording remains disabled.
+- No full CI test suite was executed in a local checkout.
+- No custom game event bus or data-driven soundscape loader was added.
 
-**Sound-off parity:** scene transitions, object inspection, collection, receipt creation, optional discovery and return remain available with sound muted. Never require pitch, rhythm or recording recognition for essential progression.
+### Next owner actions
 
-**Focus and stop:** on game entry, stop the existing Sound Lab and Archive Listening players. When leaving the game, restore the appropriate cabinet profile and do not silently restart an unrelated listening session.
+1. **Web Developer:** decide whether to load `data/game-soundscape.json` in `js/game/app.mjs` or keep the direct calls as the runtime source of truth. If loading the JSON, make the call-site adapter map stable IDs/conditions to the exact active cue entries; preserve the shared mute key.
+2. **Systems Engineer:** no new engine event bus is required for the current two cues. If the game later adds coin/receipt operations, expose deterministic accepted-state outcomes and coordinate the reserved event names before wiring them.
+3. **QA Engineer:** keep the existing handoff contract test aligned with the active versus reserved cue status. Browser testing should verify the loop after entry activation, scene profile changes, one-shot pickup behaviour, mute persistence and silent parity.
 
-## 7. Deterministic integration test cues
+## 8. Changed-file boundary
 
-These are acceptance checks for the runtime and QA collaborators. They have **not** been run in a browser because the game runtime is not yet wired to this data handoff.
+This continuation changes only:
 
-1. Enter Cabinet Forecourt using a deliberate action. Confirm that the existing loop starts only after that gesture and uses `idle`.
-2. Enter the internal machine space. Confirm the existing loop uses `service`; return to the cabinet and confirm `idle` is restored.
-3. Operate one machine control once. Confirm one button cue. Hovering and moving keyboard focus do not cue.
-4. Accept a coin only if the final game actually models coin acceptance. Confirm one coin cue for that accepted operation.
-5. Retrieve an item from the machine pickup slot. Confirm `takeOff` followed by `pickupClose` exactly once. Confirm ordinary world-object collection does not use this pickup-slot sequence.
-6. Issue one receipt. Confirm one ticket cue for that receipt ID. Confirm that optional discovery receipts use the same cue and no separate win sound.
-7. Mute sound and repeat the operations. Confirm the continuous loop is silent and no new cue is started; gameplay still advances. Record the known limitation that a one-shot already in progress may finish its brief tail.
-8. Reload with mute enabled. Confirm the existing global mute preference remains active.
-9. Start Sound Lab or Archive Listening before game entry. Confirm both are stopped when the game takes audio focus and do not continue underneath it.
-10. Repeat interactions with keyboard and touch; repeat with reduced motion enabled. No clue or action should depend on hearing a sound.
-11. Only after the roadside clip is auditioned and enabled: check its content, level, natural ending, stop-on-return and immediate stop-on-mute behaviour. Confirm one instance maximum and no automatic loop.
+- `data/game-soundscape.json`;
+- `docs/CABINET_FORECOURT_SOUND_DESIGN.md`.
 
-## 8. Integration handoff and changed-file boundary
-
-**Files added by this sound-design task:**
-
-- `data/game-soundscape.json` — versioned, data-authored sound profile, scene states, cue mapping, stable archive references, optional listening candidate and accessibility constraints.
-- `docs/CABINET_FORECOURT_SOUND_DESIGN.md` — source audit, sound intent, transition/mix design, provenance, mute limitations, QA cues and integration notes.
-
-**Existing files deliberately not changed:**
-
-- `js/audio.js`, `js/soundscape.js`, `js/listening-room.js`, `js/machine.js`;
-- `index.html`, `sw.js`, all CSS;
-- `data/archive.js`, `data/media-manifest.json` and original media files;
-- game-state, scene, quest, renderer, save and transaction modules owned by other collaborators.
-
-**Next integration actions:** the systems engineer should confirm the event names and scene-role contract. The renderer/UI owner should expose the existing shared mute state in the game overlay. The audio-engine owner should decide whether one-shot sounds already playing must be cancelled immediately on mute. Keep the roadside clip disabled until audition and custom-playback mute/stop support are complete.
-
-**Verification performed for this handoff:** five existing archive IDs were resolved; all five source file paths were present in the media manifest; the eight referenced `JIHANKI_AUDIO` methods were found in the existing runtime; the JSON parsed during creation. No browser playback, acoustic audition, full repository validator or end-to-end game test was performed here.
+It does not edit `js/game/app.mjs`, `js/game/core.mjs`, `js/audio.js`, `game.html`, `index.html`, `sw.js`, game world definitions, QA tests, archive records, media manifest or any source recording.
