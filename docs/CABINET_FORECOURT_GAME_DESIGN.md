@@ -40,7 +40,7 @@ CABINET FORECOURT (surface / fictional scene)
        ↓
 RETURN CHANNEL (operation / fictional scene)
   ├─ inspect relay plate
-  ├─ listen at return pipe (optional)
+  ├─ listen at return pipe (if pursuing the optional discovery)
   ├─ seat Carbon Slip in slot
   ├─ operate cooling relay (optional)
   ├─ compare three marks (optional discovery)
@@ -64,8 +64,8 @@ Both scenes expose a return route. The Return Channel includes a visible “Retu
 | Forecourt / `service-seam` | Move / enter | Cross from the visible surface into its internal operation space. | Enters `machine-interior`. |
 | Forecourt / `forecourt-wait` | Wait | Allow a pause without manufacturing a timed event. | Records an optional wait; no timer or random response. |
 | Return Channel / `relay-plate` | Inspect | Introduce the three marks as a legible visual clue. | Satisfies one optional discovery condition. |
-| Return Channel / `return-pipe` | Listen | Add a rhythm that echoes the three marks. The response text also describes the pulse count. | Records an optional listen; audio is never a gate. |
-| Return Channel / `slip-slot` | Use | Seat the Carbon Slip so its cuts align with the plate. | Sets `carbon-slip-seated`; requires the Carbon Slip. |
+| Return Channel / `return-pipe` | Listen | Add a rhythm that echoes the three marks. The response text also describes the pulse count. | Satisfies one discovery condition; audio playback is never a gate. |
+| Return Channel / `slip-slot` | Use | Optionally test the paper against the relay marks. | Sets `carbon-slip-seated` when used; requires the Carbon Slip, but is not a quest condition. |
 | Return Channel / `cooling-switch` | Operate | Let the visitor try one machine control and receive a stable on/off response. | Toggles `cooling-relay-on`; not required for the discovery. |
 | Return Channel / `three-cut-marks` | Compare | Invite the visitor to interpret the relation between paper cuts and relay marks. | Completes the optional discovery only when its three conditions are met. |
 | Return Channel / `channel-return` | Move / return | Retrace the route. | Enters `cabinet-forecourt`. |
@@ -82,15 +82,15 @@ The discovery uses three deterministic conditions. They may be satisfied in any 
 
 1. **Collect** `obj-carbon-slip` from the forecourt pickup tray.
 2. **Inspect** `relay-plate` in the Return Channel.
-3. **Use** the Carbon Slip at `slip-slot`, setting the `carbon-slip-seated` flag.
+3. **Listen** at `return-pipe`. The response gives the three-pulse pattern in text; the condition records selecting the Listen interaction, not whether audio playback succeeded.
 
 The explicit compare hotspot is the confirmation action. Trying it too early gives a non-punitive progress message and a practical hint. It does not consume the object, lock the scene or create a failure state. Repeating the compare after completion reports that the pattern is already recorded and does not duplicate the reward.
 
-The return-pipe listen and cooling-relay operation are optional atmospheric interactions. The pipe's written response states the pulse pattern, so hearing audio is not required. Neither sound, waiting, rapid clicking nor a particular real-world time can determine completion.
+The return-pipe Listen interaction is one of the three authored conditions, but the condition is satisfied by selecting the hotspot and reading its text response—not by hearing a sound. Muting, blocked audio or silent devices therefore do not prevent progression. Seating the slip in the slot and operating the cooling relay are optional interactions. Waiting, rapid clicking and real-world time never affect completion.
 
 ### Why these three conditions belong together
 
-The object supplies a physical pattern; the relay inspection gives that pattern a second point of reference; seating the paper makes the relationship operational. Comparing them is a small act of personal archaeology inside the machine. It reveals that the machine has internal procedures and that a found object can be read in relation to its machinery.
+The object supplies a physical pattern; the relay inspection gives that pattern a second point of reference; the pipe response adds a short rhythm that can be read as text. Comparing these three traces is a small act of personal archaeology inside the machine. The optional slot interaction lets the visitor test the paper against the relay, but is not a progression gate.
 
 This is not a claim that any such paper, marks or service passage existed in the photographed location.
 
@@ -102,7 +102,7 @@ This is not a claim that any such paper, marks or service passage existed in the
 - **Source record IDs:** none.
 - **Acquisition:** pickup tray hotspot.
 - **Persistence:** browser-local game inventory; remains carried after leaving the scene and reloading.
-- **Use target:** `slip-slot`.
+- **Optional use target:** `slip-slot`; seating it is not a quest condition.
 - **Purpose:** make the three-mark pattern tangible and give the visitor a reason to compare the machine's internal details.
 - **Failure behaviour:** attempting to use it before collecting it returns the authored missing-object message; nothing is lost.
 
@@ -170,8 +170,8 @@ The current engine exposes a finite interaction vocabulary and deterministic con
 
 - **Systems Engineer:** consider exposing `inspectText` separately in object inspection, or explicitly retire the unused field. Until then, keep all player-facing object clue text in `description`.
 - **Web Developer:** the current two-scene hotspot renderer is sufficient for this content contract. Preserve the explicit source-record open behaviour, the always-available return action, and the written equivalent of the pipe pattern. Do not treat the notebook as a transaction receipt.
-- **Sound Designer:** the return-pipe cue is optional atmosphere. Do not attach any quest or scene unlock to the cue; the text response carries its clue.
-- **QA Engineer:** verify The Three Marks with all combinations of the three conditions, especially completion while muted, use-before-collect, early compare, repeated compare, and a reload after the slip has been seated.
+- **Sound Designer:** the return-pipe Listen action is a discovery condition, but actual playback is not. The text response carries the pulse pattern; keep playback optional and mute-safe.
+- **QA Engineer:** verify The Three Marks with all combinations of collect, inspect and Listen actions; test the Listen action while muted or audio-blocked, use-before-collect at the optional slot, early compare, repeated compare and reload persistence.
 
 ## 11. Content acceptance checklist
 
@@ -179,8 +179,8 @@ The current engine exposes a finite interaction vocabulary and deterministic con
 - [x] The Return Channel is a connected internal machine space with two return paths.
 - [x] The documentary archive entry is linked by stable ID and never duplicated.
 - [x] The Carbon Slip is a fictional, persistent game object with an explicit use target.
-- [x] The optional discovery has exactly three deterministic, non-audio conditions.
-- [x] Sound and wait interactions remain optional.
+- [x] The optional discovery has exactly three deterministic conditions and does not require audio playback.
+- [x] Audio playback, wait and cooling-relay operation remain optional; the Listen button's text response is sufficient.
 - [x] Completion yields a fictional reward and a fictional notebook entry.
 - [x] Player-authored notes remain interpretive and local.
 - [x] No source archive record or original media is modified.
