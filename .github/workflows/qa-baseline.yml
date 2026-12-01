@@ -21,6 +21,14 @@ on:
       - "css/machine-shell.css"
       - "css/machine-screen.css"
       - "sw.js"
+      - "css/game.css"
+      - "js/game-conditions.js"
+      - "js/game-state.js"
+      - "js/game-save.js"
+      - "js/game-engine.js"
+      - "data/game/world.json"
+      - "data/game/schemas.json"
+      - "data/game-soundscape.json"
   pull_request:
     branches:
       - main
@@ -41,6 +49,14 @@ on:
       - "css/machine-shell.css"
       - "css/machine-screen.css"
       - "sw.js"
+      - "css/game.css"
+      - "js/game-conditions.js"
+      - "js/game-state.js"
+      - "js/game-save.js"
+      - "js/game-engine.js"
+      - "data/game/world.json"
+      - "data/game/schemas.json"
+      - "data/game-soundscape.json"
   workflow_dispatch:
 
 permissions:
