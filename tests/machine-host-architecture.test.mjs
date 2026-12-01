@@ -183,7 +183,7 @@ test("physical HOME uses the engine's unconditional, progress-preserving return"
 test("the eight selectors preserve their archive labels and category semantics in game mode", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   const design = await readProjectFile("docs/CABINET_FORECOURT_GAME_DESIGN.md");
-  assert.match(design, /## 5\. The eight existing selectors: binding table/);
+  assert.ok(design.includes("| Existing selector | Existing label / category | Meaning while game mode is active |"), "the Game Designer must publish the binding table");
   assert.doesNotMatch(host, /label\.textContent\s*=\s*nextLabel/,
     "the game adapter must not relabel the physical selector bank as game-only actions");
   assert.doesNotMatch(host, /FORECOURT_SELECTORS|CHANNEL_SELECTORS/,
