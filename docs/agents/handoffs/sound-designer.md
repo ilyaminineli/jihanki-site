@@ -6,7 +6,8 @@
 **Locked working branch:** `game-design` only  
 **Task / Feature:** `JH-SND-001` / `JH-FTR-016`  
 **Earlier final-round starting HEAD:** `8173f1ae52598a0f1f455703a47a8500a699129d`  
-**Latest shared HEAD audited in this session before the Sound documentation refresh:** `18b4505d1a7827d877b76fb4380a4a60fa49dfe2`
+**Latest shared HEAD audited in this session before the Sound documentation refresh:** `18b4505d1a7827d877b76fb4380a4a60fa49dfe2`  
+**Latest substantive Sound documentation commit:** `4fa3bd1d71a249f0daf0cd1a4fa01bb36036e895`
 
 **Sound commits in this role's contribution:**
 
@@ -18,8 +19,9 @@
 - `5c77eecbcda846237542fec54ec687666ef140a7` — refresh earlier QA evidence in the sound-design document.
 - `a070433ed30fe1fe15f87c7e4b5f48e8be8221dd` — final-round source/event-contract and QA evidence refresh in the sound-design document.
 - `d9d6b142dd07ae7e5867fac4ebdde93a390e462f` — final integrated QA/archive validation evidence refresh in the sound-design document.
+- `4fa3bd1d71a249f0daf0cd1a4fa01bb36036e895` — current-branch source audit, precise one-shot mute-tail assessment, QA call-count evidence and refreshed owner/task handoff.
 
-The prior Sound evidence refresh commits are `a070433ed30fe1fe15f87c7e4b5f48e8be8221dd` and `d9d6b142dd07ae7e5867fac4ebdde93a390e462f`. This session re-audited the latest shared branch at `18b4505d1a7827d877b76fb4380a4a60fa49dfe2`; the current Sound documentation-only update is recorded in the resulting branch history.
+The prior Sound evidence refresh commits are `a070433ed30fe1fe15f87c7e4b5f48e8be8221dd` and `d9d6b142dd07ae7e5867fac4ebdde93a390e462f`. This session's substantive Sound documentation refresh is commit `4fa3bd1d71a249f0daf0cd1a4fa01bb36036e895`, based on inspected shared HEAD `18b4505d1a7827d877b76fb4380a4a60fa49dfe2`. Its exact-HEAD QA run #181 and archive run #1421 both succeeded; this follow-up records that commit in the persistent handoff.
 
 **Pull-request context:** PR #18 remains closed and unmerged, based on `main` and not the locked `game-design` head. No PR was created, merged or deployed by Sound Design.
 
@@ -137,6 +139,7 @@ The role status remains **READY WITH KNOWN LIMITATIONS**. This is not overall ga
 - Current source blobs: sound map `c750fe7072e0bcf9db8339cdc6c92adc950d4f48`; `js/audio.js` `221db3edfc26470dbb3867306f4fad61c178c913`; cabinet host `cdaa7711cda9823be190cf87ac5618d3b86155db`; QA soundscape test `8b7b73e00e3af329a2b06cbdbddd044bf3fdb537`.
 - Exact-HEAD QA run **#180 / ID `46747197301`**: **90 passed, 0 failed, 0 skipped, 0 TODO**. The focused test verifies exactly one shared `button` cue after an accepted flagged `operate`, and none for rejected, accepted unflagged or flagged non-operate actions. It checks that the cue follows the accepted engine action.
 - Exact-HEAD archive run **#1420 / ID `46747197202`**: success; all workflow stages passed, including JavaScript syntax, game/state validation, interface/shell checks, archive integrity and media manifest (361 records, 341 assets).
+- Sound documentation refresh commit **`4fa3bd1d71a249f0daf0cd1a4fa01bb36036e895`**: its exact-HEAD QA run **#181 / ID `46747465874`** passed 90/90; archive run **#1421 / ID `46747465703`** passed all stages (361 records, 341 assets). These jobs verify the documentation commit on `game-design`; they do not test audible playback or mute-tail behaviour.
 - QA's transient #173/#174 test-extraction failures were corrected in QA commit `162ae890eee72050f83bbe4b02109b3012df3047`; later QA runs #175–#180 pass. No unresolved automated cue-count failure remains.
 - Repository search returned no open PR. PR #18 remains closed, unmerged and draft, with a different head branch; no PR/merge/deployment action is authorised or taken.
 - There is no local repository checkout in this session. No local `git status`, clean-tree claim, local Node test or browser/device/audio audition was performed.
