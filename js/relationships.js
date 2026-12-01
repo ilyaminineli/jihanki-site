@@ -217,11 +217,10 @@
     "photo-251": [{ id: "photo-206", kind: "same-tunnel-visit", label: "UNO-MISAKI / INTERIOR VIEW" }, { id: "tunnel", kind: "source-audiovisual-work", label: "TUNNEL / FIELD RECORDING AND AV WORK" }],
     "photo-207": [{ id: "photo-228", kind: "same-subject", label: "SHIKI / SECOND DEER PHOTOGRAPH" }, { id: "shiki", kind: "subject-audiovisual-work", label: "SHIKI / AUDIOVISUAL WORK" }],
     "photo-228": [{ id: "photo-207", kind: "same-subject", label: "SHIKI / FIRST DEER PHOTOGRAPH" }, { id: "shiki", kind: "subject-audiovisual-work", label: "SHIKI / AUDIOVISUAL WORK" }],
-    "photo-219": [{ id: "photo-220", kind: "same-hike-sequence", label: "FIRST SUMMIT NEAR SAIKO" }, { id: "photo-221", kind: "same-hike-sequence", label: "FIRST SUMMIT NEAR SAIKO" }, { id: "photo-222", kind: "same-hike-sequence", label: "FIRST SUMMIT NEAR SAIKO" }, { id: "photo-223", kind: "same-hike-sequence", label: "FIRST SUMMIT NEAR SAIKO" }],
-    "photo-220": [{ id: "photo-219", kind: "same-hike-sequence", label: "FIRST SUMMIT NEAR SAIKO" }, { id: "photo-221", kind: "same-hike-sequence", label: "FIRST SUMMIT NEAR SAIKO" }, { id: "photo-222", kind: "same-hike-sequence", label: "FIRST SUMMIT NEAR SAIKO" }, { id: "photo-223", kind: "same-hike-sequence", label: "FIRST SUMMIT NEAR SAIKO" }],
-    "photo-221": [{ id: "photo-219", kind: "same-hike-sequence", label: "FIRST SUMMIT NEAR SAIKO" }, { id: "photo-220", kind: "same-hike-sequence", label: "FIRST SUMMIT NEAR SAIKO" }, { id: "photo-222", kind: "same-hike-sequence", label: "FIRST SUMMIT NEAR SAIKO" }, { id: "photo-223", kind: "same-hike-sequence", label: "FIRST SUMMIT NEAR SAIKO" }],
-    "photo-222": [{ id: "photo-219", kind: "same-hike-sequence", label: "FIRST SUMMIT NEAR SAIKO" }, { id: "photo-220", kind: "same-hike-sequence", label: "FIRST SUMMIT NEAR SAIKO" }, { id: "photo-221", kind: "same-hike-sequence", label: "FIRST SUMMIT NEAR SAIKO" }, { id: "photo-223", kind: "same-hike-sequence", label: "FIRST SUMMIT NEAR SAIKO" }],
-    "photo-223": [{ id: "photo-219", kind: "same-hike-sequence", label: "FIRST SUMMIT NEAR SAIKO" }, { id: "photo-220", kind: "same-hike-sequence", label: "FIRST SUMMIT NEAR SAIKO" }, { id: "photo-221", kind: "same-hike-sequence", label: "FIRST SUMMIT NEAR SAIKO" }, { id: "photo-222", kind: "same-hike-sequence", label: "FIRST SUMMIT NEAR SAIKO" }],
+    "photo-219": [{"id":"photo-220","kind":"same-hike-sequence","label":"FIRST SUMMIT NEAR SAIKO"},{"id":"photo-221","kind":"same-hike-sequence","label":"FIRST SUMMIT NEAR SAIKO"},{"id":"photo-223","kind":"same-hike-sequence","label":"FIRST SUMMIT NEAR SAIKO"}],
+    "photo-220": [{"id":"photo-219","kind":"same-hike-sequence","label":"FIRST SUMMIT NEAR SAIKO"},{"id":"photo-221","kind":"same-hike-sequence","label":"FIRST SUMMIT NEAR SAIKO"},{"id":"photo-223","kind":"same-hike-sequence","label":"FIRST SUMMIT NEAR SAIKO"}],
+    "photo-221": [{"id":"photo-219","kind":"same-hike-sequence","label":"FIRST SUMMIT NEAR SAIKO"},{"id":"photo-220","kind":"same-hike-sequence","label":"FIRST SUMMIT NEAR SAIKO"},{"id":"photo-223","kind":"same-hike-sequence","label":"FIRST SUMMIT NEAR SAIKO"}],
+    "photo-223": [{"id":"photo-219","kind":"same-hike-sequence","label":"FIRST SUMMIT NEAR SAIKO"},{"id":"photo-220","kind":"same-hike-sequence","label":"FIRST SUMMIT NEAR SAIKO"},{"id":"photo-221","kind":"same-hike-sequence","label":"FIRST SUMMIT NEAR SAIKO"}],
     "photo-226": [{ id: "photo-227", kind: "same-region-reference", label: "LAKE YAMANAKA / NAVIGATION DISPLAY" }],
     "photo-227": [{ id: "photo-226", kind: "same-region-reference", label: "LAKE YAMANAKA / PARK SIGN" }],
     "photo-234": [{ id: "photo-193", kind: "same-locality", label: "KITAOJI SHINMACHI / EARLIER AREA PHOTOGRAPH" }],
@@ -468,7 +467,24 @@
       { id: "photo-253", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" },
       { id: "photo-256", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" },
       { id: "photo-258", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" }
-    ]
+    ],
+    "photo-03": [{"id":"daily-2026-07-22","kind":"first-evening-phone-booth-context","label":"FIRST EVENING / LAKE SAIKO"}],
+    "photo-04": [{"id":"daily-2026-07-22","kind":"shared-phone-booth-memory","label":"FIRST EVENING / LAKE SAIKO"}],
+    "photo-09": [{"id":"photo-32","kind":"same-shrine-visit","label":"KATORI JINGU / SHRINE APPROACH"},{"id":"photo-33","kind":"same-shrine-visit","label":"KATORI JINGU / SHRINE APPROACH"}],
+    "photo-12": [{"id":"photo-86","kind":"possible-same-village-memory","label":"POSSIBLE SAME VILLAGE / SHRINE AND GARDEN"}],
+    "photo-30": [{"id":"photo-169","kind":"restaurant-preference-context","label":"FIRST FAVOURITE / MCDONALD’S 139"}],
+    "photo-38": [{"id":"photo-41","kind":"same-final-evening","label":"HANEDA / FINAL EVENING"}],
+    "photo-97": [{"id":"hotaru","kind":"source-image-used-in-video","label":"FRAME USED IN HOTARU"}],
+    "photo-117": [{"id":"photo-118","kind":"probable-same-rest-stop","label":"PROBABLE SAME REST STOP"}],
+    "photo-118": [{"id":"photo-117","kind":"probable-same-rest-stop","label":"PROBABLE SAME REST STOP"}],
+    "photo-133": [{"id":"photo-147","kind":"same-coastal-outing","label":"FUJI CITY / NEARBY DRAGON TOWER OUTING"},{"id":"photo-148","kind":"same-coastal-outing","label":"FUJI CITY / NEARBY DRAGON TOWER OUTING"}],
+    "photo-134": [{"id":"photo-187","kind":"same-ropeway-visit","label":"MT. FUJI PANORAMIC ROPEWAY"},{"id":"photo-188","kind":"same-ropeway-visit","label":"MT. FUJI PANORAMIC ROPEWAY"}],
+    "photo-137": [{"id":"daily-2026-08-road-trip","kind":"temple-visit-context","label":"KYOTO / GENKO-AN VISIT"}],
+    "photo-147": [{"id":"photo-148","kind":"same-tower-location","label":"FUJISAN DRAGON TOWER"},{"id":"photo-128","kind":"same-tower-location","label":"FUJISAN DRAGON TOWER"},{"id":"photo-130","kind":"same-tower-location","label":"FUJISAN DRAGON TOWER"}],
+    "photo-148": [{"id":"photo-147","kind":"same-tower-location","label":"FUJISAN DRAGON TOWER"}],
+    "photo-170": [{"id":"photo-171","kind":"same-gokodai-outing","label":"SAME GOKODAI OUTING"}],
+    "photo-217": [{"id":"photo-134","kind":"nearby-ropeway-area","label":"KAWAGUCHIKO / ROPEWAY AREA"},{"id":"photo-187","kind":"nearby-ropeway-area","label":"KAWAGUCHIKO / ROPEWAY AREA"},{"id":"photo-188","kind":"nearby-ropeway-area","label":"KAWAGUCHIKO / ROPEWAY AREA"}],
+    "photo-229": [{"id":"photo-233","kind":"same-birthday-preparation","label":"GAKUPO BIRTHDAY / FOOD PREPARATION"}]
   };
 
   const PLACE_LINKS = [
