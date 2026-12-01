@@ -1,0 +1,57 @@
+# JIHANKI — Mechanic Design Template
+
+Use this template before implementing a new interaction. It is a design check, not a requirement to formalise every tiny interface detail.
+
+## Proposal
+
+- **Working name:**
+- **Status:** idea / prototyping / approved / implemented / retired
+- **Milestone:**
+- **Related archive records or events:**
+
+## Artistic reason
+
+What does this mechanic let the visitor notice, feel, understand, preserve or revisit that the current experience does not?
+
+## Visitor action
+
+What does the visitor actually do? Describe it in one or two plain sentences.
+
+## System response
+
+What changes in the interface, available content, machine state, collection or visitor path?
+
+## Trigger and conditions
+
+- Required encounters or actions:
+- Optional conditions:
+- Repeat behaviour:
+- Failure or unavailable state:
+
+## Persistence
+
+- Session-only / browser-local / archive-global / other:
+- What survives reload:
+- What resets and when:
+- Can the visitor clear it:
+
+## Evidence and content dependencies
+
+Which archive links, documents, source files or owner recollections support this mechanic? Does it rely on an interpretive connection, and is that identified as such?
+
+## Mobile interaction
+
+How does the mechanic work on a phone? What are the tap targets, navigation and accessibility considerations?
+
+## Risks
+
+Could it confuse navigation, encourage repetitive clicking, create a completion grind, expose personal information, misrepresent archive facts or make the machine metaphor harder to understand?
+
+## Acceptance test
+
+Describe an observable test that proves the mechanic behaves as intended.
+
+## Decision
+
+- **Keep / revise / postpone / reject:**
+- **Reason:**
