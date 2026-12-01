@@ -9,8 +9,8 @@ This directory holds implementation contracts, cross-role integration reports an
 
 Cross-agent reconciliation outputs belong here:
 
-- `INTEGRATION_AUDIT.md`
-- `INTEGRATION_RECONCILIATION_REPORT.md`
+- [Integration Audit](INTEGRATION_AUDIT.md) — current cross-agent source inventory, controls, contradictions and verification state.
+- [Integration Reconciliation Report](INTEGRATION_RECONCILIATION_REPORT.md) — current coordinator changes, task ownership and remaining release gates.
 
 The authoritative feature inventory and task state live under `docs/agents/FEATURE_REGISTRY.md` and `docs/agents/WORK_BOARD.md`, not in a second implementation-only registry.
 

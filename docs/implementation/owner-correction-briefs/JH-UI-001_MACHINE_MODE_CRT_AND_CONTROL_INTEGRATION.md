@@ -571,3 +571,14 @@ This is a static HTML/CSS/JavaScript site. There is no npm build or package inst
 - **Audio note:** one shared `JIHANKI_AUDIO` remains the owner. The Sound handoff records that a one-shot already playing can finish its short tail after mute; audible playback/mute/device checks still need a real browser/audio device.
 
 **Web final status:** **READY WITH KNOWN LIMITATIONS** for the project's independent owner playtest. The canonical host and the Web-owned source changes are integrated; automated QA and archive validation pass on the tested source commit. Real-browser/device acceptance, C4's public machine-window adapter, JH-OWN-001, and cross-role document/registry reconciliation remain open. This is not overall project acceptance or release approval.
+
+## Integration Coordinator verification update — 1 December 2026
+
+The locked \`game-design\` branch was rechecked at \`904974a15e853c2397c7ab9853884c13f7d28799\`. Exact-HEAD remote GitHub Actions evidence:
+
+- QA baseline #171 / run \`46737013359\`: **89 passed, 0 failed, 0 cancelled, 0 skipped, 0 TODO**, Node.js 22.
+- Archive validator #1411 / run \`46737013367\`: all stages passed; **361 runtime archive records** and **341 media assets** validated.
+
+These are source/automated checks, not browser/device, screen-reader or audible-playback acceptance. No owner-correction item changes state: C1–C4 remain IN_PROGRESS, C5 remains BLOCKED, and none is SOLVED or DEFERRED. The originating item ledger remains authoritative.
+
+At this audit snapshot the branch is 261 commits ahead and 2 behind \`main\`. PR #18 is closed, still marked draft and unmerged. No merge or deployment was made. No local checkout or local working-tree status is claimed.
