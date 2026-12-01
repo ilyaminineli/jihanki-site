@@ -1880,7 +1880,7 @@ const ARCHIVE = {
       "file": "media/photo/photos_from_japan/taki_photos (39).png",
       "description": "A stone lantern or small shrine marker stands beside greenery and a convex traffic mirror. No shrine name or inscription can be read."
     },
-    {
+        {
       "id": "photo-120",
       "title": "Moonlight caught in a reed bed",
       "date": "2026",
@@ -1893,8 +1893,7 @@ const ARCHIVE = {
       "metadata": {
         "related": [
           "photo-97",
-          "photo-109",
-          "photo-125"
+          "photo-109"
         ]
       }
     },
