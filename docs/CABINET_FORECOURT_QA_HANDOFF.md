@@ -4,7 +4,7 @@
 **Status:** **READY WITH KNOWN LIMITATIONS**  
 **Branch:** `docs/art-game-direction-and-milestones`  
 **QA-tested source/test commit:** `af3b46a614ac9ac678dbfa15b7cc59f897268c35`  
-**Latest shared head inspected during this handoff:** `9b898e36dcb7b69e335f0fdd8dfcb25e24ad7640`  
+**Latest branch head before this handoff update:** `802d1061a67900933d8a5cdfedc54f424f607b68`  
 **Canonical application:** `index.html`  
 **PR #18:** open/draft; no merge or deployment by QA.
 
@@ -18,7 +18,9 @@ The automated machine-host and game-action-bank QA gates pass. The latest QA bas
 - 0 TODO
 - 0 skipped
 
-Archive validator #1303 (ID `46687387123`) also passed on `af3b46a`. Archive validator #1304 (ID `46687969631`) passed on the later report/owner-guide head `9b898e3`. Only the owner-facing playtest guide changed between the QA-tested source/test commit and that later head.
+Archive validator #1303 (ID `46687387123`) passed on `af3b46a`. Archive validator #1304 (ID `46687969631`) passed on documentation head `9b898e3`; archive validator #1309 (ID `46689430326`) passed on the latest documentation head `802d106`.
+
+Changes after QA baseline #93 were QA-owned documentation and handoff updates only. Runtime and QA test source remained unchanged after the tested commit.
 
 This is a source-level and automated pass. No real-browser, physical-device, screen-reader, audible-playback or unfamiliar-player session was performed. Overall release acceptance remains with the project owner.
 
