@@ -6,14 +6,14 @@
 **Repository:** `ilyaminineli/jihanki-site`  
 **Locked branch:** `game-design` only  
 **QA continuation starting HEAD:** `595e906ab33365f901181ec77fb2eb8b9714b76c`  
-**Latest inspected shared branch HEAD before this report update:** `399ffc6439f4d4307ef1f61903458e09e3073106`  
+**Latest inspected shared branch HEAD before this report update:** `837f9c345a8da82506d0d384e3981a220bbf6586`  
 **Canonical player-facing application:** `index.html`; game host inside `#screen-content`  
 **Local checkout:** unavailable. This pass used remote GitHub source inspection and branch-targeted commits; no local `git status` is claimed.  
 **Release state:** no merge or deployment performed by QA.
 
 ## 1. Current QA outcome
 
-The latest verified QA baseline is **run #233**, Actions ID `46755640663`, at exact tested HEAD `399ffc6439f4d4307ef1f61903458e09e3073106`: **94 tests, 94 passed, 0 failed, 0 skipped, 0 TODO**. The workflow command is `node --test tests/*.test.mjs` on Node.js 22. Coverage includes:
+The latest verified QA baseline is **run #235**, Actions ID `46756085490`, at exact tested HEAD `837f9c345a8da82506d0d384e3981a220bbf6586`: **94 tests, 94 passed, 0 failed, 0 skipped, 0 TODO**. The workflow command is `node --test tests/*.test.mjs` on Node.js 22. Coverage includes:
 
 - The labelled eight-control game-action group and scene-specific action mapping.
 - Compact CRT previews and routing full Pocket details, Notebook history and Save / Status tools through the existing machine-owned dialog.
@@ -26,7 +26,7 @@ These are automated source/VM/harness checks; they are not real-browser, device,
 
 ### Archive validator result
 
-Archive/reference validator run **#1476**, Actions ID `46755640553`, at the same exact HEAD `399ffc6439f4d4307ef1f61903458e09e3073106` completed successfully. All stages passed: JavaScript syntax, Cabinet Forecourt world/game-state tests, interface hierarchy/shell geometry, archive/relationship/local-asset integrity and media-manifest validation. The logs confirm **361 runtime archive records** and a current media manifest of **341 assets**.
+Archive/reference validator run **#1478**, Actions ID `46756085423`, at the same exact HEAD `837f9c345a8da82506d0d384e3981a220bbf6586` completed successfully. All stages passed: JavaScript syntax, Cabinet Forecourt world/game-state tests, interface hierarchy/shell geometry, archive/relationship/local-asset integrity and media-manifest validation. The logs confirm **361 runtime archive records** and a current media manifest of **341 assets**.
 
 This supersedes the earlier archive failures recorded in runs #1389–#1394. The two Design-owned relative documentation links were repaired in Design commits `fb3501cb14d214773098e763d9d17eb9d3495e73` and `f7ef9ce3a97c2fed348abc281aa59f64fba26a54`. The older failure details below are retained only as historical evidence.
 
@@ -129,9 +129,9 @@ No real-browser session, representative desktop/mobile viewport capture, physica
 
 All QA writes in this continuation explicitly targeted `game-design`. No other branch was created or written; no merge, deployment, force-push, reset or history rewrite was performed. QA-owned edits were confined to `tests/game-action-bank-handoff.test.mjs`, this report, the playtest guide and the QA role handoff. The test and report updates did not edit runtime or Web-owned paths.
 
-PR #18 is currently reported by the repository connector as **closed, unmerged**; older metadata conflicts remain coordinator-owned. The Integration Coordinator owns the Work Board and Feature Registry; QA did not edit either, the owner-correction index or the original JH-UI-001 ledger. The Work Board and Feature Registry still show stale QA #171/#1411 results; JH-QA-003 remains `handoff-refresh-needed`; JH-FTR-012 says machine-window reuse is blocked; and JH-FTR-016 says the focused mute/cue regression is pending. The Integration Coordinator and C4 correction-ledger owner should reconcile to QA #233/#1476 and the current dialog, mute and Save / Status focus regression commits. Browser/device, screen-reader and physical-audio acceptance remain open.
+PR #18 is currently reported by the repository connector as **closed, unmerged**; older metadata conflicts remain coordinator-owned. The Integration Coordinator owns the Work Board and Feature Registry; QA did not edit either, the owner-correction index or the original JH-UI-001 ledger. The Work Board and Feature Registry still show stale QA #171/#1411 results; JH-QA-003 remains `handoff-refresh-needed`; JH-FTR-012 says machine-window reuse is blocked; and JH-FTR-016 says the focused mute/cue regression is pending. The Integration Coordinator and C4 correction-ledger owner should reconcile to QA #235/#1478 and the current dialog, mute and Save / Status focus regression commits. Browser/device, screen-reader and physical-audio acceptance remain open.
 
-**QA conclusion:** exact-HEAD QA run #233 (`46755640663`) passed **94/94**, including machine dialog, Save / Status focus restoration, cue dispatch and active-mute/sequence cancellation. Exact-HEAD archive run #1476 (`46755640553`) passed all stages, verifying 361 runtime archive records and 341 assets. Both ran against `399ffc6439f4d4307ef1f61903458e09e3073106`. Integrated browser/device, keyboard/touch, screen-reader, dialog visual fit and audible-playback acceptance remain outstanding. This is not an overall game release approval.
+**QA conclusion:** exact-HEAD QA run #235 (`46756085490`) passed **94/94**, including machine dialog, Save / Status focus restoration, cue dispatch and active-mute/sequence cancellation. Exact-HEAD archive run #1478 (`46756085423`) passed all stages, verifying 361 runtime archive records and 341 assets. Both ran against `837f9c345a8da82506d0d384e3981a220bbf6586`. Integrated browser/device, keyboard/touch, screen-reader, dialog visual fit and audible-playback acceptance remain outstanding. This is not an overall game release approval.
 
 ---
 
