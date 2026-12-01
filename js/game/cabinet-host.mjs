@@ -188,39 +188,96 @@ function renderScene() {
     ' &nbsp; · &nbsp; PHOTO AND ARCHIVE DATA REMAIN CANONICAL</p></main>';
 }
 
+function openMachineGameDialog(id, title, content, returnFocus) {
+  const result = window.JIHANKI_MACHINE?.openGameDialog?.({
+    id, title, content, returnFocus
+  });
+  if (!result?.accepted) {
+    const reason = String(result?.reason || "dialog-unavailable");
+    const message = reason === "transaction-busy"
+      ? "MACHINE WINDOW UNAVAILABLE / FINISH OR CANCEL THE PENDING ARCHIVE TRANSACTION FIRST."
+      : reason === "machine-in-service"
+        ? "MACHINE WINDOW UNAVAILABLE / THE MACHINE IS IN SERVICE."
+        : "MACHINE WINDOW UNAVAILABLE / " + reason.replace(/-/g, " ").toUpperCase();
+    notice = message;
+    const sceneStatus = screen?.querySelector(".crt-game-notice");
+    if (sceneStatus) sceneStatus.textContent = message;
+    announce(message);
+    return false;
+  }
+  syncGameActionButtons();
+  return true;
+}
+
+function setGameDialogStatus(message) {
+  const status = artifactContent?.querySelector("[data-game-dialog-status]");
+  if (status) status.textContent = String(message || "");
+  announce(message);
+}
+
+function renderPocketDetailsDialog() {
+  const inventory = snapshot().inventory || [];
+  const list = inventory.length
+    ? inventory.map(item => '<li><div class="crt-game-list-heading"><strong>' +
+        escapeHTML(item.name) + '</strong><span>' +
+        escapeHTML(String(item.truthLayer || "fictional").toUpperCase()) + '</span></div><p>' +
+        escapeHTML(item.description || item.inspectText || "No further description is recorded for this game object.") +
+        '</p></li>').join("")
+    : '<li class="crt-game-empty-item">NOTHING HAS BEEN RETRIEVED YET.</li>';
+  return '<section class="game-dialog-panel"><p>GAME OBJECTS ONLY / SEPARATE FROM ARCHIVE COLLECTION AND PURCHASE RECEIPTS.</p>' +
+    '<ul class="crt-game-list">' + list + '</ul></section>';
+}
+
+function renderNotebookEntry(entry, preview = false) {
+  const text = String(entry.text || "");
+  const shown = preview && text.length > 180 ? text.slice(0, 177).trimEnd() + "…" : text;
+  return '<li><div class="crt-game-list-heading"><strong>' +
+    escapeHTML(String(entry.truthLayer || "interpretive").toUpperCase()) + '</strong><span>' +
+    escapeHTML(entry.kind || entry.type || "NOTE") + '</span></div><p>' +
+    escapeHTML(shown) + '</p></li>';
+}
+
+function renderNotebookHistoryDialog() {
+  const entries = (snapshot().notebookEntries || []).slice().reverse();
+  const list = entries.length
+    ? entries.map(entry => renderNotebookEntry(entry, false)).join("")
+    : '<li class="crt-game-empty-item">THE FIELD NOTEBOOK IS EMPTY.</li>';
+  return '<section class="game-dialog-panel"><p>GAME-LOCAL DISCOVERIES AND INTERPRETIVE ENTRIES / NOT CANONICAL ARCHIVE NOTES OR RECEIPTS.</p>' +
+    '<ul class="crt-game-list">' + list + '</ul></section>';
+}
+
 function renderPocket() {
   const data = snapshot();
   const inventory = data.inventory || [];
   const list = inventory.length
-    ? inventory.map(item => '<li><div class="crt-game-list-heading"><strong>' + escapeHTML(item.name) + '</strong><span>' +
-        escapeHTML(String(item.truthLayer || "fictional").toUpperCase()) + '</span></div>' +
-        '<details class="crt-game-item-detail"><summary>INSPECT OBJECT</summary><p>' +
-        escapeHTML(item.description || item.inspectText || "No further description is recorded for this game object.") +
-        '</p></details></li>').join("")
+    ? inventory.map(item => {
+        const description = String(item.description || item.inspectText || "No further description is recorded for this game object.");
+        const preview = description.length > 120 ? description.slice(0, 117).trimEnd() + "…" : description;
+        return '<li><div class="crt-game-list-heading"><strong>' + escapeHTML(item.name) + '</strong><span>' +
+          escapeHTML(String(item.truthLayer || "fictional").toUpperCase()) + '</span></div><p class="crt-game-item-preview">' +
+          escapeHTML(preview) + '</p></li>';
+      }).join("")
     : '<li class="crt-game-empty-item">NOTHING HAS BEEN RETRIEVED YET.</li>';
+  const detailsAction = inventory.length
+    ? '<button type="button" class="crt-game-dialog-open" data-game-dialog="pocket-details">VIEW OBJECT DETAILS</button>'
+    : '';
   return '<main class="crt-game crt-game-panel">' +
     '<header class="crt-game-panel-header"><div><div class="crt-game-kicker">MACHINE / GAME INVENTORY</div>' +
     '<h2>POCKET</h2></div><span class="crt-game-panel-count">' + inventory.length + ' OBJECTS</span></header>' +
     '<p class="crt-game-panel-summary">Game objects only / separate from archive collection and purchase receipts.</p>' +
-    '<ul class="crt-game-list">' + list + '</ul>' +
+    '<ul class="crt-game-list">' + list + '</ul>' + detailsAction +
     '<button type="button" class="crt-game-back" data-game-return>BACK TO MACHINE DISPLAY</button></main>';
 }
 
 function renderNotebook() {
   const data = snapshot();
   const entries = (data.notebookEntries || []).slice().reverse();
-  const renderEntry = entry => '<li><div class="crt-game-list-heading"><strong>' +
-    escapeHTML(String(entry.truthLayer || "interpretive").toUpperCase()) + '</strong><span>' +
-    escapeHTML(entry.kind || entry.type || "NOTE") + '</span></div><p>' +
-    escapeHTML(entry.text) + '</p></li>';
   const visibleEntries = entries.slice(0, 2);
   const recentMarkup = visibleEntries.length
-    ? visibleEntries.map(renderEntry).join("")
+    ? visibleEntries.map(entry => renderNotebookEntry(entry, true)).join("")
     : '<li class="crt-game-empty-item">THE FIELD NOTEBOOK IS EMPTY. DISCOVERIES AND YOUR OWN FIELD IMPRESSIONS WILL APPEAR HERE.</li>';
-  const earlierEntries = entries.slice(2);
-  const historyMarkup = earlierEntries.length
-    ? '<details class="crt-game-history"><summary>EARLIER ENTRIES / ' + earlierEntries.length + '</summary>' +
-      '<ul class="crt-game-list">' + earlierEntries.map(renderEntry).join("") + '</ul></details>'
+  const historyAction = entries.length
+    ? '<button type="button" class="crt-game-dialog-open" data-game-dialog="notebook-history">OPEN FULL FIELD NOTEBOOK / ' + entries.length + '</button>'
     : '';
   const canWrite = !data.persistence?.readOnly;
   const storageLabel = data.persistence?.available ? "SAVED TO THIS BROWSER ONLY" : "SESSION ONLY / BROWSER STORAGE UNAVAILABLE";
@@ -240,25 +297,87 @@ function renderNotebook() {
     '<header class="crt-game-panel-header"><div><div class="crt-game-kicker">MACHINE / GAME NOTES</div>' +
     '<h2>FIELD NOTEBOOK</h2></div><span class="crt-game-panel-count">' + entries.length + ' ENTRIES</span></header>' +
     '<p class="crt-game-panel-summary">Recent discoveries and your own interpretive impressions. Never canonical archive Notes or receipts.</p>' +
-    '<ul class="crt-game-list">' + recentMarkup + '</ul>' + historyMarkup + composer +
+    '<ul class="crt-game-list">' + recentMarkup + '</ul>' + historyAction + composer +
     '<button type="button" class="crt-game-back" data-game-notebook-return>' + returnLabel + '</button></main>';
+}
+
+function renderGameSaveToolsDialog() {
+  const saveScope = 'This save contains game scenes, inventory, quest progress and Field Notebook entries only. It does not contain machine credits, purchase receipts, archive collections or canonical archive records.';
+  return '<section class="game-dialog-panel"><p>' + escapeHTML(saveScope) + '</p>' +
+    '<div class="crt-game-data-actions"><button type="button" data-game-export>EXPORT GAME SAVE</button>' +
+    '<label class="crt-game-file-label">IMPORT GAME SAVE<input type="file" data-game-import accept="application/json,.json"></label>' +
+    '<button type="button" data-game-reset>RESET GAME SAVE</button></div>' +
+    '<p class="game-dialog-status" data-game-dialog-status role="status" aria-live="polite"></p></section>';
+}
+
+function exportGameSave() {
+  if (!engine) return;
+  try {
+    const data = engine.exportSave();
+    const blob = new Blob([data], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "jihanki-game-save.json";
+    link.click();
+    URL.revokeObjectURL(url);
+    setGameDialogStatus("GAME SAVE EXPORTED. ARCHIVE RECORDS AND MACHINE TRANSACTIONS WERE NOT INCLUDED.");
+  } catch (_) {
+    setGameDialogStatus("EXPORT FAILED / THE GAME SAVE COULD NOT BE CREATED.");
+  }
+}
+
+function resetGameSave() {
+  if (!engine) return;
+  if (!window.confirm("Reset only the Cabinet Forecourt game save? Archive records, collections, receipts and credits will remain unchanged.")) return;
+  const result = engine.reset();
+  if (!result.accepted) {
+    setGameDialogStatus("RESET NOT AVAILABLE / " + String(result.reason || "UNKNOWN REASON").toUpperCase());
+    return;
+  }
+  notebookReturnMarkup = null;
+  notebookReturnPanel = null;
+  const closed = window.JIHANKI_MACHINE?.closeGameDialog?.("game-save-tools");
+  if (!closed?.accepted) {
+    setGameDialogStatus("GAME SAVE RESET, BUT THE MACHINE WINDOW DID NOT CLOSE / " + String(closed?.reason || "UNKNOWN REASON").toUpperCase());
+    return;
+  }
+  notice = "GAME SAVE RESET. THE CANONICAL ARCHIVE AND MACHINE TRANSACTIONS ARE UNCHANGED.";
+  renderGame("status");
+}
+
+async function importGameSaveFile(file) {
+  if (!file || !engine) return;
+  try {
+    const raw = await file.text();
+    const result = engine.importSave(raw);
+    if (!result.accepted) {
+      setGameDialogStatus("IMPORT REJECTED / " + String(result.reason || "INVALID SAVE").toUpperCase());
+      return;
+    }
+    notebookReturnMarkup = null;
+    notebookReturnPanel = null;
+    const closed = window.JIHANKI_MACHINE?.closeGameDialog?.("game-save-tools");
+    if (!closed?.accepted) {
+      setGameDialogStatus("GAME SAVE IMPORTED, BUT THE MACHINE WINDOW DID NOT CLOSE / " + String(closed?.reason || "UNKNOWN REASON").toUpperCase());
+      return;
+    }
+    notice = "GAME SAVE IMPORTED.";
+    renderGame(currentPanel || "status");
+  } catch (_) {
+    setGameDialogStatus("IMPORT FAILED / FILE COULD NOT BE READ.");
+  }
 }
 
 function renderStatus() {
   const data = snapshot();
   const storage = data.persistence?.readOnly ? "READ-ONLY / SAVE FROM A NEWER VERSION" :
     data.persistence?.available ? "LOCAL VERSIONED SAVE AVAILABLE" : "LOCAL STORAGE UNAVAILABLE / SESSION ONLY";
-  const saveScope = 'This save contains game scenes, inventory, quest progress and Field Notebook entries only. It does not contain machine credits, purchase receipts, archive collections or canonical archive records.';
   return '<main class="crt-game crt-game-panel">' +
     '<header class="crt-game-panel-header"><div><div class="crt-game-kicker">MACHINE / GAME STATE</div>' +
     '<h2>SAVE / STATUS</h2></div><span class="crt-game-panel-state">' + escapeHTML(storage) + '</span></header>' +
-    '<p class="crt-game-panel-summary">Game progress is stored separately from the JIHANKI archive and machine transactions.</p>' +
-    '<details class="crt-game-save-scope"><summary>WHAT THIS SAVE CONTAINS</summary>' +
-    '<p class="crt-game-description">' + escapeHTML(saveScope) + '</p></details>' +
-    '<details class="crt-game-save-tools"><summary>SAVE TOOLS / EXPORT, IMPORT, RESET</summary>' +
-    '<div class="crt-game-data-actions"><button type="button" data-game-export>EXPORT GAME SAVE</button>' +
-    '<label class="crt-game-file-label">IMPORT GAME SAVE<input type="file" data-game-import accept="application/json,.json"></label>' +
-    '<button type="button" data-game-reset>RESET GAME SAVE</button></div></details>' +
+    '<p class="crt-game-panel-summary">Game scenes, inventory, progress and Field Notebook stay in a separate local game save.</p>' +
+    '<button type="button" class="crt-game-dialog-open" data-game-dialog="save-tools">BACKUP / IMPORT / RESET</button>' +
     '<button type="button" class="crt-game-back" data-game-return>BACK TO MACHINE DISPLAY</button></main>';
 }
 
@@ -453,11 +572,24 @@ if (screen) {
   screenObserver.observe(screen, { childList: true, subtree: true });
   screen.addEventListener("click", event => {
     const traceAction = event.target.closest("[data-game-hotspot]");
+    const dialogButton = event.target.closest("[data-game-dialog]");
     const back = event.target.closest("[data-back-to-trace]");
     const openNotebook = event.target.closest("[data-open-game-notebook]");
     const panel = event.target.closest("[data-game-panel]");
     const gameBack = event.target.closest("[data-game-return]");
     const notebookBack = event.target.closest("[data-game-notebook-return]");
+    if (dialogButton) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      const id = dialogButton.dataset.gameDialog;
+      const dialogs = {
+        "pocket-details": ["pocket-object-details", "POCKET / OBJECT DETAILS", renderPocketDetailsDialog()],
+        "notebook-history": ["field-notebook-history", "FIELD NOTEBOOK / FULL HISTORY", renderNotebookHistoryDialog()],
+        "save-tools": ["game-save-tools", "GAME SAVE / BACKUP AND RECOVERY", renderGameSaveToolsDialog()]
+      };
+      const dialog = dialogs[id];
+      if (dialog) openMachineGameDialog(dialog[0], dialog[1], dialog[2], dialogButton);
+      return;
+    }
     if (traceAction) {
       event.preventDefault(); event.stopImmediatePropagation();
       if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.start();
@@ -506,28 +638,14 @@ if (screen) {
     const exportButton = event.target.closest("[data-game-export]");
     if (exportButton) {
       event.preventDefault(); event.stopImmediatePropagation();
-      const data = engine.exportSave();
-      const blob = new Blob([data], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "jihanki-game-save.json";
-      link.click();
-      URL.revokeObjectURL(url);
-      announce("GAME SAVE EXPORTED. ARCHIVE RECORDS AND MACHINE TRANSACTIONS WERE NOT INCLUDED.");
+      exportGameSave();
       return;
     }
     const resetButton = event.target.closest("[data-game-reset]");
     if (resetButton) {
       event.preventDefault(); event.stopImmediatePropagation();
-      if (!window.confirm("Reset only the Cabinet Forecourt game save? Archive records, collections, receipts and credits will remain unchanged.")) return;
-      const result = engine.reset();
-      if (result.accepted) {
-        notebookReturnMarkup = null;
-        notebookReturnPanel = null;
-        notice = "GAME SAVE RESET. THE CANONICAL ARCHIVE AND MACHINE TRANSACTIONS ARE UNCHANGED.";
-        renderGame(currentPanel);
-      } else announce("RESET NOT AVAILABLE / " + String(result.reason || "UNKNOWN REASON"));
+      resetGameSave();
+      return;
     }
   }, true);
 
@@ -561,15 +679,7 @@ if (screen) {
     if (!gameMode) return;
     const input = event.target.closest("[data-game-import]");
     if (!input || !input.files?.[0]) return;
-    input.files[0].text().then(raw => {
-      const result = engine.importSave(raw);
-      if (result.accepted) {
-        notice = "GAME SAVE IMPORTED.";
-        notebookReturnMarkup = null;
-        notebookReturnPanel = null;
-        renderGame(currentPanel);
-      } else announce("IMPORT REJECTED / " + String(result.reason || "INVALID SAVE").toUpperCase());
-    }).catch(() => announce("IMPORT FAILED / FILE COULD NOT BE READ."));
+    importGameSaveFile(input.files[0]);
     input.value = "";
   }, true);
 }
@@ -577,10 +687,32 @@ if (screen) {
 if (artifactContent) {
   artifactContent.addEventListener("click", event => {
     const action = event.target.closest("[data-game-trace-action]");
+    const exportButton = event.target.closest("[data-game-export]");
+    const resetButton = event.target.closest("[data-game-reset]");
+    if (exportButton) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      exportGameSave();
+      return;
+    }
+    if (resetButton) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      resetGameSave();
+      return;
+    }
     if (!action) return;
     event.preventDefault();
     event.stopImmediatePropagation();
     handleTraceAction(action.dataset.gameTraceAction);
+  }, true);
+  artifactContent.addEventListener("change", event => {
+    const input = event.target.closest("[data-game-import]");
+    if (!input || !input.files?.[0]) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    importGameSaveFile(input.files[0]);
+    input.value = "";
   }, true);
 }
 
