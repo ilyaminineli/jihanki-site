@@ -1,14 +1,14 @@
 # QA Engineer — Current Handoff
 
-**Current status:** Final QA automation and owner-playtest preparation are **READY WITH KNOWN LIMITATIONS**. Exact tested HEAD `7475ebcde37c1c9c37b587eb4169e8d1caac67d9`: QA run #232 / `46755273211` passed **94/94**, and archive run #1475 / `46755273157` passed all stages (361 runtime records / 341 assets). Real-browser/device, keyboard/touch, screen-reader and audible-playback acceptance remains **owner-test-needed / incomplete**. Not a release sign-off.
+**Current status:** Final QA automation and owner-playtest preparation are **READY WITH KNOWN LIMITATIONS**. Exact tested HEAD `837f9c345a8da82506d0d384e3981a220bbf6586`: QA run #235 / `46756085490` passed **94/94**, and archive run #1478 / `46756085423` passed all stages (361 runtime records / 341 assets). Real-browser/device, keyboard/touch, screen-reader and audible-playback acceptance remains **owner-test-needed / incomplete**. Not a release sign-off.
 **Repository:** `ilyaminineli/jihanki-site`
 **Locked branch:** `game-design` only
 **First shared HEAD inspected in this final-round continuation:** `402c8f9a3528c0f89bc7655df377810115d359b7`
-**Latest shared HEAD inspected before this handoff update:** `7475ebcde37c1c9c37b587eb4169e8d1caac67d9`
-**Latest exact-HEAD QA / archive pair:** `7475ebcde37c1c9c37b587eb4169e8d1caac67d9` — QA #232 / `46755273211` (94/94); archive #1475 / `46755273157` (all stages, 361 records / 341 assets).
+**Latest shared HEAD inspected before this handoff update:** `1ccd8b5b723a3291694832515c79dd8ce2a8c49b`
+**Latest exact-HEAD QA / archive pair:** `837f9c345a8da82506d0d384e3981a220bbf6586` — QA #235 / `46756085490` (94/94); archive #1478 / `46756085423` (all stages, 361 records / 341 assets).
 **QA-owned test commits:** `7d84dd3c93a8ca74e1836951560d215da5779483` (machine dialog contract and compact CRT assertions); `a6f78195c84b6c60a7c775a73fd2ef5db4759e5c` (cross-VM assertion fix); `ed377496bd2819e12a5bb9f2c7fbc0ef81ec7069` (shared-mute active-one-shot/sequence cancellation); `56344baffd03cc5f384cb2173b6a83eaaa8c2ccd` (Save / Status focus restoration after import/reset). The existing action-bank `role="group"` assertion remains in place.
-**QA report refresh:** commit `30b392fbc8bd28bd37e82873750af91010f34e95`.
-**Owner playtest guide refresh:** commit `7475ebcde37c1c9c37b587eb4169e8d1caac67d9`.
+**QA report refresh:** commit `5a6c94a095502d0a519cd7f7e89785be80dc4223`.
+**Owner playtest guide refresh:** commit `1ccd8b5b723a3291694832515c79dd8ce2a8c49b`.
 **Canonical player-facing application:** `index.html`; game CRT host: `#screen-content`.
 **Local checkout:** unavailable; no local `git status` or local Node execution is claimed. Verification was run by GitHub Actions, not locally.
 **PR context:** PR #18 is reported by the repository connector as closed and unmerged. The Integration Coordinator owns PR and release reconciliation.
@@ -55,8 +55,8 @@
 
 | Check | Exact tested HEAD | Result |
 |---|---|---|
-| GitHub Actions QA #232 / `46755273211` | `7475ebcde37c1c9c37b587eb4169e8d1caac67d9` | **94 passed, 0 failed, 0 skipped, 0 TODO.** Node.js 22; `node --test tests/*.test.mjs`. |
-| Archive/reference validator #1475 / `46755273157` | `7475ebcde37c1c9c37b587eb4169e8d1caac67d9` | **All stages passed.** 361 runtime archive records, 341 manifest assets. |
+| GitHub Actions QA #235 / `46756085490` | `837f9c345a8da82506d0d384e3981a220bbf6586` | **94 passed, 0 failed, 0 skipped, 0 TODO.** Node.js 22; `node --test tests/*.test.mjs`. |
+| Archive/reference validator #1478 / `46756085423` | `837f9c345a8da82506d0d384e3981a220bbf6586` | **All stages passed.** 361 runtime archive records, 341 manifest assets. |
 
 The job logs show checkout of `game-design`, 94/94 QA totals, a successful full archive integrity check, and a current 341-asset media manifest. These checks cover source/VM/harness behaviour, not a live browser/device session.
 
@@ -88,7 +88,7 @@ No correction item was marked SOLVED or DEFERRED. The project owner retains fina
 - **P1 / owner-test blocking evidence:** first entry and navigation; HOME/return/re-entry; dialog usability and focus; desktop/mobile clipping; keyboard/touch operation; screen-reader behaviour; save recovery on real browser storage; audio activation/mute/scene transitions. These are currently unverified rather than demonstrated failures.
 - **P2 / non-blocking:** audible levels and subjective balance; small visual spacing/typography refinements if found during owner playtest.
 - **JH-OWN-001 remains BLOCKED:** project owner must decide whether optional Field Impression is in scope for the frozen vertical slice or deferred.
-- The Work Board and Feature Registry are coordinator-owned and remain stale: the Work Board still cites QA #171/#1411 and JH-QA-003 `handoff-refresh-needed`; the registry still describes JH-FTR-012 machine-window reuse and JH-FTR-016 active-mute coverage as pending. The Integration Coordinator should reconcile JH-QA-001/JH-QA-003 and JH-FTR-006/JH-FTR-012/JH-FTR-016 to QA #232/#1475 and these QA commits. QA did not edit these shared tracking files.
+- The Work Board and Feature Registry are coordinator-owned and remain stale: the Work Board still cites QA #171/#1411 and JH-QA-003 `handoff-refresh-needed`; the registry still describes JH-FTR-012 machine-window reuse and JH-FTR-016 active-mute coverage as pending. The Integration Coordinator should reconcile JH-QA-001/JH-QA-003 and JH-FTR-006/JH-FTR-012/JH-FTR-016 to QA #235/#1478 and these QA commits. QA did not edit these shared tracking files.
 
 ### 8. Owner playtest — recommended order
 
@@ -102,8 +102,8 @@ The guide is a test protocol, not a spoiler walkthrough. The project owner has n
 
 ### 9. Branch and change boundary
 
-- Latest branch inspected: `7475ebcde37c1c9c37b587eb4169e8d1caac67d9` (`game-design`).
-- Latest exact QA/archive evidence: #232 / `46755273211`; #1475 / `46755273157`.
+- Latest branch inspected: `1ccd8b5b723a3291694832515c79dd8ce2a8c49b` (`game-design`).
+- Latest exact QA/archive evidence: #235 / `46756085490`; #1478 / `46756085423`.
 - QA-owned paths changed this round: `tests/game-action-bank-handoff.test.mjs`, `tests/soundscape-handoff.test.mjs`, `docs/qa/CABINET_FORECOURT_QA_REPORT.md`, `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`, and this handoff. Workflow unchanged.
 - No other role-owned paths, Work Board, Feature Registry, owner-correction ledger or app runtime were edited by QA.
 
