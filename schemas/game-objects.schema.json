@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jihanki.local/schemas/game-objects.schema.json",
+  "title": "JIHANKI game objects",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "name", "description", "truthLayer", "sourceRecordIds", "persistent", "useTargets"],
+    "anyOf": [
+      {"required": ["inspectionText"]},
+      {"required": ["inspectText"]}
+    ],
+    "properties": {
+      "id": {"type": "string", "minLength": 1},
+      "name": {"type": "string", "minLength": 1},
+      "description": {"type": "string"},
+      "truthLayer": {"enum": ["documentary", "interpretive", "fictional"]},
+      "sourceRecordIds": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+      "inspectionText": {"type": "string"},
+      "inspectText": {"type": "string"},
+      "persistent": {"type": "boolean"},
+      "useTargets": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+      "sceneId": {"type": "string"},
+      "availableSceneIds": {"type": "array", "items": {"type": "string"}}
+    }
+  }
+}
