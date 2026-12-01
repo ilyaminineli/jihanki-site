@@ -17,7 +17,7 @@ No runtime, canonical archive record, source media, CSS, service-worker shell li
 
 The audit read the eight required game-design documents and inspected the repository tree, current application entry point, JavaScript module inventory, structured archive/document models, media manifest, CSS hierarchy, service worker, validation scripts and GitHub Actions workflow.
 
-At the start of the audit, the named branch pointed to 94e3dfd (17 commits ahead of main and zero behind). The QA additions were committed only to the named feature branch. At the latest branch check, it remained 25 commits ahead of main and zero behind. The associated pull request #18 remained open and draft; it was not merged. No deployment was initiated.
+At the start of the audit, the named branch pointed to 94e3dfd (17 commits ahead of main and zero behind). The QA additions were committed only to the named feature branch. At the latest branch check (PR head `b65849a4`), the branch was 30 commits ahead of `main` and zero behind. The associated pull request #18 remained open and draft; it was not merged. No deployment was initiated. The associated pull request #18 remained open and draft; it was not merged. No deployment was initiated.
 
 **Working-tree limitation:** repository inspection was performed against the remote GitHub branch. The connector does not expose a local clone's uncommitted or untracked files, so local working-tree cleanliness and local stashes cannot be certified. No claim is made that a developer's local checkout is clean.
 
@@ -74,9 +74,10 @@ The QA contribution adds a no-dependency Node.js test command: node --test tests
 | tests/interaction-model.test.mjs | Initial state; rejected transitions; view and overlay navigation; service return; credit cap; purchase prerequisites; pending transactions; abort/recovery/refund; home navigation during a pending transaction; receipt-code matching. |
 | tests/collection-storage.test.mjs | Collection persistence across module reload; stable archive IDs; distinct receipt objects; idempotent field impressions; malformed import rejection; memory fallback when storage is denied; clear/reset. |
 | tests/satyam-trace-source.test.mjs | Three canonical source IDs; source-document provenance; correct Satyam 1 versus Satyam No. 7 distinction; real source media paths; typed relationship edges; optional trace completion only after all three records are encountered. |
+| tests/soundscape-handoff.test.mjs | Soundscape handoff schema/activation metadata; stable sound-source IDs and manifest paths; shared audio API/profile/cue-key compatibility; mute prevents new cue instances; one-shot sequence behavior. |
 | tests/helpers/browser-harness.mjs | Isolated VM harness and controllable localStorage test double. |
 
-**Latest confirmed QA result:** workflow run 46650685299, “JIHANKI QA baseline tests”, completed successfully: 16 tests, 16 passed, zero failed, zero skipped. Runtime was approximately 125 ms on Node.js 22.23.5.
+**Latest confirmed QA result:** workflow run 46651780981, “JIHANKI QA baseline tests”, completed successfully: 18 tests, 18 passed, zero failed, zero skipped. Runtime was approximately 130 ms on Node.js 22.23.5.
 
 The initial test attempt found a QA assertion using the wrong field name for the Satyam chapter provenance. The document schema uses sourceProvenance. The assertion was corrected and the final run passed; no source-document or production runtime changes were required.
 
@@ -103,7 +104,7 @@ The source test verifies stable IDs, relationship edges, the structured source c
 
 No playable scene or game runtime is present. Consequently, none of the ten requested vertical-slice acceptance points can currently be tested end to end: cabinet start environment, inspectable game hotspots, space transition, game collectible, multi-condition discovery, notebook/field response, versioned game save, game ambient sound and mute, keyboard/touch movement, or reliable return to cabinet.
 
-Existing cabinet interactions, receipts, collection and ambient audio are not substitutes for those game behaviours.
+Existing cabinet interactions, receipts, collection and ambient audio are not substitutes for those game behaviours. The separate sound-design handoff is not runtime integration: its `game.*` event names remain explicitly marked as proposed and awaiting alignment with the systems engineer.
 
 ### High — no independent game save contract
 
@@ -140,7 +141,7 @@ The remote branch and history were inspected, but no local checkout was availabl
 | Optional discovery with two or three deterministic conditions | BLOCKED | No game condition evaluator or quest schema. |
 | Receipt, notebook or field-impression response | PARTIAL / NOT GAME-VERIFIED | Existing archive receipts and field passes exist; no game event is wired to them. |
 | Browser-local versioned game save and recovery | BLOCKED | Existing archive persistence is fragmented; no game save schema/migrations. |
-| Ambient game sound with mute option | PARTIAL / NOT GAME-VERIFIED | Existing machine audio and mute preference exist; no game soundscape. |
+| Ambient game sound with mute option | PARTIAL / NOT GAME-VERIFIED | A declarative soundscape handoff references existing ambient/audio APIs and source records; no scene runtime consumes it and game event wiring remains proposed. |
 | Keyboard and touch controls | BLOCKED | No game movement/focus controller to exercise. |
 | Reliable return to cabinet | BLOCKED | Existing archive HOME/back paths are not a game scene-return test. |
 | Existing archive search, map, chronology, collection, receipts and maintenance regressions | STATIC BASELINE PASSED | Existing interface/archive validators pass; browser-level interaction regression remains untested. |
@@ -170,6 +171,7 @@ QA-only additions on the target branch:
 - tests/interaction-model.test.mjs
 - tests/collection-storage.test.mjs
 - tests/satyam-trace-source.test.mjs
+- tests/soundscape-handoff.test.mjs
 - docs/CABINET_FORECOURT_QA_REPORT.md
 - docs/CABINET_FORECOURT_PLAYTEST_GUIDE.md
 
