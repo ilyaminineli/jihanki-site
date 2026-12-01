@@ -204,7 +204,7 @@ function performHotspot(spotId) {
   if (!spot) return;
   if (spot.id === "pickup-tray") {
     announce("A CARBON SLIP IS WAITING AT THE PHYSICAL PICKUP SHUTTER. PRESS MEMORY / PICK UP ON THE CABINET TO RETRIEVE IT.");
-    if (pickupButton) pickupButton.focus();
+    pickupButton?.focus();
     return;
   }
   const result = engine.performAction(spotId);
