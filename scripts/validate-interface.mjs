@@ -41,6 +41,9 @@ const aokigaharaCss = read("css/aokigahara.css");
 const aokigaharaIndex = read("projects/aokigahara/index.html");
 const serviceWorker = read("sw.js");
 const machine = read("js/machine.js");
+const robots = read("robots.txt");
+const sitemap = read("sitemap.xml");
+const gamePage = read("game.html");
 const mediaRecord = read("js/media-record.js");
 const video = read("js/video.js");
 const interaction = read("js/interaction-model.js");
@@ -276,6 +279,37 @@ if (!artifactWindow.includes("100dvh") || !artifactWindow.includes("overscroll-b
   issues.push("Artifact viewer must remain bounded by the dynamic viewport and contain its scroll.");
 }
 if (/max-height:\s*9[24]vh/.test(artifactCss)) issues.push("Artifact viewer must not rely on legacy fixed vh sizing on mobile.");
+if (!index.includes('id="artifact-width-toggle"') || !index.includes('aria-pressed="false" hidden')) {
+  issues.push("Wide View must stay hidden until the desktop breakpoint has been checked.");
+}
+if (!machine.includes('window.matchMedia("(min-width: 761px)")') ||
+    !machine.includes("artifactWidthToggle.hidden = !desktopArtifactMedia.matches")) {
+  issues.push("Wide View must be restricted to the desktop layout and reset when the viewport becomes narrow.");
+}
+if (!artifactCss.includes("#artifact .artifact-window.artifact-window--wide") ||
+    !artifactCss.includes("width: min(1600px, calc(100vw - 64px))")) {
+  issues.push("Wide View must override the higher-specificity base artifact-window width.");
+}
+if (!artifactCss.includes("font-size: 16px; line-height: 1.78")) {
+  issues.push("Long-form artifact text must use the larger reading size and spacing.");
+}
+if (!index.includes('rel="canonical" href="https://ilyaminineli.github.io/jihanki-site/"') ||
+    !index.includes('"@type": "WebSite"')) {
+  issues.push("The cabinet must expose its confirmed canonical URL and WebSite metadata.");
+}
+if (!aokigaharaIndex.includes('rel="canonical" href="https://ilyaminineli.github.io/jihanki-site/projects/aokigahara/"')) {
+  issues.push("The Aokigahara page must declare its own canonical URL.");
+}
+if (!robots.includes("Sitemap: https://ilyaminineli.github.io/jihanki-site/sitemap.xml")) {
+  issues.push("Robots instructions must point to the production sitemap.");
+}
+if (!sitemap.includes("<loc>https://ilyaminineli.github.io/jihanki-site/</loc>") ||
+    !sitemap.includes("<loc>https://ilyaminineli.github.io/jihanki-site/projects/aokigahara/</loc>")) {
+  issues.push("The sitemap must list both canonical public pages.");
+}
+if (!gamePage.includes('name="robots" content="noindex, nofollow"')) {
+  issues.push("The historical game redirect must remain outside the search index.");
+}
 const creditToken = blockFor(archiveCss, ".credit-token {");
 requireText(creditToken, /width:\s*5px/, "Credit markers must remain flat, uniform dashes.");
 requireText(creditToken, /height:\s*2px/, "Credit markers must retain their minimal horizontal shape.");
