@@ -297,6 +297,12 @@ if (!artifactCss.includes("#artifact .artifact-window.artifact-window--wide") ||
 if (!artifactCss.includes("font-size: 16px; line-height: 1.78")) {
   issues.push("Long-form artifact text must use the larger reading size and spacing.");
 }
+if (!artifactCss.includes("#artifact-content .archive-document-section p") ||
+    !artifactCss.includes("#artifact-content .archive-document-citations li p") ||
+    !artifactCss.includes("font-size: 16px;") ||
+    !artifactCss.includes("line-height: 1.75;")) {
+  issues.push("Structured archive dossiers must use the larger reading size and line spacing.");
+}
 if (!index.includes('rel="canonical" href="https://ilyaminineli.github.io/jihanki-site/"') ||
     !index.includes('"@type": "WebSite"')) {
   issues.push("The cabinet must expose its confirmed canonical URL and WebSite metadata.");

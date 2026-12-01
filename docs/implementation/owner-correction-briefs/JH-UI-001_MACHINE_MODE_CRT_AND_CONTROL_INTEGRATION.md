@@ -607,3 +607,13 @@ At this audit snapshot the branch is 261 commits ahead and 2 behind \`main\`. PR
 - QA baseline **#245 / Actions run `46765986566`**: **96 tests passed, 0 failed**, Node.js 22. The added artifact-window test verifies the accessible WIDE VIEW control, machine-owned toggle state, reset-to-standard on close, standard and expanded width constraints, 15px long-form/list typography, comfortable reading measure and narrow-screen fallback.
 - Archive/reference validator **#1488 / Actions run `46765986552`** passed all stages on the same exact SHA: JavaScript syntax, game/world-state tests, interface hierarchy and cabinet geometry, archive/relationship/local-asset integrity and media manifest. The validator reports **361 runtime archive records** and **341 media assets**.
 - These are automated/source checks. They do not prove visual readability, desktop wide-window fit, mobile fallback, actual scroll behaviour, keyboard focus, screen-reader output or touch operation in a browser. **C4 remains IN_PROGRESS; C5 remains BLOCKED.** Do not mark either solved from these runs.
+
+
+## Follow-up implementation note — 2 December 2026 (custom dossier reading)
+
+- Starting exact branch HEAD: `8badcd058f9480c1be73c5ab87c06dc9441b354f` (`game-design`).
+- The structured archive document renderer (`js/archive-documents.js`) returns its own long-form markup: sections, credits, original testimony, notes, evidence, citations and fiction notices. These blocks are not wrapped in the generic `.markdown-rendered` class, so the earlier artifact typography rules did not reach all reading content.
+- `css/artifact.css` now explicitly styles those structured-document paragraphs, lists and quotes at 16px / 1.75 line-height with an 82ch measure, section headings at 20px, and a 15px mobile fallback. Status/handling labels remain compact. Flow/code blocks retain a separate 14px treatment.
+- `scripts/validate-interface.mjs` now guards this custom-renderer typography. Service-worker shell/runtime caches advance to v74 for the updated cached stylesheet.
+- No change to the approved machine geometry or 720px standard / 1600px optional desktop wide-window model. The desktop-only gate and specificity override already present on this branch remain intact.
+- C4 remains **IN_PROGRESS** pending real-browser desktop/mobile verification; C5 remains **BLOCKED**. No SOLVED/DEFERRED status change.

@@ -872,3 +872,12 @@ Design/owner documents updated:
 - QA #245 / Actions `46765986566`: **96/96 passed**, 0 failures, Node.js 22. This includes the dedicated artifact-window reading/wide-mode contract test.
 - Archive validator #1488 / Actions `46765986552`: all stages passed on the same exact SHA; 361 runtime archive records / 341 media assets.
 - The following documentation-only reconciliation follows that tested source SHA; it does not alter application runtime or tests. UI acceptance remains open: no real-browser desktop/mobile screenshot or interaction session, touch, keyboard focus, screen-reader or audible-playback verification is claimed. JH-UI-001 C4 remains IN_PROGRESS and C5 remains BLOCKED.
+
+
+## Structured archive dossier reading pass — 2 December 2026
+
+- Starting branch HEAD: `8badcd058f9480c1be73c5ab87c06dc9441b354f` on `game-design`.
+- The archive's structured document renderer emits its own `.archive-document-section`, credits, testimony, notes, evidence, citation and notice blocks. Those blocks were not inside `.markdown-rendered`, so the earlier 16px Markdown rules did not affect all long-form content.
+- Updated `css/artifact.css` to render dossier body copy, list items, quotations and citations at 16px / 1.75 line height with an 82ch measure, section headings at 20px, and mobile copy at 15px. Small provenance/status text stays subordinate. Flow blocks use 14px.
+- Added a check to `scripts/validate-interface.mjs` and bumped the service-worker shell/runtime namespaces from v73 to v74.
+- Wide reader specificity correction and desktop-only media-query gate are retained. No real browser or device session is available here, so JH-UI-001-C4 remains IN_PROGRESS and C5 remains BLOCKED.

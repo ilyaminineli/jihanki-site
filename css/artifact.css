@@ -347,6 +347,47 @@
 #artifact .artifact-window.artifact-window--wide #artifact-content .media-record { max-width: 1200px; }
 #artifact .artifact-window.artifact-window--wide #artifact-content .voicebank-artifact { max-width: 1100px; }
 #artifact-width-toggle[hidden] { display: none !important; }
+
+/* Structured archive dossiers use their own renderer, not .markdown-rendered.
+   Apply the same comfortable reading scale to their actual long-form content. */
+#artifact-content .archive-document-notice,
+#artifact-content .archive-document-section p,
+#artifact-content .archive-document-section li,
+#artifact-content .archive-document-section blockquote,
+#artifact-content .archive-document-paragraph--tagged > p,
+#artifact-content .archive-document-credits li,
+#artifact-content .archive-document-testimony li,
+#artifact-content .archive-document-testimony blockquote,
+#artifact-content .archive-document-testimony li p,
+#artifact-content .archive-document-notes li,
+#artifact-content .archive-document-evidence li,
+#artifact-content .archive-document-citations li,
+#artifact-content .archive-document-citations li p {
+    max-width: 82ch;
+    font-size: 16px;
+    line-height: 1.75;
+}
+#artifact-content .archive-document-section h2,
+#artifact-content .archive-document-credits h2,
+#artifact-content .archive-document-testimony h2,
+#artifact-content .archive-document-notes h2,
+#artifact-content .archive-document-evidence h2,
+#artifact-content .archive-document-citations h2 {
+    font-size: 20px;
+    line-height: 1.4;
+    margin-top: 1.5em;
+    margin-bottom: .65em;
+}
+#artifact-content .archive-document-testimony small,
+#artifact-content .archive-document-evidence small {
+    font-size: 12px;
+    line-height: 1.5;
+}
+#artifact-content .archive-document-flow {
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
 @media (max-width: 760px) {
     #artifact-width-toggle { display: none; }
     #artifact .artifact-window.artifact-window--wide {
@@ -361,5 +402,21 @@
     #artifact-content .game-dialog-panel .crt-game-list li,
     #artifact-content .game-dialog-panel .crt-game-list p {
         font-size: 15px;
+    }
+    #artifact-content .archive-document-notice,
+    #artifact-content .archive-document-section p,
+    #artifact-content .archive-document-section li,
+    #artifact-content .archive-document-section blockquote,
+    #artifact-content .archive-document-paragraph--tagged > p,
+    #artifact-content .archive-document-credits li,
+    #artifact-content .archive-document-testimony li,
+    #artifact-content .archive-document-testimony blockquote,
+    #artifact-content .archive-document-testimony li p,
+    #artifact-content .archive-document-notes li,
+    #artifact-content .archive-document-evidence li,
+    #artifact-content .archive-document-citations li,
+    #artifact-content .archive-document-citations li p {
+        font-size: 15px;
+        line-height: 1.72;
     }
 }
