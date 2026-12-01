@@ -217,10 +217,26 @@ test("the active cabinet host exposes visitor impressions through the physical b
     assert.match(screen.innerHTML, /CABINET FORECOURT/i);
     assert.equal(bank.hidden, false, "the physical bank becomes active inside the original cabinet CRT");
     assert.equal(bank.buttons[3].disabled, false);
-    assert.equal(bank.buttons[7].getAttribute("aria-label"), "Game action button 8: NOTEBOOK");
-    assert.deepEqual(bank.buttons.map(button => button.label.textContent),
-      ["FACE", "PHOTO", "LISTEN", "SEAM", "WAIT", "STATUS", "POCKET", "NOTEBOOK"],
-      "the physical round controls must display the active Forecourt action labels");
+    const forecourtAccessibleNames = [
+      "Inspect cabinet face",
+      "Open the documentary photograph",
+      "Listen to the forecourt signal",
+      "Enter the Return Channel",
+      "Wait at the Forecourt",
+      "Open game status",
+      "Open the game Pocket",
+      "Open the game Field Notebook"
+    ];
+    assert.deepEqual(bank.buttons.map(button => button.getAttribute("aria-label")), forecourtAccessibleNames,
+      "the Forecourt pictograms must retain complete native accessible names");
+    assert.deepEqual(bank.buttons.map(button => button.title), forecourtAccessibleNames,
+      "the Forecourt pictograms must retain complete title text");
+    for (const button of bank.buttons) {
+      assert.match(button.label.innerHTML, /^<svg\b[^>]*class="game-action-glyph"[^>]*aria-hidden="true"[^>]*focusable="false"/,
+        "each visible round-control pictogram must be a decorative, non-focusable SVG");
+      assert.equal(button.label.textContent, "",
+        "the circular faces must not display unreadable microtext labels");
+    }
 
     // MEMORY / PICK UP remains the machine's physical object-transfer path.
     const pickup = elements["memory-button"].click();
@@ -233,6 +249,24 @@ test("the active cabinet host exposes visitor impressions through the physical b
     bank.dispatch("click", { target: makeTarget({ "[data-game-control]": seamButton }) });
     assert.match(screen.innerHTML, /RETURN CHANNEL/i);
     assert.equal(audio.states.at(-1), "service");
+    const returnChannelAccessibleNames = [
+      "Inspect the relay plate",
+      "Listen at the return pipe",
+      "Use the Carbon Slip at the slot",
+      "Operate the cooling relay",
+      "Compare the three marks",
+      "Wait by the return pipe",
+      "Open the game Pocket",
+      "Open the game Field Notebook"
+    ];
+    assert.deepEqual(bank.buttons.map(button => button.getAttribute("aria-label")), returnChannelAccessibleNames,
+      "the Return Channel must replace icon names with its full scene-specific accessible names");
+    for (const button of bank.buttons) {
+      assert.match(button.label.innerHTML, /^<svg\b[^>]*class="game-action-glyph"[^>]*aria-hidden="true"[^>]*focusable="false"/,
+        "each Return Channel action must retain a decorative inline SVG");
+      assert.equal(button.label.textContent, "",
+        "the Return Channel physical buttons must remain free of microtext");
+    }
 
     // The eighth physical control opens the live Field Notebook inside that same CRT.
     const notebookButton = bank.buttons[7];
