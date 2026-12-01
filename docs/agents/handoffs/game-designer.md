@@ -6,6 +6,7 @@
 **Locked branch:** `game-design` only  
 **Final-round starting HEAD:** `8173f1ae52598a0f1f455703a47a8500a699129d`  
 **Shared HEAD inspected immediately before this handoff update:** `376232ac021858ee893c772ba37e0fa0c1b834ea`  
+**Initial 0.4 handoff commit:** `cb7fe81af69af80a91b2040fb572845dd7a2c95d` (the final metadata refresh follows this commit).  
 **Latest runtime/test CI source snapshot:** `d9d6b142dd07ae7e5867fac4ebdde93a390e462f`  
 **Game Designer-owned design specification commit:** `376232ac021858ee893c772ba37e0fa0c1b834ea`  
 **Previous Game Designer stabilization commits:** link fixes `fb3501cb14d214773098e763d9d17eb9d3495e73` and `f7ef9ce3a97c2fed348abc281aa59f64fba26a54`; final handoff updates `c2aff9657c5b936ab5e4fb831a797c9c2b5a20e7` and `c8ffa92f0d656bf4f0e39fe879899d092bfb373e`.  
