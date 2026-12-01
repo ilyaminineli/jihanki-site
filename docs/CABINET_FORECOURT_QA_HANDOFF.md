@@ -44,7 +44,7 @@ The QA-owned suite `tests/machine-host-architecture.test.mjs` checks:
 
 The old standalone DOM harness is retained only as regression coverage for reusable Cabinet Forecourt state/save behaviour. Its pass status is **not** host-architecture acceptance. Standalone renderer-specific TODO checks were removed from the host acceptance suite; keyboard, touch and focus must be re-tested against the integrated CRT renderer.
 
-The QA workflow now runs when the application entry, game runtime, machine integration, shell/CRT styles or service worker changes.
+The QA workflow now runs when the application entry, game runtime, machine integration, shell/CRT styles, service worker, Systems-owned engine modules, world/schema JSON or game soundscape JSON changes.
 
 ## 4. Reusable work to preserve
 
