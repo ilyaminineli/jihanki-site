@@ -183,37 +183,37 @@ test("physical HOME exits game mode to JIHANKI home while preserving game progre
   assert.ok(handlerStart >= 0 && handlerEnd > handlerStart, "the game-mode HOME adapter must be present");
   const handler = host.slice(handlerStart, handlerEnd);
 
-  assert.match(handler, /!gameMode\\s*\\|\\|\\s*machineInMaintenance\\(\\)/,
+  assert.match(handler, /!gameMode\s*\|\|\s*machineInMaintenance\(\)/,
     "the game host must defer to machine/service ownership outside active gameplay");
-  assert.match(handler, /exitGameModeFromHost\\(["']HOME["']\\)/,
+  assert.match(handler, /exitGameModeFromHost\(["']HOME["']\)/,
     "physical HOME must use the shared machine-mode exit path");
-  assert.doesNotMatch(handler, /engine\\.returnToStart\\s*\\(/,
+  assert.doesNotMatch(handler, /engine\.returnToStart\s*\(/,
     "physical HOME must not return to the game's Forecourt start scene");
 
   const exitHelper = host.slice(host.indexOf("function exitGameModeFromHost"), handlerStart);
-  assert.match(exitHelper, /window\\.JIHANKI_MACHINE\\?\\.exitGameMode\\?\\.\\(\\)/,
+  assert.match(exitHelper, /window\.JIHANKI_MACHINE\?\.exitGameMode\?\.\(\)/,
     "the adapter must call the existing machine-owned EXIT_GAME_MODE API");
-  assert.match(exitHelper, /gameMode\\s*=\\s*false/);
-  assert.match(exitHelper, /gameViewDisplayed\\s*=\\s*false/);
-  assert.match(exitHelper, /syncGameActionButtons\\(\\)/,
+  assert.match(exitHelper, /gameMode\s*=\s*false/);
+  assert.match(exitHelper, /gameViewDisplayed\s*=\s*false/);
+  assert.match(exitHelper, /syncGameActionButtons\(\)/,
     "the secondary game-action bank must become hidden/inert after exit");
-  assert.doesNotMatch(exitHelper, /engine\\.reset\\s*\\(/,
+  assert.doesNotMatch(exitHelper, /engine\.reset\s*\(/,
     "leaving game mode must preserve the game save");
 
-  assert.match(machine, /function exitGameMode\\(\\)[\\s\\S]*?applyTransition\\(["']EXIT_GAME_MODE["']\\)[\\s\\S]*?showHome\\(\\)/,
+  assert.match(machine, /function exitGameMode\(\)[\s\S]*?applyTransition\(["']EXIT_GAME_MODE["']\)[\s\S]*?showHome\(\)/,
     "the original machine must own the accepted transition and normal-home renderer");
-  assert.match(machine, /if \\(!outcome\\.accepted\\) return outcome/,
+  assert.match(machine, /if \(!outcome\.accepted\) return outcome/,
     "the machine must return rejected transitions without discarding the current view");
-  assert.match(interaction, /case ["']EXIT_GAME_MODE["']:[\\s\\S]*?state\\.purchasePending[\\s\\S]*?transaction\\.status === ["']pending["']/,
+  assert.match(interaction, /case ["']EXIT_GAME_MODE["']:[\s\S]*?state\.purchasePending[\s\S]*?transaction\.status === ["']pending["']/,
     "the existing machine transition must protect pending archive transactions");
 
   const keydownStart = host.indexOf('document.addEventListener("keydown"');
   const keydown = host.slice(keydownStart);
-  assert.match(keydown, /!artifact\\?\\.classList\\.contains\\(["']open["']\\)/,
+  assert.match(keydown, /!artifact\?\.classList\.contains\(["']open["']\)/,
     "Escape must leave the established archive-record dialog close action intact");
-  assert.match(keydown, /exitGameModeFromHost\\(["']ESCAPE["']\\)/,
+  assert.match(keydown, /exitGameModeFromHost\(["']ESCAPE["']\)/,
     "Escape from an active game scene must use the same safe mode exit as physical HOME");
-  assert.doesNotMatch(keydown, /engine\\.returnToStart\\s*\\(/);
+  assert.doesNotMatch(keydown, /engine\.returnToStart\s*\(/);
 });
 test("the eight physical selectors preserve archive navigation inside game mode", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
