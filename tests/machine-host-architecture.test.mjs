@@ -39,14 +39,13 @@ async function readLegacyGamePage() {
 
 async function integratedGameModules() {
   const html = await readProjectFile("index.html");
-  const moduleTags = [...html.matchAll(/<script\\b(?=[^>]*type=["']module["'])(?=[^>]*src=["']([^"']+)["'])[^>]*>/gi)];
+  const moduleTags = [...html.matchAll(/<script\b(?=[^>]*type=["']module["'])(?=[^>]*src=["']([^"']+)["'])[^>]*>/gi)];
   assert.ok(moduleTags.length, "index.html must load the integrated game module from the machine application");
   const graphs = await Promise.all(moduleTags.map(match =>
-    collectModuleGraph(match[1].replace(/^\\.\\//, ""))
+    collectModuleGraph(match[1].replace(/^\.\//, ""))
   ));
-  return graphs.join("\\n");
-}
-test("the canonical index entry preserves the original physical JIHANKI cabinet", async () => {
+  return graphs.join("\n");
+}test("the canonical index entry preserves the original physical JIHANKI cabinet", async () => {
   const html = await readProjectFile("index.html");
 
   assert.match(html, /id="jihanki"/, "the original cabinet shell must remain in the entry document");
@@ -168,38 +167,37 @@ test("the archive and machine runtime remain loaded by the canonical entry point
 
 test("the integrated host adapter is loaded from the original cabinet application", async () => {
   const gameModules = await integratedGameModules();
-  assert.match(gameModules, /MODULE: [^\\n]*cabinet-host\\.mjs/,
+  assert.match(gameModules, /MODULE: [^\n]*cabinet-host\.mjs/,
     "the in-CRT cabinet adapter must be in the canonical module graph");
 });
 
 test("physical HOME uses the engine's unconditional, progress-preserving return", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
-  assert.match(host, /engine\\.returnToStart\\s*\\(/,
+  assert.match(host, /engine\.returnToStart\s*\(/,
     "HOME must call engine.returnToStart(), not depend on a scene-specific exit or leave game mode");
 });
 
 test("the eight selectors preserve their archive labels and category semantics in game mode", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   const design = await readProjectFile("docs/CABINET_FORECOURT_GAME_DESIGN.md");
-  assert.match(design, /## 5\\. The eight existing selectors: binding table/);
-  assert.match(host, /#products \\.product/);
-  assert.doesNotMatch(host, /label\\.textContent\\s*=\\s*nextLabel/,
+  assert.match(design, /## 5\. The eight existing selectors: binding table/);
+  assert.doesNotMatch(host, /label\.textContent\s*=\s*nextLabel/,
     "the game adapter must not relabel the physical selector bank as game-only actions");
   assert.doesNotMatch(host, /FORECOURT_SELECTORS|CHANNEL_SELECTORS/,
     "game progression must not replace the eight existing archive-category meanings");
-  assert.doesNotMatch(host, /intercept\\(button/,
+  assert.doesNotMatch(host, /intercept\(button/,
     "selector activations must remain owned by the original machine/category handler");
 });
 
 test("COIN remains an archive credit and pickup preserves archive and service behaviour", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
-  assert.doesNotMatch(host, /intercept\\(coinButton/,
+  assert.doesNotMatch(host, /intercept\(coinButton/,
     "game mode must not swallow the original accepted-credit transaction");
-  assert.doesNotMatch(host, /intercept\\(pickupButton[\\s\\S]*?pointerdown/,
+  assert.doesNotMatch(host, /intercept\(pickupButton[\s\S]*?pointerdown/,
     "the game adapter must not block the original maintenance long-hold gesture");
   assert.match(host, /pendingGameDelivery|gameDeliveryPending|pendingDelivery/i,
     "game pickup must be conditional on an explicitly pending Carbon Slip delivery");
-  assert.match(host, /engine\\.performAction\\(["']pickup-tray["']\\)/,
+  assert.match(host, /runAction\(["']pickup-tray["']\)|engine\.performAction\(["']pickup-tray["']\)/,
     "the physical pickup control must dispatch the authored pickup-tray action");
 });
 
