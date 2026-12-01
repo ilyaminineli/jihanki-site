@@ -2,133 +2,123 @@
 
 **Role:** Game Designer  
 **Branch:** `docs/art-game-direction-and-milestones`  
-**Latest shared branch inspected before this handoff:** 7d08981cf957b938b91e4f266b9779d71b287e9d  
-**Status:** Design/content correction committed; host integration remains Web Developer-owned  
+**Latest shared branch inspected for this handoff:** `7c079063cfab736521a22abcdfc4c7edb880c9d9`  
+**Status:** Design/data correction committed; browser acceptance remains QA-owned  
 **Owned paths:** `data/game/world.json`, `docs/CABINET_FORECOURT_GAME_DESIGN.md`, this handoff
 
 ## 1. Owner decision applied
 
-JIHANKI is one application and one machine. The original cabinet is the persistent world frame. All game scenes are CRT content states inside `#screen-content`. There is no separate playable page, launch screen, iframe, replacement shell or duplicated game-control row.
+JIHANKI is one application and one machine. The original cabinet remains the player-facing world frame. Game scenes render inside the existing CRT. There is no separate playable destination, full-page game shell, iframe or duplicated physical-control set.
 
-The old standalone implementation is treated as a source of reusable game content and logic, not as an approved player-facing destination.
+The standalone implementation is legacy material, not the approved player-facing architecture. On the inspected branch, `index.html` loads the in-CRT host adapter; `game.html` redirects to `index.html`.
 
-## 2. Current branch findings
+## 2. Current implementation inspected
 
-At the branch state reviewed for this correction:
+The latest branch revision inspected for this handoff includes the Web Developer's new host work:
 
-- `index.html` still contains the original cabinet artwork, CRT, eight selectors, COIN, HOME and MEMORY / PICK UP controls.
-- The existing selector/category mapping is VIDEO/`video`, PHOTO/`photo`, UTAU/`utau`, DOCS/`text`, MUSIC/`music`, SOUND/`sound`, NOTES/`text-index`, and PERFORMANCE/`performance`.
-- The CRT content surface is `#screen-content` inside `#screen`; its source geometry is documented in the design file.
-- The prior scene data still used `environment: "cabinet-forecourt"` and `environment: "machine-interior"`, which were also used by the legacy separate-page renderer to draw a duplicate full-height cabinet or a standalone scene environment. Those environment identifiers have now been changed to explicit CRT display-state identifiers.
-- The Systems Engineer has added the public `window.JIHANKI_GAME_ENGINE` API, derived `machineDisplay` snapshot, `performAction()`, `returnToStart()`, subscription and separate game-save domain. See `docs/JIHANKI_GAME_ENGINE_INTEGRATION.md`.
-- The Sound Designer has added an engine-event sound mapping. The agreed owner is the original `window.JIHANKI_AUDIO`; game events must not instantiate a second loop or duplicate the existing host control sounds.
-- The Web Developer still owns `index.html`, the in-CRT renderer, host control event wiring and removal/deprecation of the standalone launch path.
-- QA owns the machine-host architecture tests and browser/acceptance report.
+- `index.html` loads `css/crt-game.css`, the Systems game modules and `js/game/cabinet-host.mjs`. It no longer contains the external `game.html` launch link.
+- `js/game/cabinet-host.mjs` mounts game content inside `#screen-content` and uses the existing selector bank, COIN, HOME and MEMORY / PICK UP controls.
+- The host adapter uses state-specific selector bindings: FACE / PHOTO / LISTEN / SEAM / WAIT / STATUS in Forecourt; RELAY / PIPE / USE SLIP / COOLING / COMPARE / WAIT in Return Channel; POCKET and NOTEBOOK remain available as the seventh and eighth selectors.
+- The adapter maps the physical pickup control to `pickup-tray` in Forecourt; in Return Channel it opens the Pocket.
+- The adapter intercepts COIN during active game mode with “no coin required” feedback. The ordinary machine handler is restored when game mode ends.
+- The adapter uses the physical HOME control to return from Return Channel to Forecourt and, from Forecourt, leave game mode to ordinary machine home. It preserves the engine instance and save.
+- `game.html` is a redirect back to `index.html`, not a playable game shell. The old `js/game/app.mjs` remains a legacy separate-page renderer and is not loaded by the canonical `index.html`.
+- `sw.js` precaches the new CRT stylesheet, host adapter, engine modules and world data.
 
-The branch was inspected through remote GitHub repository operations. No local checkout was available, so this handoff makes no claim about local `git status` or uncommitted files.
+This is source inspection, not proof of a successful browser session. The Web host integration is present in code but still requires independent QA.
 
 ## 3. Files changed by the Game Designer
 
 ### `data/game/world.json`
 
-- Preserved stable scene IDs `cabinet-forecourt` and `machine-interior`, hotspot IDs, object IDs, quest ID and the canonical archive reference `photo-02`.
-- Changed the scene environment identifiers to `crt-forecourt` and `crt-return-channel`; descriptions explicitly state that the CRT content must not redraw the outer cabinet or create an independent room/application.
-- Reworded the Forecourt and Return Channel descriptions, labels and responses as views of one machine.
-- Kept the Carbon Slip and Return-Channel Rubbing fictional and separate from the documentary archive.
+- Preserved stable scene IDs `cabinet-forecourt` and `machine-interior`, all current hotspot IDs, object IDs, quest ID and documentary archive reference `photo-02`.
+- Replaced the old environment identifiers with `crt-forecourt` and `crt-return-channel`; scene descriptions now describe screen content rather than a duplicate cabinet or a separate walkable room.
+- Reframed the Carbon Slip as an object waiting behind the physical pickup shutter. The in-CRT hotspot does not replace the MEMORY / PICK UP control.
 - Kept the optional Three Marks conditions: collect Carbon Slip, inspect `relay-plate`, select Listen at `return-pipe`.
-- Identified the physical MEMORY / PICK UP control as the actual dispatch surface for the `pickup-tray` collect action.
-- Preserved the written pulse pattern and made sound playback unnecessary for progression.
-- Kept the slip-slot operation and cooling relay optional.
+- Kept the written pulse response so actual audio playback is never required.
+- Kept the paper-slot use and cooling relay optional.
+- Clarified that the Return-Channel Rubbing and completion note are fictional, game-local outputs, not archive collection items or purchase receipts.
 
 ### `docs/CABINET_FORECOURT_GAME_DESIGN.md`
 
-Replaced the prior high-level integration description with the actual cabinet geometry and explicit interaction contracts for:
-- contextual PHOTO → canonical `photo-02` → FOLLOW RETURN TRACE entry;
-- all eight existing selector/category bindings in game mode;
+Added the measured cabinet/CRT geometry and explicit semantics for:
+- the in-CRT OPEN MACHINE TRACE operation;
+- ordinary archive selectors versus the context-specific Forecourt and Return Channel selector tables;
 - COIN as archive-credit input only;
-- HOME as return to the stable Forecourt CRT state while game mode remains active;
-- MEMORY / PICK UP as game-object retrieval only when a pending game delivery exists, otherwise preserving archive dispense and the hidden maintenance gesture;
-- in-CRT scene transitions and hotspot coordinate system;
-- game-local notebook and sound ownership.
+- the two-stage HOME return through Forecourt and ordinary machine home;
+- MEMORY / PICK UP as game-object transfer without archive transactions;
+- game Pocket and Field Notebook separated from archive collection and canonical Notes;
+- in-CRT scene transitions, shared audio and truth-layer boundaries.
 
 ### `docs/CABINET_FORECOURT_GAME_DESIGN_HANDOFF.md`
 
-Added this persistent Game Designer handoff because the repository did not contain a dedicated Game Designer role handoff file.
+Added this persistent role handoff and recorded the current Web/Sound/Systems integration boundaries.
 
 ## 4. Previous work salvaged
 
-The following authored work remains in place:
-
-- Two connected scene IDs and all stable hotspot IDs.
-- Canonical documentary archive source ID `photo-02`.
+- The two connected scene IDs and stable authored action IDs.
+- Canonical documentary archive record `photo-02`.
 - Fictional Carbon Slip and Return-Channel Rubbing.
-- Optional Three Marks discovery and its deterministic condition set.
+- Optional Three Marks quest and deterministic conditions.
 - Optional slip-slot use and cooling-relay operation.
-- Text alternative for the three-pulse listening clue.
-- Game-local notebook and truth-layer distinction between documentary, fictional and interpretive content.
-- Existing System-engine action/condition vocabulary and versioned persistence contract.
+- The text equivalent of the return-pipe pulse clue.
+- Game-local notebook and the distinction between documentary, fictional and interpretive material.
+- Systems engine API and versioned game-save domain.
 
-No source archive record, original media asset, archive selector, transaction, archive collection or maintenance module was changed by this role.
+No source archive record, source media, original physical selector, purchase transaction, archive collection or maintenance module was modified by this role.
 
-## 5. Separate-game assumptions replaced
+## 5. Control semantics delivered
 
-- The Forecourt is no longer defined as a duplicate cabinet environment; it is a CRT surface trace.
-- The Return Channel is no longer specified as an independently navigable room; it is an in-CRT internal service view.
-- Entry is a contextual action from the canonical PHOTO record, not a launch link.
-- The physical MEMORY / PICK UP control dispatches game collection for a pending Carbon Slip; the screen hotspot itself is not the physical pickup.
-- The eight selectors remain the existing archive categories and preserve a game-scene return context.
-- COIN has no game progression semantics.
-- HOME calls the Systems engine's return-to-start behaviour while keeping the visitor inside game mode and preserving progress.
-- Game inventory and notebook are not archive collection items or purchase receipts.
+The context-sensitive selector tables in the design document match the current Web adapter's authored control set:
 
-## 6. Exact dependencies for other roles
+- Forecourt: FACE, PHOTO, LISTEN, SEAM, WAIT, STATUS, POCKET, NOTEBOOK.
+- Return Channel: RELAY, PIPE, USE SLIP, COOLING, COMPARE, WAIT, POCKET, NOTEBOOK.
+- Ordinary archive mode restores VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERFORMANCE.
+
+The physical MEMORY / PICK UP control dispatches the Carbon Slip action only while the game delivery is pending in Forecourt; normal archive dispense returns when game mode ends. COIN never becomes game currency. The current adapter explains that no coin is required while game mode is active.
+
+## 6. Cross-role handoffs and reconciliation items
 
 ### Web Developer
 
-- Mount `machineDisplay` inside `#screen-content`.
-- Implement contextual FOLLOW RETURN TRACE in the existing `photo-02` archive record view.
-- Wire the eight physical selectors to the table in the design document and restore the saved game scene after archive subviews.
-- Route the physical pickup control to `engine.performAction("pickup-tray")` only when the game delivery is explicitly pending; otherwise keep archive dispense intact.
-- Route HOME to `engine.returnToStart()` in game mode.
-- Keep COIN on the existing machine transaction handler.
-- Render the Field Notebook as a distinct subsection of the existing NOTES selector.
-- Preserve service long-hold behaviour and shared machine audio controls.
-- Remove the external `game.html` play path only as part of the integrated host migration; do not embed it.
+- Preserve the in-CRT mount and existing physical controls.
+- Keep the state-specific selector mapping and restore ordinary archive labels outside game mode.
+- Keep the physical pickup arbitration; it must not call archive `dispense()` for Carbon Slip.
+- Consider routing the Return Channel HOME through `engine.returnToStart()` rather than directly invoking the `channel-return` hotspot, so the host follows the Systems API's unconditional return contract.
+- Keep the game save intact when leaving game mode to ordinary machine home.
+- Do not reintroduce a link or navigation to `game.html`.
 
 ### Systems Engineer
 
-- Preserve the public engine API, current stable IDs, and separate game-save domain.
-- Keep `pickup-tray` dispatchable through `performAction("pickup-tray")` and safe on repeated invocation.
-- Ensure object collection changes only game inventory.
-- Preserve the existing save and scene when archive categories are displayed temporarily.
-- Keep `returnToStart()` save-preserving and unconditional.
+- The current Systems handoff describes HOME as returning to the starting scene while remaining in game mode. The Web adapter implements a two-stage machine return: internal scene → Forecourt; second HOME at Forecourt → ordinary machine home. Align the machine-state contract and event naming with this explicit two-stage behaviour without clearing game state.
+- Preserve the game-only save, inventory and notebook domains.
 
 ### Sound Designer
 
-- Preserve the existing shared audio owner and mute preference.
-- Forecourt maps to `idle`; Return Channel to `service`; record reading to `reading`; archive categories to `browsing`; Field Notebook/inventory to `collection`.
-- Carbon Slip uses the agreed pickup-only sequence, without a ticket cue.
-- Prevent duplicate control and engine-event cues.
+- Keep `window.JIHANKI_AUDIO` as the only audio owner.
+- Preserve Forecourt `idle`, Return Channel `service`, record `reading`, Pocket/Notebook `collection` profiles.
+- Carbon Slip pickup must use the pickup-only sequence, never the archive ticket cue; prevent duplicate physical-control/event cues.
 
 ### QA Engineer
 
-- Verify the P0 machine-host architecture, not merely a working game state engine.
-- Verify all selector category/return-context behaviour, physical pickup arbitration, COIN transaction isolation and HOME return.
-- Verify no separate page, iframe or second shell is required.
-- Verify muted Listen progression, notes and archive collection/receipt separation, service access and responsive keyboard/touch behaviour.
+- Verify the actual original cabinet and CRT in browser; source inspection alone is insufficient.
+- Exercise both selector sets, Pocket/Notebook, COIN feedback, pickup arbitration, both HOME stages and ordinary archive restoration.
+- Verify no credits, stock, receipts or archive collection change on Carbon Slip retrieval.
+- Verify the old `game.html` redirect cannot present a separately playable shell.
 
 ## 7. Verification boundary
 
-This contribution updates the authored world data and design contract. It does not prove:
-- that the Web Developer has mounted the renderer in the canonical CRT;
-- that the selectors, coin, HOME and pickup physical controls have been wired;
-- that the obsolete separate game link/page has been removed or safely retired;
-- that the actual machine interface has been played in a browser;
-- that desktop/mobile, keyboard, touch, focus or reduced-motion acceptance has passed;
-- that a first-time player completes the intended 5–10-minute target.
+Performed for the Game Designer contribution:
+- Inspected the latest shared remote branch and current Web host adapter, engine contract and Sound Designer handoff.
+- Confirmed source-level `index.html` no longer contains a `game.html` launch link.
+- Confirmed `game.html` is a redirect to the original application.
+- Parse-checked the updated `data/game/world.json` before commit.
+- Updated only Game Designer-owned content and documentation.
 
-The JSON payload was parse-checked before the repository write. Runtime/schema, automated test and browser results are reported separately only after they are executed on the committed branch.
+Not performed by this role:
+- no local checkout or local `git status`;
+- no browser/device playtest or screenshot verification;
+- no independent execution of the full QA or CI suite after the Web host changes;
+- no unfamiliar-player session or measured play-duration test.
 
-## 8. Local and release boundary
-
-Remote GitHub operations were used to update the shared branch. No claim is made about a local working tree. No merge or deployment was performed. The project owner retains the final acceptance decision.
+No merge or deployment was performed. The project owner retains the final acceptance decision.

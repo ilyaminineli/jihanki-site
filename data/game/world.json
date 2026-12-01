@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "jihanki-cabinet-forecourt",
   "title": "Cabinet Forecourt — CRT Trace",
-  "description": "An optional machine-world trace reached through the canonical archive and presented entirely inside the original JIHANKI CRT. The physical cabinet remains the persistent host.",
+  "description": "An optional machine-world state entered from the original JIHANKI home CRT and presented entirely inside the original cabinet. The PHOTO selector opens its canonical documentary archive anchor.",
   "startingSceneId": "cabinet-forecourt",
   "archiveRecordIds": [
     "photo-02"
@@ -20,7 +20,7 @@
       "truthLayer": "fictional",
       "environment": "crt-forecourt",
       "description": "The CRT presents a quiet roadside signal connected by an authored trace to the documentary archive. This is a fictional display state inside the original JIHANKI machine. The physical cabinet remains visible around the screen; it is not redrawn inside the CRT or replaced by another interface.",
-      "orientation": "The PHOTO selector opens the canonical photograph. Its record view offers FOLLOW RETURN TRACE, which opens this saved machine-world state inside the CRT. The MEMORY / PICK UP control retrieves the waiting Carbon Slip. HOME returns to this stable CRT state without erasing progress.",
+      "orientation": "OPEN MACHINE TRACE enters this saved in-CRT state from the original machine home. The PHOTO selector opens canonical archive record photo-02; the physical MEMORY / PICK UP control retrieves the waiting Carbon Slip. HOME returns to ordinary JIHANKI home and preserves the game save.",
       "entryConditions": [],
       "exits": [
         "machine-interior"
@@ -45,7 +45,7 @@
             "x": 20,
             "y": 39
           },
-          "response": "The canonical archive record opens in the existing JIHANKI record viewer. Its documentary data and media remain in the archive; they are not copied into game state."
+          "response": "The canonical archive record opens inside the same CRT. This is the documentary source connected to the fictional machine-world trace; its archive data and media are not copied into game state."
         },
         {
           "id": "pickup-tray",
@@ -99,7 +99,7 @@
       "truthLayer": "fictional",
       "environment": "crt-return-channel",
       "description": "The CRT presents a compact diagram of an internal return path: a relay plate, a pipe and a paper slot. This is a fictional view into the machine's internal geography, not a separate walkable room or a second game application. The physical cabinet remains the frame.",
-      "orientation": "Inspect the relay marks and select LISTEN at the return pipe. Its pulse pattern is described in text. The in-CRT return action goes back to the Forecourt. HOME also returns to the stable Forecourt CRT state and preserves progress.",
+      "orientation": "Use the scene-specific physical selectors to inspect the relay, listen to the return pipe, seat the slip, operate the optional relay or compare the three marks. The in-CRT WAIT selector pauses. HOME returns to the stable Forecourt CRT state; a second HOME can return to ordinary JIHANKI home without erasing progress.",
       "entryConditions": [],
       "exits": [
         "cabinet-forecourt"
