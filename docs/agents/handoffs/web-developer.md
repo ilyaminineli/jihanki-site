@@ -725,22 +725,24 @@ The role/task prompt does not override the owner-approved one-cabinet architectu
 - Repository: `ilyaminineli/jihanki-site`
 - Locked branch: `game-design` only
 - Starting HEAD for this Web implementation checkpoint: `6b427a5fc53b07e60be4fc6d60a9d73a63ff9393`
-- Latest branch HEAD inspected before this handoff update: b2777bafde065891f19f19db7581be2973b8b69e
+- Latest branch HEAD inspected before this handoff update: `498c24cce6b02707dcbc8399968a93a93b271fd5`
 - Web implementation commits:
   - `ce79ea64c7bf3221dd53443066f29e49030ab224` — consume the machine-owned game-dialog adapter for long-form Pocket, Notebook and Save / Status content.
   - `7a89c8f0d9391cd9ea740138ed485cea7bb856a2` — preserve the underlying CRT DOM and dialog opener focus during successful save import/reset.
   - `c5ba123e303e34cf3d50a13355cbf0786800de46` — stop active one-shots and invalidate queued cue sequences when shared mute is enabled.
   - `2b35576e30b0dd8c1020ae01d038376b7321ec16` — style long-form game panels inside the existing machine artifact window, including readable lists, responsive controls and visible keyboard focus.
+  - `ae9e173a74fcf4d7e302299ba32a8877ee850b63` — after successful save import/reset, refresh the underlying game panel after Systems closes the dialog, then focus the equivalent newly rendered Save Tools opener.
+  - `53f2b6d89d93d29c4cb33c2ff1b2df4ac89d6349` — advance both service-worker cache namespaces to v72 after the save-panel refresh.
   - `5971e74d6e07e187a5726a3d533ab9b6b79af717` and `1aeaf4abdfc4cf6f2ff77728262e4b7acaaf6261` — advance service-worker cache namespaces through v71.
   - `6d13450ec604439ace418bf0b8fa7bf7d44b297a` — align Notebook dialog archive-scope wording with the QA contract.
   - `c0aa6ef8bc02834b80b69a8662d69a5814d4f3c7`, `f96aaa1633691e18e0b4974d84233d1b099072a0`, `ff133a80f985eedf3ee3f2c55476d753d2dbf4cd` — service-worker cache namespace refreshes through v69.
   - `8a0b9d17f229472ea60e9e844b85bc89860ab19e` and `9b3e4cd80dd416ec9d41df94bec0c8cec3a8dcee` — reconcile the original JH-UI-001 C4 evidence ledger against the exact completed QA/archive results; C4 remains IN_PROGRESS.
-- Current source blobs at this checkpoint: js/game/cabinet-host.mjs b1570a609f41a67fc123bb0a6812d87daf80be02; css/artifact.css 8ac19ce2718a9907ebfc6b1e791ce5a008858cea; js/audio.js 6456858429220c0cc2ae0db7808ccc6c7714a601; sw.js 6d8e5187771cd74df2b8a852aff52433dff31543.
+- Current source blobs at this checkpoint: `js/game/cabinet-host.mjs` `3a96e12a86a5863dceed58bdf3a6f8466176d421`; `css/artifact.css` `8ac19ce2718a9907ebfc6b1e791ce5a008858cea`; `js/audio.js` `6456858429220c0cc2ae0db7808ccc6c7714a601`; `sw.js` `b074a706d65793fbca7b9116d2d42c554f344055` (cache v72).
 - No per-agent branch was created. No force-push, reset, amend, rebase, merge, PR merge or deployment was performed.
 
 ### Owner-correction and evidence reconciliation
 
-Reviewed `docs/README.md`, the shared Work Board and Feature Registry, the owner-correction index, and the complete applicable `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md` brief before implementation. JH-UI-001 is the relevant correction brief; C1–C4 remain IN_PROGRESS and C5 remains BLOCKED. The original brief's C4 ledger was updated in commits `8a0b9d17f229472ea60e9e844b85bc89860ab19e` and `9b3e4cd80dd416ec9d41df94bec0c8cec3a8dcee` and `b2777bafde065891f19f19db7581be2973b8b69e`; no item was marked SOLVED or DEFERRED.
+Reviewed `docs/README.md`, the shared Work Board and Feature Registry, the owner-correction index, and the complete applicable `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md` brief before implementation. JH-UI-001 is the relevant correction brief; C1–C4 remain IN_PROGRESS and C5 remains BLOCKED. The original brief's C4 ledger was updated in commits `8a0b9d17f229472ea60e9e844b85bc89860ab19e` and `9b3e4cd80dd416ec9d41df94bec0c8cec3a8dcee` and `b2777bafde065891f19f19db7581be2973b8b69e` and `498c24cce6b02707dcbc8399968a93a93b271fd5`; no item was marked SOLVED or DEFERRED.
 
 The Integration Coordinator remains the sole editor of `docs/agents/WORK_BOARD.md`, `docs/agents/FEATURE_REGISTRY.md` and the coordinator integration reports. They were inspected, not edited. Their task rows/evidence still require coordinator reconciliation against the recent Systems, Web and QA commits; in particular JH-SYS-003 remains labelled in-progress and JH-QA-003 still requests a test update that must now cover this new dialog contract.
 
@@ -778,8 +780,8 @@ Both cache namespaces now read `jihanki-shell-v69` and `jihanki-runtime-v69`. Th
 |---|---|---|
 | Systems adapter base | QA Actions run `46750425546` and archive validation run `46750425484` on the Systems adapter commit `ba867b7e29d0150f94b6ea2fe85b43fab90e2e02` | Systems recorded 90/90 QA tests and all archive/reference stages passing. The Systems handoff also notes that there was no dedicated behavioural test for the adapter at that point. |
 | Web integration syntax/archive validation | Archive validation #1450 / run `46751346593`, exact HEAD `ff133a80f985eedf3ee3f2c55476d753d2dbf4cd` | **PASS** — validator completed all stages. |
-| Latest Web integration QA baseline | QA #220 / run `46752886507`, exact shared HEAD `ed377496bd2819e12a5bb9f2c7fbc0ef81ec7069` | **PASS: 94 tests, 94 passed, 0 failed, 0 skipped, 0 TODO.** Covers compact CRT and machine-window placement, accepted/rejected machine-dialog paths, close/backdrop/Escape/focus-return harness, action-bank group semantics, and shared mute stopping/rewinding active one-shots and invalidating the queued pickup sequence. Automated harness results are not real-browser or device proof. |
-| Latest source/archive validation | Archive #1452 / run `46751826188`, tested HEAD `6647f711ecf32efc7ea3a1b9d3caa2012edabf34` | **PASS** — JavaScript syntax, game-state validation, interface hierarchy/shell geometry, archive/reference/local asset validation and media manifest all succeeded. The subsequent `9b3e4cd` ledger commit and this handoff update are documentation-only; no runtime changed after that tested source snapshot. |
+| Latest Web integration QA baseline | QA #225 / run `46753544646`, exact tested source HEAD `56344baffd03cc5f384cb2173b6a83eaaa8c2ccd` | **PASS: 94 tests, 94 passed, 0 failed, 0 skipped, 0 TODO.** Includes compact CRT + machine-window placement, accepted/rejected adapter flows, close/backdrop/Escape/focus-return harness, action-bank group semantics, active one-shot mute/cancelled pickup sequence, and QA assertion that successful import/reset refreshes the Save / Status panel and focuses its new Save Tools opener. |
+| Latest source/archive validation | Archive #1468 / run `46753544247`, exact tested source HEAD `56344baffd03cc5f384cb2173b6a83eaaa8c2ccd` | **PASS** — JavaScript syntax, Cabinet Forecourt world/game state, interface hierarchy/shell geometry, archive relationships/local assets and media manifest all passed. |
 
 The workflow command is `node --test tests/*.test.mjs` on Node.js 22. This session had no local repository checkout, so no local `git status`, local Node test execution or clean-working-tree claim is made. No real browser, mobile viewport, screenshots, screen-reader test, keyboard/touch session, or audible audition was available. CI and source inspection are not substitutes for those tests.
 
@@ -825,3 +827,12 @@ First test all three machine-window entries from their CRT panels and confirm cl
 - The Work Board and Feature Registry were inspected but not edited; both remain coordinator-owned. No PR merge, deployment or production change was performed.
 - JH-UI-001 remains C1 IN_PROGRESS, C2 IN_PROGRESS, C3 IN_PROGRESS, C4 IN_PROGRESS, C5 BLOCKED. Automated evidence does not satisfy the real-browser/device evidence required before any C1–C4 item can be marked SOLVED.
 - Still not verified in this environment: live integrated browser session; representative desktop/mobile viewport screenshots; touch and keyboard traversal with visible focus; screen-reader output; live focus return through machine dialogs; audible scene transitions, mute preference and overlapping-loop audition; and the owner playtest itself.
+
+## Final save-panel refresh verification — 2 December 2026
+
+- The Web save-tools close path now refreshes the game panel after Systems has closed its machine-owned dialog and returned focus to the original opener. The current panel is rendered from the latest engine snapshot, then focus is transferred to the equivalent new Save Tools control. This avoids stale post-import/reset content without replacing the opener while the dialog is still active.
+- Web runtime commit: `ae9e173a74fcf4d7e302299ba32a8877ee850b63`; service-worker cache v72 commit: `53f2b6d89d93d29c4cb33c2ff1b2df4ac89d6349`.
+- QA added a focused source-level contract assertion in commit `56344baffd03cc5f384cb2173b6a83eaaa8c2ccd`. QA #225 / Actions `46753544646` passed 94/94; archive validation #1468 / `46753544247` passed all stages on that same exact tested HEAD.
+- Latest inspected shared branch HEAD before this handoff update: `498c24cce6b02707dcbc8399968a93a93b271fd5`. This is a JH-UI-001 evidence-ledger documentation update after the tested source snapshot; runtime files did not change afterward.
+- The original JH-UI-001 C4 ledger was updated in commit `498c24cce6b02707dcbc8399968a93a93b271fd5`. C1–C4 remain IN_PROGRESS and C5 BLOCKED because real-browser/device acceptance has not been recorded. The Work Board and Feature Registry remain coordinator-owned and untouched.
+- Still outstanding: actual browser/device visual review, keyboard/touch/screen-reader checks, live dialog focus observation, audible playback/mute audition, and the project owner's independent playtest.
