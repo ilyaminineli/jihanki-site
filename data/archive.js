@@ -646,15 +646,15 @@ const ARCHIVE = {
         ]
       }
     },
-    {
+        {
       "id": "photo-39",
-      "title": "Haneda — wide apron view",
+      "title": "Haneda — wider view of the Japan Airlines apron",
       "date": "2026",
       "type": "image",
       "category": "photo",
       "group": "Haneda / Airport",
       "file": "media/photo/photos_from_japan/addition_1/addition_1 (16).jpg",
-      "description": "A wide night panorama of the aircraft stands and terminal lighting at Haneda.",
+      "description": "A wider framing of the same Haneda night apron scene shown in the closer Japan Airlines photograph. Julia calls this a duplicate and recommends removal; visual comparison shows the same JAL aircraft and stand from a wider crop/view, rather than a byte-identical file. Keep both records until the owner chooses whether the wider framing adds value.",
       "metadata": {
         "locations": [
           "Haneda"
@@ -691,25 +691,25 @@ const ARCHIVE = {
         ]
       }
     },
-    {
+        {
       "id": "photo-42",
-      "title": "A hotel corridor",
+      "title": "Airport hotel corridor",
       "date": "2026",
       "type": "image",
       "category": "photo",
-      "group": "Unidentified accommodation",
+      "group": "Airport hotel / unidentified location",
       "file": "media/photo/photos_from_japan/addition_1/addition_1 (19).jpg",
-      "description": "An interior corridor with numbered room doors; the hotel name and city are not visible."
+      "description": "A long hotel corridor with numbered room doors. Julia identifies the setting as an airport hotel reached after a long journey. The photograph does not establish the hotel's name, airport or terminal."
     },
-    {
+        {
       "id": "photo-43",
       "title": "A vending machine in the hotel",
       "date": "2026",
       "type": "image",
       "category": "photo",
-      "group": "Unidentified accommodation",
+      "group": "Airport hotel / unidentified location",
       "file": "media/photo/photos_from_japan/addition_1/addition_1 (20).jpg",
-      "description": "A vending machine inside an accommodation corridor. The photograph does not identify the hotel."
+      "description": "A vending machine inside the airport-hotel sequence. The adjacent corridor photograph and this frame appear to document the same accommodation, but the hotel name and airport are not identified."
     },
     {
       "id": "photo-44",
@@ -847,7 +847,7 @@ const ARCHIVE = {
         ]
       }
     },
-    {
+        {
       "id": "photo-54",
       "title": "Public telephone beside a Yamanashi machine",
       "date": "2026",
@@ -855,10 +855,14 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Yamanashi / Roadside machines",
       "file": "media/photo/photos_from_japan/addition_1/addition_1 (31).jpg",
-      "description": "A public telephone booth stands beside the vending machine with the Yamanashi welcome sign.",
+      "description": "A person uses the green public telephone inside a glass booth beside the Yamanashi welcome-sign vending machine. This is a distinct moment at the same telephone-and-vending-machine stop seen in the related night frames, not the empty composition.",
       "metadata": {
         "locations": [
           "Yamanashi"
+        ],
+        "related": [
+          "photo-03",
+          "photo-56"
         ]
       }
     },
@@ -872,7 +876,7 @@ const ARCHIVE = {
       "file": "media/photo/photos_from_japan/addition_1/addition_1 (32).jpg",
       "description": "A dramatic horned figure is displayed behind glass. The venue is not identified by the image."
     },
-    {
+        {
       "id": "photo-56",
       "title": "Telephone booth and vending machine at night",
       "date": "2026",
@@ -880,10 +884,14 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Yamanashi / Roadside machines",
       "file": "media/photo/photos_from_japan/addition_1/addition_1 (33).jpg",
-      "description": "A public telephone booth and illuminated vending machine form one roadside scene; the location is not legible.",
+      "description": "A public telephone booth and illuminated vending machine at night. The composition closely repeats the empty telephone-and-machine scene in the earlier phone-booth collection; visual inspection suggests a near-duplicate view of the same kiosk, while the separate frame with a person using the telephone records another moment. Preserve it until the owner confirms which frame to retain.",
       "metadata": {
         "locations": [
           "Yamanashi"
+        ],
+        "related": [
+          "photo-03",
+          "photo-54"
         ]
       }
     },
@@ -927,25 +935,43 @@ const ARCHIVE = {
       "file": "media/photo/photos_from_japan/addition_1/addition_1 (37).jpg",
       "description": "A traditional-style room with a television, console and low table; the accommodation is not identified."
     },
-    {
+        {
       "id": "photo-61",
-      "title": "A loft-style room",
+      "title": "Traditional-style room at SAIKONEON",
       "date": "2026",
       "type": "image",
       "category": "photo",
-      "group": "Unidentified accommodation",
+      "group": "SAIKONEON / accommodation interiors",
       "file": "media/photo/photos_from_japan/addition_2/addition_2 (1).jpg",
-      "description": "An accommodation interior with exposed timber roof framing, a work table and futons; no property name is visible."
+      "description": "The large room at SAIKONEON, with exposed timber roof framing, a timber floor, futons and a shared work table. Julia says the former “loft-style” label was misleading: she remembers this as a traditional-style Japanese room, not an industrial loft.",
+      "metadata": {
+        "locations": [
+          "Lake Saiko",
+          "Yamanashi"
+        ],
+        "related": [
+          "photo-62"
+        ]
+      }
     },
-    {
+        {
       "id": "photo-62",
       "title": "A small sleeping room",
       "date": "2026",
       "type": "image",
       "category": "photo",
-      "group": "Unidentified accommodation",
+      "group": "SAIKONEON / accommodation interiors",
       "file": "media/photo/photos_from_japan/addition_2/addition_2 (2).jpg",
-      "description": "A compact sleeping area within the same loft-style accommodation sequence."
+      "description": "A smaller sleeping room with the same exposed timber roof structure as the larger SAIKONEON room. The adjacent source-file sequence and matching interior details suggest it belongs to the same accommodation; it is linked as a supporting room view, while Julia's spoken title correction maps to the larger room photograph.",
+      "metadata": {
+        "locations": [
+          "Lake Saiko",
+          "Yamanashi"
+        ],
+        "related": [
+          "photo-61"
+        ]
+      }
     },
     {
       "id": "photo-63",
@@ -1104,30 +1130,41 @@ const ARCHIVE = {
         ]
       }
     },
-    {
+        {
       "id": "photo-75",
       "title": "A raincoat beneath the night sky",
       "date": "2026",
       "type": "image",
       "category": "photo",
-      "group": "Rain / thresholds after dark",
+      "group": "Fuji City / Dragon Tower coastal outing",
       "author": "eli",
       "file": "media/photo/photos_from_japan/eli_photos (1).jpg",
-      "description": "A solitary figure in a yellow raincoat crosses a rain-darkened path. The image reads as a waterfront or lakeside walk, but no sign establishes the exact shore."
+      "description": "A figure in a yellow raincoat walks along a wet path beside the shore at night. Julia identifies this photograph as part of the Fuji City outing to Fujisan Dragon Tower. The frame documents the raincoat and waterside walk, not the tower itself.",
+      "metadata": {
+        "locations": [
+          "Fujisan Dragon Tower",
+          "Tagonoura Minato Park",
+          "Fuji City",
+          "Shizuoka"
+        ]
+      }
     },
-    {
+        {
       "id": "photo-76",
       "title": "Illustrated banners above a narrow street",
       "date": "2026",
       "type": "image",
       "category": "photo",
-      "group": "Urban street fragments",
+      "group": "Kyoto / illustrated-banner shopping street",
       "author": "eli",
       "file": "media/photo/photos_from_japan/eli_photos (2).jpg",
-      "description": "Character banners span a narrow Japanese shopping street. The scene is also photographed from a second position in the Taki collection; the street name is not visible.",
+      "description": "Illustrated character banners span a narrow Kyoto shopping street. Julia describes this as her parody of the familiar Instagram-style Kyoto street photograph. The second archive frame shows almost the same street and composition; the two files are near-identical alternate views, not byte-identical copies, and remain together pending an owner decision.",
       "metadata": {
         "related": [
           "photo-138"
+        ],
+        "locations": [
+          "Kyoto"
         ]
       }
     },
@@ -1280,7 +1317,7 @@ const ARCHIVE = {
         ]
       }
     },
-    {
+        {
       "id": "photo-86",
       "title": "Mount Fuji behind a stone lantern",
       "date": "2026",
@@ -1289,7 +1326,7 @@ const ARCHIVE = {
       "group": "Fuji / shrine and landscape",
       "author": "eli",
       "file": "media/photo/photos_from_japan/eli_photos (16).jpg",
-      "description": "A stone lantern and flowering plants frame Mount Fuji beneath a large cloud. The exact shrine, garden or viewpoint is not established by the photograph."
+      "description": "A stone lantern frames Mount Fuji, with a white lily flowering beside it. Julia identifies this as the same nearby-village outing as the bell, shrine and carefully maintained rock garden; the photograph was made for the lily. She thinks the village may have been Nagahama but cannot confirm the name. Her spoken recollection does not establish which traveller pressed the shutter."
     },
     {
       "id": "photo-87",
@@ -1496,21 +1533,27 @@ const ARCHIVE = {
         ]
       }
     },
-    {
+        {
       "id": "photo-99",
-      "title": "Arcade machines in blue light",
+      "title": "Akihabara — blue-lit fighting-game arcade",
       "date": "2026",
       "type": "image",
       "category": "photo",
-      "group": "Arcades / retro play",
+      "group": "Tokyo / Akihabara arcades",
       "author": "taki",
       "file": "media/photo/photos_from_japan/taki_photos (11).png",
-      "description": "Rows of fighting-game cabinets glow inside an arcade. The image expands the expedition's game and machine theme; the venue is not identifiable from the cabinet fronts.",
+      "description": "A blue-lit aisle of fighting-game cabinets inside an Akihabara arcade. Visual comparison identifies this as the same captured arcade scene as a second catalogue image that had been titled as a club interior; the two files are alternate copies of the same composition, not separate venues.",
       "metadata": {
         "related": [
           "photo-21",
           "photo-22",
-          "photo-100"
+          "photo-100",
+          "photo-243",
+          "daily-2026-07-24"
+        ],
+        "locations": [
+          "Akihabara",
+          "Tokyo"
         ]
       }
     },
@@ -1570,16 +1613,16 @@ const ARCHIVE = {
       "file": "media/photo/photos_from_japan/taki_photos (14).png",
       "description": "A narrow forest road disappears between dense trees at night. The route has not been identified."
     },
-    {
+        {
       "id": "photo-103",
       "title": "The road climbs through the forest",
       "date": "2026",
       "type": "image",
       "category": "photo",
-      "group": "Forest roads / night passages",
+      "group": "Forest roads / bicycle period",
       "author": "taki",
       "file": "media/photo/photos_from_japan/taki_photos (15).png",
-      "description": "A second forest-road view rises toward an amber streetlight. It may belong to the same night-drive material as the preceding frame, but the exact location is unknown.",
+      "description": "A forest road climbs beneath dense trees toward an amber streetlamp, with a dark-blue evening sky above. Julia identifies this as the road photograph she took directly from her bicycle during the week when they did not yet have a car. She says it was simply a fleeting visual moment: the contrast between the golden lamp and blue sky caught her eye, with no larger event behind it.",
       "metadata": {
         "related": [
           "photo-102"
@@ -1935,23 +1978,16 @@ const ARCHIVE = {
         ]
       }
     },
-    {
+        {
       "id": "photo-125",
-      "title": "Moonlight ripples across the water",
+      "title": "Light inside a cave passage — identity unconfirmed",
       "date": "2026",
       "type": "image",
       "category": "photo",
-      "group": "Night lakes / reflections",
+      "group": "Caves / unidentified Koba-san visit",
       "author": "taki",
       "file": "media/photo/photos_from_japan/taki_photos (45).png",
-      "description": "A close monochrome study of light and ripples on the water surface. The image forms a visual pair with the reed-bed moonlight photograph, without a confirmed lake name.",
-      "metadata": {
-        "related": [
-          "photo-97",
-          "photo-109",
-          "photo-120"
-        ]
-      }
+      "description": "A dark, circular rock passage with a bright light near its centre. Julia doubts that this is moonlight or water and remembers instead photographing a tunnel-like interior in a cave that Koba-san took them to. The image does not identify the cave; check the original metadata and photographer before assigning a location. It should not be catalogued as a night-lake photograph."
     },
     {
       "id": "photo-126",
@@ -2079,7 +2115,7 @@ const ARCHIVE = {
         ]
       }
     },
-    {
+        {
       "id": "photo-132",
       "title": "Flowers beside a roadside rest area",
       "date": "2026",
@@ -2088,7 +2124,7 @@ const ARCHIVE = {
       "group": "Roadside gardens / rest stops",
       "author": "taki",
       "file": "media/photo/photos_from_japan/taki_photos (55).png",
-      "description": "A flowerbed and trimmed hedge sit beside a parking area and roadside structure. The exact facility is not identifiable."
+      "description": "A flowerbed beside a roadside rest area, photographed at night. Julia remembers the exact moment as a lightning flash during a thunderstorm, with rain falling; the sudden flash illuminated the flowers and surrounding area. The rest stop itself remains unidentified."
     },
         {
       "id": "photo-133",
@@ -2187,19 +2223,22 @@ const ARCHIVE = {
         ]
       }
     },
-    {
+        {
       "id": "photo-138",
       "title": "Banners above a narrow shopping street",
       "date": "2026",
       "type": "image",
       "category": "photo",
-      "group": "Urban street fragments",
+      "group": "Kyoto / illustrated-banner shopping street",
       "author": "taki",
       "file": "media/photo/photos_from_japan/taki_photos (64).png",
-      "description": "A second photograph of the illustrated-banner street from the Eli collection. The matching street scene links the two photographers' sequences, though no shop name or district is legible.",
+      "description": "A second photograph of the illustrated-banner street in Kyoto. Julia describes the banner scene as a parody of clichéd Instagram-style Kyoto imagery and questions why two very similar photographs were kept. Side-by-side comparison shows nearly the same street and composition as the Eli-filed frame; this is a near-duplicate alternate file, not a byte-identical copy. Keep until the owner decides which framing to retain.",
       "metadata": {
         "related": [
           "photo-76"
+        ],
+        "locations": [
+          "Kyoto"
         ]
       }
     },
@@ -3662,15 +3701,15 @@ const ARCHIVE = {
         ]
       }
     },
-    {
+        {
       "id": "photo-213",
-      "title": "Kirakira Star Knight DX display",
+      "title": "Kira Kira Star Night DX — playable museum game",
       "date": "2026-07-26",
       "type": "image",
       "category": "photo",
       "group": "Kawaguchiko / Retro Toys Museum",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (11).jpg",
-      "description": "A retro game display including キラキラスターナイトDX (Kirakira Star Knight DX), photographed inside Kawaguchiko Retro Toys Museum.",
+      "description": "A television screen showing Kirakira Star Night DX on an old game console inside Kawaguchiko Retro Toys Museum. Julia remembers that she could not play at first, but Eli showed her how; she then enjoyed playing for about five to seven minutes. This is the playable game screen from the happy memory, not only a display label.",
       "metadata": {
         "locations": [
           "Kawaguchiko Nostalgic Toys Museum",
@@ -4202,22 +4241,23 @@ const ARCHIVE = {
         ]
       }
     },
-    {
+        {
       "id": "photo-243",
-      "title": "Akihabara — club interior",
+      "title": "Akihabara — blue-lit arcade interior (alternate copy)",
       "date": "2026-07-24",
       "type": "image",
       "category": "photo",
-      "group": "Tokyo / Akihabara nightlife",
+      "group": "Tokyo / Akihabara arcades",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (41).jpg",
-      "description": "Club interior in Akihabara; the venue name is unknown.",
+      "description": "A blue-lit aisle of fighting-game cabinets in an Akihabara arcade. Direct visual comparison identifies this as the same captured arcade scene as the archive's earlier blue-lit arcade photograph, not a separate club interior. Julia's duplicate note therefore matches this pair; both files remain until the owner chooses whether to remove one.",
       "metadata": {
         "locations": [
           "Akihabara",
           "Tokyo"
         ],
         "related": [
-          "daily-2026-07-24"
+          "daily-2026-07-24",
+          "photo-99"
         ]
       }
     },
