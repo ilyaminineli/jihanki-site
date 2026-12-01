@@ -8,7 +8,7 @@ This is a test protocol, not a walkthrough. Do not explain the machine-world mod
 
 ## 0. Owner quick start
 
-**Tested branch:** `docs/art-game-direction-and-milestones`  
+**Tested branch:** `game-design`  
 **QA-tested commit:** `af3b46a614ac9ac678dbfa15b7cc59f897268c35`  
 **QA baseline:** run #93 — 82/82 passed  
 **Archive validator:** run #1303 — passed  
@@ -17,7 +17,7 @@ This is a test protocol, not a walkthrough. Do not explain the machine-world mod
 This is a static HTML/CSS/JavaScript application. No package install or build step is required for the owner playtest.
 
 1. Check out or update the shared branch:
-   `git checkout docs/art-game-direction-and-milestones`
+   `git checkout game-design`
    `git pull`
 2. Open a terminal in the repository root and start the server:
    `python -m http.server 8000`

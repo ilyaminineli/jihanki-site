@@ -2,7 +2,7 @@
 
 **Role:** QA Engineer  
 **Status:** **READY WITH KNOWN LIMITATIONS**  
-**Branch:** `docs/art-game-direction-and-milestones`  
+**Branch:** `game-design`  
 **QA-tested source/test commit:** `af3b46a614ac9ac678dbfa15b7cc59f897268c35`  
 **Latest branch head before this handoff update:** `d8492f082af1688a09958d0040bd0c57a42ef6a0`  
 **Canonical application:** `index.html`  
@@ -111,7 +111,7 @@ The owner playtest guide contains the steps. These tests remain pending; automat
 
 Start from the tested branch and local static server:
 
-- `git checkout docs/art-game-direction-and-milestones`
+- `git checkout game-design`
 - `git pull`
 - `python -m http.server 8000` from the repository root (Windows alternative: `py -m http.server 8000`)
 - Open `http://localhost:8000/`.
@@ -133,7 +133,7 @@ Prioritize:
 
 ## 7. Branch and release state
 
-- Shared branch remains `docs/art-game-direction-and-milestones`.
+- Shared branch remains `game-design`.
 - PR #18 remains open/draft.
 - Branch comparison at report preparation: 164 ahead, 2 behind `main`.
 - No merge, deploy, reset, force-push or main history repair was performed by QA.

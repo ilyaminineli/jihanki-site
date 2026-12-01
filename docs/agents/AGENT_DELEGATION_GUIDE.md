@@ -263,7 +263,7 @@ No two agents should edit the same file at the same time. If a shared file must 
 
 ## 5. Branch, commit and handoff rules
 
-The lead works on the branch named in the approved task brief and current Work Board. The branch `docs/art-game-direction-and-milestones` was used for the Cabinet Forecourt round; treat it as a historical/current-round value, not a permanent default.
+The lead works on the branch named in the approved task brief and current Work Board. The branch `game-design` was used for the Cabinet Forecourt round; treat it as a historical/current-round value, not a permanent default.
 
 For agent environments that can create separate branches:
 

@@ -3,7 +3,7 @@
 **Role:** Sound Designer  
 **Status:** **READY WITH KNOWN LIMITATIONS**  
 **Repository:** `ilyaminineli/jihanki-site`  
-**Branch:** `docs/art-game-direction-and-milestones`  
+**Branch:** `game-design`  
 **Latest integrated source inspected before this final Sound pass:** `e4a293a022f2aa852b4a36d645555b191707968b`  
 **Pull request:** #18 — open, draft, unmerged
 

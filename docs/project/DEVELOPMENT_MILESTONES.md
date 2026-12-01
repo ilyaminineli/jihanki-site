@@ -3,7 +3,7 @@
 **Planning baseline:** 1 December 2026  
 **Status:** Proposed roadmap; sequence and scope may change as the work develops  
 **Primary target:** Mobile browser  
-**Working branch for this planning set:** `docs/art-game-direction-and-milestones`
+**Working branch for this planning set:** `game-design`
 
 This roadmap translates the artistic direction into stages. It is not a commitment to build every mechanic. Each milestone should be reviewed against the material and the visitor experience before implementation.
 

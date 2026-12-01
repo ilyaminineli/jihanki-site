@@ -3,7 +3,7 @@ name: JIHANKI QA baseline tests
 on:
   push:
     branches:
-      - docs/art-game-direction-and-milestones
+      - game-design
     paths:
       - ".github/workflows/qa-baseline.yml"
       - "tests/**"

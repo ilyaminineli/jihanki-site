@@ -1,7 +1,7 @@
 # JIHANKI — Cabinet Forecourt Sound Design / Final Handoff
 
 **Role:** Sound Designer  
-**Branch:** `docs/art-game-direction-and-milestones`  
+**Branch:** `game-design`  
 **Latest integrated branch inspected before this final Sound update:** `e4a293a022f2aa852b4a36d645555b191707968b`  
 **Final-round status:** **READY WITH KNOWN LIMITATIONS** — the source-level audio integration is aligned to the machine-hosted build; real-browser and audible playback verification remain for the owner  
 **Scope:** Soundscape definition and documentation only. No application, CSS, game-engine, machine-control, archive, audio-runtime or QA-owned source files changed.

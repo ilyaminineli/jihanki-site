@@ -2,7 +2,7 @@
 
 **Purpose:** Canonical inventory of approved and existing visitor-facing JIHANKI features.  
 **Owner:** Integration Coordinator. Specialists provide evidence in their own handoffs; they do not independently edit this registry.  
-**Audited branch:** `docs/art-game-direction-and-milestones`  
+**Audited branch:** `game-design`  
 **Audit base HEAD:** `6351ac3b698881cdab27f07db47f70256946dbc2`  
 **Canonical host:** `index.html` / original vending-machine cabinet.
 

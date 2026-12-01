@@ -3,7 +3,7 @@
 **Date:** 1 December 2026  
 **Role:** QA Engineer  
 **Status:** **READY WITH KNOWN LIMITATIONS** for the project owner's independent browser test  
-**Target branch:** `docs/art-game-direction-and-milestones`  
+**Target branch:** `game-design`  
 **QA-tested source/test commit:** `af3b46a614ac9ac678dbfa15b7cc59f897268c35`  
 **Latest branch head inspected before this report update:** `7084eecd71aaf8242087344c4132808e239302b1`  
 **PR #18:** open/draft, unmerged  
@@ -148,7 +148,7 @@ No real-browser screenshot/session, mobile/touch-device pass, screen-reader test
 
 ## 8. Branch/release state
 
-- Shared branch: `docs/art-game-direction-and-milestones`.
+- Shared branch: `game-design`.
 - PR #18 remains open/draft.
 - Branch comparison at preparation: 168 commits ahead, 2 behind `main`.
 - No merge, deployment, reset, force-push or main-branch history repair was performed by QA.

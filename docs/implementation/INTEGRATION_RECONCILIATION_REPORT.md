@@ -1,7 +1,7 @@
 # JIHANKI — Integration Reconciliation Report
 
 **Date:** 1 December 2026  
-**Branch:** `docs/art-game-direction-and-milestones`  
+**Branch:** `game-design`  
 **Audit base HEAD:** `6351ac3b698881cdab27f07db47f70256946dbc2`  
 **Coordinator documentation commit:** `3bf36b6dd52540d31b8bc9bab43762420c5e8cc3` (atomic audit/registry/board/index update).  
 **PR #18:** open / draft / unmerged.
@@ -95,7 +95,7 @@ No local working-tree inspection, real-browser pass, mobile/tablet test, screen-
 
 ## 7. Git / release discipline
 
-- Target branch: `docs/art-game-direction-and-milestones`; audit base `6351ac3b698881cdab27f07db47f70256946dbc2`.
+- Target branch: `game-design`; audit base `6351ac3b698881cdab27f07db47f70256946dbc2`.
 - `main` at comparison: `f6240a8671d7686c748a72ff97f07adca118bcf1`.
 - Merge base: `8ed738815a41ba95844981a0278a16f7e27a49b2`.
 - Comparison: 176 commits ahead / 2 behind; diverged.

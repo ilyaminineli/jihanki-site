@@ -1,7 +1,7 @@
 # JIHANKI — Web Developer handoff: in-cabinet game integration
 
 **Role:** Web Developer  
-**Branch:** \`docs/art-game-direction-and-milestones\`  
+**Branch:** \`game-design\`  
 **Latest branch head inspected before this handoff:** \`d1c6c6995a19610b0c12abf94cdaccc8b871c45b\`  
 **Date:** 2026-12-01
 

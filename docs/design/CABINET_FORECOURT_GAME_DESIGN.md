@@ -2,7 +2,7 @@
 
 **Role:** Game Designer  
 **Status:** Owner correction applied; aligned to current cabinet host and QA contract  
-**Branch:** `docs/art-game-direction-and-milestones`
+**Branch:** `game-design`
 
 ## 1. Binding design decision
 

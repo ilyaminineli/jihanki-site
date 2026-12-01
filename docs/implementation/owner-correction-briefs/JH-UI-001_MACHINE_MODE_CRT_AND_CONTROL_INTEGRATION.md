@@ -6,7 +6,7 @@
 **Accountable lead:** Web Developer  
 **Supporting roles:** Game Designer, Systems Engineer, QA Engineer; Integration Coordinator owns reconciliation  
 **Canonical application:** index.html and the existing JIHANKI cabinet  
-**Locked working branch:** docs/art-game-direction-and-milestones only  
+**Locked working branch:** game-design only  
 **Source baseline inspected:** b6a36c97503d2cc38176356fd8b7635543f7ef87  
 **Automated baseline at that SHA:** QA 87/87; archive/integrity 14/14  
 **Date:** 1 December 2026
@@ -474,7 +474,7 @@ The Integration Coordinator creates/updates task rows in docs/agents/WORK_BOARD.
 | QA Engineer | Automation and real browser/device verification. | Exact SHA, workflow IDs, viewport/device matrix, screenshot set, reproduced failures and manual test record. |
 | Integration Coordinator | Reconcile source and docs, update Work Board/Feature Registry, ensure no contradictory home contract remains. | One integrated change record and unresolved owner decisions. |
 
-All agents must work only on docs/art-game-direction-and-milestones. Fetch its latest HEAD before work and do not create individual branches. If the branch head changes during work, preserve other agents' commits and reconcile; never force-push, reset, merge or deploy without owner approval.
+All agents must work only on game-design. Fetch its latest HEAD before work and do not create individual branches. If the branch head changes during work, preserve other agents' commits and reconcile; never force-push, reset, merge or deploy without owner approval.
 
 ## 13. Definition of done
 

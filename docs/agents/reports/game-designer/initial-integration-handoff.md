@@ -1,7 +1,7 @@
 # Game Designer Handoff — Machine-Hosted Cabinet Forecourt
 
 **Role:** Game Designer  
-**Branch:** `docs/art-game-direction-and-milestones`  
+**Branch:** `game-design`  
 **Latest shared branch inspected before this correction:** `160ae89941dfb0c059e6dad2c7f1b6cb03f31881`  
 **Status:** Design/data aligned to the integrated cabinet host and current QA contract  
 **Owned paths:** `data/game/world.json`, `docs/design/CABINET_FORECOURT_GAME_DESIGN.md`, this handoff

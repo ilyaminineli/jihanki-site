@@ -3,7 +3,7 @@
 **Status:** Owner-approved, binding architectural decision  
 **Applies to:** All game design, implementation, QA, agent prompts, milestones, ADRs and future development rounds  
 **Canonical host:** The existing JIHANKI application in `index.html`  
-**Working branch:** `docs/art-game-direction-and-milestones`
+**Working branch:** `game-design`
 
 ## 1. Non-negotiable decision
 

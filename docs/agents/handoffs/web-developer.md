@@ -3,7 +3,7 @@
 **Role:** Web Developer  
 **Final-round status:** **READY WITH KNOWN LIMITATIONS**  
 **Repository:** `ilyaminineli/jihanki-site`  
-**Branch:** `docs/art-game-direction-and-milestones`  
+**Branch:** `game-design`  
 **Source revision inspected:** `6a314573ce6e1f41042addd2e3525539ed589b50`  
 **Latest Web Developer commit:** `6a314573ce6e1f41042addd2e3525539ed589b50`  
 **Pull request:** #18 — the QA and Game Designer handoffs report it as open/draft; no merge or deployment was performed.
@@ -21,7 +21,7 @@ This is not a release sign-off and does not mark the overall game complete.
 ## 2. Repository and branch state
 
 - Repository: `https://github.com/ilyaminineli/jihanki-site`
-- Branch: `docs/art-game-direction-and-milestones`
+- Branch: `game-design`
 - Inspected branch HEAD: `6a314573ce6e1f41042addd2e3525539ed589b50`
 - Latest Web commit: `6a314573ce6e1f41042addd2e3525539ed589b50`
 - Canonical browser entry: `index.html`
@@ -183,8 +183,8 @@ From an existing local clone:
 
 ```bash
 git fetch origin
-git switch docs/art-game-direction-and-milestones
-git pull --ff-only origin docs/art-game-direction-and-milestones
+git switch game-design
+git pull --ff-only origin game-design
 python -m http.server 8000
 ```
 

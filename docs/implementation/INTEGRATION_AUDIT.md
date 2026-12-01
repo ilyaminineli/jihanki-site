@@ -2,7 +2,7 @@
 
 **Date:** 1 December 2026  
 **Repository:** https://github.com/ilyaminineli/jihanki-site  
-**Branch:** `docs/art-game-direction-and-milestones`  
+**Branch:** `game-design`  
 **Audited HEAD:** `6351ac3b698881cdab27f07db47f70256946dbc2`  
 **Canonical application:** [index.html](../../index.html)  
 **PR #18:** open / draft / unmerged  
@@ -30,7 +30,7 @@ This is not release sign-off. Real browser/device/playtest evidence remains outs
 
 | Item | Value |
 | --- | --- |
-| Audited branch | `docs/art-game-direction-and-milestones` |
+| Audited branch | `game-design` |
 | Audited HEAD | `6351ac3b698881cdab27f07db47f70256946dbc2` |
 | Base branch | `main` |
 | `main` HEAD at comparison | `f6240a8671d7686c748a72ff97f07adca118bcf1` |

@@ -1,7 +1,7 @@
 # QA Engineer — Final Handoff
 
 **Status:** **READY WITH KNOWN LIMITATIONS**  
-**Branch:** `docs/art-game-direction-and-milestones`  
+**Branch:** `game-design`  
 **QA-tested commit:** `af3b46a614ac9ac678dbfa15b7cc59f897268c35`  
 **Latest branch head before this handoff update:** `d8492f082af1688a09958d0040bd0c57a42ef6a0`  
 **Canonical application:** `index.html`  
@@ -102,7 +102,7 @@ A green Node/CI run is not a substitute for these checks.
 
 Start from the repo root after checking out the tested shared branch:
 
-1. `git checkout docs/art-game-direction-and-milestones`
+1. `git checkout game-design`
 2. `git pull`
 3. `python -m http.server 8000` (Windows alternative: `py -m http.server 8000`)
 4. Open `http://localhost:8000/`.

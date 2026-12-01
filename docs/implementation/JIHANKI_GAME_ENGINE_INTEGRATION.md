@@ -229,7 +229,7 @@ These are engine/unit checks. They do not certify that the Web Developer has com
 
 ## 11. Final verification checkpoint — 1 December 2026
 
-**Latest inspected shared branch:** docs/art-game-direction-and-milestones  
+**Latest inspected shared branch:** game-design  
 **Latest inspected HEAD:** 583ea695e85b217f392044628f025506e2521b76  
 **Latest inspected commit message:** web: keep game-action hit areas at measured outer dimensions
 
@@ -310,7 +310,7 @@ The engine API supports each hotspot action through performAction(actionId). The
 
 ### Repository state
 
-- Branch: docs/art-game-direction-and-milestones
+- Branch: game-design
 - Latest inspected HEAD: 583ea695e85b217f392044628f025506e2521b76
 - Latest Systems commit: 42db985207ade2c3e288e8228e0cb1d2d897e9fe
 - This update is the only Systems-owned file change in this final review; its resulting SHA is recorded in the completion message.
