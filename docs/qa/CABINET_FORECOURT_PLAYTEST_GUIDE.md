@@ -9,14 +9,14 @@ This is a test protocol, not a walkthrough. Do not explain the machine-world mod
 ## 0. Owner quick start
 
 **Tested branch:** `game-design`  
-**Latest verified QA baseline:** Actions run ID `46746210207`, commit `162ae890eee72050f83bbe4b02109b3012df3047` — 90/90 passed, 0 failed, 0 skipped, 0 TODO. The new accepted-operation sound-dispatch regression is subtest 90.  
-**Archive/reference validation:** Actions run ID `46746210181` on the same commit — all stages passed, including archive/reference and media-manifest checks (361 records / 341 assets).  
+**Latest verified QA baseline:** Actions run #189, ID `46749018588`, tested HEAD `cd2e6181acff5c8f6e43e7d066e5469420645253` — 90/90 passed, 0 failed, 0 skipped, 0 TODO. This includes the accepted-operation sound-dispatch regression and the action-bank `role="group"` assertion.  
+**Archive/reference validation:** Actions run #1429, ID `46749018660`, on the same tested HEAD — all stages passed, including archive/reference and media-manifest checks (361 records / 341 assets).  
 The previously reported Design-owned relative documentation links have been repaired. The older link-integrity failure is historical, not the current validator status.  
 **Entry point:** `index.html` on the local static server
 
 This is a static HTML/CSS/JavaScript application. No package install or build step is required for the owner playtest.
 
-**Verification boundary:** the 90/90 result is a GitHub Actions Node.js 22 regression run, not a browser/device playtest. The tested commit is `162ae890eee72050f83bbe4b02109b3012df3047`; subsequent `game-design` commits at the time of this guide refresh are documentation-only. Complete the manual matrix below on the current shared branch and record the exact browser/device and viewport before marking any UI correction solved.
+**Verification boundary:** the 90/90 result is a GitHub Actions Node.js 22 regression run, not a browser/device or screen-reader playtest. It verifies the action-bank group role in source and test assertions, but does not prove how a screen reader announces the group/buttons. Tested commit: `cd2e6181acff5c8f6e43e7d066e5469420645253`. The current remote branch later advanced to `57c91b06cae62419b9c8a2c638bd0bc1c17cc5ad` with a Sound-owned metadata/documentation update only; no exact-HEAD run ID for that metadata update was verified here. Complete the manual matrix on the current shared branch and record the exact browser/device and viewport before marking any UI correction solved.
 
 
 1. Check out or update the shared branch:
@@ -79,7 +79,7 @@ The eight tall archive selectors and the eight smaller game-action buttons are s
 | `button_7` | POCKET — game inventory | POCKET — game inventory |
 | `button_8` | NOTEBOOK — game Field Notebook | NOTEBOOK — game Field Notebook |
 
-The live bank is in the original `#viewport` and uses the same responsive `--scale` transform as the cabinet. It is hidden and disabled outside active game-mode CRT scenes. Each circular face now displays a decorative inline SVG pictogram only; the full action wording remains in the native button's `aria-label` and `title`. Do not expect visible microtext on the round controls. Source-level and automated checks do not prove actual visual clarity or physical touch response.
+The live bank is in the original `#viewport` and uses the same responsive `--scale` transform as the cabinet. It is hidden and disabled outside active game-mode CRT scenes. The `#game-action-buttons` container is a named semantic group (`role="group"`, `aria-label="Cabinet game actions"`); its existing children remain the eight scene-mapped native buttons. Each circular face displays a decorative inline SVG pictogram only; the full action wording remains in each button's `aria-label` and `title`. Do not expect visible microtext. QA commit `9d2bc97ed719bf2fd56e356421eded93a2afb14f` asserts the group role; exact QA run #189 includes that test. Source/automated checks do not prove actual visual clarity, group/button announcement quality or physical touch response.
 
 ### Pictogram appearance and accessible names
 
@@ -96,7 +96,7 @@ Verify the pictogram is visible, the circular hit area remains transparent, and 
 | 7 | Open the game Pocket | Open the game Pocket |
 | 8 | Open the game Field Notebook | Open the game Field Notebook |
 
-The SVG itself should be decorative (`aria-hidden="true"`, `focusable="false"`); accessible wording belongs to the native button. Verify that the face has no small visible text, that focus is visible, and that switching scenes updates both the accessible name and `title`.
+The SVG itself should be decorative (`aria-hidden="true"`, `focusable="false"`); accessible wording belongs to the native button. Verify that the face has no small visible text, that focus is visible, and that switching scenes updates both the accessible name and `title`. In a screen reader, verify that the container is announced as the labelled “Cabinet game actions” group and that tabbing through it exposes the eight current scene-specific button names without duplicate SVG descriptions. The automated role assertion is not a substitute for this listening test.
 
 ## Mandatory architecture and machine-control gate
 
@@ -255,9 +255,11 @@ Do not teach the controls unless the participant cannot proceed after a reasonab
 4. In Return Channel, operate the cooling relay after reaching its hotspot; confirm the action feedback and listen for its single shared button cue.
 5. Toggle the existing machine mute control, reload, and verify the intended setting persists.
 6. Repeat the interaction with sound muted; confirm the written response and state change remain understandable without audio.
-7. Observe whether muting while a one-shot is already playing lets its short tail finish; record the browser/device and result.
+7. On a fresh test save where the Carbon Slip is still awaiting pickup, activate the physical MEMORY / PICK UP control and immediately enable mute during the first pickup cue. Keep mute enabled until the active cue ends; record whether the remaining pickupClose cue is suppressed.
+8. On a second fresh test profile/save, repeat the pickup sequence but re-enable sound before the active takeOff cue ends. Record whether the queued pickupClose cue then starts.
+9. Observe whether muting during any standalone one-shot lets its active clip finish. Record browser/device, approximate timing and result; do not clear archive data or use localStorage.clear().
 
-**Pass signals:** saved game progress is versioned and recoverable; mute is obvious and remains muted after reload; accepted operations provide one appropriate shared cue, and no essential clue or progression depends on hearing. The source-level QA test confirms one cue only for accepted flagged `operate` hotspots; it does not verify audible playback, mix or mute-tail behaviour.
+**Pass signals:** saved game progress is versioned and recoverable; mute is obvious and remains muted after reload; accepted operations provide one appropriate shared cue, and no essential clue or progression depends on hearing. Source review of `js/audio.js` predicts that an already-started one-shot is not cancelled by mute. For `eventSequence()`, the next cue is suppressed if mute remains active when the current clip ends, but may start if sound is re-enabled first. This is a source-observed control-flow limitation, not a measured audio result. QA run #189 verifies call counts and ordering for the machine-operated cue, not audible playback or sequence/mute timing.
 
 ## 4. Input and accessibility checks
 
@@ -271,7 +273,7 @@ Run these checks with a fresh save and again after the main path has been explor
 | Zoom / text size | Browser zoom and system text scaling | Text and controls do not clip or overlap; content remains usable. |
 | Reduced motion | Enable operating-system reduced-motion preference | Non-essential movement is reduced; all state changes remain understandable. |
 | Sound off | Mute before the discovery and repeat it | Equivalent visual/text information is available; no progression depends on hearing. |
-| Screen reader | Inspect names, roles, state announcements and dialog boundaries | Controls have meaningful accessible names and state; scene changes are announced without excessive repetition. |
+| Screen reader | Inspect names, roles, state announcements and dialog boundaries; verify the labelled `Cabinet game actions` group and its eight button names in both scenes. | Group and controls are announced meaningfully, with current scene-specific names and state; scene changes are announced without excessive repetition. |
 | Contrast | Inspect captions, labels, focus rings and disabled controls | Text and control states remain legible in both ambient light and dim settings. |
 
 A visually ambiguous environment may be intentional. An inaccessible control, hidden focus state or unclear close action is not atmospheric ambiguity.
