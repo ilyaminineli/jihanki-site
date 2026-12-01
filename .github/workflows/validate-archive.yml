@@ -13,12 +13,16 @@ on:
       - "js/**"
       - "css/**"
       - "index.html"
+      - "game.html"
+      - "tests/**"
       - "sw.js"
       - "projects/aokigahara/**"
       - "scripts/**"
       - ".github/workflows/validate-archive.yml"
   pull_request:
     paths:
+      - "assets/**"
+      - "media/**"
       - "data/**"
       - "*.md"
       - "**/*.md"
@@ -27,6 +31,8 @@ on:
       - "js/**"
       - "css/**"
       - "index.html"
+      - "game.html"
+      - "tests/**"
       - "sw.js"
       - "projects/aokigahara/**"
       - "scripts/**"
@@ -53,9 +59,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for source in js/*.js projects/aokigahara/*.js sw.js scripts/*.mjs; do
+          for source in js/*.js js/game/*.mjs projects/aokigahara/*.js sw.js scripts/*.mjs; do
             node --check "$source"
           done
+
+      - name: Validate Cabinet Forecourt world and game-state tests
+        run: |
+          node scripts/validate-game.mjs
+          node --test tests/game-core.test.mjs
 
       - name: Validate interface hierarchy and shell geometry
         run: node scripts/validate-interface.mjs
