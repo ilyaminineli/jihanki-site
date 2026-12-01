@@ -259,3 +259,27 @@ Before implementing a new liminal mechanic, demonstrate it with existing archive
 - How does the visitor return?
 - How does it behave on a phone and with sound/motion disabled?
 - Why is this better than a straightforward link or caption?
+
+
+## M5 extension — Machine as the world
+
+The confirmed artistic model is that the vending machine is the world itself, not a portal into a separate world.
+
+Before implementing new rooms or machine states, define how the current cabinet, selectors, CRT, stock, pickup slot, receipts, collection, maintenance interface and archive geography belong to one coherent system.
+
+### Work
+- Produce a machine-world model that maps current interface elements and data structures to their roles in the experience.
+- Identify which existing views already represent internal machine functions and which are only conventional archive navigation.
+- Prototype one event cluster as an internal room or region without duplicating its underlying archive records.
+- Prototype one meaningful receipt/path fragment that reconnects to its source record.
+- Define machine state transitions, including what persists locally, what resets and what is purely presentational.
+- Preserve direct access to search, chronology, map and category browsing.
+- Avoid introducing a separate fictional lore layer before the existing archive has been tested as a world.
+
+### Acceptance
+- The machine can be understood as one system with a coherent vocabulary of components and states.
+- At least one prototype joins an archive fragment, its contextual relationships and a machine interaction.
+- No duplicate source records are created solely to make a room or screen.
+- Local persistence is accurately described and can be reset.
+- Visitors can still find and read the actual source material without solving a hidden sequence.
+
