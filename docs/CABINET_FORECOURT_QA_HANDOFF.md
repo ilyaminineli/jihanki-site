@@ -95,17 +95,17 @@ Keep `JIHANKI_AUDIO` in the original application as the single audio owner. The 
 
 ## 6. QA verification status and limitations
 
-The latest completed QA workflow observed during this handoff was run #46, at commit `b6a65ea3fa09d0eb0ba7f8ba355e59ca26c601f0`:
+The latest completed QA workflow is run #48, run ID `46672799797`, at commit `d9321b66824f5ccd7eb60eec93925838a72ee213`:
 
 - 68 tests total
-- 61 passed
-- 7 failed
+- 62 passed
+- 6 failed
 - 0 TODO
 - 0 skipped
 
-Five failures directly identified the prohibited standalone-page or missing cabinet-host integration paths. A sixth identified that the canonical host did not load the Systems-owned engine scripts. The seventh was a stale QA assertion against the previous soundscape activation schema; QA updated that assertion to the current shared-cabinet audio contract and the new run must be checked before quoting a fresh count.
+All six failures are the current machine-host gate failures: the external `game.html` launch link, the standalone page/shell, separate-page offline precache, missing CRT renderer, missing bindings to existing physical controls, and missing Systems engine script loading in `index.html`. The Sound Designer's updated activation contract test passed.
 
-The archive validator run #1217 at commit `67df9c65a88e55540bdb5685a7aec93921b0bd76` passed. That validates static archive/game data and repository integrity; it does not prove the game is mounted in the CRT.
+Archive validator run #1228 at commit `b640bf8693ea031a0e0530ca1a812691c647d0e0` passed. It validates static archive/game data and repository integrity; it does not prove the game is mounted in the CRT.
 
 No real-browser screenshot, pointer/touch device run, screen-reader pass or unfamiliar-player 5–10-minute session was performed in this QA environment. The fake DOM harness cannot certify those behaviours. The playtest protocol is in `docs/CABINET_FORECOURT_PLAYTEST_GUIDE.md`; its first gate is to stop when a separate game page or shell is encountered.
 
