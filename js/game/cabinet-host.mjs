@@ -22,7 +22,10 @@ const screenObserver = new MutationObserver(() => {
   gameViewDisplayed = Boolean(screen.querySelector(".crt-game"));
   if (!gameViewDisplayed) ensureArchiveReturnControls();
 });
-const artifactObserver = new MutationObserver(() => ensureArtifactTraceAction());
+const artifactObserver = new MutationObserver(() => {
+  if (!artifact?.classList.contains("open")) currentRecordId = null;
+  else ensureArtifactTraceAction();
+});
 
 function escapeHTML(value) {
   return String(value == null ? "" : value).replace(/[&<>"']/g, character => ({
@@ -188,6 +191,12 @@ function restoreGameDisplay(message) {
   renderGame();
 }
 
+function pendingGameDelivery(data = snapshot()) {
+  return data.machineDisplay?.sceneId === "cabinet-forecourt" &&
+    !(data.inventory || []).some(item => item.id === "obj-carbon-slip") &&
+    (data.machineDisplay.hotspots || []).some(spot => spot.id === "pickup-tray");
+}
+
 function performHotspot(spotId) {
   const data = snapshot();
   const display = data.machineDisplay;
@@ -336,6 +345,8 @@ if (screen) {
         notebookReturnMarkup = null;
         screen.innerHTML = markup;
         ensureArchiveReturnControls();
+        gameViewDisplayed = Boolean(screen.querySelector(".crt-game"));
+        if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.setState(gameViewDisplayed ? audioProfileForScene() : "browsing");
       } else restoreGameDisplay("RETURNED TO THE MACHINE DISPLAY.");
       return;
     }
@@ -414,26 +425,33 @@ if (homeButton) {
 if (pickupButton) {
   pickupButton.addEventListener("click", event => {
     if (!gameMode || !gameViewDisplayed || machineInMaintenance()) return;
-    const sceneId = snapshot().machineDisplay.sceneId;
-    if (sceneId !== "cabinet-forecourt") {
+    const machineState = window.JIHANKI_MACHINE?.getState?.();
+    if (machineState?.purchasePending || machineState?.transaction?.status === "pending") {
       event.preventDefault();
       event.stopImmediatePropagation();
+      if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.sfx("button");
+      announce("AN ARCHIVE TRANSACTION IS STILL IN PROGRESS. THE GAME DELIVERY WILL REMAIN AT THE SHUTTER UNTIL IT FINISHES.");
+      return;
+    }
+    const data = snapshot();
+    const sceneId = data.machineDisplay.sceneId;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.sfx("button");
+    if (sceneId !== "cabinet-forecourt") {
       announce("NO GAME DELIVERY IS WAITING AT THE SHUTTER IN THIS MACHINE STATE. RETURN TO THE FORECOURT OR OPEN AN ARCHIVE CATEGORY.");
       return;
     }
-    const held = (snapshot().inventory || []).some(item => item.id === "obj-carbon-slip");
-    event.preventDefault();
-    event.stopImmediatePropagation();
+    const held = (data.inventory || []).some(item => item.id === "obj-carbon-slip");
     if (held) {
       announce("THE CARBON SLIP HAS ALREADY BEEN RETRIEVED. NO SECOND GAME ITEM IS WAITING AT PICKUP.");
       return;
     }
-    const spot = (snapshot().machineDisplay.hotspots || []).find(item => item.id === "pickup-tray");
-    if (!spot) {
+    const spot = (data.machineDisplay.hotspots || []).find(item => item.id === "pickup-tray");
+    if (!spot || !pendingGameDelivery(data)) {
       announce("NO GAME DELIVERY IS CURRENTLY PENDING.");
       return;
     }
-    if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.sfx("button");
     const result = engine.performAction("pickup-tray");
     if (result.accepted && !result.result?.alreadyCollected) {
       notice = spot.response || "CARBON SLIP RETRIEVED.";
