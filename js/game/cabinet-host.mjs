@@ -343,7 +343,7 @@ function resetGameSave() {
     return;
   }
   notice = "GAME SAVE RESET. THE CANONICAL ARCHIVE AND MACHINE TRANSACTIONS ARE UNCHANGED.";
-  renderGame("status");
+  announce(notice);
 }
 
 async function importGameSaveFile(file) {
@@ -363,7 +363,7 @@ async function importGameSaveFile(file) {
       return;
     }
     notice = "GAME SAVE IMPORTED.";
-    renderGame(currentPanel || "status");
+    announce(notice);
   } catch (_) {
     setGameDialogStatus("IMPORT FAILED / FILE COULD NOT BE READ.");
   }
@@ -818,7 +818,10 @@ async function boot() {
     lastSnapshot = engine.getSnapshot();
     engine.subscribe(nextSnapshot => {
       lastSnapshot = nextSnapshot;
-      if (gameViewDisplayed) renderGame(currentPanel);
+      // Keep the underlying CRT DOM stable while a machine-owned game dialog is
+      // open so its connected opener can receive focus when that dialog closes.
+      const machineState = window.JIHANKI_MACHINE?.getState?.();
+      if (gameViewDisplayed && !machineState?.activeGameDialogId) renderGame(currentPanel);
     });
   } catch (error) {
     announce("MACHINE-WORLD ENGINE UNAVAILABLE / " + String(error.message || error).toUpperCase());
