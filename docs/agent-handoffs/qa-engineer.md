@@ -3,7 +3,7 @@
 **Status:** **READY WITH KNOWN LIMITATIONS**  
 **Branch:** `docs/art-game-direction-and-milestones`  
 **QA-tested commit:** `af3b46a614ac9ac678dbfa15b7cc59f897268c35`  
-**Latest branch head before this handoff update:** `802d1061a67900933d8a5cdfedc54f424f607b68`  
+**Latest branch head before this handoff update:** `677de93e18db269025cceb06a4b0671386317025`  
 **Canonical application:** `index.html`  
 **CRT host:** `#screen-content`  
 **PR #18:** open/draft; not merged or deployed.
@@ -43,6 +43,9 @@ Command executed by the workflow: `node --test tests/*.test.mjs`, Node.js 22.
 - Run #1303, ID `46687387123`, commit `af3b46a`: success.
 - Run #1304, ID `46687969631`, documentation head `9b898e3`: success.
 - Run #1309, ID `46689430326`, latest documentation head `802d106`: success.
+- Run #1310, ID `46689654830`, report head `024c1a8`: success.
+- Run #1311, ID `46689665817`, QA handoff head `bb8bf62`: success.
+- Run #1312, ID `46689805200`, agent-handoff parent `c7a13e6`: success.
 
 The validator passed syntax, game-world/game-state validation, interface hierarchy/shell geometry, archive/relationship/local-asset integrity and media-manifest validation. QA test source and runtime did not change after run #93; later commits were QA documentation/handoff updates.
 
@@ -105,7 +108,7 @@ The full owner manual test matrix, including the new action-bank controls, is in
 
 ## 6. Branch discipline
 
-The shared branch is 157 commits ahead and 2 behind `main` at the latest inspected head used for this handoff. PR #18 remains open/draft. QA has not merged, deployed, reset, force-pushed or rewritten shared history.
+The shared branch is 161 commits ahead and 2 behind `main` at the latest inspected head used for this handoff. PR #18 remains open/draft. QA has not merged, deployed, reset, force-pushed or rewritten shared history.
 
 The previously disclosed two accidental QA-only commits on `main` remain owner-controlled; QA has not reverted or rewritten them.
 
