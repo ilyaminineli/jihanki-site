@@ -1,26 +1,142 @@
-# Game Designer — Persistent Handoff
+# Game Designer — Persistent Role Handoff
 
-**Status:** Handoff refresh required.
-**Reason:** A previous Cabinet Forecourt design handoff exists under `docs/agents/reports/game-designer/`, but its implementation checklist predates the later verified eight-button integration and must not be treated as the current status.
+**Status:** Game Designer portion of JH-DES-001 refreshed in the canonical design document and this handoff. JH-DES-002 remains **BLOCKED** on the project owner's Field Impression decision. This is not a gameplay, browser-QA or release sign-off.
 
-## Current reference
+**Repository:** `ilyaminineli/jihanki-site`  
+**Locked write branch:** `game-design` only  
+**First HEAD inspected in this session:** `33c7c47083404e4d5de615c0000f1ce250e566f6`  
+**Base HEAD before the first design update:** `40d7bf5ec605da61ba87a2446ea39075ca697893`  
+**Latest shared HEAD inspected before this handoff write:** `3e15302b54bd624eac8b0127979899658cb6fba3`  
+**Current role's design commits:** `2410f48c1928a238fb90174feed639c37197c3a2` (initial spec reconciliation); `353abb51a049d34a3fdee2bcfab45b759f64fad3` (restored and completed spec, including current icon and Field Impression status). The handoff update commit SHA is returned in the session's final repository record.  
+**Branch-history correction:** `8f071b2d9648d63050546cd27e8ae0e2e5c59ae4` is an accidentally empty-file documentation commit immediately corrected by `353abb51a049d34a3fdee2bcfab45b759f64fad3`. Shared history was not rewritten. The canonical design file was re-fetched and verified after restoration.  
+**Local checkout:** unavailable. Source inspection and writes were performed through remote GitHub operations. No local `git status` or clean-working-tree claim is made.
 
-- [Cabinet Forecourt Game Design](../../design/CABINET_FORECOURT_GAME_DESIGN.md) is the current design document.
-- [Machine Integration Contract](../../project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md) is binding.
-- [QA Report](../../qa/CABINET_FORECOURT_QA_REPORT.md) contains the later source-level action-bank findings and the Field Impression gap.
+## 1. Role, task IDs and ownership
 
-## Required next update
+**Role:** Game Designer — owns scene/object/quest definitions, interaction design, puzzle logic, authored game content and game-design documentation.
 
-The assigned Game Designer must inspect the actual latest branch and replace this placeholder with a factual handoff covering:
+**Task IDs:** `JH-DES-001`, `JH-DES-002`.  
+**Feature IDs:** `JH-FTR-002`–`JH-FTR-008`, `JH-FTR-013`, `JH-FTR-018`.  
+**Allowed paths for this assignment:** `docs/design/CABINET_FORECOURT_GAME_DESIGN.md`; `docs/agents/handoffs/game-designer.md`.
 
-- inspected base branch and full HEAD SHA;
-- current approved scenes, hotspots, action IDs, controls and quest definitions;
-- the exact player access path for each mechanic;
-- documentary, fictional and interpretive truth-layer boundaries;
-- current implementation status verified against HTML, host and engine source;
-- obsolete or contradictory design statements corrected;
-- feature IDs and dependencies;
-- playtest guide alignment;
-- resulting commit SHA and exact changed paths.
+- **JH-DES-001:** Game Designer design/handoff refresh is now present in both allowed files. Work Board state still reads `handoff-refresh-needed`; the Integration Coordinator owns Board/Registry reconciliation.
+- **JH-DES-002:** Field Impression implement/defer recommendation is documented, but task remains **BLOCKED** on explicit owner decision JH-OWN-001.
+- Do not edit the shared Work Board, Feature Registry, owner-correction ledger, QA-owned test/report/guide, Systems runtime/world data or Web runtime in this task.
 
-Do not mark a mechanic implemented because it is specified in the design. Do not describe the additional game-action bank as absent without checking the latest DOM, CSS, host and QA evidence.
+Reviewed `docs/README.md`, owner-correction index and its full relevant brief, Work Board, Feature Registry, Agent Delegation Guide, own handoff, current design/QA/Systems/Sound handoffs, required project specifications, machine integration contract, design template, relevant scene/engine/host/CSS/HTML/tests and recent shared-branch contributions. The indexed applicable brief is **JH-UI-001 — Machine Mode, HOME Lifecycle and CRT Integration**. Its current per-item ledger is the authority: C1 **IN_PROGRESS**, C2 **IN_PROGRESS**, C3 **IN_PROGRESS**, C4 **OPEN**, C5 **BLOCKED**. Do not mark any item solved from design documentation or source presence alone.
+
+## 2. Binding project identity and access path
+
+**The vending machine is the world itself.** The original `index.html` JIHANKI cabinet is the only player-facing application. Every room/scene is content inside the original CRT `#screen-content`; do not create a playable `game.html`, second shell, iframe, global game launcher or full-page navigation destination.
+
+Canonical entry is:
+
+**Original JIHANKI home → original PHOTO selector → canonical archive record `photo-02` (“A single machine under shelter”) → `FOLLOW RETURN TRACE` → Cabinet Forecourt inside the same CRT.**
+
+The eight original tall `.product` selectors remain VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERFORMANCE in both modes. They remain machine-owned archive navigation, not game actions. COIN remains archive credit. MEMORY / PICK UP remains the original machine transfer control, with archive transaction and maintenance arbitration preserved.
+
+## 3. Authored world, quest and truth layers
+
+**Scenes**
+- `cabinet-forecourt` — stable cabinet/forecourt CRT state. The Carbon Slip waits behind the physical pickup shutter. The visitor can inspect the cabinet face, open the canonical documentary photograph, Listen to the Forecourt signal, wait, or enter the Return Channel through the seam.
+- `machine-interior` (Return Channel) — fictional internal machine space, not a separate app/page. The visitor can inspect the relay plate, Listen at the return pipe, optionally use the slip slot or cooling switch, compare three marks, wait, or return to Forecourt through the `channel-return` scene hotspot.
+
+**Optional quest:** `quest-three-marks`. Its three deterministic conditions are: collect `obj-carbon-slip` via the machine pickup action; inspect `relay-plate`; select Listen at `return-pipe`. The engine's `sound-heard` flag means the visitor selected the authored Listen action; it is not proof that audio was audible. The fictional reward is `obj-return-rubbing` plus a game-local discovery note. `slip-slot` and `cooling-switch` are optional interactions, not mandatory quest conditions.
+
+**Truth layers and storage**
+- `photo-02` is Documentary and must remain the canonical archive record/source.
+- Forecourt, Return Channel, Carbon Slip, Three Marks and Return-Channel Rubbing are Fictional game content.
+- Visitor Field Impression is Interpretive and stays in the game-local save.
+- Never invent archival facts, dates, provenance or participant relationships. Game objects, rewards and impressions must not mutate canonical Notes, archive collection, credits, receipts or stock.
+
+There is no conventional RPG level/XP grind, combat, leaderboard or compulsory main story. The 5–10 minute target is an authored target only; no unfamiliar-player pacing session has been conducted.
+
+## 4. Physical game-action bank
+
+**DOM and source identity**
+- Container: `#game-action-buttons`.
+- Buttons: `#game-action-1` through `#game-action-8`.
+- Values: `data-game-control="button_1"` through `button_8`.
+- Separate from the eight original tall archive selectors.
+- Geometry remains on the shared 904 × 1656 cabinet canvas: 62.76 × 60.24 px each; left positions 126/282/437/593 px and top rows 883/1213 px; the existing `#viewport` scale remains authoritative.
+
+**Visitor access:** PHOTO → `photo-02` → `FOLLOW RETURN TRACE` → active game CRT scene, then activate a round game control.
+
+**Scene map (all actions reuse existing engine hotspot/panel paths):**
+
+| Button | Forecourt | Return Channel |
+| --- | --- | --- |
+| 1 | FACE → `cabinet-face` | RELAY → `relay-plate` |
+| 2 | PHOTO → `photo-two` | PIPE → `return-pipe` |
+| 3 | LISTEN → `forecourt-hum` | USE SLIP → `slip-slot` |
+| 4 | SEAM → `service-seam` | COOLING → `cooling-switch` |
+| 5 | WAIT → `forecourt-wait` | COMPARE → `three-cut-marks` |
+| 6 | STATUS panel | WAIT → `channel-wait` |
+| 7 | POCKET panel | POCKET panel |
+| 8 | FIELD NOTEBOOK panel | FIELD NOTEBOOK panel |
+
+The host shows/enables the bank only when the engine exists, game mode is active, a supported game CRT view is displayed, the scene mapping exists, maintenance is inactive and the canonical artifact dialog is closed. Outside those conditions the bank is hidden, `aria-hidden`, and its buttons disabled.
+
+**Latest source status:** Web has implemented 13 inline SVG glyph templates covering the 16 Forecourt/Return Channel action names. The eight current buttons receive a per-scene glyph plus complete native `aria-label` and `title`; the SVG is decorative (`aria-hidden="true"`, `focusable="false"`). CSS suppresses microtext and leaves transparent measured hit areas over the original artwork. C2 is **IN_PROGRESS**, not SOLVED: the owner brief still requires QA icon assertions and real-browser visual, focus, keyboard/touch verification.
+
+Source commits recorded in JH-UI-001: host `e8f3f130d899ae7f7f3190bdeb46cd1211d01968`; HTML icon slots `c7e33629aeca7d91988238a9ef5d82236a18128d`; CSS `a3edfe6a306382b5ac39a13a0956ee9ac3c43e87`.
+
+## 5. HOME, BACK TO TRACE and save
+
+- Physical `#home-button` in active game mode calls machine-owned `JIHANKI_MACHINE.exitGameMode()` / `EXIT_GAME_MODE`. The existing machine renderer restores ordinary JIHANKI home. The game engine save and progress remain intact. HOME must not call `engine.returnToStart()`, reload the browser or clear game state.
+- If a pending archive transaction rejects exit, the game view is preserved and the host announces the safe retry/cancel condition. Maintenance retains machine ownership.
+- **BACK TO TRACE** is distinct: while still in game mode, it restores the previous game scene after an archive selector/category/record temporarily occupies the CRT.
+- Escape exits through the same machine-owned path only when a game scene owns the key; an open archive record dialog gets first handling.
+- Re-entering through canonical `FOLLOW RETURN TRACE` resumes saved state where supported.
+
+C1 remains **IN_PROGRESS** in the owner brief; the source transition and regression assertions exist but browser/device acceptance has not been supplied.
+
+## 6. Visitor Field Impression — implementation versus owner scope
+
+The live host renders a required **LEAVE A FIELD IMPRESSION** text area inside the Field Notebook, reached through button 8 / NOTEBOOK. It is limited to 500 characters and carries interpretive/privacy explanation and status feedback. Submission calls engine `recordImpression()`; the Systems engine trims the value and stores it in the versioned game save as `kind: "visitor-impression"`, `truthLayer: "interpretive"`, `sourceRecordIds: []`. It is not written to canonical Notes, archive, collection, receipts, credits or stock. If persistent browser storage is unavailable, the interface reports session-only storage; newer-version read-only saves cannot accept new text.
+
+`tests/cabinet-host-interaction.test.mjs` contains assertions for form rendering, the 500-character bound, submission and game-save/archive separation. This role did not run the test on current HEAD and no browser/device test has been conducted. The current QA report, playtest guide and Feature Registry still claim that no visitor input route exists; those records are stale relative to the live host/engine source and their owners/Integration Coordinator must reconcile them.
+
+**JH-DES-002 remains BLOCKED on JH-OWN-001.** The project owner must decide whether Field Impression belongs in this vertical slice or is formally deferred. Design recommendation: retain it only as an optional, non-blocking notebook affordance if approved; never make it a Carbon Slip/Three Marks condition, progression unlock or canonical archive fact. This recommendation is not an owner decision.
+
+## 7. Owner-correction status and dependencies
+
+| JH-UI-001 item | Current status | Evidence / remaining acceptance |
+| --- | --- | --- |
+| C1 HOME lifecycle | **IN_PROGRESS** | Machine-owned exit/save-preservation source and assertions exist; real browser/device verification pending. |
+| C2 round-control pictograms | **IN_PROGRESS** | 13 SVG glyph templates, 16 scene action names and eight transparent icon slots in source; QA icon assertions and browser/device checks pending. |
+| C3 CRT visual parity | **IN_PROGRESS** | Web commit `40d7bf5ec605da61ba87a2446ea39075ca697893` replaced 68 literal colours with existing JIHANKI monochrome tokens; contrast review and screenshots pending. |
+| C4 compact CRT/module reuse | **OPEN** | This design document defines the content placement; current host still renders Pocket, Notebook and Status as full CRT panels. |
+| C5 integrated acceptance | **BLOCKED** | Depends on C1–C4 and exact-head desktop/mobile regression evidence. |
+
+**Required handoffs**
+- **Web Developer:** finish C4, keep the shared JIHANKI window/audio/host ownership, and supply browser evidence for C1–C3. Do not create a second modal or archive renderer.
+- **Systems Engineer:** `data/game/world.json` still has two orientation strings describing HOME as returning to Forecourt (Forecourt near line 23; Return Channel near line 102). These conflict with the live machine-owned HOME exit. Correct the authored text within the Systems/approved data task while preserving stable scene/hotspot IDs. Refresh the Systems handoff for `recordImpression()`, save/read-only/session-only behaviour.
+- **QA Engineer:** `tests/cabinet-host-interaction.test.mjs` still expects `Game action button 8: NOTEBOOK`; the host now supplies `Open the game Field Notebook`. Reconcile this assertion. Add explicit assertions for glyph inventory, SVG accessibility attributes and all full scene-specific names. `tests/game-action-bank-handoff.test.mjs` currently checks IDs, labels, geometry, dispatch and visibility/accessibility sync but needs icon-specific assertions.
+- **QA Engineer / Integration Coordinator:** QA report and playtest guide still have stale HOME and Field Impression statements; QA owns these documents. Work Board and Feature Registry still have stale HOME/Field Impression status; Integration Coordinator owns those shared tracking files.
+- **Integration Coordinator:** reconcile JH-DES-001 and JH-DES-002 against the refreshed design and this handoff, and update FTR-010 (old HOME path) / FTR-018 (claims no active input route). Do not ask Game Design to edit coordinator-owned tracking.
+- **Project owner:** resolve JH-OWN-001 Field Impression inclusion/deferral and complete JH-OWN-002 independent acceptance.
+
+## 8. Verification record
+
+**Remote source inspection performed:** owner-correction index and full JH-UI-001 brief; Work Board; Feature Registry; required project/design specifications; integration contract; design and role handoffs; canonical index/host/CSS/world/engine/audio/test sources; QA report and playtest guide; latest branch commit history. Current design file content was re-fetched and verified after the restoration.
+
+**Tests run by this role:** none. No local checkout was available, so no local command execution or `git status` was possible. The owner brief records a historical QA baseline of **87/87** at commit `9a44601dbe87ef79fdb131be41d7e90dd236ff04`; that run predates the later icon-only source updates and does not prove current-head test success. No CI result for the latest icon implementation is claimed. No browser, mobile/touch, screen-reader, audible playback, visual-contrast or unfamiliar-player session was performed.
+
+## 9. Remaining work in priority order
+
+1. QA updates the stale accessible-name assertion and adds SVG/accessibility mapping checks, then runs the full suite and validators on the latest `game-design` HEAD.
+2. Verify C1–C3 in a real browser/device: ordinary home baseline, contextual entry, both scenes, all 16 action variants, eight round icons, original archive selectors, COIN, MEMORY / PICK UP, maintenance/transaction guards, record dialog/Escape, HOME, BACK TO TRACE, save/re-entry, keyboard, touch, screen reader and reduced motion. Save screenshots and viewport/device details.
+3. Implement C4 only after a bounded interaction note states current owner/API, entry, close, prior scene/panel context and focus restoration. Keep compact summaries in CRT; use existing `#artifact`/`openSystemPanel()` for long-form system content; use `openItem()` only for canonical archive records.
+4. Systems updates the two stale world orientation strings and the Systems handoff; QA updates its report/playtest guide; Integration Coordinator updates the Work Board/Registry after owner decision.
+5. Keep JH-DES-002 blocked until JH-OWN-001 is explicit; close C5 only after C1–C4 and integrated browser/device acceptance at an exact SHA.
+
+## 10. Do not redo / continuation constraints
+
+- Do not revert HOME to `engine.returnToStart()`; it is a scene return, not the application HOME.
+- Do not collapse BACK TO TRACE into physical HOME.
+- Do not replace the eight physical action overlays or their measured positions, the original archive selectors, COIN, HOME or MEMORY / PICK UP.
+- Do not restore text labels to the round control faces or introduce a separate CRT palette.
+- Do not invent a new action map or alter the canonical archive truth layer.
+- Do not edit Web, Systems, Sound or QA-owned code/tests without explicit reassignment; do not edit Work Board, Feature Registry or the JH-UI-001 ledger.
+- Do not claim browser/device acceptance, local cleanliness, or latest-head CI success without new evidence.
