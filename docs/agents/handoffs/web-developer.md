@@ -725,19 +725,19 @@ The role/task prompt does not override the owner-approved one-cabinet architectu
 - Repository: `ilyaminineli/jihanki-site`
 - Locked branch: `game-design` only
 - Starting HEAD for this Web implementation checkpoint: `6b427a5fc53b07e60be4fc6d60a9d73a63ff9393`
-- Latest branch HEAD inspected before this handoff update: `8a0b9d17f229472ea60e9e844b85bc89860ab19e`
+- Latest branch HEAD inspected before this handoff update: `9b3e4cd80dd416ec9d41df94bec0c8cec3a8dcee`
 - Web implementation commits:
   - `ce79ea64c7bf3221dd53443066f29e49030ab224` — consume the machine-owned game-dialog adapter for long-form Pocket, Notebook and Save / Status content.
   - `7a89c8f0d9391cd9ea740138ed485cea7bb856a2` — preserve the underlying CRT DOM and dialog opener focus during successful save import/reset.
   - `c5ba123e303e34cf3d50a13355cbf0786800de46` — stop active one-shots and invalidate queued cue sequences when shared mute is enabled.
   - `c0aa6ef8bc02834b80b69a8662d69a5814d4f3c7`, `f96aaa1633691e18e0b4974d84233d1b099072a0`, `ff133a80f985eedf3ee3f2c55476d753d2dbf4cd` — service-worker cache namespace refreshes through v69.
-  - `8a0b9d17f229472ea60e9e844b85bc89860ab19e` — reconcile the original JH-UI-001 C4 evidence ledger; C4 remains IN_PROGRESS.
+  - `8a0b9d17f229472ea60e9e844b85bc89860ab19e` and `9b3e4cd80dd416ec9d41df94bec0c8cec3a8dcee` — reconcile the original JH-UI-001 C4 evidence ledger against the exact completed QA/archive results; C4 remains IN_PROGRESS.
 - Current source blobs at this checkpoint: `js/game/cabinet-host.mjs` `b1570a609f41a67fc123bb0a6812d87daf80be02`; `js/audio.js` `6456858429220c0cc2ae0db7808ccc6c7714a601`; `sw.js` `9b840ea9f6f0ed75200b2b96efad301d28ba9b66`.
 - No per-agent branch was created. No force-push, reset, amend, rebase, merge, PR merge or deployment was performed.
 
 ### Owner-correction and evidence reconciliation
 
-Reviewed `docs/README.md`, the shared Work Board and Feature Registry, the owner-correction index, and the complete applicable `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md` brief before implementation. JH-UI-001 is the relevant correction brief; C1–C4 remain IN_PROGRESS and C5 remains BLOCKED. The original brief's C4 ledger was updated in commit `8a0b9d17f229472ea60e9e844b85bc89860ab19e`; no item was marked SOLVED or DEFERRED.
+Reviewed `docs/README.md`, the shared Work Board and Feature Registry, the owner-correction index, and the complete applicable `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md` brief before implementation. JH-UI-001 is the relevant correction brief; C1–C4 remain IN_PROGRESS and C5 remains BLOCKED. The original brief's C4 ledger was updated in commits `8a0b9d17f229472ea60e9e844b85bc89860ab19e` and `9b3e4cd80dd416ec9d41df94bec0c8cec3a8dcee`; no item was marked SOLVED or DEFERRED.
 
 The Integration Coordinator remains the sole editor of `docs/agents/WORK_BOARD.md`, `docs/agents/FEATURE_REGISTRY.md` and the coordinator integration reports. They were inspected, not edited. Their task rows/evidence still require coordinator reconciliation against the recent Systems, Web and QA commits; in particular JH-SYS-003 remains labelled in-progress and JH-QA-003 still requests a test update that must now cover this new dialog contract.
 
@@ -775,8 +775,8 @@ Both cache namespaces now read `jihanki-shell-v69` and `jihanki-runtime-v69`. Th
 |---|---|---|
 | Systems adapter base | QA Actions run `46750425546` and archive validation run `46750425484` on the Systems adapter commit `ba867b7e29d0150f94b6ea2fe85b43fab90e2e02` | Systems recorded 90/90 QA tests and all archive/reference stages passing. The Systems handoff also notes that there was no dedicated behavioural test for the adapter at that point. |
 | Web integration syntax/archive validation | Archive validation #1450 / run `46751346593`, exact HEAD `ff133a80f985eedf3ee3f2c55476d753d2dbf4cd` | **PASS** — validator completed all stages. |
-| Web integration QA baseline | QA #208 / run `46751346764`, exact HEAD `ff133a80f985eedf3ee3f2c55476d753d2dbf4cd` | **FAIL: 89 passed, 1 failed.** The failing assertion is the QA-owned test `tests/game-action-bank-handoff.test.mjs`, which requires the old CRT disclosure `<details class="crt-game-item-detail"><summary>INSPECT OBJECT</summary>`. The new short-preview + machine-dialog behaviour intentionally follows the owner brief and Designer placement rule. The same test also contains old Notebook-history and Save-Tools disclosure expectations that need reconciliation once the first assertion is updated. This is a test-contract mismatch, not evidence that the browser dialog was exercised. |
-| Current documentation checkpoint | Archive #1451 / run `46751645346` and QA #209 / run `46751645384`, exact documentation HEAD `8a0b9d17f229472ea60e9e844b85bc89860ab19e` | These workflows were in progress at the time of this handoff update; no result is claimed until the jobs complete. |
+| Latest Web integration QA baseline | QA #210 / run `46751826237`, exact tested source HEAD `6647f711ecf32efc7ea3a1b9d3caa2012edabf34` (QA #209 / `46751645384` on `8a0b9d17f229472ea60e9e844b85bc89860ab19e` failed the same way) | **FAIL: 89 passed, 1 failed.** The single failing test is `tests/game-action-bank-handoff.test.mjs:248`, whose first assertion still requires the old CRT `<details class="crt-game-item-detail"><summary>INSPECT OBJECT</summary>` disclosure. This conflicts with the owner brief and Designer placement contract. Later assertions in the same test also expect full Notebook history and Save Tools to remain as CRT disclosures; QA must reconcile all three expectations and add machine-dialog adapter integration coverage. This is a stale test contract, not browser verification. |
+| Latest source/archive validation | Archive #1452 / run `46751826188`, tested HEAD `6647f711ecf32efc7ea3a1b9d3caa2012edabf34` | **PASS** — JavaScript syntax, game-state validation, interface hierarchy/shell geometry, archive/reference/local asset validation and media manifest all succeeded. The subsequent `9b3e4cd` ledger commit and this handoff update are documentation-only; no runtime changed after that tested source snapshot. |
 
 The workflow command is `node --test tests/*.test.mjs` on Node.js 22. This session had no local repository checkout, so no local `git status`, local Node test execution or clean-working-tree claim is made. No real browser, mobile viewport, screenshots, screen-reader test, keyboard/touch session, or audible audition was available. CI and source inspection are not substitutes for those tests.
 
