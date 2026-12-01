@@ -1,7 +1,7 @@
 # JIHANKI — Cabinet Forecourt Game Design
 
 **Role:** Game Designer  
-**Status:** Owner correction applied; aligned to current cabinet host and QA contract  
+**Status:** Design contract refreshed against current `game-design` source; remaining owner UI corrections and real-browser acceptance are explicitly outstanding  
 **Branch:** `game-design`
 
 ## 1. Binding design decision
@@ -12,7 +12,7 @@ The existing `index.html` application is the canonical environment. The physical
 
 The eight physical selectors keep their original labels, IDs, archive categories and machine-owned click handlers in both ordinary archive mode and game mode. They continue to open VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERFORMANCE content inside the same cabinet display. When an archive category temporarily occupies the CRT, the host adds **BACK TO TRACE** to restore the active game scene. Game-specific actions remain in-CRT hotspots and panels; they do not replace the physical archive selector bank.
 
-COIN remains the original machine-owned credit input. HOME, while game mode is active, calls the engine's stable return and displays the Forecourt CRT without clearing progress or leaving game mode. MEMORY / PICK UP retrieves the Carbon Slip in Forecourt, opens the game Pocket in Return Channel, and yields to archive transactions or maintenance when those systems own the action.
+COIN remains the original machine-owned credit input. **Physical HOME is the machine-mode exit, not an in-game scene return:** while game mode is active it calls the machine-owned `JIHANKI_MACHINE.exitGameMode()` / `EXIT_GAME_MODE` transition and restores ordinary JIHANKI home. The game save is preserved. **BACK TO TRACE** is the separate in-mode return from an archive view to the saved game scene. MEMORY / PICK UP retrieves the Carbon Slip in Forecourt, opens the game Pocket in Return Channel, and yields to archive transactions or maintenance when those systems own the action.
 
 Separate engine modules, scene data, quest logic, inventory and game save keys are allowed. They are internal implementation boundaries, not player-facing applications.
 
@@ -28,7 +28,7 @@ The source layout in `index.html`, `css/machine-shell.css` and `css/machine-scre
 | Selector row 1 | y=630.5; x=80.44 / 239.44 / 398.44 / 557.44; each 143.13 × 246.5 | Preserve all four original physical controls and hit areas. |
 | Selector row 2 | y=951.5; x=81.44 / 240.44 / 399.44 / 558.44; each 143.13 × 246.5 | Preserve all four original physical controls and hit areas. |
 | COIN `#coin-button` | x=776.12, y=774.88; 62.76 × 60.24 | Existing machine-owned credit input only. |
-| HOME `#home-button` | x=750.1, y=1234.22; 114.8 × 73.57 | In game mode, returns to stable Forecourt through `engine.returnToStart()`. |
+| HOME `#home-button` | x=750.1, y=1234.22; 114.8 × 73.57 | In game mode, exits to ordinary JIHANKI home through `JIHANKI_MACHINE.exitGameMode()`; game save remains intact. |
 | MEMORY / PICK UP `#memory-button` | x=174.92, y=1354.35; 553.15 × 172.3 | Physical transfer input; game pickup is arbitrated against archive dispense and maintenance. |
 
 These are source-layout measurements, not a proposal to move or resize controls. Do not position hotspots on the whole-cabinet canvas or browser viewport. The CRT is the changing display; the original body, artwork and tactile controls remain visible around it.
@@ -80,7 +80,7 @@ There is no separate game homepage, launch screen or generic game-launch control
 
 FOLLOW RETURN TRACE is a contextual action on the canonical documentary record, not a link, route, iframe, modal game embed or replacement shell. It does not use browser navigation.
 
-The game engine retains its own scene and save. The entry action resumes the saved game state where supported, or starts at `cabinet-forecourt` on a first visit. While game mode is active, physical HOME calls `engine.returnToStart()` and returns the CRT to `cabinet-forecourt`. The host keeps the player inside the game presentation; it does not leave game mode or clear the save.
+The game engine retains its own scene and save. The entry action resumes the saved game state where supported, or starts at `cabinet-forecourt` on a first visit. While game mode is active, physical HOME calls `JIHANKI_MACHINE.exitGameMode()`, exits game mode and restores ordinary JIHANKI home. The game save is preserved; physical HOME does not call `engine.returnToStart()`. When the visitor is still in game mode but an archive category or record occupies the CRT, **BACK TO TRACE** restores the previously displayed game scene without resetting or advancing quest state.
 
 When game mode is not active, the original machine HOME handler retains its normal behaviour. The visitor can browse the ordinary archive through the original machine controls and re-enter the trace through PHOTO → `photo-02` → FOLLOW RETURN TRACE.
 
@@ -149,11 +149,45 @@ The layout file gives positions but no labels or gameplay semantics. The followi
 
 Buttons 1–4 occupy the upper row; buttons 5–8 occupy the lower row. Their numbers follow the original left-to-right, top-to-bottom layout. The eight archive selectors remain separately mapped as VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERFORMANCE.
 
-Each new button needs a visible short legend and matching accessible name. Its action should call the same engine hotspot/panel path as the corresponding in-CRT control, so pointer, touch, keyboard and physical-button use produce identical state changes. In-CRT hotspots remain available as an alternate route; the new buttons do not add quest conditions or duplicate rewards.
+The eight controls are not text labels printed on the cabinet buttons. Following owner correction JH-UI-001-C2, each active control should remain a transparent hit area with one restrained, abstract inline SVG pictogram. Do not add connector lines, filled disks, permanent borders or tiny overlaid words. The pictogram is decorative/action recognition only: the button's native accessible name and title must state the complete action in ordinary language. SVGs use `aria-hidden="true"`, `focusable="false"`, a consistent viewBox and stroke weight, simple silhouettes, and no essential information conveyed by colour. Keep a clear visible focus treatment for keyboard use; hidden or inactive controls remain unavailable to assistive technology.
 
-In ordinary archive mode the game-action bank is inactive and must not intercept archive selector, coin, pickup or maintenance events. The exact visible treatment (dim/inert versus hidden) is a Web presentation decision, but no game action should fire outside active game mode.
+The following icon metaphors are design guidance for the Web Developer. They identify the existing action; they do not create a second action system or change the current hotspot/panel mapping.
 
-**Implementation status:** the layout sheet defines geometry and this document defines functions. The current `index.html` does not yet contain these eight additional button elements, so this is a design handoff—not a claim that the bank is already live or tested.
+| Button | Forecourt pictogram | Return Channel pictogram |
+| --- | --- | --- |
+| `button_1` | Open frame / inspection aperture (FACE) | Three short aligned marks (RELAY) |
+| `button_2` | Framed photograph (PHOTO) | Short pipe with three pulse arcs (PIPE) |
+| `button_3` | Sound waves (LISTEN) | Paper slip entering a narrow slot (USE SLIP) |
+| `button_4` | Split threshold / seam (SEAM) | Four-blade cooling fan / vent (COOLING) |
+| `button_5` | Pause bars (WAIT) | Three marks brought into alignment (COMPARE) |
+| `button_6` | Small status display / meter (STATUS) | Pause bars (WAIT) |
+| `button_7` | Open pocket / shallow tray (POCKET) | Open pocket / shallow tray (POCKET) |
+| `button_8` | Folded field notebook (NOTEBOOK) | Folded field notebook (NOTEBOOK) |
+
+| Button / scene | Full accessible name and title |
+| --- | --- |
+| 1 / Forecourt | Inspect cabinet face |
+| 2 / Forecourt | Open the documentary photograph |
+| 3 / Forecourt | Listen to the forecourt signal |
+| 4 / Forecourt | Enter the Return Channel |
+| 5 / Forecourt | Wait at the Forecourt |
+| 6 / Forecourt | Open game status |
+| 7 / Forecourt | Open the game Pocket |
+| 8 / Forecourt | Open the game Field Notebook |
+| 1 / Return Channel | Inspect the relay plate |
+| 2 / Return Channel | Listen at the return pipe |
+| 3 / Return Channel | Use the Carbon Slip at the slot |
+| 4 / Return Channel | Operate the cooling relay |
+| 5 / Return Channel | Compare the three marks |
+| 6 / Return Channel | Wait by the return pipe |
+| 7 / Return Channel | Open the game Pocket |
+| 8 / Return Channel | Open the game Field Notebook |
+
+Set the native button's `aria-label` and `title` to the full action name above. Do not rely on the pictogram, tooltip alone, a generic numbered button name or tiny visible text as the accessible name.
+
+The hit areas retain the supplied 904 × 1656 machine-canvas geometry and inherit the existing `#viewport` scale. Each button must continue to invoke the same engine hotspot or panel action as its corresponding in-CRT control, so pointer, touch and keyboard activation produce the same state change. The original tall archive selectors remain independent and unchanged.
+
+**Current source status (checked on the shared branch):** `index.html` contains `#game-action-buttons` and `#game-action-1`–`#game-action-8`; `css/game-action-buttons.css` supplies the transparent 62.76 × 60.24 px hit areas at the specified coordinates; and `js/game/cabinet-host.mjs` contains the Forecourt/Return Channel map above, dispatches to existing hotspot/panel handlers, updates per-scene names and hides/disables the bank outside an active game CRT scene, during maintenance, or while an archive record is open. The bank is present by source; its visitor access path is `index.html` → PHOTO → canonical `photo-02` → FOLLOW RETURN TRACE → active CRT scene. Its children are `#game-action-1`–`#game-action-8` with `data-game-control` values from `button_1` through `button_8`. Automated host coverage exists in `tests/cabinet-host-interaction.test.mjs` and `tests/game-action-bank-handoff.test.mjs`. The owner-corrected SVG pictograms and removal of the visible microtext are **not yet present in the inspected markup/stylesheet**; the current CSS still styles a 6 px text legend, and the current accessible names use the generic pattern `Game action button N: LABEL` rather than the full action names above. Source presence and automated tests do not establish real-browser visual, keyboard or touch acceptance.
 
 ## 6. COIN, HOME and MEMORY / PICK UP
 
@@ -161,13 +195,13 @@ In ordinary archive mode the game-action bank is inactive and must not intercept
 
 The original `#coin-button` and its machine-owned accepted-credit handler remain in force. COIN is not game currency, a quest key, access token, paywall, randomizer or progression gate. Cabinet Forecourt has no coin condition. Credits remain archive credits; game progress, object pickup and notebook entries never consume them, alter catalogue stock or create purchase receipts.
 
-### HOME — safe return to stable Forecourt
+### HOME — exit game mode to ordinary JIHANKI home
 
-While game mode is active, the existing physical HOME control calls the Systems API `engine.returnToStart()`. It returns the CRT to `cabinet-forecourt`, keeps game mode active, and preserves inventory, notebook entries, quest progress, flags and visited-scene history.
+While game mode is active, physical `#home-button` calls the existing machine API `JIHANKI_MACHINE.exitGameMode()`, which applies `EXIT_GAME_MODE` and lets the machine-owned renderer restore the normal JIHANKI home (MEMORY MAP, COLLECTION, SOUND LAB, SEARCH, SOUND and CHRONOLOGY). The game host closes only its transient presentation state; the game engine save, inventory, notebook entries, quest progress, flags and visited-scene history remain intact.
 
-HOME is not a reset and is not an exit from the game presentation. It does not navigate, reload the page, clear the save or invoke the ordinary archive-home transition. The original machine HOME behaviour remains unchanged outside game mode.
+Physical HOME is not a reset, a shortcut to the Forecourt, or an engine scene-navigation action. It must not call `engine.returnToStart()`, reload the page or clear game data. If the machine rejects the transition because an archive transaction is busy, the visitor receives an explicit message and can retry after completing or cancelling that transaction. Outside game mode, the original machine HOME behaviour remains unchanged.
 
-The in-CRT `channel-return` hotspot is a local scene transition from Return Channel to Forecourt. It preserves progress. Physical HOME remains the reliable global return from any game state or active archive subview.
+The in-CRT `channel-return` hotspot is a local scene transition from Return Channel to Forecourt. It preserves progress. **BACK TO TRACE** restores the saved game scene after temporary archive browsing while game mode remains active. When a record dialog is open, Escape first belongs to the record viewer; a subsequent Escape in the active game scene may use the same game-mode exit as physical HOME.
 
 ### MEMORY / PICK UP — physical transfer, Pocket access and transaction priority
 
@@ -263,9 +297,21 @@ The object supplies a physical pattern; the relay gives it a second reference; t
 | The Three Marks | Fictional | Optional quest state in the game engine. |
 | Visitor-authored field impression | Interpretive | Browser-local game notebook; never merged into the shared archive. |
 
-The Systems engine adds quest `completionText` to its game-local notebook as a discovery note with the quest's truth layer. The Return-Channel Rubbing is a separate game inventory reward. The NOTES archive may expose GAME FIELD NOTEBOOK as a distinct in-CRT subsection, without replacing canonical Notes.
+The Systems engine adds quest `completionText` to its game-local notebook as a discovery note with the quest's truth layer. The Return-Channel Rubbing is a separate game inventory reward. The machine NOTES archive must not absorb game impressions as canonical Notes. The game-only Field Notebook remains a separate game-state surface.
 
 The game notebook is not the purchase-receipt printer. A receipt is created only by the original accepted archive transaction. Do not issue a receipt code, transaction event or archive collection entry for a fictional discovery.
+
+### CRT summary versus existing machine window — JH-UI-001-C4 design handoff
+
+Keep the CRT scene itself short and operational. The machine already owns the larger `#artifact` system window; do not add a game-specific modal or duplicate archive/system renderer.
+
+| Game panel | Compact CRT responsibility | Longer content / operation surface | Entry and return context |
+| --- | --- | --- | --- |
+| Pocket | Item count and a short list/preview of retrieved game objects. | Full descriptions or a longer inventory view may use the existing `#artifact` system window with a game-owned content renderer; never use Collection/Museum for game inventory. | Physical MEMORY / PICK UP opens Pocket in Return Channel; button 7 opens it in either game scene. Closing returns to the exact prior scene and control. |
+| Field Notebook | Recent discovery count and a short preview; keep the interpretive truth layer visible. | Full history and, **only if JH-OWN-001 approves Field Impression**, the text composer may use the existing `#artifact` window for a readable writing surface. Never use canonical Notes. | Button 8 opens the Notebook. Closing restores the exact game scene/panel; it is not HOME and does not exit game mode. |
+| Save / Status | Compact save/read-only/session-only status and a short explanation of what is stored. | Import, export and reset controls with confirmation belong in the existing `#artifact` window when they need more space; no second modal. | Button 6 opens Status. Closing returns to the exact game scene/panel and focus source. |
+
+This is the Game Designer's interaction/content placement contract for JH-UI-001-C4. The current host still renders all three as full CRT panels; moving long-form content to `#artifact` is not implemented or verified in this source snapshot. The Web Developer must record the owner/API, open/close behavior, state context and focus restoration before moving any panel, then coordinate with existing machine-window owners. Use `openSystemPanel()` for system-window integration and `openItem()` only for genuine canonical archive records. Existing machine windows must close back to the exact prior game scene/panel without altering save state.
 
 Satyam 1 remains outside this vertical slice. Do not substitute it for `photo-02` or merge its documentary trace into the fictional Return Channel.
 
@@ -307,17 +353,17 @@ Carbon Slip retrieval may play the existing `takeOff` + `pickupClose` sequence o
 2. Keep the original cabinet artwork, eight physical selectors, COIN, HOME and MEMORY / PICK UP present.
 3. Preserve original selector labels, category data and machine-owned handlers in both game and archive mode. When a category occupies the CRT, provide BACK TO TRACE; do not intercept `.product` clicks.
 4. Keep entry contextual: PHOTO → canonical `photo-02` record → FOLLOW RETURN TRACE.
-5. In game mode, route HOME to `engine.returnToStart()` and render the Forecourt CRT while preserving game mode and saved progress. Outside game mode, preserve the original machine HOME path.
+5. In game mode, route physical HOME to `JIHANKI_MACHINE.exitGameMode()` / `EXIT_GAME_MODE`; restore ordinary JIHANKI home and preserve the game save. Keep BACK TO TRACE as the separate return from archive views to the saved game scene.
 6. In Return Channel, physical MEMORY / PICK UP opens the game Pocket and must not call archive `dispense()`.
 7. In Forecourt, physical MEMORY / PICK UP collects only a pending Carbon Slip. If already held, stop the event from reaching archive dispense and show an already-held status.
 8. If an archive purchase is pending, yield the click to the original archive transaction handler. In ordinary/archive view or maintenance, preserve the original dispense/service handlers. Never interfere with the maintenance `pointerdown` hold.
 9. Keep COIN on its original machine-owned credit handler; it is not game currency.
 10. Keep the Pocket, Field Notebook, archive collection, purchase receipts and maintenance state logically separate.
 11. Keep one shared `window.JIHANKI_AUDIO`; do not add a game-only sound or mute system.
-12. Translate `css/layout/jihanki_layout.css` into valid rules in the Web-owned stylesheet; do not link the measurement export as-is.
-13. Implement the separate eight-button bank at the exact positions and sizes in §2. Keep it distinct from the eight `.product` archive selectors and from COIN/HOME/MEMORY.
-14. Wire `button_1`–`button_8` to the Forecourt/Return Channel map in §5. Reuse existing engine hotspot/panel actions, update visible and accessible labels per scene, and keep the bank inactive outside game mode.
-15. Add automated host tests for all eight new controls in both scenes, panel return, focus, and the invariant that they never change archive category, credits, receipts, stock or maintenance behaviour.
+12. Keep `css/layout/jihanki_layout.css` as a measurement reference only; the current live hit areas are rendered through `css/game-action-buttons.css` and the existing `#viewport` scale.
+13. Preserve the current `#game-action-buttons` bank and eight `#game-action-1`–`#game-action-8` elements, separate from the eight tall `.product` archive selectors and the COIN/HOME/MEMORY controls.
+14. Replace the current visible microtext labels with the owner-approved transparent SVG pictograms specified in §5. Keep complete action names in each native `aria-label` and `title`; use `aria-hidden="true"` and `focusable="false"` on each inline SVG. Preserve the shared scene mapping and dispatch to the same hotspot/panel paths.
+15. Keep the bank hidden, `aria-hidden` and disabled outside active game mode, outside the two supported CRT scene states, during maintenance and while an archive record is open. Verify all eight controls in both scenes and confirm the original selectors, transactions, pickup and maintenance remain unaffected.
 16. Use the existing 904 × 1656 `#viewport` and `--scale` logic. Do not introduce a separate responsive coordinate system.
 
 ### Systems Engineer — game-state API
@@ -325,7 +371,7 @@ Carbon Slip retrieval may play the existing `takeOff` + `pickupClose` sequence o
 1. Preserve the public engine API and stable scene/object/quest/action IDs.
 2. Keep game inventory, notebook, quest state and save keys isolated from credits, archive collection, receipts, stock and machine view state.
 3. Keep `pickup-tray` dispatchable through `performAction("pickup-tray")`; repeated calls must not duplicate the object.
-4. Ensure `returnToStart()` returns to `cabinet-forecourt` without resetting progress or saved game state.
+4. Keep engine scene navigation and machine-mode lifecycle separate. The Return Channel's `channel-return` hotspot returns to Forecourt as an in-game scene transition. Physical HOME is owned by the machine host and must call `JIHANKI_MACHINE.exitGameMode()`; it must not be wired to `returnToStart()`.
 
 ### Sound Designer — shared machine audio
 
@@ -338,11 +384,11 @@ Carbon Slip retrieval may play the existing `takeOff` + `pickupClose` sequence o
 
 1. Treat any separate playable page, iframe or full-page game shell as P0.
 2. Verify the cabinet remains visible and functional throughout game scenes and archive views.
-3. Verify the eight original selector categories, BACK TO TRACE, contextual PHOTO entry, HOME, COIN and MEMORY / PICK UP.
+3. Verify the eight original selector categories, BACK TO TRACE, contextual PHOTO entry, HOME-to-normal-home exit, COIN and MEMORY / PICK UP.
 4. Verify pending archive purchases complete through the original machine handler before game delivery; maintenance long-hold remains available.
 5. Verify game object pickup does not change credits, stock, purchase receipts or canonical archive collections.
 6. Verify muted Listen progression, notebook separation, keyboard, touch and reduced motion.
-7. Once implemented, verify all eight new physical controls in both scenes and confirm that the original eight archive selectors continue to work independently.
+7. The eight-button bank now exists in source and has host-test coverage. Independently verify all eight pictograms, full accessible names, both scene mappings, responsive geometry, touch/keyboard focus and parity with in-CRT actions; record screenshots and device/browser details.
 
 ## 13. Design acceptance checklist
 
@@ -352,27 +398,25 @@ Carbon Slip retrieval may play the existing `takeOff` + `pickupClose` sequence o
 - [x] Archive categories opened during game mode have a BACK TO TRACE path to the saved game scene.
 - [x] Game entry is contextual to canonical PHOTO `photo-02` and FOLLOW RETURN TRACE.
 - [x] COIN remains the original archive-credit input and never gates game progress.
-- [x] HOME calls `engine.returnToStart()`, returning to Forecourt while game mode and progress remain intact.
+- [x] Physical HOME exits game mode to ordinary JIHANKI home via `JIHANKI_MACHINE.exitGameMode()`; game save is preserved. BACK TO TRACE remains the local in-mode return.
 - [x] MEMORY / PICK UP retrieves the Carbon Slip only when pending, opens Pocket in Return Channel, and respects archive transaction/maintenance priority.
 - [x] Documentary, fictional and interpretive material remain distinct.
 - [x] The optional Three Marks quest retains its three deterministic conditions and written Listen equivalent.
 - [x] The Field Notebook and game reward remain separate from purchase receipts and canonical archive collections.
 - [x] The supplied layout geometry and responsive scale contract are documented.
 - [x] The eight additional game-action buttons have a complete Forecourt/Return Channel mapping separate from archive selectors.
-- [ ] The eight additional physical buttons are implemented in HTML/CSS and covered by browser/automation tests.
+- [x] The eight additional physical buttons exist in the current HTML/CSS/host source, with per-scene dispatch and automated host-test coverage.
+- [ ] The owner-corrected SVG pictograms replace visible microtext, with complete accessible names/titles.
+- [ ] A real-browser desktop/mobile session verifies control visibility, icons, focus, touch targets and action parity.
 - [ ] A real-browser session verifies in-CRT navigation, BACK TO TRACE, HOME, pickup arbitration and archive regression.
 - [ ] An unfamiliar-player session verifies discoverability and the 5–10-minute pacing target.
 
 **Design handoff:** This document defines the player experience and content contract. It does not certify browser/device acceptance or an unfamiliar-player session.
 
 
-## 12. Owner correction — normal home, game mode and physical HOME (1 December 2026)
+## Owner-correction reference
 
-The normal JIHANKI home is the screen containing MEMORY MAP, COLLECTION, SOUND LAB, SEARCH, SOUND / ON-OFF and CHRONOLOGY. Cabinet Forecourt is an optional mode entered contextually from the archive; it is not the application home or a replacement title screen.
-
-Physical HOME exits game mode to the normal JIHANKI home through JIHANKI_MACHINE.exitGameMode(). It preserves the game save and must not call the engine's returnToStart(). BACK TO TRACE remains the local return to the saved game scene after archive browsing. First load continues to show the original normal home.
-
-The small round game controls should use transparent icon overlays with short inline SVG pictograms, not text printed over the physical circles. The game CRT must reuse the existing JIHANKI palette/type system and be composed for the real 549.18 × 431.25 logical screen. See the owner-approved [JH-UI-001 corrective brief](../implementation/owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md) for exact milestones and acceptance criteria.
+The current owner-level HOME lifecycle, action-bank pictogram, CRT visual-system and window-reuse requirements are recorded in [JH-UI-001](../implementation/owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md). They supersede any earlier wording in this document. The corresponding game-design contract is consolidated in §§1, 3, 5, 6 and 9 above. In source, the physical HOME handler now calls `JIHANKI_MACHINE.exitGameMode()` and the engine save remains intact; the action-bank pictograms, JIHANKI palette/type consolidation and shared window-reuse corrections remain implementation/verification work for their assigned owners. Do not close the original correction items from this design update.
 
 
 ## Owner-correction briefs — current owner decisions and verification
