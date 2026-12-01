@@ -2,121 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101412">
-  <meta name="description" content="Cabinet Forecourt — a small playable JIHANKI machine-world passage.">
-  <title>Cabinet Forecourt — JIHANKI</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Zen+Antique&display=swap">
-  <link rel="stylesheet" href="./css/game.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="refresh" content="0; url=./index.html">
+  <title>JIHANKI — returning to the cabinet</title>
+  <script>window.location.replace("./index.html");</script>
 </head>
-<body class="game-page">
-  <main class="game-shell" id="game-shell">
-    <header class="game-header">
-      <a class="header-back" href="./index.html" aria-label="Return to the JIHANKI archive">← JIHANKI</a>
-      <div class="header-title">
-        <span class="header-kicker">自販機 / MACHINE-WORLD STUDY 01</span>
-        <strong>CABINET FORECOURT</strong>
-      </div>
-      <div class="header-controls" aria-label="Game settings">
-        <button type="button" id="mute-toggle" aria-pressed="false">SOUND / ON</button>
-        <button type="button" id="motion-toggle" aria-pressed="false">MOTION / ON</button>
-      </div>
-    </header>
-
-    <section class="start-screen" id="start-screen" aria-labelledby="start-title">
-      <div class="start-mark">JHK / 001</div>
-      <p class="start-kicker">A SHORT EXPLORATION</p>
-      <h1 id="start-title">The machine is already a place.</h1>
-      <p class="start-copy">A roadside cabinet. The light reaches a little further than the glass. There is no score and no deadline.</p>
-      <button type="button" class="primary-action" id="begin-game">ENTER FORECOURT <span>↗</span></button>
-      <p class="start-note">No score. No deadline. You can always return to the cabinet.</p>
-    </section>
-
-    <section class="game-interface" id="game-interface" hidden>
-      <div class="world-heading">
-        <div>
-          <div class="world-index" id="scene-subtitle">SURFACE / ROADSIDE</div>
-          <h1 id="scene-title">Cabinet Forecourt</h1>
-          <p id="scene-description"></p>
-        </div>
-        <div class="world-actions">
-          <button type="button" id="return-cabinet" class="return-action">RETURN TO CABINET</button>
-          <button type="button" id="wait-action" class="quiet-action">WAIT A MOMENT</button>
-        </div>
-      </div>
-
-      <section class="scene-stage" id="scene-stage" aria-label="Explorable machine space">
-        <div class="scene-art" id="scene-art" aria-hidden="true"></div>
-        <div class="hotspot-layer" id="hotspot-layer"></div>
-        <div class="stage-corner stage-corner-top">JHK / LOCAL CIRCUIT</div>
-        <div class="stage-corner stage-corner-bottom" id="scene-layer-label">SURFACE</div>
-      </section>
-
-      <div class="under-stage">
-        <section class="machine-status">
-          <div class="status-heading"><span class="status-led"></span> MACHINE RESPONSE</div>
-          <p id="interaction-message" role="status" aria-live="polite">The cabinet is quiet. Look around.</p>
-          <p class="keyboard-hint">MOVE FOCUS: ARROWS / WASD · INSPECT: ENTER · CLOSE / RETURN: ESC</p>
-        </section>
-        <section class="trace-status" id="trace-status" aria-live="polite">
-          <div class="status-heading">OPTIONAL TRACE</div>
-          <div id="quest-status">No task is required here.</div>
-        </section>
-      </div>
-
-      <nav class="utility-row" aria-label="Personal game tools">
-        <button type="button" id="inventory-toggle">POCKET / INVENTORY <span id="inventory-count">0</span></button>
-        <button type="button" id="notebook-toggle">FIELD NOTEBOOK <span id="notebook-count">0</span></button>
-        <button type="button" id="export-save">EXPORT SAVE</button>
-        <button type="button" id="import-save">IMPORT SAVE</button>
-        <button type="button" id="reset-save">RESET THIS GAME</button>
-        <input type="file" id="import-file" accept="application/json,.json" hidden>
-      </nav>
-
-      <section class="side-panel" id="inventory-panel" hidden aria-labelledby="inventory-title">
-        <div class="panel-heading">
-          <div><span class="panel-kicker">CARRIED OBJECTS</span><h2 id="inventory-title">Pocket</h2></div>
-          <button type="button" data-close-panel aria-label="Close inventory">CLOSE ×</button>
-        </div>
-        <div id="inventory-list" class="panel-list"></div>
-      </section>
-
-      <section class="side-panel" id="notebook-panel" hidden aria-labelledby="notebook-title">
-        <div class="panel-heading">
-          <div><span class="panel-kicker">LOCAL / THIS BROWSER</span><h2 id="notebook-title">Field notebook</h2></div>
-          <button type="button" data-close-panel aria-label="Close notebook">CLOSE ×</button>
-        </div>
-        <div id="notebook-list" class="notebook-list"></div>
-        <form id="field-note-form" class="field-note-form">
-          <label for="field-note">Record an impression (up to 500 characters)</label>
-          <textarea id="field-note" name="note" rows="3" maxlength="500" placeholder="A detail you want to remember..."></textarea>
-          <button type="submit">ADD FIELD IMPRESSION</button>
-          <p class="truth-note">Your note is interpretive and stays in this browser. It does not change the archive.</p>
-        </form>
-      </section>
-    </section>
-
-    <footer class="game-footer">
-      <span>JIHANKI / CABINET FORECOURT</span>
-      <span>LOCAL SAVE · NO ACCOUNT · NO SERVER SYNC</span>
-    </footer>
-  </main>
-
-  <div class="record-overlay" id="record-overlay" hidden>
-    <section class="record-card" role="dialog" aria-modal="true" aria-labelledby="record-title">
-      <div class="record-panel-head">
-        <span>DOCUMENTARY / SOURCE RECORD</span>
-        <button type="button" id="record-close" aria-label="Close archive record">CLOSE ×</button>
-      </div>
-      <div class="record-panel-body" id="record-panel-body"></div>
-    </section>
-  </div>
-
-  <script src="./data/archive.js"></script>
-  <script src="./js/events.js"></script>
-  <script src="./js/audio.js"></script>
-  <script type="module" src="./js/game/app.mjs"></script>
+<body>
+  <p>JIHANKI is experienced through the original vending-machine interface.</p>
+  <p><a href="./index.html">Return to the JIHANKI cabinet</a></p>
 </body>
 </html>
