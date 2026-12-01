@@ -218,3 +218,44 @@ This roadmap translates the artistic direction into stages. It is not a commitme
 Start with M0 and M1 together as documentation and baseline work, then do M2 before major new interaction work. M3 should shape the network experience. M4 and M5 can then build on actual visitor paths. M6 should run alongside these stages when new evidence or recollections become available. M7 should occur before M8, not after the project is considered finished.
 
 Milestones describe outcomes, not dates. The sequence can change when a discovery or source-material opportunity justifies it.
+
+
+## Liminal experience layer — cross-milestone design constraints
+
+The liminal art-game direction is not a separate milestone or a request to rebuild the site as a 3D dream world. It is a quality to develop across M2–M7.
+
+### M2 — Mobile readability as atmosphere
+
+A quiet or uncanny presentation still needs readable text, stable controls and clear navigation. Avoid using tiny type, low contrast, visual noise or hidden controls as substitutes for mystery. Motion and audio must be optional or accessible, and the core experience must remain usable when they are disabled.
+
+### M3 — Authored transitions
+
+Treat a relationship as a possible transition between fragments, not merely a metadata link. Prototype a small number of carefully composed transitions with different reasons for following them: same event, recurring place/object, sound or visual correspondence, later artwork, and companion recollection. Keep each reason legible.
+
+### M4 — Dream chart / visitor path
+
+Explore a personal path view inspired by dream charts and flashback systems: it should show the records actually encountered, the sequence in which they were opened and meaningful returns. The visitor must be able to revisit an earlier fragment. Do not invent psychological scores, rankings or interpretations of the visitor.
+
+### M5 — Coherent machine behaviour
+
+Treat the vending machine as a system with a small vocabulary of states and responses. New states should be triggered by documented visitor actions or meaningful archive conditions. Begin with subtle changes to messages, labels, receipts or available contextual links before considering more elaborate rooms or effects.
+
+### M6 — Material-grounded liminality
+
+Prioritise photographs, recordings and recollections that already contain transitional or ambiguous qualities: roads, tunnels, bridges, roadside stops, empty interiors, night scenes, repeated locations and sounds recorded outside the frame. Do not manufacture missing context. Use owner recollection to clarify why a fragment matters.
+
+### M7 — Test atmosphere separately from usability
+
+Ask playtesters what felt strange, familiar, inviting, confusing or arbitrary. Observe whether they can still navigate and understand the machine. Mystery is successful when it creates curiosity; it is not successful when people cannot find the close button or understand what an action does.
+
+### Prototype gate
+
+Before implementing a new liminal mechanic, demonstrate it with existing archive records and answer:
+- What real material does it use?
+- What makes the transition or change meaningful?
+- What does the visitor do?
+- What does the machine or archive change?
+- What stays factually unchanged?
+- How does the visitor return?
+- How does it behave on a phone and with sound/motion disabled?
+- Why is this better than a straightforward link or caption?
