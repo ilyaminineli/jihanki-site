@@ -2,8 +2,8 @@
 
 **Role:** QA Engineer  
 **Target branch:** `docs/art-game-direction-and-milestones`  
-**Branch head before this handoff update:** `b457f9cca73ec67e863ff516539f36a841a8139f`  
-**Branch comparison:** 110 commits ahead, 2 behind `main`  
+**Branch head before this handoff update:** `cb339986aaa3769cf64f2d792fb3f49d1cecc02c`  
+**Branch comparison:** 112 commits ahead, 2 behind `main`  
 **PR #18:** open, draft, unmerged  
 **Canonical player application:** `index.html`  
 **Game CRT surface:** `#screen-content`  
@@ -13,7 +13,7 @@
 
 The owner correction is reflected in the current source and QA contract: JIHANKI remains one application hosted by the original vending-machine cabinet. The game renderer mounts inside the original CRT. The former separate `game.html` page is now a compatibility redirect to `index.html`, not a playable destination; it is not embedded in an iframe or presented through a second shell.
 
-The latest completed QA baseline is run **#73**, ID `46678544875`, commit `28eba61cffd89e9d4313df5b90b5bd3b55377489`:
+The latest QA-tested source snapshot is commit `28eba61cffd89e9d4313df5b90b5bd3b55377489`; later commits through this handoff update changed QA documentation only. The latest completed QA baseline is run **#73**, ID `46678544875`, commit `28eba61cffd89e9d4313df5b90b5bd3b55377489`:
 
 - 76 tests total
 - 76 passed
@@ -23,9 +23,12 @@ The latest completed QA baseline is run **#73**, ID `46678544875`, commit `28eba
 
 Archive validation:
 - Run #1262, ID `46678544909`, commit `28eba61cffd89e9d4313df5b90b5bd3b55377489`: success.
-- Run #1263, ID `46678775878`, branch head `b457f9cca73ec67e863ff516539f36a841a8139f`: success.
+- Run #1263, ID `46678775878`, branch head `5b19b7aedb6b89f143e95e90611fd42f5598f386`: success.
+- Run #1264, ID `46679074183`, commit `b457f9cca73ec67e863ff516539f36a841a8139f`: success.
+- Run #1265, ID `46679214767`, commit `6d390fa3a77f2e8de20be5b6b47b6b0cf7ec5c4e`: success.
+- Run #1266, ID `46679505609`, commit `cb339986aaa3769cf64f2d792fb3f49d1cecc02c`: success.
 
-The change after the QA baseline run was documentation-only; runtime files and QA test source remained unchanged. The archive validator also passed on the newer documentation head.
+The change after QA baseline run #73 was documentation-only; runtime files and QA test source remained unchanged. Archive validation passed again on the current handoff/documentation head.
 
 **This is an automated/source-level pass. It is not evidence of real-browser visual, touch, screen-reader, audio-device or unfamiliar-player success.**
 
