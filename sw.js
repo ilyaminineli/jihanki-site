@@ -1,17 +1,17 @@
 // Bump both cache namespaces when the app shell changes so existing visitors do not
 // receive stale runtime assets after the next service-worker update.
-const SHELL_CACHE = "jihanki-shell-v61";
-const RUNTIME_CACHE = "jihanki-runtime-v61";
+const SHELL_CACHE = "jihanki-shell-v62";
+const RUNTIME_CACHE = "jihanki-runtime-v62";
 const SHELL = [
-  "./", "./index.html", "./game.html", "./css/machine-shell.css", "./assets/jihanki_main.png", "./media/photo/link_preview.png", "./assets/placeholder.png", "./css/archive-system.css", "./css/jihanki-analog.css", "./css/media-record.css", "./css/collection.css", "./css/chronology.css", "./css/memory-map.css", "./css/sound-lab.css", "./css/aokigahara.css",
+  "./", "./index.html", "./css/machine-shell.css", "./assets/jihanki_main.png", "./media/photo/link_preview.png", "./assets/placeholder.png", "./css/archive-system.css", "./css/jihanki-analog.css", "./css/media-record.css", "./css/collection.css", "./css/chronology.css", "./css/memory-map.css", "./css/sound-lab.css", "./css/aokigahara.css",
   "./data/archive.js", "./data/documents.json", "./js/archive-documents.js", "./js/categories.js", "./js/events.js", "./js/inventory.js", "./js/relationships.js",
   "./js/geography.js", "./js/temporal.js", "./js/receipts.js", "./js/collection.js", "./js/museum.js", "./js/audio.js",
   "./js/markdown.js", "./js/maintenance.js", "./js/anomalies.js", "./js/video.js", "./js/media-record.js", "./js/personality.js",
   "./js/discovery.js", "./js/map.js", "./js/field-impressions.js", "./js/memory-traces.js", "./js/quiet-signals.js", "./assets/maps/japan-prefectures.svg", "./js/soundscape.js", "./js/listening-room.js", "./js/interaction-model.js", "./js/machine.js",
-  "./js/game/entry.mjs", "./js/game/core.mjs", "./js/game/save.mjs", "./js/game/app.mjs", "./data/game/world.json", "./data/game/schemas.json",
+  "./js/game-conditions.js", "./js/game-state.js", "./js/game-save.js", "./js/game-engine.js", "./js/game/cabinet-host.mjs", "./data/game/world.json", "./data/game/schemas.json",
   "./media/photo/photos_from_japan/taki_photos (24).png", "./media/sound/jihanki-sfx/jihanki-music-loop.opus",
   "./media/sound/jihanki-sfx/button-sound.opus", "./media/sound/jihanki-sfx/additional/take_off.opus", "./media/sound/jihanki-sfx/additional/pickup_close.opus",
-  "./css/modular-style.css", "./css/forecourt-entry.css", "./css/game.css",
+  "./css/modular-style.css", "./css/crt-game.css",
   "./css/machine-screen.css",
   "./css/artifact.css",
 ];
