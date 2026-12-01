@@ -5,7 +5,7 @@
 **Locked branch:** `game-design` only
 **Starting HEAD for this QA work:** `17d68c26de2f6939cee038913d96bfb8a6d4dc58`
 **JH-QA-002 commits:** `3c4fe3f3d9de8a99c083e0b18485d96c7a1a6905` (replace legacy paths) and `005d6724c2e3d243a48192b6630d35d6ba3bc7c8` (deduplicate to one glob per event)
-**Latest inspected HEAD before this handoff update:** `9a44601dbe87ef79fdb131be41d7e90dd236ff04`
+**Latest inspected HEAD before this handoff update:** `dd73c76bd3fe4e9d7c854f5eac008f4ab2a61c0c`
 **Canonical player-facing application:** `index.html`; gameplay CRT: `#screen-content`
 **Local checkout:** unavailable; only remote GitHub inspection and explicitly branch-targeted file updates were possible.
 **PR context:** PR #18 is reported by the current repository connector as closed and unmerged, with a head branch other than `game-design`. The older Work Board and previous handoff still say open/draft; that shared-board discrepancy belongs to the Integration Coordinator.
@@ -24,6 +24,7 @@
 - `a16c40d77d9a5bd3a430b1be40f3c30af8094675` — added QA interaction-harness cases for maintenance ownership, pending-transaction rejection, accepted HOME exit, action-bank hiding, preserved save, contextual re-entry and Escape.
 - `17d68c26de2f6939cee038913d96bfb8a6d4dc58` — corrected regular-expression assertions in `tests/machine-host-architecture.test.mjs`.
 - `0eda845286b255b5f7c38c7bdc7cc29168cf9f28` and `9a44601dbe87ef79fdb131be41d7e90dd236ff04` — Sound Designer mapped accepted flagged machine-operation and updated the sound-design handoff to the machine-owned HOME lifecycle. This closes the previously reported source/document mismatch at the sound-map and handoff level; audible playback remains unverified.
+- `dd73c76bd3fe4e9d7c854f5eac008f4ab2a61c0c` — Web Developer updated the originating owner-correction brief to record C1 as IN_PROGRESS and preserve C2–C4 OPEN / C5 BLOCKED.
 - These commits were inspected remotely. Their tests were **not run** during this session.
 
 ### Owner-correction research
@@ -31,7 +32,7 @@
 Reviewed `docs/implementation/owner-correction-briefs/README.md` and the only indexed relevant brief: **JH-UI-001 — Machine Mode, HOME Lifecycle and CRT Integration**.
 
 - Applicable corrections for the integrated HOME/CRT regression scope: C1–C5.
-- The brief's ledger last showed **C1–C4 OPEN** and **C5 BLOCKED**. The Web Developer's C1 source change and new QA assertions are visible in the commits above, but there is no current execution/browser evidence in this session and the original ledger has not been changed. Do not mark C1 or the brief SOLVED from source inspection alone.
+- The latest brief ledger at `dd73c76bd3fe4e9d7c854f5eac008f4ab2a61c0c` records **C1 IN_PROGRESS**, **C2–C4 OPEN**, and **C5 BLOCKED**. C1's source change and regression assertions are recorded, but tests have not been executed and browser/device evidence is absent. Do not mark C1 or the brief SOLVED from source inspection alone.
 - JH-QA-002 is workflow-only; no owner-correction brief applies to that file-path trigger change.
 - No other relevant owner-correction brief was listed in the index at this snapshot.
 
