@@ -10,6 +10,19 @@ This is a test protocol, not a walkthrough. Do not explain the machine-world mod
 
 Start from the repository's root `index.html` and the original JIHANKI cabinet. Do not open or link to `game.html` as a player-facing game destination. Before inviting a tester, confirm that the original cabinet remains visible during every game state, the CRT changes content in place, machine controls remain available, and the complete slice can be played without leaving the JIHANKI application. A separate page, shell or iframe is a P0 failure; stop the session and report it rather than playtesting that build as if it were the intended game. See `JIHANKI_MACHINE_INTEGRATION_CONTRACT.md`.
 
+Before inviting a participant, complete this machine-control audit:
+
+| Physical surface | QA action | Pass condition |
+| --- | --- | --- |
+| Eight product selectors | Count and activate each selector in ordinary archive mode, then repeat in the active game-world state using the Game Designer's approved control mapping. | All eight existing selectors remain present, labelled and operable; game mode does not replace them with a new button bank; each state-specific action is documented and consistent. |
+| Coin control | Operate the existing coin control in archive and game-world states. | It produces only the state-specific response defined in the approved machine-control map; it does not unexpectedly purchase, reset or navigate. |
+| HOME control | Enter an internal machine-world state, then activate HOME using keyboard and touch. | It restores the documented stable cabinet/display state without reloading or navigating away from `index.html`. |
+| Pickup slot | Complete an action that should produce a physical output, then use the existing pickup control. | The expected receipt/object/output is exposed through the existing pickup surface; repeat activation does not duplicate state. |
+| CRT | Enter and leave at least one internal machine-world state. | The CRT content changes in place while the outer cabinet, selectors and machine controls remain visible. |
+| Application location | Observe the browser URL before and after every transition. | The visitor remains in the original JIHANKI application; no `game.html`, iframe or second application is opened. |
+
+Do not invent an action mapping during QA. Use the Game Designer's current approved control specification; where a mapping is missing or ambiguous, record it as a design blocker rather than deciding what the physical control should mean.
+
 ## 1. Build and test record
 
 Complete before each session:
