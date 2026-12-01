@@ -1,4 +1,105 @@
-# JIHANKI — Final QA Stabilization Report
+# JIHANKI — Current QA Report
+
+**Date:** 1 December 2026  
+**Role:** QA Engineer  
+**Status:** **AUTOMATED REGRESSION PASS; INTEGRATED BROWSER ACCEPTANCE PENDING**  
+**Repository:** `ilyaminineli/jihanki-site`  
+**Locked branch:** `game-design` only  
+**QA continuation starting HEAD:** `17d68c26de2f6939cee038913d96bfb8a6d4dc58`  
+**Latest inspected source HEAD before this report update:** `f4df04a0cb84f0d21264531835a75be416b62f02`  
+**Canonical player-facing application:** `index.html`; game host inside `#screen-content`  
+**Local checkout:** unavailable. This pass used remote GitHub source inspection and branch-targeted commits; no local `git status` is claimed.  
+**Release state:** no merge or deployment performed by QA.
+
+## 1. Current QA outcome
+
+The latest completed QA baseline before the current sound-contract assertion update is **run #144**, ID `46731377174`, at `38698bc1e78be6f02122eb7f72fb795c706145aa`: **89 passed, 0 failed, 0 skipped, 0 TODO**. The run includes the compact CRT, pictogram/accessibility and machine-host regression assertions, and was triggered by the workflow commit that added `css/crt-game.css` to the push and pull-request path filters.
+
+Run #143, ID `46731350801`, at `04bdab2c70009bb80099974e4aa22a41aa82f045`, also completed **89/89**. It includes the compact CRT disclosure assertions. These are GitHub Actions runs on Node.js 22 executing `node --test tests/*.test.mjs`; they are automated source/regression evidence, not real-browser or device acceptance.
+
+A subsequent QA commit, `f4df04a0cb84f0d21264531835a75be416b62f02`, adds assertions for the exact Systems event vocabulary and sound-map cue bindings (`object-collected`, `machine-operated`). Its baseline run was **in progress when this report was prepared**. Do not count that commit as tested until its own run completes successfully.
+
+### Archive validator result
+
+Archive validator run `46731351125` at `04bdab2c70009bb80099974e4aa22a41aa82f045` failed in archive/reference integrity after the following earlier stages passed: JavaScript syntax, game-world/game-state validation, and interface hierarchy/shell geometry. Media-manifest validation was skipped because the archive/reference step failed.
+
+The failure reported two unresolved relative documentation links, both outside QA ownership:
+
+- `docs/design/research/LIMINAL_ART_GAME_REFERENCE_STUDY.md:279` points to `../implementation/owner-correction-briefs/README.md`, which does not resolve from `docs/design/research/`.
+- `docs/design/templates/ART_GAME_MECHANIC_DESIGN_TEMPLATE.md:71` points to the same unresolved target from `docs/design/templates/`.
+
+These are Game Designer-owned documentation paths. QA has not edited them. Route the link repairs to the Game Designer and Integration Coordinator; do not treat the archive validator as green while these remain unresolved.
+
+## 2. QA-owned changes in this continuation
+
+| Path | Current QA coverage |
+|---|---|
+| `tests/cabinet-host-interaction.test.mjs` | Verifies the eight icon-only controls in Forecourt and Return Channel: complete native accessible names and title text, decorative non-focusable SVGs, and no microtext. |
+| `tests/game-action-bank-handoff.test.mjs` | Verifies eight icon slots, all 13 glyph templates, all 16 scene-specific accessible names and glyph references, plus compact CRT scene/panel disclosure contracts. |
+| `tests/soundscape-handoff.test.mjs` | Verifies the exact Systems event vocabulary, the object/operation payloads, matching sound-map cues, direct host-result dispatch contract and actual engine source emission. |
+| `.github/workflows/qa-baseline.yml` | Watches `docs/**` and `css/crt-game.css` for both push and pull-request events, as well as existing runtime/test paths. |
+
+Relevant QA commits:
+
+- `b79d3cf771b9b40d6a5519172c391b9de2280452` — glyph inventory, icon slots and accessible-name coverage.
+- `2629337cb5c84a4b538cda6481c485f699158a37` — current icon-only interaction assertions in both scenes.
+- `04bdab2c70009bb80099974e4aa22a41aa82f045` — compact CRT and panel disclosure assertions.
+- `38698bc1e78be6f02122eb7f72fb795c706145aa` — add `css/crt-game.css` to both workflow path-filter groups.
+- `f4df04a0cb84f0d21264531835a75be416b62f02` — assert Systems `object-collected` and `machine-operated` event names and sound-map cue mapping.
+- Earlier workflow docs-path correction: `005d6724c2e3d243a48192b6630d35d6ba3bc7c8`.
+
+## 3. Integrated architecture and controls
+
+The existing JIHANKI cabinet remains the only player-facing application. Gameplay is mounted in `index.html` inside `#screen-content`; the machine remains the persistent frame. The canonical entry path is PHOTO → canonical `photo-02` → FOLLOW RETURN TRACE. QA does not accept a separate playable game page, full-page shell or iframe.
+
+The eight original tall selectors remain archive navigation. The eight additional round controls are a separate game-action bank. Their visual face is now the SVG pictogram only; their complete scene-specific names remain exposed through native button `aria-label` and `title` attributes. Automated source assertions cover all 16 names, the 13-glyph bank, decorative `aria-hidden`/non-focusable SVG properties and the absence of microtext. They do not prove physical touch response, visual clarity or screen-reader quality.
+
+The current scene/panel layout uses a 78px stage, a collapsed READ ORIENTATION disclosure, compact Pocket object rows with INSPECT OBJECT disclosures, two recent Field Notebook entries with collapsible earlier history/composer, and Save/Status scope and tools disclosures. Return controls remain explicit and sticky. The current host keeps these in the CRT because `openSystemPanel()` remains private to `js/machine.js`; the Web host has correctly avoided direct `#artifact` manipulation or a duplicate modal. Existing machine-window reuse remains incomplete pending an approved machine-owned public dialog adapter and its close/return/focus contract.
+
+## 4. Owner-correction status
+
+The owner-correction index was reviewed; the only indexed applicable brief is **JH-UI-001 — Machine Mode, HOME Lifecycle and CRT Integration**. The latest per-item ledger read in this pass records:
+
+| Item | Status | QA interpretation |
+|---|---|---|
+| C1 — HOME lifecycle | IN_PROGRESS | Machine-owned HOME exit and automated assertions exist; browser/re-entry verification remains pending. |
+| C2 — Round-control pictograms | IN_PROGRESS | SVG and accessible-name source/test assertions exist; keyboard, touch, screen-reader and visual checks remain pending. |
+| C3 — CRT visual parity | IN_PROGRESS | Existing monochrome tokens are used; contrast and side-by-side browser checks remain pending. |
+| C4 — Compact CRT and module reuse | IN_PROGRESS | Compact disclosures are in source; public machine-dialog adapter and browser/device checks remain outstanding. |
+| C5 — Integrated acceptance | BLOCKED | Depends on C1–C4 and recorded integrated browser/device evidence. |
+
+No correction is marked SOLVED by QA. The original brief remains the sole resolution ledger; this report does not duplicate or override it.
+
+## 5. Field Impression and sound boundaries
+
+The visitor Field Impression form is now present in the game-local Field Notebook as a collapsed interpretive composer, with a 500-character limit. The current host stores it in the game-owned save/notebook model; it is not canonical Notes and does not mutate archive records, collection, receipts, credits or stock. This is an implementation fact, **not** the project owner's decision to include the feature in the frozen slice. `JH-OWN-001` remains blocked pending an explicit implement/defer decision. QA must not describe the composer as approved scope until that decision is recorded.
+
+The previous sound-map/source mismatch has been reconciled: the accepted flagged machine operation maps to `machine-operated` / one `button` cue; first accepted Carbon Slip pickup maps to `object-collected` / `takeOff` then `pickupClose`. The updated QA sound test verifies those exact names and payloads. Real audible playback, balance, shared mute persistence and the one-shot mute tail still require a real browser/audio device.
+
+## 6. Verification not performed
+
+No real-browser session, representative desktop/mobile viewport capture, physical touch-device pass, screen-reader test, or audible playback audition was available in this QA pass. These remain required before integrated acceptance:
+
+- HOME versus BACK TO TRACE and channel-return behaviour, game-save preservation and re-entry;
+- all 8 pictogram controls in both scenes using pointer/touch and keyboard;
+- responsive CRT layout, readability, clipping, contrast and disclosure operation;
+- native accessible names, focus order/visibility and screen-reader announcements;
+- archive selector, COIN, MEMORY / PICK UP, purchase and maintenance arbitration;
+- persistence, reload, offline/service-worker behaviour, storage errors and reset isolation;
+- mute persistence, accepted/rejected cue dispatch, and in-progress one-shot behaviour;
+- unfamiliar-player 5–10-minute discoverability and pacing.
+
+## 7. Branch and coordination boundary
+
+All QA writes in this continuation explicitly targeted `game-design`. No other branch was created or written; no merge, deployment, force-push, reset or history rewrite was performed. QA-owned edits were confined to `tests/`, `.github/workflows/qa-baseline.yml`, this report, the playtest guide and the QA role handoff.
+
+PR #18 is currently reported by the repository connector as **closed, unmerged**. Older Work Board and handoff entries still say open/draft; that contradiction is coordinator-owned. The Work Board also still contains stale QA task descriptions for the old doc-path filters and the earlier baseline. QA did not edit the Work Board, Feature Registry, owner-correction index or owner-correction ledger.
+
+**QA conclusion:** the latest completed integrated baseline is 89/89 at `38698bc1`; the newer sound-contract assertion commit is awaiting its own CI result. Automated regression coverage is substantially updated, but browser/device acceptance remains outstanding. This is not an overall game release approval.
+
+---
+
+## Historical QA stabilization snapshot — superseded by the current status
 
 **Date:** 1 December 2026  
 **Role:** QA Engineer  
