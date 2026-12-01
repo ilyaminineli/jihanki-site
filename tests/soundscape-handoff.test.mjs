@@ -206,6 +206,72 @@ test("shared machine audio module exposes soundscape APIs, profiles and existing
 });
 
 
+test("shared mute stops active one-shots and permanently cancels a queued pickup sequence", async () => {
+  FakeAudio.instances = [];
+  const document = fakeDocument();
+  const events = [];
+  const window = {
+    setInterval() { return 1; },
+    setTimeout() { return 1; },
+    JIHANKI_EVENTS: { record(type, detail) { events.push({ type, detail }); } }
+  };
+  const harness = createBrowserHarness({
+    window,
+    globals: { Audio: FakeAudio, document }
+  });
+  await harness.load("js/audio.js");
+
+  const audio = harness.window.JIHANKI_AUDIO;
+  assert.ok(audio);
+  const loop = FakeAudio.instances[0];
+  assert.equal(loop.loop, true);
+
+  audio.sfx("button");
+  const buttonCue = FakeAudio.instances.at(-1);
+  audio.eventCue("coinDrop");
+  const eventCue = FakeAudio.instances.at(-1);
+  audio.eventSequence(["takeOff", "pickupClose"]);
+  const pickupCue = FakeAudio.instances.at(-1);
+
+  assert.match(buttonCue.src, /button-sound\.opus$/);
+  assert.match(eventCue.src, /coin_drop\.opus$/);
+  assert.match(pickupCue.src, /take_off\.opus$/);
+  for (const cue of [buttonCue, eventCue, pickupCue]) {
+    assert.equal(cue.paused, false, "each one-shot should be active before mute");
+  }
+
+  const instanceCountAtMute = FakeAudio.instances.length;
+  audio.toggleMute(true);
+  assert.equal(audio.isMuted(), true);
+  assert.equal(loop.muted, true);
+  for (const cue of [buttonCue, eventCue, pickupCue]) {
+    assert.equal(cue.paused, true, "shared mute must stop every active one-shot");
+    assert.equal(cue.currentTime, 0, "stopped one-shots must be rewound");
+  }
+  assert.equal(FakeAudio.instances.length, instanceCountAtMute,
+    "enabling mute must not construct replacement audio objects");
+
+  // Unmute before the first pickup cue's normal ended event. Its old queue must
+  // remain cancelled rather than advancing to pickupClose after sound is restored.
+  audio.toggleMute(false);
+  assert.equal(audio.isMuted(), false);
+  assert.equal(loop.muted, false);
+  pickupCue.emit("ended");
+  assert.equal(FakeAudio.instances.length, instanceCountAtMute,
+    "unmuting must not resume a sequence invalidated by the mute transition");
+
+  const countBeforeMutedCalls = FakeAudio.instances.length;
+  audio.toggleMute(true);
+  audio.sfx("button");
+  audio.eventCue("coinDrop");
+  audio.eventSequence(["takeOff", "pickupClose"]);
+  assert.equal(FakeAudio.instances.length, countBeforeMutedCalls,
+    "new one-shots and sequences must remain blocked while muted");
+
+  assert.ok(events.some(event => event.type === "ambient-muted"));
+  assert.ok(events.some(event => event.type === "ambient-unmuted"));
+});
+
 test("cabinet host emits exactly one button cue only for accepted flagged operate hotspots", async () => {
   const hostSource = await readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8");
   const start = hostSource.indexOf("function performHotspot(spotId) {");
