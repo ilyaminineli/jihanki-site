@@ -8,8 +8,9 @@
 **Repository:** `ilyaminineli/jihanki-site`  
 **Locked write branch:** `game-design` only  
 **Starting HEAD inspected in this continuation:** `33c7c47083404e4d5de615c0000f1ce250e566f6`  
-**Latest shared HEAD inspected before this handoff update:** `353abb51a049d34a3fdee2bcfab45b759f64fad3`  
-**Latest Web runtime/CSS implementation commit:** `a3edfe6a306382b5ac39a13a0956ee9ac3c43e87`  
+**Latest shared HEAD inspected before this handoff update:** `5023fc10a98aa2df71a713225d181dd4d066be6c`  
+**Latest Web runtime commit:** `e1c622a3d6c5d1bfeb7c7a1332b13ccd083ad291`  
+**Latest Web CRT stylesheet commit:** `80ea6391e1edec150fb6e8aa514395c7de10f6b9`  
 **Local checkout:** unavailable. Remote GitHub source/branch operations only; no local working-tree status is claimed.
 
 ### 1. Responsibility and owner-correction review
@@ -22,10 +23,27 @@ Current ledger state in JH-UI-001:
 - **C1 — IN_PROGRESS:** machine-owned HOME exit is implemented and regression assertions exist. GitHub Actions run `46724567855` at commit `9a44601dbe87ef79fdb131be41d7e90dd236ff04` completed with 87 passed, 0 failed, 0 skipped, 0 TODO; real-browser/device verification remains outstanding.
 - **C2 — IN_PROGRESS:** approved inline SVG pictograms and full scene-specific accessible names are implemented in source; QA pictogram assertions and real keyboard/touch/browser verification remain outstanding.
 - **C3 — IN_PROGRESS:** the competing green literal palette was replaced with existing JIHANKI monochrome tokens; visual contrast and side-by-side browser verification remain outstanding.
-- **C4 — OPEN:** compact CRT/module reuse work requires a specific interaction note and coordination with Systems and Game Design before moving longer panels to existing machine windows.
+- **C4 — IN_PROGRESS:** compact CRT scene/panel work is committed. Long-form game content remains in disclosures inside the single CRT until the machine exposes an approved public dialog adapter; `openSystemPanel()` is currently private to `js/machine.js`, so the host must not manipulate `#artifact` directly.
 - **C5 — BLOCKED:** integrated regression acceptance depends on C1–C4 and real browser/device evidence.
 
 Do not mark any item SOLVED from source presence or historical automation alone. Only the Integration Coordinator reconciles the shared Work Board and Feature Registry. The brief index still contains an older overall summary (“ready for specialist assignment”); use the live per-item ledger in the brief and ask the Integration Coordinator to reconcile the index/Board, not edit those shared coordination files.
+
+### C4 continuation — compact CRT and machine-window boundary
+
+**Implementation commits:** host `e1c622a3d6c5d1bfeb7c7a1332b13ccd083ad291`; CSS `80ea6391e1edec150fb6e8aa514395c7de10f6b9`.
+
+**Scene access and layout:** the normal game scene keeps the concise scene identifier/title and subtitle visible, with the full authored orientation description retained in a collapsed `READ ORIENTATION` disclosure. The stage is 78 CSS px high (down from 170) at desktop and mobile rules. The duplicated textual POCKET / NOTEBOOK / STATUS CRT action row is removed because the existing eight round physical game controls already expose those actions. Quest/pocket/note counts, live notice and truth-layer label remain in the CRT.
+
+**Panel access and compact content:**
+- **Pocket:** physical round control 7 in either scene; physical MEMORY / PICK UP also opens Pocket in Return Channel. The CRT shows all game objects as a compact name/truth-layer list; each longer description is inside an `INSPECT OBJECT` disclosure. `BACK TO MACHINE DISPLAY` returns to the current machine scene.
+- **Field Notebook:** physical round control 8. The CRT shows the two most recent entries; earlier entries are in an `EARLIER ENTRIES` disclosure. The existing visitor Field Impression form is still available inside a collapsed `LEAVE A FIELD IMPRESSION` disclosure, subject to the still-unresolved owner scope decision. `BACK TO NOTES ARCHIVE` or `BACK TO MACHINE DISPLAY` retains the existing return-context behavior.
+- **Save / Status:** physical round control 6. Storage/read-only/session status is visible immediately. Save-scope explanation and export/import/reset tools are grouped into disclosures. Reset confirmation and game-save isolation are unchanged.
+
+The main `.crt-game` is the only scroll container. Panel return controls use a sticky bottom treatment so the user is not required to scroll to discover the way back. Disclosure bodies remain available; no content was deleted and no game state API was changed.
+
+**Machine-window reuse blocker (important):** `js/machine.js` defines `openSystemPanel()` inside its private closure, but `window.JIHANKI_MACHINE` exports `openItem`, `openMap`, `openSearch`, `openMuseum`, `openArchaeology`, `openSoundscape` and other module entry points—not `openSystemPanel()` or a generic game-panel adapter. `openSystemPanel()` owns the existing artifact dialog's focus return, Tab trap, Escape handling and shared-audio suppression. The Web host does not toggle `#artifact` or implement another modal. Canonical `photo-02` continues to use the existing `JIHANKI_MACHINE.openItem()` path. Long-form game panels stay in compact/disclosure form until the machine owner exposes an approved public dialog API with a clear owner, entry contract, close behavior, game scene/panel return context and focus restoration. No `js/machine.js` change was made by Web.
+
+**Verification boundary:** QA Actions run `46730538492` at host commit `e1c622a3d6c5d1bfeb7c7a1332b13ccd083ad291` reports 88 passed, 0 failed, 0 skipped, 0 TODO (as recorded by the Sound handoff). That run predates CSS commit `80ea6391...`; it does not verify visual fit, contrast, browser or mobile rendering. No local tests or browser/device checks were performed by Web. C4 remains IN_PROGRESS.
 
 ### 2. Repository state and preserved concurrent work
 
