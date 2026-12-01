@@ -2,8 +2,8 @@
 
 ## The Vending Machine Is the World
 
-**Version:** 1.0  
-**Date:** 2026-12-01  
+**Version:** 1.1  
+**Date:** 2026-12-02  
 **Status:** Foundational creative and production document  
 **Repository:** <https://github.com/ilyaminineli/jihanki-site>  
 **Prepared for:** Creative direction, game design, engineering, art, sound, writing, research and collaborators
@@ -24,7 +24,7 @@ The game is not required to become a conventional RPG. It may borrow the vocabul
 
 ## 0. Executive direction
 
-JIHANKI is an exploratory art game built from an existing interactive memory archive. Its primary metaphor is literal at the level of world architecture:
+JIHANKI is one integrated exploratory art game whose world, material and systems are the interactive memory archive itself, presented through a Japanese vending machine. The archive is not a separate product and gameplay is not an optional layer attached to it. Maps, records, documents, chronology, relationships, collection, receipts, sound, listening, maintenance and visitor memory are the interconnected systems through which the game is experienced. Its primary metaphor is literal at the level of world architecture:
 
 > **The vending machine is the world itself.**
 
@@ -32,7 +32,7 @@ The cabinet is not merely a menu or portal to a collection of unrelated sections
 
 **Host-application invariant:** the existing JIHANKI application and its original vending-machine cabinet are the one player-facing game environment. The visitor plays by operating this machine. The cabinet remains the persistent outer frame; its existing CRT/screen is the main surface on which archive views, game-world scenes, internal rooms, clues and machine states are presented. Internal geography is rendered inside the existing machine interface, not in a separate game page or app shell. Separate code modules and game-state data are allowed; a separate player-facing game application is not. See `docs/project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md` for the binding implementation contract.
 
-The player does not simply browse records. They enter a place, notice things, operate devices, follow traces, collect objects, infer relationships, revisit locations and gradually discover how the machine's world is organized.
+The player encounters the archive by operating and exploring the machine. They enter places, inspect actual records, listen, compare, follow typed relationships, collect selected material, use objects, revisit locations and gradually discover how the machine's world is organized. Browsing, reading and listening are not outside the game; they are central player actions. The game's spatial and fictional framing should make those existing archive actions more meaningful, not replace them.
 
 ### High-level experience
 
@@ -441,6 +441,18 @@ Silence, waiting, empty space, repetition and small changes can be gameplay. Qui
 The work can be obscure in meaning, never in basic operation. Controls, text, contrast, audio levels, keyboard navigation, focus states and reduced-motion alternatives must be reliable.
 
 **Test:** Can a new player understand how to inspect, move, open the map and reach settings without a tutorial video?
+
+### Five binding editorial and integration rules
+
+These rules apply to every part of JIHANKI: archive captions, documents, scenes, clues, quest text, receipts, machine messages, sound descriptions, research, interface labels and visitor-created memory.
+
+1. **Show the material before interpreting it.** Describe what a photograph shows, what a recording contains, what happened, where it happened and who made it before adding a reading. Do not append a symbolic interpretation to every record. The actual material should carry the experience; interpretation belongs where it adds specific value.
+2. **Keep documentary, recollection, interpretation and fiction distinguishable.** Preserve source and provenance. Attribute personal recollection. State uncertainty plainly. Invented machine objects, transcripts, impossible spaces and authored events must remain identifiable as fiction. Fiction may frame or connect a real record, but must not silently rewrite what it proves.
+3. **Use the machine voice only where the machine is speaking.** Operational language belongs in machine UI, selectors, receipts, stock notices, service messages, diagnostics and intentional fiction. Documentary captions and research writing should use direct human language.
+4. **Make every connection concrete and legible.** State whether a link is based on the same event/place, companion account, chronology, source/derivative work, sound/visual correspondence, documented route or interpretation. Avoid vague labels, abstract scaffolding and invented links.
+5. **Reward attention, not completionism.** Reward noticing, listening, comparing, remembering, returning and interpretation. Do not rely on XP, leaderboards, streaks, artificial scarcity, arbitrary timers, compulsory collection or a mandatory main plot. A quiet self-contained encounter is complete.
+
+These are production constraints, not merely copy-editing preferences. A mechanic or presentation that breaks them must be redesigned or explicitly approved as an exception.
 
 ## 5. Core gameplay loop
 
@@ -1290,116 +1302,51 @@ No content should ship without:
 
 ## 18. Production roadmap
 
-### Phase 0 — Design and audit
+The canonical staged plan is maintained in docs/project/DEVELOPMENT_MILESTONES.md. The production phases below are its bible-level summary. They intentionally place archive integration at the centre of the first playable slice rather than treating it as a later optional feature.
 
-**Goal:** establish the content and technical baseline.
+### M0 — Preservation and branch baseline
 
-Tasks:
+Preserve the full game-design branch and all off-main game, archive, design, owner-correction, QA, layout, sound and agent work. Record exact commits, tests, assets, state ownership and recovery procedures. Do not perform feature work directly on main.
 
-- inventory current scenes/views and interaction states;
-- audit archive records, place metadata and typed relationships;
-- map existing media to candidate scenes;
-- verify rights/consent for voice and identifiable people;
-- document current local storage keys and data migration risks;
-- choose initial camera/presentation mode;
-- create a glossary and truth-layer convention.
+### M1 — Unified experience and design rules
 
-**Exit criteria:** content inventory, state map, technical decision record and one approved vertical-slice brief.
+Make the game the primary experiential structure of the whole archive. Reconcile the bible, artistic direction, machine-world model, integration contract and milestones. Adopt the five rules in section 4 across all content, implementation and review. Map every existing subsystem to one shared world and one canonical owner.
 
-### Phase 1 — Vertical slice: Cabinet Forecourt
+### M2 — Machine-native interface and CRT
 
-**Goal:** prove the basic game loop in one polished, small area.
+Preserve the actual cabinet, CRT, selectors, COIN, HOME, pickup and measured action controls. Establish coherent archive, exploration and service presentation registers using one JIHANKI design system. Complete the applicable owner corrections for HOME lifecycle, control pictograms, CRT visual parity, compact layouts and existing machine-window reuse.
 
-Scope:
+### M3 — Archive as playable world
 
-- playable Cabinet Forecourt presented inside the existing JIHANKI cabinet application;
-- persistent original cabinet shell with game-world content rendered within the existing CRT/screen area;
-- inspection and interaction focus;
-- one transition into a second scene;
-- one collectable object;
-- one short quest with two or three conditions;
-- notebook or receipt feedback;
-- state persistence;
-- ambient sound with mute control;
-- keyboard and touch operation.
+Connect stable archive records, typed relationships, real geography, chronology, categories, Search and the artifact viewer. Build rooms and routes as views over canonical source records, not duplicated content. The same records must be reachable through map, time, category, direct search and authored investigation.
 
-**Exit criteria:** a new player can explore for 5–10 minutes entirely within the original JIHANKI cabinet application, discover one secret, understand the cabinet/world relation and return to the stable machine state without navigating to another page or app.
+### M4 — Personal path and memory
 
-### Phase 2 — World and object systems
+Integrate local encounter history, receipts, game Pocket, archive Collection, memory traces and visitor notebook while preserving distinct data responsibilities. Provide a retraceable personal route and honest local save/export/reset behaviour.
 
-**Goal:** build a small connected world.
+### M5 — Integrated investigations
 
-Scope:
+Complete a polished Cabinet Forecourt / Return Channel / Three Cut Marks vertical slice that uses existing archive material, typed relationships, physical machine controls and game-state logic. Add only internal machine spaces and mechanics that reveal an actual system or a meaningful relationship.
 
-- world/scene graph;
-- scene exits and conditions;
-- inventory and object inspection;
-- world flags;
-- basic quest engine;
-- save versioning and export/import;
-- map with visited/unvisited spaces;
-- event log for debugging.
+### M6 — Shared sound and listening
 
-**Exit criteria:** at least five connected spaces, three object types and two complete quest chains operate from data definitions.
+Use the existing audio owner, field-source families, Sound Lab and Archive Listening. Build at least one audio-led investigation with an accessible alternative, shared mute and foreground-media arbitration.
 
-### Phase 3 — Archive integration
+### M7 — Authored content and visual atmosphere
 
-**Goal:** make the existing archive a playable substrate.
+Apply the editorial rules to all writing. Expand only source-grounded scenes, carefully labelled fictional spaces and meaningful transitions. Keep documentary media intact. Develop a restrained liminal atmosphere without generic horror or illegible UI.
 
-Scope:
+### M8 — Integrated playtesting and QA
 
-- link game scenes to archive records;
-- record inspection and comparison;
-- evidence-aware memory trails;
-- provenance display;
-- field notebook and collection views;
-- preserve existing search/map/listening functionality.
+Test whether visitors experience one coherent game/archive. Verify that the archive systems, controls, sound, storage, scene state, accessibility and return paths work together on mobile and desktop. Separate automated results from real-browser/device acceptance.
 
-**Exit criteria:** a quest can use actual archive material without duplicating or corrupting source data.
+### M9 — Release and maintenance
 
-### Phase 4 — Sound and environmental systems
+Prepare a stable public art-game release with documented provenance, credits, privacy, local storage, known limitations, reproducible validation and a maintenance workflow. The project owner approves merge/deployment.
 
-**Goal:** make listening and environmental response part of exploration.
+### Production principle
 
-Scope:
-
-- layered soundscapes;
-- sound motifs and signal conditions;
-- day/season variants that do not hard-gate essential content;
-- machine personality responses;
-- authored anomalies;
-- service-system interactions.
-
-**Exit criteria:** at least one complete audio-led discovery and one state-driven environment change are playable and accessible.
-
-### Phase 5 — Expansion and polish
-
-**Goal:** grow the world while maintaining coherence.
-
-Scope:
-
-- additional regions and memory rooms;
-- more quest families;
-- optional characters and social traces;
-- additional language support;
-- performance and mobile optimization;
-- content authoring tools where they reduce errors;
-- external collaborator onboarding pack.
-
-**Exit criteria:** content can be added by collaborators through documented schemas and review gates without modifying core runtime code for every new quest.
-
-### Suggested first milestone order
-
-1. Write the game-state schema and migrate nothing yet.
-2. Build one static scene with two exits.
-3. Add inspectable hotspots and a focus model.
-4. Add one object and a simple inventory view.
-5. Add the quest evaluator and a test fixture.
-6. Connect one existing archive record using its stable ID.
-7. Add a receipt/notebook reward.
-8. Save and restore state.
-9. Add sound state and mute control.
-10. Playtest with a collaborator unfamiliar with the archive.
+The vertical slice must prove archive/game unity from its first encounter. Do not build a standalone game first and promise archive integration later. Each added scene should use canonical archive material or reveal a meaningful part of the machine; each archive feature should remain a meaningful way to explore the same world.
 
 ---
 
