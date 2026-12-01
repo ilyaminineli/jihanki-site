@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
   "id": "jihanki-cabinet-forecourt",
-  "title": "Cabinet Forecourt",
-  "description": "A short passage through the visible cabinet and one of its quiet internal channels.",
+  "title": "Cabinet Forecourt — CRT Trace",
+  "description": "An optional machine-world trace reached through the canonical archive and presented entirely inside the original JIHANKI CRT. The physical cabinet remains the persistent host.",
   "startingSceneId": "cabinet-forecourt",
   "archiveRecordIds": [
     "photo-02"
   ],
   "audio": {
     "ambient": "media/sound/jihanki-sfx/jihanki-music-loop.opus",
-    "description": "Existing JIHANKI cabinet ambience. It is optional and never carries an essential clue."
+    "description": "Use only the original window.JIHANKI_AUDIO owner and shared mute preference. Ambient sound is optional and never carries an essential clue."
   },
   "scenes": [
     {
       "id": "cabinet-forecourt",
       "title": "Cabinet Forecourt",
-      "subtitle": "SURFACE / ROADSIDE",
+      "subtitle": "CRT / SURFACE TRACE",
       "layer": "surface",
       "truthLayer": "fictional",
-      "environment": "cabinet-forecourt",
-      "description": "The cabinet stands under a shelter. The road continues beyond the edge of the light. Nothing asks to be completed.",
-      "orientation": "The cabinet is the place. Its controls and seams lead further into the same mechanism.",
+      "environment": "crt-forecourt",
+      "description": "The CRT presents a quiet roadside signal connected by an authored trace to the documentary archive. This is a fictional display state inside the original JIHANKI machine. The physical cabinet remains visible around the screen; it is not redrawn inside the CRT or replaced by another interface.",
+      "orientation": "The PHOTO selector opens the canonical photograph. Its record view offers FOLLOW RETURN TRACE, which opens this saved machine-world state inside the CRT. The MEMORY / PICK UP control retrieves the waiting Carbon Slip. HOME returns to this stable CRT state without erasing progress.",
       "entryConditions": [],
       "exits": [
         "machine-interior"
@@ -28,56 +28,56 @@
       "spots": [
         {
           "id": "cabinet-face",
-          "label": "Inspect the cabinet",
+          "label": "Read the machine status",
           "action": "inspect",
           "position": {
-            "x": 45,
-            "y": 29
+            "x": 48,
+            "y": 18
           },
-          "response": "The cabinet face is warm with reflected light. Its labels are ordinary; the depth behind them is not visible."
+          "response": "The cabinet is still present around the CRT. The roadside signal is a state of this display, not a second application."
         },
         {
           "id": "photo-two",
-          "label": "A photograph in the glass",
+          "label": "Open the documentary photograph",
           "action": "archive-record",
           "archiveRecordId": "photo-02",
           "position": {
-            "x": 17,
-            "y": 57
+            "x": 20,
+            "y": 39
           },
-          "response": "This is a source photograph from the existing archive."
+          "response": "The canonical archive record opens in the existing JIHANKI record viewer. Its documentary data and media remain in the archive; they are not copied into game state."
         },
         {
           "id": "pickup-tray",
-          "label": "Paper in the pickup tray",
+          "label": "Carbon Slip — waiting at pickup",
           "action": "collect",
           "objectId": "obj-carbon-slip",
           "position": {
-            "x": 49,
+            "x": 50,
             "y": 83
           },
-          "response": "It is blank except for three shallow cuts along one edge."
+          "response": "A fictional paper slip with three shallow cuts is ready behind the physical pickup shutter. Press the cabinet's MEMORY / PICK UP control to retrieve it. This game object does not spend a credit, consume archive stock or create a purchase receipt."
         },
         {
           "id": "forecourt-hum",
-          "label": "Listen to the shelter",
+          "label": "Listen to the idle signal",
           "action": "listen",
           "position": {
-            "x": 82,
-            "y": 28
+            "x": 81,
+            "y": 24
           },
-          "response": "A low electrical hum sits beneath the night air. It is ambience, not a test you must pass."
+          "response": "A low electrical hum sits beneath the roadside air. This is an optional Listen interaction. Its written response remains available when the shared machine audio is muted or unavailable."
         },
         {
           "id": "service-seam",
-          "label": "Enter the side seam",
+          "label": "Follow the return channel",
           "action": "enter",
           "targetSceneId": "machine-interior",
           "position": {
-            "x": 82,
+            "x": 81,
             "y": 57
           },
-          "response": "The cabinet's narrow side seam opens inward."
+          "response": "The CRT changes to an internal service diagram. Only the screen content changes; the original cabinet, selectors, COIN, HOME and pickup control remain in place."
         },
         {
           "id": "forecourt-wait",
@@ -87,19 +87,19 @@
             "x": 18,
             "y": 83
           },
-          "response": "The light does not change. The pause belongs to you."
+          "response": "The display holds its quiet signal. No timer is running, and nothing is lost by pausing."
         }
       ]
     },
     {
       "id": "machine-interior",
       "title": "Return Channel",
-      "subtitle": "INTERNAL GEOGRAPHY / OPERATION",
+      "subtitle": "CRT / INTERNAL SERVICE VIEW",
       "layer": "operation",
       "truthLayer": "fictional",
-      "environment": "machine-interior",
-      "description": "A narrow service channel runs behind the display. The cabinet is still around you: its pipes, return slot and quiet relays are the room.",
-      "orientation": "The wide pipe carries sound back toward the forecourt. The return route remains open.",
+      "environment": "crt-return-channel",
+      "description": "The CRT presents a compact diagram of an internal return path: a relay plate, a pipe and a paper slot. This is a fictional view into the machine's internal geography, not a separate walkable room or a second game application. The physical cabinet remains the frame.",
+      "orientation": "Inspect the relay marks and select LISTEN at the return pipe. Its pulse pattern is described in text. The in-CRT return action goes back to the Forecourt. HOME also returns to the stable Forecourt CRT state and preserves progress.",
       "entryConditions": [],
       "exits": [
         "cabinet-forecourt"
@@ -107,7 +107,7 @@
       "spots": [
         {
           "id": "relay-plate",
-          "label": "Inspect the relay plate",
+          "label": "Inspect the three relay marks",
           "action": "inspect",
           "position": {
             "x": 25,
@@ -123,14 +123,14 @@
             "x": 75,
             "y": 39
           },
-          "response": "Three soft pulses travel through the pipe, then a pause. Their rhythm is shown in this text response; no audio playback is required."
+          "response": "Three soft pulses travel through the return path, then a pause. Their count and pause are described here in text; audible playback is optional."
         },
         {
           "id": "slip-slot",
-          "label": "Use the paper slip",
+          "label": "Seat the paper slip",
           "action": "use",
           "requiredObjectId": "obj-carbon-slip",
-          "missingObjectText": "The slot is too narrow for a hand. A thin paper slip might fit.",
+          "missingObjectText": "The slot is too narrow for a hand. Retrieve the Carbon Slip with the cabinet's physical MEMORY / PICK UP control first.",
           "position": {
             "x": 59,
             "y": 74
@@ -155,7 +155,7 @@
           "label": "Compare the three marks",
           "action": "compare",
           "questId": "quest-three-marks",
-          "incompleteText": "The comparison can wait. Collect the paper slip, inspect the relay plate and select LISTEN at the return pipe. The pulse pattern is written in the response; audio is not required. Seating the slip in the slot and operating the relay are optional.",
+          "incompleteText": "The comparison can wait. Retrieve the Carbon Slip with the physical MEMORY / PICK UP control, inspect the relay plate and select LISTEN at the return pipe. The pulse pattern is also written in the response; audio is not required. Seating the slip in the slot and operating the relay are optional.",
           "position": {
             "x": 49,
             "y": 53
@@ -163,14 +163,14 @@
         },
         {
           "id": "channel-return",
-          "label": "Return to the cabinet",
+          "label": "Return to Cabinet Forecourt",
           "action": "enter",
           "targetSceneId": "cabinet-forecourt",
           "position": {
             "x": 20,
             "y": 82
           },
-          "response": "The channel returns to the forecourt."
+          "response": "The CRT returns to the Forecourt display. The object, clues and quest state remain unchanged."
         },
         {
           "id": "channel-wait",
@@ -191,13 +191,16 @@
       "name": "Carbon Slip",
       "kind": "paper-fragment",
       "truthLayer": "fictional",
-      "description": "A thin, blank paper slip with three shallow cuts. It is an authored fictional game object, not an item documented in the Japan trip archive. Its cuts are spaced to match the three marks on the relay plate.",
+      "description": "A thin, blank paper slip with three shallow cuts, retrieved from the physical JIHANKI pickup shutter during this authored game encounter. It is a fictional game object, not an item documented in the Japan trip archive. Its cuts are spaced to match the three marks on the relay plate.",
       "inspectText": "The paper bends easily. The three cuts match the spacing of the relay plate's three marks.",
       "sourceRecordIds": [],
       "stackable": false,
       "persistent": true,
       "useTargets": [
         "slip-slot"
+      ],
+      "availableSceneIds": [
+        "cabinet-forecourt"
       ]
     },
     {
@@ -205,7 +208,7 @@
       "name": "Return-Channel Rubbing",
       "kind": "interpretive-artifact",
       "truthLayer": "fictional",
-      "description": "A paper rubbing of the three-mark alignment. It records a fictional discovery inside the constructed machine space; it is not a documentary archive item.",
+      "description": "A paper rubbing of the three-mark alignment. It is an authored game reward recorded in the game Field Notebook and game inventory; it is not an archive item, purchase receipt or documentary object from the trip.",
       "inspectText": "The impression is incomplete at one edge, as though the paper had been lifted before the mechanism finished moving.",
       "sourceRecordIds": [],
       "stackable": false,
@@ -217,7 +220,7 @@
     {
       "id": "quest-three-marks",
       "title": "The Three Marks",
-      "summary": "An optional comparison in the Return Channel.",
+      "summary": "An optional comparison inside the CRT's Return Channel view.",
       "status": "approved",
       "visibility": "discoverable",
       "truthLayer": "fictional",
@@ -241,7 +244,7 @@
           "spotId": "return-pipe"
         }
       ],
-      "completionText": "The relay's three marks and the pipe's three pulses settle into one pattern. A rubbing appears in the field notebook: a record of this fictional machine-space discovery.",
+      "completionText": "The relay's three marks and the pipe's three pulses settle into one pattern. A rubbing appears in the game Field Notebook as a record of this fictional machine-space discovery.",
       "rewards": [
         {
           "type": "add-object",
@@ -253,7 +256,7 @@
         }
       ],
       "sourceRecordIds": [],
-      "notes": "Optional and fictional. The three deterministic conditions are collecting the slip, inspecting the relay plate and selecting LISTEN at the return pipe. The text response describes the three pulses, so actual audio playback, speaker availability and volume are not progression requirements. Seating the slip in the slot and operating the cooling relay are optional interactions. The documentary source photograph in the forecourt remains separate.",
+      "notes": "Optional and fictional. The three deterministic conditions are retrieving the Carbon Slip through the physical MEMORY / PICK UP control, inspecting the relay plate and selecting LISTEN at the return pipe. The sound-heard condition records the accepted Listen interaction, not successful playback; the written response carries the clue. Seating the slip in the slot and operating the cooling relay are optional. The game object, reward and discovery note remain in game-local state and do not alter credits, stock, purchase receipts, archive records or archive collections.",
       "optional": true
     }
   ]
