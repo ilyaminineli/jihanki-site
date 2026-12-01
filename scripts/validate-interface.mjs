@@ -27,6 +27,8 @@ const index = read("index.html");
 const shellCss = read("css/machine-shell.css");
 const screenCss = read("css/machine-screen.css");
 const artifactCss = read("css/artifact.css");
+const crtGameCss = read("css/crt-game.css");
+const gameHost = read("js/game/cabinet-host.mjs");
 const mediaRecordCss = read("css/media-record.css");
 const tokenCss = read("css/modular-style.css");
 const archiveCss = read("css/archive-system.css");
@@ -309,6 +311,23 @@ if (!artifactCss.includes("#artifact .artifact-window.artifact-window--wide #art
     !artifactCss.includes("max-width: none;")) {
   issues.push("Tagged archive paragraphs and nested reading copy must expand with desktop wide mode.");
 }
+
+requireText(artifactCss, /\.artifact-window-tools\s*\{[^}]*background:\s*transparent/s,
+  "The sticky machine-window toolbar must not paint an opaque strip over scrolled content.");
+requireText(artifactCss, /\.artifact-window-tools\s*\{[^}]*pointer-events:\s*none/s,
+  "The transparent machine-window toolbar container must leave pointer handling to its controls.");
+requireText(artifactCss, /#artifact-width-toggle,\s*#artifact-close\s*\{[^}]*min-height:\s*42px[^}]*pointer-events:\s*auto/s,
+  "Machine-window toolbar controls must retain pointer access and larger hit areas.");
+if (!crtGameCss.includes("grid-template-columns: repeat(4, minmax(0, 1fr))") ||
+    !crtGameCss.includes("grid-template-columns: repeat(2, minmax(0, 1fr))")) {
+  issues.push("Game-scene hotspot cards must reflow from four desktop columns to two narrow-screen columns.");
+}
+requireText(crtGameCss, /#screen-content \.crt-game-hotspot\s*\{[^}]*position:\s*relative[\s\S]*?width:\s*100%/s,
+  "Game-scene hotspot cards must participate in layout rather than overlap at absolute coordinates.");
+requireText(crtGameCss, /#screen-content \.crt-game-hotspot-label\s*\{[^}]*white-space:\s*normal[\s\S]*?overflow-wrap:\s*anywhere/s,
+  "Game-scene hotspot labels must wrap instead of clipping or colliding.");
+requireText(gameHost, /function renderHotspots\(display\)[\s\S]*?positioned\.sort\([\s\S]*?left\.x\s*-\s*right\.x[\s\S]*?data-world-x=/,
+  "Game-scene hotspots must retain authored coordinates and render in stable collision-free order.");
 if (!index.includes('rel="canonical" href="https://ilyaminineli.github.io/jihanki-site/"') ||
     !index.includes('"@type": "WebSite"')) {
   issues.push("The cabinet must expose its confirmed canonical URL and WebSite metadata.");

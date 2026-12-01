@@ -138,14 +138,28 @@ function audioProfileForScene() {
 }
 
 function renderHotspots(display) {
-  return (display.hotspots || []).map(spot => {
+  const positioned = (display.hotspots || []).map(spot => {
     const position = spot.position || {};
     const x = Number.isFinite(Number(position.x)) ? Math.min(96, Math.max(4, Number(position.x))) : 50;
     const y = Number.isFinite(Number(position.y)) ? Math.min(91, Math.max(8, Number(position.y))) : 50;
+    return { spot, x, y, band: y < 50 ? "upper" : "lower" };
+  });
+
+  // Preserve authored coordinates as metadata, but place text controls in
+  // non-overlapping spatial bands and a stable left-to-right order.
+  positioned.sort((left, right) =>
+    (left.band === right.band ? 0 : left.band === "upper" ? -1 : 1) ||
+    left.x - right.x ||
+    left.y - right.y ||
+    String(left.spot.id).localeCompare(String(right.spot.id))
+  );
+
+  return positioned.map(({ spot, x, y, band }) => {
     const label = spot.shortLabel || spot.label || spot.id;
     const pickup = spot.id === "pickup-tray";
     return '<button type="button" class="crt-game-hotspot' + (pickup ? ' crt-game-hotspot-pickup' : '') +
-      '" data-game-hotspot="' + escapeHTML(spot.id) + '" style="--hotspot-x:' + x + '%;--hotspot-y:' + y + '%"' +
+      '" data-game-hotspot="' + escapeHTML(spot.id) + '" data-hotspot-band="' + band +
+      '" data-world-x="' + x + '" data-world-y="' + y + '"' +
       ' aria-label="' + escapeHTML(spot.label || spot.id) + '" title="' + escapeHTML(spot.label || spot.id) + '">' +
       '<span class="crt-game-hotspot-mark" aria-hidden="true"></span><span class="crt-game-hotspot-label">' +
       escapeHTML(label) + '</span></button>';

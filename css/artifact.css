@@ -251,28 +251,31 @@
 
 /* Reading comfort and optional desktop-wide machine window.
    The standard 720px window remains the default; wide mode is an explicit visitor choice. */
+/* The sticky controls remain available without painting over scrolled archive content. */
 .artifact-window-tools {
     position: sticky; top: 0; z-index: 5;
     display: flex; align-items: center; justify-content: flex-end;
-    gap: 8px; padding: 0 0 10px;
-    background: var(--jhk-color-gray-9);
+    gap: 10px; padding: 0 0 10px;
+    background: transparent;
+    pointer-events: none;
 }
 #artifact-width-toggle,
 #artifact-close {
     position: static; float: none; box-sizing: border-box;
-    min-height: 34px; margin: 0;
+    min-height: 42px; margin: 0;
     border: 1px solid var(--jhk-color-gray-255-a-1800);
     background: var(--jhk-color-gray-17);
     color: var(--jhk-color-gray-221); cursor: pointer;
+    pointer-events: auto;
 }
 #artifact-width-toggle {
-    min-width: 98px; padding: 7px 10px;
-    font: 10px/1.2 var(--jhk-font-mono); letter-spacing: .07em;
+    min-width: 132px; padding: 10px 14px;
+    font: 11px/1.2 var(--jhk-font-mono); letter-spacing: .08em;
 }
 #artifact-close {
     display: inline-flex; align-items: center; justify-content: center;
-    flex: 0 0 34px; width: 34px; height: 34px; padding: 0;
-    font: 20px/1 var(--jhk-font-interface);
+    flex: 0 0 42px; width: 42px; height: 42px; padding: 0;
+    font: 22px/1 var(--jhk-font-interface);
 }
 #artifact-width-toggle:hover,
 #artifact-close:hover {

@@ -890,3 +890,13 @@ Design/owner documents updated:
 - In wide mode, the tagged wrapper now grows to a centred 108ch measure and its direct paragraph fills the wrapper (`width: 100%; max-width: none`). Structured archive section paragraphs, lists, quotes, testimony, notes, evidence and citations also grow from 82ch to 108ch. Standard mode and mobile font sizes are unchanged.
 - Added an interface-validator assertion for the wide wrapper + nested paragraph selectors; service-worker caches advance from v74 to v75.
 - No browser screenshots or manual browser/device checks were available. JH-UI-001 C4 remains IN_PROGRESS and C5 BLOCKED.
+
+
+## Owner follow-up — artifact tools and game hotspot readability (2 December 2026)
+
+- Starting source HEAD: `1ed1f330054709a69a937756f25347db8f5d4cd4` on `game-design`.
+- Updated the sticky artifact-window toolbar to use a transparent, pointer-transparent container. Its Standard/Wide and Close controls remain independently clickable with their own surfaces and larger 42px hit areas.
+- Fixed the Return Channel collision source: hotspot labels no longer use their absolute scene positions as full text-card placement. The host preserves authored x/y in data attributes and orders controls by upper/lower band then left-to-right; the CRT uses a responsive four-column desktop / two-column narrow-screen card layout with wrapping labels.
+- Raised the CRT's compact typography and button sizes while keeping the original cabinet/CRT geometry, physical control positions, game action IDs, machine-owned dialog lifecycle and save/engine behaviour unchanged.
+- The interface validator now guards the transparent toolbar, hotspot grid, wrapping labels and coordinate metadata. Service-worker caches advance to v76.
+- Owner acceptance remains open: C4 **IN_PROGRESS**, C5 **BLOCKED** until real-browser/device visual and interaction evidence is recorded.

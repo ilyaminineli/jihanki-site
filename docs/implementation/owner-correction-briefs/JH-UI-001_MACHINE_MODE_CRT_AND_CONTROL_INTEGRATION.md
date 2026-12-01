@@ -626,3 +626,13 @@ At this audit snapshot the branch is 261 commits ahead and 2 behind \`main\`. PR
 - `css/artifact.css` now expands the tagged wrapper to a centred 108ch measure and lets its direct child paragraph fill that wrapper. The same 108ch wide-mode cap is applied to custom-renderer paragraphs, list items, quotes, testimony, notes, evidence and citation copy. Default mode stays at 82ch; 16px/1.75 desktop type and 15px mobile type remain unchanged.
 - `scripts/validate-interface.mjs` now asserts both the tagged wrapper and nested paragraph wide selectors. Service-worker caches move to v75 for the stylesheet change.
 - The control remains desktop-only and the standard 720px machine window remains the default. C4 stays **IN_PROGRESS** pending real-browser desktop/mobile acceptance; C5 stays **BLOCKED**.
+
+
+## Follow-up implementation update — 2 December 2026 (artifact tools and game hotspot layout)
+
+- Starting exact HEAD: `1ed1f330054709a69a937756f25347db8f5d4cd4` on `game-design`.
+- The sticky `.artifact-window-tools` row painted an opaque window-colour strip while pinned during scroll. Its container is now transparent and pointer-transparent; the width/close buttons retain their own visible surfaces, pointer events and larger 42px targets.
+- Return Channel scene hotspots were presented as large absolutely positioned text cards at authored percentage coordinates. Long labels overlapped and clipped. The host now retains the authored coordinates as `data-world-x` / `data-world-y`, groups controls into upper/lower spatial bands and sorts them left-to-right. The CRT presents the controls in a four-column desktop / two-column narrow-screen layout, with wrapping labels and larger card targets.
+- The CRT heading, orientation, status, list, button, summary and form typography/spacing is increased from the prior highly compressed treatment. Cabinet/CRT geometry, physical button geometry and mappings, world data, game actions, machine-dialog ownership and close/focus lifecycle are unchanged.
+- `scripts/validate-interface.mjs` now checks transparent toolbar integration, pointer ownership, larger tool targets, hotspot reflow and label wrapping. Service-worker cache namespaces advance from v75 to v76.
+- C4 remains **IN_PROGRESS** and C5 remains **BLOCKED**. No real-browser/device screenshots, desktop/mobile interaction, keyboard or touch acceptance is claimed by this source change; those checks remain outstanding.
