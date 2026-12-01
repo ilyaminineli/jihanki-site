@@ -36,8 +36,10 @@
   let stableState = "idle";
   let stateGeneration = 0;
   const activeMedia = new Set();
+  const activeOneShots = new Set();
   const boundMedia = new WeakSet();
   const panelSuppression = new Set();
+  let eventSequenceGeneration = 0;
 
   try { muted = localStorage.getItem(MUTE_KEY) === "1"; } catch (_) { }
   loop.src = fallback ? SOUND.loopFallback : SOUND.loop;
@@ -89,7 +91,14 @@
     return machineState;
   }
   function toggleMute(forceValue) {
+    const wasMuted = muted;
     muted = typeof forceValue === "boolean" ? forceValue : !muted;
+    if (muted && !wasMuted) {
+      // Mute interrupts active one-shots and invalidates their queued sequence.
+      // Unmuting later must not resume a pickup sequence the visitor stopped.
+      eventSequenceGeneration += 1;
+      stopActiveOneShots();
+    }
     try { localStorage.setItem(MUTE_KEY, muted ? "1" : "0"); } catch (_) { }
     loop.muted = muted;
     if (!muted) start();
@@ -122,6 +131,24 @@
     if (enabled) panelSuppression.add(panelId);
     else panelSuppression.delete(panelId);
   }
+  function trackOneShot(audio) {
+    activeOneShots.add(audio);
+    const release = () => activeOneShots.delete(audio);
+    if (typeof audio.addEventListener === "function") {
+      ["ended", "error", "abort", "emptied"].forEach(type => {
+        audio.addEventListener(type, release, { once: true });
+      });
+    }
+    return release;
+  }
+  function stopActiveOneShots() {
+    const playing = Array.from(activeOneShots);
+    activeOneShots.clear();
+    playing.forEach(audio => {
+      try { audio.pause(); } catch (_) { }
+      try { audio.currentTime = 0; } catch (_) { }
+    });
+  }
   function sfx(name) {
     if (muted) return;
     const now = Date.now();
@@ -129,43 +156,52 @@
     lastSfx = now;
     const src = fallback && SOUND[name + "Fallback"] ? SOUND[name + "Fallback"] : SOUND[name];
     if (!src) return;
+    let release = () => { };
     try {
       const audio = new Audio(src);
+      release = trackOneShot(audio);
       audio.volume = name === "coin" ? 0.55 : 0.4;
       const promise = audio.play();
-      if (promise?.catch) promise.catch(() => { });
-    } catch (_) { }
+      if (promise?.catch) promise.catch(release);
+    } catch (_) { release(); }
   }
   function eventCue(name) {
     if (muted) return;
     const src = SOUND[name];
     if (!src) return;
+    let release = () => { };
     try {
       const cue = new Audio(src);
+      release = trackOneShot(cue);
       cue.preload = "none";
       cue.volume = name === "coinDrop" ? 0.48 : 0.42;
       const promise = cue.play();
-      if (promise?.catch) promise.catch(() => { });
+      if (promise?.catch) promise.catch(release);
       window.JIHANKI_EVENTS?.record("machine-audio-cue", { cue: name });
-    } catch (_) { }
+    } catch (_) { release(); }
   }
 
   function eventSequence(names) {
     if (muted || !Array.isArray(names)) return;
     const queue = names.filter(name => Object.prototype.hasOwnProperty.call(SOUND, name));
+    const generation = eventSequenceGeneration;
     let index = 0;
 
     function playNext() {
-      if (muted || index >= queue.length) return;
+      if (muted || generation !== eventSequenceGeneration || index >= queue.length) return;
       const name = queue[index++];
       let advanced = false;
+      let release = () => { };
       const advance = () => {
         if (advanced) return;
         advanced = true;
+        release();
+        if (muted || generation !== eventSequenceGeneration) return;
         playNext();
       };
       try {
         const cue = new Audio(SOUND[name]);
+        release = trackOneShot(cue);
         cue.preload = "auto";
         cue.volume = name === "coinDrop" ? 0.48 : 0.42;
         cue.addEventListener("ended", advance, { once: true });
