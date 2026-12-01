@@ -1,3 +1,95 @@
+## 0.4 Final-round completion — current CI reconciliation and remaining owners (1 December 2026)
+
+**Role:** Game Designer  
+**Final contribution status:** **READY WITH KNOWN LIMITATIONS** for independent owner playtest. This is not integrated browser/device acceptance, overall project sign-off or release approval.  
+**Repository:** `ilyaminineli/jihanki-site`  
+**Locked branch:** `game-design` only  
+**Final-round starting HEAD:** `8173f1ae52598a0f1f455703a47a8500a699129d`  
+**Shared HEAD inspected immediately before this handoff update:** `376232ac021858ee893c772ba37e0fa0c1b834ea`  
+**Latest runtime/test CI source snapshot:** `d9d6b142dd07ae7e5867fac4ebdde93a390e462f`  
+**Game Designer-owned design specification commit:** `376232ac021858ee893c772ba37e0fa0c1b834ea`  
+**Previous Game Designer stabilization commits:** link fixes `fb3501cb14d214773098e763d9d17eb9d3495e73` and `f7ef9ce3a97c2fed348abc281aa59f64fba26a54`; final handoff updates `c2aff9657c5b936ab5e4fb831a797c9c2b5a20e7` and `c8ffa92f0d656bf4f0e39fe879899d092bfb373e`.  
+**Local checkout:** unavailable; this work used remote GitHub source inspection and branch-targeted writes. No local `git status`, local test execution or clean-working-tree claim is made.
+
+### Final-round Game Designer work
+
+1. **Archive validator defects fixed:** the relative Owner-Correction Briefs index links in `docs/design/research/LIMINAL_ART_GAME_REFERENCE_STUDY.md` and `docs/design/templates/ART_GAME_MECHANIC_DESIGN_TEMPLATE.md` now resolve to `../../implementation/owner-correction-briefs/README.md`. The exact design commits are listed above. The subsequent successful archive validator run #1405 confirms Markdown relative links/anchors passed on source snapshot `d9d6b142`.
+2. **Design specification reconciled:** `docs/design/CABINET_FORECOURT_GAME_DESIGN.md` was updated in commit `376232ac021858ee893c772ba37e0fa0c1b834ea`. It now records the current control-bank implementation, completed QA accessibility assertions, exact successful CI evidence, current C1–C5 statuses and remaining browser/device acceptance. It no longer says that the old NOTEBOOK assertion is still failing or that the SVG/accessibility assertions are missing.
+3. **Feature freeze preserved:** no new scenes, objects, quests, progression, game modes, dependencies or runtime behaviour were introduced. The combined authored data remains `data/game/world.json`; the design's two scenes, thirteen hotspots, two objects and three-condition optional quest remain unchanged.
+4. **Persistent handoff:** this file records the final state, evidence, ownership boundary, playtest entry/reset and next-owner actions.
+
+### Exact latest automated evidence
+
+The current owner-correction brief records QA baseline run **#165 / ID `46735463025`** and archive/reference validator run **#1405 / ID `46735463064`**, both on runtime/test source commit `d9d6b142dd07ae7e5867fac4ebdde93a390e462f`. I independently inspected their completed GitHub Actions jobs and logs:
+
+- QA job `142958003142`: **89 tests, 89 passed, 0 failed, 0 cancelled, 0 skipped, 0 TODO**. Its regression step completed successfully.
+- Archive job `142958003404`: all stages succeeded, including JavaScript syntax, Cabinet Forecourt world/game-state validation, interface hierarchy/shell geometry, archive/reference integrity and media manifest. The log reports **361 runtime archive records** validated and a current manifest of **341 assets**. The archive/reference stage reports `JIHANKI integrity check passed`.
+- The link repair commits are explicitly recognized in the owner-correction ledger as the fix for the earlier archive run #1394 failure.
+
+After `d9d6b142`, the shared branch added only role handoff / owner-ledger documentation changes and this Game Designer design-document reconciliation; no runtime or QA test source changed. The latest branch HEAD inspected before this handoff update is therefore `376232ac...`, while the latest tested runtime/test source snapshot remains `d9d6b142...`. These CI results do not certify real-browser, physical-device, screen-reader, visual-contrast, audible playback or unfamiliar-player behaviour. No local commands were run by Game Design.
+
+### Authored content and integration state
+
+- `cabinet-forecourt` and `machine-interior` remain the only authored scenes; the Return Channel connects back to Forecourt through `channel-return`.
+- The canonical PHOTO entry still resolves to archive record `photo-02`, “A single machine under shelter”. It is Documentary. The scenes, Carbon Slip, Return-Channel Rubbing and Three Marks are Fictional. Field Impression is Interpretive and game-save-only.
+- `quest-three-marks` remains optional. Its only completion conditions are: collect `obj-carbon-slip`, inspect `relay-plate`, and select Listen at `return-pipe`. The written Listen response carries the information; audible sound is not a prerequisite. The repeat-safe engine grants `obj-return-rubbing` and one fictional discovery note.
+- Physical HOME exits game mode to ordinary JIHANKI home while preserving game save. BACK TO TRACE restores the previous in-mode game view after archive browsing. The Return Channel `channel-return` hotspot is a separate in-world scene transition.
+- The eight original tall archive selectors remain distinct from the eight small icon-only game-action controls. QA source assertions now cover the complete per-scene accessible names, decorative non-focusable SVGs, 13 glyph templates and 16 action mappings.
+- Compact scene, Pocket, Notebook and Save/Status disclosures exist in the original CRT. The machine API still does not expose the private `openSystemPanel()` as a public game-panel dialog adapter. The Web host correctly avoids manipulating `#artifact` directly or creating a second modal.
+
+### Owner-correction ledger — do not mark solved prematurely
+
+The mandatory index and complete relevant brief **JH-UI-001 — Machine Mode, HOME Lifecycle and CRT Integration** were reviewed. Its latest per-item ledger remains:
+
+| Correction | Status | Outstanding acceptance |
+|---|---|---|
+| C1 — HOME lifecycle | **IN_PROGRESS** | Real-browser HOME/Escape, transaction/maintenance rejection, save preservation and re-entry checks |
+| C2 — Round-control pictograms | **IN_PROGRESS** | Real-browser icon clarity, native focus, keyboard, touch-target and screen-reader checks |
+| C3 — CRT visual parity | **IN_PROGRESS** | Native-CRT contrast/readability and representative desktop/mobile evidence |
+| C4 — Compact CRT and machine-window reuse | **IN_PROGRESS** | Compact CRT source exists; public machine-owned dialog adapter, close/return/focus contract and browser/device evidence remain |
+| C5 — Integrated acceptance | **BLOCKED** | Depends on C1–C4 and recorded integrated browser/device evidence |
+
+No correction is SOLVED by this Game Designer update. The successful automated runs prove the source/test and archive validation scopes only.
+
+**JH-OWN-001 remains BLOCKED:** the project owner must explicitly decide whether the existing optional Field Impression composer belongs in this frozen slice or is deferred. If included, it should remain optional and non-blocking, never a Three Marks condition, progression gate or canonical archive record. **JH-DES-002 remains blocked** until that decision exists.
+
+### Remaining work that belongs to other owners
+
+- **QA Engineer:** `docs/qa/CABINET_FORECOURT_QA_REPORT.md`, `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md` and `docs/agents/handoffs/qa-engineer.md` still show the older baseline #154/#151 and still say the two documentation links fail. They must be reconciled with run #165 (`46735463025`, 89/89) and archive run #1405 (`46735463064`, success). Preserve the honest statement that real-browser/device acceptance has not been completed. The QA role owns all three files; Game Design did not edit them.
+- **Integration Coordinator:** `docs/agents/WORK_BOARD.md` still labels JH-DES-001 as a placeholder/handoff refresh needed, JH-QA-001 as only 82/82 with no current baseline, JH-QA-002 as unfinished old workflow filters, and JH-SYS-001 / JH-SND-001 as stale handoffs. `docs/agents/FEATURE_REGISTRY.md` still describes the old CRT palette and visible microtext as current defects, claims HOME still returns to Forecourt, and claims no Field Impression route exists. The Owner-Correction Briefs index also still says JH-UI-001 is “ready for specialist assignment”, despite its active C1–C5 ledger. These are coordinator-owned tracking/index files and were not edited by Game Design.
+- **Web / machine API owner:** C4 needs a public machine-owned dialog adapter with an explicit open/close contract, exact prior scene/panel restoration, focus restoration and Escape/audio suppression. Do not bypass the private `openSystemPanel()`, touch `#artifact` directly or create a second modal.
+- **Project owner:** complete JH-OWN-001 and JH-OWN-002. No agent should mark owner acceptance completed on the owner's behalf.
+- **Sound / QA:** the Sound handoff still identifies a P2 in-flight one-shot tail after mute and missing explicit host call-count coverage for the accepted/rejected/unflagged `operate` cue. Sound owns audio design/source; QA owns its assertions. Browser audio audition is still needed.
+
+### Owner playtest instructions
+
+Use the QA-owned `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md` after QA refreshes its baseline header:
+
+1. Update the shared branch: `git checkout game-design` then `git pull --ff-only origin game-design`.
+2. From repository root: `python -m http.server 8000` (Windows may use `py -m http.server 8000`).
+3. Open `http://localhost:8000/`. Remain in the original `index.html` cabinet; do not open `game.html` as a player-facing game entry.
+4. Enter with PHOTO → `photo-02` → FOLLOW RETURN TRACE.
+5. Test HOME versus BACK TO TRACE, Return Channel → Forecourt, game save/re-entry, Carbon Slip repeat-safety, the optional Three Marks discovery, all sixteen scene-specific action mappings, archive selector and transaction arbitration, CRT disclosures, keyboard/touch/focus, reduced motion and shared audio/mute.
+
+Reset only game progress using **SAVE / STATUS → RESET GAME SAVE**. Do not clear all site storage. The game-only keys documented in the QA guide are `jihanki.game-engine.save.v1`, `jihanki.game-engine.backup.v1` and `jihanki.game-engine.recovery.v1`. After changing commits, hard reload; unregister only the JIHANKI service worker if an old shell persists.
+
+### Deferred improvements — recommendations only, not approved work
+
+These are post-playtest candidates, not part of the frozen implementation round:
+
+1. **Finish C4 through a formal machine-owned panel adapter.** Define panel ownership, open/close lifecycle, return-to-exact-scene behaviour, keyboard focus restoration and Escape/audio suppression before moving long-form Notebook, Pocket or Save tools out of the CRT.
+2. **Run a structured first-time discoverability test.** Observe whether an unfamiliar visitor finds PHOTO → `photo-02` → FOLLOW RETURN TRACE without coaching, recognises the two physical button banks and can leave safely. Only change labels/layout where observed confusion justifies it.
+3. **Improve action-bank comprehension from evidence.** After desktop/mobile touch tests, consider a lightweight in-machine pictogram legend or focus/pressed feedback only if people cannot infer the abstract glyphs; avoid restoring microtext to the small physical faces.
+4. **Close the accessibility/audio tail.** Add real keyboard and screen-reader traversal evidence, check contrast at representative sizes, and consider cancelling in-flight one-shots on mute only if the owner/audio design considers the current short tail unacceptable.
+5. **Resolve Field Impression scope before polishing it.** Keep the current affordance optional if approved; otherwise formally defer and remove it from the slice in a coordinated, owner-approved change. Do not let it delay the core exploration path.
+
+No suggestion above is implemented or scheduled by this handoff.
+
+**Final recommendation:** Game Design is **READY WITH KNOWN LIMITATIONS** for independent manual owner playtest. Both known documentation-link failures are fixed and the later CI confirms the runtime/test snapshot passes 89/89 plus archive/reference/media validation. The overall Cabinet Forecourt application remains **NOT YET ACCEPTED** until the owner has completed the manual browser/device playtest and the outstanding correction/decision gates are resolved.
+
+
+---
+
 ## 0.3 Final integration round — design stabilization and owner playtest preparation (1 December 2026)
 
 **Role:** Game Designer  
