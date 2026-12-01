@@ -202,12 +202,15 @@ Do not teach the controls unless the participant cannot proceed after a reasonab
 
 ### E. Record and return — approximately 1 minute
 
-1. Let the participant receive the receipt, notebook entry or field impression.
-2. Ask what the record means and whether it is clear that this is a visitor-made game artifact rather than a new documentary archive fact.
-3. Ask the participant to return to the cabinet.
-4. Observe whether their location and any relevant state are preserved correctly.
+1. Let the participant receive the authored quest/discovery notebook entry.
+2. Ask what the record means and whether it is clear that this is a game artifact rather than a new documentary archive fact.
+3. Ask the participant whether they expected to be able to add their own field impression.
+4. Ask the participant to return to the cabinet.
+5. Observe whether their location and any relevant state are preserved correctly.
 
-**Pass signals:** the response is tied to a real action; documentary and interpretive/fictional layers are legible; the participant can return to the cabinet reliably.
+**Known limitation:** the current engine exposes authored discovery notes but does not yet expose a visitor-written Field Impression API. Do not ask the participant to enter text into a control that is not present. Record whether this omission is confusing or materially affects the intended experience; the design lists visitor-authored impressions as an interpretive, browser-local game notebook entry.
+
+**Pass signals:** authored response is tied to a real action; documentary and interpretive/fictional layers are legible; the participant can return to the cabinet reliably. Treat the missing visitor-written impression as a separate P1 design/runtime gap, not as a failed attempt by the participant.
 
 ### F. Persistence and audio — approximately 1–2 minutes
 
