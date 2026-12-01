@@ -712,3 +712,103 @@ The role/task prompt does not override the owner-approved one-cabinet architectu
 - **Substantive Web handoff refresh commit:** `dede193a89f3696db05f80c2dbd3b86a28d1c09b` (based on shared HEAD `4a0349b632fdf415fc58c12b6c395ad0f4570b69`).
 - Exact-HEAD verification on that handoff commit: QA run `46748885546` — **90/90 passed**; archive/reference run `46748885531` — **all stages passed**.
 - This follow-up changes only this Web-owned handoff file; it does not alter runtime code, QA tests, other role files, Work Board, Feature Registry or the original correction states.
+
+
+## Final stabilization continuation — 2 December 2026
+
+**Role:** Web Developer  
+**Task:** JH-WEB-001 — Cabinet host and game-action controls  
+**Status:** **READY WITH KNOWN LIMITATIONS** for independent owner testing. The Web runtime integration changes are committed to the locked branch and archive validation passes, but the current QA workflow is red on one obsolete C4 assertion and no real-browser/device acceptance was available in this session. This is not a C1–C5 acceptance or release decision.
+
+### Repository and branch
+
+- Repository: `ilyaminineli/jihanki-site`
+- Locked branch: `game-design` only
+- Starting HEAD for this Web implementation checkpoint: `6b427a5fc53b07e60be4fc6d60a9d73a63ff9393`
+- Latest branch HEAD inspected before this handoff update: `8a0b9d17f229472ea60e9e844b85bc89860ab19e`
+- Web implementation commits:
+  - `ce79ea64c7bf3221dd53443066f29e49030ab224` — consume the machine-owned game-dialog adapter for long-form Pocket, Notebook and Save / Status content.
+  - `7a89c8f0d9391cd9ea740138ed485cea7bb856a2` — preserve the underlying CRT DOM and dialog opener focus during successful save import/reset.
+  - `c5ba123e303e34cf3d50a13355cbf0786800de46` — stop active one-shots and invalidate queued cue sequences when shared mute is enabled.
+  - `c0aa6ef8bc02834b80b69a8662d69a5814d4f3c7`, `f96aaa1633691e18e0b4974d84233d1b099072a0`, `ff133a80f985eedf3ee3f2c55476d753d2dbf4cd` — service-worker cache namespace refreshes through v69.
+  - `8a0b9d17f229472ea60e9e844b85bc89860ab19e` — reconcile the original JH-UI-001 C4 evidence ledger; C4 remains IN_PROGRESS.
+- Current source blobs at this checkpoint: `js/game/cabinet-host.mjs` `b1570a609f41a67fc123bb0a6812d87daf80be02`; `js/audio.js` `6456858429220c0cc2ae0db7808ccc6c7714a601`; `sw.js` `9b840ea9f6f0ed75200b2b96efad301d28ba9b66`.
+- No per-agent branch was created. No force-push, reset, amend, rebase, merge, PR merge or deployment was performed.
+
+### Owner-correction and evidence reconciliation
+
+Reviewed `docs/README.md`, the shared Work Board and Feature Registry, the owner-correction index, and the complete applicable `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md` brief before implementation. JH-UI-001 is the relevant correction brief; C1–C4 remain IN_PROGRESS and C5 remains BLOCKED. The original brief's C4 ledger was updated in commit `8a0b9d17f229472ea60e9e844b85bc89860ab19e`; no item was marked SOLVED or DEFERRED.
+
+The Integration Coordinator remains the sole editor of `docs/agents/WORK_BOARD.md`, `docs/agents/FEATURE_REGISTRY.md` and the coordinator integration reports. They were inspected, not edited. Their task rows/evidence still require coordinator reconciliation against the recent Systems, Web and QA commits; in particular JH-SYS-003 remains labelled in-progress and JH-QA-003 still requests a test update that must now cover this new dialog contract.
+
+### Work completed and integration
+
+**1. Existing machine-window adapter adoption — C4**
+
+Systems published the machine-owned API in `js/machine.js` commit `ba867b7e29d0150f94b6ea2fe85b43fab90e2e02`. Web calls only:
+- `JIHANKI_MACHINE.openGameDialog({ id, title, content, returnFocus })`
+- `JIHANKI_MACHINE.closeGameDialog(id)`
+- `JIHANKI_MACHINE.getState().activeGameDialogId`
+
+The host does not call private `openSystemPanel()`, modify `#artifact` visibility or create another modal. Systems continues to own the existing artifact window's close button, backdrop, Escape, Tab trap, focus return and shared-audio suppression.
+
+The new placement follows the Game Designer's current §9 table and JH-UI-001 §8.2:
+- **Pocket:** compact item name, truth-layer and short description preview remain in the CRT. `VIEW OBJECT DETAILS` opens the full game-object descriptions in the existing machine window. The archive Collection and machine receipts remain separate.
+- **Field Notebook:** the latest two entries are previewed in the CRT. `OPEN FULL FIELD NOTEBOOK` displays the complete game-local history in the existing window. The optional Field Impression composer remains collapsed in the CRT and game-save-only; it was not expanded or moved into the dialog because JH-OWN-001 has not yet decided its scope.
+- **Save / Status:** storage/read-only state and a short save-scope explanation remain in the CRT. `BACKUP / IMPORT / RESET` opens the existing machine window for save-scope detail and export/import/reset operations. Reset still requires explicit confirmation and uses only the game engine reset API.
+
+All dynamic game names, truth layers, descriptions and notebook text are escaped before insertion into the trusted local dialog markup. Opening preserves the current CRT view and panel; closing returns to that same scene/panel. If the machine rejects an open request because it is in service or an archive transaction is pending, the host announces the reason and leaves the CRT state intact.
+
+**Focus preservation:** Systems' adapter captures the opener and performs focus restoration on close. Engine subscription updates now avoid replacing the underlying CRT DOM while `activeGameDialogId` is set. Successful reset/import then close through `closeGameDialog()` without a second CRT rerender, leaving the original opener connected for focus return.
+
+**2. Shared audio mute behavior**
+
+The existing single `JIHANKI_AUDIO` owner remains authoritative. Web changed only the shared `js/audio.js` implementation: active one-shot Audio instances are tracked and stopped/rewound when mute transitions from off to on; an event-sequence generation token prevents a queued pickup sequence from starting later if the visitor unmutes before the interrupted clip would have ended. The mute preference and ambient player remain shared. No additional audio context, player or preference was created.
+
+**3. Service worker**
+
+Both cache namespaces now read `jihanki-shell-v69` and `jihanki-runtime-v69`. The application shell still uses `index.html`; `js/game/cabinet-host.mjs` and `js/audio.js` remain the existing runtime modules. No separate game document or route was added.
+
+### Verification
+
+| Check | Exact evidence | Result |
+|---|---|---|
+| Systems adapter base | QA Actions run `46750425546` and archive validation run `46750425484` on the Systems adapter commit `ba867b7e29d0150f94b6ea2fe85b43fab90e2e02` | Systems recorded 90/90 QA tests and all archive/reference stages passing. The Systems handoff also notes that there was no dedicated behavioural test for the adapter at that point. |
+| Web integration syntax/archive validation | Archive validation #1450 / run `46751346593`, exact HEAD `ff133a80f985eedf3ee3f2c55476d753d2dbf4cd` | **PASS** — validator completed all stages. |
+| Web integration QA baseline | QA #208 / run `46751346764`, exact HEAD `ff133a80f985eedf3ee3f2c55476d753d2dbf4cd` | **FAIL: 89 passed, 1 failed.** The failing assertion is the QA-owned test `tests/game-action-bank-handoff.test.mjs`, which requires the old CRT disclosure `<details class="crt-game-item-detail"><summary>INSPECT OBJECT</summary>`. The new short-preview + machine-dialog behaviour intentionally follows the owner brief and Designer placement rule. The same test also contains old Notebook-history and Save-Tools disclosure expectations that need reconciliation once the first assertion is updated. This is a test-contract mismatch, not evidence that the browser dialog was exercised. |
+| Current documentation checkpoint | Archive #1451 / run `46751645346` and QA #209 / run `46751645384`, exact documentation HEAD `8a0b9d17f229472ea60e9e844b85bc89860ab19e` | These workflows were in progress at the time of this handoff update; no result is claimed until the jobs complete. |
+
+The workflow command is `node --test tests/*.test.mjs` on Node.js 22. This session had no local repository checkout, so no local `git status`, local Node test execution or clean-working-tree claim is made. No real browser, mobile viewport, screenshots, screen-reader test, keyboard/touch session, or audible audition was available. CI and source inspection are not substitutes for those tests.
+
+### Owner playtest launch and recovery
+
+No package installation or build step is required; this is a static HTML/CSS/JavaScript application.
+
+1. In the repository root: `git checkout game-design`
+2. Update it: `git pull`
+3. Start the local server: `python -m http.server 8000` (Windows alternative: `py -m http.server 8000`).
+4. Open `http://localhost:8000/` in a modern browser. The canonical entry point is `index.html`; do not open `game.html`.
+5. In the original cabinet, choose PHOTO → open canonical record `photo-02` → **FOLLOW RETURN TRACE**.
+
+To clear only game progress, use the in-game **SAVE / STATUS → BACKUP / IMPORT / RESET → RESET GAME SAVE** flow and confirm. Technical recovery only: remove these exact origin-local keys, never the whole local storage:
+- `jihanki.game-engine.save.v1`
+- `jihanki.game-engine.backup.v1`
+- `jihanki.game-engine.recovery.v1`
+
+Do not call `localStorage.clear()` or use broad Clear Site Data; that can erase unrelated archive, collection and machine state. The service worker runs on localhost/HTTPS. After pulling a new revision, hard reload. If an old shell remains cached, unregister only the JIHANKI service worker for this origin and reload; do not erase game or archive saves as cache troubleshooting.
+
+### Remaining issues and dependencies
+
+- **P1 — QA contract mismatch:** QA must replace old CRT disclosure assertions in `tests/game-action-bank-handoff.test.mjs` with the current compact preview + `data-game-dialog` placement contract. Add focused accepted/rejected dialog-open tests, close/return, connected opener focus, Escape/Tab and adapter state/transaction/service guards. QA owns the test file; Web did not edit it.
+- **P1 — integrated UI acceptance:** JH-UI-001 C1–C4 remain IN_PROGRESS pending representative real-browser desktop/mobile evidence. C5 remains BLOCKED until those checks and integrated acceptance are recorded. The Systems API is implemented; its Web adoption is now in the host.
+- **P2 — audio acceptance:** verify active one-shot mute, mute/unmute during the pickup sequence, mute preference persistence, no unintended overlapping ambient loops and audio restoration after closing a game dialog on a real browser/audio output device.
+- **P2 — usability/accessibility:** verify the dialog content at desktop/mobile CRT sizes, keyboard focus and visible focus, focus return to each opener, Escape/backdrop close, screen-reader names, reduced motion and touch operation. Also verify all 16 game action mappings and the eight archive selectors remain separate and discoverable.
+- **Owner decision required:** JH-OWN-001 on whether visitor-authored Field Impression remains in the frozen vertical slice or is deferred. Until decided, the composer remains the existing optional, collapsed game-save-only CRT feature; no new scope was added.
+
+### Owner test priorities
+
+First test all three machine-window entries from their CRT panels and confirm close returns to the exact prior scene/panel and opener: Pocket object details, full Field Notebook history, and Save / Status tools. In the save window, test export, valid/invalid import, cancel reset, and confirmed game-only reset; verify archive collection, canonical Notes, receipts and credits remain unchanged. Then test HOME and Escape with the dialog closed versus dialog open, return from archive records/categories, transaction and maintenance arbitration, keyboard/Tab focus, touch, screen-reader output, service-worker reload, and the mute interruption behavior.
+
+**Persistent handoff:** this file is the Web Developer's role handoff and has been updated for the final stabilization continuation. The original JH-UI-001 ledger was also updated; Work Board, Feature Registry and coordinator reports were left untouched.
+
+**Final recommendation:** Web changes are committed and the owner can manually exercise them on `game-design`, with the QA assertion mismatch and browser/device acceptance gaps made explicit. Do not mark JH-UI-001 solved, do not describe the whole game as fully verified, and do not merge or deploy without the project owner's decision.
