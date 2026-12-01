@@ -37,6 +37,7 @@ This final round changes only Sound Designer-owned files:
 Final-round commits:
 
 - `813091bd886bbd1afe201f04855341aaf1bf4588` — `sound: align soundscape with final cabinet host`
+- `71e2c3fd9a1cb5fdb8e1095b8ddcbe9264fef2ca` — `sound: record integrated CRT runtime loading`
 - `2ef936d798e82681337723ed44a73243d315745f` — `sound: finalize integrated cabinet audio handoff`
 
 Earlier Sound Designer integration commits on this branch:
