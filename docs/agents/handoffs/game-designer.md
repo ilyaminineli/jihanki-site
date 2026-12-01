@@ -1,3 +1,79 @@
+## 0.5 Continuation checkpoint — 2 December 2026
+
+**Role:** Game Designer  
+**Active task:** JH-DES-001 — handoff and implementation-checklist reconciliation. **Status: in-review.**  
+**Features in scope:** JH-FTR-002–JH-FTR-008, JH-FTR-013 and JH-FTR-018.  
+**Locked repository / branch:** `ilyaminineli/jihanki-site` / `game-design` only.  
+**First remote HEAD inspected this session:** `595e906ab33365f901181ec77fb2eb8b9714b76c`.  
+**Base HEAD immediately before the Game Designer documentation write:** `7fe64b8161a7540ea2965ee586ee39f1094a993b`.  
+**Allowed paths:** `docs/design/CABINET_FORECOURT_GAME_DESIGN.md` and `docs/agents/handoffs/game-designer.md` only. No runtime, test, QA, Web, Systems, Sound, Work Board, Feature Registry or owner-correction ledger files were edited.  
+**Local checkout:** unavailable. All repository reads and the branch write use the connected GitHub repository API; no local `git status`, local test run or clean-working-tree claim is made.
+
+### Shared branch changes preserved during this continuation
+
+The remote branch advanced while being inspected. These commits were fetched and preserved before the Game Designer write:
+
+- `47c19329d2b7c0976212183c38f7f2c841409b2d` — QA added the focused operation-cue assertion in `tests/soundscape-handoff.test.mjs`.
+- `cb8fb4f81a3b07e1770747a699be1a897bf98eaa` — Web refreshed its own handoff; no Game Designer-owned file changed.
+- `162ae890eee72050f83bbe4b02109b3012df3047` — QA corrected the operation-cue test's function-boundary marker; only the QA-owned test changed.
+- `453f9ffa4d654e49b645a01691b12945cccf874b` — Web added its QA follow-up to the Web handoff.
+- `111c919133468152ddf74c427d493a8af05cd88a` — QA refreshed the current QA report.
+- `2086a41039a8279b9a0249109c72255bac51dfcb` — QA refreshed the owner playtest guide.
+- `7fe64b8161a7540ea2965ee586ee39f1094a993b` — QA refreshed its persistent role handoff.
+
+The initial operation-cue test attempt failed in runs #173/#174 because the function-boundary marker used a literal backslash-n. QA corrected the QA-owned test; the exact-HEAD run #179 now passes. No QA, Web, Systems or Sound files were edited by Game Design.
+
+### Repository and authored implementation state
+
+- The only player-facing environment remains the original JIHANKI cabinet at `index.html`; access is PHOTO → canonical documentary record `photo-02` → FOLLOW RETURN TRACE → CRT scene. No second game shell or page is used.
+- `data/game/world.json` remains unchanged in this continuation: two fictional scenes (`cabinet-forecourt`, `machine-interior` / Return Channel), thirteen stable hotspot IDs, two fictional object IDs and optional `quest-three-marks`.
+- Three Marks still has exactly three completion conditions: collect `obj-carbon-slip`, inspect `relay-plate`, and select Listen at `return-pipe`. Selecting Listen is what the `sound-heard` condition records; audible playback is not required. The slip-slot and cooling-switch interactions remain optional.
+- The only canonical archive anchor is `photo-02` (Documentary). Scenes, Carbon Slip, Return-Channel Rubbing and Three Marks remain Fictional. Field Impression is Interpretive and stored only in game-local state.
+- The original eight archive selectors remain distinct from the eight small scene-mapped game-action controls. Their measured 904 × 1656 coordinate model, transparent hit areas, inline pictograms, native accessible names and visibility rules are unchanged. This continuation changes no control, DOM ID, handler, coordinates or responsive rule.
+- Physical HOME exits game mode to normal JIHANKI home while preserving the game save. BACK TO TRACE returns from temporary archive browsing to the saved game view. The in-world `channel-return` hotspot transitions from Return Channel to Forecourt. These behaviours must remain distinct.
+- Compact CRT disclosures exist, but C4 still depends on a machine-owned public dialog adapter for long-form content. The private `openSystemPanel()` must not be called directly; do not manipulate `#artifact` or add a second modal.
+
+### Owner-correction research and status
+
+Reviewed `docs/implementation/owner-correction-briefs/README.md` and the complete applicable brief **JH-UI-001 — Machine Mode, HOME Lifecycle and CRT Integration**. It is the only indexed owner-correction brief. Its original ledger remains authoritative:
+
+- C1 — HOME lifecycle: **IN_PROGRESS**.
+- C2 — round-control pictograms: **IN_PROGRESS**.
+- C3 — CRT visual parity: **IN_PROGRESS**.
+- C4 — compact CRT and machine-window reuse: **IN_PROGRESS**.
+- C5 — integrated acceptance: **BLOCKED**.
+
+No correction is SOLVED or DEFERRED. Browser/device evidence at representative desktop and mobile sizes remains necessary; automation and documentation updates do not solve visible UI corrections.
+
+**JH-DES-002 / JH-OWN-001:** the optional Field Impression composer and Systems `recordImpression()` API are already implemented in current host/engine source. The project owner has not decided whether the feature belongs in the frozen vertical slice or should be deferred. Keep JH-DES-002 **BLOCKED**. It must not become a Three Marks condition, progression gate or canonical archive fact.
+
+### Exact verification at the latest branch HEAD
+
+- QA baseline **#179 / run ID `46746839376`**, exact current commit `7fe64b8161a7540ea2965ee586ee39f1094a993b`: **90 tests passed, 0 failed, 0 skipped, 0 TODO**. GitHub Actions log confirms command `node --test tests/*.test.mjs` on Node.js 22.
+- Archive/reference validator **#1419 / run ID `46746839345`**, same exact commit: all stages passed. Logs confirm JavaScript syntax, game validation, interface validation, archive integrity for **361 runtime records**, and a current **341-asset** media manifest.
+- The failed #173/#174 attempts were fixed in QA commit `162ae890`; #179 is the latest verified suite. This was a QA test-source correction, not a game-runtime fix.
+- I parsed the remote `data/game/world.json` and checked both scene IDs, all thirteen hotspot IDs, both object IDs, the optional quest ID and its exact three conditions, the `photo-02` archive anchor and HOME/BACK TO TRACE orientation. This was a source-content check, not a run of the repository validator.
+- No local Node test, real-browser session, desktop/mobile viewport capture, touch-device, keyboard traversal, screen-reader, contrast, audible-playback or unfamiliar-player test was performed by Game Design.
+
+### PR and cross-role dependencies
+
+- PR #18 remains closed, draft-marked and unmerged. Its head is `docs/art-game-direction-and-milestones` at `902f66a8ef3a7b7607106f9d304f84dc355f50a8`, not `game-design`; it is historical review context only. No PR, merge or deployment was made.
+- The Integration Coordinator owns Work Board and Feature Registry updates; neither was edited. JH-DES-001 remains **in-review**; JH-DES-002 remains **blocked**. The shared board and Feature Registry still cite older QA evidence (run #171/#1411); these coordinator-owned references need alignment to #179/#1419.
+- QA has refreshed the QA report, playtest guide and persistent QA handoff, but their latest evidence headers still cite #175/#1415. The current exact-HEAD Actions evidence is now #179/#1419; QA/Coordinator should align those references without changing the test scope.
+- The QA report, QA playtest guide and Feature Registry describe Field Impression as implemented with owner scope pending. An older P1 statement remains only in the QA report's explicitly superseded historical section.
+- The current Web handoff's QA follow-up cites #175/#1415; Web owns any subsequent refresh of that reference.
+- Systems/Web own the public machine-dialog adapter dependency for C4. Project owner owns JH-OWN-001 and the independent browser/device acceptance.
+
+### Continuation rules
+
+1. Continue only JH-DES-001 within the two allowed Game Designer paths unless a new task is registered.
+2. Preserve the current world IDs, quest conditions, truth layers and single-cabinet architecture. Do not change `data/game/world.json` under this documentation-only continuation.
+3. Do not edit QA tests/reports, Web/Systems/Sound implementation, coordinator-owned files or the original JH-UI-001 ledger.
+4. Do not mark JH-UI-001 corrections or JH-DES-002 solved; visible UI acceptance and the owner scope decision remain open.
+5. Before another write, re-fetch the locked `game-design` HEAD and use an expected-HEAD, fast-forward-only update. The resulting commit SHA for this continuation is included in the session closeout.
+
+---
+
 ## 0.4 Final-round completion — current CI reconciliation and remaining owners (1 December 2026)
 
 **Role:** Game Designer  
