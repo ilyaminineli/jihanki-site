@@ -327,6 +327,15 @@ function exportGameSave() {
   }
 }
 
+function refreshSaveToolsPanelAndFocus() {
+  const panel = currentPanel || "status";
+  renderGame(panel);
+  // Systems has restored focus to the original opener on close; this render
+  // replaces that node, so move focus to its equivalent fresh control.
+  const nextOpener = screen?.querySelector('[data-game-dialog="save-tools"]');
+  nextOpener?.focus?.();
+}
+
 function resetGameSave() {
   if (!engine) return;
   if (!window.confirm("Reset only the Cabinet Forecourt game save? Archive records, collections, receipts and credits will remain unchanged.")) return;
@@ -343,6 +352,7 @@ function resetGameSave() {
     return;
   }
   notice = "GAME SAVE RESET. THE CANONICAL ARCHIVE AND MACHINE TRANSACTIONS ARE UNCHANGED.";
+  refreshSaveToolsPanelAndFocus();
   announce(notice);
 }
 
@@ -363,6 +373,7 @@ async function importGameSaveFile(file) {
       return;
     }
     notice = "GAME SAVE IMPORTED.";
+    refreshSaveToolsPanelAndFocus();
     announce(notice);
   } catch (_) {
     setGameDialogStatus("IMPORT FAILED / FILE COULD NOT BE READ.");
