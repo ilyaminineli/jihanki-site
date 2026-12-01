@@ -182,13 +182,37 @@ This contract changes the implementation boundary, not the artistic thesis: the 
 The latest owner decision clarifies the meaning of HOME:
 
 - The normal JIHANKI home with MEMORY MAP, COLLECTION, SOUND LAB, SEARCH, SOUND and CHRONOLOGY remains the application's main home.
-- Cabinet Forecourt is an optional game mode entered contextually through the archive. It is not the main home or default boot screen.
+- Cabinet Forecourt is an authored exploration context within the same JIHANKI art game, entered contextually through the archive-world. It is not a separate product, application or second main experience. Ordinary JIHANKI home and Memory Map remain the stable orientation point within that one work.
 - Physical HOME while game mode is active exits game mode to the normal JIHANKI home through the existing machine-owned JIHANKI_MACHINE.exitGameMode() / EXIT_GAME_MODE path.
 - The game save is preserved. Do not call engine.returnToStart() for physical HOME; that method returns to the game-world starting scene.
 - BACK TO TRACE is a separate in-mode return from an archive view to the saved game scene.
 
 This owner correction supersedes earlier wording in this contract that said HOME returns to the Forecourt/start scene. See [JH-UI-001](../implementation/owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md).
 
+
+## 12. Owner direction — archive and game are one experience (2 December 2026)
+
+The latest project-owner direction clarifies the overall product identity and supersedes any interpretation of Cabinet Forecourt as a separate or merely optional game product.
+
+**JIHANKI is one integrated art game. The archive is its world, documentary substance, evidence, geography, chronology, relationships and audiovisual material. The game is the way visitors operate, explore, inspect, connect, interpret and remember that archive through the machine.**
+
+This is an experience-level decision. It does not require deleting internal runtime states or renaming every technical view. Terms such as archive view, exploration state or game mode may describe implementation and presentation states, but they must not suggest two products, two separate navigation systems or an optional game bolted onto an archive website.
+
+Required consequences:
+
+- Memory Map, categories, Search, Chronology, record/artifact viewer, relationships, Collection, receipts, Museum, Memory Traces, Field Impressions, Sound Lab, Archive Listening and Maintenance remain core ways to play and explore the same machine-world.
+- A visitor must be able to move between documentary records and authored scenes without losing context or leaving the cabinet.
+- Game scenes and investigations must use canonical archive IDs and existing subsystem owners rather than duplicating source material or recreating existing archive features.
+- The archive must remain directly usable. Essential photographs, documents, recordings and provenance must never require solving a puzzle first.
+- A canonical record can be encountered through a scene, map, chronology, category selector, Search, receipt, Collection or relationship, and every route must resolve to the same source record.
+- Game progression and fictional objects remain logically separate from archive collection, credit transactions and source records. Unity of experience does not mean merging data responsibilities.
+- The normal JIHANKI home and Memory Map are not an "archive product" outside the game. They are stable orientation and navigation states within the same work.
+- Physical HOME keeps the owner-approved behaviour: return to ordinary JIHANKI home, preserve game progress and never erase the saved investigation. BACK TO TRACE remains the in-context return to the saved scene.
+- The five game-wide editorial rules in DEVELOPMENT_MILESTONES.md and JIHANKI_ART_GAME_DESIGN_BIBLE.md apply to all UI, writing, content, clues, relationships, sound descriptions and authored fiction.
+
+The acceptance question is not merely whether the game runs inside the cabinet. It is whether visitors experience one coherent world in which the machine, archive and gameplay naturally depend on one another. If a visitor experiences a separate archive website and a separate game that happen to share a cabinet frame, the integration is incomplete.
+
+This direction changes the product and design interpretation; it does not silently resolve any implementation item in JH-UI-001. Those items retain their original statuses and evidence requirements.
 
 ## Owner-correction briefs — current owner decisions
 
