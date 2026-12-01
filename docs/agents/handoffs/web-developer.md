@@ -865,3 +865,10 @@ Design/owner documents updated:
 - docs/implementation/owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md
 
 **Acceptance boundary:** the standard/wide toggle, desktop reading size and layout, scrolling, dialog close/focus return, restoration of the previous game view, and mobile standard-width fallback still require real-browser/device verification. C4 remains IN_PROGRESS and C5 remains BLOCKED until the original acceptance evidence is recorded. No owner-correction item is marked SOLVED or DEFERRED.
+
+## Automated verification — expanded reading mode (2 December 2026)
+
+- Latest implementation/test source SHA: `f126012ca734f9c073615225e516cb8a28807ae5`.
+- QA #245 / Actions `46765986566`: **96/96 passed**, 0 failures, Node.js 22. This includes the dedicated artifact-window reading/wide-mode contract test.
+- Archive validator #1488 / Actions `46765986552`: all stages passed on the same exact SHA; 361 runtime archive records / 341 media assets.
+- The following documentation-only reconciliation follows that tested source SHA; it does not alter application runtime or tests. UI acceptance remains open: no real-browser desktop/mobile screenshot or interaction session, touch, keyboard focus, screen-reader or audible-playback verification is claimed. JH-UI-001 C4 remains IN_PROGRESS and C5 remains BLOCKED.

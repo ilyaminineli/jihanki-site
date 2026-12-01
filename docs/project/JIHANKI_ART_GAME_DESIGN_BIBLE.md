@@ -192,8 +192,6 @@ The interface should feel like part of the world. The CRT and artifact window ar
 - The existing #artifact machine window carries extended reading, source context, object/evidence inspection, clue comparison, investigation detail, full game-local history and multi-step game tools. It is an approved gameplay surface, not an archive-only dialog.
 - On desktop the artifact window may open in an optional wide reading mode; text keeps a comfortable measure while maps, media and comparison layouts may use the additional width. Mobile retains the standard constrained window.
 
-The interface should feel like part of the world:
-
 - Receipts are compact records of completed operations and discoveries.
 - Inventory resembles a storage tray, cabinet shelf or carried pouch.
 - The map resembles a machine routing diagram, annotated field map or archive plan.
