@@ -222,7 +222,8 @@ No real-browser, device, screen-reader, audio audition, offline storage, quota/r
 **Shared remote branch:** `game-design`  
 **Base HEAD inspected for this handoff:** `8c3dabad01f7f0fad075491866eb590fe3d9054f`  
 **Commit:** `design: align scene orientation with machine HOME lifecycle`  
-**Changed paths by this Systems task:** `docs/agents/handoffs/systems-engineer.md` only.  
+**Changed paths by this Systems task:** `docs/agents/handoffs/systems-engineer.md` only.
+**Handoff content commit:** `04403c1d32a06efd06f3b6e62a89abfe8673b18f` (this is the commit that replaced the placeholder with the refreshed handoff).  
 **Systems engine/schema/test paths changed by this handoff:** none.  
 **Other roles' paths changed by this handoff:** none.
 
