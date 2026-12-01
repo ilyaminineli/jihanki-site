@@ -9,13 +9,13 @@ This is a test protocol, not a walkthrough. Do not explain the machine-world mod
 ## 0. Owner quick start
 
 **Tested branch:** `game-design`  
-**Latest verified QA baseline:** Actions run #233, ID `46755640663`, exact tested HEAD `399ffc6439f4d4307ef1f61903458e09e3073106` — 94/94 passed, 0 failed, 0 skipped, 0 TODO. Coverage includes the machine-owned dialog lifecycle, compact CRT routing, Save / Status focus restoration, accepted/rejected cue dispatch and active-mute sequence cancellation.  
-**Archive/reference validation:** Actions run #1476, ID `46755640553`, on the same tested HEAD — all stages passed; 361 runtime archive records / 341 assets.  
+**Latest verified QA baseline:** Actions run #235, ID `46756085490`, exact tested HEAD `837f9c345a8da82506d0d384e3981a220bbf6586` — 94/94 passed, 0 failed, 0 skipped, 0 TODO. Coverage includes the machine-owned dialog lifecycle, compact CRT routing, Save / Status focus restoration, accepted/rejected cue dispatch and active-mute sequence cancellation.  
+**Archive/reference validation:** Actions run #1478, ID `46756085423`, on the same tested HEAD — all stages passed; 361 runtime archive records / 341 assets.  
 **Entry point:** `index.html` on the local static server
 
 This is a static HTML/CSS/JavaScript application. No package install or build step is required for the owner playtest.
 
-**Verification boundary:** the 94/94 result is a GitHub Actions Node.js 22 regression run, not a browser/device or screen-reader playtest. It exercises the machine dialog and focus lifecycle in a VM/harness and tests shared mute interruption without measuring audible playback. Tested commit: `399ffc6439f4d4307ef1f61903458e09e3073106`. Later changes up to this guide update are QA documentation only; test/runtime code is unchanged. Complete the manual matrix on the current shared branch and record the exact browser/device and viewport before marking any UI correction solved.
+**Verification boundary:** the 94/94 result is a GitHub Actions Node.js 22 regression run, not a browser/device or screen-reader playtest. It exercises the machine dialog and focus lifecycle in a VM/harness and tests shared mute interruption without measuring audible playback. Tested commit: `837f9c345a8da82506d0d384e3981a220bbf6586`. Later changes up to this guide update are QA documentation only; test/runtime code is unchanged. Complete the manual matrix on the current shared branch and record the exact browser/device and viewport before marking any UI correction solved.
 
 
 1. Check out or update the shared branch:
