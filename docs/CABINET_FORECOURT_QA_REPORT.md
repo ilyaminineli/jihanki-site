@@ -3,10 +3,10 @@
 **Date:** 1 December 2026  
 **Role:** QA Engineer  
 **Target branch:** `docs/art-game-direction-and-milestones`  
-**Latest PR head inspected:** `28eba61cffd89e9d4313df5b90b5bd3b55377489`  
+**Latest branch head before this report update:** `5b19b7aedb6b89f143e95e90611fd42f5598f386`  
 **Latest runtime snapshot inspected:** `d1c6c6995a19610b0c12abf94cdaccc8b871c45b`  
 **PR #18:** open, draft, unmerged  
-**Branch comparison at inspection:** 107 commits ahead, 2 behind `main`  
+**Branch comparison at inspection:** 109 commits ahead, 2 behind `main`  
 **Deployment:** none initiated
 
 ## 1. QA verdict
@@ -15,10 +15,9 @@
 
 The QA baseline and archive validator both passed at the latest code-and-test commit:
 
-- QA baseline run **#72**, run ID `46678358184`, commit `09c7434e5030aeb26a78c90da0a8fb8a9b0a6f7e`: **76 passed, 0 failed, 0 TODO, 0 skipped**.
-- Archive validator run **#1260**, run ID `46678358453`, same commit: **success** across syntax, game world/state, interface hierarchy, archive/relationship/local-asset integrity and media-manifest checks.
-
-The branch advanced after those runs to `28eba61cffd89e9d4313df5b90b5bd3b55377489` with a Web Developer handoff-document change only; no runtime or QA test source changed after the green run. Archive validator run #1261 was triggered for that newer branch head and was still in progress at the time this report was prepared.
+- QA baseline run **#73**, run ID `46678544875`, commit `28eba61cffd89e9d4313df5b90b5bd3b55377489`: **76 passed, 0 failed, 0 TODO, 0 skipped**.
+- Archive validator run **#1262**, run ID `46678544909`, same commit: **success** across syntax, game world/state, interface hierarchy, archive/relationship/local-asset integrity and media-manifest checks.
+- Archive validator run **#1263**, run ID `46678775878`, branch head `5b19b7aedb6b89f143e95e90611fd42f5598f386`: **success**. The intervening change was QA report documentation only; runtime and QA test source remained unchanged after run #73.
 
 This is a **source-level and automated acceptance pass**, not a completed real-browser release sign-off. Desktop/mobile visual behaviour, physical touch input, screen-reader operation, actual audio playback and an unfamiliar-player session still require execution against a browser build.
 
