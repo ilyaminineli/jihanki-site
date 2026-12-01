@@ -2,30 +2,32 @@
 
 **Role:** Game Designer  
 **Branch:** `docs/art-game-direction-and-milestones`  
-**Latest shared branch inspected:** `d34341b675e0285b73bcfba0ec73bc5faedd32c7`  
-**Status:** Game content and design contract corrected; latest Web host transaction-arbitration change inspected  
+**Latest shared branch inspected:** `d1c6c6995a19610b0c12abf94cdaccc8b871c45b`  
+**Status:** Design/data contract corrected to the latest QA state map; remaining host work handed to Web Developer  
 **Owned paths:** `data/game/world.json`, `docs/CABINET_FORECOURT_GAME_DESIGN.md`, this handoff
 
 ## 1. Owner decision applied
 
-JIHANKI is one application and one machine. The original vending machine remains the persistent player-facing world. All game scenes are content states in the original CRT. A separate game website, page, shell, iframe or replacement control set is not an approved play destination.
+JIHANKI is one application and one vending machine. The original cabinet is the persistent player-facing world; all game scenes are rendered inside its CRT. No separate game homepage, full-page shell, iframe or navigation away from the original application is approved.
 
-Entry is contextual to the existing PHOTO archive path: **PHOTO → canonical `photo-02` record → FOLLOW RETURN TRACE**. The visitor remains inside `index.html`.
+Game entry remains contextual: **PHOTO → canonical `photo-02` record → FOLLOW RETURN TRACE**. Physical selectors are reused in place with an authored state-specific machine grammar; no second game-control bank is added.
 
 ## 2. Current implementation inspected
 
-At the latest shared revision inspected:
+At the latest branch revision inspected:
 
-- `index.html` contains the original machine and loads the in-CRT host adapter; it has no link to `game.html` as a play destination.
-- `game.html` is a redirect to `index.html`, not a playable game shell.
-- `js/game/cabinet-host.mjs` mounts game scenes in `#screen-content`, renders in-CRT hotspots and Pocket/Notebook/Status panels, and adds FOLLOW RETURN TRACE to the canonical `photo-02` record.
-- The host adapter does not repurpose the physical selector bank. The original selector handlers continue opening the original archive categories. A BACK TO TRACE control restores the previously active game scene when a category/record temporarily occupies the CRT.
-- The NOTES category can expose a separate GAME FIELD NOTEBOOK action. It does not replace canonical Notes.
-- The adapter does not intercept COIN. The original `js/machine.js` handler continues to call `acceptCoin("physical")`; credits remain archive credits.
-- The physical HOME control calls `engine.returnToStart()` while game mode is active. It returns to the stable `cabinet-forecourt` CRT scene and preserves game progress.
-- The physical MEMORY / PICK UP control has an explicit `pendingGameDelivery(data)` predicate, checks `purchasePending` / pending transaction status and the maintenance state, verifies the Forecourt scene and that Carbon Slip is not already held, then dispatches `engine.performAction("pickup-tray")`.
-- The Web Developer's latest transaction guard currently consumes a physical pickup click while an archive transaction is pending and announces that the game delivery will wait. Because the original machine's dispense handler is registered on the same control, this must be checked: the owner experience requires the pending archive dispense to complete first, not be blocked by the game adapter. See the Web handoff below.
-- The shared `window.JIHANKI_AUDIO` remains the audio owner. Game pickup uses the pickup-only sequence and does not use the purchase ticket cue.
+- `index.html` remains the player-facing application and loads the integrated game engine and `js/game/cabinet-host.mjs`.
+- `game.html` redirects to `index.html`; it is not the playable destination.
+- `js/game/cabinet-host.mjs` mounts game scenes inside `#screen-content` and renders the Forecourt/Return Channel content as CRT states.
+- The host adds **FOLLOW RETURN TRACE** to canonical `photo-02` and keeps the current game scene/save in its own state.
+- The host currently does **not yet implement** the state-specific physical selector mapping required by the latest QA test: the latest inspected adapter contains the game hotspots/panels, but not all product-button bindings, state labels and accessible-name updates.
+- The physical HOME handler currently calls `engine.returnToStart()` and renders Forecourt regardless of the current scene. It does not yet implement the second HOME transition from Forecourt to ordinary machine home.
+- The Web Developer's latest commit `d1c6c69` routes MEMORY / PICK UP in Return Channel to the game Pocket, without archive dispense.
+- The same adapter suppresses a second Forecourt pickup when Carbon Slip is already held, displays the explicit already-retrieved status and stops the click from reaching archive dispense.
+- A pending archive purchase is checked before game pickup. When pending, the handler returns without consuming the event, leaving the original machine dispense handler available.
+- Maintenance state, ordinary/archive view and the original service long-hold path are preserved by the current guards.
+- COIN remains owned by `js/machine.js`; the game adapter does not treat it as game currency.
+- The shared `window.JIHANKI_AUDIO` remains the only audio owner.
 
 This is source inspection, not a real browser/device playtest.
 
@@ -34,30 +36,29 @@ This is source inspection, not a real browser/device playtest.
 ### `data/game/world.json`
 
 - Preserved the world ID, both stable scene IDs, all current hotspot IDs, object IDs, quest ID and canonical archive reference `photo-02`.
-- Kept `environment: "crt-forecourt"` and `environment: "crt-return-channel"` so these scene identifiers describe in-CRT content states rather than duplicate cabinet or separate room environments.
-- Corrected the world and scene orientation text: entry comes from the canonical PHOTO record and FOLLOW RETURN TRACE; HOME returns to the starting Forecourt CRT state and preserves progress.
+- Kept `environment: "crt-forecourt"` and `environment: "crt-return-channel"` to identify in-CRT content states, not duplicate cabinet art or separate rooms.
+- Updated world/scene orientation text to match contextual PHOTO entry, Forecourt/Return Channel selector states and two-stage HOME.
 - Clarified that the Carbon Slip is fictional and retrieved through physical MEMORY / PICK UP without spending credits, consuming archive stock or creating a purchase receipt.
-- Preserved the optional Three Marks condition set: collect Carbon Slip, inspect `relay-plate`, select Listen at `return-pipe`.
+- Preserved the optional Three Marks conditions: collect Carbon Slip, inspect `relay-plate`, select Listen at `return-pipe`.
 - Preserved the written pulse response; actual playback is not a progression requirement.
 - Kept slip-slot use and cooling-relay operation optional.
 
 ### `docs/CABINET_FORECOURT_GAME_DESIGN.md`
 
-- Replaced the earlier, superseded idea of context-sensitive physical selector labels with a stable mapping: VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERFORMANCE remain the physical categories in game mode.
-- Specified that game-specific actions belong to in-CRT hotspots and panels.
-- Specified the contextual PHOTO → `photo-02` → FOLLOW RETURN TRACE entry.
-- Corrected HOME to call `engine.returnToStart()` and stay in game mode at `cabinet-forecourt`.
-- Defined COIN as the original, unmodified archive-credit control.
-- Defined explicit pending-delivery guards for game pickup and archive transaction priority.
-- Kept the game Pocket/Field Notebook, inventory, quest, notebook discoveries and rewards distinct from canonical archive data, archive collections and receipts.
+- Replaced the earlier archive-only selector interpretation with the newer state-specific physical selector map now required by QA.
+- Added both Forecourt and Return Channel maps using the original eight physical controls.
+- Specified that the original archive labels/handlers are restored on exiting game mode; the controls are not duplicated.
+- Specified two-stage HOME: Return Channel → Forecourt via `engine.returnToStart()`, then Forecourt → ordinary machine home/archive through the original machine HOME path, with game save preserved.
+- Specified that MEMORY / PICK UP in Return Channel opens Pocket; in Forecourt it retrieves only the pending Carbon Slip; repeated pickup is suppressed; maintenance/archive transactions retain priority.
+- Kept the Pocket/Field Notebook, game inventory, quest, notes and rewards distinct from canonical archive data, archive collections and receipts.
 
 ### `docs/CABINET_FORECOURT_GAME_DESIGN_HANDOFF.md`
 
-Updated this role-specific handoff with the source-level host review, QA results and remaining Web-owned event-ordering check.
+Updated this durable role handoff with latest source inspection, CI findings and explicit Web implementation requests.
 
 ## 4. Previous work salvaged
 
-- The original two connected scenes and all stable IDs.
+- Both original scene IDs and all stable spot/action IDs.
 - Canonical documentary archive source `photo-02`.
 - Fictional Carbon Slip and Return-Channel Rubbing.
 - Optional Three Marks discovery and its deterministic three-condition logic.
@@ -67,73 +68,81 @@ Updated this role-specific handoff with the source-level host review, QA results
 - Documentary, fictional and interpretive truth-layer separation.
 - Systems engine and save APIs.
 
-No canonical archive record, source media, original selector, purchase transaction, archive collection or maintenance code was modified by this role.
+No canonical archive record, source media, original selector element, purchase transaction, archive collection or maintenance code was modified by this role.
 
-## 5. Corrected selector contract
+## 5. Delivered physical-control design
 
-All eight physical selectors retain their original labels and archive-category handlers while the game is active:
+### Forecourt
 
-- VIDEO → `video`
-- PHOTO → `photo`
-- UTAU → `utau`
-- DOCS → `text`
-- MUSIC → `music`
-- SOUND → `sound`
-- NOTES → `text-index` (with GAME FIELD NOTEBOOK offered separately)
-- PERFORMANCE → `performance`
+1. `#video` → FACE / inspect cabinet.
+2. `#photo` → PHOTO / canonical `photo-02`.
+3. `#note` → LISTEN / `forecourt-hum`.
+4. `#yokai` → SEAM / enter Return Channel.
+5. `#music` → WAIT.
+6. `#sound` → STATUS panel.
+7. `#text` → POCKET.
+8. `#other` → NOTEBOOK.
 
-The CRT itself owns scene hotspots: inspect, listen, use, operate, compare, enter and wait. The physical selector bank is not converted into a parallel game control row. Returning from an archive view restores the same current game scene.
+### Return Channel
+
+1. `#video` → RELAY / `relay-plate`.
+2. `#photo` → PIPE / `return-pipe` Listen.
+3. `#note` → USE SLIP / `slip-slot`.
+4. `#yokai` → COOLING / `cooling-switch`.
+5. `#music` → COMPARE / `three-cut-marks`.
+6. `#sound` → WAIT.
+7. `#text` → POCKET.
+8. `#other` → NOTEBOOK.
+
+The physical selector elements remain the original controls; only their contextual labels/actions change while the game is active. Ordinary archive mode restores the original VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERFORMANCE categories.
 
 ## 6. Outstanding cross-role handoffs
 
-### Web Developer — physical pickup must yield to a pending archive dispense
+### Web Developer — remaining selector and HOME integration
 
-The current adapter's explicit `pendingGameDelivery(data)` predicate and `purchasePending` guard are useful. However, the branch version inspected shows the pending-purchase branch calling `event.preventDefault()` and `event.stopImmediatePropagation()`. Since the original machine's `#memory-button` click handler is registered in `js/machine.js`, this prevents its original archive `dispense()` handler from completing a pending purchase while the game CRT is active.
-
-Required behaviour:
-1. When maintenance is active, leave the original service gesture/handler alone.
-2. When the ordinary archive/category/record view is displayed, leave the original archive dispense handler alone.
-3. When the game view is active but an archive purchase is pending, allow the original machine handler to complete that pending archive dispense; do not consume the click as a game pickup.
-4. Only when no archive transaction is pending, the Forecourt CRT is active, the Carbon Slip is not already held and `pickup-tray` is present should the host consume the click and dispatch `engine.performAction("pickup-tray")`.
-5. Preserve the original `pointerdown` long-hold path for maintenance.
-6. Re-run the machine-host architecture suite and add a browser check for a pending archive purchase followed by Carbon Slip pickup.
-
-Do not remove the explicit pending-delivery predicate or bypass the machine purchase model. This is a Web-owned host event-ordering fix; the Game Designer has not changed the adapter.
+1. Bind the original eight `.product` controls (or the existing product container) when game mode becomes active.
+2. Apply the exact Forecourt and Return Channel labels/actions in §5. Update accessible names along with visible text; keep hit areas and positions unchanged.
+3. Route each selector to the corresponding engine action or game panel; preserve the in-CRT hotspots as alternate direct access if desired.
+4. On exit from game mode, restore the original labels and normal `js/machine.js` archive handlers.
+5. HOME from Return Channel must call `engine.returnToStart()`, preserving progress and staying in game mode at Forecourt.
+6. HOME from Forecourt must set `gameMode = false` and then invoke the original machine HOME path to restore ordinary machine home/archive. Do not reset the engine/save.
+7. Preserve the current correct MEMORY / PICK UP logic: Return Channel opens Pocket; Forecourt collects pending Carbon Slip; already-held suppresses archive dispense; pending archive transaction and maintenance take priority.
+8. Keep COIN machine-owned and preserve shared sound/mute behaviour.
 
 ### Systems Engineer
 
-- Keep the engine return contract unconditional and progress-preserving: `returnToStart()` returns to `cabinet-forecourt` without resetting game save state.
-- Keep game objects, notebook, quest flags and saves separate from archive data, stock, credits and receipts.
-- Preserve the stable authored action and condition IDs.
+- Keep `returnToStart()` unconditional and progress-preserving; it returns the CRT to `cabinet-forecourt`.
+- Keep game objects, notebook, quest flags and saves separate from archive records, collections, stock, credits and receipts.
+- Preserve stable scene/action/condition IDs.
 
 ### Sound Designer
 
-- Keep `window.JIHANKI_AUDIO` as the sole audio owner and preserve the shared mute preference.
-- Forecourt uses `idle`; Return Channel uses `service`; archive reading/browsing and game collection use the existing profiles.
+- Keep `window.JIHANKI_AUDIO` as the only sound owner and preserve the shared mute preference.
+- Forecourt uses `idle`; Return Channel uses `service`; Pocket/Notebook use the existing `collection` profile.
 - Carbon Slip uses the pickup-only `takeOff` + `pickupClose` sequence. Do not emit `ticket` for a game object or duplicate physical control feedback.
 
 ### QA Engineer
 
-- Test the original cabinet as the persistent frame, in-CRT scene states, canonical PHOTO entry, the eight original selectors, COIN, HOME, pickup, Pocket, Notebook, archive category return, receipts, maintenance, keyboard, touch and reduced motion.
-- Test that a pending archive transaction completes before any game delivery.
-- Test that Carbon Slip collection changes only game save state.
-- Keep the architecture P0 if the visitor can only play through a separate page, iframe or second shell.
+- Verify the dynamic physical selector map and restoration of archive labels outside game mode.
+- Verify both HOME stages preserve save state and remain inside the same application.
+- Verify Return Channel pickup opens Pocket, and repeated Forecourt pickup does not dispense a random archive item.
+- Verify pending purchase and maintenance paths retain original machine behaviour.
+- Then perform real desktop/mobile, keyboard/touch, accessibility, audio and unfamiliar-player playtests.
 
 ## 7. Verification and limits
 
 Source-level checks performed:
-- Inspected the latest shared branch revision and current adapter/machine handler.
-- Confirmed `index.html` loads the integrated host and contains no separate game play link.
-- Confirmed `game.html` redirects to the canonical machine application.
-- Confirmed the current adapter has contextual FOLLOW RETURN TRACE entry and calls `engine.returnToStart()` for physical HOME.
-- Confirmed current host has a named `pendingGameDelivery(data)` check and reads the machine's pending purchase state before attempting game pickup.
-- Parse-checked the updated `data/game/world.json` before committing.
+- Inspected the latest shared branch and current Web host adapter.
+- Confirmed `index.html` loads the integrated host and that the legacy `game.html` points back to the canonical app.
+- Confirmed the contextual PHOTO record action exists and no generic game launcher is used.
+- Confirmed the current Web adapter handles pending transaction priority, Return Channel Pocket access and duplicate Forecourt pickup suppression.
+- Confirmed the current Web adapter's two remaining gaps: state-specific selector binding and two-stage HOME exit.
+- Parse-checked the revised `data/game/world.json`.
 
-CI status at the latest run inspected before this revision:
-- Archive validation passed on Game Designer commit `932fbd375141be6f70a0bbc73865e167b76474e2`.
-- QA baseline reported 72/73 tests passing on the same commit. The only failure was the selector table's exact three-column header text; the selector mapping content was present but the header did not match QA's required `| Existing selector | Existing label / category | Meaning while game mode is active |`.
-- The pending purchase/dispense guard and physical pickup ordering now pass the automated assertion: the host returns without consuming the event while `purchasePending` is true, leaving the original `js/machine.js` dispense handler available.
-- The present documentation correction aligns the table header and combines label/category in the required column. A fresh QA run is required to confirm the final result.
+CI checkpoint before the latest Web commit:
+- Archive validation passed on branch commit `92e1ee4a0e912621710f174f625c36fbe18bff29`.
+- QA baseline on commit `803c062652cc74d6fadd5f571204b98a344cd3da` reported **72 passed, 4 failed (76 total)**. The failing architecture tests concerned two-stage HOME, the physical selector map, Return Channel Pocket and duplicate pickup suppression. The Web Developer's later commit `d1c6c69` addresses the Return Channel Pocket and duplicate-pickup failures. The state-specific selector host binding and two-stage HOME remain unimplemented in the latest inspected adapter.
+- The design table in this commit now specifies the exact selector rows expected by QA. A fresh QA run after the next Web integration commit is required.
 
 Not performed by this role:
 - No local checkout or local `git status`.
