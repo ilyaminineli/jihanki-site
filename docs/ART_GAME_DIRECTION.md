@@ -280,3 +280,106 @@ Before adding a large system of new mechanics, prototype a few contained experim
 5. **Visitor dream chart:** visualise the visitor's actual sequence of encounters as a personal path, with links back to records. Do not fabricate a dream score or imply that the sequence is a real-world route.
 
 Evaluate each experiment for atmosphere, clarity, archival accuracy, mobile usability and whether it makes the next discovery more compelling. Keep only experiments that achieve more than decorative novelty.
+
+
+## 22. Confirmed direction: the vending machine is the world
+
+The selected artistic model is **B: the vending machine is the world itself**.
+
+The vending machine is not a portal that transports the visitor into a separate fictional world. Its internal system is the world the visitor explores. The archive, places, rooms, memories, inventory and machine states are different parts of one enormous mechanism.
+
+This is a working ontological decision, not a requirement to represent the machine as a literal three-dimensional cutaway. The world can remain web-native, screen-based, schematic, photographic, textual, sonic or spatial. What matters is that every part belongs to the same imagined system.
+
+The machine has four overlapping layers:
+
+1. **Surface / cabinet:** the visible machine, selectors, CRT, credits, buttons, pickup slot and physical interaction.
+2. **Operation / machinery:** stock, inventory, dispensing, receipts, collection, service states, maintenance and the rules that govern availability.
+3. **Internal geography:** places, rooms, events, recordings, documents and associative paths represented as regions or connected parts of the machine's world.
+4. **Memory / accumulated state:** the visitor's local encounter history, recurring fragments, conditional discoveries, changed presentation and traces.
+
+These are not four separate game modes. They are different aspects of one system. One action may cross several layers. For example, dispensing a photograph may reveal a location fragment, create a receipt and add a new connection to the visitor's personal path.
+
+### The machine's ontology
+
+- The **cabinet** is the visible boundary and body of the world.
+- The **selectors** are access systems into different kinds of contents or processes, not merely a list of unrelated website categories.
+- The **CRT** is the machine's current presentation surface: it can display a record, operational state, internal region or message.
+- The **stock and shelves** represent what the system can currently make available. Their state should have rules and should not imply a shared real-world inventory where none exists.
+- The **pickup slot** is the point where a selected object becomes available to the visitor.
+- The **receipt printer** records an encounter in the machine's language.
+- The **collection** is the visitor's chosen inventory of fragments.
+- The **maintenance interface** exposes a deeper operational layer. It can be unusual or partly hidden, but its controls must not obstruct essential usability.
+- The **internal geography** is the machine's way of holding the journey's places and events. It is a designed representation of the archive, not a claim that all real places literally exist inside a physical vending machine.
+- The **machine memory** is the set of visitor-local states and authored conditions that can alter later encounters.
+
+### The world does not need an origin explanation
+
+Do not rush to explain why the machine contains a world, who built it, whether it is sentient or what its ultimate purpose is. Its existence can be the premise.
+
+The machine can communicate through consistent behaviour, labels, receipts, availability, repeated fragments and occasional irregularities. It need not become an omniscient narrator or a conventional fictional character.
+
+The internal logic should be consistent even when its purpose remains ambiguous.
+
+### One system, different scales
+
+The same machine-world can be experienced at several scales:
+
+- **Object scale:** one photograph, recording, document or collectible.
+- **Room scale:** a cluster of fragments associated with an event, place or subject.
+- **Route scale:** a documented geographical or chronological sequence represented within the machine.
+- **Network scale:** relationships that let the visitor move across different events, places and creative works.
+- **System scale:** machine states, inventory, memory, maintenance and conditions that influence what becomes available.
+
+These scales should connect. A room is not simply a decorative container, and a route is not just a graph layout. Each should help the visitor encounter the archive differently.
+
+## 23. Consequences for the interface
+
+The existing cabinet and its eight selectors should be treated as the visible surface of the machine-world. Do not immediately replace them with a conventional navigation menu or a separate fantasy map.
+
+Instead, explore how the existing interface can reveal internal depth:
+
+- A selector can open an ordinary archive view at first, while its deeper relationships reveal that it is part of a larger system.
+- The CRT can shift between the selected object, an operational message and an internal view without losing the visitor's position.
+- A receipt can record not only what was dispensed, but the contextual trace of how the visitor arrived there, where appropriate.
+- The collection can feel like a personal inventory without requiring the visitor to collect everything.
+- A maintenance state can reveal system information, dormant connections or an alternate presentation of existing material.
+- Geography and chronology can be experienced as internal machine structures while retaining clear labels that distinguish actual place/time information from artistic representation.
+
+Keep the current category, exploration, map, chronology and collection functions accessible. Their presentation may evolve, but do not make essential archive access dependent on discovering hidden mechanics.
+
+## 24. A JIHANKI machine-world interaction loop
+
+The primary interaction loop is:
+
+**Select → Dispense → Encounter → Connect → Affect the system → Return**
+
+This is an optional pattern, not a compulsory quest.
+
+A visitor selects or enters a part of the machine. A fragment becomes available. They encounter its source material. They may follow an authored connection, collect it, or move elsewhere. Some encounters may affect a local machine state or reveal another part of its internal geography. The visitor can return to the cabinet, their previous context or their own exploration history.
+
+Not every encounter must change the machine. Quiet, self-contained moments are necessary. A system that reacts to everything will feel noisy and mechanical rather than uncanny.
+
+## 25. Design constraints for the machine-world
+
+1. **Internal consistency:** every machine behaviour needs a rule, even if visitors do not know the rule immediately.
+2. **Archival integrity:** machine presentation must not silently change the factual meaning of source material.
+3. **Legibility:** mystery may surround the system's purpose, not the basic meaning of navigation controls.
+4. **No forced fiction:** real places and people should not be assigned fictional roles or explanations without an explicit artistic framing.
+5. **No arbitrary progression:** a state change should emerge from a meaningful action, encounter or authored condition.
+6. **No artificial scarcity:** stock mechanics must not imply that a real record disappears globally when one visitor selects it.
+7. **Local-state honesty:** browser-local memory should be described as local; it is not a persistent online identity or server account.
+8. **Atmospheric restraint:** not every machine element needs an animation, sound or secret.
+9. **Multiple scales:** visitors can explore one object, a room-like cluster or the full archive network without being forced into a fixed order.
+10. **Mobile-first:** the machine-world must remain readable and navigable on a phone.
+
+## 26. Initial machine-world prototypes
+
+Prototype the ontology with existing content before building a large new navigation system:
+
+- **Cabinet as system map:** a simple optional view that shows how the visible cabinet parts relate to existing visitor functions. Avoid turning it into an unexplained technical diagram.
+- **Room as event cluster:** present a small, well-documented event as an internal region containing photographs, sounds, recollections and onward links.
+- **Receipt as path fragment:** create a receipt that preserves a meaningful encounter and links back to the selected record and its source context.
+- **Maintenance as second reading:** expose a small alternate view of existing archive information, clearly distinguished from the visitor-facing description.
+- **Machine-state response:** make one subtle machine detail change after a defined sequence of encounters, with a clear reset and persistence policy.
+
+Evaluate each prototype on whether it strengthens the feeling that everything belongs to one machine-world, rather than merely adding another screen.
