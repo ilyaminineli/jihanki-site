@@ -1,6 +1,6 @@
 # JIHANKI
 
-JIHANKI (自販機) is an interactive memory archive presented through a Japanese vending machine.
+JIHANKI (自販機) is an exploratory art game and interactive memory archive presented through a Japanese vending machine. The archive is the world and source material of the game; the machine's existing systems are how visitors explore it.
 
 The project began during the July 2026 stay of Eli Minin Eli and Takismana at SAIKONEON, near Lake Saiko in Yamanashi, Japan.
 
@@ -8,13 +8,13 @@ The project began during the July 2026 stay of Eli Minin Eli and Takismana at SA
 - [Source repository](https://github.com/ilyaminineli/jihanki-site)
 - [SAIKONEON](https://saikoneon.com/)
 
-## The archive
+## The experience
 
-The eight physical selectors open photographs, video, music, sound, UTAU, documents, notes and performances. Search, Chronology and Memory Map provide other ways to find records.
+The eight physical selectors open photographs, video, music, sound, UTAU, documents, notes and performances. Memory Map, Chronology, Search, relationships, the artifact viewer, Collection, receipts, Sound Lab, Archive Listening, Memory Traces and Maintenance are not separate products around the game: they are the interconnected systems through which JIHANKI is played.
 
-**The game is being developed inside this same machine.** The approved architecture keeps the original cabinet as the persistent player-facing environment and presents internal game-world scenes inside its CRT/screen. The visitor must not navigate to a separate game application. `game.html` is a historical standalone prototype, not the approved player-facing game destination; see [the Machine Integration Contract](./docs/project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md). The game can maintain its own local progression state while continuing to use the canonical archive and machine controls.
+**JIHANKI itself is the game.** The original cabinet is the persistent player-facing environment; the CRT presents source records, internal machine spaces, clues, investigations and service views. Visitors move between archive encounters and authored exploration without leaving the machine or abandoning their context. `game.html` is a historical standalone prototype, not the approved player-facing destination. See [the Machine Integration Contract](./docs/project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md) and [Development Milestones](./docs/project/DEVELOPMENT_MILESTONES.md).
 
-My Collection, saved works, shelves and receipts stay in the visitor's browser. Sound Lab builds semi-automatic mixes from field textures and effects, while event-specific voice recordings are kept in a dated listening collection. Archive Listening remains a separate catalogue for the site's musical works.
+My Collection, saved works, shelves, receipts and visitor history stay in the browser. Sound Lab is an instrument for field textures and effects; event-specific voice recordings retain their dated context; Archive Listening remains the catalogue for composed musical works. These distinctions are part of one integrated experience, not separate applications.
 
 ## Repository map
 
