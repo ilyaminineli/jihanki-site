@@ -21,6 +21,7 @@ My Collection, saved works, shelves, receipts and visitor history stay in the br
 | Path | Contents |
 | --- | --- |
 | `index.html` | Sole player-facing JIHANKI application: persistent cabinet, physical hit areas, CRT, archive and machine-hosted gameplay |
+| `robots.txt` / `sitemap.xml` | Crawler access and canonical public-page discovery |
 | `game.html` | Historical standalone prototype; not an approved game entry point and to be retired after reusable logic/content is integrated into the cabinet |
 | `assets/` | Cabinet artwork, placeholder and geographic reference artwork |
 | `data/archive.js` | Stable visitor-facing catalogue records and media references |
