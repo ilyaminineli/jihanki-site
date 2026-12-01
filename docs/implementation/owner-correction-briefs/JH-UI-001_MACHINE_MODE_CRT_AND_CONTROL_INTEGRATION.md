@@ -636,3 +636,11 @@ At this audit snapshot the branch is 261 commits ahead and 2 behind \`main\`. PR
 - The CRT heading, orientation, status, list, button, summary and form typography/spacing is increased from the prior highly compressed treatment. Cabinet/CRT geometry, physical button geometry and mappings, world data, game actions, machine-dialog ownership and close/focus lifecycle are unchanged.
 - `scripts/validate-interface.mjs` now checks transparent toolbar integration, pointer ownership, larger tool targets, hotspot reflow and label wrapping. Service-worker cache namespaces advance from v75 to v76.
 - C4 remains **IN_PROGRESS** and C5 remains **BLOCKED**. No real-browser/device screenshots, desktop/mobile interaction, keyboard or touch acceptance is claimed by this source change; those checks remain outstanding.
+
+
+## Automated verification update — artifact tools and game hotspot readability (2 December 2026)
+
+- Exact implementation commit: `6bbda1f5cfaaeafbf72d13a56817dff4113ad24d`.
+- QA baseline run **46771321141**: **96 tests passed, 0 failed**, Node.js 22. The run completed successfully against this exact implementation commit.
+- Archive/reference validator run **46771321073**: **14 tests passed, 0 failed**; JavaScript syntax, Cabinet Forecourt world/game-state checks, interface hierarchy/shell geometry, archive/reference integrity and media-manifest validation all completed successfully against the same SHA. The interface validator reports `JIHANKI interface validation passed.`; it validated **361 runtime archive records** and **341 media assets**.
+- These are remote automated checks only. No real-browser visual session, representative desktop/mobile screenshot, scroll observation, keyboard focus, screen-reader, or touch acceptance is claimed. JH-UI-001 C4 remains **IN_PROGRESS** and C5 remains **BLOCKED**.

@@ -900,3 +900,11 @@ Design/owner documents updated:
 - Raised the CRT's compact typography and button sizes while keeping the original cabinet/CRT geometry, physical control positions, game action IDs, machine-owned dialog lifecycle and save/engine behaviour unchanged.
 - The interface validator now guards the transparent toolbar, hotspot grid, wrapping labels and coordinate metadata. Service-worker caches advance to v76.
 - Owner acceptance remains open: C4 **IN_PROGRESS**, C5 **BLOCKED** until real-browser/device visual and interaction evidence is recorded.
+
+
+## Automated verification update — artifact tools and game hotspot readability (2 December 2026)
+
+- Exact implementation commit: `6bbda1f5cfaaeafbf72d13a56817dff4113ad24d`.
+- QA baseline run **46771321141**: **96 tests passed, 0 failed**, Node.js 22. The run completed successfully against this exact implementation commit.
+- Archive/reference validator run **46771321073**: **14 tests passed, 0 failed**; JavaScript syntax, Cabinet Forecourt world/game-state checks, interface hierarchy/shell geometry, archive/reference integrity and media-manifest validation all completed successfully against the same SHA. The interface validator reports `JIHANKI interface validation passed.`; it validated **361 runtime archive records** and **341 media assets**.
+- These are remote automated checks only. No real-browser visual session, representative desktop/mobile screenshot, scroll observation, keyboard focus, screen-reader, or touch acceptance is claimed. JH-UI-001 C4 remains **IN_PROGRESS** and C5 remains **BLOCKED**.
