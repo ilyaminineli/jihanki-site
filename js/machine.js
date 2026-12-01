@@ -60,12 +60,15 @@
   }
   function syncArtifactWidthToggle() {
     if (!artifactWidthToggle) return;
-    const desktop = desktopArtifactMedia.matches;
-    artifactWidthToggle.hidden = !desktop;
-    if (!desktop) setArtifactWideMode(false);
+    artifactWidthToggle.hidden = !desktopArtifactMedia.matches;
+    if (!desktopArtifactMedia.matches) setArtifactWideMode(false);
   }
   syncArtifactWidthToggle();
-  desktopArtifactMedia.addEventListener("change", syncArtifactWidthToggle);
+  if (typeof desktopArtifactMedia.addEventListener === "function") {
+    desktopArtifactMedia.addEventListener("change", syncArtifactWidthToggle);
+  } else {
+    desktopArtifactMedia.addListener(syncArtifactWidthToggle);
+  }
   function applyTransition(eventName, payload = {}) {
     const outcome = interactionModel.transition(interactionState, eventName, payload);
     interactionState = outcome.state;
