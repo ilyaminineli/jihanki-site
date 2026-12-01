@@ -20,7 +20,7 @@
   function appendNotebook(state, entry, now) {
     if (!entry || typeof entry.text !== "string" || !entry.text.trim()) return null;
     const lastSequence = state.notebookEntries.reduce((maximum, existing) => {
-      const match = /^game-note-(\\d+)$/.exec(String(existing?.id || ""));
+      const match = /^game-note-(\d+)$/.exec(String(existing?.id || ""));
       return match ? Math.max(maximum, Number(match[1])) : maximum;
     }, 0);
     const record = {

@@ -43,6 +43,7 @@ class FakeElement {
   click(fields = {}) { return this.dispatch("click", fields); }
   focus() { this.focused = true; }
   setAttribute(name, value) { this.attributes[name] = String(value); }
+  getAttribute(name) { return this.attributes[name] ?? null; }
   removeAttribute(name) { delete this.attributes[name]; }
   querySelector(selector) {
     if (selector === ".crt-game") return /class="crt-game(?:\s|")/.test(this._innerHTML) ? {} : null;
