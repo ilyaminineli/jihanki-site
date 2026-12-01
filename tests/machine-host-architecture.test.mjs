@@ -225,8 +225,14 @@ test("the eight physical selectors preserve archive navigation inside game mode"
     ['text','text-index','NOTES'], ['other','performance','PERFORMANCE']
   ];
   for (const [id, category, label] of htmlSelectors) {
-    const button = bank[1].match(new RegExp('<button[^>]*id="' + id + '"[^>]*data-category="' + category + '"[\\\\s\\\\S]*?<span class="product-label">' + label + '</span>'));
-    assert.ok(button, "selector #" + id + " must preserve its label and archive category");
+    const opening = '<button class="product" id="' + id + '" data-category="' + category + '">';
+    const buttonStart = bank[1].indexOf(opening);
+    assert.ok(buttonStart >= 0, "selector #" + id + " must preserve its archive category");
+    const buttonEnd = bank[1].indexOf("</button>", buttonStart);
+    assert.ok(buttonEnd > buttonStart, "selector #" + id + " must remain a physical button");
+    const buttonMarkup = bank[1].slice(buttonStart, buttonEnd);
+    assert.ok(buttonMarkup.includes('<span class="product-label">' + label + '</span>'),
+      "selector #" + id + " must preserve its visible label");
   }
 
   assert.match(machine, /querySelectorAll\(["']\.product["']\)/,
