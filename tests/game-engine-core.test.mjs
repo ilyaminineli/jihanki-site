@@ -107,7 +107,13 @@ test("the public API is exposed and creates an isolated initial state", async ()
   assert.deepEqual(plain(snapshot.visitedSceneIds), ["cabinet-forecourt"]);
   assert.deepEqual(plain(snapshot.inventoryObjectIds), []);
   assert.equal(snapshot.persistence.readOnly, false);
-  for (const method of ["getSnapshot", "subscribe", "enterScene", "inspect", "collect", "useObject", "performAction", "save", "exportSave", "importSave", "reset"]) {
+  assert.equal(snapshot.machineDisplay.hostApplication, "jihanki");
+  assert.equal(snapshot.machineDisplay.surface, "crt");
+  assert.equal(snapshot.machineDisplay.mode, "game");
+  assert.equal(snapshot.machineDisplay.sceneId, "cabinet-forecourt");
+  assert.equal(snapshot.machineDisplay.hotspots.length, 4);
+  assert.equal(snapshot.machineDisplay.returnToStartAvailable, false);
+  for (const method of ["getSnapshot", "subscribe", "enterScene", "returnToStart", "inspect", "collect", "useObject", "performAction", "save", "exportSave", "importSave", "reset"]) {
     assert.equal(typeof engine[method], "function", method);
   }
 });
@@ -125,6 +131,28 @@ test("scene transitions follow declared exits and return to the starting cabinet
   assert.equal(returned.accepted, true);
   assert.equal(returned.snapshot.currentSceneId, "cabinet-forecourt");
   assert.deepEqual(plain(returned.snapshot.visitedSceneIds), ["cabinet-forecourt", "machine-interior"]);
+});
+
+test("physical HOME returns to the starting CRT view without requiring a scene exit or clearing progress", async () => {
+  const api = await loadApi();
+  const game = definition();
+  game.world.scenes[1].exits = [];
+  const engine = api.create(game);
+  engine.collect("carbon-slip");
+  engine.enterScene("machine-interior");
+  engine.inspect("relay-plate");
+  assert.equal(engine.getSnapshot().machineDisplay.sceneId, "machine-interior");
+  assert.equal(engine.getSnapshot().machineDisplay.returnToStartAvailable, true);
+  const result = engine.returnToStart();
+  assert.equal(result.accepted, true);
+  assert.equal(result.result.sceneId, "cabinet-forecourt");
+  assert.equal(result.snapshot.currentSceneId, "cabinet-forecourt");
+  assert.equal(result.snapshot.machineDisplay.sceneId, "cabinet-forecourt");
+  assert.equal(result.snapshot.machineDisplay.returnToStartAvailable, false);
+  assert.deepEqual(plain(result.snapshot.inventoryObjectIds), ["carbon-slip"]);
+  assert.ok(result.snapshot.visitedSceneIds.includes("machine-interior"));
+  assert.ok(result.snapshot.inspectedHotspotIds.includes("relay-plate"));
+  assert.equal(engine.returnToStart().result.alreadyAtStart, true);
 });
 
 test("inspection is limited to the current scene and retains canonical archive IDs", async () => {
@@ -219,6 +247,8 @@ test("subscriptions receive scene, inspection, object and quest changes", async 
   engine.inspect("relay-plate");
   engine.performAction("return-pipe");
   assert.ok(received.some((item) => item.type === "scene-entered"));
+  engine.returnToStart();
+  assert.ok(received.some((item) => item.type === "machine-home"));
   assert.ok(received.some((item) => item.types.includes("hotspot-inspected")));
   assert.ok(received.some((item) => item.types.includes("object-collected")));
   assert.ok(received.some((item) => item.types.includes("quest-completed")));

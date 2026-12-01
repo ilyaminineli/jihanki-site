@@ -275,6 +275,19 @@
       const snapshot = stateApi.clone(state);
       const current = definition.world.scenes.find((scene) => scene.id === state.currentSceneId) || null;
       snapshot.currentScene = current ? stateApi.clone(current) : null;
+      snapshot.machineDisplay = {
+        hostApplication: "jihanki",
+        surface: "crt",
+        mode: "game",
+        sceneId: current?.id || null,
+        title: current?.title || "",
+        subtitle: current?.subtitle || current?.layer || "",
+        description: current?.description || "",
+        layer: current?.layer || null,
+        truthLayer: current?.truthLayer || null,
+        hotspots: current ? stateApi.clone(sceneHotspots(current)) : [],
+        returnToStartAvailable: Boolean(current && current.id !== definition.world.startingSceneId)
+      };
       snapshot.inventory = state.inventoryObjectIds.map((id) => {
         const object = definition.objects.find((item) => item.id === id);
         return object ? stateApi.clone(object) : null;
@@ -448,6 +461,23 @@
           kind: "encounter", sourceRecordIds: destination.archiveRecordIds || []
         }, events);
         return { accepted: true };
+      });
+    }
+
+    function returnToStart() {
+      const startSceneId = definition.world.startingSceneId;
+      if (state.currentSceneId === startSceneId) {
+        return {
+          accepted: true,
+          reason: null,
+          snapshot: makeSnapshot(),
+          result: { alreadyAtStart: true, sceneId: startSceneId }
+        };
+      }
+      return commit("machine-home", { sceneId: startSceneId }, (next) => {
+        next.currentSceneId = startSceneId;
+        if (!next.visitedSceneIds.includes(startSceneId)) next.visitedSceneIds.push(startSceneId);
+        return { accepted: true, result: { sceneId: startSceneId } };
       });
     }
 
@@ -635,6 +665,7 @@
       getSnapshot,
       subscribe,
       enterScene,
+      returnToStart,
       inspect: (hotspotId) => inspect(hotspotId, null),
       collect: (objectId) => collectObject(objectId, null),
       useObject: (objectId, targetId) => useObject(objectId, targetId, null),

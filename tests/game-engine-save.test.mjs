@@ -171,6 +171,19 @@ test("reset on volatile storage does not falsely report persistent storage", asy
   assert.equal(engine.getSnapshot().persistence.available, false);
 });
 
+test("machine HOME return is persisted without clearing game progress", async () => {
+  const api = await apiPromise, storage = new MemoryStorage();
+  const engine = api.create({ ...definition(), storage });
+  engine.collect("paper");
+  engine.enterScene("interior");
+  const returned = engine.returnToStart();
+  assert.equal(returned.accepted, true);
+  const reloaded = api.create({ ...definition(), storage });
+  assert.equal(reloaded.getSnapshot().currentSceneId, "cabinet");
+  assert.deepEqual(plain(reloaded.getSnapshot().inventoryObjectIds), ["paper"]);
+  assert.ok(reloaded.getSnapshot().visitedSceneIds.includes("interior"));
+});
+
 test("a save for another world is rejected without replacing current progress", async () => {
   const api = await apiPromise, storage = new MemoryStorage();
   const engine = api.create({ ...definition(), storage });
