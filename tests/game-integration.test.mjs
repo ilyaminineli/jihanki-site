@@ -70,12 +70,19 @@ test("game page boots from the canonical archive and completes the current three
     assert.doesNotMatch(ui["quest-status"].textContent, /recorded/);
 
     clickSpot(browser, "relay-plate");
-    clickSpot(browser, "slip-slot");
-    const stateBeforeCompare = JSON.parse(storage.getItem("jihanki.game.save.v1"));
-    assert.equal(stateBeforeCompare.flags["carbon-slip-seated"], true);
-    assert.ok(stateBeforeCompare.inspectedSpotIds.includes("relay-plate"));
-    assert.ok(stateBeforeCompare.inventoryObjectIds.includes("obj-carbon-slip"));
-    assert.ok(!stateBeforeCompare.heardSpotIds.includes("return-pipe"), "the current discovery must not require listening");
+    clickSpot(browser, "three-cut-marks");
+    assert.match(ui["interaction-message"].textContent, /marks do not line up yet \(2\/3\)/);
+
+    const beforeListening = JSON.parse(storage.getItem("jihanki.game.save.v1"));
+    assert.ok(beforeListening.inspectedSpotIds.includes("relay-plate"));
+    assert.ok(beforeListening.inventoryObjectIds.includes("obj-carbon-slip"));
+    assert.ok(!beforeListening.heardSpotIds.includes("return-pipe"));
+    assert.ok(!beforeListening.usedSpotIds.includes("slip-slot"), "seating the slip is optional, not a quest condition");
+
+    clickSpot(browser, "return-pipe");
+    assert.match(ui["interaction-message"].textContent, /three pulses/i);
+    const afterListening = JSON.parse(storage.getItem("jihanki.game.save.v1"));
+    assert.ok(afterListening.heardSpotIds.includes("return-pipe"));
 
     clickSpot(browser, "three-cut-marks");
     assert.match(ui["quest-status"].textContent, /recorded/);
