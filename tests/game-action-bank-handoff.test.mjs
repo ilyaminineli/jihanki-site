@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import vm from "node:vm";
 
 const root = new URL("../", import.meta.url);
 
@@ -245,7 +246,7 @@ test("the eight round controls use decorative SVG glyphs and full scene-specific
     "every scene action must reference an existing glyph template");
 });
 
-test("long orientation and secondary panel content remain in compact CRT disclosures", async () => {
+test("compact CRT panels route long-form content through the existing machine-owned dialog", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   const css = await readProjectFile("css/crt-game.css");
 
@@ -262,6 +263,14 @@ test("long orientation and secondary panel content remain in compact CRT disclos
   const pocket = host.slice(pocketStart, notebookStart);
   const notebook = host.slice(notebookStart, statusStart);
   const status = host.slice(statusStart, nextFunction);
+  const saveToolsStart = host.indexOf("function renderGameSaveToolsDialog()");
+  const saveToolsEnd = host.indexOf("function exportGameSave()", saveToolsStart);
+  const saveTools = host.slice(saveToolsStart, saveToolsEnd);
+  const pocketDialogStart = host.indexOf("function renderPocketDetailsDialog()");
+  const notebookDialogStart = host.indexOf("function renderNotebookHistoryDialog()", pocketDialogStart);
+  const notebookDialogEnd = host.indexOf("function renderPocket()", notebookDialogStart);
+  const pocketDialog = host.slice(pocketDialogStart, notebookDialogStart);
+  const notebookDialog = host.slice(notebookDialogStart, notebookDialogEnd);
 
   assert.match(scene, /class="crt-game crt-game-scene"/);
   assert.match(scene, /<details class="crt-game-orientation"><summary>READ ORIENTATION<\/summary>/);
@@ -269,31 +278,64 @@ test("long orientation and secondary panel content remain in compact CRT disclos
   assert.doesNotMatch(scene, /crt-game-tools|data-game-panel=/,
     "secondary panels must be opened by the physical cabinet action bank, not a competing CRT toolbar");
 
-  assert.match(pocket, /<details class="crt-game-item-detail"><summary>INSPECT OBJECT<\/summary>/);
-  assert.match(pocket, /data-game-return/,
-    "Pocket must provide an explicit return to the machine display");
+  // Pocket keeps a short in-CRT preview; full descriptions use the machine window.
+  assert.match(pocket, /description\.length > 120/);
+  assert.match(pocket, /description\.slice\(0,\s*117\)/);
+  assert.match(pocket, /data-game-dialog="pocket-details"/);
+  assert.match(pocket, /VIEW OBJECT DETAILS/);
+  assert.match(pocket, /data-game-return/);
+  assert.doesNotMatch(pocket, /crt-game-item-detail|INSPECT OBJECT/,
+    "the superseded inline object-details disclosure must not return");
+  assert.match(pocketDialog, /function renderPocketDetailsDialog/);
+  assert.match(pocketDialog, /item\.description \|\| item\.inspectText/);
+  assert.match(pocketDialog, /truthLayer/);
+  assert.match(pocketDialog, /separate from archive collection and purchase receipts/i);
 
+  // Notebook keeps two recent entries and an optional collapsed interpretive composer.
   assert.match(notebook, /entries\.slice\(0,\s*2\)/);
-  assert.match(notebook, /<details class="crt-game-history"><summary>EARLIER ENTRIES/);
+  assert.match(notebook, /data-game-dialog="notebook-history"/);
+  assert.match(notebook, /OPEN FULL FIELD NOTEBOOK/);
+  assert.doesNotMatch(notebook, /crt-game-history|EARLIER ENTRIES/,
+    "full history belongs in the machine-owned dialog, not an inline disclosure");
   assert.match(notebook, /<details class="crt-game-composer"><summary>LEAVE A FIELD IMPRESSION \/ INTERPRETIVE<\/summary>/);
   assert.match(notebook, /maxlength="500"/);
   assert.match(notebook, /never uploaded or added to canonical Notes/i);
   assert.match(notebook, /data-game-notebook-return/);
+  assert.match(notebookDialog, /function renderNotebookHistoryDialog/);
+  assert.match(notebookDialog, /GAME-LOCAL DISCOVERIES AND INTERPRETIVE ENTRIES/);
+  assert.match(notebookDialog, /notebookEntries/);
+  assert.doesNotMatch(notebookDialog, /canonical Notes|canonical archive Notes/i);
 
-  assert.match(status, /<details class="crt-game-save-scope"><summary>WHAT THIS SAVE CONTAINS<\/summary>/);
-  assert.match(status, /<details class="crt-game-save-tools"><summary>SAVE TOOLS \/ EXPORT, IMPORT, RESET<\/summary>/);
-  assert.match(status, /data-game-export/);
-  assert.match(status, /data-game-import/);
-  assert.match(status, /data-game-reset/);
+  // Save scope, export, import and reset are in the same machine-owned dialog.
+  assert.match(status, /data-game-dialog="save-tools"/);
+  assert.match(status, /BACKUP \/ IMPORT \/ RESET/);
   assert.match(status, /data-game-return/);
+  assert.match(saveTools, /function renderGameSaveToolsDialog/);
+  assert.match(saveTools, /game scenes, inventory, quest progress/i);
+  assert.match(saveTools, /data-game-export/);
+  assert.match(saveTools, /data-game-import/);
+  assert.match(saveTools, /data-game-reset/);
+  assert.match(saveTools, /role="status" aria-live="polite"/);
+
+  assert.match(host, /function openMachineGameDialog[\s\S]*?window\.JIHANKI_MACHINE\?\.openGameDialog\?\.\(\{/,
+    "the host must use the public machine-owned dialog API");
+  assert.match(host, /const dialogs = \{[\s\S]*?"pocket-details"[\s\S]*?"notebook-history"[\s\S]*?"save-tools"/,
+    "the three long-form panels must map to stable dialog IDs");
+  assert.match(host, /openMachineGameDialog\(dialog\[0\],\s*dialog\[1\],\s*dialog\[2\],\s*dialogButton\)/,
+    "the initiating control must be supplied as the focus-return target");
+  assert.match(host, /closeGameDialog\?\.\(["']game-save-tools["']\)/,
+    "successful save import/reset must close the matching dialog");
+  assert.match(host, /if \(gameViewDisplayed && !machineState\?\.activeGameDialogId\) renderGame\(currentPanel\)/,
+    "engine notifications must not replace the connected opener while a machine dialog is active");
+  assert.doesNotMatch(host, /openSystemPanel|closeArtifact\s*\(/,
+    "the Web host must not call private machine functions or own dialog lifecycle");
 
   assert.match(css, /#screen-content \.crt-game-stage\s*\{[^}]*height:\s*78px/);
   assert.match(css, /#screen-content \.crt-game-orientation summary:focus-visible/);
   assert.match(css, /#screen-content \.crt-game-composer > summary:focus-visible/);
+  assert.match(css, /#screen-content \.crt-game button:focus-visible/);
   assert.match(css, /#screen-content \.crt-game-panel \.crt-game-back\s*\{[^}]*position:\s*sticky/);
-});
-
-test("the existing home CRT and canonical PHOTO record route remain unchanged", async () => {
+});test("the existing home CRT and canonical PHOTO record route remain unchanged", async () => {
   const machine = await readProjectFile("js/machine.js");
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   const styles = await readProjectFile("css/archive-system.css");
@@ -369,4 +411,275 @@ test("the cabinet and future action bank share the existing responsive 904 by 16
     "the live application must set the shared machine scale");
   assert.match(index, /machine-scroll/,
     "short/narrow viewports must use the existing scrollable machine mode");
+});
+
+
+function extractMachineFunction(source, startMarker, endMarker) {
+  const start = source.indexOf(startMarker);
+  const end = source.indexOf(endMarker, start);
+  assert.ok(start >= 0, "missing production function: " + startMarker);
+  assert.ok(end > start, "missing production function boundary: " + endMarker);
+  return source.slice(start, end).trim();
+}
+
+function createGameDialogHarness(machineSource, options = {}) {
+  const calls = {
+    transitions: [],
+    audioStates: [],
+    panelSuppression: [],
+    events: [],
+    announcements: [],
+    clearMedia: 0,
+    artifactAttributes: {}
+  };
+  const document = { activeElement: null };
+  const classes = new Set(options.artifactOpen ? ["open"] : []);
+  const artifact = {
+    classList: {
+      contains(name) { return classes.has(name); },
+      add(name) { classes.add(name); },
+      remove(name) { classes.delete(name); }
+    },
+    setAttribute(name, value) {
+      calls.artifactAttributes[name] = String(value);
+    }
+  };
+  function focusTarget(name) {
+    return {
+      name,
+      isConnected: true,
+      focusCalls: 0,
+      focus() {
+        this.focusCalls += 1;
+        document.activeElement = this;
+      }
+    };
+  }
+  const artifactClose = focusTarget("artifact-close");
+  const artifactContent = {
+    innerHTML: "",
+    querySelector() { return null; },
+    querySelectorAll() { return []; }
+  };
+  let currentAudioState = options.audioState || "service";
+  const window = {
+    JIHANKI_AUDIO: {
+      getState() { return { state: currentAudioState }; },
+      setState(state) {
+        calls.audioStates.push(state);
+        currentAudioState = state;
+      },
+      suppressForPanel(id, enabled) {
+        calls.panelSuppression.push([id, enabled]);
+      },
+      clearMedia() {
+        calls.clearMedia += 1;
+      }
+    },
+    JIHANKI_EVENTS: {
+      record(name, detail) {
+        calls.events.push({ name, detail });
+      }
+    }
+  };
+  const interactionState = {
+    overlay: options.overlay || "none",
+    purchasePending: Boolean(options.purchasePending),
+    transaction: { status: options.transactionStatus || "idle" }
+  };
+  const context = {
+    maintenanceActive: Boolean(options.maintenanceActive),
+    interactionState,
+    currentView: options.currentView || "game",
+    artifact,
+    artifactContent,
+    artifactClose,
+    document,
+    window,
+    activeGameDialogId: null,
+    gameModeOverlayAudioState: null,
+    activeCategory: "photo",
+    artifactRenderToken: 0,
+    activeArtifact: { id: "stale-archive-record" },
+    lastFocusedElement: null,
+    mapReturnContext: null,
+    bindImageFallback() {},
+    announce(message) {
+      calls.announcements.push(String(message));
+    },
+    audioStateForView() {
+      return "idle";
+    },
+    applyTransition(type, payload) {
+      calls.transitions.push({ type, payload });
+      if (type === "OPEN_PANEL") {
+        if (interactionState.overlay !== "none") {
+          return { accepted: false, reason: "overlay-open" };
+        }
+        interactionState.overlay = "panel";
+      } else if (type === "CLOSE_OVERLAY") {
+        interactionState.overlay = "none";
+      }
+      return { accepted: true, reason: null };
+    }
+  };
+
+  const openSystemPanel = extractMachineFunction(
+    machineSource,
+    "  function openSystemPanel(",
+    "\n\n  function openGameDialog("
+  );
+  const gameDialog = extractMachineFunction(
+    machineSource,
+    "  function openGameDialog(",
+    "\n  async function openSearch("
+  );
+  const closeArtifact = extractMachineFunction(
+    machineSource,
+    "  function closeArtifact(",
+    "\n  function bindImageFallback("
+  );
+  const executable = [
+    openSystemPanel,
+    gameDialog,
+    closeArtifact,
+    "return { openGameDialog, closeGameDialog, closeArtifact };"
+  ].join("\n\n");
+  const api = vm.runInNewContext("(function () {\n" + executable + "\n})()", context, {
+    filename: "js/machine.js#game-dialog-contract"
+  });
+  return { api, context, calls, document, artifact, artifactClose, artifactContent, focusTarget };
+}
+
+
+
+test("machine-owned game dialog opens in game mode and restores the exact connected opener", async () => {
+  const machineSource = await readProjectFile("js/machine.js");
+  const harness = createGameDialogHarness(machineSource);
+  const opener = harness.focusTarget("notebook-history-button");
+  harness.document.activeElement = opener;
+
+  const opened = harness.api.openGameDialog({
+    id: "field-notebook-history",
+    title: "FIELD NOTEBOOK / FULL HISTORY",
+    content: "<section><p>Game-local history</p></section>",
+    returnFocus: opener
+  });
+  assert.deepEqual(
+    { ...opened },
+    { accepted: true, reason: null, dialogId: "field-notebook-history" }
+  );
+  assert.equal(harness.context.currentView, "game");
+  assert.equal(harness.context.interactionState.overlay, "panel");
+  assert.equal(harness.context.activeGameDialogId, "field-notebook-history");
+  assert.equal(harness.artifact.classList.contains("open"), true);
+  assert.equal(harness.calls.artifactAttributes["aria-hidden"], "false");
+  assert.match(harness.artifactContent.innerHTML, /FIELD NOTEBOOK \/ FULL HISTORY/);
+  assert.match(harness.artifactContent.innerHTML, /Game-local history/);
+  assert.equal(harness.context.lastFocusedElement, opener);
+  assert.equal(harness.document.activeElement, harness.artifactClose);
+  assert.deepEqual(harness.calls.audioStates, ["browsing"]);
+  assert.deepEqual(harness.calls.panelSuppression, [["artifact-panel", true]]);
+  assert.deepEqual(harness.calls.transitions, [
+    { type: "OPEN_PANEL", payload: { view: "game" } }
+  ]);
+  assert.deepEqual(harness.calls.events, [
+    { name: "game-dialog-opened", detail: { dialogId: "field-notebook-history" } }
+  ]);
+
+  const mismatch = harness.api.closeGameDialog("other-dialog");
+  assert.equal(mismatch.accepted, false);
+  assert.equal(mismatch.reason, "game-dialog-not-open");
+  assert.equal(harness.artifact.classList.contains("open"), true);
+  assert.equal(harness.context.activeGameDialogId, "field-notebook-history");
+
+  const closed = harness.api.closeGameDialog("field-notebook-history");
+  assert.deepEqual(
+    { ...closed },
+    { accepted: true, reason: null, dialogId: "field-notebook-history" }
+  );
+  assert.equal(harness.context.currentView, "game");
+  assert.equal(harness.context.interactionState.overlay, "none");
+  assert.equal(harness.context.activeGameDialogId, null);
+  assert.equal(harness.artifact.classList.contains("open"), false);
+  assert.equal(harness.calls.artifactAttributes["aria-hidden"], "true");
+  assert.equal(opener.focusCalls, 1);
+  assert.equal(harness.document.activeElement, opener);
+  assert.equal(harness.calls.clearMedia, 1);
+  assert.deepEqual(harness.calls.panelSuppression, [
+    ["artifact-panel", true],
+    ["artifact-panel", false]
+  ]);
+  assert.deepEqual(harness.calls.audioStates, ["browsing", "service"]);
+  assert.deepEqual(harness.calls.events, [
+    { name: "game-dialog-opened", detail: { dialogId: "field-notebook-history" } },
+    { name: "game-dialog-closed", detail: { dialogId: "field-notebook-history" } }
+  ]);
+});
+
+test("machine-owned game dialog rejects invalid content, maintenance, transactions, non-game views and existing overlays", async () => {
+  const machineSource = await readProjectFile("js/machine.js");
+  const valid = { id: "field-notebook-history", title: "FIELD NOTEBOOK", content: "<p>History</p>" };
+  const cases = [
+    { options: { ...valid, id: "../archive" }, state: {}, reason: "invalid-dialog-id" },
+    { options: { ...valid, title: " " }, state: {}, reason: "invalid-dialog-content" },
+    { options: { ...valid, content: " " }, state: {}, reason: "invalid-dialog-content" },
+    { options: { ...valid, content: 42 }, state: {}, reason: "invalid-dialog-content" },
+    { options: valid, state: { maintenanceActive: true }, reason: "machine-in-service" },
+    { options: valid, state: { purchasePending: true }, reason: "transaction-busy" },
+    { options: valid, state: { transactionStatus: "pending" }, reason: "transaction-busy" },
+    { options: valid, state: { currentView: "home" }, reason: "not-in-game-mode" },
+    { options: valid, state: { currentView: "archive" }, reason: "not-in-game-mode" },
+    { options: valid, state: { overlay: "record" }, reason: "overlay-open" },
+    { options: valid, state: { artifactOpen: true }, reason: "overlay-open" }
+  ];
+  for (const entry of cases) {
+    const harness = createGameDialogHarness(machineSource, entry.state);
+    const result = harness.api.openGameDialog(entry.options);
+    assert.equal(result.accepted, false, entry.reason);
+    assert.equal(result.reason, entry.reason);
+    assert.equal(harness.context.activeGameDialogId, null);
+    assert.equal(harness.artifact.classList.contains("open"), entry.state.artifactOpen === true);
+    assert.deepEqual(harness.calls.transitions, []);
+    assert.deepEqual(harness.calls.audioStates, []);
+    assert.deepEqual(harness.calls.panelSuppression, []);
+    assert.deepEqual(harness.calls.events, []);
+  }
+});
+
+test("existing machine close, backdrop and Escape routes close game dialogs through the same lifecycle", async () => {
+  const machineSource = await readProjectFile("js/machine.js");
+  const harness = createGameDialogHarness(machineSource);
+  const opener = harness.focusTarget("save-tools-button");
+  harness.document.activeElement = opener;
+
+  assert.equal(harness.api.openGameDialog({
+    id: "game-save-tools",
+    title: "GAME SAVE / BACKUP AND RECOVERY",
+    content: "<section>Save tools</section>",
+    returnFocus: opener
+  }).accepted, true);
+
+  harness.api.closeArtifact();
+  assert.equal(harness.artifact.classList.contains("open"), false);
+  assert.equal(harness.context.interactionState.overlay, "none");
+  assert.equal(harness.context.activeGameDialogId, null);
+  assert.equal(opener.focusCalls, 1);
+  assert.equal(harness.document.activeElement, opener);
+  assert.ok(harness.calls.events.some(event =>
+    event.name === "game-dialog-closed" && event.detail.dialogId === "game-save-tools"
+  ));
+
+  assert.match(machineSource, /getElementById\(["']artifact-close["']\)\.addEventListener\(["']click["'],\s*closeArtifact\)/,
+    "the existing close button must use the machine-owned close function");
+  assert.match(machineSource, /artifact\.addEventListener\(["']click["'],\s*event\s*=>\s*\{\s*if\s*\(event\.target\s*===\s*artifact\)\s*closeArtifact\(\)/,
+    "backdrop dismissal must use the same close function");
+  const keydownStart = machineSource.indexOf('document.addEventListener("keydown"');
+  const keydownEnd = machineSource.indexOf("function enterGameMode()", keydownStart);
+  assert.ok(keydownStart >= 0 && keydownEnd > keydownStart);
+  const keydown = machineSource.slice(keydownStart, keydownEnd);
+  assert.match(keydown, /event\.key === "Tab"[\s\S]*artifact\.querySelectorAll/,
+    "the existing Tab focus trap must stay in place");
+  assert.match(keydown, /event\.key === "Escape"[\s\S]*closeArtifact\(\)/,
+    "Escape must close the game dialog using the existing artifact lifecycle");
 });
