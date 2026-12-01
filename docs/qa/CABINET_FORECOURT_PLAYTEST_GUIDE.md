@@ -9,12 +9,15 @@ This is a test protocol, not a walkthrough. Do not explain the machine-world mod
 ## 0. Owner quick start
 
 **Tested branch:** `game-design`  
-**Latest completed QA baseline:** run #151, ID `46732213246`, commit `7a19f9c0b005f15d8105bed8f918fdadaedf4575` — 89/89 passed  
-**Previous completed baseline:** run #149, ID `46732001479`, commit `f4df04a0cb84f0d21264531835a75be416b62f02` — passed (sound-event contract assertions included)  
-**Archive validator:** latest observed runs fail at two Design-owned relative documentation links; see the QA report for exact paths. JavaScript syntax, game-state and interface-geometry stages passed before the archive-link failure.  
+**Latest verified QA baseline:** Actions run ID `46746210207`, commit `162ae890eee72050f83bbe4b02109b3012df3047` — 90/90 passed, 0 failed, 0 skipped, 0 TODO. The new accepted-operation sound-dispatch regression is subtest 90.  
+**Archive/reference validation:** Actions run ID `46746210181` on the same commit — all stages passed, including archive/reference and media-manifest checks (361 records / 341 assets).  
+The previously reported Design-owned relative documentation links have been repaired. The older link-integrity failure is historical, not the current validator status.  
 **Entry point:** `index.html` on the local static server
 
 This is a static HTML/CSS/JavaScript application. No package install or build step is required for the owner playtest.
+
+**Verification boundary:** the 90/90 result is a GitHub Actions Node.js 22 regression run, not a browser/device playtest. The tested commit is `162ae890eee72050f83bbe4b02109b3012df3047`; subsequent `game-design` commits at the time of this guide refresh are documentation-only. Complete the manual matrix below on the current shared branch and record the exact browser/device and viewport before marking any UI correction solved.
+
 
 1. Check out or update the shared branch:
    `git checkout game-design`
@@ -249,10 +252,12 @@ Do not teach the controls unless the participant cannot proceed after a reasonab
 1. Reload the page and verify that intended game progress persists.
 2. Verify that an interrupted or corrupt save cannot strand the visitor.
 3. Test ambient sound after a user gesture.
-4. Toggle mute, reload, and verify the intended setting persists.
-5. Repeat the core interaction with sound muted.
+4. In Return Channel, operate the cooling relay after reaching its hotspot; confirm the action feedback and listen for its single shared button cue.
+5. Toggle the existing machine mute control, reload, and verify the intended setting persists.
+6. Repeat the interaction with sound muted; confirm the written response and state change remain understandable without audio.
+7. Observe whether muting while a one-shot is already playing lets its short tail finish; record the browser/device and result.
 
-**Pass signals:** saved game progress is versioned and recoverable; mute is obvious and remains muted after reload; no essential clue is available only through sound.
+**Pass signals:** saved game progress is versioned and recoverable; mute is obvious and remains muted after reload; accepted operations provide one appropriate shared cue, and no essential clue or progression depends on hearing. The source-level QA test confirms one cue only for accepted flagged `operate` hotspots; it does not verify audible playback, mix or mute-tail behaviour.
 
 ## 4. Input and accessibility checks
 
