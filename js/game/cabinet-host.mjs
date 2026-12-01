@@ -21,26 +21,42 @@ let notebookReturnPanel = null;
 let currentPanel = null;
 let lastSnapshot = null;
 
+const GAME_ACTION_GLYPHS = Object.freeze({
+  aperture: '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 5.5h15v13h-15zM8 8.5h8v7H8zM11 5.5v-2M13 18.5v2"/></svg>',
+  photograph: '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="1"/><circle cx="9" cy="9.5" r="1.6"/><path d="m5 17 5.1-5 3.3 3 2.4-2 3.2 4"/></svg>',
+  soundWaves: '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10h3l4-3v10l-4-3H4zM14 9c2 2 2 4 0 6M17 6c4 3 4 9 0 12"/></svg>',
+  threshold: '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5v17M17 3.5v17M7 12h4M17 12h-4M11 8v8M13 8v8"/></svg>',
+  pause: '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14"/></svg>',
+  status: '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx=".6"/><path d="M7 15v-3M11 15V9M15 15v-5M19 15v-2M6 17h12"/></svg>',
+  pocket: '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9.5h18l-2 10H5zM5 9.5l1.3-5h11.4L19 9.5M9 9.5v3h6v-3"/></svg>',
+  notebook: '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4.5h11.5L19 7v13H5zM16.5 4.5V7H19M8 10h8M8 13h8M8 16h6M12 4.5v15.5"/></svg>',
+  relay: '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7h14M7 12h10M9 17h6"/></svg>',
+  pipe: '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V9a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2h2M14 14c1.3-1.3 2.7-1.3 4 0M13 17c2.1-2.2 4.9-2.2 7 0"/></svg>',
+  slip: '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h8l4 4v8H7zM15 3.5v4h4M10 11h6M10 14h4M3.5 19h17"/></svg>',
+  coolingFan: '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="1.7"/><path d="M11 10c-2.7-1.2-3.4-4-1.4-5.7 1.7-1.5 4.7.2 3.9 3.2L12 11M14 12c1.2-2.7 4-3.4 5.7-1.4 1.5 1.7-.2 4.7-3.2 3.9L13 13M12 14c2.7 1.2 3.4 4 1.4 5.7-1.7 1.5-4.7-.2-3.9-3.2L11 13M10 12c-1.2 2.7-4 3.4-5.7 1.4-1.5-1.7.2-4.7 3.2-3.9L11 11"/></svg>',
+  compare: '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16M7 5v4M12 10v4M17 15v4"/></svg>'
+});
+
 const GAME_ACTIONS_BY_SCENE = Object.freeze({
   "cabinet-forecourt": [
-    { label: "FACE", hotspot: "cabinet-face" },
-    { label: "PHOTO", hotspot: "photo-two" },
-    { label: "LISTEN", hotspot: "forecourt-hum" },
-    { label: "SEAM", hotspot: "service-seam" },
-    { label: "WAIT", hotspot: "forecourt-wait" },
-    { label: "STATUS", panel: "status" },
-    { label: "POCKET", panel: "pocket" },
-    { label: "NOTEBOOK", panel: "notebook" }
+    { label: "FACE", accessibleName: "Inspect cabinet face", glyph: "aperture", hotspot: "cabinet-face" },
+    { label: "PHOTO", accessibleName: "Open the documentary photograph", glyph: "photograph", hotspot: "photo-two" },
+    { label: "LISTEN", accessibleName: "Listen to the forecourt signal", glyph: "soundWaves", hotspot: "forecourt-hum" },
+    { label: "SEAM", accessibleName: "Enter the Return Channel", glyph: "threshold", hotspot: "service-seam" },
+    { label: "WAIT", accessibleName: "Wait at the Forecourt", glyph: "pause", hotspot: "forecourt-wait" },
+    { label: "STATUS", accessibleName: "Open game status", glyph: "status", panel: "status" },
+    { label: "POCKET", accessibleName: "Open the game Pocket", glyph: "pocket", panel: "pocket" },
+    { label: "NOTEBOOK", accessibleName: "Open the game Field Notebook", glyph: "notebook", panel: "notebook" }
   ],
   "machine-interior": [
-    { label: "RELAY", hotspot: "relay-plate" },
-    { label: "PIPE", hotspot: "return-pipe" },
-    { label: "USE SLIP", hotspot: "slip-slot" },
-    { label: "COOLING", hotspot: "cooling-switch" },
-    { label: "COMPARE", hotspot: "three-cut-marks" },
-    { label: "WAIT", hotspot: "channel-wait" },
-    { label: "POCKET", panel: "pocket" },
-    { label: "NOTEBOOK", panel: "notebook" }
+    { label: "RELAY", accessibleName: "Inspect the relay plate", glyph: "relay", hotspot: "relay-plate" },
+    { label: "PIPE", accessibleName: "Listen at the return pipe", glyph: "pipe", hotspot: "return-pipe" },
+    { label: "USE SLIP", accessibleName: "Use the Carbon Slip at the slot", glyph: "slip", hotspot: "slip-slot" },
+    { label: "COOLING", accessibleName: "Operate the cooling relay", glyph: "coolingFan", hotspot: "cooling-switch" },
+    { label: "COMPARE", accessibleName: "Compare the three marks", glyph: "compare", hotspot: "three-cut-marks" },
+    { label: "WAIT", accessibleName: "Wait by the return pipe", glyph: "pause", hotspot: "channel-wait" },
+    { label: "POCKET", accessibleName: "Open the game Pocket", glyph: "pocket", panel: "pocket" },
+    { label: "NOTEBOOK", accessibleName: "Open the game Field Notebook", glyph: "notebook", panel: "notebook" }
   ]
 });
 
@@ -97,12 +113,12 @@ function syncGameActionButtons() {
   gameActionBank.setAttribute("aria-hidden", String(!visible));
   gameActionButtons.forEach((button, index) => {
     const action = actions?.[index];
-    const label = action?.label || "";
-    const text = button.querySelector("[data-game-action-label]");
-    if (text) text.textContent = label;
+    const label = action?.accessibleName || action?.label || "";
+    const icon = button.querySelector("[data-game-action-label]");
+    if (icon) icon.innerHTML = action ? (GAME_ACTION_GLYPHS[action.glyph] || "") : "";
     button.disabled = !visible || !action;
     if (label) {
-      button.setAttribute("aria-label", "Game action button " + (index + 1) + ": " + label);
+      button.setAttribute("aria-label", label);
       button.title = label;
     } else {
       button.removeAttribute("aria-label");
