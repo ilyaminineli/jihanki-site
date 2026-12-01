@@ -345,3 +345,39 @@ test("game-world transitions do not use browser navigation", async () => {
     "scene transitions must be machine-state changes, not browser navigation"
   );
 });
+
+test("the existing artifact window provides readable long-form content and optional desktop-wide mode", async () => {
+  const html = await readProjectFile("index.html");
+  const machine = await readProjectFile("js/machine.js");
+  const artifactStyles = await readProjectFile("css/artifact.css");
+
+  assert.match(html, /id="artifact-width-toggle"/,
+    "the machine-owned artifact window must expose a width control");
+  assert.match(html, /role="group" aria-label="Machine window controls"/,
+    "window controls must be grouped accessibly");
+  assert.match(html, /aria-pressed="false">WIDE VIEW</,
+    "wide mode must start disabled and communicate its state");
+
+  assert.ok(machine.includes("function setArtifactWideMode(enabled, announceChange = false)"),
+    "wide-mode state must remain owned by the existing machine controller");
+  assert.ok(machine.includes('setArtifactWideMode(!isWide, true)'),
+    "the control must toggle the existing machine window, not create another overlay");
+  assert.ok(machine.includes('artifact.querySelector?.(".artifact-window")'),
+    "closing the machine window must reset wide mode through its own DOM surface");
+  assert.ok(machine.includes('wideWindow?.classList.remove("artifact-window--wide")'));
+  assert.ok(machine.includes('widthToggle.setAttribute("aria-pressed", "false")'),
+    "close must restore the toggle's accessible state");
+
+  assert.ok(artifactStyles.includes("width: min(720px, calc(100vw - 24px))"),
+    "the existing standard machine-window width remains the default");
+  assert.ok(artifactStyles.includes("width: min(1600px, calc(100vw - 64px))"),
+    "desktop wide mode must use the existing artifact window at near-full viewport width");
+  assert.ok(artifactStyles.includes("font-size: 15px; line-height: 1.72;"),
+    "long-form and list reading content must use a larger font and comfortable line height");
+  assert.ok(artifactStyles.includes("max-width: 92ch"),
+    "expanded text must retain a comfortable reading measure");
+  assert.ok(artifactStyles.includes("@media (max-width: 760px)"),
+    "the width control must have a narrow-screen fallback");
+  assert.ok(artifactStyles.includes("#artifact-width-toggle { display: none; }"),
+    "mobile retains the standard constrained window without a wide-mode control");
+});
