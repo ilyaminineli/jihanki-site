@@ -30,7 +30,7 @@ JIHANKI is one integrated exploratory art game whose world, material and systems
 
 The cabinet is not merely a menu or portal to a collection of unrelated sections. It is the visible face of a large, partially understood mechanism. The archive, maps, rooms, memories, receipts, recordings, objects, maintenance systems, seasonal cycles and anomalies are internal subsystems of that mechanism.
 
-**Host-application invariant:** the existing JIHANKI application and its original vending-machine cabinet are the one player-facing game environment. The visitor plays by operating this machine. The cabinet remains the persistent outer frame; its existing CRT/screen is the main surface on which archive views, game-world scenes, internal rooms, clues and machine states are presented. Internal geography is rendered inside the existing machine interface, not in a separate game page or app shell. Separate code modules and game-state data are allowed; a separate player-facing game application is not. See `docs/project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md` for the binding implementation contract.
+**Host-application invariant:** the existing JIHANKI application and its original vending-machine cabinet are the one player-facing game environment. The visitor plays by operating this machine. The cabinet remains the persistent outer frame, with two complementary content surfaces: the CRT/screen for immediate machine state and compact spatial presentation, and the existing machine-owned #artifact window for expanded reading, inspection and multi-step game interactions. The window overlays the cabinet view; it is not a separate page or app shell. Internal geography remains inside the existing machine interface. Separate code modules and game-state data are allowed; a separate player-facing game application is not. See `docs/project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md` for the binding implementation contract.
 
 The player encounters the archive by operating and exploring the machine. They enter places, inspect actual records, listen, compare, follow typed relationships, collect selected material, use objects, revisit locations and gradually discover how the machine's world is organized. Browsing, reading and listening are not outside the game; they are central player actions. The game's spatial and fictional framing should make those existing archive actions more meaningful, not replace them.
 
@@ -109,7 +109,8 @@ The media manifest tracks local media file sizes and Git blob SHAs. Browser-loca
 - Browser-local storage is not a secure account system and does not synchronize across devices.
 - Existing transaction logic handles a cabinet purchase lifecycle; it should not become a universal quest engine.
 - The original `index.html` cabinet application remains the sole player-facing host for all gameplay; do not create a separate game page, app shell, iframe or navigation destination.
-- Render scenes/rooms/regions as states or content within the existing CRT/cabinet surfaces; do not interpret those terms as separate HTML pages.
+- Render scenes/rooms/regions as states or content within the existing CRT and machine-owned artifact-window surfaces; do not interpret those terms as separate HTML pages.
+- Treat the CRT as the concise, immediate operating surface and #artifact as the expanded reading/interaction surface for longer game material. Neither replaces the persistent cabinet.
 - Preserve keyboard, touch, reduced-motion and audio opt-out support.
 - Continue using archive validation and media-manifest checks in CI.
 
@@ -129,7 +130,7 @@ Add new modules without collapsing existing responsibilities:
 - `js/save-manager.js`: versioned save/load and migration.
 - `js/game-ui.js`: journal, map, inventory and focus prompts.
 
-The archive remains the canonical store of documentary records. The game layer references record IDs; it does not duplicate full record data. The game engine may be modular, but the renderer must mount inside the existing JIHANKI cabinet interface. Game state is separate from archive/purchase state; the player-facing experience is not a separate application.
+The archive remains the canonical store of documentary records. The game layer references record IDs; it does not duplicate full record data. The game engine may be modular, but its renderers must use the existing JIHANKI cabinet interface: the CRT for immediate state and the machine-owned artifact window for expanded content. Game state is separate from archive/purchase state; the player-facing experience is not a separate application.
 
 ## 2. Creative thesis and world ontology
 
@@ -184,6 +185,12 @@ It must not pretend to know more about the player than browser-local data warran
 **Deep archive** — A late-game or optional area where the player can inspect provenance, competing versions, missing links and the difference between evidence and interpretation.
 
 ### 2.5 Diegetic interface
+
+The interface should feel like part of the world. The CRT and artifact window are two registers of the same machine, not two products:
+
+- The CRT carries immediate state, spatial orientation, machine responses and short action prompts.
+- The existing #artifact machine window carries extended reading, source context, object/evidence inspection, clue comparison, investigation detail, full game-local history and multi-step game tools. It is an approved gameplay surface, not an archive-only dialog.
+- On desktop the artifact window may open in an optional wide reading mode; text keeps a comfortable measure while maps, media and comparison layouts may use the additional width. Mobile retains the standard constrained window.
 
 The interface should feel like part of the world:
 

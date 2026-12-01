@@ -843,3 +843,25 @@ First test all three machine-window entries from their CRT panels and confirm cl
 - QA #227 / Actions `46753827524` passed **94/94** on exact HEAD `417d829a298fdd4d821a8ad62602d1487a751fba`; archive validation #1470 / `46753827529` passed all stages on the same SHA.
 - The final JH-UI-001 C4 ledger update is commit `d87f4330fd7361086179f2b9130b72b1ad441bad`. Statuses remain C1–C4 IN_PROGRESS and C5 BLOCKED, pending real-browser/device and owner acceptance.
 - Latest changed Web source remains the game host blob `3a96e12a86a5863dceed58bdf3a6f8466176d421`, artifact CSS `8ac19ce2718a9907ebfc6b1e791ce5a008858cea`, audio `6456858429220c0cc2ae0db7808ccc6c7714a601`, and service worker `b074a706d65793fbca7b9116d2d42c554f344055` (shell/runtime v72).
+
+## Owner follow-up — desktop reading comfort and expanded game surface (2 December 2026)
+
+**Related correction:** JH-UI-001-C4. **Owner:** Web Developer, with Game Design documentation support. **Locked branch:** game-design.
+
+The desktop reading follow-up changes only the existing machine-window layer. #artifact / .artifact-window is now treated as a second approved gameplay surface alongside the compact CRT; it can host expanded game reading, evidence inspection and multi-step interactions through the existing machine-owned openGameDialog contract. No second modal, page or shell is introduced.
+
+Web source changes:
+- index.html adds a machine-window toolbar with the desktop WIDE VIEW / STANDARD WIDTH toggle and retains the existing close control.
+- js/machine.js owns the toggle state on .artifact-window, exposes its pressed state to assistive technology, resets it to standard width on close, and leaves focus/close/Escape/backdrop lifecycle with the machine controller.
+- css/artifact.css increases long-form and list text to 15px, media descriptions to 14px and supporting headings/meta; the standard 720px window remains the default. Wide mode expands the existing window up to 1600px on desktop. Reading text retains a comfortable measure; media/maps/comparison layouts can use additional width.
+- sw.js cache namespaces advance to v73 for the changed cached shell resources.
+
+Design/owner documents updated:
+- docs/design/CABINET_FORECOURT_GAME_DESIGN.md
+- docs/project/JIHANKI_ART_GAME_DESIGN_BIBLE.md
+- docs/project/DEVELOPMENT_MILESTONES.md
+- docs/project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md
+- docs/implementation/owner-correction-briefs/README.md
+- docs/implementation/owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md
+
+**Acceptance boundary:** the standard/wide toggle, desktop reading size and layout, scrolling, dialog close/focus return, restoration of the previous game view, and mobile standard-width fallback still require real-browser/device verification. C4 remains IN_PROGRESS and C5 remains BLOCKED until the original acceptance evidence is recorded. No owner-correction item is marked SOLVED or DEFERRED.

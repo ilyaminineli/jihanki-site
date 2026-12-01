@@ -57,6 +57,16 @@ An authored room, region or scene is a **content/view state rendered within the 
 
 The scene renderer must be mounted inside the existing CRT/screen surface or another explicitly approved area of the existing cabinet. Scene artwork and hotspots must remain contained within that machine surface; they must not replace the whole browser viewport.
 
+### Existing artifact / machine window
+
+The existing #artifact / .artifact-window is the cabinet's second content surface. It is a machine-owned overlay inside the same JIHANKI application, not a separate page, game shell or independent modal system.
+
+Use the CRT for immediate scene state, concise orientation, hotspots and short feedback. Use the existing artifact window as the expanded reading and interaction space for longer game elements where its larger viewport materially helps: object inspection, evidence dossiers, source context, clue comparison, relationship detail, full Pocket and Field Notebook views, investigation/history panels, and game-save tools. It may also host future authored game panels and multi-step interactions, provided they remain within the same machine window and preserve game/archive data ownership.
+
+Game-owned content must enter through the public machine-owned JIHANKI_MACHINE.openGameDialog({ id, title, content, returnFocus }) / closeGameDialog(id) adapter. The machine retains close/backdrop/Escape/Tab, focus restoration, view/transaction guards and shared-audio suppression. Dynamic content must be escaped. Closing a game dialog restores the same CRT scene/panel and initiating control; opening it must not reset game state or mutate canonical archive records, collection, receipts, credits or stock.
+
+The artifact window has a standard constrained layout and an optional wide reading mode on desktop. Wide mode expands the existing window, not the cabinet or CRT; it should retain comfortable text line lengths while allowing media, maps and comparison layouts to use more horizontal space. On narrow screens it retains the normal responsive window and scrolling behaviour. No second modal, global navigation or replacement game surface is permitted.
+
 ### Existing controls
 
 The existing eight selectors, coin control, HOME control and pickup slot should be given coherent, context-sensitive gameplay roles where appropriate. The Game Designer must define their use from the real cabinet geometry and existing behaviour.
@@ -85,7 +95,7 @@ Do not create or use:
 
 Do not attempt to satisfy this contract by copying the cabinet's colours, fonts or artwork into a separate web game. Do not leave the cabinet visible only as a background while gameplay happens in an unrelated layout.
 
-A temporary CRT state, inspection panel, record overlay or service display is allowed only when it remains part of the existing JIHANKI application and preserves the cabinet as the persistent environment.
+A temporary CRT state, inspection panel, record overlay, game-owned machine-window panel or service display is allowed only when it remains part of the existing JIHANKI application and preserves the cabinet as the persistent environment. The existing #artifact window is explicitly approved for expanded game content; a new game-specific modal is not.
 
 ## 5. Meaning of scene, room, region and transition
 
@@ -108,7 +118,7 @@ Before implementation, inspect and preserve the responsibilities of:
 - `js/interaction-model.js`;
 - cabinet shell and CRT styles;
 - existing selector and control hit areas;
-- archive record/artifact viewer;
+- archive record/artifact viewer, including the machine-owned #artifact overlay and wide-reading presentation;
 - archive collection and receipt systems;
 - maintenance/service interface;
 - geography, chronology and discovery;
@@ -138,7 +148,7 @@ The architecture is not accepted until all of the following are true:
 1. Opening the site loads the existing JIHANKI cabinet.
 2. The cabinet remains the persistent player-facing environment during all game states.
 3. Gameplay runs inside the existing application.
-4. Game-world content is rendered within the CRT or another approved cabinet surface.
+4. Game-world content is rendered within the CRT or the existing machine-owned #artifact window; long-form game interactions may use the latter without leaving the cabinet.
 5. The original selectors and machine controls have coherent roles during gameplay.
 6. No separate game page, app shell, iframe or navigation destination is required.
 7. The player can complete the approved Cabinet Forecourt loop without leaving JIHANKI.
@@ -147,6 +157,7 @@ The architecture is not accepted until all of the following are true:
 10. Game persistence does not overwrite canonical archive or purchase state.
 11. The existing sound and mute owner is reused.
 12. Keyboard, touch, mobile, accessibility and reduced-motion behaviour remain supported.
+13. The existing artifact window hosts expanded game content, preserves the prior CRT context and offers optional desktop-wide reading mode; no duplicate modal is introduced.
 
 QA must treat any separate playable page or shell as a **P0 architectural failure**, even if that standalone page works perfectly.
 

@@ -101,7 +101,15 @@ The cabinet is one persistent application. CRT contents change without replacing
 | Game Field Notebook | Game-local discoveries inside the CRT | Separate from canonical Notes and purchase receipts. |
 | Maintenance / service | Existing hidden maintenance terminal | Preserve its current access sequence and behaviour. It is optional, not a quest prerequisite. |
 
-The game renderer changes only the CRT content surface. The cabinet artwork, eight original selector controls, COIN, HOME and MEMORY / PICK UP remain the host. Selectors keep their archive category function in game mode; the game host does not replace or intercept their clicks. When an archive category temporarily occupies the CRT, **BACK TO TRACE** restores the prior scene without resetting or advancing quest state.
+The machine's player-facing content surfaces are intentionally complementary:
+
+- **CRT (#screen-content) — immediate machine state.** Keep the scene, current place/room, concise orientation, hotspots and immediate feedback visible. This is the quick operating surface for the original cabinet controls and the eight round action buttons.
+- **Artifact window (#artifact / .artifact-window) — expanded reading and interaction.** Use it when the player needs to read at length, inspect an object or evidence item, compare several clues, follow a relationship, browse full game-local history, annotate (where approved), or work with multi-step game tools. This is an approved game surface inside JIHANKI, not merely an archive-only dialog or an overflow workaround.
+- Both surfaces belong to the same machine. The artifact window preserves the current CRT scene and the control that opened it; closing returns to that context. It is owned by the existing machine controller and public game-dialog adapter. Do not create a second modal, a second focus manager or a separate game page.
+- On desktop, the existing artifact window may enter an optional wide reading mode. Long text should retain a comfortable line length inside the wider frame; media, maps and spatial comparison layouts may use the additional width. On narrow/mobile screens, retain the standard constrained window and existing vertical scrolling.
+- Do not force every game interaction into the eight round buttons or the 549 × 431 CRT. The buttons are a concise physical action vocabulary; the CRT and machine-owned artifact window together provide the full interaction space. New controls inside the window should be contextual to the content and remain accessible by keyboard and touch.
+
+The game renderer changes the CRT content surface for compact, glanceable scene states. The existing machine-owned #artifact window is the complementary deep-reading and expanded-interaction surface: it may host game-authored object inspections, evidence dossiers, clue comparisons, full Pocket and Field Notebook views, investigation records and save tools. It overlays the current machine view without becoming another page or another modal system. The cabinet artwork, eight original selector controls, COIN, HOME and MEMORY / PICK UP remain the host. Selectors keep their archive category function in game mode; the game host does not replace or intercept their clicks. When an archive category temporarily occupies the CRT, **BACK TO TRACE** restores the prior scene without resetting or advancing quest state. When a game-owned machine window closes, the exact previous CRT scene/panel and initiating control are restored.
 
 Game state remains separate from archive state: opening an archive category or record does not collect a game object, complete a quest, change credits, create a purchase receipt or modify canonical archive collections.
 
@@ -324,7 +332,7 @@ JH-DES-002 remains **BLOCKED** by owner task JH-OWN-001: the project owner must 
 
 ### CRT summary versus existing machine window — JH-UI-001-C4 design handoff
 
-Keep the CRT scene itself short and operational. The machine already owns the larger `#artifact` system window; do not add a game-specific modal or duplicate archive/system renderer.
+Keep the CRT scene short and operational, but do not treat its 549 × 431 logical pixels as the only place where gameplay may happen. The machine-owned `#artifact` window is the second approved gameplay surface: it is the expanded reading, inspection and multi-step interaction space of the same cabinet. Do not add a game-specific modal or duplicate archive/system renderer.
 
 | Game panel | Compact CRT responsibility | Longer content / operation surface | Entry and return context |
 | --- | --- | --- | --- |

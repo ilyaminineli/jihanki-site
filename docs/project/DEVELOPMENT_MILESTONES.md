@@ -8,7 +8,7 @@
 
 This roadmap develops JIHANKI as one integrated exploratory art game. The archive is not a separate website or a collection of optional features attached to a game. It is the material, geography, evidence, sound, memory and relationship system through which the game exists. The game is not a separate layer placed on top of the archive. It is the way the archive becomes an explorable, responsive experience.
 
-The project should feel like one continuous work: a visitor operates JIHANKI, encounters its actual records and places, follows relationships, listens, compares, collects, interprets and gradually discovers how the machine holds the archive together. The Memory Map, categories, Search, Chronology, artifact viewer, Collection, receipts, Sound Lab, Archive Listening, Museum, Maintenance, memory traces and machine behaviour are all parts of this experience.
+The project should feel like one continuous work: a visitor operates JIHANKI, encounters its actual records and places, follows relationships, listens, compares, collects, interprets and gradually discovers how the machine holds the archive together. The Memory Map, categories, Search, Chronology, artifact viewer, Collection, receipts, Sound Lab, Archive Listening, Museum, Maintenance, memory traces and machine behaviour are all parts of this experience. The CRT is the concise operating surface; the existing machine-owned artifact window is the expanded reading and interaction surface for longer game elements. Both are part of the cabinet, not separate experiences.
 
 **Architecture invariant:** JIHANKI itself is the game. The existing vending-machine application is the sole player-facing host. The original cabinet remains the persistent frame; the CRT and integrated machine surfaces present archive material, internal machine spaces, investigations and system states. No separate game page, second application shell, iframe or external game destination is permitted. Code and data may remain modular. See JIHANKI_MACHINE_INTEGRATION_CONTRACT.md.
 
@@ -95,7 +95,8 @@ Every existing subsystem should have a clear role in the same game. New systems 
 | Existing system | Role in the integrated art game | Required relationship |
 |---|---|---|
 | Physical cabinet and eight selectors | The persistent body and tactile access points of the world | Preserve geometry, selector labels, category IDs and machine-owned handlers |
-| CRT / screen-content | Main presentation surface for records, scenes, clues, maps, status and service views | All states remain inside the existing cabinet |
+| CRT / screen-content | Immediate presentation surface for records, scenes, clues, maps, status and service views | Keep scenes concise; use the existing artifact window for deeper reading and expanded game interactions |
+| Artifact / machine window | Expanded reading and interaction surface for canonical records and game-owned long-form content | Reuse the machine-owned #artifact overlay and public dialog adapter; preserve the prior CRT scene and focus context; never create a second modal |
 | Memory Map | Geographic orientation and access to place-based encounters | Preserve real place anchors and precision; show visitor path separately from real-world route |
 | Archive categories | Physical and semantic entry points into source material | Categories remain useful during exploration; do not hide documentary content behind puzzles |
 | Search / discovery | Direct retrieval and relationship navigation | Search remains an accessible way into the world, not a failure to explore |
@@ -177,7 +178,7 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
 
 - Preserve the original cabinet artwork, proportions, 904 × 1656 machine coordinate system, CRT placement, selectors, COIN, HOME, MEMORY / PICK UP and supplied eight-button geometry.
 - Use the original JIHANKI application as the only player-facing host. No separate page, full-screen shell, iframe, replacement navigation or duplicate game controls.
-- Treat archive, exploration, inspection, investigation, notebook and service as presentation states of the same CRT and cabinet, not as separate products or design systems.
+- Treat archive, exploration, inspection, investigation, notebook and service as presentation states of the same cabinet. Use the CRT for concise machine state and the existing #artifact window for expanded reading and game interactions; neither is a separate product or design system.
 - Coordinate machine and game state through an explicit adapter. The machine owns cabinet views, overlays, transactions, HOME, selector handlers and existing navigation; the game engine owns scene, quest, object and progression state. Coordinate the two deterministically without replacing either state model or independently rewriting machine.js / interaction-model.js.
 - Establish three CRT presentation registers that share the existing JIHANKI tokens:
   - **Archive:** calm, readable presentation of actual records, dates, captions, documents, citations and media controls.
@@ -185,7 +186,9 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
   - **Service:** technical diagrams, operational logs, inventory and diagnostics.
   These are tonal/compositional variations, not different palettes or separate applications.
 - Use existing JIHANKI typography and color tokens. Follow JH-UI-001-C3: no competing green theme or independent visual language.
-- Keep the CRT information hierarchy restrained: one principal visual or record, one primary action or question, and one secondary status/context line. Put dense material in existing machine windows or the established artifact/system viewer rather than compressing everything into the CRT.
+- Keep the CRT information hierarchy restrained: one principal visual or record, one primary action or question, and one secondary status/context line. Put dense material and extended game interactions in the existing machine-owned artifact window rather than compressing everything into the CRT.
+- Treat #artifact as an intentional second gameplay surface for object inspection, evidence dossiers, clue comparison, relationship detail, full Pocket/Notebook views, investigation history and multi-step game tools. Open it through the public machine dialog adapter; preserve the prior CRT scene, opener focus and machine-owned close/Escape/Tab/audio lifecycle.
+- Give desktop visitors an optional wide-reading mode in the existing artifact window. Increase long-form paragraph/list typography while preserving comfortable line length; the wide frame may benefit maps, media and comparison layouts. Keep the standard constrained window on phones and do not change cabinet or CRT scale.
 - Preserve original colour and integrity of documentary photographs and video. Do not apply blanket grayscale, glitch, blur or horror filters to source material.
 - Use restrained scene framing, authentic archive imagery, diagrams and authored fictional artwork where each is appropriate. Do not substitute generic atmospheric stock imagery for documented places.
 - Preserve all eight original archive selectors and their canonical categories. They remain usable during exploration and open actual archive content within the same cabinet. Restore the saved investigation context with BACK TO TRACE where appropriate.
@@ -206,7 +209,8 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
 - HOME, BACK TO TRACE, archive selectors, game controls, COIN and pickup behaviour are distinct and correct.
 - The CRT remains readable at actual device sizes and does not become a compressed dashboard.
 - Existing archive functions and windows work without duplication.
-- Desktop and representative mobile browser checks verify the same interaction hierarchy.
+- Long-form game content is reachable in the machine-owned artifact window; wide mode works on desktop and returns to standard width on close, while mobile keeps its constrained layout.
+- Desktop and representative mobile browser checks verify the same interaction hierarchy and reading comfort.
 
 ## M3 — The archive becomes the world: records, geography, chronology and relationships
 

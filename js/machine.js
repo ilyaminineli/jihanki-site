@@ -15,6 +15,8 @@
   const artifact = document.getElementById("artifact");
   const artifactContent = document.getElementById("artifact-content");
   const artifactClose = document.getElementById("artifact-close");
+  const artifactWidthToggle = document.getElementById("artifact-width-toggle");
+  const artifactWindow = artifact?.querySelector(".artifact-window");
   const creditDisplay = document.getElementById("credit-display");
   const announcer = document.getElementById("machine-announcer");
   const esc = value => window.JIHANKI_MARKDOWN.escape(value);
@@ -41,6 +43,19 @@
 
   function announce(message) {
     if (announcer) announcer.textContent = String(message || "");
+  }
+  function setArtifactWideMode(enabled, announceChange = false) {
+    const wide = Boolean(enabled);
+    artifactWindow?.classList.toggle("artifact-window--wide", wide);
+    if (artifactWidthToggle) {
+      artifactWidthToggle.setAttribute("aria-pressed", String(wide));
+      artifactWidthToggle.textContent = wide ? "STANDARD WIDTH" : "WIDE VIEW";
+    }
+    if (announceChange) {
+      announce(wide
+        ? "Expanded machine window. Reading text remains centred for comfortable line length."
+        : "Machine window returned to standard width.");
+    }
   }
   function applyTransition(eventName, payload = {}) {
     const outcome = interactionModel.transition(interactionState, eventName, payload);
@@ -442,6 +457,7 @@
     if (wasOpen) gameModeOverlayAudioState = null;
     artifactRenderToken += 1;
     artifact.classList.remove("open");
+    setArtifactWideMode(false);
     artifact.setAttribute("aria-hidden", "true");
     if (artifactContent.querySelector(".sound-installation")) {
       window.JIHANKI_SOUNDSCAPE.dispose(artifactContent);
@@ -995,7 +1011,11 @@
     if (!artifact.classList.contains("open")) window.JIHANKI_ANOMALIES.maybe("pickup");
   });
 
-  document.getElementById("artifact-close").addEventListener("click", closeArtifact);
+  artifactClose.addEventListener("click", closeArtifact);
+  artifactWidthToggle?.addEventListener("click", () => {
+    const isWide = artifactWindow?.classList.contains("artifact-window--wide");
+    setArtifactWideMode(!isWide, true);
+  });
   artifact.addEventListener("click", event => { if (event.target === artifact) closeArtifact(); });
   artifactContent.addEventListener("click", event => {
     const mapReturn = event.target.closest("[data-return-map]");
