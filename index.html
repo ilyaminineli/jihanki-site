@@ -67,12 +67,12 @@
     <link rel="stylesheet" href="css/chronology.css">
     <link rel="stylesheet" href="css/memory-map.css">
     <link rel="stylesheet" href="css/sound-lab.css">
-    <link rel="stylesheet" href="css/forecourt-entry.css">
+    <link rel="stylesheet" href="css/crt-game.css">
 </head>
 
 <body>
 
-    <a class="forecourt-entry" href="./game.html">CABINET FORECOURT <span>ART GAME / BETA ↗</span></a>
+
 
     <div id="viewport">
 
@@ -206,7 +206,11 @@
     <script src="js/listening-room.js"></script>
     <script src="js/interaction-model.js"></script>
     <script src="js/machine.js"></script>
-    <script type="module" src="js/game/entry.mjs"></script>
+    <script src="js/game-conditions.js"></script>
+    <script src="js/game-state.js"></script>
+    <script src="js/game-save.js"></script>
+    <script src="js/game-engine.js"></script>
+    <script type="module" src="js/game/cabinet-host.mjs"></script>
     <script>
         if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
             window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {
