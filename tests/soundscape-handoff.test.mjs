@@ -101,7 +101,48 @@ test("soundscape handoff references existing shared audio APIs and archive sourc
 
   assert.equal(config.optionalFieldListening.enabled, false);
   assert.equal(config.optionalFieldListening.progression.required, false);
+  // These two legacy names remain as compatibility metadata only; the live
+  // Systems engine contract is asserted below and must not be inferred from them.
   assert.equal(config.integrationEvents.status, "proposed-contract-align-with-systems-engineer-before-wiring");
+  assert.match(config.integrationEvents.note, /not emitted by the Systems engine/i);
+  assert.match(config.integrationEvents.note, /actual game action event types are machine-operated and object-collected/i);
+
+  const engineEventMap = config.gameEngineEventMap;
+  assert.equal(engineEventMap.status, "engine-event-vocabulary-aligned; audio-dispatch-remains-host-owned");
+  assert.equal(engineEventMap.engineAudioOwnership,
+    "The Systems engine is logic-only and does not play audio. The Web Developer's original cabinet host adapter owns all JIHANKI_AUDIO calls.");
+  assert.deepEqual(engineEventMap.eventShape, ["event.type", "event.detail", "event.events"]);
+
+  const mappedEvents = new Map(engineEventMap.events.map(event => [event.type, event]));
+  assert.ok(mappedEvents.has("object-collected"), "the Systems event map must use the exact collection event name");
+  assert.ok(mappedEvents.has("machine-operated"), "the Systems event map must use the exact machine-operation event name");
+  assert.equal(mappedEvents.get("object-collected").condition,
+    "detail.objectId === 'obj-carbon-slip' and the event is not a quest-reward");
+  assert.equal(mappedEvents.get("machine-operated").rule,
+    "The active cue is emitted once directly after the accepted performHotspot() result when the hotspot action is operate and has a flagId. The engine subscription payload is not used for audio; do not add a duplicate event-listener cue.");
+
+  const collectionCue = cues.get("machine-item-taken");
+  assert.equal(collectionCue.event, "object-collected");
+  assert.equal(collectionCue.engineEventType, "object-collected");
+  assert.deepEqual(collectionCue.engineEventDetail, { objectId: "obj-carbon-slip" });
+  assert.equal(collectionCue.dispatchMode, "direct-host-result-after-accepted-engine-command");
+  assert.match(collectionCue.runtimeCondition, /engine\.performAction\('pickup-tray'\) is accepted/);
+  assert.match(collectionCue.runtimeCondition, /item was not already held/);
+
+  const operationCue = cues.get("machine-operated");
+  assert.equal(operationCue.event, "machine-operated");
+  assert.equal(operationCue.engineEventType, "machine-operated");
+  assert.deepEqual(operationCue.engineEventDetail, { hotspotId: "cooling-switch" });
+  assert.equal(operationCue.dispatchMode, "direct-host-result-after-accepted-engine-command");
+  assert.match(operationCue.runtimeCondition, /engine\.performAction\(spotId\) is accepted/);
+  assert.match(operationCue.runtimeCondition, /spot\.action === 'operate'/);
+  assert.match(operationCue.runtimeCondition, /truthy spot\.flagId/);
+
+  const engineSource = await readFile(new URL("../js/game-engine.js", import.meta.url), "utf8");
+  assert.match(engineSource, /commit\("object-collected",\s*\{\s*objectId\s*\}/,
+    "the Systems engine must emit object-collected with its objectId detail");
+  assert.match(engineSource, /commit\("machine-operated",\s*\{\s*hotspotId:\s*hotspot\.id\s*\}/,
+    "the Systems engine must emit machine-operated with its hotspotId detail");
 });
 
 test("shared machine audio module exposes soundscape APIs, profiles and existing cue keys", async () => {
