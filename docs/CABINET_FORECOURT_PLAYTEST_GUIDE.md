@@ -1,10 +1,67 @@
 # JIHANKI — Cabinet Forecourt Collaborator Playtest Guide
 
-**Status:** Ready for use when a playable Cabinet Forecourt build is available  
+**Status:** Ready for owner playtest with documented limitations; real-browser acceptance is not yet recorded  
 **Target session:** 5–10 minutes  
 **Audience:** Collaborators unfamiliar with the archive and its design documents
 
 This is a test protocol, not a walkthrough. Do not explain the machine-world model, reveal the discovery conditions or tell the participant which object to inspect before the session. The goal is to see what the build communicates on its own.
+
+## 0. Owner quick start
+
+**Tested branch:** `docs/art-game-direction-and-milestones`  
+**QA-tested commit:** `813091bd886bbd1afe201f04855341aaf1bf4588`  
+**Entry point:** `index.html` on the local static server
+
+This repository is a static HTML/CSS/JavaScript application; no package install or build step is required for the current owner playtest.
+
+1. Check out or update the shared branch:
+   `git checkout docs/art-game-direction-and-milestones`
+   `git pull`
+2. Open a terminal in the repository root and start the static server:
+   `python -m http.server 8000`
+   On Windows installations that expose the Python launcher instead, use:
+   `py -m http.server 8000`
+3. Open `http://localhost:8000/` in the browser. Do not open `game.html` as the game entry.
+4. In the original machine, select PHOTO, open the canonical record `photo-02`, then activate **FOLLOW RETURN TRACE** inside the record viewer. The Cabinet Forecourt should replace only the CRT content.
+
+The application registers its service worker on `localhost`. After switching to a newer commit, use a hard reload. If the old app shell persists, unregister only the JIHANKI service worker in the browser's Application/Storage developer panel, then reload. Do not clear all site data or local storage as a cache troubleshooting step.
+
+### Reset only the game save
+
+Preferred method: while the game is active, open **SAVE / STATUS** inside the CRT, choose **RESET GAME SAVE**, and confirm the prompt. The runtime clears only these game-engine keys:
+
+- `jihanki.game-engine.save.v1`
+- `jihanki.game-engine.backup.v1`
+- `jihanki.game-engine.recovery.v1`
+
+For technical recovery only, those exact three keys can be removed from the local JIHANKI origin's DevTools Console:
+
+```js
+[
+  "jihanki.game-engine.save.v1",
+  "jihanki.game-engine.backup.v1",
+  "jihanki.game-engine.recovery.v1"
+].forEach((key) => localStorage.removeItem(key));
+```
+
+Do not call `localStorage.clear()`, use a broad “Clear site data” action, or remove archive/collection/receipt keys. The game's own Reset control is preferred because it also resets the in-memory engine state immediately.
+
+### Supplied cabinet layout measurements
+
+The new `css/layout/jihanki_layout.css` file is a measurement reference, not a live stylesheet. Its common geometry matches the operational CSS for the artwork, CRT, COIN, HOME and MEMORY / PICK UP. The supplied reference records:
+
+| Surface | Measurement |
+| --- | --- |
+| Cabinet artwork | 899 × 1646 at x=3, y=8 |
+| CRT | 549.18 × 431.25 at x=176.91, y=134.87 |
+| COIN | 62.76 × 60.24 at x=776.12, y=774.88 |
+| HOME | 114.8 × 73.57 at x=750.1, y=1234.22 |
+| MEMORY / PICK UP | 553.15 × 172.3 at x=174.92, y=1354.35 |
+| Additional `button_1…button_8` reference group | Eight positions, each 62.76 × 60.24; four columns x=126/282/437/593 and two rows y=883/1213 |
+
+The live application still has the eight original archive selector buttons (`#video` through `#other`) covering the larger 143.13 × 246.5 slot areas. The new file gives the additional small buttons generic names only: it does not identify them with HTML IDs, accessible labels, archive categories or game actions, and it does not create controls. The raw file also contains unscoped measurement declarations and a placeholder image URL, so it must not be linked directly as an active stylesheet.
+
+For this playtest, test the eight existing archive selectors using the mapping in §1 below. Do not invent meanings or assume the smaller `button_1…button_8` array is already implemented. Treat it as an unresolved Web Developer/owner geometry handoff: confirm whether it describes a separate physical button layer or an alternative hit-target plan before wiring or duplicating controls. The project remains feature-frozen; no new game-control semantics are introduced by the measurement file alone.
 
 ## Mandatory architecture gate
 
