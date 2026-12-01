@@ -1,149 +1,136 @@
-# JIHANKI — QA Role Handoff: Machine-Hosted Cabinet Forecourt
+# JIHANKI — Final QA Role Handoff
 
 **Role:** QA Engineer  
-**Target branch:** `docs/art-game-direction-and-milestones`  
-**Branch head before this handoff update:** `cb339986aaa3769cf64f2d792fb3f49d1cecc02c`  
-**Branch comparison:** 112 commits ahead, 2 behind `main`  
-**PR #18:** open, draft, unmerged  
-**Canonical player application:** `index.html`  
-**Game CRT surface:** `#screen-content`  
-**QA status:** automated machine-host acceptance gate passed; real-browser sign-off pending.
+**Status:** **READY WITH KNOWN LIMITATIONS**  
+**Branch:** `docs/art-game-direction-and-milestones`  
+**QA-tested source/test commit:** `af3b46a614ac9ac678dbfa15b7cc59f897268c35`  
+**Latest shared head inspected during this handoff:** `9b898e36dcb7b69e335f0fdd8dfcb25e24ad7640`  
+**Canonical application:** `index.html`  
+**PR #18:** open/draft; no merge or deployment by QA.
 
-## 1. Acceptance result
+## 1. Final status
 
-The owner correction is reflected in the current source and QA contract: JIHANKI remains one application hosted by the original vending-machine cabinet. The game renderer mounts inside the original CRT. The former separate `game.html` page is now a compatibility redirect to `index.html`, not a playable destination; it is not embedded in an iframe or presented through a second shell.
+The automated machine-host and game-action-bank QA gates pass. The latest QA baseline run #93 (ID `46687387310`) completed on `af3b46a`:
 
-The latest QA-tested source snapshot is commit `28eba61cffd89e9d4313df5b90b5bd3b55377489`; later commits through this handoff update changed QA documentation only. The latest completed QA baseline is run **#73**, ID `46678544875`, commit `28eba61cffd89e9d4313df5b90b5bd3b55377489`:
-
-- 76 tests total
-- 76 passed
+- 82 tests
+- 82 passed
 - 0 failed
 - 0 TODO
 - 0 skipped
 
-Archive validation:
-- Run #1262, ID `46678544909`, commit `28eba61cffd89e9d4313df5b90b5bd3b55377489`: success.
-- Run #1263, ID `46678775878`, branch head `5b19b7aedb6b89f143e95e90611fd42f5598f386`: success.
-- Run #1264, ID `46679074183`, commit `b457f9cca73ec67e863ff516539f36a841a8139f`: success.
-- Run #1265, ID `46679214767`, commit `6d390fa3a77f2e8de20be5b6b47b6b0cf7ec5c4e`: success.
-- Run #1266, ID `46679505609`, commit `cb339986aaa3769cf64f2d792fb3f49d1cecc02c`: success.
+Archive validator #1303 (ID `46687387123`) also passed on `af3b46a`. Archive validator #1304 (ID `46687969631`) passed on the later report/owner-guide head `9b898e3`. Only the owner-facing playtest guide changed between the QA-tested source/test commit and that later head.
 
-The change after QA baseline run #73 was documentation-only; runtime files and QA test source remained unchanged. Archive validation passed again on the current handoff/documentation head.
+This is a source-level and automated pass. No real-browser, physical-device, screen-reader, audible-playback or unfamiliar-player session was performed. Overall release acceptance remains with the project owner.
 
-**This is an automated/source-level pass. It is not evidence of real-browser visual, touch, screen-reader, audio-device or unfamiliar-player success.**
+## 2. Verified implementation
 
-## 2. Verified machine-host integration
+### Machine-host architecture
 
-The inspected runtime snapshot is `d1c6c6995a19610b0c12abf94cdaccc8b871c45b`. The following architecture checks pass:
+- Original JIHANKI `index.html` is the only player-facing game environment.
+- The cabinet remains visible; the game renders inside the original `#screen-content` CRT.
+- `game.html` is redirect-only, not a playable second application.
+- Game scene transitions stay inside the machine; the service worker supports the integrated app.
+- Contextual entry uses PHOTO → canonical `photo-02` → FOLLOW RETURN TRACE.
 
-- `index.html` retains the original JIHANKI cabinet shell, artwork, CRT, all eight selector buttons, COIN, HOME and MEMORY / PICK UP.
-- The canonical application loads the Systems engine scripts in the documented order, then the module host adapter `js/game/cabinet-host.mjs`.
-- The game renderer uses the existing `#screen-content` CRT surface.
-- The canonical PHOTO selector and `photo-02` record viewer expose contextual **FOLLOW RETURN TRACE** entry.
-- `game.html` redirects to the original application; no separate player-facing game shell remains.
-- `sw.js` no longer precaches the standalone page or old game-only stylesheet; the in-CRT stylesheet is integrated.
-- Game-world scene transitions are state changes inside the host; automated checks find no browser-navigation path in the game module graph.
+### Original eight archive selectors
 
-## 3. Current control contract verified by tests
+The original selector elements/labels/categories and machine-owned handlers remain unchanged in archive and game mode:
+VIDEO/video, PHOTO/photo, UTAU/utau, DOCS/text, MUSIC/music, SOUND/sound, NOTES/text-index and PERFORMANCE/performance. Archive category views use BACK TO TRACE to restore the previous game scene.
 
-The active design source is `docs/CABINET_FORECOURT_GAME_DESIGN.md` §§3–6. It supersedes the intermediate proposal to relabel physical selectors as game-only verbs.
+### Additional physical game-action bank
 
-### Physical selectors
+The supplied `css/layout/jihanki_layout.css` gave the geometry for an additional bank; Web translated it into `css/game-action-buttons.css` and the original cabinet DOM. The eight smaller action controls are separate from the original archive selectors.
 
-All eight controls retain the original labels, IDs, categories, hit areas and machine-owned handlers in both archive and game mode:
+The host maps them per scene:
 
-| Selector | Meaning |
-| --- | --- |
-| `#video` | VIDEO / `video` |
-| `#photo` | PHOTO / `photo` |
-| `#note` | UTAU / `utau` |
-| `#yokai` | DOCS / `text` |
-| `#music` | MUSIC / `music` |
-| `#sound` | SOUND / `sound` |
-| `#text` | NOTES / `text-index` |
-| `#other` | PERFORMANCE / `performance` |
+| Button | Forecourt | Return Channel |
+| --- | --- | --- |
+| 1 | FACE / `cabinet-face` | RELAY / `relay-plate` |
+| 2 | PHOTO / `photo-two` | PIPE / `return-pipe` |
+| 3 | LISTEN / `forecourt-hum` | USE SLIP / `slip-slot` |
+| 4 | SEAM / `service-seam` | COOLING / `cooling-switch` |
+| 5 | WAIT / `forecourt-wait` | COMPARE / `three-cut-marks` |
+| 6 | STATUS panel | WAIT / `channel-wait` |
+| 7 | POCKET panel | POCKET panel |
+| 8 | NOTEBOOK panel | NOTEBOOK panel |
 
-The original `js/machine.js` handler maps each selector's `data-category` to `showCategory(category)`. The game adapter does not relabel or intercept them. While game mode is active, an archive category or record temporarily displayed in the CRT has **BACK TO TRACE** so the prior game scene can be restored.
+The QA suite checks all eight markup IDs/data mappings, source labels/actions in both scenes, button dimensions and coordinates against the supplied layout file, label/ARIA updating, hidden/disabled gating outside game mode, reuse of engine hotspot/panel handlers, archive selector isolation, CSS focus/reduced-motion rules and service-worker caching.
 
-### COIN
+The measurement export itself remains a raw geometry reference, not a live stylesheet: it is not linked from `index.html`. The live game-action stylesheet owns the translated rules within the existing 904 × 1656 viewport and shared scale.
 
-The original machine-owned click handler continues to call `acceptCoin("physical")`. The game adapter does not bind or intercept COIN. Credits remain archive credits and cannot affect game progression.
+## 3. QA-owned changes
 
-### HOME
+- `tests/cabinet-layout-reference.test.mjs`: original cabinet geometry and live game-action bank positions/dimensions checked against supplied measurement blocks.
+- `tests/game-action-bank-handoff.test.mjs`: design mapping, DOM, CSS, host dispatch, visibility/accessibility, archive isolation and service-worker contract.
+- `tests/machine-host-architecture.test.mjs`: P0 single-app architecture and machine control ownership checks.
+- `tests/game-integration.test.mjs` and `tests/helpers/fake-game-browser.mjs`: legacy save/state regression, not browser-render proof.
+- `tests/soundscape-handoff.test.mjs`: shared-audio contract.
+- `.github/workflows/qa-baseline.yml`: now includes `css/game-action-buttons.css`, `css/layout/**` and relevant design/engine/sound contracts in push and PR path filters.
+- `docs/CABINET_FORECOURT_PLAYTEST_GUIDE.md`: owner quick start, game-only reset steps, measured layout, archive selectors, new action-bank map and manual browser test matrix.
+- `docs/CABINET_FORECOURT_QA_REPORT.md`: final evidence report.
+- `docs/CABINET_FORECOURT_QA_HANDOFF.md`: this cross-role handoff.
+- `docs/agent-handoffs/qa-engineer.md`: persistent role handoff.
 
-During game mode, physical HOME calls `engine.returnToStart()`, ensures the machine is still in its game display state, and renders the stable `cabinet-forecourt` scene in the CRT. It preserves the game save. Outside game mode, the original HOME-to-archive-home behaviour remains.
+No QA-owned change modifies Web runtime/stylesheet, Systems engine, Game Designer world/quest data or Sound Designer configuration.
 
-### MEMORY / PICK UP
+## 4. Open defects / dependencies
 
-The adapter follows machine context and transaction state:
+### P1 — visitor-authored Field Notebook impression
 
-- In ordinary archive or maintenance/service mode, the original machine handler owns pickup and service behaviour.
-- In Return Channel, the physical pickup control opens the game-local POCKET panel.
-- In Forecourt, a pending Carbon Slip is collected by the physical control through `engine.performAction("pickup-tray")`.
-- A held Carbon Slip produces an explicit already-retrieved response and does not fall through to archive dispense.
-- A pending archive purchase retains priority; the game delivery is not combined with it.
-- The existing maintenance long-hold `pointerdown` path remains in `js/machine.js`.
-- The in-CRT pickup hotspot explains/focuses the physical control; it does not collect the object by itself.
+The design specifies a visitor-authored Field Impression as an interpretive, browser-local game notebook entry. Current `js/game/cabinet-host.mjs` explicitly displays “VISITOR-WRITTEN IMPRESSIONS ARE NOT AVAILABLE IN THE CURRENT ENGINE API”. The engine exposes authored discovery notes but no visitor-impression mutation API.
 
-The game object is stored only in game save state, not in archive collections, stock, credits or purchase receipts.
+This does not block the main scene/quest loop, but it remains a design/runtime mismatch. Systems and Game Design should decide whether it is required for the frozen slice or explicitly deferred. If required, Systems should expose a game-save-only API and Web should add the CRT input flow. It must never be merged into canonical archive Notes or shared archive data.
 
-## 4. QA-owned deliverables
+### P2 — soundscape documentation mismatch
 
-| File | QA purpose |
-| --- | --- |
-| `tests/machine-host-architecture.test.mjs` | P0 prohibition of separate game destinations; canonical cabinet/CRT checks; engine load order; selector, COIN, HOME, pickup, contextual PHOTO entry and archive-return checks. |
-| `tests/game-integration.test.mjs` | Retained legacy game-state/save regression only. It is not treated as host-architecture acceptance. |
-| `tests/helpers/fake-game-browser.mjs` | Deterministic DOM/state helper for legacy regression; not a replacement for real-browser tests. |
-| `tests/soundscape-handoff.test.mjs` | Checks the current shared-audio activation/configuration contract. |
-| `.github/workflows/qa-baseline.yml` | Runs QA when application entry, host/runtime integration, CSS, service worker, engine scripts, world/schema data or soundscape contract changes. |
-| `docs/CABINET_FORECOURT_QA_REPORT.md` | Full QA findings and exact run record. |
-| `docs/CABINET_FORECOURT_PLAYTEST_GUIDE.md` | Architecture gate, updated physical-control audit and 5–10-minute participant protocol. |
-| `docs/CABINET_FORECOURT_QA_HANDOFF.md` | This role handoff and ownership boundary. |
+The Sound Designer's `data/game-soundscape.json` still says a successful cooling-switch operation has no button cue. Current host source plays the existing `button` cue on an accepted `operate` hotspot with a flag ID. Sound Designer should reconcile the source map/handoff with runtime.
 
-QA modified only QA-owned tests, workflow configuration and QA documentation during this correction. QA did not modify `index.html`, `game.html`, `js/game/cabinet-host.mjs`, `js/machine.js`, `js/interaction-model.js`, CRT CSS, service-worker implementation, Systems engine files, Game Designer world/design files or Sound Designer configuration.
+### P2 — one-shot mute tail
 
-## 5. Next work by role
+The shared mute control prevents new cues and mutes the loop, but does not stop a one-shot audio object already playing. An in-progress short cue may finish after mute. Verify and decide whether this needs a future audio-engine change.
 
-### Web Developer — real-browser integration pass
+## 5. Verification not performed
 
-The automated machine-host checks are green. Verify in a running browser:
-- original cabinet geometry and artwork remain visible at wide desktop and narrow mobile viewports;
-- CRT scenes and archive categories clip and scale correctly inside the physical screen;
-- PHOTO → `photo-02` → FOLLOW RETURN TRACE changes only the CRT;
-- archive selectors open their original categories in game mode and BACK TO TRACE restores the exact scene;
-- HOME works from Return Channel, Pocket/Notebook and an archive subview without losing progress;
-- pickup correctly arbitrates pending game delivery, already-held state, in-flight archive purchase and service mode;
-- keyboard, pointer and touch behavior work without console errors;
-- no duplicate machine or game audio owner/cue is audible.
+No local checkout or local `git status` was available. The remote repository was inspected and updated through the GitHub file/commit integration.
 
-### Systems Engineer — engine and persistence
+No:
+- real desktop browser screenshot/session;
+- narrow mobile viewport or physical touch-device test;
+- screen-reader or keyboard-device session;
+- audible playback/mix audition;
+- offline cold-start/reload on a real browser profile;
+- unfamiliar-player 5–10-minute session.
 
-Keep the public engine DOM-independent and the game save/state namespace separate from purchase transactions and archive collection. Run the engine and persistence regression suite for every contract or save change.
+The owner playtest guide contains the steps. These tests remain pending; automated checks do not certify visual fidelity, input feel, accessibility or player discoverability.
 
-### Game Designer — experience and source-of-truth control design
+## 6. Owner playtest package
 
-The latest selector and physical-control rules are in §§3–6 of `CABINET_FORECOURT_GAME_DESIGN.md`. Notify QA if those rules change; the acceptance tests and playtest guide should be updated against the new approved contract, not an intermediate mapping.
+Start from the tested branch and local static server:
+- `git checkout docs/art-game-direction-and-milestones`
+- `git pull`
+- `python -m http.server 8000` from the repository root (Windows alternative: `py -m http.server 8000`)
+- Open `http://localhost:8000/`.
+- Enter through PHOTO → `photo-02` → FOLLOW RETURN TRACE.
 
-### Sound Designer — shared audio
+Reset only game state using the in-CRT SAVE / STATUS → RESET GAME SAVE control. The three game-only storage keys are `jihanki.game-engine.save.v1`, `jihanki.game-engine.backup.v1` and `jihanki.game-engine.recovery.v1`. Never use `localStorage.clear()` or broad Clear Site Data.
 
-Preserve the original shared audio owner and mute preference. Essential progress must remain readable while muted. Real playback/mute verification still needs browser/device execution.
+Prioritize:
+1. first entry while the original cabinet remains visible;
+2. button bank labels/positions in Forecourt and Return Channel;
+3. pointer, touch, keyboard focus and screen-reader names;
+4. parity between physical bank actions and CRT hotspots/panels;
+5. archive selector/COIN/HOME/MEMORY/service behaviour;
+6. HOME, BACK TO TRACE, save/reload and game-only reset;
+7. muted Listen progression, actual audio and mute persistence;
+8. mobile scaling/scrolling, reduced motion and archive regressions;
+9. Field Notebook expectations, including the unsupported visitor-written impression.
 
-### QA Engineer — remaining verification
+## 7. Branch and release state
 
-After a browser build is available, record browser/device/viewport, console/network issues, keyboard and touch results, reduced-motion and screen-reader behaviour, audio/mute behaviour, save/recovery results and an unfamiliar-player session using `CABINET_FORECOURT_PLAYTEST_GUIDE.md`.
+- Shared branch remains `docs/art-game-direction-and-milestones`.
+- PR #18 remains open/draft.
+- Branch comparison at report preparation: 152 ahead, 2 behind `main`.
+- No merge, deploy, reset, force-push or main history repair was performed by QA.
+- The previously disclosed two accidental QA-only commits on `main` remain owner-controlled; QA has not rewritten or reverted them.
 
-## 6. Limitations and release gate
-
-No real-browser screenshot, device touch test, screen-reader pass or unfamiliar-player playtest was performed in this QA pass. Automated tests do not prove visual fidelity, responsive layout, real input behavior, actual audio output or discoverability.
-
-The automated P0 architecture and control-contract gate is green. Overall project acceptance remains with the owner and should wait for the real-browser and participant checks above.
-
-## 7. Branch coordination and release state
-
-- PR #18 remains open and draft.
-- No merge or deployment has been initiated by QA.
-- The branch is shared with four other collaborators. QA owns only the files listed in §4.
-- Do not merge, deploy, rewrite or force-push shared branch history as part of QA.
-- The previously disclosed two accidental QA-only commits on `main` remain an owner-controlled history issue. QA has not reset, reverted, amended or force-pushed `main`.
-
-**Handoff status:** automated QA gate passed; real-browser sign-off is the remaining verification dependency.
+**Final QA recommendation:** the automated QA part is ready with known limitations for the owner's independent browser test. Do not treat this as overall game release acceptance.
