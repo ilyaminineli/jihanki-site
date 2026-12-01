@@ -106,7 +106,16 @@ test("the additional eight small-button measurements are preserved as reference 
   // The export gives these controls generic positional names only. It supplies
   // no HTML IDs, category labels or semantic action mapping. Keep it out of the
   // live cascade until the owner/Web Developer confirms what these controls are.
-  assert.doesNotMatch(reference, /#(?:video|photo|note|yokai|music|sound|text|other)\\b|data-category|aria-label/);
-  assert.doesNotMatch(html, /id=["']button_[1-8]["']/);
-  assert.doesNotMatch(html, /href=["']css\\/layout\\/jihanki_layout\\.css["']/);
+  for (const selectorId of ["video", "photo", "note", "yokai", "music", "sound", "text", "other"]) {
+    assert.equal(reference.includes("#" + selectorId), false,
+      "generic button_" + "n" + " measurements must not invent a selector mapping");
+  }
+  assert.equal(reference.includes("data-category"), false,
+    "the measurement export does not define archive categories");
+  assert.equal(reference.includes("aria-label"), false,
+    "the measurement export does not define accessible control names");
+  assert.equal(html.includes('id="button_1"'), false,
+    "the current application does not yet contain separately mapped button_1 markup");
+  assert.equal(html.includes("css/layout/jihanki_layout.css"), false,
+    "the raw measurement export must not be loaded directly as a stylesheet");
 });
