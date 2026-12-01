@@ -242,7 +242,7 @@ function renderNotebookHistoryDialog() {
   const list = entries.length
     ? entries.map(entry => renderNotebookEntry(entry, false)).join("")
     : '<li class="crt-game-empty-item">THE FIELD NOTEBOOK IS EMPTY.</li>';
-  return '<section class="game-dialog-panel"><p>GAME-LOCAL DISCOVERIES AND INTERPRETIVE ENTRIES / NOT CANONICAL ARCHIVE NOTES OR RECEIPTS.</p>' +
+  return '<section class="game-dialog-panel"><p>GAME-LOCAL DISCOVERIES AND INTERPRETIVE ENTRIES / KEPT IN THIS GAME SAVE.</p>' +
     '<ul class="crt-game-list">' + list + '</ul></section>';
 }
 
