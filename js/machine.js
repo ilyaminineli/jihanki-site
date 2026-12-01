@@ -1018,7 +1018,7 @@
     if (!artifact.classList.contains("open")) window.JIHANKI_ANOMALIES.maybe("pickup");
   });
 
-  artifactClose.addEventListener("click", closeArtifact);
+  document.getElementById("artifact-close").addEventListener("click", closeArtifact);
   artifactWidthToggle?.addEventListener("click", () => {
     const isWide = artifactWindow?.classList.contains("artifact-window--wide");
     setArtifactWideMode(!isWide, true);
