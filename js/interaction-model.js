@@ -83,6 +83,9 @@
         return result(state, true);
 
       case "EXIT_GAME_MODE":
+        if (state.purchasePending || state.transaction.status === "pending") {
+          return result(state, false, "transaction-busy");
+        }
         state.view = "idle";
         state.overlay = "none";
         state.selectedId = null;
