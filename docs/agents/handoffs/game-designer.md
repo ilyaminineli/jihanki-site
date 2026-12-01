@@ -1,3 +1,98 @@
+## 0.7 Final stabilization checkpoint — 2 December 2026
+
+**Role:** Game Designer.  
+**Final status:** **READY WITH KNOWN LIMITATIONS** for design/content readiness only. The authored slice is reconciled with the integrated source and current exact-tested-source automated workflows pass; live browser/device acceptance and overall project readiness are not claimed.  
+**Active registered tasks:** JH-DES-001 — in-review; JH-DES-002 — blocked on project-owner decision JH-OWN-001.  
+**Repository / locked branch:** ilyaminineli/jihanki-site / game-design only.  
+**First HEAD inspected for this final round:** d0c9baf535d0328cfa0fffdeab8962ab4e32fa28.  
+**Latest shared HEAD inspected before this Game Designer documentation update:** 1959907fed5c9fd754d526fdcfe5d609676cef6b.  
+**Latest tested runtime/source HEAD referenced in this handoff:** d87f4330fd7361086179f2b9130b72b1ad441bad. The commit after it, 1959907fed5c9fd754d526fdcfe5d609676cef6b, changes only the Web Developer handoff; no runtime or QA test source changed.  
+**Files changed by this role:** docs/design/CABINET_FORECOURT_GAME_DESIGN.md and docs/agents/handoffs/game-designer.md only. No runtime, world data, tests, QA artefacts, other role handoffs, owner-correction ledger, Work Board or Feature Registry was changed.  
+**Local checkout:** unavailable. Repository reads/writes and CI evidence are remote; no local git status, local test execution or clean-working-tree claim is made.
+
+### Reconstruction and ownership
+
+Read docs/README.md, the binding JIHANKI Machine Integration Contract, the owner-correction index and complete JH-UI-001 brief, Work Board, Feature Registry, current design source, QA report and collaborator playtest guide, and all five specialist handoffs. The source and branch were checked again before this write. The originating JH-UI-001 brief remains the only detailed UI correction ledger.
+
+Since the earlier Game Designer checkpoint at 8a0089b, the shared branch advanced with concurrent Systems, Web, QA and owner-correction changes. They were preserved:
+
+- **Systems:** commit ba867b7e29d0150f94b6ea2fe85b43fab90e2e02 added the public machine-owned game-dialog API.
+- **Web:** commit ce79ea64c7bf3221dd53443066f29e49030ab224 routed Pocket details, full Notebook history and Save / Status tools through that API; 7a89c8f0d9391cd9ea740138ed485cea7bb856a2 preserves the connected opener/underlying CRT for focus return; 2b35576e30b0dd8c1020ae01d038376b7321ec16 styles long-form panels inside the existing artifact window; ae9e173a74fcf4d7e302299ba32a8877ee850b63 refreshes Save Tools after successful import/reset and focuses the equivalent opener. Commit c5ba123e303e34cf3d50a13355cbf0786800de46 stops/rewinds active one-shots on mute and invalidates the queued sequence. Service-worker cache namespaces are v72 after commit 53f2b6d89d93d29c4cb33c2ff1b2df4ac89d6349.
+- **QA:** commits 7d84dd3c93a8ca74e1836951560d215da5779483 and c421c346369daf00c8b443300e402070aa193482 updated the machine-dialog harness; a6f78195c84b6c60a7c775a73fd2ef5db4759e5c made transition/event assertions portable across the VM realm; ed377496bd2819e12a5bb9f2c7fbc0ef81ec7069 added active-one-shot/cancelled-sequence mute coverage; 56344baffd03cc5f384cb2173b6a83eaaa8c2ccd added Save Tools post-import/reset focus assertions. Exact-tested-source QA #228 passes 94/94.
+- **Owner correction:** Web refreshed C4 integration evidence in b2777bafde065891f19f19db7581be2973b8b69e, 498c24cce6b02707dcbc8399968a93a93b271fd5 and d87f4330fd7361086179f2b9130b72b1ad441bad; C4 remains IN_PROGRESS pending browser/device acceptance.
+- **Product direction:** JIHANKI is described in current project docs as one continuous exploratory art-game and memory archive experience. Cabinet Forecourt is its first authored investigation, not an attached second application. This framing does not expand the frozen two-scene slice.
+
+### Binding architecture and feature freeze
+
+The original index.html cabinet remains the only player-facing application. The physical cabinet is the persistent frame; Forecourt and Return Channel are scene states inside #screen-content. Longer Pocket, Notebook-history and Save / Status views reuse the existing machine-owned artifact window. No standalone game page, second shell, iframe, separate navigation route or global PLAY launcher was added.
+
+The final feature freeze remains in force: no new region, scene, quest chain, progression system, inventory mechanic, archive redesign, dependency or rendering framework was introduced by Game Design. No world-data or runtime change was necessary.
+
+### Authored world and archive-source reconciliation
+
+The live data/game/world.json at inspected HEAD contains:
+
+- **Two fictional CRT scenes:** cabinet-forecourt (Cabinet Forecourt) and machine-interior (Return Channel).
+- **Thirteen stable hotspots** across the two scenes; existing IDs and action mappings remain unchanged.
+- **Two fictional game objects:** obj-carbon-slip and obj-return-rubbing. Both have empty canonical source-record ID lists.
+- **One optional fictional quest:** quest-three-marks, with three deterministic conditions — collect Carbon Slip through the physical MEMORY / PICK UP control; inspect relay-plate; select Listen at return-pipe.
+- **One documentary anchor:** canonical photo-02. The normal archive viewer renders inbound related-record cards from photo-107, photo-113 and photo-131 via existing metadata.related edges. Their descriptions support a recurring vending-machine image thread, not proof of a shared physical machine or site.
+- **A bounded contextual route:** PHOTO → photo-02 → FOLLOW RETURN TRACE enters/resumes the game inside the original cabinet. This is not a separate registered Memory Trace item; the existing Satyam 1 trace is unrelated and remains outside this encounter.
+
+Physical MEMORY / PICK UP retrieves Carbon Slip; completing the optional Three Marks discovery can add the fictional Return-Channel Rubbing to game-local Pocket/Field Notebook state. Neither is an archive record or purchase receipt. The quest's sound-heard condition records selection of Listen, not proof of audible playback. The written pulse count/pause remains a clue while muted or audio is unavailable. Seating the slip and operating the cooling relay remain optional.
+
+### Field Impression — implemented, owner scope unresolved
+
+The collapsed interpretive composer is implemented in the Field Notebook with a 500-character limit. It calls Systems' recordImpression() API and stores kind visitor-impression, truthLayer interpretive and sourceRecordIds [] in versioned game-local state. Full Notebook history identifies entries as game-local rather than canonical Notes or receipts. It does not mutate archive records, Collection, credits, purchase receipts or stock.
+
+This is not owner approval. JH-OWN-001 must explicitly include or defer Field Impression; until then JH-DES-002 remains BLOCKED. Keep it optional and non-blocking, outside quest conditions, progression gates and documentary facts.
+
+### Action bank, machine dialogs and sound integration
+
+The eight smaller game-action controls remain separate from the eight original archive selectors. The host provides 13 inline SVG glyph templates across 16 scene-specific action mappings; the bank has role=group and accessible name Cabinet game actions. Buttons retain full scene-specific aria-label/title, transparent measured hit areas and responsive cabinet scaling. The group is hidden/aria-hidden and disabled outside valid active game scenes. Source assertions do not prove live visual clarity, touch response, screen-reader announcements or keyboard usability.
+
+The C4 source path is now integrated across Systems and Web. Pocket long-form descriptions, full Notebook history and Save / Status backup/import/reset use the existing machine-owned artifact window; compact previews remain in the CRT. The machine adapter owns state guards, active dialog identity, close/backdrop/Escape/Tab, focus restoration and shared-audio suppression. The host escapes dynamic game/visitor values and does not call private machine functions. The artifact styles are in css/artifact.css. After successful import/reset the host refreshes the Save Tools view and focuses its equivalent new opener. QA tests cover accepted/rejected dialog paths, connected-opener focus return, close/Escape/backdrop, shared mute interruption and the Save Tools focus transfer. Current source/VM test evidence is green, but C4 is not solved until representative browser/device acceptance.
+
+The one shared JIHANKI_AUDIO owner is retained. Web stops/rewinds active one-shots on mute and cancels the remaining event-sequence queue; QA regression coverage verifies the source behavior. Real audible playback, preference persistence, pickup sequence timing, and audio restoration after closing a dialog still need browser/audio-device testing.
+
+### Exact-HEAD verification
+
+Both remote workflows passed on exact tested source HEAD d87f4330fd7361086179f2b9130b72b1ad441bad:
+
+| Check | Run | Result |
+|---|---:|---|
+| QA baseline | #228 / 46753989740 | **94 tests, 94 passed, 0 failed, 0 skipped, 0 TODO.** Node.js 22; node --test tests/*.test.mjs. |
+| Archive/reference validator | #1471 / 46753989889 | **All stages passed.** Game validation: 2 scenes, 2 objects, 1 quest; focused game tests 14/14; interface validation; 361 runtime archive records; current 341-asset media manifest. |
+
+These are remote Actions and source/VM-harness results, not local commands. No real-browser screenshot/session, representative desktop/mobile viewport, touch device, keyboard/focus traversal, screen-reader, visual contrast, audible playback/mute audition or unfamiliar-player 5–10-minute session was performed by Game Design.
+
+### Defects, owner playtest and dependencies
+
+- **P0:** no authored-world/design P0 was identified in the reviewed source. This does not rule out browser-only P0 defects.
+- **P1 — integrated acceptance:** JH-UI-001 C1–C4 remain IN_PROGRESS and C5 BLOCKED. Source/automated evidence exists, but representative live browser/device acceptance is outstanding.
+- **P1 — QA-owned playtest artefacts:** the current QA report, QA handoff and collaborator playtest guide still lead with older #189/#1429 evidence and the obsolete CRT-disclosure-only panel description. QA must refresh them to #228/#1471 and the current machine-dialog routes before the guide is used as the definitive test procedure.
+- **P1 — role handoff reconciliation:** the Systems handoff still says Web adoption and dialog tests are pending; the Sound handoff still describes the old active-one-shot mute behavior; the Web handoff has been refreshed through d87f4330fd7361086179f2b9130b72b1ad441bad but predates this final exact-HEAD workflow pair. Each role owner should refresh its own current handoff. Game Design did not edit those files.
+- **P1 — owner scope decision:** JH-OWN-001 remains unresolved; Field Impression must not be described as approved.
+- **Coordinator follow-up:** Work Board and Feature Registry still show the earlier audited HEAD 904974a15... and QA #171/#1411. The Integration Coordinator owns their refresh; neither was edited here.
+- **P2:** no new content or polish is recommended during the feature freeze.
+
+Owner testing should begin at ordinary JIHANKI home: choose PHOTO, open photo-02, inspect the related-record cards (especially photo-113 and photo-131) without inferring a common machine/site, then choose FOLLOW RETURN TRACE. Explore both scenes; retrieve Carbon Slip with physical MEMORY / PICK UP; inspect relay-plate; select Listen at return-pipe; then decide whether to attempt Three Marks. Confirm Return-Channel Rubbing stays a fictional game reward in Pocket/Notebook only. Distinguish the in-world channel-return hotspot, BACK TO TRACE after archive browsing and physical HOME to normal JIHANKI home.
+
+Exercise all three machine-dialog entries — Pocket details, full Field Notebook history, and Save / Status backup/import/reset — checking open/close, exact scene/panel return, focus restoration, Escape/backdrop/Tab and state/transaction/maintenance guards. Test valid and invalid import, cancel reset and confirmed game-only reset; verify canonical Notes, archive collection, purchase receipts and credits remain unchanged. Confirm the written pulse clue works when muted; do not treat sound-heard as proof a clip played. Use only the QA guide after QA refreshes its stale dialog instructions. For technical recovery use the in-game reset, never clear all localStorage/site data.
+
+### Dependencies and persistent handoff
+
+- **QA Engineer:** update docs/qa/CABINET_FORECOURT_QA_REPORT.md, docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md and docs/agents/handoffs/qa-engineer.md to #228/#1471 and the current dialog/mute/focus tests; replace the obsolete disclosure-only instructions. Keep automated harness, browser/device, screen-reader and audible-playback evidence distinct.
+- **Web Developer:** refresh the Web handoff after the current #228/#1471 validation pair; report browser verification when available.
+- **Systems Engineer:** refresh the Systems handoff to record Web adapter adoption and QA contract coverage; its current section still states those are pending.
+- **Sound Designer:** refresh the Sound handoff to distinguish the earlier mute limitation from the implemented active-one-shot interruption and QA regression; real audible playback still needs audition.
+- **Integration Coordinator:** update Work Board, Feature Registry and owner-correction evidence to the current HEAD and run IDs. These are coordinator-owned.
+- **Project owner:** decide JH-OWN-001 (include/defer Field Impression) and complete the independent browser/device playtest. No overall project acceptance is claimed.
+
+The registered Work Board status remains JH-DES-001 in-review and JH-DES-002 blocked. Original JH-UI-001 statuses remain C1–C4 IN_PROGRESS and C5 BLOCKED; no item was marked SOLVED or DEFERRED. No PR merge or deployment was performed. This handoff is current for the Game Designer role.
+
+---
+
 ## 0.6 Current shared-branch continuation — 2 December 2026
 
 **Role:** Game Designer. No role change.  
