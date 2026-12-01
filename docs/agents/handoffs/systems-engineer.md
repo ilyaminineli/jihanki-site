@@ -1,5 +1,27 @@
 # Systems Engineer — Persistent Handoff
 
+## Current continuation — JH-SYS-003 (2 December 2026)
+
+**Systems status: MACHINE API IMPLEMENTED ON THE LOCKED REMOTE BRANCH; Web-host adoption and browser/device acceptance remain pending.**
+
+- **Repository:** ilyaminineli/jihanki-site
+- **Locked write branch:** game-design only
+- **Base HEAD inspected:** 497f51cc1a3ffe29b4fe0bfae9df51ce08cddcde
+- **Task / Features:** JH-SYS-003 / JH-FTR-010 and JH-FTR-012
+- **Owner correction:** JH-UI-001 — C1 and C4 relevance. The owner-correction index and full original brief were reviewed. C1–C4 remain IN_PROGRESS; C5 remains BLOCKED. No correction item is marked SOLVED or DEFERRED.
+- **Assigned/allowed paths:** js/machine.js, docs/implementation/JIHANKI_GAME_ENGINE_INTEGRATION.md and this Systems handoff only. The Work Board assigns the machine API/source to this Systems task; Web owns consumption from its host. No Work Board, Feature Registry, owner-correction ledger, Web handoff, QA test/report, engine, world-data, CSS, HTML or audio file was changed.
+- **Single-application invariant:** index.html remains the only player-facing application; the game remains inside the original cabinet's #screen-content CRT.
+- **Actual visitor access path:** this contribution adds no new visitor control or clickable element. The machine API is not player-facing by itself. The existing game is reached through PHOTO → canonical photo-02 → FOLLOW RETURN TRACE; the existing compact CRT disclosures remain active until Web adopts the API.
+- **State-dependent API availability:** openGameDialog() is accepted only when machine currentView is game, no artifact overlay is open, maintenance is inactive and no archive purchase transaction is pending. It leaves currentView as game and opens only the existing artifact panel overlay.
+- **Public machine API added:** JIHANKI_MACHINE.openGameDialog({ id, title, content, returnFocus }), JIHANKI_MACHINE.closeGameDialog(id), and getState().activeGameDialogId. The content argument is trusted local host markup; callers must escape all dynamic archive/visitor data. Rejections are explicit and do not mutate the game engine.
+- **Close/return contract:** the existing artifact close button, backdrop and Escape route remain authoritative; the existing Tab trap is retained; focus returns to the supplied connected opener or the captured active element; the prior shared audio state is captured/restored; the underlying CRT scene/panel is not replaced; the game state/save is untouched. Opening an archive category from an active game dialog first closes that game dialog through the same machine-owned close path.
+- **Machine internals:** openSystemPanel() and closeArtifact() remain private. The adapter reuses them internally; no direct external private-function call or direct #artifact manipulation is introduced.
+- **Dependencies:** Web Developer to consume the adapter for an approved long-form panel and confirm which content moves out of disclosures. QA Engineer to add focused contract assertions and then exercise close/return/focus at browser/device sizes. The project owner retains final C4/C5 acceptance.
+- **Verification boundary:** no local checkout was available; no local git status, Node test, browser, mobile viewport, screen-reader or audio audition is claimed. Remote QA/archive workflow evidence must be checked against the resulting commit.
+- **Handoff source revisions:** pre-change machine.js blob ef4caf4b86c09162a4eeb6edec628cbe4a00b047; pre-change integration guide blob 1613d9096451921ab1dd9b2f356934dde6f775cd; pre-change Systems handoff blob 63dd243c6dbe4643990fb50a7cfdbd285f9f64d3.
+
+---
+
 ## Final integration round update — 1 December 2026
 
 **Final-round Systems status: READY WITH KNOWN LIMITATIONS** for the project owner's independent manual playtest. This classification applies only to the Systems-owned engine/state/save contract; it is not an overall game acceptance or release decision.

@@ -127,7 +127,8 @@ The engine API remains generic: performAction(actionId) for authored hotspot ope
 ### Other physical controls
 
 - COIN (#coin-button) remains the original machine-owned archive credit input. It is not game currency, does not unlock quest conditions, and is not intercepted by the game engine.
-- HOME (#home-button), while the machine is in game mode, calls engine.returnToStart(). The engine moves to world.startingSceneId (currently cabinet-forecourt) and preserves inventory, flags, quest state, notebook entries and visited-scene history.
+- Physical HOME (#home-button), while the machine is in game mode, exits the optional game mode through the machine-owned window.JIHANKI_MACHINE.exitGameMode() path. It returns to ordinary JIHANKI home and preserves the game engine save; it must not call engine.returnToStart() or reset the engine.
+- engine.returnToStart() remains an in-world engine action that returns to world.startingSceneId while preserving inventory, flags, quest state, notebook entries and visited-scene history. It is not the physical cabinet HOME action.
 - MEMORY / PICK UP (#memory-button), in Forecourt, dispatches engine.performAction("pickup-tray") only after the host confirms that the Carbon Slip is the pending game delivery and archive purchase/maintenance handling does not own the event. In Return Channel it opens the game-local POCKET panel. Existing archive dispense, pending purchases and maintenance retain priority.
 
 The engine does not own the cabinet controls, machine transaction lifecycle or maintenance gestures. Do not call JIHANKI_COLLECTION.add() or create a purchase receipt for the fictional Carbon Slip or Return-Channel Rubbing.
@@ -144,20 +145,67 @@ The current Web integration adds a machine-level game view and explicit enter/ex
 
 A scene change is an engine state transition, not a new machine view or browser route. Entering/exiting game presentation changes the machine view only; it must not create a parallel inventory or clear game progress.
 
-## 6. HOME and return behaviour
+## 6. In-world return, physical HOME and machine-owned game dialogs
 
-The engine provides:
+### 6.1 In-world engine return
 
-\`\`\`js
+The engine's returnToStart() method returns to the configured world.startingSceneId. It is a local game-world action, not physical cabinet HOME.
+
+~~~js
 const result = engine.returnToStart();
 if (result.accepted) renderCrt(result.snapshot.machineDisplay, result.snapshot);
-\`\`\`
+~~~
 
-This is an unconditional, local in-world return to \`world.startingSceneId\`. It does not require an authored exit from the current scene. It does not clear inventory, quest progress, notebook entries, flags or visited-scene history. It saves the new current scene using the normal game save path and emits a \`machine-home\` event.
+This transition preserves inventory, quest progress, notebook entries, flags and visited-scene history. The Return Channel's authored channel-return hotspot remains an ordinary in-world scene exit.
 
-When the top-level machine view is \`game\`, the existing physical \`#home-button\` should call \`engine.returnToStart()\` and keep the machine in game mode, presenting the Cabinet Forecourt CRT state. It must not route to \`game.html\`, reload the browser, clear the game or replace the cabinet. The in-CRT \`channel-return\` hotspot remains a normal authored scene exit.
+### 6.2 Physical cabinet HOME
 
-If the visitor separately exits game mode for archive browsing, the Web Developer can invoke the machine model's exit-game transition. That does not call \`engine.reset()\`.
+When the machine is in game mode, physical HOME exits the game mode through the machine-owned API:
+
+~~~js
+const result = window.JIHANKI_MACHINE.exitGameMode();
+if (!result.accepted) {
+  // Keep the current game scene and allow the visitor to retry safely.
+}
+~~~
+
+The machine controller applies EXIT_GAME_MODE and renders the ordinary JIHANKI home. The game engine is not reset, and returnToStart() is not called. The host continues to own the HOME click and active-scene Escape delegation; a pending archive transaction may reject the exit, and maintenance retains machine ownership. BACK TO TRACE remains a separate in-mode return after archive browsing.
+
+### 6.3 Public machine-owned dialog adapter (JH-SYS-003 / JH-UI-001-C4)
+
+The existing artifact window remains the only large machine dialog. Systems exposes a constrained game-mode adapter on window.JIHANKI_MACHINE; the private openSystemPanel() and closeArtifact() functions remain private implementation details.
+
+~~~js
+const opened = window.JIHANKI_MACHINE.openGameDialog({
+  id: "field-notebook-history",
+  title: "FIELD NOTEBOOK",
+  content: trustedLocalMarkup,
+  returnFocus: openerButton
+});
+
+if (!opened.accepted) {
+  // Handle opened.reason without changing game state.
+}
+
+window.JIHANKI_MACHINE.closeGameDialog("field-notebook-history");
+~~~
+
+The explicit close method is optional; the existing close button, backdrop and Escape also close this dialog through the same machine-owned path.
+
+Contract:
+
+- openGameDialog({ id, title, content, returnFocus }) accepts a stable local dialog ID, a non-empty title, locally authored HTML content and an optional connected focus-return element. If returnFocus is absent or disconnected, the active element is captured.
+- Opening is accepted only while the machine view is game, no artifact overlay is open, maintenance is inactive and no archive purchase transaction is pending. Stable rejection reasons are invalid-dialog-id, invalid-dialog-content, machine-in-service, transaction-busy, not-in-game-mode and overlay-open.
+- The adapter calls the existing private openSystemPanel() with view "game". The interaction model therefore remains currentView="game" and changes only overlay to "panel". It does not create a new route, page, DOM shell, modal or game-state transition.
+- The original #screen-content CRT is left untouched beneath the artifact dialog. Closing the dialog returns to the exact game scene and in-CRT panel that were visible before opening it; no scene ID, panel state, inventory or save data needs to be copied into a second return stack.
+- The dialog uses the existing artifact close button, backdrop dismissal and Escape handling. The current Tab focus trap remains authoritative. closeGameDialog(id) closes only the active game dialog whose ID matches; it cannot close an unrelated archive record or another game dialog.
+- Focus returns to the explicit connected returnFocus element, or otherwise to the active element captured at open time, using the machine's existing lastFocusedElement mechanism.
+- Opening captures the current shared audio state, then uses the existing browsing state and suppressForPanel("artifact-panel", true). Closing uses the existing media cleanup and audio suppression release, then restores the captured game-scene or game-panel audio state. No second audio owner or mute preference is introduced.
+- getState() exposes activeGameDialogId for diagnostics and state-dependent host behaviour. It is null when no game dialog is active.
+- content must be trusted local host markup. The caller must escape dynamic archive or visitor-supplied values before interpolation; do not pass untrusted raw HTML. The game host remains responsible for rendering content and deciding when long-form content should use this adapter.
+- The adapter is a machine API, not a new visitor-facing control. Until the Web host calls it for a specific long-form panel, the current compact CRT disclosures remain the active visitor presentation.
+
+The machine owns the overlay lifecycle; the game engine remains unaware of DOM, machine dialogs, focus or audio. The Web host consumes the public API and must not call private functions or manipulate #artifact directly.
 
 ## 7. Persistence and state ownership
 
@@ -344,7 +392,7 @@ The game engine's returnToStart() returns to the engine's starting scene; it is 
 
 When physical HOME is pressed during game mode, the Web host must call the existing machine-owned window.JIHANKI_MACHINE.exitGameMode(). On success, it synchronises its host flags, hides/disables the game-action bank and lets the original machine showHome() render the normal JIHANKI home. The game save must remain intact. Re-entry through FOLLOW RETURN TRACE resumes saved game progress. BACK TO TRACE remains a distinct in-mode return after archive browsing.
 
-The existing #artifact dialog and openSystemPanel() / openItem() paths own long-form machine windows. Map, Collection, Search, Sound Lab, Chronology, Archaeology and archive media must reuse their current modules. Do not implement duplicate game-only versions. Keep short interactive scene content in the CRT and move long-form material only through an explicitly tested existing window path.
+The existing #artifact dialog remains the only large machine window. The public JIHANKI_MACHINE.openGameDialog() / closeGameDialog() adapter now provides a game-mode entry into that machine-owned window while keeping currentView="game" and the underlying CRT content intact. Map, Collection, Search, Sound Lab, Chronology, Archaeology and archive media must continue reusing their existing modules. Do not implement duplicate game-only versions. The Web host must consume the public adapter for any long-form game panel; until it does, compact CRT disclosures remain the visitor-facing fallback.
 
 This is the latest owner correction and supersedes earlier statements in this handoff that physical HOME calls engine.returnToStart(). See [JH-UI-001](owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md).
 

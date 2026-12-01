@@ -36,6 +36,8 @@
   let artifactRenderToken = 0;
   let museumTab = "overview";
   let mapReturnContext = null;
+  let activeGameDialogId = null;
+  let gameModeOverlayAudioState = null;
 
   function announce(message) {
     if (announcer) announcer.textContent = String(message || "");
@@ -287,6 +289,59 @@
     artifact.classList.add("open"); artifact.setAttribute("aria-hidden", "false");
     artifactClose?.focus(); announce(title + " opened.");
   }
+
+  function openGameDialog(options = {}) {
+    const settings = options && typeof options === "object" ? options : {};
+    const dialogId = String(settings.id || "").trim();
+    const title = String(settings.title || "").trim();
+    const content = settings.content;
+    if (!/^[a-z0-9][a-z0-9._:-]{0,79}$/i.test(dialogId)) {
+      return { accepted: false, reason: "invalid-dialog-id" };
+    }
+    if (!title || typeof content !== "string" || !content.trim()) {
+      return { accepted: false, reason: "invalid-dialog-content" };
+    }
+    if (maintenanceActive) {
+      return { accepted: false, reason: "machine-in-service" };
+    }
+    if (interactionState.purchasePending || interactionState.transaction.status === "pending") {
+      return { accepted: false, reason: "transaction-busy" };
+    }
+    if (currentView !== "game") {
+      return { accepted: false, reason: "not-in-game-mode" };
+    }
+    if (interactionState.overlay !== "none" || artifact.classList.contains("open")) {
+      return { accepted: false, reason: "overlay-open" };
+    }
+
+    const requestedFocus = settings.returnFocus;
+    const returnFocus = requestedFocus && requestedFocus.isConnected &&
+      typeof requestedFocus.focus === "function" ? requestedFocus : document.activeElement;
+    const previousAudioState = window.JIHANKI_AUDIO.getState?.().state || audioStateForView();
+    openSystemPanel(title, content, "browsing", "game");
+    if (!artifact.classList.contains("open") || currentView !== "game" || interactionState.overlay !== "panel") {
+      return { accepted: false, reason: "dialog-open-failed" };
+    }
+
+    activeGameDialogId = dialogId;
+    gameModeOverlayAudioState = previousAudioState;
+    lastFocusedElement = returnFocus;
+    window.JIHANKI_EVENTS?.record("game-dialog-opened", { dialogId });
+    return { accepted: true, reason: null, dialogId };
+  }
+
+  function closeGameDialog(dialogId) {
+    const requestedId = String(dialogId || "").trim();
+    if (!activeGameDialogId || !requestedId || requestedId !== activeGameDialogId) {
+      return { accepted: false, reason: "game-dialog-not-open" };
+    }
+    if (!artifact.classList.contains("open") ||
+        currentView !== "game" || interactionState.overlay !== "panel") {
+      return { accepted: false, reason: "game-dialog-not-open" };
+    }
+    closeArtifact();
+    return { accepted: true, reason: null, dialogId: requestedId };
+  }
   async function openSearch(query) {
     await (window.JIHANKI_DOCUMENTS_READY || Promise.resolve(false));
     const value = String(query || "");
@@ -351,6 +406,7 @@
     return '<span class="archive-stock status-' + esc(status) + '">' + esc(window.JIHANKI_INVENTORY.label(item)) + '</span>';
   }
   function showCategory(category) {
+    if (activeGameDialogId && artifact.classList.contains("open")) closeArtifact();
     applyTransition("BROWSE_CATEGORY");
     window.JIHANKI_AUDIO.setState("browsing");
     activeCategory = category === "text-index" ? "notes" : category;
@@ -380,6 +436,10 @@
 
   function closeArtifact({ preserveMapReturn = false } = {}) {
     const wasOpen = artifact.classList.contains("open");
+    const closedGameDialogId = wasOpen ? activeGameDialogId : null;
+    const restoreGameAudioState = wasOpen && currentView === "game" ? gameModeOverlayAudioState : null;
+    if (closedGameDialogId) activeGameDialogId = null;
+    if (wasOpen) gameModeOverlayAudioState = null;
     artifactRenderToken += 1;
     artifact.classList.remove("open");
     artifact.setAttribute("aria-hidden", "true");
@@ -397,10 +457,13 @@
       if (!preserveMapReturn && artifactContent.querySelector(".memory-map-panel")) mapReturnContext = null;
       applyTransition("CLOSE_OVERLAY");
     }
-    window.JIHANKI_AUDIO.setState(audioStateForView());
+    window.JIHANKI_AUDIO.setState(restoreGameAudioState || audioStateForView());
     if (wasOpen && lastFocusedElement && lastFocusedElement.isConnected) lastFocusedElement.focus();
     lastFocusedElement = null;
     if (wasOpen) announce("Closed record. Returned to " + currentView + ".");
+    if (closedGameDialogId) {
+      window.JIHANKI_EVENTS?.record("game-dialog-closed", { dialogId: closedGameDialogId });
+    }
   }
 
   function bindImageFallback(image) {
@@ -547,6 +610,13 @@
     if (!item) return;
     const stateChange = applyTransition("OPEN_RECORD", { itemId: item.id });
     if (!stateChange.accepted) return;
+    if (activeGameDialogId) {
+      const replacedDialogId = activeGameDialogId;
+      activeGameDialogId = null;
+      window.JIHANKI_EVENTS?.record("game-dialog-closed", {
+        dialogId: replacedDialogId, reason: "replaced-by-record"
+      });
+    }
     if (artifact.classList.contains("open")) {
       artifactContent.querySelectorAll("audio,video").forEach(media => { try { media.pause(); } catch (_) { } });
       window.JIHANKI_AUDIO.clearMedia();
@@ -1270,12 +1340,14 @@
   window.JIHANKI_MACHINE = {
     openItem, purchase, dispense, showCategory, showLocation, showCollection,
     enterGameMode, exitGameMode,
+    openGameDialog, closeGameDialog,
     openSearch, openMap, openArchaeology, openSoundscape, openMuseum, openTemporalArchive,
     getState() {
       return {
         credits, selectedId, activeCategory, currentView, overlay: interactionState.overlay,
         transaction: { ...interactionState.transaction }, purchasePending: interactionState.purchasePending,
-        interactionRevision: interactionState.revision, maintenanceActive, ambient: window.JIHANKI_AUDIO.getState()
+        interactionRevision: interactionState.revision, maintenanceActive, activeGameDialogId,
+        ambient: window.JIHANKI_AUDIO.getState()
       };
     }
   };
