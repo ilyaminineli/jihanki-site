@@ -602,3 +602,14 @@ The eight round controls remain distinct from the eight archive selectors. The b
 **Verification performed in this session:** remote branch/commit/history/PR/CI inspection; owner-correction and role-handoff review; Web source and public machine-API inspection; diagnosis of the latest QA failure from the Actions log.  
 **Not performed:** local tests, local Git status, manual browser/device tests, screen-reader checks, physical audio audition, screenshot capture or unfamiliar-player playtest.  
 **Implementation result:** no new Web runtime change was justified or made; JH-WEB-001 remains **owner-test-needed**. Existing JH-UI-001 items remain open under the original ledger.
+
+
+### QA follow-up — test boundary corrected and exact-HEAD workflows green
+
+After the reconstruction entry above, QA commit `162ae890eee72050f83bbe4b02109b3012df3047` corrected the string boundary in QA-owned `tests/soundscape-handoff.test.mjs`. The earlier failure on `47c19329d2b7c0976212183c38f7f2c841409b2d` is resolved in that later QA commit; no Web source change was needed.
+
+Exact-head evidence on `162ae890eee72050f83bbe4b02109b3012df3047`:
+- QA baseline run **46746210207** — success; `node --test tests/*.test.mjs`; **90 tests, 90 passed, 0 failed**.
+- Archive/reference validation run **46746210181** — success; JavaScript syntax, Cabinet Forecourt world/game-state tests, interface hierarchy/shell geometry, archive/relationship/local-asset validation and media-manifest validation all passed.
+
+This updates only the QA test status; it does **not** close JH-UI-001 C1–C5 or provide real-browser/device acceptance. JH-WEB-001 remains **owner-test-needed**. The last Web-owned handoff content commit is `cb8fb4f81a3b07e1770747a699be1a897bf98eaa`; this QA follow-up is a handoff-only status refresh from base `162ae890eee72050f83bbe4b02109b3012df3047`.
