@@ -290,6 +290,8 @@ The vending machine is not a portal that transports the visitor into a separate 
 
 This is a working ontological decision, not a requirement to represent the machine as a literal three-dimensional cutaway. The world can remain web-native, screen-based, schematic, photographic, textual, sonic or spatial. What matters is that every part belongs to the same imagined system.
 
+**Application-host decision:** this also has a concrete implementation consequence. The existing JIHANKI cabinet application is the sole player-facing environment. The original cabinet remains the persistent frame; the CRT and integrated machine surfaces present archive views and internal machine-world scenes. A room, region or transition is a change of content/state within that host, never a move to a separate game page, full-page shell, iframe or second application. Code and data may be modular; the visitor-facing game may not be detached from the machine. The binding technical rules are in `JIHANKI_MACHINE_INTEGRATION_CONTRACT.md`.
+
 The machine has four overlapping layers:
 
 1. **Surface / cabinet:** the visible machine, selectors, CRT, credits, buttons, pickup slot and physical interaction.
@@ -334,7 +336,7 @@ These scales should connect. A room is not simply a decorative container, and a 
 
 ## 23. Consequences for the interface
 
-The existing cabinet and its eight selectors should be treated as the visible surface of the machine-world. Do not immediately replace them with a conventional navigation menu or a separate fantasy map.
+The existing cabinet and its eight selectors should be treated as the visible surface of the machine-world and must remain the player-facing host throughout gameplay. Do not immediately replace them with a conventional navigation menu, a separate fantasy map, or a second game application. The CRT is the main scene/presentation surface; room-like content and internal geography are rendered within it.
 
 Instead, explore how the existing interface can reveal internal depth:
 
@@ -371,6 +373,7 @@ Not every encounter must change the machine. Quiet, self-contained moments are n
 8. **Atmospheric restraint:** not every machine element needs an animation, sound or secret.
 9. **Multiple scales:** visitors can explore one object, a room-like cluster or the full archive network without being forced into a fixed order.
 10. **Mobile-first:** the machine-world must remain readable and navigable on a phone.
+11. **One host application:** all gameplay remains inside the existing JIHANKI cabinet application. Internal regions are CRT/cabinet view states, not separate web pages. A standalone game destination is an architectural violation.
 
 ## 26. Initial machine-world prototypes
 
@@ -383,3 +386,12 @@ Prototype the ontology with existing content before building a large new navigat
 - **Machine-state response:** make one subtle machine detail change after a defined sequence of encounters, with a clear reset and persistence policy.
 
 Evaluate each prototype on whether it strengthens the feeling that everything belongs to one machine-world, rather than merely adding another screen.
+
+
+## 27. Mandatory application integration: JIHANKI remains the game
+
+The existing vending-machine application is not an entrance to a separate game. It is the actual game environment and must remain present during every interaction. The cabinet shell, CRT/screen, eight selectors, coin/HOME/pickup controls, archive and service surfaces form one continuous player-facing system.
+
+A scene may depict a roadside place, room, tunnel, internal mechanism or dreamlike environment, but it must be presented through the existing CRT or another specifically integrated cabinet surface. The outer cabinet remains visible and the visitor remains in the original JIHANKI application. No separate `game.html`, full-page game shell, iframe or page-level launch destination is permitted. This is a host-architecture invariant, not merely a stylistic preference.
+
+Separate game-state modules, scene data, schemas and save namespaces are acceptable because they are internal implementation boundaries. They must not result in a second application or duplicate player-facing controls. Consult `JIHANKI_MACHINE_INTEGRATION_CONTRACT.md` for acceptance criteria and role boundaries.

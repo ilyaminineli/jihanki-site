@@ -80,6 +80,18 @@ Do not build a generic Japanese-themed RPG, tourism checklist, cyberpunk skin, c
 
 ---
 
+## Binding owner decision: one JIHANKI application
+
+Before implementation, read `docs/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md`. This is a binding project-owner decision.
+
+**The existing JIHANKI cabinet application is the only player-facing game environment.** The original physical cabinet remains the persistent frame throughout gameplay. Game-world scenes, rooms, clues and internal machine spaces are rendered inside the existing CRT/screen content area (currently `#screen-content`) or another explicitly approved cabinet surface.
+
+Do not create or use `game.html`, a separate full-page game shell, a separate start page, an iframe, or a navigation destination that takes the visitor away from the original machine. Do not merely copy the cabinet's visual style into a second game.
+
+Separate JavaScript modules, game-state logic, schemas, structured scene data and save namespaces are allowed. They are internal implementation boundaries, not separate applications. A scene/room/region is a view or content state inside the machine, not a separate browser page.
+
+Preserve the existing cabinet, CRT, selectors, coin/HOME/pickup controls, archive and service functions. The complete playable loop must happen while the visitor remains in the original JIHANKI application. Any earlier prompt, ADR or implementation note that suggests a standalone game page is superseded by this owner decision.
+
 ## 4. First assignment: audit, then implement
 
 Do not attempt to implement the entire Bible in one pass. The first implementation target is a small playable vertical slice.

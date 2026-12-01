@@ -17,6 +17,15 @@ What does this mechanic let the visitor notice, feel, understand, preserve or re
 
 What does the visitor actually do? Describe it in one or two plain sentences.
 
+## Machine-host integration
+
+- Which existing cabinet component hosts the interaction: CRT, selector, coin control, HOME, pickup slot, receipt, maintenance or another approved surface?
+- What does the visitor see or operate on the original machine?
+- Does the original cabinet remain the persistent frame while this mechanic is active?
+- Is the scene a view/state inside the existing application rather than a separate page or shell?
+
+A mechanic must not require a second game application, `game.html` destination, iframe or full-page replacement of the cabinet. See `JIHANKI_MACHINE_INTEGRATION_CONTRACT.md`.
+
 ## System response
 
 What changes in the interface, available content, machine state, collection or visitor path?

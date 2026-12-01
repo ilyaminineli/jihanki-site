@@ -61,3 +61,7 @@ Avoid:
 | **Internal geography** | The representation of places, events, rooms and connected archive regions within the machine. | Distinguish represented geography from real-world coordinates and actual travel routes. |
 | **Room / region** | A contextual cluster of records presented as a part of the machine's internal world. | Do not duplicate archive records to create room contents. |
 | **Machine memory** | Local or authored state that can affect later presentation and discoveries. | State exactly what is stored, where it persists and how it can be reset. |
+
+| **Machine-hosted gameplay** | Gameplay that takes place through the existing JIHANKI cabinet application. | The cabinet remains the persistent host; a separate game page or app shell is not allowed. |
+| **CRT scene / machine view state** | A room, region, clue, archive view or internal environment rendered inside the existing CRT/screen or an approved cabinet surface. | A scene is a content/view state, not a separate HTML page. |
+| **Game engine (internal)** | Modular logic for state, conditions, objects, quests and saves. | Separate code modules do not imply a separate player-facing game application. |

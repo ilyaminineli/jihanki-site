@@ -29,6 +29,8 @@ JIHANKI is an exploratory art game built from an existing interactive memory arc
 
 The cabinet is not merely a menu or portal to a collection of unrelated sections. It is the visible face of a large, partially understood mechanism. The archive, maps, rooms, memories, receipts, recordings, objects, maintenance systems, seasonal cycles and anomalies are internal subsystems of that mechanism.
 
+**Host-application invariant:** the existing JIHANKI application and its original vending-machine cabinet are the one player-facing game environment. The visitor plays by operating this machine. The cabinet remains the persistent outer frame; its existing CRT/screen is the main surface on which archive views, game-world scenes, internal rooms, clues and machine states are presented. Internal geography is rendered inside the existing machine interface, not in a separate game page or app shell. Separate code modules and game-state data are allowed; a separate player-facing game application is not. See `docs/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md` for the binding implementation contract.
+
 The player does not simply browse records. They enter a place, notice things, operate devices, follow traces, collect objects, infer relationships, revisit locations and gradually discover how the machine's world is organized.
 
 ### High-level experience
@@ -65,7 +67,7 @@ The repository already includes a substantial, functioning archive and interface
 
 | Existing component | Current role | Game-design opportunity |
 |---|---|---|
-| `index.html`, cabinet art and hit areas | Physical vending-machine interface | Diegetic world entrance and central control surface |
+| `index.html`, cabinet art and hit areas | Canonical player-facing machine application and persistent cabinet shell | Sole host environment and central control surface for archive and all gameplay; game views render within the CRT/cabinet |
 | `data/archive.js` | Stable visitor-facing catalogue | Source records and discoverable memory entities |
 | `data/documents.json` | Long-form documents, dossiers, claims and citations | Inspectable texts, narrative fragments, evidence and quest content |
 | `data/media-manifest.json` | Inventory of local media and integrity metadata | Asset registry for game scenes and media objects |
@@ -105,6 +107,8 @@ The media manifest tracks local media file sizes and Git blob SHAs. Browser-loca
 - The archive catalogue is not the same thing as the player's quest log or inventory.
 - Browser-local storage is not a secure account system and does not synchronize across devices.
 - Existing transaction logic handles a cabinet purchase lifecycle; it should not become a universal quest engine.
+- The original `index.html` cabinet application remains the sole player-facing host for all gameplay; do not create a separate game page, app shell, iframe or navigation destination.
+- Render scenes/rooms/regions as states or content within the existing CRT/cabinet surfaces; do not interpret those terms as separate HTML pages.
 - Preserve keyboard, touch, reduced-motion and audio opt-out support.
 - Continue using archive validation and media-manifest checks in CI.
 
@@ -124,7 +128,7 @@ Add new modules without collapsing existing responsibilities:
 - `js/save-manager.js`: versioned save/load and migration.
 - `js/game-ui.js`: journal, map, inventory and focus prompts.
 
-The archive remains the canonical store of documentary records. The game layer references record IDs; it does not duplicate full record data.
+The archive remains the canonical store of documentary records. The game layer references record IDs; it does not duplicate full record data. The game engine may be modular, but the renderer must mount inside the existing JIHANKI cabinet interface. Game state is separate from archive/purchase state; the player-facing experience is not a separate application.
 
 ## 2. Creative thesis and world ontology
 
@@ -459,11 +463,11 @@ Keep the loop flexible. Not every excursion needs all eight steps.
 
 ### 6.1 Macro structure: hub and spokes with hidden loops
 
-Use the cabinet as an initial hub, but do not make the entire world a list of destinations. Build a navigable graph of regions and spaces. Some routes are direct; others require a discovered clue, object or machine state. Hidden loops reward players who compare spaces and revisit earlier areas.
+Keep the existing cabinet as the persistent host and visible frame of the entire experience. Build a navigable graph of regions and spaces as internal machine-world content, not as a set of external pages or independent app screens. Present each room/region through the existing CRT or another approved cabinet surface. Some routes are direct; others require a discovered clue, object or machine state. Hidden loops reward players who compare views and revisit earlier contexts.
 
 A useful starting model:
 
-- **Cabinet / Front Screen:** central hub and tutorialized first interactions.
+- **Cabinet / Front Screen:** the persistent host interface and CRT presentation surface; archive and game-world views appear here without leaving the cabinet.
 - **The Route:** outdoor and public geography, map-linked places and travel corridors.
 - **The Archive Floor:** media and record rooms, shelves, display cases and index spaces.
 - **The Service Interior:** maintenance, stock, machine operation and system logs.
@@ -929,6 +933,8 @@ Do not turn actual archive participants into game characters by inference.
 
 ## 15. Interface and player experience
 
+The items below are **view types or states inside one persistent JIHANKI application**, not separate browser pages or independent game shells. The original cabinet remains visible as the host frame while the CRT or an integrated cabinet surface changes its contents.
+
 ### 15.1 Primary screens
 
 - Cabinet / world hub
@@ -993,7 +999,7 @@ Do not make every object clickable. Prioritize meaningful affordances and use am
 
 ### 16.2 Recommended incremental approach
 
-The existing project is a browser application with modular JavaScript, structured JSON/JS data, CSS and offline support. Do not immediately replace it with a new engine. First build a constrained 2D/2.5D vertical slice using the current stack and prove the world model, scene transitions, object use, quest evaluation and save behaviour.
+The existing project is a browser application with modular JavaScript, structured JSON/JS data, CSS and offline support. The existing `index.html` cabinet application is the required player-facing host. Do not create a second game page or replace the cabinet with a standalone game shell. Mount the constrained 2D/2.5D game renderer inside the current CRT/screen area and prove the world model, scene transitions, object use, quest evaluation and save behaviour there. Do not immediately replace the site with a new engine.
 
 After the vertical slice, evaluate whether a scene renderer such as Phaser or PixiJS is justified. Choose a library based on an explicit technical spike, not preference alone.
 
@@ -1276,7 +1282,8 @@ Tasks:
 **Goal:** prove the basic game loop in one polished, small area.
 
 Scope:
-- playable cabinet/forecourt scene;
+- playable Cabinet Forecourt presented inside the existing JIHANKI cabinet application;
+- persistent original cabinet shell with game-world content rendered within the existing CRT/screen area;
 - inspection and interaction focus;
 - one transition into a second scene;
 - one collectable object;
@@ -1286,7 +1293,7 @@ Scope:
 - ambient sound with mute control;
 - keyboard and touch operation.
 
-**Exit criteria:** a new player can explore for 5–10 minutes, discover one secret, understand the cabinet/world relation and return to the hub without help.
+**Exit criteria:** a new player can explore for 5–10 minutes entirely within the original JIHANKI cabinet application, discover one secret, understand the cabinet/world relation and return to the stable machine state without navigating to another page or app.
 
 ### Phase 2 — World and object systems
 

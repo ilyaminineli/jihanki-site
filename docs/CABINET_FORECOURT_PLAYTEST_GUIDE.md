@@ -6,6 +6,10 @@
 
 This is a test protocol, not a walkthrough. Do not explain the machine-world model, reveal the discovery conditions or tell the participant which object to inspect before the session. The goal is to see what the build communicates on its own.
 
+## Mandatory architecture gate
+
+Start from the repository's root `index.html` and the original JIHANKI cabinet. Do not open or link to `game.html` as a player-facing game destination. Before inviting a tester, confirm that the original cabinet remains visible during every game state, the CRT changes content in place, machine controls remain available, and the complete slice can be played without leaving the JIHANKI application. A separate page, shell or iframe is a P0 failure; stop the session and report it rather than playtesting that build as if it were the intended game. See `JIHANKI_MACHINE_INTEGRATION_CONTRACT.md`.
+
 ## 1. Build and test record
 
 Complete before each session:
@@ -41,8 +45,9 @@ Do not teach the controls unless the participant cannot proceed after a reasonab
 2. Observe whether the participant recognises the cabinet as the starting environment.
 3. Note what they believe can be inspected or operated.
 4. Ask what they expect will happen when they interact with the machine.
+5. Confirm that the cabinet remains visible and that the first interaction changes or uses the existing CRT/machine surface rather than navigating to a different game page.
 
-**Pass signals:** the cabinet is recognisable; at least one useful action is discoverable; the first interaction does not require reading a long explanation.
+**Pass signals:** the original cabinet is recognisable and remains visible; at least one useful action is discoverable through its own controls; the CRT responds in place; no separate game page or shell is entered; the first interaction does not require reading a long explanation.
 
 ### B. Inspection and movement — approximately 1–2 minutes
 
@@ -55,8 +60,8 @@ Do not teach the controls unless the participant cannot proceed after a reasonab
 
 ### C. Threshold and second space — approximately 1 minute
 
-1. Let the participant find a transition into an internal or adjacent space.
-2. Do not tell them which exit to use.
+1. Let the participant find a transition into an internal or adjacent machine-world view presented inside the CRT or an approved cabinet surface.
+2. Do not tell them which selector, hotspot or control to use.
 3. Ask what changed and whether the new space still feels connected to the cabinet.
 4. Ask them to return to the previous space without assistance.
 

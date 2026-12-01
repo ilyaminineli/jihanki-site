@@ -27,6 +27,12 @@ Describe one independently deliverable outcome. State why it matters to the Cabi
 ### Expected deliverables
 - 
 
+## Machine-host integration
+- Existing cabinet surface/control that hosts this work:
+- How it appears inside the existing CRT/cabinet application:
+- Confirmation that it does not create a separate page, app shell, iframe or external game destination:
+- Relevant clauses in `docs/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md`:
+
 ## Contract and dependencies
 - Public API or data contract:
 - Required inputs:
@@ -49,6 +55,7 @@ Describe one independently deliverable outcome. State why it matters to the Cabi
 - [ ] Failure, back and recovery paths are defined.
 - [ ] Relevant tests or evidence are supplied.
 - [ ] No forbidden path was modified.
+- [ ] Gameplay remains inside the original JIHANKI cabinet application; no standalone game destination or shell is introduced.
 
 ## Verification
 - Commands run:

@@ -3,7 +3,7 @@
 **Role:** Sound Designer  
 **Branch:** `docs/art-game-direction-and-milestones`  
 **Shared branch state reviewed before sound alignment:** `3ae6c043dabe75190c7b2f99ba954710cd5859f6`  
-**Status:** Runtime call sites source-audited; soundscape JSON remains a declarative handoff and is not loaded by the game page  
+**Status:** Historical source audit of the separate-page build; soundscape JSON was declarative and not loaded by that page. The target integration is the original JIHANKI cabinet application.  
 **Scope:** Soundscape definition and documentation only; no runtime, UI, archive, QA or original-media edits
 
 ## 1. Artistic intent
@@ -20,11 +20,13 @@ No new music cue, generic “Japan ambience”, horror drone, jump scare, random
 
 The machine is the world: the low hum is its operating presence, while receipt and pickup sounds are audible evidence of its systems responding. The current vertical slice only uses the pickup sound; it does not model an actual game receipt.
 
-## 2. Current runtime architecture — verified against the branch
+## 2. Historical runtime architecture — separate-page build (superseded)
 
-### `game.html`
+The details in this section document the earlier separate-page implementation and its call sites. They are not a design instruction to retain `game.html`.
 
-The playable page is a separate document. It loads:
+### `game.html` — historical host, not approved
+
+The previous playable page was a separate document. It loads:
 
 - `data/archive.js`;
 - `js/events.js`;
@@ -48,7 +50,7 @@ Methods used by the current slice:
 | `toggleMute()` / `isMuted()` | Controls and reads shared mute state | The game mute button and label |
 | `stop()` | Stops the persistent loop | Called on pagehide and game reset |
 
-The loop is already defined inside the audio module as `media/sound/jihanki-sfx/jihanki-music-loop.opus`. It loops at a very low level. The existing `idle` profile volume is 0.095; `service` is 0.035. The game reuses these profiles and does not create another player.
+The loop is already defined inside the audio module as `media/sound/jihanki-sfx/jihanki-music-loop.opus`. It loops at a very low level. The existing `idle` profile volume is 0.095; `service` is 0.035. The previous separate-page build reused these profiles and did not create another player. In the corrected architecture, the same audio owner remains active in the original cabinet application; game scene changes alter the machine's existing profile without navigating away or reinitializing a second application.
 
 The shared mute preference is `jihanki.audio.muted.v1`. The game UI reads it through `isMuted()` and changes it through `toggleMute()`. There is no game-only mute key. The audio module also starts the loop after its first document pointer gesture; the game itself calls `startAmbient()` from the explicit `#begin-game` activation path.
 
@@ -154,7 +156,9 @@ If this adapter is not available, leave the clip disabled. The current game rema
 
 **Mute:** reuse the current game button and `jihanki.audio.muted.v1` preference. Do not create a second mute flag. The game UI reads the shared state during render and changes it through `JIHANKI_AUDIO.toggleMute()`.
 
-**No autoplay:** the game app starts its ambient loop from the explicit `#begin-game` action. The existing audio module also has a one-time document pointerdown start handler; browser audio still only starts following a player gesture, not on page load.
+**No autoplay (historical separate-page note):** the corrected machine-hosted experience must follow the existing JIHANKI machine's explicit user-gesture policy. Do not add a separate game start page or duplicate mute control.
+
+**Historical autoplay note:** the game app starts its ambient loop from the explicit `#begin-game` action. The existing audio module also has a one-time document pointerdown start handler; browser audio still only starts following a player gesture, not on page load.
 
 **Reduced motion:** motion preference and sound preference remain independent. The game can reduce visual motion without changing its audio choice.
 

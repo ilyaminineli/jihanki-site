@@ -1,12 +1,17 @@
 # JIHANKI — Cabinet Forecourt QA Integration Report
 
+> **Architecture status after owner correction:** The results below describe an earlier build that used a separate `game.html` page. Although the reported automated tests passed for that implementation, that architecture now fails the owner's P0 requirement: the complete game must run inside the original JIHANKI cabinet application. These historic test results are not acceptance of the corrected architecture. QA must retest the integrated `index.html` cabinet, verify that the cabinet remains visible during gameplay, and reject any separate game page/shell/iframe. See `JIHANKI_MACHINE_INTEGRATION_CONTRACT.md`.
+
+
 **Date:** 1 December 2026  
 **Role:** QA Engineer  
 **Target branch:** \`docs/art-game-direction-and-milestones\`  
 **Latest inspected feature HEAD:** \`8307a768a539bc2fc7281945ee4b83c83fe6673f\`  
-**Result:** Automated integration suite green; two explicit TODOs remain; real-browser/device playtest is still required.
+**Historical result for the separate-page build:** Automated integration suite green; two explicit TODOs remained; real-browser/device playtest was still required. **Current architecture acceptance:** NOT PASSED until the machine-hosted integration is implemented and retested.
 
 ## 1. Executive result
+
+The report below is retained as a historical verification record. It must not be read as approval of a separate game application or as proof that the owner-requested machine-hosted experience is complete.
 
 The shared branch now contains a two-scene Cabinet Forecourt implementation. QA has added an isolated fake-browser integration harness and exercised the actual \`game.html\` module flow against the current world JSON and the canonical archive record \`photo-02\`.
 
@@ -45,7 +50,9 @@ I have not reset, amended, force-pushed or reverted \`main\`. The owner should d
 
 ## 3. Current architecture and integration audit
 
-### Current runtime structure
+### Historical runtime structure — separate-page build (not accepted as the target)
+
+The structure below records what QA inspected at that time. It is not the intended future architecture. The separate game host is a P0 failure under the latest owner decision.
 
 - \`game.html\` is a separate Cabinet Forecourt page. \`index.html\` retains the archive and adds the entry link.
 - \`data/game/world.json\` contains two scenes, two game objects and one optional quest. \`data/game/schemas.json\` contains the authoring schema definitions.

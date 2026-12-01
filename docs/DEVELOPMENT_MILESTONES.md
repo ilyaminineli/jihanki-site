@@ -7,6 +7,8 @@
 
 This roadmap translates the artistic direction into stages. It is not a commitment to build every mechanic. Each milestone should be reviewed against the material and the visitor experience before implementation.
 
+**Architecture invariant for every milestone:** all gameplay remains inside the existing JIHANKI vending-machine application. The cabinet is the persistent player-facing frame; the CRT and integrated machine surfaces render archive and game-world states. A separate game page, second application shell, iframe or launch destination is not an approved interpretation of this roadmap. See `JIHANKI_MACHINE_INTEGRATION_CONTRACT.md`.
+
 ## Guiding order
 
 1. Preserve the current work and clarify its language.
@@ -265,12 +267,12 @@ Before implementing a new liminal mechanic, demonstrate it with existing archive
 
 The confirmed artistic model is that the vending machine is the world itself, not a portal into a separate world.
 
-Before implementing new rooms or machine states, define how the current cabinet, selectors, CRT, stock, pickup slot, receipts, collection, maintenance interface and archive geography belong to one coherent system.
+Before implementing new rooms or machine states, define how the current cabinet, selectors, CRT, stock, pickup slot, receipts, collection, maintenance interface and archive geography belong to one coherent system. All of these remain inside the existing JIHANKI application: rooms and regions are presented within the CRT/cabinet interface, not as separate pages or an independent game shell.
 
 ### Work
 - Produce a machine-world model that maps current interface elements and data structures to their roles in the experience.
 - Identify which existing views already represent internal machine functions and which are only conventional archive navigation.
-- Prototype one event cluster as an internal room or region without duplicating its underlying archive records.
+- Prototype one event cluster as an internal room or region within the existing CRT/cabinet presentation, without duplicating its underlying archive records or navigating away from the machine.
 - Prototype one meaningful receipt/path fragment that reconnects to its source record.
 - Define machine state transitions, including what persists locally, what resets and what is purely presentational.
 - Preserve direct access to search, chronology, map and category browsing.
@@ -282,4 +284,5 @@ Before implementing new rooms or machine states, define how the current cabinet,
 - No duplicate source records are created solely to make a room or screen.
 - Local persistence is accurately described and can be reset.
 - Visitors can still find and read the actual source material without solving a hidden sequence.
+- A visitor can complete the prototype without leaving the original cabinet application; the cabinet remains visible and its controls remain the interaction vocabulary.
 

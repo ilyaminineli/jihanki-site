@@ -16,6 +16,8 @@ The lead implementation agent is the integration owner and has final responsibil
 
 Specialist agents are contributors, not independent project owners. They may propose changes but must not silently change the creative direction, data contracts, branch policy or release scope.
 
+**Binding host-architecture rule:** read `docs/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md` before implementation. The existing `index.html` JIHANKI cabinet application is the sole player-facing host. All game scenes and internal rooms are rendered within the existing CRT/cabinet surfaces. Modular game logic is allowed; a separate game page, app shell, iframe or launch destination is not. This rule applies to every role and overrides older briefs that describe an isolated playable game.
+
 ## 2. Shared sources every agent must read
 
 Before accepting work, each agent must read:
@@ -124,7 +126,7 @@ Agents must preserve the central decision: the vending machine is the world itse
 
 ### F. Game systems engineer
 
-**Purpose:** Implement an isolated engine or logic layer after the lead has approved its interface.
+**Purpose:** Implement a modular game engine/logic layer that is mounted into the existing JIHANKI cabinet application after the lead has approved its interface. Isolation refers only to code responsibility, never to a separate player-facing game.
 
 **Allowed work:** Only assigned modules and tests, such as a condition evaluator, scene graph, object lifecycle or versioned state helper.
 
@@ -142,7 +144,7 @@ Agents must preserve the central decision: the vending machine is the world itse
 
 ### G. Interface / renderer engineer
 
-**Purpose:** Implement the approved visual interaction surface for the vertical slice.
+**Purpose:** Implement the approved visual interaction surface for the vertical slice inside the existing JIHANKI cabinet, principally within the CRT/screen content area. Do not create a separate game page or shell.
 
 **Allowed work:** Assigned renderer components, game-specific styles and view templates.
 
@@ -217,6 +219,7 @@ Agents must preserve the central decision: the vending machine is the world itse
 - localStorage migration and save manager integration;
 - archive schema and stable IDs;
 - final CSS integration across existing cabinet;
+- preservation of one player-facing host application and the persistent cabinet shell;
 - final regression and release decision.
 
 No two agents should edit the same file at the same time. If a shared file must change, the lead assigns one owner and asks all others to provide patches or recommendations instead.
@@ -257,6 +260,7 @@ Before integration, the lead checks:
 - stable IDs and schema compatibility;
 - no duplicate state ownership;
 - no new dependency without justification;
+- game renderer is mounted inside the original cabinet/CRT and no separate page, shell or iframe is used;
 - mobile, keyboard, focus and reduced-motion behaviour;
 - mute and audio behaviour;
 - truth-layer and provenance metadata;

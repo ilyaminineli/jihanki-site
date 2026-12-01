@@ -9,7 +9,7 @@
 
 Cabinet Forecourt is a small encounter that teaches one rule through play: the cabinet is not a portal to a separate fantasy world. Its visible body, the return channel, the archive source and the visitor's local record are parts of one machine-world.
 
-The visitor begins outside a recognisable JIHANKI cabinet. A documentary photograph can be opened from the glass. A fictional paper slip can be collected from the pickup tray. A seam in the cabinet leads into a fictional return channel: a room made from the cabinet's own operational vocabulary. The visitor may compare three marks there, record the discovery, and return to the forecourt.
+The visitor begins inside the original JIHANKI application, with the physical cabinet remaining visible as the persistent frame. The CRT initially presents the Cabinet Forecourt: a roadside-machine view grounded by a documentary photograph that can be opened from the glass. A fictional paper slip can be collected through the existing pickup control. A seam or machine operation changes the CRT to a fictional Return Channel: an internal machine-space view made from the cabinet's own operational vocabulary. The visitor compares three marks there, records the discovery and returns to the forecourt using the machine's HOME/return affordance. The visitor never leaves the original cabinet application.
 
 The experience is observational and associative. There is no avatar movement, combat, score, deadline, random event, forced objective or explanation of who built the machine.
 
@@ -29,8 +29,10 @@ Satyam 1 is not part of this slice. Its existing archive trace remains separate 
 
 ## 3. Scene flow
 
+**Presentation invariant:** the cabinet shell stays visible throughout. These are CRT/content states inside the same `index.html` application, not separate pages or full-screen game shells. Hotspots are confined to the CRT content area; existing physical controls remain available.
+
 ```text
-CABINET FORECOURT (surface / fictional scene)
+CABINET FORECOURT (surface / fictional CRT presentation)
   ├─ inspect cabinet face
   ├─ open photo-02 (documentary source)
   ├─ collect Carbon Slip (fictional object)
@@ -38,7 +40,7 @@ CABINET FORECOURT (surface / fictional scene)
   ├─ wait (optional, no timer)
   └─ enter side seam
        ↓
-RETURN CHANNEL (operation / fictional scene)
+RETURN CHANNEL (internal CRT view / fictional machine-space state)
   ├─ inspect relay plate
   ├─ listen at return pipe (if pursuing the optional discovery)
   ├─ seat Carbon Slip in slot
@@ -49,9 +51,9 @@ RETURN CHANNEL (operation / fictional scene)
 CABINET FORECOURT
 ```
 
-The current runtime presents scenes as responsive, room-like hotspot surfaces. Navigation is point-and-select, not continuous character movement. The scene transition is spatial and conceptual: the second space is another part of the same cabinet.
+The intended integrated runtime presents these states as responsive, room-like hotspot surfaces contained within the existing CRT/screen. Navigation is point-and-select, not continuous character movement. The scene transition is spatial and conceptual: the second view is another part of the same machine, while the outer cabinet remains visible.
 
-Both scenes expose a return route. The Return Channel includes a visible “Return to the cabinet” hotspot and the page-level “Return to cabinet” control. The latter is a safety affordance, not a secret or puzzle reward.
+Both CRT states expose a return route. The Return Channel includes an integrated “Return to cabinet” hotspot, while the physical HOME control remains available as the cabinet-level safety affordance. Both change the machine's current display/state within the same application; neither navigates to another page.
 
 ## 4. Interaction design
 
@@ -159,6 +161,8 @@ These are playtest targets, not measured results. The two-room slice may current
 - Existing archive collection, receipts, credits, maintenance and browse state are separate from game state.
 
 ## 10. Data contract and integration notes
+
+The scene IDs (`cabinet-forecourt` and `machine-interior`) identify machine display/content states. They do not identify separate browser pages. The renderer must mount inside the existing JIHANKI CRT/screen content area (or another explicitly approved cabinet surface), while the original cabinet shell remains visible. The canonical host is `index.html`; do not use `game.html` as a player-facing entry point. See `JIHANKI_MACHINE_INTEGRATION_CONTRACT.md`.
 
 The current runtime loads a single composite world definition from `data/game/world.json`. Scenes, objects and quests are therefore authored together, with stable IDs and references between them. The runtime schema is in `data/game/schemas.json`; the engine implementation and validation contract are in `js/game/core.mjs`.
 

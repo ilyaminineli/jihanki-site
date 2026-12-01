@@ -12,7 +12,7 @@ The project began during the July 2026 stay of Eli Minin Eli and Takismana at SA
 
 The eight physical selectors open photographs, video, music, sound, UTAU, documents, notes and performances. Search, Chronology and Memory Map provide other ways to find records.
 
-[Enter Cabinet Forecourt — the first playable machine-world slice](./game.html). The game is a separate browser-local experience and leaves the canonical archive and purchase system independent.
+**The game is being developed inside this same machine.** The approved architecture keeps the original cabinet as the persistent player-facing environment and presents internal game-world scenes inside its CRT/screen. The visitor must not navigate to a separate game application. `game.html` is a historical standalone prototype, not the approved player-facing game destination; see [the Machine Integration Contract](./docs/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md). The game can maintain its own local progression state while continuing to use the canonical archive and machine controls.
 
 My Collection, saved works, shelves and receipts stay in the visitor's browser. Sound Lab builds semi-automatic mixes from field textures and effects, while event-specific voice recordings are kept in a dated listening collection. Archive Listening remains a separate catalogue for the site's musical works.
 
@@ -20,8 +20,8 @@ My Collection, saved works, shelves and receipts stay in the visitor's browser. 
 
 | Path | Contents |
 | --- | --- |
-| `index.html` | Cabinet, physical hit areas, CRT and archive viewer |
-| `game.html` | Separate Cabinet Forecourt art-game entry point |
+| `index.html` | Sole player-facing JIHANKI application: persistent cabinet, physical hit areas, CRT, archive and machine-hosted gameplay |
+| `game.html` | Historical standalone prototype; not an approved game entry point and to be retired after reusable logic/content is integrated into the cabinet |
 | `assets/` | Cabinet artwork, placeholder and geographic reference artwork |
 | `data/archive.js` | Stable visitor-facing catalogue records and media references |
 | `data/documents.json` | Long-form archive documents, project dossiers, claims and citations |
@@ -30,10 +30,10 @@ My Collection, saved works, shelves and receipts stay in the visitor's browser. 
 | `data/game-soundscape.json` | Shared-audio soundscape handoff for the first game scene |
 | `media/` | Source photographs, audio, music and video |
 | `js/` | Archive, map, collection, audio, relationship and navigation modules |
-| `js/game/` | Isolated game-state, scene interaction, rendering and save modules |
+| `js/game/` | Modular game-state and scene logic to be integrated into the existing cabinet/CRT; not a separate player-facing application |
 | `css/` | Active machine/archive styles and retained view-specific CSS extraction sources |
 | `projects/aokigahara/` | Standalone FUJI SONIC PI / AOKIGAHARA dossier |
-| `docs/` | Art-game production documentation, collaborator handoffs and implementation records |
+| `docs/` | Art-game direction, the binding machine-integration contract, agent prompts, collaborator handoffs and implementation records |
 | `scripts/` | Media-manifest generation and integrity/interface validators |
 | `tests/game-core.test.mjs` | Deterministic game-state and save tests |
 | `docs/CABINET_FORECOURT_IMPLEMENTATION.md` | Game architecture decisions, save model and implementation notes |

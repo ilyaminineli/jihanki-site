@@ -14,6 +14,12 @@ The world may be presented through a web interface, a CRT-like screen, a network
 
 The machine's purpose and origin may remain unexplained. Its rules should still be consistent.
 
+### 1.1 One persistent player-facing host
+
+The current JIHANKI cabinet application is the host for the complete experience. The physical cabinet remains the persistent outer frame, and the existing CRT/screen presents archive views, internal rooms, machine states, clues and game-world scenes. These are view/content states inside the same application, not separate web pages or independent game shells.
+
+The game engine, scene definitions, quest logic and save system may be separate code/data modules. That separation is internal to the implementation. It must not create a second player-facing application. The visitor must be able to play the complete approved slice while remaining in the original JIHANKI cabinet interface. See `JIHANKI_MACHINE_INTEGRATION_CONTRACT.md` for the binding technical interpretation.
+
 ## 2. The four layers
 
 ### 2.1 Surface — the cabinet
@@ -76,7 +82,7 @@ Do not confuse these domains. Visitor-local state must not rewrite the shared ar
 | Existing feature | Machine-world interpretation | Design responsibility |
 | --- | --- | --- |
 | Eight selectors | Access systems into archive contents | Make them feel like part of one operating cabinet |
-| CRT | Current machine presentation surface | Show records, states and internal views without losing orientation |
+| CRT | Current machine presentation surface and in-cabinet scene viewport | Show records, game-world scenes, internal rooms and machine states inside the same cabinet application without losing orientation |
 | Credits | Machine input / transaction state | Keep feedback consistent and comprehensible |
 | Stock | What the machine can present | Do not imply shared depletion where none exists |
 | Dispensing | Making an archive object available | Connect the action to a clear record and pickup state |
@@ -85,7 +91,7 @@ Do not confuse these domains. Visitor-local state must not rewrite the shared ar
 | My Collection | Visitor's chosen inventory | Keep browser-local and distinguish from archive stock |
 | Chronology | Temporal structure of the internal archive | Preserve actual dates and their precision |
 | Memory Map | Geographic structure of the archive | Preserve actual place anchors and precision |
-| Exploration | Movement across authored connections | Explain why one fragment leads to another |
+| Exploration | Movement across authored connections through cabinet/CRT view states | Explain why one fragment leads to another without leaving the host application |
 | Search | Direct lookup into machine contents | Keep accessible; it is not a failure of exploration |
 | Maintenance | Deeper operational layer | Reveal optional system information without breaking controls |
 | Memory traces | Conditional discoveries from encountered records | Document trigger, effect and persistence |
@@ -127,6 +133,7 @@ These are prototype ideas, not approved feature requirements.
 8. Liminality should emerge from thresholds, recurrence, absence, time, sound and association — not from visual noise alone.
 9. A visitor can explore one object or many regions without completing the whole machine.
 10. The interface remains mobile-first and accessible.
+11. The existing JIHANKI cabinet application remains the sole player-facing host. Rooms and regions are presented within its CRT/cabinet surfaces; a separate game page or app shell is not permitted.
 
 ## 7. First prototype sequence
 
@@ -165,6 +172,7 @@ Do not implement all four at once. Prototype them individually, test on a phone,
 - Global shared inventory or cloud-based visitor accounts.
 - Conventional levels, scores, leaderboards or compulsory completion.
 - Replacing the current archive navigation before the machine-world prototype has been tested.
+- A separate player-facing game application, `game.html` destination, full-page game shell or iframe that takes the visitor away from the existing cabinet.
 
 ## 9. Questions for later design work
 

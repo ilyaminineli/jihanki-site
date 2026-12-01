@@ -1,8 +1,11 @@
-# JIHANKI — Cabinet Forecourt implementation
+# JIHANKI — Cabinet Forecourt implementation (historical first pass)
 
-**Status:** First implementation pass  
+> **OWNER ARCHITECTURE CORRECTION:** This document records the implementation that placed gameplay in a separate `game.html` page. That decision is superseded. The approved architecture is defined in `docs/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md`: all gameplay must be hosted by the original JIHANKI cabinet application in `index.html`, with internal scenes rendered within the existing CRT/cabinet surfaces. Reuse the logic and data described here where useful, but do not reproduce this separate-page architecture or use its launch instructions as the current target.
+
+
+**Status:** Historical record of the first implementation pass — its separate-page architecture is superseded and rejected by the project owner.  
 **Target branch:** \`docs/art-game-direction-and-milestones\`  
-**Scope:** Isolated playable vertical slice; no changes to canonical archive records or source media
+**Historical scope:** Standalone playable vertical slice; no changes to canonical archive records or source media. This page describes the earlier, now-rejected presentation architecture and is not an approved implementation target.
 
 ## 1. Repository and architecture audit
 
@@ -38,11 +41,11 @@ The GitHub integration exposes remote repository state and commits, not a local 
 
 **Revisit when:** The world needs authored camera movement, tiled environments, many animated layers or performance characteristics that cannot be maintained comfortably with DOM/CSS.
 
-### ADR-002 — The game is a separate subsystem
+### ADR-002 — SUPERSEDED: separate game page (rejected by owner)
 
-**Decision:** \`game.html\` owns the forecourt experience. The archive links to it but the game does not take over \`js/machine.js\` or \`js/interaction-model.js\`.
+**Historical decision — not approved:** the first pass placed the forecourt in a separate `game.html` page and linked to it from the archive. This separated the actual gameplay from the original vending-machine interface.
 
-**Reason:** The existing machine model has explicit credit, purchase and receipt states. Those are cabinet transaction states, not quest or world state. Isolating the game avoids a second source of truth and lowers regression risk.
+**Current owner decision:** retain reusable game-state, quest, save/load and content modules, but mount their renderer inside the original `index.html` cabinet application. The cabinet and CRT remain the single player-facing host. Separate code responsibilities do not justify a separate game page. See `JIHANKI_MACHINE_INTEGRATION_CONTRACT.md`.
 
 ### ADR-003 — Canonical archive data stays canonical
 
@@ -180,7 +183,7 @@ Serve the repository root over HTTP (the browser fetches \`data/game/world.json\
 python3 -m http.server 8000
 \`\`\`
 
-Open \`http://localhost:8000/game.html\`.
+**Historical-only instruction — do not use for current testing.** The old standalone build used `http://localhost:8000/game.html`. The corrected owner-test entry point must be `http://localhost:8000/index.html`; all gameplay must run inside the original cabinet.
 
 1. Start with sound enabled, then mute it. Confirm the mute label changes and no clue disappears.
 2. Inspect the cabinet face and open the photograph. Confirm the viewer labels it documentary and shows source ID \`photo-02\`.
