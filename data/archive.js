@@ -954,25 +954,21 @@ const ARCHIVE = {
         ]
       }
     },
-        {
-      "id": "photo-62",
-      "title": "A small sleeping room",
-      "date": "2026",
-      "type": "image",
-      "category": "photo",
-      "group": "SAIKONEON / accommodation interiors",
-      "file": "media/photo/photos_from_japan/addition_2/addition_2 (2).jpg",
-      "description": "A smaller sleeping room with the same exposed timber roof structure as the larger SAIKONEON room. The adjacent source-file sequence and matching interior details suggest it belongs to the same accommodation; it is linked as a supporting room view, while Julia's spoken title correction maps to the larger room photograph.",
-      "metadata": {
-        "locations": [
-          "Lake Saiko",
-          "Yamanashi"
-        ],
-        "related": [
-          "photo-61"
-        ]
-      }
-    },
+                {
+          "id": "photo-62",
+          "title": "A small sleeping room",
+          "date": "2026",
+          "type": "image",
+          "category": "photo",
+          "group": "Accommodation interiors / possible SAIKONEON sequence",
+          "file": "media/photo/photos_from_japan/addition_2/addition_2 (2).jpg",
+          "description": "A smaller sleeping room with the same exposed timber roof structure as the larger room identified by Julia as SAIKONEON. The adjacent source-file sequence and matching interior details suggest it belongs to the same accommodation, but Julia's spoken correction maps specifically to the larger room photograph; this smaller room remains a probable companion view.",
+          "metadata": {
+            "related": [
+              "photo-61"
+            ]
+          }
+        },
     {
       "id": "photo-63",
       "title": "A landscaped stone garden",
@@ -3564,7 +3560,7 @@ const ARCHIVE = {
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (3).jpg",
       "description": "A row of illuminated boats. The earlier capsule-like interpretation is corrected; the water venue and event remain unidentified."
     },
-    {
+        {
       "id": "photo-206",
       "title": "Uno-Misaki Tunnel — illuminated interior",
       "date": "2026-07-25",
@@ -3572,7 +3568,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Uno-Misaki Tunnel / passage and field recording",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (4).jpg",
-      "description": "Interior of Uno-Misaki Tunnel (宇の岬トンネル), photographed during the 25 July visit.",
+      "description": "Interior of the yellow-lit Uno-Misaki Tunnel (宇の岬トンネル), photographed during the 25 July night visit. Julia's spoken review calls this “Unamisaki Tunnel”; the portal sign and dated expedition chapter use the Uno-Misaki reading. This is separate from Niikura Tunnel.",
       "metadata": {
         "locations": [
           "Uno-Misaki Tunnel",
@@ -4370,7 +4366,7 @@ const ARCHIVE = {
       "description": "A wooden MIYUKI BEACH sign from the Miyukihama outing in Odawara.",
       "metadata": { "locations": ["Miyukihama", "Odawara"], "related": ["photo-202", "photo-247"] }
     },
-    {
+        {
       "id": "photo-251",
       "title": "Uno-Misaki Tunnel — named portal",
       "date": "2026-07-25",
@@ -4378,7 +4374,7 @@ const ARCHIVE = {
       "category": "photo",
       "group": "Uno-Misaki Tunnel / passage and field recording",
       "file": "media/photo/photos_from_japan/addition_5/addition_5 (49).jpg",
-      "description": "The portal sign names 宇の岬トンネル (Uno-Misaki Tunnel). It was photographed during the 25 July visit.",
+      "description": "The portal sign names 宇の岬トンネル, catalogued as Uno-Misaki Tunnel. Julia's review spells the name “Unamisaki”; the sign and 25 July field note support this same tunnel identification. It is not Niikura Tunnel.",
       "metadata": {
         "locations": [
           "Uno-Misaki Tunnel",
