@@ -189,3 +189,94 @@ These are artistic questions, not blockers to implementation:
 - Which fragments should remain disconnected until more context is supplied?
 
 The project does not need final answers to all of these before it can develop. The principles above are enough to guide the next phase.
+
+
+## 15. Liminal art-game direction
+
+The intended form of JIHANKI is a **liminal art game**: an exploratory artwork in which a real journey, its recorded fragments and the machine that contains them begin to feel like parts of one navigable, slightly unstable environment.
+
+The liminal quality should not come from applying generic horror filters, empty corridors or random surreal imagery to the archive. It should emerge from the material itself and the way it is encountered:
+
+- ordinary places encountered at unusual times or in transitional states;
+- roads, tunnels, bridges, stations, rest stops, shopfronts, car parks and thresholds;
+- the distance between a place as it was experienced and a photograph or recording that survives from it;
+- familiar objects appearing in a new context;
+- gaps between what a visitor sees, what the archive can establish and what the traveller remembers;
+- recurring sounds, labels, objects and locations that connect distant parts of the journey;
+- the vending machine acting as a threshold between the visitor and the archive.
+
+**Working artistic statement:** JIHANKI turns a real journey into a navigable field of fragments. The vending machine is a threshold device. Visitors move among photographs, recordings, documents, places and recollections, finding their own paths through material whose relationships become clearer, stranger or more personal as they explore.
+
+The world should feel dreamlike because association, recurrence, absence, time and changes of context affect how real materials relate to one another. The project should not falsify the journey or invent events in order to create a dream effect.
+
+## 16. A dreamlike navigation grammar
+
+The experience may be understood through a recurring sequence:
+
+1. **Approach** — the visitor encounters the machine or another entry point.
+2. **Dispense** — a fragment is selected or made available.
+3. **Encounter** — the visitor sees, hears or reads the source material.
+4. **Drift** — a meaningful association opens another fragment or context.
+5. **Recognise** — a recurrence, clue or relationship changes how an earlier fragment is understood.
+6. **Return** — the visitor revisits an earlier object, follows their path or keeps a trace.
+
+This is a design grammar, not a mandatory six-step quest. Visitors may leave, pause, search directly, return to the machine or follow a different path at any point.
+
+A transition can be surprising without being arbitrary. Each authored transition should have at least one intelligible basis: shared event, location, chronology, source, person, sound, visual recurrence, project history or explicitly marked artistic association.
+
+## 17. Reference principles
+
+The project's current reference points suggest three complementary design concerns:
+
+- **LSD: Dream Emulator:** associative transitions, personal source material transformed into an explorable experience, and ways to revisit or chart previous encounters.
+- **GERMS: Nerawareta Machi:** the atmosphere of an unusually empty, unfamiliar-yet-recognisable town, and the sense that streets and infrastructure form a world beyond the immediate visitor.
+- **Garage: Bad Dream Adventure:** a machine as the threshold into another condition, and a strange environment whose systems, objects and inhabitants belong to a coherent internal logic.
+
+Yume Nikki is an additional reference for quiet exploration, ambiguity and the absence of conventional combat or dialogue-driven progression. These works are references for particular qualities, not templates to reproduce. See `docs/LIMINAL_ART_GAME_REFERENCE_STUDY.md`.
+
+## 18. Three presentation layers
+
+The experience can combine three layers without turning them into separate modes:
+
+- **Grounded layer:** original photographs, recordings, documents, clear dates, place names, authorship, source notes and known context. This protects the archive's factual integrity.
+- **Machine layer:** selector labels, receipts, stock, maintenance, machine messages, credits and the interface's material personality.
+- **Liminal layer:** transitions, pauses, repeated fragments, unusual juxtapositions, altered presentation, acoustic bridges and conditional appearances.
+
+The liminal layer may change how a visitor encounters a source. It must not silently alter what the source is claimed to document. A changed caption, sound treatment or sequence should be recognisable as presentation or artistic interpretation, not a new historical fact.
+
+## 19. Rules for productive ambiguity
+
+- **Mystery is not missing usability.** A visitor may be unsure what a fragment means, but should understand how to close it, return, save it or continue.
+- **Ambiguity of meaning is not ambiguity of evidence.** State clearly when an event, date, person or place is unidentified.
+- **An uncanny place can remain an actual place.** Do not turn a real location into generic “Japan-like” scenery or invent cultural explanations.
+- **An empty image is not automatically a liminal image.** Its relation to time, use, memory, sound or other records should give it a reason to be present.
+- **Repetition should change something.** A repeated place or object can reveal a different time, angle, recollection or connection. Accidental duplicates should not masquerade as meaningful recurrence.
+- **The machine should have rules.** Changes in machine state should follow understandable conditions, even when the visitor does not immediately know those conditions.
+- **The visitor does not owe the work completion.** Wandering, pausing, leaving and returning are valid forms of engagement.
+
+## 20. A JIHANKI-specific atmosphere
+
+The atmosphere should grow from the documented journey rather than from a generic liminal aesthetic pack.
+
+Give particular attention to:
+- the transition between travelling and stopping: bridges, roadsides, car parks, service areas and places where the car was left;
+- thresholds between public and private space: shop entrances, museum doors, residence corridors, station platforms and gates;
+- the difference between daytime use and nighttime appearance of the same place;
+- the sound of a place when people are absent or outside the frame;
+- machines and infrastructure encountered incidentally rather than as tourist attractions;
+- places revisited in memory, in another person's account or in later creative work;
+- moments where the original recording contains something the photographer or recorder did not consciously notice.
+
+Do not assume that every photograph has to be mysterious. Ordinary, informative and even mundane records are important: they give the unusual fragments a real world to depart from and return to.
+
+## 21. Initial design experiments
+
+Before adding a large system of new mechanics, prototype a few contained experiments using existing records:
+
+1. **Associative transition:** open one photograph and offer three carefully different onward links — for example, same event, same place at another time, and a later creative work derived from the material.
+2. **Return with changed context:** allow a visitor to encounter a familiar fragment after discovering a second source, and show the new context without rewriting the original record.
+3. **Machine residue:** after a meaningful exploration sequence, alter one small machine detail or message. Document its trigger and reset conditions.
+4. **Acoustic bridge:** use a short, consented and correctly attributed field recording as a transition between two related fragments, with a clear way to stop or mute it.
+5. **Visitor dream chart:** visualise the visitor's actual sequence of encounters as a personal path, with links back to records. Do not fabricate a dream score or imply that the sequence is a real-world route.
+
+Evaluate each experiment for atmosphere, clarity, archival accuracy, mobile usability and whether it makes the next discovery more compelling. Keep only experiments that achieve more than decorative novelty.
