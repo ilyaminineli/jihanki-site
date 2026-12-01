@@ -182,32 +182,63 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/,
     "button feedback must respect reduced-motion preferences");
 });
-test("the home CRT makes the canonical trace route discoverable without adding a separate game launcher", async () => {
+test("the existing home CRT and canonical PHOTO record route remain unchanged", async () => {
   const machine = await readProjectFile("js/machine.js");
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   const styles = await readProjectFile("css/archive-system.css");
   const start = machine.indexOf("function showHome()");
   const end = machine.indexOf("function showMessage", start);
-  assert.ok(start >= 0 && end > start, "the existing JIHANKI home renderer must remain the entry surface");
+  assert.ok(start >= 0 && end > start, "the original JIHANKI home renderer remains the entry surface");
   const home = machine.slice(start, end);
-  assert.match(home, /home-trace-guide/);
-  assert.match(home, /PHOTO → A SINGLE MACHINE UNDER SHELTER → FOLLOW RETURN TRACE/);
-  assert.match(home, /data-home-action="photo-trace"/);
-  assert.match(home, /8 PHYSICAL ACTION BUTTONS \+ FIELD NOTEBOOK INSIDE/);
-  assert.match(styles, /\.home-trace-guide/);
-
-  const clickStart = machine.indexOf('screen.addEventListener("click"');
-  const clickEnd = machine.indexOf('const collectibleOpen', clickStart);
-  const clickHandler = machine.slice(clickStart, clickEnd);
-  assert.match(clickHandler, /action === "photo-trace"\) \{ showCategory\("photo"\); return; \}/,
-    "the home shortcut must open the canonical PHOTO archive, not launch a second game page");
-  assert.doesNotMatch(clickHandler, /enterGameMode|renderGame/,
-    "the home shortcut must not bypass the canonical photo record");
+  assert.match(home, /data-home-action="map"/);
+  assert.match(home, /data-home-action="collection"/);
+  assert.match(home, /data-home-action="installation"/);
+  assert.match(home, /data-home-action="search"/);
+  assert.match(home, /data-home-action="audio"/);
+  assert.match(home, /data-home-action="temporal"/);
+  assert.doesNotMatch(home, /home-trace-guide|photo-trace/,
+    "the home CRT must not gain a new game card or direct game launcher");
+  assert.doesNotMatch(styles, /\.home-trace-guide/,
+    "the established CRT styling must not be redesigned for the trace");
 
   assert.match(host, /currentRecordId !== "photo-02"/,
-    "the trace must remain contextual to the documentary photo-02 record");
-  assert.match(host, /metadata\.insertAdjacentElement\("afterend", button\)/,
-    "FOLLOW RETURN TRACE must be placed beside the record metadata, before long media can push it below the fold");
+    "trace entry must remain contextual to the existing canonical photo-02 record");
+  assert.match(host, /actions\.append\(button\)/,
+    "the existing record action area retains FOLLOW RETURN TRACE");
+  assert.doesNotMatch(host, /metadata\.insertAdjacentElement/,
+    "the archive record layout must not be rearranged by the game host");
+});
+
+test("the eight game actions map to the measured existing round cabinet buttons", async () => {
+  const reference = await readProjectFile("css/layout/jihanki_layout.css");
+  const css = await readProjectFile("css/game-action-buttons.css");
+  const index = await readProjectFile("index.html");
+  const positions = [
+    ["button_1", "game-action-1", 126, 883],
+    ["button_2", "game-action-2", 282, 883],
+    ["button_3", "game-action-3", 437, 883],
+    ["button_4", "game-action-4", 593, 883],
+    ["button_5", "game-action-5", 126, 1213],
+    ["button_6", "game-action-6", 282, 1213],
+    ["button_7", "game-action-7", 437, 1213],
+    ["button_8", "game-action-8", 593, 1213]
+  ];
+  for (const [referenceId, id, left, top] of positions) {
+    const measured = measurementBlock(reference, referenceId);
+    const buttonRule = rule(css, "#" + id);
+    assert.equal(px(measured, "left"), left);
+    assert.equal(px(measured, "top"), top);
+    assert.equal(px(measured, "width"), 62.76);
+    assert.equal(px(measured, "height"), 60.24);
+    assert.equal(px(buttonRule, "left"), left, id + " must match the guide's X position");
+    assert.equal(px(buttonRule, "top"), top, id + " must match the guide's Y position");
+  }
+  assert.match(css, /background:\s*transparent/,
+    "game actions must overlay the artwork without replacing the existing physical buttons");
+  assert.match(css, /border-radius:\s*50%/,
+    "the hit areas must match the round physical button faces");
+  assert.match(index, /id="game-action-buttons"/);
+  assert.equal([...index.matchAll(/id="game-action-[1-8]"/g)].length, 8);
 });
 
 test("the cabinet and future action bank share the existing responsive 904 by 1656 viewport scale", async () => {

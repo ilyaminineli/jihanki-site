@@ -190,6 +190,9 @@ test("the active cabinet host exposes visitor impressions through the physical b
     assert.equal(bank.hidden, false, "the physical bank becomes active inside the original cabinet CRT");
     assert.equal(bank.buttons[3].disabled, false);
     assert.equal(bank.buttons[7].getAttribute("aria-label"), "Game action button 8: NOTEBOOK");
+    assert.deepEqual(bank.buttons.map(button => button.label.textContent),
+      ["FACE", "PHOTO", "LISTEN", "SEAM", "WAIT", "STATUS", "POCKET", "NOTEBOOK"],
+      "the physical round controls must display the active Forecourt action labels");
 
     // MEMORY / PICK UP remains the machine's physical object-transfer path.
     const pickup = elements["memory-button"].click();
