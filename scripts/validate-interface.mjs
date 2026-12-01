@@ -303,6 +303,12 @@ if (!artifactCss.includes("#artifact-content .archive-document-section p") ||
     !artifactCss.includes("line-height: 1.75;")) {
   issues.push("Structured archive dossiers must use the larger reading size and line spacing.");
 }
+if (!artifactCss.includes("#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-paragraph--tagged") ||
+    !artifactCss.includes("#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-paragraph--tagged > p") ||
+    !artifactCss.includes("max-width: 108ch;") ||
+    !artifactCss.includes("max-width: none;")) {
+  issues.push("Tagged archive paragraphs and nested reading copy must expand with desktop wide mode.");
+}
 if (!index.includes('rel="canonical" href="https://ilyaminineli.github.io/jihanki-site/"') ||
     !index.includes('"@type": "WebSite"')) {
   issues.push("The cabinet must expose its confirmed canonical URL and WebSite metadata.");

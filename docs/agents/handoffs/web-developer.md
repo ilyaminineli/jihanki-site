@@ -881,3 +881,12 @@ Design/owner documents updated:
 - Updated `css/artifact.css` to render dossier body copy, list items, quotations and citations at 16px / 1.75 line height with an 82ch measure, section headings at 20px, and mobile copy at 15px. Small provenance/status text stays subordinate. Flow blocks use 14px.
 - Added a check to `scripts/validate-interface.mjs` and bumped the service-worker shell/runtime namespaces from v73 to v74.
 - Wide reader specificity correction and desktop-only media-query gate are retained. No real browser or device session is available here, so JH-UI-001-C4 remains IN_PROGRESS and C5 remains BLOCKED.
+
+
+## Wide-mode tagged archive paragraph correction — 2 December 2026
+
+- Starting HEAD: `2816bed45ed02f3daa0a29191c793ba1f7285205` on `game-design`.
+- Confirmed the user's example is emitted as a `div.archive-document-paragraph.archive-document-paragraph--tagged.archive-document-paragraph--visited` with a nested `p`. The previous wide-mode styles expanded generic Markdown copy but retained the custom dossier's 82ch max-width on this nested paragraph.
+- In wide mode, the tagged wrapper now grows to a centred 108ch measure and its direct paragraph fills the wrapper (`width: 100%; max-width: none`). Structured archive section paragraphs, lists, quotes, testimony, notes, evidence and citations also grow from 82ch to 108ch. Standard mode and mobile font sizes are unchanged.
+- Added an interface-validator assertion for the wide wrapper + nested paragraph selectors; service-worker caches advance from v74 to v75.
+- No browser screenshots or manual browser/device checks were available. JH-UI-001 C4 remains IN_PROGRESS and C5 BLOCKED.

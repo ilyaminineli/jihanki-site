@@ -348,6 +348,33 @@
 #artifact .artifact-window.artifact-window--wide #artifact-content .voicebank-artifact { max-width: 1100px; }
 #artifact-width-toggle[hidden] { display: none !important; }
 
+/* Wide mode also relaxes the custom dossier renderer's default 82ch copy limit.
+   Tagged paragraphs are a wrapper div containing a direct p, so expand both layers. */
+#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-paragraph--tagged {
+    width: 100%;
+    max-width: 108ch;
+    margin-right: auto;
+    margin-left: auto;
+}
+#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-paragraph--tagged > p {
+    width: 100%;
+    max-width: none;
+}
+#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-notice,
+#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-section p,
+#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-section li,
+#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-section blockquote,
+#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-credits li,
+#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-testimony li,
+#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-testimony blockquote,
+#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-testimony li p,
+#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-notes li,
+#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-evidence li,
+#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-citations li,
+#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-citations li p {
+    max-width: 108ch;
+}
+
 /* Structured archive dossiers use their own renderer, not .markdown-rendered.
    Apply the same comfortable reading scale to their actual long-form content. */
 #artifact-content .archive-document-notice,

@@ -617,3 +617,12 @@ At this audit snapshot the branch is 261 commits ahead and 2 behind \`main\`. PR
 - `scripts/validate-interface.mjs` now guards this custom-renderer typography. Service-worker shell/runtime caches advance to v74 for the updated cached stylesheet.
 - No change to the approved machine geometry or 720px standard / 1600px optional desktop wide-window model. The desktop-only gate and specificity override already present on this branch remain intact.
 - C4 remains **IN_PROGRESS** pending real-browser desktop/mobile verification; C5 remains **BLOCKED**. No SOLVED/DEFERRED status change.
+
+
+## Follow-up implementation note — 2 December 2026 (wide-mode tagged paragraphs)
+
+- Starting exact HEAD: `2816bed45ed02f3daa0a29191c793ba1f7285205` on `game-design`.
+- The custom structured-document typography introduced an 82ch cap on the nested paragraph inside `.archive-document-paragraph--tagged`. Wide mode expanded the machine window but left this special wrapper and its child paragraph at the standard reading measure.
+- `css/artifact.css` now expands the tagged wrapper to a centred 108ch measure and lets its direct child paragraph fill that wrapper. The same 108ch wide-mode cap is applied to custom-renderer paragraphs, list items, quotes, testimony, notes, evidence and citation copy. Default mode stays at 82ch; 16px/1.75 desktop type and 15px mobile type remain unchanged.
+- `scripts/validate-interface.mjs` now asserts both the tagged wrapper and nested paragraph wide selectors. Service-worker caches move to v75 for the stylesheet change.
+- The control remains desktop-only and the standard 720px machine window remains the default. C4 stays **IN_PROGRESS** pending real-browser desktop/mobile acceptance; C5 stays **BLOCKED**.
