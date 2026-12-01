@@ -2,7 +2,7 @@
 
 **Role:** Sound Designer  
 **Branch:** `game-design`  
-**Latest shared source snapshot re-audited:** `f70d18b0acd17e275df5e92b27d42e4f7333fb58`  
+**Latest shared source snapshot re-audited:** `18b4505d1a7827d877b76fb4380a4a60fa49dfe2` (2 December 2026 remote branch audit)  
 **Sound-map event-contract commit:** `9803169835023dcfcb0d45b5c80d9bbf8f410c8a`  
 **Earlier Sound commits:** `0eda845286b255b5f7c38c7bdc7cc29168cf9f28`, `9a44601dbe87ef79fdb131be41d7e90dd236ff04`, `f7e7627c0d9c417e08c6ee2a7a1703a8aafe3aeb`  
 **Task / feature:** `JH-SND-001` / `JH-FTR-016`  
@@ -144,7 +144,10 @@ Do not enable it until it has been auditioned and a scene-scoped player can resp
 - Selector and physical-control sounds occur only on explicit activation; not on hover or focus.
 - The forecourt-hum and return-pipe Listen interactions record `sound-heard` and provide written responses. They do not start another field recording.
 - Missing, blocked or muted audio does not block any action or progression.
-- The existing `js/audio.js` mute function mutes the loop and prevents new cues, but it does not retain references to one-shot Audio objects already playing. A one-shot may finish its short tail after mute; muting during an `eventSequence` prevents the next cue but cannot cancel the currently playing cue.
+- The existing `js/audio.js` mute function mutes the ambient loop and prevents new cue creation, but it does not retain references to one-shot `Audio` objects already playing. An already-started `sfx()` or `eventCue()` can therefore continue after mute is enabled.
+- `eventSequence()` keeps the active cue in a local variable and checks `muted` only when starting each next item. If mute remains enabled until the active item ends, the next cue is suppressed; the active item is not stopped. If the visitor unmutes before that item ends, the sequence can advance when it finishes. This is a source-level control-flow finding, not an audible playback measurement.
+
+**Recommended Web-owned follow-up (not implemented by Sound):** preserve the existing `JIHANKI_AUDIO` API, preference key and single audio owner, but retain handles for active one-shots and the current sequence. When shared mute is enabled, stop/pause active one-shots and invalidate the remaining sequence so it cannot unexpectedly resume after unmute. Do not add a game-only player, audio context or mute control. This runtime change belongs to the Web Developer; Sound does not edit `js/audio.js` under the current ownership contract.
 
 ### Accepted machine-operated hotspot feedback
 
@@ -226,6 +229,23 @@ The source diff since Sound's evidence refresh commit `a070433ed30fe1fe15f87c7e4
 Archive run **#1403 / ID `46735188964`** for `c5389ad` and run **#1404 / ID `46735337992`** for `f70d18b` were still in progress when checked. QA run **#164 / ID `46735338004`** was queued for `f70d18b`. Do not represent these current-HEAD checks as passed until completed.
 
 
+### Current locked-branch audit — 2 December 2026
+
+The latest remote `game-design` HEAD inspected for this Sound refresh is `18b4505d1a7827d877b76fb4380a4a60fa49dfe2`. Since the preceding Sound audit, QA repaired and covered the host call-count test, QA refreshed its report/playtest guide/handoff, Web refreshed its handoff, and Game Design refreshed its own design document/handoff. Those changes did not alter Sound-owned files, the shared audio runtime, the game host or the sound-map data. Current audited source blobs remain:
+
+- `data/game-soundscape.json`: `c750fe7072e0bcf9db8339cdc6c92adc950d4f48`.
+- `js/audio.js`: `221db3edfc26470dbb3867306f4fad61c178c913`.
+- `js/game/cabinet-host.mjs`: `cdaa7711cda9823be190cf87ac5618d3b86155db`.
+- `tests/soundscape-handoff.test.mjs`: `8b7b73e00e3af329a2b06cbdbddd044bf3fdb537` (QA-owned).
+
+Exact-HEAD Actions evidence:
+
+- QA run **#180 / ID `46747197301`**, source `18b4505d1a7827d877b76fb4380a4a60fa49dfe2`: **success; 90 passed, 0 failed, 0 skipped, 0 TODO**. This includes the focused host test for one `button` cue after an accepted flagged `operate`, and no cue for rejected, accepted-unflagged or flagged non-`operate` cases; it also checks action-before-cue ordering.
+- Archive validation run **#1420 / ID `46747197202`**, source `18b4505d1a7827d877b76fb4380a4a60fa49dfe2`: **success**. JavaScript syntax, game-world/state, interface/shell, archive/relationship/local-asset and media-manifest stages passed. The validator reported 361 runtime archive records and 341 manifest assets.
+- Earlier QA runs #175–#179 also passed after the transient #173/#174 test-extraction failure was corrected in QA commit `162ae890eee72050f83bbe4b02109b3012df3047`. No unresolved automated cue-count failure remains.
+
+The automated host cue-count gap is now closed. This does not replace a real-browser audible playback or mute test. The Work Board and Feature Registry are Coordinator-owned and have not yet been refreshed to reflect that this host call-count test now passes; the latest Feature Registry text still lists it as pending. Sound did not edit those shared files. The `JH-SND-001` task remains `owner-test-needed` because real playback/mute audition is outstanding.
+
 ### Not verified by Sound Design
 
 - Real-browser audible playback, mix balance, browser audio restrictions and the owner-perceived cue level.
@@ -257,7 +277,7 @@ No local checkout, `git status` or local Node command was available in this role
 **QA Engineer**
 
 - QA's current `tests/soundscape-handoff.test.mjs` already asserts the exact Systems event names/details, event-map cue bindings, engine source emissions, shared API/profile/mute behaviour and event-sequence progression. Keep these checks aligned with the current host contract.
-- Add a focused host-behaviour assertion for exactly one `sfx("button")` after accepted flagged `operate`, and no cue for rejected, unflagged or non-`operate` actions; the current source condition is correct but that call-count path is not independently asserted by the existing sound tests.
+- QA added the focused host-behaviour assertion for exactly one `sfx("button")` after accepted flagged `operate`, and no cue for rejected, unflagged or non-`operate` actions, in commit `47c19329d2b7c0976212183c38f7f2c841409b2d`. The extraction marker was corrected in QA commit `162ae890eee72050f83bbe4b02109b3012df3047`. The test is green on the latest exact HEAD in QA run #180: action-before-cue ordering and accepted/rejected/unflagged/non-operate cases all pass. This test is QA-owned and should not be edited by Sound.
 - Browser-test audible activation/playback, selector feedback, accepted/rejected COIN, machine-operated action, HOME/Escape, first/repeat Carbon Slip pickup, archive purchase sequence, shared mute persistence, one-shot mute tail and sound-off progression.
 
 ## 10. Changed-file boundary
@@ -270,7 +290,7 @@ No runtime, CSS, archive, game-engine, world/quest, service-worker or QA-owned s
 ## 11. Owner-correction and task tracking
 
 - Registered task: `JH-SND-001`; feature: `JH-FTR-016` (shared machine audio).
-- Reviewed the current owner-correction index and full `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md` brief. No correction item directly changes the soundscape event map. `JH-UI-001-C1`, C2 and C3 remain `IN_PROGRESS`; C4 remains `OPEN`; C5 remains `BLOCKED` pending integrated browser/device acceptance. Sound's HOME wording follows C1 and does not treat `machine-home` as the physical HOME route.
+- Reviewed the current owner-correction index and full `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md` brief. No correction item directly changes the soundscape event map. `JH-UI-001-C1` through C4 remain `IN_PROGRESS`; C5 remains `BLOCKED` pending integrated browser/device acceptance. Sound's HOME wording follows C1 and does not treat `machine-home` as the physical HOME route.
 - The canonical game world now carries the corrected HOME orientation: physical HOME exits to ordinary JIHANKI home; `channel-return` remains the in-world Return Channel → Forecourt transition; BACK TO TRACE is the archive-view return.
 - The live soundscape remains internal machine metadata, not a separate player-facing destination. The only audio owner and mute preference remain the original JIHANKI `js/audio.js` subsystem.
 

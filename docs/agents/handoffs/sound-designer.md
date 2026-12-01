@@ -5,8 +5,8 @@
 **Repository:** `ilyaminineli/jihanki-site`  
 **Locked working branch:** `game-design` only  
 **Task / Feature:** `JH-SND-001` / `JH-FTR-016`  
-**Final-round starting HEAD inspected:** `8173f1ae52598a0f1f455703a47a8500a699129d`  
-**Latest shared HEAD inspected before this handoff update:** `d9d6b142dd07ae7e5867fac4ebdde93a390e462f`
+**Earlier final-round starting HEAD:** `8173f1ae52598a0f1f455703a47a8500a699129d`  
+**Latest shared HEAD audited in this session before the Sound documentation refresh:** `18b4505d1a7827d877b76fb4380a4a60fa49dfe2`
 
 **Sound commits in this role's contribution:**
 
@@ -19,7 +19,7 @@
 - `a070433ed30fe1fe15f87c7e4b5f48e8be8221dd` — final-round source/event-contract and QA evidence refresh in the sound-design document.
 - `d9d6b142dd07ae7e5867fac4ebdde93a390e462f` — final integrated QA/archive validation evidence refresh in the sound-design document.
 
-This handoff refresh is committed directly after inspected shared HEAD `d9d6b142dd07ae7e5867fac4ebdde93a390e462f`. The final-round sound-document evidence commits are `a070433ed30fe1fe15f87c7e4b5f48e8be8221dd` and `d9d6b142dd07ae7e5867fac4ebdde93a390e462f`.
+The prior Sound evidence refresh commits are `a070433ed30fe1fe15f87c7e4b5f48e8be8221dd` and `d9d6b142dd07ae7e5867fac4ebdde93a390e462f`. This session re-audited the latest shared branch at `18b4505d1a7827d877b76fb4380a4a60fa49dfe2`; the current Sound documentation-only update is recorded in the resulting branch history.
 
 **Pull-request context:** PR #18 remains closed and unmerged, based on `main` and not the locked `game-design` head. No PR was created, merged or deployed by Sound Design.
 
@@ -85,8 +85,8 @@ Reviewed `docs/README.md`, `docs/implementation/owner-correction-briefs/README.m
 
 - No individual JH-UI-001 item directly changes the Sound-owned cue map or requires a Sound runtime edit. C5's integrated acceptance gate includes audio continuity, mute, persistence and archive-regression checks. The cue map follows C1's machine-owned HOME route.
 - The full brief's latest ledger records C1, C2, C3 and C4 as **IN_PROGRESS**, and C5 as **BLOCKED**. The index still labels the overall brief “OPEN — ready for specialist assignment”; that status summary is stale relative to the item ledger. No correction is marked SOLVED by Sound Design.
-- The Work Board's JH-SND-001 / JH-FTR-016 row and Feature Registry JH-FTR-016 entry remain stale: they still say the accepted flagged `operate` cue is missing / the sound map is contradictory, and the Board status remains `handoff-refresh-needed`. This conflicts with the current host source, Sound map/document and QA contract assertions. The Integration Coordinator is the sole editor of these central records; Sound did not change them.
-- QA now asserts the exact `object-collected` / `machine-operated` event names, details, map bindings, engine event emissions, shared audio APIs, mute blocking and sequence progression. A dedicated behavioural assertion for exactly-one/no-call `operate` cue dispatch at the live host boundary is still missing.
+- The current Work Board row records JH-SND-001 as `owner-test-needed`; the Feature Registry JH-FTR-016 entry records the shared audio source/map as implemented with browser/audio verification pending. Their remaining visitor-acceptance scope is correct: audible playback and mute behaviour still need owner/browser verification. However, the Feature Registry's note that the focused host call-count test remains pending is now stale: QA run #180 on the exact current HEAD passes 90/90, including that assertion. The Work Board and Feature Registry are Integration-Coordinator-owned; Sound did not edit them. The Coordinator should refresh the test evidence and preserve the task's `owner-test-needed` status until audio playback/mute audition is complete.
+- QA's `tests/soundscape-handoff.test.mjs` asserts exact Systems event names/details, event-map cue bindings, engine source emissions, shared API/profile/mute behaviour, event-sequence progression and live host cue call counts. The focused test passes in exact-HEAD QA run #180 (90/90): one cue after accepted flagged `operate`; none for rejected, accepted unflagged or flagged non-`operate` actions. The transient extraction-marker failure on #173/#174 was fixed by QA in commit `162ae890eee72050f83bbe4b02109b3012df3047`.
 - The two archive documentation links that previously blocked the validator were corrected by the Game Designer in commits `fb3501cb14d214773098e763d9d17eb9d3495e73` and `f7ef9ce3a97c2fed348abc281aa59f64fba26a54`. Subsequent archive validator runs passed.
 - QA owns `tests/` and `docs/qa/`; the Integration Coordinator owns the Work Board and Feature Registry; the Web Developer owns the application host; Systems owns the engine. Sound did not edit files outside its three-path ownership.
 
@@ -116,7 +116,7 @@ Reviewed `docs/README.md`, `docs/implementation/owner-correction-briefs/README.m
 - The one runtime audio owner remains `js/audio.js` / `window.JIHANKI_AUDIO`; the original ambient loop, profiles and `jihanki.audio.muted.v1` preference are reused. The declarative sound map is not loaded as a separate runtime controller.
 - Engine event names are exact: `object-collected` with `detail.objectId === "obj-carbon-slip"`; `machine-operated` with `detail.hotspotId === "cooling-switch"`. The Systems engine remains audio-agnostic.
 - Carbon Slip first accepted pickup: physical button cue, then `takeOff → pickupClose`; repeat pickup does not replay the pickup sequence and does not trigger archive ticket/receipt/stock/collection state.
-- Accepted flagged `operate`: host source returns silently on rejected actions and sends one `sfx("button")` after accepted `operate` only when `spot.flagId` is truthy. This source condition is verified; the exact one-call/no-call host behaviour is not yet covered by its own automated call-count assertion.
+- Accepted flagged `operate`: host source returns silently on rejected actions and sends one `sfx("button")` after accepted `operate` only when `spot.flagId` is truthy. QA's live host call-count test verifies one cue for accepted flagged `operate`, and no cue for rejected, accepted unflagged or flagged non-operate actions; exact-HEAD QA #180 passes.
 - Physical HOME exits through `JIHANKI_MACHINE.exitGameMode()`; accepted exit gets one HOME cue and `idle`. No audio listener is duplicated through engine subscription. BACK TO TRACE remains a separate in-game archive-return path.
 - Scene profiles remain Forecourt `idle`, Return Channel `service`, Pocket/Notebook/Save-Status `collection`, archive browsing `browsing` and record reading `reading`. No new loop, random ambience or transition sting was added.
 - All sound-map source IDs resolve to archive records and their media-manifest paths. `eli-texture-road-crickets` remains disabled because its metadata does not establish this exact Forecourt as the recording location.
@@ -126,30 +126,48 @@ Reviewed `docs/README.md`, `docs/implementation/owner-correction-briefs/README.m
 
 - **P0:** none identified within Sound-owned files or source integration.
 - **P1:** no source-level blocker identified, but audible playback and mute behaviour have not been demonstrated in a real browser/device. Sound is therefore not classified as fully browser-verified.
-- **P2:** the current shared audio implementation permits a short in-flight one-shot tail after mute; a focused behavioural test for the accepted/rejected/unflagged `operate` cue call count is still needed. Do not alter `js/audio.js` or host code without an approved task and ownership change.
+- **P2:** the current shared audio implementation permits an already-started one-shot to continue after mute; `eventSequence()` can also continue after an unmute that occurs before the active item ends. A Web-owned follow-up should retain/cancel active one-shots and invalidate the remaining sequence on mute. The host operation call-count test is now covered and green in QA #180. Do not alter `js/audio.js` or host code without an approved ownership change.
 - Not performed: real-browser audio playback/mix audition; physical-device mute persistence/tail; touch or screen-reader audio session; desktop/mobile visual check; unfamiliar-player 5–10-minute playtest; local test execution.
 
 The role status remains **READY WITH KNOWN LIMITATIONS**. This is not overall game readiness, owner acceptance or release sign-off.
+
+## 6A. Current remote audit — 2 December 2026
+
+- Locked branch: `game-design`; latest shared HEAD audited before this Sound-owned refresh: `18b4505d1a7827d877b76fb4380a4a60fa49dfe2`. Since the previous Sound audit, QA corrected the host call-count test and refreshed the QA report/playtest guide/handoff, Web refreshed its handoff, and Game Design refreshed its design document/handoff. No Sound-owned file or active audio runtime changed.
+- Current source blobs: sound map `c750fe7072e0bcf9db8339cdc6c92adc950d4f48`; `js/audio.js` `221db3edfc26470dbb3867306f4fad61c178c913`; cabinet host `cdaa7711cda9823be190cf87ac5618d3b86155db`; QA soundscape test `8b7b73e00e3af329a2b06cbdbddd044bf3fdb537`.
+- Exact-HEAD QA run **#180 / ID `46747197301`**: **90 passed, 0 failed, 0 skipped, 0 TODO**. The focused test verifies exactly one shared `button` cue after an accepted flagged `operate`, and none for rejected, accepted unflagged or flagged non-operate actions. It checks that the cue follows the accepted engine action.
+- Exact-HEAD archive run **#1420 / ID `46747197202`**: success; all workflow stages passed, including JavaScript syntax, game/state validation, interface/shell checks, archive integrity and media manifest (361 records, 341 assets).
+- QA's transient #173/#174 test-extraction failures were corrected in QA commit `162ae890eee72050f83bbe4b02109b3012df3047`; later QA runs #175–#180 pass. No unresolved automated cue-count failure remains.
+- Repository search returned no open PR. PR #18 remains closed, unmerged and draft, with a different head branch; no PR/merge/deployment action is authorised or taken.
+- There is no local repository checkout in this session. No local `git status`, clean-tree claim, local Node test or browser/device/audio audition was performed.
+
+### Assigned feature visibility and controls
+
+- Task / Feature: `JH-SND-001` / `JH-FTR-016`.
+- Sound-owned paths only: `data/game-soundscape.json`, `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md`, `docs/agents/handoffs/sound-designer.md`.
+- Visitor access path: **not player-facing**. The JSON is declarative cue/source/profile metadata and is not loaded as a runtime controller. No player-facing button, DOM selector, handler, label, coordinate or visual affordance was added or changed. There are no state-dependent visibility/disabled rules owned by Sound.
+- The shared owner remains `window.JIHANKI_AUDIO` in Web-owned `js/audio.js`; do not edit that module or the Web host under this task's current allowed paths.
+- JH-UI-001 review: no correction item directly changes the Sound-owned map. C1–C4 remain `IN_PROGRESS`; C5 remains `BLOCKED`. C5 is the cross-agent integrated acceptance gate and includes audio continuity/mute checks, not a separate Sound runtime assignment.
 
 ## 7. Next actions and handoff
 
 **Web Developer**
 - Preserve the one `JIHANKI_AUDIO` owner, accepted-result cue dispatch, single HOME cue after accepted machine-owned exit, and distinct game/archive pickup sequences.
-- Do not add a second `machine-operated` event-subscription listener or modify the audio engine for this mapping.
+- Do not add a second `machine-operated` event-subscription listener for this mapping.
+- Review the mute-tail follow-up: `js/audio.js` currently loses handles to active one-shots; consider stopping active one-shots and invalidating the current `eventSequence()` when shared mute is enabled. Keep the existing audio owner, API and preference; no game-only player or mute state.
 
 **Systems Engineer**
 - Keep the engine audio-agnostic. The existing `object-collected` and `machine-operated` public event vocabulary is sufficient; no Systems code change is needed for current cue integration.
 
 **QA Engineer**
-- Keep the updated soundscape test aligned with the Systems event names/details and shared audio API/mute/sequence behaviour.
-- Add a host-level assertion for exactly one `sfx("button")` after accepted flagged `operate`, and no call for rejected, unflagged or non-`operate` actions.
-- In browser testing verify first/repeat Carbon Slip pickup, cooling-switch feedback, selector/COIN/archive dispense cues, HOME/Escape, shared mute persistence and sound-off progression. Observe the already-playing one-shot mute tail.
+- The focused host cue-count test is complete and green in QA #180 (90/90). Refresh the QA report, playtest guide and QA handoff to include exact-HEAD QA #180 / archive #1420; retain browser/device/audio audition as outstanding.
+- In browser testing verify first/repeat Carbon Slip pickup, cooling-switch feedback, selector/COIN/archive dispense cues, HOME/Escape, shared mute persistence and sound-off progression. Observe what happens when mute is enabled during an active one-shot and during the pickup sequence.
 
 **Game Designer**
 - Preserve sound-source provenance. Do not enable roadside cricket audio as Forecourt ambience without an audition and a scene-scoped, shared-mute-safe player.
 
 **Integration Coordinator**
-- Reconcile the stale JH-SND-001 / JH-FTR-016 Work Board and Feature Registry entries with current source, Sound documentation and QA assertions; the accepted flagged `operate` cue is present.
+- Refresh JH-SND-001 / JH-FTR-016 Work Board and Feature Registry evidence: the focused host cue-count assertion now passes in QA #180 (90/90), while real-browser audible playback and mute audition remain outstanding. Keep the task `owner-test-needed` until owner acceptance is complete.
 - Keep the owner-correction index aligned with the full JH-UI-001 item ledger. C1–C4 remain IN_PROGRESS; C5 remains BLOCKED pending integrated browser/device acceptance.
 
 **Project owner — first listening checks**
