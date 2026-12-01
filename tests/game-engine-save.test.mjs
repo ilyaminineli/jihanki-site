@@ -194,5 +194,5 @@ test("a save for another world is rejected without replacing current progress", 
   const result = engine.importSave(foreign);
   assert.equal(result.accepted, false);
   assert.equal(storage.getItem("jihanki.game-engine.save.v1"), before);
-  assert.deepEqual(engine.getSnapshot().inventoryObjectIds, ["paper"]);
+  assert.deepEqual(plain(engine.getSnapshot().inventoryObjectIds), ["paper"]);
 });

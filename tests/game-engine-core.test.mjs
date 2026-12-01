@@ -246,6 +246,7 @@ test("subscriptions receive scene, inspection, object and quest changes", async 
   engine.enterScene("machine-interior");
   engine.inspect("relay-plate");
   engine.performAction("return-pipe");
+  engine.performAction("compare-marks");
   assert.ok(received.some((item) => item.type === "scene-entered"));
   engine.returnToStart();
   assert.ok(received.some((item) => item.type === "machine-home"));
