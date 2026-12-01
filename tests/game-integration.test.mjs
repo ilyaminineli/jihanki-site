@@ -23,7 +23,7 @@ function clickSpot(browser, id) {
   findSpot(browser, id).click();
 }
 
-test("game page boots from the canonical archive and completes the current three-condition slice", async () => {
+test("Cabinet Forecourt logic and save flow remain covered by the legacy DOM harness (not host acceptance)", async () => {
   assert.ok(photoTwo, "photo-02 must remain in the canonical archive");
   assert.equal(photoTwo.title, "A single machine under shelter");
 
@@ -147,36 +147,7 @@ test("game page boots from the canonical archive and completes the current three
   }
 });
 
-test("game shell, archive entry, focus, mobile and reduced-motion hooks are present", async () => {
-  const [gameHtml, archiveHtml, css, serviceWorker] = await Promise.all([
-    readFile(new URL("../game.html", import.meta.url), "utf8"),
-    readFile(new URL("../index.html", import.meta.url), "utf8"),
-    readFile(new URL("../css/game.css", import.meta.url), "utf8"),
-    readFile(new URL("../sw.js", import.meta.url), "utf8")
-  ]);
-
-  assert.match(gameHtml, /id="scene-stage"[^>]*aria-label="Explorable machine space"/);
-  assert.match(gameHtml, /id="interaction-message"[^>]*role="status"[^>]*aria-live="polite"/);
-  assert.match(gameHtml, /id="record-overlay"[^>]*hidden/);
-  assert.match(gameHtml, /id="return-cabinet"/);
-  assert.match(gameHtml, /id="import-file"[^>]*accept="application\/json/);
-  assert.match(gameHtml, /type="module" src="\.\/js\/game\/app\.mjs"/);
-
-  assert.match(archiveHtml, /<a[^>]+href="\.\/game\.html"[^>]*>[^<]*CABINET FORECOURT/);
-  assert.match(archiveHtml, /href="css\/forecourt-entry\.css"/);
-
-  assert.match(css, /:focus-visible/);
-  assert.match(css, /@media\(max-width:760px\)/);
-  assert.match(css, /@media\(max-width:420px\)/);
-  assert.match(css, /prefers-reduced-motion:reduce/);
-  assert.match(css, /body\.reduce-motion/);
-
-  for (const path of [
-    "./game.html", "./js/game/entry.mjs", "./js/game/core.mjs", "./js/game/save.mjs",
-    "./js/game/app.mjs", "./data/game/world.json", "./data/game/schemas.json",
-    "./css/game.css", "./css/forecourt-entry.css"
-  ]) assert.ok(serviceWorker.includes('"' + path + '"'), "service-worker shell must include " + path);
-});
+// The standalone page/shell assertions were removed. The machine-hosted architecture gate lives in tests/machine-host-architecture.test.mjs.
 
 test("ArrowLeft and ArrowRight cycle focus between visible hotspots", { todo: "Known Web Developer defect: event.key is lowercased before comparison against mixed-case ArrowRight/ArrowLeft literals." }, async () => {
   const browser = createFakeGameBrowser({ world, archive });
