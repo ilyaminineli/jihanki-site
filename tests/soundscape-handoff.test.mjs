@@ -67,9 +67,12 @@ test("soundscape handoff references existing shared audio APIs and archive sourc
   assert.equal(config.id, "cabinet-forecourt-soundscape");
   assert.equal(config.sceneId, "cabinet-forecourt");
   assert.equal(config.classification, "interpretive");
-  assert.equal(config.activation.autoplay, false);
-  assert.equal(config.activation.start, "after-first-explicit-user-gesture");
+  assert.equal(config.activation.application, "index.html");
+  assert.match(config.activation.start, /original js\/audio\.js document pointerdown gesture/i);
+  assert.match(config.activation.start, /no separate game start screen or page transition/i);
   assert.equal(config.activation.runtimeApi, "JIHANKI_AUDIO.start");
+  assert.equal(config.runtimeIntegration.page, "index.html");
+  assert.equal(config.runtimeIntegration.audioModule, "js/audio.js");
 
   assert.equal(config.activation.mute.runtimeApi, "JIHANKI_AUDIO.toggleMute");
   assert.equal(config.activation.mute.readApi, "JIHANKI_AUDIO.isMuted");
