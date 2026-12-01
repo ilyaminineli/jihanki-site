@@ -49,3 +49,15 @@ Avoid:
 | **Drift** | Open-ended movement through the archive without a compulsory destination. | The visitor must retain orientation and a way back. |
 | **Machine state** | A defined condition of the machine or interface that can respond to visitor actions or archive conditions. | Document triggers, persistence and reset behaviour. |
 | **Dream chart / visitor path** | A visual record of the actual fragments encountered by one visitor. | It is not a psychological diagnosis, a score or a geographical route. |
+
+
+## Confirmed machine-world model
+
+| Term | Meaning in JIHANKI | Use carefully |
+| --- | --- | --- |
+| **Machine-world** | The complete experiential world formed by the vending machine's surface, operations, internal geography and accumulated memory. | The machine is the world; it is not merely a portal into a separate world. |
+| **Cabinet / surface** | The visible body and controls of the machine. | Do not treat the cabinet as disposable decoration. |
+| **Operation / machinery** | The rules for stock, dispensing, receipts, collection, service and machine state. | Keep operational behaviour internally consistent and honest about what is simulated. |
+| **Internal geography** | The representation of places, events, rooms and connected archive regions within the machine. | Distinguish represented geography from real-world coordinates and actual travel routes. |
+| **Room / region** | A contextual cluster of records presented as a part of the machine's internal world. | Do not duplicate archive records to create room contents. |
+| **Machine memory** | Local or authored state that can affect later presentation and discoveries. | State exactly what is stored, where it persists and how it can be reset. |
