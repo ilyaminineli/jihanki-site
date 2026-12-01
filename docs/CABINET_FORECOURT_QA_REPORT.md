@@ -5,9 +5,9 @@
 **Status:** **READY WITH KNOWN LIMITATIONS** for the project owner's independent browser test  
 **Target branch:** `docs/art-game-direction-and-milestones`  
 **QA-tested source/test commit:** `af3b46a614ac9ac678dbfa15b7cc59f897268c35`  
-**Latest branch head inspected before this report update:** `802d1061a67900933d8a5cdfedc54f424f607b68`  
+**Latest branch head inspected before this report update:** `c7a13e6e441d185840f2f85127ba125159300787`  
 **PR #18:** open/draft, unmerged  
-**Branch comparison at inspection:** 157 commits ahead, 2 behind `main`  
+**Branch comparison at inspection:** 160 commits ahead, 2 behind `main`  
 **Deployment:** none
 
 ## 1. Final QA result
@@ -18,6 +18,9 @@ The original machine-host architecture and new physical game-action bank pass th
 - **Archive validator run #1303**, ID `46687387123`, same commit: **success**.
 - **Archive validator run #1304**, ID `46687969631`, report/owner-guide head `9b898e36dcb7b69e335f0fdd8dfcb25e24ad7640`: **success**.
 - **Archive validator run #1309**, ID `46689430326`, latest owner-guide/report/handoff head `802d1061a67900933d8a5cdfedc54f424f607b68`: **success**.
+- **Archive validator run #1310**, ID `46689654830`, QA report head `024c1a8362847e02af727f0a7c8cb12fb448d801`: **success**.
+- **Archive validator run #1311**, ID `46689665817`, QA handoff head `bb8bf62f3a99c9b0f18d08383fe747e700941ba8`: **success**.
+- **Archive validator run #1312**, ID `46689805200`, latest role-handoff head `c7a13e6e441d185840f2f85127ba125159300787`: **success**.
 
 All commits after QA run #93 changed QA-owned documentation and handoff files only. Runtime and QA test source at the tested commit remained unchanged. Archive validation was rerun on the later documentation heads.
 
@@ -141,7 +144,7 @@ No real-browser screenshot/session, mobile/touch-device pass, screen-reader test
 
 - Shared branch: `docs/art-game-direction-and-milestones`.
 - PR #18 remains open/draft.
-- Branch comparison at preparation: 152 commits ahead, 2 behind `main`.
+- Branch comparison at preparation: 160 commits ahead, 2 behind `main`.
 - No merge, deployment, reset, force-push or main-branch history repair was performed by QA.
 - The previously disclosed two accidental QA-only commits on `main` remain owner-controlled; QA has not rewritten or reverted them.
 
