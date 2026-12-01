@@ -2,7 +2,7 @@
 
 **Role:** Sound Designer  
 **Branch:** `game-design`  
-**Latest shared source snapshot re-audited:** `38698bc1e78be6f02122eb7f72fb795c706145aa`  
+**Latest shared source snapshot re-audited:** `8173f1ae52598a0f1f455703a47a8500a699129d`  
 **Sound-map event-contract commit:** `9803169835023dcfcb0d45b5c80d9bbf8f410c8a`  
 **Earlier Sound commits:** `0eda845286b255b5f7c38c7bdc7cc29168cf9f28`, `9a44601dbe87ef79fdb131be41d7e90dd236ff04`, `f7e7627c0d9c417e08c6ee2a7a1703a8aafe3aeb`  
 **Task / feature:** `JH-SND-001` / `JH-FTR-016`  
@@ -166,40 +166,53 @@ The Systems public subscription supplies `(snapshot, event)`, with `event.type`,
 
 ## 8. Verification evidence and boundary
 
-### Source checks performed in this final pass
+### Source checks at final-round HEAD
 
-Re-audited the shared remote `game-design` branch at `38698bc1e78be6f02122eb7f72fb795c706145aa`, including the current Sound map and the changed Web/Systems/Game Design/QA files. The Sound-map event-alignment commit is `9803169835023dcfcb0d45b5c80d9bbf8f410c8a`; this evidence refresh does not change runtime audio code. Checked:
+Re-audited the locked remote branch `game-design` at HEAD `8173f1ae52598a0f1f455703a47a8500a699129d` (1 December 2026, 20:01:57 UTC). The nine commits since the previous Sound contribution changed Game Designer, QA, Web Developer, owner-correction, playtest-guide and QA-report files; no Sound-owned map, design document or runtime audio file changed in that interval.
 
-- `index.html` loads the one shared audio module and the in-CRT game host.
-- `js/audio.js` owns the single loop, existing profiles, shared mute preference and audio methods.
-- `js/machine.js` owns the original selectors, accepted coin insertion, ordinary HOME, archive pickup, record reading and successful archive dispense.
-- `js/game/cabinet-host.mjs` at `cdaa7711cda9823be190cf87ac5618d3b86155db` keeps the direct accepted-result cue path and machine-owned HOME exit.
-- `js/game-engine.js` at `212ad896940e38cb334676ff1744fcd85b8f8c7d` emits `object-collected`, `machine-operated`, `scene-entered`, `sound-heard` and the other documented public events.
-- `data/game/world.json` at `4125ef335183374f6c1cb5618a4ca7d9d2efe307` retains stable `pickup-tray` / `obj-carbon-slip` and `cooling-switch` / `cooling-relay-on` semantics; its authored orientation strings now match the machine-owned HOME lifecycle.
-- `js/audio.js` at `221db3edfc26470dbb3867306f4fad61c178c913` remains the sole shared audio owner and mute preference implementation.
-- Machine-cue source IDs resolve in `data/archive.js`, and their file paths are present in `data/media-manifest.json`.
-- The supplementary `css/layout/jihanki_layout.css` reference and current active index stylesheet list.
-- The current QA report, test file, QA handoff, Web Developer handoff, Game Designer handoff, Systems integration contract and owner playtest guide.
+The current source revisions checked were:
 
-### Automated evidence available from GitHub Actions
+- `js/game/cabinet-host.mjs` — `cdaa7711cda9823be190cf87ac5618d3b86155db`.
+- `js/game-engine.js` — `212ad896940e38cb334676ff1744fcd85b8f8c7d`.
+- `js/audio.js` — `221db3edfc26470dbb3867306f4fad61c178c913`.
+- `data/game-soundscape.json` — `c750fe7072e0bcf9db8339cdc6c92adc950d4f48`.
+- `data/archive.js` — `cd3d2dd7b431970345dc5c4ee899d86a220882dc`.
+- `data/media-manifest.json` — re-fetched on the same branch snapshot.
+- `tests/soundscape-handoff.test.mjs` — `8b4b4493de3b0d839eb034619adcc1009ac3ce3b`.
+- `tests/cabinet-host-interaction.test.mjs` — `07756edec904923bb2d193e937004d3cb857e580`.
 
-At the audited branch HEAD `38698bc1e78be6f02122eb7f72fb795c706145aa`:
+### Integration findings
 
-- QA baseline run **46731377174** completed **success**: **89 passed, 0 failed, 0 skipped, 0 TODO**. The regression suite included the shared-audio handoff/API checks and the updated compact-CRT/pictogram tests. It does not yet assert the new exact `object-collected` / `machine-operated` event names as a dedicated sound-map test.
-- Archive validation run **46731351125** completed **failure** in `node scripts/validate-archive.mjs` because of two unresolved relative documentation links outside Sound ownership:
-  - `docs/design/research/LIMINAL_ART_GAME_REFERENCE_STUDY.md:279` → `../implementation/owner-correction-briefs/README.md` (target does not exist).
-  - `docs/design/templates/ART_GAME_MECHANIC_DESIGN_TEMPLATE.md:71` → the same unresolved target.
+- The declarative map remains version 1 and is not runtime-loaded. The single runtime owner remains `js/audio.js` / `window.JIHANKI_AUDIO`; one ambient loop, existing profile set and shared `jihanki.audio.muted.v1` preference are reused.
+- The mapped action events remain exact: `object-collected` with `detail.objectId === "obj-carbon-slip"`, and `machine-operated` with `detail.hotspotId === "cooling-switch"`. The engine remains audio-agnostic; the Web host emits cues from accepted command results, not a second subscription listener.
+- `performHotspot()` returns before audio on rejected actions. After acceptance it emits one `sfx("button")` only for `spot.action === "operate"` with a truthy `spot.flagId`. The current authored cooling switch satisfies that condition.
+- The first accepted physical Carbon Slip pickup emits the button cue followed by `eventSequence(["takeOff", "pickupClose"])`. Archive ticket dispense remains a separate machine transaction; repeat pickup does not replay the sequence.
+- All five soundscape source IDs were resolved in `data/archive.js`; their referenced media paths are present in `data/media-manifest.json`. No source recording or provenance metadata was changed. `eli-texture-road-crickets` remains disabled because its record does not establish the Cabinet Forecourt as its exact location.
+- Scene/panel mapping still uses the existing profiles: Forecourt `idle`, Return Channel `service`, Pocket/Notebook/Save-Status `collection`, archive categories `browsing` and archive records `reading`. No new loop or scene-transition sting is introduced.
+- The shared audio module reads and persists the existing mute preference. Mute prevents new `sfx` / sequence cues and mutes the loop. It does not retain references to one-shot Audio objects already playing, so a short one-shot tail may continue after mute; muting during a sequence suppresses its next cue but does not cancel the active cue.
 
-The QA regression suite passed. Archive/reference integrity failed at the unresolved relative links; media-manifest validation was skipped. This Sound Designer role did not run a local Node command or modify the failing files.
+### Automated evidence on the exact inspected HEAD
 
-### Not performed by this role
+GitHub Actions QA baseline run **#155 / ID `46733070939`** completed **success** on `8173f1ae52598a0f1f455703a47a8500a699129d`. Its job log reports **89 tests, 89 passed, 0 failed, 0 skipped, 0 TODO**. The run includes the updated soundscape contract test, which now checks the exact `object-collected` / `machine-operated` vocabulary, event details, declarative cue binding, Systems event emission, shared audio API availability, profile switching, mute blocking and pickup event-sequence progression.
 
-- No local checkout or local `git status` was available; the repository was inspected and updated through remote GitHub file/commit operations.
-- No real-browser playback or audible mix audition was performed by Sound Design.
-- No physical touch-device, screen-reader or desktop/mobile layout session was performed by Sound Design.
-- No unfamiliar-player 5–10-minute session was performed.
+The host integration test also verifies the physical Carbon Slip pickup sequence and the in-machine action-bank route. It does **not** currently assert the machine-operated cue call count at the live host boundary for accepted, rejected and unflagged actions. The current host source was inspected directly; the single-call condition is therefore source-verified, not covered by a dedicated behavioural assertion.
 
-These limitations are not represented as successful browser or device verification. The project owner should use the existing `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md` for the independent browser/device pass.
+Archive/reference validator run **#1395 / ID `46733071065`** failed on that same HEAD in `node scripts/validate-archive.mjs` because of two Design-owned relative links:
+
+- `docs/design/research/LIMINAL_ART_GAME_REFERENCE_STUDY.md:279` → `../implementation/owner-correction-briefs/README.md` (target does not exist relative to that file).
+- `docs/design/templates/ART_GAME_MECHANIC_DESIGN_TEMPLATE.md:71` → the same unresolved target.
+
+JavaScript syntax, game-world/state tests and interface hierarchy/shell geometry checks passed before the archive/reference step. Media-manifest workflow validation was skipped after the archive-link failure. The Sound Designer verified the cue source records and manifest paths separately by source inspection; this does not convert the failed workflow into a passing archive validation. The broken Design links are outside Sound ownership and must be routed to the Game Designer / Integration Coordinator.
+
+### Not verified by Sound Design
+
+- Real-browser audible playback, mix balance, browser audio restrictions and the owner-perceived cue level.
+- Actual mute persistence and one-shot tail behaviour on a physical browser/device.
+- Touch-device or screen-reader playback behaviour.
+- Desktop/mobile visual verification and the unfamiliar-player 5–10-minute session.
+- A behaviour-level test of exactly-one/no-call semantics for accepted/rejected/unflagged machine operation.
+
+No local checkout, `git status` or local Node command was available in this role session. The current QA evidence is from GitHub Actions, not a locally executed test. The project owner should use `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md` for the independent browser/device pass.
 
 ## 9. Cross-role handoff
 
@@ -221,17 +234,13 @@ These limitations are not represented as successful browser or device verificati
 
 **QA Engineer**
 
-- Keep `tests/soundscape-handoff.test.mjs` aligned with the shared audio owner, stable source IDs and exact Systems event names `object-collected` / `machine-operated`; retain its legacy `integrationEvents.status` expectation until the QA-owned test is deliberately updated.
-- Add an automated assertion for both mapped event names and, where practical, one-call/no-call coverage for accepted Carbon Slip pickup and accepted flagged operate versus rejected/unflagged actions.
-- Browser-test one shared loop, selector feedback, accepted/rejected COIN, machine-operated action, HOME/Escape, first/repeat Carbon Slip pickup, archive purchase sequence, shared mute persistence and sound-off progression.
+- QA's current `tests/soundscape-handoff.test.mjs` already asserts the exact Systems event names/details, event-map cue bindings, engine source emissions, shared API/profile/mute behaviour and event-sequence progression. Keep these checks aligned with the current host contract.
+- Add a focused host-behaviour assertion for exactly one `sfx("button")` after accepted flagged `operate`, and no cue for rejected, unflagged or non-`operate` actions; the current source condition is correct but that call-count path is not independently asserted by the existing sound tests.
+- Browser-test audible activation/playback, selector feedback, accepted/rejected COIN, machine-operated action, HOME/Escape, first/repeat Carbon Slip pickup, archive purchase sequence, shared mute persistence, one-shot mute tail and sound-off progression.
 
 ## 10. Changed-file boundary
 
-This final Sound Designer pass updates only:
-
-- `data/game-soundscape.json` — actual in-CRT runtime bindings, control identities, event/source mapping and layout-reference status.
-- `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md` — current source audit, integrated cue contract, limitations and owner handoff.
-- `docs/agents/handoffs/sound-designer.md` — final-round role status and persistent handoff.
+This stabilization refresh updates the Sound design evidence and the persistent Sound Designer handoff. The existing `data/game-soundscape.json` map was re-audited and remains unchanged because its cue/event/source bindings match the current host and Systems contract.
 
 No runtime, CSS, archive, game-engine, world/quest, service-worker or QA-owned source files were edited. No merge or deployment was performed.
 
