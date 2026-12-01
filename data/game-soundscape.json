@@ -87,11 +87,11 @@
       "reason": "Reuse the canonical record-viewer profile."
     },
     {
-      "sceneRole": "return-to-cabinet",
+      "sceneRole": "exit-game-mode-to-normal-jihanki-home",
       "api": "JIHANKI_AUDIO.setState",
       "state": "idle",
-      "runtimeCondition": "Game-mode HOME or Escape return restores cabinet-forecourt; HOME also emits the single home cue.",
-      "reason": "Restore the same machine baseline without stopping or restarting the loop."
+      "runtimeCondition": "Accepted JIHANKI_MACHINE.exitGameMode() ends game mode and restores the ordinary JIHANKI home; the host then selects the shared idle profile. Escape from an active game scene follows the same accepted mode-exit path. BACK TO TRACE remains an in-mode return and restores the saved game's own scene profile.",
+      "reason": "The game mode has ended; the original machine home is visible. Keep the one shared ambient loop on its existing idle profile without restarting it."
     }
   ],
   "cues": [
@@ -117,11 +117,11 @@
     },
     {
       "id": "machine-item-taken",
-      "event": "jihanki.game.carbon-slip.collected",
+      "event": "object-collected",
       "runtimeStatus": "implemented-direct-call",
       "runtimeFile": "js/game/cabinet-host.mjs",
       "runtimeFunction": "capture handler for #memory-button",
-      "runtimeCondition": "Game mode is active in cabinet-forecourt; Carbon Slip is not already held; a pending pickup-tray hotspot exists; engine.performAction('pickup-tray') returns accepted.",
+      "runtimeCondition": "JHANKI_GAME_ENGINE event type is object-collected with detail.objectId === 'obj-carbon-slip'; the active host calls eventSequence(['takeOff','pickupClose']) only after engine.performAction('pickup-tray') is accepted and the item was not already held.",
       "api": "JIHANKI_AUDIO.eventSequence",
       "args": [
         [
@@ -144,7 +144,12 @@
         "doNotReplayWhenAlreadyHeld": true,
         "doNotPlayWhenEngineActionIsRejected": true,
         "doNotPlayWhenPurchaseIsPendingOrMaintenanceOwnsTheControl": true
-      }
+      },
+      "engineEventType": "object-collected",
+      "engineEventDetail": {
+        "objectId": "obj-carbon-slip"
+      },
+      "dispatchMode": "direct-host-result-after-accepted-engine-command"
     },
     {
       "id": "coin-accepted",
@@ -214,11 +219,11 @@
     },
     {
       "id": "machine-operated",
-      "event": "jihanki.game.machine-operation.accepted",
+      "event": "machine-operated",
       "runtimeStatus": "implemented-direct-call-after-accepted-action",
       "runtimeFile": "js/game/cabinet-host.mjs",
       "runtimeFunction": "performHotspot(spotId)",
-      "runtimeCondition": "engine.performAction(spotId) returns accepted and the authored hotspot has spot.action === 'operate' and a truthy spot.flagId.",
+      "runtimeCondition": "JHANKI_GAME_ENGINE event type is machine-operated with detail.hotspotId === 'cooling-switch'; the active host calls JIHANKI_AUDIO.sfx('button') only after engine.performAction(spotId) is accepted and spot.action === 'operate' with a truthy spot.flagId.",
       "api": "JIHANKI_AUDIO.sfx",
       "args": [
         "button"
@@ -232,7 +237,12 @@
         "engineSubscriptionEventPayloadNotUsed": true,
         "noSecondEventListener": true,
         "sharedMuteIsRespected": true
-      }
+      },
+      "engineEventType": "machine-operated",
+      "engineEventDetail": {
+        "hotspotId": "cooling-switch"
+      },
+      "dispatchMode": "direct-host-result-after-accepted-engine-command"
     }
   ],
   "listeningActions": [
@@ -443,12 +453,12 @@
       "engineFactory": "window.JIHANKI_GAME_ENGINE.create(configuration)",
       "subscription": "engine.subscribe(nextSnapshot => ...renderGame())",
       "subscriptionUsesEventPayload": false,
-      "note": "The canonical index loads the Systems engine and cabinet host inside #screen-content. The engine subscription updates rendered snapshots; the accepted machine-operated cue is emitted directly from the host action result, not the subscription payload."
+      "note": "The Systems engine subscription API supplies (snapshot, event), where event has type, detail and events. The current Cabinet host subscription consumes snapshots for rendering only; actual machine-operated and Carbon Slip audio cues are emitted directly after accepted host command results. Do not add duplicate event-payload audio dispatch."
     },
     "actualLimitations": [
-      "The engine subscription rerenders snapshots and does not route event payloads to audio. Accepted flagged operate hotspots emit their one button cue directly from performHotspot() after the accepted action result.",
+      "The current host subscription renders from snapshots and does not route event payloads to audio. The cue map names the corresponding Systems event types (machine-operated and object-collected), while the live Web host emits the one-shot directly after the accepted action result.",
       "The declarative soundscape JSON is not imported by the runtime; direct calls to the shared JIHANKI_AUDIO API remain the runtime source of truth.",
-      "Real-browser playback, audible mix balance and mute-tail behaviour remain unverified in this source-only task."
+      "Real-browser playback, audible mix balance and mute-tail behaviour remain unverified."
     ],
     "legacySeparatePage": {
       "page": "game.html",
@@ -457,7 +467,7 @@
       "loadedByCanonicalIndex": false,
       "disposition": "The old app.mjs audio calls are not the active runtime. Current sound behaviour belongs to js/audio.js plus js/machine.js and js/game/cabinet-host.mjs."
     },
-    "nextIntegrationStep": "No further machine-operated cue integration is required: the direct accepted-action result path is active. Preserve exactly one button cue for accepted flagged operate hotspots if the Web host is refactored; do not also dispatch it from the engine subscription.",
+    "nextIntegrationStep": "No new audio event listener or audio owner is needed. Preserve direct accepted-result calls for machine-operated and Carbon Slip object-collected, using the exact Systems engine event types for cross-role mapping. Do not dispatch the same cues a second time from engine.subscribe().",
     "systemsEngineLoadedByIndex": true,
     "gameRendererLoadedByIndex": true,
     "engineSubscriptionUsesEventPayload": false
@@ -468,7 +478,7 @@
       "game.machine.coin.accepted",
       "game.receipt.issued"
     ],
-    "note": "These proposed game transaction-event names are separate compatibility metadata and are not used by the active machine-operated cue. The button cue is emitted directly by the cabinet host after an accepted flagged operate action."
+    "note": "Legacy transaction-event compatibility metadata retained for the current QA handoff test. These proposed names are not emitted by the Systems engine and are not used by the active cue paths; the actual game action event types are machine-operated and object-collected."
   },
   "integrationRules": [
     "window.JIHANKI_AUDIO in the original index.html application is the only sound owner for archive and game-world states.",
@@ -503,7 +513,7 @@
   },
   "architectureStatus": "original-cabinet-crt-host-integrated-real-browser-audio-verification-pending",
   "cabinetHostProfiles": {
-    "idle": "Stable cabinet/home and forecourt; scene-entered cabinet-forecourt and machine-home return",
+    "idle": "Stable ordinary JIHANKI home and Cabinet Forecourt profile; accepted game-mode exit restores ordinary home and retains idle. The legacy engine machine-home event is not the physical HOME route.",
     "browsing": "Archive category, location and exploration browsing",
     "reading": "Archive record, clue or detailed inspection",
     "dispensing": "Transient accepted archive credit or successful archive receipt/dispense transaction only",
@@ -533,7 +543,7 @@
     "duplicatePrevention": "A selector/control press may already have played button through the original handler. Engine event listeners must suppress duplicate button feedback for that same activation. Game pickup and archive purchase are different state paths and must use their distinct sequences."
   },
   "gameEngineEventMap": {
-    "status": "accepted-host-action-result-audio-wired; engine-subscription-audio-dispatch-unused",
+    "status": "engine-event-vocabulary-aligned; audio-dispatch-remains-host-owned",
     "api": "window.JIHANKI_GAME_ENGINE.create(configuration)",
     "subscription": "engine.subscribe((snapshot, event))",
     "eventShape": [
@@ -589,8 +599,8 @@
       },
       {
         "type": "machine-home",
-        "audio": "setState('idle')",
-        "rule": "The physical HOME handler owns the single home one-shot. The engine event must not play a second one."
+        "audio": "legacy-engine-scene-return-profile-only; not the physical HOME cue trigger",
+        "rule": "The engine's returnToStart() method emits machine-home only when an internal caller returns to the game starting scene. The active physical HOME path does not call returnToStart(); it exits game mode via JIHANKI_MACHINE.exitGameMode() and the host emits one home cue only after that machine transition is accepted. Do not bind physical HOME to this engine event."
       },
       {
         "type": "quest-stage-completed / quest-completed / quest-comparison-confirmed",
@@ -608,7 +618,8 @@
       "loadedByCurrentIndex": true,
       "hostRendererMounted": true,
       "note": "The canonical index loads the Systems engine and cabinet host inside #screen-content. The engine subscription is used for state rendering, not sound dispatch."
-    }
+    },
+    "note": "Systems API event names are recorded verbatim. The host currently dispatches the mapped cues after accepted command results, not from the subscription event payload; this avoids duplicate playback while keeping the sound map aligned with the public event contract."
   },
   "layoutReference": {
     "path": "css/layout/jihanki_layout.css",
