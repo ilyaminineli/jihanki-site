@@ -37,6 +37,21 @@
 | JH-OWN-001 | Field Impression scope decision | Project owner | blocked | Decide implement within this slice or formally defer. |
 | JH-OWN-002 | Independent browser/device acceptance | Project owner | owner-test-needed | Use `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`; cover both scenes, physical banks, machine controls, persistence, audio, responsive layout and accessibility. |
 
+
+## Owner-approved corrective implementation round — JH-UI-001
+
+**Authority:** [JH-UI-001 Machine Mode, HOME Lifecycle and CRT Integration](../implementation/owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md). This brief supersedes any earlier instruction that physical HOME returns to the game's Forecourt/start scene.
+
+| Task ID | Area | Accountable role | Status | Dependencies / acceptance |
+| --- | --- | --- | --- | --- |
+| JH-UI-001 | Game-mode lifecycle and HOME exit to JIHANKI main home | Web Developer | ready | Reuse JIHANKI_MACHINE.exitGameMode(); preserve game save; distinguish HOME from BACK TO TRACE; test transaction and maintenance guards. |
+| JH-UI-002 | Icon-only round game controls | Web Developer | ready | Game Designer supplies consistent pictogram mapping; overlays stay transparent and use the existing measured positions; full action names stay accessible. |
+| JH-UI-003 | CRT visual parity and compact scene/panel layout | Web Developer | ready | Reuse existing --jhk-color-* / --jhk-font-* tokens; remove independent green theme; fit scene and controls to real CRT. |
+| JH-UI-004 | Reuse and allocate existing machine modules/windows | Web Developer | ready | Game Designer and Systems Engineer confirm context/state boundaries; reuse #artifact, openSystemPanel(), openItem() and existing module owners. |
+| JH-UI-005 | Integrated browser/device verification | QA Engineer | blocked | Depends on JH-UI-001–004; run exact-head automation and manual viewport/device, HOME/re-entry, archive, modal, keyboard, touch and audio tests. |
+
+These tasks are assigned on the one shared branch only. The Integration Coordinator owns subsequent board/registry reconciliation; specialists update their own handoffs.
+
 ## Task register
 
 | Task ID | Feature IDs | Owner | Scope / allowed paths | Dependency | Acceptance evidence | Status |

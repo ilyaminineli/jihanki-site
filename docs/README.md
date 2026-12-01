@@ -22,6 +22,7 @@ This directory is organised by the purpose of each document. **Keep the document
 - [Game Engine / Machine Integration](implementation/JIHANKI_GAME_ENGINE_INTEGRATION.md) — public engine contract and machine-host integration.
 - [Integration Audit](implementation/INTEGRATION_AUDIT.md) — cross-agent feature inventory, control/geometry audit and release blockers.
 - [Integration Reconciliation Report](implementation/INTEGRATION_RECONCILIATION_REPORT.md) — coordinator change record and remaining acceptance gates.
+- [Owner-Correction Briefs](implementation/owner-correction-briefs/README.md) — cross-cutting, owner-approved implementation corrections.
 - [Historical first implementation](implementation/archive/CABINET_FORECOURT_IMPLEMENTATION_HISTORICAL.md) — retained record of the superseded standalone-page first pass; not an architecture guide.
 - [QA Report](qa/CABINET_FORECOURT_QA_REPORT.md) — automated evidence, known defects and verification boundary.
 - [Playtest Guide](qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md) — owner and collaborator manual test protocol.

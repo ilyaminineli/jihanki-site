@@ -336,3 +336,14 @@ Start only from canonical index.html. Enter via PHOTO → canonical photo-02 →
 ### Final recommendation
 
 The Systems contribution is **READY FOR OWNER TESTING**. The new physical button bank now exists in the Web source and uses existing Systems actions. The current project still needs QA to replace stale absence assertions and the owner to perform real-browser/device/manual playtesting. Overall release acceptance remains with the project owner.
+
+
+## 11. Owner correction — HOME lifecycle and existing machine windows (1 December 2026)
+
+The game engine's returnToStart() returns to the engine's starting scene; it is not the physical cabinet HOME action.
+
+When physical HOME is pressed during game mode, the Web host must call the existing machine-owned window.JIHANKI_MACHINE.exitGameMode(). On success, it synchronises its host flags, hides/disables the game-action bank and lets the original machine showHome() render the normal JIHANKI home. The game save must remain intact. Re-entry through FOLLOW RETURN TRACE resumes saved game progress. BACK TO TRACE remains a distinct in-mode return after archive browsing.
+
+The existing #artifact dialog and openSystemPanel() / openItem() paths own long-form machine windows. Map, Collection, Search, Sound Lab, Chronology, Archaeology and archive media must reuse their current modules. Do not implement duplicate game-only versions. Keep short interactive scene content in the CRT and move long-form material only through an explicitly tested existing window path.
+
+This is the latest owner correction and supersedes earlier statements in this handoff that physical HOME calls engine.returnToStart(). See [JH-UI-001](owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md).

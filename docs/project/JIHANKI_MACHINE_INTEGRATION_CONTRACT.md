@@ -175,3 +175,16 @@ For this architectural question, use the following precedence:
 If an older document or prompt describes a separate game page, standalone shell or external game destination, treat that description as superseded and update it. Do not reinterpret the owner's decision as merely a request for visual continuity.
 
 This contract changes the implementation boundary, not the artistic thesis: the world remains mysterious, associative, quiet and internally coherent. **The visitor explores that world by operating JIHANKI itself.**
+
+
+## 11. Owner correction — physical HOME exits game mode (1 December 2026)
+
+The latest owner decision clarifies the meaning of HOME:
+
+- The normal JIHANKI home with MEMORY MAP, COLLECTION, SOUND LAB, SEARCH, SOUND and CHRONOLOGY remains the application's main home.
+- Cabinet Forecourt is an optional game mode entered contextually through the archive. It is not the main home or default boot screen.
+- Physical HOME while game mode is active exits game mode to the normal JIHANKI home through the existing machine-owned JIHANKI_MACHINE.exitGameMode() / EXIT_GAME_MODE path.
+- The game save is preserved. Do not call engine.returnToStart() for physical HOME; that method returns to the game-world starting scene.
+- BACK TO TRACE is a separate in-mode return from an archive view to the saved game scene.
+
+This owner correction supersedes earlier wording in this contract that said HOME returns to the Forecourt/start scene. See [JH-UI-001](../implementation/owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md).

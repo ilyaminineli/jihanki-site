@@ -364,3 +364,12 @@ Carbon Slip retrieval may play the existing `takeOff` + `pickupClose` sequence o
 - [ ] An unfamiliar-player session verifies discoverability and the 5–10-minute pacing target.
 
 **Design handoff:** This document defines the player experience and content contract. It does not certify browser/device acceptance or an unfamiliar-player session.
+
+
+## 12. Owner correction — normal home, game mode and physical HOME (1 December 2026)
+
+The normal JIHANKI home is the screen containing MEMORY MAP, COLLECTION, SOUND LAB, SEARCH, SOUND / ON-OFF and CHRONOLOGY. Cabinet Forecourt is an optional mode entered contextually from the archive; it is not the application home or a replacement title screen.
+
+Physical HOME exits game mode to the normal JIHANKI home through JIHANKI_MACHINE.exitGameMode(). It preserves the game save and must not call the engine's returnToStart(). BACK TO TRACE remains the local return to the saved game scene after archive browsing. First load continues to show the original normal home.
+
+The small round game controls should use transparent icon overlays with short inline SVG pictograms, not text printed over the physical circles. The game CRT must reuse the existing JIHANKI palette/type system and be composed for the real 549.18 × 431.25 logical screen. See the owner-approved [JH-UI-001 corrective brief](../implementation/owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md) for exact milestones and acceptance criteria.

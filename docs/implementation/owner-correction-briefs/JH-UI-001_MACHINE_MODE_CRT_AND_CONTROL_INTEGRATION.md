@@ -1,0 +1,465 @@
+# JH-UI-001 — Machine Mode, HOME Lifecycle and CRT Integration
+
+**Type:** Owner-approved corrective implementation brief  
+**Status:** Ready for specialist assignment  
+**Priority:** P0 — navigation/lifecycle; P1 — visual integration and responsive refinement  
+**Accountable lead:** Web Developer  
+**Supporting roles:** Game Designer, Systems Engineer, QA Engineer; Integration Coordinator owns reconciliation  
+**Canonical application:** index.html and the existing JIHANKI cabinet  
+**Locked working branch:** docs/art-game-direction-and-milestones only  
+**Source baseline inspected:** b6a36c97503d2cc38176356fd8b7635543f7ef87  
+**Automated baseline at that SHA:** QA 87/87; archive/integrity 14/14  
+**Date:** 1 December 2026
+
+---
+
+## 1. Why this task exists
+
+The owner has reviewed the integrated game inside the local working branch and identified four connected issues:
+
+1. The game is entered contextually from archive records, but once inside, physical HOME does not return to the normal JIHANKI home screen. It returns to the game world's starting scene instead.
+2. The eight small round game controls have functions, but text labels on the small physical circles are too small to read. They need transparent hit areas with restrained abstract SVG pictograms, while their full names remain accessible through native button semantics.
+3. The game CRT uses a separate green visual treatment and content layout that does not fit the actual small display comfortably. It must share the original JIHANKI design tokens and layout conventions.
+4. Too many functions are being forced into the small CRT. The existing application already has a large record/system window and established modules. The next implementation must reuse them instead of compressing everything into the CRT or inventing duplicate windows.
+
+The intent is not to redesign JIHANKI. The intent is to make Cabinet Forecourt a coherent optional mode of the existing machine, with the existing application remaining the normal home and all established systems retaining their owners.
+
+**This brief records the latest explicit owner correction. Where an older contract, design paragraph, handoff or test expectation says physical HOME returns to the game's Forecourt/start scene, this brief supersedes it. Update conflicting documentation as part of the task.**
+
+## 2. Binding owner decisions
+
+### 2.1 JIHANKI home and game mode are different machine states
+
+- **Normal JIHANKI home** is the current machine.js showHome() CRT: JIHANKI wordmark, MEMORY MAP, COLLECTION, SOUND LAB, SEARCH, SOUND / ON-OFF and CHRONOLOGY.
+- **Cabinet Forecourt** is an optional game/machine mode entered through an existing contextual archive path. It is not the site's main home, not a default boot screen and not a replacement title screen.
+- First load must continue to show the ordinary JIHANKI home.
+- Entering the game changes CRT content only. The original cabinet remains the physical frame.
+- Physical **HOME exits game mode to normal JIHANKI home**. It must not return to Forecourt and leave the visitor trapped inside game mode.
+- Leaving game mode preserves the game save. It must not reset scene progress, inventory, quest flags, Field Notebook entries or visited history.
+- Re-entering through the contextual trace action resumes the saved game state where the engine supports it.
+- **BACK TO TRACE** is different from HOME: it restores the saved game scene after temporarily opening an archive category/record while game mode is active. It does not exit the game mode.
+
+### 2.2 Keep the existing contextual entry route
+
+The current supported route is:
+
+**PHOTO → canonical record photo-02 (“A single machine under shelter”) → FOLLOW RETURN TRACE.**
+
+Keep that route. Do not add a generic PLAY GAME button to the normal home and do not turn the home screen into a game launcher.
+
+The Game Designer must also audit whether other existing archive records or map relationships have source-backed reasons to expose the same contextual trace. Add entry points only where the relationship is real and explainable. Do not create arbitrary links just to make the game more visible.
+
+### 2.3 Keep the cabinet and its two button banks distinct
+
+- The eight tall physical selectors remain VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERFORMANCE. They remain archive navigation in every mode.
+- The additional eight small round controls are game actions. Their geometry is defined by css/layout/jihanki_layout.css.
+- COIN remains the machine's archive-credit input.
+- HOME is the machine-level exit from game mode to normal JIHANKI home.
+- MEMORY / PICK UP remains the machine's physical transfer control and keeps its existing archive/service/game arbitration.
+- Do not create replacement controls or restyle the original artwork.
+
+## 3. Source-confirmed findings and implementation targets
+
+| Area | Current implementation | Required result |
+| --- | --- | --- |
+| Normal home | js/machine.js showHome() renders the existing JIHANKI home. | Preserve the current composition and actions. No added game card or start page. |
+| Game entry | js/game/cabinet-host.mjs attaches FOLLOW RETURN TRACE to canonical photo-02. | Preserve contextual entry; do not add a separate URL, shell or global launcher. |
+| HOME lifecycle | Host currently captures #home-button and calls engine.returnToStart(). | Call the existing machine-owned JIHANKI_MACHINE.exitGameMode(); on success synchronise host flags, hide/disable the game action bank and allow the machine's original showHome() to render. |
+| Existing machine API | js/machine.js exposes enterGameMode() and exitGameMode(); js/interaction-model.js defines ENTER_GAME_MODE and EXIT_GAME_MODE. | Reuse this API/transition table. Do not add a second state machine. |
+| Game action controls | Eight buttons exist in index.html; GAME_ACTIONS_BY_SCENE maps them to authored hotspots/panels; CSS positions them over the small circles. | Remove visible microtext from circular surfaces. Add compact inline SVG pictograms. Preserve accessible names and action mapping. |
+| CRT surface | #screen is 549.18 × 431.25 logical machine pixels; #screen-content is scaled by the existing CRT scale variables and clipped by the physical screen. | Design against this real content rectangle, not a desktop browser viewport or a fictional larger monitor. |
+| Game scene | renderScene() puts title, long description, 170px stage, status, panel buttons and feedback into a scrollable CRT. | Make the scene itself the focus. Keep orientation concise and put extended explanation in an inspection/detail view or established machine window. |
+| Game panels | Pocket, Field Notebook and Save / Status currently render as full CRT panels. | Compact them. Decide which short interactions stay in CRT and which long-form content belongs in the existing larger machine dialog. Preserve a reliable return-to-scene action. |
+| Game palette | css/crt-game.css contains independent hard-coded green gradients and green-tinted text/borders. | Remove the competing theme. Use palette, typography and border tokens already defined by modular-style.css, machine-screen.css, jihanki-analog.css and related existing styles. |
+| Archive/system modules | The machine already exposes Map, Collection/Museum, Search, Sound Lab, Chronology, Archaeology, archive records/media and listening-room modules. | Reuse existing module renderers, actions, state and modal/window owner. Do not duplicate them inside game code. |
+| Offline behavior | sw.js caches the application shell and static assets. | Cache any new local SVG assets if external files are used; inline SVG avoids extra files. Bump cache versions only for real asset changes. |
+
+## 4. HOME must become a real mode exit
+
+### Current bug
+
+The active host captures physical HOME and calls engine.returnToStart(). That is a game-engine transition to the starting game scene, currently cabinet-forecourt. It is not a transition back to the JIHANKI application home. The owner therefore remains in game mode and sees the Forecourt again.
+
+### Required behavior
+
+Use the existing machine-owned method:
+
+    window.JIHANKI_MACHINE.exitGameMode()
+
+The machine method already applies EXIT_GAME_MODE, clears the active archive category, and invokes the original showHome(). The host must handle the result explicitly:
+
+1. Capture the HOME event only when the game mode owns it.
+2. Close any game-owned archive record/window in the established order, without discarding saved game state.
+3. Call JIHANKI_MACHINE.exitGameMode().
+4. If accepted, set host-local gameMode = false and gameViewDisplayed = false; clear only transient panel-return references.
+5. Re-run action-bank visibility synchronisation so all eight game actions are hidden/inert.
+6. Let the machine-owned normal home renderer take control. Do not separately write a second version of home markup from the game host.
+7. Preserve engine save data. Do not call engine.reset(), engine.returnToStart() or browser navigation.
+8. Re-entry through FOLLOW RETURN TRACE should rehydrate/resume the prior engine state.
+
+### Transaction and service edge cases
+
+The existing transition model can reject EXIT_GAME_MODE while a purchase transaction is pending, and maintenance has priority over the game host. Do not bypass those guards or silently clear credits/receipts. The Web and Systems roles must document and test what the visitor sees when HOME is requested during a pending archive transaction or active maintenance. The normal case must always exit cleanly; exceptional cases must give an understandable machine-owned message and a safe retry/recovery path.
+
+### Keyboard and window close
+
+- Escape while a game scene is active and no established dialog is open should follow the same safe exit-to-normal-home path as physical HOME.
+- Escape while the existing #artifact dialog is open should continue to close that dialog first, using the current machine dialog behavior.
+- Closing a record opened from the game should restore the proper previous game context. It must not accidentally call the full application HOME transition.
+- A clear in-CRT/visible return affordance may exit game mode only if it uses the same machine-owned exit path. Do not introduce two different meanings for HOME.
+
+## 5. Eight round controls: abstract pictograms, not unreadable text
+
+### Geometry
+
+Use the positions from css/layout/jihanki_layout.css; do not edit that reference file. The bank is an overlay on the existing 904 × 1656 cabinet canvas:
+
+| Control | Left | Top | Width | Height |
+| --- | ---: | ---: | ---: | ---: |
+| button_1 | 126 | 883 | 62.76 | 60.24 |
+| button_2 | 282 | 883 | 62.76 | 60.24 |
+| button_3 | 437 | 883 | 62.76 | 60.24 |
+| button_4 | 593 | 883 | 62.76 | 60.24 |
+| button_5 | 126 | 1213 | 62.76 | 60.24 |
+| button_6 | 282 | 1213 | 62.76 | 60.24 |
+| button_7 | 437 | 1213 | 62.76 | 60.24 |
+| button_8 | 593 | 1213 | 62.76 | 60.24 |
+
+### Visual treatment
+
+- The physical circles in the cabinet artwork are already the button faces. Do not draw replacement circles, metallic rings, filled disks, labels, badges or large hit-area decorations on top of them.
+- The overlay itself should be visually transparent at rest: no opaque background, no heavy border and no visible connector line.
+- Add a small abstract inline SVG pictogram to each button. Keep one consistent stroke weight, silhouette language and scale. Avoid a literal text label inside the 62.76 × 60.24 area.
+- Pictograms may change with the game scene when a button's action changes (for example, Forecourt PHOTO becomes Return Channel PIPE). Use distinctive, simple metaphors rather than tiny detailed illustrations.
+- On hover/focus, a subtle focus outline or tiny tooltip is permitted. Do not make the artwork permanently brighter or cover its mechanical texture.
+- Full action names remain in each native button's aria-label and title. SVGs must be aria-hidden="true" and focusable="false"; the button remains keyboard-operable.
+- Use the existing GAME_ACTIONS_BY_SCENE mapping and dispatch paths. Icons are a visual representation only; they do not introduce a second action map or new game mechanics.
+- Make the hit area usable with touch without changing visual geometry. If a larger invisible hit target is required, prove that it does not overlap neighboring archive selector controls or other machine controls.
+
+### Existing mapping to preserve
+
+| Button | Cabinet Forecourt | Return Channel |
+| --- | --- | --- |
+| 1 | FACE — inspect cabinet face | RELAY — inspect relay plate |
+| 2 | PHOTO — open canonical photo-02 | PIPE — listen at return pipe |
+| 3 | LISTEN — select Forecourt hum | USE SLIP — optional slip slot |
+| 4 | SEAM — enter Return Channel | COOLING — optional cooling switch |
+| 5 | WAIT — Forecourt wait | COMPARE — Three Marks comparison |
+| 6 | STATUS panel | WAIT — Channel wait |
+| 7 | POCKET panel | POCKET panel |
+| 8 | FIELD NOTEBOOK panel | FIELD NOTEBOOK panel |
+
+The original tall VIDEO/PHOTO/UTAU/DOCS/MUSIC/SOUND/NOTES/PERFORMANCE selectors remain archive navigation. Do not confuse the two banks.
+
+## 6. Reuse the existing JIHANKI design system
+
+### Explicitly prohibited in this task
+
+- No invented green CRT palette, green radial gradients or unrelated green component theme.
+- No hard-coded independent colour system in crt-game.css.
+- No new global header/footer/navigation or second game UI shell.
+- No changes to cabinet image, frame geometry, screen position, archive selector geometry or machine scale algorithm.
+- No replacement of the main JIHANKI home.
+- No loading css/layout/jihanki_layout.css as executable CSS; it is a measurement export.
+- No copied implementation of Memory Map, Collection, Search, Sound Lab, Chronology, Archaeology, media players or receipt handling inside game modules.
+
+### Required styling approach
+
+- Use existing CSS tokens from modular-style.css: --jhk-color-*, --jhk-font-*, existing text/line/shadow tokens and established spacing conventions.
+- Use the same font roles and hierarchy as regular home, archive and artifact views.
+- Let the physical CRT's existing screen overlays, scan lines, reflections and shell effects continue to provide the CRT treatment. Do not paint a second screen effect inside the game scene.
+- Audit every hard-coded colour in css/crt-game.css, including status, buttons, focus, panel borders, hotspot labels and impression form. Replace it with existing design tokens unless a token genuinely does not exist; any new token proposal must be documented and approved before being introduced.
+- Keep the authored visual world distinct through scene content, not through an unrelated UI palette.
+
+## 7. CRT layout: design for the actual small screen
+
+The logical CRT surface is 549.18 × 431.25 machine pixels. The existing machine scaling then scales the whole cabinet; mobile devices may use vertical cabinet scrolling. Do not solve small-screen overflow by changing global cabinet scale or resizing the CRT.
+
+### Scene view hierarchy
+
+The game scene should have, in order of importance:
+
+1. A compact machine/scene identifier and concise title.
+2. A very short orientation line (one or two lines maximum by default).
+3. The interactive scene stage with visible hotspot/pictogram affordances.
+4. A compact state/quest feedback line.
+5. No duplicated row of large textual action buttons if the round physical controls provide those actions.
+
+Long description is still valid authored content, but it should not occupy the top half of the CRT by default. Reveal it through an inspect action, concise in-CRT detail panel, or an existing full machine window. Do not delete the text or weaken its fictional/documentary/interpretive truth labels.
+
+### Panel and scrolling rules
+
+- A user should not need to scroll past a large explanatory paragraph just to reach the scene.
+- Avoid a fixed 170px stage if that creates a scroll trap at the real CRT scale. Choose dimensions after testing the actual content rectangle.
+- Use one intentional scroll container per display state. Avoid nested scrollbars within the 549 × 431 surface.
+- Keep essential return controls visible at a stable location.
+- Pocket, Field Notebook and Save / Status must have a compact summary/view at the CRT size. Long data lists, extended explanatory notes, backup import/export and administrative actions may use the established larger machine dialog where that materially improves usability.
+- Focus, scroll position and return context must survive opening and closing a panel where appropriate.
+- Never clip a Save / Status control at the bottom edge or make the only way out dependent on scrolling to a hidden button.
+
+## 8. Which existing JIHANKI mechanics belong where
+
+The application already distinguishes between the small CRT, archive record content and the larger existing system window. Use these as the integration framework.
+
+### 8.1 Existing interface and module inventory
+
+| Existing mechanic | Existing owner / entry API | Current presentation surface | Integration rule for game mode |
+| --- | --- | --- | --- |
+| Main JIHANKI home | js/machine.js showHome() | #screen-content | This remains the normal application home and the destination of physical HOME from game mode. |
+| Eight archive categories | showCategory(category); js/categories.js | #screen-content | Preserve their selector semantics. In game mode add BACK TO TRACE rather than remapping selectors. |
+| Archive records and media | openItem(item); js/media-record.js, js/markdown.js, js/video.js | Existing #artifact large dialog | Reuse the record viewer for canonical PHOTO entry and all existing document/image/audio/video material. Never duplicate the archive renderer in the game. |
+| Memory Map | openMap(); js/map.js | Existing #artifact system dialog | Reuse map renderer, bind, snapshot and restore APIs. Preserve map-return context. |
+| Collection / Museum | openMuseum(), showCollection(); js/museum.js, js/collection.js | Existing #artifact system dialog | Reuse tabs, saved works, shelves, objects, trail and care/export/import behavior. Game Pocket remains a separate game inventory. |
+| Search | openSearch(); js/discovery.js | Existing #artifact system dialog | Reuse existing archive search. Do not make a duplicate game-specific archive search. |
+| Sound Lab / listening room | openSoundscape(); js/soundscape.js, js/listening-room.js, js/audio.js | Existing #artifact system dialog | Reuse shared audio state, mute preference, media binding and disposal. Game soundscape is a context/profile of the same audio owner, not a new audio player. |
+| Chronology | openTemporalArchive(); js/temporal.js | Existing #artifact system dialog | Reuse chronology interface; preserve return to the game context if opened while in game mode. |
+| Memory Archaeology / relationships | openArchaeology(item); js/discovery.js, js/relationships.js | Existing #artifact system dialog | Reuse relation graph and its RETURN TO RECORD path. Do not reproduce relationship logic in the game. |
+| Location view | showLocation(place); js/geography.js | #screen-content archive/location view | Keep lightweight location list in the CRT; use existing map/record window for deeper detail. Preserve BACK TO MAP when launched from a map expedition. |
+| Service / maintenance | js/maintenance.js and machine transaction/state guards | Existing machine service/maintenance CRT | Maintenance always retains priority. The game must not intercept its controls or use its state as a quest gate. |
+| Receipts and purchases | js/receipts.js, js/inventory.js, machine transaction model | Existing record/dialog/receipt surfaces | Keep canonical archive credits, reservations, receipt print/download and recovery separate from game items and quest state. |
+| Game Pocket | js/game/cabinet-host.mjs and game engine | Currently full CRT panel | Keep it a game inventory, not Collection/Museum. Compact list in CRT; longer descriptions may open a machine-owned detail dialog if needed. |
+| Game Field Notebook | Game engine game-save namespace and host renderer | Currently full CRT panel | Keep it separate from canonical Notes and Museum. Compact recent entries in CRT; full note list/input can use existing larger dialog if approved. |
+| Game Save / Status | js/game/game-save.js, js/game/game-engine.js and host | Currently full CRT panel | Keep save isolated. Use compact status in CRT; backup/import/export/reset actions can be placed in existing larger dialog, with explicit confirmation for reset. |
+
+### 8.2 Placement rule: CRT or existing window?
+
+Use this decision:
+
+**Keep in the CRT** when an interaction is short, spatial, contextual and tied to operating the machine: scene title, current scene, hotspots, concise feedback, current quest state, current inventory count, compact Pocket/Notebook/status summaries and immediate return actions.
+
+**Use the existing #artifact system window** when content is long-form, dense, searchable, media-heavy or benefits from a larger accessible reading surface: archive records, Memory Map, Collection/Museum, Search, Sound Lab, Chronology, Archaeology, long documents, full notebook history and backup-management interfaces.
+
+**Do not create a new window system.** openSystemPanel() is the current shared system-window path; openItem() is the existing archive record path. The game host must coordinate with those owners rather than implementing a parallel overlay/modal.
+
+When a machine window is opened while game mode is active:
+- preserve the current game scene and panel context;
+- do not mutate the game save merely because an archive/system window opened;
+- close the window through the established close/return behavior;
+- return to the exact prior game scene/panel, not automatically to Forecourt;
+- do not mistake this local window close for physical HOME / exit game mode;
+- restore focus to the control that opened it, where possible.
+
+Before moving any game panel to #artifact, make a small interaction design note describing its owner, entry method, close behavior and state context. Test that it does not break the existing archive modal's focus trap, Escape behavior, audio suppression/disposal or map snapshot/restore.
+
+## 9. Proposed implementation milestones
+
+These are the next corrective milestones. They are a finite integration pass, not an expansion of the game world or quest content.
+
+### JH-UI-M0 — Source and visual contract freeze
+
+**Owner:** Integration Coordinator + Web Developer  
+**Purpose:** prevent accidental cabinet redesign and reconcile stale instructions.
+
+Work:
+- Record the current working-branch HEAD and exact source files being changed.
+- Read this brief, the Machine Integration Contract, Cabinet Forecourt design and current Feature Registry before coding.
+- Mark old HOME-to-Forecourt wording as superseded in contract, design, Systems integration handoff and relevant Web handoff.
+- Confirm jihanki_layout.css remains an unmodified geometry guide.
+- Capture current normal-home and game-mode baseline screenshots for comparison.
+- No runtime source change in this milestone.
+
+Acceptance:
+- Normal-home screenshot is identified as the visual preservation baseline.
+- The eight physical controls are distinguished from the eight archive selectors in all role handoffs.
+- No agent plans to rewrite cabinet shell, CRT container, home screen or global scaling.
+
+### JH-UI-M1 — Correct game-mode lifecycle and HOME navigation
+
+**Owner:** Web Developer  
+**Support:** Systems Engineer, QA Engineer  
+**Feature IDs:** JH-FTR-001, 003, 008, 010, 014
+
+Work:
+- Change the host's physical HOME path to existing machine exitGameMode() API.
+- Synchronise host-local flags and action-bank visibility after accepted exit.
+- Preserve game save data and support re-entry/resume through FOLLOW RETURN TRACE.
+- Distinguish physical HOME (exit to normal JIHANKI home) from BACK TO TRACE (return to saved scene after archive browsing) and in-CRT return actions.
+- Align Escape and dialog-close ordering with existing machine behavior.
+- Handle pending transaction and maintenance guards safely.
+
+Acceptance:
+- First load displays the original home.
+- Entering game displays Forecourt in the original CRT.
+- Physical HOME from Forecourt, Return Channel, Pocket, Notebook and Status exits to original home.
+- The normal home controls are usable after exit.
+- Re-entry restores prior game state.
+- No URL change, reload, reset, lost inventory, lost quest flags or archive mutation occurs.
+- BACK TO TRACE still returns to exact previous game context after archive navigation and does not exit game mode.
+
+### JH-UI-M2 — Icon-only round-control affordance
+
+**Owner:** Web Developer  
+**Support:** Game Designer, QA Engineer  
+**Feature ID:** JH-FTR-006
+
+Work:
+- Replace visible microtext inside the eight circles with inline SVG pictograms.
+- Keep transparent overlay/background and measured positions.
+- Keep scene-dependent icon/name/action mapping in one authoritative mapping, not parallel mappings.
+- Preserve semantic button labels, tooltips/focus treatment, keyboard activation and touch targets.
+- Check visual registration against actual cabinet screenshot at native cabinet scale.
+
+Acceptance:
+- No words are rendered inside small circular physical controls at rest.
+- Eight distinct/recognisable abstract glyphs appear over existing button faces during valid game mode.
+- Forecourt/Return Channel changes glyph and accessible name together.
+- Controls are invisible/inert outside game mode and during maintenance or an open archive record.
+- Original physical button artwork remains visible; overlay does not look like a newly drawn row of replacement buttons.
+- All eight actions still dispatch to existing authored hotspot/panel.
+
+### JH-UI-M3 — CRT visual-system parity and compact scene layout
+
+**Owner:** Web Developer  
+**Support:** Game Designer  
+**Feature IDs:** JH-FTR-004, 005, 007, 012
+
+Work:
+- Audit and remove independent green palette and hard-coded green colors from css/crt-game.css.
+- Reuse existing JIHANKI color/font tokens and CRT effects.
+- Recompose the scene around the actual 549.18 × 431.25 CRT content surface.
+- Reduce default orientation text to one or two lines; move extended explanation into existing inspect/detail affordances.
+- Make interaction stage and essential return/status controls visible without current long scroll.
+- Compact Pocket, Field Notebook and Save / Status panels.
+- Prevent nested scroll traps and controls clipped at bottom edge.
+
+Acceptance:
+- Game CRT uses same palette, font roles, scan-line treatment and visual grammar as normal JIHANKI machine.
+- No new green-only theme remains.
+- Forecourt and Return Channel are usable at native CRT dimensions.
+- Main hotspot/action area is visible without first scrolling through a long paragraph.
+- Panels can be exited without hunting for a clipped button.
+- Text and controls remain legible at mobile scale and with browser zoom/text scaling.
+
+### JH-UI-M4 — Integrate long-form mechanics through existing machine windows
+
+**Owner:** Web Developer  
+**Support:** Game Designer, Systems Engineer  
+**Feature IDs:** JH-FTR-008, 012, 014, 015, 016, 017
+
+Work:
+- Map every non-game JIHANKI mechanic to its existing owner and presentation surface using §8.
+- Identify game features that genuinely need a larger display and reuse #artifact, openSystemPanel() or openItem() rather than creating another modal.
+- Keep game Pocket separate from archive Collection/Museum.
+- Keep game Field Notebook separate from canonical Notes.
+- Keep game save isolated from archive receipts, credits and collections.
+- Preserve game scene/panel return context and shared audio behavior around overlay open/close.
+- Do not move an entire mechanic into the game host when the machine already exposes a public module API.
+
+Acceptance:
+- Every moved/borrowed mechanic has one existing source of truth and one UI owner.
+- Existing Memory Map, Collection, Search, Sound Lab, Chronology, Archaeology, record/media, location, maintenance and receipt flows still work.
+- A game-opened archive/system window closes back to exact game context.
+- No duplicate search, map, collection, receipt, sound or maintenance systems are introduced.
+- Existing dialog focus, Escape, scroll, audio suppression and dispose behavior remain intact.
+
+### JH-UI-M5 — Responsive, accessible and integrated acceptance
+
+**Owner:** QA Engineer  
+**Support:** Web Developer; owner performs final review  
+**Feature IDs:** JH-FTR-001–017
+
+Work:
+- Run automated tests on exact final branch HEAD.
+- Test full cabinet and CRT at native logical size and actual browser viewport sizes.
+- Test phone portrait, phone landscape, tablet and desktop, plus browser zoom/text scaling.
+- Test pointer, touch, keyboard, focus restoration, screen-reader names, reduced motion and audio mute.
+- Record actual screenshots for home, Forecourt, Return Channel, Pocket, Notebook, Status, archive overlay, map/system overlay and post-HOME return.
+
+Acceptance:
+- Final source SHA and CI workflow IDs are recorded.
+- No control is clipped, obscured, too small to activate or mislabeled.
+- Home/game transition can be repeated without state loss.
+- Archive and maintenance behavior is unchanged.
+- Manual browser/device findings are recorded separately from automated test results.
+- The project owner can complete the playtest loop without an agent explaining hidden steps.
+
+## 10. Required regression matrix
+
+| Test | Steps | Expected result |
+| --- | --- | --- |
+| Normal boot | Reload with an existing game save. | Original JIHANKI home appears, not Cabinet Forecourt. |
+| Contextual entry | PHOTO → photo-02 → FOLLOW RETURN TRACE. | Forecourt appears inside the existing CRT, no navigation. |
+| HOME from Forecourt | Press physical HOME. | Normal JIHANKI main home appears; game save remains. |
+| HOME from Return Channel | Enter via SEAM, press HOME. | Normal JIHANKI home appears; game save remains. |
+| Re-entry | From home re-open photo-02 and follow trace. | Prior game progress resumes. |
+| BACK TO TRACE | In game open an archive selector/record and use BACK TO TRACE. | Prior scene/panel is restored; game mode remains active. |
+| Archive categories | Test all eight tall selectors in ordinary and game mode. | Original categories open correctly. |
+| Round controls | Activate all eight game controls in both scenes. | Existing mapped actions run; SVG and accessible name match current scene action. |
+| Icon presentation | Inspect at native cabinet scale and mobile scale. | No tiny printed text, no opaque replacement circles, no visual obstruction. |
+| Pocket/Notebook/Status | Open each from both scenes. | Compact panel fits; clear return is always visible. |
+| Machine window | Open Map, Collection, Search, Sound Lab or Chronology from normal home; test supported contextual overlay path from game mode. | Existing window works; close returns to exact previous context. |
+| Media/record | Open photo/audio/video/document from archive in normal mode and game mode. | Existing record/media viewer remains the owner; focus and audio clean up correctly. |
+| Transactions | Attempt HOME while a purchase is pending. | Existing transaction guards and recovery remain safe; no silent credit/receipt loss. |
+| Maintenance | Enter maintenance sequence; attempt game controls/HOME. | Maintenance owns its flow; game controls do not intercept. |
+| Keyboard | Navigate with Tab/Enter/Space/Escape. | Native controls work, modal Escape closes dialog first, HOME-equivalent exit is reliable. |
+| Touch | Activate round icons, archive selectors, HOME, MEMORY / PICK UP. | No overlapping hit areas or accidental neighboring actions. |
+| Responsive | Test phone portrait/landscape, tablet, desktop, browser zoom and text scaling. | Cabinet scale contract is preserved; CRT content remains legible and navigable. |
+| Audio | Mute/unmute, open/close Sound Lab, enter/exit game, operate scene. | One shared audio owner, no duplicate playback and no stuck/suppressed audio. |
+| Persistence | Save progress, HOME, reload, re-enter. | Game state persists; canonical archive state is unchanged. |
+
+## 11. Files, ownership and change boundaries
+
+### Expected primary runtime paths
+
+- js/game/cabinet-host.mjs — host lifecycle, HOME exit, return-context coordination, game panel placement and icon markup.
+- css/game-action-buttons.css — transparent SVG hit-area overlays using measured positions.
+- css/crt-game.css — only the in-CRT game content, revised to existing design tokens and actual CRT dimensions.
+- tests/cabinet-host-interaction.test.mjs — real host API integration behavior in the existing harness.
+- tests/game-action-bank-handoff.test.mjs and/or tests/cabinet-layout-reference.test.mjs — mapping, SVG, geometry and token parity assertions.
+- tests/machine-host-architecture.test.mjs — HOME lifecycle and preservation of machine-owned controls.
+- sw.js — only if new external SVG/static files are added or asset changes require a shell cache bump.
+
+### Existing paths that are references/owners, not redesign targets
+
+- index.html — canonical existing host and DOM.
+- js/machine.js — machine transitions and existing view/module APIs.
+- js/interaction-model.js — existing machine transition table.
+- css/modular-style.css, css/machine-shell.css, css/machine-screen.css, css/jihanki-analog.css, css/archive-system.css, css/artifact.css — existing design system and windows.
+- css/layout/jihanki_layout.css — read-only measurement reference.
+- js/map.js, js/museum.js, js/collection.js, js/discovery.js, js/soundscape.js, js/listening-room.js, js/temporal.js, js/geography.js, js/receipts.js, js/maintenance.js, js/audio.js — existing owners of non-game mechanics.
+
+Do not edit all of these files merely because they are listed. Only change an owner module when the assigned integration task requires a public API correction and the owning role agrees.
+
+### Documentation that must be reconciled
+
+- docs/project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md
+- docs/design/CABINET_FORECOURT_GAME_DESIGN.md
+- docs/implementation/JIHANKI_GAME_ENGINE_INTEGRATION.md
+- docs/agents/FEATURE_REGISTRY.md
+- docs/agents/WORK_BOARD.md
+- Web Developer, Systems Engineer, Game Designer and QA handoffs
+
+Remove or amend old language that says physical HOME returns to cabinet-forecourt. It is not the latest owner decision.
+
+## 12. Agent assignment and handoff protocol
+
+The Integration Coordinator creates/updates task rows in docs/agents/WORK_BOARD.md and keeps the Feature Registry consistent. Specialists do not independently rewrite one another's handoffs or coordinator-owned files.
+
+| Role | Owns | Must hand back |
+| --- | --- | --- |
+| Web Developer (accountable lead) | Host lifecycle, transparent SVG controls, CRT layout, existing modal coordination, responsive implementation. | Changed paths; exact visitor path; HOME behavior; control map; browser screenshots; tests and blockers. |
+| Game Designer | Icon metaphor mapping, priority/content hierarchy, which text remains in CRT vs detail/window, contextual entry relationships. | Approved icon/action table; screen hierarchy; content moves; no new game systems; design acceptance criteria. |
+| Systems Engineer | Engine save/resume semantics and transaction-safe exit/return contract; no unnecessary engine changes. | Confirmation that exit does not reset save; engine API assumptions; transition tests; import/export/recovery implications. |
+| QA Engineer | Automation and real browser/device verification. | Exact SHA, workflow IDs, viewport/device matrix, screenshot set, reproduced failures and manual test record. |
+| Integration Coordinator | Reconcile source and docs, update Work Board/Feature Registry, ensure no contradictory home contract remains. | One integrated change record and unresolved owner decisions. |
+
+All agents must work only on docs/art-game-direction-and-milestones. Fetch its latest HEAD before work and do not create individual branches. If the branch head changes during work, preserve other agents' commits and reconcile; never force-push, reset, merge or deploy without owner approval.
+
+## 13. Definition of done
+
+This task is complete only when:
+
+- normal JIHANKI home remains the application home;
+- game mode is entered contextually and visibly behaves like a mode;
+- physical HOME exits to normal JIHANKI home, preserving game state;
+- BACK TO TRACE restores the game without exiting the mode;
+- eight round controls show abstract SVG icons over existing physical artwork, without readable microtext;
+- game CRT uses the original JIHANKI palette and type system;
+- scene and panels fit the actual small CRT;
+- long-form mechanics reuse existing #artifact window and module owners where appropriate;
+- all original archive and machine mechanics remain functional;
+- automated tests pass at the final SHA;
+- browser/device screenshots and manual verification are recorded;
+- no second app, shell, global navigation or duplicate mechanics have been introduced.
+
+**No merge or deployment is authorised by this brief.** The project owner makes that decision after reviewing the implementation and evidence.

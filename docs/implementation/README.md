@@ -5,6 +5,8 @@ This directory holds implementation contracts, cross-role integration reports an
 - [Game Engine / Machine Integration](JIHANKI_GAME_ENGINE_INTEGRATION.md) — engine API and machine-host contract.
 - [Historical first pass](archive/CABINET_FORECOURT_IMPLEMENTATION_HISTORICAL.md) — superseded standalone-page implementation record.
 
+- [Owner-Correction Briefs](owner-correction-briefs/README.md) — owner-approved cross-cutting implementation briefs and corrective milestones.
+
 Cross-agent reconciliation outputs belong here:
 
 - `INTEGRATION_AUDIT.md`
