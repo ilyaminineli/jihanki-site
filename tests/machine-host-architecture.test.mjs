@@ -107,20 +107,24 @@ test("the game renderer mounts in the existing CRT content surface", async () =>
   );
 });
 
-test("the integrated renderer reuses the eight selectors, coin, HOME and pickup controls", async () => {
-  const gameModules = await integratedGameModules();
+test("the cabinet renderer uses the original CRT and leaves physical control ownership with the machine", async () => {
+  const host = await readProjectFile("js/game/cabinet-host.mjs");
+  const machine = await readProjectFile("js/machine.js");
+  const html = await readProjectFile("index.html");
 
-  for (const control of ["coin-button", "home-button", "memory-button"]) {
-    assert.ok(
-      gameModules.includes(control),
-      "the integrated game module must bind the existing " + control + " control"
-    );
+  assert.match(host, /getElementById\(["']screen-content["']\)/,
+    "the game renderer must mount in the original CRT");
+  assert.match(host, /getElementById\(["']home-button["']\)/,
+    "the in-CRT game adapter must integrate the existing HOME control");
+  assert.match(host, /getElementById\(["']memory-button["']\)/,
+    "the in-CRT game adapter must arbitrate the existing pickup control");
+  assert.match(machine, /querySelectorAll\(["']\\.product["']\)/,
+    "the original machine handler must continue to own the eight physical selectors");
+  assert.match(machine, /getElementById\(["']coin-button["']\)\\.addEventListener/,
+    "the original machine handler must continue to own COIN");
+  for (const id of ["video", "photo", "note", "yokai", "music", "sound", "text", "other"]) {
+    assert.ok(html.includes("id=\\"" + id + "\\""), "the original selector #" + id + " must remain present");
   }
-  assert.match(
-    gameModules,
-    /\.product|#products|data-category/,
-    "the integrated game module must bind the existing selector bank"
-  );
 });
 
 test("index.html loads the public game engine before the cabinet host adapter", async () => {
@@ -189,18 +193,44 @@ test("the eight selectors preserve their archive labels and category semantics i
     "selector activations must remain owned by the original machine/category handler");
 });
 
-test("COIN remains an archive credit and pickup preserves archive and service behaviour", async () => {
+test("COIN remains an archive credit and game pickup yields to archive/service transactions", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
-  assert.doesNotMatch(host, /intercept\(coinButton/,
-    "game mode must not swallow the original accepted-credit transaction");
-  assert.doesNotMatch(host, /intercept\(pickupButton[\s\S]*?pointerdown/,
-    "the game adapter must not block the original maintenance long-hold gesture");
-  assert.match(host, /pendingGameDelivery|gameDeliveryPending|pendingDelivery/i,
-    "game pickup must be conditional on an explicitly pending Carbon Slip delivery");
-  assert.match(host, /runAction\(["']pickup-tray["']\)|engine\.performAction\(["']pickup-tray["']\)/,
-    "the physical pickup control must dispatch the authored pickup-tray action");
-});
+  const machine = await readProjectFile("js/machine.js");
 
+  assert.match(machine,
+    /getElementById\(["']coin-button["']\)\\.addEventListener\\(["']click["'],\\s*\\(\\)\\s*=>\\s*\\{\\s*acceptCoin\\(["']physical["']\\)/,
+    "the original COIN control must continue accepting archive credits through the machine transaction model");
+  assert.doesNotMatch(host, /coin-button|coinButton/,
+    "the game adapter must not replace or intercept the original COIN handler");
+
+  const start = host.indexOf('if (pickupButton)');
+  const end = host.indexOf('document.addEventListener("keydown"', start);
+  assert.ok(start >= 0 && end > start, "the game pickup arbitration handler must be present");
+  const pickup = host.slice(start, end);
+  assert.match(pickup, /machineInMaintenance\\(\\)/,
+    "the original maintenance/service gesture must bypass game pickup");
+  assert.match(pickup, /purchasePending/,
+    "a pending archive transaction must take priority over a game delivery");
+  assert.match(pickup, /sceneId\\s*!==\\s*["']cabinet-forecourt["']/,
+    "the game object is only available in the Forecourt state");
+  assert.match(pickup, /obj-carbon-slip/,
+    "the Carbon Slip cannot be collected twice");
+  assert.match(pickup, /id\\s*===\\s*["']pickup-tray["']/,
+    "game delivery must be represented by the authored pickup-tray hotspot");
+  const guardPositions = [
+    pickup.indexOf("machineInMaintenance()"),
+    pickup.indexOf("purchasePending"),
+    pickup.indexOf("const sceneId"),
+    pickup.indexOf("const held"),
+    pickup.indexOf("const spot"),
+    pickup.indexOf("event.preventDefault()"),
+    pickup.indexOf('engine.performAction("pickup-tray")')
+  ];
+  assert.ok(guardPositions.every(position => position >= 0),
+    "all game-delivery and archive-transaction guards must be present");
+  assert.deepEqual(guardPositions, [...guardPositions].sort((a, b) => a - b),
+    "do not consume the physical pickup event until all game/maintenance/archive guards establish a pending Carbon Slip delivery");
+});
 test("game entry is contextual to the canonical PHOTO record, not a separate launch surface", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   assert.match(host, /FOLLOW RETURN TRACE/,
