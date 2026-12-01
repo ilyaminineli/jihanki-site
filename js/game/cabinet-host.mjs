@@ -388,6 +388,9 @@ if (gameActionBank) {
         machineInMaintenance() || artifact?.classList.contains("open")) return;
     event.preventDefault();
     event.stopImmediatePropagation();
+    // Keyboard activation is also an explicit user gesture; reuse the original
+    // shared machine loop rather than creating a game-only audio activation path.
+    if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.start();
     const index = Number(String(button.dataset.gameControl || "").replace("button_", "")) - 1;
     const action = GAME_ACTIONS_BY_SCENE[snapshot().machineDisplay.sceneId]?.[index];
     if (!action) return;
@@ -407,6 +410,7 @@ if (screen) {
     const notebookBack = event.target.closest("[data-game-notebook-return]");
     if (traceAction) {
       event.preventDefault(); event.stopImmediatePropagation();
+      if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.start();
       performHotspot(traceAction.dataset.gameHotspot);
       return;
     }
