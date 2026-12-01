@@ -27,11 +27,11 @@
     margin: 0;
     padding: 3px;
     overflow: hidden;
-    border: 1px solid var(--jhk-color-gray-255-a-2200);
+    border: 1px solid var(--jhk-color-gray-255-a-1200);
     border-radius: 1px;
     background:
-        linear-gradient(155deg, var(--jhk-color-gray-35-a-9000), var(--jhk-color-gray-5-a-9200));
-    color: var(--jhk-color-gray-235-a-9000);
+        linear-gradient(155deg, var(--jhk-color-gray-3-a-3400), var(--jhk-color-gray-0-a-8200));
+    color: var(--jhk-color-gray-235-a-7500);
     font-family: var(--jhk-font-mono);
     font-size: 8px;
     font-weight: 600;
@@ -55,9 +55,9 @@
 .game-action-button:hover,
 .game-action-button:focus-visible {
     border-color: var(--jhk-color-gray-220-a-9000);
-    background: var(--jhk-color-gray-45-a-9600);
+    background: var(--jhk-color-gray-0-a-5200);
     color: var(--jhk-color-gray-255);
-    outline: 2px solid var(--jhk-color-gray-235-a-9000);
+    outline: 2px solid var(--jhk-color-gray-235-a-7500);
     outline-offset: 2px;
 }
 
