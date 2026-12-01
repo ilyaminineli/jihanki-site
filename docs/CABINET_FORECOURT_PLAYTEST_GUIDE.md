@@ -46,22 +46,38 @@ For technical recovery only, those exact three keys can be removed from the loca
 
 Do not call `localStorage.clear()`, use a broad “Clear site data” action, or remove archive/collection/receipt keys. The game's own Reset control is preferred because it also resets the in-memory engine state immediately.
 
-### Supplied cabinet layout measurements
+### Supplied cabinet layout measurements and additional game-action buttons
 
-The new `css/layout/jihanki_layout.css` file is a measurement reference, not a live stylesheet. Its common geometry matches the operational CSS for the artwork, CRT, COIN, HOME and MEMORY / PICK UP. The supplied reference records:
+The new \`css/layout/jihanki_layout.css\` file is a measurement export, not a live stylesheet. It contains unscoped declarations and a placeholder image URL; do not link it directly from \`index.html\`. Its measured cabinet, CRT, COIN, HOME and pickup geometry matches the existing operational CSS. Its additional small-button group is a separate bank from the original tall archive selectors.
 
-| Surface | Measurement |
+| Surface / control | Position and dimensions on the 904 × 1656 machine canvas |
 | --- | --- |
-| Cabinet artwork | 899 × 1646 at x=3, y=8 |
-| CRT | 549.18 × 431.25 at x=176.91, y=134.87 |
-| COIN | 62.76 × 60.24 at x=776.12, y=774.88 |
-| HOME | 114.8 × 73.57 at x=750.1, y=1234.22 |
-| MEMORY / PICK UP | 553.15 × 172.3 at x=174.92, y=1354.35 |
-| Additional `button_1…button_8` reference group | Eight positions, each 62.76 × 60.24; four columns x=126/282/437/593 and two rows y=883/1213 |
+| Cabinet artwork | x=3, y=8; 899 × 1646 |
+| CRT | x=176.91, y=134.87; 549.18 × 431.25 |
+| COIN | x=776.12, y=774.88; 62.76 × 60.24 |
+| HOME | x=750.1, y=1234.22; 114.8 × 73.57 |
+| MEMORY / PICK UP | x=174.92, y=1354.35; 553.15 × 172.3 |
+| Original archive slots | Eight existing \`.product\` buttons; 143.13 × 246.5 each |
+| Additional game-action bank | Eight small buttons; 62.76 × 60.24 each; four columns x=126/282/437/593 and two rows y=883/1213 |
 
-The live application still has the eight original archive selector buttons (`#video` through `#other`) covering the larger 143.13 × 246.5 slot areas. The new file gives the additional small buttons generic names only: it does not identify them with HTML IDs, accessible labels, archive categories or game actions, and it does not create controls. The raw file also contains unscoped measurement declarations and a placeholder image URL, so it must not be linked directly as an active stylesheet.
+The new **game-action bank is a second set of physical controls**, not a replacement for the eight \`.product\` archive selectors. The Game Designer has now supplied the semantic mapping in \`CABINET_FORECOURT_GAME_DESIGN.md\` §§2 and 5:
 
-For this playtest, test the eight existing archive selectors using the mapping in §1 below. Do not invent meanings or assume the smaller `button_1…button_8` array is already implemented. Treat it as an unresolved Web Developer/owner geometry handoff: confirm whether it describes a separate physical button layer or an alternative hit-target plan before wiring or duplicating controls. The project remains feature-frozen; no new game-control semantics are introduced by the measurement file alone.
+| Button | Forecourt action | Return Channel action |
+| --- | --- | --- |
+| \`button_1\` | FACE — inspect \`cabinet-face\` | RELAY — inspect \`relay-plate\` |
+| \`button_2\` | PHOTO — open \`photo-02\` via \`photo-two\` | PIPE — listen at \`return-pipe\` |
+| \`button_3\` | LISTEN — \`forecourt-hum\` | USE SLIP — \`slip-slot\` (optional) |
+| \`button_4\` | SEAM — \`service-seam\` | COOLING — \`cooling-switch\` (optional) |
+| \`button_5\` | WAIT — \`forecourt-wait\` | COMPARE — \`three-cut-marks\` |
+| \`button_6\` | STATUS — game-local Status panel | WAIT — \`channel-wait\` |
+| \`button_7\` | POCKET — game inventory | POCKET — game inventory |
+| \`button_8\` | NOTEBOOK — game Field Notebook | NOTEBOOK — game Field Notebook |
+
+**Current implementation status:** the design mapping is documented, but the current \`index.html\`, \`css/machine-shell.css\`, \`js/machine.js\` and \`js/game/cabinet-host.mjs\` still do not contain the eight additional button elements, styles or event handlers. This is a P1 Web Developer integration handoff, not a verified feature. The in-CRT hotspots and panels remain the current alternate route to those game actions. For the present owner session, use those in-CRT controls; do not claim the physical action bank is working.
+
+When the Web Developer implements the bank, verify all eight controls in both scenes. Their visible labels and accessible names must change to the authored mapping; activation by pointer, touch and keyboard must invoke the same engine hotspot/panel action as the corresponding in-CRT control. In ordinary archive mode the new bank must be inactive and must not intercept archive selectors, COIN, HOME, MEMORY / PICK UP, pending purchases or maintenance. Also confirm actions never alter archive categories, credits, stock, receipts or collections.
+
+All of these coordinates belong to the existing 904 × 1656 \`#viewport\`. Its current \`--scale\` calculation is already the single responsive scale owner; new controls must inherit that transform rather than introduce a second viewport or coordinate system. The raw measurement file itself has no media queries or scale declarations.
 
 ## Mandatory architecture gate
 
