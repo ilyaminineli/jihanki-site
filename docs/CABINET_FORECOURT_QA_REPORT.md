@@ -3,9 +3,8 @@
 **Date:** 1 December 2026  
 **Role:** QA Engineer  
 **Target branch:** `docs/art-game-direction-and-milestones`  
-**Latest branch HEAD at this report update:** `a18f23d0a05c4756bb73183a7e6342209991ea41`  
-**Branch comparison at inspection:** 73 commits ahead, 2 behind `main`  
-**Application runtime snapshot last rechecked:** `d1bd36dfa94fc96bb66f22bae4cc50a0316cdee2` (subsequent commits were QA workflow/documentation only; runtime entry and game-host files were unchanged)  
+**Latest source/runtime snapshot inspected:** `d1bd36dfa94fc96bb66f22bae4cc50a0316cdee2` (application entry and game-host files were unchanged through the latest check).  
+**Branch snapshot used for report preparation:** `b640bf8693ea031a0e0530ca1a812691c647d0e0` — 74 commits ahead, 2 behind `main`.  
 **PR #18:** open, draft, unmerged  
 **Deployment:** none initiated  
 **Architecture acceptance:** <strong>NOT PASSED — P0 failure remains</strong>
@@ -55,9 +54,9 @@ The Sound Designer's latest configuration update changed the shape of the activa
 
 ### Archive validator
 
-Archive validator run #1225 at commit `d1bd36dfa94fc96bb66f22bae4cc50a0316cdee2` passed, and run #1226 at commit `9e3ec00fc801cc3f7a97a60bae058064cb96f6e5` passed.
+Archive validator runs #1225 (`d1bd36dfa94fc96bb66f22bae4cc50a0316cdee2`), #1226 (`9e3ec00fc801cc3f7a97a60bae058064cb96f6e5`) and #1228 (`b640bf8693ea031a0e0530ca1a812691c647d0e0`) passed.
 
-These are repository/archive and authored game-data integrity results. They do not certify machine-hosted rendering or real-browser gameplay. The latest validator was not rerun after the final documentation/workflow-only commits.
+These are repository/archive and authored game-data integrity results. They do not certify machine-hosted rendering or real-browser gameplay.
 
 ## 3. Architecture inspection
 
