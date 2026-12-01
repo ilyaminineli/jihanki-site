@@ -1,0 +1,233 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import vm from "node:vm";
+
+class FakeElement {
+  constructor(id = "") {
+    this.id = id;
+    this.listeners = new Map();
+    this.dataset = {};
+    this.attributes = {};
+    this.hidden = true;
+    this.disabled = false;
+    this.title = "";
+    this.value = "";
+    this.files = [];
+    this._innerHTML = "";
+    this.label = new FakeElementLabel();
+    this.classList = { contains: () => false };
+  }
+  set innerHTML(value) { this._innerHTML = String(value); }
+  get innerHTML() { return this._innerHTML; }
+  addEventListener(type, callback) {
+    const list = this.listeners.get(type) || [];
+    list.push(callback);
+    this.listeners.set(type, list);
+  }
+  dispatch(type, fields = {}) {
+    const event = {
+      target: this,
+      defaultPrevented: false,
+      immediatePropagationStopped: false,
+      preventDefault() { this.defaultPrevented = true; },
+      stopImmediatePropagation() { this.immediatePropagationStopped = true; },
+      ...fields
+    };
+    for (const callback of this.listeners.get(type) || []) {
+      callback(event);
+      if (event.immediatePropagationStopped) break;
+    }
+    return event;
+  }
+  click(fields = {}) { return this.dispatch("click", fields); }
+  focus() { this.focused = true; }
+  setAttribute(name, value) { this.attributes[name] = String(value); }
+  removeAttribute(name) { delete this.attributes[name]; }
+  querySelector(selector) {
+    if (selector === ".crt-game") return /class="crt-game(?:\s|")/.test(this._innerHTML) ? {} : null;
+    if (selector === ".crt-game-context-actions") return this._innerHTML.includes('class="crt-game-context-actions"') ? {} : null;
+    if (selector === "[data-back-to-trace]") return this._innerHTML.includes("data-back-to-trace") ? {} : null;
+    if (selector === "[data-open-game-notebook]") return this._innerHTML.includes("data-open-game-notebook") ? {} : null;
+    if (selector === ".artifact-actions") return null;
+    if (selector === "[data-game-action-label]") return this.label;
+    return null;
+  }
+  querySelectorAll(selector) {
+    if (selector === "[data-game-control]") return this.buttons || [];
+    return [];
+  }
+  append() {}
+}
+class FakeElementLabel {
+  constructor() { this.textContent = ""; }
+}
+class FakeMutationObserver {
+  constructor(callback) { this.callback = callback; }
+  observe() {}
+  disconnect() {}
+}
+class FakeDocument {
+  constructor(elements) {
+    this.elements = elements;
+    this.listeners = new Map();
+  }
+  getElementById(id) { return this.elements[id] || null; }
+  addEventListener(type, callback) {
+    const list = this.listeners.get(type) || [];
+    list.push(callback);
+    this.listeners.set(type, list);
+  }
+  createElement(tag) { return new FakeElement(tag); }
+}
+
+function memoryStorage() {
+  const values = new Map();
+  return {
+    getItem(key) { return values.has(key) ? values.get(key) : null; },
+    setItem(key, value) { values.set(key, String(value)); },
+    removeItem(key) { values.delete(key); },
+    values
+  };
+}
+
+async function loadProductionEngine(storage) {
+  const context = vm.createContext({ console, localStorage: storage });
+  context.window = context;
+  for (const path of [
+    "js/game-conditions.js",
+    "js/game-state.js",
+    "js/game-save.js",
+    "js/game-engine.js"
+  ]) {
+    const source = await readFile(new URL("../" + path, import.meta.url), "utf8");
+    vm.runInContext(source, context, { filename: path });
+  }
+  return context.JIHANKI_GAME_ENGINE;
+}
+
+function setGlobal(name, value) {
+  const prior = Object.getOwnPropertyDescriptor(globalThis, name);
+  Object.defineProperty(globalThis, name, { configurable: true, writable: true, value });
+  return () => {
+    if (prior) Object.defineProperty(globalThis, name, prior);
+    else delete globalThis[name];
+  };
+}
+
+function makeTarget(match) {
+  return { closest(selector) { return match[selector] || null; } };
+}
+
+test("the active cabinet host exposes visitor impressions through the physical bank and preserves the Notebook panel", async () => {
+  const world = JSON.parse(await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"));
+  const storage = memoryStorage();
+  storage.setItem("jihanki.collection.v1", "archive-collection-untouched");
+  storage.setItem("jihanki.receipts.v1", "archive-receipts-untouched");
+  storage.setItem("jihanki.machine.v1", "machine-state-untouched");
+  const engineApi = await loadProductionEngine(storage);
+
+  const ids = [
+    "screen-content", "artifact", "artifact-content", "artifact-close",
+    "machine-announcer", "home-button", "memory-button", "game-action-buttons"
+  ];
+  const elements = Object.fromEntries(ids.map(id => [id, new FakeElement(id)]));
+  const bank = elements["game-action-buttons"];
+  bank.buttons = Array.from({ length: 8 }, (_, index) => {
+    const button = new FakeElement("game-action-" + (index + 1));
+    button.dataset.gameControl = "button_" + (index + 1);
+    return button;
+  });
+  const document = new FakeDocument(elements);
+  let currentView = "archive";
+  const machine = {
+    enterGameMode() { currentView = "game"; return { accepted: true }; },
+    getState() {
+      return { currentView, maintenanceActive: false, purchasePending: false, transaction: { status: "idle" } };
+    }
+  };
+  const audio = {
+    starts: 0, cues: [], sequences: [], states: [],
+    start() { this.starts += 1; },
+    setState(state) { this.states.push(state); },
+    sfx(name) { this.cues.push(name); },
+    eventSequence(names) { this.sequences.push(names.slice()); }
+  };
+  const window = {
+    JIHANKI_GAME_ENGINE: engineApi,
+    JIHANKI_MACHINE: machine,
+    JIHANKI_ARCHIVE: [{ id: "photo-02", title: "A single machine under shelter" }],
+    JIHANKI_AUDIO: audio,
+    confirm: () => true,
+    listeners: new Map(),
+    addEventListener(type, callback) {
+      const list = this.listeners.get(type) || [];
+      list.push(callback);
+      this.listeners.set(type, list);
+    }
+  };
+  const restore = [
+    setGlobal("window", window),
+    setGlobal("document", document),
+    setGlobal("MutationObserver", FakeMutationObserver),
+    setGlobal("fetch", async () => ({ ok: true, async json() { return structuredClone(world); } }))
+  ];
+
+  try {
+    const hostUrl = new URL("../js/game/cabinet-host.mjs", import.meta.url);
+    hostUrl.searchParams.set("integration-test", String(Date.now()) + "-" + Math.random());
+    await import(hostUrl.href);
+    await new Promise(resolve => setImmediate(resolve));
+
+    assert.equal(bank.hidden, true, "the physical game bank is dormant before contextual entry");
+    const follow = new FakeElement("follow-return-trace");
+    elements["artifact-content"].dispatch("click", {
+      target: makeTarget({ "[data-game-trace-action]": Object.assign(follow, { dataset: { gameTraceAction: "follow" } }) })
+    });
+    const screen = elements["screen-content"];
+    assert.match(screen.innerHTML, /CABINET FORECOURT/i);
+    assert.equal(bank.hidden, false, "the physical bank becomes active inside the original cabinet CRT");
+    assert.equal(bank.buttons[3].disabled, false);
+    assert.equal(bank.buttons[7].getAttribute("aria-label"), "Game action button 8: NOTEBOOK");
+
+    // MEMORY / PICK UP remains the machine's physical object-transfer path.
+    const pickup = elements["memory-button"].click();
+    assert.equal(pickup.defaultPrevented, true);
+    assert.match(screen.innerHTML, /POCKET 1/);
+    assert.deepEqual(audio.sequences, [["takeOff", "pickupClose"]]);
+
+    // The fourth small physical control follows the authored SEAM into Return Channel.
+    const seamButton = bank.buttons[3];
+    bank.dispatch("click", { target: makeTarget({ "[data-game-control]": seamButton }) });
+    assert.match(screen.innerHTML, /RETURN CHANNEL/i);
+    assert.equal(audio.states.at(-1), "service");
+
+    // The eighth physical control opens the live Field Notebook inside that same CRT.
+    const notebookButton = bank.buttons[7];
+    bank.dispatch("click", { target: makeTarget({ "[data-game-control]": notebookButton }) });
+    assert.match(screen.innerHTML, /data-game-impression-form/);
+    assert.match(screen.innerHTML, /maxlength="500"/);
+    assert.doesNotMatch(screen.innerHTML, /VISITOR-WRITTEN IMPRESSIONS ARE NOT AVAILABLE/);
+
+    const textarea = { value: "  A quiet pause beside the return pipe.  ", focus() {} };
+    const form = { querySelector(selector) { return selector === '[name="impression"]' ? textarea : null; } };
+    const submitted = screen.dispatch("submit", {
+      target: makeTarget({ "[data-game-impression-form]": form })
+    });
+    assert.equal(submitted.defaultPrevented, true);
+    assert.match(screen.innerHTML, /A quiet pause beside the return pipe\./);
+    assert.match(screen.innerHTML, /data-game-impression-form/, "the Notebook must remain open after saving");
+
+    const saved = JSON.parse(storage.getItem("jihanki.game-engine.save.v1"));
+    const impression = saved.state.notebookEntries.find(entry => entry.kind === "visitor-impression");
+    assert.ok(impression, "the active CRT host must reach the new engine API");
+    assert.equal(impression.truthLayer, "interpretive");
+    assert.equal(impression.text, "A quiet pause beside the return pipe.");
+    assert.deepEqual(impression.sourceRecordIds, []);
+    assert.equal(storage.getItem("jihanki.collection.v1"), "archive-collection-untouched");
+    assert.equal(storage.getItem("jihanki.receipts.v1"), "archive-receipts-untouched");
+    assert.equal(storage.getItem("jihanki.machine.v1"), "machine-state-untouched");
+  } finally {
+    restore.reverse().forEach(undo => undo());
+  }
+});

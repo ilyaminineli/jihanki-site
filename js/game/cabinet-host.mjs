@@ -17,6 +17,8 @@ let gameViewDisplayed = false;
 let currentRecordId = null;
 let notice = "";
 let notebookReturnMarkup = null;
+let notebookReturnPanel = null;
+let currentPanel = null;
 let lastSnapshot = null;
 
 const GAME_ACTIONS_BY_SCENE = Object.freeze({
@@ -193,12 +195,23 @@ function renderNotebook() {
     ? entries.slice().reverse().map(entry => '<li><span>' +
         escapeHTML(String(entry.truthLayer || "interpretive").toUpperCase()) + ' / ' + escapeHTML(entry.kind || "NOTE") +
         '</span><p>' + escapeHTML(entry.text) + '</p></li>').join("")
-    : '<li class="crt-game-empty-item">THE FIELD NOTEBOOK IS EMPTY. AUTHORED DISCOVERIES WILL APPEAR HERE.</li>';
+    : '<li class="crt-game-empty-item">THE FIELD NOTEBOOK IS EMPTY. DISCOVERIES AND YOUR OWN FIELD IMPRESSIONS WILL APPEAR HERE.</li>';
+  const canWrite = !data.persistence?.readOnly;
+  const storageLabel = data.persistence?.available ? "SAVED TO THIS BROWSER ONLY" : "SESSION ONLY / BROWSER STORAGE UNAVAILABLE";
+  const composer = canWrite
+    ? '<form class="crt-game-impression-form" data-game-impression-form>' +
+      '<label for="crt-game-impression">LEAVE A FIELD IMPRESSION <span>INTERPRETIVE / ' + storageLabel + '</span></label>' +
+      '<textarea id="crt-game-impression" name="impression" rows="3" maxlength="500" required ' +
+      'aria-describedby="crt-game-impression-help" placeholder="What did you notice, remember or connect?"></textarea>' +
+      '<p class="crt-game-impression-help" id="crt-game-impression-help">Up to 500 characters. This note stays in the game save; it is never uploaded or added to canonical Notes.</p>' +
+      '<div class="crt-game-impression-actions"><button type="submit">RECORD IMPRESSION</button></div>' +
+      '<p class="crt-game-impression-status" data-game-impression-status role="status" aria-live="polite"></p>' +
+      '</form>'
+    : '<p class="crt-game-muted">THIS GAME SAVE IS READ-ONLY BECAUSE IT WAS CREATED BY A NEWER VERSION. EXPORT IT BEFORE RESETTING TO RECORD NEW IMPRESSIONS.</p>';
   const returnLabel = notebookReturnMarkup ? "BACK TO NOTES ARCHIVE" : "BACK TO MACHINE DISPLAY";
   return '<main class="crt-game crt-game-panel"><div class="crt-game-kicker">MACHINE / FIELD NOTEBOOK</div>' +
-    '<h2>FIELD NOTEBOOK</h2><p class="crt-game-description">A game-local record of authored discoveries. Fictional game notes are not documentary archive records or purchase receipts.</p>' +
-    '<ul class="crt-game-list">' + list + '</ul>' +
-    '<p class="crt-game-muted">VISITOR-WRITTEN IMPRESSIONS ARE NOT AVAILABLE IN THE CURRENT ENGINE API; SEE WEB DEVELOPER HANDOFF.</p>' +
+    '<h2>FIELD NOTEBOOK</h2><p class="crt-game-description">A browser-local record of discoveries and visitor-written impressions. Your impressions are interpretive, not documentary archive records or purchase receipts.</p>' +
+    '<ul class="crt-game-list">' + list + '</ul>' + composer +
     '<button type="button" class="crt-game-back" data-game-notebook-return>' + returnLabel + '</button></main>';
 }
 
@@ -217,6 +230,7 @@ function renderStatus() {
 
 function renderGame(panel) {
   if (!engine || !screen) return;
+  currentPanel = panel || null;
   const data = snapshot();
   gameViewDisplayed = true;
   let html;
@@ -255,6 +269,7 @@ function enterGameMode() {
   }
   gameMode = true;
   notebookReturnMarkup = null;
+  notebookReturnPanel = null;
   notice = "FOLLOW RETURN TRACE / THE DISPLAY CHANGES INSIDE THE ORIGINAL JIHANKI CABINET.";
   renderGame();
   return true;
@@ -262,6 +277,7 @@ function enterGameMode() {
 
 function restoreGameDisplay(message) {
   notebookReturnMarkup = null;
+  notebookReturnPanel = null;
   if (!ensureMachineGameView()) return;
   if (message) notice = message;
   renderGame();
@@ -342,6 +358,7 @@ function ensureArchiveReturnControls() {
     return;
   }
   gameViewDisplayed = false;
+  currentPanel = null;
   addScreenReturnControl();
 }
 
@@ -422,12 +439,14 @@ if (screen) {
     if (openNotebook) {
       event.preventDefault(); event.stopImmediatePropagation();
       notebookReturnMarkup = screen.innerHTML;
+      notebookReturnPanel = currentPanel;
       renderGame("notebook");
       return;
     }
     if (panel) {
       event.preventDefault(); event.stopImmediatePropagation();
       notebookReturnMarkup = null;
+      notebookReturnPanel = null;
       renderGame(panel.dataset.gamePanel);
       return;
     }
@@ -440,10 +459,13 @@ if (screen) {
       event.preventDefault(); event.stopImmediatePropagation();
       if (notebookReturnMarkup) {
         const markup = notebookReturnMarkup;
+        const returnPanel = notebookReturnPanel;
         notebookReturnMarkup = null;
+        notebookReturnPanel = null;
         screen.innerHTML = markup;
         ensureArchiveReturnControls();
         gameViewDisplayed = Boolean(screen.querySelector(".crt-game"));
+        currentPanel = gameViewDisplayed ? returnPanel : null;
         if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.setState(gameViewDisplayed ? audioProfileForScene() : "browsing");
       } else restoreGameDisplay("RETURNED TO THE MACHINE DISPLAY.");
       return;
@@ -469,10 +491,37 @@ if (screen) {
       const result = engine.reset();
       if (result.accepted) {
         notebookReturnMarkup = null;
+        notebookReturnPanel = null;
         notice = "GAME SAVE RESET. THE CANONICAL ARCHIVE AND MACHINE TRANSACTIONS ARE UNCHANGED.";
-        renderGame();
+        renderGame(currentPanel);
       } else announce("RESET NOT AVAILABLE / " + String(result.reason || "UNKNOWN REASON"));
     }
+  }, true);
+
+  screen.addEventListener("submit", event => {
+    if (!gameMode || !gameViewDisplayed) return;
+    const form = event.target.closest("[data-game-impression-form]");
+    if (!form) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const input = form.querySelector('[name="impression"]');
+    const result = engine.recordImpression(input?.value || "");
+    if (!result.accepted) {
+      const message = result.reason === "empty-impression"
+        ? "WRITE A SHORT OBSERVATION FIRST."
+        : result.reason === "impression-too-long"
+          ? "KEEP THE FIELD IMPRESSION UNDER 500 CHARACTERS."
+          : result.reason === "save-from-newer-version-read-only"
+            ? "THIS SAVE IS READ-ONLY."
+            : "THE FIELD IMPRESSION COULD NOT BE RECORDED.";
+      const status = form.querySelector("[data-game-impression-status]");
+      if (status) status.textContent = message;
+      announce(message);
+      input?.focus();
+      return;
+    }
+    notice = result.result?.message || "FIELD IMPRESSION RECORDED.";
+    renderGame("notebook");
   }, true);
 
   screen.addEventListener("change", event => {
@@ -484,7 +533,8 @@ if (screen) {
       if (result.accepted) {
         notice = "GAME SAVE IMPORTED.";
         notebookReturnMarkup = null;
-        renderGame();
+        notebookReturnPanel = null;
+        renderGame(currentPanel);
       } else announce("IMPORT REJECTED / " + String(result.reason || "INVALID SAVE").toUpperCase());
     }).catch(() => announce("IMPORT FAILED / FILE COULD NOT BE READ."));
     input.value = "";
@@ -589,7 +639,7 @@ async function boot() {
     lastSnapshot = engine.getSnapshot();
     engine.subscribe(nextSnapshot => {
       lastSnapshot = nextSnapshot;
-      if (gameViewDisplayed) renderGame();
+      if (gameViewDisplayed) renderGame(currentPanel);
     });
   } catch (error) {
     announce("MACHINE-WORLD ENGINE UNAVAILABLE / " + String(error.message || error).toUpperCase());

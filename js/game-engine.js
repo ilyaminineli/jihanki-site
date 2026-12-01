@@ -322,6 +322,7 @@
     function addNote(targetState, data, events) {
       const note = stateApi.appendNotebook(targetState, data, now());
       if (note) events.push({ type: "notebook-entry", detail: { entryId: note.id, kind: note.kind } });
+      return note;
     }
 
     function completionActionId(quest) {
@@ -616,6 +617,28 @@
       });
     }
 
+    function recordImpression(value) {
+      const clean = text(value);
+      if (!clean) return failure("empty-impression");
+      if (clean.length > stateApi.NOTE_TEXT_LIMIT) return failure("impression-too-long");
+      return commit("impression-recorded", {}, (next, events) => {
+        const note = addNote(next, {
+          text: clean,
+          kind: "visitor-impression",
+          truthLayer: "interpretive",
+          sourceRecordIds: []
+        }, events);
+        if (!note) return { accepted: false, reason: "impression-not-recorded" };
+        return {
+          accepted: true,
+          result: {
+            entryId: note.id,
+            message: "Field impression recorded in this browser."
+          }
+        };
+      });
+    }
+
     function save() {
       if (readOnly) return failure("save-from-newer-version-read-only");
       const written = persist(state);
@@ -670,6 +693,7 @@
       collect: (objectId) => collectObject(objectId, null),
       useObject: (objectId, targetId) => useObject(objectId, targetId, null),
       performAction,
+      recordImpression,
       save,
       exportSave,
       importSave,

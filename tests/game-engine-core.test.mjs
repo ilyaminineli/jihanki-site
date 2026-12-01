@@ -113,7 +113,7 @@ test("the public API is exposed and creates an isolated initial state", async ()
   assert.equal(snapshot.machineDisplay.sceneId, "cabinet-forecourt");
   assert.equal(snapshot.machineDisplay.hotspots.length, 4);
   assert.equal(snapshot.machineDisplay.returnToStartAvailable, false);
-  for (const method of ["getSnapshot", "subscribe", "enterScene", "returnToStart", "inspect", "collect", "useObject", "performAction", "save", "exportSave", "importSave", "reset"]) {
+  for (const method of ["getSnapshot", "subscribe", "enterScene", "returnToStart", "inspect", "collect", "useObject", "performAction", "recordImpression", "save", "exportSave", "importSave", "reset"]) {
     assert.equal(typeof engine[method], "function", method);
   }
 });
@@ -302,4 +302,61 @@ test("action conditions and flag conditions are evaluated from state only", asyn
   assert.equal(engine.getSnapshot().questProgress["three-marks"].status, "ready");
   engine.performAction("compare-marks");
   assert.equal(engine.getSnapshot().questProgress["three-marks"].status, "complete");
+});
+
+test("visitor Field Impressions are bounded interpretive notes in the isolated game save", async () => {
+  const api = await loadApi();
+  const values = new Map([
+    ["jihanki.collection.v1", "archive-collection-untouched"],
+    ["jihanki.receipts.v1", "archive-receipts-untouched"],
+    ["jihanki.machine.v1", "machine-state-untouched"]
+  ]);
+  const storage = {
+    getItem(key) { return values.has(key) ? values.get(key) : null; },
+    setItem(key, value) { values.set(key, String(value)); },
+    removeItem(key) { values.delete(key); }
+  };
+  const engine = api.create({ ...definition(), storage });
+  const events = [];
+  engine.subscribe((_snapshot, event) => events.push(event));
+
+  assert.equal(engine.recordImpression("   ").reason, "empty-impression");
+  assert.equal(engine.recordImpression("x".repeat(501)).reason, "impression-too-long");
+  assert.equal(engine.getSnapshot().notebookEntries.length, 0);
+
+  const recorded = engine.recordImpression("  A quiet pause beside the return pipe.  ");
+  assert.equal(recorded.accepted, true);
+  assert.equal(recorded.result.message, "Field impression recorded in this browser.");
+  const entry = engine.getSnapshot().notebookEntries[0];
+  assert.equal(entry.kind, "visitor-impression");
+  assert.equal(entry.truthLayer, "interpretive");
+  assert.equal(entry.text, "A quiet pause beside the return pipe.");
+  assert.deepEqual(plain(entry.sourceRecordIds), []);
+  assert.ok(events.some(event => event.type === "impression-recorded"));
+  assert.ok(events.some(event => event.events.some(item => item.type === "notebook-entry")));
+  assert.deepEqual(plain(engine.getSnapshot().inventoryObjectIds), []);
+
+  const exactLimit = engine.recordImpression("z".repeat(500));
+  assert.equal(exactLimit.accepted, true);
+  assert.equal(engine.getSnapshot().notebookEntries[1].text.length, 500);
+
+  const reloaded = api.create({ ...definition(), storage });
+  assert.equal(reloaded.getSnapshot().notebookEntries.length, 2);
+  assert.equal(reloaded.getSnapshot().notebookEntries[0].text, "A quiet pause beside the return pipe.");
+  assert.equal(values.get("jihanki.collection.v1"), "archive-collection-untouched");
+  assert.equal(values.get("jihanki.receipts.v1"), "archive-receipts-untouched");
+  assert.equal(values.get("jihanki.machine.v1"), "machine-state-untouched");
+  assert.ok(values.has("jihanki.game-engine.save.v1"));
+});
+
+test("bounded notebook history uses unique IDs after its oldest entry rolls off", async () => {
+  const api = await loadApi();
+  const engine = api.create(definition());
+  for (let index = 0; index < 102; index += 1) {
+    assert.equal(engine.recordImpression("Observation " + index).accepted, true);
+  }
+  const entries = plain(engine.getSnapshot().notebookEntries);
+  assert.equal(entries.length, 100);
+  assert.equal(entries[0].text, "Observation 2");
+  assert.equal(new Set(entries.map(entry => entry.id)).size, 100);
 });

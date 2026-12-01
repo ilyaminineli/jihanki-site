@@ -19,8 +19,12 @@
   }
   function appendNotebook(state, entry, now) {
     if (!entry || typeof entry.text !== "string" || !entry.text.trim()) return null;
+    const lastSequence = state.notebookEntries.reduce((maximum, existing) => {
+      const match = /^game-note-(\\d+)$/.exec(String(existing?.id || ""));
+      return match ? Math.max(maximum, Number(match[1])) : maximum;
+    }, 0);
     const record = {
-      id: "game-note-" + String(state.notebookEntries.length + 1).padStart(3, "0"),
+      id: "game-note-" + String(lastSequence + 1).padStart(3, "0"),
       kind: String(entry.kind || "discovery"),
       truthLayer: TRUTH_LAYERS.includes(entry.truthLayer) ? entry.truthLayer : "interpretive",
       text: entry.text.trim().slice(0, NOTE_TEXT_LIMIT),

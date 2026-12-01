@@ -304,3 +304,77 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* Visitor-authored Field Impression composer — stays inside the existing CRT. */
+#screen-content .crt-game-impression-form {
+  display: grid;
+  gap: 5px;
+  margin: 4px 0 3px;
+  padding: 7px;
+  border: 1px solid rgba(190, 208, 181, .22);
+  background: rgba(0, 0, 0, .20);
+}
+#screen-content .crt-game-impression-form label {
+  display: grid;
+  gap: 2px;
+  color: rgba(221, 231, 214, .86);
+  font: 7px/1.35 var(--jhk-font-mono);
+  letter-spacing: .055em;
+}
+#screen-content .crt-game-impression-form label span,
+#screen-content .crt-game-impression-help {
+  color: rgba(193, 207, 186, .52);
+  font: 6px/1.4 var(--jhk-font-mono);
+  letter-spacing: .015em;
+}
+#screen-content .crt-game-impression-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 53px;
+  max-height: 90px;
+  padding: 6px;
+  border: 1px solid rgba(193, 211, 184, .28);
+  border-radius: 0;
+  background: rgba(3, 9, 5, .78);
+  color: #dce6d3;
+  font: 8px/1.45 var(--jhk-font-reading);
+  resize: vertical;
+}
+#screen-content .crt-game-impression-form textarea::placeholder {
+  color: rgba(193, 207, 186, .38);
+}
+#screen-content .crt-game-impression-form textarea:focus-visible {
+  border-color: rgba(213, 229, 200, .78);
+  outline: 2px solid rgba(213, 229, 200, .64);
+  outline-offset: 2px;
+}
+#screen-content .crt-game-impression-help {
+  margin: 0;
+}
+#screen-content .crt-game-impression-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+#screen-content .crt-game-impression-form button {
+  min-height: 27px;
+  padding: 5px 8px;
+  border: 1px solid rgba(193, 211, 184, .38);
+  background: rgba(14, 24, 16, .92);
+  color: #dce6d3;
+  font: 6px/1.2 var(--jhk-font-mono);
+  letter-spacing: .07em;
+}
+#screen-content .crt-game-impression-form button:focus-visible,
+#screen-content .crt-game-impression-form button:hover {
+  border-color: rgba(213, 229, 200, .8);
+  background: rgba(49, 67, 49, .82);
+  outline: 2px solid rgba(213, 229, 200, .64);
+  outline-offset: 2px;
+}
+#screen-content .crt-game-impression-status {
+  min-height: 0;
+  margin: 0;
+  color: rgba(222, 231, 215, .8);
+  font: 6px/1.4 var(--jhk-font-mono);
+}
