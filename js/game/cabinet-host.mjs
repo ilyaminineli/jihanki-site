@@ -7,6 +7,8 @@ const artifactClose = document.getElementById("artifact-close");
 const machineAnnouncer = document.getElementById("machine-announcer");
 const homeButton = document.getElementById("home-button");
 const pickupButton = document.getElementById("memory-button");
+const gameActionBank = document.getElementById("game-action-buttons");
+const gameActionButtons = Array.from(gameActionBank?.querySelectorAll("[data-game-control]") || []);
 
 let engine = null;
 let world = null;
@@ -17,14 +19,40 @@ let notice = "";
 let notebookReturnMarkup = null;
 let lastSnapshot = null;
 
+const GAME_ACTIONS_BY_SCENE = Object.freeze({
+  "cabinet-forecourt": [
+    { label: "FACE", hotspot: "cabinet-face" },
+    { label: "PHOTO", hotspot: "photo-two" },
+    { label: "LISTEN", hotspot: "forecourt-hum" },
+    { label: "SEAM", hotspot: "service-seam" },
+    { label: "WAIT", hotspot: "forecourt-wait" },
+    { label: "STATUS", panel: "status" },
+    { label: "POCKET", panel: "pocket" },
+    { label: "NOTEBOOK", panel: "notebook" }
+  ],
+  "machine-interior": [
+    { label: "RELAY", hotspot: "relay-plate" },
+    { label: "PIPE", hotspot: "return-pipe" },
+    { label: "USE SLIP", hotspot: "slip-slot" },
+    { label: "COOLING", hotspot: "cooling-switch" },
+    { label: "COMPARE", hotspot: "three-cut-marks" },
+    { label: "WAIT", hotspot: "channel-wait" },
+    { label: "POCKET", panel: "pocket" },
+    { label: "NOTEBOOK", panel: "notebook" }
+  ]
+});
+
 const screenObserver = new MutationObserver(() => {
-  if (!gameMode || !screen) return;
-  gameViewDisplayed = Boolean(screen.querySelector(".crt-game"));
-  if (!gameViewDisplayed) ensureArchiveReturnControls();
+  if (gameMode && screen) {
+    gameViewDisplayed = Boolean(screen.querySelector(".crt-game"));
+    if (!gameViewDisplayed) ensureArchiveReturnControls();
+  }
+  syncGameActionButtons();
 });
 const artifactObserver = new MutationObserver(() => {
   if (!artifact?.classList.contains("open")) currentRecordId = null;
   else ensureArtifactTraceAction();
+  syncGameActionButtons();
 });
 
 function escapeHTML(value) {
@@ -53,6 +81,32 @@ function currentScene() {
 
 function machineInMaintenance() {
   return Boolean(window.JIHANKI_MACHINE?.getState?.().maintenanceActive);
+}
+
+function syncGameActionButtons() {
+  if (!gameActionBank) return;
+  const display = lastSnapshot?.machineDisplay || (engine ? engine.getSnapshot().machineDisplay : null);
+  const actions = display ? GAME_ACTIONS_BY_SCENE[display.sceneId] : null;
+  const visible = Boolean(
+    engine && gameMode && gameViewDisplayed && actions &&
+    !machineInMaintenance() && !artifact?.classList.contains("open")
+  );
+  gameActionBank.hidden = !visible;
+  gameActionBank.setAttribute("aria-hidden", String(!visible));
+  gameActionButtons.forEach((button, index) => {
+    const action = actions?.[index];
+    const label = action?.label || "";
+    const text = button.querySelector("[data-game-action-label]");
+    if (text) text.textContent = label;
+    button.disabled = !visible || !action;
+    if (label) {
+      button.setAttribute("aria-label", "Game action button " + (index + 1) + ": " + label);
+      button.title = label;
+    } else {
+      button.removeAttribute("aria-label");
+      button.removeAttribute("title");
+    }
+  });
 }
 
 function recordById(id) {
@@ -171,6 +225,7 @@ function renderGame(panel) {
   else if (panel === "status") html = renderStatus();
   else html = renderScene();
   screen.innerHTML = html;
+  syncGameActionButtons();
   if (window.JIHANKI_AUDIO) {
     if (panel === "pocket" || panel === "notebook" || panel === "status") window.JIHANKI_AUDIO.setState("collection");
     else window.JIHANKI_AUDIO.setState(audioProfileForScene());
@@ -245,6 +300,9 @@ function performHotspot(spotId) {
     }
   }
   if (spot.action === "operate" && spot.flagId) {
+    // The shared audio contract gives an accepted machine operation one tactile
+    // button cue. Rejected actions and other hotspot types remain silent.
+    if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.sfx("button");
     const active = Boolean(snapshot().flags?.[spot.flagId]);
     notice = active ? (spot.onText || spot.response || "RELAY OPERATED.") :
       (spot.offText || spot.response || "RELAY RETURNED TO IDLE.");
@@ -321,6 +379,21 @@ if (artifact) {
   artifact.addEventListener("transitionend", () => {
     if (!artifact.classList.contains("open")) currentRecordId = null;
   });
+}
+
+if (gameActionBank) {
+  gameActionBank.addEventListener("click", event => {
+    const button = event.target.closest("[data-game-control]");
+    if (!button || button.disabled || !gameMode || !gameViewDisplayed ||
+        machineInMaintenance() || artifact?.classList.contains("open")) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const index = Number(button.dataset.gameControl) - 1;
+    const action = GAME_ACTIONS_BY_SCENE[snapshot().machineDisplay.sceneId]?.[index];
+    if (!action) return;
+    if (action.panel) renderGame(action.panel);
+    else if (action.hotspot) performHotspot(action.hotspot);
+  }, true);
 }
 
 if (screen) {
