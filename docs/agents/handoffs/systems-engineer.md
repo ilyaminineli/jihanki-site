@@ -6,6 +6,7 @@
 
 **Locked branch:** `game-design` only  
 **Branch HEAD inspected before this handoff update:** `c8ffa92f0d656bf4f0e39fe879899d092bfb373e` (`design: record final handoff commit reference`)  
+**Systems handoff content commit:** `efb25cc8eced7edc07785683fa48e8602943eea0` (this document refresh; the metadata follow-up records this exact SHA)  
 **Systems commit in this round:** `b718559b9e488c05a62a8d7c89d9cee50fb48085` — changed only the title of one Systems-owned engine test; no runtime behaviour or assertion was changed.  
 **Systems runtime / schema changes in this round:** none. The latest source SHAs are listed in §2 below and remained unchanged across the inspected concurrent integration commits.
 
