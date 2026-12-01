@@ -1,3 +1,68 @@
+## 0.6 Current shared-branch continuation — 2 December 2026
+
+**Role:** Game Designer. No role change.  
+**Registered task:** JH-DES-001 — Game Designer handoff and implementation-checklist reconciliation. **Work Board status: in-review.**  
+**Related feature IDs:** JH-FTR-002–JH-FTR-008, JH-FTR-013, JH-FTR-018.  
+**Locked repository/branch:** `ilyaminineli/jihanki-site` / `game-design` only.  
+**Latest shared remote HEAD inspected before this checkpoint:** `8a0089b1980296a553f95cf30950be09feaabe15`.  
+**Base HEAD immediately before this Game Designer documentation refresh:** `8a0089b1980296a553f95cf30950be09feaabe15`.  
+**Allowed paths:** `docs/design/CABINET_FORECOURT_GAME_DESIGN.md` and `docs/agents/handoffs/game-designer.md`. No other role's paths or coordinator-owned tracking were changed.  
+**Local checkout:** unavailable through this session. Reads and writes use the remote GitHub branch; no local `git status`, local test run or clean-working-tree claim is made.
+
+### Branch synchronization and concurrent changes preserved
+
+Since Game Designer commit `18b4505d1a7827d877b76fb4380a4a60fa49dfe2`, the branch added two Sound-owned documentation commits. The current HEAD `8a0089b` is two commits ahead of that design commit; the compare lists only:
+- `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md`
+- `docs/agents/handoffs/sound-designer.md`
+
+No Game Designer-owned file, runtime, authored world data or QA test source changed in those commits. The Sound handoff records the current sound cue contract, the owner-approval boundary and the outstanding real-browser audible/mute audition. Those contributions were preserved.
+
+The registered Work Board assignments remain unchanged: **JH-DES-001 is in-review; JH-DES-002 remains blocked by JH-OWN-001**. No new Game Designer task is registered, so this checkpoint continues JH-DES-001 rather than inventing a new task or expanding scope.
+
+### Binding architecture and owner-correction review
+
+Re-read `docs/project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md`, `docs/README.md`, the Work Board, Feature Registry, owner-correction index and the complete applicable **JH-UI-001 — Machine Mode, HOME Lifecycle and CRT Integration** brief.
+
+The project-owner contract remains binding: the original `index.html` JIHANKI cabinet is the only player-facing application. The cabinet remains the persistent frame; gameplay remains inside the existing CRT/screen. No standalone `game.html`, second shell, iframe, new browser destination or global PLAY launcher is part of the design.
+
+JH-UI-001 still records **C1 IN_PROGRESS, C2 IN_PROGRESS, C3 IN_PROGRESS, C4 IN_PROGRESS and C5 BLOCKED**. Its original ledger remains authoritative; this documentation refresh does not change any correction status. The main unresolved design-adjacent dependency is C4's public machine-owned dialog adapter/accepted compact-CRT alternative. The Web host must not access private `openSystemPanel()`, directly toggle `#artifact`, or create a duplicate modal.
+
+### Authored content / design-source reconciliation
+
+The current runtime uses the combined `data/game/world.json` (rather than the older prompt's three separate world/object/quest JSON filenames). I parsed the current file and confirmed that the design still aligns with it:
+
+- Two fictional scenes: `cabinet-forecourt` and `machine-interior` (presented as Return Channel).
+- Thirteen stable hotspots across those two scenes.
+- Two fictional objects: `obj-carbon-slip` and `obj-return-rubbing`; neither invents a canonical archive source record.
+- One optional quest, `quest-three-marks`, with exactly three conditions: collect `obj-carbon-slip`, inspect `relay-plate`, and select Listen at `return-pipe`.
+- The canonical contextual documentary anchor remains `photo-02`.
+- HOME exits game mode to ordinary JIHANKI home without clearing the game save; BACK TO TRACE restores the game view after archive browsing; `channel-return` is a separate in-world transition to Forecourt.
+
+The `sound-heard` condition records the authored Listen interaction. It must not be documented as proof that the visitor actually heard audible output. The Sound handoff confirms that written information remains available and mute/blocked sound must not block progression.
+
+No content or runtime change was necessary. The existing two-scene/three-condition slice remains frozen pending owner decisions and acceptance; no new scene, object, quest, progression gate, archive fact or UI feature was added.
+
+### Exact-HEAD automated verification
+
+- QA baseline **#182 / run ID `46747680592`**, exact HEAD `8a0089b1980296a553f95cf30950be09feaabe15`: **90 passed, 0 failed, 0 skipped, 0 TODO**. The Actions log confirms `node --test tests/*.test.mjs` on Node.js 22.
+- Archive/reference validator **#1422 / run ID `46747680280`**, same exact HEAD: all stages passed. Logs confirm game validation, interface validation, archive integrity for **361 runtime records** and current media manifest of **341 assets**.
+- These are GitHub Actions results, not local test execution or browser/device acceptance. No browser screenshot/session, touch-device, keyboard traversal, screen-reader, contrast, audible playback or unfamiliar-player test was performed by Game Design.
+
+### Cross-role status / handoff
+
+- **QA:** its tests and latest QA-owned artefacts remain outside Game Designer ownership. The latest exact-HEAD suite and archive validator are green (#182/#1422). No QA file was changed.
+- **Sound:** the shared cue mapping is documented and exact-head CI is green. Real-browser playback, sound balance, shared mute persistence and one-shot mute-tail audition remain outstanding. No Sound file was changed.
+- **Web / Systems:** C4 still depends on a public machine-owned dialog adapter or explicit accepted compact-CRT decision, with close/return/focus contract. No implementation path was duplicated by Game Design.
+- **Integration Coordinator:** Work Board and Feature Registry remain coordinator-owned and still contain older QA evidence references (#171/#1411). The Coordinator should align the audited HEAD and exact QA/archive evidence to `8a0089b` / #182 / #1422. No shared tracker was edited.
+- **Project owner:** JH-OWN-001 must explicitly include or defer the existing Field Impression composer. Its presence in the host and game-save API is not approval. JH-DES-002 remains blocked; the composer must stay optional and non-blocking, outside Three Marks, progression and canonical archive data.
+- **Owner acceptance:** real-browser/device testing for C1–C5 remains open. No item is SOLVED or DEFERRED.
+
+### Continuation boundary
+
+Continue only JH-DES-001 in the two Game Designer-owned paths unless the Integration Coordinator registers another task. Do not modify `data/game/world.json` or other role-owned files under this documentation-only task. Preserve all stable IDs, truth layers, scene routes and the single-cabinet architecture. Do not mark owner corrections solved from documentation or CI alone.
+
+---
+
 ## 0.5 Continuation checkpoint — 2 December 2026
 
 **Role:** Game Designer  
