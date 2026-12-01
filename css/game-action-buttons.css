@@ -31,7 +31,7 @@
     border: 1px solid var(--jhk-color-gray-255-a-2200);
     border-radius: 50%;
     background:
-        radial-gradient(circle at 34% 27%, var(--jhk-color-gray-255-a-0900), var(--jhk-color-gray-3-a-8800) 72%);
+        radial-gradient(circle at 34% 27%, var(--jhk-color-gray-255-a-0900), var(--jhk-color-gray-0-a-8800) 72%);
     color: var(--jhk-color-gray-235-a-8400);
     font-family: var(--jhk-font-mono);
     font-size: 6.5px;
