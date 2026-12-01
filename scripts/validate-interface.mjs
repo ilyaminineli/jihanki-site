@@ -279,8 +279,12 @@ if (!artifactWindow.includes("100dvh") || !artifactWindow.includes("overscroll-b
   issues.push("Artifact viewer must remain bounded by the dynamic viewport and contain its scroll.");
 }
 if (/max-height:\s*9[24]vh/.test(artifactCss)) issues.push("Artifact viewer must not rely on legacy fixed vh sizing on mobile.");
-if (!index.includes('id="artifact-width-toggle"') || !index.includes('aria-pressed="false" hidden')) {
-  issues.push("Wide View must stay hidden until the desktop breakpoint has been checked.");
+if (!index.includes('id="artifact-width-toggle"') || !index.includes('aria-pressed="false">WIDE VIEW')) {
+  issues.push("Wide View must start unpressed and expose its accessible control label.");
+}
+if (!artifactCss.includes("@media (max-width: 760px)") ||
+    !artifactCss.includes("#artifact-width-toggle { display: none; }")) {
+  issues.push("Wide View must be hidden by the narrow-screen stylesheet before the machine controller runs.");
 }
 if (!machine.includes('window.matchMedia("(min-width: 761px)")') ||
     !machine.includes("artifactWidthToggle.hidden = !desktopArtifactMedia.matches")) {
