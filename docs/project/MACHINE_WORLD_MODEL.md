@@ -192,6 +192,58 @@ Do not implement all four at once. Prototype them individually, test on a phone,
 These questions can guide prototypes. They do not need to be answered all at once.
 
 
+## 10. Archive and game are one system
+
+The archive is not an external catalogue that the visitor leaves the game to browse. It is the machine-world's documentary substance and the central content system of the art game. Exploration is the experiential structure through which visitors encounter that material; archive browsing, reading, listening, searching and collecting are already forms of play.
+
+A visitor may enter through the Memory Map, a physical selector, Search, Chronology, a receipt, a collection item, a sound recording, a memory trace or a contextual relationship. These are not separate products or modes of engagement. They are different entry points into the same system.
+
+### 10.1 Existing system responsibilities
+
+| System | Place in the machine-world |
+| --- | --- |
+| Memory Map | Real-world geography, place-based entry and spatial orientation |
+| Chronology | Actual temporal structure of events, visits and works |
+| Search | Direct retrieval of machine contents |
+| Archive selectors | Tactile category access to canonical records |
+| Artifact viewer | Inspection of source material, long-form documents, media and provenance |
+| Relationships / Memory Archaeology | Evidence-aware connections and authored transitions |
+| Collection / Museum | Visitor's chosen shelf and curated ways of revisiting source records |
+| Game Pocket | Objects and fragments used by investigations; separate from archive collection |
+| Receipts | Trace of machine operations and meaningful encounters |
+| Events / visit trail | Visitor-local sequence of encounters and returns |
+| Memory Traces | Authored paths through existing records when supported by their relationships |
+| Field Impressions / notebook | Personal interpretive response, clearly attributed to the visitor |
+| Sound Lab | Instrument for exploring and recombining field-recording families |
+| Archive Listening | Listening catalogue for composed musical works |
+| Maintenance | Deeper operational view of the same machine |
+| Personality / Quiet Signals / Anomalies | Restrained machine response to authored, meaningful conditions |
+
+No subsystem should be duplicated simply to make it feel more game-like. Its existing owner remains authoritative; gameplay should coordinate and enrich it.
+
+### 10.2 The record encounter loop
+
+One canonical archive record may be encountered through a scene, selector, map pin, chronology entry, search result, receipt, collection or relationship. Each route resolves to the same stable record ID and existing artifact viewer.
+
+From that record, the visitor may inspect its source, read its context, listen, follow a verified relationship, compare it with another item, collect it, preserve a receipt, use it as evidence in an investigation or add a personal note. Not every record needs every affordance. The purpose is to keep the archive materially present inside play rather than reduce it to background texture.
+
+### 10.3 Separation of data, unity of experience
+
+Keep the data domains distinct while presenting them as one world:
+
+- Authored archive data and source media are canonical and immutable during visitor play.
+- Documentary provenance, testimony, recollection, interpretation and fiction retain explicit distinctions.
+- Game progression, fictional objects, quest flags and scene state remain in the game-state namespace.
+- Archive Collection and receipts retain their existing storage and transaction responsibilities.
+- Visitor path history and notebook entries remain local and resettable.
+- Map coordinates and chronology represent real evidence; machine geography and authored scene order are interpretive presentation structures.
+
+The visitor should feel one coherent experience; the implementation should preserve clean ownership, stable IDs and reliable recovery.
+
+### 10.4 Unity test
+
+A new room, scene or mechanic is integrated only when it can identify its archive material, reuse the correct existing subsystem, preserve return context, maintain truth/provenance and create a meaningful action beyond a decorative link. If it duplicates Search, map, chronology, artifact viewing, Collection, receipts, listening or maintenance, revise the design instead.
+
 ## Owner-correction briefs — current owner decisions and verification
 
 Before using this document as the basis for a new task, implementation, design revision or QA pass, read the [Owner-Correction Briefs index](../implementation/owner-correction-briefs/README.md) and inspect every relevant brief. These briefs collect explicit owner findings from review of the integrated application, including bugs, incorrect UI/design, confusing interactions and implementation suggestions. A relevant brief supersedes conflicting older instructions or assumptions in this document. Record related brief/item IDs in the task and handoff. Track resolution in the original brief; mark an item SOLVED only after the requested change is actually implemented and verified at an exact commit SHA. For UI/interaction changes, include representative real-browser/device evidence. Do not mark a defect solved from documentation edits or automated tests alone.
