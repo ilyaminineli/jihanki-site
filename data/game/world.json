@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "jihanki-cabinet-forecourt",
   "title": "Cabinet Forecourt — CRT Trace",
-  "description": "An optional fictional machine-world trace entered from the canonical archive record photo-02 and rendered entirely inside the original JIHANKI CRT. The cabinet remains the persistent world and interface.",
+  "description": "An optional fictional machine-world trace reached through the canonical PHOTO archive and rendered entirely inside the original JIHANKI CRT. The physical cabinet remains the persistent world and interface.",
   "startingSceneId": "cabinet-forecourt",
   "archiveRecordIds": [
     "photo-02"
@@ -20,7 +20,7 @@
       "truthLayer": "fictional",
       "environment": "crt-forecourt",
       "description": "The CRT presents a quiet roadside signal connected by an authored trace to the documentary archive. This is a fictional display state inside the original JIHANKI machine. The physical cabinet remains visible around the screen; it is not redrawn inside the CRT or replaced by another interface.",
-      "orientation": "In Forecourt game mode, the eight physical selectors become FACE, PHOTO, LISTEN, SEAM, WAIT, STATUS, POCKET and NOTEBOOK in their original positions. PHOTO opens the canonical photo-02 record and its FOLLOW RETURN TRACE action resumes this CRT scene. MEMORY / PICK UP retrieves the waiting Carbon Slip. HOME exits game mode to ordinary JIHANKI home/archive and preserves the game save.",
+      "orientation": "The eight physical selectors retain their original archive labels and categories while the game is active. PHOTO opens the canonical photo-02 record; FOLLOW RETURN TRACE in that record viewer enters or resumes this Forecourt CRT state. The Carbon Slip waits behind the physical pickup shutter. HOME returns the game display to the stable Forecourt state and preserves progress.",
       "entryConditions": [],
       "exits": [
         "machine-interior"
@@ -99,7 +99,7 @@
       "truthLayer": "fictional",
       "environment": "crt-return-channel",
       "description": "The CRT presents a compact diagram of an internal return path: a relay plate, a pipe and a paper slot. This is a fictional view into the machine's internal geography, not a separate walkable room or a second game application. The physical cabinet remains the frame.",
-      "orientation": "In Return Channel, the eight physical selectors become RELAY, PIPE, USE SLIP, COOLING, COMPARE, WAIT, POCKET and NOTEBOOK in their original positions. MEMORY / PICK UP opens the game Pocket here. HOME first returns the CRT to Cabinet Forecourt without clearing progress; pressing HOME again exits game mode to ordinary JIHANKI home/archive.",
+      "orientation": "The eight physical selectors continue to open their original archive categories inside the same cabinet; BACK TO TRACE restores this scene afterwards. Use labelled CRT hotspots to inspect the relay, read the return-pipe listening clue, seat the slip or compare the marks. MEMORY / PICK UP opens the game Pocket in Return Channel. HOME returns the CRT to stable Forecourt without clearing game progress.",
       "entryConditions": [],
       "exits": [
         "cabinet-forecourt"
