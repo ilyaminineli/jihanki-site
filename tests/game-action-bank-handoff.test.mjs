@@ -319,6 +319,30 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.match(saveTools, /data-game-reset/);
   assert.match(saveTools, /role="status" aria-live="polite"/);
 
+  // Successful import/reset closes the machine-owned dialog, replaces the
+  // Save / Status panel DOM, then focuses the equivalent fresh dialog opener.
+  const refreshStart = host.indexOf("function refreshSaveToolsPanelAndFocus()");
+  const refreshEnd = host.indexOf("function resetGameSave()", refreshStart);
+  const refresh = host.slice(refreshStart, refreshEnd);
+  assert.ok(refreshStart >= 0 && refreshEnd > refreshStart,
+    "save tools refresh helper must exist before reset/import handlers");
+  assert.match(refresh, /const panel = currentPanel \|\| "status"/);
+  assert.match(refresh, /renderGame\(panel\)/,
+    "the current CRT panel must be restored after the dialog closes");
+  assert.match(refresh, /screen\?\.querySelector\(['"]\[data-game-dialog="save-tools"\]['"]\)/,
+    "the replaced Save / Status dialog opener must be queried from the new panel");
+  assert.match(refresh, /nextOpener\?\.focus\?\.\(\)/,
+    "focus must move to the equivalent fresh opener after panel re-render");
+  const resetStart = host.indexOf("function resetGameSave()");
+  const importStart = host.indexOf("async function importGameSaveFile(", resetStart);
+  const resetHandler = host.slice(resetStart, importStart);
+  const importEnd = host.indexOf("function renderStatus()", importStart);
+  const importHandler = host.slice(importStart, importEnd);
+  assert.match(resetHandler, /closeGameDialog\?\.\(["']game-save-tools["']\)[\s\S]*?refreshSaveToolsPanelAndFocus\(\)/,
+    "confirmed reset must close the machine dialog before refreshing/focusing the panel");
+  assert.match(importHandler, /closeGameDialog\?\.\(["']game-save-tools["']\)[\s\S]*?refreshSaveToolsPanelAndFocus\(\)/,
+    "successful import must close the machine dialog before refreshing/focusing the panel");
+
   assert.match(host, /function openMachineGameDialog[\s\S]*?window\.JIHANKI_MACHINE\?\.openGameDialog\?\.\(\{/,
     "the host must use the public machine-owned dialog API");
   assert.match(host, /const dialogs = \{[\s\S]*?"pocket-details"[\s\S]*?"notebook-history"[\s\S]*?"save-tools"/,
