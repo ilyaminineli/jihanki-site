@@ -550,22 +550,40 @@ if (artifactContent) {
   }, true);
 }
 
+function exitGameModeFromHost(source) {
+  const result = window.JIHANKI_MACHINE?.exitGameMode?.();
+  if (!result?.accepted) {
+    const reason = String(result?.reason || "machine-transition-unavailable");
+    const message = reason === "transaction-busy"
+      ? source + " TEMPORARILY UNAVAILABLE / FINISH OR CANCEL THE PENDING ARCHIVE TRANSACTION FIRST."
+      : source + " EXIT FAILED / " + reason.replace(/-/g, " ").toUpperCase();
+    announce(message);
+    return false;
+  }
+
+  // The machine owns the normal-home renderer and the EXIT_GAME_MODE transition.
+  // Only clear transient game-host presentation state; the engine save remains intact.
+  gameMode = false;
+  gameViewDisplayed = false;
+  currentRecordId = null;
+  currentPanel = null;
+  notebookReturnMarkup = null;
+  notebookReturnPanel = null;
+  if (window.JIHANKI_AUDIO) {
+    window.JIHANKI_AUDIO.sfx("home");
+    window.JIHANKI_AUDIO.setState("idle");
+  }
+  syncGameActionButtons();
+  announce("GAME MODE CLOSED / RETURNED TO JIHANKI HOME. GAME PROGRESS IS PRESERVED.");
+  return true;
+}
+
 if (homeButton) {
   homeButton.addEventListener("click", event => {
     if (!gameMode || machineInMaintenance()) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    if (artifact?.classList.contains("open")) artifactClose?.click();
-    const result = engine.returnToStart();
-    if (result.accepted && ensureMachineGameView()) {
-      notice = "HOME / RETURNED TO THE STABLE CABINET FORECOURT. GAME PROGRESS IS PRESERVED.";
-      if (window.JIHANKI_AUDIO) {
-        window.JIHANKI_AUDIO.sfx("home");
-        window.JIHANKI_AUDIO.setState("idle");
-      }
-      notebookReturnMarkup = null;
-      renderGame();
-    } else announce("HOME RETURN FAILED / " + String(result.reason || "UNKNOWN REASON"));
+    exitGameModeFromHost("HOME");
   }, true);
 }
 
@@ -616,15 +634,11 @@ if (pickupButton) {
 
 document.addEventListener("keydown", event => {
   if (!gameMode || event.ctrlKey || event.metaKey || event.altKey) return;
-  if (event.key === "Escape" && gameViewDisplayed && !machineInMaintenance()) {
+  if (event.key === "Escape" && gameViewDisplayed &&
+      !artifact?.classList.contains("open") && !machineInMaintenance()) {
     event.preventDefault();
     event.stopImmediatePropagation();
-    const result = engine.returnToStart();
-    if (result.accepted && ensureMachineGameView()) {
-      notice = "RETURNED TO THE STABLE CABINET FORECOURT.";
-      if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.setState("idle");
-      renderGame();
-    }
+    exitGameModeFromHost("ESCAPE");
   }
 }, true);
 
