@@ -157,6 +157,19 @@ node scripts/build-media-manifest.mjs --check
 
 The repository workflow runs the existing checks plus game-world validation and the Node test suite. Record CI's actual result before treating the integration as verified.
 
+### Verified CI results — commit `02cd098`
+
+GitHub Actions completed successfully for both the branch push and the existing pull-request event:
+
+- [Archive and reference integrity — push](https://github.com/ilyaminineli/jihanki-site/actions/runs/46654584907) — passed.
+- [Archive and reference integrity — pull request](https://github.com/ilyaminineli/jihanki-site/actions/runs/46654594299) — passed.
+- [Browser-state and archive regression tests — push](https://github.com/ilyaminineli/jihanki-site/actions/runs/46654584913) — passed, **32/32 tests**.
+- [Browser-state and archive regression tests — pull request](https://github.com/ilyaminineli/jihanki-site/actions/runs/46654594285) — passed.
+
+The archive workflow ran the JavaScript syntax checks, `scripts/validate-game.mjs`, the dedicated game test file (**14/14 passed**), the existing interface/shell geometry validator, archive/relationship/local-path validation (**361 runtime records**), and the media-manifest check (**341 assets; current**). The interface validation reported success, including the existing 904×1656 shell geometry.
+
+These are repository/Node/structure and state-logic results. They are **not** a real-browser or device playtest. No screenshot was captured, and the 5–10-minute experience target has not yet been timed with an unfamiliar visitor. The supplied collaborator playtest guide remains the next validation step. The branch is not deployed.
+
 ## 7. Local playtest and collaborator handoff
 
 For an unfamiliar-player session, use the separately maintained [Cabinet Forecourt Collaborator Playtest Guide](./CABINET_FORECOURT_PLAYTEST_GUIDE.md). It is intentionally a test protocol rather than a walkthrough: do not tell the participant the discovery conditions or which hotspots to choose.
