@@ -1,4 +1,70 @@
-# QA Engineer — Final Handoff
+# QA Engineer — Current Handoff
+
+**Current status:** JH-QA-002 implemented and committed; JH-QA-001 remains **owner-test-needed / environment-blocked**. This is not a release sign-off.
+**Repository:** `ilyaminineli/jihanki-site`
+**Locked branch:** `game-design` only
+**Starting HEAD for this QA work:** `17d68c26de2f6939cee038913d96bfb8a6d4dc58`
+**JH-QA-002 commits:** `3c4fe3f3d9de8a99c083e0b18485d96c7a1a6905` (replace legacy paths) and `005d6724c2e3d243a48192b6630d35d6ba3bc7c8` (deduplicate to one glob per event)
+**Latest inspected HEAD before this handoff update:** `9a44601dbe87ef79fdb131be41d7e90dd236ff04`
+**Canonical player-facing application:** `index.html`; gameplay CRT: `#screen-content`
+**Local checkout:** unavailable; only remote GitHub inspection and explicitly branch-targeted file updates were possible.
+**PR context:** PR #18 is reported by the current repository connector as closed and unmerged, with a head branch other than `game-design`. The older Work Board and previous handoff still say open/draft; that shared-board discrepancy belongs to the Integration Coordinator.
+
+## Current session — 1 December 2026
+
+### Assigned work and outcome
+
+- **JH-QA-002 — workflow documentation path filters: IMPLEMENTED.** Updated `.github/workflows/qa-baseline.yml` on `game-design`. Replaced the three obsolete flat paths (`docs/CABINET_FORECOURT_GAME_DESIGN.md`, `docs/JIHANKI_GAME_ENGINE_INTEGRATION.md`, `docs/CABINET_FORECOURT_SOUND_DESIGN.md`) with one `docs/**` glob for the `push` event and one for `pull_request`. Existing branch filters and non-documentation paths were preserved. The workflow still runs `node --test tests/*.test.mjs` on Node.js 22.
+- Remote re-fetch verification at commit `005d6724c2e3d243a48192b6630d35d6ba3bc7c8`: exactly two `docs/**` entries (one per event), no obsolete flat paths, and the branch ref equalled that commit before subsequent Sound Designer updates.
+- **JH-QA-001 — current-head automation and integrated browser/device QA: NOT COMPLETE.** The previous 82/82 result belongs to run #93 on `af3b46a614ac9ac678dbfa15b7cc59f897268c35`, not the current head. No test command was executable in this environment because there is no local checkout. The GitHub connector returned no combined status checks and no push-triggered workflow-run details for the QA workflow commit; therefore the workflow's execution/result is unverified. No browser, mobile device, screen-reader or audio-playback session was available.
+
+### Current-head changes reviewed
+
+- `1bcb2883d379c47645654a1a378e323ce30c474b` — Web Developer changed game-mode HOME/Escape handling to call the machine-owned `JIHANKI_MACHINE.exitGameMode()`, keep the game save, respect transaction rejection and hand normal-home rendering back to the machine.
+- `a16c40d77d9a5bd3a430b1be40f3c30af8094675` — added QA interaction-harness cases for maintenance ownership, pending-transaction rejection, accepted HOME exit, action-bank hiding, preserved save, contextual re-entry and Escape.
+- `17d68c26de2f6939cee038913d96bfb8a6d4dc58` — corrected regular-expression assertions in `tests/machine-host-architecture.test.mjs`.
+- `0eda845286b255b5f7c38c7bdc7cc29168cf9f28` and `9a44601dbe87ef79fdb131be41d7e90dd236ff04` — Sound Designer mapped accepted flagged machine-operation and updated the sound-design handoff to the machine-owned HOME lifecycle. This closes the previously reported source/document mismatch at the sound-map and handoff level; audible playback remains unverified.
+- These commits were inspected remotely. Their tests were **not run** during this session.
+
+### Owner-correction research
+
+Reviewed `docs/implementation/owner-correction-briefs/README.md` and the only indexed relevant brief: **JH-UI-001 — Machine Mode, HOME Lifecycle and CRT Integration**.
+
+- Applicable corrections for the integrated HOME/CRT regression scope: C1–C5.
+- The brief's ledger last showed **C1–C4 OPEN** and **C5 BLOCKED**. The Web Developer's C1 source change and new QA assertions are visible in the commits above, but there is no current execution/browser evidence in this session and the original ledger has not been changed. Do not mark C1 or the brief SOLVED from source inspection alone.
+- JH-QA-002 is workflow-only; no owner-correction brief applies to that file-path trigger change.
+- No other relevant owner-correction brief was listed in the index at this snapshot.
+
+### Branch and ownership record
+
+- All remote writes in this session explicitly targeted `game-design`. No write was made to `main` or another branch; no branch was created; no force-push, reset, merge, deployment or history rewrite was performed.
+- QA-owned paths changed in this session: `.github/workflows/qa-baseline.yml` and this handoff only.
+- Work Board, Feature Registry, owner-correction ledger, Web runtime, Systems engine, Game Designer content, Sound files, archive records and media were not edited.
+- Remote branch state was checked immediately before the workflow and handoff updates. A local `git status` was impossible, so no claim is made about a local working tree.
+- The repository default branch remains `main`; the locked write branch remains `game-design`. The branch is divergent from `main`; do not merge or retarget as part of QA.
+
+### Commands and verification
+
+- **Commands run locally:** none; no local repository checkout was available.
+- **Remote checks:** fetched the exact branch files and commits; compared the branch ref before writes; verified the workflow file after commit; confirmed the branch ref equalled `005d6724c2e3d243a48192b6630d35d6ba3bc7c8` before the subsequent Sound Designer updates.
+- **Tests actually run in this session:** none.
+- **CI result:** unavailable/unverified. An empty connector status response is not a passing result.
+- **Browser/device evidence:** none.
+
+### Dependencies and next work
+
+1. Re-run `node --test tests/*.test.mjs` and the repository's game/archive validators on a checkout of the latest `game-design` HEAD; record exact run URL, SHA and counts.
+2. Complete the JH-UI-005 integrated QA task only after Web Developer tasks JH-UI-001–004 are integrated; test HOME vs BACK TO TRACE, transaction and maintenance guards, save preservation/re-entry, the CRT, both physical button banks, archive regressions, keyboard, touch, representative desktop/mobile viewports and audio.
+3. Obtain real browser/device and screen-reader evidence. Do not infer visual or physical usability from static assertions.
+4. Preserve the existing JIHANKI machine as the sole player-facing application. All game views remain in the original cabinet/CRT.
+5. Leave the stale Work Board / PR #18 reconciliation to the Integration Coordinator; do not edit the shared board or registry.
+6. Retain Field Impression scope as a cross-role question for the Systems Engineer, Game Designer and project owner. The prior machine-operated sound cue mismatch was reconciled in `0eda845...` / `9a44601...`; audible playback and mute-tail behaviour remain unverified.
+
+**Continuation rule:** Use this current section as the active snapshot. The previous handoff is retained below as historical evidence only; its branch-head and PR-state metadata are superseded.
+
+---
+
+## Previous handoff snapshot — historical reference (superseded by this current status)
 
 **Status:** **READY WITH KNOWN LIMITATIONS**  
 **Branch:** `game-design`  
