@@ -3742,16 +3742,22 @@ const ARCHIVE = {
         ]
       }
     },
-        {
-      "id": "photo-217",
-      "title": "Spillway near the Kawaguchiko ropeway",
-      "date": "2026",
-      "type": "image",
-      "category": "photo",
-      "group": "Kawaguchiko / ropeway-side water infrastructure",
-      "file": "media/photo/photos_from_japan/addition_5/addition_5 (15).jpg",
-      "description": "A small spillway or water channel near the Kawaguchiko ropeway. Julia remembers visiting in the rain when the ascent was closed and photographing water flowing through an ordinary chain-link mesh fence. They returned on another day and managed to go up. The exact spot beside the ropeway is not identified."
-    },
+                {
+          "id": "photo-217",
+          "title": "Spillway near the Kawaguchiko ropeway",
+          "date": "2026",
+          "type": "image",
+          "category": "photo",
+          "group": "Kawaguchiko / ropeway-side water infrastructure",
+          "file": "media/photo/photos_from_japan/addition_5/addition_5 (15).jpg",
+          "description": "A small spillway or water channel near the Kawaguchiko ropeway. Julia remembers visiting in the rain when the ascent was closed and photographing water flowing through an ordinary chain-link mesh fence. They returned on another day and managed to go up. The exact spot beside the ropeway is not identified.",
+          "metadata": {
+            "locations": [
+              "Kawaguchiko",
+              "Yamanashi"
+            ]
+          }
+        },
     {
       "id": "photo-218",
       "title": "Spider on an interior wall",
