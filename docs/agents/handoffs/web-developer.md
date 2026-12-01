@@ -529,3 +529,76 @@ After updating to v63, perform a hard reload. If the old shell remains cached, u
 The Web Developer contribution is **READY WITH KNOWN LIMITATIONS** for the project owner's independent manual playtest. The original cabinet remains the host; the second physical button bank is implemented at the supplied measured coordinates and mapped to the existing engine; archive controls and game save boundaries remain separate.
 
 The owner should begin with the local server instructions, test the two button label sets, then perform the archive/COIN/HOME/pickup and save-isolation checks. Overall project acceptance remains with the project owner after QA's fresh automated run and real-browser/device playtesting.
+
+
+---
+
+## Remote reconstruction refresh — 2 December 2026
+
+**Task:** JH-WEB-001 — Cabinet host and game-action controls  
+**Role:** Web Developer  
+**Inspected base HEAD:** `47c19329d2b7c0976212183c38f7f2c841409b2d` on locked branch `game-design`  
+**Previous Web runtime commits:** host `e1c622a3d6c5d1bfeb7c7a1332b13ccd083ad291`; CRT stylesheet `80ea6391e1edec150fb6e8aa514395c7de10f6b9`  
+**Web runtime paths changed in this session:** none  
+**Local checkout:** unavailable. The active sandbox contains no repository checkout; `git ls-remote --heads https://github.com/ilyaminineli/jihanki-site.git game-design` failed with `Could not resolve host: github.com`. Repository inspection and this handoff write use the connected GitHub API only. No local `git status`, local test run, browser session or clean-working-tree claim is made.
+
+### 1. Mandatory task and correction review
+
+Re-read `docs/README.md`, `docs/agents/WORK_BOARD.md`, `docs/agents/FEATURE_REGISTRY.md`, the owner-correction index and its full applicable brief, the Machine Integration Contract, Agent Delegation Guide, required project/design specifications and current Web/Systems handoffs.
+
+- Registered task: **JH-WEB-001**.
+- Feature scope: **JH-FTR-001–012 and JH-FTR-017**.
+- Allowed Web paths: active cabinet host/renderer, `index.html` script/style integration, game presentation styles, service-worker shell integration, and this role handoff. Shared Work Board, Feature Registry, cross-agent reports, other role handoffs, game-engine logic, machine-controller API and QA-owned tests/reports remain outside Web write scope.
+- Reviewed `docs/implementation/owner-correction-briefs/`. Its index lists one applicable brief: **JH-UI-001 — Machine Mode, HOME Lifecycle and CRT Integration**. Relevant items are C1–C4; C5 is the integrated acceptance gate.
+- Current correction states remain: C1 **IN_PROGRESS**, C2 **IN_PROGRESS**, C3 **IN_PROGRESS**, C4 **IN_PROGRESS**, C5 **BLOCKED**. No item is SOLVED or DEFERRED. The original brief remains the only detailed correction ledger.
+- No separate task-brief file for JH-WEB-001 appears in the current repository tree; its registered Work Board row is the operative task record. Do not create a parallel task brief or change coordinator-owned tracking files here.
+
+### 2. Repository reconstruction
+
+- The remote branch exists and is named exactly `game-design`; repository permissions include push. The branch is not protected.
+- Initial inspected HEAD: `595e906ab33365f901181ec77fb2eb8b9714b76c`.
+- Before the handoff write, the branch advanced to `47c19329d2b7c0976212183c38f7f2c841409b2d`. Its new commit `qa: assert accepted operation cue dispatch` changes only QA-owned `tests/soundscape-handoff.test.mjs`; it does not modify Web paths. This commit was inspected and preserved.
+- Previous Web handoff commit `8f317d4231106e354a5c0a76a8bb9e93feca6e30` to `595e906ab33365f901181ec77fb2eb8b9714b76c`: four commits ahead, zero behind; all documentation-only.
+- QA/archive on `595e906ab33365f901181ec77fb2eb8b9714b76c`: QA run **46744218878** passed **89/89**; archive run **46744218640** passed all workflow stages.
+- New exact-HEAD QA run on `47c19329d2b7c0976212183c38f7f2c841409b2d`: run **46745884577** failed **1 of 90** tests (89 passed, 1 failed). The new test `cabinet host emits exactly one button cue only for accepted flagged operate hotspots` fails at `tests/soundscape-handoff.test.mjs:213` with `the active cabinet host must retain the production performHotspot() boundary`. The test searches for `"\\nfunction addScreenReturnControl()"` (literal backslash+n) instead of an actual newline. Source inspection confirms `function performHotspot(spotId) {` exists in Web-owned `js/game/cabinet-host.mjs`, followed by `function addScreenReturnControl() {`. This is a QA-owned test-fixture/extraction defect; no QA file was edited by Web.
+- New exact-HEAD archive validation run **46745884605** passed. JavaScript syntax, game-world/state tests, interface hierarchy/shell geometry, archive/relationship/local-asset validation and media-manifest validation all completed successfully.
+- No open PR was returned. PR **#18** is closed, unmerged and still marked draft; its head is `docs/art-game-direction-and-milestones`, not `game-design`. Do not treat it as the current integration PR or modify it.
+- The branch comparison against `main` at the preceding inspected HEAD was diverged, **262 commits ahead / 2 behind**. Do not merge, retarget, rewrite shared history or write to another branch.
+
+### 3. Current Web implementation status
+
+The canonical player-facing route remains:
+
+`index.html` → normal JIHANKI home → physical PHOTO selector → canonical archive record `photo-02` → **FOLLOW RETURN TRACE**.
+
+The original cabinet remains the persistent frame; game scenes and game panels render inside `#screen-content`. No standalone game page, new shell, iframe or alternate launch route is authorized.
+
+Current Web-owned implementation remains present in source:
+- `js/game/cabinet-host.mjs`: host rendering, contextual trace entry, scene-specific action dispatch, machine-owned HOME exit and save-preserving return behavior.
+- `index.html`: canonical cabinet/CRT, original selectors and the separate eight-control game-action bank.
+- `css/game-action-buttons.css`: icon-only round action overlays and keyboard focus.
+- `css/crt-game.css`: monochrome JIHANKI tokens, compact CRT stage and disclosure-based detail presentation.
+- `sw.js`: shell/runtime cache includes the current host, game styles and data.
+
+The eight round controls remain distinct from the eight archive selectors. The bank is `#game-action-buttons`; controls are `#game-action-1` through `#game-action-8`. Host visibility/activation is state-dependent: valid active game scene, with the bank hidden/disabled outside game mode, during maintenance and while an archive artifact is open. The host supplies scene-specific accessible names/titles and decorative inline SVG pictograms. This remains source-level inspection, not new browser verification.
+
+### 4. Owner-correction and integration boundary
+
+- **C1 — IN_PROGRESS:** physical HOME and active-scene Escape use `JIHANKI_MACHINE.exitGameMode()`; BACK TO TRACE remains a separate in-mode return. Transaction rejection, maintenance ownership, save preservation and PHOTO re-entry remain to be checked in a real browser.
+- **C2 — IN_PROGRESS:** eight pictogram controls and full accessible names exist in source and automated assertions. Icon legibility, keyboard traversal, touch response, target sizing and screen-reader output remain unverified in a real browser/device.
+- **C3 — IN_PROGRESS:** the CRT stylesheet uses the existing monochrome design tokens. Native-CRT contrast/readability and representative desktop/mobile screenshots remain outstanding.
+- **C4 — IN_PROGRESS:** compact CRT and disclosure presentation is implemented. The machine controller still keeps `openSystemPanel()` private inside `js/machine.js`; `window.JIHANKI_MACHINE` exposes `exitGameMode()` and archive/system entry points, but no approved public game-dialog adapter. The Web host must not call the private function, toggle `#artifact` directly, or create a duplicate modal.
+- The Work Board assigns **JH-SYS-003** (public machine-owned dialog adapter and stale HOME contract correction) to Systems and marks it **in-progress**. Wait for the Systems-owned API/contract and coordinate on exact open/close/return/focus semantics before implementing any C4 window reuse.
+- **C5 — BLOCKED:** depends on C1–C4 and integrated browser/device acceptance. Green archive validation and the prior green QA workflow do not replace current QA, which is now red on the new QA-owned test.
+
+### 5. Dependencies, next actions and verification limits
+
+1. **QA Engineer (JH-QA-003):** fix the newline boundary in `tests/soundscape-handoff.test.mjs` (or extract the production function with a stable parser/marker), rerun `node --test tests/*.test.mjs`, and refresh the QA handoff/report. Web did not edit the QA-owned test.
+2. **Systems Engineer (JH-SYS-003):** complete the public machine-owned dialog adapter/contract, or record the accepted compact-CRT alternative, before Web changes machine-window reuse.
+3. **Web + QA (JH-WEB-001 / JH-QA-001):** browser-check normal home, PHOTO → `photo-02` → trace, both scenes, all eight round controls, all eight archive selectors, BACK TO TRACE, HOME/Escape, transaction and maintenance arbitration, focus return, keyboard, touch, responsive layout, and re-entry/save preservation.
+4. **Project owner (JH-OWN-002):** complete independent browser/device acceptance and record browser/version, viewport, screenshots or reproducible failures. PR/release decision remains JH-OWN-003; no merge/deploy action taken.
+5. Keep Field Impression separate: JH-OWN-001 remains a project-owner scope decision; do not turn the optional composer into required progress or change Systems/Design-owned behavior from Web.
+
+**Verification performed in this session:** remote branch/commit/history/PR/CI inspection; owner-correction and role-handoff review; Web source and public machine-API inspection; diagnosis of the latest QA failure from the Actions log.  
+**Not performed:** local tests, local Git status, manual browser/device tests, screen-reader checks, physical audio audition, screenshot capture or unfamiliar-player playtest.  
+**Implementation result:** no new Web runtime change was justified or made; JH-WEB-001 remains **owner-test-needed**. Existing JH-UI-001 items remain open under the original ledger.
