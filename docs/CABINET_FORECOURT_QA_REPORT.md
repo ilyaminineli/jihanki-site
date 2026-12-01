@@ -17,7 +17,7 @@ No runtime, canonical archive record, source media, CSS, service-worker shell li
 
 The audit read the eight required game-design documents and inspected the repository tree, current application entry point, JavaScript module inventory, structured archive/document models, media manifest, CSS hierarchy, service worker, validation scripts and GitHub Actions workflow.
 
-At the start of the audit, the named branch pointed to 94e3dfd (17 commits ahead of main and zero behind). The QA additions were committed only to the named feature branch. At the latest branch check (PR head `b65849a4`), the branch was 30 commits ahead of `main` and zero behind. The associated pull request #18 remained open and draft; it was not merged. No deployment was initiated. The associated pull request #18 remained open and draft; it was not merged. No deployment was initiated.
+At the start of the audit, the named branch pointed to 94e3dfd (17 commits ahead of main and zero behind). The QA additions were committed only to the named feature branch. At the latest branch check (PR head `b65849a4`), the branch was 30 commits ahead of `main` and zero behind. The associated pull request #18 remained open and draft; it was not merged. No deployment was initiated.
 
 **Working-tree limitation:** repository inspection was performed against the remote GitHub branch. The connector does not expose a local clone's uncommitted or untracked files, so local working-tree cleanliness and local stashes cannot be certified. No claim is made that a developer's local checkout is clean.
 
@@ -33,7 +33,7 @@ The original branch tree contained 435 files, including 26 JavaScript modules, 1
 - data/archive.js owns stable catalogue IDs. data/documents.json owns long-form content, claims, citations, testimony and other structured documents. New game scenes should reference archive IDs rather than copy archive records.
 - js/relationships.js provides typed record connections; js/geography.js and js/map.js provide geographic/archive map structure; js/temporal.js supports chronology; js/museum.js records a visitor-local trail and collection context.
 - js/collection.js manages the browser-local saved-record collection and collectible objects. js/receipts.js creates machine receipts. js/events.js maintains a bounded local event journal.
-- js/audio.js already provides ambient machine audio, mute persistence and foreground-media suppression. This can be evaluated for reuse, but it is not a game soundscape or game audio-state manager.
+- js/audio.js already provides ambient machine audio, mute persistence and foreground-media suppression. A parallel sound-design handoff now exists in `data/game-soundscape.json` and `docs/CABINET_FORECOURT_SOUND_DESIGN.md`; it references the shared audio API and existing archive sound records, but remains declarative and is not wired to a game scene or event runtime.
 - js/personality.js, js/quiet-signals.js, js/field-impressions.js and js/memory-traces.js already provide limited responses or archive traces.
 - sw.js currently uses the jihanki-shell-v59 and jihanki-runtime-v59 cache namespaces. New scripts or assets will need to be added to the shell list and the cache version will need an integration-owner decision.
 - scripts/validate-archive.mjs checks archive records, relationships, local asset references, structured documents, markdown links and media manifest integrity. scripts/validate-interface.mjs checks interface hierarchy, established cabinet/CRT geometry, local stylesheet references and shell cache membership.
