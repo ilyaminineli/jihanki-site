@@ -243,6 +243,54 @@ test("the eight round controls use decorative SVG glyphs and full scene-specific
     "every scene action must reference an existing glyph template");
 });
 
+test("long orientation and secondary panel content remain in compact CRT disclosures", async () => {
+  const host = await readProjectFile("js/game/cabinet-host.mjs");
+  const css = await readProjectFile("css/crt-game.css");
+
+  const sceneStart = host.indexOf("function renderScene()");
+  const pocketStart = host.indexOf("function renderPocket()", sceneStart);
+  const notebookStart = host.indexOf("function renderNotebook()", pocketStart);
+  const statusStart = host.indexOf("function renderStatus()", notebookStart);
+  const nextFunction = host.indexOf("function renderGame(", statusStart);
+  assert.ok(sceneStart >= 0 && pocketStart > sceneStart && notebookStart > pocketStart &&
+    statusStart > notebookStart && nextFunction > statusStart,
+    "the CRT scene and three compact game panels must have separate renderers");
+
+  const scene = host.slice(sceneStart, pocketStart);
+  const pocket = host.slice(pocketStart, notebookStart);
+  const notebook = host.slice(notebookStart, statusStart);
+  const status = host.slice(statusStart, nextFunction);
+
+  assert.match(scene, /class="crt-game crt-game-scene"/);
+  assert.match(scene, /<details class="crt-game-orientation"><summary>READ ORIENTATION<\/summary>/);
+  assert.match(scene, /USE THE ROUND CABINET CONTROLS TO OPERATE THIS DISPLAY/);
+  assert.doesNotMatch(scene, /crt-game-tools|data-game-panel=/,
+    "secondary panels must be opened by the physical cabinet action bank, not a competing CRT toolbar");
+
+  assert.match(pocket, /<details class="crt-game-item-detail"><summary>INSPECT OBJECT<\/summary>/);
+  assert.match(pocket, /data-game-return/,
+    "Pocket must provide an explicit return to the machine display");
+
+  assert.match(notebook, /entries\.slice\(0,\s*2\)/);
+  assert.match(notebook, /<details class="crt-game-history"><summary>EARLIER ENTRIES/);
+  assert.match(notebook, /<details class="crt-game-composer"><summary>LEAVE A FIELD IMPRESSION \/ INTERPRETIVE<\/summary>/);
+  assert.match(notebook, /maxlength="500"/);
+  assert.match(notebook, /never uploaded or added to canonical Notes/i);
+  assert.match(notebook, /data-game-notebook-return/);
+
+  assert.match(status, /<details class="crt-game-save-scope"><summary>WHAT THIS SAVE CONTAINS<\/summary>/);
+  assert.match(status, /<details class="crt-game-save-tools"><summary>SAVE TOOLS \/ EXPORT, IMPORT, RESET<\/summary>/);
+  assert.match(status, /data-game-export/);
+  assert.match(status, /data-game-import/);
+  assert.match(status, /data-game-reset/);
+  assert.match(status, /data-game-return/);
+
+  assert.match(css, /#screen-content \.crt-game-stage\s*\{[^}]*height:\s*78px/);
+  assert.match(css, /#screen-content \.crt-game-orientation summary:focus-visible/);
+  assert.match(css, /#screen-content \.crt-game-composer > summary:focus-visible/);
+  assert.match(css, /#screen-content \.crt-game-panel \.crt-game-back\s*\{[^}]*position:\s*sticky/);
+});
+
 test("the existing home CRT and canonical PHOTO record route remain unchanged", async () => {
   const machine = await readProjectFile("js/machine.js");
   const host = await readProjectFile("js/game/cabinet-host.mjs");
