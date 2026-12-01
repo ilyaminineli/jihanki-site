@@ -236,6 +236,7 @@ export function createFakeGameBrowser({ world, archive, storage = createStorage(
     if (id === "import-file") tagName = "input";
     const element = new FakeElement(tagName, document);
     element.id = id;
+    if (["game-interface", "inventory-panel", "notebook-panel", "record-overlay", "import-file"].includes(id)) element.hidden = true;
     if (id === "import-file") element.files = [];
     document.elements.set(id, element);
   }
