@@ -6,22 +6,27 @@
 **Repository:** `ilyaminineli/jihanki-site`  
 **Locked branch:** `game-design` only  
 **QA continuation starting HEAD:** `17d68c26de2f6939cee038913d96bfb8a6d4dc58`  
-**Latest inspected source HEAD before this report update:** `f4df04a0cb84f0d21264531835a75be416b62f02`  
+**Latest inspected source HEAD before this report update:** `95876aceb51e0f154372ef2df24359e9cd61a94d`  
 **Canonical player-facing application:** `index.html`; game host inside `#screen-content`  
 **Local checkout:** unavailable. This pass used remote GitHub source inspection and branch-targeted commits; no local `git status` is claimed.  
 **Release state:** no merge or deployment performed by QA.
 
 ## 1. Current QA outcome
 
-The latest completed QA baseline before the current sound-contract assertion update is **run #144**, ID `46731377174`, at `38698bc1e78be6f02122eb7f72fb795c706145aa`: **89 passed, 0 failed, 0 skipped, 0 TODO**. The run includes the compact CRT, pictogram/accessibility and machine-host regression assertions, and was triggered by the workflow commit that added `css/crt-game.css` to the push and pull-request path filters.
+The latest completed QA baseline before this report update is **run #154**, ID `46732669654`, at `95876aceb51e0f154372ef2df24359e9cd61a94d`: **89 passed, 0 failed, 0 skipped, 0 TODO**. The run includes the refreshed QA handoff and playtest guide. The preceding QA baseline runs also passed:
 
-Run #143, ID `46731350801`, at `04bdab2c70009bb80099974e4aa22a41aa82f045`, also completed **89/89**. It includes the compact CRT disclosure assertions. These are GitHub Actions runs on Node.js 22 executing `node --test tests/*.test.mjs`; they are automated source/regression evidence, not real-browser or device acceptance.
+- Run #153, ID `46732492268`, at `b6a447f2aa34288d3d4e3db888c01d1ea13e0631`: **89/89**.
+- Run #152, ID `46732490856`, at `b60a10d923eb6d3843e2f92a4b1c8ea29e94361b`: **89/89**.
+- Run #151, ID `46732213246`, at `7a19f9c0b005f15d8105bed8f918fdadaedf4575`: **89/89**.
+- Run #149, ID `46732001479`, at `f4df04a0cb84f0d21264531835a75be416b62f02`: **89/89**, including the exact Systems event vocabulary and sound-map cue assertions.
+- Run #144, ID `46731377174`, at `38698bc1e78be6f02122eb7f72fb795c706145aa`: **89/89**.
+- Run #143, ID `46731350801`, at `04bdab2c70009bb80099974e4aa22a41aa82f045`: **89/89**.
 
-A subsequent QA commit, `f4df04a0cb84f0d21264531835a75be416b62f02`, adds assertions for the exact Systems event vocabulary and sound-map cue bindings (`object-collected`, `machine-operated`). Its baseline run was **in progress when this report was prepared**. Do not count that commit as tested until its own run completes successfully.
+The workflow executes `node --test tests/*.test.mjs` on Node.js 22. These are GitHub Actions source/regression results; they are not real-browser or device acceptance.
 
 ### Archive validator result
 
-Archive validator run `46731351125` at `04bdab2c70009bb80099974e4aa22a41aa82f045` failed in archive/reference integrity after the following earlier stages passed: JavaScript syntax, game-world/game-state validation, and interface hierarchy/shell geometry. Media-manifest validation was skipped because the archive/reference step failed.
+The latest archive validator, run #1394 / ID `46732669642` at `95876aceb51e0f154372ef2df24359e9cd61a94d`, failed in archive/reference integrity. The same two links also failed on preceding recent heads (runs #1393 / `46732492318`, #1391 / `46732213201` and #1389 / `46732001456`). JavaScript syntax, game-world/game-state validation and interface hierarchy/shell geometry passed before the archive/reference step failed. Media-manifest validation was skipped.
 
 The failure reported two unresolved relative documentation links, both outside QA ownership:
 
