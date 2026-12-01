@@ -38,7 +38,7 @@ test("the Satyam 1 trace uses existing, source-backed archive records and media"
   const chapter = documents.documents.find(document => document.id === visit.documentId);
   assert.ok(chapter, "the visit record must resolve to its canonical structured document");
   assert.equal(chapter.status, "source-derived");
-  assert.ok(Array.isArray(chapter.provenance) && chapter.provenance.length > 0);
+  assert.ok(Array.isArray(chapter.sourceProvenance) && chapter.provenance.length > 0);
   assert.ok(chapter.provenance.some(entry => entry.migrationStatus === "migrated-to-json; source-file-removed"));
 
   const visitSection = chapter.sections.find(section =>
