@@ -206,7 +206,7 @@ These limitations are not represented as successful browser or device verificati
 This final Sound Designer pass updates only:
 
 - `data/game-soundscape.json` — actual in-CRT runtime bindings, control identities, event/source mapping and layout-reference status.
-- `docs/CABINET_FORECOURT_SOUND_DESIGN.md` — current source audit, integrated cue contract, limitations and owner handoff.
+- `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md` — current source audit, integrated cue contract, limitations and owner handoff.
 - `docs/agents/handoffs/sound-designer.md` — final-round role status and persistent handoff.
 
 No runtime, CSS, archive, game-engine, world/quest, service-worker or QA-owned source files were edited. No merge or deployment was performed.

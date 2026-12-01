@@ -63,7 +63,7 @@ The validator passed syntax, game-world/game-state validation, interface hierarc
 - `tests/soundscape-handoff.test.mjs` — shared audio contract regression.
 - `.github/workflows/qa-baseline.yml` — QA triggers cover test files, layout files, the new game-action stylesheet and relevant design/engine/sound contracts.
 - `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md` — owner launch, reset, geometry, action-bank control map and complete manual playtest protocol.
-- `docs/qa/CABINET_FORECOURT_QA_REPORT.md` and `docs/CABINET_FORECOURT_QA_HANDOFF.md` — evidence and role handoff.
+- `docs/qa/CABINET_FORECOURT_QA_REPORT.md` and `docs/agents/reports/qa-engineer/previous-qa-handoff.md` — evidence and role handoff.
 - This file.
 
 QA did not edit another agent's runtime, engine, world/quest, CSS or sound-owned paths.
