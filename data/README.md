@@ -34,3 +34,7 @@ A media record normally has a stable `id`, human-readable `title`, `type`, seman
 The site loads modules in dependency order from `index.html`. Collection, receipts and preferences are browser-local; they are not synced or sent to a backend.
 
 `data/media-manifest.json` records every file under `media/` with its byte size and Git blob SHA. After changing media files, regenerate it with `node scripts/build-media-manifest.mjs`. Use `node scripts/build-media-manifest.mjs --check` to verify that the committed manifest matches the current media tree.
+
+## Julia's photo-review handoff
+
+The internal documents `julia-photo-review-entry-127` and `julia-photo-review-entry-129` convert Julia's Russian photo-review notes into English translations and a traceable editorial task. They reference existing `photo-N` catalogue IDs and filenames; they are internal handoffs, not visitor-facing photo captions. Preserve uncertainty and the Russian source wording. Duplicate/deletion suggestions remain pending direct file comparison. Do not alter source media or remove catalogue records based on the review document alone.
