@@ -70,37 +70,103 @@ test("the eight new game-action controls have a complete design mapping matching
   }
 });
 
-test("the new action bank is documented but is not yet present in the runtime; existing archive selectors remain separate", async () => {
+test("the new physical game-action bank is rendered, scene-mapped and isolated from archive selectors", async () => {
   const design = await readProjectFile("docs/CABINET_FORECOURT_GAME_DESIGN.md");
   const html = await readProjectFile("index.html");
-  const shell = await readProjectFile("css/machine-shell.css");
-  const machine = await readProjectFile("js/machine.js");
+  const css = await readProjectFile("css/game-action-buttons.css");
   const host = await readProjectFile("js/game/cabinet-host.mjs");
+  const machine = await readProjectFile("js/machine.js");
+  const serviceWorker = await readProjectFile("sw.js");
 
-  const bank = html.match(/<div id="products">([\s\S]*?)<\/div>/);
-  assert.ok(bank, "the original archive selector bank must remain present");
-  assert.equal([...bank[1].matchAll(/class="product"/g)].length, 8,
-    "the original eight archive selectors must remain independent of the new action bank");
+  assert.ok(html.includes('href="css/game-action-buttons.css"'),
+    "the original application must load the game-action bank stylesheet");
+  const bankMatch = html.match(/<div id="game-action-buttons"[\s\S]*?<\/div>/);
+  assert.ok(bankMatch, "the eight-button action bank must be a separate cabinet element");
+  const bank = bankMatch[0];
+  assert.match(bank, /aria-label="Cabinet game actions"/);
+  assert.match(bank, /aria-hidden="true"/);
+  assert.match(bank, /\shidden(?:\s|>)/,
+    "the game-only physical controls must start hidden in ordinary archive mode");
 
   for (let index = 1; index <= 8; index += 1) {
-    assert.equal(html.includes('id="button_' + index + '"'), false,
-      "button_" + index + " is a design handoff, not current HTML");
-    assert.equal(shell.includes("#button_" + index), false,
-      "button_" + index + " has no live cabinet CSS rule yet");
-    assert.equal(machine.includes("button_" + index), false,
-      "button_" + index + " has no machine event wiring yet");
-    assert.equal(host.includes("button_" + index), false,
-      "button_" + index + " has no game-host event wiring yet");
+    const id = "game-action-" + index;
+    const control = "button_" + index;
+    const button = bank.match(new RegExp('<button id="' + id + '"[^>]*data-game-control="' + control + '"[^>]*disabled[^>]*>[\\\\s\\\\S]*?<\\\\/button>'));
+    assert.ok(button, id + " must exist, begin disabled and carry " + control);
+    assert.ok(button[0].includes('data-game-action-label'),
+      id + " must have a live visible label slot");
+    assert.ok(css.includes("#" + id + " {"),
+      id + " must have its own measured position rule");
   }
 
-  assert.ok(design.includes("the current `index.html` does not yet contain these eight additional button elements"),
-    "the Game Designer must keep the incomplete runtime status explicit");
-  assert.match(host, /data-game-hotspot/,
-    "in-CRT hotspots remain the current alternate route to authored actions");
-  assert.match(host, /data-game-panel/,
-    "in-CRT panels remain the current alternate route to Status, Pocket and Notebook");
-});
+  const mapping = host.slice(
+    host.indexOf("const GAME_ACTIONS_BY_SCENE"),
+    host.indexOf("const screenObserver")
+  );
+  const forecourt = [
+    ["FACE", "cabinet-face"], ["PHOTO", "photo-two"], ["LISTEN", "forecourt-hum"],
+    ["SEAM", "service-seam"], ["WAIT", "forecourt-wait"], ["STATUS", "status"],
+    ["POCKET", "pocket"], ["NOTEBOOK", "notebook"]
+  ];
+  const channel = [
+    ["RELAY", "relay-plate"], ["PIPE", "return-pipe"], ["USE SLIP", "slip-slot"],
+    ["COOLING", "cooling-switch"], ["COMPARE", "three-cut-marks"], ["WAIT", "channel-wait"],
+    ["POCKET", "pocket"], ["NOTEBOOK", "notebook"]
+  ];
+  for (const [label, action] of [...forecourt, ...channel]) {
+    assert.ok(mapping.includes('label: "' + label + '"'), "scene mapping is missing label " + label);
+    assert.ok(mapping.includes('"' + action + '"') || mapping.includes('panel: "' + action + '"'),
+      "scene mapping is missing action " + action);
+  }
 
+  const syncStart = host.indexOf("function syncGameActionButtons()");
+  const syncEnd = host.indexOf("\nfunction recordById", syncStart);
+  assert.ok(syncStart >= 0 && syncEnd > syncStart, "the game-action visibility synchronizer must exist");
+  const sync = host.slice(syncStart, syncEnd);
+  for (const guard of [
+    "gameMode",
+    "gameViewDisplayed",
+    "machineInMaintenance()",
+    'artifact?.classList.contains("open")',
+    'gameActionBank.hidden = !visible',
+    'gameActionBank.setAttribute("aria-hidden", String(!visible))',
+    "button.disabled = !visible || !action",
+    'button.setAttribute("aria-label"',
+    "button.title = label"
+  ]) {
+    assert.ok(sync.includes(guard), "game-action visibility/accessibility must include " + guard);
+  }
+
+  const handlerStart = host.indexOf("if (gameActionBank)");
+  const handlerEnd = host.indexOf("if (screen)", handlerStart);
+  assert.ok(handlerStart >= 0 && handlerEnd > handlerStart, "the physical action bank click handler must exist");
+  const handler = host.slice(handlerStart, handlerEnd);
+  assert.match(handler, /!gameMode[\s\S]*!gameViewDisplayed[\s\S]*machineInMaintenance\(\)/,
+    "actions must be gated to active game-mode CRT and maintenance must take precedence");
+  assert.match(handler, /artifact\?\.classList\.contains\("open"\)/,
+    "the game-action bank must not dispatch while an archive record dialog is open");
+  assert.match(handler, /GAME_ACTIONS_BY_SCENE\[snapshot\(\)\.machineDisplay\.sceneId\]/,
+    "the active scene chooses the corresponding button action map");
+  assert.match(handler, /if \(action\.panel\) renderGame\(action\.panel\)/);
+  assert.match(handler, /else if \(action\.hotspot\) performHotspot\(action\.hotspot\)/,
+    "physical buttons must reuse existing engine hotspot/panel paths");
+
+  const archiveBank = html.match(/<div id="products">([\s\S]*?)<\/div>/);
+  assert.ok(archiveBank, "the original archive selector bank must remain present");
+  assert.equal([...archiveBank[1].matchAll(/class="product"/g)].length, 8,
+    "the action bank must not replace the original eight archive selectors");
+  assert.match(machine, /querySelectorAll\(["']\.product["']\)[\s\S]*showCategory\(category\)/,
+    "the original machine handler continues to own archive category selection");
+  assert.doesNotMatch(host, /querySelectorAll\(["']\.product["']\)|addEventListener\(["']click["'][\s\S]*?\.product/,
+    "the game host must not intercept or remap archive selectors");
+  assert.ok(serviceWorker.includes("./css/game-action-buttons.css"),
+    "the offline shell must cache the new action-bank stylesheet");
+  assert.match(serviceWorker, /jihanki-shell-v63/,
+    "the shell cache must be versioned for the added stylesheet");
+  assert.match(css, /:focus-visible/);
+  assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/,
+    "game-action feedback must respect reduced motion");
+});
 test("the cabinet and future action bank share the existing responsive 904 by 1656 viewport scale", async () => {
   const index = await readProjectFile("index.html");
   const shell = await readProjectFile("css/machine-shell.css");
