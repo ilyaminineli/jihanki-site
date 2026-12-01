@@ -1,20 +1,103 @@
 # QA Engineer — Current Handoff
 
-**Current status:** JH-QA-003 focused sound-dispatch regression is implemented and verified by GitHub Actions (**90/90 passed** at `162ae890eee72050f83bbe4b02109b3012df3047`). Archive/reference validation also passed all stages at that commit. Integrated browser/device, screen-reader and audible-playback acceptance remains **owner-test-needed / incomplete**. Not a release sign-off.
+**Current status:** JH-QA-003 focused sound-dispatch coverage and the JH-QA-001 accessible action-bank group assertion are committed and verified by GitHub Actions (**90/90 passed** at tested source HEAD `cd2e6181acff5c8f6e43e7d066e5469420645253`, run #189 / `46749018588`). Archive/reference validation passed all stages on that same tested HEAD (run #1429 / `46749018660`). Integrated browser/device, keyboard/touch, screen-reader and audible-playback acceptance remains **owner-test-needed / incomplete**. Not a release sign-off.
 **Repository:** `ilyaminineli/jihanki-site`
 **Locked branch:** `game-design` only
-**First branch HEAD inspected in this continuation:** `595e906ab33365f901181ec77fb2eb8b9714b76c`
-**Latest shared HEAD inspected before this handoff update:** `2086a41039a8279b9a0249109c72255bac51dfcb`
-**Last QA-tested source/test commit:** `162ae890eee72050f83bbe4b02109b3012df3047`
-**QA baseline:** Actions run ID `46746210207` — 90 tests, 90 passed, 0 failed, 0 cancelled, 0 skipped, 0 TODO.
-**Archive/reference validation:** Actions run ID `46746210181` on the same commit — all stages passed; 361 records / 341 assets.
-**QA report refresh:** commit `111c919133468152ddf74c427d493a8af05cd88a`.
-**Playtest guide refresh:** commit `2086a41039a8279b9a0249109c72255bac51dfcb`.
+**First shared HEAD inspected in this continuation:** `8a0089b1980296a553f95cf30950be09feaabe15`
+**Latest shared HEAD inspected before this handoff update:** `d0c9baf535d0328cfa0fffdeab8962ab4e32fa28`
+**Last QA-tested source HEAD:** `cd2e6181acff5c8f6e43e7d066e5469420645253`
+**Current branch before this handoff update:** `d0c9baf535d0328cfa0fffdeab8962ab4e32fa28` — later commits after `cd2e...` are a Sound-owned mute-limitation metadata/documentation update and QA-owned report/playtest-guide refresh; QA test and active application runtime sources are unchanged.
+**QA baseline:** run #189 / Actions ID `46749018588` — 90 tests, 90 passed, 0 failed, 0 skipped, 0 TODO. Includes accepted/rejected machine-operated cue dispatch and the action-bank `role="group"` assertion.
+**Archive/reference validation:** run #1429 / Actions ID `46749018660` on the same tested HEAD — all stages passed; 361 records / 341 assets.
+**QA test commit:** `9d2bc97ed719bf2fd56e356421eded93a2afb14f` — assert semantic group role.
+**QA report refresh:** commit `a01a11268ad4527e17e4b9a29b5f7291699bdbb6`.
+**Playtest guide refresh:** commit `d0c9baf535d0328cfa0fffdeab8962ab4e32fa28`.
 **Canonical player-facing application:** `index.html`; game CRT host: `#screen-content`.
-**Local checkout:** unavailable; no local `git status` or local test execution is claimed. Tests were run by GitHub Actions, not locally.
+**Local checkout:** unavailable; no local `git status` or local Node execution is claimed. Tests were run by GitHub Actions, not locally.
 **PR context:** PR #18 is reported by the repository connector as closed and unmerged. The Integration Coordinator owns reconciliation of older conflicting metadata.
 
-## Current continuation — 2 December 2026
+## Current continuation — 2 December 2026 (latest evidence)
+
+### Assigned QA scope and owner-correction review
+
+- **Tasks:** JH-QA-003 — QA evidence refresh and focused sound-host regression; JH-QA-001 — current-head automation and integrated browser/device acceptance.
+- **Features:** JH-FTR-016 — Shared machine audio; JH-FTR-006 — Additional physical game-action bank.
+- **Owner correction:** read the index and complete JH-UI-001 brief. C1–C4 remain IN_PROGRESS; C5 remains BLOCKED. No correction was marked SOLVED or DEFERRED.
+- **Paths changed in this continuation:** `tests/game-action-bank-handoff.test.mjs`, `docs/qa/CABINET_FORECOURT_QA_REPORT.md`, `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md` and this handoff. QA's earlier `tests/soundscape-handoff.test.mjs` cue-count regression remains unchanged. No workflow edit was needed.
+- **Coordinator boundary:** the Integration Coordinator alone owns `docs/agents/WORK_BOARD.md` and `docs/agents/FEATURE_REGISTRY.md`. QA did not edit either, the original owner-correction index/ledger or another role's handoff.
+
+### Shared branch and preserved parallel changes
+
+- First remote HEAD inspected in this continuation: `8a0089b1980296a553f95cf30950be09feaabe15`.
+- Latest shared HEAD inspected before this handoff update: `d0c9baf535d0328cfa0fffdeab8962ab4e32fa28`.
+- Latest verified QA source/test HEAD: `cd2e6181acff5c8f6e43e7d066e5469420645253`.
+- Web commits `d975bc3fc380b4b82fc9f4dcada56f97421f8a4b` and `0db9b4afa8a6e4e819e66bb6a4cfa93eed14e97f` added `role="group"` to the existing action-bank container and bumped service-worker caches to v66. Game Design updated its own handoff/design document and the JH-UI-001 C2 ledger. Sound Design refreshed only its own mute-limitation metadata and its own documents/handoff. These contributions were inspected and preserved.
+- QA commits after the previous handoff: `9d2bc97ed719bf2fd56e356421eded93a2afb14f` (new action-bank group semantics assertion), `a01a11268ad4527e17e4b9a29b5f7291699bdbb6` (QA report refresh), and `d0c9baf535d0328cfa0fffdeab8962ab4e32fa28` (playtest guide refresh).
+- No branch other than `game-design` was created or written. No force-push, reset, history rewrite, merge, PR or deployment action was performed.
+
+### QA-owned test and report changes
+
+**1. Accessible game-action group semantics**
+
+- Commit `9d2bc97ed719bf2fd56e356421eded93a2afb14f`, file `tests/game-action-bank-handoff.test.mjs`.
+- The existing integration test now checks that the labelled `#game-action-buttons` container exposes `role="group"`, in addition to its existing accessible name, initially hidden/aria-hidden state, eight native child buttons, scene-specific mapping and visibility assertions.
+- **Visitor path:** canonical `index.html` → original cabinet → active Forecourt/Return Channel scene inside `#screen-content` → existing `#game-action-buttons` group. QA added no visitor control, ID, action, label, handler, style or API. Web owns the runtime markup change; QA only added its regression assertion.
+- The existing machine-operated audio test in `tests/soundscape-handoff.test.mjs` remains unchanged and tests one button cue only after an accepted flagged `operate`, no cue for rejected/unflagged/non-operate cases, and action-before-cue ordering.
+
+**2. QA evidence refresh**
+
+- QA report: `docs/qa/CABINET_FORECOURT_QA_REPORT.md`, commit `a01a11268ad4527e17e4b9a29b5f7291699bdbb6`.
+- Playtest guide: `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`, commit `d0c9baf535d0328cfa0fffdeab8962ab4e32fa28`.
+- The report/guide include exact QA/archive evidence, the labelled group assertion, the earlier archive-link repair, and the current source-audited mute limitation. Historical QA snapshots are retained as history rather than presented as current evidence.
+
+### Exact verification evidence
+
+| Check | Evidence | Result |
+|---|---|---|
+| QA regression | Run #189 / Actions ID `46749018588`, tested HEAD `cd2e6181acff5c8f6e43e7d066e5469420645253` | **90 passed, 0 failed, 0 skipped, 0 TODO.** Includes accepted/rejected cue dispatch, action-before-cue ordering and the `role="group"` assertion. |
+| Archive/reference validator | Run #1429 / Actions ID `46749018660`, same tested HEAD | **All stages passed.** 361 archive records, 341 assets. |
+| QA workflow | Actions job log | `node --test tests/*.test.mjs`, Node.js 22. |
+
+Both run logs show checkout of `game-design`. The QA log records 90/90 and the accepted/rejected cue subtest; the archive log records full archive integrity and a current media manifest. These results are tied to `cd2e...`, not the later branch tip. The subsequent `57c91...` Sound update changes declarative mute-limitation text and Sound-owned documentation only; the QA test and active application runtime are unchanged. No exact later Actions run ID was verified for that metadata/documentation update or the QA documentation commits.
+
+No local checkout was available. No local `git status` or local Node test execution is claimed.
+
+### Source-audited mute limitation — not browser-verified
+
+The current shared audio source `js/audio.js` (blob `221db3edfc26470dbb3867306f4fad61c178c913`) does not retain handles to active one-shots:
+
+- `toggleMute()` mutes the ambient loop and blocks creation of new `sfx()`, `eventCue()` and `eventSequence()` audio instances. An already-started one-shot may continue until its `ended` or `error` event.
+- `eventSequence()` checks mute before each next queue item. If mute remains active when the current clip ends, the rest of the sequence is suppressed. If sound is re-enabled before the active clip ends, the next item may still start.
+
+This is source/control-flow evidence, not an audible duration measurement or browser/device result. Sound commit `57c91...` clarifies the declarative mute limitation; it does not change audio runtime. Stopping active one-shots and invalidating a running sequence on shared mute remains a Web-owned recommendation. QA did not edit `js/audio.js` or `data/game-soundscape.json`.
+
+### Remaining acceptance and dependencies
+
+- **JH-UI-001 C1 — IN_PROGRESS:** physical HOME/Escape guards, save preservation and PHOTO re-entry require real-browser verification.
+- **C2 — IN_PROGRESS:** glyph clarity, focus traversal, touch response and group/button screen-reader announcements require browser/device and assistive-technology testing. The source/test `role="group"` assertion does not solve C2.
+- **C3 — IN_PROGRESS:** native CRT visual parity, contrast and desktop/mobile readability evidence remain outstanding.
+- **C4 — IN_PROGRESS:** compact CRT disclosures exist; the public machine-owned dialog adapter or accepted compact-CRT alternative and browser evidence remain outstanding.
+- **C5 — BLOCKED:** integrated acceptance depends on C1–C4 plus real-browser/device evidence.
+- **JH-OWN-001 remains BLOCKED:** project owner decision required on whether the optional Field Impression composer belongs in the frozen slice or is deferred.
+- Real audible output, balance, mute persistence, active one-shot mute, and pickup-sequence mute/unmute timing remain unverified on a real browser/audio device.
+- No local Node execution, browser/device session, screenshots, screen-reader test or audio audition was performed by QA in this continuation.
+
+### Coordinator follow-up required
+
+The Work Board and Feature Registry remain coordinator-owned and stale relative to current QA evidence. The Work Board still reports QA #171/#1411, JH-QA-003 as `handoff-refresh-needed`, and asks for the cue-count test that is already implemented. The Integration Coordinator should reconcile JH-QA-001/JH-QA-003 and JH-FTR-006/JH-FTR-016 evidence to:
+
+- QA #189 / `46749018588` — 90/90, including cue-count/ordering and group-role assertions.
+- Archive #1429 / `46749018660` — all stages passed; 361 records / 341 assets.
+- QA test commit `9d2bc97...`, report commit `a01a112...`, playtest guide commit `d0c9baf...`.
+- Keep browser/device, screen-reader and physical-audio checks as outstanding; keep JH-UI-001 C1–C4 IN_PROGRESS and C5 BLOCKED.
+
+QA did not edit the Work Board, Feature Registry or original JH-UI-001 correction ledger.
+
+**Continuation rule:** the automation and QA documentation refresh for this scope are complete. Integrated browser/device, accessibility and physical-audio acceptance remain open. This handoff is not a game release sign-off.
+
+---
+
+## Previous continuation — 2 December 2026 (historical snapshot; superseded by latest evidence below)
 
 ### Assigned task and scope
 
