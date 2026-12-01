@@ -3,201 +3,172 @@
 **Date:** 1 December 2026  
 **Role:** QA Engineer  
 **Target branch:** `docs/art-game-direction-and-milestones`  
-**Latest source/runtime snapshot inspected:** `d1bd36dfa94fc96bb66f22bae4cc50a0316cdee2` (application entry and game-host files were unchanged through the latest check).  
-**Branch snapshot used for report preparation:** `b640bf8693ea031a0e0530ca1a812691c647d0e0` — 74 commits ahead, 2 behind `main`.  
+**Latest PR head inspected:** `28eba61cffd89e9d4313df5b90b5bd3b55377489`  
+**Latest runtime snapshot inspected:** `d1c6c6995a19610b0c12abf94cdaccc8b871c45b`  
 **PR #18:** open, draft, unmerged  
-**Deployment:** none initiated  
-**Architecture acceptance:** <strong>NOT PASSED — P0 failure remains</strong>
+**Branch comparison at inspection:** 107 commits ahead, 2 behind `main`  
+**Deployment:** none initiated
 
-## 1. Executive result
+## 1. QA verdict
 
-The owner correction has been translated into an explicit automated QA gate. The current implementation still launches the player into a separate game application; it does not yet host the game inside the original JIHANKI cabinet.
+**The original P0 standalone-game architecture failure is resolved in the latest inspected implementation.** The game is now hosted by the original JIHANKI application and renders in the original CRT content surface. The existing cabinet remains the persistent environment.
 
-At the inspected branch head:
+The QA baseline and archive validator both passed at the latest code-and-test commit:
 
-- `index.html` still contains a visible link to `./game.html`.
-- `game.html` remains a standalone `game-page` / `game-shell` with its own start screen, game interface, controls, header and footer.
-- `js/game/entry.mjs` only stops archive audio when the external link is clicked; it does not mount a CRT renderer.
-- `index.html` does not load the Systems Engineer's public engine dependencies.
-- `sw.js` still precaches the separate `game.html` page and `css/game.css`.
+- QA baseline run **#72**, run ID `46678358184`, commit `09c7434e5030aeb26a78c90da0a8fb8a9b0a6f7e`: **76 passed, 0 failed, 0 TODO, 0 skipped**.
+- Archive validator run **#1260**, run ID `46678358453`, same commit: **success** across syntax, game world/state, interface hierarchy, archive/relationship/local-asset integrity and media-manifest checks.
 
-The physical cabinet artwork, CRT, eight selectors, coin control, HOME and pickup controls remain in the original `index.html`. This is a necessary preservation result, but the game does not yet use those controls as its player-facing interaction system.
+The branch advanced after those runs to `28eba61cffd89e9d4313df5b90b5bd3b55377489` with a Web Developer handoff-document change only; no runtime or QA test source changed after the green run. Archive validator run #1261 was triggered for that newer branch head and was still in progress at the time this report was prepared.
 
-**The current build is not accepted, and QA does not recommend merging or deploying PR #18.** A working separate game page is not a substitute for the requested machine-hosted game.
+This is a **source-level and automated acceptance pass**, not a completed real-browser release sign-off. Desktop/mobile visual behaviour, physical touch input, screen-reader operation, actual audio playback and an unfamiliar-player session still require execution against a browser build.
 
-## 2. Latest verified automated results
+## 2. Machine-host architecture verified
 
-### QA baseline workflow
+At the latest inspected runtime snapshot:
 
-**Run #48**, run ID `46672799797`, commit `d9321b66824f5ccd7eb60eec93925838a72ee213`:
+- `index.html` is the sole playable application entry point.
+- The original cabinet shell, machine artwork, CRT, selector bank, COIN, HOME and MEMORY / PICK UP controls remain in `index.html`.
+- The CRT renderer mounts in the existing `#screen-content` surface.
+- The Systems-owned engine scripts load in the documented order: conditions, state, save, engine; the module adapter `js/game/cabinet-host.mjs` then initializes the host integration.
+- `game.html` is a compatibility redirect to `index.html`, not a playable game page or separate shell.
+- The service worker no longer precaches `game.html` or the former standalone `css/game.css`; the CRT game stylesheet is part of the integrated shell.
+- The game module graph does not navigate the browser to a separate scene/application.
+
+The contextual entry is within the original archive: the visitor opens PHOTO, opens canonical documentary record `photo-02`, then uses **FOLLOW RETURN TRACE** in that record viewer. The CRT changes in place; there is no generic standalone launch screen or external route.
+
+## 3. Existing machine controls and archive integration
+
+QA revised the tests to follow the latest Game Designer specification in `docs/CABINET_FORECOURT_GAME_DESIGN.md` §§3–6. This supersedes an earlier proposal in which the physical selectors would have been relabelled as puzzle controls.
+
+### Eight selectors
+
+The eight physical selectors retain their existing labels, IDs, categories and machine-owned click handlers in both ordinary archive and game mode:
+
+| Selector | Label / category |
+| --- | --- |
+| `#video` | VIDEO / `video` |
+| `#photo` | PHOTO / `photo` |
+| `#note` | UTAU / `utau` |
+| `#yokai` | DOCS / `text` |
+| `#music` | MUSIC / `music` |
+| `#sound` | SOUND / `sound` |
+| `#text` | NOTES / `text-index` |
+| `#other` | PERFORMANCE / `performance` |
+
+The original `js/machine.js` handler still reads each button's `data-category` and calls `showCategory(category)`. The game adapter does not replace or intercept these selector clicks. When an archive category occupies the CRT during game mode, the host provides **BACK TO TRACE** to restore the prior game scene; it may also provide a separate Game Field Notebook action without replacing canonical Notes.
+
+### COIN
+
+COIN remains owned by the original machine handler, which continues to call `acceptCoin("physical")`. The game adapter does not bind or intercept the coin button. Credits remain archive credits and are not a game currency, quest condition or progression key.
+
+### HOME
+
+During game mode the physical HOME handler calls `engine.returnToStart()`, ensures the machine remains in its game presentation, and renders the returned `cabinet-forecourt` scene in the existing CRT. It does not reset the game save or navigate away. Outside game mode, the original HOME-to-archive-home path remains available.
+
+### MEMORY / PICK UP
+
+The latest adapter differentiates the physical control by machine/game state:
+
+- Ordinary archive mode and maintenance/service state pass through to the original machine behaviour.
+- While in Return Channel, MEMORY / PICK UP opens the game-local POCKET panel in the CRT.
+- In Forecourt, a pending Carbon Slip can be collected through the physical pickup control by dispatching the authored `pickup-tray` action.
+- If the Carbon Slip is already held, the adapter consumes the game-mode pickup event and announces that it is already retrieved rather than falling through to archive dispense.
+- A pending archive transaction takes priority; the game adapter yields instead of combining two deliveries.
+- The original maintenance `pointerdown` long-hold path remains in `js/machine.js`.
+- The CRT pickup hotspot only communicates that the slip is waiting and can focus the physical control; it does not collect the item itself.
+
+The game item remains in the game save. It does not decrement archive stock, spend credits, create a purchase receipt or enter the canonical archive collection.
+
+## 4. Test coverage and results
+
+### QA baseline run #72
+
+Run ID: `46678358184`  
+Commit: `09c7434e5030aeb26a78c90da0a8fb8a9b0a6f7e`
 
 | Result | Count |
-|---|---:|
-| Total tests | 68 |
-| Passed | 62 |
-| Failed | 6 |
+| --- | ---: |
+| Total tests | 76 |
+| Passed | 76 |
+| Failed | 0 |
 | TODO | 0 |
 | Skipped | 0 |
 
-Run #48 is the latest completed QA workflow. Its only changes after commit `ae9040d` were workflow trigger coverage; the subsequent QA handoff-document update did not alter runtime or test source.
+The baseline includes the original archive interaction/state checks, collection persistence checks, game state/save integration regression checks, soundscape handoff checks and machine-host architecture assertions.
 
-The six failing assertions are all machine-host architecture gates:
+The dedicated machine-host assertions now cover:
 
-1. `index.html` still links to `game.html` (P0).
-2. `game.html` remains a separately playable application (P0).
-3. The service worker still precaches the standalone page and game-only stylesheet (P0).
-4. The game entry module does not mount content in the original `#screen-content` CRT area (P0).
-5. The game module does not bind the original selector bank, coin, HOME and pickup controls (P0).
-6. `index.html` does not load the Systems-owned engine scripts in their documented order before the host adapter (integration blocker).
+1. Original cabinet artwork and CRT surfaces remain in the canonical entry document.
+2. All eight selectors plus COIN, HOME and pickup controls remain present.
+3. `index.html` does not launch a separate game page, shell or iframe.
+4. `game.html` cannot be used as a separate playable destination.
+5. The service-worker shell does not precache the standalone page or game-only stylesheet.
+6. The in-CRT game adapter is present in the canonical module graph and loads after the engine.
+7. The original machine owns archive selector and COIN handlers.
+8. Archive selectors keep their original labels and categories during game mode.
+9. BACK TO TRACE restores the game scene when archive content temporarily occupies the CRT.
+10. HOME returns to the stable Forecourt while preserving game state.
+11. Pickup arbitration distinguishes game delivery, already-held object, Return Channel Pocket, archive transactions and maintenance.
+12. Game-world transitions do not use browser navigation.
+13. Contextual entry occurs through canonical `photo-02` and FOLLOW RETURN TRACE.
 
-The Sound Designer's latest configuration update changed the shape of the activation metadata. QA updated its own `tests/soundscape-handoff.test.mjs` assertions to verify the current original-document activation and shared audio owner. That test passed in run #47; no Sound Designer-owned file was changed by QA.
+The legacy fake-DOM game harness remains only as regression coverage for reusable game state/save behaviour. Its pass status is not presented as proof of real browser rendering.
 
-### Archive validator
+### Archive validator run #1260
 
-Archive validator runs #1225 (`d1bd36dfa94fc96bb66f22bae4cc50a0316cdee2`), #1226 (`9e3ec00fc801cc3f7a97a60bae058064cb96f6e5`) and #1228 (`b640bf8693ea031a0e0530ca1a812691c647d0e0`) passed.
+Run ID: `46678358453`  
+Commit: `09c7434e5030aeb26a78c90da0a8fb8a9b0a6f7e`  
+Result: **success**.
 
-These are repository/archive and authored game-data integrity results. They do not certify machine-hosted rendering or real-browser gameplay.
-
-## 3. Architecture inspection
-
-### Original cabinet preserved
-
-The current `index.html` still includes:
-
-- original `#jihanki` cabinet shell and `#machine-image` artwork;
-- `#screen` and `#screen-content` CRT;
-- eight `.product` selector buttons;
-- `#coin-button`;
-- `#home-button`;
-- `#memory-button` pickup control;
-- existing archive, interaction, machine, audio, collection, receipts and maintenance scripts.
-
-QA's source-level test counts exactly eight selector buttons. Presence in markup alone is not evidence that the game uses them.
-
-### Standalone path still active
-
-The original entry page has `<a class="forecourt-entry" href="./game.html">`. The target page still owns `body.game-page`, `.game-shell`, its own interface and `js/game/app.mjs` loader.
-
-The original application's `js/game/entry.mjs` currently only adds a click handler to that link and stops existing audio surfaces before navigation. It has no renderer mount, no engine initialization and no physical machine-control binding.
-
-The service-worker shell still includes `./game.html` and `./css/game.css`. That preserves the old page as an offline destination instead of treating `index.html` as the one application.
-
-### Systems API is now available, but not integrated
-
-The Systems Engineer has added `js/game-engine.js` and the integration contract `docs/JIHANKI_GAME_ENGINE_INTEGRATION.md`. QA verified that the public API source exists and exposes `window.JIHANKI_GAME_ENGINE.create(...)`. Its snapshot includes a derived `machineDisplay` object with `hostApplication: "jihanki"`, `surface: "crt"`, scene identity, text, truth layer, hotspots and return availability.
-
-The Systems integration contract specifies this load order:
-
-1. `js/game-conditions.js`
-2. `js/game-state.js`
-3. `js/game-save.js`
-4. `js/game-engine.js`
-
-The canonical `index.html` currently loads none of these four scripts; it loads only the legacy `js/game/entry.mjs` adapter. QA added a test that checks the required scripts and ordering. The host adapter should render the engine snapshot inside `#screen-content`; the engine itself remains DOM-independent.
-
-The game engine keeps state and save data separate from archive transactions, collection and receipts. This separation is appropriate and should be preserved through the migration.
-
-### Physical control mapping dependency
-
-The Systems Engineer's handoff says the complete eight-selector and coin-control semantic mapping has not yet been supplied by the Game Designer. It explicitly instructs the Web Developer not to invent those meanings. QA accepts that boundary: the mapping must be documented first, then verified against the original physical controls in archive and game modes.
-
-## 4. Reusable work to preserve
-
-The separate renderer does not invalidate the underlying work. Preserve and migrate:
-
-- `data/game/world.json` scene, object and quest definitions;
-- game schemas and validators;
-- deterministic conditions and quest progression;
-- game state, inventory, notebook, truth-layer and archive-ID handling;
-- versioned save/load, backup, recovery, import/export and reset;
-- Systems Engineer's public engine API and `machineDisplay` snapshot;
-- the stable canonical archive reference `photo-02` rather than copying its source record;
-- existing shared machine audio APIs and the updated soundscape source/provenance work;
-- QA's state/save regression harness and archive/source checks.
-
-The earlier `game.html` interaction flow remains covered only as a legacy state/save regression harness. Its pass status must not be reported as proof that the corrected game can be played inside the original cabinet.
+All workflow steps passed: JavaScript syntax; Cabinet Forecourt world/game-state validation; interface hierarchy and shell geometry; archive, relationships and local assets; media manifest.
 
 ## 5. QA-owned changes in this correction round
 
-- `tests/machine-host-architecture.test.mjs` — P0 tests for the original cabinet, CRT mount, separate-page prohibition, service-worker shell, existing physical controls, archive runtime, navigation and engine load order.
-- `tests/game-integration.test.mjs` — removed assertions that treated the standalone shell and launch link as accepted; retained the legacy state/save harness but no longer labels it host acceptance.
-- `tests/soundscape-handoff.test.mjs` — aligned assertions with the Sound Designer's updated original-document activation contract.
-- `.github/workflows/qa-baseline.yml` — added application entry, game runtime, machine integration, CRT/shell styles, service worker, Systems engine modules, world/schema JSON and game soundscape paths to QA triggers.
-- `docs/CABINET_FORECOURT_PLAYTEST_GUIDE.md` — added physical selector, coin, HOME, pickup, CRT and URL-stability checks; leaves semantic mapping to the Game Designer.
-- `docs/CABINET_FORECOURT_QA_HANDOFF.md` — added the current cross-agent responsibilities, P0 blockers and QA exit criteria.
-- This report.
+- `tests/machine-host-architecture.test.mjs`: P0 machine-host and current control-contract acceptance tests. The selector/HOME assertions were revised after the Game Designer clarified that physical selectors remain archive navigation and HOME always returns to stable Forecourt while game mode is active.
+- `docs/CABINET_FORECOURT_PLAYTEST_GUIDE.md`: the control audit now follows the latest selector, COIN, HOME and MEMORY / PICK UP rules in the Game Designer's §§3–6. It no longer instructs testers to expect game-specific labels on the physical selectors.
+- `docs/CABINET_FORECOURT_QA_REPORT.md`: this report.
+- `docs/CABINET_FORECOURT_QA_HANDOFF.md`: role handoff and browser verification conditions.
+- Earlier workflow work in `.github/workflows/qa-baseline.yml`: triggers QA when the canonical entry, game adapter, cabinet/runtime integration, CSS, service worker, Systems engine, world/schema data or soundscape contract changes.
 
-QA did not edit `index.html`, `game.html`, `js/machine.js`, `js/interaction-model.js`, Systems engine files, scene/object/quest data, Sound Designer-owned configuration or shared audio runtime files.
+No QA changes were made to Web Developer-owned runtime or UI files, Systems-owned engine/state files, Game Designer-owned design/world files or Sound Designer-owned sound configuration.
 
-### QA commit record
+## 6. Real-browser verification still required
 
-QA commits created in this correction round (shared branch history is interleaved with other collaborators' commits):
+No real-browser screenshot or interactive browser session was performed in this QA pass. The automated Node/fake-DOM and source-level checks do not prove:
 
-- `c9fa7cc` — add P0 machine-host architecture gate.
-- `0183103` — stop treating the standalone game shell as accepted.
-- `1cc27d5` — trigger QA on application integration changes.
-- `e426ab2` — add physical cabinet-control playtest checks.
-- `67df9c6` — make separate-page and CRT/control failures explicit.
-- `1fbea31` — verify Systems engine script load order.
-- `b6a65ea` — remove stale standalone-renderer TODOs from host acceptance.
-- `ae9040d` — align soundscape test with the revised shared-audio config.
-- `46fd4f9` — add machine-host integration role handoff.
+- the original cabinet remains correctly composed and visible across actual desktop and mobile viewports;
+- CRT content is correctly clipped, scaled and scrollable within the physical display area;
+- all pointer and touch targets respond correctly on real devices;
+- keyboard focus order and screen-reader announcements are understandable in the actual rendered DOM;
+- actual audio playback, mute persistence and browser autoplay permissions behave as expected;
+- a first-time visitor discovers the contextual photo-02 entry, archive return, Carbon Slip pickup and optional discovery without coaching.
 
-## 6. Cross-agent handoff
+The updated collaborator playtest guide contains the specific machine control matrix and 5–10-minute unfamiliar-player protocol. It should be run against a real browser build before the overall project owner accepts the slice.
 
-### Web Developer — P0 owner
+## 7. Cross-agent handoff
 
-- Remove the external game launch link.
-- Mount the game renderer within the original `#screen-content` CRT.
-- Load the Systems scripts in order, initialize the engine from canonical world data and render its `machineDisplay` snapshot.
-- Route the existing eight selectors, coin, HOME and pickup through the approved state-specific mapping; do not add a duplicate game control bank.
-- Integrate a top-level game view with the existing machine interaction model, keeping game scene changes within the CRT.
-- Route HOME to the engine's stable return operation without navigation or progress loss.
-- Preserve archive, purchase, collection, receipts, maintenance, responsive layout and shared audio.
-- Remove the standalone page and game-only CSS from the service-worker shell after verifying migration completeness; bump cache namespaces as appropriate.
+### Web Developer
 
-QA has not changed these Web Developer-owned files.
+The source-level architecture and machine-control assertions are green. Next perform real-browser integration verification: inspect the cabinet/CRT geometry at desktop and narrow mobile widths; exercise PHOTO → `photo-02` → FOLLOW RETURN TRACE; test archive selectors and BACK TO TRACE; test HOME from Return Channel and subviews; test pickup ownership with archive transaction and maintenance states; confirm no duplicate audio cues and no console errors.
 
-### Game Designer — mapping required
+### Systems Engineer
 
-Provide the full eight-selector binding table and coin semantics for archive and game states. Confirm how pickup and HOME map to the slice. QA will test the approved design rather than invent a new control grammar.
+The current public engine API is loaded from the canonical application. Keep engine scene/save state separate from archive transactions and collection. Any API or save migration change must continue to run the host and persistence tests.
 
-### Systems Engineer — engine boundary
+### Game Designer
 
-The public engine API and save boundary are present. Continue to keep engine state independent from archive transaction/collection state and coordinate any API changes with Web Developer.
+The latest approved design has been reflected in QA. In particular, the eight physical selectors retain their archive-category meanings; hotspots carry scene interactions; COIN remains an archive credit; HOME calls the stable engine return; MEMORY / PICK UP is context-sensitive. QA will use the latest handoff as the source of truth if this design changes again.
 
-### Sound Designer — shared audio
+### Sound Designer
 
-The revised soundscape contract continues to describe one original `JIHANKI_AUDIO` owner, no autoplay or second game-only mute state, and no sound-dependent progression. QA updated its test for this schema; no sound runtime changes were made by QA.
+The shared machine audio contract remains tested through the Sound Designer's current soundscape metadata and the original audio owner. Progression remains readable without sound; real playback and mute persistence still require browser/device verification.
 
-## 7. Browser and playtest limitations
+## 8. Branch and release state
 
-No real-browser screenshot, physical mobile/touch test, screen-reader test or unfamiliar-player session was performed in this QA environment. The Node fake DOM can validate module/state wiring but cannot prove:
+- Latest PR head at report preparation: `28eba61cffd89e9d4313df5b90b5bd3b55377489`.
+- PR #18 remains open and draft.
+- Branch comparison: 107 commits ahead and 2 behind `main`.
+- No merge, deployment, reset, force-push or main-branch repair was performed.
+- The earlier two accidental QA-only commits on `main` remain the previously disclosed owner-controlled history issue; QA has not attempted to rewrite or revert that history.
 
-- the physical cabinet remains visually present at all responsive sizes;
-- CRT content is clipped and composed correctly within the real screen geometry;
-- pointer and touch targets work on devices;
-- real focus order and screen-reader announcement quality;
-- actual ambient/SFX playback, one-shot mute behaviour or browser audio permissions;
-- 5–10-minute first-time discoverability.
-
-The collaborator playtest guide begins with the architecture gate. Do not run a player session against the separate page and call it a successful Cabinet Forecourt playtest.
-
-## 8. Acceptance decision and next gate
-
-**Current status: BLOCKED / P0 architecture failure.**
-
-QA can approve only after the integrated renderer runs from `index.html`, stays inside the original CRT, uses the existing machine controls, preserves archive behaviour and passes the new P0 tests. Then run real desktop/mobile, keyboard/touch, accessibility, audio and unfamiliar-player checks using the playtest guide.
-
-PR #18 remains open/draft. No merge or deployment has been performed.
-
-## 9. Branch coordination incident from the earlier QA round
-
-The earlier report recorded two accidental QA-only commits on `main` caused by omitting the explicit branch argument in two GitHub file updates:
-
-- `1cf73756a5fdd5981080eeff656b348d164f2e64`
-- `f6240a8671d7686c748a72ff97f07adca118bcf1`
-
-Those commits touched only QA test/helper files; equivalent corrections were separately committed to the feature branch. QA has not reset, amended, reverted or force-pushed `main`. The branch still reports two commits behind `main`; the owner retains control of any history repair.
-
-The feature branch is shared. All QA changes in this round were explicitly targeted to `docs/art-game-direction-and-milestones`, and no merge or deployment was initiated.
+**QA conclusion:** the machine-host architecture and current source-level control contract pass the automated gate (76/76). Overall Cabinet Forecourt acceptance remains pending real-browser, accessibility, responsive-device and unfamiliar-player verification.
