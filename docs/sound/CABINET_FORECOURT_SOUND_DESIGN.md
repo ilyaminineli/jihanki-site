@@ -2,7 +2,7 @@
 
 **Role:** Sound Designer  
 **Branch:** `game-design`  
-**Latest shared source snapshot re-audited:** `8173f1ae52598a0f1f455703a47a8500a699129d`  
+**Latest shared source snapshot re-audited:** `f70d18b0acd17e275df5e92b27d42e4f7333fb58`  
 **Sound-map event-contract commit:** `9803169835023dcfcb0d45b5c80d9bbf8f410c8a`  
 **Earlier Sound commits:** `0eda845286b255b5f7c38c7bdc7cc29168cf9f28`, `9a44601dbe87ef79fdb131be41d7e90dd236ff04`, `f7e7627c0d9c417e08c6ee2a7a1703a8aafe3aeb`  
 **Task / feature:** `JH-SND-001` / `JH-FTR-016`  
@@ -203,6 +203,28 @@ Archive/reference validator run **#1395 / ID `46733071065`** failed on that same
 - `docs/design/templates/ART_GAME_MECHANIC_DESIGN_TEMPLATE.md:71` → the same unresolved target.
 
 JavaScript syntax, game-world/state tests and interface hierarchy/shell geometry checks passed before the archive/reference step. Media-manifest workflow validation was skipped after the archive-link failure. The Sound Designer verified the cue source records and manifest paths separately by source inspection; this does not convert the failed workflow into a passing archive validation. The broken Design links are outside Sound ownership and must be routed to the Game Designer / Integration Coordinator.
+
+### Subsequent integrated validation after the Design link corrections
+
+The two unresolved relative links were corrected outside Sound ownership:
+- `docs/design/research/LIMINAL_ART_GAME_REFERENCE_STUDY.md:279` was corrected in Design commit `fb3501cb14d214773098e763d9d17eb9d3495e73`.
+- `docs/design/templates/ART_GAME_MECHANIC_DESIGN_TEMPLATE.md:71` was corrected in Design commit `f7ef9ce3a97c2fed348abc281aa59f64fba26a54`.
+
+The corrected integrated branch passed archive/reference validation:
+- Archive run **#1399 / ID `46734631028`** on `b718559b9e488c05a62a8d7c89d9cee50fb48085`: success; integrity check passed.
+- Archive run **#1400 / ID `46734851757`** on `c2aff9657c5b936ab5e4fb831a797c9c2b5a20e7`: success.
+- Archive run **#1401 / ID `46735026018`** on `c8ffa92f0d656bf4f0e39fe879899d092bfb373e`: success; integrity check passed.
+- Archive run **#1402 / ID `46735153953`** on `efb25cc8eced7edc07785683fa48e8602943eea0`: success.
+
+QA baseline results on subsequent snapshots:
+- Run **#160 / ID `46734851892`** on `c2aff965`: 89 passed, 0 failed, 0 skipped, 0 TODO.
+- Run **#161 / ID `46735025983`** on `c8ffa92`: 89 passed, 0 failed, 0 skipped, 0 TODO.
+- Run **#163 / ID `46735188941`** on `c5389ad819eae4f033babe63f7dbc0a924e17557`: 89 passed, 0 failed, 0 skipped, 0 TODO.
+
+The source diff since Sound's evidence refresh commit `a070433ed30fe1fe15f87c7e4b5f48e8be8221dd` contains Design and Systems handoff updates, the two Design link corrections, a Systems test-title clarification, and an update to the owner-correction evidence ledger. It does not change the Sound map, shared audio runtime, game host or Systems event implementation. These runs provide automated repository evidence only; they do not prove browser playback, audible mix or physical-device mute behaviour.
+
+Archive run **#1403 / ID `46735188964`** for `c5389ad` and run **#1404 / ID `46735337992`** for `f70d18b` were still in progress when checked. QA run **#164 / ID `46735338004`** was queued for `f70d18b`. Do not represent these current-HEAD checks as passed until completed.
+
 
 ### Not verified by Sound Design
 
