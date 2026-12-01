@@ -1,50 +1,65 @@
 # JIHANKI — Agent Work Board
 
-**Purpose:** Track ownership, status, dependencies and acceptance for work performed by specialist agents.
-**Board owner:** Integration Coordinator.
-**Specialist agents:** Do not edit this shared board directly. Update your own handoff in `docs/agents/handoffs/`; the coordinator reconciles it here.
-**Current branch at board creation:** `docs/art-game-direction-and-milestones`
-**Snapshot note:** The initial statuses below are based on the latest available branch handoffs and QA documents. The coordinator must re-check the actual branch HEAD and update these statuses before treating them as current.
+**Purpose:** Track specialist ownership, status, dependencies and acceptance evidence.  
+**Board owner:** Integration Coordinator. Specialists must update their own canonical handoff, not this shared board.  
+**Current shared branch:** `docs/art-game-direction-and-milestones`  
+**Audit base HEAD:** `6351ac3b698881cdab27f07db47f70256946dbc2`  
+**PR #18:** open / draft / unmerged.  
+**Snapshot:** 1 December 2026, after remote source audit.
 
 ## Status vocabulary
 
 - `proposed` — suggested, not approved.
-- `ready` — task brief and dependencies are approved.
-- `in-progress` — owned work is underway.
-- `blocked` — progress depends on an unresolved external item.
-- `handoff-refresh-needed` — implementation/design exists, but the persistent role handoff is missing or stale.
-- `owner-test-needed` — specialist/automated work is complete enough for the owner's manual verification.
-- `in-review` — integration evidence is assembled and awaiting review.
-- `accepted` — acceptance criteria and evidence are complete.
-- `deferred` — explicitly postponed by the project owner.
+- `ready` — brief and dependencies approved.
+- `in-progress` — owned work underway.
+- `blocked` — depends on an owner decision or missing dependency.
+- `handoff-refresh-needed` — role handoff missing, placeholder or stale.
+- `owner-test-needed` — source work exists; independent owner/browser/device verification remains.
+- `in-review` — evidence assembled; awaiting review.
+- `accepted` — acceptance criteria and evidence complete.
+- `deferred` — explicitly postponed by owner.
 - `rejected` — explicitly declined or superseded.
 
 ## Current integration snapshot
 
-| Task ID | Area | Accountable owner | Initial status | Evidence / next action |
-|---|---|---|---|---|
-| JH-INT-001 | Cross-agent reconciliation and registry population | Integration Coordinator | ready | Compare source, design, QA and handoffs; populate the Feature Registry and reconciliation report. |
-| JH-SYS-001 | Systems role handoff | Systems Engineer | handoff-refresh-needed | No dedicated Systems Engineer handoff was present in the inspected tree. Reconcile against the engine integration document and create a factual handoff. |
-| JH-DES-001 | Game Designer handoff | Game Designer | handoff-refresh-needed | The prior design handoff is retained under reports; refresh the canonical handoff against current HTML, host mappings and QA evidence. |
-| JH-WEB-001 | Machine-host interface verification | Web Developer | owner-test-needed | Source implementation and action-bank QA coverage are documented; visual, touch, keyboard and real-browser checks remain. |
-| JH-QA-001 | Integrated browser/device QA | QA Engineer | owner-test-needed | Automated baseline is reported as 82/82 at the tested commit; run/record current-head and manual verification separately. |
-| JH-SND-001 | Shared audio verification | Sound Designer | owner-test-needed | Source mapping is documented; audible playback, mute behaviour and optional audio audition remain to be verified. |
+| Task ID | Area | Owner | Status | Evidence / next action |
+| --- | --- | --- | --- | --- |
+| JH-INT-001 | Cross-agent reconciliation, audit and registry | Integration Coordinator | in-review | Audit and canonical Feature Registry populated from source. Owner review required for Field Impression, stale PR body and release decision. |
+| JH-SYS-001 | Systems canonical handoff | Systems Engineer | handoff-refresh-needed | Handoff exists but is a placeholder. Document active engine API, state, save/recovery, tests and exact commits. |
+| JH-SYS-002 | Field Impression state/API support | Systems Engineer | blocked | Active host/API has no visitor free-text route. Wait for owner + Designer implement/defer decision; if approved, design game-save-only API and isolation tests. |
+| JH-DES-001 | Game Designer handoff and implementation checklist | Game Designer | handoff-refresh-needed | Canonical handoff is a placeholder; older report is in `docs/agents/reports/game-designer/`. Correct bank status using HTML/CSS/host/test evidence. |
+| JH-DES-002 | Field Impression scope and acceptance | Game Designer | blocked | Recommend implement/defer to owner; update design/checklist only after decision. |
+| JH-WEB-001 | Cabinet host and physical action-bank owner test | Web Developer | owner-test-needed | Source bank/host exists; browser/device verification remains for controls, CRT navigation, focus, keyboard/touch, responsive layout and arbitration. Update own handoff with evidence. |
+| JH-QA-001 | Current-head automation and integrated browser/device QA | QA Engineer | owner-test-needed | Prior report records 82/82 at `af3b46a`; no current-head run was confirmed in this audit. Run on latest branch and keep browser claims distinct. |
+| JH-QA-002 | QA workflow doc-path filters | QA Engineer | ready | `qa-baseline.yml` still names old flat doc paths; align with current canonical folders so docs-only changes trigger QA baseline. |
+| JH-SND-001 | Shared-audio documentation reconciliation | Sound Designer | handoff-refresh-needed | Current host emits one `button` cue after accepted flagged `operate`; Sound handoff and sound JSON say cue is missing. Refresh own doc/handoff/map. |
+| JH-OWN-001 | Field Impression scope decision | Project owner | blocked | Decide implement within this slice or formally defer. |
+| JH-OWN-002 | Independent browser/device acceptance | Project owner | owner-test-needed | Use `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`; cover both scenes, physical banks, machine controls, persistence, audio, responsive layout and accessibility. |
 
 ## Task register
 
-Add one row per approved task. Never use a vague task such as “finish the game”; split it into independently verifiable outcomes.
-
-| Task ID | Feature IDs | Role / owner | Scope | Allowed paths | Dependencies | Acceptance evidence | Status |
-|---|---|---|---|---|---|---|---|
-| — | — | — | No additional task registered | — | — | — | — |
+| Task ID | Feature IDs | Owner | Scope / allowed paths | Dependency | Acceptance evidence | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| JH-INT-001 | JH-FTR-001–019 | Integration Coordinator | Reconcile runtime/design/QA/handoffs; maintain `INTEGRATION_AUDIT.md`, `INTEGRATION_RECONCILIATION_REPORT.md`, this board and `FEATURE_REGISTRY.md`. | Current shared branch and canonical docs | Remote inventory, branch comparison, control audit, source evidence, role boundaries preserved; no merge/deploy. | in-review |
+| JH-SYS-001 | JH-FTR-013–014, JH-FTR-018 | Systems Engineer | Refresh only `docs/agents/handoffs/systems-engineer.md`; Systems-owned engine files only by separate task. | Current source; Field Impression owner decision | API/state/save/recovery/test contract, known limits and exact commit SHAs. | handoff-refresh-needed |
+| JH-SYS-002 | JH-FTR-018 | Systems Engineer | If approved, add bounded visitor-note mutation to game-owned state/save domain; otherwise document technical deferral. | JH-OWN-001 + Game Designer specification | Validation, length limits, truth layer, save/import/export/reset/recovery and no archive mutation tests. | blocked |
+| JH-DES-001 | JH-FTR-002–008, JH-FTR-013, JH-FTR-018 | Game Designer | Refresh own handoff and `docs/design/CABINET_FORECOURT_GAME_DESIGN.md`. | Current source inventory | Accurate visitor access paths, scene/control semantics, truth layers, bank status and Field Impression status. | handoff-refresh-needed |
+| JH-DES-002 | JH-FTR-018 | Game Designer | Propose Field Impression implement/defer; update approved design after owner decision. | JH-OWN-001 | Explicit decision consistently reflected in design and registry. | blocked |
+| JH-WEB-001 | JH-FTR-001–012, JH-FTR-017 | Web Developer | Browser/device test cabinet host, both physical banks, CRT routes and arbitration; refresh own handoff. | Latest branch; Field Impression decision if in scope | Device/viewport, controls tested, failures, reproduction notes and evidence captured. | owner-test-needed |
+| JH-QA-001 | JH-FTR-001–019 | QA Engineer | Rerun tests/validators on latest branch and complete manual matrix; refresh own QA records. | Latest shared HEAD; agreed Field Impression scope | Exact tested SHA, workflow IDs/results, coverage, browser/device limitations. | owner-test-needed |
+| JH-QA-002 | JH-FTR-001–019 | QA Engineer | Update `.github/workflows/qa-baseline.yml` path filters for moved docs. | Review intended path scope with owner/coordinator | Filters cover current doc paths; suitable CI evidence. | ready |
+| JH-SND-001 | JH-FTR-016 | Sound Designer | Refresh own handoff, `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md` and `data/game-soundscape.json`. | Current `cabinet-host.mjs` | Accepted flagged `operate` produces exactly one shared `JIHANKI_AUDIO.sfx("button")`; no duplicate; shared mute documented; playback remains unverified. | handoff-refresh-needed |
+| JH-OWN-001 | JH-FTR-018 | Project owner | Decide whether visitor-authored Field Impression is part of this vertical slice or deferred. | None | Explicit implement/defer decision reflected in design/board/registry. | blocked |
+| JH-OWN-002 | JH-FTR-001–017 | Project owner | Perform independent browser/device acceptance using playtest guide. | Latest branch; JH-OWN-001 where applicable | Recorded manual checklist, device/viewport, failures and owner acceptance decision. | owner-test-needed |
 
 ## Operating rules
 
-1. Every implementation task must have a unique task ID and an accountable owner.
-2. Every new or changed visitor-facing feature must have a stable Feature ID in the Feature Registry.
-3. A specialist may propose a feature but must not silently add it to the approved scope.
-4. Specialists update only their own handoff and owned files. The Integration Coordinator updates this board and the central Feature Registry.
-5. Record the exact base SHA, resulting commit SHA, changed paths, tests actually run and any unavailable verification.
-6. A task is not accepted because a commit exists. Acceptance requires the agreed evidence and an up-to-date handoff.
-7. Do not mark an item complete when it is only documented, hidden without a documented access route, or unverified in the relevant environment.
-8. The project owner controls merge, release and deployment decisions.
+1. Every implementation task has a unique ID and one accountable owner.
+2. Every visitor-facing feature has a stable Feature ID in the canonical registry.
+3. A specialist proposal is not approved scope until the owner accepts it.
+4. Specialists update only their own handoffs and owned implementation paths. The Integration Coordinator updates this board and the shared registry.
+5. Record exact base SHA, resulting commit SHA, changed paths, tests actually run and unavailable verification in the responsible handoff.
+6. A task is not accepted because a commit exists; acceptance requires agreed evidence and a current handoff.
+7. Never mark designed-only, inaccessible or unverified features as done.
+8. The owner controls merge, release and deployment.
+9. Preserve branch history and other agents' work. No force-push, reset, history rewrite, merge or deployment without owner approval.

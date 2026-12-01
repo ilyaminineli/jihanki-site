@@ -1,49 +1,51 @@
 # JIHANKI — Feature Registry
 
-**Purpose:** Canonical inventory of JIHANKI's approved and existing player-facing features, technical systems and their verification state.
-**Owner:** Integration Coordinator. Specialists supply evidence in their role handoffs; they do not independently edit this shared registry.
+**Purpose:** Canonical inventory of approved and existing visitor-facing JIHANKI features.  
+**Owner:** Integration Coordinator. Specialists provide evidence in their own handoffs; they do not independently edit this registry.  
+**Audited branch:** `docs/art-game-direction-and-milestones`  
+**Audit base HEAD:** `6351ac3b698881cdab27f07db47f70256946dbc2`  
+**Canonical host:** `index.html` / original vending-machine cabinet.
 
-## Feature status model
+## Status model
 
-Use separate status fields for design, implementation, integration, discoverability and verification. Do not collapse them into a single “done” label.
+- **Implemented and verified:** Implementation exists and relevant source/automated checks have passed. This does not imply browser/device usability.
+- **Implemented, browser verification pending:** Real host UI/interaction exists, but visual/device/browser behaviour remains unverified.
+- **Implemented but inaccessible:** Code exists but the visitor has no route in the canonical application.
+- **Partially implemented:** Some approved behaviour works; a material part is absent.
+- **Designed only:** Appears in approved design but is not available in active runtime.
+- **Contradictory:** Current sources disagree; both live source and unresolved documents must be stated.
+- **Deferred / Rejected / Blocked:** Use only with an owner-approved decision or actual dependency.
 
-- **Design:** not specified / proposed / approved / deferred / rejected.
-- **Implementation:** absent / partial / implemented.
-- **Integration:** disconnected / connected / conditionally connected.
-- **Access:** player-facing route / conditional route (state must be named) / no visitor-facing route / not player-facing.
-- **Verification:** not tested / source-checked / automated tests passed / browser-tested / device-tested / playtested.
-
-A feature is not “implemented” merely because a document, schema, test or proposal exists. A feature is not “discoverable” merely because its HTML or handler exists. Record the exact visitor route and the state conditions under which it appears.
+Keep source/automated, browser, device and unfamiliar-player evidence separate.
 
 ## Registry
 
-The Integration Coordinator must populate and validate this table during the current cross-agent audit. Do not invent implementation claims to fill empty cells.
-
-| Feature ID | Feature | Design source | Runtime source | Visitor access path / visibility conditions | Responsible role | Design | Implementation | Integration | Verification | Open issue / dependency |
-|---|---|---|---|---|---|---|---|---|---|---|
-| — | Coordinator to populate from the actual branch and specialist evidence | — | — | — | — | — | — | — | — | — |
-
-## Required entry fields
-
-For every feature, record:
-
-- Stable Feature ID; keep it unchanged across rounds.
-- Visitor-facing name and one-sentence purpose.
-- Design source document and relevant section.
-- Actual runtime files, DOM IDs, selectors, exported APIs or data IDs.
-- Exact path a visitor follows to reach it.
-- Visibility and disabled conditions, including scene/state dependencies.
-- Accountable specialist role.
-- Design, implementation, integration, access and verification states.
-- Test evidence with commit SHA, workflow/run ID or manual test record.
-- Known limitation, unresolved decision or explicit deferral.
+| Feature ID | Feature / description | Player access path and visibility | Runtime implementation | Design source | Responsible role | Current status | Verification evidence | Remaining limitations |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| JH-FTR-001 | **Persistent cabinet host.** Original JIHANKI remains the player-facing world. | Open canonical site; cabinet and CRT persist in archive/game states. | `index.html` `#jihanki`, `#screen-content`; `js/game/cabinet-host.mjs` | Machine Integration Contract; Art Game Direction; Cabinet Forecourt Design | Web Developer | Implemented, browser verification pending | `tests/machine-host-architecture.test.mjs`; prior QA baseline #93 | Browser visual proof in every state outstanding. |
+| JH-FTR-002 | **Original archive selectors.** Eight controls retain archive categories. | VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES, PERFORMANCE physical bank; available in game and archive mode. | `index.html` `#products .product`; `js/machine.js` | Contract §3; Cabinet Forecourt Design §5 | Web Developer / Machine runtime | Implemented, browser verification pending | Machine-host and game-action bank tests assert separation | Manually test all categories and BACK TO TRACE. |
+| JH-FTR-003 | **Contextual trace entry.** Entry attached to canonical record, not a launcher. | PHOTO → `photo-02` → FOLLOW RETURN TRACE. | Host `memory-opened` listener, `ensureArtifactTraceAction()`, `handleTraceAction()` | Cabinet Forecourt Design §3 | Web Developer / Game Designer | Implemented, browser verification pending | Host source and machine-host tests | First-visit discoverability, saved-state resume and focus need browser test. |
+| JH-FTR-004 | **Cabinet Forecourt scene.** Fictional roadside signal in original CRT. | Follow trace; select CRT hotspot or action-bank control. | `data/game/world.json` `cabinet-forecourt`; host `renderScene()` | Cabinet Forecourt Design §§4, 7 | Game Designer / Systems / Web | Implemented, browser verification pending | World validator, engine/host tests | Visual fidelity, hotspot placement and responsive layout not browser-tested. |
+| JH-FTR-005 | **Return Channel scene.** Fictional internal machine view, not separate app. | Enter via Forecourt SEAM; return via in-CRT route or HOME. | `data/game/world.json` `machine-interior`; host renderer | Cabinet Forecourt Design §7 | Game Designer / Systems / Web | Implemented, browser verification pending | World validator and engine tests | Browser/device scene and return pass pending. |
+| JH-FTR-006 | **Additional physical game-action bank.** Eight small controls, separate from archive selectors. | Visible only during valid active game CRT scene; labels change by scene. | `index.html` `#game-action-buttons`; `css/game-action-buttons.css`; host `GAME_ACTIONS_BY_SCENE` | Cabinet Forecourt Design §5; `css/layout/jihanki_layout.css` | Web Developer | Implemented, browser verification pending | `tests/game-action-bank-handoff.test.mjs`; QA baseline #93 as reported | Automated geometry/mapping does not prove touch legibility, focus or actual display. |
+| JH-FTR-007 | **CRT hotspots.** Labelled scene actions. | Dynamic buttons within Forecourt/Return Channel CRT. | `renderHotspots()`, `performHotspot()`, world spot IDs | Cabinet Forecourt Design §§7–8 | Systems / Game Designer / Web | Implemented, browser verification pending | Engine/host regressions | Browser keyboard/touch parity and focus restoration pending. |
+| JH-FTR-008 | **Contextual return controls.** Return without navigating away. | BACK TO TRACE after archive view; FOLLOW RETURN TRACE on `photo-02`. | Host `addScreenReturnControl()`, `ensureArtifactTraceAction()` | Cabinet Forecourt Design §§3–4 | Web Developer | Implemented, browser verification pending | Machine-host tests | Verify same-scene restore, URL stability and focus. |
+| JH-FTR-009 | **COIN archive credit.** Original credit input remains machine-owned. | Physical COIN button; existing transaction rules apply. | `#coin-button`; `acceptCoin("physical")`; interaction model (credit cap 9) | Contract §3; Cabinet Forecourt Design §6 | Machine / Web | Implemented and verified (source/automated) | Machine-host tests assert archive-credit ownership | Browser accepted/rejected feedback still needed; never use as quest currency. |
+| JH-FTR-010 | **HOME / Escape return.** Stable Forecourt return without resetting progress. | Physical HOME during game mode; Escape in active game CRT. | Host HOME capture; `engine.returnToStart()`; original machine HOME outside game mode | Contract §§3, 8; Cabinet Forecourt Design §6 | Web / Systems | Implemented, browser verification pending | Machine-host tests cover game-mode HOME preservation | Browser progress, focus and ordinary HOME regression pending. |
+| JH-FTR-011 | **MEMORY / PICK UP arbitration.** Physical pickup stays distinct from archive dispense/service. | Forecourt retrieves pending Carbon Slip once; Return Channel opens Pocket; archive/service states remain machine-owned. | Host capture handler, `pendingGameDelivery()`, `engine.performAction("pickup-tray")`; machine handler | Contract §3; Cabinet Forecourt Design §6 | Web / Systems | Implemented and verified (source/automated) | Host/engine/machine regressions; Web handoff describes arbitration | Browser touch, repeat pickup, pending purchase and maintenance hold pending. |
+| JH-FTR-012 | **Pocket, authored Field Notebook and Save/Status.** In-CRT panels for game state. | CRT nav or physical bank; MEMORY / PICK UP opens Pocket in Return Channel. | Host `renderPocket()`, `renderNotebook()`, `renderStatus()`; engine snapshot | Cabinet Forecourt Design §§4, 9 | Web / Systems | Partially implemented | Source inspection; engine save/notebook tests; QA report | Authored notes/panels exist; visitor-authored Field Impression does not. |
+| JH-FTR-013 | **Three Marks optional discovery.** Deterministic fictional comparison. | Enter Return Channel; collect Carbon Slip, inspect relay, Listen at pipe, COMPARE. | `quest-three-marks`; `data/game/world.json`; engine reward `obj-return-rubbing` | Cabinet Forecourt Design §8 | Game Designer / Systems | Implemented and verified (world/engine automation) | `scripts/validate-game.mjs`; engine tests; prior QA baseline | Browser loop/repeat-safe reward pending. `sound-heard` means Listen selected, not proof of audible sound. |
+| JH-FTR-014 | **Game-local save.** Versioned save, backup/recovery, import/export/reset, isolated from archive. | CRT SAVE / STATUS → Export, Import, Reset Game Save. | `js/game-state.js`, `js/game-save.js`, `js/game-engine.js`; keys `jihanki.game-engine.*.v1` | Contract §§2, 8; engine integration doc | Systems / Web | Implemented and verified (automated tests) | Game engine/save tests; QA baseline as reported | Browser storage quota, reload, recovery and offline test pending. |
+| JH-FTR-015 | **Archive transaction and collection separation.** Credits, purchases, receipts and archive collection remain machine-owned. | Existing archive item/purchase/pickup flow. | `js/machine.js`, `js/interaction-model.js`, archive/receipt/collection modules | Contract §§3, 6 | Web / Systems | Implemented and verified (source/automated) | Machine-host and archive/collection regressions | Owner should verify archive transaction flow after game interaction. |
+| JH-FTR-016 | **Shared machine audio.** Same audio owner, profiles and mute preference. | Existing machine audio controls; game actions use shared API. | `js/audio.js`, `window.JIHANKI_AUDIO`; host cues | Cabinet Forecourt Design §10; Sound Design Handoff | Sound / Web | Contradictory documentation | Current host emits `sfx("button")` after accepted flagged `operate`; Web handoff confirms; Sound handoff/JSON says cue absent | Sound Designer refreshes cue map/handoff; audible playback and mute tail unverified. |
+| JH-FTR-017 | **Maintenance/service priority.** Existing hidden service mode retains ownership. | Existing service-arm sequence then physical MEMORY / PICK UP hold; not a game quest route. | `js/machine.js` service hold/state; host maintenance guards | Contract §§3, 6; Cabinet Forecourt Design §4 | Web / Machine | Implemented, browser verification pending | Source/host guards | Manual pointer, keyboard, touch and accessibility test needed. |
+| JH-FTR-018 | **Visitor-authored Field Impression.** Interpretive free-text note stored in game-local notebook. | No visitor input route in canonical app. | Active host says unavailable; no host-accessible active engine mutation API. Legacy module is not production route. | Cabinet Forecourt Design §9 | Game Designer / Systems / Web | Designed only / decision required | Design spec and explicit host limitation text | Owner decides implement or formally defer; never write to canonical Notes/archive. |
+| JH-FTR-019 | **Separate playable game page/shell.** Historical standalone approach. | No approved route; `game.html` redirects to `index.html`. | Redirect stub; legacy `js/game/app.mjs` module path not loaded by index | Machine Integration Contract §§4, 9 | Web / Integration Coordinator | Rejected as player-facing architecture | Machine-host architecture P0 tests assert one app and redirect-only page | Legacy files remain unreferenced; confirm references before cleanup. |
 
 ## Change control
 
-1. The Integration Coordinator checks the current branch before editing this registry.
-2. Never remove a previously registered feature silently. Mark it superseded, deferred or rejected and link the decision.
-3. Distinguish a renamed feature from a replacement feature.
-4. When source code changes, update runtime references and verification evidence.
-5. When the access route changes, update the visitor path and the relevant design/playtest documents.
-6. If two sources disagree, record the contradiction in the Integration Audit before changing the status.
-7. Keep this registry concise enough to use as the first stop before starting a new implementation task.
+1. Preserve each stable Feature ID; do not silently remove entries.
+2. Specialists update their own canonical handoff and owned implementation paths.
+3. Integration Coordinator alone updates this registry and the Work Board.
+4. When an access path changes, update both the visitor route and runtime source.
+5. Never convert a design-only or unverified feature to implemented based on a prompt, mockup, stylesheet or test fixture alone.
