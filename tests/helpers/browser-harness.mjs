@@ -26,8 +26,8 @@ export function createMemoryStorage({ initial = {}, failReads = false, failWrite
   };
 }
 
-export function createBrowserHarness({ localStorage = createMemoryStorage(), window = {} } = {}) {
-  const context = vm.createContext({ window, localStorage });
+export function createBrowserHarness({ localStorage = createMemoryStorage(), window = {}, globals = {} } = {}) {
+  const context = vm.createContext({ ...globals, window, localStorage });
   return {
     window,
     localStorage,
