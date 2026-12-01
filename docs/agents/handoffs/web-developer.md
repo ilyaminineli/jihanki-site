@@ -8,7 +8,7 @@
 **Repository:** `ilyaminineli/jihanki-site`  
 **Locked write branch:** `game-design` only  
 **Starting HEAD inspected in this continuation:** `33c7c47083404e4d5de615c0000f1ce250e566f6`  
-**Latest shared HEAD inspected before this handoff update:** `5023fc10a98aa2df71a713225d181dd4d066be6c`  
+**Latest shared HEAD inspected before this handoff update:** `61f6c072a897c1d70b5ae91202c1ed2326bcb73a`  
 **Latest Web runtime commit:** `e1c622a3d6c5d1bfeb7c7a1332b13ccd083ad291`  
 **Latest Web CRT stylesheet commit:** `80ea6391e1edec150fb6e8aa514395c7de10f6b9`  
 **Local checkout:** unavailable. Remote GitHub source/branch operations only; no local working-tree status is claimed.
@@ -21,7 +21,7 @@ Reviewed `docs/README.md`, the Work Board, Feature Registry, Agent Delegation Gu
 
 Current ledger state in JH-UI-001:
 - **C1 — IN_PROGRESS:** machine-owned HOME exit is implemented and regression assertions exist. GitHub Actions run `46724567855` at commit `9a44601dbe87ef79fdb131be41d7e90dd236ff04` completed with 87 passed, 0 failed, 0 skipped, 0 TODO; real-browser/device verification remains outstanding.
-- **C2 — IN_PROGRESS:** approved inline SVG pictograms and full scene-specific accessible names are implemented in source; QA pictogram assertions and real keyboard/touch/browser verification remain outstanding.
+- **C2 — IN_PROGRESS:** approved inline SVG pictograms and all 16 scene-specific accessible names are implemented. QA added per-scene accessible-name, decorative/focusable SVG and no-microtext assertions in `tests/cabinet-host-interaction.test.mjs` (QA commit `2629337cb5c84a4b538cda6481c485f699158a37`). QA run `46731377174` on `38698bc1` reports 89/89 passed; real-browser keyboard/touch and visual verification remain outstanding.
 - **C3 — IN_PROGRESS:** the competing green literal palette was replaced with existing JIHANKI monochrome tokens; visual contrast and side-by-side browser verification remain outstanding.
 - **C4 — IN_PROGRESS:** compact CRT scene/panel work is committed. Long-form game content remains in disclosures inside the single CRT until the machine exposes an approved public dialog adapter; `openSystemPanel()` is currently private to `js/machine.js`, so the host must not manipulate `#artifact` directly.
 - **C5 — BLOCKED:** integrated regression acceptance depends on C1–C4 and real browser/device evidence.
@@ -43,7 +43,7 @@ The main `.crt-game` is the only scroll container. Panel return controls use a s
 
 **Machine-window reuse blocker (important):** `js/machine.js` defines `openSystemPanel()` inside its private closure, but `window.JIHANKI_MACHINE` exports `openItem`, `openMap`, `openSearch`, `openMuseum`, `openArchaeology`, `openSoundscape` and other module entry points—not `openSystemPanel()` or a generic game-panel adapter. `openSystemPanel()` owns the existing artifact dialog's focus return, Tab trap, Escape handling and shared-audio suppression. The Web host does not toggle `#artifact` or implement another modal. Canonical `photo-02` continues to use the existing `JIHANKI_MACHINE.openItem()` path. Long-form game panels stay in compact/disclosure form until the machine owner exposes an approved public dialog API with a clear owner, entry contract, close behavior, game scene/panel return context and focus restoration. No `js/machine.js` change was made by Web.
 
-**Verification boundary:** QA Actions run `46730538492` at host commit `e1c622a3d6c5d1bfeb7c7a1332b13ccd083ad291` reports 88 passed, 0 failed, 0 skipped, 0 TODO (as recorded by the Sound handoff). That run predates CSS commit `80ea6391...`; it does not verify visual fit, contrast, browser or mobile rendering. No local tests or browser/device checks were performed by Web. C4 remains IN_PROGRESS.
+**Verification boundary:** GitHub Actions QA baseline run `46731377174` at commit `38698bc1e78be6f02122eb7f72fb795c706145aa` reports 89 passed, 0 failed, 0 skipped, 0 TODO (recorded by the Sound handoff). QA added `css/crt-game.css` to both push and pull-request path filters in `38698bc1`; this baseline therefore includes the compact-CRT CSS commit `80ea6391...` and updated icon assertions. It is automated regression evidence, not visual/browser/mobile acceptance. Archive validation run `46731351125` failed on two unresolved relative links in Design-owned documents; no Web files were changed for that failure. No local tests or browser/device checks were performed by Web. C4 remains IN_PROGRESS.
 
 ### 2. Repository state and preserved concurrent work
 
@@ -68,7 +68,7 @@ Web commits created in this continuation:
 Concurrent shared commits preserved:
 - Game Designer: `2410f48c1928a238fb90174feed639c37197c3a2` — refreshed the design contract with approved pictogram metaphors/full names and C4 panel-placement rules. A following design commit briefly removed the file; the current branch later restored and completed it at `353abb51a049d34a3fdee2bcfab45b759f64fad3`. The current canonical path is `docs/design/CABINET_FORECOURT_GAME_DESIGN.md`.
 - Sound Designer: `0eda845286b255b5f7c38c7bdc7cc29168cf9f28`, `9a44601dbe87ef79fdb131be41d7e90dd236ff04`, `f7e7627c0d9c417e08c6ee2a7a1703a8aafe3aeb` — reconciled accepted machine-operation cue and HOME sound documentation to current host behavior.
-- QA Engineer: `005d6724c2e3d243a48192b6630d35d6ba3bc7c8`, `0bf2e29b47b76c0c041e39d56340004b035dce8e` — QA handoff/workflow records, including current C1 progress.
+- QA Engineer: `005d6724c2e3d243a48192b6630d35d6ba3bc7c8`, `0bf2e29b47b76c0c041e39d56340004b035dce8e` — QA handoff/workflow records, including current C1 progress; `2629337cb5c84a4b538cda6481c485f699158a37` — per-scene SVG/accessibility regression assertions; `38698bc1e78be6f02122eb7f72fb795c706145aa` — added `css/crt-game.css` to the QA baseline push/PR path filters. The 89/89 baseline run is `46731377174`.
 - Game Designer restore/completion: `353abb51a049d34a3fdee2bcfab45b759f64fad3` — restored the canonical design document and updated it to current icon/C4 status.
 
 The current shared HEAD above is the source revision inspected before this handoff write. Refresh the branch tip before any subsequent commit; other agents are still working concurrently.
@@ -124,10 +124,10 @@ The current shared HEAD above is the source revision inspected before this hando
 
 ### 5. Dependencies and ownership handoffs
 
-- **QA Engineer:** review/adopt the two C1 changes made in QA-owned test files (`tests/cabinet-host-interaction.test.mjs`, `tests/machine-host-architecture.test.mjs`); add checks to `tests/game-action-bank-handoff.test.mjs` for SVG inventory, `aria-hidden`/focusability and exact full scene-specific names; run the latest-head suite and browser/device matrix. Do not treat the historical 87/87 run as verification of C2/C3.
+- **QA Engineer:** the QA-owned C1 test changes and C2 SVG/accessibility assertions are now present; run the suite at the latest HEAD as needed and complete keyboard/touch/browser/device verification. The latest reported 89/89 run is `46731377174` on `38698bc1`, before this handoff/brief-only continuation. Update the owner playtest guide/report for the compact CRT, and preserve the archive-validator broken-link finding for Design/Coordinator resolution.
 - **Game Designer:** the restored approved mapping and C4 placement contract is in `docs/design/CABINET_FORECOURT_GAME_DESIGN.md` at `353abb51a049d34a3fdee2bcfab45b759f64fad3`. No further C2 mapping is needed.
 - **Systems Engineer:** coordinate before moving Field Notebook, Pocket or Save/Status long-form views into `#artifact`; preserve existing save/state APIs and return-context ownership. Field Impression scope remains an owner decision; do not expand it.
-- **Integration Coordinator:** reconcile Work Board/Feature Registry after the owner-correction ledger changes. The brief index still describes the work as “ready for specialist assignment” while its individual ledger shows C1–C3 IN_PROGRESS; the index/Board alignment belongs to the coordinator. PR #18 status is also inconsistent: historical Board/old handoff says open/draft, while later QA reporting says closed/unmerged with a non-`game-design` head. No PR was created, merged or deployed by this role. The archive-validator broken links also need routing to the appropriate document owner.
+- **Integration Coordinator:** reconcile Work Board/Feature Registry after the owner-correction ledger changes. The brief index still describes the work as “ready for specialist assignment” while its individual ledger now shows C1–C4 IN_PROGRESS and C5 BLOCKED; index/Board alignment belongs to the coordinator. PR #18 status is also inconsistent in older records; no PR was created, merged or deployed by this role. The archive-validator broken links also need routing to the appropriate Design owner.
 
 ### 6. Remaining work in priority order
 
