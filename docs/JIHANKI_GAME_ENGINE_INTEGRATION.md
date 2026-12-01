@@ -4,7 +4,7 @@
 **Applies to:** machine-hosted Cabinet Forecourt integration  
 **Canonical player-facing host:** \`index.html\`  
 **CRT content host:** \`#screen-content\`  
-**Status:** Systems API contract implemented; host integration remains Web Developer-owned
+**Status:** Systems engine is integrated with the machine-host runtime and passes current CI; ready for owner testing, with browser/device verification still outstanding
 
 ## 1. Boundary
 
@@ -76,40 +76,40 @@ The subscription callback receives \`(snapshot, event)\`; \`event\` contains \`t
 
 ## 4. Mapping the existing machine controls
 
-The current eight physical selector elements are \`.product[data-category]\`. The physical coin, HOME and pickup elements are \`#coin-button\`, \`#home-button\` and \`#memory-button\`. Their existing non-game behaviour must remain intact.
+The current application retains eight existing archive selectors in index.html. They are the machine's archive navigation controls, not eight game-action buttons. The approved categories are:
 
-The Game Designer owns the context-sensitive semantic mapping from those controls to authored game actions. At the time of this handoff, the design specifies the cabinet/CRT presentation and the pickup/HOME roles, but does not yet provide a complete eight-selector/coin binding table. Do not invent or hard-code missing selector semantics in the engine.
+| Existing control | Label / category | Engine responsibility |
+|---|---|---|
+| #video | VIDEO / video | Opens the canonical video archive in the same CRT; no game action is dispatched |
+| #photo | PHOTO / photo | Opens the canonical photo archive; canonical photo-02 offers FOLLOW RETURN TRACE |
+| #note | UTAU / utau | Opens the existing vocal-work archive; no game action is dispatched |
+| #yokai | DOCS / text | Opens the existing documents/text archive; no game action is dispatched |
+| #music | MUSIC / music | Opens the canonical music archive; no game action is dispatched |
+| #sound | SOUND / sound | Opens sound/listening archive content through the shared audio owner; no game action is dispatched |
+| #text | NOTES / text-index | Opens canonical Notes; the host may expose a separate game Field Notebook panel |
+| #other | PERFORMANCE / performance | Opens the canonical performance archive; no game action is dispatched |
 
-Once the designer's binding table is present, the Web Developer should route the existing controls through the engine using the authored hotspot/action IDs. The engine supports these methods:
+The Game Designer's current control contract deliberately keeps these selectors archive-owned in both ordinary and game mode. Opening a category temporarily replaces CRT content, not game state. BACK TO TRACE restores the exact saved scene context. The game engine must not receive selector clicks as puzzle actions, relabel these controls, or copy an archive navigation action into quest state.
 
-- \`performAction(actionId)\` — resolve and execute an authored hotspot action in the current scene;
-- \`inspect(hotspotId)\` — record a hotspot inspection;
-- \`collect(objectId)\` — add a scene-available game object to the separate game inventory;
-- \`useObject(objectId, targetId)\` — use a carried game object on a valid current-scene target;
-- \`enterScene(sceneId)\` — move to a scene declared as an exit from the current scene;
-- \`returnToStart()\` — physical HOME/return behaviour described below.
+Other physical controls:
 
-For the current authored slice, the pickup control can route to the \`pickup-tray\` collect action. This must update only the game inventory. Do not call \`JIHANKI_COLLECTION.add()\` or issue a purchase receipt for a fictional game object.
+- COIN (#coin-button) remains the original machine-owned archive credit input. It is not game currency, does not unlock quest conditions, and is not intercepted by the game engine.
+- HOME (#home-button), while the machine is in game mode, calls engine.returnToStart(). The engine moves to world.startingSceneId (currently cabinet-forecourt) and preserves inventory, flags, quest state, notebook entries and visited-scene history.
+- MEMORY / PICK UP (#memory-button), in Forecourt, dispatches engine.performAction("pickup-tray") only after the host confirms that the Carbon Slip is the pending game delivery and archive purchase/maintenance handling does not own the event. In Return Channel it opens the game-local POCKET panel. Existing archive dispense, pending purchases and maintenance retain priority.
 
-The physical coin control must not become a quest-condition shortcut or mutate credits as a side effect of game progress. The Designer must first define its exact in-game action. If a real archive purchase is initiated, that remains under the existing transaction lifecycle.
+The engine supports the authored in-CRT actions through current-scene hotspot IDs: performAction(actionId), inspect(hotspotId), collect(objectId), useObject(objectId, targetId), enterScene(sceneId), and returnToStart(). It does not own the cabinet selector bank, COIN, machine transaction lifecycle or maintenance gestures. Do not call JIHANKI_COLLECTION.add() or create a purchase receipt for the fictional Carbon Slip or Return-Channel Rubbing.
 
 ## 5. Machine view state vs. game scene state
 
-These are intentionally separate:
+These remain separate state domains:
 
-- \`JIHANKI_INTERACTION\` owns the machine's top-level view/overlay and transaction state.
-- \`JIHANKI_GAME_ENGINE\` owns the current game scene, visits, hotspot interactions, objects, quest progression, notebook entries and game save.
-- \`machineDisplay.sceneId\` is the current CRT scene derived from the engine snapshot.
+- JIHANKI_INTERACTION owns the machine's top-level view/overlay and transaction state.
+- JIHANKI_GAME_ENGINE owns the current game scene, visits, hotspot interactions, objects, quest progression, notebook entries and game save.
+- machineDisplay.sceneId is derived from the engine snapshot and describes current CRT content; it is not copied into the machine purchase model.
 
-The Web Developer's minimal machine-model integration is to add a top-level \`game\` view and explicit enter/exit-game-mode transitions to \`js/interaction-model.js\`. Do not place game inventory, quest flags, visited scenes or scene progression inside the cabinet purchase/transaction state.
+The current Web integration adds a machine-level game view and explicit enter/exit-game-mode transitions. js/game/cabinet-host.mjs loads the Systems engine, mounts its scene and panels inside the existing #screen-content, and keeps the original cabinet shell present. The eight archive selectors remain machine-owned; when one opens an archive category during game mode, BACK TO TRACE restores the scene without resetting or advancing the engine.
 
-Recommended transition semantics:
-
-- \`ENTER_GAME_MODE\`: switch the top-level machine view to \`game\`, close any machine overlay and clear the current archive selection. Reject entry while a real archive purchase is pending rather than silently altering the transaction.
-- \`EXIT_GAME_MODE\`: switch from \`game\` to the ordinary machine home/archive view. Do not clear the game save or game progress.
-- Scene navigation within game mode: call the engine command; do not create a new machine view for each scene. \`machineDisplay.sceneId\` changes while the top-level machine view remains \`game\`.
-
-These are handoff recommendations, not changes made by the Systems Engineer to the shared machine model.
+A scene change is an engine state transition, not a new machine view or browser route. Entering/exiting game presentation changes the machine view only; it must not create a parallel inventory or clear game progress.
 
 ## 6. HOME and return behaviour
 
@@ -152,30 +152,33 @@ A rejected action has \`accepted: false\`, a stable \`reason\` string and the un
 
 The engine does not play audio. The host can react to scene/action events using the existing shared \`JIHANKI_AUDIO\` owner and the Sound Designer's event-to-cue mapping.
 
-## 9. Open handoffs
+## 9. Cross-role integration status
 
-**Web Developer — required host work**
+**Web Developer — integration present in the latest inspected source**
 
-- Integrate the engine factory and load order into the existing \`index.html\` application.
-- Add machine top-level \`game\` view and enter/exit transitions to \`js/interaction-model.js\`.
-- Call the engine from existing \`js/machine.js\` control handlers and render \`machineDisplay\` inside \`#screen-content\`.
-- Route HOME to \`returnToStart()\` while the machine is in game view.
-- Preserve archive browsing, purchase/receipt transactions, service mode, the physical cabinet shell and all current controls.
-- Do not import or navigate to \`game.html\`.
+- index.html loads the engine scripts in the required dependency order, then js/game/cabinet-host.mjs.
+- The host creates the engine from the single designer-owned data/game/world.json source and renders the derived snapshot inside #screen-content.
+- The machine view has explicit game-mode transitions; original selector and COIN handlers remain machine-owned.
+- HOME returns to the starting Forecourt through returnToStart(); pickup arbitration calls the authored pickup-tray action only when appropriate.
+- The host reuses the shared window.JIHANKI_AUDIO owner.
+- Remaining Web-side verification is a real browser/device pass for CRT fit, touch targets, keyboard/focus, accessibility, audio playback, narrow viewports and service-worker/reload behaviour.
 
-**Game Designer — remaining control data**
+**Game Designer — current control semantics are present**
 
-- Provide the explicit eight-selector binding table and coin-control semantics by machine state.
-- Confirm the physical pickup control maps to the authored \`pickup-tray\` game action.
-- Keep the HOME behaviour as a return to the stable Cabinet Forecourt display while game mode is active.
+- The eight existing archive selectors, their IDs, labels and categories are specified in docs/CABINET_FORECOURT_GAME_DESIGN.md and data/game/world.json orientation text.
+- They deliberately remain archive navigation in game mode. They are not a new eight-button game controller.
+- COIN remains archive-credit-only; HOME returns to stable Forecourt; MEMORY / PICK UP arbitrates the Carbon Slip and game Pocket.
+- Stable scene, hotspot, object and quest IDs are retained. Systems must not add separate content copies or invent more control bindings.
 
-**QA Engineer — new architecture assertions**
+**Sound Designer — shared audio ownership retained**
 
-- Test \`machineDisplay\` as CRT-derived content rather than a page.
-- Verify HOME returns from any game scene even without a declared exit and preserves progress.
-- Test that game pickup never mutates archive collection/receipt/credit state.
-- Verify archive, service and purchase behaviour is unchanged outside game mode.
-- Treat any navigation to \`game.html\` or replacement of the cabinet as P0 failure.
+- The engine only emits state/action events. It does not instantiate playback, set mute preferences or play cues.
+- The host uses the existing window.JIHANKI_AUDIO owner. The soundscape remains outside Systems engine ownership.
+
+**QA Engineer — current automated integration checks are green**
+
+- The latest QA baseline and archive validator are recorded in Section 11.
+- The QA handoff still distinguishes source/automated verification from a real-browser, physical-device or unfamiliar-player test.
 
 ## 10. Systems-owned verification
 
@@ -189,29 +192,85 @@ They exercise deterministic action and quest progression, object use/collection,
 These are engine/unit checks. They do not certify that the Web Developer has completed the actual cabinet/CRT integration, that physical controls are wired correctly, or that the application has been visually verified in a browser.
 
 
-## 11. Verification checkpoint — 1 December 2026
+## 11. Final verification checkpoint — 1 December 2026
 
-**Systems implementation commits:**
+**Latest inspected shared branch:** docs/art-game-direction-and-milestones  
+**Latest inspected HEAD before this Systems handoff update:** e4a293a022f2aa852b4a36d645555b191707968b  
+**Latest inspected commit message:** design: align forecourt design with integrated cabinet
 
-- \`c8af72c\` — initial public engine API, deterministic condition/state modules, save/recovery manager, JSON schemas and Systems unit tests.
-- \`1904f65\` — derived \`machineDisplay\` CRT snapshot and unconditional \`returnToStart()\`; added machine-host integration contract and HOME tests.
-- \`1d7085f\` — aligned Systems test coverage with the explicit compare-to-complete quest rule.
+### Systems implementation
 
-**Verified CI on the machine-host correction branch:**
+The Systems-owned engine, state, conditions and save modules are present at the latest HEAD. The compare from the previous Systems checkpoint to this HEAD shows no changes to the Systems runtime, schemas or Systems unit tests; the intervening commits were from the coordinated Web, QA, Game Designer and Sound work. The public engine API used by the host remains:
 
-- Archive/reference integrity run [#46671167344](https://github.com/ilyaminineli/jihanki-site/actions/runs/46671167344), commit \`67df9c6\`: **passed**.
-- QA baseline run [#46671167244](https://github.com/ilyaminineli/jihanki-site/actions/runs/46671167244), same commit: **62 passed, 5 failed, 2 TODO (69 total)**. All Systems-owned engine and save tests pass in this run. No Systems-owned assertion is among the five failures.
+    const engine = window.JIHANKI_GAME_ENGINE.create({
+      world,
+      objects: world.objects,
+      quests: world.quests
+    });
 
-The remaining QA failures belong to the Web Developer's host integration and are now separated into explicit P0 checks:
+The current host loads the engine dependencies in the required order and calls this same API. The engine is now consumed by the in-cabinet host; the previous Section 11 checkpoint describing a missing renderer/standalone-page blocker is historical and superseded.
 
-1. \`index.html\` still provides a launch path to \`game.html\`.
-2. \`game.html\` is still a separately playable \`.game-page\` application.
-3. \`sw.js\` still precaches the standalone game page and game-only stylesheet.
-4. The current entry script still does not mount game rendering into the existing \`#screen-content\` CRT surface.
-5. The existing coin control is not yet bound through the integrated machine-host game-mode path.
+### CI evidence on the latest inspected HEAD
 
-The two TODOs retained by QA concern the old standalone app's ArrowLeft/ArrowRight focus handling and the renderer not yet loading/exposing the shared engine factory. The Systems factory itself is exposed by the ordered scripts documented in Section 2; Web integration must load those scripts and call it from the machine host.
+- QA baseline run #74 / run ID 46680892057, commit e4a293a022f2aa852b4a36d645555b191707968b: **success**. The isolated Browser-state and archive regression tests job completed successfully.
+- Archive validator run #1269 / run ID 46680891937, same commit: **success**. JavaScript syntax, Cabinet Forecourt world/game-state validation, interface hierarchy/shell geometry, archive/relationships/local assets and media-manifest steps all completed successfully.
+- The preceding published QA report records baseline run #73 as **76 passed, 0 failed, 0 TODO, 0 skipped** at commit 28eba61cffd89e9d4313df6b6b6b0cf7ec5c4e. Run #74 is the later successful run on the current inspected HEAD; its available job result confirms success, but does not expose a per-test count in the job summary.
 
-**Current integration status:** the Systems side of the engine/CRT boundary is ready for the Web Developer to consume. The actual player-facing migration is not complete while the above P0 checks fail. The original cabinet is not yet the host for the playable loop, and no browser-level acceptance is claimed. The Web Developer must complete the host migration before the overall architecture can pass QA.
+### Verification boundary
 
-At the last branch inspection for this checkpoint, branch HEAD was \`b353bef03cd5b37895b5834d5423f55af27e9fc0\`. The QA and Sound commits after \`1d7085f\` were preserved. No Web-owned files, \`js/interaction-model.js\`, \`js/machine.js\`, CSS, \`index.html\`, \`game.html\`, \`sw.js\`, sound handoff or QA-owned files were edited by Systems.
+The Systems engine is covered by its own unit suites:
+
+- tests/game-engine-core.test.mjs
+- tests/game-engine-save.test.mjs
+
+The whole integration is additionally checked by the current QA baseline and archive validator. These are CI/Node/source-level checks. Neither this Systems pass nor the QA report claims a completed real-browser visual session, physical touch-device test, screen-reader test, audible playback audition or unfamiliar-player playtest.
+
+No local repository checkout or local git status is available through the GitHub connector used for this work. No browser automation, screenshot capture or deployment was performed by Systems. The owner retains independent manual acceptance and release decisions.
+
+## 12. Additional cabinet layout reference — eight separate button hit areas
+
+The latest branch contains the owner-supplied css/layout/jihanki_layout.css (blob 71789b31e1e77802d626316cdd45ef4da0b35472). It is a useful geometric supplement to the original machine layout:
+
+- Cabinet artwork: 899 × 1646, positioned at x=3, y=8 within the existing 904 × 1656 machine coordinate canvas.
+- CRT: x=176.91, y=134.87, size 549.18 × 431.25.
+- Existing slot/window rectangles: eight areas of approximately 143.13 × 246.5 at the two existing selector rows.
+- Additional button_1–button_8 rectangles: each 62.76 × 60.24, at x=126 / 282 / 437 / 593 on y=883 and y=1213.
+- Lamps: eight measured 66-pixel strips around the two slot rows.
+- COIN, HOME and MEMORY / PICK UP dimensions correspond to the existing cabinet controls.
+
+**Important distinction:** the current eight .product elements in index.html are the archive selectors and occupy the larger slot/window hit areas. The new button_1–button_8 geometry is a separate set of eight smaller physical button rectangles underneath those slots. These eight additional controls do not currently have corresponding DOM elements/IDs or authored behaviour in the canonical application. The new file provides geometry only; it does not define labels, action semantics, product associations, or a game-engine binding table for them.
+
+The file is a measurement/design source rather than a directly loadable stylesheet: its declarations are not enclosed in selector rule blocks. The Web Developer should translate the measurements into the existing scaled #viewport coordinate system if the owner approves these additional controls. The Game Designer/owner must define their actual purpose and labels first. Systems must not map them arbitrarily to the eight archive selectors, COIN, quest actions or engine hotspots.
+
+No Systems runtime change is required for this geometry alone. It is a handoff dependency only if these additional controls are intended to be active in the owner playtest; otherwise, keep them unbound during the frozen Cabinet Forecourt slice.
+
+## 13. Final Systems handoff
+
+### Role and status
+
+**Systems Engineer — READY FOR OWNER TESTING.** The Systems engine/state/save contribution is integrated with the current cabinet host and its latest automated CI checks pass.
+
+### Repository state
+
+- Branch: docs/art-game-direction-and-milestones
+- HEAD inspected: e4a293a022f2aa852b4a36d645555b191707968b
+- This handoff update is the only Systems-owned final-round file change. Its resulting commit is recorded in the completion message after push.
+
+### Work completed
+
+No new game feature was added in this final round. The existing engine contract was reconciled with the latest host and design implementation. The documentation now describes the actual in-CRT entry, existing selector semantics, HOME, pickup arbitration, persistence boundary, CI evidence and new button geometry handoff.
+
+### Remaining defects and dependencies
+
+- **P0:** none found in the Systems engine/API or latest automated branch checks.
+- **P1:** none found in the Systems engine/API or latest automated branch checks.
+- **P2 / owner decision:** the eight additional physical button rectangles in jihanki_layout.css are not represented by DOM controls and have no semantic mapping in the approved game data. They should be implemented only after their function is agreed; they are not a Systems engine defect and do not block testing of the currently declared slice unless the owner considers them essential.
+- **Browser/device verification:** still outstanding across the integrated application. Owner/QA should test CRT scaling, the additional control geometry if approved, touch, keyboard/focus, responsive layout, screen-reader output and actual audio behaviour.
+
+### Owner playtest attention
+
+Start only from the original index.html cabinet. Enter via PHOTO → canonical photo-02 → FOLLOW RETURN TRACE. Verify the scene remains inside the CRT; all eight original archive selectors continue their existing archive categories; COIN stays archive-only; HOME returns to Forecourt without clearing progress; MEMORY / PICK UP only collects the pending Carbon Slip or opens game Pocket in Return Channel; reload preserves game state without changing archive collection/receipt keys.
+
+### Final recommendation
+
+The Systems part is **READY FOR OWNER TESTING**. This is not a claim that the whole project is release-ready or that visual/device playtesting is complete. The project owner retains final overall acceptance.
