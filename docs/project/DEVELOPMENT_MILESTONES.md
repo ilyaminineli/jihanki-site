@@ -304,3 +304,8 @@ Before implementing new rooms or machine states, define how the current cabinet,
 - Local persistence is accurately described and can be reset.
 - Visitors can still find and read the actual source material without solving a hidden sequence.
 - A visitor can complete the prototype without leaving the original cabinet application; the cabinet remains visible and its controls remain the interaction vocabulary.
+
+
+## Owner-correction briefs — current owner decisions
+
+Before planning or executing a new task that affects this subject, read the [Owner-Correction Briefs index](../implementation/owner-correction-briefs/README.md) and every relevant brief. These documents record explicit corrections from the project owner's review of the integrated application, including bugs, inaccurate UI/design, interaction problems and implementation requirements. A relevant brief supersedes conflicting older guidance in this document. Link its brief/item IDs in the new task and handoff. Do not mark a correction SOLVED until the actual required change is implemented and verified at an exact commit SHA; UI corrections also require relevant browser/device evidence. The original brief's resolution ledger is the source of truth.

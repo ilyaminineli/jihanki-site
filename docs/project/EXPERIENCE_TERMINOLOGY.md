@@ -65,3 +65,8 @@ Avoid:
 | **Machine-hosted gameplay** | Gameplay that takes place through the existing JIHANKI cabinet application. | The cabinet remains the persistent host; a separate game page or app shell is not allowed. |
 | **CRT scene / machine view state** | A room, region, clue, archive view or internal environment rendered inside the existing CRT/screen or an approved cabinet surface. | A scene is a content/view state, not a separate HTML page. |
 | **Game engine (internal)** | Modular logic for state, conditions, objects, quests and saves. | Separate code modules do not imply a separate player-facing game application. |
+
+
+## Owner-correction briefs — current owner decisions
+
+Before using this reference to plan or execute a new design/research task, consult the [Owner-Correction Briefs index](../implementation/owner-correction-briefs/README.md) and review any relevant owner correction. The briefs preserve explicit findings from the project owner's review of the integrated application; relevant corrections supersede older conflicting assumptions in this document. Record applicable brief and correction-item IDs in the new task and handoff. A correction is SOLVED only after its requested result is implemented and verified, with exact commit/test evidence and browser/device evidence for UI work. Do not treat a design proposal, research note or documentation-only change as a solved runtime defect.

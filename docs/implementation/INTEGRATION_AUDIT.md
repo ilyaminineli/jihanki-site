@@ -256,3 +256,8 @@ Old module files remain unreferenced by canonical `index.html`. Keep them non-pl
 - Branch divergence is 176 ahead / 2 behind `main`; review before any merge.
 
 **Final recommendation: READY FOR REVIEW AFTER IDENTIFIED FIXES.** Source integration is present, but the owner decision, specialist refreshes, current-head QA evidence and actual browser/device verification remain release gates.
+
+
+## Owner-correction briefs — current owner decisions and verification
+
+Before using this document as the basis for a new task, implementation, design revision or QA pass, read the [Owner-Correction Briefs index](../implementation/owner-correction-briefs/README.md) and inspect every relevant brief. These briefs collect explicit owner findings from review of the integrated application, including bugs, incorrect UI/design, confusing interactions and implementation suggestions. A relevant brief supersedes conflicting older instructions or assumptions in this document. Record related brief/item IDs in the task and handoff. Track resolution in the original brief; mark an item SOLVED only after the requested change is actually implemented and verified at an exact commit SHA. For UI/interaction changes, include representative real-browser/device evidence. Do not mark a defect solved from documentation edits or automated tests alone.

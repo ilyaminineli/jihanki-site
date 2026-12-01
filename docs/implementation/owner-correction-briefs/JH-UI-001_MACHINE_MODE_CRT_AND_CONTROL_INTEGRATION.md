@@ -13,6 +13,24 @@
 
 ---
 
+**Resolution state:** OPEN — the corrections below are not considered solved until implementation and verification evidence are recorded.
+
+## 0. Correction resolution ledger
+
+Keep this ledger current as implementation proceeds. Do not mark an item SOLVED because its design was clarified or documentation changed; use the evidence requirements below.
+
+| Correction item | Required result | Status | Required evidence before SOLVED |
+| --- | --- | --- | --- |
+| JH-UI-001-C1 — HOME lifecycle | Physical HOME exits game mode to normal JIHANKI home; BACK TO TRACE remains distinct; saved game state survives exit/re-entry. | OPEN | Host/machine implementation commit; state-transition tests; browser verification of HOME, BACK TO TRACE and resume behaviour. |
+| JH-UI-001-C2 — Round-control pictograms | Eight small round game controls use restrained inline SVG pictograms over transparent hit areas; accessible names, keyboard/touch operation and scene action mappings remain intact. | OPEN | HTML/CSS/host commit; automated mapping/accessibility checks; browser/device screenshots and interaction verification. |
+| JH-UI-001-C3 — CRT visual parity | Game CRT reuses existing JIHANKI colour, type and surface tokens; no competing green theme. | OPEN | Styling commit; token/contrast checks; screenshots compared with the ordinary JIHANKI home and archive surfaces. |
+| JH-UI-001-C4 — Compact CRT and module reuse | Scene/panels fit the real CRT; longer content and established archive/system functions use existing machine windows/modules rather than duplicate implementations. | OPEN | Renderer/integration commit; checks for module reuse and return context; desktop/mobile browser verification. |
+| JH-UI-001-C5 — Integrated acceptance | All four corrections coexist without regressions to archive selectors, COIN, MEMORY / PICK UP, maintenance, archive records, audio, persistence and responsive behaviour. | BLOCKED | Final tested HEAD SHA; automated regression results; recorded real-browser/device test matrix and screenshots. Depends on C1–C4. |
+
+**Status update rule:** the accountable owner updates the relevant item status and evidence after implementation/verification. The Integration Coordinator reconciles the folder index and Work Board. The overall brief status changes to SOLVED only when C1–C5 are all SOLVED. Deferred work remains not solved unless the project owner formally changes the brief's scope.
+
+---
+
 ## 1. Why this task exists
 
 The owner has reviewed the integrated game inside the local working branch and identified four connected issues:

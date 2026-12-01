@@ -29,15 +29,24 @@ Before accepting work, each agent must read:
 - `docs/project/MACHINE_WORLD_MODEL.md`;
 - `docs/project/DEVELOPMENT_MILESTONES.md`;
 - `docs/project/EXPERIENCE_TERMINOLOGY.md`;
+- `docs/implementation/owner-correction-briefs/README.md` and every owner-correction brief relevant to the assigned scope;
 - its specific task brief and relevant current code.
 
 Agents must preserve the central decision: the vending machine is the world itself. They must distinguish documentary, interpretive and fictional content.
+
+## Owner-correction briefs are mandatory inputs
+
+Before creating, accepting or executing any task, read `docs/implementation/owner-correction-briefs/README.md` and inspect every brief relevant to the requested features, files, UI, user flows or acceptance criteria. These briefs capture explicit owner findings from real review sessions, including defects and incorrect UI/design decisions. They are actionable requirements, not optional suggestions. A relevant brief supersedes older conflicting guidance in the Bible, project/design documents, integration contracts, test expectations, handoffs and agent reports.
+
+Every new task brief must include the relevant brief IDs, unresolved correction item IDs and the exact acceptance work it covers. Specialists record the same references and status in their own handoffs; the Integration Coordinator links them to Work Board tasks. If no brief applies, record that the folder was reviewed and no relevant correction was found.
+
+Do not create a second correction tracker. Update the original brief's item ledger. Use OPEN, IN_PROGRESS, BLOCKED, SOLVED or DEFERRED. SOLVED requires the requested behaviour/design to be implemented in the real application and verified at an exact commit SHA; visible/UI corrections also require browser/device verification. Record tests, environment, viewport/device and evidence. Documentation changes alone do not solve runtime defects. The brief is only SOLVED when every required item is SOLVED; DEFERRED is not SOLVED. The implementation owner updates evidence; the Integration Coordinator reconciles the index and Work Board; the project owner retains final acceptance authority.
 
 ## Mandatory feature tracking and integration workflow
 
 Before editing, read `docs/README.md`, `docs/agents/WORK_BOARD.md`, `docs/agents/FEATURE_REGISTRY.md`, the current approved task brief and your own persistent handoff in `docs/agents/handoffs/`.
 
-- Work only on an assigned Task ID, its approved Feature IDs and allowed paths. If a feature/task is missing from the board or registry, record the proposal in your own handoff and ask the Integration Coordinator to register/approve it before implementation.
+- Work only on an assigned Task ID, its approved Feature IDs and allowed paths. First inspect the owner-correction briefs and map relevant unresolved correction IDs into the task. If a feature/task is missing from the board or registry, record the proposal in your own handoff and ask the Integration Coordinator to register/approve it before implementation.
 - The Integration Coordinator alone maintains `WORK_BOARD.md`, `FEATURE_REGISTRY.md` and cross-agent integration reports. Specialists must not concurrently edit these shared files.
 - Each specialist must update only their own `docs/agents/handoffs/<role>.md` file. Record exact base HEAD SHA, resulting commit SHA, changed paths, Feature IDs, actual implementation state, tests actually run, dependencies and next owner.
 - Every UI/control contribution must document its exact visitor access path, DOM ID or generated selector, handler/API, visibility and disabled conditions, accessibility name/focus behaviour, responsive styling and test evidence. If it has no visitor route, explicitly label it **not player-facing**.

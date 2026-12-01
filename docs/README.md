@@ -22,7 +22,7 @@ This directory is organised by the purpose of each document. **Keep the document
 - [Game Engine / Machine Integration](implementation/JIHANKI_GAME_ENGINE_INTEGRATION.md) — public engine contract and machine-host integration.
 - [Integration Audit](implementation/INTEGRATION_AUDIT.md) — cross-agent feature inventory, control/geometry audit and release blockers.
 - [Integration Reconciliation Report](implementation/INTEGRATION_RECONCILIATION_REPORT.md) — coordinator change record and remaining acceptance gates.
-- [Owner-Correction Briefs](implementation/owner-correction-briefs/README.md) — cross-cutting, owner-approved implementation corrections.
+- [Owner-Correction Briefs](implementation/owner-correction-briefs/README.md) — mandatory pre-task research source for owner-approved corrections, UI findings and implementation acceptance; review relevant briefs before every new or resumed task.
 - [Historical first implementation](implementation/archive/CABINET_FORECOURT_IMPLEMENTATION_HISTORICAL.md) — retained record of the superseded standalone-page first pass; not an architecture guide.
 - [QA Report](qa/CABINET_FORECOURT_QA_REPORT.md) — automated evidence, known defects and verification boundary.
 - [Playtest Guide](qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md) — owner and collaborator manual test protocol.
@@ -46,12 +46,12 @@ This directory is organised by the purpose of each document. **Keep the document
 
 ## Required working pipeline
 
-1. The project owner or coordinator creates a task brief with a unique task ID, feature IDs, accountable role, allowed paths, dependencies and acceptance criteria.
+1. Before creating or resuming a task, the owner/coordinator reads `implementation/owner-correction-briefs/README.md` and every relevant brief; record the related brief IDs and unresolved correction items in the task brief. Then create the task brief with a unique task ID, feature IDs, accountable role, allowed paths, dependencies and acceptance criteria.
 2. The Integration Coordinator registers the task on the Work Board before specialist work starts.
 3. Each specialist reads the current Feature Registry and their own handoff, then works only within the assigned boundary.
 4. Every specialist updates their own handoff with changed paths, implementation state, visitor access path (or explicitly “not player-facing”), verification and unresolved dependencies.
 5. The Integration Coordinator audits the actual branch, reconciles the evidence, and alone updates the Work Board and Feature Registry.
-6. QA verifies the integrated result. “Designed”, “implemented”, “integrated”, “discoverable” and “verified” remain separate claims.
+6. QA verifies the integrated result and each applicable owner-correction item. Mark a correction SOLVED only with implementation evidence at an exact commit SHA and relevant automated plus browser/device verification; documentation-only edits do not solve runtime/UI defects. “Designed”, “implemented”, “integrated”, “discoverable” and “verified” remain separate claims.
 7. The project owner decides whether to merge and deploy.
 
 Do not create new documents directly in this directory root. Do not create a second feature register or task board. See the [Agent Delegation Guide](agents/AGENT_DELEGATION_GUIDE.md) for the full protocol.

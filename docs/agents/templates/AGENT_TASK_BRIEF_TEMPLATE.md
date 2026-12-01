@@ -8,6 +8,17 @@
 - **Priority:**
 - **Status:** proposed / assigned / in progress / review / accepted
 
+## Owner-correction review
+
+- **Correction briefs index reviewed:** `docs/implementation/owner-correction-briefs/README.md`
+- **Related owner-correction brief IDs:**
+- **Related correction item IDs:**
+- **Unresolved items this task will address:**
+- **Conflicts with older docs/design/contracts found:**
+- **How the correction will be implemented and verified:**
+
+Before writing this brief, inspect every owner-correction brief relevant to the feature, files, UI, user flow or acceptance criteria. These are actionable owner decisions; a relevant brief supersedes older conflicting docs and handoffs. Do not duplicate its issue list. Record the exact brief/item IDs and make the task acceptance criteria address the selected corrections. If none applies, state that the folder was reviewed and no relevant brief was found.
+
 ## Goal
 
 Describe one independently deliverable outcome. State why it matters to the Cabinet Forecourt vertical slice or a named later milestone.
@@ -99,3 +110,13 @@ A task is not complete until its role handoff records the actual changed paths a
 - Assumptions:
 - Known limitations:
 - Unresolved questions:
+
+## Correction closeout
+
+- **Correction item status after this task:** OPEN / IN_PROGRESS / BLOCKED / SOLVED / DEFERRED
+- **Implementation commit SHA:**
+- **Automated tests and exact results:**
+- **Browser/device/viewport evidence (required for UI corrections):**
+- **Updated original brief ledger:** yes / no / not applicable
+
+SOLVED requires implementation and acceptance evidence, not merely a documentation edit or code commit. DEFERRED is not SOLVED.

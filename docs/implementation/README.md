@@ -13,3 +13,9 @@ Cross-agent reconciliation outputs belong here:
 - `INTEGRATION_RECONCILIATION_REPORT.md`
 
 The authoritative feature inventory and task state live under `docs/agents/FEATURE_REGISTRY.md` and `docs/agents/WORK_BOARD.md`, not in a second implementation-only registry.
+
+## Owner-correction workflow
+
+The [Owner-Correction Briefs](owner-correction-briefs/README.md) folder is the canonical collection of project-owner corrections, observed bugs, incorrect UI/design findings and required implementation changes. Read its index before every new or resumed task, then inspect the full briefs relevant to the assigned scope. A relevant brief is an actionable owner requirement and supersedes older conflicting wording in project/design documents, integration contracts, test expectations and agent handoffs.
+
+Every task brief and specialist handoff must name the relevant correction brief IDs and the unresolved items it addresses. The Integration Coordinator links them to Work Board tasks and keeps the folder index aligned. Track each item in its original brief as OPEN, IN_PROGRESS, BLOCKED, SOLVED or DEFERRED. SOLVED requires the actual requested change plus acceptance evidence at an exact commit SHA; visual/UI corrections also require representative real-browser checks. A commit or documentation edit alone is not proof. The overall brief becomes SOLVED only when every required item is solved and evidence is recorded. Deferred items are not solved.

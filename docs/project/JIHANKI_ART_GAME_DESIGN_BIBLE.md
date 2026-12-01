@@ -1535,3 +1535,8 @@ Do not begin by writing a large linear story or building dozens of disconnected 
 **A player approaches the cabinet, discovers a receipt clue, enters one internal or adjacent space, finds a record/object, connects it to an existing archive memory, changes one machine state and returns with a new understanding of the cabinet.**
 
 If that small experience feels like entering a coherent world—and not browsing a website with extra steps—the design is working.
+
+
+## Owner-correction briefs — current owner decisions
+
+Before planning or executing a new task that affects this subject, read the [Owner-Correction Briefs index](../implementation/owner-correction-briefs/README.md) and every relevant brief. These documents record explicit corrections from the project owner's review of the integrated application, including bugs, inaccurate UI/design, interaction problems and implementation requirements. A relevant brief supersedes conflicting older guidance in this document. Link its brief/item IDs in the new task and handoff. Do not mark a correction SOLVED until the actual required change is implemented and verified at an exact commit SHA; UI corrections also require relevant browser/device evidence. The original brief's resolution ledger is the source of truth.

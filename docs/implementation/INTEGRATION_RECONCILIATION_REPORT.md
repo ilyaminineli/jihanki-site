@@ -103,3 +103,8 @@ No local working-tree inspection, real-browser pass, mobile/tablet test, screen-
 - No changes to `main`, force-push, reset, history rewrite, merge or deployment by this audit.
 
 **Coordinator recommendation: READY FOR REVIEW AFTER IDENTIFIED FIXES.** Source integration is present; owner decision, specialist refreshes and real browser/device verification remain release gates.
+
+
+## Owner-correction briefs — current owner decisions and verification
+
+Before using this document as the basis for a new task, implementation, design revision or QA pass, read the [Owner-Correction Briefs index](../implementation/owner-correction-briefs/README.md) and inspect every relevant brief. These briefs collect explicit owner findings from review of the integrated application, including bugs, incorrect UI/design, confusing interactions and implementation suggestions. A relevant brief supersedes conflicting older instructions or assumptions in this document. Record related brief/item IDs in the task and handoff. Track resolution in the original brief; mark an item SOLVED only after the requested change is actually implemented and verified at an exact commit SHA. For UI/interaction changes, include representative real-browser/device evidence. Do not mark a defect solved from documentation edits or automated tests alone.

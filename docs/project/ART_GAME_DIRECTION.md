@@ -404,3 +404,8 @@ The existing vending-machine application is not an entrance to a separate game. 
 A scene may depict a roadside place, room, tunnel, internal mechanism or dreamlike environment, but it must be presented through the existing CRT or another specifically integrated cabinet surface. The outer cabinet remains visible and the visitor remains in the original JIHANKI application. No separate `game.html`, full-page game shell, iframe or page-level launch destination is permitted. This is a host-architecture invariant, not merely a stylistic preference.
 
 Separate game-state modules, scene data, schemas and save namespaces are acceptable because they are internal implementation boundaries. They must not result in a second application or duplicate player-facing controls. Consult `JIHANKI_MACHINE_INTEGRATION_CONTRACT.md` for acceptance criteria and role boundaries.
+
+
+## Owner-correction briefs — current owner decisions
+
+Before planning or executing a new task that affects this subject, read the [Owner-Correction Briefs index](../implementation/owner-correction-briefs/README.md) and every relevant brief. These documents record explicit corrections from the project owner's review of the integrated application, including bugs, inaccurate UI/design, interaction problems and implementation requirements. A relevant brief supersedes conflicting older guidance in this document. Link its brief/item IDs in the new task and handoff. Do not mark a correction SOLVED until the actual required change is implemented and verified at an exact commit SHA; UI corrections also require relevant browser/device evidence. The original brief's resolution ledger is the source of truth.

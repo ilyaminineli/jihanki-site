@@ -347,3 +347,8 @@ When physical HOME is pressed during game mode, the Web host must call the exist
 The existing #artifact dialog and openSystemPanel() / openItem() paths own long-form machine windows. Map, Collection, Search, Sound Lab, Chronology, Archaeology and archive media must reuse their current modules. Do not implement duplicate game-only versions. Keep short interactive scene content in the CRT and move long-form material only through an explicitly tested existing window path.
 
 This is the latest owner correction and supersedes earlier statements in this handoff that physical HOME calls engine.returnToStart(). See [JH-UI-001](owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md).
+
+
+## Owner-correction briefs — current owner decisions and verification
+
+Before using this document as the basis for a new task, implementation, design revision or QA pass, read the [Owner-Correction Briefs index](../implementation/owner-correction-briefs/README.md) and inspect every relevant brief. These briefs collect explicit owner findings from review of the integrated application, including bugs, incorrect UI/design, confusing interactions and implementation suggestions. A relevant brief supersedes conflicting older instructions or assumptions in this document. Record related brief/item IDs in the task and handoff. Track resolution in the original brief; mark an item SOLVED only after the requested change is actually implemented and verified at an exact commit SHA. For UI/interaction changes, include representative real-browser/device evidence. Do not mark a defect solved from documentation edits or automated tests alone.

@@ -272,3 +272,8 @@ A 2018 interview with the PLAYISM team about the reimagining reports that Kikiya
 - [Operation Rainfall — GDC 2018 interview with the PLAYISM team](https://operationrainfall.com/2018/05/14/yumenikki-dream-diary-gdc-playism-kikiyama/)
 - [Royal College of Psychiatrists — Yume Nikki and the mystery around Kikiyama](https://www.rcpsych.ac.uk/news-and-features/blogs/detail/cultural-blog/2020/07/29/yume-nikki-insights-into-social-isolation-through-playing-a-video-game)
 - [Yume Nikki Index — Project Yume Nikki and its official collaborations](https://yume.wiki/Yume_Nikki:Project_Yume_Nikki)
+
+
+## Owner-correction briefs — current owner decisions
+
+Before using this reference to plan or execute a new design/research task, consult the [Owner-Correction Briefs index](../implementation/owner-correction-briefs/README.md) and review any relevant owner correction. The briefs preserve explicit findings from the project owner's review of the integrated application; relevant corrections supersede older conflicting assumptions in this document. Record applicable brief and correction-item IDs in the new task and handoff. A correction is SOLVED only after its requested result is implemented and verified, with exact commit/test evidence and browser/device evidence for UI work. Do not treat a design proposal, research note or documentation-only change as a solved runtime defect.

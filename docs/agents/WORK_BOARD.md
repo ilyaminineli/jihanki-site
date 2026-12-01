@@ -68,6 +68,10 @@ These tasks are assigned on the one shared branch only. The Integration Coordina
 | JH-OWN-001 | JH-FTR-018 | Project owner | Decide whether visitor-authored Field Impression is part of this vertical slice or deferred. | None | Explicit implement/defer decision reflected in design/board/registry. | blocked |
 | JH-OWN-002 | JH-FTR-001–017 | Project owner | Perform independent browser/device acceptance using playtest guide. | Latest branch; JH-OWN-001 where applicable | Recorded manual checklist, device/viewport, failures and owner acceptance decision. | owner-test-needed |
 
+## Owner-correction brief tracking
+
+The [owner-correction briefs index](../implementation/owner-correction-briefs/README.md) is a required research source for every new or resumed task. Before a task is assigned, inspect all relevant briefs and link their IDs plus unresolved correction item IDs in the Work Board task row or its linked brief. Do not create duplicate correction trackers. Individual correction states and evidence stay in the originating brief's resolution ledger; the Integration Coordinator keeps the index and this board consistent. A correction is SOLVED only after implementation and acceptance evidence at an exact commit SHA; visible/UI corrections also require relevant browser/device verification. A commit, passing unit test or documentation edit alone is not enough. Deferred items are not solved.
+
 ## Operating rules
 
 1. Every implementation task has a unique ID and one accountable owner.
