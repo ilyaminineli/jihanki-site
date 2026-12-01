@@ -14,6 +14,13 @@ on:
       - "data/archive.js"
       - "data/documents.json"
       - "data/media-manifest.json"
+      - "index.html"
+      - "game.html"
+      - "js/game/**"
+      - "js/machine.js"
+      - "css/machine-shell.css"
+      - "css/machine-screen.css"
+      - "sw.js"
   pull_request:
     branches:
       - main
@@ -27,6 +34,13 @@ on:
       - "data/archive.js"
       - "data/documents.json"
       - "data/media-manifest.json"
+      - "index.html"
+      - "game.html"
+      - "js/game/**"
+      - "js/machine.js"
+      - "css/machine-shell.css"
+      - "css/machine-screen.css"
+      - "sw.js"
   workflow_dispatch:
 
 permissions:
