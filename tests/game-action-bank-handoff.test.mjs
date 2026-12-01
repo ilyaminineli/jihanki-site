@@ -34,7 +34,7 @@ function rule(source, selector) {
 
 test("the eight new game-action controls have a complete design mapping matching the supplied measured grid", async () => {
   const reference = await readProjectFile("css/layout/jihanki_layout.css");
-  const design = await readProjectFile("docs/CABINET_FORECOURT_GAME_DESIGN.md");
+  const design = await readProjectFile("docs/design/CABINET_FORECOURT_GAME_DESIGN.md");
 
   const expected = [
     ["button_1", 126, 883, "FACE", "cabinet-face", "RELAY", "relay-plate"],

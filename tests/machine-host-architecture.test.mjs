@@ -197,7 +197,7 @@ test("physical HOME returns to the stable Forecourt CRT state and preserves game
 });
 test("the eight physical selectors preserve archive navigation inside game mode", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
-  const design = await readProjectFile("docs/CABINET_FORECOURT_GAME_DESIGN.md");
+  const design = await readProjectFile("docs/design/CABINET_FORECOURT_GAME_DESIGN.md");
   const html = await readProjectFile("index.html");
   const machine = await readProjectFile("js/machine.js");
 

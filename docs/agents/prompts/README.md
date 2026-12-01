@@ -6,17 +6,18 @@ Use one prompt per conversation and one accountable role per task.
 
 1. **Before parallel work:** the project owner or lead prepares a task brief using [the task brief template](../templates/AGENT_TASK_BRIEF_TEMPLATE.md), creates task rows in [the Work Board](../WORK_BOARD.md), and confirms Feature IDs in [the Feature Registry](../FEATURE_REGISTRY.md).
 2. **Specialist assignment:** send exactly one role-specific prompt to each specialist:
-   - [Systems Engineer](first_round_system_engineer_prompt.md)
-   - [QA Engineer](first_round_qa_engineer_prompt.md)
-   - [Game Designer](first_round_game_designer_prompt.md)
-   - [Sound Designer](first_round_sound_designer_prompt.md)
-   - [Web Developer](first_round_web_developer_prompt.md)
+   - [Systems Engineer](1.%20first_round_system_engineer_prompt.md)
+   - [QA Engineer](1.%20first_round_qa_engineer_prompt.md)
+   - [Game Designer](1.%20first_round_game_designer_prompt.md)
+   - [Sound Designer](1.%20first_round_sound_designer_prompt.md)
+   - [Web Developer](1.%20first_round_web_developer_prompt.md)
 
    The role prompts share the project rules but define different ownership.
-3. **Parallel implementation:** use [the parallel implementation round prompt](parallel_implementation_round_prompt.md) when the specialists need to work concurrently on one approved scope.
-4. **Stabilization:** use [the final integration prompt](final_integration_prompt.md) after specialist implementation, to freeze scope and gather owner-test evidence.
-5. **Reconciliation:** use [the Integration Coordinator prompt](integration_coordinator_prompt.md) in a separate coordinator conversation to discover untracked work, reconcile sources, update the registry and prepare the owner review.
-6. **Single lead workflow:** [the lead implementation agent prompt](lead_implementation_agent_prompt.md) is for a lead agent who owns an integrated implementation, not a substitute for five separate role assignments.
+3. **Parallel implementation:** use [the parallel implementation round prompt](2.parallel_implementation_round_prompt.md) when the specialists need to work concurrently on one approved scope.
+4. **Stabilization:** use [the final integration prompt](3.%20final_integration_prompt.md) after specialist implementation, to freeze scope and gather owner-test evidence.
+5. **Reconciliation:** use [the Integration Coordinator prompt](4.%20integration_coordinator_prompt.md) in a separate coordinator conversation to discover untracked work, reconcile sources, update the registry and prepare the owner review.
+6. **Post-parallel integration:** use [the post-parallel implementation prompt](5.post_parallel_implementation_prompt.md) after the five specialists have contributed, when the task is to connect their code into one functioning application.
+7. **Single lead workflow:** [the lead implementation agent prompt](single_agent/lead_implementation_agent_prompt.md) is for a lead agent who owns an integrated implementation, not a substitute for five separate role assignments.
 
 ## Prompt selection rules
 
