@@ -30,6 +30,11 @@ All game scenes render inside the original `#screen-content` CRT. The physical c
 - Game inventory, quest flags and notebook discoveries remain in the Systems game-save domain. Carbon Slip is not an archive collection item, receipt or stock change.
 - `window.JIHANKI_AUDIO` remains the one shared sound owner.
 
+- The supplied `css/layout/jihanki_layout.css` is present in the branch (introduced by commit `160ae89941dfb0c059e6dad2c7f1b6cb03f31881`). It records the 904 × 1656 machine canvas, slot/lamp geometry and a separate 4×2 bank of eight 62.76 × 60.24 buttons at x=126/282/437/593 and y=883/1213.
+- The current `index.html` does not link that file or contain the additional eight button elements. Its existing eight `.product` controls remain the archive selectors.
+- The file is a measurement export rather than complete executable CSS (no selectors or braced rules; the image URL is the placeholder `url(.png)`). The Web Developer must translate it into the real stylesheet and DOM; it must not be linked directly as finished CSS.
+- The existing page scales the single 904 × 1656 `#viewport` using its inline `--scale` calculation. The new controls must inherit that scale and coordinate space.
+
 This is source inspection and automated verification, not a real-browser visual/device playtest.
 
 ## 3. Files changed by the Game Designer
@@ -57,6 +62,10 @@ This is source inspection and automated verification, not a real-browser visual/
 
 Updated this role handoff with the inspected host, current QA contract and verification boundary.
 
+### `css/layout/jihanki_layout.css` — supplied layout reference
+
+The design document treats this file as the geometry source for the new game-action bank, slot/lamp arrays and fixed-canvas coordinates. Its dimensions are recorded and mapped to scene actions, but the CSS export itself is not modified by the Game Designer.
+
 ## 4. Previous work salvaged
 
 - Both connected original scene IDs and all stable scene/spot/action identifiers.
@@ -73,6 +82,15 @@ No source archive record, source media, original selector markup, archive transa
 
 ## 5. Delivered interaction contract
 
+### Additional eight-button bank — designed, not yet implemented
+
+The new physical bank is separate from the original eight archive selectors:
+- Forecourt: button_1 FACE; button_2 PHOTO/photo-02; button_3 LISTEN; button_4 SEAM; button_5 WAIT; button_6 STATUS; button_7 POCKET; button_8 NOTEBOOK.
+- Return Channel: button_1 RELAY; button_2 PIPE; button_3 USE SLIP; button_4 COOLING; button_5 COMPARE; button_6 WAIT; button_7 POCKET; button_8 NOTEBOOK.
+
+The functions reuse existing scene hotspots and panels. The physical buttons are inactive outside game mode. The current source does not render them yet, so implementation and tests remain Web/QA work.
+
+
 - **PHOTO → `photo-02` → FOLLOW RETURN TRACE** changes only the existing CRT contents.
 - Original archive selectors remain live during game mode. The existing machine handler opens the requested category.
 - **BACK TO TRACE** returns to the saved game scene after temporary archive browsing.
@@ -88,6 +106,8 @@ The Three Marks quest remains optional and fictional. It requires exactly three 
 
 Preserve the current in-CRT mount, original selector ownership, BACK TO TRACE action, contextual PHOTO entry, stable HOME return, pickup arbitration and shared machine controls. The current adapter source matches these design contracts; remaining visual/device verification is not complete.
 
+Additionally implement the eight new game-action buttons from `css/layout/jihanki_layout.css` using the exact coordinate/scale contract and mappings in the design document. Keep them separate from the original archive selectors. Add visible legends and accessible names, route them to the same engine hotspot/panel actions as the in-CRT controls, and keep the bank inactive outside game mode. Add tests for the eight controls in both scenes while preserving archive, coin, receipt, pickup and maintenance regressions.
+
 ### Systems Engineer
 
 Preserve `returnToStart()` as the progress-preserving return to `cabinet-forecourt`. Keep game inventory, notebook, quest flags and saves separate from archive records, collections, stock, credits and receipts. Preserve stable scene, object, spot, action and condition IDs.
@@ -98,17 +118,22 @@ Keep `window.JIHANKI_AUDIO` as the only sound owner and preserve the shared mute
 
 ### QA Engineer
 
-Current machine-host tests cover original selector categories, BACK TO TRACE, the single HOME return, COIN ownership, pickup arbitration and contextual PHOTO entry. Complete visual desktop/mobile, keyboard/touch, screen-reader, actual-audio and unfamiliar-player playtests before release sign-off.
+Current machine-host tests cover original selector categories, BACK TO TRACE, the single HOME return, COIN ownership, pickup arbitration and contextual PHOTO entry. After Web implements the new button bank, add coverage for all eight controls in both scenes. Complete visual desktop/mobile, keyboard/touch, screen-reader, actual-audio and unfamiliar-player playtests before release sign-off.
 
 ## 7. Verification and limits
 
 ### Automated checks inspected
 
-- QA baseline run **#73**, run ID `46678544875`, commit `28eba61cffd89e9d4313df5b90b5bd3b55377489`: **76 passed, 0 failed, 0 TODO, 0 skipped**.
-- Archive validator run **#1262**, run ID `46678544909`, same commit: **success** across JavaScript syntax, world/state validation, interface hierarchy, archive/relationship/local-asset integrity and media-manifest checks.
-- Archive validator run **#1263**, run ID `46678775878`, branch head `5b19b7aedb6b89f143e95e90611fd42f5598f386`: **success**. The intervening change was QA report documentation only; runtime and QA test source were unchanged.
+- QA baseline run on branch head `e4a293a022f2aa852b4a36d645555b191707968b`, run ID `46680892057`: **76 passed, 0 failed, 0 skipped, 0 TODO**.
+- Archive validation on the same branch head, run ID `46680891937`: **success**.
+- The QA baseline covers the current 17 machine-host architecture assertions plus archive, game-state/save, collection and soundscape regression tests.
+- These passing checks do **not** validate the additional eight-button bank: the current HTML has no elements for it, and the host has no bindings for it. Its geometry and mapping are now documented as a Web/QA implementation dependency.
 
-The QA baseline includes 17 machine-host architecture assertions together with archive, game-state/save, collection and soundscape regression checks. The QA report is `docs/CABINET_FORECOURT_QA_REPORT.md`.
+### Source-level layout inspection
+
+- Confirmed `css/layout/jihanki_layout.css` is present in the branch and records a 904 × 1656 canvas, archive slot/lamp geometry and eight additional physical button hit areas.
+- Confirmed `index.html` uses the existing responsive `--scale` contract and does not yet load `jihanki_layout.css` or render the additional eight buttons.
+- Confirmed the supplied layout file is a measurement export, not complete executable CSS; it has no selector/rule blocks and includes the placeholder `url(.png)`.
 
 ### Not performed by this role
 
@@ -117,5 +142,6 @@ The QA baseline includes 17 machine-host architecture assertions together with a
 - No physical touch-device, screen-reader or keyboard playtest.
 - No verification of audible playback on a browser/device.
 - No unfamiliar-player session or measured 5–10-minute pacing test.
+- No implementation of the additional eight physical buttons; Web Developer owns that code change and QA owns its acceptance.
 
 No merge or deployment was performed. The project owner retains final acceptance authority.

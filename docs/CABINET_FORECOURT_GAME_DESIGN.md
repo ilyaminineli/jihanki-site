@@ -33,6 +33,42 @@ The source layout in `index.html`, `css/machine-shell.css` and `css/machine-scre
 
 These are source-layout measurements, not a proposal to move or resize controls. Do not position hotspots on the whole-cabinet canvas or browser viewport. The CRT is the changing display; the original body, artwork and tactile controls remain visible around it.
 
+### Additional measurements from `css/layout/jihanki_layout.css`
+
+The supplied measurement sheet introduces a **second bank of eight small physical action buttons**, separate from the eight tall archive-slot controls.
+
+| Layout element | Position and dimensions on the 904 × 1656 canvas | Meaning |
+|---|---|---|
+| `slots_array` | x=81, y=630.5; 620.13 × 568.5 | Eight existing tall archive windows, each 143.13 × 246.5. |
+| `lamps_array` | x=120, y=629; 544 × 332 | Eight slot indicators: four at y=629 (66 × 12) and four at y=950 (66 × 11), paired row-major with slots 1–8. |
+| `buttons_array` | x=126, y=883; 529.76 × 390.24 | Additional eight-button game-action bank. Each button is 62.76 × 60.24. |
+
+The eight new button hit areas are arranged row-major:
+
+| Layout button | x | y | Width × height |
+|---|---:|---:|---:|
+| `button_1` | 126 | 883 | 62.76 × 60.24 |
+| `button_2` | 282 | 883 | 62.76 × 60.24 |
+| `button_3` | 437 | 883 | 62.76 × 60.24 |
+| `button_4` | 593 | 883 | 62.76 × 60.24 |
+| `button_5` | 126 | 1213 | 62.76 × 60.24 |
+| `button_6` | 282 | 1213 | 62.76 × 60.24 |
+| `button_7` | 437 | 1213 | 62.76 × 60.24 |
+| `button_8` | 593 | 1213 | 62.76 × 60.24 |
+
+The sheet's screen, COIN, HOME and MEMORY / PICK UP dimensions match the existing machine geometry listed above. Its slot coordinates differ slightly from the current runtime selector CSS (sub-pixel x offsets and approximately 1 px in the lower-row y position). Treat those as a visual-registration check, not permission to overwrite working archive hit areas without checking the cabinet artwork.
+
+### Responsive scale contract
+
+All positions in the layout sheet use the machine's 904 × 1656 coordinate space. The original `#viewport` scales that fixed canvas as one unit; individual controls must not independently re-scale or use browser-viewport coordinates.
+
+The existing inline script in `index.html` computes `widthScale = min(viewportWidth / 904, 1)` and `heightScale = min(visualViewportHeight / 1656, 1)`. Normally `--scale = min(widthScale, heightScale)`. On narrow or short-landscape screens where the full cabinet cannot fit, the viewport uses `widthScale` and enables vertical machine scrolling.
+
+The scale logic is already in the application. The new controls should inherit it through the existing `#viewport`, not create a second scale system.
+
+**File status:** `css/layout/jihanki_layout.css` is a measurement export, not a load-ready stylesheet: its declarations are not enclosed in selectors/rules, and the machine-image background contains the placeholder `url(.png)`. It is not linked by the current `index.html`. Use it as the geometry source and translate its values into real rules in the Web Developer-owned stylesheet; retain the existing `assets/jihanki_main.png` image element.
+
+
 ## 3. Entry: a contextual archive action
 
 There is no separate game homepage, launch screen or generic game-launch control.
@@ -90,6 +126,36 @@ The original `js/machine.js` selector handler reads each button's `data-category
 When a selector opens an archive category while game mode is active, the host keeps the engine's scene/save intact and adds **BACK TO TRACE** in the same CRT. Returning restores the exact scene context. Opening a category or record must not silently trigger a quest action or mutate game inventory.
 
 Scene-specific actions such as inspect, listen, use, operate, compare, enter and wait remain labelled controls inside the CRT content. They do not overwrite the physical selector controls. When game mode is not active, the original archive behaviour remains unchanged.
+
+### Additional eight-button game-action bank
+
+The new `button_1`–`button_8` controls are **additional physical game controls**, not replacements for the eight archive selectors above:
+
+- The tall `.product` buttons continue to open the original eight archive categories in every machine mode.
+- The new small buttons operate authored game actions while Cabinet Forecourt is active.
+- `#coin-button`, `#home-button` and `#memory-button` retain their separate machine roles.
+
+The layout file gives positions but no labels or gameplay semantics. The following is the Game Designer's functional mapping, reusing existing scene hotspots and game panels instead of inventing a second quest/action system.
+
+| Layout button | Forecourt label and action | Return Channel label and action |
+|---|---|---|
+| `button_1` | **FACE** — inspect `cabinet-face` | **RELAY** — inspect `relay-plate` |
+| `button_2` | **PHOTO** — open canonical `photo-02` via `photo-two` | **PIPE** — select LISTEN at `return-pipe` |
+| `button_3` | **LISTEN** — select `forecourt-hum` | **USE SLIP** — use `slip-slot` (optional) |
+| `button_4` | **SEAM** — enter Return Channel via `service-seam` | **COOLING** — toggle `cooling-switch` (optional) |
+| `button_5` | **WAIT** — pause via `forecourt-wait` | **COMPARE** — invoke `three-cut-marks` |
+| `button_6` | **STATUS** — open the game-local Status panel | **WAIT** — pause via `channel-wait` |
+| `button_7` | **POCKET** — open game inventory | **POCKET** — open game inventory |
+| `button_8` | **NOTEBOOK** — open game Field Notebook | **NOTEBOOK** — open game Field Notebook |
+
+Buttons 1–4 occupy the upper row; buttons 5–8 occupy the lower row. Their numbers follow the original left-to-right, top-to-bottom layout. The eight archive selectors remain separately mapped as VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERFORMANCE.
+
+Each new button needs a visible short legend and matching accessible name. Its action should call the same engine hotspot/panel path as the corresponding in-CRT control, so pointer, touch, keyboard and physical-button use produce identical state changes. In-CRT hotspots remain available as an alternate route; the new buttons do not add quest conditions or duplicate rewards.
+
+In ordinary archive mode the game-action bank is inactive and must not intercept archive selector, coin, pickup or maintenance events. The exact visible treatment (dim/inert versus hidden) is a Web presentation decision, but no game action should fire outside active game mode.
+
+**Implementation status:** the layout sheet defines geometry and this document defines functions. The current `index.html` does not yet contain these eight additional button elements, so this is a design handoff—not a claim that the bank is already live or tested.
+
 
 ## 6. COIN, HOME and MEMORY / PICK UP
 
@@ -249,6 +315,11 @@ Carbon Slip retrieval may play the existing `takeOff` + `pickupClose` sequence o
 9. Keep COIN on its original machine-owned credit handler; it is not game currency.
 10. Keep the Pocket, Field Notebook, archive collection, purchase receipts and maintenance state logically separate.
 11. Keep one shared `window.JIHANKI_AUDIO`; do not add a game-only sound or mute system.
+12. Translate `css/layout/jihanki_layout.css` into valid rules in the Web-owned stylesheet; do not link the measurement export as-is.
+13. Implement the separate eight-button bank at the exact positions and sizes in §2. Keep it distinct from the eight `.product` archive selectors and from COIN/HOME/MEMORY.
+14. Wire `button_1`–`button_8` to the Forecourt/Return Channel map in §5. Reuse existing engine hotspot/panel actions, update visible and accessible labels per scene, and keep the bank inactive outside game mode.
+15. Add automated host tests for all eight new controls in both scenes, panel return, focus, and the invariant that they never change archive category, credits, receipts, stock or maintenance behaviour.
+16. Use the existing 904 × 1656 `#viewport` and `--scale` logic. Do not introduce a separate responsive coordinate system.
 
 ### Systems Engineer — game-state API
 
@@ -272,6 +343,7 @@ Carbon Slip retrieval may play the existing `takeOff` + `pickupClose` sequence o
 4. Verify pending archive purchases complete through the original machine handler before game delivery; maintenance long-hold remains available.
 5. Verify game object pickup does not change credits, stock, purchase receipts or canonical archive collections.
 6. Verify muted Listen progression, notebook separation, keyboard, touch and reduced motion.
+7. Once implemented, verify all eight new physical controls in both scenes and confirm that the original eight archive selectors continue to work independently.
 
 ## 13. Design acceptance checklist
 
@@ -286,6 +358,9 @@ Carbon Slip retrieval may play the existing `takeOff` + `pickupClose` sequence o
 - [x] Documentary, fictional and interpretive material remain distinct.
 - [x] The optional Three Marks quest retains its three deterministic conditions and written Listen equivalent.
 - [x] The Field Notebook and game reward remain separate from purchase receipts and canonical archive collections.
+- [x] The supplied layout geometry and responsive scale contract are documented.
+- [x] The eight additional game-action buttons have a complete Forecourt/Return Channel mapping separate from archive selectors.
+- [ ] The eight additional physical buttons are implemented in HTML/CSS and covered by browser/automation tests.
 - [ ] A real-browser session verifies in-CRT navigation, BACK TO TRACE, HOME, pickup arbitration and archive regression.
 - [ ] An unfamiliar-player session verifies discoverability and the 5–10-minute pacing target.
 
