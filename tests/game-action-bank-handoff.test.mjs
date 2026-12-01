@@ -182,6 +182,67 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/,
     "button feedback must respect reduced-motion preferences");
 });
+test("the eight round controls use decorative SVG glyphs and full scene-specific accessible names", async () => {
+  const index = await readProjectFile("index.html");
+  const host = await readProjectFile("js/game/cabinet-host.mjs");
+  const bankStart = index.indexOf('<div id="game-action-buttons"');
+  const bankEnd = index.indexOf("</div>", bankStart);
+  assert.ok(bankStart >= 0 && bankEnd > bankStart, "the icon bank must remain in the original cabinet");
+  const bank = index.slice(bankStart, bankEnd + 6);
+
+  const iconSlots = [...bank.matchAll(/<span class="game-action-icon" data-game-action-label aria-hidden="true"><\/span>/g)];
+  assert.equal(iconSlots.length, 8, "each physical action button must contain one decorative icon slot");
+
+  const glyphStart = host.indexOf("const GAME_ACTION_GLYPHS = Object.freeze({");
+  const mappingStart = host.indexOf("const GAME_ACTIONS_BY_SCENE", glyphStart);
+  assert.ok(glyphStart >= 0 && mappingStart > glyphStart, "the host must define its SVG glyph bank before scene mappings");
+  const glyphBlock = host.slice(glyphStart, mappingStart);
+  const glyphNames = [...glyphBlock.matchAll(/^\s{2}([A-Za-z][A-Za-z0-9]*):\s*'<svg\b/gm)].map(match => match[1]);
+  assert.deepEqual(glyphNames, [
+    "aperture", "photograph", "soundWaves", "threshold", "pause", "status", "pocket",
+    "notebook", "relay", "pipe", "slip", "coolingFan", "compare"
+  ], "the shared glyph bank must contain all 13 authored pictograms");
+
+  const svgTemplates = [...glyphBlock.matchAll(/^\s{2}[A-Za-z][A-Za-z0-9]*:\s*'(<svg[\s\S]*?<\/svg>)',?$/gm)]
+    .map(match => match[1]);
+  assert.equal(svgTemplates.length, 13, "every glyph definition must contain one complete inline SVG");
+  for (const svg of svgTemplates) {
+    assert.match(svg, /class="game-action-glyph"/);
+    assert.match(svg, /viewBox="0 0 24 24"/);
+    assert.match(svg, /aria-hidden="true"/, "pictograms are decorative, not duplicate accessible labels");
+    assert.match(svg, /focusable="false"/, "inline SVGs must not enter keyboard focus order");
+    assert.doesNotMatch(svg, /<title\b|aria-label=/i, "accessible wording belongs to the native button");
+  }
+
+  const mappingEnd = host.indexOf("const screenObserver", mappingStart);
+  assert.ok(mappingEnd > mappingStart, "the two scene maps must be present");
+  const mapping = host.slice(mappingStart, mappingEnd);
+  const accessibleNames = [...mapping.matchAll(/accessibleName:\s*"([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(accessibleNames, [
+    "Inspect cabinet face",
+    "Open the documentary photograph",
+    "Listen to the forecourt signal",
+    "Enter the Return Channel",
+    "Wait at the Forecourt",
+    "Open game status",
+    "Open the game Pocket",
+    "Open the game Field Notebook",
+    "Inspect the relay plate",
+    "Listen at the return pipe",
+    "Use the Carbon Slip at the slot",
+    "Operate the cooling relay",
+    "Compare the three marks",
+    "Wait by the return pipe",
+    "Open the game Pocket",
+    "Open the game Field Notebook"
+  ], "each of the 16 scene-specific actions must retain its complete accessible wording");
+
+  const glyphReferences = [...mapping.matchAll(/glyph:\s*"([^"]+)"/g)].map(match => match[1]);
+  assert.equal(glyphReferences.length, 16, "each scene action must select a pictogram");
+  assert.ok(glyphReferences.every(name => glyphNames.includes(name)),
+    "every scene action must reference an existing glyph template");
+});
+
 test("the existing home CRT and canonical PHOTO record route remain unchanged", async () => {
   const machine = await readProjectFile("js/machine.js");
   const host = await readProjectFile("js/game/cabinet-host.mjs");
