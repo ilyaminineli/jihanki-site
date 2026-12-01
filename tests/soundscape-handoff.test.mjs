@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import vm from "node:vm";
 import { createBrowserHarness } from "./helpers/browser-harness.mjs";
 
 const configUrl = new URL("../data/game-soundscape.json", import.meta.url);
@@ -202,4 +203,106 @@ test("shared machine audio module exposes soundscape APIs, profiles and existing
 
   assert.ok(events.some(event => event.type === "ambient-muted"));
   assert.ok(events.some(event => event.type === "ambient-unmuted"));
+});
+
+
+test("cabinet host emits exactly one button cue only for accepted flagged operate hotspots", async () => {
+  const hostSource = await readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8");
+  const start = hostSource.indexOf("function performHotspot(spotId) {");
+  const end = hostSource.indexOf("\\nfunction addScreenReturnControl()", start);
+  assert.ok(start >= 0 && end > start,
+    "the active cabinet host must retain the production performHotspot() boundary");
+  const productionFunction = hostSource.slice(start, end).trim();
+
+  function executeCase({ spot, accepted, reason = "quest-conditions-not-met" }) {
+    const cueCalls = [];
+    const actionCalls = [];
+    const timeline = [];
+    let renderCalls = 0;
+    const state = {
+      machineDisplay: { hotspots: [spot] },
+      flags: spot.flagId ? { [spot.flagId]: true } : {}
+    };
+    const result = accepted
+      ? { accepted: true, result: { response: "ACTION ACCEPTED." } }
+      : { accepted: false, reason };
+    const context = {
+      snapshot() { return state; },
+      engine: {
+        performAction(id) {
+          actionCalls.push(id);
+          timeline.push("performAction");
+          return result;
+        }
+      },
+      window: {
+        JIHANKI_AUDIO: {
+          sfx(name) {
+            cueCalls.push(name);
+            timeline.push("sfx:" + name);
+          }
+        }
+      },
+      renderGame() { renderCalls += 1; },
+      recordById() { return null; },
+      notice: ""
+    };
+    const performHotspot = vm.runInNewContext("(" + productionFunction + ")", context, {
+      filename: "js/game/cabinet-host.mjs"
+    });
+    performHotspot(spot.id);
+    return { cueCalls, actionCalls, timeline, renderCalls, notice: context.notice };
+  }
+
+  const acceptedOperate = executeCase({
+    spot: {
+      id: "cooling-switch",
+      action: "operate",
+      flagId: "cooling-relay-on",
+      onText: "RELAY OPERATED.",
+      offText: "RELAY RETURNED TO IDLE."
+    },
+    accepted: true
+  });
+  assert.deepEqual(acceptedOperate.actionCalls, ["cooling-switch"]);
+  assert.deepEqual(acceptedOperate.cueCalls, ["button"],
+    "one accepted flagged operate action must dispatch exactly one shared button cue");
+  assert.deepEqual(acceptedOperate.timeline, ["performAction", "sfx:button"],
+    "audio must dispatch only after the engine accepts the operation");
+  assert.equal(acceptedOperate.notice, "RELAY OPERATED.");
+
+  const rejectedOperate = executeCase({
+    spot: {
+      id: "cooling-switch",
+      action: "operate",
+      flagId: "cooling-relay-on",
+      incompleteText: "RELAY CONDITIONS NOT MET."
+    },
+    accepted: false
+  });
+  assert.deepEqual(rejectedOperate.actionCalls, ["cooling-switch"]);
+  assert.deepEqual(rejectedOperate.cueCalls, [],
+    "a rejected operate action must not dispatch a button cue");
+  assert.deepEqual(rejectedOperate.timeline, ["performAction"]);
+  assert.equal(rejectedOperate.notice, "RELAY CONDITIONS NOT MET.");
+  assert.equal(rejectedOperate.renderCalls, 1);
+
+  const acceptedUnflaggedOperate = executeCase({
+    spot: { id: "unflagged-relay", action: "operate", response: "UNFLAGGED OPERATION." },
+    accepted: true
+  });
+  assert.deepEqual(acceptedUnflaggedOperate.cueCalls, [],
+    "an accepted operate action without a flagId must remain silent");
+
+  const acceptedFlaggedInspection = executeCase({
+    spot: {
+      id: "flagged-inspection",
+      action: "inspect",
+      flagId: "inspection-complete",
+      response: "INSPECTION COMPLETE."
+    },
+    accepted: true
+  });
+  assert.deepEqual(acceptedFlaggedInspection.cueCalls, [],
+    "a flagged non-operate action must remain silent");
 });
