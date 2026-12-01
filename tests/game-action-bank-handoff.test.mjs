@@ -304,7 +304,8 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.match(notebookDialog, /function renderNotebookHistoryDialog/);
   assert.match(notebookDialog, /GAME-LOCAL DISCOVERIES AND INTERPRETIVE ENTRIES/);
   assert.match(notebookDialog, /notebookEntries/);
-  assert.doesNotMatch(notebookDialog, /canonical Notes|canonical archive Notes/i);
+  assert.match(notebookDialog, /NOT CANONICAL ARCHIVE NOTES OR RECEIPTS/i,
+    "the full history dialog must explicitly distinguish game entries from canonical archive notes");
 
   // Save scope, export, import and reset are in the same machine-owned dialog.
   assert.match(status, /data-game-dialog="save-tools"/);
@@ -504,6 +505,7 @@ function createGameDialogHarness(machineSource, options = {}) {
     lastFocusedElement: null,
     mapReturnContext: null,
     bindImageFallback() {},
+    esc(value) { return String(value); },
     announce(message) {
       calls.announcements.push(String(message));
     },
