@@ -5081,7 +5081,18 @@
         "photo-241",
         "photo-242",
         "photo-243",
-        "photo-244"
+        "photo-244",
+        "photo-86",
+        "photo-103",
+        "photo-75",
+        "photo-42",
+        "photo-43",
+        "photo-59",
+        "photo-61",
+        "photo-62",
+        "photo-99",
+        "photo-213",
+        "photo-54"
       ],
       "sections": [
         {
@@ -5217,16 +5228,16 @@
             {
               "type": "list",
               "items": [
-                "“The road climbed through the forest” — likely a night road photograph from the bicycle period; inspect the candidates in the Taki collection and the media files before mapping.",
-                "“Moonlight rippled across the water” — current photo-125 title is an apparent but potentially false match; Julia says this may be a cave tunnel. Check EXIF/geotags and identify the actual photographer first.",
-                "“Flowers beside the roadside rest area” — Julia says lightning illuminated the scene. Keep photo-132 as the leading title match, but visually verify whether this is the frame she means.",
-                "“A Raincoat Beneath the Night Sky” — Julia locates it at Dragon Tower; the title may be an existing record in the Dragon Tower photo set, but precise ID requires image matching.",
-                "“A loft-style room” — this is the SAIKONEON room; rename the corresponding room record to “Traditional-style room” only after locating the unique photo ID.",
+                "“The road climbed through the forest” — matched to photo-103. The image shows the amber streetlamp and dark-blue sky Julia described; the file is in the Taki sequence. Julia says she photographed it from her bicycle during the week without a car.",
+                "“Moonlight rippled across the water” — photo-125 visually reads as a dark rock passage with a bright opening, consistent with Julia's recollection of a cave tunnel rather than open water. She associates it with a cave visit led by Koba-san; the exact cave and photographer remain unconfirmed pending original metadata.",
+                "“Flowers beside the roadside rest area” — matched to photo-132. Julia remembers a night-time lightning flash during rain; the flowerbed is visibly overexposed by a sudden bright flash.",
+                "“A Raincoat Beneath the Night Sky” — matched to photo-75. The frame shows a person in a yellow raincoat on a wet shore-side path; Julia places it in the Fuji City / Dragon Tower outing. The tower itself is not visible in this frame.",
+                "“A loft-style room” — matched to photo-61 and retitled “Traditional-style room at SAIKONEON”. photo-62 is a smaller sleeping-room view from the same accommodation sequence and is linked as a supporting interior; photo-60 is a separate tatami room and was not reassigned.",
                 "“Tsuki Kagome Kagome” — an intentional reference to Eli's song, not a factual location description.",
-                "“Boss Cat and friends collected in a bag” — exact duplicate reported; locate the repeated photo among the Jihanki / merchandise entries.",
-                "Repeated Jihanki and telephone-booth set — one frame is new, the others repeat; compare the cluster around photo-03, photo-04, photo-56 and the other machine/phone booth records.",
+                "“Boss Cat and friends collected in a bag” — the bag photograph is matched to photo-59. The second copy Julia remembers has not yet been found. photo-107 is a separate single BOSS coffee can, not the duplicate bag image.",
+                "Repeated Jihanki and telephone-booth set — direct comparison shows photo-03 and photo-56 are near-duplicate views of the same empty telephone booth and vending machine; photo-54 shows a person using the telephone at that stop and is a distinct moment. photo-04 is a closer view inside a green phone booth, while photo-98 is another forest-edge booth. No files were deleted.",
                 "“A figure at the foggy lookout” — photo-06 is the leading ID match; Julia says the visible cloud is cloud passing through the Gokodai lookout, not fog.",
-                "“The road climbed through the forest” — one recollection says she took it from a bicycle during the week without a car, with an orange street lamp against a dark-blue sky. Exact record unresolved.",
+                "The bicycle-period road recollection is matched to photo-103. The description remains a brief visual memory rather than an event or named route.",
                 "“Regional bus ticket office” — photo-105 likely; both Julia and the archive leave the exact station and photographer unidentified.",
                 "“A ship beside the rope fence shore” — photo-133 likely; Julia places it a few hundred metres from Dragon Tower, facing the other direction.",
                 "“Ueno Ebisumachi” — photo-140 is a locality sign and must not be conflated with Ueno Castle. The castle recollection instead belongs to the Iga-Ueno castle photo set / Osaka-to-Saiko return sequence.",
@@ -5247,13 +5258,13 @@
             {
               "type": "list",
               "items": [
-                "photo-39 (Haneda wide apron) — Julia calls this a duplicate; compare with photo-38 before removal.",
-                "photo-40 (Haneda ANA) — Julia says it adds nothing and suggests removal, but does not call it an exact duplicate.",
-                "photo-138 / photo-76 (Kyoto illustrated banners) — Julia questions why there are two; archive says they are two positions / two photographers, so keep until direct file comparison and owner choice.",
-                "photo-243 (Akihabara club interior) — Julia says duplicate under another title; search the earlier photo sequence to identify that title/ID before removal.",
-                "Boss Cat bag and repeated Jihanki/telephone booth images — exact duplicate cluster remains unmapped; compare files, hashes and visual content first.",
-                "Saizeriya and Kappa Sushi — record photo-30 already combines both signs; entry 129 names the joint sign frame, while the restaurant memory specifically concerns Saizeriya.",
-                "Haneda wide apron / ANA / aircraft — the two proposed removals are different editorial judgments and should not be conflated."
+                "photo-38 / photo-39 (Haneda JAL apron) — visual comparison confirms the same aircraft and stand in close and wide framings. photo-39 is Julia's deletion candidate; both files remain because the wide framing is not byte-identical and the owner has not chosen a survivor.",
+                "photo-40 (Haneda ANA) — a separate ANA aircraft view, not a duplicate of the JAL pair. Julia's suggestion to remove it is an editorial preference only.",
+                "photo-76 / photo-138 (Kyoto illustrated banners) — visual comparison confirms almost the same street, banner arrangement and viewpoint. They are near-duplicate alternate files, not byte-identical copies. Both remain pending owner choice.",
+                "photo-99 / photo-243 (Akihabara arcade) — confirmed as the same blue-lit fighting-game arcade aisle and composition. photo-243 was incorrectly titled as a club interior; it is now linked to the earlier arcade photograph. Both files remain pending owner choice.",
+                "photo-03 / photo-56 (telephone booth and vending machine) — near-duplicate views of the same empty kiosk composition. photo-54 is a different moment with a person using the phone; photo-04 is a closer phone-booth view. All are retained.",
+                "photo-59 (Boss cans collected in a bag) — matched as the bag photograph Julia described, but the second identical bag image is not yet located. photo-107 is a separate single-can image, not a duplicate.",
+                "No byte-identical files were found among the 259 catalogue photo records in the current media manifest. The groups above are visually repeated or near-duplicate compositions, not hash-identical files."
               ]
             }
           ]
@@ -5329,7 +5340,25 @@
         "photo-241",
         "photo-242",
         "photo-243",
-        "photo-244"
+        "photo-244",
+        "photo-42",
+        "photo-43",
+        "photo-59",
+        "photo-61",
+        "photo-62",
+        "photo-75",
+        "photo-86",
+        "photo-99",
+        "photo-103",
+        "photo-125",
+        "photo-132",
+        "photo-138",
+        "photo-213",
+        "photo-54",
+        "photo-56",
+        "photo-76",
+        "photo-206",
+        "photo-251"
       ],
       "sections": [
         {
@@ -5449,13 +5478,14 @@
             {
               "type": "list",
               "items": [
-                "SAIKONEON room: replace “loft-style room” with “Traditional-style room” after locating its exact catalogue ID.",
-                "Niikura Tunnel: length corrected by Julia to 2.48 km (not 2 km).",
-                "Unamisaki Tunnel and Niikura Tunnel are separate named recollections; do not merge them.",
-                "Pale lily: explicitly not higanbana / spider lily; preserve botanical identity as unresolved.",
-                "Arakurayama: retain as a first-person nighttime mountain visit under a full Moon; folklore about sleeping guardian spirits must remain attributed as a belief Julia learned later.",
-                "Gakupo birthday: photo-233 shows food preparation and kitchenette; long-form account pending owner-authored text.",
-                "Saizeriya is a pizza restaurant memory; the catalogue frame is jointly titled for Saizeriya and Kappa Sushi. Don't turn the signs photo into a restaurant exterior photo unless the visual confirms it."
+                "SAIKONEON room — matched to photo-61 and retitled “Traditional-style room at SAIKONEON”; photo-62 is a linked smaller sleeping-room view in the same accommodation sequence.",
+                "Niikura Tunnel — Julia's recollection corrects the remembered length to 2.48 km. Keep the tunnel's general length and experience distinct from individual cabinet/telephone photographs.",
+                "Unamisaki Tunnel — resolved to the existing Uno-Misaki Tunnel group: the portal image displays 宇の岬トンネル and the 25 July expedition chapter names Uno-Misaki Tunnel. Julia's “Unamisaki” spelling is treated as a transcription/romanization variant, not a separate tunnel. Niikura Tunnel remains a different place.",
+                "Pale lily — explicitly not higanbana / spider lily; preserve botanical identity as unresolved.",
+                "Arakurayama — retain as a first-person nighttime mountain visit under a full Moon; folklore about sleeping guardian spirits must remain attributed as a belief Julia learned later.",
+                "Gakupo birthday — photo-233 shows food preparation and kitchenette; long-form account is still pending owner-authored text.",
+                "Saizeriya is a pizza-restaurant memory; the catalogue frame is jointly titled for Saizeriya and Kappa Sushi. Do not turn the signs photograph into a restaurant-exterior photograph unless the image confirms it.",
+                "Kira Kira Star Night — the playable TV game memory is matched to photo-213, which shows the game on a television screen inside the retro-toy museum."
               ]
             }
           ]
@@ -5467,21 +5497,53 @@
             {
               "type": "list",
               "items": [
-                "Hotel corridor near Haneda — identify the exact catalogue record; not safe to infer by hotel-group proximity.",
-                "Traditional-style room at SAIKONEON — search the existing archive for room/interior photo rather than create a new file.",
-                "Tsuki Kagome Kagome — locate song/document entry if a link is desired; text describes the allusion, not photo subject.",
-                "Boss Cat and friends — exact duplicate file and surviving record unknown.",
-                "Dragon Tower raincoat image — identify the relevant image among Dragon Tower records, potentially in addition_3 or nearby addition_4 photographs.",
-                "Mount Fuji behind a stone lantern — existing candidate photo-86 but confirm against the actual image, as current record is attributed to Eli and Julia does not remember the author.",
-                "Tunnel midpoint — locate the 2.48 km / middle-tunnel frame; could be a sequence image not covered by the existing Niikura title.",
-                "Beach beginning with M — perhaps related to the Odawara / Miyukihama sequence, but keep unassigned until confirmed.",
-                "Unamisaki Tunnel — no confirmed catalogue title currently matches this exact name; search the entire archive for its entrance sign/interior images, likely distinct from photo-206/251 (Uno-Misaki Tunnel).",
-                "Kira Kira Star Night — current photo-213 records a display sign; the playable TV/console image may be a separate record.",
-                "Lake Saiko Running Route — find a suitable existing run/route photo only if it actually documents the route; otherwise add it as narrative context without a new photo record.",
-                "First Summit / bridge — photo-222 is a candidate but Julia doubts the Saiko location.",
+                "Airport hotel corridor — matched to photo-42. Adjacent photo-43 shows a vending machine in the same hotel image sequence; the hotel name and airport remain unidentified.",
+                "Traditional-style room at SAIKONEON — matched to photo-61; photo-62 is the linked smaller sleeping-room frame.",
+                "Tsuki Kagome Kagome — intentional reference to Eli's song, not a photograph subject. No song record has been confidently identified from this comment alone; do not attach a guessed music link.",
+                "Boss Cat and friends collected in a bag — the bag photograph is photo-59, but Julia's second identical image has not been found. Do not substitute photo-107, which shows a separate single BOSS can.",
+                "Dragon Tower raincoat image — matched to photo-75. It shows the raincoat figure along a wet shore-side path in the Dragon Tower / Fuji City outing; the tower is not in the frame.",
+                "Mount Fuji behind a stone lantern — matched to photo-86 and linked to the same-village bell / rock-garden memory in photo-12; the village name and photographer remain uncertain.",
+                "Tunnel midpoint / 2.48 km Niikura frame — the exact midpoint photograph has not been isolated. photo-181/photo-182 show tunnel infrastructure; do not claim either is the exact midpoint.",
+                "Beach beginning with M — possible relation to the Odawara / Miyukihama outing, but the beach itself remains unidentified pending confirmation.",
+                "Unamisaki Tunnel — matched to photo-251 (portal with 宇の岬トンネル sign) and photo-206 (yellow-lit interior), both already linked to the 25 July Uno-Misaki Tunnel record. This is not Niikura Tunnel.",
+                "Kira Kira Star Night — matched to photo-213, the TV screen displaying the game. The old console is visible with the television.",
+                "Lake Saiko Running Route — Julia's recollection is a routine, not a specific photo. Do not assign a photograph unless one actually documents her running route.",
+                "First Summit / bridge — photo-222 remains location-unconfirmed; Julia doubts it is near Saiko.",
                 "Gakupo birthday — photo-233 is the food-preparation frame, and the fuller account will be supplied later by Julia.",
-                "Nagahama festival vs Lake Saiko fireworks — compare actual media before changing event assignment."
+                "Nagahama festival vs Lake Saiko fireworks — conflicting recollections remain unresolved. Keep the current Nagahama event assignment until the exact fireworks image is compared."
               ]
+            }
+          ]
+        },
+        {
+          "id": "media-match-results",
+          "title": "Media-file comparison results",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The following matches were made by opening the original image files, comparing the visible frames and checking the dated expedition chapter where available. “Near-duplicate” means a repeated visual composition; the current media manifest contains no byte-identical photo blobs among the 259 catalogue photographs. No source files have been deleted."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Unamisaki / Uno-Misaki Tunnel: photo-251 shows the portal sign 宇の岬トンネル; photo-206 shows the yellow-lit interior. The 25 July chapter independently names Uno-Misaki Tunnel (宇の岬トンネル) on the Lake Shōji night drive. Julia's spoken “Unamisaki” label maps to this existing pair and is not a separate tunnel from Uno-Misaki. Niikura Tunnel remains distinct.",
+                "SAIKONEON room: photo-61 is the large room Julia called “Traditional-style room”; photo-62 is a smaller sleeping-room view with matching timber roof structure from the same accommodation sequence. The tatami room with the game console is a different image and was not reassigned.",
+                "Dragon Tower raincoat: photo-75 is the yellow-raincoat figure walking along a wet shore-side path. Julia places it in the Fuji City / Dragon Tower outing. The tower itself is not visible in this frame.",
+                "Airport hotel: photo-42 is the long hotel corridor Julia described; photo-43 is a vending machine from the adjacent hotel-photo sequence. The hotel and airport are still unnamed.",
+                "Forest road by bicycle: photo-103 matches Julia's memory of a tree-lined road, amber streetlamp and dark-blue sky photographed from a bicycle during the pre-car period. She says this was a visual moment rather than a larger event.",
+                "Cave image: photo-125 looks like a dark rock passage rather than an open lake. Julia remembers a cave Koba-san took them to, but neither the image nor currently available source text identifies the exact cave or photographer. No cave/place assignment has been made.",
+                "Stone lantern / lily: photo-86 visibly shows the lantern, Fuji and a white lily. Julia connects it to the same village outing as the bell and rock garden in photo-12; the exact village remains uncertain.",
+                "Roadside lightning: photo-132 matches Julia's account of a flowerbed lit by lightning during a rainy night storm.",
+                "Playable game: photo-213 shows Kirakira Star Knight DX on a television screen in the retro-toy museum, matching Julia's five-to-seven-minute play memory."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Duplicate comparisons: photo-38/photo-39 are close and wide framings of the same Haneda JAL aircraft scene; photo-76/photo-138 are near-identical views of the same Kyoto banner street; photo-99/photo-243 show the same blue-lit Akihabara arcade aisle; and photo-03/photo-56 show near-duplicate empty frames of one phone-booth/vending-machine stop. photo-54 is a separate moment with someone using the phone. photo-59 is the BOSS cans-in-a-bag image, but the second matching bag photograph has not been located; photo-107 is a different single-can image."
+            },
+            {
+              "type": "paragraph",
+              "text": "All visually matched duplicate candidates remain in the archive. Their relationships and captions now record the comparison, but no image has been deleted and no survivor has been chosen on the owner's behalf."
             }
           ]
         }
