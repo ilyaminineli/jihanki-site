@@ -497,7 +497,7 @@ These are design categories, not final names or required discrete levels.
 
 ### 6.4 Example region concepts
 
-**The Cabinet Forecourt** — roadside machine, concrete pad, utility pole, dim road, distant building. Teaches inspection, ambient sound and the first receipt.
+**The Cabinet Forecourt (CRT view)** — a roadside-machine environment represented within the existing cabinet's CRT/screen, with concrete pad, utility pole, dim road and distant building. The physical vending-machine cabinet remains visible as the persistent outer frame; the roadside environment is not a separate full-page scene. Teaches inspection, ambient sound and the first receipt.
 
 **The Back of the Display** — a spatial interpretation of the cabinet's internal product system. Rows of slots become rooms; inventory labels become doors; cooling noise becomes weather.
 

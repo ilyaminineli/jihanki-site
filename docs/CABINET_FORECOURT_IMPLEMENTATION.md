@@ -15,7 +15,7 @@ The project is a static browser application, not a server-backed game. Its main 
 
 | Existing path / system | Existing responsibility | Integration decision |
 | --- | --- | --- |
-| \`index.html\`, cabinet artwork and hit areas | Physical machine and archive navigation | Retain; add one separate entry link |
+| \`index.html\`, cabinet artwork and hit areas | Physical machine and archive navigation | Historical rejected decision: separate entry link; the approved integration mounts gameplay within the existing CRT/cabinet |
 | \`data/archive.js\` | Canonical catalogue records and stable IDs | Read-only source; reference \`photo-02\` by ID |
 | \`data/documents.json\` | Long-form documents, citations and testimony | Remains untouched |
 | \`data/media-manifest.json\` | Existing media inventory and blob integrity | Remains untouched |
