@@ -468,12 +468,12 @@
       { id: "photo-256", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" },
       { id: "photo-258", kind: "shared-historical-display-context", label: "MUSEUM / HISTORICAL DISPLAYS" }
     ],
-    "photo-03": [{"id":"daily-2026-07-22","kind":"first-evening-phone-booth-context","label":"FIRST EVENING / LAKE SAIKO"}],
+    "photo-03": [{"id":"daily-2026-07-22","kind":"first-evening-phone-booth-context","label":"FIRST EVENING / LAKE SAIKO"},{"id":"photo-56","kind":"near-duplicate-phone-booth-frame","label":"SAME PHONE BOOTH / NEAR-DUPLICATE VIEW"},{"id":"photo-54","kind":"same-phone-booth-stop-different-moment","label":"SAME TELEPHONE STOP / PERSON USING THE PHONE"}],
     "photo-04": [{"id":"daily-2026-07-22","kind":"shared-phone-booth-memory","label":"FIRST EVENING / LAKE SAIKO"}],
     "photo-09": [{"id":"photo-32","kind":"same-shrine-visit","label":"KATORI JINGU / SHRINE APPROACH"},{"id":"photo-33","kind":"same-shrine-visit","label":"KATORI JINGU / SHRINE APPROACH"}],
-    "photo-12": [{"id":"photo-86","kind":"possible-same-village-memory","label":"POSSIBLE SAME VILLAGE / SHRINE AND GARDEN"}],
+    "photo-12": [{"id":"photo-86","kind":"same-village-memory","label":"SAME VILLAGE / BELL, ROCK GARDEN AND LILY"}],
     "photo-30": [{"id":"photo-169","kind":"restaurant-preference-context","label":"FIRST FAVOURITE / MCDONALD’S 139"}],
-    "photo-38": [{"id":"photo-41","kind":"same-final-evening","label":"HANEDA / FINAL EVENING"}],
+    "photo-38": [{"id":"photo-41","kind":"same-final-evening","label":"HANEDA / FINAL EVENING"},{"id":"photo-39","kind":"same-aircraft-scene-wider-frame","label":"SAME HANEDA JAL SCENE / WIDER FRAME"}],
     "photo-97": [{"id":"hotaru","kind":"source-image-used-in-video","label":"FRAME USED IN HOTARU"}],
     "photo-117": [{"id":"photo-118","kind":"probable-same-rest-stop","label":"PROBABLE SAME REST STOP"}],
     "photo-118": [{"id":"photo-117","kind":"probable-same-rest-stop","label":"PROBABLE SAME REST STOP"}],
@@ -484,7 +484,21 @@
     "photo-148": [{"id":"photo-147","kind":"same-tower-location","label":"FUJISAN DRAGON TOWER"}],
     "photo-170": [{"id":"photo-171","kind":"same-gokodai-outing","label":"SAME GOKODAI OUTING"}],
     "photo-217": [{"id":"photo-134","kind":"nearby-ropeway-area","label":"KAWAGUCHIKO / ROPEWAY AREA"},{"id":"photo-187","kind":"nearby-ropeway-area","label":"KAWAGUCHIKO / ROPEWAY AREA"},{"id":"photo-188","kind":"nearby-ropeway-area","label":"KAWAGUCHIKO / ROPEWAY AREA"}],
-    "photo-229": [{"id":"photo-233","kind":"same-birthday-preparation","label":"GAKUPO BIRTHDAY / FOOD PREPARATION"}]
+    "photo-229": [{"id":"photo-233","kind":"same-birthday-preparation","label":"GAKUPO BIRTHDAY / FOOD PREPARATION"}],
+    "photo-54": [{"id":"photo-03","kind":"same-phone-booth-stop-different-moment","label":"SAME TELEPHONE STOP / EMPTY BOOTH FRAME"},{"id":"photo-56","kind":"same-phone-booth-stop-different-moment","label":"SAME TELEPHONE STOP / EMPTY BOOTH FRAME"}],
+    "photo-56": [{"id":"photo-03","kind":"near-duplicate-phone-booth-frame","label":"SAME PHONE BOOTH / NEAR-DUPLICATE VIEW"},{"id":"photo-54","kind":"same-phone-booth-stop-different-moment","label":"SAME TELEPHONE STOP / PERSON USING THE PHONE"}],
+    "photo-61": [{"id":"photo-62","kind":"same-saikoneon-accommodation","label":"SAIKONEON / SMALLER SLEEPING ROOM"}],
+    "photo-62": [{"id":"photo-61","kind":"same-saikoneon-accommodation","label":"SAIKONEON / MAIN ROOM"}],
+    "photo-75": [{"id":"photo-128","kind":"same-dragon-tower-coastal-outing","label":"FUJI CITY / DRAGON TOWER OUTING"},{"id":"photo-130","kind":"same-dragon-tower-coastal-outing","label":"FUJI CITY / DRAGON TOWER OUTING"},{"id":"photo-133","kind":"same-dragon-tower-coastal-outing","label":"FUJI CITY / NEARBY SHORE"},{"id":"photo-147","kind":"same-dragon-tower-coastal-outing","label":"FUJI CITY / DRAGON TOWER"},{"id":"photo-148","kind":"same-dragon-tower-coastal-outing","label":"FUJI CITY / DRAGON TOWER"},{"id":"photo-184","kind":"same-dragon-tower-coastal-outing","label":"TAGONOURA / VIEW FROM THE TOWER"}],
+    "photo-76": [{"id":"photo-138","kind":"near-duplicate-kyoto-street-frames","label":"KYOTO / NEAR-IDENTICAL BANNER STREET VIEW"}],
+    "photo-86": [{"id":"photo-12","kind":"same-village-memory","label":"SAME VILLAGE / BELL AND ROCK GARDEN"}],
+    "photo-99": [{"id":"photo-243","kind":"same-arcade-frame-duplicate","label":"AKIHABARA / SAME BLUE-LIT ARCADE FRAME"}],
+    "photo-103": [{"id":"daily-2026-07-22","kind":"early-bicycle-period-context","label":"EARLY STAY / BICYCLE EXPLORATION"}],
+    "photo-138": [{"id":"photo-76","kind":"near-duplicate-kyoto-street-frames","label":"KYOTO / NEAR-IDENTICAL BANNER STREET VIEW"}],
+    "photo-243": [{"id":"photo-99","kind":"same-arcade-frame-duplicate","label":"AKIHABARA / SAME BLUE-LIT ARCADE FRAME"}],
+    "photo-39": [{"id":"photo-38","kind":"same-aircraft-scene-wider-frame","label":"SAME HANEDA JAL SCENE / CLOSER FRAME"}],
+    "photo-42": [{"id":"photo-43","kind":"same-airport-hotel-sequence","label":"AIRPORT HOTEL / VENDING MACHINE"}],
+    "photo-43": [{"id":"photo-42","kind":"same-airport-hotel-sequence","label":"AIRPORT HOTEL / CORRIDOR"}]
   };
 
   const PLACE_LINKS = [
