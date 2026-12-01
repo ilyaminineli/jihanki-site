@@ -3,7 +3,7 @@
 **Status:** **READY WITH KNOWN LIMITATIONS**  
 **Branch:** `docs/art-game-direction-and-milestones`  
 **QA-tested commit:** `af3b46a614ac9ac678dbfa15b7cc59f897268c35`  
-**Latest branch head before this handoff update:** `677de93e18db269025cceb06a4b0671386317025`  
+**Latest branch head before this handoff update:** `d8492f082af1688a09958d0040bd0c57a42ef6a0`  
 **Canonical application:** `index.html`  
 **CRT host:** `#screen-content`  
 **PR #18:** open/draft; not merged or deployed.
