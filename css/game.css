@@ -1,7 +1,7 @@
 :root {
   color-scheme: dark;
   --ground:#101512; --panel:#19211c; --line:rgba(208,206,177,.22);
-  --ink:#e4e1d2; --muted:#a5aa9b; --dim:#737c70; --accent:#d2c99e; --green:#91a68d;
+  --ink:#e4e1d2; --muted:#a5aa9b; --dim:#92998b; --accent:#d2c99e; --green:#91a68d;
   --pixel:"DotGothic16","Courier New",monospace; --terminal:"VT323","Courier New",monospace;
 }
 * { box-sizing:border-box; }
