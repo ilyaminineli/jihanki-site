@@ -209,7 +209,7 @@ test("shared machine audio module exposes soundscape APIs, profiles and existing
 test("cabinet host emits exactly one button cue only for accepted flagged operate hotspots", async () => {
   const hostSource = await readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8");
   const start = hostSource.indexOf("function performHotspot(spotId) {");
-  const end = hostSource.indexOf("\\nfunction addScreenReturnControl()", start);
+  const end = hostSource.indexOf("\nfunction addScreenReturnControl()", start);
   assert.ok(start >= 0 && end > start,
     "the active cabinet host must retain the production performHotspot() boundary");
   const productionFunction = hostSource.slice(start, end).trim();
