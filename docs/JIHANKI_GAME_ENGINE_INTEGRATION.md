@@ -76,7 +76,11 @@ The subscription callback receives \`(snapshot, event)\`; \`event\` contains \`t
 
 ## 4. Mapping the existing machine controls
 
-The current application retains eight existing archive selectors in index.html. They are the machine's archive navigation controls, not eight game-action buttons. The approved categories are:
+The current machine has **two distinct banks of eight controls**. Do not conflate them.
+
+### Original archive selector bank
+
+The existing tall .product controls remain archive navigation, not game-action buttons:
 
 | Existing control | Label / category | Engine responsibility |
 |---|---|---|
@@ -89,15 +93,43 @@ The current application retains eight existing archive selectors in index.html. 
 | #text | NOTES / text-index | Opens canonical Notes; the host may expose a separate game Field Notebook panel |
 | #other | PERFORMANCE / performance | Opens the canonical performance archive; no game action is dispatched |
 
-The Game Designer's current control contract deliberately keeps these selectors archive-owned in both ordinary and game mode. Opening a category temporarily replaces CRT content, not game state. BACK TO TRACE restores the exact saved scene context. The game engine must not receive selector clicks as puzzle actions, relabel these controls, or copy an archive navigation action into quest state.
+The Game Designer's current control contract deliberately keeps these selectors archive-owned in ordinary and game mode. Opening a category temporarily replaces CRT content, not game state. BACK TO TRACE restores the exact saved scene context. The engine must not receive these selector clicks as puzzle actions, relabel these controls, or copy an archive navigation action into quest state.
 
-Other physical controls:
+### Separate eight-button game-action bank
+
+The designer's latest approved mapping in docs/CABINET_FORECOURT_GAME_DESIGN.md §5 uses the supplied css/layout/jihanki_layout.css button_1–button_8 positions. The controls are additional to the tall archive selectors, and are active only while the game CRT presentation is active.
+
+| Button | Forecourt | Return Channel | Existing engine operation |
+|---|---|---|---|
+| button_1 | FACE | RELAY | performAction("cabinet-face") / performAction("relay-plate") |
+| button_2 | PHOTO | PIPE | performAction("photo-two") / performAction("return-pipe") |
+| button_3 | LISTEN | USE SLIP | performAction("forecourt-hum") / performAction("slip-slot") |
+| button_4 | SEAM | COOLING | performAction("service-seam") / performAction("cooling-switch") |
+| button_5 | WAIT | COMPARE | performAction("forecourt-wait") / performAction("three-cut-marks") |
+| button_6 | STATUS | WAIT | renderGame("status") / performAction("channel-wait") |
+| button_7 | POCKET | POCKET | renderGame("pocket") / renderGame("pocket") |
+| button_8 | NOTEBOOK | NOTEBOOK | renderGame("notebook") / renderGame("notebook") |
+
+All engine-bound mappings reuse existing authored scene hotspots. No new condition, reward, object or quest action is required:
+- FACE and RELAY are inspect actions.
+- PHOTO is the canonical archive-record action for photo-02; the host must open the existing archive record viewer after the engine records the action.
+- LISTEN and PIPE are listen actions; quest progress records the accepted Listen interaction and does not depend on actual audible playback.
+- SEAM is a declared scene exit.
+- USE SLIP uses the existing obj-carbon-slip on slip-slot contract and remains optional.
+- COOLING toggles the existing cooling-switch flag and remains optional.
+- COMPARE invokes the existing quest confirmation hotspot; the engine still requires its three deterministic conditions and is repeat-safe.
+- WAIT uses the existing authored wait hotspots.
+- STATUS, POCKET and NOTEBOOK are CRT panels, not engine mutations.
+
+The engine API remains generic: performAction(actionId) for authored hotspot operations and host-owned renderGame(panel) for panels. Each new physical button must invoke the same route as its matching CRT hotspot/panel so that the action is identical whichever input route is used. The eight game-action buttons must be inert outside game mode and must not intercept archive selectors, COIN, HOME, pickup or maintenance gestures.
+
+### Other physical controls
 
 - COIN (#coin-button) remains the original machine-owned archive credit input. It is not game currency, does not unlock quest conditions, and is not intercepted by the game engine.
 - HOME (#home-button), while the machine is in game mode, calls engine.returnToStart(). The engine moves to world.startingSceneId (currently cabinet-forecourt) and preserves inventory, flags, quest state, notebook entries and visited-scene history.
 - MEMORY / PICK UP (#memory-button), in Forecourt, dispatches engine.performAction("pickup-tray") only after the host confirms that the Carbon Slip is the pending game delivery and archive purchase/maintenance handling does not own the event. In Return Channel it opens the game-local POCKET panel. Existing archive dispense, pending purchases and maintenance retain priority.
 
-The engine supports the authored in-CRT actions through current-scene hotspot IDs: performAction(actionId), inspect(hotspotId), collect(objectId), useObject(objectId, targetId), enterScene(sceneId), and returnToStart(). It does not own the cabinet selector bank, COIN, machine transaction lifecycle or maintenance gestures. Do not call JIHANKI_COLLECTION.add() or create a purchase receipt for the fictional Carbon Slip or Return-Channel Rubbing.
+The engine does not own the cabinet controls, machine transaction lifecycle or maintenance gestures. Do not call JIHANKI_COLLECTION.add() or create a purchase receipt for the fictional Carbon Slip or Return-Channel Rubbing.
 
 ## 5. Machine view state vs. game scene state
 
@@ -154,31 +186,35 @@ The engine does not play audio. The host can react to scene/action events using 
 
 ## 9. Cross-role integration status
 
-**Web Developer — integration present in the latest inspected source**
+**Web Developer — core CRT integration present; new physical action bank remains to be implemented**
 
 - index.html loads the engine scripts in the required dependency order, then js/game/cabinet-host.mjs.
 - The host creates the engine from the single designer-owned data/game/world.json source and renders the derived snapshot inside #screen-content.
-- The machine view has explicit game-mode transitions; original selector and COIN handlers remain machine-owned.
-- HOME returns to the starting Forecourt through returnToStart(); pickup arbitration calls the authored pickup-tray action only when appropriate.
+- The machine view has explicit game-mode transitions; original tall archive-selector and COIN handlers remain machine-owned.
+- HOME returns to the starting Forecourt through returnToStart(); MEMORY / PICK UP arbitration calls the authored pickup-tray action only when appropriate.
 - The host reuses the shared window.JIHANKI_AUDIO owner.
-- Remaining Web-side verification is a real browser/device pass for CRT fit, touch targets, keyboard/focus, accessibility, audio playback, narrow viewports and service-worker/reload behaviour.
+- **New dependency:** the current inspected index.html still has no separate button_1–button_8 elements, and the inspected CRT adapter does not bind those controls. The Game Designer has now specified their scene-dependent labels and actions. Web must add the eight accessible buttons in the existing 904 × 1656 #viewport coordinate system, position them using the supplied measurements and the existing global --scale, display the Forecourt/Return Channel labels in the appropriate mode, and route each press to the exact action/panel mapping in Section 4. They must remain inactive outside game mode. Do not replace the original archive selectors.
+- The QA layout-reference test currently asserts that the separate button markup is absent; QA must update that expectation into functional/geometry assertions when Web adds the controls.
+- Real browser/device verification remains outstanding for CRT fit, touch targets, keyboard/focus, accessibility, audio playback, narrow viewports and service-worker/reload behaviour.
 
-**Game Designer — current control semantics are present**
+**Game Designer — scene-dependent action semantics are now specified**
 
-- The eight existing archive selectors, their IDs, labels and categories are specified in docs/CABINET_FORECOURT_GAME_DESIGN.md and data/game/world.json orientation text.
-- They deliberately remain archive navigation in game mode. They are not a new eight-button game controller.
-- COIN remains archive-credit-only; HOME returns to stable Forecourt; MEMORY / PICK UP arbitrates the Carbon Slip and game Pocket.
-- Stable scene, hotspot, object and quest IDs are retained. Systems must not add separate content copies or invent more control bindings.
+- The eight original tall selector elements remain archive navigation.
+- The separate button_1–button_8 bank uses the Forecourt/Return Channel mapping recorded in Section 4 and docs/CABINET_FORECOURT_GAME_DESIGN.md §5.
+- Mappings reuse existing hotspot IDs and panels; no new quest conditions, rewards or engine mechanics are specified.
+- COIN, HOME and MEMORY / PICK UP retain their separate machine semantics.
 
 **Sound Designer — shared audio ownership retained**
 
 - The engine only emits state/action events. It does not instantiate playback, set mute preferences or play cues.
 - The host uses the existing window.JIHANKI_AUDIO owner. The soundscape remains outside Systems engine ownership.
 
-**QA Engineer — current automated integration checks are green**
+**QA Engineer — latest CI is green; action-bank acceptance is still needed**
 
-- The latest QA baseline and archive validator are recorded in Section 11.
-- The QA handoff still distinguishes source/automated verification from a real-browser, physical-device or unfamiliar-player test.
+- QA added geometry checks for the supplied layout reference and fixed an initial regular-expression syntax error in the new test. The subsequent baseline is green.
+- Add tests for the newly documented scene-dependent physical button labels/actions, shared engine-path equivalence, inactive behaviour outside game mode, keyboard/touch accessibility and exact 904 × 1656 layout scaling.
+- Update the previous assertion that no button_1 markup exists when the Web implementation is added.
+- Keep automated/source checks distinct from real-browser, physical-device or unfamiliar-player testing.
 
 ## 10. Systems-owned verification
 
@@ -195,12 +231,12 @@ These are engine/unit checks. They do not certify that the Web Developer has com
 ## 11. Final verification checkpoint — 1 December 2026
 
 **Latest inspected shared branch:** docs/art-game-direction-and-milestones  
-**Latest inspected HEAD before this Systems handoff update:** e4a293a022f2aa852b4a36d645555b191707968b  
-**Latest inspected commit message:** design: align forecourt design with integrated cabinet
+**Latest inspected HEAD:** 71dbfa40091a31b345b82084e83a5766dc81f89a  
+**Latest inspected commit message:** design: map new cabinet game-action button bank
 
 ### Systems implementation
 
-The Systems-owned engine, state, conditions and save modules are present at the latest HEAD. The compare from the previous Systems checkpoint to this HEAD shows no changes to the Systems runtime, schemas or Systems unit tests; the intervening commits were from the coordinated Web, QA, Game Designer and Sound work. The public engine API used by the host remains:
+The Systems-owned engine, state, conditions, save modules, schemas and unit tests are unchanged since the prior Systems implementation. The engine API consumed by the current cabinet host remains:
 
     const engine = window.JIHANKI_GAME_ENGINE.create({
       world,
@@ -208,69 +244,91 @@ The Systems-owned engine, state, conditions and save modules are present at the 
       quests: world.quests
     });
 
-The current host loads the engine dependencies in the required order and calls this same API. The engine is now consumed by the in-cabinet host; the previous Section 11 checkpoint describing a missing renderer/standalone-page blocker is historical and superseded.
+It already supports every new Game Designer engine-bound button mapping through performAction(actionId). The STATUS, POCKET and NOTEBOOK controls use host-side CRT panel rendering and do not require new persisted engine state. The button bank therefore does not require a new Systems runtime module, duplicated action registry or second progression model.
 
-### CI evidence on the latest inspected HEAD
+### CI evidence
 
-- QA baseline run #74 / run ID 46680892057, commit e4a293a022f2aa852b4a36d645555b191707968b: **success**. The isolated Browser-state and archive regression tests job completed successfully.
-- Archive validator run #1269 / run ID 46680891937, same commit: **success**. JavaScript syntax, Cabinet Forecourt world/game-state validation, interface hierarchy/shell geometry, archive/relationships/local assets and media-manifest steps all completed successfully.
-- The preceding published QA report records baseline run #73 as **76 passed, 0 failed, 0 TODO, 0 skipped** at commit 28eba61cffd89e9d4313df6b6b6b0cf7ec5c4e. Run #74 is the later successful run on the current inspected HEAD; its available job result confirms success, but does not expose a per-test count in the job summary.
+- QA baseline run #78 / run ID 46683086513, commit 813091bd886bbd1afe201f04855341aaf1bf4588: **success**.
+- Archive validator run #1273 / run ID 46683086165, same commit: **success**. JavaScript syntax, Cabinet Forecourt world/game-state validation, interface hierarchy/shell geometry, archive/relationships/local assets and media-manifest steps passed.
+- QA baseline run #77 / run ID 46683068760, commit e4fc778e574145f8a28faa86924bd184933e473b: **success**.
+- Archive validator run #1272 / run ID 46683068798, same commit: **success**.
+- The first QA runs after introducing tests/cabinet-layout-reference.test.mjs (runs #75 and #76) failed because the new QA test file contained an invalid regular-expression literal. QA corrected that test in e4fc778; subsequent baseline runs #77 and #78 passed.
+- The latest HEAD 71dbfa40091a31b345b82084e83a5766dc81f89a changes only docs/CABINET_FORECOURT_GAME_DESIGN.md and docs/CABINET_FORECOURT_GAME_DESIGN_HANDOFF.md relative to the prior tested snapshot. It adds the new button semantics but does not include the physical DOM/CSS implementation, so CI #78/#1273 do not certify those not-yet-implemented controls.
 
 ### Verification boundary
 
-The Systems engine is covered by its own unit suites:
-
+Systems unit suites:
 - tests/game-engine-core.test.mjs
 - tests/game-engine-save.test.mjs
 
-The whole integration is additionally checked by the current QA baseline and archive validator. These are CI/Node/source-level checks. Neither this Systems pass nor the QA report claims a completed real-browser visual session, physical touch-device test, screen-reader test, audible playback audition or unfamiliar-player playtest.
+These cover deterministic action and quest progression, object use/collection, public engine API, derived CRT snapshot, HOME return, subscription events, validation, versioned persistence, migration, recovery, future-version protection, import/export, volatile-storage fallback and game-only reset.
 
-No local repository checkout or local git status is available through the GitHub connector used for this work. No browser automation, screenshot capture or deployment was performed by Systems. The owner retains independent manual acceptance and release decisions.
+No local repository checkout or local git status is available through the GitHub connector used for this work. No browser automation, screenshot capture, physical device test, screen-reader test, audible playback audition or unfamiliar-player playtest was performed by Systems. The owner retains independent manual acceptance and release decisions.
 
-## 12. Additional cabinet layout reference — eight separate button hit areas
+## 12. Supplied cabinet layout and new physical action bank
 
-The latest branch contains the owner-supplied css/layout/jihanki_layout.css (blob 71789b31e1e77802d626316cdd45ef4da0b35472). It is a useful geometric supplement to the original machine layout:
+The branch contains the owner-supplied css/layout/jihanki_layout.css (blob 71789b31e1e77802d626316cdd45ef4da0b35472). It is a Figma-style measurement export, not a directly loadable stylesheet: its declarations are not enclosed in selector/rule blocks and the image URL is the placeholder url(.png). It must be translated into the existing cabinet stylesheet; do not link it as executable CSS or replace the existing assets/jihanki_main.png artwork.
 
-- Cabinet artwork: 899 × 1646, positioned at x=3, y=8 within the existing 904 × 1656 machine coordinate canvas.
-- CRT: x=176.91, y=134.87, size 549.18 × 431.25.
-- Existing slot/window rectangles: eight areas of approximately 143.13 × 246.5 at the two existing selector rows.
-- Additional button_1–button_8 rectangles: each 62.76 × 60.24, at x=126 / 282 / 437 / 593 on y=883 and y=1213.
-- Lamps: eight measured 66-pixel strips around the two slot rows.
-- COIN, HOME and MEMORY / PICK UP dimensions correspond to the existing cabinet controls.
+The source coordinate system is the original 904 × 1656 #viewport. The existing inline index.html --scale calculation scales that single canvas; new controls must use the same coordinates and inherit the same scale. They must not calculate independent viewport coordinates or introduce a second scaling layer.
 
-**Important distinction:** the current eight .product elements in index.html are the archive selectors and occupy the larger slot/window hit areas. The new button_1–button_8 geometry is a separate set of eight smaller physical button rectangles underneath those slots. These eight additional controls do not currently have corresponding DOM elements/IDs or authored behaviour in the canonical application. The new file provides geometry only; it does not define labels, action semantics, product associations, or a game-engine binding table for them.
+Key measurements:
+- Cabinet artwork: 899 × 1646 at x=3, y=8.
+- CRT: 549.18 × 431.25 at x=176.91, y=134.87.
+- Existing tall archive selector slots: eight areas at roughly 143.13 × 246.5, across two rows. Keep these paired with the original VIDEO/PHOTO/UTAU/DOCS/MUSIC/SOUND/NOTES/PERFORMANCE selectors.
+- Slot lamps: eight indicators in two rows, each about 66 × 11/12.
+- New game-action buttons: button_1–button_8 each 62.76 × 60.24, four columns at x=126/282/437/593 on y=883 and y=1213.
+- COIN: 62.76 × 60.24 at x=776.12, y=774.88.
+- HOME: 114.8 × 73.57 at x=750.1, y=1234.22.
+- MEMORY / PICK UP: 553.15 × 172.3 at x=174.92, y=1354.35.
 
-The file is a measurement/design source rather than a directly loadable stylesheet: its declarations are not enclosed in selector rule blocks. The Web Developer should translate the measurements into the existing scaled #viewport coordinate system if the owner approves these additional controls. The Game Designer/owner must define their actual purpose and labels first. Systems must not map them arbitrarily to the eight archive selectors, COIN, quest actions or engine hotspots.
+The Game Designer has now supplied the semantic layer in docs/CABINET_FORECOURT_GAME_DESIGN.md §5:
 
-No Systems runtime change is required for this geometry alone. It is a handoff dependency only if these additional controls are intended to be active in the owner playtest; otherwise, keep them unbound during the frozen Cabinet Forecourt slice.
+| Button | Forecourt | Return Channel |
+|---|---|---|
+| button_1 | FACE / inspect cabinet-face | RELAY / inspect relay-plate |
+| button_2 | PHOTO / open photo-02 via photo-two | PIPE / listen at return-pipe |
+| button_3 | LISTEN / forecourt-hum | USE SLIP / use slip-slot |
+| button_4 | SEAM / enter service-seam | COOLING / cooling-switch |
+| button_5 | WAIT / forecourt-wait | COMPARE / three-cut-marks |
+| button_6 | STATUS panel | WAIT / channel-wait |
+| button_7 | POCKET panel | POCKET panel |
+| button_8 | NOTEBOOK panel | NOTEBOOK panel |
+
+These mappings reuse the existing engine API/hotspots/panels. They add no new quest condition, object, reward or save field. The engine is capable of dispatching all hotspot operations with performAction(actionId); the host retains rendering ownership for panels. The PHOTO action must still use the existing archive record viewer for canonical photo-02. In-CRT hotspots remain alternate inputs and must not be removed.
+
+**Integration status of the new bank:** design semantics are now documented, but at latest inspected HEAD the canonical index.html still does not contain button_1–button_8 elements, the current host adapter does not listen for these controls, and current CSS does not position them. Thus they are **documented and mapped, not implemented or verified**. This is a Web-owned implementation task; Systems should not add DOM/UI bindings or modify Web files.
+
+The QA layout-reference test was corrected in commit e4fc778 to assert the supplied measurements without assuming semantic mapping. When Web adds the new button elements, QA must replace its current "button_1 is absent" assertion with checks for the actual IDs, coordinates, responsive scaling, accessible labels, game-mode activation and scene-specific engine dispatch.
 
 ## 13. Final Systems handoff
 
 ### Role and status
 
-**Systems Engineer — READY FOR OWNER TESTING.** The Systems engine/state/save contribution is integrated with the current cabinet host and its latest automated CI checks pass.
+**Systems Engineer — READY FOR OWNER TESTING, with one cross-role integration limitation.** The engine, state, conditions, save/load and action APIs are integrated and green in CI. The new physical action bank is beyond Systems ownership and is not yet implemented.
 
 ### Repository state
 
 - Branch: docs/art-game-direction-and-milestones
-- HEAD inspected: e4a293a022f2aa852b4a36d645555b191707968b
-- This handoff update is the only Systems-owned final-round file change. Its resulting commit is recorded in the completion message after push.
+- Latest inspected HEAD: 71dbfa40091a31b345b82084e83a5766dc81f89a
+- Latest Systems commit: bfb16374c88d7bbc8644cd33c8e79e9afe2c5270
+- Systems handoff document update: this file only; the new commit SHA is recorded in the completion message.
 
 ### Work completed
 
-No new game feature was added in this final round. The existing engine contract was reconciled with the latest host and design implementation. The documentation now describes the actual in-CRT entry, existing selector semantics, HOME, pickup arbitration, persistence boundary, CI evidence and new button geometry handoff.
+No new gameplay feature or engine mechanism was added in the final round. The Systems handoff was synchronized with the actual current host, the full existing control contract, the new eight-button scene-action mapping, persistence ownership, the supplied geometry, and current CI evidence. No other agent's files were modified.
 
-### Remaining defects and dependencies
+### Defects and remaining dependencies
 
-- **P0:** none found in the Systems engine/API or latest automated branch checks.
-- **P1:** none found in the Systems engine/API or latest automated branch checks.
-- **P2 / owner decision:** the eight additional physical button rectangles in jihanki_layout.css are not represented by DOM controls and have no semantic mapping in the approved game data. They should be implemented only after their function is agreed; they are not a Systems engine defect and do not block testing of the currently declared slice unless the owner considers them essential.
-- **Browser/device verification:** still outstanding across the integrated application. Owner/QA should test CRT scaling, the additional control geometry if approved, touch, keyboard/focus, responsive layout, screen-reader output and actual audio behaviour.
+- **P0:** none identified in Systems engine/API. Latest source validators and QA runs pass on the last code snapshot.
+- **P1 — Web Developer:** implement the separate eight-button bank in the existing cabinet DOM/CSS, with scene-specific accessible labels and exact engine/panel routing from Section 4. The new game-action controls are designed but not yet present in index.html or wired in the host. In-CRT hotspots remain a functional alternate input, so the slice can be explored, but the declared physical-control design is incomplete.
+- **P1 — QA Engineer:** update the layout test to verify the newly implemented controls once Web adds them; currently it asserts no button_1 element exists. Add semantic dispatch and accessibility tests for both scenes.
+- **P2 — owner/visual review:** verify the new lamp and slot registration against cabinet artwork at real desktop/mobile sizes; layout sheet slot coordinates vary by sub-pixel/approximately 1px from existing live selector CSS. Do not move archive hit areas solely to match rounded measurements without checking artwork.
+- **Systems P0/P1:** none found. No Systems code change is required for the new semantic bank because every mapped hotspot/panel path already exists.
 
 ### Owner playtest attention
 
-Start only from the original index.html cabinet. Enter via PHOTO → canonical photo-02 → FOLLOW RETURN TRACE. Verify the scene remains inside the CRT; all eight original archive selectors continue their existing archive categories; COIN stays archive-only; HOME returns to Forecourt without clearing progress; MEMORY / PICK UP only collects the pending Carbon Slip or opens game Pocket in Return Channel; reload preserves game state without changing archive collection/receipt keys.
+Start only from the canonical index.html cabinet. Enter via PHOTO → canonical photo-02 → FOLLOW RETURN TRACE. Verify that only CRT content changes; the original eight archive selector functions remain intact; COIN remains archive-credit-only; HOME returns to Forecourt without clearing progress; MEMORY / PICK UP collects only the pending Carbon Slip or opens Pocket in Return Channel; game reload preserves state while archive collections and receipts remain unchanged. For the new game-action buttons, expect the mapping in Section 12 only after the Web implementation lands; do not assume those physical buttons are presently active.
 
 ### Final recommendation
 
-The Systems part is **READY FOR OWNER TESTING**. This is not a claim that the whole project is release-ready or that visual/device playtesting is complete. The project owner retains final overall acceptance.
+The Systems contribution is **READY FOR OWNER TESTING**. The integrated CRT vertical slice can be explored through its existing in-CRT hotspots and machine controls, but the newly specified physical button bank remains a known Web/QA integration task. This is not a claim that the complete project is release-ready or that browser/device playtesting is complete. The project owner retains final acceptance.
