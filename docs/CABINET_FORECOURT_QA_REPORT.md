@@ -3,10 +3,10 @@
 **Date:** 1 December 2026  
 **Role:** QA Engineer  
 **Target branch:** `docs/art-game-direction-and-milestones`  
-**Latest branch head before this report update:** `5b19b7aedb6b89f143e95e90611fd42f5598f386`  
-**Latest runtime snapshot inspected:** `d1c6c6995a19610b0c12abf94cdaccc8b871c45b`  
+**Latest branch head before this report update:** `6d390fa3a77f2e8de20be5b6b47b6b0cf7ec5c4e`  
+**Latest QA-tested source snapshot:** `28eba61cffd89e9d4313df5b90b5bd3b55377489`  
 **PR #18:** open, draft, unmerged  
-**Branch comparison at inspection:** 109 commits ahead, 2 behind `main`  
+**Branch comparison at inspection:** 111 commits ahead, 2 behind `main`  
 **Deployment:** none initiated
 
 ## 1. QA verdict
@@ -17,7 +17,11 @@ The QA baseline and archive validator both passed at the latest code-and-test co
 
 - QA baseline run **#73**, run ID `46678544875`, commit `28eba61cffd89e9d4313df5b90b5bd3b55377489`: **76 passed, 0 failed, 0 TODO, 0 skipped**.
 - Archive validator run **#1262**, run ID `46678544909`, same commit: **success** across syntax, game world/state, interface hierarchy, archive/relationship/local-asset integrity and media-manifest checks.
-- Archive validator run **#1263**, run ID `46678775878`, branch head `5b19b7aedb6b89f143e95e90611fd42f5598f386`: **success**. The intervening change was QA report documentation only; runtime and QA test source remained unchanged after run #73.
+- Archive validator run **#1263**, run ID `46678775878`, branch head `5b19b7aedb6b89f143e95e90611fd42f5598f386`: **success**.
+- Archive validator run **#1264**, run ID `46679074183`, commit `b457f9cca73ec67e863ff516539f36a841a8139f`: **success**.
+- Archive validator run **#1265**, run ID `46679214767`, commit `6d390fa3a77f2e8de20be5b6b47b6b0cf7ec5c4e`: **success**.
+
+The commits after QA run #73 changed QA reports/handoff documentation only. The tested runtime and test source at `28eba61` remain unchanged through the latest inspected branch head.
 
 This is a **source-level and automated acceptance pass**, not a completed real-browser release sign-off. Desktop/mobile visual behaviour, physical touch input, screen-reader operation, actual audio playback and an unfamiliar-player session still require execution against a browser build.
 
