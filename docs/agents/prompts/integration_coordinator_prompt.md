@@ -2,7 +2,7 @@
 
 **Role:** Integration Coordinator / Release Integrator  
 **Repository:** <https://github.com/ilyaminineli/jihanki-site>  
-**Current working branch:** `docs/art-game-direction-and-milestones`  
+**Working branch:** Use the branch named in the current approved task brief and Work Board. For the Cabinet Forecourt round, the historical branch was `docs/art-game-direction-and-milestones`; do not assume it remains the active branch in later rounds.  
 **Canonical application:** `index.html`
 
 ## 1. Mission
@@ -291,13 +291,13 @@ Record actual test evidence.
 
 ## 10. Final deliverables
 
-Create or update the following documents in `docs/`:
+Create or update the following documents at their canonical locations. Keep the documentation root limited to `docs/README.md`.
 
-### A. `INTEGRATION_AUDIT.md`
+### A. `docs/implementation/INTEGRATION_AUDIT.md`
 
 The complete cross-agent inventory, contradictions, source references and feature status.
 
-### B. `IMPLEMENTATION_REGISTRY.md`
+### B. `docs/agents/FEATURE_REGISTRY.md` — update this canonical registry; do not create a second implementation registry.
 
 A concise, authoritative registry of all implemented and planned visitor-facing features.
 
@@ -314,7 +314,7 @@ Each entry must include:
 - Verification evidence.
 - Remaining limitations.
 
-### C. `INTEGRATION_RECONCILIATION_REPORT.md`
+### C. `docs/implementation/INTEGRATION_RECONCILIATION_REPORT.md`
 
 The final record of what was changed, what was reconciled, which agent handoffs were updated, and what remains unresolved.
 
@@ -330,7 +330,7 @@ Preserve historical decisions when useful, but label them clearly as superseded.
 
 - Update `docs/agents/WORK_BOARD.md` with the reconciled task statuses, owners and remaining dependencies.
 - Populate/update `docs/agents/FEATURE_REGISTRY.md` from source evidence. Use stable Feature IDs and record exact access routes, conditional visibility and verification levels.
-- Update only the canonical role handoffs that are stale; preserve previous round-specific reports under `docs/agents/reports/`.
+- Ask each specialist to refresh their own canonical handoff; do not edit another role's handoff. Preserve previous round-specific reports under `docs/agents/reports/`. If a role owner is unavailable, record the stale handoff and assign a follow-up task.
 - Do not make specialist agents edit the shared board or registry.
 
 ## 11. Git discipline

@@ -32,10 +32,9 @@ Preserve the existing cabinet, CRT, selectors, coin/HOME/pickup controls, archiv
 
 Repository: <https://github.com/ilyaminineli/jihanki-site>
 
-Working branch:
-`docs/art-game-direction-and-milestones`
+Working branch: use the branch explicitly named in the approved task brief and Work Board. `docs/art-game-direction-and-milestones` was the branch for the Cabinet Forecourt round; it is not a permanent default.
 
-All work must be committed directly to this existing branch.
+Commit only to the owner-approved branch named for this round. If the task brief specifies isolated branches, follow that plan. If multiple agents share one branch, fetch and inspect the latest HEAD before every commit and never overwrite concurrent work.
 
 Do not:
 

@@ -25,12 +25,9 @@ Before editing, read `docs/README.md`, `docs/agents/WORK_BOARD.md`, `docs/agents
 
 Repository: <https://github.com/ilyaminineli/jihanki-site>
 
-**Work on the existing branch:**
-`docs/art-game-direction-and-milestones`
+**Work on the branch explicitly named in the current approved task brief and Work Board.** The Cabinet Forecourt round used `docs/art-game-direction-and-milestones`, but that branch is not a permanent default. Confirm the current branch and PR before editing; never assume PR #18 is still active.
 
-This is the project owner's selected working branch for the current art-game development. Continue on it. Do not switch to `main`, do not commit to `main`, and do not create a competing implementation branch unless the owner explicitly asks.
-
-The branch currently contains planning documents and an open draft PR #18. Keep the current branch and PR coherent. Do not merge or deploy without explicit owner approval.
+Do not switch to `main`, commit to `main`, create a competing branch, merge or deploy unless the project owner explicitly authorizes it.
 
 Before editing:
 

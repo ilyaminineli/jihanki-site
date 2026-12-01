@@ -77,7 +77,6 @@ Describe one independently deliverable outcome. State why it matters to the Cabi
 
 ## Tracking and integration
 
-- **Task ID:**
 - **Feature IDs:**
 - **Board row:** `docs/agents/WORK_BOARD.md`
 - **Registry entries:** `docs/agents/FEATURE_REGISTRY.md`

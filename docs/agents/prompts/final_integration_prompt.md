@@ -52,13 +52,11 @@ Preserve the existing cabinet, CRT, selectors, coin/HOME/pickup controls, archiv
 Repository:
 <https://github.com/ilyaminineli/jihanki-site>
 
-Working branch:
-`docs/art-game-direction-and-milestones`
+Working branch: use the branch named in the current approved task brief and Work Board. The Cabinet Forecourt round used `docs/art-game-direction-and-milestones`; verify the current branch and PR rather than assuming the old values remain active.
 
-Pull request:
-<https://github.com/ilyaminineli/jihanki-site/pull/18>
+Pull request: use the current PR linked from the Work Board/task brief, if one exists. Never assume PR #18 remains the active integration point.
 
-Continue on this existing branch.
+Continue on the owner-approved branch for this round.
 
 Do not:
 
@@ -567,7 +565,7 @@ Do not amend, rebase away or force-push another agent's commits.
 
 If the branch advances, fetch before pushing and preserve all new work.
 
-Do not merge PR #18 or deploy.
+Do not merge any pull request or deploy.
 
 ## 11. Final status classification
 

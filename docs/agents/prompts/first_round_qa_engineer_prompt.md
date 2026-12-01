@@ -27,10 +27,9 @@ You may be continuing an earlier conversation, resuming after a dialogue limit, 
 Repository:
 <https://github.com/ilyaminineli/jihanki-site>
 
-Working branch:
-`docs/art-game-direction-and-milestones`
+Working branch: use the branch named in the current approved task brief and Work Board. The Cabinet Forecourt round used `docs/art-game-direction-and-milestones`; treat that as the current-round reference, not a permanent default.
 
-All implementation work must remain on this existing branch.
+All implementation work must remain on the owner-approved branch for this task. If the task brief specifies isolated branches, follow it. If agents share one branch, fetch and inspect the latest HEAD before every commit, coordinate overlapping paths and never overwrite concurrent work.
 
 Never:
 
@@ -42,7 +41,7 @@ Never:
 - discard uncommitted changes;
 - merge or deploy without the project owner's approval.
 
-The existing draft pull request #18 remains the project integration point unless the owner explicitly changes this arrangement.
+Use the pull request currently listed in the Work Board/task brief, if one exists. Verify its status and head branch; never assume PR #18 remains the project integration point.
 
 ## 2. Reconstruct the current project state
 

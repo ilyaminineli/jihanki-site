@@ -5,7 +5,14 @@ Use one prompt per conversation and one accountable role per task.
 ## Recommended sequence
 
 1. **Before parallel work:** the project owner or lead prepares a task brief using [the task brief template](../templates/AGENT_TASK_BRIEF_TEMPLATE.md), creates task rows in [the Work Board](../WORK_BOARD.md), and confirms Feature IDs in [the Feature Registry](../FEATURE_REGISTRY.md).
-2. **Specialist assignment:** send exactly one matching [first-round role prompt](.) to each specialist. The role prompts share the same project rules but define different role ownership.
+2. **Specialist assignment:** send exactly one role-specific prompt to each specialist:
+   - [Systems Engineer](first_round_system_engineer_prompt.md)
+   - [QA Engineer](first_round_qa_engineer_prompt.md)
+   - [Game Designer](first_round_game_designer_prompt.md)
+   - [Sound Designer](first_round_sound_designer_prompt.md)
+   - [Web Developer](first_round_web_developer_prompt.md)
+
+   The role prompts share the project rules but define different ownership.
 3. **Parallel implementation:** use [the parallel implementation round prompt](parallel_implementation_round_prompt.md) when the specialists need to work concurrently on one approved scope.
 4. **Stabilization:** use [the final integration prompt](final_integration_prompt.md) after specialist implementation, to freeze scope and gather owner-test evidence.
 5. **Reconciliation:** use [the Integration Coordinator prompt](integration_coordinator_prompt.md) in a separate coordinator conversation to discover untracked work, reconcile sources, update the registry and prepare the owner review.
