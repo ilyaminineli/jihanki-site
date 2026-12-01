@@ -9,14 +9,13 @@ This is a test protocol, not a walkthrough. Do not explain the machine-world mod
 ## 0. Owner quick start
 
 **Tested branch:** `game-design`  
-**Latest verified QA baseline:** Actions run #189, ID `46749018588`, tested HEAD `cd2e6181acff5c8f6e43e7d066e5469420645253` — 90/90 passed, 0 failed, 0 skipped, 0 TODO. This includes the accepted-operation sound-dispatch regression and the action-bank `role="group"` assertion.  
-**Archive/reference validation:** Actions run #1429, ID `46749018660`, on the same tested HEAD — all stages passed, including archive/reference and media-manifest checks (361 records / 341 assets).  
-The previously reported Design-owned relative documentation links have been repaired. The older link-integrity failure is historical, not the current validator status.  
+**Latest verified QA baseline:** Actions run #230, ID `46754316488`, exact tested HEAD `de85b8f65ee7e2050aa20801f636ce41bc68d59a` — 94/94 passed, 0 failed, 0 skipped, 0 TODO. Coverage includes the machine-owned dialog lifecycle, compact CRT routing, Save / Status focus restoration, accepted/rejected cue dispatch and active-mute sequence cancellation.  
+**Archive/reference validation:** Actions run #1473, ID `46754316485`, on the same tested HEAD — all stages passed; 361 runtime archive records / 341 assets.  
 **Entry point:** `index.html` on the local static server
 
 This is a static HTML/CSS/JavaScript application. No package install or build step is required for the owner playtest.
 
-**Verification boundary:** the 90/90 result is a GitHub Actions Node.js 22 regression run, not a browser/device or screen-reader playtest. It verifies the action-bank group role in source and test assertions, but does not prove how a screen reader announces the group/buttons. Tested commit: `cd2e6181acff5c8f6e43e7d066e5469420645253`. The current remote branch later advanced to `57c91b06cae62419b9c8a2c638bd0bc1c17cc5ad` with a Sound-owned metadata/documentation update only; no exact-HEAD run ID for that metadata update was verified here. Complete the manual matrix on the current shared branch and record the exact browser/device and viewport before marking any UI correction solved.
+**Verification boundary:** the 94/94 result is a GitHub Actions Node.js 22 regression run, not a browser/device or screen-reader playtest. It exercises the machine dialog and focus lifecycle in a VM/harness and tests shared mute interruption without measuring audible playback. Tested commit: `de85b8f65ee7e2050aa20801f636ce41bc68d59a`. Later changes up to the current guide update are QA documentation only; test/runtime code is unchanged. Complete the manual matrix on the current shared branch and record the exact browser/device and viewport before marking any UI correction solved.
 
 
 1. Check out or update the shared branch:
@@ -138,18 +137,20 @@ For each scene, test pointer/touch and keyboard activation. Confirm the physical
 
 Outside active game-mode CRT scenes, the action bank must be hidden, `aria-hidden`, and disabled. Verify it remains unavailable while ordinary archive content or a record dialog occupies the CRT, and during maintenance/service. The bank must never intercept the original archive selectors, COIN, HOME, MEMORY / PICK UP, archive purchases or maintenance long-hold.
 
-### Compact CRT scene and secondary panels
+### Compact CRT scene and machine-owned secondary dialogs
 
-The game remains inside the original `#screen-content` CRT. Verify the compact layout and disclosure behaviour without opening a separate game page or adding another modal:
+The game remains inside the original `#screen-content` CRT. Long-form content uses the existing machine-owned `#artifact` window through `JIHANKI_MACHINE.openGameDialog/closeGameDialog`; it is not a second modal or separate application surface.
 
 - The scene stage is 78px high. Long orientation text is behind the collapsed **READ ORIENTATION** disclosure.
-- Pocket item descriptions are behind **INSPECT OBJECT**.
-- Field Notebook initially shows the two latest entries; older entries are behind **EARLIER ENTRIES**. The optional Field Impression composer is collapsed by default.
-- Save / Status keeps save scope and export/import/reset controls behind their respective disclosures.
-- Each secondary panel has a clear return action; the return control remains sticky at the bottom of the CRT panel.
-- The CRT stays the single scroll container. Check that disclosure summaries, panel content and return actions do not clip or overlap at desktop and mobile sizes.
+- Pocket keeps a short item-description preview in the CRT. Select **VIEW OBJECT DETAILS** to open the full object description in the existing machine window.
+- Field Notebook shows the two latest entries. Select **OPEN FULL FIELD NOTEBOOK** to inspect the complete game-local history in the machine window. The optional Field Impression composer remains collapsed by default.
+- Save / Status presents **BACKUP / IMPORT / RESET**. Select it to open the machine-owned save-tools window; the underlying Save / Status CRT panel remains in place.
+- Use the existing machine close control, backdrop click and Escape to close. Verify Tab remains within the open dialog and focus returns to the initiating control when it is still present.
+- After a successful save import or reset in a disposable test profile, the machine window closes, Save / Status is re-rendered, and focus moves to the equivalent newly rendered Save Tools opener.
+- The machine dialog suppresses the background audio profile while open and restores the underlying game-scene profile on close.
+- The CRT remains the single underlying scroll surface. Check that preview content, dialog lists/forms, close action and return controls do not clip or overlap at desktop and mobile sizes.
 
-Current machine-window reuse remains partial: the existing `openSystemPanel()` is private inside `js/machine.js`, and the public machine API does not yet expose a game-panel dialog adapter. Do not ask a tester to expect these long-form panels in the existing `#artifact` window yet, and do not create/toggle a second modal. C4 remains IN_PROGRESS pending a machine-owned public adapter and browser/device evidence.
+**Pass signals:** the long-form panel opens inside the original JIHANKI machine window; the current game scene remains behind it; the initiating focus target is restored; Save / Status remains usable after import/reset; no duplicate modal, URL change or second game shell appears. QA VM/source tests cover the adapter contract but do not prove live visual fit, screen-reader announcements or real-browser focus.
 
 ### Other physical controls
 
@@ -251,15 +252,15 @@ Do not teach the controls unless the participant cannot proceed after a reasonab
 
 1. Reload the page and verify that intended game progress persists.
 2. Verify that an interrupted or corrupt save cannot strand the visitor.
-3. Test ambient sound after a user gesture.
+3. Test ambient sound after an explicit user gesture.
 4. In Return Channel, operate the cooling relay after reaching its hotspot; confirm the action feedback and listen for its single shared button cue.
-5. Toggle the existing machine mute control, reload, and verify the intended setting persists.
+5. Toggle the existing machine mute control, reload, and verify the shared preference persists.
 6. Repeat the interaction with sound muted; confirm the written response and state change remain understandable without audio.
-7. On a fresh test save where the Carbon Slip is still awaiting pickup, activate the physical MEMORY / PICK UP control and immediately enable mute during the first pickup cue. Keep mute enabled until the active cue ends; record whether the remaining pickupClose cue is suppressed.
-8. On a second fresh test profile/save, repeat the pickup sequence but re-enable sound before the active takeOff cue ends. Record whether the queued pickupClose cue then starts.
-9. Observe whether muting during any standalone one-shot lets its active clip finish. Record browser/device, approximate timing and result; do not clear archive data or use localStorage.clear().
+7. On a separate fresh test profile/save where the Carbon Slip is awaiting pickup, activate physical MEMORY / PICK UP and enable mute while the first pickup cue is active. The expected implementation response is immediate stop/rewind of active one-shots and cancellation of the remaining pickup sequence.
+8. Keep mute active until the original first cue would have ended, then unmute. The cancelled `pickupClose` cue must not resume. Also verify no new cue is created while muted.
+9. Test a standalone selector or operation one-shot with mute enabled during playback. Record browser/device and whether it stops promptly; do not clear archive data or use `localStorage.clear()`.
 
-**Pass signals:** saved game progress is versioned and recoverable; mute is obvious and remains muted after reload; accepted operations provide one appropriate shared cue, and no essential clue or progression depends on hearing. Source review of `js/audio.js` predicts that an already-started one-shot is not cancelled by mute. For `eventSequence()`, the next cue is suppressed if mute remains active when the current clip ends, but may start if sound is re-enabled first. This is a source-observed control-flow limitation, not a measured audio result. QA run #189 verifies call counts and ordering for the machine-operated cue, not audible playback or sequence/mute timing.
+**Pass signals:** saved game progress is versioned and recoverable; mute remains active after reload; enabling mute stops active one-shots promptly and permanently cancels an interrupted pickup sequence; unmuting does not resume the cancelled `pickupClose`; accepted operations provide one appropriate shared cue; and no essential clue or progression depends on hearing. QA #230 verifies this control flow in a harness, but physical playback, stop latency, balance and mute persistence still need browser/device verification.
 
 ## 4. Input and accessibility checks
 
@@ -273,7 +274,7 @@ Run these checks with a fresh save and again after the main path has been explor
 | Zoom / text size | Browser zoom and system text scaling | Text and controls do not clip or overlap; content remains usable. |
 | Reduced motion | Enable operating-system reduced-motion preference | Non-essential movement is reduced; all state changes remain understandable. |
 | Sound off | Mute before the discovery and repeat it | Equivalent visual/text information is available; no progression depends on hearing. |
-| Screen reader | Inspect names, roles, state announcements and dialog boundaries; verify the labelled `Cabinet game actions` group and its eight button names in both scenes. | Group and controls are announced meaningfully, with current scene-specific names and state; scene changes are announced without excessive repetition. |
+| Screen reader | Inspect names, roles, state announcements and dialog boundaries; verify the labelled `Cabinet game actions` group, eight scene-specific button names, machine-dialog title and close control for Pocket, Notebook and Save Tools. | Group, buttons and dialog are announced meaningfully; focus stays inside the dialog while open and returns to the initiating control after close; scene changes are announced without excessive repetition. |
 | Contrast | Inspect captions, labels, focus rings and disabled controls | Text and control states remain legible in both ambient light and dim settings. |
 
 A visually ambiguous environment may be intentional. An inaccessible control, hidden focus state or unclear close action is not atmospheric ambiguity.
