@@ -12,7 +12,7 @@ The project began during the July 2026 stay of Eli Minin Eli and Takismana at SA
 
 The eight physical selectors open photographs, video, music, sound, UTAU, documents, notes and performances. Search, Chronology and Memory Map provide other ways to find records.
 
-**The game is being developed inside this same machine.** The approved architecture keeps the original cabinet as the persistent player-facing environment and presents internal game-world scenes inside its CRT/screen. The visitor must not navigate to a separate game application. `game.html` is a historical standalone prototype, not the approved player-facing game destination; see [the Machine Integration Contract](./docs/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md). The game can maintain its own local progression state while continuing to use the canonical archive and machine controls.
+**The game is being developed inside this same machine.** The approved architecture keeps the original cabinet as the persistent player-facing environment and presents internal game-world scenes inside its CRT/screen. The visitor must not navigate to a separate game application. `game.html` is a historical standalone prototype, not the approved player-facing game destination; see [the Machine Integration Contract](./docs/project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md). The game can maintain its own local progression state while continuing to use the canonical archive and machine controls.
 
 My Collection, saved works, shelves and receipts stay in the visitor's browser. Sound Lab builds semi-automatic mixes from field textures and effects, while event-specific voice recordings are kept in a dated listening collection. Archive Listening remains a separate catalogue for the site's musical works.
 
@@ -36,9 +36,9 @@ My Collection, saved works, shelves and receipts stay in the visitor's browser. 
 | `docs/` | Art-game direction, the binding machine-integration contract, agent prompts, collaborator handoffs and implementation records |
 | `scripts/` | Media-manifest generation and integrity/interface validators |
 | `tests/game-core.test.mjs` | Deterministic game-state and save tests |
-| `docs/CABINET_FORECOURT_IMPLEMENTATION.md` | Game architecture decisions, save model and implementation notes |
-| `docs/CABINET_FORECOURT_PLAYTEST_GUIDE.md` | Collaborator playtest protocol |
-| `docs/CABINET_FORECOURT_SOUND_DESIGN.md` | Audio provenance, shared mute contract and sound cues |
+| `docs/implementation/archive/CABINET_FORECOURT_IMPLEMENTATION_HISTORICAL.md` | Game architecture decisions, save model and implementation notes |
+| `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md` | Collaborator playtest protocol |
+| `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md` | Audio provenance, shared mute contract and sound cues |
 | `.github/workflows/validate-archive.yml` | Automated Node syntax and archive validation |
 | `sw.js` | Offline app-shell and runtime caching |
 
