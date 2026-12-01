@@ -174,7 +174,7 @@ These are repository/Node/structure and state-logic results. They are **not** a 
 
 ## 7. Local playtest and collaborator handoff
 
-For an unfamiliar-player session, use the separately maintained [Cabinet Forecourt Collaborator Playtest Guide](../../../qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md). It is intentionally a test protocol rather than a walkthrough: do not tell the participant the discovery conditions or which hotspots to choose.
+For an unfamiliar-player session, use the separately maintained [Cabinet Forecourt Collaborator Playtest Guide](../../qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md). It is intentionally a test protocol rather than a walkthrough: do not tell the participant the discovery conditions or which hotspots to choose.
 
 Serve the repository root over HTTP (the browser fetches \`data/game/world.json\` as JSON; opening \`game.html\` directly with \`file://\` is not supported):
 
