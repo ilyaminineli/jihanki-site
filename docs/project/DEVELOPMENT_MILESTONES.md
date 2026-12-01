@@ -1,311 +1,437 @@
 # JIHANKI — Development Milestones
 
-**Planning baseline:** 1 December 2026  
-**Status:** Proposed roadmap; sequence and scope may change as the work develops  
-**Primary target:** Mobile browser  
-**Working branch for this planning set:** `game-design`
+**Planning baseline:** 2 December 2026  
+**Status:** Owner-directed integrated art-game roadmap  
+**Primary target:** Mobile browser, with desktop parity  
+**Canonical working branch:** game-design  
+**Canonical host:** Existing JIHANKI application in index.html
 
-This roadmap translates the artistic direction into stages. It is not a commitment to build every mechanic. Each milestone should be reviewed against the material and the visitor experience before implementation.
+This roadmap develops JIHANKI as one integrated exploratory art game. The archive is not a separate website or a collection of optional features attached to a game. It is the material, geography, evidence, sound, memory and relationship system through which the game exists. The game is not a separate layer placed on top of the archive. It is the way the archive becomes an explorable, responsive experience.
 
-**Architecture invariant for every milestone:** all gameplay remains inside the existing JIHANKI vending-machine application. The cabinet is the persistent player-facing frame; the CRT and integrated machine surfaces render archive and game-world states. A separate game page, second application shell, iframe or launch destination is not an approved interpretation of this roadmap. See `JIHANKI_MACHINE_INTEGRATION_CONTRACT.md`.
+The project should feel like one continuous work: a visitor operates JIHANKI, encounters its actual records and places, follows relationships, listens, compares, collects, interprets and gradually discovers how the machine holds the archive together. The Memory Map, categories, Search, Chronology, artifact viewer, Collection, receipts, Sound Lab, Archive Listening, Museum, Maintenance, memory traces and machine behaviour are all parts of this experience.
 
-## Guiding order
+**Architecture invariant:** JIHANKI itself is the game. The existing vending-machine application is the sole player-facing host. The original cabinet remains the persistent frame; the CRT and integrated machine surfaces present archive material, internal machine spaces, investigations and system states. No separate game page, second application shell, iframe or external game destination is permitted. Code and data may remain modular. See JIHANKI_MACHINE_INTEGRATION_CONTRACT.md.
 
-1. Preserve the current work and clarify its language.
-2. Make the experience readable and comfortable on a phone.
-3. Make the existing network of fragments discoverable and legible.
-4. Give visitors ways to retain and retrace their own encounters.
-5. Add a small number of contextual mechanics and changing machine states.
-6. Test the experience with people who have not heard the project explanation.
-7. Consolidate, document and prepare a public-facing art-game release.
+**Experience invariant:** archive and game must not feel like two products or two navigation systems. They may have different presentation states and interaction rhythms, but they share the same world, controls, record identities, geography, chronology, sound system, visitor history and return logic. A scene should lead naturally into source material; source material should be able to lead naturally into scenes, connections and investigations.
+
+**Owner-correction invariant:** read docs/implementation/owner-correction-briefs/README.md and all relevant briefs before every affected task. JH-UI-001 is currently open and remains binding. Physical HOME returns from game mode to ordinary JIHANKI home while preserving game progress; BACK TO TRACE is the separate in-context return from an archive view to the saved game scene. These are machine states within one work, not evidence of separate products.
 
 ---
 
-## M0 — Preservation and project baseline
+## 1. The integrated experience
 
-**Purpose:** Establish a safe, reproducible baseline before significant changes.
+### 1.1 The game is the primary experiential structure
 
-### Work
+JIHANKI should be understood and designed as an art game whose world is made from the existing archive and the vending machine that presents it.
 
-- Create a tagged or otherwise clearly identifiable baseline snapshot of the current working release.
-- Record the active branch, latest commit, current media manifest and validation state.
-- Confirm that archive data, long-form documents, source media, project dossiers and browser-local mechanics are all included in the repository backup strategy.
-- Document how to restore the site and regenerate derived assets.
-- Check which files are canonical and which are historical/editorial source material.
-- Preserve the existing interface and content as the reference state.
+- The archive supplies the actual places, events, people, images, video, sound, music, documents, testimony, performances and creative works.
+- The machine supplies the physical interaction grammar: selectors, CRT, credit/selection, dispensing, pickup, receipts, shelves, collection, maintenance and machine responses.
+- The game supplies attentive exploration: inspection, listening, comparison, navigation, object use, inference, contextual discovery, changed states and personal paths.
+- The visitor's local history supplies a personal route through the shared authored material.
 
-### Acceptance
+Do not describe the game as a mode that visitors enter after leaving the archive. A visitor may move between a map, photograph, sound, document, internal room or maintenance view, but all are encounters within JIHANKI. The distinction between archive view and exploration view is a contextual interface state, not a product boundary.
 
-- A known commit can be checked out as the baseline.
-- The media manifest and archive validators can be run from a documented procedure.
-- The site can be rebuilt/deployed from the repository.
-- No archive material is removed during this milestone.
+The normal JIHANKI home remains the stable orientation point, with Memory Map as its primary entry into the archive-world. Returning HOME does not erase or invalidate the visitor's discoveries. A saved game context can be resumed through the machine's own navigation.
 
-**Out of scope:** redesigning the machine, rewriting content, or changing the data model.
+### 1.2 Five rules for the entire game
 
-## M1 — Product language and visitor orientation
+These are binding creative and editorial rules for interface copy, archive captions, scene writing, clues, receipts, machine messages, sound descriptions, quests, research and future content. They translate the project's editorial direction into practical game-wide constraints.
 
-**Purpose:** Describe the work accurately and help first-time visitors understand how to enter it.
+1. **Show the material before interpreting it.** Describe what a photograph shows, what a recording contains, what happened, where it happened and who made it before adding an interpretation. Do not append a symbolic reading to every record. Let actual material carry the experience. Interpretation belongs where it adds something specific: a project essay, an authored scene, a relationship note or a visitor's own notebook.
 
-### Work
+2. **Keep documentary, recollection, interpretation and fiction distinguishable.** Preserve the source and provenance of real photographs, recordings, documents, places and people. Attribute personal recollection. Mark uncertainty plainly and only where it matters. Fictional machine objects, invented transcripts, impossible spaces and authored events must remain identifiable as fiction. Fiction may frame or connect a real record; it must not silently rewrite what the record proves.
 
-- Use **exploratory web artwork** as the practical visitor-facing description where a short descriptor is needed.
-- Reserve **art game** for the broader artistic intention and project discussion.
-- Avoid describing the whole experience as a quest unless a specific sequence truly has a quest structure.
-- Audit labels and instructions around Search, Exploration, Chronology, Memory Map, Collection, receipts and the machine's eight selectors.
-- Make core actions and return paths understandable without flattening the machine metaphor.
-- Explain local collection behaviour accurately: saved entries stay in the visitor's browser, are not a shared account and do not sync to a server.
-- Keep hidden interactions discoverable rather than listing every secret in the opening screen.
+3. **Use the machine voice only where the machine is speaking.** Short operational language belongs in machine UI, selectors, receipts, stock notices, service messages, diagnostics and deliberately authored fiction. Documentary captions and research writing should use direct human language. Do not make every archive record sound like an enigmatic system log.
 
-### Acceptance
+4. **Make every connection concrete and legible.** When one record leads to another, say why: same event, same place, companion account, chronological sequence, source/derivative work, sound or visual correspondence, documented route, or explicitly interpretive association. Avoid vague labels and stacked abstractions. State uncertainty directly. Do not invent links to make the world feel dense.
 
-- A first-time visitor can explain what the machine lets them do after a short session.
-- No UI label promises a puzzle, mission or objective that the experience does not provide.
-- Visitors can reliably return from an archive item to their previous context.
-- Privacy/storage wording matches actual implementation.
+5. **Reward attention, not completionism.** The game should reward noticing, listening, comparing, remembering, returning and forming one's own interpretation. Discovery can provide access, knowledge, an object with a purpose, a changed machine response or a new route. Do not rely on XP, levels, leaderboards, streaks, artificial scarcity, arbitrary timers, forced collection or a compulsory main plot. A quiet self-contained encounter is a complete experience.
 
-## M2 — Mobile readability and interaction audit
+A mechanic, screen, sentence or piece of content that violates these rules requires revision or an explicit owner-approved exception.
 
-**Purpose:** Make the phone experience the design reference, not a compressed desktop layout.
+### 1.3 One continuous loop
 
-### Work
+The shared JIHANKI loop is:
 
-- Test on narrow portrait phones, larger phones, tablets and desktop.
-- Increase body text and caption sizes where reading currently requires zoom.
-- Rebalance foreground/background contrast; avoid pure white on pure black for long reading.
-- Establish a clear type scale for item title, metadata, caption, document body and machine labels.
-- Inspect line length, paragraph spacing, image crops, vertical image presentation and full-screen media behaviour.
-- Verify tap targets, scrolling, focus handling, overlays, back/close controls and orientation changes.
-- Test with actual device text scaling and browser zoom; content should not overflow or become unusable.
-- Respect reduced-motion preferences and avoid essential information conveyed only by animation.
+**Orient → Encounter → Inspect / Listen → Connect → Act / Collect → Reflect → Revisit**
 
-### Acceptance
+A visitor may enter at any point. They can arrive through Memory Map, a physical selector, Search, Chronology, a receipt, Collection, Sound Lab, a memory trace or a contextual link. They encounter an archive record or machine state, follow a meaningful relationship, investigate or simply stay with it, then return, collect, write, listen or continue.
 
-- Captions and long-form documents are comfortably readable on a phone at default browser zoom.
-- Users do not need to zoom the whole browser to read archive content.
-- Text/background combinations remain legible in bright and dim environments.
-- No core action is hidden, clipped or too small to tap.
-- Mobile navigation and return behaviour are consistent.
+Not every encounter needs a quest, puzzle, object or state change. Do not add a game mechanic where a direct archive interaction is more meaningful. Conversely, do not leave an archive function as a detached website panel when it can become an integrated part of exploration.
 
-## M3 — Network legibility and contextual discovery
+### 1.4 Shared world, distinct data responsibilities
 
-**Purpose:** Strengthen the central experience: one fragment leads to another for a reason.
+The visitor should experience one world, but the implementation must preserve clear ownership:
 
-### Work
+- Canonical archive records and stable IDs remain in data/archive.js.
+- Long-form source text, dossiers, claims and citations remain in data/documents.json.
+- Source media and exact file provenance remain unchanged.
+- Typed archive relationships remain evidence-aware; shared geography alone does not prove a relationship.
+- Game scenes, quest conditions, fictional objects and progression remain in the game data/state layer.
+- Visitor-local collection, receipts, path history, notebook and game progression remain local to the visitor's browser unless a separately approved backend/privacy design is introduced.
+- Archive collection and purchase transactions remain distinct from game inventory and discoveries.
 
-- Audit the current relationship vocabulary: distinguish shared event, same place, companion account, source/derivative work, chronology, sound/visual correspondence, thematic or interpretive association.
-- Ensure each visitor-facing link communicates why two records are connected.
-- Review high-value clusters and trails, especially where one record unlocks several different contexts.
-- Improve the first onward choices shown from a record: keep them few, meaningful and varied.
-- Distinguish direct evidence-based connections from broader interpretive associations.
-- Provide graceful empty states where a fragment currently has no confirmed links.
-- Make it possible to return to the previous fragment without losing the visitor's exploration context.
-- Avoid turning the network into an indiscriminate recommendation engine.
-
-### Acceptance
-
-- A visitor can understand why a suggested fragment follows the one they just opened.
-- Relationship labels describe the actual relationship rather than merely saying “related”.
-- A small sample of important clusters can be followed in multiple directions.
-- No links are invented to make the graph look complete.
-- Disconnected records are allowed to remain disconnected where evidence or context is missing.
-
-## M4 — Visitor path, history and retracing
-
-**Purpose:** Make the visitor's own sequence of discoveries meaningful and recoverable.
-
-### Work
-
-- Review the existing local event journal and museum trail for privacy, retention and correctness.
-- Define the difference between an opened record, a deliberate path step, a collected item and a completed trace.
-- Add a visitor-facing “your path” or equivalent view that reconstructs recent encounters in order.
-- Allow visitors to revisit a previous fragment from that path.
-- Let visitors save selected fragments to their collection without requiring collection of every item.
-- Clarify what persists across reloads and what is session-only.
-- Provide an explicit way to reset local progress, with clear wording about what will be removed.
-- Keep all local state local unless a future backend and a separate privacy design are intentionally introduced.
-
-### Acceptance
-
-- Visitors can see and retrace a meaningful sequence of encountered fragments.
-- The path does not claim to be a verified geographic route unless it is based on real route data.
-- Collection, receipts and path history have distinct meanings.
-- Local storage behaviour and reset behaviour are understandable.
-- No browsing history is transmitted to a server.
-
-## M5 — Contextual discoveries and machine behaviour
-
-**Purpose:** Let the archive respond subtly to how it is explored.
-
-### Work
-
-- Audit existing Easter eggs, conditional rooms, changing labels, machine personality and maintenance mode.
-- Identify which state changes are already implemented, which are planned and which are only ideas.
-- Design a small number of discoveries triggered by meaningful conditions: a specific set of encountered fragments, revisiting a record, finding a connection, or collecting a defined group.
-- Give each discovery a clear archival or artistic reason.
-- Consider a room or interface that changes between visits, but ensure it remains understandable and does not hide essential navigation.
-- Make machine messages, stock, receipts or cabinet details respond to visitor history only where that response feels intentional.
-- Avoid exposing a large checklist of secrets or turning discovery into a completion grind.
-
-### Acceptance
-
-- Each new hidden interaction has a documented trigger, effect, reset/persistence rule and reason for existing.
-- Discoveries do not depend on arbitrary timers or accidental click sequences alone.
-- Visitors can still use the archive if they never discover a secret.
-- Conditional changes are tested on mobile and with fresh browser storage.
-
-## M6 — Editorial and media integrity
-
-**Purpose:** Ensure the material is accurately identified and contextualised before a broader release.
-
-### Work
-
-- Resolve pending photograph-identification work against actual files, not filenames alone.
-- Compare suspected duplicate and near-duplicate clusters visually and by source-file integrity.
-- Preserve separate visits where they are genuinely distinct, even when they share a place or subject.
-- Add owner/companion recollections where they change the interpretation or archival context of material.
-- Keep original source wording, language, filenames and provenance where relevant.
-- Improve captions through direct description, with longer context placed in documents where appropriate.
-- Check sound recordings for event context, original name, recording conditions and intended listening collection.
-- Keep uncertain identification and unverified recollection clearly labelled.
-
-### Acceptance
-
-- High-priority unidentified material is either resolved with evidence or explicitly left unresolved.
-- Duplicate removals, if any, are supported by direct comparison and retain provenance.
-- New recollections are attributed and do not become false objective claims.
-- Media paths, manifests and document references validate.
-
-## M7 — Playtesting and experience shaping
-
-**Purpose:** Evaluate what visitors actually experience, rather than whether the creator's explanation makes sense.
-
-### Work
-
-- Test with people unfamiliar with the trip, archive and project vocabulary.
-- Ask them to explore freely; do not begin by explaining the rhizome or every mechanic.
-- Observe where curiosity appears, where visitors get stuck, what they skip and what they remember.
-- Ask what they thought the experience was, what they expected to happen, and which transition made them want to continue.
-- Compare feedback from phone and desktop sessions.
-- Test at least one short visit and one longer wandering session.
-- Separate interface confusion from productive ambiguity.
-- Use Julia's feedback as one documented perspective, not as the only definition of visitor behaviour.
-
-### Acceptance
-
-- First-time visitors can enter the work without a long explanation.
-- Visitors can distinguish intentional mystery from accidental usability problems.
-- The next-step choices feel interesting rather than mechanically repetitive.
-- The phone experience is effective without browser zoom.
-- Playtest findings become prioritised issues, not a vague request to “make it more engaging”.
-
-## M8 — Release candidate and maintenance
-
-**Purpose:** Consolidate the work as a stable, shareable art project.
-
-### Work
-
-- Fix high-priority accessibility, navigation, readability and media-loading issues.
-- Re-run archive schema, link, document, geography, media manifest and interface validators.
-- Review offline/PWA behaviour and cache versioning.
-- Create a short visitor introduction that does not over-explain the work.
-- Prepare a project statement, credits, source/context note and technical maintenance guide.
-- Decide what visitor-local information is retained and how to clear it.
-- Capture a stable release baseline and document known limitations.
-
-### Acceptance
-
-- The site has a verified release commit and no known release-blocking validation errors.
-- Public description matches the actual visitor experience.
-- Media and archive integrity checks are reproducible.
-- Credits, attribution, privacy and local storage explanations are clear.
-- The work can be maintained without relying on undocumented personal knowledge.
+Scenes and rooms should reference canonical archive IDs rather than duplicate source records. A game discovery may add a visitor-local trace or change a game-state flag; it must not mutate documentary source data.
 
 ---
 
-## Cross-cutting rules
+## 2. Existing archive and machine systems: integration map
 
-- **No changes to `main` during feature work.** Use named feature branches and review changes before merging.
-- **No destructive media cleanup without evidence.** Compare actual files, preserve source provenance and use a recoverable process.
-- **No invented relationships.** Every curated connection needs a source or a clearly marked interpretive basis.
-- **No forced completion system.** A visitor can leave at any point and still have had a complete encounter.
-- **Mobile-first, desktop-compatible.** Mobile readability and use are release criteria.
-- **No backend by implication.** Browser-local collection and history remain local; do not describe them as accounts or cloud saves.
-- **Do not build every idea.** A mechanic is a proposal until it has an artistic reason, a defined visitor effect and an acceptance test.
+Every existing subsystem should have a clear role in the same game. New systems must reuse these owners instead of creating parallel versions.
 
-## Suggested implementation order
+| Existing system | Role in the integrated art game | Required relationship |
+|---|---|---|
+| Physical cabinet and eight selectors | The persistent body and tactile access points of the world | Preserve geometry, selector labels, category IDs and machine-owned handlers |
+| CRT / screen-content | Main presentation surface for records, scenes, clues, maps, status and service views | All states remain inside the existing cabinet |
+| Memory Map | Geographic orientation and access to place-based encounters | Preserve real place anchors and precision; show visitor path separately from real-world route |
+| Archive categories | Physical and semantic entry points into source material | Categories remain useful during exploration; do not hide documentary content behind puzzles |
+| Search / discovery | Direct retrieval and relationship navigation | Search remains an accessible way into the world, not a failure to explore |
+| Relationships / Memory Archaeology | The authored connective tissue between records | Display the reason and epistemic status of each relationship |
+| Chronology | Temporal structure and sequence of events/works | Preserve actual dates, date precision and uncertainty |
+| Artifact / record viewer | Deep inspection of a canonical source record | Reuse the existing viewer; preserve return context and add BACK TO TRACE when appropriate |
+| My Collection / museum | Visitor's chosen shelf of archive records and personal curation | Keep distinct from game inventory; remain browser-local |
+| Game inventory / Pocket | Fictional or acquired objects used in investigations | Reference source records where relevant; never behave as archive stock |
+| Receipts | Machine-language traces of selections, acquisitions and discoveries | Link back to the source record and the visitor's path where relevant; do not imply a real shared transaction |
+| Events / visit trail | Visitor-local history and sequence of encounters | Distinguish viewed, deliberately followed, collected and completed |
+| Memory Traces | Curated, evidence-aware trails through existing records | Connect trails to game investigation only when the record relationships justify it |
+| Field Impressions / notebook | Visitor-authored interpretation and personal observations | Label as interpretive; keep local and exportable |
+| Museum / curated views | A way to encounter collections and thematic groupings | Integrate as authored exhibitions within the same machine-world |
+| Sound Lab | A playable instrument for recombining field textures and discovered sound families | Reuse its existing AIR, MACHINE, VOICES and TONES model; do not build a second mixer |
+| Archive Listening | Catalogue and listening space for composed musical works | Keep distinct from field-sample mixing while remaining part of the same exploration |
+| Audio engine | Shared machine ambience, cues, state changes and foreground-media coordination | One owner for mute, fades, playback arbitration and accessibility |
+| Personality / Quiet Signals / Anomalies | Restrained responses to meaningful visitor and archive conditions | Authored triggers, cooldowns, reset rules and non-intrusive feedback |
+| Maintenance / service terminal | Deeper operational reading of the same machine | Reuse existing service infrastructure; preserve safe exit and essential navigation |
+| Stock / credits / dispensing | The cabinet's original selection and transaction metaphor | Do not use archive purchase credits as generic quest energy; no global scarcity without a real backend |
 
-Start with M0 and M1 together as documentation and baseline work, then do M2 before major new interaction work. M3 should shape the network experience. M4 and M5 can then build on actual visitor paths. M6 should run alongside these stages when new evidence or recollections become available. M7 should occur before M8, not after the project is considered finished.
+A feature is not fully integrated merely because a link to it exists. Integration means the feature shares record identity, machine state, navigation context, data ownership, audio/accessibility behaviour and a reason to exist in the same experience.
 
-Milestones describe outcomes, not dates. The sequence can change when a discovery or source-material opportunity justifies it.
+---
 
-## Liminal experience layer — cross-milestone design constraints
+## 3. Development milestones
 
-The liminal art-game direction is not a separate milestone or a request to rebuild the site as a 3D dream world. It is a quality to develop across M2–M7.
+Milestones describe outcomes, not dates. Work may overlap where dependencies allow, but the acceptance gates should be met in order. The roadmap is not a mandate to build every proposed room or mechanic.
 
-### M2 — Mobile readability as atmosphere
+## M0 — Preservation, branch integrity and project baseline
 
-A quiet or uncanny presentation still needs readable text, stable controls and clear navigation. Avoid using tiny type, low contrast, visual noise or hidden controls as substitutes for mystery. Motion and audio must be optional or accessible, and the core experience must remain usable when they are disabled.
-
-### M3 — Authored transitions
-
-Treat a relationship as a possible transition between fragments, not merely a metadata link. Prototype a small number of carefully composed transitions with different reasons for following them: same event, recurring place/object, sound or visual correspondence, later artwork, and companion recollection. Keep each reason legible.
-
-### M4 — Dream chart / visitor path
-
-Explore a personal path view inspired by dream charts and flashback systems: it should show the records actually encountered, the sequence in which they were opened and meaningful returns. The visitor must be able to revisit an earlier fragment. Do not invent psychological scores, rankings or interpretations of the visitor.
-
-### M5 — Coherent machine behaviour
-
-Treat the vending machine as a system with a small vocabulary of states and responses. New states should be triggered by documented visitor actions or meaningful archive conditions. Begin with subtle changes to messages, labels, receipts or available contextual links before considering more elaborate rooms or effects.
-
-### M6 — Material-grounded liminality
-
-Prioritise photographs, recordings and recollections that already contain transitional or ambiguous qualities: roads, tunnels, bridges, roadside stops, empty interiors, night scenes, repeated locations and sounds recorded outside the frame. Do not manufacture missing context. Use owner recollection to clarify why a fragment matters.
-
-### M7 — Test atmosphere separately from usability
-
-Ask playtesters what felt strange, familiar, inviting, confusing or arbitrary. Observe whether they can still navigate and understand the machine. Mystery is successful when it creates curiosity; it is not successful when people cannot find the close button or understand what an action does.
-
-### Prototype gate
-
-Before implementing a new liminal mechanic, demonstrate it with existing archive records and answer:
-
-- What real material does it use?
-- What makes the transition or change meaningful?
-- What does the visitor do?
-- What does the machine or archive change?
-- What stays factually unchanged?
-- How does the visitor return?
-- How does it behave on a phone and with sound/motion disabled?
-- Why is this better than a straightforward link or caption?
-
-## M5 extension — Machine as the world
-
-The confirmed artistic model is that the vending machine is the world itself, not a portal into a separate world.
-
-Before implementing new rooms or machine states, define how the current cabinet, selectors, CRT, stock, pickup slot, receipts, collection, maintenance interface and archive geography belong to one coherent system. All of these remain inside the existing JIHANKI application: rooms and regions are presented within the CRT/cabinet interface, not as separate pages or an independent game shell.
+**Purpose:** Establish a safe, reproducible baseline and preserve all work that is not yet on main.
 
 ### Work
 
-- Produce a machine-world model that maps current interface elements and data structures to their roles in the experience.
-- Identify which existing views already represent internal machine functions and which are only conventional archive navigation.
-- Prototype one event cluster as an internal room or region within the existing CRT/cabinet presentation, without duplicating its underlying archive records or navigating away from the machine.
-- Prototype one meaningful receipt/path fragment that reconnects to its source record.
-- Define machine state transitions, including what persists locally, what resets and what is purely presentational.
-- Preserve direct access to search, chronology, map and category browsing.
-- Avoid introducing a separate fictional lore layer before the existing archive has been tested as a world.
+- Keep feature and art-game development on the game-design branch or an explicitly approved successor branch; do not make direct changes to main during feature work.
+- Inventory current main, game-design and other relevant off-main work before reconciliation or cherry-picking. Preserve the full game-design branch history, game implementation, tests, layouts, owner corrections, briefs, handoffs, QA reports, sound work and design documents.
+- Record exact HEAD SHA, branch relationship, modified files, CI status and media manifest.
+- Identify canonical runtime files versus historical or superseded prototypes. Retain historical implementation records where useful, but do not treat a superseded standalone game shell as an approved player-facing architecture.
+- Confirm backup and restore procedures for archive data, structured documents, media, game definitions and browser-local state.
+- Document the commands for archive, media, schema, interface, game and test validation.
+- Preserve the existing cabinet geometry, assets and source media as a known reference state.
 
 ### Acceptance
 
-- The machine can be understood as one system with a coherent vocabulary of components and states.
-- At least one prototype joins an archive fragment, its contextual relationships and a machine interaction.
-- No duplicate source records are created solely to make a room or screen.
-- Local persistence is accurately described and can be reset.
-- Visitors can still find and read the actual source material without solving a hidden sequence.
-- A visitor can complete the prototype without leaving the original cabinet application; the cabinet remains visible and its controls remain the interaction vocabulary.
+- A known commit can be restored and the branch's off-main work is accounted for.
+- No unreviewed change is written to main.
+- All canonical archive and game-related files are inventoried.
+- Validation procedures can be run from the documented environment.
+- No source media, archive record, owner brief or unmerged work is removed as part of baseline cleanup.
 
+## M1 — Unified product identity, editorial rules and system design
 
-## Owner-correction briefs — current owner decisions
+**Purpose:** Make the game/archive relationship the governing product concept before further feature work.
 
-Before planning or executing a new task that affects this subject, read the [Owner-Correction Briefs index](../implementation/owner-correction-briefs/README.md) and every relevant brief. These documents record explicit corrections from the project owner's review of the integrated application, including bugs, inaccurate UI/design, interaction problems and implementation requirements. A relevant brief supersedes conflicting older guidance in this document. Link its brief/item IDs in the new task and handoff. Do not mark a correction SOLVED until the actual required change is implemented and verified at an exact commit SHA; UI corrections also require relevant browser/device evidence. The original brief's resolution ledger is the source of truth.
+### Work
+
+- Adopt the experience premise in section 1: the game is the primary experiential structure; the archive is its documentary and audiovisual substrate.
+- Retire wording that frames the game as merely an optional feature placed over or behind a separate archive website. Keep technical terms such as game mode only when describing an internal runtime state.
+- Add and apply the five game-wide editorial rules in all task briefs, design documents, prompts and content review.
+- Produce a complete integration map for existing archive and machine systems. Identify the canonical owner for each function and prohibit duplicate implementations.
+- Define the shared vocabulary for encounter, record, source, evidence, recollection, interpretation, fiction, trace, investigation, object, room, route, receipt, collection and game inventory.
+- Define how ordinary JIHANKI home, Memory Map, archive selectors, contextual exploration and HOME/return coexist. HOME restores ordinary JIHANKI home and preserves game progress; BACK TO TRACE restores the saved in-context investigation.
+- Describe the visitor experience without promising a mandatory quest, linear campaign, completion percentage or conventional RPG progression.
+- Ensure privacy and local-storage wording reflects the actual implementation.
+
+### Acceptance
+
+- The bible, artistic direction, machine-world model, integration contract and milestones express the same integrated product direction.
+- A first-time visitor should not perceive an archive product and a separate game product.
+- Every existing subsystem has one defined responsibility and a clear integration path.
+- The five editorial rules are included in content and implementation review criteria.
+- Owner corrections remain linked and unresolved items are not marked solved by documentation alone.
+
+## M2 — Cabinet-native interface, CRT art direction and control integration
+
+**Purpose:** Make the experience feel and operate as one physical machine in every state.
+
+### Work
+
+- Preserve the original cabinet artwork, proportions, 904 × 1656 machine coordinate system, CRT placement, selectors, COIN, HOME, MEMORY / PICK UP and supplied eight-button geometry.
+- Use the original JIHANKI application as the only player-facing host. No separate page, full-screen shell, iframe, replacement navigation or duplicate game controls.
+- Treat archive, exploration, inspection, investigation, notebook and service as presentation states of the same CRT and cabinet, not as separate products or design systems.
+- Establish three CRT presentation registers that share the existing JIHANKI tokens:
+  - **Archive:** calm, readable presentation of actual records, dates, captions, documents, citations and media controls.
+  - **Exploration:** authored spatial/visual presentation, limited hotspots, concise instructions and contextual status.
+  - **Service:** technical diagrams, operational logs, inventory and diagnostics.
+  These are tonal/compositional variations, not different palettes or separate applications.
+- Use existing JIHANKI typography and color tokens. Follow JH-UI-001-C3: no competing green theme or independent visual language.
+- Keep the CRT information hierarchy restrained: one principal visual or record, one primary action or question, and one secondary status/context line. Put dense material in existing machine windows or the established artifact/system viewer rather than compressing everything into the CRT.
+- Preserve original colour and integrity of documentary photographs and video. Do not apply blanket grayscale, glitch, blur or horror filters to source material.
+- Use restrained scene framing, authentic archive imagery, diagrams and authored fictional artwork where each is appropriate. Do not substitute generic atmospheric stock imagery for documented places.
+- Preserve all eight original archive selectors and their canonical categories. They remain usable during exploration and open actual archive content within the same cabinet. Restore the saved investigation context with BACK TO TRACE where appropriate.
+- Implement the additional eight small physical controls according to the owner-supplied measurements. Use restrained inline SVG pictograms over transparent hit areas; keep full accessible names, focus states, keyboard/touch operation and scene-action mappings. Do not put unreadable text labels on the small round controls.
+- Keep COIN as the original credit/transaction input. Do not repurpose it as generic quest energy or a universal confirmation button. Preserve transaction arbitration and refund/recovery behaviour.
+- Physical HOME exits the current game-mode context to ordinary JIHANKI home through the machine-owned exit transition; it must not erase game progress. BACK TO TRACE is a separate in-context navigation action.
+- MEMORY / PICK UP must arbitrate correctly between archive dispensing, game object retrieval and maintenance ownership.
+- Reuse existing machine windows, artifact viewer, openSystemPanel(), openItem(), audio and module owners where appropriate. Do not force every detailed function into the small CRT.
+- Provide compact layouts that preserve reading comfort, focus visibility, large touch targets, reduced motion and screen-reader names.
+
+### Acceptance
+
+- The original cabinet remains visible, correctly scaled and usable through all player-facing states.
+- Archive and exploration states look like the same machine, not different websites.
+- JH-UI-001-C1 through C4 have implementation evidence; C5 remains blocked until integrated browser/device verification.
+- HOME, BACK TO TRACE, archive selectors, game controls, COIN and pickup behaviour are distinct and correct.
+- The CRT remains readable at actual device sizes and does not become a compressed dashboard.
+- Existing archive functions and windows work without duplication.
+- Desktop and representative mobile browser checks verify the same interaction hierarchy.
+
+## M3 — The archive becomes the world: records, geography, chronology and relationships
+
+**Purpose:** Make the archive's existing structure the underlying geography and connective tissue of the game.
+
+### Work
+
+- Treat each canonical archive record as an encounterable object: a photograph, video, sound, musical work, document, performance, voice recording, field note or project dossier.
+- Use stable archive IDs as the single reference between game scenes and canonical records. Never duplicate full archive records merely to place them in a room or quest.
+- Design room-like groupings from real event clusters, places, visits, projects or meaningful material relationships. A room is a presentation of existing records with optional fictional framing, not a new factual archive.
+- Connect Memory Map to spatial exploration. Use verified place anchors and their precision class; keep actual geography separate from symbolic or dreamlike machine geography.
+- Connect Chronology to temporal exploration. Preserve dates, ranges, unknown dates and source precision; do not manufacture exact times or order where the source does not support them.
+- Use the typed relationship graph to provide meaningful onward paths. Distinguish same event, same place, companion recollection, source/derivative work, chronology, visual or sonic correspondence and interpretive association.
+- Explain why each transition exists. Do not show generic "related" links or create relationships solely to fill empty areas.
+- Keep Search available as direct retrieval across the archive and documents. Search results should open the canonical record in the existing viewer and preserve return context.
+- Connect category selectors to the same underlying archive entities whether the visitor approaches through a scene, map, chronology or physical selector.
+- Use the artifact viewer for long captions, documents, citations, media and provenance. Scene views can summarize and invite inspection, but must not become the only way to access source information.
+- Build initial prototypes from well-documented clusters, such as a specific event with its photographs and voice recordings, a documented field-recording cluster, or a place with multiple distinct visits. Do not assume that shared place alone proves a connection.
+- Allow empty or disconnected records when the evidence does not support a link.
+
+### Acceptance
+
+- At least one important event/place cluster can be explored through multiple routes: geography, chronology, relationship, category and direct search.
+- The same canonical record opens from every entry point.
+- Visitors can see why an authored connection exists and whether it is factual, recollected or interpretive.
+- The map never confuses real location data with the machine's imagined internal geography.
+- Archive records and source files remain unchanged by game play.
+- The integrated record-to-scene loop works without leaving the original cabinet.
+
+## M4 — Personal path, collection, receipts and memory
+
+**Purpose:** Make each visitor's route through the shared archive meaningful, retraceable and personal.
+
+### Work
+
+- Combine the existing event journal, museum trail, collection, receipts, memory traces and game state into one coherent visitor-facing history without merging their data responsibilities.
+- Distinguish an opened record, an inspected detail, a deliberately followed relationship, a completed investigation, a collected archive record, a game object and a visitor-written impression.
+- Provide a personal path or dream-chart view that shows actual encounters in order and allows visitors to revisit them. The view should reveal patterns without assigning psychological meaning or scores to the visitor.
+- Let visitors pin selected source records and discovered objects to a personal shelf. Do not require collecting everything.
+- Use receipts as compact records of meaningful operations or discoveries, linking back to the record, source context and path step where applicable.
+- Keep archive Collection and game Pocket separate in state and meaning. A real archive record collected for later reading is not the same as a fictional object used to operate a mechanism.
+- Make notebook entries and field impressions explicitly visitor-authored and interpretive. Allow export or reset consistent with the storage design.
+- Keep storage browser-local and explain reload persistence, export/import, reset and data-loss limitations accurately.
+- Use versioned save migration and ensure game progression never overwrites archive collection, receipt or machine transaction storage.
+- Add a clear, deliberate reset path. Do not erase visitor data through an ordinary HOME return.
+
+### Acceptance
+
+- Visitors can reconstruct and revisit a meaningful path through actual records and game discoveries.
+- Receipts, archive collection, game inventory, visit history and notebook entries have distinct meanings and stable links.
+- Export/import and reset behave predictably.
+- HOME preserves progression; re-entry restores the expected context.
+- No personal history is sent to a server or described as a cloud account.
+- The interface never implies that the visitor's interpretation is an objective archive claim.
+
+## M5 — Integrated investigations and the internal machine-world
+
+**Purpose:** Make exploration, puzzles and discoveries emerge from the archive and machine mechanics rather than from a detached quest layer.
+
+### Work
+
+- Build investigations from three complementary families:
+  - **Spatial:** notice routes, alignments, repeated forms, thresholds, paths and place relationships.
+  - **Audiovisual:** listen to field recordings, recognize a sound, compare audio with photographs/video, or use Sound Lab to examine source families.
+  - **Archival:** compare dates, records, testimony, documents, related works and source provenance.
+- Treat a quest as an authored path through material, not a checklist of tasks. Each condition must have a reason grounded in the machine-world or archive.
+- Complete and polish the first vertical slice around Cabinet Forecourt, Return Channel and Three Cut Marks. Use the current scene and state work as a base; do not restart the engine or create a parallel application.
+- Make the first investigation connect an actual archive record, an internal machine interaction, a discovered object, a typed relationship and a visitor-facing result.
+- Ensure the first ten to fifteen minutes are understandable without a lengthy tutorial. Provide clear affordances while leaving the machine's larger purpose open.
+- Prototype candidate internal spaces only where they reveal a real machine or archive system:
+  - **Return Channel:** route and history of objects or records that pass through the machine.
+  - **Stockroom:** availability, archived and withdrawn material, with no false global scarcity.
+  - **Relay Chamber:** connections and patterns between records or signals.
+  - **Cooling System:** environmental recordings, silence, ventilation and machine ambience.
+  - **Memory Reservoir:** visitor encounters and fragments retained by the machine.
+  - **Service Terminal:** diagnostics, maintenance and a deeper operational reading.
+- Treat these names as proposals, not a requirement to build six rooms. Each scene needs a distinctive interaction, real material or machine function, return route and acceptance test.
+- Use machine personality, Quiet Signals and anomalies sparingly, with deterministic triggers, cooldowns, clear reset/persistence and no arbitrary click sequences.
+- Make every discovery available to visitors who explore at different speeds. Do not gate essential archive information behind secrets.
+- Preserve optional wandering and quiet encounters that have no puzzle or completion state.
+
+### Acceptance
+
+- One complete 10–15 minute investigation is playable inside the existing JIHANKI cabinet.
+- The investigation relies on actual archive material and existing machine/archive systems, not a duplicated content set.
+- At least one spatial, audiovisual or archival relationship changes what the visitor can inspect or do.
+- Game state, archive state, credit transactions and collections remain correctly separated.
+- Visitors can pause, leave, use HOME, return and resume without losing progress.
+- No XP, leaderboard, artificial scarcity or compulsory completion mechanic is required.
+
+## M6 — Sound as archive, navigation and instrument
+
+**Purpose:** Make sound an integrated way of encountering and investigating the archive.
+
+### Work
+
+- Reuse the existing audio engine and state profiles. Do not add a separate game audio engine, duplicate mixer or competing mute setting.
+- Establish shared sound behaviour for idle, archive browsing, reading, dispensing, exploration, discovery and service states.
+- Use the existing field-source families AIR, MACHINE, VOICES and TONES in Sound Lab. Keep event-specific collections and composed music in their existing curated contexts.
+- Treat the four field-source families as ways to listen to source material, not as generic ambient loops detached from provenance.
+- Connect sound motifs to meaningful archive relationships: same event, recording location, later work, companion voice or a clearly marked artistic correspondence.
+- Design at least one audio-led investigation with a visual/text alternative. Listening must enrich exploration but not be required for basic accessibility.
+- Let Sound Lab act as an instrument within the world: discovered source families and their contextual relationships can inform a visitor's personal mix. Do not turn it into a score-based rhythm or productivity game.
+- Preserve Archive Listening as the catalogue for musical works, distinct from field-sample mixing but reachable through the same machine.
+- Coordinate ambient audio with foreground audio/video; fade or suppress ambience while a record is playing, then restore it smoothly.
+- Keep voices opt-in where appropriate, make volume and mute available, respect reduced motion and browser autoplay restrictions, and avoid surprise loud events.
+- Use silence and the absence of a sound as authored possibilities. Do not fill every state with music.
+
+### Acceptance
+
+- All archive and game audio uses the shared machine audio owner and mute state.
+- At least one complete sound-led discovery has an accessible non-audio route.
+- Foreground media suppresses ambient sound without stuck or overlapping loops.
+- Sound Lab, Archive Listening and game interactions do not compete for playback.
+- Source provenance and event-specific context remain visible.
+- Quiet and muted visits remain fully navigable.
+
+## M7 — Editorial, visual world-building and liminal atmosphere
+
+**Purpose:** Make scenes and writing artistically specific without sacrificing documentary integrity or interface clarity.
+
+### Work
+
+- Apply the five rules in section 1.2 to all visitor-facing text and authored content.
+- Rewrite generic or unfinished editorial scaffolding into concrete subject headings, or keep private analysis out of visitor-facing records.
+- Captions should identify visible/audible material and confirmed context first. Longer interpretation belongs in project writing or a clearly labelled authored layer.
+- Keep cultural, historical, folklore and geographical claims sourced. Do not generalize from one personal visit or assign invented meaning to a real person or place.
+- Use plain uncertainty statements: what is unknown, approximate, disputed or not confirmed, and why. Do not add repeated procedural disclaimers.
+- Build visual states from the actual material. The archive should retain source colour and image integrity; fictional machine spaces may use authored diagrams, abstract forms, technical drawings, collage and atmospheric illustration.
+- Keep a consistent JIHANKI visual grammar: original cabinet geometry, DotGothic16 / VT323 / Zen Antique roles, shared color tokens, square restrained controls and coherent surface treatment.
+- Maintain clear differences in composition, not competing design systems: Archive is documentary and legible; Exploration can be spatial, atmospheric and responsive; Service can be schematic and diagnostic. All remain recognizably JIHANKI.
+- Use one principal visual, one main action or question, and one secondary status line in compact CRT layouts. Reveal detailed metadata or longer writing through existing machine windows and record panels.
+- Use the archive's actual liminal material where possible: roads, tunnels, bridges, roadside stops, shops, empty interiors, night scenes, repeated locations, forests, shorelines, field recordings and places revisited at different times.
+- Avoid generic horror effects, constant glitches, arbitrary darkness, jump scares, meaningless warning overlays, decorative status indicators and tiny illegible type.
+- Allow mystery in the system's purpose and the meaning of a scene, never in basic control operation.
+- Preserve credit, attribution and consent for identifiable people, voices, companion accounts and source material.
+
+### Acceptance
+
+- Visitor-facing writing sounds grounded in the specific source and the intended authorial voice.
+- Documentary facts, recollection, interpretation and fiction remain distinguishable.
+- Source media retain their integrity and provenance.
+- The three CRT registers feel like one visual system.
+- Atmosphere creates curiosity without making basic operation confusing.
+- The work does not rely on generic horror styling to manufacture tension.
+
+## M8 — Playtesting and integrated quality assurance
+
+**Purpose:** Verify the total experience as one game and one archive, not a set of isolated working modules.
+
+### Work
+
+- Playtest with people unfamiliar with the journey, archive, machine metaphor and project vocabulary.
+- Ask visitors to explore without a long preliminary explanation. Observe whether they naturally move between Memory Map, archive records, category selectors, Search, Chronology, Collection, Sound Lab, service views and investigations.
+- Test whether a visitor perceives the archive and gameplay as one continuous experience. If they describe "the archive" and "the game" as two separate products, identify the UI or navigation boundary that caused that impression.
+- Observe what visitors remember, which source material they discuss, what connections they infer and whether their interpretation is supported by what they encountered.
+- Test a short visit and a longer wandering session. Include visitors who do not solve the investigation.
+- Test mobile portrait, mobile landscape, tablet and desktop. Include small and large text scaling, keyboard-only use, touch, focus states, reduced motion, muted sound and foreground media playback.
+- Verify machine HOME, BACK TO TRACE, archive viewer return, selector interactions, eight action pictograms, COIN transaction arbitration, pickup arbitration and maintenance ownership.
+- Verify storage isolation: game reset does not clear archive Collection/receipts; archive reset does not corrupt game progress; export/import and save migration work.
+- Run all current automated tests, archive/document/relationship validation, media manifest, game schema, interface geometry and offline/PWA checks at the exact candidate HEAD.
+- Keep automated test evidence distinct from real-browser/device evidence. Do not mark owner correction items solved without the evidence required in their original brief.
+- Use Julia's and collaborators' feedback as documented perspectives, not as the sole definition of visitor behaviour.
+- Convert observations into prioritised issues with reproducible steps and screenshots/device evidence where relevant.
+
+### Acceptance
+
+- First-time visitors can enter and navigate the experience without a tutorial video.
+- Visitors understand that archive material and investigations belong to one work.
+- Mystery is productive rather than a substitute for missing controls or missing context.
+- The game remains meaningful for visitors who mainly read, listen, browse or wander.
+- All core functions are usable on mobile and desktop with accessibility settings enabled.
+- The integrated regression suite passes at a recorded commit.
+- All applicable owner-correction items have truthful statuses and evidence.
+
+## M9 — Release candidate, documentation and maintenance
+
+**Purpose:** Prepare JIHANKI as a stable public art game that can be maintained and expanded without fragmenting its identity.
+
+### Work
+
+- Resolve all release-blocking integration, navigation, readability, accessibility, media, storage and performance issues.
+- Re-run archive schema, relationship, document, geography, media manifest, game schema, interaction and interface validators.
+- Verify service-worker cache versions, offline shell assets, media loading and graceful failure.
+- Prepare a short visitor introduction that explains what the machine allows without over-explaining its mysteries.
+- Prepare a project statement that describes JIHANKI as one integrated art game / interactive memory archive, not an archive website with an optional game bolted on.
+- Document source material, provenance, credits, consent, fiction/recollection boundaries, local storage and data reset.
+- Capture a release baseline, exact commit SHA, screenshots, browser/device QA matrix, known limitations and recovery procedure.
+- Ensure future content can be added through documented schemas and review gates without repeatedly modifying core runtime code.
+- Preserve all accepted off-main work until the project owner approves integration to main.
+
+### Acceptance
+
+- A release candidate has a known, reproducible commit and no release-blocking validation failures.
+- The public description matches the actual integrated player experience.
+- All main archive systems remain available and meaningfully connected to exploration.
+- Provenance, credits, privacy and local storage are explained accurately.
+- The project can be maintained by collaborators using the current docs, schemas, tests and work ownership model.
+
+---
+
+## 4. Cross-cutting rules and implementation gates
+
+- **No direct feature work on main.** Work on game-design or an explicitly approved successor branch. Merge/deploy only after owner review.
+- **Preserve off-main work.** Before reconciliation, compare branches and account for all game, archive, QA, design, layout, owner-correction, sound and agent-documentation work. Do not assume that main contains the latest approved material.
+- **One player-facing application.** No standalone game page, second shell, iframe or parallel navigation.
+- **One shared archive identity.** Use stable record IDs and canonical documents; never duplicate source records to create game rooms.
+- **One owner per function.** Reuse existing map, chronology, discovery, record viewer, collection, receipt, listening, audio and maintenance systems. A new mechanic must not fork an existing subsystem.
+- **Truth-layer integrity.** Documentary source, testimony/recollection, interpretation and fiction remain distinguishable.
+- **No invented relationships.** A curated link requires evidence or an explicit interpretive label and explanation.
+- **No forced completion.** Visitors can leave at any point; wandering, listening and single-record encounters are valid experiences.
+- **No arbitrary scarcity.** Browser-local selection does not deplete a shared archive.
+- **No generic progression grind.** No XP, leaderboards, daily streaks or compulsory checklists.
+- **Mobile-first, desktop-compatible.** Mobile readability, large hit areas and robust return paths are release criteria.
+- **Accessibility is part of the artwork.** Controls, focus, text, audio, reduced motion, contrast and settings must remain clear.
+- **No backend by implication.** Local state is not an account or cloud save.
+- **Quietness is deliberate.** Avoid adding motion, sound or a machine response to every event.
+- **A mechanic needs a reason.** Before implementation, specify source material, visitor action, machine response, state ownership, persistence/reset, return path, accessibility and why the mechanic is better than a simple link or caption.
+- **Owner corrections take precedence.** Read relevant briefs before each task. Mark a correction SOLVED only at an exact commit SHA with the required automated and, for UI, browser/device evidence.
+
+## 5. Suggested implementation sequence
+
+1. Preserve and audit the game-design branch and its off-main history.
+2. Reconcile the bible, artistic direction, machine-world model, integration contract and this roadmap around the unified experience.
+3. Complete the JH-UI-001 machine lifecycle, icon controls, CRT parity, module reuse and real-browser verification.
+4. Define a source-to-scene integration map for a small number of high-value archive clusters.
+5. Complete the first investigation using existing records and machine systems.
+6. Integrate personal path, receipts, game Pocket, archive Collection and notebook without data overlap.
+7. Complete one sound-led investigation and connect Sound Lab / Archive Listening to the same machine state.
+8. Expand scenes and authored content only after playtesting proves the core loop.
+9. Run integrated QA, document evidence and prepare a release candidate.
+
+This sequence prioritizes coherence over feature count. The first successful release should be a small but convincing world in which archive and game are already inseparable.
+
+## 6. Owner-correction briefs and current decisions
+
+Before planning or executing any task that affects the machine, CRT, controls, game state, archive windows or navigation, read the Owner-Correction Briefs index and every relevant brief.
+
+- JH-UI-001 — Machine Mode, HOME Lifecycle and CRT Integration: binding correction for HOME/return behaviour, round-control pictograms, CRT visual parity, compact layout and reuse of existing machine windows/modules.
+- The original brief is the source of truth for item-level status and evidence.
+- The owner retains final acceptance authority.
+- A documentation update does not solve a runtime/UI defect.
+- If this roadmap or another design document conflicts with a newer explicit owner decision, record and reconcile that conflict before implementation.
+
