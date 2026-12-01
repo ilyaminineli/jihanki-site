@@ -10,18 +10,32 @@ This is a test protocol, not a walkthrough. Do not explain the machine-world mod
 
 Start from the repository's root `index.html` and the original JIHANKI cabinet. Do not open or link to `game.html` as a player-facing game destination. Before inviting a tester, confirm that the original cabinet remains visible during every game state, the CRT changes content in place, machine controls remain available, and the complete slice can be played without leaving the JIHANKI application. A separate page, shell or iframe is a P0 failure; stop the session and report it rather than playtesting that build as if it were the intended game. See `JIHANKI_MACHINE_INTEGRATION_CONTRACT.md`.
 
-Before inviting a participant, complete this machine-control audit:
+Before inviting a participant, complete this machine-control audit against the current approved map in `CABINET_FORECOURT_GAME_DESIGN.md` §5–6. The eight selectors remain the same physical controls, but their accessible labels and actions are intentionally context-sensitive while game mode is active.
+
+| Cabinet state | Physical selector | Required behaviour |
+| --- | --- | --- |
+| Ordinary archive | `#video` / `#photo` / `#note` / `#yokai` / `#music` / `#sound` / `#text` / `#other` | Restore the original archive labels and category handlers: VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES, PERFORMANCE. |
+| Cabinet Forecourt | `#video` | FACE — inspect `cabinet-face`. |
+| Cabinet Forecourt | `#photo` | PHOTO — open canonical documentary record `photo-02` in the same CRT. |
+| Cabinet Forecourt | `#note` / `#yokai` / `#music` / `#sound` | LISTEN / SEAM / WAIT / STATUS — dispatch `forecourt-hum`, `service-seam`, `forecourt-wait`, or the game-local status panel. |
+| Cabinet Forecourt | `#text` / `#other` | POCKET / NOTEBOOK — open game inventory and the game Field Notebook, not archive collection or canonical Notes. |
+| Return Channel | `#video` / `#photo` | RELAY / PIPE — inspect `relay-plate` or select Listen at `return-pipe`. |
+| Return Channel | `#note` / `#yokai` / `#music` / `#sound` | USE SLIP / COOLING / COMPARE / WAIT — perform `slip-slot`, `cooling-switch`, `three-cut-marks`, or `channel-wait`. |
+| Return Channel | `#text` / `#other` | POCKET / NOTEBOOK — open game-local inventory and notes. |
+| Game panel | Selector 1 / `#video` | BACK to the current machine display. |
+| Game panel | Selector 7 / `#text`; selector 8 / `#other` | POCKET and NOTEBOOK remain available; other scene selectors stay inactive until the scene display returns. |
+
+Also verify the remaining physical controls:
 
 | Physical surface | QA action | Pass condition |
 | --- | --- | --- |
-| Eight product selectors | Count and activate each selector in ordinary archive mode, then repeat in the active game-world state using the Game Designer's approved control mapping. | All eight existing selectors remain present, labelled and operable; game mode does not replace them with a new button bank; each state-specific action is documented and consistent. |
-| Coin control | Operate the existing coin control in archive and game-world states. | It produces only the state-specific response defined in the approved machine-control map; it does not unexpectedly purchase, reset or navigate. |
-| HOME control | Enter an internal machine-world state, then activate HOME using keyboard and touch. | It restores the documented stable cabinet/display state without reloading or navigating away from `index.html`. |
-| Pickup slot | Complete an action that should produce a physical output, then use the existing pickup control. | The expected receipt/object/output is exposed through the existing pickup surface; repeat activation does not duplicate state. |
-| CRT | Enter and leave at least one internal machine-world state. | The CRT content changes in place while the outer cabinet, selectors and machine controls remain visible. |
-| Application location | Observe the browser URL before and after every transition. | The visitor remains in the original JIHANKI application; no `game.html`, iframe or second application is opened. |
+| COIN | Press in archive mode, then while the game CRT is active. | Credits remain archive credits; they never become game currency or a quest condition. When ordinary archive mode resumes, the original accepted-credit path and sound return unchanged. |
+| HOME | Press from Return Channel, then press again from Forecourt, and separately test ordinary archive mode. | Return Channel → Forecourt without save loss; Forecourt → ordinary machine home without clearing game save; ordinary archive HOME keeps its original behaviour. No URL change or reload. |
+| MEMORY / PICK UP | Test Forecourt before and after Carbon Slip collection, in Return Channel, in ordinary archive mode, and with maintenance armed. | Forecourt pending → collect once; already held → explicit status/no duplicate; Return Channel → game POCKET; ordinary archive → original archive `dispense()`; maintenance long-hold remains intact. No game item enters archive collection or receipts. |
+| CRT | Enter Forecourt, Return Channel, Pocket/Notebook, and an archive record while game mode is active. | Only the CRT surface changes; cabinet and controls remain present. Archive record close/return restores the saved game display. |
+| Application location | Observe the browser URL before and after every transition. | The visitor remains in `index.html`; no separate game page, iframe or second shell is used. |
 
-Do not invent an action mapping during QA. Use the Game Designer's current approved control specification; where a mapping is missing or ambiguous, record it as a design blocker rather than deciding what the physical control should mean.
+Do not invent an action mapping. Use the authored selector tables above and the Game Designer's current specification. A missing state-specific handler, ambiguous button label, or divergence from the two-stage HOME and pickup rules is an integration blocker, not an invitation to improvise.
 
 ## 1. Build and test record
 
