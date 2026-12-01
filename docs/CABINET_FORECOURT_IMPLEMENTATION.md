@@ -2,7 +2,6 @@
 
 > **OWNER ARCHITECTURE CORRECTION:** This document records the implementation that placed gameplay in a separate `game.html` page. That decision is superseded. The approved architecture is defined in `docs/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md`: all gameplay must be hosted by the original JIHANKI cabinet application in `index.html`, with internal scenes rendered within the existing CRT/cabinet surfaces. Reuse the logic and data described here where useful, but do not reproduce this separate-page architecture or use its launch instructions as the current target.
 
-
 **Status:** Historical record of the first implementation pass — its separate-page architecture is superseded and rejected by the project owner.  
 **Target branch:** \`docs/art-game-direction-and-milestones\`  
 **Historical scope:** Standalone playable vertical slice; no changes to canonical archive records or source media. This page describes the earlier, now-rejected presentation architecture and is not an approved implementation target.
@@ -201,6 +200,7 @@ python3 -m http.server 8000
 ### Regression checklist
 
 The new entry link and page must not replace or intercept:
+
 - archive search;
 - Memory Map and geography;
 - Chronology;

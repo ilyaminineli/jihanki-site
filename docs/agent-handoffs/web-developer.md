@@ -39,7 +39,7 @@ No local repository checkout or working tree was available in this environment. 
 ### Final-round Web-owned paths
 
 | Path | Final change |
-|---|---|
+| --- | --- |
 | `index.html` | Loads the new game-action stylesheet and adds eight separate native game-action buttons inside the existing 904 × 1656 machine viewport. The original eight tall archive selectors remain unchanged. |
 | `css/game-action-buttons.css` | New physical-button bank presentation and measured positions. Uses existing JIHANKI colour/font tokens, visible focus styling, native target dimensions, and reduced-motion handling. |
 | `js/game/cabinet-host.mjs` | Adds scene-dependent game-action mapping, label/ARIA synchronisation, visibility/disabled gating, physical-button dispatch through the existing engine hotspot/panel paths, keyboard-gesture audio activation and one accepted machine-operation cue. |
@@ -52,7 +52,7 @@ The raw `css/layout/jihanki_layout.css` file was not modified or linked. It rema
 The layout file measures the eight controls at 62.76 × 60.24 px in the 904 × 1656 machine coordinate system. The live CSS uses the exact measured positions. HTML uses semantic IDs `game-action-1` through `game-action-8` and `data-game-control="button_1"` through `button_8`; the generic layout element names are not reused as HTML IDs.
 
 | Control | Forecourt | Return Channel |
-|---|---|---|
+| --- | --- | --- |
 | `button_1` | FACE → `cabinet-face` | RELAY → `relay-plate` |
 | `button_2` | PHOTO → `photo-two` / canonical `photo-02` | PIPE → `return-pipe` |
 | `button_3` | LISTEN → `forecourt-hum` | USE SLIP → `slip-slot` |
@@ -100,6 +100,7 @@ The original `window.JIHANKI_AUDIO` owner remains authoritative. The accepted ma
 A new QA-owned `tests/game-action-bank-handoff.test.mjs` is present with three test cases covering the mapped design rows and measured grid, the rendered/accessibility-gated physical bank, and the shared responsive machine coordinate system. The existing architecture, layout-reference and archive tests remain in the repository.
 
 **QA follow-up:**
+
 - Run the complete Node suite against the latest branch HEAD.
 - Keep the three new bank tests and add/retain interaction-level assertions for actual click dispatch, both scene mappings, panel controls, hidden/inert behavior, and the original selector/COIN/HOME/pickup/maintenance regressions.
 - Update `docs/CABINET_FORECOURT_PLAYTEST_GUIDE.md` with the two scene-specific physical-button label sets.
@@ -155,15 +156,18 @@ The simulation seeded separate archive collection/receipt sentinel keys. Game re
 ## 6. Defects and remaining limitations
 
 ### P0 — Critical
+
 No P0 defect was identified by the source checks or engine smoke simulation. This does not rule out a browser-only P0 defect.
 
 ### P1 — Before overall acceptance
+
 - QA must execute the current full suite and archive validator against the latest branch head.
 - The owner must verify in a browser that the buttons physically align with the actual artwork at desktop, narrow mobile and short-landscape sizes, and remain usable with pointer, touch and keyboard.
 - The owner must verify archive category return, artifact open/close, HOME, pickup/transaction priority and maintenance long-hold with the new bank present.
 - The owner must verify real audio playback, the accepted COOLING cue, shared mute persistence and sound-off progression.
 
 ### P2 — Documentation and automation follow-up
+
 - Game Designer handoff implementation status is stale after the button-bank implementation.
 - QA playtest guide and QA report should be refreshed for the new button bank and latest build.
 - QA workflow path filters should include `css/game-action-buttons.css`.
@@ -213,6 +217,7 @@ Do not launch `game.html`; it is only a redirect to the canonical application.
 Use the Forecourt **STATUS** game-action button (button 6), or the in-CRT **SAVE / STATUS** panel, then choose **RESET GAME SAVE** and confirm.
 
 The engine's save namespace consists of:
+
 - `jihanki.game-engine.save.v1`
 - `jihanki.game-engine.backup.v1`
 - `jihanki.game-engine.recovery.v1`

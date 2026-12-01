@@ -49,7 +49,7 @@ The original eight tall `.product` selectors remain archive navigation. The smal
 
 ## 3. Additional eight-button bank — source-level verified
 
-The canonical app now contains eight native buttons, `#game-action-1` through `#game-action-8`, with `data-game-control="button_1"…`button_8`. They are styled in `css/game-action-buttons.css` and wired by the host adapter.
+The canonical app now contains eight native buttons, `#game-action-1` through `#game-action-8`, with `data-game-control="button_1"…`button_8`. They are styled in`css/game-action-buttons.css` and wired by the host adapter.
 
 | Button | Forecourt | Return Channel |
 | --- | --- | --- |
@@ -128,6 +128,7 @@ The Sound Designer documents that shared mute prevents new cues and mutes the lo
 ### Real-browser/device verification not performed
 
 No real-browser screenshot/session, mobile/touch-device pass, screen-reader test, audible playback audition or unfamiliar-player 5–10-minute session was performed. Manual verification remains for:
+
 - button placement/label legibility at desktop and mobile scales;
 - pointer/touch and keyboard activation parity for all 8 controls in both scenes;
 - focus order, dynamic accessible names and screen-reader announcements;

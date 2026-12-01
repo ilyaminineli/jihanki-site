@@ -3,6 +3,7 @@
 You are continuing your original specialist role in the JIHANKI project.
 
 Your role is the one assigned in your initial conversation:
+
 - Systems Engineer
 - QA Engineer
 - Game Designer
@@ -49,17 +50,18 @@ Preserve the existing cabinet, CRT, selectors, coin/HOME/pickup controls, archiv
 ## 1. Repository and branch
 
 Repository:
-https://github.com/ilyaminineli/jihanki-site
+<https://github.com/ilyaminineli/jihanki-site>
 
 Working branch:
 `docs/art-game-direction-and-milestones`
 
 Pull request:
-https://github.com/ilyaminineli/jihanki-site/pull/18
+<https://github.com/ilyaminineli/jihanki-site/pull/18>
 
 Continue on this existing branch.
 
 Do not:
+
 - commit to `main`;
 - create another development branch;
 - force-push;
@@ -91,6 +93,7 @@ Before doing any work:
 Use the repository rather than your conversation history as the source of truth.
 
 Do not assume:
+
 - that the interfaces from Round 2 remain unchanged;
 - that another agent has finished its assigned work;
 - that a documented feature is implemented;
@@ -115,6 +118,7 @@ If you cannot inspect a local working tree or execute a browser build, state thi
 The scope is now frozen around the Cabinet Forecourt vertical slice.
 
 Do not introduce:
+
 - additional world regions;
 - new quest chains;
 - new progression systems;
@@ -147,12 +151,14 @@ The product of this round must be one coherent Cabinet Forecourt experience.
 Verify the following as an integrated system:
 
 ### Starting environment
+
 - The game can be entered reliably.
 - The cabinet is recognizable.
 - The visitor understands the basic interaction model.
 - The game does not require a long explanation before exploration.
 
 ### Exploration
+
 - Interactive elements have meaningful affordances.
 - Inspection and focus work consistently.
 - Keyboard and touch interaction are functional.
@@ -160,12 +166,14 @@ Verify the following as an integrated system:
 - Scene transitions preserve the machine-world relationship.
 
 ### Second space
+
 - At least one connected space is reachable.
 - Its interactions work.
 - Its exit and return path are reliable.
 - The visitor is never trapped in a scene.
 
 ### Object and discovery
+
 - The collectible can be inspected and acquired.
 - Its acquisition is repeat-safe.
 - The optional discovery sequence has deterministic conditions.
@@ -174,6 +182,7 @@ Verify the following as an integrated system:
 - Repeated interactions do not duplicate rewards or corrupt progress.
 
 ### Persistence
+
 - Game state survives reload.
 - The existing archive collection and purchase state remain separate.
 - Invalid or damaged saves do not destroy the archive.
@@ -181,6 +190,7 @@ Verify the following as an integrated system:
 - Existing saved archive data is preserved.
 
 ### Audio
+
 - Audio does not autoplay before an explicit user gesture.
 - The existing ambient player is reused.
 - The existing mute preference is respected.
@@ -189,6 +199,7 @@ Verify the following as an integrated system:
 - There are no unintended overlapping loops.
 
 ### Accessibility and interface
+
 - Basic controls are understandable.
 - Keyboard focus is visible.
 - Touch targets are usable.
@@ -200,9 +211,11 @@ Verify the following as an integrated system:
 - The visitor can leave the experience safely.
 
 ### Existing archive
+
 The game must not break the existing website.
 
 Check relevant regressions in:
+
 - archive browsing and search;
 - geography and map;
 - chronology;
@@ -226,6 +239,7 @@ Use the latest ownership decisions and handoff files. The Round 2 assignments ar
 Your final-round responsibility is engine correctness.
 
 Verify:
+
 - game-state transitions;
 - condition evaluation;
 - quest progression;
@@ -250,6 +264,7 @@ Verify the actual public engine API used by the current application. Do not insi
 Your final-round responsibility is complete application integration and usability.
 
 Verify:
+
 - script loading order;
 - structured data loading;
 - renderer and engine integration;
@@ -277,6 +292,7 @@ Do not deploy or change the production website.
 Your final-round responsibility is design integrity and content readiness.
 
 Verify:
+
 - scene definitions match the actual runtime;
 - hotspot IDs are valid;
 - exits reference existing scenes;
@@ -301,6 +317,7 @@ Ensure that the collaborator playtest guide reflects the actual implementation, 
 Your final-round responsibility is audio integration readiness and consistency.
 
 Verify:
+
 - soundscape definitions reference actual runtime events;
 - referenced sound sources exist in the media manifest;
 - cue names and arguments match the existing audio API;
@@ -326,6 +343,7 @@ Do not simply repeat the initial QA audit.
 Test the actual latest integrated branch, not just isolated modules.
 
 Verify:
+
 - first entry and initial state;
 - scene transitions;
 - interaction focus;
@@ -346,6 +364,7 @@ Run the repository's actual validators, tests and CI-relevant commands.
 Do not modify runtime files to make tests pass.
 
 Report defects to the correct owner with:
+
 - severity;
 - exact file and location;
 - reproduction steps;
@@ -355,6 +374,7 @@ Report defects to the correct owner with:
 - whether the defect blocks owner testing.
 
 Distinguish between:
+
 - automated test verification;
 - browser integration verification;
 - actual device testing;
@@ -369,6 +389,7 @@ Use the following priority levels.
 ### P0 — Critical blocker
 
 Examples:
+
 - application fails to load;
 - the game cannot start;
 - the player becomes trapped;
@@ -382,6 +403,7 @@ These must be fixed before declaring the build ready for owner testing.
 ### P1 — High-priority defect
 
 Examples:
+
 - core interaction does not work reliably;
 - object or quest behaviour is incorrect;
 - saving fails in an ordinary scenario;
@@ -395,6 +417,7 @@ Fix these before owner testing whenever possible.
 ### P2 — Non-blocking polish
 
 Examples:
+
 - minor spacing inconsistencies;
 - small visual refinements;
 - optional animation improvements;
@@ -428,6 +451,7 @@ Do not wait indefinitely for another agent. Continue independent verification or
 Before committing, fetch the latest branch and inspect the changes made by other agents.
 
 If an integration dependency is missing:
+
 1. identify the exact file or API;
 2. describe the required correction;
 3. assign it to the correct owner in your handoff;
@@ -440,6 +464,7 @@ If an unresolved conflict affects the artistic direction or shared architecture,
 Do not claim success without evidence.
 
 For every test, record:
+
 - command or procedure;
 - test environment;
 - branch commit SHA;
@@ -455,6 +480,7 @@ Before reporting readiness, verify that your results correspond to the commit SH
 If another agent pushes further changes afterward, make clear that your verification does not cover those newer commits.
 
 Do not claim:
+
 - that a feature works because its file exists;
 - that a scene is playable because its JSON parses;
 - that a soundscape works because a configuration validates;
@@ -468,6 +494,7 @@ The project owner will now take over and test the integrated game personally.
 Your final responsibility is to make that practical.
 
 ### Web Developer must provide
+
 - exact repository branch;
 - tested commit SHA;
 - exact local launch instructions;
@@ -478,6 +505,7 @@ Your final responsibility is to make that practical.
 - known browser or service-worker limitations.
 
 ### QA Engineer must provide
+
 Update:
 
 `docs/CABINET_FORECOURT_PLAYTEST_GUIDE.md`
@@ -485,6 +513,7 @@ Update:
 It must be usable by the project owner without assistance from the agents.
 
 Include:
+
 - first-time entry test;
 - complete 5–10 minute exploration path;
 - object and optional discovery tests;
@@ -517,6 +546,7 @@ Do not mark owner testing as completed. The owner has not tested it yet.
 Do not continue expanding the game during this round.
 
 Only commit:
+
 - final stabilization fixes;
 - necessary integration corrections within your ownership;
 - test improvements;
@@ -568,33 +598,43 @@ The overall readiness decision belongs to the project owner after reviewing all 
 At the end of your work, report:
 
 ### 1. Role and final status
+
 Your role and one of the four status classifications.
 
 ### 2. Repository state
+
 Branch, HEAD SHA inspected and latest commit SHA pushed by you.
 
 ### 3. Work completed
+
 Exact changed paths and a brief explanation.
 
 ### 4. Integration
+
 How your contribution connects to the other four agents' work.
 
 ### 5. Verification
+
 Exact commands, test results and the commit SHA against which they were run.
 
 ### 6. Defects
+
 Remaining P0, P1 and P2 issues, with ownership.
 
 ### 7. Owner testing
+
 What the project owner should test first and any special instructions.
 
 ### 8. Dependencies
+
 Any required action from another agent.
 
 ### 9. Persistent handoff
+
 Confirm that your own file under `docs/agent-handoffs/` is up to date.
 
 ### 10. Final recommendation
+
 Whether your part is ready for independent owner testing.
 
 Leave the repository in a clean, understandable state. Never claim that the overall project is complete or ready for release merely because your own contribution is finished.

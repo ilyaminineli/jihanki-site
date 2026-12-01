@@ -555,20 +555,20 @@ if (documentText) {
         if (!loaded) report("Structured document runtime failed to load data/documents.json.");
         const festivalEventId = "event-2026-08-15-nagahama-furusato-festival";
         const festivalDocumentForLinks = payload.documents.find(document => document.id === festivalEventId);
-    if (!festivalDocumentForLinks) {
-              report("Nagahama festival structured event document is missing.");
-            } else {
+        if (!festivalDocumentForLinks) {
+          report("Nagahama festival structured event document is missing.");
+        } else {
           for (const id of [festivalEventId, "photo-179", "photo-180", "nagahama-vox-song_1", "nagahama-vox-song_2", "nagahama-vox-story"]) {
             if (!(festivalDocumentForLinks.recordIds || []).includes(id)) {
               report("Nagahama event document recordIds must include its exact event material: " + id);
             }
           }
-            }
+        }
         const festivalSearchText = documentContext.window.JIHANKI_DOCUMENTS?.searchText?.(festivalEventId) || "";
         if (!festivalSearchText.includes("nagahama furusato festival") ||
-            !festivalSearchText.includes("photo-179") || !festivalSearchText.includes("photo-180")) {
-              report("Nagahama event material must remain discoverable through the structured document full-text index.");
-            }
+          !festivalSearchText.includes("photo-179") || !festivalSearchText.includes("photo-180")) {
+          report("Nagahama event material must remain discoverable through the structured document full-text index.");
+        }
 
         const searchText = documentContext.window.JIHANKI_DOCUMENTS?.searchText;
         const renderDocument = documentContext.window.JIHANKI_DOCUMENTS?.render;
@@ -748,11 +748,11 @@ if (documentText) {
           }
         });
         const soundRelationshipChecks = [
-          { source: "aokigahara-pentalogy", targets: ["eli-texture-aoki-bird-1","eli-texture-aoki-birds-and-crickets","eli-texture-aoki-birds-and-crow","eli-texture-aoki-birds-and-people","eli-texture-aoki-birds-dialogue","eli-texture-aoki-birds-intensive","eli-texture-aoki-cricket","eli-texture-aoki-long-japanese-cricket","eli-texture-aoki-rain","eli-texture-aoki-wind"], document: "aokigahara-pentalogy" },
-          { source: "daily-2026-07-24", targets: ["eli-texture-aoki-bird-1","eli-texture-aoki-birds-and-crickets","eli-texture-aoki-birds-and-crow","eli-texture-aoki-birds-and-people","eli-texture-aoki-birds-dialogue","eli-texture-aoki-birds-intensive","eli-texture-aoki-cricket","eli-texture-aoki-long-japanese-cricket","eli-texture-aoki-rain","eli-texture-aoki-wind"], document: "daily-2026-07-24" },
-          { source: "daily-2026-07-25", targets: ["eli-fx-car-voice","eli-fx-garagara-and-voice","eli-fx-open-can","eli-fx-uno-misaki-clap-1","eli-fx-uno-misaki-clap-2","eli-fx-uno-misaki-clap-3","eli-fx-uno-misaki-clap-4","eli-fx-uno-misaki-coins","eli-fx-uno-misaki-motobell","eli-fx-uno-misaki-motobell-long","eli-fx-uno-misaki-step-1","eli-fx-uno-misaki-step-2"], document: "daily-2026-07-25" },
-          { source: "tunnel", targets: ["eli-fx-car-voice","eli-fx-garagara-and-voice","eli-fx-open-can","eli-fx-uno-misaki-clap-1","eli-fx-uno-misaki-clap-2","eli-fx-uno-misaki-clap-3","eli-fx-uno-misaki-clap-4","eli-fx-uno-misaki-coins","eli-fx-uno-misaki-motobell","eli-fx-uno-misaki-motobell-long","eli-fx-uno-misaki-step-1","eli-fx-uno-misaki-step-2"] },
-          { source: "event-2026-08-15-nagahama-furusato-festival", targets: ["photo-179","photo-180","nagahama-vox-song_1","nagahama-vox-song_2","nagahama-vox-story"], document: "event-2026-08-15-nagahama-furusato-festival" }
+          { source: "aokigahara-pentalogy", targets: ["eli-texture-aoki-bird-1", "eli-texture-aoki-birds-and-crickets", "eli-texture-aoki-birds-and-crow", "eli-texture-aoki-birds-and-people", "eli-texture-aoki-birds-dialogue", "eli-texture-aoki-birds-intensive", "eli-texture-aoki-cricket", "eli-texture-aoki-long-japanese-cricket", "eli-texture-aoki-rain", "eli-texture-aoki-wind"], document: "aokigahara-pentalogy" },
+          { source: "daily-2026-07-24", targets: ["eli-texture-aoki-bird-1", "eli-texture-aoki-birds-and-crickets", "eli-texture-aoki-birds-and-crow", "eli-texture-aoki-birds-and-people", "eli-texture-aoki-birds-dialogue", "eli-texture-aoki-birds-intensive", "eli-texture-aoki-cricket", "eli-texture-aoki-long-japanese-cricket", "eli-texture-aoki-rain", "eli-texture-aoki-wind"], document: "daily-2026-07-24" },
+          { source: "daily-2026-07-25", targets: ["eli-fx-car-voice", "eli-fx-garagara-and-voice", "eli-fx-open-can", "eli-fx-uno-misaki-clap-1", "eli-fx-uno-misaki-clap-2", "eli-fx-uno-misaki-clap-3", "eli-fx-uno-misaki-clap-4", "eli-fx-uno-misaki-coins", "eli-fx-uno-misaki-motobell", "eli-fx-uno-misaki-motobell-long", "eli-fx-uno-misaki-step-1", "eli-fx-uno-misaki-step-2"], document: "daily-2026-07-25" },
+          { source: "tunnel", targets: ["eli-fx-car-voice", "eli-fx-garagara-and-voice", "eli-fx-open-can", "eli-fx-uno-misaki-clap-1", "eli-fx-uno-misaki-clap-2", "eli-fx-uno-misaki-clap-3", "eli-fx-uno-misaki-clap-4", "eli-fx-uno-misaki-coins", "eli-fx-uno-misaki-motobell", "eli-fx-uno-misaki-motobell-long", "eli-fx-uno-misaki-step-1", "eli-fx-uno-misaki-step-2"] },
+          { source: "event-2026-08-15-nagahama-furusato-festival", targets: ["photo-179", "photo-180", "nagahama-vox-song_1", "nagahama-vox-song_2", "nagahama-vox-story"], document: "event-2026-08-15-nagahama-furusato-festival" }
         ];
         for (const check of soundRelationshipChecks) {
           const sourceRecord = archiveById.get(check.source);
@@ -768,9 +768,9 @@ if (documentText) {
           }
         }
         const soundLocationChecks = [
-          ...[["eli-texture-aoki-bird-1","Aokigahara"],["eli-texture-aoki-birds-and-crickets","Aokigahara"],["eli-texture-aoki-birds-and-crow","Aokigahara"],["eli-texture-aoki-birds-and-people","Aokigahara"],["eli-texture-aoki-birds-dialogue","Aokigahara"],["eli-texture-aoki-birds-intensive","Aokigahara"],["eli-texture-aoki-cricket","Aokigahara"],["eli-texture-aoki-long-japanese-cricket","Aokigahara"],["eli-texture-aoki-rain","Aokigahara"],["eli-texture-aoki-wind","Aokigahara"]],
-          ...[["eli-fx-car-voice","Uno-Misaki Tunnel"],["eli-fx-garagara-and-voice","Uno-Misaki Tunnel"],["eli-fx-open-can","Uno-Misaki Tunnel"],["eli-fx-uno-misaki-clap-1","Uno-Misaki Tunnel"],["eli-fx-uno-misaki-clap-2","Uno-Misaki Tunnel"],["eli-fx-uno-misaki-clap-3","Uno-Misaki Tunnel"],["eli-fx-uno-misaki-clap-4","Uno-Misaki Tunnel"],["eli-fx-uno-misaki-coins","Uno-Misaki Tunnel"],["eli-fx-uno-misaki-motobell","Uno-Misaki Tunnel"],["eli-fx-uno-misaki-motobell-long","Uno-Misaki Tunnel"],["eli-fx-uno-misaki-step-1","Uno-Misaki Tunnel"],["eli-fx-uno-misaki-step-2","Uno-Misaki Tunnel"]],
-          ...[["nagahama-vox-song_1","Nagahama"],["nagahama-vox-song_2","Nagahama"],["nagahama-vox-story","Nagahama"],["photo-179","Nagahama"],["photo-180","Nagahama"]]
+          ...[["eli-texture-aoki-bird-1", "Aokigahara"], ["eli-texture-aoki-birds-and-crickets", "Aokigahara"], ["eli-texture-aoki-birds-and-crow", "Aokigahara"], ["eli-texture-aoki-birds-and-people", "Aokigahara"], ["eli-texture-aoki-birds-dialogue", "Aokigahara"], ["eli-texture-aoki-birds-intensive", "Aokigahara"], ["eli-texture-aoki-cricket", "Aokigahara"], ["eli-texture-aoki-long-japanese-cricket", "Aokigahara"], ["eli-texture-aoki-rain", "Aokigahara"], ["eli-texture-aoki-wind", "Aokigahara"]],
+          ...[["eli-fx-car-voice", "Uno-Misaki Tunnel"], ["eli-fx-garagara-and-voice", "Uno-Misaki Tunnel"], ["eli-fx-open-can", "Uno-Misaki Tunnel"], ["eli-fx-uno-misaki-clap-1", "Uno-Misaki Tunnel"], ["eli-fx-uno-misaki-clap-2", "Uno-Misaki Tunnel"], ["eli-fx-uno-misaki-clap-3", "Uno-Misaki Tunnel"], ["eli-fx-uno-misaki-clap-4", "Uno-Misaki Tunnel"], ["eli-fx-uno-misaki-coins", "Uno-Misaki Tunnel"], ["eli-fx-uno-misaki-motobell", "Uno-Misaki Tunnel"], ["eli-fx-uno-misaki-motobell-long", "Uno-Misaki Tunnel"], ["eli-fx-uno-misaki-step-1", "Uno-Misaki Tunnel"], ["eli-fx-uno-misaki-step-2", "Uno-Misaki Tunnel"]],
+          ...[["nagahama-vox-song_1", "Nagahama"], ["nagahama-vox-song_2", "Nagahama"], ["nagahama-vox-story", "Nagahama"], ["photo-179", "Nagahama"], ["photo-180", "Nagahama"]]
         ];
         for (const [recordId, expectedPlace] of soundLocationChecks) {
           const record = archiveById.get(recordId);

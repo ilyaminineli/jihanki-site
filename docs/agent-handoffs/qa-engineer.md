@@ -13,6 +13,7 @@
 The automated machine-host and new physical game-action bank gates pass. The original JIHANKI cabinet is the only player-facing environment; the game is rendered inside the original CRT. The separate `game.html` file is a compatibility redirect, not another game application.
 
 The new game-action bank is integrated in the canonical app:
+
 - Eight native buttons: `#game-action-1` through `#game-action-8`.
 - Data identities: `button_1` through `button_8`.
 - Separate from the original eight archive selectors.
@@ -86,6 +87,7 @@ The shared mute control prevents new cues and mutes the loop, but an already-pla
 ## 4. Verification not performed
 
 QA did not have a local checkout or real browser/device test environment in this pass. The following remain unverified:
+
 - visual placement and label legibility at desktop/mobile scales;
 - real pointer and touch interaction;
 - keyboard focus order, visible focus and screen-reader announcements;

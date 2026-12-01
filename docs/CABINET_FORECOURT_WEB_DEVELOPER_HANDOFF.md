@@ -16,7 +16,7 @@ This handoff records an integration implementation, not final owner acceptance. 
 ## 2. Files changed by Web Developer
 
 | File | Change |
-|---|---|
+| --- | --- |
 | \`index.html\` | Removed the separate game launch link; loads CRT styling, Systems engine scripts in contract order, then the cabinet host adapter. Original machine markup and controls remain. |
 | \`game.html\` | Replaced the separate playable page with a redirect to \`./index.html\` for old inbound links. |
 | \`js/game/cabinet-host.mjs\` | New in-CRT renderer/adapter. Reads \`machineDisplay\` from the Systems engine snapshot, renders authored hotspots and game panels inside \`#screen-content\`, adds contextual archive return controls, and routes HOME/pickup through the original machine. |
@@ -66,7 +66,7 @@ The adapter uses the existing \`window.JIHANKI_AUDIO\` owner and its existing pr
 ## 5. Separate-game assumptions replaced
 
 | Previous assumption | Corrected implementation |
-|---|---|
+| --- | --- |
 | \`game.html\` is the game destination | Redirect-only compatibility stub; \`index.html\` is the only player-facing application. |
 | The cabinet launches another game page | Entry comes from \`photo-02\`'s contextual **FOLLOW RETURN TRACE** action. |
 | A separate full-page shell owns scenes and controls | Game scenes/panels occupy the original CRT surface only. |
@@ -79,7 +79,7 @@ The adapter uses the existing \`window.JIHANKI_AUDIO\` owner and its existing pr
 The following commits were made directly to the shared branch, without merging or deployment:
 
 | Commit | Message |
-|---|---|
+| --- | --- |
 | \`bea44fa4b1b99accd1da281ca741a86469bbba8b\` | \`web: add the CRT-hosted Cabinet Forecourt adapter\` |
 | \`27cf3a03a48df0fc4239b2cf059d2098709f90ec\` | \`web: style Cabinet Forecourt inside the original CRT\` |
 | \`80f101d1592edbcfee9858a5d0faa560208a6405\` | \`web: make the original cabinet the game host\` |

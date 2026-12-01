@@ -72,7 +72,7 @@
         break;
       case "flag-set":
         if (!(typeof condition.flag === "string" && condition.flag.trim()) &&
-            !(typeof condition.flagId === "string" && condition.flagId.trim())) {
+          !(typeof condition.flagId === "string" && condition.flagId.trim())) {
           errors.push(prefix + ".flag or .flagId is required");
         }
         if (Object.prototype.hasOwnProperty.call(condition, "value") && typeof condition.value !== "boolean") {

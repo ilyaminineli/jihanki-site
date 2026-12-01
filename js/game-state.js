@@ -119,7 +119,7 @@
     }
 
     if (!state.flags || typeof state.flags !== "object" || Array.isArray(state.flags) ||
-        Object.values(state.flags).some((value) => typeof value !== "boolean")) {
+      Object.values(state.flags).some((value) => typeof value !== "boolean")) {
       errors.push("flags must be an object containing boolean values");
     }
 
@@ -135,7 +135,7 @@
         const stages = Array.isArray(quest.stages) ? quest.stages : (Array.isArray(quest.orderedStages) ? quest.orderedStages : (Array.isArray(quest.completionConditions) ? [{ id: "completion" }] : []));
         if (!["locked", "active", "ready", "complete"].includes(progress.status)) errors.push("questProgress has an invalid status");
         if (!Array.isArray(progress.completedStageIds) ||
-            progress.completedStageIds.some((id) => !stages.some((stage) => stage.id === id))) {
+          progress.completedStageIds.some((id) => !stages.some((stage) => stage.id === id))) {
           errors.push("questProgress has an invalid completedStageIds list");
         }
         if (typeof progress.rewardGranted !== "boolean") errors.push("questProgress.rewardGranted must be boolean");
@@ -152,9 +152,9 @@
       if (state.notebookEntries.length > NOTE_LIMIT) errors.push("notebookEntries exceeds the configured limit");
       for (const entry of state.notebookEntries) {
         if (!entry || typeof entry.id !== "string" || typeof entry.kind !== "string" ||
-            !TRUTH_LAYERS.includes(entry.truthLayer) || typeof entry.text !== "string" ||
-            !entry.text.trim() || entry.text.length > NOTE_TEXT_LIMIT ||
-            !Array.isArray(entry.sourceRecordIds) || typeof entry.createdAt !== "string") {
+          !TRUTH_LAYERS.includes(entry.truthLayer) || typeof entry.text !== "string" ||
+          !entry.text.trim() || entry.text.length > NOTE_TEXT_LIMIT ||
+          !Array.isArray(entry.sourceRecordIds) || typeof entry.createdAt !== "string") {
           errors.push("notebookEntries contains an invalid entry");
           break;
         }
@@ -162,7 +162,7 @@
     }
     if (Array.isArray(state.eventLog) && state.eventLog.length > EVENT_LIMIT) errors.push("eventLog exceeds the configured limit");
     if (!state.settings || typeof state.settings.reducedMotion !== "boolean" ||
-        Object.prototype.hasOwnProperty.call(state.settings, "muted")) {
+      Object.prototype.hasOwnProperty.call(state.settings, "muted")) {
       errors.push("settings must contain reducedMotion only; audio mute is shared with the cabinet");
     }
     return errors;

@@ -53,7 +53,7 @@
     if (!Array.isArray(objects)) errors.push("objects must be an array");
     if (!Array.isArray(quests)) errors.push("quests must be an array");
     if (world.archiveRecordIds != null && (!Array.isArray(world.archiveRecordIds) ||
-        world.archiveRecordIds.some((id) => typeof id !== "string" || !id.trim()))) {
+      world.archiveRecordIds.some((id) => typeof id !== "string" || !id.trim()))) {
       errors.push("world.archiveRecordIds must contain stable archive IDs");
     }
 
@@ -77,7 +77,7 @@
       if (!TRUTH_LAYERS.includes(scene.truthLayer)) errors.push(path + ".truthLayer is invalid");
       if (scene.exits != null && !Array.isArray(scene.exits)) errors.push(path + ".exits must be an array");
       if (scene.archiveRecordIds != null && (!Array.isArray(scene.archiveRecordIds) ||
-          scene.archiveRecordIds.some((id) => typeof id !== "string" || !id.trim()))) {
+        scene.archiveRecordIds.some((id) => typeof id !== "string" || !id.trim()))) {
         errors.push(path + ".archiveRecordIds must contain stable archive IDs");
       }
 
@@ -129,7 +129,7 @@
       if (typeof object.persistent !== "boolean") errors.push(path + ".persistent must be boolean");
       if (object.useTargets != null && !Array.isArray(object.useTargets)) errors.push(path + ".useTargets must be an array");
       if (object.availableSceneIds != null && (!Array.isArray(object.availableSceneIds) ||
-          object.availableSceneIds.some((id) => !sceneIds.has(id)))) {
+        object.availableSceneIds.some((id) => !sceneIds.has(id)))) {
         errors.push(path + ".availableSceneIds contains an unknown scene");
       }
     }
@@ -249,7 +249,7 @@
       try { storage = root.localStorage; } catch (_) { storage = null; }
     }
     if (!storage || typeof storage.getItem !== "function" ||
-        typeof storage.setItem !== "function" || typeof storage.removeItem !== "function") {
+      typeof storage.setItem !== "function" || typeof storage.removeItem !== "function") {
       storage = saveApi.createMemoryStorage();
       storageAvailable = false;
     }

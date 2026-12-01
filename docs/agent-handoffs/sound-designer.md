@@ -29,7 +29,7 @@ The soundscape definition remains declarative; the live runtime calls the shared
 This final round changes only Sound Designer-owned files:
 
 | Path | Purpose |
-|---|---|
+| --- | --- |
 | `data/game-soundscape.json` | Corrected actual host bindings, cue conditions, physical selector identities, scene profiles, source references and layout-reference status |
 | `docs/CABINET_FORECOURT_SOUND_DESIGN.md` | Final source audit, audio contract, provenance, accessibility limits, verification boundary and owner handoff |
 | `docs/agent-handoffs/sound-designer.md` | This final-round persistent role handoff |

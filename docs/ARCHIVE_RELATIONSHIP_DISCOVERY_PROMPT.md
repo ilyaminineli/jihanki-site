@@ -38,7 +38,7 @@ Search for alternate names, transliterations, Japanese spellings, aliases, dates
 For every candidate connection, state:
 
 | Field | Required content |
-|---|---|
+| --- | --- |
 | Source | New or existing archive ID |
 | Target | Existing archive/document/location ID |
 | Relationship | A concise, typed description of how they are connected |

@@ -85,11 +85,11 @@ No source archive record, source media, original selector markup, archive transa
 ### Additional eight-button bank — designed, not yet implemented
 
 The new physical bank is separate from the original eight archive selectors:
+
 - Forecourt: button_1 FACE; button_2 PHOTO/photo-02; button_3 LISTEN; button_4 SEAM; button_5 WAIT; button_6 STATUS; button_7 POCKET; button_8 NOTEBOOK.
 - Return Channel: button_1 RELAY; button_2 PIPE; button_3 USE SLIP; button_4 COOLING; button_5 COMPARE; button_6 WAIT; button_7 POCKET; button_8 NOTEBOOK.
 
 The functions reuse existing scene hotspots and panels. The physical buttons are inactive outside game mode. The current source does not render them yet, so implementation and tests remain Web/QA work.
-
 
 - **PHOTO → `photo-02` → FOLLOW RETURN TRACE** changes only the existing CRT contents.
 - Original archive selectors remain live during game mode. The existing machine handler opens the requested category.

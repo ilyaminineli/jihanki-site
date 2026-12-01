@@ -1,10 +1,11 @@
 # JIHANKI — Art Game Design Bible
+
 ## The Vending Machine Is the World
 
 **Version:** 1.0  
 **Date:** 2026-12-01  
 **Status:** Foundational creative and production document  
-**Repository:** https://github.com/ilyaminineli/jihanki-site  
+**Repository:** <https://github.com/ilyaminineli/jihanki-site>  
 **Prepared for:** Creative direction, game design, engineering, art, sound, writing, research and collaborators
 
 ---
@@ -66,7 +67,7 @@ The player's central activity is **attentive exploration**. There is no need to 
 The repository already includes a substantial, functioning archive and interface. This section is based on inspection of the repository's README, data documentation and selected JavaScript modules.
 
 | Existing component | Current role | Game-design opportunity |
-|---|---|---|
+| --- | --- | --- |
 | `index.html`, cabinet art and hit areas | Canonical player-facing machine application and persistent cabinet shell | Sole host environment and central control surface for archive and all gameplay; game views render within the CRT/cabinet |
 | `data/archive.js` | Stable visitor-facing catalogue | Source records and discoverable memory entities |
 | `data/documents.json` | Long-form documents, dossiers, claims and citations | Inspectable texts, narrative fragments, evidence and quest content |
@@ -208,6 +209,7 @@ References are grouped by what they teach. The purpose is to extract design meth
 The official Steam description presents freely explorable dream worlds and collectible effects without a conventional explanatory story. This is relevant to JIHANKI's ability to make exploration itself meaningful.
 
 **Extract:**
+
 - Give each region a distinct internal visual and spatial rule.
 - Allow players to enter spaces without immediately knowing their purpose.
 - Use a hub or threshold network to create a readable macro-structure.
@@ -217,7 +219,7 @@ The official Steam description presents freely explorable dream worlds and colle
 
 **Do not copy:** character designs, specific dream locations, effects, creatures, maps, sound or plot details. JIHANKI's spaces should derive from its own archive, field material and machine ontology.
 
-Reference: https://store.steampowered.com/app/650700/Yume_Nikki/
+Reference: <https://store.steampowered.com/app/650700/Yume_Nikki/>
 
 #### LSD: Dream Emulator — Osamu Sato (1998)
 
@@ -226,6 +228,7 @@ Reference: https://store.steampowered.com/app/650700/Yume_Nikki/
 In a substantial interview, Sato describes his multimedia-art background, his desire to use the PlayStation as an artistic medium, and the use of dream-diary material as raw material for a world that keeps transforming. He explicitly discusses wanting a game that allows exploration and world transitions without conventional failure barriers.
 
 **Extract:**
+
 - Let collision, proximity, attention or environmental events create transitions.
 - Build spaces from strong visual associations rather than realistic geography alone.
 - Treat sound, image and interaction as equal materials.
@@ -234,7 +237,7 @@ In a substantial interview, Sato describes his multimedia-art background, his de
 
 **Do not copy:** exact transition tables, imagery, soundtrack, textures or visual identity.
 
-Reference: https://daily.redbullmusicacademy.com/2017/11/osamu-sato-interview/
+Reference: <https://daily.redbullmusicacademy.com/2017/11/osamu-sato-interview/>
 
 #### Eastern Mind: The Lost Souls of Tong-Nou — Osamu Sato (1994)
 
@@ -242,19 +245,20 @@ Reference: https://daily.redbullmusicacademy.com/2017/11/osamu-sato-interview/
 
 Use this as a reference for how an interactive artwork can create a complete symbolic vocabulary. Its relevance is structural and expressive, not an instruction to imitate its imagery.
 
-Reference and creator interview: https://daily.redbullmusicacademy.com/2017/11/osamu-sato-interview/
+Reference and creator interview: <https://daily.redbullmusicacademy.com/2017/11/osamu-sato-interview/>
 
 #### Déraciné — Japan Studio / FromSoftware (2018)
 
 **Study for:** quiet supernatural presence, an enclosed location, frozen or shifted time, object-led mystery and narrative revealed through exploration.
 
 **Extract:**
+
 - Make the player feel present in a place whose inhabitants have their own lives.
 - Use objects and spatial clues to make the past legible.
 - Keep narrative delivery restrained.
 - Let the player become an observer and participant rather than a conventional hero.
 
-Reference: https://blog.playstation.com/2018/06/11/deracine-japan-studio-x-fromsoftwares-ps-vr-debut/
+Reference: <https://blog.playstation.com/2018/06/11/deracine-japan-studio-x-fromsoftwares-ps-vr-debut/>
 
 ### 3.2 Exploration, place and indirect narrative
 
@@ -265,13 +269,14 @@ Reference: https://blog.playstation.com/2018/06/11/deracine-japan-studio-x-froms
 A developer-focused account of the game's design discusses planning for players to take the opposite of the obvious route and still find satisfying pacing. For JIHANKI, the main path should not be the only path that yields meaningful content.
 
 **Extract:**
+
 - Reward detours with small discoveries.
 - Make landmarks visually distinct.
 - Support short play sessions without making them feel incomplete.
 - Let optional activities reinforce the place rather than distract from it.
 - Tune navigation for wandering, not speedrunning.
 
-Reference: https://blog.playstation.com/2021/08/05/crafting-a-tiny-open-world-a-look-behind-the-scenes-at-the-creation-of-a-short-hike/
+Reference: <https://blog.playstation.com/2021/08/05/crafting-a-tiny-open-world-a-look-behind-the-scenes-at-the-creation-of-a-short-hike/>
 
 #### Proteus — Ed Key and David Kanaga (2013)
 
@@ -280,24 +285,26 @@ Reference: https://blog.playstation.com/2021/08/05/crafting-a-tiny-open-world-a-
 A peer-reviewed article examines Proteus's procedural ambient soundtrack as central to wandering through an environment without conventional goals.
 
 **Extract:**
+
 - Let sound change with position, season, proximity and player action.
 - Use sound as a navigational and interpretive clue.
 - Treat silence as a designed state.
 - Make sound discovery meaningful even when it does not unlock a conventional reward.
 
-Reference: https://doi.org/10.1525/jsmg.2020.1.3.35
+Reference: <https://doi.org/10.1525/jsmg.2020.1.3.35>
 
 #### Kentucky Route Zero — Cardboard Computer (2013–2020)
 
 **Study for:** magical realism, roads as narrative structure, episodic spaces, strange infrastructure and communities on the margins.
 
 **Extract:**
+
 - Let travel connect stories rather than simply move the player between objectives.
 - Build a sense of place through local detail and recurring motifs.
 - Let infrastructure carry emotional and social meaning.
 - Use interludes and small self-contained episodes.
 
-Reference: https://kentuckyroutezero.com/
+Reference: <https://kentuckyroutezero.com/>
 
 #### Environmental storytelling — Harvey Smith and Matthias Worch, GDC 2010
 
@@ -305,7 +312,7 @@ Reference: https://kentuckyroutezero.com/
 
 The lecture's central premise is to make the environment itself a narrative device. It covers spaces that invite players to infer what happened, using props, scripted events, textures, lighting and dynamic environmental reactions.
 
-Reference: https://www.gdcvault.com/play/1012647/What-Happened-Here-Environmental
+Reference: <https://www.gdcvault.com/play/1012647/What-Happened-Here-Environmental>
 
 #### What Remains of Edith Finch — Giant Sparrow (2017)
 
@@ -313,13 +320,13 @@ Reference: https://www.gdcvault.com/play/1012647/What-Happened-Here-Environmenta
 
 Use it to study how a player's movement and interaction can become part of the telling, rather than placing all narrative in text.
 
-Reference: https://www.giantsparrow.com/games/finch/
+Reference: <https://www.giantsparrow.com/games/finch/>
 
 ### 3.3 Japanese aesthetics: use as design questions, not decoration
 
 The Stanford Encyclopedia of Philosophy surveys historically significant concepts in Japanese aesthetics. They are not universal rules followed by all Japanese people, and should not be flattened into an art-style checklist. The tradition is historically diverse and these concepts have changed over time.
 
-Reference: https://plato.stanford.edu/entries/japanese-aesthetics/
+Reference: <https://plato.stanford.edu/entries/japanese-aesthetics/>
 
 #### Mono no aware — 物の哀れ
 
@@ -328,6 +335,7 @@ An awareness of the poignancy of things and their transience.
 **Design translation:** records can be precious because they are specific, incomplete, dated and impossible to reproduce. A fading seasonal state or an empty place can matter as much as a dramatic event.
 
 Potential mechanics:
+
 - time-stamped traces;
 - seasonal archive layers;
 - objects with finite or changing states, without punitive loss;
@@ -341,6 +349,7 @@ Traditions associated with austere, subdued beauty and the patina of age.
 **Design translation:** wear, repair, residue, weathering, imperfect maintenance and practical objects can carry visual and emotional value.
 
 Potential mechanics:
+
 - repair an old mechanism without making it pristine;
 - compare a location's current and earlier state;
 - inspect material surfaces and traces of use;
@@ -353,6 +362,7 @@ Mysterious depth or profundity that is not fully disclosed.
 **Design translation:** show enough to establish a meaningful presence, but leave room for imagination. Mystery should be structured: clues echo one another, while the full explanation may remain open.
 
 Potential mechanics:
+
 - sound from beyond a visible threshold;
 - a room whose geometry is only partly shown;
 - recurring symbols in different contexts;
@@ -376,6 +386,7 @@ A concept discussed in relation to cutting, discontinuity and expressive breaks,
 Research the real-world context before designing fictional vending-machine rituals. Japanese vending machines are not merely an exotic prop: they are ordinary infrastructure embedded in everyday life, retail, transport, convenience, tourism and local environments. Their variety is material, commercial and historical.
 
 For research, prioritize:
+
 - Japan Vending System Manufacturers Association and related industry sources for market, machine type and operational context;
 - local government and tourism sources for placement, regional use and special machines;
 - field photography and firsthand observation for signage, wear, weather protection, payment hardware, stock display and surrounding architecture;
@@ -384,9 +395,10 @@ For research, prioritize:
 **Design requirement:** distinguish documented real-world vending-machine behaviour from fictional machine rules. A maintenance hatch is not a magical portal in documentary mode; it may become one in a clearly fictional game layer.
 
 Research starting points:
-- Japan Vending System Manufacturers Association: https://www.jvma.or.jp/
-- Japan National Tourism Organization: https://www.japan.travel/en/
-- Stanford Encyclopedia of Philosophy, Japanese aesthetics: https://plato.stanford.edu/entries/japanese-aesthetics/
+
+- Japan Vending System Manufacturers Association: <https://www.jvma.or.jp/>
+- Japan National Tourism Organization: <https://www.japan.travel/en/>
+- Stanford Encyclopedia of Philosophy, Japanese aesthetics: <https://plato.stanford.edu/entries/japanese-aesthetics/>
 
 Do not treat a single machine, region or tourist experience as representative of all Japan.
 
@@ -448,7 +460,7 @@ Keep the loop flexible. Not every excursion needs all eight steps.
 ### 5.1 Primary verbs
 
 | Verb | Player action | Typical affordance | Feedback |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Inspect | Focus an object or environmental detail | Highlight, close-up, context text | Label, sound, detail view |
 | Listen | Attend to ambient or focused sound | Listening point, directional cue, audio object | New layer, signal, recognition |
 | Move | Traverse a scene | Path, doorway, route, map link | Spatial transition |
@@ -522,7 +534,7 @@ A quest should not simply be “collect five things.” It should create a meani
 ### 7.2 Quest families
 
 | Family | Structure | Example activity | Expected reward |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Field observation | Notice a specific detail in a place | Find a repeated symbol across three locations | Field impression, route clue |
 | Memory trace | Visit records in a meaningful sequence | Compare before / during / after material | Trace object, new annotation |
 | Machine operation | Understand and operate a subsystem | Restore a jammed receipt mechanism | New service function |
@@ -574,6 +586,7 @@ A quest definition should contain:
 **Candidate existing source records:** `photo-127`, `daily-2026-08-03`, `photo-173`, matching the existing curated trace module's source ID list. This is a promising seed because the prototype already encodes a relationship among these records.
 
 **Stages:**
+
 1. Encounter the first photograph and inspect its location/context.
 2. Find the dated visit record.
 3. Encounter the later photograph.
@@ -594,6 +607,7 @@ A quest definition should contain:
 **Premise:** a receipt appears in the tray despite no completed transaction. It contains a time, a partial machine code and a location reference that is not visible on the map.
 
 **Stages:**
+
 1. Notice the receipt after a normal cabinet interaction.
 2. Inspect its code in the receipt viewer.
 3. Find the matching code in a maintenance log.
@@ -614,6 +628,7 @@ A quest definition should contain:
 **Premise:** the ambient sound around a machine changes after the player discovers several weather-related recordings.
 
 **Stages:**
+
 1. Find or listen to one field recording.
 2. Identify a recurring texture in a second recording.
 3. Return to a matching outdoor scene.
@@ -634,6 +649,7 @@ A quest definition should contain:
 **Premise:** the service terminal shows an inconsistent status across inventory, power and rotation logs.
 
 **Stages:**
+
 1. Discover a service hint in an ordinary machine message.
 2. Inspect the inventory system.
 3. Compare with the system log and rotation state.
@@ -753,6 +769,7 @@ This classification should be available in authoring metadata and, where relevan
 Machine language is concise, procedural and occasionally strange. Environmental writing is specific and concrete. Longer documents retain their own authored voice. Avoid a uniform “mysterious Japanese” voice.
 
 Prefer:
+
 - specific nouns over vague poetic abstractions;
 - concise status messages;
 - observed details over generalized atmosphere;
@@ -775,6 +792,7 @@ Fictional characters can appear as traces, notes, silhouettes, operator messages
 The visual identity should grow from the material contrast between ordinary infrastructure and improbable inner space. It should feel observed, collected and designed—not a stock retro-futurist theme.
 
 Useful material vocabulary:
+
 - painted metal, sun-faded plastics, acrylic display panels;
 - printed labels, paper slips, receipts and adhesive residue;
 - fluorescent lighting, CRT-like display behaviour and small LEDs;
@@ -808,6 +826,7 @@ Use real Japanese text only when it belongs to the object, place or authored set
 ### 11.5 Art production checklist
 
 For every scene, define:
+
 - scene intent and emotional tone;
 - documentary/interpretive/fictional classification;
 - location and time context;
@@ -838,6 +857,7 @@ Sound is not a decorative background layer. It is one of the game's world system
 ### 12.2 Layered soundscape
 
 Each scene can define:
+
 - base ambience;
 - positional or proximity layers;
 - event-triggered sounds;
@@ -877,6 +897,7 @@ The repository contains substantial audio in `media/sound/`, including JIHANKI S
 Use time-of-day, weather, season and visit history to create changes, but do not punish players for missing a real-world time window. A browser game must work across time zones and irregular play schedules.
 
 Recommended model:
+
 - a stable authored world clock or scene-state cycle;
 - optional local-time ambience variation, never a hard gate for essential progression;
 - seasonal variants selected through authored state, not only the user's real calendar;
@@ -886,6 +907,7 @@ Recommended model:
 ### 13.2 Machine behavior
 
 The machine can respond to:
+
 - first visit;
 - repeated visits;
 - the current region;
@@ -901,6 +923,7 @@ Do not let random selection hide critical content. Randomness may select among c
 ### 13.3 Anomalies
 
 An anomaly is a deliberate deviation from an established rule. It should have:
+
 - a trigger condition;
 - an eligible scene/state;
 - rarity and cooldown;
@@ -918,6 +941,7 @@ Avoid relying on uncontrolled random popups. The existing low-probability anomal
 JIHANKI need not have a large cast. Presence can be conveyed by use, maintenance, absence and traces.
 
 Possible forms:
+
 - an operator's handwritten maintenance note;
 - a regular visitor's repeated pattern, represented only with consent or as explicit fiction;
 - a voice heard from a recording device;
@@ -951,6 +975,7 @@ The items below are **view types or states inside one persistent JIHANKI applica
 ### 15.2 Interaction model
 
 Prefer a consistent inspect/use model:
+
 1. The player moves focus or pointer to an interactable.
 2. A subtle focus state identifies it.
 3. A short label or affordance appears.
@@ -1004,6 +1029,7 @@ The existing project is a browser application with modular JavaScript, structure
 After the vertical slice, evaluate whether a scene renderer such as Phaser or PixiJS is justified. Choose a library based on an explicit technical spike, not preference alone.
 
 Potential technology candidates:
+
 - **Existing DOM/CSS + Canvas:** best for retaining current interface and building focused room scenes.
 - **Phaser:** useful if the project requires a mature 2D game loop, scene manager, input and camera systems.
 - **PixiJS:** useful for a custom 2D renderer and layered visual composition when physics/gameplay needs are light.
@@ -1162,6 +1188,7 @@ Example:
 ```
 
 Requirements:
+
 - autosave at safe state boundaries;
 - manual export/import of save data;
 - clear/reset with confirmation;
@@ -1249,6 +1276,7 @@ One person may hold multiple roles, but responsibilities should be explicit.
 ### 17.4 Review gates
 
 No content should ship without:
+
 - source and rights check;
 - documentary/interpretive/fictional classification;
 - working implementation and recovery path;
@@ -1267,6 +1295,7 @@ No content should ship without:
 **Goal:** establish the content and technical baseline.
 
 Tasks:
+
 - inventory current scenes/views and interaction states;
 - audit archive records, place metadata and typed relationships;
 - map existing media to candidate scenes;
@@ -1282,6 +1311,7 @@ Tasks:
 **Goal:** prove the basic game loop in one polished, small area.
 
 Scope:
+
 - playable Cabinet Forecourt presented inside the existing JIHANKI cabinet application;
 - persistent original cabinet shell with game-world content rendered within the existing CRT/screen area;
 - inspection and interaction focus;
@@ -1300,6 +1330,7 @@ Scope:
 **Goal:** build a small connected world.
 
 Scope:
+
 - world/scene graph;
 - scene exits and conditions;
 - inventory and object inspection;
@@ -1316,6 +1347,7 @@ Scope:
 **Goal:** make the existing archive a playable substrate.
 
 Scope:
+
 - link game scenes to archive records;
 - record inspection and comparison;
 - evidence-aware memory trails;
@@ -1330,6 +1362,7 @@ Scope:
 **Goal:** make listening and environmental response part of exploration.
 
 Scope:
+
 - layered soundscapes;
 - sound motifs and signal conditions;
 - day/season variants that do not hard-gate essential content;
@@ -1344,6 +1377,7 @@ Scope:
 **Goal:** grow the world while maintaining coherence.
 
 Scope:
+
 - additional regions and memory rooms;
 - more quest families;
 - optional characters and social traces;
@@ -1374,30 +1408,35 @@ Scope:
 Evaluate the game against the following questions:
 
 ### Creative coherence
+
 - Does the vending-machine metaphor shape actual interactions, not just the visual theme?
 - Do the archive and fictional layers complement rather than confuse one another?
 - Are the spaces specific to JIHANKI?
 - Is mystery supported by recognizable patterns?
 
 ### Game design
+
 - Does the player have a meaningful reason to inspect, listen, compare or return?
 - Are quests discoverable, fair and optional where intended?
 - Do rewards change understanding, access or perception?
 - Does the game work in short sessions?
 
 ### Content and research
+
 - Are real-world claims supported by sources?
 - Are uncertainty and interpretation labeled?
 - Are Japanese language and cultural references handled carefully?
 - Are all media rights and consent questions resolved?
 
 ### Engineering
+
 - Is game progression separate from archive browsing and machine transactions?
 - Are state changes deterministic and testable?
 - Can saves recover from corruption and migrate safely?
 - Does the game remain usable on mobile and low-power devices?
 
 ### Emotional experience
+
 - Does the game make the player curious rather than simply confused?
 - Are moments of quiet intentional?
 - Do small discoveries feel valuable?
@@ -1408,7 +1447,7 @@ Evaluate the game against the following questions:
 ## 20. Risks and mitigations
 
 | Risk | Why it matters | Mitigation |
-|---|---|---|
+| --- | --- | --- |
 | “Japanese aesthetic” becomes cliché | Weakens specificity and cultural credibility | Use primary research, real locations/materials, contextual language review and explicit anti-cliché review |
 | The archive is gamified without transformation | The site remains a catalogue with quest labels | Make spatial navigation, object affordances and world reactions central |
 | Documentary and fiction blur | Misrepresents real people, places or events | Mandatory truth-layer metadata and provenance display |
@@ -1462,30 +1501,30 @@ The list below is a starting bibliography, not a claim that every reference has 
 
 ### Games and creator material
 
-- Kikiyama, *Yume Nikki*. Official Steam listing: https://store.steampowered.com/app/650700/Yume_Nikki/
-- Osamu Sato, *LSD: Dream Emulator* and *Eastern Mind*. Red Bull Music Academy interview: https://daily.redbullmusicacademy.com/2017/11/osamu-sato-interview/
-- PlayStation Blog, “Déraciné: Japan Studio x FromSoftware's PS VR Debut”: https://blog.playstation.com/2018/06/11/deracine-japan-studio-x-fromsoftwares-ps-vr-debut/
-- Adam Robinson-Yu, *A Short Hike*, development discussion: https://blog.playstation.com/2021/08/05/crafting-a-tiny-open-world-a-look-behind-the-scenes-at-the-creation-of-a-short-hike/
-- Cardboard Computer, *Kentucky Route Zero*: https://kentuckyroutezero.com/
-- Giant Sparrow, *What Remains of Edith Finch*: https://www.giantsparrow.com/games/finch/
-- Ed Key and David Kanaga, *Proteus*; academic discussion of its soundscape: https://doi.org/10.1525/jsmg.2020.1.3.35
+- Kikiyama, *Yume Nikki*. Official Steam listing: <https://store.steampowered.com/app/650700/Yume_Nikki/>
+- Osamu Sato, *LSD: Dream Emulator* and *Eastern Mind*. Red Bull Music Academy interview: <https://daily.redbullmusicacademy.com/2017/11/osamu-sato-interview/>
+- PlayStation Blog, “Déraciné: Japan Studio x FromSoftware's PS VR Debut”: <https://blog.playstation.com/2018/06/11/deracine-japan-studio-x-fromsoftwares-ps-vr-debut/>
+- Adam Robinson-Yu, *A Short Hike*, development discussion: <https://blog.playstation.com/2021/08/05/crafting-a-tiny-open-world-a-look-behind-the-scenes-at-the-creation-of-a-short-hike/>
+- Cardboard Computer, *Kentucky Route Zero*: <https://kentuckyroutezero.com/>
+- Giant Sparrow, *What Remains of Edith Finch*: <https://www.giantsparrow.com/games/finch/>
+- Ed Key and David Kanaga, *Proteus*; academic discussion of its soundscape: <https://doi.org/10.1525/jsmg.2020.1.3.35>
 
 ### Game design and environmental storytelling
 
-- Harvey Smith and Matthias Worch, “What Happened Here? Environmental Storytelling,” GDC 2010: https://www.gdcvault.com/play/1012647/What-Happened-Here-Environmental
-- Matthias Worch, lecture context and notes: https://www.worch.com/2010/03/11/gdc-2010/
+- Harvey Smith and Matthias Worch, “What Happened Here? Environmental Storytelling,” GDC 2010: <https://www.gdcvault.com/play/1012647/What-Happened-Here-Environmental>
+- Matthias Worch, lecture context and notes: <https://www.worch.com/2010/03/11/gdc-2010/>
 
 ### Japanese aesthetics and cultural research
 
-- Graham Parkes, “Japanese Aesthetics,” Stanford Encyclopedia of Philosophy: https://plato.stanford.edu/entries/japanese-aesthetics/
-- Japan Vending System Manufacturers Association: https://www.jvma.or.jp/
-- Japan National Tourism Organization: https://www.japan.travel/en/
+- Graham Parkes, “Japanese Aesthetics,” Stanford Encyclopedia of Philosophy: <https://plato.stanford.edu/entries/japanese-aesthetics/>
+- Japan Vending System Manufacturers Association: <https://www.jvma.or.jp/>
+- Japan National Tourism Organization: <https://www.japan.travel/en/>
 
 ### Project-specific primary sources
 
-- JIHANKI repository: https://github.com/ilyaminineli/jihanki-site
-- JIHANKI deployed archive: https://ilyaminineli.github.io/jihanki-site/
-- SAIKONEON: https://saikoneon.com/
+- JIHANKI repository: <https://github.com/ilyaminineli/jihanki-site>
+- JIHANKI deployed archive: <https://ilyaminineli.github.io/jihanki-site/>
+- SAIKONEON: <https://saikoneon.com/>
 
 ---
 

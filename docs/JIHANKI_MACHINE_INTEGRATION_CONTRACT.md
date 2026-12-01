@@ -20,6 +20,7 @@ This is an application and interaction requirement, not merely a metaphor or vis
 The canonical player-facing application remains the existing JIHANKI page, currently `index.html`.
 
 Permitted implementation structure:
+
 - separate JavaScript modules for game state, conditions, save/load, quests and object logic;
 - separate JSON/structured definitions for scenes, objects, quests and soundscape;
 - schemas, validators, unit tests and integration adapters;
@@ -42,6 +43,7 @@ The original cabinet artwork, body, proportions, selectors and physical control 
 ### CRT / screen
 
 The existing CRT and its content area host the changing presentation of the machine-world, including:
+
 - ordinary archive views;
 - game-world views and internal machine spaces;
 - archive records and media;
@@ -70,6 +72,7 @@ The game may have its own progression state, inventory and quest data. Those mus
 ## 4. Explicitly forbidden player-facing architecture
 
 Do not create or use:
+
 - `game.html` as the playable game destination;
 - a separate game homepage or start page;
 - a full-page `.game-shell` or equivalent replacement for the cabinet;
@@ -99,6 +102,7 @@ The world may depict a roadside forecourt, a tunnel, a memory room, a service ch
 ## 6. Existing architecture and integration
 
 Before implementation, inspect and preserve the responsibilities of:
+
 - `index.html`;
 - `js/machine.js`;
 - `js/interaction-model.js`;
@@ -161,6 +165,7 @@ Do not repeat the previous separate-page architecture merely because it already 
 This contract makes the project owner's machine-hosting decision explicit across the documentation set.
 
 For this architectural question, use the following precedence:
+
 1. the project owner's latest explicit instruction;
 2. this Machine-Hosted Gameplay Integration Contract;
 3. the confirmed machine-world decisions in `ART_GAME_DIRECTION.md` and `MACHINE_WORLD_MODEL.md`;

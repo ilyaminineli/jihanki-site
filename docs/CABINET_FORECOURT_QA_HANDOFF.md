@@ -97,6 +97,7 @@ The shared mute control prevents new cues and mutes the loop, but does not stop 
 No local checkout or local `git status` was available. The remote repository was inspected and updated through the GitHub file/commit integration.
 
 No:
+
 - real desktop browser screenshot/session;
 - narrow mobile viewport or physical touch-device test;
 - screen-reader or keyboard-device session;
@@ -109,6 +110,7 @@ The owner playtest guide contains the steps. These tests remain pending; automat
 ## 6. Owner playtest package
 
 Start from the tested branch and local static server:
+
 - `git checkout docs/art-game-direction-and-milestones`
 - `git pull`
 - `python -m http.server 8000` from the repository root (Windows alternative: `py -m http.server 8000`)
@@ -118,6 +120,7 @@ Start from the tested branch and local static server:
 Reset only game state using the in-CRT SAVE / STATUS → RESET GAME SAVE control. The three game-only storage keys are `jihanki.game-engine.save.v1`, `jihanki.game-engine.backup.v1` and `jihanki.game-engine.recovery.v1`. Never use `localStorage.clear()` or broad Clear Site Data.
 
 Prioritize:
+
 1. first entry while the original cabinet remains visible;
 2. button bank labels/positions in Forecourt and Return Channel;
 3. pointer, touch, keyboard focus and screen-reader names;

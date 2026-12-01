@@ -23,6 +23,7 @@ A shared vocabulary for project discussions, visitor-facing copy and implementat
 ## Copy guidance
 
 Prefer:
+
 - “Follow a connection to another fragment.”
 - “Save this item to your collection.”
 - “Retrace the records you have opened.”
@@ -31,12 +32,12 @@ Prefer:
 - “The place has not been identified.”
 
 Avoid:
+
 - “Begin your quest” unless there is a real quest;
 - “Complete the archive” or “collect them all” as the default objective;
 - “Your route” when referring to a click history;
 - “The machine remembers you” unless the relevant state is actually stored and its persistence is explained;
 - “Discover the hidden truth” where the material offers no such answer.
-
 
 ## Liminal art-game language
 
@@ -49,7 +50,6 @@ Avoid:
 | **Drift** | Open-ended movement through the archive without a compulsory destination. | The visitor must retain orientation and a way back. |
 | **Machine state** | A defined condition of the machine or interface that can respond to visitor actions or archive conditions. | Document triggers, persistence and reset behaviour. |
 | **Dream chart / visitor path** | A visual record of the actual fragments encountered by one visitor. | It is not a psychological diagnosis, a score or a geographical route. |
-
 
 ## Confirmed machine-world model
 

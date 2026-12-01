@@ -182,18 +182,22 @@ These limitations are not represented as successful browser or device verificati
 ## 9. Cross-role handoff
 
 **Web Developer**
+
 - Preserve the single `JIHANKI_AUDIO` owner, selector cues, accepted-coin cue, game HOME cue and separate game/archive pickup sequences.
 - Consider the non-blocking `machine-operated` button cue gap described in Section 7.
 - Use `css/layout/jihanki_layout.css` only as a geometry reference; the file is not currently loaded and does not itself define DOM control identities or working scale rules.
 
 **Systems Engineer**
+
 - Keep the engine audio-agnostic. The host may consume its accepted result/event, but the engine must not own or instantiate audio.
 - If Carbon Slip provenance expands beyond `pickup-tray`, expose the originating hotspot/action to the host rather than broadening the sound trigger by object ID alone.
 
 **Game Designer**
+
 - Keep the selector categories, COIN archive-credit role, HOME return and MEMORY / PICK UP semantics stable. No new cue is needed for quest completion or the written Listen clue.
 
 **QA Engineer**
+
 - Keep `tests/soundscape-handoff.test.mjs` aligned with the real shared audio owner and stable source IDs.
 - Add/retain a browser check for one shared loop, selector feedback, accepted/rejected COIN, HOME, first Carbon Slip pickup, repeat pickup, archive purchase sequence, mute persistence and sound-off progression.
 

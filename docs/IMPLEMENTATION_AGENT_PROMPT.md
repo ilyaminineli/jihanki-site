@@ -1,4 +1,5 @@
 # JIHANKI — Lead Implementation Agent Prompt
+
 ## Build the Liminal Art Game: The Vending Machine Is the World
 
 You are the lead implementation agent and integration owner for JIHANKI, a browser-based, single-player liminal art game developed from the existing JIHANKI interactive memory archive.
@@ -9,7 +10,7 @@ Your task is to transform the existing project into a playable art game while pr
 
 ## 1. Repository and working branch
 
-Repository: https://github.com/ilyaminineli/jihanki-site
+Repository: <https://github.com/ilyaminineli/jihanki-site>
 
 **Work on the existing branch:**
 `docs/art-game-direction-and-milestones`
@@ -19,6 +20,7 @@ This is the project owner's selected working branch for the current art-game dev
 The branch currently contains planning documents and an open draft PR #18. Keep the current branch and PR coherent. Do not merge or deploy without explicit owner approval.
 
 Before editing:
+
 1. Confirm current branch and HEAD commit.
 2. Inspect the working tree for existing changes.
 3. Fetch and inspect the latest branch state.
@@ -46,6 +48,7 @@ Read these documents in full before implementation:
 The Art Game Design Bible is the primary production specification. The other project documents clarify subsequent decisions and repository-specific constraints.
 
 Decision precedence:
+
 - The project owner's explicit instructions in the current task and later direct decisions.
 - Confirmed decisions in the latest project direction documents.
 - Durable principles in the Bible.
@@ -67,6 +70,7 @@ JIHANKI is a liminal art game built from material gathered during a real journey
 The machine's internal rules should be coherent even when its purpose is unexplained.
 
 Core principles:
+
 - Curiosity and attentive exploration over winning, scores or compulsory completion.
 - Dreamlike navigation, but authored meaningful relationships rather than arbitrary randomness.
 - The documentary archive remains the real substrate. Fiction may frame or transform presentation, never falsify provenance.
@@ -99,6 +103,7 @@ Do not attempt to implement the entire Bible in one pass. The first implementati
 ### Phase 0 — Repository and design audit
 
 Inspect the actual repository before proposing a new architecture. Establish:
+
 - current branch, commit and working-tree state;
 - application entry points and script/module loading order;
 - archive schema and stable record IDs;
@@ -113,6 +118,7 @@ Inspect the actual repository before proposing a new architecture. Establish:
 - existing tests and developer commands.
 
 Produce a concise audit with:
+
 1. Existing feature inventory.
 2. Current architecture and script dependency map.
 3. Storage-key and migration risk register.
@@ -130,6 +136,7 @@ The Bible's default first vertical slice is **Cabinet Forecourt**. Do not silent
 Build one small, polished, playable area that proves the machine-world thesis.
 
 Required scope:
+
 - recognizable cabinet / forecourt starting environment;
 - consistent inspect/focus interaction model;
 - at least one transition into a second internal or adjacent space;
@@ -155,6 +162,7 @@ Do not build a large map, many rooms, a complete quest catalogue or extensive fi
 Preserve the existing application as the host. Do not immediately migrate to Phaser, PixiJS, a 3D engine or another framework.
 
 First prove a constrained 2D/2.5D or DOM/CSS/Canvas vertical slice using the current stack. Any renderer migration requires an actual technical spike and ADR comparing:
+
 - intended camera and spatial interaction;
 - mobile performance and bundle cost;
 - keyboard, touch and accessibility support;
@@ -163,6 +171,7 @@ First prove a constrained 2D/2.5D or DOM/CSS/Canvas vertical slice using the cur
 - long-term maintenance complexity.
 
 Keep responsibilities separate:
+
 - Archive data remains canonical and independent from game progression.
 - Existing `js/interaction-model.js` remains responsible for cabinet views and transaction lifecycle; it is not the universal game-state engine.
 - Game state is serializable, deterministic, versioned and browser-local initially.
@@ -184,6 +193,7 @@ Use deterministic events and conditions. Randomness may select optional ambience
 Use the Bible's verbs as the starting vocabulary: inspect, listen, move, collect, use, compare, operate, record and wait. The first slice should demonstrate only a coherent subset.
 
 Game components should reinforce the machine-world:
+
 - scenes and rooms are internal regions or presentations of archive clusters;
 - distinguish archive records, game objects and interpretive artifacts;
 - quests are meaningful invitations to notice, connect, test, interpret or change something;
@@ -201,6 +211,7 @@ Do not implement combat, health, lives, XP, leaderboards, grind-based crafting o
 ## 7. Documentary integrity, content rights and truth layers
 
 Every game content item must be classified:
+
 - `documentary`: supported by source media, testimony, archive records or citations;
 - `interpretive`: an attributed reading or hypothesis based on material;
 - `fictional`: authored game content.
@@ -208,6 +219,7 @@ Every game content item must be classified:
 Keep provenance attached to source records. Link scenes and objects to archive IDs; do not copy source content into game definitions.
 
 Do not:
+
 - invent dates, places, people, events or factual relationships;
 - turn real archive participants into fictional characters or quest-givers without explicit consent;
 - treat shared geography alone as proof of a relationship;
@@ -225,6 +237,7 @@ All new content must have stable IDs, provenance, truth layer, rights/consent st
 Mobile is the primary target. Test narrow portrait phone, larger phone, tablet and desktop.
 
 Requirements:
+
 - touch-first controls, clear focus and adequate tap targets;
 - keyboard navigation and visible focus;
 - no hover-only interactions;
@@ -249,6 +262,7 @@ A mystery about the world is acceptable. A mystery about how to close a panel is
 Discover and run the repository's actual commands and validators. Do not invent test results.
 
 At minimum, add or extend tests for:
+
 - state transitions;
 - condition evaluation;
 - quest progression and repeat behaviour;
@@ -268,6 +282,7 @@ Do not declare the vertical slice complete unless its acceptance criteria are de
 ## 10. Multi-agent operation
 
 You are the integration owner. Delegate only bounded tasks with:
+
 - exact input documents;
 - allowed paths and forbidden paths;
 - expected output and acceptance criteria;
@@ -277,6 +292,7 @@ You are the integration owner. Delegate only bounded tasks with:
 Use `docs/AGENT_DELEGATION_GUIDE.md` and `docs/AGENT_TASK_BRIEF_TEMPLATE.md` when available.
 
 Rules:
+
 - No two agents edit the same file concurrently.
 - Parallelize read-only audit, reference research, asset inventory and isolated tests first.
 - Do not split the first vertical-slice runtime across agents until the architecture and interfaces are agreed.

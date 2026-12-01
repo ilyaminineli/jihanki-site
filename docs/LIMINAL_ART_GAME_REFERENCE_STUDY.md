@@ -21,23 +21,27 @@ These are design lenses, not visual recipes.
 ### LSD: Dream Emulator (1998)
 
 **Relevant qualities**
+
 - Its concept draws on a real dream journal kept by Hiroko Nishikawa, rather than relying solely on an invented conventional plot.
 - Exploration is organised around dream environments and transitions between them.
 - A dream chart records qualities of previous sessions, and a flashback function makes parts of prior dreams revisitable.
 - The visitor/player can derive meaning from recurring locations and encounters without receiving a single authoritative interpretation.
 
 **Potential lessons for JIHANKI**
+
 - Make a transition between archive fragments feel like a meaningful link, not a routine “related items” list.
 - Let the visitor's actual sequence of encounters become a record that can be revisited.
 - Use recurring photographs, sounds or objects to change the interpretation of an earlier encounter.
 - Consider a path visualisation that works like a personal chart, while remaining a truthful account of what the visitor opened.
 
 **What not to copy**
+
 - Random transitions that ignore the archive's own relationships.
 - A dream score that ranks a visitor's experience.
 - Disorientation that makes returning or understanding the current context difficult.
 
 **Research**
+
 - [Red Bull Music Academy — Interview with Osamu Sato (2017)](https://daily.redbullmusicacademy.com/2017/11/osamu-sato-interview/)
 - [MobyGames — LSD: Dream Emulator](https://www.mobygames.com/game/59206/lsd-dream-emulator/)
 - [LSD: Dream Emulator — Mapping the Madness (community manual/archive)](https://compu-lsd.com/archive/fan/LSD%20Dream%20Emulator%20-%20Mapping%20The%20Madness%20v0.8a.pdf)
@@ -45,67 +49,79 @@ These are design lenses, not visual recipes.
 ### GERMS: Nerawareta Machi / 狙われた街 (1999)
 
 **Relevant qualities**
+
 - It presents a large, traversable town through a first-person perspective.
 - Streets and exteriors can feel unusually empty and visually reduced, while buildings and interiors offer different kinds of detail.
 - The environment has its own geography and transport possibilities, and the game combines exploration with a mystery and time-sensitive events.
 - Its atmosphere comes from the mismatch between recognisable urban infrastructure and the absence or strangeness of expected everyday activity.
 
 **Potential lessons for JIHANKI**
+
 - Treat the journey's geography as a world with texture, not merely a set of map coordinates.
 - Pay attention to transitional infrastructure: roads, bridges, tunnels, stations, car parks, shopfronts and places where people stop briefly.
 - Let sound suggest activity or distance beyond the visible frame.
 - Allow a location to acquire different meanings when encountered through another date, recording or traveller's account.
 
 **What not to copy**
+
 - An empty town as an aesthetic effect without a connection to the actual archive.
 - Combat, monsters or danger as compulsory ways to make exploration interesting.
 - A large navigable world merely for scale. JIHANKI can create a strong sense of place through carefully selected records and transitions.
 
 **Research**
+
 - [Hardcore Gaming 101 — GERMS: Nerawareta Machi](https://www.hardcoregaming101.net/germs-nerawareta-machi/)
 - [MobyGames — GERMS: Nerawareta Machi](https://www.mobygames.com/game/100963/germs-nerawareta-machi/)
 
 ### Garage: Bad Dream Adventure / ガラージュ (1999)
 
 **Relevant qualities**
+
 - The premise places the player inside a world entered through a psychological machine.
 - The environment combines decaying architecture, mechanical objects and biological forms.
 - The world is supported by interconnected systems and a developed internal logic; its unusual atmosphere is not just a surface treatment.
 - Exploration and puzzle-solving are integrated with the world, including systems of bodily change and resource circulation.
 
 **Potential lessons for JIHANKI**
+
 - Make the vending machine more than a frame around the archive: it can have coherent states, procedures, messages and consequences.
 - Treat credits, dispensing, pickup, receipts, stock and maintenance as parts of one interaction language.
 - Let the visitor discover that apparently separate features belong to a common system.
 - Make the machine's responses consistent enough that visitors can gradually form expectations about it.
 
 **What not to copy**
+
 - An elaborate fictional cosmology unrelated to the journey.
 - A large number of resource systems or puzzle mechanics simply to imitate the density of another game.
 - Requiring the visitor to solve the machine before they can encounter the archive.
 
 **Research**
+
 - [Garage: Bad Dream Adventure — Steam store description](https://store.steampowered.com/app/1946430/Garage_Bad_Dream_Adventure/)
 - [AUTOMATON WEST — Surreal cult classic Japanese game Garage comes to Steam](https://automaton-media.com/en/news/20220620-13449/)
 
 ### Yume Nikki / ゆめにっき (2004) — supplementary reference
 
 **Relevant qualities**
+
 - Exploration takes place across a connected dream world, with little conventional dialogue, combat or explanatory narrative.
 - Objects called Effects can be found and can alter the player's capabilities or appearance.
 - The game allows the visitor to form their own interpretations rather than explaining every environment.
 
 **Potential lessons for JIHANKI**
+
 - Permit wandering without a mandatory objective.
 - Treat found objects as small changes to what the visitor can do or how they understand the world.
 - Leave some connections unresolved, provided the underlying interface remains usable.
 - Allow an experience to be complete as an act of exploration even when nothing has been “finished”.
 
 **What not to copy**
+
 - Withholding all context. JIHANKI's real source material and recollections are valuable; visitors should be able to find grounding information when they need it.
 - Collecting objects as a checklist if that undermines open-ended exploration.
 
 **Research**
+
 - [WIRED — Yume Nikki review and history](https://www.wired.com/story/yume-nikki-japanese-game-that-took-14-years-to-officially-come-out/)
 - [MobyGames — Yume Nikki](https://www.mobygames.com/game/44624/yume-nikki/)
 - [Electronic Literature Directory — Yume Nikki](https://directory.eliterature.org/node/3773)
@@ -145,12 +161,15 @@ The visitor can interrupt this loop at any point. Search, chronology, map, colle
 ## 5. A three-layer world model
 
 ### Grounded layer
+
 Original sources, dates, places, authorship, evidence, credits, testimony and uncertainty. This layer is the archive's factual foundation.
 
 ### Machine layer
+
 The cabinet, selectors, credits, dispensing, receipts, shelves, stock, maintenance and machine messages. This layer gives the experience a consistent interface and personality.
 
 ### Liminal layer
+
 Transitions, acoustic bridges, recurrences, pauses, conditional presentations, altered labels and contextual shifts. This layer makes the experience feel dreamlike without changing the factual content.
 
 The layers should overlap. A machine receipt can refer to a real photograph; a sound can lead into a place record; a later recollection can change the context displayed beside an earlier image.
@@ -160,7 +179,9 @@ The layers should overlap. A machine receipt can refer to a real photograph; a s
 Start with small experiments using confirmed existing records.
 
 ### Prototype A — Three kinds of onward movement
+
 From one record, offer:
+
 - a direct historical or event connection;
 - a geographical or recurring-object connection;
 - a later artistic or interpretive connection.
@@ -168,21 +189,25 @@ From one record, offer:
 Test whether these choices feel meaningfully different.
 
 ### Prototype B — Returning fragment
+
 After a visitor encounters a related record, make it possible to return to the first fragment and see an additional contextual connection. Do not rewrite or replace the original source description.
 
 ### Prototype C — Machine residue
+
 After a meaningful sequence, change one small element of the cabinet or machine language. Document its trigger, persistence and reset conditions. Keep the effect subtle and non-essential.
 
 ### Prototype D — Acoustic threshold
+
 Use a short, attributed recording to make a transition between two connected records. Sound must be optional, user-controlled and respectful of the original recording context.
 
 ### Prototype E — Visitor chart
+
 Show the actual sequence of encountered records as a personal exploration chart. Include a way to revisit any item. Do not convert it into a score, diagnosis or real-world travel route.
 
 ## 7. Risks and safeguards
 
 | Risk | Safeguard |
-|---|---|
+| --- | --- |
 | Dreamlike becomes arbitrary | Every transition has an authored basis or is explicitly labelled as an artistic association. |
 | Liminal becomes generic horror aesthetics | Build atmosphere from real places, recordings, absence, time and recurrence. |
 | Mystery becomes bad usability | Keep back, close, mute, save and orientation actions clear. |
@@ -194,6 +219,7 @@ Show the actual sequence of encountered records as a personal exploration chart.
 ## 8. Suggested evaluation questions
 
 For each prototype, ask visitors:
+
 - What did you think this fragment was?
 - What made you follow the next connection?
 - Did the next fragment change how you understood the previous one?
@@ -210,7 +236,6 @@ Do not ask only whether visitors liked the atmosphere. Find out which interactio
 This study describes design interpretations of the referenced games. It is not a complete historical account of their development. The cited pages are starting points for further reading, and community documentation should be treated as secondary research rather than official documentation.
 
 The aim is not to build a collage of references. The aim is to identify which qualities are useful to JIHANKI, then make an experience that could only have emerged from its own archive and the specific journey behind it.
-
 
 ## 10. JIHANKI's selected model: the machine is the world
 
@@ -242,6 +267,7 @@ Kikiyama is a pseudonymous creator whose personal identity remains largely priva
 A 2018 interview with the PLAYISM team about the reimagining reports that Kikiyama's only concrete creative instruction was: “Don't explain anything.” This is a useful artistic principle for JIHANKI, but it is one creator's choice, not evidence that Japanese people as a whole prefer non-linear or plotless storytelling.
 
 **Research**
+
 - [AUTOMATON WEST — Kikiyama created Yume Nikki's pixel art and music solo, drawing on an actual dream diary (23 October 2026)](https://automaton-media.com/en/news/yume-nikki-creator-kikiyama-created-all-of-the-games-pixel-art-and-music-solo-drawing-inspiration-from-their-actual-dream-diary-according-to-rpg-maker-producer/)
 - [Operation Rainfall — GDC 2018 interview with the PLAYISM team](https://operationrainfall.com/2018/05/14/yumenikki-dream-diary-gdc-playism-kikiyama/)
 - [Royal College of Psychiatrists — Yume Nikki and the mystery around Kikiyama](https://www.rcpsych.ac.uk/news-and-features/blogs/detail/cultural-blog/2020/07/29/yume-nikki-insights-into-social-isolation-through-playing-a-video-game)

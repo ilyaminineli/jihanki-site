@@ -25,7 +25,7 @@ You may be continuing an earlier conversation, resuming after a dialogue limit, 
 ## 1. Repository and branch
 
 Repository:
-https://github.com/ilyaminineli/jihanki-site
+<https://github.com/ilyaminineli/jihanki-site>
 
 Working branch:
 `docs/art-game-direction-and-milestones`
@@ -33,6 +33,7 @@ Working branch:
 All implementation work must remain on this existing branch.
 
 Never:
+
 - commit directly to `main`;
 - create a competing development branch;
 - force-push;
@@ -81,6 +82,7 @@ Read the latest versions of:
 - `docs/AGENT_DELEGATION_GUIDE.md`
 
 Also read:
+
 - your role-specific handoff file, if it exists;
 - your role's existing implementation and documentation;
 - current integration contracts, schemas, test reports and relevant commits.
@@ -128,6 +130,7 @@ The machine is not a portal into another unrelated fictional world. Its internal
 The archive, geography, rooms, photographs, memories, recordings, inventory, receipts, maintenance systems, sounds, machine states and anomalies belong to one enormous interconnected mechanism.
 
 The game combines:
+
 - dreamlike exploration;
 - personal archaeology;
 - interconnected places and memories;
@@ -136,6 +139,7 @@ The game combines:
 - quiet, intimate and occasionally uncanny atmosphere.
 
 Preserve the distinction between:
+
 - documentary material;
 - interpretive material;
 - fictional game content.
@@ -169,6 +173,7 @@ Do not replace an existing implementation simply because you prefer a different 
 Do not undertake unrelated redesigns.
 
 Prioritize:
+
 1. completing your existing unfinished assignments;
 2. resolving defects within your ownership;
 3. integrating with the latest contracts from other agents;
@@ -188,6 +193,7 @@ The first playable target remains:
 **CABINET FORECOURT**
 
 Its intended scope is:
+
 - recognizable cabinet/forecourt environment;
 - inspection and interaction focus;
 - at least one transition to a connected space;
@@ -212,18 +218,23 @@ Use the latest approved task assignments and `docs/AGENT_DELEGATION_GUIDE.md` as
 The default division is:
 
 ### Systems Engineer
+
 Owns game-state logic, conditions, game engine, save/load, persistence, validation schemas and engine unit tests.
 
 ### Web Developer
+
 Owns rendering, game interface, game-specific CSS, application integration, script loading and service-worker integration.
 
 ### Game Designer
+
 Owns scene, object and quest definitions, interaction design, puzzle logic, game content and game-design documentation.
 
 ### Sound Designer
+
 Owns game soundscape definitions, sound-design documentation, audio event mapping and approved original audio assets.
 
 ### QA Engineer
+
 Owns independent QA, integration/regression tests, playtest documentation, reproducible bug reports and test workflow configuration.
 
 You may inspect any files necessary to understand the whole application.
@@ -233,6 +244,7 @@ You may only modify files within your assigned ownership, unless the project own
 Do not edit a shared file just because you depend on it.
 
 When a change belongs to another agent:
+
 - identify the exact file and required change;
 - explain the dependency;
 - provide a concise handoff;
@@ -260,6 +272,7 @@ Before every commit:
 Do not use commands that rewrite shared history.
 
 If a push is rejected because the remote branch has advanced:
+
 - fetch the latest changes;
 - preserve the newer commits;
 - rebase only your own unpushed commits if safe and supported;
@@ -333,6 +346,7 @@ Whenever possible, also verify that your contribution remains compatible with th
 Use existing repository validators and CI.
 
 Never claim:
+
 - that the game is playable without an actual integrated build;
 - that audio works without playback verification;
 - that mobile interaction works without testing a mobile viewport or device;
@@ -341,6 +355,7 @@ Never claim:
 - that all tests pass if only a subset was run.
 
 For failures, report:
+
 - exact command;
 - exact failing test;
 - relevant file;
@@ -359,6 +374,7 @@ Do not stop all your work because another agent has not finished.
 Continue independent tasks where possible.
 
 When blocked:
+
 1. identify the dependency;
 2. identify the exact required interface or deliverable;
 3. make an isolated test, fixture or proposal if useful;
@@ -366,6 +382,7 @@ When blocked:
 5. continue other work within your ownership.
 
 Only ask the project owner when a genuine decision is needed, such as:
+
 - changing artistic direction;
 - changing the public engine or data contract;
 - altering canonical archive records;
@@ -384,27 +401,35 @@ When there is enough information to proceed safely, make a reasonable implementa
 At the end of each session, provide:
 
 ### Progress
+
 What you actually completed.
 
 ### Repository
+
 Current branch, HEAD inspected and commits pushed.
 
 ### Changed files
+
 Exact paths and a short description.
 
 ### Verification
+
 Commands run and exact test results.
 
 ### Dependencies
+
 What you need from the other agents, if anything.
 
 ### Remaining work
+
 Your next concrete tasks.
 
 ### Limitations
+
 What remains unverified, incomplete or blocked.
 
 ### Continuation
+
 Confirm that your role handoff file has been updated.
 
 Do not simply say that you are ready to continue. Leave the repository and handoff in a condition where a new conversation can resume without repeating your work.

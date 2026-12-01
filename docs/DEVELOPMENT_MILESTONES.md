@@ -26,6 +26,7 @@ This roadmap translates the artistic direction into stages. It is not a commitme
 **Purpose:** Establish a safe, reproducible baseline before significant changes.
 
 ### Work
+
 - Create a tagged or otherwise clearly identifiable baseline snapshot of the current working release.
 - Record the active branch, latest commit, current media manifest and validation state.
 - Confirm that archive data, long-form documents, source media, project dossiers and browser-local mechanics are all included in the repository backup strategy.
@@ -34,6 +35,7 @@ This roadmap translates the artistic direction into stages. It is not a commitme
 - Preserve the existing interface and content as the reference state.
 
 ### Acceptance
+
 - A known commit can be checked out as the baseline.
 - The media manifest and archive validators can be run from a documented procedure.
 - The site can be rebuilt/deployed from the repository.
@@ -46,6 +48,7 @@ This roadmap translates the artistic direction into stages. It is not a commitme
 **Purpose:** Describe the work accurately and help first-time visitors understand how to enter it.
 
 ### Work
+
 - Use **exploratory web artwork** as the practical visitor-facing description where a short descriptor is needed.
 - Reserve **art game** for the broader artistic intention and project discussion.
 - Avoid describing the whole experience as a quest unless a specific sequence truly has a quest structure.
@@ -55,6 +58,7 @@ This roadmap translates the artistic direction into stages. It is not a commitme
 - Keep hidden interactions discoverable rather than listing every secret in the opening screen.
 
 ### Acceptance
+
 - A first-time visitor can explain what the machine lets them do after a short session.
 - No UI label promises a puzzle, mission or objective that the experience does not provide.
 - Visitors can reliably return from an archive item to their previous context.
@@ -65,6 +69,7 @@ This roadmap translates the artistic direction into stages. It is not a commitme
 **Purpose:** Make the phone experience the design reference, not a compressed desktop layout.
 
 ### Work
+
 - Test on narrow portrait phones, larger phones, tablets and desktop.
 - Increase body text and caption sizes where reading currently requires zoom.
 - Rebalance foreground/background contrast; avoid pure white on pure black for long reading.
@@ -75,6 +80,7 @@ This roadmap translates the artistic direction into stages. It is not a commitme
 - Respect reduced-motion preferences and avoid essential information conveyed only by animation.
 
 ### Acceptance
+
 - Captions and long-form documents are comfortably readable on a phone at default browser zoom.
 - Users do not need to zoom the whole browser to read archive content.
 - Text/background combinations remain legible in bright and dim environments.
@@ -86,6 +92,7 @@ This roadmap translates the artistic direction into stages. It is not a commitme
 **Purpose:** Strengthen the central experience: one fragment leads to another for a reason.
 
 ### Work
+
 - Audit the current relationship vocabulary: distinguish shared event, same place, companion account, source/derivative work, chronology, sound/visual correspondence, thematic or interpretive association.
 - Ensure each visitor-facing link communicates why two records are connected.
 - Review high-value clusters and trails, especially where one record unlocks several different contexts.
@@ -96,6 +103,7 @@ This roadmap translates the artistic direction into stages. It is not a commitme
 - Avoid turning the network into an indiscriminate recommendation engine.
 
 ### Acceptance
+
 - A visitor can understand why a suggested fragment follows the one they just opened.
 - Relationship labels describe the actual relationship rather than merely saying “related”.
 - A small sample of important clusters can be followed in multiple directions.
@@ -107,6 +115,7 @@ This roadmap translates the artistic direction into stages. It is not a commitme
 **Purpose:** Make the visitor's own sequence of discoveries meaningful and recoverable.
 
 ### Work
+
 - Review the existing local event journal and museum trail for privacy, retention and correctness.
 - Define the difference between an opened record, a deliberate path step, a collected item and a completed trace.
 - Add a visitor-facing “your path” or equivalent view that reconstructs recent encounters in order.
@@ -117,6 +126,7 @@ This roadmap translates the artistic direction into stages. It is not a commitme
 - Keep all local state local unless a future backend and a separate privacy design are intentionally introduced.
 
 ### Acceptance
+
 - Visitors can see and retrace a meaningful sequence of encountered fragments.
 - The path does not claim to be a verified geographic route unless it is based on real route data.
 - Collection, receipts and path history have distinct meanings.
@@ -128,6 +138,7 @@ This roadmap translates the artistic direction into stages. It is not a commitme
 **Purpose:** Let the archive respond subtly to how it is explored.
 
 ### Work
+
 - Audit existing Easter eggs, conditional rooms, changing labels, machine personality and maintenance mode.
 - Identify which state changes are already implemented, which are planned and which are only ideas.
 - Design a small number of discoveries triggered by meaningful conditions: a specific set of encountered fragments, revisiting a record, finding a connection, or collecting a defined group.
@@ -137,6 +148,7 @@ This roadmap translates the artistic direction into stages. It is not a commitme
 - Avoid exposing a large checklist of secrets or turning discovery into a completion grind.
 
 ### Acceptance
+
 - Each new hidden interaction has a documented trigger, effect, reset/persistence rule and reason for existing.
 - Discoveries do not depend on arbitrary timers or accidental click sequences alone.
 - Visitors can still use the archive if they never discover a secret.
@@ -147,6 +159,7 @@ This roadmap translates the artistic direction into stages. It is not a commitme
 **Purpose:** Ensure the material is accurately identified and contextualised before a broader release.
 
 ### Work
+
 - Resolve pending photograph-identification work against actual files, not filenames alone.
 - Compare suspected duplicate and near-duplicate clusters visually and by source-file integrity.
 - Preserve separate visits where they are genuinely distinct, even when they share a place or subject.
@@ -157,6 +170,7 @@ This roadmap translates the artistic direction into stages. It is not a commitme
 - Keep uncertain identification and unverified recollection clearly labelled.
 
 ### Acceptance
+
 - High-priority unidentified material is either resolved with evidence or explicitly left unresolved.
 - Duplicate removals, if any, are supported by direct comparison and retain provenance.
 - New recollections are attributed and do not become false objective claims.
@@ -167,6 +181,7 @@ This roadmap translates the artistic direction into stages. It is not a commitme
 **Purpose:** Evaluate what visitors actually experience, rather than whether the creator's explanation makes sense.
 
 ### Work
+
 - Test with people unfamiliar with the trip, archive and project vocabulary.
 - Ask them to explore freely; do not begin by explaining the rhizome or every mechanic.
 - Observe where curiosity appears, where visitors get stuck, what they skip and what they remember.
@@ -177,6 +192,7 @@ This roadmap translates the artistic direction into stages. It is not a commitme
 - Use Julia's feedback as one documented perspective, not as the only definition of visitor behaviour.
 
 ### Acceptance
+
 - First-time visitors can enter the work without a long explanation.
 - Visitors can distinguish intentional mystery from accidental usability problems.
 - The next-step choices feel interesting rather than mechanically repetitive.
@@ -188,6 +204,7 @@ This roadmap translates the artistic direction into stages. It is not a commitme
 **Purpose:** Consolidate the work as a stable, shareable art project.
 
 ### Work
+
 - Fix high-priority accessibility, navigation, readability and media-loading issues.
 - Re-run archive schema, link, document, geography, media manifest and interface validators.
 - Review offline/PWA behaviour and cache versioning.
@@ -197,6 +214,7 @@ This roadmap translates the artistic direction into stages. It is not a commitme
 - Capture a stable release baseline and document known limitations.
 
 ### Acceptance
+
 - The site has a verified release commit and no known release-blocking validation errors.
 - Public description matches the actual visitor experience.
 - Media and archive integrity checks are reproducible.
@@ -220,7 +238,6 @@ This roadmap translates the artistic direction into stages. It is not a commitme
 Start with M0 and M1 together as documentation and baseline work, then do M2 before major new interaction work. M3 should shape the network experience. M4 and M5 can then build on actual visitor paths. M6 should run alongside these stages when new evidence or recollections become available. M7 should occur before M8, not after the project is considered finished.
 
 Milestones describe outcomes, not dates. The sequence can change when a discovery or source-material opportunity justifies it.
-
 
 ## Liminal experience layer — cross-milestone design constraints
 
@@ -253,6 +270,7 @@ Ask playtesters what felt strange, familiar, inviting, confusing or arbitrary. O
 ### Prototype gate
 
 Before implementing a new liminal mechanic, demonstrate it with existing archive records and answer:
+
 - What real material does it use?
 - What makes the transition or change meaningful?
 - What does the visitor do?
@@ -262,7 +280,6 @@ Before implementing a new liminal mechanic, demonstrate it with existing archive
 - How does it behave on a phone and with sound/motion disabled?
 - Why is this better than a straightforward link or caption?
 
-
 ## M5 extension — Machine as the world
 
 The confirmed artistic model is that the vending machine is the world itself, not a portal into a separate world.
@@ -270,6 +287,7 @@ The confirmed artistic model is that the vending machine is the world itself, no
 Before implementing new rooms or machine states, define how the current cabinet, selectors, CRT, stock, pickup slot, receipts, collection, maintenance interface and archive geography belong to one coherent system. All of these remain inside the existing JIHANKI application: rooms and regions are presented within the CRT/cabinet interface, not as separate pages or an independent game shell.
 
 ### Work
+
 - Produce a machine-world model that maps current interface elements and data structures to their roles in the experience.
 - Identify which existing views already represent internal machine functions and which are only conventional archive navigation.
 - Prototype one event cluster as an internal room or region within the existing CRT/cabinet presentation, without duplicating its underlying archive records or navigating away from the machine.
@@ -279,10 +297,10 @@ Before implementing new rooms or machine states, define how the current cabinet,
 - Avoid introducing a separate fictional lore layer before the existing archive has been tested as a world.
 
 ### Acceptance
+
 - The machine can be understood as one system with a coherent vocabulary of components and states.
 - At least one prototype joins an archive fragment, its contextual relationships and a machine interaction.
 - No duplicate source records are created solely to make a room or screen.
 - Local persistence is accurately described and can be reset.
 - Visitors can still find and read the actual source material without solving a hidden sequence.
 - A visitor can complete the prototype without leaving the original cabinet application; the cabinet remains visible and its controls remain the interaction vocabulary.
-

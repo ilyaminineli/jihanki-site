@@ -23,7 +23,7 @@ The standalone interpretation is superseded. `game.html` is not an approved play
 The source layout in `index.html`, `css/machine-shell.css` and `css/machine-screen.css` defines a 904 × 1656 machine coordinate canvas. The original artwork `#machine-image` is 899 × 1646, positioned inside `#jihanki` at x=3, y=8.
 
 | Surface | Position and size in machine coordinates | Design consequence |
-|---|---|---|
+| --- | --- | --- |
 | CRT `#screen` | x=176.91, y=134.87; 549.18 × 431.25 | Game renderer mounts inside `#screen-content`. Scene positions are relative to this CRT content rectangle. |
 | Selector row 1 | y=630.5; x=80.44 / 239.44 / 398.44 / 557.44; each 143.13 × 246.5 | Preserve all four original physical controls and hit areas. |
 | Selector row 2 | y=951.5; x=81.44 / 240.44 / 399.44 / 558.44; each 143.13 × 246.5 | Preserve all four original physical controls and hit areas. |
@@ -38,7 +38,7 @@ These are source-layout measurements, not a proposal to move or resize controls.
 The supplied measurement sheet introduces a **second bank of eight small physical action buttons**, separate from the eight tall archive-slot controls.
 
 | Layout element | Position and dimensions on the 904 × 1656 canvas | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | `slots_array` | x=81, y=630.5; 620.13 × 568.5 | Eight existing tall archive windows, each 143.13 × 246.5. |
 | `lamps_array` | x=120, y=629; 544 × 332 | Eight slot indicators: four at y=629 (66 × 12) and four at y=950 (66 × 11), paired row-major with slots 1–8. |
 | `buttons_array` | x=126, y=883; 529.76 × 390.24 | Additional eight-button game-action bank. Each button is 62.76 × 60.24. |
@@ -46,7 +46,7 @@ The supplied measurement sheet introduces a **second bank of eight small physica
 The eight new button hit areas are arranged row-major:
 
 | Layout button | x | y | Width × height |
-|---|---:|---:|---:|
+| --- | ---: | ---: | ---: |
 | `button_1` | 126 | 883 | 62.76 × 60.24 |
 | `button_2` | 282 | 883 | 62.76 × 60.24 |
 | `button_3` | 437 | 883 | 62.76 × 60.24 |
@@ -67,7 +67,6 @@ The existing inline script in `index.html` computes `widthScale = min(viewportWi
 The scale logic is already in the application. The new controls should inherit it through the existing `#viewport`, not create a second scale system.
 
 **File status:** `css/layout/jihanki_layout.css` is a measurement export, not a load-ready stylesheet: its declarations are not enclosed in selectors/rules, and the machine-image background contains the placeholder `url(.png)`. It is not linked by the current `index.html`. Use it as the geometry source and translate its values into real rules in the Web Developer-owned stylesheet; retain the existing `assets/jihanki_main.png` image element.
-
 
 ## 3. Entry: a contextual archive action
 
@@ -92,7 +91,7 @@ Truth layers remain explicit: `photo-02` is documentary and canonical; Cabinet F
 The cabinet is one persistent application. CRT contents change without replacing the cabinet or taking the visitor out of JIHANKI.
 
 | Machine/display state | CRT presentation | Expected behaviour |
-|---|---|---|
+| --- | --- | --- |
 | Ordinary machine home | Existing JIHANKI home/archive screen | Original archive selectors, COIN, HOME, pickup, receipts, collections and service behaviour. |
 | Cabinet Forecourt | Forecourt Signal / surface trace | Game hotspots and game-local Status, Pocket and Notebook panels appear inside the CRT. Original physical selectors continue to open archive categories. |
 | Return Channel | Internal service diagram / operation view | In-CRT hotspots inspect the relay, listen to the pipe, seat the slip, operate the optional relay, compare and wait. Physical selectors continue archive navigation. MEMORY / PICK UP opens Pocket. |
@@ -111,7 +110,7 @@ Game state remains separate from archive state: opening an archive category or r
 The physical selector bank retains its original labels, IDs, categories, hit areas and machine-owned click handlers in both ordinary archive mode and game mode. The game adapter does not relabel the buttons, substitute puzzle verbs for archive categories or intercept selector clicks.
 
 | Existing selector | Existing label / category | Meaning while game mode is active |
-|---|---|---|
+| --- | --- | --- |
 | `#video` | VIDEO / `video` | Opens the canonical video archive in the same CRT. The current game scene remains the return context. |
 | `#photo` | PHOTO / `photo` | Opens the canonical photo archive in the same CRT. Opening `photo-02` exposes FOLLOW RETURN TRACE in its record viewer. |
 | `#note` | UTAU / `utau` | Opens the existing UTAU and vocal-work archive. |
@@ -138,7 +137,7 @@ The new `button_1`–`button_8` controls are **additional physical game controls
 The layout file gives positions but no labels or gameplay semantics. The following is the Game Designer's functional mapping, reusing existing scene hotspots and game panels instead of inventing a second quest/action system.
 
 | Layout button | Forecourt label and action | Return Channel label and action |
-|---|---|---|
+| --- | --- | --- |
 | `button_1` | **FACE** — inspect `cabinet-face` | **RELAY** — inspect `relay-plate` |
 | `button_2` | **PHOTO** — open canonical `photo-02` via `photo-two` | **PIPE** — select LISTEN at `return-pipe` |
 | `button_3` | **LISTEN** — select `forecourt-hum` | **USE SLIP** — use `slip-slot` (optional) |
@@ -155,7 +154,6 @@ Each new button needs a visible short legend and matching accessible name. Its a
 In ordinary archive mode the game-action bank is inactive and must not intercept archive selector, coin, pickup or maintenance events. The exact visible treatment (dim/inert versus hidden) is a Web presentation decision, but no game action should fire outside active game mode.
 
 **Implementation status:** the layout sheet defines geometry and this document defines functions. The current `index.html` does not yet contain these eight additional button elements, so this is a design handoff—not a claim that the bank is already live or tested.
-
 
 ## 6. COIN, HOME and MEMORY / PICK UP
 
@@ -176,7 +174,7 @@ The in-CRT `channel-return` hotspot is a local scene transition from Return Chan
 The same physical `#memory-button` retains the machine's transfer role, with distinct, mutually exclusive actions:
 
 | Machine context | Physical MEMORY / PICK UP behaviour |
-|---|---|
+| --- | --- |
 | Ordinary archive mode / archive record view | Preserve original archive dispense, credit, stock, receipt and collection behaviour. |
 | Forecourt, Carbon Slip pending | Dispatch `engine.performAction("pickup-tray")`; add `obj-carbon-slip` to game-local inventory only. |
 | Forecourt, Carbon Slip already held | Show an already-retrieved message and suppress a second dispense; do not invent another archive item. |
@@ -188,6 +186,7 @@ In Forecourt, the CRT's `pickup-tray` hotspot explains that the slip is waiting.
 A pending archive transaction has priority: allow the original machine dispense handler to complete it before collecting a game object. When the game view is not displayed because an archive category/record is open, the original archive pickup path remains active. Preserve the original service `pointerdown` long-hold path.
 
 A game pickup is not an archive transaction:
+
 - no credit is spent, reserved or refunded;
 - no catalogue stock is decremented;
 - no archive purchase/dispense state or transaction receipt is created;
@@ -217,7 +216,7 @@ The world data uses `environment: "crt-return-channel"`. A scene transition chan
 The `position.x` and `position.y` values in `data/game/world.json` are percentages relative to `#screen-content`, not the 904 × 1656 whole-cabinet canvas or browser viewport. Keep the scene title, orientation/status, feedback and action labels legible within the 549.18 × 431.25 CRT surface.
 
 | Scene / hotspot | Meaning | State effect |
-|---|---|---|
+| --- | --- | --- |
 | Forecourt / `cabinet-face` | Inspect cabinet/display status | Records an inspection in game state. |
 | Forecourt / `photo-two` | Open documentary `photo-02` | Opens the canonical archive record in the same application. |
 | Forecourt / `pickup-tray` | Carbon Slip waiting at physical shutter | Collected only when MEMORY / PICK UP dispatches the action. |
@@ -256,7 +255,7 @@ The object supplies a physical pattern; the relay gives it a second reference; t
 ## 9. Objects, notebook and truth layers
 
 | Material | Truth layer | State domain |
-|---|---|---|
+| --- | --- | --- |
 | `photo-02` — “A single machine under shelter” | Documentary | Canonical archive record and source media; referenced by stable ID only. |
 | Cabinet Forecourt and Return Channel | Fictional | CRT scene definitions and separate game save. |
 | Carbon Slip | Fictional | Game inventory; retrieved through physical pickup. |
@@ -275,7 +274,7 @@ Satyam 1 remains outside this vertical slice. Do not substitute it for `photo-02
 There is one sound owner: the original application's `window.JIHANKI_AUDIO` in `js/audio.js`. Do not create a game-only audio context, ambient player, mute button or preference.
 
 | CRT / machine state | Existing profile |
-|---|---|
+| --- | --- |
 | Stable Cabinet Forecourt | `idle` |
 | Return Channel / internal service view | `service` |
 | Close inspection or archive record reading | `reading` |

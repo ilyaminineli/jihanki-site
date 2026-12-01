@@ -1,4 +1,5 @@
 # JIHANKI — Agent Delegation Guide
+
 ## Parallel collaboration without losing project coherence
 
 **Purpose:** Allow a lead agent and specialist agents to contribute to JIHANKI without conflicting edits, duplicated systems or drift from the Art Game Design Bible.
@@ -6,6 +7,7 @@
 ## 1. Coordination model
 
 The lead implementation agent is the integration owner and has final responsibility for:
+
 - interpreting the Art Game Design Bible and confirmed owner decisions;
 - deciding architecture and public interfaces;
 - assigning bounded agent tasks;
@@ -21,6 +23,7 @@ Specialist agents are contributors, not independent project owners. They may pro
 ## 2. Shared sources every agent must read
 
 Before accepting work, each agent must read:
+
 - `docs/JIHANKI_ART_GAME_DESIGN_BIBLE.md`;
 - `docs/ART_GAME_DIRECTION.md`;
 - `docs/MACHINE_WORLD_MODEL.md`;
@@ -41,6 +44,7 @@ Agents must preserve the central decision: the vending machine is the world itse
 **Forbidden:** Runtime edits, archive edits, package/dependency changes, deleting files or changing storage keys.
 
 **Deliverables:**
+
 - script/dependency map;
 - existing-feature inventory;
 - state and localStorage key inventory;
@@ -60,6 +64,7 @@ Agents must preserve the central decision: the vending machine is the world itse
 **Forbidden:** Runtime implementation, archive data mutation, new lore presented as fact, inventing real-world relationships.
 
 **Deliverables:**
+
 - scene beat sheet;
 - interaction and state table;
 - one optional discovery chain with 2–3 conditions;
@@ -79,6 +84,7 @@ Agents must preserve the central decision: the vending machine is the world itse
 **Forbidden:** Changes to the archive schema, core game-state engine, machine transaction logic or source photographs.
 
 **Deliverables:**
+
 - scene map;
 - scene entry/exit table;
 - hotspot and interaction specification;
@@ -97,6 +103,7 @@ Agents must preserve the central decision: the vending machine is the world itse
 **Forbidden:** Editing source media, copying Yume Nikki/LSD/Garage/Germs sprites or other copyrighted artwork, fabricating documentary photographs, committing over existing assets.
 
 **Deliverables:**
+
 - asset inventory;
 - original scene/object/UI assets;
 - source and licence notes;
@@ -115,6 +122,7 @@ Agents must preserve the central decision: the vending machine is the world itse
 **Forbidden:** Overwriting original recordings, using unverified voice material, autoplay behaviour, changing the core audio engine without a contract.
 
 **Deliverables:**
+
 - existing audio candidate list with IDs and provenance;
 - proposed sound layers and transitions;
 - mix/ducking plan;
@@ -133,6 +141,7 @@ Agents must preserve the central decision: the vending machine is the world itse
 **Forbidden:** Editing the main machine controller, archive data, unrelated UI, service worker or other agent-owned files unless explicitly assigned.
 
 **Deliverables:**
+
 - documented public API;
 - code and unit tests;
 - deterministic state transitions;
@@ -151,6 +160,7 @@ Agents must preserve the central decision: the vending machine is the world itse
 **Forbidden:** Changing game rules, archive schema, storage contracts or existing cabinet layout outside the agreed scope.
 
 **Deliverables:**
+
 - responsive scene/view;
 - inspect/focus model;
 - keyboard and touch behaviour;
@@ -169,6 +179,7 @@ Agents must preserve the central decision: the vending machine is the world itse
 **Forbidden:** Changing runtime code to make tests pass without coordinating with the owner of that module; changing archive content to fit a test.
 
 **Deliverables:**
+
 - test matrix;
 - automated test cases;
 - manual playtest script;
@@ -187,6 +198,7 @@ Agents must preserve the central decision: the vending machine is the world itse
 **Forbidden:** Uncited factual changes, assigning fictional dialogue to real people, rewriting source records without owner review.
 
 **Deliverables:**
+
 - cited source list with access dates;
 - confidence/uncertainty labels;
 - Japanese-language review notes when qualified;
@@ -198,6 +210,7 @@ Agents must preserve the central decision: the vending machine is the world itse
 ## 4. Parallelization plan
 
 ### Safe to parallelize immediately
+
 - Repository audit (read-only).
 - Game design beat sheet (document-only).
 - Existing media/audio inventory (read-only).
@@ -205,6 +218,7 @@ Agents must preserve the central decision: the vending machine is the world itse
 - Test and accessibility baseline (read-only).
 
 ### Parallelize after architecture contracts are approved
+
 - Condition evaluator and schema/tests.
 - Scene renderer and game-specific styles.
 - Original asset production.
@@ -212,6 +226,7 @@ Agents must preserve the central decision: the vending machine is the world itse
 - Isolated archive integration adapter.
 
 ### Keep under lead-agent ownership
+
 - branch and PR management;
 - final architecture and API contracts;
 - script loading order and application entry point;
@@ -229,6 +244,7 @@ No two agents should edit the same file at the same time. If a shared file must 
 The lead works on the owner's selected branch: `docs/art-game-direction-and-milestones`.
 
 For agent environments that can create separate branches:
+
 - create one branch per isolated work package from the agreed base;
 - never use `main` for direct commits;
 - do not merge automatically;
@@ -237,12 +253,14 @@ For agent environments that can create separate branches:
 - the lead reviews and cherry-picks or merges intentionally.
 
 For agents that share a working tree:
+
 - assign non-overlapping file paths;
 - do not run simultaneous edits to the same file;
 - use one integrator for shared files;
 - inspect `git status` before and after each handoff.
 
 Every agent handoff must include:
+
 1. Task and role.
 2. Base branch and base commit SHA.
 3. Changed paths.
@@ -256,6 +274,7 @@ Every agent handoff must include:
 ## 6. Integration gates
 
 Before integration, the lead checks:
+
 - no unrequested archive or media changes;
 - stable IDs and schema compatibility;
 - no duplicate state ownership;
@@ -277,6 +296,7 @@ Use `docs/AGENT_TASK_BRIEF_TEMPLATE.md` for each assignment. Every task must hav
 ## 8. Conflict resolution
 
 If two documents or agents disagree:
+
 1. Check the project owner's latest explicit decision.
 2. Check the confirmed artistic-direction and machine-world documents.
 3. Check the Bible's durable principles.

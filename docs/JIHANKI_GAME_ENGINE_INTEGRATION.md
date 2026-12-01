@@ -53,7 +53,7 @@ The engine has no dependency on a DOM or module renderer and must not render any
     description: "...",
     layer: "surface",
     truthLayer: "fictional",
-    hotspots: [ /* current scene hotspot definitions */ ],
+    hotspots: [ /*current scene hotspot definitions*/ ],
     returnToStartAvailable: false
   }
 }
@@ -83,7 +83,7 @@ The current machine has **two distinct banks of eight controls**. Do not conflat
 The existing tall .product controls remain archive navigation, not game-action buttons:
 
 | Existing control | Label / category | Engine responsibility |
-|---|---|---|
+| --- | --- | --- |
 | #video | VIDEO / video | Opens the canonical video archive in the same CRT; no game action is dispatched |
 | #photo | PHOTO / photo | Opens the canonical photo archive; canonical photo-02 offers FOLLOW RETURN TRACE |
 | #note | UTAU / utau | Opens the existing vocal-work archive; no game action is dispatched |
@@ -100,7 +100,7 @@ The Game Designer's current control contract deliberately keeps these selectors 
 The designer's latest approved mapping in docs/CABINET_FORECOURT_GAME_DESIGN.md §5 uses the supplied css/layout/jihanki_layout.css button_1–button_8 positions. The controls are additional to the tall archive selectors, and are active only while the game CRT presentation is active.
 
 | Button | Forecourt | Return Channel | Existing engine operation |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | button_1 | FACE | RELAY | performAction("cabinet-face") / performAction("relay-plate") |
 | button_2 | PHOTO | PIPE | performAction("photo-two") / performAction("return-pipe") |
 | button_3 | LISTEN | USE SLIP | performAction("forecourt-hum") / performAction("slip-slot") |
@@ -111,6 +111,7 @@ The designer's latest approved mapping in docs/CABINET_FORECOURT_GAME_DESIGN.md 
 | button_8 | NOTEBOOK | NOTEBOOK | renderGame("notebook") / renderGame("notebook") |
 
 All engine-bound mappings reuse existing authored scene hotspots. No new condition, reward, object or quest action is required:
+
 - FACE and RELAY are inspect actions.
 - PHOTO is the canonical archive-record action for photo-02; the host must open the existing archive record viewer after the engine records the action.
 - LISTEN and PIPE are listen actions; quest progress records the accepted Listen interaction and does not depend on actual audible playback.
@@ -226,7 +227,6 @@ They exercise deterministic action and quest progression, object use/collection,
 
 These are engine/unit checks. They do not certify that the Web Developer has completed the actual cabinet/CRT integration, that physical controls are wired correctly, or that the application has been visually verified in a browser.
 
-
 ## 11. Final verification checkpoint — 1 December 2026
 
 **Latest inspected shared branch:** docs/art-game-direction-and-milestones  
@@ -246,6 +246,7 @@ The Systems-owned engine, state, conditions, save modules, schemas and unit test
 The new physical controls reuse the existing engine API. The scene-specific hotspot actions map to the same action IDs as the corresponding in-CRT hotspots; STATUS, POCKET and NOTEBOOK map to the host-owned CRT panels. No Systems code change or new save field is required.
 
 Source review confirmed:
+
 - Forecourt: FACE → cabinet-face; PHOTO → photo-two; LISTEN → forecourt-hum; SEAM → service-seam; WAIT → forecourt-wait; STATUS/POCKET/NOTEBOOK → matching CRT panels.
 - Return Channel: RELAY → relay-plate; PIPE → return-pipe; USE SLIP → slip-slot; COOLING → cooling-switch; COMPARE → three-cut-marks; WAIT → channel-wait; POCKET/NOTEBOOK → matching CRT panels.
 - The host dispatch parses data-game-control="button_n" into the correct one-based action slot.
@@ -261,6 +262,7 @@ Source review confirmed:
 ### Verification boundary
 
 Systems unit suites:
+
 - tests/game-engine-core.test.mjs
 - tests/game-engine-save.test.mjs
 
@@ -273,6 +275,7 @@ The branch contains the owner-supplied css/layout/jihanki_layout.css (blob 71789
 The source coordinate system is the original 904 × 1656 #viewport. The existing inline index.html --scale calculation scales that single canvas; the new controls inherit that transform and do not create another coordinate system.
 
 Key measurements:
+
 - Cabinet artwork: 899 × 1646 at x=3, y=8.
 - CRT: 549.18 × 431.25 at x=176.91, y=134.87.
 - Existing tall archive selector slots: eight areas approximately 143.13 × 246.5, across two rows; keep paired with VIDEO/PHOTO/UTAU/DOCS/MUSIC/SOUND/NOTES/PERFORMANCE.
@@ -285,8 +288,9 @@ Key measurements:
 The live styles use IDs game-action-1 through game-action-8 and data-game-control values button_1 through button_8. This keeps the new game-action IDs separate from the original archive selector IDs and avoids reusing generic layout labels as DOM IDs. css/game-action-buttons.css uses box-sizing:border-box so the outer interactive rectangles remain the measured 62.76 × 60.24 px.
 
 The current host mapping is:
+
 | Button | Forecourt | Return Channel |
-|---|---|---|
+| --- | --- | --- |
 | button_1 | FACE / inspect cabinet-face | RELAY / inspect relay-plate |
 | button_2 | PHOTO / open photo-02 via photo-two | PIPE / listen at return-pipe |
 | button_3 | LISTEN / forecourt-hum | USE SLIP / use slip-slot |

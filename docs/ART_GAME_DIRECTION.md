@@ -20,6 +20,7 @@ JIHANKI can be called an *art game* as an artistic direction, and an *explorator
 The project may contain quests, secrets, conditional discoveries, collection mechanics and traces that reward a visitor for following a particular sequence. They are parts of the experience, not a requirement that every visit become a puzzle-solving exercise.
 
 It is also not primarily:
+
 - a conventional travel guide or portfolio;
 - a chronological photo gallery;
 - a database whose main purpose is to expose every record in a tidy taxonomy;
@@ -46,6 +47,7 @@ This is the project's working rhizome: not a graph made dense for its own sake, 
 The primary desired effect is curiosity: *What is this? Why is it here? What does it connect to? What happens if I follow this other trace?*
 
 A good visit should make room for:
+
 - an immediate visual or sonic encounter;
 - an easy way to enter a fragment without reading a long explanation first;
 - a few meaningful onward paths;
@@ -61,6 +63,7 @@ The experience should reveal itself gradually. Not every mechanic should be intr
 The vending machine is not merely a decorative skin around a website. It provides the work's central interaction metaphor: selection, credit, dispensing, pickup, receipt, shelves, stock, maintenance and machine personality.
 
 Use that metaphor where it deepens the experience:
+
 - selecting and dispensing an archive item;
 - receiving a receipt that marks a particular encounter;
 - keeping a local collection of fragments;
@@ -74,6 +77,7 @@ Do not force every feature into a vending-machine metaphor. Search, chronology, 
 The archive contains prepared found objects: photographs, video, sound, music, text, documents, performances, field notes and later works made from the trip.
 
 The work should preserve the difference between:
+
 - what a source visibly or audibly contains;
 - what the travellers remember;
 - what a companion's account adds;
@@ -90,6 +94,7 @@ The same principle applies to sound. A recording's original filename may be pres
 The network should not be forced into one presentation. Visitors differ in patience, interest and preferred ways of looking.
 
 Keep several access modes available:
+
 - **Machine browsing:** tactile, compact, item-by-item discovery;
 - **Exploration:** following curated record relationships;
 - **Chronology:** understanding sequence and temporal context;
@@ -117,6 +122,7 @@ The goal is not to eliminate repetition as an artistic device. It is to remove a
 The mobile phone is the primary design target. The desktop version should remain good, but it must not dictate the composition.
 
 Priorities:
+
 - readable body text without browser zoom;
 - comfortable contrast, avoiding large areas of pure white text on pure black;
 - adequate tap targets and clear back/close behaviour;
@@ -133,6 +139,7 @@ Do not simply shrink a desktop archive into a narrow column. Design each visitor
 The content should sound like the people and sources involved, not like a generic museum label or an automated art statement.
 
 Prefer:
+
 - direct descriptions of what is visible, audible or documented;
 - short catalogue captions;
 - first-person recollection when it is genuinely someone's memory;
@@ -140,6 +147,7 @@ Prefer:
 - clear labels for uncertainty and attribution.
 
 Avoid:
+
 - attaching an abstract interpretation to every photograph;
 - turning every place into a symbol;
 - generic claims about Japan or Japanese culture from one personal visit;
@@ -149,6 +157,7 @@ Avoid:
 ## 11. Design principles for new mechanics
 
 A mechanic belongs in JIHANKI when it does at least one of the following:
+
 1. changes how a visitor encounters or understands existing material;
 2. gives a meaningful consequence to a visitor's path;
 3. helps the visitor preserve, revisit or reconstruct an encounter;
@@ -168,6 +177,7 @@ JIHANKI can borrow the ambition of a sustained web-native artwork while keeping 
 ## 13. Success criteria
 
 The work is moving in the right direction when:
+
 - a first-time visitor can enter and understand a fragment without an instruction manual;
 - following one connection produces a meaningful next encounter;
 - visitors can find different paths without the archive feeling arbitrary;
@@ -180,6 +190,7 @@ The work is moving in the right direction when:
 ## 14. Open questions to keep alive
 
 These are artistic questions, not blockers to implementation:
+
 - How much should the machine remember during one visit, and what should reset?
 - Should different paths ever lead to the same fragment with a changed presentation?
 - Which changes should be visible to the visitor, and which should remain subtle?
@@ -189,7 +200,6 @@ These are artistic questions, not blockers to implementation:
 - Which fragments should remain disconnected until more context is supplied?
 
 The project does not need final answers to all of these before it can develop. The principles above are enough to guide the next phase.
-
 
 ## 15. Liminal art-game direction
 
@@ -259,6 +269,7 @@ The liminal layer may change how a visitor encounters a source. It must not sile
 The atmosphere should grow from the documented journey rather than from a generic liminal aesthetic pack.
 
 Give particular attention to:
+
 - the transition between travelling and stopping: bridges, roadsides, car parks, service areas and places where the car was left;
 - thresholds between public and private space: shop entrances, museum doors, residence corridors, station platforms and gates;
 - the difference between daytime use and nighttime appearance of the same place;
@@ -280,7 +291,6 @@ Before adding a large system of new mechanics, prototype a few contained experim
 5. **Visitor dream chart:** visualise the visitor's actual sequence of encounters as a personal path, with links back to records. Do not fabricate a dream score or imply that the sequence is a real-world route.
 
 Evaluate each experiment for atmosphere, clarity, archival accuracy, mobile usability and whether it makes the next discovery more compelling. Keep only experiments that achieve more than decorative novelty.
-
 
 ## 22. Confirmed direction: the vending machine is the world
 
@@ -386,7 +396,6 @@ Prototype the ontology with existing content before building a large new navigat
 - **Machine-state response:** make one subtle machine detail change after a defined sequence of encounters, with a clear reset and persistence policy.
 
 Evaluate each prototype on whether it strengthens the feeling that everything belongs to one machine-world, rather than merely adding another screen.
-
 
 ## 27. Mandatory application integration: JIHANKI remains the game
 

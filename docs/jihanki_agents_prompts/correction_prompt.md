@@ -3,6 +3,7 @@
 You are continuing your original role in the JIHANKI project.
 
 Your role is the one assigned in your initial conversation:
+
 - Systems Engineer
 - QA Engineer
 - Game Designer
@@ -29,7 +30,7 @@ Preserve the existing cabinet, CRT, selectors, coin/HOME/pickup controls, archiv
 
 ## 1. Shared repository and branch
 
-Repository: https://github.com/ilyaminineli/jihanki-site
+Repository: <https://github.com/ilyaminineli/jihanki-site>
 
 Working branch:
 `docs/art-game-direction-and-milestones`
@@ -37,6 +38,7 @@ Working branch:
 All work must be committed directly to this existing branch.
 
 Do not:
+
 - commit to `main`;
 - create a competing development branch;
 - reset the branch;
@@ -75,7 +77,7 @@ All five agents work concurrently.
 Use the following ownership boundaries:
 
 | Role | Primary ownership |
-|---|---|
+| --- | --- |
 | Systems Engineer | Game-state engine, conditions, save/load and schemas |
 | Web Developer | Renderer, interface, styles, application integration and service worker |
 | Game Designer | Scene, object and quest definitions and game-design documentation |
@@ -107,6 +109,7 @@ The Web Developer loads these structured files and supplies them to the game eng
 Use stable IDs. Do not duplicate archive records or modify canonical archive content.
 
 Scene definitions must support:
+
 - scene ID and title;
 - documentary, interpretive or fictional classification;
 - description and visual asset references;
@@ -116,6 +119,7 @@ Scene definitions must support:
 - soundscape reference.
 
 Object definitions must support:
+
 - stable object ID;
 - name and description;
 - truth-layer classification;
@@ -125,6 +129,7 @@ Object definitions must support:
 - valid use targets.
 
 Quest definitions must support:
+
 - stable quest ID;
 - title and description;
 - optional or required status;
@@ -170,6 +175,7 @@ The Web Developer owns the visual interface and calls this public API. Do not cr
 ### Game-state requirements
 
 The game state must remain separate from:
+
 - cabinet purchase transactions;
 - the archive catalogue;
 - saved archive collections;
@@ -187,6 +193,7 @@ Follow only your own assignment.
 ### A. Systems Engineer
 
 **Owned paths:**
+
 - `js/game-engine.js`
 - `js/game-state.js`
 - `js/game-conditions.js`
@@ -203,6 +210,7 @@ Make the public API specified in this prompt available to the Web Developer.
 Use deterministic, testable logic. Add unit tests for state transitions, conditions, invalid actions, persistence, recovery and migration.
 
 Do not edit:
+
 - `index.html`;
 - `sw.js`;
 - game-specific CSS;
@@ -215,6 +223,7 @@ If your design requires changes to shared application integration, document the 
 ### B. Web Developer
 
 **Owned paths:**
+
 - `js/game-renderer.js`
 - `js/game-ui.js`
 - `css/game.css`
@@ -228,6 +237,7 @@ Use the Systems Engineer's public API. Do not build a second game-state engine.
 Load the Game Designer's structured scene, object and quest definitions.
 
 Build:
+
 - recognisable cabinet/forecourt presentation;
 - inspectable hotspots and focus feedback;
 - transition into a second space;
@@ -244,6 +254,7 @@ Integrate the existing machine sound system through `window.JIHANKI_AUDIO`. Do n
 Ensure script loading order is correct. Add new runtime files and assets to the service-worker shell deliberately and update the cache version.
 
 Do not edit:
+
 - game-engine or game-state modules;
 - Game Designer's JSON content;
 - `data/game-soundscape.json`;
@@ -255,6 +266,7 @@ Do not introduce a new rendering framework without a justified technical spike a
 ### C. Game Designer
 
 **Owned paths:**
+
 - `data/game-world.json`
 - `data/game-objects.json`
 - `data/game-quests.json`
@@ -267,6 +279,7 @@ Design a compact 5–10 minute experience around:
 **Cabinet Forecourt**
 
 Include:
+
 - the cabinet as the initial space;
 - one connected internal or adjacent space;
 - inspectable hotspots;
@@ -286,6 +299,7 @@ Do not edit runtime code, source archive records, CSS, sound modules or QA tests
 ### D. Sound Designer
 
 **Owned paths:**
+
 - `data/game-soundscape.json`
 - `docs/CABINET_FORECOURT_SOUND_DESIGN.md`
 
@@ -298,6 +312,7 @@ Coordinate its event names with the Systems Engineer's event contract and the We
 Use the existing audio system and its established source records.
 
 Requirements:
+
 - no audio autoplay before explicit user interaction;
 - one shared ambient loop, not duplicated players;
 - reuse the existing mute preference;
@@ -309,6 +324,7 @@ Requirements:
 Document the exact event-to-cue mapping, scene profiles, activation conditions and known limitations.
 
 Do not edit:
+
 - `js/audio.js`;
 - game rendering or UI files;
 - scene, object or quest definitions;
@@ -319,6 +335,7 @@ Do not overwrite original audio recordings.
 ### E. QA Engineer
 
 **Owned paths:**
+
 - new QA-specific tests under `tests/`, with filenames clearly separated from Systems Engineer unit tests;
 - `docs/CABINET_FORECOURT_QA_REPORT.md`
 - `docs/CABINET_FORECOURT_PLAYTEST_GUIDE.md`
@@ -329,6 +346,7 @@ Continue from the QA audit and regression suite already committed.
 Create integration tests against the agreed game-engine and interface contract.
 
 Test:
+
 - game initialization;
 - scene transitions and return;
 - inspection and collection;
@@ -353,6 +371,7 @@ Do not claim the game is playable until you have verified an actual integrated b
 Work in parallel on your assigned deliverables.
 
 **M1 — Compatible foundations**
+
 - Systems Engineer: runtime API, state model and condition evaluator.
 - Game Designer: validated scene/object/quest definitions.
 - Sound Designer: event mapping aligned with actual runtime events.
@@ -360,6 +379,7 @@ Work in parallel on your assigned deliverables.
 - Web Developer: renderer shell and integration surface.
 
 **M2 — First complete interaction**
+
 - Cabinet loads.
 - Interactive hotspots work.
 - Scene transition succeeds.
@@ -367,6 +387,7 @@ Work in parallel on your assigned deliverables.
 - Interface reflects the resulting state.
 
 **M3 — Complete vertical slice**
+
 - Collectible works.
 - Optional discovery can be completed.
 - Notebook/receipt response appears.
@@ -375,6 +396,7 @@ Work in parallel on your assigned deliverables.
 - Return to cabinet works.
 
 **M4 — Independent verification**
+
 - QA runs integration and regression tests.
 - Web Developer resolves visual and accessibility issues.
 - Systems Engineer resolves engine defects.

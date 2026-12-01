@@ -27,6 +27,7 @@ The game engine, scene definitions, quest logic and save system may be separate 
 The visible vending machine is the surface and body of the world.
 
 Existing components include:
+
 - the cabinet artwork;
 - eight selectors;
 - the CRT display;
@@ -42,6 +43,7 @@ The surface is not just decoration. It teaches the visitor how to interact with 
 This is the system that governs what the machine can do.
 
 Existing and potential components include:
+
 - stock and availability;
 - selection and dispensing;
 - credits and transactions;
@@ -58,6 +60,7 @@ These systems need an internal logic. For example, a record may have a catalogue
 The machine's archive is not just a list of records. Its places, events and relationships form an internal geography.
 
 Possible units:
+
 - **Object:** one photograph, video, sound, document or work.
 - **Room / region:** a contextual cluster of records associated with an event, place, subject or project.
 - **Route:** a documented real-world journey or a curated sequence with an explicitly stated basis.
@@ -113,6 +116,7 @@ The machine should not react to every action. Some encounters should remain quie
 Prefer gradual revelation over a tutorial explaining the whole system.
 
 Examples:
+
 - At first, a selector appears to open a simple category. Later, relationships show that its contents are distributed across several internal regions.
 - A receipt initially records a dispensed item. A later discovery makes it possible to follow the receipt back into the visitor's encounter history.
 - An event cluster is first presented as a room-like collection. Later, the same location appears from a different date or companion account.
