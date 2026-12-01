@@ -80,6 +80,20 @@ class FakeDocument {
     this.listeners.set(type, list);
   }
   createElement(tag) { return new FakeElement(tag); }
+  dispatch(type, fields = {}) {
+    const event = {
+      defaultPrevented: false,
+      immediatePropagationStopped: false,
+      preventDefault() { this.defaultPrevented = true; },
+      stopImmediatePropagation() { this.immediatePropagationStopped = true; },
+      ...fields
+    };
+    for (const callback of this.listeners.get(type) || []) {
+      callback(event);
+      if (event.immediatePropagationStopped) break;
+    }
+    return event;
+  }
 }
 
 function memoryStorage() {
@@ -141,10 +155,24 @@ test("the active cabinet host exposes visitor impressions through the physical b
   });
   const document = new FakeDocument(elements);
   let currentView = "archive";
+  let maintenanceActive = false;
+  let pendingTransaction = false;
+  let exitCalls = 0;
   const machine = {
     enterGameMode() { currentView = "game"; return { accepted: true }; },
+    exitGameMode() {
+      exitCalls += 1;
+      if (maintenanceActive) return { accepted: false, reason: "machine-in-service" };
+      if (pendingTransaction) return { accepted: false, reason: "transaction-busy" };
+      currentView = "home";
+      elements["screen-content"].innerHTML = '<div class="boot home-boot">JIHANKI HOME</div>';
+      return { accepted: true };
+    },
     getState() {
-      return { currentView, maintenanceActive: false, purchasePending: false, transaction: { status: "idle" } };
+      return {
+        currentView, maintenanceActive, purchasePending: pendingTransaction,
+        transaction: { status: pendingTransaction ? "pending" : "idle" }
+      };
     }
   };
   const audio = {
@@ -231,6 +259,51 @@ test("the active cabinet host exposes visitor impressions through the physical b
     assert.equal(storage.getItem("jihanki.collection.v1"), "archive-collection-untouched");
     assert.equal(storage.getItem("jihanki.receipts.v1"), "archive-receipts-untouched");
     assert.equal(storage.getItem("jihanki.machine.v1"), "machine-state-untouched");
+
+    const saveBeforeExit = storage.getItem("jihanki.game-engine.save.v1");
+
+    // Maintenance keeps ownership of physical HOME; the game host must not intercept it.
+    maintenanceActive = true;
+    const duringMaintenance = elements["home-button"].click();
+    assert.equal(duringMaintenance.defaultPrevented, false);
+    assert.equal(exitCalls, 0);
+    assert.equal(currentView, "game");
+    assert.equal(bank.hidden, false);
+
+    // A pending archive transaction rejects HOME without closing the current game/record context.
+    maintenanceActive = false;
+    pendingTransaction = true;
+    const blockedHome = elements["home-button"].click();
+    assert.equal(blockedHome.defaultPrevented, true);
+    assert.equal(exitCalls, 1);
+    assert.equal(currentView, "game");
+    assert.equal(bank.hidden, false);
+    assert.match(elements["machine-announcer"].textContent, /PENDING ARCHIVE TRANSACTION/);
+
+    // Once the transaction is clear, physical HOME exits to JIHANKI's own home renderer.
+    pendingTransaction = false;
+    const acceptedHome = elements["home-button"].click();
+    assert.equal(acceptedHome.defaultPrevented, true);
+    assert.equal(exitCalls, 2);
+    assert.equal(currentView, "home");
+    assert.equal(bank.hidden, true);
+    assert.match(elements["screen-content"].innerHTML, /JIHANKI HOME/);
+    assert.equal(storage.getItem("jihanki.game-engine.save.v1"), saveBeforeExit,
+      "leaving game mode must preserve the existing game save");
+
+    // Contextual re-entry resumes the same game engine; Escape uses the same machine exit.
+    elements["artifact-content"].dispatch("click", {
+      target: makeTarget({
+        "[data-game-trace-action]": Object.assign(follow, { dataset: { gameTraceAction: "follow" } })
+      })
+    });
+    assert.match(elements["screen-content"].innerHTML, /CABINET FORECOURT/i);
+    const escaped = document.dispatch("keydown", { key: "Escape" });
+    assert.equal(escaped.defaultPrevented, true);
+    assert.equal(exitCalls, 3);
+    assert.equal(currentView, "home");
+    assert.equal(bank.hidden, true);
+    assert.equal(storage.getItem("jihanki.game-engine.save.v1"), saveBeforeExit);
   } finally {
     restore.reverse().forEach(undo => undo());
   }
