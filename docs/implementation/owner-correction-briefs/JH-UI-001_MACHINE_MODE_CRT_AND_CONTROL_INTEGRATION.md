@@ -232,6 +232,7 @@ Use this decision:
 **Do not create a new window system.** openSystemPanel() is the current shared system-window path; openItem() is the existing archive record path. The game host must coordinate with those owners rather than implementing a parallel overlay/modal.
 
 When a machine window is opened while game mode is active:
+
 - preserve the current game scene and panel context;
 - do not mutate the game save merely because an archive/system window opened;
 - close the window through the established close/return behavior;
@@ -251,6 +252,7 @@ These are the next corrective milestones. They are a finite integration pass, no
 **Purpose:** prevent accidental cabinet redesign and reconcile stale instructions.
 
 Work:
+
 - Record the current working-branch HEAD and exact source files being changed.
 - Read this brief, the Machine Integration Contract, Cabinet Forecourt design and current Feature Registry before coding.
 - Mark old HOME-to-Forecourt wording as superseded in contract, design, Systems integration handoff and relevant Web handoff.
@@ -259,6 +261,7 @@ Work:
 - No runtime source change in this milestone.
 
 Acceptance:
+
 - Normal-home screenshot is identified as the visual preservation baseline.
 - The eight physical controls are distinguished from the eight archive selectors in all role handoffs.
 - No agent plans to rewrite cabinet shell, CRT container, home screen or global scaling.
@@ -270,6 +273,7 @@ Acceptance:
 **Feature IDs:** JH-FTR-001, 003, 008, 010, 014
 
 Work:
+
 - Change the host's physical HOME path to existing machine exitGameMode() API.
 - Synchronise host-local flags and action-bank visibility after accepted exit.
 - Preserve game save data and support re-entry/resume through FOLLOW RETURN TRACE.
@@ -278,6 +282,7 @@ Work:
 - Handle pending transaction and maintenance guards safely.
 
 Acceptance:
+
 - First load displays the original home.
 - Entering game displays Forecourt in the original CRT.
 - Physical HOME from Forecourt, Return Channel, Pocket, Notebook and Status exits to original home.
@@ -293,6 +298,7 @@ Acceptance:
 **Feature ID:** JH-FTR-006
 
 Work:
+
 - Replace visible microtext inside the eight circles with inline SVG pictograms.
 - Keep transparent overlay/background and measured positions.
 - Keep scene-dependent icon/name/action mapping in one authoritative mapping, not parallel mappings.
@@ -300,6 +306,7 @@ Work:
 - Check visual registration against actual cabinet screenshot at native cabinet scale.
 
 Acceptance:
+
 - No words are rendered inside small circular physical controls at rest.
 - Eight distinct/recognisable abstract glyphs appear over existing button faces during valid game mode.
 - Forecourt/Return Channel changes glyph and accessible name together.
@@ -314,6 +321,7 @@ Acceptance:
 **Feature IDs:** JH-FTR-004, 005, 007, 012
 
 Work:
+
 - Audit and remove independent green palette and hard-coded green colors from css/crt-game.css.
 - Reuse existing JIHANKI color/font tokens and CRT effects.
 - Recompose the scene around the actual 549.18 × 431.25 CRT content surface.
@@ -323,6 +331,7 @@ Work:
 - Prevent nested scroll traps and controls clipped at bottom edge.
 
 Acceptance:
+
 - Game CRT uses same palette, font roles, scan-line treatment and visual grammar as normal JIHANKI machine.
 - No new green-only theme remains.
 - Forecourt and Return Channel are usable at native CRT dimensions.
@@ -337,6 +346,7 @@ Acceptance:
 **Feature IDs:** JH-FTR-008, 012, 014, 015, 016, 017
 
 Work:
+
 - Map every non-game JIHANKI mechanic to its existing owner and presentation surface using §8.
 - Identify game features that genuinely need a larger display and reuse #artifact, openSystemPanel() or openItem() rather than creating another modal.
 - Keep game Pocket separate from archive Collection/Museum.
@@ -346,6 +356,7 @@ Work:
 - Do not move an entire mechanic into the game host when the machine already exposes a public module API.
 
 Acceptance:
+
 - Every moved/borrowed mechanic has one existing source of truth and one UI owner.
 - Existing Memory Map, Collection, Search, Sound Lab, Chronology, Archaeology, record/media, location, maintenance and receipt flows still work.
 - A game-opened archive/system window closes back to exact game context.
@@ -359,6 +370,7 @@ Acceptance:
 **Feature IDs:** JH-FTR-001–017
 
 Work:
+
 - Run automated tests on exact final branch HEAD.
 - Test full cabinet and CRT at native logical size and actual browser viewport sizes.
 - Test phone portrait, phone landscape, tablet and desktop, plus browser zoom/text scaling.
@@ -366,6 +378,7 @@ Work:
 - Record actual screenshots for home, Forecourt, Return Channel, Pocket, Notebook, Status, archive overlay, map/system overlay and post-HOME return.
 
 Acceptance:
+
 - Final source SHA and CI workflow IDs are recorded.
 - No control is clipped, obscured, too small to activate or mislabeled.
 - Home/game transition can be repeated without state loss.
