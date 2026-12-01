@@ -457,7 +457,14 @@
     if (wasOpen) gameModeOverlayAudioState = null;
     artifactRenderToken += 1;
     artifact.classList.remove("open");
-    setArtifactWideMode(false);
+    // Keep closeArtifact self-contained for the machine's existing dialog lifecycle.
+    const wideWindow = artifact.querySelector?.(".artifact-window");
+    wideWindow?.classList.remove("artifact-window--wide");
+    const widthToggle = artifact.querySelector?.("#artifact-width-toggle");
+    if (widthToggle) {
+      widthToggle.setAttribute("aria-pressed", "false");
+      widthToggle.textContent = "WIDE VIEW";
+    }
     artifact.setAttribute("aria-hidden", "true");
     if (artifactContent.querySelector(".sound-installation")) {
       window.JIHANKI_SOUNDSCAPE.dispose(artifactContent);
