@@ -1,23 +1,23 @@
 # JIHANKI — Artistic Direction
 
-**Status:** Working direction, 1 December 2026  
+**Status:** Owner-directed integrated art-game direction, 2 December 2026  
 **Project:** JIHANKI (自販機)  
 **Form:** Browser-based artwork / exploratory web experience / interactive memory archive
 
 ## 1. Working definition
 
-JIHANKI is an exploratory web artwork built from material gathered during a journey through Japan. It is presented through the metaphor and interface of a Japanese vending machine. The visitor encounters photographs, recordings, video, documents, performances and fragments of recollection, then follows connections between them.
+JIHANKI is an exploratory art game and interactive memory archive built from material gathered during a journey through Japan. The game is the primary experiential structure; the archive is its world, source material, evidence system, geography, memory and audiovisual substance. The Japanese vending machine is both the visible interface and the world that connects these materials. The visitor encounters photographs, recordings, video, documents, performances, places and recollections through the machine's controls and follows their relationships as part of one continuous experience.
 
-The work should feel less like browsing a completed catalogue and more like discovering how one fragment leads to another. It is a prepared field of material in which the visitor can make a personal route through the archive.
+The work should feel like exploring a living archive-world, not switching between an archive website and a separate game. Map, chronology, Search, record inspection, collection, receipts, listening, maintenance and authored investigations are different ways of interacting with the same system. The visitor can make a personal route through it without being forced into a fixed order.
 
 **One-sentence description:**  
-JIHANKI is an interactive memory archive in the form of a vending machine: a place where photographs, sounds, documents and events lead into one another, allowing each visitor to find a different path through a journey in Japan.
+JIHANKI is an exploratory art game in the form of a Japanese vending machine: an interactive memory world where real photographs, sounds, documents, places and events connect through exploration, machine operations and each visitor's personal path.
 
 ## 2. What the work is — and what it is not
 
-JIHANKI can be called an *art game* as an artistic direction, and an *exploratory web artwork* as a practical description. The word *quest* should be used carefully. It suggests a goal, a puzzle sequence or a task that the visitor is expected to complete. Those are not the central promise of the current work.
+JIHANKI is an art game as its central artistic and experiential form, and an interactive memory archive as its actual material and structure. These are not two products or two modes of the work. The archive is not a content library attached to a game; it is what the game is made of. The game is not a separate layer placed over an archive website; it is the way visitors explore, encounter, connect, interpret and remember the archive through the machine.
 
-The project may contain quests, secrets, conditional discoveries, collection mechanics and traces that reward a visitor for following a particular sequence. They are parts of the experience, not a requirement that every visit become a puzzle-solving exercise.
+The word quest should be used carefully. A specific authored investigation may have conditions or a sequence, but the whole experience does not require a compulsory main quest. Reading a document, listening to a recording, following a relationship, examining a photograph, exploring a place cluster, using Sound Lab or returning to a saved fragment are all valid forms of play.
 
 It is also not primarily:
 
@@ -25,9 +25,11 @@ It is also not primarily:
 - a chronological photo gallery;
 - a database whose main purpose is to expose every record in a tidy taxonomy;
 - a linear story with one mandatory route or ending;
-- a game whose success is measured by completion, score or winning.
+- a game whose success is measured by completion, score or winning;
+- a fictional game world that uses the archive only as background texture;
+- an archive website with an optional game bolted onto it.
 
-These formats may appear as optional views or references, but none should define the whole experience.
+These formats may appear as individual views, tools or authored sequences, but none defines the whole work.
 
 ## 3. Central artistic principle: a prepared rhizome
 
@@ -405,6 +407,80 @@ A scene may depict a roadside place, room, tunnel, internal mechanism or dreamli
 
 Separate game-state modules, scene data, schemas and save namespaces are acceptable because they are internal implementation boundaries. They must not result in a second application or duplicate player-facing controls. Consult `JIHANKI_MACHINE_INTEGRATION_CONTRACT.md` for acceptance criteria and role boundaries.
 
+
+## 28. One integrated game: the archive is the world
+
+The game and archive are one experience. Do not design them as a main game plus an optional archive feature, or as an archive site plus an optional exploration mode. JIHANKI is the game; the archive is the actual world and material through which it is played.
+
+Every major archive system should have a meaningful role in the experience:
+
+- **Memory Map** is spatial orientation through actual places and place-based encounters.
+- **Chronology** is temporal orientation through events, visits, recordings and later works.
+- **Search** is direct retrieval into the machine's contents; it is always a valid way to play.
+- **The eight selectors** are the cabinet's tactile access points to canonical archive categories.
+- **The record viewer** is the inspection surface for source material, provenance, long-form text and media.
+- **Relationships / Memory Archaeology** are authored paths between records, with the reason and evidence status visible.
+- **Collection** is the visitor's chosen shelf of real archive fragments; game inventory remains a distinct set of operational objects.
+- **Receipts** preserve machine operations and meaningful encounter paths.
+- **Memory Traces** provide authored routes through existing records when a source-grounded sequence exists.
+- **Field Impressions and the notebook** hold the visitor's personal, interpretive response.
+- **Sound Lab** is a machine-native listening instrument for field textures and source families.
+- **Archive Listening** is the music catalogue and listening space.
+- **Maintenance** is a deeper operational reading of the same machine.
+- **Personality, Quiet Signals and Anomalies** let the machine respond to meaningful conditions, sparingly and consistently.
+
+A feature is not integrated merely because the game links to it. It must preserve shared record identity, return context, state ownership, controls, audio/accessibility behaviour and a coherent reason for belonging to the machine-world. Avoid implementing another map, collection, audio mixer, record viewer, search system or journal when an existing owner already provides that function.
+
+### One encounter, several depths
+
+A single archive record should be able to open several meaningful levels of interaction:
+
+1. **Encounter:** the visitor notices the record in a scene, category, map, chronology, search result or receipt.
+2. **Inspection:** the canonical record opens in the existing artifact viewer with its real source, metadata and documentary context.
+3. **Connection:** the visitor can follow a typed relationship to another record, place, event, sound or work.
+4. **Investigation:** where authored conditions make sense, the record can provide evidence, a clue, an object association or an access condition.
+5. **Personal memory:** the visitor can collect the record, preserve a receipt, revisit it through their path or add an interpretive notebook entry.
+
+Not every record needs all five depths. The principle is that the archive remains available and meaningful inside gameplay, and gameplay can deepen the visitor's encounter with the archive without altering its source truth.
+
+### Continuous navigation and machine states
+
+The normal JIHANKI home remains the stable orientation point, with Memory Map as the primary entry into the archive-world. Archive, exploration, inspection, notebook, collection and service are contextual states within the same application. The term game mode may remain useful to describe an internal runtime state, but it must not imply a separate product or a detached destination.
+
+Physical HOME follows the owner-approved lifecycle: it returns to ordinary JIHANKI home and preserves game progress. BACK TO TRACE returns from an archive view to the saved investigation context. Both are navigation within one continuous machine-world.
+
+### Shared presentation and material integrity
+
+Archive, exploration and service can have different compositional registers, but they share the existing cabinet, CRT, typography, colour tokens, controls and audio system. The CRT should remain restrained and legible: one principal visual or record, one primary action or question and one secondary status line. Longer material belongs in the existing record or system windows.
+
+Real photographs and recordings retain their source colour, provenance and context. Fictional machine spaces may use authored drawings, diagrams, collage or atmospheric imagery, but the visitor should be able to distinguish the invented layer from documentary evidence.
+
+### Five rules for every visitor-facing element
+
+Apply the five binding rules in the Art Game Design Bible and Development Milestones:
+
+1. Show the material before interpreting it.
+2. Keep documentary, recollection, interpretation and fiction distinguishable.
+3. Use the machine voice only where the machine is speaking.
+4. Make every connection concrete and legible.
+5. Reward attention, not completionism.
+
+These rules govern not only copy but also quest design, object descriptions, environmental clues, sound interpretation, user-created notes and UI feedback.
+
+### Test of integration
+
+Before approving a new screen, scene, quest or mechanic, ask:
+
+- Which canonical archive records, places, documents or sounds does it use?
+- Which existing machine/archive subsystem owns the underlying function?
+- What can the visitor do here that they could not do through a simple link?
+- How does it preserve the source record and its truth layer?
+- How does it connect back to the wider archive-world?
+- Does it reuse the existing control, viewer, map, collection, receipt or audio owner?
+- Can the visitor return to the previous context or ordinary JIHANKI home?
+- Does it feel like another part of the same machine, rather than another app inside it?
+
+If these questions have no clear answer, simplify the feature or do not build it.
 
 ## Owner-correction briefs — current owner decisions
 
