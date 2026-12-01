@@ -3,7 +3,7 @@
   "use strict";
 
   const VIEWS = Object.freeze([
-    "idle", "category", "location", "exploration", "temporal", "museum", "service"
+    "idle", "category", "location", "exploration", "temporal", "museum", "service", "game"
   ]);
   const OVERLAYS = Object.freeze(["none", "panel", "record"]);
   const LIMITS = Object.freeze({ credits: 9 });
@@ -16,6 +16,8 @@
     CLOSE_OVERLAY: { from: "*", view: "same", overlay: "none" },
     ENTER_SERVICE: { from: "*", view: "service", overlay: "none", clearsSelection: true },
     EXIT_SERVICE: { from: ["service"], view: "idle", overlay: "none", clearsSelection: true },
+    ENTER_GAME_MODE: { from: "*", view: "game", overlay: "none", clearsSelection: true },
+    EXIT_GAME_MODE: { from: ["game"], view: "idle", overlay: "none", clearsSelection: true },
     INSERT_CREDIT: { from: "*", transaction: "credit-accepted", maximumCredits: 9 },
     PURCHASE_ATTEMPT: { from: "*", transaction: ["blocked", "pending"], reservesCredit: true },
     PURCHASE_COMPLETE: { from: ["pending"], transaction: "dispensed" },
@@ -70,6 +72,22 @@
     }
 
     switch (event) {
+      case "ENTER_GAME_MODE":
+        if (state.view === "service") return result(state, false, "machine-in-service");
+        if (state.purchasePending || state.transaction.status === "pending") {
+          return result(state, false, "transaction-busy");
+        }
+        state.view = "game";
+        state.overlay = "none";
+        state.selectedId = null;
+        return result(state, true);
+
+      case "EXIT_GAME_MODE":
+        state.view = "idle";
+        state.overlay = "none";
+        state.selectedId = null;
+        return result(state, true);
+
       case "NAVIGATE_HOME":
       case "BROWSE_CATEGORY":
       case "SHOW_LOCATION":
