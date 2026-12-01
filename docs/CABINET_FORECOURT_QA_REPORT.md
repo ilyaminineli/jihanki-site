@@ -1,180 +1,205 @@
-# JIHANKI — Cabinet Forecourt QA Audit
+# JIHANKI — Cabinet Forecourt QA Integration Report
 
 **Date:** 1 December 2026  
 **Role:** QA Engineer  
-**Target branch:** docs/art-game-direction-and-milestones  
-**Decision:** NOT READY FOR GAMEPLAY ACCEPTANCE — the Cabinet Forecourt runtime is not present in the inspected branch.
+**Target branch:** \`docs/art-game-direction-and-milestones\`  
+**Latest inspected feature HEAD:** \`8307a768a539bc2fc7281945ee4b83c83fe6673f\`  
+**Result:** Automated integration suite green; two explicit TODOs remain; real-browser/device playtest is still required.
 
 ## 1. Executive result
 
-The existing archive application has a passing repository-integrity baseline. The QA contribution adds an isolated Node.js regression suite for the current cabinet transaction model, browser-local collection behaviour and the optional Satyam 1 archive trace.
+The shared branch now contains a two-scene Cabinet Forecourt implementation. QA has added an isolated fake-browser integration harness and exercised the actual \`game.html\` module flow against the current world JSON and the canonical archive record \`photo-02\`.
 
-The requested playable slice cannot yet be accepted or playtested. The inspected branch contains the design and agent-delegation package, but does not contain game scenes, game objects, quest definitions, a game-state runtime, a game save manager or game-specific input/rendering modules. The existing website remains an interactive archive, not yet a playable Cabinet Forecourt game.
+The latest confirmed QA workflow completed with **36 tests, 34 passed, 0 failed and 2 TODO**. The two TODOs are known integration gaps, not passing assertions:
 
-No runtime, canonical archive record, source media, CSS, service-worker shell list or application entry point was changed by this QA contribution.
+1. ArrowLeft/ArrowRight do not move hotspot focus because the event key is lowercased before comparison with mixed-case literals.
+2. The agreed \`window.JIHANKI_GAME_ENGINE.create({ world, objects, quests })\` public factory is not exposed. The current page imports individual functions from \`core.mjs\` directly.
 
-## 2. Scope, branch and inspection limits
+The latest archive-integrity workflow also passed: world validation, 14 game-core tests, interface/shell validation, archive/relationship/local-path validation and media-manifest verification.
 
-The audit read the eight required game-design documents and inspected the repository tree, current application entry point, JavaScript module inventory, structured archive/document models, media manifest, CSS hierarchy, service worker, validation scripts and GitHub Actions workflow.
+**This is not a real-browser release sign-off.** The integration harness runs the real ES module against a small simulated DOM in Node. It verifies DOM wiring and state effects, but does not render pixels, dispatch real touch/pointer events, test browser audio output or replace an unfamiliar-player session. No screenshot or recorded 5–10-minute browser playtest was captured.
 
-At the start of the audit, the named branch pointed to 94e3dfd (17 commits ahead of main and zero behind). The QA additions were committed only to the named feature branch. At the latest branch check (PR head `b65849a4`), the branch was 30 commits ahead of `main` and zero behind. The associated pull request #18 remained open and draft; it was not merged. No deployment was initiated.
+## 2. Synchronization and branch status
 
-**Working-tree limitation:** repository inspection was performed against the remote GitHub branch. The connector does not expose a local clone's uncommitted or untracked files, so local working-tree cleanliness and local stashes cannot be certified. No claim is made that a developer's local checkout is clean.
+The branch was re-read from the remote repository during this round; recent collaborator commits changed the quest conditions and sound handoff while QA was in progress. The final integration test follows the latest authored quest definition at the time of the last test run.
 
-The original branch tree contained 435 files, including 26 JavaScript modules, 12 CSS files, seven validation/build scripts and 341 media files (559,398,568 bytes in total). The latest tree after the QA test additions contained 440 files, before these two QA documents were added. Binary media were audited through the repository tree, README context and committed manifest; every binary was not individually opened or listened to in this QA pass.
+At the latest branch comparison:
 
-## 3. Architecture audit
+- Feature branch HEAD: \`8307a768a539bc2fc7281945ee4b83c83fe6673f\`
+- Feature branch: **47 commits ahead and 2 commits behind** \`main\`
+- PR #18: open, draft, not merged
+- Deployment: none initiated
 
-### Existing application foundations
+**Local working-tree limitation:** this environment exposes remote GitHub branch content, not a local clone. Local uncommitted/untracked files and stashes cannot be certified.
 
-- The current site is a single-page browser application rooted at index.html. It uses plain JavaScript modules that register APIs on window; there is no package manifest or existing browser-test framework.
-- The physical cabinet, CRT, selectors and interaction shell are implemented in js/machine.js and the CSS shell/screen styles.
-- js/interaction-model.js is a focused state machine for existing archive views, overlays, credits and purchase transactions. It is not a game-world state engine and should remain separate.
-- data/archive.js owns stable catalogue IDs. data/documents.json owns long-form content, claims, citations, testimony and other structured documents. New game scenes should reference archive IDs rather than copy archive records.
-- js/relationships.js provides typed record connections; js/geography.js and js/map.js provide geographic/archive map structure; js/temporal.js supports chronology; js/museum.js records a visitor-local trail and collection context.
-- js/collection.js manages the browser-local saved-record collection and collectible objects. js/receipts.js creates machine receipts. js/events.js maintains a bounded local event journal.
-- js/audio.js already provides ambient machine audio, mute persistence and foreground-media suppression. A parallel sound-design handoff now exists in `data/game-soundscape.json` and `docs/CABINET_FORECOURT_SOUND_DESIGN.md`; it references the shared audio API and existing archive sound records, but remains declarative and is not wired to a game scene or event runtime.
-- The handoff's cue keys and source IDs are checked by `tests/soundscape-handoff.test.mjs`, but this is not a full JSON Schema validator. `JIHANKI_AUDIO.toggleMute()` mutes the persistent loop and prevents newly requested cues; one-shot `Audio` instances created by `eventCue()` are not retained for immediate cancellation. The sound handoff documents this limitation, so an integrated runtime must account for the short one-shot tail or request a core audio-owner change.
-- js/personality.js, js/quiet-signals.js, js/field-impressions.js and js/memory-traces.js already provide limited responses or archive traces.
-- sw.js currently uses the jihanki-shell-v59 and jihanki-runtime-v59 cache namespaces. New scripts or assets will need to be added to the shell list and the cache version will need an integration-owner decision.
-- scripts/validate-archive.mjs checks archive records, relationships, local asset references, structured documents, markdown links and media manifest integrity. scripts/validate-interface.mjs checks interface hierarchy, established cabinet/CRT geometry, local stylesheet references and shell cache membership.
+### Branch coordination incident — owner attention required
 
-### Game architecture not yet found
+Two QA-only correction commits were accidentally created on the default branch after I omitted the explicit \`branch\` argument on two GitHub file updates:
 
-The inspected tree has no game-specific scene/world definitions, game-object schema, quest schema, deterministic condition evaluator, game-state store, versioned game-save/migration module, game input controller, game renderer or Cabinet Forecourt scene. No schema validator or fixture set exists for those game data types.
+- \`1cf73756a5fdd5981080eeff656b348d164f2e64\` — \`qa: initialize fake DOM from game shell visibility\`
+- \`f6240a8671d7686c748a72ff97f07adca118bcf1\` — \`qa: correct archive entry markup assertion\`
 
-The existing collection, receipts, event journal and interaction model solve separate archive-machine responsibilities. Treating any one of them as the universal game save or progression engine would create the coupling the Design Bible explicitly warns against.
+A compare of the original common base \`8ed738815a41ba95844981a0278a16f7e27a49b2\` to the current \`main\` confirms those are the two main-only commits; they add only \`tests/helpers/fake-game-browser.mjs\` and \`tests/game-integration.test.mjs\`, not application runtime, archive content or media. Equivalent QA corrections were also committed to the requested feature branch with an explicit branch argument.
 
-### Runtime integration points to preserve
+I have not reset, amended, force-pushed or reverted \`main\`. The owner should decide whether/how to remove the two accidental main commits. This is why the feature branch currently reports two commits behind \`main\`; I have not merged or rebased either branch to conceal the incident.
 
-1. Keep archive record IDs canonical; scene/object/quest data should refer to them.
-2. Keep game state separate from purchase credits and cabinet transaction state.
-3. Preserve current selectors, search, chronology, Memory Map, collection, receipts, maintenance and Sound Lab.
-4. Add new script and stylesheet paths to the service-worker shell deliberately; do not silently serve a stale runtime to returning visitors.
-5. Keep documentary, interpretive and fictional content distinct. The existing source records remain unchanged.
+## 3. Current architecture and integration audit
 
-## 4. Existing baseline and automated QA additions
+### Current runtime structure
 
-### Existing repository CI
+- \`game.html\` is a separate Cabinet Forecourt page. \`index.html\` retains the archive and adds the entry link.
+- \`data/game/world.json\` contains two scenes, two game objects and one optional quest. \`data/game/schemas.json\` contains the authoring schema definitions.
+- \`js/game/core.mjs\` contains world validation, initial state creation, condition evaluation, spot actions, scene entry/return, inventory, notebook and state validation.
+- \`js/game/save.mjs\` owns the game-local save, backup, recovery, migration, import/export and reset.
+- \`js/game/app.mjs\` loads world data, builds the DOM presentation, binds controls, calls the core functions and integrates the existing \`JIHANKI_AUDIO\`.
+- \`sw.js\` now uses cache namespace v61 and includes the game page, runtime modules, world/schema files and game styles.
+- The existing archive transaction model, collection, receipts, maintenance and canonical archive remain separate from game state.
 
-The latest confirmed archive-integrity workflow completed successfully. Its job ran:
+### Current slice content
 
-- JavaScript syntax checks over the existing application, service worker and scripts;
-- interface hierarchy and cabinet/CRT geometry validation;
-- archive, relationship, document and local-asset validation;
-- media-manifest verification.
+The world begins at **Cabinet Forecourt** and transitions into **Return Channel**. Both constructed spaces and both game objects are labelled fictional. The field notebook classifies visitor-written impressions as interpretive.
 
-The repository's existing validator suite therefore passes at the inspected baseline. These checks do not exercise the future game runtime.
+The forecourt opens canonical archive record \`photo-02\` (“A single machine under shelter”) by ID; its record is not copied into game inventory or duplicated in game data.
 
-### Added QA suite
+The latest optional quest, **The Three Marks**, has these three deterministic completion conditions:
 
-The QA contribution adds a no-dependency Node.js test command: node --test tests/*.test.mjs. It runs in a separate GitHub Actions workflow on Node.js 22.
+1. Collect \`obj-carbon-slip\`.
+2. Inspect \`relay-plate\`.
+3. Select LISTEN at \`return-pipe\`.
 
-| Test file | Coverage |
-| --- | --- |
-| tests/interaction-model.test.mjs | Initial state; rejected transitions; view and overlay navigation; service return; credit cap; purchase prerequisites; pending transactions; abort/recovery/refund; home navigation during a pending transaction; receipt-code matching. |
-| tests/collection-storage.test.mjs | Collection persistence across module reload; stable archive IDs; distinct receipt objects; idempotent field impressions; malformed import rejection; memory fallback when storage is denied; clear/reset. |
-| tests/satyam-trace-source.test.mjs | Three canonical source IDs; source-document provenance; correct Satyam 1 versus Satyam No. 7 distinction; real source media paths; typed relationship edges; optional trace completion only after all three records are encountered. |
-| tests/soundscape-handoff.test.mjs | Soundscape handoff schema/activation metadata; stable sound-source IDs and manifest paths; shared audio API/profile/cue-key compatibility; mute prevents new cue instances; one-shot sequence behavior. |
-| tests/helpers/browser-harness.mjs | Isolated VM harness and controllable localStorage test double. |
+The sound response has a written equivalent; actual audio playback, speaker availability and volume are not progression requirements. Seating the slip in \`slip-slot\` and operating the cooling relay are optional interactions under the latest design data.
 
-**Latest confirmed QA result:** workflow run 46652051399, “JIHANKI QA baseline tests”, completed successfully: 18 tests, 18 passed, zero failed, zero skipped. Runtime was approximately 130 ms on Node.js 22.23.5.
+### Public API contract deviation
 
-The initial test attempt found a QA assertion using the wrong field name for the Satyam chapter provenance. The document schema uses sourceProvenance. The assertion was corrected and the final run passed; no source-document or production runtime changes were required.
+The coordinated implementation brief specified a browser-facing \`window.JIHANKI_GAME_ENGINE.create({ world, objects, quests })\` factory with a snapshot/subscription/command API. The current implementation does not expose that object. Instead, \`app.mjs\` imports functions such as \`validateWorld\`, \`createInitialState\`, \`applySpotAction\` and \`returnToCabinet\` directly from \`core.mjs\`, and the app module owns the current state variable.
 
-These tests are regression coverage for the existing archive-machine systems. They are not game-engine acceptance tests.
+This implementation can run its current slice, but it does not satisfy the explicit shared API contract. The Systems Engineer and Web Developer should either provide the agreed façade or document an owner-approved contract change before additional collaborators integrate against it.
 
-## 5. Satyam 1 source verification — optional archive integration only
+The content layout also differs from the agreed path list: the current data is consolidated under \`data/game/world.json\` and \`data/game/schemas.json\`, rather than separate \`data/game-world.json\`, \`data/game-objects.json\` and \`data/game-quests.json\` files. This should be treated as an explicit architecture/content contract decision, not silently assumed to be equivalent by future agents.
 
-The existing Satyam trace was checked against its actual structured archive material before being included in the regression suite.
+## 4. QA files added in this round
 
-- photo-127 is the earlier ridge/lookout photograph of the Satyam 1 site.
-- daily-2026-08-03 is the source-derived chapter “Machines / Memory / The Hidden History — 3 August 2026”.
-- photo-173 is the present-day clearing at the Satyam 1 site.
-- The chapter's preserved visit section includes both image references and the Koba-san visit account.
-- The authored links connect the two photographs with the 3 August visit chapter in the relevant directions.
-- The chapter explicitly distinguishes Satyam 1 from Satyam No. 7. The latter is identified as the separate planned / near-completed sarin-production facility; photo-173 is not presented as that plant.
+- \`tests/helpers/fake-game-browser.mjs\` — deterministic DOM, localStorage, keyboard-event and shared-audio test doubles; imports the real game app module.
+- \`tests/game-integration.test.mjs\` — end-to-end-in-module integration flow and static shell/accessibility/cache checks.
 
-The source test verifies stable IDs, relationship edges, the structured source chapter and media-manifest paths. It does not make Satyam 1 the Cabinet Forecourt discovery. The trace remains an optional archive integration test only.
+The helper and test files are within QA ownership. No runtime, world/quest data, CSS, service-worker, audio, Systems Engineer unit-test or canonical archive file was edited by QA.
 
-**Editorial integration note:** js/memory-traces.js creates an authored memory-trace field pass, but the definition does not currently carry an explicit truthLayer field. Before reusing its text as a game artifact, the content owner should label the authored interpretation as interpretive and retain the documentary source references separately.
+### What the integration flow verifies
 
-## 6. Findings and risks
+1. The game page boots with the forecourt and six authored hotspots; no ambient start occurs during boot.
+2. The explicit begin action starts the existing audio adapter.
+3. The \`photo-02\` hotspot opens a documentary source panel and stores only its stable archive ID.
+4. Collecting the carbon slip twice results in one inventory ID and one pickup cue sequence.
+5. The side seam enters Return Channel; the machine profile changes to \`service\`.
+6. Comparing before the quest evidence is complete is rejected.
+7. Collecting the slip, inspecting the relay plate and listening at the return pipe completes the optional discovery; the notebook reward and rubbing object appear.
+8. The test also checks that seating the slip is not required by the current quest.
+9. A visitor-authored note is stored with the \`interpretive\` truth layer.
+10. Progress, scene, inventory and notebook entries survive app reload using the game-only storage key.
+11. Returning to the cabinet restores the forecourt and \`idle\` audio profile.
+12. WASD focus movement works in the simulated DOM.
+13. HTML, focus, responsive media-query, reduced-motion and service-worker shell references are present.
 
-### Blocker — Cabinet Forecourt is not implemented in this branch
+The existing systems tests continue to cover state transitions, version migration, corrupt-save recovery, future-version preservation, reset isolation and game-world validation.
 
-No playable scene or game runtime is present. Consequently, none of the ten requested vertical-slice acceptance points can currently be tested end to end: cabinet start environment, inspectable game hotspots, space transition, game collectible, multi-condition discovery, notebook/field response, versioned game save, game ambient sound and mute, keyboard/touch movement, or reliable return to cabinet.
+## 5. Latest automated results
 
-Existing cabinet interactions, receipts, collection and ambient audio are not substitutes for those game behaviours. The separate sound-design handoff is not runtime integration: its `game.*` event names remain explicitly marked as proposed and awaiting alignment with the systems engineer.
+**QA workflow:** run #35, ID \`46657608702\`, commit \`8307a768\`
 
-### High — no independent game save contract
+- Node.js 22, \`node --test tests/*.test.mjs\`
+- 36 tests total
+- **34 passed**
+- **0 failed**
+- **2 TODO**
 
-Existing data is stored by separate modules and keys. The archive collection and receipts have their own formats, but there is no versioned top-level game save with migrations, corrupt-save recovery, import/export, reset confirmation and explicit game-state ownership. Do not reuse the collection payload as a whole-game save.
+**Archive/integration validator:** run #1203, ID \`46657608718\`, same commit
 
-### Medium — current collection import drops memory-trace subtype metadata
+- JavaScript syntax checks: passed
+- Cabinet Forecourt world validation: passed
+- World inventory: 2 scenes, 2 objects, 1 quest
+- Canonical archive reference: \`photo-02\`
+- Game-core unit tests: **14/14 passed**
+- Existing interface hierarchy and cabinet/CRT geometry validation: passed
+- Archive, relationship, local-path and HTML/script validation: passed; 361 runtime archive records
+- Media manifest: current; 341 assets
 
-The existing collection importer preserves the kind/sourceIds fields only when an imported object has kind equal to field-impression. A field pass created with kind equal to memory-trace therefore loses its explicit subtype and sourceIds during import. This is a current archive-collection compatibility issue to review before relying on collection export/import for trace portability. It is not fixed in this QA-only change.
+Both workflows completed successfully at the feature head shown above.
 
-### Medium — pull-request path filter omits media and assets
+## 6. Open defects and verification limits
 
-The existing archive workflow's push path filter includes assets/** and media/**, but its pull_request path filter does not. A PR that changes only media or assets may therefore not trigger the same integrity checks. The workflow should be aligned by the integration owner.
+### TODO — Arrow key navigation
 
-### Medium — no browser/device end-to-end coverage
+In \`js/game/app.mjs\`, the key handler evaluates \`event.key.toLowerCase()\` but compares the result against \`"ArrowRight"\`, \`"ArrowLeft"\`, \`"ArrowDown"\` and \`"ArrowUp"\`. Those strings are mixed-case, so the arrow-key branches are not reached. The simulated integration test demonstrates this and remains TODO. The WASD branches work.
 
-The repository has static validators and now has Node VM regression tests, but no Playwright/WebDriver setup and no browser automation for actual focus, touch, responsive layout, audio permissions, reduced motion or screen-reader interaction. Those require a built scene and browser/device session.
+**Owner:** Web Developer.  
+**Reproduction:** enter the game, focus a hotspot, press ArrowRight or ArrowLeft; focus does not advance. Press D or A; focus advances.
 
-### Low — stale research README reference
+### TODO — Shared engine factory API
 
-The root README references documents/research/README.md, but the inspected tree contains no documents/ directory. The canonical structured research content is currently under data/documents.json. Update or remove the stale reference when the documentation owner reviews the README.
+\`window.JIHANKI_GAME_ENGINE.create\` is undefined after app boot. The TODO test records the missing agreed interface.
 
-### Environment limitation — local uncommitted work is unknown
+**Owner:** Systems Engineer / Web Developer.  
+**Required decision:** implement the agreed API or obtain owner approval for a revised boundary and update the shared integration contract.
 
-The remote branch and history were inspected, but no local checkout was available. Local uncommitted files, stashes and locally configured deployment state remain unverified.
+### Real-browser and accessibility acceptance still pending
+
+The fake DOM does not verify actual browser layout, pointer/touch hit testing, viewport clipping, screen-reader announcements, real focus behaviour, audio permissions/playback, reduced-motion rendering or browser storage quota behaviour. CSS and HTML hooks are statically checked, not visually inspected on devices.
+
+No unfamiliar-player playtest has established that the slice reliably lasts 5–10 minutes or that the optional discovery is understandable without help. Use \`docs/CABINET_FORECOURT_PLAYTEST_GUIDE.md\` for that session.
+
+### Existing archive regressions
+
+The repository validators confirm existing archive structure, links, local assets, media and interface geometry. They are not a full browser regression of search, map, chronology, collection, receipts, maintenance or listening interactions. Those still require a real-browser pass against the built branch.
 
 ## 7. Cabinet Forecourt acceptance matrix
 
-| Requirement | Current result | Evidence / next test |
+| Requirement | QA result | Evidence / limitation |
 | --- | --- | --- |
-| Recognizable cabinet/forecourt game start | BLOCKED | No game scene or entry route. |
-| Inspectable game elements | BLOCKED | No game hotspot/inspection model. |
-| Transition into a second internal/adjacent space | BLOCKED | No scene graph or transition runtime. |
-| One collectible game object | BLOCKED | Existing archive collectibles are not game inventory objects. |
-| Optional discovery with two or three deterministic conditions | BLOCKED | No game condition evaluator or quest schema. |
-| Receipt, notebook or field-impression response | PARTIAL / NOT GAME-VERIFIED | Existing archive receipts and field passes exist; no game event is wired to them. |
-| Browser-local versioned game save and recovery | BLOCKED | Existing archive persistence is fragmented; no game save schema/migrations. |
-| Ambient game sound with mute option | PARTIAL / NOT GAME-VERIFIED | A declarative soundscape handoff references existing ambient/audio APIs and source records; no scene runtime consumes it and game event wiring remains proposed. |
-| Keyboard and touch controls | BLOCKED | No game movement/focus controller to exercise. |
-| Reliable return to cabinet | BLOCKED | Existing archive HOME/back paths are not a game scene-return test. |
-| Existing archive search, map, chronology, collection, receipts and maintenance regressions | STATIC BASELINE PASSED | Existing interface/archive validators pass; browser-level interaction regression remains untested. |
-| Screenshot or playable demonstration | NOT AVAILABLE | There is no Cabinet Forecourt scene to capture. |
+| Recognisable cabinet starting environment | PASS IN DOM HARNESS | Scene title, cabinet environment asset reference and hotspots render in the app module; visual appearance not browser-captured. |
+| Inspectable interactive elements | PASS IN DOM HARNESS | Buttons and inspection responses are generated from world data. |
+| Transition into internal space | PASS IN DOM HARNESS | Side seam opens Return Channel. |
+| Collectible object | PASS IN DOM HARNESS | Carbon Slip is idempotent in inventory. |
+| Optional multi-condition discovery | PASS IN DOM HARNESS | Three current conditions verified; repeat compare is covered by core tests. |
+| Notebook / field impression | PASS IN DOM HARNESS | Discovery is fictional; visitor note is interpretive. |
+| Browser-local save and reload | PASS IN DOM HARNESS + CORE TESTS | Game-only namespaced save restores scene/inventory/notebook. Export/import/recovery also have core tests. |
+| Ambient sound and mute | PARTIAL | Shared API is invoked on user action; fake-audio/handoff tests cover API behaviour. Real browser audio and one-shot mute tail remain unverified. |
+| Keyboard controls | PARTIAL | WASD tested; arrow keys TODO. |
+| Touch controls | NOT DEVICE-VERIFIED | Native button controls are present; no touch device or pointer automation. |
+| Mobile responsiveness | STATIC CHECK ONLY | Responsive CSS breakpoints present; no physical viewport playtest. |
+| Reduced motion | STATIC + STATE CHECK | Operating-system media query and game setting exist; actual motion output not rendered. |
+| Reliable return to cabinet | PASS IN DOM HARNESS | Return control and Escape path are wired; arrow focus issue remains separate. |
+| Existing archive regressions | STATIC BASELINE PASSED | Existing validator passes; full browser regression still pending. |
+| Screenshot / playable browser demonstration | NOT AVAILABLE | No real browser session was available in this QA environment. |
 
-## 8. Required next QA gate
+## 8. Handoff and changed-file summary
 
-When the runtime owner supplies the first integrated vertical slice, QA should not sign off until:
+**QA-owned feature-branch files:**
 
-1. Scene, object and quest data validate against the agreed schemas.
-2. Condition evaluation is deterministic and covers missing, false, satisfied and malformed inputs.
-3. Save/load tests cover new saves, reload, migration, corrupt data, partial writes, storage denial, export/import and reset.
-4. Scene entry, exit and return work from every supported input path and after reload.
-5. The collectible uses a stable game-object ID and does not duplicate its canonical archive record.
-6. Optional discovery requires its authored two or three conditions and can be skipped without blocking core access.
-7. Keyboard, touch, visible focus, screen-reader labels and reduced-motion settings are verified on real browsers.
-8. Audio begins only after an allowed user gesture, mute is clear and persistent, and no clue is sound-only.
-9. Existing archive views remain accessible and their search/map/chronology/collection/receipt/maintenance paths still work.
-10. A first-time visitor can explore for 5–10 minutes, understand that the cabinet is the world and return without verbal explanation.
+- \`tests/helpers/fake-game-browser.mjs\`
+- \`tests/game-integration.test.mjs\`
+- \`docs/CABINET_FORECOURT_QA_REPORT.md\`
 
-## 9. Changed files and ownership boundary
+**Feature-branch QA commits in this round:**
 
-QA-only additions on the target branch:
+- \`33c97abf\` — fake DOM integration harness
+- \`52074c39\` — Cabinet Forecourt integration tests
+- \`d2078ace\` — initialize the fake DOM from the page's hidden state
+- \`bbd83341\` — correct the archive-entry markup assertion
+- \`1820a700\` — align the integration test with the then-current quest contract
+- \`8307a768\` — match the authored return-pipe response
 
-- .github/workflows/qa-baseline.yml
-- tests/helpers/browser-harness.mjs
-- tests/interaction-model.test.mjs
-- tests/collection-storage.test.mjs
-- tests/satyam-trace-source.test.mjs
-- tests/soundscape-handoff.test.mjs
-- docs/CABINET_FORECOURT_QA_REPORT.md
-- docs/CABINET_FORECOURT_PLAYTEST_GUIDE.md
+The current feature test file was subsequently aligned to the latest \`return-pipe\` condition and verified by workflow run #35.
 
-No changes were made to game runtime, existing JS modules, archive records, structured source documents, source media, CSS, index.html, sw.js or the original archive-validation workflow. The QA work does not merge or deploy the branch.
+**No edits by QA were made to** \`js/game/core.mjs\`, \`js/game/save.mjs\`, \`js/game/app.mjs\`, game content, the audio system, CSS, service worker, archive records, source media or the Systems Engineer's \`tests/game-core.test.mjs\`.
 
+**Owner action required:** review the two accidental commits on \`main\` listed in Section 2 and decide how to restore the desired branch relationship. Do not merge or deploy this draft PR as part of QA closeout.
+
+## 9. Recommended next QA gate
+
+1. Systems/Web resolve the public engine API contract and the arrow-key defect.
+2. Re-run the 36-test QA suite and archive validator after their fixes.
+3. Open \`game.html\` in current desktop and mobile browsers; verify keyboard, touch, focus, responsive layout, audio activation/mute and reduced motion.
+4. Run an unfamiliar-collaborator 5–10-minute playtest and capture actual screenshots plus reproducible notes.
+5. Re-run existing archive search, Memory Map, chronology, collection, receipts, maintenance and listening paths in the same browser build.
+
+Until those checks are recorded, this is an automated integration pass for a working two-scene code path, not final browser gameplay acceptance.
