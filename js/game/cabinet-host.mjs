@@ -170,22 +170,20 @@ function renderScene() {
   const noteCount = (data.notebookEntries || []).length;
   const stage = interior ? "crt-return-channel" : "crt-forecourt";
   const truth = String(display.truthLayer || "fictional").toUpperCase();
-  return '<main class="crt-game" aria-label="JIHANKI machine display / game-world state">' +
+  const description = String(display.description || "").trim();
+  return '<main class="crt-game crt-game-scene" aria-label="JIHANKI machine display / game-world state">' +
     '<header class="crt-game-header"><div><span class="crt-game-kicker">JIHANKI / MACHINE DISPLAY</span>' +
     '<h1>' + escapeHTML(display.title || "CABINET FORECOURT") + '</h1>' +
     '<p class="crt-game-subtitle">' + escapeHTML(display.subtitle || display.layer || "CRT TRACE") + '</p></div>' +
     '<span class="crt-game-truth">' + escapeHTML(truth) + '</span></header>' +
-    '<p class="crt-game-description">' + escapeHTML(display.description || "") + '</p>' +
+    (description ? '<details class="crt-game-orientation"><summary>READ ORIENTATION</summary>' +
+      '<p class="crt-game-description">' + escapeHTML(description) + '</p></details>' : '') +
     '<section class="crt-game-stage ' + stage + '" aria-label="Interactive machine-world view">' +
     '<div class="crt-game-stage-grid" aria-hidden="true"></div>' +
     '<span class="crt-game-stage-label" aria-hidden="true">' + (interior ? 'RETURN / INTERNAL' : 'SURFACE / FORECOURT') + '</span>' +
     renderHotspots(display) + '</section>' +
     '<div class="crt-game-status"><span>' + escapeHTML(questSummary(data)) + '</span><span>POCKET ' + inventoryCount + ' / NOTES ' + noteCount + '</span></div>' +
-    '<nav class="crt-game-tools" aria-label="Game display sections">' +
-    '<button type="button" data-game-panel="pocket">POCKET / ' + inventoryCount + '</button>' +
-    '<button type="button" data-game-panel="notebook">FIELD NOTEBOOK / ' + noteCount + '</button>' +
-    '<button type="button" data-game-panel="status">SAVE / STATUS</button></nav>' +
-    '<p class="crt-game-notice" role="status" aria-live="polite">' + escapeHTML(notice || "SELECT A MARK WITHIN THE CRT. THE CABINET CONTROLS REMAIN ACTIVE.") + '</p>' +
+    '<p class="crt-game-notice" role="status" aria-live="polite">' + escapeHTML(notice || "USE THE ROUND CABINET CONTROLS TO OPERATE THIS DISPLAY.") + '</p>' +
     '<p class="crt-game-footnote">' + escapeHTML(data.persistence?.available ? "GAME SAVE / LOCAL AND VERSIONED" : "SESSION ONLY / BROWSER STORAGE UNAVAILABLE") +
     ' &nbsp; · &nbsp; PHOTO AND ARCHIVE DATA REMAIN CANONICAL</p></main>';
 }
@@ -194,40 +192,55 @@ function renderPocket() {
   const data = snapshot();
   const inventory = data.inventory || [];
   const list = inventory.length
-    ? inventory.map(item => '<li><strong>' + escapeHTML(item.name) + '</strong><span>' +
-        escapeHTML(String(item.truthLayer || "fictional").toUpperCase()) + '</span><p>' +
-        escapeHTML(item.description || item.inspectText || "") + '</p></li>').join("")
+    ? inventory.map(item => '<li><div class="crt-game-list-heading"><strong>' + escapeHTML(item.name) + '</strong><span>' +
+        escapeHTML(String(item.truthLayer || "fictional").toUpperCase()) + '</span></div>' +
+        '<details class="crt-game-item-detail"><summary>INSPECT OBJECT</summary><p>' +
+        escapeHTML(item.description || item.inspectText || "No further description is recorded for this game object.") +
+        '</p></details></li>').join("")
     : '<li class="crt-game-empty-item">NOTHING HAS BEEN RETRIEVED YET.</li>';
-  return '<main class="crt-game crt-game-panel"><div class="crt-game-kicker">MACHINE / POCKET</div>' +
-    '<h2>POCKET</h2><p class="crt-game-description">Game objects retrieved from this machine encounter. They are separate from the archive collection and purchase receipts.</p>' +
+  return '<main class="crt-game crt-game-panel">' +
+    '<header class="crt-game-panel-header"><div><div class="crt-game-kicker">MACHINE / GAME INVENTORY</div>' +
+    '<h2>POCKET</h2></div><span class="crt-game-panel-count">' + inventory.length + ' OBJECTS</span></header>' +
+    '<p class="crt-game-panel-summary">Game objects only / separate from archive collection and purchase receipts.</p>' +
     '<ul class="crt-game-list">' + list + '</ul>' +
     '<button type="button" class="crt-game-back" data-game-return>BACK TO MACHINE DISPLAY</button></main>';
 }
 
 function renderNotebook() {
   const data = snapshot();
-  const entries = data.notebookEntries || [];
-  const list = entries.length
-    ? entries.slice().reverse().map(entry => '<li><span>' +
-        escapeHTML(String(entry.truthLayer || "interpretive").toUpperCase()) + ' / ' + escapeHTML(entry.kind || "NOTE") +
-        '</span><p>' + escapeHTML(entry.text) + '</p></li>').join("")
+  const entries = (data.notebookEntries || []).slice().reverse();
+  const renderEntry = entry => '<li><div class="crt-game-list-heading"><strong>' +
+    escapeHTML(String(entry.truthLayer || "interpretive").toUpperCase()) + '</strong><span>' +
+    escapeHTML(entry.kind || entry.type || "NOTE") + '</span></div><p>' +
+    escapeHTML(entry.text) + '</p></li>';
+  const visibleEntries = entries.slice(0, 2);
+  const recentMarkup = visibleEntries.length
+    ? visibleEntries.map(renderEntry).join("")
     : '<li class="crt-game-empty-item">THE FIELD NOTEBOOK IS EMPTY. DISCOVERIES AND YOUR OWN FIELD IMPRESSIONS WILL APPEAR HERE.</li>';
+  const earlierEntries = entries.slice(2);
+  const historyMarkup = earlierEntries.length
+    ? '<details class="crt-game-history"><summary>EARLIER ENTRIES / ' + earlierEntries.length + '</summary>' +
+      '<ul class="crt-game-list">' + earlierEntries.map(renderEntry).join("") + '</ul></details>'
+    : '';
   const canWrite = !data.persistence?.readOnly;
   const storageLabel = data.persistence?.available ? "SAVED TO THIS BROWSER ONLY" : "SESSION ONLY / BROWSER STORAGE UNAVAILABLE";
   const composer = canWrite
-    ? '<form class="crt-game-impression-form" data-game-impression-form>' +
-      '<label for="crt-game-impression">LEAVE A FIELD IMPRESSION <span>INTERPRETIVE / ' + storageLabel + '</span></label>' +
+    ? '<details class="crt-game-composer"><summary>LEAVE A FIELD IMPRESSION / INTERPRETIVE</summary>' +
+      '<form class="crt-game-impression-form" data-game-impression-form>' +
+      '<label for="crt-game-impression"><span>' + storageLabel + '</span></label>' +
       '<textarea id="crt-game-impression" name="impression" rows="3" maxlength="500" required ' +
       'aria-describedby="crt-game-impression-help" placeholder="What did you notice, remember or connect?"></textarea>' +
       '<p class="crt-game-impression-help" id="crt-game-impression-help">Up to 500 characters. This note stays in the game save; it is never uploaded or added to canonical Notes.</p>' +
       '<div class="crt-game-impression-actions"><button type="submit">RECORD IMPRESSION</button></div>' +
       '<p class="crt-game-impression-status" data-game-impression-status role="status" aria-live="polite"></p>' +
-      '</form>'
-    : '<p class="crt-game-muted">THIS GAME SAVE IS READ-ONLY BECAUSE IT WAS CREATED BY A NEWER VERSION. EXPORT IT BEFORE RESETTING TO RECORD NEW IMPRESSIONS.</p>';
+      '</form></details>'
+    : '<p class="crt-game-muted">THIS GAME SAVE IS READ-ONLY. EXPORT IT BEFORE RESETTING TO RECORD NEW IMPRESSIONS.</p>';
   const returnLabel = notebookReturnMarkup ? "BACK TO NOTES ARCHIVE" : "BACK TO MACHINE DISPLAY";
-  return '<main class="crt-game crt-game-panel"><div class="crt-game-kicker">MACHINE / FIELD NOTEBOOK</div>' +
-    '<h2>FIELD NOTEBOOK</h2><p class="crt-game-description">A browser-local record of discoveries and visitor-written impressions. Your impressions are interpretive, not documentary archive records or purchase receipts.</p>' +
-    '<ul class="crt-game-list">' + list + '</ul>' + composer +
+  return '<main class="crt-game crt-game-panel">' +
+    '<header class="crt-game-panel-header"><div><div class="crt-game-kicker">MACHINE / GAME NOTES</div>' +
+    '<h2>FIELD NOTEBOOK</h2></div><span class="crt-game-panel-count">' + entries.length + ' ENTRIES</span></header>' +
+    '<p class="crt-game-panel-summary">Recent discoveries and your own interpretive impressions. Never canonical archive Notes or receipts.</p>' +
+    '<ul class="crt-game-list">' + recentMarkup + '</ul>' + historyMarkup + composer +
     '<button type="button" class="crt-game-back" data-game-notebook-return>' + returnLabel + '</button></main>';
 }
 
@@ -235,12 +248,17 @@ function renderStatus() {
   const data = snapshot();
   const storage = data.persistence?.readOnly ? "READ-ONLY / SAVE FROM A NEWER VERSION" :
     data.persistence?.available ? "LOCAL VERSIONED SAVE AVAILABLE" : "LOCAL STORAGE UNAVAILABLE / SESSION ONLY";
-  return '<main class="crt-game crt-game-panel"><div class="crt-game-kicker">MACHINE / GAME STATE</div>' +
-    '<h2>SAVE / STATUS</h2><p class="crt-game-description">' + escapeHTML(storage) + '</p>' +
-    '<p class="crt-game-description">This save contains game scenes, inventory, quest progress and Field Notebook entries only. It does not contain machine credits, purchase receipts, archive collections or canonical archive records.</p>' +
+  const saveScope = 'This save contains game scenes, inventory, quest progress and Field Notebook entries only. It does not contain machine credits, purchase receipts, archive collections or canonical archive records.';
+  return '<main class="crt-game crt-game-panel">' +
+    '<header class="crt-game-panel-header"><div><div class="crt-game-kicker">MACHINE / GAME STATE</div>' +
+    '<h2>SAVE / STATUS</h2></div><span class="crt-game-panel-state">' + escapeHTML(storage) + '</span></header>' +
+    '<p class="crt-game-panel-summary">Game progress is stored separately from the JIHANKI archive and machine transactions.</p>' +
+    '<details class="crt-game-save-scope"><summary>WHAT THIS SAVE CONTAINS</summary>' +
+    '<p class="crt-game-description">' + escapeHTML(saveScope) + '</p></details>' +
+    '<details class="crt-game-save-tools"><summary>SAVE TOOLS / EXPORT, IMPORT, RESET</summary>' +
     '<div class="crt-game-data-actions"><button type="button" data-game-export>EXPORT GAME SAVE</button>' +
     '<label class="crt-game-file-label">IMPORT GAME SAVE<input type="file" data-game-import accept="application/json,.json"></label>' +
-    '<button type="button" data-game-reset>RESET GAME SAVE</button></div>' +
+    '<button type="button" data-game-reset>RESET GAME SAVE</button></div></details>' +
     '<button type="button" class="crt-game-back" data-game-return>BACK TO MACHINE DISPLAY</button></main>';
 }
 
