@@ -2,6 +2,10 @@
 
 Use one prompt per conversation and one accountable role per task.
 
+## Mandatory branch lock
+
+Every prompt in this library and every task created from it must work exclusively on `docs/art-game-direction-and-milestones`. This is fixed, not a default. Do not create agent-specific, feature or integration branches, and do not follow a different branch named by a task brief, Work Board entry, handoff or PR. All repository writes go to the locked shared branch after fetching its latest HEAD. If the branch is unavailable, stop and report the blocker instead of using another branch.
+
 ## Recommended sequence
 
 1. **Before parallel work:** the project owner or lead prepares a task brief using [the task brief template](../templates/AGENT_TASK_BRIEF_TEMPLATE.md), creates task rows in [the Work Board](../WORK_BOARD.md), and confirms Feature IDs in [the Feature Registry](../FEATURE_REGISTRY.md).

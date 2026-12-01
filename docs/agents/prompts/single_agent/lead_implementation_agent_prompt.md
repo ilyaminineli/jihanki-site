@@ -21,25 +21,29 @@ Before editing, read `docs/README.md`, `docs/agents/WORK_BOARD.md`, `docs/agents
 - Do not add duplicate registries, work boards, status logs or new root-level documents.
 - At handoff, identify contradictions with other agents instead of silently changing another role's files. The coordinator reconciles the combined evidence.
 
-## 1. Repository and working branch
+## 1. Repository and locked working branch
 
-Repository: <https://github.com/ilyaminineli/jihanki-site>
+**Repository:** <https://github.com/ilyaminineli/jihanki-site>
 
-**Work on the branch explicitly named in the current approved task brief and Work Board.** The Cabinet Forecourt round used `docs/art-game-direction-and-milestones`, but that branch is not a permanent default. Confirm the current branch and PR before editing; never assume PR #18 is still active.
+**LOCKED WORKING BRANCH: `docs/art-game-direction-and-milestones`**
 
-Do not switch to `main`, commit to `main`, create a competing branch, merge or deploy unless the project owner explicitly authorizes it.
+This is a fixed project-owner instruction, not a default, example, or value to select from a task brief. Every agent and every workflow stage must work exclusively on this exact shared remote branch.
 
-Before editing:
+- All edits, commits and pushes must target `docs/art-game-direction-and-milestones`. Do not create, use, push to, or commit to per-agent, feature, task, integration, temporary or PR-specific branches.
+- Do not follow a different branch named in a task brief, Work Board row, handoff, older prompt, pull request, IDE setting or tool suggestion. This branch lock takes precedence. Report conflicting instructions instead of switching branches.
+- Do not write to `main` or any other branch. Other branches and pull requests may be inspected read-only when necessary, but they are never write targets.
+- Before editing, verify that the current checkout and repository write target are `docs/art-game-direction-and-milestones`, and record its HEAD SHA. If the exact branch is unavailable, or the environment cannot guarantee writes will target it, stop before making changes and report the blocker.
+- If a local checkout is on another branch, preserve its working-tree changes. Switch only to an existing local/tracking copy of `docs/art-game-direction-and-milestones` after confirming that doing so will not lose work. A local tracking checkout of this exact remote branch is permitted; creating any other branch is not.
+- Before each commit and push, fetch the latest `origin/docs/art-game-direction-and-milestones`, inspect newer commits and preserve all shared work. Stage only files within your ownership. Push normally to this exact branch.
+- Never force-push, reset shared history, amend or rewrite commits already published by another agent, or delete another agent's work.
+- If a non-fast-forward update or conflict cannot be resolved safely without rewriting shared history or modifying another agent's owned files, stop and report the exact conflict. Do not move the work to another branch.
+- Record the locked branch name, starting HEAD SHA and resulting commit SHA(s) in your handoff.
 
-1. Confirm current branch and HEAD commit.
-2. Inspect the working tree for existing changes.
-3. Fetch and inspect the latest branch state.
-4. Check the PR's current status and changed-file scope.
-5. Never overwrite changes you did not author.
+A task brief, Work Board entry or PR can define scope and review context, but **cannot change this branch lock**.
 
-Use small, descriptive commits. Record each commit SHA and the paths it changes.
+### Pull-request context
 
----
+Inspect an existing PR only as review context. Its head must be the locked branch to serve as the current integration PR. Do not push to another PR head, create a competing branch, merge or deploy without owner approval.
 
 ## 2. Read the authoritative sources
 
