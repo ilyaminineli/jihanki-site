@@ -75,6 +75,19 @@ Scenes and rooms should reference canonical archive IDs rather than duplicate so
 
 ---
 
+### 1.5 Experience hierarchy
+
+The visitor should encounter one continuous hierarchy of meaning rather than a menu of unrelated features:
+
+- **Place:** a real location, remembered location or explicitly fictional internal region provides spatial orientation.
+- **Encounter:** a canonical photograph, recording, document, work, event or machine object gives the visitor something concrete to notice.
+- **Connection:** geography, chronology, typed relationships, sound correspondence or an authored clue gives a reason to continue.
+- **Investigation:** the visitor inspects, listens, compares, operates or uses an object when the material supports that action.
+- **Interpretation:** the visitor forms a reading, follows a hypothesis or adds a clearly attributed personal impression.
+- **Memory:** the visitor may retain the record, receipt, trace or path and return to it later.
+
+The machine is the persistent host of all six. None is a separate product or mandatory stage. A single photograph may be a complete encounter; a longer investigation may move through every level.
+
 ## 2. Existing archive and machine systems: integration map
 
 Every existing subsystem should have a clear role in the same game. New systems must reuse these owners instead of creating parallel versions.
@@ -165,6 +178,7 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
 - Preserve the original cabinet artwork, proportions, 904 × 1656 machine coordinate system, CRT placement, selectors, COIN, HOME, MEMORY / PICK UP and supplied eight-button geometry.
 - Use the original JIHANKI application as the only player-facing host. No separate page, full-screen shell, iframe, replacement navigation or duplicate game controls.
 - Treat archive, exploration, inspection, investigation, notebook and service as presentation states of the same CRT and cabinet, not as separate products or design systems.
+- Coordinate machine and game state through an explicit adapter. The machine owns cabinet views, overlays, transactions, HOME, selector handlers and existing navigation; the game engine owns scene, quest, object and progression state. Coordinate the two deterministically without replacing either state model or independently rewriting machine.js / interaction-model.js.
 - Establish three CRT presentation registers that share the existing JIHANKI tokens:
   - **Archive:** calm, readable presentation of actual records, dates, captions, documents, citations and media controls.
   - **Exploration:** authored spatial/visual presentation, limited hotspots, concise instructions and contextual status.
@@ -175,7 +189,9 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
 - Preserve original colour and integrity of documentary photographs and video. Do not apply blanket grayscale, glitch, blur or horror filters to source material.
 - Use restrained scene framing, authentic archive imagery, diagrams and authored fictional artwork where each is appropriate. Do not substitute generic atmospheric stock imagery for documented places.
 - Preserve all eight original archive selectors and their canonical categories. They remain usable during exploration and open actual archive content within the same cabinet. Restore the saved investigation context with BACK TO TRACE where appropriate.
+- Keep the eight tall selectors' labels, IDs, canonical archive categories and machine-owned click handlers stable. A contextual game prompt may explain why a selector is relevant, but it must not arbitrarily remap or disable the underlying archive function.
 - Implement the additional eight small physical controls according to the owner-supplied measurements. Use restrained inline SVG pictograms over transparent hit areas; keep full accessible names, focus states, keyboard/touch operation and scene-action mappings. Do not put unreadable text labels on the small round controls.
+- Treat the second eight-button bank as the contextual action vocabulary for investigations. Do not create a duplicate text-button row inside the CRT.
 - Keep COIN as the original credit/transaction input. Do not repurpose it as generic quest energy or a universal confirmation button. Preserve transaction arbitration and refund/recovery behaviour.
 - Physical HOME exits the current game-mode context to ordinary JIHANKI home through the machine-owned exit transition; it must not erase game progress. BACK TO TRACE is a separate in-context navigation action.
 - MEMORY / PICK UP must arbitrate correctly between archive dispensing, game object retrieval and maintenance ownership.
@@ -320,6 +336,7 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
 - Keep cultural, historical, folklore and geographical claims sourced. Do not generalize from one personal visit or assign invented meaning to a real person or place.
 - Use plain uncertainty statements: what is unknown, approximate, disputed or not confirmed, and why. Do not add repeated procedural disclaimers.
 - Build visual states from the actual material. The archive should retain source colour and image integrity; fictional machine spaces may use authored diagrams, abstract forms, technical drawings, collage and atmospheric illustration.
+- Develop four complementary artistic strands without separating them into modes: environmental art (real landscapes, roads, interiors and infrastructure); archival art (photographs, testimony, documents and recordings); electronic art (CRT, signals, interference, circuitry and responsive sound); and liminal interactive fiction (internal spaces, impossible transitions, repeated motifs and quiet anomalies).
 - Keep a consistent JIHANKI visual grammar: original cabinet geometry, DotGothic16 / VT323 / Zen Antique roles, shared color tokens, square restrained controls and coherent surface treatment.
 - Maintain clear differences in composition, not competing design systems: Archive is documentary and legible; Exploration can be spatial, atmospheric and responsive; Service can be schematic and diagnostic. All remain recognizably JIHANKI.
 - Use one principal visual, one main action or question, and one secondary status line in compact CRT layouts. Reveal detailed metadata or longer writing through existing machine windows and record panels.
