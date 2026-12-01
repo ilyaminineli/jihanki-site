@@ -6,20 +6,20 @@
 **Repository:** `ilyaminineli/jihanki-site`  
 **Locked branch:** `game-design` only  
 **QA continuation starting HEAD:** `595e906ab33365f901181ec77fb2eb8b9714b76c`  
-**Latest inspected source HEAD before this report update:** `453f9ffa4d654e49b645a01691b12945cccf874b`  
+**Latest inspected shared branch HEAD before this report update:** `57c91b06cae62419b9c8a2c638bd0bc1c17cc5ad`  
 **Canonical player-facing application:** `index.html`; game host inside `#screen-content`  
 **Local checkout:** unavailable. This pass used remote GitHub source inspection and branch-targeted commits; no local `git status` is claimed.  
 **Release state:** no merge or deployment performed by QA.
 
 ## 1. Current QA outcome
 
-The latest verified QA baseline for the focused sound-dispatch change is **run ID `46746210207`**, at commit `162ae890eee72050f83bbe4b02109b3012df3047`: **90 tests, 90 passed, 0 failed, 0 cancelled, 0 skipped, 0 TODO**. The Actions job `Browser-state and archive regression tests` completed successfully. The new test is subtest 90, **“cabinet host emits exactly one button cue only for accepted flagged operate hotspots.”** The workflow command is `node --test tests/*.test.mjs` on Node.js 22.
+The latest verified QA baseline is **run #189**, ID `46749018588`, at tested source HEAD `cd2e6181acff5c8f6e43e7d066e5469420645253`: **90 tests, 90 passed, 0 failed, 0 skipped, 0 TODO**. The Actions job `Browser-state and archive regression tests` completed successfully. Its coverage includes the focused sound-call assertion (exactly one cue after accepted flagged `operate`, none for rejected, accepted-unflagged or flagged non-`operate`), the action-before-cue ordering, and the new labelled action-bank `role="group"` semantics assertion. The workflow command is `node --test tests/*.test.mjs` on Node.js 22.
 
-The tested commit `162ae...` is an ancestor of the currently inspected branch HEAD `453f9ffa4d654e49b645a01691b12945cccf874b`; the only intervening commit changes the Web Developer handoff. Thus the QA source/test files at the current branch tip match the verified test commit. These GitHub Actions results do not constitute real-browser or device acceptance. This environment had no local checkout, so QA did not run the Node command locally.
+The current locked branch HEAD is `57c91b06cae62419b9c8a2c638bd0bc1c17cc5ad`. The only commit after tested HEAD `cd2e...` updates the declarative `data/game-soundscape.json` mute-limitation description and Sound-owned documentation/handoff; it does not change QA tests, the active audio runtime, the machine host, HTML/CSS, world data or archive assets. Therefore #189 verifies the current QA test and application source, but is not represented as an exact-HEAD result for `57c91...`. No later run ID for that Sound metadata-only commit was verifiable in this pass. No local checkout was available, so QA did not run Node locally. GitHub Actions results do not constitute real-browser, assistive-technology or audible-playback acceptance.
 
 ### Archive validator result
 
-Archive/reference validator run ID `46746210181` at the same tested commit `162ae890eee72050f83bbe4b02109b3012df3047` completed successfully. All steps passed: JavaScript syntax, Cabinet Forecourt world/game-state tests, interface hierarchy/shell geometry, archive/relationship/local-asset integrity and media-manifest validation. The logs confirm **361 runtime archive records** and a current media manifest of **341 assets**.
+Archive/reference validator run **#1429**, ID `46749018660`, at tested HEAD `cd2e6181acff5c8f6e43e7d066e5469420645253` completed successfully. All stages passed: JavaScript syntax, Cabinet Forecourt world/game-state tests, interface hierarchy/shell geometry, archive/relationship/local-asset integrity and media-manifest validation. The logs confirm **361 runtime archive records** and a current media manifest of **341 assets**.
 
 This supersedes the earlier archive failures recorded in runs #1389–#1394. The two Design-owned relative documentation links were repaired in Design commits `fb3501cb14d214773098e763d9d17eb9d3495e73` and `f7ef9ce3a97c2fed348abc281aa59f64fba26a54`. The older failure details below are retained only as historical evidence; they are not the current archive-validation status.
 
@@ -28,7 +28,7 @@ This supersedes the earlier archive failures recorded in runs #1389–#1394. The
 | Path | Current QA coverage |
 |---|---|
 | `tests/cabinet-host-interaction.test.mjs` | Verifies the eight icon-only controls in Forecourt and Return Channel: complete native accessible names and title text, decorative non-focusable SVGs, and no microtext. |
-| `tests/game-action-bank-handoff.test.mjs` | Verifies eight icon slots, all 13 glyph templates, all 16 scene-specific accessible names and glyph references, plus compact CRT scene/panel disclosure contracts. |
+| `tests/game-action-bank-handoff.test.mjs` | Verifies the labelled, initially hidden action-bank group, eight icon slots, all 13 glyph templates, all 16 scene-specific accessible names and glyph references, plus compact CRT scene/panel disclosure contracts. The latest change adds an explicit `role="group"` assertion. |
 | `tests/soundscape-handoff.test.mjs` | Verifies the exact Systems event vocabulary, object/operation payloads, matching sound-map cues and engine source emission; the 2 December continuation adds direct execution of production `performHotspot()` with exact sound-call assertions for accepted/rejected, flagged/unflagged and operate/non-operate cases. |
 | `.github/workflows/qa-baseline.yml` | Watches `docs/**` and `css/crt-game.css` for both push and pull-request events, as well as existing runtime/test paths. |
 
@@ -40,7 +40,8 @@ Relevant QA commits:
 - `38698bc1e78be6f02122eb7f72fb795c706145aa` — add `css/crt-game.css` to both workflow path-filter groups.
 - `f4df04a0cb84f0d21264531835a75be416b62f02` — assert Systems `object-collected` and `machine-operated` event names and sound-map cue mapping.
 - `47c19329d2b7c0976212183c38f7f2c841409b2d` — add focused accepted-operation cue call-count regression.
-- `162ae890eee72050f83bbe4b02109b3012df3047` — correct the production-function extraction boundary; this exact commit passed QA run `46746210207` (90/90).
+- `162ae890eee72050f83bbe4b02109b3012df3047` — correct the production-function extraction boundary.
+- `9d2bc97ed719bf2fd56e356421eded93a2afb14f` — assert `role="group"` on the labelled game-action bank; included in QA run #189 (90/90) at `cd2e...`.
 - Earlier workflow docs-path correction: `005d6724c2e3d243a48192b6630d35d6ba3bc7c8`.
 
 
@@ -52,6 +53,14 @@ Relevant QA commits:
 - **QA addition:** `tests/soundscape-handoff.test.mjs` executes the production `performHotspot()` function with isolated engine/audio stubs. The test is **not player-facing**; no visitor control, DOM ID, handler or runtime API was added or changed.
 - **Commit sequence:** initial test `47c19329d2b7c0976212183c38f7f2c841409b2d`; function-boundary correction `162ae890eee72050f83bbe4b02109b3012df3047`. Intervening Web-owned handoff commits `cb8fb4f81a3b07e1770747a699be1a897bf98eaa` and `453f9ffa4d654e49b645a01691b12945cccf874b` were preserved; QA did not modify Web-owned paths.
 - **Verification:** QA Actions run `46746210207` — 90/90 passed at `162ae...`; archive validator run `46746210181` — all stages passed at `162ae...`. No local checkout/test run was available. No browser/device, screen-reader or audible playback session was performed.
+
+### JH-QA-001 — accessible action-bank group semantics (2 December 2026)
+
+- **Feature / correction:** JH-FTR-006 / JH-UI-001 C2. The original owner-correction index and full brief were reviewed; C2 remains IN_PROGRESS pending visual, keyboard, touch and screen-reader acceptance.
+- **Web source change:** commit `d975bc3fc380b4b82fc9f4dcada56f97421f8a4b` adds `role="group"` to `#game-action-buttons` while retaining its accessible name, hidden/aria-hidden state and existing eight child controls. Service-worker shell/runtime caches were bumped to v66 in Web commit `0db9b4afa8a6e4e819e66bb6a4cfa93eed14e97f`.
+- **QA assertion:** commit `9d2bc97ed719bf2fd56e356421eded93a2afb14f` adds an assertion for the semantic group role to the existing action-bank integration test. This is not a new player-facing control; it verifies the existing labelled control group. No Web runtime, CSS or service-worker file was edited by QA.
+- **Visitor path:** original `index.html` → Cabinet Forecourt / Return Channel in `#screen-content` → existing `#game-action-buttons` group with the eight scene-mapped native buttons. The group remains hidden and aria-hidden outside its existing active game-mode visibility rules.
+- **Verification:** QA run #189 / `46749018588` passed **90/90**, including the group assertion; archive run #1429 / `46749018660` passed all stages at `cd2e6181...`. Both are before the final Sound metadata-only update at `57c91...`; no QA or application runtime code changed after the tested snapshot. No browser/device or screen-reader announcement test was performed.
 
 ## 3. Integrated architecture and controls
 
@@ -79,7 +88,18 @@ No correction is marked SOLVED by QA. The original brief remains the sole resolu
 
 The visitor Field Impression form is now present in the game-local Field Notebook as a collapsed interpretive composer, with a 500-character limit. The current host stores it in the game-owned save/notebook model; it is not canonical Notes and does not mutate archive records, collection, receipts, credits or stock. This is an implementation fact, **not** the project owner's decision to include the feature in the frozen slice. `JH-OWN-001` remains blocked pending an explicit implement/defer decision. QA must not describe the composer as approved scope until that decision is recorded.
 
-The Sound Designer's map and active host agree: an accepted flagged `operate` hotspot emits one `button` cue; first accepted Carbon Slip pickup maps to `object-collected` / `takeOff` then `pickupClose`. The QA test checks the event vocabulary and map, and directly executes production `performHotspot()` across four cases: accepted flagged operate (one cue), rejected operate (no cue), accepted unflagged operate (no cue), and accepted flagged inspect (no cue). It also asserts the cue follows the accepted engine result. QA run `46746210207` passed all 90 tests. This is deterministic source-level regression only. Real audible output, balance, mute persistence and the in-progress one-shot tail still require a real browser/audio device.
+The Sound Designer's map and active host agree: an accepted flagged `operate` hotspot emits one `button` cue; first accepted Carbon Slip pickup maps to `object-collected` / `takeOff` then `pickupClose`. The QA test checks the event vocabulary and map, and directly executes production `performHotspot()` across four cases: accepted flagged operate (one cue), rejected operate (no cue), accepted unflagged operate (no cue), and accepted flagged inspect (no cue). It also asserts the cue follows the accepted engine result. QA run #189 (`46749018588`) passed all 90 tests; the same baseline includes the new action-bank `role="group"` assertion. This is deterministic source-level regression only.
+
+### Source-audited mute limitation — not browser-verified
+
+The current `js/audio.js` source (blob `221db3edfc26470dbb3867306f4fad61c178c913`) does not retain handles to active one-shots:
+
+- `toggleMute()` mutes the ambient loop and prevents new `sfx()`, `eventCue()` and `eventSequence()` audio instances from being created, but an already-started one-shot may continue until its `ended` or `error` event.
+- `eventSequence()` checks mute before starting each queued item. If mute remains active when the current clip ends, the remaining queue is suppressed. If sound is re-enabled before the current clip ends, the sequence may continue.
+
+This is a source/control-flow finding, not a measurement of audible tail duration or physical-browser behaviour. The current branch's Sound-owned update at `57c91...` clarifies the declarative `currentMuteLimitation` text to match this finding; it does not implement a runtime fix. Stopping active one-shots and invalidating a running sequence on shared mute remains a Web-owned recommendation. QA did not modify `js/audio.js` or `data/game-soundscape.json`.
+
+Real audible output, balance, mute persistence, mid-one-shot mute and mid-sequence mute/unmute still require real-browser/audio-device verification.
 
 ## 6. Verification not performed
 
@@ -96,11 +116,11 @@ No real-browser session, representative desktop/mobile viewport capture, physica
 
 ## 7. Branch and coordination boundary
 
-All QA writes in this continuation explicitly targeted `game-design`. No other branch was created or written; no merge, deployment, force-push, reset or history rewrite was performed. QA-owned edits were confined to `tests/`, `.github/workflows/qa-baseline.yml`, this report, the playtest guide and the QA role handoff.
+All QA writes in this continuation explicitly targeted `game-design`. No other branch was created or written; no merge, deployment, force-push, reset or history rewrite was performed. QA-owned edits were confined to `tests/game-action-bank-handoff.test.mjs`, this report, the playtest guide and the QA role handoff. The test and report updates did not edit runtime or Web-owned paths.
 
-PR #18 is currently reported by the repository connector as **closed, unmerged**; older metadata conflicts remain coordinator-owned. The Integration Coordinator owns the Work Board and Feature Registry; QA did not edit either, the owner-correction index or the original JH-UI-001 ledger. JH-QA-003 is the assigned QA task for this continuation.
+PR #18 is currently reported by the repository connector as **closed, unmerged**; older metadata conflicts remain coordinator-owned. The Integration Coordinator owns the Work Board and Feature Registry; QA did not edit either, the owner-correction index or the original JH-UI-001 ledger. The Work Board still carries stale JH-QA-001/JH-QA-003 evidence (#171/#1411 and the pending cue-count note); coordinator reconciliation is needed to #189/#1429 and the QA-owned semantic-group assertion.
 
-**QA conclusion:** the focused sound-dispatch regression passed within QA run `46746210207` (90/90), and archive/reference validation passed run `46746210181`. Both are tied to `162ae...`; the current branch tip `453f...` contains only an intervening Web handoff update. Integrated browser/device, accessibility and audible-playback acceptance remain outstanding. This is not an overall game release approval.
+**QA conclusion:** QA run #189 (`46749018588`) passed 90/90, including accepted/rejected cue dispatch and action-bank group semantics; archive validation #1429 (`46749018660`) passed all stages. Both are tied to `cd2e6181...`; current HEAD `57c91b06...` adds only the Sound-owned mute-limitation metadata and Sound documentation/handoff, with QA tests and application runtime unchanged. Integrated browser/device, keyboard/touch, screen-reader and audible-playback acceptance remain outstanding. This is not an overall game release approval.
 
 ---
 
