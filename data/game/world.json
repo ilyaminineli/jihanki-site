@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "jihanki-cabinet-forecourt",
   "title": "Cabinet Forecourt — CRT Trace",
-  "description": "An optional machine-world state entered from the original JIHANKI home CRT and presented entirely inside the original cabinet. The PHOTO selector opens its canonical documentary archive anchor.",
+  "description": "An optional fictional machine-world trace entered from the canonical archive record photo-02 and rendered entirely inside the original JIHANKI CRT. The cabinet remains the persistent world and interface.",
   "startingSceneId": "cabinet-forecourt",
   "archiveRecordIds": [
     "photo-02"
@@ -20,7 +20,7 @@
       "truthLayer": "fictional",
       "environment": "crt-forecourt",
       "description": "The CRT presents a quiet roadside signal connected by an authored trace to the documentary archive. This is a fictional display state inside the original JIHANKI machine. The physical cabinet remains visible around the screen; it is not redrawn inside the CRT or replaced by another interface.",
-      "orientation": "OPEN MACHINE TRACE enters this saved in-CRT state from the original machine home. The PHOTO selector opens canonical archive record photo-02; the physical MEMORY / PICK UP control retrieves the waiting Carbon Slip. HOME returns to ordinary JIHANKI home and preserves the game save.",
+      "orientation": "Use the original PHOTO selector to browse the canonical archive and open photo-02. Its existing record view offers FOLLOW RETURN TRACE; selecting it changes only the CRT content to this saved machine-world scene. The physical MEMORY / PICK UP control retrieves the waiting Carbon Slip. HOME returns the game display to Cabinet Forecourt and preserves all progress.",
       "entryConditions": [],
       "exits": [
         "machine-interior"
@@ -45,7 +45,7 @@
             "x": 20,
             "y": 39
           },
-          "response": "The canonical archive record opens inside the same CRT. This is the documentary source connected to the fictional machine-world trace; its archive data and media are not copied into game state."
+          "response": "The canonical archive record opens through the existing JIHANKI record viewer. It is the documentary anchor for this fictional machine-world trace; its archive data and media are not copied into game state."
         },
         {
           "id": "pickup-tray",
@@ -56,7 +56,7 @@
             "x": 50,
             "y": 83
           },
-          "response": "A fictional paper slip with three shallow cuts is ready behind the physical pickup shutter. Press the cabinet's MEMORY / PICK UP control to retrieve it. This game object does not spend a credit, consume archive stock or create a purchase receipt."
+          "response": "A fictional paper slip with three shallow cuts is waiting behind the physical pickup shutter. Press the cabinet's MEMORY / PICK UP control to retrieve it. This game object does not spend a credit, consume archive stock or create a purchase receipt."
         },
         {
           "id": "forecourt-hum",
@@ -99,7 +99,7 @@
       "truthLayer": "fictional",
       "environment": "crt-return-channel",
       "description": "The CRT presents a compact diagram of an internal return path: a relay plate, a pipe and a paper slot. This is a fictional view into the machine's internal geography, not a separate walkable room or a second game application. The physical cabinet remains the frame.",
-      "orientation": "Use the scene-specific physical selectors to inspect the relay, listen to the return pipe, seat the slip, operate the optional relay or compare the three marks. The in-CRT WAIT selector pauses. HOME returns to the stable Forecourt CRT state; a second HOME can return to ordinary JIHANKI home without erasing progress.",
+      "orientation": "The Return Channel is an internal CRT view of the same machine. Select its labelled in-screen hotspots to inspect the relay, read the return-pipe listening clue, use the slip or compare the marks. The original physical selectors continue to open their archive categories. HOME returns the CRT to Cabinet Forecourt without clearing game state.",
       "entryConditions": [],
       "exits": [
         "cabinet-forecourt"
