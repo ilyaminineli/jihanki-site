@@ -613,3 +613,95 @@ Exact-head evidence on `162ae890eee72050f83bbe4b02109b3012df3047`:
 - Archive/reference validation run **46746210181** — success; JavaScript syntax, Cabinet Forecourt world/game-state tests, interface hierarchy/shell geometry, archive/relationship/local-asset validation and media-manifest validation all passed.
 
 This updates only the QA test status; it does **not** close JH-UI-001 C1–C5 or provide real-browser/device acceptance. JH-WEB-001 remains **owner-test-needed**. The last Web-owned handoff content commit is `cb8fb4f81a3b07e1770747a699be1a897bf98eaa`; this QA follow-up is a handoff-only status refresh from base `162ae890eee72050f83bbe4b02109b3012df3047`.
+
+
+---
+
+## Coordinated parallel implementation continuation — 2 December 2026
+
+**Role:** Web Developer (unchanged)  
+**Registered task:** JH-WEB-001 — Cabinet host and game-action controls  
+**Feature scope:** JH-FTR-001–012 and JH-FTR-017. This implementation increment specifically updates JH-FTR-006 / JH-UI-001-C2.  
+**Locked branch:** `game-design` only  
+**Base HEAD before this increment:** `12b1537d742d04c239eaa59420ba16115203093e`  
+**Shared HEAD inspected before this handoff refresh:** `4a0349b632fdf415fc58c12b6c395ad0f4570b69`  
+**Resulting Web source commits:** `d975bc3fc380b4b82fc9f4dcada56f97421f8a4b` (index semantics), `0db9b4afa8a6e4e819e66bb6a4cfa93eed14e97f` (service-worker cache namespace)  
+**Owner-correction ledger update:** `4a0349b632fdf415fc58c12b6c395ad0f4570b69`  
+**Local checkout:** unavailable. `find /mnt/data -maxdepth 3 -type d -name .git` returned no repository checkout; `git ls-remote --heads https://github.com/ilyaminineli/jihanki-site.git game-design` failed with `Could not resolve host: github.com`. Reads/writes used the remote GitHub API. No local `git status`, local test run or clean-working-tree claim is made.
+
+### 1. Synchronization and concurrent contributions
+
+The branch was re-fetched and compared before source changes. From the previous Web handoff snapshot `453f9ffa4d654e49b645a01691b12945cccf874b`, the other agents' commits were inspected and preserved:
+
+- QA commits `111c919133468152ddf74c427d493a8af05cd88a`, `2086a41039a8279b9a0249109c72255bac51dfcb`, `7fe64b8161a7540ea2965ee586ee39f1094a993b` refreshed QA-owned report, playtest guide and handoff; QA also corrected the function-boundary marker in `162ae890eee72050f83bbe4b02109b3012df3047`.
+- Game Design commit `18b4505d1a7827d877b76fb4380a4a60fa49dfe2` reconciled the scene/content handoff and game-design document.
+- Sound commits `4fa3bd1d71a249f0daf0cd1a4fa01bb36036e895` and `8a0089b1980296a553f95cf30950be09feaabe15` refreshed sound cue/mute documentation and its handoff.
+- Game Design commit `12b1537d742d04c239eaa59420ba16115203093e` refreshed the design handoff and status evidence.
+
+These shared changes were documentation-only. No other agent's runtime, test, handoff or owned files were changed by Web. The Systems handoff/source and the machine dialog API had not advanced: `openSystemPanel()` remains private in `js/machine.js`, and `window.JIHANKI_MACHINE` still has no public game-dialog adapter.
+
+The current Work Board still registers JH-WEB-001 as **owner-test-needed** and JH-SYS-003 as **in-progress**. The Integration Coordinator alone owns Work Board and Feature Registry; their existing audited HEAD/QA evidence references were not edited here.
+
+### 2. Implemented Web refinement — accessible game-action group
+
+The original HTML had `aria-label="Cabinet game actions"` on a generic `div` with no explicit grouping role. The bank contains eight related native buttons. To make the group name semantically exposed to assistive technology, the existing container now declares:
+
+- **DOM selector:** `#game-action-buttons`
+- **Role/name:** `role="group"`, `aria-label="Cabinet game actions"`
+- **Visibility state:** starts with `hidden` and `aria-hidden="true"`; host function `syncGameActionButtons()` continues to toggle `hidden` and `aria-hidden` from the same visibility predicate.
+- **Visibility predicate:** game mode active, a supported game CRT view displayed, scene action mapping present, maintenance inactive and existing archive artifact closed.
+- **Child controls:** `#game-action-1` through `#game-action-8`, individually disabled when the bank is not visible or the current scene has no corresponding action. Their full accessible names and native `title` values continue to be set from `GAME_ACTIONS_BY_SCENE`.
+- **Handler/API:** no handler changed. The existing delegated click listener on `#game-action-buttons` selects the current scene map and dispatches through the existing `performHotspot()` or `renderGame(action.panel)` paths. No second action map or engine API was introduced.
+- **Visitor access path:** ordinary JIHANKI home → PHOTO → canonical documentary record `photo-02` → FOLLOW RETURN TRACE → Cabinet Forecourt / Return Channel CRT. The bank is not player-visible on normal home or archive pages.
+- **Geometry/responsive rule:** all eight round button hit areas remain at their existing positions on the 904 × 1656 `#viewport` canvas, inheriting the existing `--scale` behaviour. Positions remain: 1=(126,883), 2=(282,883), 3=(437,883), 4=(593,883), 5=(126,1213), 6=(282,1213), 7=(437,1213), 8=(593,1213); size remains 62.76 × 60.24 px. No coordinates, tap areas, SVGs or scene mappings changed.
+
+This is an accessibility semantics improvement to an existing grouped control, not a new visitor action or game mechanic. It does not prove a screen reader announces the group as expected; manual assistive-technology/browser acceptance remains outstanding.
+
+### 3. Changed files and exact commits
+
+| Path | Change | Commit |
+|---|---|---|
+| `index.html` | Added `role="group"` to the existing `#game-action-buttons` container; preserved `aria-label`, `hidden`, `aria-hidden` and all eight controls. | `d975bc3fc380b4b82fc9f4dcada56f97421f8a4b` |
+| `sw.js` | Bumped both shell/runtime cache namespaces from v65 to v66 because the canonical HTML shell changed; asset list unchanged. | `0db9b4afa8a6e4e819e66bb6a4cfa93eed14e97f` |
+| `docs/implementation/owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md` | Updated C2 evidence; state remains IN_PROGRESS. | `4a0349b632fdf415fc58c12b6c395ad0f4570b69` |
+| `docs/agents/handoffs/web-developer.md` | This continuation/handoff record. | This handoff update and its SHA are recorded in the subsequent metadata line. |
+
+Current inspected blob SHAs before this handoff write: `index.html` `9ba062a28ed4b83df8e144aa6640ba26deb464c6`; `sw.js` `0cbcd0c9f5e97176034c530dbba5fe6fd8899219`; `js/game/cabinet-host.mjs` `cdaa7711cda9823be190cf87ac5618d3b86155db`; `css/game-action-buttons.css` `3d5cc8b5aadb92ba0d9e81b71f8bf0c58a9ea437`; `css/crt-game.css` `5433f1a544d89aeaeaf0124bbf99a0b20806d61b`; `js/machine.js` `ef4caf4b86c09162a4eeb6edec628cbe4a00b047`.
+
+### 4. Current verification
+
+Both workflows completed successfully on exact source HEAD `0db9b4afa8a6e4e819e66bb6a4cfa93eed14e97f):
+
+| Workflow | Run | Exact result |
+|---|---:|---|
+| QA baseline | `46748537151` | `node --test tests/*.test.mjs`, Node.js 22 — **90 tests, 90 passed, 0 failed** |
+| Archive/reference validation | `46748537450` | **All stages passed:** JS syntax, world/game-state, interface hierarchy/shell geometry, archive/relationship/local-asset and media-manifest validation. |
+
+The existing QA assertions continue to verify that the bank retains its label, initial hidden/aria-hidden state, eight native buttons, per-scene mapping, child disabled state, accessible names, and separate archive-selector ownership. The added `role="group"` does not replace or change any of those contracts. The service-worker version change preserves the existing shell asset list and cache strategy.
+
+These are remote GitHub Actions checks, not local test execution. **Not performed:** real-browser desktop/mobile inspection, visual screenshot capture, keyboard traversal, touch testing, screen-reader announcement test, physical audio audition or unfamiliar-player playtest.
+
+### 5. Owner-correction and integration status
+
+- **JH-UI-001-C1 — IN_PROGRESS:** HOME lifecycle source exists; real-browser HOME/Escape, transaction/maintenance guard, save preservation and re-entry remain pending.
+- **JH-UI-001-C2 — IN_PROGRESS:** source now gives the action bank an explicitly named group role, while buttons retain their dynamic accessible names. QA passes 90/90. Actual glyph clarity, focus traversal, touch response and group/button announcements remain to be verified in desktop/mobile browsers and assistive technology.
+- **JH-UI-001-C3 — IN_PROGRESS:** monochrome token source exists; native CRT contrast/readability screenshots remain pending.
+- **JH-UI-001-C4 — IN_PROGRESS:** compact CRT disclosure implementation exists. Further machine-window reuse remains blocked on Systems JH-SYS-003's public adapter/accepted compact-CRT contract; do not invoke private `openSystemPanel()`, manipulate `#artifact` directly or add a duplicate modal.
+- **JH-UI-001-C5 — BLOCKED:** integrated browser/device acceptance depends on C1–C4.
+- No owner-correction item is SOLVED or DEFERRED.
+
+### 6. Prompt/source drift and continuation boundary
+
+The older parallel-round prompt names `js/game-renderer.js`, `js/game-ui.js` and `css/game.css` as default Web files. These are not the active source paths for the current integrated repository state. Do not create duplicate legacy modules or stylesheets. Continue from the actual active files `js/game/cabinet-host.mjs`, `css/game-action-buttons.css`, `css/crt-game.css`, `index.html` and `sw.js`, subject to the current Work Board's allowed paths.
+
+The role/task prompt does not override the owner-approved one-cabinet architecture or branch lock. Do not create or use a standalone game page, new shell, iframe, alternate route, game-only audio owner, engine or machine state system. Do not change QA, Systems, Design or Sound files. Do not edit `docs/agents/WORK_BOARD.md`, `docs/agents/FEATURE_REGISTRY.md` or other agents' handoffs.
+
+### 7. Next actions
+
+1. **Web + QA / JH-WEB-001 and JH-QA-001:** obtain real-browser desktop/mobile evidence for the contextual entry, both scenes, all eight game-action controls, all eight archive selectors, in-CRT hotspots, keyboard/touch/focus, screen-reader group and button names, HOME/Escape, BACK TO TRACE, save/re-entry and purchase/maintenance arbitration.
+2. **Systems / JH-SYS-003:** complete the machine-owned dialog API or record an accepted compact-CRT alternative, then coordinate before any Web C4 window integration.
+3. **Project owner / JH-OWN-002:** complete independent owner playtest and record browser/version, viewport/device, screenshots or reproduction steps. Owner approval remains required for C5.
+4. **Project owner / JH-OWN-001:** decide the optional Field Impression scope. Do not make it a progression gate.
+5. **Integration Coordinator:** reconcile the shared Work Board/Feature Registry evidence to current branch HEAD and current CI runs; Web does not edit those files.
+
+**Current JH-WEB-001 status:** source increment implemented and automated workflows passed; overall task remains **owner-test-needed** because browser/device acceptance and the C4 dependency remain outstanding.
