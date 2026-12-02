@@ -1269,7 +1269,7 @@ const ARCHIVE = {
       description:
         "The illuminated sign reads 西湖いやしの里根場, identifying the traditional village as Saiko Iyashi no Sato Nenba. The visit is also recorded in the 23 July field note.",
       metadata: {
-        locations: ["Iyashi no Sato", "Lake Saiko", "First summit near Saiko"],
+        locations: ["Iyashi no Sato", "Lake Saiko"],
         related: ["daily-2026-07-23"],
       },
     },
