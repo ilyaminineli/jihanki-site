@@ -214,7 +214,7 @@ Each verse gives their light a different form: the echo of ancient blades, love 
 
 Takismana's accompanying note connects the firefly with mono no aware—the bittersweet awareness of impermanence. The song stays with the briefness of that light and the possibility that something may still be speaking from beyond it.
 
-The audiovisual work pairs the song's liminal river setting with experimental VocalSynth (UTAU) sounds.
+The audiovisual work pairs the song's liminal river setting with experimental VocalSynth (UTAU) sounds. The catalogue credits Takismana, Akane Iirai and Eugene as voices.
 
 **Music and lyrics:** Takismana (Yulia Baranyuk)  
 **Video, dance and editing:** Takismana (Yulia Baranyuk)  
