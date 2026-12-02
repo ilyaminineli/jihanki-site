@@ -159,13 +159,16 @@ const ARCHIVE = {
       id: "photo-01",
       title: "The vending machine glow",
       description:
-        "A row of illuminated machines interrupts the surrounding darkness.",
+        "A row of illuminated machines interrupts the surrounding darkness. Julia remembers the Japanese vending machines as small refuges on the road, whether in a dark forest or under the blazing sun. Stopping at one for water became a kind of save point: if something happened, the last machine where they had stopped was the imagined respawn point.",
       date: "2026",
       type: "image",
       category: "photo",
       group: "Machines after dark",
       author: "eli",
       file: "media/photo/photos_from_japan/eli_photos (18).jpg",
+      metadata: {
+        related: ["photo-02", "first-jihanki-note"],
+      },
     },
     {
       id: "photo-02",
@@ -178,6 +181,9 @@ const ARCHIVE = {
       group: "Machines after dark",
       author: "taki",
       file: "media/photo/photos_from_japan/taki_photos (24).png",
+      metadata: {
+        related: ["photo-01", "first-jihanki-note"],
+      },
     },
     {
       id: "photo-03",
@@ -217,17 +223,18 @@ const ARCHIVE = {
     },
     {
       id: "photo-06",
-      title: "A figure at the cloud-covered lookout",
+      title: "A figure at the cloud-covered Gokodai lookout",
       description:
-        "A solitary figure stands beside benches and a raised timber structure at a cloud-covered lookout. Julia tentatively associates this frame with the Gokodai viewpoint; the exact viewpoint match remains unconfirmed. Her recollection of the Gokodai weather describes clouds passing through the lookout, not fog.",
+        "A solitary figure stands beside benches and a raised timber structure at Gokodai on Mount Ashiwada. Julia confirms this is the same lookout described in her memory of the long, hot walk, strong wind and clouds moving through the viewpoint — clouds, not fog. She found a sheltered place between the rocks to rest out of the wind before photographing the surroundings.",
       date: "2026",
       type: "image",
       category: "photo",
-      group: "Forest boundaries",
+      group: "Gokodai / Mount Ashiwada",
       author: "taki",
       file: "media/photo/photos_from_japan/taki_photos (35).png",
       metadata: {
-        related: [],
+        locations: ["Gokodai", "Mount Ashiwada", "Yamanashi"],
+        related: ["photo-170", "photo-171"],
       },
     },
     {
@@ -315,7 +322,7 @@ const ARCHIVE = {
       id: "photo-13",
       title: "Arakurayama — Fuji beneath the near-full Moon",
       description:
-        "Mount Fuji and the town lights are framed by a vermilion shrine gate beneath the Moon. The 26 July Arakura Shrine field note matches this night viewpoint.",
+        "Mount Fuji and the town lights are framed by a vermilion shrine gate beneath the Moon. The 26 July Arakura Shrine field note matches this night viewpoint. Julia remembers finding the mountain shrine after an initial search for abandoned villages led them to a still-active village with tourist craft production; a map search revealed the temple above, reached by a winding road. They drove partway and walked the rest under the full Moon, hearing the town and trains below while the mountain remained quiet. She later learned a local belief that the guardian spirits of shrines sleep at night; this is preserved as a belief she heard, not as a factual supernatural claim.",
       date: "2026-07-26",
       type: "image",
       category: "photo",
@@ -324,7 +331,7 @@ const ARCHIVE = {
       file: "media/photo/photos_from_japan/eli_photos (14).jpg",
       metadata: {
         locations: ["Arakurayama Sengen Park"],
-        related: ["photo-85", "photo-101", "photo-114", "photo-116"],
+        related: ["photo-85", "photo-101", "photo-114", "photo-116", "daily-2026-07-26"],
       },
     },
     {
@@ -755,7 +762,7 @@ const ARCHIVE = {
       group: "Lake Saiko / Running",
       file: "media/photo/photos_from_japan/addition_1/addition_1 (22).jpg",
       description:
-        "A Garmin activity screen explicitly labels Saiko Lake / 西湖 and records a 9.79 km run on 26 July.",
+        "A Garmin activity screen explicitly labels Saiko Lake / 西湖 and records a 9.79 km run on 26 July. Julia remembers this as part of her regular morning running routine around Lake Saiko while staying at SAIKONEON; she ran roughly twice a week, so this is one record of an ordinary recurring practice rather than a one-off expedition.",
       metadata: {
         locations: ["Lake Saiko"],
       },
@@ -933,10 +940,13 @@ const ARCHIVE = {
       date: "2026",
       type: "image",
       category: "photo",
-      group: "Unidentified everyday fragments",
+      group: "Jihanki / collected drinks",
       file: "media/photo/photos_from_japan/addition_1/addition_1 (36).jpg",
       description:
-        "A close view of several Boss Rainbow Mountain Blend cans gathered in a travel bag.",
+        "Several BOSS Rainbow Mountain Blend cans gathered in a travel bag. Julia remembers picking up a number of these drinks from a jihanki because the rainbow-coloured packaging made the joke of drinking “forbidden coffee” in Japan amusing. This is the bagged-can photograph, distinct from photo-107, which shows a single can carried into the landscape.",
+      metadata: {
+        related: ["photo-107", "photo-01", "photo-02"],
+      },
     },
     {
       id: "photo-60",
@@ -1306,7 +1316,10 @@ const ARCHIVE = {
       group: "Fuji / shrine and landscape",
       file: "media/photo/photos_from_japan/eli_photos (16).jpg",
       description:
-        "A stone lantern frames Mount Fuji, with a white lily flowering beside it. Julia identifies this as the same nearby-village outing as the bell, shrine and carefully maintained rock garden; the photograph was made for the lily. She thinks the village may have been Nagahama but cannot confirm the name. Her spoken recollection does not establish which traveller pressed the shutter.",
+        "A stone lantern frames Mount Fuji, with a white lily flowering beside it. Julia identifies this as the same nearby-village outing as the bell, shrine and carefully maintained rock garden in photo-12; the photograph was made for the lily. She thinks the village may have been Nagahama but cannot confirm the name. Her spoken recollection does not establish which traveller pressed the shutter.",
+      metadata: {
+        related: ["photo-12"],
+      },
     },
     {
       id: "photo-87",
@@ -1372,9 +1385,9 @@ const ARCHIVE = {
       author: "taki",
       file: "media/photo/photos_from_japan/taki_photos (1).png",
       description:
-        "A monochrome night view looks across a rough shoreline and a rock breakwater. The exact coast is not identifiable from the water and rocks alone.",
+        "A monochrome night view looks across a rough shoreline and a rock breakwater. Julia remembers this as a second night-time sea outing after a visit to Odawara Castle; the beach name may have begun with “M”. The separate Miyukihama / MIYUKI BEACH sign in photo-250 makes that a possible connection, but the exact beach remains unconfirmed.",
       metadata: {
-        related: ["photo-92", "photo-133"],
+        related: ["photo-92", "photo-133", "photo-250"],
       },
     },
     {
@@ -1450,7 +1463,11 @@ const ARCHIVE = {
       author: "taki",
       file: "media/photo/photos_from_japan/taki_photos (8).png",
       description:
-        "A pale flower that appeared close to the SAIKONEON room. Julia remembers noticing it fully open one morning after it had seemed absent the day before. She explicitly says it is not higanbana / the red spider lily; its exact species remains unidentified pending confirmation.",
+        "A pale flower that appeared close to the SAIKONEON room, almost beside the accommodation. Julia remembers noticing it fully open one morning after it had seemed absent the day before. She explicitly says it is not higanbana / the red spider lily and recalls its delicate fragrance. Its exact species remains unidentified pending confirmation; her recollections about its sudden emergence and toxicity are not presented as verified botanical facts.",
+      metadata: {
+        locations: ["Lake Saiko", "Yamanashi"],
+        related: ["photo-61"],
+      },
     },
     {
       id: "photo-97",
@@ -2739,7 +2756,7 @@ const ARCHIVE = {
       group: "Nagahama Furusato Festival / fireworks",
       file: "media/photo/photos_from_japan/addition_4/addition_4 (7).jpg",
       description:
-        "Fireworks at the Nagahama Furusato Festival on 15 August 2026, on the Lake Kawaguchi shore.",
+        "Fireworks catalogued with the Nagahama Furusato Festival on 15 August 2026 and provisionally linked to the Lake Kawaguchi shore. Julia's later review questions the lake assignment and recalls the frame as fireworks over Lake Saiko, at a shore where people could camp and drive close to the water. Because the archive's existing source sequence also associates this pair with the Nagahama event, the photo-to-event and lake match remains unresolved pending comparison of the original fireworks frames.",
       metadata: {
         eventId: "event-2026-08-15-nagahama-furusato-festival",
         locations: ["Nagahama"],
@@ -3031,14 +3048,14 @@ const ARCHIVE = {
     },
     {
       id: "photo-196",
-      title: "Osaka Castle moat and sightseeing boat",
+      title: "Osaka Castle from the opposite bank",
       date: "2026",
       type: "image",
       category: "photo",
       group: "Osaka / Osaka Castle",
       file: "media/photo/photos_from_japan/addition_4/addition_4 (24).jpg",
       description:
-        "Moat, stone ramparts and sightseeing boat identify Osaka Castle; distinct from Odawara and Iga-Ueno.",
+        "A view of Osaka Castle from the opposite bank. Julia clarifies that they were standing on land across from the castle, not aboard a sightseeing boat; she does not see a boat in this frame. This is the opposite-bank view, not the boat photograph.",
       metadata: {
         locations: ["Osaka Castle", "Osaka"],
         related: ["photo-197", "daily-2026-08-road-trip"],
@@ -3046,13 +3063,14 @@ const ARCHIVE = {
     },
     {
       id: "photo-197",
-      title: "Osaka Castle stone ramparts and moat",
+      title: "Osaka Castle stone ramparts and boat",
       date: "2026",
       type: "image",
       category: "photo",
       group: "Osaka / Osaka Castle",
       file: "media/photo/photos_from_japan/addition_4/addition_4 (25).jpg",
-      description: "Second view of Osaka Castle moat and stone ramparts.",
+      description:
+        "A view of Osaka Castle's stone ramparts with the boat visible in this frame. Julia corrects the previous “moat” label for this image and identifies it as the boat photograph; the waterway is not labelled as the moat here.",
       metadata: {
         locations: ["Osaka Castle", "Osaka"],
         related: ["photo-196", "daily-2026-08-road-trip"],
