@@ -165,16 +165,9 @@ Service-worker source has evolved beyond manual cache clearing. scripts/build-se
 
 ## 10. CI and QA evidence
 
-### Exact audited HEAD
+### Earlier QA baseline (superseded by current-head run)
 
-[QA baseline run #46952306728](https://github.com/ilyaminineli/jihanki-site/actions/runs/46952306728) ran on the exact audited HEAD 32837b51dbbafa59faa930761f633c4535b9f19f after a push on 2 December 2026. It completed with failure: **120 tests, 118 passed, 2 failed**.
-
-The two failures are:
-
-- tests/game-action-bank-handoff.test.mjs, test “compact CRT panels route long-form content through the existing machine-owned dialog”, assertion at line 647. It expects a single literal dialog-map structure for all three panels. The current host deliberately handles selected Pocket object details in a separate conditional branch and gives it a per-object dialog ID; Notebook history and Save Tools retain stable static IDs. QA should update the assertion to verify the public open/close route, selected-object resolution and focus-return behavior without coupling it to the obsolete source layout.
-- tests/game-integration.test.mjs, test “Cabinet Forecourt discovery logic and save flow remain covered by the legacy DOM harness”, assertion at line 109. It expects “0 of 3” / “1 of 3”; the current approved quest reports five traces and the actual observed text is “The Three Marks — 1 of 5 traces noticed.” The legacy fake-game browser tests the old isolated app module, not the active canonical index.html/cabinet-host production path. The suite also contains later old three-condition expectations. QA should replace or comprehensively update this obsolete harness rather than merely patch one regex.
-
-Neither failure is evidence that the current runtime should be reverted to three quest conditions or that the dynamic Pocket dialog should be removed. They are nevertheless current CI failures and must be corrected by the QA owner before the integration gate can turn green.
+[QA baseline run #46952306728](https://github.com/ilyaminineli/jihanki-site/actions/runs/46952306728) ran on the prior source HEAD 32837b51dbbafa59faa930761f633c4535b9f19f, before the owner's archive.js description-only commit. It also returned **120 tests, 118 passed and 2 failed**, with the same two stale assertions described in the current-head QA section below. It is retained as historical evidence; the authoritative latest result for this audit is #46956603664 on bb21e5158e33f28f83572d6c128c5c1b3d3e3379.
 
 ### Exact-current-head QA and Archive / Chromium evidence
 
