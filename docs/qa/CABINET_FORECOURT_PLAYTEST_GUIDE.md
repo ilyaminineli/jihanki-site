@@ -4,7 +4,7 @@
 
 The previous automated/browser evidence in this guide predates the P0 Three Marks rework. The discovery remains optional to enter, but completion now requires five conditions and the cooling relay must still be active when COMPARE is activated. The guide below has been updated to test that sequence and relay-off invalidation. The new tests and source changes have been committed, but no fresh Actions run or browser/device session has yet validated this updated guide against the current HEAD. Treat old screenshots and results as historical evidence for the earlier implementation only.
 
-**Status:** Core integrated desktop/mobile Chromium flow and desktop action-bank keyboard sequence completed; one Pocket-dialog contrast violation and one archive checksum failure remain open. Physical-device, screen-reader, audible-playback and project-owner acceptance are pending.
+**Status:** Historical prior-build browser evidence only. This updated playtest protocol covers a newer five-condition mechanism and awaits a fresh CI/browser session. Physical-device, screen-reader, audible-playback and project-owner acceptance are pending.
 **Target session:** 5–10 minutes
 **Audience:** Collaborators unfamiliar with the archive and its design documents
 
@@ -13,7 +13,7 @@ This is a test protocol, not a walkthrough. Do not explain the machine-world mod
 ## 0. Owner quick start
 
 **Branch:** `game-design`
-**Latest inspected branch tip before this QA documentation update:** `4e34e8c546e486ab3550ce00ae74153d6a6a5c77`
+**Historical QA branch tip for the cited runs:** `4e34e8c546e486ab3550ce00ae74153d6a6a5c77`
 **Browser-tested runtime/source snapshot:** `7586607f58885b04a1937909956f6dc2caea4fc0`. Successor commits through the inspected branch tip change only Systems/Sound handoff and sound-design documentation plus the QA-owned source-contract test; no runtime/CSS/HTML/world/archive/browser-script changes occurred after the browser-tested source snapshot.
 **Latest completed QA baseline:** [#317 / `46919358894`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46919358894) — `node --test tests/*.test.mjs`, 112 total, 110 passed, 0 failed, 0 skipped, 2 tracked TODO (before the canonical-host factory TODO was replaced by the new source assertion; its post-change CI check is pending).
 **Latest completed browser/archive workflow:** [#1588 / `46919358872`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46919358872); browser job `143596179549`, artifact `jihanki-browser-qa-1588` / ID `15625469366`; archive job `143596180059` failed on `media/video/README.txt` checksum.
