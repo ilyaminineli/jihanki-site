@@ -582,7 +582,7 @@ test("the existing artifact window provides readable long-form content and optio
   );
   assert.match(
     html,
-    /aria-pressed="false">WIDE VIEW</,
+    /aria-pressed="false">\s*WIDE VIEW\s*</,
     "wide mode must start disabled and communicate its state",
   );
 

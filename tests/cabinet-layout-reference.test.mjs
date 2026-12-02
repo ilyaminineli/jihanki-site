@@ -166,7 +166,9 @@ test("the measured game-action bank geometry is implemented inside the shared ca
     const id = "game-action-" + index;
     const measured = measurementBlock(reference, name);
     const buttonRule = cssRule(css, "#" + id);
-    const buttonStart = bank.indexOf('<button id="' + id + '"');
+    const buttonStart = bank.search(
+      new RegExp("<button\\s+id=\"" + id + "\""),
+    );
     assert.ok(buttonStart >= 0, id + " must exist in the action bank markup");
     const buttonEnd = bank.indexOf("</button>", buttonStart);
     assert.ok(

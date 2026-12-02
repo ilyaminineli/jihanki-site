@@ -147,8 +147,9 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
   for (let index = 1; index <= 8; index += 1) {
     const id = "game-action-" + index;
     const control = "button_" + index;
-    const openingTag = '<button id="' + id + '"';
-    const buttonStart = bank.indexOf(openingTag);
+    const buttonStart = bank.search(
+      new RegExp("<button\\s+id=\"" + id + "\""),
+    );
     assert.ok(buttonStart >= 0, id + " must be present in the action bank");
     const buttonEnd = bank.indexOf("</button>", buttonStart);
     assert.ok(
@@ -370,7 +371,7 @@ test("the eight round controls use decorative SVG glyphs and full scene-specific
 
   const iconSlots = [
     ...bank.matchAll(
-      /<span class="game-action-icon" data-game-action-label aria-hidden="true"><\/span>/g,
+      /<span\s+class="game-action-icon"\s+data-game-action-label\s+aria-hidden="true"\s*>\s*<\/span>/g,
     ),
   ];
   assert.equal(
@@ -552,7 +553,7 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.match(pocketDialog, /truthLayer/);
   assert.match(
     pocketDialog,
-    /separate from archive collection and purchase receipts/i,
+    /not part of your archive collection or receipts/i,
   );
 
   // Notebook keeps two recent entries and an optional collapsed interpretive composer.
@@ -798,7 +799,7 @@ test("the cabinet and future action bank share the existing responsive 904 by 16
   );
   assert.match(
     machine,
-    /fitScale\s*=\s*Math\.min\(\s*width\s*\/\s*MACHINE\.width,\s*height\s*\/\s*MACHINE\.height,\s*1\s*\)/,
+    /fitScale\s*=\s*Math\.min\(\s*width\s*\/\s*MACHINE\.width,\s*height\s*\/\s*MACHINE\.height,\s*1,\s*\)/,
     "the existing viewport height scale must remain authoritative",
   );
   assert.match(
@@ -1165,7 +1166,7 @@ test("existing machine close, backdrop and Escape routes close game dialogs thro
   );
   assert.match(
     machineSource,
-    /artifact\.addEventListener\(["']click["'],\s*event\s*=>\s*\{\s*if\s*\(event\.target\s*===\s*artifact\)\s*closeArtifact\(\)/,
+    /artifact\.addEventListener\(["']click["'],\s*\(?\s*event\s*\)?\s*=>\s*\{\s*if\s*\(event\.target\s*===\s*artifact\)\s*closeArtifact\(\)/,
     "backdrop dismissal must use the same close function",
   );
   const keydownStart = machineSource.indexOf(
