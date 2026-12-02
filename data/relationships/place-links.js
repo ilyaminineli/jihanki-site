@@ -58,6 +58,12 @@ window.JIHANKI_RELATIONSHIP_DATA.placeLinks = [
     { from: "Akihabara", to: "Tokyo", kind: "within", label: "TOKYO DISTRICT" },
     { from: "Shinjuku", to: "Tokyo", kind: "within", label: "TOKYO DISTRICT" },
     {
+      from: "First summit near Saiko",
+      to: "Lake Saiko",
+      kind: "near",
+      label: "MOUNTAIN ASCENT ABOVE THE LAKE",
+    },
+    {
       from: "Uno-Misaki Tunnel",
       to: "Lake Shōji",
       kind: "near",
