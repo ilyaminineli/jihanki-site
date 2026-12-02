@@ -153,8 +153,9 @@ test("persistence snapshot reports save-load recovery diagnostics", async () => 
   });
   firstSession.collect("paper");
   firstSession.save();
+  // Entering a scene persists automatically and preserves the earlier
+  // cabinet state as the last-known-good backup.
   firstSession.enterScene("interior");
-  firstSession.save();
   assert.ok(backupStorage.getItem("jihanki.game-engine.backup.v1"));
   backupStorage.setItem("jihanki.game-engine.save.v1", "{broken");
 
