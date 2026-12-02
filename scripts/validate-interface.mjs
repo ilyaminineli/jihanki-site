@@ -743,13 +743,28 @@ if (/max-height:\s*9[24]vh/.test(artifactCss))
   issues.push(
     "Artifact viewer must not rely on legacy fixed vh sizing on mobile.",
   );
-const wideToggle = [...index.matchAll(/<button\b[^>]*id=["']artifact-width-toggle["'][^>]*>([\s\S]*?)<\/button>/gi)].find((match) => /aria-pressed=["']false["']/.test(match[0]) && /WIDE VIEW/.test(match[1]));
+const wideToggle = [
+  ...index.matchAll(
+    /<button\b[^>]*id=["']artifact-width-toggle["'][^>]*>([\s\S]*?)<\/button>/gi,
+  ),
+].find(
+  (match) =>
+    /aria-pressed=["']false["']/.test(match[0]) && /WIDE VIEW/.test(match[1]),
+);
 if (!wideToggle) {
-  issues.push("Wide View must start unpressed and expose its accessible control label.");
+  issues.push(
+    "Wide View must start unpressed and expose its accessible control label.",
+  );
 }
 
-if (!/@media\s*\(max-width:\s*760px\)[\s\S]*?#artifact-width-toggle\s*\{\s*display:\s*none;?\s*\}/.test(artifactCss)) {
-  issues.push("Wide View must be hidden by the narrow-screen stylesheet before the machine controller runs.");
+if (
+  !/@media\s*\(max-width:\s*760px\)[\s\S]*?#artifact-width-toggle\s*\{\s*display:\s*none;?\s*\}/.test(
+    artifactCss,
+  )
+) {
+  issues.push(
+    "Wide View must be hidden by the narrow-screen stylesheet before the machine controller runs.",
+  );
 }
 
 if (
@@ -770,8 +785,14 @@ if (
     "Wide View must override the higher-specificity base artifact-window width.",
   );
 }
-if (!/#artifact-content\s+\.artifact-text,[\s\S]*?font-size:\s*16px;[\s\S]*?line-height:\s*1\.78;/.test(artifactCss)) {
-  issues.push("Long-form artifact text must use the larger reading size and spacing.");
+if (
+  !/#artifact-content\s+\.artifact-text,[\s\S]*?font-size:\s*16px;[\s\S]*?line-height:\s*1\.78;/.test(
+    artifactCss,
+  )
+) {
+  issues.push(
+    "Long-form artifact text must use the larger reading size and spacing.",
+  );
 }
 
 if (
@@ -786,14 +807,19 @@ if (
 }
 const normalizedArtifactCss = artifactCss.replace(/\s+/g, " ");
 if (
-  !normalizedArtifactCss.includes("#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-paragraph--tagged") ||
-  !normalizedArtifactCss.includes("#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-paragraph--tagged > p") ||
+  !normalizedArtifactCss.includes(
+    "#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-paragraph--tagged",
+  ) ||
+  !normalizedArtifactCss.includes(
+    "#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-paragraph--tagged > p",
+  ) ||
   !normalizedArtifactCss.includes("max-width: 108ch;") ||
   !normalizedArtifactCss.includes("max-width: none;")
 ) {
-  issues.push("Tagged archive paragraphs and nested reading copy must expand with desktop wide mode.");
+  issues.push(
+    "Tagged archive paragraphs and nested reading copy must expand with desktop wide mode.",
+  );
 }
-
 
 requireText(
   artifactCss,
@@ -858,8 +884,15 @@ if (
     "The cabinet must expose its confirmed canonical URL and WebSite metadata.",
   );
 }
-const aokigaharaCanonical = [...aokigaharaIndex.matchAll(/<link\b[^>]*>/gi)].map((match) => match[0]).find((tag) => /\brel=["']canonical["']/i.test(tag));
-if (!aokigaharaCanonical || !/\bhref=["']https:\/\/ilyaminineli\.github\.io\/jihanki-site\/projects\/aokigahara\//i.test(aokigaharaCanonical)) {
+const aokigaharaCanonical = [...aokigaharaIndex.matchAll(/<link\b[^>]*>/gi)]
+  .map((match) => match[0])
+  .find((tag) => /\brel=["']canonical["']/i.test(tag));
+if (
+  !aokigaharaCanonical ||
+  !/\bhref=["']https:\/\/ilyaminineli\.github\.io\/jihanki-site\/projects\/aokigahara\//i.test(
+    aokigaharaCanonical,
+  )
+) {
   issues.push("The Aokigahara page must declare its own canonical URL.");
 }
 

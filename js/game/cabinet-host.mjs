@@ -465,9 +465,7 @@ function renderPocket() {
     ? inventory
         .map((item) => {
           const description = String(
-            item.description ||
-              item.inspectText ||
-              "No description available.",
+            item.description || item.inspectText || "No description available.",
           );
           const preview =
             description.length > 120
@@ -617,7 +615,7 @@ function resetGameSave() {
   const closed = window.JIHANKI_MACHINE?.closeGameDialog?.("game-save-tools");
   if (!closed?.accepted) {
     setGameDialogStatus(
-      "SAVE RESET, BUT THE WINDOW COULD NOT CLOSE. CLOSE IT TO RETURN TO THE GAME."
+      "SAVE RESET, BUT THE WINDOW COULD NOT CLOSE. CLOSE IT TO RETURN TO THE GAME.",
     );
     return;
   }
@@ -645,7 +643,7 @@ async function importGameSaveFile(file) {
     const closed = window.JIHANKI_MACHINE?.closeGameDialog?.("game-save-tools");
     if (!closed?.accepted) {
       setGameDialogStatus(
-        "SAVE IMPORTED, BUT THE WINDOW COULD NOT CLOSE. CLOSE IT TO RETURN TO THE GAME."
+        "SAVE IMPORTED, BUT THE WINDOW COULD NOT CLOSE. CLOSE IT TO RETURN TO THE GAME.",
       );
       return;
     }
@@ -709,9 +707,7 @@ function ensureMachineGameView() {
   if (machineGameViewIsActive()) return true;
   const result = window.JIHANKI_MACHINE?.enterGameMode?.();
   if (!result?.accepted) {
-    announce(
-      "THE RETURN CHANNEL IS UNAVAILABLE RIGHT NOW.",
-    );
+    announce("THE RETURN CHANNEL IS UNAVAILABLE RIGHT NOW.");
     return false;
   }
   return true;
@@ -729,8 +725,7 @@ function enterGameMode() {
   gameMode = true;
   notebookReturnMarkup = null;
   notebookReturnPanel = null;
-  notice =
-    "RETURN CHANNEL / OPEN.";
+  notice = "RETURN CHANNEL / OPEN.";
   renderGame();
   return true;
 }
@@ -770,8 +765,7 @@ function performHotspot(spotId) {
   if (!result.accepted) {
     notice =
       result.reason === "quest-conditions-not-met"
-        ? spot.incompleteText ||
-          "THE THREE-MARK COMPARISON IS NOT READY YET."
+        ? spot.incompleteText || "THE THREE-MARK COMPARISON IS NOT READY YET."
         : spot.missingObjectText ||
           "ACTION NOT COMPLETED. CHECK THE OBJECT OR SCENE.";
     renderGame();
@@ -782,7 +776,8 @@ function performHotspot(spotId) {
     const record = recordById(spot.archiveRecordId || result.result?.recordId);
     if (record && window.JIHANKI_MACHINE?.openItem) {
       notice =
-        "OPENING ARCHIVE RECORD / " + String(record.title || record.id).toUpperCase();
+        "OPENING ARCHIVE RECORD / " +
+        String(record.title || record.id).toUpperCase();
       window.JIHANKI_MACHINE.openItem(record);
       return;
     }
@@ -1144,9 +1139,7 @@ function exitGameModeFromHost(source) {
     window.JIHANKI_AUDIO.setState("idle");
   }
   syncGameActionButtons();
-  announce(
-    "GAME CLOSED / BACK AT JIHANKI HOME. PROGRESS SAVED.",
-  );
+  announce("GAME CLOSED / BACK AT JIHANKI HOME. PROGRESS SAVED.");
   return true;
 }
 
@@ -1192,9 +1185,7 @@ if (pickupButton) {
         event.preventDefault();
         event.stopImmediatePropagation();
         if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.sfx("button");
-        announce(
-          "THE CARBON SLIP IS ALREADY IN YOUR POCKET.",
-        );
+        announce("THE CARBON SLIP IS ALREADY IN YOUR POCKET.");
         return;
       }
 
@@ -1215,8 +1206,7 @@ if (pickupButton) {
           window.JIHANKI_AUDIO.eventSequence(["takeOff", "pickupClose"]);
         renderGame();
       } else {
-        notice =
-          "PICKUP NOT AVAILABLE. CHECK YOUR POCKET.";
+        notice = "PICKUP NOT AVAILABLE. CHECK YOUR POCKET.";
         renderGame();
       }
     },

@@ -127,7 +127,9 @@ export function validateRecordSchema(record) {
           !credit.name.trim(),
       ))
   ) {
-    errors.push("credits must be an array of entries with non-empty role and name strings");
+    errors.push(
+      "credits must be an array of entries with non-empty role and name strings",
+    );
   }
 
   if (record.stock !== undefined && record.stock !== null) {

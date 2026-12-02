@@ -10,13 +10,13 @@ const ARCHIVE = {
       author: "eli",
       credits: [
         {
-          "role": "Illustration, script and editing",
-          "name": "Ilya Minin (Eli)"
+          role: "Illustration, script and editing",
+          name: "Ilya Minin (Eli)",
         },
         {
-          "role": "Voice",
-          "name": "Pos Eugene (ポス・ユージーン / 友人)"
-        }
+          role: "Voice",
+          name: "Pos Eugene (ポス・ユージーン / 友人)",
+        },
       ],
       group: "JAPAN / AUDIOVISUAL WORKS",
       file: "media/video/富士山六大妖怪　(saikoneon　動画).mp4",
@@ -32,9 +32,9 @@ const ARCHIVE = {
       author: "eli",
       credits: [
         {
-          "role": "Music, sound design, video concept and editing",
-          "name": "Ilya Minin (Eli)"
-        }
+          role: "Music, sound design, video concept and editing",
+          name: "Ilya Minin (Eli)",
+        },
       ],
       group: "JAPAN / AUDIOVISUAL WORKS",
       file: "media/video/山は覚えている｜The Mountain Remembers｜MV.mp4",
@@ -58,13 +58,14 @@ const ARCHIVE = {
       author: "takismana",
       credits: [
         {
-          "role": "Video / author",
-          "name": "Takismana"
-        }
+          role: "Video / author",
+          name: "Takismana",
+        },
       ],
       group: "JAPAN / AUDIOVISUAL WORKS",
       file: "media/video/Endless_road_MV_Taki_Iirai.mp4",
-      description: "A music video by Takismana, with footage from the Japan trip and vocals by Akane Iirai and Takismana.",
+      description:
+        "A music video by Takismana, with footage from the Japan trip and vocals by Akane Iirai and Takismana.",
       voices: ["Akane Iirai", "Takismana"],
     },
     {
@@ -76,13 +77,13 @@ const ARCHIVE = {
       author: "takismana",
       credits: [
         {
-          "role": "Music / visual music",
-          "name": "Takismana"
+          role: "Music / visual music",
+          name: "Takismana",
         },
         {
-          "role": "Source poem",
-          "name": "Kitahara Hakushū"
-        }
+          role: "Source poem",
+          name: "Kitahara Hakushū",
+        },
       ],
       group: "JAPAN / AUDIOVISUAL WORKS",
       file: "media/video/Gonshan.mp4",
@@ -99,9 +100,9 @@ const ARCHIVE = {
       author: "takismana",
       credits: [
         {
-          "role": "Artist",
-          "name": "Takismana"
-        }
+          role: "Artist",
+          name: "Takismana",
+        },
       ],
       group: "JAPAN / AUDIOVISUAL WORKS",
       file: "media/video/Tunnel.mp4",
@@ -117,17 +118,17 @@ const ARCHIVE = {
       author: "takismana",
       credits: [
         {
-          "role": "Music and lyrics",
-          "name": "Takismana (Yulia Baranyuk)"
+          role: "Music and lyrics",
+          name: "Takismana (Julia Baranyuk)",
         },
         {
-          "role": "Video, dance and editing",
-          "name": "Takismana (Yulia Baranyuk)"
+          role: "Video, dance and editing",
+          name: "Takismana (Julia Baranyuk)",
         },
         {
-          "role": "Cinematography",
-          "name": "Varvara Andreeva"
-        }
+          role: "Cinematography",
+          name: "Varvara Andreeva",
+        },
       ],
       group: "JAPAN / AUDIOVISUAL WORKS",
       file: "media/video/Hotaru.mp4",
@@ -144,9 +145,9 @@ const ARCHIVE = {
       author: "takismana",
       credits: [
         {
-          "role": "Artist",
-          "name": "Takismana"
-        }
+          role: "Artist",
+          name: "Takismana",
+        },
       ],
       group: "JAPAN / AUDIOVISUAL WORKS",
       file: "media/video/Shiki.mp4",
@@ -232,7 +233,8 @@ const ARCHIVE = {
     {
       id: "photo-07",
       title: "Forest floor near Arakurayama Sengen Park",
-      description: "Forested ground photographed near Arakurayama Sengen Park. The exact path is unknown; this is not Aokigahara.",
+      description:
+        "Forested ground photographed near Arakurayama Sengen Park. The exact path is unknown; this is not Aokigahara.",
       date: "2026",
       type: "image",
       category: "photo",
@@ -377,7 +379,8 @@ const ARCHIVE = {
     {
       id: "photo-18",
       title: "Niikura Tunnel (新倉河口湖トンネル)",
-      description: "Photograph of Niikura Tunnel (新倉河口湖トンネル), a separate location from Uno-Misaki Tunnel.",
+      description:
+        "Photograph of Niikura Tunnel (新倉河口湖トンネル), a separate location from Uno-Misaki Tunnel.",
       date: "2026",
       type: "image",
       category: "photo",
@@ -675,7 +678,8 @@ const ARCHIVE = {
       category: "photo",
       group: "Haneda / Airport",
       file: "media/photo/photos_from_japan/addition_1/addition_1 (16).jpg",
-      description: "A wider view of the Haneda night apron. Julia considered it a duplicate of the closer Japan Airlines photograph.",
+      description:
+        "A wider view of the Haneda night apron. Julia considered it a duplicate of the closer Japan Airlines photograph.",
       metadata: {
         locations: ["Haneda"],
         related: ["photo-38"],
@@ -1660,7 +1664,8 @@ const ARCHIVE = {
       group: "Kawaguchiko / nostalgic toys and records",
       author: "taki",
       file: "media/photo/photos_from_japan/taki_photos (29).png",
-      description: "Compact discs arranged in a symmetrical display inside the museum. Julia refers to the venue in her recollection as “Kawaguchiko Nostalgic City”; the archive catalogue currently names it Kawaguchiko Nostalgic Toys Museum.",
+      description:
+        "Compact discs arranged in a symmetrical display inside the museum. Julia refers to the venue in her recollection as “Kawaguchiko Nostalgic City”; the archive catalogue currently names it Kawaguchiko Nostalgic Toys Museum.",
       metadata: {
         locations: ["Kawaguchiko Nostalgic Toys Museum", "Kawaguchiko"],
         related: ["photo-21", "photo-22", "photo-100", "daily-2026-07-26"],
@@ -2347,7 +2352,8 @@ const ARCHIVE = {
       category: "photo",
       group: "Lake Saiko / residency and campground",
       file: "media/photo/photos_from_japan/addition_3/addition_3 (14).jpg",
-      description: "The illuminated PICA Fuji Saiko sign. Julia remembers passing it on the familiar road and feeling that home was close.",
+      description:
+        "The illuminated PICA Fuji Saiko sign. Julia remembers passing it on the familiar road and feeling that home was close.",
       metadata: {
         locations: ["PICA Fuji Saiko", "Lake Saiko"],
         related: ["photo-80", "daily-2026-08-18"],
@@ -2764,7 +2770,8 @@ const ARCHIVE = {
       category: "photo",
       group: "Niikura Tunnel / emergency infrastructure",
       file: "media/photo/photos_from_japan/addition_4/addition_4 (9).jpg",
-      description: "Fire-hydrant cabinet and R-7 emergency telephone inside Niikura Tunnel (新倉河口湖トンネル). Julia remembers the tunnel as 2.48 kilometres long, with a pedestrian and cycling path. She first found it frightening to enter alone; after several rides, it became familiar.",
+      description:
+        "Fire-hydrant cabinet and R-7 emergency telephone inside Niikura Tunnel (新倉河口湖トンネル). Julia remembers the tunnel as 2.48 kilometres long, with a pedestrian and cycling path. She first found it frightening to enter alone; after several rides, it became familiar.",
       metadata: {
         locations: ["Niikura Tunnel", "Yamanashi"],
         related: ["photo-182", "photo-18"],
@@ -2778,7 +2785,8 @@ const ARCHIVE = {
       category: "photo",
       group: "Niikura Tunnel / emergency infrastructure",
       file: "media/photo/photos_from_japan/addition_4/addition_4 (10).jpg",
-      description: "Close view of the R-7 emergency SOS telephone inside Niikura Tunnel (新倉河口湖トンネル). Julia remembers the full tunnel as 2.48 kilometres long and recalls using its pedestrian and cycling path.",
+      description:
+        "Close view of the R-7 emergency SOS telephone inside Niikura Tunnel (新倉河口湖トンネル). Julia remembers the full tunnel as 2.48 kilometres long and recalls using its pedestrian and cycling path.",
       metadata: {
         locations: ["Niikura Tunnel", "Yamanashi"],
         related: ["photo-181", "photo-18"],
@@ -3167,7 +3175,8 @@ const ARCHIVE = {
       category: "photo",
       group: "Water / boats and night lights",
       file: "media/photo/photos_from_japan/addition_5/addition_5 (3).jpg",
-      description: "A row of illuminated boats on an unidentified stretch of water. The venue and event are unknown.",
+      description:
+        "A row of illuminated boats on an unidentified stretch of water. The venue and event are unknown.",
     },
     {
       id: "photo-206",
@@ -4960,7 +4969,8 @@ const ARCHIVE = {
       author: "archive",
       project: "japan-expedition",
       group: "DAILY EXPEDITION",
-      description: "Flight departure from Sheremetyevo and the first leg of the journey to Japan.",
+      description:
+        "Flight departure from Sheremetyevo and the first leg of the journey to Japan.",
       documentId: "daily-2026-07-20",
     },
     {
@@ -4972,7 +4982,8 @@ const ARCHIVE = {
       author: "archive",
       project: "japan-expedition",
       group: "DAILY EXPEDITION",
-      description: "A Beijing layover, arrival at Haneda and the bus journey via Shinjuku toward Kawaguchiko.",
+      description:
+        "A Beijing layover, arrival at Haneda and the bus journey via Shinjuku toward Kawaguchiko.",
       documentId: "daily-2026-07-21",
     },
     {
@@ -4984,7 +4995,8 @@ const ARCHIVE = {
       author: "archive",
       project: "japan-expedition",
       group: "DAILY EXPEDITION",
-      description: "The first night at Saikoneon, vending machines around Lake Saiko and the encounters that led to JIHANKI.",
+      description:
+        "The first night at Saikoneon, vending machines around Lake Saiko and the encounters that led to JIHANKI.",
       documentId: "daily-2026-07-22",
     },
     {
@@ -4996,7 +5008,8 @@ const ARCHIVE = {
       author: "archive",
       project: "japan-expedition",
       group: "DAILY EXPEDITION",
-      description: "Koba-san's guide to places around Saiko, the local map and stops later confirmed as visits.",
+      description:
+        "Koba-san's guide to places around Saiko, the local map and stops later confirmed as visits.",
       documentId: "daily-2026-07-23",
       metadata: {
         locations: ["Lake Saiko", "Kawaguchiko"],
@@ -5012,7 +5025,8 @@ const ARCHIVE = {
       author: "archive",
       project: "japan-expedition",
       group: "DAILY EXPEDITION",
-      description: "Aokigahara and its lava caves, local shrine visits and the first long trip to Tokyo and Akihabara.",
+      description:
+        "Aokigahara and its lava caves, local shrine visits and the first long trip to Tokyo and Akihabara.",
       documentId: "daily-2026-07-24",
       metadata: {
         related: ["photo-174"],
@@ -5027,7 +5041,8 @@ const ARCHIVE = {
       author: "archive",
       project: "japan-expedition",
       group: "DAILY EXPEDITION",
-      description: "Onsen Yurari, the night drive around Lake Shōji and the Uno-Misaki Tunnel.",
+      description:
+        "Onsen Yurari, the night drive around Lake Shōji and the Uno-Misaki Tunnel.",
       documentId: "daily-2026-07-25",
     },
     {
@@ -5039,7 +5054,8 @@ const ARCHIVE = {
       author: "archive",
       project: "japan-expedition",
       group: "DAILY EXPEDITION",
-      description: "A visit to Kawaguchiko Retro Toys Museum, Fujisan Sengen Shrine and Arakura Shrine.",
+      description:
+        "A visit to Kawaguchiko Retro Toys Museum, Fujisan Sengen Shrine and Arakura Shrine.",
       documentId: "daily-2026-07-26",
     },
     {
@@ -5051,7 +5067,8 @@ const ARCHIVE = {
       author: "archive",
       project: "japan-expedition",
       group: "DAILY EXPEDITION",
-      description: "The morning dance at Saikoneon and the climb towards the Manyōshū stone.",
+      description:
+        "The morning dance at Saikoneon and the climb towards the Manyōshū stone.",
       documentId: "daily-2026-07-27",
     },
     {
@@ -5063,7 +5080,8 @@ const ARCHIVE = {
       author: "archive",
       project: "japan-expedition",
       group: "DAILY EXPEDITION",
-      description: "A second trip to Tokyo, including Harajuku and a search for independent music shops.",
+      description:
+        "A second trip to Tokyo, including Harajuku and a search for independent music shops.",
       documentId: "daily-2026-07-28",
     },
     {
@@ -5075,7 +5093,8 @@ const ARCHIVE = {
       author: "archive",
       project: "japan-expedition",
       group: "DAILY EXPEDITION",
-      description: "The night exploration around Aokigahara and the daytime Ryugu Cave–Mount Koyodai loop.",
+      description:
+        "The night exploration around Aokigahara and the daytime Ryugu Cave–Mount Koyodai loop.",
       documentId: "daily-2026-07-29",
     },
     {
@@ -5087,7 +5106,8 @@ const ARCHIVE = {
       author: "archive",
       project: "japan-expedition",
       group: "DAILY EXPEDITION",
-      description: "A small celebration for Gakupo's birthday during the Japan stay.",
+      description:
+        "A small celebration for Gakupo's birthday during the Japan stay.",
       documentId: "daily-2026-07-31",
     },
     {
@@ -5123,7 +5143,8 @@ const ARCHIVE = {
       author: "archive",
       project: "japan-expedition",
       group: "DAILY EXPEDITION",
-      description: "The Kawaguchiko Motor and Aviation Museum and a visit to the former Kamikuishiki compound at Satyam 1.",
+      description:
+        "The Kawaguchiko Motor and Aviation Museum and a visit to the former Kamikuishiki compound at Satyam 1.",
       documentId: "daily-2026-08-03",
       metadata: {
         locations: [
@@ -5487,7 +5508,8 @@ const ARCHIVE = {
       author: "takismana",
       group: "DANCE / MOVEMENT STUDIES",
       file: "media/video/julia_dances/julia_dance_1.mp4",
-      description: "A short dance performance by Takismana, recorded during the Japan trip. The location is unidentified.",
+      description:
+        "A short dance performance by Takismana, recorded during the Japan trip. The location is unidentified.",
     },
     {
       id: "dance-2",
@@ -5519,7 +5541,8 @@ const ARCHIVE = {
       author: "takismana",
       group: "DANCE / MOVEMENT STUDIES",
       file: "media/video/julia_dances/julia_dance_3.mp4",
-      description: "Takismana performs in this short clip from the Japan trip. The venue has not been identified.",
+      description:
+        "Takismana performs in this short clip from the Japan trip. The venue has not been identified.",
     },
     {
       id: "dance-4",
@@ -5530,7 +5553,8 @@ const ARCHIVE = {
       author: "takismana",
       group: "DANCE / MOVEMENT STUDIES",
       file: "media/video/julia_dances/julia_dance_4.mp4",
-      description: "A fourth performance video from the Japan trip. Its recording location has not been established.",
+      description:
+        "A fourth performance video from the Japan trip. Its recording location has not been established.",
     },
   ],
 };

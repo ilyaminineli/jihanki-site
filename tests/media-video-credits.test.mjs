@@ -19,7 +19,9 @@ vm.runInNewContext(await read("../data/archive.js"), context);
 vm.runInNewContext(await read("../js/video.js"), context);
 vm.runInNewContext(await read("../js/media-record.js"), context);
 
-const videos = window.JIHANKI_ARCHIVE.filter((record) => record.type === "video");
+const videos = window.JIHANKI_ARCHIVE.filter(
+  (record) => record.type === "video",
+);
 const byId = (id) => videos.find((record) => record.id === id);
 
 test("each main video has a substantial description and explicit credit", () => {
@@ -51,7 +53,7 @@ test("video player displays role-labelled credits and preserves UTAU voices", ()
   const html = window.JIHANKI_MEDIA_RECORD.render(hotaru);
   assert.match(html, /PRODUCTION CREDITS/);
   assert.match(html, /Music and lyrics/);
-  assert.match(html, /Takismana \(Yulia Baranyuk\)/);
+  assert.match(html, /Takismana \(Julia Baranyuk\)/);
   assert.match(html, /Cinematography/);
   assert.match(html, /Varvara Andreeva/);
   assert.match(html, /UTAU VOICES/);
@@ -69,5 +71,8 @@ test("Six Great Yōkai credits identify both the maker and the narrator", () => 
 test("SHIKI remains accurately attributed without an invented synopsis", () => {
   const description = window.JIHANKI_VIDEO.description(byId("shiki"));
   assert.match(description, /Takismana/);
-  assert.match(description, /no artist statement, synopsis or role-specific production details/i);
+  assert.match(
+    description,
+    /no artist statement, synopsis or role-specific production details/i,
+  );
 });

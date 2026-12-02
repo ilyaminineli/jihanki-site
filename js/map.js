@@ -681,14 +681,12 @@
         ? geographicLines(mapPlaces)
         : selected === "trails"
           ? TRAILS.filter((trail) => trail.mapLine !== false).flatMap((trail) =>
-              trail.stops
-                .slice(1)
-                .map((stop, index) => ({
-                  from: trail.stops[index],
-                  to: stop,
-                  kind: "chronology",
-                  label: trail.kind,
-                })),
+              trail.stops.slice(1).map((stop, index) => ({
+                from: trail.stops[index],
+                to: stop,
+                kind: "chronology",
+                label: trail.kind,
+              })),
             )
           : [];
     const paths = connections

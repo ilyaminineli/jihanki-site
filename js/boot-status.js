@@ -154,11 +154,7 @@
       "NOTE / ADDED TO NOTEBOOK",
       "NOTE / SAVED IN THIS BROWSER",
     ],
-    gameSave: [
-      "GAME SAVE / {value}",
-      "SAVE / {value}",
-      "GAME SAVE / UPDATED",
-    ],
+    gameSave: ["GAME SAVE / {value}", "SAVE / {value}", "GAME SAVE / UPDATED"],
     gameExit: [
       "GAME CLOSED / PROGRESS SAVED",
       "BACK TO JIHANKI HOME / SAVE PRESERVED",

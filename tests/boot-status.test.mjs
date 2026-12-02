@@ -131,7 +131,9 @@ test("operational status messages describe actions plainly", () => {
 
   runtime.mediaEvent("pause", {
     tagName: "AUDIO",
-    closest() { return null; },
+    closest() {
+      return null;
+    },
   });
   assert.match(runtime.api.homeLine(), /PAUSED/);
 });

@@ -218,8 +218,8 @@ Takismana's accompanying note connects the firefly with mono no aware—the bitt
 
 The audiovisual work pairs the song's liminal river setting with experimental VocalSynth (UTAU) sounds. The catalogue credits Takismana, Akane Iirai and Eugene as voices.
 
-**Music and lyrics:** Takismana (Yulia Baranyuk)  
-**Video, dance and editing:** Takismana (Yulia Baranyuk)  
+**Music and lyrics:** Takismana (Julia Baranyuk)  
+**Video, dance and editing:** Takismana (Julia Baranyuk)  
 **Cinematography:** Varvara Andreeva
 
 ### 6. SHIKI

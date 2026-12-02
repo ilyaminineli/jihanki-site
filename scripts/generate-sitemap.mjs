@@ -14,8 +14,18 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const productionBase = "https://ilyaminineli.github.io/jihanki-site/";
 const outputPath = join(root, "sitemap.xml");
 const ignoredDirectories = new Set([
-  ".git", ".github", ".idea", "node_modules", "scripts", "tests",
-  "docs", "assets", "css", "data", "js", "media",
+  ".git",
+  ".github",
+  ".idea",
+  "node_modules",
+  "scripts",
+  "tests",
+  "docs",
+  "assets",
+  "css",
+  "data",
+  "js",
+  "media",
 ]);
 
 async function htmlFiles(directory, results = []) {
@@ -60,8 +70,12 @@ const projectPaths = [
 ];
 const manifestPaths = new Set(["index.html", ...projectPaths]);
 
-if (!publicWorks.length) errors.push("data/archive.js did not expose public works.");
-if (!projectPaths.length) errors.push("The public works manifest contains no standalone projectPath routes.");
+if (!publicWorks.length)
+  errors.push("data/archive.js did not expose public works.");
+if (!projectPaths.length)
+  errors.push(
+    "The public works manifest contains no standalone projectPath routes.",
+  );
 
 for (const manifestPath of manifestPaths) {
   const resolved = resolve(root, manifestPath);
@@ -75,7 +89,9 @@ for (const manifestPath of manifestPaths) {
     continue;
   }
   if (!manifestPath.endsWith(".html")) {
-    errors.push("Public projectPath must point to an HTML document: " + manifestPath);
+    errors.push(
+      "Public projectPath must point to an HTML document: " + manifestPath,
+    );
   }
 }
 
@@ -84,7 +100,10 @@ const selectedFiles = [...manifestPaths].map((path) => resolve(root, path));
 const discoveredSet = new Set(discoveredHtml.map((file) => resolve(file)));
 for (const file of selectedFiles) {
   if (!discoveredSet.has(file)) {
-    errors.push("Manifest public route does not exist: " + relative(root, file).split(sep).join("/"));
+    errors.push(
+      "Manifest public route does not exist: " +
+        relative(root, file).split(sep).join("/"),
+    );
   }
 }
 
@@ -94,7 +113,10 @@ for (const file of selectedFiles) {
   const html = await readFile(file, "utf8");
   const relativePath = relative(root, file).split(sep).join("/");
   if (/http-equiv=["']refresh["']/i.test(html)) {
-    errors.push("Manifest public route is a redirect and cannot be indexed: " + relativePath);
+    errors.push(
+      "Manifest public route is a redirect and cannot be indexed: " +
+        relativePath,
+    );
     continue;
   }
   const robotsTag = [...html.matchAll(/<meta\b[^>]*>/gi)]
@@ -107,12 +129,17 @@ for (const file of selectedFiles) {
   const canonicalTag = [...html.matchAll(/<link\b[^>]*>/gi)]
     .map((match) => match[0])
     .find((tag) => /\brel=["']canonical["']/i.test(tag));
-  const canonical = canonicalTag?.match(/\bhref=["']([^"']+)["']/i)?.[1]?.trim() || "";
+  const canonical =
+    canonicalTag?.match(/\bhref=["']([^"']+)["']/i)?.[1]?.trim() || "";
   if (!canonical) {
     errors.push("Manifest public page has no canonical: " + relativePath);
     continue;
   }
-  if (!canonical.startsWith(productionBase) || canonical.includes("?") || canonical.includes("#")) {
+  if (
+    !canonical.startsWith(productionBase) ||
+    canonical.includes("?") ||
+    canonical.includes("#")
+  ) {
     errors.push("Canonical is not a clean production URL: " + canonical);
     continue;
   }
@@ -127,14 +154,20 @@ for (const file of discoveredHtml) {
   const robotsTag = [...html.matchAll(/<meta\b[^>]*>/gi)]
     .map((match) => match[0])
     .find((tag) => /\bname=["']robots["']/i.test(tag));
-  if (/noindex/i.test(robotsTag?.match(/\bcontent=["']([^"']+)/i)?.[1] || "")) continue;
+  if (/noindex/i.test(robotsTag?.match(/\bcontent=["']([^"']+)/i)?.[1] || ""))
+    continue;
   const relativePath = relative(root, file).split(sep).join("/");
   if (!manifestPaths.has(relativePath)) {
-    errors.push("Indexable HTML route is missing from the public works manifest: " + relativePath);
+    errors.push(
+      "Indexable HTML route is missing from the public works manifest: " +
+        relativePath,
+    );
   }
 }
-if (new Set(routes).size !== routes.length) errors.push("Duplicate canonical URL found across manifest routes.");
-if (!routes.includes(productionBase)) errors.push("Homepage canonical is missing from the public route inventory.");
+if (new Set(routes).size !== routes.length)
+  errors.push("Duplicate canonical URL found across manifest routes.");
+if (!routes.includes(productionBase))
+  errors.push("Homepage canonical is missing from the public route inventory.");
 
 if (errors.length) {
   console.error("Sitemap generation failed:");

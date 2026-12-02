@@ -606,8 +606,7 @@ export function applySpotAction(
       return {
         state,
         accepted: false,
-        message:
-          "That archive record is unavailable.",
+        message: "That archive record is unavailable.",
       };
     if (!state.viewedArchiveRecordIds.includes(record.id))
       state.viewedArchiveRecordIds.push(record.id);
