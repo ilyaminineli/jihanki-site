@@ -388,6 +388,53 @@ async function runViewport(browser, spec) {
     animations: "disabled",
   });
 
+  const forecourtActionCoverage = [];
+  await activate(page.locator("#game-action-1"));
+  await page.waitForFunction(
+    () => /display is on/i.test(document.querySelector("#screen-content .crt-game-notice")?.textContent || ""),
+    null,
+    { timeout: 10000 },
+  );
+  forecourtActionCoverage.push("FACE / inspect cabinet");
+
+  await activate(page.locator("#game-action-2"));
+  await page.locator("#artifact.open").waitFor({ state: "visible", timeout: 10000 });
+  await page.locator('#artifact [data-game-trace-action="back"]').waitFor({ state: "visible", timeout: 10000 });
+  const openedPhotoText = await page.locator("#artifact-content").innerText();
+  if (!/A single machine under shelter/i.test(openedPhotoText))
+    fail(spec.name + ": Forecourt PHOTO did not open canonical photo-02.");
+  await activate(page.locator('#artifact [data-game-trace-action="back"]'));
+  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
+  forecourtActionCoverage.push("PHOTO / open photo-02 and return");
+
+  await activate(page.locator("#game-action-3"));
+  await page.waitForFunction(
+    () => /low electrical hum/i.test(document.querySelector("#screen-content .crt-game-notice")?.textContent || ""),
+    null,
+    { timeout: 10000 },
+  );
+  forecourtActionCoverage.push("LISTEN / forecourt signal");
+
+  await activate(page.locator("#game-action-6"));
+  await page.waitForFunction(
+    () => /SAVE \/ STATUS/i.test(document.getElementById("screen-content")?.innerText || ""),
+    null,
+    { timeout: 10000 },
+  );
+  await activate(page.locator("#screen-content [data-game-return]"));
+  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
+  forecourtActionCoverage.push("STATUS / open and return");
+
+  await activate(page.locator("#game-action-8"));
+  await page.waitForFunction(
+    () => /FIELD NOTEBOOK/i.test(document.getElementById("screen-content")?.innerText || ""),
+    null,
+    { timeout: 10000 },
+  );
+  await activate(page.locator("#screen-content [data-game-notebook-return]"));
+  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
+  forecourtActionCoverage.push("NOTEBOOK / open and return");
+
   // Use the physical MEMORY / PICK UP control, then verify Pocket and dialog focus.
   await activate(page.locator("#memory-button"));
   await activate(page.locator("#game-action-7"));
@@ -457,12 +504,19 @@ async function runViewport(browser, spec) {
   await activate(page.locator("#game-action-2")); // read three pulses / pause
   await activate(page.locator("#game-action-3")); // seat the Carbon Slip
   await activate(page.locator("#game-action-4")); // power the cooling relay
+  const returnChannelActionCoverage = [
+    "RELAY / inspect",
+    "PIPE / listen",
+    "USE SLIP / seat Carbon Slip",
+    "COOLING / power relay",
+  ];
   await activate(page.locator("#game-action-5")); // compare STEADY: must be wrong, not incomplete
   const wrongCycleText = await page.locator("#screen-content").innerText();
   if (!/blurred band/i.test(wrongCycleText))
     fail(spec.name + ": STEADY comparison did not explain the blurred, misaligned result.");
   if (/THREE MARKS \/ RECORDED/i.test(wrongCycleText))
     fail(spec.name + ": the incorrect STEADY cycle incorrectly completed Three Marks.");
+  returnChannelActionCoverage.push("COMPARE / reject STEADY");
 
   const cycleControlName = await page.locator("#game-action-6").getAttribute("aria-label");
   if (!/STEADY AND THREE \/ REST/i.test(cycleControlName || ""))
@@ -471,6 +525,7 @@ async function runViewport(browser, spec) {
   const selectedCycleText = await page.locator("#screen-content").innerText();
   if (!/THREE \/ REST/.test(selectedCycleText))
     fail(spec.name + ": selecting CYCLE did not expose THREE / REST in the CRT state.");
+  returnChannelActionCoverage.push("CYCLE / select THREE / REST");
   await activate(page.locator("#game-action-5"));
   await page.waitForFunction(
     () => /THREE MARKS \/ RECORDED/i.test(document.getElementById("screen-content")?.innerText || ""),
@@ -488,6 +543,7 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 10000 },
   );
+  returnChannelActionCoverage.push("POCKET / inspect reward");
   const immediatePocketText = await page.locator("#screen-content").innerText();
   if (!/CARBON SLIP/i.test(immediatePocketText))
     fail(spec.name + ": the Pocket lost the source Carbon Slip after discovery.");
@@ -507,6 +563,16 @@ async function runViewport(browser, spec) {
     fullPage: true,
     animations: "disabled",
   });
+
+  await activate(page.locator("#game-action-8"));
+  await page.waitForFunction(
+    () => /FIELD NOTEBOOK/i.test(document.getElementById("screen-content")?.innerText || ""),
+    null,
+    { timeout: 10000 },
+  );
+  await activate(page.locator("#screen-content [data-game-notebook-return]"));
+  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
+  returnChannelActionCoverage.push("NOTEBOOK / open and return");
 
   // HOME must preserve the game save. Reload and re-enter through the same PHOTO record.
   await activate(page.locator("#home-button"));
@@ -645,6 +711,8 @@ async function runViewport(browser, spec) {
     reducedMotion,
     actionBankTargets,
     actionBankKeyboard,
+    forecourtActionCoverage,
+    returnChannelActionCoverage,
     inactiveActionBank,
     pocketAxe,
     pocketDialogAxe,
