@@ -1,301 +1,216 @@
 # JIHANKI — Cross-Agent Integration Audit
 
-**Date:** 1 December 2026  
-**Repository:** https://github.com/ilyaminineli/jihanki-site  
-**Locked branch:** \`game-design\` only  
-**Audited HEAD:** \`904974a15e853c2397c7ab9853884c13f7d28799\`  
-**Main HEAD at comparison:** \`f6240a8671d7686c748a72ff97f07adca118bcf1\`  
-**Branch comparison:** 261 commits ahead / 2 behind \`main\`; diverged  
-**Canonical application:** [index.html](../../index.html)  
-**PR #18:** closed, still marked draft, not merged  
-**Audit method:** remote GitHub repository, source, commits, PR and Actions inspection. No local checkout or local working-tree status was available.
+**Audit date:** 2 December 2026  
+**Repository:** [ilyaminineli/jihanki-site](https://github.com/ilyaminineli/jihanki-site)  
+**Locked branch:** game-design  
+**Audited HEAD:** 32837b51dbbafa59faa930761f633c4535b9f19f  
+**Main HEAD at comparison:** 2c008acb2471800258e2e8f1457eee942d4ea558  
+**Branch relationship:** diverged; 69 commits ahead / 1 behind main; merge base 5d64209d25bf7cdb5f9f995f7e462d03627883ba  
+**PR #18:** closed, draft flag retained, unmerged; it points from docs/art-game-direction-and-milestones, not from game-design  
+**Canonical application:** index.html
 
 ## 1. Executive finding
 
-JIHANKI's Cabinet Forecourt integration is present in the canonical application. The active architecture follows the owner's binding decision: **JIHANKI itself is the game**. The original vending machine remains the persistent world and interface, and game scenes are presented inside the original CRT. A separate playable page, application shell or iframe is not part of the current visitor route.
+The specialist work has substantially converged on the original JIHANKI cabinet. The runtime is not a separate game website: the original vending-machine artwork, CRT, eight archive selectors, COIN, HOME, MEMORY / PICK UP and the existing machine-owned artifact window remain the player-facing application. The two authored game scenes render in the existing CRT. The old game.html endpoint is a redirect to index.html.
 
-The actual entry journey is:
+The important integration boundary is now present in source: Systems exposes a public machine-owned openGameDialog / closeGameDialog adapter over the existing artifact window, and the cabinet host consumes it for long-form Pocket, Notebook and Save / Status content. The previous registry claim that the adapter was missing is stale and corrected in the canonical registry and board by this audit.
 
-**Normal JIHANKI home → PHOTO → canonical documentary record \`photo-02\` → FOLLOW RETURN TRACE → Cabinet Forecourt in the existing CRT.**
-
-The active world contains two authored scenes, Cabinet Forecourt and Return Channel, two game objects and the optional Three Marks discovery. The eight original tall archive selectors retain their own categories and machine-owned handlers. A second bank of eight small physical game-action buttons is present in the cabinet markup and mapped to existing scene hotspots or CRT panels. COIN, HOME and MEMORY / PICK UP preserve their distinct machine roles.
+The current game loop is materially more specific than the earlier three-step prototype. The optional Three Marks investigation now validates five live conditions, including a seated Carbon Slip and an active cooling relay at comparison time. The written Listen interaction is recorded separately from whether audible output was heard.
 
-The latest exact-HEAD automation is green:
+**Release verdict: NOT READY FOR OWNER TESTING.** The exact current-head QA workflow is red: 120 tests, 118 passed and 2 failed. Both failures are stale test contracts, but the failing suite is still a failed gate. No archive-integrity workflow or real-browser run has reported on the audited HEAD. Specialist handoffs also need refreshes to agree with the current runtime. This is a source-and-remote-CI audit, not a claim that the site was manually launched or tested on a local working tree.
 
-- [QA baseline #171](https://github.com/ilyaminineli/jihanki-site/actions/runs/46737013359), run ID \`46737013359\`, exact HEAD \`904974a15e853c2397c7ab9853884c13f7d28799\`: **89 passed, 0 failed, 0 cancelled, 0 skipped, 0 TODO**. Node.js 22; \`node --test tests/*.test.mjs\`.
-- [Archive validator #1411](https://github.com/ilyaminineli/jihanki-site/actions/runs/46737013367), run ID \`46737013367\`, same exact HEAD: every workflow stage passed, including JavaScript syntax, game-world/game-state validation, interface hierarchy/shell geometry, archive/reference/local-path checks and media-manifest validation. Its log reports **361 runtime archive records** and **341 media assets**.
+## 2. Audit method and evidence limits
 
-These are remote source/regression and integrity results. They do not prove browser rendering, touch response, visual clarity, screen-reader usability or audible playback. No real-browser session, representative desktop/mobile screenshot, physical touch-device test, keyboard-only test, screen-reader pass, audio audition or unfamiliar-player playtest was performed by this coordinator.
+The owner-correction index was read first. It lists one active brief relevant to the current game work: JH-UI-001, “Machine mode, CRT and control integration”. The full brief was inspected. No additional correction brief was present in the index.
 
-**Recommendation: READY FOR OWNER TESTING, WITH KNOWN LIMITATIONS.** The build is ready for the owner to test manually; it is not merge/deploy approval. JH-UI-001's C1–C4 acceptance evidence is still pending, C5 remains blocked, Field Impression scope remains an owner decision, and machine-window reuse still lacks a public adapter.
+The following were inspected on game-design: the integration contract, art-game direction, design bible, Cabinet Forecourt design, milestones, delegation guide, Work Board, Feature Registry, specialist handoffs, current integration guide, relevant implementation files, machine CSS, layout measurements, service-worker generator, validators, regression tests, workflow definitions, Actions runs and logs.
 
-## 2. Repository state and method
+The remote GitHub branch snapshot was used. No local repository checkout was available, so no local git status, unstaged-change, or local test-run claim is made. No merge, deployment, branch creation, rebase, reset, force-push or write to main was performed. No specialist-owned handoff was edited. No real physical device, screen reader or audible playback session was performed.
 
-| Item                            | Verified value                                                                  |
-| ------------------------------- | ------------------------------------------------------------------------------- |
-| Required branch                 | \`game-design\`                                                                 |
-| Audited HEAD                    | \`904974a15e853c2397c7ab9853884c13f7d28799\`                                    |
-| HEAD commit                     | \`design: record final handoff commit reference\`, 1 December 2026 20:22:36 UTC |
-| \`main\` HEAD at comparison     | \`f6240a8671d7686c748a72ff97f07adca118bcf1\`                                    |
-| Ahead / behind \`main\`         | 261 ahead / 2 behind                                                            |
-| Comparison                      | Diverged                                                                        |
-| PR #18                          | Closed, draft flag true, not merged                                             |
-| QA workflow                     | #171 / \`46737013359\`, success                                                 |
-| Archive workflow                | #1411 / \`46737013367\`, success                                                |
-| Local checkout / \`git status\` | Unavailable; cleanliness is not claimed                                         |
-
-The six commits between the previous integrated runtime/test snapshot \`d9d6b142dd07ae7e5867fac4ebdde93a390e462f\` and the audited HEAD changed documentation only. The active application/runtime and test sources inspected therefore match that source snapshot. Both current workflows nevertheless ran on the exact audited HEAD.
-
-The audit reviewed:
+## 3. Owner-correction authority and status
 
-- \`docs/implementation/owner-correction-briefs/README.md\` and the complete applicable \`JH-UI-001\` brief.
-- The Machine Integration Contract, Art Game Direction, Art Game Design Bible, Cabinet Forecourt design, Development Milestones and Agent Delegation Guide.
-- The canonical Work Board and Feature Registry, existing integration reports, QA report/playtest guide and Sound Design document.
-- All five canonical specialist handoffs: Systems Engineer, Game Designer, Web Developer, Sound Designer and QA Engineer.
-- Available round-specific reports under \`docs/agents/reports/\`.
-- Canonical HTML, machine and game host, engine, save code, schemas, world and soundscape data, CSS, tests, validators and workflow definitions.
-- Branch commits, compare metadata, PR #18, Actions run metadata, job steps and logs.
-
-No runtime, archive, media, test or specialist-owned handoff file is modified by this coordinator reconciliation. All repository writes target \`game-design\` only.
-
-## 3. Binding architecture and visitor journey
-
-The [Machine Integration Contract](../project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md), [Art Game Direction](../project/ART_GAME_DIRECTION.md), [Art Game Design Bible](../project/JIHANKI_ART_GAME_DESIGN_BIBLE.md) and [Agent Delegation Guide](../agents/AGENT_DELEGATION_GUIDE.md) agree that the original machine is the experience, not merely an entrance to another game.
-
-Current source evidence:
-
-- [index.html](../../index.html) contains the original cabinet, CRT, eight archive selectors, COIN, HOME and MEMORY / PICK UP, plus the additional game-action bank.
-- [cabinet-host.mjs](../../js/game/cabinet-host.mjs) mounts the game display in the existing \`#screen-content\`.
-- [machine.js](../../js/machine.js) owns machine transitions, ordinary-home rendering, archive transactions, existing panels and service priority.
-- [game-engine.js](../../js/game-engine.js) provides the active game API; [game-save.js](../../js/game-save.js) owns versioned game-only persistence.
-- [world.json](../../data/game/world.json) provides the authored scenes, objects, hotspots and optional quest.
-- [game.html](../../game.html) is a redirect-only compatibility page. It is not a playable application.
-- The older \`js/game/app.mjs\` route is not loaded by canonical \`index.html\` and is not a visitor-facing alternative shell.
+JH-UI-001 remains the latest explicit owner direction for these machine/game interactions. Its original resolution ledger is authoritative and was not duplicated or closed by this audit.
 
-The ordinary JIHANKI home remains the normal home screen. Cabinet Forecourt is an optional mode entered contextually through the archive. It must not become a boot screen or replace the main JIHANKI home.
+| Correction | Current state | What source now shows | What is still required |
+| --- | --- | --- | --- |
+| C1 — HOME lifecycle | IN_PROGRESS | Physical HOME and active-game Escape delegate to the machine-owned exitGameMode path; game save is not reset. BACK TO TRACE is a distinct in-mode return. | Real browser test for both scenes and game panels, transaction and maintenance guards, focus, save preservation, reload and re-entry. |
+| C2 — round pictograms | IN_PROGRESS | Eight native physical button elements use decorative SVG pictograms and scene-specific accessible names; no visible microtext is intended. | Desktop/mobile visual clarity, focus, keyboard, touch-target and screen-reader evidence. |
+| C3 — CRT visual parity | IN_PROGRESS | Both game scenes and their hotspot/panel styles are in CRT-specific stylesheets. | Readability, contrast, clipping and responsive screenshots at representative desktop, portrait and landscape sizes. |
+| C4 — compact CRT and machine-window reuse | IN_PROGRESS | Public machine-owned dialog API is implemented and consumed by the game host through the original artifact window. | Verify open/close, return-to-view, focus trap/restore, Escape/Tab, mobile layout and audio suppression in a real browser and assistive technology. |
+| C5 — integrated acceptance | BLOCKED | Depends on acceptance of C1–C4. | Remains blocked until all four corrections are solved with recorded evidence. |
 
-## 4. Cross-agent feature inventory
+No correction is SOLVED or DEFERRED. A commit, source assertion, passing isolated test or documentation update is not enough to close a visible UI correction.
 
-The canonical [Feature Registry](../agents/FEATURE_REGISTRY.md) contains the full stable-ID inventory and per-feature access, ownership, source, status and evidence fields. The following is the integration summary:
+## 4. Architecture and visitor-facing application
 
-| Feature ID | Feature                                       | Current visitor route / implementation                                      | Current verdict                                                  |
-| ---------- | --------------------------------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| JH-FTR-001 | Persistent cabinet host                       | Original site; \`index.html\`, \`#jihanki\`, \`#screen-content\`            | Implemented; browser verification pending                        |
-| JH-FTR-002 | Eight original archive selectors              | Physical VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES, PERF bank           | Implemented; browser verification pending                        |
-| JH-FTR-003 | Contextual trace entry                        | PHOTO → \`photo-02\` → FOLLOW RETURN TRACE                                  | Implemented; browser verification pending                        |
-| JH-FTR-004 | Cabinet Forecourt scene                       | Follow trace; in-CRT hotspots and game-action bank                          | Implemented; browser verification pending                        |
-| JH-FTR-005 | Return Channel scene                          | Forecourt SEAM; in-CRT return / machine HOME                                | Implemented; browser verification pending                        |
-| JH-FTR-006 | Additional eight-button game-action bank      | Physical pictogram-only controls, active in game CRT scenes                 | Implemented; browser verification pending                        |
-| JH-FTR-007 | CRT hotspots                                  | Native in-CRT action buttons                                                | Implemented; browser verification pending                        |
-| JH-FTR-008 | BACK TO TRACE / FOLLOW RETURN TRACE           | Archive-view return / canonical photo record entry                          | Implemented; browser verification pending                        |
-| JH-FTR-009 | COIN archive credit                           | Original physical COIN handler                                              | Implemented; browser feedback pending                            |
-| JH-FTR-010 | HOME / Escape lifecycle                       | Game mode exits through machine-owned \`exitGameMode()\`                    | Source correction implemented; browser/re-entry pending          |
-| JH-FTR-011 | MEMORY / PICK UP arbitration                  | Pending Carbon Slip / Return Channel Pocket / archive and service ownership | Implemented; physical-device verification pending                |
-| JH-FTR-012 | Pocket, Field Notebook and Save/Status        | Game-local CRT panels plus per-object Pocket inspection in the public machine dialog | Adapter/source present; browser and focus acceptance pending |
-| JH-FTR-013 | Optional Three Marks discovery                | Five-condition causal mechanism investigation in Return Channel              | World/engine implemented; reworked playthrough pending            |
-| JH-FTR-014 | Game-local persistence                        | Versioned game save, backup/recovery, import/export/reset                   | Implemented and automated-tested; browser/storage checks pending |
-| JH-FTR-015 | Archive transaction and collection separation | Existing machine transaction, receipt and collection path                   | Implemented and regression-tested; owner regression pending      |
-| JH-FTR-016 | Shared machine audio                          | Existing \`JIHANKI_AUDIO\` owner and accepted-result cues                   | Source/documentation aligned; audible/mute verification pending  |
-| JH-FTR-017 | Maintenance/service priority                  | Existing hidden machine-owned service surface                               | Implemented in source; manual accessibility test pending         |
-| JH-FTR-018 | Visitor-authored Field Impression             | Field Notebook composer → engine \`recordImpression()\`                     | Implemented; owner scope decision pending                        |
-| JH-FTR-019 | Standalone playable game page                 | No approved route; \`game.html\` redirects                                  | Rejected player-facing architecture                              |
+The canonical entry is index.html. It contains the 904 × 1656 cabinet coordinate canvas and mounts game scenes into #screen-content inside #screen. The cabinet artwork is 899 × 1646 at x=3, y=8. The CRT is x=176.91, y=134.87, 549.18 × 431.25.
 
-A feature's presence in source, CI, the visitor route and browser acceptance are reported separately. Nothing is marked browser/device accepted from source inspection alone.
+The application contains eight original tall archive-selector buttons, a separate eight-button round game-action bank, COIN, HOME, MEMORY / PICK UP, the machine announcer and the shared #artifact window. The original archive selectors remain distinct from the game-action bank and continue to represent VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF.
 
-## 5. Physical interface and geometry audit
+The production script order loads archive data, the three themed relationship definition files, then js/relationships.js; machine/audio/archive modules follow, then the active game engine scripts and the module host js/game/cabinet-host.mjs. The active production path uses js/game-conditions.js, js/game-state.js, js/game-save.js and js/game-engine.js. The separate js/game/*.mjs modules and the retired game.html redirect must not be confused with a second player-facing runtime.
 
-All coordinates below use the original 904 × 1656 \`#viewport\` coordinate system. The supplied [layout reference](../../css/layout/jihanki_layout.css) is a measurement export, not an executable production stylesheet. The live controls are actual DOM elements in \`index.html\` with geometry in [game-action-buttons.css](../../css/game-action-buttons.css). The machine's existing \`--scale\` calculation remains the single viewport transform.
+game.html is a redirect-only compatibility endpoint. It is not a game shell, independent launcher or iframe. There is no second playable application in the inspected canonical entry path.
 
-### 5.1 Original eight archive selectors
+**Architecture invariant remains satisfied in source:** JIHANKI itself is the game; the cabinet remains its world, frame and persistent interface.
 
-| Physical position | DOM identity       | Visible/native accessible name | x, y, width × height          | Visitor action / ownership                             |
-| ----------------- | ------------------ | ------------------------------ | ----------------------------- | ------------------------------------------------------ |
-| Row 1, col 1      | \`#video.product\` | VIDEO                          | 80.44, 630.5, 143.13 × 246.5  | Opens VIDEO archive; original machine handler          |
-| Row 1, col 2      | \`#photo.product\` | PHOTO                          | 239.44, 630.5, 143.13 × 246.5 | Opens PHOTO archive; \`photo-02\` exposes trace action |
-| Row 1, col 3      | \`#note.product\`  | UTAU                           | 398.44, 630.5, 143.13 × 246.5 | Opens UTAU archive; original machine handler           |
-| Row 1, col 4      | \`#yokai.product\` | DOCS                           | 557.44, 630.5, 143.13 × 246.5 | Opens documents/text archive                           |
-| Row 2, col 1      | \`#music.product\` | MUSIC                          | 81.44, 951.5, 143.13 × 246.5  | Opens MUSIC category                                   |
-| Row 2, col 2      | \`#sound.product\` | SOUND                          | 240.44, 951.5, 143.13 × 246.5 | Opens SOUND category                                   |
-| Row 2, col 3      | \`#text.product\`  | NOTES                          | 399.44, 951.5, 143.13 × 246.5 | Opens canonical Notes; game notebook is separate       |
-| Row 2, col 4      | \`#other.product\` | PERF                           | 558.44, 951.5, 143.13 × 246.5 | Opens PERF category                                    |
+## 5. Feature inventory
 
-These remain the original archive controls in both ordinary and game mode. They are not relabelled as game quest controls. During temporary category navigation in game mode, the archive can occupy the CRT and BACK TO TRACE restores the prior game view. The machine owns each selector's native action.
+This is a source-backed inventory of the player-facing scope and its integration boundary. “Browser verification pending” is not a claim of full usability. Exact source links use the locked branch.
 
-### 5.2 Additional eight-button game-action bank
+| Feature | Actual access path / current implementation | Status and remaining work |
+| --- | --- | --- |
+| JH-FTR-001 — Persistent cabinet host | Open index.html. Original cabinet, CRT and controls remain mounted; cabinet host renders game content into the original CRT. [index.html](https://github.com/ilyaminineli/jihanki-site/blob/game-design/index.html), [cabinet-host.mjs](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/game/cabinet-host.mjs) | Implemented; browser verification pending for normal home, archive and game states. |
+| JH-FTR-002 — Original archive selectors | Eight tall physical selectors remain in the cabinet in archive and game modes. [index.html](https://github.com/ilyaminineli/jihanki-site/blob/game-design/index.html), [machine-shell.css](https://github.com/ilyaminineli/jihanki-site/blob/game-design/css/machine-shell.css), [machine.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/machine.js) | Implemented; verify all eight routes, focus and return behavior in-browser. |
+| JH-FTR-003 — Contextual trace entry | Normal JIHANKI home → PHOTO → canonical photo-02 record → FOLLOW RETURN TRACE. [cabinet-host.mjs](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/game/cabinet-host.mjs) | Implemented; first-visit discoverability and saved-state resume need browser/playtest evidence. |
+| JH-FTR-004 — Cabinet Forecourt | Follow the trace; inspect CRT hotspots or use the physical action bank. World ID cabinet-forecourt. [world.json](https://github.com/ilyaminineli/jihanki-site/blob/game-design/data/game/world.json), [crt-game.css](https://github.com/ilyaminineli/jihanki-site/blob/game-design/css/crt-game.css) | Implemented; CRT readability, contrast, pacing and responsive behavior pending. |
+| JH-FTR-005 — Return Channel | Enter through Forecourt SEAM; the second authored scene remains inside the same CRT. World ID machine-interior. [world.json](https://github.com/ilyaminineli/jihanki-site/blob/game-design/data/game/world.json) | Implemented; scene transitions, return and resume need browser evidence. |
+| JH-FTR-006 — Eight-button game-action bank | Eight native round controls are hidden outside game display and enabled in valid game scenes; each receives scene-specific accessible name and SVG glyph. [index.html](https://github.com/ilyaminineli/jihanki-site/blob/game-design/index.html), [game-action-buttons.css](https://github.com/ilyaminineli/jihanki-site/blob/game-design/css/game-action-buttons.css), [cabinet-host.mjs](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/game/cabinet-host.mjs) | Implemented; C2 remains open for icon recognition, keyboard/focus, touch and screen-reader verification. |
+| JH-FTR-007 — CRT hotspots | Scene-specific native hotspot buttons invoke engine actions defined in world.json. [cabinet-host.mjs](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/game/cabinet-host.mjs), [world.json](https://github.com/ilyaminineli/jihanki-site/blob/game-design/data/game/world.json) | Implemented; test all hotspot states, keyboard/touch parity and focus recovery. |
+| JH-FTR-008 — Contextual return controls | FOLLOW RETURN TRACE enters from photo-02; BACK TO TRACE returns from temporary archive views to the previous game scene/panel. [cabinet-host.mjs](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/game/cabinet-host.mjs) | Implemented; verify exact prior view and no URL/page reset in browser. |
+| JH-FTR-009 — COIN archive credit | Physical COIN remains bound to the machine credit/transaction system, not game quest currency. [machine.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/machine.js), [interaction-model.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/interaction-model.js) | Implemented; accepted/rejected purchase and transaction arbitration need owner/browser checks. |
+| JH-FTR-010 — HOME / Escape lifecycle | Physical HOME exits game mode to normal JIHANKI home; Escape exits the active game CRT when the artifact/maintenance state does not own it. Game save is preserved. [cabinet-host.mjs](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/game/cabinet-host.mjs), [machine.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/machine.js) | Implemented; C1 remains IN_PROGRESS pending full browser transaction, maintenance, focus and re-entry checks. |
+| JH-FTR-011 — MEMORY / PICK UP arbitration | Forecourt retrieves the waiting Carbon Slip once; Return Channel opens game Pocket; archive dispense, pending purchase and maintenance retain priority. [cabinet-host.mjs](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/game/cabinet-host.mjs) | Implemented; verify physical control, repeated pickup, purchase and maintenance paths in-browser. |
+| JH-FTR-012 — Pocket, Notebook, Status and machine dialogs | Round buttons open game-local panels. Long-form Pocket details, Notebook history and Save / Status tools use the public machine-owned dialog adapter on the existing #artifact window. [cabinet-host.mjs](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/game/cabinet-host.mjs), [machine.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/machine.js), [game-dialog.css](https://github.com/ilyaminineli/jihanki-site/blob/game-design/css/game-dialog.css) | Implemented; correct old “adapter missing” statements. C4 browser, keyboard, screen-reader and mobile verification remains open. |
+| JH-FTR-013 — The Three Marks | Return Channel COMPARE checks five live conditions: Carbon Slip collected, relay plate inspected, pipe Listen interaction recorded, slip seated and cooling relay active at comparison time. [world.json](https://github.com/ilyaminineli/jihanki-site/blob/game-design/data/game/world.json), [game-engine.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/game-engine.js) | Implemented in source; latest suite still has stale legacy assertions. Verify complete deterministic loop, relay-off retry and single reward after QA updates. |
+| JH-FTR-014 — Game-local save | SAVE / STATUS exposes game save, export, import and reset through the machine-owned dialog. [game-state.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/game-state.js), [game-save.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/game-save.js), [game-engine.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/game-engine.js) | Implemented; verify browser storage, recovery, future-version read-only behavior and re-entry. |
+| JH-FTR-015 — Separation from archive transactions | Game inventory/save are separate from archive credits, purchases, receipts and Collection. [machine.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/machine.js), [game-save.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/game-save.js) | Implemented in source; verify archive purchase/receipt paths across game entry and exit. |
+| JH-FTR-016 — Shared machine audio | Game scene profiles and accepted-operation/pickup cues use JIHANKI_AUDIO. Soundscape JSON is declarative data; audio.js owns playback and mute state. [audio.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/audio.js), [game-soundscape.json](https://github.com/ilyaminineli/jihanki-site/blob/game-design/data/game-soundscape.json) | Implemented; real playback, mute, scene transitions and one-shot tail need a real browser/audio-device test. |
+| JH-FTR-017 — Maintenance/service priority | Existing machine maintenance/service state remains authoritative; game host yields when service or transaction guards own the physical action. [machine.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/machine.js), [cabinet-host.mjs](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/game/cabinet-host.mjs) | Implemented in source; verify full hold/activation and conflict paths using pointer, touch and keyboard. |
+| JH-FTR-018 — Visitor Field Impression | Optional collapsed 500-character interpretive composer in Field Notebook; recordImpression stores a game-local entry, never a canonical Note or archival fact. [cabinet-host.mjs](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/game/cabinet-host.mjs), [game-engine.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/game-engine.js) | Implemented, owner decision pending. JH-OWN-001 must decide include or defer for the frozen slice; not a quest condition. |
+| JH-FTR-019 — Standalone game page | No approved player path; game.html redirects to index.html. [game.html](https://github.com/ilyaminineli/jihanki-site/blob/game-design/game.html) | Rejected as player-facing architecture. Do not restore a separate game shell, launcher, iframe or navigation. |
 
-These are eight real native buttons, separate from the tall archive selectors. Each hit area is 62.76 × 60.24 px. The visible face is a decorative inline SVG pictogram with a transparent button surface; action text is not printed in tiny type. Each live button carries its full scene-specific action in its native \`aria-label\` and \`title\`.
+### Supporting archive integration
 
-| DOM identity / layout ID          | x, y, width × height     | Forecourt mapping                                   | Return Channel mapping                         |
-| --------------------------------- | ------------------------ | --------------------------------------------------- | ---------------------------------------------- |
-| \`#game-action-1\` / \`button_1\` | 126, 883, 62.76 × 60.24  | FACE — Inspect cabinet face / \`cabinet-face\`      | RELAY — Inspect relay plate / \`relay-plate\`  |
-| \`#game-action-2\` / \`button_2\` | 282, 883, 62.76 × 60.24  | PHOTO — Open documentary photograph / \`photo-two\` | PIPE — Listen at return pipe / \`return-pipe\` |
-| \`#game-action-3\` / \`button_3\` | 437, 883, 62.76 × 60.24  | LISTEN — \`forecourt-hum\`                          | USE SLIP — \`slip-slot\`                       |
-| \`#game-action-4\` / \`button_4\` | 593, 883, 62.76 × 60.24  | SEAM — Enter Return Channel / \`service-seam\`      | COOLING — \`cooling-switch\`                   |
-| \`#game-action-5\` / \`button_5\` | 126, 1213, 62.76 × 60.24 | WAIT — \`forecourt-wait\`                           | COMPARE — \`three-cut-marks\`                  |
-| \`#game-action-6\` / \`button_6\` | 282, 1213, 62.76 × 60.24 | STATUS panel                                        | WAIT — \`channel-wait\`                        |
-| \`#game-action-7\` / \`button_7\` | 437, 1213, 62.76 × 60.24 | POCKET panel                                        | POCKET panel                                   |
-| \`#game-action-8\` / \`button_8\` | 593, 1213, 62.76 × 60.24 | NOTEBOOK panel                                      | NOTEBOOK panel                                 |
+Themed relationship definitions are separated into record links, place links and trails, loaded before the public relationship API. A curated Satyam 1 trace references photo-127, the 3 August 2026 visit chapter and photo-173; it awards the defined field-pass only after all three records have been encountered. This is archive relationship/memory infrastructure, not an additional game scene or an independent application. The source and test are [relationships.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/relationships.js), [record-links.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/data/relationships/record-links.js), [place-links.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/data/relationships/place-links.js), [trails.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/data/relationships/trails.js), [memory-traces.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/memory-traces.js) and [satyam-trace-source.test.mjs](https://github.com/ilyaminineli/jihanki-site/blob/game-design/tests/satyam-trace-source.test.mjs). Do not claim a browser playthrough of this feature from source inspection alone.
 
-Visibility and interaction conditions:
+## 6. Physical interface audit
 
-- The host requires an initialized engine, active game mode, a displayed authored game CRT scene and a matching scene action map.
-- The bank is hidden and disabled outside that state, during maintenance/service and while the original artifact dialog is open.
-- The parent toggles \`hidden\` and \`aria-hidden\`; child buttons are disabled when unavailable.
-- Scene transitions update the button's SVG, \`aria-label\` and \`title\`.
-- Panel actions call the existing CRT panel renderer. Hotspots use the same \`performHotspot()\` path as in-CRT actions; the bank does not create another quest/action subsystem.
-- SVGs are decorative (\`aria-hidden="true"\`, \`focusable="false"\`). Native button semantics provide keyboard activation; source tests assert these attributes and labels. Actual focus visibility, screen-reader announcement, icon legibility and touch response remain unverified in a real browser/device.
+Coordinates below are on the 904 × 1656 machine artboard. Production CSS, not the measurement export alone, positions the actual elements. The file css/layout/jihanki_layout.css is a measurement reference and is not loaded as executable production CSS.
 
-### 5.3 Cabinet, CRT and machine controls
+| Physical control | DOM identity | Position / dimensions | Accessible name / visibility | Actual action and verification |
+| --- | --- | --- | --- | --- |
+| CRT | #screen / #screen-content | x=176.91, y=134.87; 549.18 × 431.25 | CRT content surface; changes between home, archive and game views. | Original machine renderer; game host mounts the scenes in #screen-content. |
+| Archive selector 1 | #video | x=80.44, y=630.5; 143.13 × 246.5 | Visible VIDEO button text. | Opens video archive category. Native button and focus styling; browser pending. |
+| Archive selector 2 | #photo | x=239.44, y=630.5; 143.13 × 246.5 | Visible PHOTO button text. | Opens photo archive; contextual game entry uses canonical photo-02. Browser pending. |
+| Archive selector 3 | #note | x=398.44, y=630.5; 143.13 × 246.5 | Visible UTAU button text. | Opens UTAU archive category. Browser pending. |
+| Archive selector 4 | #yokai | x=557.44, y=630.5; 143.13 × 246.5 | Visible DOCS button text. | Opens document archive category. Browser pending. |
+| Archive selector 5 | #music | x=81.44, y=951.5; 143.13 × 246.5 | Visible MUSIC button text. | Opens music archive category. Browser pending. |
+| Archive selector 6 | #sound | x=240.44, y=951.5; 143.13 × 246.5 | Visible SOUND button text. | Opens sound archive category. Browser pending. |
+| Archive selector 7 | #text | x=399.44, y=951.5; 143.13 × 246.5 | Visible NOTES button text. | Opens notes index. Browser pending. |
+| Archive selector 8 | #other | x=558.44, y=951.5; 143.13 × 246.5 | Visible PERF button text. | Opens performance archive category. Browser pending. |
+| COIN | #coin-button | x=776.12, y=774.88; 62.76 × 60.24 | Native button; aria-label “Insert coin”; machine control. | Original archive credit input. Never game currency. Browser pending. |
+| HOME | #home-button | x=750.1, y=1234.22; 114.8 × 73.57 | Native button; aria-label “Home”. | During game mode, delegates to JIHANKI_MACHINE.exitGameMode(); transaction/maintenance may reject. Browser pending. |
+| MEMORY / PICK UP | #memory-button | x=174.92, y=1354.35; 553.15 × 172.3 | Native button with visible “MEMORY / PICK UP” text. | Collects Carbon Slip once in Forecourt; opens Pocket in Return Channel; transaction/service guards apply. Browser pending. |
+| Game action 1 | #game-action-1 / data-game-control=button_1 | x=126, y=883; 62.76 × 60.24 | Round native button; decorative SVG; aria-label/title supplied from active scene; hidden outside active game display. | Forecourt FACE / Return Channel RELAY. Browser/AT pending. |
+| Game action 2 | #game-action-2 / button_2 | x=282, y=883; 62.76 × 60.24 | Same dynamic accessible-name pattern. | Forecourt PHOTO / Return Channel PIPE. Browser/AT pending. |
+| Game action 3 | #game-action-3 / button_3 | x=437, y=883; 62.76 × 60.24 | Same dynamic accessible-name pattern. | Forecourt LISTEN / Return Channel USE SLIP. Browser/AT pending. |
+| Game action 4 | #game-action-4 / button_4 | x=593, y=883; 62.76 × 60.24 | Same dynamic accessible-name pattern. | Forecourt SEAM / Return Channel COOLING. Browser/AT pending. |
+| Game action 5 | #game-action-5 / button_5 | x=126, y=1213; 62.76 × 60.24 | Same dynamic accessible-name pattern. | WAIT in both scenes / scene-specific wait hotspot. Browser/AT pending. |
+| Game action 6 | #game-action-6 / button_6 | x=282, y=1213; 62.76 × 60.24 | Same dynamic accessible-name pattern. | Forecourt STATUS / Return Channel WAIT. Browser/AT pending. |
+| Game action 7 | #game-action-7 / button_7 | x=437, y=1213; 62.76 × 60.24 | Same dynamic accessible-name pattern. | Opens Pocket in both scenes. Browser/AT pending. |
+| Game action 8 | #game-action-8 / button_8 | x=593, y=1213; 62.76 × 60.24 | Same dynamic accessible-name pattern. | Opens Field Notebook in both scenes. Browser/AT pending. |
+| Shared machine window | #artifact / #artifact-content | Centered overlay; responsive width with standard/wide mode. | role=dialog, aria-modal=true, dynamic visible heading label in machine.js; close button and wide-view control. | Public game adapter reuses it; C4 interaction and screen-reader verification pending. |
+| Machine announcer | #machine-announcer | Screen-reader-only status node. | role=status, aria-live=polite, aria-atomic=true. | Host announcements; browser/AT behavior pending. |
 
-| Surface                    | DOM identity / accessible label              | Geometry                                    | Visibility / action / owner                                                                                            | Verification boundary                                      |
-| -------------------------- | -------------------------------------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Cabinet                    | \`#jihanki\`, \`#machine-image\`             | Artwork 899 × 1646 at x=3, y=8              | Persistent original machine frame                                                                                      | Source/architecture tests; visual pass pending             |
-| CRT                        | \`#screen\`, \`#screen-content\`             | 549.18 × 431.25 at x=176.91, y=134.87       | Original content surface; game host replaces content only                                                              | Interface validation; browser readability pending          |
-| COIN                       | \`#coin-button\`, “Insert coin”              | 62.76 × 60.24 at x=776.12, y=774.88         | Original accepted-credit transition; archive credit only, cap 9                                                        | Source/automation; browser feedback pending                |
-| HOME                       | \`#home-button\`, “Home”                     | 114.8 × 73.57 at x=750.1, y=1234.22         | During game mode calls machine-owned \`exitGameMode()\`; normal \`showHome()\` renders standard JIHANKI home           | Source/automation; browser/re-entry pending                |
-| MEMORY / PICK UP           | \`#memory-button\`                           | 553.15 × 172.3 at x=174.92, y=1354.35       | Forecourt collects pending Carbon Slip once; Return Channel opens Pocket; archive/service priority stays machine-owned | Source/automation; physical arbitration pending            |
-| CRT hotspots               | \`.crt-game-hotspot[data-game-hotspot]\`     | Coordinates relative to current CRT surface | Scene-local engine actions; pickup hotspot explains physical pick-up control                                           | Host assertions; touch/keyboard browser pass pending       |
-| BACK TO TRACE              | \`[data-back-to-trace]\`                     | Within CRT                                  | Restores previous game view after temporary archive browsing                                                           | Source/tests; focus restoration pending                    |
-| FOLLOW RETURN TRACE        | \`[data-game-trace-action]\` on \`photo-02\` | Existing record dialog                      | Contextual entry into game mode                                                                                        | Source path; first-time discoverability pending            |
-| Pocket / Notebook / Status | CRT navigation / physical controls 6–8       | Within CRT                                  | Game-local panels and save tools                                                                                       | Source/tests; layout acceptance pending                    |
-| Maintenance                | Existing machine service surface             | Original physical controls                  | Existing arm/hold path; game-action bank yields in service state                                                       | Source guard; pointer/touch/keyboard accessibility pending |
+The eight game-action controls are not eight archive selectors. Their round SVG pictograms are intentionally not accompanied by visible microtext. The runtime updates accessible names/title for the current scene. CSS supplies focus-visible styling and a reduced-motion branch; these source declarations are not proof of usable focus order, touch targets or spoken names at real device sizes.
 
-The geometry export contains anonymous positions, not semantic DOM elements or event handlers. It is not imported by \`index.html\`. The live CSS positions the actual buttons on the same original machine canvas; do not link the raw export as executable CSS or introduce another coordinate transform.
+## 7. Game loop, state ownership and persistence
 
-### 5.4 CRT and machine-window boundary
+### Entry and scenes
 
-Current \`css/crt-game.css\` uses JIHANKI monochrome CSS tokens and contains no literal hex/RGB/HSL colour declarations. The compact scene stage is 78 px high. Orientation, object details, earlier notebook entries and save tools use disclosure controls; return actions remain within the CRT.
+The game is entered contextually from the PHOTO archive record rather than from a new homepage. The canonical photo-02 record remains documentary. Cabinet Forecourt and Return Channel are explicitly fictional. Visitor-authored Field Impressions are interpretive. The source/design boundary must not describe the fictional machine mechanism as something shown by the documentary photograph.
 
-The machine-owned dialog adapter is present: `window.JIHANKI_MACHINE.openGameDialog()` and `closeGameDialog()` wrap the private `openSystemPanel()` / `closeArtifact()` lifecycle. The host supplies a stable dialog ID, title, trusted local markup and the initiating control as the focus-return target; it does not manipulate `#artifact` directly or introduce a second modal. The existing machine controller retains the focus, Tab, Escape, close and audio-suppression lifecycle. Pocket details are now per-object and the shared dialog receives its accessible name from its visible heading. JH-UI-001 C4 remains IN_PROGRESS pending exact-HEAD browser, keyboard and assistive-technology verification; game dialog content is owned by `css/game-dialog.css` and the shared window shell by `css/artifact.css`.
+Both scene renderers write to the original CRT. The host's scene action bank is separate from the eight tall archive selectors. Temporary archive navigation returns to the previous game scene or panel through BACK TO TRACE; it is not HOME and does not reset the game.
 
-### Owner-approved gameplay and architecture update — 2 December 2026
+### The Three Marks — five live conditions
 
-The P0 gameplay change is committed on `game-design`: Three Marks remains optional to enter, but completion requires the Carbon Slip to be collected and seated, relay plate inspected, written pipe Listen interaction recorded and cooling relay active at the moment of COMPARE. The engine rechecks the live condition set during comparison. The CRT shows current mechanism state and tells the player what is missing. The historical three-condition descriptions in earlier source snapshots are superseded.
+The current world and engine contract require all five conditions at the COMPARE action:
 
-Pocket inspection is now per-object; the public machine dialog adapter is in use; the artifact window is labelled by its live heading. Game dialog content belongs to `css/game-dialog.css`, distinct from the shared artifact shell. Relationship data is separated into record/place/trail files, with the public query API retained. Responsive artboard scaling is extracted from `machine.js`; remaining coordinator extractions are staged in the Front-End Ownership Map. Service-worker shell dependencies are generated and content-fingerprinted, with a bounded release-scoped runtime cache.
+1. Carbon Slip collected from the physical MEMORY / PICK UP flow.
+2. Relay plate inspected.
+3. Listen interaction selected at the Return Channel pipe; this records the written pulse/pause clue as an interaction, not proof that audio was heard.
+4. Carbon Slip seated at the slot, setting carbon-slip-seated.
+5. Cooling relay active at comparison time, represented by cooling-relay-on.
 
-These changes are present in source and regression tests, but no fresh CI or browser/device verification has returned for the current branch HEAD. Do not mark the relevant UI corrections or gameplay acceptance as solved from these source changes alone.
+The engine rechecks the live state at comparison time. Turning the relay off after readiness removes eligibility until it is reactivated. A successful comparison/reward is repeat-safe. It has no timer, chance, game currency or requirement to hear a sound. The old three-condition QA fixture and older handoff language are stale; the five-condition runtime/design contract is authoritative.
 
-## 6. State, persistence, world data and archive separation## 6. State, persistence, world data and archive separation
+### Save and transaction boundaries
 
-### Active world
+The active production game engine is loaded by index.html through js/game-conditions.js, js/game-state.js, js/game-save.js and js/game-engine.js, with js/game/cabinet-host.mjs as its cabinet host. The game save has its own versioned browser-local namespace and backup/recovery operations. Export/import/reset are scoped to game state. The host does not write game inventory or interpretive impressions into archive Collection, canonical Notes, credits, stock or receipts.
 
-[world.json](../../data/game/world.json) identifies \`cabinet-forecourt\` as the starting scene and contains Cabinet Forecourt and \`machine-interior\` (Return Channel), the two game objects \`obj-carbon-slip\` and \`obj-return-rubbing\`, and the optional \`quest-three-marks\`. Three Marks now has five authored conditions: Carbon Slip collected, relay plate inspected, pipe Listen interaction recorded, slip seated and cooling relay active at comparison time. The engine rechecks the live relay state, so switching it off after readiness blocks completion until it is reactivated. The Listen interaction is also communicated in writing; progress does not require audible playback.
+The Field Impression composer is implemented, optional, collapsed and limited to 500 characters. It calls recordImpression() and stores interpretive, game-local data. JH-OWN-001 remains the project owner's include/defer decision for the frozen vertical slice; the existence of the route is not implied owner approval.
 
-### Save domain
+COIN remains the archive credit input. MEMORY / PICK UP checks pending purchase/transaction and maintenance state before claiming the physical pickup. HOME is a machine-mode exit, not the in-world engine returnToStart action. A successful HOME exit clears transient host presentation state without resetting engine save data.
 
-The active save code uses three separate game-only keys:
+## 8. Sound and offline delivery
 
-- \`jihanki.game-engine.save.v1\`
-- \`jihanki.game-engine.backup.v1\`
-- \`jihanki.game-engine.recovery.v1\`
+The shared js/audio.js module owns playback, mute state, one-shots and sequence handling. Game host events use JIHANKI_AUDIO; data/game-soundscape.json describes profiles/cues but is not a separate playback engine. The accepted flagged operate interaction emits one machine button cue. Carbon Slip pickup uses the defined pickup sequence. The Listen condition is satisfied by the selected written interaction; audible playback is not a quest condition.
 
-The versioned save path provides validation, backup/recovery, import/export and game-only reset. Game inventory, quest progress and notebook entries are separate from canonical archive Notes, Collection, stock, credits and purchase receipts. Broad site-data clearing is not an acceptable game reset procedure.
+The mute implementation tracks active one-shots and prevents a queued pickup sequence from continuing after mute. Actual speaker/device output, mute transition, ambient profile changes, and any in-flight one-shot tail still need a real browser/audio-device test.
 
-### Field Impression — active implementation, owner scope pending
+Service-worker source has evolved beyond manual cache clearing. scripts/build-service-worker-shell.mjs discovers local index.html script/style dependencies, CSS asset URLs, core game/archive data and referenced local audio; it creates a sorted manifest and derives a content-based version. sw.js imports sw-shell.js, precaches the shell, uses a versioned runtime cache and bounds it to 40 entries / 48 MiB with per-resource limits. Older namespaced caches are deleted during activation; videos and Range requests are excluded from runtime caching. This makes shell invalidation automatic on a correctly regenerated manifest and bounds runtime growth. It does not provide a visible in-site manual cache-management panel. Confirm generator --check and the actual service-worker lifecycle in browser QA.
 
-The earlier coordinator documents said Field Impression was unavailable. That is stale. The active host now renders a collapsed **LEAVE A FIELD IMPRESSION / INTERPRETIVE** composer inside the game Field Notebook. It has a 500-character textarea limit and calls the Systems engine's \`recordImpression()\` API. Accepted entries are trimmed and stored as \`kind: "visitor-impression"\`, \`truthLayer: "interpretive"\` and \`sourceRecordIds: []\` in the game-local save. The interface says the note is not uploaded and is not added to canonical Notes. Future-version read-only saves cannot accept a new entry.
+## 9. Contradictions and reconciliation decisions
 
-This is an implementation fact, not an owner decision. \`JH-OWN-001\` and \`JH-DES-002\` remain BLOCKED pending the project owner's explicit decision to include or defer Field Impression in the frozen slice. Keep it optional and non-blocking. It must never become a Three Marks condition, progression gate or documentary/archive fact.
+| Disagreement / stale claim | Current evidence and authority | Resolution |
+| --- | --- | --- |
+| Feature Registry says the existing machine dialog adapter is missing/blocked. | Current js/machine.js exports public openGameDialog/closeGameDialog; cabinet-host.mjs calls the public API; JH-UI-001 records Systems and Web integration commits. | Registry and Work Board now record the adapter as implemented. C4 remains IN_PROGRESS pending browser/AT verification. |
+| Web handoff says C4 has no public adapter / still uses compact CRT fallback. | Current host opens per-object Pocket, Notebook history and Save Tools through the public machine-owned adapter. | Web owner must refresh the handoff. Do not revert the integrated adapter or call private openSystemPanel(). |
+| Game Designer handoff and old QA test still describe a three-condition Three Marks quest. | Current world.json and Cabinet Forecourt design define five live conditions including slip seating and cooling-relay-active-at-compare. | Five-condition contract is authoritative. Game Designer and QA must refresh their own canonical files/tests. |
+| Exact-head legacy dialog test expects one static dialogs object containing pocket-details, notebook-history and save-tools. | Current host uses static entries for notebook-history and save-tools, then resolves pocket-details separately using the selected object and maps it to pocket-object-details. | QA should test the real public adapter path and per-object identity rather than require the obsolete object-literal shape. The failed assertion alone does not prove a runtime interaction defect. |
+| Old standalone game proposals describe a second game shell. | game.html redirects to index.html; canonical entry only loads the cabinet host. Architecture direction explicitly prohibits a second player-facing shell. | Rejected; preserve the redirect and original machine. |
+| Field Impression route exists, but scope is undecided. | Current host/engine implement an optional game-local interpretive composer; JH-OWN-001 remains BLOCKED. | Keep it optional and separate. Do not describe it as approved for the frozen slice or as a quest prerequisite. |
+| Earlier browser logs show missing relationship definitions and Pocket dialog accessible-name issues. | Current index loads relationship data before js/relationships.js; current test and machine source bind dialog name to a visible heading. | Earlier source issues appear corrected, but no current-head browser run proves the fix. Do not mark C4 solved. |
+| Sound metadata versus operation cue naming had diverged in older snapshots. | Current host and shared sound API use accepted operation/pickup events; soundscape data remains metadata. | Source mapping is coherent; audible output and mute verification remain outstanding. |
 
-## 7. Shared sound and mute reconciliation
+## 10. CI and QA evidence
 
-The Sound Designer handoff, sound design document, soundscape metadata and active source now agree on the source-level event/cue mapping:
+### Exact audited HEAD
 
-- \`js/audio.js\` / \`window.JIHANKI_AUDIO\` remains the one ambient/audio and mute owner.
-- An accepted flagged machine \`operate\` hotspot emits one shared \`button\` cue from the host after the action is accepted. Rejected, unflagged or non-operate actions do not emit that operation cue.
-- First accepted Carbon Slip pickup emits the physical button cue followed by \`takeOff\` and \`pickupClose\` once. It does not use the archive \`ticket\` cue and does not create an archive receipt.
-- Return Channel Pocket access and already-held responses use button feedback only.
-- Archive dispense retains its own \`ticket\` / \`takeOff\` / \`pickupClose\` sequence.
-- Shared mute preference remains \`jihanki.audio.muted.v1\`. The Listen clue has a written equivalent and no progress depends on sound.
-- The optional road-crickets recording remains disabled until auditioned and a mute-safe scene-scoped playback adapter is available.
+[QA baseline run #46952306728](https://github.com/ilyaminineli/jihanki-site/actions/runs/46952306728) ran on the exact audited HEAD 32837b51dbbafa59faa930761f633c4535b9f19f after a push on 2 December 2026. It completed with failure: **120 tests, 118 passed, 2 failed**.
 
-The soundscape JSON is declarative metadata, not a runtime event dispatcher. The earlier cooling-switch/machine-operated cue-map disagreement is reconciled. A one-shot already in flight may finish its short tail after mute; the shared mute prevents new cues and mutes the loop, but does not cancel an already-playing one-shot. Actual mix, device output and mute-tail acceptability remain unverified. QA should retain/add a focused host call-count test for accepted flagged versus rejected, unflagged and non-operate actions.
+The two failures are:
 
-## 8. Specialist contribution reconciliation
+- tests/game-action-bank-handoff.test.mjs, test “compact CRT panels route long-form content through the existing machine-owned dialog”, assertion at line 647. It expects a single literal dialog-map structure for all three panels. The current host deliberately handles selected Pocket object details in a separate conditional branch and gives it a per-object dialog ID; Notebook history and Save Tools retain stable static IDs. QA should update the assertion to verify the public open/close route, selected-object resolution and focus-return behavior without coupling it to the obsolete source layout.
+- tests/game-integration.test.mjs, test “Cabinet Forecourt discovery logic and save flow remain covered by the legacy DOM harness”, assertion at line 109. It expects “0 of 3” / “1 of 3”; the current approved quest reports five traces and the actual observed text is “The Three Marks — 1 of 5 traces noticed.” The legacy fake-game browser tests the old isolated app module, not the active canonical index.html/cabinet-host production path. The suite also contains later old three-condition expectations. QA should replace or comprehensively update this obsolete harness rather than merely patch one regex.
 
-| Role             | Current canonical handoff / owned work                                                    | Integrated result                                                                                                          | Remaining role-owned work                                                                                                                                                    |
-| ---------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Systems Engineer | [Systems handoff](../agents/handoffs/systems-engineer.md); engine/state/save/schema/tests | Active engine API and isolated versioned save are documented. \`recordImpression()\` is present.                           | Correct stale physical-HOME wording in the older integration guide; own the public dialog adapter contract for C4. No extra Field Impression work before the owner decision. |
-| Game Designer    | [Game Designer handoff](../agents/handoffs/game-designer.md); Cabinet Forecourt design    | Two scenes, object/quest model, action mappings and the current owner correction are reconciled.                           | Resolve Field Impression design scope after owner decision. Do not claim browser acceptance.                                                                                 |
-| Web Developer    | [Web handoff](../agents/handoffs/web-developer.md); canonical HTML/host/CSS               | Single cabinet host, icon-only physical game controls, machine-owned HOME exit, compact CRT and arbitration are in source. | Complete browser/device/touch/keyboard/focus verification. C4 adapter depends on Systems boundary.                                                                           |
-| Sound Designer   | [Sound handoff](../agents/handoffs/sound-designer.md); sound design and game soundscape   | Shared event vocabulary and host cue paths are aligned.                                                                    | Audible audition and mute test; review in-flight one-shot tail; coordinate focused QA assertion.                                                                             |
-| QA Engineer      | [QA handoff](../agents/handoffs/qa-engineer.md), QA report and playtest guide             | Exact audited HEAD passes #171 and #1411; source/test automation is green.                                                 | Refresh owned docs with the latest run IDs; add focused operation cue count assertion; perform browser/device/accessibility/audio acceptance.                                |
+Neither failure is evidence that the current runtime should be reverted to three quest conditions or that the dynamic Pocket dialog should be removed. They are nevertheless current CI failures and must be corrected by the QA owner before the integration gate can turn green.
 
-Specialists own their canonical handoffs. The Integration Coordinator has not rewritten another role's file. Older round-specific reports under \`docs/agents/reports/\` are retained as history; where they say physical HOME calls \`returnToStart()\`, the action bank is absent, or Field Impression has no API, those statements are superseded and are not the current project status.
+### Previous, non-current-head workflow evidence
 
-## 9. Contradictions and authoritative resolution
+The latest archive/browser workflow visible at audit time is [run #46949251942](https://github.com/ilyaminineli/jihanki-site/actions/runs/46949251942) on earlier HEAD ee15f90051d858df40ad2ca59a06346ced6c5c3a. The archive-integrity job failed at JavaScript syntax checking in scripts/validate-interface.mjs because of an invalid regular-expression delimiter. That expression is correctly escaped in the current source, but the fix has not been proven by an archive workflow on the audited HEAD. The earlier job stopped before archive and media-manifest validation, so those stages are not verified.
 
-| Topic                     | Stale/conflicting source                                                                                                                                   | Current evidence and resolution                                                                                                                                               | Follow-up owner                                                                                                        |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| HOME lifecycle            | Early sections of \`JIHANKI_GAME_ENGINE_INTEGRATION.md\` and historical reports say physical HOME calls engine \`returnToStart()\` and stays in Forecourt. | Owner correction JH-UI-001 and Machine Integration Contract §11; host calls \`JIHANKI_MACHINE.exitGameMode()\`; machine applies \`EXIT_GAME_MODE\` and renders ordinary home. | Systems: label/rewrite superseded text in its owned guide. Do not revert runtime.                                      |
-| Physical game-action bank | Earlier reports say absent or show visible microtext.                                                                                                      | Active HTML, CSS, host map and QA assertions show eight transparent icon-only native buttons.                                                                                 | Web/QA: browser icon/focus/touch test remains.                                                                         |
-| CRT visual system         | Earlier registry claims independent green palette and dense full-screen content.                                                                           | Active CSS uses JIHANKI tokens; 78 px stage and compact disclosures are present.                                                                                              | Web/QA: contrast and readability at target viewports.                                                                  |
-| Field Impression          | Old registry/audit says no route or engine API.                                                                                                            | Active host form and engine \`recordImpression()\`; current Systems/Game Designer handoffs agree.                                                                             | Owner JH-OWN-001 decides scope; QA refreshes owned report.                                                             |
-| Cooling-switch cue        | Old sound/QA notes say accepted operate has no cue.                                                                                                        | Current host emits shared \`button\` cue only after accepted flagged operation; sound map now describes it.                                                                   | QA adds focused accepted/rejected/unflagged/non-operate call-count test; Sound auditions audio.                        |
-| Existing machine dialog   | Older audit said host had no public adapter.                                                                                                                  | `JIHANKI_MACHINE.openGameDialog/closeGameDialog` now wrap the existing artifact window; per-object Pocket details use it. | QA/browser/keyboard/screen-reader verification; C4 remains IN_PROGRESS until evidence is accepted. |
-| QA status                 | QA report/guide/handoff cite older run #154/#151 and the previous archive failure.                                                                         | Exact audited HEAD passes #171 and #1411; Design fixed the broken relative links in commits \`fb3501c\` and \`f7ef9ce\`.                                                      | QA refreshes its own report, guide and handoff.                                                                        |
-| Owner-correction index    | Index still calls JH-UI-001 ready for assignment while item ledger is active.                                                                              | Full original brief ledger remains authoritative.                                                                                                                             | Coordinator aligns index with C1–C5 roll-up; no item marked solved.                                                    |
-| PR #18                    | Closed draft description says migration has not occurred and a standalone game page remains playable.                                                      | Current source integrates the game in-cabinet; \`game.html\` redirects. GitHub reports closed/draft/unmerged.                                                                 | Owner decides whether PR metadata needs any further handling. No PR change made.                                       |
-| Historical reports        | Older handoffs contain previous HOME, button-bank and Field Impression claims.                                                                             | Current runtime, approved correction and canonical handoffs supersede them.                                                                                                   | Preserve history; don't cite as current evidence.                                                                      |
+The Chromium job in that same earlier run failed on both desktop and mobile emulation with a Pocket-dialog accessible-name mismatch and console errors that the relationship definitions had not loaded before js/relationships.js. The current index script order places record-links.js, place-links.js and trails.js before relationships.js, and current tests assert the machine dialog receives an accessible name from its visible heading. This source/test evidence suggests corrective changes were made after that run; it is not a substitute for a new exact-head Chromium result.
 
-Authority order applied: explicit owner-approved correction; binding Machine Integration Contract; active runtime and accepted integration APIs; approved current design; current specialist handoffs/QA evidence; historical reports and old prompts.
+No archive/reference integrity workflow, real-browser/axe workflow, physical-device run, screen-reader check or audible-playback check was found on exact HEAD 32837b5. A successful old run on a different commit must not be presented as current acceptance.
 
-## 10. Owner-correction status
+## 11. Specialist reconciliation and handoff status
 
-The owner-correction index and full applicable brief \`JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md\` were reviewed. The original brief remains the single source of truth for item-level resolution.
+The current source and canonical design spec no longer agree with every specialist handoff. Each role owner must refresh their own canonical handoff and preserve prior round reports as history. The Integration Coordinator does not edit role-owned handoffs.
 
-| Correction                                | State       | Outstanding acceptance                                                                                                                  |
-| ----------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| C1 — HOME lifecycle                       | IN_PROGRESS | Browser HOME/Escape, transaction/maintenance rejection, save preservation and PHOTO re-entry                                            |
-| C2 — round-control pictograms             | IN_PROGRESS | Icon clarity, focus, keyboard/touch targets and screen-reader checks in browser                                                         |
-| C3 — CRT visual parity                    | IN_PROGRESS | Contrast/readability and screenshots at representative desktop/mobile sizes                                                             |
-| C4 — compact CRT and machine-window reuse | IN_PROGRESS | Compact fallback is present; public adapter or owner-approved layout decision, return/focus contract and browser/device evidence remain |
-| C5 — integrated acceptance                | BLOCKED     | Depends on C1–C4 acceptance with recorded browser/device evidence                                                                       |
+| Role | Current contribution found | Handoff / follow-up |
+| --- | --- | --- |
+| Systems Engineer | Active game engine state/condition/save APIs; live five-condition validation; public machine-owned game dialog adapter; machine transition API; Field Impression persistence. | Refresh Systems handoff to exact HEAD. Review older fallback wording in JIHANKI_GAME_ENGINE_INTEGRATION.md and state clearly that Web now consumes the public adapter. Preserve owner decision on Field Impression. |
+| Game Designer | Two-scene cabinet experience, physical action mapping, documentary/fictional/interpretive truth layers, Five-condition Three Marks contract, Field Impression scope caveat. | Refresh own handoff and checklist: older handoff still contains three-condition wording; the current design specification is five-condition. |
+| Web Developer | Canonical cabinet host, actual round button bank, contextual entry/return, HOME and MEMORY arbitration, Pocket/Notebook/Save Tools machine dialogs, responsive artboard scaling. | Refresh Web handoff: adapter is now implemented and consumed. Complete C1–C4 desktop/mobile/focus/touch testing with screenshots/reproducible evidence. |
+| Sound Designer | Shared audio vocabulary, scene profiles, button cue on accepted flagged operate, Carbon Slip pickup sequence, shared mute. | Refresh own handoff against current host/audio source. Audition output and mute on a real browser/device; document any short one-shot tail. |
+| QA Engineer | World and host regression suite, browser-qa Playwright/axe flow, archive validators and path-filtered workflows. | Refresh own handoff/report/playtest guide; repair the two exact-head stale tests; run the full suite and archive + Chromium workflows on the resulting current head. |
+| Integration Coordinator | Canonical inventory, audit, reconciliation report, Work Board and Feature Registry. | Maintain coordinator docs only; keep original owner-correction item statuses unchanged. |
 
-No item is SOLVED or DEFERRED. A passing automated workflow or documentation update does not close a visible/UI correction.
+Historical specialist reports are evidence of prior decisions, not current executable acceptance. Do not overwrite or delete them.
 
-## 11. Verification inventory and owner test
+## 12. Priorities and release gates
 
-### Exact audited-HEAD automated evidence
+1. **QA Engineer — release-blocking:** update the two failing exact-head test contracts. Replace obsolete three-condition assertions and ensure the production five-condition quest and active cabinet-host flow are covered. Replace the brittle dialog-map source-shape assertion with behavior/API-level coverage. Run exact-head QA again.
+2. **QA Engineer — release-blocking:** run the archive/reference integrity workflow on the resulting branch head, including syntax, generated shell --check, interface geometry, archive relationships, media manifest and full legacy diagnostic. Record all steps, including skipped/failed stages.
+3. **Web Developer + QA Engineer — JH-UI-001 C1–C4:** run actual desktop and representative mobile portrait/landscape Chromium, capture screenshots and axe reports; inspect all 16 action-bank mappings across both scenes, selector controls, touch targets, focus, Escape/Tab, HOME, Back to Trace, artifact open/close, save-panel refresh, pending transaction, maintenance and reload/re-entry.
+4. **Systems Engineer + QA Engineer — C4:** verify public machine adapter contract, active view preservation, focus return, accessible name/heading, focus trap and audio suppression; confirm the game host never calls private openSystemPanel().
+5. **Sound Designer + owner — JH-FTR-016:** audition machine cues, scene profiles and mute on actual output; record browser/device and one-shot-tail disposition.
+6. **Project owner — JH-OWN-001:** decide include or defer Field Impression for the frozen slice. No agent should infer this approval.
+7. **Project owner — JH-OWN-002 / JH-OWN-003:** perform independent playtest only after test and handoff refresh; decide any future review/release approach separately. Do not merge/deploy automatically.
 
-| Check                        | Exact evidence                                                                                      | What passed                                                                                                               | What it does not prove                                         |
-| ---------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| QA baseline                  | #171 / 46737013359; 89/89, 0 fail/skip/TODO; Node 22; HEAD 904974a15e853c2397c7ab9853884c13f7d28799 | \`node --test tests/*.test.mjs\`                                                                                          | Browser rendering, touch, keyboard/focus, screen-reader, audio |
-| Archive/reference validation | #1411 / 46737013367; same HEAD; all workflow steps successful                                       | JS syntax, game world/state, interface shell geometry, archive refs/paths/Markdown links/HTML IDs/scripts, media manifest | Browser/device interaction or audible output                   |
-| Integrity totals             | Run #1411 logs                                                                                      | 361 archive records; 341 media assets                                                                                     | Editorial truth or visitor comprehension                       |
+## 13. Git and release boundary
 
-Current relevant coverage includes \`tests/machine-host-architecture.test.mjs\`, \`tests/cabinet-host-interaction.test.mjs\`, \`tests/game-action-bank-handoff.test.mjs\`, \`tests/cabinet-layout-reference.test.mjs\`, \`tests/game-engine-core.test.mjs\`, \`tests/game-engine-save.test.mjs\` and \`tests/soundscape-handoff.test.mjs\`.
+All writes from this integration pass are limited to coordinator-owned documentation on game-design. The branch is 69 commits ahead and one behind main; it is diverged and needs an explicit future comparison before any merge decision. PR #18 is closed, draft and unmerged, and has a different head branch. No PR was reopened or retargeted. No merge or deployment was performed.
 
-### Not performed by this coordinator
-
-No local Node run or local working-tree inspection; no real browser session/screenshots; no physical touch device; no keyboard-only or screen-reader acceptance; no audible mix/mute-tail test; no storage quota/offline recovery device test; no unfamiliar-player discoverability/pacing observation.
-
-### Owner acceptance sequence
-
-1. Update only the shared \`game-design\` branch and run the site locally with a static server (for example, \`python -m http.server 8000\`). Open the canonical root and verify ordinary JIHANKI home first.
-2. Enter through PHOTO → \`photo-02\` → FOLLOW RETURN TRACE. Confirm the cabinet remains visible and no page/URL transition occurs.
-3. Test both scenes, all 16 game-button action variants, icon clarity, accessible names, native focus, keyboard and touch.
-4. Open all eight archive categories while in game mode; verify BACK TO TRACE returns to the exact prior game view and focus.
-5. Test COIN, HOME and Escape. HOME must exit to normal JIHANKI home and preserve save; Escape must respect an open artifact dialog and maintenance state.
-6. Test MEMORY / PICK UP with Carbon Slip pending/already held, in Return Channel, during pending archive purchase and during maintenance. Verify no duplicate object or archive credit/stock/receipt/collection mutation.
-7. Complete Three Marks through all five conditions. Switch the relay off after readiness and verify COMPARE is rejected; reactivate it, complete once, repeat and verify the optional reward is not duplicated.
-8. Reload and test game-only save/recovery/import/export/reset without clearing unrelated site storage.
-9. Audition sound, shared mute, written Listen fallback, accepted cooling-switch cue and in-flight one-shot tail on a real audio device.
-10. Test desktop, narrow portrait and short-landscape viewports, keyboard-only interaction, screen-reader names and unfamiliar-player 5–10 minute discoverability.
-
-## 12. Release boundary
-
-- The in-cabinet integration is present in the canonical app and passed current exact-head automated checks.
-- Field Impression exists in source but its inclusion in the frozen slice remains an owner decision.
-- The public machine dialog adapter is not exposed; compact CRT disclosures remain the safe fallback.
-- JH-UI-001 C1–C4 remain IN_PROGRESS and C5 remains BLOCKED.
-- No specialist handoff was edited by the Integration Coordinator.
-- No branch other than \`game-design\` was written. No force-push, reset, history rewrite, merge, PR reopen or deployment was performed.
-- No local checkout/clean-tree status is claimed.
-
-**Final recommendation: READY FOR OWNER TESTING, WITH KNOWN LIMITATIONS.** This is not merge/deployment approval.
-
-## Mandatory owner-correction research
-
-Before any new or resumed task, read [the owner-correction index](owner-correction-briefs/README.md) and the complete applicable brief. The originating brief remains the single detailed ledger. Put relevant brief/item IDs, accountable role, allowed paths and acceptance evidence on the Work Board and each specialist's own handoff. Never mark a visual/UI correction SOLVED without implementation plus representative browser/device evidence.
+**Final recommendation: NOT READY FOR OWNER TESTING.** The cabinet-hosted integration exists, but the current exact-head QA suite is red, archive/browser acceptance on that HEAD is absent, specialist handoffs are stale and JH-UI-001 remains IN_PROGRESS/BLOCKED.
