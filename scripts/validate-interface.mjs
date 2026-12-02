@@ -340,7 +340,7 @@ requireText(crtGameCss, /#screen-content \.crt-game-stage\s*\{[^}]*grid-template
 if (/repeat\(4,\s*minmax\(0,\s*1fr\)\)/.test(crtGameCss)) {
   issues.push("Game-scene hotspot cards must not regress to four cramped columns.");
 }
-requireText(gameHost, /function renderHotspots\(display\)[\s\S]*?crt-game-hotspot-label[\s\S]*?escapeHTML\(label\) \+ '<\\/span>/,
+requireText(gameHost, /function renderHotspots\(display\)[\s\S]*?return positioned\.map\([\s\S]*?crt-game-hotspot-label[\s\S]*?escapeHTML\(label\)/,
   "Game-scene hotspot markup must omit the decorative dot and keep its text label.");
 if (gameHost.includes("crt-game-hotspot-mark") || crtGameCss.includes("crt-game-hotspot-mark")) {
   issues.push("The decorative hotspot dot must be absent from game markup and styles.");
