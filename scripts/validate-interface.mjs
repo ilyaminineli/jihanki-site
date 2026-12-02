@@ -44,6 +44,7 @@ const collectionCss = read("css/collection.css");
 const aokigaharaCss = read("css/aokigahara.css");
 const aokigaharaIndex = read("projects/aokigahara/index.html");
 const serviceWorker = read("sw.js");
+const serviceWorkerShell = read("sw-shell.js");
 const machine = read("js/machine.js");
 const robots = read("robots.txt");
 const sitemap = read("sitemap.xml");
@@ -66,12 +67,24 @@ const styleLinks = [
 ].map((match) => match[1]);
 if (!styleLinks.length)
   issues.push("No linked stylesheets found in index.html.");
-const shellArray = serviceWorker.match(/const SHELL\s*=\s*\[([\s\S]*?)\];/);
-const cachedPaths = shellArray
-  ? [...shellArray[1].matchAll(/["']([^"']+)["']/g)].map((match) => match[1])
-  : [];
-if (!shellArray)
-  issues.push("Service-worker SHELL asset list could not be parsed.");
+const shellArray = serviceWorkerShell.match(
+  /self\\.JIHANKI_SHELL\\s*=\\s*Object\\.freeze\\((\\[[\\s\\S]*?\\])\\);/,
+);
+let cachedPaths = [];
+if (shellArray) {
+  try { cachedPaths = JSON.parse(shellArray[1]); }
+  catch (_) { issues.push("Generated service-worker shell is not valid JSON."); }
+} else {
+  issues.push("Generated service-worker shell asset list could not be parsed.");
+}
+requireText(serviceWorker, /importScripts\\(["']\\.\\/sw-shell\\.js["']\\)/,
+  "Service worker must import its generated dependency manifest.");
+requireText(serviceWorker, /MAX_RUNTIME_CACHE_ENTRIES\\s*=\\s*40/,
+  "Runtime cache must have an explicit entry bound.");
+requireText(serviceWorker, /MAX_RUNTIME_CACHE_BYTES\\s*=\\s*48\\s*\\*\\s*1024\\s*\\*\\s*1024/,
+  "Runtime cache must have an explicit byte budget.");
+requireText(serviceWorker, /async function trimRuntimeCache[\\s\\S]*?MAX_RUNTIME_CACHE_BYTES/,
+  "Runtime cache must evict entries when count or byte budget is exceeded.");
 for (const href of styleLinks) {
   if (/^https?:\/\//i.test(href)) continue;
   if (!existsSync(path.join(root, href)))

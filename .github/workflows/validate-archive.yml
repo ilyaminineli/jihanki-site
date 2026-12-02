@@ -63,7 +63,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for source in js/*.js js/game/*.mjs projects/aokigahara/*.js sw.js scripts/*.mjs; do
+          for source in js/*.js js/game/*.mjs projects/aokigahara/*.js sw.js sw-shell.js scripts/*.mjs; do
             node --check "$source"
           done
 
@@ -83,6 +83,9 @@ jobs:
       - name: Run the full legacy regression suite (diagnostic)
         continue-on-error: true
         run: node --test tests/*.test.mjs
+
+      - name: Validate generated offline shell
+        run: node scripts/build-service-worker-shell.mjs
 
       - name: Validate interface hierarchy and shell geometry
         run: node scripts/validate-interface.mjs
