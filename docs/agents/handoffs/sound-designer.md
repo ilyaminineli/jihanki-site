@@ -124,7 +124,7 @@ Reviewed `docs/README.md`, `docs/implementation/owner-correction-briefs/README.m
 - Physical HOME exits through `JIHANKI_MACHINE.exitGameMode()`; accepted exit gets one HOME cue and `idle`. No audio listener is duplicated through engine subscription. BACK TO TRACE remains a separate in-game archive-return path.
 - Scene profiles remain Forecourt `idle`, Return Channel `service`, Pocket/Notebook/Save-Status `collection`, archive browsing `browsing` and record reading `reading`. No new loop, random ambience or transition sting was added.
 - All sound-map source IDs resolve to archive records and their media-manifest paths. `eli-texture-road-crickets` remains disabled because its metadata does not establish this exact Forecourt as the recording location.
-- Shared mute prevents new cues and mutes the loop, but it cannot cancel the short tail of a one-shot Audio object already playing. During a sequence it prevents the next cue, but does not stop the active clip.
+- Shared mute still uses the original loop and preference. The previously observed one-shot tail issue is now fixed in Web-owned `js/audio.js`: active one-shots are tracked, paused and rewound on mute, and the queued sequence is invalidated so it cannot resume after unmute.
 
 ### P0 / P1 / P2 and verification boundaries
 
@@ -135,7 +135,7 @@ Reviewed `docs/README.md`, `docs/implementation/owner-correction-briefs/README.m
 
 The role status remains **READY WITH KNOWN LIMITATIONS**. This is not overall game readiness, owner acceptance or release sign-off.
 
-## 6A. Current remote audit — 2 December 2026
+## 6A. Historical remote audit — 2 December 2026 (superseded by the latest continuation audit in §8)
 
 - Locked branch: `game-design`; latest shared HEAD audited before this Sound update: `cd2e6181acff5c8f6e43e7d066e5469420645253`. Since the previous Sound snapshot, Game Design refreshed its design handoff; Web added a named accessible group for the game-action bank, bumped the shell cache, refreshed the owner-brief evidence and updated its role handoff; QA added the action-bank group-semantics assertion. These commits were preserved. They do not change Sound-owned files, audio runtime, cabinet host or Systems event source.
 - Current source blobs before the Sound update: map `c750fe7072e0bcf9db8339cdc6c92adc950d4f48`; `js/audio.js` `221db3edfc26470dbb3867306f4fad61c178c913`; cabinet host `cdaa7711cda9823be190cf87ac5618d3b86155db`; Systems engine `212ad896940e38cb334676ff1744fcd85b8f8c7d`; QA soundscape test `8b7b73e00e3af329a2b06cbdbddd044bf3fdb537`.
@@ -146,11 +146,11 @@ The role status remains **READY WITH KNOWN LIMITATIONS**. This is not overall ga
 - Repository search returned no open PR. PR #18 remains closed, unmerged and draft on another head branch; no PR/merge/deployment action is authorised or taken.
 - No local repository checkout is available in this role session. No local `git status`, local Node test, browser/device session, screen-reader test or audible playback audition is claimed.
 
-### Current source-observed mute limitation
+### Historical source-observed mute limitation — superseded by the Web fix
 
-The shared `toggleMute()` preference mutes the ambient loop and prevents new `sfx()`, `eventCue()` and `eventSequence()` audio instances from being created. The runtime does not retain handles to already-playing one-shot `Audio` objects, so an active clip may continue until its `ended` or `error` event. `eventSequence()` checks `muted` before starting each item: if mute is still active when the current clip ends, the remaining queue is suppressed; if sound is re-enabled before the current clip ends, the sequence may continue. This is source-observed control flow, not a measurement of audible tail length on a real device.
+At the earlier `18b4505d` source snapshot, the shared `toggleMute()` preference muted the ambient loop and blocked new cues but did not stop active one-shots. This finding is retained here as historical context only; the Web implementation has since been updated. See §8 for the current source and QA evidence.
 
-**Web-owned recommended follow-up (not implemented by Sound):** retain references to active one-shots and the current sequence; when shared mute is enabled, stop active one-shots and invalidate the remaining sequence. Preserve the one original `JIHANKI_AUDIO` owner, API and `jihanki.audio.muted.v1` preference. Do not add a game-only player, audio context, mute UI or preference.
+**Historical Web-owned recommendation — now implemented:** retain references to active one-shots and the current sequence; when shared mute is enabled, stop active one-shots and invalidate the remaining sequence. The implementation preserves the one original `JIHANKI_AUDIO` owner, API and `jihanki.audio.muted.v1` preference. No game-only player, audio context, mute UI or preference was added.
 
 - Locked branch: `game-design`; latest shared HEAD audited before this Sound-owned refresh: `18b4505d1a7827d877b76fb4380a4a60fa49dfe2`. Since the previous Sound audit, QA corrected the host call-count test and refreshed the QA report/playtest guide/handoff, Web refreshed its handoff, and Game Design refreshed its design document/handoff. No Sound-owned file or active audio runtime changed.
 - Current source blobs: sound map `c750fe7072e0bcf9db8339cdc6c92adc950d4f48`; `js/audio.js` `221db3edfc26470dbb3867306f4fad61c178c913`; cabinet host `cdaa7711cda9823be190cf87ac5618d3b86155db`; QA soundscape test `8b7b73e00e3af329a2b06cbdbddd044bf3fdb537`.
