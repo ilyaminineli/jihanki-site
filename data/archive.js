@@ -617,7 +617,7 @@ const ARCHIVE = {
       category: "photo",
       group: "Haneda / Airport",
       file: "media/photo/photos_from_japan/addition_1/addition_1 (16).jpg",
-      description: "A wider view of the Japan Airlines apron at Haneda at night.",
+      description: "A wider view of the Haneda night apron. Julia considered it a duplicate of the closer Japan Airlines photograph (photo-38).",
       metadata: {
         locations: ["Haneda"],
       },
