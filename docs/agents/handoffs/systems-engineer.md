@@ -1,5 +1,40 @@
 # Systems Engineer — Persistent Handoff
 
+## Current continuation — JH-SYS-001 save recovery diagnostics (2 December 2026)
+
+**Systems status: SAVE-LOAD RECOVERY DIAGNOSTICS IMPLEMENTED; SYSTEMS QA GREEN.** This is a bounded Systems-owned engine/save improvement. It does not change player-facing UI or close any owner-correction item.
+
+- **Repository:** `ilyaminineli/jihanki-site`
+- **Locked write branch:** `game-design` only. Starting HEAD inspected for this round: `031870c23d19afb576e8c344deeb3e3071c5c448`. Latest shared HEAD inspected before this handoff update: `359e45f1d8316ce7cb686e80be44dc00d83c9de7` (`sound: clarify historical mute audit after Web fix`). All writes explicitly targeted the remote `game-design` branch.
+- **Task / features:** `JH-SYS-001`; related feature scope `JH-FTR-013` (Three Marks), `JH-FTR-014` (game-local save) and `JH-FTR-018` (Field Impression's bounded game-local state, with scope still owner-pending).
+- **Ownership source:** current Work Board's JH-SYS-001 row assigns engine/state/save/schema/tests and this Systems handoff to Systems. No Work Board, Feature Registry, owner-correction ledger or another specialist's file was edited.
+- **Owner-correction review:** re-read `docs/implementation/owner-correction-briefs/README.md` and the full `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md`, plus the binding Machine Integration Contract. C1–C4 remain **IN_PROGRESS** and C5 remains **BLOCKED**. This save metadata work does not alter physical HOME, machine-window lifecycle or their browser acceptance; no correction is marked SOLVED or DEFERRED. The JH-OWN-001 Field Impression scope decision remains unresolved; no further Field Impression scope was added.
+- **Additional required research:** re-read `docs/README.md`, Work Board, Feature Registry, this handoff, `docs/implementation/JIHANKI_GAME_ENGINE_INTEGRATION.md`, the Art Game Design Bible, Artistic Direction, Machine-World Model, Development Milestones and the parallel-round role/ownership instructions.
+- **Allowed paths used:** `js/game-engine.js`, `js/game-save.js`, `tests/game-engine-save.test.mjs`, `docs/implementation/JIHANKI_GAME_ENGINE_INTEGRATION.md` and this handoff only. No schema change was needed because the new fields are snapshot diagnostics, not saved-state fields.
+- **Problem found:** `saveApi.load()` already returned the source (`new`, `primary` or `backup`), a recovery boolean and a warning, but `engine.getSnapshot().persistence` discarded that information and exposed only `available` and `readOnly`. In addition, if the primary save was absent and the backup existed but was corrupt/invalid, the loader silently returned a fresh state without preserving the raw backup in the recovery namespace or exposing a warning.
+- **Engine API change:** `getSnapshot().persistence` retains the existing `available` and `readOnly` fields and now additionally exposes:
+  - `loadedFrom`: `"new"`, `"primary"` or `"backup"`;
+  - `recovered`: whether the load path recovered from backup or had to fall back after unusable saved data;
+  - `loadWarning`: the load/migration warning, or `null` on an ordinary load.
+  These are runtime diagnostics; they are not persisted and do not change the save schema.
+- **Backup recovery correction:** when the primary key is missing but a backup exists and is invalid, the loader now preserves its raw content under `jihanki.game-engine.recovery.v1` and reports a stable warning such as `invalid-backup-corrupt-json`, with `loadedFrom: "new"` and `recovered: true`. The backup key itself is not deleted. Future-version backups retain their existing read-only handling.
+- **Exact Systems commits in this continuation:**
+  - `9a14ae52235fbefb7e17c0175968ec9ad7fb6a95` — expose save-load recovery diagnostics in the public engine snapshot.
+  - `fa7b551fa4cf6749fe90a650cc690d982c209244` — add recovery test coverage (this first test fixture was corrected in a subsequent Systems commit).
+  - `527d42c646713c751102635e09cb4500a2e6ba26` — correct the backup fixture so the prior cabinet state is the last-known-good backup.
+  - `1b7bcd3e469b70c32c01b9488eaf74cb9ef56cd9` — preserve/report an invalid orphaned backup when the primary save is missing.
+  - `d6aae060ede0398e4d1e1cb618e8f5fa3c47add7` — add test coverage for the invalid orphaned backup.
+  - `fcdb90e986b4737436bf5eb2641a2175bb94c63f` — document the recovery diagnostics and invalid-backup warning in the Systems integration guide.
+- **Latest relevant source blobs inspected:** `js/game-engine.js` `d8c3c8bdc60d4ee7206ae31489fb176a86e72170`; `js/game-save.js` `472a004eb48f668a4bf4218e7677ce71c740153d`; `tests/game-engine-save.test.mjs` `cf82c319ae3eddf186f1576047b47a2195d2917d`; `docs/implementation/JIHANKI_GAME_ENGINE_INTEGRATION.md` `47a11376e786a0a5b608d2b1d4a69c641c20a409`.
+- **Test coverage added:** corrupt primary with no backup; valid backup restored after primary corruption; missing primary with corrupt orphaned backup; future-version primary read-only behavior; and storage-denied volatile fallback. Existing save, import/export, recovery, reset-isolation and migration tests remain.
+- **Exact-head QA:** GitHub Actions run `46916064134` on HEAD `fcdb90e986b4737436bf5eb2641a2175bb94c63f` passed: `node --test tests/*.test.mjs`; **112 tests, 110 passed, 0 failed, 0 skipped, 2 TODO**. The two TODOs are the existing Web-owned hotspot-arrow-navigation and factory-integration expectations. A preceding run on `d6aae060ede0398e4d1e1cb618e8f5fa3c47add7` also passed 110/112 with the same two TODOs.
+- **Integrated validation still open:** archive/reference workflow `46916064111` on the latest shared HEAD failed its archive integrity stage with `Media checksum mismatch: media/video/README.txt`; preceding JavaScript syntax, sitemap/SEO, game-core and interface stages passed. This is outside Systems ownership.
+- **Browser/device boundary:** the same exact-head workflow's Chromium job found one serious axe `color-contrast` issue in the Pocket details dialog at both desktop and mobile viewports. The affected DOM belongs to Web's game dialog presentation; QA/Web own the correction. No Systems UI or CSS file was changed. The screenshots/report are attached to the Actions workflow artifact.
+- **Visitor access / visibility:** no new visitor-facing control or route was added. Diagnostics are available to existing host code through `engine.getSnapshot().persistence`; this commit does not itself render a visitor notice. The existing contextual path remains PHOTO → canonical `photo-02` → FOLLOW RETURN TRACE inside the original JIHANKI cabinet. No separate game page or shell was introduced.
+- **Local verification boundary:** no local checkout or working tree is available in this session. No local `git status`, local Node execution or clean-working-tree claim is made. The test results above are from remote GitHub Actions.
+- **Changed paths in this round:** `js/game-engine.js`, `js/game-save.js`, `tests/game-engine-save.test.mjs`, `docs/implementation/JIHANKI_GAME_ENGINE_INTEGRATION.md` and `docs/agents/handoffs/systems-engineer.md`. No other agent-owned paths or shared tracking files were edited.
+- **Remaining dependencies:** Web/QA must resolve Pocket-dialog color contrast and record desktop/mobile evidence; the archive/media owner must resolve the `media/video/README.txt` checksum; the Integration Coordinator alone reconciles the Work Board/Feature Registry; the project owner retains final JH-UI-001 acceptance and JH-OWN-001 Field Impression scope decision.
+
 ## Current continuation — JH-SYS-003 state reconciliation (2 December 2026)
 
 **Systems status: MACHINE API IMPLEMENTED; WEB HOST ADOPTION AND QA CONTRACT HARNESS ARE NOW PRESENT. NO NEW SYSTEMS RUNTIME CHANGE IS CURRENTLY JUSTIFIED.** C1/C4 acceptance remains open because project-level browser/device and owner evidence is incomplete.
