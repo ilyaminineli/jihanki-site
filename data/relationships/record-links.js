@@ -255,17 +255,17 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       {
         id: "eli-texture-aoki-birds-and-crow",
         kind: "field-recording-reference",
-        label: "AOKIGAHARA / FIELD RECORDING",
+        label: "SHRINE ROUTE / BIRDS AND CROW",
       },
       {
         id: "eli-texture-aoki-birds-and-people",
         kind: "field-recording-reference",
-        label: "AOKIGAHARA / FIELD RECORDING",
+        label: "SHRINE ROUTE / BIRDS AND PEOPLE",
       },
       {
         id: "eli-texture-aoki-birds-dialogue",
         kind: "field-recording-reference",
-        label: "AOKIGAHARA / FIELD RECORDING",
+        label: "SHRINE ROUTE / BIRDS AND DIALOGUE",
       },
       {
         id: "eli-texture-aoki-birds-intensive",
@@ -280,17 +280,17 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       {
         id: "eli-texture-aoki-long-japanese-cricket",
         kind: "field-recording-reference",
-        label: "AOKIGAHARA / FIELD RECORDING",
+        label: "FIELD TEXTURE / LONG JAPANESE CRICKET",
       },
       {
         id: "eli-texture-aoki-rain",
         kind: "field-recording-reference",
-        label: "AOKIGAHARA / FIELD RECORDING",
+        label: "LAKE SAIKO / HANABI RAIN",
       },
       {
         id: "eli-texture-aoki-wind",
         kind: "field-recording-reference",
-        label: "AOKIGAHARA / FIELD RECORDING",
+        label: "ROADSIDE / WIND",
       },
     ],
     tunnel: [
@@ -305,16 +305,6 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
         label: "UNO-MISAKI / FIELD RECORDING",
       },
       {
-        id: "eli-fx-garagara-and-voice",
-        kind: "field-recording-reference",
-        label: "UNO-MISAKI / FIELD RECORDING",
-      },
-      {
-        id: "eli-fx-open-can",
-        kind: "field-recording-reference",
-        label: "UNO-MISAKI / FIELD RECORDING",
-      },
-      {
         id: "eli-fx-uno-misaki-clap-1",
         kind: "field-recording-reference",
         label: "UNO-MISAKI / FIELD RECORDING",
@@ -358,6 +348,11 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
         id: "eli-fx-uno-misaki-step-2",
         kind: "field-recording-reference",
         label: "UNO-MISAKI / FIELD RECORDING",
+      },
+      {
+        id: "sound-12",
+        kind: "field-recording-reference",
+        label: "UNO-MISAKI / BICYCLE BELL",
       },
     ],
     "daily-2026-07-25": [
@@ -367,16 +362,6 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
         label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT",
       },
       {
-        id: "eli-fx-garagara-and-voice",
-        kind: "field-recording",
-        label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT",
-      },
-      {
-        id: "eli-fx-open-can",
-        kind: "field-recording",
-        label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT",
-      },
-      {
         id: "eli-fx-uno-misaki-clap-1",
         kind: "field-recording",
         label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT",
@@ -420,6 +405,11 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
         id: "eli-fx-uno-misaki-step-2",
         kind: "field-recording",
         label: "UNO-MISAKI / SOUND RECORDED ON THE VISIT",
+      },
+      {
+        id: "sound-12",
+        kind: "field-recording",
+        label: "UNO-MISAKI / BICYCLE BELL ON THE VISIT",
       },
     ],
     "daily-2026-07-27": [
