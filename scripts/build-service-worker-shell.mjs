@@ -59,6 +59,15 @@ if (match) {
   try { urls = JSON.parse(match[1]); } catch (_) {}
 }
 const missing = [...required].filter((p) => !urls.includes(p));
+const fnv = (list) => {
+  let h = 2166136261;
+  const input = JSON.stringify(list);
+  for (let i = 0; i < input.length; i++) { h ^= input.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return "v-" + (h >>> 0).toString(16).padStart(8, "0");
+};
+const expectedUrls = ["./", ...[...required].filter((p) => p !== "./").sort()];
+const expectedVersion = fnv([...required].sort());
+const stale = JSON.stringify(urls) !== JSON.stringify(expectedUrls) || versionMatch?.[1] !== expectedVersion;
 for (const p of urls) {
   if (p === "./") continue;
   if (!existsSync(path.join(root, p.slice(2)))) throw new Error("Shell manifest points to missing file: " + p);
@@ -76,8 +85,8 @@ if (process.argv.includes("--write")) {
     "self.JIHANKI_SHELL = Object.freeze(" + JSON.stringify(["./", ...sorted.filter((p) => p !== "./")], null, 2) + ");\n";
   await writeFile(output, outputText);
   console.log("Wrote sw-shell.js (" + sorted.length + " dependencies).");
-} else if (missing.length || !versionMatch || !match) {
-  console.error("Offline shell manifest is incomplete. Run node scripts/build-service-worker-shell.mjs --write");
+} else if (missing.length || stale || !versionMatch || !match) {
+  console.error("Offline shell manifest is incomplete or stale. Run node scripts/build-service-worker-shell.mjs --write");
   for (const p of missing) console.error(" - missing: " + p);
   process.exit(1);
 } else {

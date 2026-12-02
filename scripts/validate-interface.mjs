@@ -27,6 +27,7 @@ const index = read("index.html");
 const shellCss = read("css/machine-shell.css");
 const screenCss = read("css/machine-screen.css");
 const artifactCss = read("css/artifact.css");
+const gameDialogCss = read("css/game-dialog.css");
 const crtGameCss = read("css/crt-game.css");
 const gameActionCss = read("css/game-action-buttons.css");
 const bootStatus = read("js/boot-status.js");
@@ -91,6 +92,15 @@ for (const href of styleLinks) {
     issues.push("Stylesheet link does not resolve: " + href);
   if (!cachedPaths.includes("./" + href.replace(/^\.\//, "")))
     issues.push("Stylesheet missing from service-worker shell cache: " + href);
+}
+
+requireText(
+  gameDialogCss,
+  /\.game-dialog-panel/,
+  "Expanded game dialog content must have its own stylesheet owner.",
+);
+if (/\.game-dialog-panel|\.game-pocket-detail/.test(artifactCss)) {
+  issues.push("Game dialog content belongs in css/game-dialog.css, not css/artifact.css.");
 }
 
 const viewport = blockFor(shellCss, "#viewport");
@@ -1309,6 +1319,7 @@ const expectedStyleOrder = [
   "css/machine-shell.css",
   "css/machine-screen.css",
   "css/artifact.css",
+  "css/game-dialog.css",
   "css/media-record.css",
   "css/collection.css",
   "css/chronology.css",

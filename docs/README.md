@@ -14,6 +14,7 @@ This directory is organised by the purpose of each document. **Keep the document
 ## Design and research
 
 - [Cabinet Forecourt Game Design](design/CABINET_FORECOURT_GAME_DESIGN.md) — current vertical-slice design and control mapping.
+- [Gameplay Direction and Binding Decisions](design/JIHANKI_GAMEPLAY_DIRECTION.md) — owner-approved direction, Three Marks rework, interaction grammar and playtest gates.
 - [Mechanic Design Template](design/templates/ART_GAME_MECHANIC_DESIGN_TEMPLATE.md) — template for proposing new mechanics.
 - [Liminal Art Game Reference Study](design/research/LIMINAL_ART_GAME_REFERENCE_STUDY.md) — research and design references.
 
@@ -21,6 +22,7 @@ This directory is organised by the purpose of each document. **Keep the document
 
 - [Game Engine / Machine Integration](implementation/JIHANKI_GAME_ENGINE_INTEGRATION.md) — public engine contract and machine-host integration.
 - [Integration Audit](implementation/INTEGRATION_AUDIT.md) — cross-agent feature inventory, control/geometry audit and release blockers.
+- [Front-End Ownership Map](implementation/FRONTEND_OWNERSHIP_MAP.md) — CSS/JavaScript responsibilities, service-worker ownership and staged machine.js extraction plan.
 - [Integration Reconciliation Report](implementation/INTEGRATION_RECONCILIATION_REPORT.md) — coordinator change record and remaining acceptance gates.
 - [Owner-Correction Briefs](implementation/owner-correction-briefs/README.md) — mandatory pre-task research source for owner-approved corrections, UI findings and implementation acceptance; review relevant briefs before every new or resumed task.
 - [Historical first implementation](implementation/archive/CABINET_FORECOURT_IMPLEMENTATION_HISTORICAL.md) — retained record of the superseded standalone-page first pass; not an architecture guide.

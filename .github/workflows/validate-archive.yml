@@ -85,7 +85,7 @@ jobs:
         run: node --test tests/*.test.mjs
 
       - name: Validate generated offline shell
-        run: node scripts/build-service-worker-shell.mjs
+        run: node scripts/build-service-worker-shell.mjs --check
 
       - name: Validate interface hierarchy and shell geometry
         run: node scripts/validate-interface.mjs

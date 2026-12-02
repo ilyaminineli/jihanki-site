@@ -143,114 +143,6 @@
   letter-spacing: 0.08em;
 }
 
-/* Cabinet Forecourt long-form panels reuse the original artifact window. */
-.game-dialog-panel {
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  box-sizing: border-box;
-  color: var(--jhk-color-gray-221);
-  font-family: var(--jhk-font-mono);
-  font-size: 11px;
-  line-height: 1.6;
-}
-.game-dialog-panel > p:first-child {
-  margin: 0 0 14px;
-  color: var(--jhk-color-gray-153);
-  font: 10px/1.6 var(--jhk-font-mono);
-  letter-spacing: 0.035em;
-}
-.game-dialog-panel .crt-game-list {
-  display: grid;
-  gap: 8px;
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.game-dialog-panel .crt-game-list li {
-  min-width: 0;
-  padding: 10px 12px;
-  border: 1px solid var(--jhk-color-gray-255-a-1700);
-  background: var(--jhk-color-gray-0-a-2000);
-  color: var(--jhk-color-gray-221);
-  font: 12px/1.65 var(--jhk-font-body);
-  overflow-wrap: anywhere;
-}
-.game-dialog-panel .crt-game-list-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 5px 12px;
-  margin-bottom: 5px;
-}
-.game-dialog-panel .crt-game-list-heading strong {
-  color: var(--jhk-text-strong);
-  font: 10px/1.5 var(--jhk-font-label);
-  letter-spacing: 0.08em;
-}
-.game-dialog-panel .crt-game-list-heading span {
-  color: var(--jhk-color-gray-170);
-  font: 8px/1.5 var(--jhk-font-mono);
-  letter-spacing: 0.08em;
-}
-.game-dialog-panel .crt-game-list p {
-  margin: 0;
-  color: var(--jhk-color-gray-187);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.game-dialog-panel .crt-game-data-actions {
-  display: grid;
-  gap: 8px;
-  margin-top: 14px;
-}
-.game-dialog-panel .crt-game-data-actions button,
-.game-dialog-panel .crt-game-file-label {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 42px;
-  box-sizing: border-box;
-  margin: 0;
-  padding: 10px 12px;
-  border: 1px solid var(--jhk-color-gray-255-a-1800);
-  background: var(--jhk-color-gray-17);
-  color: var(--jhk-color-gray-221);
-  font: 10px/1.4 var(--jhk-font-mono);
-  letter-spacing: 0.08em;
-  text-align: center;
-  cursor: pointer;
-}
-.game-dialog-panel .crt-game-file-label {
-  overflow: hidden;
-}
-.game-dialog-panel .crt-game-file-label input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-}
-.game-dialog-panel .crt-game-data-actions button:hover,
-.game-dialog-panel .crt-game-file-label:hover {
-  background: var(--jhk-color-gray-25);
-}
-.game-dialog-panel .crt-game-data-actions button:focus-visible,
-.game-dialog-panel .crt-game-file-label:focus-within {
-  outline: 2px solid var(--jhk-color-gray-255-a-7200);
-  outline-offset: 3px;
-}
-.game-dialog-panel .game-dialog-status {
-  min-height: 1.5em;
-  margin: 12px 0 0;
-  color: var(--jhk-color-gray-170);
-  font: 10px/1.5 var(--jhk-font-mono);
-}
-
 /* Reading comfort and optional desktop-wide machine window.
    The standard 720px window remains the default; wide mode is an explicit visitor choice. */
 /* The sticky controls remain available without painting over scrolled archive content. */
@@ -360,36 +252,6 @@
 #artifact-content .markdown-rendered h4 {
   font-size: 1.08em;
 }
-#artifact-content .game-dialog-panel {
-  font-size: 15px;
-  line-height: 1.75;
-}
-#artifact-content .game-dialog-panel > p:first-child {
-  font-size: 14px;
-  line-height: 1.7;
-}
-#artifact-content .game-dialog-panel .crt-game-list {
-  width: 100%;
-  max-width: 92ch;
-  margin-right: auto;
-  margin-left: auto;
-}
-#artifact-content .game-dialog-panel .crt-game-list li,
-#artifact-content .game-dialog-panel .crt-game-list p {
-  font: 16px/1.75 var(--jhk-font-body);
-}
-#artifact-content .game-dialog-panel .crt-game-list-heading strong {
-  font-size: 12px;
-  line-height: 1.6;
-}
-#artifact-content .game-dialog-panel .crt-game-list-heading span {
-  font-size: 11px;
-  line-height: 1.6;
-}
-#artifact-content .game-dialog-panel .game-dialog-status {
-  font-size: 12px;
-  line-height: 1.65;
-}
 #artifact-content .media-record-description p {
   font-size: 16px;
   line-height: 1.75;
@@ -417,13 +279,6 @@
   #artifact-content
   .markdown-rendered {
   max-width: 108ch;
-}
-#artifact
-  .artifact-window.artifact-window--wide
-  #artifact-content
-  .game-dialog-panel
-  .crt-game-list {
-  max-width: none;
 }
 #artifact
   .artifact-window.artifact-window--wide
@@ -579,10 +434,6 @@
     font-size: 15px;
     line-height: 1.72;
   }
-  #artifact-content .game-dialog-panel .crt-game-list li,
-  #artifact-content .game-dialog-panel .crt-game-list p {
-    font-size: 15px;
-  }
   #artifact-content .archive-document-notice,
   #artifact-content .archive-document-section p,
   #artifact-content .archive-document-section li,
@@ -602,17 +453,3 @@
 }
 
 
-/* Pocket object inspection: one selected object per machine-window view. */
-.game-pocket-detail { display: grid; gap: 14px; }
-.game-pocket-kicker { margin: 0; color: var(--jhk-color-gray-170); font: 11px/1.5 var(--jhk-font-mono); letter-spacing: 0.1em; }
-.game-pocket-title { margin: -5px 0 0; color: var(--jhk-text-strong); font: 400 25px/1.2 var(--jhk-font-display); letter-spacing: 0.035em; }
-.game-pocket-description, .game-pocket-section p, .game-pocket-boundary { margin: 0; color: var(--jhk-color-gray-221); font: 15px/1.7 var(--jhk-font-body); overflow-wrap: anywhere; }
-.game-pocket-facts { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 0; padding: 10px 0; border-top: 1px solid var(--jhk-color-gray-255-a-1800); border-bottom: 1px solid var(--jhk-color-gray-255-a-1800); }
-.game-pocket-facts div { display: grid; gap: 3px; }
-.game-pocket-facts dt, .game-pocket-section h3 { margin: 0; color: var(--jhk-color-gray-170); font: 10px/1.4 var(--jhk-font-mono); letter-spacing: 0.1em; }
-.game-pocket-facts dd { margin: 0; color: var(--jhk-color-gray-238); font: 13px/1.5 var(--jhk-font-label); }
-.game-pocket-section { display: grid; gap: 8px; padding-top: 10px; border-top: 1px solid var(--jhk-color-gray-255-a-1400); }
-.game-pocket-section ul { display: grid; gap: 8px; margin: 0; padding-left: 18px; color: var(--jhk-color-gray-221); font: 14px/1.6 var(--jhk-font-body); }
-.game-pocket-section li strong, .game-pocket-section li span { display: block; }
-.game-pocket-section li strong { color: var(--jhk-color-gray-170); font: 10px/1.4 var(--jhk-font-mono); letter-spacing: 0.06em; }
-.game-pocket-boundary { padding: 10px 12px; border-left: 2px solid var(--jhk-color-gray-170); background: var(--jhk-color-gray-0-a-2000); font-size: 13px; }

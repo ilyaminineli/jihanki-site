@@ -177,6 +177,12 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
 ### Work
 
 - Preserve the original cabinet artwork, proportions, 904 × 1656 machine coordinate system, CRT placement, selectors, COIN, HOME, MEMORY / PICK UP and supplied eight-button geometry.
+- Keep archive selectors and the round game-action bank as distinct control systems. Archive selectors retain their current category behaviour.
+- Prefer a stable verb per round-button position with scene-specific targets; test the proposed INSPECT / TRACE / LISTEN / OPERATE / COMPARE / STATUS / POCKET / NOTEBOOK mapping on the real cabinet before freezing it.
+- Keep the CRT as the concise state/orientation/action surface and the existing artifact window as the expanded inspection/reading surface. Do not introduce another modal.
+- Make the artifact window's accessible name follow its visible heading. Pocket details must examine one selected object at a time and explain its actual use and truth layer.
+- Keep CSS ownership explicit: global tokens, cabinet shell, physical action bank, CRT, shared artifact shell and game-dialog content each have a documented owner.
+- Extract low-coupling layout code before transaction/modal state. The responsive artboard scaler belongs outside the machine coordinator; no stateful machine responsibilities move without a compatibility interface and regression evidence.
 - Use the original JIHANKI application as the only player-facing host. No separate page, full-screen shell, iframe, replacement navigation or duplicate game controls.
 - Treat archive, exploration, inspection, investigation, notebook and service as presentation states of the same cabinet. Use the CRT for concise machine state and the existing #artifact window for expanded reading and game interactions; neither is a separate product or design system.
 - Coordinate machine and game state through an explicit adapter. The machine owns cabinet views, overlays, transactions, HOME, selector handlers and existing navigation; the game engine owns scene, quest, object and progression state. Coordinate the two deterministically without replacing either state model or independently rewriting machine.js / interaction-model.js.
@@ -277,7 +283,16 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
   - **Audiovisual:** listen to field recordings, recognize a sound, compare audio with photographs/video, or use Sound Lab to examine source families.
   - **Archival:** compare dates, records, testimony, documents, related works and source provenance.
 - Treat a quest as an authored path through material, not a checklist of tasks. Each condition must have a reason grounded in the machine-world or archive.
-- Complete and polish the first vertical slice around Cabinet Forecourt, Return Channel and Three Cut Marks. Use the current scene and state work as a base; do not restart the engine or create a parallel application.
+- Complete and polish the first vertical slice around Cabinet Forecourt, Return Channel and Three Marks. Use the current scene and state work as a base; do not restart the engine or create a parallel application.
+- Treat Three Marks as the P0 design task: replace checklist-like completion with a causal mechanism interaction. Meaningful slip placement and relay operation must affect the outcome when they are central to the puzzle.
+- Define the exact slip / relay / pipe relationship before coding. Make correct and incorrect states deterministic, visibly different, informative and reversible.
+- Show mechanism state in the CRT diagram and provide an equivalent written/visual clue. Actual sound playback remains optional; the sound-heard event is not proof of audible playback.
+- Keep waiting as an optional pause, not a progress gate. Do not add random clues, arbitrary timers, forced delays or irreversible failures.
+- Preserve game saves through state/schema migration. Add tests for correct, incorrect, repeated, reversed, reload, exit and resume paths.
+- Use existing object-use, action-performed and flag conditions before proposing new engine condition types.
+- Treat 5–10 minutes as the target for an unfamiliar-player session, not a mandatory or verified runtime. This target remains unmeasured until playtesting.
+- Only after the mechanism works, choose one source-verified archive relationship cluster for a second short trace. The Ueno Castle cluster in the supplied review is a candidate, not an approved factual link until source records are verified.
+- Record visitor-path signals only from actual browser-local events. Receipts and machine signals must remain truthful, deterministic and revisitable.
 - Make the first investigation connect an actual archive record, an internal machine interaction, a discovered object, a typed relationship and a visitor-facing result.
 - Ensure the first ten to fifteen minutes are understandable without a lengthy tutorial. Provide clear affordances while leaving the machine's larger purpose open.
 - Prototype candidate internal spaces only where they reveal a real machine or archive system:
@@ -294,7 +309,7 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
 
 ### Acceptance
 
-- One complete 10–15 minute investigation is playable inside the existing JIHANKI cabinet.
+- One coherent, replayable investigation is playable inside the existing JIHANKI cabinet. The 5–10 minute duration is a playtest target, not a mandatory timer or verified runtime.
 - The investigation relies on actual archive material and existing machine/archive systems, not a duplicated content set.
 - At least one spatial, audiovisual or archival relationship changes what the visitor can inspect or do.
 - Game state, archive state, credit transactions and collections remain correctly separated.
@@ -368,7 +383,8 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
 - Ask visitors to explore without a long preliminary explanation. Observe whether they naturally move between Memory Map, archive records, category selectors, Search, Chronology, Collection, Sound Lab, service views and investigations.
 - Test whether a visitor perceives the archive and gameplay as one continuous experience. If they describe "the archive" and "the game" as two separate products, identify the UI or navigation boundary that caused that impression.
 - Observe what visitors remember, which source material they discuss, what connections they infer and whether their interpretation is supported by what they encountered.
-- Test a short visit and a longer wandering session. Include visitors who do not solve the investigation.
+- Test an unprompted 5–10 minute target session and a longer wandering session. Do not require quest completion as the only success measure; include visitors who explore but do not solve the mechanism.
+- Ask unfamiliar visitors what they think the machine is doing, what made them continue, what changed after operating it, why records connect, whether they could revisit material, whether the mystery felt productive or unclear, and what they understood as documentary, fictional or personal interpretation.
 - Test mobile portrait, mobile landscape, tablet and desktop. Include small and large text scaling, keyboard-only use, touch, focus states, reduced motion, muted sound and foreground media playback.
 - Verify machine HOME, BACK TO TRACE, archive viewer return, selector interactions, eight action pictograms, COIN transaction arbitration, pickup arbitration and maintenance ownership.
 - Verify storage isolation: game reset does not clear archive Collection/receipts; archive reset does not corrupt game progress; export/import and save migration work.
@@ -395,7 +411,7 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
 
 - Resolve all release-blocking integration, navigation, readability, accessibility, media, storage and performance issues.
 - Re-run archive schema, relationship, document, geography, media manifest, game schema, interaction and interface validators.
-- Verify service-worker cache versions, offline shell assets, media loading and graceful failure.
+- Verify the generated service-worker dependency manifest with `node scripts/build-service-worker-shell.mjs --check`, bounded runtime-cache eviction, offline shell assets, media loading and graceful failure.
 - Prepare a short visitor introduction that explains what the machine allows without over-explaining its mysteries.
 - Prepare a project statement that describes JIHANKI as one integrated art game / interactive memory archive, not an archive website with an optional game bolted on.
 - Document source material, provenance, credits, consent, fiction/recollection boundaries, local storage and data reset.
@@ -427,6 +443,8 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
 - **No generic progression grind.** No XP, leaderboards, daily streaks or compulsory checklists.
 - **Mobile-first, desktop-compatible.** Mobile readability, large hit areas and robust return paths are release criteria.
 - **Accessibility is part of the artwork.** Controls, focus, text, audio, reduced motion, contrast and settings must remain clear.
+- **One front-end owner per concern.** Follow `docs/implementation/FRONTEND_OWNERSHIP_MAP.md`; extract stateful coordinator code only through explicit APIs and behavioural regression tests.
+- **Generated offline manifest.** Treat `sw-shell.js` as generated output; check it in CI and do not manually maintain a second asset list.
 - **No backend by implication.** Local state is not an account or cloud save.
 - **Quietness is deliberate.** Avoid adding motion, sound or a machine response to every event.
 - **A mechanic needs a reason.** Before implementation, specify source material, visitor action, machine response, state ownership, persistence/reset, return path, accessibility and why the mechanic is better than a simple link or caption.
@@ -436,6 +454,7 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
 
 1. Preserve and audit the game-design branch and its off-main history.
 2. Reconcile the bible, artistic direction, machine-world model, integration contract and this roadmap around the unified experience.
+2a. Use `docs/design/JIHANKI_GAMEPLAY_DIRECTION.md` as the current gameplay decision record and `docs/implementation/FRONTEND_OWNERSHIP_MAP.md` as the front-end/CSS refactor contract.
 3. Complete the JH-UI-001 machine lifecycle, icon controls, CRT parity, module reuse and real-browser verification.
 4. Define a source-to-scene integration map for a small number of high-value archive clusters.
 5. Complete the first investigation using existing records and machine systems.

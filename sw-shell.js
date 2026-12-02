@@ -1,5 +1,5 @@
 /* Generated from index.html and local CSS/audio dependencies by scripts/build-service-worker-shell.mjs. */
-self.JIHANKI_SHELL_VERSION = "v-46af4480";
+self.JIHANKI_SHELL_VERSION = "v-1ff29e09";
 self.JIHANKI_SHELL = Object.freeze([
   "./",
   "./assets/jihanki_main.png",
@@ -11,6 +11,7 @@ self.JIHANKI_SHELL = Object.freeze([
   "./css/collection.css",
   "./css/crt-game.css",
   "./css/game-action-buttons.css",
+  "./css/game-dialog.css",
   "./css/jihanki-analog.css",
   "./css/machine-screen.css",
   "./css/machine-shell.css",
@@ -45,6 +46,7 @@ self.JIHANKI_SHELL = Object.freeze([
   "./js/interaction-model.js",
   "./js/inventory.js",
   "./js/listening-room.js",
+  "./js/machine-layout.js",
   "./js/machine.js",
   "./js/maintenance.js",
   "./js/map.js",

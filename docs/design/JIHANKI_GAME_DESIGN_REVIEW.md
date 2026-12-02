@@ -13,6 +13,15 @@ The current implementation has a suitable host and a useful data-driven engine, 
 
 The recommended identity is **JIHANKI as a memory instrument**: the archive is the material, the cabinet is the instrument, and the player operates it to discover relationships between fragments through changing states, traces, receipts and returns.
 
+## Updated owner decisions — 2 December 2026
+
+The detailed owner-supplied review is now represented as two authoritative repository documents:
+
+- [Gameplay Direction and Binding Decisions](JIHANKI_GAMEPLAY_DIRECTION.md) records the memory-instrument direction, causal Three Marks redesign, control grammar, archive-led second trace and unfamiliar-player acceptance.
+- [Front-End Ownership Map](../implementation/FRONTEND_OWNERSHIP_MAP.md) defines CSS/JavaScript ownership, staged machine.js extraction and generated service-worker dependency management.
+
+Implementation slices already committed on `game-design` improve per-object Pocket inspection and accessible dialog naming, separate relationship definitions by theme, and generate/check the offline shell with bounded runtime caching. These changes do not make the full gameplay rewrite or physical accessibility QA complete.
+
 ## Binding constraints to preserve
 
 - The eight tall selectors remain VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF.
