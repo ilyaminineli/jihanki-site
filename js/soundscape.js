@@ -16,7 +16,7 @@
       id: "machine",
       label: "MACHINE",
       description: "Contact, vending-machine and mechanical recordings",
-      groups: ["Environment / contact", "Objects / signals", "Field effects / Vending machine", "Field effects / Bicycle"],
+      groups: ["Environment / contact", "Field effects / Vending machine", "Field effects / Bicycle"],
       enabled: true,
       defaultLevel: 28,
     },
