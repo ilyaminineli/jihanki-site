@@ -427,7 +427,7 @@ const ARCHIVE = {
       id: "photo-21",
       title: "Handheld LCD games at the nostalgic toy museum",
       description:
-        "Rows of portable LCD game units and other small electronic toys are displayed together. They connect to the 26 July museum visit and the expedition's wider interest in obsolete play machines.",
+        "Rows of portable LCD game units and other small electronic toys are displayed together at the Kawaguchiko nostalgic-toy museum. Julia remembers the designs reminding her of Soviet handheld games from childhood, including a wolf catching sausages that fell from the sky into a frying pan. She had assumed such games were Soviet-made; learning that the familiar format came from Japan brought back a strong sense of nostalgia. Julia also wonders whether this photograph is upside down. Its intended orientation has not been confirmed, so the source image has not been rotated.",
       date: "2026",
       type: "image",
       category: "photo",
@@ -476,9 +476,10 @@ const ARCHIVE = {
       group: "Festival / Oishi Park",
       file: "media/photo/photos_from_japan/addition_1/addition_1 (1).jpg",
       description:
-        "Night view of the 2026 Fuji Kawaguchiko Lantern Floating event, with lanterns drifting across the lake.",
+        "Night view of the 2026 Fuji Kawaguchiko Lantern Floating event, with lanterns drifting across the lake. Julia remembers this as an Obon observance, a time for remembering the dead. In her understanding, the spirits draw close to the living during a period of roughly two weeks and are guided back by lanterns released on the water; families write names and wishes on them. The two travellers were given one lantern for their family and wrote everything they wanted to say on that single lantern. This is Julia's recollection of the observance, not an independently researched statement of religious doctrine.",
       metadata: {
         locations: ["Oishi Park", "Lake Kawaguchi"],
+        related: ["photo-25", "photo-26", "photo-27", "photo-28"],
       },
     },
     {
@@ -490,9 +491,10 @@ const ARCHIVE = {
       group: "Festival / Oishi Park",
       file: "media/photo/photos_from_japan/addition_1/addition_1 (2).jpg",
       description:
-        "Lanterns are prepared along the shore before being set afloat.",
+        "Lanterns are prepared along the shore before being set afloat. Julia remembers that each family wrote names and family wishes on its lantern as part of the Obon memorial observance.",
       metadata: {
         locations: ["Oishi Park", "Lake Kawaguchi"],
+        related: ["photo-24"],
       },
     },
     {
@@ -504,9 +506,10 @@ const ARCHIVE = {
       group: "Festival / Oishi Park",
       file: "media/photo/photos_from_japan/addition_1/addition_1 (3).jpg",
       description:
-        "The lantern identifies the event as Mt. Fuji Lantern Floating at Lake Kawaguchiko.",
+        "The lantern identifies the event as Mt. Fuji Lantern Floating at Lake Kawaguchiko. Julia recalls the gathering as part of Obon, where lights on the water help guide the spirits of the dead back.",
       metadata: {
         locations: ["Oishi Park", "Lake Kawaguchi"],
+        related: ["photo-24"],
       },
     },
     {
@@ -518,9 +521,10 @@ const ARCHIVE = {
       group: "Festival / Oishi Park",
       file: "media/photo/photos_from_japan/addition_1/addition_1 (4).jpg",
       description:
-        "A personal message is written on a lantern before it is carried to the water.",
+        "A personal message is written on a lantern before it is carried to the water. Julia remembers writing the messages and wishes they shared on the single lantern given to their family.",
       metadata: {
         locations: ["Oishi Park", "Lake Kawaguchi"],
+        related: ["photo-24"],
       },
     },
     {
@@ -532,9 +536,10 @@ const ARCHIVE = {
       group: "Festival / Oishi Park",
       file: "media/photo/photos_from_japan/addition_1/addition_1 (5).jpg",
       description:
-        "A close view of a lantern carrying a handwritten message at the lake event.",
+        "A close view of a lantern carrying a handwritten message at the lake event, one of the family lanterns used in the Obon observance.",
       metadata: {
         locations: ["Oishi Park", "Lake Kawaguchi"],
+        related: ["photo-24"],
       },
     },
     {
