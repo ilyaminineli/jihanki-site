@@ -33,7 +33,7 @@ function clickSpot(browser, id) {
   findSpot(browser, id).click();
 }
 
-test("Cabinet Forecourt logic and save flow remain covered by the legacy DOM harness (not host acceptance)", async () => {
+test("Cabinet Forecourt discovery logic and save flow remain covered by the legacy DOM harness", async () => {
   assert.ok(photoTwo, "photo-02 must remain in the canonical archive");
   assert.equal(photoTwo.title, "A single machine under shelter");
 
@@ -111,7 +111,7 @@ test("Cabinet Forecourt logic and save flow remain covered by the legacy DOM har
     clickSpot(browser, "three-cut-marks");
     assert.match(
       ui["interaction-message"].textContent,
-      /marks do not line up yet/,
+      /marks are not ready to compare yet/,
     );
     assert.doesNotMatch(ui["quest-status"].textContent, /recorded/);
 
@@ -119,7 +119,7 @@ test("Cabinet Forecourt logic and save flow remain covered by the legacy DOM har
     clickSpot(browser, "three-cut-marks");
     assert.match(
       ui["interaction-message"].textContent,
-      /marks do not line up yet \(2\/3\)/,
+      /marks are not ready to compare yet \(2\/3\)/,
     );
 
     const beforeListening = JSON.parse(storage.getItem("jihanki.game.save.v1"));
@@ -237,8 +237,41 @@ test("Cabinet Forecourt logic and save flow remain covered by the legacy DOM har
   }
 });
 
-// The standalone page/shell assertions were removed. The machine-hosted architecture gate lives in tests/machine-host-architecture.test.mjs.
 
-// Keyboard navigation in the superseded standalone renderer is not an acceptance test
-// for the corrected cabinet-hosted implementation. Re-test keyboard behaviour
-// against the integrated CRT renderer once the Web Developer completes the migration.
+test("the retired standalone URL redirects to the single canonical cabinet interface", async () => {
+  const [gameHtml, archiveHtml] = await Promise.all([
+    readFile(new URL("../game.html", import.meta.url), "utf8"),
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+  ]);
+
+  assert.match(gameHtml, /<meta name="robots" content="noindex, nofollow"/);
+  assert.match(gameHtml, /<meta http-equiv="refresh" content="0; url=\.\/index\.html"/);
+  assert.match(gameHtml, /window\.location\.replace\("\.\/index\.html"\)/);
+  assert.match(archiveHtml, /id="game-action-buttons"/);
+  assert.match(archiveHtml, /type="module" src="js\/game\/cabinet-host\.mjs"/);
+});
+
+test("ArrowLeft and ArrowRight cycle focus between visible hotspots", { todo: "Keyboard arrow navigation remains a tracked Web Developer defect pending host-renderer integration." }, async () => {
+  const browser = createFakeGameBrowser({ world, archive });
+  try {
+    await browser.loadApp();
+    browser.elements["begin-game"].click();
+    const hotspots = browser.elements["hotspot-layer"].querySelectorAll("button.game-hotspot");
+    hotspots[0].focus();
+    browser.document.dispatch("keydown", { key: "ArrowRight" });
+    assert.equal(browser.document.activeElement, hotspots[1]);
+  } finally {
+    browser.cleanup();
+  }
+});
+
+test("the agreed JIHANKI_GAME_ENGINE factory API is exposed to the renderer", { todo: "The current renderer imports pure functions directly; the shared factory API remains a separately tracked architecture task." }, async () => {
+  const browser = createFakeGameBrowser({ world, archive });
+  try {
+    await browser.loadApp();
+    assert.equal(typeof browser.window.JIHANKI_GAME_ENGINE?.create, "function");
+  } finally {
+    browser.cleanup();
+  }
+});
+
