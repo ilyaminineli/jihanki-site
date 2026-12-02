@@ -3,13 +3,13 @@
 **Purpose:** Track specialist ownership, status, dependencies and acceptance evidence.  
 **Board owner:** Integration Coordinator. Specialists refresh their own handoffs; they do not edit this board or Feature Registry.  
 **Locked shared branch:** game-design only  
-**Audited HEAD:** 32837b51dbbafa59faa930761f633c4535b9f19f  
+**Audited HEAD:** bb21e5158e33f28f83572d6c128c5c1b3d3e3379  
 **Main HEAD at comparison:** 2c008acb2471800258e2e8f1457eee942d4ea558  
-**Branch comparison:** diverged; 69 ahead / 1 behind main; merge base 5d64209d25bf7cdb5f9f995f7e462d03627883ba  
+**Branch comparison:** diverged; 71 ahead / 1 behind main; merge base 5d64209d25bf7cdb5f9f995f7e462d03627883ba  
 **PR #18:** closed; draft flag retained; unmerged; head is docs/art-game-direction-and-milestones, not game-design  
-**Exact-HEAD QA:** #46952306728 — 120 tests, 118 passed, 2 failed  
-**Exact-HEAD archive / Chromium:** no run found on 32837b51dbbafa59faa930761f633c4535b9f19f  
-**Snapshot:** 2 December 2026, remote branch source and Actions evidence.
+**Exact-HEAD QA:** #46956603664 — 120 tests, 118 passed, 2 failed  
+**Exact-HEAD Archive / Chromium:** #46956603734 — Archive integrity failed on stale generated shell; Chromium job passed on desktop and mobile  
+**Snapshot:** 2 December 2026, remote source and Actions evidence. Owner-correction status remains C1–C4 IN_PROGRESS and C5 BLOCKED.
 
 ## Status vocabulary
 
@@ -34,10 +34,10 @@
 | JH-SYS-003 | HOME semantics and machine-owned game-dialog API contract | Systems Engineer | handoff-refresh-needed | Public openGameDialog/closeGameDialog exists in machine.js and is consumed by cabinet-host.mjs. Refresh Systems handoff and clarify any old compact-CRT fallback wording in the Systems integration guide. Do not edit Web-owned host or private openSystemPanel(). |
 | JH-DES-001 | Game Designer handoff and implementation checklist | Game Designer | handoff-refresh-needed | Current CABINET_FORECOURT_GAME_DESIGN.md requires five live quest conditions; the canonical Game Designer handoff still contains older three-condition wording. Refresh own handoff/checklist to exact source and current owner correction. |
 | JH-DES-002 | Field Impression scope/design | Game Designer | blocked | Wait for JH-OWN-001. Only update approved design/checklist after an explicit include/defer decision. No implied approval. |
-| JH-WEB-001 | Cabinet host, eight game-action controls and shared machine dialogs | Web Developer | handoff-refresh-needed | Runtime host is connected to index.html and uses public machine dialog adapter. Refresh stale C4 handoff wording; complete C1–C4 browser/device evidence: both scenes, all 16 scene/button mappings, archive return, HOME/re-entry, focus, keyboard/touch, responsive geometry, transaction and maintenance guards. |
-| JH-QA-001 | Exact-head regression and integrated browser/device QA | QA Engineer | in-progress | Exact-head run #46952306728 is red at 118/120. Fix obsolete dialog-map assertion and old three-condition legacy test; then re-run full suite and exact-head desktop/mobile Chromium/axe checks. Capture artifacts/screenshots and browser/device/viewport. |
+| JH-WEB-001 | Cabinet host, eight game-action controls and shared machine dialogs | Web Developer | handoff-refresh-needed | Runtime host is connected to index.html and uses public machine dialog adapter. Exact-head Chromium #46956603734 passed desktop/mobile entry, both scenes, Pocket-details dialog, focus return, HOME and save re-entry. Round controls measure 36.38×34.92 px desktop / 27.07×25.99 px mobile. Refresh stale C4 handoff; extend to other dialogs, transaction/maintenance guards, touch comfort, icon recognition and screen-reader review. |
+| JH-QA-001 | Exact-head regression and integrated browser/device QA | QA Engineer | in-progress | QA #46956603664 on current HEAD remains 118/120: the dialog-map shape assertion and legacy three-condition DOM harness are stale. Archive #46956603734 failed at offline-shell freshness; its Chromium job passed desktop/mobile and uploaded jihanki-browser-qa-1626. Update test contracts, regenerate sw-shell.js with the responsible implementation owner, then rerun QA and Archive. |
 | JH-QA-002 | QA workflow path filters | QA Engineer | accepted | qa-baseline and validate-archive include relevant docs/source/test paths. Keep accepted unless a new path-filter regression appears. |
-| JH-QA-003 | QA evidence refresh and canonical handoffs | QA Engineer | handoff-refresh-needed | Refresh docs/qa/CABINET_FORECOURT_QA_REPORT.md, docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md and docs/agents/handoffs/qa-engineer.md with exact-head run #46952306728 (120/118/2), prior-run dates/SHAs and explicit missing archive/browser evidence. QA owns all three files. |
+| JH-QA-003 | QA evidence refresh and canonical handoffs | QA Engineer | handoff-refresh-needed | Refresh docs/qa/CABINET_FORECOURT_QA_REPORT.md, docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md and docs/agents/handoffs/qa-engineer.md with QA #46956603664 (120/118/2), Archive #46956603734, successful Chromium job, artifact jihanki-browser-qa-1626, viewport metrics and skipped integrity steps. QA owns all three files. |
 | JH-SND-001 | Shared machine-audio integration | Sound Designer | owner-test-needed | Source event vocabulary/host call sites agree. Refresh handoff against current source; audition scene profiles, accepted/rejected cues, mute and one-shot tail on an actual audio device. Coordinate QA call-count coverage. |
 | JH-OWN-001 | Field Impression scope decision | Project owner | blocked | Explicitly decide whether the optional game-local Field Impression composer belongs in the frozen slice or is deferred. Its route/API exists; this is not a missing implementation task. |
 | JH-OWN-002 | Independent browser/device acceptance | Project owner | owner-test-needed | After QA and specialist handoff refresh, use the current playtest guide. Record browser/version, device, viewport/orientation, keyboard/touch/accessibility/audio observations, screenshots or reproducible steps and owner decision. |
@@ -50,9 +50,9 @@ The [original JH-UI-001 brief](../implementation/owner-correction-briefs/JH-UI-0
 | Correction roll-up | Current state | Required evidence / linked work |
 | --- | --- | --- |
 | JH-UI-001 C1 — HOME lifecycle | IN_PROGRESS | JH-WEB-001 / JH-QA-001: real browser HOME/Escape in both scenes/panels, transaction/maintenance guards, save preservation, reload and PHOTO re-entry. |
-| JH-UI-001 C2 — round pictograms | IN_PROGRESS | JH-WEB-001 / JH-QA-001: visual clarity, keyboard/focus, touch target and screen-reader evidence at desktop/mobile viewports. |
-| JH-UI-001 C3 — CRT visual parity | IN_PROGRESS | JH-WEB-001 / JH-QA-001: contrast/readability, clipping and responsive screenshots on desktop, portrait and landscape. |
-| JH-UI-001 C4 — compact CRT and machine-window reuse | IN_PROGRESS | JH-SYS-003 / JH-WEB-001 / JH-QA-001: public adapter is implemented and adopted; verify close/return/focus/Tab/Escape/audio suppression in real browser and assistive technology. |
+| JH-UI-001 C2 — round pictograms | IN_PROGRESS | JH-WEB-001 / JH-QA-001: Chromium found eight accessible names, desktop Tab/focus and mobile tap activation; bounds 36.38×34.92 px desktop / 27.07×25.99 px mobile. Still require icon-recognition, physical touch comfort and screen-reader evidence. |
+| JH-UI-001 C3 — CRT visual parity | IN_PROGRESS | JH-WEB-001 / JH-QA-001: Chromium screenshots at 1440×960 and 390×844, no horizontal overflow and zero axe violations in tested views. Need owner visual review, other orientations/devices and remaining readability checks. |
+| JH-UI-001 C4 — compact CRT and machine-window reuse | IN_PROGRESS | JH-SYS-003 / JH-WEB-001 / JH-QA-001: Pocket-details dialog passed axe and restored opener focus in desktop/mobile emulation. Notebook history and Save Tools dialogs, full focus trap/Tab/Escape, screen-reader and audio suppression remain open. |
 | JH-UI-001 C5 — integrated acceptance | BLOCKED | Depends on C1–C4 acceptance and integrated browser/device evidence. |
 
 No JH-UI-001 item is SOLVED or DEFERRED. A source file, code commit, documentation update or automated assertion alone does not solve a visible/UI correction. The accountable implementation lead updates evidence in the original brief; the Integration Coordinator maintains this roll-up.
@@ -78,13 +78,15 @@ No JH-UI-001 item is SOLVED or DEFERRED. A source file, code commit, documentati
 
 ## Current CI evidence
 
-- Exact audited HEAD: QA baseline run [#46952306728](https://github.com/ilyaminineli/jihanki-site/actions/runs/46952306728), push event, 2 December 2026: **120 tests; 118 passed; 2 failed**.
-- Failure 1: tests/game-action-bank-handoff.test.mjs, dialog test expects an obsolete static object-literal map. Host handles Pocket details dynamically and per selected object; QA must test actual public API/ID behavior.
-- Failure 2: tests/game-integration.test.mjs still expects 3 of 3 traces and older quest mechanics, while current world/design require five live conditions.
-- Exact-head Archive/Chromium run: none found.
-- Earlier archive/browser run #46949251942 on ee15f900 (not current HEAD) failed at validator syntax and Pocket accessible-name/relationship-load browser checks. Current source contains corresponding validator escaping, script order and dialog-name changes, but a fresh exact-head run remains required.
+- Exact source HEAD: bb21e5158e33f28f83572d6c128c5c1b3d3e3379 (Update archive.js); this owner contribution changes five existing archive descriptions only.
+- QA baseline #46956603664: **120 tests; 118 passed; 2 failed**.
+- Failure 1: tests/game-action-bank-handoff.test.mjs expects an obsolete static dialog-map shape; the host opens selected Pocket details separately and uses per-object identity.
+- Failure 2: tests/game-integration.test.mjs expects three-step progression; current design/runtime require five live conditions.
+- Archive #46956603734: syntax, sitemap, SEO and game-world validation passed; generated offline-shell check failed with “Offline shell manifest is incomplete or stale”. Interface hierarchy/geometry, archive relationships/local assets and media-manifest checks were skipped. Run node scripts/build-service-worker-shell.mjs --write, inspect the generated change, then rerun --check and the full workflow.
+- Chromium job in #46956603734 passed at 1440×960 and 390×844; zero axe violations across 12 scans, no horizontal overflow/page errors/failed local requests, desktop Tab/focus sequence, mobile taps for exercised controls, Pocket-dialog focus return, HOME and save-preserving re-entry. Artifact jihanki-browser-qa-1626 contains screenshots and accessibility data. Axe had 14 incomplete checks, which require human review.
+- No physical-device, screen-reader, actual speaker-output or unfamiliar-player test is recorded.
 
-Do not use the failed legacy assertions to revert the five-condition quest or the public adapter.
+Do not use failed legacy assertions to revert the five-condition quest or public machine-dialog adapter.
 
 ## Git discipline
 

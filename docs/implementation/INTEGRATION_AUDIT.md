@@ -3,21 +3,21 @@
 **Audit date:** 2 December 2026  
 **Repository:** [ilyaminineli/jihanki-site](https://github.com/ilyaminineli/jihanki-site)  
 **Locked branch:** game-design  
-**Audited HEAD:** 32837b51dbbafa59faa930761f633c4535b9f19f  
+**Audited HEAD:** bb21e5158e33f28f83572d6c128c5c1b3d3e3379  
 **Main HEAD at comparison:** 2c008acb2471800258e2e8f1457eee942d4ea558  
-**Branch relationship:** diverged; 69 commits ahead / 1 behind main; merge base 5d64209d25bf7cdb5f9f995f7e462d03627883ba  
+**Branch relationship:** diverged; 71 commits ahead / 1 behind main; merge base 5d64209d25bf7cdb5f9f995f7e462d03627883ba  
 **PR #18:** closed, draft flag retained, unmerged; it points from docs/art-game-direction-and-milestones, not from game-design  
 **Canonical application:** index.html
 
 ## 1. Executive finding
 
-The specialist work has substantially converged on the original JIHANKI cabinet. The runtime is not a separate game website: the original vending-machine artwork, CRT, eight archive selectors, COIN, HOME, MEMORY / PICK UP and the existing machine-owned artifact window remain the player-facing application. The two authored game scenes render in the existing CRT. The old game.html endpoint is a redirect to index.html.
+The specialist work has substantially converged on the original JIHANKI cabinet. Since the first integration audit commit, the project owner added commit bb21e5158e33f28f83572d6c128c5c1b3d3e3379 (Update archive.js), changing descriptions for five existing sound/archive entries only. No game runtime, UI or architecture files changed in that contribution. The latest QA and Archive workflows therefore exercise this newer source HEAD. The runtime is not a separate game website: the original vending-machine artwork, CRT, eight archive selectors, COIN, HOME, MEMORY / PICK UP and the existing machine-owned artifact window remain the player-facing application. The two authored game scenes render in the existing CRT. The old game.html endpoint is a redirect to index.html.
 
 The important integration boundary is now present in source: Systems exposes a public machine-owned openGameDialog / closeGameDialog adapter over the existing artifact window, and the cabinet host consumes it for long-form Pocket, Notebook and Save / Status content. The previous registry claim that the adapter was missing is stale and corrected in the canonical registry and board by this audit.
 
 The current game loop is materially more specific than the earlier three-step prototype. The optional Three Marks investigation now validates five live conditions, including a seated Carbon Slip and an active cooling relay at comparison time. The written Listen interaction is recorded separately from whether audible output was heard.
 
-**Release verdict: NOT READY FOR OWNER TESTING.** The exact current-head QA workflow is red: 120 tests, 118 passed and 2 failed. Both failures are stale test contracts, but the failing suite is still a failed gate. No archive-integrity workflow or real-browser run has reported on the audited HEAD. Specialist handoffs also need refreshes to agree with the current runtime. This is a source-and-remote-CI audit, not a claim that the site was manually launched or tested on a local working tree.
+**Release verdict: NOT READY FOR OWNER TESTING.** The latest workflows ran on exact source HEAD bb21e5158e33f28f83572d6c128c5c1b3d3e3379. Chromium passed desktop 1440×960 and mobile 390×844; the QA suite remains red at 118/120, and the Archive/reference-integrity job still fails the generated offline-shell freshness check. The branch is 71 commits ahead and 1 behind main. Specialist handoffs and owner acceptance remain open. This audit uses remote source, CI logs and browser artifacts; no local checkout or physical device was tested.
 
 ## 2. Audit method and evidence limits
 
@@ -25,7 +25,7 @@ The owner-correction index was read first. It lists one active brief relevant to
 
 The following were inspected on game-design: the integration contract, art-game direction, design bible, Cabinet Forecourt design, milestones, delegation guide, Work Board, Feature Registry, specialist handoffs, current integration guide, relevant implementation files, machine CSS, layout measurements, service-worker generator, validators, regression tests, workflow definitions, Actions runs and logs.
 
-The remote GitHub branch snapshot was used. No local repository checkout was available, so no local git status, unstaged-change, or local test-run claim is made. No merge, deployment, branch creation, rebase, reset, force-push or write to main was performed. No specialist-owned handoff was edited. No real physical device, screen reader or audible playback session was performed.
+The remote GitHub branch snapshot and GitHub Actions artifacts were inspected. No local repository checkout was available, so no local git status, unstaged-change, or local test-run claim is made. The Chromium workflow used Playwright desktop/mobile emulation; it is not a physical-device or screen-reader test. No audible playback session was performed. No merge, deployment, branch creation, rebase, reset, force-push or write to main was performed. No specialist-owned handoff was edited.
 
 ## 3. Owner-correction authority and status
 
@@ -81,7 +81,7 @@ This is a source-backed inventory of the player-facing scope and its integration
 
 ### Supporting archive integration
 
-Themed relationship definitions are separated into record links, place links and trails, loaded before the public relationship API. A curated Satyam 1 trace references photo-127, the 3 August 2026 visit chapter and photo-173; it awards the defined field-pass only after all three records have been encountered. This is archive relationship/memory infrastructure, not an additional game scene or an independent application. The source and test are [relationships.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/relationships.js), [record-links.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/data/relationships/record-links.js), [place-links.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/data/relationships/place-links.js), [trails.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/data/relationships/trails.js), [memory-traces.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/memory-traces.js) and [satyam-trace-source.test.mjs](https://github.com/ilyaminineli/jihanki-site/blob/game-design/tests/satyam-trace-source.test.mjs). Do not claim a browser playthrough of this feature from source inspection alone.
+Themed relationship definitions are separated into record links, place links and trails, loaded before the public relationship API. A curated Satyam 1 trace references photo-127, the 3 August 2026 visit chapter and photo-173; it awards the defined field-pass only after all three records have been encountered. The current Archive workflow did not reach the relationship/local-asset validator because the generated shell check failed first; this remains source-inspected, not archive-validator-verified on the current HEAD. This is archive relationship/memory infrastructure, not an additional game scene or an independent application. The source and test are [relationships.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/relationships.js), [record-links.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/data/relationships/record-links.js), [place-links.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/data/relationships/place-links.js), [trails.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/data/relationships/trails.js), [memory-traces.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/memory-traces.js) and [satyam-trace-source.test.mjs](https://github.com/ilyaminineli/jihanki-site/blob/game-design/tests/satyam-trace-source.test.mjs). Do not claim a browser playthrough of this feature from source inspection alone.
 
 ## 6. Physical interface audit
 
@@ -112,7 +112,7 @@ Coordinates below are on the 904 × 1656 machine artboard. Production CSS, not t
 | Shared machine window | #artifact / #artifact-content | Centered overlay; responsive width with standard/wide mode. | role=dialog, aria-modal=true, dynamic visible heading label in machine.js; close button and wide-view control. | Public game adapter reuses it; C4 interaction and screen-reader verification pending. |
 | Machine announcer | #machine-announcer | Screen-reader-only status node. | role=status, aria-live=polite, aria-atomic=true. | Host announcements; browser/AT behavior pending. |
 
-The eight game-action controls are not eight archive selectors. Their round SVG pictograms are intentionally not accompanied by visible microtext. The runtime updates accessible names/title for the current scene. CSS supplies focus-visible styling and a reduced-motion branch; these source declarations are not proof of usable focus order, touch targets or spoken names at real device sizes.
+The eight game-action controls are not eight archive selectors. Their round SVG pictograms are intentionally not accompanied by visible microtext. The runtime updates accessible names/title for the current scene. Exact-head Chromium run #46956603734 found all eight controls named in both viewports, verified desktop Tab order and visible focus across the bank, exercised touch activation in mobile emulation, and confirmed that HOME hides/aria-hides/disables the bank. Each control measured 36.38×34.92 CSS px at desktop 1440×960 and 27.07×25.99 px at mobile 390×844; both passed the browser script's 24 px threshold. The mobile controls are still compact and need physical-touch, icon-recognition and screen-reader review.
 
 ## 7. Game loop, state ownership and persistence
 
@@ -148,7 +148,7 @@ The shared js/audio.js module owns playback, mute state, one-shots and sequence 
 
 The mute implementation tracks active one-shots and prevents a queued pickup sequence from continuing after mute. Actual speaker/device output, mute transition, ambient profile changes, and any in-flight one-shot tail still need a real browser/audio-device test.
 
-Service-worker source has evolved beyond manual cache clearing. scripts/build-service-worker-shell.mjs discovers local index.html script/style dependencies, CSS asset URLs, core game/archive data and referenced local audio; it creates a sorted manifest and derives a content-based version. sw.js imports sw-shell.js, precaches the shell, uses a versioned runtime cache and bounds it to 40 entries / 48 MiB with per-resource limits. Older namespaced caches are deleted during activation; videos and Range requests are excluded from runtime caching. This makes shell invalidation automatic on a correctly regenerated manifest and bounds runtime growth. It does not provide a visible in-site manual cache-management panel. Confirm generator --check and the actual service-worker lifecycle in browser QA.
+Service-worker source has evolved beyond manual cache clearing. scripts/build-service-worker-shell.mjs discovers local index.html script/style dependencies, CSS asset URLs, core game/archive data and referenced local audio; it creates a sorted manifest and derives a content-based version. sw.js imports sw-shell.js, precaches the shell, uses a versioned runtime cache and bounds it to 40 entries / 48 MiB with per-resource limits. Older namespaced caches are deleted during activation; videos and Range requests are excluded from runtime caching. This makes shell invalidation automatic only when the generated manifest is kept current and bounds runtime growth. It does not provide a visible in-site manual cache-management panel. Exact-head Archive workflow #46956603734 failed scripts/build-service-worker-shell.mjs --check with the message: Offline shell manifest is incomplete or stale. The check did not identify the individual stale dependency. Interface geometry, archive/relationship/local-asset validation and media-manifest validation were skipped. Regenerate sw-shell.js with node scripts/build-service-worker-shell.mjs --write, inspect the generated diff, then rerun --check and the full Archive workflow. The Chromium script does not test the service-worker update lifecycle.
 
 ## 9. Contradictions and reconciliation decisions
 
@@ -176,13 +176,32 @@ The two failures are:
 
 Neither failure is evidence that the current runtime should be reverted to three quest conditions or that the dynamic Pocket dialog should be removed. They are nevertheless current CI failures and must be corrected by the QA owner before the integration gate can turn green.
 
-### Previous, non-current-head workflow evidence
+### Exact-current-head QA and Archive / Chromium evidence
 
-The latest archive/browser workflow visible at audit time is [run #46949251942](https://github.com/ilyaminineli/jihanki-site/actions/runs/46949251942) on earlier HEAD ee15f90051d858df40ad2ca59a06346ced6c5c3a. The archive-integrity job failed at JavaScript syntax checking in scripts/validate-interface.mjs because of an invalid regular-expression delimiter. That expression is correctly escaped in the current source, but the fix has not been proven by an archive workflow on the audited HEAD. The earlier job stopped before archive and media-manifest validation, so those stages are not verified.
+**Source tested:** bb21e5158e33f28f83572d6c128c5c1b3d3e3379 (Update archive.js, 2 December 2026). The only source change after the first integration commit is five description edits in data/archive.js; the game runtime and UI remain unchanged.
 
-The Chromium job in that same earlier run failed on both desktop and mobile emulation with a Pocket-dialog accessible-name mismatch and console errors that the relationship definitions had not loaded before js/relationships.js. The current index script order places record-links.js, place-links.js and trails.js before relationships.js, and current tests assert the machine dialog receives an accessible name from its visible heading. This source/test evidence suggests corrective changes were made after that run; it is not a substitute for a new exact-head Chromium result.
+**QA baseline:** [run #46956603664](https://github.com/ilyaminineli/jihanki-site/actions/runs/46956603664) failed with **120 tests, 118 passed and 2 failed**. The failures are the same stale expectations observed on the previous tested source:
+- tests/game-action-bank-handoff.test.mjs expects one static dialogs map for three panels. The host resolves selected Pocket-object details separately using a per-object dialog ID; Notebook history and Save Tools use their own stable entries. QA should test public API behavior, object identity and focus restoration rather than obsolete object-literal shape.
+- tests/game-integration.test.mjs expects a three-mark display/progression. Current world/design require five live conditions. The test uses a legacy fake-browser harness, not the active canonical index.html / cabinet host.
 
-No archive/reference integrity workflow, real-browser/axe workflow, physical-device run, screen-reader check or audible-playback check was found on exact HEAD 32837b5. A successful old run on a different commit must not be presented as current acceptance.
+**Archive workflow:** [run #46956603734](https://github.com/ilyaminineli/jihanki-site/actions/runs/46956603734) failed in its Archive/reference-integrity job. JavaScript syntax, sitemap, SEO and Cabinet Forecourt world/game-core validation passed. The full legacy regression diagnostic reports the same 118/120 result. The generated offline-shell step then failed with the message "Offline shell manifest is incomplete or stale" and advised running node scripts/build-service-worker-shell.mjs --write. Interface hierarchy/geometry, archive relationships/local assets and media-manifest validation were skipped. The log does not identify a specific stale path.
+
+**Chromium job within that workflow:** passed on desktop **1440×960** and mobile **390×844**. Artifact jihanki-browser-qa-1626 contains report.json, 12 axe reports and screenshots. The report records:
+- **0 axe violations** across all 12 scans (cabinet home, Forecourt, Pocket panel, Pocket details dialog, Return Channel and Aokigahara in each viewport); there are 14 axe-incomplete checks across those scans, so human review remains necessary.
+- No horizontal overflow, page errors or failed local requests in either viewport.
+- All eight action controls have accessible names; desktop Tab navigation reaches all eight with visible 2 px focus outlines. The mobile emulation taps the exercised controls, but deliberately does not run the keyboard Tab sequence.
+- Action-control bounds of **36.38×34.92 CSS px desktop** and **27.07×25.99 CSS px mobile**. They pass the script's 24 px minimum; comfortable real-device use and visual recognition remain unverified.
+- Pocket-details dialog axe scans pass and close returns focus to the initiating control.
+- HOME exits to ordinary machine home, hides/aria-hides/disables the action bank, and reload → PHOTO → photo-02 → FOLLOW RETURN TRACE re-entry preserves the collected Carbon Slip.
+- Screenshots cover home, PHOTO category, Forecourt, Pocket, Pocket details dialog, Return Channel and re-entry.
+
+This is browser automation/emulation, not physical-device, screen-reader, actual audio-output or unfamiliar-player acceptance. Axe-incomplete checks require manual review. The test does not exercise pending-transaction/maintenance rejection, Notebook history or Save Tools dialogs, or full screen-reader interaction. Do not mark any JH-UI-001 item solved on this basis alone.
+
+### Earlier, superseded workflow evidence
+
+Earlier run #46949251942 on ee15f900 failed at validator regular-expression syntax and found Pocket accessible-name / relationship script-order browser errors. Current source syntax passes, and the exact-current-head Chromium job passed the tested dialog and relationship-dependent flows. Those earlier failures are historical, not current Chromium failures.
+
+No physical-device run, screen-reader check, audible-playback check or owner playtest was found. No local checkout/test execution is claimed.
 
 ## 11. Specialist reconciliation and handoff status
 
@@ -201,9 +220,9 @@ Historical specialist reports are evidence of prior decisions, not current execu
 
 ## 12. Priorities and release gates
 
-1. **QA Engineer — release-blocking:** update the two failing exact-head test contracts. Replace obsolete three-condition assertions and ensure the production five-condition quest and active cabinet-host flow are covered. Replace the brittle dialog-map source-shape assertion with behavior/API-level coverage. Run exact-head QA again.
-2. **QA Engineer — release-blocking:** run the archive/reference integrity workflow on the resulting branch head, including syntax, generated shell --check, interface geometry, archive relationships, media manifest and full legacy diagnostic. Record all steps, including skipped/failed stages.
-3. **Web Developer + QA Engineer — JH-UI-001 C1–C4:** run actual desktop and representative mobile portrait/landscape Chromium, capture screenshots and axe reports; inspect all 16 action-bank mappings across both scenes, selector controls, touch targets, focus, Escape/Tab, HOME, Back to Trace, artifact open/close, save-panel refresh, pending transaction, maintenance and reload/re-entry.
+1. **QA Engineer — release-blocking:** replace the two stale test contracts and cover the production five-condition quest plus the public machine-dialog behavior. Rerun the full suite; do not revert runtime behavior to satisfy legacy fixture assumptions.
+2. **Web/Systems owner + QA Engineer — release-blocking:** regenerate the offline shell using node scripts/build-service-worker-shell.mjs --write, review sw-shell.js, then run --check and the complete Archive workflow. The current-head run skipped interface hierarchy/geometry, archive relationships/local assets and media manifest after the shell check failed.
+3. **Web Developer + QA Engineer — JH-UI-001 C1–C4:** retain the successful exact-head Chromium coverage and extend it to all scene/button mappings, BACK TO TRACE, pending transaction/maintenance guards, Notebook history and Save Tools dialogs, focus trap/Tab/Escape, desktop/mobile portrait/landscape, and screen-reader/manual review. Review the compact mobile button size on real touch hardware.
 4. **Systems Engineer + QA Engineer — C4:** verify public machine adapter contract, active view preservation, focus return, accessible name/heading, focus trap and audio suppression; confirm the game host never calls private openSystemPanel().
 5. **Sound Designer + owner — JH-FTR-016:** audition machine cues, scene profiles and mute on actual output; record browser/device and one-shot-tail disposition.
 6. **Project owner — JH-OWN-001:** decide include or defer Field Impression for the frozen slice. No agent should infer this approval.
@@ -211,6 +230,6 @@ Historical specialist reports are evidence of prior decisions, not current execu
 
 ## 13. Git and release boundary
 
-All writes from this integration pass are limited to coordinator-owned documentation on game-design. The branch is 69 commits ahead and one behind main; it is diverged and needs an explicit future comparison before any merge decision. PR #18 is closed, draft and unmerged, and has a different head branch. No PR was reopened or retargeted. No merge or deployment was performed.
+All writes from this integration pass are limited to coordinator-owned documentation on game-design. The branch is 71 commits ahead and one behind main; it is diverged and needs an explicit future comparison before any merge decision. PR #18 is closed, draft and unmerged, and has a different head branch. No PR was reopened or retargeted. No merge or deployment was performed.
 
 **Final recommendation: NOT READY FOR OWNER TESTING.** The cabinet-hosted integration exists, but the current exact-head QA suite is red, archive/browser acceptance on that HEAD is absent, specialist handoffs are stale and JH-UI-001 remains IN_PROGRESS/BLOCKED.
