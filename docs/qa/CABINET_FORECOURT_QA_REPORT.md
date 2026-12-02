@@ -40,7 +40,7 @@ Pocket details now examine one selected object at a time. The machine-owned dial
 
 Tests and validators were updated, but **no fresh GitHub Actions run or browser/device/assistive-technology test had been returned for implementation HEAD `e9c6d7a0419ef181c54c39e9a1d2757d8597141d` when this note was written**. The Actions results, contrast finding, screenshots and source claims in the following report sections are historical evidence for earlier tested commits, not evidence for this reworked source. Re-run the full Node suite, game/schema/archive/interface validation and desktop/mobile browser axe flow at one exact HEAD before changing any QA status. Physical handset, screen reader, audible playback and unfamiliar-player acceptance remain separate manual gates.
 
-## Final stabilization verification — current integrated source snapshot## Final stabilization verification — current integrated source snapshot
+## Historical stabilization verification — source snapshot superseded by the current M2 verification above
 
 ### 1. Repository and ownership
 

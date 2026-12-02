@@ -4,7 +4,8 @@
 **Board owner:** Integration Coordinator. Specialists refresh their own handoffs; they do not edit this board or Feature Registry.  
 **Locked shared branch:** game-design only  
 **Audited runtime HEAD:** a73e51100bc29dc9e071e24ec30618351299b7f2
-**Current documentation HEAD:** 163f4e68c46b74e25c50d6c558ad03d64a3de255
+**Supporting QA/design handoff commit:** 163f4e68c46b74e25c50d6c558ad03d64a3de255
+**Work Board snapshot commit:** 17f9e804e753fd26bafafe1d2056aa2a180c32e8
 **Main HEAD at comparison:** 2c008acb2471800258e2e8f1457eee942d4ea558
 **Branch comparison:** diverged; audited source snapshot 114 ahead / 1 behind, merge base 5d64209d25bf7cdb5f9f995f7e462d03627883ba
 **PR #18:** closed; draft flag retained; unmerged; head is docs/art-game-direction-and-milestones, not game-design  
