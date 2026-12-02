@@ -94,7 +94,7 @@ The cabinet is one persistent application. CRT contents change without replacing
 | ------------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Ordinary machine home                             | Existing JIHANKI home/archive screen                  | Original archive selectors, COIN, HOME, pickup, receipts, collections and service behaviour.                                                                                                       |
 | Cabinet Forecourt                                 | Forecourt Signal / surface trace                      | Game hotspots and game-local Status, Pocket and Notebook panels appear inside the CRT. Original physical selectors continue to open archive categories.                                            |
-| Return Channel                                    | Internal service diagram / operation view             | In-CRT hotspots inspect the relay, listen to the pipe, seat the slip, operate the optional relay, compare and wait. Physical selectors continue archive navigation. MEMORY / PICK UP opens Pocket. |
+| Return Channel                                    | Internal service diagram / operation view             | In-CRT hotspots inspect the relay, listen to the pipe, seat the slip, operate the relay, compare and wait. Seating the slip and activating the relay are required to complete the optional investigation. Physical selectors continue archive navigation. MEMORY / PICK UP opens Pocket. |
 | Archive category opened during game mode          | Existing archive category content inside the same CRT | Original machine selector handler opens the category. The host adds BACK TO TRACE to restore the previous game scene.                                                                              |
 | Canonical archive record opened from a game scene | Existing record viewer/media in the same CRT          | The record remains canonical; FOLLOW RETURN TRACE or BACK TO TRACE restores the saved game display.                                                                                                |
 | Game Pocket                                       | Game-local inventory panel inside the CRT             | Shows game objects; it does not replace the canonical archive collection.                                                                                                                          |
@@ -148,8 +148,8 @@ The layout file gives positions but no labels or gameplay semantics. The followi
 | ------------- | ----------------------------------------------------- | ------------------------------------------------ |
 | `button_1`    | **FACE** — inspect `cabinet-face`                     | **RELAY** — inspect `relay-plate`                |
 | `button_2`    | **PHOTO** — open canonical `photo-02` via `photo-two` | **PIPE** — select LISTEN at `return-pipe`        |
-| `button_3`    | **LISTEN** — select `forecourt-hum`                   | **USE SLIP** — use `slip-slot` (optional)        |
-| `button_4`    | **SEAM** — enter Return Channel via `service-seam`    | **COOLING** — toggle `cooling-switch` (optional) |
+| `button_3`    | **LISTEN** — select `forecourt-hum`                   | **USE SLIP** — use `slip-slot`        |
+| `button_4`    | **SEAM** — enter Return Channel via `service-seam`    | **COOLING** — toggle `cooling-switch` |
 | `button_5`    | **WAIT** — pause via `forecourt-wait`                 | **COMPARE** — invoke `three-cut-marks`           |
 | `button_6`    | **STATUS** — open the game-local Status panel         | **WAIT** — pause via `channel-wait`              |
 | `button_7`    | **POCKET** — open game inventory                      | **POCKET** — open game inventory                 |
@@ -278,11 +278,11 @@ The `position.x` and `position.y` values in `data/game/world.json` are percentag
 | Forecourt / `forecourt-hum`        | Optional Listen interaction             | Records the Listen action; written response remains available.                      |
 | Forecourt / `service-seam`         | Enter internal return path              | Changes CRT scene to `machine-interior`.                                            |
 | Forecourt / `forecourt-wait`       | Pause                                   | No timer, random event or hidden expiry.                                            |
-| Return Channel / `relay-plate`     | Inspect three marks                     | Satisfies one optional discovery condition.                                         |
-| Return Channel / `return-pipe`     | Listen to written pulse clue            | Satisfies one optional condition when Listen is selected; playback is not required. |
-| Return Channel / `slip-slot`       | Seat Carbon Slip beside marks           | Sets `carbon-slip-seated`; optional.                                                |
-| Return Channel / `cooling-switch`  | Operate cooling relay                   | Toggles `cooling-relay-on`; optional.                                               |
-| Return Channel / `three-cut-marks` | Compare the three traces                | Completes the optional discovery when all three conditions are met.                 |
+| Return Channel / `relay-plate`     | Inspect three marks                     | Satisfies one of the required discovery conditions.                                         |
+| Return Channel / `return-pipe`     | Listen to written pulse clue            | Satisfies one required condition when Listen is selected; playback is not required. |
+| Return Channel / `slip-slot`       | Seat Carbon Slip beside marks           | Sets `carbon-slip-seated`; required for comparison.                                                |
+| Return Channel / `cooling-switch`  | Operate cooling relay                   | Toggles `cooling-relay-on`; relay must be active at comparison time.                                               |
+| Return Channel / `three-cut-marks` | Compare the three traces                | Rechecks all five live conditions and completes the optional discovery only when the mechanism is correctly configured.                 |
 | Return Channel / `channel-return`  | Return to Forecourt                     | Local CRT transition; progress is preserved.                                        |
 | Return Channel / `channel-wait`    | Pause by pipe                           | No timer or timed gate.                                                             |
 
@@ -293,19 +293,21 @@ The `position.x` and `position.y` values in `data/game/world.json` are percentag
 - **Availability:** optional / discoverable after entering the Return Channel
 - **Confirmation action:** the in-CRT COMPARE hotspot / `three-cut-marks`
 
-The existing quest retains three deterministic completion conditions:
+The quest remains optional and discoverable, but completing it now requires a causal mechanism state rather than a three-item checklist. Its five deterministic conditions are:
 
 1. Retrieve `obj-carbon-slip` using the physical MEMORY / PICK UP control.
 2. Inspect `relay-plate`.
-3. Select LISTEN at `return-pipe`.
+3. Select LISTEN at `return-pipe` to read its written three-pulse / pause clue.
+4. Seat the Carbon Slip at `slip-slot`, setting `carbon-slip-seated`.
+5. Have the cooling relay actively vibrating (`cooling-relay-on` is true) at the moment COMPARE is activated.
 
-The engine records the third condition as the accepted Listen interaction (`sound-heard`), not proof that the visitor physically heard a cue. The written response describes three soft pulses and a pause. Muted audio, absent speakers, blocked playback or volume level cannot prevent progression.
+The engine records the third condition as the accepted Listen interaction (`sound-heard`), not proof that the visitor physically heard a cue. Written and visual feedback are authoritative. Muted audio, absent speakers, blocked playback or volume level cannot prevent progression.
 
-COMPARE is non-punitive. Before all conditions are met it gives a practical hint; it does not consume the slip, lock the screen or create a fail state. After completion it reports that the pattern is already recorded and does not duplicate the reward.
+COMPARE is non-punitive and reversible. Before all five conditions are met it gives contextual guidance; it does not consume the slip, lock the screen or create a fail state. The comparison rechecks the current relay flag at activation time. Switching the relay off after the interface reports readiness invalidates the comparison until the visitor operates it again. The reward and discovery notebook entry are granted once; repeating a completed comparison does not duplicate them.
 
-Seating the paper at `slip-slot`, operating the cooling relay, waiting and ambient playback remain optional. No timer, rapid clicking, random chance, coin insertion or external clock affects the quest.
+Seating the paper and operating the cooling relay are required to complete this optional investigation. Waiting and ambient playback remain optional. No timer, rapid clicking, random chance, coin insertion or external clock affects the quest.
 
-The object supplies a physical pattern; the relay gives it a second reference; the pipe response adds a readable rhythm. Their comparison is a small act of personal archaeology inside the authored machine-space. It is not a claim about the construction of the real photographed machine.
+The slip gives the player a physical reference; the plate gives it a second reference; the pipe provides a written rhythm; the relay's active state makes the comparison operational. The player has to configure and observe a mechanism, not merely visit three hotspots. This remains fictional and is not a claim about the construction of the real photographed machine.
 
 ## 9. Objects, notebook and truth layers
 
@@ -434,7 +436,7 @@ Carbon Slip retrieval may play the existing `takeOff` + `pickupClose` sequence o
 - [x] Physical HOME exits game mode to ordinary JIHANKI home via `JIHANKI_MACHINE.exitGameMode()`; game save is preserved. BACK TO TRACE remains the local in-mode return.
 - [x] MEMORY / PICK UP retrieves the Carbon Slip only when pending, opens Pocket in Return Channel, and respects archive transaction/maintenance priority.
 - [x] Documentary, fictional and interpretive material remain distinct.
-- [x] The optional Three Marks quest retains its three deterministic conditions and written Listen equivalent.
+- [x] The optional Three Marks investigation requires five conditions, including a seated slip and the cooling relay active at comparison time; switching the relay off invalidates readiness, and the written Listen clue remains sufficient without audio playback.
 - [x] The Field Notebook and game reward remain separate from purchase receipts and canonical archive collections.
 - [x] The supplied layout geometry and responsive scale contract are documented.
 - [x] The eight additional game-action buttons have a complete Forecourt/Return Channel mapping separate from archive selectors.
@@ -450,7 +452,7 @@ Carbon Slip retrieval may play the existing `takeOff` + `pickupClose` sequence o
 
 **Design handoff:** This document defines the player experience and content contract. It does not certify browser/device acceptance or an unfamiliar-player session.
 
-### Current integrated verification snapshot — 2 December 2026
+### Historical integrated verification snapshot — 2 December 2026 (before the P0 mechanism rework)
 
 The active authored payload is the consolidated `data/game/world.json`. The live payload and the Game Designer specification reconcile as follows:
 
@@ -487,6 +489,21 @@ The original JH-UI-001 ledger remains authoritative: **C1 IN_PROGRESS, C2 IN_PRO
 
 The current owner-level HOME lifecycle, action-bank pictogram, CRT visual-system and window-reuse requirements are recorded in [JH-UI-001](../implementation/owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md). They supersede any earlier wording in this document. The current owner ledger remains **C1 IN_PROGRESS, C2 IN_PROGRESS, C3 IN_PROGRESS, C4 IN_PROGRESS and C5 BLOCKED**; no item is SOLVED or DEFERRED. The latest completed QA baseline on parent HEAD `fcdb90e986b4737436bf5eb2641a2175bb94c63f`, run `46916064134`, reports **112 tests, 110 passed, 0 failed and 2 tracked TODO** (Web arrow-key hotspot navigation and the Systems/integration engine-factory API); focused game tests pass 14/14. Archive/reference workflow `46916064111` fails on `Media checksum mismatch: media/video/README.txt`; its diagnostic suite reports 110 passed, 0 failed and 2 TODO. The desktop/mobile Chromium job in that same workflow fails on the serious Pocket-dialog contrast issue described above. A further archive/browser retest on current HEAD `e41deb51a5a7d2bfa2e0d2dfaba120c2fb349040` (run `46916217594`) is in progress. The browser flow verified the central contextual entry, both scene states, action-bank visibility/names, Carbon Slip pickup, Pocket details close/focus return, HOME and save-preserving re-entry, but it does not constitute full physical-device, screen-reader, keyboard or audio acceptance. C1–C4 therefore remain IN_PROGRESS and C5 remains BLOCKED. Field Impression is implemented as game-local interpretive state, but JH-DES-002 remains blocked on the project owner's JH-OWN-001 include/defer decision. This design refresh does not solve any UI correction.
 
+### Owner-approved P0 gameplay update — 2 December 2026
+
+This section supersedes the Three Marks condition count and optional-operation wording in the historical snapshot above.
+
+- `data/game/world.json` now defines five required comparison conditions: Carbon Slip collected, relay plate inspected, pipe Listen interaction recorded, slip seated, cooling relay active.
+- The active game engine rechecks all five conditions at comparison time. A relay switched off after readiness blocks completion until it is switched on again.
+- The CRT now shows the current slip, plate, pipe and relay states and gives contextual guidance for missing steps.
+- The quest remains optional/discoverable; its internal slip-seating and relay operations are no longer optional if a visitor chooses to complete it.
+- Pocket examination is per object. The existing machine window's accessible name follows its visible heading. Game dialog content has its own `css/game-dialog.css` owner; the shared window remains in `css/artifact.css`.
+- Relationship definitions are now stored separately by record, place and trail theme while `JIHANKI_RELATIONSHIPS` remains the stable query API.
+- Responsive artboard scaling has been extracted from `machine.js` into `js/machine-layout.js`. The remaining stateful machine coordinator extractions are planned, not yet performed.
+- Service-worker shell dependencies are generated and content-fingerprinted; the bounded runtime cache uses the same release namespace.
+
+**Verification boundary:** automated regression assertions and validator rules were added/updated with these changes, but no fresh GitHub Actions run has been returned for the current branch HEAD, and no real browser/device, assistive-technology, physical cabinet or unfamiliar-player acceptance has been completed on this reworked source. Do not treat the historical QA results above as evidence for the new mechanic.
+
 ## 14. Role of Cabinet Forecourt in the integrated art game
 
 Cabinet Forecourt is the first authored investigation in JIHANKI's one continuous art-game experience. It is not a separate game product, an optional app attached to the archive or a destination that visitors reach after leaving the machine.
@@ -504,7 +521,7 @@ Its purpose is to demonstrate how an actual archive encounter can deepen into ex
 
 The vertical slice should prove that the game uses the archive rather than merely linking to it. At minimum, it should connect one actual source record, one evidence-aware relationship, one machine interaction, one discovered game object, one receipt or trace, and one visitor-visible consequence.
 
-**Current slice evidence:** canonical photo-02 is the documentary anchor. The existing archive relationship engine resolves inbound metadata.related edges from photo-107, photo-113 and photo-131 to photo-02 as typed related-record connections, and the normal record viewer renders them as related-record cards. The descriptions support a recurring vending-machine image thread: photo-113 recalls similar illuminated machines in the first-night SAIKONEON photographs; photo-131 extends the imagery from forest roads to an anonymous roadside canopy; photo-107 records a remembered vending-machine purchase. These are thematic/source-described relationships, not evidence that the photographs depict one physical machine or the same location. The visitor's trace route remains PHOTO → photo-02 → FOLLOW RETURN TRACE inside the original machine. Physical MEMORY / PICK UP retrieves the fictional Carbon Slip; the optional three-condition quest can add the fictional Return-Channel Rubbing to the game Pocket/Field Notebook. Neither game object is a canonical archive record. The in-machine FOLLOW RETURN TRACE route is a contextual trace path, not a claim that a separate curated Memory Trace entity is registered for this slice; the existing Satyam 1 Memory Trace refers to different source IDs and remains outside this encounter.
+**Current slice evidence:** canonical photo-02 is the documentary anchor. The existing archive relationship engine resolves inbound metadata.related edges from photo-107, photo-113 and photo-131 to photo-02 as typed related-record connections, and the normal record viewer renders them as related-record cards. The descriptions support a recurring vending-machine image thread: photo-113 recalls similar illuminated machines in the first-night SAIKONEON photographs; photo-131 extends the imagery from forest roads to an anonymous roadside canopy; photo-107 records a remembered vending-machine purchase. These are thematic/source-described relationships, not evidence that the photographs depict one physical machine or the same location. The visitor's trace route remains PHOTO → photo-02 → FOLLOW RETURN TRACE inside the original machine. Physical MEMORY / PICK UP retrieves the fictional Carbon Slip; the optional five-condition mechanism investigation can add the fictional Return-Channel Rubbing to the game Pocket/Field Notebook. Neither game object is a canonical archive record. The in-machine FOLLOW RETURN TRACE route is a contextual trace path, not a claim that a separate curated Memory Trace entity is registered for this slice; the existing Satyam 1 Memory Trace refers to different source IDs and remains outside this encounter.
 
 All text and content follow the five rules in the Art Game Design Bible and Development Milestones: show material before interpreting it; distinguish documentary, recollection, interpretation and fiction; reserve machine voice for machine communication; make connections concrete; reward attention rather than completionism.
 

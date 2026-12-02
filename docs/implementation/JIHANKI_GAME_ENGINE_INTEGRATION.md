@@ -116,9 +116,9 @@ All engine-bound mappings reuse existing authored scene hotspots. No new conditi
 - PHOTO is the canonical archive-record action for photo-02; the host must open the existing archive record viewer after the engine records the action.
 - LISTEN and PIPE are listen actions; quest progress records the accepted Listen interaction and does not depend on actual audible playback.
 - SEAM is a declared scene exit.
-- USE SLIP uses the existing obj-carbon-slip on slip-slot contract and remains optional.
-- COOLING toggles the existing cooling-switch flag and remains optional.
-- COMPARE invokes the existing quest confirmation hotspot; the engine still requires its three deterministic conditions and is repeat-safe.
+- USE SLIP uses the existing obj-carbon-slip on slip-slot contract. Seating the slip is required to complete Three Marks.
+- COOLING toggles the existing cooling-switch flag. The relay must be active at the moment of comparison.
+- COMPARE invokes the existing quest confirmation hotspot; the engine requires all five authored conditions, rechecks the live relay state at activation time and is repeat-safe. Switching the relay off after readiness blocks the comparison until it is reactivated.
 - WAIT uses the existing authored wait hotspots.
 - STATUS, POCKET and NOTEBOOK are CRT panels, not engine mutations.
 
@@ -157,6 +157,12 @@ if (result.accepted) renderCrt(result.snapshot.machineDisplay, result.snapshot);
 ```
 
 This transition preserves inventory, quest progress, notebook entries, flags and visited-scene history. The Return Channel's authored channel-return hotspot remains an ordinary in-world scene exit.
+
+### Three Marks live condition contract — owner-approved P0 update
+
+The optional/discoverable quest is completed only when all five conditions are true at the COMPARE action: Carbon Slip collected, relay plate inspected, pipe Listen interaction recorded, slip seated (`carbon-slip-seated`) and cooling relay active (`cooling-relay-on`). The last two operations are mandatory for completing this quest, even though entering/attempting the optional discovery remains voluntary. The engine rechecks the live condition set at comparison time, so a relay switched off after readiness cannot still complete it. A written three-pulse / pause clue remains authoritative; `sound-heard` records the Listen interaction and does not assert audible playback.
+
+The state map and control labels in this guide describe the existing scene-specific actions, not the proposed future stable-verb control grammar. See [Gameplay Direction and Binding Decisions](../design/JIHANKI_GAMEPLAY_DIRECTION.md) for the future control-vocabulary proposal and its real-cabinet test gate.
 
 ### 6.2 Physical cabinet HOME
 
