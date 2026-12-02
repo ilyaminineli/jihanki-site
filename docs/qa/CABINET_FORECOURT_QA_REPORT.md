@@ -2,7 +2,7 @@
 
 **Date:** 2 December 2026
 **Role:** QA Engineer
-**Status:** **READY WITH KNOWN LIMITATIONS FOR OWNER TESTING** — the central integrated flow completed in desktop/mobile Chromium; the current completed regression baseline passed; one serious Pocket-dialog contrast defect and one archive checksum failure remain. Physical-device, screen-reader, audible-playback and independent owner acceptance are still pending.
+**Status:** **Historical QA evidence plus a newer unverified owner-approved rework** — the central integrated flow completed in desktop/mobile Chromium on an earlier source SHA. The newer five-condition mechanism, Pocket dialog and cache changes are not yet covered by a fresh CI/browser run. Physical-device, screen-reader, audible-playback and independent owner acceptance remain pending.
 **Repository:** `ilyaminineli/jihanki-site`
 **Locked branch:** `game-design` only
 **Latest remote HEAD inspected before this QA documentation update:** `4e34e8c546e486ab3550ce00ae74153d6a6a5c77`
@@ -13,7 +13,15 @@
 **Local checkout:** unavailable. No local `git status`, local Node execution or clean-working-tree claim is made; verification below is remote source/Actions evidence.
 **Release state:** no merge, deployment or release approval performed.
 
-## Final stabilization verification — current integrated source snapshot
+## Owner-approved gameplay change after the reported QA snapshot — 2 December 2026
+
+The current `game-design` branch contains a P0 Three Marks rework newer than every Actions/browser run documented below. The discovery remains optional to enter, but comparison now requires five conditions: Carbon Slip collected, relay plate inspected, written pipe clue acknowledged with LISTEN, Carbon Slip seated, and cooling relay active at comparison time. The runtime rechecks all conditions when COMPARE is activated; switching the relay off after readiness prevents completion until it is reactivated. A text-first CRT mechanism readout and missing-step guidance have also been added.
+
+Pocket details now examine one selected object at a time. The machine-owned dialog receives its accessible name from the current visible heading; game-dialog content has a separate stylesheet from the shared artifact shell. The previous Pocket foreground contrast token was raised, but this improvement has not yet been re-measured in a real browser or accessibility scan. Relationship definitions have been separated by theme, responsive artboard scaling has been extracted from `machine.js`, and the offline shell/runtime caches now use generated content fingerprints and bounded release-scoped namespaces.
+
+The tests and validators have been updated/added, but **no fresh GitHub Actions run or browser/device/assistive-technology test has been returned for current HEAD `644aec37fed88474c850db8d5b6b02ea841ccb2a`**. The Actions results, contrast finding, screenshots and source claims in the following report sections are historical evidence for earlier tested commits, not evidence for this reworked source. Re-run the full Node suite, game/schema/archive/interface validation and desktop/mobile browser axe flow at one exact HEAD before changing any QA status. Physical handset, screen reader, audible playback and unfamiliar-player acceptance remain separate manual gates.
+
+## Final stabilization verification — current integrated source snapshot## Final stabilization verification — current integrated source snapshot
 
 ### 1. Repository and ownership
 
@@ -335,8 +343,8 @@ The canonical app now contains eight native buttons, `#game-action-1` through `#
 | ------ | -------------------------------- | ------------------------------------- |
 | 1      | FACE — `cabinet-face`            | RELAY — `relay-plate`                 |
 | 2      | PHOTO — `photo-two` / `photo-02` | PIPE — `return-pipe`                  |
-| 3      | LISTEN — `forecourt-hum`         | USE SLIP — `slip-slot` (optional)     |
-| 4      | SEAM — `service-seam`            | COOLING — `cooling-switch` (optional) |
+| 3      | LISTEN — `forecourt-hum`         | USE SLIP — `slip-slot`                 |
+| 4      | SEAM — `service-seam`            | COOLING — `cooling-switch`             |
 | 5      | WAIT — `forecourt-wait`          | COMPARE — `three-cut-marks`           |
 | 6      | STATUS panel                     | WAIT — `channel-wait`                 |
 | 7      | POCKET panel                     | POCKET panel                          |

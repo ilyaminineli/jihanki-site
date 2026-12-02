@@ -32,10 +32,10 @@ The latest QA and archive checks both pass on the exact audited source HEAD. Thi
 | MEMORY / PICK UP     | Forecourt accepts a pending Carbon Slip once; Return Channel opens Pocket. Archive purchase and maintenance retain priority.                                                 | Host capture guards, engine action and machine state.                                                              |
 | Game/save isolation  | Game inventory, notebook and save keys are separate from archive Notes, Collection, credits, stock and receipts.                                                             | Engine/save source and regression coverage.                                                                        |
 | Field Impression     | Active host has a collapsed 500-character interpretive composer; engine stores entries in the game-local save.                                                               | Current host form, \`recordImpression()\`, Systems and Game Designer handoffs. Owner scope remains undecided.      |
-| Three Marks          | Optional three-condition discovery remains in the current world/engine.                                                                                                      | World validation and engine tests. Listen has a written equivalent; progression does not require audio.            |
+| Three Marks          | Optional-to-enter, five-condition causal mechanism; slip must be seated and relay active at COMPARE.                                                                            | World and engine recheck all conditions live; written Listen clue remains sufficient without audio.                  |
 | Sound                | Accepted flagged \`operate\` and Carbon Slip pickup paths use the shared \`JIHANKI_AUDIO\` API.                                                                              | Current host, Systems event vocabulary, soundscape metadata and Sound handoff. Actual playback/mute is unverified. |
 | CRT layout           | Monochrome JIHANKI tokens, 78px scene stage and compact disclosures are in current CSS.                                                                                      | \`css/crt-game.css\`; browser contrast/readability still pending.                                                  |
-| Large machine dialog | \`openSystemPanel()\` remains private; no game-facing public dialog adapter exists on \`JIHANKI_MACHINE\`.                                                                   | Current machine API. Compact CRT disclosures remain fallback; C4 is not complete.                                  |
+| Large machine dialog | Public `JIHANKI_MACHINE.openGameDialog/closeGameDialog` adapter wraps the existing shared artifact window.                                                                    | Per-object Pocket details and heading-based accessible name are implemented; C4 still needs browser/AT verification. |
 
 ## 3. Exact audited-HEAD verification
 
@@ -108,3 +108,12 @@ Older round-specific files under \`docs/agents/reports/\` remain preserved as hi
 - No specialist handoff was changed.
 
 **Final recommendation: READY FOR OWNER TESTING, WITH KNOWN LIMITATIONS.** This is a manual testing handoff, not merge or deployment approval.
+
+
+## 4. Owner-approved gameplay and architecture update — 2 December 2026
+
+The current implementation supersedes the older three-condition Three Marks row above. The optional investigation now requires: Carbon Slip collected; relay plate inspected; pipe Listen interaction recorded; slip seated; cooling relay active at the moment of comparison. The engine rechecks this live condition set, so relay-off blocks a ready comparison. The CRT presents current mechanism state and missing-step guidance. Audible playback is not required; the Listen interaction records the written three-pulse / pause clue.
+
+Additional source changes: Pocket details are scoped to one selected object; the shared machine dialog has an accessible name tied to its visible heading; dialog content has a separate CSS owner; relationship definitions are separated by theme without changing the public API; responsive artboard scaling has been extracted from `machine.js`; service-worker shell dependencies are generated and content-fingerprinted, with a bounded release-scoped runtime cache.
+
+**Verification boundary:** these source and regression-test changes are committed, but a fresh CI run and real browser/device, keyboard/screen-reader and unfamiliar-player acceptance have not yet reported on the current branch HEAD. The original QA results above remain historical and do not test this changed mechanism.
