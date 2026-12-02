@@ -22,7 +22,7 @@
 | Required branch | `game-design` — exists; all rescue changes remain here |
 | Evidence-capture HEAD | `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6` |
 | Evidence-capture commit | `fix: scope unmapped place reasons outside the place registry` |
-| Evidence-capture time | 3 December 2026 session; GitHub commit timestamp 2026-12-02T22:02:08Z |
+| Evidence-capture time | 3 December 2026 session; GitHub commit timestamp 2026-12-02T22:02:09Z |
 | Default branch | `main`, HEAD `2c008acb2471800258e2e8f1457eee942d4ea558` at comparison |
 | Branch relationship | Diverged; `game-design` is 105 commits ahead and 1 behind `main`; merge base `5d64209d25bf7cdb5f9f995f7e462d03627883ba` |
 | Local working-tree state | Not observable through the connected remote repository interface. No claim of a clean local checkout is made. |
@@ -364,7 +364,7 @@ No owner approval is implied by this roadmap. The Field Impression decision, phy
 | Date | Milestone | Commit SHA | Files modified | Tests / checks | Result | Remaining limitations / deviation |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-03 | M0 | `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6` | Remote source inventory and this roadmap | Branch comparison, active-runtime reconstruction, exact-head workflow and test inventory | VERIFIED | Local working-tree state cannot be observed remotely. |
-| 2026-12-03 | M1 | `ca97a0cc0a825a1c807dce1c48cd986aa930ca4a` and `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6` | `data/archive.js`, `js/geography.js`, `scripts/validate-archive.mjs`, `sw-shell.js` | QA #381 120/120; archive #1659 all steps; desktop/mobile Chromium pass | VERIFIED at `7702898` | The generated shell fingerprint was computed from the script's algorithm because a local checkout was unavailable; exact-head CI shell check passed. |
+| 2026-12-03 | M1 | `ca97a0cc0a825a1c807dce1c48cd986aa930ca4a`, `ef3da26ed5f1e0d5c65e384d7c5830fabba3d546` and `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6` | `data/archive.js`, `js/geography.js`, `scripts/validate-archive.mjs`, `sw-shell.js` | QA #381 120/120; archive #1659 all steps; desktop/mobile Chromium pass | VERIFIED at `7702898` | The generated shell fingerprint was computed from the script's algorithm because a local checkout was unavailable; exact-head CI shell check passed. |
 
 
 
@@ -389,11 +389,3 @@ No owner approval is implied by this roadmap. The Field Impression decision, phy
 3. Use the smallest compatible engine/state change, update schema and persistence only if required, then write focused active-engine and browser-host regression tests.
 4. Update this roadmap with the exact M2 design decision, implementation commit and evidence before moving to M3.
 5. Keep the two-scene slice until the central investigation is compelling. Do not add another scene, archive quest, generic progression or feature system as a substitute for solving Three Marks.
-
-
-
-1. Finish M0's source, style, service-worker and test ownership inventory.
-2. Correct the two stale test contracts without changing the intended five-condition puzzle.
-3. Regenerate and validate `sw-shell.js` using the repository script.
-4. Re-run exact-head QA and archive workflows. Confirm that the previously skipped integrity steps now execute.
-5. Only then begin M2's explicit causal puzzle design and implementation. Do not add another scene or archive quest before the central investigation is understandable.
