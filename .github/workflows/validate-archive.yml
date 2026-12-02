@@ -96,6 +96,7 @@ jobs:
         run: node scripts/validate-archive.mjs
 
       - name: Validate media manifest
+        if: always()
         run: node scripts/build-media-manifest.mjs --check
 
   browser-qa:
