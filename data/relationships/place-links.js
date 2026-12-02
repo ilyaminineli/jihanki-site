@@ -58,16 +58,28 @@ window.JIHANKI_RELATIONSHIP_DATA.placeLinks = [
     { from: "Akihabara", to: "Tokyo", kind: "within", label: "TOKYO DISTRICT" },
     { from: "Shinjuku", to: "Tokyo", kind: "within", label: "TOKYO DISTRICT" },
     {
-      from: "First summit near Saiko",
-      to: "Lake Saiko",
+      from: "Uno-Misaki Tunnel",
+      to: "Lake Shōji",
       kind: "near",
-      label: "NEAR SAIKO",
+      label: "ROAD AROUND LAKE SHŌJI",
     },
     {
       from: "Uno-Misaki Tunnel",
       to: "Yamanashi",
       kind: "within",
       label: "IN PREFECTURE",
+    },
+    {
+      from: "Lake Saiko–Kawaguchiko shrine route",
+      to: "Lake Saiko",
+      kind: "route-origin",
+      label: "STARTS NEAR",
+    },
+    {
+      from: "Lake Saiko–Kawaguchiko shrine route",
+      to: "Kawaguchiko",
+      kind: "route-direction",
+      label: "TOWARD KAWAGUCHIKO",
     },
     {
       from: "Lake Yamanaka",
