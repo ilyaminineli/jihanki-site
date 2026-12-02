@@ -512,7 +512,7 @@ test("compact CRT panels route long-form content through the existing machine-ow
   );
   const saveTools = host.slice(saveToolsStart, saveToolsEnd);
   const pocketDialogStart = host.indexOf(
-    "function renderPocketDetailsDialog()",
+    "function renderPocketDetailsDialog(objectId)",
   );
   const notebookDialogStart = host.indexOf(
     "function renderNotebookHistoryDialog()",

@@ -520,7 +520,7 @@ test("the CRT exposes current Three Marks mechanism state and explicit missing-s
   assert.ok(host.includes("function renderMechanismState(data)"));
   assert.match(host, /SLIP/);
   assert.match(host, /MARKS INSPECTED/);
-  assert.match(host, /3 PULSES \\/ PAUSE/);
+  assert.ok(host.includes("3 PULSES / PAUSE"));
   assert.match(host, /VIBRATING/);
   assert.ok(host.includes("function threeMarksGuidance(data)"));
   assert.match(host, /seat the Carbon Slip in the slot/);
