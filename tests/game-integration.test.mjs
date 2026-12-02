@@ -237,7 +237,6 @@ test("Cabinet Forecourt discovery logic and save flow remain covered by the lega
   }
 });
 
-
 test("the retired standalone URL redirects to the single canonical cabinet interface", async () => {
   const [gameHtml, archiveHtml] = await Promise.all([
     readFile(new URL("../game.html", import.meta.url), "utf8"),
@@ -245,33 +244,52 @@ test("the retired standalone URL redirects to the single canonical cabinet inter
   ]);
 
   assert.match(gameHtml, /<meta name="robots" content="noindex, nofollow"/);
-  assert.match(gameHtml, /<meta http-equiv="refresh" content="0; url=\.\/index\.html"/);
+  assert.match(
+    gameHtml,
+    /<meta http-equiv="refresh" content="0; url=\.\/index\.html"/,
+  );
   assert.match(gameHtml, /window\.location\.replace\("\.\/index\.html"\)/);
   assert.match(archiveHtml, /id="game-action-buttons"/);
   assert.match(archiveHtml, /type="module" src="js\/game\/cabinet-host\.mjs"/);
 });
 
-test("ArrowLeft and ArrowRight cycle focus between visible hotspots", { todo: "Keyboard arrow navigation remains a tracked Web Developer defect pending host-renderer integration." }, async () => {
-  const browser = createFakeGameBrowser({ world, archive });
-  try {
-    await browser.loadApp();
-    browser.elements["begin-game"].click();
-    const hotspots = browser.elements["hotspot-layer"].querySelectorAll("button.game-hotspot");
-    hotspots[0].focus();
-    browser.document.dispatch("keydown", { key: "ArrowRight" });
-    assert.equal(browser.document.activeElement, hotspots[1]);
-  } finally {
-    browser.cleanup();
-  }
-});
+test(
+  "ArrowLeft and ArrowRight cycle focus between visible hotspots",
+  {
+    todo: "Keyboard arrow navigation remains a tracked Web Developer defect pending host-renderer integration.",
+  },
+  async () => {
+    const browser = createFakeGameBrowser({ world, archive });
+    try {
+      await browser.loadApp();
+      browser.elements["begin-game"].click();
+      const hotspots = browser.elements["hotspot-layer"].querySelectorAll(
+        "button.game-hotspot",
+      );
+      hotspots[0].focus();
+      browser.document.dispatch("keydown", { key: "ArrowRight" });
+      assert.equal(browser.document.activeElement, hotspots[1]);
+    } finally {
+      browser.cleanup();
+    }
+  },
+);
 
-test("the agreed JIHANKI_GAME_ENGINE factory API is exposed to the renderer", { todo: "The current renderer imports pure functions directly; the shared factory API remains a separately tracked architecture task." }, async () => {
-  const browser = createFakeGameBrowser({ world, archive });
-  try {
-    await browser.loadApp();
-    assert.equal(typeof browser.window.JIHANKI_GAME_ENGINE?.create, "function");
-  } finally {
-    browser.cleanup();
-  }
-});
-
+test(
+  "the agreed JIHANKI_GAME_ENGINE factory API is exposed to the renderer",
+  {
+    todo: "The current renderer imports pure functions directly; the shared factory API remains a separately tracked architecture task.",
+  },
+  async () => {
+    const browser = createFakeGameBrowser({ world, archive });
+    try {
+      await browser.loadApp();
+      assert.equal(
+        typeof browser.window.JIHANKI_GAME_ENGINE?.create,
+        "function",
+      );
+    } finally {
+      browser.cleanup();
+    }
+  },
+);
