@@ -661,7 +661,7 @@ test("compact CRT panels route long-form content through the existing machine-ow
   );
   assert.match(
     host,
-    /if \(gameViewDisplayed && !machineState\?\.activeGameDialogId\) renderGame\(currentPanel\)/,
+    /if\s*\(\s*gameViewDisplayed\s*&&\s*!machineState\?\.activeGameDialogId\s*\)\s*renderGame\(currentPanel\)/,
     "engine notifications must not replace the connected opener while a machine dialog is active",
   );
   assert.doesNotMatch(
