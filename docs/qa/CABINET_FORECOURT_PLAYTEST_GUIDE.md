@@ -1,31 +1,29 @@
 # JIHANKI — Cabinet Forecourt Collaborator Playtest Guide
 
-**Status:** Integrated desktop/mobile Chromium, keyboard order/focus, Enter activation, mobile target-size and reduced-motion checks passed; one serious Pocket-dialog contrast finding remains open; physical-device and owner acceptance pending  
-**Target session:** 5–10 minutes  
+**Status:** Core integrated desktop/mobile Chromium flow and desktop action-bank keyboard sequence completed; one Pocket-dialog contrast violation and one archive checksum failure remain open. Physical-device, screen-reader, audible-playback and project-owner acceptance are pending.
+**Target session:** 5–10 minutes
 **Audience:** Collaborators unfamiliar with the archive and its design documents
 
 This is a test protocol, not a walkthrough. Do not explain the machine-world model, reveal the discovery conditions or tell the participant which object to inspect before the session. The goal is to see what the build communicates on its own.
 
 ## 0. Owner quick start
 
-**Tested branch:** `game-design`  
-**Latest exact-HEAD regression diagnostic:** QA baseline #316, ID `46918077336`, on docs HEAD `3811526909d100cbddb6f4ede89a227d5b0ce232` — `node --test tests/*.test.mjs`: 112 tests, 110 passed, 0 failed, 0 skipped, 2 tracked TODO. Archive workflow #1587 / `46918077416` game-core tests: 14/14; full-suite diagnostic repeated 110/112 with 0 failures and 2 TODO.  
-**Archive/reference validation:** run #1587 / `46918077416` failed at archive integrity: `Media checksum mismatch: media/video/README.txt`. Syntax, sitemap, SEO, game/core and interface validation passed; media-manifest validation was skipped after the integrity failure. QA did not alter that archive-owned file.  
-**Entry point:** `index.html` on the local static server
+**Branch:** `game-design`
+**Latest inspected branch tip before this QA documentation update:** `4e34e8c546e486ab3550ce00ae74153d6a6a5c77`
+**Browser-tested runtime/source snapshot:** `7586607f58885b04a1937909956f6dc2caea4fc0`. Successor commits through the inspected branch tip change only Systems/Sound handoff and sound-design documentation plus the QA-owned source-contract test; no runtime/CSS/HTML/world/archive/browser-script changes occurred after the browser-tested source snapshot.
+**Latest completed QA baseline:** [#317 / `46919358894`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46919358894) — `node --test tests/*.test.mjs`, 112 total, 110 passed, 0 failed, 0 skipped, 2 tracked TODO (before the canonical-host factory TODO was replaced by the new source assertion; its post-change CI check is pending).
+**Latest completed browser/archive workflow:** [#1588 / `46919358872`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46919358872); browser job `143596179549`, artifact `jihanki-browser-qa-1588` / ID `15625469366`; archive job `143596180059` failed on `media/video/README.txt` checksum.
+**Entry point:** `index.html` served from the repository root. Do not open `game.html` as the game entry.
 
-**Latest browser run:** #1587 / Actions ID `46918077416`, browser job `143591550939`, artifact `jihanki-browser-qa-1587` / ID `15626840972`, on docs HEAD `3811526909d100cbddb6f4ede89a227d5b0ce232` and implementation code HEAD `f17ef7dac34fa0eddce3688df36be26e0e8adc15`. The integrated flow, keyboard order/focus, Enter activation, mobile target size, reduced-motion threshold, dialog focus return and HOME state passed; browser job failed only on Pocket-dialog color contrast.
+**Browser flow actually exercised:** Playwright Chromium completed PHOTO → `photo-02` → FOLLOW RETURN TRACE → Forecourt → Carbon Slip pickup → Pocket/details dialog → Return Channel → physical HOME → reload and PHOTO re-entry on desktop **1440×960** and mobile/touch emulation **390×844**. The Carbon Slip persisted in the game-local Pocket; no page errors, failed local requests or horizontal overflow were reported.
 
-**Keyboard and target-size evidence from final run #1587:** desktop Tab order reached `#game-action-1` through `#game-action-8` sequentially; each had a visible 2px focus ring. Enter activated Return Channel. Mobile targets measured 27.07×25.99 CSS px (desktop 36.38×34.92 CSS px). After HOME, the action bank was hidden, `aria-hidden="true"` and every control disabled. Reduced-motion preference was active and the 0.01ms computed duration passed the 1ms threshold. Artifact: `jihanki-browser-qa-1587`, ID `15626840972`.
+**Keyboard and target results:** desktop Tab reached all eight physical game-action buttons in order with visible 2px focus rings; Enter activated Return Channel. Target rectangles: **36.38×34.92 CSS px** desktop and **27.07×25.99 CSS px** mobile emulation. Reduced-motion was active with **0.01ms** button transition. Pocket details close restored focus to its opener; after HOME the action bank was hidden, `aria-hidden="true"` and disabled.
 
-The first reduced-motion assertion was overly strict: computed duration `0.00001s` (0.01 ms) is the site's near-zero treatment. QA commit `f17ef7dac34fa0eddce3688df36be26e0e8adc15` now allows up to 1 ms; run #1587 confirmed this threshold passes.
+**Open serious accessibility finding:** axe reports the Pocket details `FICTIONAL` label at `section > ul > li > .crt-game-list-heading > span` as `#777777` on `#070707`, 11px normal, **4.49:1** (minimum 4.5:1) in both desktop and mobile emulation. Web owns the correction in `css/artifact.css`; do not edit this stylesheet from QA or treat the scan as passed.
 
+**Open archive integrity finding:** archive/reference validation reports `Media checksum mismatch: media/video/README.txt`. Route repair through the Integration Coordinator/archive-content owner; QA did not alter the file or manifest.
 
-**Current browser integration evidence:** run #1568 / Actions ID `46906973653`, browser job `143551703689`, exercised PHOTO → `photo-02` → FOLLOW RETURN TRACE, Forecourt, Carbon Slip pickup, Pocket, machine-owned details dialog and focus return, Return Channel, physical HOME, reload and save-preserving re-entry. Desktop 1440×960 and mobile/touch emulation 390×844 both completed the sequence. No horizontal overflow, JavaScript/page error or failed local request. Screenshots and axe JSON are in artifact `jihanki-browser-qa-1568` / ID `15617472934`.
-
-**Open automated accessibility finding:** axe reports one serious color-contrast violation on the truth-layer `FICTIONAL` label in the Pocket details dialog: `#777777` text over `#070707`, 11px, measured 4.49:1 (minimum 4.5:1). It reproduces at both viewports on `section > ul > li > .crt-game-list-heading > span`. See `desktop-game-pocket-dialog.png`, `mobile-game-pocket-dialog.png` and the two `axe-*-pocket-details-dialog.json` reports in that artifact. Web Developer owns the CSS correction; do not treat this as passed or edit the Web-owned stylesheet from QA.
-
-**Verification boundary:** CI used headless Chromium and mobile/touch emulation, not physical devices. It verifies the paths above and dialog focus restoration, but does not prove physical touch ergonomics, complete keyboard traversal, screen-reader announcements or audible output/mute-tail behaviour. The project owner must still complete the manual device/accessibility/audio pass.
-
+**Verification boundary:** Chromium was headless desktop and mobile/touch emulation, not a physical handset. It does not establish screen-reader, audible playback/mute, or owner playtest acceptance.
 
 This is a static HTML/CSS/JavaScript application. No package install or build step is required for the owner playtest.
 
@@ -265,7 +263,7 @@ Do not teach the controls unless the participant cannot proceed after a reasonab
 
 1. Reload the page and verify that intended game progress persists.
 2. Verify that an interrupted or corrupt save cannot strand the visitor.
-3. Test ambient sound after an explicit user gesture.
+3. Verify the ambient player remains silent before any pointer, key or touch gesture. Then make one deliberate interaction and confirm the existing shared loop activates once, without creating a second player or loop.
 4. In Return Channel, operate the cooling relay after reaching its hotspot; confirm the action feedback and listen for its single shared button cue.
 5. Toggle the existing machine mute control, reload, and verify the shared preference persists.
 6. Repeat the interaction with sound muted; confirm the written response and state change remain understandable without audio.

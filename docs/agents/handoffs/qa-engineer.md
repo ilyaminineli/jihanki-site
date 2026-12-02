@@ -1,23 +1,87 @@
 # QA Engineer — Current Handoff
 
-**Current status:** QA baseline #316 passes **110/112, 0 failures, 2 tracked TODO**; game-core is **14/14**. Integrated desktop/mobile Chromium confirms keyboard order, 2px focus rings, Enter activation, target dimensions, reduced-motion handling and HOME bank state. Browser job #1587 is **FAILED only on the serious Pocket-dialog contrast violation**. Archive validation is **FAILED on an out-of-scope media checksum mismatch**. Physical-device, screen-reader and audible-playback acceptance remains owner-test-needed. Not a release sign-off.
+**Current status:** **READY WITH KNOWN LIMITATIONS** for the project owner's independent manual playtest. The completed core browser loop passes on desktop/mobile emulation, but the browser workflow remains failed on a serious Pocket-dialog contrast violation; archive integrity remains failed on an unrelated media checksum. QA baseline #317 is green on the previous source snapshot; the replacement canonical factory contract assertion in `tests/game-integration.test.mjs` is committed but awaits a post-change CI result. Physical-device, screen-reader, audible-playback and owner acceptance remain pending. Not a release sign-off.
 **Repository:** `ilyaminineli/jihanki-site`
 **Locked branch:** `game-design` only
-**First shared HEAD inspected in this final-round continuation:** `402c8f9a3528c0f89bc7655df377810115d359b7`
-**First reconstructed remote HEAD in this continuation:** `f2a66da96aa9f2bf0c3e4fc5651abe234853b540`  
-**First QA write base after concurrent Systems update:** `434553524c4974fefb6ac6fdadb75b42262f6aa8`  
-**Latest inspected implementation HEAD before this QA handoff refresh:** `f17ef7dac34fa0eddce3688df36be26e0e8adc15`
-**Latest exact-HEAD CI evidence:** `f17ef7dac34fa0eddce3688df36be26e0e8adc15` — archive run #1586 / `46916887797`; full-suite diagnostic 112 tests, 110 pass, 0 fail, 2 TODO; game-core 14/14; archive checksum failed at `media/video/README.txt`; browser job #1586 / `143587241041` was still installing Chromium at last check.
-**QA-owned test commits:** `7d84dd3c93a8ca74e1836951560d215da5779483` (machine dialog contract and compact CRT assertions); `a6f78195c84b6c60a7c775a73fd2ef5db4759e5c` (cross-VM assertion fix); `ed377496bd2819e12a5bb9f2c7fbc0ef81ec7069` (shared-mute active-one-shot/sequence cancellation); `56344baffd03cc5f384cb2173b6a83eaaa8c2ccd` (Save / Status focus restoration after import/reset). The existing action-bank `role="group"` assertion remains in place.
-**QA report refresh:** commit `5a6c94a095502d0a519cd7f7e89785be80dc4223`.
-**Owner playtest guide refresh:** commit `1ccd8b5b723a3291694832515c79dd8ce2a8c49b`.
+**Role:** QA Engineer only; tasks JH-QA-001 (integrated verification) and JH-QA-003 (sound-host evidence)
+**Starting branch HEAD for this final stabilization continuation:** `7586607f58885b04a1937909956f6dc2caea4fc0`
+**Latest inspected branch tip before this documentation update:** `4e34e8c546e486ab3550ce00ae74153d6a6a5c77`
+**Latest QA source commits:** `4490dd2c16428d22219fd49443de72cdfa9acdd4` (replace stale legacy factory TODO with canonical host source contract) and `4e34e8c546e486ab3550ce00ae74153d6a6a5c77` (correct regex escaping).
+**QA paths updated in this handoff:** `tests/game-integration.test.mjs`, `docs/qa/CABINET_FORECOURT_QA_REPORT.md`, `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`, and `docs/agents/handoffs/qa-engineer.md` only.
 **Canonical player-facing application:** `index.html`; game CRT host: `#screen-content`.
-**Local checkout:** unavailable; no local `git status` or local Node execution is claimed. Verification was run by GitHub Actions, not locally.
-**PR context:** PR #18 is reported by the repository connector as closed and unmerged. The Integration Coordinator owns PR and release reconciliation.
+**Local checkout:** unavailable; no local `git status`, local Node command or clean-working-tree claim is made.
+**PR / release:** no merge, deployment or release action taken; Integration Coordinator owns PR/release reconciliation.
+
+## Final stabilization continuation — 2 December 2026
+
+### 1. Role and final status
+
+QA Engineer — **READY WITH KNOWN LIMITATIONS** for owner playtesting. It is not overall game acceptance or release approval.
+
+### 2. Repository state
+
+- Locked remote branch: `game-design` only.
+- Branch starting HEAD: `7586607f58885b04a1937909956f6dc2caea4fc0`.
+- Latest inspected tip before this documentation update: `4e34e8c546e486ab3550ce00ae74153d6a6a5c77`.
+- QA commits: `4490dd2c16428d22219fd49443de72cdfa9acdd4`; `4e34e8c546e486ab3550ce00ae74153d6a6a5c77`.
+- No local checkout was available. No local working-tree cleanliness or local test execution is claimed.
+
+### 3. Work completed
+
+- `tests/game-integration.test.mjs`: replaced the false legacy fake-browser TODO about a missing `JIHANKI_GAME_ENGINE` factory with assertions that the canonical `index.html` loads the engine before `cabinet-host.mjs`, the engine exports its versioned `create()` API, and the active CRT host instantiates the world through that API. The obsolete factory TODO is removed; matcher escaping was corrected in the follow-up QA commit.
+- `docs/qa/CABINET_FORECOURT_QA_REPORT.md`: refreshed current evidence, unresolved defects, ownership and validation boundaries.
+- `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`: refreshed the latest tested run/known defects and made the no-autoplay-before-gesture check explicit; retained the non-spoiler 5–10-minute owner protocol.
+- `docs/agents/handoffs/qa-engineer.md`: records role/status, branch/commits, tests, findings, owner instructions and dependencies.
+- The focused `tests/soundscape-handoff.test.mjs` accepted/rejected/unflagged/non-operate cue-count test already exists and passed in #317; QA did not duplicate it.
+
+### 4. Integration
+
+- Current host remains `index.html` / `#screen-content`, consumes the Systems `window.JIHANKI_GAME_ENGINE.create()` API, and uses the machine-owned `#artifact` adapter for long-form content. The current test now validates that public factory contract instead of the retired standalone fake-browser renderer.
+- Sound cues still use the shared `JIHANKI_AUDIO` owner; the accepted flagged operate button-cue count test remains QA-owned and covered.
+- All five role handoffs were reviewed. Systems and Sound refreshed their stabilization evidence while this QA pass ran; Game Design remains feature-frozen; Web needs to refresh its stale top-level C4 statement that incorrectly says the machine-owned dialog adapter is unavailable.
+- Shared Work Board, Feature Registry, integration reports and owner-correction records remain coordinator-owned and were not modified.
+
+### 5. Verification
+
+- QA baseline #317 / Actions `46919358894`: exact HEAD `7586607f58885b04a1937909956f6dc2caea4fc0`, `node --test tests/*.test.mjs`, Node 22 — **112 tests, 110 passed, 0 failed, 0 skipped, 2 TODO**.
+- Archive/browser workflow #1588 / Actions `46919358872`, same HEAD: world/game-core 14/14; full suite diagnostic 110 pass, 0 fail, 2 TODO; syntax, sitemap, SEO/public-route and interface checks passed; archive integrity failed at `media/video/README.txt`, media-manifest check skipped.
+- Browser job `143596179549`, artifact `jihanki-browser-qa-1588` / `15625469366`: desktop 1440×960 and mobile/touch emulation 390×844 completed the central entry → Forecourt → pickup → Pocket/details → Return Channel → HOME/reload/re-entry flow. Tab order/focus, Enter, target dimensions, reduced motion, dialog focus return, HOME hidden/aria-hidden/disabled state, no overflow and no page/request errors passed.
+- axe browser job found one serious Pocket-dialog `FICTIONAL` contrast failure at both viewports: 4.49:1 (#777777 over #070707). The browser job is **FAILED**, not passed.
+- New source-contract test in `4e34e8c...` has **no post-change CI result yet**. It is not represented as passed. No local test execution was possible.
+
+### 6. Defects
+
+- **P0:** none found in QA-owned paths or the exercised central browser path.
+- **P1 — Web:** Pocket-dialog `FICTIONAL` label contrast is 4.49:1; Web must adjust existing CSS and rerun desktop/mobile axe.
+- **P2 — Integration Coordinator / archive-content owner:** `media/video/README.txt` checksum mismatch remains a separate archive integrity failure.
+- **P2 — Web:** ArrowLeft/ArrowRight focus cycling between visible hotspots remains one tracked TODO. The physical action bank's desktop Tab sequence is separately verified.
+- **Owner-only gates:** physical handset/touch, screen-reader, complete keyboard-only and dialog focus/escape cases, audible playback/mute, offline/storage recovery, unfamiliar-player discovery session.
+
+### 7. Owner testing
+
+- Start from `game-design`, update the branch, serve the repository root with `python -m http.server 8000` (`py -m http.server 8000` on Windows), and open `http://localhost:8000/`.
+- Enter only through PHOTO → canonical `photo-02` → FOLLOW RETURN TRACE. Do not launch `game.html` as a separate game.
+- Reset only with SAVE / STATUS → RESET GAME SAVE. Never use `localStorage.clear()` or broad Clear Site Data.
+- Run the non-spoiler 5–10-minute participant session and then complete keyboard/touch, save recovery, mute/no-autoplay, screen-reader, reduced-motion and archive regression checklists in `CABINET_FORECOURT_PLAYTEST_GUIDE.md`.
+- Record branch SHA, browser/device/version, viewport/orientation, save state, input mode, reproduction steps, expected/actual result and evidence.
+
+### 8. Dependencies
+
+- **Web Developer:** correct Pocket contrast, rerun browser QA and update the stale C4/machine-dialog text in its own handoff; decide/fix the remaining hotspot arrow-navigation TODO.
+- **Integration Coordinator / archive owner:** reconcile the `media/video/README.txt` checksum without altering original archive text or media; update the stale Work Board, Feature Registry and coordinator reports.
+- **Project owner:** decide JH-OWN-001 Field Impression scope; complete independent JH-OWN-002 playtest/device/accessibility/audio acceptance.
+
+### 9. Persistent handoff
+
+`docs/agents/handoffs/qa-engineer.md` updated alongside the QA report and owner guide. Only QA-owned test/docs paths were changed.
+
+### 10. Final recommendation
+
+**READY WITH KNOWN LIMITATIONS** for the project owner's independent manual playtest. The main integrated loop has browser evidence, but the contrast issue, archive checksum failure, remaining keyboard hotspot TODO, pending post-change test CI and physical/assistive/audio checks remain visible. No JH-UI-001 item or owner playtest is marked complete.
+
+## Previous coordinated parallel-round QA continuation — retained as history
 
 
-
-## Current continuation — coordinated parallel round QA update (2 December 2026)
 
 ### 1. Scope and synchronization
 

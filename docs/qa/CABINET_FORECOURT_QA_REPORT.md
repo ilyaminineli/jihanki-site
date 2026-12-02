@@ -1,23 +1,70 @@
 # JIHANKI — Current QA Report
 
-**Date:** 2 December 2026  
-**Role:** QA Engineer  
-**Status:** **REGRESSION GREEN; DESKTOP/MOBILE GAME FLOW EXERCISED; KEYBOARD/TARGET QA EXTENDED; POCKET CONTRAST OPEN; CORRECTED BROWSER RERUN PENDING**  
-**Repository:** `ilyaminineli/jihanki-site`  
-**Locked branch:** `game-design` only  
-**QA continuation starting HEAD:** `595e906ab33365f901181ec77fb2eb8b9714b76c`  
-**First reconstructed remote HEAD:** `f2a66da96aa9f2bf0c3e4fc5651abe234853b540`  
-**First QA write base after concurrent Systems update:** `434553524c4974fefb6ac6fdadb75b42262f6aa8`  
-**Parallel-round HEAD first inspected:** `031870c23d19afb576e8c344deeb3e3071c5c448`  
-**Latest implementation HEAD:** `f17ef7dac34fa0eddce3688df36be26e0e8adc15`  
-**Latest docs HEAD tested:** `3811526909d100cbddb6f4ede89a227d5b0ce232`
-**Canonical player-facing application:** `index.html`; game host inside `#screen-content`  
-**Local checkout:** unavailable. This pass used remote GitHub source inspection and branch-targeted commits; no local `git status` is claimed.  
-**Release state:** no merge or deployment performed by QA.
+**Date:** 2 December 2026
+**Role:** QA Engineer
+**Status:** **READY WITH KNOWN LIMITATIONS FOR OWNER TESTING** — the central integrated flow completed in desktop/mobile Chromium; the current completed regression baseline passed; one serious Pocket-dialog contrast defect and one archive checksum failure remain. Physical-device, screen-reader, audible-playback and independent owner acceptance are still pending.
+**Repository:** `ilyaminineli/jihanki-site`
+**Locked branch:** `game-design` only
+**Latest remote HEAD inspected before this QA documentation update:** `4e34e8c546e486ab3550ce00ae74153d6a6a5c77`
+**Latest completed QA baseline:** run **#317** / Actions ID `46919358894` on source/test HEAD `7586607f58885b04a1937909956f6dc2caea4fc0`; **112 tests, 110 passed, 0 failed, 0 skipped, 2 tracked TODO**.
+**Latest completed browser/archive workflow:** run **#1588** / Actions ID `46919358872` on the same source/test HEAD `7586607f58885b04a1937909956f6dc2caea4fc0`; browser job `143596179549` failed on the Pocket-dialog contrast finding at both tested viewports; archive job `143596180059` failed at `media/video/README.txt` checksum validation.
+**Latest QA-owned test change:** commits `4490dd2c16428d22219fd49443de72cdfa9acdd4` and `4e34e8c546e486ab3550ce00ae74153d6a6a5c77` replace the stale factory TODO with a source-contract assertion against the canonical cabinet renderer. CI for this new assertion was not yet available at the time of this documentation update.
+**Canonical player-facing application:** `index.html`; game host inside `#screen-content`.
+**Local checkout:** unavailable. No local `git status`, local Node execution or clean-working-tree claim is made; verification below is remote source/Actions evidence.
+**Release state:** no merge, deployment or release approval performed.
+
+## Final stabilization verification — current integrated source snapshot
+
+### 1. Repository and ownership
+
+- Reviewed `docs/README.md`, Work Board, Feature Registry, owner-correction index and the complete applicable `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md` brief; all five role handoffs; current QA report/guide; active host, engine, tests and workflow definitions.
+- The only indexed owner-correction brief is JH-UI-001. Its ledger remains **C1–C4 IN_PROGRESS; C5 BLOCKED**. No correction was marked SOLVED or DEFERRED. The optional Field Impression feature remains subject to owner decision JH-OWN-001.
+- The remote commits from `7586607...` through `5144adf...` changed only Systems and Sound handoff/design documentation; no application runtime, CSS, HTML, world data, archive, or browser script changed. The QA test-only commits above then update the canonical factory API assertion.
+- Work Board, Feature Registry and coordinator integration reports still refer to audited HEAD `904974a15e853c2397c7ab9853884c13f7d28799` and stale run references #171/#1411. These are Integration Coordinator-owned and were not edited by QA.
+- The Web handoff's top C4 summary still says the machine dialog adapter is absent, conflicting with the current Systems handoff, machine adapter, current integration contract and the tested Pocket details dialog. Web should refresh its own handoff.
+
+### 2. Automated regression and archive evidence
+
+- QA baseline [#317 / `46919358894`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46919358894) checked out `7586607f58885b04a1937909956f6dc2caea4fc0` and completed successfully. Command: `node --test tests/*.test.mjs` (Node.js 22 in CI). Result: **112 total, 110 passed, 0 failed, 0 skipped, 2 tracked TODO**.
+- Archive/browser workflow [#1588 / `46919358872`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46919358872) checked out the same source/test HEAD. World/game-core tests **14/14**; diagnostic full suite **110 passed, 0 failed, 2 TODO**. JavaScript syntax, sitemap generation, SEO/public-route validation and interface hierarchy/shell geometry passed.
+- Archive/reference validation failed at `scripts/validate-archive.mjs`: `Media checksum mismatch: media/video/README.txt`. The media-manifest stage was skipped. This file and its manifest are outside QA ownership.
+
+### 3. Integrated browser evidence
+
+Browser job `143596179549` in workflow #1588 tested desktop **1440×960** and mobile/touch emulation **390×844**. Artifact `jihanki-browser-qa-1588`, ID `15625469366`.
+
+- Both viewports completed the central route: original cabinet → PHOTO → canonical `photo-02` → FOLLOW RETURN TRACE → Cabinet Forecourt → Carbon Slip pickup → Pocket → machine-owned details dialog → Return Channel → physical HOME → reload and PHOTO re-entry. The Carbon Slip remained in the game-local Pocket after re-entry; navigation stayed in the original `index.html` application.
+- Desktop Tab traversal reached all eight `#game-action-1` through `#game-action-8` controls in order. Each was visible with a solid **2px** focus-visible outline. Enter activated Return Channel.
+- All eight controls measured **36.38×34.92 CSS px** on desktop and **27.07×25.99 CSS px** in mobile/touch emulation. These emulated targets are not proof of physical handset ergonomics.
+- Reduced-motion emulation was active; the action-button transition computed to **0.01ms**, below the 1ms QA threshold. Pocket details close returned focus to its opener. After HOME, the action bank was hidden, `aria-hidden="true"`, and all eight controls were disabled.
+- No horizontal overflow on cabinet home, Forecourt, Return Channel or Aokigahara; no page/JavaScript errors or failed local requests.
+- axe reported zero violations on cabinet home, Forecourt, Pocket panel, Return Channel and Aokigahara. **One serious axe violation remains in Pocket details at both desktop and mobile:** the `FICTIONAL` truth-layer label (`section > ul > li > .crt-game-list-heading > span`) renders `#777777` on `#070707`, 11px normal text, measured **4.49:1** against a **4.5:1** minimum. The existing declaration is in Web-owned `css/artifact.css` at `.game-dialog-panel .crt-game-list-heading span` (inspected source line 192; responsive 11px font-size rule line 385). Web owns the correction; QA did not edit CSS.
+
+### 4. QA-owned factory contract and audio dispatch tests
+
+- The previous `JIHANKI_GAME_ENGINE` factory TODO was attached to a legacy fake-browser harness loading retired `js/game/app.mjs`, not the current visitor path. Systems' latest handoff clarified that `index.html` loads `js/game-engine.js` before `js/game/cabinet-host.mjs`, that the engine exports `window.JIHANKI_GAME_ENGINE.create()`, and that the canonical host calls that factory. QA replaced the misleading TODO with a source-contract assertion in `tests/game-integration.test.mjs`. The resulting assertion commits are `4490dd2c16428d22219fd49443de72cdfa9acdd4` and matcher correction `4e34e8c546e486ab3550ce00ae74153d6a6a5c77`. **The updated assertion awaits a post-change CI run; it is not claimed passed here.**
+- `tests/soundscape-handoff.test.mjs` already contains the focused live host-boundary cue-count test: one `sfx("button")` for accepted flagged `operate`; none for rejected, accepted unflagged or flagged non-operate. It passed on #317, so QA did not duplicate it.
+- One tracked test TODO remains for ArrowLeft/ArrowRight hotspot focus cycling. Web owns the active renderer behavior; QA did not edit the renderer.
+
+### 5. Defects and severity
+
+- **P0:** none identified in QA-owned tests or the exercised central browser flow. Unverified device-only failures are not ruled out.
+- **P1 — Web / accessibility:** the Pocket details `FICTIONAL` label remains below contrast minimum (4.49:1). Web should adjust the existing label styling without changing its truth-layer meaning or palette, then request a desktop/mobile browser rerun.
+- **P2 — archive-content / Integration Coordinator:** `media/video/README.txt` checksum mismatch blocks archive/reference integrity validation, although it did not block the tested game flow. Route reconciliation to the archive/content owner; do not rewrite original authored content.
+- **P2 — Web:** ArrowLeft/ArrowRight hotspot focus navigation remains a tracked test TODO; keyboard Tab traversal of the physical action bank is verified, but full keyboard hotspot navigation is not.
+- **Owner-only acceptance still outstanding:** physical touch-device use; complete keyboard-only journey and all dialog Tab/Escape/backdrop cases; screen-reader announcements for the labelled action group/buttons/dialog; audible playback, mute persistence and pickup-sequence interruption; offline/storage/quota recovery on target browsers; and the unfamiliar-player 5–10-minute session.
+
+### 6. Owner playtest handoff
+
+The updated `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md` contains the exact branch/source evidence, the non-spoiler 5–10-minute path, object and optional discovery tests, save/reload and game-only reset, keyboard/touch, reduced-motion, accessibility, explicit no-autoplay and mute checks, archive regression checklist and bug-report template.
+
+Launch from the repository root: `python -m http.server 8000` (Windows: `py -m http.server 8000`) then open `http://localhost:8000/`. Enter through PHOTO → canonical `photo-02` → FOLLOW RETURN TRACE. Reset only through SAVE / STATUS → RESET GAME SAVE; never call `localStorage.clear()` or clear archive site data.
+
+**QA contribution classification:** **READY WITH KNOWN LIMITATIONS** for independent owner playtesting. This is not overall project acceptance or release sign-off.
+
+## Historical QA snapshot — superseded by this final stabilization section
 
 
-
-## Current parallel-round QA — 2 December 2026
 ### Final browser result — run #1587
 
 Archive workflow **#1587**, Actions ID `46918077416`, browser job `143591550939`, artifact `jihanki-browser-qa-1587` / ID `15626840972`, ran on docs HEAD `3811526909d100cbddb6f4ede89a227d5b0ce232` with implementation code HEAD `f17ef7dac34fa0eddce3688df36be26e0e8adc15`. Playwright Chromium tested desktop **1440×960** and mobile/touch emulation **390×844**.
