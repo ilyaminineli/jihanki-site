@@ -657,14 +657,14 @@ test("compact CRT panels route long-form content through the existing machine-ow
     "Notebook history and Save Tools must use stable dialog IDs",
   );
 
-  const pocketDialogStart = host.indexOf('if (id === "pocket-details")');
-  const pocketDialogEnd = host.indexOf("if (dialog) openMachineGameDialog", pocketDialogStart);
-  const pocketDialog = host.slice(pocketDialogStart, pocketDialogEnd);
+  const pocketRouteBranchStart = host.indexOf('if (id === "pocket-details")');
+  const pocketRouteBranchEnd = host.indexOf("if (dialog) openMachineGameDialog", pocketRouteBranchStart);
+  const pocketRouteBranch = host.slice(pocketRouteBranchStart, pocketRouteBranchEnd);
   assert.ok(
-    pocketDialogStart >= 0 &&
-      pocketDialogEnd > pocketDialogStart &&
-      pocketDialog.includes('dialog = ["pocket-object-details"') &&
-      pocketDialog.includes("renderPocketDetailsDialog(objectId)"),
+    pocketRouteBranchStart >= 0 &&
+      pocketRouteBranchEnd > pocketRouteBranchStart &&
+      pocketRouteBranch.includes('dialog = ["pocket-object-details"') &&
+      pocketRouteBranch.includes("renderPocketDetailsDialog(objectId)"),
     "Pocket details must resolve the selected object and use its stable machine-dialog ID",
   );
   assert.match(
