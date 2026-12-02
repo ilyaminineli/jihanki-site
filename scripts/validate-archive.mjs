@@ -1450,6 +1450,18 @@ if (documentText) {
               "eli-texture-aoki-wind",
             ],
             document: "aokigahara-pentalogy",
+            documentTargets: [
+              "eli-texture-aoki-bird-1",
+              "eli-texture-aoki-birds-and-crickets",
+              "eli-texture-aoki-birds-and-crow",
+              "eli-texture-aoki-birds-and-people",
+              "eli-texture-aoki-birds-dialogue",
+              "eli-texture-aoki-birds-intensive",
+              "eli-texture-aoki-cricket",
+              "eli-texture-aoki-long-japanese-cricket",
+              "eli-texture-aoki-rain",
+              "eli-texture-aoki-wind",
+            ],
           },
           {
             source: "daily-2026-07-24",
@@ -1466,10 +1478,30 @@ if (documentText) {
               "eli-texture-aoki-wind",
             ],
             document: "daily-2026-07-24",
+            documentTargets: [
+              "eli-texture-aoki-bird-1",
+              "eli-texture-aoki-birds-and-crickets",
+              "eli-texture-aoki-birds-intensive",
+              "eli-texture-aoki-cricket",
+              "eli-texture-aoki-long-japanese-cricket",
+            ],
           },
           {
             source: "daily-2026-07-25",
             targets: [
+              "eli-fx-car-voice",
+              "eli-fx-uno-misaki-clap-1",
+              "eli-fx-uno-misaki-clap-2",
+              "eli-fx-uno-misaki-clap-3",
+              "eli-fx-uno-misaki-clap-4",
+              "eli-fx-uno-misaki-coins",
+              "eli-fx-uno-misaki-motobell",
+              "eli-fx-uno-misaki-motobell-long",
+              "eli-fx-uno-misaki-step-1",
+              "eli-fx-uno-misaki-step-2",
+            ],
+            document: "daily-2026-07-25",
+            documentTargets: [
               "eli-fx-car-voice",
               "eli-fx-garagara-and-voice",
               "eli-fx-open-can",
@@ -1483,14 +1515,11 @@ if (documentText) {
               "eli-fx-uno-misaki-step-1",
               "eli-fx-uno-misaki-step-2",
             ],
-            document: "daily-2026-07-25",
           },
           {
             source: "tunnel",
             targets: [
               "eli-fx-car-voice",
-              "eli-fx-garagara-and-voice",
-              "eli-fx-open-can",
               "eli-fx-uno-misaki-clap-1",
               "eli-fx-uno-misaki-clap-2",
               "eli-fx-uno-misaki-clap-3",
@@ -1529,10 +1558,12 @@ if (documentText) {
                   " -> " +
                   targetId,
               );
-            if (check.document) {
-              const document = payload.documents.find(
-                (entry) => entry.id === check.document,
-              );
+          }
+          if (check.document) {
+            const document = payload.documents.find(
+              (entry) => entry.id === check.document,
+            );
+            for (const targetId of check.documentTargets || check.targets) {
               if (!(document?.recordIds || []).includes(targetId)) {
                 report(
                   "Structured document recordIds are missing sound material: " +
@@ -1548,19 +1579,15 @@ if (documentText) {
           ...[
             ["eli-texture-aoki-bird-1", "Aokigahara"],
             ["eli-texture-aoki-birds-and-crickets", "Aokigahara"],
-            ["eli-texture-aoki-birds-and-crow", "Aokigahara"],
-            ["eli-texture-aoki-birds-and-people", "Aokigahara"],
-            ["eli-texture-aoki-birds-dialogue", "Aokigahara"],
-            ["eli-texture-aoki-birds-intensive", "Aokigahara"],
+            ["eli-texture-aoki-birds-and-intensive", "Aokigahara"],
             ["eli-texture-aoki-cricket", "Aokigahara"],
-            ["eli-texture-aoki-long-japanese-cricket", "Aokigahara"],
-            ["eli-texture-aoki-rain", "Aokigahara"],
-            ["eli-texture-aoki-wind", "Aokigahara"],
+            ["eli-texture-aoki-birds-and-crow", "Lake Saiko–Kawaguchiko shrine route"],
+            ["eli-texture-aoki-birds-and-people", "Lake Saiko–Kawaguchiko shrine route"],
+            ["eli-texture-aoki-birds-dialogue", "Lake Saiko–Kawaguchiko shrine route"],
+            ["eli-texture-aoki-rain", "Lake Saiko"],
           ],
           ...[
             ["eli-fx-car-voice", "Uno-Misaki Tunnel"],
-            ["eli-fx-garagara-and-voice", "Uno-Misaki Tunnel"],
-            ["eli-fx-open-can", "Uno-Misaki Tunnel"],
             ["eli-fx-uno-misaki-clap-1", "Uno-Misaki Tunnel"],
             ["eli-fx-uno-misaki-clap-2", "Uno-Misaki Tunnel"],
             ["eli-fx-uno-misaki-clap-3", "Uno-Misaki Tunnel"],
@@ -1571,6 +1598,7 @@ if (documentText) {
             ["eli-fx-uno-misaki-step-1", "Uno-Misaki Tunnel"],
             ["eli-fx-uno-misaki-step-2", "Uno-Misaki Tunnel"],
           ],
+          ["eli-fx-garagara-and-voice", "Kawaguchiko"],
           ...[
             ["nagahama-vox-song_1", "Nagahama"],
             ["nagahama-vox-song_2", "Nagahama"],
