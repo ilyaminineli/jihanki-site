@@ -1,4 +1,4 @@
-# JIHANKI — Cabinet Forecourt Game Design
+| `#other` | PERF / `performance` || `#text` | NOTES / `text-index` || `#sound` | SOUND / `sound` || `#music` | MUSIC / `music` || `#yokai` | DOCS / `text` || `#note` | UTAU / `utau` || `#photo` | PHOTO / `photo` || `#video` | VIDEO / `video` |# JIHANKI — Cabinet Forecourt Game Design
 
 **Role:** Game Designer  
 **Status:** Design contract refreshed against current `game-design` source; remaining owner UI corrections and real-browser acceptance are explicitly outstanding  
