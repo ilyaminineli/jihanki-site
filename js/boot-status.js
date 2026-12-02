@@ -114,7 +114,7 @@
     ],
     fieldmixStopped: [
       "FIELD MIX / STOPPED",
-      "FIELD MIX / STOPPED",
+      "FIELD SOURCES / STOPPED",
       "SOUND LAB / IDLE",
     ],
     archaeology: [
