@@ -123,13 +123,14 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
     html.includes('href="css/game-action-buttons.css"'),
     "the original application must load the action-bank stylesheet",
   );
-  const bankStart = html.indexOf('<div id="game-action-buttons"');
-  const bankEnd = html.indexOf("</div>", bankStart);
+  const bankMatch = html.match(
+    /<div\s+id="game-action-buttons"[\s\S]*?<\/div>/,
+  );
   assert.ok(
-    bankStart >= 0 && bankEnd > bankStart,
+    bankMatch,
     "the eight-button action bank must be a separate cabinet element",
   );
-  const bank = html.slice(bankStart, bankEnd + 6);
+  const bank = bankMatch[0];
   assert.match(
     bank,
     /role="group"/,
@@ -358,13 +359,14 @@ test("physical round-button activation uses one shared button cue without duplic
 test("the eight round controls use decorative SVG glyphs and full scene-specific accessible names", async () => {
   const index = await readProjectFile("index.html");
   const host = await readProjectFile("js/game/cabinet-host.mjs");
-  const bankStart = index.indexOf('<div id="game-action-buttons"');
-  const bankEnd = index.indexOf("</div>", bankStart);
+  const bankMatch = index.match(
+    /<div\s+id="game-action-buttons"[\s\S]*?<\/div>/,
+  );
   assert.ok(
-    bankStart >= 0 && bankEnd > bankStart,
+    bankMatch,
     "the icon bank must remain in the original cabinet",
   );
-  const bank = index.slice(bankStart, bankEnd + 6);
+  const bank = bankMatch[0];
 
   const iconSlots = [
     ...bank.matchAll(
@@ -546,7 +548,7 @@ test("compact CRT panels route long-form content through the existing machine-ow
     "the superseded inline object-details disclosure must not return",
   );
   assert.match(pocketDialog, /function renderPocketDetailsDialog/);
-  assert.match(pocketDialog, /item\.description \|\| item\.inspectText/);
+  assert.match(pocketDialog, /item\.description\s*\|\|\s*item\.inspectText/);
   assert.match(pocketDialog, /truthLayer/);
   assert.match(
     pocketDialog,
@@ -778,7 +780,7 @@ test("the eight game actions map to the measured existing round cabinet buttons"
 });
 
 test("the cabinet and future action bank share the existing responsive 904 by 1656 viewport scale", async () => {
-  const index = await readProjectFile("index.html");
+  const machine = await readProjectFile("js/machine.js");
   const shell = await readProjectFile("css/machine-shell.css");
   const viewport = rule(shell, "#viewport");
 
@@ -790,23 +792,23 @@ test("the cabinet and future action bank share the existing responsive 904 by 16
     "the full cabinet is scaled as one coordinate system",
   );
   assert.match(
-    index,
-    /widthScale\s*=\s*Math\.min\(width\s*\/\s*904,\s*1\)/,
+    machine,
+    /widthScale\s*=\s*Math\.min\(\s*width\s*\/\s*MACHINE\.width,\s*1\s*\)/,
     "the existing viewport width scale must remain authoritative",
   );
   assert.match(
-    index,
-    /heightScale\s*=\s*Math\.min\(height\s*\/\s*1656,\s*1\)/,
+    machine,
+    /fitScale\s*=\s*Math\.min\(\s*width\s*\/\s*MACHINE\.width,\s*height\s*\/\s*MACHINE\.height,\s*1\s*\)/,
     "the existing viewport height scale must remain authoritative",
   );
   assert.match(
-    index,
-    /root\.style\.setProperty\(["']--scale["']/,
+    machine,
+    /document\.documentElement\.style\.setProperty\(["']--scale["']/,
     "the live application must set the shared machine scale",
   );
   assert.match(
-    index,
-    /machine-scroll/,
+    machine,
+    /classList\.toggle\(["']machine-scroll["'],\s*scrollable\)/,
     "short/narrow viewports must use the existing scrollable machine mode",
   );
 });
@@ -1158,7 +1160,7 @@ test("existing machine close, backdrop and Escape routes close game dialogs thro
 
   assert.match(
     machineSource,
-    /getElementById\(["']artifact-close["']\)\.addEventListener\(["']click["'],\s*closeArtifact\)/,
+    /document\s*\.getElementById\(["']artifact-close["']\)\s*\.addEventListener\(["']click["'],\s*closeArtifact\)/,
     "the existing close button must use the machine-owned close function",
   );
   assert.match(

@@ -327,7 +327,7 @@ test("physical HOME exits game mode to JIHANKI home while preserving game progre
     "the existing machine transition must protect pending archive transactions",
   );
 
-  const keydownStart = host.indexOf('document.addEventListener("keydown"');
+  const keydownStart = host.lastIndexOf('"keydown",');
   const keydown = host.slice(keydownStart);
   assert.match(
     keydown,
@@ -350,19 +350,18 @@ test("the eight physical selectors preserve archive navigation inside game mode"
   const machine = await readProjectFile("js/machine.js");
 
   const selectorRows = [
-    "| \`#video\` | VIDEO / \`video\` |",
-    "| \`#photo\` | PHOTO / \`photo\` |",
-    "| \`#note\` | UTAU / \`utau\` |",
-    "| \`#yokai\` | DOCS / \`text\` |",
-    "| \`#music\` | MUSIC / \`music\` |",
-    "| \`#sound\` | SOUND / \`sound\` |",
-    "| \`#text\` | NOTES / \`text-index\` |",
-    "| \`#other\` | PERF / \`performance\` |",
+    /\|\s*`#video`\s*\|\s*VIDEO\s*\/\s*`video`/,
+    /\|\s*`#photo`\s*\|\s*PHOTO\s*\/\s*`photo`/,
+    /\|\s*`#note`\s*\|\s*UTAU\s*\/\s*`utau`/,
+    /\|\s*`#yokai`\s*\|\s*DOCS\s*\/\s*`text`/,
+    /\|\s*`#music`\s*\|\s*MUSIC\s*\/\s*`music`/,
+    /\|\s*`#sound`\s*\|\s*SOUND\s*\/\s*`sound`/,
+    /\|\s*`#text`\s*\|\s*NOTES\s*\/\s*`text-index`/,
+    /\|\s*`#other`\s*\|\s*PERF\s*\/\s*`performance`/,
   ];
   for (const row of selectorRows) {
-    assert.ok(design.includes(row), "Game Design §5 must preserve " + row);
+    assert.match(design, row, "Game Design §5 must preserve " + row);
   }
-
   const bank = html.match(/<div id="products">([\s\S]*?)<\/div>/);
   assert.ok(
     bank,
@@ -458,7 +457,7 @@ test("physical pickup collects only the pending Forecourt Carbon Slip and yields
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   const machine = await readProjectFile("js/machine.js");
   const start = host.indexOf("if (pickupButton)");
-  const end = host.indexOf('document.addEventListener("keydown"', start);
+  const end = host.indexOf('  "keydown",', start);
   assert.ok(
     start >= 0 && end > start,
     "the game pickup arbitration handler must be present",
@@ -505,7 +504,7 @@ test("physical pickup collects only the pending Forecourt Carbon Slip and yields
 test("MEMORY / PICK UP opens the game Pocket in Return Channel and does not dispense archive stock", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   const start = host.indexOf("if (pickupButton)");
-  const end = host.indexOf('document.addEventListener("keydown"', start);
+  const end = host.indexOf('  "keydown",', start);
   const pickup = host.slice(start, end);
 
   assert.match(
@@ -518,7 +517,7 @@ test("MEMORY / PICK UP opens the game Pocket in Return Channel and does not disp
 test("a second Forecourt pickup reports the held Carbon Slip without invoking archive dispense", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   const start = host.indexOf("if (pickupButton)");
-  const end = host.indexOf('document.addEventListener("keydown"', start);
+  const end = host.indexOf('  "keydown",', start);
   const pickup = host.slice(start, end);
   const held = pickup.indexOf("const held");
   assert.ok(
@@ -578,7 +577,7 @@ test("the existing artifact window provides readable long-form content and optio
   );
   assert.match(
     html,
-    /role="group" aria-label="Machine window controls"/,
+    /role="group"\s+aria-label="Machine window controls"/,
     "window controls must be grouped accessibly",
   );
   assert.match(
