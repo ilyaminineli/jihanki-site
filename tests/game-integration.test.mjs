@@ -297,12 +297,12 @@ test(
     );
     assert.match(
       engineSource,
-      /root\\.JIHANKI_GAME_ENGINE\\s*=\\s*Object\\.freeze\\(\\{\\s*API_VERSION:\\s*1,\\s*create,\\s*validateDefinition,/s,
+      /root\.JIHANKI_GAME_ENGINE\s*=\s*Object\.freeze\(\{\s*API_VERSION:\s*1,\s*create,\s*validateDefinition,/s,
       "the public engine global must expose API_VERSION 1 and create()",
     );
     assert.match(
       hostSource,
-      /engine\\s*=\\s*window\\.JIHANKI_GAME_ENGINE\\.create\\(\\{\\s*world,\\s*objects:\\s*world\\.objects,\\s*quests:\\s*world\\.quests,/s,
+      /engine\s*=\s*window\.JIHANKI_GAME_ENGINE\.create\(\{\s*world,\s*objects:\s*world\.objects,\s*quests:\s*world\.quests,/s,
       "the active CRT host must instantiate its world through the public factory",
     );
   },
