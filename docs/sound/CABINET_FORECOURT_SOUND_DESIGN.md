@@ -2,11 +2,11 @@
 
 **Role:** Sound Designer  
 **Branch:** `game-design`  
-**Latest shared source snapshot re-audited:** `cd2e6181acff5c8f6e43e7d066e5469420645253` (2 December 2026 remote branch audit)  
+**Latest shared source snapshot re-audited:** `9b1b3e6d7e0ff09e2514325f9fb3be515fc16671` (2 December 2026 Sound-owned soundscape update; current branch `game-design`)  
 **Sound-map event-contract commit:** `9803169835023dcfcb0d45b5c80d9bbf8f410c8a`  
 **Earlier Sound commits:** `0eda845286b255b5f7c38c7bdc7cc29168cf9f28`, `9a44601dbe87ef79fdb131be41d7e90dd236ff04`, `f7e7627c0d9c417e08c6ee2a7a1703a8aafe3aeb`  
 **Task / feature:** `JH-SND-001` / `JH-FTR-016`  
-**Final-round status:** **READY WITH KNOWN LIMITATIONS** — the source-level audio integration is aligned to the machine-hosted build; real-browser and audible playback verification remain for the owner  
+**Final-round status:** **READY WITH KNOWN LIMITATIONS** — cue/event mapping and active-mute interruption are source-integrated and automated-QA-covered; real-browser audible playback, mix and device acceptance remain outstanding  
 **Scope:** Soundscape definition and documentation only. No application, CSS, game-engine, machine-control, archive, audio-runtime or QA-owned source files changed.
 
 ## 1. Binding sound identity
@@ -144,10 +144,14 @@ Do not enable it until it has been auditioned and a scene-scoped player can resp
 - Selector and physical-control sounds occur only on explicit activation; not on hover or focus.
 - The forecourt-hum and return-pipe Listen interactions record `sound-heard` and provide written responses. They do not start another field recording.
 - Missing, blocked or muted audio does not block any action or progression.
-- The existing `js/audio.js` mute function mutes the ambient loop and prevents new cue creation, but it does not retain references to one-shot `Audio` objects already playing. An already-started `sfx()` or `eventCue()` can therefore continue after mute is enabled.
-- `eventSequence()` keeps the active cue in a local variable and checks `muted` only when starting each next item. If mute remains enabled until the active item ends, the next cue is suppressed; the active item is not stopped. If the visitor unmutes before that item ends, the sequence can advance when it finishes. This is a source-level control-flow finding, not an audible playback measurement.
-
-**Recommended Web-owned follow-up (not implemented by Sound):** preserve the existing `JIHANKI_AUDIO` API, preference key and single audio owner, but retain handles for active one-shots and the current sequence. When shared mute is enabled, stop/pause active one-shots and invalidate the remaining sequence so it cannot unexpectedly resume after unmute. Do not add a game-only player, audio context or mute control. This runtime change belongs to the Web Developer; Sound does not edit `js/audio.js` under the current ownership contract.
+- Archive and game modes share `jihanki.audio.muted.v1`; there is no game-only mute control or preference.
+- Reduced-motion and audio preferences remain independent.
+- Selector and physical-control sounds occur only on explicit activation; not on hover or focus.
+- The forecourt-hum and return-pipe Listen interactions record `sound-heard` and provide written responses. They do not start another field recording.
+- Missing, blocked or muted audio does not block any action or progression.
+- The Web-owned `js/audio.js` implementation now tracks active one-shot `Audio` instances. When the shared mute setting changes from off to on, it advances the event-sequence generation, pauses and rewinds active one-shots, and invalidates the rest of any in-progress `eventSequence()`. Re-enabling sound does not resume a sequence cancelled by mute.
+- QA's current soundscape handoff test verifies that active `sfx()`, event-cue and sequence instances stop/rewind, that an interrupted Carbon Slip pickup sequence does not resume after unmute, and that new cues remain blocked while muted.
+- These are source and automated-harness findings, not an audible measurement. Browser/device stop latency, audible balance, activation restrictions and mute-preference persistence still require listening tests.
 
 ### Accepted machine-operated hotspot feedback
 
@@ -231,53 +235,51 @@ The source diff since Sound's evidence refresh commit `a070433ed30fe1fe15f87c7e4
 
 Archive run **#1403 / ID `46735188964`** for `c5389ad` and run **#1404 / ID `46735337992`** for `f70d18b` were still in progress when checked. QA run **#164 / ID `46735338004`** was queued for `f70d18b`. Do not represent these current-HEAD checks as passed until completed.
 
-### Current locked-branch audit — 2 December 2026
+### Current locked-branch audit — 2 December 2026 (post-parallel implementation)
 
-The latest remote `game-design` HEAD inspected before this Sound update is `cd2e6181acff5c8f6e43e7d066e5469420645253`. Since the previous Sound audit at `8a0089b1980296a553f95cf30950be09feaabe15`, seven shared commits arrived: Game Designer documentation, Web Developer accessible-group markup and its service-worker cache refresh, QA's group-semantics assertion, Web's corresponding owner-brief update, and two Web handoff refinements. The changed paths are confined to Design/QA/Web-owned documents, `index.html`, `sw.js`, the QA group assertion and the owner-correction brief. No Sound-owned file, audio runtime, game host or Systems event source changed.
+The locked remote write target remains `game-design`. The branch existed and was verified before editing; the latest branch SHA available from the remote pull-request base inspection at the start of this continuation was `d1cb1a24a81ca5740bec7540a4203d97d23e70ea`. The Sound-owned soundscape update was then committed directly to `game-design` as `9b1b3e6d7e0ff09e2514325f9fb3be515fc16671`. No other branch was used. No local checkout is available in this session, so no local working-tree cleanliness claim is made.
 
-Current source revisions inspected before this Sound update:
+The current source revisions inspected from `game-design` are:
 
-- `data/game-soundscape.json`: prior blob `c750fe7072e0bcf9db8339cdc6c92adc950d4f48`; this Sound update changes only the descriptive `accessibility.currentMuteLimitation` field, preserving all cue/profile/source mappings.
-- `js/audio.js`: `221db3edfc26470dbb3867306f4fad61c178c913`.
-- `js/game/cabinet-host.mjs`: `cdaa7711cda9823be190cf87ac5618d3b86155db`.
-- `js/game-engine.js`: `212ad896940e38cb334676ff1744fcd85b8f8c7d`.
-- `tests/soundscape-handoff.test.mjs`: `8b7b73e00e3af329a2b06cbdbddd044bf3fdb537` (QA-owned).
+- `data/game-soundscape.json`: updated to blob `c5c6d7a18c5df4e93b59db55256b0d483feb08e9` by Sound commit `9b1b3e6d7e0ff09e2514325f9fb3be515fc16671`.
+- `js/audio.js`: `af93927f996321de5353d18da882858e0db4ed79` (Web-owned; read-only inspection).
+- `js/game/cabinet-host.mjs`: `9c87754ba2ca3f71ed0202e286e8186414630bf9` (Web-owned; read-only inspection).
+- `tests/soundscape-handoff.test.mjs`: `875a0eaf68305fa0cfe7ca013f9544fc83bb359c` (QA-owned; read-only inspection).
+- `docs/qa/CABINET_FORECOURT_QA_REPORT.md`: `a65e40311a425f1d4d2d0ae5c8894dffffef8fad` (QA-owned; read-only inspection).
+- `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`: `0e0bbc6f4f33e4a6a08c147b16a5a8bf9325feb3` (QA-owned; read-only inspection).
 
-Exact-HEAD Actions evidence on the inspected pre-update HEAD:
+#### Current shared-mute behaviour
 
-- QA run **#189 / ID `46749018588`**, source `cd2e6181acff5c8f6e43e7d066e5469420645253`: **success; 90 passed, 0 failed, 0 skipped, 0 TODO**. The focused host test verifies one shared `button` cue after accepted flagged `operate`, no cue for rejected/accepted-unflagged/flagged non-`operate`, and action-before-cue ordering.
-- Archive validation run **#1429 / ID `46749018660`**, source `cd2e6181acff5c8f6e43e7d066e5469420645253`: **success**. JavaScript syntax, game/state validation, interface/shell checks, archive/relationship/local-asset validation and media-manifest validation passed; 361 runtime archive records and 341 assets were reported.
-- The accessible action-bank group semantics assertion is included in the same QA baseline. It does not change the Sound event contract or prove physical screen-reader/touch behaviour.
+The previous Sound audit described the one-shot mute tail as an unresolved Web follow-up. That finding is now superseded by the Web implementation already present on the shared branch:
 
-The cue mapping remains aligned with the source. The existing profile levels correspond to the `js/audio.js` profile table; the machine-bed reference level `0.095` matches `PROFILES.idle.volume`. The two game event bindings remain `machine-operated` / `cooling-switch` → one accepted-result `button` call, and `object-collected` / `obj-carbon-slip` → first accepted pickup `takeOff → pickupClose`. No second event listener, audio owner, loop or mute preference is needed.
+- `js/audio.js` stores active one-shots in `activeOneShots`.
+- On the transition into muted state, `toggleMute()` increments `eventSequenceGeneration` and calls `stopActiveOneShots()`.
+- Active one-shots are paused and rewound to `currentTime = 0`; their handles are released.
+- Each `eventSequence()` captures the generation and checks it before continuing. A mute transition invalidates the remainder even if the visitor unmutes before the current cue's normal end.
+- The existing `JIHANKI_AUDIO` owner, API and `jihanki.audio.muted.v1` preference remain unchanged. No second player, loop, audio context or mute control was introduced.
 
-The source review also confirms a mute limitation: `toggleMute()` mutes the ambient loop and blocks new cue creation, but `sfx()` and `eventCue()` do not retain their active one-shot `Audio` handles. `eventSequence()` checks mute before each next clip; the active clip is not cancelled. If the user unmutes before that clip ends, the next sequence item may still start. The map's current-limitations description is being clarified to match this actual control flow. The Web-owned runtime follow-up remains a recommendation, not an implemented fix: track and stop active one-shots and invalidate the remaining sequence on shared mute, while preserving the existing API and preference.
+QA's `tests/soundscape-handoff.test.mjs` includes the test “shared mute stops active one-shots and permanently cancels a queued pickup sequence”. It exercises active one-shot stop/rewind, suppression of replacement cue creation, and no sequence resumption after unmute. This remains a harness assertion; it is not proof of audible stop latency on physical hardware.
 
-The Work Board and Feature Registry remain Coordinator-owned. Their current text still says the focused host call-count test is pending, despite the green exact-HEAD QA run #189; the Work Board also carries stale QA-003 handoff-refresh text. Sound did not edit either file. JH-SND-001 correctly remains `owner-test-needed` because audible playback and mute behaviour still require browser/device audition.
+#### Current automated evidence and acceptance boundary
 
-The latest remote `game-design` HEAD inspected for this Sound refresh is `18b4505d1a7827d877b76fb4380a4a60fa49dfe2`. Since the preceding Sound audit, QA repaired and covered the host call-count test, QA refreshed its report/playtest guide/handoff, Web refreshed its handoff, and Game Design refreshed its own design document/handoff. Those changes did not alter Sound-owned files, the shared audio runtime, the game host or the sound-map data. Current audited source blobs remain:
+The latest QA report records:
 
-- `data/game-soundscape.json`: `c750fe7072e0bcf9db8339cdc6c92adc950d4f48`.
-- `js/audio.js`: `221db3edfc26470dbb3867306f4fad61c178c913`.
-- `js/game/cabinet-host.mjs`: `cdaa7711cda9823be190cf87ac5618d3b86155db`.
-- `tests/soundscape-handoff.test.mjs`: `8b7b73e00e3af329a2b06cbdbddd044bf3fdb537` (QA-owned).
+- QA baseline run **#235 / Actions ID `46756085490`**, tested HEAD `837f9c345a8da82506d0d384e3981a220bbf6586`: **94 passed, 0 failed, 0 skipped, 0 TODO**. The suite includes cue dispatch and active-mute/sequence-cancellation coverage.
+- Archive/reference validation **#1478 / Actions ID `46756085423`**, on the same tested HEAD: success across all stages; 361 runtime archive records and 341 media-manifest assets.
 
-Exact-HEAD Actions evidence:
+These are the latest results recorded in the QA report, not a claim that this Sound documentation/soundscape commit has itself been rerun through CI. No local Node tests or browser/device listening were performed by Sound in this session.
 
-- QA run **#180 / ID `46747197301`**, source `18b4505d1a7827d877b76fb4380a4a60fa49dfe2`: **success; 90 passed, 0 failed, 0 skipped, 0 TODO**. This includes the focused host test for one `button` cue after an accepted flagged `operate`, and no cue for rejected, accepted-unflagged or flagged non-`operate` cases; it also checks action-before-cue ordering.
-- Archive validation run **#1420 / ID `46747197202`**, source `18b4505d1a7827d877b76fb4380a4a60fa49dfe2`: **success**. JavaScript syntax, game-world/state, interface/shell, archive/relationship/local-asset and media-manifest stages passed. The validator reported 361 runtime archive records and 341 manifest assets.
-- Earlier QA runs #175–#179 also passed after the transient #173/#174 test-extraction failure was corrected in QA commit `162ae890eee72050f83bbe4b02109b3012df3047`. No unresolved automated cue-count failure remains.
+The remaining Sound acceptance is real-browser/device verification of first-gesture ambient activation, selector and accepted-operation cues, Carbon Slip pickup sequence, archive dispense separation, HOME return, mute persistence, prompt one-shot stop, mix balance and sound-off progression. No audible playback, device stop latency or screen-reader audio-session result is claimed.
 
-The automated host cue-count gap is now closed. This does not replace a real-browser audible playback or mute test. The Work Board and Feature Registry are Coordinator-owned and have not yet been refreshed to reflect that this host call-count test now passes; the latest Feature Registry text still lists it as pending. Sound did not edit those shared files. The `JH-SND-001` task remains `owner-test-needed` because real playback/mute audition is outstanding.
+#### Assignment, ownership and corrections
 
-### Not verified by Sound Design
-
-- Real-browser audible playback, mix balance, browser audio restrictions and the owner-perceived cue level.
-- Actual mute persistence and one-shot tail behaviour on a physical browser/device.
-- Touch-device or screen-reader playback behaviour.
-- Desktop/mobile visual verification and the unfamiliar-player 5–10-minute session.
-
-No local checkout, `git status` or local Node command was available in this role session. The current QA evidence is from GitHub Actions, not a locally executed test. The project owner should use `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md` for the independent browser/device pass.
+- Registered task / feature: `JH-SND-001` / `JH-FTR-016`.
+- Sound-owned paths: `data/game-soundscape.json`, `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md`, and `docs/agents/handoffs/sound-designer.md`. The handoff is maintained separately in the Sound role file.
+- Visitor access path: **not player-facing**. The JSON remains declarative cue/source/profile metadata and is not runtime-loaded. No DOM selector, visitor control, label, handler, position or responsive rule was added or changed.
+- The shared owner is still Web-owned `window.JIHANKI_AUDIO` in `js/audio.js`; the Systems engine remains audio-agnostic. The cue map still binds `machine-operated` / `cooling-switch` to one accepted-result `button` cue, and `object-collected` / `obj-carbon-slip` to first accepted Carbon Slip pickup `takeOff → pickupClose`. No cue, source ID, archive provenance or profile mapping was changed.
+- Reviewed `docs/implementation/owner-correction-briefs/README.md` and the complete `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md` brief. No individual correction item directly changes the Sound-owned cue map. C1–C4 remain `IN_PROGRESS`; C5 remains `BLOCKED` pending integrated browser/device acceptance. Sound did not edit the owner-correction ledger.
+- `JH-SND-001` remains `owner-test-needed`: mute interruption is now implemented and automated-test-covered, but real-browser audible playback and device acceptance are still open. The Work Board and Feature Registry remain Integration-Coordinator-owned; Sound did not edit them.
+- `eli-texture-road-crickets` remains disabled. Its archive provenance does not establish the Cabinet Forecourt as the recording location, and no optional scene-scoped playback adapter has been approved.
 
 ## 9. Cross-role handoff
 
