@@ -537,7 +537,7 @@ export function applySpotAction(
     return {
       state,
       accepted: false,
-      message: "That detail is not present in this space.",
+      message: "That detail is not available here.",
     };
 
   if (spot.action === "enter") {
@@ -578,7 +578,7 @@ export function applySpotAction(
       return {
         state,
         accepted: false,
-        message: "The object definition is unavailable.",
+        message: "That object is unavailable.",
       };
     const alreadyHeld = state.inventoryObjectIds.includes(object.id);
     if (!alreadyHeld) state.inventoryObjectIds.push(object.id);
@@ -607,7 +607,7 @@ export function applySpotAction(
         state,
         accepted: false,
         message:
-          "This archive record is not available in the loaded catalogue.",
+          "That archive record is unavailable.",
       };
     if (!state.viewedArchiveRecordIds.includes(record.id))
       state.viewedArchiveRecordIds.push(record.id);
@@ -615,7 +615,7 @@ export function applySpotAction(
     return {
       state,
       accepted: true,
-      message: "Opening documentary archive record " + record.id + ".",
+      message: "Opening " + (record.title || "archive record") + ".",
       effect: { archiveRecordId: record.id },
     };
   }
@@ -680,7 +680,7 @@ export function applySpotAction(
       return {
         state,
         accepted: false,
-        message: "The comparison notes are unavailable.",
+        message: "The Three Marks comparison is unavailable.",
       };
     const questState = state.questStates[quest.id] || {
       status: "locked",
@@ -703,9 +703,9 @@ export function applySpotAction(
         state,
         accepted: false,
         message:
-          "The marks do not line up yet (" +
+          "The marks are not ready to compare yet (" +
           progress.completed +
-          "/" +
+          " of " +
           progress.total +
           "). " +
           (spot.incompleteText || "There is no need to hurry."),
@@ -742,7 +742,7 @@ export function applySpotAction(
   return {
     state,
     accepted: false,
-    message: "This interaction is not supported.",
+    message: "That action is unavailable here.",
   };
 }
 
