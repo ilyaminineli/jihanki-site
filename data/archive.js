@@ -10,7 +10,8 @@ const ARCHIVE = {
       author: "eli",
       group: "JAPAN / AUDIOVISUAL WORKS",
       file: "media/video/富士山六大妖怪　(saikoneon　動画).mp4",
-      description: "A straight-faced fictional folklore film. Six invented yōkai are assigned places around Fuji and characteristic signs: leaves turning in windless air, a change in spring-water levels, stones moved in fog, a voice travelling through flowers, footprints on an empty old road and an unseen protective boundary. The oral traditions and old records are invented; the film is an homage to yōkai stories and kaidan television.",
+      description:
+        "A deadpan fictional yokai documentary modelled on Japanese folklore programmes and kaidan broadcasts. Six invented beings are presented as though they belonged to old local traditions; the creatures, stories and records are fictional, not real folklore.",
     },
     {
       id: "mountain-remembers-mv",
@@ -21,7 +22,8 @@ const ARCHIVE = {
       author: "eli",
       group: "JAPAN / AUDIOVISUAL WORKS",
       file: "media/video/山は覚えている｜The Mountain Remembers｜MV.mp4",
-      description: "A fragment-built music video from the Fuji Five Lakes, Aokigahara, Lake Saiko and roads around Mount Fuji. Cedar paths, caves, shrines, tunnels and vending machines pass through the edit with field recordings and three UTAU voices. The landscapes gradually become characters; the lyrics return to lost names, old prayers and voices the mountain seems to keep. The mountain is quiet, but it remembers.",
+      description:
+        "A music video assembled from footage around Mount Fuji, the Fuji Five Lakes, Aokigahara and Lake Saiko. Cedar paths, roads, lakes, caves, shrines, tunnels and vending machines appear alongside field recordings and three UTAU voices. The lyrics return to lost names, old prayers and voices the mountain seems to keep.",
       voices: [
         "茜音イーライ (Akane Iirai)",
         "友人 (Eugene)",
@@ -52,7 +54,8 @@ const ARCHIVE = {
       author: "takismana",
       group: "JAPAN / AUDIOVISUAL WORKS",
       file: "media/video/Gonshan.mp4",
-      description: "An experimental music video based on Kitahara Hakushū's 1911 poem “Higanbana”. Takismana's In-sen pentatonic composition and UTAU voices accompany a collage of old newspapers, footprints and crimson spider lilies. In the work's story, a father visits his seven-year-old daughter's grave each day; her spirit speaks through the flowers and draws him into an endless morning and ritual.",
+      description:
+        "Experimental visual music inspired by Kitahara Hakushu's Higanbana, using the In-sen pentatonic scale and digital collage around frozen time and cyclical loss.",
       voices: ["Takismana", "Eugene"],
     },
     {
@@ -64,7 +67,8 @@ const ARCHIVE = {
       author: "takismana",
       group: "JAPAN / AUDIOVISUAL WORKS",
       file: "media/video/Tunnel.mp4",
-      description: "Uno-Misaki Tunnel is imagined as a giant tape recorder. Footsteps, toll-booth coins and a courier's bicycle from different decades remain in its walls; an experimental dance, a doubled figure and camera clicks bring the tunnel's imagined memory into the frame. Tracker music is combined with field recordings made inside the tunnel.",
+      description:
+        "An audiovisual exploration of Uno-Misaki Tunnel as a fictional recording device whose walls preserve footsteps, coins, engines, bicycles and layers of time.",
     },
     {
       id: "hotaru",
@@ -75,7 +79,8 @@ const ARCHIVE = {
       author: "takismana",
       group: "JAPAN / AUDIOVISUAL WORKS",
       file: "media/video/Hotaru.mp4",
-      description: "At a river at twilight, fireflies become voices from the other side. The verses move through echoes of ancient blades, love that burns without touch and the silent play of unborn souls; “Is that you?” returns each night. Takismana connects the firefly's brief light with mono no aware. Music and lyrics by Takismana; dance and editing by Takismana; cinematography by Varvara Andreeva.",
+      description:
+        "A twilight river journey in which fireflies become voices from the other side, drawing on Japanese legends and mono no aware.",
       voices: ["Takismana", "Akane Iirai", "Eugene"],
     },
     {
