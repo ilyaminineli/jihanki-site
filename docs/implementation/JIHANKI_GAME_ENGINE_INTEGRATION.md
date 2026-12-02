@@ -225,7 +225,7 @@ The public snapshot's `persistence` object retains `available` and `readOnly` an
 
 - `loadedFrom`: `"new"`, `"primary"` or `"backup"`, identifying the source of the state loaded for this session.
 - `recovered`: whether the load path recovered from a backup or had to fall back after a damaged/unusable primary save.
-- `loadWarning`: the load/migration warning reason, or `null` for a normal load. Examples include `"corrupt-json"`, `"invalid-save"`, `"future-version"` and `"storage-unavailable"`.
+- `loadWarning`: the load/migration warning reason, or `null` for a normal load. Examples include `"corrupt-json"`, `"invalid-save"`, `"invalid-backup-corrupt-json"`, `"future-version"` and `"storage-unavailable"`.
 
 These diagnostics are deliberately separate from `available`: a backup may be restored while browser storage remains writable, and a fresh in-memory session may be running because browser storage is unavailable. The engine exposes the information; the Web host owns any visitor-facing presentation.
 
