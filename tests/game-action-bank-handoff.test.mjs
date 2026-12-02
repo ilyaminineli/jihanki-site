@@ -541,14 +541,15 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.match(pocket, /description\.length > 120/);
   assert.match(pocket, /description\.slice\(0,\s*117\)/);
   assert.match(pocket, /data-game-dialog="pocket-details"/);
-  assert.match(pocket, /VIEW OBJECT DETAILS/);
+  assert.match(pocket, /EXAMINE OBJECT/);
+  assert.match(pocket, /data-game-object=/);
   assert.match(pocket, /data-game-return/);
   assert.doesNotMatch(
     pocket,
     /crt-game-item-detail|INSPECT OBJECT/,
     "the superseded inline object-details disclosure must not return",
   );
-  assert.match(pocketDialog, /function renderPocketDetailsDialog/);
+  assert.match(pocketDialog, /function renderPocketDetailsDialog\\(objectId\\)/);
   assert.match(pocketDialog, /item\.description\s*\|\|\s*item\.inspectText/);
   assert.match(pocketDialog, /truthLayer/);
   assert.match(

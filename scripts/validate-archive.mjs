@@ -89,6 +89,11 @@ try {
   vm.runInContext(read("js/geography.js"), context, {
     filename: "js/geography.js",
   });
+  for (const file of [
+    "data/relationships/record-links.js",
+    "data/relationships/place-links.js",
+    "data/relationships/trails.js",
+  ]) vm.runInContext(read(file), context, { filename: file });
   vm.runInContext(read("js/relationships.js"), context, {
     filename: "js/relationships.js",
   });

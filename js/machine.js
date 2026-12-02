@@ -524,7 +524,7 @@
     activeArtifact = null;
     lastFocusedElement = document.activeElement;
     artifactContent.innerHTML =
-      '<div class="exploration-panel"><div class="exploration-heading"><span></span><h1>' +
+      '<div class="exploration-panel"><div class="exploration-heading"><span></span><h1 id="artifact-dialog-title">' +
       esc(title) +
       "</h1></div>" +
       content +
@@ -532,6 +532,7 @@
     artifactContent.querySelectorAll("img").forEach(bindImageFallback);
     artifact.classList.add("open");
     artifact.setAttribute("aria-hidden", "false");
+    artifact.setAttribute("aria-labelledby", "artifact-dialog-title");
     artifactClose?.focus();
     announce(title + " opened.");
   }
@@ -798,6 +799,7 @@
       widthToggle.textContent = "WIDE VIEW";
     }
     artifact.setAttribute("aria-hidden", "true");
+    artifact.removeAttribute("aria-labelledby");
     if (artifactContent.querySelector(".sound-installation")) {
       window.JIHANKI_SOUNDSCAPE.dispose(artifactContent);
     }

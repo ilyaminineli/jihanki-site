@@ -945,3 +945,8 @@
     font-size: 9.2px;
   }
 }
+
+
+/* Pocket list actions stay attached to the object they describe. */
+#screen-content .crt-game-pocket-item { display: grid; gap: 7px; }
+#screen-content .crt-game-pocket-examine { justify-self: start; min-width: 116px; min-height: 34px; }
