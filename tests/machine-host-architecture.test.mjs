@@ -569,6 +569,7 @@ test("the existing artifact window provides readable long-form content and optio
   const html = await readProjectFile("index.html");
   const machine = await readProjectFile("js/machine.js");
   const artifactStyles = await readProjectFile("css/artifact.css");
+  const gameDialogStyles = await readProjectFile("css/game-dialog.css");
 
   assert.match(
     html,
@@ -621,7 +622,7 @@ test("the existing artifact window provides readable long-form content and optio
     "long-form and list reading content must use a larger font and comfortable line height",
   );
   assert.ok(
-    artifactStyles.includes("max-width: 92ch"),
+    gameDialogStyles.includes("max-width: 92ch"),
     "expanded text must retain a comfortable reading measure",
   );
   assert.ok(

@@ -550,7 +550,8 @@ test("compact CRT panels route long-form content through the existing machine-ow
     "the superseded inline object-details disclosure must not return",
   );
   assert.match(pocketDialog, /function renderPocketDetailsDialog\\(objectId\\)/);
-  assert.match(pocketDialog, /item\.description\s*\|\|\s*item\.inspectText/);
+  assert.match(pocketDialog, /item\.description\s*\|\|\s*"No description available\."/);
+  assert.match(pocketDialog, /item\.inspectText/);
   assert.match(pocketDialog, /truthLayer/);
   assert.match(
     pocketDialog,
