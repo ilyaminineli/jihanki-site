@@ -1,5 +1,9 @@
 # JIHANKI — Cabinet Forecourt Collaborator Playtest Guide
 
+## Gameplay change since the last documented QA run — 2 December 2026
+
+The previous automated/browser evidence in this guide predates the P0 Three Marks rework. The discovery remains optional to enter, but completion now requires five conditions and the cooling relay must still be active when COMPARE is activated. The guide below has been updated to test that sequence and relay-off invalidation. The new tests and source changes have been committed, but no fresh Actions run or browser/device session has yet validated this updated guide against the current HEAD. Treat old screenshots and results as historical evidence for the earlier implementation only.
+
 **Status:** Core integrated desktop/mobile Chromium flow and desktop action-bank keyboard sequence completed; one Pocket-dialog contrast violation and one archive checksum failure remain open. Physical-device, screen-reader, audible-playback and project-owner acceptance are pending.
 **Target session:** 5–10 minutes
 **Audience:** Collaborators unfamiliar with the archive and its design documents
@@ -82,8 +86,8 @@ The eight tall archive selectors and the eight smaller game-action buttons are s
 | ---------- | -------------------------------- | ------------------------------------- |
 | `button_1` | FACE — `cabinet-face`            | RELAY — `relay-plate`                 |
 | `button_2` | PHOTO — `photo-two` / `photo-02` | PIPE — `return-pipe`                  |
-| `button_3` | LISTEN — `forecourt-hum`         | USE SLIP — `slip-slot` (optional)     |
-| `button_4` | SEAM — `service-seam`            | COOLING — `cooling-switch` (optional) |
+| `button_3` | LISTEN — `forecourt-hum`         | USE SLIP — `slip-slot`     |
+| `button_4` | SEAM — `service-seam`            | COOLING — `cooling-switch` |
 | `button_5` | WAIT — `forecourt-wait`          | COMPARE — `three-cut-marks`           |
 | `button_6` | STATUS — game Status panel       | WAIT — `channel-wait`                 |
 | `button_7` | POCKET — game inventory          | POCKET — game inventory               |
@@ -137,8 +141,8 @@ The eight smaller buttons are separate from the archive selectors. Verify the pi
 | ------ | --------------------------------- | ------------------------------------- |
 | 1      | FACE — inspect `cabinet-face`     | RELAY — inspect `relay-plate`         |
 | 2      | PHOTO — open canonical `photo-02` | PIPE — select Listen at `return-pipe` |
-| 3      | LISTEN — `forecourt-hum`          | USE SLIP — `slip-slot` (optional)     |
-| 4      | SEAM — enter via `service-seam`   | COOLING — `cooling-switch` (optional) |
+| 3      | LISTEN — `forecourt-hum`          | USE SLIP — `slip-slot`     |
+| 4      | SEAM — enter via `service-seam`   | COOLING — `cooling-switch` |
 | 5      | WAIT — `forecourt-wait`           | COMPARE — `three-cut-marks`           |
 | 6      | STATUS — game Status panel        | WAIT — `channel-wait`                 |
 | 7      | POCKET — game inventory           | POCKET — game inventory               |
@@ -236,14 +240,20 @@ Do not teach the controls unless the participant cannot proceed after a reasonab
 
 **Pass signals:** the transition is discoverable but not mandatory to understand the opening; the second space feels like part of the machine-world; the participant can retrace the transition.
 
-### D. Object and optional discovery — approximately 1–2 minutes
+### D. Object and optional discovery — approximately 2–3 minutes
 
-1. Let the participant find and inspect the collectible.
-2. Observe whether its action and result are understandable.
-3. Allow optional exploration for the discovery sequence.
-4. Do not reveal its two or three conditions. Record what evidence the participant used, whether the result felt earned and whether it could be skipped.
+1. Let the participant find and retrieve the Carbon Slip through physical MEMORY / PICK UP. Do not explain its use in advance.
+2. Let the participant enter Return Channel and inspect the relay plate.
+3. Let the participant select LISTEN at the return pipe. Record whether they understand the written three-pulse / pause clue without relying on audible playback.
+4. Let the participant try COMPARE before seating the slip or activating the relay. Observe whether the feedback identifies the missing operation(s) without giving away the whole mechanism.
+5. Let the participant seat the Carbon Slip at the slot and operate the cooling relay until the CRT readout reports its active/vibrating state. Do not tell them which operation to perform first.
+6. Let the participant compare again. A successful comparison should preserve one Return-Channel Rubbing and one discovery note in the game-local Pocket/Notebook.
+7. On the same test save, switch the relay off after the state had been ready, then compare again. It must be blocked with clear guidance; reactivate the relay and verify comparison succeeds.
+8. Repeat the completed comparison and verify that the reward and note are not duplicated. Then revisit the scene and inspect the recorded state.
 
-**Pass signals:** collecting is explicit and repeat-safe; the object has a clear identity and useful response; the optional discovery is deterministic; the visitor is not punished for missing it; no arbitrary waiting or random roll is required for essential progress.
+Do not tell the participant the five authored conditions before the session. The quest is optional to enter and complete, but the slip-seating and relay operations are not optional once they choose to complete it.
+
+**Pass signals:** the visitor can infer the mechanism from presented evidence; the paper and relay operations have visible causal consequences; the relay-off state invalidates readiness; feedback makes recovery clear; successful completion feels earned and is repeat-safe. No arbitrary waiting, random roll, timer, hearing-only clue or irreversible failure is required.
 
 ### E. Record and return — approximately 1 minute
 
@@ -264,7 +274,7 @@ Do not teach the controls unless the participant cannot proceed after a reasonab
 1. Reload the page and verify that intended game progress persists.
 2. Verify that an interrupted or corrupt save cannot strand the visitor.
 3. Verify the ambient player remains silent before any pointer, key or touch gesture. Then make one deliberate interaction and confirm the existing shared loop activates once, without creating a second player or loop.
-4. In Return Channel, operate the cooling relay after reaching its hotspot; confirm the action feedback and listen for its single shared button cue.
+4. In Return Channel, inspect the relay, read the written pipe clue, seat the Carbon Slip and operate the cooling relay. Confirm the CRT readout reports each current state. Switch the relay off after all other conditions are met and verify COMPARE is blocked; reactivate it and complete the comparison. The single shared button cue is optional enrichment, not a clue or gate.
 5. Toggle the existing machine mute control, reload, and verify the shared preference persists.
 6. Repeat the interaction with sound muted; confirm the written response and state change remain understandable without audio.
 7. On a separate fresh test profile/save where the Carbon Slip is awaiting pickup, activate physical MEMORY / PICK UP and enable mute while the first pickup cue is active. The expected implementation response is immediate stop/rewind of active one-shots and cancellation of the remaining pickup sequence.
@@ -368,7 +378,7 @@ A session is a successful first-time playtest when the participant can:
 - discover at least one meaningful interaction without instruction;
 - enter and leave another space;
 - collect the object and understand the response;
-- encounter or intentionally skip the optional discovery;
+- encounter or intentionally skip the optional discovery; if attempting it, complete the causal five-condition sequence and test relay-off invalidation;
 - return to the cabinet;
 - explain in their own words how the internal space relates to the machine.
 
