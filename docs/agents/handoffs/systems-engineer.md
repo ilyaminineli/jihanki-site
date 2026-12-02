@@ -1,5 +1,121 @@
 # Systems Engineer — Persistent Handoff
 
+## Final coordinated implementation round — Systems stabilization (2 December 2026)
+
+**Systems contribution status: READY WITH KNOWN LIMITATIONS** for the project owner's independent manual playtest. The engine/save subsystem is integrated with the canonical cabinet host and its current automated regression checks pass. This is not whole-application acceptance or release sign-off.
+
+### 1. Role, branch and reconstruction
+
+- **Role:** Systems Engineer; role unchanged.
+- **Repository:** `ilyaminineli/jihanki-site`.
+- **Locked write branch:** `game-design` only.
+- **Starting / first inspected remote HEAD:** `7586607f58885b04a1937909956f6dc2caea4fc0`.
+- **Latest shared HEAD inspected before this handoff update:** `7586607f58885b04a1937909956f6dc2caea4fc0`.
+- **Previous Systems handoff contribution:** `c9110e2dde1fc5db03e93f48a46b4284ba695a81`; the Systems runtime/save implementation from the preceding stabilization remains unchanged.
+- **Remote changes preserved since the previous Systems handoff:** QA `f17ef7dac34fa0eddce3688df36be26e0e8adc15`, Game Design `3ef9e433fe99a2f9d0c3d133d0ce709d3a813a89`, QA `3811526909d100cbddb6f4ede89a227d5b0ce232`, and QA `7586607f58885b04a1937909956f6dc2caea4fc0`. Compare from `c9110e2` to this HEAD shows changes only in the Game Designer handoff, QA handoff/report/playtest guide and `scripts/browser-qa.mjs`. These were preserved.
+- **Local checkout:** unavailable. No local `git status`, local Node execution, or clean-working-tree claim is made. Source inspection and writes use the remote GitHub repository API with an explicit `game-design` target.
+- **PR/deployment:** no PR merge, release or deployment action was performed.
+
+### 2. Required research and owner-correction review
+
+Re-read `docs/README.md`, the current Work Board and Feature Registry, the owner-correction index and the complete applicable `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md` brief. Also inspected the binding Machine Integration Contract, current Systems/QA/Game Designer/Sound/Web role handoffs, the QA report and owner playtest guide, the engine/state/condition/save modules, schemas, engine tests, active cabinet host and `index.html` script order.
+
+- **Relevant owner-correction brief:** JH-UI-001, principally C1 (physical HOME/save-preserving exit) and C4 (reuse of the machine-owned artifact window). No other brief is listed in the current owner-correction index.
+- **Current correction state:** C1–C4 remain **IN_PROGRESS**; C5 remains **BLOCKED**. This Systems review did not alter the original ledger and did not mark any correction SOLVED or DEFERRED.
+- **Field Impression:** JH-OWN-001 remains an unresolved project-owner scope decision. The existing bounded `recordImpression()` route and game-local save support are preserved; no new scope was added and no assumption of approval is made.
+- **Ownership:** Work Board, Feature Registry, integration reports and the owner-correction index remain Integration Coordinator-owned and were not edited.
+
+### 3. Engine and cabinet-host integration verified
+
+The active player-facing application remains `index.html`; game scenes are rendered inside the existing `#screen-content`. The current script order loads `game-conditions.js`, `game-state.js`, `game-save.js` and `game-engine.js` before `js/game/cabinet-host.mjs`.
+
+The active host's `boot()` fetches the canonical `data/game/world.json` and calls:
+
+```js
+window.JIHANKI_GAME_ENGINE.create({
+  world,
+  objects: world.objects,
+  quests: world.quests
+});
+```
+
+It then obtains a snapshot and subscribes to engine updates. The engine exports `API_VERSION: 1`, `create` and `validateDefinition` on `window.JIHANKI_GAME_ENGINE`. The live host uses `performAction`, state snapshots, persistence diagnostics, save import/export/reset and the optional bounded Field Impression method. No separate playable shell, route, iframe, renderer or game-only audio owner was added.
+
+Engine review covered definition validation and stable references; deterministic condition evaluation; scene transitions and return; inspection; repeat-safe collection/use; quest-stage progression and rewards; subscriptions and detached snapshots; save persistence, migration, malformed/future-version handling, import/export and game-only reset; and save recovery diagnostics. No new Systems-owned runtime defect was established that justified another code change in this feature-frozen round.
+
+The preceding Systems save-recovery correction remains present:
+- `getSnapshot().persistence` exposes `loadedFrom`, `recovered` and `loadWarning` in addition to `available` and `readOnly`.
+- Corrupt primary data and invalid orphaned backups are preserved in the game recovery namespace and reported; future-version saves retain read-only handling.
+- Game save storage remains isolated under `jihanki.game-engine.*`; reset does not clear archive collection, receipts, credits, stock or unrelated preferences.
+
+The in-world `engine.returnToStart()` action is not physical cabinet HOME. Physical HOME exits game mode through the machine-owned `JIHANKI_MACHINE.exitGameMode()` path and preserves game progress. The machine-owned `openGameDialog/closeGameDialog` adapter reuses the existing `#artifact` window and lifecycle; Web consumes that API for expanded game panels. These are distinct boundaries and must remain so.
+
+### 4. QA TODO reconciliation — factory API
+
+The current full suite reports two tracked TODOs:
+
+1. **ArrowLeft/ArrowRight hotspot focus cycling:** a Web Developer host-renderer task; not Systems-owned.
+2. **“The agreed JIHANKI_GAME_ENGINE factory API is exposed to the renderer”:** this TODO is attached to the legacy `tests/game-integration.test.mjs` fake-browser harness, which loads the retired `js/game/app.mjs` implementation. That legacy app imports the older pure-function modules directly. The canonical `index.html` application is different: its active `cabinet-host.mjs` demonstrably calls `window.JIHANKI_GAME_ENGINE.create()`, and the engine global is exported by `js/game-engine.js`. The TODO therefore does **not** describe a missing factory on the current integrated application. QA should replace/retire the legacy-harness assertion or add an assertion against the canonical cabinet host; Systems has not edited the QA-owned test or relabeled the TODO.
+   
+This distinction should be reconciled by QA and the Integration Coordinator so the final readiness record does not misreport the live host as missing its factory API.
+
+### 5. Verification at the current integrated HEAD
+
+**Exact source / commit:** `7586607f58885b04a1937909956f6dc2caea4fc0` on `game-design`.
+
+- **GitHub Actions QA baseline run** `46919358894`: success. Command `node --test tests/*.test.mjs`, Node.js 22 in CI — **112 tests, 110 passed, 0 failed, 0 skipped, 2 tracked TODO**. Both Systems engine core/save test files are included in this run.
+- **Archive/reference workflow** `46919358872`: focused world/game-core validation **14/14 passed**; interface validation passed. Archive integrity then failed with `Media checksum mismatch: media/video/README.txt`; subsequent media-manifest validation was skipped. This is outside Systems ownership.
+- **Integrated desktop/mobile Chromium job** `143596179549` in workflow `46919358872`: the browser run exercised the integrated path but the workflow is **FAILED** on the existing serious Pocket-details `color-contrast` finding at desktop and mobile emulation. QA's log identifies the contrast issue as the browser failure; Web owns the label styling. Do not record this as a browser pass or as a Systems engine failure.
+- **CI status boundary:** the successful QA baseline is automated regression evidence. Chromium is headless desktop/mobile emulation, not physical-device, screen-reader or audible-playback acceptance.
+- **Not performed:** no local Node run, no local browser session, no physical device, no screen-reader session and no audible mix/playback audition by Systems.
+
+The relevant current source blobs inspected include:
+- `js/game-engine.js`: `d8c3c8bdc60d4ee7206ae31489fb176a86e72170`
+- `js/game-state.js`: `eabc648d2eb6188077749ab20026f5e1263494f7`
+- `js/game-conditions.js`: `34fdc0a5e93148cf3eeb2a1b9a97098efff48369`
+- `js/game-save.js`: `472a004eb48f668a4bf4218e7677ce71c740153d`
+- `tests/game-engine-core.test.mjs`: `3e9b11cf21afc9d644953370540e74e960d080be`
+- `tests/game-engine-save.test.mjs`: `cf82c319ae3eddf186f1576047b47a2195d2917d`
+- Active host `js/game/cabinet-host.mjs`: `9c87754ba2ca3f71ed0202e286e8186414630bf9`
+
+### 6. Remaining issues, priorities and owners
+
+- **P0 — Systems:** none identified in the reviewed engine/state/condition/save path.
+- **P1 — Web:** serious Pocket-details `FICTIONAL` label contrast remains open in desktop/mobile Chromium (QA reports 4.49:1 against 4.5:1). Correct Web-owned styling and rerun axe/browser QA.
+- **P1 — archive/media owner via Integration Coordinator:** archive integrity check reports `media/video/README.txt` checksum mismatch. Reconcile against the intended media manifest without changing authored descriptions or media provenance.
+- **P2 — Web/QA:** hotspot ArrowLeft/ArrowRight focus cycling remains a tracked TODO. Ordinary visible button focus and keyboard Enter activation have separate passing browser evidence; this TODO is not a missing engine factory.
+- **P2 — QA / Integration Coordinator:** remove the stale legacy-harness factory TODO or make it test the actual `index.html` / cabinet host path. Keep Systems ownership out of QA-only tests.
+- **Owner acceptance still pending:** physical-device touch ergonomics, screen-reader announcements, audible playback/mute behavior, and unfamiliar-player pacing remain unverified. Sound's automated mute/cue checks do not substitute for audible device testing.
+- **Owner decision:** JH-OWN-001 must decide whether the existing optional Field Impression is included or deferred. Do not expand it before that decision.
+- **Integration tracking:** Work Board and Feature Registry carry an older audited HEAD and stale descriptions/status in places; the Integration Coordinator owns reconciliation. JH-SYS-003 remains listed in-progress there even though the public dialog adapter and the corrected HOME/dialog contract are present in source/docs; any status change requires coordinator evidence review, not a Systems-only edit.
+
+### 7. Owner playtest notes for the Systems subsystem
+
+Use the existing guide's canonical launch path: update `game-design`, start a static server with `python -m http.server 8000` (Windows: `py -m http.server 8000`), open `http://localhost:8000/`, then enter through PHOTO → canonical `photo-02` → FOLLOW RETURN TRACE. Do not open the retired `game.html` route as the game.
+
+During the owner pass, prioritize:
+1. collect the Carbon Slip, enter Return Channel, inspect/use relevant objects, and confirm repeat interactions do not duplicate items or quest rewards;
+2. reload and confirm the game restores intended scene, inventory, flags, quest stages and notebook entries;
+3. export a save, import it into a separate clean test profile, and confirm invalid/foreign imports are rejected without replacing current progress;
+4. reset only through SAVE / STATUS → RESET GAME SAVE and verify the ordinary JIHANKI archive collection, purchases, receipts and preferences remain intact;
+5. exercise physical HOME and BACK TO TRACE as different operations and confirm re-entry preserves game progress.
+
+The exact game-only storage keys for technical recovery are:
+- `jihanki.game-engine.save.v1`
+- `jihanki.game-engine.backup.v1`
+- `jihanki.game-engine.recovery.v1`
+
+Do not use `localStorage.clear()`; the archive and machine state are not game-save data.
+
+### 8. Final Systems recommendation
+
+**READY WITH KNOWN LIMITATIONS** — the engine/save subsystem is integrated and its automated regression suite is green at the audited HEAD. The owner can begin independent manual playtesting of this subsystem while the Web contrast, archive checksum, QA TODO reconciliation and physical-device/accessibility/audio acceptance remain open. This status is not a claim that JIHANKI as a whole is ready, fully verified or ready for release.
+
+**Changed paths in this final Systems stabilization continuation:** this handoff only. No additional runtime, schema, test, application, CSS, audio, archive, Work Board, Feature Registry or owner-correction file was changed.
+
+---
+
+
 ## Current continuation — JH-SYS-001 save recovery diagnostics (2 December 2026)
 
 **Systems status: SAVE-LOAD RECOVERY DIAGNOSTICS IMPLEMENTED; SYSTEMS QA GREEN.** This is a bounded Systems-owned engine/save improvement. It does not change player-facing UI or close any owner-correction item.
