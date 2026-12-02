@@ -32,8 +32,6 @@ const GAME_ACTION_GLYPHS = Object.freeze({
     '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10h3l4-3v10l-4-3H4zM14 9c2 2 2 4 0 6M17 6c4 3 4 9 0 12"/></svg>',
   threshold:
     '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5v17M17 3.5v17M7 12h4M17 12h-4M11 8v8M13 8v8"/></svg>',
-  pause:
-    '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14"/></svg>',
   status:
     '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx=".6"/><path d="M7 15v-3M11 15V9M15 15v-5M19 15v-2M6 17h12"/></svg>',
   pocket:
@@ -79,10 +77,10 @@ const GAME_ACTIONS_BY_SCENE = Object.freeze({
       hotspot: "service-seam",
     },
     {
-      label: "WAIT",
-      accessibleName: "Wait at the Forecourt",
-      glyph: "pause",
-      hotspot: "forecourt-wait",
+      label: "COMPARE",
+      accessibleName: "Compare the three marks (available in Return Channel)",
+      glyph: "compare",
+      disabled: true,
     },
     {
       label: "STATUS",
@@ -226,7 +224,7 @@ function syncGameActionButtons() {
     const icon = button.querySelector("[data-game-action-label]");
     if (icon)
       icon.innerHTML = action ? GAME_ACTION_GLYPHS[action.glyph] || "" : "";
-    button.disabled = !visible || !action;
+    button.disabled = !visible || !action || action.disabled === true;
     if (label) {
       button.setAttribute("aria-label", label);
       button.title = label;
@@ -968,7 +966,7 @@ if (gameActionBank) {
         ) - 1;
       const action =
         GAME_ACTIONS_BY_SCENE[snapshot().machineDisplay.sceneId]?.[index];
-      if (!action) return;
+      if (!action || action.disabled) return;
       if (action.panel) renderGame(action.panel);
       else if (action.hotspot) performHotspot(action.hotspot);
     },

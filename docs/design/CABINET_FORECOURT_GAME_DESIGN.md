@@ -94,7 +94,7 @@ The cabinet is one persistent application. CRT contents change without replacing
 | ------------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Ordinary machine home                             | Existing JIHANKI home/archive screen                  | Original archive selectors, COIN, HOME, pickup, receipts, collections and service behaviour.                                                                                                       |
 | Cabinet Forecourt                                 | Forecourt Signal / surface trace                      | Game hotspots and game-local Status, Pocket and Notebook panels appear inside the CRT. Original physical selectors continue to open archive categories.                                            |
-| Return Channel                                    | Internal service diagram / operation view             | In-CRT hotspots inspect the relay, listen to the pipe, seat the slip, operate the relay, compare and wait. Seating the slip and activating the relay are required to complete the optional investigation. Physical selectors continue archive navigation. MEMORY / PICK UP opens Pocket. |
+| Return Channel                                    | Internal service diagram / operation view             | In-CRT hotspots inspect the relay, listen to the pipe, seat the slip, operate the relay and compare. Seating the slip and activating the relay are required to complete the optional investigation. Physical selectors continue archive navigation. MEMORY / PICK UP opens Pocket. |
 | Archive category opened during game mode          | Existing archive category content inside the same CRT | Original machine selector handler opens the category. The host adds BACK TO TRACE to restore the previous game scene.                                                                              |
 | Canonical archive record opened from a game scene | Existing record viewer/media in the same CRT          | The record remains canonical; FOLLOW RETURN TRACE or BACK TO TRACE restores the saved game display.                                                                                                |
 | Game Pocket                                       | Game-local inventory panel inside the CRT             | Shows game objects; it does not replace the canonical archive collection.                                                                                                                          |
@@ -132,7 +132,7 @@ The original `js/machine.js` selector handler reads each button's `data-category
 
 When a selector opens an archive category while game mode is active, the host keeps the engine's scene/save intact and adds **BACK TO TRACE** in the same CRT. Returning restores the exact scene context. Opening a category or record must not silently trigger a quest action or mutate game inventory.
 
-Scene-specific actions such as inspect, listen, use, operate, compare, enter and wait remain labelled controls inside the CRT content. They do not overwrite the physical selector controls. When game mode is not active, the original archive behaviour remains unchanged.
+Scene-specific actions such as inspect, listen, use, operate, compare and enter remain labelled controls inside the CRT content. They do not overwrite the physical selector controls. When game mode is not active, the original archive behaviour remains unchanged.
 
 ### Additional eight-button game-action bank
 
@@ -150,7 +150,7 @@ The layout file gives positions but no labels or gameplay semantics. The followi
 | `button_2`    | **PHOTO** — open canonical `photo-02` via `photo-two` | **PIPE** — select LISTEN at `return-pipe`        |
 | `button_3`    | **LISTEN** — select `forecourt-hum`                   | **USE SLIP** — use `slip-slot`        |
 | `button_4`    | **SEAM** — enter Return Channel via `service-seam`    | **COOLING** — toggle `cooling-switch` |
-| `button_5`    | **WAIT** — pause via `forecourt-wait`                 | **COMPARE** — invoke `three-cut-marks`           |
+| `button_5`    | **COMPARE** — unavailable in Forecourt; available in Return Channel | **COMPARE** — invoke `three-cut-marks`           |
 | `button_6`    | **STATUS** — open the game-local Status panel         | **CYCLE** — toggle `pulse-cycle-selector` between STEADY and THREE / REST |
 | `button_7`    | **POCKET** — open game inventory                      | **POCKET** — open game inventory                 |
 | `button_8`    | **NOTEBOOK** — open game Field Notebook               | **NOTEBOOK** — open game Field Notebook          |
@@ -167,7 +167,7 @@ The following icon metaphors are design guidance for the Web Developer. They ide
 | `button_2` | Framed photograph (PHOTO)               | Short pipe with three pulse arcs (PIPE)      |
 | `button_3` | Sound waves (LISTEN)                    | Paper slip entering a narrow slot (USE SLIP) |
 | `button_4` | Split threshold / seam (SEAM)           | Four-blade cooling fan / vent (COOLING)      |
-| `button_5` | Pause bars (WAIT)                       | Three marks brought into alignment (COMPARE) |
+| `button_5`    | Three marks brought into alignment (COMPARE; unavailable in Forecourt) | Three marks brought into alignment (COMPARE) |
 | `button_6` | Small status display / meter (STATUS)   | Three contacts and a release gap (CYCLE)     |
 | `button_7` | Open pocket / shallow tray (POCKET)     | Open pocket / shallow tray (POCKET)          |
 | `button_8` | Folded field notebook (NOTEBOOK)        | Folded field notebook (NOTEBOOK)             |
@@ -178,7 +178,7 @@ The following icon metaphors are design guidance for the Web Developer. They ide
 | 2 / Forecourt      | Open the documentary photograph |
 | 3 / Forecourt      | Listen to the forecourt signal  |
 | 4 / Forecourt      | Enter the Return Channel        |
-| 5 / Forecourt      | Wait at the Forecourt           |
+| 5 / Forecourt      | Compare the three marks (available in Return Channel) |
 | 6 / Forecourt      | Open game status                |
 | 7 / Forecourt      | Open the game Pocket            |
 | 8 / Forecourt      | Open the game Field Notebook    |
@@ -277,14 +277,12 @@ The `position.x` and `position.y` values in `data/game/world.json` are percentag
 | Forecourt / `pickup-tray`          | Carbon Slip waiting at physical shutter | Collected only when MEMORY / PICK UP dispatches the action.                         |
 | Forecourt / `forecourt-hum`        | Optional Listen interaction             | Records the Listen action; written response remains available.                      |
 | Forecourt / `service-seam`         | Enter internal return path              | Changes CRT scene to `machine-interior`.                                            |
-| Forecourt / `forecourt-wait`       | Pause                                   | No timer, random event or hidden expiry.                                            |
 | Return Channel / `relay-plate`     | Inspect three marks                     | Satisfies one of the required discovery conditions.                                         |
 | Return Channel / `return-pipe`     | Listen to written pulse clue            | Satisfies one required condition when Listen is selected; playback is not required. |
 | Return Channel / `slip-slot`       | Seat Carbon Slip beside marks           | Sets `carbon-slip-seated`; required for comparison.                                                |
 | Return Channel / `cooling-switch`  | Operate cooling relay                   | Toggles `cooling-relay-on`; relay must be active at comparison time.                                               |
 | Return Channel / `three-cut-marks` | Compare the three traces                | Rechecks all five live conditions and completes the optional discovery only when the mechanism is correctly configured.                 |
 | Return Channel / `channel-return`  | Return to Forecourt                     | Local CRT transition; progress is preserved.                                        |
-| Return Channel / `channel-wait`    | Pause by pipe                           | No timer or timed gate.                                                             |
 
 ## 8. Optional discovery — The Three Marks
 
@@ -305,7 +303,7 @@ The engine records the third condition as the accepted Listen interaction (`soun
 
 COMPARE is non-punitive and reversible. Before all five conditions are met it gives contextual guidance; it does not consume the slip, lock the screen or create a fail state. The comparison rechecks the current relay flag at activation time. Switching the relay off after the interface reports readiness invalidates the comparison until the visitor operates it again. The reward and discovery notebook entry are granted once; repeating a completed comparison does not duplicate them.
 
-Seating the paper and operating the cooling relay are required to complete this optional investigation. Waiting and ambient playback remain optional. No timer, rapid clicking, random chance, coin insertion or external clock affects the quest.
+Seating the paper and operating the cooling relay are required to complete this optional investigation. Ambient playback remains optional. No timer, rapid clicking, random chance, coin insertion or external clock affects the quest.
 
 The slip gives the player a physical reference; the plate gives it a second reference; the pipe provides a written rhythm; the relay's active state makes the comparison operational. The player has to configure and observe a mechanism, not merely visit three hotspots. This remains fictional and is not a claim about the construction of the real photographed machine.
 
@@ -375,7 +373,7 @@ Carbon Slip retrieval may play the existing `takeOff` + `pickupClose` sequence o
 - The Return Channel pulse clue is fully described in text.
 - Reduced motion preserves scene information, hotspots and focus positions.
 - No clue depends on colour alone, audio alone, a timing window, random chance or pixel-perfect pointer placement.
-- Waiting is a pause, not a gate.
+- There is no WAIT action or time-based progression gate.
 - Storage failures must be reported honestly; do not imply account sync or server persistence.
 
 **Pacing target:** approximately 5–10 minutes for an unfamiliar first visit, paced by observation rather than waiting. This remains an unmeasured target. Do not add mandatory delays or repetitive actions to force a duration.
@@ -557,4 +555,4 @@ The selector and cooling state are separate saved flags. A wrong comparison does
 
 ### Action-bank dependency adjustment
 
-The Return Channel's button_6 is now CYCLE, replacing the no-op channel-wait mapping so the new mechanism can be operated through the existing physical game-action bank. The Forecourt WAIT remains a known no-op for M3. This mapping is explicit in the table above and is not physical-device acceptance of the full control grammar.
+The Return Channel's button_6 is CYCLE, replacing the earlier inert control mapping so the new mechanism can be operated through the existing physical game-action bank. Button_5 retains COMPARE semantics in both scenes: it invokes the Three Marks comparison in Return Channel and is natively disabled in Forecourt, where its accessible name explains that the action is available in Return Channel. The active world, schema and engine no longer expose WAIT. All eight original archive selectors and the measured round-control geometry remain unchanged. Automated control-state and browser checks cover this mapping; physical-device ergonomics and assistive-technology acceptance remain open.

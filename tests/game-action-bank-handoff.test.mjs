@@ -46,15 +46,7 @@ test("the eight new game-action controls have a complete design mapping matching
     ["button_2", 282, 883, "PHOTO", "photo-two", "PIPE", "return-pipe"],
     ["button_3", 437, 883, "LISTEN", "forecourt-hum", "USE SLIP", "slip-slot"],
     ["button_4", 593, 883, "SEAM", "service-seam", "COOLING", "cooling-switch"],
-    [
-      "button_5",
-      126,
-      1213,
-      "WAIT",
-      "forecourt-wait",
-      "COMPARE",
-      "three-cut-marks",
-    ],
+    ["button_5", 126, 1213, "COMPARE", "available in Return Channel", "COMPARE", "three-cut-marks"],
     ["button_6", 282, 1213, "STATUS", "Status panel", "CYCLE", "pulse-cycle-selector"],
     [
       "button_7",
@@ -110,6 +102,21 @@ test("the eight new game-action controls have a complete design mapping matching
       );
     }
   }
+});
+
+test("the active world and control grammar contain no inert WAIT action", async () => {
+  const world = JSON.parse(await readProjectFile("data/game/world.json"));
+  const schema = JSON.parse(await readProjectFile("data/game/schemas.json"));
+  const legacyCore = await readProjectFile("js/game/core.mjs");
+  const activeEngine = await readProjectFile("js/game-engine.js");
+  assert.ok(world.scenes.every((scene) =>
+    (scene.spots || []).every((spot) =>
+      spot.action !== "wait" && spot.id !== "forecourt-wait" && spot.id !== "channel-wait",
+    ),
+  ));
+  assert.equal(schema.$defs.spot.properties.action.enum.includes("wait"), false);
+  assert.doesNotMatch(legacyCore, /"wait"|spot\.action === "wait"/);
+  assert.doesNotMatch(activeEngine, /"wait"|action === "wait"/);
 });
 
 test("the new physical game-action bank is rendered, scene-mapped and isolated from archive selectors", async () => {
@@ -183,12 +190,18 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
     "the game host must define both scene action maps",
   );
   const mapping = host.slice(mappingStart, mappingEnd);
+  const forecourtCompareStart = mapping.indexOf('label: "COMPARE"');
+  const forecourtCompareEnd = mapping.indexOf('label: "STATUS"', forecourtCompareStart);
+  const forecourtCompare = mapping.slice(forecourtCompareStart, forecourtCompareEnd);
+  assert.match(forecourtCompare, /accessibleName: "Compare the three marks \(available in Return Channel\)"/);
+  assert.match(forecourtCompare, /glyph: "compare"/);
+  assert.match(forecourtCompare, /disabled: true/);
+  assert.doesNotMatch(mapping, /WAIT|forecourt-wait/);
   const expectedActions = [
     ["FACE", "cabinet-face"],
     ["PHOTO", "photo-two"],
     ["LISTEN", "forecourt-hum"],
     ["SEAM", "service-seam"],
-    ["WAIT", "forecourt-wait"],
     ["STATUS", "status"],
     ["POCKET", "pocket"],
     ["NOTEBOOK", "notebook"],
@@ -224,7 +237,7 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
     'artifact?.classList.contains("open")',
     "gameActionBank.hidden = !visible",
     'gameActionBank.setAttribute("aria-hidden", String(!visible))',
-    "button.disabled = !visible || !action",
+    "button.disabled = !visible || !action || action.disabled === true",
     'button.setAttribute("aria-label"',
     "button.title = label",
   ]) {
@@ -255,6 +268,11 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
     handler,
     /GAME_ACTIONS_BY_SCENE\[snapshot\(\)\.machineDisplay\.sceneId\]/,
     "the current scene must select the right button map",
+  );
+  assert.match(
+    handler,
+    /if \(!action \|\| action\.disabled\) return;/,
+    "native disabled controls must also guard direct/synthetic dispatch",
   );
   assert.match(handler, /renderGame\(action\.panel\)/);
   assert.match(
@@ -395,7 +413,6 @@ test("the eight round controls use decorative SVG glyphs and full scene-specific
       "photograph",
       "soundWaves",
       "threshold",
-      "pause",
       "status",
       "pocket",
       "notebook",
@@ -416,7 +433,7 @@ test("the eight round controls use decorative SVG glyphs and full scene-specific
   ].map((match) => match[1]);
   assert.equal(
     svgTemplates.length,
-    14,
+    13,
     "every glyph definition must contain one complete inline SVG",
   );
   for (const svg of svgTemplates) {
@@ -452,7 +469,7 @@ test("the eight round controls use decorative SVG glyphs and full scene-specific
       "Open the documentary photograph",
       "Listen to the forecourt signal",
       "Enter the Return Channel",
-      "Wait at the Forecourt",
+      "Compare the three marks (available in Return Channel)",
       "Open game status",
       "Open the game Pocket",
       "Open the game Field Notebook",

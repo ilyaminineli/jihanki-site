@@ -150,6 +150,21 @@ function definition() {
   };
 }
 
+test("the active engine rejects the removed WAIT action", async () => {
+  const api = await loadApi();
+  const config = definition();
+  config.world.scenes[0].hotspots.push({
+    id: "forecourt-wait",
+    actionId: "forecourt-wait",
+    action: "wait",
+    label: "Wait a moment",
+  });
+  assert.throws(
+    () => api.create(config),
+    /world\.scenes\[0\]\.hotspots\[4\]\.action is unsupported/,
+  );
+});
+
 test("Systems-owned JSON schemas are valid and version the data contracts", async () => {
   const world = JSON.parse(
     await readFile(

@@ -290,6 +290,8 @@ async function runViewport(browser, spec) {
       bankLabel: bank?.getAttribute("aria-label"),
       buttonCount: buttons.length,
       enabledButtons: buttons.filter((button) => !button.disabled).length,
+      compareDisabled: Boolean(buttons[4]?.disabled),
+      compareName: buttons[4]?.getAttribute("aria-label") || "",
       missingNames: buttons
         .filter((button) => !button.getAttribute("aria-label")?.trim())
         .map((button) => button.id),
@@ -303,8 +305,10 @@ async function runViewport(browser, spec) {
     fail(spec.name + ": the game-action bank did not become visible to assistive technology.");
   if (forecourt.bankRole !== "group" || forecourt.bankLabel !== "Cabinet game actions")
     fail(spec.name + ": the action bank lost its accessible group semantics.");
-  if (forecourt.buttonCount !== 8 || forecourt.enabledButtons !== 8)
-    fail(spec.name + ": all eight scene controls were not enabled in the Forecourt.");
+  if (forecourt.buttonCount !== 8 || forecourt.enabledButtons !== 7 || !forecourt.compareDisabled)
+    fail(spec.name + ": Forecourt must expose seven enabled actions and a disabled COMPARE control.");
+  if (!/COMPARE.*AVAILABLE IN RETURN CHANNEL/i.test(forecourt.compareName))
+    fail(spec.name + ": disabled Forecourt COMPARE does not explain where it is available.");
   if (forecourt.missingNames.length)
     fail(spec.name + ": action controls are missing accessible names: " + forecourt.missingNames.join(", "));
   const forecourtMetrics = await inspectOverflow(page, spec.name + " Cabinet Forecourt");
@@ -350,8 +354,9 @@ async function runViewport(browser, spec) {
     await page.keyboard.press("Shift+Tab");
     await page.keyboard.press("Tab");
     const tabSequence = [];
-    for (let index = 1; index <= 8; index += 1) {
-      if (index > 1) await page.keyboard.press("Tab");
+    const expectedControlNumbers = [1, 2, 3, 4, 6, 7, 8];
+    for (let index = 0; index < expectedControlNumbers.length; index += 1) {
+      if (index > 0) await page.keyboard.press("Tab");
       const focused = await page.evaluate(() => ({
         id: document.activeElement?.id || "",
         visible: Boolean(document.activeElement?.getClientRects().length),
@@ -360,7 +365,7 @@ async function runViewport(browser, spec) {
         outlineWidth: getComputedStyle(document.activeElement).outlineWidth,
       }));
       tabSequence.push(focused);
-      const expectedId = "game-action-" + index;
+      const expectedId = "game-action-" + expectedControlNumbers[index];
       if (focused.id !== expectedId)
         fail(
           spec.name + ": game-action Tab order expected " + expectedId +
@@ -371,7 +376,10 @@ async function runViewport(browser, spec) {
       if (!focused.focusVisible || focused.outlineStyle === "none" || focused.outlineWidth === "0px")
         fail(spec.name + ": " + expectedId + " has no visible keyboard focus indicator.");
     }
-    actionBankKeyboard = { tested: true, tabSequence };
+    const compareDisabled = await page.locator("#game-action-5").evaluate((button) => button.disabled);
+    if (!compareDisabled)
+      fail(spec.name + ": Forecourt COMPARE should be disabled and omitted from keyboard traversal.");
+    actionBankKeyboard = { tested: true, tabSequence, skippedDisabledCompare: true };
   }
 
   await page.screenshot({

@@ -31,6 +31,12 @@ const knownIds = new Set(archiveIds);
 const archiveRecords = [...knownIds].map((id) => ({ id }));
 errors.push(...validateWorld(world, archiveRecords));
 
+if ((world.scenes || []).some((scene) =>
+  (scene.spots || []).some((spot) => spot.action === "wait"),
+)) {
+  errors.push("game scenes must not expose the inert WAIT action");
+}
+
 if (
   schema?.$schema !== "https://json-schema.org/draft/2020-12/schema" ||
   !schema?.$defs

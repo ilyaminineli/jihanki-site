@@ -78,16 +78,6 @@
             "y": 57
           },
           "response": "The CRT switches to a diagram of the machine's return channel."
-        },
-        {
-          "id": "forecourt-wait",
-          "label": "Wait a moment",
-          "action": "wait",
-          "position": {
-            "x": 18,
-            "y": 83
-          },
-          "response": "The display holds on the same quiet scene. Nothing changes while you wait."
         }
       ]
     },

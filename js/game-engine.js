@@ -15,7 +15,6 @@
     "enter",
     "listen",
     "operate",
-    "wait",
     "collect",
     "use",
     "compare",
@@ -1020,7 +1019,7 @@
       }
 
       return commit(
-        action === "wait" ? "waited" : "action-performed",
+        "action-performed",
         {
           actionId: canonicalActionId,
           hotspotId: hotspot.id,

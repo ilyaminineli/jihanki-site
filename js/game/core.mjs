@@ -12,7 +12,6 @@ export const SPOT_ACTIONS = Object.freeze([
   "operate",
   "archive-record",
   "enter",
-  "wait",
 ]);
 export const CONDITION_TYPES = Object.freeze([
   "scene-visited",
@@ -660,18 +659,6 @@ export function applySpotAction(
       message: !current
         ? spot.onText || "The mechanism changes state."
         : spot.offText || "The mechanism returns to rest.",
-    };
-  }
-
-  if (spot.action === "wait") {
-    if (!state.waitedSpotIds.includes(spot.id))
-      state.waitedSpotIds.push(spot.id);
-    addEvent(state, "waited", { sceneId: scene.id, spotId: spot.id }, now);
-    return {
-      state,
-      accepted: true,
-      message:
-        spot.response || "A little time passes. Nothing is demanded of you.",
     };
   }
 

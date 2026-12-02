@@ -326,7 +326,7 @@ test("the active cabinet host exposes visitor impressions through the physical b
       "Open the documentary photograph",
       "Listen to the forecourt signal",
       "Enter the Return Channel",
-      "Wait at the Forecourt",
+      "Compare the three marks (available in Return Channel)",
       "Open game status",
       "Open the game Pocket",
       "Open the game Field Notebook",
@@ -341,6 +341,19 @@ test("the active cabinet host exposes visitor impressions through the physical b
       forecourtAccessibleNames,
       "the Forecourt pictograms must retain complete title text",
     );
+
+    assert.equal(
+      bank.buttons[4].disabled,
+      true,
+      "COMPARE must be present but natively unavailable outside the Return Channel",
+    );
+    const beforeUnavailableCompare = screen.innerHTML;
+    const cuesBeforeUnavailableCompare = audio.cues.length;
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[4] }),
+    });
+    assert.equal(screen.innerHTML, beforeUnavailableCompare);
+    assert.equal(audio.cues.length, cuesBeforeUnavailableCompare);
     for (const button of bank.buttons) {
       assert.match(
         button.label.innerHTML,
@@ -381,6 +394,11 @@ test("the active cabinet host exposes visitor impressions through the physical b
       bank.buttons.map((button) => button.getAttribute("aria-label")),
       returnChannelAccessibleNames,
       "the Return Channel must replace icon names with its full scene-specific accessible names",
+    );
+    assert.equal(
+      bank.buttons[4].disabled,
+      false,
+      "COMPARE becomes available in the Return Channel",
     );
     for (const button of bank.buttons) {
       assert.match(
