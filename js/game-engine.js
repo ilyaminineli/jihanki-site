@@ -394,10 +394,18 @@
     }
 
     let loaded = saveApi.load(storage, definition, now());
+    let loadSource = loaded.source || "new";
+    let loadRecovered = Boolean(loaded.recovered);
+    let loadWarning = loaded.warning || null;
     if (loaded.warning === "storage-unavailable") {
       storage = saveApi.createMemoryStorage();
       storageAvailable = false;
       loaded = saveApi.load(storage, definition, now());
+      // The in-memory retry is a new empty session, but the reason the
+      // persistent session was unavailable must remain visible to the host.
+      loadSource = loaded.source || "new";
+      loadRecovered = Boolean(loaded.recovered);
+      loadWarning = "storage-unavailable";
     }
     let state = loaded.state;
     let readOnly = Boolean(loaded.readOnly);
@@ -408,7 +416,10 @@
       } catch (_) {}
     } else if (loaded.migrated) {
       const migrated = saveApi.save(storage, state, definition, now());
-      if (!migrated.ok) storageAvailable = false;
+      if (!migrated.ok) {
+        storageAvailable = false;
+        loadWarning = migrated.reason || "storage-unavailable";
+      }
     }
     const listeners = new Set();
 
@@ -454,7 +465,13 @@
           completedStages: progress?.completedStageIds?.length || 0,
         };
       });
-      snapshot.persistence = { available: storageAvailable, readOnly };
+      snapshot.persistence = {
+        available: storageAvailable,
+        readOnly,
+        loadedFrom: loadSource,
+        recovered: loadRecovered,
+        loadWarning,
+      };
       return snapshot;
     }
 
