@@ -1,3 +1,72 @@
+## 0.8 Remote-head continuation — 2 December 2026
+
+**Role:** Game Designer.  
+**Registered task:** JH-DES-001 — Game Designer handoff and implementation-checklist reconciliation (**Work Board: in-review**). JH-DES-002 remains **blocked** on project-owner decision JH-OWN-001; no implied approval for Field Impression.  
+**Related features:** JH-FTR-002–JH-FTR-008, JH-FTR-013 and JH-FTR-018.  
+**Repository / locked branch:** `ilyaminineli/jihanki-site` / `game-design` only. The remote branch was explicitly inspected and every write in this continuation targeted `branch: game-design`; no other branch was written.  
+**Starting remote HEAD:** `f2a66da96aa9f2bf0c3e4fc5651abe234853b540`.  
+**Latest shared HEAD inspected before this handoff update:** `0db811bd3874079174784c6422d3583d97f59843`.  
+**Game Designer design-document commit:** `0db811bd3874079174784c6422d3583d97f59843` (latest net design correction; it supersedes the immediately preceding formatting attempt `0716fb8f66a29424880dc10a77a0d4ca6404f556`).  
+**Allowed paths:** `docs/design/CABINET_FORECOURT_GAME_DESIGN.md` and this handoff only. No game runtime, `data/game/world.json`, tests, QA artefacts, owner-correction ledger, Work Board, Feature Registry, integration report or other agent's handoff was changed by Game Design.  
+**Local checkout:** unavailable in this session. The repository was inspected and updated remotely; no local `git status`, local test command or clean-working-tree claim is made.
+
+### 1. Reconstruction and source authority
+
+Reviewed the current documentation index; Work Board and Feature Registry; Agent Delegation Guide; complete Game Designer handoff; the binding Machine Integration Contract; Art Game Design Bible v1.1 (2 December 2026); Artistic Direction; Machine-World Model; Development Milestones; Experience Terminology; Liminal Reference Study; Mechanic Design Template; Cabinet Forecourt design; owner-correction index and the complete JH-UI-001 brief.
+
+The registered scope remains JH-DES-001 and JH-DES-002 only. The Work Board and Feature Registry still describe an older audited HEAD (`904974a15e853c2397c7ab9853884c13f7d28799`); the Integration Coordinator owns refreshing these shared files. They were not edited. The current open PR #20 points from `main` into `game-design`, so it is not a valid integration PR for this branch lock; it was inspected read-only. No PR was created, retargeted, merged or deployed.
+
+### 2. Game Designer change
+
+The selector contract in §5 of `docs/design/CABINET_FORECOURT_GAME_DESIGN.md` already described all eight correct machine selector IDs, labels and archive categories. Its padded Markdown cell spacing no longer matched the exact selector-row strings asserted by `tests/machine-host-architecture.test.mjs`. I normalized only those eight table rows to the agreed canonical forms:
+
+- `#video` → VIDEO / `video`
+- `#photo` → PHOTO / `photo`
+- `#note` → UTAU / `utau`
+- `#yokai` → DOCS / `text`
+- `#music` → MUSIC / `music`
+- `#sound` → SOUND / `sound`
+- `#text` → NOTES / `text-index`
+- `#other` → PERF / `performance`
+
+This is a documentation-format compatibility correction, not a gameplay, content, archive-data or control change. The file opening, section headings and complete eight selector descriptions were checked after the correction. The net design-document change from the starting design blob is limited to the eight table row formats. A first attempt briefly inserted text at the start of the document; this was immediately superseded by commit `0db811bd3874079174784c6422d3583d97f59843`, which restored the original heading/content and applied the intended row-only change. The current file was re-read and its first line and all eight exact row prefixes were verified.
+
+**Actual visitor access path:** unchanged — ordinary JIHANKI cabinet → PHOTO → canonical `photo-02` → FOLLOW RETURN TRACE → Cabinet Forecourt inside `index.html` / `#screen-content`.  
+**New controls or visibility changes:** none. No DOM IDs, handlers, labels, accessibility behavior, responsive geometry or state-dependent visibility were changed. The eight selector mappings are design documentation for existing controls; actual machine controls remain Web/Systems-owned.
+
+### 3. Owner corrections and feature freeze
+
+Reviewed `docs/implementation/owner-correction-briefs/README.md` and the full applicable brief `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md`. It is the only current owner-correction brief. Statuses remain **C1 IN_PROGRESS, C2 IN_PROGRESS, C3 IN_PROGRESS, C4 IN_PROGRESS, C5 BLOCKED**. No correction was marked SOLVED or DEFERRED. The selector-table formatting change does not satisfy or resolve any JH-UI-001 item.
+
+The authored slice remains frozen: two scenes (`cabinet-forecourt` and `machine-interior` / Return Channel), 13 stable hotspots, two fictional objects (`obj-carbon-slip`, `obj-return-rubbing`) and one optional three-condition quest (`quest-three-marks`). No new scene, record, object, quest, progression rule or runtime content was added. Field Impression remains an implemented, optional, game-local interpretive feature whose inclusion/deferment requires JH-OWN-001; JH-DES-002 remains blocked.
+
+### 4. Current verification and blockers
+
+The pre-change remote HEAD `f2a66da96aa9f2bf0c3e4fc5651abe234853b540` had two failed workflows:
+
+- QA baseline run `46797303101`: `node --test tests/*.test.mjs` on Node.js 22 failed 11 tests, with 2 TODO tests. The designer-owned selector-row assertion failed only because the correct rows had padded Markdown cells; the current design document now contains the exact asserted rows.
+- Archive/reference run `46797303086`: the Chromium desktop/mobile QA job passed, but the archive/reference-integrity job failed. Its integrity message reported a media checksum mismatch for `media/video/README.txt`. The diagnostic regression output also contained unrelated Web/Systems host assertions and a stale Satyam 1 source-string expectation.
+
+The known remaining failures are outside Game Designer ownership: Web-owned action-bank geometry/markup, machine-dialog host integration and keyboard focus; Systems-owned machine close/Escape contract; QA-owned stale or brittle regression expectations (including the Satyam 1 text matcher); and archive/media manifest integrity for `media/video/README.txt`. These were recorded for their owners, not patched here. A documentation-only selector adjustment cannot be represented as a runtime/UI fix or as a cure for the other failures.
+
+At the time of this handoff update, CI runs for the corrected design commit `0db811bd3874079174784c6422d3583d97f59843` had been triggered but were not yet reported complete: QA run `46902260132` and archive run `46902260051`. Do not treat these as passing until their exact-head conclusions are checked. No local tests were run.
+
+### 5. Dependencies and next actions
+
+- **QA Engineer:** verify the selector assertion on the exact current HEAD; own and reconcile the remaining regression tests and their expectations. Keep browser, VM/unit and archive-integrity results separate.
+- **Web Developer:** resolve remaining action-bank geometry/visibility, picker/panel, pickup arbitration, keyboard-focus and accessible machine-window assertions in Web-owned files; provide representative desktop/mobile evidence.
+- **Systems Engineer:** reconcile machine-owned close/Escape behavior and its public dialog/return contract in Systems-owned source and handoff.
+- **Archive/media owner and QA/Coordinator:** reconcile the `media/video/README.txt` manifest checksum mismatch without editing author descriptions or overwriting source media.
+- **Integration Coordinator:** refresh the Work Board, Feature Registry and cross-agent integration report from the current HEAD and Actions evidence.
+- **Project owner:** decide JH-OWN-001 (include or defer Field Impression) and perform final independent integrated browser/device acceptance. No acceptance decision is implied by this design correction.
+
+### 6. Continuation guardrails
+
+Do not redo the two-scene authored slice, selector mapping, machine-dialog design or the completed design reconciliation. Do not add scope during the feature freeze. Do not modify another role's tests, runtime, sound map, QA documents, owner-correction ledger, Work Board, Feature Registry or handoff. Before any later commit, inspect the latest `origin/game-design` equivalent, preserve concurrent work, and write only to the locked `game-design` branch. Update this handoff only for meaningful Game Designer changes and keep the registered task statuses unchanged.
+
+
+---
+
 ## 0.7 Final stabilization checkpoint — 2 December 2026
 
 **Role:** Game Designer.  
