@@ -2,8 +2,9 @@
 
 **Purpose:** Canonical inventory of designed, implemented and visitor-accessible JIHANKI features.  
 **Owner:** Integration Coordinator. Specialists provide source/verification evidence in their own handoffs; they do not edit this registry.  
-**Audited branch / HEAD:** game-design / bb21e5158e33f28f83572d6c128c5c1b3d3e3379  
-**Main at comparison:** 2c008acb2471800258e2e8f1457eee942d4ea558 (branch diverged; 71 ahead / 1 behind)  
+**Audited runtime source:** bb21e5158e33f28f83572d6c128c5c1b3d3e3379  
+**Current documentation HEAD:** 179527f343d26ce6b65a59bb05a50819c50a69b0 (two doc-only commits after runtime snapshot)  
+**Main at comparison:** 2c008acb2471800258e2e8f1457eee942d4ea558 (runtime snapshot was 71 ahead / 1 behind; current docs-only branch HEAD is 73 ahead / 1 behind)  
 **Canonical player-facing host:** index.html / original vending-machine cabinet  
 **Related owner correction:** JH-UI-001 — C1–C4 IN_PROGRESS; C5 BLOCKED. The original brief remains the item-level resolution ledger.
 

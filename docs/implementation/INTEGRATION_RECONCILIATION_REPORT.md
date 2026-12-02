@@ -4,8 +4,9 @@
 **Repository:** [ilyaminineli/jihanki-site](https://github.com/ilyaminineli/jihanki-site)  
 **Locked branch:** game-design only  
 **Source HEAD audited:** bb21e5158e33f28f83572d6c128c5c1b3d3e3379  
+**Current documentation HEAD:** 179527f343d26ce6b65a59bb05a50819c50a69b0 (two docs-only commits after source audit)  
 **Main HEAD at comparison:** 2c008acb2471800258e2e8f1457eee942d4ea558  
-**Branch comparison:** diverged; 71 ahead / 1 behind main  
+**Branch comparison:** diverged; runtime snapshot 71 ahead / 1 behind main; current documentation branch 73 ahead / 1 behind main  
 **Canonical host:** index.html
 
 ## 1. Outcome
@@ -98,6 +99,6 @@ The Integration Coordinator alone owns the Feature Registry and Work Board. Spec
 
 ## 8. Git and release boundary
 
-This integration pass updates coordinator documentation only. All repository writes are constrained to game-design. The branch remains diverged from main (71 ahead / 1 behind). PR #18 remains closed, draft and unmerged and does not point at game-design. No merge, deployment, branch creation, force push, reset, rebase or history rewrite was performed.
+This integration pass updates coordinator documentation only. All repository writes are constrained to game-design. The branch remains diverged from main (73 ahead / 1 behind at the current documentation HEAD). PR #18 remains closed, draft and unmerged and does not point at game-design. No merge, deployment, branch creation, force push, reset, rebase or history rewrite was performed.
 
 **Final recommendation: NOT READY FOR OWNER TESTING.** The cabinet-hosted game and desktop/mobile Chromium flows are connected and browser-tested, but QA remains 118/120, the generated offline shell is stale and downstream archive-integrity checks are skipped, specialist handoffs remain stale, and JH-UI-001 is IN_PROGRESS/BLOCKED.

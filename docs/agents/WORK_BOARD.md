@@ -3,9 +3,10 @@
 **Purpose:** Track specialist ownership, status, dependencies and acceptance evidence.  
 **Board owner:** Integration Coordinator. Specialists refresh their own handoffs; they do not edit this board or Feature Registry.  
 **Locked shared branch:** game-design only  
-**Audited HEAD:** bb21e5158e33f28f83572d6c128c5c1b3d3e3379  
+**Audited runtime HEAD:** bb21e5158e33f28f83572d6c128c5c1b3d3e3379  
+**Current documentation HEAD:** 179527f343d26ce6b65a59bb05a50819c50a69b0 (two doc-only commits later)  
 **Main HEAD at comparison:** 2c008acb2471800258e2e8f1457eee942d4ea558  
-**Branch comparison:** diverged; 71 ahead / 1 behind main; merge base 5d64209d25bf7cdb5f9f995f7e462d03627883ba  
+**Branch comparison:** diverged; audited source snapshot 71 ahead / 1 behind, current branch 73 ahead / 1 behind main; merge base 5d64209d25bf7cdb5f9f995f7e462d03627883ba  
 **PR #18:** closed; draft flag retained; unmerged; head is docs/art-game-direction-and-milestones, not game-design  
 **Exact-HEAD QA:** #46956603664 — 120 tests, 118 passed, 2 failed  
 **Exact-HEAD Archive / Chromium:** #46956603734 — Archive integrity failed on stale generated shell; Chromium job passed on desktop and mobile  
@@ -41,7 +42,7 @@
 | JH-SND-001 | Shared machine-audio integration | Sound Designer | owner-test-needed | Source event vocabulary/host call sites agree. Refresh handoff against current source; audition scene profiles, accepted/rejected cues, mute and one-shot tail on an actual audio device. Coordinate QA call-count coverage. |
 | JH-OWN-001 | Field Impression scope decision | Project owner | blocked | Explicitly decide whether the optional game-local Field Impression composer belongs in the frozen slice or is deferred. Its route/API exists; this is not a missing implementation task. |
 | JH-OWN-002 | Independent browser/device acceptance | Project owner | owner-test-needed | After QA and specialist handoff refresh, use the current playtest guide. Record browser/version, device, viewport/orientation, keyboard/touch/accessibility/audio observations, screenshots or reproducible steps and owner decision. |
-| JH-OWN-003 | PR / release decision | Project owner | in-review | PR #18 is closed/draft/unmerged and points to another head branch. game-design is 71 ahead / 1 behind main. Review divergence and exact CI before any separate merge/release decision. No merge/deploy action taken. |
+| JH-OWN-003 | PR / release decision | Project owner | in-review | PR #18 is closed/draft/unmerged and points to another head branch. game-design is 73 ahead / 1 behind main. Review divergence and exact CI before any separate merge/release decision. No merge/deploy action taken. |
 
 ## Owner-correction tracking — JH-UI-001
 

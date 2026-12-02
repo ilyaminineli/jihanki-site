@@ -5,7 +5,7 @@
 **Locked branch:** game-design  
 **Audited HEAD:** bb21e5158e33f28f83572d6c128c5c1b3d3e3379  
 **Main HEAD at comparison:** 2c008acb2471800258e2e8f1457eee942d4ea558  
-**Branch relationship:** diverged; 71 commits ahead / 1 behind main; merge base 5d64209d25bf7cdb5f9f995f7e462d03627883ba  
+**Audited source comparison:** 71 commits ahead / 1 behind main at bb21e5158e33f28f83572d6c128c5c1b3d3e3379. **Current branch HEAD:** 179527f343d26ce6b65a59bb05a50819c50a69b0 (two documentation-only commits later); current comparison 73 ahead / 1 behind; merge base 5d64209d25bf7cdb5f9f995f7e462d03627883ba.  
 **PR #18:** closed, draft flag retained, unmerged; it points from docs/art-game-direction-and-milestones, not from game-design  
 **Canonical application:** index.html
 
@@ -223,6 +223,6 @@ Historical specialist reports are evidence of prior decisions, not current execu
 
 ## 13. Git and release boundary
 
-All writes from this integration pass are limited to coordinator-owned documentation on game-design. The branch is 71 commits ahead and one behind main; it is diverged and needs an explicit future comparison before any merge decision. PR #18 is closed, draft and unmerged, and has a different head branch. No PR was reopened or retargeted. No merge or deployment was performed.
+All writes from this integration pass are limited to coordinator-owned documentation on game-design. At the audited source snapshot, game-design was 71 commits ahead and one behind main. The current branch, after two documentation-only commits, is 73 ahead and one behind; it remains diverged and needs an explicit future comparison before any merge decision. PR #18 is closed, draft and unmerged, and has a different head branch. No PR was reopened or retargeted. No merge or deployment was performed.
 
 **Final recommendation: NOT READY FOR OWNER TESTING.** The cabinet-hosted integration exists, but the current exact-head QA suite is red, archive/browser acceptance on that HEAD is absent, specialist handoffs are stale and JH-UI-001 remains IN_PROGRESS/BLOCKED.
