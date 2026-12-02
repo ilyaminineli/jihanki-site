@@ -17,7 +17,7 @@
       "layer": "surface",
       "truthLayer": "fictional",
       "environment": "crt-forecourt",
-      "description": "The CRT presents a quiet roadside signal connected by an authored trace to the documentary archive. This is a fictional display state inside the original JIHANKI machine. The physical cabinet remains visible around the screen; it is not redrawn inside the CRT or replaced by another interface.",
+      "description": "The display shows a vending machine beneath a roadside shelter. Its CRT is on, but there is no clear instruction on the screen.",
       "orientation": "PHOTO opens canonical photo-02; FOLLOW RETURN TRACE enters or resumes this CRT view. Physical HOME exits to ordinary JIHANKI home without clearing the game save; BACK TO TRACE restores the saved game view after archive browsing.",
       "entryConditions": [],
       "exits": ["machine-interior"],
@@ -30,7 +30,7 @@
             "x": 48,
             "y": 18
           },
-          "response": "The cabinet is still present around the CRT. The roadside signal is a state of this display, not a second application."
+          "response": "The display is on. No instruction appears beneath the JIHANKI name."
         },
         {
           "id": "photo-two",
@@ -41,7 +41,7 @@
             "x": 20,
             "y": 39
           },
-          "response": "The canonical archive record opens through the existing JIHANKI record viewer. It is the documentary anchor for this fictional machine-world trace; its archive data and media are not copied into game state."
+          "response": "The photograph opens in the archive. It shows a single machine beneath a roadside canopy—the image that led to this scene."
         },
         {
           "id": "pickup-tray",
@@ -52,7 +52,7 @@
             "x": 50,
             "y": 83
           },
-          "response": "A fictional paper slip with three shallow cuts is waiting behind the physical pickup shutter. Press the cabinet's MEMORY / PICK UP control to retrieve it. This game object does not spend a credit, consume archive stock or create a purchase receipt."
+          "response": "A paper slip with three shallow cuts is caught behind the pickup shutter. Press MEMORY / PICK UP to retrieve it."
         },
         {
           "id": "forecourt-hum",
@@ -62,7 +62,7 @@
             "x": 81,
             "y": 24
           },
-          "response": "A low electrical hum sits beneath the roadside air. This is an optional Listen interaction. Its written response remains available when the shared machine audio is muted or unavailable."
+          "response": "A low electrical hum sits beneath the roadside air."
         },
         {
           "id": "service-seam",
@@ -73,7 +73,7 @@
             "x": 81,
             "y": 57
           },
-          "response": "The CRT changes to an internal service diagram. Only the screen content changes; the original cabinet, selectors, COIN, HOME and pickup control remain in place."
+          "response": "The CRT switches to a diagram of the machine's return channel."
         },
         {
           "id": "forecourt-wait",
@@ -83,7 +83,7 @@
             "x": 18,
             "y": 83
           },
-          "response": "The display holds its quiet signal. No timer is running, and nothing is lost by pausing."
+          "response": "The display holds on the same quiet scene. Nothing changes while you wait."
         }
       ]
     },
@@ -94,7 +94,7 @@
       "layer": "operation",
       "truthLayer": "fictional",
       "environment": "crt-return-channel",
-      "description": "The CRT presents a compact diagram of an internal return path: a relay plate, a pipe and a paper slot. This is a fictional view into the machine's internal geography, not a separate walkable room or a second game application. The physical cabinet remains the frame.",
+      "description": "A small service diagram shows a relay plate, a return pipe and a paper slot. Three marks are stamped beside the relay.",
       "orientation": "BACK TO TRACE restores this view after archive browsing; MEMORY / PICK UP opens the game Pocket. Physical HOME exits to ordinary JIHANKI home without clearing the game save; use the channel-return hotspot to return to Forecourt.",
       "entryConditions": [],
       "exits": ["cabinet-forecourt"],
@@ -107,7 +107,7 @@
             "x": 25,
             "y": 35
           },
-          "response": "Three shallow marks are stamped beside the relay. Their spacing is deliberate, but no label explains them."
+          "response": "Three shallow marks sit beside the relay. There is no label to explain them."
         },
         {
           "id": "return-pipe",
@@ -117,28 +117,28 @@
             "x": 75,
             "y": 39
           },
-          "response": "Three soft pulses travel through the return path, then a pause. Their count and pause are described here in text; audible playback is optional."
+          "response": "Three soft pulses pass through the pipe, followed by a pause."
         },
         {
           "id": "slip-slot",
           "label": "Seat the paper slip",
           "action": "use",
           "requiredObjectId": "obj-carbon-slip",
-          "missingObjectText": "The slot is too narrow for a hand. Retrieve the Carbon Slip with the cabinet's physical MEMORY / PICK UP control first.",
+          "missingObjectText": "A hand cannot reach the slot. Retrieve the Carbon Slip with MEMORY / PICK UP first.",
           "position": {
             "x": 59,
             "y": 74
           },
           "flagOnUse": "carbon-slip-seated",
-          "response": "The slip settles against the plate. Its cuts sit beside the three marks; the relation is easier to see now."
+          "response": "The slip rests beside the relay plate. Its three cuts line up with the marks."
         },
         {
           "id": "cooling-switch",
           "label": "Operate the cooling relay",
           "action": "operate",
           "flagId": "cooling-relay-on",
-          "onText": "The relay settles into a steady, low vibration.",
-          "offText": "The relay returns to a quiet idle.",
+          "onText": "The relay starts to vibrate steadily.",
+          "offText": "The vibration stops; the relay returns to idle.",
           "position": {
             "x": 86,
             "y": 73
@@ -149,7 +149,7 @@
           "label": "Compare the three marks",
           "action": "compare",
           "questId": "quest-three-marks",
-          "incompleteText": "The comparison can wait. Retrieve the Carbon Slip with the physical MEMORY / PICK UP control, inspect the relay plate and select LISTEN at the return pipe. The pulse pattern is also written in the response; audio is not required. Seating the slip in the slot and operating the relay are optional.",
+          "incompleteText": "To compare the marks, retrieve the Carbon Slip, inspect the relay plate and select LISTEN at the return pipe. Seating the slip in the slot and operating the cooling relay are optional.",
           "position": {
             "x": 49,
             "y": 53
@@ -164,7 +164,7 @@
             "x": 20,
             "y": 82
           },
-          "response": "The CRT returns to the Forecourt display. The object, clues and quest state remain unchanged."
+          "response": "The display returns to Cabinet Forecourt. Your Pocket and discovery progress are unchanged."
         },
         {
           "id": "channel-wait",
@@ -174,7 +174,7 @@
             "x": 86,
             "y": 27
           },
-          "response": "The pipe cools against the air. No timer is running."
+          "response": "The pipe cools against the surrounding air. Nothing else happens."
         }
       ]
     }
@@ -185,8 +185,8 @@
       "name": "Carbon Slip",
       "kind": "paper-fragment",
       "truthLayer": "fictional",
-      "description": "A thin, blank paper slip with three shallow cuts, retrieved from the physical JIHANKI pickup shutter during this authored game encounter. It is a fictional game object, not an item documented in the Japan trip archive. Its cuts are spaced to match the three marks on the relay plate.",
-      "inspectText": "The paper bends easily. The three cuts match the spacing of the relay plate's three marks.",
+      "description": "A thin, blank paper slip with three shallow cuts. The cuts are spaced like the marks on the relay plate.",
+      "inspectText": "The paper bends easily. The three cuts are the same distance apart as the marks on the relay plate.",
       "sourceRecordIds": [],
       "stackable": false,
       "persistent": true,
@@ -198,7 +198,7 @@
       "name": "Return-Channel Rubbing",
       "kind": "interpretive-artifact",
       "truthLayer": "fictional",
-      "description": "A paper rubbing of the three-mark alignment. It is an authored game reward recorded in the game Field Notebook and game inventory; it is not an archive item, purchase receipt or documentary object from the trip.",
+      "description": "A paper rubbing of the three-mark alignment. It is kept in the game Field Notebook.",
       "inspectText": "The impression is incomplete at one edge, as though the paper had been lifted before the mechanism finished moving.",
       "sourceRecordIds": [],
       "stackable": false,
@@ -210,7 +210,7 @@
     {
       "id": "quest-three-marks",
       "title": "The Three Marks",
-      "summary": "An optional comparison inside the CRT's Return Channel view.",
+      "summary": "Compare the three marks on the relay plate with the pulses from the return pipe.",
       "status": "approved",
       "visibility": "discoverable",
       "truthLayer": "fictional",
@@ -234,7 +234,7 @@
           "spotId": "return-pipe"
         }
       ],
-      "completionText": "The relay's three marks and the pipe's three pulses settle into one pattern. A rubbing appears in the game Field Notebook as a record of this fictional machine-space discovery.",
+      "completionText": "The three marks match the three pulses. A rubbing of their alignment is added to the Field Notebook.",
       "rewards": [
         {
           "type": "add-object",
