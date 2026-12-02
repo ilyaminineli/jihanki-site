@@ -1,3 +1,62 @@
+## 0.9 Parallel-round continuation — 2 December 2026
+
+**Role:** Game Designer; role unchanged.  
+**Registered work:** JH-DES-001 — Game Designer handoff and implementation-checklist reconciliation (**Work Board: in-review**). JH-DES-002 — Field Impression scope/design (**blocked** on project-owner decision JH-OWN-001).  
+**Repository / locked remote branch:** `ilyaminineli/jihanki-site` / `game-design` only.  
+**Starting remote HEAD for this continuation:** `434553524c4974fefb6ac6fdadb75b42262f6aa8`.  
+**Latest shared HEAD inspected before this handoff update:** `c9110e2dde1fc5db03e93f48a46b4284ba695a81`.  
+**Game Designer commits in this continuation:** `0db811bd3874079174784c6422d3583d97f59843` (restore the selector contract table after the first formatting attempt); `18d3aae1aefcb49a788eb9675db2feee182964cd` (update the design source with the latest game/world reconciliation, automated evidence and browser/owner-correction status). The earlier formatting attempt `0716fb8f66a29424880dc10a77a0d4ca6404f556` was immediately superseded because it inserted replacement text at the document start; `0db811b` restored the original heading and content and normalized only the eight selector rows.  
+**Files changed by Game Design:** `docs/design/CABINET_FORECOURT_GAME_DESIGN.md` and this handoff only. No scene/object/quest data, runtime, archive records, tests, CSS, QA report, Sound file, Systems file, Web host, owner-correction ledger, Work Board, Feature Registry or integration report was changed by this role.  
+**Local checkout:** unavailable. Remote source and commits were inspected/written through the GitHub repository API with an explicit `game-design` branch target. No local `git status`, local test run or clean-working-tree claim is made.
+
+### 1. Role, owner decisions and boundaries
+
+Reviewed the active parallel-round instruction, `docs/README.md`, the current Work Board and Feature Registry, Agent Delegation Guide, binding Machine Integration Contract, Art Game Design Bible v1.1, Artistic Direction, Machine-World Model, Development Milestones, Experience Terminology, Liminal Art-Game Reference Study, Mechanic Design Template, the full Cabinet Forecourt specification, owner-correction index and complete JH-UI-001 brief.
+
+The only registered Game Designer tasks remain JH-DES-001 and JH-DES-002. The Work Board continues to show JH-DES-001 **in-review** and JH-DES-002 **blocked**. The Work Board and Feature Registry still carry an older audit SHA (`904974a15e853c2397c7ab9853884c13f7d28799`); their refresh belongs to the Integration Coordinator and they were not edited.
+
+The original owner-correction brief remains authoritative: **C1 IN_PROGRESS, C2 IN_PROGRESS, C3 IN_PROGRESS, C4 IN_PROGRESS, C5 BLOCKED**. No item was marked SOLVED or DEFERRED. Field Impression remains implemented as optional, browser-local, interpretive game state, but its presence in the frozen slice is not owner-approved; do not expand or remove it until JH-OWN-001 decides include/defer. The feature freeze remains in force: no new scenes, objects, quest conditions, progression systems or content scope were added.
+
+### 2. Game content reconciliation
+
+The current repository's active content source is the consolidated `data/game/world.json`, not the older three-file layout named by the initial parallel-round prompt. I compared that live JSON against the Game Designer specification and the canonical archive record:
+
+- Two fictional CRT scenes: `cabinet-forecourt` (six hotspots) and `machine-interior` / Return Channel (seven hotspots).
+- Two fictional objects: `obj-carbon-slip` and `obj-return-rubbing`; both have empty canonical `sourceRecordIds`.
+- One optional/discoverable fictional quest: `quest-three-marks`; its three deterministic conditions are Carbon Slip collection, inspection of `relay-plate`, and selection of LISTEN at `return-pipe`.
+- The `sound-heard` condition records the accepted Listen interaction, not proof that audio played. The written three-pulse response carries the clue.
+- The world references canonical `photo-02` only. The actual archive record is titled “A single machine under shelter” and describes one bright machine beneath an empty roadside canopy. That record remains documentary; the Forecourt, Return Channel, Carbon Slip, Rubbing and quest remain fictional.
+
+The live scene/hotspot, object, quest and truth-layer data match the design specification. No source-world correction was required. The design's eight selector table rows now use the exact canonical row strings asserted by `tests/machine-host-architecture.test.mjs`; the exact-head test no longer reports that assertion as failing.
+
+### 3. Current exact-head verification and remaining findings
+
+**Latest QA baseline run `46916444495`, exact HEAD `c9110e2dde1fc5db03e93f48a46b4284ba695a81`:** **112 tests, 110 passed, 0 failed, 2 tracked TODO**. The remaining TODOs are Web-owned ArrowLeft/ArrowRight hotspot focus navigation and the Systems/integration `JIHANKI_GAME_ENGINE` factory API. These are not Game Designer paths.
+
+**Latest archive/reference workflow `46916444403`, same exact HEAD:** focused game validation/core tests **14/14 passed**; the diagnostic full suite reported 110 passed, 0 failed, 2 TODO. Archive/reference integrity failed with `Media checksum mismatch: media/video/README.txt`; media-manifest validation was skipped. The file and manifest are outside Game Designer ownership.
+
+**Latest desktop/mobile Chromium job `143585623311` in archive workflow `46916444403`:** failed on the serious axe `color-contrast` finding in the Pocket details dialog at both desktop and mobile/touch-emulation sizes. The affected `FICTIONAL` label is 11px normal text, `#777777` on `#070707`, measured at 4.49:1 versus the 4.5:1 minimum. The browser path exercised the central contextual entry, Forecourt/Return Channel, visible action bank and accessible names, Carbon Slip pickup, Pocket details open/close and opener-focus return, physical HOME, reload and save-preserving re-entry. It reported no horizontal overflow, JavaScript/page errors or failed local requests. The contrast correction is Web-owned; do not change CSS or tests from Game Design.
+
+Physical-device touch ergonomics, full keyboard traversal, screen-reader announcements, audible playback/mute restoration, complete Notebook/Save Tools dialog paths and unfamiliar-player pacing remain unverified. The browser workflow is not a project-owner acceptance or release sign-off. The media checksum mismatch must be routed by the Integration Coordinator to the content/archive owner without altering author-written descriptions or source media.
+
+### 4. Concurrent work preserved
+
+After the Game Designer design commit `18d3aae1aefcb49a788eb9675db2feee182964cd`, the branch advanced with Sound- and Systems-owned handoff updates. I inspected the shared changes and preserved them. The current comparison since my design commit shows only `docs/agents/handoffs/sound-designer.md` and `docs/agents/handoffs/systems-engineer.md`; neither was edited by Game Design. No other branch was created or written. No force-push, reset, history rewrite, PR creation, merge or deployment was performed. PR #20 remains an unrelated `main` → `game-design` cleanup PR and was inspected read-only; it is not an integration PR for this branch lock.
+
+### 5. Next actions by owner
+
+- **Game Designer:** no new world/content feature is justified while the two-scene slice is frozen and its data already matches the design. Keep JH-DES-001 in-review until the coordinator refreshes the cross-agent registry and owner review is complete. Keep JH-DES-002 blocked until JH-OWN-001 decides Field Impression scope.
+- **Web Developer:** fix the Pocket-dialog `FICTIONAL` contrast finding in Web-owned styles; retain the one-machine palette and verify again at desktop/mobile sizes.
+- **Systems Engineer:** continue only Systems-owned engine/save work; keep the separate engine-factory API TODO tracked in its own workstream.
+- **QA Engineer:** preserve the current exact-head evidence and rerun after the Web contrast correction; keep the two TODOs and archive integrity result distinct from release acceptance.
+- **Sound Designer:** continue sound-owned cue/source documentation and keep browser/device audible-playback verification distinct from automated mute tests.
+- **Integration Coordinator / archive owner:** reconcile `media/video/README.txt` checksum with the intended media manifest without changing original descriptions; refresh Work Board, Feature Registry and integration report to current HEAD.
+- **Project owner:** decide JH-OWN-001 and complete independent physical-device, accessibility and unfamiliar-player acceptance.
+
+Do not reopen the selector mapping, invent another world-data file split, add scope during the feature freeze, or mark any JH-UI-001 correction solved based on documentation or automated tests alone.
+
+---
+
 ## 0.8 Remote-head continuation — 2 December 2026
 
 **Role:** Game Designer.  
