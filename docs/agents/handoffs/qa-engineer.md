@@ -1,11 +1,13 @@
 # QA Engineer — Current Handoff
 
-**Current status:** Final QA automation and owner-playtest preparation are **READY WITH KNOWN LIMITATIONS**. Exact tested HEAD `837f9c345a8da82506d0d384e3981a220bbf6586`: QA run #235 / `46756085490` passed **94/94**, and archive run #1478 / `46756085423` passed all stages (361 runtime records / 341 assets). Real-browser/device, keyboard/touch, screen-reader and audible-playback acceptance remains **owner-test-needed / incomplete**. Not a release sign-off.
+**Current status:** Exact-HEAD Node regression is **109 passed / 0 failed / 2 tracked TODO**; integrated desktop/mobile Chromium path completed but browser job is **FAILED on one serious Pocket-dialog color-contrast finding**; archive validation is **FAILED on an out-of-scope media checksum mismatch**. Physical-device, screen-reader and audible-playback acceptance remains owner-test-needed. Not a release sign-off.
 **Repository:** `ilyaminineli/jihanki-site`
 **Locked branch:** `game-design` only
 **First shared HEAD inspected in this final-round continuation:** `402c8f9a3528c0f89bc7655df377810115d359b7`
-**Latest shared HEAD inspected before this handoff update:** `1ccd8b5b723a3291694832515c79dd8ce2a8c49b`
-**Latest exact-HEAD QA / archive pair:** `837f9c345a8da82506d0d384e3981a220bbf6586` — QA #235 / `46756085490` (94/94); archive #1478 / `46756085423` (all stages, 361 records / 341 assets).
+**First reconstructed remote HEAD in this continuation:** `f2a66da96aa9f2bf0c3e4fc5651abe234853b540`  
+**First QA write base after concurrent Systems update:** `434553524c4974fefb6ac6fdadb75b42262f6aa8`  
+**Latest inspected implementation HEAD before this handoff refresh:** `3235661b474747cd7b25adfaa184f1e1ad32a078`
+**Latest exact-HEAD CI evidence:** `3235661b474747cd7b25adfaa184f1e1ad32a078` — archive run #1568 / `46906973653`; full-suite diagnostic 109/111, 0 failures, 2 TODO; game-core 14/14; Chromium desktop/mobile flow exercised with one serious axe contrast violation; archive validation failed on `media/video/README.txt` checksum.
 **QA-owned test commits:** `7d84dd3c93a8ca74e1836951560d215da5779483` (machine dialog contract and compact CRT assertions); `a6f78195c84b6c60a7c775a73fd2ef5db4759e5c` (cross-VM assertion fix); `ed377496bd2819e12a5bb9f2c7fbc0ef81ec7069` (shared-mute active-one-shot/sequence cancellation); `56344baffd03cc5f384cb2173b6a83eaaa8c2ccd` (Save / Status focus restoration after import/reset). The existing action-bank `role="group"` assertion remains in place.
 **QA report refresh:** commit `5a6c94a095502d0a519cd7f7e89785be80dc4223`.
 **Owner playtest guide refresh:** commit `1ccd8b5b723a3291694832515c79dd8ce2a8c49b`.
@@ -13,7 +15,77 @@
 **Local checkout:** unavailable; no local `git status` or local Node execution is claimed. Verification was run by GitHub Actions, not locally.
 **PR context:** PR #18 is reported by the repository connector as closed and unmerged. The Integration Coordinator owns PR and release reconciliation.
 
-## Current continuation — 2 December 2026 (final stabilization and owner playtest package)
+
+## Current continuation — 2 December 2026 (integrated current-HEAD browser QA)
+
+### 1. Assignment, scope, branch and owner-correction review
+
+- **Role:** QA Engineer; assignment unchanged.
+- **Registered tasks:** JH-QA-001 (current-head automation and integrated browser/device QA) and JH-QA-003 (QA evidence refresh and focused sound-host regression).
+- **Feature scope:** JH-QA-001 covers JH-FTR-001–019 with QA evidence; JH-QA-003 covers JH-FTR-016. Related owner correction: JH-UI-001 C1–C5.
+- **Owner-correction research:** reviewed `docs/implementation/owner-correction-briefs/README.md` and the full relevant JH-UI-001 brief. C1 HOME lifecycle, C2 round pictograms, C3 CRT parity and C4 compact CRT/dialog reuse remain **IN_PROGRESS**; C5 integrated acceptance remains **BLOCKED**. QA did not edit the original brief or mark any item SOLVED/DEFERRED.
+- **Locked branch:** `game-design` only. Initial reconstructed remote HEAD `f2a66da96aa9f2bf0c3e4fc5651abe234853b540`; first QA write base `434553524c4974fefb6ac6fdadb75b42262f6aa8`; latest tested implementation HEAD `3235661b474747cd7b25adfaa184f1e1ad32a078`. This docs refresh is based on that exact HEAD. No other branch was written.
+- **Local checkout:** unavailable. No local working-tree cleanliness or local test execution is claimed.
+- **Allowed/changed paths:** QA-only `tests/cabinet-layout-reference.test.mjs`, `tests/game-action-bank-handoff.test.mjs`, `tests/machine-host-architecture.test.mjs`, `tests/satyam-trace-source.test.mjs`, `scripts/browser-qa.mjs`, this QA handoff, QA report and owner playtest guide. No shared Work Board, Feature Registry, owner-correction ledger or another agent's handoff was edited.
+
+### 2. QA implementation commits
+
+All commits below were pushed to locked remote `game-design` with normal fast-forward updates and no force-push:
+
+- `18eeda4c685b70cab0d6efca75757501ed0ac2fc` — source-aligned regression assertions in four QA test files.
+- `3790589e928d01282e665c6d5b8cd003fc0e32e7` — multiline action-bank, Pocket, scale and dialog assertions.
+- `1c24a080c0fe096d3b72dbbabfbb919ed256db45` — current Notebook-dialog wording and wide-view markup.
+- `7f4275c0188e2e64dcffe29f029b76ba9e83262c` — multiline host render guard and live game-dialog typography.
+- `15e7ad282ac35fcc624cfbc41ad67feede8331b5` — multiline mobile wide-control CSS assertion.
+- `3235661b474747cd7b25adfaa184f1e1ad32a078` — exercise integrated Forecourt, Pocket, Return Channel, HOME and save-preserving re-entry in desktop/mobile Chromium.
+
+Regression updates remove brittle line-format assumptions; they do not weaken intended behaviour assertions. The two tracked integration TODOs were preserved.
+
+### 3. Exact verification evidence on current implementation HEAD
+
+**GitHub Actions archive run #1568 / ID `46906973653`, job `143551702938`:**
+- Game validator and game-core tests: 14/14 passed.
+- `node --test tests/*.test.mjs`: 111 tests, 109 passed, 0 failed, 0 skipped, 2 TODO.
+- Archive/reference integrity failed: `Media checksum mismatch: media/video/README.txt`. Media-manifest validation was skipped. This file is outside QA ownership and was not changed.
+
+**Browser job `143551703689` in run #1568, artifact `jihanki-browser-qa-1568` / ID `15617472934`:**
+- Chromium desktop 1440×960 and mobile/touch emulation 390×844.
+- **Passed in both:** original cabinet route retained; PHOTO → `photo-02` → FOLLOW RETURN TRACE; Forecourt inside `#screen-content`; existing eight-button `#game-action-buttons` group visible with `role="group"`, `aria-label="Cabinet game actions"`, eight enabled and named controls; Carbon Slip pickup via `#memory-button`; Pocket panel and details dialog opened; close restored focus to the initiating control; action 4 entered Return Channel and its accessible name changed to “Operate the cooling relay”; HOME returned to machine home; reload/re-entry through PHOTO preserved the Carbon Slip in game-local Pocket.
+- **Passed in both:** no horizontal overflow, no page/JavaScript errors and no failed local requests. axe reported zero violations on home, Forecourt, Pocket panel, Return Channel and Aokigahara.
+- **Failed in both:** one serious axe `color-contrast` violation in Pocket details dialog. Target `section > ul > li > .crt-game-list-heading > span`, the `FICTIONAL` truth-layer label; foreground `#777777`, background `#070707`, 11px normal text; measured ratio **4.49:1** (minimum 4.5:1). Evidence: `desktop-game-pocket-dialog.png`, `mobile-game-pocket-dialog.png`, `axe-desktop-pocket-details-dialog.json`, `axe-mobile-pocket-details-dialog.json`.
+- The browser job correctly failed on this serious accessibility violation; do not suppress or downgrade axe to obtain a green CI status.
+
+### 4. Visitor path and state-dependent visibility tested
+
+- **Application:** `index.html` only; gameplay never navigates away from the cabinet. No separate `game.html`, shell, iframe or game route.
+- **Entry:** original PHOTO selector `#photo` → canonical record `photo-02` → existing artifact action `[data-game-trace-action="follow"]`.
+- **Scene surface:** active game view is rendered in `#screen-content`; Forecourt enters Return Channel using `#game-action-4`.
+- **Object pickup:** existing physical `#memory-button` retrieves Carbon Slip at Forecourt pickup tray.
+- **Pocket:** existing `#game-action-7` opens Pocket; `[data-game-dialog="pocket-details"]` opens the machine-owned artifact window; `#artifact-close` closes it.
+- **HOME:** existing `#home-button` exits to machine home without clearing the game save. Browser reload and same PHOTO re-entry retained Carbon Slip.
+- **Action bank visibility:** `#game-action-buttons` is hidden/aria-hidden/disabled outside an active game CRT scene, while maintenance is active, or when an artifact dialog is open. In Forecourt and Return Channel its eight native controls are visible, enabled and have scene-specific accessible names/title text. QA created no visitor-facing DOM IDs, controls, labels or runtime handlers.
+
+### 5. Dependencies, findings and limitations
+
+- **Web Developer:** owns active CSS/markup and Pocket truth-layer label. Increase the existing label contrast above 4.5:1 without changing truth-layer meaning or adding a new palette; rerun desktop/mobile Pocket-dialog axe checks. Complete visual clarity, touch, focus and screen-reader checks for the action bank.
+- **Web Developer / Systems Engineer:** JH-UI-001 C1–C4 still require owner implementation/acceptance evidence. Coordinate any public machine-dialog API changes; QA must not bypass machine-owned dialog lifecycle.
+- **Sound Designer:** audible playback, shared mute preference and in-progress one-shot tail need real browser/audio-device audition. Existing `tests/soundscape-handoff.test.mjs` passed accepted flagged `operate` (one cue), rejected `operate` (no cue), accepted unflagged `operate` (no operation cue), and accepted flagged non-`operate` (no operation cue) call-count cases. No duplicate test was added.
+- **Project owner:** perform physical-device/touch, full keyboard, screen-reader and audible playtest, then record JH-OWN-002 acceptance. JH-OWN-001 still owns the Field Impression scope decision.
+- **Archive/content owner (route via Integration Coordinator):** reconcile `media/video/README.txt` checksum; QA must not change canonical content or manifest.
+- **TODOs retained:** keyboard arrow navigation across visible hotspots (Web task) and `JIHANKI_GAME_ENGINE` factory API exposure (Systems/integration task).
+- **Not verified:** physical handset/tablet, physical touch-target ergonomics, full keyboard sequence, screen-reader announcements, actual audible playback/mute-tail, offline service-worker reload/recovery, unfamiliar-player pacing. CI mobile is viewport/touch emulation, not physical hardware.
+- **Release boundary:** no PR merge, deployment or release approval. PR/release decisions remain owner/Integration Coordinator work.
+
+### 6. Continuation instructions
+
+1. Start from the latest remote `game-design` branch and inspect current HEAD before edits.
+2. Do not recreate existing accepted/rejected sound dispatch tests or original QA baseline repairs.
+3. Wait for the Web-owned contrast fix, then rerun desktop and mobile Pocket-dialog axe scans. Preserve failing evidence until the source correction is verified.
+4. Route the archive checksum issue through the Integration Coordinator.
+5. Do not modify `media/video/README.txt`, game runtime, CSS, archive records, another agent's handoff, Work Board, Feature Registry or JH-UI-001 ledger from QA.
+6. Do not mark any JH-UI-001 item SOLVED from this CI run alone.
+
+## Historical continuation — final stabilization and owner playtest package (superseded by current evidence above)
 
 ### 1. Role, tasks, features and owner-correction review
 

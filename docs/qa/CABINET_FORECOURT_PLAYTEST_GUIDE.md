@@ -1,6 +1,6 @@
 # JIHANKI — Cabinet Forecourt Collaborator Playtest Guide
 
-**Status:** Ready for owner playtest with documented limitations; real-browser acceptance is not yet recorded  
+**Status:** Integrated desktop/mobile Chromium path exercised; one serious Pocket-dialog contrast finding remains open; physical-device and owner acceptance still pending  
 **Target session:** 5–10 minutes  
 **Audience:** Collaborators unfamiliar with the archive and its design documents
 
@@ -9,13 +9,20 @@ This is a test protocol, not a walkthrough. Do not explain the machine-world mod
 ## 0. Owner quick start
 
 **Tested branch:** `game-design`  
-**Latest verified QA baseline:** Actions run #235, ID `46756085490`, exact tested HEAD `837f9c345a8da82506d0d384e3981a220bbf6586` — 94/94 passed, 0 failed, 0 skipped, 0 TODO. Coverage includes the machine-owned dialog lifecycle, compact CRT routing, Save / Status focus restoration, accepted/rejected cue dispatch and active-mute sequence cancellation.  
-**Archive/reference validation:** Actions run #1478, ID `46756085423`, on the same tested HEAD — all stages passed; 361 runtime archive records / 341 assets.  
+**Latest exact-HEAD regression diagnostic:** Archive Actions run #1568, ID `46906973653`, tested HEAD `3235661b474747cd7b25adfaa184f1e1ad32a078` — `node --test tests/*.test.mjs`: 111 tests, 109 passed, 0 failed, 0 skipped, 2 tracked TODO. Game-core tests: 14/14. Dedicated QA baseline run #299 / `46906301799` passed 109/111 with the same 2 TODOs on parent HEAD `15e7ad282ac35fcc624cfbc41ad67feede8331b5`.  
+**Archive/reference validation:** run #1568 / `46906973653` failed at archive integrity: `Media checksum mismatch: media/video/README.txt`. Sitemap, SEO, game/core and interface validation passed before this failure; media-manifest validation was skipped. QA did not alter that archive-owned file.  
 **Entry point:** `index.html` on the local static server
+
+**Current browser integration evidence:** run #1568 / Actions ID `46906973653`, browser job `143551703689`, exercised PHOTO → `photo-02` → FOLLOW RETURN TRACE, Forecourt, Carbon Slip pickup, Pocket, machine-owned details dialog and focus return, Return Channel, physical HOME, reload and save-preserving re-entry. Desktop 1440×960 and mobile/touch emulation 390×844 both completed the sequence. No horizontal overflow, JavaScript/page error or failed local request. Screenshots and axe JSON are in artifact `jihanki-browser-qa-1568` / ID `15617472934`.
+
+**Open automated accessibility finding:** axe reports one serious color-contrast violation on the truth-layer `FICTIONAL` label in the Pocket details dialog: `#777777` text over `#070707`, 11px, measured 4.49:1 (minimum 4.5:1). It reproduces at both viewports on `section > ul > li > .crt-game-list-heading > span`. See `desktop-game-pocket-dialog.png`, `mobile-game-pocket-dialog.png` and the two `axe-*-pocket-details-dialog.json` reports in that artifact. Web Developer owns the CSS correction; do not treat this as passed or edit the Web-owned stylesheet from QA.
+
+**Verification boundary:** CI used headless Chromium and mobile/touch emulation, not physical devices. It verifies the paths above and dialog focus restoration, but does not prove physical touch ergonomics, complete keyboard traversal, screen-reader announcements or audible output/mute-tail behaviour. The project owner must still complete the manual device/accessibility/audio pass.
+
 
 This is a static HTML/CSS/JavaScript application. No package install or build step is required for the owner playtest.
 
-**Verification boundary:** the 94/94 result is a GitHub Actions Node.js 22 regression run, not a browser/device or screen-reader playtest. It exercises the machine dialog and focus lifecycle in a VM/harness and tests shared mute interruption without measuring audible playback. Tested commit: `837f9c345a8da82506d0d384e3981a220bbf6586`. Later changes up to this guide update are QA documentation only; test/runtime code is unchanged. Complete the manual matrix on the current shared branch and record the exact browser/device and viewport before marking any UI correction solved.
+**Verification boundary:** current exact-HEAD Node and browser evidence is recorded above. The desktop/mobile browser path ran on code HEAD `3235661b474747cd7b25adfaa184f1e1ad32a078`; it is Chromium viewport emulation rather than physical-device acceptance. One serious Pocket-dialog contrast finding remains open. Complete the physical-device, screen-reader, full keyboard and audible-playback matrix on the current shared branch and record browser/device, viewport and evidence before marking any UI correction solved.
 
 1. Check out or update the shared branch:
    `git checkout game-design`
