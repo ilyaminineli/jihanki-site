@@ -553,7 +553,7 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.match(pocketDialog, /truthLayer/);
   assert.match(
     pocketDialog,
-    /not part of your archive collection or receipts/i,
+    /does not alter canonical archive records, archive Collection or transaction receipts/i,
   );
 
   // Notebook keeps two recent entries and an optional collapsed interpretive composer.
@@ -777,7 +777,7 @@ test("the eight game actions map to the measured existing round cabinet buttons"
 });
 
 test("the cabinet and future action bank share the existing responsive 904 by 1656 viewport scale", async () => {
-  const machine = await readProjectFile("js/machine.js");
+  const layout = await readProjectFile("js/machine-layout.js");
   const shell = await readProjectFile("css/machine-shell.css");
   const viewport = rule(shell, "#viewport");
 
@@ -789,22 +789,22 @@ test("the cabinet and future action bank share the existing responsive 904 by 16
     "the full cabinet is scaled as one coordinate system",
   );
   assert.match(
-    machine,
+    layout,
     /widthScale\s*=\s*Math\.min\(\s*width\s*\/\s*MACHINE\.width,\s*1\s*\)/,
     "the existing viewport width scale must remain authoritative",
   );
   assert.match(
-    machine,
+    layout,
     /fitScale\s*=\s*Math\.min\(\s*width\s*\/\s*MACHINE\.width,\s*height\s*\/\s*MACHINE\.height,\s*1,\s*\)/,
     "the existing viewport height scale must remain authoritative",
   );
   assert.match(
-    machine,
+    layout,
     /document\.documentElement\.style\.setProperty\(["']--scale["']/,
     "the live application must set the shared machine scale",
   );
   assert.match(
-    machine,
+    layout,
     /classList\.toggle\(["']machine-scroll["'],\s*scrollable\)/,
     "short/narrow viewports must use the existing scrollable machine mode",
   );

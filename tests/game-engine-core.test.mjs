@@ -195,6 +195,14 @@ test("the engine accepts the current composite Cabinet Forecourt data without ed
   engine.inspect("relay-plate");
   engine.performAction("return-pipe");
   assert.equal(
+    engine.useObject("obj-carbon-slip", "slip-slot").accepted,
+    true,
+  );
+  assert.equal(
+    engine.performAction("cooling-switch").accepted,
+    true,
+  );
+  assert.equal(
     engine.getSnapshot().questProgress["quest-three-marks"].status,
     "ready",
   );

@@ -253,12 +253,7 @@ test("the retired standalone URL redirects to the single canonical cabinet inter
   assert.match(archiveHtml, /type="module" src="js\/game\/cabinet-host\.mjs"/);
 });
 
-test(
-  "ArrowLeft and ArrowRight cycle focus between visible hotspots",
-  {
-    todo: "Keyboard arrow navigation remains a tracked Web Developer defect pending host-renderer integration.",
-  },
-  async () => {
+test("ArrowLeft and ArrowRight cycle focus between visible hotspots", async () => {
     const browser = createFakeGameBrowser({ world, archive });
     try {
       await browser.loadApp();
@@ -272,8 +267,7 @@ test(
     } finally {
       browser.cleanup();
     }
-  },
-);
+});
 
 test(
   "the canonical cabinet host creates its engine through the exported factory API",
