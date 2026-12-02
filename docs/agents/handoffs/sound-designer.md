@@ -312,3 +312,30 @@ The QA/Archive evidence above applies to source HEAD `7586607...`. After it, the
 - **Owner listening order:** make one explicit pointer gesture before judging the ambient loop; audition one selector cue, accepted COIN, first Carbon Slip pickup, accepted cooling-switch operation, archive receipt sequence and accepted HOME return; toggle shared mute while idle and during an active one-shot/pickup sequence; reload to confirm mute preference persistence; repeat the written Listen clue/progression while muted. Do not clear all local storage.
 - **PR/release:** PR #20 remains `main → game-design` cleanup context, not an integration target. No PR was created, merged or deployed.
 
+
+
+## 10. Field-recording provenance update — 2 December 2026
+
+A new owner-supplied four-page commentary, *Комментарии к звуковым сэмплам проекта — запись 130*, was applied to the audio archive.
+
+**Changed paths**
+- `data/archive.js` — corrected bicycle-bell naming; reclassified the festival, vending-machine, shrine-route, weather, remembrance and probable Saiko-village sources; retained uncertainty in descriptions and metadata; linked paired cuts/isolated versions.
+- `js/soundscape.js` — extended the existing AIR, MACHINE, VOICES and TONES group allowlists so the reclassified recordings remain discoverable in Sound Lab. The Nagasaki remembrance siren is in a separate group outside automatic field mixes.
+- `docs/sound/RECORDING_PROVENANCE.md` — full source-context and listening-note register.
+- `docs/README.md` — documentation index link.
+
+**Important corrections**
+- Gara gara and voice is a probable festival recording, not an Uno-Misaki Tunnel recording.
+- Uno-Misaki motobell files are bicycle bells, not motorbike bells.
+- Three bird/crow/people/dialogue recordings are tentatively associated with an unidentified Shinto shrine on the route from the Lake Saiko settlement to Kawaguchiko, not Aokigahara.
+- Rain/wind provenance was revised without overclaiming: Lake Saiko first hanabi is a possible rain source; wind location is unconfirmed. Ame 1/2 may be from the Fujisan Dragon Tower outing.
+- Bird 1 and Shika animal identifications remain uncertain. The Shika display spelling is retained.
+- The two Alarm files are versions of the Nagasaki remembrance siren. The speaker's exact recording date remains unconfirmed, even though official 2026 references confirm Hiroshima on 6 August / 08:15 and Nagasaki on 9 August / 11:02.
+- The speaker's proposed level lifts for birds-and-dialogue, Aokigahara cricket, long cricket and Ame 2 are recorded as mastering notes only. No audio media was re-encoded or gain-adjusted; audition and peak/headroom review remain necessary.
+
+**Boundary**
+- `data/game-soundscape.json`, `js/audio.js`, the cabinet host, machine runtime, game scenes and QA tests were not changed. These archive field recordings were not introduced into Cabinet Forecourt cues.
+- The existing shared audio owner, mute preference and game cue mappings remain unchanged.
+- No local browser/audio audition or physical-device listening was performed in this content pass. No PR, merge or deployment was made.
+
+The complete provenance and confidence notes are in `docs/sound/RECORDING_PROVENANCE.md`.

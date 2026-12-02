@@ -27,6 +27,7 @@ This directory is organised by the purpose of each document. **Keep the document
 - [QA Report](qa/CABINET_FORECOURT_QA_REPORT.md) — automated evidence, known defects and verification boundary.
 - [Playtest Guide](qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md) — owner and collaborator manual test protocol.
 - [Sound Design](sound/CABINET_FORECOURT_SOUND_DESIGN.md) — source provenance, cue mapping and shared-audio contract.
+- [Field-recording Provenance](sound/RECORDING_PROVENANCE.md) — owner-corrected locations, source confidence and listening notes for the archive recordings.
 
 ## Editorial and archive research
 
