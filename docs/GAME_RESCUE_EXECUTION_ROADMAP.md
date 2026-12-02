@@ -150,7 +150,7 @@ Statuses: **NOT STARTED / IN PROGRESS / BLOCKED / READY FOR VERIFICATION / VERIF
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | M0 | Repository reconstruction and baseline | P0 | VERIFIED | Historical reports and current branch HEAD were out of sync; local working-tree status remains unavailable remotely. | Exact-head source inventory, branch comparison, active/legacy runtime map, workflow and test inventory, current QA baseline. | None | Exact remote HEAD and workflow evidence recorded; local-state limitation disclosed. | This roadmap; read-only source inspection | `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6` |
 | M1 | Technical stabilization | P0 | VERIFIED | Current archive validator failed on six raw photo-ID descriptions and two route-level geography items without explicit non-point reasons; a prior shell refresh was also required after source edits. | Preserve typed record links, clean catalogue prose, add explicit geography rationales and enforce them, refresh the offline shell. | M0 | Exact-head tests, shell, interface, archive/reference/assets, media and desktop/mobile Chromium checks all pass. | `data/archive.js`, `js/geography.js`, `scripts/validate-archive.mjs`, `sw-shell.js`, QA workflows | `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6` |
-| M2 | Three Marks causal redesign | P0 | NOT STARTED | Five recorded conditions do not yet require the player to infer a mechanism. | Author a coherent fictional signal/mechanism model with inspectable states, hypothesis testing, incorrect-state feedback and recovery. | M0; M1 baseline stable | Unbriefed player can explain the relationship and why their configuration succeeds; sound-muted path works; save/reload preserves important state. | `data/game/world.json`, game schema, active engine/host, focused tests, design docs | Pending |
+| M2 | Three Marks causal redesign | P0 | IN PROGRESS | Five recorded conditions do not yet require the player to infer a mechanism. | Author a coherent fictional signal/mechanism model with inspectable states, hypothesis testing, incorrect-state feedback and recovery. | M0; M1 baseline stable | Unbriefed player can explain the relationship and why their configuration succeeds; sound-muted path works; save/reload preserves important state. | `data/game/world.json`, game schema, active engine/host, focused tests, design docs | Pending |
 | M3 | Remove inert mechanics and stabilize action grammar | P1 | NOT STARTED | WAIT is a no-op; action positions currently expose inconsistent or inert verbs. | Remove WAIT from gameplay/control positions or replace only with a justified, meaningful, non-progression affordance; preserve clear verb semantics. | M2 design review; physical control map | Every visible action has a real purpose and distinct feedback; stable control meaning is documented and tested. | World data, schema, cabinet host, action bank CSS only if required, tests | Pending |
 | M4 | Make the archive essential | P1 | NOT STARTED | Game uses only `photo-02`; existing archive relationship graph does not yet generate a second playable inference. | Create one short archive-led investigation from a source-verified relationship using canonical record IDs and clear documentary/interpretive/fictional labels. | M2/M3 core loop; source provenance verification | Player can return to originating records; content is not duplicated; relationship and provenance are traceable. | Archive relationship data/API, game world, validation/tests, design docs | Pending |
 | M5 | Make discoveries consequential and revisitable | P1 | NOT STARTED | Inventory reward and notebook entry risk being mere completion tokens. | Make a discovery change what the player can interpret, inspect or revisit; preserve game/archive data ownership. | M2; M4 for archive-led discovery | A player can state what they learned, what changed and why revisiting matters; persistence survives reload. | Game state/save, world data, host panels, tests | Pending |
@@ -208,27 +208,87 @@ Statuses: **NOT STARTED / IN PROGRESS / BLOCKED / READY FOR VERIFICATION / VERIF
 
 ### M2 — Redesign Three Marks as a causal mechanism
 
-**Objective:** Turn the relay, pipe, slip and comparison into a small puzzle the player can reason about.
+**Objective:** Turn the relay, pipe, slip and comparison into a small, falsifiable mechanism puzzle the player can reason about.
 
-**Existing problem:** The current five conditions are mostly interaction acknowledgements and a Boolean relay requirement. Current authored clue: three pulses, then pause. The relation among signal, marks, slip and relay is not sufficiently specified.
+**Status:** IN PROGRESS — the fictional mechanism has been authored; implementation and exact-head tests are pending.
 
-**Current implementation:** `relay-plate` is descriptive; `return-pipe` records LISTEN and shows the written pattern; `slip-slot` sets `carbon-slip-seated`; `cooling-switch` toggles `cooling-relay-on`; COMPARE evaluates five conditions.
+**Existing problem:** The current five conditions acknowledge actions and require a Boolean relay flag. They do not ask the player to select or test a competing mechanism configuration. The pipe's three-pulse / pause clue is present but has no effect on the relay logic.
 
-**Design tasks:**
-1. Define the fictional mechanism's exact model before adding state: what the three cuts encode; how a pulse/pause pattern maps to mechanism state; what the relay physically changes; and what observation confirms alignment.
-2. Decide the smallest useful relay model. Do not add multiple positions, counters or randomization unless they make a real inference possible.
-3. Provide a readable initial state and at least one meaningful wrong or incomplete state.
-4. Make the player's operation change observable machine feedback. The comparison must test the authored mechanism, not merely whether the player clicked five controls.
-5. Make failure safe, informative and reversible. Provide no destructive or irreversible dead end.
-6. Keep the fictional mechanism explicitly labelled fictional. Do not imply it is a verified historical property of the source photograph or archive.
-7. Preserve a complete written/visual clue path so audio is never mandatory.
-8. Define save/reload behavior for every new state and migration if schema changes.
+**M2 design decision — two independent mechanism controls (fictional, authored 3 December 2026):**
 
-**Required code/data:** `data/game/world.json`, `data/game/schemas.json`, active condition/state/engine only where a real new distinction requires it, `js/game/cabinet-host.mjs` for displayed state, and current-engine unit/integration tests.
+The puzzle has two independent axes:
 
-**Player test:** Ask an unfamiliar player to describe the evidence, propose a configuration, test it and explain why it succeeded. Do not coach them.
+1. **Power / vibration:** the existing cooling relay supplies the steady vibration needed for contact. OFF means no impression can register. ON enables contact but does not by itself solve the puzzle.
+2. **Cycle / pressure rhythm:** a new two-position selector chooses **STEADY** or **THREE / REST**. The initial setting is STEADY. It is a hypothesis the player can test, not an implicitly correct default.
 
-**Definition of done:** The player can explain the mechanism's causal relationship—not merely list controls used—and can recover from a wrong state.
+The clue relationship is explicit and deterministic:
+- The relay plate's three marks are three contact positions.
+- The Carbon Slip's three cuts align one-to-one with those positions.
+- The return pipe's written/visual clue is three pulses followed by a pause.
+- In the fictional mechanism, each pulse applies one contact; the pause releases the slip before the cycle repeats.
+- STEADY keeps the pressure engaged across all three marks and produces one blurred band.
+- THREE / REST applies three separate contacts, then releases the paper during the pause. With the cooling relay powered and the slip seated, this produces three distinct impressions.
+
+This is an authored fictional machine rule. It is not a claim about the historical vending machine, photo-02, any archive photograph or a real cooling/relay design.
+
+**Comparison contract:**
+
+- Five existing prerequisites continue to establish that the player has obtained and examined the evidence, seated the slip and powered the relay.
+- Those five prerequisites make the investigation *ready to test*. They are not the solution.
+- A separate solutionConditions check requires the three-pulse cycle selector to be active.
+- If prerequisites are missing, COMPARE remains incomplete and names the missing evidence/operation.
+- If prerequisites are met but the selector is STEADY, COMPARE is an accepted test with a non-completing result: one blurred band, no reward, and a cause-based explanation. The player can change the selector and test again.
+- If prerequisites are met and the selector is THREE / REST, COMPARE completes and preserves the fictional Return-Channel Rubbing in the game-local inventory/Notebook.
+- Switching cooling OFF before comparison invalidates readiness. Switching it ON again restores readiness; no destructive or irreversible state exists.
+- Selector state and relay state use existing saved game flags. No save-format version change is expected; import/export/reload tests must verify it.
+- The written clue and CRT state are authoritative; audio playback, timing, colour discrimination and motion are not required.
+
+**Interaction change required by M2:** replace the Return Channel's no-op channel-wait control in button_6 with the new pulse-cycle-selector action, labelled CYCLE with a complete accessible name. This is a justified dependency adjustment from M3: the selector must be available through the existing action bank, and leaving WAIT in that exact position would conceal a required mechanism operation. The Forecourt WAIT remains for M3; this is not acceptance of the overall button grammar.
+
+**Exact implementation tasks:**
+
+1. Add the selector hotspot with reversible STEADY / THREE / REST state, explicit onText / offText, and the current state in the CRT mechanism readout.
+2. Correct the cooling relay copy so it describes vibration/power, not nonexistent "three positions".
+3. Add optional solutionConditions and solutionFailureText to the quest schema and active engine validation.
+4. Teach the compare path to distinguish incomplete prerequisites from a complete-but-wrong configuration. A wrong comparison must not grant the reward or change the quest to complete.
+5. Keep the five evidence prerequisites, make the selected cycle the actual solution condition, and author distinct success / failure descriptions.
+6. Replace the Return Channel WAIT hotspot and button-bank mapping with CYCLE. Update the Game Design mapping and the existing action-bank contract tests. Keep the eight archive selectors untouched.
+7. Update the CRT status to show the current cycle and whether the puzzle is ready to test.
+8. Add engine tests for incomplete, wrong, correct, reversible, repeated and save/export/import/reload paths.
+9. Extend automated desktop/mobile Chromium QA to perform one wrong comparison, correct the cycle, complete the puzzle and verify the reward survives HOME/reload/re-entry.
+10. Update the living roadmap, Game Designer handoff, QA report/guide/handoff and Work Board with exact candidate evidence after the checks finish.
+
+**Files / ownership:** data/game/world.json, data/game/schemas.json, js/game-engine.js, js/game/cabinet-host.mjs, tests/game-engine-core.test.mjs, tests/game-action-bank-handoff.test.mjs, scripts/browser-qa.mjs, docs/design/CABINET_FORECOURT_GAME_DESIGN.md, this roadmap, and the relevant current QA/Design handoffs. Do not rewrite js/machine.js or introduce another modal, shell, puzzle engine or archive database.
+
+**Risks / dependencies:**
+- The two settings must be distinguishable in text and CRT state; visual style alone cannot convey the answer.
+- The selector must be a genuine reversible state change, not a cosmetic flag.
+- An incorrect comparison must be visibly different from an incomplete one.
+- The reward and all game flags remain isolated from canonical archive data and receipts.
+- The Forecourt WAIT and wider action grammar remain for M3.
+- Physical control comfort, assistive-technology acceptance and unfamiliar-player comprehension remain separate gates.
+
+**Tests and verification:**
+- Runtime validation rejects malformed/unknown solution conditions.
+- Incomplete prerequisites are rejected with the existing incomplete guidance.
+- A ready STEADY configuration produces a misaligned result and no reward.
+- THREE / REST plus powered cooling completes once; repeat comparison does not duplicate the rubbing.
+- Turning the selector back to STEADY restores the wrong result before completion; switching back recovers.
+- Turning cooling OFF invalidates the comparison until switched ON.
+- Both selector and cooling flags survive export/import and fresh-engine restoration.
+- Browser QA verifies the physical action label, live CRT cycle row, failure feedback, successful completion and reward after reload/re-entry.
+- The unfamiliar-player test must ask the participant to explain why THREE / REST matches the evidence. Automated tests do not satisfy that player gate.
+
+**Player-facing acceptance criteria:**
+
+- The player can describe what the three marks, three cuts and pipe pulses have in common.
+- They can distinguish power from rhythm rather than treating the cooling relay as the answer.
+- They can test STEADY and observe why it fails, or infer THREE / REST from the evidence and test it successfully.
+- Failure explains the physical consequence without destroying progress.
+- Success visibly preserves three separate impressions; the object is identified as fictional.
+- The puzzle remains solvable with sound muted and after save/reload.
+
+**Definition of done:** A first-time tester can explain the causal model and why the successful configuration is correct; incomplete and wrong states are distinct; wrong states are reversible; all automated engine/browser/save regressions pass on one exact candidate SHA. Until unfamiliar-player evidence exists, M2 may be technically verified but the game is not rescued.
 
 ### M3 — Remove inert mechanics and improve action grammar
 

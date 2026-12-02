@@ -151,7 +151,7 @@ The layout file gives positions but no labels or gameplay semantics. The followi
 | `button_3`    | **LISTEN** — select `forecourt-hum`                   | **USE SLIP** — use `slip-slot`        |
 | `button_4`    | **SEAM** — enter Return Channel via `service-seam`    | **COOLING** — toggle `cooling-switch` |
 | `button_5`    | **WAIT** — pause via `forecourt-wait`                 | **COMPARE** — invoke `three-cut-marks`           |
-| `button_6`    | **STATUS** — open the game-local Status panel         | **WAIT** — pause via `channel-wait`              |
+| `button_6`    | **STATUS** — open the game-local Status panel         | **CYCLE** — toggle `pulse-cycle-selector` between STEADY and THREE / REST |
 | `button_7`    | **POCKET** — open game inventory                      | **POCKET** — open game inventory                 |
 | `button_8`    | **NOTEBOOK** — open game Field Notebook               | **NOTEBOOK** — open game Field Notebook          |
 
@@ -168,7 +168,7 @@ The following icon metaphors are design guidance for the Web Developer. They ide
 | `button_3` | Sound waves (LISTEN)                    | Paper slip entering a narrow slot (USE SLIP) |
 | `button_4` | Split threshold / seam (SEAM)           | Four-blade cooling fan / vent (COOLING)      |
 | `button_5` | Pause bars (WAIT)                       | Three marks brought into alignment (COMPARE) |
-| `button_6` | Small status display / meter (STATUS)   | Pause bars (WAIT)                            |
+| `button_6` | Small status display / meter (STATUS)   | Three contacts and a release gap (CYCLE)     |
 | `button_7` | Open pocket / shallow tray (POCKET)     | Open pocket / shallow tray (POCKET)          |
 | `button_8` | Folded field notebook (NOTEBOOK)        | Folded field notebook (NOTEBOOK)             |
 
@@ -187,7 +187,7 @@ The following icon metaphors are design guidance for the Web Developer. They ide
 | 3 / Return Channel | Use the Carbon Slip at the slot |
 | 4 / Return Channel | Operate the cooling relay       |
 | 5 / Return Channel | Compare the three marks         |
-| 6 / Return Channel | Wait by the return pipe         |
+| 6 / Return Channel | Toggle the return-pipe cycle between steady contact and three pulses with a pause |
 | 7 / Return Channel | Open the game Pocket            |
 | 8 / Return Channel | Open the game Field Notebook    |
 
@@ -530,3 +530,31 @@ Cabinet Forecourt is successful when a visitor feels they have explored a part o
 ## Owner-correction briefs — current owner decisions and verification
 
 Before using this document as the basis for a new task, implementation, design revision or QA pass, read the [Owner-Correction Briefs index](../implementation/owner-correction-briefs/README.md) and inspect every relevant brief. These briefs collect explicit owner findings from review of the integrated application, including bugs, incorrect UI/design, confusing interactions and implementation suggestions. A relevant brief supersedes conflicting older instructions or assumptions in this document. Record related brief/item IDs in the task and handoff. Track resolution in the original brief; mark an item SOLVED only after the requested change is actually implemented and verified at an exact commit SHA. For UI/interaction changes, include representative real-browser/device evidence. Do not mark a defect solved from documentation edits or automated tests alone.
+
+
+## M2 mechanism design decision — 3 December 2026
+
+The Three Marks mechanism is a **fictional, deterministic contact-and-release system** authored for the game. It is not represented as historical machine engineering or documentary archive knowledge.
+
+### Causal model
+
+The mechanism has two independent controls:
+
+- **Cooling relay / power:** OFF stops the vibration; ON supplies the vibration needed for the paper contacts to register. Power is necessary but is not the solution.
+- **Cycle selector / rhythm:** STEADY keeps pressure across all marks; THREE / REST applies three separate contacts, then releases the paper during a pause.
+
+The player receives three connected pieces of evidence: the relay plate has three contact marks; the Carbon Slip has three matching cuts; the return pipe repeats three pulses followed by a pause. The player must connect one pulse to each contact and the pause to release/reset.
+
+### Outcomes
+
+| State | Observable result | Progress |
+| --- | --- | --- |
+| Missing evidence, unseated slip or cooling OFF | Comparison is incomplete; feedback names the missing evidence or operation | No completion |
+| Cooling ON, slip seated, prerequisites ready, selector STEADY | Continuous pressure makes one blurred band across the three contacts | Accepted test, no reward; reversible |
+| Cooling ON, slip seated, prerequisites ready, selector THREE / REST | Three distinct contact impressions, followed by a release gap | Complete; fictional Return-Channel Rubbing preserved in game-local Notebook/Pocket |
+
+The selector and cooling state are separate saved flags. A wrong comparison does not damage the slip or lock the mechanism. The correct state can be tested again after any reversible change. Written/visual clues and state readout are authoritative; sound playback is optional.
+
+### Action-bank dependency adjustment
+
+The Return Channel's button_6 is now CYCLE, replacing the no-op channel-wait mapping so the new mechanism can be operated through the existing physical game-action bank. The Forecourt WAIT remains a known no-op for M3. This mapping is explicit in the table above and is not physical-device acceptance of the full control grammar.
