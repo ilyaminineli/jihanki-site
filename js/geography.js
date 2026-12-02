@@ -55,7 +55,6 @@
       "Mount Fuji",
       "Yamanashi",
       "Lake Saiko",
-      "First summit near Saiko",
     ],
     "daily-2026-07-28": ["Tokyo"],
     "daily-2026-07-29": ["Ryugu Cave", "Koyodai"],
@@ -76,6 +75,25 @@
       "Fujikawaguchiko",
       "Yamanashi",
     ],
+    "photo-03": ["Lake Saiko", "Yamanashi"],
+    "photo-04": ["Lake Saiko", "Yamanashi"],
+    "photo-30": ["Fujiyoshida", "Yamanashi"],
+    "photo-54": ["Lake Saiko", "Yamanashi"],
+    "photo-56": ["Lake Saiko", "Yamanashi"],
+    "photo-12": ["Fuji Five Lakes", "Yamanashi"],
+    "photo-86": ["Fuji Five Lakes", "Yamanashi"],
+    "photo-97": ["Lake Saiko", "Yamanashi"],
+    "photo-233": ["Lake Saiko", "Yamanashi"],
+    "eli-texture-aoki-birds-and-crow": ["Lake Saiko–Kawaguchiko shrine route"],
+    "eli-texture-aoki-birds-and-people": ["Lake Saiko–Kawaguchiko shrine route"],
+    "eli-texture-aoki-birds-dialogue": ["Lake Saiko–Kawaguchiko shrine route"],
+    "eli-texture-aoki-rain": ["Lake Saiko", "Yamanashi"],
+    "sound-03": ["Fujisan Dragon Tower", "Tagonoura Minato Park", "Fuji City", "Shizuoka"],
+    "sound-04": ["Fujisan Dragon Tower", "Tagonoura Minato Park", "Fuji City", "Shizuoka"],
+    "eli-melody-drums-energetic-1": ["Lake Saiko", "Yamanashi"],
+    "eli-melody-drums-energetic-2": ["Lake Saiko", "Yamanashi"],
+    "sound-10": ["Lake Saiko–Kawaguchiko bicycle route"],
+    "sound-11": ["Lake Saiko–Kawaguchiko bicycle route"],
     "photo-29": ["Kadoya Shoten", "Nagahama", "Fujikawaguchiko", "Yamanashi"],
     "dance-2": ["Kadoya Shoten", "Nagahama", "Fujikawaguchiko", "Yamanashi"],
     "daily-2026-08-18": ["Lake Saiko"],
@@ -182,6 +200,7 @@
     "Hiko Kan": "Kawaguchiko Motor and Aviation Museum",
     "河口湖自動車博物館・飛行館": "Kawaguchiko Motor and Aviation Museum",
     "Fuji Dragon Tower": "Fujisan Dragon Tower",
+    "Unamisaki Tunnel": "Uno-Misaki Tunnel",
     "Fujinokuni Tagonoura Minato Park": "Tagonoura Minato Park",
     "Dreamtonics Headquarters": "Akihabara",
     "Denden Town": "Nipponbashi",
@@ -196,6 +215,8 @@
     "Mount Fuji": "Mountain and surrounding landscape records",
     Aokigahara: "Forest walks, photographs and the Aokigahara pentalogy",
     "Lake Saiko": "Our stay at SAIKONEON, lakeside walks and field recordings",
+    "Lake Saiko–Kawaguchiko shrine route": "A Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko; the shrine name is not recalled.",
+    "Lake Saiko–Kawaguchiko bicycle route": "The bicycle route from Lake Saiko toward Kawaguchiko, where the Nagasaki remembrance siren was heard and recorded.",
     "Lake Kawaguchi":
       "The separate lake identified in the 2026 lantern-floating photographs",
     "Oishi Park":
@@ -214,9 +235,9 @@
     Narusawa:
       "Yamanashi locality of the Kawaguchiko Motor and Aviation Museum and its seasonal aviation hall",
     "Onsen Yurari":
-      "Traveller identifies addition_5 (1) as the Onsen Yurari no Nenba entrance; linked to the Onsen Yurari visit in the 25 July field note",
+      "The entrance sign identifies Onsen Yurari no Nenba; the visit is recorded in the 25 July field note.",
     Akihabara:
-      "Tokyo district confirmed by the traveller for addition_5 (42). Dreamtonics lists its company office at 4-7-11 Sotokanda; the map uses an Akihabara-area anchor, not an exact building or visitor entrance.",
+      "Tokyo district shown in addition_5 (42). Dreamtonics lists its company office at 4-7-11 Sotokanda; the map uses an Akihabara-area anchor, not an exact building or visitor entrance.",
     Harajuku:
       "Tokyo neighbourhood around Harajuku Station; the possible Tokyu Hands / Teto shop lead remains unverified.",
     "Takeshita-dori":
@@ -232,11 +253,11 @@
     "First summit near Saiko":
       "Traveller-confirmed descriptive location for the first summit outing near Saiko; the precise summit name and trail remain unresolved",
     "Uno-Misaki Tunnel":
-      "Tunnel named by the addition_5 portal sign; the traveller confirms the entrance and interior photographs belong to the 25 July visit",
+      "Road tunnel around Lake Shōji, identified by the portal sign 宇の岬トンネル and photographed during the 25 July visit.",
     "Lake Yamanaka":
       "Named by the addition_5 national-park sign and navigation display; exact photographic camera position is not established",
     "Lake Shōji":
-      "精進湖, named on the addition_5 car navigation display; screen context only, not a confirmed route or camera position",
+      "精進湖, displayed on the addition_5 car navigation screen.",
     Katori: "The town locality visible in street and station signage",
     "Katori Station":
       "JR Katori Station, identified by the かとり station sign and matching station interior photographs",
@@ -245,18 +266,18 @@
     "Kashima Jingū":
       "Shrine visited during the final-day journey; named alongside Katori Jingū and Ikisu Jinja as one of the Togoku Sansha pilgrimage shrines",
     "Kawaguchiko Music Forest Museum":
-      "Music boxes, mechanical organs and a confirmed expedition visit",
+      "Museum of music boxes, mechanical instruments and organ performances; visited on 23 July.",
     "Hard Off Kawaguchiko Store":
-      "Second-hand electronics and found objects; confirmed expedition visit",
+      "Second-hand electronics and found objects; visited during the 23 July Kawaguchiko outing.",
     "Nojima Fujiyoshida Store":
       "Laptop purchase and the material origin of two later video works",
     "Iyashi no Sato":
-      "Saiko Iyashi no Sato Nenba; the full name is legible on the welcome sign and the visit is confirmed in the 23 July note",
+      "Saiko Iyashi no Sato Nenba; the full name is legible on the welcome sign and the village was visited on 23 July.",
     "Fujisan Museum":
-      "Fuji worship and regional cultural history; confirmed expedition visit",
+      "Fuji worship and regional cultural history; visited on 23 July.",
     Kyoto: "Kansai road journey, hotel stay, friendship and found Nintendo DS",
     "Genko-an":
-      "Kyoto temple visit confirmed by the traveller; its round and square windows provide a distinctive photo check",
+      "Kyoto temple with distinctive round and square windows and a traditional garden.",
     "Kinkaku-ji":
       "Rokuon-ji / Golden Pavilion in Kyoto; the gold pavilion photograph is directly identifiable",
     "Japan Kanji Museum & Library":
@@ -287,9 +308,9 @@
     Mie: "Prefecture containing Iga-Ueno Castle",
     Osaka: "Kansai road journey; no concert attendance is recorded",
     "Osaka Castle":
-      "Osaka-jo; one of the two castle visits confirmed by the traveller",
+      "Osaka-jo; shown from the opposite bank and in the nearby boat photograph",
     "Ueno Castle (Iga-Ueno)":
-      "Ueno Castle in Iga City, Mie Prefecture; a separate visit confirmed by the traveller",
+      "Ueno Castle in Iga City, Mie Prefecture.",
     Tokyo: "Urban expedition notes",
     "Ryugu Cave": "Expedition notes",
     Koyodai: "Expedition notes",
@@ -301,24 +322,24 @@
     Shrines: "Ritual observations",
 
     "Odawara Castle":
-      "Castle confirmed in the illuminated moat and stone-rampart photographs",
+      "Castle shown in the illuminated stone-rampart photographs.",
     "Ueno-ebisumachi":
-      "Traveller-supplied place name for taki_photos (68).png; it is not Ueno Castle",
+      "Ueno-ebisumachi, the place name used in the source note; separate from Ueno Castle.",
     Gokodai:
-      "Foggy viewpoint on Mount Ashiwada, Yamanashi, confirmed by the traveller",
+      "Gokodai lookout on Mount Ashiwada, Yamanashi; clouds move through the viewpoint.",
     "Mount Ashiwada":
-      "Mountain associated with the confirmed Gokodai viewpoint",
+      "Mountain on which the Gokodai lookout stands.",
     Fujikawaguchiko:
-      "Town containing the confirmed Lake Kawaguchi sightseeing-boat landing",
+      "Town containing the Lake Kawaguchi sightseeing-boat landing.",
     "McDonald’s 139 Fujiyoshida":
-      "１３９富士吉田店, confirmed branch in the Mount Fuji window-view photograph",
+      "１３９富士吉田店, the Fujiyoshida branch shown in the Mount Fuji window-view photograph.",
     "Mt Fuji Station":
       "Mt. Fuji Station area; exact camera position is not geotagged",
     "Otsuki–Fujiyoshida junction":
-      "Junction-level identification from the traveller; no exact geotag is available",
-    "Niikura Tunnel": "新倉河口湖トンネル, identified by the traveller",
+      "Junction between Otsuki and Fujiyoshida; no exact camera point is assigned.",
+    "Niikura Tunnel": "新倉河口湖トンネル, the 2.48 km tunnel with a pedestrian and cycling path.",
     "Yokosawa Sabo":
-      "横沢砂防堰堤, placed by the traveller somewhere near Lake Saiko; exact position remains unknown",
+      "横沢砂防堰堤, associated with the Lake Saiko area; exact position is not recorded.",
     "Fugaku Wind Cave":
       "Lava tube in Aokigahara; photo sign names the cave and its historic natural-refrigerator display",
     "Mt. Fuji Panoramic Ropeway":
@@ -344,12 +365,12 @@
     "Kitaoji Shinmachi":
       "Kyoto bus-stop area 北大路新町; location remembered for the alcohol vending machine photograph",
     "Demachiyanagi–Sanjo–Otsu transit corridor":
-      "Traveller-identified connecting passage / transit corridor context linking Demachiyanagi, Sanjo and Otsu; no exact camera station is assigned",
+      "Transit corridor linking Demachiyanagi, Sanjo and Otsu; no exact camera station is assigned.",
     Demachiyanagi:
-      "Kyoto transit-area name in the traveller-identified Demachiyanagi–Sanjo–Otsu passage context",
+      "Kyoto transit-area name in the Demachiyanagi–Sanjo–Otsu passage context",
     Sanjo:
-      "Kyoto transit-area name in the traveller-identified Demachiyanagi–Sanjo–Otsu passage context",
-    Otsu: "Shiga city at the eastern end of the traveller-identified Demachiyanagi–Sanjo–Otsu corridor",
+      "Kyoto transit-area name in the Demachiyanagi–Sanjo–Otsu passage context",
+    Otsu: "Shiga city at the eastern end of the Demachiyanagi–Sanjo–Otsu corridor",
     Shiga: "Prefecture containing Otsu",
     "Kyoto–Osaka corridor":
       "Regional travel context only; the arcade photograph is somewhere between Kyoto and Osaka, exact venue unknown",
