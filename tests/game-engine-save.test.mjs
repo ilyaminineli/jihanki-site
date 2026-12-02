@@ -146,6 +146,30 @@ test("persistence snapshot reports save-load recovery diagnostics", async () => 
     "{broken",
   );
 
+  const invalidBackupStorage = new MemoryStorage();
+  invalidBackupStorage.setItem(
+    "jihanki.game-engine.backup.v1",
+    "{broken-backup",
+  );
+  const freshAfterInvalidBackup = api.create({
+    ...definition(),
+    storage: invalidBackupStorage,
+  });
+  const invalidBackupDiagnostics =
+    freshAfterInvalidBackup.getSnapshot().persistence;
+  assert.equal(invalidBackupDiagnostics.loadedFrom, "new");
+  assert.equal(invalidBackupDiagnostics.recovered, true);
+  assert.equal(
+    invalidBackupDiagnostics.loadWarning,
+    "invalid-backup-corrupt-json",
+  );
+  assert.equal(
+    JSON.parse(
+      invalidBackupStorage.getItem("jihanki.game-engine.recovery.v1"),
+    ).raw,
+    "{broken-backup",
+  );
+
   const backupStorage = new MemoryStorage();
   const firstSession = api.create({
     ...definition(),
