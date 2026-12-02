@@ -25,7 +25,7 @@ try {
 }
 
 const archiveIds = [
-  ...archiveSource.matchAll(/["']id["']\s*:\s*["']([^"']+)["']/g),
+  ...archiveSource.matchAll(/(?:["']id["']|\bid)\s*:\s*["']([^"']+)["']/g),
 ].map((match) => match[1]);
 const knownIds = new Set(archiveIds);
 const archiveRecords = [...knownIds].map((id) => ({ id }));

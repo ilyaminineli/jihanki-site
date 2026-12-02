@@ -78,7 +78,8 @@ a {
   color: var(--jhk-text-strong);
   border-color: var(--jhk-text-faint);
   background: var(--jhk-color-gray-16);
-  outline: none;
+  outline: 2px solid var(--jhk-text-soft);
+  outline-offset: 3px;
 }
 
 .hero {
@@ -204,7 +205,8 @@ a {
 .lead {
   max-width: 850px;
   color: var(--jhk-text-soft);
-  font-size: 15px;
+  font-size: 16px;
+  line-height: 1.7;
 }
 
 .note {
@@ -474,6 +476,35 @@ a {
 
   .nav a {
     font-size: 10px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 100;
+  top: 8px;
+  left: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  background: var(--jhk-panel);
+  color: var(--jhk-text-strong);
+  font-family: var(--jhk-font-label);
+  transform: translateY(-160%);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--jhk-text-soft);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 
