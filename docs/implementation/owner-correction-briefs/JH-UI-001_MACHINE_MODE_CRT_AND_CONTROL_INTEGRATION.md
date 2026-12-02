@@ -644,3 +644,13 @@ At this audit snapshot the branch is 261 commits ahead and 2 behind \`main\`. PR
 - QA baseline run **46771321141**: **96 tests passed, 0 failed**, Node.js 22. The run completed successfully against this exact implementation commit.
 - Archive/reference validator run **46771321073**: **14 tests passed, 0 failed**; JavaScript syntax, Cabinet Forecourt world/game-state checks, interface hierarchy/shell geometry, archive/reference integrity and media-manifest validation all completed successfully against the same SHA. The interface validator reports `JIHANKI interface validation passed.`; it validated **361 runtime archive records** and **341 media assets**.
 - These are remote automated checks only. No real-browser visual session, representative desktop/mobile screenshot, scroll observation, keyboard focus, screen-reader, or touch acceptance is claimed. JH-UI-001 C4 remains **IN_PROGRESS** and C5 remains **BLOCKED**.
+
+
+## Follow-up implementation update — 2 December 2026 (cabinet-wide button and label scale)
+
+- Starting branch HEAD: 41c3c4aa80209901b5b1450fc351f3ccc9cf8b4b on game-design.
+- Audited the actual rendered CSS scale rather than treating the source-canvas pixel values as on-screen text size. The 904px cabinet canvas is scaled down in the viewport, so archive-selector labels (15px), COIN/HOME (12px), MEMORY / PICK UP (14px), game pictograms (19px), home secondary navigation (5px) and home chronology (5px) were materially undersized in the supplied full-cabinet view.
+- Raised selector captions to 22px; COIN/HOME and MEMORY / PICK UP to 18px; round game-action SVGs to 26px; the home primary action to 9.5px and secondary/chronology controls to 7–6.5px, with taller click surfaces and wrapping where needed. CRT archive metadata/list text and game-scene hotspot/list/button labels were raised as well.
+- Physical selector and side-control coordinates, widths and heights remain at the measured geometry. Game-action hit-box coordinates/dimensions, cabinet artwork, CRT viewport dimensions, machine ownership and all navigation/action mappings remain unchanged.
+- scripts/validate-interface.mjs now checks the enlarged label/control scales and existing geometry; service-worker cache namespaces advance from v76 to v77.
+- This is a scale/typography source correction, not browser acceptance. JH-UI-001 C2–C4 remain IN_PROGRESS, C5 remains BLOCKED pending desktop/mobile visual, keyboard and touch review. No physical geometry has been changed.

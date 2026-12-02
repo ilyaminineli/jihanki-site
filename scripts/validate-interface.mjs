@@ -28,6 +28,7 @@ const shellCss = read("css/machine-shell.css");
 const screenCss = read("css/machine-screen.css");
 const artifactCss = read("css/artifact.css");
 const crtGameCss = read("css/crt-game.css");
+const gameActionCss = read("css/game-action-buttons.css");
 const gameHost = read("js/game/cabinet-host.mjs");
 const mediaRecordCss = read("css/media-record.css");
 const tokenCss = read("css/modular-style.css");
@@ -137,7 +138,23 @@ requireText(primaryButton, /width:\s*100%/, "Main Sound Lab primary action must 
 requireText(soundActions, /grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/,
   "The four secondary home actions must remain in the original four-column row.");
 requireText(secondaryButton, /min-height:\s*20px/, "Secondary home actions must retain their compact 20px height.");
-requireText(soundButton, /min-height:\s*20px/, "The sound toggle must match the compact secondary action row.");
+requireText(soundButton, /min-height:\s*26px/, "The sound toggle must match the enlarged secondary action row.");
+requireText(primaryButton, /font:\s*700 9\.5px\/1\.2/, "The primary home action label must use the enlarged CRT type scale.");
+requireText(secondaryButton, /font-size:\s*7px/, "Secondary home actions must use the enlarged CRT type scale.");
+requireText(archiveCss, /\.home-archive-tools\s*\{[^}]*font:\s*6\.5px\/1\.25/s,
+  "Chronology must use the enlarged CRT navigation type scale.");
+requireText(shellCss, /\.product\s*\{[^}]*font-size:\s*22px/s,
+  "Physical archive selector captions must use the enlarged machine label scale.");
+requireText(shellCss, /\.machine-control\s*\{[^}]*font-size:\s*18px/s,
+  "Physical COIN and HOME captions must use the enlarged machine label scale.");
+requireText(shellCss, /#memory-button\s*\{[\s\S]*?font-size:\s*18px/s,
+  "The MEMORY / PICK UP caption must use the enlarged machine label scale.");
+requireText(gameActionCss, /\.game-action-icon\s*\{[^}]*width:\s*26px[^}]*height:\s*26px/s,
+  "Game-action pictograms must be enlarged while their hit boxes keep measured dimensions.");
+requireText(screenCss, /#screen-content \.archive-item\s*\{[^}]*font-size:\s*9\.5px/s,
+  "CRT archive entries must use the enlarged archive label scale.");
+requireText(crtGameCss, /#screen-content \.crt-game-hotspot-label\s*\{[^}]*font-size:\s*9px/s,
+  "CRT scene-action labels must use the enlarged game label scale.");
 requireText(audio, /if \(muted \|\| activeMedia\.size > 0\) return 0;/, "Ambient audio must fade to silence while foreground audio or video plays.");
 requireText(audio, /const fade = target === 0 \? 0\.24 : 0\.16;/, "Ambient audio must fade out smoothly and restore gradually.");
 requireText(audio, /media\.addEventListener\("play", \(\) => activeMedia\.add\(media\)\)/, "Foreground playback must activate ambient suppression.");

@@ -63,10 +63,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 19px;
-    height: 19px;
+    width: 26px;
+    height: 26px;
     pointer-events: none;
-    opacity: .88;
+    opacity: .96;
 }
 
 .game-action-glyph {

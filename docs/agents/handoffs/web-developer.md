@@ -908,3 +908,12 @@ Design/owner documents updated:
 - QA baseline run **46771321141**: **96 tests passed, 0 failed**, Node.js 22. The run completed successfully against this exact implementation commit.
 - Archive/reference validator run **46771321073**: **14 tests passed, 0 failed**; JavaScript syntax, Cabinet Forecourt world/game-state checks, interface hierarchy/shell geometry, archive/reference integrity and media-manifest validation all completed successfully against the same SHA. The interface validator reports `JIHANKI interface validation passed.`; it validated **361 runtime archive records** and **341 media assets**.
 - These are remote automated checks only. No real-browser visual session, representative desktop/mobile screenshot, scroll observation, keyboard focus, screen-reader, or touch acceptance is claimed. JH-UI-001 C4 remains **IN_PROGRESS** and C5 remains **BLOCKED**.
+
+
+## Owner follow-up — cabinet-wide control and label scale (2 December 2026)
+
+- Starting branch HEAD: 41c3c4aa80209901b5b1450fc351f3ccc9cf8b4b on game-design.
+- Raised the eight archive selector captions (15px → 22px on the source canvas), COIN/HOME labels (12px → 18px), MEMORY / PICK UP (14px → 18px), and the eight round-button SVG pictograms (19px → 26px). Measured physical control positions and hit-box dimensions remain unchanged.
+- Raised home navigation: Memory Map 8px → 9.5px, four secondary home actions 5px → 7px with 26px controls, and Chronology 5px → 6.5px with a 22px minimum target. Increased CRT credit/status, archive listing and game-scene label/button typography as well.
+- Added interface-validator assertions for these scale floors and advanced service-worker caches to v77. No action IDs, archive category mappings, game state or machine-dialog lifecycle changed.
+- Browser/device acceptance remains required; JH-UI-001 C2–C4 remain IN_PROGRESS and C5 BLOCKED.

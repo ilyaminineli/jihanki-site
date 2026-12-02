@@ -255,9 +255,10 @@ button {
     color: var(--jhk-color-gray-235-a-8200);
 
     font-family: var(--jhk-font-mono);
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: .08em;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: .09em;
+    line-height: 1.1;
 
     cursor: pointer;
     pointer-events: auto;
@@ -390,8 +391,8 @@ button {
     color: var(--jhk-color-gray-235-a-7500);
 
     font-family: var(--jhk-font-mono);
-    font-size: 12px;
-    letter-spacing: .08em;
+    font-size: 18px;
+    letter-spacing: .06em;
 
     cursor: pointer;
     pointer-events: auto;
@@ -449,8 +450,9 @@ button {
     color: var(--jhk-color-gray-220-a-5200);
 
     font-family: var(--jhk-font-mono);
-    font-size: 14px;
-    letter-spacing: .14em;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: .10em;
 
     cursor: pointer;
 

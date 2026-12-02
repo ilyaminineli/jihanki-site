@@ -67,7 +67,7 @@
     top: 11.6px;
     right: 16.2px;
     font-family: var(--jhk-font-mono);
-    font-size: 6px;
+    font-size: 7.5px;
     transform: scale(var(--jhk-crt-scale-x), var(--jhk-crt-scale-y));
     transform-origin: top right;
 }
@@ -349,3 +349,22 @@
 #screen-content .archive-item {
     touch-action: pan-y;
 }
+
+/* Interface scale pass — make CRT navigation and archive rows legible at the
+   actual machine scale, without changing the measured CRT viewport. */
+#screen-content .home-boot .boot-loading {
+  margin-top: 10px;
+  font-size: 8px;
+  line-height: 1.4;
+  opacity: .56;
+}
+#screen-content .archive-title { font-size: 10.5px; line-height: 1.3; }
+#screen-content .archive-status { font-size: 8px; line-height: 1.35; }
+#screen-content .archive-group { font-size: 8.5px; line-height: 1.4; }
+#screen-content .archive-item {
+  padding: 9px 8px;
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+#screen-content .archive-item small { font-size: 7.5px; line-height: 1.35; }
+#screen-content .archive-description { font-size: 8.5px; line-height: 1.5; }

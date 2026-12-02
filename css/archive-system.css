@@ -2727,13 +2727,13 @@ select {
 }
 
 .home-primary button {
-  min-height: 21px;
+  min-height: 26px;
   width: 100%;
-  padding: 4px 7px;
+  padding: 6px 8px;
   border: 1px solid var(--jhk-color-gray-255-a-7000);
   background: var(--jhk-color-gray-255-a-0800);
   color: var(--jhk-color-gray-255);
-  font: 700 8px/1 var(--jhk-font-mono);
+  font: 700 9.5px/1.2 var(--jhk-font-mono);
   letter-spacing: .12em;
   cursor: pointer;
   box-shadow: inset 0 0 10px var(--jhk-color-gray-255-a-0350), 0 0 8px var(--jhk-color-gray-255-a-0800);
@@ -2748,23 +2748,28 @@ select {
 .home-boot .home-actions {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 3px;
+  gap: 4px;
   width: min(100%, 214px);
   margin: 5px auto 0;
 }
 
 .home-boot .home-actions button {
   min-width: 0;
-  min-height: 20px;
-  padding: 3px 2px;
-  font-size: 5px;
+  min-height: 26px;
+  padding: 4px 2px;
+  font-size: 7px;
+  line-height: 1.15;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .home-boot .home-actions button.home-audio {
   margin: 0;
   min-width: 0;
-  min-height: 20px;
-  padding: 3px 2px;
+  min-height: 26px;
+  padding: 4px 2px;
+  font-size: 7px;
+  line-height: 1.15;
   white-space: nowrap;
   border-color: var(--jhk-color-gray-220-a-3600);
   background: var(--jhk-color-gray-255-a-0600);
@@ -2779,12 +2784,13 @@ select {
   gap: 5px;
   margin: 4px auto 0;
   color: var(--jhk-color-gray-102);
-  font: 5px/1.2 var(--jhk-font-mono);
+  font: 6.5px/1.25 var(--jhk-font-mono);
   letter-spacing: .08em;
 }
 
 .home-archive-tools button {
-  padding: 2px 3px;
+  min-height: 22px;
+  padding: 3px 6px;
   border: 0;
   background: var(--jhk-transparent);
   color: var(--jhk-color-gray-153);
