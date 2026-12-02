@@ -510,14 +510,55 @@ test("the active cabinet host exposes visitor impressions through the physical b
 
 
 test("the CRT exposes current Three Marks mechanism state and explicit missing-step feedback", async () => {
-  const host = await readProjectFile("js/game/cabinet-host.mjs");
-  assert.match(host, /function renderMechanismState\(data\)/);
+  const host = await readFile(
+    new URL("../js/game/cabinet-host.mjs", import.meta.url),
+    "utf8",
+  );
+  const world = JSON.parse(
+    await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
+  );
+  assert.match(host, /function renderMechanismState\\(data\\)/);
   assert.match(host, /SLIP/);
   assert.match(host, /MARKS INSPECTED/);
-  assert.match(host, /3 PULSES \/ PAUSE/);
+  assert.match(host, /3 PULSES \\/ PAUSE/);
   assert.match(host, /VIBRATING/);
-  assert.match(host, /function threeMarksGuidance\(data\)/);
+  assert.match(host, /function threeMarksGuidance\\(data\\)/);
   assert.match(host, /seat the Carbon Slip in the slot/);
   assert.match(host, /operate the cooling relay until it is vibrating/);
-  assert.match(host, /actual audio playback is optional/i);
+  assert.match(
+    world.quests.find((quest) => quest.id === "quest-three-marks").notes,
+    /Listen interaction, not successful audio playback/i,
+  );
+});
+
+test("the production game engine rechecks the live relay state before comparison", async () => {
+  const world = JSON.parse(
+    await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
+  );
+  const storage = memoryStorage();
+  const api = await loadProductionEngine(storage);
+  const engine = api.create({ world, storage });
+
+  assert.equal(engine.collect("obj-carbon-slip").accepted, true);
+  assert.equal(engine.performAction("service-seam").accepted, true);
+  assert.equal(engine.performAction("relay-plate").accepted, true);
+  assert.equal(engine.performAction("return-pipe").accepted, true);
+  assert.equal(engine.useObject("obj-carbon-slip", "slip-slot").accepted, true);
+  assert.equal(engine.performAction("cooling-switch").accepted, true);
+  assert.equal(engine.getSnapshot().flags["cooling-relay-on"], true);
+
+  assert.equal(engine.performAction("cooling-switch").accepted, true);
+  assert.equal(engine.getSnapshot().flags["cooling-relay-on"], false);
+  const blocked = engine.performAction("three-cut-marks");
+  assert.equal(blocked.accepted, false);
+  assert.equal(blocked.reason, "quest-conditions-not-met");
+
+  assert.equal(engine.performAction("cooling-switch").accepted, true);
+  assert.equal(engine.getSnapshot().flags["cooling-relay-on"], true);
+  const completed = engine.performAction("three-cut-marks");
+  assert.equal(completed.accepted, true);
+  assert.equal(
+    engine.getSnapshot().quests.find((quest) => quest.id === "quest-three-marks").progress.status,
+    "complete",
+  );
 });
