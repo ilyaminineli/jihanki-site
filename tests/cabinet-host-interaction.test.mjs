@@ -517,12 +517,12 @@ test("the CRT exposes current Three Marks mechanism state and explicit missing-s
   const world = JSON.parse(
     await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
   );
-  assert.match(host, /function renderMechanismState\\(data\\)/);
+  assert.ok(host.includes("function renderMechanismState(data)"));
   assert.match(host, /SLIP/);
   assert.match(host, /MARKS INSPECTED/);
   assert.match(host, /3 PULSES \\/ PAUSE/);
   assert.match(host, /VIBRATING/);
-  assert.match(host, /function threeMarksGuidance\\(data\\)/);
+  assert.ok(host.includes("function threeMarksGuidance(data)"));
   assert.match(host, /seat the Carbon Slip in the slot/);
   assert.match(host, /operate the cooling relay until it is vibrating/);
   assert.match(

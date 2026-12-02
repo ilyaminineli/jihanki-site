@@ -618,7 +618,7 @@ test("the existing artifact window provides readable long-form content and optio
     "desktop wide mode must use the existing artifact window at near-full viewport width",
   );
   assert.ok(
-    /#artifact-content \.game-dialog-panel\s*\{\s*font-size:\s*15px;\s*line-height:\s*1\.75;/,
+    /#artifact-content \.game-dialog-panel\s*\{\s*font-size:\s*15px;\s*line-height:\s*1\.75;/.test(gameDialogStyles),
     "long-form and list reading content must use a larger font and comfortable line height",
   );
   assert.ok(
