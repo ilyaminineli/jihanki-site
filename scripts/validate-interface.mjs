@@ -347,8 +347,8 @@ if (gameHost.includes("crt-game-hotspot-mark") || crtGameCss.includes("crt-game-
 }
 requireText(crtGameCss, /#screen-content \.crt-game-hotspot\s*\{[^}]*position:\s*relative[\s\S]*?width:\s*100%/s,
   "Game-scene hotspot cards must participate in layout rather than overlap at absolute coordinates.");
-requireText(crtGameCss, /#screen-content \.crt-game-hotspot-label\s*\{[^}]*white-space:\s*normal[\s\S]*?overflow-wrap:\s*anywhere/s,
-  "Game-scene hotspot labels must wrap instead of clipping or colliding.");
+requireText(crtGameCss, /#screen-content \.crt-game-hotspot-label\s*\{[^}]*white-space:\s*normal[\s\S]*?overflow-wrap:\s*break-word/s,
+  "Game-scene hotspot labels must wrap between words and only break unusually long tokens when necessary.");
 requireText(gameHost, /function renderHotspots\(display\)[\s\S]*?positioned\.sort\([\s\S]*?left\.x\s*-\s*right\.x[\s\S]*?data-world-x=/,
   "Game-scene hotspots must retain authored coordinates and render in stable collision-free order.");
 if (!index.includes('rel="canonical" href="https://ilyaminineli.github.io/jihanki-site/"') ||

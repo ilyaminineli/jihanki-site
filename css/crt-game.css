@@ -620,7 +620,7 @@
   text-align: center;
   text-overflow: clip;
   white-space: normal;
-  overflow-wrap: normal;
+  overflow-wrap: break-word;
   word-break: normal;
 }
 #screen-content .crt-game-hotspot:hover,
