@@ -246,7 +246,7 @@ No local checkout or `git status` was available. No local Node test, real-browse
 **Latest shared HEAD inspected before the Sound final-report update:** `9df67373bf95571cbcfc341716d8efa4b8def662` (Systems-only handoff commit beyond the tested source HEAD).  
 **Sound final-report commit:** `fd011dfdb6802946bc4b575d4d8a04736ca5ef25`.  
 **Sound document-order correction:** `782651c44bf4f6095be07f9f6d9bb3ea78ea31fe`.  
-**This handoff refresh:** next commit on the same locked branch.
+**Final-round handoff content commit:** `c617784dc0d650789451a2de675ef487d4c1d59b` (the current handoff file is this commit's resulting update).
 
 ### 1. Final source audit
 
