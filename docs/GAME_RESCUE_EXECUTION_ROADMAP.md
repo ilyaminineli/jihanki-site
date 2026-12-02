@@ -5,7 +5,8 @@
 **Strategic reference:** [GAME_MECHANICS_RESCUE_STRATEGY.md](./GAME_MECHANICS_RESCUE_STRATEGY.md)  
 **Canonical player-facing application:** `index.html`  
 **Roadmap owner:** Lead Game Rescue Agent (session execution ledger)  
-**Current code candidate with exact-head M2 automation:** `a73e51100bc29dc9e071e24ec30618351299b7f2`  
+**M2 code candidate with exact-head automation:** `a73e51100bc29dc9e071e24ec30618351299b7f2`  
+**Current M3 code candidate with exact-head automated verification:** `20c0a5bcf53236387fad689f7104219be449a1cd`  
 **M0/M1 stabilization candidate:** `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6`
 
 > This is the execution ledger, not a replacement for the strategic diagnosis. Statuses in this file describe evidence at the named commit only. A newer commit requires a new exact-head check before any result is carried forward.
@@ -28,7 +29,7 @@
 | Local working-tree state | Not observable through the connected remote repository interface. No claim of a clean local checkout is made. |
 | Merge / deployment | None performed. No merge, reset, force-push or deployment was performed. |
 
-The branch comparison is a safety fact, not permission to merge. Keep all rescue changes on `game-design`. Do not reconcile this branch with `main` as part of the rescue. The recorded SHA is the exact code candidate used for M0/M1 and M2 automated verification; unfamiliar-player acceptance remains open.
+The branch comparison is a safety fact, not permission to merge. Keep all rescue changes on `game-design`. Do not reconcile this branch with `main` as part of the rescue. The recorded evidence-capture SHA is the M0/M1 and M2 baseline; the current M3 exact-head candidate is recorded separately below. Unfamiliar-player acceptance remains open.
 
 ### A2. Active runtime reconstruction
 
@@ -58,6 +59,9 @@ M0/M1 verification was performed against `7702898c3b07a52baab88e02bbc1b4b7e2e01b
 | Validate JIHANKI archive | #1668 / `46983691808`; integrity job `143831477920` | **PASS** | Game/schema, full regressions, shell freshness, interface, archive/reference/local assets and media manifest all passed |
 | Desktop and mobile Chromium QA | job `143831477384` in #1668 | **PASS** | M2 wrong-state → CYCLE correction → Pocket reward → HOME/reload/re-entry sequence passed at both configured viewports; artifact `jihanki-browser-qa-1668` |
 | Browser runner summary | Job `143831477384` | **PASS** | Two viewports; no page errors or warnings; screenshots and accessibility reports uploaded (artifact ID `15658559190`) |
+| Validate JIHANKI archive | #1675 / run `46990375535`; integrity job `143855448319` | **PASS** | Exact M3 candidate `20c0a5b`: syntax, sitemap, SEO, game validation, 14/14 game-core tests, full regression suite 123/123, generated offline shell, interface, archive/reference/local assets and media manifest all passed |
+| Desktop and mobile Chromium QA | job `143855448558` in #1675 | **PASS** | Exact M3 candidate `20c0a5b`; both desktop and mobile: every Forecourt and Return Channel physical action mapping activated, disabled COMPARE and Tab-order behavior verified, 2 viewports, no browser errors or warnings; artifact `jihanki-browser-qa-1675` (ID `15662833736`) |
+| Offline shell | Step in #1675 | **PASS** | Generated cache fingerprint `v-863f0037` passed the repository's `--check` validator |
 
 ### A3.1 What changed to close the current CI blocker
 
@@ -82,18 +86,18 @@ Historical runs #369 / #1643 and the intermediate failed runs #1656–#1658 rema
 
 The authored world contains two fictional CRT scenes:
 
-- `cabinet-forecourt`: cabinet-face inspection, documentary record `photo-02`, Carbon Slip pickup, forecourt listening, entry to the Return Channel and a remaining WAIT no-op.
+- `cabinet-forecourt`: five active scene hotspots cover cabinet-face inspection, documentary record `photo-02`, Carbon Slip pickup, forecourt listening and entry to the Return Channel. The inert WAIT hotspot has been removed.
 - `machine-interior`: relay-plate inspection, written three-pulse/pause pipe clue, Carbon Slip slot, cooling relay, CYCLE selector, COMPARE and return to Forecourt.
 
 The Carbon Slip and Return-Channel Rubbing are fictional game objects. `quest-three-marks` retains five readiness prerequisites: collect the slip, inspect the relay, select LISTEN at the written pipe clue, seat the slip, and power the cooling relay at comparison time. The separate solution condition is the saved `three-pulse-cycle-selected` flag. The cooling relay represents power/vibration; CYCLE selects STEADY or THREE / REST. In the authored fictional mechanism, STEADY produces one blurred band and no reward, while THREE / REST produces three separate impressions and a release gap. This model is fictional, not historical machine engineering or an archive claim.
 
-The Return Channel's previous WAIT no-op has been replaced with CYCLE at button_6. The Forecourt WAIT remains an explicit no-op and is an M3 task. The world/quest still use only canonical archive record `photo-02`; the game objects have empty documentary source-record lists. Archive relationships elsewhere in JIHANKI have not yet become a second playable inference.
+M3 removes WAIT from the authored world, current and legacy engine vocabularies, and world schema. Physical round button_5 retains COMPARE semantics in both scenes: it is natively disabled in Forecourt with an accessible explanation and enabled in Return Channel. All eight original archive selectors and the measured physical-control geometry are unchanged. The world/quest still use only canonical archive record `photo-02`; the game objects have empty documentary source-record lists. Archive relationships elsewhere in JIHANKI have not yet become a second playable inference.
 
 ### A5. Known outstanding defects, dependencies and constraints
 
 1. Three Marks now has a deterministic, reversible hypothesis test and automated coverage; whether an unfamiliar player independently infers and enjoys it is still unverified.
 2. The two mechanism controls are separate saved flags: cooling power/vibration and cycle rhythm. The wrong STEADY result is non-completing and recoverable.
-3. The Return Channel WAIT no-op has been replaced by CYCLE; the Forecourt WAIT no-op remains and is an M3 P1 defect.
+3. M3 has removed WAIT from the world and action vocabulary; button_5 is COMPARE in both scenes and disabled in Forecourt. Its physical-device and assistive-technology behavior still needs owner verification.
 4. The game still has only two fictional scenes and one optional investigation; archive-led play beyond `photo-02` remains thin.
 5. The Return-Channel Rubbing is preserved in Pocket/Notebook, but M5 must make discoveries more consequential and worth revisiting.
 6. The archive-led second investigation and its provenance remain open; do not select a factual relationship until canonical records and relationship evidence are checked.
@@ -155,7 +159,7 @@ Statuses: **NOT STARTED / IN PROGRESS / BLOCKED / READY FOR VERIFICATION / VERIF
 | M0 | Repository reconstruction and baseline | P0 | VERIFIED | Historical reports and current branch HEAD were out of sync; local working-tree status remains unavailable remotely. | Exact-head source inventory, branch comparison, active/legacy runtime map, workflow and test inventory, current QA baseline. | None | Exact remote HEAD and workflow evidence recorded; local-state limitation disclosed. | This roadmap; read-only source inspection | `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6` |
 | M1 | Technical stabilization | P0 | VERIFIED | Current archive validator failed on six raw photo-ID descriptions and two route-level geography items without explicit non-point reasons; a prior shell refresh was also required after source edits. | Preserve typed record links, clean catalogue prose, add explicit geography rationales and enforce them, refresh the offline shell. | M0 | Exact-head tests, shell, interface, archive/reference/assets, media and desktop/mobile Chromium checks all pass. | `data/archive.js`, `js/geography.js`, `scripts/validate-archive.mjs`, `sw-shell.js`, QA workflows | `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6` |
 | M2 | Three Marks causal redesign | P0 | READY FOR VERIFICATION | Original five conditions were only action acknowledgements. | Authored fictional power/rhythm mechanism; CYCLE control; reversible wrong-state feedback; separate solution condition; saved result and Pocket reward. | M0; M1 baseline stable | 121/121 regression tests, exact-head archive validation and desktop/mobile Chromium sequence pass; first-time player must still explain the inference unprompted. | World/schema, active engine/host, tests, browser QA, design and QA docs | `a73e51100bc29dc9e071e24ec30618351299b7f2` |
-| M3 | Remove inert mechanics and stabilize action grammar | P1 | NOT STARTED | WAIT is a no-op; action positions currently expose inconsistent or inert verbs. | Remove WAIT from gameplay/control positions or replace only with a justified, meaningful, non-progression affordance; preserve clear verb semantics. | M2 design review; physical control map | Every visible action has a real purpose and distinct feedback; stable control meaning is documented and tested. | World data, schema, cabinet host, action bank CSS only if required, tests | Pending |
+| M3 | Remove inert mechanics and stabilize action grammar | P1 | READY FOR VERIFICATION | The Forecourt exposed an inert WAIT action; the same physical button had inconsistent availability across scenes. | Removed the WAIT hotspot/action from world, schema and engine vocabularies; button_5 is consistently COMPARE, natively disabled in Forecourt with an accessible explanation and enabled in Return Channel; original eight archive selectors and geometry preserved. | M2 mechanism design reviewed; owner explicitly authorized M3 implementation while the M2 unfamiliar-player test remains open. | Exact-head 123/123 regression tests, 14/14 game-core tests, archive/shell/interface validation and desktop/mobile Chromium pass; every scene action mapping exercised. Physical cabinet ergonomics and assistive-technology acceptance remain open. | World data, schema, active/legacy engine, cabinet host, design contract, tests and browser QA | `4355d9d`, `5509a1d`, `20c0a5b` |
 | M4 | Make the archive essential | P1 | NOT STARTED | Game uses only `photo-02`; existing archive relationship graph does not yet generate a second playable inference. | Create one short archive-led investigation from a source-verified relationship using canonical record IDs and clear documentary/interpretive/fictional labels. | M2/M3 core loop; source provenance verification | Player can return to originating records; content is not duplicated; relationship and provenance are traceable. | Archive relationship data/API, game world, validation/tests, design docs | Pending |
 | M5 | Make discoveries consequential and revisitable | P1 | NOT STARTED | Inventory reward and notebook entry risk being mere completion tokens. | Make a discovery change what the player can interpret, inspect or revisit; preserve game/archive data ownership. | M2; M4 for archive-led discovery | A player can state what they learned, what changed and why revisiting matters; persistence survives reload. | Game state/save, world data, host panels, tests | Pending |
 | M6 | Cabinet usability and accessibility | P1 | IN PROGRESS | Existing controls and dialogs have automated coverage, but real-device and assistive-technology acceptance is incomplete. | Resolve remaining legibility, focus, touch, keyboard, reduced-motion, contrast and audio suppression issues within existing cabinet/dialog architecture. | M1 for stable test baseline; coordinate with M2/M3 changes | Desktop and mobile checks plus physical device and assistive-technology limitations recorded honestly. | Host/CSS/machine API within owner boundaries; QA tests and owner correction brief | Pending |
@@ -255,7 +259,7 @@ This is an authored fictional machine rule. It is not a claim about the historic
 - Selector state and relay state use existing saved game flags. No save-format version change is expected; import/export/reload tests must verify it.
 - The written clue and CRT state are authoritative; audio playback, timing, colour discrimination and motion are not required.
 
-**Interaction change required by M2:** replace the Return Channel's no-op channel-wait control in button_6 with the new pulse-cycle-selector action, labelled CYCLE with a complete accessible name. This is a justified dependency adjustment from M3: the selector must be available through the existing action bank, and leaving WAIT in that exact position would conceal a required mechanism operation. The Forecourt WAIT remains for M3; this is not acceptance of the overall button grammar.
+**Interaction change required by M2:** replace the Return Channel's no-op channel-wait control in button_6 with the new pulse-cycle-selector action, labelled CYCLE with a complete accessible name. This is a justified dependency adjustment from M3: the selector must be available through the existing action bank, and leaving WAIT in that exact position would conceal a required mechanism operation. At the M2 implementation snapshot the Forecourt WAIT remained for M3; M3 removed it in commit `4355d9d`. This historical M2 dependency note is not a current runtime description.
 
 **Exact implementation tasks:**
 
@@ -277,7 +281,7 @@ This is an authored fictional machine rule. It is not a claim about the historic
 - The selector must be a genuine reversible state change, not a cosmetic flag.
 - An incorrect comparison must be visibly different from an incomplete one.
 - The reward and all game flags remain isolated from canonical archive data and receipts.
-- The Forecourt WAIT and wider action grammar remain for M3.
+- At the M2 implementation snapshot, the Forecourt WAIT and wider action grammar remained for M3; the no-op removal is recorded in M3 above.
 - Physical control comfort, assistive-technology acceptance and unfamiliar-player comprehension remain separate gates.
 
 **Tests and verification:**
@@ -306,20 +310,25 @@ This is an authored fictional machine rule. It is not a claim about the historic
 
 **Objective:** Make every available physical action purposeful.
 
-**Existing problem:** WAIT is a visible action in each scene, but its response explicitly says nothing changes. The action is currently recorded in state without a meaningful player-facing consequence.
+**Status: READY FOR VERIFICATION**
 
-**Tasks:**
-1. Inventory every scene's visible controls and their actual state/data effects.
-2. Remove WAIT from game scenes and mappings unless a real, justified purpose is established by design and player testing. Do not add timers or forced delay.
-3. Keep INSPECT, TRACE, LISTEN, OPERATE, COMPARE, STATUS, POCKET and NOTEBOOK semantics stable where used.
-4. If a control is unavailable in a scene, expose it as unavailable or use a clearly named action appropriate to the physical layout; do not silently change the verb represented by a button.
-5. Preserve all eight original archive selectors and their meanings.
-6. Update schema allowed actions, validation, host mapping, generated world data and tests together if WAIT is removed.
-7. Test keyboard, pointer and touch semantics for each remaining action.
+**Implementation result:** The Forecourt's `forecourt-wait` hotspot has been removed. The word/action `wait` is no longer accepted by the authored world schema, the current engine's action vocabulary or the legacy core action vocabulary/handler. No timer, forced delay or replacement filler interaction was added.
 
-**Risks:** The measured geometry is not proof of physical ergonomics. Removing a no-op must not cause buttons to inherit ambiguous functions.
+**Physical button grammar:** Button_5 is now COMPARE in both scenes. In Forecourt, the button remains in its measured position but is natively disabled; its accessible name and title state that the comparison is available in Return Channel. In Return Channel, the same button activates `three-cut-marks`. The synchronizer applies the authored disabled state and the dispatch handler independently refuses disabled mappings. This keeps the verb stable instead of making a single physical button silently mean something else. The other seven mappings in each scene are unchanged. All eight original archive selectors and the measured round-button geometry are untouched.
 
-**Definition of done:** Every visible action has a discernible player purpose, state consequence or useful information outcome; no inert action is presented as progression.
+**Implementation commits:** `4355d9df1621cef01280e0577ce96469d7f5dab4` (world/schema/engine/host/design/tests), `5509a1da55a41955a9da7dd1b90a7340a9d5d1db` (legacy scene assertion and regenerated offline shell), and `20c0a5bcf53236387fad689f7104219be449a1cd` (live browser interaction coverage).
+
+**Automated evidence at exact candidate `20c0a5b`:**
+- Regression suite: 123 tests, 123 passed, 0 failed.
+- Game-core tests: 14 passed, 0 failed.
+- Archive, relationships, local assets, interface and generated offline shell validation: all passed; shell fingerprint `v-863f0037`.
+- Desktop and mobile Chromium: both viewports passed. The browser run activated the full Forecourt and Return Channel button mappings, exercised the documentary PHOTO return path, Status and Notebook return paths, and verified that disabled COMPARE is skipped by keyboard Tab traversal. Two viewports; no page errors or warnings. Screenshots/accessibility reports are in artifact `jihanki-browser-qa-1675`.
+
+**Remaining verification:** Chromium keyboard focus order and the Forecourt SEAM Enter path are automated, and desktop pointer/mobile touch execute each mapping. This does not establish a physical cabinet's button comfort or actual screen-reader behavior. Owner verification with the intended device and assistive technology remains open under M6. Do not mark M3 VERIFIED solely from emulation.
+
+**Sequencing decision:** M3 implementation began under the user's explicit authorization while the M2 uncoached Three Marks playtest remains outstanding. This is a sequencing override only: M2 comprehension and enjoyment are not accepted by the M3 changes or its CI results.
+
+**Definition of done:** Automated source, regression and browser contracts for the authored scene controls pass at one exact candidate; remaining physical-device and assistive-technology gates are explicitly recorded rather than assumed.
 
 ### M4 — Make the archive essential to play
 
@@ -460,8 +469,8 @@ No owner approval is implied by this roadmap. The Field Impression decision, phy
 
 ## Immediate execution order
 
-1. Conduct the focused, non-spoiler M2 unfamiliar-player session in the updated playtest guide. Record hypotheses and explanations verbatim; do not coach. Return to M2 if the mechanism is not independently understood.
-2. Once the central puzzle is accepted by an unfamiliar player, begin M3: remove the Forecourt WAIT no-op and audit every available action for a distinct, honest purpose.
+1. Conduct the focused, non-spoiler M2 unfamiliar-player session in the updated playtest guide. Record hypotheses and explanations verbatim; do not coach. Return to M2 if the mechanism is not independently understood; the M3 sequencing override does not close M2.
+2. Complete M3's remaining owner verification on the intended physical cabinet/device and with the relevant assistive technology. Do not mark M3 VERIFIED from Chromium emulation alone.
 3. Continue M4 with a source-verified archive relationship only; retain documentary/interpretive/fictional labels and avoid duplicate archive data.
 4. Continue M5 by making the rubbing/discovery meaningfully revisitable, without XP, generic currency or collectible inflation. Keep JH-OWN-001 blocked.
 5. Preserve the two-scene slice until the current investigation is compelling; do not add rooms or lore as a substitute for meaningful play.
