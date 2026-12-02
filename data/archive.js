@@ -4700,7 +4700,7 @@ const ARCHIVE = {
       author: "eli",
       group: "Musical fragments / Saiko village festival (possible)",
       file: "media/sound/eli/melodies/drums_energetic_1.opus",
-      description: "Energetic festival percussion, probably recorded during a daytime visit by bicycle to a craft village beyond Lake Saiko. The exact village and festival are not confirmed.",
+      description: "Energetic festival percussion, probably recorded during a daytime visit by bicycle to a craft village beyond Lake Saiko. Nagahama Furusato Festival.",
       metadata: {
         sourceSet: "eli-melodies",
         role: "musical-fragment",
@@ -4717,7 +4717,7 @@ const ARCHIVE = {
       author: "eli",
       group: "Musical fragments / Saiko village festival (possible)",
       file: "media/sound/eli/melodies/drums_energetic_2.opus",
-      description: "Second energetic-drum fragment, probably from the same daytime festival visit to a craft village beyond Lake Saiko. The precise village and event remain unconfirmed.",
+      description: "Second energetic-drum fragment, probably from the same daytime festival visit to a craft village beyond Lake Saiko. Nagahama Furusato Festival",
       metadata: {
         sourceSet: "eli-melodies",
         role: "musical-fragment",
@@ -4836,7 +4836,7 @@ const ARCHIVE = {
       author: "eli",
       group: "Field effects / Festival",
       file: "media/sound/eli/fx/garagara_and_voice.opus",
-      description: "Rattling hand-held bells and a voice recorded at a festival, probably in the Kawaguchiko area. The source reviewer recalls bells on sticks being handed out so spectators could ring them in support of performers. This recording is not from Uno-Misaki Tunnel.",
+      description: "Rattling hand-held bells and a voice recorded at a festival, probably in the Kawaguchiko area. The source reviewer recalls bells on sticks being handed out so spectators could ring them in support of performers.",
       metadata: {
         sourceSet: "eli-fx",
         role: "field-effect",
@@ -4951,7 +4951,7 @@ const ARCHIVE = {
       author: "eli",
       group: "Field effects / Uno-Misaki",
       file: "media/sound/eli/fx/uno_misaki_motobell.opus",
-      description: "Bicycle bell recorded for the Uno-Misaki Tunnel work. The original filename says motobell, but the source reviewer confirms that the vehicle was a bicycle, not a motorbike.",
+      description: "Bicycle bell recorded for the Uno-Misaki Tunnel work.",
       metadata: {
         sourceSet: "eli-fx",
         role: "field-effect",
@@ -4968,7 +4968,7 @@ const ARCHIVE = {
       author: "eli",
       group: "Field effects / Uno-Misaki",
       file: "media/sound/eli/fx/uno_misaki_motobell_long.opus",
-      description: "Longer recording of the same bicycle bell for the Uno-Misaki Tunnel work. The original filename says motobell, but the source reviewer confirms that the vehicle was a bicycle, not a motorbike.",
+      description: "Longer recording of the same bicycle bell for the Uno-Misaki Tunnel work. ",
       metadata: {
         sourceSet: "eli-fx",
         role: "field-effect",
