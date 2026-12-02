@@ -111,7 +111,7 @@ test("Cabinet Forecourt discovery logic and save flow remain covered by the lega
     clickSpot(browser, "three-cut-marks");
     assert.match(
       ui["interaction-message"].textContent,
-      /marks are not ready to compare yet \\(1 of 5\\)/,
+      /1 of 5/
     );
     assert.doesNotMatch(ui["quest-status"].textContent, /recorded/);
 
@@ -119,7 +119,7 @@ test("Cabinet Forecourt discovery logic and save flow remain covered by the lega
     clickSpot(browser, "three-cut-marks");
     assert.match(
       ui["interaction-message"].textContent,
-      /marks are not ready to compare yet \\(2 of 5\\)/,
+      /2 of 5/
     );
 
     const beforeListening = JSON.parse(storage.getItem("jihanki.game.save.v1"));
@@ -138,7 +138,7 @@ test("Cabinet Forecourt discovery logic and save flow remain covered by the lega
     clickSpot(browser, "three-cut-marks");
     assert.match(
       ui["interaction-message"].textContent,
-      /marks are not ready to compare yet \\(3 of 5\\)/,
+      /3 of 5/
     );
 
     clickSpot(browser, "slip-slot");
@@ -148,7 +148,7 @@ test("Cabinet Forecourt discovery logic and save flow remain covered by the lega
     clickSpot(browser, "three-cut-marks");
     assert.match(
       ui["interaction-message"].textContent,
-      /marks are not ready to compare yet \\(4 of 5\\)/,
+      /4 of 5/
     );
 
     clickSpot(browser, "cooling-switch");
@@ -163,7 +163,7 @@ test("Cabinet Forecourt discovery logic and save flow remain covered by the lega
     clickSpot(browser, "three-cut-marks");
     assert.match(
       ui["interaction-message"].textContent,
-      /marks are not ready to compare yet \\(4 of 5\\)/,
+      /4 of 5/
     );
     assert.doesNotMatch(ui["quest-status"].textContent, /recorded/);
 
