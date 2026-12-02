@@ -279,7 +279,9 @@
     const collectionCount = window.JIHANKI_COLLECTION.count();
     const soundMuted = window.JIHANKI_AUDIO.isMuted();
     const soundLabel = soundMuted ? "SOUND / OFF" : "SOUND / ON";
-    const machineLine = window.JIHANKI_QUIET_SIGNALS?.homeLine() || window.JIHANKI_PERSONALITY?.homeLine() || "SELECT A MEMORY";
+    const personalityLine = window.JIHANKI_PERSONALITY?.homeLine() || "SELECT A MEMORY";
+    const machineLine = window.JIHANKI_QUIET_SIGNALS?.homeLine() ||
+      window.JIHANKI_BOOT_STATUS?.homeLine(personalityLine) || personalityLine;
     screen.innerHTML = '<div class="boot home-boot"><div class="home-wordmark-stack"><div class="boot-japanese">自販機</div><div class="boot-title">JIHANKI</div></div><div class="boot-loading">' + esc(machineLine) + '</div>' +
       '<div class="home-primary"><button type="button" data-home-action="map">MEMORY MAP</button></div>' +
       '<div class="home-actions">' +
@@ -377,6 +379,7 @@
       '<div id="archive-search-results" class="archive-search-results">' + window.JIHANKI_DISCOVERY.renderSearchResults(value) + '</div>' +
       '<p class="exploration-footnote">Search includes full document text, creative work, source citations, dates, contributors and known locations.</p>';
     openSystemPanel("ARCHIVE SEARCH", content);
+    window.JIHANKI_BOOT_STATUS?.signal("search", { query: value });
     const input = artifactContent.querySelector("#archive-search-input");
     const touchFirst = !!(window.matchMedia?.("(pointer: coarse)").matches || navigator.maxTouchPoints > 0);
     if (input && !touchFirst) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
@@ -384,6 +387,7 @@
   function openMap(mode, snapshot) {
     if (!snapshot) mapReturnContext = null;
     openSystemPanel("記憶の地図", window.JIHANKI_MAP.render(mode || "memory"));
+    window.JIHANKI_BOOT_STATUS?.signal("map", { mode: mode || "memory" });
     window.JIHANKI_MAP.bind(artifactContent);
     if (snapshot) window.JIHANKI_MAP.restore(artifactContent, snapshot);
   }
@@ -415,10 +419,12 @@
     if (!item) return;
     openSystemPanel("MEMORY ARCHAEOLOGY", '<div class="exploration-return"><button type="button" data-panel-back="' + esc(item.id) +
       '">RETURN TO RECORD</button></div>' + window.JIHANKI_DISCOVERY.renderGraph(item.id));
+    window.JIHANKI_BOOT_STATUS?.signal("archaeology");
     artifactContent.querySelectorAll(".relation-media img").forEach(bindImageFallback);
   }
   function openSoundscape() {
     openSystemPanel("SOUND LAB", window.JIHANKI_SOUNDSCAPE.render(), "reading");
+    window.JIHANKI_BOOT_STATUS?.signal("soundlab");
     window.JIHANKI_SOUNDSCAPE.bind(artifactContent);
     window.JIHANKI_LISTENING_ROOM.bind(artifactContent);
     window.JIHANKI_AUDIO.bindMedia(artifactContent);
@@ -426,6 +432,7 @@
   function openTemporalArchive() {
     if (!window.JIHANKI_TEMPORAL) return;
     openSystemPanel("CHRONOLOGY / 2026", window.JIHANKI_TEMPORAL.render(), "idle", "temporal");
+    window.JIHANKI_BOOT_STATUS?.signal("chronology");
   }
 
   function stockTag(item) {
@@ -469,6 +476,8 @@
     if (wasOpen) gameModeOverlayAudioState = null;
     artifactRenderToken += 1;
     artifact.classList.remove("open");
+    // Flush any action-aware CRT status to the underlying HOME screen after the overlay closes.
+    window.JIHANKI_BOOT_STATUS?.flush?.();
     // Keep closeArtifact self-contained for the machine's existing dialog lifecycle.
     const wideWindow = artifact.querySelector?.(".artifact-window");
     wideWindow?.classList.remove("artifact-window--wide");
@@ -669,7 +678,11 @@
       window.JIHANKI_AUDIO.setState("reading");
     }
     window.JIHANKI_AUDIO.sfx("button");
-    window.JIHANKI_EVENTS.record("memory-opened", { itemId: item.id });
+    window.JIHANKI_EVENTS.record("memory-opened", {
+      itemId: item.id,
+      receipt: Boolean(receipt),
+      category: item.machineCategory || item.category || item.type || "archive"
+    });
     const status = window.JIHANKI_INVENTORY.status(item);
     const unavailable = !window.JIHANKI_INVENTORY.isAvailable(item);
     const date = item.date || "Undated";
@@ -1170,6 +1183,7 @@
     if (event.target.id === "archive-search-input") {
       const results = artifactContent.querySelector("#archive-search-results");
       if (results) results.innerHTML = window.JIHANKI_DISCOVERY.renderSearchResults(event.target.value);
+      window.JIHANKI_BOOT_STATUS?.signal("search", { query: event.target.value });
     }
     if (event.target.id === "museum-search") {
       const category = artifactContent.querySelector("#museum-category")?.value || "all";

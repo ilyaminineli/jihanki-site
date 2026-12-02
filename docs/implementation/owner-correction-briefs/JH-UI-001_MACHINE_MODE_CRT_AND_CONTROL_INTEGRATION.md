@@ -673,3 +673,13 @@ At this audit snapshot the branch is 261 commits ahead and 2 behind \`main\`. PR
 - Archive validator run **46779258864**: JavaScript syntax, Cabinet Forecourt game-state validation and **JIHANKI interface validation passed**. The later archive-integrity stage still fails on the previously observed unrelated `media/video/README.txt` size and checksum mismatch; manifest validation is skipped after that failure. This hotspot pass does not modify that media file.
 - The new interface assertion checks the 2-column stage layout at all viewports and that hotspot markup/CSS no longer contains the decorative dot. Four active controls display as two rows; longer labels wrap at word boundaries.
 - Automated checks do not establish browser visual acceptance. JH-UI-001 remains IN_PROGRESS for browser/device acceptance; C5 remains BLOCKED.
+
+
+## Follow-up implementation update — 2 December 2026 (action-aware CRT boot status)
+
+- Starting branch HEAD: 2a3858361d00c32ffdc5a54def68ab463bb729c1 on game-design.
+- Replaced the narrow home-only slogan choice with a small machine-owned status controller loaded after the local event journal. It has varied boot/home messages and separate contextual phrase pools for archive categories, record inspection/dispensing, credits, Memory Map/locations, search, personal collection, chronology, Sound Lab, media playback, game scenes/actions/panels/save/notes, receipts and maintenance.
+- The controller listens to the existing local `jihanki:event` journal and to real DOM media play/pause/end events. Machine navigation adds status signals for Memory Map, search, archaeology, Sound Lab and Chronology; the game host adds signals for accepted/rejected actions, panels, saves, notes and game exit. It stores the most recent context for the next HOME render and flushes it to an underlying HOME CRT when the existing machine window closes.
+- The one-time Quiet Signal remains highest priority. Existing personality messages remain in the fallback pool. Credit/transaction message screens and their explicit footers are not overwritten. User-entered search text is bounded and rendered through `textContent`; no status line inserts HTML.
+- Home status typography receives a little more width and slightly clearer letter spacing. Service-worker shell/runtime caches advance from v78 to v79. The interface validator and a focused Node test cover event-to-message mapping, variation cycling, sanitization and overlay return.
+- JH-UI-001 remains **IN_PROGRESS** pending real-browser/device readability and behaviour acceptance; C5 remains **BLOCKED**. No item is marked SOLVED from source/CI alone.

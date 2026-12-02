@@ -29,6 +29,7 @@ const screenCss = read("css/machine-screen.css");
 const artifactCss = read("css/artifact.css");
 const crtGameCss = read("css/crt-game.css");
 const gameActionCss = read("css/game-action-buttons.css");
+const bootStatus = read("js/boot-status.js");
 const gameHost = read("js/game/cabinet-host.mjs");
 const mediaRecordCss = read("css/media-record.css");
 const tokenCss = read("css/modular-style.css");
@@ -94,6 +95,27 @@ requireText(home, /class="boot home-boot"/, "The generated home screen must reta
 requireText(home, /class="boot-japanese">自販機/, "The generated home screen must retain Japanese boot typography.");
 requireText(home, /class="boot-title">JIHANKI/, "The generated home screen must retain its English VT323 wordmark.");
 requireText(home, /class="boot-loading"/, "The generated home screen must retain its CRT status line.");
+requireText(index, /<script src="js\/events\.js"><\/script>\s*<script src="js\/boot-status\.js"><\/script>/,
+  "The action-aware CRT status controller must load immediately after the local event journal.");
+requireText(bootStatus, /function homeLine\(fallback\)/,
+  "The CRT status controller must provide a varied home-line fallback.");
+requireText(bootStatus, /category-opened[\s\S]*?memory-opened[\s\S]*?coin-accepted/,
+  "The CRT status controller must reflect archive browsing, record inspection and credits.");
+requireText(bootStatus, /location-opened[\s\S]*?museum-opened[\s\S]*?field-mix-started/,
+  "The CRT status controller must reflect map/location, collection and listening activity.");
+requireText(bootStatus, /game-dialog-opened[\s\S]*?maintenance-opened/,
+  "The CRT status controller must reflect game and maintenance activity.");
+requireText(bootStatus, /addEventListener\("play"[\s\S]*?addEventListener\("pause"[\s\S]*?addEventListener\("ended"/,
+  "The CRT status controller must follow real media playback events.");
+requireText(machine, /JIHANKI_BOOT_STATUS\?\.homeLine\(personalityLine\)/,
+  "HOME must prefer the contextual status while retaining the personality fallback.");
+requireText(machine, /JIHANKI_BOOT_STATUS\?\.signal\("map"/,
+  "Opening the Memory Map must provide a contextual CRT status.");
+requireText(machine, /JIHANKI_BOOT_STATUS\?\.signal\("search"/,
+  "Archive search must provide a contextual CRT status.");
+requireText(gameHost, /JIHANKI_BOOT_STATUS\?\.signal\("gameAction"/,
+  "Accepted game actions must update the contextual CRT status.");
+
 requireText(home, /class="home-primary"/, "Primary home navigation is missing.");
 requireText(home, /data-home-action="map">MEMORY MAP/, "Main home menu must retain Memory Map as its primary action.");
 requireText(home, /data-home-action="installation">SOUND LAB/, "Sound Lab must remain available in the secondary home action row.");

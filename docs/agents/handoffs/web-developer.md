@@ -935,3 +935,13 @@ Design/owner documents updated:
 - Archive validator run **46779258864**: JavaScript syntax, Cabinet Forecourt game-state validation and **JIHANKI interface validation passed**. The later archive-integrity stage still fails on the previously observed unrelated `media/video/README.txt` size and checksum mismatch; manifest validation is skipped after that failure. This hotspot pass does not modify that media file.
 - The new interface assertion checks the 2-column stage layout at all viewports and that hotspot markup/CSS no longer contains the decorative dot. Four active controls display as two rows; longer labels wrap at word boundaries.
 - Automated checks do not establish browser visual acceptance. JH-UI-001 remains IN_PROGRESS for browser/device acceptance; C5 remains BLOCKED.
+
+
+## Owner follow-up — action-aware CRT boot status (2 December 2026)
+
+- Starting branch HEAD: 2a3858361d00c32ffdc5a54def68ab463bb729c1 on game-design.
+- Added `js/boot-status.js` and loaded it immediately after `js/events.js`. The boot line now has a larger phrase bank and reflects the most recent real site action: archive category/record, dispense/credits, map/location, search query, collection tab, chronology, Sound Lab and actual audio/video playback; game scene/action/panel/save/note; receipt and maintenance state.
+- Status is derived from the existing local event journal and actual media events, not random unrelated slogans. Direct status signals cover navigation surfaces without an existing journal event. Context is held while a modal overlays the HOME CRT, then flushed when the machine window closes or consumed when HOME is rendered.
+- Preserved the one-time Quiet Signal, existing personality fallback, action/credit/transaction behaviour and machine-owned overlay lifecycle. No new storage key or network request. Search detail is text-only and bounded.
+- Added a focused Node test and interface-validator assertions; service-worker cache namespaces advance to v79.
+- Browser visual/readability acceptance remains open; JH-UI-001 is still IN_PROGRESS.

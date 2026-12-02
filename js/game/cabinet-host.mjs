@@ -335,6 +335,7 @@ function exportGameSave() {
     link.click();
     URL.revokeObjectURL(url);
     setGameDialogStatus("GAME SAVE EXPORTED. ARCHIVE RECORDS AND MACHINE TRANSACTIONS WERE NOT INCLUDED.");
+    window.JIHANKI_BOOT_STATUS?.signal("gameSave", { operation: "EXPORTED" });
   } catch (_) {
     setGameDialogStatus("EXPORT FAILED / THE GAME SAVE COULD NOT BE CREATED.");
   }
@@ -365,6 +366,7 @@ function resetGameSave() {
     return;
   }
   notice = "GAME SAVE RESET. THE CANONICAL ARCHIVE AND MACHINE TRANSACTIONS ARE UNCHANGED.";
+  window.JIHANKI_BOOT_STATUS?.signal("gameSave", { operation: "RESET" });
   refreshSaveToolsPanelAndFocus();
   announce(notice);
 }
@@ -386,6 +388,7 @@ async function importGameSaveFile(file) {
       return;
     }
     notice = "GAME SAVE IMPORTED.";
+    window.JIHANKI_BOOT_STATUS?.signal("gameSave", { operation: "IMPORTED" });
     refreshSaveToolsPanelAndFocus();
     announce(notice);
   } catch (_) {
@@ -416,6 +419,8 @@ function renderGame(panel) {
   else if (panel === "status") html = renderStatus();
   else html = renderScene();
   screen.innerHTML = html;
+  if (panel) window.JIHANKI_BOOT_STATUS?.signal("gamePanel", { panel });
+  else window.JIHANKI_BOOT_STATUS?.signal("gameScene", { scene: data.machineDisplay.sceneId });
   syncGameActionButtons();
   if (window.JIHANKI_AUDIO) {
     if (panel === "pocket" || panel === "notebook" || panel === "status") window.JIHANKI_AUDIO.setState("collection");
@@ -473,6 +478,7 @@ function performHotspot(spotId) {
   if (!spot) return;
   if (spot.id === "pickup-tray") {
     announce("A CARBON SLIP IS WAITING AT THE PHYSICAL PICKUP SHUTTER. PRESS MEMORY / PICK UP ON THE CABINET TO RETRIEVE IT.");
+    window.JIHANKI_BOOT_STATUS?.signal("gameHint");
     pickupButton?.focus();
     return;
   }
@@ -482,6 +488,7 @@ function performHotspot(spotId) {
       ? (spot.incompleteText || "THE COMPARISON IS NOT READY. INSPECT THE RELAY, RETRIEVE THE SLIP AND SELECT LISTEN AT THE RETURN PIPE.")
       : (spot.missingObjectText || ("ACTION NOT ACCEPTED / " + String(result.reason || "UNKNOWN").toUpperCase()));
     renderGame();
+    window.JIHANKI_BOOT_STATUS?.signal("gameHint");
     return;
   }
   if (spot.action === "archive-record") {
@@ -503,6 +510,7 @@ function performHotspot(spotId) {
     notice = result.result?.response || spot.response || "MACHINE RESPONSE RECORDED.";
   }
   renderGame();
+  window.JIHANKI_BOOT_STATUS?.signal("gameAction", { action: spot.shortLabel || spot.label || spot.id });
 }
 
 function addScreenReturnControl() {
@@ -701,6 +709,7 @@ if (screen) {
     }
     notice = result.result?.message || "FIELD IMPRESSION RECORDED.";
     renderGame("notebook");
+    window.JIHANKI_BOOT_STATUS?.signal("gameNote");
   }, true);
 
   screen.addEventListener("change", event => {
@@ -745,9 +754,11 @@ if (artifactContent) {
 }
 
 function exitGameModeFromHost(source) {
+  window.JIHANKI_BOOT_STATUS?.signal("gameExit");
   const result = window.JIHANKI_MACHINE?.exitGameMode?.();
   if (!result?.accepted) {
     const reason = String(result?.reason || "machine-transition-unavailable");
+    window.JIHANKI_BOOT_STATUS?.signal("gameBlocked");
     const message = reason === "transaction-busy"
       ? source + " TEMPORARILY UNAVAILABLE / FINISH OR CANCEL THE PENDING ARCHIVE TRANSACTION FIRST."
       : source + " EXIT FAILED / " + reason.replace(/-/g, " ").toUpperCase();
