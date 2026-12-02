@@ -119,7 +119,7 @@ test("Cabinet Forecourt discovery logic and save flow remain covered by the lega
     clickSpot(browser, "three-cut-marks");
     assert.match(
       ui["interaction-message"].textContent,
-      /marks are not ready to compare yet \(2\/3\)/,
+      /marks are not ready to compare yet \(2 of 3\)/,
     );
 
     const beforeListening = JSON.parse(storage.getItem("jihanki.game.save.v1"));
