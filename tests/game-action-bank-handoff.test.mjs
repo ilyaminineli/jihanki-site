@@ -646,8 +646,13 @@ test("compact CRT panels route long-form content through the existing machine-ow
   );
   assert.match(
     host,
-    /const dialogs = \{[\s\S]*?"pocket-details"[\s\S]*?"notebook-history"[\s\S]*?"save-tools"/,
-    "the three long-form panels must map to stable dialog IDs",
+    /const dialogs = \\{[\\s\\S]*?"notebook-history"[\\s\\S]*?"save-tools"/,
+    "the fixed Notebook and Save panels must map to stable dialog IDs",
+  );
+  assert.match(
+    host,
+    /if \\(id === "pocket-details"\\) \\{[\\s\\S]*?dialog = \\["pocket-object-details"[\\s\\S]*?renderPocketDetailsDialog\\(objectId\\)/,
+    "Pocket details must resolve the selected object and use its stable machine-dialog ID",
   );
   assert.match(
     host,
