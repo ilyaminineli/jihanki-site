@@ -1,13 +1,13 @@
 # QA Engineer — Current Handoff
 
-**Current status:** Exact-HEAD Node regression is **109 passed / 0 failed / 2 tracked TODO**; integrated desktop/mobile Chromium path completed but browser job is **FAILED on one serious Pocket-dialog color-contrast finding**; archive validation is **FAILED on an out-of-scope media checksum mismatch**. Physical-device, screen-reader and audible-playback acceptance remains owner-test-needed. Not a release sign-off.
+**Current status:** Exact-HEAD regression is **110 passed / 0 failed / 2 tracked TODO** (game-core 14/14); browser QA now includes eight-control keyboard order, focus-ring, mobile target-size and reduced-motion checks. The corrected desktop/mobile browser rerun is still pending at Chromium installation; the predecessor run exposed the known serious Pocket-dialog contrast issue. Archive integrity remains failed on an out-of-scope media checksum. Physical-device, screen-reader and audible-playback acceptance remains owner-test-needed. Not a release sign-off.
 **Repository:** `ilyaminineli/jihanki-site`
 **Locked branch:** `game-design` only
 **First shared HEAD inspected in this final-round continuation:** `402c8f9a3528c0f89bc7655df377810115d359b7`
 **First reconstructed remote HEAD in this continuation:** `f2a66da96aa9f2bf0c3e4fc5651abe234853b540`  
 **First QA write base after concurrent Systems update:** `434553524c4974fefb6ac6fdadb75b42262f6aa8`  
-**Latest inspected implementation HEAD before this handoff refresh:** `3235661b474747cd7b25adfaa184f1e1ad32a078`
-**Latest exact-HEAD CI evidence:** `3235661b474747cd7b25adfaa184f1e1ad32a078` — archive run #1568 / `46906973653`; full-suite diagnostic 109/111, 0 failures, 2 TODO; game-core 14/14; Chromium desktop/mobile flow exercised with one serious axe contrast violation; archive validation failed on `media/video/README.txt` checksum.
+**Latest inspected implementation HEAD before this QA handoff refresh:** `f17ef7dac34fa0eddce3688df36be26e0e8adc15`
+**Latest exact-HEAD CI evidence:** `f17ef7dac34fa0eddce3688df36be26e0e8adc15` — archive run #1586 / `46916887797`; full-suite diagnostic 112 tests, 110 pass, 0 fail, 2 TODO; game-core 14/14; archive checksum failed at `media/video/README.txt`; browser job #1586 / `143587241041` was still installing Chromium at last check.
 **QA-owned test commits:** `7d84dd3c93a8ca74e1836951560d215da5779483` (machine dialog contract and compact CRT assertions); `a6f78195c84b6c60a7c775a73fd2ef5db4759e5c` (cross-VM assertion fix); `ed377496bd2819e12a5bb9f2c7fbc0ef81ec7069` (shared-mute active-one-shot/sequence cancellation); `56344baffd03cc5f384cb2173b6a83eaaa8c2ccd` (Save / Status focus restoration after import/reset). The existing action-bank `role="group"` assertion remains in place.
 **QA report refresh:** commit `5a6c94a095502d0a519cd7f7e89785be80dc4223`.
 **Owner playtest guide refresh:** commit `1ccd8b5b723a3291694832515c79dd8ce2a8c49b`.
@@ -16,7 +16,61 @@
 **PR context:** PR #18 is reported by the repository connector as closed and unmerged. The Integration Coordinator owns PR and release reconciliation.
 
 
-## Current continuation — 2 December 2026 (integrated current-HEAD browser QA)
+
+## Current continuation — coordinated parallel round QA update (2 December 2026)
+
+### 1. Scope and synchronization
+
+- **Role:** QA Engineer only. Tasks remain JH-QA-001 (current-head browser/device and integrated QA) and JH-QA-003 (QA evidence and focused audio-host regression).
+- **Feature scope:** JH-FTR-001–019 evidence for JH-QA-001; JH-FTR-016 sound dispatch coverage for JH-QA-003. Related owner correction JH-UI-001 C1–C5.
+- **Required research:** re-read the parallel-round instructions; current Machine Integration Contract; `docs/README.md`; Work Board; Feature Registry; owner-correction index and full JH-UI-001 brief; current QA report, playtest guide and QA handoff; current Systems, Sound and Game Designer handoffs; browser script, tests and relevant runtime sources.
+- **Owner correction state:** C1–C4 remain IN_PROGRESS; C5 remains BLOCKED. No correction status was edited or marked SOLVED/DEFERRED. Field Impression scope decision JH-OWN-001 remains owner-pending.
+- **Shared branch:** `game-design` only. Parallel-round starting head `031870c23d19afb576e8c344deeb3e3071c5c448`; latest inspected/pushed QA head `f17ef7dac34fa0eddce3688df36be26e0e8adc15`. Concurrent Systems, Sound and Game Designer commits were inspected and preserved.
+- **No local checkout:** no local `git status`, local Node test or clean working-tree claim.
+
+### 2. QA-owned browser coverage
+
+- `e41deb51a5a7d2bfa2e0d2dfaba120c2fb349040` — extends `scripts/browser-qa.mjs` with desktop Tab traversal of all 8 physical controls, visible focus-ring checks, Enter activation of Return Channel, rendered target-size measurement at both viewports, reduced-motion preference capture and strict HOME hidden/aria-hidden/disabled state verification.
+- `f17ef7dac34fa0eddce3688df36be26e0e8adc15` — adjusts the reduced-motion duration threshold to allow the site's computed `0.00001s` (0.01 ms) near-zero duration, while failing any transition longer than 1 ms.
+- These commits changed `scripts/browser-qa.mjs` only. No Web CSS, HTML, host runtime, Systems engine/save, Sound metadata, design content, archive file, shared Work Board, Feature Registry or owner-correction ledger was edited by QA.
+
+### 3. Browser evidence and current run state
+
+**Completed predecessor browser run #1580**, Actions ID `46916217594`, at parent HEAD `e41deb51a5a7d2bfa2e0d2dfaba120c2fb349040`, artifact `jihanki-browser-qa-1580` / ID `15624043305`:
+- Desktop Tab order reached all eight controls in sequence; each control remained visible and displayed a 2px solid focus outline.
+- Desktop keyboard Enter activated the mapped Return Channel action.
+- Rendered hit/focus target sizes: desktop **36.38×34.92 CSS px**; mobile **27.07×25.99 CSS px** (all eight controls, above the 24px check).
+- After HOME, the action bank was hidden, `aria-hidden="true"`, and all eight controls disabled.
+- Reduced-motion preference was enabled; computed control transition duration was `0.00001s` (0.01 ms). The original strict `> 0` check produced a false-positive. That threshold was corrected in `f17ef7da...` to fail only above 1 ms.
+- The run still found the serious Pocket-details `FICTIONAL` label color-contrast failure (4.49:1) on desktop and mobile. The browser job failed for the false-positive reduced-motion assertion and this real contrast finding; it is not an all-green browser result.
+
+**Corrected browser run #1586**, Actions ID `46916887797`, job `143587241041`, exact tested HEAD `f17ef7dac34fa0eddce3688df36be26e0e8adc15`: at the last check it was still executing the **Install Chromium** step. The browser script had not begun. Reduced-motion after correction and the current Pocket-dialog axe verdict remain pending; do not claim either passed on this commit.
+
+### 4. Automated regression and archive result
+
+Archive workflow #1586 / Actions ID `46916887797`, archive job `143587241260`, on exact HEAD `f17ef7da...`:
+- Game validation and game-core tests: **14/14 passed**.
+- `node --test tests/*.test.mjs`: **112 tests, 110 passed, 0 failed, 0 skipped, 2 TODO**.
+- Tracked TODOs remain hotspot arrow-key navigation (Web) and the `JIHANKI_GAME_ENGINE` factory API expectation (Systems/integration).
+- Archive validation failed at `Media checksum mismatch: media/video/README.txt`; earlier syntax, sitemap, SEO, game/core and interface validation passed. Media-manifest validation was skipped after the integrity failure.
+- No QA correction was made to the archive file or its manifest.
+
+### 5. Open ownership and boundaries
+
+- **Web Developer:** owns Pocket-dialog truth-layer label styling. Prior browser evidence: `#777777` on `#070707`, 11px normal text, measured 4.49:1 vs required 4.5:1; selector `section > ul > li > .crt-game-list-heading > span`. Fix in Web-owned CSS and rerun desktop/mobile axe; QA did not change CSS.
+- **Archive/content owner via Integration Coordinator:** resolve `media/video/README.txt` checksum.
+- **Project owner:** physical-device/touch, screen-reader, audible-playback/mute-tail and unfamiliar-player acceptance. CI mobile is touch emulation, not physical hardware.
+- **Systems / Web:** maintain existing machine dialog and save recovery contracts. QA read the latest Systems/Sound/Design handoffs and preserved their current commits. No other-role work was duplicated.
+- **Integration Coordinator:** Work Board and Feature Registry remain stale (still reference QA #171/#1411, handoff-refresh-needed, and outdated dialog/adapter evidence); reconcile them. QA did not edit those coordinator-owned files.
+
+### 6. Next action
+
+1. Confirm run #1586's Chromium installation and browser step complete.
+2. If browser run is still blocked or fails before executing, record that infrastructure result without claiming a new browser verdict.
+3. On successful execution, inspect the report artifact for reduced-motion (≤1 ms), keyboard sequence, hit targets, HOME bank state and current contrast. Preserve a serious contrast failure until Web corrects the label.
+4. Refresh this QA report, playtest guide and handoff with exact run/artifact IDs and resulting SHA. Do not change the Work Board, Feature Registry, owner-correction ledger, CSS, runtime, archive content or another agent's handoff.
+
+## Historical continuation — integrated current-head browser QA (superseded by the coordinated parallel-round update above)
 
 ### 1. Assignment, scope, branch and owner-correction review
 

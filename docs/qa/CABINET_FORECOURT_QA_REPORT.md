@@ -2,19 +2,71 @@
 
 **Date:** 2 December 2026  
 **Role:** QA Engineer  
-**Status:** **CI REGRESSION GREEN; INTEGRATED BROWSER FLOW EXERCISED; ONE SERIOUS CONTRAST FINDING OPEN; OWNER DEVICE ACCEPTANCE PENDING**  
+**Status:** **REGRESSION GREEN; DESKTOP/MOBILE GAME FLOW EXERCISED; KEYBOARD/TARGET QA EXTENDED; POCKET CONTRAST OPEN; CORRECTED BROWSER RERUN PENDING**  
 **Repository:** `ilyaminineli/jihanki-site`  
 **Locked branch:** `game-design` only  
 **QA continuation starting HEAD:** `595e906ab33365f901181ec77fb2eb8b9714b76c`  
 **First reconstructed remote HEAD:** `f2a66da96aa9f2bf0c3e4fc5651abe234853b540`  
 **First QA write base after concurrent Systems update:** `434553524c4974fefb6ac6fdadb75b42262f6aa8`  
-**Latest inspected implementation HEAD before this documentation refresh:** `3235661b474747cd7b25adfaa184f1e1ad32a078`  
+**Parallel-round HEAD first inspected:** `031870c23d19afb576e8c344deeb3e3071c5c448`  
+**Latest implementation HEAD before this documentation refresh:** `f17ef7dac34fa0eddce3688df36be26e0e8adc15`  
 **Canonical player-facing application:** `index.html`; game host inside `#screen-content`  
 **Local checkout:** unavailable. This pass used remote GitHub source inspection and branch-targeted commits; no local `git status` is claimed.  
 **Release state:** no merge or deployment performed by QA.
 
 
-## Current exact-HEAD verification — 2 December 2026
+
+## Current parallel-round QA — 2 December 2026
+
+**Locked branch:** `game-design`  
+**Implementation/test HEAD:** `f17ef7dac34fa0eddce3688df36be26e0e8adc15`  
+**Role:** QA Engineer only. This round preserved Systems, Sound, Game Designer and Web-owned changes.
+
+### Exact-HEAD automated results
+
+Archive/reference workflow **#1586**, Actions ID `46916887797`, archive job `143587241260` checked out the exact HEAD above:
+- Game validator and game-core tests: **14/14 passed**.
+- Full diagnostic `node --test tests/*.test.mjs`: **112 tests, 110 passed, 0 failed, 0 skipped, 2 tracked TODO**.
+- The TODOs remain the Web-owned keyboard-arrow navigation expectation and the Systems/integration-owned `JIHANKI_GAME_ENGINE` factory API expectation.
+- Archive/reference validation failed at `scripts/validate-archive.mjs`: `Media checksum mismatch: media/video/README.txt`. Syntax, sitemap generation, SEO, game/core and interface validation passed; the later media-manifest stage was skipped.
+
+The latest dedicated QA baseline preceding this browser-script-only correction is run **#315**, Actions ID `46916791420`, on parent HEAD `3ef9e433fe99a2f9d0c3d133d0ce709d3a813a89`; it completed successfully. The #1586 full-suite diagnostic confirms the unchanged regression suite on the exact current HEAD `f17ef7da...`.
+
+### Browser coverage added in the parallel round
+
+QA commit `e41deb51a5a7d2bfa2e0d2dfaba120c2fb349040` extends `scripts/browser-qa.mjs` to:
+- Traverse all eight physical game-action controls in desktop Tab order and assert visible focus plus a 2px outline.
+- Activate the Return Channel control with keyboard Enter on desktop while retaining touch activation on mobile.
+- Measure the rendered size of all eight controls in both viewports (and fail below 24 CSS px).
+- Assert the reduced-motion preference is active and the action bank is hidden, `aria-hidden` and disabled after HOME.
+- Record the keyboard sequence, target dimensions, reduced-motion state and inactive-bank state in the browser artifact.
+
+The first browser run **#1580**, Actions ID `46916217594`, at exact parent HEAD `e41deb51...`, demonstrated that all eight controls were reached in order, visible, and had a 2px focus indicator. Rendered targets measured **36.38×34.92 CSS px** on desktop and **27.07×25.99 CSS px** on mobile; after HOME, the bank was hidden, `aria-hidden="true"` and all controls were disabled. Mobile used touch emulation; the desktop run activated Return Channel via Enter.
+
+That first run failed two assertions:
+1. The reduced-motion check treated a site-wide near-zero duration of `0.00001s` (0.01 ms) as a meaningful transition. This was an overly strict QA threshold, not a runtime/CSS finding.
+2. The already-reproduced Pocket-dialog contrast issue remained: one serious axe `color-contrast` violation on the `FICTIONAL` label at **4.49:1**.
+
+QA commit `f17ef7dac34fa0eddce3688df36be26e0e8adc15` changes only `scripts/browser-qa.mjs` so the reduced-motion assertion permits durations up to **1 ms** and fails anything longer. No CSS or Web-owned runtime was changed.
+
+**Corrected browser rerun:** archive workflow **#1586**, browser job `143587241041`, was still at the **Install Chromium** step at the last status check. It had not yet started the server or executed `scripts/browser-qa.mjs`; therefore the corrected reduced-motion assertion and the Pocket-dialog axe outcome are **pending**, not passed. Do not mark this browser job green or assume the Pocket contrast issue is resolved.
+
+### Open findings and ownership
+
+- **Web Developer:** Pocket details `FICTIONAL` label contrast remains a serious accessibility finding from the completed prior browser scan: `#777777` on `#070707`, 11px normal text, 4.49:1 versus 4.5:1 required. Correct the existing label styling in Web-owned CSS and ask QA to rerun desktop/mobile axe. QA has not changed CSS.
+- **Archive/content owner via Integration Coordinator:** `media/video/README.txt` checksum mismatch. QA has not modified the media file, manifest or archive text.
+- **Project owner:** physical device/touch, screen-reader, full manual accessibility, audible playback/mute-tail and first-time playtest still need owner/device evidence. Playwright mobile emulation is not a handset.
+- **JH-UI-001:** C1–C4 remain `IN_PROGRESS`; C5 remains `BLOCKED`. No item was marked SOLVED/DEFERRED.
+- **Known TODOs:** keyboard-arrow hotspot navigation and factory API exposure remain with Web and Systems/integration owners respectively.
+
+### QA-owned commits in this parallel round
+
+- `e41deb51a5a7d2bfa2e0d2dfaba120c2fb349040` — add desktop game-action Tab-order/focus checks, desktop Enter activation, mobile target-size measurement, reduced-motion verification and strict HOME bank state to `scripts/browser-qa.mjs`.
+- `f17ef7dac34fa0eddce3688df36be26e0e8adc15` — calibrate the reduced-motion test to allow the site’s sub-1ms duration.
+
+Changed path in both commits: `scripts/browser-qa.mjs` only. No other agent's files, Work Board, Feature Registry, owner-correction ledger, application runtime, CSS, game data or archive content were changed by QA.
+
+## Previous integrated-browser verification — exact HEAD `3235661b474747cd7b25adfaa184f1e1ad32a078`
 
 **Tested implementation HEAD:** `3235661b474747cd7b25adfaa184f1e1ad32a078` on locked branch `game-design`.
 
@@ -113,7 +165,7 @@ The existing JIHANKI cabinet remains the only player-facing application. Gamepla
 
 The eight original tall selectors remain archive navigation. The eight additional round controls are a separate game-action bank. Their visual face is now the SVG pictogram only; their complete scene-specific names remain exposed through native button `aria-label` and `title` attributes. Automated source assertions cover all 16 names, the 13-glyph bank, decorative `aria-hidden`/non-focusable SVG properties and the absence of microtext. They do not prove physical touch response, visual clarity or screen-reader quality.
 
-The current scene/panel layout uses a 78px stage and collapsed READ ORIENTATION disclosure. Pocket displays a short in-CRT preview; VIEW OBJECT DETAILS opens the machine-owned dialog. Notebook displays two recent entries and the optional collapsed Field Impression composer; OPEN FULL FIELD NOTEBOOK opens the history dialog. Save / Status uses BACKUP / IMPORT / RESET to open the same machine-owned window. Web uses the public `JIHANKI_MACHINE.openGameDialog/closeGameDialog` API rather than private `openSystemPanel()`, direct `#artifact` manipulation or a second modal. The underlying CRT remains mounted during a dialog. Systems owns close/backdrop/Escape/Tab and audio/focus lifecycle. Following successful import/reset, the host closes the dialog, re-renders the current Save / Status panel and focuses the equivalent newly rendered opener. The #1568 headless Chromium run verifies desktop/mobile viewport layout, live dialog opening/closing/focus return, Forecourt and Return Channel navigation, HOME and save-preserving PHOTO re-entry. Physical-device behaviour, complete keyboard traversal, screen-reader announcements and audible playback remain unverified; the Pocket truth-layer contrast finding remains open.
+The current scene/panel layout uses a 78px stage and collapsed READ ORIENTATION disclosure. Pocket displays a short in-CRT preview; VIEW OBJECT DETAILS opens the machine-owned dialog. Notebook displays two recent entries and the optional collapsed Field Impression composer; OPEN FULL FIELD NOTEBOOK opens the history dialog. Save / Status uses BACKUP / IMPORT / RESET to open the same machine-owned window. Web uses the public `JIHANKI_MACHINE.openGameDialog/closeGameDialog` API rather than private `openSystemPanel()`, direct `#artifact` manipulation or a second modal. The underlying CRT remains mounted during a dialog. Systems owns close/backdrop/Escape/Tab and audio/focus lifecycle. Following successful import/reset, the host closes the dialog, re-renders the current Save / Status panel and focuses the equivalent newly rendered opener. Run #1568 verified the integrated desktop/mobile flow and focus return. Run #1580 later verified all eight physical-control Tab stops, visible 2px focus rings, Enter activation for Return Channel, mobile target size and inactive-bank semantics. Its reduced-motion assertion was overly strict and was corrected in QA commit `f17ef7da...`; run #1586's corrected browser rerun was still installing Chromium at the last check. Physical-device behaviour, screen-reader announcements and audible playback remain unverified; Pocket-dialog contrast remains open.
 
 ## 4. Owner-correction status
 
