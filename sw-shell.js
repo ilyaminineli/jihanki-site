@@ -1,10 +1,9 @@
-/* Generated from index.html and local CSS/audio dependencies by scripts/build-service-worker-shell.mjs. */
-self.JIHANKI_SHELL_VERSION = "v-f0a97b35";
+/* Generated from index.html and local CSS/audio dependencies. */
+self.JIHANKI_SHELL_VERSION = "v-3dace910";
 self.JIHANKI_SHELL = Object.freeze([
   "./",
   "./assets/jihanki_main.png",
   "./assets/maps/japan-prefectures.svg",
-  "./assets/placeholder.png",
   "./css/archive-system.css",
   "./css/artifact.css",
   "./css/chronology.css",
@@ -61,7 +60,6 @@ self.JIHANKI_SHELL = Object.freeze([
   "./js/soundscape.js",
   "./js/temporal.js",
   "./js/video.js",
-  "./media/photo/link_preview.png",
   "./media/photo/photos_from_japan/taki_photos (24).png",
   "./media/sound/jihanki-sfx/additional/coin_drop.opus",
   "./media/sound/jihanki-sfx/additional/obtain_ticket.opus",
