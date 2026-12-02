@@ -1,3 +1,91 @@
+## 1.0 Final integration round — owner playtest preparation (2 December 2026)
+
+### 1. Role and final status
+
+**Role:** Game Designer; role unchanged.  
+**Contribution status:** **READY WITH KNOWN LIMITATIONS** for the project owner's independent manual playtest. The authored vertical slice and player-facing design contract agree with the current integrated host; the design checklist deliberately leaves the final browser/device and unfamiliar-player acceptance gates open. This is not whole-project acceptance or release approval.
+
+**Registered tasks:** JH-DES-001 — design contract/handoff reconciliation (**in-review**); JH-DES-002 — Field Impression scope/design (**blocked** pending project-owner decision JH-OWN-001). Do not infer approval or change either task's status.
+
+### 2. Repository state and branch discipline
+
+- **Repository:** `ilyaminineli/jihanki-site`
+- **Locked write branch:** `game-design` only.
+- **Starting shared HEAD inspected for this continuation:** `5144adf114d0319e54093f7fc95218c7a42769cc`.
+- **Latest shared HEAD inspected before this handoff update:** `911f4dfcae84099de90491ea729635860607d8bb`.
+- **Game Designer commits in this continuation:** `911f4dfcae84099de90491ea729635860607d8bb` (refresh the design document's exact integrated evidence snapshot); this handoff update follows on the same locked branch.
+- **Game Designer-owned paths changed:** `docs/design/CABINET_FORECOURT_GAME_DESIGN.md` and `docs/agents/handoffs/game-designer.md` only.
+- **No local checkout:** no local `git status`, local test execution or clean-working-tree claim is made. Source inspection and branch writes used the remote GitHub repository API with an explicit `game-design` target.
+- No other branch was created or written. No force-push, reset, rebase/history rewrite, PR operation, merge or deployment was performed.
+
+The shared branch advanced concurrently while this continuation was in progress. QA's commits `4490dd2c16428d22219fd49443de72cdfa9acdd4` and `4e34e8c546e486ab3550ce00ae74153d6a6a5c77` changed only `tests/game-integration.test.mjs`; QA's documentation refresh `a25672b0d8e7020ebc4b2307cf2a9e744575c30c` changed only the QA handoff, report and owner playtest guide. Those changes were inspected and preserved. No design/world/runtime changes by other roles were overwritten.
+
+### 3. Required research and owner-correction review
+
+Re-read `docs/README.md`, Work Board, Feature Registry, all five current role handoffs, QA report and current playtest guide, binding `docs/project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md`, owner-correction index and complete applicable `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md` brief. Also re-inspected the active Game Designer specification, `data/game/world.json`, canonical `photo-02` record and current `js/game/cabinet-host.mjs` action map.
+
+- **Relevant owner brief:** JH-UI-001. C1 HOME lifecycle, C2 pictograms, C3 CRT visual parity and C4 CRT/machine-window use remain **IN_PROGRESS**; C5 integrated acceptance remains **BLOCKED**. No item was marked SOLVED or DEFERRED.
+- **Owner decision:** JH-OWN-001 still asks whether the optional visitor-authored Field Impression belongs in this frozen vertical slice or should be deferred. JH-DES-002 remains blocked. The existing composer/API is game-local interpretive state, not a documentary fact, quest prerequisite or archive Note. Do not expand, remove or present it as approved without the owner decision.
+- **Coordinator-owned records:** Work Board, Feature Registry, integration reports and correction index were inspected but not edited. Their audited SHA/evidence remain stale and require the Integration Coordinator's reconciliation.
+
+### 4. Content and integration reconciliation
+
+The current authored source is the consolidated `data/game/world.json`, not the older three-file layout named in an earlier prompt. It matches the current design specification:
+
+- Two fictional CRT scenes: `cabinet-forecourt` (six hotspots) and `machine-interior` / Return Channel (seven hotspots).
+- Two fictional game-local objects: `obj-carbon-slip` and `obj-return-rubbing`, both with empty canonical `sourceRecordIds`.
+- One optional/discoverable fictional quest: `quest-three-marks`, with deterministic conditions: collect Carbon Slip, inspect `relay-plate`, and select LISTEN at `return-pipe`.
+- `sound-heard` represents an accepted Listen action, not evidence that sound was audibly played. The written three-pulse response keeps the clue available when muted or audio is unavailable.
+- Only `photo-02`, “A single machine under shelter”, is a canonical documentary archive anchor. The Forecourt, Return Channel, Carbon Slip, Rubbing and quest remain fictional.
+
+The current live host's `GAME_ACTIONS_BY_SCENE` in `js/game/cabinet-host.mjs` matches the design and QA guide: Forecourt has FACE, PHOTO, LISTEN, SEAM, WAIT, STATUS, POCKET and NOTEBOOK; Return Channel has RELAY, PIPE, USE SLIP, COOLING, COMPARE, WAIT, POCKET and NOTEBOOK. The eight archive selectors remain a separate machine-owned bank. Stable hotspot/object/quest IDs and truth-layer definitions are consistent.
+
+The binding architecture remains one JIHANKI application. Entry is PHOTO → `photo-02` → FOLLOW RETURN TRACE inside the existing record viewer; scenes remain inside `#screen-content`. Physical HOME exits game mode to ordinary JIHANKI home while preserving game save; BACK TO TRACE restores the saved game view after archive browsing. Long-form game panel content uses the existing machine-owned `JIHANKI_MACHINE.openGameDialog/closeGameDialog` adapter and `#artifact` window. No separate page, shell, iframe or duplicate modal is part of the design.
+
+No scene, object, quest, archive record, world-data or runtime change was justified in this design pass. The feature freeze remains intact.
+
+### 5. Work completed
+
+1. Updated `docs/design/CABINET_FORECOURT_GAME_DESIGN.md` at commit `911f4dfcae84099de90491ea729635860607d8bb` with the integrated source/host reconciliation, current branch and tested-source boundary, QA #317 and Archive/Browser #1588 evidence, the latest QA test-only change, and the remaining owner/role dependencies.
+2. Preserved the three open design acceptance checklist items for real-browser desktop/mobile interaction, integrated machine navigation/archive regression and unfamiliar-player 5–10-minute discovery. Automated test/source presence is not substituted for these acceptance gates.
+3. Confirmed the QA-owned playtest guide was refreshed in commit `a25672b0d8e7020ebc4b2307cf2a9e744575c30c`. It retains the accurate entry instructions, action-bank map, machine-dialog usage, save-only reset keys, separate recovery/ archive regression checks and non-spoiler participant protocol. The guide's browser results are Chromium emulation, not physical-device evidence.
+
+### 6. Verification and evidence boundary
+
+Latest completed CI/browser evidence applies to integrated source/test HEAD `7586607f58885b04a1937909956f6dc2caea4fc0`, not the later QA test-only changes or documentation commits:
+
+- **QA baseline #317 / Actions `46919358894`:** Node.js 22, `node --test tests/*.test.mjs` — **112 tests, 110 passed, 0 failed, 0 skipped, 2 tracked TODO**.
+- **Archive/reference workflow #1588 / Actions `46919358872`:** JavaScript syntax, sitemap/SEO, focused world/game-core tests (**14/14**) and interface hierarchy/shell geometry passed. Archive integrity failed with `Media checksum mismatch: media/video/README.txt`; media-manifest validation was skipped.
+- **Desktop/mobile Chromium job `143596179549`**, artifact `jihanki-browser-qa-1588` / `15625469366`: central entry → Forecourt → pickup → Pocket/details → Return Channel → HOME/reload/re-entry exercised at desktop 1440×960 and mobile/touch emulation 390×844. Desktop Tab order reached all eight action buttons with visible 2px focus rings; Enter activated Return Channel; targets measured 36.38×34.92 CSS px desktop and 27.07×25.99 mobile; reduced-motion transition computed 0.01ms; dialog focus returned to its opener; HOME hid, aria-hid and disabled the game-action bank. No horizontal overflow, page errors or failed local requests were reported.
+- The browser workflow **failed** on a serious axe contrast finding for the 11px Pocket-details `FICTIONAL` label: `#777777` on `#070707`, 4.49:1 versus the 4.5:1 minimum at both viewports. This is Web-owned CSS, not a Game Designer wording/content correction.
+- The archive validator separately **failed** at `media/video/README.txt` checksum; route to Integration Coordinator/archive-content owner without rewriting original text/media.
+- QA commits `4490dd2c...` and `4e34e8c...` replace the stale fake-browser engine-factory TODO with a source-contract assertion for engine export, script order and the canonical host factory call. **No post-change exact-HEAD CI result was available at handoff time**, so that new test is not claimed passed. The remaining tracked TODO is Web-owned ArrowLeft/ArrowRight hotspot focus cycling.
+
+No local tests, live browser session, physical handset/device, screen-reader session, audible-playback audition or unfamiliar-player playtest were performed by Game Design. Automated or headless browser checks do not solve the owner-acceptance requirements.
+
+### 7. Defects and unresolved dependencies
+
+- **P0 — Game Design:** none identified in the authored scene/hotspot/object/quest definitions or their truth-layer separation.
+- **P1 — Web / JH-UI-001:** Pocket details `FICTIONAL` label contrast is below the required threshold; Web owns the CSS adjustment and a desktop/mobile axe rerun.
+- **P2 — Integration Coordinator / archive-content owner:** archive checksum mismatch at `media/video/README.txt`; reconcile intended file and manifest without altering original author descriptions/media.
+- **P2 — Web:** ArrowLeft/ArrowRight keyboard hotspot focus cycling remains tracked; no design ID or action-map change is needed.
+- **Owner decision — JH-OWN-001:** Field Impression include/defer decision remains blocked. The optional composer is not part of the required Three Marks loop.
+- **Owner acceptance — JH-OWN-002:** physical device/touch, screen-reader, actual audio/mute, complete archive regression, save recovery and unfamiliar-player session remain to be performed independently.
+
+### 8. Owner playtest preparation
+
+The current QA guide is `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`. Start from `game-design`, update the branch, serve the repo root with `python -m http.server 8000` (Windows alternative: `py -m http.server 8000`) and open `http://localhost:8000/`. Enter only through PHOTO → `photo-02` → FOLLOW RETURN TRACE. Do not use `game.html` as a separate game launch.
+
+For a clean game-only save, use SAVE / STATUS → RESET GAME SAVE. Never call `localStorage.clear()` or remove archive collection/receipt/credit data. The guide's technical fallback names only the game namespace keys. The 5–10-minute participant path is intentionally non-spoiler; do not instruct the player to inspect a particular clue or reveal the quest conditions. Perform storage recovery, screen-reader, audio, reduced-motion and archive regression as separate test passes.
+
+### 9. Persistent handoff and final recommendation
+
+This section updates `docs/agents/handoffs/game-designer.md`; the design document and this handoff are the only Game Designer-owned files changed. The remaining coordinator/Web/QA/archive dependencies are assigned above, not patched across ownership.
+
+**Final Game Designer recommendation:** **READY WITH KNOWN LIMITATIONS** for independent owner playtesting of the authored slice, provided the owner treats the visible contrast and archive-integrity failures as open and records the pending physical/accessibility/audio acceptance. This is not a declaration that the overall application is ready for release.
+
+---
+
 ## 0.9 Parallel-round continuation — 2 December 2026
 
 **Role:** Game Designer; role unchanged.  
