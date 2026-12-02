@@ -261,6 +261,15 @@ test("Three Marks distinguishes incomplete, misaligned and correct states and pr
   );
   assert.ok(!readyWrong.snapshot.inventoryObjectIds.includes("obj-return-rubbing"));
 
+  // Prove the cycle choice is reversible before a successful comparison.
+  assert.equal(engine.performAction("pulse-cycle-selector").accepted, true);
+  assert.equal(engine.getSnapshot().flags["three-pulse-cycle-selected"], true);
+  assert.equal(engine.performAction("pulse-cycle-selector").accepted, true);
+  assert.notEqual(engine.getSnapshot().flags["three-pulse-cycle-selected"], true);
+  const reversibleWrong = engine.performAction("three-cut-marks");
+  assert.equal(reversibleWrong.accepted, true);
+  assert.equal(reversibleWrong.result.comparison, "misaligned");
+
   const steadySave = engine.exportSave();
   const restoredSteady = api.create({ world });
   const importedSteady = restoredSteady.importSave(steadySave);
