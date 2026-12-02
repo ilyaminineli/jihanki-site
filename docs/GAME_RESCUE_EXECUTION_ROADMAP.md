@@ -5,8 +5,8 @@
 **Strategic reference:** [GAME_MECHANICS_RESCUE_STRATEGY.md](./GAME_MECHANICS_RESCUE_STRATEGY.md)  
 **Canonical player-facing application:** `index.html`  
 **Roadmap owner:** Lead Game Rescue Agent (session execution ledger)  
-**Baseline captured:** 3 December 2026 (remote GitHub source and Actions evidence)  
-**Baseline branch HEAD:** `151ce37836b223aac8378734e6d32015a21b71ae`
+**Baseline captured:** 3 December 2026 (remote GitHub source and exact-head Actions evidence)  
+**M1 implementation candidate verified:** `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6`
 
 > This is the execution ledger, not a replacement for the strategic diagnosis. Statuses in this file describe evidence at the named commit only. A newer commit requires a new exact-head check before any result is carried forward.
 
@@ -19,16 +19,16 @@
 | Item | Baseline evidence |
 | --- | --- |
 | Repository | `ilyaminineli/jihanki-site` |
-| Required branch | `game-design` — branch exists and source reads succeeded |
-| Baseline HEAD | `151ce37836b223aac8378734e6d32015a21b71ae` |
-| HEAD commit | `fix: remove stale duplicate photo description lines` |
-| HEAD date | 2 December 2026, 20:38:22 UTC |
+| Required branch | `game-design` — exists; all rescue changes remain here |
+| Evidence-capture HEAD | `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6` |
+| Evidence-capture commit | `fix: scope unmapped place reasons outside the place registry` |
+| Evidence-capture time | 3 December 2026 session; GitHub commit timestamp 2026-12-02T22:02:08Z |
 | Default branch | `main`, HEAD `2c008acb2471800258e2e8f1457eee942d4ea558` at comparison |
-| Branch relationship | Diverged; `game-design` is 88 commits ahead and 1 behind `main`; merge base `5d64209d25bf7cdb5f9f995f7e462d03627883ba` |
+| Branch relationship | Diverged; `game-design` is 105 commits ahead and 1 behind `main`; merge base `5d64209d25bf7cdb5f9f995f7e462d03627883ba` |
 | Local working-tree state | Not observable through the connected remote repository interface. No claim of a clean local checkout is made. |
-| Merge / deployment | None performed. Do not integrate or deploy without a separate owner decision. |
+| Merge / deployment | None performed. No merge, reset, force-push or deployment was performed. |
 
-The branch comparison is a safety fact, not permission to merge. Keep all rescue changes on `game-design`. The branch is deliberately not being reconciled with `main` in this task.
+The branch comparison is a safety fact, not permission to merge. Keep all rescue changes on `game-design`. Do not reconcile this branch with `main` as part of the rescue. The recorded SHA is the exact code candidate used for M0/M1 verification; this roadmap update is a subsequent documentation-only change.
 
 ### A2. Active runtime reconstruction
 
@@ -45,23 +45,34 @@ The production player path is confirmed as:
 
 ### A3. Exact-head CI and browser baseline
 
-Evidence was fetched for exact HEAD `151ce37836b223aac8378734e6d32015a21b71ae`.
+M0/M1 verification was performed against exact code candidate `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6`.
 
-| Workflow | Run | Result | Verified detail |
-| --- | ---: | --- | --- |
-| JIHANKI QA baseline tests | #369 / `46965557347` | **FAIL** | 120 tests: 118 passed, 2 failed |
-| Validate JIHANKI archive | #1643 / `46965557523` | **FAIL** | Syntax, sitemap, SEO, game validation and diagnostic full suite ran; offline-shell freshness failed |
-| Desktop and mobile Chromium QA | job `143765383367` in #1643 | **PASS** | Automated Chromium desktop/mobile flow passed |
-| Archive integrity job | `143765383055` in #1643 | **FAIL** | Stopped at generated offline-shell validation; later interface, archive/reference and media-manifest steps were skipped |
+| Workflow | Run / job | Result | Verified detail |
+| --- | --- | --- | --- |
+| JIHANKI QA baseline tests | #381 / `46980750542`; job `143820790197` | **PASS** | Node regression suite: 120 tests, 120 passed, 0 failed |
+| Validate JIHANKI archive | #1659 / `46980750485`; integrity job `143820789055` | **PASS** | Syntax, sitemap, SEO, game validation, core tests, full regression suite, offline shell, interface, archive/reference/local assets and media manifest all completed successfully |
+| Desktop and mobile Chromium QA | job `143820789632` in #1659 | **PASS** | Automated desktop and mobile browser checks completed; browser/accessibility artifact `jihanki-browser-qa-1659` uploaded |
+| Offline shell | Step in #1659 | **PASS** | `sw-shell.js` is current; dependency fingerprint `v-377ce34a` passed the repository's `--check` validator |
+| Archive integrity | Step in #1659 | **PASS** | No raw photo-ID descriptions; no unmapped named geography item without an explicit non-point rationale |
 
-The two failures are known test-contract mismatches, not evidence that the active browser path is broken:
+### A3.1 What changed to close the current CI blocker
 
-- `tests/game-action-bank-handoff.test.mjs` expects the Pocket-details dialog ID to appear in the same `const dialogs` map as the Notebook and Save dialogs. The active host correctly handles the Pocket object as a data-dependent special case and passes the stable `pocket-object-details` ID to the machine-owned dialog API. The test must assert the actual public contract, not force the implementation into an unnecessary map shape.
-- `tests/game-integration.test.mjs` uses the legacy `js/game/app.mjs` DOM harness and still expects the former three-condition progression. Current world data and the active engine require five conditions, including seating the Carbon Slip and operating the cooling relay. The stale test also incorrectly describes slip seating as optional. Update or replace its assertions so it no longer contradicts the current authored world; do not weaken the five-condition design to make the old test green.
+The previous roadmap baseline at `151ce37836b223aac8378734e6d32015a21b71ae` recorded two stale test contracts and a stale generated offline shell. Those issues were fixed by intervening commits before the present rescue session. At `cb72284ab3e9bfccef46da086688d7cb4d218f3e`, the full regression suite, offline shell, interface and media checks passed, but archive integrity still failed on six raw photo-ID descriptions and two route-level geography names.
 
-The archive workflow's `node scripts/build-service-worker-shell.mjs --check` step reports that the generated `sw-shell.js` is incomplete or stale and instructs the repository to run `node scripts/build-service-worker-shell.mjs --write`. Later integrity jobs were skipped, so their status is **unknown**, not passed.
+The M1 fix on this branch:
+- Reworded the six catalogue descriptions to refer to linked companion records without embedding raw `photo-N` IDs in prose.
+- Preserved the existing typed `metadata.related` record IDs; no documentary relationship was removed or invented.
+- Added explicit `nonPointReason` explanations for broad areas, route contexts and unnamed locations in `js/geography.js`. The bicycle route and unnamed shrine route remain unpinned because their exact positions are not documented.
+- Replaced the validator's hard-coded unmapped-name allow-list with a check requiring each unpositioned geography item to supply a non-empty reason.
+- Refreshed `sw-shell.js` after the source changes. Its fingerprint is `v-377ce34a`.
 
-The browser job's pass is automated emulation only. It does not establish physical-handset comfort, screen-reader acceptance, audible playback/mute correctness on a device, physical-cabinet ergonomics or unfamiliar-player comprehension.
+The six description edits and the route explanations are integrity/representation corrections, not changes to the archive's underlying provenance. No false coordinates were added.
+
+### A3.2 Remaining verification limitations
+
+The browser pass is automated Chromium emulation, not physical-device acceptance. It does not establish physical cabinet ergonomics, screen-reader acceptance on actual assistive technology, real audio-device behavior or unfamiliar-player comprehension. The local developer working tree is not visible through the connected remote interface; only the remote branch and exact committed source were inspected.
+
+Historical runs #369 / #1643 and the intermediate failed runs #1656–#1658 remain historical evidence. They are not presented as current status.
 
 ### A4. Current playable slice
 
@@ -76,14 +87,16 @@ Both WAIT hotspots currently produce an explicit “nothing changes” response.
 
 ### A5. Known outstanding defects, dependencies and constraints
 
-1. Two current-head automated test expectations are stale and fail the QA workflow.
-2. Generated `sw-shell.js` fails exact-head freshness validation; downstream archive checks are consequently unknown.
-3. The five-condition Three Marks implementation is a checklist-like state gate rather than a fully inferable causal mechanism.
-4. WAIT is a no-op in both scenes and occupies physical action positions.
-5. The current game slice is too thinly connected to archive records and relationships.
-6. Physical action-bank usability, touch comfort, screen-reader use, audible output and independent player understanding remain unverified.
-7. The Field Impression composer/API exists, but further scope work is blocked by owner decision JH-OWN-001.
-8. The existing Work Board and specialist handoffs contain historical HEAD/run information. Their owned documents are not being silently rewritten by this agent.
+1. The central Three Marks investigation remains checklist-like: the five current conditions acknowledge actions, but do not make the player infer and test a causal mechanism.
+2. The relay is still a Boolean on/off state. There is no authored mapping between alternative relay configurations, the pipe signal and the marks.
+3. WAIT remains a no-op in both scenes and occupies a physical action position.
+4. The game slice is still two fictional scenes with one optional investigation and a very thin archive-to-game relationship.
+5. The Return-Channel Rubbing is primarily a completion reward; it does not yet enable a meaningful second interpretation or revisitable consequence.
+6. The archive-led second investigation and its provenance remain open; do not select a factual relationship until the canonical records and relationship evidence are checked.
+7. Physical action-bank usability, touch comfort, actual screen-reader behavior, audible output and independent player understanding remain unverified.
+8. Field Impression expansion remains blocked by owner decision JH-OWN-001.
+9. The local working-tree state cannot be observed through the connected remote repository interface. Reconcile any local edits before a human developer pulls or continues implementation.
+10. `game-design` remains 105 commits ahead / 1 behind `main`; integration is not approved.
 
 ### A6. Previously completed work to preserve
 
@@ -97,6 +110,8 @@ Both WAIT hotspots currently produce an explicit “nothing changes” response.
 - Truth-layer vocabulary: documentary, interpretive and fictional.
 - Deterministic five-condition comparison and live relay-state recheck.
 - Existing desktop/mobile Chromium automation and current engine unit tests.
+- Explicit archive geography non-point rationales with validator enforcement.
+- Archive catalogue descriptions linked through typed relationships rather than raw photo IDs; source relationship IDs remain unchanged.
 
 These items are preserved as implemented source capabilities, not all accepted user-facing experiences. Their acceptance still depends on the relevant tests and owner evidence.
 
@@ -104,7 +119,7 @@ These items are preserved as implemented source capabilities, not all accepted u
 
 **IN PROGRESS — NOT RESCUED / NOT RELEASE-READY.**
 
-The branch has a viable artistic identity and a useful machine-hosted technical foundation. The active slice does not yet demonstrate a compelling, inferable investigation. Current CI is red, the archive-integrity pipeline is incomplete, and the required unfamiliar-player test has not been evidenced.
+The branch has a viable artistic identity and a useful machine-hosted technical foundation. M0 reconstruction and M1 technical stabilization are VERIFIED at the recorded candidate SHA, and exact-head CI is green. The active slice still does not demonstrate a compelling, inferable investigation. The game is **not rescued**: M2–M5 remain open, real-device/accessibility acceptance is incomplete, and the unfamiliar-player test has not been evidenced.
 
 ---
 
@@ -133,8 +148,8 @@ Statuses: **NOT STARTED / IN PROGRESS / BLOCKED / READY FOR VERIFICATION / VERIF
 
 | ID | Name | Priority | Status | Problem | Implementation outcome | Dependencies | Acceptance / verification | Source ownership | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M0 | Repository reconstruction and baseline | P0 | IN PROGRESS | Historical reports and current branch HEAD are out of sync; the actual runtime/test boundary must be explicit. | Exact-head source inventory, branch comparison, runtime map, current QA baseline and roadmap. | None | Every status tied to exact HEAD and current workflow evidence; no stale result presented as current. | This roadmap; read-only source inspection | `151ce37836b223aac8378734e6d32015a21b71ae` baseline |
-| M1 | Technical stabilization | P0 | IN PROGRESS | Two stale test contracts and stale generated offline shell keep CI red and skip later archive checks. | Correct tests to actual runtime/data contracts; regenerate shell; run complete checks on one exact candidate commit. | M0 | All relevant tests and validators pass, or remaining failures are classified with logs and exact commit. | `tests/**`, generated `sw-shell.js`; coordinate QA-owned reporting | Pending |
+| M0 | Repository reconstruction and baseline | P0 | VERIFIED | Historical reports and current branch HEAD were out of sync; local working-tree status remains unavailable remotely. | Exact-head source inventory, branch comparison, active/legacy runtime map, workflow and test inventory, current QA baseline. | None | Exact remote HEAD and workflow evidence recorded; local-state limitation disclosed. | This roadmap; read-only source inspection | `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6` |
+| M1 | Technical stabilization | P0 | VERIFIED | Current archive validator failed on six raw photo-ID descriptions and two route-level geography items without explicit non-point reasons; a prior shell refresh was also required after source edits. | Preserve typed record links, clean catalogue prose, add explicit geography rationales and enforce them, refresh the offline shell. | M0 | Exact-head tests, shell, interface, archive/reference/assets, media and desktop/mobile Chromium checks all pass. | `data/archive.js`, `js/geography.js`, `scripts/validate-archive.mjs`, `sw-shell.js`, QA workflows | `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6` |
 | M2 | Three Marks causal redesign | P0 | NOT STARTED | Five recorded conditions do not yet require the player to infer a mechanism. | Author a coherent fictional signal/mechanism model with inspectable states, hypothesis testing, incorrect-state feedback and recovery. | M0; M1 baseline stable | Unbriefed player can explain the relationship and why their configuration succeeds; sound-muted path works; save/reload preserves important state. | `data/game/world.json`, game schema, active engine/host, focused tests, design docs | Pending |
 | M3 | Remove inert mechanics and stabilize action grammar | P1 | NOT STARTED | WAIT is a no-op; action positions currently expose inconsistent or inert verbs. | Remove WAIT from gameplay/control positions or replace only with a justified, meaningful, non-progression affordance; preserve clear verb semantics. | M2 design review; physical control map | Every visible action has a real purpose and distinct feedback; stable control meaning is documented and tested. | World data, schema, cabinet host, action bank CSS only if required, tests | Pending |
 | M4 | Make the archive essential | P1 | NOT STARTED | Game uses only `photo-02`; existing archive relationship graph does not yet generate a second playable inference. | Create one short archive-led investigation from a source-verified relationship using canonical record IDs and clear documentary/interpretive/fictional labels. | M2/M3 core loop; source provenance verification | Player can return to originating records; content is not duplicated; relationship and provenance are traceable. | Archive relationship data/API, game world, validation/tests, design docs | Pending |
@@ -151,46 +166,45 @@ Statuses: **NOT STARTED / IN PROGRESS / BLOCKED / READY FOR VERIFICATION / VERIF
 
 **Objective:** Establish an exact, truthful description of what is on `game-design` before implementation.
 
-**Existing problem:** Earlier strategy, Work Board and QA handoffs describe different source snapshots. Remote source access is available, but this session does not expose the user's local working-tree state.
+**Result:** VERIFIED at code candidate `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6`.
 
-**Current implementation:** Canonical path and active script load order are established. The active runtime is `js/game-engine.js` + `js/game/cabinet-host.mjs`; the legacy `js/game/core.mjs` + `js/game/app.mjs` path remains in older tests.
+**Completed reconstruction:**
+1. Confirmed the remote branch and its exact HEAD; compared it with `main` and recorded 105-ahead / 1-behind divergence.
+2. Confirmed the active runtime in `index.html`: `js/game-engine.js` and `js/game/cabinet-host.mjs`; `js/machine.js` owns game-mode and artifact-window lifecycle.
+3. Confirmed `game.html` and `js/game/core.mjs` / `js/game/app.mjs` are legacy paths, not the canonical player-facing application.
+4. Inspected the active world/schema, game state/conditions/save APIs, machine dialog boundary, archive geography/map data, test suite, service-worker generator and GitHub workflows.
+5. Identified that stale test contracts and the old offline-shell issue had already been resolved before the new baseline; the live archive-integrity failures were six raw photo-ID descriptions and two unmapped route contexts.
+6. Recorded exact-head QA and browser results in A3 and F1.
 
-**Tasks:**
-1. Reconfirm the branch head immediately before each write.
-2. Finish inspection of active runtime dependencies, game JSON/schema, machine dialog API, relevant CSS, service worker and generated shell.
-3. Label every test by target: active engine, production browser host, archive integration, or legacy harness.
-4. Reconcile run dates, source SHAs and the skipped CI stages.
-5. Refresh this section and record new discoveries without editing specialist-owned documents.
+**Risks / limitations:** The connected remote interface cannot reveal the user's local uncommitted working tree. No claim is made that a local checkout is clean. Branch divergence is not permission to merge.
 
-**Risks/dependencies:** GitHub connector cannot reveal a local uncommitted working tree. Do not claim it is clean. Branch divergence is not an instruction to merge.
+**Verification:** Branch ref, commit, compare-to-main and exact candidate workflow runs were fetched from GitHub. Source inspection and CI references all target the recorded branch/candidate.
 
-**Verification:** Re-fetch branch HEAD, compare to main, fetch exact-head workflow runs and confirm each cited source file is from that ref.
-
-**Player-facing acceptance:** Not applicable; this is a reconstruction gate.
-
-**Definition of done:** The roadmap identifies the exact branch, HEAD, active runtime, test boundaries, current QA/CI failures and unverified areas. Historical results are visibly separated from current evidence.
+**Definition of done:** Exact branch/HEAD, active runtime, legacy boundary, test ownership, current CI state and unverified areas are recorded. Historical failures are kept separate from current results.
 
 ### M1 — Technical stabilization
 
-**Objective:** Establish a reliable test and validation baseline without reverting current gameplay.
+**Objective:** Establish a reliable test and validation baseline without reverting current gameplay or falsifying archive data.
 
-**Existing problem:** Two regression assertions describe an obsolete dialog implementation and the former three-condition quest; generated `sw-shell.js` is stale.
+**Result:** VERIFIED at `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6`.
 
-**Proposed solution:** Update tests to express actual public behavior. The Pocket dialog is selected by `data-game-dialog="pocket-details"`, resolved against the selected object, then opened with stable ID `pocket-object-details`. The older integration harness must assert the current five authored requirements, including Carbon Slip seating and relay-on at comparison time. It must not call the slip optional. Regenerate the offline shell from the repository's prescribed script after any dependencies change.
+**Implementation completed:**
+1. Removed six raw `photo-N` references from catalogue prose and replaced them with natural references to linked companion records.
+2. Preserved each pre-existing `metadata.related` ID and the factual meaning of the descriptions.
+3. Added explicit `nonPointReason` data for unpositioned broad-area, corridor, generic-category and route-level geography items, including the unnamed Lake Saiko–Kawaguchiko shrine route and bicycle route.
+4. Replaced the validator's hard-coded set of permitted unmapped names with an evidence-bearing check: any geography entry without coordinates must provide a non-empty, specific `nonPointReason`.
+5. Refreshed the generated `sw-shell.js` fingerprint after the source edits. The repository's exact-head `--check` step passed.
 
-**Exact tasks:**
-1. Change the dialog test to separately assert the two fixed IDs (`notebook-history`, `save-tools`) and the Pocket special-case mapping to `pocket-object-details`.
-2. Change the legacy harness sequence to verify the five requirements in order: collect, inspect, listen, seat, activate relay. Assert incomplete comparison counts and relay-off invalidation before final completion.
-3. Keep active-engine tests as the source of truth for `JIHANKI_GAME_ENGINE`; do not treat the old DOM harness as active-host proof.
-4. Run `node scripts/build-service-worker-shell.mjs --write`; inspect the generated dependency list/version; then run `node scripts/build-service-worker-shell.mjs --check`.
-5. Run `node scripts/validate-game.mjs`, `node --test tests/game-core.test.mjs`, `node --test tests/*.test.mjs`, `node scripts/validate-interface.mjs`, `node scripts/validate-archive.mjs`, `node scripts/build-media-manifest.mjs --check`, sitemap and SEO validation, and browser Chromium QA through CI.
-6. Capture logs and artifact references for the exact candidate SHA. Distinguish a skipped step from a pass.
+**Files changed:** `data/archive.js`, `js/geography.js`, `scripts/validate-archive.mjs`, `sw-shell.js`.
 
-**Required tests:** Existing test suite updated; add targeted regression only if an existing assertion cannot express the real contract.
+**Verification at exact candidate SHA:**
+- QA baseline #381 / run `46980750542`: 120 tests, 120 passed, 0 failed.
+- Archive workflow #1659 / run `46980750485`: syntax, sitemap, SEO, game validation, game-core tests, full regression suite, offline shell, interface, archive/reference/local asset integrity and media-manifest checks all passed.
+- Desktop/mobile Chromium job `143820789632` in #1659: passed; artifact `jihanki-browser-qa-1659` uploaded.
 
-**Risks:** A test must not be weakened to pass by removing the slip condition or masking missing runtime behavior. Offline shell generation must follow the script rather than manual guessing.
+**Risks / limitations:** The offline-shell generator could not be executed from a local checkout in this environment because direct GitHub network access was unavailable. The deterministic fingerprint was recomputed from the generator's algorithm and committed dependency blob identities; the repository's exact-head `--check` passed. This is not a claim of local manual browser or physical-device testing.
 
-**Definition of done:** Current exact-head QA baseline passes; archive workflow completes all stages; generated shell check is clean; browser job passes. Remaining external/device checks are separately documented.
+**Definition of done:** All stated M1 automated checks pass on one exact candidate commit, and remaining physical-device/player gates are recorded separately. This gate is now satisfied.
 
 ### M2 — Redesign Three Marks as a causal mechanism
 
@@ -340,13 +354,19 @@ No owner approval is implied by this roadmap. The Field Impression decision, phy
 | 2026-12-03 | Archive #1643 / `46965557523` | workflow validation | Syntax, sitemap, SEO, game validation and diagnostic full suite passed | Offline shell check failed; downstream interface/archive/media checks skipped. |
 | 2026-12-03 | Browser job `143765383367` | `scripts/browser-qa.mjs` | Desktop and mobile Chromium | Passed automated browser run. Not physical device, screen-reader, audible playback or player evaluation. |
 | 2026-12-03 | Source review | `index.html`, active engine/host, world/schema, machine dialog API, tests, QA and Work Board | Remote source inspection at `game-design` | Active/legacy runtime split and current Five Marks implementation confirmed. |
+| 2026-12-03 | Candidate `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6` | Repository branch and active runtime | Git ref/compare; source and workflow inventory | M0 verified; branch `game-design` 105 ahead / 1 behind `main`; local worktree remains unobservable. |
+| 2026-12-03 | QA #381 / `46980750542` | Node regression tests | Exact candidate SHA; 120 tests | 120 passed, 0 failed. |
+| 2026-12-03 | Archive #1659 / `46980750485` | Full archive and reference integrity workflow | Exact candidate SHA; all workflow steps | Passed, including shell freshness, interface, archive/relationships/local assets and media manifest. |
+| 2026-12-03 | Browser job `143820789632` in #1659 | Desktop/mobile Chromium | Exact candidate SHA; browser/accessibility artifact | Passed automated desktop and mobile QA; artifact `jihanki-browser-qa-1659`; not physical-device or unfamiliar-player acceptance. |
 
 ### F2. Implementation change log
 
 | Date | Milestone | Commit SHA | Files modified | Tests / checks | Result | Remaining limitations / deviation |
 | --- | --- | --- | --- | --- | --- | --- |
-| Pending | M0 completion | — | — | Exact-head source inventory | IN PROGRESS | Finish relevant CSS/service-worker and test ownership inventory. |
-| Pending | M1 | — | — | Full exact-head workflow | IN PROGRESS | Two stale test contracts and generated shell failure remain. |
+| 2026-12-03 | M0 | `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6` | Remote source inventory and this roadmap | Branch comparison, active-runtime reconstruction, exact-head workflow and test inventory | VERIFIED | Local working-tree state cannot be observed remotely. |
+| 2026-12-03 | M1 | `ca97a0cc0a825a1c807dce1c48cd986aa930ca4a` and `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6` | `data/archive.js`, `js/geography.js`, `scripts/validate-archive.mjs`, `sw-shell.js` | QA #381 120/120; archive #1659 all steps; desktop/mobile Chromium pass | VERIFIED at `7702898` | The generated shell fingerprint was computed from the script's algorithm because a local checkout was unavailable; exact-head CI shell check passed. |
+
+
 
 ### F3. Evidence rules
 
@@ -363,6 +383,14 @@ No owner approval is implied by this roadmap. The Field Impression decision, phy
 ---
 
 ## Immediate execution order
+
+1. Start M2 by authoring a finite causal model for the Carbon Slip, three relay marks, pipe pulse/pause clue and cooling relay before changing code.
+2. Identify at least two distinguishable hypotheses/configurations and the evidence that makes one correct; ensure an incorrect hypothesis produces readable, reversible feedback.
+3. Use the smallest compatible engine/state change, update schema and persistence only if required, then write focused active-engine and browser-host regression tests.
+4. Update this roadmap with the exact M2 design decision, implementation commit and evidence before moving to M3.
+5. Keep the two-scene slice until the central investigation is compelling. Do not add another scene, archive quest, generic progression or feature system as a substitute for solving Three Marks.
+
+
 
 1. Finish M0's source, style, service-worker and test ownership inventory.
 2. Correct the two stale test contracts without changing the intended five-condition puzzle.
