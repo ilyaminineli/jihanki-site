@@ -654,3 +654,13 @@ At this audit snapshot the branch is 261 commits ahead and 2 behind \`main\`. PR
 - Physical selector and side-control coordinates, widths and heights remain at the measured geometry. Game-action hit-box coordinates/dimensions, cabinet artwork, CRT viewport dimensions, machine ownership and all navigation/action mappings remain unchanged.
 - scripts/validate-interface.mjs now checks the enlarged label/control scales and existing geometry; service-worker cache namespaces advance from v76 to v77.
 - This is a scale/typography source correction, not browser acceptance. JH-UI-001 C2–C4 remain IN_PROGRESS, C5 remains BLOCKED pending desktop/mobile visual, keyboard and touch review. No physical geometry has been changed.
+
+
+## Follow-up implementation update — 2 December 2026 (CRT hotspot 2×2 layout)
+
+- Starting branch HEAD: ccca99cb7d312d3ec61fe42b8394971b8ca48e15 on game-design.
+- The four-column CRT hotspot presentation compressed multi-word labels into narrow vertical strips. The stage now uses two equal columns at desktop and mobile sizes, producing a clear two-row layout for four visible controls and additional rows only when a scene exposes more actions.
+- Removed the decorative hotspot dot from generated markup and CSS. Cards now centre their full-width text, wrap on word boundaries and have a larger 36–38px logical minimum height/padding.
+- Preserved hotspot IDs, full aria-label/title text, engine action dispatch, authored world x/y metadata, machine shell/CRT geometry and physical controls. This changes presentation only.
+- Interface validation now asserts two columns at all viewports and the absence of decorative dot markup. Service-worker shell/runtime cache advances from v77 to v78.
+- Browser acceptance remains outstanding. JH-UI-001 C2–C4 remain **IN_PROGRESS**, C5 remains **BLOCKED**; no SOLVED status is claimed.

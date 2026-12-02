@@ -335,9 +335,15 @@ requireText(artifactCss, /\.artifact-window-tools\s*\{[^}]*pointer-events:\s*non
   "The transparent machine-window toolbar container must leave pointer handling to its controls.");
 requireText(artifactCss, /#artifact-width-toggle,\s*#artifact-close\s*\{[^}]*min-height:\s*42px[^}]*pointer-events:\s*auto/s,
   "Machine-window toolbar controls must retain pointer access and larger hit areas.");
-if (!crtGameCss.includes("grid-template-columns: repeat(4, minmax(0, 1fr))") ||
-    !crtGameCss.includes("grid-template-columns: repeat(2, minmax(0, 1fr))")) {
-  issues.push("Game-scene hotspot cards must reflow from four desktop columns to two narrow-screen columns.");
+requireText(crtGameCss, /#screen-content \.crt-game-stage\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/s,
+  "Game-scene hotspot cards must use two readable columns at every viewport size.");
+if (/repeat\(4,\s*minmax\(0,\s*1fr\)\)/.test(crtGameCss)) {
+  issues.push("Game-scene hotspot cards must not regress to four cramped columns.");
+}
+requireText(gameHost, /function renderHotspots\(display\)[\s\S]*?crt-game-hotspot-label[\s\S]*?escapeHTML\(label\) \+ '<\\/span>/,
+  "Game-scene hotspot markup must omit the decorative dot and keep its text label.");
+if (gameHost.includes("crt-game-hotspot-mark") || crtGameCss.includes("crt-game-hotspot-mark")) {
+  issues.push("The decorative hotspot dot must be absent from game markup and styles.");
 }
 requireText(crtGameCss, /#screen-content \.crt-game-hotspot\s*\{[^}]*position:\s*relative[\s\S]*?width:\s*100%/s,
   "Game-scene hotspot cards must participate in layout rather than overlap at absolute coordinates.");

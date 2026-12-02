@@ -146,13 +146,6 @@
   border-color: var(--jhk-color-gray-255-a-9000);
   background: var(--jhk-color-gray-34);
 }
-#screen-content .crt-game-hotspot-mark {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--jhk-color-gray-235-a-8400);
-  box-shadow: 0 0 7px var(--jhk-color-gray-255-a-4500);
-}
 #screen-content .crt-game-hotspot-label {
   display: block;
   max-width: 100%;
@@ -589,10 +582,10 @@
    Authored scene coordinates remain attached to each control for reference. */
 #screen-content .crt-game-stage {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: minmax(29px, auto);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(36px, auto);
   align-content: start;
-  gap: 4px;
+  gap: 5px;
   height: auto;
   min-height: 94px;
   margin: 5px 0 7px;
@@ -607,21 +600,16 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: flex-start;
-  gap: 6px;
+  justify-content: center;
+  gap: 0;
   width: 100%;
   min-width: 0;
   max-width: none;
-  min-height: 29px;
-  padding: 5px 6px;
+  min-height: 36px;
+  padding: 7px 9px;
   transform: none;
   text-align: left;
   background: var(--jhk-color-gray-0-a-8800);
-}
-#screen-content .crt-game-hotspot-mark {
-  flex: 0 0 6px;
-  width: 6px;
-  height: 6px;
 }
 #screen-content .crt-game-hotspot-label {
   min-width: 0;
@@ -629,10 +617,11 @@
   overflow: visible;
   font: 8px/1.2 var(--jhk-font-mono);
   letter-spacing: .01em;
-  text-align: left;
+  text-align: center;
   text-overflow: clip;
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 #screen-content .crt-game-hotspot:hover,
 #screen-content .crt-game-hotspot:focus-visible { background: var(--jhk-color-gray-34); }
@@ -688,12 +677,12 @@
 @media (max-width: 560px) {
   #screen-content .crt-game-stage {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: minmax(32px, auto);
+    grid-auto-rows: minmax(36px, auto);
     min-height: 0;
     padding: 23px 7px 7px;
   }
-  #screen-content .crt-game-hotspot { min-height: 32px; padding: 6px 7px; }
-  #screen-content .crt-game-hotspot-label { font-size: 8.5px; line-height: 1.25; }
+  #screen-content .crt-game-hotspot { min-height: 38px; padding: 8px; }
+  #screen-content .crt-game-hotspot-label { font-size: 9.2px; line-height: 1.3; }
   #screen-content .crt-game { padding: 7px 9px 6px; }
   #screen-content .crt-game h1 { font-size: 17px; }
   #screen-content .crt-game-notice,
@@ -702,7 +691,7 @@
 
 
 /* Interface scale pass — CRT game labels and buttons stay readable at machine scale. */
-#screen-content .crt-game-hotspot { min-height: 36px; padding: 7px 8px; }
+#screen-content .crt-game-hotspot { min-height: 38px; padding: 8px 9px; }
 #screen-content .crt-game-hotspot-label { font-size: 9px; line-height: 1.3; }
 #screen-content .crt-game-status { font-size: 7px; line-height: 1.45; }
 #screen-content .crt-game-notice { font-size: 7.8px; line-height: 1.45; }

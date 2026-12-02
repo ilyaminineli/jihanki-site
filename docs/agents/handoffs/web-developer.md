@@ -917,3 +917,12 @@ Design/owner documents updated:
 - Raised home navigation: Memory Map 8px → 9.5px, four secondary home actions 5px → 7px with 26px controls, and Chronology 5px → 6.5px with a 22px minimum target. Increased CRT credit/status, archive listing and game-scene label/button typography as well.
 - Added interface-validator assertions for these scale floors and advanced service-worker caches to v77. No action IDs, archive category mappings, game state or machine-dialog lifecycle changed.
 - Browser/device acceptance remains required; JH-UI-001 C2–C4 remain IN_PROGRESS and C5 BLOCKED.
+
+
+## Owner follow-up — CRT hotspot layout (2 December 2026)
+
+- Starting branch HEAD: ccca99cb7d312d3ec61fe42b8394971b8ca48e15 on game-design.
+- Changed the cramped four-column hotspot strip to two equal-width columns across desktop and mobile; four active actions now form two rows. Cards are wider, labels are centred and wrap between words, with taller hit areas.
+- Removed the decorative circular dot from generated markup and its stylesheet rule.
+- Preserved action IDs, aria-label/title text, world coordinate metadata, game state/dispatch and cabinet geometry. Updated interface assertions and service worker cache to v78.
+- JH-UI-001 remains open pending live desktop/mobile browser acceptance.

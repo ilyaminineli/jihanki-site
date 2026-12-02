@@ -161,8 +161,7 @@ function renderHotspots(display) {
       '" data-game-hotspot="' + escapeHTML(spot.id) + '" data-hotspot-band="' + band +
       '" data-world-x="' + x + '" data-world-y="' + y + '"' +
       ' aria-label="' + escapeHTML(spot.label || spot.id) + '" title="' + escapeHTML(spot.label || spot.id) + '">' +
-      '<span class="crt-game-hotspot-mark" aria-hidden="true"></span><span class="crt-game-hotspot-label">' +
-      escapeHTML(label) + '</span></button>';
+      '<span class="crt-game-hotspot-label">' + escapeHTML(label) + '</span></button>';
   }).join("");
 }
 
