@@ -10,8 +10,8 @@ The original media paths are retained. Corrected display titles and descriptions
 
 ### Festival, vending machine and Uno-Misaki
 
-- **Gara gara and voice** (eli-fx-garagara-and-voice): a festival recording, probably from a festival in the Kawaguchiko area. The rattling sound is recalled as small hand-held bells on sticks distributed to spectators to ring in support of performers. It is **not** a recording from Uno-Misaki Tunnel. The exact festival is not identified.
-- **Opening a can** (eli-fx-open-can): probably recorded beside a JIHANKI vending machine while buying water. The exact machine and location are not confirmed.
+- **Gara gara and voice** (eli-fx-garagara-and-voice): a festival recording, probably from a festival in the Kawaguchiko area. The rattling sound is recalled as small hand-held bells on sticks distributed to spectators to ring in support of performers. It is **not** a recording from Uno-Misaki Tunnel. The exact festival is not identified; the earlier Uno-Misaki location tag was removed.
+- **Opening a can** (eli-fx-open-can): probably recorded beside a JIHANKI vending machine while buying water. The exact machine and location are not confirmed; an earlier Uno-Misaki location tag was removed.
 - **Uno-Misaki applause 1–4, coins and footsteps** (eli-fx-uno-misaki-clap-*, eli-fx-uno-misaki-coins, eli-fx-uno-misaki-step-*): confirmed as recordings made for the Uno-Misaki Tunnel work.
 - **Uno-Misaki motobell / motobell long** (eli-fx-uno-misaki-motobell*): both labels were wrong. These are bicycle bells, not motorbike bells. Display titles are corrected; original filenames remain unchanged.
 - **Ring** (sound-12): another sound from the group's bicycle. The speaker thinks it may also relate to Uno-Misaki Tunnel, where they rang the bicycle bell, but the location link is tentative.

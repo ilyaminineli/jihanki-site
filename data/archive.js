@@ -4817,7 +4817,6 @@ const ARCHIVE = {
       metadata: {
         sourceSet: "eli-fx",
         role: "field-effect",
-        locations: ["Uno-Misaki Tunnel", "Yamanashi"],
         possibleLocations: ["Kawaguchiko-area festival"],
         locationConfidence: "probable; exact festival not identified",
         recordingContext: "Hand-held bells on sticks distributed to festival spectators; not a tunnel recording.",
@@ -4836,7 +4835,6 @@ const ARCHIVE = {
       metadata: {
         sourceSet: "eli-fx",
         role: "field-effect",
-        locations: ["Uno-Misaki Tunnel", "Yamanashi"],
         possibleContext: "Vending-machine stop while buying water.",
         sourceConfidence: "probable JIHANKI association; exact site unknown",
       },
