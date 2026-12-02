@@ -1,19 +1,38 @@
 # JIHANKI — Current QA Report
 
-**Date:** 2 December 2026
+**Date:** 3 December 2026
 **Role:** QA Engineer
-**Status:** **Historical QA evidence plus a newer unverified owner-approved rework** — the central integrated flow completed in desktop/mobile Chromium on an earlier source SHA. The newer five-condition mechanism, Pocket dialog and cache changes are not yet covered by a fresh CI/browser run. Physical-device, screen-reader, audible-playback and independent owner acceptance remain pending.
+**Status:** **M2 automated verification passed; ready for an unfamiliar-player session.** Exact-head regression, archive/integrity and desktop/mobile Chromium checks passed at `a73e51100bc29dc9e071e24ec30618351299b7f2`. This is not a player-experience sign-off or release approval. Physical-device, screen-reader, full manual accessibility, audible-playback and unfamiliar-player acceptance remain open.
 **Repository:** `ilyaminineli/jihanki-site`
 **Locked branch:** `game-design` only
-**Historical QA report base:** `4e34e8c546e486ab3550ce00ae74153d6a6a5c77`; **implementation HEAD checked for the later rework note:** `e9c6d7a0419ef181c54c39e9a1d2757d8597141d`
-**Latest completed QA baseline:** run **#317** / Actions ID `46919358894` on source/test HEAD `7586607f58885b04a1937909956f6dc2caea4fc0`; **112 tests, 110 passed, 0 failed, 0 skipped, 2 tracked TODO**.
-**Latest completed browser/archive workflow:** run **#1588** / Actions ID `46919358872` on the same source/test HEAD `7586607f58885b04a1937909956f6dc2caea4fc0`; browser job `143596179549` failed on the Pocket-dialog contrast finding at both tested viewports; archive job `143596180059` failed at `media/video/README.txt` checksum validation.
-**Latest QA-owned test change:** commits `4490dd2c16428d22219fd49443de72cdfa9acdd4` and `4e34e8c546e486ab3550ce00ae74153d6a6a5c77` replace the stale factory TODO with a source-contract assertion against the canonical cabinet renderer. CI for this new assertion was not yet available at the time of this documentation update.
+**Current tested candidate:** `a73e51100bc29dc9e071e24ec30618351299b7f2`; earlier QA report base/snapshots remain historical below.
+**Latest completed QA baseline:** [#389 / `46983691955`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46983691955) on `a73e51100bc29dc9e071e24ec30618351299b7f2`: **121 tests, 121 passed, 0 failed**.
+**Latest completed browser/archive workflow:** [#1668 / `46983691808`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46983691808) on the same M2 candidate: archive/reference job `143831477920` and desktop/mobile Chromium job `143831477384` both passed; artifact `jihanki-browser-qa-1668` / `15658559190`.
+**Latest M2 implementation/test changes:** `69917e9986abdebb1066579b0e83eedc4b3e91e4` (pulse-cycle mechanism); follow-up test/browser corrections `cf9b0157c2309cd823b23a0fa9e540daa05712a9`, `b075cc8ffcd1cfa22ae1b9f4b723df4b99be4eee`, `bfde73dcae1830d926b12e2a834420a60197115b`; explicit reversibility test `a73e51100bc29dc9e071e24ec30618351299b7f2`.
 **Canonical player-facing application:** `index.html`; game host inside `#screen-content`.
 **Local checkout:** unavailable. No local `git status`, local Node execution or clean-working-tree claim is made; verification below is remote source/Actions evidence.
 **Release state:** no merge, deployment or release approval performed.
 
-## Owner-approved gameplay change after the reported QA snapshot — 2 December 2026
+## Current M2 verification — 3 December 2026
+
+**Exact source/test candidate:** `a73e51100bc29dc9e071e24ec30618351299b7f2`.
+
+### Automated regression
+- QA baseline [#389 / `46983691955`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46983691955), Node.js 22: **121 tests, 121 passed, 0 failed**.
+- Engine coverage distinguishes incomplete prerequisites, a ready but misaligned STEADY comparison and successful THREE / REST completion. It verifies no reward on the wrong result, reversibility (toggle to THREE / REST and back), cooling-off invalidation, duplicate-safe completion, and save export/import of the cooling and cycle flags.
+
+### Archive, schema and generated-shell integrity
+- Archive workflow [#1668 / `46983691808`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46983691808), integrity job `143831477920`: **PASS**. Game/schema validation, core and full regression tests, generated offline shell, interface geometry, archive relationships/local assets and media manifest all passed.
+
+### Integrated browser verification
+- Desktop/mobile Chromium job `143831477384` in #1668: **PASS**.
+- The browser script exercised the wrong STEADY comparison, the CYCLE action and accessible name, the THREE / REST state readout, successful recorded discovery, the Return-Channel Rubbing in Pocket, and HOME/reload/PHOTO re-entry persistence.
+- Two viewports were exercised; the workflow output reported no page errors or warnings. Artifact [`jihanki-browser-qa-1668`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46983691808/artifacts/15658559190) / ID `15658559190` contains screenshots and accessibility reports.
+
+### QA interpretation and limitations
+The automated candidate is suitable for a focused unfamiliar-player test, not release sign-off. Playwright desktop/mobile emulation does not establish physical-device ergonomics, screen-reader behavior with real assistive technology, full human review of any incomplete axe checks, audible output or player curiosity/comprehension. The non-spoiler protocol in the updated playtest guide remains to be run. The game is not marked rescued.
+
+## Historical gameplay stabilization before M2 — superseded by current M2 verification
 
 The current `game-design` branch contains a P0 Three Marks rework newer than every Actions/browser run documented below. The discovery remains optional to enter, but comparison now requires five conditions: Carbon Slip collected, relay plate inspected, written pipe clue acknowledged with LISTEN, Carbon Slip seated, and cooling relay active at comparison time. The runtime rechecks all conditions when COMPARE is activated; switching the relay off after readiness prevents completion until it is reactivated. A text-first CRT mechanism readout and missing-step guidance have also been added.
 

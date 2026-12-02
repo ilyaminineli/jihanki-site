@@ -1,5 +1,10 @@
 ## 1.0 Final integration round — owner playtest preparation (2 December 2026)
 
+> **Current M2 implementation correction — 3 December 2026:** This status note supersedes the Three Marks, Return Channel control and source/test statements in the older handoff text below. Exact candidate: `a73e51100bc29dc9e071e24ec30618351299b7f2`. The current `quest-three-marks` keeps five readiness prerequisites (collect Carbon Slip; inspect relay plate; select LISTEN at return pipe; seat slip; cooling relay on at comparison), plus a separate solution condition `three-pulse-cycle-selected`. Return Channel button_6 is CYCLE, replacing the former `channel-wait` no-op. Cooling relay is power/vibration; CYCLE selects STEADY or THREE / REST. The fictional mechanism's STEADY result is a blurred band and no reward; THREE / REST produces three contacts and a release gap. The invented mechanism is explicitly fictional, not archive provenance or historical hardware fact.
+
+M2 source changes are in `data/game/world.json`, `data/game/schemas.json`, `js/game-engine.js`, `js/game/cabinet-host.mjs`, tests and `scripts/browser-qa.mjs`; commits culminate in `a73e511`. Exact-head CI: QA #389 121/121; Archive #1668 all stages passed; desktop/mobile Chromium job `143831477384` passed the wrong-result/correction/Pocket/save-reentry flow. M2 is **READY FOR UNFAMILIAR-PLAYER VERIFICATION**, not accepted as understood. The older three-condition/five-condition-only descriptions later in this file are historical and must not be used as current runtime facts.
+
+
 ### 1. Role and final status
 
 **Role:** Game Designer; role unchanged.  
@@ -34,15 +39,15 @@ The current authored source is the consolidated `data/game/world.json`, not the 
 
 - Two fictional CRT scenes: `cabinet-forecourt` (six hotspots) and `machine-interior` / Return Channel (seven hotspots).
 - Two fictional game-local objects: `obj-carbon-slip` and `obj-return-rubbing`, both with empty canonical `sourceRecordIds`.
-- One optional/discoverable fictional quest: `quest-three-marks`, with deterministic conditions: collect Carbon Slip, inspect `relay-plate`, and select LISTEN at `return-pipe`.
+- One optional/discoverable fictional quest: `quest-three-marks`, with five readiness prerequisites (Carbon Slip collected, `relay-plate` inspected, LISTEN selected at `return-pipe`, slip seated, cooling relay active at comparison), plus the separate solution flag `three-pulse-cycle-selected` for the THREE / REST rhythm.
 - `sound-heard` represents an accepted Listen action, not evidence that sound was audibly played. The written three-pulse response keeps the clue available when muted or audio is unavailable.
 - Only `photo-02`, “A single machine under shelter”, is a canonical documentary archive anchor. The Forecourt, Return Channel, Carbon Slip, Rubbing and quest remain fictional.
 
-The current live host's `GAME_ACTIONS_BY_SCENE` in `js/game/cabinet-host.mjs` matches the design and QA guide: Forecourt has FACE, PHOTO, LISTEN, SEAM, WAIT, STATUS, POCKET and NOTEBOOK; Return Channel has RELAY, PIPE, USE SLIP, COOLING, COMPARE, WAIT, POCKET and NOTEBOOK. The eight archive selectors remain a separate machine-owned bank. Stable hotspot/object/quest IDs and truth-layer definitions are consistent.
+The current live host's `GAME_ACTIONS_BY_SCENE` in `js/game/cabinet-host.mjs` maps Forecourt to FACE, PHOTO, LISTEN, SEAM, WAIT, STATUS, POCKET and NOTEBOOK; Return Channel maps to RELAY, PIPE, USE SLIP, COOLING, COMPARE, CYCLE, POCKET and NOTEBOOK. The Return Channel CYCLE replaces the no-op `channel-wait` control; Forecourt WAIT remains an M3 no-op. The eight archive selectors remain a separate machine-owned bank. Existing world/object/quest IDs are preserved except the Return Channel wait hotspot is replaced by the new `pulse-cycle-selector` hotspot.
 
 The binding architecture remains one JIHANKI application. Entry is PHOTO → `photo-02` → FOLLOW RETURN TRACE inside the existing record viewer; scenes remain inside `#screen-content`. Physical HOME exits game mode to ordinary JIHANKI home while preserving game save; BACK TO TRACE restores the saved game view after archive browsing. Long-form game panel content uses the existing machine-owned `JIHANKI_MACHINE.openGameDialog/closeGameDialog` adapter and `#artifact` window. No separate page, shell, iframe or duplicate modal is part of the design.
 
-No scene, object, quest, archive record, world-data or runtime change was justified in this design pass. The feature freeze remains intact.
+The Lead Game Rescue implementation subsequently authorized the bounded M2 mechanism change: one Return Channel action was replaced with CYCLE, the cycle hotspot/solution condition was added to the existing quest, and its fictional result/reward copy was clarified. No new scene, archive record, generic progression or inventory category was added; the broader feature freeze and JH-OWN-001 Field Impression boundary remain intact.
 
 ### 5. Work completed
 

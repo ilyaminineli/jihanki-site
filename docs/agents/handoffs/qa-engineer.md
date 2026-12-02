@@ -1,18 +1,30 @@
 # QA Engineer — Current Handoff
 
-**Current status:** **READY WITH KNOWN LIMITATIONS** for the project owner's independent manual playtest. The completed core browser loop passes on desktop/mobile emulation, but the browser workflow remains failed on a serious Pocket-dialog contrast violation; archive integrity remains failed on an unrelated media checksum. QA baseline #317 is green on the previous source snapshot; the replacement canonical factory contract assertion in `tests/game-integration.test.mjs` is committed but awaits a post-change CI result. Physical-device, screen-reader, audible-playback and owner acceptance remain pending. Not a release sign-off.
+**Current status:** **READY WITH KNOWN LIMITATIONS** for a focused, uncoached player session. Exact-head automated regression, archive/integrity and desktop/mobile Chromium checks pass on `a73e51100bc29dc9e071e24ec30618351299b7f2`; 121/121 tests passed. The new Three Marks CYCLE sequence is browser-tested, including wrong-result recovery, Pocket reward and HOME/reload/re-entry. This is not player-experience acceptance or release sign-off. Physical device, screen reader, manual axe incomplete-check review, audible playback and unfamiliar-player acceptance remain pending.
 **Repository:** `ilyaminineli/jihanki-site`
 **Locked branch:** `game-design` only
 **Role:** QA Engineer only; tasks JH-QA-001 (integrated verification) and JH-QA-003 (sound-host evidence)
 **Starting branch HEAD for this final stabilization continuation:** `7586607f58885b04a1937909956f6dc2caea4fc0`
-**Latest inspected branch tip before this documentation update:** `4e34e8c546e486ab3550ce00ae74153d6a6a5c77`
+**Latest exact-head source/test candidate:** `a73e51100bc29dc9e071e24ec30618351299b7f2`
 **Latest QA source commits:** `4490dd2c16428d22219fd49443de72cdfa9acdd4` (replace stale legacy factory TODO with canonical host source contract) and `4e34e8c546e486ab3550ce00ae74153d6a6a5c77` (correct regex escaping).
 **QA paths updated in this handoff:** `tests/game-integration.test.mjs`, `docs/qa/CABINET_FORECOURT_QA_REPORT.md`, `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`, and `docs/agents/handoffs/qa-engineer.md` only.
 **Canonical player-facing application:** `index.html`; game CRT host: `#screen-content`.
 **Local checkout:** unavailable; no local `git status`, local Node command or clean-working-tree claim is made.
 **PR / release:** no merge, deployment or release action taken; Integration Coordinator owns PR/release reconciliation.
 
-## Final stabilization continuation — 2 December 2026
+## Current rescue verification — 3 December 2026
+
+This block supersedes the earlier QA-run status in the historical continuation below.
+
+- **Candidate:** `a73e51100bc29dc9e071e24ec30618351299b7f2`, branch `game-design`.
+- **QA baseline #389 / Actions `46983691955`:** 121 tests; 121 passed; 0 failed.
+- **Archive workflow #1668 / Actions `46983691808`:** job `143831477920` passed schema/game validation, full regressions, generated offline shell, interface hierarchy, archive/reference/local-asset and media-manifest validation.
+- **Desktop/mobile Chromium:** job `143831477384` passed. It exercised initial wrong STEADY comparison, CYCLE selection, successful completion, Pocket reward and HOME/reload/PHOTO re-entry. The workflow reported two viewports, no page errors/warnings and uploaded artifact `jihanki-browser-qa-1668` / `15658559190`.
+- **M2 test contract:** incomplete prerequisites remain distinct from a ready-but-misaligned configuration. The wrong result is accepted as a test without quest completion/reward; the selector can be toggled back; cooling OFF invalidates readiness; save export/import preserves mechanism flags; correct comparison grants the game-local rubbing once.
+- **Not tested/accepted:** unfamiliar-player explanation or curiosity; physical handset/control comfort; real assistive-technology/screen-reader behavior; manual review of axe incomplete checks; actual speaker output/mute-tail audition. Browser emulation does not close these gates.
+- **QA disposition:** READY WITH KNOWN LIMITATIONS for the owner/collaborator playtest. Do not mark M2 VERIFIED or the game rescued until the participant can explain the three marks/cuts/pulse-pause relationship and why their final state works without coaching.
+
+## Historical QA continuation — 2 December 2026 (superseded by current verification above)
 
 ### 1. Role and final status
 
