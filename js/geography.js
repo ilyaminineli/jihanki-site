@@ -212,6 +212,27 @@
   });
   const canonicalPlace = (place) =>
     PLACE_ALIASES[String(place || "")] || String(place || "");
+  // Broad areas, route contexts and unnamed places are indexed without invented
+  // coordinates. The validator requires a specific reason for every unmapped name.
+  const NON_POINT_RATIONALES = Object.freeze({
+    "Demachiyanagi–Sanjo–Otsu transit corridor":
+      "A regional transit corridor; the archive does not identify one exact camera station or point along it.",
+    "Japan / 2026 expedition":
+      "A whole-expedition grouping rather than one geographic location.",
+    "Kyoto–Osaka corridor":
+      "A regional travel corridor; the exact venue or camera point is not identified.",
+    Moscow:
+      "Departure context outside the Japan-centred map extent; no point is represented on this map.",
+    Sheremetyevo:
+      "Airport departure context outside the Japan-centred map extent; no point is represented on this map.",
+    Shrine:
+      "A generic category label; the particular shrine is not identified, so a coordinate cannot be assigned.",
+    "Lake Saiko–Kawaguchiko bicycle route":
+      "A route-level recording context, not a single point; the source does not provide an exact recording coordinate.",
+    "Lake Saiko–Kawaguchiko shrine route":
+      "A route-level context with an unnamed shrine; the source does not provide a verifiable shrine location or coordinate.",
+  });
+
   const PLACES = {
     "Mount Fuji": "Mountain and surrounding landscape records",
     Aokigahara: "Forest walks, photographs and the Aokigahara pentalogy",
@@ -382,27 +403,6 @@
     "Japan / 2026 expedition":
       "Material whose precise location is not recorded",
   };
-  // Broad areas, route contexts and unnamed places are indexed without invented
-  // coordinates. The validator requires a specific reason for every unmapped name.
-  const NON_POINT_RATIONALES = Object.freeze({
-    "Demachiyanagi–Sanjo–Otsu transit corridor":
-      "A regional transit corridor; the archive does not identify one exact camera station or point along it.",
-    "Japan / 2026 expedition":
-      "A whole-expedition grouping rather than one geographic location.",
-    "Kyoto–Osaka corridor":
-      "A regional travel corridor; the exact venue or camera point is not identified.",
-    Moscow:
-      "Departure context outside the Japan-centred map extent; no point is represented on this map.",
-    Sheremetyevo:
-      "Airport departure context outside the Japan-centred map extent; no point is represented on this map.",
-    Shrine:
-      "A generic category label; the particular shrine is not identified, so a coordinate cannot be assigned.",
-    "Lake Saiko–Kawaguchiko bicycle route":
-      "A route-level recording context, not a single point; the source does not provide an exact recording coordinate.",
-    "Lake Saiko–Kawaguchiko shrine route":
-      "A route-level context with an unnamed shrine; the source does not provide a verifiable shrine location or coordinate.",
-  });
-
   function locations(item) {
     const existing = Array.isArray(item?.metadata?.locations)
       ? item.metadata.locations
