@@ -300,6 +300,60 @@ function renderHotspots(display) {
     .join("");
 }
 
+function threeMarksMechanismState(data) {
+  const inventory = data.inventory || [];
+  const hasSlip = inventory.some((item) => item.id === "obj-carbon-slip");
+  return {
+    slip: !hasSlip
+      ? "NOT RETRIEVED"
+      : data.flags?.["carbon-slip-seated"]
+        ? "SEATED"
+        : "IN POCKET / UNSEATED",
+    plate: (data.inspectedHotspotIds || []).includes("relay-plate")
+      ? "MARKS INSPECTED"
+      : "NOT INSPECTED",
+    pipe: (data.heardHotspotIds || []).includes("return-pipe")
+      ? "3 PULSES / PAUSE"
+      : "NOT READ",
+    relay: data.flags?.["cooling-relay-on"] ? "VIBRATING" : "IDLE",
+  };
+}
+
+function renderMechanismState(data) {
+  if (data.machineDisplay?.sceneId !== "machine-interior") return "";
+  const state = threeMarksMechanismState(data);
+  const rows = [
+    ["SLIP", state.slip],
+    ["PLATE", state.plate],
+    ["PIPE", state.pipe],
+    ["RELAY", state.relay],
+  ];
+  return (
+    '<section class="crt-game-mechanism-state" aria-label="Return Channel mechanism state">' +
+    rows.map(([label, value]) =>
+      '<div class="crt-game-mechanism-item"><span class="crt-game-mechanism-label">' +
+      escapeHTML(label) +
+      '</span><span class="crt-game-mechanism-value">' +
+      escapeHTML(value) +
+      "</span></div>",
+    ).join("") +
+    "</section>"
+  );
+}
+
+function threeMarksGuidance(data) {
+  const state = threeMarksMechanismState(data);
+  const missing = [];
+  if (state.slip === "NOT RETRIEVED") missing.push("retrieve the Carbon Slip with MEMORY / PICK UP");
+  else if (state.slip !== "SEATED") missing.push("seat the Carbon Slip in the slot");
+  if (state.plate !== "MARKS INSPECTED") missing.push("inspect the relay plate");
+  if (state.pipe !== "3 PULSES / PAUSE") missing.push("read the pipe's written three-pulse / pause clue with LISTEN");
+  if (state.relay !== "VIBRATING") missing.push("operate the cooling relay until it is vibrating");
+  return missing.length
+    ? "COMPARISON INCOMPLETE / " + missing.join(" · ") + "."
+    : "THE MECHANISM STATE CHANGED / CHECK THE RELAY AND COMPARE AGAIN.";
+}
+
 function questSummary(snapshotValue) {
   const quest = (snapshotValue.quests || []).find(
     (item) => item.id === "quest-three-marks",
@@ -307,7 +361,12 @@ function questSummary(snapshotValue) {
   if (!quest) return "NO ACTIVE DISCOVERY";
   const status = quest.progress?.status;
   if (status === "complete") return "THREE MARKS / RECORDED";
-  if (status === "ready") return "THREE MARKS / READY TO COMPARE";
+  if (status === "ready") {
+    const mechanism = threeMarksMechanismState(snapshotValue);
+    if (mechanism.slip !== "SEATED" || mechanism.relay !== "VIBRATING")
+      return "THREE MARKS / MECHANISM CHANGED";
+    return "THREE MARKS / READY TO COMPARE";
+  }
   if (status === "locked") return "OPTIONAL DISCOVERY / NOT YET OPEN";
   return "OPTIONAL DISCOVERY / IN PROGRESS";
 }
@@ -348,6 +407,7 @@ function renderScene() {
     "</span>" +
     renderHotspots(display) +
     "</section>" +
+    renderMechanismState(data) +
     '<div class="crt-game-status"><span>' +
     escapeHTML(questSummary(data)) +
     "</span><span>POCKET " +
@@ -758,10 +818,12 @@ function performHotspot(spotId) {
   const result = engine.performAction(spotId);
   if (!result.accepted) {
     notice =
-      result.reason === "quest-conditions-not-met"
-        ? spot.incompleteText || "THE THREE-MARK COMPARISON IS NOT READY YET."
-        : spot.missingObjectText ||
-          "ACTION NOT COMPLETED. CHECK THE OBJECT OR SCENE.";
+      result.reason === "quest-conditions-not-met" && spot.id === "three-cut-marks"
+        ? threeMarksGuidance(data)
+        : result.reason === "quest-conditions-not-met"
+          ? spot.incompleteText || "THE THREE-MARK COMPARISON IS NOT READY YET."
+          : spot.missingObjectText ||
+            "ACTION NOT COMPLETED. CHECK THE OBJECT OR SCENE.";
     renderGame();
     window.JIHANKI_BOOT_STATUS?.signal("gameHint");
     return;

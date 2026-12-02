@@ -507,3 +507,17 @@ test("the active cabinet host exposes visitor impressions through the physical b
     restore.reverse().forEach((undo) => undo());
   }
 });
+
+
+test("the CRT exposes current Three Marks mechanism state and explicit missing-step feedback", async () => {
+  const host = await readProjectFile("js/game/cabinet-host.mjs");
+  assert.match(host, /function renderMechanismState\(data\)/);
+  assert.match(host, /SLIP/);
+  assert.match(host, /MARKS INSPECTED/);
+  assert.match(host, /3 PULSES \/ PAUSE/);
+  assert.match(host, /VIBRATING/);
+  assert.match(host, /function threeMarksGuidance\(data\)/);
+  assert.match(host, /seat the Carbon Slip in the slot/);
+  assert.match(host, /operate the cooling relay until it is vibrating/);
+  assert.match(host, /actual audio playback is optional/i);
+});

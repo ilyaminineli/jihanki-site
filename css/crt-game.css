@@ -950,3 +950,32 @@
 /* Pocket list actions stay attached to the object they describe. */
 #screen-content .crt-game-pocket-item { display: grid; gap: 7px; }
 #screen-content .crt-game-pocket-examine { justify-self: start; min-width: 116px; min-height: 34px; }
+
+
+/* Return Channel causal mechanism readout; labels are explicit, not colour-only. */
+#screen-content .crt-game-mechanism-state {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 8px;
+  margin: 4px 0;
+  padding: 5px 7px;
+  border: 1px solid var(--jhk-color-gray-255-a-2200);
+  background: var(--jhk-color-gray-0-a-3000);
+}
+#screen-content .crt-game-mechanism-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 7px;
+  min-width: 0;
+}
+#screen-content .crt-game-mechanism-label {
+  color: var(--jhk-color-gray-170);
+  font: 7px/1.35 var(--jhk-font-mono);
+  letter-spacing: 0.08em;
+}
+#screen-content .crt-game-mechanism-value {
+  color: var(--jhk-color-gray-238);
+  font: 7px/1.35 var(--jhk-font-reading);
+  overflow-wrap: anywhere;
+}

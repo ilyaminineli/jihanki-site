@@ -77,10 +77,18 @@ if (
   "fictional"
 )
   errors.push("machine-interior must be explicitly fictional");
-if (world.quests?.[0]?.completionConditions?.length !== 3)
-  errors.push(
-    "the optional discovery must retain exactly three deterministic conditions",
-  );
+const threeMarks = world.quests?.find((quest) => quest.id === "quest-three-marks");
+const requiredThreeMarksConditions = [
+  (condition) => condition.type === "object-collected" && condition.objectId === "obj-carbon-slip",
+  (condition) => condition.type === "spot-inspected" && condition.spotId === "relay-plate",
+  (condition) => condition.type === "sound-heard" && condition.spotId === "return-pipe",
+  (condition) => condition.type === "flag-set" && condition.flag === "carbon-slip-seated",
+  (condition) => condition.type === "flag-set" && condition.flag === "cooling-relay-on",
+];
+if (!threeMarks || threeMarks.completionConditions?.length !== requiredThreeMarksConditions.length ||
+    !requiredThreeMarksConditions.every((matches) => threeMarks.completionConditions.some(matches))) {
+  errors.push("The Three Marks investigation must require pickup, relay inspection, the written pipe clue, seated slip and an active cooling relay.");
+}
 
 if (errors.length) {
   console.error("JIHANKI game validation failed:");

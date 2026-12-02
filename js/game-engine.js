@@ -894,15 +894,25 @@
             result: { alreadyCompleted: true },
           };
         }
-        if (progress?.status !== "ready")
+        const completionConditions = conditionList(quest.completionConditions);
+        if (
+          progress?.status !== "ready" ||
+          !conditionApi.evaluateConditions(completionConditions, state)
+        ) {
           return failure("quest-conditions-not-met");
+        }
         return commit(
           "quest-comparison-confirmed",
           { questId: quest.id, actionId: canonicalActionId },
           (next, events) => {
             const nextProgress = next.questProgress[quest.id];
-            if (!nextProgress || nextProgress.status !== "ready")
+            if (
+              !nextProgress ||
+              nextProgress.status !== "ready" ||
+              !conditionApi.evaluateConditions(completionConditions, next)
+            ) {
               return { accepted: false, reason: "quest-conditions-not-met" };
+            }
             nextProgress.completedStageIds = questStages(quest).map(
               (stage) => stage.id,
             );

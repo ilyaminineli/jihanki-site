@@ -4,7 +4,9 @@
   "title": "Cabinet Forecourt — CRT Trace",
   "description": "An optional fictional machine-world trace reached through the canonical PHOTO archive and rendered entirely inside the original JIHANKI CRT. The physical cabinet remains the persistent world and interface.",
   "startingSceneId": "cabinet-forecourt",
-  "archiveRecordIds": ["photo-02"],
+  "archiveRecordIds": [
+    "photo-02"
+  ],
   "audio": {
     "ambient": "media/sound/jihanki-sfx/jihanki-music-loop.opus",
     "description": "Use only the original window.JIHANKI_AUDIO owner and shared mute preference. Ambient sound is optional and never carries an essential clue."
@@ -20,7 +22,9 @@
       "description": "The display shows a vending machine beneath a roadside shelter. Its CRT is on, but there is no clear instruction on the screen.",
       "orientation": "PHOTO opens canonical photo-02; FOLLOW RETURN TRACE enters or resumes this CRT view. Physical HOME exits to ordinary JIHANKI home without clearing the game save; BACK TO TRACE restores the saved game view after archive browsing.",
       "entryConditions": [],
-      "exits": ["machine-interior"],
+      "exits": [
+        "machine-interior"
+      ],
       "spots": [
         {
           "id": "cabinet-face",
@@ -97,7 +101,9 @@
       "description": "A small service diagram shows a relay plate, a return pipe and a paper slot. Three marks are stamped beside the relay.",
       "orientation": "BACK TO TRACE restores this view after archive browsing; MEMORY / PICK UP opens the game Pocket. Physical HOME exits to ordinary JIHANKI home without clearing the game save; use the channel-return hotspot to return to Forecourt.",
       "entryConditions": [],
-      "exits": ["cabinet-forecourt"],
+      "exits": [
+        "cabinet-forecourt"
+      ],
       "spots": [
         {
           "id": "relay-plate",
@@ -130,15 +136,15 @@
             "y": 74
           },
           "flagOnUse": "carbon-slip-seated",
-          "response": "The slip rests beside the relay plate. Its three cuts line up with the marks."
+          "response": "The paper's three cuts settle over the relay's three marks. The slip is held in place for the comparison."
         },
         {
           "id": "cooling-switch",
           "label": "Operate the cooling relay",
           "action": "operate",
           "flagId": "cooling-relay-on",
-          "onText": "The relay starts to vibrate steadily.",
-          "offText": "The vibration stops; the relay returns to idle.",
+          "onText": "A steady vibration runs through the relay. Its three positions can now be compared with the pipe's written pulse pattern.",
+          "offText": "The vibration stops and the relay returns to idle. The mechanism is no longer ready for comparison.",
           "position": {
             "x": 86,
             "y": 73
@@ -149,7 +155,7 @@
           "label": "Compare the three marks",
           "action": "compare",
           "questId": "quest-three-marks",
-          "incompleteText": "To compare the marks, retrieve the Carbon Slip, inspect the relay plate and select LISTEN at the return pipe. Seating the slip in the slot and operating the cooling relay are optional.",
+          "incompleteText": "The comparison needs the Carbon Slip seated, the relay plate inspected, the pipe pattern read, and the cooling relay vibrating. Retrieve the slip with MEMORY / PICK UP at the Forecourt, then return here. LISTEN records the written three-pulse / pause clue; actual audio playback is optional.",
           "position": {
             "x": 49,
             "y": 53
@@ -190,8 +196,12 @@
       "sourceRecordIds": [],
       "stackable": false,
       "persistent": true,
-      "useTargets": ["slip-slot"],
-      "availableSceneIds": ["cabinet-forecourt"]
+      "useTargets": [
+        "slip-slot"
+      ],
+      "availableSceneIds": [
+        "cabinet-forecourt"
+      ]
     },
     {
       "id": "obj-return-rubbing",
@@ -210,7 +220,7 @@
     {
       "id": "quest-three-marks",
       "title": "The Three Marks",
-      "summary": "Compare the three marks on the relay plate with the pulses from the return pipe.",
+      "summary": "Seat the Carbon Slip over the three relay marks, read the return-pipe's three-pulse / pause pattern, and compare while the cooling relay is vibrating.",
       "status": "approved",
       "visibility": "discoverable",
       "truthLayer": "fictional",
@@ -232,9 +242,17 @@
         {
           "type": "sound-heard",
           "spotId": "return-pipe"
+        },
+        {
+          "type": "flag-set",
+          "flag": "carbon-slip-seated"
+        },
+        {
+          "type": "flag-set",
+          "flag": "cooling-relay-on"
         }
       ],
-      "completionText": "The three marks match the three pulses. A rubbing of their alignment is added to the Field Notebook.",
+      "completionText": "With the Carbon Slip seated and the relay vibrating, the three cuts align with the marks and the pipe's written sequence. A rubbing of their alignment is added to the Field Notebook.",
       "rewards": [
         {
           "type": "add-object",
@@ -246,7 +264,7 @@
         }
       ],
       "sourceRecordIds": [],
-      "notes": "Optional and fictional. The three deterministic conditions are retrieving the Carbon Slip through the physical MEMORY / PICK UP control, inspecting the relay plate and selecting LISTEN at the return pipe. The sound-heard condition records the accepted Listen interaction, not successful playback; the written response carries the clue. Seating the slip in the slot and operating the cooling relay are optional. The game object, reward and discovery note remain in game-local state and do not alter credits, stock, purchase receipts, archive records or archive collections.",
+      "notes": "Optional and fictional. The five deterministic comparison conditions are retrieving the Carbon Slip through the physical MEMORY / PICK UP control, inspecting the relay plate, selecting LISTEN to read the return-pipe's written three-pulse / pause pattern, seating the slip in the slot, and having the cooling relay in its active vibrating state at the moment of comparison. Selecting LISTEN records the interaction, not successful audio playback; written and visual feedback are authoritative. The comparison must re-check the live relay state when activated, because switching the relay off after becoming ready invalidates the comparison until it is turned on again. Waiting is optional and has no progression role. The game object, reward and discovery note remain in game-local state and do not alter credits, stock, purchase receipts, archive records or archive collections.",
       "optional": true
     }
   ]

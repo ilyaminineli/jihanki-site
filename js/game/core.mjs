@@ -403,7 +403,9 @@ function conditionMet(state, condition) {
     case "archive-record-viewed":
       return state.viewedArchiveRecordIds.includes(condition.recordId);
     case "flag-set":
-      return state.flags[condition.flag] === true;
+      return Object.prototype.hasOwnProperty.call(condition, "value")
+        ? state.flags[condition.flag] === condition.value
+        : state.flags[condition.flag] === true;
     default:
       return false;
   }
