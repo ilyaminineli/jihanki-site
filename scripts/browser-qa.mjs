@@ -245,7 +245,7 @@ async function runViewport(browser, spec) {
   });
 
   // Exercise the actual photo slot and the physical HOME control.
-  await page.locator("#photo").click();
+  await activate(page.locator("#photo"));
   await page.waitForFunction(
     () => window.JIHANKI_MACHINE?.getState?.().activeCategory === "photo",
     null,
@@ -309,6 +309,71 @@ async function runViewport(browser, spec) {
     fail(spec.name + ": action controls are missing accessible names: " + forecourt.missingNames.join(", "));
   const forecourtMetrics = await inspectOverflow(page, spec.name + " Cabinet Forecourt");
   const forecourtAxe = await scanAxe(page, spec.name + " Cabinet Forecourt");
+  const reducedMotion = await page.evaluate(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const control = document.querySelector(".game-action-button");
+    const duration = control ? getComputedStyle(control).transitionDuration : "";
+    return { preference, actionButtonTransitionDuration: duration };
+  });
+  if (!reducedMotion.preference)
+    fail(spec.name + ": browser context did not honour prefers-reduced-motion: reduce.");
+  if (
+    reducedMotion.actionButtonTransitionDuration &&
+    reducedMotion.actionButtonTransitionDuration
+      .split(",")
+      .some((value) => Number.parseFloat(value) > 0)
+  )
+    fail(spec.name + ": game-action controls retain a non-zero transition under reduced motion.");
+
+  const actionBankTargets = await page.locator("#game-action-buttons button[data-game-control]").evaluateAll((buttons) =>
+    buttons.map((button) => {
+      const rect = button.getBoundingClientRect();
+      return {
+        id: button.id,
+        width: Number(rect.width.toFixed(2)),
+        height: Number(rect.height.toFixed(2)),
+      };
+    }),
+  );
+  for (const target of actionBankTargets) {
+    if (target.width < 24 || target.height < 24)
+      fail(
+        spec.name + ": " + target.id + " touch/focus target is below 24 CSS px (" +
+        target.width + "×" + target.height + ").",
+      );
+  }
+
+  let actionBankKeyboard = { tested: false, reason: "mobile/touch viewport" };
+  if (!spec.mobile) {
+    const firstAction = page.locator("#game-action-1");
+    await firstAction.focus();
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Tab");
+    const tabSequence = [];
+    for (let index = 1; index <= 8; index += 1) {
+      if (index > 1) await page.keyboard.press("Tab");
+      const focused = await page.evaluate(() => ({
+        id: document.activeElement?.id || "",
+        visible: Boolean(document.activeElement?.getClientRects().length),
+        focusVisible: Boolean(document.activeElement?.matches(":focus-visible")),
+        outlineStyle: getComputedStyle(document.activeElement).outlineStyle,
+        outlineWidth: getComputedStyle(document.activeElement).outlineWidth,
+      }));
+      tabSequence.push(focused);
+      const expectedId = "game-action-" + index;
+      if (focused.id !== expectedId)
+        fail(
+          spec.name + ": game-action Tab order expected " + expectedId +
+          " but focused " + (focused.id || "(no id)") + ".",
+        );
+      if (!focused.visible)
+        fail(spec.name + ": " + expectedId + " is not visibly rendered when focused.");
+      if (!focused.focusVisible || focused.outlineStyle === "none" || focused.outlineWidth === "0px")
+        fail(spec.name + ": " + expectedId + " has no visible keyboard focus indicator.");
+    }
+    actionBankKeyboard = { tested: true, tabSequence };
+  }
+
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-game-forecourt.png"),
     fullPage: true,
@@ -357,7 +422,12 @@ async function runViewport(browser, spec) {
     fail(spec.name + ": closing Pocket details did not return focus to its initiating control.");
 
   // The fourth round control crosses into Return Channel without leaving the cabinet.
-  await activate(page.locator("#game-action-4"));
+  if (spec.mobile) {
+    await activate(page.locator("#game-action-4"));
+  } else {
+    await page.locator("#game-action-4").focus();
+    await page.keyboard.press("Enter");
+  }
   await page.waitForFunction(
     () => /RETURN CHANNEL/i.test(document.getElementById("screen-content")?.innerText || ""),
     null,
@@ -389,8 +459,13 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 10000 },
   );
-  if (!(await page.locator("#game-action-buttons").evaluate((element) => element.hidden)))
-    fail(spec.name + ": the game-action bank remained visible after physical HOME.");
+  const inactiveActionBank = await page.locator("#game-action-buttons").evaluate((element) => ({
+    hidden: element.hidden,
+    ariaHidden: element.getAttribute("aria-hidden"),
+    allDisabled: [...element.querySelectorAll("button[data-game-control]")].every((button) => button.disabled),
+  }));
+  if (!inactiveActionBank.hidden || inactiveActionBank.ariaHidden !== "true" || !inactiveActionBank.allDisabled)
+    fail(spec.name + ": the game-action bank was not fully hidden, aria-hidden and disabled after physical HOME.");
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.locator("#machine-image").waitFor({ state: "visible", timeout: 15000 });
   await page.waitForFunction(
@@ -508,6 +583,10 @@ async function runViewport(browser, spec) {
     forecourt,
     forecourtMetrics,
     forecourtAxe,
+    reducedMotion,
+    actionBankTargets,
+    actionBankKeyboard,
+    inactiveActionBank,
     pocketAxe,
     pocketDialogAxe,
     pocketFocusReturned,
