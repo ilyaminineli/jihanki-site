@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /* Generate or validate the cabinet's offline dependency manifest. */
+import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -65,24 +66,37 @@ const fnv = (list) => {
   for (let i = 0; i < input.length; i++) { h ^= input.charCodeAt(i); h = Math.imul(h, 16777619); }
   return "v-" + (h >>> 0).toString(16).padStart(8, "0");
 };
+
+// Fingerprint each dependency's Git blob identity, not merely its path.
+// Text assets are normalised to LF so Windows and Linux checkouts agree.
+async function versionFor(urls) {
+  const digests = [];
+  for (const url of urls) {
+    if (url === "./") continue;
+    const relative = url.slice(2);
+    const bytes = await readFile(path.join(root, relative));
+    const normalized = /\.(?:html|mjs|js|css|md|json|txt|svg|xml|webmanifest)$/i.test(relative)
+      ? Buffer.from(bytes.toString("utf8").replace(/\r\n/g, "\n"), "utf8")
+      : bytes;
+    const header = Buffer.from("blob " + normalized.length + "\0", "utf8");
+    const blobSha = createHash("sha1").update(header).update(normalized).digest("hex");
+    digests.push(url + ":" + blobSha);
+  }
+  return fnv(digests);
+}
+
 const expectedUrls = ["./", ...[...required].filter((p) => p !== "./").sort()];
-const expectedVersion = fnv([...required].sort());
+const expectedVersion = await versionFor(expectedUrls);
 const stale = JSON.stringify(urls) !== JSON.stringify(expectedUrls) || versionMatch?.[1] !== expectedVersion;
 for (const p of urls) {
   if (p === "./") continue;
   if (!existsSync(path.join(root, p.slice(2)))) throw new Error("Shell manifest points to missing file: " + p);
 }
 if (process.argv.includes("--write")) {
-  const sorted = [...required].sort();
-  const fnv = (list) => {
-    let h = 2166136261;
-    const input = JSON.stringify(list);
-    for (let i = 0; i < input.length; i++) { h ^= input.charCodeAt(i); h = Math.imul(h, 16777619); }
-    return "v-" + (h >>> 0).toString(16).padStart(8, "0");
-  };
+  const sorted = expectedUrls;
   const outputText = "/* Generated from index.html and local CSS/audio dependencies. */\n" +
-    "self.JIHANKI_SHELL_VERSION = " + JSON.stringify(fnv(sorted)) + ";\n" +
-    "self.JIHANKI_SHELL = Object.freeze(" + JSON.stringify(["./", ...sorted.filter((p) => p !== "./")], null, 2) + ");\n";
+    "self.JIHANKI_SHELL_VERSION = " + JSON.stringify(expectedVersion) + ";\n" +
+    "self.JIHANKI_SHELL = Object.freeze(" + JSON.stringify(sorted, null, 2) + ");\n";
   await writeFile(output, outputText);
   console.log("Wrote sw-shell.js (" + sorted.length + " dependencies).");
 } else if (missing.length || stale || !versionMatch || !match) {

@@ -527,7 +527,7 @@ test("the CRT exposes current Three Marks mechanism state and explicit missing-s
   assert.match(host, /operate the cooling relay until it is vibrating/);
   assert.match(
     world.quests.find((quest) => quest.id === "quest-three-marks").notes,
-    /Listen interaction, not successful audio playback/i,
+    /LISTEN records the interaction, not successful audio playback/i,
   );
 });
 
