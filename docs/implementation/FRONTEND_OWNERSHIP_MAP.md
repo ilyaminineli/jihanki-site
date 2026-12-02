@@ -88,6 +88,8 @@ The relationship definitions have also been separated by theme while the public 
 - `sw.js` owns install/activate/fetch policy and runtime eviction.
 - `sw-shell.js` is generated output, not a hand-maintained source list.
 - `scripts/build-service-worker-shell.mjs` discovers local entry-point, script, stylesheet, CSS URL and designated core data dependencies. Run it with `--write` after adding or removing a shell dependency; run `--check` in CI.
+- The shell version fingerprints the Git blob identity of every dependency (with text line endings normalised), not just the asset path. An edit to a referenced file therefore creates a new shell namespace without manually bumping a version.
+- Both shell and runtime cache names use the same fingerprint. A new release retires stale runtime media entries as well as stale shell assets. Cache Storage cleanup must remain isolated from browser-local game saves.
 - Runtime cache policy must have explicit per-kind asset limits, maximum entry count and total byte budget. Unknown-size assets should not enter a bounded cache.
 - Video streaming and HTTP Range requests remain network-handled, not cached as ordinary whole-file responses.
 - The offline shell must contain the existing cabinet, not a second game page.

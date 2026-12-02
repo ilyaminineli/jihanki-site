@@ -1,7 +1,7 @@
 /* JIHANKI offline shell and bounded runtime media cache. */
 importScripts("./sw-shell.js");
 const SHELL_CACHE = "jihanki-shell-" + self.JIHANKI_SHELL_VERSION;
-const RUNTIME_CACHE = "jihanki-runtime-v1";
+const RUNTIME_CACHE = "jihanki-runtime-" + self.JIHANKI_SHELL_VERSION;
 const MAX_RUNTIME_CACHE_ENTRIES = 40;
 const MAX_RUNTIME_CACHE_BYTES = 48 * 1024 * 1024;
 const CACHE_SIZE_HEADER = "X-Jihanki-Cache-Size";

@@ -131,7 +131,20 @@ Do not build:
 
 The next work should make the existing small world consequential before making it larger.
 
-## 10. Acceptance and risks
+## 10. Current implementation status — 2 December 2026
+
+The following code slices are now present on `game-design`:
+
+- Pocket details open one selected object at a time and expose its truth layer, close inspection text, known use targets and linked source records.
+- The existing machine dialog receives its accessible name from its visible heading; Pocket truth-layer contrast has been raised.
+- Relationship definitions are separated into record, place and trail data files while the existing public relationship API is retained.
+- The offline shell manifest is generated from local entry-point dependencies, checked in CI and fingerprinted by dependency content. Runtime cache entries have explicit asset limits, count/byte budgets and release-scoped namespaces.
+- The responsive artboard scaler has been extracted from `machine.js`; game dialog content has a distinct stylesheet owner.
+- Three Marks now requires pickup, relay inspection, reading the pipe pattern, seating the slip and the cooling relay being active at comparison time. The live engine rechecks that relay state, and the CRT shows a text-first mechanism readout plus missing-step guidance.
+
+**Verification boundary:** code and test changes are committed, but a fresh GitHub Actions run and real browser/physical-device QA have not yet reported against the current branch HEAD. Do not mark visual, assistive-technology or unfamiliar-player acceptance as passed until that evidence exists. The round-button grammar remains a preferred design proposal pending real cabinet testing. The remaining `machine.js` extraction stages are documented but not yet performed.
+
+## 11. Acceptance and risks
 
 ### Unfamiliar-player test
 
@@ -162,7 +175,7 @@ Quest completion alone is not success. The visitor should feel that they discove
 | Archive relationship is inferred without evidence | Verify source records and label interpretive associations explicitly |
 | Architecture expands faster than gameplay | Freeze new systems until the first slice passes unfamiliar-player testing |
 
-## 11. Implementation order
+## 12. Implementation order
 
 1. Finish the Pocket/dialog and front-end ownership improvements already started.
 2. Rework Three Marks as a causal mechanism interaction; add focused engine/state tests.

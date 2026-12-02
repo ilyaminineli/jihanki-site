@@ -80,6 +80,11 @@ if (shellArray) {
 }
 requireText(serviceWorker, /importScripts\\(["']\\.\\/sw-shell\\.js["']\\)/,
   "Service worker must import its generated dependency manifest.");
+requireText(
+  serviceWorker,
+  /const RUNTIME_CACHE = ["']jihanki-runtime-["'] \\+ self\\.JIHANKI_SHELL_VERSION/,
+  "Runtime cache namespace must follow the same content fingerprint as the shell.",
+);
 requireText(serviceWorker, /MAX_RUNTIME_CACHE_ENTRIES\\s*=\\s*40/,
   "Runtime cache must have an explicit entry bound.");
 requireText(serviceWorker, /MAX_RUNTIME_CACHE_BYTES\\s*=\\s*48\\s*\\*\\s*1024\\s*\\*\\s*1024/,

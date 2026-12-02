@@ -22,6 +22,14 @@ The detailed owner-supplied review is now represented as two authoritative repos
 
 Implementation slices already committed on `game-design` improve per-object Pocket inspection and accessible dialog naming, separate relationship definitions by theme, and generate/check the offline shell with bounded runtime caching. These changes do not make the full gameplay rewrite or physical accessibility QA complete.
 
+### Latest implementation checkpoint — 2 December 2026
+
+The P0 Three Marks change is now present in authored world data and both the classic runtime engine and the test-oriented ES-module core: the Carbon Slip must be collected and seated, the relay plate inspected, the written pipe pattern acknowledged, and the cooling relay actively vibrating when comparison occurs. The classic engine rechecks that live relay state at comparison time, preventing a player from switching the relay off after becoming ready and still completing the investigation. The CRT exposes the current state of the mechanism and contextual missing-step guidance.
+
+The offline shell version now fingerprints the Git blob identity of every cached dependency. Both shell and runtime cache namespaces follow that fingerprint, while the runtime cache remains bounded. This avoids manual version bumps for ordinary changes to existing shell files.
+
+These are implementation changes, not evidence that the experience has passed browser, assistive-technology, physical cabinet or unfamiliar-player acceptance. CI and real-device evidence remain required at one exact candidate SHA.
+
 ## Binding constraints to preserve
 
 - The eight tall selectors remain VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF.
