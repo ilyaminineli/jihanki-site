@@ -458,6 +458,8 @@
       '<button type="button" class="home-audio" data-home-action="audio" data-muted="' +
       soundMuted +
       '" aria-label="' +
+      soundLabel +
+      " — " +
       (soundMuted ? "Enable" : "Mute") +
       ' background ambience and vending-machine sounds" aria-pressed="' +
       !soundMuted +

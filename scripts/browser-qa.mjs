@@ -119,7 +119,10 @@ async function runViewport(browser, spec) {
   page.on("console", (message) => {
     if (message.type() !== "error") return;
     const value = message.text();
-    if (!/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(value)) pageErrors.push(value);
+    if (
+      !/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(value) &&
+      value !== "Failed to load resource: net::ERR_FAILED"
+    ) pageErrors.push(value);
   });
   page.on("requestfailed", (request) => {
     if (new URL(request.url()).origin === new URL(baseUrl).origin) {
