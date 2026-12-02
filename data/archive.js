@@ -3484,7 +3484,6 @@ const ARCHIVE = {
       group: "Unplaced landscape photographs",
       file: "media/photo/photos_from_japan/addition_5/addition_5 (20).jpg",
       description: "A road bridge and mountain view. The bridge does not match the Lake Saiko area; the photograph may belong to another journey, possibly the route toward Kyoto. The exact locality is not identified.",
-        "A road bridge and mountain view. Julia doubts that this photograph was taken near Lake Saiko and does not remember crossing a similar bridge by the lakes; she suggests it may belong to another journey, perhaps the route toward Kyoto. The location and date within the trip sequence remain unconfirmed.",
     },
     {
       id: "photo-223",
