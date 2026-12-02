@@ -573,19 +573,15 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.match(notebook, /never uploaded or added to canonical Notes/i);
   assert.match(notebook, /data-game-notebook-return/);
   assert.match(notebookDialog, /function renderNotebookHistoryDialog/);
-  assert.match(
-    notebookDialog,
-    /GAME-LOCAL DISCOVERIES AND INTERPRETIVE ENTRIES/,
-  );
   assert.match(notebookDialog, /notebookEntries/);
   assert.match(
     notebookDialog,
-    /GAME-LOCAL DISCOVERIES AND INTERPRETIVE ENTRIES/,
+    /This notebook stores discoveries from the game and notes you add here/i,
   );
   assert.match(
     notebookDialog,
-    /NOT CANONICAL ARCHIVE NOTES OR RECEIPTS|KEPT IN THIS GAME SAVE/i,
-    "the full history dialog must distinguish game-local entries from canonical archive notes and receipts",
+    /It does not change archive records or receipts/i,
+    "the full history dialog must distinguish game-local entries from canonical archive records and receipts",
   );
 
   // Save scope, export, import and reset are in the same machine-owned dialog.
