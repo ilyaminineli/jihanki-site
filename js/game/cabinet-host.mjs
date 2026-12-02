@@ -623,7 +623,7 @@ function resetGameSave() {
     return;
   }
   notice =
-    "GAME SAVE RESET. THE CANONICAL ARCHIVE AND MACHINE TRANSACTIONS ARE UNCHANGED.";
+    "GAME SAVE RESET. YOUR COLLECTION, RECEIPTS AND CREDITS ARE UNCHANGED.";
   window.JIHANKI_BOOT_STATUS?.signal("gameSave", { operation: "RESET" });
   refreshSaveToolsPanelAndFocus();
   announce(notice);
@@ -712,10 +712,7 @@ function ensureMachineGameView() {
   const result = window.JIHANKI_MACHINE?.enterGameMode?.();
   if (!result?.accepted) {
     announce(
-      "THE MACHINE CANNOT ENTER GAME MODE / " +
-        String(
-          result?.reason || "MACHINE TRANSITION UNAVAILABLE",
-        ).toUpperCase(),
+      "THE RETURN CHANNEL IS UNAVAILABLE RIGHT NOW.",
     );
     return false;
   }
@@ -727,10 +724,7 @@ function enterGameMode() {
   const result = window.JIHANKI_MACHINE?.enterGameMode?.();
   if (!result?.accepted) {
     announce(
-      "FOLLOW RETURN TRACE UNAVAILABLE / " +
-        String(
-          result?.reason || "MACHINE TRANSITION UNAVAILABLE",
-        ).toUpperCase(),
+      "THE RETURN CHANNEL COULD NOT BE OPENED. TRY AGAIN FROM THE PHOTO RECORD.",
     );
     return false;
   }
@@ -738,7 +732,7 @@ function enterGameMode() {
   notebookReturnMarkup = null;
   notebookReturnPanel = null;
   notice =
-    "FOLLOW RETURN TRACE / THE DISPLAY CHANGES INSIDE THE ORIGINAL JIHANKI CABINET.";
+    "RETURN CHANNEL / OPEN.";
   renderGame();
   return true;
 }
@@ -768,7 +762,7 @@ function performHotspot(spotId) {
   if (!spot) return;
   if (spot.id === "pickup-tray") {
     announce(
-      "A CARBON SLIP IS WAITING AT THE PHYSICAL PICKUP SHUTTER. PRESS MEMORY / PICK UP ON THE CABINET TO RETRIEVE IT.",
+      "A PAPER SLIP IS WAITING AT PICKUP. PRESS MEMORY / PICK UP TO RETRIEVE IT.",
     );
     window.JIHANKI_BOOT_STATUS?.signal("gameHint");
     pickupButton?.focus();
@@ -779,10 +773,9 @@ function performHotspot(spotId) {
     notice =
       result.reason === "quest-conditions-not-met"
         ? spot.incompleteText ||
-          "THE COMPARISON IS NOT READY. INSPECT THE RELAY, RETRIEVE THE SLIP AND SELECT LISTEN AT THE RETURN PIPE."
+          "THE THREE-MARK COMPARISON IS NOT READY YET."
         : spot.missingObjectText ||
-          "ACTION NOT ACCEPTED / " +
-            String(result.reason || "UNKNOWN").toUpperCase();
+          "ACTION NOT COMPLETED. CHECK THE OBJECT OR SCENE.";
     renderGame();
     window.JIHANKI_BOOT_STATUS?.signal("gameHint");
     return;
@@ -791,7 +784,7 @@ function performHotspot(spotId) {
     const record = recordById(spot.archiveRecordId || result.result?.recordId);
     if (record && window.JIHANKI_MACHINE?.openItem) {
       notice =
-        "OPENING CANONICAL ARCHIVE RECORD / " + String(record.id).toUpperCase();
+        "OPENING ARCHIVE RECORD / " + String(record.title || record.id).toUpperCase();
       window.JIHANKI_MACHINE.openItem(record);
       return;
     }
@@ -1154,7 +1147,7 @@ function exitGameModeFromHost(source) {
   }
   syncGameActionButtons();
   announce(
-    "GAME MODE CLOSED / RETURNED TO JIHANKI HOME. GAME PROGRESS IS PRESERVED.",
+    "GAME CLOSED / BACK AT JIHANKI HOME. PROGRESS SAVED.",
   );
   return true;
 }
@@ -1202,7 +1195,7 @@ if (pickupButton) {
         event.stopImmediatePropagation();
         if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.sfx("button");
         announce(
-          "THE CARBON SLIP IS ALREADY RETRIEVED. IT IS IN THE GAME POCKET; NO SECOND ITEM IS WAITING AT THE SHUTTER.",
+          "THE CARBON SLIP IS ALREADY IN YOUR POCKET.",
         );
         return;
       }
@@ -1225,8 +1218,7 @@ if (pickupButton) {
         renderGame();
       } else {
         notice =
-          "THE PICKUP COULD NOT BE COMPLETED / " +
-          String(result.reason || "ALREADY COLLECTED").toUpperCase();
+          "PICKUP NOT AVAILABLE. CHECK YOUR POCKET.";
         renderGame();
       }
     },
@@ -1277,8 +1269,7 @@ async function boot() {
     });
   } catch (error) {
     announce(
-      "MACHINE-WORLD ENGINE UNAVAILABLE / " +
-        String(error.message || error).toUpperCase(),
+      "THE RETURN CHANNEL COULD NOT BE OPENED. RETURN HOME AND TRY AGAIN.",
     );
   }
 }
