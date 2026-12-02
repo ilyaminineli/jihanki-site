@@ -1002,8 +1002,7 @@
         },
         {
           "id": "kadoya-shared-place",
-          "statement": "The exterior photograph, the old shop counter and Takismana's Performance fragment 02 are identified as the same shop.",
-          "status": "traveller-confirmed",
+          "statement": "The exterior photograph, the old shop counter and Takismana's Performance fragment 02 are all from Kadoya Shoten.",
           "recordIds": [
             "photo-183",
             "photo-29",
@@ -2373,12 +2372,12 @@
           ]
         },
         {
-          "id": "confirmed-visits-second-pass-correction",
-          "title": "Confirmed visits — second-pass correction",
+          "id": "visited-places",
+          "title": "Places visited",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Several places first appeared here as recommendations from Koba-san. **Iyashi no Sato** and **Fujisan Museum** were later visited and should appear in the Memory Map as visited places, not unfulfilled suggestions."
+              "text": "We later visited **Saiko Iyashi no Sato Nenba** and the **Fujisan Museum**. Both are part of the itinerary and belong on the Memory Map as visited places."
             },
             {
               "type": "paragraph",
@@ -2386,7 +2385,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Some places first appear as map pins or suggestions in the date-stamped material. The visit history here is kept separate from those suggestions; a map pin alone is not treated as proof of a visit."
+              "text": "The guide also contains map pins for additional places. These remain useful route references; a pin without a matching visit record does not add a stop to the itinerary."
             }
           ]
         },
@@ -2439,8 +2438,8 @@
           ]
         },
         {
-          "id": "map-pins-confirmed-named-stops",
-          "title": "Map-pin register — Confirmed named stops",
+          "id": "map-pins-named-stops",
+          "title": "Map-pin register — named stops",
           "blocks": [
             {
               "type": "paragraph",
@@ -2493,14 +2492,9 @@
         "photo-204",
         "eli-texture-aoki-bird-1",
         "eli-texture-aoki-birds-and-crickets",
-        "eli-texture-aoki-birds-and-crow",
-        "eli-texture-aoki-birds-and-people",
-        "eli-texture-aoki-birds-dialogue",
         "eli-texture-aoki-birds-intensive",
         "eli-texture-aoki-cricket",
-        "eli-texture-aoki-long-japanese-cricket",
-        "eli-texture-aoki-rain",
-        "eli-texture-aoki-wind"
+        "eli-texture-aoki-long-japanese-cricket"
       ],
       "tags": [
         "Japan",
@@ -3698,7 +3692,8 @@
       ],
       "projectId": "japan-expedition",
       "recordIds": [
-        "daily-2026-08-02"
+        "daily-2026-08-02",
+        "eli-texture-aoki-rain"
       ],
       "tags": [
         "Japan",
@@ -3985,8 +3980,7 @@
       "claims": [
         {
           "id": "satyam1-traveller-photo-identification",
-          "statement": "The present-day clearing and the earlier ridge/lookout photograph show the Satyam 1 site in the former Kamikuishiki area.",
-          "status": "traveller-confirmed",
+          "statement": "photo-173 shows the present-day clearing at Satyam 1; photo-127 shows the earlier ridge/lookout view of the same site in former Kamikuishiki.",
           "citationIds": []
         },
         {
@@ -4888,7 +4882,7 @@
       ],
       "notes": [
         "Internal curation data only. This document is deliberately not attached to a catalogue record and is not a visitor-facing archive entry.",
-        "The former cross-collection photo register has been retired as a public document. Photo descriptions, confirmed locations and curated connections remain in the individual archive records."
+        "The former cross-collection photo register has been retired as a public document. Photo descriptions, place names and curated connections remain in the individual archive records."
       ],
       "sections": [
         {
@@ -4897,7 +4891,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The two fireworks photographs are traveller-confirmed as different moments from the Nagahama Furusato Festival on 15 August 2026, beside Lake Kawaguchi. Their canonical descriptions and location metadata remain on the individual photograph records."
+              "text": "The two photographs show different moments from the Nagahama Furusato Festival on 15 August 2026. Their individual archive records carry the Nagahama locality and event date."
             },
             {
               "type": "image",
@@ -4941,8 +4935,7 @@
       "claims": [
         {
           "id": "nagahama-photo-event-identification",
-          "statement": "photo-179 and photo-180 are traveller-confirmed photographs from the Nagahama Furusato Festival on 15 August 2026; the exact camera position is not asserted.",
-          "status": "traveller-confirmed",
+          "statement": "photo-179 and photo-180 show different moments from the Nagahama Furusato Festival on 15 August 2026; no more precise camera position is assigned.",
           "recordIds": [
             "photo-179",
             "photo-180"
