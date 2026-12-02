@@ -5,8 +5,8 @@
 **Strategic reference:** [GAME_MECHANICS_RESCUE_STRATEGY.md](./GAME_MECHANICS_RESCUE_STRATEGY.md)  
 **Canonical player-facing application:** `index.html`  
 **Roadmap owner:** Lead Game Rescue Agent (session execution ledger)  
-**Baseline captured:** 3 December 2026 (remote GitHub source and exact-head Actions evidence)  
-**M1 implementation candidate verified:** `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6`
+**Current code candidate with exact-head M2 automation:** `a73e51100bc29dc9e071e24ec30618351299b7f2`  
+**M0/M1 stabilization candidate:** `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6`
 
 > This is the execution ledger, not a replacement for the strategic diagnosis. Statuses in this file describe evidence at the named commit only. A newer commit requires a new exact-head check before any result is carried forward.
 
@@ -20,15 +20,15 @@
 | --- | --- |
 | Repository | `ilyaminineli/jihanki-site` |
 | Required branch | `game-design` — exists; all rescue changes remain here |
-| Evidence-capture HEAD | `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6` |
-| Evidence-capture commit | `fix: scope unmapped place reasons outside the place registry` |
+| Evidence-capture HEAD | `a73e51100bc29dc9e071e24ec30618351299b7f2` |
+| Evidence-capture commit | `test: prove Three Marks cycle selection is reversible` |
 | Evidence-capture time | 3 December 2026 session; GitHub commit timestamp 2026-12-02T22:02:09Z |
 | Default branch | `main`, HEAD `2c008acb2471800258e2e8f1457eee942d4ea558` at comparison |
-| Branch relationship | Diverged; `game-design` is 105 commits ahead and 1 behind `main`; merge base `5d64209d25bf7cdb5f9f995f7e462d03627883ba` |
+| Branch relationship | Diverged; `game-design` is 114 commits ahead and 1 behind `main`; merge base `5d64209d25bf7cdb5f9f995f7e462d03627883ba` at this comparison |
 | Local working-tree state | Not observable through the connected remote repository interface. No claim of a clean local checkout is made. |
 | Merge / deployment | None performed. No merge, reset, force-push or deployment was performed. |
 
-The branch comparison is a safety fact, not permission to merge. Keep all rescue changes on `game-design`. Do not reconcile this branch with `main` as part of the rescue. The recorded SHA is the exact code candidate used for M0/M1 verification; this roadmap update is a subsequent documentation-only change.
+The branch comparison is a safety fact, not permission to merge. Keep all rescue changes on `game-design`. Do not reconcile this branch with `main` as part of the rescue. The recorded SHA is the exact code candidate used for M0/M1 and M2 automated verification; unfamiliar-player acceptance remains open.
 
 ### A2. Active runtime reconstruction
 
@@ -45,7 +45,7 @@ The production player path is confirmed as:
 
 ### A3. Exact-head CI and browser baseline
 
-M0/M1 verification was performed against exact code candidate `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6`.
+M0/M1 verification was performed against `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6`. M2's current automated candidate is `a73e51100bc29dc9e071e24ec30618351299b7f2`.
 
 | Workflow | Run / job | Result | Verified detail |
 | --- | --- | --- | --- |
@@ -54,6 +54,10 @@ M0/M1 verification was performed against exact code candidate `7702898c3b07a52ba
 | Desktop and mobile Chromium QA | job `143820789632` in #1659 | **PASS** | Automated desktop and mobile browser checks completed; browser/accessibility artifact `jihanki-browser-qa-1659` uploaded |
 | Offline shell | Step in #1659 | **PASS** | `sw-shell.js` is current; dependency fingerprint `v-377ce34a` passed the repository's `--check` validator |
 | Archive integrity | Step in #1659 | **PASS** | No raw photo-ID descriptions; no unmapped named geography item without an explicit non-point rationale |
+| JIHANKI QA baseline tests | #389 / `46983691955`; job `143831478417` | **PASS** | 121 tests, 121 passed, 0 failed on `a73e511` |
+| Validate JIHANKI archive | #1668 / `46983691808`; integrity job `143831477920` | **PASS** | Game/schema, full regressions, shell freshness, interface, archive/reference/local assets and media manifest all passed |
+| Desktop and mobile Chromium QA | job `143831477384` in #1668 | **PASS** | M2 wrong-state → CYCLE correction → Pocket reward → HOME/reload/re-entry sequence passed at both configured viewports; artifact `jihanki-browser-qa-1668` |
+| Browser runner summary | Job `143831477384` | **PASS** | Two viewports; no page errors or warnings; screenshots and accessibility reports uploaded (artifact ID `15658559190`) |
 
 ### A3.1 What changed to close the current CI blocker
 
@@ -78,25 +82,25 @@ Historical runs #369 / #1643 and the intermediate failed runs #1656–#1658 rema
 
 The authored world contains two fictional CRT scenes:
 
-- `cabinet-forecourt`: cabinet-face inspection, documentary record `photo-02`, Carbon Slip pickup, forecourt listening, entry to the Return Channel and WAIT.
-- `machine-interior`: relay-plate inspection, written three-pulse/pause pipe clue, Carbon Slip slot, cooling relay, COMPARE, return to Forecourt and WAIT.
+- `cabinet-forecourt`: cabinet-face inspection, documentary record `photo-02`, Carbon Slip pickup, forecourt listening, entry to the Return Channel and a remaining WAIT no-op.
+- `machine-interior`: relay-plate inspection, written three-pulse/pause pipe clue, Carbon Slip slot, cooling relay, CYCLE selector, COMPARE and return to Forecourt.
 
-The Carbon Slip and Return-Channel Rubbing are fictional game objects. The current quest `quest-three-marks` is fictional and has five deterministic requirements: collect the slip, inspect the relay, read the written pipe clue using LISTEN, seat the slip, and have the cooling relay active at comparison time. The current relay is a Boolean on/off flag. The world does not yet author a sufficiently explicit causal mapping between the pipe signal, relay behavior and the correct alignment. Do not present a new mapping as historical fact.
+The Carbon Slip and Return-Channel Rubbing are fictional game objects. `quest-three-marks` retains five readiness prerequisites: collect the slip, inspect the relay, select LISTEN at the written pipe clue, seat the slip, and power the cooling relay at comparison time. The separate solution condition is the saved `three-pulse-cycle-selected` flag. The cooling relay represents power/vibration; CYCLE selects STEADY or THREE / REST. In the authored fictional mechanism, STEADY produces one blurred band and no reward, while THREE / REST produces three separate impressions and a release gap. This model is fictional, not historical machine engineering or an archive claim.
 
-Both WAIT hotspots currently produce an explicit “nothing changes” response. The current world and quest use only canonical archive record `photo-02`; the objects and quest have empty documentary source-record lists. Archive relationships exist elsewhere in JIHANKI but have not yet become a meaningful playable inference in this slice.
+The Return Channel's previous WAIT no-op has been replaced with CYCLE at button_6. The Forecourt WAIT remains an explicit no-op and is an M3 task. The world/quest still use only canonical archive record `photo-02`; the game objects have empty documentary source-record lists. Archive relationships elsewhere in JIHANKI have not yet become a second playable inference.
 
 ### A5. Known outstanding defects, dependencies and constraints
 
-1. The central Three Marks investigation remains checklist-like: the five current conditions acknowledge actions, but do not make the player infer and test a causal mechanism.
-2. The relay is still a Boolean on/off state. There is no authored mapping between alternative relay configurations, the pipe signal and the marks.
-3. WAIT remains a no-op in both scenes and occupies a physical action position.
-4. The game slice is still two fictional scenes with one optional investigation and a very thin archive-to-game relationship.
-5. The Return-Channel Rubbing is primarily a completion reward; it does not yet enable a meaningful second interpretation or revisitable consequence.
-6. The archive-led second investigation and its provenance remain open; do not select a factual relationship until the canonical records and relationship evidence are checked.
-7. Physical action-bank usability, touch comfort, actual screen-reader behavior, audible output and independent player understanding remain unverified.
+1. Three Marks now has a deterministic, reversible hypothesis test and automated coverage; whether an unfamiliar player independently infers and enjoys it is still unverified.
+2. The two mechanism controls are separate saved flags: cooling power/vibration and cycle rhythm. The wrong STEADY result is non-completing and recoverable.
+3. The Return Channel WAIT no-op has been replaced by CYCLE; the Forecourt WAIT no-op remains and is an M3 P1 defect.
+4. The game still has only two fictional scenes and one optional investigation; archive-led play beyond `photo-02` remains thin.
+5. The Return-Channel Rubbing is preserved in Pocket/Notebook, but M5 must make discoveries more consequential and worth revisiting.
+6. The archive-led second investigation and its provenance remain open; do not select a factual relationship until canonical records and relationship evidence are checked.
+7. Physical control comfort, real-device touch, actual screen-reader behavior, audible output and unfamiliar-player understanding remain unverified.
 8. Field Impression expansion remains blocked by owner decision JH-OWN-001.
 9. The local working-tree state cannot be observed through the connected remote repository interface. Reconcile any local edits before a human developer pulls or continues implementation.
-10. `game-design` remains 105 commits ahead / 1 behind `main`; integration is not approved.
+10. `game-design` remains 114 commits ahead / 1 behind `main`; integration is not approved.
 
 ### A6. Previously completed work to preserve
 
@@ -108,7 +112,7 @@ Both WAIT hotspots currently produce an explicit “nothing changes” response.
 - Game-local save namespace, backup/recovery, import/export/reset.
 - Separation of game inventory/notebook from canonical archive, collection, credits and receipts.
 - Truth-layer vocabulary: documentary, interpretive and fictional.
-- Deterministic five-condition comparison and live relay-state recheck.
+- Five readiness prerequisites plus a separate pulse-cycle solution condition; wrong and correct comparison outcomes are distinct and reversible.
 - Existing desktop/mobile Chromium automation and current engine unit tests.
 - Explicit archive geography non-point rationales with validator enforcement.
 - Archive catalogue descriptions linked through typed relationships rather than raw photo IDs; source relationship IDs remain unchanged.
@@ -119,7 +123,7 @@ These items are preserved as implemented source capabilities, not all accepted u
 
 **IN PROGRESS — NOT RESCUED / NOT RELEASE-READY.**
 
-The branch has a viable artistic identity and a useful machine-hosted technical foundation. M0 reconstruction and M1 technical stabilization are VERIFIED at the recorded candidate SHA, and exact-head CI is green. The active slice still does not demonstrate a compelling, inferable investigation. The game is **not rescued**: M2–M5 remain open, real-device/accessibility acceptance is incomplete, and the unfamiliar-player test has not been evidenced.
+M0 and M1 are VERIFIED. M2's fictional causal model, engine behavior, save paths and desktop/mobile browser sequence are implemented and pass exact-head automated checks at `a73e51100bc29dc9e071e24ec30618351299b7f2`; M2 is **READY FOR VERIFICATION**, not VERIFIED, because unfamiliar-player comprehension and curiosity have not been tested. The game is **not rescued**: M3–M5 remain open, M6 still has physical-device/assistive-technology gates, and M7 has no independent player evidence.
 
 ---
 
@@ -150,7 +154,7 @@ Statuses: **NOT STARTED / IN PROGRESS / BLOCKED / READY FOR VERIFICATION / VERIF
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | M0 | Repository reconstruction and baseline | P0 | VERIFIED | Historical reports and current branch HEAD were out of sync; local working-tree status remains unavailable remotely. | Exact-head source inventory, branch comparison, active/legacy runtime map, workflow and test inventory, current QA baseline. | None | Exact remote HEAD and workflow evidence recorded; local-state limitation disclosed. | This roadmap; read-only source inspection | `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6` |
 | M1 | Technical stabilization | P0 | VERIFIED | Current archive validator failed on six raw photo-ID descriptions and two route-level geography items without explicit non-point reasons; a prior shell refresh was also required after source edits. | Preserve typed record links, clean catalogue prose, add explicit geography rationales and enforce them, refresh the offline shell. | M0 | Exact-head tests, shell, interface, archive/reference/assets, media and desktop/mobile Chromium checks all pass. | `data/archive.js`, `js/geography.js`, `scripts/validate-archive.mjs`, `sw-shell.js`, QA workflows | `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6` |
-| M2 | Three Marks causal redesign | P0 | IN PROGRESS | Five recorded conditions do not yet require the player to infer a mechanism. | Author a coherent fictional signal/mechanism model with inspectable states, hypothesis testing, incorrect-state feedback and recovery. | M0; M1 baseline stable | Unbriefed player can explain the relationship and why their configuration succeeds; sound-muted path works; save/reload preserves important state. | `data/game/world.json`, game schema, active engine/host, focused tests, design docs | Pending |
+| M2 | Three Marks causal redesign | P0 | READY FOR VERIFICATION | Original five conditions were only action acknowledgements. | Authored fictional power/rhythm mechanism; CYCLE control; reversible wrong-state feedback; separate solution condition; saved result and Pocket reward. | M0; M1 baseline stable | 121/121 regression tests, exact-head archive validation and desktop/mobile Chromium sequence pass; first-time player must still explain the inference unprompted. | World/schema, active engine/host, tests, browser QA, design and QA docs | `a73e51100bc29dc9e071e24ec30618351299b7f2` |
 | M3 | Remove inert mechanics and stabilize action grammar | P1 | NOT STARTED | WAIT is a no-op; action positions currently expose inconsistent or inert verbs. | Remove WAIT from gameplay/control positions or replace only with a justified, meaningful, non-progression affordance; preserve clear verb semantics. | M2 design review; physical control map | Every visible action has a real purpose and distinct feedback; stable control meaning is documented and tested. | World data, schema, cabinet host, action bank CSS only if required, tests | Pending |
 | M4 | Make the archive essential | P1 | NOT STARTED | Game uses only `photo-02`; existing archive relationship graph does not yet generate a second playable inference. | Create one short archive-led investigation from a source-verified relationship using canonical record IDs and clear documentary/interpretive/fictional labels. | M2/M3 core loop; source provenance verification | Player can return to originating records; content is not duplicated; relationship and provenance are traceable. | Archive relationship data/API, game world, validation/tests, design docs | Pending |
 | M5 | Make discoveries consequential and revisitable | P1 | NOT STARTED | Inventory reward and notebook entry risk being mere completion tokens. | Make a discovery change what the player can interpret, inspect or revisit; preserve game/archive data ownership. | M2; M4 for archive-led discovery | A player can state what they learned, what changed and why revisiting matters; persistence survives reload. | Game state/save, world data, host panels, tests | Pending |
@@ -210,7 +214,15 @@ Statuses: **NOT STARTED / IN PROGRESS / BLOCKED / READY FOR VERIFICATION / VERIF
 
 **Objective:** Turn the relay, pipe, slip and comparison into a small, falsifiable mechanism puzzle the player can reason about.
 
-**Status:** IN PROGRESS — the fictional mechanism has been authored; implementation and exact-head tests are pending.
+**Status:** READY FOR VERIFICATION — implementation and exact-head automated checks pass; unfamiliar-player comprehension remains unverified.
+
+**Implementation delivered:** The five original evidence prerequisites remain the readiness gate; a separate `solutionConditions` flag tests the selected cycle. Return Channel button_6 now operates CYCLE, switching STEADY / THREE / REST; the former Return Channel WAIT no-op is removed. The active CRT readout exposes the selected cycle. A STEADY comparison is accepted but returns a blurred-band failure without completing or rewarding; the player can toggle the selector and retry. THREE / REST completes and preserves the fictional rubbing in game-local Pocket/Notebook. Cooling-off invalidation and both mechanism flags are covered by engine tests and save export/import. The eight archive selectors, cabinet shell, machine lifecycle and archive ownership are unchanged.
+
+**Implementation commits:** design contract `120bc05a047a9be6d64d56bb2f5c14159c88f21c`; engine/world/schema/host/tests/browser QA `69917e9986abdebb1066579b0e83eedc4b3e91e4`; generated shell refresh `bec4350d9cd31fe8f90c21ca677e11a59bd07d32`; compatibility and browser-test corrections `cf9b0157c2309cd823b23a0fa9e540daa05712a9`, `b075cc8ffcd1cfa22ae1b9f4b723df4b99be4eee`, `bfde73dcae1830d926b12e2a834420a60197115b`; explicit reversibility test `a73e51100bc29dc9e071e24ec30618351299b7f2`.
+
+**Exact-head evidence at `a73e511`:** QA baseline #389 / `46983691955` — 121 tests, 121 passed, 0 failed. Archive workflow #1668 / `46983691808` — archive/reference integrity, game/schema, full regression, shell freshness, interface and media checks passed. Desktop/mobile Chromium job `143831477384` passed the wrong STEADY comparison, correction to THREE / REST, recorded discovery, Pocket reward and HOME/reload/re-entry checks. Two viewports were tested with no page errors or warnings; artifact `jihanki-browser-qa-1668` / `15658559190` contains screenshots and accessibility reports.
+
+**Remaining M2 acceptance:** Run the non-spoiler, uncoached player session in `CABINET_FORECOURT_PLAYTEST_GUIDE.md`. Record the participant's hypothesis before they use the selector, whether they can distinguish power from rhythm, why they believe a result is correct, whether feedback teaches recovery, and whether the machine/trace motivates further exploration. If they cannot explain the logic without coaching, return to M2 design. Automated CI does not close this gate.
 
 **Existing problem:** The current five conditions acknowledge actions and require a Boolean relay flag. They do not ask the player to select or test a competing mechanism configuration. The pipe's three-pulse / pause clue is present but has no effect on the relay logic.
 
@@ -417,7 +429,10 @@ No owner approval is implied by this roadmap. The Field Impression decision, phy
 | 2026-12-03 | Candidate `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6` | Repository branch and active runtime | Git ref/compare; source and workflow inventory | M0 verified; branch `game-design` 105 ahead / 1 behind `main`; local worktree remains unobservable. |
 | 2026-12-03 | QA #381 / `46980750542` | Node regression tests | Exact candidate SHA; 120 tests | 120 passed, 0 failed. |
 | 2026-12-03 | Archive #1659 / `46980750485` | Full archive and reference integrity workflow | Exact candidate SHA; all workflow steps | Passed, including shell freshness, interface, archive/relationships/local assets and media manifest. |
-| 2026-12-03 | Browser job `143820789632` in #1659 | Desktop/mobile Chromium | Exact candidate SHA; browser/accessibility artifact | Passed automated desktop and mobile QA; artifact `jihanki-browser-qa-1659`; not physical-device or unfamiliar-player acceptance. |
+| 2026-12-03 | Browser job `143820789632` in #1659 | Desktop/mobile Chromium | M1 exact candidate SHA; artifact | Passed automated desktop and mobile QA; artifact `jihanki-browser-qa-1659`; not physical-device or unfamiliar-player acceptance. |
+| 2026-12-03 | QA #389 / `46983691955` | `tests/*.test.mjs` | Exact M2 candidate `a73e511`; Node 22 | 121 tests, 121 passed, 0 failed. |
+| 2026-12-03 | Archive #1668 / `46983691808` | Full archive and reference integrity | Exact M2 candidate `a73e511`; all workflow jobs | Archive/reference and media integrity, schema/game, offline shell, interface hierarchy and local asset checks passed. |
+| 2026-12-03 | Browser job `143831477384` / artifact `15658559190` | Desktop/mobile Chromium | Exact M2 candidate `a73e511`; two configured viewports | Wrong-state → CYCLE correction → Pocket reward → HOME/reload/re-entry passed; browser runner reported no page errors/warnings. Not physical-device or unfamiliar-player acceptance. |
 
 ### F2. Implementation change log
 
@@ -425,6 +440,7 @@ No owner approval is implied by this roadmap. The Field Impression decision, phy
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-03 | M0 | `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6` | Remote source inventory and this roadmap | Branch comparison, active-runtime reconstruction, exact-head workflow and test inventory | VERIFIED | Local working-tree state cannot be observed remotely. |
 | 2026-12-03 | M1 | `ca97a0cc0a825a1c807dce1c48cd986aa930ca4a`, `ef3da26ed5f1e0d5c65e384d7c5830fabba3d546` and `7702898c3b07a52baab88e02bbc1b4b7e2e01bc6` | `data/archive.js`, `js/geography.js`, `scripts/validate-archive.mjs`, `sw-shell.js` | QA #381 120/120; archive #1659 all steps; desktop/mobile Chromium pass | VERIFIED at `7702898` | The generated shell fingerprint was computed from the script's algorithm because a local checkout was unavailable; exact-head CI shell check passed. |
+| 2026-12-03 | M2 | `120bc05a047a9be6d64d56bb2f5c14159c88f21c`, `69917e9986abdebb1066579b0e83eedc4b3e91e4`, `bec4350d9cd31fe8f90c21ca677e11a59bd07d32`, `cf9b0157c2309cd823b23a0fa9e540daa05712a9`, `b075cc8ffcd1cfa22ae1b9f4b723df4b99be4eee`, `bfde73dcae1830d926b12e2a834420a60197115b`, `a73e51100bc29dc9e071e24ec30618351299b7f2` | World/schema/engine/cabinet host, generated shell, tests, browser QA, Game Design | QA #389 121/121; Archive #1668 all steps; desktop/mobile browser sequence and save/re-entry pass | READY FOR VERIFICATION | Unbriefed player explanation and curiosity gate still required. |
 
 
 
@@ -444,8 +460,8 @@ No owner approval is implied by this roadmap. The Field Impression decision, phy
 
 ## Immediate execution order
 
-1. Start M2 by authoring a finite causal model for the Carbon Slip, three relay marks, pipe pulse/pause clue and cooling relay before changing code.
-2. Identify at least two distinguishable hypotheses/configurations and the evidence that makes one correct; ensure an incorrect hypothesis produces readable, reversible feedback.
-3. Use the smallest compatible engine/state change, update schema and persistence only if required, then write focused active-engine and browser-host regression tests.
-4. Update this roadmap with the exact M2 design decision, implementation commit and evidence before moving to M3.
-5. Keep the two-scene slice until the central investigation is compelling. Do not add another scene, archive quest, generic progression or feature system as a substitute for solving Three Marks.
+1. Conduct the focused, non-spoiler M2 unfamiliar-player session in the updated playtest guide. Record hypotheses and explanations verbatim; do not coach. Return to M2 if the mechanism is not independently understood.
+2. Once the central puzzle is accepted by an unfamiliar player, begin M3: remove the Forecourt WAIT no-op and audit every available action for a distinct, honest purpose.
+3. Continue M4 with a source-verified archive relationship only; retain documentary/interpretive/fictional labels and avoid duplicate archive data.
+4. Continue M5 by making the rubbing/discovery meaningfully revisitable, without XP, generic currency or collectible inflation. Keep JH-OWN-001 blocked.
+5. Preserve the two-scene slice until the current investigation is compelling; do not add rooms or lore as a substitute for meaningful play.

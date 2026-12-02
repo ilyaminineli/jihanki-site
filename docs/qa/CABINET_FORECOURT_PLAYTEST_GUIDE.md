@@ -1,10 +1,12 @@
 # JIHANKI — Cabinet Forecourt Collaborator Playtest Guide
 
-## Gameplay change since the last documented QA run — 2 December 2026
+## Gameplay change and exact-head verification — 3 December 2026
 
-The previous automated/browser evidence in this guide predates the P0 Three Marks rework. The discovery remains optional to enter, but completion now requires five conditions and the cooling relay must still be active when COMPARE is activated. The guide below has been updated to test that sequence and relay-off invalidation. The new tests and source changes have been committed, but no fresh Actions run or browser/device session has yet validated this updated guide against the current HEAD. Treat old screenshots and results as historical evidence for the earlier implementation only.
+M2 replaces the Return Channel's no-op WAIT control with CYCLE. The five evidence/preparation prerequisites remain, but they only make COMPARE ready to test; the selected cycle is a separate solution condition. The fictional mechanism has two independent controls: cooling relay power/vibration and cycle rhythm. STEADY produces a blurred, non-completing comparison; THREE / REST produces three separate impressions and a release gap. This is fictional game design, not a historical machine or archive claim.
 
-**Status:** Historical prior-build browser evidence only. This updated playtest protocol covers a newer five-condition mechanism and awaits a fresh CI/browser session. Physical-device, screen-reader, audible-playback and project-owner acceptance are pending.
+**Status:** Automated regression, archive-integrity and desktop/mobile Chromium checks pass at `a73e51100bc29dc9e071e24ec30618351299b7f2`. The M2 test sequence includes wrong comparison, reversible cycle selection, completion, Pocket reward, HOME/reload/re-entry. An uncoached unfamiliar-player session has not yet been performed. Physical-device, screen-reader, full manual accessibility, audible-playback and owner acceptance remain open.
+
+**Exact verification:** QA baseline #389 / `46983691955` — 121/121 tests; Archive #1668 / `46983691808` — all stages passed; Chromium job `143831477384` — desktop and mobile passed, two viewports, no page errors/warnings. Artifact `jihanki-browser-qa-1668` / ID `15658559190`.
 **Target session:** 5–10 minutes
 **Audience:** Collaborators unfamiliar with the archive and its design documents
 
@@ -13,19 +15,16 @@ This is a test protocol, not a walkthrough. Do not explain the machine-world mod
 ## 0. Owner quick start
 
 **Branch:** `game-design`
-**Historical QA branch tip for the cited runs:** `4e34e8c546e486ab3550ce00ae74153d6a6a5c77`
-**Browser-tested runtime/source snapshot:** `7586607f58885b04a1937909956f6dc2caea4fc0`. Successor commits through the inspected branch tip change only Systems/Sound handoff and sound-design documentation plus the QA-owned source-contract test; no runtime/CSS/HTML/world/archive/browser-script changes occurred after the browser-tested source snapshot.
-**Latest completed QA baseline:** [#317 / `46919358894`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46919358894) — `node --test tests/*.test.mjs`, 112 total, 110 passed, 0 failed, 0 skipped, 2 tracked TODO (before the canonical-host factory TODO was replaced by the new source assertion; its post-change CI check is pending).
-**Latest completed browser/archive workflow:** [#1588 / `46919358872`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46919358872); browser job `143596179549`, artifact `jihanki-browser-qa-1588` / ID `15625469366`; archive job `143596180059` failed on `media/video/README.txt` checksum.
+**Current exact-head candidate:** `a73e51100bc29dc9e071e24ec30618351299b7f2`.
+**Latest QA baseline:** [#389 / `46983691955`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46983691955) — 121 tests, 121 passed, 0 failed.
+**Latest archive/browser workflow:** [#1668 / `46983691808`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46983691808); archive/reference job `143831477920` passed; desktop/mobile job `143831477384` passed; artifact [jihanki-browser-qa-1668](https://github.com/ilyaminineli/jihanki-site/actions/runs/46983691808/artifacts/15658559190) / ID `15658559190`.
 **Entry point:** `index.html` served from the repository root. Do not open `game.html` as the game entry.
 
 **Browser flow actually exercised:** Playwright Chromium completed PHOTO → `photo-02` → FOLLOW RETURN TRACE → Forecourt → Carbon Slip pickup → Pocket/details dialog → Return Channel → physical HOME → reload and PHOTO re-entry on desktop **1440×960** and mobile/touch emulation **390×844**. The Carbon Slip persisted in the game-local Pocket; no page errors, failed local requests or horizontal overflow were reported.
 
 **Keyboard and target results:** desktop Tab reached all eight physical game-action buttons in order with visible 2px focus rings; Enter activated Return Channel. Target rectangles: **36.38×34.92 CSS px** desktop and **27.07×25.99 CSS px** mobile emulation. Reduced-motion was active with **0.01ms** button transition. Pocket details close restored focus to its opener; after HOME the action bank was hidden, `aria-hidden="true"` and disabled.
 
-**Open serious accessibility finding:** axe reports the Pocket details `FICTIONAL` label at `section > ul > li > .crt-game-list-heading > span` as `#777777` on `#070707`, 11px normal, **4.49:1** (minimum 4.5:1) in both desktop and mobile emulation. Web owns the correction in `css/artifact.css`; do not edit this stylesheet from QA or treat the scan as passed.
-
-**Open archive integrity finding:** archive/reference validation reports `Media checksum mismatch: media/video/README.txt`. Route repair through the Integration Coordinator/archive-content owner; QA did not alter the file or manifest.
+**Current automated result:** the exact-head #1668 Chromium run completed the M2 interaction sequence at both configured viewports and uploaded screenshots/accessibility reports. Archive/reference and media-manifest validation passed on the same candidate. Review the artifact's axe/incomplete-check details manually; a passing automated job is not full WCAG or assistive-technology acceptance.
 
 **Verification boundary:** Chromium was headless desktop and mobile/touch emulation, not a physical handset. It does not establish screen-reader, audible playback/mute, or owner playtest acceptance.
 
@@ -89,7 +88,7 @@ The eight tall archive selectors and the eight smaller game-action buttons are s
 | `button_3` | LISTEN — `forecourt-hum`         | USE SLIP — `slip-slot`     |
 | `button_4` | SEAM — `service-seam`            | COOLING — `cooling-switch` |
 | `button_5` | WAIT — `forecourt-wait`          | COMPARE — `three-cut-marks`           |
-| `button_6` | STATUS — game Status panel       | WAIT — `channel-wait`                 |
+| `button_6` | STATUS — game Status panel       | CYCLE — `pulse-cycle-selector`        |
 | `button_7` | POCKET — game inventory          | POCKET — game inventory               |
 | `button_8` | NOTEBOOK — game Field Notebook   | NOTEBOOK — game Field Notebook        |
 
@@ -106,7 +105,7 @@ Verify the pictogram is visible, the circular hit area remains transparent, and 
 | 3      | Listen to the forecourt signal         | Use the Carbon Slip at the slot     |
 | 4      | Enter the Return Channel               | Operate the cooling relay           |
 | 5      | Wait at the Forecourt                  | Compare the three marks             |
-| 6      | Open game status                       | Wait by the return pipe             |
+| 6      | Open game status                       | Toggle the return-pipe cycle between STEADY and THREE / REST |
 | 7      | Open the game Pocket                   | Open the game Pocket                |
 | 8      | Open the game Field Notebook           | Open the game Field Notebook        |
 
@@ -144,7 +143,7 @@ The eight smaller buttons are separate from the archive selectors. Verify the pi
 | 3      | LISTEN — `forecourt-hum`          | USE SLIP — `slip-slot`     |
 | 4      | SEAM — enter via `service-seam`   | COOLING — `cooling-switch` |
 | 5      | WAIT — `forecourt-wait`           | COMPARE — `three-cut-marks`           |
-| 6      | STATUS — game Status panel        | WAIT — `channel-wait`                 |
+| 6      | STATUS — game Status panel        | CYCLE — `pulse-cycle-selector`        |
 | 7      | POCKET — game inventory           | POCKET — game inventory               |
 | 8      | NOTEBOOK — game Field Notebook    | NOTEBOOK — game Field Notebook        |
 
@@ -240,20 +239,23 @@ Do not teach the controls unless the participant cannot proceed after a reasonab
 
 **Pass signals:** the transition is discoverable but not mandatory to understand the opening; the second space feels like part of the machine-world; the participant can retrace the transition.
 
-### D. Object and optional discovery — approximately 2–3 minutes
+### D. Object and optional discovery — approximately 3–4 minutes
 
-1. Let the participant find and retrieve the Carbon Slip through physical MEMORY / PICK UP. Do not explain its use in advance.
-2. Let the participant enter Return Channel and inspect the relay plate.
-3. Let the participant select LISTEN at the return pipe. Record whether they understand the written three-pulse / pause clue without relying on audible playback.
-4. Let the participant try COMPARE before seating the slip or activating the relay. Observe whether the feedback identifies the missing operation(s) without giving away the whole mechanism.
-5. Let the participant seat the Carbon Slip at the slot and operate the cooling relay until the CRT readout reports its active/vibrating state. Do not tell them which operation to perform first.
-6. Let the participant compare again. A successful comparison should preserve one Return-Channel Rubbing and one discovery note in the game-local Pocket/Notebook.
-7. On the same test save, switch the relay off after the state had been ready, then compare again. It must be blocked with clear guidance; reactivate the relay and verify comparison succeeds.
-8. Repeat the completed comparison and verify that the reward and note are not duplicated. Then revisit the scene and inspect the recorded state.
+1. Let the participant find and retrieve the Carbon Slip through physical MEMORY / PICK UP. Do not explain its use.
+2. Let the participant enter Return Channel, inspect the relay plate and select LISTEN at the return pipe. Record whether the written three-pulse / pause clue is understandable without audible playback.
+3. Let the participant try COMPARE before seating the slip and powering the relay. Record whether the feedback distinguishes missing evidence/preparation from a wrong hypothesis.
+4. Let the participant seat the Carbon Slip and power the cooling relay. Do not identify either control as the answer; observe whether they distinguish preparation from the actual cycle choice.
+5. Before the participant changes CYCLE, ask a neutral question: **“What do you think the marks, cuts and pipe pattern are telling you?”** Record their exact explanation and confidence. Do not offer the words STEADY or THREE / REST.
+6. Let them decide what to operate and when to compare. If they try the initial setting, observe the result and whether the blurred band communicates a continuous-contact failure. Do not coach them toward another setting.
+7. If they change the cycle, observe whether the CRT readout makes the current state legible and whether they can explain the reason for the change. A completed discovery should be visible in the CRT record and the game-local Pocket/Notebook.
+8. Before success, test cooling-off invalidation on a separate moderator-controlled recovery pass if the participant has not already explored it: switch cooling off and COMPARE; it must be incomplete, then recover by powering it again. Do not disrupt or erase the participant's completed save.
+9. Repeat a completed comparison and verify that the reward and note are not duplicated. Revisit the scene and ask what, if anything, the player would inspect again.
 
-Do not tell the participant the five authored conditions before the session. The quest is optional to enter and complete, but the slip-seating and relay operations are not optional once they choose to complete it.
+Do not tell the participant the five readiness prerequisites, the existence of two cycle settings, or the intended solution before the session. The discovery remains optional; once they pursue it, observe their reasoning rather than coaching the control sequence.
 
-**Pass signals:** the visitor can infer the mechanism from presented evidence; the paper and relay operations have visible causal consequences; the relay-off state invalidates readiness; feedback makes recovery clear; successful completion feels earned and is repeat-safe. No arbitrary waiting, random roll, timer, hearing-only clue or irreversible failure is required.
+**Moderator-only expected behavior (do not read aloud or show before the session):** the five evidence/preparation prerequisites make the mechanism ready to test. With cooling powered and the Carbon Slip seated, STEADY returns an accepted but non-completing blurred-band result. The player can reverse the selector and test again. THREE / REST completes the fictional contact-and-release mechanism and adds one Return-Channel Rubbing to Pocket/Notebook. Power-off invalidates readiness before completion. This is an authored fictional game rule, not documentary archive fact.
+
+**Pass signals:** the player makes a hypothesis from the three marks, three cuts and written pulse/pause clue; distinguishes relay power from cycle rhythm; can interpret a wrong result and recover without a hint; can explain why their final configuration matches the evidence; understands the rubbing as fictional; and can state whether the machine/archive encounter makes them want to explore further. No arbitrary waiting, random roll, timer, hearing-only clue or irreversible failure is required.
 
 ### E. Record and return — approximately 1 minute
 
