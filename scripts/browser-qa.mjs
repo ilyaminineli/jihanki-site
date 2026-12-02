@@ -1,0 +1,369 @@
+#!/usr/bin/env node
+/**
+ * Real Chromium QA for JIHANKI.
+ * Desktop/mobile screenshots, keyboard checks, internal-link checks and axe-core.
+ */
+import { chromium } from "playwright";
+import { createRequire } from "node:module";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+
+const require = createRequire(import.meta.url);
+const axeSource = await readFile(
+  require.resolve("axe-core/axe.min.js"),
+  "utf8",
+);
+const baseUrl = process.env.JIHANKI_BASE_URL || "http://127.0.0.1:4173/";
+const outputDir = resolve(process.cwd(), "artifacts/browser-qa");
+await mkdir(outputDir, { recursive: true });
+
+const report = {
+  baseUrl,
+  testedAt: new Date().toISOString(),
+  browser: "Chromium / Playwright",
+  viewports: [],
+  errors: [],
+  warnings: [],
+};
+const fail = (message) => report.errors.push(message);
+const warn = (message) => report.warnings.push(message);
+
+async function scanAxe(page, label) {
+  await page.addScriptTag({ content: axeSource });
+  const result = await page.evaluate(async () => {
+    const result = await window.axe.run(document, {
+      runOnly: {
+        type: "tag",
+        values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+      },
+    });
+    return {
+      violations: result.violations.map((violation) => ({
+        id: violation.id,
+        impact: violation.impact,
+        help: violation.help,
+        helpUrl: violation.helpUrl,
+        nodes: violation.nodes.map((node) => ({
+          target: node.target,
+          failureSummary: node.failureSummary,
+        })),
+      })),
+      passes: result.passes.length,
+      incomplete: result.incomplete.length,
+    };
+  });
+  const fileName = label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  await writeFile(
+    resolve(outputDir, "axe-" + fileName + ".json"),
+    JSON.stringify(result, null, 2) + "\n",
+  );
+  for (const violation of result.violations) {
+    const message =
+      label +
+      ": axe " +
+      violation.impact +
+      " — " +
+      violation.id +
+      " (" +
+      violation.nodes.length +
+      " nodes)";
+    if (["critical", "serious"].includes(violation.impact)) fail(message);
+    else warn(message);
+  }
+  return {
+    violations: result.violations.length,
+    critical: result.violations.filter((item) => item.impact === "critical")
+      .length,
+    serious: result.violations.filter((item) => item.impact === "serious")
+      .length,
+    passes: result.passes.length,
+    incomplete: result.incomplete.length,
+  };
+}
+
+async function inspectOverflow(page, label) {
+  const metrics = await page.evaluate(() => ({
+    viewportWidth: innerWidth,
+    documentWidth: document.documentElement.scrollWidth,
+    documentHeight: document.documentElement.scrollHeight,
+    horizontalOverflow: document.documentElement.scrollWidth - innerWidth,
+  }));
+  if (metrics.horizontalOverflow > 2) {
+    fail(
+      label +
+        ": horizontal page overflow is " +
+        metrics.horizontalOverflow +
+        "px at " +
+        metrics.viewportWidth +
+        "px viewport width.",
+    );
+  }
+  return metrics;
+}
+
+async function validateLocalAnchors(page, label) {
+  const hrefs = await page
+    .locator("a[href]")
+    .evaluateAll((links) =>
+      links.map((link) => link.getAttribute("href")).filter(Boolean),
+    );
+  const origin = new URL(page.url()).origin;
+  const checked = new Set();
+  for (const href of hrefs) {
+    if (/^(?:mailto:|tel:|javascript:|data:)/i.test(href)) continue;
+    const url = new URL(href, page.url());
+    if (url.origin !== origin) continue;
+    if (url.hash && url.pathname === new URL(page.url()).pathname) {
+      const id = decodeURIComponent(url.hash.slice(1));
+      if (
+        id &&
+        !(await page.evaluate(
+          (targetId) => Boolean(document.getElementById(targetId)),
+          id,
+        ))
+      ) {
+        fail(label + ": broken in-page anchor " + href);
+      }
+    }
+    url.hash = "";
+    const key = url.toString();
+    if (checked.has(key)) continue;
+    checked.add(key);
+    const response = await page.request.get(key);
+    if (response.status() >= 400)
+      fail(
+        label + ": internal link returned " + response.status() + " — " + href,
+      );
+  }
+  return { anchors: hrefs.length, localTargetsChecked: checked.size };
+}
+
+async function runViewport(browser, spec) {
+  const context = await browser.newContext({
+    viewport: { width: spec.width, height: spec.height },
+    deviceScaleFactor: 1,
+    isMobile: Boolean(spec.mobile),
+    hasTouch: Boolean(spec.mobile),
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  const pageErrors = [];
+  const failedLocalRequests = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() !== "error") return;
+    const value = message.text();
+    if (
+      !/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(value) &&
+      value !== "Failed to load resource: net::ERR_FAILED"
+    )
+      pageErrors.push(value);
+  });
+  page.on("requestfailed", (request) => {
+    // The HOME control intentionally stops the one-shot button sound when the
+    // cabinet changes state. Chromium reports that cancellation as ERR_ABORTED;
+    // it is not a missing asset or an application loading failure.
+    if (
+      request.resourceType() === "media" &&
+      request.failure()?.errorText === "net::ERR_ABORTED"
+    )
+      return;
+    if (new URL(request.url()).origin === new URL(baseUrl).origin) {
+      failedLocalRequests.push(
+        request.url() + " — " + (request.failure()?.errorText || "failed"),
+      );
+    }
+  });
+  page.on("response", (response) => {
+    if (
+      new URL(response.url()).origin === new URL(baseUrl).origin &&
+      response.status() >= 400
+    ) {
+      failedLocalRequests.push(response.status() + " " + response.url());
+    }
+  });
+  await page.route("https://fonts.googleapis.com/**", (route) => route.abort());
+  await page.route("https://fonts.gstatic.com/**", (route) => route.abort());
+
+  await page.goto(new URL("/", baseUrl).toString(), {
+    waitUntil: "domcontentloaded",
+  });
+  await page
+    .locator("#machine-image")
+    .waitFor({ state: "visible", timeout: 15000 });
+  await page.waitForFunction(
+    () => Boolean(window.JIHANKI_MACHINE && window.JIHANKI_ARCHIVE?.length),
+    null,
+    { timeout: 15000 },
+  );
+  await page.waitForTimeout(300);
+
+  const homepage = await page.evaluate(() => {
+    const image = document.getElementById("machine-image");
+    const box = (element) => {
+      const rect = element?.getBoundingClientRect();
+      return rect
+        ? { x: rect.x, y: rect.y, width: rect.width, height: rect.height }
+        : null;
+    };
+    return {
+      title: document.title,
+      imageLoaded: Boolean(image?.complete && image.naturalWidth > 0),
+      archiveRecords: window.JIHANKI_ARCHIVE?.length || 0,
+      machineState: window.JIHANKI_MACHINE?.getState?.() || null,
+      cabinet: box(document.getElementById("jihanki")),
+      screen: box(document.getElementById("screen")),
+    };
+  });
+  if (!homepage.imageLoaded)
+    fail(spec.name + ": cabinet artwork did not load.");
+  if (!homepage.archiveRecords)
+    fail(spec.name + ": archive data did not initialise.");
+  if (!homepage.machineState)
+    fail(spec.name + ": machine controller did not initialise.");
+
+  const cabinetMetrics = await inspectOverflow(page, spec.name + " cabinet");
+  const cabinetLinks = await validateLocalAnchors(page, spec.name + " cabinet");
+  const cabinetAxe = await scanAxe(page, spec.name + " cabinet home");
+  await page.keyboard.press("Tab");
+  const keyboardFocus = await page.evaluate(() => ({
+    tag: document.activeElement?.tagName || "",
+    id: document.activeElement?.id || "",
+    visible: Boolean(document.activeElement?.getClientRects().length),
+    focusVisible: Boolean(document.activeElement?.matches(":focus-visible")),
+  }));
+  if (!keyboardFocus.visible)
+    fail(spec.name + ": first keyboard focus target is not visible.");
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-cabinet-home.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+
+  // Exercise the actual photo slot and the physical HOME control.
+  await page.locator("#photo").click();
+  await page.waitForFunction(
+    () => window.JIHANKI_MACHINE?.getState?.().activeCategory === "photo",
+    null,
+    { timeout: 5000 },
+  );
+  const categoryText = await page.locator("#screen-content").innerText();
+  if (!/PHOTO/i.test(categoryText))
+    fail(spec.name + ": PHOTO slot did not update the CRT content.");
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-cabinet-photo-category.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await page.locator("#home-button").click();
+  await page.waitForFunction(
+    () => window.JIHANKI_MACHINE?.getState?.().activeCategory === null,
+    null,
+    { timeout: 5000 },
+  );
+
+  // Aokigahara standalone page: real image, section navigation and internal links.
+  await page.goto(new URL("/projects/aokigahara/", baseUrl).toString(), {
+    waitUntil: "domcontentloaded",
+  });
+  await page
+    .locator("#main-content")
+    .waitFor({ state: "attached", timeout: 10000 });
+  await page.waitForTimeout(250);
+  const project = await page.evaluate(() => {
+    const main = document.querySelector("main");
+    const image = main?.querySelector("img");
+    const nav = document.querySelector('nav[aria-label="Page sections"]');
+    const anchors = [...(nav?.querySelectorAll('a[href^="#"]') || [])];
+    return {
+      title: document.title,
+      heading: main?.querySelector("h1")?.textContent?.trim() || "",
+      imageLoaded: Boolean(image?.complete && image.naturalWidth > 0),
+      sectionLinks: anchors.length,
+      missingAnchors: anchors
+        .map((link) => link.getAttribute("href").slice(1))
+        .filter((id) => !document.getElementById(id)),
+      audioPlayers: main?.querySelectorAll("audio[controls]").length || 0,
+    };
+  });
+  if (!project.heading) fail(spec.name + ": Aokigahara has no main heading.");
+  if (!project.imageLoaded)
+    fail(spec.name + ": Aokigahara cover image did not load.");
+  if (project.missingAnchors.length)
+    fail(
+      spec.name +
+        ": broken Aokigahara section anchors: " +
+        project.missingAnchors.join(", "),
+    );
+  if (!project.audioPlayers)
+    warn(spec.name + ": no native audio players were found on Aokigahara.");
+  const projectMetrics = await inspectOverflow(page, spec.name + " Aokigahara");
+  const projectLinks = await validateLocalAnchors(
+    page,
+    spec.name + " Aokigahara",
+  );
+  const projectAxe = await scanAxe(page, spec.name + " Aokigahara");
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-aokigahara.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+
+  if (pageErrors.length)
+    fail(spec.name + ": browser/page errors: " + pageErrors.join(" | "));
+  if (failedLocalRequests.length)
+    fail(
+      spec.name + ": failed local requests: " + failedLocalRequests.join(" | "),
+    );
+
+  report.viewports.push({
+    name: spec.name,
+    viewport: {
+      width: spec.width,
+      height: spec.height,
+      mobile: Boolean(spec.mobile),
+    },
+    homepage,
+    cabinetMetrics,
+    cabinetLinks,
+    cabinetAxe,
+    keyboardFocus,
+    project,
+    projectMetrics,
+    projectLinks,
+    projectAxe,
+    pageErrors,
+    failedLocalRequests,
+  });
+  await context.close();
+}
+
+const browser = await chromium.launch({ headless: true });
+try {
+  await runViewport(browser, { name: "desktop", width: 1440, height: 960 });
+  await runViewport(browser, {
+    name: "mobile",
+    width: 390,
+    height: 844,
+    mobile: true,
+  });
+} finally {
+  await browser.close();
+}
+await writeFile(
+  resolve(outputDir, "report.json"),
+  JSON.stringify(report, null, 2) + "\n",
+);
+console.log(
+  JSON.stringify(
+    {
+      viewports: report.viewports.length,
+      errors: report.errors,
+      warnings: report.warnings,
+      artifactDirectory: "artifacts/browser-qa/",
+    },
+    null,
+    2,
+  ),
+);
+if (report.errors.length) process.exitCode = 1;

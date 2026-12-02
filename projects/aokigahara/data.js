@@ -13,21 +13,24 @@ window.AOKIGAHARA = {
       id: "fujisan",
       title: "FUJISAN",
       time: "GEOLOGICAL",
-      description: "A mountain study built around weight, pressure and slow change.",
+      description:
+        "A mountain study built around weight, pressure and slow change.",
       render: "../../media/music/fuji-sonicpi-01.opus",
     },
     {
       id: "aokigahara",
       title: "AOKIGAHARA",
       time: "BIOLOGICAL",
-      description: "A forest study of dense layers, small events, growth and decay.",
+      description:
+        "A forest study of dense layers, small events, growth and decay.",
       render: "../../media/music/fuji-sonicpi-02.opus",
     },
     {
       id: "saiko",
       title: "SAIKO",
       time: "REFLECTIVE",
-      description: "Water, distance and sounds that seem to return from elsewhere.",
+      description:
+        "Water, distance and sounds that seem to return from elsewhere.",
       render: "../../media/music/fuji-sonicpi-03.opus",
     },
     {

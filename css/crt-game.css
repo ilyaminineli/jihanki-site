@@ -1,0 +1,947 @@
+/* In-CRT game presentation. The cabinet shell and all physical control geometry stay owned by JIHANKI. */
+#screen-content .crt-game {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 11px 13px 8px;
+  color: var(--jhk-color-gray-235-a-8200);
+  background:
+    radial-gradient(
+      ellipse at 75% 15%,
+      var(--jhk-color-gray-255-a-1200),
+      transparent 44%
+    ),
+    linear-gradient(
+      145deg,
+      var(--jhk-color-gray-0-a-9400),
+      var(--jhk-color-gray-0-a-9700)
+    );
+  font-family: var(--jhk-font-reading);
+  scrollbar-width: thin;
+  scrollbar-color: var(--jhk-color-gray-255-a-2800) transparent;
+}
+#screen-content .crt-game *,
+#artifact-content .crt-game-record-action,
+#screen-content .crt-game-context-actions * {
+  box-sizing: border-box;
+}
+#screen-content .crt-game-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+#screen-content .crt-game-kicker {
+  display: block;
+  color: var(--jhk-color-gray-255-a-5800);
+  font: 7px/1.3 var(--jhk-font-mono);
+  letter-spacing: 0.11em;
+}
+#screen-content .crt-game h1,
+#screen-content .crt-game h2 {
+  margin: 5px 0 2px;
+  color: var(--jhk-color-gray-221);
+  font: 400 16px/1.12 var(--jhk-font-display);
+  letter-spacing: 0.08em;
+}
+#screen-content .crt-game h2 {
+  font-size: 15px;
+}
+#screen-content .crt-game-truth {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  padding: 3px 5px;
+  border: 1px solid var(--jhk-color-gray-255-a-2200);
+  color: var(--jhk-color-gray-255-a-6500);
+  font: 6px var(--jhk-font-mono);
+  letter-spacing: 0.1em;
+}
+#screen-content .crt-game-subtitle {
+  margin: 0;
+  color: var(--jhk-color-gray-255-a-6500);
+  font: 7px/1.4 var(--jhk-font-mono);
+  letter-spacing: 0.13em;
+}
+#screen-content .crt-game-description {
+  margin: 7px 0 6px;
+  color: var(--jhk-color-gray-235-a-8200);
+  font: 8px/1.45 var(--jhk-font-reading);
+}
+#screen-content .crt-game-stage {
+  position: relative;
+  flex: 0 0 auto;
+  height: 78px;
+  min-height: 78px;
+  margin: 2px 0 4px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--jhk-color-gray-255-a-2400);
+  background: var(--jhk-color-gray-0-a-7200);
+}
+#screen-content .crt-game-stage-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      180deg,
+      var(--jhk-color-gray-0-a-1200) 0 44%,
+      var(--jhk-color-gray-0-a-5200) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      var(--jhk-color-gray-255-a-0350) 0 1px,
+      transparent 1px 15px
+    ),
+    radial-gradient(
+      ellipse at 76% 21%,
+      var(--jhk-color-gray-255-a-1800),
+      transparent 36%
+    ),
+    linear-gradient(
+      118deg,
+      var(--jhk-color-gray-18),
+      var(--jhk-color-gray-34) 62%,
+      var(--jhk-color-gray-13)
+    );
+}
+#screen-content .crt-game-stage.crt-return-channel {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      var(--jhk-color-gray-255-a-0350) 0 1px,
+      transparent 1px 13px
+    ),
+    linear-gradient(
+      120deg,
+      var(--jhk-color-gray-13),
+      var(--jhk-color-gray-25) 53%,
+      var(--jhk-color-gray-13)
+    );
+}
+#screen-content .crt-game-stage::before,
+#screen-content .crt-game-stage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+#screen-content .crt-game-stage.crt-forecourt::before {
+  left: 0;
+  right: 0;
+  bottom: 31px;
+  height: 1px;
+  background: var(--jhk-color-gray-255-a-3400);
+  transform: rotate(-4deg);
+}
+#screen-content .crt-game-stage.crt-forecourt::after {
+  right: 20%;
+  top: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--jhk-color-gray-255-a-0800);
+  box-shadow: 0 0 30px 11px var(--jhk-color-gray-255-a-1000);
+}
+#screen-content .crt-game-stage.crt-return-channel::before {
+  left: 9%;
+  right: 9%;
+  top: 44px;
+  height: 17px;
+  border: 1px solid var(--jhk-color-gray-255-a-3200);
+  border-radius: 20px;
+  box-shadow: 0 31px 0 -1px var(--jhk-color-gray-255-a-1500);
+}
+#screen-content .crt-game-stage-label {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  z-index: 1;
+  color: var(--jhk-color-gray-255-a-5000);
+  font: 6px var(--jhk-font-mono);
+  letter-spacing: 0.13em;
+}
+#screen-content .crt-game-hotspot {
+  position: absolute;
+  z-index: 2;
+  left: var(--hotspot-x);
+  top: var(--hotspot-y);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 51px;
+  max-width: 94px;
+  min-height: 24px;
+  padding: 3px 5px;
+  border: 1px solid var(--jhk-color-gray-255-a-3800);
+  background: var(--jhk-color-gray-0-a-8800);
+  color: var(--jhk-color-gray-221);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  text-align: center;
+}
+#screen-content .crt-game-hotspot:hover,
+#screen-content .crt-game-hotspot:focus-visible {
+  border-color: var(--jhk-color-gray-255-a-9000);
+  background: var(--jhk-color-gray-34);
+}
+#screen-content .crt-game-hotspot-label {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  color: inherit;
+  font: 6px/1.2 var(--jhk-font-mono);
+  letter-spacing: 0.025em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#screen-content .crt-game-hotspot-pickup {
+  border-style: dashed;
+  background: var(--jhk-color-gray-18);
+}
+#screen-content .crt-game-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 8px;
+  padding: 4px 0;
+  border-top: 1px solid var(--jhk-color-gray-255-a-2000);
+  border-bottom: 1px solid var(--jhk-color-gray-255-a-2000);
+  color: var(--jhk-color-gray-255-a-7000);
+  font: 6px/1.4 var(--jhk-font-mono);
+  letter-spacing: 0.045em;
+}
+#screen-content .crt-game-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+#screen-content .crt-game button,
+#screen-content .crt-game-file-label,
+#screen-content .crt-game-context-actions button,
+#artifact-content .crt-game-record-action {
+  margin: 5px 5px 5px 0;
+}
+#screen-content .crt-game button:focus-visible,
+#screen-content .crt-game-file-label:focus-within,
+#screen-content .crt-game-context-actions button:focus-visible,
+#artifact-content .crt-game-record-action:focus-visible {
+  outline: 2px solid var(--jhk-color-gray-221);
+  outline-offset: 2px;
+}
+#screen-content .crt-game button:hover,
+#screen-content .crt-game-file-label:hover,
+#screen-content .crt-game-context-actions button:hover,
+#artifact-content .crt-game-record-action:hover {
+  border-color: var(--jhk-color-gray-255-a-7200);
+  background: var(--jhk-color-gray-34);
+}
+#screen-content .crt-game-notice {
+  min-height: 22px;
+  margin: 5px 0 2px;
+  color: var(--jhk-color-gray-221);
+  font: 7px/1.4 var(--jhk-font-mono);
+}
+#screen-content .crt-game-footnote,
+#screen-content .crt-game-muted {
+  margin: auto 0 0;
+  padding-top: 4px;
+  color: var(--jhk-color-gray-255-a-4200);
+  font: 5.5px/1.35 var(--jhk-font-mono);
+  letter-spacing: 0.025em;
+}
+#screen-content .crt-game-panel {
+  gap: 7px;
+}
+#screen-content .crt-game-panel h2 {
+  margin-top: 5px;
+}
+#screen-content .crt-game-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#screen-content .crt-game-list li {
+  padding: 7px;
+  border: 1px solid var(--jhk-color-gray-255-a-1700);
+  background: var(--jhk-color-gray-0-a-2000);
+  color: var(--jhk-color-gray-235-a-8200);
+  font: 8px/1.45 var(--jhk-font-reading);
+}
+#screen-content .crt-game-list strong {
+  display: inline-block;
+  margin-right: 8px;
+  color: var(--jhk-color-gray-238);
+}
+#screen-content .crt-game-list span {
+  color: var(--jhk-color-gray-255-a-5500);
+  font: 6px var(--jhk-font-mono);
+}
+#screen-content .crt-game-list p {
+  margin: 4px 0 0;
+}
+#screen-content .crt-game-empty-item {
+  color: var(--jhk-color-gray-255-a-5600);
+  font: 7px/1.5 var(--jhk-font-mono);
+}
+#screen-content .crt-game-data-actions {
+  display: grid;
+  gap: 5px;
+}
+#screen-content .crt-game-file-label {
+  position: relative;
+  overflow: hidden;
+}
+#screen-content .crt-game-file-label input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+#screen-content .crt-game-back {
+  margin-top: auto;
+}
+#screen-content .crt-game-context-actions {
+  position: absolute;
+  right: 6px;
+  bottom: 5px;
+  z-index: 45;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  max-width: 85%;
+  pointer-events: auto;
+}
+#screen-content .crt-game-context-actions button {
+  min-height: 25px;
+  background: var(--jhk-color-gray-0-a-9400);
+}
+#artifact-content .crt-game-record-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 290px);
+  min-height: 34px;
+  margin: -8px 0 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--jhk-color-gray-255-a-4200);
+  background: var(--jhk-color-gray-0-a-8800);
+  color: var(--jhk-color-gray-221);
+  font: 700 8px/1.25 var(--jhk-font-mono);
+  letter-spacing: 0.09em;
+  text-align: center;
+  cursor: pointer;
+}
+@media (max-width: 560px) {
+  #screen-content .crt-game {
+    padding: 9px 10px 7px;
+  }
+  #screen-content .crt-game-stage {
+    height: 78px;
+    min-height: 78px;
+  }
+  #screen-content .crt-game h1 {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #screen-content .crt-game *,
+  #screen-content .crt-game-context-actions *,
+  #artifact-content .crt-game-record-action {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Visitor-authored Field Impression composer — stays inside the existing CRT. */
+#screen-content .crt-game-impression-form {
+  display: grid;
+  gap: 5px;
+  margin: 4px 0 3px;
+  padding: 7px;
+  border: 1px solid var(--jhk-color-gray-255-a-2200);
+  background: var(--jhk-color-gray-0-a-2000);
+}
+#screen-content .crt-game-impression-form label {
+  display: grid;
+  gap: 2px;
+  color: var(--jhk-color-gray-235-a-8400);
+  font: 7px/1.35 var(--jhk-font-mono);
+  letter-spacing: 0.055em;
+}
+#screen-content .crt-game-impression-form label span,
+#screen-content .crt-game-impression-help {
+  color: var(--jhk-color-gray-255-a-5000);
+  font: 6px/1.4 var(--jhk-font-mono);
+  letter-spacing: 0.015em;
+}
+#screen-content .crt-game-impression-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 53px;
+  max-height: 90px;
+  padding: 6px;
+  border: 1px solid var(--jhk-color-gray-255-a-2800);
+  border-radius: 0;
+  background: var(--jhk-color-gray-0-a-8200);
+  color: var(--jhk-color-gray-238);
+  font: 8px/1.45 var(--jhk-font-reading);
+  resize: vertical;
+}
+#screen-content .crt-game-impression-form textarea::placeholder {
+  color: var(--jhk-color-gray-255-a-3800);
+}
+#screen-content .crt-game-impression-form textarea:focus-visible {
+  border-color: var(--jhk-color-gray-235-a-7800);
+  outline: 2px solid var(--jhk-color-gray-255-a-6500);
+  outline-offset: 2px;
+}
+#screen-content .crt-game-impression-help {
+  margin: 0;
+}
+#screen-content .crt-game-impression-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+#screen-content .crt-game-impression-form button {
+  min-height: 27px;
+  padding: 5px 8px;
+  border: 1px solid var(--jhk-color-gray-255-a-3800);
+  background: var(--jhk-color-gray-13);
+  color: var(--jhk-color-gray-238);
+  font: 6px/1.2 var(--jhk-font-mono);
+  letter-spacing: 0.07em;
+}
+#screen-content .crt-game-impression-form button:focus-visible,
+#screen-content .crt-game-impression-form button:hover {
+  border-color: var(--jhk-color-gray-255-a-8200);
+  background: var(--jhk-color-gray-34);
+  outline: 2px solid var(--jhk-color-gray-255-a-6500);
+  outline-offset: 2px;
+}
+#screen-content .crt-game-impression-status {
+  min-height: 0;
+  margin: 0;
+  color: var(--jhk-color-gray-235-a-8200);
+  font: 6px/1.4 var(--jhk-font-mono);
+}
+
+/* Owner correction JH-UI-001-C4: the CRT is a compact operating display.
+   Long descriptions and secondary panel content stay available in disclosures;
+   the single .crt-game container remains the only scroll surface. */
+#screen-content .crt-game {
+  padding: 7px 9px 5px;
+  gap: 0;
+}
+#screen-content .crt-game-header {
+  gap: 5px;
+}
+#screen-content .crt-game-kicker {
+  font-size: 6px;
+  line-height: 1.2;
+}
+#screen-content .crt-game h1,
+#screen-content .crt-game h2 {
+  margin: 3px 0 1px;
+  font-size: 13px;
+  line-height: 1.1;
+}
+#screen-content .crt-game h2 {
+  font-size: 12px;
+}
+#screen-content .crt-game-subtitle {
+  max-width: 100%;
+  font-size: 6px;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+}
+#screen-content .crt-game-truth {
+  margin-top: 1px;
+  padding: 2px 4px;
+  font-size: 5px;
+}
+#screen-content .crt-game-orientation {
+  flex: 0 0 auto;
+  margin: 2px 0 3px;
+  color: var(--jhk-color-gray-235-a-8200);
+}
+#screen-content .crt-game-orientation summary,
+#screen-content .crt-game-history > summary,
+#screen-content .crt-game-composer > summary,
+#screen-content .crt-game-item-detail > summary,
+#screen-content .crt-game-save-scope > summary,
+#screen-content .crt-game-save-tools > summary {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  color: var(--jhk-color-gray-255-a-7200);
+  font: 6px/1.35 var(--jhk-font-mono);
+  letter-spacing: 0.045em;
+  cursor: pointer;
+}
+#screen-content .crt-game-orientation summary:focus-visible,
+#screen-content .crt-game-history > summary:focus-visible,
+#screen-content .crt-game-composer > summary:focus-visible,
+#screen-content .crt-game-item-detail > summary:focus-visible,
+#screen-content .crt-game-save-scope > summary:focus-visible,
+#screen-content .crt-game-save-tools > summary:focus-visible {
+  outline: 2px solid var(--jhk-color-gray-221);
+  outline-offset: 2px;
+}
+#screen-content .crt-game-orientation[open] {
+  padding: 3px 5px;
+  border-left: 1px solid var(--jhk-color-gray-255-a-2800);
+  background: var(--jhk-color-gray-0-a-2000);
+}
+#screen-content .crt-game-orientation .crt-game-description {
+  margin: 3px 0 1px;
+  font-size: 7px;
+  line-height: 1.35;
+}
+#screen-content .crt-game-stage {
+  height: 78px;
+  min-height: 78px;
+  margin: 2px 0 4px;
+}
+#screen-content .crt-game-status {
+  gap: 2px 6px;
+  padding: 3px 0;
+  font-size: 5.5px;
+  line-height: 1.25;
+}
+#screen-content .crt-game-notice {
+  min-height: 14px;
+  margin: 3px 0 1px;
+  font-size: 6px;
+  line-height: 1.25;
+}
+#screen-content .crt-game-footnote {
+  padding-top: 2px;
+  font-size: 5px;
+  line-height: 1.2;
+}
+#screen-content .crt-game-panel {
+  min-height: 100%;
+  gap: 4px;
+}
+#screen-content .crt-game-panel-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#screen-content .crt-game-panel-count,
+#screen-content .crt-game-panel-state {
+  max-width: 48%;
+  color: var(--jhk-color-gray-255-a-6500);
+  font: 5px/1.3 var(--jhk-font-mono);
+  text-align: right;
+}
+#screen-content .crt-game-panel-summary {
+  margin: 1px 0 3px;
+  color: var(--jhk-color-gray-255-a-6500);
+  font: 6px/1.35 var(--jhk-font-reading);
+}
+#screen-content .crt-game-list {
+  gap: 3px;
+}
+#screen-content .crt-game-list li {
+  padding: 4px 5px;
+}
+#screen-content .crt-game-list-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px;
+}
+#screen-content .crt-game-list-heading strong {
+  margin: 0;
+  font-size: 7px;
+}
+#screen-content .crt-game-list-heading span {
+  flex: 0 0 auto;
+  font-size: 5px;
+}
+#screen-content .crt-game-list li > p {
+  margin: 3px 0 0;
+  font-size: 7px;
+  line-height: 1.3;
+}
+#screen-content .crt-game-item-detail {
+  margin-top: 3px;
+}
+#screen-content .crt-game-item-detail > summary,
+#screen-content .crt-game-history > summary,
+#screen-content .crt-game-composer > summary,
+#screen-content .crt-game-save-scope > summary,
+#screen-content .crt-game-save-tools > summary {
+  padding: 2px 0;
+}
+#screen-content .crt-game-history,
+#screen-content .crt-game-composer,
+#screen-content .crt-game-save-scope,
+#screen-content .crt-game-save-tools {
+  flex: 0 0 auto;
+  margin: 1px 0 3px;
+  padding: 3px 5px;
+  border: 1px solid var(--jhk-color-gray-255-a-1400);
+  background: var(--jhk-color-gray-0-a-2000);
+}
+#screen-content .crt-game-history .crt-game-list {
+  margin-top: 3px;
+}
+#screen-content .crt-game-composer .crt-game-impression-form {
+  margin: 4px 0 1px;
+  padding: 5px;
+}
+#screen-content .crt-game-composer .crt-game-impression-form textarea {
+  min-height: 42px;
+}
+#screen-content .crt-game-save-tools .crt-game-data-actions {
+  margin-top: 3px;
+}
+#screen-content .crt-game-data-actions {
+  gap: 3px;
+}
+#screen-content .crt-game-data-actions button,
+#screen-content .crt-game-data-actions .crt-game-file-label {
+  min-height: 24px;
+  margin: 1px 0;
+  padding: 4px 6px;
+  font-size: 6px;
+}
+#screen-content .crt-game-panel .crt-game-back {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  align-self: flex-end;
+  flex: 0 0 auto;
+  min-height: 23px;
+  margin: auto 0 0;
+  padding: 4px 7px;
+  border-color: var(--jhk-color-gray-255-a-2800);
+  background: var(--jhk-color-gray-0-a-9400);
+  box-shadow: 0 -4px 7px var(--jhk-color-gray-0-a-7200);
+  font-size: 6px;
+}
+@media (max-width: 560px) {
+  #screen-content .crt-game {
+    padding: 6px 8px 4px;
+  }
+  #screen-content .crt-game-stage {
+    height: 78px;
+    min-height: 78px;
+  }
+}
+
+/* Owner follow-up: readable scene controls without changing cabinet or CRT geometry.
+   Authored scene coordinates remain attached to each control for reference. */
+#screen-content .crt-game-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(36px, auto);
+  align-content: start;
+  gap: 5px;
+  height: auto;
+  min-height: 94px;
+  margin: 5px 0 7px;
+  padding: 25px 8px 7px;
+  overflow: visible;
+}
+#screen-content .crt-game-stage-label {
+  top: 7px;
+  right: 9px;
+  font-size: 7px;
+}
+#screen-content .crt-game-hotspot {
+  position: relative;
+  inset: auto;
+  z-index: 2;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  min-height: 36px;
+  padding: 7px 9px;
+  transform: none;
+  text-align: left;
+  background: var(--jhk-color-gray-0-a-8800);
+}
+#screen-content .crt-game-hotspot-label {
+  min-width: 0;
+  max-width: none;
+  overflow: visible;
+  font: 8px/1.2 var(--jhk-font-mono);
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+#screen-content .crt-game-hotspot:hover,
+#screen-content .crt-game-hotspot:focus-visible {
+  background: var(--jhk-color-gray-34);
+}
+
+/* Restore a legible hierarchy to the compact operating display. */
+#screen-content .crt-game {
+  padding: 8px 11px 7px;
+  gap: 2px;
+}
+#screen-content .crt-game-kicker {
+  font-size: 7px;
+  line-height: 1.3;
+}
+#screen-content .crt-game h1,
+#screen-content .crt-game h2 {
+  margin: 4px 0 2px;
+  font-size: 16px;
+  line-height: 1.2;
+}
+#screen-content .crt-game h2 {
+  font-size: 15px;
+}
+#screen-content .crt-game-subtitle {
+  font-size: 7px;
+  line-height: 1.4;
+}
+#screen-content .crt-game-truth {
+  padding: 3px 5px;
+  font-size: 6px;
+  line-height: 1.3;
+}
+#screen-content .crt-game-orientation summary,
+#screen-content .crt-game-history > summary,
+#screen-content .crt-game-composer > summary,
+#screen-content .crt-game-item-detail > summary,
+#screen-content .crt-game-save-scope > summary,
+#screen-content .crt-game-save-tools > summary {
+  font-size: 7.5px;
+  line-height: 1.4;
+}
+#screen-content .crt-game-orientation .crt-game-description {
+  margin: 4px 0 2px;
+  font-size: 8px;
+  line-height: 1.5;
+}
+#screen-content .crt-game-status {
+  gap: 3px 8px;
+  padding: 4px 0;
+  font-size: 6.5px;
+  line-height: 1.4;
+}
+#screen-content .crt-game-notice {
+  min-height: 18px;
+  margin: 4px 0 2px;
+  font-size: 7px;
+  line-height: 1.4;
+}
+#screen-content .crt-game-footnote {
+  padding-top: 3px;
+  font-size: 5.8px;
+  line-height: 1.35;
+}
+#screen-content .crt-game-panel-count,
+#screen-content .crt-game-panel-state {
+  font-size: 6px;
+  line-height: 1.4;
+}
+#screen-content .crt-game-panel-summary {
+  margin: 2px 0 4px;
+  font-size: 7.5px;
+  line-height: 1.45;
+}
+#screen-content .crt-game-list {
+  gap: 4px;
+}
+#screen-content .crt-game-list li {
+  padding: 6px 7px;
+  font-size: 8px;
+  line-height: 1.5;
+}
+#screen-content .crt-game-list-heading strong {
+  font-size: 8px;
+}
+#screen-content .crt-game-list-heading span {
+  font-size: 5.8px;
+}
+#screen-content .crt-game-list li > p {
+  margin: 4px 0 1px;
+  font-size: 8px;
+  line-height: 1.5;
+}
+#screen-content .crt-game-empty-item {
+  font-size: 7.5px;
+  line-height: 1.5;
+}
+#screen-content .crt-game button:not(.crt-game-hotspot),
+#screen-content .crt-game-file-label {
+  min-height: 30px;
+  padding: 6px 9px;
+  font-size: 7.5px;
+  line-height: 1.35;
+}
+#screen-content .crt-game-context-actions button {
+  min-height: 30px;
+}
+#screen-content .crt-game-data-actions button,
+#screen-content .crt-game-data-actions .crt-game-file-label {
+  min-height: 32px;
+  padding: 7px 9px;
+  font-size: 7.5px;
+}
+#screen-content .crt-game-panel .crt-game-back {
+  min-height: 30px;
+  padding: 6px 9px;
+  font-size: 7.5px;
+}
+#screen-content .crt-game-impression-form label {
+  font-size: 7.5px;
+}
+#screen-content .crt-game-impression-help,
+#screen-content .crt-game-impression-form label span {
+  font-size: 6.5px;
+  line-height: 1.45;
+}
+#screen-content .crt-game-impression-form textarea {
+  min-height: 48px;
+  font-size: 9px;
+  line-height: 1.5;
+}
+#screen-content .crt-game-impression-form button {
+  min-height: 30px;
+  padding: 6px 9px;
+  font-size: 7.5px;
+}
+@media (max-width: 560px) {
+  #screen-content .crt-game-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(36px, auto);
+    min-height: 0;
+    padding: 23px 7px 7px;
+  }
+  #screen-content .crt-game-hotspot {
+    min-height: 38px;
+    padding: 8px;
+  }
+  #screen-content .crt-game-hotspot-label {
+    font-size: 9.2px;
+    line-height: 1.3;
+  }
+  #screen-content .crt-game {
+    padding: 7px 9px 6px;
+  }
+  #screen-content .crt-game h1 {
+    font-size: 17px;
+  }
+  #screen-content .crt-game-notice,
+  #screen-content .crt-game-panel-summary {
+    font-size: 8px;
+  }
+}
+
+/* Interface scale pass — CRT game labels and buttons stay readable at machine scale. */
+#screen-content .crt-game-hotspot {
+  min-height: 38px;
+  padding: 8px 9px;
+}
+#screen-content .crt-game-hotspot-label {
+  font-size: 9px;
+  line-height: 1.3;
+}
+#screen-content .crt-game-status {
+  font-size: 7px;
+  line-height: 1.45;
+}
+#screen-content .crt-game-notice {
+  font-size: 7.8px;
+  line-height: 1.45;
+}
+#screen-content .crt-game-footnote {
+  font-size: 6.3px;
+  line-height: 1.4;
+}
+#screen-content .crt-game-panel-count,
+#screen-content .crt-game-panel-state {
+  font-size: 6.5px;
+}
+#screen-content .crt-game-panel-summary {
+  font-size: 8.5px;
+  line-height: 1.5;
+}
+#screen-content .crt-game-list li,
+#screen-content .crt-game-list li > p {
+  font-size: 9px;
+  line-height: 1.5;
+}
+#screen-content .crt-game-list-heading strong {
+  font-size: 9px;
+}
+#screen-content .crt-game-list-heading span {
+  font-size: 6.5px;
+}
+#screen-content .crt-game button:not(.crt-game-hotspot),
+#screen-content .crt-game-file-label {
+  min-height: 34px;
+  padding: 7px 10px;
+  font-size: 8px;
+}
+#screen-content .crt-game-context-actions button {
+  min-height: 34px;
+}
+#screen-content .crt-game-data-actions button,
+#screen-content .crt-game-data-actions .crt-game-file-label {
+  min-height: 36px;
+  padding: 8px 10px;
+  font-size: 8px;
+}
+#screen-content .crt-game-panel .crt-game-back {
+  min-height: 34px;
+  padding: 7px 10px;
+  font-size: 8px;
+}
+#screen-content .crt-game-impression-form label {
+  font-size: 8px;
+}
+#screen-content .crt-game-impression-help,
+#screen-content .crt-game-impression-form label span {
+  font-size: 7px;
+}
+#screen-content .crt-game-impression-form textarea {
+  font-size: 9.5px;
+}
+#screen-content .crt-game-impression-form button {
+  min-height: 34px;
+  font-size: 8px;
+}
+@media (max-width: 560px) {
+  #screen-content .crt-game-hotspot {
+    min-height: 38px;
+    padding: 8px;
+  }
+  #screen-content .crt-game-hotspot-label {
+    font-size: 9.2px;
+  }
+}

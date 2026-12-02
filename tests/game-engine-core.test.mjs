@@ -1,0 +1,557 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import vm from "node:vm";
+
+const plain = (value) => JSON.parse(JSON.stringify(value));
+
+async function loadApi() {
+  const context = vm.createContext({ console });
+  context.window = context;
+  for (const path of [
+    "js/game-conditions.js",
+    "js/game-state.js",
+    "js/game-save.js",
+    "js/game-engine.js",
+  ]) {
+    const source = await readFile(
+      new URL("../" + path, import.meta.url),
+      "utf8",
+    );
+    vm.runInContext(source, context, { filename: path });
+  }
+  return context.JIHANKI_GAME_ENGINE;
+}
+
+function definition() {
+  return {
+    world: {
+      id: "forecourt-test",
+      startingSceneId: "cabinet-forecourt",
+      scenes: [
+        {
+          id: "cabinet-forecourt",
+          title: "Cabinet Forecourt",
+          truthLayer: "fictional",
+          description: "A roadside cabinet.",
+          exits: ["machine-interior"],
+          hotspots: [
+            {
+              id: "cabinet-face",
+              actionId: "inspect-cabinet",
+              action: "inspect",
+              label: "Inspect cabinet",
+              response: "A warm cabinet.",
+            },
+            {
+              id: "photo-record",
+              action: "archive-record",
+              archiveRecordId: "photo-02",
+              label: "Photograph",
+            },
+            {
+              id: "paper-tray",
+              action: "collect",
+              objectId: "carbon-slip",
+              label: "Paper slip",
+            },
+            {
+              id: "side-seam",
+              action: "enter",
+              targetSceneId: "machine-interior",
+              label: "Side seam",
+            },
+          ],
+        },
+        {
+          id: "machine-interior",
+          title: "Machine Interior",
+          truthLayer: "fictional",
+          description: "A narrow channel behind the display.",
+          exits: ["cabinet-forecourt"],
+          hotspots: [
+            { id: "relay-plate", action: "inspect", label: "Relay plate" },
+            { id: "return-pipe", action: "listen", label: "Return pipe" },
+            {
+              id: "compare-marks",
+              action: "compare",
+              questId: "three-marks",
+              label: "Compare marks",
+            },
+            {
+              id: "paper-slot",
+              action: "use",
+              requiredObjectId: "carbon-slip",
+              label: "Paper slot",
+              flagOnUse: "paper-seated",
+            },
+            {
+              id: "return-home",
+              action: "enter",
+              targetSceneId: "cabinet-forecourt",
+              label: "Return",
+            },
+          ],
+        },
+      ],
+    },
+    objects: [
+      {
+        id: "carbon-slip",
+        name: "Carbon Slip",
+        description: "A blank paper slip.",
+        truthLayer: "fictional",
+        sourceRecordIds: [],
+        inspectionText: "Three shallow cuts.",
+        persistent: true,
+        useTargets: ["paper-slot"],
+        sceneId: "cabinet-forecourt",
+      },
+      {
+        id: "rubbing",
+        name: "Return Rubbing",
+        description: "A fictional impression.",
+        truthLayer: "fictional",
+        sourceRecordIds: [],
+        inspectionText: "The marks align.",
+        persistent: true,
+        useTargets: [],
+      },
+    ],
+    quests: [
+      {
+        id: "three-marks",
+        title: "The Three Marks",
+        description: "An optional comparison.",
+        truthLayer: "fictional",
+        status: "optional",
+        completionActionId: "compare-marks",
+        startConditions: [
+          { type: "scene-visited", sceneId: "machine-interior" },
+        ],
+        stages: [
+          {
+            id: "alignment",
+            conditions: [
+              { type: "object-collected", objectId: "carbon-slip" },
+              { type: "hotspot-inspected", hotspotId: "relay-plate" },
+              { type: "sound-heard", hotspotId: "return-pipe" },
+            ],
+            notebookText: "The three marks settle into one alignment.",
+          },
+        ],
+        completionText: "A rubbing is recorded.",
+        rewards: [
+          { type: "add-object", objectId: "rubbing" },
+          { type: "set-flag", flag: "pattern-read" },
+        ],
+      },
+    ],
+  };
+}
+
+test("Systems-owned JSON schemas are valid and version the data contracts", async () => {
+  const world = JSON.parse(
+    await readFile(
+      new URL("../schemas/game-world.schema.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  const objects = JSON.parse(
+    await readFile(
+      new URL("../schemas/game-objects.schema.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  const quests = JSON.parse(
+    await readFile(
+      new URL("../schemas/game-quest.schema.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  const save = JSON.parse(
+    await readFile(
+      new URL("../schemas/game-save.schema.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  assert.equal(world.$schema, "https://json-schema.org/draft/2020-12/schema");
+  assert.equal(objects.type, "array");
+  assert.equal(quests.items.properties.status.enum.includes("optional"), true);
+  assert.equal(save.properties.schemaVersion.const, 1);
+  assert.equal(save.properties.format.const, "jihanki-game-engine-save");
+});
+
+test("the engine accepts the current composite Cabinet Forecourt data without editing it", async () => {
+  const api = await loadApi();
+  const world = JSON.parse(
+    await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
+  );
+  const engine = api.create({ world });
+  assert.equal(engine.getSnapshot().currentSceneId, "cabinet-forecourt");
+  assert.equal(engine.getSnapshot().quests[0].status, "optional");
+  assert.equal(engine.collect("obj-carbon-slip").accepted, true);
+  engine.enterScene("machine-interior");
+  engine.inspect("relay-plate");
+  engine.performAction("return-pipe");
+  assert.equal(
+    engine.getSnapshot().questProgress["quest-three-marks"].status,
+    "ready",
+  );
+  engine.performAction("three-cut-marks");
+  assert.equal(
+    engine.getSnapshot().questProgress["quest-three-marks"].status,
+    "complete",
+  );
+  assert.ok(
+    engine.getSnapshot().inventoryObjectIds.includes("obj-return-rubbing"),
+  );
+  assert.deepEqual(world.scenes[0].spots[0].id, "cabinet-face");
+});
+
+test("the public API is exposed and creates an isolated initial state", async () => {
+  const api = await loadApi();
+  assert.equal(typeof api.create, "function");
+  const engine = api.create(definition());
+  const snapshot = engine.getSnapshot();
+  assert.equal(snapshot.currentSceneId, "cabinet-forecourt");
+  assert.deepEqual(plain(snapshot.visitedSceneIds), ["cabinet-forecourt"]);
+  assert.deepEqual(plain(snapshot.inventoryObjectIds), []);
+  assert.equal(snapshot.persistence.readOnly, false);
+  assert.equal(snapshot.machineDisplay.hostApplication, "jihanki");
+  assert.equal(snapshot.machineDisplay.surface, "crt");
+  assert.equal(snapshot.machineDisplay.mode, "game");
+  assert.equal(snapshot.machineDisplay.sceneId, "cabinet-forecourt");
+  assert.equal(snapshot.machineDisplay.hotspots.length, 4);
+  assert.equal(snapshot.machineDisplay.returnToStartAvailable, false);
+  for (const method of [
+    "getSnapshot",
+    "subscribe",
+    "enterScene",
+    "returnToStart",
+    "inspect",
+    "collect",
+    "useObject",
+    "performAction",
+    "recordImpression",
+    "save",
+    "exportSave",
+    "importSave",
+    "reset",
+  ]) {
+    assert.equal(typeof engine[method], "function", method);
+  }
+});
+
+test("scene transitions follow declared exits and return to the starting cabinet", async () => {
+  const api = await loadApi();
+  const engine = api.create(definition());
+  const blocked = engine.enterScene("unknown-room");
+  assert.equal(blocked.accepted, false);
+  assert.equal(blocked.reason, "scene-is-not-a-current-exit");
+  const entered = engine.performAction("side-seam");
+  assert.equal(entered.accepted, true);
+  assert.equal(entered.snapshot.currentSceneId, "machine-interior");
+  const returned = engine.enterScene("cabinet-forecourt");
+  assert.equal(returned.accepted, true);
+  assert.equal(returned.snapshot.currentSceneId, "cabinet-forecourt");
+  assert.deepEqual(plain(returned.snapshot.visitedSceneIds), [
+    "cabinet-forecourt",
+    "machine-interior",
+  ]);
+});
+
+test("engine returnToStart returns to the configured starting scene without requiring a declared exit or clearing progress", async () => {
+  const api = await loadApi();
+  const game = definition();
+  game.world.scenes[1].exits = [];
+  const engine = api.create(game);
+  engine.collect("carbon-slip");
+  engine.enterScene("machine-interior");
+  engine.inspect("relay-plate");
+  assert.equal(engine.getSnapshot().machineDisplay.sceneId, "machine-interior");
+  assert.equal(
+    engine.getSnapshot().machineDisplay.returnToStartAvailable,
+    true,
+  );
+  const result = engine.returnToStart();
+  assert.equal(result.accepted, true);
+  assert.equal(result.result.sceneId, "cabinet-forecourt");
+  assert.equal(result.snapshot.currentSceneId, "cabinet-forecourt");
+  assert.equal(result.snapshot.machineDisplay.sceneId, "cabinet-forecourt");
+  assert.equal(result.snapshot.machineDisplay.returnToStartAvailable, false);
+  assert.deepEqual(plain(result.snapshot.inventoryObjectIds), ["carbon-slip"]);
+  assert.ok(result.snapshot.visitedSceneIds.includes("machine-interior"));
+  assert.ok(result.snapshot.inspectedHotspotIds.includes("relay-plate"));
+  assert.equal(engine.returnToStart().result.alreadyAtStart, true);
+});
+
+test("inspection is limited to the current scene and retains canonical archive IDs", async () => {
+  const api = await loadApi();
+  const engine = api.create(definition());
+  assert.equal(
+    engine.inspect("relay-plate").reason,
+    "hotspot-not-in-current-scene",
+  );
+  const opened = engine.performAction("photo-record");
+  assert.equal(opened.accepted, true);
+  assert.deepEqual(plain(opened.snapshot.viewedArchiveRecordIds), ["photo-02"]);
+  assert.equal(opened.snapshot.inventoryObjectIds.length, 0);
+  const inspected = engine.inspect("cabinet-face");
+  assert.equal(inspected.accepted, true);
+  assert.ok(inspected.snapshot.inspectedHotspotIds.includes("cabinet-face"));
+});
+
+test("collection is location-aware, idempotent and separate from archive record data", async () => {
+  const api = await loadApi();
+  const engine = api.create(definition());
+  const notHere = engine.collect("rubbing");
+  assert.equal(notHere.accepted, false);
+  assert.equal(notHere.reason, "object-not-available-in-current-scene");
+  const first = engine.collect("carbon-slip");
+  assert.equal(first.accepted, true);
+  assert.deepEqual(plain(first.snapshot.inventoryObjectIds), ["carbon-slip"]);
+  const repeated = engine.collect("carbon-slip");
+  assert.equal(repeated.accepted, true);
+  assert.equal(repeated.result.alreadyCollected, true);
+  assert.equal(repeated.snapshot.inventoryObjectIds.length, 1);
+  assert.deepEqual(plain(repeated.snapshot.viewedArchiveRecordIds), []);
+});
+
+test("object use checks inventory and the target use contract", async () => {
+  const api = await loadApi();
+  const engine = api.create(definition());
+  const missing = engine.useObject("carbon-slip", "paper-slot");
+  assert.equal(missing.accepted, false);
+  assert.equal(missing.reason, "object-not-in-inventory");
+  engine.collect("carbon-slip");
+  engine.enterScene("machine-interior");
+  const wrongTarget = engine.useObject("carbon-slip", "relay-plate");
+  assert.equal(wrongTarget.accepted, false);
+  assert.equal(wrongTarget.reason, "object-cannot-be-used-on-target");
+  const used = engine.useObject("carbon-slip", "paper-slot");
+  assert.equal(used.accepted, true);
+  assert.equal(used.snapshot.flags["paper-seated"], true);
+  assert.deepEqual(plain(used.snapshot.usedObjectTargets), [
+    { objectId: "carbon-slip", targetId: "paper-slot" },
+  ]);
+});
+
+test("ordered quest progression requires all three deterministic conditions", async () => {
+  const api = await loadApi();
+  const engine = api.create(definition());
+  engine.collect("carbon-slip");
+  engine.enterScene("machine-interior");
+  engine.inspect("relay-plate");
+  let progress = engine.getSnapshot().questProgress["three-marks"];
+  assert.equal(progress.status, "active");
+  assert.equal(progress.completedStageIds.length, 0);
+  engine.performAction("return-pipe");
+  const snapshot = engine.getSnapshot();
+  progress = snapshot.questProgress["three-marks"];
+  assert.equal(progress.status, "ready");
+  assert.deepEqual(plain(progress.completedStageIds), ["alignment"]);
+  assert.ok(
+    !snapshot.inventoryObjectIds.includes("rubbing"),
+    "conditions alone do not grant the reward",
+  );
+  const compared = engine.performAction("compare-marks");
+  assert.equal(compared.accepted, true);
+  const completed = compared.snapshot;
+  assert.equal(completed.questProgress["three-marks"].status, "complete");
+  assert.ok(completed.inventoryObjectIds.includes("rubbing"));
+  assert.equal(completed.flags["pattern-read"], true);
+  assert.ok(
+    completed.notebookEntries.some((note) => note.text.includes("three marks")),
+  );
+  assert.ok(
+    completed.notebookEntries.some((note) => note.text.includes("rubbing")),
+  );
+  assert.equal(
+    engine.performAction("compare-marks").result.alreadyCompleted,
+    true,
+  );
+});
+
+test("a quest does not activate before its start conditions are met", async () => {
+  const api = await loadApi();
+  const engine = api.create(definition());
+  assert.equal(
+    engine.getSnapshot().questProgress["three-marks"].status,
+    "locked",
+  );
+  engine.enterScene("machine-interior");
+  assert.equal(
+    engine.getSnapshot().questProgress["three-marks"].status,
+    "active",
+  );
+});
+
+test("subscriptions receive scene, inspection, object and quest changes", async () => {
+  const api = await loadApi();
+  const engine = api.create(definition());
+  const received = [];
+  const unsubscribe = engine.subscribe((snapshot, event) => {
+    received.push({
+      scene: snapshot.currentSceneId,
+      type: event.type,
+      types: event.events.map((item) => item.type),
+    });
+  });
+  engine.collect("carbon-slip");
+  engine.enterScene("machine-interior");
+  engine.inspect("relay-plate");
+  engine.performAction("return-pipe");
+  engine.performAction("compare-marks");
+  assert.ok(received.some((item) => item.type === "scene-entered"));
+  engine.returnToStart();
+  assert.ok(received.some((item) => item.type === "machine-home"));
+  assert.ok(received.some((item) => item.types.includes("hotspot-inspected")));
+  assert.ok(received.some((item) => item.types.includes("object-collected")));
+  assert.ok(received.some((item) => item.types.includes("quest-completed")));
+  unsubscribe();
+  const count = received.length;
+  engine.inspect("return-pipe");
+  assert.equal(received.length, count);
+});
+
+test("snapshots are detached copies and cannot mutate private engine state", async () => {
+  const api = await loadApi();
+  const engine = api.create(definition());
+  const snapshot = engine.getSnapshot();
+  snapshot.inventoryObjectIds.push("forged-object");
+  snapshot.currentScene.title = "Overwritten";
+  assert.deepEqual(plain(engine.getSnapshot().inventoryObjectIds), []);
+  assert.equal(engine.getSnapshot().currentScene.title, "Cabinet Forecourt");
+});
+
+test("invalid content and unknown condition references are rejected before engine creation", async () => {
+  const api = await loadApi();
+  const invalidAction = definition();
+  invalidAction.world.scenes[0].hotspots[0].action = "execute-script";
+  assert.throws(
+    () => api.create(invalidAction),
+    (error) => error.name === "GameEngineConfigurationError",
+  );
+  const invalidCondition = definition();
+  invalidCondition.quests[0].stages[0].conditions[0].objectId = "missing";
+  assert.throws(() => api.create(invalidCondition), /unknown object/);
+});
+
+test("a malformed save state is never accepted by the runtime validator", async () => {
+  const api = await loadApi();
+  const invalid = definition();
+  invalid.objects[0].persistent = "yes";
+  assert.throws(() => api.create(invalid), /persistent must be boolean/);
+});
+
+test("action conditions and flag conditions are evaluated from state only", async () => {
+  const api = await loadApi();
+  const game = definition();
+  game.quests[0].stages[0].conditions = [
+    { type: "flag-set", flag: "paper-seated" },
+    { type: "action-performed", actionId: "return-pipe" },
+  ];
+  const engine = api.create(game);
+  engine.collect("carbon-slip");
+  engine.enterScene("machine-interior");
+  engine.useObject("carbon-slip", "paper-slot");
+  assert.equal(
+    engine.getSnapshot().questProgress["three-marks"].status,
+    "active",
+  );
+  engine.performAction("return-pipe");
+  assert.equal(
+    engine.getSnapshot().questProgress["three-marks"].status,
+    "ready",
+  );
+  engine.performAction("compare-marks");
+  assert.equal(
+    engine.getSnapshot().questProgress["three-marks"].status,
+    "complete",
+  );
+});
+
+test("visitor Field Impressions are bounded interpretive notes in the isolated game save", async () => {
+  const api = await loadApi();
+  const values = new Map([
+    ["jihanki.collection.v1", "archive-collection-untouched"],
+    ["jihanki.receipts.v1", "archive-receipts-untouched"],
+    ["jihanki.machine.v1", "machine-state-untouched"],
+  ]);
+  const storage = {
+    getItem(key) {
+      return values.has(key) ? values.get(key) : null;
+    },
+    setItem(key, value) {
+      values.set(key, String(value));
+    },
+    removeItem(key) {
+      values.delete(key);
+    },
+  };
+  const engine = api.create({ ...definition(), storage });
+  const events = [];
+  engine.subscribe((_snapshot, event) => events.push(event));
+
+  assert.equal(engine.recordImpression("   ").reason, "empty-impression");
+  assert.equal(
+    engine.recordImpression("x".repeat(501)).reason,
+    "impression-too-long",
+  );
+  assert.equal(engine.getSnapshot().notebookEntries.length, 0);
+
+  const recorded = engine.recordImpression(
+    "  A quiet pause beside the return pipe.  ",
+  );
+  assert.equal(recorded.accepted, true);
+  assert.equal(
+    recorded.result.message,
+    "Field impression recorded in this browser.",
+  );
+  const entry = engine.getSnapshot().notebookEntries[0];
+  assert.equal(entry.kind, "visitor-impression");
+  assert.equal(entry.truthLayer, "interpretive");
+  assert.equal(entry.text, "A quiet pause beside the return pipe.");
+  assert.deepEqual(plain(entry.sourceRecordIds), []);
+  assert.ok(events.some((event) => event.type === "impression-recorded"));
+  assert.ok(
+    events.some((event) =>
+      event.events.some((item) => item.type === "notebook-entry"),
+    ),
+  );
+  assert.deepEqual(plain(engine.getSnapshot().inventoryObjectIds), []);
+
+  const exactLimit = engine.recordImpression("z".repeat(500));
+  assert.equal(exactLimit.accepted, true);
+  assert.equal(engine.getSnapshot().notebookEntries[1].text.length, 500);
+
+  const reloaded = api.create({ ...definition(), storage });
+  assert.equal(reloaded.getSnapshot().notebookEntries.length, 2);
+  assert.equal(
+    reloaded.getSnapshot().notebookEntries[0].text,
+    "A quiet pause beside the return pipe.",
+  );
+  assert.equal(
+    values.get("jihanki.collection.v1"),
+    "archive-collection-untouched",
+  );
+  assert.equal(values.get("jihanki.receipts.v1"), "archive-receipts-untouched");
+  assert.equal(values.get("jihanki.machine.v1"), "machine-state-untouched");
+  assert.ok(values.has("jihanki.game-engine.save.v1"));
+});
+
+test("bounded notebook history uses unique IDs after its oldest entry rolls off", async () => {
+  const api = await loadApi();
+  const engine = api.create(definition());
+  for (let index = 0; index < 102; index += 1) {
+    assert.equal(
+      engine.recordImpression("Observation " + index).accepted,
+      true,
+    );
+  }
+  const entries = plain(engine.getSnapshot().notebookEntries);
+  assert.equal(entries.length, 100);
+  assert.equal(entries[0].text, "Observation 2");
+  assert.equal(new Set(entries.map((entry) => entry.id)).size, 100);
+});

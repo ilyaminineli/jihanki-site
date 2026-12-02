@@ -1,0 +1,87 @@
+name: JIHANKI QA baseline tests
+
+on:
+  push:
+    branches:
+      - game-design
+    paths:
+      - ".github/workflows/qa-baseline.yml"
+      - "tests/**"
+      - "js/interaction-model.js"
+      - "js/collection.js"
+      - "js/relationships.js"
+      - "js/memory-traces.js"
+      - "data/archive.js"
+      - "data/documents.json"
+      - "data/media-manifest.json"
+      - "index.html"
+      - "game.html"
+      - "js/game/**"
+      - "js/machine.js"
+      - "css/machine-shell.css"
+      - "css/machine-screen.css"
+      - "css/layout/**"
+      - "sw.js"
+      - "css/game.css"
+      - "css/game-action-buttons.css"
+      - "css/crt-game.css"
+      - "docs/**"
+      - "js/game-conditions.js"
+      - "js/game-state.js"
+      - "js/game-save.js"
+      - "js/game-engine.js"
+      - "data/game/world.json"
+      - "data/game/schemas.json"
+      - "data/game-soundscape.json"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/qa-baseline.yml"
+      - "tests/**"
+      - "js/interaction-model.js"
+      - "js/collection.js"
+      - "js/relationships.js"
+      - "js/memory-traces.js"
+      - "data/archive.js"
+      - "data/documents.json"
+      - "data/media-manifest.json"
+      - "index.html"
+      - "game.html"
+      - "js/game/**"
+      - "js/machine.js"
+      - "css/machine-shell.css"
+      - "css/machine-screen.css"
+      - "css/layout/**"
+      - "sw.js"
+      - "css/game.css"
+      - "css/game-action-buttons.css"
+      - "css/crt-game.css"
+      - "docs/**"
+      - "js/game-conditions.js"
+      - "js/game-state.js"
+      - "js/game-save.js"
+      - "js/game-engine.js"
+      - "data/game/world.json"
+      - "data/game/schemas.json"
+      - "data/game-soundscape.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    name: Browser-state and archive regression tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Run isolated QA regression tests
+        run: node --test tests/*.test.mjs

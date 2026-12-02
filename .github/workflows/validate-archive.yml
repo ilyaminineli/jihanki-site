@@ -13,12 +13,18 @@ on:
       - "js/**"
       - "css/**"
       - "index.html"
+      - "game.html"
+      - "robots.txt"
+      - "sitemap.xml"
+      - "tests/**"
       - "sw.js"
       - "projects/aokigahara/**"
       - "scripts/**"
       - ".github/workflows/validate-archive.yml"
   pull_request:
     paths:
+      - "assets/**"
+      - "media/**"
       - "data/**"
       - "*.md"
       - "**/*.md"
@@ -27,6 +33,10 @@ on:
       - "js/**"
       - "css/**"
       - "index.html"
+      - "game.html"
+      - "robots.txt"
+      - "sitemap.xml"
+      - "tests/**"
       - "sw.js"
       - "projects/aokigahara/**"
       - "scripts/**"
@@ -53,9 +63,26 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for source in js/*.js projects/aokigahara/*.js sw.js scripts/*.mjs; do
+          for source in js/*.js js/game/*.mjs projects/aokigahara/*.js sw.js scripts/*.mjs; do
             node --check "$source"
           done
+
+      - name: Generate and validate the public sitemap
+        run: |
+          node scripts/generate-sitemap.mjs
+          node scripts/generate-sitemap.mjs --check
+
+      - name: Validate SEO metadata and public routes
+        run: node scripts/validate-seo.mjs
+
+      - name: Validate Cabinet Forecourt world and game-core tests
+        run: |
+          node scripts/validate-game.mjs
+          node --test tests/game-core.test.mjs
+
+      - name: Run the full legacy regression suite (diagnostic)
+        continue-on-error: true
+        run: node --test tests/*.test.mjs
 
       - name: Validate interface hierarchy and shell geometry
         run: node scripts/validate-interface.mjs
@@ -66,4 +93,49 @@ jobs:
       - name: Validate media manifest
         run: node scripts/build-media-manifest.mjs --check
 
+  browser-qa:
+    name: Desktop and mobile Chromium QA
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install browser QA dependencies
+        run: npm install --no-save --no-package-lock --no-audit --no-fund playwright axe-core
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Start the static site server
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/jihanki-http.log 2>&1 &
+          echo $! > /tmp/jihanki-http.pid
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/jihanki-http.log
+          exit 1
+
+      - name: Run real desktop and mobile browser QA
+        env:
+          JIHANKI_BASE_URL: http://127.0.0.1:4173/
+        run: node scripts/browser-qa.mjs
+
+      - name: Upload browser screenshots and accessibility reports
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: jihanki-browser-qa-${{ github.run_number }}
+          path: artifacts/browser-qa/
+          if-no-files-found: warn
+          retention-days: 14

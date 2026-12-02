@@ -1,0 +1,135 @@
+/* Transparent hit areas for the eight existing round cabinet buttons.
+   Coordinates come from css/layout/jihanki_layout.css on the 904 x 1656 canvas.
+   The machine artwork remains visible; these overlays add only restrained inline SVG action marks. */
+#game-action-buttons {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 904px;
+  height: 1656px;
+  z-index: 55;
+  pointer-events: none;
+}
+
+#game-action-buttons[hidden] {
+  display: none !important;
+}
+
+.game-action-button {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 62.76px;
+  height: 60.24px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 3px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--jhk-color-gray-235-a-8200);
+  font-family: var(--jhk-font-mono);
+  font-size: 0;
+  font-weight: 700;
+  line-height: 0;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: none;
+  overflow-wrap: normal;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.game-action-button:hover {
+  border-color: var(--jhk-color-gray-255-a-1800);
+  background: var(--jhk-color-gray-0-a-1200);
+  color: var(--jhk-color-gray-255);
+}
+
+.game-action-button:focus-visible {
+  border-color: var(--jhk-color-gray-255-a-4200);
+  color: var(--jhk-color-gray-255);
+  outline: 2px solid var(--jhk-color-gray-235-a-7500);
+  outline-offset: 2px;
+}
+
+.game-action-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  opacity: 0.96;
+}
+
+.game-action-glyph {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.game-action-button:focus-visible .game-action-icon,
+.game-action-button:hover .game-action-icon {
+  opacity: 1;
+}
+
+.game-action-button:active {
+  transform: scale(0.96);
+}
+
+.game-action-button:disabled {
+  cursor: default;
+  opacity: 0.36;
+}
+
+#game-action-1 {
+  left: 126px;
+  top: 883px;
+}
+#game-action-2 {
+  left: 282px;
+  top: 883px;
+}
+#game-action-3 {
+  left: 437px;
+  top: 883px;
+}
+#game-action-4 {
+  left: 593px;
+  top: 883px;
+}
+#game-action-5 {
+  left: 126px;
+  top: 1213px;
+}
+#game-action-6 {
+  left: 282px;
+  top: 1213px;
+}
+#game-action-7 {
+  left: 437px;
+  top: 1213px;
+}
+#game-action-8 {
+  left: 593px;
+  top: 1213px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-action-button {
+    transition: none;
+  }
+}

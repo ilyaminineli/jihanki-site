@@ -4,30 +4,73 @@
 
   const AUDIO_EXT = /\.(mp3|wav|ogg|m4a|aac|flac|opus)$/i;
   const CHANNELS = [
-    { id: "air", label: "AIR", description: "Aokigahara forest and roadside textures", groups: ["Field textures / Aokigahara", "Field textures / Roadside"], enabled: true, defaultLevel: 28 },
-    { id: "machine", label: "MACHINE", description: "Contact, object and mechanical recordings", groups: ["Environment / contact", "Objects / signals"], enabled: true, defaultLevel: 28 },
-    { id: "voices", label: "VOICES", description: "Human traces and found field effects", groups: ["Voices / animal traces", "Field effects / Uno-Misaki"], enabled: false, defaultLevel: 28 },
-    { id: "tones", label: "TONES", description: "Musical fragments and instrument recordings", groups: ["Musical fragments", "Musical fragments / Eli"], enabled: false, defaultLevel: 28 }
+    {
+      id: "air",
+      label: "AIR",
+      description: "Aokigahara forest and roadside textures",
+      groups: ["Field textures / Aokigahara", "Field textures / Roadside"],
+      enabled: true,
+      defaultLevel: 28,
+    },
+    {
+      id: "machine",
+      label: "MACHINE",
+      description: "Contact, object and mechanical recordings",
+      groups: ["Environment / contact", "Objects / signals"],
+      enabled: true,
+      defaultLevel: 28,
+    },
+    {
+      id: "voices",
+      label: "VOICES",
+      description: "Human traces and found field effects",
+      groups: ["Voices / animal traces", "Field effects / Uno-Misaki"],
+      enabled: false,
+      defaultLevel: 28,
+    },
+    {
+      id: "tones",
+      label: "TONES",
+      description: "Musical fragments and instrument recordings",
+      groups: ["Musical fragments", "Musical fragments / Eli"],
+      enabled: false,
+      defaultLevel: 28,
+    },
   ];
 
   const runtimes = new WeakMap();
   const bound = new WeakSet();
 
-  const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
-  })[char]);
+  const esc = (value) =>
+    String(value ?? "").replace(
+      /[&<>"']/g,
+      (char) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;",
+        })[char],
+    );
 
   function tracks() {
-    return (window.JIHANKI_ARCHIVE || []).filter(item =>
-      item && item.type === "audio" && item.category === "sound" &&
-      typeof item.file === "string" && AUDIO_EXT.test(item.file) &&
-      !item.metadata?.eventId &&
-      !String(item.group || "").startsWith("JIHANKI /")
+    return (window.JIHANKI_ARCHIVE || []).filter(
+      (item) =>
+        item &&
+        item.type === "audio" &&
+        item.category === "sound" &&
+        typeof item.file === "string" &&
+        AUDIO_EXT.test(item.file) &&
+        !item.metadata?.eventId &&
+        !String(item.group || "").startsWith("JIHANKI /"),
     );
   }
 
   function itemsFor(channel) {
-    return tracks().filter(item => channel.groups.includes(String(item.group || "")));
+    return tracks().filter((item) =>
+      channel.groups.includes(String(item.group || "")),
+    );
   }
 
   function installationRoot(root) {
@@ -39,21 +82,41 @@
   function runtime(root) {
     let state = runtimes.get(root);
     if (!state) {
-      state = { running: false, generation: 0, active: new Set(), failed: new Set(), channels: new Map() };
-      CHANNELS.forEach(channel => state.channels.set(channel.id, {
-        order: [], index: 0, currentId: null, lastId: null, generation: 0
-      }));
+      state = {
+        running: false,
+        generation: 0,
+        active: new Set(),
+        failed: new Set(),
+        channels: new Map(),
+      };
+      CHANNELS.forEach((channel) =>
+        state.channels.set(channel.id, {
+          order: [],
+          index: 0,
+          currentId: null,
+          lastId: null,
+          generation: 0,
+        }),
+      );
       runtimes.set(root, state);
     }
     return state;
   }
 
   function channelElement(root, id) {
-    return installationRoot(root)?.querySelector('[data-field-channel="' + id + '"]') || null;
+    return (
+      installationRoot(root)?.querySelector(
+        '[data-field-channel="' + id + '"]',
+      ) || null
+    );
   }
 
   function enabledChannels(root) {
-    return CHANNELS.filter(channel => channelElement(root, channel.id)?.querySelector("[data-field-enabled]")?.checked);
+    return CHANNELS.filter(
+      (channel) =>
+        channelElement(root, channel.id)?.querySelector("[data-field-enabled]")
+          ?.checked,
+    );
   }
 
   function shuffle(items, lastId) {
@@ -72,79 +135,135 @@
   function channelMarkup(channel) {
     const count = itemsFor(channel).length;
     const level = channel.defaultLevel;
-    return '<article class="field-source" data-field-channel="' + channel.id + '">' +
+    return (
+      '<article class="field-source" data-field-channel="' +
+      channel.id +
+      '">' +
       '<label class="field-source-toggle">' +
-      '<input type="checkbox" data-field-enabled aria-label="Include ' + esc(channel.label) + ' source"' +
-      (channel.enabled ? " checked" : "") + '>' +
+      '<input type="checkbox" data-field-enabled aria-label="Include ' +
+      esc(channel.label) +
+      ' source"' +
+      (channel.enabled ? " checked" : "") +
+      ">" +
       '<span class="field-source-switch" aria-hidden="true"></span>' +
-      '<span class="field-source-heading"><strong>' + esc(channel.label) + '</strong>' +
-      '<small>' + esc(channel.description) + '</small></span></label>' +
+      '<span class="field-source-heading"><strong>' +
+      esc(channel.label) +
+      "</strong>" +
+      "<small>" +
+      esc(channel.description) +
+      "</small></span></label>" +
       '<div class="field-source-detail">' +
       '<label class="field-source-level"><span>LEVEL</span>' +
-      '<input type="range" min="0" max="100" value="' + level + '" style="--field-progress:28%" data-field-volume aria-label="' + esc(channel.label) + ' source level" aria-valuetext="' + level + ' percent">' +
-      '<output data-field-level>' + level + '%</output></label>' +
-      '<span class="field-source-current" data-field-current>' + count + ' RECORDINGS / AUTO</span>' +
-      '</div><audio data-field-audio preload="none" hidden></audio></article>';
+      '<input type="range" min="0" max="100" value="' +
+      level +
+      '" style="--field-progress:28%" data-field-volume aria-label="' +
+      esc(channel.label) +
+      ' source level" aria-valuetext="' +
+      level +
+      ' percent">' +
+      "<output data-field-level>" +
+      level +
+      "%</output></label>" +
+      '<span class="field-source-current" data-field-current>' +
+      count +
+      " RECORDINGS / AUTO</span>" +
+      '</div><audio data-field-audio preload="none" hidden></audio></article>'
+    );
   }
 
   function eventCollectionMarkup() {
-    const eventTracks = (window.JIHANKI_ARCHIVE || []).filter(item =>
-      item?.metadata?.eventId === "event-2026-08-15-nagahama-furusato-festival" &&
-      item.type === "audio" && item.file && AUDIO_EXT.test(item.file)
+    const eventTracks = (window.JIHANKI_ARCHIVE || []).filter(
+      (item) =>
+        item?.metadata?.eventId ===
+          "event-2026-08-15-nagahama-furusato-festival" &&
+        item.type === "audio" &&
+        item.file &&
+        AUDIO_EXT.test(item.file),
     );
-    return '<section class="festival-audio" aria-labelledby="festival-audio-heading">' +
+    return (
+      '<section class="festival-audio" aria-labelledby="festival-audio-heading">' +
       '<header class="festival-audio-heading">' +
       '<span class="sound-section-kicker">EVENT RECORDINGS / 15 AUGUST 2026</span>' +
       '<h3 id="festival-audio-heading">Nagahama Furusato Festival</h3>' +
-      '<p>Three recordings from the festival: two songs and a spoken story. Preserved as event listening, not used as anonymous mixer material.</p>' +
-      '</header>' +
+      "<p>Three recordings from the festival: two songs and a spoken story. Preserved as event listening, not used as anonymous mixer material.</p>" +
+      "</header>" +
       (eventTracks.length
-        ? '<div class="festival-audio-list">' + eventTracks.map((item, index) =>
-          '<article class="festival-audio-track" data-festival-track="' + esc(item.id) + '">' +
-          '<span class="festival-audio-number">' + String(index + 1).padStart(2, "0") + '</span>' +
-          '<div><strong>' + esc(item.title) + '</strong><small>' + esc(item.description) + '</small></div>' +
-          '<button type="button" data-festival-play="' + esc(item.id) + '" aria-pressed="false">PLAY</button>' +
-          '</article>'
-        ).join("") + '</div>'
+        ? '<div class="festival-audio-list">' +
+          eventTracks
+            .map(
+              (item, index) =>
+                '<article class="festival-audio-track" data-festival-track="' +
+                esc(item.id) +
+                '">' +
+                '<span class="festival-audio-number">' +
+                String(index + 1).padStart(2, "0") +
+                "</span>" +
+                "<div><strong>" +
+                esc(item.title) +
+                "</strong><small>" +
+                esc(item.description) +
+                "</small></div>" +
+                '<button type="button" data-festival-play="' +
+                esc(item.id) +
+                '" aria-pressed="false">PLAY</button>' +
+                "</article>",
+            )
+            .join("") +
+          "</div>"
         : '<p class="listening-empty">Festival recordings are not catalogued yet.</p>') +
       '<audio data-festival-audio preload="none" hidden></audio>' +
       '<p class="festival-audio-status" data-festival-status role="status" aria-live="polite">Select a recording to listen.</p>' +
-      '</section>';
+      "</section>"
+    );
   }
 
   function render() {
-    const count = CHANNELS.reduce((sum, channel) => sum + itemsFor(channel).length, 0);
-    const archive = window.JIHANKI_LISTENING_ROOM?.render() ||
+    const count = CHANNELS.reduce(
+      (sum, channel) => sum + itemsFor(channel).length,
+      0,
+    );
+    const archive =
+      window.JIHANKI_LISTENING_ROOM?.render() ||
       '<section class="listening-room"><p>Archive Listening is unavailable.</p></section>';
-    return '<div class="sound-suite">' +
+    return (
+      '<div class="sound-suite">' +
       '<section class="sound-installation" aria-labelledby="sound-lab-heading">' +
       '<header class="sound-section-heading">' +
       '<span class="sound-section-kicker">SOUND LAB / FIELD MIX</span>' +
       '<h2 id="sound-lab-heading">Field mix</h2>' +
       '<p class="sound-lab-explainer">Choose source families, not individual files. JIHANKI moves through a shuffled set of field recordings while keeping each layer independent.</p>' +
-      '</header>' +
+      "</header>" +
       '<section class="field-mix" aria-label="Automatic field mix">' +
-      '<div class="field-mix-head"><span>FIELD SOURCES</span><span>' + count + ' RECORDINGS</span></div>' +
-      '<div class="field-source-grid">' + CHANNELS.map(channelMarkup).join("") + '</div>' +
+      '<div class="field-mix-head"><span>FIELD SOURCES</span><span>' +
+      count +
+      " RECORDINGS</span></div>" +
+      '<div class="field-source-grid">' +
+      CHANNELS.map(channelMarkup).join("") +
+      "</div>" +
       '<div class="field-mix-actions">' +
       '<button type="button" data-install-action="start">MAKE A MIX</button>' +
       '<button type="button" data-install-action="stop" disabled>STOP</button>' +
-      '</div>' +
+      "</div>" +
       '<p class="field-mix-status" data-install-status role="status" aria-live="polite">AIR and MACHINE are ready. Add another source family or make a mix.</p>' +
-      '</section>' +
-      '</section>' +
+      "</section>" +
+      "</section>" +
       eventCollectionMarkup() +
       archive +
-      '</div>';
+      "</div>"
+    );
   }
 
   function setStatus(root, message) {
-    const target = installationRoot(root)?.querySelector("[data-install-status]");
+    const target = installationRoot(root)?.querySelector(
+      "[data-install-status]",
+    );
     if (target) target.textContent = message;
   }
 
   function setCurrent(root, id, message) {
-    const target = channelElement(root, id)?.querySelector("[data-field-current]");
+    const target = channelElement(root, id)?.querySelector(
+      "[data-field-current]",
+    );
     if (target) target.textContent = message;
   }
 
@@ -155,7 +274,8 @@
     const startButton = scope.querySelector('[data-install-action="start"]');
     const stopButton = scope.querySelector('[data-install-action="stop"]');
     if (startButton) {
-      startButton.disabled = state.running || enabledChannels(scope).length === 0;
+      startButton.disabled =
+        state.running || enabledChannels(scope).length === 0;
       startButton.textContent = state.running ? "MIX RUNNING" : "MAKE A MIX";
     }
     if (stopButton) stopButton.disabled = !state.running;
@@ -183,13 +303,16 @@
     const audio = channel?.querySelector("[data-field-audio]");
     if (!audio || !channelState) return;
     channelState.generation += 1;
-    try { audio.pause(); audio.currentTime = 0; } catch (_) { }
+    try {
+      audio.pause();
+      audio.currentTime = 0;
+    } catch (_) {}
     audio.removeAttribute("src");
     audio.load();
     state.active.delete(id);
     state.failed.delete(id);
     channelState.currentId = null;
-    const config = CHANNELS.find(entry => entry.id === id);
+    const config = CHANNELS.find((entry) => entry.id === id);
     setCurrent(scope, id, itemsFor(config).length + " RECORDINGS / AUTO");
   }
 
@@ -199,7 +322,7 @@
     const state = runtime(scope);
     state.running = false;
     state.generation += 1;
-    CHANNELS.forEach(channel => stopChannel(scope, channel.id));
+    CHANNELS.forEach((channel) => stopChannel(scope, channel.id));
     updateControls(scope);
     if (!quiet) setStatus(scope, "Mix stopped.");
   }
@@ -211,27 +334,47 @@
     const active = state.active.size;
     const enabled = enabledChannels(scope).length;
     if (state.failed.size) {
-      setStatus(scope, active
-        ? active + " source families playing. " + state.failed.size + " could not be loaded."
-        : "The selected recordings could not be loaded. Check the source files.");
+      setStatus(
+        scope,
+        active
+          ? active +
+              " source families playing. " +
+              state.failed.size +
+              " could not be loaded."
+          : "The selected recordings could not be loaded. Check the source files.",
+      );
     } else if (active) {
-      setStatus(scope, "Playing " + active + " of " + enabled + " selected source families.");
+      setStatus(
+        scope,
+        "Playing " + active + " of " + enabled + " selected source families.",
+      );
     } else if (state.running) {
       setStatus(scope, "Starting the selected source families.");
     } else {
-      setStatus(scope, enabled + (enabled === 1 ? " source family ready." : " source families ready."));
+      setStatus(
+        scope,
+        enabled +
+          (enabled === 1 ? " source family ready." : " source families ready."),
+      );
     }
   }
 
   function advance(root, channelId, generation) {
     const scope = installationRoot(root);
     const state = runtime(scope);
-    const channel = CHANNELS.find(entry => entry.id === channelId);
+    const channel = CHANNELS.find((entry) => entry.id === channelId);
     const channelState = state.channels.get(channelId);
     const element = channelElement(scope, channelId);
     const enabled = element?.querySelector("[data-field-enabled]")?.checked;
-    if (!channel || !channelState || !state.running || state.generation !== generation ||
-      channelState.generation !== generation || !enabled) return;
+    if (
+      !channel ||
+      !channelState ||
+      !state.running ||
+      state.generation !== generation ||
+      channelState.generation !== generation ||
+      !enabled
+    )
+      return;
 
     channelState.index += 1;
     if (channelState.index >= channelState.order.length) {
@@ -244,13 +387,21 @@
   function playChannel(root, channelId, generation) {
     const scope = installationRoot(root);
     const state = runtime(scope);
-    const channel = CHANNELS.find(entry => entry.id === channelId);
+    const channel = CHANNELS.find((entry) => entry.id === channelId);
     const channelState = state.channels.get(channelId);
     const element = channelElement(scope, channelId);
     const audio = element?.querySelector("[data-field-audio]");
     const enabled = element?.querySelector("[data-field-enabled]")?.checked;
-    if (!channel || !channelState || !audio || !state.running ||
-      state.generation !== generation || channelState.generation !== generation || !enabled) return false;
+    if (
+      !channel ||
+      !channelState ||
+      !audio ||
+      !state.running ||
+      state.generation !== generation ||
+      channelState.generation !== generation ||
+      !enabled
+    )
+      return false;
 
     const item = channelState.order[channelState.index];
     if (!item) {
@@ -261,7 +412,9 @@
     }
 
     const level = element.querySelector("[data-field-volume]");
-    audio.volume = Math.max(0, Math.min(100, Number(level?.value ?? channel.defaultLevel))) / 100;
+    audio.volume =
+      Math.max(0, Math.min(100, Number(level?.value ?? channel.defaultLevel))) /
+      100;
     audio.loop = false;
     audio.src = item.file;
     channelState.currentId = item.id;
@@ -271,20 +424,32 @@
     try {
       const promise = audio.play();
       if (promise && typeof promise.then === "function") {
-        promise.then(() => {
-          if (state.generation !== generation || channelState.generation !== generation ||
-            channelState.currentId !== item.id || !state.running) return;
-          state.failed.delete(channelId);
-          state.active.add(channelId);
-          updateStatus(scope);
-        }).catch(() => {
-          if (state.generation !== generation || channelState.generation !== generation ||
-            channelState.currentId !== item.id || !state.running) return;
-          state.active.delete(channelId);
-          state.failed.add(channelId);
-          setCurrent(scope, channelId, "SOURCE UNAVAILABLE");
-          updateStatus(scope);
-        });
+        promise
+          .then(() => {
+            if (
+              state.generation !== generation ||
+              channelState.generation !== generation ||
+              channelState.currentId !== item.id ||
+              !state.running
+            )
+              return;
+            state.failed.delete(channelId);
+            state.active.add(channelId);
+            updateStatus(scope);
+          })
+          .catch(() => {
+            if (
+              state.generation !== generation ||
+              channelState.generation !== generation ||
+              channelState.currentId !== item.id ||
+              !state.running
+            )
+              return;
+            state.active.delete(channelId);
+            state.failed.add(channelId);
+            setCurrent(scope, channelId, "SOURCE UNAVAILABLE");
+            updateStatus(scope);
+          });
       } else {
         state.active.add(channelId);
         state.failed.delete(channelId);
@@ -304,7 +469,10 @@
     if (!scope) return 0;
     const selected = enabledChannels(scope);
     if (!selected.length) {
-      setStatus(scope, "Choose at least one source family before making a mix.");
+      setStatus(
+        scope,
+        "Choose at least one source family before making a mix.",
+      );
       return 0;
     }
 
@@ -317,11 +485,11 @@
     state.active.clear();
     state.failed.clear();
 
-    CHANNELS.forEach(channel => {
+    CHANNELS.forEach((channel) => {
       const channelState = state.channels.get(channel.id);
       channelState.order = [];
       channelState.index = 0;
-      if (!selected.some(entry => entry.id === channel.id)) return;
+      if (!selected.some((entry) => entry.id === channel.id)) return;
       channelState.order = shuffle(itemsFor(channel), channelState.lastId);
       channelState.generation = generation;
       if (!channelState.order.length) {
@@ -335,7 +503,7 @@
     updateControls(scope);
     updateStatus(scope);
     window.JIHANKI_EVENTS?.record("field-mix-started", {
-      sources: selected.map(channel => channel.id)
+      sources: selected.map((channel) => channel.id),
     });
     return state.active.size;
   }
@@ -349,16 +517,23 @@
     if (!audio) return;
 
     function stopFestival() {
-      try { audio.pause(); audio.currentTime = 0; } catch (_) { }
+      try {
+        audio.pause();
+        audio.currentTime = 0;
+      } catch (_) {}
       audio.removeAttribute("src");
       audio.load();
-      section.querySelectorAll("[data-festival-play]").forEach(button => button.setAttribute("aria-pressed", "false"));
+      section
+        .querySelectorAll("[data-festival-play]")
+        .forEach((button) => button.setAttribute("aria-pressed", "false"));
     }
 
-    section.addEventListener("click", event => {
+    section.addEventListener("click", (event) => {
       const button = event.target.closest?.("[data-festival-play]");
       if (!button || !section.contains(button)) return;
-      const item = (window.JIHANKI_ARCHIVE || []).find(record => record.id === button.dataset.festivalPlay);
+      const item = (window.JIHANKI_ARCHIVE || []).find(
+        (record) => record.id === button.dataset.festivalPlay,
+      );
       if (!item?.file) return;
       const sameTrack = audio.dataset.trackId === item.id;
       if (sameTrack && !audio.paused) {
@@ -377,10 +552,13 @@
       const promise = audio.play();
       if (status) status.textContent = "Playing " + item.title + ".";
       button.setAttribute("aria-pressed", "true");
-      if (promise?.catch) promise.catch(() => {
-        if (status) status.textContent = "Playback could not start. Select PLAY to try again.";
-        button.setAttribute("aria-pressed", "false");
-      });
+      if (promise?.catch)
+        promise.catch(() => {
+          if (status)
+            status.textContent =
+              "Playback could not start. Select PLAY to try again.";
+          button.setAttribute("aria-pressed", "false");
+        });
     });
     audio.addEventListener("ended", stopFestival);
     audio.addEventListener("error", () => {
@@ -395,10 +573,10 @@
     bound.add(scope);
     const state = runtime(scope);
 
-    CHANNELS.forEach(channel => setChannelVolume(scope, channel.id));
+    CHANNELS.forEach((channel) => setChannelVolume(scope, channel.id));
     bindFestival(scope.parentElement || scope);
 
-    scope.querySelectorAll("[data-field-audio]").forEach(audio => {
+    scope.querySelectorAll("[data-field-audio]").forEach((audio) => {
       const channel = audio.closest("[data-field-channel]");
       const channelId = channel?.dataset.fieldChannel;
       if (!channelId) return;
@@ -410,8 +588,14 @@
       audio.addEventListener("error", () => {
         const channelState = state.channels.get(channelId);
         const enabled = channel?.querySelector("[data-field-enabled]")?.checked;
-        if (!state.running || !enabled || !channelState ||
-          channelState.generation !== state.generation || !channelState.currentId) return;
+        if (
+          !state.running ||
+          !enabled ||
+          !channelState ||
+          channelState.generation !== state.generation ||
+          !channelState.currentId
+        )
+          return;
         state.active.delete(channelId);
         state.failed.add(channelId);
         setCurrent(scope, channelId, "SOURCE ERROR");
@@ -419,7 +603,7 @@
       });
     });
 
-    scope.addEventListener("click", event => {
+    scope.addEventListener("click", (event) => {
       const action = event.target.closest?.("[data-install-action]");
       if (!action || !scope.contains(action)) return;
       if (action.dataset.installAction === "start") start(scope);
@@ -429,7 +613,7 @@
       }
     });
 
-    scope.addEventListener("change", event => {
+    scope.addEventListener("change", (event) => {
       const toggle = event.target.closest?.("[data-field-enabled]");
       if (!toggle || !scope.contains(toggle)) return;
       const channel = toggle.closest("[data-field-channel]");
@@ -437,17 +621,23 @@
       if (!id) return;
       if (state.running) {
         if (toggle.checked) {
-          const channelConfig = CHANNELS.find(entry => entry.id === id);
+          const channelConfig = CHANNELS.find((entry) => entry.id === id);
           const channelState = state.channels.get(id);
           channelState.generation = state.generation;
-          channelState.order = shuffle(itemsFor(channelConfig), channelState.lastId);
+          channelState.order = shuffle(
+            itemsFor(channelConfig),
+            channelState.lastId,
+          );
           channelState.index = 0;
           playChannel(scope, id, state.generation);
         } else {
           stopChannel(scope, id);
           if (!enabledChannels(scope).length) {
             stop(scope, true);
-            setStatus(scope, "No source families selected. Choose one to make a mix.");
+            setStatus(
+              scope,
+              "No source families selected. Choose one to make a mix.",
+            );
           }
         }
       }
@@ -455,7 +645,7 @@
       updateStatus(scope);
     });
 
-    scope.addEventListener("input", event => {
+    scope.addEventListener("input", (event) => {
       const volume = event.target.closest?.("[data-field-volume]");
       if (!volume || !scope.contains(volume)) return;
       const id = volume.closest("[data-field-channel]")?.dataset.fieldChannel;
@@ -471,9 +661,13 @@
     const scope = installationRoot(root);
     if (scope) {
       stop(scope, true);
-      const festival = scope.parentElement?.querySelector(".festival-audio audio");
+      const festival = scope.parentElement?.querySelector(
+        ".festival-audio audio",
+      );
       if (festival) {
-        try { festival.pause(); } catch (_) { }
+        try {
+          festival.pause();
+        } catch (_) {}
         festival.removeAttribute("src");
         festival.load();
       }
@@ -484,8 +678,20 @@
     const scope = installationRoot(root);
     if (!scope) return { running: false, activeIds: [], failedIds: [] };
     const state = runtime(scope);
-    return { running: state.running, activeIds: [...state.active], failedIds: [...state.failed] };
+    return {
+      running: state.running,
+      activeIds: [...state.active],
+      failedIds: [...state.failed],
+    };
   }
 
-  window.JIHANKI_SOUNDSCAPE = { tracks, render, bind, start, stop, dispose, getState };
+  window.JIHANKI_SOUNDSCAPE = {
+    tracks,
+    render,
+    bind,
+    start,
+    stop,
+    dispose,
+    getState,
+  };
 })();

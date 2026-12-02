@@ -9,9 +9,7 @@
         "category": "video",
         "date": "2026-11-27",
         "file": "media/video/example.mp4",
-        "voices": [
-          "Artist A"
-        ]
+        "voices": ["Artist A"]
       }
     },
     {
@@ -71,7 +69,7 @@
       "label": "performance video",
       "record": {
         "id": "fixture-performance",
-        "title": "PERFORMANCE",
+        "title": "PERF",
         "type": "video",
         "category": "performance",
         "file": "media/video/performance.mp4"
@@ -139,10 +137,7 @@
         "type": "video",
         "category": "video",
         "file": "video.mp4",
-        "voices": [
-          "Artist",
-          4
-        ]
+        "voices": ["Artist", 4]
       },
       "contains": "voices must be an array"
     },
@@ -177,7 +172,7 @@
       "label": "wrong performance type",
       "record": {
         "id": "bad-performance",
-        "title": "PERFORMANCE",
+        "title": "PERF",
         "type": "audio",
         "category": "performance",
         "file": "audio.opus"
