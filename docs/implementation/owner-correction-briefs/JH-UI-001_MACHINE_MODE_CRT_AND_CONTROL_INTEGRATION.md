@@ -664,3 +664,12 @@ At this audit snapshot the branch is 261 commits ahead and 2 behind \`main\`. PR
 - Preserved hotspot IDs, full aria-label/title text, engine action dispatch, authored world x/y metadata, machine shell/CRT geometry and physical controls. This changes presentation only.
 - Interface validation now asserts two columns at all viewports and the absence of decorative dot markup. Service-worker shell/runtime cache advances from v77 to v78.
 - Browser acceptance remains outstanding. JH-UI-001 C2–C4 remain **IN_PROGRESS**, C5 remains **BLOCKED**; no SOLVED status is claimed.
+
+
+## Verification update — CRT hotspot 2×2 layout (2 December 2026)
+
+- Exact latest source HEAD: `4f594e7e558c635a304e47b53d3d112da862c8f7` on `game-design`.
+- QA baseline run **46779258785**: **96 tests passed, 0 failed** (Node.js 22).
+- Archive validator run **46779258864**: JavaScript syntax, Cabinet Forecourt game-state validation and **JIHANKI interface validation passed**. The later archive-integrity stage still fails on the previously observed unrelated `media/video/README.txt` size and checksum mismatch; manifest validation is skipped after that failure. This hotspot pass does not modify that media file.
+- The new interface assertion checks the 2-column stage layout at all viewports and that hotspot markup/CSS no longer contains the decorative dot. Four active controls display as two rows; longer labels wrap at word boundaries.
+- Automated checks do not establish browser visual acceptance. JH-UI-001 remains IN_PROGRESS for browser/device acceptance; C5 remains BLOCKED.

@@ -926,3 +926,12 @@ Design/owner documents updated:
 - Removed the decorative circular dot from generated markup and its stylesheet rule.
 - Preserved action IDs, aria-label/title text, world coordinate metadata, game state/dispatch and cabinet geometry. Updated interface assertions and service worker cache to v78.
 - JH-UI-001 remains open pending live desktop/mobile browser acceptance.
+
+
+## Verification update — CRT hotspot 2×2 layout (2 December 2026)
+
+- Exact latest source HEAD: `4f594e7e558c635a304e47b53d3d112da862c8f7` on `game-design`.
+- QA baseline run **46779258785**: **96 tests passed, 0 failed** (Node.js 22).
+- Archive validator run **46779258864**: JavaScript syntax, Cabinet Forecourt game-state validation and **JIHANKI interface validation passed**. The later archive-integrity stage still fails on the previously observed unrelated `media/video/README.txt` size and checksum mismatch; manifest validation is skipped after that failure. This hotspot pass does not modify that media file.
+- The new interface assertion checks the 2-column stage layout at all viewports and that hotspot markup/CSS no longer contains the decorative dot. Four active controls display as two rows; longer labels wrap at word boundaries.
+- Automated checks do not establish browser visual acceptance. JH-UI-001 remains IN_PROGRESS for browser/device acceptance; C5 remains BLOCKED.
