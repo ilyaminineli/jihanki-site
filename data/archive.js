@@ -270,7 +270,6 @@ const ARCHIVE = {
       id: "photo-09",
       title: "Torii at the waterline",
       description: "A torii and roadside convex mirror frame the green landscape behind Katori Jingu. The photograph was made on the return walk for Eli, who liked torii gates and round roadside mirrors.",
-        "A torii and roadside convex mirror frame the green landscape. Julia says she photographed it behind Katori Jingu on the return walk, for Eli, who liked torii gates and the round roadside mirrors. The exact spot within the shrine grounds is not specified.",
       date: "2026",
       type: "image",
       category: "photo",
@@ -312,7 +311,6 @@ const ARCHIVE = {
       id: "photo-12",
       title: "The temple bell beside the rock garden",
       description: "A temple bell stands beside a carefully maintained rock garden at a large village shrine. A cemetery is nearby. This is the same village shown in photo-86, where Mount Fuji and a white lily frame a stone lantern. The village name is not recalled.",
-        "A temple bell from a nearby village shrine visit. Julia remembers a large temple, a carefully maintained rock garden with ritual significance, and a cemetery nearby. She thinks the village may have been Nagahama but cannot recall its exact name, so the location remains unconfirmed.",
       date: "2026",
       type: "image",
       category: "photo",
@@ -575,7 +573,6 @@ const ARCHIVE = {
       file: "media/photo/photos_from_japan/addition_1/addition_1 (7).jpg",
       metadata: { locations: ["Fujiyoshida", "Yamanashi"] },
       description: "Roadside signs for Saizeriya and Kappa Sushi in the Fujiyoshida area. Saizeriya was nearby to McDonald’s 139 and became the second-favourite restaurant after McDonald’s: an inexpensive pizza place they first left because they could not work out how to order or pay, then returned to after seeing the pizza.",
-        "Roadside signs for Saizeriya and Kappa Sushi. Julia remembers Saizeriya as the second-favourite restaurant after McDonald’s 139: an inexpensive pizza place they initially left because they could not work out how to order or pay, then returned to after the pizza looked too good to miss. This photograph records the signs, not the restaurant interior.",
     },
     {
       id: "photo-31",
@@ -915,7 +912,6 @@ const ARCHIVE = {
       group: "Yamanashi / Roadside machines",
       file: "media/photo/photos_from_japan/addition_1/addition_1 (33).jpg",
       description: "A public telephone booth and illuminated vending machine at night, from the first-evening Lake Saiko telephone-booth sequence. The empty composition repeats the earlier kiosk view; photo-54 records a separate moment with a person using the telephone.",
-        "A public telephone booth and illuminated vending machine at night. The composition closely repeats the empty telephone-and-machine scene in the earlier phone-booth collection; visual inspection suggests a near-duplicate view of the same kiosk, while the separate frame with a person using the telephone records another moment. Preserve it until the owner confirms which frame to retain.",
       metadata: {
         locations: ["Lake Saiko", "Yamanashi"],
         related: ["photo-03", "photo-54"],
@@ -1325,7 +1321,6 @@ const ARCHIVE = {
       group: "Fuji Five Lakes / village shrine and rock garden",
       file: "media/photo/photos_from_japan/eli_photos (16).jpg",
       description: "Mount Fuji is framed by a stone lantern, with a white lily flowering beside it. The photograph belongs to the same village outing as the temple bell and rock garden in photo-12. It was taken to capture the lily; the photographer is not recalled.",
-        "A stone lantern frames Mount Fuji, with a white lily flowering beside it. Julia identifies this as the same nearby-village outing as the bell, shrine and carefully maintained rock garden in photo-12; the photograph was made for the lily. She thinks the village may have been Nagahama but cannot confirm the name. Her spoken recollection does not establish which traveller pressed the shutter.",
       metadata: {
         related: ["photo-12"],
       },
@@ -1472,7 +1467,6 @@ const ARCHIVE = {
       author: "taki",
       file: "media/photo/photos_from_japan/taki_photos (8).png",
       description: "A pale flower that appeared close to the SAIKONEON room, almost beside the accommodation. It was fully open one morning after seeming absent the day before. It is not higanbana / the red spider lily and has a delicate fragrance. The species name was not supplied; the remembered details about sudden emergence and toxicity are not presented as botanical identification.",
-        "A pale flower that appeared close to the SAIKONEON room, almost beside the accommodation. Julia remembers noticing it fully open one morning after it had seemed absent the day before. She explicitly says it is not higanbana / the red spider lily and recalls its delicate fragrance. Its exact species remains unidentified pending confirmation; her recollections about its sudden emergence and toxicity are not presented as verified botanical facts.",
       metadata: {
         locations: ["Lake Saiko", "Yamanashi"],
         related: ["photo-61"],
@@ -1488,7 +1482,6 @@ const ARCHIVE = {
       author: "taki",
       file: "media/photo/photos_from_japan/taki_photos (9).png",
       description: "A dark view of Lake Saiko beneath the mountain ridge, photographed on the first or second evening of the stay. This specific frame was used in the video HOTARU.",
-        "A dark view of Lake Saiko beneath the mountain ridge, photographed during the first or second evening of the stay. Julia says this specific frame was used in the video HOTARU. The exact evening is not established.",
       metadata: {
         locations: ["Lake Saiko", "Yamanashi"],
       },
@@ -1891,7 +1884,6 @@ const ARCHIVE = {
       author: "taki",
       file: "media/photo/photos_from_japan/taki_photos (44).png",
       description: "Boats rest along a bend of Lake Saiko beside SAIKONEON; the residence lies a little beyond the bend to the left. The shore was passed repeatedly by bicycle and on foot, and it was also part of the morning running route. This overcast frame is the photograph retained in the archive.",
-        "Boats rest along a bend of Lake Saiko. Julia confirms this as the lake beside SAIKONEON, with the residence a little beyond the bend to the left. They passed this shore repeatedly by bicycle and on foot, and Julia also ran around the lake. This overcast frame is the photograph she kept; no exact coordinates are assigned.",
       metadata: {
         locations: ["Lake Saiko", "Yamanashi"],
       },
@@ -1905,7 +1897,6 @@ const ARCHIVE = {
       group: "Koba-san cave visit / tunnel interior",
       file: "media/photo/photos_from_japan/taki_photos (45).png",
       description: "A dark, circular rock passage with a bright light near its centre. This is a tunnel-like interior in the cave Koba-san took the group to, not moonlight reflected on water. The exact cave name is not supplied.",
-        "A dark, circular rock passage with a bright light near its centre. Julia doubts that this is moonlight or water and remembers instead photographing a tunnel-like interior in a cave that Koba-san took them to. The image does not identify the cave; check the original metadata and photographer before assigning a location. It should not be catalogued as a night-lake photograph.",
     },
     {
       id: "photo-126",
@@ -2765,7 +2756,6 @@ const ARCHIVE = {
       group: "Nagahama Furusato Festival / fireworks",
       file: "media/photo/photos_from_japan/addition_4/addition_4 (7).jpg",
       description: "First fireworks frame from the Nagahama Furusato Festival on 15 August 2026. The event took place in Nagahama; the frame is retained with the festival sequence.",
-        "Fireworks catalogued with the Nagahama Furusato Festival on 15 August 2026 and provisionally linked to the Lake Kawaguchi shore. Julia's later review questions the lake assignment and recalls the frame as fireworks over Lake Saiko, at a shore where people could camp and drive close to the water. Because the archive's existing source sequence also associates this pair with the Nagahama event, the photo-to-event and lake match remains unresolved pending comparison of the original fireworks frames.",
       metadata: {
         eventId: "event-2026-08-15-nagahama-furusato-festival",
         locations: ["Nagahama"],
@@ -2781,7 +2771,6 @@ const ARCHIVE = {
       group: "Nagahama Furusato Festival / fireworks",
       file: "media/photo/photos_from_japan/addition_4/addition_4 (8).jpg",
       description: "Second fireworks frame from the Nagahama Furusato Festival on 15 August 2026. It records a different moment from photo-179 at the same event.",
-        "Second frame from the Nagahama Furusato Festival on 15 August 2026. The first fireworks frame is linked in the related records; both photographs were taken at this event.",
       metadata: {
         eventId: "event-2026-08-15-nagahama-furusato-festival",
         locations: ["Nagahama"],
@@ -3413,7 +3402,6 @@ const ARCHIVE = {
       group: "Kawaguchiko / ropeway-side spillway",
       file: "media/photo/photos_from_japan/addition_5/addition_5 (15).jpg",
       description: "A spillway beside the Kawaguchiko ropeway. On the first visit it was raining and the lift was closed; water flowed through the metal mesh beside the path. The group returned on another day and rode the lift.",
-        "A small spillway or water channel near the Kawaguchiko ropeway. Julia remembers visiting in the rain when the ascent was closed and photographing water flowing through an ordinary chain-link mesh fence. They returned on another day and managed to go up. The exact spot beside the ropeway is not identified.",
       metadata: {
         locations: ["Kawaguchiko", "Yamanashi"],
       },
