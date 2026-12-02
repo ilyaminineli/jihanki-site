@@ -113,6 +113,23 @@ export function validateRecordSchema(record) {
     errors.push("voices must be an array of non-empty strings");
   }
 
+  if (
+    record.credits !== undefined &&
+    (!Array.isArray(record.credits) ||
+      record.credits.some(
+        (credit) =>
+          !credit ||
+          typeof credit !== "object" ||
+          Array.isArray(credit) ||
+          typeof credit.role !== "string" ||
+          !credit.role.trim() ||
+          typeof credit.name !== "string" ||
+          !credit.name.trim(),
+      ))
+  ) {
+    errors.push("credits must be an array of entries with non-empty role and name strings");
+  }
+
   if (record.stock !== undefined && record.stock !== null) {
     if (typeof record.stock !== "object" || Array.isArray(record.stock)) {
       errors.push("stock must be an object when provided");

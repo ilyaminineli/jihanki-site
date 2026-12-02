@@ -71,6 +71,48 @@
   color: var(--jhk-text);
 }
 
+.media-record-credits {
+  display: grid;
+  gap: 5px;
+  max-width: 76ch;
+  padding-top: 2px;
+  border-top: 1px solid var(--jhk-line-soft);
+}
+
+.media-record-credits-label {
+  color: var(--jhk-text-muted);
+  font: 8px/1.4 var(--jhk-font-label);
+  letter-spacing: 0.13em;
+}
+
+.media-record-credits-list {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+}
+
+.media-record-credit {
+  display: grid;
+  grid-template-columns: minmax(9rem, 0.8fr) minmax(0, 1.2fr);
+  gap: 8px 14px;
+  align-items: baseline;
+}
+
+.media-record-credit dt {
+  color: var(--jhk-text-muted);
+  font: 8px/1.5 var(--jhk-font-label);
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+
+.media-record-credit dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--jhk-text);
+  font: 9px/1.55 var(--jhk-font-body);
+  overflow-wrap: anywhere;
+}
+
 .media-record-stage {
   box-sizing: border-box;
   width: 100%;
@@ -375,6 +417,11 @@
 
   .media-record-description p {
     font-size: 10px;
+  }
+
+  .media-record-credit {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1px;
   }
 
   .media-record-stage--video {

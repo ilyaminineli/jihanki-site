@@ -8,6 +8,16 @@ const ARCHIVE = {
       type: "video",
       category: "video",
       author: "eli",
+      credits: [
+        {
+          "role": "Illustration, script and editing",
+          "name": "Ilya Minin (Eli)"
+        },
+        {
+          "role": "Voice",
+          "name": "Pos Eugene (ポス・ユージーン / 友人)"
+        }
+      ],
       group: "JAPAN / AUDIOVISUAL WORKS",
       file: "media/video/富士山六大妖怪　(saikoneon　動画).mp4",
       description:
@@ -20,6 +30,12 @@ const ARCHIVE = {
       type: "video",
       category: "video",
       author: "eli",
+      credits: [
+        {
+          "role": "Music, sound design, video concept and editing",
+          "name": "Ilya Minin (Eli)"
+        }
+      ],
       group: "JAPAN / AUDIOVISUAL WORKS",
       file: "media/video/山は覚えている｜The Mountain Remembers｜MV.mp4",
       description:
@@ -40,6 +56,12 @@ const ARCHIVE = {
       type: "video",
       category: "video",
       author: "takismana",
+      credits: [
+        {
+          "role": "Video / author",
+          "name": "Takismana"
+        }
+      ],
       group: "JAPAN / AUDIOVISUAL WORKS",
       file: "media/video/Endless_road_MV_Taki_Iirai.mp4",
       description: "A music video by Takismana, with footage from the Japan trip and vocals by Akane Iirai and Takismana.",
@@ -52,6 +74,16 @@ const ARCHIVE = {
       type: "video",
       category: "video",
       author: "takismana",
+      credits: [
+        {
+          "role": "Music / visual music",
+          "name": "Takismana"
+        },
+        {
+          "role": "Source poem",
+          "name": "Kitahara Hakushū"
+        }
+      ],
       group: "JAPAN / AUDIOVISUAL WORKS",
       file: "media/video/Gonshan.mp4",
       description:
@@ -65,6 +97,12 @@ const ARCHIVE = {
       type: "video",
       category: "video",
       author: "takismana",
+      credits: [
+        {
+          "role": "Artist",
+          "name": "Takismana"
+        }
+      ],
       group: "JAPAN / AUDIOVISUAL WORKS",
       file: "media/video/Tunnel.mp4",
       description:
@@ -77,6 +115,20 @@ const ARCHIVE = {
       type: "video",
       category: "video",
       author: "takismana",
+      credits: [
+        {
+          "role": "Music and lyrics",
+          "name": "Takismana (Yulia Baranyuk)"
+        },
+        {
+          "role": "Video, dance and editing",
+          "name": "Takismana (Yulia Baranyuk)"
+        },
+        {
+          "role": "Cinematography",
+          "name": "Varvara Andreeva"
+        }
+      ],
       group: "JAPAN / AUDIOVISUAL WORKS",
       file: "media/video/Hotaru.mp4",
       description:
@@ -90,6 +142,12 @@ const ARCHIVE = {
       type: "video",
       category: "video",
       author: "takismana",
+      credits: [
+        {
+          "role": "Artist",
+          "name": "Takismana"
+        }
+      ],
       group: "JAPAN / AUDIOVISUAL WORKS",
       file: "media/video/Shiki.mp4",
       description: "An audiovisual work by Takismana.",

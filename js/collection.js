@@ -184,6 +184,12 @@
         image: item.image || "",
         projectPath: item.projectPath || "",
         voices: Array.isArray(item.voices) ? item.voices.slice() : [],
+        credits: Array.isArray(item.credits)
+          ? item.credits.map((credit) => ({
+              role: String(credit.role || ""),
+              name: String(credit.name || ""),
+            }))
+          : [],
         stock: item.stock
           ? { ...item.stock }
           : { status: "available", quantity: null },
@@ -202,6 +208,14 @@
       records.push(record);
     }
     record.title = item.title || record.title;
+    record.credits = Array.isArray(item.credits)
+      ? item.credits.map((credit) => ({
+          role: String(credit.role || ""),
+          name: String(credit.name || ""),
+        }))
+      : Array.isArray(record.credits)
+        ? record.credits
+        : [];
     record.lastCollectedAt = now;
     record.purchaseCount = Number(record.purchaseCount || 0) + 1;
     if (!Array.isArray(record.receiptCodes)) record.receiptCodes = [];
@@ -386,6 +400,20 @@
           projectPath: String(record.projectPath || ""),
           voices: Array.isArray(record.voices)
             ? record.voices.filter((v) => typeof v === "string").slice(0, 50)
+            : [],
+          credits: Array.isArray(record.credits)
+            ? record.credits
+                .filter(
+                  (credit) =>
+                    credit &&
+                    typeof credit.role === "string" &&
+                    typeof credit.name === "string",
+                )
+                .map((credit) => ({
+                  role: credit.role.slice(0, 160),
+                  name: credit.name.slice(0, 240),
+                }))
+                .slice(0, 30)
             : [],
           metadata: { locations: [], related: [] },
           firstCollectedAt: String(

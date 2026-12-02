@@ -93,6 +93,15 @@
       kind === "video" && Array.isArray(item.voices)
         ? item.voices.map((value) => String(value || "").trim()).filter(Boolean)
         : [];
+    const credits =
+      kind === "video" && Array.isArray(item.credits)
+        ? item.credits
+            .map((credit) => ({
+              role: String(credit?.role || "").trim(),
+              name: String(credit?.name || "").trim(),
+            }))
+            .filter((credit) => credit.role && credit.name)
+        : [];
     const extension =
       String(item.file).split(/[?#]/)[0].split(".").pop().toUpperCase() ||
       "FILE";
@@ -111,6 +120,22 @@
         '<span class="media-record-voices-value">' +
         esc(voices.join(" · ")) +
         "</span></div>"
+      : "";
+    const creditsMarkup = credits.length
+      ? '<section class="media-record-credits" aria-label="Production credits">' +
+        '<span class="media-record-credits-label">PRODUCTION CREDITS</span>' +
+        '<dl class="media-record-credits-list">' +
+        credits
+          .map(
+            (credit) =>
+              '<div class="media-record-credit"><dt>' +
+              esc(credit.role) +
+              "</dt><dd>" +
+              esc(credit.name) +
+              "</dd></div>",
+          )
+          .join("") +
+        "</dl></section>"
       : "";
     const player =
       kind === "video"
@@ -145,6 +170,7 @@
       '</span><i aria-hidden="true"></i></div>' +
       descriptionMarkup +
       voicesMarkup +
+      creditsMarkup +
       "</div>" +
       '<div class="media-record-stage media-record-stage--' +
       kind +
