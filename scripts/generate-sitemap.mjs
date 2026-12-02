@@ -31,16 +31,14 @@ async function htmlFiles(directory, results = []) {
   return results;
 }
 
-function loadPublicWorks() {
+async function loadPublicWorks() {
   const context = vm.createContext({ window: {} });
-  const source = readFile(join(root, "data/archive.js"), "utf8");
-  return source.then((javascript) => {
-    vm.runInContext(javascript, context, {
-      filename: "data/archive.js",
-      timeout: 5000,
-    });
-    return Array.from(context.window.JIHANKI_ARCHIVE || []);
+  const javascript = await readFile(join(root, "data/archive.js"), "utf8");
+  vm.runInContext(javascript, context, {
+    filename: "data/archive.js",
+    timeout: 5000,
   });
+  return Array.from(context.window.JIHANKI_ARCHIVE || []);
 }
 
 const escapeXml = (value) =>
@@ -66,11 +64,12 @@ if (!publicWorks.length) errors.push("data/archive.js did not expose public work
 if (!projectPaths.length) errors.push("The public works manifest contains no standalone projectPath routes.");
 
 for (const manifestPath of manifestPaths) {
+  const resolved = resolve(root, manifestPath);
   if (
     manifestPath.startsWith("/") ||
-    manifestPath.includes("\\") ||
+    manifestPath.includes(String.fromCharCode(92)) ||
     manifestPath.split("/").includes("..") ||
-    resolve(root, manifestPath) !== resolve(root, manifestPath.replace(/\\/g, "/"))
+    !resolved.startsWith(root + sep)
   ) {
     errors.push("Unsafe public route in data/archive.js: " + manifestPath);
     continue;
@@ -98,17 +97,17 @@ for (const file of selectedFiles) {
     errors.push("Manifest public route is a redirect and cannot be indexed: " + relativePath);
     continue;
   }
-  const robotsTag = [...html.matchAll(/<meta\\b[^>]*>/gi)]
+  const robotsTag = [...html.matchAll(/<meta\b[^>]*>/gi)]
     .map((match) => match[0])
-    .find((tag) => /\\bname=["']robots["']/i.test(tag));
-  if (/noindex/i.test(robotsTag?.match(/\\bcontent=["']([^"']+)/i)?.[1] || "")) {
+    .find((tag) => /\bname=["']robots["']/i.test(tag));
+  if (/noindex/i.test(robotsTag?.match(/\bcontent=["']([^"']+)/i)?.[1] || "")) {
     errors.push("Manifest public route is marked noindex: " + relativePath);
     continue;
   }
-  const canonicalTag = [...html.matchAll(/<link\\b[^>]*>/gi)]
+  const canonicalTag = [...html.matchAll(/<link\b[^>]*>/gi)]
     .map((match) => match[0])
-    .find((tag) => /\\brel=["']canonical["']/i.test(tag));
-  const canonical = canonicalTag?.match(/\\bhref=["']([^"']+)["']/i)?.[1]?.trim() || "";
+    .find((tag) => /\brel=["']canonical["']/i.test(tag));
+  const canonical = canonicalTag?.match(/\bhref=["']([^"']+)["']/i)?.[1]?.trim() || "";
   if (!canonical) {
     errors.push("Manifest public page has no canonical: " + relativePath);
     continue;
@@ -125,10 +124,10 @@ for (const file of selectedFiles) {
 for (const file of discoveredHtml) {
   const html = await readFile(file, "utf8");
   if (/http-equiv=["']refresh["']/i.test(html)) continue;
-  const robotsTag = [...html.matchAll(/<meta\\b[^>]*>/gi)]
+  const robotsTag = [...html.matchAll(/<meta\b[^>]*>/gi)]
     .map((match) => match[0])
-    .find((tag) => /\\bname=["']robots["']/i.test(tag));
-  if (/noindex/i.test(robotsTag?.match(/\\bcontent=["']([^"']+)/i)?.[1] || "")) continue;
+    .find((tag) => /\bname=["']robots["']/i.test(tag));
+  if (/noindex/i.test(robotsTag?.match(/\bcontent=["']([^"']+)/i)?.[1] || "")) continue;
   const relativePath = relative(root, file).split(sep).join("/");
   if (!manifestPaths.has(relativePath)) {
     errors.push("Indexable HTML route is missing from the public works manifest: " + relativePath);
