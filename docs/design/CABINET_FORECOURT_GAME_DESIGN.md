@@ -1,4 +1,4 @@
-| `#other` | PERF / `performance` || `#text` | NOTES / `text-index` || `#sound` | SOUND / `sound` || `#music` | MUSIC / `music` || `#yokai` | DOCS / `text` || `#note` | UTAU / `utau` || `#photo` | PHOTO / `photo` || `#video` | VIDEO / `video` |# JIHANKI — Cabinet Forecourt Game Design
+# JIHANKI — Cabinet Forecourt Game Design
 
 **Role:** Game Designer  
 **Status:** Design contract refreshed against current `game-design` source; remaining owner UI corrections and real-browser acceptance are explicitly outstanding  
@@ -119,14 +119,14 @@ The physical selector bank retains its original labels, IDs, categories, hit are
 
 | Existing selector | Existing label / category | Meaning while game mode is active                                                                                                            |
 | ----------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `#video`          | VIDEO / `video`           | Opens the canonical video archive in the same CRT. The current game scene remains the return context.                                        |
-| `#photo`          | PHOTO / `photo`           | Opens the canonical photo archive in the same CRT. Opening `photo-02` exposes FOLLOW RETURN TRACE in its record viewer.                      |
-| `#note`           | UTAU / `utau`             | Opens the existing UTAU and vocal-work archive.                                                                                              |
-| `#yokai`          | DOCS / `text`             | Opens the existing documents and text archive.                                                                                               |
-| `#music`          | MUSIC / `music`           | Opens the existing music archive.                                                                                                            |
-| `#sound`          | SOUND / `sound`           | Opens the existing sound archive/listening material through the shared machine audio owner.                                                  |
-| `#text`           | NOTES / `text-index`      | Opens canonical Notes. The host may add a separate GAME FIELD NOTEBOOK action in this CRT view; game entries remain a separate state domain. |
-| `#other`          | PERF / `performance`      | Opens the existing performance archive.                                                                                                      |
+| `#video` | VIDEO / `video` | Opens the canonical video archive in the same CRT. The current game scene remains the return context. |
+| `#photo` | PHOTO / `photo` | Opens the canonical photo archive in the same CRT. Opening `photo-02` exposes FOLLOW RETURN TRACE in its record viewer. |
+| `#note` | UTAU / `utau` | Opens the existing UTAU and vocal-work archive. |
+| `#yokai` | DOCS / `text` | Opens the existing documents and text archive. |
+| `#music` | MUSIC / `music` | Opens the existing music archive. |
+| `#sound` | SOUND / `sound` | Opens the existing sound archive/listening material through the shared machine audio owner. |
+| `#text` | NOTES / `text-index` | Opens canonical Notes. The host may add a separate GAME FIELD NOTEBOOK action in this CRT view; game entries remain a separate state domain. |
+| `#other` | PERF / `performance` | Opens the existing performance archive. |
 
 The original `js/machine.js` selector handler reads each button's `data-category` and opens the canonical archive category. The game host does not attach a competing click handler to `.product` elements or mutate their labels/categories.
 
