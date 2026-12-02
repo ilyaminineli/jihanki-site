@@ -4293,7 +4293,7 @@ const ARCHIVE = {
       author: "field archive",
       group: "Voices / animal traces",
       file: "media/sound/taki/Dialogue reconstruct 2.opus",
-      description: "Reconstructed dialogue fragment, take 2. Its original source and recording location are unknown.",
+      description: "Reconstructed dialogue fragment, take 2. Its original source and recording location are unknown. The source reviewer is not fond of this take and finds some of its sounds odd or silly.",
       metadata: {
         sourceConfidence: "source and location unknown",
         listeningNotes: "The source reviewer is less satisfied with this take; retain as an archive item, not as a confirmed preferred version.",

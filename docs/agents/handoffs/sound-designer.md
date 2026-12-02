@@ -339,3 +339,29 @@ A new owner-supplied four-page commentary, *Комментарии к звуко
 - No local browser/audio audition or physical-device listening was performed in this content pass. No PR, merge or deployment was made.
 
 The complete provenance and confidence notes are in `docs/sound/RECORDING_PROVENANCE.md`.
+
+
+## 11. Exact-head validation and cross-role reconciliation — 2 December 2026
+
+**Latest code head audited:** `5d06f35cac0f847fce13a40c181c751e114560b5`  
+**Validation workflow:** `46925938865` (GitHub Actions)
+
+**Passing stages**
+- JavaScript syntax check.
+- Public sitemap generation/validation.
+- SEO metadata and public-route validation.
+- Cabinet Forecourt world/game-core checks.
+- Full regression suite: **112 tests, 111 passed, 0 failed, 1 tracked TODO**.
+- Interface hierarchy and shell geometry validation.
+- Sound-specific subtests in the full suite: existing shared audio APIs/archive sources, shared machine audio profiles/cue keys, mute cancellation of active one-shots/queued pickup, and exactly-once button cue for accepted flagged operate hotspots all passed.
+
+**Failing stages**
+- Archive/reference integrity: the validator still asserts seven superseded location pairs. It expects the three shrine-route recordings plus Rain and Wind to be Aokigahara recordings, and expects Gara gara and voice plus Opening a can to be Uno-Misaki Tunnel recordings. Those assertions contradict the new owner-supplied commentary and the corrected `data/archive.js` metadata. The same job reports the existing `media/video/README.txt` checksum mismatch; no media binaries or manifest entries were changed in this task.
+- Desktop/mobile Chromium QA: axe reports one serious color-contrast issue in the Pocket Details dialog at both desktop and mobile viewports. This is the previously known Web-owned dialog-contrast issue, not an audio regression.
+
+**Cross-role items left unchanged**
+- `js/relationships.js` still labels three shrine-route recordings and the revised Rain/Wind sources as Aokigahara field recordings in the project and dated-diary relation maps; it also labels Gara gara and voice / Opening a can as Uno-Misaki recordings.
+- `data/documents.json` retains those IDs in the Aokigahara / 24 July and Uno-Misaki / 25 July record lists. The project dossier references may still be valid as project source material; the dated/location implications require review.
+- `scripts/validate-archive.mjs` contains the stale hard-coded `soundLocationChecks` around lines 1546–1559. These source-location expectations need QA/Coordinator reconciliation. Do not reintroduce false `metadata.locations` to make the old validator pass.
+
+The Sound Designer's changes are committed; cross-role relationship/validator reconciliation remains a blocker to an all-green archive workflow. No PR, merge or deployment was performed.

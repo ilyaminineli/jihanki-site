@@ -35,7 +35,7 @@ The original media paths are retained. Corrected display titles and descriptions
 ### Dialogue and shared performance
 
 - **Dialogue reconstruct 1** (sound-06): the original source is unknown. The speaker remembers that this fragment has been used in several works.
-- **Dialogue reconstruct 2** (sound-07): the original source is also unknown. The speaker is less satisfied with this take; retain it in the archive without presenting it as the preferred version.
+- **Dialogue reconstruct 2** (sound-07): the original source is also unknown. The speaker does not particularly like this take and describes some of its sounds as odd or silly; retain it in the archive without presenting it as the preferred version.
 - **Steel tongue drum** (eli-melody-steel-tongue-drum): the speaker cannot remember who was playing at that moment and thinks it may have been her. Treat the recording as shared and do not assign a definite performer.
 - **Bicycle** (eli-texture-bicycle): the speaker particularly likes its mechanical quality.
 
@@ -48,8 +48,9 @@ The original media paths are retained. Corrected display titles and descriptions
 
 ### Music, instruments and festival recordings
 
-- **Do, MusicBox / Music Box Loop / Music Box chord / Music box** (sound-13, sound-16, sound-17, eli-melody-music-box): recordings from the musical-instrument museum visit, where the speaker recalls spending a long time choosing the two music boxes she liked best. Do not conflate these with the separate melody-ambience recording.
-- **Energetic drums 1–2** (eli-melody-drums-energetic-*): probably from a festival at a craft village beyond Lake Saiko, visited during the day by bicycle. The exact village and event are not confirmed.
+- **Do, MusicBox / Music Box Loop / Music Box chord / Music box** (sound-13, sound-16, sound-17, eli-melody-music-box): recordings from the musical-instrument museum visit. The speaker recalls spending about an hour and a half choosing two music boxes that she liked best; she still owns and loves both, and sometimes winds them simply for pleasure. Do not conflate these with the separate melody-ambience recording.
+- The spoken sample label **Musical phrases** is not tied to a unique filename in this commentary, so its exact archive-record mapping remains unresolved.
+- **Energetic drums 1–2** (eli-melody-drums-energetic-*): probably from a festival at a craft village beyond Lake Saiko, visited during the day by bicycle. The exact village and event are not confirmed; the speaker suggests these drums may be from the same festival as the musical phrases.
 - **Melody (ambience)** (sound-14): the most likely source is a clock tower in Kawaguchiko that played a melody at a particular hour. A village in Nagahama, where a similarly beautiful chime was heard, is an alternative possibility. The speaker calls this a favourite recording and remembers using it in two works.
 - **Melody (isolated)** (sound-15): the cleaned version of the same melody.
 - **Nagahama Furusato Festival songs and story** (nagahama-vox-song_1, nagahama-vox-song_2, nagahama-vox-story): their existing event attribution is already correct. Preserve the dated 15 August 2026 event grouping; the source commentary did not identify additional filenames.
@@ -70,3 +71,16 @@ These are **review notes, not completed mastering changes**. No audio asset was 
 The Sound Lab source groups now include the reclassified shrine-route and weather textures, festival effects, vending-machine/bicycle sounds and the possible Saiko-village festival fragments. The Nagasaki remembrance siren remains outside the automatic field-mix channels and is available as an individual archive recording.
 
 These provenance corrections do not add any of these recordings to the Cabinet Forecourt game soundscape, do not change JIHANKI_AUDIO, and do not alter game cue behaviour. Archive provenance and game-machine sound design remain separate.
+
+
+## Cross-file relationship and validation caveat
+
+The corrected archive metadata is not yet reflected in all shared relationship/index data. The current `js/relationships.js` still carries old place labels for the following records:
+
+- `eli-texture-aoki-birds-and-crow`, `eli-texture-aoki-birds-and-people` and `eli-texture-aoki-birds-dialogue` are still labelled as Aokigahara recordings in the Aokigahara-project and `daily-2026-07-24` relationships, although the supplied commentary tentatively places them at an unidentified Shinto shrine on the Lake Saiko–Kawaguchiko route.
+- `eli-texture-aoki-rain` and `eli-texture-aoki-wind` are still labelled as Aokigahara / forest recordings in those relationship sets, although their actual locations are now tentative or unknown.
+- `eli-fx-garagara-and-voice` and `eli-fx-open-can` are still labelled as Uno-Misaki recordings in the tunnel and `daily-2026-07-25` relationship sets, contrary to the source commentary.
+
+`data/documents.json` also retains the same recordings inside the dated Aokigahara / Uno-Misaki record lists. The Aokigahara project dossier may still need some of these files as project-source references, but that must not imply that they were recorded at Aokigahara. The dated diary links should be checked against the source chronology before retaining them as location evidence.
+
+The exact-head archive validator (`scripts/validate-archive.mjs`, `soundLocationChecks` around lines 1546–1559) still requires those seven obsolete location pairs. On branch HEAD `5d06f35cac0f847fce13a40c181c751e114560b5`, archive job `46925938865` failed on those seven stale assertions plus the existing checksum mismatch for `media/video/README.txt`. The Sound Designer did not change the shared relationship data, dated documents or QA-owned validator; these are cross-role integration items for the Integration Coordinator and QA Engineer. Do **not** restore the incorrect location metadata merely to satisfy the old assertions.
