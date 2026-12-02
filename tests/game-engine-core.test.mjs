@@ -240,6 +240,7 @@ test("Three Marks distinguishes incomplete, misaligned and correct states and pr
     await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
   );
   const engine = api.create({ world });
+  assert.equal(engine.enterScene("machine-interior").accepted, true);
 
   const incomplete = engine.performAction("three-cut-marks");
   assert.equal(incomplete.accepted, false);

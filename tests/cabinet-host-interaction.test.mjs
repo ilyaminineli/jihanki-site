@@ -373,7 +373,7 @@ test("the active cabinet host exposes visitor impressions through the physical b
       "Use the Carbon Slip at the slot",
       "Operate the cooling relay",
       "Compare the three marks",
-      "Wait by the return pipe",
+      "Toggle the return-pipe cycle between STEADY and THREE / REST",
       "Open the game Pocket",
       "Open the game Field Notebook",
     ];
@@ -527,7 +527,7 @@ test("the CRT exposes current Three Marks mechanism state and explicit missing-s
   assert.match(host, /operate the cooling relay until it is vibrating/);
   assert.match(
     world.quests.find((quest) => quest.id === "quest-three-marks").notes,
-    /LISTEN records the interaction, not successful audio playback/i,
+    /LISTEN records selection of the written\/visual clue, not proof of audible playback/i,
   );
 });
 
@@ -546,6 +546,7 @@ test("the production game engine rechecks the live relay state before comparison
   assert.equal(engine.useObject("obj-carbon-slip", "slip-slot").accepted, true);
   assert.equal(engine.performAction("cooling-switch").accepted, true);
   assert.equal(engine.getSnapshot().flags["cooling-relay-on"], true);
+  assert.equal(engine.performAction("pulse-cycle-selector").accepted, true);
 
   assert.equal(engine.performAction("cooling-switch").accepted, true);
   assert.equal(engine.getSnapshot().flags["cooling-relay-on"], false);

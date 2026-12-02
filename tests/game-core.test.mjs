@@ -191,8 +191,8 @@ test("listen and operate use explicit, repeatable state rather than random progr
   assert.equal(state.flags["cooling-relay-on"], true);
   state = applySpotAction(state, "cooling-switch", world, archive).state;
   assert.equal(state.flags["cooling-relay-on"], false);
-  state = applySpotAction(state, "channel-wait", world, archive).state;
-  assert.ok(state.waitedSpotIds.includes("channel-wait"));
+  state = applySpotAction(state, "pulse-cycle-selector", world, archive).state;
+  assert.equal(state.flags["three-pulse-cycle-selected"], true);
 });
 
 test("field impressions are local interpretive notes and settings are independent", () => {
