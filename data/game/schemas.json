@@ -307,6 +307,9 @@
         },
         "flag": {
           "type": "string"
+        },
+        "value": {
+          "type": "boolean"
         }
       }
     },
@@ -380,6 +383,16 @@
           }
         },
         "notes": {
+          "type": "string"
+        },
+        "solutionConditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "solutionFailureText": {
           "type": "string"
         }
       }

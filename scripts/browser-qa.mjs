@@ -443,6 +443,36 @@ async function runViewport(browser, spec) {
     fail(spec.name + ": Return Channel did not remain in the original cabinet CRT.");
   if (!/OPERATE THE COOLING RELAY/i.test(returnChannel.actionFourName))
     fail(spec.name + ": the fourth physical control did not update to the Return Channel mapping.");
+
+  // Complete the authored mechanism prerequisites, then test the initial STEADY hypothesis.
+  await activate(page.locator("#game-action-1")); // inspect three contacts
+  await activate(page.locator("#game-action-2")); // read three pulses / pause
+  await activate(page.locator("#game-action-3")); // seat the Carbon Slip
+  await activate(page.locator("#game-action-4")); // power the cooling relay
+  await activate(page.locator("#game-action-5")); // compare STEADY: must be wrong, not incomplete
+  const wrongCycleText = await page.locator("#screen-content").innerText();
+  if (!/blurred band/i.test(wrongCycleText))
+    fail(spec.name + ": STEADY comparison did not explain the blurred, misaligned result.");
+  if (/THREE MARKS \/ RECORDED/i.test(wrongCycleText))
+    fail(spec.name + ": the incorrect STEADY cycle incorrectly completed Three Marks.");
+
+  const cycleControlName = await page.locator("#game-action-6").getAttribute("aria-label");
+  if (!/STEADY AND THREE \/ REST/i.test(cycleControlName || ""))
+    fail(spec.name + ": the sixth Return Channel control does not expose the CYCLE action accessibly.");
+  await activate(page.locator("#game-action-6")); // select THREE / REST
+  const selectedCycleText = await page.locator("#screen-content").innerText();
+  if (!/THREE \/ REST/.test(selectedCycleText))
+    fail(spec.name + ": selecting CYCLE did not expose THREE / REST in the CRT state.");
+  await activate(page.locator("#game-action-5"));
+  await page.waitForFunction(
+    () => /THREE MARKS \/ RECORDED/i.test(document.getElementById("screen-content")?.innerText || ""),
+    null,
+    { timeout: 10000 },
+  );
+  const completedMechanismText = await page.locator("#screen-content").innerText();
+  if (!/RETURN-CHANNEL RUBBING/i.test(completedMechanismText))
+    fail(spec.name + ": the successful THREE / REST comparison did not preserve the fictional rubbing.");
+
   const returnChannelMetrics = await inspectOverflow(page, spec.name + " Return Channel");
   const returnChannelAxe = await scanAxe(page, spec.name + " Return Channel");
   await page.screenshot({
@@ -502,6 +532,8 @@ async function runViewport(browser, spec) {
   }));
   if (reentry.currentView !== "game" || !/CARBON SLIP/i.test(reentry.pocketText))
     fail(spec.name + ": HOME/reload/PHOTO re-entry did not preserve the collected Carbon Slip.");
+  if (!/RETURN-CHANNEL RUBBING/i.test(reentry.pocketText))
+    fail(spec.name + ": HOME/reload/PHOTO re-entry did not preserve the completed Return-Channel Rubbing.");
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-game-reentry-pocket.png"),
     fullPage: true,

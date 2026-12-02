@@ -55,7 +55,7 @@ test("the eight new game-action controls have a complete design mapping matching
       "COMPARE",
       "three-cut-marks",
     ],
-    ["button_6", 282, 1213, "STATUS", "Status panel", "WAIT", "channel-wait"],
+    ["button_6", 282, 1213, "STATUS", "Status panel", "CYCLE", "pulse-cycle-selector"],
     [
       "button_7",
       437,
@@ -197,7 +197,7 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
     ["USE SLIP", "slip-slot"],
     ["COOLING", "cooling-switch"],
     ["COMPARE", "three-cut-marks"],
-    ["WAIT", "channel-wait"],
+    ["CYCLE", "pulse-cycle-selector"],
   ];
   for (const [label, action] of expectedActions) {
     assert.ok(
@@ -401,11 +401,12 @@ test("the eight round controls use decorative SVG glyphs and full scene-specific
       "notebook",
       "relay",
       "pipe",
+      "pulseCycle",
       "slip",
       "coolingFan",
       "compare",
     ],
-    "the shared glyph bank must contain all 13 authored pictograms",
+    "the shared glyph bank must contain all 14 authored pictograms",
   );
 
   const svgTemplates = [
@@ -415,7 +416,7 @@ test("the eight round controls use decorative SVG glyphs and full scene-specific
   ].map((match) => match[1]);
   assert.equal(
     svgTemplates.length,
-    13,
+    14,
     "every glyph definition must contain one complete inline SVG",
   );
   for (const svg of svgTemplates) {
@@ -460,7 +461,7 @@ test("the eight round controls use decorative SVG glyphs and full scene-specific
       "Use the Carbon Slip at the slot",
       "Operate the cooling relay",
       "Compare the three marks",
-      "Wait by the return pipe",
+      "Toggle the return-pipe cycle between STEADY and THREE / REST",
       "Open the game Pocket",
       "Open the game Field Notebook",
     ],

@@ -317,6 +317,30 @@
           ),
         );
       }
+      if (quest.solutionConditions != null) {
+        if (
+          !Array.isArray(quest.solutionConditions) ||
+          quest.solutionConditions.length === 0
+        ) {
+          errors.push(path + ".solutionConditions must be a non-empty array");
+        } else {
+          for (const [conditionIndex, condition] of quest.solutionConditions.entries()) {
+            errors.push(
+              ...conditionApi.validateCondition(
+                condition,
+                refs,
+                path + ".solutionConditions[" + conditionIndex + "]",
+              ),
+            );
+          }
+        }
+      }
+      if (
+        quest.solutionFailureText != null &&
+        typeof quest.solutionFailureText !== "string"
+      ) {
+        errors.push(path + ".solutionFailureText must be a string");
+      }
       for (const [rewardIndex, reward] of (Array.isArray(quest.rewards)
         ? quest.rewards
         : []
@@ -901,6 +925,24 @@
         ) {
           return failure("quest-conditions-not-met");
         }
+        const solutionConditions = conditionList(quest.solutionConditions);
+        if (
+          solutionConditions.length &&
+          !conditionApi.evaluateConditions(solutionConditions, state)
+        ) {
+          return {
+            accepted: true,
+            reason: null,
+            snapshot: makeSnapshot(),
+            result: {
+              questId: quest.id,
+              comparison: "misaligned",
+              response:
+                text(quest.solutionFailureText) ||
+                "The current configuration does not align. Change the mechanism and compare again.",
+            },
+          };
+        }
         return commit(
           "quest-comparison-confirmed",
           { questId: quest.id, actionId: canonicalActionId },
@@ -909,7 +951,9 @@
             if (
               !nextProgress ||
               nextProgress.status !== "ready" ||
-              !conditionApi.evaluateConditions(completionConditions, next)
+              !conditionApi.evaluateConditions(completionConditions, next) ||
+              (solutionConditions.length &&
+                !conditionApi.evaluateConditions(solutionConditions, next))
             ) {
               return { accepted: false, reason: "quest-conditions-not-met" };
             }

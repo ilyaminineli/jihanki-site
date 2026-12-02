@@ -43,6 +43,8 @@ const GAME_ACTION_GLYPHS = Object.freeze({
   relay:
     '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7h14M7 12h10M9 17h6"/></svg>',
   pipe: '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V9a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2h2M14 14c1.3-1.3 2.7-1.3 4 0M13 17c2.1-2.2 4.9-2.2 7 0"/></svg>',
+  pulseCycle:
+    '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h3v5H3zM9 6h3v5H9zM15 6h3v5h-3zM20 7v3M3 16h15M15 13l3 3-3 3"/></svg>',
   slip: '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h8l4 4v8H7zM15 3.5v4h4M10 11h6M10 14h4M3.5 19h17"/></svg>',
   coolingFan:
     '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="1.7"/><path d="M11 10c-2.7-1.2-3.4-4-1.4-5.7 1.7-1.5 4.7.2 3.9 3.2L12 11M14 12c1.2-2.7 4-3.4 5.7-1.4 1.5 1.7-.2 4.7-3.2 3.9L13 13M12 14c2.7 1.2 3.4 4 1.4 5.7-1.7 1.5-4.7-.2-3.9-3.2L11 13M10 12c-1.2 2.7-4 3.4-5.7 1.4-1.5-1.7.2-4.7 3.2-3.9L11 11"/></svg>',
@@ -133,10 +135,10 @@ const GAME_ACTIONS_BY_SCENE = Object.freeze({
       hotspot: "three-cut-marks",
     },
     {
-      label: "WAIT",
-      accessibleName: "Wait by the return pipe",
-      glyph: "pause",
-      hotspot: "channel-wait",
+      label: "CYCLE",
+      accessibleName: "Toggle the return-pipe cycle between STEADY and THREE / REST",
+      glyph: "pulseCycle",
+      hotspot: "pulse-cycle-selector",
     },
     {
       label: "POCKET",
@@ -316,6 +318,7 @@ function threeMarksMechanismState(data) {
       ? "3 PULSES / PAUSE"
       : "NOT READ",
     relay: data.flags?.["cooling-relay-on"] ? "VIBRATING" : "IDLE",
+    cycle: data.flags?.["three-pulse-cycle-selected"] ? "THREE / REST" : "STEADY",
   };
 }
 
@@ -327,6 +330,7 @@ function renderMechanismState(data) {
     ["PLATE", state.plate],
     ["PIPE", state.pipe],
     ["RELAY", state.relay],
+    ["CYCLE", state.cycle],
   ];
   return (
     '<section class="crt-game-mechanism-state" aria-label="Return Channel mechanism state">' +
@@ -351,7 +355,7 @@ function threeMarksGuidance(data) {
   if (state.relay !== "VIBRATING") missing.push("operate the cooling relay until it is vibrating");
   return missing.length
     ? "COMPARISON INCOMPLETE / " + missing.join(" · ") + "."
-    : "THE MECHANISM STATE CHANGED / CHECK THE RELAY AND COMPARE AGAIN.";
+    : "EVIDENCE READY / TEST THE CYCLE: STEADY OR THREE / REST.";
 }
 
 function questSummary(snapshotValue) {
@@ -365,6 +369,8 @@ function questSummary(snapshotValue) {
     const mechanism = threeMarksMechanismState(snapshotValue);
     if (mechanism.slip !== "SEATED" || mechanism.relay !== "VIBRATING")
       return "THREE MARKS / MECHANISM CHANGED";
+    if (mechanism.cycle !== "THREE / REST")
+      return "THREE MARKS / TEST THE CYCLE";
     return "THREE MARKS / READY TO COMPARE";
   }
   if (status === "locked") return "OPTIONAL DISCOVERY / NOT YET OPEN";

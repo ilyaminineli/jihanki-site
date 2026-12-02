@@ -113,7 +113,7 @@
             "x": 25,
             "y": 35
           },
-          "response": "Three shallow marks sit beside the relay. There is no label to explain them."
+          "response": "Three shallow contact marks sit beside the relay. The blank Carbon Slip has three cuts at the same spacing."
         },
         {
           "id": "return-pipe",
@@ -123,7 +123,7 @@
             "x": 75,
             "y": 39
           },
-          "response": "Three soft pulses pass through the pipe, followed by a pause."
+          "response": "Three soft pulses pass through the pipe, followed by a pause before the pattern repeats."
         },
         {
           "id": "slip-slot",
@@ -143,8 +143,8 @@
           "label": "Operate the cooling relay",
           "action": "operate",
           "flagId": "cooling-relay-on",
-          "onText": "A steady vibration runs through the relay. Its three positions can now be compared with the pipe's written pulse pattern.",
-          "offText": "The vibration stops and the relay returns to idle. The mechanism is no longer ready for comparison.",
+          "onText": "The cooling relay starts vibrating. Power is available to press the paper against the contact plate, but the cycle still has to be chosen.",
+          "offText": "The vibration stops. The contact plate cannot register an impression until the cooling relay is powered again.",
           "position": {
             "x": 86,
             "y": 73
@@ -155,7 +155,7 @@
           "label": "Compare the three marks",
           "action": "compare",
           "questId": "quest-three-marks",
-          "incompleteText": "The comparison needs the Carbon Slip seated, the relay plate inspected, the pipe pattern read, and the cooling relay vibrating. Retrieve the slip with MEMORY / PICK UP at the Forecourt, then return here. LISTEN records the written three-pulse / pause clue; actual audio playback is optional.",
+          "incompleteText": "The comparison is incomplete. Seat the Carbon Slip, inspect the relay plate, read the pipe's written three-pulse / pause clue with LISTEN, and power the cooling relay. The cycle selector is a separate test; choose a rhythm only after the evidence is in place. Audio playback is optional.",
           "position": {
             "x": 49,
             "y": 53
@@ -173,14 +173,16 @@
           "response": "The display returns to Cabinet Forecourt. Your Pocket and discovery progress are unchanged."
         },
         {
-          "id": "channel-wait",
-          "label": "Wait by the pipe",
-          "action": "wait",
+          "id": "pulse-cycle-selector",
+          "label": "Change the return-pipe cycle",
+          "action": "operate",
+          "flagId": "three-pulse-cycle-selected",
           "position": {
             "x": 86,
             "y": 27
           },
-          "response": "The pipe cools against the surrounding air. Nothing else happens."
+          "onText": "CYCLE SELECTED / THREE / REST. Three separate contacts are followed by a release during the pause.",
+          "offText": "CYCLE SELECTED / STEADY. Pressure remains across the marks instead of releasing between contacts."
         }
       ]
     }
@@ -208,8 +210,8 @@
       "name": "Return-Channel Rubbing",
       "kind": "interpretive-artifact",
       "truthLayer": "fictional",
-      "description": "A paper rubbing of the three-mark alignment. It is kept in the game Field Notebook.",
-      "inspectText": "The impression is incomplete at one edge, as though the paper had been lifted before the mechanism finished moving.",
+      "description": "A fictional paper rubbing showing three separate contact impressions and a release gap. It is kept in the game Field Notebook.",
+      "inspectText": "Three distinct impressions align with the three cuts, followed by a clean gap. The repeated pulse-and-release pattern is preserved as a game-world discovery.",
       "sourceRecordIds": [],
       "stackable": false,
       "persistent": true,
@@ -220,7 +222,7 @@
     {
       "id": "quest-three-marks",
       "title": "The Three Marks",
-      "summary": "Seat the Carbon Slip over the three relay marks, read the return-pipe's three-pulse / pause pattern, and compare while the cooling relay is vibrating.",
+      "summary": "Compare the Carbon Slip's three cuts with the relay plate's three contacts. The pipe's three pulses and pause describe the fictional contact cycle; relay power and cycle rhythm are separate controls.",
       "status": "approved",
       "visibility": "discoverable",
       "truthLayer": "fictional",
@@ -252,7 +254,7 @@
           "flag": "cooling-relay-on"
         }
       ],
-      "completionText": "With the Carbon Slip seated and the relay vibrating, the three cuts align with the marks and the pipe's written sequence. A rubbing of their alignment is added to the Field Notebook.",
+      "completionText": "Three separate contacts register on the seated Carbon Slip, followed by a clean release gap. The fictional Return-Channel Rubbing is preserved in the game Field Notebook.",
       "rewards": [
         {
           "type": "add-object",
@@ -264,8 +266,16 @@
         }
       ],
       "sourceRecordIds": [],
-      "notes": "Optional and fictional. The five deterministic comparison conditions are retrieving the Carbon Slip through the physical MEMORY / PICK UP control, inspecting the relay plate, selecting LISTEN to read the return-pipe's written three-pulse / pause pattern, seating the slip in the slot, and having the cooling relay in its active vibrating state at the moment of comparison. Selecting LISTEN records the interaction, not successful audio playback; written and visual feedback are authoritative. The comparison must re-check the live relay state when activated, because switching the relay off after becoming ready invalidates the comparison until it is turned on again. Waiting is optional and has no progression role. The game object, reward and discovery note remain in game-local state and do not alter credits, stock, purchase receipts, archive records or archive collections.",
-      "optional": true
+      "notes": "Optional and fictional. The five deterministic completion conditions establish the evidence and preparation: retrieve the Carbon Slip, inspect the relay plate, read the pipe's written three-pulse / pause pattern with LISTEN, seat the slip, and power the cooling relay. Those conditions only make the mechanism ready to test. A separate solution condition requires the THREE / REST cycle. In this fictional mechanism, each pulse presses one of the three matching cuts against a contact mark; the pause releases the paper. STEADY pressure produces one blurred band and no reward. The wrong result is reversible: switch to THREE / REST and compare again. Cooling power is separate from rhythm. LISTEN records selection of the written/visual clue, not proof of audible playback; sound is optional. The game object, reward and discovery note remain game-local and do not alter credits, stock, purchase receipts, archive records or archive collections.",
+      "optional": true,
+      "solutionConditions": [
+        {
+          "type": "flag-set",
+          "flag": "three-pulse-cycle-selected",
+          "value": true
+        }
+      ],
+      "solutionFailureText": "The steady setting draws one blurred band across all three contacts. The pipe's three pulses are separated by a pause: that pause is a release, not a continuous hold. Change the cycle to THREE / REST and compare again."
     }
   ]
 }
