@@ -147,6 +147,10 @@ async function runViewport(browser, spec) {
     reducedMotion: "reduce",
   });
   const page = await context.newPage();
+  const activate = async (locator) => {
+    if (spec.mobile) await locator.tap({ timeout: 10000 });
+    else await locator.click({ timeout: 10000 });
+  };
   const pageErrors = [];
   const failedLocalRequests = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
@@ -255,7 +259,180 @@ async function runViewport(browser, spec) {
     fullPage: true,
     animations: "disabled",
   });
-  await page.locator("#home-button").click();
+  // Enter the game from the canonical PHOTO record; the cabinet remains the page.
+  const cabinetUrl = page.url();
+  const photoRecord = page.locator('[data-archive-id="photo-02"]');
+  await photoRecord.waitFor({ state: "visible", timeout: 10000 });
+  await activate(photoRecord);
+  const traceAction = page.locator('#artifact [data-game-trace-action="follow"]');
+  await traceAction.waitFor({ state: "visible", timeout: 10000 });
+  await activate(traceAction);
+  await page.locator("#screen-content .crt-game").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  await page.waitForFunction(
+    () => window.JIHANKI_MACHINE?.getState?.().currentView === "game",
+    null,
+    { timeout: 10000 },
+  );
+
+  const forecourt = await page.evaluate(() => {
+    const bank = document.getElementById("game-action-buttons");
+    const buttons = [...(bank?.querySelectorAll("button[data-game-control]") || [])];
+    return {
+      path: location.pathname,
+      currentView: window.JIHANKI_MACHINE?.getState?.().currentView || null,
+      screenText: document.getElementById("screen-content")?.innerText || "",
+      bankHidden: Boolean(bank?.hidden),
+      bankAriaHidden: bank?.getAttribute("aria-hidden"),
+      bankRole: bank?.getAttribute("role"),
+      bankLabel: bank?.getAttribute("aria-label"),
+      buttonCount: buttons.length,
+      enabledButtons: buttons.filter((button) => !button.disabled).length,
+      missingNames: buttons
+        .filter((button) => !button.getAttribute("aria-label")?.trim())
+        .map((button) => button.id),
+    };
+  });
+  if (page.url() !== cabinetUrl || forecourt.path !== new URL(cabinetUrl).pathname)
+    fail(spec.name + ": game entry navigated away from the original JIHANKI cabinet.");
+  if (forecourt.currentView !== "game" || !/CABINET FORECOURT/i.test(forecourt.screenText))
+    fail(spec.name + ": canonical PHOTO did not open the Cabinet Forecourt in the CRT.");
+  if (forecourt.bankHidden || forecourt.bankAriaHidden !== "false")
+    fail(spec.name + ": the game-action bank did not become visible to assistive technology.");
+  if (forecourt.bankRole !== "group" || forecourt.bankLabel !== "Cabinet game actions")
+    fail(spec.name + ": the action bank lost its accessible group semantics.");
+  if (forecourt.buttonCount !== 8 || forecourt.enabledButtons !== 8)
+    fail(spec.name + ": all eight scene controls were not enabled in the Forecourt.");
+  if (forecourt.missingNames.length)
+    fail(spec.name + ": action controls are missing accessible names: " + forecourt.missingNames.join(", "));
+  const forecourtMetrics = await inspectOverflow(page, spec.name + " Cabinet Forecourt");
+  const forecourtAxe = await scanAxe(page, spec.name + " Cabinet Forecourt");
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-game-forecourt.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+
+  // Use the physical MEMORY / PICK UP control, then verify Pocket and dialog focus.
+  await activate(page.locator("#memory-button"));
+  await activate(page.locator("#game-action-7"));
+  await page.waitForFunction(
+    () => /CARBON SLIP/i.test(document.getElementById("screen-content")?.innerText || ""),
+    null,
+    { timeout: 10000 },
+  );
+  const pocketOpener = page.locator('#screen-content [data-game-dialog="pocket-details"]');
+  await pocketOpener.waitFor({ state: "visible", timeout: 10000 });
+  const pocketAxe = await scanAxe(page, spec.name + " Pocket panel");
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-game-pocket.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await activate(pocketOpener);
+  await page.locator("#artifact.open").waitFor({ state: "visible", timeout: 10000 });
+  await page.waitForFunction(
+    () => /CARBON SLIP/i.test(document.getElementById("artifact-content")?.innerText || ""),
+    null,
+    { timeout: 10000 },
+  );
+  const pocketDialogAxe = await scanAxe(page, spec.name + " Pocket details dialog");
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-game-pocket-dialog.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await activate(page.locator("#artifact-close"));
+  await page.waitForFunction(
+    () => !document.getElementById("artifact")?.classList.contains("open"),
+    null,
+    { timeout: 5000 },
+  );
+  const pocketFocusReturned = await page.evaluate(
+    () => document.activeElement?.matches('[data-game-dialog="pocket-details"]') || false,
+  );
+  if (!pocketFocusReturned)
+    fail(spec.name + ": closing Pocket details did not return focus to its initiating control.");
+
+  // The fourth round control crosses into Return Channel without leaving the cabinet.
+  await activate(page.locator("#game-action-4"));
+  await page.waitForFunction(
+    () => /RETURN CHANNEL/i.test(document.getElementById("screen-content")?.innerText || ""),
+    null,
+    { timeout: 10000 },
+  );
+  const returnChannel = await page.evaluate(() => ({
+    path: location.pathname,
+    currentView: window.JIHANKI_MACHINE?.getState?.().currentView || null,
+    screenText: document.getElementById("screen-content")?.innerText || "",
+    actionFourName: document.getElementById("game-action-4")?.getAttribute("aria-label") || "",
+  }));
+  if (returnChannel.path !== new URL(cabinetUrl).pathname || returnChannel.currentView !== "game")
+    fail(spec.name + ": Return Channel did not remain in the original cabinet CRT.");
+  if (!/OPERATE THE COOLING RELAY/i.test(returnChannel.actionFourName))
+    fail(spec.name + ": the fourth physical control did not update to the Return Channel mapping.");
+  const returnChannelMetrics = await inspectOverflow(page, spec.name + " Return Channel");
+  const returnChannelAxe = await scanAxe(page, spec.name + " Return Channel");
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-game-return-channel.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+
+  // HOME must preserve the game save. Reload and re-enter through the same PHOTO record.
+  await activate(page.locator("#home-button"));
+  await page.waitForFunction(
+    () => window.JIHANKI_MACHINE?.getState?.().currentView !== "game" &&
+      window.JIHANKI_MACHINE?.getState?.().activeCategory === null,
+    null,
+    { timeout: 10000 },
+  );
+  if (!(await page.locator("#game-action-buttons").evaluate((element) => element.hidden)))
+    fail(spec.name + ": the game-action bank remained visible after physical HOME.");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.locator("#machine-image").waitFor({ state: "visible", timeout: 15000 });
+  await page.waitForFunction(
+    () => Boolean(window.JIHANKI_MACHINE && window.JIHANKI_ARCHIVE?.length),
+    null,
+    { timeout: 15000 },
+  );
+  await activate(page.locator("#photo"));
+  const reentryRecord = page.locator('[data-archive-id="photo-02"]');
+  await reentryRecord.waitFor({ state: "visible", timeout: 10000 });
+  await activate(reentryRecord);
+  const reentryTraceAction = page.locator('#artifact [data-game-trace-action="follow"]');
+  await reentryTraceAction.waitFor({ state: "visible", timeout: 10000 });
+  await activate(reentryTraceAction);
+  await page.locator("#screen-content .crt-game").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  await page.waitForFunction(
+    () => window.JIHANKI_MACHINE?.getState?.().currentView === "game",
+    null,
+    { timeout: 10000 },
+  );
+  await activate(page.locator("#game-action-7"));
+  await page.waitForFunction(
+    () => /CARBON SLIP/i.test(document.getElementById("screen-content")?.innerText || ""),
+    null,
+    { timeout: 10000 },
+  );
+  const reentry = await page.evaluate(() => ({
+    currentView: window.JIHANKI_MACHINE?.getState?.().currentView || null,
+    pocketText: document.getElementById("screen-content")?.innerText || "",
+    url: location.pathname,
+  }));
+  if (reentry.currentView !== "game" || !/CARBON SLIP/i.test(reentry.pocketText))
+    fail(spec.name + ": HOME/reload/PHOTO re-entry did not preserve the collected Carbon Slip.");
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-game-reentry-pocket.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await activate(page.locator("#home-button"));
   await page.waitForFunction(
     () => window.JIHANKI_MACHINE?.getState?.().activeCategory === null,
     null,
@@ -328,6 +505,16 @@ async function runViewport(browser, spec) {
     cabinetLinks,
     cabinetAxe,
     keyboardFocus,
+    forecourt,
+    forecourtMetrics,
+    forecourtAxe,
+    pocketAxe,
+    pocketDialogAxe,
+    pocketFocusReturned,
+    returnChannel,
+    returnChannelMetrics,
+    returnChannelAxe,
+    reentry,
     project,
     projectMetrics,
     projectLinks,
