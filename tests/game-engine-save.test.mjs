@@ -126,6 +126,50 @@ test("corrupt primary is preserved and the last valid backup is restored", async
   assert.equal(storage.getItem("jihanki.game-engine.backup.v1"), backup);
 });
 
+test("persistence snapshot reports save-load recovery diagnostics", async () => {
+  const api = await apiPromise;
+
+  const corruptOnlyStorage = new MemoryStorage();
+  corruptOnlyStorage.setItem("jihanki.game-engine.save.v1", "{broken");
+  const freshAfterCorruption = api.create({
+    ...definition(),
+    storage: corruptOnlyStorage,
+  });
+  const freshDiagnostics = freshAfterCorruption.getSnapshot().persistence;
+  assert.equal(freshDiagnostics.loadedFrom, "new");
+  assert.equal(freshDiagnostics.recovered, true);
+  assert.equal(freshDiagnostics.loadWarning, "corrupt-json");
+  assert.equal(freshDiagnostics.available, true);
+  assert.equal(freshDiagnostics.readOnly, false);
+  assert.equal(
+    JSON.parse(corruptOnlyStorage.getItem("jihanki.game-engine.recovery.v1")).raw,
+    "{broken",
+  );
+
+  const backupStorage = new MemoryStorage();
+  const firstSession = api.create({
+    ...definition(),
+    storage: backupStorage,
+  });
+  firstSession.collect("paper");
+  firstSession.save();
+  firstSession.enterScene("interior");
+  firstSession.save();
+  assert.ok(backupStorage.getItem("jihanki.game-engine.backup.v1"));
+  backupStorage.setItem("jihanki.game-engine.save.v1", "{broken");
+
+  const restored = api.create({
+    ...definition(),
+    storage: backupStorage,
+  });
+  const backupDiagnostics = restored.getSnapshot().persistence;
+  assert.equal(backupDiagnostics.loadedFrom, "backup");
+  assert.equal(backupDiagnostics.recovered, true);
+  assert.equal(backupDiagnostics.loadWarning, "corrupt-json");
+  assert.equal(restored.getSnapshot().currentSceneId, "cabinet");
+  assert.deepEqual(plain(restored.getSnapshot().inventoryObjectIds), ["paper"]);
+});
+
 test("version-zero state migrates while preserving valid scene and inventory", async () => {
   const api = await apiPromise,
     storage = new MemoryStorage();
@@ -162,6 +206,9 @@ test("future-version primary is preserved and the engine opens read-only", async
   storage.setItem("jihanki.game-engine.save.v1", future);
   const engine = api.create({ ...definition(), storage });
   assert.equal(engine.getSnapshot().persistence.readOnly, true);
+  assert.equal(engine.getSnapshot().persistence.loadedFrom, "new");
+  assert.equal(engine.getSnapshot().persistence.recovered, true);
+  assert.equal(engine.getSnapshot().persistence.loadWarning, "future-version");
   assert.equal(engine.collect("paper").accepted, false);
   assert.equal(engine.save().accepted, false);
   assert.equal(storage.getItem("jihanki.game-engine.save.v1"), future);
@@ -204,6 +251,9 @@ test("storage denial falls back to volatile memory without breaking interactions
   };
   const engine = api.create({ ...definition(), storage: denied });
   assert.equal(engine.getSnapshot().persistence.available, false);
+  assert.equal(engine.getSnapshot().persistence.loadedFrom, "new");
+  assert.equal(engine.getSnapshot().persistence.recovered, false);
+  assert.equal(engine.getSnapshot().persistence.loadWarning, "storage-unavailable");
   assert.equal(engine.collect("paper").accepted, true);
   assert.deepEqual(plain(engine.getSnapshot().inventoryObjectIds), ["paper"]);
   assert.equal(engine.save().accepted, false);
