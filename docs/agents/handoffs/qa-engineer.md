@@ -76,6 +76,20 @@ Regression updates remove brittle line-format assumptions; they do not weaken in
 - **Not verified:** physical handset/tablet, physical touch-target ergonomics, full keyboard sequence, screen-reader announcements, actual audible playback/mute-tail, offline service-worker reload/recovery, unfamiliar-player pacing. CI mobile is viewport/touch emulation, not physical hardware.
 - **Release boundary:** no PR merge, deployment or release approval. PR/release decisions remain owner/Integration Coordinator work.
 
+
+### 7. Pull-request review (read-only)
+
+- **PR #18** `JIHANKI — Art Game Bible, Direction and Agent Implementation Plan`: closed, unmerged, still marked draft; base `main`, head branch `docs/art-game-direction-and-milestones`, head SHA `902f66a8ef3a7b7607106f9d304f84dc355f50a8`, 94 changed files. This head is not the locked `game-design` branch and is not the current integration PR.
+- **PR #20** `Delete .idea directory`: open, base `game-design`, head `main` at `2c008acb2471800258e2e8f1457eee942d4ea558`; changed paths are the seven `.idea/**` files only (0 additions, 48 deletions). It does not have `game-design` as its head and must not be treated as the current integration PR or a reason to write to `main`.
+- No PR examined here was merged or modified by QA. The integration coordinator/project owner must decide PR reconciliation; the fixed write target remains `game-design` only.
+
+### 8. Documentation refresh and latest exact-branch rerun
+
+- QA report and playtest guide were refreshed in documentation commit `f63fa130227bb45d0574dd1d0bd33cf1584207d7`; that commit also contains the initial current-state update to this handoff.
+- On that exact branch HEAD `f63fa130227bb45d0574dd1d0bd33cf1584207d7`, QA baseline run #300 / Actions ID `46909031633` passed; log totals: **111 tests, 109 passed, 0 failed, 0 skipped, 2 TODO**.
+- Archive/browser run #1569 / Actions ID `46909031735` reran on the same exact HEAD. The browser flow again completed at both viewports and reported the same serious Pocket-dialog contrast failure; archive validation again failed on `media/video/README.txt`. Browser job ID `143559084598`, archive-integrity job ID `143559083974`.
+- The latest handoff-only commit records PR context and this exact rerun. See the resulting branch commit containing this update in the branch history; the session closeout records its resulting SHA.
+
 ### 6. Continuation instructions
 
 1. Start from the latest remote `game-design` branch and inspect current HEAD before edits.
