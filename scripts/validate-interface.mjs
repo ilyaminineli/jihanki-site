@@ -47,6 +47,7 @@ const aokigaharaIndex = read("projects/aokigahara/index.html");
 const serviceWorker = read("sw.js");
 const serviceWorkerShell = read("sw-shell.js");
 const machine = read("js/machine.js");
+const machineLayout = read("js/machine-layout.js");
 const robots = read("robots.txt");
 const sitemap = read("sitemap.xml");
 const gamePage = read("game.html");
@@ -1132,14 +1133,14 @@ if (/^#screen-content\s*\{/m.test(analogCss)) {
   );
 }
 requireText(
-  machine,
+  machineLayout,
   /getPropertyValue\("--jhk-crt-scale-x"\)/,
-  "Machine hit-target calculations must read the shared horizontal CRT scale.",
+  "Machine layout hit-target calculations must read the shared horizontal CRT scale.",
 );
 requireText(
-  machine,
+  machineLayout,
   /getPropertyValue\("--jhk-crt-scale-y"\)/,
-  "Machine hit-target calculations must read the shared vertical CRT scale.",
+  "Machine layout hit-target calculations must read the shared vertical CRT scale.",
 );
 if (/2\.307479|2\.436441/.test(machine)) {
   issues.push(
