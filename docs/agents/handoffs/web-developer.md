@@ -945,3 +945,12 @@ Design/owner documents updated:
 - Preserved the one-time Quiet Signal, existing personality fallback, action/credit/transaction behaviour and machine-owned overlay lifecycle. No new storage key or network request. Search detail is text-only and bounded.
 - Added a focused Node test and interface-validator assertions; service-worker cache namespaces advance to v79.
 - Browser visual/readability acceptance remains open; JH-UI-001 is still IN_PROGRESS.
+
+
+## Verification update — action-aware CRT boot status (2 December 2026)
+
+- Exact runtime/source commit: `9e6b38c9c59591b8abada9cab2e8b404562d9ea1` on `game-design`.
+- QA baseline run **46780904486**: **102 tests passed, 0 failed, 0 skipped**, Node.js 22. The suite includes the new `tests/boot-status.test.mjs` cases for non-repeating start-up variations, action/context selection, bounded text-only search detail, overlay return and actual media play/pause/end events.
+- Archive/reference run **46780904503**: JavaScript syntax, Cabinet Forecourt game-state checks and **JIHANKI interface validation all passed**. The final archive-integrity stage reports the already-known `media/video/README.txt` size and checksum mismatch; media-manifest validation is skipped after that error. No media files were changed by this task.
+- The implementation retains the one-time Quiet Signal priority and Personality fallback, uses only the local event journal plus real media events, and does not overwrite explicit credit/transaction screens. The latest contextual phrase is preserved while the machine window covers the CRT and is restored when it closes or HOME is rendered.
+- Automated evidence is not visual browser acceptance. JH-UI-001 remains **IN_PROGRESS**; C5 remains **BLOCKED** pending the required browser/device and owner acceptance.

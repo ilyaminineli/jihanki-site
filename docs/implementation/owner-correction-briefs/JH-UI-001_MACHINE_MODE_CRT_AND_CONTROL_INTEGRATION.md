@@ -683,3 +683,12 @@ At this audit snapshot the branch is 261 commits ahead and 2 behind \`main\`. PR
 - The one-time Quiet Signal remains highest priority. Existing personality messages remain in the fallback pool. Credit/transaction message screens and their explicit footers are not overwritten. User-entered search text is bounded and rendered through `textContent`; no status line inserts HTML.
 - Home status typography receives a little more width and slightly clearer letter spacing. Service-worker shell/runtime caches advance from v78 to v79. The interface validator and a focused Node test cover event-to-message mapping, variation cycling, sanitization and overlay return.
 - JH-UI-001 remains **IN_PROGRESS** pending real-browser/device readability and behaviour acceptance; C5 remains **BLOCKED**. No item is marked SOLVED from source/CI alone.
+
+
+## Verification update — action-aware CRT boot status (2 December 2026)
+
+- Exact runtime/source commit: `9e6b38c9c59591b8abada9cab2e8b404562d9ea1` on `game-design`.
+- QA baseline run **46780904486**: **102 tests passed, 0 failed, 0 skipped**, Node.js 22. The suite includes the new `tests/boot-status.test.mjs` cases for non-repeating start-up variations, action/context selection, bounded text-only search detail, overlay return and actual media play/pause/end events.
+- Archive/reference run **46780904503**: JavaScript syntax, Cabinet Forecourt game-state checks and **JIHANKI interface validation all passed**. The final archive-integrity stage reports the already-known `media/video/README.txt` size and checksum mismatch; media-manifest validation is skipped after that error. No media files were changed by this task.
+- The implementation retains the one-time Quiet Signal priority and Personality fallback, uses only the local event journal plus real media events, and does not overwrite explicit credit/transaction screens. The latest contextual phrase is preserved while the machine window covers the CRT and is restored when it closes or HOME is rendered.
+- Automated evidence is not visual browser acceptance. JH-UI-001 remains **IN_PROGRESS**; C5 remains **BLOCKED** pending the required browser/device and owner acceptance.
