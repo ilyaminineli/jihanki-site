@@ -106,12 +106,12 @@ test("Cabinet Forecourt discovery logic and save flow remain covered by the lega
     clickSpot(browser, "service-seam");
     assert.equal(ui["scene-title"].textContent, "Return Channel");
     assert.equal(browser.audio.states.at(-1), "service");
-    assert.match(ui["quest-status"].textContent, /0 of 3|1 of 3/);
+    assert.match(ui["quest-status"].textContent, /1 of 5/);
 
     clickSpot(browser, "three-cut-marks");
     assert.match(
       ui["interaction-message"].textContent,
-      /marks are not ready to compare yet/,
+      /marks are not ready to compare yet \\(1 of 5\\)/,
     );
     assert.doesNotMatch(ui["quest-status"].textContent, /recorded/);
 
@@ -119,7 +119,7 @@ test("Cabinet Forecourt discovery logic and save flow remain covered by the lega
     clickSpot(browser, "three-cut-marks");
     assert.match(
       ui["interaction-message"].textContent,
-      /marks are not ready to compare yet \(2 of 3\)/,
+      /marks are not ready to compare yet \\(2 of 5\\)/,
     );
 
     const beforeListening = JSON.parse(storage.getItem("jihanki.game.save.v1"));
@@ -128,14 +128,48 @@ test("Cabinet Forecourt discovery logic and save flow remain covered by the lega
     assert.ok(!beforeListening.heardSpotIds.includes("return-pipe"));
     assert.ok(
       !beforeListening.usedSpotIds.includes("slip-slot"),
-      "seating the slip is optional, not a quest condition",
+      "the Carbon Slip must still be seated before the marks can be compared",
     );
 
     clickSpot(browser, "return-pipe");
     assert.match(ui["interaction-message"].textContent, /three soft pulses/i);
     const afterListening = JSON.parse(storage.getItem("jihanki.game.save.v1"));
     assert.ok(afterListening.heardSpotIds.includes("return-pipe"));
+    clickSpot(browser, "three-cut-marks");
+    assert.match(
+      ui["interaction-message"].textContent,
+      /marks are not ready to compare yet \\(3 of 5\\)/,
+    );
 
+    clickSpot(browser, "slip-slot");
+    const afterSeating = JSON.parse(storage.getItem("jihanki.game.save.v1"));
+    assert.ok(afterSeating.usedSpotIds.includes("slip-slot"));
+    assert.equal(afterSeating.flags["carbon-slip-seated"], true);
+    clickSpot(browser, "three-cut-marks");
+    assert.match(
+      ui["interaction-message"].textContent,
+      /marks are not ready to compare yet \\(4 of 5\\)/,
+    );
+
+    clickSpot(browser, "cooling-switch");
+    const relayOn = JSON.parse(storage.getItem("jihanki.game.save.v1"));
+    assert.equal(relayOn.flags["cooling-relay-on"], true);
+    assert.match(ui["quest-status"].textContent, /5 of 5/);
+
+    // Comparison readiness is live: switching the cooling relay off invalidates it.
+    clickSpot(browser, "cooling-switch");
+    const relayOff = JSON.parse(storage.getItem("jihanki.game.save.v1"));
+    assert.equal(relayOff.flags["cooling-relay-on"], false);
+    clickSpot(browser, "three-cut-marks");
+    assert.match(
+      ui["interaction-message"].textContent,
+      /marks are not ready to compare yet \\(4 of 5\\)/,
+    );
+    assert.doesNotMatch(ui["quest-status"].textContent, /recorded/);
+
+    clickSpot(browser, "cooling-switch");
+    const relayRestored = JSON.parse(storage.getItem("jihanki.game.save.v1"));
+    assert.equal(relayRestored.flags["cooling-relay-on"], true);
     clickSpot(browser, "three-cut-marks");
     assert.match(ui["quest-status"].textContent, /recorded/);
     assert.equal(ui["inventory-count"].textContent, "2");
