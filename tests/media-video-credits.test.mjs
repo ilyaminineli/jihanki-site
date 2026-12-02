@@ -13,7 +13,8 @@ const escape = (value) =>
     .replaceAll("'", "&#039;");
 
 const window = { JIHANKI_MARKDOWN: { escape } };
-const context = { window };
+const document = { addEventListener() {} };
+const context = { window, document };
 vm.runInNewContext(await read("../data/archive.js"), context);
 vm.runInNewContext(await read("../js/video.js"), context);
 vm.runInNewContext(await read("../js/media-record.js"), context);
