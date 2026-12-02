@@ -470,8 +470,27 @@ async function runViewport(browser, spec) {
     { timeout: 10000 },
   );
   const completedMechanismText = await page.locator("#screen-content").innerText();
-  if (!/RETURN-CHANNEL RUBBING/i.test(completedMechanismText))
-    fail(spec.name + ": the successful THREE / REST comparison did not preserve the fictional rubbing.");
+  if (!/THREE MARKS \/ RECORDED/i.test(completedMechanismText))
+    fail(spec.name + ": the successful THREE / REST comparison did not record the discovery.");
+
+  // Rewards belong in Pocket, not as duplicate prose in the CRT status line.
+  await activate(page.locator("#game-action-7"));
+  await page.waitForFunction(
+    () => /RETURN-CHANNEL RUBBING/i.test(document.getElementById("screen-content")?.innerText || ""),
+    null,
+    { timeout: 10000 },
+  );
+  const immediatePocketText = await page.locator("#screen-content").innerText();
+  if (!/CARBON SLIP/i.test(immediatePocketText))
+    fail(spec.name + ": the Pocket lost the source Carbon Slip after discovery.");
+  if (!/RETURN-CHANNEL RUBBING/i.test(immediatePocketText))
+    fail(spec.name + ": the successful THREE / REST comparison did not preserve the fictional rubbing in Pocket.");
+  await activate(page.locator("#screen-content [data-game-return]"));
+  await page.waitForFunction(
+    () => /RETURN CHANNEL/i.test(document.getElementById("screen-content")?.innerText || ""),
+    null,
+    { timeout: 10000 },
+  );
 
   const returnChannelMetrics = await inspectOverflow(page, spec.name + " Return Channel");
   const returnChannelAxe = await scanAxe(page, spec.name + " Return Channel");
