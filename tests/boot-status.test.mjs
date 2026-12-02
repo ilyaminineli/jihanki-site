@@ -120,3 +120,26 @@ test("signals stay pending while the machine window covers the home CRT and flus
   runtime.api.flush();
   assert.equal(runtime.homeNode.textContent, line);
 });
+
+test("operational status messages describe actions plainly", () => {
+  const runtime = createRuntime();
+  runtime.emit("coin-accepted", { credits: 2 });
+  assert.match(runtime.api.homeLine(), /CREDIT|COIN/);
+
+  runtime.emit("museum-opened", { tab: "SHELVES" });
+  assert.match(runtime.api.homeLine(), /COLLECTION|SHELVES/);
+
+  runtime.mediaEvent("pause", {
+    tagName: "AUDIO",
+    closest() { return null; },
+  });
+  assert.match(runtime.api.homeLine(), /PAUSED/);
+});
+
+test("game status names completed actions and preserves machine context", () => {
+  const runtime = createRuntime();
+  runtime.api.signal("gameAction", { action: "INSPECT OBJECT" });
+  assert.match(runtime.api.homeLine(), /INSPECT OBJECT/);
+  runtime.api.signal("gameExit");
+  assert.match(runtime.api.homeLine(), /GAME CLOSED|JIHANKI HOME/);
+});
