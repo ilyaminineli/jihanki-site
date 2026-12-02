@@ -1,8 +1,14 @@
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
-export function createMemoryStorage({ initial = {}, failReads = false, failWrites = false } = {}) {
-  const values = new Map(Object.entries(initial).map(([key, value]) => [key, String(value)]));
+export function createMemoryStorage({
+  initial = {},
+  failReads = false,
+  failWrites = false,
+} = {}) {
+  const values = new Map(
+    Object.entries(initial).map(([key, value]) => [key, String(value)]),
+  );
   return {
     getItem(key) {
       if (failReads) throw new Error("Storage read denied");
@@ -22,19 +28,26 @@ export function createMemoryStorage({ initial = {}, failReads = false, failWrite
     },
     snapshot() {
       return Object.fromEntries(values);
-    }
+    },
   };
 }
 
-export function createBrowserHarness({ localStorage = createMemoryStorage(), window = {}, globals = {} } = {}) {
+export function createBrowserHarness({
+  localStorage = createMemoryStorage(),
+  window = {},
+  globals = {},
+} = {}) {
   const context = vm.createContext({ ...globals, window, localStorage });
   return {
     window,
     localStorage,
     async load(relativePath) {
-      const source = await readFile(new URL("../../" + relativePath, import.meta.url), "utf8");
+      const source = await readFile(
+        new URL("../../" + relativePath, import.meta.url),
+        "utf8",
+      );
       vm.runInContext(source, context, { filename: relativePath });
       return window;
-    }
+    },
   };
 }

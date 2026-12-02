@@ -39,6 +39,7 @@ Track each correction item in its original brief; do not create a duplicate issu
    - [Web Developer](1.%20first_round_web_developer_prompt.md)
 
    The role prompts share the project rules but define different ownership.
+
 3. **Parallel implementation:** use [the parallel implementation round prompt](2.parallel_implementation_round_prompt.md) when the specialists need to work concurrently on one approved scope.
 4. **Stabilization:** use [the final integration prompt](3.%20final_integration_prompt.md) after specialist implementation, to freeze scope and gather owner-test evidence.
 5. **Reconciliation:** use [the Integration Coordinator prompt](4.%20integration_coordinator_prompt.md) in a separate coordinator conversation to discover untracked work, reconcile sources, update the registry and prepare the owner review.

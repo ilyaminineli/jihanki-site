@@ -8,7 +8,6 @@ left: 3px;
 top: 8px;
 background: url(.png);
 
-
 /* screen */
 position: absolute;
 width: 549.18px;
@@ -47,8 +46,6 @@ width: 529.76px;
 height: 390.24px;
 left: 126px;
 top: 883px;
-
-
 
 /* button_8 */
 position: absolute;
@@ -121,8 +118,6 @@ height: 332px;
 left: 120px;
 top: 629px;
 
-
-
 /* lamp_8 */
 position: absolute;
 width: 66px;
@@ -130,8 +125,7 @@ height: 11px;
 left: 597px;
 top: 950px;
 
-background: #D9D9D9;
-
+background: #d9d9d9;
 
 /* lamp_7 */
 position: absolute;
@@ -140,8 +134,7 @@ height: 11px;
 left: 438px;
 top: 950px;
 
-background: #D9D9D9;
-
+background: #d9d9d9;
 
 /* lamp_6 */
 position: absolute;
@@ -150,8 +143,7 @@ height: 11px;
 left: 279px;
 top: 950px;
 
-background: #D9D9D9;
-
+background: #d9d9d9;
 
 /* lamp_5 */
 position: absolute;
@@ -160,8 +152,7 @@ height: 11px;
 left: 120px;
 top: 950px;
 
-background: #D9D9D9;
-
+background: #d9d9d9;
 
 /* lamp_4 */
 position: absolute;
@@ -170,8 +161,7 @@ height: 12px;
 left: 598px;
 top: 629px;
 
-background: #D9D9D9;
-
+background: #d9d9d9;
 
 /* lamp_3 */
 position: absolute;
@@ -180,8 +170,7 @@ height: 12px;
 left: 437px;
 top: 629px;
 
-background: #D9D9D9;
-
+background: #d9d9d9;
 
 /* lamp_2 */
 position: absolute;
@@ -190,8 +179,7 @@ height: 12px;
 left: 279px;
 top: 629px;
 
-background: #D9D9D9;
-
+background: #d9d9d9;
 
 /* lamp_1 */
 position: absolute;
@@ -200,8 +188,7 @@ height: 12px;
 left: 120px;
 top: 629px;
 
-background: #D9D9D9;
-
+background: #d9d9d9;
 
 /* slots_array */
 position: absolute;
@@ -209,8 +196,6 @@ width: 620.13px;
 height: 568.5px;
 left: 81px;
 top: 630.5px;
-
-
 
 /* slot_8 */
 position: absolute;

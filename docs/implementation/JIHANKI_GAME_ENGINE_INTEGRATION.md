@@ -20,9 +20,9 @@ The browser API is:
 
 \`\`\`js
 const engine = window.JIHANKI_GAME_ENGINE.create({
-  world,
-  objects: world.objects,
-  quests: world.quests
+world,
+objects: world.objects,
+quests: world.quests
 });
 \`\`\`
 
@@ -43,19 +43,19 @@ The engine has no dependency on a DOM or module renderer and must not render any
 
 \`\`\`js
 {
-  machineDisplay: {
-    hostApplication: "jihanki",
-    surface: "crt",
-    mode: "game",
-    sceneId: "cabinet-forecourt",
-    title: "Cabinet Forecourt",
-    subtitle: "SURFACE / ROADSIDE",
-    description: "...",
-    layer: "surface",
-    truthLayer: "fictional",
-    hotspots: [ /*current scene hotspot definitions*/ ],
-    returnToStartAvailable: false
-  }
+machineDisplay: {
+hostApplication: "jihanki",
+surface: "crt",
+mode: "game",
+sceneId: "cabinet-forecourt",
+title: "Cabinet Forecourt",
+subtitle: "SURFACE / ROADSIDE",
+description: "...",
+layer: "surface",
+truthLayer: "fictional",
+hotspots: [ /_current scene hotspot definitions_/ ],
+returnToStartAvailable: false
+}
 }
 \`\`\`
 
@@ -67,7 +67,7 @@ On engine state changes, the subscribed snapshot is the render source:
 
 \`\`\`js
 const unsubscribe = engine.subscribe((snapshot, event) => {
-  renderCrt(snapshot.machineDisplay, snapshot);
+renderCrt(snapshot.machineDisplay, snapshot);
 });
 renderCrt(engine.getSnapshot().machineDisplay, engine.getSnapshot());
 \`\`\`
@@ -82,16 +82,16 @@ The current machine has **two distinct banks of eight controls**. Do not conflat
 
 The existing tall .product controls remain archive navigation, not game-action buttons:
 
-| Existing control | Label / category | Engine responsibility |
-| --- | --- | --- |
-| #video | VIDEO / video | Opens the canonical video archive in the same CRT; no game action is dispatched |
-| #photo | PHOTO / photo | Opens the canonical photo archive; canonical photo-02 offers FOLLOW RETURN TRACE |
-| #note | UTAU / utau | Opens the existing vocal-work archive; no game action is dispatched |
-| #yokai | DOCS / text | Opens the existing documents/text archive; no game action is dispatched |
-| #music | MUSIC / music | Opens the canonical music archive; no game action is dispatched |
-| #sound | SOUND / sound | Opens sound/listening archive content through the shared audio owner; no game action is dispatched |
-| #text | NOTES / text-index | Opens canonical Notes; the host may expose a separate game Field Notebook panel |
-| #other | PERF / performance | Opens the canonical performance archive; no game action is dispatched |
+| Existing control | Label / category   | Engine responsibility                                                                              |
+| ---------------- | ------------------ | -------------------------------------------------------------------------------------------------- |
+| #video           | VIDEO / video      | Opens the canonical video archive in the same CRT; no game action is dispatched                    |
+| #photo           | PHOTO / photo      | Opens the canonical photo archive; canonical photo-02 offers FOLLOW RETURN TRACE                   |
+| #note            | UTAU / utau        | Opens the existing vocal-work archive; no game action is dispatched                                |
+| #yokai           | DOCS / text        | Opens the existing documents/text archive; no game action is dispatched                            |
+| #music           | MUSIC / music      | Opens the canonical music archive; no game action is dispatched                                    |
+| #sound           | SOUND / sound      | Opens sound/listening archive content through the shared audio owner; no game action is dispatched |
+| #text            | NOTES / text-index | Opens canonical Notes; the host may expose a separate game Field Notebook panel                    |
+| #other           | PERF / performance | Opens the canonical performance archive; no game action is dispatched                              |
 
 The Game Designer's current control contract deliberately keeps these selectors archive-owned in ordinary and game mode. Opening a category temporarily replaces CRT content, not game state. BACK TO TRACE restores the exact saved scene context. The engine must not receive these selector clicks as puzzle actions, relabel these controls, or copy an archive navigation action into quest state.
 
@@ -99,16 +99,16 @@ The Game Designer's current control contract deliberately keeps these selectors 
 
 The designer's latest approved mapping in docs/design/CABINET_FORECOURT_GAME_DESIGN.md §5 uses the supplied css/layout/jihanki_layout.css button_1–button_8 positions. The controls are additional to the tall archive selectors, and are active only while the game CRT presentation is active.
 
-| Button | Forecourt | Return Channel | Existing engine operation |
-| --- | --- | --- | --- |
-| button_1 | FACE | RELAY | performAction("cabinet-face") / performAction("relay-plate") |
-| button_2 | PHOTO | PIPE | performAction("photo-two") / performAction("return-pipe") |
-| button_3 | LISTEN | USE SLIP | performAction("forecourt-hum") / performAction("slip-slot") |
-| button_4 | SEAM | COOLING | performAction("service-seam") / performAction("cooling-switch") |
-| button_5 | WAIT | COMPARE | performAction("forecourt-wait") / performAction("three-cut-marks") |
-| button_6 | STATUS | WAIT | renderGame("status") / performAction("channel-wait") |
-| button_7 | POCKET | POCKET | renderGame("pocket") / renderGame("pocket") |
-| button_8 | NOTEBOOK | NOTEBOOK | renderGame("notebook") / renderGame("notebook") |
+| Button   | Forecourt | Return Channel | Existing engine operation                                          |
+| -------- | --------- | -------------- | ------------------------------------------------------------------ |
+| button_1 | FACE      | RELAY          | performAction("cabinet-face") / performAction("relay-plate")       |
+| button_2 | PHOTO     | PIPE           | performAction("photo-two") / performAction("return-pipe")          |
+| button_3 | LISTEN    | USE SLIP       | performAction("forecourt-hum") / performAction("slip-slot")        |
+| button_4 | SEAM      | COOLING        | performAction("service-seam") / performAction("cooling-switch")    |
+| button_5 | WAIT      | COMPARE        | performAction("forecourt-wait") / performAction("three-cut-marks") |
+| button_6 | STATUS    | WAIT           | renderGame("status") / performAction("channel-wait")               |
+| button_7 | POCKET    | POCKET         | renderGame("pocket") / renderGame("pocket")                        |
+| button_8 | NOTEBOOK  | NOTEBOOK       | renderGame("notebook") / renderGame("notebook")                    |
 
 All engine-bound mappings reuse existing authored scene hotspots. No new condition, reward, object or quest action is required:
 
@@ -151,10 +151,10 @@ A scene change is an engine state transition, not a new machine view or browser 
 
 The engine's returnToStart() method returns to the configured world.startingSceneId. It is a local game-world action, not physical cabinet HOME.
 
-~~~js
+```js
 const result = engine.returnToStart();
 if (result.accepted) renderCrt(result.snapshot.machineDisplay, result.snapshot);
-~~~
+```
 
 This transition preserves inventory, quest progress, notebook entries, flags and visited-scene history. The Return Channel's authored channel-return hotspot remains an ordinary in-world scene exit.
 
@@ -162,12 +162,12 @@ This transition preserves inventory, quest progress, notebook entries, flags and
 
 When the machine is in game mode, physical HOME exits the game mode through the machine-owned API:
 
-~~~js
+```js
 const result = window.JIHANKI_MACHINE.exitGameMode();
 if (!result.accepted) {
   // Keep the current game scene and allow the visitor to retry safely.
 }
-~~~
+```
 
 The machine controller applies EXIT_GAME_MODE and renders the ordinary JIHANKI home. The game engine is not reset, and returnToStart() is not called. The host continues to own the HOME click and active-scene Escape delegation; a pending archive transaction may reject the exit, and maintenance retains machine ownership. BACK TO TRACE remains a separate in-mode return after archive browsing.
 
@@ -175,12 +175,12 @@ The machine controller applies EXIT_GAME_MODE and renders the ordinary JIHANKI h
 
 The existing artifact window remains the only large machine dialog. Systems exposes a constrained game-mode adapter on window.JIHANKI_MACHINE; the private openSystemPanel() and closeArtifact() functions remain private implementation details.
 
-~~~js
+```js
 const opened = window.JIHANKI_MACHINE.openGameDialog({
   id: "field-notebook-history",
   title: "FIELD NOTEBOOK",
   content: trustedLocalMarkup,
-  returnFocus: openerButton
+  returnFocus: openerButton,
 });
 
 if (!opened.accepted) {
@@ -188,7 +188,7 @@ if (!opened.accepted) {
 }
 
 window.JIHANKI_MACHINE.closeGameDialog("field-notebook-history");
-~~~
+```
 
 The explicit close method is optional; the existing close button, backdrop and Escape also close this dialog through the same machine-owned path.
 
@@ -337,16 +337,16 @@ The live styles use IDs game-action-1 through game-action-8 and data-game-contro
 
 The current host mapping is:
 
-| Button | Forecourt | Return Channel |
-| --- | --- | --- |
-| button_1 | FACE / inspect cabinet-face | RELAY / inspect relay-plate |
+| Button   | Forecourt                           | Return Channel               |
+| -------- | ----------------------------------- | ---------------------------- |
+| button_1 | FACE / inspect cabinet-face         | RELAY / inspect relay-plate  |
 | button_2 | PHOTO / open photo-02 via photo-two | PIPE / listen at return-pipe |
-| button_3 | LISTEN / forecourt-hum | USE SLIP / use slip-slot |
-| button_4 | SEAM / enter service-seam | COOLING / cooling-switch |
-| button_5 | WAIT / forecourt-wait | COMPARE / three-cut-marks |
-| button_6 | STATUS panel | WAIT / channel-wait |
-| button_7 | POCKET panel | POCKET panel |
-| button_8 | NOTEBOOK panel | NOTEBOOK panel |
+| button_3 | LISTEN / forecourt-hum              | USE SLIP / use slip-slot     |
+| button_4 | SEAM / enter service-seam           | COOLING / cooling-switch     |
+| button_5 | WAIT / forecourt-wait               | COMPARE / three-cut-marks    |
+| button_6 | STATUS panel                        | WAIT / channel-wait          |
+| button_7 | POCKET panel                        | POCKET panel                 |
+| button_8 | NOTEBOOK panel                      | NOTEBOOK panel               |
 
 The engine API supports each hotspot action through performAction(actionId). The CRT host handles record viewer navigation and panel rendering. This does not create additional quest conditions or duplicate rewards. The original archive selector bank, COIN, HOME and MEMORY / PICK UP retain their separate roles.
 
@@ -385,7 +385,6 @@ Start only from canonical index.html. Enter via PHOTO → canonical photo-02 →
 
 The Systems contribution is **READY FOR OWNER TESTING**. The new physical button bank now exists in the Web source and uses existing Systems actions. The current project still needs QA to replace stale absence assertions and the owner to perform real-browser/device/manual playtesting. Overall release acceptance remains with the project owner.
 
-
 ## 11. Owner correction — HOME lifecycle and existing machine windows (1 December 2026)
 
 The game engine's returnToStart() returns to the engine's starting scene; it is not the physical cabinet HOME action.
@@ -395,7 +394,6 @@ When physical HOME is pressed during game mode, the Web host must call the exist
 The existing #artifact dialog remains the only large machine window. The public JIHANKI_MACHINE.openGameDialog() / closeGameDialog() adapter now provides a game-mode entry into that machine-owned window while keeping currentView="game" and the underlying CRT content intact. Map, Collection, Search, Sound Lab, Chronology, Archaeology and archive media must continue reusing their existing modules. Do not implement duplicate game-only versions. The Web host must consume the public adapter for any long-form game panel; until it does, compact CRT disclosures remain the visitor-facing fallback.
 
 This is the latest owner correction and supersedes earlier statements in this handoff that physical HOME calls engine.returnToStart(). See [JH-UI-001](owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md).
-
 
 ## Owner-correction briefs — current owner decisions and verification
 

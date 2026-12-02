@@ -20,7 +20,7 @@
   min-width: 0;
   color: var(--jhk-text-muted);
   font: 8px/1.4 var(--jhk-font-label);
-  letter-spacing: .12em;
+  letter-spacing: 0.12em;
 }
 
 .media-record-kicker i {
@@ -43,7 +43,7 @@
   margin: 0 0 4px;
   color: var(--jhk-text-muted);
   font: 8px/1.4 var(--jhk-font-label);
-  letter-spacing: .13em;
+  letter-spacing: 0.13em;
 }
 
 .media-record-description p {
@@ -59,12 +59,12 @@
   gap: 5px 12px;
   color: var(--jhk-text-soft);
   font: 8px/1.45 var(--jhk-font-label);
-  letter-spacing: .08em;
+  letter-spacing: 0.08em;
 }
 
 .media-record-voices-label {
   color: var(--jhk-text-muted);
-  letter-spacing: .12em;
+  letter-spacing: 0.12em;
 }
 
 .media-record-voices-value {
@@ -154,7 +154,10 @@
   background: var(--jhk-panel);
   color: var(--jhk-text-soft);
   cursor: pointer;
-  transition: color .12s linear, border-color .12s linear, background-color .12s linear;
+  transition:
+    color 0.12s linear,
+    border-color 0.12s linear,
+    background-color 0.12s linear;
 }
 
 .media-record-control svg {
@@ -222,18 +225,20 @@
 
 .media-record-range:disabled {
   cursor: default;
-  opacity: .45;
+  opacity: 0.45;
 }
 
 .media-record-range::-webkit-slider-runnable-track {
   height: 2px;
   border: 0;
   border-radius: 0;
-  background: linear-gradient(90deg,
-      var(--jhk-text-soft) 0,
-      var(--jhk-text-soft) var(--media-progress),
-      var(--jhk-line-strong) var(--media-progress),
-      var(--jhk-line-strong) 100%);
+  background: linear-gradient(
+    90deg,
+    var(--jhk-text-soft) 0,
+    var(--jhk-text-soft) var(--media-progress),
+    var(--jhk-line-strong) var(--media-progress),
+    var(--jhk-line-strong) 100%
+  );
 }
 
 .media-record-range::-moz-range-track {
@@ -316,7 +321,7 @@
   gap: 6px 18px;
   color: var(--jhk-text-muted);
   font: 8px/1.4 var(--jhk-font-label);
-  letter-spacing: .08em;
+  letter-spacing: 0.08em;
 }
 
 .media-record-meta span {

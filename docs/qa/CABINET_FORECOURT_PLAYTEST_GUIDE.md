@@ -17,7 +17,6 @@ This is a static HTML/CSS/JavaScript application. No package install or build st
 
 **Verification boundary:** the 94/94 result is a GitHub Actions Node.js 22 regression run, not a browser/device or screen-reader playtest. It exercises the machine dialog and focus lifecycle in a VM/harness and tests shared mute interruption without measuring audible playback. Tested commit: `837f9c345a8da82506d0d384e3981a220bbf6586`. Later changes up to this guide update are QA documentation only; test/runtime code is unchanged. Complete the manual matrix on the current shared branch and record the exact browser/device and viewport before marking any UI correction solved.
 
-
 1. Check out or update the shared branch:
    `git checkout game-design`
    `git pull`
@@ -45,7 +44,7 @@ Those exact keys can be removed from the local JIHANKI origin's DevTools Console
 [
   "jihanki.game-engine.save.v1",
   "jihanki.game-engine.backup.v1",
-  "jihanki.game-engine.recovery.v1"
+  "jihanki.game-engine.recovery.v1",
 ].forEach((key) => localStorage.removeItem(key));
 ```
 
@@ -55,28 +54,28 @@ Do not call `localStorage.clear()`, use broad “Clear site data”, or remove a
 
 The supplied `css/layout/jihanki_layout.css` is a measurement export, not the stylesheet loaded by the application. It includes unscoped measurement declarations and a placeholder image URL; do not link it directly from `index.html`. The Web Developer translated the measurements into the live machine CSS and the separate `css/game-action-buttons.css`.
 
-| Surface / control | Position and dimensions on the 904 × 1656 machine canvas |
-| --- | --- |
-| Cabinet artwork | x=3, y=8; 899 × 1646 |
-| CRT | x=176.91, y=134.87; 549.18 × 431.25 |
-| COIN | x=776.12, y=774.88; 62.76 × 60.24 |
-| HOME | x=750.1, y=1234.22; 114.8 × 73.57 |
-| MEMORY / PICK UP | x=174.92, y=1354.35; 553.15 × 172.3 |
-| Original archive slots | Eight `.product` buttons; 143.13 × 246.5 each |
+| Surface / control              | Position and dimensions on the 904 × 1656 machine canvas            |
+| ------------------------------ | ------------------------------------------------------------------- |
+| Cabinet artwork                | x=3, y=8; 899 × 1646                                                |
+| CRT                            | x=176.91, y=134.87; 549.18 × 431.25                                 |
+| COIN                           | x=776.12, y=774.88; 62.76 × 60.24                                   |
+| HOME                           | x=750.1, y=1234.22; 114.8 × 73.57                                   |
+| MEMORY / PICK UP               | x=174.92, y=1354.35; 553.15 × 172.3                                 |
+| Original archive slots         | Eight `.product` buttons; 143.13 × 246.5 each                       |
 | Additional game-action buttons | Eight buttons; 62.76 × 60.24 each; x=126/282/437/593 and y=883/1213 |
 
 The eight tall archive selectors and the eight smaller game-action buttons are separate banks. The original selectors keep VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF. The additional buttons have this source-level mapping:
 
-| Button | Forecourt | Return Channel |
-| --- | --- | --- |
-| `button_1` | FACE — `cabinet-face` | RELAY — `relay-plate` |
-| `button_2` | PHOTO — `photo-two` / `photo-02` | PIPE — `return-pipe` |
-| `button_3` | LISTEN — `forecourt-hum` | USE SLIP — `slip-slot` (optional) |
-| `button_4` | SEAM — `service-seam` | COOLING — `cooling-switch` (optional) |
-| `button_5` | WAIT — `forecourt-wait` | COMPARE — `three-cut-marks` |
-| `button_6` | STATUS — game Status panel | WAIT — `channel-wait` |
-| `button_7` | POCKET — game inventory | POCKET — game inventory |
-| `button_8` | NOTEBOOK — game Field Notebook | NOTEBOOK — game Field Notebook |
+| Button     | Forecourt                        | Return Channel                        |
+| ---------- | -------------------------------- | ------------------------------------- |
+| `button_1` | FACE — `cabinet-face`            | RELAY — `relay-plate`                 |
+| `button_2` | PHOTO — `photo-two` / `photo-02` | PIPE — `return-pipe`                  |
+| `button_3` | LISTEN — `forecourt-hum`         | USE SLIP — `slip-slot` (optional)     |
+| `button_4` | SEAM — `service-seam`            | COOLING — `cooling-switch` (optional) |
+| `button_5` | WAIT — `forecourt-wait`          | COMPARE — `three-cut-marks`           |
+| `button_6` | STATUS — game Status panel       | WAIT — `channel-wait`                 |
+| `button_7` | POCKET — game inventory          | POCKET — game inventory               |
+| `button_8` | NOTEBOOK — game Field Notebook   | NOTEBOOK — game Field Notebook        |
 
 The live bank is in the original `#viewport` and uses the same responsive `--scale` transform as the cabinet. It is hidden and disabled outside active game-mode CRT scenes. The `#game-action-buttons` container is a named semantic group (`role="group"`, `aria-label="Cabinet game actions"`); its existing children remain the eight scene-mapped native buttons. Each circular face displays a decorative inline SVG pictogram only; the full action wording remains in each button's `aria-label` and `title`. Do not expect visible microtext. QA commit `9d2bc97ed719bf2fd56e356421eded93a2afb14f` asserts the group role; exact QA run #189 includes that test. Source/automated checks do not prove actual visual clarity, group/button announcement quality or physical touch response.
 
@@ -85,15 +84,15 @@ The live bank is in the original `#viewport` and uses the same responsive `--sca
 Verify the pictogram is visible, the circular hit area remains transparent, and the button has the exact scene-specific accessible name and title:
 
 | Button | Cabinet Forecourt `aria-label` / title | Return Channel `aria-label` / title |
-|---|---|---|
-| 1 | Inspect cabinet face | Inspect the relay plate |
-| 2 | Open the documentary photograph | Listen at the return pipe |
-| 3 | Listen to the forecourt signal | Use the Carbon Slip at the slot |
-| 4 | Enter the Return Channel | Operate the cooling relay |
-| 5 | Wait at the Forecourt | Compare the three marks |
-| 6 | Open game status | Wait by the return pipe |
-| 7 | Open the game Pocket | Open the game Pocket |
-| 8 | Open the game Field Notebook | Open the game Field Notebook |
+| ------ | -------------------------------------- | ----------------------------------- |
+| 1      | Inspect cabinet face                   | Inspect the relay plate             |
+| 2      | Open the documentary photograph        | Listen at the return pipe           |
+| 3      | Listen to the forecourt signal         | Use the Carbon Slip at the slot     |
+| 4      | Enter the Return Channel               | Operate the cooling relay           |
+| 5      | Wait at the Forecourt                  | Compare the three marks             |
+| 6      | Open game status                       | Wait by the return pipe             |
+| 7      | Open the game Pocket                   | Open the game Pocket                |
+| 8      | Open the game Field Notebook           | Open the game Field Notebook        |
 
 The SVG itself should be decorative (`aria-hidden="true"`, `focusable="false"`); accessible wording belongs to the native button. Verify that the face has no small visible text, that focus is visible, and that switching scenes updates both the accessible name and `title`. In a screen reader, verify that the container is announced as the labelled “Cabinet game actions” group and that tabbing through it exposes the eight current scene-specific button names without duplicate SVG descriptions. The automated role assertion is not a substitute for this listening test.
 
@@ -106,15 +105,15 @@ Start from the repository root `index.html` and the original JIHANKI cabinet. Th
 The original eight tall selector buttons remain archive navigation in both ordinary and game mode:
 
 | Physical selector | Required label and category |
-| --- | --- |
-| `#video` | VIDEO / `video` |
-| `#photo` | PHOTO / `photo` |
-| `#note` | UTAU / `utau` |
-| `#yokai` | DOCS / `text` |
-| `#music` | MUSIC / `music` |
-| `#sound` | SOUND / `sound` |
-| `#text` | NOTES / `text-index` |
-| `#other` | PERF / `performance` |
+| ----------------- | --------------------------- |
+| `#video`          | VIDEO / `video`             |
+| `#photo`          | PHOTO / `photo`             |
+| `#note`           | UTAU / `utau`               |
+| `#yokai`          | DOCS / `text`               |
+| `#music`          | MUSIC / `music`             |
+| `#sound`          | SOUND / `sound`             |
+| `#text`           | NOTES / `text-index`        |
+| `#other`          | PERF / `performance`        |
 
 For each selector, confirm the original label/category, open the canonical archive category inside the same CRT, and verify **BACK TO TRACE** restores the exact previous game scene. No archive-category activation should silently advance a quest or alter the game inventory.
 
@@ -122,16 +121,16 @@ For each selector, confirm the original label/category, open the canonical archi
 
 The eight smaller buttons are separate from the archive selectors. Verify the pictogram-only face, full accessible name/title and action in both game scenes. The exact wording is listed in the Pictogram appearance and accessible names table above:
 
-| Button | Cabinet Forecourt | Return Channel |
-| --- | --- | --- |
-| 1 | FACE — inspect `cabinet-face` | RELAY — inspect `relay-plate` |
-| 2 | PHOTO — open canonical `photo-02` | PIPE — select Listen at `return-pipe` |
-| 3 | LISTEN — `forecourt-hum` | USE SLIP — `slip-slot` (optional) |
-| 4 | SEAM — enter via `service-seam` | COOLING — `cooling-switch` (optional) |
-| 5 | WAIT — `forecourt-wait` | COMPARE — `three-cut-marks` |
-| 6 | STATUS — game Status panel | WAIT — `channel-wait` |
-| 7 | POCKET — game inventory | POCKET — game inventory |
-| 8 | NOTEBOOK — game Field Notebook | NOTEBOOK — game Field Notebook |
+| Button | Cabinet Forecourt                 | Return Channel                        |
+| ------ | --------------------------------- | ------------------------------------- |
+| 1      | FACE — inspect `cabinet-face`     | RELAY — inspect `relay-plate`         |
+| 2      | PHOTO — open canonical `photo-02` | PIPE — select Listen at `return-pipe` |
+| 3      | LISTEN — `forecourt-hum`          | USE SLIP — `slip-slot` (optional)     |
+| 4      | SEAM — enter via `service-seam`   | COOLING — `cooling-switch` (optional) |
+| 5      | WAIT — `forecourt-wait`           | COMPARE — `three-cut-marks`           |
+| 6      | STATUS — game Status panel        | WAIT — `channel-wait`                 |
+| 7      | POCKET — game inventory           | POCKET — game inventory               |
+| 8      | NOTEBOOK — game Field Notebook    | NOTEBOOK — game Field Notebook        |
 
 For each scene, test pointer/touch and keyboard activation. Confirm the physical button and the matching in-CRT hotspot/panel produce the same state change, without duplicate rewards or quest transitions. Confirm the label and accessible name change when switching scenes.
 
@@ -154,17 +153,17 @@ The game remains inside the original `#screen-content` CRT. Long-form content us
 
 ### Other physical controls
 
-| Physical surface | QA action | Pass condition |
-| --- | --- | --- |
-| PHOTO / trace entry | From archive home, activate PHOTO, open `photo-02`, then activate FOLLOW RETURN TRACE. | The contextual record action enters the saved Forecourt in the same CRT; no generic home launcher, page, route or iframe appears. |
-| COIN | Press in archive mode and during the game trace. | The original accepted-credit handler remains active. Credits are archive credits, never game currency or quest requirements. |
-| HOME | Press from Return Channel, a game panel, and an archive subview while game mode is active; separately test ordinary archive mode. | Game-mode HOME exits to the ordinary JIHANKI home rendered by the original machine; game save is preserved. Re-enter via PHOTO → `photo-02` → FOLLOW RETURN TRACE and verify resume. Outside game mode, original HOME-to-archive-home behaviour remains. No URL change or reload. |
-| MEMORY / PICK UP — pending | In Forecourt with Carbon Slip waiting, activate the physical pickup control, not the CRT hotspot. | Collects `obj-carbon-slip` once via `pickup-tray`, stored only in game save. No archive stock, credit, receipt or collection mutation. |
-| MEMORY / PICK UP — already held | Press again after collection. | Explicit already-retrieved response; no duplicate object, pickup sequence or random archive dispense. |
-| MEMORY / PICK UP — Return Channel | Press in the internal scene. | Opens the game-local POCKET panel; does not invoke archive `dispense()`. |
-| MEMORY / PICK UP — archive/service | Test ordinary archive mode, open an archive category, arm maintenance long-hold, and test while an archive purchase is pending. | The game adapter yields to archive/service/purchase ownership. No combined transactions. Original maintenance `pointerdown` path remains. |
-| CRT / return context | Visit Forecourt, Return Channel, Pocket/Notebook, and archive category/record views during game mode. | Cabinet and controls remain present. BACK TO TRACE restores the exact prior game scene after temporary archive viewing. Physical HOME exits to ordinary JIHANKI home. The in-world `channel-return` action moves from Return Channel to Forecourt. |
-| Application location | Observe URL before/after transitions. | Remains in the original `index.html` application. |
+| Physical surface                   | QA action                                                                                                                         | Pass condition                                                                                                                                                                                                                                                                    |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PHOTO / trace entry                | From archive home, activate PHOTO, open `photo-02`, then activate FOLLOW RETURN TRACE.                                            | The contextual record action enters the saved Forecourt in the same CRT; no generic home launcher, page, route or iframe appears.                                                                                                                                                 |
+| COIN                               | Press in archive mode and during the game trace.                                                                                  | The original accepted-credit handler remains active. Credits are archive credits, never game currency or quest requirements.                                                                                                                                                      |
+| HOME                               | Press from Return Channel, a game panel, and an archive subview while game mode is active; separately test ordinary archive mode. | Game-mode HOME exits to the ordinary JIHANKI home rendered by the original machine; game save is preserved. Re-enter via PHOTO → `photo-02` → FOLLOW RETURN TRACE and verify resume. Outside game mode, original HOME-to-archive-home behaviour remains. No URL change or reload. |
+| MEMORY / PICK UP — pending         | In Forecourt with Carbon Slip waiting, activate the physical pickup control, not the CRT hotspot.                                 | Collects `obj-carbon-slip` once via `pickup-tray`, stored only in game save. No archive stock, credit, receipt or collection mutation.                                                                                                                                            |
+| MEMORY / PICK UP — already held    | Press again after collection.                                                                                                     | Explicit already-retrieved response; no duplicate object, pickup sequence or random archive dispense.                                                                                                                                                                             |
+| MEMORY / PICK UP — Return Channel  | Press in the internal scene.                                                                                                      | Opens the game-local POCKET panel; does not invoke archive `dispense()`.                                                                                                                                                                                                          |
+| MEMORY / PICK UP — archive/service | Test ordinary archive mode, open an archive category, arm maintenance long-hold, and test while an archive purchase is pending.   | The game adapter yields to archive/service/purchase ownership. No combined transactions. Original maintenance `pointerdown` path remains.                                                                                                                                         |
+| CRT / return context               | Visit Forecourt, Return Channel, Pocket/Notebook, and archive category/record views during game mode.                             | Cabinet and controls remain present. BACK TO TRACE restores the exact prior game scene after temporary archive viewing. Physical HOME exits to ordinary JIHANKI home. The in-world `channel-return` action moves from Return Channel to Forecourt.                                |
+| Application location               | Observe URL before/after transitions.                                                                                             | Remains in the original `index.html` application.                                                                                                                                                                                                                                 |
 
 Do not invent an action mapping. Use the authored mappings above. Missing labels, incorrect dispatch, a hidden return path, or control ownership conflicts are integration blockers.
 
@@ -172,18 +171,18 @@ Do not invent an action mapping. Use the authored mappings above. Missing labels
 
 Complete before each session:
 
-| Field | Record |
-| --- | --- |
-| Branch / commit | |
-| Build date | |
-| Browser and version | |
-| Device / operating system | |
-| Viewport / orientation | |
-| Input | Keyboard / touch / both |
-| Save state | Fresh / existing / imported |
-| Audio | Available / blocked / muted |
-| Reduced motion | On / off |
-| Tester familiarity with JIHANKI | None / some / familiar |
+| Field                           | Record                      |
+| ------------------------------- | --------------------------- |
+| Branch / commit                 |                             |
+| Build date                      |                             |
+| Browser and version             |                             |
+| Device / operating system       |                             |
+| Viewport / orientation          |                             |
+| Input                           | Keyboard / touch / both     |
+| Save state                      | Fresh / existing / imported |
+| Audio                           | Available / blocked / muted |
+| Reduced motion                  | On / off                    |
+| Tester familiarity with JIHANKI | None / some / familiar      |
 
 Use a fresh browser profile for the first-run path. Do not clear a participant's existing collection or machine data to create a test state. Keep test profiles separate from the creator's everyday archive.
 
@@ -266,16 +265,16 @@ Do not teach the controls unless the participant cannot proceed after a reasonab
 
 Run these checks with a fresh save and again after the main path has been explored.
 
-| Area | Action | Pass condition |
-| --- | --- | --- |
-| Keyboard | Tab through controls; activate with Enter/Space; use documented movement keys | All actions are reachable; focus is visible; focus does not disappear behind overlays. |
-| Touch | Use one hand on a narrow phone viewport | Controls are large enough; gestures do not conflict with browser scrolling; no hover-only interaction is required. |
-| Return | Enter a second space and return using keyboard and touch | Return control is consistently available and clearly named. |
-| Zoom / text size | Browser zoom and system text scaling | Text and controls do not clip or overlap; content remains usable. |
-| Reduced motion | Enable operating-system reduced-motion preference | Non-essential movement is reduced; all state changes remain understandable. |
-| Sound off | Mute before the discovery and repeat it | Equivalent visual/text information is available; no progression depends on hearing. |
-| Screen reader | Inspect names, roles, state announcements and dialog boundaries; verify the labelled `Cabinet game actions` group, eight scene-specific button names, machine-dialog title and close control for Pocket, Notebook and Save Tools. | Group, buttons and dialog are announced meaningfully; focus stays inside the dialog while open and returns to the initiating control after close; scene changes are announced without excessive repetition. |
-| Contrast | Inspect captions, labels, focus rings and disabled controls | Text and control states remain legible in both ambient light and dim settings. |
+| Area             | Action                                                                                                                                                                                                                            | Pass condition                                                                                                                                                                                              |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Keyboard         | Tab through controls; activate with Enter/Space; use documented movement keys                                                                                                                                                     | All actions are reachable; focus is visible; focus does not disappear behind overlays.                                                                                                                      |
+| Touch            | Use one hand on a narrow phone viewport                                                                                                                                                                                           | Controls are large enough; gestures do not conflict with browser scrolling; no hover-only interaction is required.                                                                                          |
+| Return           | Enter a second space and return using keyboard and touch                                                                                                                                                                          | Return control is consistently available and clearly named.                                                                                                                                                 |
+| Zoom / text size | Browser zoom and system text scaling                                                                                                                                                                                              | Text and controls do not clip or overlap; content remains usable.                                                                                                                                           |
+| Reduced motion   | Enable operating-system reduced-motion preference                                                                                                                                                                                 | Non-essential movement is reduced; all state changes remain understandable.                                                                                                                                 |
+| Sound off        | Mute before the discovery and repeat it                                                                                                                                                                                           | Equivalent visual/text information is available; no progression depends on hearing.                                                                                                                         |
+| Screen reader    | Inspect names, roles, state announcements and dialog boundaries; verify the labelled `Cabinet game actions` group, eight scene-specific button names, machine-dialog title and close control for Pocket, Notebook and Save Tools. | Group, buttons and dialog are announced meaningfully; focus stays inside the dialog while open and returns to the initiating control after close; scene changes are announced without excessive repetition. |
+| Contrast         | Inspect captions, labels, focus rings and disabled controls                                                                                                                                                                       | Text and control states remain legible in both ambient light and dim settings.                                                                                                                              |
 
 A visually ambiguous environment may be intentional. An inaccessible control, hidden focus state or unclear close action is not atmospheric ambiguity.
 
@@ -362,7 +361,6 @@ A session is a successful first-time playtest when the participant can:
 - explain in their own words how the internal space relates to the machine.
 
 A session is not a release sign-off. Technical save recovery, accessibility, mobile/desktop coverage, source integrity and archive regressions require separate recorded checks.
-
 
 ## Owner-correction briefs — current owner decisions and verification
 

@@ -37,14 +37,14 @@ Search for alternate names, transliterations, Japanese spellings, aliases, dates
 
 For every candidate connection, state:
 
-| Field | Required content |
-| --- | --- |
-| Source | New or existing archive ID |
-| Target | Existing archive/document/location ID |
-| Relationship | A concise, typed description of how they are connected |
-| Evidence | Exact supporting source, passage, caption, metadata or visible detail |
-| Confidence | Confirmed, strong contextual link, tentative, or unsupported |
-| Implementation | The exact file(s) and fields that should be changed |
+| Field          | Required content                                                      |
+| -------------- | --------------------------------------------------------------------- |
+| Source         | New or existing archive ID                                            |
+| Target         | Existing archive/document/location ID                                 |
+| Relationship   | A concise, typed description of how they are connected                |
+| Evidence       | Exact supporting source, passage, caption, metadata or visible detail |
+| Confidence     | Confirmed, strong contextual link, tentative, or unsupported          |
+| Implementation | The exact file(s) and fields that should be changed                   |
 
 Separate **direct evidence** from **contextual interpretation**. A connection is not automatically valid because two records mention Japan, the same year, the same person, or a broad region. Leave tentative or unsupported connections unimplemented and explain what evidence is missing. Do not create a relationship merely to make every item appear connected.
 

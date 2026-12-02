@@ -5,45 +5,75 @@
   const conditionApi = root.JIHANKI_GAME_CONDITIONS;
   const saveApi = root.JIHANKI_GAME_SAVE;
   if (!stateApi || !conditionApi || !saveApi) {
-    throw new Error("Load game-conditions.js, game-state.js and game-save.js before game-engine.js.");
+    throw new Error(
+      "Load game-conditions.js, game-state.js and game-save.js before game-engine.js.",
+    );
   }
 
   const ACTIONS = Object.freeze([
-    "inspect", "enter", "listen", "operate", "wait", "collect", "use",
-    "compare", "archive-record", "action"
+    "inspect",
+    "enter",
+    "listen",
+    "operate",
+    "wait",
+    "collect",
+    "use",
+    "compare",
+    "archive-record",
+    "action",
   ]);
   const TRUTH_LAYERS = stateApi.TRUTH_LAYERS;
 
-  const text = (value) => typeof value === "string" ? value.trim() : "";
-  const sceneHotspots = (scene) => Array.isArray(scene.hotspots)
-    ? scene.hotspots
-    : (Array.isArray(scene.spots) ? scene.spots : []);
-  const targetSceneId = (exit) => typeof exit === "string"
-    ? exit
-    : (exit?.sceneId || exit?.targetSceneId || exit?.to || "");
-  const conditionList = (value) => value == null ? [] : (Array.isArray(value) ? value : [value]);
+  const text = (value) => (typeof value === "string" ? value.trim() : "");
+  const sceneHotspots = (scene) =>
+    Array.isArray(scene.hotspots)
+      ? scene.hotspots
+      : Array.isArray(scene.spots)
+        ? scene.spots
+        : [];
+  const targetSceneId = (exit) =>
+    typeof exit === "string"
+      ? exit
+      : exit?.sceneId || exit?.targetSceneId || exit?.to || "";
+  const conditionList = (value) =>
+    value == null ? [] : Array.isArray(value) ? value : [value];
 
   function questStages(quest) {
     if (Array.isArray(quest.stages)) return quest.stages;
     if (Array.isArray(quest.orderedStages)) return quest.orderedStages;
     if (Array.isArray(quest.completionConditions)) {
-      return [{
-        id: "completion",
-        title: quest.title || "Completion",
-        conditions: quest.completionConditions,
-        notebookText: ""
-      }];
+      return [
+        {
+          id: "completion",
+          title: quest.title || "Completion",
+          conditions: quest.completionConditions,
+          notebookText: "",
+        },
+      ];
     }
     return [];
   }
 
   function validateDefinition(worldInput, objectsInput, questsInput) {
     const errors = [];
-    if (!worldInput || typeof worldInput !== "object" || Array.isArray(worldInput)) return ["world must be an object"];
+    if (
+      !worldInput ||
+      typeof worldInput !== "object" ||
+      Array.isArray(worldInput)
+    )
+      return ["world must be an object"];
 
     const world = worldInput;
-    const objects = Array.isArray(objectsInput) ? objectsInput : (Array.isArray(world.objects) ? world.objects : []);
-    const quests = Array.isArray(questsInput) ? questsInput : (Array.isArray(world.quests) ? world.quests : []);
+    const objects = Array.isArray(objectsInput)
+      ? objectsInput
+      : Array.isArray(world.objects)
+        ? world.objects
+        : [];
+    const quests = Array.isArray(questsInput)
+      ? questsInput
+      : Array.isArray(world.quests)
+        ? world.quests
+        : [];
     const scenes = Array.isArray(world.scenes) ? world.scenes : [];
     const startId = world.startingSceneId || world.startSceneId || "";
 
@@ -52,8 +82,13 @@
     if (!text(startId)) errors.push("world.startingSceneId is required");
     if (!Array.isArray(objects)) errors.push("objects must be an array");
     if (!Array.isArray(quests)) errors.push("quests must be an array");
-    if (world.archiveRecordIds != null && (!Array.isArray(world.archiveRecordIds) ||
-      world.archiveRecordIds.some((id) => typeof id !== "string" || !id.trim()))) {
+    if (
+      world.archiveRecordIds != null &&
+      (!Array.isArray(world.archiveRecordIds) ||
+        world.archiveRecordIds.some(
+          (id) => typeof id !== "string" || !id.trim(),
+        ))
+    ) {
       errors.push("world.archiveRecordIds must contain stable archive IDs");
     }
 
@@ -74,10 +109,17 @@
       else if (sceneIds.has(scene.id)) errors.push(path + ".id is duplicated");
       else sceneIds.add(scene.id);
       if (!text(scene.title)) errors.push(path + ".title is required");
-      if (!TRUTH_LAYERS.includes(scene.truthLayer)) errors.push(path + ".truthLayer is invalid");
-      if (scene.exits != null && !Array.isArray(scene.exits)) errors.push(path + ".exits must be an array");
-      if (scene.archiveRecordIds != null && (!Array.isArray(scene.archiveRecordIds) ||
-        scene.archiveRecordIds.some((id) => typeof id !== "string" || !id.trim()))) {
+      if (!TRUTH_LAYERS.includes(scene.truthLayer))
+        errors.push(path + ".truthLayer is invalid");
+      if (scene.exits != null && !Array.isArray(scene.exits))
+        errors.push(path + ".exits must be an array");
+      if (
+        scene.archiveRecordIds != null &&
+        (!Array.isArray(scene.archiveRecordIds) ||
+          scene.archiveRecordIds.some(
+            (id) => typeof id !== "string" || !id.trim(),
+          ))
+      ) {
         errors.push(path + ".archiveRecordIds must contain stable archive IDs");
       }
 
@@ -88,29 +130,41 @@
           continue;
         }
         if (!text(hotspot.id)) errors.push(spotPath + ".id is required");
-        else if (hotspotIds.has(hotspot.id)) errors.push(spotPath + ".id must be globally unique");
+        else if (hotspotIds.has(hotspot.id))
+          errors.push(spotPath + ".id must be globally unique");
         else {
           hotspotIds.add(hotspot.id);
           allHotspots.set(hotspot.id, { hotspot, scene });
         }
         const actionId = text(hotspot.actionId) || text(hotspot.id);
         if (!actionId) errors.push(spotPath + ".actionId is required");
-        else if (actionIds.has(actionId)) errors.push(spotPath + ".actionId must be globally unique");
+        else if (actionIds.has(actionId))
+          errors.push(spotPath + ".actionId must be globally unique");
         else actionIds.add(actionId);
         const action = hotspot.action || hotspot.type || "inspect";
-        if (!ACTIONS.includes(action)) errors.push(spotPath + ".action is unsupported");
-        if (action === "enter" && !text(hotspot.targetSceneId)) errors.push(spotPath + ".targetSceneId is required");
-        if (action === "collect" && !text(hotspot.objectId)) errors.push(spotPath + ".objectId is required");
-        if (action === "archive-record" && !text(hotspot.archiveRecordId || hotspot.recordId)) {
+        if (!ACTIONS.includes(action))
+          errors.push(spotPath + ".action is unsupported");
+        if (action === "enter" && !text(hotspot.targetSceneId))
+          errors.push(spotPath + ".targetSceneId is required");
+        if (action === "collect" && !text(hotspot.objectId))
+          errors.push(spotPath + ".objectId is required");
+        if (
+          action === "archive-record" &&
+          !text(hotspot.archiveRecordId || hotspot.recordId)
+        ) {
           errors.push(spotPath + ".archiveRecordId is required");
         }
-        if (action === "use" && !text(hotspot.requiredObjectId || hotspot.objectId)) {
+        if (
+          action === "use" &&
+          !text(hotspot.requiredObjectId || hotspot.objectId)
+        ) {
           errors.push(spotPath + ".requiredObjectId is required");
         }
       }
     }
 
-    if (!sceneIds.has(startId)) errors.push("world.startingSceneId must reference a defined scene");
+    if (!sceneIds.has(startId))
+      errors.push("world.startingSceneId must reference a defined scene");
 
     for (const [index, object] of objects.entries()) {
       const path = "objects[" + index + "]";
@@ -119,17 +173,27 @@
         continue;
       }
       if (!text(object.id)) errors.push(path + ".id is required");
-      else if (objectIds.has(object.id)) errors.push(path + ".id is duplicated");
+      else if (objectIds.has(object.id))
+        errors.push(path + ".id is duplicated");
       else objectIds.add(object.id);
       if (!text(object.name)) errors.push(path + ".name is required");
-      if (!text(object.description)) errors.push(path + ".description is required");
-      if (!TRUTH_LAYERS.includes(object.truthLayer)) errors.push(path + ".truthLayer is invalid");
-      if (!Array.isArray(object.sourceRecordIds)) errors.push(path + ".sourceRecordIds must be an array");
-      if (!text(object.inspectionText || object.inspectText)) errors.push(path + ".inspectionText or .inspectText is required");
-      if (typeof object.persistent !== "boolean") errors.push(path + ".persistent must be boolean");
-      if (object.useTargets != null && !Array.isArray(object.useTargets)) errors.push(path + ".useTargets must be an array");
-      if (object.availableSceneIds != null && (!Array.isArray(object.availableSceneIds) ||
-        object.availableSceneIds.some((id) => !sceneIds.has(id)))) {
+      if (!text(object.description))
+        errors.push(path + ".description is required");
+      if (!TRUTH_LAYERS.includes(object.truthLayer))
+        errors.push(path + ".truthLayer is invalid");
+      if (!Array.isArray(object.sourceRecordIds))
+        errors.push(path + ".sourceRecordIds must be an array");
+      if (!text(object.inspectionText || object.inspectText))
+        errors.push(path + ".inspectionText or .inspectText is required");
+      if (typeof object.persistent !== "boolean")
+        errors.push(path + ".persistent must be boolean");
+      if (object.useTargets != null && !Array.isArray(object.useTargets))
+        errors.push(path + ".useTargets must be an array");
+      if (
+        object.availableSceneIds != null &&
+        (!Array.isArray(object.availableSceneIds) ||
+          object.availableSceneIds.some((id) => !sceneIds.has(id)))
+      ) {
         errors.push(path + ".availableSceneIds contains an unknown scene");
       }
     }
@@ -144,11 +208,21 @@
       else if (questIds.has(quest.id)) errors.push(path + ".id is duplicated");
       else questIds.add(quest.id);
       if (!text(quest.title)) errors.push(path + ".title is required");
-      if (!TRUTH_LAYERS.includes(quest.truthLayer)) errors.push(path + ".truthLayer is invalid");
-      if (quest.status != null && !["optional", "required", "approved", "draft", "retired"].includes(quest.status)) {
+      if (!TRUTH_LAYERS.includes(quest.truthLayer))
+        errors.push(path + ".truthLayer is invalid");
+      if (
+        quest.status != null &&
+        !["optional", "required", "approved", "draft", "retired"].includes(
+          quest.status,
+        )
+      ) {
         errors.push(path + ".status is unsupported");
       }
-      if (quest.completionActionId && !actionIds.has(quest.completionActionId) && !hotspotIds.has(quest.completionActionId)) {
+      if (
+        quest.completionActionId &&
+        !actionIds.has(quest.completionActionId) &&
+        !hotspotIds.has(quest.completionActionId)
+      ) {
         errors.push(path + ".completionActionId references an unknown action");
       }
     }
@@ -156,34 +230,58 @@
     const refs = { sceneIds, objectIds, questIds, hotspotIds, actionIds };
     for (const [index, scene] of scenes.entries()) {
       const path = "world.scenes[" + index + "]";
-      for (const exit of (Array.isArray(scene.exits) ? scene.exits : [])) {
-        if (!sceneIds.has(targetSceneId(exit))) errors.push(path + ".exits contains an unknown scene");
-        for (const [conditionIndex, condition] of conditionList(exit?.conditions).entries()) {
-          errors.push(...conditionApi.validateCondition(condition, refs, path + ".exits.conditions[" + conditionIndex + "]"));
+      for (const exit of Array.isArray(scene.exits) ? scene.exits : []) {
+        if (!sceneIds.has(targetSceneId(exit)))
+          errors.push(path + ".exits contains an unknown scene");
+        for (const [conditionIndex, condition] of conditionList(
+          exit?.conditions,
+        ).entries()) {
+          errors.push(
+            ...conditionApi.validateCondition(
+              condition,
+              refs,
+              path + ".exits.conditions[" + conditionIndex + "]",
+            ),
+          );
         }
       }
       for (const [hotspotIndex, hotspot] of sceneHotspots(scene).entries()) {
         const path2 = path + ".hotspots[" + hotspotIndex + "]";
         const action = hotspot.action || hotspot.type || "inspect";
-        if (action === "enter" && !sceneIds.has(hotspot.targetSceneId)) errors.push(path2 + ".targetSceneId references an unknown scene");
-        if (action === "collect" && !objectIds.has(hotspot.objectId)) errors.push(path2 + ".objectId references an unknown object");
-        if (action === "compare" && !questIds.has(hotspot.questId)) errors.push(path2 + ".questId references an unknown quest");
-        if (action === "use" && !objectIds.has(hotspot.requiredObjectId || hotspot.objectId)) {
+        if (action === "enter" && !sceneIds.has(hotspot.targetSceneId))
+          errors.push(path2 + ".targetSceneId references an unknown scene");
+        if (action === "collect" && !objectIds.has(hotspot.objectId))
+          errors.push(path2 + ".objectId references an unknown object");
+        if (action === "compare" && !questIds.has(hotspot.questId))
+          errors.push(path2 + ".questId references an unknown quest");
+        if (
+          action === "use" &&
+          !objectIds.has(hotspot.requiredObjectId || hotspot.objectId)
+        ) {
           errors.push(path2 + ".requiredObjectId references an unknown object");
         }
       }
     }
 
     for (const [index, object] of objects.entries()) {
-      for (const targetId of (Array.isArray(object.useTargets) ? object.useTargets : [])) {
-        if (!hotspotIds.has(targetId)) errors.push("objects[" + index + "].useTargets references an unknown hotspot: " + targetId);
+      for (const targetId of Array.isArray(object.useTargets)
+        ? object.useTargets
+        : []) {
+        if (!hotspotIds.has(targetId))
+          errors.push(
+            "objects[" +
+              index +
+              "].useTargets references an unknown hotspot: " +
+              targetId,
+          );
       }
     }
 
     for (const [index, quest] of quests.entries()) {
       const path = "quests[" + index + "]";
       const stages = questStages(quest);
-      if (!stages.length) errors.push(path + ".stages must contain at least one ordered stage");
+      if (!stages.length)
+        errors.push(path + ".stages must contain at least one ordered stage");
       const stageIds = new Set();
       for (const [stageIndex, stage] of stages.entries()) {
         const stagePath = path + ".stages[" + stageIndex + "]";
@@ -192,24 +290,46 @@
           continue;
         }
         if (!text(stage.id)) errors.push(stagePath + ".id is required");
-        else if (stageIds.has(stage.id)) errors.push(stagePath + ".id is duplicated");
+        else if (stageIds.has(stage.id))
+          errors.push(stagePath + ".id is duplicated");
         else stageIds.add(stage.id);
         const conditions = conditionList(stage.conditions);
-        if (!conditions.length) errors.push(stagePath + ".conditions must be a non-empty array");
+        if (!conditions.length)
+          errors.push(stagePath + ".conditions must be a non-empty array");
         for (const [conditionIndex, condition] of conditions.entries()) {
-          errors.push(...conditionApi.validateCondition(condition, refs, stagePath + ".conditions[" + conditionIndex + "]"));
+          errors.push(
+            ...conditionApi.validateCondition(
+              condition,
+              refs,
+              stagePath + ".conditions[" + conditionIndex + "]",
+            ),
+          );
         }
       }
-      for (const [conditionIndex, condition] of conditionList(quest.startConditions).entries()) {
-        errors.push(...conditionApi.validateCondition(condition, refs, path + ".startConditions[" + conditionIndex + "]"));
+      for (const [conditionIndex, condition] of conditionList(
+        quest.startConditions,
+      ).entries()) {
+        errors.push(
+          ...conditionApi.validateCondition(
+            condition,
+            refs,
+            path + ".startConditions[" + conditionIndex + "]",
+          ),
+        );
       }
-      for (const [rewardIndex, reward] of (Array.isArray(quest.rewards) ? quest.rewards : []).entries()) {
+      for (const [rewardIndex, reward] of (Array.isArray(quest.rewards)
+        ? quest.rewards
+        : []
+      ).entries()) {
         const rewardPath = path + ".rewards[" + rewardIndex + "]";
         if (reward?.type === "add-object" || reward?.type === "grant-object") {
-          if (!objectIds.has(reward.objectId)) errors.push(rewardPath + " references an unknown object");
+          if (!objectIds.has(reward.objectId))
+            errors.push(rewardPath + " references an unknown object");
         } else if (reward?.type === "set-flag") {
-          if (!text(reward.flag || reward.flagId)) errors.push(rewardPath + ".flag is required");
-          if (reward.value != null && typeof reward.value !== "boolean") errors.push(rewardPath + ".value must be boolean");
+          if (!text(reward.flag || reward.flagId))
+            errors.push(rewardPath + ".flag is required");
+          if (reward.value != null && typeof reward.value !== "boolean")
+            errors.push(rewardPath + ".value must be boolean");
         } else if (reward?.type === "notebook-entry") {
           if (!text(reward.text)) errors.push(rewardPath + ".text is required");
         } else {
@@ -222,19 +342,27 @@
     const normalizedWorld = Object.assign({}, world, {
       id: String(world.id),
       startingSceneId: startId,
-      scenes: scenes.map((scene) => Object.assign({}, scene, {
-        hotspots: sceneHotspots(scene),
-        exits: Array.isArray(scene.exits) ? scene.exits : []
-      }))
+      scenes: scenes.map((scene) =>
+        Object.assign({}, scene, {
+          hotspots: sceneHotspots(scene),
+          exits: Array.isArray(scene.exits) ? scene.exits : [],
+        }),
+      ),
     });
     return { world: normalizedWorld, objects, quests, refs, allHotspots };
   }
 
   function create(configuration) {
     const config = configuration || {};
-    const checked = validateDefinition(config.world, config.objects, config.quests);
+    const checked = validateDefinition(
+      config.world,
+      config.objects,
+      config.quests,
+    );
     if (Array.isArray(checked)) {
-      const error = new Error("Invalid JIHANKI game definition: " + checked.join("; "));
+      const error = new Error(
+        "Invalid JIHANKI game definition: " + checked.join("; "),
+      );
       error.name = "GameEngineConfigurationError";
       error.errors = checked;
       throw error;
@@ -242,14 +370,25 @@
 
     const definition = checked;
     const worldId = definition.world.id;
-    const now = typeof config.now === "function" ? config.now : () => new Date().toISOString();
+    const now =
+      typeof config.now === "function"
+        ? config.now
+        : () => new Date().toISOString();
     let storage = config.storage || null;
     let storageAvailable = true;
     if (!storage) {
-      try { storage = root.localStorage; } catch (_) { storage = null; }
+      try {
+        storage = root.localStorage;
+      } catch (_) {
+        storage = null;
+      }
     }
-    if (!storage || typeof storage.getItem !== "function" ||
-      typeof storage.setItem !== "function" || typeof storage.removeItem !== "function") {
+    if (
+      !storage ||
+      typeof storage.getItem !== "function" ||
+      typeof storage.setItem !== "function" ||
+      typeof storage.removeItem !== "function"
+    ) {
       storage = saveApi.createMemoryStorage();
       storageAvailable = false;
     }
@@ -264,7 +403,9 @@
     let readOnly = Boolean(loaded.readOnly);
     let preservedFutureSave = null;
     if (readOnly) {
-      try { preservedFutureSave = storage.getItem(saveApi.RECOVERY_KEY); } catch (_) { }
+      try {
+        preservedFutureSave = storage.getItem(saveApi.RECOVERY_KEY);
+      } catch (_) {}
     } else if (loaded.migrated) {
       const migrated = saveApi.save(storage, state, definition, now());
       if (!migrated.ok) storageAvailable = false;
@@ -273,7 +414,10 @@
 
     function makeSnapshot() {
       const snapshot = stateApi.clone(state);
-      const current = definition.world.scenes.find((scene) => scene.id === state.currentSceneId) || null;
+      const current =
+        definition.world.scenes.find(
+          (scene) => scene.id === state.currentSceneId,
+        ) || null;
       snapshot.currentScene = current ? stateApi.clone(current) : null;
       snapshot.machineDisplay = {
         hostApplication: "jihanki",
@@ -286,21 +430,28 @@
         layer: current?.layer || null,
         truthLayer: current?.truthLayer || null,
         hotspots: current ? stateApi.clone(sceneHotspots(current)) : [],
-        returnToStartAvailable: Boolean(current && current.id !== definition.world.startingSceneId)
+        returnToStartAvailable: Boolean(
+          current && current.id !== definition.world.startingSceneId,
+        ),
       };
-      snapshot.inventory = state.inventoryObjectIds.map((id) => {
-        const object = definition.objects.find((item) => item.id === id);
-        return object ? stateApi.clone(object) : null;
-      }).filter(Boolean);
+      snapshot.inventory = state.inventoryObjectIds
+        .map((id) => {
+          const object = definition.objects.find((item) => item.id === id);
+          return object ? stateApi.clone(object) : null;
+        })
+        .filter(Boolean);
       snapshot.quests = definition.quests.map((quest) => {
         const progress = state.questProgress[quest.id];
         return {
           id: quest.id,
           title: quest.title,
-          status: quest.optional === true || quest.visibility === "discoverable" ? "optional" : (quest.status || "optional"),
+          status:
+            quest.optional === true || quest.visibility === "discoverable"
+              ? "optional"
+              : quest.status || "optional",
           progress: stateApi.clone(progress),
           totalStages: questStages(quest).length,
-          completedStages: progress?.completedStageIds?.length || 0
+          completedStages: progress?.completedStageIds?.length || 0,
         };
       });
       snapshot.persistence = { available: storageAvailable, readOnly };
@@ -310,7 +461,11 @@
     function notify(event) {
       const snapshot = makeSnapshot();
       for (const listener of [...listeners]) {
-        try { listener(stateApi.clone(snapshot), stateApi.clone(event)); } catch (_) { /* Subscribers cannot interrupt game state. */ }
+        try {
+          listener(stateApi.clone(snapshot), stateApi.clone(event));
+        } catch (_) {
+          /* Subscribers cannot interrupt game state. */
+        }
       }
     }
 
@@ -321,16 +476,26 @@
 
     function addNote(targetState, data, events) {
       const note = stateApi.appendNotebook(targetState, data, now());
-      if (note) events.push({ type: "notebook-entry", detail: { entryId: note.id, kind: note.kind } });
+      if (note)
+        events.push({
+          type: "notebook-entry",
+          detail: { entryId: note.id, kind: note.kind },
+        });
       return note;
     }
 
     function completionActionId(quest) {
       if (text(quest.completionActionId)) return quest.completionActionId;
-      if (typeof quest.completionAction === "string" && text(quest.completionAction)) return quest.completionAction;
+      if (
+        typeof quest.completionAction === "string" &&
+        text(quest.completionAction)
+      )
+        return quest.completionAction;
       for (const scene of definition.world.scenes) {
-        const compare = sceneHotspots(scene).find((hotspot) =>
-          (hotspot.action || hotspot.type) === "compare" && hotspot.questId === quest.id
+        const compare = sceneHotspots(scene).find(
+          (hotspot) =>
+            (hotspot.action || hotspot.type) === "compare" &&
+            hotspot.questId === quest.id,
         );
         if (compare) return compare.actionId || compare.id;
       }
@@ -344,33 +509,53 @@
         applyRewards(quest, targetState, events);
         progress.rewardGranted = true;
       }
-      if (quest.completionText) addNote(targetState, {
-        text: quest.completionText,
-        truthLayer: quest.truthLayer,
-        kind: "discovery",
-        sourceRecordIds: quest.sourceRecordIds || []
-      }, events);
+      if (quest.completionText)
+        addNote(
+          targetState,
+          {
+            text: quest.completionText,
+            truthLayer: quest.truthLayer,
+            kind: "discovery",
+            sourceRecordIds: quest.sourceRecordIds || [],
+          },
+          events,
+        );
       pushEvent(targetState, "quest-completed", { questId: quest.id }, events);
     }
 
     function applyRewards(quest, targetState, events) {
-      for (const reward of (Array.isArray(quest.rewards) ? quest.rewards : [])) {
+      for (const reward of Array.isArray(quest.rewards) ? quest.rewards : []) {
         if (reward.type === "add-object" || reward.type === "grant-object") {
           if (!targetState.inventoryObjectIds.includes(reward.objectId)) {
             targetState.inventoryObjectIds.push(reward.objectId);
-            pushEvent(targetState, "object-collected", { objectId: reward.objectId, source: "quest-reward" }, events);
+            pushEvent(
+              targetState,
+              "object-collected",
+              { objectId: reward.objectId, source: "quest-reward" },
+              events,
+            );
           }
         } else if (reward.type === "set-flag") {
           const flag = reward.flag || reward.flagId;
           targetState.flags[flag] = reward.value !== false;
-          pushEvent(targetState, "flag-set", { flag, value: targetState.flags[flag] }, events);
+          pushEvent(
+            targetState,
+            "flag-set",
+            { flag, value: targetState.flags[flag] },
+            events,
+          );
         } else if (reward.type === "notebook-entry") {
-          addNote(targetState, {
-            text: reward.text,
-            truthLayer: reward.truthLayer || quest.truthLayer,
-            kind: reward.kind || "discovery",
-            sourceRecordIds: reward.sourceRecordIds || quest.sourceRecordIds || []
-          }, events);
+          addNote(
+            targetState,
+            {
+              text: reward.text,
+              truthLayer: reward.truthLayer || quest.truthLayer,
+              kind: reward.kind || "discovery",
+              sourceRecordIds:
+                reward.sourceRecordIds || quest.sourceRecordIds || [],
+            },
+            events,
+          );
         }
       }
     }
@@ -378,11 +563,19 @@
     function refreshQuests(targetState, events) {
       for (const quest of definition.quests) {
         const progress = targetState.questProgress[quest.id] || {
-          status: "locked", completedStageIds: [], rewardGranted: false, completedAt: null
+          status: "locked",
+          completedStageIds: [],
+          rewardGranted: false,
+          completedAt: null,
         };
         targetState.questProgress[quest.id] = progress;
         if (progress.status === "complete") continue;
-        if (!conditionApi.evaluateConditions(conditionList(quest.startConditions), targetState)) {
+        if (
+          !conditionApi.evaluateConditions(
+            conditionList(quest.startConditions),
+            targetState,
+          )
+        ) {
           progress.status = "locked";
           continue;
         }
@@ -390,17 +583,38 @@
         const stages = questStages(quest);
         while (progress.completedStageIds.length < stages.length) {
           const stage = stages[progress.completedStageIds.length];
-          if (!conditionApi.evaluateConditions(conditionList(stage.conditions), targetState)) break;
+          if (
+            !conditionApi.evaluateConditions(
+              conditionList(stage.conditions),
+              targetState,
+            )
+          )
+            break;
           progress.completedStageIds.push(stage.id);
-          pushEvent(targetState, "quest-stage-completed", { questId: quest.id, stageId: stage.id }, events);
-          const feedback = stage.notebookText || stage.discoveryText ||
-            (typeof stage.feedback === "string" ? stage.feedback : stage.feedback?.text);
-          if (feedback) addNote(targetState, {
-            text: feedback,
-            truthLayer: stage.truthLayer || quest.truthLayer,
-            kind: "discovery",
-            sourceRecordIds: stage.sourceRecordIds || quest.sourceRecordIds || []
-          }, events);
+          pushEvent(
+            targetState,
+            "quest-stage-completed",
+            { questId: quest.id, stageId: stage.id },
+            events,
+          );
+          const feedback =
+            stage.notebookText ||
+            stage.discoveryText ||
+            (typeof stage.feedback === "string"
+              ? stage.feedback
+              : stage.feedback?.text);
+          if (feedback)
+            addNote(
+              targetState,
+              {
+                text: feedback,
+                truthLayer: stage.truthLayer || quest.truthLayer,
+                kind: "discovery",
+                sourceRecordIds:
+                  stage.sourceRecordIds || quest.sourceRecordIds || [],
+              },
+              events,
+            );
         }
         if (progress.completedStageIds.length === stages.length) {
           if (completionActionId(quest)) progress.status = "ready";
@@ -411,7 +625,10 @@
 
     function persist(targetState) {
       if (readOnly || !storageAvailable) {
-        return { ok: false, reason: readOnly ? "save-from-newer-version" : "storage-unavailable" };
+        return {
+          ok: false,
+          reason: readOnly ? "save-from-newer-version" : "storage-unavailable",
+        };
       }
       const written = saveApi.save(storage, targetState, definition, now());
       if (!written.ok) storageAvailable = false;
@@ -428,39 +645,63 @@
       const next = stateApi.clone(state);
       const events = [];
       const outcome = mutate(next, events);
-      if (!outcome || outcome.accepted === false) return failure(outcome?.reason || "action-rejected");
+      if (!outcome || outcome.accepted === false)
+        return failure(outcome?.reason || "action-rejected");
       pushEvent(next, type, detail || {}, events);
       refreshQuests(next, events);
       state = next;
       const persistence = persist(state);
       notify({ type, detail: detail || {}, events });
       return {
-        accepted: true, reason: null, snapshot: makeSnapshot(),
+        accepted: true,
+        reason: null,
+        snapshot: makeSnapshot(),
         result: outcome.result || null,
-        persistence: persistence.ok ? "saved" : persistence.reason
+        persistence: persistence.ok ? "saved" : persistence.reason,
       };
     }
 
     function getCurrentScene() {
-      return definition.world.scenes.find((scene) => scene.id === state.currentSceneId) || null;
+      return (
+        definition.world.scenes.find(
+          (scene) => scene.id === state.currentSceneId,
+        ) || null
+      );
     }
 
     function enterScene(sceneId) {
       const current = getCurrentScene();
-      const exit = (current?.exits || []).find((entry) => targetSceneId(entry) === sceneId);
+      const exit = (current?.exits || []).find(
+        (entry) => targetSceneId(entry) === sceneId,
+      );
       if (!current || !exit) return failure("scene-is-not-a-current-exit");
-      if (!conditionApi.evaluateConditions(conditionList(typeof exit === "object" ? exit.conditions : null), state)) {
+      if (
+        !conditionApi.evaluateConditions(
+          conditionList(typeof exit === "object" ? exit.conditions : null),
+          state,
+        )
+      ) {
         return failure("exit-conditions-not-met");
       }
-      const destination = definition.world.scenes.find((scene) => scene.id === sceneId);
+      const destination = definition.world.scenes.find(
+        (scene) => scene.id === sceneId,
+      );
       if (!destination) return failure("unknown-scene");
       return commit("scene-entered", { sceneId }, (next, events) => {
         next.currentSceneId = sceneId;
-        if (!next.visitedSceneIds.includes(sceneId)) next.visitedSceneIds.push(sceneId);
-        if (destination.entryNotebookText) addNote(next, {
-          text: destination.entryNotebookText, truthLayer: destination.truthLayer,
-          kind: "encounter", sourceRecordIds: destination.archiveRecordIds || []
-        }, events);
+        if (!next.visitedSceneIds.includes(sceneId))
+          next.visitedSceneIds.push(sceneId);
+        if (destination.entryNotebookText)
+          addNote(
+            next,
+            {
+              text: destination.entryNotebookText,
+              truthLayer: destination.truthLayer,
+              kind: "encounter",
+              sourceRecordIds: destination.archiveRecordIds || [],
+            },
+            events,
+          );
         return { accepted: true };
       });
     }
@@ -472,56 +713,86 @@
           accepted: true,
           reason: null,
           snapshot: makeSnapshot(),
-          result: { alreadyAtStart: true, sceneId: startSceneId }
+          result: { alreadyAtStart: true, sceneId: startSceneId },
         };
       }
       return commit("machine-home", { sceneId: startSceneId }, (next) => {
         next.currentSceneId = startSceneId;
-        if (!next.visitedSceneIds.includes(startSceneId)) next.visitedSceneIds.push(startSceneId);
+        if (!next.visitedSceneIds.includes(startSceneId))
+          next.visitedSceneIds.push(startSceneId);
         return { accepted: true, result: { sceneId: startSceneId } };
       });
     }
 
     function inspect(hotspotId, internalActionId) {
       const current = getCurrentScene();
-      const hotspot = current && sceneHotspots(current).find((item) => item.id === hotspotId);
+      const hotspot =
+        current && sceneHotspots(current).find((item) => item.id === hotspotId);
       if (!hotspot) return failure("hotspot-not-in-current-scene");
       return commit("hotspot-inspected", { hotspotId }, (next, events) => {
-        if (!next.inspectedHotspotIds.includes(hotspotId)) next.inspectedHotspotIds.push(hotspotId);
-        if (internalActionId && !next.performedActionIds.includes(internalActionId)) next.performedActionIds.push(internalActionId);
+        if (!next.inspectedHotspotIds.includes(hotspotId))
+          next.inspectedHotspotIds.push(hotspotId);
+        if (
+          internalActionId &&
+          !next.performedActionIds.includes(internalActionId)
+        )
+          next.performedActionIds.push(internalActionId);
         const recordId = hotspot.archiveRecordId || hotspot.recordId;
         if (recordId && !next.viewedArchiveRecordIds.includes(recordId)) {
           next.viewedArchiveRecordIds.push(recordId);
           pushEvent(next, "archive-record-viewed", { recordId }, events);
         }
         const noteText = hotspot.notebookText || hotspot.discoveryText;
-        if (noteText) addNote(next, {
-          text: noteText, truthLayer: hotspot.truthLayer || current.truthLayer,
-          kind: "observation", sourceRecordIds: hotspot.sourceRecordIds || []
-        }, events);
-        return { accepted: true, result: { response: hotspot.response || hotspot.description || "" } };
+        if (noteText)
+          addNote(
+            next,
+            {
+              text: noteText,
+              truthLayer: hotspot.truthLayer || current.truthLayer,
+              kind: "observation",
+              sourceRecordIds: hotspot.sourceRecordIds || [],
+            },
+            events,
+          );
+        return {
+          accepted: true,
+          result: { response: hotspot.response || hotspot.description || "" },
+        };
       });
     }
 
     function isAvailableInScene(object, scene) {
       if (!scene) return false;
-      if (Array.isArray(object.availableSceneIds)) return object.availableSceneIds.includes(scene.id);
+      if (Array.isArray(object.availableSceneIds))
+        return object.availableSceneIds.includes(scene.id);
       if (object.sceneId) return object.sceneId === scene.id;
-      return sceneHotspots(scene).some((hotspot) =>
-        (hotspot.action || hotspot.type) === "collect" && hotspot.objectId === object.id
+      return sceneHotspots(scene).some(
+        (hotspot) =>
+          (hotspot.action || hotspot.type) === "collect" &&
+          hotspot.objectId === object.id,
       );
     }
 
     function collectObject(objectId, internalActionId) {
       const object = definition.objects.find((item) => item.id === objectId);
       if (!object) return failure("unknown-object");
-      if (!isAvailableInScene(object, getCurrentScene())) return failure("object-not-available-in-current-scene");
+      if (!isAvailableInScene(object, getCurrentScene()))
+        return failure("object-not-available-in-current-scene");
       if (state.inventoryObjectIds.includes(objectId)) {
-        return { accepted: true, reason: null, snapshot: makeSnapshot(), result: { alreadyCollected: true } };
+        return {
+          accepted: true,
+          reason: null,
+          snapshot: makeSnapshot(),
+          result: { alreadyCollected: true },
+        };
       }
       return commit("object-collected", { objectId }, (next) => {
         next.inventoryObjectIds.push(objectId);
-        if (internalActionId && !next.performedActionIds.includes(internalActionId)) next.performedActionIds.push(internalActionId);
+        if (
+          internalActionId &&
+          !next.performedActionIds.includes(internalActionId)
+        )
+          next.performedActionIds.push(internalActionId);
         return { accepted: true, result: { objectId } };
       });
     }
@@ -529,112 +800,195 @@
     function useObject(objectId, targetId, internalActionId) {
       const object = definition.objects.find((item) => item.id === objectId);
       if (!object) return failure("unknown-object");
-      if (!state.inventoryObjectIds.includes(objectId)) return failure("object-not-in-inventory");
+      if (!state.inventoryObjectIds.includes(objectId))
+        return failure("object-not-in-inventory");
       const current = getCurrentScene();
-      const hotspot = current && sceneHotspots(current).find((item) => item.id === targetId);
+      const hotspot =
+        current && sceneHotspots(current).find((item) => item.id === targetId);
       if (!hotspot) return failure("target-not-in-current-scene");
-      const targetAllowed = (Array.isArray(object.useTargets) && object.useTargets.includes(targetId)) ||
-        hotspot.requiredObjectId === objectId || hotspot.objectId === objectId;
+      const targetAllowed =
+        (Array.isArray(object.useTargets) &&
+          object.useTargets.includes(targetId)) ||
+        hotspot.requiredObjectId === objectId ||
+        hotspot.objectId === objectId;
       if (!targetAllowed) return failure("object-cannot-be-used-on-target");
-      if (state.usedObjectTargets.some((entry) => entry.objectId === objectId && entry.targetId === targetId)) {
-        return { accepted: true, reason: null, snapshot: makeSnapshot(), result: { alreadyUsed: true } };
+      if (
+        state.usedObjectTargets.some(
+          (entry) => entry.objectId === objectId && entry.targetId === targetId,
+        )
+      ) {
+        return {
+          accepted: true,
+          reason: null,
+          snapshot: makeSnapshot(),
+          result: { alreadyUsed: true },
+        };
       }
       return commit("object-used", { objectId, targetId }, (next) => {
         next.usedObjectTargets.push({ objectId, targetId });
-        if (internalActionId && !next.performedActionIds.includes(internalActionId)) next.performedActionIds.push(internalActionId);
-        if (hotspot.flagOnUse) next.flags[hotspot.flagOnUse] = hotspot.flagValue !== false;
-        return { accepted: true, result: { objectId, targetId, response: hotspot.response || "" } };
+        if (
+          internalActionId &&
+          !next.performedActionIds.includes(internalActionId)
+        )
+          next.performedActionIds.push(internalActionId);
+        if (hotspot.flagOnUse)
+          next.flags[hotspot.flagOnUse] = hotspot.flagValue !== false;
+        return {
+          accepted: true,
+          result: { objectId, targetId, response: hotspot.response || "" },
+        };
       });
     }
 
     function performAction(actionId) {
       const current = getCurrentScene();
-      const hotspot = current && sceneHotspots(current).find((item) =>
-        item.id === actionId || (item.actionId || item.id) === actionId
-      );
+      const hotspot =
+        current &&
+        sceneHotspots(current).find(
+          (item) =>
+            item.id === actionId || (item.actionId || item.id) === actionId,
+        );
       if (!hotspot) return failure("action-not-in-current-scene");
       const action = hotspot.action || hotspot.type || "inspect";
       const canonicalActionId = hotspot.actionId || hotspot.id;
 
       if (action === "enter") return enterScene(hotspot.targetSceneId);
       if (action === "inspect") return inspect(hotspot.id, canonicalActionId);
-      if (action === "collect") return collectObject(hotspot.objectId, canonicalActionId);
-      if (action === "use") return useObject(hotspot.requiredObjectId || hotspot.objectId, hotspot.id, canonicalActionId);
+      if (action === "collect")
+        return collectObject(hotspot.objectId, canonicalActionId);
+      if (action === "use")
+        return useObject(
+          hotspot.requiredObjectId || hotspot.objectId,
+          hotspot.id,
+          canonicalActionId,
+        );
 
       if (action === "compare") {
-        const quest = definition.quests.find((item) => item.id === hotspot.questId);
+        const quest = definition.quests.find(
+          (item) => item.id === hotspot.questId,
+        );
         if (!quest) return failure("unknown-quest");
         const progress = state.questProgress[quest.id];
         if (progress?.status === "complete") {
-          return { accepted: true, reason: null, snapshot: makeSnapshot(), result: { alreadyCompleted: true } };
+          return {
+            accepted: true,
+            reason: null,
+            snapshot: makeSnapshot(),
+            result: { alreadyCompleted: true },
+          };
         }
-        if (progress?.status !== "ready") return failure("quest-conditions-not-met");
-        return commit("quest-comparison-confirmed", { questId: quest.id, actionId: canonicalActionId }, (next, events) => {
-          const nextProgress = next.questProgress[quest.id];
-          if (!nextProgress || nextProgress.status !== "ready") return { accepted: false, reason: "quest-conditions-not-met" };
-          nextProgress.completedStageIds = questStages(quest).map((stage) => stage.id);
-          if (!next.performedActionIds.includes(canonicalActionId)) next.performedActionIds.push(canonicalActionId);
-          completeQuest(quest, nextProgress, next, events);
-          return { accepted: true, result: { questId: quest.id } };
-        });
+        if (progress?.status !== "ready")
+          return failure("quest-conditions-not-met");
+        return commit(
+          "quest-comparison-confirmed",
+          { questId: quest.id, actionId: canonicalActionId },
+          (next, events) => {
+            const nextProgress = next.questProgress[quest.id];
+            if (!nextProgress || nextProgress.status !== "ready")
+              return { accepted: false, reason: "quest-conditions-not-met" };
+            nextProgress.completedStageIds = questStages(quest).map(
+              (stage) => stage.id,
+            );
+            if (!next.performedActionIds.includes(canonicalActionId))
+              next.performedActionIds.push(canonicalActionId);
+            completeQuest(quest, nextProgress, next, events);
+            return { accepted: true, result: { questId: quest.id } };
+          },
+        );
       }
 
       if (action === "archive-record") {
         const recordId = hotspot.archiveRecordId || hotspot.recordId;
-        return commit("archive-record-viewed", { recordId, hotspotId: hotspot.id }, (next) => {
-          if (!next.viewedArchiveRecordIds.includes(recordId)) next.viewedArchiveRecordIds.push(recordId);
-          if (!next.performedActionIds.includes(canonicalActionId)) next.performedActionIds.push(canonicalActionId);
-          return { accepted: true, result: { recordId } };
-        });
+        return commit(
+          "archive-record-viewed",
+          { recordId, hotspotId: hotspot.id },
+          (next) => {
+            if (!next.viewedArchiveRecordIds.includes(recordId))
+              next.viewedArchiveRecordIds.push(recordId);
+            if (!next.performedActionIds.includes(canonicalActionId))
+              next.performedActionIds.push(canonicalActionId);
+            return { accepted: true, result: { recordId } };
+          },
+        );
       }
 
       if (action === "listen") {
         return commit("sound-heard", { hotspotId: hotspot.id }, (next) => {
-          if (!next.heardHotspotIds.includes(hotspot.id)) next.heardHotspotIds.push(hotspot.id);
-          if (!next.performedActionIds.includes(canonicalActionId)) next.performedActionIds.push(canonicalActionId);
-          return { accepted: true, result: { response: hotspot.response || hotspot.description || "" } };
+          if (!next.heardHotspotIds.includes(hotspot.id))
+            next.heardHotspotIds.push(hotspot.id);
+          if (!next.performedActionIds.includes(canonicalActionId))
+            next.performedActionIds.push(canonicalActionId);
+          return {
+            accepted: true,
+            result: { response: hotspot.response || hotspot.description || "" },
+          };
         });
       }
 
       if (action === "operate") {
         return commit("machine-operated", { hotspotId: hotspot.id }, (next) => {
           if (hotspot.flagId) {
-            const value = Object.prototype.hasOwnProperty.call(hotspot, "flagValue")
+            const value = Object.prototype.hasOwnProperty.call(
+              hotspot,
+              "flagValue",
+            )
               ? Boolean(hotspot.flagValue)
               : !Boolean(next.flags[hotspot.flagId]);
             next.flags[hotspot.flagId] = value;
           }
-          if (!next.performedActionIds.includes(canonicalActionId)) next.performedActionIds.push(canonicalActionId);
-          return { accepted: true, result: { response: hotspot.response || "", flagId: hotspot.flagId || null } };
+          if (!next.performedActionIds.includes(canonicalActionId))
+            next.performedActionIds.push(canonicalActionId);
+          return {
+            accepted: true,
+            result: {
+              response: hotspot.response || "",
+              flagId: hotspot.flagId || null,
+            },
+          };
         });
       }
 
-      return commit(action === "wait" ? "waited" : "action-performed", {
-        actionId: canonicalActionId, hotspotId: hotspot.id
-      }, (next) => {
-        if (!next.performedActionIds.includes(canonicalActionId)) next.performedActionIds.push(canonicalActionId);
-        return { accepted: true, result: { response: hotspot.response || hotspot.description || "" } };
-      });
+      return commit(
+        action === "wait" ? "waited" : "action-performed",
+        {
+          actionId: canonicalActionId,
+          hotspotId: hotspot.id,
+        },
+        (next) => {
+          if (!next.performedActionIds.includes(canonicalActionId))
+            next.performedActionIds.push(canonicalActionId);
+          return {
+            accepted: true,
+            result: { response: hotspot.response || hotspot.description || "" },
+          };
+        },
+      );
     }
 
     function recordImpression(value) {
       const clean = text(value);
       if (!clean) return failure("empty-impression");
-      if (clean.length > stateApi.NOTE_TEXT_LIMIT) return failure("impression-too-long");
+      if (clean.length > stateApi.NOTE_TEXT_LIMIT)
+        return failure("impression-too-long");
       return commit("impression-recorded", {}, (next, events) => {
-        const note = addNote(next, {
-          text: clean,
-          kind: "visitor-impression",
-          truthLayer: "interpretive",
-          sourceRecordIds: []
-        }, events);
-        if (!note) return { accepted: false, reason: "impression-not-recorded" };
+        const note = addNote(
+          next,
+          {
+            text: clean,
+            kind: "visitor-impression",
+            truthLayer: "interpretive",
+            sourceRecordIds: [],
+          },
+          events,
+        );
+        if (!note)
+          return { accepted: false, reason: "impression-not-recorded" };
         return {
           accepted: true,
           result: {
             entryId: note.id,
-            message: "Field impression recorded in this browser."
-          }
+            message: "Field impression recorded in this browser.",
+          },
         };
       });
     }
@@ -643,14 +997,20 @@
       if (readOnly) return failure("save-from-newer-version-read-only");
       const written = persist(state);
       if (!written.ok) return failure(written.reason || "storage-unavailable");
-      notify({ type: "save-written", detail: {}, events: [{ type: "save-written", detail: { savedAt: state.savedAt } }] });
+      notify({
+        type: "save-written",
+        detail: {},
+        events: [{ type: "save-written", detail: { savedAt: state.savedAt } }],
+      });
       return { accepted: true, reason: null, snapshot: makeSnapshot() };
     }
 
     function exportSave() {
       if (preservedFutureSave) {
         const parsed = JSON.parse(preservedFutureSave);
-        return typeof parsed.raw === "string" ? parsed.raw : preservedFutureSave;
+        return typeof parsed.raw === "string"
+          ? parsed.raw
+          : preservedFutureSave;
       }
       return saveApi.exportSave(state, worldId, now(), definition);
     }
@@ -658,10 +1018,20 @@
     function importSave(data) {
       if (readOnly) return failure("save-from-newer-version-read-only");
       const imported = saveApi.importSave(data, storage, definition, now());
-      if (!imported.ok) return failure(imported.reason || "save-import-rejected");
+      if (!imported.ok)
+        return failure(imported.reason || "save-import-rejected");
       state = imported.state;
-      notify({ type: "save-imported", detail: {}, events: [{ type: "save-imported", detail: {} }] });
-      return { accepted: true, reason: null, snapshot: makeSnapshot(), result: { migrated: Boolean(imported.migrated) } };
+      notify({
+        type: "save-imported",
+        detail: {},
+        events: [{ type: "save-imported", detail: {} }],
+      });
+      return {
+        accepted: true,
+        reason: null,
+        snapshot: makeSnapshot(),
+        result: { migrated: Boolean(imported.migrated) },
+      };
     }
 
     function reset() {
@@ -670,12 +1040,17 @@
       state = stateApi.createInitialState(definition, now());
       readOnly = false;
       preservedFutureSave = null;
-      notify({ type: "game-reset", detail: {}, events: [{ type: "game-reset", detail: {} }] });
+      notify({
+        type: "game-reset",
+        detail: {},
+        events: [{ type: "game-reset", detail: {} }],
+      });
       return { accepted: true, reason: null, snapshot: makeSnapshot() };
     }
 
     function subscribe(listener) {
-      if (typeof listener !== "function") throw new TypeError("subscribe(listener) requires a function");
+      if (typeof listener !== "function")
+        throw new TypeError("subscribe(listener) requires a function");
       listeners.add(listener);
       return () => listeners.delete(listener);
     }
@@ -697,9 +1072,13 @@
       save,
       exportSave,
       importSave,
-      reset
+      reset,
     });
   }
 
-  root.JIHANKI_GAME_ENGINE = Object.freeze({ API_VERSION: 1, create, validateDefinition });
+  root.JIHANKI_GAME_ENGINE = Object.freeze({
+    API_VERSION: 1,
+    create,
+    validateDefinition,
+  });
 })(typeof window !== "undefined" ? window : globalThis);

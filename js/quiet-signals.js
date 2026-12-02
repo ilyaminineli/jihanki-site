@@ -15,21 +15,25 @@
         return {
           version: 1,
           pending: value.pending === true,
-          delivered: value.delivered === true
+          delivered: value.delivered === true,
         };
       }
-    } catch (_) { }
+    } catch (_) {}
     return fresh();
   }
 
   let state = read();
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) { }
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } catch (_) {}
   }
 
   function traceAlreadyExists() {
-    return (window.JIHANKI_COLLECTION?.objects?.() || []).some(object =>
-      object.id === TRACE_OBJECT_ID || object.archiveId === "memory-trace:" + TRACE_ID
+    return (window.JIHANKI_COLLECTION?.objects?.() || []).some(
+      (object) =>
+        object.id === TRACE_OBJECT_ID ||
+        object.archiveId === "memory-trace:" + TRACE_ID,
     );
   }
 
@@ -38,11 +42,15 @@
     save();
   }
 
-  window.addEventListener("jihanki:event", event => {
+  window.addEventListener("jihanki:event", (event) => {
     const entry = event.detail || {};
-    if (entry.type !== "memory-trace-completed" ||
+    if (
+      entry.type !== "memory-trace-completed" ||
       entry.detail?.impressionId !== TRACE_ID ||
-      state.delivered || state.pending) return;
+      state.delivered ||
+      state.pending
+    )
+      return;
     state.pending = true;
     save();
   });

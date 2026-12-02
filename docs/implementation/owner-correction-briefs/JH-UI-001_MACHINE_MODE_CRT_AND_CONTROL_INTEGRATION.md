@@ -19,13 +19,13 @@
 
 Keep this ledger current as implementation proceeds. Do not mark an item SOLVED because its design was clarified or documentation changed; use the evidence requirements below.
 
-| Correction item | Required result | Status | Required evidence before SOLVED |
-| --- | --- | --- | --- |
-| JH-UI-001-C1 — HOME lifecycle | Physical HOME exits game mode to normal JIHANKI home; BACK TO TRACE remains distinct; saved game state survives exit/re-entry. | IN_PROGRESS | Host correction `1bcb2883d379c47645654a1a378e323ce30c474b`; interaction assertions `a16c40d77d9a5bd3a430b1be40f3c30af8094675`; architecture assertions `17d68c26de2f6939cee038913d96bfb8a6d4dc58`. Latest verified QA baseline: run `46735463025` on source commit `d9d6b142dd07ae7e5867fac4ebdde93a390e462f`, **89 passed, 0 failed, 0 skipped, 0 TODO** (Node.js 22; `node --test tests/*.test.mjs`). Physical-browser HOME, Escape, transaction/maintenance guard and re-entry checks remain pending. |
-| JH-UI-001-C2 — Round-control pictograms | Eight small round game controls use restrained inline SVG pictograms over transparent hit areas; accessible names, keyboard/touch operation and scene action mappings remain intact. | IN_PROGRESS | Host commit `e8f3f130d899ae7f7f3190bdeb46cd1211d01968`; HTML slots `c7e33629aeca7d91988238a9ef5d82236a18128d`; CSS commit `a3edfe6a306382b5ac39a13a0956ee9ac3c43e87`. QA commit `2629337cb5c84a4b538cda6481c485f699158a37` adds scene-specific accessible-name, decorative/focusable SVG and no-microtext assertions. Web refinement: `#game-action-buttons` is now a named `role="group"` (HTML commit `d975bc3fc380b4b82fc9f4dcada56f97421f8a4b`); its existing hidden/`aria-hidden`/disabled synchronization and all eight button mappings remain unchanged. `sw.js` cache namespaces were bumped to v66 for the shell markup update (commit `0db9b4afa8a6e4e819e66bb6a4cfa93eed14e97f`). Exact-HEAD QA run `46748537151` reports 90/90; archive validation `46748537450` passed all stages. These automated/source checks do not prove pictogram clarity, keyboard traversal, touch-target response or screen-reader announcements; real-browser/device verification remains pending. |
-| JH-UI-001-C3 — CRT visual parity | Game CRT reuses existing JIHANKI colour, type and surface tokens; no competing green theme. | IN_PROGRESS | Styling commit `40d7bf5ec605da61ba87a2446ea39075ca697893`; 68 literal colour values replaced with existing monochrome tokens; source check found zero remaining hex/RGB colour literals. QA baseline `46735463025` on source commit `d9d6b142dd07ae7e5867fac4ebdde93a390e462f` passes the automated suite; it is not a contrast or screenshot review. Representative native-CRT and desktop/mobile contrast/readability checks remain pending. |
+| Correction item                                                    | Required result                                                                                                                                                                                                                                  | Status      | Required evidence before SOLVED                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| JH-UI-001-C1 — HOME lifecycle                                      | Physical HOME exits game mode to normal JIHANKI home; BACK TO TRACE remains distinct; saved game state survives exit/re-entry.                                                                                                                   | IN_PROGRESS | Host correction `1bcb2883d379c47645654a1a378e323ce30c474b`; interaction assertions `a16c40d77d9a5bd3a430b1be40f3c30af8094675`; architecture assertions `17d68c26de2f6939cee038913d96bfb8a6d4dc58`. Latest verified QA baseline: run `46735463025` on source commit `d9d6b142dd07ae7e5867fac4ebdde93a390e462f`, **89 passed, 0 failed, 0 skipped, 0 TODO** (Node.js 22; `node --test tests/*.test.mjs`). Physical-browser HOME, Escape, transaction/maintenance guard and re-entry checks remain pending.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| JH-UI-001-C2 — Round-control pictograms                            | Eight small round game controls use restrained inline SVG pictograms over transparent hit areas; accessible names, keyboard/touch operation and scene action mappings remain intact.                                                             | IN_PROGRESS | Host commit `e8f3f130d899ae7f7f3190bdeb46cd1211d01968`; HTML slots `c7e33629aeca7d91988238a9ef5d82236a18128d`; CSS commit `a3edfe6a306382b5ac39a13a0956ee9ac3c43e87`. QA commit `2629337cb5c84a4b538cda6481c485f699158a37` adds scene-specific accessible-name, decorative/focusable SVG and no-microtext assertions. Web refinement: `#game-action-buttons` is now a named `role="group"` (HTML commit `d975bc3fc380b4b82fc9f4dcada56f97421f8a4b`); its existing hidden/`aria-hidden`/disabled synchronization and all eight button mappings remain unchanged. `sw.js` cache namespaces were bumped to v66 for the shell markup update (commit `0db9b4afa8a6e4e819e66bb6a4cfa93eed14e97f`). Exact-HEAD QA run `46748537151` reports 90/90; archive validation `46748537450` passed all stages. These automated/source checks do not prove pictogram clarity, keyboard traversal, touch-target response or screen-reader announcements; real-browser/device verification remains pending.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| JH-UI-001-C3 — CRT visual parity                                   | Game CRT reuses existing JIHANKI colour, type and surface tokens; no competing green theme.                                                                                                                                                      | IN_PROGRESS | Styling commit `40d7bf5ec605da61ba87a2446ea39075ca697893`; 68 literal colour values replaced with existing monochrome tokens; source check found zero remaining hex/RGB colour literals. QA baseline `46735463025` on source commit `d9d6b142dd07ae7e5867fac4ebdde93a390e462f` passes the automated suite; it is not a contrast or screenshot review. Representative native-CRT and desktop/mobile contrast/readability checks remain pending.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | JH-UI-001-C4 — Compact CRT, expanded game surface and module reuse | Scene/panels fit the real CRT; the existing #artifact machine window is an approved second gameplay surface for long-form reading/inspection, with optional desktop-wide mode, while archive/system functions are reused rather than duplicated. | IN_PROGRESS | Systems adapter: `ba867b7e29d0150f94b6ea2fe85b43fab90e2e02` adds public `JIHANKI_MACHINE.openGameDialog/closeGameDialog` using existing `#artifact`; exact-commit run `46750425546` QA 90/90 and archive run `46750425484` passed. Web host adoption `ce79ea64c7bf3221dd53443066f29e49030ab224`; focus preservation `7a89c8f0d9391cd9ea740138ed485cea7bb856a2`; shared mute/one-shot hardening `c5ba123e303e34cf3d50a13355cbf0786800de46`; dialog styling in existing artifact window `2b35576e30b0dd8c1020ae01d038376b7321ec16`; save-panel refresh and focus transfer after import/reset `ae9e173a74fcf4d7e302299ba32a8877ee850b63`; cache namespaces updated through v72 in `53f2b6d89d93d29c4cb33c2ff1b2df4ac89d6349`. CRT retains Pocket short preview, two recent Notebook entries, optional collapsed Field Impression, and compact Save / Status; full Pocket details, Notebook history and save tools use the existing machine-owned dialog. Dynamic game content is escaped; close/Tab/Escape/focus/audio remain Systems-owned; no private API or second modal. QA exact run #227 / `46753827524` passed **94/94** on the latest shared HEAD `417d829a298fdd4d821a8ad62602d1487a751fba`, including compact panel placement, accepted/rejected dialog adapter, close/focus harness, shared mute stopping/rewinding active one-shots, cancelled pickup sequence and explicit save-panel re-render/refocus assertion (QA commit `56344baffd03cc5f384cb2173b6a83eaaa8c2ccd`). Archive/reference validation #1470 / `46753827529` passed all stages on that same exact HEAD. Automated harness and archive checks are not browser/device proof. Desktop/mobile visual fit, touch, live keyboard focus, screen-reader behavior and audible playback/scene-transition audition remain required before SOLVED. The expanded reading requirement also needs desktop verification of the standard/wide artifact-window toggle, long-form/list text size, comfortable reading measure, scroll/close behaviour and restoration of the initiating game control; narrow screens must retain the standard window without horizontal overflow. |
-| JH-UI-001-C5 — Integrated acceptance | All four corrections coexist without regressions to archive selectors, COIN, MEMORY / PICK UP, maintenance, archive records, audio, persistence and responsive behaviour. | BLOCKED | Final tested HEAD SHA; automated regression results; recorded real-browser/device test matrix and screenshots. Depends on C1–C4. |
+| JH-UI-001-C5 — Integrated acceptance                               | All four corrections coexist without regressions to archive selectors, COIN, MEMORY / PICK UP, maintenance, archive records, audio, persistence and responsive behaviour.                                                                        | BLOCKED     | Final tested HEAD SHA; automated regression results; recorded real-browser/device test matrix and screenshots. Depends on C1–C4.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
 **Status update rule:** the accountable owner updates the relevant item status and evidence after implementation/verification. The Integration Coordinator reconciles the folder index and Work Board. The overall brief status changes to SOLVED only when C1–C5 are all SOLVED. Deferred work remains not solved unless the project owner formally changes the brief's scope.
 
@@ -122,19 +122,19 @@ The Game Designer must also audit whether other existing archive records or map 
 
 ## 3. Source-confirmed findings and implementation targets
 
-| Area | Current implementation | Required result |
-| --- | --- | --- |
-| Normal home | js/machine.js showHome() renders the existing JIHANKI home. | Preserve the current composition and actions. No added game card or start page. |
-| Game entry | js/game/cabinet-host.mjs attaches FOLLOW RETURN TRACE to canonical photo-02. | Preserve contextual entry; do not add a separate URL, shell or global launcher. |
-| HOME lifecycle | Host currently captures #home-button and calls engine.returnToStart(). | Call the existing machine-owned JIHANKI_MACHINE.exitGameMode(); on success synchronise host flags, hide/disable the game action bank and allow the machine's original showHome() to render. |
-| Existing machine API | js/machine.js exposes enterGameMode() and exitGameMode(); js/interaction-model.js defines ENTER_GAME_MODE and EXIT_GAME_MODE. | Reuse this API/transition table. Do not add a second state machine. |
-| Game action controls | Eight buttons exist in index.html; GAME_ACTIONS_BY_SCENE maps them to authored hotspots/panels; CSS positions them over the small circles. | Remove visible microtext from circular surfaces. Add compact inline SVG pictograms. Preserve accessible names and action mapping. |
-| CRT surface | #screen is 549.18 × 431.25 logical machine pixels; #screen-content is scaled by the existing CRT scale variables and clipped by the physical screen. | Design against this real content rectangle, not a desktop browser viewport or a fictional larger monitor. |
-| Game scene | renderScene() puts title, long description, 170px stage, status, panel buttons and feedback into a scrollable CRT. | Make the scene itself the focus. Keep orientation concise and put extended explanation in an inspection/detail view or established machine window. |
-| Game panels | Pocket, Field Notebook and Save / Status currently render as full CRT panels. | Compact them. Decide which short interactions stay in CRT and which long-form content belongs in the existing larger machine dialog. Preserve a reliable return-to-scene action. |
-| Game palette | css/crt-game.css contains independent hard-coded green gradients and green-tinted text/borders. | Remove the competing theme. Use palette, typography and border tokens already defined by modular-style.css, machine-screen.css, jihanki-analog.css and related existing styles. |
-| Archive/system modules | The machine already exposes Map, Collection/Museum, Search, Sound Lab, Chronology, Archaeology, archive records/media and listening-room modules. | Reuse existing module renderers, actions, state and modal/window owner. Do not duplicate them inside game code. |
-| Offline behavior | sw.js caches the application shell and static assets. | Cache any new local SVG assets if external files are used; inline SVG avoids extra files. Bump cache versions only for real asset changes. |
+| Area                   | Current implementation                                                                                                                               | Required result                                                                                                                                                                             |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Normal home            | js/machine.js showHome() renders the existing JIHANKI home.                                                                                          | Preserve the current composition and actions. No added game card or start page.                                                                                                             |
+| Game entry             | js/game/cabinet-host.mjs attaches FOLLOW RETURN TRACE to canonical photo-02.                                                                         | Preserve contextual entry; do not add a separate URL, shell or global launcher.                                                                                                             |
+| HOME lifecycle         | Host currently captures #home-button and calls engine.returnToStart().                                                                               | Call the existing machine-owned JIHANKI_MACHINE.exitGameMode(); on success synchronise host flags, hide/disable the game action bank and allow the machine's original showHome() to render. |
+| Existing machine API   | js/machine.js exposes enterGameMode() and exitGameMode(); js/interaction-model.js defines ENTER_GAME_MODE and EXIT_GAME_MODE.                        | Reuse this API/transition table. Do not add a second state machine.                                                                                                                         |
+| Game action controls   | Eight buttons exist in index.html; GAME_ACTIONS_BY_SCENE maps them to authored hotspots/panels; CSS positions them over the small circles.           | Remove visible microtext from circular surfaces. Add compact inline SVG pictograms. Preserve accessible names and action mapping.                                                           |
+| CRT surface            | #screen is 549.18 × 431.25 logical machine pixels; #screen-content is scaled by the existing CRT scale variables and clipped by the physical screen. | Design against this real content rectangle, not a desktop browser viewport or a fictional larger monitor.                                                                                   |
+| Game scene             | renderScene() puts title, long description, 170px stage, status, panel buttons and feedback into a scrollable CRT.                                   | Make the scene itself the focus. Keep orientation concise and put extended explanation in an inspection/detail view or established machine window.                                          |
+| Game panels            | Pocket, Field Notebook and Save / Status currently render as full CRT panels.                                                                        | Compact them. Decide which short interactions stay in CRT and which long-form content belongs in the existing larger machine dialog. Preserve a reliable return-to-scene action.            |
+| Game palette           | css/crt-game.css contains independent hard-coded green gradients and green-tinted text/borders.                                                      | Remove the competing theme. Use palette, typography and border tokens already defined by modular-style.css, machine-screen.css, jihanki-analog.css and related existing styles.             |
+| Archive/system modules | The machine already exposes Map, Collection/Museum, Search, Sound Lab, Chronology, Archaeology, archive records/media and listening-room modules.    | Reuse existing module renderers, actions, state and modal/window owner. Do not duplicate them inside game code.                                                                             |
+| Offline behavior       | sw.js caches the application shell and static assets.                                                                                                | Cache any new local SVG assets if external files are used; inline SVG avoids extra files. Bump cache versions only for real asset changes.                                                  |
 
 ## 4. HOME must become a real mode exit
 
@@ -176,16 +176,16 @@ The existing transition model can reject EXIT_GAME_MODE while a purchase transac
 
 Use the positions from css/layout/jihanki_layout.css; do not edit that reference file. The bank is an overlay on the existing 904 × 1656 cabinet canvas:
 
-| Control | Left | Top | Width | Height |
-| --- | ---: | ---: | ---: | ---: |
-| button_1 | 126 | 883 | 62.76 | 60.24 |
-| button_2 | 282 | 883 | 62.76 | 60.24 |
-| button_3 | 437 | 883 | 62.76 | 60.24 |
-| button_4 | 593 | 883 | 62.76 | 60.24 |
-| button_5 | 126 | 1213 | 62.76 | 60.24 |
-| button_6 | 282 | 1213 | 62.76 | 60.24 |
-| button_7 | 437 | 1213 | 62.76 | 60.24 |
-| button_8 | 593 | 1213 | 62.76 | 60.24 |
+| Control  | Left |  Top | Width | Height |
+| -------- | ---: | ---: | ----: | -----: |
+| button_1 |  126 |  883 | 62.76 |  60.24 |
+| button_2 |  282 |  883 | 62.76 |  60.24 |
+| button_3 |  437 |  883 | 62.76 |  60.24 |
+| button_4 |  593 |  883 | 62.76 |  60.24 |
+| button_5 |  126 | 1213 | 62.76 |  60.24 |
+| button_6 |  282 | 1213 | 62.76 |  60.24 |
+| button_7 |  437 | 1213 | 62.76 |  60.24 |
+| button_8 |  593 | 1213 | 62.76 |  60.24 |
 
 ### Visual treatment
 
@@ -200,16 +200,16 @@ Use the positions from css/layout/jihanki_layout.css; do not edit that reference
 
 ### Existing mapping to preserve
 
-| Button | Cabinet Forecourt | Return Channel |
-| --- | --- | --- |
-| 1 | FACE — inspect cabinet face | RELAY — inspect relay plate |
-| 2 | PHOTO — open canonical photo-02 | PIPE — listen at return pipe |
-| 3 | LISTEN — select Forecourt hum | USE SLIP — optional slip slot |
-| 4 | SEAM — enter Return Channel | COOLING — optional cooling switch |
-| 5 | WAIT — Forecourt wait | COMPARE — Three Marks comparison |
-| 6 | STATUS panel | WAIT — Channel wait |
-| 7 | POCKET panel | POCKET panel |
-| 8 | FIELD NOTEBOOK panel | FIELD NOTEBOOK panel |
+| Button | Cabinet Forecourt               | Return Channel                    |
+| ------ | ------------------------------- | --------------------------------- |
+| 1      | FACE — inspect cabinet face     | RELAY — inspect relay plate       |
+| 2      | PHOTO — open canonical photo-02 | PIPE — listen at return pipe      |
+| 3      | LISTEN — select Forecourt hum   | USE SLIP — optional slip slot     |
+| 4      | SEAM — enter Return Channel     | COOLING — optional cooling switch |
+| 5      | WAIT — Forecourt wait           | COMPARE — Three Marks comparison  |
+| 6      | STATUS panel                    | WAIT — Channel wait               |
+| 7      | POCKET panel                    | POCKET panel                      |
+| 8      | FIELD NOTEBOOK panel            | FIELD NOTEBOOK panel              |
 
 The original tall VIDEO/PHOTO/UTAU/DOCS/MUSIC/SOUND/NOTES/PERF selectors remain archive navigation. Do not confuse the two banks.
 
@@ -227,7 +227,7 @@ The original tall VIDEO/PHOTO/UTAU/DOCS/MUSIC/SOUND/NOTES/PERF selectors remain 
 
 ### Required styling approach
 
-- Use existing CSS tokens from modular-style.css: --jhk-color-*, --jhk-font-*, existing text/line/shadow tokens and established spacing conventions.
+- Use existing CSS tokens from modular-style.css: --jhk-color-_, --jhk-font-_, existing text/line/shadow tokens and established spacing conventions.
 - Use the same font roles and hierarchy as regular home, archive and artifact views.
 - Let the physical CRT's existing screen overlays, scan lines, reflections and shell effects continue to provide the CRT treatment. Do not paint a second screen effect inside the game scene.
 - Audit every hard-coded colour in css/crt-game.css, including status, buttons, focus, panel borders, hotspot labels and impression form. Replace it with existing design tokens unless a token genuinely does not exist; any new token proposal must be documented and approved before being introduced.
@@ -265,23 +265,23 @@ The application already distinguishes between the small CRT, archive record cont
 
 ### 8.1 Existing interface and module inventory
 
-| Existing mechanic | Existing owner / entry API | Current presentation surface | Integration rule for game mode |
-| --- | --- | --- | --- |
-| Main JIHANKI home | js/machine.js showHome() | #screen-content | This remains the normal application home and the destination of physical HOME from game mode. |
-| Eight archive categories | showCategory(category); js/categories.js | #screen-content | Preserve their selector semantics. In game mode add BACK TO TRACE rather than remapping selectors. |
-| Archive records and media | openItem(item); js/media-record.js, js/markdown.js, js/video.js | Existing #artifact large dialog | Reuse the record viewer for canonical PHOTO entry and all existing document/image/audio/video material. Never duplicate the archive renderer in the game. |
-| Memory Map | openMap(); js/map.js | Existing #artifact system dialog | Reuse map renderer, bind, snapshot and restore APIs. Preserve map-return context. |
-| Collection / Museum | openMuseum(), showCollection(); js/museum.js, js/collection.js | Existing #artifact system dialog | Reuse tabs, saved works, shelves, objects, trail and care/export/import behavior. Game Pocket remains a separate game inventory. |
-| Search | openSearch(); js/discovery.js | Existing #artifact system dialog | Reuse existing archive search. Do not make a duplicate game-specific archive search. |
-| Sound Lab / listening room | openSoundscape(); js/soundscape.js, js/listening-room.js, js/audio.js | Existing #artifact system dialog | Reuse shared audio state, mute preference, media binding and disposal. Game soundscape is a context/profile of the same audio owner, not a new audio player. |
-| Chronology | openTemporalArchive(); js/temporal.js | Existing #artifact system dialog | Reuse chronology interface; preserve return to the game context if opened while in game mode. |
-| Memory Archaeology / relationships | openArchaeology(item); js/discovery.js, js/relationships.js | Existing #artifact system dialog | Reuse relation graph and its RETURN TO RECORD path. Do not reproduce relationship logic in the game. |
-| Location view | showLocation(place); js/geography.js | #screen-content archive/location view | Keep lightweight location list in the CRT; use existing map/record window for deeper detail. Preserve BACK TO MAP when launched from a map expedition. |
-| Service / maintenance | js/maintenance.js and machine transaction/state guards | Existing machine service/maintenance CRT | Maintenance always retains priority. The game must not intercept its controls or use its state as a quest gate. |
-| Receipts and purchases | js/receipts.js, js/inventory.js, machine transaction model | Existing record/dialog/receipt surfaces | Keep canonical archive credits, reservations, receipt print/download and recovery separate from game items and quest state. |
-| Game Pocket | js/game/cabinet-host.mjs and game engine | Currently full CRT panel | Keep it a game inventory, not Collection/Museum. Compact list in CRT; longer descriptions may open a machine-owned detail dialog if needed. |
-| Game Field Notebook | Game engine game-save namespace and host renderer | Currently full CRT panel | Keep it separate from canonical Notes and Museum. Compact recent entries in CRT; full note list/input can use existing larger dialog if approved. |
-| Game Save / Status | js/game/game-save.js, js/game/game-engine.js and host | Currently full CRT panel | Keep save isolated. Use compact status in CRT; backup/import/export/reset actions can be placed in existing larger dialog, with explicit confirmation for reset. |
+| Existing mechanic                  | Existing owner / entry API                                            | Current presentation surface             | Integration rule for game mode                                                                                                                                   |
+| ---------------------------------- | --------------------------------------------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Main JIHANKI home                  | js/machine.js showHome()                                              | #screen-content                          | This remains the normal application home and the destination of physical HOME from game mode.                                                                    |
+| Eight archive categories           | showCategory(category); js/categories.js                              | #screen-content                          | Preserve their selector semantics. In game mode add BACK TO TRACE rather than remapping selectors.                                                               |
+| Archive records and media          | openItem(item); js/media-record.js, js/markdown.js, js/video.js       | Existing #artifact large dialog          | Reuse the record viewer for canonical PHOTO entry and all existing document/image/audio/video material. Never duplicate the archive renderer in the game.        |
+| Memory Map                         | openMap(); js/map.js                                                  | Existing #artifact system dialog         | Reuse map renderer, bind, snapshot and restore APIs. Preserve map-return context.                                                                                |
+| Collection / Museum                | openMuseum(), showCollection(); js/museum.js, js/collection.js        | Existing #artifact system dialog         | Reuse tabs, saved works, shelves, objects, trail and care/export/import behavior. Game Pocket remains a separate game inventory.                                 |
+| Search                             | openSearch(); js/discovery.js                                         | Existing #artifact system dialog         | Reuse existing archive search. Do not make a duplicate game-specific archive search.                                                                             |
+| Sound Lab / listening room         | openSoundscape(); js/soundscape.js, js/listening-room.js, js/audio.js | Existing #artifact system dialog         | Reuse shared audio state, mute preference, media binding and disposal. Game soundscape is a context/profile of the same audio owner, not a new audio player.     |
+| Chronology                         | openTemporalArchive(); js/temporal.js                                 | Existing #artifact system dialog         | Reuse chronology interface; preserve return to the game context if opened while in game mode.                                                                    |
+| Memory Archaeology / relationships | openArchaeology(item); js/discovery.js, js/relationships.js           | Existing #artifact system dialog         | Reuse relation graph and its RETURN TO RECORD path. Do not reproduce relationship logic in the game.                                                             |
+| Location view                      | showLocation(place); js/geography.js                                  | #screen-content archive/location view    | Keep lightweight location list in the CRT; use existing map/record window for deeper detail. Preserve BACK TO MAP when launched from a map expedition.           |
+| Service / maintenance              | js/maintenance.js and machine transaction/state guards                | Existing machine service/maintenance CRT | Maintenance always retains priority. The game must not intercept its controls or use its state as a quest gate.                                                  |
+| Receipts and purchases             | js/receipts.js, js/inventory.js, machine transaction model            | Existing record/dialog/receipt surfaces  | Keep canonical archive credits, reservations, receipt print/download and recovery separate from game items and quest state.                                      |
+| Game Pocket                        | js/game/cabinet-host.mjs and game engine                              | Currently full CRT panel                 | Keep it a game inventory, not Collection/Museum. Compact list in CRT; longer descriptions may open a machine-owned detail dialog if needed.                      |
+| Game Field Notebook                | Game engine game-save namespace and host renderer                     | Currently full CRT panel                 | Keep it separate from canonical Notes and Museum. Compact recent entries in CRT; full note list/input can use existing larger dialog if approved.                |
+| Game Save / Status                 | js/game/game-save.js, js/game/game-engine.js and host                 | Currently full CRT panel                 | Keep save isolated. Use compact status in CRT; backup/import/export/reset actions can be placed in existing larger dialog, with explicit confirmation for reset. |
 
 ### 8.2 Placement rule: CRT or existing window?
 
@@ -450,27 +450,27 @@ Acceptance:
 
 ## 10. Required regression matrix
 
-| Test | Steps | Expected result |
-| --- | --- | --- |
-| Normal boot | Reload with an existing game save. | Original JIHANKI home appears, not Cabinet Forecourt. |
-| Contextual entry | PHOTO → photo-02 → FOLLOW RETURN TRACE. | Forecourt appears inside the existing CRT, no navigation. |
-| HOME from Forecourt | Press physical HOME. | Normal JIHANKI main home appears; game save remains. |
-| HOME from Return Channel | Enter via SEAM, press HOME. | Normal JIHANKI home appears; game save remains. |
-| Re-entry | From home re-open photo-02 and follow trace. | Prior game progress resumes. |
-| BACK TO TRACE | In game open an archive selector/record and use BACK TO TRACE. | Prior scene/panel is restored; game mode remains active. |
-| Archive categories | Test all eight tall selectors in ordinary and game mode. | Original categories open correctly. |
-| Round controls | Activate all eight game controls in both scenes. | Existing mapped actions run; SVG and accessible name match current scene action. |
-| Icon presentation | Inspect at native cabinet scale and mobile scale. | No tiny printed text, no opaque replacement circles, no visual obstruction. |
-| Pocket/Notebook/Status | Open each from both scenes. | Compact panel fits; clear return is always visible. |
-| Machine window | Open Map, Collection, Search, Sound Lab or Chronology from normal home; test supported contextual overlay path from game mode. | Existing window works; close returns to exact previous context. |
-| Media/record | Open photo/audio/video/document from archive in normal mode and game mode. | Existing record/media viewer remains the owner; focus and audio clean up correctly. |
-| Transactions | Attempt HOME while a purchase is pending. | Existing transaction guards and recovery remain safe; no silent credit/receipt loss. |
-| Maintenance | Enter maintenance sequence; attempt game controls/HOME. | Maintenance owns its flow; game controls do not intercept. |
-| Keyboard | Navigate with Tab/Enter/Space/Escape. | Native controls work, modal Escape closes dialog first, HOME-equivalent exit is reliable. |
-| Touch | Activate round icons, archive selectors, HOME, MEMORY / PICK UP. | No overlapping hit areas or accidental neighboring actions. |
-| Responsive | Test phone portrait/landscape, tablet, desktop, browser zoom and text scaling. | Cabinet scale contract is preserved; CRT content remains legible and navigable. |
-| Audio | Mute/unmute, open/close Sound Lab, enter/exit game, operate scene. | One shared audio owner, no duplicate playback and no stuck/suppressed audio. |
-| Persistence | Save progress, HOME, reload, re-enter. | Game state persists; canonical archive state is unchanged. |
+| Test                     | Steps                                                                                                                          | Expected result                                                                           |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| Normal boot              | Reload with an existing game save.                                                                                             | Original JIHANKI home appears, not Cabinet Forecourt.                                     |
+| Contextual entry         | PHOTO → photo-02 → FOLLOW RETURN TRACE.                                                                                        | Forecourt appears inside the existing CRT, no navigation.                                 |
+| HOME from Forecourt      | Press physical HOME.                                                                                                           | Normal JIHANKI main home appears; game save remains.                                      |
+| HOME from Return Channel | Enter via SEAM, press HOME.                                                                                                    | Normal JIHANKI home appears; game save remains.                                           |
+| Re-entry                 | From home re-open photo-02 and follow trace.                                                                                   | Prior game progress resumes.                                                              |
+| BACK TO TRACE            | In game open an archive selector/record and use BACK TO TRACE.                                                                 | Prior scene/panel is restored; game mode remains active.                                  |
+| Archive categories       | Test all eight tall selectors in ordinary and game mode.                                                                       | Original categories open correctly.                                                       |
+| Round controls           | Activate all eight game controls in both scenes.                                                                               | Existing mapped actions run; SVG and accessible name match current scene action.          |
+| Icon presentation        | Inspect at native cabinet scale and mobile scale.                                                                              | No tiny printed text, no opaque replacement circles, no visual obstruction.               |
+| Pocket/Notebook/Status   | Open each from both scenes.                                                                                                    | Compact panel fits; clear return is always visible.                                       |
+| Machine window           | Open Map, Collection, Search, Sound Lab or Chronology from normal home; test supported contextual overlay path from game mode. | Existing window works; close returns to exact previous context.                           |
+| Media/record             | Open photo/audio/video/document from archive in normal mode and game mode.                                                     | Existing record/media viewer remains the owner; focus and audio clean up correctly.       |
+| Transactions             | Attempt HOME while a purchase is pending.                                                                                      | Existing transaction guards and recovery remain safe; no silent credit/receipt loss.      |
+| Maintenance              | Enter maintenance sequence; attempt game controls/HOME.                                                                        | Maintenance owns its flow; game controls do not intercept.                                |
+| Keyboard                 | Navigate with Tab/Enter/Space/Escape.                                                                                          | Native controls work, modal Escape closes dialog first, HOME-equivalent exit is reliable. |
+| Touch                    | Activate round icons, archive selectors, HOME, MEMORY / PICK UP.                                                               | No overlapping hit areas or accidental neighboring actions.                               |
+| Responsive               | Test phone portrait/landscape, tablet, desktop, browser zoom and text scaling.                                                 | Cabinet scale contract is preserved; CRT content remains legible and navigable.           |
+| Audio                    | Mute/unmute, open/close Sound Lab, enter/exit game, operate scene.                                                             | One shared audio owner, no duplicate playback and no stuck/suppressed audio.              |
+| Persistence              | Save progress, HOME, reload, re-enter.                                                                                         | Game state persists; canonical archive state is unchanged.                                |
 
 ## 11. Files, ownership and change boundaries
 
@@ -510,13 +510,13 @@ Remove or amend old language that says physical HOME returns to cabinet-forecour
 
 The Integration Coordinator creates/updates task rows in docs/agents/WORK_BOARD.md and keeps the Feature Registry consistent. Specialists do not independently rewrite one another's handoffs or coordinator-owned files.
 
-| Role | Owns | Must hand back |
-| --- | --- | --- |
-| Web Developer (accountable lead) | Host lifecycle, transparent SVG controls, CRT layout, existing modal coordination, responsive implementation. | Changed paths; exact visitor path; HOME behavior; control map; browser screenshots; tests and blockers. |
-| Game Designer | Icon metaphor mapping, priority/content hierarchy, which text remains in CRT vs detail/window, contextual entry relationships. | Approved icon/action table; screen hierarchy; content moves; no new game systems; design acceptance criteria. |
-| Systems Engineer | Engine save/resume semantics and transaction-safe exit/return contract; no unnecessary engine changes. | Confirmation that exit does not reset save; engine API assumptions; transition tests; import/export/recovery implications. |
-| QA Engineer | Automation and real browser/device verification. | Exact SHA, workflow IDs, viewport/device matrix, screenshot set, reproduced failures and manual test record. |
-| Integration Coordinator | Reconcile source and docs, update Work Board/Feature Registry, ensure no contradictory home contract remains. | One integrated change record and unresolved owner decisions. |
+| Role                             | Owns                                                                                                                           | Must hand back                                                                                                             |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| Web Developer (accountable lead) | Host lifecycle, transparent SVG controls, CRT layout, existing modal coordination, responsive implementation.                  | Changed paths; exact visitor path; HOME behavior; control map; browser screenshots; tests and blockers.                    |
+| Game Designer                    | Icon metaphor mapping, priority/content hierarchy, which text remains in CRT vs detail/window, contextual entry relationships. | Approved icon/action table; screen hierarchy; content moves; no new game systems; design acceptance criteria.              |
+| Systems Engineer                 | Engine save/resume semantics and transaction-safe exit/return contract; no unnecessary engine changes.                         | Confirmation that exit does not reset save; engine API assumptions; transition tests; import/export/recovery implications. |
+| QA Engineer                      | Automation and real browser/device verification.                                                                               | Exact SHA, workflow IDs, viewport/device matrix, screenshot set, reproduced failures and manual test record.               |
+| Integration Coordinator          | Reconcile source and docs, update Work Board/Feature Registry, ensure no contradictory home contract remains.                  | One integrated change record and unresolved owner decisions.                                                               |
 
 All agents must work only on game-design. Fetch its latest HEAD before work and do not create individual branches. If the branch head changes during work, preserve other agents' commits and reconcile; never force-push, reset, merge or deploy without owner approval.
 
@@ -538,7 +538,6 @@ This task is complete only when:
 - no second app, shell, global navigation or duplicate mechanics have been introduced.
 
 **No merge or deployment is authorised by this brief.** The project owner makes that decision after reviewing the implementation and evidence.
-
 
 ## Final integration-round evidence update — 1 December 2026
 
@@ -608,7 +607,6 @@ At this audit snapshot the branch is 261 commits ahead and 2 behind \`main\`. PR
 - Archive/reference validator **#1488 / Actions run `46765986552`** passed all stages on the same exact SHA: JavaScript syntax, game/world-state tests, interface hierarchy and cabinet geometry, archive/relationship/local-asset integrity and media manifest. The validator reports **361 runtime archive records** and **341 media assets**.
 - These are automated/source checks. They do not prove visual readability, desktop wide-window fit, mobile fallback, actual scroll behaviour, keyboard focus, screen-reader output or touch operation in a browser. **C4 remains IN_PROGRESS; C5 remains BLOCKED.** Do not mark either solved from these runs.
 
-
 ## Follow-up implementation note — 2 December 2026 (custom dossier reading)
 
 - Starting exact branch HEAD: `8badcd058f9480c1be73c5ab87c06dc9441b354f` (`game-design`).
@@ -618,7 +616,6 @@ At this audit snapshot the branch is 261 commits ahead and 2 behind \`main\`. PR
 - No change to the approved machine geometry or 720px standard / 1600px optional desktop wide-window model. The desktop-only gate and specificity override already present on this branch remain intact.
 - C4 remains **IN_PROGRESS** pending real-browser desktop/mobile verification; C5 remains **BLOCKED**. No SOLVED/DEFERRED status change.
 
-
 ## Follow-up implementation note — 2 December 2026 (wide-mode tagged paragraphs)
 
 - Starting exact HEAD: `2816bed45ed02f3daa0a29191c793ba1f7285205` on `game-design`.
@@ -626,7 +623,6 @@ At this audit snapshot the branch is 261 commits ahead and 2 behind \`main\`. PR
 - `css/artifact.css` now expands the tagged wrapper to a centred 108ch measure and lets its direct child paragraph fill that wrapper. The same 108ch wide-mode cap is applied to custom-renderer paragraphs, list items, quotes, testimony, notes, evidence and citation copy. Default mode stays at 82ch; 16px/1.75 desktop type and 15px mobile type remain unchanged.
 - `scripts/validate-interface.mjs` now asserts both the tagged wrapper and nested paragraph wide selectors. Service-worker caches move to v75 for the stylesheet change.
 - The control remains desktop-only and the standard 720px machine window remains the default. C4 stays **IN_PROGRESS** pending real-browser desktop/mobile acceptance; C5 stays **BLOCKED**.
-
 
 ## Follow-up implementation update — 2 December 2026 (artifact tools and game hotspot layout)
 
@@ -637,14 +633,12 @@ At this audit snapshot the branch is 261 commits ahead and 2 behind \`main\`. PR
 - `scripts/validate-interface.mjs` now checks transparent toolbar integration, pointer ownership, larger tool targets, hotspot reflow and label wrapping. Service-worker cache namespaces advance from v75 to v76.
 - C4 remains **IN_PROGRESS** and C5 remains **BLOCKED**. No real-browser/device screenshots, desktop/mobile interaction, keyboard or touch acceptance is claimed by this source change; those checks remain outstanding.
 
-
 ## Automated verification update — artifact tools and game hotspot readability (2 December 2026)
 
 - Exact implementation commit: `6bbda1f5cfaaeafbf72d13a56817dff4113ad24d`.
 - QA baseline run **46771321141**: **96 tests passed, 0 failed**, Node.js 22. The run completed successfully against this exact implementation commit.
 - Archive/reference validator run **46771321073**: **14 tests passed, 0 failed**; JavaScript syntax, Cabinet Forecourt world/game-state checks, interface hierarchy/shell geometry, archive/reference integrity and media-manifest validation all completed successfully against the same SHA. The interface validator reports `JIHANKI interface validation passed.`; it validated **361 runtime archive records** and **341 media assets**.
 - These are remote automated checks only. No real-browser visual session, representative desktop/mobile screenshot, scroll observation, keyboard focus, screen-reader, or touch acceptance is claimed. JH-UI-001 C4 remains **IN_PROGRESS** and C5 remains **BLOCKED**.
-
 
 ## Follow-up implementation update — 2 December 2026 (cabinet-wide button and label scale)
 
@@ -655,7 +649,6 @@ At this audit snapshot the branch is 261 commits ahead and 2 behind \`main\`. PR
 - scripts/validate-interface.mjs now checks the enlarged label/control scales and existing geometry; service-worker cache namespaces advance from v76 to v77.
 - This is a scale/typography source correction, not browser acceptance. JH-UI-001 C2–C4 remain IN_PROGRESS, C5 remains BLOCKED pending desktop/mobile visual, keyboard and touch review. No physical geometry has been changed.
 
-
 ## Follow-up implementation update — 2 December 2026 (CRT hotspot 2×2 layout)
 
 - Starting branch HEAD: ccca99cb7d312d3ec61fe42b8394971b8ca48e15 on game-design.
@@ -665,7 +658,6 @@ At this audit snapshot the branch is 261 commits ahead and 2 behind \`main\`. PR
 - Interface validation now asserts two columns at all viewports and the absence of decorative dot markup. Service-worker shell/runtime cache advances from v77 to v78.
 - Browser acceptance remains outstanding. JH-UI-001 C2–C4 remain **IN_PROGRESS**, C5 remains **BLOCKED**; no SOLVED status is claimed.
 
-
 ## Verification update — CRT hotspot 2×2 layout (2 December 2026)
 
 - Exact latest source HEAD: `4f594e7e558c635a304e47b53d3d112da862c8f7` on `game-design`.
@@ -673,7 +665,6 @@ At this audit snapshot the branch is 261 commits ahead and 2 behind \`main\`. PR
 - Archive validator run **46779258864**: JavaScript syntax, Cabinet Forecourt game-state validation and **JIHANKI interface validation passed**. The later archive-integrity stage still fails on the previously observed unrelated `media/video/README.txt` size and checksum mismatch; manifest validation is skipped after that failure. This hotspot pass does not modify that media file.
 - The new interface assertion checks the 2-column stage layout at all viewports and that hotspot markup/CSS no longer contains the decorative dot. Four active controls display as two rows; longer labels wrap at word boundaries.
 - Automated checks do not establish browser visual acceptance. JH-UI-001 remains IN_PROGRESS for browser/device acceptance; C5 remains BLOCKED.
-
 
 ## Follow-up implementation update — 2 December 2026 (action-aware CRT boot status)
 
@@ -683,7 +674,6 @@ At this audit snapshot the branch is 261 commits ahead and 2 behind \`main\`. PR
 - The one-time Quiet Signal remains highest priority. Existing personality messages remain in the fallback pool. Credit/transaction message screens and their explicit footers are not overwritten. User-entered search text is bounded and rendered through `textContent`; no status line inserts HTML.
 - Home status typography receives a little more width and slightly clearer letter spacing. Service-worker shell/runtime caches advance from v78 to v79. The interface validator and a focused Node test cover event-to-message mapping, variation cycling, sanitization and overlay return.
 - JH-UI-001 remains **IN_PROGRESS** pending real-browser/device readability and behaviour acceptance; C5 remains **BLOCKED**. No item is marked SOLVED from source/CI alone.
-
 
 ## Verification update — action-aware CRT boot status (2 December 2026)
 

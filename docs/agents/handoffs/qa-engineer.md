@@ -53,10 +53,10 @@
 
 ### 4. Exact verification evidence
 
-| Check | Exact tested HEAD | Result |
-|---|---|---|
-| GitHub Actions QA #235 / `46756085490` | `837f9c345a8da82506d0d384e3981a220bbf6586` | **94 passed, 0 failed, 0 skipped, 0 TODO.** Node.js 22; `node --test tests/*.test.mjs`. |
-| Archive/reference validator #1478 / `46756085423` | `837f9c345a8da82506d0d384e3981a220bbf6586` | **All stages passed.** 361 runtime archive records, 341 manifest assets. |
+| Check                                             | Exact tested HEAD                          | Result                                                                                  |
+| ------------------------------------------------- | ------------------------------------------ | --------------------------------------------------------------------------------------- |
+| GitHub Actions QA #235 / `46756085490`            | `837f9c345a8da82506d0d384e3981a220bbf6586` | **94 passed, 0 failed, 0 skipped, 0 TODO.** Node.js 22; `node --test tests/*.test.mjs`. |
+| Archive/reference validator #1478 / `46756085423` | `837f9c345a8da82506d0d384e3981a220bbf6586` | **All stages passed.** 361 runtime archive records, 341 manifest assets.                |
 
 The job logs show checkout of `game-design`, 94/94 QA totals, a successful full archive integrity check, and a current 341-asset media manifest. These checks cover source/VM/harness behaviour, not a live browser/device session.
 
@@ -72,13 +72,13 @@ No local checkout was available. QA did not run a local Node command, inspect a 
 
 ### 6. Owner-correction resolution state
 
-| Item | Status | Remaining QA evidence |
-|---|---|---|
-| JH-UI-001 C1 — HOME lifecycle | IN_PROGRESS | Real-browser HOME/Escape, pending transaction/maintenance guard, save preservation and PHOTO re-entry. |
-| C2 — round-control pictograms | IN_PROGRESS | Visual clarity, keyboard focus order, touch target response, both scenes and screen-reader group/button announcement. |
-| C3 — CRT visual parity | IN_PROGRESS | Native CRT desktop/mobile contrast/readability, clipping and representative screenshots. |
+| Item                                      | Status      | Remaining QA evidence                                                                                                                                       |
+| ----------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| JH-UI-001 C1 — HOME lifecycle             | IN_PROGRESS | Real-browser HOME/Escape, pending transaction/maintenance guard, save preservation and PHOTO re-entry.                                                      |
+| C2 — round-control pictograms             | IN_PROGRESS | Visual clarity, keyboard focus order, touch target response, both scenes and screen-reader group/button announcement.                                       |
+| C3 — CRT visual parity                    | IN_PROGRESS | Native CRT desktop/mobile contrast/readability, clipping and representative screenshots.                                                                    |
 | C4 — compact CRT and machine-window reuse | IN_PROGRESS | Public machine dialog and host use are implemented and automated; live desktop/mobile fit, long-form content, focus return and assistive technology remain. |
-| C5 — integrated acceptance | BLOCKED | Depends on C1–C4 and recorded integrated browser/device evidence. |
+| C5 — integrated acceptance                | BLOCKED     | Depends on C1–C4 and recorded integrated browser/device evidence.                                                                                           |
 
 No correction item was marked SOLVED or DEFERRED. The project owner retains final acceptance authority.
 
@@ -145,12 +145,12 @@ Other agents' concurrent work was preserved. Web handoff commits `cb8fb4f81a3b07
 
 ### Verification performed
 
-| Check | Exact evidence | Result |
-|---|---|---|
-| QA regression baseline | Actions run ID `46746210207`, tested commit `162ae890eee72050f83bbe4b02109b3012df3047` | **90 tests passed; 0 failed, 0 cancelled, 0 skipped, 0 TODO.** New sound-dispatch test is subtest 90. |
-| Archive/reference validator | Actions run ID `46746210181`, same tested commit | **Success.** JavaScript syntax, world/game-state tests, interface hierarchy/shell geometry, archive/relationships/local assets and media manifest all passed; 361 records and 341 assets. |
-| Workflow command | QA job log | `node --test tests/*.test.mjs`, Node.js 22; executed by GitHub Actions. |
-| Branch/source inspection | GitHub remote compare and commit inspection | `game-design` existed and was the only write target; test commit and later documentation-only commits were preserved. |
+| Check                       | Exact evidence                                                                         | Result                                                                                                                                                                                    |
+| --------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| QA regression baseline      | Actions run ID `46746210207`, tested commit `162ae890eee72050f83bbe4b02109b3012df3047` | **90 tests passed; 0 failed, 0 cancelled, 0 skipped, 0 TODO.** New sound-dispatch test is subtest 90.                                                                                     |
+| Archive/reference validator | Actions run ID `46746210181`, same tested commit                                       | **Success.** JavaScript syntax, world/game-state tests, interface hierarchy/shell geometry, archive/relationships/local assets and media manifest all passed; 361 records and 341 assets. |
+| Workflow command            | QA job log                                                                             | `node --test tests/*.test.mjs`, Node.js 22; executed by GitHub Actions.                                                                                                                   |
+| Branch/source inspection    | GitHub remote compare and commit inspection                                            | `game-design` existed and was the only write target; test commit and later documentation-only commits were preserved.                                                                     |
 
 The QA run and archive validator are tied to `162ae...`. The then-current shared branch tip before this handoff update was `2086a...`; intervening changes were handoff/documentation-only. No local checkout was available, so no local `git status` or local test execution is claimed.
 
@@ -204,12 +204,12 @@ The QA run and archive validator are tied to `162ae...`. The then-current shared
 
 ### Automated evidence
 
-| Run | Commit | Result |
-|---|---|---|
-| #143 / `46731350801` | `04bdab2c` | 89 passed, 0 failed, 0 skipped, 0 TODO |
-| #144 / `46731377174` | `38698bc1` | 89 passed, 0 failed, 0 skipped, 0 TODO |
+| Run                  | Commit     | Result                                                      |
+| -------------------- | ---------- | ----------------------------------------------------------- |
+| #143 / `46731350801` | `04bdab2c` | 89 passed, 0 failed, 0 skipped, 0 TODO                      |
+| #144 / `46731377174` | `38698bc1` | 89 passed, 0 failed, 0 skipped, 0 TODO                      |
 | #149 / `46732001479` | `f4df04a0` | Success; includes Systems sound-event vocabulary assertions |
-| #151 / `46732213246` | `7a19f9c0` | 89 passed, 0 failed, 0 skipped, 0 TODO |
+| #151 / `46732213246` | `7a19f9c0` | 89 passed, 0 failed, 0 skipped, 0 TODO                      |
 
 These are GitHub Actions runs, not tests executed locally. They do not prove browser/device usability.
 
@@ -296,12 +296,12 @@ The new game-action bank is integrated in the canonical app:
 GitHub Actions QA baseline **run #93**, ID `46687387310`, on commit `af3b46a614ac9ac678dbfa15b7cc59f897268c35`:
 
 | Measure | Result |
-| --- | ---: |
-| Total | 82 |
-| Passed | 82 |
-| Failed | 0 |
-| TODO | 0 |
-| Skipped | 0 |
+| ------- | -----: |
+| Total   |     82 |
+| Passed  |     82 |
+| Failed  |      0 |
+| TODO    |      0 |
+| Skipped |      0 |
 
 Command executed by the workflow: `node --test tests/*.test.mjs`, Node.js 22.
 

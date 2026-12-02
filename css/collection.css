@@ -97,7 +97,7 @@
   background: transparent;
 }
 
-.museum-intro>span,
+.museum-intro > span,
 .museum-section-heading {
   margin: 18px 0 8px;
   color: var(--jhk-text-muted);
@@ -166,7 +166,7 @@
 }
 
 .museum-toolbar label,
-.museum-create-shelf>label {
+.museum-create-shelf > label {
   display: grid;
   gap: 5px;
   color: var(--jhk-text-muted);
@@ -230,7 +230,7 @@
 .museum-object-stamp {
   color: var(--jhk-text-muted);
   font: 8px/1.3 var(--jhk-font-label);
-  letter-spacing: .1em;
+  letter-spacing: 0.1em;
 }
 
 .museum-create-shelf {
@@ -240,7 +240,7 @@
   border-bottom: 1px solid var(--jhk-color-gray-255-a-1500);
 }
 
-.museum-create-shelf>div {
+.museum-create-shelf > div {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 6px;
@@ -279,7 +279,7 @@
   border-bottom: 1px solid var(--jhk-line-soft);
 }
 
-.museum-shelf header>div {
+.museum-shelf header > div {
   display: grid;
   gap: 5px;
 }
@@ -344,7 +344,7 @@
   color: var(--jhk-text-soft);
   font-size: 11px;
   font-weight: 400;
-  letter-spacing: .12em;
+  letter-spacing: 0.12em;
 }
 
 .museum-care-section p,
@@ -384,7 +384,7 @@
   min-width: 0;
   color: var(--jhk-text-muted);
   font: 8px/1.4 var(--jhk-font-mono);
-  letter-spacing: .08em;
+  letter-spacing: 0.08em;
 }
 
 .museum-shelf-picker select {
@@ -418,7 +418,7 @@
 .museum-shelf-guide strong {
   color: var(--jhk-text);
   font: 9px/1.4 var(--jhk-font-mono);
-  letter-spacing: .08em;
+  letter-spacing: 0.08em;
 }
 
 .museum-shelf-guide p {
@@ -431,7 +431,7 @@
   margin-top: 14px;
 }
 
-@media(max-width:560px) {
+@media (max-width: 560px) {
   .museum-tabs {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -455,7 +455,7 @@
     grid-column: 1 / -1;
   }
 
-  .museum-create-shelf>div {
+  .museum-create-shelf > div {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -489,7 +489,7 @@
   background: var(--jhk-panel);
 }
 
-.museum-trail-preview>div {
+.museum-trail-preview > div {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -497,13 +497,13 @@
   flex-wrap: wrap;
 }
 
-.museum-trail-preview>div span {
+.museum-trail-preview > div span {
   color: var(--jhk-text-soft);
   font-size: 9px;
-  letter-spacing: .1em;
+  letter-spacing: 0.1em;
 }
 
-.museum-trail-preview>div strong {
+.museum-trail-preview > div strong {
   color: var(--jhk-text-muted);
   font-size: 8px;
   font-weight: 400;

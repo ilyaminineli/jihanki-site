@@ -45,19 +45,19 @@ The loop starts after the original document's first pointer gesture. This is the
 
 The physical selectors retain their archive meanings in both ordinary archive mode and game mode. Their activation is a machine operation; they are not relabelled as a second game-control bank.
 
-| Existing physical control | Actual identity | Current sound behaviour | Meaning in game mode |
-| --- | --- | --- | --- |
-| Selector 1 | `#video` — VIDEO / `video` | One `button` cue on explicit activation; enters `browsing` | Opens the canonical video archive in the same CRT |
-| Selector 2 | `#photo` — PHOTO / `photo` | Same one `button` cue | Opens the canonical photo archive; `photo-02` exposes FOLLOW RETURN TRACE |
-| Selector 3 | `#note` — UTAU / `utau` | Same one `button` cue | Opens the UTAU archive |
-| Selector 4 | `#yokai` — DOCS / `text` | Same one `button` cue | Opens the documents/text archive |
-| Selector 5 | `#music` — MUSIC / `music` | Same one `button` cue | Opens the music archive |
-| Selector 6 | `#sound` — SOUND / `sound` | Same one `button` cue | Opens the sound archive/listening material |
-| Selector 7 | `#text` — NOTES / `text-index` | Same one `button` cue | Opens canonical Notes; the game Field Notebook remains separate |
-| Selector 8 | `#other` — PERF / `performance` | Same one `button` cue | Opens the performance archive |
-| COIN | `#coin-button` | `coinDrop` only after the original `INSERT_CREDIT` transition is accepted; then `dispensing` for 850 ms | Still inserts archive credit. It is not game currency or a quest shortcut |
-| HOME | `#home-button` | One `home` cue after an accepted mode exit, then `idle` | In game mode, HOME delegates to `JIHANKI_MACHINE.exitGameMode()`; the original machine renders normal JIHANKI home and the game save is preserved. Rejected exits do not sound |
-| MEMORY / PICK UP | `#memory-button` | Archive mode: existing button cue and archive dispense path | Forecourt: button cue, then Carbon Slip pickup sequence on first accepted collection. Return Channel: button cue and opens Pocket. Already-held Carbon Slip: button cue only |
+| Existing physical control | Actual identity                 | Current sound behaviour                                                                                 | Meaning in game mode                                                                                                                                                           |
+| ------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Selector 1                | `#video` — VIDEO / `video`      | One `button` cue on explicit activation; enters `browsing`                                              | Opens the canonical video archive in the same CRT                                                                                                                              |
+| Selector 2                | `#photo` — PHOTO / `photo`      | Same one `button` cue                                                                                   | Opens the canonical photo archive; `photo-02` exposes FOLLOW RETURN TRACE                                                                                                      |
+| Selector 3                | `#note` — UTAU / `utau`         | Same one `button` cue                                                                                   | Opens the UTAU archive                                                                                                                                                         |
+| Selector 4                | `#yokai` — DOCS / `text`        | Same one `button` cue                                                                                   | Opens the documents/text archive                                                                                                                                               |
+| Selector 5                | `#music` — MUSIC / `music`      | Same one `button` cue                                                                                   | Opens the music archive                                                                                                                                                        |
+| Selector 6                | `#sound` — SOUND / `sound`      | Same one `button` cue                                                                                   | Opens the sound archive/listening material                                                                                                                                     |
+| Selector 7                | `#text` — NOTES / `text-index`  | Same one `button` cue                                                                                   | Opens canonical Notes; the game Field Notebook remains separate                                                                                                                |
+| Selector 8                | `#other` — PERF / `performance` | Same one `button` cue                                                                                   | Opens the performance archive                                                                                                                                                  |
+| COIN                      | `#coin-button`                  | `coinDrop` only after the original `INSERT_CREDIT` transition is accepted; then `dispensing` for 850 ms | Still inserts archive credit. It is not game currency or a quest shortcut                                                                                                      |
+| HOME                      | `#home-button`                  | One `home` cue after an accepted mode exit, then `idle`                                                 | In game mode, HOME delegates to `JIHANKI_MACHINE.exitGameMode()`; the original machine renders normal JIHANKI home and the game save is preserved. Rejected exits do not sound |
+| MEMORY / PICK UP          | `#memory-button`                | Archive mode: existing button cue and archive dispense path                                             | Forecourt: button cue, then Carbon Slip pickup sequence on first accepted collection. Return Channel: button cue and opens Pocket. Already-held Carbon Slip: button cue only   |
 
 All eight selectors are handled by the original `js/machine.js` click handler. Their categories do not change in game mode. BACK TO TRACE restores the active game scene after temporary archive browsing.
 
@@ -89,18 +89,18 @@ The game-mode HOME and Escape handlers use the host's `exitGameModeFromHost(sour
 
 ## 4. Scene and panel profiles
 
-| In-machine display state | Existing profile | Source-level behaviour |
-| --- | --- | --- |
-| Cabinet Forecourt | `idle` | Stable cabinet/Forecourt state |
-| Return Channel (`machine-interior`) | `service` | Existing quieter internal/service profile |
-| Game Pocket | `collection` | Panel state inside the CRT |
-| Game Field Notebook | `collection` | Panel state inside the CRT |
-| Game Save / Status | `collection` | Panel state inside the CRT |
-| Archive categories and maps | `browsing` | Existing archive handler |
-| Archive record viewer | `reading` | Existing record viewer |
-| Accepted archive coin | transient `dispensing` | Existing machine transaction |
-| Successful archive dispense | existing dispense sequence | Existing archive transaction |
-| Maintenance | `service` | Existing maintenance/service interface |
+| In-machine display state            | Existing profile           | Source-level behaviour                    |
+| ----------------------------------- | -------------------------- | ----------------------------------------- |
+| Cabinet Forecourt                   | `idle`                     | Stable cabinet/Forecourt state            |
+| Return Channel (`machine-interior`) | `service`                  | Existing quieter internal/service profile |
+| Game Pocket                         | `collection`               | Panel state inside the CRT                |
+| Game Field Notebook                 | `collection`               | Panel state inside the CRT                |
+| Game Save / Status                  | `collection`               | Panel state inside the CRT                |
+| Archive categories and maps         | `browsing`                 | Existing archive handler                  |
+| Archive record viewer               | `reading`                  | Existing record viewer                    |
+| Accepted archive coin               | transient `dispensing`     | Existing machine transaction              |
+| Successful archive dispense         | existing dispense sequence | Existing archive transaction              |
+| Maintenance                         | `service`                  | Existing maintenance/service interface    |
 
 The host sets profiles from `renderGame(panel)`. No extra interior ambience, entry sting, random event or game-only loop is introduced. The optional `anomaly` profile remains reserved for an explicit authored state; it is not used as continuous horror ambience.
 
@@ -121,13 +121,13 @@ Therefore, I used `css/layout/jihanki_layout.css` as a geometry reference, not a
 
 The current soundscape references stable archive IDs. The IDs and their media paths were checked against `data/archive.js` and `data/media-manifest.json` on the inspected branch.
 
-| Archive ID | Source media | Runtime use |
-| --- | --- | --- |
-| `jihanki-sfx-coin-drop` | `media/sound/jihanki-sfx/additional/coin_drop.opus` | Accepted archive credit only |
-| `jihanki-sfx-obtain-ticket` | `media/sound/jihanki-sfx/additional/obtain_ticket.opus` | First cue in a successful archive dispense sequence |
-| `jihanki-sfx-take-off` | `media/sound/jihanki-sfx/additional/take_off.opus` | Game Carbon Slip pickup and archive dispense |
-| `jihanki-sfx-pickup-close` | `media/sound/jihanki-sfx/additional/pickup_close.opus` | Follows `takeOff` in the two relevant pickup sequences |
-| `eli-texture-road-crickets` | `media/sound/eli/textures/road_crickets.opus` | Optional field-listening candidate; disabled |
+| Archive ID                  | Source media                                            | Runtime use                                            |
+| --------------------------- | ------------------------------------------------------- | ------------------------------------------------------ |
+| `jihanki-sfx-coin-drop`     | `media/sound/jihanki-sfx/additional/coin_drop.opus`     | Accepted archive credit only                           |
+| `jihanki-sfx-obtain-ticket` | `media/sound/jihanki-sfx/additional/obtain_ticket.opus` | First cue in a successful archive dispense sequence    |
+| `jihanki-sfx-take-off`      | `media/sound/jihanki-sfx/additional/take_off.opus`      | Game Carbon Slip pickup and archive dispense           |
+| `jihanki-sfx-pickup-close`  | `media/sound/jihanki-sfx/additional/pickup_close.opus`  | Follows `takeOff` in the two relevant pickup sequences |
+| `eli-texture-road-crickets` | `media/sound/eli/textures/road_crickets.opus`           | Optional field-listening candidate; disabled           |
 
 The selected machine-cue records are attributed to Eli. No participant voice recording is used by the current slice. This handoff does not claim a separate broader redistribution licence. No source recording was edited, renamed, duplicated or overwritten.
 
@@ -210,16 +210,19 @@ JavaScript syntax, game-world/state tests and interface hierarchy/shell geometry
 ### Subsequent integrated validation after the Design link corrections
 
 The two unresolved relative links were corrected outside Sound ownership:
+
 - `docs/design/research/LIMINAL_ART_GAME_REFERENCE_STUDY.md:279` was corrected in Design commit `fb3501cb14d214773098e763d9d17eb9d3495e73`.
 - `docs/design/templates/ART_GAME_MECHANIC_DESIGN_TEMPLATE.md:71` was corrected in Design commit `f7ef9ce3a97c2fed348abc281aa59f64fba26a54`.
 
 The corrected integrated branch passed archive/reference validation:
+
 - Archive run **#1399 / ID `46734631028`** on `b718559b9e488c05a62a8d7c89d9cee50fb48085`: success; integrity check passed.
 - Archive run **#1400 / ID `46734851757`** on `c2aff9657c5b936ab5e4fb831a797c9c2b5a20e7`: success.
 - Archive run **#1401 / ID `46735026018`** on `c8ffa92f0d656bf4f0e39fe879899d092bfb373e`: success; integrity check passed.
 - Archive run **#1402 / ID `46735153953`** on `efb25cc8eced7edc07785683fa48e8602943eea0`: success.
 
 QA baseline results on subsequent snapshots:
+
 - Run **#160 / ID `46734851892`** on `c2aff965`: 89 passed, 0 failed, 0 skipped, 0 TODO.
 - Run **#161 / ID `46735025983`** on `c8ffa92`: 89 passed, 0 failed, 0 skipped, 0 TODO.
 - Run **#163 / ID `46735188941`** on `c5389ad819eae4f033babe63f7dbc0a924e17557`: 89 passed, 0 failed, 0 skipped, 0 TODO.
@@ -227,7 +230,6 @@ QA baseline results on subsequent snapshots:
 The source diff since Sound's evidence refresh commit `a070433ed30fe1fe15f87c7e4b5f48e8be8221dd` contains Design and Systems handoff updates, the two Design link corrections, a Systems test-title clarification, and an update to the owner-correction evidence ledger. It does not change the Sound map, shared audio runtime, game host or Systems event implementation. These runs provide automated repository evidence only; they do not prove browser playback, audible mix or physical-device mute behaviour.
 
 Archive run **#1403 / ID `46735188964`** for `c5389ad` and run **#1404 / ID `46735337992`** for `f70d18b` were still in progress when checked. QA run **#164 / ID `46735338004`** was queued for `f70d18b`. Do not represent these current-HEAD checks as passed until completed.
-
 
 ### Current locked-branch audit — 2 December 2026
 
@@ -252,8 +254,6 @@ The cue mapping remains aligned with the source. The existing profile levels cor
 The source review also confirms a mute limitation: `toggleMute()` mutes the ambient loop and blocks new cue creation, but `sfx()` and `eventCue()` do not retain their active one-shot `Audio` handles. `eventSequence()` checks mute before each next clip; the active clip is not cancelled. If the user unmutes before that clip ends, the next sequence item may still start. The map's current-limitations description is being clarified to match this actual control flow. The Web-owned runtime follow-up remains a recommendation, not an implemented fix: track and stop active one-shots and invalidate the remaining sequence on shared mute, while preserving the existing API and preference.
 
 The Work Board and Feature Registry remain Coordinator-owned. Their current text still says the focused host call-count test is pending, despite the green exact-HEAD QA run #189; the Work Board also carries stale QA-003 handoff-refresh text. Sound did not edit either file. JH-SND-001 correctly remains `owner-test-needed` because audible playback and mute behaviour still require browser/device audition.
-
-
 
 The latest remote `game-design` HEAD inspected for this Sound refresh is `18b4505d1a7827d877b76fb4380a4a60fa49dfe2`. Since the preceding Sound audit, QA repaired and covered the host call-count test, QA refreshed its report/playtest guide/handoff, Web refreshed its handoff, and Game Design refreshed its own design document/handoff. Those changes did not alter Sound-owned files, the shared audio runtime, the game host or the sound-map data. Current audited source blobs remain:
 
@@ -308,7 +308,6 @@ No local checkout, `git status` or local Node command was available in this role
 This Sound continuation updates three Sound-owned files: the `data/game-soundscape.json` accessibility limitation text now describes the observed active-one-shot and event-sequence mute behaviour precisely; this design document records the current branch/QA evidence and owner handoff; the persistent Sound Designer handoff is refreshed. Cue IDs, event names, source archive IDs, provenance, profile assignments and runtime bindings are unchanged.
 
 No `js/audio.js`, machine/host, engine, Game Designer, Web Developer, Systems, QA, archive, CSS or service-worker files were edited. No other agent-owned files were changed. No merge or deployment was performed.
-
 
 ## 11. Owner-correction and task tracking
 

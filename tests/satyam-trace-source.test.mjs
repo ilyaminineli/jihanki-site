@@ -12,17 +12,26 @@ test("the Satyam 1 trace uses existing, source-backed archive records and media"
   await harness.load("js/relationships.js");
 
   const archive = harness.window.JIHANKI_ARCHIVE;
-  const byId = new Map(archive.map(record => [record.id, record]));
+  const byId = new Map(archive.map((record) => [record.id, record]));
   const earlier = byId.get("photo-127");
   const visit = byId.get("daily-2026-08-03");
   const present = byId.get("photo-173");
 
-  assert.ok(earlier, "earlier Satyam 1 photograph must retain its catalogue ID");
+  assert.ok(
+    earlier,
+    "earlier Satyam 1 photograph must retain its catalogue ID",
+  );
   assert.ok(visit, "3 August visit chapter must retain its catalogue ID");
-  assert.ok(present, "present-day Satyam 1 photograph must retain its catalogue ID");
+  assert.ok(
+    present,
+    "present-day Satyam 1 photograph must retain its catalogue ID",
+  );
 
   assert.equal(earlier.type, "image");
-  assert.equal(earlier.file, "media/photo/photos_from_japan/taki_photos (47).png");
+  assert.equal(
+    earlier.file,
+    "media/photo/photos_from_japan/taki_photos (47).png",
+  );
   assert.match(earlier.description, /earlier ridge\/lookout photograph/i);
 
   assert.equal(visit.type, "text");
@@ -30,36 +39,60 @@ test("the Satyam 1 trace uses existing, source-backed archive records and media"
   assert.equal(visit.date, "2026-08-03");
 
   assert.equal(present.type, "image");
-  assert.equal(present.file, "media/photo/photos_from_japan/addition_4/addition_4 (1).jpg");
+  assert.equal(
+    present.file,
+    "media/photo/photos_from_japan/addition_4/addition_4 (1).jpg",
+  );
   assert.match(present.description, /present-day grassy clearing/i);
-  assert.match(present.description, /does not show the former Satyam No\. 7 sarin-production plant/i);
+  assert.match(
+    present.description,
+    /does not show the former Satyam No\. 7 sarin-production plant/i,
+  );
 
   const documents = JSON.parse(await readFile(documentsUrl, "utf8"));
-  const chapter = documents.documents.find(document => document.id === visit.documentId);
-  assert.ok(chapter, "the visit record must resolve to its canonical structured document");
-  assert.equal(chapter.status, "source-derived");
-  assert.ok(Array.isArray(chapter.sourceProvenance) && chapter.sourceProvenance.length > 0);
-  assert.ok(chapter.sourceProvenance.some(entry => entry.migrationStatus === "migrated-to-json; source-file-removed"));
-
-  const visitSection = chapter.sections.find(section =>
-    section.id === "koba-san-drives-us-to-satyam-1-the-former-kamikuishiki-com"
+  const chapter = documents.documents.find(
+    (document) => document.id === visit.documentId,
   );
-  assert.ok(visitSection, "the chapter must preserve the Koba-san visit account");
+  assert.ok(
+    chapter,
+    "the visit record must resolve to its canonical structured document",
+  );
+  assert.equal(chapter.status, "source-derived");
+  assert.ok(
+    Array.isArray(chapter.sourceProvenance) &&
+      chapter.sourceProvenance.length > 0,
+  );
+  assert.ok(
+    chapter.sourceProvenance.some(
+      (entry) =>
+        entry.migrationStatus === "migrated-to-json; source-file-removed",
+    ),
+  );
+
+  const visitSection = chapter.sections.find(
+    (section) =>
+      section.id ===
+      "koba-san-drives-us-to-satyam-1-the-former-kamikuishiki-com",
+  );
+  assert.ok(
+    visitSection,
+    "the chapter must preserve the Koba-san visit account",
+  );
   const sourceText = visitSection.blocks
-    .filter(block => block.type === "paragraph")
-    .map(block => block.text)
+    .filter((block) => block.type === "paragraph")
+    .map((block) => block.text)
     .join("\n");
   assert.match(sourceText, /Koba-san drove us to an interesting place/i);
   assert.match(sourceText, /Satyam No\. 7 is separate from the Satyam 1 site/i);
 
   const imageSources = visitSection.blocks
-    .filter(block => block.type === "image")
-    .map(block => block.src);
+    .filter((block) => block.type === "image")
+    .map((block) => block.src);
   assert.ok(imageSources.includes(earlier.file));
   assert.ok(imageSources.includes(present.file));
 
   const manifest = JSON.parse(await readFile(manifestUrl, "utf8"));
-  const manifestPaths = new Set(manifest.files.map(entry => entry.path));
+  const manifestPaths = new Set(manifest.files.map((entry) => entry.path));
   assert.ok(manifestPaths.has(earlier.file));
   assert.ok(manifestPaths.has(present.file));
 });
@@ -74,8 +107,8 @@ test("the optional Satyam 1 trace completes only after all three stable records 
       addFieldPass(definition) {
         awarded.push(definition);
         return { created: true };
-      }
-    }
+      },
+    },
   };
   const harness = createBrowserHarness({ window });
 
@@ -84,14 +117,21 @@ test("the optional Satyam 1 trace completes only after all three stable records 
   await harness.load("js/memory-traces.js");
 
   const trace = harness.window.JIHANKI_MEMORY_TRACES;
-  assert.ok(trace, "the curated trace must initialise when its source links exist");
+  assert.ok(
+    trace,
+    "the curated trace must initialise when its source links exist",
+  );
   assert.equal(trace.traceId, "satyam-1-then-visit-now");
-  assert.equal(trace.check(), false, "an incomplete visit trail must not award the trace");
+  assert.equal(
+    trace.check(),
+    false,
+    "an incomplete visit trail must not award the trace",
+  );
 
   visited.push(
     { id: "photo-127" },
     { id: "daily-2026-08-03" },
-    { id: "photo-173" }
+    { id: "photo-173" },
   );
 
   assert.equal(trace.check(), true);
@@ -109,7 +149,8 @@ test("the Satyam 1 trace keeps its authored relationship edges", async () => {
   await harness.load("js/relationships.js");
 
   const definitions = harness.window.JIHANKI_RELATIONSHIPS.linkDefinitions;
-  const hasLink = (from, to) => (definitions[from] || []).some(link => link.id === to);
+  const hasLink = (from, to) =>
+    (definitions[from] || []).some((link) => link.id === to);
 
   assert.equal(hasLink("photo-127", "daily-2026-08-03"), true);
   assert.equal(hasLink("daily-2026-08-03", "photo-127"), true);

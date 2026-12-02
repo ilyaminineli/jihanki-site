@@ -59,9 +59,9 @@ The one shared JIHANKI_AUDIO owner is retained. Web stops/rewinds active one-sho
 
 Both remote workflows passed on exact tested source HEAD d87f4330fd7361086179f2b9130b72b1ad441bad:
 
-| Check | Run | Result |
-|---|---:|---|
-| QA baseline | #228 / 46753989740 | **94 tests, 94 passed, 0 failed, 0 skipped, 0 TODO.** Node.js 22; node --test tests/*.test.mjs. |
+| Check                       |                 Run | Result                                                                                                                                                                               |
+| --------------------------- | ------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| QA baseline                 |  #228 / 46753989740 | **94 tests, 94 passed, 0 failed, 0 skipped, 0 TODO.** Node.js 22; node --test tests/*.test.mjs.                                                                                      |
 | Archive/reference validator | #1471 / 46753989889 | **All stages passed.** Game validation: 2 scenes, 2 objects, 1 quest; focused game tests 14/14; interface validation; 361 runtime archive records; current 341-asset media manifest. |
 
 These are remote Actions and source/VM-harness results, not local commands. No real-browser screenshot/session, representative desktop/mobile viewport, touch device, keyboard/focus traversal, screen-reader, visual contrast, audible playback/mute audition or unfamiliar-player 5–10-minute session was performed by Game Design.
@@ -107,6 +107,7 @@ The registered Work Board status remains JH-DES-001 in-review and JH-DES-002 blo
 ### Branch synchronization and concurrent changes preserved
 
 Since Game Designer commit `18b4505d1a7827d877b76fb4380a4a60fa49dfe2`, the branch added two Sound-owned documentation commits. The current HEAD `8a0089b` is two commits ahead of that design commit; the compare lists only:
+
 - `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md`
 - `docs/agents/handoffs/sound-designer.md`
 
@@ -278,13 +279,13 @@ After `d9d6b142`, the shared branch added only role handoff / owner-ledger docum
 
 The mandatory index and complete relevant brief **JH-UI-001 — Machine Mode, HOME Lifecycle and CRT Integration** were reviewed. Its latest per-item ledger remains:
 
-| Correction | Status | Outstanding acceptance |
-|---|---|---|
-| C1 — HOME lifecycle | **IN_PROGRESS** | Real-browser HOME/Escape, transaction/maintenance rejection, save preservation and re-entry checks |
-| C2 — Round-control pictograms | **IN_PROGRESS** | Real-browser icon clarity, native focus, keyboard, touch-target and screen-reader checks |
-| C3 — CRT visual parity | **IN_PROGRESS** | Native-CRT contrast/readability and representative desktop/mobile evidence |
+| Correction                                | Status          | Outstanding acceptance                                                                                                         |
+| ----------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| C1 — HOME lifecycle                       | **IN_PROGRESS** | Real-browser HOME/Escape, transaction/maintenance rejection, save preservation and re-entry checks                             |
+| C2 — Round-control pictograms             | **IN_PROGRESS** | Real-browser icon clarity, native focus, keyboard, touch-target and screen-reader checks                                       |
+| C3 — CRT visual parity                    | **IN_PROGRESS** | Native-CRT contrast/readability and representative desktop/mobile evidence                                                     |
 | C4 — Compact CRT and machine-window reuse | **IN_PROGRESS** | Compact CRT source exists; public machine-owned dialog adapter, close/return/focus contract and browser/device evidence remain |
-| C5 — Integrated acceptance | **BLOCKED** | Depends on C1–C4 and recorded integrated browser/device evidence |
+| C5 — Integrated acceptance                | **BLOCKED**     | Depends on C1–C4 and recorded integrated browser/device evidence                                                               |
 
 No correction is SOLVED by this Game Designer update. The successful automated runs prove the source/test and archive validation scopes only.
 
@@ -324,7 +325,6 @@ No suggestion above is implemented or scheduled by this handoff.
 
 **Final recommendation:** Game Design is **READY WITH KNOWN LIMITATIONS** for independent manual owner playtest. Both known documentation-link failures are fixed and the later CI confirms the runtime/test snapshot passes 89/89 plus archive/reference/media validation. The overall Cabinet Forecourt application remains **NOT YET ACCEPTED** until the owner has completed the manual browser/device playtest and the outstanding correction/decision gates are resolved.
 
-
 ---
 
 ## 0.3 Final integration round — design stabilization and owner playtest preparation (1 December 2026)
@@ -361,13 +361,13 @@ These checks were performed by remote source inspection and cross-reference, not
 
 The mandatory index and the full relevant brief JH-UI-001 — Machine Mode, HOME Lifecycle and CRT Integration were reviewed again. The per-item ledger in the original brief remains authoritative:
 
-| Item | Current status | Designer interpretation |
-| --- | --- | --- |
-| C1 — HOME lifecycle | IN_PROGRESS | Authored HOME wording is aligned; machine-host/browser re-entry acceptance remains outstanding. |
-| C2 — Round-control pictograms | IN_PROGRESS | The design mapping remains the existing eight-control bank and its scene-specific actions; Web source and QA source assertions exist, but browser visual/focus/keyboard/touch acceptance remains outstanding. |
-| C3 — CRT visual parity | IN_PROGRESS | Source uses existing monochrome tokens; contrast and side-by-side browser evidence remain outstanding. |
-| C4 — Compact CRT and module reuse | IN_PROGRESS | Compact in-CRT disclosures exist. The machine-owned public dialog adapter, including close/return/focus contract, is still not exposed; no second modal or direct private #artifact manipulation is approved. |
-| C5 — Integrated acceptance | BLOCKED | Depends on C1–C4 and exact-head browser/device evidence. |
+| Item                              | Current status | Designer interpretation                                                                                                                                                                                       |
+| --------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C1 — HOME lifecycle               | IN_PROGRESS    | Authored HOME wording is aligned; machine-host/browser re-entry acceptance remains outstanding.                                                                                                               |
+| C2 — Round-control pictograms     | IN_PROGRESS    | The design mapping remains the existing eight-control bank and its scene-specific actions; Web source and QA source assertions exist, but browser visual/focus/keyboard/touch acceptance remains outstanding. |
+| C3 — CRT visual parity            | IN_PROGRESS    | Source uses existing monochrome tokens; contrast and side-by-side browser evidence remain outstanding.                                                                                                        |
+| C4 — Compact CRT and module reuse | IN_PROGRESS    | Compact in-CRT disclosures exist. The machine-owned public dialog adapter, including close/return/focus contract, is still not exposed; no second modal or direct private #artifact manipulation is approved. |
+| C5 — Integrated acceptance        | BLOCKED        | Depends on C1–C4 and exact-head browser/device evidence.                                                                                                                                                      |
 
 No correction item is marked SOLVED by this role. In particular, corrected authored wording does not by itself solve the HOME lifecycle correction.
 
@@ -412,22 +412,25 @@ Owner should pay particular attention to HOME versus BACK TO TRACE, re-entry/sav
 **Latest shared branch HEAD inspected before this handoff update:** `7a19f9c0b005f15d8105bed8f918fdadaedf4575`. This HEAD includes the Game Designer correction/design updates, Web compact-panel host/CSS source, owner-ledger C4 status update, QA icon/accessible-name fixes, QA workflow trigger update, and Systems/Sound handoff updates. No other role's files were changed by Game Design.
 
 **Current Game Designer commits**
+
 - `8c3dabad01f7f0fad075491866eb590fe3d9054f` — changed only `data/game/world.json`: corrected both physical-HOME orientation strings while preserving all scene/hotspot/object/quest IDs and the three quest conditions.
 - `0a32f4a5d6da600dbaa3dd64c880f062dd45811d` — updated the design document's source-status paragraph for the authored-data correction.
 - `004b12613e0c4ca434ad518ff3afb8cbc4712796` — recorded Web's compact CRT source status and C4 placement boundary in the design document.
 - `d7f0b037935397710ddebd3bc246bcfb32a34fba` — aligned design-document C4 status with the owner-correction ledger (**IN_PROGRESS**).
 
 **C4 implementation boundary**
+
 - Web host commit `e1c622a3d6c5d1bfeb7c7a1332b13ccd083ad291` and CSS commit `80ea6391e1edec150fb6e8aa514395c7de10f6b9` provide compact CRT presentation: READ ORIENTATION disclosure; Pocket item descriptions under INSPECT OBJECT; two recent Notebook entries with collapsible earlier history and Field Impression composer; Save / Status scope and tools in disclosures; sticky return controls; and removal of the duplicate in-CRT panel action row.
 - The current machine API does **not** expose `openSystemPanel()`, which remains private inside `js/machine.js`. The Web handoff explicitly says not to toggle `#artifact` directly or implement a second modal. Long-form game panels therefore remain in the CRT for now.
 - JH-UI-001-C4 is **IN_PROGRESS** in the original correction ledger, not SOLVED. The next requirement is a machine-owned public dialog adapter/API with clear ownership, open/close behavior, prior game scene/panel context and focus restoration, followed by browser/device acceptance. Game Design has documented the content placement contract; it does not own the machine API.
 
 **Current CI evidence**
+
 - GitHub Actions run `46732213246`, branch HEAD `7a19f9c0b005f15d8105bed8f918fdadaedf4575`: **89 tests, 89 passed, 0 failed, 0 skipped, 0 TODO**. This run includes the refreshed QA report and is the latest completed QA baseline inspected for this handoff.
 - Archive/reference integrity run `46732213201` on the same HEAD failed on two relative links outside the files changed in this Game Designer continuation:
   - `docs/design/research/LIMINAL_ART_GAME_REFERENCE_STUDY.md:279` → `../implementation/owner-correction-briefs/README.md` (target does not exist);
   - `docs/design/templates/ART_GAME_MECHANIC_DESIGN_TEMPLATE.md:71` → the same unresolved relative target.
-  Report these to the relevant document owner / Integration Coordinator rather than editing unrelated files here.
+    Report these to the relevant document owner / Integration Coordinator rather than editing unrelated files here.
 - This role did not execute a local test or validator command and did not perform real-browser/device/screen-reader/unfamiliar-player acceptance. The CI result is external repository evidence, not a claim of manual testing.
 
 **Tracking boundary:** the owner-correction ledger remains C1 **IN_PROGRESS**, C2 **IN_PROGRESS**, C3 **IN_PROGRESS**, C4 **IN_PROGRESS**, C5 **BLOCKED**. JH-DES-002 remains **BLOCKED** on JH-OWN-001 (owner implement/defer decision for Field Impression). Work Board and Feature Registry remain Integration Coordinator-owned and were not edited.
@@ -485,12 +488,14 @@ The eight original tall `.product` selectors remain VIDEO, PHOTO, UTAU, DOCS, MU
 ## 3. Authored world, quest and truth layers
 
 **Scenes**
+
 - `cabinet-forecourt` — stable cabinet/forecourt CRT state. The Carbon Slip waits behind the physical pickup shutter. The visitor can inspect the cabinet face, open the canonical documentary photograph, Listen to the Forecourt signal, wait, or enter the Return Channel through the seam.
 - `machine-interior` (Return Channel) — fictional internal machine space, not a separate app/page. The visitor can inspect the relay plate, Listen at the return pipe, optionally use the slip slot or cooling switch, compare three marks, wait, or return to Forecourt through the `channel-return` scene hotspot.
 
 **Optional quest:** `quest-three-marks`. Its three deterministic conditions are: collect `obj-carbon-slip` via the machine pickup action; inspect `relay-plate`; select Listen at `return-pipe`. The engine's `sound-heard` flag means the visitor selected the authored Listen action; it is not proof that audio was audible. The fictional reward is `obj-return-rubbing` plus a game-local discovery note. `slip-slot` and `cooling-switch` are optional interactions, not mandatory quest conditions.
 
 **Truth layers and storage**
+
 - `photo-02` is Documentary and must remain the canonical archive record/source.
 - Forecourt, Return Channel, Carbon Slip, Three Marks and Return-Channel Rubbing are Fictional game content.
 - Visitor Field Impression is Interpretive and stays in the game-local save.
@@ -501,6 +506,7 @@ There is no conventional RPG level/XP grind, combat, leaderboard or compulsory m
 ## 4. Physical game-action bank
 
 **DOM and source identity**
+
 - Container: `#game-action-buttons`.
 - Buttons: `#game-action-1` through `#game-action-8`.
 - Values: `data-game-control="button_1"` through `button_8`.
@@ -511,16 +517,16 @@ There is no conventional RPG level/XP grind, combat, leaderboard or compulsory m
 
 **Scene map (all actions reuse existing engine hotspot/panel paths):**
 
-| Button | Forecourt | Return Channel |
-| --- | --- | --- |
-| 1 | FACE → `cabinet-face` | RELAY → `relay-plate` |
-| 2 | PHOTO → `photo-two` | PIPE → `return-pipe` |
-| 3 | LISTEN → `forecourt-hum` | USE SLIP → `slip-slot` |
-| 4 | SEAM → `service-seam` | COOLING → `cooling-switch` |
-| 5 | WAIT → `forecourt-wait` | COMPARE → `three-cut-marks` |
-| 6 | STATUS panel | WAIT → `channel-wait` |
-| 7 | POCKET panel | POCKET panel |
-| 8 | FIELD NOTEBOOK panel | FIELD NOTEBOOK panel |
+| Button | Forecourt                | Return Channel              |
+| ------ | ------------------------ | --------------------------- |
+| 1      | FACE → `cabinet-face`    | RELAY → `relay-plate`       |
+| 2      | PHOTO → `photo-two`      | PIPE → `return-pipe`        |
+| 3      | LISTEN → `forecourt-hum` | USE SLIP → `slip-slot`      |
+| 4      | SEAM → `service-seam`    | COOLING → `cooling-switch`  |
+| 5      | WAIT → `forecourt-wait`  | COMPARE → `three-cut-marks` |
+| 6      | STATUS panel             | WAIT → `channel-wait`       |
+| 7      | POCKET panel             | POCKET panel                |
+| 8      | FIELD NOTEBOOK panel     | FIELD NOTEBOOK panel        |
 
 The host shows/enables the bank only when the engine exists, game mode is active, a supported game CRT view is displayed, the scene mapping exists, maintenance is inactive and the canonical artifact dialog is closed. Outside those conditions the bank is hidden, `aria-hidden`, and its buttons disabled.
 
@@ -548,15 +554,16 @@ The live host renders a required **LEAVE A FIELD IMPRESSION** text area inside t
 
 ## 7. Owner-correction status and dependencies
 
-| JH-UI-001 item | Current status | Evidence / remaining acceptance |
-| --- | --- | --- |
-| C1 HOME lifecycle | **IN_PROGRESS** | Machine-owned exit/save-preservation source and assertions exist; real browser/device verification pending. |
-| C2 round-control pictograms | **IN_PROGRESS** | 13 SVG glyph templates, 16 scene action names and eight transparent icon slots in source; QA icon assertions and browser/device checks pending. |
-| C3 CRT visual parity | **IN_PROGRESS** | Web commit `40d7bf5ec605da61ba87a2446ea39075ca697893` replaced 68 literal colours with existing JIHANKI monochrome tokens; contrast review and screenshots pending. |
+| JH-UI-001 item              | Current status  | Evidence / remaining acceptance                                                                                                                                                                        |
+| --------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| C1 HOME lifecycle           | **IN_PROGRESS** | Machine-owned exit/save-preservation source and assertions exist; real browser/device verification pending.                                                                                            |
+| C2 round-control pictograms | **IN_PROGRESS** | 13 SVG glyph templates, 16 scene action names and eight transparent icon slots in source; QA icon assertions and browser/device checks pending.                                                        |
+| C3 CRT visual parity        | **IN_PROGRESS** | Web commit `40d7bf5ec605da61ba87a2446ea39075ca697893` replaced 68 literal colours with existing JIHANKI monochrome tokens; contrast review and screenshots pending.                                    |
 | C4 compact CRT/module reuse | **IN_PROGRESS** | Web host/CSS now provide compact CRT and disclosure-based content; existing `#artifact` / `openSystemPanel()` reuse is blocked on a machine-owned public dialog adapter and browser/device acceptance. |
-| C5 integrated acceptance | **BLOCKED** | Depends on C1–C4 and exact-head desktop/mobile regression evidence. |
+| C5 integrated acceptance    | **BLOCKED**     | Depends on C1–C4 and exact-head desktop/mobile regression evidence.                                                                                                                                    |
 
 **Required handoffs**
+
 - **Web Developer / machine owner:** compact CRT source is present, but the public dialog adapter is not. Coordinate a machine-owned API for any long-form `#artifact` content with close/return/focus context; do not toggle `#artifact` directly or create a second modal.
 - **Systems Engineer:** the stale Forecourt/Return Channel HOME descriptions in `data/game/world.json` were corrected by Game Design commit `8c3dabad01f7f0fad075491866eb590fe3d9054f`; no Systems runtime edit is requested for those authored strings. The Systems handoff should still record the `recordImpression()` API, save/read-only/session-only behaviour and the unresolved JH-OWN-001 decision.
 - **QA Engineer:** the stale generic button-8 accessible-name assertion has been corrected and icon-only assertions have been added in QA-owned tests. Latest completed baseline run `46731862060` at `df5c6a35b26f0e47ac06ff33168a68c5785ab9cc` reports 89/89 passing. Continue real-browser desktop/mobile keyboard, touch, focus and icon-visibility acceptance; do not infer visual acceptance from source/automation.

@@ -36,12 +36,12 @@ This supersedes the earlier archive failures recorded in runs #1389–#1394. The
 
 ## 2. QA-owned changes in this continuation
 
-| Path | Current QA coverage |
-|---|---|
-| `tests/cabinet-host-interaction.test.mjs` | Verifies the eight icon-only controls in Forecourt and Return Channel: complete native accessible names and title text, decorative non-focusable SVGs, and no microtext. |
-| `tests/game-action-bank-handoff.test.mjs` | Verifies the labelled action-bank group, scene-specific controls, compact CRT previews and machine-dialog open/reject/matching-close/focus-return contract. It also verifies Save / Status re-render and replacement-opener focus after successful import/reset. |
-| `tests/soundscape-handoff.test.mjs` | Verifies Systems event vocabulary/map/engine events; executes production `performHotspot()` across accepted/rejected/flagged/unflagged/non-operate cases; and verifies shared-mute interruption of active `sfx`, event-cue and pickup-sequence audio, including no sequence resumption after unmute. |
-| `.github/workflows/qa-baseline.yml` | Watches `docs/**` and `css/crt-game.css` for both push and pull-request events, as well as existing runtime/test paths. |
+| Path                                      | Current QA coverage                                                                                                                                                                                                                                                                                  |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/cabinet-host-interaction.test.mjs` | Verifies the eight icon-only controls in Forecourt and Return Channel: complete native accessible names and title text, decorative non-focusable SVGs, and no microtext.                                                                                                                             |
+| `tests/game-action-bank-handoff.test.mjs` | Verifies the labelled action-bank group, scene-specific controls, compact CRT previews and machine-dialog open/reject/matching-close/focus-return contract. It also verifies Save / Status re-render and replacement-opener focus after successful import/reset.                                     |
+| `tests/soundscape-handoff.test.mjs`       | Verifies Systems event vocabulary/map/engine events; executes production `performHotspot()` across accepted/rejected/flagged/unflagged/non-operate cases; and verifies shared-mute interruption of active `sfx`, event-cue and pickup-sequence audio, including no sequence resumption after unmute. |
+| `.github/workflows/qa-baseline.yml`       | Watches `docs/**` and `css/crt-game.css` for both push and pull-request events, as well as existing runtime/test paths.                                                                                                                                                                              |
 
 Relevant QA commits:
 
@@ -59,8 +59,6 @@ Relevant QA commits:
 - `ed377496bd2819e12a5bb9f2c7fbc0ef81ec7069` — test active one-shot stop/rewind and pickup-sequence cancellation under shared mute.
 - `56344baffd03cc5f384cb2173b6a83eaaa8c2ccd` — assert Save / Status re-render and focus transfer after successful import/reset; included in QA #225–#230.
 - Earlier workflow docs-path correction: `005d6724c2e3d243a48192b6630d35d6ba3bc7c8`.
-
-
 
 ### JH-QA-003 — focused sound dispatch coverage (2 December 2026)
 
@@ -90,13 +88,13 @@ The current scene/panel layout uses a 78px stage and collapsed READ ORIENTATION 
 
 The owner-correction index and the full applicable **JH-UI-001 — Machine Mode, HOME Lifecycle and CRT Integration** brief were reviewed. Its original correction ledger remains authoritative; the latest recorded per-item states are:
 
-| Item | Status | QA interpretation |
-|---|---|---|
-| C1 — HOME lifecycle | IN_PROGRESS | Machine-owned HOME exit and automated assertions exist; browser/re-entry verification remains pending. |
-| C2 — Round-control pictograms | IN_PROGRESS | SVG and accessible-name source/test assertions exist; keyboard, touch, screen-reader and visual checks remain pending. |
-| C3 — CRT visual parity | IN_PROGRESS | Existing monochrome tokens are used; contrast and side-by-side browser checks remain pending. |
+| Item                              | Status      | QA interpretation                                                                                                                                                                                                                                                                             |
+| --------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C1 — HOME lifecycle               | IN_PROGRESS | Machine-owned HOME exit and automated assertions exist; browser/re-entry verification remains pending.                                                                                                                                                                                        |
+| C2 — Round-control pictograms     | IN_PROGRESS | SVG and accessible-name source/test assertions exist; keyboard, touch, screen-reader and visual checks remain pending.                                                                                                                                                                        |
+| C3 — CRT visual parity            | IN_PROGRESS | Existing monochrome tokens are used; contrast and side-by-side browser checks remain pending.                                                                                                                                                                                                 |
 | C4 — Compact CRT and module reuse | IN_PROGRESS | Public Systems dialog adapter and Web host adoption are implemented in source. QA #230 covers adapter open/reject/close/focus and Save / Status post-import/reset focus restoration. Desktop/mobile fit, long-form readability, live keyboard focus and screen-reader acceptance remain open. |
-| C5 — Integrated acceptance | BLOCKED | Depends on C1–C4 and recorded integrated browser/device evidence. |
+| C5 — Integrated acceptance        | BLOCKED     | Depends on C1–C4 and recorded integrated browser/device evidence.                                                                                                                                                                                                                             |
 
 No correction is marked SOLVED by QA. The original brief remains the sole resolution ledger; this report does not duplicate or override it.
 
@@ -190,16 +188,16 @@ The original eight tall `.product` selectors remain archive navigation. The smal
 
 The canonical app now contains eight native buttons, `#game-action-1` through `#game-action-8`, with `data-game-control="button_1"…`button_8`. They are styled in`css/game-action-buttons.css` and wired by the host adapter.
 
-| Button | Forecourt | Return Channel |
-| --- | --- | --- |
-| 1 | FACE — `cabinet-face` | RELAY — `relay-plate` |
-| 2 | PHOTO — `photo-two` / `photo-02` | PIPE — `return-pipe` |
-| 3 | LISTEN — `forecourt-hum` | USE SLIP — `slip-slot` (optional) |
-| 4 | SEAM — `service-seam` | COOLING — `cooling-switch` (optional) |
-| 5 | WAIT — `forecourt-wait` | COMPARE — `three-cut-marks` |
-| 6 | STATUS panel | WAIT — `channel-wait` |
-| 7 | POCKET panel | POCKET panel |
-| 8 | NOTEBOOK panel | NOTEBOOK panel |
+| Button | Forecourt                        | Return Channel                        |
+| ------ | -------------------------------- | ------------------------------------- |
+| 1      | FACE — `cabinet-face`            | RELAY — `relay-plate`                 |
+| 2      | PHOTO — `photo-two` / `photo-02` | PIPE — `return-pipe`                  |
+| 3      | LISTEN — `forecourt-hum`         | USE SLIP — `slip-slot` (optional)     |
+| 4      | SEAM — `service-seam`            | COOLING — `cooling-switch` (optional) |
+| 5      | WAIT — `forecourt-wait`          | COMPARE — `three-cut-marks`           |
+| 6      | STATUS panel                     | WAIT — `channel-wait`                 |
+| 7      | POCKET panel                     | POCKET panel                          |
+| 8      | NOTEBOOK panel                   | NOTEBOOK panel                        |
 
 The host updates the visible label and accessible name according to the active scene. The bank is hidden and controls disabled outside active game-mode CRT scenes, while maintenance is active, or while the archive artifact viewer is open. It dispatches through the existing engine hotspot/panel paths; it does not add quest conditions or create duplicate game rewards. The original archive selectors, COIN and MEMORY / PICK UP retain separate owners.
 
@@ -207,18 +205,18 @@ QA automated assertions cover the button IDs and data identities, both scene map
 
 ## 4. QA-owned deliverables
 
-| Path | Verification responsibility |
-| --- | --- |
-| `tests/cabinet-layout-reference.test.mjs` | Checks original cabinet geometry and the live game-action bank positions/sizes against the supplied measurement file and live styles. |
-| `tests/game-action-bank-handoff.test.mjs` | Checks eight actual buttons, scene/action mapping, DOM/CSS wiring, dynamic accessible labels, state guards, archive isolation and service-worker asset. |
-| `tests/machine-host-architecture.test.mjs` | Checks the single-app architecture, original cabinet/CRT, engine loading and machine control ownership. |
-| `tests/game-integration.test.mjs` and helper | Retain legacy game-state/save regression only; not treated as browser-render proof. |
-| `tests/soundscape-handoff.test.mjs` | Checks the shared-audio activation/configuration contract. |
-| `.github/workflows/qa-baseline.yml` | Runs for action-bank CSS, geometry, tests and relevant design/engine/sound contract changes. |
-| `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md` | Owner launch/reset, action-bank mapping, archive controls and browser/device playtest matrix. |
-| `docs/agents/reports/qa-engineer/previous-qa-handoff.md` | Cross-role QA handoff. |
-| `docs/agents/handoffs/qa-engineer.md` | Persistent QA role handoff. |
-| This file | Final QA evidence report. |
+| Path                                                     | Verification responsibility                                                                                                                             |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/cabinet-layout-reference.test.mjs`                | Checks original cabinet geometry and the live game-action bank positions/sizes against the supplied measurement file and live styles.                   |
+| `tests/game-action-bank-handoff.test.mjs`                | Checks eight actual buttons, scene/action mapping, DOM/CSS wiring, dynamic accessible labels, state guards, archive isolation and service-worker asset. |
+| `tests/machine-host-architecture.test.mjs`               | Checks the single-app architecture, original cabinet/CRT, engine loading and machine control ownership.                                                 |
+| `tests/game-integration.test.mjs` and helper             | Retain legacy game-state/save regression only; not treated as browser-render proof.                                                                     |
+| `tests/soundscape-handoff.test.mjs`                      | Checks the shared-audio activation/configuration contract.                                                                                              |
+| `.github/workflows/qa-baseline.yml`                      | Runs for action-bank CSS, geometry, tests and relevant design/engine/sound contract changes.                                                            |
+| `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`            | Owner launch/reset, action-bank mapping, archive controls and browser/device playtest matrix.                                                           |
+| `docs/agents/reports/qa-engineer/previous-qa-handoff.md` | Cross-role QA handoff.                                                                                                                                  |
+| `docs/agents/handoffs/qa-engineer.md`                    | Persistent QA role handoff.                                                                                                                             |
+| This file                                                | Final QA evidence report.                                                                                                                               |
 
 QA did not edit Web Developer runtime/CSS, Systems engine or save code, Game Designer world/quest data, Sound Designer configuration, archive data or shared machine files.
 
@@ -229,13 +227,13 @@ QA did not edit Web Developer runtime/CSS, Systems engine or save code, Game Des
 Run ID: `46687387310`  
 Commit: `af3b46a614ac9ac678dbfa15b7cc59f897268c35`
 
-| Measure | Count |
-| --- | ---: |
-| Total tests | 82 |
-| Passed | 82 |
-| Failed | 0 |
-| TODO | 0 |
-| Skipped | 0 |
+| Measure     | Count |
+| ----------- | ----: |
+| Total tests |    82 |
+| Passed      |    82 |
+| Failed      |     0 |
+| TODO        |     0 |
+| Skipped     |     0 |
 
 Workflow command: `node --test tests/*.test.mjs`, Node.js 22.
 
@@ -294,7 +292,6 @@ No real-browser screenshot/session, mobile/touch-device pass, screen-reader test
 - The previously disclosed two accidental QA-only commits on `main` remain owner-controlled; QA has not rewritten or reverted them.
 
 **QA conclusion:** the machine-host and new action-bank automated acceptance gates pass (82/82). QA contribution is **READY WITH KNOWN LIMITATIONS** for the project owner's independent browser test. This is not an overall game release approval.
-
 
 ## Owner-correction briefs — current owner decisions and verification
 

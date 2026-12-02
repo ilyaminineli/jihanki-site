@@ -92,30 +92,30 @@ The machine is the persistent host of all six. None is a separate product or man
 
 Every existing subsystem should have a clear role in the same game. New systems must reuse these owners instead of creating parallel versions.
 
-| Existing system | Role in the integrated art game | Required relationship |
-|---|---|---|
-| Physical cabinet and eight selectors | The persistent body and tactile access points of the world | Preserve geometry, selector labels, category IDs and machine-owned handlers |
-| CRT / screen-content | Immediate presentation surface for records, scenes, clues, maps, status and service views | Keep scenes concise; use the existing artifact window for deeper reading and expanded game interactions |
-| Artifact / machine window | Expanded reading and interaction surface for canonical records and game-owned long-form content | Reuse the machine-owned #artifact overlay and public dialog adapter; preserve the prior CRT scene and focus context; never create a second modal |
-| Memory Map | Geographic orientation and access to place-based encounters | Preserve real place anchors and precision; show visitor path separately from real-world route |
-| Archive categories | Physical and semantic entry points into source material | Categories remain useful during exploration; do not hide documentary content behind puzzles |
-| Search / discovery | Direct retrieval and relationship navigation | Search remains an accessible way into the world, not a failure to explore |
-| Relationships / Memory Archaeology | The authored connective tissue between records | Display the reason and epistemic status of each relationship |
-| Chronology | Temporal structure and sequence of events/works | Preserve actual dates, date precision and uncertainty |
-| Artifact / record viewer | Deep inspection of a canonical source record | Reuse the existing viewer; preserve return context and add BACK TO TRACE when appropriate |
-| My Collection / museum | Visitor's chosen shelf of archive records and personal curation | Keep distinct from game inventory; remain browser-local |
-| Game inventory / Pocket | Fictional or acquired objects used in investigations | Reference source records where relevant; never behave as archive stock |
-| Receipts | Machine-language traces of selections, acquisitions and discoveries | Link back to the source record and the visitor's path where relevant; do not imply a real shared transaction |
-| Events / visit trail | Visitor-local history and sequence of encounters | Distinguish viewed, deliberately followed, collected and completed |
-| Memory Traces | Curated, evidence-aware trails through existing records | Connect trails to game investigation only when the record relationships justify it |
-| Field Impressions / notebook | Visitor-authored interpretation and personal observations | Label as interpretive; keep local and exportable |
-| Museum / curated views | A way to encounter collections and thematic groupings | Integrate as authored exhibitions within the same machine-world |
-| Sound Lab | A playable instrument for recombining field textures and discovered sound families | Reuse its existing AIR, MACHINE, VOICES and TONES model; do not build a second mixer |
-| Archive Listening | Catalogue and listening space for composed musical works | Keep distinct from field-sample mixing while remaining part of the same exploration |
-| Audio engine | Shared machine ambience, cues, state changes and foreground-media coordination | One owner for mute, fades, playback arbitration and accessibility |
-| Personality / Quiet Signals / Anomalies | Restrained responses to meaningful visitor and archive conditions | Authored triggers, cooldowns, reset rules and non-intrusive feedback |
-| Maintenance / service terminal | Deeper operational reading of the same machine | Reuse existing service infrastructure; preserve safe exit and essential navigation |
-| Stock / credits / dispensing | The cabinet's original selection and transaction metaphor | Do not use archive purchase credits as generic quest energy; no global scarcity without a real backend |
+| Existing system                         | Role in the integrated art game                                                                 | Required relationship                                                                                                                            |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Physical cabinet and eight selectors    | The persistent body and tactile access points of the world                                      | Preserve geometry, selector labels, category IDs and machine-owned handlers                                                                      |
+| CRT / screen-content                    | Immediate presentation surface for records, scenes, clues, maps, status and service views       | Keep scenes concise; use the existing artifact window for deeper reading and expanded game interactions                                          |
+| Artifact / machine window               | Expanded reading and interaction surface for canonical records and game-owned long-form content | Reuse the machine-owned #artifact overlay and public dialog adapter; preserve the prior CRT scene and focus context; never create a second modal |
+| Memory Map                              | Geographic orientation and access to place-based encounters                                     | Preserve real place anchors and precision; show visitor path separately from real-world route                                                    |
+| Archive categories                      | Physical and semantic entry points into source material                                         | Categories remain useful during exploration; do not hide documentary content behind puzzles                                                      |
+| Search / discovery                      | Direct retrieval and relationship navigation                                                    | Search remains an accessible way into the world, not a failure to explore                                                                        |
+| Relationships / Memory Archaeology      | The authored connective tissue between records                                                  | Display the reason and epistemic status of each relationship                                                                                     |
+| Chronology                              | Temporal structure and sequence of events/works                                                 | Preserve actual dates, date precision and uncertainty                                                                                            |
+| Artifact / record viewer                | Deep inspection of a canonical source record                                                    | Reuse the existing viewer; preserve return context and add BACK TO TRACE when appropriate                                                        |
+| My Collection / museum                  | Visitor's chosen shelf of archive records and personal curation                                 | Keep distinct from game inventory; remain browser-local                                                                                          |
+| Game inventory / Pocket                 | Fictional or acquired objects used in investigations                                            | Reference source records where relevant; never behave as archive stock                                                                           |
+| Receipts                                | Machine-language traces of selections, acquisitions and discoveries                             | Link back to the source record and the visitor's path where relevant; do not imply a real shared transaction                                     |
+| Events / visit trail                    | Visitor-local history and sequence of encounters                                                | Distinguish viewed, deliberately followed, collected and completed                                                                               |
+| Memory Traces                           | Curated, evidence-aware trails through existing records                                         | Connect trails to game investigation only when the record relationships justify it                                                               |
+| Field Impressions / notebook            | Visitor-authored interpretation and personal observations                                       | Label as interpretive; keep local and exportable                                                                                                 |
+| Museum / curated views                  | A way to encounter collections and thematic groupings                                           | Integrate as authored exhibitions within the same machine-world                                                                                  |
+| Sound Lab                               | A playable instrument for recombining field textures and discovered sound families              | Reuse its existing AIR, MACHINE, VOICES and TONES model; do not build a second mixer                                                             |
+| Archive Listening                       | Catalogue and listening space for composed musical works                                        | Keep distinct from field-sample mixing while remaining part of the same exploration                                                              |
+| Audio engine                            | Shared machine ambience, cues, state changes and foreground-media coordination                  | One owner for mute, fades, playback arbitration and accessibility                                                                                |
+| Personality / Quiet Signals / Anomalies | Restrained responses to meaningful visitor and archive conditions                               | Authored triggers, cooldowns, reset rules and non-intrusive feedback                                                                             |
+| Maintenance / service terminal          | Deeper operational reading of the same machine                                                  | Reuse existing service infrastructure; preserve safe exit and essential navigation                                                               |
+| Stock / credits / dispensing            | The cabinet's original selection and transaction metaphor                                       | Do not use archive purchase credits as generic quest energy; no global scarcity without a real backend                                           |
 
 A feature is not fully integrated merely because a link to it exists. Integration means the feature shares record identity, machine state, navigation context, data ownership, audio/accessibility behaviour and a reason to exist in the same experience.
 
@@ -184,7 +184,7 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
   - **Archive:** calm, readable presentation of actual records, dates, captions, documents, citations and media controls.
   - **Exploration:** authored spatial/visual presentation, limited hotspots, concise instructions and contextual status.
   - **Service:** technical diagrams, operational logs, inventory and diagnostics.
-  These are tonal/compositional variations, not different palettes or separate applications.
+    These are tonal/compositional variations, not different palettes or separate applications.
 - Use existing JIHANKI typography and color tokens. Follow JH-UI-001-C3: no competing green theme or independent visual language.
 - Keep the CRT information hierarchy restrained: one principal visual or record, one primary action or question, and one secondary status/context line. Put dense material and extended game interactions in the existing machine-owned artifact window rather than compressing everything into the CRT.
 - Treat #artifact as an intentional second gameplay surface for object inspection, evidence dossiers, clue comparison, relationship detail, full Pocket/Notebook views, investigation history and multi-step game tools. Open it through the public machine dialog adapter; preserve the prior CRT scene, opener focus and machine-owned close/Escape/Tab/audio lifecycle.
@@ -455,4 +455,3 @@ Before planning or executing any task that affects the machine, CRT, controls, g
 - The owner retains final acceptance authority.
 - A documentation update does not solve a runtime/UI defect.
 - If this roadmap or another design document conflicts with a newer explicit owner decision, record and reconcile that conflict before implementation.
-

@@ -80,5 +80,3 @@ jobs:
 
       - name: Validate media manifest
         run: node scripts/build-media-manifest.mjs --check
-
-

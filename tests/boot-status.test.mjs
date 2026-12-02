@@ -3,7 +3,10 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
-const source = await readFile(new URL("../js/boot-status.js", import.meta.url), "utf8");
+const source = await readFile(
+  new URL("../js/boot-status.js", import.meta.url),
+  "utf8",
+);
 
 function createRuntime({ homeVisible = false } = {}) {
   const windowListeners = new Map();
@@ -13,18 +16,19 @@ function createRuntime({ homeVisible = false } = {}) {
   const document = {
     querySelector(selector) {
       if (selector === "#artifact.open") return artifactOpen ? {} : null;
-      if (selector === "#screen-content .home-boot .boot-loading") return homeVisible ? homeNode : null;
+      if (selector === "#screen-content .home-boot .boot-loading")
+        return homeVisible ? homeNode : null;
       if (selector === ".artifact-title") return null;
       return null;
     },
     addEventListener(type, listener) {
       documentListeners.set(type, listener);
-    }
+    },
   };
   const window = {
     addEventListener(type, listener) {
       windowListeners.set(type, listener);
-    }
+    },
   };
   vm.runInNewContext(source, { window, document });
   return {
@@ -32,13 +36,15 @@ function createRuntime({ homeVisible = false } = {}) {
     homeNode,
     windowListeners,
     documentListeners,
-    setArtifactOpen(value) { artifactOpen = Boolean(value); },
+    setArtifactOpen(value) {
+      artifactOpen = Boolean(value);
+    },
     emit(type, detail = {}) {
       windowListeners.get("jihanki:event")?.({ detail: { type, detail } });
     },
     mediaEvent(type, media) {
       documentListeners.get(type)?.({ target: media });
-    }
+    },
   };
 }
 
@@ -93,7 +99,7 @@ test("real media play, pause and end actions each select a contextual message", 
     closest(selector) {
       if (selector === ".listening-room") return {};
       return null;
-    }
+    },
   };
   runtime.mediaEvent("play", media);
   assert.match(runtime.api.homeLine(), /PLAYING|PLAYBACK|ARCHIVE/);

@@ -22,7 +22,9 @@ class FakeAudio {
     FakeAudio.instances.push(this);
   }
 
-  canPlayType() { return "probably"; }
+  canPlayType() {
+    return "probably";
+  }
   addEventListener(name, callback) {
     const callbacks = this.listeners.get(name) || [];
     callbacks.push(callback);
@@ -35,7 +37,9 @@ class FakeAudio {
     this.paused = false;
     return Promise.resolve();
   }
-  pause() { this.paused = true; }
+  pause() {
+    this.paused = true;
+  }
   load() {}
 }
 
@@ -50,7 +54,7 @@ function fakeDocument() {
     },
     emit(name) {
       for (const callback of listeners.get(name) || []) callback();
-    }
+    },
   };
 }
 
@@ -61,16 +65,22 @@ test("soundscape handoff references existing shared audio APIs and archive sourc
   await harness.load("data/archive.js");
 
   const archive = harness.window.JIHANKI_ARCHIVE;
-  const byId = new Map(archive.map(record => [record.id, record]));
-  const manifestPaths = new Set(manifest.files.map(entry => entry.path));
+  const byId = new Map(archive.map((record) => [record.id, record]));
+  const manifestPaths = new Set(manifest.files.map((entry) => entry.path));
 
   assert.equal(config.schemaVersion, 1);
   assert.equal(config.id, "cabinet-forecourt-soundscape");
   assert.equal(config.sceneId, "cabinet-forecourt");
   assert.equal(config.classification, "interpretive");
   assert.equal(config.activation.application, "index.html");
-  assert.match(config.activation.start, /original js\/audio\.js document pointerdown gesture/i);
-  assert.match(config.activation.start, /no separate game start screen or page transition/i);
+  assert.match(
+    config.activation.start,
+    /original js\/audio\.js document pointerdown gesture/i,
+  );
+  assert.match(
+    config.activation.start,
+    /no separate game start screen or page transition/i,
+  );
   assert.equal(config.activation.runtimeApi, "JIHANKI_AUDIO.start");
   assert.equal(config.runtimeIntegration.page, "index.html");
   assert.equal(config.runtimeIntegration.audioModule, "js/audio.js");
@@ -79,10 +89,12 @@ test("soundscape handoff references existing shared audio APIs and archive sourc
   assert.equal(config.activation.mute.readApi, "JIHANKI_AUDIO.isMuted");
   assert.equal(config.activation.mute.preferenceKey, "jihanki.audio.muted.v1");
 
-  const cues = new Map(config.cues.map(cue => [cue.id, cue]));
+  const cues = new Map(config.cues.map((cue) => [cue.id, cue]));
   assert.deepEqual(cues.get("control-operated").args, ["button"]);
   assert.deepEqual(cues.get("coin-accepted").args, ["coinDrop"]);
-  assert.deepEqual(cues.get("machine-item-taken").args, [["takeOff", "pickupClose"]]);
+  assert.deepEqual(cues.get("machine-item-taken").args, [
+    ["takeOff", "pickupClose"],
+  ]);
   assert.deepEqual(cues.get("receipt-issued").args, ["ticket"]);
 
   const expectedSourceIds = [
@@ -90,60 +102,121 @@ test("soundscape handoff references existing shared audio APIs and archive sourc
     "jihanki-sfx-take-off",
     "jihanki-sfx-pickup-close",
     "jihanki-sfx-obtain-ticket",
-    "eli-texture-road-crickets"
+    "eli-texture-road-crickets",
   ];
   for (const id of expectedSourceIds) {
     assert.ok(byId.has(id), "sound source archive ID should exist: " + id);
     const record = byId.get(id);
     const sourcePath = record.file || record.image;
-    assert.ok(sourcePath, "sound source should have a source media path: " + id);
-    assert.ok(manifestPaths.has(sourcePath), "sound source should be in media manifest: " + sourcePath);
+    assert.ok(
+      sourcePath,
+      "sound source should have a source media path: " + id,
+    );
+    assert.ok(
+      manifestPaths.has(sourcePath),
+      "sound source should be in media manifest: " + sourcePath,
+    );
   }
 
   assert.equal(config.optionalFieldListening.enabled, false);
   assert.equal(config.optionalFieldListening.progression.required, false);
   // These two legacy names remain as compatibility metadata only; the live
   // Systems engine contract is asserted below and must not be inferred from them.
-  assert.equal(config.integrationEvents.status, "proposed-contract-align-with-systems-engineer-before-wiring");
-  assert.match(config.integrationEvents.note, /not emitted by the Systems engine/i);
-  assert.match(config.integrationEvents.note, /actual game action event types are machine-operated and object-collected/i);
+  assert.equal(
+    config.integrationEvents.status,
+    "proposed-contract-align-with-systems-engineer-before-wiring",
+  );
+  assert.match(
+    config.integrationEvents.note,
+    /not emitted by the Systems engine/i,
+  );
+  assert.match(
+    config.integrationEvents.note,
+    /actual game action event types are machine-operated and object-collected/i,
+  );
 
   const engineEventMap = config.gameEngineEventMap;
-  assert.equal(engineEventMap.status, "engine-event-vocabulary-aligned; audio-dispatch-remains-host-owned");
-  assert.equal(engineEventMap.engineAudioOwnership,
-    "The Systems engine is logic-only and does not play audio. The Web Developer's original cabinet host adapter owns all JIHANKI_AUDIO calls.");
-  assert.deepEqual(engineEventMap.eventShape, ["event.type", "event.detail", "event.events"]);
+  assert.equal(
+    engineEventMap.status,
+    "engine-event-vocabulary-aligned; audio-dispatch-remains-host-owned",
+  );
+  assert.equal(
+    engineEventMap.engineAudioOwnership,
+    "The Systems engine is logic-only and does not play audio. The Web Developer's original cabinet host adapter owns all JIHANKI_AUDIO calls.",
+  );
+  assert.deepEqual(engineEventMap.eventShape, [
+    "event.type",
+    "event.detail",
+    "event.events",
+  ]);
 
-  const mappedEvents = new Map(engineEventMap.events.map(event => [event.type, event]));
-  assert.ok(mappedEvents.has("object-collected"), "the Systems event map must use the exact collection event name");
-  assert.ok(mappedEvents.has("machine-operated"), "the Systems event map must use the exact machine-operation event name");
-  assert.equal(mappedEvents.get("object-collected").condition,
-    "detail.objectId === 'obj-carbon-slip' and the event is not a quest-reward");
-  assert.equal(mappedEvents.get("machine-operated").rule,
-    "The active cue is emitted once directly after the accepted performHotspot() result when the hotspot action is operate and has a flagId. The engine subscription payload is not used for audio; do not add a duplicate event-listener cue.");
+  const mappedEvents = new Map(
+    engineEventMap.events.map((event) => [event.type, event]),
+  );
+  assert.ok(
+    mappedEvents.has("object-collected"),
+    "the Systems event map must use the exact collection event name",
+  );
+  assert.ok(
+    mappedEvents.has("machine-operated"),
+    "the Systems event map must use the exact machine-operation event name",
+  );
+  assert.equal(
+    mappedEvents.get("object-collected").condition,
+    "detail.objectId === 'obj-carbon-slip' and the event is not a quest-reward",
+  );
+  assert.equal(
+    mappedEvents.get("machine-operated").rule,
+    "The active cue is emitted once directly after the accepted performHotspot() result when the hotspot action is operate and has a flagId. The engine subscription payload is not used for audio; do not add a duplicate event-listener cue.",
+  );
 
   const collectionCue = cues.get("machine-item-taken");
   assert.equal(collectionCue.event, "object-collected");
   assert.equal(collectionCue.engineEventType, "object-collected");
-  assert.deepEqual(collectionCue.engineEventDetail, { objectId: "obj-carbon-slip" });
-  assert.equal(collectionCue.dispatchMode, "direct-host-result-after-accepted-engine-command");
-  assert.match(collectionCue.runtimeCondition, /engine\.performAction\('pickup-tray'\) is accepted/);
+  assert.deepEqual(collectionCue.engineEventDetail, {
+    objectId: "obj-carbon-slip",
+  });
+  assert.equal(
+    collectionCue.dispatchMode,
+    "direct-host-result-after-accepted-engine-command",
+  );
+  assert.match(
+    collectionCue.runtimeCondition,
+    /engine\.performAction\('pickup-tray'\) is accepted/,
+  );
   assert.match(collectionCue.runtimeCondition, /item was not already held/);
 
   const operationCue = cues.get("machine-operated");
   assert.equal(operationCue.event, "machine-operated");
   assert.equal(operationCue.engineEventType, "machine-operated");
-  assert.deepEqual(operationCue.engineEventDetail, { hotspotId: "cooling-switch" });
-  assert.equal(operationCue.dispatchMode, "direct-host-result-after-accepted-engine-command");
-  assert.match(operationCue.runtimeCondition, /engine\.performAction\(spotId\) is accepted/);
+  assert.deepEqual(operationCue.engineEventDetail, {
+    hotspotId: "cooling-switch",
+  });
+  assert.equal(
+    operationCue.dispatchMode,
+    "direct-host-result-after-accepted-engine-command",
+  );
+  assert.match(
+    operationCue.runtimeCondition,
+    /engine\.performAction\(spotId\) is accepted/,
+  );
   assert.match(operationCue.runtimeCondition, /spot\.action === 'operate'/);
   assert.match(operationCue.runtimeCondition, /truthy spot\.flagId/);
 
-  const engineSource = await readFile(new URL("../js/game-engine.js", import.meta.url), "utf8");
-  assert.match(engineSource, /commit\("object-collected",\s*\{\s*objectId\s*\}/,
-    "the Systems engine must emit object-collected with its objectId detail");
-  assert.match(engineSource, /commit\("machine-operated",\s*\{\s*hotspotId:\s*hotspot\.id\s*\}/,
-    "the Systems engine must emit machine-operated with its hotspotId detail");
+  const engineSource = await readFile(
+    new URL("../js/game-engine.js", import.meta.url),
+    "utf8",
+  );
+  assert.match(
+    engineSource,
+    /commit\("object-collected",\s*\{\s*objectId\s*\}/,
+    "the Systems engine must emit object-collected with its objectId detail",
+  );
+  assert.match(
+    engineSource,
+    /commit\("machine-operated",\s*\{\s*hotspotId:\s*hotspot\.id\s*\}/,
+    "the Systems engine must emit machine-operated with its hotspotId detail",
+  );
 });
 
 test("shared machine audio module exposes soundscape APIs, profiles and existing cue keys", async () => {
@@ -151,13 +224,21 @@ test("shared machine audio module exposes soundscape APIs, profiles and existing
   const document = fakeDocument();
   const events = [];
   const window = {
-    setInterval() { return 1; },
-    setTimeout() { return 1; },
-    JIHANKI_EVENTS: { record(type, detail) { events.push({ type, detail }); } }
+    setInterval() {
+      return 1;
+    },
+    setTimeout() {
+      return 1;
+    },
+    JIHANKI_EVENTS: {
+      record(type, detail) {
+        events.push({ type, detail });
+      },
+    },
   };
   const harness = createBrowserHarness({
     window,
-    globals: { Audio: FakeAudio, document }
+    globals: { Audio: FakeAudio, document },
   });
 
   await harness.load("js/audio.js");
@@ -165,9 +246,17 @@ test("shared machine audio module exposes soundscape APIs, profiles and existing
   const audio = harness.window.JIHANKI_AUDIO;
   assert.ok(audio);
   for (const method of [
-    "start", "setState", "getState", "toggleMute", "isMuted",
-    "sfx", "eventCue", "eventSequence", "stop"
-  ]) assert.equal(typeof audio[method], "function");
+    "start",
+    "setState",
+    "getState",
+    "toggleMute",
+    "isMuted",
+    "sfx",
+    "eventCue",
+    "eventSequence",
+    "stop",
+  ])
+    assert.equal(typeof audio[method], "function");
 
   assert.equal(audio.getState().state, "idle");
   assert.equal(audio.setState("service"), "service");
@@ -183,7 +272,11 @@ test("shared machine audio module exposes soundscape APIs, profiles and existing
   assert.equal(audio.isMuted(), true);
   audio.eventCue("coinDrop");
   audio.sfx("button");
-  assert.equal(FakeAudio.instances.length, countBeforeMute, "muted cues must not create new audio instances");
+  assert.equal(
+    FakeAudio.instances.length,
+    countBeforeMute,
+    "muted cues must not create new audio instances",
+  );
 
   audio.toggleMute(false);
   assert.equal(audio.isMuted(), false);
@@ -201,23 +294,30 @@ test("shared machine audio module exposes soundscape APIs, profiles and existing
   assert.equal(FakeAudio.instances.length, countBeforeSequence + 2);
   assert.match(FakeAudio.instances.at(-1).src, /pickup_close\.opus$/);
 
-  assert.ok(events.some(event => event.type === "ambient-muted"));
-  assert.ok(events.some(event => event.type === "ambient-unmuted"));
+  assert.ok(events.some((event) => event.type === "ambient-muted"));
+  assert.ok(events.some((event) => event.type === "ambient-unmuted"));
 });
-
 
 test("shared mute stops active one-shots and permanently cancels a queued pickup sequence", async () => {
   FakeAudio.instances = [];
   const document = fakeDocument();
   const events = [];
   const window = {
-    setInterval() { return 1; },
-    setTimeout() { return 1; },
-    JIHANKI_EVENTS: { record(type, detail) { events.push({ type, detail }); } }
+    setInterval() {
+      return 1;
+    },
+    setTimeout() {
+      return 1;
+    },
+    JIHANKI_EVENTS: {
+      record(type, detail) {
+        events.push({ type, detail });
+      },
+    },
   };
   const harness = createBrowserHarness({
     window,
-    globals: { Audio: FakeAudio, document }
+    globals: { Audio: FakeAudio, document },
   });
   await harness.load("js/audio.js");
 
@@ -237,7 +337,11 @@ test("shared mute stops active one-shots and permanently cancels a queued pickup
   assert.match(eventCue.src, /coin_drop\.opus$/);
   assert.match(pickupCue.src, /take_off\.opus$/);
   for (const cue of [buttonCue, eventCue, pickupCue]) {
-    assert.equal(cue.paused, false, "each one-shot should be active before mute");
+    assert.equal(
+      cue.paused,
+      false,
+      "each one-shot should be active before mute",
+    );
   }
 
   const instanceCountAtMute = FakeAudio.instances.length;
@@ -245,11 +349,18 @@ test("shared mute stops active one-shots and permanently cancels a queued pickup
   assert.equal(audio.isMuted(), true);
   assert.equal(loop.muted, true);
   for (const cue of [buttonCue, eventCue, pickupCue]) {
-    assert.equal(cue.paused, true, "shared mute must stop every active one-shot");
+    assert.equal(
+      cue.paused,
+      true,
+      "shared mute must stop every active one-shot",
+    );
     assert.equal(cue.currentTime, 0, "stopped one-shots must be rewound");
   }
-  assert.equal(FakeAudio.instances.length, instanceCountAtMute,
-    "enabling mute must not construct replacement audio objects");
+  assert.equal(
+    FakeAudio.instances.length,
+    instanceCountAtMute,
+    "enabling mute must not construct replacement audio objects",
+  );
 
   // Unmute before the first pickup cue's normal ended event. Its old queue must
   // remain cancelled rather than advancing to pickupClose after sound is restored.
@@ -257,67 +368,98 @@ test("shared mute stops active one-shots and permanently cancels a queued pickup
   assert.equal(audio.isMuted(), false);
   assert.equal(loop.muted, false);
   pickupCue.emit("ended");
-  assert.equal(FakeAudio.instances.length, instanceCountAtMute,
-    "unmuting must not resume a sequence invalidated by the mute transition");
+  assert.equal(
+    FakeAudio.instances.length,
+    instanceCountAtMute,
+    "unmuting must not resume a sequence invalidated by the mute transition",
+  );
 
   const countBeforeMutedCalls = FakeAudio.instances.length;
   audio.toggleMute(true);
   audio.sfx("button");
   audio.eventCue("coinDrop");
   audio.eventSequence(["takeOff", "pickupClose"]);
-  assert.equal(FakeAudio.instances.length, countBeforeMutedCalls,
-    "new one-shots and sequences must remain blocked while muted");
+  assert.equal(
+    FakeAudio.instances.length,
+    countBeforeMutedCalls,
+    "new one-shots and sequences must remain blocked while muted",
+  );
 
-  assert.ok(events.some(event => event.type === "ambient-muted"));
-  assert.ok(events.some(event => event.type === "ambient-unmuted"));
+  assert.ok(events.some((event) => event.type === "ambient-muted"));
+  assert.ok(events.some((event) => event.type === "ambient-unmuted"));
 });
 
 test("cabinet host emits exactly one button cue only for accepted flagged operate hotspots", async () => {
-  const hostSource = await readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8");
+  const hostSource = await readFile(
+    new URL("../js/game/cabinet-host.mjs", import.meta.url),
+    "utf8",
+  );
   const start = hostSource.indexOf("function performHotspot(spotId) {");
   const end = hostSource.indexOf("\nfunction addScreenReturnControl()", start);
-  assert.ok(start >= 0 && end > start,
-    "the active cabinet host must retain the production performHotspot() boundary");
+  assert.ok(
+    start >= 0 && end > start,
+    "the active cabinet host must retain the production performHotspot() boundary",
+  );
   const productionFunction = hostSource.slice(start, end).trim();
 
-  function executeCase({ spot, accepted, reason = "quest-conditions-not-met" }) {
+  function executeCase({
+    spot,
+    accepted,
+    reason = "quest-conditions-not-met",
+  }) {
     const cueCalls = [];
     const actionCalls = [];
     const timeline = [];
     let renderCalls = 0;
     const state = {
       machineDisplay: { hotspots: [spot] },
-      flags: spot.flagId ? { [spot.flagId]: true } : {}
+      flags: spot.flagId ? { [spot.flagId]: true } : {},
     };
     const result = accepted
       ? { accepted: true, result: { response: "ACTION ACCEPTED." } }
       : { accepted: false, reason };
     const context = {
-      snapshot() { return state; },
+      snapshot() {
+        return state;
+      },
       engine: {
         performAction(id) {
           actionCalls.push(id);
           timeline.push("performAction");
           return result;
-        }
+        },
       },
       window: {
         JIHANKI_AUDIO: {
           sfx(name) {
             cueCalls.push(name);
             timeline.push("sfx:" + name);
-          }
-        }
+          },
+        },
       },
-      renderGame() { renderCalls += 1; },
-      recordById() { return null; },
-      notice: ""
+      renderGame() {
+        renderCalls += 1;
+      },
+      recordById() {
+        return null;
+      },
+      notice: "",
     };
-    const performHotspot = vm.runInNewContext("(" + productionFunction + ")", context, {
-      filename: "js/game/cabinet-host.mjs"
-    });
+    const performHotspot = vm.runInNewContext(
+      "(" + productionFunction + ")",
+      context,
+      {
+        filename: "js/game/cabinet-host.mjs",
+      },
+    );
     performHotspot(spot.id);
-    return { cueCalls, actionCalls, timeline, renderCalls, notice: context.notice };
+    return {
+      cueCalls,
+      actionCalls,
+      timeline,
+      renderCalls,
+      notice: context.notice,
+    };
   }
 
   const acceptedOperate = executeCase({
@@ -326,15 +468,21 @@ test("cabinet host emits exactly one button cue only for accepted flagged operat
       action: "operate",
       flagId: "cooling-relay-on",
       onText: "RELAY OPERATED.",
-      offText: "RELAY RETURNED TO IDLE."
+      offText: "RELAY RETURNED TO IDLE.",
     },
-    accepted: true
+    accepted: true,
   });
   assert.deepEqual(acceptedOperate.actionCalls, ["cooling-switch"]);
-  assert.deepEqual(acceptedOperate.cueCalls, ["button"],
-    "one accepted flagged operate action must dispatch exactly one shared button cue");
-  assert.deepEqual(acceptedOperate.timeline, ["performAction", "sfx:button"],
-    "audio must dispatch only after the engine accepts the operation");
+  assert.deepEqual(
+    acceptedOperate.cueCalls,
+    ["button"],
+    "one accepted flagged operate action must dispatch exactly one shared button cue",
+  );
+  assert.deepEqual(
+    acceptedOperate.timeline,
+    ["performAction", "sfx:button"],
+    "audio must dispatch only after the engine accepts the operation",
+  );
   assert.equal(acceptedOperate.notice, "RELAY OPERATED.");
 
   const rejectedOperate = executeCase({
@@ -342,33 +490,46 @@ test("cabinet host emits exactly one button cue only for accepted flagged operat
       id: "cooling-switch",
       action: "operate",
       flagId: "cooling-relay-on",
-      incompleteText: "RELAY CONDITIONS NOT MET."
+      incompleteText: "RELAY CONDITIONS NOT MET.",
     },
-    accepted: false
+    accepted: false,
   });
   assert.deepEqual(rejectedOperate.actionCalls, ["cooling-switch"]);
-  assert.deepEqual(rejectedOperate.cueCalls, [],
-    "a rejected operate action must not dispatch a button cue");
+  assert.deepEqual(
+    rejectedOperate.cueCalls,
+    [],
+    "a rejected operate action must not dispatch a button cue",
+  );
   assert.deepEqual(rejectedOperate.timeline, ["performAction"]);
   assert.equal(rejectedOperate.notice, "RELAY CONDITIONS NOT MET.");
   assert.equal(rejectedOperate.renderCalls, 1);
 
   const acceptedUnflaggedOperate = executeCase({
-    spot: { id: "unflagged-relay", action: "operate", response: "UNFLAGGED OPERATION." },
-    accepted: true
+    spot: {
+      id: "unflagged-relay",
+      action: "operate",
+      response: "UNFLAGGED OPERATION.",
+    },
+    accepted: true,
   });
-  assert.deepEqual(acceptedUnflaggedOperate.cueCalls, [],
-    "an accepted operate action without a flagId must remain silent");
+  assert.deepEqual(
+    acceptedUnflaggedOperate.cueCalls,
+    [],
+    "an accepted operate action without a flagId must remain silent",
+  );
 
   const acceptedFlaggedInspection = executeCase({
     spot: {
       id: "flagged-inspection",
       action: "inspect",
       flagId: "inspection-complete",
-      response: "INSPECTION COMPLETE."
+      response: "INSPECTION COMPLETE.",
     },
-    accepted: true
+    accepted: true,
   });
-  assert.deepEqual(acceptedFlaggedInspection.cueCalls, [],
-    "a flagged non-operate action must remain silent");
+  assert.deepEqual(
+    acceptedFlaggedInspection.cueCalls,
+    [],
+    "a flagged non-operate action must remain silent",
+  );
 });

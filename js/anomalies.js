@@ -5,7 +5,7 @@
     ["RETURN SLOT NOT EMPTY", "PLEASE CHECK THE LOWER COMPARTMENT"],
     ["ARCHIVE ROTATION INTERRUPTED", "PREVIOUS MEMORY STILL PRESENT"],
     ["THE MACHINE REMEMBERS", "NO FURTHER DETAILS AVAILABLE"],
-    ["UNKNOWN ARCHIVE CODE", "RECORD PRESERVED AS FRAGMENT"]
+    ["UNKNOWN ARCHIVE CODE", "RECORD PRESERVED AS FRAGMENT"],
   ];
   let lastAt = 0;
   function maybe(trigger) {
@@ -17,7 +17,13 @@
     window.JIHANKI_AUDIO?.setState("anomaly", 2600);
     window.JIHANKI_AUDIO?.sfx("button");
     const screen = document.getElementById("screen-content");
-    if (screen) screen.innerHTML = '<div class="boot anomaly-screen"><div class="boot-title">' + window.JIHANKI_MARKDOWN.escape(message[0]) + '</div><div class="boot-subtitle">' + window.JIHANKI_MARKDOWN.escape(message[1]) + '</div><div class="boot-loading">JHK / SIGNAL UNSTABLE</div></div>';
+    if (screen)
+      screen.innerHTML =
+        '<div class="boot anomaly-screen"><div class="boot-title">' +
+        window.JIHANKI_MARKDOWN.escape(message[0]) +
+        '</div><div class="boot-subtitle">' +
+        window.JIHANKI_MARKDOWN.escape(message[1]) +
+        '</div><div class="boot-loading">JHK / SIGNAL UNSTABLE</div></div>';
     return true;
   }
   window.JIHANKI_ANOMALIES = { maybe };

@@ -187,7 +187,6 @@ If an older document or prompt describes a separate game page, standalone shell 
 
 This contract changes the implementation boundary, not the artistic thesis: the world remains mysterious, associative, quiet and internally coherent. **The visitor explores that world by operating JIHANKI itself.**
 
-
 ## 11. Owner correction — physical HOME exits game mode (1 December 2026)
 
 The latest owner decision clarifies the meaning of HOME:
@@ -199,7 +198,6 @@ The latest owner decision clarifies the meaning of HOME:
 - BACK TO TRACE is a separate in-mode return from an archive view to the saved game scene.
 
 This owner correction supersedes earlier wording in this contract that said HOME returns to the Forecourt/start scene. See [JH-UI-001](../implementation/owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md).
-
 
 ## 12. Owner direction — archive and game are one experience (2 December 2026)
 

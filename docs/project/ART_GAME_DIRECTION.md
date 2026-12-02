@@ -46,7 +46,7 @@ This is the project's working rhizome: not a graph made dense for its own sake, 
 
 ## 4. Visitor experience
 
-The primary desired effect is curiosity: *What is this? Why is it here? What does it connect to? What happens if I follow this other trace?*
+The primary desired effect is curiosity: _What is this? Why is it here? What does it connect to? What happens if I follow this other trace?_
 
 A good visit should make room for:
 
@@ -406,7 +406,6 @@ The existing vending-machine application is not an entrance to a separate game. 
 A scene may depict a roadside place, room, tunnel, internal mechanism or dreamlike environment, but it must be presented through the existing CRT or another specifically integrated cabinet surface. The outer cabinet remains visible and the visitor remains in the original JIHANKI application. No separate `game.html`, full-page game shell, iframe or page-level launch destination is permitted. This is a host-architecture invariant, not merely a stylistic preference.
 
 Separate game-state modules, scene data, schemas and save namespaces are acceptable because they are internal implementation boundaries. They must not result in a second application or duplicate player-facing controls. Consult `JIHANKI_MACHINE_INTEGRATION_CONTRACT.md` for acceptance criteria and role boundaries.
-
 
 ## 28. One integrated game: the archive is the world
 

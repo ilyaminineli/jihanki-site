@@ -82,22 +82,22 @@ Do not confuse these domains. Visitor-local state must not rewrite the shared ar
 
 ## 3. Mapping the existing interface
 
-| Existing feature | Machine-world interpretation | Design responsibility |
-| --- | --- | --- |
-| Eight selectors | Access systems into archive contents | Make them feel like part of one operating cabinet |
-| CRT | Current machine presentation surface and in-cabinet scene viewport | Show records, game-world scenes, internal rooms and machine states inside the same cabinet application without losing orientation |
-| Credits | Machine input / transaction state | Keep feedback consistent and comprehensible |
-| Stock | What the machine can present | Do not imply shared depletion where none exists |
-| Dispensing | Making an archive object available | Connect the action to a clear record and pickup state |
-| Pickup slot | Transfer point between machine and visitor | Signal when an item is ready |
-| Receipt | A trace of an encounter or interaction | Link back to source and contextual relationships |
-| My Collection | Visitor's chosen inventory | Keep browser-local and distinguish from archive stock |
-| Chronology | Temporal structure of the internal archive | Preserve actual dates and their precision |
-| Memory Map | Geographic structure of the archive | Preserve actual place anchors and precision |
-| Exploration | Movement across authored connections through cabinet/CRT view states | Explain why one fragment leads to another without leaving the host application |
-| Search | Direct lookup into machine contents | Keep accessible; it is not a failure of exploration |
-| Maintenance | Deeper operational layer | Reveal optional system information without breaking controls |
-| Memory traces | Conditional discoveries from encountered records | Document trigger, effect and persistence |
+| Existing feature | Machine-world interpretation                                         | Design responsibility                                                                                                             |
+| ---------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Eight selectors  | Access systems into archive contents                                 | Make them feel like part of one operating cabinet                                                                                 |
+| CRT              | Current machine presentation surface and in-cabinet scene viewport   | Show records, game-world scenes, internal rooms and machine states inside the same cabinet application without losing orientation |
+| Credits          | Machine input / transaction state                                    | Keep feedback consistent and comprehensible                                                                                       |
+| Stock            | What the machine can present                                         | Do not imply shared depletion where none exists                                                                                   |
+| Dispensing       | Making an archive object available                                   | Connect the action to a clear record and pickup state                                                                             |
+| Pickup slot      | Transfer point between machine and visitor                           | Signal when an item is ready                                                                                                      |
+| Receipt          | A trace of an encounter or interaction                               | Link back to source and contextual relationships                                                                                  |
+| My Collection    | Visitor's chosen inventory                                           | Keep browser-local and distinguish from archive stock                                                                             |
+| Chronology       | Temporal structure of the internal archive                           | Preserve actual dates and their precision                                                                                         |
+| Memory Map       | Geographic structure of the archive                                  | Preserve actual place anchors and precision                                                                                       |
+| Exploration      | Movement across authored connections through cabinet/CRT view states | Explain why one fragment leads to another without leaving the host application                                                    |
+| Search           | Direct lookup into machine contents                                  | Keep accessible; it is not a failure of exploration                                                                               |
+| Maintenance      | Deeper operational layer                                             | Reveal optional system information without breaking controls                                                                      |
+| Memory traces    | Conditional discoveries from encountered records                     | Document trigger, effect and persistence                                                                                          |
 
 This table is a conceptual mapping, not a claim that every existing feature already behaves like a full machine-world.
 
@@ -191,7 +191,6 @@ Do not implement all four at once. Prototype them individually, test on a phone,
 
 These questions can guide prototypes. They do not need to be answered all at once.
 
-
 ## 10. Archive and game are one system
 
 The archive is not an external catalogue that the visitor leaves the game to browse. It is the machine-world's documentary substance and the central content system of the art game. Exploration is the experiential structure through which visitors encounter that material; archive browsing, reading, listening, searching and collecting are already forms of play.
@@ -200,24 +199,24 @@ A visitor may enter through the Memory Map, a physical selector, Search, Chronol
 
 ### 10.1 Existing system responsibilities
 
-| System | Place in the machine-world |
-| --- | --- |
-| Memory Map | Real-world geography, place-based entry and spatial orientation |
-| Chronology | Actual temporal structure of events, visits and works |
-| Search | Direct retrieval of machine contents |
-| Archive selectors | Tactile category access to canonical records |
-| Artifact viewer | Inspection of source material, long-form documents, media and provenance |
-| Relationships / Memory Archaeology | Evidence-aware connections and authored transitions |
-| Collection / Museum | Visitor's chosen shelf and curated ways of revisiting source records |
-| Game Pocket | Objects and fragments used by investigations; separate from archive collection |
-| Receipts | Trace of machine operations and meaningful encounters |
-| Events / visit trail | Visitor-local sequence of encounters and returns |
-| Memory Traces | Authored paths through existing records when supported by their relationships |
-| Field Impressions / notebook | Personal interpretive response, clearly attributed to the visitor |
-| Sound Lab | Instrument for exploring and recombining field-recording families |
-| Archive Listening | Listening catalogue for composed musical works |
-| Maintenance | Deeper operational view of the same machine |
-| Personality / Quiet Signals / Anomalies | Restrained machine response to authored, meaningful conditions |
+| System                                  | Place in the machine-world                                                     |
+| --------------------------------------- | ------------------------------------------------------------------------------ |
+| Memory Map                              | Real-world geography, place-based entry and spatial orientation                |
+| Chronology                              | Actual temporal structure of events, visits and works                          |
+| Search                                  | Direct retrieval of machine contents                                           |
+| Archive selectors                       | Tactile category access to canonical records                                   |
+| Artifact viewer                         | Inspection of source material, long-form documents, media and provenance       |
+| Relationships / Memory Archaeology      | Evidence-aware connections and authored transitions                            |
+| Collection / Museum                     | Visitor's chosen shelf and curated ways of revisiting source records           |
+| Game Pocket                             | Objects and fragments used by investigations; separate from archive collection |
+| Receipts                                | Trace of machine operations and meaningful encounters                          |
+| Events / visit trail                    | Visitor-local sequence of encounters and returns                               |
+| Memory Traces                           | Authored paths through existing records when supported by their relationships  |
+| Field Impressions / notebook            | Personal interpretive response, clearly attributed to the visitor              |
+| Sound Lab                               | Instrument for exploring and recombining field-recording families              |
+| Archive Listening                       | Listening catalogue for composed musical works                                 |
+| Maintenance                             | Deeper operational view of the same machine                                    |
+| Personality / Quiet Signals / Anomalies | Restrained machine response to authored, meaningful conditions                 |
 
 No subsystem should be duplicated simply to make it feel more game-like. Its existing owner remains authoritative; gameplay should coordinate and enrich it.
 

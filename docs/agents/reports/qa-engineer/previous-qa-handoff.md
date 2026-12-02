@@ -46,16 +46,16 @@ The supplied `css/layout/jihanki_layout.css` gave the geometry for an additional
 
 The host maps them per scene:
 
-| Button | Forecourt | Return Channel |
-| --- | --- | --- |
-| 1 | FACE / `cabinet-face` | RELAY / `relay-plate` |
-| 2 | PHOTO / `photo-two` | PIPE / `return-pipe` |
-| 3 | LISTEN / `forecourt-hum` | USE SLIP / `slip-slot` |
-| 4 | SEAM / `service-seam` | COOLING / `cooling-switch` |
-| 5 | WAIT / `forecourt-wait` | COMPARE / `three-cut-marks` |
-| 6 | STATUS panel | WAIT / `channel-wait` |
-| 7 | POCKET panel | POCKET panel |
-| 8 | NOTEBOOK panel | NOTEBOOK panel |
+| Button | Forecourt                | Return Channel              |
+| ------ | ------------------------ | --------------------------- |
+| 1      | FACE / `cabinet-face`    | RELAY / `relay-plate`       |
+| 2      | PHOTO / `photo-two`      | PIPE / `return-pipe`        |
+| 3      | LISTEN / `forecourt-hum` | USE SLIP / `slip-slot`      |
+| 4      | SEAM / `service-seam`    | COOLING / `cooling-switch`  |
+| 5      | WAIT / `forecourt-wait`  | COMPARE / `three-cut-marks` |
+| 6      | STATUS panel             | WAIT / `channel-wait`       |
+| 7      | POCKET panel             | POCKET panel                |
+| 8      | NOTEBOOK panel           | NOTEBOOK panel              |
 
 The QA suite checks all eight markup IDs/data mappings, source labels/actions in both scenes, button dimensions and coordinates against the supplied layout file, label/ARIA updating, hidden/disabled gating outside game mode, reuse of engine hotspot/panel handlers, archive selector isolation, CSS focus/reduced-motion rules and service-worker caching.
 

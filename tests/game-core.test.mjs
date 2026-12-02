@@ -1,18 +1,49 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { validateWorld, createInitialState, applySpotAction, returnToCabinet, getQuestProgress, inspectInventoryObject, recordImpression, setGameSetting, validateState } from "../js/game/core.mjs";
-import { loadSave, saveState, migrateSnapshot, importSave, resetSave, SAVE_KEY, BACKUP_KEY, RECOVERY_KEY } from "../js/game/save.mjs";
+import {
+  validateWorld,
+  createInitialState,
+  applySpotAction,
+  returnToCabinet,
+  getQuestProgress,
+  inspectInventoryObject,
+  recordImpression,
+  setGameSetting,
+  validateState,
+} from "../js/game/core.mjs";
+import {
+  loadSave,
+  saveState,
+  migrateSnapshot,
+  importSave,
+  resetSave,
+  SAVE_KEY,
+  BACKUP_KEY,
+  RECOVERY_KEY,
+} from "../js/game/save.mjs";
 
-const world = JSON.parse(await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"));
-const schemas = JSON.parse(await readFile(new URL("../data/game/schemas.json", import.meta.url), "utf8"));
+const world = JSON.parse(
+  await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
+);
+const schemas = JSON.parse(
+  await readFile(new URL("../data/game/schemas.json", import.meta.url), "utf8"),
+);
 const archive = [{ id: "photo-02", title: "A single machine under shelter" }];
 
 class MemoryStorage {
-  constructor() { this.values = new Map(); }
-  getItem(key) { return this.values.has(key) ? this.values.get(key) : null; }
-  setItem(key, value) { this.values.set(key, String(value)); }
-  removeItem(key) { this.values.delete(key); }
+  constructor() {
+    this.values = new Map();
+  }
+  getItem(key) {
+    return this.values.has(key) ? this.values.get(key) : null;
+  }
+  setItem(key, value) {
+    this.values.set(key, String(value));
+  }
+  removeItem(key) {
+    this.values.delete(key);
+  }
 }
 
 test("world data passes structural and stable archive-reference validation", () => {
@@ -23,27 +54,55 @@ test("world data passes structural and stable archive-reference validation", () 
 
 test("validator rejects missing archive IDs and invalid scene references", () => {
   const invalid = structuredClone(world);
-  invalid.scenes[0].spots.find(spot => spot.id === "photo-two").archiveRecordId = "missing-record";
-  assert.ok(validateWorld(invalid, archive).some(error => error.includes("archiveRecordId")));
+  invalid.scenes[0].spots.find(
+    (spot) => spot.id === "photo-two",
+  ).archiveRecordId = "missing-record";
+  assert.ok(
+    validateWorld(invalid, archive).some((error) =>
+      error.includes("archiveRecordId"),
+    ),
+  );
   const invalidExit = structuredClone(world);
-  invalidExit.scenes[0].spots.find(spot => spot.id === "service-seam").targetSceneId = "missing-scene";
-  assert.ok(validateWorld(invalidExit, archive).some(error => error.includes("targetSceneId")));
+  invalidExit.scenes[0].spots.find(
+    (spot) => spot.id === "service-seam",
+  ).targetSceneId = "missing-scene";
+  assert.ok(
+    validateWorld(invalidExit, archive).some((error) =>
+      error.includes("targetSceneId"),
+    ),
+  );
 });
 
 test("scene entry and reliable return are deterministic", () => {
   let state = createInitialState(world);
-  const entered = applySpotAction(state, "service-seam", world, archive, "2026-12-01T10:00:00.000Z");
+  const entered = applySpotAction(
+    state,
+    "service-seam",
+    world,
+    archive,
+    "2026-12-01T10:00:00.000Z",
+  );
   assert.equal(entered.accepted, true);
   assert.equal(entered.state.currentSceneId, "machine-interior");
   assert.ok(entered.state.visitedSceneIds.includes("machine-interior"));
-  const returned = returnToCabinet(entered.state, world, "2026-12-01T10:01:00.000Z");
+  const returned = returnToCabinet(
+    entered.state,
+    world,
+    "2026-12-01T10:01:00.000Z",
+  );
   assert.equal(returned.accepted, true);
   assert.equal(returned.state.currentSceneId, world.startingSceneId);
 });
 
 test("archive inspection references the canonical record without copying it into inventory", () => {
   const state = createInitialState(world);
-  const opened = applySpotAction(state, "photo-two", world, archive, "2026-12-01T10:00:00.000Z");
+  const opened = applySpotAction(
+    state,
+    "photo-two",
+    world,
+    archive,
+    "2026-12-01T10:00:00.000Z",
+  );
   assert.equal(opened.accepted, true);
   assert.deepEqual(opened.effect, { archiveRecordId: "photo-02" });
   assert.ok(opened.state.viewedArchiveRecordIds.includes("photo-02"));
@@ -60,7 +119,11 @@ test("collecting and using a game object is idempotent and separate from archive
   assert.equal(used.accepted, true);
   assert.equal(used.state.flags["carbon-slip-seated"], true);
   assert.ok(used.state.usedSpotIds.includes("slip-slot"));
-  const inspected = inspectInventoryObject(used.state, "obj-carbon-slip", world);
+  const inspected = inspectInventoryObject(
+    used.state,
+    "obj-carbon-slip",
+    world,
+  );
   assert.equal(inspected.accepted, true);
   assert.ok(inspected.state.inspectedObjectIds.includes("obj-carbon-slip"));
 });
@@ -71,21 +134,46 @@ test("optional discovery requires all three authored conditions before compariso
   state = applySpotAction(state, "service-seam", world, archive).state;
   const early = applySpotAction(state, "three-cut-marks", world, archive);
   assert.equal(early.accepted, false);
-  assert.equal(getQuestProgress(world, early.state, "quest-three-marks").ready, false);
+  assert.equal(
+    getQuestProgress(world, early.state, "quest-three-marks").ready,
+    false,
+  );
 
   state = applySpotAction(early.state, "relay-plate", world, archive).state;
   state = applySpotAction(state, "return-pipe", world, archive).state;
   const progress = getQuestProgress(world, state, "quest-three-marks");
-  assert.deepEqual([progress.completed, progress.total, progress.ready], [3, 3, true]);
+  assert.deepEqual(
+    [progress.completed, progress.total, progress.ready],
+    [3, 3, true],
+  );
 
-  const completed = applySpotAction(state, "three-cut-marks", world, archive, "2026-12-01T10:05:00.000Z");
+  const completed = applySpotAction(
+    state,
+    "three-cut-marks",
+    world,
+    archive,
+    "2026-12-01T10:05:00.000Z",
+  );
   assert.equal(completed.accepted, true);
-  assert.equal(completed.state.questStates["quest-three-marks"].status, "complete");
+  assert.equal(
+    completed.state.questStates["quest-three-marks"].status,
+    "complete",
+  );
   assert.ok(completed.state.inventoryObjectIds.includes("obj-return-rubbing"));
   assert.equal(completed.state.flags["return-channel-pattern-read"], true);
 
-  const repeated = applySpotAction(completed.state, "three-cut-marks", world, archive);
-  assert.equal(repeated.state.inventoryObjectIds.filter(id => id === "obj-return-rubbing").length, 1);
+  const repeated = applySpotAction(
+    completed.state,
+    "three-cut-marks",
+    world,
+    archive,
+  );
+  assert.equal(
+    repeated.state.inventoryObjectIds.filter(
+      (id) => id === "obj-return-rubbing",
+    ).length,
+    1,
+  );
 });
 
 test("listen and operate use explicit, repeatable state rather than random progression", () => {
@@ -103,7 +191,11 @@ test("listen and operate use explicit, repeatable state rather than random progr
 
 test("field impressions are local interpretive notes and settings are independent", () => {
   let state = createInitialState(world);
-  const result = recordImpression(state, "The hum seems to continue after I leave.", "2026-12-01T10:00:00.000Z");
+  const result = recordImpression(
+    state,
+    "The hum seems to continue after I leave.",
+    "2026-12-01T10:00:00.000Z",
+  );
   assert.equal(result.accepted, true);
   assert.equal(result.state.notebookEntries[0].truthLayer, "interpretive");
   assert.equal(recordImpression(result.state, "   ").accepted, false);
@@ -117,15 +209,33 @@ test("field impressions are local interpretive notes and settings are independen
 test("save validation rejects malformed notes and unknown source records", () => {
   const state = createInitialState(world);
   const malformedNote = structuredClone(state);
-  malformedNote.notebookEntries.push({ id: "bad", type: "note", truthLayer: "documentary", text: 42, createdAt: "now" });
-  assert.ok(validateState(malformedNote, world).some(error => error.includes("notebookEntries")));
+  malformedNote.notebookEntries.push({
+    id: "bad",
+    type: "note",
+    truthLayer: "documentary",
+    text: 42,
+    createdAt: "now",
+  });
+  assert.ok(
+    validateState(malformedNote, world).some((error) =>
+      error.includes("notebookEntries"),
+    ),
+  );
   const unknownRecord = structuredClone(state);
   unknownRecord.viewedArchiveRecordIds.push("photo-not-in-world");
-  assert.ok(validateState(unknownRecord, world).some(error => error.includes("archive record")));
+  assert.ok(
+    validateState(unknownRecord, world).some((error) =>
+      error.includes("archive record"),
+    ),
+  );
 });
 
 test("save version migration fills version-one fields without changing the selected scene", () => {
-  const old = { schemaVersion: 0, currentSceneId: "machine-interior", visitedSceneIds: ["cabinet-forecourt", "machine-interior"] };
+  const old = {
+    schemaVersion: 0,
+    currentSceneId: "machine-interior",
+    visitedSceneIds: ["cabinet-forecourt", "machine-interior"],
+  };
   const migrated = migrateSnapshot(old, world);
   assert.equal(migrated.ok, true);
   assert.equal(migrated.migrated, true);
@@ -145,7 +255,11 @@ test("corrupt primary saves are preserved and a valid backup is recovered", () =
   assert.equal(loaded.warning, "corrupt-json");
   assert.ok(storage.getItem(RECOVERY_KEY));
   assert.equal(loaded.state.currentSceneId, world.startingSceneId);
-  const afterRecoveryWrite = saveState(storage, loaded.state, "2026-12-01T12:01:00.000Z");
+  const afterRecoveryWrite = saveState(
+    storage,
+    loaded.state,
+    "2026-12-01T12:01:00.000Z",
+  );
   assert.equal(JSON.parse(storage.getItem(BACKUP_KEY)).schemaVersion, 1);
 });
 
@@ -158,7 +272,11 @@ test("save writes a previous snapshot to backup and future imports do not overwr
   saveState(storage, state, "2026-12-01T11:01:00.000Z");
   assert.equal(storage.getItem(BACKUP_KEY), first);
   const before = storage.getItem(SAVE_KEY);
-  const imported = importSave(JSON.stringify({ schemaVersion: 99 }), storage, world);
+  const imported = importSave(
+    JSON.stringify({ schemaVersion: 99 }),
+    storage,
+    world,
+  );
   assert.equal(imported.ok, false);
   assert.equal(imported.reason, "future-version");
   assert.equal(storage.getItem(SAVE_KEY), before);
@@ -166,7 +284,11 @@ test("save writes a previous snapshot to backup and future imports do not overwr
 
 test("future-version primary saves are preserved and opened read-only", () => {
   const storage = new MemoryStorage();
-  const future = JSON.stringify({ schemaVersion: 9, currentSceneId: world.startingSceneId, futureField: "keep-me" });
+  const future = JSON.stringify({
+    schemaVersion: 9,
+    currentSceneId: world.startingSceneId,
+    futureField: "keep-me",
+  });
   storage.setItem(SAVE_KEY, future);
   const loaded = loadSave(storage, world, "2026-12-01T12:00:00.000Z");
   assert.equal(loaded.readOnly, true);
@@ -177,7 +299,8 @@ test("future-version primary saves are preserved and opened read-only", () => {
 
 test("reset clears only the game save namespace", () => {
   const storage = new MemoryStorage();
-  for (const key of [SAVE_KEY, BACKUP_KEY, RECOVERY_KEY]) storage.setItem(key, "game-data");
+  for (const key of [SAVE_KEY, BACKUP_KEY, RECOVERY_KEY])
+    storage.setItem(key, "game-data");
   storage.setItem("jihanki.receipts.v1", "archive-receipt");
   storage.setItem("jihanki.collection.v1", "archive-collection");
   const result = resetSave(storage, world);

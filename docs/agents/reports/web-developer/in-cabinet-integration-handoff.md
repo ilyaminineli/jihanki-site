@@ -15,15 +15,15 @@ This handoff records an integration implementation, not final owner acceptance. 
 
 ## 2. Files changed by Web Developer
 
-| File | Change |
-| --- | --- |
-| \`index.html\` | Removed the separate game launch link; loads CRT styling, Systems engine scripts in contract order, then the cabinet host adapter. Original machine markup and controls remain. |
-| \`game.html\` | Replaced the separate playable page with a redirect to \`./index.html\` for old inbound links. |
+| File                         | Change                                                                                                                                                                                                                                                      |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| \`index.html\`               | Removed the separate game launch link; loads CRT styling, Systems engine scripts in contract order, then the cabinet host adapter. Original machine markup and controls remain.                                                                             |
+| \`game.html\`                | Replaced the separate playable page with a redirect to \`./index.html\` for old inbound links.                                                                                                                                                              |
 | \`js/game/cabinet-host.mjs\` | New in-CRT renderer/adapter. Reads \`machineDisplay\` from the Systems engine snapshot, renders authored hotspots and game panels inside \`#screen-content\`, adds contextual archive return controls, and routes HOME/pickup through the original machine. |
-| \`css/crt-game.css\` | Styles only the CRT-hosted display, hotspots, panels and contextual return action. No second application shell or full-page game layout. Includes narrow-screen and reduced-motion rules. |
-| \`sw.js\` | Updated cache namespace to v62; removed the standalone game page and old game-only app/CSS from the shell cache; added the integrated engine, adapter and CRT stylesheet. |
-| \`js/interaction-model.js\` | Added the machine-level \`game\` view and explicit \`ENTER_GAME_MODE\` / \`EXIT_GAME_MODE\` transitions. This state describes the machine's active display mode only; it does not contain game inventory, quests or save data. |
-| \`js/machine.js\` | Exposes \`JIHANKI_MACHINE.enterGameMode()\` and \`exitGameMode()\` to transition the existing machine model. It rejects entry during service or a pending purchase and does not change the native selector or COIN handlers. |
+| \`css/crt-game.css\`         | Styles only the CRT-hosted display, hotspots, panels and contextual return action. No second application shell or full-page game layout. Includes narrow-screen and reduced-motion rules.                                                                   |
+| \`sw.js\`                    | Updated cache namespace to v62; removed the standalone game page and old game-only app/CSS from the shell cache; added the integrated engine, adapter and CRT stylesheet.                                                                                   |
+| \`js/interaction-model.js\`  | Added the machine-level \`game\` view and explicit \`ENTER_GAME_MODE\` / \`EXIT_GAME_MODE\` transitions. This state describes the machine's active display mode only; it does not contain game inventory, quests or save data.                              |
+| \`js/machine.js\`            | Exposes \`JIHANKI_MACHINE.enterGameMode()\` and \`exitGameMode()\` to transition the existing machine model. It rejects entry during service or a pending purchase and does not change the native selector or COIN handlers.                                |
 
 No Game Designer scene/quest files, Systems engine/state/save/schema files, Sound Designer soundscape files, or QA-owned reports/tests were modified by this role.
 
@@ -65,35 +65,35 @@ The adapter uses the existing \`window.JIHANKI_AUDIO\` owner and its existing pr
 
 ## 5. Separate-game assumptions replaced
 
-| Previous assumption | Corrected implementation |
-| --- | --- |
-| \`game.html\` is the game destination | Redirect-only compatibility stub; \`index.html\` is the only player-facing application. |
-| The cabinet launches another game page | Entry comes from \`photo-02\`'s contextual **FOLLOW RETURN TRACE** action. |
-| A separate full-page shell owns scenes and controls | Game scenes/panels occupy the original CRT surface only. |
-| Game UI duplicates the machine controls | Existing selector, COIN, HOME and pickup controls remain authoritative; adapter only adds contextual CRT content. |
-| Scene navigation is browser navigation | Scene changes use the engine and machine-state transitions. |
-| Game state is mixed into archive transactions | Engine save and machine/archive purchase model remain separate. |
+| Previous assumption                                 | Corrected implementation                                                                                          |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| \`game.html\` is the game destination               | Redirect-only compatibility stub; \`index.html\` is the only player-facing application.                           |
+| The cabinet launches another game page              | Entry comes from \`photo-02\`'s contextual **FOLLOW RETURN TRACE** action.                                        |
+| A separate full-page shell owns scenes and controls | Game scenes/panels occupy the original CRT surface only.                                                          |
+| Game UI duplicates the machine controls             | Existing selector, COIN, HOME and pickup controls remain authoritative; adapter only adds contextual CRT content. |
+| Scene navigation is browser navigation              | Scene changes use the engine and machine-state transitions.                                                       |
+| Game state is mixed into archive transactions       | Engine save and machine/archive purchase model remain separate.                                                   |
 
 ## 6. Commits pushed by this role
 
 The following commits were made directly to the shared branch, without merging or deployment:
 
-| Commit | Message |
-| --- | --- |
-| \`bea44fa4b1b99accd1da281ca741a86469bbba8b\` | \`web: add the CRT-hosted Cabinet Forecourt adapter\` |
-| \`27cf3a03a48df0fc4239b2cf059d2098709f90ec\` | \`web: style Cabinet Forecourt inside the original CRT\` |
-| \`80f101d1592edbcfee9858a5d0faa560208a6405\` | \`web: make the original cabinet the game host\` |
-| \`46a7f3ad104d423bd2f9844e09d2d3ff53c227e4\` | \`web: retire the separate game page in favour of the cabinet\` |
-| \`47526de54353ce7db822ff46b0104a1217e106d3\` | \`web: cache the in-cabinet game integration\` |
-| \`000bf2f3193a25b1fb6d0adbe0f673d9ef1acdd2\` | \`web: align the CRT host with cabinet control semantics\` |
-| \`e79dfd9aacf507c699f668bbe175b5a7f4ab947d\` | \`web: render authored hotspots within the original CRT\` |
-| \`d34341b675e0285b73bcfba0ec73bc5faedd32c7\` | \`web: arbitrate game pickup against archive transactions\` |
+| Commit                                       | Message                                                            |
+| -------------------------------------------- | ------------------------------------------------------------------ |
+| \`bea44fa4b1b99accd1da281ca741a86469bbba8b\` | \`web: add the CRT-hosted Cabinet Forecourt adapter\`              |
+| \`27cf3a03a48df0fc4239b2cf059d2098709f90ec\` | \`web: style Cabinet Forecourt inside the original CRT\`           |
+| \`80f101d1592edbcfee9858a5d0faa560208a6405\` | \`web: make the original cabinet the game host\`                   |
+| \`46a7f3ad104d423bd2f9844e09d2d3ff53c227e4\` | \`web: retire the separate game page in favour of the cabinet\`    |
+| \`47526de54353ce7db822ff46b0104a1217e106d3\` | \`web: cache the in-cabinet game integration\`                     |
+| \`000bf2f3193a25b1fb6d0adbe0f673d9ef1acdd2\` | \`web: align the CRT host with cabinet control semantics\`         |
+| \`e79dfd9aacf507c699f668bbe175b5a7f4ab947d\` | \`web: render authored hotspots within the original CRT\`          |
+| \`d34341b675e0285b73bcfba0ec73bc5faedd32c7\` | \`web: arbitrate game pickup against archive transactions\`        |
 | \`3f3543eb10dddfca7c655d4c08a8348eef74bb06\` | \`web: preserve archive pickup unless the Carbon Slip is pending\` |
-| \`d3a8ff030d610eccb24be425dda0cf2327d0ff77\` | \`web: keep hotspot focus outside pickup arbitration checks\` |
-| \`568236749fa02af103eb6138a44da15ff60d2611\` | \`web: add explicit machine game-mode transitions\` |
-| \`8983be6eaa690a363fec705721f8b95a06169d4f\` | \`web: expose machine-owned game mode transitions\` |
-| \`e0ea553c95c8c20b56a558d32189b252c16e31e8\` | \`web: connect CRT gameplay to the machine view state\` |
-| \`d1c6c6995a19610b0c12abf94cdaccc8b871c45b\` | \`web: route Return Channel pickup to the game Pocket\` |
+| \`d3a8ff030d610eccb24be425dda0cf2327d0ff77\` | \`web: keep hotspot focus outside pickup arbitration checks\`      |
+| \`568236749fa02af103eb6138a44da15ff60d2611\` | \`web: add explicit machine game-mode transitions\`                |
+| \`8983be6eaa690a363fec705721f8b95a06169d4f\` | \`web: expose machine-owned game mode transitions\`                |
+| \`e0ea553c95c8c20b56a558d32189b252c16e31e8\` | \`web: connect CRT gameplay to the machine view state\`            |
+| \`d1c6c6995a19610b0c12abf94cdaccc8b871c45b\` | \`web: route Return Channel pickup to the game Pocket\`            |
 
 A prior Web Developer contribution, \`2e262ca97d1de27b5067757b64ac46f641d0c39a\`, improved secondary-text contrast and advanced the service-worker cache before this owner correction.
 

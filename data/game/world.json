@@ -4,9 +4,7 @@
   "title": "Cabinet Forecourt — CRT Trace",
   "description": "An optional fictional machine-world trace reached through the canonical PHOTO archive and rendered entirely inside the original JIHANKI CRT. The physical cabinet remains the persistent world and interface.",
   "startingSceneId": "cabinet-forecourt",
-  "archiveRecordIds": [
-    "photo-02"
-  ],
+  "archiveRecordIds": ["photo-02"],
   "audio": {
     "ambient": "media/sound/jihanki-sfx/jihanki-music-loop.opus",
     "description": "Use only the original window.JIHANKI_AUDIO owner and shared mute preference. Ambient sound is optional and never carries an essential clue."
@@ -22,9 +20,7 @@
       "description": "The CRT presents a quiet roadside signal connected by an authored trace to the documentary archive. This is a fictional display state inside the original JIHANKI machine. The physical cabinet remains visible around the screen; it is not redrawn inside the CRT or replaced by another interface.",
       "orientation": "PHOTO opens canonical photo-02; FOLLOW RETURN TRACE enters or resumes this CRT view. Physical HOME exits to ordinary JIHANKI home without clearing the game save; BACK TO TRACE restores the saved game view after archive browsing.",
       "entryConditions": [],
-      "exits": [
-        "machine-interior"
-      ],
+      "exits": ["machine-interior"],
       "spots": [
         {
           "id": "cabinet-face",
@@ -101,9 +97,7 @@
       "description": "The CRT presents a compact diagram of an internal return path: a relay plate, a pipe and a paper slot. This is a fictional view into the machine's internal geography, not a separate walkable room or a second game application. The physical cabinet remains the frame.",
       "orientation": "BACK TO TRACE restores this view after archive browsing; MEMORY / PICK UP opens the game Pocket. Physical HOME exits to ordinary JIHANKI home without clearing the game save; use the channel-return hotspot to return to Forecourt.",
       "entryConditions": [],
-      "exits": [
-        "cabinet-forecourt"
-      ],
+      "exits": ["cabinet-forecourt"],
       "spots": [
         {
           "id": "relay-plate",
@@ -196,12 +190,8 @@
       "sourceRecordIds": [],
       "stackable": false,
       "persistent": true,
-      "useTargets": [
-        "slip-slot"
-      ],
-      "availableSceneIds": [
-        "cabinet-forecourt"
-      ]
+      "useTargets": ["slip-slot"],
+      "availableSceneIds": ["cabinet-forecourt"]
     },
     {
       "id": "obj-return-rubbing",

@@ -46,7 +46,9 @@ test("view navigation, overlays and service return obey the transition table", a
   assert.equal(closedAgain.accepted, false);
   assert.equal(closedAgain.reason, "overlay-already-closed");
 
-  const invalidPanel = model.transition(state, "OPEN_PANEL", { view: "service" });
+  const invalidPanel = model.transition(state, "OPEN_PANEL", {
+    view: "service",
+  });
   assert.equal(invalidPanel.accepted, false);
   assert.equal(invalidPanel.reason, "invalid-panel-view");
 
@@ -86,45 +88,58 @@ test("purchase gates, pending reservation and receipt-matched completion are enf
   let state = model.createState();
 
   let result = model.transition(state, "PURCHASE_ATTEMPT", {
-    itemId: "photo-127", live: true, available: true
+    itemId: "photo-127",
+    live: true,
+    available: true,
   });
   assert.equal(result.accepted, false);
   assert.equal(result.reason, "no-credit");
 
   state = accepted(model, state, "INSERT_CREDIT");
   result = model.transition(state, "PURCHASE_ATTEMPT", {
-    itemId: "photo-127", live: false, available: true
+    itemId: "photo-127",
+    live: false,
+    available: true,
   });
   assert.equal(result.accepted, false);
   assert.equal(result.reason, "not-in-live-catalogue");
 
   result = model.transition(state, "PURCHASE_ATTEMPT", {
-    itemId: "photo-127", live: true, available: false, stockStatus: "sold-out"
+    itemId: "photo-127",
+    live: true,
+    available: false,
+    stockStatus: "sold-out",
   });
   assert.equal(result.accepted, false);
   assert.equal(result.reason, "sold-out");
 
   state = accepted(model, state, "PURCHASE_ATTEMPT", {
-    itemId: "photo-127", live: true, available: true
+    itemId: "photo-127",
+    live: true,
+    available: true,
   });
   assert.equal(state.credits, 0);
   assert.equal(state.purchasePending, true);
   assert.equal(state.transaction.status, "pending");
 
   result = model.transition(state, "PURCHASE_ATTEMPT", {
-    itemId: "photo-173", live: true, available: true
+    itemId: "photo-173",
+    live: true,
+    available: true,
   });
   assert.equal(result.accepted, false);
   assert.equal(result.reason, "transaction-busy");
 
   result = model.transition(state, "PURCHASE_COMPLETE", {
-    itemId: "photo-173", receiptCode: "JHK-TEST"
+    itemId: "photo-173",
+    receiptCode: "JHK-TEST",
   });
   assert.equal(result.accepted, false);
   assert.equal(result.reason, "no-matching-pending-purchase");
 
   state = accepted(model, state, "PURCHASE_COMPLETE", {
-    itemId: "photo-127", receiptCode: "JHK-TEST"
+    itemId: "photo-127",
+    receiptCode: "JHK-TEST",
   });
   assert.equal(state.purchasePending, false);
   assert.equal(state.transaction.status, "dispensed");
@@ -135,15 +150,20 @@ test("abort and explicit recovery refund a reserved credit exactly once", async 
   const model = await modelForTest();
   let state = accepted(model, model.createState(), "INSERT_CREDIT");
   state = accepted(model, state, "PURCHASE_ATTEMPT", {
-    itemId: "photo-127", live: true, available: true
+    itemId: "photo-127",
+    live: true,
+    available: true,
   });
 
-  let result = model.transition(state, "PURCHASE_ABORT", { itemId: "photo-173" });
+  let result = model.transition(state, "PURCHASE_ABORT", {
+    itemId: "photo-173",
+  });
   assert.equal(result.accepted, false);
   assert.equal(result.reason, "no-matching-pending-purchase");
 
   state = accepted(model, state, "PURCHASE_ABORT", {
-    itemId: "photo-127", reason: "test-abort"
+    itemId: "photo-127",
+    reason: "test-abort",
   });
   assert.equal(state.credits, 1);
   assert.equal(state.purchasePending, false);
@@ -154,7 +174,9 @@ test("abort and explicit recovery refund a reserved credit exactly once", async 
   assert.equal(result.reason, "nothing-to-recover");
 
   state = accepted(model, state, "PURCHASE_ATTEMPT", {
-    itemId: "photo-173", live: true, available: true
+    itemId: "photo-173",
+    live: true,
+    available: true,
   });
   state = accepted(model, state, "RECOVER", { reason: "reload-recovery" });
   assert.equal(state.credits, 1);
@@ -166,7 +188,9 @@ test("leaving a pending transaction for home recovers its reserved credit", asyn
   const model = await modelForTest();
   let state = accepted(model, model.createState(), "INSERT_CREDIT");
   state = accepted(model, state, "PURCHASE_ATTEMPT", {
-    itemId: "photo-127", live: true, available: true
+    itemId: "photo-127",
+    live: true,
+    available: true,
   });
 
   state = accepted(model, state, "NAVIGATE_HOME");
@@ -182,25 +206,28 @@ test("receipt actions must reference the currently dispensed receipt", async () 
   const model = await modelForTest();
   let state = accepted(model, model.createState(), "INSERT_CREDIT");
   state = accepted(model, state, "PURCHASE_ATTEMPT", {
-    itemId: "photo-127", live: true, available: true
+    itemId: "photo-127",
+    live: true,
+    available: true,
   });
   state = accepted(model, state, "PURCHASE_COMPLETE", {
-    itemId: "photo-127", receiptCode: "JHK-TEST-002"
+    itemId: "photo-127",
+    receiptCode: "JHK-TEST-002",
   });
 
   let result = model.transition(state, "RECEIPT_DOWNLOAD_STARTED", {
-    receiptCode: "WRONG-CODE"
+    receiptCode: "WRONG-CODE",
   });
   assert.equal(result.accepted, false);
   assert.equal(result.reason, "receipt-does-not-match-current-transaction");
 
   state = accepted(model, state, "RECEIPT_DOWNLOAD_STARTED", {
-    receiptCode: "JHK-TEST-002"
+    receiptCode: "JHK-TEST-002",
   });
   assert.equal(state.transaction.status, "receipt-download-started");
 
   state = accepted(model, state, "RECEIPT_PRINT_DIALOG_OPENED", {
-    receiptCode: "JHK-TEST-002"
+    receiptCode: "JHK-TEST-002",
   });
   assert.equal(state.transaction.status, "print-dialog-opened");
 });

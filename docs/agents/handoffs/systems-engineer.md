@@ -47,22 +47,22 @@ The one-application contract remains binding: `index.html` is the only player-fa
 
 Systems-owned source remains at these exact blob SHAs:
 
-| Path | Current blob SHA | Final-round result |
-| --- | --- | --- |
-| `js/game-conditions.js` | `c454a510acb7ea14fca5321904d8bb34c5e3944b` | No change; condition evaluator and reference validation retained. |
-| `js/game-state.js` | `9f55a17bc77773ec4335c78058c6d0ed67beae69` | No change; bounded, validated game-only state retained. |
-| `js/game-save.js` | `adba768adfedcbcb427e13a3fb4e5467fcc967d6` | No change; versioned storage, migration, backup/recovery and reset isolation retained. |
-| `js/game-engine.js` | `212ad896940e38cb334676ff1744fcd85b8f8c7d` | No change; public API and game progression retained. |
-| `schemas/game-world.schema.json` | `1aac2e59db3dff16740deb3cb3ccee45200a8a0c` | No change. |
-| `schemas/game-objects.schema.json` | `f58cc88f15843220e66cf1ac93334d14bc8b9b68` | No change. |
-| `schemas/game-quest.schema.json` | `7d76639b491fcbd805ec0263865a714f63ef624d` | No change. |
-| `schemas/game-save.schema.json` | `82953b5db5e88700d962bcce15737b183968e6ae` | No change. |
-| `tests/game-engine-core.test.mjs` | `63bbea6bd83e7c746afb1497f9d30c449bd0b5f3` | One test title clarified; assertions unchanged. |
-| `tests/game-engine-save.test.mjs` | `80378333ed2851090e9fb1369ee50b509576ef9b` | No change. |
+| Path                               | Current blob SHA                           | Final-round result                                                                     |
+| ---------------------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------- |
+| `js/game-conditions.js`            | `c454a510acb7ea14fca5321904d8bb34c5e3944b` | No change; condition evaluator and reference validation retained.                      |
+| `js/game-state.js`                 | `9f55a17bc77773ec4335c78058c6d0ed67beae69` | No change; bounded, validated game-only state retained.                                |
+| `js/game-save.js`                  | `adba768adfedcbcb427e13a3fb4e5467fcc967d6` | No change; versioned storage, migration, backup/recovery and reset isolation retained. |
+| `js/game-engine.js`                | `212ad896940e38cb334676ff1744fcd85b8f8c7d` | No change; public API and game progression retained.                                   |
+| `schemas/game-world.schema.json`   | `1aac2e59db3dff16740deb3cb3ccee45200a8a0c` | No change.                                                                             |
+| `schemas/game-objects.schema.json` | `f58cc88f15843220e66cf1ac93334d14bc8b9b68` | No change.                                                                             |
+| `schemas/game-quest.schema.json`   | `7d76639b491fcbd805ec0263865a714f63ef624d` | No change.                                                                             |
+| `schemas/game-save.schema.json`    | `82953b5db5e88700d962bcce15737b183968e6ae` | No change.                                                                             |
+| `tests/game-engine-core.test.mjs`  | `63bbea6bd83e7c746afb1497f9d30c449bd0b5f3` | One test title clarified; assertions unchanged.                                        |
+| `tests/game-engine-save.test.mjs`  | `80378333ed2851090e9fb1369ee50b509576ef9b` | No change.                                                                             |
 
 The host remains Web-owned at `js/game/cabinet-host.mjs` blob `cdaa7711cda9823be190cf87ac5618d3b86155db`. It constructs the engine from the current composite `data/game/world.json`; the host's Field Notebook form calls `engine.recordImpression()`. No Systems change to the host, world data, machine controller or audio module was made.
 
-**Important HOME distinction:** engine `returnToStart()` returns to the configured starting *game-world scene* and preserves game progress. It is not physical cabinet HOME. Physical HOME and active-scene Escape are Web/machine-owned and use `JIHANKI_MACHINE.exitGameMode()`, preserving the engine save. The Systems-owned test title previously said “physical HOME” while calling `engine.returnToStart()`; commit `b718559b9e488c05a62a8d7c89d9cee50fb48085` corrects that title to identify the in-world engine method. Its setup and assertions are unchanged.
+**Important HOME distinction:** engine `returnToStart()` returns to the configured starting _game-world scene_ and preserves game progress. It is not physical cabinet HOME. Physical HOME and active-scene Escape are Web/machine-owned and use `JIHANKI_MACHINE.exitGameMode()`, preserving the engine save. The Systems-owned test title previously said “physical HOME” while calling `engine.returnToStart()`; commit `b718559b9e488c05a62a8d7c89d9cee50fb48085` corrects that title to identify the in-world engine method. Its setup and assertions are unchanged.
 
 ### Current public engine and state contract
 
@@ -71,6 +71,7 @@ The active API remains version 1: `getSnapshot`, `subscribe`, `enterScene`, `ret
 The engine remains responsible for deterministic condition evaluation, scene-local inspection, repeat-safe object acquisition/use, authored quest progression and isolated game state. Relevant event vocabulary used by the current Sound/Web contract includes `object-collected` and `machine-operated`; `sound-heard` records selection of Listen and is not proof of audible playback. The engine remains audio-agnostic; the existing machine audio API remains the only sound/mute owner.
 
 The save remains `jihanki-game-engine-save`, schema version 1, using only:
+
 - `jihanki.game-engine.save.v1`
 - `jihanki.game-engine.backup.v1`
 - `jihanki.game-engine.recovery.v1`
@@ -87,9 +88,9 @@ This source implementation is not an approval decision. **JH-OWN-001 remains BLO
 
 The following GitHub Actions jobs ran on the exact inspected branch commit `b718559b9e488c05a62a8d7c89d9cee50fb48085`:
 
-| Workflow | Run ID | Result | Evidence |
-| --- | --- | --- | --- |
-| JIHANKI QA baseline | `46734630959` | **PASS** | `node --test tests/*.test.mjs`; 89 tests, 89 passed, 0 failed, 0 skipped, 0 TODO. Node.js 22. The run includes Systems engine/core and save tests. |
+| Workflow                        | Run ID        | Result   | Evidence                                                                                                                                                                                                                                                                                                              |
+| ------------------------------- | ------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| JIHANKI QA baseline             | `46734630959` | **PASS** | `node --test tests/*.test.mjs`; 89 tests, 89 passed, 0 failed, 0 skipped, 0 TODO. Node.js 22. The run includes Systems engine/core and save tests.                                                                                                                                                                    |
 | Archive and reference integrity | `46734631028` | **PASS** | JavaScript syntax checks; `node scripts/validate-game.mjs`; `node --test tests/game-core.test.mjs` (14/14); `node scripts/validate-interface.mjs`; `node scripts/validate-archive.mjs`; `node scripts/build-media-manifest.mjs --check`. Archive validation covered 361 runtime archive records and 341 media assets. |
 
 The previously reported two broken relative links in Game Designer-owned documents were repaired by Game Design commits `fb3501cb14d214773098e763d9d17eb9d3495e73` and `f7ef9ce3a97c2fed348abc281aa59f64fba26a54`; the archive validator then passed on the exact Systems test commit above.
@@ -108,7 +109,6 @@ The previously reported two broken relative links in Game Designer-owned documen
 The Work Board currently still records JH-SYS-001 as `handoff-refresh-needed` and JH-SYS-002 as `blocked`; the Integration Coordinator owns that reconciliation. This handoff does not edit the Work Board or Feature Registry.
 
 ---
-
 
 **Task:** JH-SYS-001 — Systems canonical handoff refresh  
 **Role:** Systems Engineer  
@@ -155,7 +155,7 @@ The host fetches `data/game/world.json` and constructs the engine with:
 window.JIHANKI_GAME_ENGINE.create({
   world,
   objects: world.objects,
-  quests: world.quests
+  quests: world.quests,
 });
 ```
 
@@ -163,12 +163,12 @@ The composite `data/game/world.json` is the active content definition. Do not su
 
 ### Systems-owned source files
 
-| Path | Responsibility | Inspected blob SHA |
-| --- | --- | --- |
-| `js/game-conditions.js` | Deterministic condition evaluation and condition reference validation | `c454a510acb7ea14fca5321904d8bb34c5e3944b` |
-| `js/game-state.js` | Initial state, truth layers, bounded events/notebook, state validation | `9f55a17bc77773ec4335c78058c6d0ed67beae69` |
-| `js/game-save.js` | Versioned game-only storage, migration, backup/recovery, import/export/reset | `adba768adfedcbcb427e13a3fb4e5467fcc967d6` |
-| `js/game-engine.js` | Public engine API, action dispatch, scene/object/quest progression and subscriptions | `212ad896940e38cb334676ff1744fcd85b8f8c7d` |
+| Path                    | Responsibility                                                                       | Inspected blob SHA                         |
+| ----------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------ |
+| `js/game-conditions.js` | Deterministic condition evaluation and condition reference validation                | `c454a510acb7ea14fca5321904d8bb34c5e3944b` |
+| `js/game-state.js`      | Initial state, truth layers, bounded events/notebook, state validation               | `9f55a17bc77773ec4335c78058c6d0ed67beae69` |
+| `js/game-save.js`       | Versioned game-only storage, migration, backup/recovery, import/export/reset         | `adba768adfedcbcb427e13a3fb4e5467fcc967d6` |
+| `js/game-engine.js`     | Public engine API, action dispatch, scene/object/quest progression and subscriptions | `212ad896940e38cb334676ff1744fcd85b8f8c7d` |
 
 Schemas under `schemas/`:
 
@@ -187,27 +187,27 @@ The browser global is `window.JIHANKI_GAME_ENGINE` (API version 1). The factory 
 const engine = window.JIHANKI_GAME_ENGINE.create({
   world,
   objects: world.objects,
-  quests: world.quests
+  quests: world.quests,
 });
 ```
 
 The engine instance currently exposes:
 
-| Method | Contract |
-| --- | --- |
-| `getSnapshot()` | Returns a detached snapshot of game state, current scene, derived machine-display data, inventory, quest summaries and persistence availability/read-only status. |
-| `subscribe(listener)` | Receives a new snapshot and event after accepted state changes; returns an unsubscribe function. Listener errors do not interrupt state progression. |
-| `enterScene(sceneId)` | Enters a scene only when it is a declared current-scene exit. |
-| `returnToStart()` | Returns to the world's configured starting scene without clearing progress. This is an in-world scene return, **not** physical machine HOME. |
-| `inspect(hotspotId)` | Inspects a hotspot in the current scene. |
-| `collect(objectId)` | Collects an object available in the current scene; repeat collection is idempotent. |
-| `useObject(objectId, targetId)` | Validates inventory ownership and the object's allowed target before recording use. |
-| `performAction(actionId)` | Dispatches the authored action for a current-scene hotspot. |
-| `recordImpression(value)` | Records a bounded interpretive visitor note in the game-local notebook. See §7. |
-| `save()` | Persists the current game state unless the save is read-only or storage is unavailable. |
-| `exportSave()` | Produces a versioned game-save envelope. A preserved future-version save is exported without overwriting it. |
-| `importSave(data)` | Validates format, schema, world identity and state before persisting imported state. |
-| `reset()` | Resets only the game engine save namespace. |
+| Method                          | Contract                                                                                                                                                          |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `getSnapshot()`                 | Returns a detached snapshot of game state, current scene, derived machine-display data, inventory, quest summaries and persistence availability/read-only status. |
+| `subscribe(listener)`           | Receives a new snapshot and event after accepted state changes; returns an unsubscribe function. Listener errors do not interrupt state progression.              |
+| `enterScene(sceneId)`           | Enters a scene only when it is a declared current-scene exit.                                                                                                     |
+| `returnToStart()`               | Returns to the world's configured starting scene without clearing progress. This is an in-world scene return, **not** physical machine HOME.                      |
+| `inspect(hotspotId)`            | Inspects a hotspot in the current scene.                                                                                                                          |
+| `collect(objectId)`             | Collects an object available in the current scene; repeat collection is idempotent.                                                                               |
+| `useObject(objectId, targetId)` | Validates inventory ownership and the object's allowed target before recording use.                                                                               |
+| `performAction(actionId)`       | Dispatches the authored action for a current-scene hotspot.                                                                                                       |
+| `recordImpression(value)`       | Records a bounded interpretive visitor note in the game-local notebook. See §7.                                                                                   |
+| `save()`                        | Persists the current game state unless the save is read-only or storage is unavailable.                                                                           |
+| `exportSave()`                  | Produces a versioned game-save envelope. A preserved future-version save is exported without overwriting it.                                                      |
+| `importSave(data)`              | Validates format, schema, world identity and state before persisting imported state.                                                                              |
+| `reset()`                       | Resets only the game engine save namespace.                                                                                                                       |
 
 State-changing results use `accepted`, `reason` and `snapshot`, with optional `result` details. Do not make the engine responsible for DOM rendering, focus, machine navigation, audio playback or archive transactions.
 
@@ -248,10 +248,10 @@ The machine's audio mute preference is intentionally not a game setting. The exi
 
 The save format is `jihanki-game-engine-save`, schema version 1. The active keys are:
 
-| Key | Purpose |
-| --- | --- |
-| `jihanki.game-engine.save.v1` | Primary game state |
-| `jihanki.game-engine.backup.v1` | Previous valid primary snapshot |
+| Key                               | Purpose                                                               |
+| --------------------------------- | --------------------------------------------------------------------- |
+| `jihanki.game-engine.save.v1`     | Primary game state                                                    |
+| `jihanki.game-engine.backup.v1`   | Previous valid primary snapshot                                       |
 | `jihanki.game-engine.recovery.v1` | Preserved raw data and reason when a save cannot be accepted/replaced |
 
 Important behaviours verified by source inspection and represented in Systems-owned tests:
@@ -275,7 +275,7 @@ The engine is mounted inside the original cabinet by the Web-owned `js/game/cabi
 The latest host implementation routes physical HOME and the active-scene Escape action through the existing machine-owned:
 
 ```js
-window.JIHANKI_MACHINE.exitGameMode()
+window.JIHANKI_MACHINE.exitGameMode();
 ```
 
 On an accepted exit, the machine's original home renderer resumes. The engine is not reset; its game save and progression remain available for contextual re-entry via PHOTO → canonical `photo-02` → FOLLOW RETURN TRACE. The host preserves the distinct BACK TO TRACE return after opening an archive category/record while game mode remains active. Pending-transaction and maintenance guards remain machine-owned.
@@ -301,13 +301,14 @@ This is **implemented in inspected source**; it is not a claim of owner acceptan
 
 ## 8. Feature and current task mapping
 
-| Feature ID | Systems contribution / evidence | Current qualification |
-| --- | --- | --- |
-| JH-FTR-013 — Three Marks | Deterministic three-condition quest evaluation, progress stages and idempotent reward handling in the engine/world contract. | Engine/world automation is present; actual visitor/browser loop still needs integrated verification. `sound-heard` records selection of Listen, not proof that the visitor audibly heard sound. |
-| JH-FTR-014 — game-local save | Versioned primary/backup/recovery save, import/export, migration and isolated reset. | Automated test source exists; browser storage/quota/offline behaviour remains outside this handoff's verification. |
-| JH-FTR-018 — Field Impression | Bounded interpretive-note API, state validation and game-save persistence are present in active source. | Implementation exists; project-owner implement/defer decision and QA/browser acceptance remain unresolved. |
+| Feature ID                    | Systems contribution / evidence                                                                                              | Current qualification                                                                                                                                                                           |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| JH-FTR-013 — Three Marks      | Deterministic three-condition quest evaluation, progress stages and idempotent reward handling in the engine/world contract. | Engine/world automation is present; actual visitor/browser loop still needs integrated verification. `sound-heard` records selection of Listen, not proof that the visitor audibly heard sound. |
+| JH-FTR-014 — game-local save  | Versioned primary/backup/recovery save, import/export, migration and isolated reset.                                         | Automated test source exists; browser storage/quota/offline behaviour remains outside this handoff's verification.                                                                              |
+| JH-FTR-018 — Field Impression | Bounded interpretive-note API, state validation and game-save persistence are present in active source.                      | Implementation exists; project-owner implement/defer decision and QA/browser acceptance remain unresolved.                                                                                      |
 
 Current task:
+
 - **JH-SYS-001:** refresh this canonical handoff. Scope complete after this contribution is committed.
 - **JH-SYS-002:** do not start a new runtime/API implementation while its dependency JH-OWN-001 is blocked. The API and host form already exist in source; the outstanding work is decision/status reconciliation and verification, not inventing a second API.
 
@@ -338,6 +339,7 @@ No real-browser, device, screen-reader, audio audition, offline storage, quota/r
 **Other roles' paths changed by this handoff:** none.
 
 The latest preceding shared changes reviewed include:
+
 - Web host HOME/ESCAPE machine-exit change and regression assertions;
 - Web pictogram, game-control and CRT token updates;
 - refreshed Game Designer, Web Developer, QA and Sound Designer handoffs;

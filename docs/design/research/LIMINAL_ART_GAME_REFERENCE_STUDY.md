@@ -206,15 +206,15 @@ Show the actual sequence of encountered records as a personal exploration chart.
 
 ## 7. Risks and safeguards
 
-| Risk | Safeguard |
-| --- | --- |
-| Dreamlike becomes arbitrary | Every transition has an authored basis or is explicitly labelled as an artistic association. |
-| Liminal becomes generic horror aesthetics | Build atmosphere from real places, recordings, absence, time and recurrence. |
-| Mystery becomes bad usability | Keep back, close, mute, save and orientation actions clear. |
-| Machine metaphor becomes a confusing puzzle | Let visitors use the archive without understanding every machine rule. |
-| More mechanics obscure the source material | Each mechanic must improve an encounter or reveal a meaningful relationship. |
-| Artistic effects change perceived facts | Keep source information stable and distinguish presentation from documentary content. |
-| Mobile design becomes an afterthought | Prototype every interaction on a phone and at default text size. |
+| Risk                                        | Safeguard                                                                                    |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Dreamlike becomes arbitrary                 | Every transition has an authored basis or is explicitly labelled as an artistic association. |
+| Liminal becomes generic horror aesthetics   | Build atmosphere from real places, recordings, absence, time and recurrence.                 |
+| Mystery becomes bad usability               | Keep back, close, mute, save and orientation actions clear.                                  |
+| Machine metaphor becomes a confusing puzzle | Let visitors use the archive without understanding every machine rule.                       |
+| More mechanics obscure the source material  | Each mechanic must improve an encounter or reveal a meaningful relationship.                 |
+| Artistic effects change perceived facts     | Keep source information stable and distinguish presentation from documentary content.        |
+| Mobile design becomes an afterthought       | Prototype every interaction on a phone and at default text size.                             |
 
 ## 8. Suggested evaluation questions
 
@@ -262,7 +262,7 @@ For JIHANKI's own visual language, prefer original pixel objects and characters 
 
 ### About Kikiyama
 
-Kikiyama is a pseudonymous creator whose personal identity remains largely private in public reporting. A 2026 AUTOMATON WEST article uses singular *they* in English and reports that Kikiyama made the original pixel art and music and drew on an actual dream journal. That reporting does not establish a public non-binary self-identification. Do not state the creator's gender identity as fact unless a reliable first-person source confirms it.
+Kikiyama is a pseudonymous creator whose personal identity remains largely private in public reporting. A 2026 AUTOMATON WEST article uses singular _they_ in English and reports that Kikiyama made the original pixel art and music and drew on an actual dream journal. That reporting does not establish a public non-binary self-identification. Do not state the creator's gender identity as fact unless a reliable first-person source confirms it.
 
 A 2018 interview with the PLAYISM team about the reimagining reports that Kikiyama's only concrete creative instruction was: “Don't explain anything.” This is a useful artistic principle for JIHANKI, but it is one creator's choice, not evidence that Japanese people as a whole prefer non-linear or plotless storytelling.
 
@@ -272,7 +272,6 @@ A 2018 interview with the PLAYISM team about the reimagining reports that Kikiya
 - [Operation Rainfall — GDC 2018 interview with the PLAYISM team](https://operationrainfall.com/2018/05/14/yumenikki-dream-diary-gdc-playism-kikiyama/)
 - [Royal College of Psychiatrists — Yume Nikki and the mystery around Kikiyama](https://www.rcpsych.ac.uk/news-and-features/blogs/detail/cultural-blog/2020/07/29/yume-nikki-insights-into-social-isolation-through-playing-a-video-game)
 - [Yume Nikki Index — Project Yume Nikki and its official collaborations](https://yume.wiki/Yume_Nikki:Project_Yume_Nikki)
-
 
 ## Owner-correction briefs — current owner decisions
 

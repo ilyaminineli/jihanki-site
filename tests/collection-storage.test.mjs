@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createBrowserHarness, createMemoryStorage } from "./helpers/browser-harness.mjs";
+import {
+  createBrowserHarness,
+  createMemoryStorage,
+} from "./helpers/browser-harness.mjs";
 
 const archiveRecord = {
   id: "photo-127",
@@ -10,7 +13,7 @@ const archiveRecord = {
   category: "photo",
   author: "taki",
   file: "media/photo/photos_from_japan/taki_photos (47).png",
-  metadata: { locations: ["Satyam 1"], related: ["photo-173"] }
+  metadata: { locations: ["Satyam 1"], related: ["photo-173"] },
 };
 
 async function collectionFor(localStorage = createMemoryStorage()) {
@@ -18,8 +21,8 @@ async function collectionFor(localStorage = createMemoryStorage()) {
     localStorage,
     window: {
       JIHANKI_EVENTS: { record() {} },
-      JIHANKI_ARCHIVE: [archiveRecord]
-    }
+      JIHANKI_ARCHIVE: [archiveRecord],
+    },
   });
   await harness.load("js/collection.js");
   return { api: harness.window.JIHANKI_COLLECTION, localStorage };
@@ -36,7 +39,10 @@ test("collection and collectible survive a fresh module instance in the same bro
   assert.equal(first.api.objects().length, 1);
   assert.equal(first.api.objects()[0].archiveId, "photo-127");
   assert.equal(storage.snapshot()["jihanki.collection.v1"] !== undefined, true);
-  assert.equal(storage.snapshot()["jihanki.collectibles.v1"] !== undefined, true);
+  assert.equal(
+    storage.snapshot()["jihanki.collectibles.v1"] !== undefined,
+    true,
+  );
 
   const reloaded = await collectionFor(storage);
   assert.equal(reloaded.api.count(), 1);
@@ -67,7 +73,7 @@ test("field impressions use stable IDs and repeated awards are idempotent", asyn
     kind: "memory-trace",
     sourceIds: ["photo-127", "photo-173", "photo-127"],
     stamp: "MEMORY TRACE",
-    inscription: "A visitor-authored observation."
+    inscription: "A visitor-authored observation.",
   };
 
   const first = api.addFieldPass(definition);
@@ -80,19 +86,27 @@ test("field impressions use stable IDs and repeated awards are idempotent", asyn
   assert.equal(first.object.sourceIds.length, 2);
   assert.equal(api.objects().length, 1);
 
-  assert.throws(() => api.addFieldPass({ id: "ab", title: "Invalid", sourceIds: ["photo-127"] }));
-  assert.throws(() => api.addFieldPass({ id: "missing-source", title: "Invalid", sourceIds: [] }));
+  assert.throws(() =>
+    api.addFieldPass({ id: "ab", title: "Invalid", sourceIds: ["photo-127"] }),
+  );
+  assert.throws(() =>
+    api.addFieldPass({ id: "missing-source", title: "Invalid", sourceIds: [] }),
+  );
 });
 
 test("malformed collection imports fail before altering saved records", async () => {
   const { api } = await collectionFor();
   api.add(archiveRecord, { code: "JHK-TEST-020" });
 
-  assert.throws(() => api.importPayload({
-    format: "JIHANKI-COLLECTION",
-    version: 2,
-    records: [{ id: "missing-title" }]
-  }), /stable ID and title/);
+  assert.throws(
+    () =>
+      api.importPayload({
+        format: "JIHANKI-COLLECTION",
+        version: 2,
+        records: [{ id: "missing-title" }],
+      }),
+    /stable ID and title/,
+  );
 
   assert.equal(api.count(), 1);
   assert.equal(api.all()[0].id, "photo-127");
@@ -101,9 +115,15 @@ test("malformed collection imports fail before altering saved records", async ()
 
 test("storage denial falls back to in-memory collection without throwing", async () => {
   const blockedStorage = {
-    getItem() { throw new Error("private browsing"); },
-    setItem() { throw new Error("private browsing"); },
-    removeItem() { throw new Error("private browsing"); }
+    getItem() {
+      throw new Error("private browsing");
+    },
+    setItem() {
+      throw new Error("private browsing");
+    },
+    removeItem() {
+      throw new Error("private browsing");
+    },
   };
   const { api } = await collectionFor(blockedStorage);
 

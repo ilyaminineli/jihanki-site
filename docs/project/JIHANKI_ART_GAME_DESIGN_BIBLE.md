@@ -66,25 +66,25 @@ The player's central activity is **attentive exploration**. There is no need to 
 
 The repository already includes a substantial, functioning archive and interface. This section is based on inspection of the repository's README, data documentation and selected JavaScript modules.
 
-| Existing component | Current role | Game-design opportunity |
-| --- | --- | --- |
-| `index.html`, cabinet art and hit areas | Canonical player-facing machine application and persistent cabinet shell | Sole host environment and central control surface for archive and all gameplay; game views render within the CRT/cabinet |
-| `data/archive.js` | Stable visitor-facing catalogue | Source records and discoverable memory entities |
-| `data/documents.json` | Long-form documents, dossiers, claims and citations | Inspectable texts, narrative fragments, evidence and quest content |
-| `data/media-manifest.json` | Inventory of local media and integrity metadata | Asset registry for game scenes and media objects |
-| `js/interaction-model.js` | Explicit machine view and transaction transitions | Retain as cabinet/transaction state machine; do not make it the whole game state |
-| `js/discovery.js` | Search, typed record links, relationship graph | Memory archaeology and clue graph |
-| `js/collection.js`, `js/inventory.js` | Collection, acquisition and catalogue stock | Separate player object inventory and world-state progression from stock |
-| `js/personality.js` | Browser-local adaptive response to browsing | Machine memory, subtle personalization and long-term reactivity |
-| `js/anomalies.js` | Low-frequency unexpected interface event | Authored anomaly system with controlled triggers and cooldowns |
-| `js/maintenance.js` | Internal machine/service terminal | Diegetic subsystem exploration, diagnostics and hidden access |
-| `js/memory-traces.js` | Curated trace requiring visits to linked records | Quest-like memory trails with explicit evidence conditions |
-| `js/quiet-signals.js` | Deferred signal delivered later | Delayed consequences and asynchronous-feeling world response |
-| `js/audio.js` | State-aware ambience and sound effects | Diegetic soundscape and sound-based clues |
-| `js/geography.js`, `js/map.js` | Places and map/network views | World regions, routes, local maps and layered geography |
-| `js/listening-room.js`, Sound Lab | Audio collections and listening | Sound puzzles, listening spaces and audio archaeology |
-| `js/museum.js`, `js/field-impressions.js` | Interpretive and field-oriented views | Field notebook, impressions, traces and site observations |
-| `js/events.js` | Local event history | Player action log and authored world event stream |
+| Existing component                        | Current role                                                             | Game-design opportunity                                                                                                  |
+| ----------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `index.html`, cabinet art and hit areas   | Canonical player-facing machine application and persistent cabinet shell | Sole host environment and central control surface for archive and all gameplay; game views render within the CRT/cabinet |
+| `data/archive.js`                         | Stable visitor-facing catalogue                                          | Source records and discoverable memory entities                                                                          |
+| `data/documents.json`                     | Long-form documents, dossiers, claims and citations                      | Inspectable texts, narrative fragments, evidence and quest content                                                       |
+| `data/media-manifest.json`                | Inventory of local media and integrity metadata                          | Asset registry for game scenes and media objects                                                                         |
+| `js/interaction-model.js`                 | Explicit machine view and transaction transitions                        | Retain as cabinet/transaction state machine; do not make it the whole game state                                         |
+| `js/discovery.js`                         | Search, typed record links, relationship graph                           | Memory archaeology and clue graph                                                                                        |
+| `js/collection.js`, `js/inventory.js`     | Collection, acquisition and catalogue stock                              | Separate player object inventory and world-state progression from stock                                                  |
+| `js/personality.js`                       | Browser-local adaptive response to browsing                              | Machine memory, subtle personalization and long-term reactivity                                                          |
+| `js/anomalies.js`                         | Low-frequency unexpected interface event                                 | Authored anomaly system with controlled triggers and cooldowns                                                           |
+| `js/maintenance.js`                       | Internal machine/service terminal                                        | Diegetic subsystem exploration, diagnostics and hidden access                                                            |
+| `js/memory-traces.js`                     | Curated trace requiring visits to linked records                         | Quest-like memory trails with explicit evidence conditions                                                               |
+| `js/quiet-signals.js`                     | Deferred signal delivered later                                          | Delayed consequences and asynchronous-feeling world response                                                             |
+| `js/audio.js`                             | State-aware ambience and sound effects                                   | Diegetic soundscape and sound-based clues                                                                                |
+| `js/geography.js`, `js/map.js`            | Places and map/network views                                             | World regions, routes, local maps and layered geography                                                                  |
+| `js/listening-room.js`, Sound Lab         | Audio collections and listening                                          | Sound puzzles, listening spaces and audio archaeology                                                                    |
+| `js/museum.js`, `js/field-impressions.js` | Interpretive and field-oriented views                                    | Field notebook, impressions, traces and site observations                                                                |
+| `js/events.js`                            | Local event history                                                      | Player action log and authored world event stream                                                                        |
 
 Existing media includes photographs, video, music, field recordings, voice recordings, sound effects, machine artwork and a prefecture map asset. These should be audited and reused where appropriate.
 
@@ -476,17 +476,17 @@ Keep the loop flexible. Not every excursion needs all eight steps.
 
 ### 5.1 Primary verbs
 
-| Verb | Player action | Typical affordance | Feedback |
-| --- | --- | --- | --- |
-| Inspect | Focus an object or environmental detail | Highlight, close-up, context text | Label, sound, detail view |
-| Listen | Attend to ambient or focused sound | Listening point, directional cue, audio object | New layer, signal, recognition |
-| Move | Traverse a scene | Path, doorway, route, map link | Spatial transition |
-| Collect | Pick up a world object or fragment | Visible object, paper, token, trace | Inventory entry and subtle sound |
-| Use | Apply an object to a target/system | Compatible target, slot, mechanism | World-state change |
-| Compare | Place two memories or records in relation | Notebook, archive, side-by-side view | New connection or clue |
-| Operate | Use a machine or device | Buttons, levers, switches, service panel | Mechanical response |
-| Record | Save an impression or interpretation | Field notebook prompt | Player-authored note or tagged observation |
-| Wait | Remain in a place and observe | Ambient time, cycle, signal window | Environmental variation (optional and non-punitive) |
+| Verb    | Player action                             | Typical affordance                             | Feedback                                            |
+| ------- | ----------------------------------------- | ---------------------------------------------- | --------------------------------------------------- |
+| Inspect | Focus an object or environmental detail   | Highlight, close-up, context text              | Label, sound, detail view                           |
+| Listen  | Attend to ambient or focused sound        | Listening point, directional cue, audio object | New layer, signal, recognition                      |
+| Move    | Traverse a scene                          | Path, doorway, route, map link                 | Spatial transition                                  |
+| Collect | Pick up a world object or fragment        | Visible object, paper, token, trace            | Inventory entry and subtle sound                    |
+| Use     | Apply an object to a target/system        | Compatible target, slot, mechanism             | World-state change                                  |
+| Compare | Place two memories or records in relation | Notebook, archive, side-by-side view           | New connection or clue                              |
+| Operate | Use a machine or device                   | Buttons, levers, switches, service panel       | Mechanical response                                 |
+| Record  | Save an impression or interpretation      | Field notebook prompt                          | Player-authored note or tagged observation          |
+| Wait    | Remain in a place and observe             | Ambient time, cycle, signal window             | Environmental variation (optional and non-punitive) |
 
 ## 6. World structure and spatial grammar
 
@@ -550,18 +550,18 @@ A quest should not simply be “collect five things.” It should create a meani
 
 ### 7.2 Quest families
 
-| Family | Structure | Example activity | Expected reward |
-| --- | --- | --- | --- |
-| Field observation | Notice a specific detail in a place | Find a repeated symbol across three locations | Field impression, route clue |
-| Memory trace | Visit records in a meaningful sequence | Compare before / during / after material | Trace object, new annotation |
-| Machine operation | Understand and operate a subsystem | Restore a jammed receipt mechanism | New service function |
-| Listening | Identify, compare or locate a sound | Follow a sound motif through spaces | Audio fragment, hidden route |
-| Collection | Assemble related objects or records | Complete a set of machine labels | Context, not just completion badge |
-| Spatial puzzle | Infer a route or spatial rule | Match a corridor to a map pattern | Access to a new space |
-| Temporal | Revisit or compare different states | See a site in a different cycle | Changed environment, new reading |
-| Social trace | Understand traces left by others | Follow a sequence of notes or objects | A character perspective or memory |
-| Maintenance | Diagnose a fault through evidence | Inspect stock, logs and power signals | Machine-system insight |
-| Interpretation | Choose or record a plausible reading | Connect two conflicting documents | A player-authored conclusion |
+| Family            | Structure                              | Example activity                              | Expected reward                    |
+| ----------------- | -------------------------------------- | --------------------------------------------- | ---------------------------------- |
+| Field observation | Notice a specific detail in a place    | Find a repeated symbol across three locations | Field impression, route clue       |
+| Memory trace      | Visit records in a meaningful sequence | Compare before / during / after material      | Trace object, new annotation       |
+| Machine operation | Understand and operate a subsystem     | Restore a jammed receipt mechanism            | New service function               |
+| Listening         | Identify, compare or locate a sound    | Follow a sound motif through spaces           | Audio fragment, hidden route       |
+| Collection        | Assemble related objects or records    | Complete a set of machine labels              | Context, not just completion badge |
+| Spatial puzzle    | Infer a route or spatial rule          | Match a corridor to a map pattern             | Access to a new space              |
+| Temporal          | Revisit or compare different states    | See a site in a different cycle               | Changed environment, new reading   |
+| Social trace      | Understand traces left by others       | Follow a sequence of notes or objects         | A character perspective or memory  |
+| Maintenance       | Diagnose a fault through evidence      | Inspect stock, logs and power signals         | Machine-system insight             |
+| Interpretation    | Choose or record a plausible reading   | Connect two conflicting documents             | A player-authored conclusion       |
 
 ### 7.3 Quest structure
 
@@ -1069,7 +1069,11 @@ Example world scene:
   "regionId": "region-route",
   "entryConditions": [],
   "exits": [
-    { "id": "exit-to-road", "targetSceneId": "scene-roadside-path", "conditionIds": [] }
+    {
+      "id": "exit-to-road",
+      "targetSceneId": "scene-roadside-path",
+      "conditionIds": []
+    }
   ],
   "objects": ["obj-receipt-fragment", "obj-weathered-label"],
   "archiveRecordIds": ["photo-example-id"],
@@ -1107,9 +1111,7 @@ Example quest:
   "summary": "Compare three records associated with the same place.",
   "status": "draft",
   "truthLayer": "interpretive",
-  "startConditions": [
-    { "type": "record-viewed", "recordId": "photo-127" }
-  ],
+  "startConditions": [{ "type": "record-viewed", "recordId": "photo-127" }],
   "stages": [
     {
       "id": "before",
@@ -1118,7 +1120,9 @@ Example quest:
     },
     {
       "id": "visit",
-      "conditions": [{ "type": "record-viewed", "recordId": "daily-2026-08-03" }],
+      "conditions": [
+        { "type": "record-viewed", "recordId": "daily-2026-08-03" }
+      ],
       "journalText": "The visit is now part of the trace."
     },
     {
@@ -1398,17 +1402,17 @@ Evaluate the game against the following questions:
 
 ## 20. Risks and mitigations
 
-| Risk | Why it matters | Mitigation |
-| --- | --- | --- |
-| “Japanese aesthetic” becomes cliché | Weakens specificity and cultural credibility | Use primary research, real locations/materials, contextual language review and explicit anti-cliché review |
-| The archive is gamified without transformation | The site remains a catalogue with quest labels | Make spatial navigation, object affordances and world reactions central |
-| Documentary and fiction blur | Misrepresents real people, places or events | Mandatory truth-layer metadata and provenance display |
-| Too many unrelated systems | Scope expands and the metaphor loses force | Every system must serve the machine ontology and core verbs |
-| Random anomalies feel arbitrary | Player cannot infer rules or trust progression | Authored triggers, cooldowns, recognizable signals and deterministic tests |
-| Browser storage limitations | Players may lose progress or expect sync | Versioned saves, export/import, clear messaging and recovery paths |
-| Sound-only clues exclude players | Essential content becomes inaccessible | Captions, visual equivalents and adjustable audio |
-| Mobile controls become cumbersome | Browser audience cannot navigate | Touch-first playtests and simple interaction vocabulary |
-| Overbuilding before playtesting | Large investment in unproven architecture | One polished vertical slice before engine migration or world expansion |
+| Risk                                           | Why it matters                                 | Mitigation                                                                                                 |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| “Japanese aesthetic” becomes cliché            | Weakens specificity and cultural credibility   | Use primary research, real locations/materials, contextual language review and explicit anti-cliché review |
+| The archive is gamified without transformation | The site remains a catalogue with quest labels | Make spatial navigation, object affordances and world reactions central                                    |
+| Documentary and fiction blur                   | Misrepresents real people, places or events    | Mandatory truth-layer metadata and provenance display                                                      |
+| Too many unrelated systems                     | Scope expands and the metaphor loses force     | Every system must serve the machine ontology and core verbs                                                |
+| Random anomalies feel arbitrary                | Player cannot infer rules or trust progression | Authored triggers, cooldowns, recognizable signals and deterministic tests                                 |
+| Browser storage limitations                    | Players may lose progress or expect sync       | Versioned saves, export/import, clear messaging and recovery paths                                         |
+| Sound-only clues exclude players               | Essential content becomes inaccessible         | Captions, visual equivalents and adjustable audio                                                          |
+| Mobile controls become cumbersome              | Browser audience cannot navigate               | Touch-first playtests and simple interaction vocabulary                                                    |
+| Overbuilding before playtesting                | Large investment in unproven architecture      | One polished vertical slice before engine migration or world expansion                                     |
 
 ---
 
@@ -1453,13 +1457,13 @@ The list below is a starting bibliography, not a claim that every reference has 
 
 ### Games and creator material
 
-- Kikiyama, *Yume Nikki*. Official Steam listing: <https://store.steampowered.com/app/650700/Yume_Nikki/>
-- Osamu Sato, *LSD: Dream Emulator* and *Eastern Mind*. Red Bull Music Academy interview: <https://daily.redbullmusicacademy.com/2017/11/osamu-sato-interview/>
+- Kikiyama, _Yume Nikki_. Official Steam listing: <https://store.steampowered.com/app/650700/Yume_Nikki/>
+- Osamu Sato, _LSD: Dream Emulator_ and _Eastern Mind_. Red Bull Music Academy interview: <https://daily.redbullmusicacademy.com/2017/11/osamu-sato-interview/>
 - PlayStation Blog, “Déraciné: Japan Studio x FromSoftware's PS VR Debut”: <https://blog.playstation.com/2018/06/11/deracine-japan-studio-x-fromsoftwares-ps-vr-debut/>
-- Adam Robinson-Yu, *A Short Hike*, development discussion: <https://blog.playstation.com/2021/08/05/crafting-a-tiny-open-world-a-look-behind-the-scenes-at-the-creation-of-a-short-hike/>
-- Cardboard Computer, *Kentucky Route Zero*: <https://kentuckyroutezero.com/>
-- Giant Sparrow, *What Remains of Edith Finch*: <https://www.giantsparrow.com/games/finch/>
-- Ed Key and David Kanaga, *Proteus*; academic discussion of its soundscape: <https://doi.org/10.1525/jsmg.2020.1.3.35>
+- Adam Robinson-Yu, _A Short Hike_, development discussion: <https://blog.playstation.com/2021/08/05/crafting-a-tiny-open-world-a-look-behind-the-scenes-at-the-creation-of-a-short-hike/>
+- Cardboard Computer, _Kentucky Route Zero_: <https://kentuckyroutezero.com/>
+- Giant Sparrow, _What Remains of Edith Finch_: <https://www.giantsparrow.com/games/finch/>
+- Ed Key and David Kanaga, _Proteus_; academic discussion of its soundscape: <https://doi.org/10.1525/jsmg.2020.1.3.35>
 
 ### Game design and environmental storytelling
 
@@ -1487,7 +1491,6 @@ Do not begin by writing a large linear story or building dozens of disconnected 
 **A player approaches the cabinet, discovers a receipt clue, enters one internal or adjacent space, finds a record/object, connects it to an existing archive memory, changes one machine state and returns with a new understanding of the cabinet.**
 
 If that small experience feels like entering a coherent world—and not browsing a website with extra steps—the design is working.
-
 
 ## Owner-correction briefs — current owner decisions
 

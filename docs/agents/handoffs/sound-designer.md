@@ -55,13 +55,13 @@ The game Listen interactions emit the Systems event `sound-heard` and a written 
 
 The Systems public event types are recorded verbatim in the sound map for the two game actions that carry cues:
 
-| Systems event | Event detail / condition | Sound behaviour |
-|---|---|---|
-| `object-collected` | `detail.objectId === "obj-carbon-slip"` | `takeOff → pickupClose` after accepted first pickup only |
-| `machine-operated` | `detail.hotspotId === "cooling-switch"` and authored hotspot has a truthy `flagId` | One `button` cue after accepted operation |
-| `scene-entered` | Accepted in-game scene transition | Change existing profile only; no sting |
-| `sound-heard` | Visitor selects Listen | No additional audio; written clue remains available |
-| `machine-home` | Legacy engine `returnToStart()` method | Not the physical HOME cue trigger |
+| Systems event      | Event detail / condition                                                           | Sound behaviour                                          |
+| ------------------ | ---------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `object-collected` | `detail.objectId === "obj-carbon-slip"`                                            | `takeOff → pickupClose` after accepted first pickup only |
+| `machine-operated` | `detail.hotspotId === "cooling-switch"` and authored hotspot has a truthy `flagId` | One `button` cue after accepted operation                |
+| `scene-entered`    | Accepted in-game scene transition                                                  | Change existing profile only; no sting                   |
+| `sound-heard`      | Visitor selects Listen                                                             | No additional audio; written clue remains available      |
+| `machine-home`     | Legacy engine `returnToStart()` method                                             | Not the physical HOME cue trigger                        |
 
 The Systems API subscription provides `(snapshot, event)`, with `event.type`, `event.detail` and `event.events`. The current Web host subscription uses snapshots for rendering; the two game-action cues are emitted directly after accepted host command results. This avoids duplicate playback. Do not add a second audio dispatch from `engine.subscribe()`.
 
@@ -150,8 +150,6 @@ The shared `toggleMute()` preference mutes the ambient loop and prevents new `sf
 
 **Web-owned recommended follow-up (not implemented by Sound):** retain references to active one-shots and the current sequence; when shared mute is enabled, stop active one-shots and invalidate the remaining sequence. Preserve the one original `JIHANKI_AUDIO` owner, API and `jihanki.audio.muted.v1` preference. Do not add a game-only player, audio context, mute UI or preference.
 
-
-
 - Locked branch: `game-design`; latest shared HEAD audited before this Sound-owned refresh: `18b4505d1a7827d877b76fb4380a4a60fa49dfe2`. Since the previous Sound audit, QA corrected the host call-count test and refreshed the QA report/playtest guide/handoff, Web refreshed its handoff, and Game Design refreshed its design document/handoff. No Sound-owned file or active audio runtime changed.
 - Current source blobs: sound map `c750fe7072e0bcf9db8339cdc6c92adc950d4f48`; `js/audio.js` `221db3edfc26470dbb3867306f4fad61c178c913`; cabinet host `cdaa7711cda9823be190cf87ac5618d3b86155db`; QA soundscape test `8b7b73e00e3af329a2b06cbdbddd044bf3fdb537`.
 - Exact-HEAD QA run **#189 / ID `46749018588`**: **90 passed, 0 failed, 0 skipped, 0 TODO**. The focused test verifies exactly one shared `button` cue after an accepted flagged `operate`, and none for rejected, accepted unflagged or flagged non-operate actions. It checks that the cue follows the accepted engine action.
@@ -172,25 +170,31 @@ The shared `toggleMute()` preference mutes the ambient loop and prevents new `sf
 ## 7. Next actions and handoff
 
 **Web Developer**
+
 - Preserve the one `JIHANKI_AUDIO` owner, accepted-result cue dispatch, single HOME cue after accepted machine-owned exit, and distinct game/archive pickup sequences.
 - Do not add a second `machine-operated` event-subscription listener for this mapping.
 - Review the mute-tail follow-up: `js/audio.js` currently loses handles to active one-shots; consider stopping active one-shots and invalidating the current `eventSequence()` when shared mute is enabled. Keep the existing audio owner, API and preference; no game-only player or mute state.
 
 **Systems Engineer**
+
 - Keep the engine audio-agnostic. The existing `object-collected` and `machine-operated` public event vocabulary is sufficient; no Systems code change is needed for current cue integration.
 
 **QA Engineer**
+
 - The focused host cue-count test is complete and green in QA #189 (90/90). Refresh the QA report, playtest guide and QA handoff to include exact-HEAD QA #189 / archive #1429; retain browser/device/audio audition as outstanding.
 - In browser testing verify first/repeat Carbon Slip pickup, cooling-switch feedback, selector/COIN/archive dispense cues, HOME/Escape, shared mute persistence and sound-off progression. Observe what happens when mute is enabled during an active one-shot and during the pickup sequence.
 
 **Game Designer**
+
 - Preserve sound-source provenance. Do not enable roadside cricket audio as Forecourt ambience without an audition and a scene-scoped, shared-mute-safe player.
 
 **Integration Coordinator**
+
 - Refresh JH-SND-001 / JH-FTR-016 Work Board and Feature Registry evidence: the focused host cue-count assertion now passes in QA #189 (90/90), while real-browser audible playback and mute audition remain outstanding. Keep the task `owner-test-needed` until owner acceptance is complete.
 - Keep the owner-correction index aligned with the full JH-UI-001 item ledger. C1–C4 remain IN_PROGRESS; C5 remains BLOCKED pending integrated browser/device acceptance.
 
 **Project owner — first listening checks**
+
 - Follow the entry instructions in `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`; use an explicit pointer gesture before evaluating ambient playback.
 - Listen for one physical selector activation cue, first Carbon Slip pickup sequence, cooling-switch operation cue, and accepted HOME return. Toggle the shared mute while idle and during a one-shot to observe the documented short tail. Verify muted/blocked sound never removes written clues or prevents progress.
 - Owner playtest is not yet completed by this role.

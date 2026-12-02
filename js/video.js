@@ -18,6 +18,8 @@
   };
 
   window.JIHANKI_VIDEO = {
-    description(item) { return D[item?.id] || item?.description || ""; }
+    description(item) {
+      return D[item?.id] || item?.description || "";
+    },
   };
 })();

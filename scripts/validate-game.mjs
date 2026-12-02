@@ -1,55 +1,86 @@
 import { readFile, access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
-import { validateWorld, TRUTH_LAYERS, SPOT_ACTIONS, CONDITION_TYPES } from "../js/game/core.mjs";
+import {
+  validateWorld,
+  TRUTH_LAYERS,
+  SPOT_ACTIONS,
+  CONDITION_TYPES,
+} from "../js/game/core.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const json = async path => JSON.parse(await readFile(resolve(root, path), "utf8"));
+const json = async (path) =>
+  JSON.parse(await readFile(resolve(root, path), "utf8"));
 const errors = [];
 let world, schema, archiveSource;
 try {
   [world, schema, archiveSource] = await Promise.all([
     json("data/game/world.json"),
     json("data/game/schemas.json"),
-    readFile(resolve(root, "data/archive.js"), "utf8")
+    readFile(resolve(root, "data/archive.js"), "utf8"),
   ]);
 } catch (error) {
   console.error("Game validation could not load its inputs:", error.message);
   process.exit(1);
 }
 
-const archiveIds = [...archiveSource.matchAll(/["']id["']\s*:\s*["']([^"']+)["']/g)].map(match => match[1]);
+const archiveIds = [
+  ...archiveSource.matchAll(/["']id["']\s*:\s*["']([^"']+)["']/g),
+].map((match) => match[1]);
 const knownIds = new Set(archiveIds);
-const archiveRecords = [...knownIds].map(id => ({ id }));
+const archiveRecords = [...knownIds].map((id) => ({ id }));
 errors.push(...validateWorld(world, archiveRecords));
 
-if (schema?.$schema !== "https://json-schema.org/draft/2020-12/schema" || !schema?.$defs) {
+if (
+  schema?.$schema !== "https://json-schema.org/draft/2020-12/schema" ||
+  !schema?.$defs
+) {
   errors.push("data/game/schemas.json must use JSON Schema draft 2020-12");
 }
-if (schema?.properties?.schemaVersion?.const !== 1) errors.push("the world schema must require schemaVersion 1");
+if (schema?.properties?.schemaVersion?.const !== 1)
+  errors.push("the world schema must require schemaVersion 1");
 const enums = [
   ["truthLayer", schema?.$defs?.truthLayer?.enum, TRUTH_LAYERS],
   ["spot action", schema?.$defs?.spot?.properties?.action?.enum, SPOT_ACTIONS],
-  ["condition type", schema?.$defs?.condition?.properties?.type?.enum, CONDITION_TYPES]
+  [
+    "condition type",
+    schema?.$defs?.condition?.properties?.type?.enum,
+    CONDITION_TYPES,
+  ],
 ];
 for (const [name, actual, expected] of enums) {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) errors.push("schema vocabulary mismatch: " + name);
+  if (JSON.stringify(actual) !== JSON.stringify(expected))
+    errors.push("schema vocabulary mismatch: " + name);
 }
 for (const id of world.archiveRecordIds || []) {
-  if (!knownIds.has(id)) errors.push("world.archiveRecordIds references missing archive record: " + id);
+  if (!knownIds.has(id))
+    errors.push(
+      "world.archiveRecordIds references missing archive record: " + id,
+    );
 }
 for (const path of [
   world.audio?.ambient,
   "assets/jihanki_main.png",
-  "media/photo/photos_from_japan/taki_photos (24).png"
+  "media/photo/photos_from_japan/taki_photos (24).png",
 ]) {
   if (!path) continue;
-  try { await access(resolve(root, path)); }
-  catch (_) { errors.push("referenced local asset does not exist: " + path); }
+  try {
+    await access(resolve(root, path));
+  } catch (_) {
+    errors.push("referenced local asset does not exist: " + path);
+  }
 }
-if (world.startingSceneId !== "cabinet-forecourt") errors.push("the vertical slice must begin at cabinet-forecourt");
-if (world.scenes.find(scene => scene.id === "machine-interior")?.truthLayer !== "fictional") errors.push("machine-interior must be explicitly fictional");
-if (world.quests?.[0]?.completionConditions?.length !== 3) errors.push("the optional discovery must retain exactly three deterministic conditions");
+if (world.startingSceneId !== "cabinet-forecourt")
+  errors.push("the vertical slice must begin at cabinet-forecourt");
+if (
+  world.scenes.find((scene) => scene.id === "machine-interior")?.truthLayer !==
+  "fictional"
+)
+  errors.push("machine-interior must be explicitly fictional");
+if (world.quests?.[0]?.completionConditions?.length !== 3)
+  errors.push(
+    "the optional discovery must retain exactly three deterministic conditions",
+  );
 
 if (errors.length) {
   console.error("JIHANKI game validation failed:");
@@ -57,5 +88,14 @@ if (errors.length) {
   process.exit(1);
 }
 console.log("JIHANKI game validation passed.");
-console.log("Scenes: " + world.scenes.length + "; objects: " + world.objects.length + "; quests: " + world.quests.length);
-console.log("Canonical archive references: " + (world.archiveRecordIds || []).join(", "));
+console.log(
+  "Scenes: " +
+    world.scenes.length +
+    "; objects: " +
+    world.objects.length +
+    "; quests: " +
+    world.quests.length,
+);
+console.log(
+  "Canonical archive references: " + (world.archiveRecordIds || []).join(", "),
+);

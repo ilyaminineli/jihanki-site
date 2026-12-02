@@ -12,19 +12,19 @@ The branch at the start of this implementation was \`94e3dfd001216809aa43574223e
 
 The project is a static browser application, not a server-backed game. Its main pieces are:
 
-| Existing path / system | Existing responsibility | Integration decision |
-| --- | --- | --- |
-| \`index.html\`, cabinet artwork and hit areas | Physical machine and archive navigation | Historical rejected decision: separate entry link; the approved integration mounts gameplay within the existing CRT/cabinet |
-| \`data/archive.js\` | Canonical catalogue records and stable IDs | Read-only source; reference \`photo-02\` by ID |
-| \`data/documents.json\` | Long-form documents, citations and testimony | Remains untouched |
-| \`data/media-manifest.json\` | Existing media inventory and blob integrity | Remains untouched |
-| \`js/interaction-model.js\` and \`js/machine.js\` | Cabinet navigation and transaction lifecycle | Remain untouched; credits are not game progression |
-| \`js/inventory.js\` | Catalogue stock and availability | Not reused as player inventory |
-| \`js/collection.js\`, \`js/museum.js\` | Existing archive collection and saved works | Not reset or repurposed by the game |
-| \`js/receipts.js\` | Transaction receipts | Not repurposed as game journal |
-| \`js/field-impressions.js\`, \`js/memory-traces.js\` | Existing archive-side field trace and memory trace | Retained independently |
-| \`js/audio.js\`, \`js/soundscape.js\` | Existing cabinet audio and sound collections | The new page reuses the shared JIHANKI_AUDIO loop, scene profiles and global mute preference. It does not add a second audio player or mute key |
-| \`sw.js\` | Offline app shell and runtime cache | Versioned and extended to include the new entry point |
+| Existing path / system                               | Existing responsibility                            | Integration decision                                                                                                                            |
+| ---------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| \`index.html\`, cabinet artwork and hit areas        | Physical machine and archive navigation            | Historical rejected decision: separate entry link; the approved integration mounts gameplay within the existing CRT/cabinet                     |
+| \`data/archive.js\`                                  | Canonical catalogue records and stable IDs         | Read-only source; reference \`photo-02\` by ID                                                                                                  |
+| \`data/documents.json\`                              | Long-form documents, citations and testimony       | Remains untouched                                                                                                                               |
+| \`data/media-manifest.json\`                         | Existing media inventory and blob integrity        | Remains untouched                                                                                                                               |
+| \`js/interaction-model.js\` and \`js/machine.js\`    | Cabinet navigation and transaction lifecycle       | Remain untouched; credits are not game progression                                                                                              |
+| \`js/inventory.js\`                                  | Catalogue stock and availability                   | Not reused as player inventory                                                                                                                  |
+| \`js/collection.js\`, \`js/museum.js\`               | Existing archive collection and saved works        | Not reset or repurposed by the game                                                                                                             |
+| \`js/receipts.js\`                                   | Transaction receipts                               | Not repurposed as game journal                                                                                                                  |
+| \`js/field-impressions.js\`, \`js/memory-traces.js\` | Existing archive-side field trace and memory trace | Retained independently                                                                                                                          |
+| \`js/audio.js\`, \`js/soundscape.js\`                | Existing cabinet audio and sound collections       | The new page reuses the shared JIHANKI_AUDIO loop, scene profiles and global mute preference. It does not add a second audio player or mute key |
+| \`sw.js\`                                            | Offline app shell and runtime cache                | Versioned and extended to include the new entry point                                                                                           |
 
 The archive contains a suitable starting documentary record, \`photo-02\` (“A single machine under shelter”), whose source file remains \`media/photo/photos_from_japan/taki_photos (24).png\`. The game opens this record from the runtime archive catalogue. It does not copy its title, description or photograph into game data.
 

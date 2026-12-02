@@ -18,8 +18,12 @@ class FakeElement {
     this.label = new FakeElementLabel();
     this.classList = { contains: () => false };
   }
-  set innerHTML(value) { this._innerHTML = String(value); }
-  get innerHTML() { return this._innerHTML; }
+  set innerHTML(value) {
+    this._innerHTML = String(value);
+  }
+  get innerHTML() {
+    return this._innerHTML;
+  }
   addEventListener(type, callback) {
     const list = this.listeners.get(type) || [];
     list.push(callback);
@@ -30,9 +34,13 @@ class FakeElement {
       target: this,
       defaultPrevented: false,
       immediatePropagationStopped: false,
-      preventDefault() { this.defaultPrevented = true; },
-      stopImmediatePropagation() { this.immediatePropagationStopped = true; },
-      ...fields
+      preventDefault() {
+        this.defaultPrevented = true;
+      },
+      stopImmediatePropagation() {
+        this.immediatePropagationStopped = true;
+      },
+      ...fields,
     };
     for (const callback of this.listeners.get(type) || []) {
       callback(event);
@@ -40,16 +48,32 @@ class FakeElement {
     }
     return event;
   }
-  click(fields = {}) { return this.dispatch("click", fields); }
-  focus() { this.focused = true; }
-  setAttribute(name, value) { this.attributes[name] = String(value); }
-  getAttribute(name) { return this.attributes[name] ?? null; }
-  removeAttribute(name) { delete this.attributes[name]; }
+  click(fields = {}) {
+    return this.dispatch("click", fields);
+  }
+  focus() {
+    this.focused = true;
+  }
+  setAttribute(name, value) {
+    this.attributes[name] = String(value);
+  }
+  getAttribute(name) {
+    return this.attributes[name] ?? null;
+  }
+  removeAttribute(name) {
+    delete this.attributes[name];
+  }
   querySelector(selector) {
-    if (selector === ".crt-game") return /class="crt-game(?:\s|")/.test(this._innerHTML) ? {} : null;
-    if (selector === ".crt-game-context-actions") return this._innerHTML.includes('class="crt-game-context-actions"') ? {} : null;
-    if (selector === "[data-back-to-trace]") return this._innerHTML.includes("data-back-to-trace") ? {} : null;
-    if (selector === "[data-open-game-notebook]") return this._innerHTML.includes("data-open-game-notebook") ? {} : null;
+    if (selector === ".crt-game")
+      return /class="crt-game(?:\s|")/.test(this._innerHTML) ? {} : null;
+    if (selector === ".crt-game-context-actions")
+      return this._innerHTML.includes('class="crt-game-context-actions"')
+        ? {}
+        : null;
+    if (selector === "[data-back-to-trace]")
+      return this._innerHTML.includes("data-back-to-trace") ? {} : null;
+    if (selector === "[data-open-game-notebook]")
+      return this._innerHTML.includes("data-open-game-notebook") ? {} : null;
     if (selector === ".artifact-actions") return null;
     if (selector === "[data-game-action-label]") return this.label;
     return null;
@@ -61,10 +85,14 @@ class FakeElement {
   append() {}
 }
 class FakeElementLabel {
-  constructor() { this.textContent = ""; }
+  constructor() {
+    this.textContent = "";
+  }
 }
 class FakeMutationObserver {
-  constructor(callback) { this.callback = callback; }
+  constructor(callback) {
+    this.callback = callback;
+  }
   observe() {}
   disconnect() {}
 }
@@ -73,20 +101,28 @@ class FakeDocument {
     this.elements = elements;
     this.listeners = new Map();
   }
-  getElementById(id) { return this.elements[id] || null; }
+  getElementById(id) {
+    return this.elements[id] || null;
+  }
   addEventListener(type, callback) {
     const list = this.listeners.get(type) || [];
     list.push(callback);
     this.listeners.set(type, list);
   }
-  createElement(tag) { return new FakeElement(tag); }
+  createElement(tag) {
+    return new FakeElement(tag);
+  }
   dispatch(type, fields = {}) {
     const event = {
       defaultPrevented: false,
       immediatePropagationStopped: false,
-      preventDefault() { this.defaultPrevented = true; },
-      stopImmediatePropagation() { this.immediatePropagationStopped = true; },
-      ...fields
+      preventDefault() {
+        this.defaultPrevented = true;
+      },
+      stopImmediatePropagation() {
+        this.immediatePropagationStopped = true;
+      },
+      ...fields,
     };
     for (const callback of this.listeners.get(type) || []) {
       callback(event);
@@ -99,10 +135,16 @@ class FakeDocument {
 function memoryStorage() {
   const values = new Map();
   return {
-    getItem(key) { return values.has(key) ? values.get(key) : null; },
-    setItem(key, value) { values.set(key, String(value)); },
-    removeItem(key) { values.delete(key); },
-    values
+    getItem(key) {
+      return values.has(key) ? values.get(key) : null;
+    },
+    setItem(key, value) {
+      values.set(key, String(value));
+    },
+    removeItem(key) {
+      values.delete(key);
+    },
+    values,
   };
 }
 
@@ -113,9 +155,12 @@ async function loadProductionEngine(storage) {
     "js/game-conditions.js",
     "js/game-state.js",
     "js/game-save.js",
-    "js/game-engine.js"
+    "js/game-engine.js",
   ]) {
-    const source = await readFile(new URL("../" + path, import.meta.url), "utf8");
+    const source = await readFile(
+      new URL("../" + path, import.meta.url),
+      "utf8",
+    );
     vm.runInContext(source, context, { filename: path });
   }
   return context.JIHANKI_GAME_ENGINE;
@@ -123,7 +168,11 @@ async function loadProductionEngine(storage) {
 
 function setGlobal(name, value) {
   const prior = Object.getOwnPropertyDescriptor(globalThis, name);
-  Object.defineProperty(globalThis, name, { configurable: true, writable: true, value });
+  Object.defineProperty(globalThis, name, {
+    configurable: true,
+    writable: true,
+    value,
+  });
   return () => {
     if (prior) Object.defineProperty(globalThis, name, prior);
     else delete globalThis[name];
@@ -131,11 +180,17 @@ function setGlobal(name, value) {
 }
 
 function makeTarget(match) {
-  return { closest(selector) { return match[selector] || null; } };
+  return {
+    closest(selector) {
+      return match[selector] || null;
+    },
+  };
 }
 
 test("the active cabinet host exposes visitor impressions through the physical bank and preserves the Notebook panel", async () => {
-  const world = JSON.parse(await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"));
+  const world = JSON.parse(
+    await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
+  );
   const storage = memoryStorage();
   storage.setItem("jihanki.collection.v1", "archive-collection-untouched");
   storage.setItem("jihanki.receipts.v1", "archive-receipts-untouched");
@@ -143,10 +198,18 @@ test("the active cabinet host exposes visitor impressions through the physical b
   const engineApi = await loadProductionEngine(storage);
 
   const ids = [
-    "screen-content", "artifact", "artifact-content", "artifact-close",
-    "machine-announcer", "home-button", "memory-button", "game-action-buttons"
+    "screen-content",
+    "artifact",
+    "artifact-content",
+    "artifact-close",
+    "machine-announcer",
+    "home-button",
+    "memory-button",
+    "game-action-buttons",
   ];
-  const elements = Object.fromEntries(ids.map(id => [id, new FakeElement(id)]));
+  const elements = Object.fromEntries(
+    ids.map((id) => [id, new FakeElement(id)]),
+  );
   const bank = elements["game-action-buttons"];
   bank.buttons = Array.from({ length: 8 }, (_, index) => {
     const button = new FakeElement("game-action-" + (index + 1));
@@ -159,33 +222,54 @@ test("the active cabinet host exposes visitor impressions through the physical b
   let pendingTransaction = false;
   let exitCalls = 0;
   const machine = {
-    enterGameMode() { currentView = "game"; return { accepted: true }; },
+    enterGameMode() {
+      currentView = "game";
+      return { accepted: true };
+    },
     exitGameMode() {
       exitCalls += 1;
-      if (maintenanceActive) return { accepted: false, reason: "machine-in-service" };
-      if (pendingTransaction) return { accepted: false, reason: "transaction-busy" };
+      if (maintenanceActive)
+        return { accepted: false, reason: "machine-in-service" };
+      if (pendingTransaction)
+        return { accepted: false, reason: "transaction-busy" };
       currentView = "home";
-      elements["screen-content"].innerHTML = '<div class="boot home-boot">JIHANKI HOME</div>';
+      elements["screen-content"].innerHTML =
+        '<div class="boot home-boot">JIHANKI HOME</div>';
       return { accepted: true };
     },
     getState() {
       return {
-        currentView, maintenanceActive, purchasePending: pendingTransaction,
-        transaction: { status: pendingTransaction ? "pending" : "idle" }
+        currentView,
+        maintenanceActive,
+        purchasePending: pendingTransaction,
+        transaction: { status: pendingTransaction ? "pending" : "idle" },
       };
-    }
+    },
   };
   const audio = {
-    starts: 0, cues: [], sequences: [], states: [],
-    start() { this.starts += 1; },
-    setState(state) { this.states.push(state); },
-    sfx(name) { this.cues.push(name); },
-    eventSequence(names) { this.sequences.push(names.slice()); }
+    starts: 0,
+    cues: [],
+    sequences: [],
+    states: [],
+    start() {
+      this.starts += 1;
+    },
+    setState(state) {
+      this.states.push(state);
+    },
+    sfx(name) {
+      this.cues.push(name);
+    },
+    eventSequence(names) {
+      this.sequences.push(names.slice());
+    },
   };
   const window = {
     JIHANKI_GAME_ENGINE: engineApi,
     JIHANKI_MACHINE: machine,
-    JIHANKI_ARCHIVE: [{ id: "photo-02", title: "A single machine under shelter" }],
+    JIHANKI_ARCHIVE: [
+      { id: "photo-02", title: "A single machine under shelter" },
+    ],
     JIHANKI_AUDIO: audio,
     confirm: () => true,
     listeners: new Map(),
@@ -193,29 +277,49 @@ test("the active cabinet host exposes visitor impressions through the physical b
       const list = this.listeners.get(type) || [];
       list.push(callback);
       this.listeners.set(type, list);
-    }
+    },
   };
   const restore = [
     setGlobal("window", window),
     setGlobal("document", document),
     setGlobal("MutationObserver", FakeMutationObserver),
-    setGlobal("fetch", async () => ({ ok: true, async json() { return structuredClone(world); } }))
+    setGlobal("fetch", async () => ({
+      ok: true,
+      async json() {
+        return structuredClone(world);
+      },
+    })),
   ];
 
   try {
     const hostUrl = new URL("../js/game/cabinet-host.mjs", import.meta.url);
-    hostUrl.searchParams.set("integration-test", String(Date.now()) + "-" + Math.random());
+    hostUrl.searchParams.set(
+      "integration-test",
+      String(Date.now()) + "-" + Math.random(),
+    );
     await import(hostUrl.href);
-    await new Promise(resolve => setImmediate(resolve));
+    await new Promise((resolve) => setImmediate(resolve));
 
-    assert.equal(bank.hidden, true, "the physical game bank is dormant before contextual entry");
+    assert.equal(
+      bank.hidden,
+      true,
+      "the physical game bank is dormant before contextual entry",
+    );
     const follow = new FakeElement("follow-return-trace");
     elements["artifact-content"].dispatch("click", {
-      target: makeTarget({ "[data-game-trace-action]": Object.assign(follow, { dataset: { gameTraceAction: "follow" } }) })
+      target: makeTarget({
+        "[data-game-trace-action]": Object.assign(follow, {
+          dataset: { gameTraceAction: "follow" },
+        }),
+      }),
     });
     const screen = elements["screen-content"];
     assert.match(screen.innerHTML, /CABINET FORECOURT/i);
-    assert.equal(bank.hidden, false, "the physical bank becomes active inside the original cabinet CRT");
+    assert.equal(
+      bank.hidden,
+      false,
+      "the physical bank becomes active inside the original cabinet CRT",
+    );
     assert.equal(bank.buttons[3].disabled, false);
     const forecourtAccessibleNames = [
       "Inspect cabinet face",
@@ -225,17 +329,29 @@ test("the active cabinet host exposes visitor impressions through the physical b
       "Wait at the Forecourt",
       "Open game status",
       "Open the game Pocket",
-      "Open the game Field Notebook"
+      "Open the game Field Notebook",
     ];
-    assert.deepEqual(bank.buttons.map(button => button.getAttribute("aria-label")), forecourtAccessibleNames,
-      "the Forecourt pictograms must retain complete native accessible names");
-    assert.deepEqual(bank.buttons.map(button => button.title), forecourtAccessibleNames,
-      "the Forecourt pictograms must retain complete title text");
+    assert.deepEqual(
+      bank.buttons.map((button) => button.getAttribute("aria-label")),
+      forecourtAccessibleNames,
+      "the Forecourt pictograms must retain complete native accessible names",
+    );
+    assert.deepEqual(
+      bank.buttons.map((button) => button.title),
+      forecourtAccessibleNames,
+      "the Forecourt pictograms must retain complete title text",
+    );
     for (const button of bank.buttons) {
-      assert.match(button.label.innerHTML, /^<svg\b[^>]*class="game-action-glyph"[^>]*aria-hidden="true"[^>]*focusable="false"/,
-        "each visible round-control pictogram must be a decorative, non-focusable SVG");
-      assert.equal(button.label.textContent, "",
-        "the circular faces must not display unreadable microtext labels");
+      assert.match(
+        button.label.innerHTML,
+        /^<svg\b[^>]*class="game-action-glyph"[^>]*aria-hidden="true"[^>]*focusable="false"/,
+        "each visible round-control pictogram must be a decorative, non-focusable SVG",
+      );
+      assert.equal(
+        button.label.textContent,
+        "",
+        "the circular faces must not display unreadable microtext labels",
+      );
     }
 
     // MEMORY / PICK UP remains the machine's physical object-transfer path.
@@ -246,7 +362,9 @@ test("the active cabinet host exposes visitor impressions through the physical b
 
     // The fourth small physical control follows the authored SEAM into Return Channel.
     const seamButton = bank.buttons[3];
-    bank.dispatch("click", { target: makeTarget({ "[data-game-control]": seamButton }) });
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": seamButton }),
+    });
     assert.match(screen.innerHTML, /RETURN CHANNEL/i);
     assert.equal(audio.states.at(-1), "service");
     const returnChannelAccessibleNames = [
@@ -257,42 +375,78 @@ test("the active cabinet host exposes visitor impressions through the physical b
       "Compare the three marks",
       "Wait by the return pipe",
       "Open the game Pocket",
-      "Open the game Field Notebook"
+      "Open the game Field Notebook",
     ];
-    assert.deepEqual(bank.buttons.map(button => button.getAttribute("aria-label")), returnChannelAccessibleNames,
-      "the Return Channel must replace icon names with its full scene-specific accessible names");
+    assert.deepEqual(
+      bank.buttons.map((button) => button.getAttribute("aria-label")),
+      returnChannelAccessibleNames,
+      "the Return Channel must replace icon names with its full scene-specific accessible names",
+    );
     for (const button of bank.buttons) {
-      assert.match(button.label.innerHTML, /^<svg\b[^>]*class="game-action-glyph"[^>]*aria-hidden="true"[^>]*focusable="false"/,
-        "each Return Channel action must retain a decorative inline SVG");
-      assert.equal(button.label.textContent, "",
-        "the Return Channel physical buttons must remain free of microtext");
+      assert.match(
+        button.label.innerHTML,
+        /^<svg\b[^>]*class="game-action-glyph"[^>]*aria-hidden="true"[^>]*focusable="false"/,
+        "each Return Channel action must retain a decorative inline SVG",
+      );
+      assert.equal(
+        button.label.textContent,
+        "",
+        "the Return Channel physical buttons must remain free of microtext",
+      );
     }
 
     // The eighth physical control opens the live Field Notebook inside that same CRT.
     const notebookButton = bank.buttons[7];
-    bank.dispatch("click", { target: makeTarget({ "[data-game-control]": notebookButton }) });
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": notebookButton }),
+    });
     assert.match(screen.innerHTML, /data-game-impression-form/);
     assert.match(screen.innerHTML, /maxlength="500"/);
-    assert.doesNotMatch(screen.innerHTML, /VISITOR-WRITTEN IMPRESSIONS ARE NOT AVAILABLE/);
+    assert.doesNotMatch(
+      screen.innerHTML,
+      /VISITOR-WRITTEN IMPRESSIONS ARE NOT AVAILABLE/,
+    );
 
-    const textarea = { value: "  A quiet pause beside the return pipe.  ", focus() {} };
-    const form = { querySelector(selector) { return selector === '[name="impression"]' ? textarea : null; } };
+    const textarea = {
+      value: "  A quiet pause beside the return pipe.  ",
+      focus() {},
+    };
+    const form = {
+      querySelector(selector) {
+        return selector === '[name="impression"]' ? textarea : null;
+      },
+    };
     const submitted = screen.dispatch("submit", {
-      target: makeTarget({ "[data-game-impression-form]": form })
+      target: makeTarget({ "[data-game-impression-form]": form }),
     });
     assert.equal(submitted.defaultPrevented, true);
     assert.match(screen.innerHTML, /A quiet pause beside the return pipe\./);
-    assert.match(screen.innerHTML, /data-game-impression-form/, "the Notebook must remain open after saving");
+    assert.match(
+      screen.innerHTML,
+      /data-game-impression-form/,
+      "the Notebook must remain open after saving",
+    );
 
     const saved = JSON.parse(storage.getItem("jihanki.game-engine.save.v1"));
-    const impression = saved.state.notebookEntries.find(entry => entry.kind === "visitor-impression");
+    const impression = saved.state.notebookEntries.find(
+      (entry) => entry.kind === "visitor-impression",
+    );
     assert.ok(impression, "the active CRT host must reach the new engine API");
     assert.equal(impression.truthLayer, "interpretive");
     assert.equal(impression.text, "A quiet pause beside the return pipe.");
     assert.deepEqual(impression.sourceRecordIds, []);
-    assert.equal(storage.getItem("jihanki.collection.v1"), "archive-collection-untouched");
-    assert.equal(storage.getItem("jihanki.receipts.v1"), "archive-receipts-untouched");
-    assert.equal(storage.getItem("jihanki.machine.v1"), "machine-state-untouched");
+    assert.equal(
+      storage.getItem("jihanki.collection.v1"),
+      "archive-collection-untouched",
+    );
+    assert.equal(
+      storage.getItem("jihanki.receipts.v1"),
+      "archive-receipts-untouched",
+    );
+    assert.equal(
+      storage.getItem("jihanki.machine.v1"),
+      "machine-state-untouched",
+    );
 
     const saveBeforeExit = storage.getItem("jihanki.game-engine.save.v1");
 
@@ -312,7 +466,10 @@ test("the active cabinet host exposes visitor impressions through the physical b
     assert.equal(exitCalls, 1);
     assert.equal(currentView, "game");
     assert.equal(bank.hidden, false);
-    assert.match(elements["machine-announcer"].textContent, /PENDING ARCHIVE TRANSACTION/);
+    assert.match(
+      elements["machine-announcer"].textContent,
+      /PENDING ARCHIVE TRANSACTION/,
+    );
 
     // Once the transaction is clear, physical HOME exits to JIHANKI's own home renderer.
     pendingTransaction = false;
@@ -322,14 +479,19 @@ test("the active cabinet host exposes visitor impressions through the physical b
     assert.equal(currentView, "home");
     assert.equal(bank.hidden, true);
     assert.match(elements["screen-content"].innerHTML, /JIHANKI HOME/);
-    assert.equal(storage.getItem("jihanki.game-engine.save.v1"), saveBeforeExit,
-      "leaving game mode must preserve the existing game save");
+    assert.equal(
+      storage.getItem("jihanki.game-engine.save.v1"),
+      saveBeforeExit,
+      "leaving game mode must preserve the existing game save",
+    );
 
     // Contextual re-entry resumes the same game engine; Escape uses the same machine exit.
     elements["artifact-content"].dispatch("click", {
       target: makeTarget({
-        "[data-game-trace-action]": Object.assign(follow, { dataset: { gameTraceAction: "follow" } })
-      })
+        "[data-game-trace-action]": Object.assign(follow, {
+          dataset: { gameTraceAction: "follow" },
+        }),
+      }),
     });
     assert.match(elements["screen-content"].innerHTML, /CABINET FORECOURT/i);
     const escaped = document.dispatch("keydown", { key: "Escape" });
@@ -337,8 +499,11 @@ test("the active cabinet host exposes visitor impressions through the physical b
     assert.equal(exitCalls, 3);
     assert.equal(currentView, "home");
     assert.equal(bank.hidden, true);
-    assert.equal(storage.getItem("jihanki.game-engine.save.v1"), saveBeforeExit);
+    assert.equal(
+      storage.getItem("jihanki.game-engine.save.v1"),
+      saveBeforeExit,
+    );
   } finally {
-    restore.reverse().forEach(undo => undo());
+    restore.reverse().forEach((undo) => undo());
   }
 });
