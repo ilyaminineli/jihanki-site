@@ -281,7 +281,7 @@ The remaining Sound acceptance is real-browser/device verification of first-gest
 - `JH-SND-001` remains `owner-test-needed`: mute interruption is now implemented and automated-test-covered, but real-browser audible playback and device acceptance are still open. The Work Board and Feature Registry remain Integration-Coordinator-owned; Sound did not edit them.
 - `eli-texture-road-crickets` remains disabled. Its archive provenance does not establish the Cabinet Forecourt as the recording location, and no optional scene-scoped playback adapter has been approved.
 
-## 12. Final stabilization audit — 2 December 2026
+## 8A. Final stabilization audit — 2 December 2026
 
 **Role / task:** Sound Designer — `JH-SND-001` / `JH-FTR-016`.  
 **Locked write branch:** `game-design`. **Audited branch tip before this Sound refresh:** `9df67373bf95571cbcfc341716d8efa4b8def662`. The tested application/runtime snapshot is `7586607f58885b04a1937909956f6dc2caea4fc0`; comparison from that SHA to the audited tip shows one additional commit changing only `docs/agents/handoffs/systems-engineer.md`. No Sound, Web runtime, engine, game data, archive or QA test source changed in that commit.
