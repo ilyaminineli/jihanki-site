@@ -629,7 +629,7 @@ test("the existing artifact window provides readable long-form content and optio
     "the width control must have a narrow-screen fallback",
   );
   assert.ok(
-    artifactStyles.includes("#artifact-width-toggle { display: none; }"),
+    /#artifact-width-toggle\s*\{\s*display:\s*none;\s*\}/,
     "mobile retains the standard constrained window without a wide-mode control",
   );
 });
