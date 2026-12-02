@@ -111,7 +111,6 @@
       "Yamanashi",
     ],
     "photo-191": ["Kyoto"],
-    "photo-192": ["Kyoto"],
     "photo-196": ["Osaka Castle", "Osaka"],
     "photo-197": ["Osaka Castle", "Osaka"],
     "photo-201": ["CRYSTA Nagahori", "Shinsaibashi", "Osaka"],
