@@ -310,7 +310,7 @@ const ARCHIVE = {
     {
       id: "photo-12",
       title: "The temple bell beside the rock garden",
-      description: "A temple bell stands beside a carefully maintained rock garden at a large village shrine. A cemetery is nearby. This is the same village shown in photo-86, where Mount Fuji and a white lily frame a stone lantern. The village name is not recalled.",
+      description: "A temple bell stands beside a carefully maintained rock garden at a large village shrine. A cemetery is nearby. This is the same village shown in a linked companion photograph, where Mount Fuji and a white lily frame a stone lantern. The village name is not recalled.",
       date: "2026",
       type: "image",
       category: "photo",
@@ -911,7 +911,7 @@ const ARCHIVE = {
       category: "photo",
       group: "Yamanashi / Roadside machines",
       file: "media/photo/photos_from_japan/addition_1/addition_1 (33).jpg",
-      description: "A public telephone booth and illuminated vending machine at night, from the first-evening Lake Saiko telephone-booth sequence. The empty composition repeats the earlier kiosk view; photo-54 records a separate moment with a person using the telephone.",
+      description: "A public telephone booth and illuminated vending machine at night, from the first-evening Lake Saiko telephone-booth sequence. The empty composition repeats the earlier kiosk view; a linked photograph records a separate moment with a person using the telephone.",
       metadata: {
         locations: ["Lake Saiko", "Yamanashi"],
         related: ["photo-03", "photo-54"],
@@ -948,7 +948,7 @@ const ARCHIVE = {
       group: "Jihanki / collected drinks",
       file: "media/photo/photos_from_japan/addition_1/addition_1 (36).jpg",
       description:
-        "Several BOSS Rainbow Mountain Blend cans gathered in a travel bag. Julia remembers picking up a number of these drinks from a jihanki because the rainbow-coloured packaging made the joke of drinking “forbidden coffee” in Japan amusing. This is the bagged-can photograph, distinct from photo-107, which shows a single can carried into the landscape.",
+        "Several BOSS Rainbow Mountain Blend cans gathered in a travel bag. Julia remembers picking up a number of these drinks from a jihanki because the rainbow-coloured packaging made the joke of drinking “forbidden coffee” in Japan amusing. This is the bagged-can photograph, distinct from a linked landscape photograph showing a single can carried into the landscape.",
       metadata: {
         related: ["photo-107", "photo-01", "photo-02"],
       },
@@ -1320,7 +1320,7 @@ const ARCHIVE = {
       category: "photo",
       group: "Fuji Five Lakes / village shrine and rock garden",
       file: "media/photo/photos_from_japan/eli_photos (16).jpg",
-      description: "Mount Fuji is framed by a stone lantern, with a white lily flowering beside it. The photograph belongs to the same village outing as the temple bell and rock garden in photo-12. It was taken to capture the lily; the photographer is not recalled.",
+      description: "Mount Fuji is framed by a stone lantern, with a white lily flowering beside it. The photograph belongs to the same village outing as the temple bell and rock garden shown in a linked companion photograph. It was taken to capture the lily; the photographer is not recalled.",
       metadata: {
         related: ["photo-12"],
       },
@@ -1389,7 +1389,7 @@ const ARCHIVE = {
       author: "taki",
       file: "media/photo/photos_from_japan/taki_photos (1).png",
       description:
-        "A monochrome night view looks across a rough shoreline and a rock breakwater. Julia remembers this as a second night-time sea outing after a visit to Odawara Castle; the beach name may have begun with “M”. The separate Miyukihama / MIYUKI BEACH sign in photo-250 makes that a possible connection, but the exact beach remains unconfirmed.",
+        "A monochrome night view looks across a rough shoreline and a rock breakwater. Julia remembers this as a second night-time sea outing after a visit to Odawara Castle; the beach name may have begun with “M”. The separate Miyukihama / MIYUKI BEACH sign in another linked photograph makes that a possible connection, but the exact beach remains unconfirmed.",
       metadata: {
         related: ["photo-92", "photo-133", "photo-250"],
       },
@@ -2770,7 +2770,7 @@ const ARCHIVE = {
       category: "photo",
       group: "Nagahama Furusato Festival / fireworks",
       file: "media/photo/photos_from_japan/addition_4/addition_4 (8).jpg",
-      description: "Second fireworks frame from the Nagahama Furusato Festival on 15 August 2026. It records a different moment from photo-179 at the same event.",
+      description: "Second fireworks frame from the Nagahama Furusato Festival on 15 August 2026. It records a different moment from the first linked festival frame at the same event.",
       metadata: {
         eventId: "event-2026-08-15-nagahama-furusato-festival",
         locations: ["Nagahama"],

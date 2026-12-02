@@ -819,19 +819,9 @@ if (documentText) {
       const mapPositions = context.window.JIHANKI_MAP?.positions || {};
       const geographyPlaces =
         context.window.JIHANKI_GEOGRAPHY?.places?.() || [];
-      const deliberatelyUnmapped = new Set([
-        "Demachiyanagi–Sanjo–Otsu transit corridor",
-        "Japan / 2026 expedition",
-        "Kyoto–Osaka corridor",
-        "Moscow",
-        "Sheremetyevo",
-        "Shrine",
-      ]);
       geographyPlaces.forEach((place) => {
-        if (
-          !mapPositions[place.name] &&
-          !deliberatelyUnmapped.has(place.name)
-        ) {
+        const nonPointReason = String(place.nonPointReason || "").trim();
+        if (!mapPositions[place.name] && !nonPointReason) {
           report(
             "Named geography location has no map coordinate or explicit non-point rationale: " +
               place.name,
