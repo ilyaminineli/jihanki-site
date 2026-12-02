@@ -644,14 +644,27 @@ test("compact CRT panels route long-form content through the existing machine-ow
     /function openMachineGameDialog[\s\S]*?window\.JIHANKI_MACHINE\?\.openGameDialog\?\.\(\{/,
     "the host must use the public machine-owned dialog API",
   );
-  assert.match(
-    host,
-    /const dialogs = \\{[\\s\\S]*?"notebook-history"[\\s\\S]*?"save-tools"/,
-    "the fixed Notebook and Save panels must map to stable dialog IDs",
+  const dialogMapStart = host.indexOf("const dialogs = {");
+  const dialogMapEnd = host.indexOf("        let dialog = dialogs[id]", dialogMapStart);
+  const fixedDialogs = host.slice(dialogMapStart, dialogMapEnd);
+  assert.ok(
+    dialogMapStart >= 0 && dialogMapEnd > dialogMapStart,
+    "fixed machine dialogs must have a central mapping",
   );
-  assert.match(
-    host,
-    /if \\(id === "pocket-details"\\) \\{[\\s\\S]*?dialog = \\["pocket-object-details"[\\s\\S]*?renderPocketDetailsDialog\\(objectId\\)/,
+  assert.ok(
+    fixedDialogs.includes('"notebook-history"') &&
+      fixedDialogs.includes('"save-tools"'),
+    "Notebook history and Save Tools must use stable dialog IDs",
+  );
+
+  const pocketDialogStart = host.indexOf('if (id === "pocket-details")');
+  const pocketDialogEnd = host.indexOf("if (dialog) openMachineGameDialog", pocketDialogStart);
+  const pocketDialog = host.slice(pocketDialogStart, pocketDialogEnd);
+  assert.ok(
+    pocketDialogStart >= 0 &&
+      pocketDialogEnd > pocketDialogStart &&
+      pocketDialog.includes('dialog = ["pocket-object-details"') &&
+      pocketDialog.includes("renderPocketDetailsDialog(objectId)"),
     "Pocket details must resolve the selected object and use its stable machine-dialog ID",
   );
   assert.match(
