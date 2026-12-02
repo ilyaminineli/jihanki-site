@@ -416,14 +416,14 @@ function renderPocketDetailsDialog() {
             escapeHTML(
               item.description ||
                 item.inspectText ||
-                "No further description is recorded for this game object.",
+                "No description available.",
             ) +
             "</p></li>",
         )
         .join("")
     : '<li class="crt-game-empty-item">NOTHING HAS BEEN RETRIEVED YET.</li>';
   return (
-    '<section class="game-dialog-panel"><p>GAME OBJECTS ONLY / SEPARATE FROM ARCHIVE COLLECTION AND PURCHASE RECEIPTS.</p>' +
+    '<section class="game-dialog-panel"><p>These objects belong to this game. They are not part of your archive collection or receipts.</p>' +
     '<ul class="crt-game-list">' +
     list +
     "</ul></section>"
@@ -451,7 +451,7 @@ function renderNotebookHistoryDialog() {
     ? entries.map((entry) => renderNotebookEntry(entry, false)).join("")
     : '<li class="crt-game-empty-item">THE FIELD NOTEBOOK IS EMPTY.</li>';
   return (
-    '<section class="game-dialog-panel"><p>GAME-LOCAL DISCOVERIES AND INTERPRETIVE ENTRIES / NOT CANONICAL ARCHIVE NOTES OR RECEIPTS.</p>' +
+    '<section class="game-dialog-panel"><p>This notebook stores discoveries from the game and notes you add here. It does not change archive records or receipts.</p>' +
     '<ul class="crt-game-list">' +
     list +
     "</ul></section>"
@@ -467,7 +467,7 @@ function renderPocket() {
           const description = String(
             item.description ||
               item.inspectText ||
-              "No further description is recorded for this game object.",
+              "No description available.",
           );
           const preview =
             description.length > 120
@@ -494,7 +494,7 @@ function renderPocket() {
     '<h2>POCKET</h2></div><span class="crt-game-panel-count">' +
     inventory.length +
     " OBJECTS</span></header>" +
-    '<p class="crt-game-panel-summary">Game objects only / separate from archive collection and purchase receipts.</p>' +
+    '<p class="crt-game-panel-summary">Objects collected here belong to your game save. They do not change your archive collection or receipts.</p>' +
     '<ul class="crt-game-list">' +
     list +
     "</ul>" +
@@ -579,7 +579,7 @@ function exportGameSave() {
     link.click();
     URL.revokeObjectURL(url);
     setGameDialogStatus(
-      "GAME SAVE EXPORTED. ARCHIVE RECORDS AND MACHINE TRANSACTIONS WERE NOT INCLUDED.",
+      "GAME SAVE EXPORTED. YOUR ARCHIVE COLLECTION, RECEIPTS AND CREDITS ARE NOT IN THE FILE.",
     );
     window.JIHANKI_BOOT_STATUS?.signal("gameSave", { operation: "EXPORTED" });
   } catch (_) {
@@ -600,7 +600,7 @@ function resetGameSave() {
   if (!engine) return;
   if (
     !window.confirm(
-      "Reset only the Cabinet Forecourt game save? Archive records, collections, receipts and credits will remain unchanged.",
+      "Reset your Cabinet Forecourt progress only? Your archive collection, receipts and credits will remain unchanged.",
     )
   )
     return;
@@ -617,8 +617,7 @@ function resetGameSave() {
   const closed = window.JIHANKI_MACHINE?.closeGameDialog?.("game-save-tools");
   if (!closed?.accepted) {
     setGameDialogStatus(
-      "GAME SAVE RESET, BUT THE MACHINE WINDOW DID NOT CLOSE / " +
-        String(closed?.reason || "UNKNOWN REASON").toUpperCase(),
+      "SAVE RESET, BUT THE WINDOW COULD NOT CLOSE. CLOSE IT TO RETURN TO THE GAME."
     );
     return;
   }
@@ -646,8 +645,7 @@ async function importGameSaveFile(file) {
     const closed = window.JIHANKI_MACHINE?.closeGameDialog?.("game-save-tools");
     if (!closed?.accepted) {
       setGameDialogStatus(
-        "GAME SAVE IMPORTED, BUT THE MACHINE WINDOW DID NOT CLOSE / " +
-          String(closed?.reason || "UNKNOWN REASON").toUpperCase(),
+        "SAVE IMPORTED, BUT THE WINDOW COULD NOT CLOSE. CLOSE IT TO RETURN TO THE GAME."
       );
       return;
     }
@@ -673,7 +671,7 @@ function renderStatus() {
     '<h2>SAVE / STATUS</h2></div><span class="crt-game-panel-state">' +
     escapeHTML(storage) +
     "</span></header>" +
-    '<p class="crt-game-panel-summary">Game scenes, inventory, progress and Field Notebook stay in a separate local game save.</p>' +
+    '<p class="crt-game-panel-summary">Your scenes, Pocket and Field Notebook are saved in this browser. They do not change the archive or your receipts.</p>' +
     '<button type="button" class="crt-game-dialog-open" data-game-dialog="save-tools">BACKUP / IMPORT / RESET</button>' +
     '<button type="button" class="crt-game-back" data-game-return>BACK TO MACHINE DISPLAY</button></main>'
   );
