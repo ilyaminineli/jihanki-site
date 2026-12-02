@@ -9,7 +9,8 @@
 **First reconstructed remote HEAD:** `f2a66da96aa9f2bf0c3e4fc5651abe234853b540`  
 **First QA write base after concurrent Systems update:** `434553524c4974fefb6ac6fdadb75b42262f6aa8`  
 **Parallel-round HEAD first inspected:** `031870c23d19afb576e8c344deeb3e3071c5c448`  
-**Latest implementation HEAD before this documentation refresh:** `f17ef7dac34fa0eddce3688df36be26e0e8adc15`  
+**Latest implementation HEAD:** `f17ef7dac34fa0eddce3688df36be26e0e8adc15`  
+**Latest docs HEAD tested:** `3811526909d100cbddb6f4ede89a227d5b0ce232`
 **Canonical player-facing application:** `index.html`; game host inside `#screen-content`  
 **Local checkout:** unavailable. This pass used remote GitHub source inspection and branch-targeted commits; no local `git status` is claimed.  
 **Release state:** no merge or deployment performed by QA.
@@ -17,6 +18,18 @@
 
 
 ## Current parallel-round QA — 2 December 2026
+### Final browser result — run #1587
+
+Archive workflow **#1587**, Actions ID `46918077416`, browser job `143591550939`, artifact `jihanki-browser-qa-1587` / ID `15626840972`, ran on docs HEAD `3811526909d100cbddb6f4ede89a227d5b0ce232` with implementation code HEAD `f17ef7dac34fa0eddce3688df36be26e0e8adc15`. Playwright Chromium tested desktop **1440×960** and mobile/touch emulation **390×844**.
+
+- Both viewports completed PHOTO → canonical `photo-02` → FOLLOW RETURN TRACE → Forecourt → Carbon Slip pickup → Pocket details → Return Channel → HOME → reload/re-entry with the Carbon Slip preserved.
+- Desktop Tab order reached all eight game-action controls sequentially. Each had a visible **2px** focus outline; keyboard Enter activated Return Channel.
+- All eight action targets measured **36.38×34.92 CSS px** on desktop and **27.07×25.99 CSS px** on mobile.
+- `prefers-reduced-motion: reduce` was active; computed transition duration `0.00001s` (0.01 ms) passed the 1 ms threshold.
+- Pocket dialog close returned focus to its opener. After HOME, the bank was hidden, `aria-hidden="true"` and all eight controls disabled.
+- No horizontal overflow, page/JavaScript errors or failed local requests. axe reported zero violations on cabinet home, Forecourt, Pocket panel, Return Channel and Aokigahara.
+- **One serious axe failure remains:** Pocket details `FICTIONAL` label at `section > ul > li > .crt-game-list-heading > span`, `#777777` on `#070707`, 11px normal text; **4.49:1**. The browser job correctly failed on this contrast violation. Web Developer owns the CSS correction; QA did not edit CSS.
+
 
 **Locked branch:** `game-design`  
 **Implementation/test HEAD:** `f17ef7dac34fa0eddce3688df36be26e0e8adc15`  
@@ -49,7 +62,7 @@ That first run failed two assertions:
 
 QA commit `f17ef7dac34fa0eddce3688df36be26e0e8adc15` changes only `scripts/browser-qa.mjs` so the reduced-motion assertion permits durations up to **1 ms** and fails anything longer. No CSS or Web-owned runtime was changed.
 
-**Corrected browser rerun:** archive workflow **#1586**, browser job `143587241041`, was still at the **Install Chromium** step at the last status check. It had not yet started the server or executed `scripts/browser-qa.mjs`; therefore the corrected reduced-motion assertion and the Pocket-dialog axe outcome are **pending**, not passed. Do not mark this browser job green or assume the Pocket contrast issue is resolved.
+**Corrected browser rerun:** run #1587 completed. The reduced-motion threshold, keyboard traversal, visible focus, Enter activation, target dimensions, dialog focus return and HOME state passed. The browser job remains failed on the Pocket-dialog contrast issue; see the final browser result section above.
 
 ### Open findings and ownership
 

@@ -1,6 +1,6 @@
 # JIHANKI — Cabinet Forecourt Collaborator Playtest Guide
 
-**Status:** Integrated desktop/mobile Chromium path exercised; keyboard and target-size checks extended; corrected reduced-motion browser rerun pending; Pocket-dialog contrast finding remains open  
+**Status:** Integrated desktop/mobile Chromium, keyboard order/focus, Enter activation, mobile target-size and reduced-motion checks passed; one serious Pocket-dialog contrast finding remains open; physical-device and owner acceptance pending  
 **Target session:** 5–10 minutes  
 **Audience:** Collaborators unfamiliar with the archive and its design documents
 
@@ -9,15 +9,15 @@ This is a test protocol, not a walkthrough. Do not explain the machine-world mod
 ## 0. Owner quick start
 
 **Tested branch:** `game-design`  
-**Latest exact-HEAD regression diagnostic:** Archive Actions run #1586, ID `46916887797`, tested HEAD `f17ef7dac34fa0eddce3688df36be26e0e8adc15` — `node --test tests/*.test.mjs`: 112 tests, 110 passed, 0 failed, 0 skipped, 2 tracked TODO. Game-core tests: 14/14. The latest dedicated QA baseline #315 / `46916791420` passed on parent HEAD `3ef9e433fe99a2f9d0c3d133d0ce709d3a813a89`; the #1586 full-suite diagnostic verifies the same suite on current HEAD.  
-**Archive/reference validation:** run #1586 / `46916887797` failed at archive integrity: `Media checksum mismatch: media/video/README.txt`. Syntax, sitemap, SEO, game/core and interface validation passed; media-manifest validation was skipped after the integrity failure. QA did not alter that archive-owned file.  
+**Latest exact-HEAD regression diagnostic:** QA baseline #316, ID `46918077336`, on docs HEAD `3811526909d100cbddb6f4ede89a227d5b0ce232` — `node --test tests/*.test.mjs`: 112 tests, 110 passed, 0 failed, 0 skipped, 2 tracked TODO. Archive workflow #1587 / `46918077416` game-core tests: 14/14; full-suite diagnostic repeated 110/112 with 0 failures and 2 TODO.  
+**Archive/reference validation:** run #1587 / `46918077416` failed at archive integrity: `Media checksum mismatch: media/video/README.txt`. Syntax, sitemap, SEO, game/core and interface validation passed; media-manifest validation was skipped after the integrity failure. QA did not alter that archive-owned file.  
 **Entry point:** `index.html` on the local static server
 
-**Latest browser run:** #1586 / Actions ID `46916887797`, browser job `143587241041`, on code HEAD `f17ef7dac34fa0eddce3688df36be26e0e8adc15`. At the last check, Playwright was still installing Chromium; no browser result is available for this corrected run yet.
+**Latest browser run:** #1587 / Actions ID `46918077416`, browser job `143591550939`, artifact `jihanki-browser-qa-1587` / ID `15626840972`, on docs HEAD `3811526909d100cbddb6f4ede89a227d5b0ce232` and implementation code HEAD `f17ef7dac34fa0eddce3688df36be26e0e8adc15`. The integrated flow, keyboard order/focus, Enter activation, mobile target size, reduced-motion threshold, dialog focus return and HOME state passed; browser job failed only on Pocket-dialog color contrast.
 
-**Keyboard and target-size evidence from predecessor run #1580:** desktop Tab order reached `#game-action-1` through `#game-action-8` sequentially; each had a visible 2px focus ring. Enter activated the Return Channel control. Mobile target dimensions were 27.07×25.99 CSS px (desktop 36.38×34.92 CSS px); all exceed 24px. After HOME, the action bank was hidden, `aria-hidden="true"` and every control disabled. Artifact: `jihanki-browser-qa-1580`, ID `15624043305`.
+**Keyboard and target-size evidence from final run #1587:** desktop Tab order reached `#game-action-1` through `#game-action-8` sequentially; each had a visible 2px focus ring. Enter activated Return Channel. Mobile targets measured 27.07×25.99 CSS px (desktop 36.38×34.92 CSS px). After HOME, the action bank was hidden, `aria-hidden="true"` and every control disabled. Reduced-motion preference was active and the 0.01ms computed duration passed the 1ms threshold. Artifact: `jihanki-browser-qa-1587`, ID `15626840972`.
 
-The #1580 reduced-motion check initially failed because computed duration was `0.00001s` (0.01 ms), a site-wide near-zero value. QA commit `f17ef7dac34fa0eddce3688df36be26e0e8adc15` now permits durations up to 1 ms and still fails meaningful transitions. Recheck this on #1586 before treating reduced-motion as passed.
+The first reduced-motion assertion was overly strict: computed duration `0.00001s` (0.01 ms) is the site's near-zero treatment. QA commit `f17ef7dac34fa0eddce3688df36be26e0e8adc15` now allows up to 1 ms; run #1587 confirmed this threshold passes.
 
 
 **Current browser integration evidence:** run #1568 / Actions ID `46906973653`, browser job `143551703689`, exercised PHOTO → `photo-02` → FOLLOW RETURN TRACE, Forecourt, Carbon Slip pickup, Pocket, machine-owned details dialog and focus return, Return Channel, physical HOME, reload and save-preserving re-entry. Desktop 1440×960 and mobile/touch emulation 390×844 both completed the sequence. No horizontal overflow, JavaScript/page error or failed local request. Screenshots and axe JSON are in artifact `jihanki-browser-qa-1568` / ID `15617472934`.

@@ -1,6 +1,6 @@
 # QA Engineer — Current Handoff
 
-**Current status:** Exact-HEAD regression is **110 passed / 0 failed / 2 tracked TODO** (game-core 14/14); browser QA now includes eight-control keyboard order, focus-ring, mobile target-size and reduced-motion checks. The corrected desktop/mobile browser rerun is still pending at Chromium installation; the predecessor run exposed the known serious Pocket-dialog contrast issue. Archive integrity remains failed on an out-of-scope media checksum. Physical-device, screen-reader and audible-playback acceptance remains owner-test-needed. Not a release sign-off.
+**Current status:** QA baseline #316 passes **110/112, 0 failures, 2 tracked TODO**; game-core is **14/14**. Integrated desktop/mobile Chromium confirms keyboard order, 2px focus rings, Enter activation, target dimensions, reduced-motion handling and HOME bank state. Browser job #1587 is **FAILED only on the serious Pocket-dialog contrast violation**. Archive validation is **FAILED on an out-of-scope media checksum mismatch**. Physical-device, screen-reader and audible-playback acceptance remains owner-test-needed. Not a release sign-off.
 **Repository:** `ilyaminineli/jihanki-site`
 **Locked branch:** `game-design` only
 **First shared HEAD inspected in this final-round continuation:** `402c8f9a3528c0f89bc7655df377810115d359b7`
@@ -44,11 +44,11 @@
 - Reduced-motion preference was enabled; computed control transition duration was `0.00001s` (0.01 ms). The original strict `> 0` check produced a false-positive. That threshold was corrected in `f17ef7da...` to fail only above 1 ms.
 - The run still found the serious Pocket-details `FICTIONAL` label color-contrast failure (4.49:1) on desktop and mobile. The browser job failed for the false-positive reduced-motion assertion and this real contrast finding; it is not an all-green browser result.
 
-**Corrected browser run #1586**, Actions ID `46916887797`, job `143587241041`, exact tested HEAD `f17ef7dac34fa0eddce3688df36be26e0e8adc15`: at the last check it was still executing the **Install Chromium** step. The browser script had not begun. Reduced-motion after correction and the current Pocket-dialog axe verdict remain pending; do not claim either passed on this commit.
+**Final browser run #1587**, Actions ID `46918077416`, job `143591550939`, artifact ID `15626840972`, ran on docs HEAD `3811526909d100cbddb6f4ede89a227d5b0ce232` (implementation code HEAD `f17ef7dac34fa0eddce3688df36be26e0e8adc15`). It completed desktop 1440×960 and mobile/touch emulation 390×844. All eight desktop Tab stops and 2px focus rings passed; Enter activated Return Channel; mobile targets measured 27.07×25.99 CSS px; reduced-motion was active with computed 0.01ms duration, below the 1ms threshold; dialog focus return and HOME bank hidden/aria-hidden/disabled passed. No horizontal overflow, page errors or failed local requests. The browser job failed only on the known Pocket-dialog axe contrast violation (4.49:1).
 
 ### 4. Automated regression and archive result
 
-Archive workflow #1586 / Actions ID `46916887797`, archive job `143587241260`, on exact HEAD `f17ef7da...`:
+Archive workflow #1587 / Actions ID `46918077416`, archive job `143591551948`, on docs HEAD `3811526909d100cbddb6f4ede89a227d5b0ce232` (implementation code `f17ef7da...`):
 - Game validation and game-core tests: **14/14 passed**.
 - `node --test tests/*.test.mjs`: **112 tests, 110 passed, 0 failed, 0 skipped, 2 TODO**.
 - Tracked TODOs remain hotspot arrow-key navigation (Web) and the `JIHANKI_GAME_ENGINE` factory API expectation (Systems/integration).
@@ -65,10 +65,10 @@ Archive workflow #1586 / Actions ID `46916887797`, archive job `143587241260`, o
 
 ### 6. Next action
 
-1. Confirm run #1586's Chromium installation and browser step complete.
-2. If browser run is still blocked or fails before executing, record that infrastructure result without claiming a new browser verdict.
-3. On successful execution, inspect the report artifact for reduced-motion (≤1 ms), keyboard sequence, hit targets, HOME bank state and current contrast. Preserve a serious contrast failure until Web corrects the label.
-4. Refresh this QA report, playtest guide and handoff with exact run/artifact IDs and resulting SHA. Do not change the Work Board, Feature Registry, owner-correction ledger, CSS, runtime, archive content or another agent's handoff.
+1. Ask Web to correct Pocket `FICTIONAL` label contrast and rerun desktop/mobile axe after the CSS fix.
+2. Route `media/video/README.txt` checksum reconciliation through the Integration Coordinator to the archive/content owner.
+3. The project owner still needs physical-device touch, full screen-reader, audible playback/mute-tail and unfamiliar-player acceptance.
+4. Do not change the Work Board, Feature Registry, owner-correction ledger, CSS, runtime, archive content or another agent's handoff from QA.
 
 ## Historical continuation — integrated current-head browser QA (superseded by the coordinated parallel-round update above)
 
