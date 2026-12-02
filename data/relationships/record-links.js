@@ -1,6 +1,6 @@
 /* Curated record relationships; preserve source-backed labels and uncertainty. */
 window.JIHANKI_RELATIONSHIP_DATA = window.JIHANKI_RELATIONSHIP_DATA || {};
-const LINKS = {
+window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
     "japan-trip-2026": [
       {
         id: "daily-2026-07-20",

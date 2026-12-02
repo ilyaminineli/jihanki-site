@@ -541,7 +541,7 @@ function renderPocket() {
           "</strong><span>" + escapeHTML(String(item.truthLayer || "fictional").toUpperCase()) +
           '</span></div><p class="crt-game-item-preview">' + escapeHTML(preview) +
           '</p><button type="button" class="crt-game-dialog-open crt-game-pocket-examine" data-game-dialog="pocket-details" data-game-object="' +
-          escapeHTML(item.id) + '" aria-label="Examine ' + name + '">EXAMINE OBJECT</button></li>'
+          escapeHTML(item.id) + '" aria-label="EXAMINE OBJECT: ' + name + '">EXAMINE OBJECT</button></li>'
         );
       }).join("")
     : '<li class="crt-game-empty-item">NOTHING HAS BEEN RETRIEVED YET.</li>';

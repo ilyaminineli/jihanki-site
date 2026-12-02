@@ -11,6 +11,7 @@ test("Pocket inspection is selected per game object", async () => {
   const host = await read("js/game/cabinet-host.mjs");
   assert.match(host, /function renderPocketDetailsDialog\(objectId\)/);
   assert.match(host, /data-game-object=/);
+  assert.match(host, /aria-label="EXAMINE OBJECT: /);
   assert.match(host, /renderPocketDetailsDialog\(objectId\)/);
   assert.match(host, /item\.useTargets/);
   assert.match(host, /item\.inspectText/);

@@ -118,6 +118,7 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   const machine = await readProjectFile("js/machine.js");
   const serviceWorker = await readProjectFile("sw.js");
+  const serviceWorkerShell = await readProjectFile("sw-shell.js");
 
   assert.ok(
     html.includes('href="css/game-action-buttons.css"'),
@@ -290,14 +291,11 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
     "the game-action bank must not take ownership of COIN",
   );
   assert.ok(
-    serviceWorker.includes("./css/game-action-buttons.css"),
+    serviceWorkerShell.includes("./css/game-action-buttons.css"),
     "the service worker must cache the action-bank stylesheet",
   );
-  assert.match(
-    serviceWorker,
-    /jihanki-shell-v\d+/,
-    "the updated service-worker shell must have a versioned cache",
-  );
+  assert.match(serviceWorker, /importScripts\(["']\.\/sw-shell\.js["']\)/);
+  assert.match(serviceWorker, /const SHELL_CACHE = "jihanki-shell-" \+ self\.JIHANKI_SHELL_VERSION/);
   assert.match(css, /:focus-visible/);
   assert.match(
     css,
@@ -846,6 +844,9 @@ function createGameDialogHarness(machineSource, options = {}) {
     },
     setAttribute(name, value) {
       calls.artifactAttributes[name] = String(value);
+    },
+    removeAttribute(name) {
+      delete calls.artifactAttributes[name];
     },
   };
   function focusTarget(name) {

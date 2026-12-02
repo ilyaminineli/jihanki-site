@@ -1,6 +1,6 @@
 /* Curated chronological and geographic trails. */
 window.JIHANKI_RELATIONSHIP_DATA = window.JIHANKI_RELATIONSHIP_DATA || {};
-const TRAILS = [
+window.JIHANKI_RELATIONSHIP_DATA.trails = [
     {
       id: "arrival-2026-07-21",
       kind: "arrival-sequence",
