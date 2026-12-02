@@ -125,6 +125,13 @@ async function runViewport(browser, spec) {
     ) pageErrors.push(value);
   });
   page.on("requestfailed", (request) => {
+    // The HOME control intentionally stops the one-shot button sound when the
+    // cabinet changes state. Chromium reports that cancellation as ERR_ABORTED;
+    // it is not a missing asset or an application loading failure.
+    if (
+      request.resourceType() === "media" &&
+      request.failure()?.errorText === "net::ERR_ABORTED"
+    ) return;
     if (new URL(request.url()).origin === new URL(baseUrl).origin) {
       failedLocalRequests.push(request.url() + " — " + (request.failure()?.errorText || "failed"));
     }
