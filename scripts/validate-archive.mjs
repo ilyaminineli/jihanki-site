@@ -1579,7 +1579,7 @@ if (documentText) {
           ...[
             ["eli-texture-aoki-bird-1", "Aokigahara"],
             ["eli-texture-aoki-birds-and-crickets", "Aokigahara"],
-            ["eli-texture-aoki-birds-and-intensive", "Aokigahara"],
+            ["eli-texture-aoki-birds-intensive", "Aokigahara"],
             ["eli-texture-aoki-cricket", "Aokigahara"],
             ["eli-texture-aoki-birds-and-crow", "Lake Saiko–Kawaguchiko shrine route"],
             ["eli-texture-aoki-birds-and-people", "Lake Saiko–Kawaguchiko shrine route"],
