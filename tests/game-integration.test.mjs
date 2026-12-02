@@ -276,20 +276,34 @@ test(
 );
 
 test(
-  "the agreed JIHANKI_GAME_ENGINE factory API is exposed to the renderer",
-  {
-    todo: "The current renderer imports pure functions directly; the shared factory API remains a separately tracked architecture task.",
-  },
+  "the canonical cabinet host creates its engine through the exported factory API",
   async () => {
-    const browser = createFakeGameBrowser({ world, archive });
-    try {
-      await browser.loadApp();
-      assert.equal(
-        typeof browser.window.JIHANKI_GAME_ENGINE?.create,
-        "function",
-      );
-    } finally {
-      browser.cleanup();
-    }
+    const [archiveHtml, engineSource, hostSource] = await Promise.all([
+      readFile(new URL("../index.html", import.meta.url), "utf8"),
+      readFile(new URL("../js/game-engine.js", import.meta.url), "utf8"),
+      readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8"),
+    ]);
+
+    const engineScript = archiveHtml.indexOf(
+      '<script src="js/game-engine.js"></script>',
+    );
+    const hostModule = archiveHtml.indexOf(
+      '<script type="module" src="js/game/cabinet-host.mjs"></script>',
+    );
+    assert.ok(engineScript >= 0, "canonical cabinet must load the game engine");
+    assert.ok(
+      hostModule > engineScript,
+      "cabinet host module must load after the engine factory",
+    );
+    assert.match(
+      engineSource,
+      /root\\.JIHANKI_GAME_ENGINE\\s*=\\s*Object\\.freeze\\(\\{\\s*API_VERSION:\\s*1,\\s*create,\\s*validateDefinition,/s,
+      "the public engine global must expose API_VERSION 1 and create()",
+    );
+    assert.match(
+      hostSource,
+      /engine\\s*=\\s*window\\.JIHANKI_GAME_ENGINE\\.create\\(\\{\\s*world,\\s*objects:\\s*world\\.objects,\\s*quests:\\s*world\\.quests,/s,
+      "the active CRT host must instantiate its world through the public factory",
+    );
   },
 );
