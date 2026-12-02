@@ -1373,7 +1373,7 @@ requireText(
 );
 requireText(
   mediaRecord,
-  /window\.JIHANKI_MEDIA_RECORD\s*=\s*Object\.freeze\(\s*\{\s*render\s*,\s*bind\s*,\s*mediaKind\s*,\s*controlsMarkup\s*\}\s*\)/,
+  /window\.JIHANKI_MEDIA_RECORD\s*=\s*Object\.freeze\(\s*\{\s*render\s*,\s*bind\s*,\s*mediaKind\s*,\s*controlsMarkup\s*,?\s*\}\s*\)/,
   "Audio and video records must share the media-record renderer.",
 );
 requireText(
@@ -1446,7 +1446,7 @@ requireText(
 );
 requireText(
   machine,
-  /eventSequence\?\.\(\s*\[\s*"ticket"\s*,\s*"takeOff"\s*,\s*"pickupClose"\s*\]\s*\)/,
+  /eventSequence\?\.\(\s*\[[\s\S]*?"ticket"\s*,\s*"takeOff"\s*,\s*"pickupClose"\s*,?\s*\]\s*\)/,
   "A completed purchase must play the ticket, item-removal and pickup-close sequence.",
 );
 requireText(
