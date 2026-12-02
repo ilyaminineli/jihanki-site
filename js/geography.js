@@ -55,6 +55,7 @@
       "Mount Fuji",
       "Yamanashi",
       "Lake Saiko",
+      "First summit near Saiko",
     ],
     "daily-2026-07-28": ["Tokyo"],
     "daily-2026-07-29": ["Ryugu Cave", "Koyodai"],
@@ -239,7 +240,7 @@
     Akihabara:
       "Tokyo district shown in addition_5 (42). Dreamtonics lists its company office at 4-7-11 Sotokanda; the map uses an Akihabara-area anchor, not an exact building or visitor entrance.",
     Harajuku:
-      "Tokyo neighbourhood around Harajuku Station; the possible Tokyu Hands / Teto shop lead remains unverified.",
+      "Tokyo neighbourhood around Harajuku Station; a possible Tokyu Hands / Teto shop was discussed near Takeshita-dori, but no specific branch is named.",
     "Takeshita-dori":
       "Shopping street in Harajuku, Tokyo, beginning opposite the JR Harajuku Station Takeshita Exit.",
     Shibuya:
@@ -251,7 +252,7 @@
     "Lake Motosuko":
       "本栖湖, one of the Fuji Five Lakes; the first visit is recorded on the evening of 24 July.",
     "First summit near Saiko":
-      "Traveller-confirmed descriptive location for the first summit outing near Saiko; the precise summit name and trail remain unresolved",
+      "27 July mountain ascent near Lake Saiko. Photographs show a boundary marker, a Yamanakako / Myojin-yama direction sign, forest steps and a Mount Ashiwada / Koyodai direction sign; the exact summit reached is not named.",
     "Uno-Misaki Tunnel":
       "Road tunnel around Lake Shōji, identified by the portal sign 宇の岬トンネル and photographed during the 25 July visit.",
     "Lake Yamanaka":
@@ -361,7 +362,7 @@
     Kamikuishiki:
       "Former village area now within Fujikawaguchiko; location of Aum Shinrikyo’s former multi-building compound at Fujigamine",
     "Senbon Kitaoji":
-      "Kyoto City Bus stop 千本北大路; named by the traveller and listed by Kyoto City Transport",
+      "Kyoto City Bus stop 千本北大路, listed by Kyoto City Transport",
     "Kitaoji Shinmachi":
       "Kyoto bus-stop area 北大路新町; location remembered for the alcohol vending machine photograph",
     "Demachiyanagi–Sanjo–Otsu transit corridor":
@@ -373,7 +374,7 @@
     Otsu: "Shiga city at the eastern end of the Demachiyanagi–Sanjo–Otsu corridor",
     Shiga: "Prefecture containing Otsu",
     "Kyoto–Osaka corridor":
-      "Regional travel context only; the arcade photograph is somewhere between Kyoto and Osaka, exact venue unknown",
+      "Regional corridor between Kyoto and Osaka; the arcade photograph's exact venue is not named.",
     Miyukihama:
       "Beach area in Odawara, Kanagawa; the school sign and nearby residential street belong to this outing",
     Odawara:
