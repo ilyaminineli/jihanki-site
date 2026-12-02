@@ -1846,7 +1846,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The first thing needed to use a jihanki is learning how to operate it and learning about its needs. It would not accept paper money, only coins, and not all coins were accepted."
+              "text": "We had to learn how the machine worked. It would not accept paper money, and it rejected some coins."
             },
             {
               "type": "paragraph",
@@ -1976,7 +1976,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The first appearance of **Shiki**, local deer, also occurred. We would see them almost every night afterwards."
+              "text": "We first saw Shiki, the local deer, that night. We would see Shiki almost every night afterwards."
             },
             {
               "type": "heading",
@@ -2069,7 +2069,7 @@
         },
         {
           "id": "later-development-gonshan-higanbana-6-8-august",
-          "title": "Later development — GONSHAN / Higanbana (6–8 August)",
+          "title": "GONSHAN / Higanbana — development, 6–8 August",
           "blocks": [
             {
               "type": "paragraph",
@@ -2083,7 +2083,7 @@
         },
         {
           "id": "expedition-overview",
-          "title": "Expedition note — Expedition note",
+          "title": "Expedition note — 22 July 2026",
           "blocks": [
             {
               "type": "paragraph",
@@ -2139,17 +2139,17 @@
         },
         {
           "id": "expedition-possible-themes",
-          "title": "Expedition note — Possible themes",
+          "title": "Expedition note — Places and objects from 22 July",
           "blocks": [
             {
               "type": "list",
               "ordered": false,
               "items": [
-                "Communication across worlds",
-                "Forgotten infrastructure",
-                "Threshold objects",
-                "Infrastructure becoming supernatural through isolation"
-              ]
+  "Vending machines around Saikoneon and Lake Saiko",
+  "The public telephone booth in Aokigahara",
+  "Tunnels on the bicycle route",
+  "The detached wooden room used for recording"
+]
             }
           ]
         }
@@ -2380,7 +2380,7 @@
         },
         {
           "id": "map-pins-overview",
-          "title": "Map-pin register — Map-pin register",
+          "title": "Map-pin register",
           "blocks": [
             {
               "type": "paragraph",
@@ -3742,7 +3742,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Koba-san drove us to an interesting place in the former Kamikuishiki area. I was staying with him, and it was about a half-hour drive from where Takismana and I were living around Saiko."
+              "text": "Koba-san drove us to the former Kamikuishiki compound. The drive took about half an hour from the Saiko area where Takismana and I were staying."
             },
             {
               "type": "paragraph",
@@ -3817,17 +3817,17 @@
         },
         {
           "id": "possible-themes",
-          "title": "Possible themes",
+          "title": "Ideas from the Satyam 1 visit",
           "blocks": [
             {
               "type": "list",
               "ordered": false,
               "items": [
-                "Invisible histories beneath ordinary landscapes.",
-                "The mountain as a witness.",
-                "Human actions that leave traces after buildings disappear.",
-                "A place that changes from an active compound into a quiet field and memorial landscape."
-              ]
+  "The cleared field at the former Kamikuishiki compound",
+  "The memorial and its “cenotaph” inscription",
+  "The difference between Satyam 1 and Satyam No. 7",
+  "How much of a place's history remains visible after its buildings are gone"
+]
             }
           ]
         },
@@ -4225,7 +4225,7 @@
         },
         {
           "id": "observation",
-          "title": "Observation",
+          "title": "Related daily entry",
           "blocks": [
             {
               "type": "paragraph",
@@ -4235,20 +4235,18 @@
         },
         {
           "id": "possible-themes",
-          "title": "Possible themes",
+          "title": "Images and ideas from the first night",
           "blocks": [
             {
               "type": "list",
               "ordered": false,
               "items": [
-                "Communication across worlds",
-                "Forgotten infrastructure",
-                "Threshold objects",
-                "Machines that feel animate",
-                "The uncanny transformation of ordinary infrastructure",
-                "Memory stored in physical interfaces",
-                "The relationship between landscape and human-made systems"
-              ]
+  "Vending machines seen on the first night",
+  "The public telephone booth in the forest",
+  "Coins, rejected payments and machine controls",
+  "Vending machines as characters in the project",
+  "The vending machine as a model for an archive"
+]
             }
           ]
         },
@@ -4258,7 +4256,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The vending machine became more than a subject of observation. It became a model for how the whole trip could be remembered."
+              "text": "The vending machine became a model for remembering the trip."
             },
             {
               "type": "paragraph",
@@ -4270,11 +4268,11 @@
             },
             {
               "type": "paragraph",
-              "text": "Each selector opens a different part of the trip: photographs, sounds, music, field notes, scripts, videos, experiments and observations."
+              "text": "Each selector opens part of the trip: photographs, recordings, music, field notes, videos and documents."
             },
             {
               "type": "paragraph",
-              "text": "The machine is therefore both **interface and metaphor**."
+              "text": "The machine became both the project's interface and its model for the archive."
             }
           ]
         },
@@ -4645,7 +4643,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Eugene was the fourth UTAUloid developed by Eli. Rather than presenting the voice as something complete, this work treats it as unfinished — a voice still trying to remember itself."
+              "text": "Eugene was the fourth UTAUloid Eli developed. The song presents the voice as unfinished, still trying to remember itself."
             }
           ]
         },
