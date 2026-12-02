@@ -176,7 +176,7 @@ requireText(
 );
 requireText(
   bootStatus,
-  /addEventListener\("play"[\s\S]*?addEventListener\("pause"[\s\S]*?addEventListener\("ended"/,
+  /document\.addEventListener\(\s*"play"[\s\S]*?document\.addEventListener\(\s*"pause"[\s\S]*?document\.addEventListener\(\s*"ended"/,
   "The CRT status controller must follow real media playback events.",
 );
 requireText(
@@ -476,12 +476,12 @@ if (/new Intl\.DateTimeFormat\(undefined/.test(temporal)) {
 }
 requireText(
   temporal,
-  /new Intl\.DateTimeFormat\(["']en-GB["'], \{ weekday:/,
+  /new Intl\.DateTimeFormat\(\s*["']en-GB["']\s*,\s*\{\s*weekday:/,
   "Chronology visitor-local date must use the explicit English locale.",
 );
 requireText(
   temporal,
-  /new Intl\.DateTimeFormat\(["']en-GB["'], \{ hour:/,
+  /new Intl\.DateTimeFormat\(\s*["']en-GB["']\s*,\s*\{\s*hour:/,
   "Chronology visitor-local time must use the explicit English locale.",
 );
 
@@ -743,22 +743,15 @@ if (/max-height:\s*9[24]vh/.test(artifactCss))
   issues.push(
     "Artifact viewer must not rely on legacy fixed vh sizing on mobile.",
   );
-if (
-  !index.includes('id="artifact-width-toggle"') ||
-  !index.includes('aria-pressed="false">WIDE VIEW')
-) {
-  issues.push(
-    "Wide View must start unpressed and expose its accessible control label.",
-  );
+const wideToggle = [...index.matchAll(/<button\b[^>]*id=["']artifact-width-toggle["'][^>]*>([\s\S]*?)<\/button>/gi)].find((match) => /aria-pressed=["']false["']/.test(match[0]) && /WIDE VIEW/.test(match[1]));
+if (!wideToggle) {
+  issues.push("Wide View must start unpressed and expose its accessible control label.");
 }
-if (
-  !artifactCss.includes("@media (max-width: 760px)") ||
-  !artifactCss.includes("#artifact-width-toggle { display: none; }")
-) {
-  issues.push(
-    "Wide View must be hidden by the narrow-screen stylesheet before the machine controller runs.",
-  );
+
+if (!/@media\s*\(max-width:\s*760px\)[\s\S]*?#artifact-width-toggle\s*\{\s*display:\s*none;?\s*\}/.test(artifactCss)) {
+  issues.push("Wide View must be hidden by the narrow-screen stylesheet before the machine controller runs.");
 }
+
 if (
   !machine.includes('window.matchMedia("(min-width: 761px)")') ||
   !machine.includes(
@@ -777,11 +770,10 @@ if (
     "Wide View must override the higher-specificity base artifact-window width.",
   );
 }
-if (!artifactCss.includes("font-size: 16px; line-height: 1.78")) {
-  issues.push(
-    "Long-form artifact text must use the larger reading size and spacing.",
-  );
+if (!/#artifact-content\s+\.artifact-text,[\s\S]*?font-size:\s*16px;[\s\S]*?line-height:\s*1\.78;/.test(artifactCss)) {
+  issues.push("Long-form artifact text must use the larger reading size and spacing.");
 }
+
 if (
   !artifactCss.includes("#artifact-content .archive-document-section p") ||
   !artifactCss.includes("#artifact-content .archive-document-citations li p") ||
@@ -792,20 +784,16 @@ if (
     "Structured archive dossiers must use the larger reading size and line spacing.",
   );
 }
+const normalizedArtifactCss = artifactCss.replace(/\s+/g, " ");
 if (
-  !artifactCss.includes(
-    "#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-paragraph--tagged",
-  ) ||
-  !artifactCss.includes(
-    "#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-paragraph--tagged > p",
-  ) ||
-  !artifactCss.includes("max-width: 108ch;") ||
-  !artifactCss.includes("max-width: none;")
+  !normalizedArtifactCss.includes("#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-paragraph--tagged") ||
+  !normalizedArtifactCss.includes("#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-paragraph--tagged > p") ||
+  !normalizedArtifactCss.includes("max-width: 108ch;") ||
+  !normalizedArtifactCss.includes("max-width: none;")
 ) {
-  issues.push(
-    "Tagged archive paragraphs and nested reading copy must expand with desktop wide mode.",
-  );
+  issues.push("Tagged archive paragraphs and nested reading copy must expand with desktop wide mode.");
 }
+
 
 requireText(
   artifactCss,
@@ -834,7 +822,7 @@ if (/repeat\(4,\s*minmax\(0,\s*1fr\)\)/.test(crtGameCss)) {
 }
 requireText(
   gameHost,
-  /function renderHotspots\(display\)[\s\S]*?return positioned\.map\([\s\S]*?crt-game-hotspot-label[\s\S]*?escapeHTML\(label\)/,
+  /function renderHotspots\(display\)[\s\S]*?positioned\.sort\([\s\S]*?\.map\([\s\S]*?crt-game-hotspot-label[\s\S]*?escapeHTML\(label\)/,
   "Game-scene hotspot markup must omit the decorative dot and keep its text label.",
 );
 if (
@@ -870,13 +858,11 @@ if (
     "The cabinet must expose its confirmed canonical URL and WebSite metadata.",
   );
 }
-if (
-  !aokigaharaIndex.includes(
-    'rel="canonical" href="https://ilyaminineli.github.io/jihanki-site/projects/aokigahara/"',
-  )
-) {
+const aokigaharaCanonical = [...aokigaharaIndex.matchAll(/<link\b[^>]*>/gi)].map((match) => match[0]).find((tag) => /\brel=["']canonical["']/i.test(tag));
+if (!aokigaharaCanonical || !/\bhref=["']https:\/\/ilyaminineli\.github\.io\/jihanki-site\/projects\/aokigahara\//i.test(aokigaharaCanonical)) {
   issues.push("The Aokigahara page must declare its own canonical URL.");
 }
+
 if (
   !robots.includes(
     "Sitemap: https://ilyaminineli.github.io/jihanki-site/sitemap.xml",
@@ -1387,7 +1373,7 @@ requireText(
 );
 requireText(
   mediaRecord,
-  /window\.JIHANKI_MEDIA_RECORD\s*=\s*Object\.freeze\(\{ render, bind, mediaKind, controlsMarkup \}\)/,
+  /window\.JIHANKI_MEDIA_RECORD\s*=\s*Object\.freeze\(\s*\{\s*render\s*,\s*bind\s*,\s*mediaKind\s*,\s*controlsMarkup\s*\}\s*\)/,
   "Audio and video records must share the media-record renderer.",
 );
 requireText(
@@ -1423,7 +1409,7 @@ requireText(
 );
 requireText(
   soundscape,
-  /eventId === "event-2026-08-15-nagahama-furusato-festival"/,
+  /metadata\?\.eventId\s*===\s*"event-2026-08-15-nagahama-furusato-festival"/,
   "Festival voice recordings must be selected through their dated event relationship.",
 );
 requireText(
@@ -1460,7 +1446,7 @@ requireText(
 );
 requireText(
   machine,
-  /eventSequence\?\.\(\["ticket",\s*"takeOff",\s*"pickupClose"\]\)/,
+  /eventSequence\?\.\(\s*\[\s*"ticket"\s*,\s*"takeOff"\s*,\s*"pickupClose"\s*\]\s*\)/,
   "A completed purchase must play the ticket, item-removal and pickup-close sequence.",
 );
 requireText(
@@ -1506,12 +1492,12 @@ requireText(
 );
 requireText(
   chronologyCss,
-  /\.temporal-now>strong\s*\{[^}]*var\(--jhk-font-label\)/s,
+  /\.temporal-now\s*>\s*strong\s*\{[^}]*var\(--jhk-font-label\)/s,
   "Chronology phase labels must use VT323.",
 );
 requireText(
   chronologyCss,
-  /\.temporal-timeline-heading>strong\s*\{[^}]*var\(--jhk-font-label\)/s,
+  /\.temporal-timeline-heading\s*>\s*strong\s*\{[^}]*var\(--jhk-font-label\)/s,
   "Timeline is an English interface label and must use VT323.",
 );
 requireText(
