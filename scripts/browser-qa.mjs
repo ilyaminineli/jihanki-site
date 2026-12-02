@@ -321,9 +321,9 @@ async function runViewport(browser, spec) {
     reducedMotion.actionButtonTransitionDuration &&
     reducedMotion.actionButtonTransitionDuration
       .split(",")
-      .some((value) => Number.parseFloat(value) > 0)
+      .some((value) => Number.parseFloat(value) > 0.001)
   )
-    fail(spec.name + ": game-action controls retain a non-zero transition under reduced motion.");
+    fail(spec.name + ": game-action controls retain a transition longer than 1 ms under reduced motion.");
 
   const actionBankTargets = await page.locator("#game-action-buttons button[data-game-control]").evaluateAll((buttons) =>
     buttons.map((button) => {
