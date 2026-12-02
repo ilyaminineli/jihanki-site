@@ -133,11 +133,11 @@ const primaryButton = blockFor(archiveCss, ".home-primary button {");
 const soundActions = blockFor(archiveCss, ".home-boot .home-actions {");
 const secondaryButton = blockFor(archiveCss, ".home-boot .home-actions button {");
 const soundButton = blockFor(archiveCss, ".home-boot .home-actions button.home-audio {");
-requireText(primaryButton, /min-height:\s*21px/, "Main Memory Map primary action must retain its original 21px button height.");
+requireText(primaryButton, /min-height:\s*26px/, "Main Memory Map primary action must use the enlarged 26px target height.");
 requireText(primaryButton, /width:\s*100%/, "Main Sound Lab primary action must use the full row width.");
 requireText(soundActions, /grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/,
   "The four secondary home actions must remain in the original four-column row.");
-requireText(secondaryButton, /min-height:\s*20px/, "Secondary home actions must retain their compact 20px height.");
+requireText(secondaryButton, /min-height:\s*26px/, "Secondary home actions must use the enlarged 26px target height.");
 requireText(soundButton, /min-height:\s*26px/, "The sound toggle must match the enlarged secondary action row.");
 requireText(primaryButton, /font:\s*700 9\.5px\/1\.2/, "The primary home action label must use the enlarged CRT type scale.");
 requireText(secondaryButton, /font-size:\s*7px/, "Secondary home actions must use the enlarged CRT type scale.");
