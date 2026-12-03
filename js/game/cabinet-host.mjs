@@ -360,13 +360,13 @@ function threeMarksGuidance(data) {
     missing.push("inspect the relay plate");
   if (state.pipe !== "3 PULSES / PAUSE")
     missing.push(
-      "read the pipe's written three-pulse / pause clue with LISTEN",
+      "read the pipe's three-pulse / pause clue with LISTEN",
     );
   if (state.relay !== "VIBRATING")
-    missing.push("operate the cooling relay until it is vibrating");
+    missing.push("turn on the cooling relay");
   return missing.length
-    ? "COMPARISON INCOMPLETE / " + missing.join(" · ") + "."
-    : "EVIDENCE READY / TEST THE CYCLE: STEADY OR THREE / REST.";
+    ? "NOT READY TO COMPARE / " + missing.join(" · ") + "."
+    : "READY TO COMPARE / SELECT THE CYCLE: STEADY OR THREE / REST.";
 }
 
 function questSummary(snapshotValue) {
@@ -384,8 +384,8 @@ function questSummary(snapshotValue) {
       return "THREE MARKS / TEST THE CYCLE";
     return "THREE MARKS / READY TO COMPARE";
   }
-  if (status === "locked") return "OPTIONAL DISCOVERY / NOT YET OPEN";
-  return "OPTIONAL DISCOVERY / IN PROGRESS";
+  if (status === "locked") return "THREE MARKS / NOT STARTED";
+  return "THREE MARKS / IN PROGRESS";
 }
 
 function renderScene() {
@@ -434,16 +434,16 @@ function renderScene() {
     "</span></div>" +
     '<p class="crt-game-notice" role="status" aria-live="polite">' +
     escapeHTML(
-      notice || "USE THE ROUND CABINET CONTROLS TO OPERATE THIS DISPLAY.",
+      notice || "SELECT A ROUND BUTTON TO INSPECT OR OPERATE THE MACHINE.",
     ) +
     "</p>" +
     '<p class="crt-game-footnote">' +
     escapeHTML(
       data.persistence?.available
         ? "GAME SAVE / LOCAL AND VERSIONED"
-        : "SESSION ONLY / BROWSER STORAGE UNAVAILABLE",
+        : "SESSION ONLY / CHANGES WILL NOT BE SAVED",
     ) +
-    " &nbsp; · &nbsp; PHOTO AND ARCHIVE DATA REMAIN CANONICAL</p></main>"
+    " &nbsp; · &nbsp; ARCHIVE RECORDS ARE UNCHANGED</p></main>"
   );
 }
 
@@ -458,9 +458,9 @@ function openMachineGameDialog(id, title, content, returnFocus) {
     const reason = String(result?.reason || "dialog-unavailable");
     const message =
       reason === "transaction-busy"
-        ? "MACHINE WINDOW UNAVAILABLE / FINISH OR CANCEL THE PENDING ARCHIVE TRANSACTION FIRST."
+        ? "CAN'T OPEN THIS WINDOW WHILE AN ARCHIVE TRANSACTION IS PENDING. FINISH OR CANCEL IT FIRST."
         : reason === "machine-in-service"
-          ? "MACHINE WINDOW UNAVAILABLE / THE MACHINE IS IN SERVICE."
+          ? "CAN'T OPEN THIS WINDOW WHILE THE MACHINE IS IN SERVICE."
           : "MACHINE WINDOW UNAVAILABLE / " +
             reason.replace(/-/g, " ").toUpperCase();
     notice = message;
@@ -483,7 +483,7 @@ function renderPocketDetailsDialog(objectId) {
   const inventory = snapshot().inventory || [];
   const item = inventory.find((candidate) => candidate.id === objectId);
   if (!item)
-    return '<section class="game-dialog-panel game-pocket-detail"><p>THIS OBJECT IS NO LONGER IN THE CURRENT POCKET.</p></section>';
+    return '<section class="game-dialog-panel game-pocket-detail"><p>THIS ITEM IS NO LONGER IN YOUR POCKET.</p></section>';
   const description = String(item.description || "No description available.");
   const inspection = String(item.inspectText || "");
   const targetIds = new Set(
@@ -500,7 +500,7 @@ function renderPocketDetailsDialog(objectId) {
     .map(recordById)
     .filter(Boolean);
   const useMarkup = targetDetails.length
-    ? '<section class="game-pocket-section"><h3>KNOWN MACHINE USE</h3><ul>' +
+    ? '<section class="game-pocket-section"><h3>WHERE IT CAN BE USED</h3><ul>' +
       targetDetails
         .map(
           (target) =>
@@ -524,7 +524,7 @@ function renderPocketDetailsDialog(objectId) {
     : "";
   const inspectionMarkup =
     inspection && inspection !== description
-      ? '<section class="game-pocket-section"><h3>CLOSE INSPECTION</h3><p>' +
+      ? '<section class="game-pocket-section"><h3>INSPECTION DETAILS</h3><p>' +
         escapeHTML(inspection) +
         "</p></section>"
       : "";
@@ -546,7 +546,7 @@ function renderPocketDetailsDialog(objectId) {
     inspectionMarkup +
     useMarkup +
     sourceMarkup +
-    '<p class="game-pocket-boundary">This is a game object saved in this browser. It does not alter canonical archive records, archive Collection or transaction receipts.</p>' +
+    '<p class="game-pocket-boundary">This item belongs to your game save. It does not change archive records, your archive collection or purchase receipts.</p>' +
     "</section>"
   );
 }
@@ -570,9 +570,9 @@ function renderNotebookHistoryDialog() {
   const entries = (snapshot().notebookEntries || []).slice().reverse();
   const list = entries.length
     ? entries.map((entry) => renderNotebookEntry(entry, false)).join("")
-    : '<li class="crt-game-empty-item">THE FIELD NOTEBOOK IS EMPTY.</li>';
+    : '<li class="crt-game-empty-item">NO ENTRIES YET.</li>';
   return (
-    '<section class="game-dialog-panel"><p>This notebook stores discoveries from the game and notes you add here. It does not change archive records or receipts.</p>' +
+    '<section class="game-dialog-panel"><p>This notebook keeps discoveries from the game and notes you add. These entries stay in your game save; they are not added to the archive.</p>' +
     '<ul class="crt-game-list">' +
     list +
     "</ul></section>"
@@ -608,14 +608,14 @@ function renderPocket() {
           );
         })
         .join("")
-    : '<li class="crt-game-empty-item">NOTHING HAS BEEN RETRIEVED YET.</li>';
+    : '<li class="crt-game-empty-item">YOUR POCKET IS EMPTY.</li>';
   return (
     '<main class="crt-game crt-game-panel">' +
     '<header class="crt-game-panel-header"><div><div class="crt-game-kicker">MACHINE / GAME INVENTORY</div><h2>POCKET</h2></div>' +
     '<span class="crt-game-panel-count">' +
     inventory.length +
     " OBJECTS</span></header>" +
-    '<p class="crt-game-panel-summary">Choose an object to examine it, understand its status and see where it can be used. Game objects remain separate from your archive collection and receipts.</p>' +
+    '<p class="crt-game-panel-summary">Select an item to read its description and check where it can be used. Game items are separate from your archive collection and purchase receipts.</p>' +
     '<ul class="crt-game-list crt-game-pocket-list">' +
     list +
     "</ul>" +
@@ -629,29 +629,29 @@ function renderNotebook() {
   const visibleEntries = entries.slice(0, 2);
   const recentMarkup = visibleEntries.length
     ? visibleEntries.map((entry) => renderNotebookEntry(entry, true)).join("")
-    : '<li class="crt-game-empty-item">THE FIELD NOTEBOOK IS EMPTY. DISCOVERIES AND YOUR OWN FIELD IMPRESSIONS WILL APPEAR HERE.</li>';
+    : '<li class="crt-game-empty-item">NO ENTRIES YET. GAME DISCOVERIES AND YOUR FIELD NOTES WILL APPEAR HERE.</li>';
   const historyAction = entries.length
-    ? '<button type="button" class="crt-game-dialog-open" data-game-dialog="notebook-history">OPEN FULL FIELD NOTEBOOK / ' +
+    ? '<button type="button" class="crt-game-dialog-open" data-game-dialog="notebook-history">OPEN FIELD NOTEBOOK HISTORY / ' +
       entries.length +
       "</button>"
     : "";
   const canWrite = !data.persistence?.readOnly;
   const storageLabel = data.persistence?.available
-    ? "SAVED TO THIS BROWSER ONLY"
-    : "SESSION ONLY / BROWSER STORAGE UNAVAILABLE";
+    ? "SAVED IN THIS BROWSER"
+    : "SESSION ONLY / CHANGES WILL NOT BE SAVED";
   const composer = canWrite
-    ? '<details class="crt-game-composer"><summary>LEAVE A FIELD IMPRESSION / INTERPRETIVE</summary>' +
+    ? '<details class="crt-game-composer"><summary>ADD A FIELD IMPRESSION</summary>' +
       '<form class="crt-game-impression-form" data-game-impression-form>' +
       '<label for="crt-game-impression"><span>' +
       storageLabel +
       "</span></label>" +
       '<textarea id="crt-game-impression" name="impression" rows="3" maxlength="500" required ' +
-      'aria-describedby="crt-game-impression-help" placeholder="What did you notice, remember or connect?"></textarea>' +
-      '<p class="crt-game-impression-help" id="crt-game-impression-help">Up to 500 characters. This note stays in the game save; it is never uploaded or added to canonical Notes.</p>' +
-      '<div class="crt-game-impression-actions"><button type="submit">RECORD IMPRESSION</button></div>' +
+      'aria-describedby="crt-game-impression-help" placeholder="What do you want to remember about this scene?"></textarea>' +
+      '<p class="crt-game-impression-help" id="crt-game-impression-help">Up to 500 characters. This note stays in your game save and is not added to archive Notes.</p>' +
+      '<div class="crt-game-impression-actions"><button type="submit">SAVE FIELD IMPRESSION</button></div>' +
       '<p class="crt-game-impression-status" data-game-impression-status role="status" aria-live="polite"></p>' +
       "</form></details>"
-    : '<p class="crt-game-muted">THIS GAME SAVE IS READ-ONLY. EXPORT IT BEFORE RESETTING TO RECORD NEW IMPRESSIONS.</p>';
+    : '<p class="crt-game-muted">THIS SAVE IS READ-ONLY. EXPORT IT BEFORE RESETTING TO KEEP A COPY.</p>';
   const returnLabel = notebookReturnMarkup
     ? "BACK TO NOTES ARCHIVE"
     : "BACK TO MACHINE DISPLAY";
@@ -661,7 +661,7 @@ function renderNotebook() {
     '<h2>FIELD NOTEBOOK</h2></div><span class="crt-game-panel-count">' +
     entries.length +
     " ENTRIES</span></header>" +
-    '<p class="crt-game-panel-summary">Recent discoveries and your own interpretive impressions. Never canonical archive Notes or receipts.</p>' +
+    '<p class="crt-game-panel-summary">Recent game discoveries and notes you add. These entries stay in your game save and are not added to the archive.</p>' +
     '<ul class="crt-game-list">' +
     recentMarkup +
     "</ul>" +
@@ -675,7 +675,7 @@ function renderNotebook() {
 
 function renderGameSaveToolsDialog() {
   const saveScope =
-    "This save contains game scenes, inventory, quest progress and Field Notebook entries only. It does not contain machine credits, purchase receipts, archive collections or canonical archive records.";
+    "A game save contains your scenes, Pocket items, quest progress and Field Notebook entries. It does not include machine credits, purchase receipts or your archive collection.";
   return (
     '<section class="game-dialog-panel"><p>' +
     escapeHTML(saveScope) +
@@ -699,7 +699,7 @@ function exportGameSave() {
     link.click();
     URL.revokeObjectURL(url);
     setGameDialogStatus(
-      "GAME SAVE EXPORTED. YOUR ARCHIVE COLLECTION, RECEIPTS AND CREDITS ARE NOT IN THE FILE.",
+      "GAME SAVE EXPORTED. MACHINE CREDITS, PURCHASE RECEIPTS AND YOUR ARCHIVE COLLECTION ARE NOT INCLUDED.",
     );
     window.JIHANKI_BOOT_STATUS?.signal("gameSave", { operation: "EXPORTED" });
   } catch (_) {
@@ -783,15 +783,15 @@ function renderStatus() {
   const storage = data.persistence?.readOnly
     ? "READ-ONLY / SAVE FROM A NEWER VERSION"
     : data.persistence?.available
-      ? "LOCAL VERSIONED SAVE AVAILABLE"
-      : "LOCAL STORAGE UNAVAILABLE / SESSION ONLY";
+      ? "SAVED IN THIS BROWSER"
+      : "SESSION ONLY / CHANGES WILL NOT BE SAVED";
   return (
     '<main class="crt-game crt-game-panel">' +
     '<header class="crt-game-panel-header"><div><div class="crt-game-kicker">MACHINE / GAME STATE</div>' +
     '<h2>SAVE / STATUS</h2></div><span class="crt-game-panel-state">' +
     escapeHTML(storage) +
     "</span></header>" +
-    '<p class="crt-game-panel-summary">Your scenes, Pocket and Field Notebook are saved in this browser. They do not change the archive or your receipts.</p>' +
+    '<p class="crt-game-panel-summary">Your game progress is saved in this browser. It is separate from archive records, your collection and purchase receipts.</p>' +
     '<button type="button" class="crt-game-dialog-open" data-game-dialog="save-tools">BACKUP / IMPORT / RESET</button>' +
     '<button type="button" class="crt-game-back" data-game-return>BACK TO MACHINE DISPLAY</button></main>'
   );
@@ -840,7 +840,7 @@ function enterGameMode() {
   const result = window.JIHANKI_MACHINE?.enterGameMode?.();
   if (!result?.accepted) {
     announce(
-      "THE RETURN CHANNEL COULD NOT BE OPENED. TRY AGAIN FROM THE PHOTO RECORD.",
+      "OPEN PHOTO AND SELECT FOLLOW RETURN TRACE.",
     );
     return false;
   }
@@ -979,7 +979,7 @@ function ensureArtifactTraceAction() {
 function handleTraceAction(action) {
   if (artifact?.classList.contains("open")) artifactClose?.click();
   if (action === "follow") enterGameMode();
-  else restoreGameDisplay("RETURNED TO THE SAVED MACHINE-WORLD TRACE.");
+  else restoreGameDisplay("BACK TO THE SAME MACHINE SCENE.");
 }
 
 window.addEventListener("jihanki:event", (event) => {
@@ -1074,7 +1074,7 @@ if (screen) {
             (candidate) => candidate.id === objectId,
           );
           if (!item) {
-            announce("THAT OBJECT IS NO LONGER AVAILABLE IN THE POCKET.");
+            announce("THAT ITEM IS NO LONGER IN YOUR POCKET.");
             return;
           }
           dialog = [
@@ -1098,7 +1098,7 @@ if (screen) {
         event.preventDefault();
         event.stopImmediatePropagation();
         restoreGameDisplay(
-          "RETURNED FROM THE ARCHIVE VIEW TO THE SAME MACHINE SCENE.",
+          "BACK IN THE SAME MACHINE SCENE.",
         );
         return;
       }
@@ -1121,7 +1121,7 @@ if (screen) {
       if (gameBack) {
         event.preventDefault();
         event.stopImmediatePropagation();
-        restoreGameDisplay("RETURNED TO THE MACHINE DISPLAY.");
+        restoreGameDisplay("BACK TO THE MACHINE DISPLAY.");
         return;
       }
       if (notebookBack) {
@@ -1140,7 +1140,7 @@ if (screen) {
             window.JIHANKI_AUDIO.setState(
               gameViewDisplayed ? audioProfileForScene() : "browsing",
             );
-        } else restoreGameDisplay("RETURNED TO THE MACHINE DISPLAY.");
+        } else restoreGameDisplay("BACK TO THE MACHINE DISPLAY.");
         return;
       }
       const exportButton = event.target.closest("[data-game-export]");
@@ -1341,7 +1341,7 @@ if (pickupButton) {
           window.JIHANKI_AUDIO.eventSequence(["takeOff", "pickupClose"]);
         renderGame();
       } else {
-        notice = "PICKUP NOT AVAILABLE. CHECK YOUR POCKET.";
+        notice = "THE SLIP COULD NOT BE RETRIEVED. CHECK YOUR POCKET.";
         renderGame();
       }
     },
