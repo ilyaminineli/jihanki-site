@@ -1,3 +1,27 @@
+## Current live-branch continuation — 3 December 2026
+
+> This entry supersedes older HEAD and CI-status statements below wherever they conflict. Historical handoff entries are retained as an audit trail.
+
+- **Role:** Sound Designer.
+- **Repository / locked branch:** `ilyaminineli/jihanki-site` / `game-design` only.
+- **Base remote HEAD inspected:** `99e8e63d39f69bacb3163cfcf468314e62b6b332` (the branch tip at the start of this continuation).
+- **Task / feature:** `JH-SND-001` / `JH-FTR-016`.
+- **Allowed paths:** `data/game-soundscape.json`, `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md`, `docs/agents/handoffs/sound-designer.md`.
+- **Changed paths in this continuation:** `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md` and this handoff only. The Soundscape JSON was audited and left unchanged because it already matches the shared runtime.
+- **Visitor access path:** not player-facing for the new audit. Existing Memory Weave access is inside the existing JIHANKI CRT: its archive-record hotspot opens canonical `sound-12` in the existing archive viewer. There is no new control or player route.
+- **Correction briefs:** read `docs/implementation/owner-correction-briefs/README.md` and the full `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md`. No individual correction directly changes Sound-owned files or cues. C1–C4 remain `IN_PROGRESS`; C5 remains `BLOCKED`. The original brief remains the only resolution ledger; Sound did not edit it.
+- **Current Sound finding:** `sound-12` is the Uno-Misaki bicycle bell (“Ring”) archive record, not a machine SFX. The current Soundscape map and `js/audio.js` do not map or play it as a game cue. The interpretive `uno-misaki-field-to-work` connection explicitly does not establish that the bell is audible in the finished `TUNNEL` video. No claim was made about the video's actual soundtrack because it was not auditioned.
+- **Shared audio:** `window.JIHANKI_AUDIO` remains the only audio owner; profiles and the shared mute preference are reused. Mute interrupts active one-shots and cancels pending sequence tails. No parallel engine, player, mute control, new cue or essential sound gate was added.
+- **Current exact-head CI evidence:** QA baseline run `47031691852` reports 132 tests, 131 passed, 1 failed. All Sound-specific tests (subtests 125–128) passed; the failure is the Web/layout-owned stale `aria-pressed` assertion in `tests/cabinet-layout-reference.test.mjs:54`. Archive run `47031691754` has passing desktop/mobile Chromium QA but fails generated offline-shell validation (`scripts/build-service-worker-shell.mjs --check`); archive integrity was skipped after that failure, while the media-manifest check passed (341 assets). These failures are not Sound-owned.
+- **Previous Sound CI evidence:** run `46919358894` passed 112 tests with 110 passed, 0 failed and 2 tracked TODO; the four Sound-specific subtests passed on that earlier source HEAD. This is not a fresh test run at the current branch head.
+- **Local/physical verification:** no local checkout or `git status` was available; no local Node tests or actual browser/device audible playback were run in this continuation. Audio level, mute stop latency, reload preference and screen-reader audio acceptance remain open.
+- **Coordinator-only records:** the Work Board's JH-SND-001 task row and the Feature Registry are Integration-Coordinator-owned. The Feature Registry currently has no JH-FTR-016 row and the Work Board still requests QA call-count coordination that is now covered by the latest QA job. Sound did not change either shared coordination file.
+- **Current task status:** keep JH-SND-001 `owner-test-needed` until the owner performs actual audible browser/device acceptance. No JH-UI-001 correction was marked solved.
+- **Next actions:** (1) maintain the shared-audio/source boundary; (2) complete the owner listening pass against the list in section 12 of the Sound Design document; (3) hand the stale registry/Work Board records to the Integration Coordinator; (4) do not add a new sound-led thread before the existing Three Marks and Memory Weave player evaluation.
+- **Commit record:** based on `99e8e63d39f69bacb3163cfcf468314e62b6b332`; the exact resulting documentation commit is recorded in the branch history and will be recorded here in a follow-up handoff metadata commit after the update is created.
+
+---
+
 ## Current implementation reconciliation — 3 December 2026
 
 > This snapshot supersedes older handoff passages below wherever they say only two CRT scenes exist, photo-02 is the only archive anchor, or the first archive-led connection thread remains unimplemented.

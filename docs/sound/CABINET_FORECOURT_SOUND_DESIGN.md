@@ -383,3 +383,62 @@ No `js/audio.js`, machine/host, engine, Game Designer, Web Developer, Systems, Q
 ## Owner-correction briefs — current owner decisions and verification
 
 Before using this document as the basis for a new task, implementation, design revision or QA pass, read the [Owner-Correction Briefs index](../implementation/owner-correction-briefs/README.md) and inspect every relevant brief. These briefs collect explicit owner findings from review of the integrated application, including bugs, incorrect UI/design, confusing interactions and implementation suggestions. A relevant brief supersedes conflicting older instructions or assumptions in this document. Record related brief/item IDs in the task and handoff. Track resolution in the original brief; mark an item SOLVED only after the requested change is actually implemented and verified at an exact commit SHA. For UI/interaction changes, include representative real-browser/device evidence. Do not mark a defect solved from documentation edits or automated tests alone.
+
+## 12. Live-branch source-separation audit — 3 December 2026
+
+**Locked branch:** `game-design`  
+**Remote HEAD inspected:** `99e8e63d39f69bacb3163cfcf468314e62b6b332`  
+**Task / feature:** `JH-SND-001` / `JH-FTR-016`  
+**Scope:** Sound-owned documentation and handoff only. No runtime or archive source change was justified by this audit.
+
+### Uno-Misaki bicycle-bell source
+
+The canonical archive record `sound-12` in `data/archive.js` is titled **“Uno-Misaki — bicycle bell (Ring)”** and points to `media/sound/taki/Ring.opus`. Its description says the bell belonged to the bicycle used at Uno-Misaki Tunnel and was rung during that visit. Its metadata explicitly identifies it as a bicycle bell, not a motorbike bell. The owner-supplied sound-sample commentary and `docs/sound/RECORDING_PROVENANCE.md` support the correction: the older “motobell” filenames do not indicate a motorbike recording.
+
+This record is an archive endpoint in Memory Weave, not a machine sound effect or a game-engine cue. The current soundscape definition contains no `sound-12`, `Ring.opus`, bicycle-bell or tunnel cue mapping. The shared `js/audio.js` source registry contains only the existing JIHANKI machine loop and machine-operated cues. The scene opens `sound-12` through the canonical archive viewer; the visitor can inspect the documentary recording directly without any game-specific audio player.
+
+The interpretive connection `uno-misaki-field-to-work` relates `daily-2026-07-25`, `sound-12` and `tunnel`. Its discovery text explicitly states that this relationship **does not prove the bicycle bell is audible in the finished TUNNEL video**. Preserve that caveat. This audit did not audition the finished video, so it makes no claim either way about whether a bell can be heard in its soundtrack. Do not map the bicycle-bell source to scene ambience, a game cue, or a required listening action.
+
+### Shared audio owner — current source check
+
+The inspected current source remains consistent with the existing contract:
+
+- `js/audio.js` exposes the single `window.JIHANKI_AUDIO` owner and existing shared profiles.
+- Archive and game states share the `jihanki.audio.muted.v1` preference; no second player, game-only mute control or alternative audio context is present in the Sound-owned mapping.
+- The existing mute implementation interrupts active one-shots and invalidates the remainder of a queued event sequence. Unmuting does not resume the cancelled sequence.
+- Scene/profile transitions reuse existing machine profiles. The Memory Weave bicycle-bell record is read as archive media; it is not injected into the ambience loop.
+- Sound remains optional. The written/visual source information remains available when muted, blocked or inaudible.
+
+No change to `data/game-soundscape.json` is warranted: its declared source IDs, event vocabulary and profile mapping remain aligned with the active host and the shared audio API. No audio binary, source metadata, game world data, host code, machine code or QA test was changed.
+
+### Current remote verification and limits
+
+At the inspected branch HEAD, the GitHub Actions runs reported:
+
+- QA baseline run **47031691852**: **132 tests, 131 passed, 1 failed**. The failing test is the Web/layout-owned `tests/cabinet-layout-reference.test.mjs` assertion at line 54, which still expects an `aria-pressed` source expression. Sound-specific subtests **125–128** all passed: shared source/API contract, shared audio profiles/cue keys, active one-shot and queued-sequence mute cancellation, and exactly-once accepted flagged-operation cue dispatch.
+- Archive workflow run **47031691754**: desktop/mobile Chromium QA passed. The archive job failed at `node scripts/build-service-worker-shell.mjs --check` because the generated offline-shell manifest is stale/incomplete; later interface/archive checks were skipped. The media-manifest check passed and reported 341 assets.
+- The failure conditions above are outside Sound's owned paths. They are recorded for the responsible QA/Web/integration owners; this Sound task does not modify their tests or generated shell.
+
+The earlier Sound stabilization run **46919358894** also passed all four Sound-specific assertions (112 total tests; 110 passed, 0 failed, 2 tracked TODO) on its earlier source HEAD. It is historical evidence and is not represented as a fresh test run on this current documentation head.
+
+No local checkout or `git status` was available in this session. No local Node command, real-browser audible audition, physical-device playback, measured mute latency, reload-persistence listening test, or screen-reader audio session was performed. Source inspection and CI assertions do not substitute for those checks.
+
+### Ownership and next acceptance
+
+- **Owner-correction review:** read the owner-correction index and the full `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md` brief. No item directly assigns a Sound-owned correction. C1–C4 remain `IN_PROGRESS`; C5 remains `BLOCKED`. No correction ledger state was changed.
+- **Task state:** retain `JH-SND-001` as `owner-test-needed`. The outstanding acceptance is an actual audible browser/device pass covering the shared loop, selector cue, first Carbon Slip pickup sequence, cooling-switch cue, archive dispense sequence, accepted HOME return, mute during an active one-shot, preference after reload, and silent progression while muted.
+- **Coordinator handoff:** the Work Board has the task row but its QA call-count wording is stale. The current Feature Registry does not contain a `JH-FTR-016` entry, despite the registered task referring to it. These coordinator-owned records were not edited by Sound; the Integration Coordinator should reconcile them against the current QA evidence.
+- **No additional sound-led investigation or new room is proposed.** Follow the existing evaluation gate for Three Marks and Memory Weave before expanding sound-led gameplay.
+
+### Current source revisions inspected
+
+| Path | Blob SHA | Ownership / use |
+| --- | --- | --- |
+| `data/game-soundscape.json` | `ccc54e8c4fed9dc38df7e4fcf546018c741e1a23` | Sound-owned declarative sound map |
+| `js/audio.js` | `af93927f996321de5353d18da882858e0db4ed79` | Web-owned shared audio runtime; read only |
+| `js/game/cabinet-host.mjs` | `f2ad597d515d3a676ac1b6faec9db4f715b7aaea` | Web-owned host; read only |
+| `data/archive.js` | `401de1a2037081d201158ed73671b23410b70877` | Canonical archive source; read only |
+| `data/game/world.json` | `33f5cce100c68855f440498e1777a09f42d682d1` | Memory Weave source references and caveat; read only |
+| `data/media-manifest.json` | `78263ffd2edbb40fd1c39c68a4362931aa081a34` | Confirms source media paths; read only |
+| `tests/soundscape-handoff.test.mjs` | `875a0eaf68305fa0cfe7ca013f9544fc83bb359c` | QA-owned regression assertions; read only |
+
