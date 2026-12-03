@@ -1,0 +1,80 @@
+/* Wide machine-window refinements. Keep expanded media and copy in separate
+   grid tracks, and give location/map navigation the same readable scale. */
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .artifact-relations
+  .relation-card:not(.relation-card--text-only) {
+  grid-template-columns: 76px minmax(0, 1fr) 18px;
+}
+
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .artifact-relations
+  .relation-card:not(.relation-card--text-only)
+  .relation-copy {
+  grid-column: 2;
+  width: 100%;
+  min-width: 0;
+}
+
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .artifact-locations
+  .location-link {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 42px;
+  margin: 4px 6px 4px 0;
+  padding: 9px 12px;
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: normal;
+  text-align: left;
+}
+
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .memory-map-panel
+  .map-legend {
+  align-items: center;
+  gap: 8px 16px;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .map-place-index
+  > summary {
+  min-height: 44px;
+  padding: 9px 2px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .map-place-index
+  .map-place-list {
+  max-height: min(52vh, 540px);
+  padding: 5px 0 14px;
+}
+
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .map-place-index
+  .map-place-list
+  button {
+  min-height: 42px;
+  padding: 8px 10px;
+  font-size: 11px;
+  line-height: 1.45;
+}

@@ -353,6 +353,14 @@ async function runViewport(browser, spec) {
     state: "visible",
     timeout: 10000,
   });
+  await page.locator("#artifact-content .artifact-relations .relation-card").first().waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  await page.locator("#artifact-content .artifact-locations .location-link").first().waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
   if (!spec.mobile) {
     await activate(page.locator("#artifact-width-toggle"));
     await page.locator("#artifact .artifact-window--wide").waitFor({
@@ -1870,12 +1878,16 @@ async function runViewport(browser, spec) {
           rect.bottom > canvasRect.bottom + 1
         );
       });
+      const legend = canvas?.closest(".memory-map-panel")?.querySelector(".map-legend");
       return {
         pinCount: pins.length,
         outsideCount: overflow.length,
+        wideClass: Boolean(document.querySelector("#artifact .artifact-window--wide")),
+        wideSelectorMatches: Boolean(document.querySelector("#artifact .artifact-window.artifact-window--wide #artifact-content .memory-map-panel .map-legend")),
+        legendTextCount: legend?.querySelectorAll("span").length || 0,
         scale: Number(layer?.dataset.panScale || 0),
         legendFontSize: parseFloat(
-          getComputedStyle(canvas?.closest(".memory-map-panel")?.querySelector(".map-legend")).fontSize,
+          getComputedStyle(legend).fontSize,
         ),
         legendText: canvas?.closest(".memory-map-panel")?.querySelector(".map-legend")?.innerText || "",
       };

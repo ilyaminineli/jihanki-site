@@ -1,10 +1,11 @@
 /* Generated from index.html and local CSS/audio dependencies. */
-self.JIHANKI_SHELL_VERSION = "v-0e8d3db5";
+self.JIHANKI_SHELL_VERSION = "v-052057b8";
 self.JIHANKI_SHELL = Object.freeze([
   "./",
   "./assets/jihanki_main.png",
   "./assets/maps/japan-prefectures.svg",
   "./css/archive-system.css",
+  "./css/artifact-wide.css",
   "./css/artifact.css",
   "./css/chronology.css",
   "./css/collection.css",
