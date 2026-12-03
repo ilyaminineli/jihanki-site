@@ -373,8 +373,8 @@ async function runViewport(browser, spec) {
       bankLabel: bank?.getAttribute("aria-label"),
       buttonCount: buttons.length,
       enabledButtons: buttons.filter((button) => !button.disabled).length,
-      compareDisabled: Boolean(buttons[4]?.disabled),
-      compareName: buttons[4]?.getAttribute("aria-label") || "",
+      threadsEnabled: Boolean(buttons[4] && !buttons[4].disabled),
+      threadsName: buttons[4]?.getAttribute("aria-label") || "",
       missingNames: buttons
         .filter((button) => !button.getAttribute("aria-label")?.trim())
         .map((button) => button.id),
@@ -408,17 +408,17 @@ async function runViewport(browser, spec) {
     fail(spec.name + ": the action bank lost its accessible group semantics.");
   if (
     forecourt.buttonCount !== 8 ||
-    forecourt.enabledButtons !== 7 ||
-    !forecourt.compareDisabled
+    forecourt.enabledButtons !== 8 ||
+    !forecourt.threadsEnabled
   )
     fail(
       spec.name +
-        ": Forecourt must expose seven enabled actions and a disabled COMPARE control.",
+        ": Forecourt must expose eight enabled actions, including THREADS.",
     );
-  if (!/COMPARE.*AVAILABLE IN RETURN CHANNEL/i.test(forecourt.compareName))
+  if (!/Uno-Misaki archive relationship table/i.test(forecourt.threadsName))
     fail(
       spec.name +
-        ": disabled Forecourt COMPARE does not explain where it is available.",
+        ": Forecourt THREADS does not describe its archive-investigation destination.",
     );
   if (forecourt.missingNames.length)
     fail(
@@ -490,7 +490,7 @@ async function runViewport(browser, spec) {
     await page.keyboard.press("Shift+Tab");
     await page.keyboard.press("Tab");
     const tabSequence = [];
-    const expectedControlNumbers = [1, 2, 3, 4, 6, 7, 8];
+    const expectedControlNumbers = [1, 2, 3, 4, 5, 6, 7, 8];
     for (let index = 0; index < expectedControlNumbers.length; index += 1) {
       if (index > 0) await page.keyboard.press("Tab");
       const focused = await page.evaluate(() => ({
