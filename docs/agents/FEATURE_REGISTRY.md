@@ -22,9 +22,7 @@ Source, automated, browser, physical-device, keyboard, screen-reader, audio and 
 
 ## Exact-current-head browser evidence
 
-[Archive workflow run 47025417915](https://github.com/ilyaminineli/jihanki-site/actions/runs/47025417915) contains successful Archive/reference integrity and desktop/mobile Chromium jobs on runtime source HEAD 3bf9d7203d68b009e094d5cab5f69e799808533d. The separate QA regression workflow run 47025417854 also passed. Playwright tested desktop 1440×960 and mobile 390×844. It recorded zero axe violations across 12 scans, no horizontal overflow/page errors/failed local requests, eight accessible action-control names, desktop keyboard Tab order and visible focus, mobile touch activation of exercised controls, Pocket-dialog focus restoration, HOME, and save-preserving reload/re-entry. The eight physical controls measure 36.38×34.92 CSS px on desktop and 27.07×25.99 px on mobile. The report notes 14 axe-incomplete checks across the scans; these need human review. Artifact jihanki-browser-qa-1626 contains report.json, axe data and screenshots. This is emulated-browser evidence, not physical-device or screen-reader acceptance.
-
-The current exact-runtime-head Archive/Browser workflow passed its archive/reference and browser jobs. Artifact jihanki-browser-qa-1754 (15681191389) contains desktop/mobile screenshots and accessibility reports. This is emulated-browser evidence, not physical-device, screen-reader or unfamiliar-player acceptance.
+[Archive workflow run 47025417915](https://github.com/ilyaminineli/jihanki-site/actions/runs/47025417915) completed successfully on runtime source HEAD 3bf9d7203d68b009e094d5cab5f69e799808533d. Its Archive/reference integrity and desktop/mobile Chromium jobs both passed. The separate QA regression workflow run 47025417854 also completed successfully. Artifact [jihanki-browser-qa-1754](https://github.com/ilyaminineli/jihanki-site/actions/runs/47025417915/artifacts/15681191389) contains browser screenshots and accessibility reports. This is CI and emulated-browser evidence; it does not establish physical-device, screen-reader, or unfamiliar-player acceptance.
 
 ## Registry
 

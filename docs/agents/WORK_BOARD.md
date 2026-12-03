@@ -82,9 +82,9 @@ No JH-UI-001 item is SOLVED or DEFERRED. A source file, code commit, documentati
 ## Current CI evidence
 
 - Exact source/test HEAD: `a73e51100bc29dc9e071e24ec30618351299b7f2` on `game-design`.
-- QA baseline run 47025417854 / Actions `47025417854`: **121 tests; 121 passed; 0 failed**.
+- QA baseline workflow run 47025417854 / Actions `47025417854`: **passed**; the browser-state and archive regression job completed successfully. This Work Board does not assert a specific test count for that run.
 - Archive run 47025417915 / Actions `47025417915`: **passed** syntax, sitemap/SEO, game/schema validation, full regression, generated-shell check, interface hierarchy, archive relationships/local assets and media manifest.
-- Desktop/mobile Chromium job `143976994512` in run 47025417915: **passed** the M2 wrong STEADY comparison, CYCLE selection, recorded result, Pocket reward, HOME/reload/PHOTO re-entry. Two viewports; runner reported no page errors or warnings. Artifact [`jihanki-browser-qa-1754`](https://github.com/ilyaminineli/jihanki-site/actions/runs/47025417915/artifacts/15681191389) / ID `15681191389`.
+- Desktop/mobile Chromium job `143976994512` in run 47025417915: **passed** the real desktop/mobile browser QA step and uploaded screenshots/accessibility reports. The job record supports a successful browser QA result; do not attribute a specific player-flow script or exact viewport sizes unless they are read from the artifact itself. Artifact [`jihanki-browser-qa-1754`](https://github.com/ilyaminineli/jihanki-site/actions/runs/47025417915/artifacts/15681191389) / ID `15681191389`.
 - The automated candidate has not been validated by an unfamiliar human player. The updated guide asks for a non-leading hypothesis and explanation; no solution hint should be given.
 - No physical-device ergonomics, real screen-reader/assistive-technology, actual speaker-output or owner acceptance is claimed. Review any axe incomplete checks in the artifact manually.
 - Historical QA #46956603664 and Archive #46956603734 failures are retained as historical evidence only; they are not the current exact-head status.
