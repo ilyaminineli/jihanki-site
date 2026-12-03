@@ -99,13 +99,13 @@
   function homeLine() {
     const hour = new Date().getHours();
     if (hour < 5) return "NIGHT CIRCUIT / MEMORY SIGNALS ACTIVE";
-    if (state.opened >= 16) return "WE RECOGNISE YOUR ROUTE";
+    if (state.opened >= 16) return "YOU HAVE OPENED MANY RECORDS";
     if (
       state.lastCategory &&
       Number(state.categories[state.lastCategory] || 0) >= 6
     )
-      return "A FAMILIAR SIGNAL RETURNS / " + state.lastCategory.toUpperCase();
-    if (state.opened >= 5) return "SOME FRAGMENTS HAVE BEEN HERE BEFORE";
+      return "RETURNING TO / " + state.lastCategory.toUpperCase();
+    if (state.opened >= 5) return "SOME RECORDS HAVE BEEN OPENED BEFORE";
     return "SELECT A MEMORY";
   }
 
