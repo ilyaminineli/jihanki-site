@@ -231,3 +231,10 @@ This first batch is intentionally curated. It does **not** claim to be the final
 ## Change log
 
 - 2026-12-03 — Established archive-driven direction, the Uno-Misaki first thread, and milestone gates. Update this file after each verified implementation batch.
+
+
+## Parallel UI foundation — Figma cabinet mapping
+
+The machine's measured geometry and future screen-state grammar are defined in [MACHINE_UI_MAPPING_SPEC.md](./MACHINE_UI_MAPPING_SPEC.md), sourced from the Figma **Interaction zone map** and **Game UI direction** frames. Keep the 904 × 1656 cabinet canvas and the 466 × 336 CRT safe area. Printed memory bays are passive previews; selectors 1–8 are the active category controls and become the active scene-action bank only during game mode. The HOME action remains live in its current C3 position; Archive, Refund and physical audio remain hidden/disabled placeholders until their control ownership is resolved.
+
+The CRT should use reusable A1–A4 zones for status/header, content, context actions and feedback. The six Figma states (browse, inspect, confirm, dispense, collect, revisit) are a design grammar for future game development—not an instruction to invent prices, credits or transaction effects that are not already defined by the canonical machine systems.
