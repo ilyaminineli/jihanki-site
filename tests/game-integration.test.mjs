@@ -49,8 +49,8 @@ test("Cabinet Forecourt discovery logic and save flow remain covered by the lega
     assert.equal(ui["scene-title"].textContent, "Cabinet Forecourt");
     assert.equal(
       ui["hotspot-layer"].querySelectorAll("button.game-hotspot").length,
-      5,
-      "the removed inert WAIT hotspot must not remain in the Forecourt",
+      6,
+      "the inert WAIT hotspot is removed and the archive-thread entry is available",
     );
     assert.equal(
       browser.audio.startCalls,
