@@ -627,7 +627,7 @@ test("compact CRT panels route long-form content through the existing machine-ow
   );
   assert.match(
     notebook,
-    /<details class="crt-game-composer"><summary>LEAVE A FIELD IMPRESSION \/ INTERPRETIVE<\/summary>/,
+    /<details class="crt-game-composer"><summary>ADD A FIELD IMPRESSION<\/summary>/,
   );
   assert.match(notebook, /maxlength="500"/);
   assert.match(notebook, /never uploaded or added to canonical Notes/i);
