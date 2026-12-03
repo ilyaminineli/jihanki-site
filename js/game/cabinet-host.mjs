@@ -998,75 +998,6 @@ function restoreGameDisplay(message) {
   renderGame();
 }
 
-function pendingGameDelivery(data = snapshot()) {
-  return (
-    data.machineDisplay?.sceneId === "cabinet-forecourt" &&
-    !(data.inventory || []).some((item) => item.id === "obj-carbon-slip") &&
-    (data.machineDisplay.hotspots || []).some(
-      (spot) => spot.id === "pickup-tray",
-    )
-  );
-}
-
-function performHotspot(spotId) {
-  const data = snapshot();
-  const display = data.machineDisplay;
-  const spot = (display.hotspots || []).find((item) => item.id === spotId);
-  if (!spot) return;
-  if (spot.id === "pickup-tray") {
-    announce(
-      "A PAPER SLIP IS WAITING AT PICKUP. PRESS MEMORY / PICK UP TO RETRIEVE IT.",
-    );
-    window.JIHANKI_BOOT_STATUS?.signal("gameHint");
-    pickupButton?.focus();
-    return;
-  }
-  const result = engine.performAction(spotId);
-  if (!result.accepted) {
-    notice =
-      result.reason === "connection-evidence-not-reviewed"
-        ? spot.incompleteText ||
-          "OPEN THE REQUIRED SOURCE RECORDS BEFORE CONNECTING THIS THREAD."
-        : result.reason === "quest-conditions-not-met" &&
-            spot.id === "three-cut-marks"
-          ? threeMarksGuidance(data)
-          : result.reason === "quest-conditions-not-met"
-            ? spot.incompleteText ||
-              "THE THREE-MARK COMPARISON IS NOT READY YET."
-            : spot.missingObjectText ||
-              "ACTION NOT COMPLETED. CHECK THE OBJECT OR SCENE.";
-    renderGame();
-    window.JIHANKI_BOOT_STATUS?.signal("gameHint");
-    return;
-  }
-  if (spot.action === "archive-record") {
-    const record = recordById(spot.archiveRecordId || result.result?.recordId);
-    if (record && window.JIHANKI_MACHINE?.openItem) {
-      notice =
-        "OPENING ARCHIVE RECORD / " +
-        String(record.title || record.id).toUpperCase();
-      window.JIHANKI_MACHINE.openItem(record);
-      return;
-    }
-  }
-  if (spot.action === "operate" && spot.flagId) {
-    // The shared audio contract gives an accepted machine operation one tactile
-    // button cue. Rejected actions and other hotspot types remain silent.
-    if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.sfx("button");
-    const active = Boolean(snapshot().flags?.[spot.flagId]);
-    notice = active
-      ? spot.onText || spot.response || "RELAY OPERATED."
-      : spot.offText || spot.response || "RELAY RETURNED TO IDLE.";
-  } else {
-    notice =
-      result.result?.response || spot.response || "MACHINE RESPONSE RECORDED.";
-  }
-  renderGame();
-  window.JIHANKI_BOOT_STATUS?.signal("gameAction", {
-    action: spot.shortLabel || spot.label || spot.id,
-  });
-}
-
 function currentTraceSceneLabel() {
   const sceneId = snapshot().machineDisplay?.sceneId;
   return (
@@ -1145,6 +1076,75 @@ function createTraceNavigationPanel({
   return panel;
 }
 
+function pendingGameDelivery(data = snapshot()) {
+  return (
+    data.machineDisplay?.sceneId === "cabinet-forecourt" &&
+    !(data.inventory || []).some((item) => item.id === "obj-carbon-slip") &&
+    (data.machineDisplay.hotspots || []).some(
+      (spot) => spot.id === "pickup-tray",
+    )
+  );
+}
+
+function performHotspot(spotId) {
+  const data = snapshot();
+  const display = data.machineDisplay;
+  const spot = (display.hotspots || []).find((item) => item.id === spotId);
+  if (!spot) return;
+  if (spot.id === "pickup-tray") {
+    announce(
+      "A PAPER SLIP IS WAITING AT PICKUP. PRESS MEMORY / PICK UP TO RETRIEVE IT.",
+    );
+    window.JIHANKI_BOOT_STATUS?.signal("gameHint");
+    pickupButton?.focus();
+    return;
+  }
+  const result = engine.performAction(spotId);
+  if (!result.accepted) {
+    notice =
+      result.reason === "connection-evidence-not-reviewed"
+        ? spot.incompleteText ||
+          "OPEN THE REQUIRED SOURCE RECORDS BEFORE CONNECTING THIS THREAD."
+        : result.reason === "quest-conditions-not-met" &&
+            spot.id === "three-cut-marks"
+          ? threeMarksGuidance(data)
+          : result.reason === "quest-conditions-not-met"
+            ? spot.incompleteText ||
+              "THE THREE-MARK COMPARISON IS NOT READY YET."
+            : spot.missingObjectText ||
+              "ACTION NOT COMPLETED. CHECK THE OBJECT OR SCENE.";
+    renderGame();
+    window.JIHANKI_BOOT_STATUS?.signal("gameHint");
+    return;
+  }
+  if (spot.action === "archive-record") {
+    const record = recordById(spot.archiveRecordId || result.result?.recordId);
+    if (record && window.JIHANKI_MACHINE?.openItem) {
+      notice =
+        "OPENING ARCHIVE RECORD / " +
+        String(record.title || record.id).toUpperCase();
+      window.JIHANKI_MACHINE.openItem(record);
+      return;
+    }
+  }
+  if (spot.action === "operate" && spot.flagId) {
+    // The shared audio contract gives an accepted machine operation one tactile
+    // button cue. Rejected actions and other hotspot types remain silent.
+    if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.sfx("button");
+    const active = Boolean(snapshot().flags?.[spot.flagId]);
+    notice = active
+      ? spot.onText || spot.response || "RELAY OPERATED."
+      : spot.offText || spot.response || "RELAY RETURNED TO IDLE.";
+  } else {
+    notice =
+      result.result?.response || spot.response || "MACHINE RESPONSE RECORDED.";
+  }
+  renderGame();
+  window.JIHANKI_BOOT_STATUS?.signal("gameAction", {
+    action: spot.shortLabel || spot.label || spot.id,
+  });
+}
+
 function addScreenReturnControl() {
   if (!gameMode || !screen || gameViewDisplayed || machineInMaintenance())
     return;
@@ -1179,7 +1179,13 @@ function addScreenReturnControl() {
   }
 
   const archive = screen.querySelector(".archive");
-  (archive || screen).append(panel);
+  if (archive) {
+    const firstRecord = archive.querySelector(".archive-group, .archive-item");
+    if (firstRecord) archive.insertBefore(panel, firstRecord);
+    else archive.append(panel);
+  } else {
+    screen.append(panel);
+  }
 }
 
 function ensureArchiveReturnControls() {
