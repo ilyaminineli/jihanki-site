@@ -1,105 +1,120 @@
 # JIHANKI — Integration Reconciliation Report
 
-**Date:** 2 December 2026  
+**Date:** 3 December 2026  
 **Repository:** [ilyaminineli/jihanki-site](https://github.com/ilyaminineli/jihanki-site)  
 **Locked branch:** game-design only  
-**Source HEAD audited:** bb21e5158e33f28f83572d6c128c5c1b3d3e3379  
-**Current documentation HEAD:** 179527f343d26ce6b65a59bb05a50819c50a69b0 (two docs-only commits after source audit)  
-**Main HEAD at comparison:** 2c008acb2471800258e2e8f1457eee942d4ea558  
-**Branch comparison:** diverged; runtime snapshot 71 ahead / 1 behind main; current documentation branch 73 ahead / 1 behind main  
+**Branch HEAD before this coordinator documentation commit:** 3c7da7fbf178353ae28cb6b79ca2ccc263e3fe02  
+**Exact tested application/source candidate:** 1c3afc5ffbe2c8a6b9194025a941763d42f80faf  
+**main HEAD at comparison:** 1181d5e0b69ae85c5ecdcd88d4ea28fa51c29706  
+**Branch comparison:** 26 ahead / 0 behind main  
 **Canonical host:** index.html
 
 ## 1. Outcome
 
-The current game implementation is integrated into the existing JIHANKI cabinet. The latest owner commit bb21e5158e33f28f83572d6c128c5c1b3d3e3379 changes five descriptions in data/archive.js; no game runtime or UI files changed in that commit. The original machine remains the one player-facing application; Cabinet Forecourt and Return Channel render in its CRT. The eight original archive selectors, separate round action bank, COIN, HOME, MEMORY / PICK UP and original machine window are present in source.
+The cross-agent work is integrated into one JIHANKI cabinet experience. The existing application and cabinet remain the only player-facing host. Three authored CRT scenes are present: Cabinet Forecourt, Return Channel and Memory Weave. The machine's original archive selector bank, separate round game-action bank, COIN, HOME, MEMORY / PICK UP and machine-owned #artifact window retain their responsibilities.
 
-The public machine-owned dialog adapter is implemented and consumed by the host. The previous canonical Feature Registry and Work Board claim that this adapter was missing is obsolete. The integration documentation now records the implementation and the remaining C4 browser/assistive-technology acceptance work.
+The prior coordinator audit and board were materially stale. They cited an older runtime snapshot, superseded CI failures and an obsolete branch comparison. The canonical Feature Registry contained only JH-FTR-020–022 even though the Work Board tracked JH-FTR-001–022. Those coordinator-owned records have now been reconciled against the current source, handoffs and exact-source workflow.
 
-The optional Three Marks investigation is now a five-condition live mechanism. The current Game Designer design specification, world data and engine contract agree; parts of the historical QA test and canonical Game Designer handoff still expect an older three-condition version. Those role-owned records need refresh by their owners.
-
-**The release gate is not green.** Exact-current-head QA run #46956603664 reports 120 tests, 118 passed and 2 failed: one expects an obsolete static dialog-map structure; the other expects the previous three-condition quest. The runtime must not be reverted to satisfy stale assertions. Exact-current-head Archive/Chromium run #46956603734 has a split result: the Chromium job passed desktop and mobile emulation, but the Archive integrity job failed at generated offline-shell freshness and skipped subsequent integrity checks.
+**Current recommendation: READY FOR OWNER TESTING.** Exact-candidate automated regression, archive/reference integrity and desktop/mobile Chromium checks pass. This is not an overall release, merge or deployment approval. Uncoached-player comprehension and physical-device, assistive-technology, owner visual and audible-playback acceptance remain open.
 
 ## 2. Coordinator-owned records updated
 
-This report accompanies the following canonical coordinator records:
+This reconciliation updates the existing canonical files only:
 
-- docs/implementation/INTEGRATION_AUDIT.md — full current source inventory, physical control map, current-head CI, contradictions, owner-correction state and release priorities.
-- docs/agents/FEATURE_REGISTRY.md — canonical JH-FTR-001–019 visitor-feature registry refreshed to the actual host/runtime routes, five-condition quest, implemented public machine-dialog adapter and Field Impression owner-decision boundary.
-- docs/agents/WORK_BOARD.md — current owner task states, allowed paths, handoff refresh dependencies and evidence requirements.
-- docs/implementation/INTEGRATION_RECONCILIATION_REPORT.md — this integration decision record.
+- [docs/implementation/INTEGRATION_AUDIT.md](INTEGRATION_AUDIT.md) — current source inventory, physical interface audit, contradictions, exact candidate and evidence boundary.
+- [docs/agents/FEATURE_REGISTRY.md](../agents/FEATURE_REGISTRY.md) — restored stable JH-FTR-001–019 entries and reconciled all JH-FTR-001–022 against live visitor access, source and verification.
+- [docs/agents/WORK_BOARD.md](../agents/WORK_BOARD.md) — updated branch/test baseline, task statuses, owner-correction roll-up and specialist handoff refresh dependencies.
+- This report — decision record and remaining acceptance boundaries.
 
-docs/README.md already links to the audit/report and remains the only documentation-root index. No second registry, board or owner-correction tracker was created.
+No second registry, board or owner-correction tracker was created. The documentation root index docs/README.md remains unchanged. No specialist handoff or owner-correction ledger was edited by the Integration Coordinator.
 
-## 3. Reconciled implementation facts
+## 3. What is implemented and accessible
 
-| Area                  | Current fact                                                                                                                                             | Verdict                                                                        |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Architecture          | index.html remains canonical; game.html is a redirect; scenes mount in #screen-content.                                                                  | Architecture invariant satisfied in source.                                    |
-| Archive selectors     | Eight original tall physical selectors remain distinct from the round game-action bank.                                                                  | Implemented; browser pending.                                                  |
-| Game action controls  | Eight native round controls map to different actions in each of two scenes (16 scene/control mappings).                                                  | Implemented; JH-UI-001 C2 open.                                                |
-| Entry                 | PHOTO → canonical photo-02 → FOLLOW RETURN TRACE.                                                                                                        | Implemented; discoverability/resume browser checks pending.                    |
-| Scenes                | Cabinet Forecourt and Return Channel are both CRT content within the same cabinet.                                                                       | Implemented; C3 visual acceptance pending.                                     |
-| HOME / BACK TO TRACE  | HOME exits machine game mode and preserves game save; BACK TO TRACE restores prior game view after temporary archive browse.                             | Source path implemented; C1 browser acceptance pending.                        |
-| MEMORY / PICK UP      | Carbon Slip pickup is guarded by archive transaction and maintenance state; pickup is repeat-safe; Return Channel opens game Pocket.                     | Source path implemented; physical interaction pending.                         |
-| Machine window        | Public openGameDialog/closeGameDialog adapter reuses the existing artifact window for selected Pocket details, full Notebook history and Save Tools.     | Implemented; C4 browser/AT acceptance pending.                                 |
-| Three Marks           | Current world/engine/design contract validates five live conditions, including slip seated and cooling relay active at compare time.                     | Implemented in source; test suite has a stale three-condition test failure.    |
-| Save                  | Game save, backup/recovery/import/export/reset remain game-local; archive credits/receipts/Collection are separate.                                      | Implemented; browser storage/recovery test pending.                            |
-| Field Impression      | Optional 500-character interpretive form writes game-local entries, not canonical Notes.                                                                 | Implemented; JH-OWN-001 scope decision blocked.                                |
-| Sound                 | Shared JIHANKI_AUDIO owns playback and mute; soundscape JSON supplies event/profile metadata.                                                            | Source mapping present; actual audible/mute test pending.                      |
-| Offline cache         | Generated content-fingerprinted shell manifest and bounded runtime cache replace manual-only cache management.                                           | Source present; exact-head generator and browser lifecycle validation pending. |
-| Archive relationships | Record links, place links and trails are separate authored files loaded before the relationship query API; Satyam 1 trace checks a three-record journey. | Source/data/test present; do not infer browser completion.                     |
+| Area | Integrated state | Player access / consequence |
+| --- | --- | --- |
+| Canonical application | index.html and original cabinet remain the only player-facing application. | Ordinary JIHANKI home and archive remain the normal starting point. |
+| Game entry | Existing contextual trace route is wired. | PHOTO → photo-02 → FOLLOW RETURN TRACE. |
+| Cabinet Forecourt | Implemented as an in-CRT scene. | Enter through the contextual trace; inspect CRT hotspots and round game actions. |
+| Return Channel / Three Marks | Implemented as a second in-CRT scene; five setup conditions plus a separate rhythm solution condition. | Enter from Forecourt through SEAM; operate relay, pipe, slip, cooling and cycle controls. |
+| Memory Weave | Implemented as a third in-CRT archive-led scene. | Forecourt THREADS; open the five canonical archive endpoints in the ordinary archive viewer. |
+| Evidence-gated connections | Two authored relationship IDs, each with its own required endpoints and truth layer. | Documentary two-view link and interpretive field-to-work link; each remains gated until its own endpoint list has been opened. |
+| Field Notebook | Connection discoveries are saved with sourceRecordIds, truth-layer classification and caveat. | Open Notebook using its scene-specific round control; full history uses the existing machine window. |
+| Cabinet controls | Eight rectangular archive selectors and eight separate round game controls coexist. | Archive selectors retain their category routes; round controls expose current scene actions and are hidden outside valid game display. |
+| HOME and BACK TO TRACE | Distinct return semantics are implemented. | HOME exits game mode to normal home without resetting the game save; BACK TO TRACE returns from temporary archive browsing. |
+| Machine dialog | Systems-owned openGameDialog/closeGameDialog adapter is present and used by the host. | Pocket details, Notebook history and Save / Status tools use the existing #artifact. |
+| Save separation | Game progress and inventory use a dedicated local save namespace. | Save/export/import/recovery/reset do not reuse archive purchase/receipt/Collection state. |
+| Shared sound | Game profiles/cues use the single machine audio owner. | No parallel game-only player or mute control. Audio output still needs manual audition. |
 
-## 4. Exact-current-head QA disposition
+## 4. Verified automated and browser evidence
 
-[QA run #46956603664](https://github.com/ilyaminineli/jihanki-site/actions/runs/46956603664) ran on source HEAD bb21e5158e33f28f83572d6c128c5c1b3d3e3379: **120 tests, 118 passed and 2 failed**.
+Current exact candidate is 1c3afc5ffbe2c8a6b9194025a941763d42f80faf on game-design.
 
-1. tests/game-action-bank-handoff.test.mjs expects one static dialog object containing Pocket details, Notebook history and Save Tools. The active host uses a selected-object branch for Pocket details and static IDs for the other two. This is a stale source-shape expectation; QA should assert the public machine adapter route, dialog ID/object identity and focus behavior.
-2. tests/game-integration.test.mjs expects the older three-mark progression in a legacy fake-DOM harness. The active world/design requires five conditions: Carbon Slip collected, relay plate inspected, Listen interaction recorded, slip seated and cooling relay active at compare time. Replace the obsolete fixture/expectations and verify the real production flow.
+[GitHub Actions run 47125530253](https://github.com/ilyaminineli/jihanki-site/actions/runs/47125530253) completed successfully:
 
-The failing tests remain a real release blocker even though they do not establish a runtime defect. Do not revert the game design or public dialog API to satisfy stale QA.
+- Archive/reference integrity job 144320751745 passed all 12 steps.
+- Full regression diagnostic: 133/133 passed; zero failures, skips or TODOs.
+- Game-core tests: 14/14 passed.
+- Syntax, sitemap, SEO/public routes, generated offline shell, interface hierarchy/shell geometry, archive relationships/local assets and media-manifest validation passed.
+- Desktop/mobile Chromium job 144320752198 passed at 1440 × 960 and 390 × 844 emulation.
+- Browser artifact 15732740454 records two viewports, zero browser errors/warnings and no horizontal overflow.
+- The test covers the active Memory Weave route, five endpoint views, relationship gating/confirmation, persisted connection/source provenance, Notebook/history, HOME, saved re-entry and return to Forecourt.
+- ArrowLeft/ArrowRight focus navigation is checked for next/previous movement and wrap at both ends. This is focus movement, not activation of a hotspot.
+- Axe-core reported zero violations in tested Memory Weave, Notebook and Notebook-history contexts. This remains automated accessibility scanning, not a full WCAG or assistive-technology assessment.
 
-## 5. Exact-current-head Archive and browser verification
+[Browser artifact](https://github.com/ilyaminineli/jihanki-site/actions/runs/47125530253/artifacts/15732740454).
 
-[Archive workflow #46956603734](https://github.com/ilyaminineli/jihanki-site/actions/runs/46956603734) ran on the same source HEAD. The Archive/reference-integrity job passed JavaScript syntax, sitemap generation, SEO metadata/routes and Cabinet Forecourt world/game-core checks. The legacy diagnostic suite produced the same 118/120 result. It then failed scripts/build-service-worker-shell.mjs --check with “Offline shell manifest is incomplete or stale”, recommending node scripts/build-service-worker-shell.mjs --write. The log did not identify the stale path. Interface hierarchy/geometry, archive relationships/local assets and media-manifest steps were skipped. Regenerate and inspect sw-shell.js, then rerun --check and the full Archive workflow.
+The branch HEAD 3c7da7f was two documentation-only commits beyond this tested candidate; their changed files were qa-engineer.md, CABINET_FORECOURT_PLAYTEST_GUIDE.md and CABINET_FORECOURT_QA_REPORT.md. No application or test source changed. This coordinator update is documentation-only; no claim is made that the new docs commit itself has been through CI.
 
-The Chromium job in the same run **passed** on desktop 1440×960 and mobile 390×844. Artifact jihanki-browser-qa-1626 contains Playwright screenshots, report.json and 12 axe reports. Findings:
+## 5. Cross-agent reconciliation
 
-- Zero axe violations across 12 scans; 14 axe-incomplete checks remain for human review.
-- No horizontal overflow, page errors or failed local requests.
-- All eight round controls have accessible names; desktop Tab reaches each with a visible 2 px outline; mobile tap activation is exercised on relevant controls.
-- Control bounds are 36.38×34.92 CSS px desktop and 27.07×25.99 CSS px mobile. They pass the script's 24 px threshold but still need physical touch-comfort and visual-recognition review.
-- Pocket-details dialog passes axe scans and restores focus to its opener.
-- HOME exits game mode, hides/aria-hides/disables the action bank, and reload → PHOTO → photo-02 → FOLLOW RETURN TRACE restores play with the Carbon Slip still in Pocket.
+### Systems Engineer
 
-This is browser emulation only. Pending transaction/maintenance rejection, Notebook history and Save Tools dialogs, full focus-trap behavior, screen-reader use, physical-device rendering/touch comfort, audible output and independent owner playtest remain unverified.
+The canonical engine/state/save implementation includes source-ID validation, confirmation ID validation, viewed-endpoint requirements and save/import validation. The public machine dialog adapter and exitGameMode path exist and are used by the host. Systems' current top handoff section still foregrounds an older 132/133 QA result and should be refreshed to 1c3af / run 47125530253. The Systems integration guide should be checked for stale compact-CRT fallback wording. No Systems-owned source was changed by the Coordinator.
 
-The earlier workflow #46949251942 on ee15f900 failed a validator regex and had browser errors for Pocket dialog naming and relationship script order. Current syntax checks and the exact-current-head browser run pass those previously failing areas; those old failures are historical, not current blockers.
+### Game Designer
 
-## 6. Specialist handoffs and responsibility boundaries
+The design and world contract accurately represent Three Marks and the two Memory Weave relationship types. The moderator-only protocol is prepared and clearly separates participant observations from the answer key. The Game Designer handoff still contains the prior Archive shell failure and earlier browser workflow; current run 47125530253 passes the generated shell and browser assertions. Refresh the handoff. Conduct the uncoached session before designing new content.
 
-No specialist canonical handoff or specialist-owned runtime/test file was changed by the Integration Coordinator.
+### Web Developer
 
-| Role             | Handoff discrepancy / next action                                                                                                                                                                          |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Systems Engineer | Refresh own handoff against the public dialog adapter, current HOME transition, live engine/save API and five-condition quest. Review older compact-CRT fallback wording in the Systems integration guide. |
-| Game Designer    | Refresh own handoff/checklist: older three-condition wording conflicts with current five-condition design/runtime. Keep Field Impression scope explicitly pending owner approval.                          |
-| Web Developer    | Refresh own handoff: C4 public adapter now exists and is consumed by host. Supply C1–C4 real-browser desktop/mobile evidence.                                                                              |
-| Sound Designer   | Refresh own handoff to exact audio source and current host call sites; audition actual playback/mute and describe any one-shot tail.                                                                       |
-| QA Engineer      | Refresh QA report/playtest guide/handoff; repair the two exact-head failing assertions and run current-head QA, archive integrity and Chromium/axe. Preserve previous round reports.                       |
+The live host retains scene-specific button maps, dialog adapter consumption and original cabinet geometry. Commit 24b21c1 implements ArrowLeft/ArrowRight hotspot focus cycling and fixes the generated offline shell; QA commit 1c3af adds browser assertions for its movement and wrap behavior. The Web handoff still says the feature lacks a dedicated assertion. Refresh the handoff to current evidence. No new control bank or Figma geometry was introduced.
 
-The Integration Coordinator alone owns the Feature Registry and Work Board. Specialist agents must not edit those coordinator-owned files. The original JH-UI-001 brief remains the single correction-resolution ledger.
+### Sound Designer
 
-## 7. Open owner decisions and gates
+The single machine audio owner remains authoritative. sound-12 is the Uno-Misaki bicycle-bell archive record, not a machine cue; the interpretive relationship does not establish that the bell is audible in TUNNEL. The Sound handoff still cites the earlier failed shell-validation run. Refresh to current archive validation, then separately audition actual playback, global versus local mute, machine cues and interruption/recovery on an output device.
 
-- JH-OWN-001: include or defer optional Field Impression in the frozen slice. Until an explicit decision, its route remains optional and its task blocked.
-- JH-UI-001 C1–C4: remain IN_PROGRESS. C5 remains BLOCKED. No correction has been marked SOLVED or DEFERRED.
-- QA: fix the two stale test contracts in the exact-current-head suite, rerun QA, regenerate the offline shell with the owning implementation role, and rerun the complete Archive workflow so skipped interface/archive/media-manifest steps execute.
-- Web/Systems/QA: exercise entry, both scenes, all 16 game-action mappings, eight archive selectors, HOME/Escape, Memory pickup, Pocket/Notebook/Save Tools dialog paths, focus, keyboard, touch, responsive portrait/landscape, transaction/maintenance arbitration, persistence and re-entry.
-- Sound Designer / owner: test mute/profile/cue behavior on actual output.
-- Owner: conduct independent playtest only after exact-head CI and handoff refresh; decide PR/release independently.
+### QA Engineer
+
+The current QA handoff, QA report and playtest guide document the exact candidate and current successful workflow. The browser tests include hotspot focus movement/wrap, Memory Weave, provenance, Notebook/history and HOME/re-entry. QA's automation does not claim an unfamiliar player, physical device, real screen reader or audible-output session. No further QA handoff correction is assigned here.
+
+Specialists own their handoffs. The shared Work Board and Feature Registry remain Integration-Coordinator-owned and were updated here.
+
+## 6. Important limitations and unresolved design questions
+
+1. **Notebook revisit visibility:** the engine stores canonical endpoint sourceRecordIds and QA asserts them. The current Notebook renderer does not visibly display that list or give direct endpoint-reopen links. The playtest protocol correctly treats this as an observation question. Do not promise source links in the UI or implement a new revisit affordance before evidence.
+2. **Global 6 / 6 count:** it counts photo-02 plus the five Memory Weave endpoints. The Memory Weave investigation still contains five endpoints, not six.
+3. **Field Impression:** its optional game-local composer/API exists, but JH-OWN-001 remains blocked. It is not a required game mechanic or canonical archive Note.
+4. **Evidence caveats:** the documentary relationship does not prove capture order or route sequence; the interpretive relationship does not prove bicycle-bell audibility in the finished TUNNEL work.
+5. **Sound acceptance:** source-level sound integration and automated cue coverage do not establish audible device playback, mute latency, media recovery or mix quality.
+6. **JH-UI-001:** C1–C4 remain IN_PROGRESS; C5 remains BLOCKED. No correction was marked SOLVED or DEFERRED.
+7. **Human acceptance:** no unfamiliar-player session, physical handset, real screen-reader/assistive-technology session, physical cabinet interaction or owner visual/audio approval is recorded.
+
+## 7. Follow-up ownership
+
+| Priority | Owner | Required action | Status |
+| --- | --- | --- | --- |
+| P0 | Game Designer + Project Owner / moderator | Run the no-spoiler uncoached Three Marks and Memory Weave session; record spontaneous discovery, verbatim reasoning, caveats, global source count understanding and Notebook revisit. | Not started |
+| P0 | Systems Engineer | Refresh the canonical Systems handoff and integration guide to the current machine-dialog/save-provenance implementation and exact QA result. | Handoff refresh needed |
+| P0 | Web Developer | Refresh the canonical Web handoff to include QA's 1c3af ArrowLeft/ArrowRight browser assertion and current offline-shell result. | Handoff refresh needed |
+| P0 | Game Designer | Refresh the canonical design handoff to the current passing archive/browser result and keep playtest protocol explicitly unplayed. | Handoff refresh needed |
+| P1 | Sound Designer | Refresh handoff to current archive workflow and perform real audible-output/mute acceptance. | Handoff refresh / owner test needed |
+| P1 | Project Owner / QA | Physical-device touch/readability, assistive technology, visual and full keyboard acceptance. | Not started |
+| P1 | Project Owner / Sound Designer | Audition archive audio, shared mute, per-record mute, machine cues and audio recovery. | Not started |
+| P1 | Project Owner | Decide JH-OWN-001 Field Impression include/defer. | Blocked |
+| P2 | Game Designer / Web / Systems | Reassess Notebook source revisit only if uncoached observations show a real friction point. | Deferred pending evidence |
 
 ## 8. Git and release boundary
 
-This integration pass updates coordinator documentation only. All repository writes are constrained to game-design. The branch remains diverged from main (73 ahead / 1 behind at the current documentation HEAD). PR #18 remains closed, draft and unmerged and does not point at game-design. No merge, deployment, branch creation, force push, reset, rebase or history rewrite was performed.
+All changes in this reconciliation are coordinator-owned documentation on game-design. No specialist handoff, owner-correction ledger, application source, test code, media or design data was edited. No branch was created. No write was made to main. No force-push, reset, history rewrite, merge, PR action or deployment was performed. The branch is 26 ahead / 0 behind main, but this is not merge approval. PR #18 remains closed, draft, unmerged and unrelated to game-design.
 
-**Final recommendation: NOT READY FOR OWNER TESTING.** The cabinet-hosted game and desktop/mobile Chromium flows are connected and browser-tested, but QA remains 118/120, the generated offline shell is stale and downstream archive-integrity checks are skipped, specialist handoffs remain stale, and JH-UI-001 is IN_PROGRESS/BLOCKED.
+**Final recommendation: READY FOR OWNER TESTING.** Start the uncoached evaluation and manual acceptance gates; do not expand the game or treat this as release approval.
