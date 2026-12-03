@@ -795,8 +795,13 @@ async function runViewport(browser, spec) {
   // Temporary archive browsing during game mode must use the same deliberate
   // trace-navigation treatment, in document flow rather than as a floating chip.
   await activate(page.locator("#photo"));
+  await page.waitForFunction(
+    () => window.JIHANKI_MACHINE?.getState?.().activeCategory === "photo",
+    null,
+    { timeout: 10000 },
+  );
   await page
-    .locator('#screen-content .archive .trace-navigation-panel[data-trace-navigation="archive-return"]')
+    .locator('#screen-content .archive .trace-navigation-panel[data-trace-navigation="archive-list-return"]')
     .waitFor({ state: "visible", timeout: 10000 });
   if (
     (await page.locator("#screen-content .crt-game-context-actions").count()) !== 0
