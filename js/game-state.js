@@ -83,6 +83,7 @@
       usedObjectTargets: [],
       performedActionIds: [],
       viewedArchiveRecordIds: [],
+      confirmedArchiveConnectionIds: [],
       flags: {},
       questProgress,
       notebookEntries: [],
@@ -263,6 +264,16 @@
           break;
         }
       }
+    }
+    // Added in the archive-thread update. Older version-1 saves may omit it.
+    if (state.confirmedArchiveConnectionIds != null) {
+      const connectionIds = new Set(
+        (definition.world.archiveConnections || []).map((item) => item.id),
+      );
+      if (!uniqueStrings(state.confirmedArchiveConnectionIds))
+        errors.push("confirmedArchiveConnectionIds must contain unique non-empty strings");
+      else if (state.confirmedArchiveConnectionIds.some((id) => !connectionIds.has(id)))
+        errors.push("confirmedArchiveConnectionIds contains an unknown archive connection");
     }
     if (Array.isArray(state.eventLog) && state.eventLog.length > EVENT_LIMIT)
       errors.push("eventLog exceeds the configured limit");
