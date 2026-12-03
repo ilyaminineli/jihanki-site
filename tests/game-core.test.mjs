@@ -29,7 +29,14 @@ const world = JSON.parse(
 const schemas = JSON.parse(
   await readFile(new URL("../data/game/schemas.json", import.meta.url), "utf8"),
 );
-const archive = [{ id: "photo-02", title: "A single machine under shelter" }];
+const archive = [
+  { id: "photo-02", title: "A single machine under shelter" },
+  { id: "photo-251", title: "Uno-Misaki Tunnel — named portal" },
+  { id: "photo-206", title: "Uno-Misaki Tunnel — illuminated interior" },
+  { id: "daily-2026-07-25", title: "Water / Uno-Misaki — 25 July 2026" },
+  { id: "sound-12", title: "Uno-Misaki — bicycle bell" },
+  { id: "tunnel", title: "TUNNEL — UNO-MISAKI" },
+];
 
 class MemoryStorage {
   constructor() {
