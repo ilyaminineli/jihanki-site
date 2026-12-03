@@ -18,7 +18,7 @@
 - **Coordinator-only records:** the Work Board's JH-SND-001 task row and the Feature Registry are Integration-Coordinator-owned. The Feature Registry currently has no JH-FTR-016 row and the Work Board still requests QA call-count coordination that is now covered by the latest QA job. Sound did not change either shared coordination file.
 - **Current task status:** keep JH-SND-001 `owner-test-needed` until the owner performs actual audible browser/device acceptance. No JH-UI-001 correction was marked solved.
 - **Next actions:** (1) maintain the shared-audio/source boundary; (2) complete the owner listening pass against the list in section 12 of the Sound Design document; (3) hand the stale registry/Work Board records to the Integration Coordinator; (4) do not add a new sound-led thread before the existing Three Marks and Memory Weave player evaluation.
-- **Commit record:** based on `99e8e63d39f69bacb3163cfcf468314e62b6b332`; the exact resulting documentation commit is recorded in the branch history and will be recorded here in a follow-up handoff metadata commit after the update is created.
+- **Commit record:** based on `99e8e63d39f69bacb3163cfcf468314e62b6b332`; Sound audit/documentation commit: `3c1dac966ec41d71ca3a4fdb9790eb2f4bb4c3a1` (updates this handoff and `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md`). This follow-up is a handoff metadata-only commit; its SHA is available in the `game-design` branch history.
 
 ---
 
