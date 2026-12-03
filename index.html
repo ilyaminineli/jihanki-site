@@ -171,123 +171,95 @@
         </div>
       </div>
 
-      <!-- Eight passive memory-preview bays. Category selection happens on the separate numbered controls below. -->
-      <div id="products" aria-hidden="true">
-        <div class="memory-bay" id="memory-bay-video" data-memory-bay="video">
-          <span class="memory-bay-code">B1</span>
-          <div class="memory-ticket">
+      <!-- Eight archive slots remain the primary category-navigation controls. -->
+      <div id="products" role="group" aria-label="Eight archive categories"> 
+        <button class="product memory-slot" id="video" type="button" data-category="video" aria-label="Browse video archive" aria-pressed="false">
+          <span class="memory-slot-code" aria-hidden="true">B1</span>
+          <span class="memory-ticket" aria-hidden="true">
             <span class="memory-ticket-index">JIHANKI / ARCHIVE 01</span>
             <strong class="memory-ticket-title">VIDEO</strong>
             <span class="memory-ticket-subtitle">MOVING IMAGE</span>
             <span class="memory-ticket-rule"></span>
-            <span class="memory-ticket-status" data-memory-ticket-status>SELECT / 1</span>
+            <span class="memory-ticket-status" data-memory-ticket-status>OPEN / 01</span>
             <span class="memory-ticket-barcode"></span>
-          </div>
-        </div>
-        <div class="memory-bay" id="memory-bay-photo" data-memory-bay="photo">
-          <span class="memory-bay-code">B2</span>
-          <div class="memory-ticket">
+          </span>
+        </button>
+        <button class="product memory-slot" id="photo" type="button" data-category="photo" aria-label="Browse photo archive" aria-pressed="false">
+          <span class="memory-slot-code" aria-hidden="true">B2</span>
+          <span class="memory-ticket" aria-hidden="true">
             <span class="memory-ticket-index">JIHANKI / ARCHIVE 02</span>
             <strong class="memory-ticket-title">PHOTO</strong>
             <span class="memory-ticket-subtitle">PHOTOGRAPHS</span>
             <span class="memory-ticket-rule"></span>
-            <span class="memory-ticket-status" data-memory-ticket-status>SELECT / 2</span>
+            <span class="memory-ticket-status" data-memory-ticket-status>OPEN / 02</span>
             <span class="memory-ticket-barcode"></span>
-          </div>
-        </div>
-        <div class="memory-bay" id="memory-bay-utau" data-memory-bay="utau">
-          <span class="memory-bay-code">B3</span>
-          <div class="memory-ticket">
+          </span>
+        </button>
+        <button class="product memory-slot" id="note" type="button" data-category="utau" aria-label="Browse utau archive" aria-pressed="false">
+          <span class="memory-slot-code" aria-hidden="true">B3</span>
+          <span class="memory-ticket" aria-hidden="true">
             <span class="memory-ticket-index">JIHANKI / ARCHIVE 03</span>
             <strong class="memory-ticket-title">UTAU</strong>
             <span class="memory-ticket-subtitle">VOICEBANKS</span>
             <span class="memory-ticket-rule"></span>
-            <span class="memory-ticket-status" data-memory-ticket-status>SELECT / 3</span>
+            <span class="memory-ticket-status" data-memory-ticket-status>OPEN / 03</span>
             <span class="memory-ticket-barcode"></span>
-          </div>
-        </div>
-        <div class="memory-bay" id="memory-bay-text" data-memory-bay="text">
-          <span class="memory-bay-code">B4</span>
-          <div class="memory-ticket">
+          </span>
+        </button>
+        <button class="product memory-slot" id="yokai" type="button" data-category="text" aria-label="Browse docs archive" aria-pressed="false">
+          <span class="memory-slot-code" aria-hidden="true">B4</span>
+          <span class="memory-ticket" aria-hidden="true">
             <span class="memory-ticket-index">JIHANKI / ARCHIVE 04</span>
             <strong class="memory-ticket-title">DOCS</strong>
             <span class="memory-ticket-subtitle">DOCUMENTS</span>
             <span class="memory-ticket-rule"></span>
-            <span class="memory-ticket-status" data-memory-ticket-status>SELECT / 4</span>
+            <span class="memory-ticket-status" data-memory-ticket-status>OPEN / 04</span>
             <span class="memory-ticket-barcode"></span>
-          </div>
-        </div>
-        <div class="memory-bay" id="memory-bay-music" data-memory-bay="music">
-          <span class="memory-bay-code">B5</span>
-          <div class="memory-ticket">
+          </span>
+        </button>
+        <button class="product memory-slot" id="music" type="button" data-category="music" aria-label="Browse music archive" aria-pressed="false">
+          <span class="memory-slot-code" aria-hidden="true">B5</span>
+          <span class="memory-ticket" aria-hidden="true">
             <span class="memory-ticket-index">JIHANKI / ARCHIVE 05</span>
             <strong class="memory-ticket-title">MUSIC</strong>
             <span class="memory-ticket-subtitle">AUDIO WORKS</span>
             <span class="memory-ticket-rule"></span>
-            <span class="memory-ticket-status" data-memory-ticket-status>SELECT / 5</span>
+            <span class="memory-ticket-status" data-memory-ticket-status>OPEN / 05</span>
             <span class="memory-ticket-barcode"></span>
-          </div>
-        </div>
-        <div class="memory-bay" id="memory-bay-sound" data-memory-bay="sound">
-          <span class="memory-bay-code">B6</span>
-          <div class="memory-ticket">
+          </span>
+        </button>
+        <button class="product memory-slot" id="sound" type="button" data-category="sound" aria-label="Browse sound archive" aria-pressed="false">
+          <span class="memory-slot-code" aria-hidden="true">B6</span>
+          <span class="memory-ticket" aria-hidden="true">
             <span class="memory-ticket-index">JIHANKI / ARCHIVE 06</span>
             <strong class="memory-ticket-title">SOUND</strong>
             <span class="memory-ticket-subtitle">FIELD RECORDINGS</span>
             <span class="memory-ticket-rule"></span>
-            <span class="memory-ticket-status" data-memory-ticket-status>SELECT / 6</span>
+            <span class="memory-ticket-status" data-memory-ticket-status>OPEN / 06</span>
             <span class="memory-ticket-barcode"></span>
-          </div>
-        </div>
-        <div class="memory-bay" id="memory-bay-notes" data-memory-bay="text-index">
-          <span class="memory-bay-code">B7</span>
-          <div class="memory-ticket">
+          </span>
+        </button>
+        <button class="product memory-slot" id="text" type="button" data-category="text-index" aria-label="Browse notes archive" aria-pressed="false">
+          <span class="memory-slot-code" aria-hidden="true">B7</span>
+          <span class="memory-ticket" aria-hidden="true">
             <span class="memory-ticket-index">JIHANKI / ARCHIVE 07</span>
             <strong class="memory-ticket-title">NOTES</strong>
             <span class="memory-ticket-subtitle">WRITTEN RECORDS</span>
             <span class="memory-ticket-rule"></span>
-            <span class="memory-ticket-status" data-memory-ticket-status>SELECT / 7</span>
+            <span class="memory-ticket-status" data-memory-ticket-status>OPEN / 07</span>
             <span class="memory-ticket-barcode"></span>
-          </div>
-        </div>
-        <div class="memory-bay" id="memory-bay-performance" data-memory-bay="performance">
-          <span class="memory-bay-code">B8</span>
-          <div class="memory-ticket">
+          </span>
+        </button>
+        <button class="product memory-slot" id="other" type="button" data-category="performance" aria-label="Browse perf archive" aria-pressed="false">
+          <span class="memory-slot-code" aria-hidden="true">B8</span>
+          <span class="memory-ticket" aria-hidden="true">
             <span class="memory-ticket-index">JIHANKI / ARCHIVE 08</span>
             <strong class="memory-ticket-title">PERF</strong>
             <span class="memory-ticket-subtitle">LIVE / INTERACTIVE</span>
             <span class="memory-ticket-rule"></span>
-            <span class="memory-ticket-status" data-memory-ticket-status>SELECT / 8</span>
+            <span class="memory-ticket-status" data-memory-ticket-status>OPEN / 08</span>
             <span class="memory-ticket-barcode"></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Numbered physical selectors. These are the only archive-slot hit targets. -->
-      <div id="product-selectors" role="group" aria-label="Eight memory category selectors">
-        <button class="product" id="video" type="button" data-category="video" data-category-label="video" data-slot-key="1" aria-label="Browse video archive" aria-keyshortcuts="1" aria-pressed="false">
-          <span class="product-number" aria-hidden="true">1</span>
-        </button>
-        <button class="product" id="photo" type="button" data-category="photo" data-category-label="photo" data-slot-key="2" aria-label="Browse photo archive" aria-keyshortcuts="2" aria-pressed="false">
-          <span class="product-number" aria-hidden="true">2</span>
-        </button>
-        <button class="product" id="note" type="button" data-category="utau" data-category-label="UTAU voicebanks" data-slot-key="3" aria-label="Browse UTAU voicebanks" aria-keyshortcuts="3" aria-pressed="false">
-          <span class="product-number" aria-hidden="true">3</span>
-        </button>
-        <button class="product" id="yokai" type="button" data-category="text" data-category-label="documents" data-slot-key="4" aria-label="Browse documents" aria-keyshortcuts="4" aria-pressed="false">
-          <span class="product-number" aria-hidden="true">4</span>
-        </button>
-        <button class="product" id="music" type="button" data-category="music" data-category-label="music" data-slot-key="5" aria-label="Browse music archive" aria-keyshortcuts="5" aria-pressed="false">
-          <span class="product-number" aria-hidden="true">5</span>
-        </button>
-        <button class="product" id="sound" type="button" data-category="sound" data-category-label="sound" data-slot-key="6" aria-label="Browse sound archive" aria-keyshortcuts="6" aria-pressed="false">
-          <span class="product-number" aria-hidden="true">6</span>
-        </button>
-        <button class="product" id="text" type="button" data-category="text-index" data-category-label="notes" data-slot-key="7" aria-label="Browse notes" aria-keyshortcuts="7" aria-pressed="false">
-          <span class="product-number" aria-hidden="true">7</span>
-        </button>
-        <button class="product" id="other" type="button" data-category="performance" data-category-label="performance" data-slot-key="8" aria-label="Browse performance archive" aria-keyshortcuts="8" aria-pressed="false">
-          <span class="product-number" aria-hidden="true">8</span>
+          </span>
         </button>
       </div>
 
@@ -424,18 +396,18 @@
         >
           HOME
         </button>
+
+        <!-- Future-only controls from the Interaction Zone Map. Kept inert until their roles are approved. -->
+        <button id="refund-credit-placeholder" class="mapping-placeholder" type="button" hidden disabled aria-hidden="true" tabindex="-1"></button>
+        <button id="archive-access-placeholder" class="mapping-placeholder" type="button" hidden disabled aria-hidden="true" tabindex="-1"></button>
+        <button id="audio-toggle-placeholder" class="mapping-placeholder" type="button" hidden disabled aria-hidden="true" tabindex="-1"></button>
+        <div id="return-lever-placeholder" class="mapping-placeholder" hidden aria-hidden="true"></div>
+        <div id="service-lock-placeholder" class="mapping-placeholder" hidden aria-hidden="true"></div>
+        <div id="credit-indicator-placeholder" class="mapping-placeholder" hidden aria-hidden="true"></div>
       </div>
 
-      <!-- Pick-up slot / C4 -->
-      <button id="memory-button" type="button" aria-label="Collect or pick up the dispensed memory">MEMORY / PICK UP</button>
-
-      <!-- Future C2 / C3 / C5 and D1 / D2 controls are intentionally inert until their functions are designed. -->
-      <button id="refund-credit-placeholder" class="mapping-placeholder" type="button" hidden disabled aria-hidden="true" tabindex="-1"></button>
-      <button id="archive-access-placeholder" class="mapping-placeholder" type="button" hidden disabled aria-hidden="true" tabindex="-1"></button>
-      <button id="audio-toggle-placeholder" class="mapping-placeholder" type="button" hidden disabled aria-hidden="true" tabindex="-1"></button>
-      <div id="return-lever-placeholder" class="mapping-placeholder" hidden aria-hidden="true"></div>
-      <div id="service-lock-placeholder" class="mapping-placeholder" hidden aria-hidden="true"></div>
-      <div id="credit-indicator-placeholder" class="mapping-placeholder" hidden aria-hidden="true"></div>
+      <!-- Pick-up slot -->
+      <button id="memory-button" type="button">MEMORY / PICK UP</button>
     </div>
 
     <div
