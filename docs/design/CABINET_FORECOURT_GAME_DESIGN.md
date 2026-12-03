@@ -1,10 +1,33 @@
 # JIHANKI — Cabinet Forecourt Game Design
 
 **Role:** Game Designer  
-**Status:** Design contract refreshed against current `game-design` source; remaining owner UI corrections and real-browser acceptance are explicitly outstanding  
+**Status:** Current Game Designer contract; moderator protocol prepared for Three Marks and Memory Weave; no unfamiliar-player session or owner acceptance has been performed. Current browser and offline-shell blockers remain open.  
 **Branch:** `game-design`
 
 **Current integration snapshot — 3 December 2026:** This design contract remains focused on Cabinet Forecourt and its fictional Three Marks mechanism, but the current world also contains the separate Memory Weave archive investigation. The current playable world therefore has three in-CRT scenes: cabinet-forecourt, machine-interior / Return Channel, and memory-weave. See the current archive integration appendix at the end of this document and the Archive-Driven Gameplay Execution Plan for the verified source and save contract. The Forecourt's photo-02 anchor does not imply that it is the only canonical record used by the game as a whole.
+
+## Latest parallel-round status — 3 December 2026 (Game Designer)
+
+**Registered task:** JH-DES-001 — Game Designer handoff and implementation checklist  
+**Feature scope:** JH-FTR-020 (Memory Weave), JH-FTR-021 (evidence-gated archive connections), JH-FTR-022 (source-linked Field Notebook discoveries)  
+**Related owner correction:** JH-UI-001 (C1–C4 remain IN_PROGRESS; C5 remains BLOCKED). JH-OWN-001 is still unresolved; JH-DES-002 remains BLOCKED.
+
+**Live branch snapshot:** `game-design` at `e366c43da23d3d004361e6af6e4280b073d0e0b7`. The active world remains the three-scene in-CRT experience: Cabinet Forecourt, Return Channel and Memory Weave. The five canonical Uno-Misaki endpoints and both authored connections remain in source. Their truth layers and caveats are unchanged.
+
+**Game Designer contribution:** the moderator-only [Investigation Comprehension Playtest](INVESTIGATION_COMPREHENSION_PLAYTEST.md) is prepared for an uncoached evaluation of Three Marks and Memory Weave. It tests natural discovery, clue reasoning, source-reading comprehension, the documentary/interpretive distinction, both explicit caveats and Notebook revisiting. It is a protocol, not a report of a completed participant session. The detailed expected interpretation is moderator-only and must not be shown before uncoached observations.
+
+**Latest exact-head verification observed (QA-owned):**
+
+- QA baseline #482 / Actions run `47120640181` passed **133/133** tests on `e366c43`.
+- Archive workflow #1773 / Actions run `47120639986` did **not** pass. Its archive/reference job failed at `node scripts/build-service-worker-shell.mjs --check`, reporting the generated offline-shell manifest incomplete/stale and listing required dependencies as missing. The separate media-manifest check passed (341 assets).
+- The desktop/mobile browser job in that same workflow failed while exercising the Memory Weave Notebook path. The script reached the Field Notebook history opener after checking the two connection discoveries, then timed out waiting for `#artifact.open` after activating `data-game-dialog="notebook-history"` (10-second timeout at `scripts/browser-qa.mjs:895`; artifact `jihanki-browser-qa-1773`, ID `15731005585`). This report does not establish whether the failure is in the test expectation or live dialog behavior; Web/QA need to inspect it. It is not evidence that the Notebook dialog passed.
+- The QA baseline is green, but the full archive/browser workflow is not. Neither result is unfamiliar-player, physical-device, screen-reader, actual audible-playback or owner acceptance.
+
+**Design disposition:** no Game Designer scene, object, quest, canonical record, archive connection, truth-layer label, caveat, action mapping or runtime change was made in this round. Do not weaken the documentary two-view limit (no exact capture order or route) or the interpretive field-to-work limit (no claim that the bicycle bell is audible in the finished video). Do not add another room, archive cluster, quest, free-form graph editor or collectible system before the existing investigations are evaluated.
+
+**Next gate:** conduct the uncoached session using the protocol above. Record the actual tested branch SHA, participant/device context, unprompted actions, verbatim explanations, confidence and observed friction. Route the Notebook history dialog and offline-shell failures to the appropriate Web/QA/Systems owners; keep JH-UI-001 statuses unchanged until their required acceptance evidence exists.
+
+---
 
 ## 1. Binding design decision
 
@@ -448,7 +471,7 @@ Carbon Slip retrieval may play the existing `takeOff` + `pickupClose` sequence o
 - [x] QA covers action-bank semantics, compact CRT/dialog placement, accepted/rejected machine-dialog operations, connected-opener focus return, machine close/backdrop/Escape lifecycle, shared-mute interruption and Save Tools focus refresh after import/reset; exact tested-source QA run #228 (`d87f433`) passed 94/94, and archive validator #1471 passed all stages on the same SHA.
 - [ ] A real-browser desktop/mobile session verifies control visibility, icons, focus, touch targets and action parity.
 - [ ] A real-browser session verifies in-CRT navigation, BACK TO TRACE, HOME, pickup arbitration and archive regression.
-- [ ] An unfamiliar-player session verifies discoverability and the 5–10-minute pacing target.
+- [ ] An unfamiliar-player session uses the [Investigation Comprehension Playtest](INVESTIGATION_COMPREHENSION_PLAYTEST.md) to verify discoverability, clue reasoning, the two archive connections and Notebook revisit value; the 5–10-minute duration remains a target, not an assumed result.
 
 **Design handoff:** This document defines the player experience and content contract. It does not certify browser/device acceptance or an unfamiliar-player session.
 
