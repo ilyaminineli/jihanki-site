@@ -58,11 +58,12 @@
       const selected = activeCategory === category;
       button.disabled = inGameMode || unavailable;
       button.setAttribute("aria-pressed", String(selected));
+      const categoryLabel = button.dataset.categoryLabel || category || "archive";
       button.setAttribute(
         "aria-label",
         unavailable
-          ? "Archive category unavailable: " + (button.dataset.category || "unknown") + " has no records"
-          : "Browse " + (button.dataset.category || "archive") + " archive, " + count + " records",
+          ? categoryLabel + " archive unavailable: no records"
+          : "Browse " + categoryLabel + " archive, " + count + " records",
       );
       button.title = unavailable
         ? "UNAVAILABLE / NO RECORDS"
