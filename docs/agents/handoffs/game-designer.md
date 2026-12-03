@@ -1,3 +1,71 @@
+## Latest parallel-round follow-up — Memory Weave verification (3 December 2026)
+
+**Role:** Game Designer — unchanged.  
+**Registered task:** JH-DES-001 — Game Designer handoff and implementation checklist (**Work Board: in-review**).  
+**Feature scope:** JH-FTR-020 Memory Weave; JH-FTR-021 evidence-gated archive relationship confirmation; JH-FTR-022 source-linked game Field Notebook discoveries.  
+**Related owner correction:** JH-UI-001. C1–C4 remain IN_PROGRESS; C5 remains BLOCKED. JH-OWN-001 remains unresolved; JH-DES-002 remains BLOCKED.  
+**Locked repository/branch:** ilyaminineli/jihanki-site / game-design only.
+
+### 1. Latest live branch and commits
+
+- **Latest inspected shared branch HEAD before this handoff update:** `85dd5f99e58d7893a054d1f06a34cbb5abe2efe3`.
+- **Starting shared HEAD for this parallel round:** `b16a75a3040b8f352b3354b2f06b3a435741d2d8`.
+- **Game Designer commits in this workstream:**
+  - `1cc710bb4cf03122313ecd2b4bd942fb41c93b21` — created `docs/design/INVESTIGATION_COMPREHENSION_PLAYTEST.md`.
+  - `c51994a46e6d661ff296faf3331ccfeae9b4abdf` — refreshed this handoff after the initial protocol.
+  - `00770b521bc6e2703d8432a1b224233d3d40856e` — reconciled the design contract with the parallel-round acceptance state and linked the protocol.
+  - `cbd1f11dba42e0c63673a05a5eb62a16c883a3a0` — added the Memory Weave global/source-count question to the moderator protocol.
+  - `774614267e64f43132c7058f759dbf599c64bb12` — clarified the distinction between the game's global source register and Memory Weave's five connection endpoints.
+  - `07b18ef29b0fa61cdd753198d38237b518b4bb1a` — updated the moderator protocol with the completed #1778 browser result.
+  - `85dd5f99e58d7893a054d1f06a34cbb5abe2efe3` — added exact Memory Weave browser/CI evidence and offline-shell limitation to `docs/design/CABINET_FORECOURT_GAME_DESIGN.md`.
+- **Game Designer-owned files changed in this continuation:** `docs/design/INVESTIGATION_COMPREHENSION_PLAYTEST.md`, `docs/design/CABINET_FORECOURT_GAME_DESIGN.md`, and this handoff. No game runtime, world definition, canonical archive record, CSS, service-worker manifest, QA script/report, Sound/Systems/Web handoff, shared Work Board, Feature Registry or owner-correction ledger was edited by Game Design.
+- Other-role changes were preserved. QA's recent commits `e366c43da23d3d004361e6af6e4280b073d0e0b7`, `807565139881374d71944d840901eeca3ff6ed20`, `9a9bf68c64ba2c214c2285b434ee8ac3d865aac5` and `bbe03c3191a0dfea9759b4e9560a05260da84d12` update only QA browser/regression code. Systems' recent provenance/save/handoff changes `55c9727c3a8a87ff8922faa0e3273eca0f76ce2d`, `ea230ec9799483b709e8888a1b36434a01f3b27b` and `2fd7ea51d5634df11e2f159768d5d4e918fc0aec` were preserved.
+- **Local checkout unavailable:** repository inspection and writes used the remote GitHub API with explicit `game-design` targeting. No local `git status`, local test execution or clean-working-tree claim is made. No other branch, force push, reset, history rewrite, PR merge or deployment was used.
+
+### 2. Task, feature and owner-correction reconciliation
+
+The uploaded Coordinated Parallel Implementation Round prompt keeps this role on Game Design and locks all agents to `game-design`. The live Work Board continues to list JH-DES-001 as **in-review** and JH-DES-002 as **blocked**. The Feature Registry lists JH-FTR-020/021/022 as implemented, with player comprehension and Notebook revisit acceptance still open.
+
+The owner-correction index still lists JH-UI-001 as the only detailed correction brief. Its original ledger remains authoritative: **C1–C4 IN_PROGRESS; C5 BLOCKED**. These are chiefly Web/Systems/QA integration acceptance items. No status was changed by Game Design. JH-OWN-001 still needs the project owner's explicit include/defer decision for the optional visitor-authored Field Impression. Do not infer approval or alter JH-DES-002. The Integration Coordinator alone owns the Work Board, Feature Registry, integration reports and brief index; they remain unedited.
+
+### 3. Game Designer deliverables
+
+- **`docs/design/INVESTIGATION_COMPREHENSION_PLAYTEST.md`:** moderator-only, no-spoiler protocol for an uncoached participant evaluation of both Three Marks and Memory Weave. It covers clue reasoning, natural discovery of THREADS, reading the five canonical source records, the two authored connections and their evidence limits, Notebook meaning and evidence revisiting. It separates unprompted observation from later diagnostic prompting and does not claim a participant session has happened.
+- **`docs/design/CABINET_FORECOURT_GAME_DESIGN.md`:** adds a live parallel-round acceptance snapshot and a follow-up verification note. It links the protocol, records the current automated browser result and open offline-shell check, and clarifies the global source counter without changing the source data or connection contract.
+- **This handoff:** retains all historical entries below and records the latest exact tested-source and role boundaries.
+
+No world data, canonical archive records, scene/object/quest IDs, sourceRecordIds, relationship definitions, truth-layer labels, caveats, interaction map or runtime implementation was changed.
+
+### 4. Memory Weave source-count semantics
+
+The current authored data has two relevant ID lists:
+
+- `world.archiveRecordIds` contains six canonical IDs: `photo-02` (the Forecourt entry anchor), plus the five Memory Weave records.
+- The `memory-weave` scene's own `archiveRecordIds` contains exactly five investigation endpoints: `photo-251`, `photo-206`, `daily-2026-07-25`, `sound-12` and `tunnel`.
+
+The current CRT summary calculates the progress count from the world-wide register. When the entry record and all five Memory Weave endpoints have been opened, the global summary reads **6 / 6 SOURCES READ**. This is not a sixth Memory Weave connection endpoint. Each authored connection remains gated only by its own endpoint list. The moderator protocol asks whether visitors understand this difference without explaining it before their observation. QA owns the browser assertion and Web owns the host/rendering; Game Design has not altered either.
+
+### 5. Latest verification and known limitations
+
+- **QA baseline #482 / Actions run `47120640181`:** **133 tests, 133 passed, 0 failed, 0 skipped, 0 TODO**. This result is on source/test HEAD `e366c43da23d3d004361e6af6e4280b073d0e0b7`, before the later QA browser-script-only changes. It must not be relabelled as a baseline on the current documentation HEAD.
+- **Archive workflow #1778 / Actions run `47122508902`:** the desktop/mobile Chromium job passed at two configured viewports with **zero reported errors and zero warnings** after QA commit `bbe03c3` changed the global source counter expectation to 6/6. The script exercises the five Memory Weave endpoints, both evidence-gated connections, saved connection IDs/sourceRecordIds/truth layers/caveats, Notebook history via the in-game NOTEBOOK control, HOME/reload/PHOTO re-entry and related viewport checks. Artifact: [jihanki-browser-qa-1778](https://github.com/ilyaminineli/jihanki-site/actions/runs/47122508902/artifacts/15729173131).
+- **Archive workflow #1778 archive/reference job failed** at `node scripts/build-service-worker-shell.mjs --check`, reporting that the generated offline-shell manifest is incomplete/stale and listing required dependencies as missing. The separate media-manifest check passed with **341 assets**. This is a Systems/Web integration problem; Game Design did not edit `sw-shell.js`, the shell builder, `sw.js` or other runtime files.
+- The browser pass is automated QA, not an unfamiliar-player session or manual owner acceptance. No physical handset, screen-reader session, audible-playback audition or owner sign-off has happened.
+- The protocol is **PREPARED, not PLAYTESTED**. The 5–10-minute duration remains a target rather than a measured result. The player comprehension and Notebook revisit-value gates remain open.
+
+### 6. Next steps and ownership
+
+- **Game Designer / JH-DES-001:** conduct the uncoached session using `docs/design/INVESTIGATION_COMPREHENSION_PLAYTEST.md`; record the exact branch SHA, participant/device context, unprompted route, verbatim explanations, confidence, actual timing and demonstrated friction. Do not show the moderator-only answer key.
+- **Web/Systems:** reconcile the offline-shell validation failure in owned integration files. Do not change the global source registry, entry anchor or scene endpoint IDs merely to make the browser count pass.
+- **QA:** continue exact-head verification of the in-game Notebook dialog and the 6/6 global source count. Report failures at the correct subcondition and preserve artifacts.
+- **Integration Coordinator:** reconcile stale Work Board/Feature Registry evidence and exact-head CI snapshots. Game Design does not edit those shared records.
+- **Project owner:** decide JH-OWN-001. Until then, JH-DES-002 remains blocked; Field Impression must remain optional and non-blocking.
+- Do not add a new archive cluster, room, quest, free-form graph editor, player-authored edge system or collectible category before the existing investigations have passed human comprehension testing.
+
+**Continuation disposition:** design documentation is updated on the locked branch. The existing implementation is under automated browser validation, but the archive workflow is not fully green due to offline-shell validation. No human comprehension, physical-device, assistive-technology, audible-output or owner acceptance is claimed.
+
+---
+
 ## Latest continuation — uncoached investigation playtest prepared (3 December 2026)
 
 **Role:** Game Designer only. This continuation advances the registered Game Designer task **JH-DES-001** and its feature scope **JH-FTR-020 (Memory Weave), JH-FTR-021 (evidence-gated archive connections), and JH-FTR-022 (source-linked Field Notebook discoveries)**. It does not implement runtime changes or claim that a participant playtest has happened.
