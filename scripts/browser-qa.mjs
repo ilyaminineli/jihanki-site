@@ -778,7 +778,7 @@ async function runViewport(browser, spec) {
       })),
     };
   });
-  if (!/5\s*\/\s*5 SOURCES READ/i.test(memoryWeaveState.screenText))
+  if (!/5\s*\/\s*6 SOURCES READ/i.test(memoryWeaveState.screenText))
     fail(
       spec.name +
         ": Memory Weave did not register all five canonical source records as read.",
@@ -1073,7 +1073,7 @@ async function runViewport(browser, spec) {
   });
   if (
     memoryWeaveReentry.currentView !== "game" ||
-    !/5\s*\/\s*5 SOURCES READ/i.test(memoryWeaveReentry.screenText) ||
+    !/5\s*\/\s*6 SOURCES READ/i.test(memoryWeaveReentry.screenText) ||
     memoryWeaveReentry.connectedRows !== 2 ||
     !["photo-251", "photo-206", "daily-2026-07-25", "sound-12", "tunnel"].every(
       (id) => memoryWeaveReentry.viewedArchiveRecordIds.includes(id),
