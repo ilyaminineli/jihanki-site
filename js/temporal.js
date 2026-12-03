@@ -1,34 +1,19 @@
-/* Chronology index. */
+/* Archive chronology index. Dates are shown only at their recorded precision. */
 (function () {
   "use strict";
 
   const MONTHS = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
   ];
   const IMAGE_EXT = /\.(?:jpe?g|png|webp|gif|svg)$/i;
 
   function escapeHtml(value) {
     return String(value == null ? "" : value).replace(
       /[&<>"']/g,
-      (char) =>
-        ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;",
-        })[char],
+      (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      })[char],
     );
   }
 
@@ -44,8 +29,7 @@
       candidate.split("/").includes("..") ||
       /^[a-z][a-z0-9+.-]*:/i.test(candidate) ||
       candidate.startsWith("//")
-    )
-      return "";
+    ) return "";
     return encodeURI(candidate).replace(/#/g, "%23").replace(/\?/g, "%3F");
   }
 
@@ -60,17 +44,14 @@
     }
     match = raw.match(/^(\d{4})-(\d{2})$/);
     if (match) {
-      const year = Number(match[1]),
-        month = Number(match[2]);
+      const year = Number(match[1]), month = Number(match[2]);
       return year >= 1 && month >= 1 && month <= 12
         ? { year, month, day: 0, precision: "month", raw }
         : null;
     }
     match = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
     if (!match) return null;
-    const year = Number(match[1]),
-      month = Number(match[2]),
-      day = Number(match[3]);
+    const year = Number(match[1]), month = Number(match[2]), day = Number(match[3]);
     const check = new Date(0);
     check.setUTCHours(0, 0, 0, 0);
     check.setUTCFullYear(year, month - 1, day);
@@ -78,84 +59,35 @@
       check.getUTCFullYear() !== year ||
       check.getUTCMonth() !== month - 1 ||
       check.getUTCDate() !== day
-    )
-      return null;
+    ) return null;
     return { year, month, day, precision: "day", raw };
   }
 
   function dateLabel(parsed) {
-    if (!parsed) return "DATE NOT PARSED";
-    if (parsed.precision === "year") return parsed.year;
-    if (parsed.precision === "month")
-      return MONTHS[parsed.month - 1] + " " + parsed.year;
+    if (!parsed) return "DATE NOT RECORDED";
+    if (parsed.precision === "year") return String(parsed.year);
+    if (parsed.precision === "month") return MONTHS[parsed.month - 1] + " " + parsed.year;
     const date = new Date(0);
     date.setUTCHours(0, 0, 0, 0);
     date.setUTCFullYear(parsed.year, parsed.month - 1, parsed.day);
     return new Intl.DateTimeFormat("en-GB", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-      timeZone: "UTC",
+      day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
     }).format(date);
-  }
-
-  function localMoment(now) {
-    const hour = now.getHours();
-    let phase = "NIGHT";
-    if (hour >= 5 && hour <= 7) phase = "DAWN";
-    else if (hour >= 8 && hour <= 11) phase = "MORNING";
-    else if (hour >= 12 && hour <= 16) phase = "AFTERNOON";
-    else if (hour >= 17 && hour <= 20) phase = "EVENING";
-    return {
-      phase,
-      date: new Intl.DateTimeFormat("en-GB", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      }).format(now),
-      time: new Intl.DateTimeFormat("en-GB", {
-        hour: "2-digit",
-        minute: "2-digit",
-        hourCycle: "h23",
-      }).format(now),
-      hour,
-      dayKey:
-        now.getFullYear() +
-        "-" +
-        String(now.getMonth() + 1).padStart(2, "0") +
-        "-" +
-        String(now.getDate()).padStart(2, "0"),
-    };
-  }
-
-  function hash(value) {
-    let result = 2166136261;
-    for (let index = 0; index < value.length; index++) {
-      result ^= value.charCodeAt(index);
-      result = Math.imul(result, 16777619);
-    }
-    return result >>> 0;
   }
 
   function catalogue() {
     return Array.isArray(window.JIHANKI_ARCHIVE)
-      ? window.JIHANKI_ARCHIVE.filter(
-          (item) => item && typeof item.id === "string" && item.id,
-        )
+      ? window.JIHANKI_ARCHIVE.filter((item) => item && typeof item.id === "string" && item.id)
       : [];
   }
 
   function ordered(items) {
     return items.slice().sort((a, b) => {
-      const pa = parseDate(a.date),
-        pb = parseDate(b.date);
+      const pa = parseDate(a.date), pb = parseDate(b.date);
       if (pa && pb) {
-        const ka = pa.year * 10000 + pa.month * 100 + pa.day,
-          kb = pb.year * 10000 + pb.month * 100 + pb.day;
-        return (
-          kb - ka || String(a.title || "").localeCompare(String(b.title || ""))
-        );
+        const ka = pa.year * 10000 + pa.month * 100 + pa.day;
+        const kb = pb.year * 10000 + pb.month * 100 + pb.day;
+        return kb - ka || String(a.title || "").localeCompare(String(b.title || ""));
       }
       if (pa) return -1;
       if (pb) return 1;
@@ -163,13 +95,13 @@
     });
   }
 
-  function recordButton(item, index) {
+  function recordButton(item) {
     const parsed = parseDate(item.date);
     const recordedDate = parsed
       ? dateLabel(parsed)
       : item.date
         ? "Date as recorded: " + String(item.date)
-        : "Undated";
+        : "Date not recorded";
     const category = String(
       item.machineCategory || item.category || item.type || "Archive",
     ).replace(/[-_]/g, " ");
@@ -178,16 +110,14 @@
       ? '<span class="temporal-record-media"><img src="' +
         escapeHtml(source) +
         '" alt="" loading="lazy" decoding="async"><span class="artifact-media-status temporal-image-status" role="status" aria-live="polite"></span></span>'
-      : '<span class="temporal-record-media temporal-record-placeholder" aria-hidden="true"><span>JHK</span><small>' +
-        escapeHtml(
-          String(index == null ? item.id : String(index + 1).padStart(2, "0")),
-        ) +
-        "</small></span>";
+      : "";
     return (
       '<button class="temporal-record' +
-      (source ? " temporal-record--image" : "") +
+      (source ? " temporal-record--image" : " temporal-record--text") +
       '" type="button" data-temporal-open="' +
       escapeHtml(item.id) +
+      '" data-temporal-date="' +
+      escapeHtml(item.date || "") +
       '" aria-label="Open ' +
       escapeHtml(item.title || "Untitled") +
       ", " +
@@ -196,23 +126,91 @@
       media +
       '<span class="temporal-record-copy"><span class="temporal-record-date">' +
       escapeHtml(recordedDate) +
-      "</span>" +
-      "<strong>" +
+      "</span><strong>" +
       escapeHtml(item.title || "UNTITLED") +
-      "</strong>" +
-      "<small>" +
+      "</strong><small>" +
       escapeHtml(category) +
-      (item.author
-        ? " / " + escapeHtml(String(item.author).toUpperCase())
-        : "") +
+      (item.author ? " / " + escapeHtml(String(item.author).toUpperCase()) : "") +
       "</small></span></button>"
+    );
+  }
+
+  function precisionCounts(entries) {
+    return entries.reduce((counts, entry) => {
+      const parsed = parseDate(entry.date);
+      if (!parsed) counts.undated += 1;
+      else if (parsed.precision === "day") counts.day += 1;
+      else if (parsed.precision === "month") counts.month += 1;
+      else counts.year += 1;
+      return counts;
+    }, { day: 0, month: 0, year: 0, undated: 0 });
+  }
+
+  function renderYear(year, entries, latestYear) {
+    const preciseEntries = entries.filter((entry) => entry.parsed.precision !== "year");
+    const yearOnlyEntries = ordered(
+      entries.filter((entry) => entry.parsed.precision === "year").map((entry) => entry.item),
+    );
+    const buckets = new Map();
+    preciseEntries.forEach((entry) => {
+      const key = String(entry.parsed.month).padStart(2, "0");
+      if (!buckets.has(key)) buckets.set(key, []);
+      buckets.get(key).push(entry);
+    });
+
+    let records = "";
+    const months = [...buckets.keys()].sort((a, b) => Number(b) - Number(a));
+    months.forEach((key) => {
+      const monthEntries = buckets.get(key).sort((a, b) =>
+        b.parsed.day - a.parsed.day ||
+        String(a.item.title || "").localeCompare(String(b.item.title || "")),
+      );
+      const label = MONTHS[Number(key) - 1];
+      records +=
+        '<section class="temporal-month"><header class="temporal-month-header"><h3>' +
+        label +
+        '</h3><small>' +
+        monthEntries.length +
+        (monthEntries.length === 1 ? " record" : " records") +
+        "</small></header>" +
+        '<div class="temporal-contact-sheet">' +
+        monthEntries.map((entry) => recordButton(entry.item)).join("") +
+        "</div></section>";
+    });
+
+    if (yearOnlyEntries.length) {
+      records +=
+        '<section class="temporal-month temporal-year-only"><header class="temporal-month-header"><h3>Year known / sequence unknown</h3><small>' +
+        yearOnlyEntries.length +
+        (yearOnlyEntries.length === 1 ? " record" : " records") +
+        "</small></header>" +
+        '<p class="temporal-year-only-note">The archive records the year only. These items are grouped here without implying an order within the year.</p>' +
+        '<div class="temporal-contact-sheet">' +
+        yearOnlyEntries.map((item) => recordButton(item)).join("") +
+        "</div></section>";
+    }
+
+    return (
+      '<details class="temporal-year" ' +
+      (year === latestYear ? "open" : "") +
+      "><summary>" +
+      '<span class="temporal-year-number">' +
+      year +
+      '</span><span class="temporal-year-meta"><strong>' +
+      entries.length +
+      (entries.length === 1 ? " record</strong><small>Open year</small>" : " records</strong><small>Open year</small>") +
+      "</span></summary>" +
+      '<div class="temporal-year-body"><div class="temporal-year-stamp" aria-hidden="true">' +
+      String(year).slice(-2) +
+      '</div><div class="temporal-year-months">' +
+      (records || '<p class="temporal-empty">No records at this date precision.</p>') +
+      "</div></div></details>"
     );
   }
 
   function render() {
     const all = catalogue();
-    const dated = [],
-      unplaced = [];
+    const dated = [], unplaced = [];
     all.forEach((item) => {
       const parsed = parseDate(item.date);
       if (parsed) dated.push({ item, parsed });
@@ -226,166 +224,62 @@
     });
     const yearNumbers = [...years.keys()].sort((a, b) => b - a);
     const latestYear = yearNumbers[0] || null;
-    const lowestYear = yearNumbers.length
-      ? yearNumbers[yearNumbers.length - 1]
-      : null;
-    const now = localMoment(new Date());
-    const phaseLabel = now.phase.charAt(0) + now.phase.slice(1).toLowerCase();
-    const dayPool = ordered(all);
-    const companion = dayPool.length
-      ? dayPool[
-          hash(
-            now.dayKey +
-              ":" +
-              now.hour +
-              ":" +
-              now.phase +
-              ":" +
-              dayPool.length,
-          ) % dayPool.length
-        ]
-      : null;
+    const counts = precisionCounts(all);
     const imageCount = all.filter((item) => !!localAsset(item)).length;
-    const dateOrder = dated
-      .map((entry) => entry.parsed)
-      .sort(
-        (a, b) =>
-          a.year * 10000 +
-          a.month * 100 +
-          a.day -
-          (b.year * 10000 + b.month * 100 + b.day),
-      );
-    const firstDate = dateOrder.length ? dateLabel(dateOrder[0]) : null;
-    const lastDate = dateOrder.length
-      ? dateLabel(dateOrder[dateOrder.length - 1])
-      : null;
+    const yearSpan = yearNumbers.length
+      ? yearNumbers.length === 1
+        ? String(yearNumbers[0])
+        : yearNumbers[yearNumbers.length - 1] + "–" + yearNumbers[0]
+      : "No dated records";
 
-    let chronology = "";
-    if (!dated.length) {
-      chronology = '<p class="temporal-empty">No dated records yet.</p>';
-    } else {
-      for (let year = latestYear; year >= lowestYear; year--) {
-        const entries = years.get(year) || [];
-        if (!entries.length) {
-          chronology +=
-            '<div class="temporal-gap"><strong>' +
-            year +
-            "</strong><span>No dated records for this year</span></div>";
-          continue;
-        }
-        const buckets = new Map();
-        entries.forEach((entry) => {
-          const key = entry.parsed.month
-            ? String(entry.parsed.month).padStart(2, "0")
-            : "00";
-          if (!buckets.has(key)) buckets.set(key, []);
-          buckets.get(key).push(entry);
-        });
-        const months = [...buckets.keys()].sort(
-          (a, b) => Number(b) - Number(a),
-        );
-        let records = "";
-        months.forEach((key) => {
-          const monthEntries = buckets.get(key).sort((a, b) => {
-            const ka = a.parsed.day || 0,
-              kb = b.parsed.day || 0;
-            return (
-              kb - ka ||
-              String(a.item.title || "").localeCompare(
-                String(b.item.title || ""),
-              )
-            );
-          });
-          const label = key === "00" ? "Year only" : MONTHS[Number(key) - 1];
-          records +=
-            '<section class="temporal-month"><header class="temporal-month-header"><h3>' +
-            label +
-            "</h3><small>" +
-            monthEntries.length +
-            (monthEntries.length === 1 ? " record" : " records") +
-            "</small></header>" +
-            '<div class="temporal-contact-sheet">' +
-            monthEntries
-              .map((entry, index) => recordButton(entry.item, index))
-              .join("") +
-            "</div></section>";
-        });
-        chronology +=
-          '<details class="temporal-year" ' +
-          (year === latestYear ? "open" : "") +
-          "><summary>" +
-          '<span class="temporal-year-number">' +
-          year +
-          '</span><span class="temporal-year-meta"><strong>' +
-          entries.length +
-          (entries.length === 1
-            ? " record</strong><small>Open year</small>"
-            : " records</strong><small>Open year</small>") +
-          "</span></summary>" +
-          '<div class="temporal-year-body"><div class="temporal-year-stamp" aria-hidden="true">' +
-          String(year).slice(-2) +
-          "</div>" +
-          '<div class="temporal-year-months">' +
-          records +
-          "</div></div></details>";
-      }
-    }
+    const chronology = yearNumbers.length
+      ? yearNumbers.map((year) => renderYear(year, years.get(year), latestYear)).join("")
+      : '<p class="temporal-empty">No dated records yet.</p>';
 
-    const companionMarkup = companion
-      ? '<section class="temporal-echo"><div class="temporal-section-label"><span>Selected now</span><strong>' +
-        escapeHtml(now.time) +
-        "</strong></div>" +
-        recordButton(companion) +
-        "<p>Selected for now, not as a recording date.</p></section>"
-      : '<p class="temporal-empty">No records to feature.</p>';
-    const range =
-      firstDate && lastDate
-        ? firstDate + " to " + lastDate
-        : "No dated records";
     const unplacedMarkup = unplaced.length
-      ? '<details class="temporal-unplaced"><summary><span>Undated records</span><small>' +
+      ? '<details class="temporal-unplaced"><summary><span>Date not recorded</span><small>' +
         unplaced.length +
         "</small></summary>" +
         '<div class="temporal-contact-sheet">' +
-        ordered(unplaced)
-          .map((item, index) => recordButton(item, index))
-          .join("") +
+        ordered(unplaced).map((item) => recordButton(item)).join("") +
         "</div></details>"
       : "";
 
     return (
-      '<section class="temporal-archive">' +
+      '<section class="temporal-archive" aria-label="Archive timeline">' +
       '<nav class="temporal-nav" aria-label="Chronology tools">' +
       '<button type="button" data-temporal-map>Map</button>' +
       '<button type="button" data-temporal-random>Random record</button>' +
-      '<button type="button" data-temporal-scroll>Timeline</button>' +
+      '<button type="button" data-temporal-scroll>Jump to dates</button>' +
       "</nav>" +
       '<div class="temporal-lead-grid">' +
-      '<section class="temporal-now"><span class="temporal-section-label">Local time</span>' +
-      "<strong>" +
-      escapeHtml(phaseLabel) +
+      '<section class="temporal-now"><span class="temporal-section-label">ARCHIVE YEARS</span><strong>' +
+      escapeHtml(yearSpan) +
       "</strong><p>" +
-      escapeHtml(now.date) +
-      " / " +
-      escapeHtml(now.time) +
-      "</p></section>" +
-      '<div class="temporal-locality"><span>Catalogue</span><strong>' +
+      counts.day +
+      " day-level dates / " +
+      counts.month +
+      " month-level dates</p></section>" +
+      '<div class="temporal-locality"><span>CATALOGUE</span><strong>' +
       all.length +
-      " records</strong>" +
-      "<small>" +
-      escapeHtml(range) +
-      "</small></div></div>" +
-      '<p class="temporal-purpose">Browse by original date. Undated records remain separate.</p>' +
-      companionMarkup +
+      " records</strong><small>" +
+      counts.year +
+      " year-only / " +
+      counts.undated +
+      " undated</small></div></div>" +
+      '<p class="temporal-purpose">Dated records are grouped newest to oldest where the recorded precision allows. Year-only records are kept in a separate group because their order within that year is not documented. Records without a usable date remain separate.</p>' +
       '<div class="temporal-summary"><span>' +
+      counts.day +
+      " day-level</span><span>" +
+      counts.month +
+      " month-level</span><span>" +
+      counts.year +
+      " year-only</span><span>" +
+      counts.undated +
+      " no date</span><span>" +
       imageCount +
-      " image sources</span><span>" +
-      dated.length +
-      " dated</span>" +
-      "<span>" +
-      unplaced.length +
-      " undated</span></div>" +
-      '<div id="temporal-timeline" class="temporal-timeline-heading"><strong>Timeline</strong><small>Newest first</small></div>' +
+      " image sources</span></div>" +
+      '<div id="temporal-timeline" class="temporal-timeline-heading"><strong>Dated records</strong><small>Newest first where dates allow</small></div>' +
       chronology +
       unplacedMarkup +
       "</section>"
@@ -396,20 +290,15 @@
     render,
     parseDate,
     stats() {
-      const all = catalogue(),
-        dated = all.filter((item) => parseDate(item.date));
+      const all = catalogue();
       return {
         total: all.length,
-        dated: dated.length,
-        unplaced: all.length - dated.length,
+        ...precisionCounts(all),
         images: all.filter((item) => !!localAsset(item)).length,
         years: [
-          ...new Set(dated.map((item) => parseDate(item.date).year)),
+          ...new Set(all.map((item) => parseDate(item.date)?.year).filter(Boolean)),
         ].sort((a, b) => a - b),
       };
-    },
-    localPhase() {
-      return localMoment(new Date()).phase;
     },
   };
 })();

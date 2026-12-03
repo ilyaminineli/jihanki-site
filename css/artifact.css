@@ -453,3 +453,62 @@
 }
 
 
+
+
+/* Wide-view metadata is reading content too; do not leave technical labels at 7–9px. */
+#artifact .artifact-window.artifact-window--wide #artifact-content .artifact-meta {
+  font-size: 13px;
+  line-height: 1.65;
+}
+#artifact .artifact-window.artifact-window--wide #artifact-content .media-record-kicker,
+#artifact .artifact-window.artifact-window--wide #artifact-content .media-record-description-label,
+#artifact .artifact-window.artifact-window--wide #artifact-content .media-record-credits-label {
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+}
+#artifact .artifact-window.artifact-window--wide #artifact-content .media-record-description p {
+  font-size: 17px;
+  line-height: 1.75;
+}
+#artifact .artifact-window.artifact-window--wide #artifact-content .media-record-voices {
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+}
+#artifact .artifact-window.artifact-window--wide #artifact-content .media-record-credit dt {
+  font-size: 12px;
+  line-height: 1.6;
+}
+#artifact .artifact-window.artifact-window--wide #artifact-content .media-record-credit dd {
+  font-size: 14px;
+  line-height: 1.65;
+}
+#artifact .artifact-window.artifact-window--wide #artifact-content .media-record-meta {
+  font-size: 12px;
+  line-height: 1.55;
+}
+#artifact .artifact-window.artifact-window--wide #artifact-content .media-record-meta small {
+  font-size: 10px;
+}
+#artifact .artifact-window.artifact-window--wide #artifact-content .media-record-meta b {
+  font-size: 13px;
+}
+#artifact .artifact-window.artifact-window--wide #artifact-content .media-record-time {
+  font-size: 14px;
+  gap: 7px;
+}
+#artifact .artifact-window.artifact-window--wide #artifact-content .media-load-status,
+#artifact .artifact-window.artifact-window--wide #artifact-content .media-load-status button {
+  font-size: 12px;
+  line-height: 1.5;
+}
+#artifact .artifact-window.artifact-window--wide #artifact-content .media-record-control {
+  width: 36px;
+  min-width: 36px;
+  height: 34px;
+}
+#artifact .artifact-window.artifact-window--wide #artifact-content .media-record-control svg {
+  width: 17px;
+  height: 17px;
+}

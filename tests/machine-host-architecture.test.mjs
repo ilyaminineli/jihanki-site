@@ -569,6 +569,8 @@ test("the existing artifact window provides readable long-form content and optio
   const html = await readProjectFile("index.html");
   const machine = await readProjectFile("js/machine.js");
   const artifactStyles = await readProjectFile("css/artifact.css");
+  const chronologyStyles = await readProjectFile("css/chronology.css");
+  const relationStyles = await readProjectFile("css/memory-map.css");
   const gameDialogStyles = await readProjectFile("css/game-dialog.css");
 
   assert.match(
@@ -598,17 +600,26 @@ test("the existing artifact window provides readable long-form content and optio
     "the control must toggle the existing machine window, not create another overlay",
   );
   assert.ok(
-    machine.includes('artifact.querySelector?.(".artifact-window")'),
-    "closing the machine window must reset wide mode through its own DOM surface",
+    machine.includes('const ARTIFACT_WIDTH_MODE_KEY = "jihanki.artifact-width-mode.v1"'),
+    "wide mode must use a namespaced session preference",
   );
   assert.ok(
-    machine.includes('wideWindow?.classList.remove("artifact-window--wide")'),
+    machine.includes("function readArtifactWidePreference()") &&
+      machine.includes("window.sessionStorage?.getItem(ARTIFACT_WIDTH_MODE_KEY)"),
+    "the selected width must be restored from the current tab session",
   );
   assert.ok(
-    machine.includes('widthToggle.setAttribute("aria-pressed", "false")'),
-    "close must restore the toggle's accessible state",
+    machine.includes("window.sessionStorage?.setItem(") &&
+      machine.includes('artifactWidePreference ? "wide" : "standard"'),
+    "an explicit width choice must be retained for the current tab session",
   );
-
+  const closeStart = machine.indexOf("function closeArtifact(");
+  const closeEnd = machine.indexOf("function bindImageFallback", closeStart);
+  assert.doesNotMatch(
+    machine.slice(closeStart, closeEnd),
+    /artifact-window--wide|artifact-width-toggle/,
+    "closing one record must not reset the selected width",
+  );
   assert.ok(
     artifactStyles.includes("width: min(720px, calc(100vw - 24px))"),
     "the existing standard machine-window width remains the default",
@@ -616,6 +627,22 @@ test("the existing artifact window provides readable long-form content and optio
   assert.ok(
     artifactStyles.includes("width: min(1600px, calc(100vw - 64px))"),
     "desktop wide mode must use the existing artifact window at near-full viewport width",
+  );
+  assert.ok(
+    artifactStyles.includes(".media-record-kicker") &&
+      artifactStyles.includes(".media-record-credit dd") &&
+      artifactStyles.includes(".media-record-meta small"),
+    "wide view must enlarge technical media labels, credits, duration and format metadata",
+  );
+  assert.ok(
+    chronologyStyles.includes(".temporal-record-date") &&
+      chronologyStyles.includes("font-size: 11px") &&
+      chronologyStyles.includes(".temporal-record-copy small"),
+    "wide chronology metadata must be readable rather than retaining 7px labels",
+  );
+  assert.ok(
+    relationStyles.includes(".relation-card--text-only"),
+    "related records without image media must use text-first cards instead of fake image tiles",
   );
   assert.ok(
     /#artifact-content \.game-dialog-panel\s*\{\s*font-size:\s*15px;\s*line-height:\s*1\.75;/.test(gameDialogStyles),

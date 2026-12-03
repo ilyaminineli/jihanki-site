@@ -244,6 +244,58 @@ async function runViewport(browser, spec) {
     animations: "disabled",
   });
 
+  let artifactWidthAudit = { tested: false, reason: "desktop-only width control" };
+  if (!spec.mobile) {
+    await activate(page.locator("#sound"));
+    await page.waitForFunction(
+      () => window.JIHANKI_MACHINE?.getState?.().activeCategory === "sound",
+      null,
+      { timeout: 5000 },
+    );
+    const firstSoundRecord = page.locator('[data-archive-id="eli-fx-garagara-and-voice"]');
+    await firstSoundRecord.waitFor({ state: "visible", timeout: 10000 });
+    await activate(firstSoundRecord);
+    const widthToggle = page.locator("#artifact-width-toggle");
+    await widthToggle.waitFor({ state: "visible", timeout: 5000 });
+    await activate(widthToggle);
+    await page.locator("#artifact .artifact-window--wide").waitFor({ state: "visible", timeout: 5000 });
+    const afterSelection = await page.evaluate(() => ({
+      pressed: document.getElementById("artifact-width-toggle")?.getAttribute("aria-pressed"),
+      stored: sessionStorage.getItem("jihanki.artifact-width-mode.v1"),
+    }));
+    if (afterSelection.pressed !== "true" || afterSelection.stored !== "wide")
+      fail(spec.name + ": selecting wide view did not save the tab-session preference.");
+    await activate(page.locator("#artifact-close"));
+    await page.waitForFunction(
+      () => !document.getElementById("artifact")?.classList.contains("open"),
+      null,
+      { timeout: 5000 },
+    );
+
+    const secondSoundRecord = page.locator('[data-archive-id="eli-fx-open-can"]');
+    await secondSoundRecord.waitFor({ state: "visible", timeout: 10000 });
+    await activate(secondSoundRecord);
+    const reopenedWidth = await page.evaluate(() => ({
+      wide: document.querySelector("#artifact .artifact-window")?.classList.contains("artifact-window--wide"),
+      pressed: document.getElementById("artifact-width-toggle")?.getAttribute("aria-pressed"),
+      stored: sessionStorage.getItem("jihanki.artifact-width-mode.v1"),
+    }));
+    if (!reopenedWidth.wide || reopenedWidth.pressed !== "true" || reopenedWidth.stored !== "wide")
+      fail(spec.name + ": wide view was lost when another archive record was opened.");
+    await activate(page.locator("#artifact-width-toggle"));
+    const standardStored = await page.evaluate(() =>
+      sessionStorage.getItem("jihanki.artifact-width-mode.v1"),
+    );
+    if (standardStored !== "standard")
+      fail(spec.name + ": explicitly returning to standard width was not saved.");
+    await activate(page.locator("#artifact-close"));
+    artifactWidthAudit = {
+      tested: true,
+      retainedAcrossRecords: true,
+      resetByExplicitChoice: true,
+    };
+  }
+
   // Exercise the actual photo slot and the physical HOME control.
   await activate(page.locator("#photo"));
   await page.waitForFunction(
@@ -639,6 +691,41 @@ async function runViewport(browser, spec) {
     { timeout: 5000 },
   );
 
+  await activate(page.locator('[data-home-action="temporal"]'));
+  await page.locator("#artifact .temporal-archive").waitFor({ state: "visible", timeout: 10000 });
+  const chronologyAudit = await page.evaluate(() => {
+    const root = document.querySelector("#artifact .temporal-archive");
+    const records = [...(root?.querySelectorAll(".temporal-record") || [])];
+    const dayDates = records
+      .map((button) => button.dataset.temporalDate || "")
+      .filter((value) => /^\d{4}-\d{2}-\d{2}$/.test(value));
+    return {
+      recordCards: records.length,
+      dayDates,
+      yearOnlyNote: Boolean(root?.querySelector(".temporal-year-only-note")),
+      fakeTiles: root?.querySelectorAll(".temporal-record-placeholder, .temporal-gap, .temporal-echo").length || 0,
+      stats: window.JIHANKI_TEMPORAL?.stats?.() || null,
+      purpose: root?.querySelector(".temporal-purpose")?.textContent || "",
+    };
+  });
+  if (!chronologyAudit.recordCards || !chronologyAudit.stats?.total)
+    fail(spec.name + ": archive timeline did not render the catalogue records.");
+  const sortedDayDates = chronologyAudit.dayDates.slice().sort((a, b) => b.localeCompare(a));
+  if (JSON.stringify(chronologyAudit.dayDates) !== JSON.stringify(sortedDayDates))
+    fail(spec.name + ": exact-date chronology records are not newest-first.");
+  if (chronologyAudit.fakeTiles)
+    fail(spec.name + ": chronology still contains empty-year or fake-thumbnail placeholders.");
+  if (chronologyAudit.stats?.year && !chronologyAudit.yearOnlyNote)
+    fail(spec.name + ": year-only records do not explain their unknown sequence.");
+  if (!/order within that year is not documented/i.test(chronologyAudit.purpose))
+    fail(spec.name + ": chronology does not explain the limits of year-only dates.");
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-archive-timeline.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await activate(page.locator("#artifact-close"));
+
   // Aokigahara standalone page: real image, section navigation and internal links.
   await page.goto(new URL("/projects/aokigahara/", baseUrl).toString(), {
     waitUntil: "domcontentloaded",
@@ -705,6 +792,8 @@ async function runViewport(browser, spec) {
     cabinetLinks,
     cabinetAxe,
     keyboardFocus,
+    artifactWidthAudit,
+    chronologyAudit,
     forecourt,
     forecourtMetrics,
     forecourtAxe,
