@@ -71,6 +71,7 @@ Record whether the participant:
 - finds a meaningful first interaction without a tutorial dump;
 - understands that the CRT has changed while the cabinet remains the same machine;
 - discovers the Forecourt-to-Return-Channel transition and can return;
+- understands the photo-02 contextual RETURN CHANNEL card, including that the photograph is documentary archive material while the invitation into the machine's Return Channel is fictional; notices the placement and label without being shown where to look;
 - finds and retrieves the paper object, and forms an expectation about why it matters;
 - notices a relationship between the three marks, the paper cuts and the written pipe pattern;
 - understands that the two Return Channel controls have different jobs, rather than treating them as redundant switches;
@@ -135,6 +136,8 @@ If they do not open the Notebook, record that as a discoverability observation. 
 ### E. Return, interruption and debrief
 
 Observe whether the participant can return to the ordinary machine context or to the investigation they intended to revisit. Do not confuse physical HOME with the in-world return to Forecourt or BACK TO TRACE after temporary archive browsing.
+
+Observe the Return Trace navigation at each transition without describing it first: the in-flow card at the top of an archive category; the contextual card immediately after source metadata in an archive record; and the Notebook-specific return after opening a source from a saved discovery. Record whether the participant understands which context will reopen, whether they can tell BACK TO TRACE from BACK TO FIELD NOTEBOOK and physical HOME, whether the copy makes temporary archive browsing clear, and whether the panel appears before or after the information they expect. Do not prompt them to use one of the cards; failure to notice or correctly interpret a return action is an observation, not a reason to coach them.
 
 After the exploration is complete, ask:
 

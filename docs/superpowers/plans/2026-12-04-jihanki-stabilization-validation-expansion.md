@@ -358,10 +358,50 @@ Confirm the target ref is game-design before every write. Check for newer commit
 - [ ] **Step 6: Run the full automated suite plus exact-head archive and desktop/mobile browser workflows.**
 - [ ] **Step 7: Record manual/device/audio/owner acceptance separately and commit the mechanic as its own bounded change.**
 
+## Task 11: Rework the contextual Return Trace UI
+
+**Status:** Implemented and exact-head browser-verified on `4a6ec9dcd1dc67728358e1988a24e72567d36967`. This is a focused user-requested follow-up to the original A → B → C plan; it does not mark JH-UI-001 accepted.
+
+**Files:**
+- Modify: `js/game/cabinet-host.mjs`, `css/crt-game.css`.
+- Modify tests: `scripts/browser-qa.mjs`, `tests/game-action-bank-handoff.test.mjs`.
+- Refresh generated output: `sw-shell.js`.
+
+**Interfaces and invariants:**
+- The cabinet `index.html` remains the only player-facing host.
+- The machine keeps ownership of canonical archive record rendering, generic transaction/collection actions and its existing `#artifact` window.
+- The game host adds contextual navigation panels at existing host integration boundaries. No second dialog, floating bottom return strip or generic artifact-action injection is permitted.
+- HOME remains the machine exit to ordinary JIHANKI home; BACK TO TRACE restores the saved in-machine scene; BACK TO FIELD NOTEBOOK restores the originating Notebook context.
+
+- [x] **Step 1: Specify the desired UI with failing browser and architecture assertions.**
+  - Require a dedicated photo-02 entry panel separate from `.artifact-actions`.
+  - Require the entry panel to explain the documentary photograph / fictional Return Channel distinction.
+  - Require the entry panel immediately after `.artifact-meta` and before `#artifact-body`.
+  - Require a separate in-flow archive-list return panel and reject the old floating `.crt-game-context-actions` strip.
+  - Require distinct archive-record and Notebook-specific return panels.
+  - Preserve the machine-owned `openItem` record markup order and generic actions.
+- [x] **Step 2: Implement the shared contextual panel in the existing cabinet host.**
+  - Add variants for `entry`, `archive-list-return`, `archive-return` and `notebook-return`.
+  - Insert the photo-02 and archive-record panels after source metadata; place the category return panel before archive rows.
+  - Preserve current scene context and explicit return target in panel copy; use native buttons and accessible names.
+- [x] **Step 3: Apply dedicated CRT/artifact styling.**
+  - Use the existing monochrome palette, fit the CRT's narrower viewport, keep controls usable on mobile, provide focus-visible treatment and reduced-motion handling.
+- [x] **Step 4: Refresh the generated offline shell fingerprint.**
+  - The archive workflow regenerates `sw-shell.js` and confirms no diff before `--check`.
+- [x] **Step 5: Verify exact-head tests and browser routes.**
+  - QA baseline `47219299341`: 139/139, 0 failed/skipped/TODO.
+  - Archive/Browser `47219299410`: 14/14 game-core; 361 archive records/relationships/paths; 69 dependency shell; interface validation; 341 media assets.
+  - Chromium: desktop 1440 × 960 and mobile/touch 390 × 844; two viewports, zero reported errors and warnings.
+  - Browser artifact: [jihanki-browser-qa-1850](https://github.com/ilyaminineli/jihanki-site/actions/runs/47219299410/artifacts/15781530840).
+- [x] **Step 6: Preserve the remaining acceptance boundary.**
+  - Implementation and automated/browser evidence are complete. Uncoached first-discovery, owner visual review, physical-device touch/readability, real assistive technology and owner acceptance remain open.
+  - JH-UI-001 C1–C4 remain `IN_PROGRESS`, C5 remains `BLOCKED`; no item is closed by this change or CI alone.
+
 ## Completion Definition
 
 - Milestone A is complete only when Tasks 1–5 pass their exact acceptance gates.
 - Milestone B is complete only when an actual uncoached evaluation exists, the resulting scope is owner-reviewed, approved improvements are implemented and validated, and relevant human re-observation is recorded where needed.
 - Milestone C advances one mechanic at a time. Every mechanic has its own source-grounded design, explicit owner approval, implementation/tests and acceptance evidence.
+- The post-plan Return Trace UI follow-up is implemented and automated/browser-verified under Task 11; this does not close owner visual/device/assistive-technology acceptance or B1 human evaluation.
 - If a human session, owner decision, device or required evidence is unavailable, the relevant task remains honestly blocked. Automated evidence is never relabelled as human acceptance.
 - All changes remain on game-design. No merge, release or deployment is implied by completing a milestone.
