@@ -3,7 +3,7 @@
 **Purpose:** Canonical inventory of designed, implemented and visitor-accessible JIHANKI features.  
 **Owner:** Integration Coordinator. Specialists provide source/verification evidence in their own handoffs; they do not edit this registry.  
 **Audited runtime source:** 3bf9d7203d68b009e094d5cab5f69e799808533d  
-**Current documentation baseline:** e65a1dbc81e6a46e21290525cb6305136c39a63d (3 December reconciliation commit)  
+**Prior documentation reconciliation baseline:** e65a1dbc81e6a46e21290525cb6305136c39a63d (3 December reconciliation commit)  
 **Main at comparison:** 2c008acb2471800258e2e8f1457eee942d4ea558 (game-design was 202 ahead / 1 behind at the 3 December comparison)  
 **Canonical player-facing host:** index.html / original vending-machine cabinet  
 **Related owner correction:** JH-UI-001 — C1–C4 IN_PROGRESS; C5 BLOCKED. The original brief remains the item-level resolution ledger.
@@ -45,7 +45,7 @@ Memory Weave is a game scene, not an independent copy of the archive graph. It r
 
 ## Change control
 
-The latest source-only owner contribution before this documentation refresh is commit bb21e5158e33f28f83572d6c128c5c1b3d3e3379, which changes five sound/archive descriptions in data/archive.js; no visitor-facing game runtime changed.
+The runtime implementation baseline for this registry refresh is 3bf9d7203d68b009e094d5cab5f69e799808533d. The subsequent reconciliation commits changed documentation only; they did not change game runtime behaviour.
 
 1. Preserve stable Feature IDs; do not silently remove or renumber entries.
 2. Specialists refresh their own canonical handoffs and assigned implementation paths.
