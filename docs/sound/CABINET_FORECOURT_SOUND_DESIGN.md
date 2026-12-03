@@ -506,3 +506,12 @@ The completed QA run is for the preceding source/test SHA, not this Sound docume
 | `data/game/world.json` | `33f5cce100c68855f440498e1777a09f42d682d1` | Memory Weave route and interpretive caveat; read only |
 | `tests/soundscape-handoff.test.mjs` | `875a0eaf68305fa0cfe7ca013f9544fc83bb359c` | QA-owned Sound contract tests; read only |
 
+## 14. Post-Sound exact-source CI reconciliation — 3 December 2026
+
+The Sound clarification commit `99b6b391eb0acdbe8a705a91625637eae610f103` triggered new verification. Completed results on that exact source commit:
+
+- **QA baseline #489 / Actions ID `47123727767`:** **133 tests, 133 passed, 0 failed, 0 skipped, 0 TODO**. All four Sound-specific subtests passed: source/API mapping; shared audio APIs and profiles; machine mute stopping active one-shots and cancelling queued pickup sequences; exactly-once cue after an accepted flagged `operate`.
+- **Archive workflow #1783 / Actions ID `47123727759`:** game-core tests **14/14** and the diagnostic full regression suite **133/133** passed. The generated offline-shell check failed because the shell manifest reports application/runtime/media paths as missing; interface and archive/reference validation stages were skipped. Media-manifest validation passed and reported **341 assets**.
+- **Desktop/mobile Chromium job `144314301508`:** passed on the same workflow and source commit. The browser output reports **two viewports, zero page errors and zero warnings**. This is automated desktop/mobile emulation, not physical-device, screen-reader, audible-output or owner acceptance.
+
+The new evidence does not close Sound manual acceptance. Playback of `sound-12`, ambient suppression/recovery, the distinction between global machine mute and per-record mute, audible machine-cue balance/stop latency, and shared-mute persistence on a physical browser/device still require the owner's listening pass. The offline-shell failure is outside Sound-owned files.
