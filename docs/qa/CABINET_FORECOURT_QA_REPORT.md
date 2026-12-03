@@ -19,12 +19,14 @@
 ## Current exact-head verification — 3 December 2026
 
 ### Automated regression and integration
+
 - Full legacy regression diagnostic on exact HEAD 1c3afc5: **133 tests, 133 passed, 0 failed, 0 skipped, 0 TODO**.
 - Cabinet Forecourt game-core validation on exact HEAD: **14/14 passed**.
 - QA-owned selector-layout matcher accepts the existing multiline setAttribute call; no production selector behavior was changed.
 - scripts/browser-qa.mjs covers Memory Weave and the latest Web-owned CRT hotspot arrow-navigation behavior. No production runtime module, scene data, archive record, CSS, service-worker manifest or machine markup was changed by QA.
 
 ### Integrated desktop/mobile Chromium
+
 - Chromium job 144320752198 in workflow #47125530253: **PASS** on exact HEAD 1c3afc5.
 - Desktop viewport: **1440 × 960**. Mobile/touch emulation: **390 × 844**.
 - Browser artifact 15732740454 records two viewports, zero page errors and zero warnings.
@@ -43,7 +45,9 @@
 - The eight round action targets measured 36.38 × 34.92 CSS px at 1440 × 960 and 27.07 × 25.99 CSS px at 390 × 844 emulation. These are browser measurements, not physical-touch acceptance.
 
 ### Full archive/reference and generated-shell validation
+
 All steps passed in workflow #47125530253, archive job 144320751745:
+
 1. JavaScript syntax check.
 2. Public sitemap generation/check.
 3. SEO metadata and public route validation.
@@ -57,12 +61,14 @@ All steps passed in workflow #47125530253, archive job 144320751745:
 The previous generated offline-shell blocker was resolved by the Web-owned update that regenerated sw-shell.js and removed the manifest mismatch. QA did not edit the service-worker generator or generated shell. The full archive run now passes.
 
 ## Current task and owner-correction status
+
 - QA task scope: JH-QA-001 (exact-head regression and integrated browser/device QA) and JH-QA-003 (QA evidence/report/handoff refresh). JH-QA-002 remains accepted and was not changed.
 - Feature coverage: JH-FTR-020 Memory Weave; JH-FTR-021 evidence-gated archive connections; JH-FTR-022 source-linked Field Notebook discoveries; broader current game and machine regression.
 - Reviewed docs/implementation/owner-correction-briefs/README.md and the full applicable JH-UI-001 brief. C1–C4 remain IN_PROGRESS; C5 remains BLOCKED. No correction was marked SOLVED or DEFERRED. QA does not own the originating resolution ledger.
 - Reviewed the Game Designer's moderator-only docs/design/INVESTIGATION_COMPREHENSION_PLAYTEST.md. It is an uncoached participant protocol for Three Marks and Memory Weave; no participant session has yet been conducted.
 
 ## Remaining acceptance gates
+
 1. Conduct the moderator-led, uncoached evaluation of Three Marks and Memory Weave using the Game Designer's protocol. Record exact tested HEAD, participant familiarity, browser/device/input, viewport, spontaneous actions, verbatim explanations, observed friction and timing. Do not coach or show the moderator-only reference section.
 2. Complete physical-device checks; 390 × 844 is Chromium/touch emulation, not a physical handset.
 3. Complete actual screen-reader/assistive-technology and manual keyboard/focus/reading checks. Zero axe violations does not prove these.

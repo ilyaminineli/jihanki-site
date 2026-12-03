@@ -215,7 +215,6 @@ The machine owns the overlay lifecycle; the game engine remains unaware of DOM, 
 
 ## 7. Persistence and state ownership
 
-
 State validation also checks archive provenance on import: viewed IDs and Notebook source IDs must resolve to the world's canonical archive ID list; Notebook source IDs must be unique; and a confirmed authored connection is valid only when every configured endpoint is present in the viewed-record state. This prevents an imported save from bypassing the same endpoint-evidence gate used by the live action. Older version-1 saves without the optional confirmed-connection field remain compatible.
 
 The engine save is kept under its own keys:

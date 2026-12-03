@@ -103,9 +103,7 @@
       "runtimeFunction": "document.querySelectorAll('.product') click handler",
       "runtimeCondition": "Explicit activation of any of the eight original .product selectors in archive or game mode.",
       "api": "JIHANKI_AUDIO.sfx",
-      "args": [
-        "button"
-      ],
+      "args": ["button"],
       "policy": {
         "explicitActivationOnly": true,
         "neverOnHoverOrFocus": true,
@@ -123,16 +121,8 @@
       "runtimeFunction": "capture handler for #memory-button",
       "runtimeCondition": "JHANKI_GAME_ENGINE event type is object-collected with detail.objectId === 'obj-carbon-slip'; the active host calls eventSequence(['takeOff','pickupClose']) only after engine.performAction('pickup-tray') is accepted and the item was not already held.",
       "api": "JIHANKI_AUDIO.eventSequence",
-      "args": [
-        [
-          "takeOff",
-          "pickupClose"
-        ]
-      ],
-      "sourceArchiveIds": [
-        "jihanki-sfx-take-off",
-        "jihanki-sfx-pickup-close"
-      ],
+      "args": [["takeOff", "pickupClose"]],
+      "sourceArchiveIds": ["jihanki-sfx-take-off", "jihanki-sfx-pickup-close"],
       "architectureScope": "original-cabinet-game-mode",
       "policy": {
         "buttonCuePrecedesSequence": "JIHANKI_AUDIO.sfx('button') is emitted for the physical MEMORY / PICK UP activation.",
@@ -159,9 +149,7 @@
       "runtimeFunction": "acceptCoin(source)",
       "runtimeCondition": "applyTransition('INSERT_CREDIT').accepted === true; credit-limit and rejected insertions return without the cue.",
       "api": "JIHANKI_AUDIO.eventCue",
-      "args": [
-        "coinDrop"
-      ],
+      "args": ["coinDrop"],
       "sourceArchiveId": "jihanki-sfx-coin-drop",
       "policy": {
         "onlyAfterCanonicalMachineCreditAcceptance": true,
@@ -179,14 +167,8 @@
       "runtimeFunction": "purchase(item)",
       "runtimeCondition": "Canonical archive receipt is created, collection is updated and PURCHASE_COMPLETE is accepted.",
       "api": "JIHANKI_AUDIO.eventSequence",
-      "args": [
-        "ticket"
-      ],
-      "runtimeSequence": [
-        "ticket",
-        "takeOff",
-        "pickupClose"
-      ],
+      "args": ["ticket"],
+      "runtimeSequence": ["ticket", "takeOff", "pickupClose"],
       "sourceArchiveId": "jihanki-sfx-obtain-ticket",
       "policy": {
         "archiveTransactionOnly": true,
@@ -204,9 +186,7 @@
       "runtimeFunction": "exitGameModeFromHost(source)",
       "runtimeCondition": "JIHANKI_MACHINE.exitGameMode() returns accepted while game mode owns physical HOME or Escape.",
       "api": "JIHANKI_AUDIO.sfx",
-      "args": [
-        "home"
-      ],
+      "args": ["home"],
       "followUp": "JIHANKI_AUDIO.setState('idle')",
       "policy": {
         "oneCuePerAcceptedPhysicalHomeReturn": true,
@@ -225,9 +205,7 @@
       "runtimeFunction": "performHotspot(spotId)",
       "runtimeCondition": "JHANKI_GAME_ENGINE event type is machine-operated with detail.hotspotId === 'cooling-switch'; the active host calls JIHANKI_AUDIO.sfx('button') only after engine.performAction(spotId) is accepted and spot.action === 'operate' with a truthy spot.flagId.",
       "api": "JIHANKI_AUDIO.sfx",
-      "args": [
-        "button"
-      ],
+      "args": ["button"],
       "architectureScope": "original-cabinet-game-mode",
       "policy": {
         "oneCuePerAcceptedFlaggedOperation": true,
@@ -292,9 +270,7 @@
       {
         "trigger": "First document pointerdown in the original index.html application",
         "function": "js/audio.js document gesture handler",
-        "calls": [
-          "JIHANKI_AUDIO.start"
-        ],
+        "calls": ["JIHANKI_AUDIO.start"],
         "note": "This is the one shared loop activation path; no game start screen or navigation is involved."
       },
       {
@@ -373,10 +349,7 @@
         "trigger": "Physical HOME while game mode is active",
         "function": "js/game/cabinet-host.mjs exitGameModeFromHost(source)",
         "condition": "JIHANKI_MACHINE.exitGameMode() returns accepted.",
-        "calls": [
-          "JIHANKI_AUDIO.sfx(home)",
-          "JIHANKI_AUDIO.setState(idle)"
-        ],
+        "calls": ["JIHANKI_AUDIO.sfx(home)", "JIHANKI_AUDIO.setState(idle)"],
         "note": "The host delegates EXIT_GAME_MODE and normal-home rendering to the original machine. Rejected exits do not play the cue; the game save is preserved."
       },
       {
@@ -392,26 +365,20 @@
       {
         "trigger": "MEMORY / PICK UP in Return Channel, or after Carbon Slip is already held",
         "function": "js/game/cabinet-host.mjs capture handler",
-        "calls": [
-          "JIHANKI_AUDIO.sfx(button)"
-        ],
+        "calls": ["JIHANKI_AUDIO.sfx(button)"],
         "note": "Opens the game Pocket or announces already retrieved. No second pickup sequence."
       },
       {
         "trigger": "Successful archive dispense",
         "function": "js/machine.js purchase(item)",
         "condition": "Canonical archive receipt and collection writes succeed and PURCHASE_COMPLETE is accepted.",
-        "calls": [
-          "JIHANKI_AUDIO.eventSequence(ticket, takeOff, pickupClose)"
-        ],
+        "calls": ["JIHANKI_AUDIO.eventSequence(ticket, takeOff, pickupClose)"],
         "note": "This transaction remains separate from game inventory collection."
       },
       {
         "trigger": "Game scene or panel render",
         "function": "js/game/cabinet-host.mjs renderGame(panel)",
-        "calls": [
-          "JIHANKI_AUDIO.setState"
-        ],
+        "calls": ["JIHANKI_AUDIO.setState"],
         "note": "Forecourt=idle; Return Channel=service; Pocket/Notebook/Save-Status=collection. No loop restart or scene-entry sting."
       },
       {
@@ -425,19 +392,14 @@
       {
         "trigger": "Original HOME sound setting, maintenance ambient setting or M keyboard shortcut",
         "function": "js/machine.js and js/audio.js shared mute handlers",
-        "calls": [
-          "JIHANKI_AUDIO.toggleMute",
-          "JIHANKI_AUDIO.isMuted"
-        ],
+        "calls": ["JIHANKI_AUDIO.toggleMute", "JIHANKI_AUDIO.isMuted"],
         "note": "The single jihanki.audio.muted.v1 preference controls background ambience and machine cues/sequences across archive and game states. It does not mute or pause foreground archive media elements; those retain local, non-persistent player controls."
       },
       {
         "trigger": "Accepted flagged machine-operated game hotspot",
         "function": "js/game/cabinet-host.mjs performHotspot(spotId)",
         "condition": "engine.performAction(spotId) returns accepted and the authored hotspot has spot.action === 'operate' and a truthy spot.flagId.",
-        "calls": [
-          "JIHANKI_AUDIO.sfx(button)"
-        ],
+        "calls": ["JIHANKI_AUDIO.sfx(button)"],
         "note": "One direct call after the accepted action result; rejected, unflagged and non-operate hotspots remain silent. Engine subscription event payload is not used."
       }
     ],
@@ -474,10 +436,7 @@
   },
   "integrationEvents": {
     "status": "proposed-contract-align-with-systems-engineer-before-wiring",
-    "events": [
-      "game.machine.coin.accepted",
-      "game.receipt.issued"
-    ],
+    "events": ["game.machine.coin.accepted", "game.receipt.issued"],
     "note": "Legacy transaction-event compatibility metadata retained for the current QA handoff test. These proposed names are not emitted by the Systems engine and are not used by the active cue paths; the actual game action event types are machine-operated and object-collected."
   },
   "integrationRules": [
@@ -529,15 +488,8 @@
     "pickupControl": "#memory-button",
     "sharedSoundControl": "Existing HOME screen and maintenance ambient settings",
     "gameModePickupAction": "Route #memory-button to engine.performAction('pickup-tray') / the authored pickup-tray action. Update only the game-engine inventory.",
-    "gameModePickupSequence": [
-      "takeOff",
-      "pickupClose"
-    ],
-    "archiveModeDispenseSequence": [
-      "ticket",
-      "takeOff",
-      "pickupClose"
-    ],
+    "gameModePickupSequence": ["takeOff", "pickupClose"],
+    "archiveModeDispenseSequence": ["ticket", "takeOff", "pickupClose"],
     "acceptedArchiveCoinCue": "coinDrop",
     "gameModeCoinRule": "Do not treat the coin control as a quest shortcut or change archive credits for game progress. No coinDrop cue is assigned until the Designer defines an actual accepted game-mode coin operation.",
     "duplicatePrevention": "A selector/control press may already have played button through the original handler. Engine event listeners must suppress duplicate button feedback for that same activation. Game pickup and archive purchase are different state paths and must use their distinct sequences."
@@ -546,11 +498,7 @@
     "status": "engine-event-vocabulary-aligned; audio-dispatch-remains-host-owned",
     "api": "window.JIHANKI_GAME_ENGINE.create(configuration)",
     "subscription": "engine.subscribe((snapshot, event))",
-    "eventShape": [
-      "event.type",
-      "event.detail",
-      "event.events"
-    ],
+    "eventShape": ["event.type", "event.detail", "event.events"],
     "engineAudioOwnership": "The Systems engine is logic-only and does not play audio. The Web Developer's original cabinet host adapter owns all JIHANKI_AUDIO calls.",
     "events": [
       {

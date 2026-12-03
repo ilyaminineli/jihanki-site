@@ -2778,13 +2778,13 @@ const ARCHIVE = {
         locations: ["Lake Saiko", "Yamanashi"],
         related: ["daily-2026-08-02"],
         editorialSource: "docs/notes/photo_comments_record_129_en.md",
-        locationAttribution: "Lake Saiko; no more precise camera position assigned",
+        locationAttribution:
+          "Lake Saiko; no more precise camera position assigned",
       },
     },
     {
       id: "photo-180",
-      title:
-        "Nagahama Furusato Festival — fireworks over the lake",
+      title: "Nagahama Furusato Festival — fireworks over the lake",
       date: "2026-08-15",
       type: "image",
       category: "photo",
@@ -2797,7 +2797,8 @@ const ARCHIVE = {
         locations: ["Nagahama"],
         related: ["event-2026-08-15-nagahama-furusato-festival"],
         editorialSource: "docs/notes/photo_comments_record_129_en.md",
-        locationAttribution: "Nagahama; no more precise camera position assigned",
+        locationAttribution:
+          "Nagahama; no more precise camera position assigned",
       },
     },
     {

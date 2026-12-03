@@ -677,7 +677,6 @@ test("bounded notebook history uses unique IDs after its oldest entry rolls off"
   assert.equal(new Set(entries.map((entry) => entry.id)).size, 100);
 });
 
-
 test("canonical archive save validation rejects unknown evidence and Notebook provenance", async () => {
   const api = await loadApi();
   const world = JSON.parse(

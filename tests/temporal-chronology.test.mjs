@@ -114,7 +114,6 @@ test("date parsing rejects impossible calendar dates and retains partial precisi
   assert.equal(temporal.parseDate("2026").precision, "year");
 });
 
-
 test("minute-precision photo dates render capture times and sort newest-first within a day", () => {
   const timed = [
     {

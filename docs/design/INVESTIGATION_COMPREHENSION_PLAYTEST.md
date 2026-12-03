@@ -36,18 +36,18 @@ The target of approximately 5–10 minutes is an experience-design target, not a
 
 **Preflight record**
 
-| Field | Record |
-| --- | --- |
-| Date / session ID | |
-| Moderator | |
-| Participant familiarity with JIHANKI / archive | |
-| Browser and version | |
-| Device / input method | |
-| Viewport / zoom | |
-| Game save state | Fresh / existing / other |
-| Sound preference / output | |
-| Recording consent | Yes / No |
-| Build / branch HEAD actually tested | |
+| Field                                          | Record                   |
+| ---------------------------------------------- | ------------------------ |
+| Date / session ID                              |                          |
+| Moderator                                      |                          |
+| Participant familiarity with JIHANKI / archive |                          |
+| Browser and version                            |                          |
+| Device / input method                          |                          |
+| Viewport / zoom                                |                          |
+| Game save state                                | Fresh / existing / other |
+| Sound preference / output                      |                          |
+| Recording consent                              | Yes / No                 |
+| Build / branch HEAD actually tested            |                          |
 
 ## 3. Participant introduction
 
@@ -99,7 +99,6 @@ Once Memory Weave is entered, do not enumerate the five sources for the particip
 **Moderator observation about the current source counter:** the Memory Weave scene has five investigation endpoints, while the shared game-world archive register contains six canonical IDs: the Forecourt entry photograph `photo-02` plus those five Memory Weave endpoints. The CRT evidence-table summary uses the world-wide list. Once the entry record and all five thread endpoints have been opened, the overall progress can read `6 / 6 SOURCES READ`. This does **not** create a sixth Memory Weave connection endpoint; each authored connection still gates only on the five IDs listed in the moderator reference below. Do not explain the distinction to the participant in advance. Record whether they understand the global fraction, whether they mistake it for a sixth hidden Memory Weave record, and whether they can tell the difference between the game-wide source register and the thread's five endpoints. QA's latest browser assertion expects the global `6 / 6` count. Archive workflow #1778 / Actions run `47122508902` passed the desktop/mobile Chromium job on both configured viewports with zero reported errors or warnings; this is automated browser evidence only, not an unfamiliar-player or owner acceptance result.
 
 Do not equate an endpoint being opened with a participant having read or understood it. Record both the action and what the participant says the source contributed.
-
 
 ### C. Understanding the two connections
 
@@ -168,13 +167,13 @@ This is an authored fictional game mechanism, not historical machine engineering
 
 The five canonical endpoints are available through the existing archive viewer:
 
-| Source ID | Moderator reference | Contribution to the investigation |
-| --- | --- | --- |
-| photo-251 | Uno-Misaki portal photograph | The portal sign names 宇の岬トンネル (Uno-Misaki Tunnel). |
-| photo-206 | Illuminated tunnel interior photograph | The interior photograph is catalogued to the same named tunnel and visit. |
-| daily-2026-07-25 | 25 July 2026 diary | Describes the night visit, photographs and sound recording at the tunnel. |
-| sound-12 | Bicycle-bell recording | Identifies the bell rung during the Uno-Misaki visit. |
-| tunnel | TUNNEL audiovisual work | Links the later work to the field encounter and treats the tunnel as a space of recorded traces. |
+| Source ID        | Moderator reference                    | Contribution to the investigation                                                                |
+| ---------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| photo-251        | Uno-Misaki portal photograph           | The portal sign names 宇の岬トンネル (Uno-Misaki Tunnel).                                        |
+| photo-206        | Illuminated tunnel interior photograph | The interior photograph is catalogued to the same named tunnel and visit.                        |
+| daily-2026-07-25 | 25 July 2026 diary                     | Describes the night visit, photographs and sound recording at the tunnel.                        |
+| sound-12         | Bicycle-bell recording                 | Identifies the bell rung during the Uno-Misaki visit.                                            |
+| tunnel           | TUNNEL audiovisual work                | Links the later work to the field encounter and treats the tunnel as a space of recorded traces. |
 
 The two authored connections have different evidence status and must retain their different limits:
 
@@ -196,29 +195,29 @@ The game Field Notebook is separate from canonical Notes, archive Collection and
 
 For each important moment, record the event before interpreting it. Use the participant's own words where possible.
 
-| Time / phase | What the participant did | Exact words / hypothesis | Confidence | Prompted? | What remained unclear? |
-| --- | --- | --- | --- | --- | --- |
-| | | | Low / medium / high | No / yes | |
-| | | | Low / medium / high | No / yes | |
-| | | | Low / medium / high | No / yes | |
-| | | | Low / medium / high | No / yes | |
-| | | | Low / medium / high | No / yes | |
+| Time / phase | What the participant did | Exact words / hypothesis | Confidence          | Prompted? | What remained unclear? |
+| ------------ | ------------------------ | ------------------------ | ------------------- | --------- | ---------------------- |
+|              |                          |                          | Low / medium / high | No / yes  |                        |
+|              |                          |                          | Low / medium / high | No / yes  |                        |
+|              |                          |                          | Low / medium / high | No / yes  |                        |
+|              |                          |                          | Low / medium / high | No / yes  |                        |
+|              |                          |                          | Low / medium / high | No / yes  |                        |
 
 ### Comprehension summary
 
-| Question | Observed result | Evidence / participant wording |
-| --- | --- | --- |
-| Did the participant discover the trace entry without help? | Yes / No / Not reached | |
-| Did they infer that relay and cycle perform different jobs? | Yes / Partial / No / Not reached | |
-| Did they reason from the marks, cuts and written pulse/pause pattern? | Yes / Partial / No / Not reached | |
-| Did they recover from a non-completing mechanism result without coaching? | Yes / Partial / No / Not reached | |
-| Did they discover THREADS without help? | Yes / No / Not reached | |
-| Did they inspect and explain the relevant source material, not merely open it? | Yes / Partial / No / Not reached | |
-| Did they explain the documentary connection and preserve its limit? | Yes / Partial / No / Not reached | |
-| Did they explain the interpretive connection and preserve its limit? | Yes / Partial / No / Not reached | |
-| Did they understand what the Notebook stores and its separation from canonical Notes/receipts? | Yes / Partial / No / Not reached | |
-| Could they find the evidence they wanted to revisit? | Yes / Partial / No / Not reached | |
-| Did they understand which material was fictional, documentary or interpretive? | Yes / Partial / No / Not reached | |
+| Question                                                                                       | Observed result                  | Evidence / participant wording |
+| ---------------------------------------------------------------------------------------------- | -------------------------------- | ------------------------------ |
+| Did the participant discover the trace entry without help?                                     | Yes / No / Not reached           |                                |
+| Did they infer that relay and cycle perform different jobs?                                    | Yes / Partial / No / Not reached |                                |
+| Did they reason from the marks, cuts and written pulse/pause pattern?                          | Yes / Partial / No / Not reached |                                |
+| Did they recover from a non-completing mechanism result without coaching?                      | Yes / Partial / No / Not reached |                                |
+| Did they discover THREADS without help?                                                        | Yes / No / Not reached           |                                |
+| Did they inspect and explain the relevant source material, not merely open it?                 | Yes / Partial / No / Not reached |                                |
+| Did they explain the documentary connection and preserve its limit?                            | Yes / Partial / No / Not reached |                                |
+| Did they explain the interpretive connection and preserve its limit?                           | Yes / Partial / No / Not reached |                                |
+| Did they understand what the Notebook stores and its separation from canonical Notes/receipts? | Yes / Partial / No / Not reached |                                |
+| Could they find the evidence they wanted to revisit?                                           | Yes / Partial / No / Not reached |                                |
+| Did they understand which material was fictional, documentary or interpretive?                 | Yes / Partial / No / Not reached |                                |
 
 ### Friction record
 

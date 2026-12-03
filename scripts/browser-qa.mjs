@@ -353,14 +353,20 @@ async function runViewport(browser, spec) {
     state: "visible",
     timeout: 10000,
   });
-  await page.locator("#artifact-content .artifact-relations .relation-card").first().waitFor({
-    state: "visible",
-    timeout: 10000,
-  });
-  await page.locator("#artifact-content .artifact-locations .location-link").first().waitFor({
-    state: "visible",
-    timeout: 10000,
-  });
+  await page
+    .locator("#artifact-content .artifact-relations .relation-card")
+    .first()
+    .waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
+  await page
+    .locator("#artifact-content .artifact-locations .location-link")
+    .first()
+    .waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
   if (!spec.mobile) {
     await activate(page.locator("#artifact-width-toggle"));
     await page.locator("#artifact .artifact-window--wide").waitFor({
@@ -383,17 +389,19 @@ async function runViewport(browser, spec) {
           "#artifact-content .artifact-relations .relation-card:not(.relation-card--text-only)",
         ),
       ];
-      const geometry = cards.map((card) => {
-        const preview = card.querySelector(".relation-card-preview");
-        const copy = card.querySelector(".relation-copy");
-        if (!preview || !copy) return null;
-        const image = preview.getBoundingClientRect();
-        const text = copy.getBoundingClientRect();
-        return {
-          gap: Math.round((text.left - image.right) * 100) / 100,
-          previewWidth: Math.round(image.width * 100) / 100,
-        };
-      }).filter(Boolean);
+      const geometry = cards
+        .map((card) => {
+          const preview = card.querySelector(".relation-card-preview");
+          const copy = card.querySelector(".relation-copy");
+          if (!preview || !copy) return null;
+          const image = preview.getBoundingClientRect();
+          const text = copy.getBoundingClientRect();
+          return {
+            gap: Math.round((text.left - image.right) * 100) / 100,
+            previewWidth: Math.round(image.width * 100) / 100,
+          };
+        })
+        .filter(Boolean);
       const locationSection = document.querySelector(
         "#artifact-content .artifact-locations",
       );
@@ -408,14 +416,24 @@ async function runViewport(browser, spec) {
           ? parseFloat(getComputedStyle(locationButtons[0]).fontSize)
           : 0,
         locationMinHeight: locationButtons.length
-          ? Math.min(...locationButtons.map((button) => button.getBoundingClientRect().height))
+          ? Math.min(
+              ...locationButtons.map(
+                (button) => button.getBoundingClientRect().height,
+              ),
+            )
           : 0,
       };
     });
     if (!wideRelationMetrics.imageCards)
-      fail(spec.name + ": wide relation layout did not expose image-backed relation cards.");
+      fail(
+        spec.name +
+          ": wide relation layout did not expose image-backed relation cards.",
+      );
     if (wideRelationMetrics.geometry.some((item) => item.gap < 6))
-      fail(spec.name + ": relation-copy overlaps or crowds its thumbnail in wide mode.");
+      fail(
+        spec.name +
+          ": relation-copy overlaps or crowds its thumbnail in wide mode.",
+      );
     if (
       !wideRelationMetrics.locationCount ||
       wideRelationMetrics.locationFontSize < 11 ||
@@ -858,7 +876,9 @@ async function runViewport(browser, spec) {
   let memoryGateNotice = await page
     .locator("#screen-content .crt-game-notice")
     .innerText();
-  if (!/OPEN BOTH PHOTO \/ PORTAL AND PHOTO \/ INTERIOR/i.test(memoryGateNotice))
+  if (
+    !/OPEN BOTH PHOTO \/ PORTAL AND PHOTO \/ INTERIOR/i.test(memoryGateNotice)
+  )
     fail(
       spec.name +
         ": documentary connection did not explain its two unread endpoints.",
@@ -868,7 +888,9 @@ async function runViewport(browser, spec) {
   memoryGateNotice = await page
     .locator("#screen-content .crt-game-notice")
     .innerText();
-  if (!/OPEN BOTH PHOTO \/ PORTAL AND PHOTO \/ INTERIOR/i.test(memoryGateNotice))
+  if (
+    !/OPEN BOTH PHOTO \/ PORTAL AND PHOTO \/ INTERIOR/i.test(memoryGateNotice)
+  )
     fail(
       spec.name +
         ": documentary connection became available after only one endpoint was viewed.",
@@ -935,9 +957,7 @@ async function runViewport(browser, spec) {
     const screenText =
       document.getElementById("screen-content")?.innerText || "";
     const rows = [
-      ...document.querySelectorAll(
-        "#screen-content .crt-game-thread-row",
-      ),
+      ...document.querySelectorAll("#screen-content .crt-game-thread-row"),
     ].map((row) => ({
       connected: row.classList.contains("is-connected"),
       text: row.innerText,
@@ -1059,9 +1079,7 @@ async function runViewport(browser, spec) {
       null,
       { timeout: 10000 },
     );
-    const notebookText = await page
-      .locator("#screen-content")
-      .innerText();
+    const notebookText = await page.locator("#screen-content").innerText();
     if (!/2 ENTRIES/i.test(notebookText))
       fail(
         spec.name +
@@ -1156,10 +1174,11 @@ async function runViewport(browser, spec) {
         spec.name +
           ": returning from a recent Notebook source lost the Field Notebook panel.",
       );
-    const recentSourceFocusReturned = await page.evaluate(() =>
-      document.activeElement?.matches(
-        '#screen-content [data-game-notebook-source="sound-12"]',
-      ) || false,
+    const recentSourceFocusReturned = await page.evaluate(
+      () =>
+        document.activeElement?.matches(
+          '#screen-content [data-game-notebook-source="sound-12"]',
+        ) || false,
     );
     if (!recentSourceFocusReturned)
       fail(
@@ -1176,9 +1195,7 @@ async function runViewport(browser, spec) {
       state: "visible",
       timeout: 10000,
     });
-    const notebookHistory = await page
-      .locator("#artifact-content")
-      .innerText();
+    const notebookHistory = await page.locator("#artifact-content").innerText();
     if (
       !/DOCUMENTARY/i.test(notebookHistory) ||
       !/INTERPRETIVE/i.test(notebookHistory)
@@ -1225,7 +1242,9 @@ async function runViewport(browser, spec) {
     );
     await historySource.waitFor({ state: "visible", timeout: 10000 });
     const forcedHistoryScroll = await page.evaluate(() => {
-      const artifactWindow = document.querySelector("#artifact .artifact-window");
+      const artifactWindow = document.querySelector(
+        "#artifact .artifact-window",
+      );
       const content = document.getElementById("artifact-content");
       const spacer = document.createElement("div");
       spacer.dataset.qaScrollSpacer = "true";
@@ -1239,7 +1258,10 @@ async function runViewport(browser, spec) {
       };
     });
     if (forcedHistoryScroll.max < 100 || forcedHistoryScroll.top < 100)
-      fail(spec.name + ": could not place the artifact window at a meaningful scroll offset.");
+      fail(
+        spec.name +
+          ": could not place the artifact window at a meaningful scroll offset.",
+      );
     const expectedPortalTitle = await page.evaluate(
       () =>
         window.JIHANKI_ARCHIVE?.find((record) => record.id === "photo-251")
@@ -1249,7 +1271,9 @@ async function runViewport(browser, spec) {
     // its bottom; a replacement article must start at scrollTop 0.
     await page.evaluate(() => {
       document
-        .querySelector('#artifact-content [data-game-notebook-source="photo-251"]')
+        .querySelector(
+          '#artifact-content [data-game-notebook-source="photo-251"]',
+        )
         ?.click();
     });
     await page.locator("#artifact.open .artifact-title").waitFor({
@@ -1257,7 +1281,8 @@ async function runViewport(browser, spec) {
       timeout: 10000,
     });
     const articleScrollAfterReplacement = await page.evaluate(
-      () => document.querySelector("#artifact .artifact-window")?.scrollTop ?? -1,
+      () =>
+        document.querySelector("#artifact .artifact-window")?.scrollTop ?? -1,
     );
     if (articleScrollAfterReplacement !== 0)
       fail(
@@ -1285,10 +1310,11 @@ async function runViewport(browser, spec) {
       null,
       { timeout: 5000 },
     );
-    const historyFocusRestored = await page.evaluate(() =>
-      document.activeElement?.matches(
-        '#screen-content [data-game-dialog="notebook-history"]',
-      ) || false,
+    const historyFocusRestored = await page.evaluate(
+      () =>
+        document.activeElement?.matches(
+          '#screen-content [data-game-dialog="notebook-history"]',
+        ) || false,
     );
     if (!historyFocusRestored)
       fail(
@@ -1303,24 +1329,22 @@ async function runViewport(browser, spec) {
     });
     await activate(page.locator("#artifact-close"));
     await page.waitForFunction(
-      () =>
-        !document.getElementById("artifact")?.classList.contains("open"),
+      () => !document.getElementById("artifact")?.classList.contains("open"),
       null,
       { timeout: 5000 },
     );
-    const notebookFocusReturned = await page.evaluate(() =>
-      document.activeElement?.matches(
-        '#screen-content [data-game-dialog="notebook-history"]',
-      ) || false,
+    const notebookFocusReturned = await page.evaluate(
+      () =>
+        document.activeElement?.matches(
+          '#screen-content [data-game-dialog="notebook-history"]',
+        ) || false,
     );
     if (!notebookFocusReturned)
       fail(
         spec.name +
           ": closing Notebook history did not return focus to its opener.",
       );
-    await activate(
-      page.locator("#screen-content [data-game-notebook-return]"),
-    );
+    await activate(page.locator("#screen-content [data-game-notebook-return]"));
     await page.locator("#screen-content .crt-game-scene").waitFor({
       state: "visible",
       timeout: 10000,
@@ -1339,8 +1363,7 @@ async function runViewport(browser, spec) {
   const memoryWeaveNotebook = await inspectMemoryWeaveNotebook("first visit");
   const memoryWeaveNotebookMetrics = memoryWeaveNotebook.notebookMetrics;
   const memoryWeaveNotebookAxe = memoryWeaveNotebook.notebookAxe;
-  const memoryWeaveNotebookDialogAxe =
-    memoryWeaveNotebook.notebookDialogAxe;
+  const memoryWeaveNotebookDialogAxe = memoryWeaveNotebook.notebookDialogAxe;
 
   // Re-enter Memory Weave before the HOME/reload test.
   await activate(page.locator("#game-action-5"));
@@ -1405,10 +1428,8 @@ async function runViewport(browser, spec) {
     );
     const savedState = envelope?.state || {};
     return {
-      currentView:
-        window.JIHANKI_MACHINE?.getState?.().currentView || null,
-      screenText:
-        document.getElementById("screen-content")?.innerText || "",
+      currentView: window.JIHANKI_MACHINE?.getState?.().currentView || null,
+      screenText: document.getElementById("screen-content")?.innerText || "",
       url: location.pathname,
       connectedRows: document.querySelectorAll(
         "#screen-content .crt-game-thread-row.is-connected",
@@ -1437,10 +1458,7 @@ async function runViewport(browser, spec) {
         ": HOME/reload/PHOTO re-entry did not resume Memory Weave with its five viewed sources and two confirmed connections.",
     );
   await page.screenshot({
-    path: resolve(
-      outputDir,
-      spec.name + "-game-memory-weave-reentry.png",
-    ),
+    path: resolve(outputDir, spec.name + "-game-memory-weave-reentry.png"),
     fullPage: true,
     animations: "disabled",
   });
@@ -1866,7 +1884,9 @@ async function runViewport(browser, spec) {
     });
     await page.waitForFunction(
       () => {
-        const legend = document.querySelector("#artifact-content .memory-map-panel .map-legend");
+        const legend = document.querySelector(
+          "#artifact-content .memory-map-panel .map-legend",
+        );
         return legend && parseFloat(getComputedStyle(legend).fontSize) >= 11;
       },
       null,
@@ -1874,11 +1894,15 @@ async function runViewport(browser, spec) {
     );
   }
   for (const mode of ["memory", "geography", "trails"]) {
-    if (mode !== "memory") await activate(page.locator('[data-map-mode="' + mode + '"]'));
+    if (mode !== "memory")
+      await activate(page.locator('[data-map-mode="' + mode + '"]'));
     const expectedClass =
       mode === "geography" ? "map-place-mode" : "map-" + mode + "-mode";
     await page.waitForFunction(
-      (className) => document.querySelector("#artifact .map-canvas")?.classList.contains(className),
+      (className) =>
+        document
+          .querySelector("#artifact .map-canvas")
+          ?.classList.contains(className),
       expectedClass,
       { timeout: 10000 },
     );
@@ -1896,7 +1920,9 @@ async function runViewport(browser, spec) {
           rect.bottom > canvasRect.bottom + 1
         );
       });
-      const legend = canvas?.closest(".memory-map-panel")?.querySelector(".map-legend");
+      const legend = canvas
+        ?.closest(".memory-map-panel")
+        ?.querySelector(".map-legend");
       const matchingFontRules = (element) => {
         const matches = [];
         const inspect = (rules, href) => {
@@ -1934,17 +1960,26 @@ async function runViewport(browser, spec) {
       const legendRule = wideRules.find((rule) =>
         rule.selectorText?.includes(".map-legend"),
       );
-      const locationButton = document.querySelector("#artifact-content .artifact-locations .location-link");
+      const locationButton = document.querySelector(
+        "#artifact-content .artifact-locations .location-link",
+      );
       const legendMatchingFontRules = matchingFontRules(legend);
       const locationMatchingFontRules = matchingFontRules(locationButton);
       return {
         pinCount: pins.length,
         outsideCount: overflow.length,
-        wideClass: Boolean(document.querySelector("#artifact .artifact-window--wide")),
-        wideSelectorMatches: Boolean(document.querySelector("#artifact .artifact-window.artifact-window--wide #artifact-content .memory-map-panel .map-legend")),
+        wideClass: Boolean(
+          document.querySelector("#artifact .artifact-window--wide"),
+        ),
+        wideSelectorMatches: Boolean(
+          document.querySelector(
+            "#artifact .artifact-window.artifact-window--wide #artifact-content .memory-map-panel .map-legend",
+          ),
+        ),
         wideStylesheetLoaded: Boolean(wideSheet),
         wideLegendRule: legendRule?.style?.getPropertyValue("font-size") || "",
-        wideLegendRuleImportant: legendRule?.style?.getPropertyPriority("font-size") || "",
+        wideLegendRuleImportant:
+          legendRule?.style?.getPropertyPriority("font-size") || "",
         legendTextCount: legend?.querySelectorAll("span").length || 0,
         scale: Number(layer?.dataset.panScale || 0),
         legendFontSize: parseFloat(getComputedStyle(legend).fontSize),
@@ -1958,13 +1993,23 @@ async function runViewport(browser, spec) {
           : 0,
         locationInlineStyle: locationButton?.getAttribute("style") || "",
         locationMatchingFontRules,
-        legendText: canvas?.closest(".memory-map-panel")?.querySelector(".map-legend")?.innerText || "",
+        legendText:
+          canvas?.closest(".memory-map-panel")?.querySelector(".map-legend")
+            ?.innerText || "",
       };
     });
     if (!metrics.pinCount || !metrics.scale || metrics.outsideCount)
-      fail(spec.name + ": " + mode + " map did not fit its visible pins within the canvas.");
+      fail(
+        spec.name +
+          ": " +
+          mode +
+          " map did not fit its visible pins within the canvas.",
+      );
     if (!spec.mobile && metrics.legendFontSize < 11)
-      fail(spec.name + ": wide map legend is not using the readable wide-view scale.");
+      fail(
+        spec.name +
+          ": wide map legend is not using the readable wide-view scale.",
+      );
     mapFitAudit.push({ mode, ...metrics });
     await page.screenshot({
       path: resolve(outputDir, spec.name + "-map-" + mode + "-fit.png"),
@@ -1974,20 +2019,32 @@ async function runViewport(browser, spec) {
   }
   if (!spec.mobile) {
     await activate(page.locator('[data-map-mode="geography"]'));
-    const indexSummary = page.locator("#artifact-content .map-place-index > summary");
+    const indexSummary = page.locator(
+      "#artifact-content .map-place-index > summary",
+    );
     await indexSummary.waitFor({ state: "visible", timeout: 10000 });
     await activate(indexSummary);
     const indexMetrics = await page.evaluate(() => {
-      const summary = document.querySelector("#artifact-content .map-place-index > summary");
-      const first = document.querySelector("#artifact-content .map-place-index .map-place-list button");
+      const summary = document.querySelector(
+        "#artifact-content .map-place-index > summary",
+      );
+      const first = document.querySelector(
+        "#artifact-content .map-place-index .map-place-list button",
+      );
       return {
         summaryFontSize: parseFloat(getComputedStyle(summary).fontSize),
         itemFontSize: first ? parseFloat(getComputedStyle(first).fontSize) : 0,
         itemHeight: first ? first.getBoundingClientRect().height : 0,
       };
     });
-    if (indexMetrics.summaryFontSize < 12 || indexMetrics.itemFontSize < 11 || indexMetrics.itemHeight < 40)
-      fail(spec.name + ": wide Place Index remains too small to read or select.");
+    if (
+      indexMetrics.summaryFontSize < 12 ||
+      indexMetrics.itemFontSize < 11 ||
+      indexMetrics.itemHeight < 40
+    )
+      fail(
+        spec.name + ": wide Place Index remains too small to read or select.",
+      );
   }
   await activate(page.locator("#artifact-close"));
   mapFitAudit.push({ placeIndexWide: !spec.mobile });

@@ -432,15 +432,15 @@ No local checkout or `git status` was available in this session. No local Node c
 
 ### Current source revisions inspected
 
-| Path | Blob SHA | Ownership / use |
-| --- | --- | --- |
-| `data/game-soundscape.json` | `ccc54e8c4fed9dc38df7e4fcf546018c741e1a23` | Sound-owned declarative sound map |
-| `js/audio.js` | `af93927f996321de5353d18da882858e0db4ed79` | Web-owned shared audio runtime; read only |
-| `js/game/cabinet-host.mjs` | `f2ad597d515d3a676ac1b6faec9db4f715b7aaea` | Web-owned host; read only |
-| `data/archive.js` | `401de1a2037081d201158ed73671b23410b70877` | Canonical archive source; read only |
-| `data/game/world.json` | `33f5cce100c68855f440498e1777a09f42d682d1` | Memory Weave source references and caveat; read only |
-| `data/media-manifest.json` | `78263ffd2edbb40fd1c39c68a4362931aa081a34` | Confirms source media paths; read only |
-| `tests/soundscape-handoff.test.mjs` | `875a0eaf68305fa0cfe7ca013f9544fc83bb359c` | QA-owned regression assertions; read only |
+| Path                                | Blob SHA                                   | Ownership / use                                      |
+| ----------------------------------- | ------------------------------------------ | ---------------------------------------------------- |
+| `data/game-soundscape.json`         | `ccc54e8c4fed9dc38df7e4fcf546018c741e1a23` | Sound-owned declarative sound map                    |
+| `js/audio.js`                       | `af93927f996321de5353d18da882858e0db4ed79` | Web-owned shared audio runtime; read only            |
+| `js/game/cabinet-host.mjs`          | `f2ad597d515d3a676ac1b6faec9db4f715b7aaea` | Web-owned host; read only                            |
+| `data/archive.js`                   | `401de1a2037081d201158ed73671b23410b70877` | Canonical archive source; read only                  |
+| `data/game/world.json`              | `33f5cce100c68855f440498e1777a09f42d682d1` | Memory Weave source references and caveat; read only |
+| `data/media-manifest.json`          | `78263ffd2edbb40fd1c39c68a4362931aa081a34` | Confirms source media paths; read only               |
+| `tests/soundscape-handoff.test.mjs` | `875a0eaf68305fa0cfe7ca013f9544fc83bb359c` | QA-owned regression assertions; read only            |
 
 ## 13. Second-round shared-audio reconciliation — 3 December 2026
 
@@ -494,17 +494,17 @@ The completed QA run is for the preceding source/test SHA, not this Sound docume
 
 ### Current source revisions inspected
 
-| Path | Blob SHA | Ownership / relevance |
-| --- | --- | --- |
-| `data/game-soundscape.json` | `ccc54e8c4fed9dc38df7e4fcf546018c741e1a23` | Sound-owned declarative map; clarified in this continuation |
-| `js/audio.js` | `af93927f996321de5353d18da882858e0db4ed79` | Web-owned shared machine audio; read only |
-| `js/machine.js` | `14ca46845090911152cd1a43bf5d5b430f295068` | Machine/archive record lifecycle; read only |
-| `js/media-record.js` | `9c419990187eb752306ffc90b9b3963255669845` | Canonical archive audio/video player; read only |
-| `js/game/cabinet-host.mjs` | `f2ad597d515d3a676ac1b6faec9db4f715b7aaea` | Web-owned game host; read only |
-| `data/archive.js` | `401de1a2037081d201158ed73671b23410b70877` | Canonical `sound-12` record; read only |
-| `data/media-manifest.json` | `78263ffd2edbb40fd1c39c68a4362931aa081a34` | Confirms `Ring.opus` path; read only |
-| `data/game/world.json` | `33f5cce100c68855f440498e1777a09f42d682d1` | Memory Weave route and interpretive caveat; read only |
-| `tests/soundscape-handoff.test.mjs` | `875a0eaf68305fa0cfe7ca013f9544fc83bb359c` | QA-owned Sound contract tests; read only |
+| Path                                | Blob SHA                                   | Ownership / relevance                                       |
+| ----------------------------------- | ------------------------------------------ | ----------------------------------------------------------- |
+| `data/game-soundscape.json`         | `ccc54e8c4fed9dc38df7e4fcf546018c741e1a23` | Sound-owned declarative map; clarified in this continuation |
+| `js/audio.js`                       | `af93927f996321de5353d18da882858e0db4ed79` | Web-owned shared machine audio; read only                   |
+| `js/machine.js`                     | `14ca46845090911152cd1a43bf5d5b430f295068` | Machine/archive record lifecycle; read only                 |
+| `js/media-record.js`                | `9c419990187eb752306ffc90b9b3963255669845` | Canonical archive audio/video player; read only             |
+| `js/game/cabinet-host.mjs`          | `f2ad597d515d3a676ac1b6faec9db4f715b7aaea` | Web-owned game host; read only                              |
+| `data/archive.js`                   | `401de1a2037081d201158ed73671b23410b70877` | Canonical `sound-12` record; read only                      |
+| `data/media-manifest.json`          | `78263ffd2edbb40fd1c39c68a4362931aa081a34` | Confirms `Ring.opus` path; read only                        |
+| `data/game/world.json`              | `33f5cce100c68855f440498e1777a09f42d682d1` | Memory Weave route and interpretive caveat; read only       |
+| `tests/soundscape-handoff.test.mjs` | `875a0eaf68305fa0cfe7ca013f9544fc83bb359c` | QA-owned Sound contract tests; read only                    |
 
 ## 14. Post-Sound exact-source CI reconciliation — 3 December 2026
 

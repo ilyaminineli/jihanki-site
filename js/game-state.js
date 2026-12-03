@@ -290,7 +290,9 @@
           canonicalArchiveIds &&
           entry.sourceRecordIds.some((id) => !canonicalArchiveIds.has(id))
         ) {
-          errors.push("notebookEntries contains an unknown source archive record");
+          errors.push(
+            "notebookEntries contains an unknown source archive record",
+          );
           break;
         }
       }

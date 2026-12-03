@@ -8,15 +8,9 @@
       "documentType": "creative-work",
       "date": "2026",
       "status": "published",
-      "languages": [
-        "ja",
-        "en"
-      ],
+      "languages": ["ja", "en"],
       "projectId": "fuji-six-yokai-video",
-      "recordIds": [
-        "fuji-six-yokai-document",
-        "fuji-six-yokai-video"
-      ],
+      "recordIds": ["fuji-six-yokai-document", "fuji-six-yokai-video"],
       "tags": [
         "Mount Fuji",
         "yōkai",
@@ -155,9 +149,7 @@
       "documentType": "project-dossier",
       "date": "2026",
       "status": "evolving",
-      "languages": [
-        "en"
-      ],
+      "languages": ["en"],
       "projectId": "aokigahara-pentalogy",
       "recordIds": [
         "aokigahara-pentalogy",
@@ -896,14 +888,8 @@
       "documentType": "person-place-memory",
       "date": "2026",
       "status": "preserved",
-      "languages": [
-        "ja",
-        "en"
-      ],
-      "entityIds": [
-        "person-miura-masashige",
-        "Kadoya Shoten"
-      ],
+      "languages": ["ja", "en"],
+      "entityIds": ["person-miura-masashige", "Kadoya Shoten"],
       "recordIds": [
         "person-miura-masashige",
         "photo-183",
@@ -996,18 +982,12 @@
           "id": "kadoya-shop-address",
           "statement": "The Fuji Five Lakes tourism listing gives the shop address as Nagahama 1338-7, Fujikawaguchiko.",
           "status": "externally-listed",
-          "citationIds": [
-            "fuji-five-lakes-kadoya-listing"
-          ]
+          "citationIds": ["fuji-five-lakes-kadoya-listing"]
         },
         {
           "id": "kadoya-shared-place",
           "statement": "The exterior photograph, the old shop counter and Takismana's Performance fragment 02 are all from Kadoya Shoten.",
-          "recordIds": [
-            "photo-183",
-            "photo-29",
-            "dance-2"
-          ]
+          "recordIds": ["photo-183", "photo-29", "dance-2"]
         }
       ],
       "citations": [
@@ -1016,9 +996,7 @@
           "type": "regional-tourism-listing",
           "title": "Fuji Five Lakes tourism listing — Kadoya Shoten",
           "url": "https://fujisan.ne.jp/sightseeing/1860/",
-          "supports": [
-            "kadoya-shop-address"
-          ],
+          "supports": ["kadoya-shop-address"],
           "context": "The source note uses this listing for the shop's Nagahama 1338-7 address."
         }
       ],
@@ -1039,10 +1017,7 @@
       "date": "2026",
       "status": "archive",
       "implementationStatus": "migrated",
-      "languages": [
-        "en",
-        "ja"
-      ],
+      "languages": ["en", "ja"],
       "projectId": "japan-trip-2026",
       "recordIds": [
         "daily-2026-07-20",
@@ -1626,19 +1601,10 @@
       "documentType": "travel-diary",
       "date": "2026-07-20",
       "status": "source-derived",
-      "languages": [
-        "en"
-      ],
+      "languages": ["en"],
       "projectId": "japan-expedition",
-      "recordIds": [
-        "daily-2026-07-20"
-      ],
-      "tags": [
-        "Japan",
-        "departure",
-        "travel",
-        "chronology"
-      ],
+      "recordIds": ["daily-2026-07-20"],
+      "tags": ["Japan", "departure", "travel", "chronology"],
       "sections": [
         {
           "id": "overview",
@@ -1721,19 +1687,10 @@
       "documentType": "travel-diary",
       "date": "2026-07-21",
       "status": "source-derived",
-      "languages": [
-        "en"
-      ],
+      "languages": ["en"],
       "projectId": "japan-expedition",
-      "recordIds": [
-        "daily-2026-07-21"
-      ],
-      "tags": [
-        "Japan",
-        "arrival",
-        "transit",
-        "Tokyo"
-      ],
+      "recordIds": ["daily-2026-07-21"],
+      "tags": ["Japan", "arrival", "transit", "Tokyo"],
       "sections": [
         {
           "id": "overview",
@@ -1852,20 +1809,10 @@
       "documentType": "travel-diary",
       "date": "2026-07-22",
       "status": "source-derived",
-      "languages": [
-        "en"
-      ],
+      "languages": ["en"],
       "projectId": "japan-expedition",
-      "recordIds": [
-        "daily-2026-07-22"
-      ],
-      "tags": [
-        "Japan",
-        "Saiko",
-        "SAIKONEON",
-        "jihanki",
-        "Aokigahara"
-      ],
+      "recordIds": ["daily-2026-07-22"],
+      "tags": ["Japan", "Saiko", "SAIKONEON", "jihanki", "Aokigahara"],
       "sections": [
         {
           "id": "overview",
@@ -2030,9 +1977,7 @@
             {
               "type": "list",
               "ordered": false,
-              "items": [
-                "Establishing temporary rituals."
-              ]
+              "items": ["Establishing temporary rituals."]
             }
           ]
         },
@@ -2240,20 +2185,10 @@
       "documentType": "travel-diary",
       "date": "2026-07-23",
       "status": "source-derived",
-      "languages": [
-        "en"
-      ],
+      "languages": ["en"],
       "projectId": "japan-expedition",
-      "recordIds": [
-        "daily-2026-07-23"
-      ],
-      "tags": [
-        "Japan",
-        "Saiko",
-        "Koba-san",
-        "map pins",
-        "Fujisan"
-      ],
+      "recordIds": ["daily-2026-07-23"],
+      "tags": ["Japan", "Saiko", "Koba-san", "map pins", "Fujisan"],
       "sections": [
         {
           "id": "10-18-message-from-koba-san",
@@ -2505,9 +2440,7 @@
       "documentType": "travel-diary",
       "date": "2026-07-24",
       "status": "source-derived",
-      "languages": [
-        "en"
-      ],
+      "languages": ["en"],
       "projectId": "japan-expedition",
       "recordIds": [
         "daily-2026-07-24",
@@ -2520,13 +2453,7 @@
         "eli-texture-aoki-cricket",
         "eli-texture-aoki-long-japanese-cricket"
       ],
-      "tags": [
-        "Japan",
-        "Tokyo",
-        "Akihabara",
-        "Aokigahara",
-        "Mount Fuji"
-      ],
+      "tags": ["Japan", "Tokyo", "Akihabara", "Aokigahara", "Mount Fuji"],
       "sections": [
         {
           "id": "12-13-kawaguchiko-station",
@@ -2864,9 +2791,7 @@
       "documentType": "travel-diary",
       "date": "2026-07-25",
       "status": "source-derived",
-      "languages": [
-        "en"
-      ],
+      "languages": ["en"],
       "projectId": "japan-expedition",
       "recordIds": [
         "daily-2026-07-25",
@@ -2883,12 +2808,7 @@
         "eli-fx-uno-misaki-step-1",
         "eli-fx-uno-misaki-step-2"
       ],
-      "tags": [
-        "Japan",
-        "Uno-Misaki Tunnel",
-        "Shiki",
-        "field recording"
-      ],
+      "tags": ["Japan", "Uno-Misaki Tunnel", "Shiki", "field recording"],
       "sections": [
         {
           "id": "15-30-onsen-yurari",
@@ -3001,19 +2921,10 @@
       "documentType": "travel-diary",
       "date": "2026-07-26",
       "status": "source-derived",
-      "languages": [
-        "en"
-      ],
+      "languages": ["en"],
       "projectId": "japan-expedition",
-      "recordIds": [
-        "daily-2026-07-26"
-      ],
-      "tags": [
-        "Japan",
-        "shrines",
-        "ritual",
-        "Kawaguchiko"
-      ],
+      "recordIds": ["daily-2026-07-26"],
+      "tags": ["Japan", "shrines", "ritual", "Kawaguchiko"],
       "sections": [
         {
           "id": "12-00-extending-car-rental",
@@ -3137,19 +3048,10 @@
       "documentType": "travel-diary",
       "date": "2026-07-27",
       "status": "source-derived",
-      "languages": [
-        "en"
-      ],
+      "languages": ["en"],
       "projectId": "japan-expedition",
-      "recordIds": [
-        "daily-2026-07-27"
-      ],
-      "tags": [
-        "Japan",
-        "Mount Fuji",
-        "Manyōshū",
-        "mountain ascent"
-      ],
+      "recordIds": ["daily-2026-07-27"],
+      "tags": ["Japan", "Mount Fuji", "Manyōshū", "mountain ascent"],
       "sections": [
         {
           "id": "08-00-morning-dance",
@@ -3359,19 +3261,10 @@
       "documentType": "travel-diary",
       "date": "2026-07-28",
       "status": "source-derived",
-      "languages": [
-        "en"
-      ],
+      "languages": ["en"],
       "projectId": "japan-expedition",
-      "recordIds": [
-        "daily-2026-07-28"
-      ],
-      "tags": [
-        "Japan",
-        "Tokyo",
-        "Harajuku",
-        "independent music"
-      ],
+      "recordIds": ["daily-2026-07-28"],
+      "tags": ["Japan", "Tokyo", "Harajuku", "independent music"],
       "sections": [
         {
           "id": "second-trip-to-tokyo",
@@ -3485,19 +3378,10 @@
       "documentType": "travel-diary",
       "date": "2026-07-29",
       "status": "source-derived",
-      "languages": [
-        "en"
-      ],
+      "languages": ["en"],
       "projectId": "japan-expedition",
-      "recordIds": [
-        "daily-2026-07-29"
-      ],
-      "tags": [
-        "Japan",
-        "Ryugu Cave",
-        "Mount Koyodai",
-        "yōkai"
-      ],
+      "recordIds": ["daily-2026-07-29"],
+      "tags": ["Japan", "Ryugu Cave", "Mount Koyodai", "yōkai"],
       "sections": [
         {
           "id": "afternoon-hike",
@@ -3588,19 +3472,10 @@
       "documentType": "travel-diary",
       "date": "2026-07-31",
       "status": "source-derived",
-      "languages": [
-        "en"
-      ],
+      "languages": ["en"],
       "projectId": "japan-expedition",
-      "recordIds": [
-        "daily-2026-07-31"
-      ],
-      "tags": [
-        "Japan",
-        "Gakupo",
-        "birthday",
-        "digital presence"
-      ],
+      "recordIds": ["daily-2026-07-31"],
+      "tags": ["Japan", "Gakupo", "birthday", "digital presence"],
       "sections": [
         {
           "id": "gakupo-birthday-celebration",
@@ -3646,19 +3521,10 @@
       "documentType": "travel-diary",
       "date": "2026-08-01",
       "status": "source-derived",
-      "languages": [
-        "en"
-      ],
+      "languages": ["en"],
       "projectId": "japan-expedition",
-      "recordIds": [
-        "daily-2026-08-01"
-      ],
-      "tags": [
-        "Japan",
-        "Mount Fuji",
-        "climb",
-        "pilgrimage"
-      ],
+      "recordIds": ["daily-2026-08-01"],
+      "tags": ["Japan", "Mount Fuji", "climb", "pilgrimage"],
       "sections": [
         {
           "id": "climbing-mount-fuji",
@@ -3711,21 +3577,10 @@
       "documentType": "travel-diary",
       "date": "2026-08-02",
       "status": "source-derived",
-      "languages": [
-        "en"
-      ],
+      "languages": ["en"],
       "projectId": "japan-expedition",
-      "recordIds": [
-        "daily-2026-08-02",
-        "eli-texture-aoki-rain",
-        "photo-179"
-      ],
-      "tags": [
-        "Japan",
-        "Hanabi",
-        "fireworks",
-        "ritual"
-      ],
+      "recordIds": ["daily-2026-08-02", "eli-texture-aoki-rain", "photo-179"],
+      "tags": ["Japan", "Hanabi", "fireworks", "ritual"],
       "sections": [
         {
           "id": "hanabi-festival",
@@ -3784,9 +3639,7 @@
       "documentType": "travel-diary",
       "date": "2026-08-03",
       "status": "source-derived",
-      "languages": [
-        "en"
-      ],
+      "languages": ["en"],
       "projectId": "japan-expedition",
       "recordIds": [
         "daily-2026-08-03",
@@ -4018,41 +3871,31 @@
           "id": "satyam1-museum-place-name",
           "statement": "The Tokyo Photographic Art Museum catalogue uses the Satyam 1 place-name for a 1995 photograph from Kamikuishiki-mura.",
           "status": "externally-listed",
-          "citationIds": [
-            "tokyo-photographic-art-museum"
-          ]
+          "citationIds": ["tokyo-photographic-art-museum"]
         },
         {
           "id": "former-aum-facility-complex",
           "statement": "The former Kamikuishiki compound was a multi-facility complex at Fujigamine; the PSIA location archive describes roughly 45,100 square metres and several groups of facilities called Satyans.",
           "status": "externally-listed",
-          "citationIds": [
-            "psia-location"
-          ]
+          "citationIds": ["psia-location"]
         },
         {
           "id": "satyam-no7-psia-description",
           "statement": "The Ministry of Justice / PSIA archive identifies Satyam No. 7 (第7サティアン) as the chemical plant intended for sarin production and describes it as nearly completed.",
           "status": "externally-listed",
-          "citationIds": [
-            "psia-incident"
-          ]
+          "citationIds": ["psia-incident"]
         },
         {
           "id": "satyam-no7-completion-disagreement",
           "statement": "The cited academic history describes the chemical plant as never completed. This differs from the PSIA archive's near-completed description; the archive preserves the disagreement rather than resolving it.",
           "status": "uncertain",
-          "citationIds": [
-            "academic-history"
-          ]
+          "citationIds": ["academic-history"]
         },
         {
           "id": "memorial-inscription-boundary",
           "statement": "The cited academic history notes that the memorial stone's inscription says only “cenotaph” (慰霊碑) and does not explain its purpose; the archive does not attribute a specific victim dedication to it.",
           "status": "externally-listed",
-          "citationIds": [
-            "academic-history"
-          ]
+          "citationIds": ["academic-history"]
         }
       ],
       "citations": [
@@ -4062,9 +3905,7 @@
           "title": "Japan Public Security Intelligence Agency — Aum archive: location of facilities",
           "url": "https://www.moj.go.jp/psia/aumarchive/location/",
           "context": "Source for the former Fujigamine facility complex, its approximate area and the grouping of facilities called Satyans.",
-          "supports": [
-            "former-aum-facility-complex"
-          ]
+          "supports": ["former-aum-facility-complex"]
         },
         {
           "id": "psia-incident",
@@ -4072,9 +3913,7 @@
           "title": "Japan Public Security Intelligence Agency — Aum archive: incident summaries",
           "url": "https://www.moj.go.jp/psia/aumarchive/incident/",
           "context": "The source describes Satyam No. 7 as the chemical plant intended for sarin production and as nearly completed.",
-          "supports": [
-            "satyam-no7-psia-description"
-          ]
+          "supports": ["satyam-no7-psia-description"]
         },
         {
           "id": "tokyo-photographic-art-museum",
@@ -4082,9 +3921,7 @@
           "title": "Tokyo Photographic Art Museum — Aum Shinrikyo Satyam 1, Kamikuishiki-mura",
           "url": "https://museumcollection.tokyo/en/works/106135/",
           "context": "A 1995 photograph catalogued with the title “Aum Shinrikyo Satyam 1, Kamikuishiki-mura (now Fujikawaguchiko-machi), Yamanashi Prefecture”; it supports the place-name, not identification of Satyam 1 as the sarin plant.",
-          "supports": [
-            "satyam1-museum-place-name"
-          ]
+          "supports": ["satyam1-museum-place-name"]
         },
         {
           "id": "academic-history",
@@ -4114,19 +3951,10 @@
       "documentType": "travel-diary",
       "date": "2026-08-18",
       "status": "source-derived",
-      "languages": [
-        "en"
-      ],
+      "languages": ["en"],
       "projectId": "japan-expedition",
-      "recordIds": [
-        "daily-2026-08-18"
-      ],
-      "tags": [
-        "Japan",
-        "SAIKONEON",
-        "morning dance",
-        "residency"
-      ],
+      "recordIds": ["daily-2026-08-18"],
+      "tags": ["Japan", "SAIKONEON", "morning dance", "residency"],
       "sections": [
         {
           "id": "overview",
@@ -4173,9 +4001,7 @@
       "documentType": "travel-diary",
       "date": "2026-08",
       "status": "source-derived",
-      "languages": [
-        "en"
-      ],
+      "languages": ["en"],
       "projectId": "japan-expedition",
       "recordIds": [
         "daily-2026-08-road-trip",
@@ -4547,10 +4373,7 @@
       ],
       "companionAccountProvenance": {
         "sourcePath": "docs/notes/records_131_132_kawaguchiko_kyoto_osaka_en.md",
-        "sourceRecordIds": [
-          131,
-          132
-        ],
+        "sourceRecordIds": [131, 132],
         "integrationNote": "Contributor first-person experiences and estimates remain attributed recollections; external reference identifications are labelled separately; unresolved details remain unresolved."
       }
     },
@@ -4560,13 +4383,9 @@
       "documentType": "field-note",
       "date": "2026-07-22",
       "status": "source-derived",
-      "languages": [
-        "en"
-      ],
+      "languages": ["en"],
       "projectId": "japan-expedition",
-      "recordIds": [
-        "first-jihanki-note"
-      ],
+      "recordIds": ["first-jihanki-note"],
       "tags": [
         "JIHANKI",
         "project origin",
@@ -4736,9 +4555,7 @@
       "documentType": "companion-diary-summary",
       "date": "2026-08",
       "status": "source-derived",
-      "languages": [
-        "en"
-      ],
+      "languages": ["en"],
       "projectId": "japan-expedition",
       "recordIds": [
         "dynakyris-japan-corroborations",
@@ -4820,9 +4637,7 @@
       "documentType": "event-memory",
       "date": "2026-08-15",
       "status": "source-derived",
-      "languages": [
-        "en"
-      ],
+      "languages": ["en"],
       "projectId": "japan-expedition",
       "recordIds": [
         "event-2026-08-15-nagahama-furusato-festival",
@@ -4831,12 +4646,7 @@
         "nagahama-vox-song_2",
         "nagahama-vox-story"
       ],
-      "tags": [
-        "Nagahama",
-        "Lake Kawaguchi",
-        "fireworks",
-        "festival"
-      ],
+      "tags": ["Nagahama", "Lake Kawaguchi", "fireworks", "festival"],
       "sections": [
         {
           "id": "overview",
@@ -4869,20 +4679,10 @@
       "documentType": "first-person-account",
       "date": "2026-08-01",
       "status": "source-derived",
-      "languages": [
-        "en"
-      ],
+      "languages": ["en"],
       "projectId": "japan-expedition",
-      "recordIds": [
-        "takismana-fujisan"
-      ],
-      "tags": [
-        "Takismana",
-        "Mount Fuji",
-        "climb",
-        "crater",
-        "goshuin"
-      ],
+      "recordIds": ["takismana-fujisan"],
+      "tags": ["Takismana", "Mount Fuji", "climb", "crater", "goshuin"],
       "sections": [
         {
           "id": "overview",
@@ -4953,13 +4753,9 @@
       "documentType": "first-person-account",
       "date": "2026",
       "status": "source-derived",
-      "languages": [
-        "en"
-      ],
+      "languages": ["en"],
       "projectId": "japan-expedition",
-      "recordIds": [
-        "takismana-katori"
-      ],
+      "recordIds": ["takismana-katori"],
       "tags": [
         "Takismana",
         "Katori Jingū",
@@ -5032,14 +4828,9 @@
       "documentType": "creative-work",
       "date": "2026",
       "status": "published",
-      "languages": [
-        "ja",
-        "en"
-      ],
+      "languages": ["ja", "en"],
       "projectId": "shiawase-ga-kowai",
-      "recordIds": [
-        "shiawase-ga-kowai-document"
-      ],
+      "recordIds": ["shiawase-ga-kowai-document"],
       "tags": [
         "UTAU",
         "original song",
@@ -5118,13 +4909,8 @@
       "date": "2026-11-27",
       "status": "internal",
       "visibility": "internal",
-      "languages": [
-        "en"
-      ],
-      "recordIds": [
-        "photo-179",
-        "photo-180"
-      ],
+      "languages": ["en"],
+      "recordIds": ["photo-179", "photo-180"],
       "tags": [
         "internal curation",
         "photo identification",
@@ -5186,9 +4972,7 @@
         {
           "id": "nagahama-photo-event-identification",
           "statement": "photo-180 documents the Nagahama Furusato Festival on 15 August 2026; photo-179 is a separate image timestamped 2 August 2026.",
-          "recordIds": [
-            "photo-180"
-          ],
+          "recordIds": ["photo-180"],
           "citationIds": [
             "fujikawaguchiko-nagahama-festival",
             "walkerplus-nagahama-festival"
@@ -5201,9 +4985,7 @@
           "type": "municipal-event-reference",
           "title": "Fujikawaguchiko Town — Nagahama Furusato Festival",
           "url": "https://www.town.fujikawaguchiko.lg.jp/ka/info.php?if_id=740",
-          "supports": [
-            "nagahama-photo-event-identification"
-          ],
+          "supports": ["nagahama-photo-event-identification"],
           "context": "Public event reference retained as corroboration for the named festival and date; it does not establish a photograph's exact camera position."
         },
         {
@@ -5211,9 +4993,7 @@
           "type": "event-listing",
           "title": "Walkerplus — 2026 Nagahama Furusato Festival listing",
           "url": "https://www.walkerplus.com/event/ar0419e195711/data.html",
-          "supports": [
-            "nagahama-photo-event-identification"
-          ],
+          "supports": ["nagahama-photo-event-identification"],
           "context": "Secondary event listing retained as corroboration for the named festival and date."
         }
       ],
@@ -5234,10 +5014,7 @@
       "date": "2026-12-01",
       "status": "internal",
       "visibility": "internal",
-      "languages": [
-        "ru",
-        "en"
-      ],
+      "languages": ["ru", "en"],
       "tags": [
         "Julia",
         "photo review",
@@ -5538,10 +5315,7 @@
       "date": "2026-12-01",
       "status": "internal",
       "visibility": "internal",
-      "languages": [
-        "ru",
-        "en"
-      ],
+      "languages": ["ru", "en"],
       "tags": [
         "Julia",
         "photo review",

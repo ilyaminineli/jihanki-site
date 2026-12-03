@@ -91,6 +91,7 @@
 #artifact
   .artifact-window.artifact-window--wide
   #artifact-content
-  .map-legend > span {
+  .map-legend
+  > span {
   font-size: 11px !important;
 }

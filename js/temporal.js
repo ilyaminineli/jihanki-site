@@ -132,9 +132,7 @@
         pb = parseDate(b.date);
       if (pa && pb) {
         const dayDifference =
-          pb.year - pa.year ||
-          pb.month - pa.month ||
-          pb.day - pa.day;
+          pb.year - pa.year || pb.month - pa.month || pb.day - pa.day;
         const timeDifference =
           pa.precision === "minute" && pb.precision === "minute"
             ? pb.hour * 60 + pb.minute - (pa.hour * 60 + pa.minute)
@@ -234,8 +232,7 @@
             b.parsed.day - a.parsed.day ||
             Number(b.parsed.precision === "minute") -
               Number(a.parsed.precision === "minute") ||
-            (a.parsed.precision === "minute" &&
-            b.parsed.precision === "minute"
+            (a.parsed.precision === "minute" && b.parsed.precision === "minute"
               ? b.parsed.hour * 60 +
                 b.parsed.minute -
                 (a.parsed.hour * 60 + a.parsed.minute)

@@ -27,6 +27,7 @@ The Memory Weave scene has five investigation endpoints: photo-251, photo-206, d
 **For the participant session:** begin at ordinary JIHANKI home in a clean disposable profile with only the game save reset. Allow the participant to find PHOTO → photo-02 → FOLLOW RETURN TRACE without naming that route. Do not instruct them to open THREADS, list the five records or use the Notebook. Follow the moderator-only protocol for observing both investigations; do not show it to them.
 
 **Existing controls covered by automation:**
+
 - Forecourt action 5 opens THREADS / Memory Weave.
 - Memory Weave actions 1–5 open the five canonical archive records; the existing archive viewer provides BACK TO TRACE.
 - Memory Weave action 6 attempts the documentary connection (two photographs); action 7 attempts the interpretive connection (diary, bicycle-bell record and TUNNEL). The engine gates each until its endpoint records have been viewed.

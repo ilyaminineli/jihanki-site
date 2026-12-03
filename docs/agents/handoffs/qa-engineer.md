@@ -22,6 +22,7 @@ Independent QA for the existing cabinet route from photo-02 through Cabinet Fore
 ## Ownership and allowed paths
 
 QA-owned paths changed:
+
 - scripts/browser-qa.mjs — integrated Playwright coverage for Memory Weave, Notebook/re-entry and ArrowLeft/ArrowRight focus navigation between CRT hotspots.
 - tests/cabinet-layout-reference.test.mjs — corrected a brittle source matcher to accept the valid multiline setAttribute call.
 - docs/qa/CABINET_FORECOURT_QA_REPORT.md — exact-head evidence, results and limitations.
@@ -37,6 +38,7 @@ Reviewed docs/implementation/owner-correction-briefs/README.md and the full appl
 ## Actual visitor route and state-dependent controls
 
 The only player-facing environment remains index.html and the existing machine-owned surfaces:
+
 1. Ordinary JIHANKI home → #photo → canonical archive record photo-02 → existing data-game-trace-action="follow".
 2. Forecourt is rendered inside #screen-content. Forecourt action #game-action-5 opens THREADS / Memory Weave.
 3. Memory Weave actions #game-action-1 through #game-action-5 open photo-251, photo-206, daily-2026-07-25, sound-12 and tunnel. Each opens the existing #artifact archive viewer; data-game-trace-action="back" returns through BACK TO TRACE.
@@ -51,6 +53,7 @@ No new control was added by QA. The Web Developer's keyboard behavior applies to
 ## Exact verification evidence
 
 ### Archive/reference workflow
+
 - Actions run #47125530253, job 144320751745, exact HEAD 1c3afc5: **PASS all steps**.
 - JavaScript syntax, public sitemap, SEO routes/metadata: PASS.
 - Game-core/world validation: 14/14 passed.
@@ -58,6 +61,7 @@ No new control was added by QA. The Web Developer's keyboard behavior applies to
 - Generated offline shell, interface hierarchy/shell geometry, archive/relationships/local assets and media manifest: PASS.
 
 ### Integrated desktop/mobile Chromium
+
 - Actions run #47125530253, job 144320752198, exact HEAD 1c3afc5: **PASS**.
 - Desktop 1440 × 960; mobile/touch emulation 390 × 844.
 - Browser artifact jihanki-browser-qa-1788, ID 15732740454: https://github.com/ilyaminineli/jihanki-site/actions/runs/47125530253/artifacts/15732740454
@@ -68,6 +72,7 @@ No new control was added by QA. The Web Developer's keyboard behavior applies to
 - Round action targets measured 36.38 × 34.92 CSS px desktop and 27.07 × 25.99 CSS px mobile emulation. Physical touch comfort remains unverified.
 
 ### Memory Weave source semantics
+
 - Documentary connection uno-misaki-two-views: source IDs photo-251 and photo-206; caveat: records do not establish exact route/order.
 - Interpretive connection uno-misaki-field-to-work: source IDs daily-2026-07-25, sound-12 and tunnel; caveat: does not prove that the bicycle bell is audible in the finished video.
 - Global world.archiveRecordIds contains six IDs: Forecourt entry photo-02 and five Memory Weave endpoints. Global status becomes 6 / 6; the thread itself still has five endpoints. QA asserts the five exact endpoint IDs separately. Do not explain the fraction to an unfamiliar participant before observing their interpretation.

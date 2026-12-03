@@ -1143,7 +1143,9 @@ function openNotebookSourceRecord(button) {
     announce("THE FIELD NOTEBOOK SOURCE CANNOT BE OPENED RIGHT NOW.");
     return false;
   }
-  announce("OPENING NOTEBOOK SOURCE / " + String(record.title || record.id) + ".");
+  announce(
+    "OPENING NOTEBOOK SOURCE / " + String(record.title || record.id) + ".",
+  );
   window.JIHANKI_MACHINE?.openItem?.(record);
   return true;
 }
@@ -1219,7 +1221,9 @@ if (screen) {
   screen.addEventListener(
     "click",
     (event) => {
-      const notebookSource = event.target.closest("[data-game-notebook-source]");
+      const notebookSource = event.target.closest(
+        "[data-game-notebook-source]",
+      );
       const traceAction = event.target.closest("[data-game-hotspot]");
       const dialogButton = event.target.closest("[data-game-dialog]");
       const back = event.target.closest("[data-back-to-trace]");
@@ -1390,7 +1394,9 @@ if (artifactContent) {
   artifactContent.addEventListener(
     "click",
     (event) => {
-      const notebookSource = event.target.closest("[data-game-notebook-source]");
+      const notebookSource = event.target.closest(
+        "[data-game-notebook-source]",
+      );
       const action = event.target.closest("[data-game-trace-action]");
       const exportButton = event.target.closest("[data-game-export]");
       const resetButton = event.target.closest("[data-game-reset]");

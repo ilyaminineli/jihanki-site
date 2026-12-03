@@ -8,7 +8,7 @@
 
 Keep the cabinet, its material character, its controls, the three existing scenes, the current archive relationships and the existing machine-owned reading window.
 
-Redesign only the *information architecture of the game CRT*. Stop treating the CRT as a miniature game HUD. Treat it as a small, readable machine instrument: one place, one meaningful state, one clear instruction, and a short set of understandable actions.
+Redesign only the _information architecture of the game CRT_. Stop treating the CRT as a miniature game HUD. Treat it as a small, readable machine instrument: one place, one meaningful state, one clear instruction, and a short set of understandable actions.
 
 The cabinet already supplies atmosphere. The CRT does not need to reproduce that atmosphere with layers of tiny labels, pseudo-spatial hotspots and multiple status lines. Its job is to make the next interaction obvious.
 
@@ -43,13 +43,13 @@ The player should not need to read a HUD, decode an icon set, inspect several ti
 
 The default scene should have only five visual regions:
 
-| Region | Content | Rule |
-|---|---|---|
-| Identity | Scene name + DOCUMENTARY / INTERPRETIVE / FICTION label | One compact line; no duplicate quest counters |
-| Heading | One large title | The most legible text in the CRT |
-| Orientation | One visible sentence | No hidden `READ ORIENTATION` disclosure for essential instructions |
-| Evidence / mechanism | One simple, large visual or a short structured evidence list | Show only information needed for the current decision |
-| Action + response | One primary action, up to two secondary actions, and one feedback line | Make the next action unmistakable |
+| Region               | Content                                                                | Rule                                                               |
+| -------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Identity             | Scene name + DOCUMENTARY / INTERPRETIVE / FICTION label                | One compact line; no duplicate quest counters                      |
+| Heading              | One large title                                                        | The most legible text in the CRT                                   |
+| Orientation          | One visible sentence                                                   | No hidden `READ ORIENTATION` disclosure for essential instructions |
+| Evidence / mechanism | One simple, large visual or a short structured evidence list           | Show only information needed for the current decision              |
+| Action + response    | One primary action, up to two secondary actions, and one feedback line | Make the next action unmistakable                                  |
 
 Remove duplicated or decorative status from the default view. Pocket count, Notebook count, save scope and persistence details belong in their respective panels unless they are directly relevant to the current decision. The machine's archive credit counter should not visually compete with the game's scene identity.
 
@@ -115,7 +115,7 @@ The current mapping discrepancy needs a Game Designer decision before the contro
 
 ## 6. Evidence should be legible, not spatially busy
 
-The present hotspot-stage metaphor is trying to make a small diagram behave like a point-and-click game scene. At phone scale, the useful part is the *relationship between pieces of evidence*, not the number of hotspot rectangles.
+The present hotspot-stage metaphor is trying to make a small diagram behave like a point-and-click game scene. At phone scale, the useful part is the _relationship between pieces of evidence_, not the number of hotspot rectangles.
 
 Use a single semantic visual per scene:
 
