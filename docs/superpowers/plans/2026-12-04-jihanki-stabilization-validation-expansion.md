@@ -1,6 +1,6 @@
 # JIHANKI — Stabilization, Validation and World Expansion Implementation Plan
 
-> **For agentic workers:** Execute task-by-task in the current session. Each implementation task uses test-first verification and a separate commit. Do not switch branches or integrate to main.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (\`- [ ]\`) syntax for tracking. Each implementation task uses test-first verification and a separate commit. Do not switch branches or integrate to main.
 
 **Goal:** Stabilize the current machine-hosted JIHANKI game, evaluate the existing three-scene experience with unfamiliar visitors, improve only demonstrated problems, and then implement only individually approved new mechanics.
 
@@ -293,10 +293,7 @@
 - [ ] **Step 6: Repeat the relevant uncoached observation after any substantial interaction redesign.**
   - Distinguish observed improvement from a passing automated test.
 - [ ] **Step 7: Commit each bounded improvement separately.**
-  ~~~bash
-  git add <approved-source-paths> <regression-test-paths>
-  git commit -m "fix: address observed JIHANKI gameplay friction"
-  ~~~
+  Commit each bounded change separately, staging only the exact source and regression-test paths named in its owner-approved implementation brief. Include the approved finding ID in the commit message.
 
 ## Task 9: Propose each new mechanic separately (Milestone C design gate)
 
@@ -320,10 +317,7 @@
   - Record the exact approval and approved scope in that brief. No implementation before that approval.
   - If the owner declines or defers it, preserve the decision and do not silently reintroduce it under another name.
 - [ ] **Step 5: Commit the individual design brief.**
-  ~~~bash
-  git add docs/design/mechanics/<mechanic-id>-<name>.md
-  git commit -m "docs: propose JIHANKI mechanic <mechanic-id>"
-  ~~~
+  Commit the individual design brief at the exact path selected for that mechanic. Use its stable mechanic ID in the commit message.
 
 ## Task 10: Implement individually approved C mechanics
 
