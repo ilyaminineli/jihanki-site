@@ -45,6 +45,18 @@
   z-index: 50;
   pointer-events: none;
 }
+#memory-bay-video { left: 80px; top: 625px; }
+#memory-bay-photo { left: 240px; top: 625px; }
+#memory-bay-utau { left: 400px; top: 625px; }
+#memory-bay-text { left: 560px; top: 625px; }
+#memory-bay-music { left: 80px; top: 951px; }
+#memory-bay-sound { left: 240px; top: 951px; }
+#memory-bay-notes { left: 400px; top: 951px; }
+#memory-bay-performance { left: 560px; top: 951px; }
+#products .memory-bay.is-selected {
+  border-color: rgba(255, 196, 125, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(255, 196, 125, 0.18);
+}
 #products .memory-bay {
   position: absolute;
   box-sizing: border-box;
@@ -479,6 +491,25 @@
   flex: 0 1 auto;
   color: rgba(195, 206, 197, 0.74);
   text-align: right;
+}
+/* Selector controls keep a readable numeral; the label is exposed through native button semantics. */
+#product-selectors .product {
+  font-size: 0;
+  line-height: 0;
+  text-shadow: none;
+}
+#product-selectors .product[aria-pressed="true"] .product-number {
+  background: rgba(255, 196, 125, 0.14);
+}
+#screen-content .crt-game-layout .crt-game-hotspot {
+  min-width: 22px;
+  max-width: 34px;
+  min-height: 16px;
+  padding: 2px;
+}
+#screen-content .crt-game-layout .crt-game-hotspot-label {
+  font-size: 5px;
+  line-height: 1.15;
 }
 @media (prefers-reduced-motion: reduce) {
   #product-selectors .product,
