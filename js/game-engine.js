@@ -968,7 +968,6 @@
           next.confirmedArchiveConnectionIds = [];
         if (!next.confirmedArchiveConnectionIds.includes(id))
           next.confirmedArchiveConnectionIds.push(id);
-        stateApi.appendNotebook; // Keep this action's reward inside the engine transaction.
         addNote(next, {
           text: connection.discoveryText,
           truthLayer: connection.truthLayer || "interpretive",
