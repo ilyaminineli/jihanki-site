@@ -66,7 +66,7 @@
       artifactWidthToggle.textContent = wide ? "STANDARD WIDTH" : "WIDE VIEW";
       artifactWidthToggle.setAttribute(
         "aria-label",
-        wide ? "Switch to standard window width" : "Switch to wide window",
+        wide ? "STANDARD WIDTH — switch to standard view" : "WIDE VIEW — switch to wide layout",
       );
       artifactWidthToggle.title = wide
         ? "Switch this record window to standard width"
