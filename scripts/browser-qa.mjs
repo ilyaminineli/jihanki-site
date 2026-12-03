@@ -367,6 +367,16 @@ async function runViewport(browser, spec) {
       state: "visible",
       timeout: 5000,
     });
+    await page.waitForFunction(
+      () => {
+        const button = document.querySelector(
+          "#artifact-content .artifact-locations .location-link",
+        );
+        return button && parseFloat(getComputedStyle(button).fontSize) >= 12;
+      },
+      null,
+      { timeout: 5000 },
+    );
     const wideRelationMetrics = await page.evaluate(() => {
       const cards = [
         ...document.querySelectorAll(
@@ -1854,6 +1864,14 @@ async function runViewport(browser, spec) {
       state: "visible",
       timeout: 5000,
     });
+    await page.waitForFunction(
+      () => {
+        const legend = document.querySelector("#artifact-content .memory-map-panel .map-legend");
+        return legend && parseFloat(getComputedStyle(legend).fontSize) >= 11;
+      },
+      null,
+      { timeout: 5000 },
+    );
   }
   for (const mode of ["memory", "geography", "trails"]) {
     if (mode !== "memory") await activate(page.locator('[data-map-mode="' + mode + '"]'));

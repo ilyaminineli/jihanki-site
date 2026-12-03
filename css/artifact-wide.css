@@ -30,7 +30,8 @@
   min-height: 42px;
   margin: 4px 6px 4px 0;
   padding: 9px 12px;
-  font: 12px/1.45 var(--jhk-font-mono) !important;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
   min-height: 42px !important;
   white-space: normal;
   text-align: left;
