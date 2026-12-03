@@ -1,3 +1,26 @@
+## Current second-round Sound Designer continuation — 3 December 2026
+
+> This entry supersedes older source-head and CI-status statements below wherever they conflict. Historical handoff entries remain as an audit trail.
+
+- **Role / assignment:** Sound Designer; JH-SND-001 / JH-FTR-016. No role change.
+- **Repository / locked branch:** `ilyaminineli/jihanki-site` / `game-design` only.
+- **Starting HEAD inspected in this round:** `e366c43da23d3d004361e6af6e4280b073d0e0b7`.
+- **Latest remote HEAD inspected before this Sound update:** `8f10453992ecb185cf247c508cba3b83eceb75eb`.
+- **Mandatory research:** reviewed the second-round prompt; README; Machine Integration Contract; Archive Gameplay Execution Plan/Vision; Gameplay Direction; Development Milestones; Figma Concept Notes; Work Board; Feature Registry; relevant agent handoffs; QA report/playtest guide; owner-correction index and full JH-UI-001 brief.
+- **Owner-correction scope:** JH-UI-001 reviewed; no item directly assigns a Sound-owned runtime correction. C1–C4 remain `IN_PROGRESS`; C5 remains `BLOCKED`. The original ledger was not edited.
+- **Sound-owned paths:** `data/game-soundscape.json`, `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md`, and `docs/agents/handoffs/sound-designer.md`.
+- **Current finding:** Memory Weave's `sound-12` is an archive-only bicycle-bell record opened through the canonical archive player, not a machine cue. The finished `TUNNEL` soundtrack is not claimed to contain the bell.
+- **Mute distinction:** global machine mute controls the ambient loop and machine one-shots/sequences; it does not mute/pause foreground archive audio/video. The record player has local, non-persistent volume/mute controls. Active archive media uses `JIHANKI_AUDIO.bindMedia()` to set the machine loop target to zero while it plays. The Soundscape JSON and design document now state this source-level distinction.
+- **Memory Weave source count:** five connection endpoints remain distinct from the six game-wide source IDs (`photo-02` plus five thread endpoints); global `6 / 6` does not create a sixth Memory Weave endpoint.
+- **Shared audio boundary:** `window.JIHANKI_AUDIO` remains the sole machine-audio owner; Systems remains audio-agnostic. No parallel player, loop, persistent mute preference, sound-12 cue, new control or sound-dependent clue was added.
+- **Latest completed CI:** QA baseline #487 / `47123017824` on source/test HEAD `85dd5f99e58d7893a054d1f06a34cbb5abe2efe3`: **133/133 passed**, including all four Sound subtests. Archive #1781 / `47123017697` on the same source HEAD: diagnostic full suite **133/133** and game-core **14/14** passed; offline-shell validation failed and archive/reference checks were skipped. Media-manifest validation passed. Desktop/mobile Chromium job was still running at the last check.
+- **Manual acceptance remains open:** audible playback of `sound-12`; ambient suppression/recovery; global mute vs per-record mute; machine one-shot stop latency; shared mute persistence after reload; physical keyboard/touch/screen-reader; muted progression. No local checkout, local Node execution, local `git status` or audible audition is claimed.
+- **Coordinator handoff:** Work Board's cue-count coordination note is stale because QA #487 passes the test; Feature Registry still lacks JH-FTR-016. Both are Integration-Coordinator-owned and were not edited by Sound.
+- **Task state:** keep JH-SND-001 `owner-test-needed` pending actual audible browser/device and owner acceptance. No JH-UI-001 item was marked solved.
+- **Commit record:** the Sound audit/content commit and follow-up handoff metadata commit are listed immediately below after creation.
+
+---
+
 ## Current live-branch continuation — 3 December 2026
 
 > This entry supersedes older HEAD and CI-status statements below wherever they conflict. Historical handoff entries are retained as an audit trail.

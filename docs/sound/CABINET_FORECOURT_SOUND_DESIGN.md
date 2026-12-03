@@ -442,3 +442,67 @@ No local checkout or `git status` was available in this session. No local Node c
 | `data/media-manifest.json` | `78263ffd2edbb40fd1c39c68a4362931aa081a34` | Confirms source media paths; read only |
 | `tests/soundscape-handoff.test.mjs` | `875a0eaf68305fa0cfe7ca013f9544fc83bb359c` | QA-owned regression assertions; read only |
 
+## 13. Second-round shared-audio reconciliation — 3 December 2026
+
+**Role / task:** Sound Designer — `JH-SND-001` / `JH-FTR-016`  
+**Locked branch:** `game-design`  
+**Source HEAD inspected before this Sound update:** `8f10453992ecb185cf247c508cba3b83eceb75eb`  
+**Round direction:** validate the existing Three Marks and Memory Weave experience; do not rebuild the engine, add another archive cluster, or author a new sound-led puzzle.
+
+### Foreground archive media and shared machine mute
+
+Memory Weave's `sound-12` endpoint remains a canonical archive recording, not a game cue. Its archive record is **“Uno-Misaki — bicycle bell (Ring)”**, stored at `media/sound/taki/Ring.opus`; the archive record and media manifest agree on the source path. It identifies the bicycle bell rung during the Uno-Misaki Tunnel visit. The interpretive connection to `tunnel` does not establish that the bell is audible in the finished audiovisual work.
+
+The active player route is the existing JIHANKI archive viewer. Memory Weave's `thread-bell` action opens `sound-12` through the archive-record route. `js/machine.js` uses `JIHANKI_MEDIA_RECORD.render/bind` for audio records and calls `JIHANKI_AUDIO.bindMedia(body)`. `js/media-record.js` provides explicit Play/Pause, per-record Mute and volume controls; the audio element does not autoplay and playback starts after an explicit player action.
+
+`JIHANKI_AUDIO.bindMedia()` tracks the media element's play/pause/end/error lifecycle. While foreground audio/video is active, `targetVolume()` sets the machine ambient-loop target to zero. When the media pauses/ends, or the record overlay closes and pauses/clears the media, the existing machine profile can return.
+
+**Global mute scope is narrower than “mute every media element.”** The original HOME/maintenance/M shortcut controls the shared `jihanki.audio.muted.v1` machine-audio preference: the ambient loop and machine one-shots/sequences. It pauses and rewinds active machine one-shots and cancels any queued sequence tail. It does **not** mute or pause an already playing foreground archive audio/video element; that element is controlled by its own record-player controls. Those per-record volume/mute controls are local to that player and do not create another persistent machine mute preference.
+
+This distinction follows the existing control label (“background ambience and vending-machine sounds”) and active source behaviour. Do not describe the global machine mute as silencing a currently playing archive source. Do not wire `sound-12` into the machine soundscape, ambient loop, `JIHANKI_AUDIO.sfx()`, a second player or a progression condition. The optional `eli-texture-road-crickets` candidate remains disabled pending its separate mute-safe, scene-scoped playback requirement.
+
+### Memory Weave source-count context
+
+The Game Designer's current moderator protocol distinguishes **five investigation endpoints** from the **six game-wide source IDs**: the Forecourt entry photograph `photo-02` plus those five Memory Weave endpoints. The CRT's global source counter can therefore read `6 / 6 SOURCES READ` after all six records are opened. This does not create a sixth Memory Weave connection endpoint. The authored documentary and interpretive connections retain their own endpoint lists, with `sound-12` only in the interpretive field-to-work connection. Preserve the existing caveat about the finished `TUNNEL` video's audio.
+
+### Live source reconciliation
+
+- `js/audio.js` remains the sole owner of the ambient loop, existing profiles, the shared machine mute preference and machine one-shot/sequence playback.
+- `js/machine.js` owns archive record open/close and calls `JIHANKI_AUDIO.bindMedia()` for rendered document/audio/video content. Closing a record pauses media, clears the active-media set and releases panel suppression.
+- `js/media-record.js` owns the per-record Play/Pause, mute and volume controls. These do not replace or persist the shared machine mute preference.
+- `js/game/cabinet-host.mjs` continues to issue direct cue calls after accepted machine actions. The Systems engine remains audio-agnostic; do not add duplicate dispatch from its subscription payload.
+- `data/game-soundscape.json` remains declarative metadata, not a second runtime controller. Its cue map does not include `sound-12` or `Ring.opus`.
+
+No runtime change is justified. This continuation clarifies only the Soundscape metadata, sound-design document and Sound handoff.
+
+### Parallel work preserved and verification
+
+Newer Systems, Game Design and QA commits were inspected. The latest Game Design changes distinguish the six-record game-wide counter from the five thread endpoints; the latest QA changes check the in-game Notebook access and expect the global `6 / 6` counter. Those commits did not change active audio runtime, archive-media playback, Soundscape source IDs or Systems sound-event vocabulary.
+
+- QA baseline **#487 / Actions ID `47123017824`**, source/test HEAD `85dd5f99e58d7893a054d1f06a34cbb5abe2efe3`: **133 tests, 133 passed, 0 failed, 0 skipped, 0 TODO**. All four Sound subtests passed: source/API references; shared audio API/profile/cue keys; active one-shot stop and queued-sequence cancellation on machine mute; exactly-once accepted flagged-`operate` cue.
+- Archive workflow **#1781 / Actions ID `47123017697`**, source HEAD `85dd5f99e58d7893a054d1f06a34cbb5abe2efe3`: diagnostic full Node suite **133/133** and game-core tests **14/14** passed. The archive job failed at `node scripts/build-service-worker-shell.mjs --check` because the generated offline-shell manifest reports application/runtime/media paths as missing; archive/reference checks were skipped. Media-manifest validation passed.
+- The same #1781 desktop/mobile Chromium job was still running at the last status check. No result is claimed for that job.
+
+The completed QA run is for the preceding source/test SHA, not this Sound documentation update. These are automated/source results, not audible playback evidence. No local checkout, local `git status`, local Node execution or audible browser/device session is available in this role environment. No measurement is claimed for media fade, loop recovery, machine one-shot stop latency, per-record mute, foreground-media interaction or physical preference persistence.
+
+### Owner corrections, dependencies and listening acceptance
+
+- Reviewed `docs/implementation/owner-correction-briefs/README.md` and the complete `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md` brief. No item directly assigns a Sound-owned runtime correction. C1–C4 remain `IN_PROGRESS`; C5 remains `BLOCKED`. C5 includes audio continuity/regression, but depends on C1–C4 and must not be marked solved from Sound documentation or automated tests.
+- The Work Board retains JH-SND-001 as `owner-test-needed` and still asks for cue-count-test coordination, although QA #487 includes and passes that test. The Feature Registry still has no `JH-FTR-016` row. Both are Integration-Coordinator-owned; Sound did not edit them.
+- **Owner/device listening pass:** (1) confirm no playback before interaction and that the shared machine loop starts after the first supported user gesture; (2) open Memory Weave's SOUND / BELL record and play `sound-12`; (3) listen for ambient fade-out during playback and profile recovery after pause/end/close; (4) toggle global machine mute during archive playback and verify its scope—machine ambience/cues muted, foreground record controlled by its own player; (5) exercise the record player's local mute/volume independently; (6) test selector, cooling-switch, Carbon Slip and HOME cues plus mute during a machine one-shot/sequence; (7) verify shared machine mute after reload and confirm written progression remains usable while muted.
+- No new sound-led mechanic or player-facing control is proposed. Complete the existing uncoached Three Marks / Memory Weave evaluation before expanding the Sound role.
+
+### Current source revisions inspected
+
+| Path | Blob SHA | Ownership / relevance |
+| --- | --- | --- |
+| `data/game-soundscape.json` | `ccc54e8c4fed9dc38df7e4fcf546018c741e1a23` | Sound-owned declarative map; clarified in this continuation |
+| `js/audio.js` | `af93927f996321de5353d18da882858e0db4ed79` | Web-owned shared machine audio; read only |
+| `js/machine.js` | `14ca46845090911152cd1a43bf5d5b430f295068` | Machine/archive record lifecycle; read only |
+| `js/media-record.js` | `9c419990187eb752306ffc90b9b3963255669845` | Canonical archive audio/video player; read only |
+| `js/game/cabinet-host.mjs` | `f2ad597d515d3a676ac1b6faec9db4f715b7aaea` | Web-owned game host; read only |
+| `data/archive.js` | `401de1a2037081d201158ed73671b23410b70877` | Canonical `sound-12` record; read only |
+| `data/media-manifest.json` | `78263ffd2edbb40fd1c39c68a4362931aa081a34` | Confirms `Ring.opus` path; read only |
+| `data/game/world.json` | `33f5cce100c68855f440498e1777a09f42d682d1` | Memory Weave route and interpretive caveat; read only |
+| `tests/soundscape-handoff.test.mjs` | `875a0eaf68305fa0cfe7ca013f9544fc83bb359c` | QA-owned Sound contract tests; read only |
+
