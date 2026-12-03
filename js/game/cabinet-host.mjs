@@ -586,7 +586,7 @@ function renderPocketDetailsDialog(objectId) {
     inspectionMarkup +
     useMarkup +
     sourceMarkup +
-    '<p class="game-pocket-boundary">This item belongs to your game save. It does not change archive records, your archive collection or purchase receipts.</p>' +
+    '<p class="game-pocket-boundary">This item belongs to your game save. It does not alter canonical archive records, archive Collection or transaction receipts.</p>' +
     "</section>"
   );
 }
