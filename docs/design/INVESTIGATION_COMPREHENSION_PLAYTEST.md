@@ -96,7 +96,10 @@ Once Memory Weave is entered, do not enumerate the five sources for the particip
 - whether they compare the contents of the sources, rather than simply opening every item to satisfy the gate;
 - whether they can explain what each group of sources contributes to a connection.
 
+**Moderator observation about the current source counter:** the Memory Weave scene has five investigation endpoints, but the shared game-world archive register also includes the Forecourt entry photograph `photo-02`. The CRT evidence-table summary currently calculates its read count from that world-wide six-record register, so the visible fraction may refer to five Memory Weave endpoints plus the entry photograph rather than five endpoints alone. Do not explain this to the participant in advance. Record whether they understand the fraction, whether they assume there is a sixth hidden Memory Weave record, and whether they can distinguish the scene's five connection endpoints from the game's overall archive source list. The exact-head browser test has reported a mismatch on the five-source count at desktop and mobile, so treat the runtime/test interpretation as under investigation, not as an accepted result.
+
 Do not equate an endpoint being opened with a participant having read or understood it. Record both the action and what the participant says the source contributed.
+
 
 ### C. Understanding the two connections
 
