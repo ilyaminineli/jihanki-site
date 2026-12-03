@@ -11,6 +11,10 @@ This directory is organised by the purpose of each document. **Keep the document
 - [Development Milestones](project/DEVELOPMENT_MILESTONES.md) — staged roadmap and acceptance criteria.
 - [Experience Terminology](project/EXPERIENCE_TERMINOLOGY.md) — shared vocabulary.
 
+## Approved development design
+
+- [Stabilization, Gameplay Improvement and World Expansion](superpowers/specs/2026-12-04-jihanki-game-stabilization-validation-expansion-design.md) — owner-approved A → B → C milestone sequence, exact-head baseline, stage gates and implementation constraints; detailed design awaiting review.
+
 ## Design and research
 
 - [Cabinet Forecourt Game Design](design/CABINET_FORECOURT_GAME_DESIGN.md) — current vertical-slice design and control mapping.
