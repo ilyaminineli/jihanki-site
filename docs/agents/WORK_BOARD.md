@@ -81,7 +81,7 @@ No JH-UI-001 item is SOLVED or DEFERRED. A source file, code commit, documentati
 
 ## Current CI evidence
 
-- Exact source/test HEAD: `a73e51100bc29dc9e071e24ec30618351299b7f2` on `game-design`.
+- Exact runtime source/test HEAD: `3bf9d7203d68b009e094d5cab5f69e799808533d` on `game-design`.
 - QA baseline workflow run 47025417854 / Actions `47025417854`: **passed**; the browser-state and archive regression job completed successfully. This Work Board does not assert a specific test count for that run.
 - Archive run 47025417915 / Actions `47025417915`: **passed** syntax, sitemap/SEO, game/schema validation, full regression, generated-shell check, interface hierarchy, archive relationships/local assets and media manifest.
 - Desktop/mobile Chromium job `143976994512` in run 47025417915: **passed** the real desktop/mobile browser QA step and uploaded screenshots/accessibility reports. The job record supports a successful browser QA result; do not attribute a specific player-flow script or exact viewport sizes unless they are read from the artifact itself. Artifact [`jihanki-browser-qa-1754`](https://github.com/ilyaminineli/jihanki-site/actions/runs/47025417915/artifacts/15681191389) / ID `15681191389`.
