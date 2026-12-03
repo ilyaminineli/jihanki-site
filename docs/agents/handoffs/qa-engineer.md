@@ -9,7 +9,7 @@
 **Starting live remote HEAD:** 99e8e63d39f69bacb3163cfcf468314e62b6b332.  
 **Latest inspected/tested HEAD:** 1c3afc5ffbe2c8a6b9194025a941763d42f80faf.  
 **QA implementation commits:** e366c43da23d3d004361e6af6e4280b073d0e0b7; 807565139881374d71944d840901eeca3ff6ed20; 9a9bf68c64ba2c214c2285b434ee8ac3d865aac5; bbe03c3191a0dfea9759b4e9560a05260da84d12; 1c3afc5ffbe2c8a6b9194025a941763d42f80faf. Concurrent Game Designer, Systems, Sound and Web changes were preserved.  
-**QA documentation commit:** record the resulting SHA after this report/guide/handoff update is pushed.  
+**QA documentation snapshot commit:** c602e743c8c7d7d88c0538d8be50f90f183c0ef1 (publishes the current QA report, playtest guide and live handoff). The follow-up metadata update is documentation-only; executable source remains the tested 1c3afc5 candidate.  
 **Local checkout:** unavailable. No local working-tree cleanliness, git status or local Node execution is claimed. Remote GitHub reads/writes used exact game-design refs and expected-HEAD guards.  
 **PR/release:** no PR creation/merge, deployment, release or write to main/another branch was performed.
 
