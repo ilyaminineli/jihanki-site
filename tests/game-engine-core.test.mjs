@@ -209,14 +209,8 @@ test("the engine accepts the current composite Cabinet Forecourt data without ed
   engine.enterScene("machine-interior");
   engine.inspect("relay-plate");
   engine.performAction("return-pipe");
-  assert.equal(
-    engine.useObject("obj-carbon-slip", "slip-slot").accepted,
-    true,
-  );
-  assert.equal(
-    engine.performAction("cooling-switch").accepted,
-    true,
-  );
+  assert.equal(engine.useObject("obj-carbon-slip", "slip-slot").accepted, true);
+  assert.equal(engine.performAction("cooling-switch").accepted, true);
   assert.equal(
     engine.getSnapshot().questProgress["quest-three-marks"].status,
     "ready",
@@ -231,10 +225,7 @@ test("the engine accepts the current composite Cabinet Forecourt data without ed
   );
   assert.ok(!wrong.snapshot.inventoryObjectIds.includes("obj-return-rubbing"));
   assert.equal(engine.performAction("pulse-cycle-selector").accepted, true);
-  assert.equal(
-    engine.getSnapshot().flags["three-pulse-cycle-selected"],
-    true,
-  );
+  assert.equal(engine.getSnapshot().flags["three-pulse-cycle-selected"], true);
   const correct = engine.performAction("three-cut-marks");
   assert.equal(correct.accepted, true);
   assert.equal(correct.result.questId, "quest-three-marks");
@@ -247,7 +238,6 @@ test("the engine accepts the current composite Cabinet Forecourt data without ed
   );
   assert.deepEqual(world.scenes[0].spots[0].id, "cabinet-face");
 });
-
 
 test("Three Marks distinguishes incomplete, misaligned and correct states and preserves both mechanism controls through save import", async () => {
   const api = await loadApi();
@@ -274,13 +264,18 @@ test("Three Marks distinguishes incomplete, misaligned and correct states and pr
     readyWrong.snapshot.questProgress["quest-three-marks"].status,
     "ready",
   );
-  assert.ok(!readyWrong.snapshot.inventoryObjectIds.includes("obj-return-rubbing"));
+  assert.ok(
+    !readyWrong.snapshot.inventoryObjectIds.includes("obj-return-rubbing"),
+  );
 
   // Prove the cycle choice is reversible before a successful comparison.
   assert.equal(engine.performAction("pulse-cycle-selector").accepted, true);
   assert.equal(engine.getSnapshot().flags["three-pulse-cycle-selected"], true);
   assert.equal(engine.performAction("pulse-cycle-selector").accepted, true);
-  assert.notEqual(engine.getSnapshot().flags["three-pulse-cycle-selected"], true);
+  assert.notEqual(
+    engine.getSnapshot().flags["three-pulse-cycle-selected"],
+    true,
+  );
   const reversibleWrong = engine.performAction("three-cut-marks");
   assert.equal(reversibleWrong.accepted, true);
   assert.equal(reversibleWrong.result.comparison, "misaligned");
@@ -290,23 +285,37 @@ test("Three Marks distinguishes incomplete, misaligned and correct states and pr
   const importedSteady = restoredSteady.importSave(steadySave);
   assert.equal(importedSteady.accepted, true);
   assert.equal(importedSteady.snapshot.flags["cooling-relay-on"], true);
-  assert.notEqual(importedSteady.snapshot.flags["three-pulse-cycle-selected"], true);
+  assert.notEqual(
+    importedSteady.snapshot.flags["three-pulse-cycle-selected"],
+    true,
+  );
   assert.equal(
     restoredSteady.performAction("three-cut-marks").result.comparison,
     "misaligned",
   );
 
-  assert.equal(restoredSteady.performAction("pulse-cycle-selector").accepted, true);
+  assert.equal(
+    restoredSteady.performAction("pulse-cycle-selector").accepted,
+    true,
+  );
   const cycleSave = restoredSteady.exportSave();
   const restoredCycle = api.create({ world });
   const importedCycle = restoredCycle.importSave(cycleSave);
   assert.equal(importedCycle.accepted, true);
-  assert.equal(importedCycle.snapshot.flags["three-pulse-cycle-selected"], true);
+  assert.equal(
+    importedCycle.snapshot.flags["three-pulse-cycle-selected"],
+    true,
+  );
 
   const complete = restoredCycle.performAction("three-cut-marks");
   assert.equal(complete.accepted, true);
-  assert.equal(complete.snapshot.questProgress["quest-three-marks"].status, "complete");
-  assert.ok(complete.snapshot.inventoryObjectIds.includes("obj-return-rubbing"));
+  assert.equal(
+    complete.snapshot.questProgress["quest-three-marks"].status,
+    "complete",
+  );
+  assert.ok(
+    complete.snapshot.inventoryObjectIds.includes("obj-return-rubbing"),
+  );
   assert.equal(
     restoredCycle.performAction("three-cut-marks").result.alreadyCompleted,
     true,
@@ -541,8 +550,13 @@ test("invalid content and unknown condition references are rejected before engin
   invalidCondition.quests[0].stages[0].conditions[0].objectId = "missing";
   assert.throws(() => api.create(invalidCondition), /unknown object/);
   const invalidSolution = definition();
-  invalidSolution.quests[0].solutionConditions = [{ type: "unsupported-solution" }];
-  assert.throws(() => api.create(invalidSolution), /solutionConditions.*unsupported/);
+  invalidSolution.quests[0].solutionConditions = [
+    { type: "unsupported-solution" },
+  ];
+  assert.throws(
+    () => api.create(invalidSolution),
+    /solutionConditions.*unsupported/,
+  );
 });
 
 test("a malformed save state is never accepted by the runtime validator", async () => {

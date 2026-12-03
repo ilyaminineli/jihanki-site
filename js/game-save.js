@@ -211,8 +211,7 @@
         // A backup is still the only remaining save when the primary key is
         // absent. Do not silently discard an unusable backup: preserve its
         // raw contents and report why the engine had to start a new session.
-        const warning =
-          "invalid-backup-" + (backup.reason || "invalid-save");
+        const warning = "invalid-backup-" + (backup.reason || "invalid-save");
         preserveRecovery(storage, backupRaw, warning, now);
         return {
           state: freshState(),

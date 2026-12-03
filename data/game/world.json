@@ -4,9 +4,7 @@
   "title": "Cabinet Forecourt — CRT Trace",
   "description": "An optional fictional machine-world trace reached through the canonical PHOTO archive and rendered entirely inside the original JIHANKI CRT. The physical cabinet remains the persistent world and interface.",
   "startingSceneId": "cabinet-forecourt",
-  "archiveRecordIds": [
-    "photo-02"
-  ],
+  "archiveRecordIds": ["photo-02"],
   "audio": {
     "ambient": "media/sound/jihanki-sfx/jihanki-music-loop.opus",
     "description": "Use only the original window.JIHANKI_AUDIO owner and shared mute preference. Ambient sound is optional and never carries an essential clue."
@@ -22,9 +20,7 @@
       "description": "The display shows a vending machine beneath a roadside shelter. Its CRT is on, but there is no clear instruction on the screen.",
       "orientation": "PHOTO opens canonical photo-02; FOLLOW RETURN TRACE enters or resumes this CRT view. Physical HOME exits to ordinary JIHANKI home without clearing the game save; BACK TO TRACE restores the saved game view after archive browsing.",
       "entryConditions": [],
-      "exits": [
-        "machine-interior"
-      ],
+      "exits": ["machine-interior"],
       "spots": [
         {
           "id": "cabinet-face",
@@ -91,9 +87,7 @@
       "description": "A small service diagram shows a relay plate, a return pipe and a paper slot. Three marks are stamped beside the relay.",
       "orientation": "BACK TO TRACE restores this view after archive browsing; MEMORY / PICK UP opens the game Pocket. Physical HOME exits to ordinary JIHANKI home without clearing the game save; use the channel-return hotspot to return to Forecourt.",
       "entryConditions": [],
-      "exits": [
-        "cabinet-forecourt"
-      ],
+      "exits": ["cabinet-forecourt"],
       "spots": [
         {
           "id": "relay-plate",
@@ -188,12 +182,8 @@
       "sourceRecordIds": [],
       "stackable": false,
       "persistent": true,
-      "useTargets": [
-        "slip-slot"
-      ],
-      "availableSceneIds": [
-        "cabinet-forecourt"
-      ]
+      "useTargets": ["slip-slot"],
+      "availableSceneIds": ["cabinet-forecourt"]
     },
     {
       "id": "obj-return-rubbing",

@@ -146,19 +146,84 @@
   max-width: none;
 }
 /* Pocket object inspection: one selected object per machine-window view. */
-.game-pocket-detail { display: grid; gap: 14px; }
-.game-pocket-kicker { margin: 0; color: var(--jhk-color-gray-170); font: 11px/1.5 var(--jhk-font-mono); letter-spacing: 0.1em; }
-.game-pocket-title { margin: -5px 0 0; color: var(--jhk-text-strong); font: 400 25px/1.2 var(--jhk-font-display); letter-spacing: 0.035em; }
-.game-pocket-description, .game-pocket-section p, .game-pocket-boundary { margin: 0; color: var(--jhk-color-gray-221); font: 15px/1.7 var(--jhk-font-body); overflow-wrap: anywhere; }
-.game-pocket-facts { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 0; padding: 10px 0; border-top: 1px solid var(--jhk-color-gray-255-a-1800); border-bottom: 1px solid var(--jhk-color-gray-255-a-1800); }
-.game-pocket-facts div { display: grid; gap: 3px; }
-.game-pocket-facts dt, .game-pocket-section h3 { margin: 0; color: var(--jhk-color-gray-170); font: 10px/1.4 var(--jhk-font-mono); letter-spacing: 0.1em; }
-.game-pocket-facts dd { margin: 0; color: var(--jhk-color-gray-238); font: 13px/1.5 var(--jhk-font-label); }
-.game-pocket-section { display: grid; gap: 8px; padding-top: 10px; border-top: 1px solid var(--jhk-color-gray-255-a-1400); }
-.game-pocket-section ul { display: grid; gap: 8px; margin: 0; padding-left: 18px; color: var(--jhk-color-gray-221); font: 14px/1.6 var(--jhk-font-body); }
-.game-pocket-section li strong, .game-pocket-section li span { display: block; }
-.game-pocket-section li strong { color: var(--jhk-color-gray-170); font: 10px/1.4 var(--jhk-font-mono); letter-spacing: 0.06em; }
-.game-pocket-boundary { padding: 10px 12px; border-left: 2px solid var(--jhk-color-gray-170); background: var(--jhk-color-gray-0-a-2000); font-size: 13px; }
+.game-pocket-detail {
+  display: grid;
+  gap: 14px;
+}
+.game-pocket-kicker {
+  margin: 0;
+  color: var(--jhk-color-gray-170);
+  font: 11px/1.5 var(--jhk-font-mono);
+  letter-spacing: 0.1em;
+}
+.game-pocket-title {
+  margin: -5px 0 0;
+  color: var(--jhk-text-strong);
+  font: 400 25px/1.2 var(--jhk-font-display);
+  letter-spacing: 0.035em;
+}
+.game-pocket-description,
+.game-pocket-section p,
+.game-pocket-boundary {
+  margin: 0;
+  color: var(--jhk-color-gray-221);
+  font: 15px/1.7 var(--jhk-font-body);
+  overflow-wrap: anywhere;
+}
+.game-pocket-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--jhk-color-gray-255-a-1800);
+  border-bottom: 1px solid var(--jhk-color-gray-255-a-1800);
+}
+.game-pocket-facts div {
+  display: grid;
+  gap: 3px;
+}
+.game-pocket-facts dt,
+.game-pocket-section h3 {
+  margin: 0;
+  color: var(--jhk-color-gray-170);
+  font: 10px/1.4 var(--jhk-font-mono);
+  letter-spacing: 0.1em;
+}
+.game-pocket-facts dd {
+  margin: 0;
+  color: var(--jhk-color-gray-238);
+  font: 13px/1.5 var(--jhk-font-label);
+}
+.game-pocket-section {
+  display: grid;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--jhk-color-gray-255-a-1400);
+}
+.game-pocket-section ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--jhk-color-gray-221);
+  font: 14px/1.6 var(--jhk-font-body);
+}
+.game-pocket-section li strong,
+.game-pocket-section li span {
+  display: block;
+}
+.game-pocket-section li strong {
+  color: var(--jhk-color-gray-170);
+  font: 10px/1.4 var(--jhk-font-mono);
+  letter-spacing: 0.06em;
+}
+.game-pocket-boundary {
+  padding: 10px 12px;
+  border-left: 2px solid var(--jhk-color-gray-170);
+  background: var(--jhk-color-gray-0-a-2000);
+  font-size: 13px;
+}
 
 @media (max-width: 760px) {
   #artifact-content .game-dialog-panel .crt-game-list li,

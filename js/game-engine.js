@@ -323,7 +323,10 @@
         ) {
           errors.push(path + ".solutionConditions must be a non-empty array");
         } else {
-          for (const [conditionIndex, condition] of quest.solutionConditions.entries()) {
+          for (const [
+            conditionIndex,
+            condition,
+          ] of quest.solutionConditions.entries()) {
             errors.push(
               ...conditionApi.validateCondition(
                 condition,

@@ -134,7 +134,8 @@ const GAME_ACTIONS_BY_SCENE = Object.freeze({
     },
     {
       label: "CYCLE",
-      accessibleName: "Toggle the return-pipe cycle between STEADY and THREE / REST",
+      accessibleName:
+        "Toggle the return-pipe cycle between STEADY and THREE / REST",
       glyph: "pulseCycle",
       hotspot: "pulse-cycle-selector",
     },
@@ -316,7 +317,9 @@ function threeMarksMechanismState(data) {
       ? "3 PULSES / PAUSE"
       : "NOT READ",
     relay: data.flags?.["cooling-relay-on"] ? "VIBRATING" : "IDLE",
-    cycle: data.flags?.["three-pulse-cycle-selected"] ? "THREE / REST" : "STEADY",
+    cycle: data.flags?.["three-pulse-cycle-selected"]
+      ? "THREE / REST"
+      : "STEADY",
   };
 }
 
@@ -332,13 +335,16 @@ function renderMechanismState(data) {
   ];
   return (
     '<section class="crt-game-mechanism-state" aria-label="Return Channel mechanism state">' +
-    rows.map(([label, value]) =>
-      '<div class="crt-game-mechanism-item"><span class="crt-game-mechanism-label">' +
-      escapeHTML(label) +
-      '</span><span class="crt-game-mechanism-value">' +
-      escapeHTML(value) +
-      "</span></div>",
-    ).join("") +
+    rows
+      .map(
+        ([label, value]) =>
+          '<div class="crt-game-mechanism-item"><span class="crt-game-mechanism-label">' +
+          escapeHTML(label) +
+          '</span><span class="crt-game-mechanism-value">' +
+          escapeHTML(value) +
+          "</span></div>",
+      )
+      .join("") +
     "</section>"
   );
 }
@@ -346,11 +352,18 @@ function renderMechanismState(data) {
 function threeMarksGuidance(data) {
   const state = threeMarksMechanismState(data);
   const missing = [];
-  if (state.slip === "NOT RETRIEVED") missing.push("retrieve the Carbon Slip with MEMORY / PICK UP");
-  else if (state.slip !== "SEATED") missing.push("seat the Carbon Slip in the slot");
-  if (state.plate !== "MARKS INSPECTED") missing.push("inspect the relay plate");
-  if (state.pipe !== "3 PULSES / PAUSE") missing.push("read the pipe's written three-pulse / pause clue with LISTEN");
-  if (state.relay !== "VIBRATING") missing.push("operate the cooling relay until it is vibrating");
+  if (state.slip === "NOT RETRIEVED")
+    missing.push("retrieve the Carbon Slip with MEMORY / PICK UP");
+  else if (state.slip !== "SEATED")
+    missing.push("seat the Carbon Slip in the slot");
+  if (state.plate !== "MARKS INSPECTED")
+    missing.push("inspect the relay plate");
+  if (state.pipe !== "3 PULSES / PAUSE")
+    missing.push(
+      "read the pipe's written three-pulse / pause clue with LISTEN",
+    );
+  if (state.relay !== "VIBRATING")
+    missing.push("operate the cooling relay until it is vibrating");
   return missing.length
     ? "COMPARISON INCOMPLETE / " + missing.join(" · ") + "."
     : "EVIDENCE READY / TEST THE CYCLE: STEADY OR THREE / REST.";
@@ -469,38 +482,72 @@ function setGameDialogStatus(message) {
 function renderPocketDetailsDialog(objectId) {
   const inventory = snapshot().inventory || [];
   const item = inventory.find((candidate) => candidate.id === objectId);
-  if (!item) return '<section class="game-dialog-panel game-pocket-detail"><p>THIS OBJECT IS NO LONGER IN THE CURRENT POCKET.</p></section>';
+  if (!item)
+    return '<section class="game-dialog-panel game-pocket-detail"><p>THIS OBJECT IS NO LONGER IN THE CURRENT POCKET.</p></section>';
   const description = String(item.description || "No description available.");
   const inspection = String(item.inspectText || "");
-  const targetIds = new Set(Array.isArray(item.useTargets) ? item.useTargets : []);
+  const targetIds = new Set(
+    Array.isArray(item.useTargets) ? item.useTargets : [],
+  );
   const targetDetails = (world?.scenes || []).flatMap((scene) =>
-    (scene.spots || []).filter((spot) => targetIds.has(spot.id))
+    (scene.spots || [])
+      .filter((spot) => targetIds.has(spot.id))
       .map((spot) => ({ scene: scene.title, label: spot.label })),
   );
-  const sourceRecords = (Array.isArray(item.sourceRecordIds) ? item.sourceRecordIds : [])
-    .map(recordById).filter(Boolean);
+  const sourceRecords = (
+    Array.isArray(item.sourceRecordIds) ? item.sourceRecordIds : []
+  )
+    .map(recordById)
+    .filter(Boolean);
   const useMarkup = targetDetails.length
     ? '<section class="game-pocket-section"><h3>KNOWN MACHINE USE</h3><ul>' +
-      targetDetails.map((target) => '<li><strong>' + escapeHTML(target.scene) +
-      '</strong><span>' + escapeHTML(target.label) + '</span></li>').join("") +
-      '</ul></section>' : "";
+      targetDetails
+        .map(
+          (target) =>
+            "<li><strong>" +
+            escapeHTML(target.scene) +
+            "</strong><span>" +
+            escapeHTML(target.label) +
+            "</span></li>",
+        )
+        .join("") +
+      "</ul></section>"
+    : "";
   const sourceMarkup = sourceRecords.length
     ? '<section class="game-pocket-section"><h3>LINKED ARCHIVE RECORDS</h3><ul>' +
-      sourceRecords.map((record) => '<li>' + escapeHTML(record.title || record.id) + '</li>').join("") +
-      '</ul></section>' : "";
-  const inspectionMarkup = inspection && inspection !== description
-    ? '<section class="game-pocket-section"><h3>CLOSE INSPECTION</h3><p>' +
-      escapeHTML(inspection) + '</p></section>' : "";
+      sourceRecords
+        .map(
+          (record) => "<li>" + escapeHTML(record.title || record.id) + "</li>",
+        )
+        .join("") +
+      "</ul></section>"
+    : "";
+  const inspectionMarkup =
+    inspection && inspection !== description
+      ? '<section class="game-pocket-section"><h3>CLOSE INSPECTION</h3><p>' +
+        escapeHTML(inspection) +
+        "</p></section>"
+      : "";
   return (
-    '<section class="game-dialog-panel game-pocket-detail" data-pocket-object="' + escapeHTML(item.id) + '">' +
-    '<p class="game-pocket-kicker">GAME OBJECT / ' + escapeHTML(String(item.truthLayer || "fictional").toUpperCase()) +
-    '</p><h2 class="game-pocket-title">' + escapeHTML(item.name) + '</h2>' +
-    '<p class="game-pocket-description">' + escapeHTML(description) + '</p>' +
-    '<dl class="game-pocket-facts"><div><dt>TYPE</dt><dd>' + escapeHTML(item.kind || "OBJECT") +
-    '</dd></div><div><dt>STATUS</dt><dd>IN POCKET</dd></div></dl>' +
-    inspectionMarkup + useMarkup + sourceMarkup +
+    '<section class="game-dialog-panel game-pocket-detail" data-pocket-object="' +
+    escapeHTML(item.id) +
+    '">' +
+    '<p class="game-pocket-kicker">GAME OBJECT / ' +
+    escapeHTML(String(item.truthLayer || "fictional").toUpperCase()) +
+    '</p><h2 class="game-pocket-title">' +
+    escapeHTML(item.name) +
+    "</h2>" +
+    '<p class="game-pocket-description">' +
+    escapeHTML(description) +
+    "</p>" +
+    '<dl class="game-pocket-facts"><div><dt>TYPE</dt><dd>' +
+    escapeHTML(item.kind || "OBJECT") +
+    "</dd></div><div><dt>STATUS</dt><dd>IN POCKET</dd></div></dl>" +
+    inspectionMarkup +
+    useMarkup +
+    sourceMarkup +
     '<p class="game-pocket-boundary">This is a game object saved in this browser. It does not alter canonical archive records, archive Collection or transaction receipts.</p>' +
-    '</section>'
+    "</section>"
   );
 }
 
@@ -536,25 +583,42 @@ function renderPocket() {
   const data = snapshot();
   const inventory = data.inventory || [];
   const list = inventory.length
-    ? inventory.map((item) => {
-        const description = String(item.description || item.inspectText || "No description available.");
-        const preview = description.length > 120 ? description.slice(0, 117).trimEnd() + "…" : description;
-        const name = escapeHTML(item.name);
-        return (
-          '<li class="crt-game-pocket-item"><div class="crt-game-list-heading"><strong>' + name +
-          "</strong><span>" + escapeHTML(String(item.truthLayer || "fictional").toUpperCase()) +
-          '</span></div><p class="crt-game-item-preview">' + escapeHTML(preview) +
-          '</p><button type="button" class="crt-game-dialog-open crt-game-pocket-examine" data-game-dialog="pocket-details" data-game-object="' +
-          escapeHTML(item.id) + '" aria-label="EXAMINE OBJECT: ' + name + '">EXAMINE OBJECT</button></li>'
-        );
-      }).join("")
+    ? inventory
+        .map((item) => {
+          const description = String(
+            item.description || item.inspectText || "No description available.",
+          );
+          const preview =
+            description.length > 120
+              ? description.slice(0, 117).trimEnd() + "…"
+              : description;
+          const name = escapeHTML(item.name);
+          return (
+            '<li class="crt-game-pocket-item"><div class="crt-game-list-heading"><strong>' +
+            name +
+            "</strong><span>" +
+            escapeHTML(String(item.truthLayer || "fictional").toUpperCase()) +
+            '</span></div><p class="crt-game-item-preview">' +
+            escapeHTML(preview) +
+            '</p><button type="button" class="crt-game-dialog-open crt-game-pocket-examine" data-game-dialog="pocket-details" data-game-object="' +
+            escapeHTML(item.id) +
+            '" aria-label="EXAMINE OBJECT: ' +
+            name +
+            '">EXAMINE OBJECT</button></li>'
+          );
+        })
+        .join("")
     : '<li class="crt-game-empty-item">NOTHING HAS BEEN RETRIEVED YET.</li>';
   return (
     '<main class="crt-game crt-game-panel">' +
     '<header class="crt-game-panel-header"><div><div class="crt-game-kicker">MACHINE / GAME INVENTORY</div><h2>POCKET</h2></div>' +
-    '<span class="crt-game-panel-count">' + inventory.length + " OBJECTS</span></header>" +
+    '<span class="crt-game-panel-count">' +
+    inventory.length +
+    " OBJECTS</span></header>" +
     '<p class="crt-game-panel-summary">Choose an object to examine it, understand its status and see where it can be used. Game objects remain separate from your archive collection and receipts.</p>' +
-    '<ul class="crt-game-list crt-game-pocket-list">' + list + "</ul>" +
+    '<ul class="crt-game-list crt-game-pocket-list">' +
+    list +
+    "</ul>" +
     '<button type="button" class="crt-game-back" data-game-return>BACK TO MACHINE DISPLAY</button></main>'
   );
 }
@@ -822,7 +886,8 @@ function performHotspot(spotId) {
   const result = engine.performAction(spotId);
   if (!result.accepted) {
     notice =
-      result.reason === "quest-conditions-not-met" && spot.id === "three-cut-marks"
+      result.reason === "quest-conditions-not-met" &&
+      spot.id === "three-cut-marks"
         ? threeMarksGuidance(data)
         : result.reason === "quest-conditions-not-met"
           ? spot.incompleteText || "THE THREE-MARK COMPARISON IS NOT READY YET."
@@ -991,17 +1056,35 @@ if (screen) {
         event.stopImmediatePropagation();
         const id = dialogButton.dataset.gameDialog;
         const dialogs = {
-          "notebook-history": ["field-notebook-history", "FIELD NOTEBOOK / FULL HISTORY", renderNotebookHistoryDialog()],
-          "save-tools": ["game-save-tools", "GAME SAVE / BACKUP AND RECOVERY", renderGameSaveToolsDialog()],
+          "notebook-history": [
+            "field-notebook-history",
+            "FIELD NOTEBOOK / FULL HISTORY",
+            renderNotebookHistoryDialog(),
+          ],
+          "save-tools": [
+            "game-save-tools",
+            "GAME SAVE / BACKUP AND RECOVERY",
+            renderGameSaveToolsDialog(),
+          ],
         };
         let dialog = dialogs[id];
         if (id === "pocket-details") {
           const objectId = String(dialogButton.dataset.gameObject || "");
-          const item = (snapshot().inventory || []).find((candidate) => candidate.id === objectId);
-          if (!item) { announce("THAT OBJECT IS NO LONGER AVAILABLE IN THE POCKET."); return; }
-          dialog = ["pocket-object-details", "POCKET / " + String(item.name || "OBJECT").toUpperCase(), renderPocketDetailsDialog(objectId)];
+          const item = (snapshot().inventory || []).find(
+            (candidate) => candidate.id === objectId,
+          );
+          if (!item) {
+            announce("THAT OBJECT IS NO LONGER AVAILABLE IN THE POCKET.");
+            return;
+          }
+          dialog = [
+            "pocket-object-details",
+            "POCKET / " + String(item.name || "OBJECT").toUpperCase(),
+            renderPocketDetailsDialog(objectId),
+          ];
         }
-        if (dialog) openMachineGameDialog(dialog[0], dialog[1], dialog[2], dialogButton);
+        if (dialog)
+          openMachineGameDialog(dialog[0], dialog[1], dialog[2], dialogButton);
         return;
       }
       if (traceAction) {

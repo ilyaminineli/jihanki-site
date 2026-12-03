@@ -4,7 +4,6 @@
 
 M2 source changes are in `data/game/world.json`, `data/game/schemas.json`, `js/game-engine.js`, `js/game/cabinet-host.mjs`, tests and `scripts/browser-qa.mjs`; commits culminate in `a73e511`. Exact-head CI: QA #389 121/121; Archive #1668 all stages passed; desktop/mobile Chromium job `143831477384` passed the wrong-result/correction/Pocket/save-reentry flow. M2 is **READY FOR UNFAMILIAR-PLAYER VERIFICATION**, not accepted as understood. The older three-condition/five-condition-only descriptions later in this file are historical and must not be used as current runtime facts.
 
-
 ### 1. Role and final status
 
 **Role:** Game Designer; role unchanged.  
@@ -215,7 +214,6 @@ At the time of this handoff update, CI runs for the corrected design commit `0db
 ### 6. Continuation guardrails
 
 Do not redo the two-scene authored slice, selector mapping, machine-dialog design or the completed design reconciliation. Do not add scope during the feature freeze. Do not modify another role's tests, runtime, sound map, QA documents, owner-correction ledger, Work Board, Feature Registry or handoff. Before any later commit, inspect the latest `origin/game-design` equivalent, preserve concurrent work, and write only to the locked `game-design` branch. Update this handoff only for meaningful Game Designer changes and keep the registered task statuses unchanged.
-
 
 ---
 

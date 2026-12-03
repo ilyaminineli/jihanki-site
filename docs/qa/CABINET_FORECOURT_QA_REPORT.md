@@ -18,18 +18,22 @@
 **Exact source/test candidate:** `a73e51100bc29dc9e071e24ec30618351299b7f2`.
 
 ### Automated regression
+
 - QA baseline [#389 / `46983691955`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46983691955), Node.js 22: **121 tests, 121 passed, 0 failed**.
 - Engine coverage distinguishes incomplete prerequisites, a ready but misaligned STEADY comparison and successful THREE / REST completion. It verifies no reward on the wrong result, reversibility (toggle to THREE / REST and back), cooling-off invalidation, duplicate-safe completion, and save export/import of the cooling and cycle flags.
 
 ### Archive, schema and generated-shell integrity
+
 - Archive workflow [#1668 / `46983691808`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46983691808), integrity job `143831477920`: **PASS**. Game/schema validation, core and full regression tests, generated offline shell, interface geometry, archive relationships/local assets and media manifest all passed.
 
 ### Integrated browser verification
+
 - Desktop/mobile Chromium job `143831477384` in #1668: **PASS**.
 - The browser script exercised the wrong STEADY comparison, the CYCLE action and accessible name, the THREE / REST state readout, successful recorded discovery, the Return-Channel Rubbing in Pocket, and HOME/reload/PHOTO re-entry persistence.
 - Two viewports were exercised; the workflow output reported no page errors or warnings. Artifact [`jihanki-browser-qa-1668`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46983691808/artifacts/15658559190) / ID `15658559190` contains screenshots and accessibility reports.
 
 ### QA interpretation and limitations
+
 The automated candidate is suitable for a focused unfamiliar-player test, not release sign-off. Playwright desktop/mobile emulation does not establish physical-device ergonomics, screen-reader behavior with real assistive technology, full human review of any incomplete axe checks, audible output or player curiosity/comprehension. The non-spoiler protocol in the updated playtest guide remains to be run. The game is not marked rescued.
 
 ## Historical gameplay stabilization before M2 — superseded by current M2 verification
@@ -91,7 +95,6 @@ Launch from the repository root: `python -m http.server 8000` (Windows: `py -m h
 
 ## Historical QA snapshot — superseded by this final stabilization section
 
-
 ### Final browser result — run #1587
 
 Archive workflow **#1587**, Actions ID `46918077416`, browser job `143591550939`, artifact `jihanki-browser-qa-1587` / ID `15626840972`, ran on docs HEAD `3811526909d100cbddb6f4ede89a227d5b0ce232` with implementation code HEAD `f17ef7dac34fa0eddce3688df36be26e0e8adc15`. Playwright Chromium tested desktop **1440×960** and mobile/touch emulation **390×844**.
@@ -104,7 +107,6 @@ Archive workflow **#1587**, Actions ID `46918077416`, browser job `143591550939`
 - No horizontal overflow, page/JavaScript errors or failed local requests. axe reported zero violations on cabinet home, Forecourt, Pocket panel, Return Channel and Aokigahara.
 - **One serious axe failure remains:** Pocket details `FICTIONAL` label at `section > ul > li > .crt-game-list-heading > span`, `#777777` on `#070707`, 11px normal text; **4.49:1**. The browser job correctly failed on this contrast violation. Web Developer owns the CSS correction; QA did not edit CSS.
 
-
 **Locked branch:** `game-design`  
 **Implementation/test HEAD:** `f17ef7dac34fa0eddce3688df36be26e0e8adc15`  
 **Role:** QA Engineer only. This round preserved Systems, Sound, Game Designer and Web-owned changes.
@@ -112,6 +114,7 @@ Archive workflow **#1587**, Actions ID `46918077416`, browser job `143591550939`
 ### Exact-HEAD automated results
 
 Archive/reference workflow **#1586**, Actions ID `46916887797`, archive job `143587241260` checked out the exact HEAD above:
+
 - Game validator and game-core tests: **14/14 passed**.
 - Full diagnostic `node --test tests/*.test.mjs`: **112 tests, 110 passed, 0 failed, 0 skipped, 2 tracked TODO**.
 - The TODOs remain the Web-owned keyboard-arrow navigation expectation and the Systems/integration-owned `JIHANKI_GAME_ENGINE` factory API expectation.
@@ -122,6 +125,7 @@ The latest dedicated QA baseline preceding this browser-script-only correction i
 ### Browser coverage added in the parallel round
 
 QA commit `e41deb51a5a7d2bfa2e0d2dfaba120c2fb349040` extends `scripts/browser-qa.mjs` to:
+
 - Traverse all eight physical game-action controls in desktop Tab order and assert visible focus plus a 2px outline.
 - Activate the Return Channel control with keyboard Enter on desktop while retaining touch activation on mobile.
 - Measure the rendered size of all eight controls in both viewports (and fail below 24 CSS px).
@@ -131,6 +135,7 @@ QA commit `e41deb51a5a7d2bfa2e0d2dfaba120c2fb349040` extends `scripts/browser-qa
 The first browser run **#1580**, Actions ID `46916217594`, at exact parent HEAD `e41deb51...`, demonstrated that all eight controls were reached in order, visible, and had a 2px focus indicator. Rendered targets measured **36.38×34.92 CSS px** on desktop and **27.07×25.99 CSS px** on mobile; after HOME, the bank was hidden, `aria-hidden="true"` and all controls were disabled. Mobile used touch emulation; the desktop run activated Return Channel via Enter.
 
 That first run failed two assertions:
+
 1. The reduced-motion check treated a site-wide near-zero duration of `0.00001s` (0.01 ms) as a meaningful transition. This was an overly strict QA threshold, not a runtime/CSS finding.
 2. The already-reproduced Pocket-dialog contrast issue remained: one serious axe `color-contrast` violation on the `FICTIONAL` label at **4.49:1**.
 
@@ -358,16 +363,16 @@ The original eight tall `.product` selectors remain archive navigation. The smal
 
 The canonical app now contains eight native buttons, `#game-action-1` through `#game-action-8`, with `data-game-control="button_1"…`button_8`. They are styled in`css/game-action-buttons.css` and wired by the host adapter.
 
-| Button | Forecourt                        | Return Channel                        |
-| ------ | -------------------------------- | ------------------------------------- |
-| 1      | FACE — `cabinet-face`            | RELAY — `relay-plate`                 |
-| 2      | PHOTO — `photo-two` / `photo-02` | PIPE — `return-pipe`                  |
-| 3      | LISTEN — `forecourt-hum`         | USE SLIP — `slip-slot`                 |
-| 4      | SEAM — `service-seam`            | COOLING — `cooling-switch`             |
-| 5      | WAIT — `forecourt-wait`          | COMPARE — `three-cut-marks`           |
-| 6      | STATUS panel                     | WAIT — `channel-wait`                 |
-| 7      | POCKET panel                     | POCKET panel                          |
-| 8      | NOTEBOOK panel                   | NOTEBOOK panel                        |
+| Button | Forecourt                        | Return Channel              |
+| ------ | -------------------------------- | --------------------------- |
+| 1      | FACE — `cabinet-face`            | RELAY — `relay-plate`       |
+| 2      | PHOTO — `photo-two` / `photo-02` | PIPE — `return-pipe`        |
+| 3      | LISTEN — `forecourt-hum`         | USE SLIP — `slip-slot`      |
+| 4      | SEAM — `service-seam`            | COOLING — `cooling-switch`  |
+| 5      | WAIT — `forecourt-wait`          | COMPARE — `three-cut-marks` |
+| 6      | STATUS panel                     | WAIT — `channel-wait`       |
+| 7      | POCKET panel                     | POCKET panel                |
+| 8      | NOTEBOOK panel                   | NOTEBOOK panel              |
 
 The host updates the visible label and accessible name according to the active scene. The bank is hidden and controls disabled outside active game-mode CRT scenes, while maintenance is active, or while the archive artifact viewer is open. It dispatches through the existing engine hotspot/panel paths; it does not add quest conditions or create duplicate game rewards. The original archive selectors, COIN and MEMORY / PICK UP retain separate owners.
 

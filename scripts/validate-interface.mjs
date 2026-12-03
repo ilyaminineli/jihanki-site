@@ -121,7 +121,9 @@ requireText(
   "Expanded game dialog content must have its own stylesheet owner.",
 );
 if (/\.game-dialog-panel|\.game-pocket-detail/.test(artifactCss)) {
-  issues.push("Game dialog content belongs in css/game-dialog.css, not css/artifact.css.");
+  issues.push(
+    "Game dialog content belongs in css/game-dialog.css, not css/artifact.css.",
+  );
 }
 
 const viewport = blockFor(shellCss, "#viewport");
@@ -538,8 +540,14 @@ requireText(
   /order within that year is not documented/,
   "Chronology must disclose that year-only records have no verified internal order.",
 );
-if (/temporal-gap|temporal-record-placeholder|Selected now|Local time|temporal-echo/.test(temporal)) {
-  issues.push("Chronology must not invent empty-year cards, fake thumbnails or a pseudo-current record.");
+if (
+  /temporal-gap|temporal-record-placeholder|Selected now|Local time|temporal-echo/.test(
+    temporal,
+  )
+) {
+  issues.push(
+    "Chronology must not invent empty-year cards, fake thumbnails or a pseudo-current record.",
+  );
 }
 
 const crtScaleX = Number.parseFloat(

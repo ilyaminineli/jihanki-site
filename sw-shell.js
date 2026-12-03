@@ -68,5 +68,5 @@ self.JIHANKI_SHELL = Object.freeze([
   "./media/sound/jihanki-sfx/button-sound.opus",
   "./media/sound/jihanki-sfx/entering-money.opus",
   "./media/sound/jihanki-sfx/homebutton.opus",
-  "./media/sound/jihanki-sfx/jihanki-music-loop.opus"
+  "./media/sound/jihanki-sfx/jihanki-music-loop.opus",
 ]);

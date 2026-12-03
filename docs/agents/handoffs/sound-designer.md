@@ -312,19 +312,19 @@ The QA/Archive evidence above applies to source HEAD `7586607...`. After it, the
 - **Owner listening order:** make one explicit pointer gesture before judging the ambient loop; audition one selector cue, accepted COIN, first Carbon Slip pickup, accepted cooling-switch operation, archive receipt sequence and accepted HOME return; toggle shared mute while idle and during an active one-shot/pickup sequence; reload to confirm mute preference persistence; repeat the written Listen clue/progression while muted. Do not clear all local storage.
 - **PR/release:** PR #20 remains `main → game-design` cleanup context, not an integration target. No PR was created, merged or deployed.
 
-
-
 ## 10. Field-recording provenance update — 2 December 2026
 
-A new owner-supplied four-page commentary, *Комментарии к звуковым сэмплам проекта — запись 130*, was applied to the audio archive.
+A new owner-supplied four-page commentary, _Комментарии к звуковым сэмплам проекта — запись 130_, was applied to the audio archive.
 
 **Changed paths**
+
 - `data/archive.js` — corrected bicycle-bell naming; reclassified the festival, vending-machine, shrine-route, weather, remembrance and probable Saiko-village sources; retained uncertainty in descriptions and metadata; linked paired cuts/isolated versions.
 - `js/soundscape.js` — extended the existing AIR, MACHINE, VOICES and TONES group allowlists so the reclassified recordings remain discoverable in Sound Lab. The Nagasaki remembrance siren is in a separate group outside automatic field mixes.
 - `docs/sound/RECORDING_PROVENANCE.md` — full source-context and listening-note register.
 - `docs/README.md` — documentation index link.
 
 **Important corrections**
+
 - Gara gara and voice is a probable festival recording, not an Uno-Misaki Tunnel recording.
 - Uno-Misaki motobell files are bicycle bells, not motorbike bells.
 - Three bird/crow/people/dialogue recordings are tentatively associated with an unidentified Shinto shrine on the route from the Lake Saiko settlement to Kawaguchiko, not Aokigahara.
@@ -334,12 +334,12 @@ A new owner-supplied four-page commentary, *Комментарии к звуко
 - The speaker's proposed level lifts for birds-and-dialogue, Aokigahara cricket, long cricket and Ame 2 are recorded as mastering notes only. No audio media was re-encoded or gain-adjusted; audition and peak/headroom review remain necessary.
 
 **Boundary**
+
 - `data/game-soundscape.json`, `js/audio.js`, the cabinet host, machine runtime, game scenes and QA tests were not changed. These archive field recordings were not introduced into Cabinet Forecourt cues.
 - The existing shared audio owner, mute preference and game cue mappings remain unchanged.
 - No local browser/audio audition or physical-device listening was performed in this content pass. No PR, merge or deployment was made.
 
 The complete provenance and confidence notes are in `docs/sound/RECORDING_PROVENANCE.md`.
-
 
 ## 11. Exact-head validation and cross-role reconciliation — 2 December 2026
 
@@ -348,6 +348,7 @@ The complete provenance and confidence notes are in `docs/sound/RECORDING_PROVEN
 **Browser-state/archive regression workflow:** `46926621538` (passed)
 
 **Passing stages**
+
 - JavaScript syntax check.
 - Public sitemap generation/validation.
 - SEO metadata and public-route validation.
@@ -358,10 +359,12 @@ The complete provenance and confidence notes are in `docs/sound/RECORDING_PROVEN
 - Sound-specific subtests in the full suite: existing shared audio APIs/archive sources, shared machine audio profiles/cue keys, mute cancellation of active one-shots/queued pickup, and exactly-once button cue for accepted flagged operate hotspots all passed.
 
 **Failing stages**
+
 - Archive/reference integrity: the validator still asserts seven superseded location pairs. It expects the three shrine-route recordings plus Rain and Wind to be Aokigahara recordings, and expects Gara gara and voice plus Opening a can to be Uno-Misaki Tunnel recordings. Those assertions contradict the new owner-supplied commentary and corrected `data/archive.js` metadata. The same job reports the existing `media/video/README.txt` checksum mismatch; no media binaries or manifest entries were changed in this task.
 - Desktop/mobile Chromium QA: axe reports one serious color-contrast issue in the Pocket Details dialog at both desktop and mobile viewports. This is the previously known Web-owned dialog-contrast issue, not an audio regression.
 
 **Cross-role items left unchanged**
+
 - `js/relationships.js` still labels three shrine-route recordings and the revised Rain/Wind sources as Aokigahara field recordings in the project and dated-diary relation maps; it also labels Gara gara and voice / Opening a can as Uno-Misaki recordings.
 - `data/documents.json` retains those IDs in the Aokigahara / 24 July and Uno-Misaki / 25 July record lists. The project dossier references may still be valid as project source material; the dated/location implications require review.
 - `scripts/validate-archive.mjs` contains the stale hard-coded `soundLocationChecks` around lines 1546–1559. These source-location expectations need QA/Coordinator reconciliation. Do not reintroduce false `metadata.locations` to make the old validator pass.

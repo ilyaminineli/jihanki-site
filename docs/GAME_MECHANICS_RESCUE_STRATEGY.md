@@ -24,22 +24,22 @@ The machine can acknowledge actions. That is not the same as making actions inte
 
 ### Overall verdict table
 
-| Dimension | Verdict | Severity | Confidence |
-|---|---|---:|---:|
-| Distinctive identity and artistic premise | Healthy | — | High |
-| Existing-cabinet integration | Healthy at source level | Medium verification caveat | High |
-| Active engine and state model | Functional foundation | Medium | High |
-| Core loop | Underdeveloped / weak | High | High |
-| Three Marks investigation | Salvageable, not yet a satisfying puzzle | High | High |
-| Exploration and discovery | Underdeveloped | High | High |
-| Inventory and collection | Weak as gameplay; useful as context | Medium | High |
-| Waiting interactions | Redundant no-op | Medium | High |
-| Control grammar | Inconsistent across scenes | Medium | High |
-| Feedback and status display | Improved, but still mostly procedural | Medium | High |
-| Archive-to-game relationship | Too thin for the stated identity | High | High |
-| Persistence and domain separation | Healthy architecture, browser-local limits | — | High |
-| Long-term replayability | Not demonstrated | High | High |
-| Release/validation readiness | Not ready | High | High |
+| Dimension                                 | Verdict                                    |                   Severity | Confidence |
+| ----------------------------------------- | ------------------------------------------ | -------------------------: | ---------: |
+| Distinctive identity and artistic premise | Healthy                                    |                          — |       High |
+| Existing-cabinet integration              | Healthy at source level                    | Medium verification caveat |       High |
+| Active engine and state model             | Functional foundation                      |                     Medium |       High |
+| Core loop                                 | Underdeveloped / weak                      |                       High |       High |
+| Three Marks investigation                 | Salvageable, not yet a satisfying puzzle   |                       High |       High |
+| Exploration and discovery                 | Underdeveloped                             |                       High |       High |
+| Inventory and collection                  | Weak as gameplay; useful as context        |                     Medium |       High |
+| Waiting interactions                      | Redundant no-op                            |                     Medium |       High |
+| Control grammar                           | Inconsistent across scenes                 |                     Medium |       High |
+| Feedback and status display               | Improved, but still mostly procedural      |                     Medium |       High |
+| Archive-to-game relationship              | Too thin for the stated identity           |                       High |       High |
+| Persistence and domain separation         | Healthy architecture, browser-local limits |                          — |       High |
+| Long-term replayability                   | Not demonstrated                           |                       High |       High |
+| Release/validation readiness              | Not ready                                  |                       High |       High |
 
 ### Is it currently worth playing as a game?
 
@@ -87,24 +87,24 @@ This is the right architectural direction for this project. It allows the game t
 
 ### 3.2 Implemented, partial, and conceptual
 
-| Feature | Current status | Evidence / limitation |
-|---|---|---|
-| Canonical game entry inside JIHANKI | Implemented in source | index.html loads the engine and cabinet host; README and the Machine Integration Contract make this the only approved player-facing application. |
-| PHOTO → photo-02 → FOLLOW RETURN TRACE | Implemented in source | The record viewer and host provide contextual entry into the Forecourt without changing browser page. Browser automation has exercised this route. |
-| Cabinet Forecourt and Return Channel | Implemented in source | Two scene definitions in data/game/world.json render into the CRT. |
-| Scene hotspots and transitions | Implemented in source | Engine validates current scene exits and executes inspect, enter and other actions. |
-| Carbon Slip pickup and Pocket | Implemented in source | Game object enters game-local inventory through the machine's MEMORY / PICK UP arbitration. |
-| Object inspection | Implemented in source | Pocket details resolve one selected object and use the existing machine-owned artifact window. |
-| Three Marks five-condition gate | Implemented in current world/engine source | World data defines five completion conditions; compare re-evaluates conditions at activation time. |
-| Text-first mechanism readout and missing-step guidance | Implemented in source | cabinet-host.mjs derives displayed slip, plate, pipe and relay states. |
-| Game save, backup, recovery, import/export/reset | Implemented in source | Game-specific save API and keys are separate from archive collection and transaction data. |
-| Field Impression | Implemented in source; scope decision pending | recordImpression() and host form persist an interpretive entry to the game-local notebook. JH-OWN-001 remains blocked in the Work Board. |
-| Archive relationship graph | Exists elsewhere in the application | Relationship data/API is present, but the current game-world slice barely uses it as a source of playable decisions. |
-| Long-term machine memory / visitor path | Partially represented | Local event and visit state exist; a sustained, consequential return loop is not demonstrated by the current two-scene content. |
-| Multiple investigations / sustained progression | Not implemented in the current authored slice | Current world contains one optional quest. Future traces remain proposals. |
-| Meaningful replay variation | Not demonstrated | No distinct paths, alternate outcomes or content variation are authored in the current slice. |
-| Actual audible clue playback as proof of “heard” | Not what the condition records | sound-heard records selection of LISTEN; it does not establish that the user heard actual playback. The written/visual clue is authoritative. |
-| Physical-device comfort and unfamiliar-player enjoyment | Unverified | Browser automation is not a substitute for handset, cabinet, screen-reader, audio or first-time-player evidence. |
+| Feature                                                 | Current status                                | Evidence / limitation                                                                                                                              |
+| ------------------------------------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Canonical game entry inside JIHANKI                     | Implemented in source                         | index.html loads the engine and cabinet host; README and the Machine Integration Contract make this the only approved player-facing application.   |
+| PHOTO → photo-02 → FOLLOW RETURN TRACE                  | Implemented in source                         | The record viewer and host provide contextual entry into the Forecourt without changing browser page. Browser automation has exercised this route. |
+| Cabinet Forecourt and Return Channel                    | Implemented in source                         | Two scene definitions in data/game/world.json render into the CRT.                                                                                 |
+| Scene hotspots and transitions                          | Implemented in source                         | Engine validates current scene exits and executes inspect, enter and other actions.                                                                |
+| Carbon Slip pickup and Pocket                           | Implemented in source                         | Game object enters game-local inventory through the machine's MEMORY / PICK UP arbitration.                                                        |
+| Object inspection                                       | Implemented in source                         | Pocket details resolve one selected object and use the existing machine-owned artifact window.                                                     |
+| Three Marks five-condition gate                         | Implemented in current world/engine source    | World data defines five completion conditions; compare re-evaluates conditions at activation time.                                                 |
+| Text-first mechanism readout and missing-step guidance  | Implemented in source                         | cabinet-host.mjs derives displayed slip, plate, pipe and relay states.                                                                             |
+| Game save, backup, recovery, import/export/reset        | Implemented in source                         | Game-specific save API and keys are separate from archive collection and transaction data.                                                         |
+| Field Impression                                        | Implemented in source; scope decision pending | recordImpression() and host form persist an interpretive entry to the game-local notebook. JH-OWN-001 remains blocked in the Work Board.           |
+| Archive relationship graph                              | Exists elsewhere in the application           | Relationship data/API is present, but the current game-world slice barely uses it as a source of playable decisions.                               |
+| Long-term machine memory / visitor path                 | Partially represented                         | Local event and visit state exist; a sustained, consequential return loop is not demonstrated by the current two-scene content.                    |
+| Multiple investigations / sustained progression         | Not implemented in the current authored slice | Current world contains one optional quest. Future traces remain proposals.                                                                         |
+| Meaningful replay variation                             | Not demonstrated                              | No distinct paths, alternate outcomes or content variation are authored in the current slice.                                                      |
+| Actual audible clue playback as proof of “heard”        | Not what the condition records                | sound-heard records selection of LISTEN; it does not establish that the user heard actual playback. The written/visual clue is authoritative.      |
+| Physical-device comfort and unfamiliar-player enjoyment | Unverified                                    | Browser automation is not a substitute for handset, cabinet, screen-reader, audio or first-time-player evidence.                                   |
 
 ### 3.3 The two-engine-generation problem
 
@@ -133,20 +133,20 @@ The loop is coherent as a route through the machine. The weakness is what the pl
 
 ### 4.2 Current action economy
 
-| Action | Current consequence | Design assessment |
-|---|---|---|
-| Inspect cabinet face | Records an inspected hotspot and displays authored response | Useful as orientation, but the current response is one-time descriptive text. |
-| Open photo-02 | Opens a canonical archive record | Strongest archive connection in the current slice. |
-| Retrieve Carbon Slip | Adds a fictional object to game-local inventory | A tangible step, but its purpose is mostly deferred to one later use. |
-| Listen at forecourt | Records the selected interaction and shows a short response | Atmosphere, not yet a meaningful decision. |
-| Enter Return Channel | Changes scene | Useful spatial progression, but only two linked scenes exist. |
-| Inspect relay plate | Records that the hotspot was inspected | Necessary evidence flag, but does not by itself reveal a choice or alter the machine. |
-| Listen at return pipe | Records a sound-heard event and gives written pulse text | Accessible clue acknowledgement, not proof of audible playback. |
-| Use Carbon Slip | Records object/target use and sets carbon-slip-seated | A real required action in the latest world data; currently a single Boolean result. |
-| Operate cooling relay | Toggles cooling-relay-on | The clearest state-changing action, but it is binary. |
-| Compare marks | Checks conjunctive quest conditions and records completion/reward | A gate on collected conditions; not yet a rich comparison process. |
-| Wait | Records the wait action; authored response says nothing changes | No-op. Not meaningful gameplay. |
-| Pocket / Notebook / Status | Exposes state, object, notes and save tools | Useful supporting interface, but not a substitute for gameplay decisions. |
+| Action                     | Current consequence                                               | Design assessment                                                                     |
+| -------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Inspect cabinet face       | Records an inspected hotspot and displays authored response       | Useful as orientation, but the current response is one-time descriptive text.         |
+| Open photo-02              | Opens a canonical archive record                                  | Strongest archive connection in the current slice.                                    |
+| Retrieve Carbon Slip       | Adds a fictional object to game-local inventory                   | A tangible step, but its purpose is mostly deferred to one later use.                 |
+| Listen at forecourt        | Records the selected interaction and shows a short response       | Atmosphere, not yet a meaningful decision.                                            |
+| Enter Return Channel       | Changes scene                                                     | Useful spatial progression, but only two linked scenes exist.                         |
+| Inspect relay plate        | Records that the hotspot was inspected                            | Necessary evidence flag, but does not by itself reveal a choice or alter the machine. |
+| Listen at return pipe      | Records a sound-heard event and gives written pulse text          | Accessible clue acknowledgement, not proof of audible playback.                       |
+| Use Carbon Slip            | Records object/target use and sets carbon-slip-seated             | A real required action in the latest world data; currently a single Boolean result.   |
+| Operate cooling relay      | Toggles cooling-relay-on                                          | The clearest state-changing action, but it is binary.                                 |
+| Compare marks              | Checks conjunctive quest conditions and records completion/reward | A gate on collected conditions; not yet a rich comparison process.                    |
+| Wait                       | Records the wait action; authored response says nothing changes   | No-op. Not meaningful gameplay.                                                       |
+| Pocket / Notebook / Status | Exposes state, object, notes and save tools                       | Useful supporting interface, but not a substitute for gameplay decisions.             |
 
 ### 4.3 Core-loop diagnosis
 
@@ -304,19 +304,19 @@ The existence of both js/game-engine.js and older js/game/core.mjs / app.mjs pat
 
 ## 6. Severity-ranked problem register
 
-| ID | Problem | Severity | Category | Why it matters | Confidence |
-|---|---|---:|---|---|---|
-| GM-01 | The loop is a short chain of hotspot acknowledgements and one optional investigation, not yet a durable game loop | High | Design | The player has little reason to keep returning after the one investigation is completed | High |
-| GM-02 | Five-condition puzzle is still mostly a checklist of Boolean/event conditions | High | Design | The player can follow instructions without meaningfully inferring a machine relationship | High |
-| GM-03 | Archive relationships barely drive the current playable slice | High | Design/content | The central “archive as world” identity is not yet the cause of most gameplay decisions | High |
-| GM-04 | Only two scenes, two fictional objects and one optional quest are authored | High | Scope/content | This is a vertical-slice prototype, not enough depth for a sustained experience | High |
-| GM-05 | Wait actions are explicit no-ops | Medium | Design | They consume interaction attention without producing a choice, information or change | High |
-| GM-06 | Round-button physical positions change primary meanings across scenes | Medium | UX/design | The player must relearn the control bank and may not build a stable operating grammar | High |
-| GM-07 | Mobile round-control target is approximately 27 × 26 CSS px in prior browser evidence | Medium | Accessibility/ergonomics | Touch comfort is not established and the target is compact | Medium |
-| GM-08 | Existing CI has stale test contracts and a generated offline-shell check failure | High | Technical validation | The branch's release signal is red and later integrity checks are skipped | High |
-| GM-09 | Field Impression implementation exists but the owner scope decision remains blocked | Medium | Product/scope | Further work risks implementing an unapproved feature | High |
-| GM-10 | Actual audio, screen-reader, physical-device and unfamiliar-player acceptance are unverified | High | Validation | Source and emulation do not prove the intended experience outside the developer environment | High |
-| GM-11 | Active runtime and older ES-module/test paths coexist | Medium | Maintenance/testing | Tests may certify or reject the wrong implementation contract | High |
+| ID    | Problem                                                                                                           | Severity | Category                 | Why it matters                                                                              | Confidence |
+| ----- | ----------------------------------------------------------------------------------------------------------------- | -------: | ------------------------ | ------------------------------------------------------------------------------------------- | ---------- |
+| GM-01 | The loop is a short chain of hotspot acknowledgements and one optional investigation, not yet a durable game loop |     High | Design                   | The player has little reason to keep returning after the one investigation is completed     | High       |
+| GM-02 | Five-condition puzzle is still mostly a checklist of Boolean/event conditions                                     |     High | Design                   | The player can follow instructions without meaningfully inferring a machine relationship    | High       |
+| GM-03 | Archive relationships barely drive the current playable slice                                                     |     High | Design/content           | The central “archive as world” identity is not yet the cause of most gameplay decisions     | High       |
+| GM-04 | Only two scenes, two fictional objects and one optional quest are authored                                        |     High | Scope/content            | This is a vertical-slice prototype, not enough depth for a sustained experience             | High       |
+| GM-05 | Wait actions are explicit no-ops                                                                                  |   Medium | Design                   | They consume interaction attention without producing a choice, information or change        | High       |
+| GM-06 | Round-button physical positions change primary meanings across scenes                                             |   Medium | UX/design                | The player must relearn the control bank and may not build a stable operating grammar       | High       |
+| GM-07 | Mobile round-control target is approximately 27 × 26 CSS px in prior browser evidence                             |   Medium | Accessibility/ergonomics | Touch comfort is not established and the target is compact                                  | Medium     |
+| GM-08 | Existing CI has stale test contracts and a generated offline-shell check failure                                  |     High | Technical validation     | The branch's release signal is red and later integrity checks are skipped                   | High       |
+| GM-09 | Field Impression implementation exists but the owner scope decision remains blocked                               |   Medium | Product/scope            | Further work risks implementing an unapproved feature                                       | High       |
+| GM-10 | Actual audio, screen-reader, physical-device and unfamiliar-player acceptance are unverified                      |     High | Validation               | Source and emulation do not prove the intended experience outside the developer environment | High       |
+| GM-11 | Active runtime and older ES-module/test paths coexist                                                             |   Medium | Maintenance/testing      | Tests may certify or reject the wrong implementation contract                               | High       |
 
 There is no source basis to label the entire game engine “broken.” The engine has a real state model, deterministic transitions, condition evaluation and save handling. The problem is that the authored content and decision structure do not yet exploit that capability.
 
@@ -324,24 +324,24 @@ There is no source basis to label the entire game engine “broken.” The engin
 
 ## 7. What to preserve, redesign, merge or remove
 
-| Decision | Element | Rationale |
-|---|---|---|
-| Preserve | Original cabinet as the player-facing world | It is the project's most distinctive interaction identity. |
-| Preserve | Canonical archive selector bank and archive behavior | The archive is the source material, not a menu to replace. |
-| Preserve | CRT for immediate scene/state and existing artifact window for extended reading | Clear division of compact interaction and detailed inspection. |
-| Preserve | Game-local save/inventory/notebook separation from archive data and receipts | Prevents fictional game actions from corrupting documentary archive data. |
-| Preserve | Truth layers and provenance boundaries | Essential to an archive built from documentary and interpretive material. |
-| Preserve, then deepen | Three Marks motif | It is the strongest current playable mechanism, but must become a real inference rather than a checklist. |
-| Redesign | Relay state and comparison logic | Binary “on” as the successful answer is too shallow unless the signal mapping itself becomes meaningful. |
-| Redesign | Round-button grammar | Stable verbs per physical position should be prototyped and physically tested. |
-| Redesign | Archive-to-game link | Actual source records and verified relationships must cause the next meaningful action. |
-| Redesign | Object reward | Return-Channel Rubbing should preserve a discovery with source/context, not merely increase inventory. |
-| Simplify | Quest/status presentation | Display known/connected/tested/preserved evidence where useful; avoid treating percentage completion as the experience. |
-| Merge conceptually | Inspection, clue reading and comparison | Treat them as evidence operations in one investigation, not disconnected interaction types. Keep the actual UI verbs where they remain clear. |
-| Remove as gameplay | WAIT hotspots that explicitly do nothing | Remove the no-op rather than invent a timing system. |
-| Do not add | XP, levels, currencies, crafting, achievement lists, random clue systems, compulsory timers, large room counts | They do not solve the core design problem and would dilute the archive/machine identity. |
-| Defer | Additional rooms, lore, collectible categories, extra UI systems | Expand only after the first slice passes unfamiliar-player acceptance. |
-| Owner decision required | Field Impression scope | JH-OWN-001 is blocked; agents must not infer approval. |
+| Decision                | Element                                                                                                        | Rationale                                                                                                                                     |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Preserve                | Original cabinet as the player-facing world                                                                    | It is the project's most distinctive interaction identity.                                                                                    |
+| Preserve                | Canonical archive selector bank and archive behavior                                                           | The archive is the source material, not a menu to replace.                                                                                    |
+| Preserve                | CRT for immediate scene/state and existing artifact window for extended reading                                | Clear division of compact interaction and detailed inspection.                                                                                |
+| Preserve                | Game-local save/inventory/notebook separation from archive data and receipts                                   | Prevents fictional game actions from corrupting documentary archive data.                                                                     |
+| Preserve                | Truth layers and provenance boundaries                                                                         | Essential to an archive built from documentary and interpretive material.                                                                     |
+| Preserve, then deepen   | Three Marks motif                                                                                              | It is the strongest current playable mechanism, but must become a real inference rather than a checklist.                                     |
+| Redesign                | Relay state and comparison logic                                                                               | Binary “on” as the successful answer is too shallow unless the signal mapping itself becomes meaningful.                                      |
+| Redesign                | Round-button grammar                                                                                           | Stable verbs per physical position should be prototyped and physically tested.                                                                |
+| Redesign                | Archive-to-game link                                                                                           | Actual source records and verified relationships must cause the next meaningful action.                                                       |
+| Redesign                | Object reward                                                                                                  | Return-Channel Rubbing should preserve a discovery with source/context, not merely increase inventory.                                        |
+| Simplify                | Quest/status presentation                                                                                      | Display known/connected/tested/preserved evidence where useful; avoid treating percentage completion as the experience.                       |
+| Merge conceptually      | Inspection, clue reading and comparison                                                                        | Treat them as evidence operations in one investigation, not disconnected interaction types. Keep the actual UI verbs where they remain clear. |
+| Remove as gameplay      | WAIT hotspots that explicitly do nothing                                                                       | Remove the no-op rather than invent a timing system.                                                                                          |
+| Do not add              | XP, levels, currencies, crafting, achievement lists, random clue systems, compulsory timers, large room counts | They do not solve the core design problem and would dilute the archive/machine identity.                                                      |
+| Defer                   | Additional rooms, lore, collectible categories, extra UI systems                                               | Expand only after the first slice passes unfamiliar-player acceptance.                                                                        |
+| Owner decision required | Field Impression scope                                                                                         | JH-OWN-001 is blocked; agents must not infer approval.                                                                                        |
 
 ---
 
@@ -414,16 +414,16 @@ If an interaction changes none of these and only displays a different sentence, 
 
 ### 9.3 Primary verbs
 
-| Verb | Required behavior | Do not use it for |
-|---|---|---|
-| Select | Choose an archive record or active machine context | Opening unrelated menu systems |
-| Inspect | Reveal evidence or a new property | Repeating descriptive text with no new information |
-| Trace | Follow a verified relationship between records/places/times | Arbitrary teleporting to invented lore |
-| Listen | Present a sound clue in accessible form and optionally play audio | Claiming playback was heard just because a button was clicked |
-| Operate | Change a tangible, observable machine state | Setting a hidden flag with no visible consequence |
-| Compare | Test a relationship or hypothesis against current evidence | A final button that checks a shopping list of actions |
-| Preserve | Save a discovery/trace with honest provenance | XP, generic collectibles or forced journaling |
-| Revisit | Reveal a meaningful prior state or context | Repeating the same scene without a changed interpretation |
+| Verb     | Required behavior                                                 | Do not use it for                                             |
+| -------- | ----------------------------------------------------------------- | ------------------------------------------------------------- |
+| Select   | Choose an archive record or active machine context                | Opening unrelated menu systems                                |
+| Inspect  | Reveal evidence or a new property                                 | Repeating descriptive text with no new information            |
+| Trace    | Follow a verified relationship between records/places/times       | Arbitrary teleporting to invented lore                        |
+| Listen   | Present a sound clue in accessible form and optionally play audio | Claiming playback was heard just because a button was clicked |
+| Operate  | Change a tangible, observable machine state                       | Setting a hidden flag with no visible consequence             |
+| Compare  | Test a relationship or hypothesis against current evidence        | A final button that checks a shopping list of actions         |
+| Preserve | Save a discovery/trace with honest provenance                     | XP, generic collectibles or forced journaling                 |
+| Revisit  | Reveal a meaningful prior state or context                        | Repeating the same scene without a changed interpretation     |
 
 ### 9.4 Variation over time
 
@@ -524,14 +524,14 @@ The phases below are a proposed sequence. They do not authorize implementing the
 
 **Priority:** P0 / release-blocking
 
-| Work | Owner area | Required outcome |
-|---|---|---|
-| Fix the two stale test contracts | QA | Tests assert active engine/dialog behavior and current five-condition world, not old object-literal or three-condition harness assumptions. |
-| Regenerate offline shell | Owning implementation role + QA | Run node scripts/build-service-worker-shell.mjs --write, review sw-shell.js, then run --check. |
-| Run the full archive workflow | QA | Interface geometry, archive relationships/local assets and media manifest execute rather than being skipped. |
-| Reconcile role handoffs | Each specialist | Game Designer, QA, Systems, Web and Sound handoffs reflect the same active runtime snapshot. |
-| Decide Field Impression scope | Project owner | Resolve JH-OWN-001 as include or defer; no implied approval. |
-| Keep branch boundaries | All contributors | Work only on game-design; do not merge or deploy as part of this strategy. |
+| Work                             | Owner area                      | Required outcome                                                                                                                            |
+| -------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Fix the two stale test contracts | QA                              | Tests assert active engine/dialog behavior and current five-condition world, not old object-literal or three-condition harness assumptions. |
+| Regenerate offline shell         | Owning implementation role + QA | Run node scripts/build-service-worker-shell.mjs --write, review sw-shell.js, then run --check.                                              |
+| Run the full archive workflow    | QA                              | Interface geometry, archive relationships/local assets and media manifest execute rather than being skipped.                                |
+| Reconcile role handoffs          | Each specialist                 | Game Designer, QA, Systems, Web and Sound handoffs reflect the same active runtime snapshot.                                                |
+| Decide Field Impression scope    | Project owner                   | Resolve JH-OWN-001 as include or defer; no implied approval.                                                                                |
+| Keep branch boundaries           | All contributors                | Work only on game-design; do not merge or deploy as part of this strategy.                                                                  |
 
 **Acceptance:** zero failing tests on one exact commit; generated shell check passes; full archive validation finishes; Chromium result and exact SHA are recorded; no stale handoff claims are treated as current.
 
@@ -633,16 +633,16 @@ Test keyboard, touch and screen-reader workflows, including:
 
 ### Suggested session measures
 
-| Measure | What to record |
-|---|---|
-| Time to first intentional action | Seconds from page load to the first self-directed action |
-| Unprompted completion | Whether the player completes the intended mechanism without explanation |
-| Causal explanation | Player's own explanation of why the result is correct |
-| Meaningful choices | Any hypothesis or alternative state the player deliberately tests |
-| Confusion points | Exact action and UI state where the player becomes unsure |
-| Return motivation | Whether the player chooses to revisit after completion and why |
-| Recall | What evidence or relationship they remember after a short break |
-| Accessibility barriers | Keyboard, touch, screen-reader, audio, contrast and motion observations |
+| Measure                          | What to record                                                          |
+| -------------------------------- | ----------------------------------------------------------------------- |
+| Time to first intentional action | Seconds from page load to the first self-directed action                |
+| Unprompted completion            | Whether the player completes the intended mechanism without explanation |
+| Causal explanation               | Player's own explanation of why the result is correct                   |
+| Meaningful choices               | Any hypothesis or alternative state the player deliberately tests       |
+| Confusion points                 | Exact action and UI state where the player becomes unsure               |
+| Return motivation                | Whether the player chooses to revisit after completion and why          |
+| Recall                           | What evidence or relationship they remember after a short break         |
+| Accessibility barriers           | Keyboard, touch, screen-reader, audio, contrast and motion observations |
 
 Do not set numerical engagement targets before baseline sessions. Record observations first, then set thresholds with the owner.
 
@@ -650,19 +650,19 @@ Do not set numerical engagement targets before baseline sessions. Record observa
 
 ## 13. Technical dependencies and ownership
 
-| Area | Current source of truth | Proposed change boundary |
-|---|---|---|
-| Canonical host / cabinet | index.html; js/machine.js | Preserve as the only player-facing application. |
-| Active engine | js/game-engine.js | Focused condition and comparison behavior; do not rewrite wholesale. |
-| Conditions | js/game-conditions.js | Reuse object-used, action-performed, flag-set, spot-inspected and sound-heard conditions where they accurately represent intended behavior. |
-| State | js/game-state.js | Add state only when a real player-visible mechanical distinction requires it. |
-| Save / migration | js/game-save.js | Explicit schema migration and recovery tests for any new state. |
-| Game world | data/game/world.json; data/game/schemas.json | Author causal logic, source links, object use, scene content and truth-layer metadata. |
-| CRT and game controls | js/game/cabinet-host.mjs; css/crt-game.css; css/game-action-buttons.css | Render immediate cause/effect, stable action grammar and mechanism state. |
-| Archive relationships | data/relationships/*; js/relationships.js | Use existing typed relations rather than building a second graph. |
-| Shared dialog | js/machine.js openGameDialog/closeGameDialog | Reuse existing artifact window and machine-owned focus/audio lifecycle. |
-| QA | tests/*; scripts/*; .github/workflows/* | Test active runtime contracts and the full public archive workflow. |
-| Service worker shell | scripts/build-service-worker-shell.mjs; sw-shell.js; sw.js | Regenerate deterministically and verify on the same commit. |
+| Area                     | Current source of truth                                                 | Proposed change boundary                                                                                                                    |
+| ------------------------ | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Canonical host / cabinet | index.html; js/machine.js                                               | Preserve as the only player-facing application.                                                                                             |
+| Active engine            | js/game-engine.js                                                       | Focused condition and comparison behavior; do not rewrite wholesale.                                                                        |
+| Conditions               | js/game-conditions.js                                                   | Reuse object-used, action-performed, flag-set, spot-inspected and sound-heard conditions where they accurately represent intended behavior. |
+| State                    | js/game-state.js                                                        | Add state only when a real player-visible mechanical distinction requires it.                                                               |
+| Save / migration         | js/game-save.js                                                         | Explicit schema migration and recovery tests for any new state.                                                                             |
+| Game world               | data/game/world.json; data/game/schemas.json                            | Author causal logic, source links, object use, scene content and truth-layer metadata.                                                      |
+| CRT and game controls    | js/game/cabinet-host.mjs; css/crt-game.css; css/game-action-buttons.css | Render immediate cause/effect, stable action grammar and mechanism state.                                                                   |
+| Archive relationships    | data/relationships/*; js/relationships.js                               | Use existing typed relations rather than building a second graph.                                                                           |
+| Shared dialog            | js/machine.js openGameDialog/closeGameDialog                            | Reuse existing artifact window and machine-owned focus/audio lifecycle.                                                                     |
+| QA                       | tests/_; scripts/_; .github/workflows/*                                 | Test active runtime contracts and the full public archive workflow.                                                                         |
+| Service worker shell     | scripts/build-service-worker-shell.mjs; sw-shell.js; sw.js              | Regenerate deterministically and verify on the same commit.                                                                                 |
 
 ### Architecture warning
 
@@ -672,18 +672,18 @@ Do not use a gameplay redesign as an excuse to split machine.js into multiple ne
 
 ## 14. Risks and trade-offs
 
-| Risk | Why it matters | Mitigation |
-|---|---|---|
-| Turning the puzzle into a checklist again | More flags can create the appearance of depth without player reasoning | Test whether players can explain the causal relationship, not just complete conditions |
-| Over-explaining the mystery | Guidance can remove discovery | Show current state and evidence; reserve explicit hints for missing/inconsistent conditions |
-| Making the archive a lore database | Would weaken the documentary basis | Use real records and typed relations as material; label interpretation and fiction |
-| Expanding before the loop works | More scenes multiply content and QA costs | Freeze new rooms/quests until Three Marks passes first-time-player validation |
-| Button vocabulary too rigid | Some scenes may not need every verb | Allow unavailable controls; test physical grammar before freezing it |
-| Touch target compromise | Cabinet geometry constrains control size | Test real devices and physical layout; do not treat browser emulation as acceptance |
-| Save migration regression | Old progress may be lost | Versioned migration, backup/recovery tests and explicit reset only |
-| Confusing game and archive data | Fiction could corrupt factual archive state | Keep data-domain separation and source references |
-| Audio as hidden dependency | Some visitors cannot or do not use audio | Keep written/visual clues authoritative |
-| More engineering than design | Modular engine and docs can grow while play remains thin | Define acceptance by player behavior, not file count or architecture elegance |
+| Risk                                      | Why it matters                                                         | Mitigation                                                                                  |
+| ----------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Turning the puzzle into a checklist again | More flags can create the appearance of depth without player reasoning | Test whether players can explain the causal relationship, not just complete conditions      |
+| Over-explaining the mystery               | Guidance can remove discovery                                          | Show current state and evidence; reserve explicit hints for missing/inconsistent conditions |
+| Making the archive a lore database        | Would weaken the documentary basis                                     | Use real records and typed relations as material; label interpretation and fiction          |
+| Expanding before the loop works           | More scenes multiply content and QA costs                              | Freeze new rooms/quests until Three Marks passes first-time-player validation               |
+| Button vocabulary too rigid               | Some scenes may not need every verb                                    | Allow unavailable controls; test physical grammar before freezing it                        |
+| Touch target compromise                   | Cabinet geometry constrains control size                               | Test real devices and physical layout; do not treat browser emulation as acceptance         |
+| Save migration regression                 | Old progress may be lost                                               | Versioned migration, backup/recovery tests and explicit reset only                          |
+| Confusing game and archive data           | Fiction could corrupt factual archive state                            | Keep data-domain separation and source references                                           |
+| Audio as hidden dependency                | Some visitors cannot or do not use audio                               | Keep written/visual clues authoritative                                                     |
+| More engineering than design              | Modular engine and docs can grow while play remains thin               | Define acceptance by player behavior, not file count or architecture elegance               |
 
 ---
 

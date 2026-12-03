@@ -81,16 +81,16 @@ The supplied `css/layout/jihanki_layout.css` is a measurement export, not the st
 
 The eight tall archive selectors and the eight smaller game-action buttons are separate banks. The original selectors keep VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF. The additional buttons have this source-level mapping:
 
-| Button     | Forecourt                        | Return Channel                        |
-| ---------- | -------------------------------- | ------------------------------------- |
-| `button_1` | FACE — `cabinet-face`            | RELAY — `relay-plate`                 |
-| `button_2` | PHOTO — `photo-two` / `photo-02` | PIPE — `return-pipe`                  |
-| `button_3` | LISTEN — `forecourt-hum`         | USE SLIP — `slip-slot`     |
-| `button_4` | SEAM — `service-seam`            | COOLING — `cooling-switch` |
-| `button_5` | WAIT — `forecourt-wait`          | COMPARE — `three-cut-marks`           |
-| `button_6` | STATUS — game Status panel       | CYCLE — `pulse-cycle-selector`        |
-| `button_7` | POCKET — game inventory          | POCKET — game inventory               |
-| `button_8` | NOTEBOOK — game Field Notebook   | NOTEBOOK — game Field Notebook        |
+| Button     | Forecourt                        | Return Channel                 |
+| ---------- | -------------------------------- | ------------------------------ |
+| `button_1` | FACE — `cabinet-face`            | RELAY — `relay-plate`          |
+| `button_2` | PHOTO — `photo-two` / `photo-02` | PIPE — `return-pipe`           |
+| `button_3` | LISTEN — `forecourt-hum`         | USE SLIP — `slip-slot`         |
+| `button_4` | SEAM — `service-seam`            | COOLING — `cooling-switch`     |
+| `button_5` | WAIT — `forecourt-wait`          | COMPARE — `three-cut-marks`    |
+| `button_6` | STATUS — game Status panel       | CYCLE — `pulse-cycle-selector` |
+| `button_7` | POCKET — game inventory          | POCKET — game inventory        |
+| `button_8` | NOTEBOOK — game Field Notebook   | NOTEBOOK — game Field Notebook |
 
 The live bank is in the original `#viewport` and uses the same responsive `--scale` transform as the cabinet. It is hidden and disabled outside active game-mode CRT scenes. The `#game-action-buttons` container is a named semantic group (`role="group"`, `aria-label="Cabinet game actions"`); its existing children remain the eight scene-mapped native buttons. Each circular face displays a decorative inline SVG pictogram only; the full action wording remains in each button's `aria-label` and `title`. Do not expect visible microtext. QA commit `9d2bc97ed719bf2fd56e356421eded93a2afb14f` asserts the group role; exact QA run #189 includes that test. Source/automated checks do not prove actual visual clarity, group/button announcement quality or physical touch response.
 
@@ -98,16 +98,16 @@ The live bank is in the original `#viewport` and uses the same responsive `--sca
 
 Verify the pictogram is visible, the circular hit area remains transparent, and the button has the exact scene-specific accessible name and title:
 
-| Button | Cabinet Forecourt `aria-label` / title | Return Channel `aria-label` / title |
-| ------ | -------------------------------------- | ----------------------------------- |
-| 1      | Inspect cabinet face                   | Inspect the relay plate             |
-| 2      | Open the documentary photograph        | Listen at the return pipe           |
-| 3      | Listen to the forecourt signal         | Use the Carbon Slip at the slot     |
-| 4      | Enter the Return Channel               | Operate the cooling relay           |
-| 5      | Wait at the Forecourt                  | Compare the three marks             |
+| Button | Cabinet Forecourt `aria-label` / title | Return Channel `aria-label` / title                          |
+| ------ | -------------------------------------- | ------------------------------------------------------------ |
+| 1      | Inspect cabinet face                   | Inspect the relay plate                                      |
+| 2      | Open the documentary photograph        | Listen at the return pipe                                    |
+| 3      | Listen to the forecourt signal         | Use the Carbon Slip at the slot                              |
+| 4      | Enter the Return Channel               | Operate the cooling relay                                    |
+| 5      | Wait at the Forecourt                  | Compare the three marks                                      |
 | 6      | Open game status                       | Toggle the return-pipe cycle between STEADY and THREE / REST |
-| 7      | Open the game Pocket                   | Open the game Pocket                |
-| 8      | Open the game Field Notebook           | Open the game Field Notebook        |
+| 7      | Open the game Pocket                   | Open the game Pocket                                         |
+| 8      | Open the game Field Notebook           | Open the game Field Notebook                                 |
 
 The SVG itself should be decorative (`aria-hidden="true"`, `focusable="false"`); accessible wording belongs to the native button. Verify that the face has no small visible text, that focus is visible, and that switching scenes updates both the accessible name and `title`. In a screen reader, verify that the container is announced as the labelled “Cabinet game actions” group and that tabbing through it exposes the eight current scene-specific button names without duplicate SVG descriptions. The automated role assertion is not a substitute for this listening test.
 
@@ -140,8 +140,8 @@ The eight smaller buttons are separate from the archive selectors. Verify the pi
 | ------ | --------------------------------- | ------------------------------------- |
 | 1      | FACE — inspect `cabinet-face`     | RELAY — inspect `relay-plate`         |
 | 2      | PHOTO — open canonical `photo-02` | PIPE — select Listen at `return-pipe` |
-| 3      | LISTEN — `forecourt-hum`          | USE SLIP — `slip-slot`     |
-| 4      | SEAM — enter via `service-seam`   | COOLING — `cooling-switch` |
+| 3      | LISTEN — `forecourt-hum`          | USE SLIP — `slip-slot`                |
+| 4      | SEAM — enter via `service-seam`   | COOLING — `cooling-switch`            |
 | 5      | WAIT — `forecourt-wait`           | COMPARE — `three-cut-marks`           |
 | 6      | STATUS — game Status panel        | CYCLE — `pulse-cycle-selector`        |
 | 7      | POCKET — game inventory           | POCKET — game inventory               |

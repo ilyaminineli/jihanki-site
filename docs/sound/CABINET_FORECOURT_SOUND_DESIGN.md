@@ -343,7 +343,6 @@ The current branch tip `9df67373bf95571cbcfc341716d8efa4b8def662` is one Systems
 - **Tracking reconciliation:** the Work Board's JH-SND-001 detail still asks to assess the one-shot mute tail/coordinate the cue-count test, and Feature Registry JH-FTR-016 still says the accepted/rejected/unflagged/non-operate test is pending. The current QA #317 logs show both the active-mute test and focused host cue-count test passing. The Integration Coordinator owns those central records; Sound did not edit them. Keep JH-SND-001 `owner-test-needed` until the owner has listened on a real browser/device.
 - **PR/release:** PR #20 remains `main → game-design`, not a Sound or branch integration target. No PR was created, merged or deployed.
 
-
 ## 9. Cross-role handoff
 
 **Web Developer**

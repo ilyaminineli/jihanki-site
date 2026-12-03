@@ -269,7 +269,8 @@ const ARCHIVE = {
     {
       id: "photo-09",
       title: "Torii at the waterline",
-      description: "A torii and roadside convex mirror frame the green landscape behind Katori Jingu. The photograph was made on the return walk for Eli, who liked torii gates and round roadside mirrors.",
+      description:
+        "A torii and roadside convex mirror frame the green landscape behind Katori Jingu. The photograph was made on the return walk for Eli, who liked torii gates and round roadside mirrors.",
       date: "2026",
       type: "image",
       category: "photo",
@@ -310,14 +311,18 @@ const ARCHIVE = {
     {
       id: "photo-12",
       title: "The temple bell beside the rock garden",
-      description: "A temple bell stands beside a carefully maintained rock garden at a large village shrine. A cemetery is nearby. This is the same village shown in a linked companion photograph, where Mount Fuji and a white lily frame a stone lantern. The village name is not recalled.",
+      description:
+        "A temple bell stands beside a carefully maintained rock garden at a large village shrine. A cemetery is nearby. This is the same village shown in a linked companion photograph, where Mount Fuji and a white lily frame a stone lantern. The village name is not recalled.",
       date: "2026",
       type: "image",
       category: "photo",
       group: "Fuji Five Lakes / village shrine and rock garden",
       author: "taki",
       file: "media/photo/photos_from_japan/taki_photos (21).png",
-      metadata: { locations: ["Fuji Five Lakes", "Yamanashi"], related: ["photo-86"] },
+      metadata: {
+        locations: ["Fuji Five Lakes", "Yamanashi"],
+        related: ["photo-86"],
+      },
     },
     {
       id: "photo-13",
@@ -332,7 +337,13 @@ const ARCHIVE = {
       file: "media/photo/photos_from_japan/eli_photos (14).jpg",
       metadata: {
         locations: ["Arakurayama Sengen Park"],
-        related: ["photo-85", "photo-101", "photo-114", "photo-116", "daily-2026-07-26"],
+        related: [
+          "photo-85",
+          "photo-101",
+          "photo-114",
+          "photo-116",
+          "daily-2026-07-26",
+        ],
       },
     },
     {
@@ -572,7 +583,8 @@ const ARCHIVE = {
       group: "Fujiyoshida / restaurant signs",
       file: "media/photo/photos_from_japan/addition_1/addition_1 (7).jpg",
       metadata: { locations: ["Fujiyoshida", "Yamanashi"] },
-      description: "Roadside signs for Saizeriya and Kappa Sushi in the Fujiyoshida area. Saizeriya was nearby to McDonald’s 139 and became the second-favourite restaurant after McDonald’s: an inexpensive pizza place they first left because they could not work out how to order or pay, then returned to after seeing the pizza.",
+      description:
+        "Roadside signs for Saizeriya and Kappa Sushi in the Fujiyoshida area. Saizeriya was nearby to McDonald’s 139 and became the second-favourite restaurant after McDonald’s: an inexpensive pizza place they first left because they could not work out how to order or pay, then returned to after seeing the pizza.",
     },
     {
       id: "photo-31",
@@ -911,7 +923,8 @@ const ARCHIVE = {
       category: "photo",
       group: "Yamanashi / Roadside machines",
       file: "media/photo/photos_from_japan/addition_1/addition_1 (33).jpg",
-      description: "A public telephone booth and illuminated vending machine at night, from the first-evening Lake Saiko telephone-booth sequence. The empty composition repeats the earlier kiosk view; a linked photograph records a separate moment with a person using the telephone.",
+      description:
+        "A public telephone booth and illuminated vending machine at night, from the first-evening Lake Saiko telephone-booth sequence. The empty composition repeats the earlier kiosk view; a linked photograph records a separate moment with a person using the telephone.",
       metadata: {
         locations: ["Lake Saiko", "Yamanashi"],
         related: ["photo-03", "photo-54"],
@@ -1320,7 +1333,8 @@ const ARCHIVE = {
       category: "photo",
       group: "Fuji Five Lakes / village shrine and rock garden",
       file: "media/photo/photos_from_japan/eli_photos (16).jpg",
-      description: "Mount Fuji is framed by a stone lantern, with a white lily flowering beside it. The photograph belongs to the same village outing as the temple bell and rock garden shown in a linked companion photograph. It was taken to capture the lily; the photographer is not recalled.",
+      description:
+        "Mount Fuji is framed by a stone lantern, with a white lily flowering beside it. The photograph belongs to the same village outing as the temple bell and rock garden shown in a linked companion photograph. It was taken to capture the lily; the photographer is not recalled.",
       metadata: {
         related: ["photo-12"],
       },
@@ -1466,7 +1480,8 @@ const ARCHIVE = {
       group: "Flowers / seasonal memory",
       author: "taki",
       file: "media/photo/photos_from_japan/taki_photos (8).png",
-      description: "A pale flower that appeared close to the SAIKONEON room, almost beside the accommodation. It was fully open one morning after seeming absent the day before. It is not higanbana / the red spider lily and has a delicate fragrance. The species name was not supplied; the remembered details about sudden emergence and toxicity are not presented as botanical identification.",
+      description:
+        "A pale flower that appeared close to the SAIKONEON room, almost beside the accommodation. It was fully open one morning after seeming absent the day before. It is not higanbana / the red spider lily and has a delicate fragrance. The species name was not supplied; the remembered details about sudden emergence and toxicity are not presented as botanical identification.",
       metadata: {
         locations: ["Lake Saiko", "Yamanashi"],
         related: ["photo-61"],
@@ -1481,7 +1496,8 @@ const ARCHIVE = {
       group: "Night lakes / reflections",
       author: "taki",
       file: "media/photo/photos_from_japan/taki_photos (9).png",
-      description: "A dark view of Lake Saiko beneath the mountain ridge, photographed on the first or second evening of the stay. This specific frame was used in the video HOTARU.",
+      description:
+        "A dark view of Lake Saiko beneath the mountain ridge, photographed on the first or second evening of the stay. This specific frame was used in the video HOTARU.",
       metadata: {
         locations: ["Lake Saiko", "Yamanashi"],
       },
@@ -1883,7 +1899,8 @@ const ARCHIVE = {
       group: "Fuji Five Lakes / waterside views",
       author: "taki",
       file: "media/photo/photos_from_japan/taki_photos (44).png",
-      description: "Boats rest along a bend of Lake Saiko beside SAIKONEON; the residence lies a little beyond the bend to the left. The shore was passed repeatedly by bicycle and on foot, and it was also part of the morning running route. This overcast frame is the photograph retained in the archive.",
+      description:
+        "Boats rest along a bend of Lake Saiko beside SAIKONEON; the residence lies a little beyond the bend to the left. The shore was passed repeatedly by bicycle and on foot, and it was also part of the morning running route. This overcast frame is the photograph retained in the archive.",
       metadata: {
         locations: ["Lake Saiko", "Yamanashi"],
       },
@@ -1896,7 +1913,8 @@ const ARCHIVE = {
       category: "photo",
       group: "Koba-san cave visit / tunnel interior",
       file: "media/photo/photos_from_japan/taki_photos (45).png",
-      description: "A dark, circular rock passage with a bright light near its centre. This is a tunnel-like interior in the cave Koba-san took the group to, not moonlight reflected on water. The exact cave name is not supplied.",
+      description:
+        "A dark, circular rock passage with a bright light near its centre. This is a tunnel-like interior in the cave Koba-san took the group to, not moonlight reflected on water. The exact cave name is not supplied.",
     },
     {
       id: "photo-126",
@@ -2755,7 +2773,8 @@ const ARCHIVE = {
       category: "photo",
       group: "Nagahama Furusato Festival / fireworks",
       file: "media/photo/photos_from_japan/addition_4/addition_4 (7).jpg",
-      description: "First fireworks frame from the Nagahama Furusato Festival on 15 August 2026. The event took place in Nagahama; the frame is retained with the festival sequence.",
+      description:
+        "First fireworks frame from the Nagahama Furusato Festival on 15 August 2026. The event took place in Nagahama; the frame is retained with the festival sequence.",
       metadata: {
         eventId: "event-2026-08-15-nagahama-furusato-festival",
         locations: ["Nagahama"],
@@ -2770,7 +2789,8 @@ const ARCHIVE = {
       category: "photo",
       group: "Nagahama Furusato Festival / fireworks",
       file: "media/photo/photos_from_japan/addition_4/addition_4 (8).jpg",
-      description: "Second fireworks frame from the Nagahama Furusato Festival on 15 August 2026. It records a different moment from the first linked festival frame at the same event.",
+      description:
+        "Second fireworks frame from the Nagahama Furusato Festival on 15 August 2026. It records a different moment from the first linked festival frame at the same event.",
       metadata: {
         eventId: "event-2026-08-15-nagahama-furusato-festival",
         locations: ["Nagahama"],
@@ -3401,7 +3421,8 @@ const ARCHIVE = {
       category: "photo",
       group: "Kawaguchiko / ropeway-side spillway",
       file: "media/photo/photos_from_japan/addition_5/addition_5 (15).jpg",
-      description: "A spillway beside the Kawaguchiko ropeway. On the first visit it was raining and the lift was closed; water flowed through the metal mesh beside the path. The group returned on another day and rode the lift.",
+      description:
+        "A spillway beside the Kawaguchiko ropeway. On the first visit it was raining and the lift was closed; water flowed through the metal mesh beside the path. The group returned on another day and rode the lift.",
       metadata: {
         locations: ["Kawaguchiko", "Yamanashi"],
       },
@@ -3471,7 +3492,8 @@ const ARCHIVE = {
       category: "photo",
       group: "Unplaced landscape photographs",
       file: "media/photo/photos_from_japan/addition_5/addition_5 (20).jpg",
-      description: "A road bridge and mountain view. The bridge does not match the Lake Saiko area; the photograph may belong to another journey, possibly the route toward Kyoto. The exact locality is not identified.",
+      description:
+        "A road bridge and mountain view. The bridge does not match the Lake Saiko area; the photograph may belong to another journey, possibly the route toward Kyoto. The exact locality is not identified.",
     },
     {
       id: "photo-223",
@@ -4221,7 +4243,8 @@ const ARCHIVE = {
       author: "field archive",
       group: "Voices / animal traces",
       file: "media/sound/taki/Bird 1 (full).opus",
-      description: "Full-length recording of a sika deer (shika). The cut version is taken from the same source recording.",
+      description:
+        "Full-length recording of a sika deer (shika). The cut version is taken from the same source recording.",
       metadata: {
         related: ["sound-02"],
         animalIdentification: "Sika deer (shika).",
@@ -4236,7 +4259,8 @@ const ARCHIVE = {
       author: "field archive",
       group: "Voices / animal traces",
       file: "media/sound/taki/Bird 1 (cut).opus",
-      description: "Short cut from the same sika-deer source recording as Shika / deer call (full).",
+      description:
+        "Short cut from the same sika-deer source recording as Shika / deer call (full).",
       metadata: {
         related: ["sound-01"],
         animalIdentification: "Sika deer (shika).",
@@ -4251,9 +4275,15 @@ const ARCHIVE = {
       author: "field archive",
       group: "Fujisan Dragon Tower / Rain under an umbrella",
       file: "media/sound/taki/ame 1.opus",
-      description: "Rain recording made with the recorder beneath an umbrella as raindrops struck the canopy above it. Recorded during the Fujisan Dragon Tower outing.",
+      description:
+        "Rain recording made with the recorder beneath an umbrella as raindrops struck the canopy above it. Recorded during the Fujisan Dragon Tower outing.",
       metadata: {
-        locations: ["Fujisan Dragon Tower", "Tagonoura Minato Park", "Fuji City", "Shizuoka"],
+        locations: [
+          "Fujisan Dragon Tower",
+          "Tagonoura Minato Park",
+          "Fuji City",
+          "Shizuoka",
+        ],
       },
     },
     {
@@ -4265,10 +4295,17 @@ const ARCHIVE = {
       author: "field archive",
       group: "Fujisan Dragon Tower / Rain under an umbrella",
       file: "media/sound/taki/ame 2.opus",
-      description: "Second rain recording made beneath an umbrella as raindrops struck the canopy above the recorder during the Fujisan Dragon Tower outing.",
+      description:
+        "Second rain recording made beneath an umbrella as raindrops struck the canopy above the recorder during the Fujisan Dragon Tower outing.",
       metadata: {
-        locations: ["Fujisan Dragon Tower", "Tagonoura Minato Park", "Fuji City", "Shizuoka"],
-        listeningNotes: "Source reviewer finds this take slightly quiet; consider a modest mastering lift after level and peak review.",
+        locations: [
+          "Fujisan Dragon Tower",
+          "Tagonoura Minato Park",
+          "Fuji City",
+          "Shizuoka",
+        ],
+        listeningNotes:
+          "Source reviewer finds this take slightly quiet; consider a modest mastering lift after level and peak review.",
       },
     },
     {
@@ -4291,10 +4328,12 @@ const ARCHIVE = {
       author: "field archive",
       group: "Voices / animal traces",
       file: "media/sound/taki/Dialogue reconstruct 1.opus",
-      description: "Reconstructed dialogue fragment, take 1. Its original source and recording location are unknown; the source reviewer recalls that it has been reused in several works.",
+      description:
+        "Reconstructed dialogue fragment, take 1. Its original source and recording location are unknown; the source reviewer recalls that it has been reused in several works.",
       metadata: {
         sourceConfidence: "source and location unknown",
-        listeningNotes: "The recording has been reused in multiple works; no more specific provenance is established.",
+        listeningNotes:
+          "The recording has been reused in multiple works; no more specific provenance is established.",
       },
     },
     {
@@ -4306,10 +4345,12 @@ const ARCHIVE = {
       author: "field archive",
       group: "Voices / animal traces",
       file: "media/sound/taki/Dialogue reconstruct 2.opus",
-      description: "Reconstructed dialogue fragment, take 2. Its original source and recording location are unknown. The source reviewer is not fond of this take and finds some of its sounds odd or silly.",
+      description:
+        "Reconstructed dialogue fragment, take 2. Its original source and recording location are unknown. The source reviewer is not fond of this take and finds some of its sounds odd or silly.",
       metadata: {
         sourceConfidence: "source and location unknown",
-        listeningNotes: "The source reviewer is less satisfied with this take; retain as an archive item, not as a confirmed preferred version.",
+        listeningNotes:
+          "The source reviewer is less satisfied with this take; retain as an archive item, not as a confirmed preferred version.",
       },
     },
     {
@@ -4321,7 +4362,8 @@ const ARCHIVE = {
       author: "field archive",
       group: "Voices / animal traces",
       file: "media/sound/taki/Shiki 1.opus",
-      description: "Shika 1 field recording. The source reviewer is unsure whether the animal sound is a deer or a bird; the original Shika label is retained without claiming a confirmed species.",
+      description:
+        "Shika 1 field recording. The source reviewer is unsure whether the animal sound is a deer or a bird; the original Shika label is retained without claiming a confirmed species.",
       metadata: {
         related: ["sound-09"],
         animalIdentification: "Unresolved: deer or bird.",
@@ -4336,7 +4378,8 @@ const ARCHIVE = {
       author: "field archive",
       group: "Voices / animal traces",
       file: "media/sound/taki/Shiki 2.opus",
-      description: "Second Shika recording from the same source session as Shika 1. The animal identification remains uncertain: deer or bird.",
+      description:
+        "Second Shika recording from the same source session as Shika 1. The animal identification remains uncertain: deer or bird.",
       metadata: {
         related: ["sound-08"],
         animalIdentification: "Unresolved: deer or bird.",
@@ -4351,10 +4394,12 @@ const ARCHIVE = {
       author: "field archive",
       group: "Remembrance / Nagasaki",
       file: "media/sound/taki/Alarm (fully isolated).opus",
-      description: "Isolated version of the Nagasaki remembrance siren. The source recollection places the recording near the lake while cycling toward Kawaguchiko, on 11 August 2026 at about 11:00.",
+      description:
+        "Isolated version of the Nagasaki remembrance siren. The source recollection places the recording near the lake while cycling toward Kawaguchiko, on 11 August 2026 at about 11:00.",
       metadata: {
         related: ["sound-11"],
-        remembranceContext: "Nagasaki atomic-bomb remembrance siren. The Hiroshima memorial siren on 6 August 2026 at 08:15 was a separate earlier event.",
+        remembranceContext:
+          "Nagasaki atomic-bomb remembrance siren. The Hiroshima memorial siren on 6 August 2026 at 08:15 was a separate earlier event.",
         recalledRecordingDate: "2026-08-11",
         recalledRecordingTime: "About 11:00",
         locations: ["Lake Saiko", "Kawaguchiko", "Yamanashi"],
@@ -4370,10 +4415,12 @@ const ARCHIVE = {
       author: "field archive",
       group: "Remembrance / Nagasaki",
       file: "media/sound/taki/Ararm.opus",
-      description: "Raw recording of the same Nagasaki remembrance siren as Alarm (fully isolated). The speaker's breathing and an unfinished sentence remain audible because recording began while she was still speaking.",
+      description:
+        "Raw recording of the same Nagasaki remembrance siren as Alarm (fully isolated). The speaker's breathing and an unfinished sentence remain audible because recording began while she was still speaking.",
       metadata: {
         related: ["sound-10"],
-        remembranceContext: "Same Nagasaki remembrance-siren recording as sound-10; retain the original file path spelling Ararm.opus.",
+        remembranceContext:
+          "Same Nagasaki remembrance-siren recording as sound-10; retain the original file path spelling Ararm.opus.",
         recalledRecordingDate: "2026-08-11",
         recalledRecordingTime: "About 11:00",
         locations: ["Lake Saiko", "Kawaguchiko", "Yamanashi"],
@@ -4389,7 +4436,8 @@ const ARCHIVE = {
       author: "field archive",
       group: "Uno-Misaki Tunnel / Bicycle",
       file: "media/sound/taki/Ring.opus",
-      description: "Bicycle bell from the bike used at Uno-Misaki Tunnel. The bell was rung during the tunnel visit.",
+      description:
+        "Bicycle bell from the bike used at Uno-Misaki Tunnel. The bell was rung during the tunnel visit.",
       metadata: {
         locations: ["Uno-Misaki Tunnel", "Yamanashi"],
         objectIdentification: "Bicycle bell, not a motorbike bell.",
@@ -4404,10 +4452,16 @@ const ARCHIVE = {
       author: "field archive",
       group: "Kawaguchiko Music Forest Museum / Music boxes",
       file: "media/sound/taki/Do, MusicBox.opus",
-      description: "A single note from one of the two music boxes selected at Kawaguchiko Music Forest Museum.",
+      description:
+        "A single note from one of the two music boxes selected at Kawaguchiko Music Forest Museum.",
       metadata: {
-        locations: ["Kawaguchiko Music Forest Museum", "Kawaguchiko", "Yamanashi"],
-        sourceContext: "One of two music boxes selected at the museum gift shop.",
+        locations: [
+          "Kawaguchiko Music Forest Museum",
+          "Kawaguchiko",
+          "Yamanashi",
+        ],
+        sourceContext:
+          "One of two music boxes selected at the museum gift shop.",
       },
     },
     {
@@ -4419,11 +4473,13 @@ const ARCHIVE = {
       author: "field archive",
       group: "Kawaguchiko / Clock-tower chime",
       file: "media/sound/taki/Melody (ambience).opus",
-      description: "A melodic chime remembered from a clock tower in Kawaguchiko, which played a melody at a particular hour. A similar chime was also heard in Nagahama. This favourite recording was used in two works.",
+      description:
+        "A melodic chime remembered from a clock tower in Kawaguchiko, which played a melody at a particular hour. A similar chime was also heard in Nagahama. This favourite recording was used in two works.",
       metadata: {
         related: ["sound-15"],
         locations: ["Kawaguchiko"],
-        sourceContext: "Clock-tower melody; a similar chime was also heard in Nagahama.",
+        sourceContext:
+          "Clock-tower melody; a similar chime was also heard in Nagahama.",
       },
     },
     {
@@ -4435,10 +4491,12 @@ const ARCHIVE = {
       author: "field archive",
       group: "Musical fragments",
       file: "media/sound/taki/Melody (isolated).opus",
-      description: "Cleaned, isolated version of the same melody heard in Melody (ambience).",
+      description:
+        "Cleaned, isolated version of the same melody heard in Melody (ambience).",
       metadata: {
         related: ["sound-14"],
-        sourceContext: "Cleaned version of sound-14; same Kawaguchiko clock-tower chime source.",
+        sourceContext:
+          "Cleaned version of sound-14; same Kawaguchiko clock-tower chime source.",
       },
     },
     {
@@ -4450,10 +4508,16 @@ const ARCHIVE = {
       author: "field archive",
       group: "Kawaguchiko Music Forest Museum / Music boxes",
       file: "media/sound/taki/Music Box Loop.opus",
-      description: "Music-box loop from one of the two boxes selected at Kawaguchiko Music Forest Museum.",
+      description:
+        "Music-box loop from one of the two boxes selected at Kawaguchiko Music Forest Museum.",
       metadata: {
-        locations: ["Kawaguchiko Music Forest Museum", "Kawaguchiko", "Yamanashi"],
-        sourceContext: "One of two music boxes selected at the museum gift shop.",
+        locations: [
+          "Kawaguchiko Music Forest Museum",
+          "Kawaguchiko",
+          "Yamanashi",
+        ],
+        sourceContext:
+          "One of two music boxes selected at the museum gift shop.",
       },
     },
     {
@@ -4465,10 +4529,16 @@ const ARCHIVE = {
       author: "field archive",
       group: "Kawaguchiko Music Forest Museum / Music boxes",
       file: "media/sound/taki/Music Box chord.opus",
-      description: "Music-box chord from one of the two boxes selected at Kawaguchiko Music Forest Museum.",
+      description:
+        "Music-box chord from one of the two boxes selected at Kawaguchiko Music Forest Museum.",
       metadata: {
-        locations: ["Kawaguchiko Music Forest Museum", "Kawaguchiko", "Yamanashi"],
-        sourceContext: "One of two music boxes selected at the museum gift shop.",
+        locations: [
+          "Kawaguchiko Music Forest Museum",
+          "Kawaguchiko",
+          "Yamanashi",
+        ],
+        sourceContext:
+          "One of two music boxes selected at the museum gift shop.",
       },
     },
   ],
@@ -4514,12 +4584,14 @@ const ARCHIVE = {
       author: "eli",
       group: "Field textures / Shrine route",
       file: "media/sound/eli/textures/aoki_birds_and_crow.opus",
-      description: "Bird activity and a crow recorded at a Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko. The shrine itself is not named.",
+      description:
+        "Bird activity and a crow recorded at a Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko. The shrine itself is not named.",
       metadata: {
         sourceSet: "eli-textures",
         role: "soundscape",
         locations: ["Lake Saiko–Kawaguchiko shrine route"],
-        locationContext: "Shinto shrine on the route from the Lake Saiko settlement toward Kawaguchiko.",
+        locationContext:
+          "Shinto shrine on the route from the Lake Saiko settlement toward Kawaguchiko.",
       },
     },
     {
@@ -4531,12 +4603,14 @@ const ARCHIVE = {
       author: "eli",
       group: "Field textures / Shrine route",
       file: "media/sound/eli/textures/aoki_birds_and_people.opus",
-      description: "Birds with people audible in the surrounding environment, recorded at the same Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko.",
+      description:
+        "Birds with people audible in the surrounding environment, recorded at the same Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko.",
       metadata: {
         sourceSet: "eli-textures",
         role: "soundscape",
         locations: ["Lake Saiko–Kawaguchiko shrine route"],
-        locationContext: "Shinto shrine on the route from the Lake Saiko settlement toward Kawaguchiko.",
+        locationContext:
+          "Shinto shrine on the route from the Lake Saiko settlement toward Kawaguchiko.",
       },
     },
     {
@@ -4548,13 +4622,16 @@ const ARCHIVE = {
       author: "eli",
       group: "Field textures / Shrine route",
       file: "media/sound/eli/textures/aoki_birds_dialogue.opus",
-      description: "Birds with nearby dialogue, recorded at the same Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko. The dialogue is faint in the recording.",
+      description:
+        "Birds with nearby dialogue, recorded at the same Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko. The dialogue is faint in the recording.",
       metadata: {
         sourceSet: "eli-textures",
         role: "soundscape",
         locations: ["Lake Saiko–Kawaguchiko shrine route"],
-        locationContext: "Shinto shrine on the route from the Lake Saiko settlement toward Kawaguchiko.",
-        listeningNotes: "Source reviewer says the recording is much quieter than the others and the dialogue is almost inaudible; consider a modest mastering lift after level and peak review.",
+        locationContext:
+          "Shinto shrine on the route from the Lake Saiko settlement toward Kawaguchiko.",
+        listeningNotes:
+          "Source reviewer says the recording is much quieter than the others and the dialogue is almost inaudible; consider a modest mastering lift after level and peak review.",
       },
     },
     {
@@ -4587,7 +4664,8 @@ const ARCHIVE = {
         sourceSet: "eli-textures",
         role: "soundscape",
         locations: ["Aokigahara"],
-        listeningNotes: "Source reviewer finds this recording somewhat quiet; consider a modest mastering lift after level and peak review.",
+        listeningNotes:
+          "Source reviewer finds this recording somewhat quiet; consider a modest mastering lift after level and peak review.",
       },
     },
     {
@@ -4603,7 +4681,8 @@ const ARCHIVE = {
       metadata: {
         sourceSet: "eli-textures",
         role: "soundscape",
-        listeningNotes: "Source reviewer considers the level good and the sound particularly interesting; no gain change requested.",
+        listeningNotes:
+          "Source reviewer considers the level good and the sound particularly interesting; no gain change requested.",
       },
     },
     {
@@ -4615,7 +4694,8 @@ const ARCHIVE = {
       author: "eli",
       group: "Lake Saiko / Hanabi and weather",
       file: "media/sound/eli/textures/aoki_rain.opus",
-      description: "Rain recorded during the first Hanabi event at Lake Saiko. The recollection also includes umbrella footage and cars in the mud.",
+      description:
+        "Rain recorded during the first Hanabi event at Lake Saiko. The recollection also includes umbrella footage and cars in the mud.",
       metadata: {
         sourceSet: "eli-textures",
         role: "soundscape",
@@ -4632,11 +4712,13 @@ const ARCHIVE = {
       author: "eli",
       group: "Field textures / Roadside",
       file: "media/sound/eli/textures/aoki_wind.opus",
-      description: "Wind recorded somewhere along the road during the trip. No specific stretch of road is named.",
+      description:
+        "Wind recorded somewhere along the road during the trip. No specific stretch of road is named.",
       metadata: {
         sourceSet: "eli-textures",
         role: "soundscape",
-        sourceContext: "Roadside recording; the exact stretch of road is not recalled.",
+        sourceContext:
+          "Roadside recording; the exact stretch of road is not recalled.",
       },
     },
     {
@@ -4668,7 +4750,8 @@ const ARCHIVE = {
       metadata: {
         sourceSet: "eli-textures",
         role: "soundscape",
-        listeningNotes: "Source reviewer finds this recording quiet and recommends a modest level increase.",
+        listeningNotes:
+          "Source reviewer finds this recording quiet and recommends a modest level increase.",
       },
     },
     {
@@ -4695,12 +4778,14 @@ const ARCHIVE = {
       author: "eli",
       group: "Lake Saiko area / craft-village festival",
       file: "media/sound/eli/melodies/drums_energetic_1.opus",
-      description: "Energetic festival percussion from a daytime visit by bicycle to the craft village across Lake Saiko.",
+      description:
+        "Energetic festival percussion from a daytime visit by bicycle to the craft village across Lake Saiko.",
       metadata: {
         sourceSet: "eli-melodies",
         role: "musical-fragment",
         locations: ["Lake Saiko", "Yamanashi"],
-        sourceContext: "Daytime bicycle visit to the craft village across Lake Saiko.",
+        sourceContext:
+          "Daytime bicycle visit to the craft village across Lake Saiko.",
       },
     },
     {
@@ -4712,12 +4797,14 @@ const ARCHIVE = {
       author: "eli",
       group: "Lake Saiko area / craft-village festival",
       file: "media/sound/eli/melodies/drums_energetic_2.opus",
-      description: "Second energetic-drum fragment from the daytime festival at the craft village across Lake Saiko.",
+      description:
+        "Second energetic-drum fragment from the daytime festival at the craft village across Lake Saiko.",
       metadata: {
         sourceSet: "eli-melodies",
         role: "musical-fragment",
         locations: ["Lake Saiko", "Yamanashi"],
-        sourceContext: "Daytime bicycle visit to the craft village across Lake Saiko.",
+        sourceContext:
+          "Daytime bicycle visit to the craft village across Lake Saiko.",
       },
     },
     {
@@ -4729,12 +4816,18 @@ const ARCHIVE = {
       author: "eli",
       group: "Kawaguchiko Music Forest Museum / Music boxes",
       file: "media/sound/eli/melodies/music_box.opus",
-      description: "Music-box melody from one of the two boxes selected at Kawaguchiko Music Forest Museum.",
+      description:
+        "Music-box melody from one of the two boxes selected at Kawaguchiko Music Forest Museum.",
       metadata: {
         sourceSet: "eli-melodies",
         role: "musical-fragment",
-        locations: ["Kawaguchiko Music Forest Museum", "Kawaguchiko", "Yamanashi"],
-        sourceContext: "One of two music boxes selected at the museum gift shop.",
+        locations: [
+          "Kawaguchiko Music Forest Museum",
+          "Kawaguchiko",
+          "Yamanashi",
+        ],
+        sourceContext:
+          "One of two music boxes selected at the museum gift shop.",
       },
     },
     {
@@ -4746,11 +4839,13 @@ const ARCHIVE = {
       author: "Shared session",
       group: "Musical fragments / Eli",
       file: "media/sound/eli/melodies/steel_tongue_drum.opus",
-      description: "Steel tongue-drum recording from a shared session. The player was not remembered, so the performance remains attributed to the group.",
+      description:
+        "Steel tongue-drum recording from a shared session. The player was not remembered, so the performance remains attributed to the group.",
       metadata: {
         sourceSet: "eli-melodies",
         role: "musical-fragment",
-        contributorAttribution: "Shared session; exact performer not remembered.",
+        contributorAttribution:
+          "Shared session; exact performer not remembered.",
       },
     },
     {
@@ -4832,12 +4927,14 @@ const ARCHIVE = {
       author: "eli",
       group: "Kawaguchiko / Festival sounds",
       file: "media/sound/eli/fx/garagara_and_voice.opus",
-      description: "Rattling hand-held bells and voices from a festival in the Kawaguchiko area. Small bells on sticks were handed to spectators so they could ring them in support of the performers.",
+      description:
+        "Rattling hand-held bells and voices from a festival in the Kawaguchiko area. Small bells on sticks were handed to spectators so they could ring them in support of the performers.",
       metadata: {
         sourceSet: "eli-fx",
         role: "field-effect",
         locations: ["Kawaguchiko", "Yamanashi"],
-        recordingContext: "Hand-held bells on sticks distributed to festival spectators; not a tunnel recording.",
+        recordingContext:
+          "Hand-held bells on sticks distributed to festival spectators; not a tunnel recording.",
       },
     },
     {
@@ -4849,7 +4946,8 @@ const ARCHIVE = {
       author: "eli",
       group: "Jihanki / Purchase sounds",
       file: "media/sound/eli/fx/open_can.opus",
-      description: "Can-opening sound recorded beside a JIHANKI while buying water. The particular vending machine is not identified.",
+      description:
+        "Can-opening sound recorded beside a JIHANKI while buying water. The particular vending machine is not identified.",
       metadata: {
         sourceSet: "eli-fx",
         role: "field-effect",
@@ -4950,7 +5048,8 @@ const ARCHIVE = {
         sourceSet: "eli-fx",
         role: "field-effect",
         locations: ["Uno-Misaki Tunnel", "Yamanashi"],
-        objectIdentification: "Bicycle bell; original motorbike label was incorrect.",
+        objectIdentification:
+          "Bicycle bell; original motorbike label was incorrect.",
       },
     },
     {
@@ -4962,12 +5061,14 @@ const ARCHIVE = {
       author: "eli",
       group: "Field effects / Uno-Misaki",
       file: "media/sound/eli/fx/uno_misaki_motobell_long.opus",
-      description: "Longer recording of the same bicycle bell for the Uno-Misaki Tunnel work. ",
+      description:
+        "Longer recording of the same bicycle bell for the Uno-Misaki Tunnel work. ",
       metadata: {
         sourceSet: "eli-fx",
         role: "field-effect",
         locations: ["Uno-Misaki Tunnel", "Yamanashi"],
-        objectIdentification: "Bicycle bell; original motorbike label was incorrect.",
+        objectIdentification:
+          "Bicycle bell; original motorbike label was incorrect.",
       },
     },
     {

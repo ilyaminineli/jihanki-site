@@ -35,7 +35,7 @@ The active host's `boot()` fetches the canonical `data/game/world.json` and call
 window.JIHANKI_GAME_ENGINE.create({
   world,
   objects: world.objects,
-  quests: world.quests
+  quests: world.quests,
 });
 ```
 
@@ -44,6 +44,7 @@ It then obtains a snapshot and subscribes to engine updates. The engine exports 
 Engine review covered definition validation and stable references; deterministic condition evaluation; scene transitions and return; inspection; repeat-safe collection/use; quest-stage progression and rewards; subscriptions and detached snapshots; save persistence, migration, malformed/future-version handling, import/export and game-only reset; and save recovery diagnostics. No new Systems-owned runtime defect was established that justified another code change in this feature-frozen round.
 
 The preceding Systems save-recovery correction remains present:
+
 - `getSnapshot().persistence` exposes `loadedFrom`, `recovered` and `loadWarning` in addition to `available` and `readOnly`.
 - Corrupt primary data and invalid orphaned backups are preserved in the game recovery namespace and reported; future-version saves retain read-only handling.
 - Game save storage remains isolated under `jihanki.game-engine.*`; reset does not clear archive collection, receipts, credits, stock or unrelated preferences.
@@ -56,7 +57,7 @@ The current full suite reports two tracked TODOs:
 
 1. **ArrowLeft/ArrowRight hotspot focus cycling:** a Web Developer host-renderer task; not Systems-owned.
 2. **“The agreed JIHANKI_GAME_ENGINE factory API is exposed to the renderer”:** this TODO is attached to the legacy `tests/game-integration.test.mjs` fake-browser harness, which loads the retired `js/game/app.mjs` implementation. That legacy app imports the older pure-function modules directly. The canonical `index.html` application is different: its active `cabinet-host.mjs` demonstrably calls `window.JIHANKI_GAME_ENGINE.create()`, and the engine global is exported by `js/game-engine.js`. The TODO therefore does **not** describe a missing factory on the current integrated application. QA should replace/retire the legacy-harness assertion or add an assertion against the canonical cabinet host; Systems has not edited the QA-owned test or relabeled the TODO.
-   
+
 This distinction should be reconciled by QA and the Integration Coordinator so the final readiness record does not misreport the live host as missing its factory API.
 
 ### 5. Verification at the current integrated HEAD
@@ -70,6 +71,7 @@ This distinction should be reconciled by QA and the Integration Coordinator so t
 - **Not performed:** no local Node run, no local browser session, no physical device, no screen-reader session and no audible mix/playback audition by Systems.
 
 The relevant current source blobs inspected include:
+
 - `js/game-engine.js`: `d8c3c8bdc60d4ee7206ae31489fb176a86e72170`
 - `js/game-state.js`: `eabc648d2eb6188077749ab20026f5e1263494f7`
 - `js/game-conditions.js`: `34fdc0a5e93148cf3eeb2a1b9a97098efff48369`
@@ -94,6 +96,7 @@ The relevant current source blobs inspected include:
 Use the existing guide's canonical launch path: update `game-design`, start a static server with `python -m http.server 8000` (Windows: `py -m http.server 8000`), open `http://localhost:8000/`, then enter through PHOTO → canonical `photo-02` → FOLLOW RETURN TRACE. Do not open the retired `game.html` route as the game.
 
 During the owner pass, prioritize:
+
 1. collect the Carbon Slip, enter Return Channel, inspect/use relevant objects, and confirm repeat interactions do not duplicate items or quest rewards;
 2. reload and confirm the game restores intended scene, inventory, flags, quest stages and notebook entries;
 3. export a save, import it into a separate clean test profile, and confirm invalid/foreign imports are rejected without replacing current progress;
@@ -101,6 +104,7 @@ During the owner pass, prioritize:
 5. exercise physical HOME and BACK TO TRACE as different operations and confirm re-entry preserves game progress.
 
 The exact game-only storage keys for technical recovery are:
+
 - `jihanki.game-engine.save.v1`
 - `jihanki.game-engine.backup.v1`
 - `jihanki.game-engine.recovery.v1`
@@ -114,7 +118,6 @@ Do not use `localStorage.clear()`; the archive and machine state are not game-sa
 **Changed paths in this final Systems stabilization continuation:** this handoff only. No additional runtime, schema, test, application, CSS, audio, archive, Work Board, Feature Registry or owner-correction file was changed.
 
 ---
-
 
 ## Current continuation — JH-SYS-001 save recovery diagnostics (2 December 2026)
 
@@ -132,7 +135,7 @@ Do not use `localStorage.clear()`; the archive and machine state are not game-sa
   - `loadedFrom`: `"new"`, `"primary"` or `"backup"`;
   - `recovered`: whether the load path recovered from backup or had to fall back after unusable saved data;
   - `loadWarning`: the load/migration warning, or `null` on an ordinary load.
-  These are runtime diagnostics; they are not persisted and do not change the save schema.
+    These are runtime diagnostics; they are not persisted and do not change the save schema.
 - **Backup recovery correction:** when the primary key is missing but a backup exists and is invalid, the loader now preserves its raw content under `jihanki.game-engine.recovery.v1` and reports a stable warning such as `invalid-backup-corrupt-json`, with `loadedFrom: "new"` and `recovered: true`. The backup key itself is not deleted. Future-version backups retain their existing read-only handling.
 - **Exact Systems commits in this continuation:**
   - `9a14ae52235fbefb7e17c0175968ec9ad7fb6a95` — expose save-load recovery diagnostics in the public engine snapshot.
@@ -177,6 +180,7 @@ Do not use `localStorage.clear()`; the archive and machine state are not game-sa
 - **Dependencies / next owner:** QA owns the formatting-tolerant contract/source assertions and current regression run; Web owns remaining host/UI/browser acceptance; Game Designer owns selector-document wording/table and authored content corrections; archive/media owner must resolve the `media/video/README.txt` checksum; the Integration Coordinator alone reconciles the Work Board and Feature Registry; project owner retains C1/C4/C5 browser/device acceptance and release decisions.
 - **Remaining Systems work:** no independent unblocked JH-SYS-003 implementation item is currently identified. Keep JH-SYS-002 blocked until `JH-OWN-001` explicitly decides Field Impression scope. Resume Systems runtime work only under a newly registered/approved task or a concrete Systems-owned defect; do not duplicate Web, QA or archive work.
 - **This continuation's changed paths:** `docs/agents/handoffs/systems-engineer.md` only. No Systems runtime, schema, test, integration-guide, owner-ledger or other-agent file was changed in this continuation.
+
 ---
 
 ## Final integration round update — 1 December 2026

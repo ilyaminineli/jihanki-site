@@ -454,7 +454,7 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
 
 1. Preserve and audit the game-design branch and its off-main history.
 2. Reconcile the bible, artistic direction, machine-world model, integration contract and this roadmap around the unified experience.
-2a. Use `docs/design/JIHANKI_GAMEPLAY_DIRECTION.md` as the current gameplay decision record and `docs/implementation/FRONTEND_OWNERSHIP_MAP.md` as the front-end/CSS refactor contract.
+   2a. Use `docs/design/JIHANKI_GAMEPLAY_DIRECTION.md` as the current gameplay decision record and `docs/implementation/FRONTEND_OWNERSHIP_MAP.md` as the front-end/CSS refactor contract.
 3. Complete the JH-UI-001 machine lifecycle, icon controls, CRT parity, module reuse and real-browser verification.
 4. Define a source-to-scene integration map for a small number of high-value archive clusters.
 5. Complete the first investigation using existing records and machine systems.

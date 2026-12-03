@@ -90,16 +90,16 @@ Truth layers remain explicit: `photo-02` is documentary and canonical; Cabinet F
 
 The cabinet is one persistent application. CRT contents change without replacing the cabinet or taking the visitor out of JIHANKI.
 
-| Machine/display state                             | CRT presentation                                      | Expected behaviour                                                                                                                                                                                 |
-| ------------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ordinary machine home                             | Existing JIHANKI home/archive screen                  | Original archive selectors, COIN, HOME, pickup, receipts, collections and service behaviour.                                                                                                       |
-| Cabinet Forecourt                                 | Forecourt Signal / surface trace                      | Game hotspots and game-local Status, Pocket and Notebook panels appear inside the CRT. Original physical selectors continue to open archive categories.                                            |
+| Machine/display state                             | CRT presentation                                      | Expected behaviour                                                                                                                                                                                                                                                                 |
+| ------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ordinary machine home                             | Existing JIHANKI home/archive screen                  | Original archive selectors, COIN, HOME, pickup, receipts, collections and service behaviour.                                                                                                                                                                                       |
+| Cabinet Forecourt                                 | Forecourt Signal / surface trace                      | Game hotspots and game-local Status, Pocket and Notebook panels appear inside the CRT. Original physical selectors continue to open archive categories.                                                                                                                            |
 | Return Channel                                    | Internal service diagram / operation view             | In-CRT hotspots inspect the relay, listen to the pipe, seat the slip, operate the relay and compare. Seating the slip and activating the relay are required to complete the optional investigation. Physical selectors continue archive navigation. MEMORY / PICK UP opens Pocket. |
-| Archive category opened during game mode          | Existing archive category content inside the same CRT | Original machine selector handler opens the category. The host adds BACK TO TRACE to restore the previous game scene.                                                                              |
-| Canonical archive record opened from a game scene | Existing record viewer/media in the same CRT          | The record remains canonical; FOLLOW RETURN TRACE or BACK TO TRACE restores the saved game display.                                                                                                |
-| Game Pocket                                       | Game-local inventory panel inside the CRT             | Shows game objects; it does not replace the canonical archive collection.                                                                                                                          |
-| Game Field Notebook                               | Game-local discoveries inside the CRT                 | Separate from canonical Notes and purchase receipts.                                                                                                                                               |
-| Maintenance / service                             | Existing hidden maintenance terminal                  | Preserve its current access sequence and behaviour. It is optional, not a quest prerequisite.                                                                                                      |
+| Archive category opened during game mode          | Existing archive category content inside the same CRT | Original machine selector handler opens the category. The host adds BACK TO TRACE to restore the previous game scene.                                                                                                                                                              |
+| Canonical archive record opened from a game scene | Existing record viewer/media in the same CRT          | The record remains canonical; FOLLOW RETURN TRACE or BACK TO TRACE restores the saved game display.                                                                                                                                                                                |
+| Game Pocket                                       | Game-local inventory panel inside the CRT             | Shows game objects; it does not replace the canonical archive collection.                                                                                                                                                                                                          |
+| Game Field Notebook                               | Game-local discoveries inside the CRT                 | Separate from canonical Notes and purchase receipts.                                                                                                                                                                                                                               |
+| Maintenance / service                             | Existing hidden maintenance terminal                  | Preserve its current access sequence and behaviour. It is optional, not a quest prerequisite.                                                                                                                                                                                      |
 
 The machine's player-facing content surfaces are intentionally complementary:
 
@@ -119,14 +119,14 @@ The physical selector bank retains its original labels, IDs, categories, hit are
 
 | Existing selector | Existing label / category | Meaning while game mode is active                                                                                                            |
 | ----------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `#video` | VIDEO / `video` | Opens the canonical video archive in the same CRT. The current game scene remains the return context. |
-| `#photo` | PHOTO / `photo` | Opens the canonical photo archive in the same CRT. Opening `photo-02` exposes FOLLOW RETURN TRACE in its record viewer. |
-| `#note` | UTAU / `utau` | Opens the existing UTAU and vocal-work archive. |
-| `#yokai` | DOCS / `text` | Opens the existing documents and text archive. |
-| `#music` | MUSIC / `music` | Opens the existing music archive. |
-| `#sound` | SOUND / `sound` | Opens the existing sound archive/listening material through the shared machine audio owner. |
-| `#text` | NOTES / `text-index` | Opens canonical Notes. The host may add a separate GAME FIELD NOTEBOOK action in this CRT view; game entries remain a separate state domain. |
-| `#other` | PERF / `performance` | Opens the existing performance archive. |
+| `#video`          | VIDEO / `video`           | Opens the canonical video archive in the same CRT. The current game scene remains the return context.                                        |
+| `#photo`          | PHOTO / `photo`           | Opens the canonical photo archive in the same CRT. Opening `photo-02` exposes FOLLOW RETURN TRACE in its record viewer.                      |
+| `#note`           | UTAU / `utau`             | Opens the existing UTAU and vocal-work archive.                                                                                              |
+| `#yokai`          | DOCS / `text`             | Opens the existing documents and text archive.                                                                                               |
+| `#music`          | MUSIC / `music`           | Opens the existing music archive.                                                                                                            |
+| `#sound`          | SOUND / `sound`           | Opens the existing sound archive/listening material through the shared machine audio owner.                                                  |
+| `#text`           | NOTES / `text-index`      | Opens canonical Notes. The host may add a separate GAME FIELD NOTEBOOK action in this CRT view; game entries remain a separate state domain. |
+| `#other`          | PERF / `performance`      | Opens the existing performance archive.                                                                                                      |
 
 The original `js/machine.js` selector handler reads each button's `data-category` and opens the canonical archive category. The game host does not attach a competing click handler to `.product` elements or mutate their labels/categories.
 
@@ -144,16 +144,16 @@ The new `button_1`–`button_8` controls are **additional physical game controls
 
 The layout file gives positions but no labels or gameplay semantics. The following is the Game Designer's functional mapping, reusing existing scene hotspots and game panels instead of inventing a second quest/action system.
 
-| Layout button | Forecourt label and action                            | Return Channel label and action                  |
-| ------------- | ----------------------------------------------------- | ------------------------------------------------ |
-| `button_1`    | **FACE** — inspect `cabinet-face`                     | **RELAY** — inspect `relay-plate`                |
-| `button_2`    | **PHOTO** — open canonical `photo-02` via `photo-two` | **PIPE** — select LISTEN at `return-pipe`        |
-| `button_3`    | **LISTEN** — select `forecourt-hum`                   | **USE SLIP** — use `slip-slot`        |
-| `button_4`    | **SEAM** — enter Return Channel via `service-seam`    | **COOLING** — toggle `cooling-switch` |
-| `button_5`    | **COMPARE** — unavailable in Forecourt; available in Return Channel | **COMPARE** — invoke `three-cut-marks`           |
-| `button_6`    | **STATUS** — open the game-local Status panel         | **CYCLE** — toggle `pulse-cycle-selector` between STEADY and THREE / REST |
-| `button_7`    | **POCKET** — open game inventory                      | **POCKET** — open game inventory                 |
-| `button_8`    | **NOTEBOOK** — open game Field Notebook               | **NOTEBOOK** — open game Field Notebook          |
+| Layout button | Forecourt label and action                                          | Return Channel label and action                                           |
+| ------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `button_1`    | **FACE** — inspect `cabinet-face`                                   | **RELAY** — inspect `relay-plate`                                         |
+| `button_2`    | **PHOTO** — open canonical `photo-02` via `photo-two`               | **PIPE** — select LISTEN at `return-pipe`                                 |
+| `button_3`    | **LISTEN** — select `forecourt-hum`                                 | **USE SLIP** — use `slip-slot`                                            |
+| `button_4`    | **SEAM** — enter Return Channel via `service-seam`                  | **COOLING** — toggle `cooling-switch`                                     |
+| `button_5`    | **COMPARE** — unavailable in Forecourt; available in Return Channel | **COMPARE** — invoke `three-cut-marks`                                    |
+| `button_6`    | **STATUS** — open the game-local Status panel                       | **CYCLE** — toggle `pulse-cycle-selector` between STEADY and THREE / REST |
+| `button_7`    | **POCKET** — open game inventory                                    | **POCKET** — open game inventory                                          |
+| `button_8`    | **NOTEBOOK** — open game Field Notebook                             | **NOTEBOOK** — open game Field Notebook                                   |
 
 Buttons 1–4 occupy the upper row; buttons 5–8 occupy the lower row. Their numbers follow the original left-to-right, top-to-bottom layout. The eight archive selectors remain separately mapped as VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF.
 
@@ -161,35 +161,35 @@ The eight controls are not text labels printed on the cabinet buttons. Following
 
 The following icon metaphors are design guidance for the Web Developer. They identify the existing action; they do not create a second action system or change the current hotspot/panel mapping.
 
-| Button     | Forecourt pictogram                     | Return Channel pictogram                     |
-| ---------- | --------------------------------------- | -------------------------------------------- |
-| `button_1` | Open frame / inspection aperture (FACE) | Three short aligned marks (RELAY)            |
-| `button_2` | Framed photograph (PHOTO)               | Short pipe with three pulse arcs (PIPE)      |
-| `button_3` | Sound waves (LISTEN)                    | Paper slip entering a narrow slot (USE SLIP) |
-| `button_4` | Split threshold / seam (SEAM)           | Four-blade cooling fan / vent (COOLING)      |
-| `button_5`    | Three marks brought into alignment (COMPARE; unavailable in Forecourt) | Three marks brought into alignment (COMPARE) |
-| `button_6` | Small status display / meter (STATUS)   | Three contacts and a release gap (CYCLE)     |
-| `button_7` | Open pocket / shallow tray (POCKET)     | Open pocket / shallow tray (POCKET)          |
-| `button_8` | Folded field notebook (NOTEBOOK)        | Folded field notebook (NOTEBOOK)             |
+| Button     | Forecourt pictogram                                                    | Return Channel pictogram                     |
+| ---------- | ---------------------------------------------------------------------- | -------------------------------------------- |
+| `button_1` | Open frame / inspection aperture (FACE)                                | Three short aligned marks (RELAY)            |
+| `button_2` | Framed photograph (PHOTO)                                              | Short pipe with three pulse arcs (PIPE)      |
+| `button_3` | Sound waves (LISTEN)                                                   | Paper slip entering a narrow slot (USE SLIP) |
+| `button_4` | Split threshold / seam (SEAM)                                          | Four-blade cooling fan / vent (COOLING)      |
+| `button_5` | Three marks brought into alignment (COMPARE; unavailable in Forecourt) | Three marks brought into alignment (COMPARE) |
+| `button_6` | Small status display / meter (STATUS)                                  | Three contacts and a release gap (CYCLE)     |
+| `button_7` | Open pocket / shallow tray (POCKET)                                    | Open pocket / shallow tray (POCKET)          |
+| `button_8` | Folded field notebook (NOTEBOOK)                                       | Folded field notebook (NOTEBOOK)             |
 
-| Button / scene     | Full accessible name and title  |
-| ------------------ | ------------------------------- |
-| 1 / Forecourt      | Inspect cabinet face            |
-| 2 / Forecourt      | Open the documentary photograph |
-| 3 / Forecourt      | Listen to the forecourt signal  |
-| 4 / Forecourt      | Enter the Return Channel        |
-| 5 / Forecourt      | Compare the three marks (available in Return Channel) |
-| 6 / Forecourt      | Open game status                |
-| 7 / Forecourt      | Open the game Pocket            |
-| 8 / Forecourt      | Open the game Field Notebook    |
-| 1 / Return Channel | Inspect the relay plate         |
-| 2 / Return Channel | Listen at the return pipe       |
-| 3 / Return Channel | Use the Carbon Slip at the slot |
-| 4 / Return Channel | Operate the cooling relay       |
-| 5 / Return Channel | Compare the three marks         |
+| Button / scene     | Full accessible name and title                                                    |
+| ------------------ | --------------------------------------------------------------------------------- |
+| 1 / Forecourt      | Inspect cabinet face                                                              |
+| 2 / Forecourt      | Open the documentary photograph                                                   |
+| 3 / Forecourt      | Listen to the forecourt signal                                                    |
+| 4 / Forecourt      | Enter the Return Channel                                                          |
+| 5 / Forecourt      | Compare the three marks (available in Return Channel)                             |
+| 6 / Forecourt      | Open game status                                                                  |
+| 7 / Forecourt      | Open the game Pocket                                                              |
+| 8 / Forecourt      | Open the game Field Notebook                                                      |
+| 1 / Return Channel | Inspect the relay plate                                                           |
+| 2 / Return Channel | Listen at the return pipe                                                         |
+| 3 / Return Channel | Use the Carbon Slip at the slot                                                   |
+| 4 / Return Channel | Operate the cooling relay                                                         |
+| 5 / Return Channel | Compare the three marks                                                           |
 | 6 / Return Channel | Toggle the return-pipe cycle between steady contact and three pulses with a pause |
-| 7 / Return Channel | Open the game Pocket            |
-| 8 / Return Channel | Open the game Field Notebook    |
+| 7 / Return Channel | Open the game Pocket                                                              |
+| 8 / Return Channel | Open the game Field Notebook                                                      |
 
 Set the native button's `aria-label` and `title` to the full action name above. Do not rely on the pictogram, tooltip alone, a generic numbered button name or tiny visible text as the accessible name.
 
@@ -270,19 +270,19 @@ The world data uses `environment: "crt-return-channel"`. A scene transition chan
 
 The `position.x` and `position.y` values in `data/game/world.json` are percentages relative to `#screen-content`, not the 904 × 1656 whole-cabinet canvas or browser viewport. Keep the scene title, orientation/status, feedback and action labels legible within the 549.18 × 431.25 CRT surface.
 
-| Scene / hotspot                    | Meaning                                 | State effect                                                                        |
-| ---------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------- |
-| Forecourt / `cabinet-face`         | Inspect cabinet/display status          | Records an inspection in game state.                                                |
-| Forecourt / `photo-two`            | Open documentary `photo-02`             | Opens the canonical archive record in the same application.                         |
-| Forecourt / `pickup-tray`          | Carbon Slip waiting at physical shutter | Collected only when MEMORY / PICK UP dispatches the action.                         |
-| Forecourt / `forecourt-hum`        | Optional Listen interaction             | Records the Listen action; written response remains available.                      |
-| Forecourt / `service-seam`         | Enter internal return path              | Changes CRT scene to `machine-interior`.                                            |
-| Return Channel / `relay-plate`     | Inspect three marks                     | Satisfies one of the required discovery conditions.                                         |
-| Return Channel / `return-pipe`     | Listen to written pulse clue            | Satisfies one required condition when Listen is selected; playback is not required. |
-| Return Channel / `slip-slot`       | Seat Carbon Slip beside marks           | Sets `carbon-slip-seated`; required for comparison.                                                |
-| Return Channel / `cooling-switch`  | Operate cooling relay                   | Toggles `cooling-relay-on`; relay must be active at comparison time.                                               |
-| Return Channel / `three-cut-marks` | Compare the three traces                | Rechecks all five live conditions and completes the optional discovery only when the mechanism is correctly configured.                 |
-| Return Channel / `channel-return`  | Return to Forecourt                     | Local CRT transition; progress is preserved.                                        |
+| Scene / hotspot                    | Meaning                                 | State effect                                                                                                            |
+| ---------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Forecourt / `cabinet-face`         | Inspect cabinet/display status          | Records an inspection in game state.                                                                                    |
+| Forecourt / `photo-two`            | Open documentary `photo-02`             | Opens the canonical archive record in the same application.                                                             |
+| Forecourt / `pickup-tray`          | Carbon Slip waiting at physical shutter | Collected only when MEMORY / PICK UP dispatches the action.                                                             |
+| Forecourt / `forecourt-hum`        | Optional Listen interaction             | Records the Listen action; written response remains available.                                                          |
+| Forecourt / `service-seam`         | Enter internal return path              | Changes CRT scene to `machine-interior`.                                                                                |
+| Return Channel / `relay-plate`     | Inspect three marks                     | Satisfies one of the required discovery conditions.                                                                     |
+| Return Channel / `return-pipe`     | Listen to written pulse clue            | Satisfies one required condition when Listen is selected; playback is not required.                                     |
+| Return Channel / `slip-slot`       | Seat Carbon Slip beside marks           | Sets `carbon-slip-seated`; required for comparison.                                                                     |
+| Return Channel / `cooling-switch`  | Operate cooling relay                   | Toggles `cooling-relay-on`; relay must be active at comparison time.                                                    |
+| Return Channel / `three-cut-marks` | Compare the three traces                | Rechecks all five live conditions and completes the optional discovery only when the mechanism is correctly configured. |
+| Return Channel / `channel-return`  | Return to Forecourt                     | Local CRT transition; progress is preserved.                                                                            |
 
 ## 8. Optional discovery — The Three Marks
 
@@ -483,6 +483,7 @@ No scene, object, quest, archive record, world-data or runtime change was needed
 - The Work Board and Feature Registry still cite an older coordinator audit SHA. The Integration Coordinator alone owns reconciling those shared records and the integration report to the current branch.
 
 The original JH-UI-001 ledger remains authoritative: **C1 IN_PROGRESS, C2 IN_PROGRESS, C3 IN_PROGRESS, C4 IN_PROGRESS, C5 BLOCKED**. No item was marked SOLVED or DEFERRED. JH-DES-001 remains **in-review** pending coordinator/owner reconciliation; JH-DES-002 remains **blocked** pending the project owner's JH-OWN-001 Field Impression include/defer decision. Field Impression is optional interpretive state and is not a required quest condition. Neither optional Field Impression nor the optional cooling-relay / slip-seating actions are prerequisites for the Three Marks discovery.
+
 ## Owner-correction reference
 
 The current owner-level HOME lifecycle, action-bank pictogram, CRT visual-system and window-reuse requirements are recorded in [JH-UI-001](../implementation/owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md). They supersede any earlier wording in this document. The current owner ledger remains **C1 IN_PROGRESS, C2 IN_PROGRESS, C3 IN_PROGRESS, C4 IN_PROGRESS and C5 BLOCKED**; no item is SOLVED or DEFERRED. The latest completed QA baseline on parent HEAD `fcdb90e986b4737436bf5eb2641a2175bb94c63f`, run `46916064134`, reports **112 tests, 110 passed, 0 failed and 2 tracked TODO** (Web arrow-key hotspot navigation and the Systems/integration engine-factory API); focused game tests pass 14/14. Archive/reference workflow `46916064111` fails on `Media checksum mismatch: media/video/README.txt`; its diagnostic suite reports 110 passed, 0 failed and 2 TODO. The desktop/mobile Chromium job in that same workflow fails on the serious Pocket-dialog contrast issue described above. A further archive/browser retest on current HEAD `e41deb51a5a7d2bfa2e0d2dfaba120c2fb349040` (run `46916217594`) is in progress. The browser flow verified the central contextual entry, both scene states, action-bank visibility/names, Carbon Slip pickup, Pocket details close/focus return, HOME and save-preserving re-entry, but it does not constitute full physical-device, screen-reader, keyboard or audio acceptance. C1–C4 therefore remain IN_PROGRESS and C5 remains BLOCKED. Field Impression is implemented as game-local interpretive state, but JH-DES-002 remains blocked on the project owner's JH-OWN-001 include/defer decision. This design refresh does not solve any UI correction.
@@ -529,7 +530,6 @@ Cabinet Forecourt is successful when a visitor feels they have explored a part o
 
 Before using this document as the basis for a new task, implementation, design revision or QA pass, read the [Owner-Correction Briefs index](../implementation/owner-correction-briefs/README.md) and inspect every relevant brief. These briefs collect explicit owner findings from review of the integrated application, including bugs, incorrect UI/design, confusing interactions and implementation suggestions. A relevant brief supersedes conflicting older instructions or assumptions in this document. Record related brief/item IDs in the task and handoff. Track resolution in the original brief; mark an item SOLVED only after the requested change is actually implemented and verified at an exact commit SHA. For UI/interaction changes, include representative real-browser/device evidence. Do not mark a defect solved from documentation edits or automated tests alone.
 
-
 ## M2 mechanism design decision — 3 December 2026
 
 The Three Marks mechanism is a **fictional, deterministic contact-and-release system** authored for the game. It is not represented as historical machine engineering or documentary archive knowledge.
@@ -545,11 +545,11 @@ The player receives three connected pieces of evidence: the relay plate has thre
 
 ### Outcomes
 
-| State | Observable result | Progress |
-| --- | --- | --- |
-| Missing evidence, unseated slip or cooling OFF | Comparison is incomplete; feedback names the missing evidence or operation | No completion |
-| Cooling ON, slip seated, prerequisites ready, selector STEADY | Continuous pressure makes one blurred band across the three contacts | Accepted test, no reward; reversible |
-| Cooling ON, slip seated, prerequisites ready, selector THREE / REST | Three distinct contact impressions, followed by a release gap | Complete; fictional Return-Channel Rubbing preserved in game-local Notebook/Pocket |
+| State                                                               | Observable result                                                          | Progress                                                                           |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Missing evidence, unseated slip or cooling OFF                      | Comparison is incomplete; feedback names the missing evidence or operation | No completion                                                                      |
+| Cooling ON, slip seated, prerequisites ready, selector STEADY       | Continuous pressure makes one blurred band across the three contacts       | Accepted test, no reward; reversible                                               |
+| Cooling ON, slip seated, prerequisites ready, selector THREE / REST | Three distinct contact impressions, followed by a release gap              | Complete; fictional Return-Channel Rubbing preserved in game-local Notebook/Pocket |
 
 The selector and cooling state are separate saved flags. A wrong comparison does not damage the slip or lock the mechanism. The correct state can be tested again after any reversible change. Written/visual clues and state readout are authoritative; sound playback is optional.
 

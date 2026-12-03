@@ -600,12 +600,16 @@ test("the existing artifact window provides readable long-form content and optio
     "the control must toggle the existing machine window, not create another overlay",
   );
   assert.ok(
-    machine.includes('const ARTIFACT_WIDTH_MODE_KEY = "jihanki.artifact-width-mode.v1"'),
+    machine.includes(
+      'const ARTIFACT_WIDTH_MODE_KEY = "jihanki.artifact-width-mode.v1"',
+    ),
     "wide mode must use a namespaced session preference",
   );
   assert.ok(
     machine.includes("function readArtifactWidePreference()") &&
-      machine.includes("window.sessionStorage?.getItem(ARTIFACT_WIDTH_MODE_KEY)"),
+      machine.includes(
+        "window.sessionStorage?.getItem(ARTIFACT_WIDTH_MODE_KEY)",
+      ),
     "the selected width must be restored from the current tab session",
   );
   assert.ok(
@@ -645,7 +649,9 @@ test("the existing artifact window provides readable long-form content and optio
     "related records without image media must use text-first cards instead of fake image tiles",
   );
   assert.ok(
-    /#artifact-content \.game-dialog-panel\s*\{\s*font-size:\s*15px;\s*line-height:\s*1\.75;/.test(gameDialogStyles),
+    /#artifact-content \.game-dialog-panel\s*\{\s*font-size:\s*15px;\s*line-height:\s*1\.75;/.test(
+      gameDialogStyles,
+    ),
     "long-form and list reading content must use a larger font and comfortable line height",
   );
   assert.ok(

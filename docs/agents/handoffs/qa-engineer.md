@@ -93,8 +93,6 @@ QA Engineer — **READY WITH KNOWN LIMITATIONS** for owner playtesting. It is no
 
 ## Previous coordinated parallel-round QA continuation — retained as history
 
-
-
 ### 1. Scope and synchronization
 
 - **Role:** QA Engineer only. Tasks remain JH-QA-001 (current-head browser/device and integrated QA) and JH-QA-003 (QA evidence and focused audio-host regression).
@@ -113,6 +111,7 @@ QA Engineer — **READY WITH KNOWN LIMITATIONS** for owner playtesting. It is no
 ### 3. Browser evidence and current run state
 
 **Completed predecessor browser run #1580**, Actions ID `46916217594`, at parent HEAD `e41deb51a5a7d2bfa2e0d2dfaba120c2fb349040`, artifact `jihanki-browser-qa-1580` / ID `15624043305`:
+
 - Desktop Tab order reached all eight controls in sequence; each control remained visible and displayed a 2px solid focus outline.
 - Desktop keyboard Enter activated the mapped Return Channel action.
 - Rendered hit/focus target sizes: desktop **36.38×34.92 CSS px**; mobile **27.07×25.99 CSS px** (all eight controls, above the 24px check).
@@ -125,6 +124,7 @@ QA Engineer — **READY WITH KNOWN LIMITATIONS** for owner playtesting. It is no
 ### 4. Automated regression and archive result
 
 Archive workflow #1587 / Actions ID `46918077416`, archive job `143591551948`, on docs HEAD `3811526909d100cbddb6f4ede89a227d5b0ce232` (implementation code `f17ef7da...`):
+
 - Game validation and game-core tests: **14/14 passed**.
 - `node --test tests/*.test.mjs`: **112 tests, 110 passed, 0 failed, 0 skipped, 2 TODO**.
 - Tracked TODOs remain hotspot arrow-key navigation (Web) and the `JIHANKI_GAME_ENGINE` factory API expectation (Systems/integration).
@@ -174,11 +174,13 @@ Regression updates remove brittle line-format assumptions; they do not weaken in
 ### 3. Exact verification evidence on current implementation HEAD
 
 **GitHub Actions archive run #1568 / ID `46906973653`, job `143551702938`:**
+
 - Game validator and game-core tests: 14/14 passed.
 - `node --test tests/*.test.mjs`: 111 tests, 109 passed, 0 failed, 0 skipped, 2 TODO.
 - Archive/reference integrity failed: `Media checksum mismatch: media/video/README.txt`. Media-manifest validation was skipped. This file is outside QA ownership and was not changed.
 
 **Browser job `143551703689` in run #1568, artifact `jihanki-browser-qa-1568` / ID `15617472934`:**
+
 - Chromium desktop 1440×960 and mobile/touch emulation 390×844.
 - **Passed in both:** original cabinet route retained; PHOTO → `photo-02` → FOLLOW RETURN TRACE; Forecourt inside `#screen-content`; existing eight-button `#game-action-buttons` group visible with `role="group"`, `aria-label="Cabinet game actions"`, eight enabled and named controls; Carbon Slip pickup via `#memory-button`; Pocket panel and details dialog opened; close restored focus to the initiating control; action 4 entered Return Channel and its accessible name changed to “Operate the cooling relay”; HOME returned to machine home; reload/re-entry through PHOTO preserved the Carbon Slip in game-local Pocket.
 - **Passed in both:** no horizontal overflow, no page/JavaScript errors and no failed local requests. axe reported zero violations on home, Forecourt, Pocket panel, Return Channel and Aokigahara.
@@ -205,7 +207,6 @@ Regression updates remove brittle line-format assumptions; they do not weaken in
 - **TODOs retained:** keyboard arrow navigation across visible hotspots (Web task) and `JIHANKI_GAME_ENGINE` factory API exposure (Systems/integration task).
 - **Not verified:** physical handset/tablet, physical touch-target ergonomics, full keyboard sequence, screen-reader announcements, actual audible playback/mute-tail, offline service-worker reload/recovery, unfamiliar-player pacing. CI mobile is viewport/touch emulation, not physical hardware.
 - **Release boundary:** no PR merge, deployment or release approval. PR/release decisions remain owner/Integration Coordinator work.
-
 
 ### 7. Pull-request review (read-only)
 

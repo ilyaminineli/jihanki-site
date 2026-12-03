@@ -16,7 +16,9 @@
   function resizeJihanki() {
     const width = Math.max(
       1,
-      document.documentElement.clientWidth || window.innerWidth || MACHINE.width,
+      document.documentElement.clientWidth ||
+        window.innerWidth ||
+        MACHINE.width,
     );
     const height = Math.max(
       1,

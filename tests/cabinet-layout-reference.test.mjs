@@ -142,7 +142,9 @@ test("the measured game-action bank geometry is implemented inside the shared ca
     "the raw measurement export must not be loaded as executable CSS",
   );
 
-  const bankMatch = html.match(/<div\s+id="game-action-buttons"[\s\S]*?<\/div>/);
+  const bankMatch = html.match(
+    /<div\s+id="game-action-buttons"[\s\S]*?<\/div>/,
+  );
   assert.ok(
     bankMatch,
     "the secondary action bank must exist in the original cabinet DOM",
@@ -166,9 +168,7 @@ test("the measured game-action bank geometry is implemented inside the shared ca
     const id = "game-action-" + index;
     const measured = measurementBlock(reference, name);
     const buttonRule = cssRule(css, "#" + id);
-    const buttonStart = bank.search(
-      new RegExp("<button\\s+id=\"" + id + "\""),
-    );
+    const buttonStart = bank.search(new RegExp('<button\\s+id="' + id + '"'));
     assert.ok(buttonStart >= 0, id + " must exist in the action bank markup");
     const buttonEnd = bank.indexOf("</button>", buttonStart);
     assert.ok(

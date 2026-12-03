@@ -3,17 +3,32 @@
   "use strict";
 
   const MONTHS = [
-    "January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
   ];
   const IMAGE_EXT = /\.(?:jpe?g|png|webp|gif|svg)$/i;
 
   function escapeHtml(value) {
     return String(value == null ? "" : value).replace(
       /[&<>"']/g,
-      (char) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-      })[char],
+      (char) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[char],
     );
   }
 
@@ -29,7 +44,8 @@
       candidate.split("/").includes("..") ||
       /^[a-z][a-z0-9+.-]*:/i.test(candidate) ||
       candidate.startsWith("//")
-    ) return "";
+    )
+      return "";
     return encodeURI(candidate).replace(/#/g, "%23").replace(/\?/g, "%3F");
   }
 
@@ -44,14 +60,17 @@
     }
     match = raw.match(/^(\d{4})-(\d{2})$/);
     if (match) {
-      const year = Number(match[1]), month = Number(match[2]);
+      const year = Number(match[1]),
+        month = Number(match[2]);
       return year >= 1 && month >= 1 && month <= 12
         ? { year, month, day: 0, precision: "month", raw }
         : null;
     }
     match = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
     if (!match) return null;
-    const year = Number(match[1]), month = Number(match[2]), day = Number(match[3]);
+    const year = Number(match[1]),
+      month = Number(match[2]),
+      day = Number(match[3]);
     const check = new Date(0);
     check.setUTCHours(0, 0, 0, 0);
     check.setUTCFullYear(year, month - 1, day);
@@ -59,35 +78,45 @@
       check.getUTCFullYear() !== year ||
       check.getUTCMonth() !== month - 1 ||
       check.getUTCDate() !== day
-    ) return null;
+    )
+      return null;
     return { year, month, day, precision: "day", raw };
   }
 
   function dateLabel(parsed) {
     if (!parsed) return "DATE NOT RECORDED";
     if (parsed.precision === "year") return String(parsed.year);
-    if (parsed.precision === "month") return MONTHS[parsed.month - 1] + " " + parsed.year;
+    if (parsed.precision === "month")
+      return MONTHS[parsed.month - 1] + " " + parsed.year;
     const date = new Date(0);
     date.setUTCHours(0, 0, 0, 0);
     date.setUTCFullYear(parsed.year, parsed.month - 1, parsed.day);
     return new Intl.DateTimeFormat("en-GB", {
-      day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC",
     }).format(date);
   }
 
   function catalogue() {
     return Array.isArray(window.JIHANKI_ARCHIVE)
-      ? window.JIHANKI_ARCHIVE.filter((item) => item && typeof item.id === "string" && item.id)
+      ? window.JIHANKI_ARCHIVE.filter(
+          (item) => item && typeof item.id === "string" && item.id,
+        )
       : [];
   }
 
   function ordered(items) {
     return items.slice().sort((a, b) => {
-      const pa = parseDate(a.date), pb = parseDate(b.date);
+      const pa = parseDate(a.date),
+        pb = parseDate(b.date);
       if (pa && pb) {
         const ka = pa.year * 10000 + pa.month * 100 + pa.day;
         const kb = pb.year * 10000 + pb.month * 100 + pb.day;
-        return kb - ka || String(a.title || "").localeCompare(String(b.title || ""));
+        return (
+          kb - ka || String(a.title || "").localeCompare(String(b.title || ""))
+        );
       }
       if (pa) return -1;
       if (pb) return 1;
@@ -130,26 +159,35 @@
       escapeHtml(item.title || "UNTITLED") +
       "</strong><small>" +
       escapeHtml(category) +
-      (item.author ? " / " + escapeHtml(String(item.author).toUpperCase()) : "") +
+      (item.author
+        ? " / " + escapeHtml(String(item.author).toUpperCase())
+        : "") +
       "</small></span></button>"
     );
   }
 
   function precisionCounts(entries) {
-    return entries.reduce((counts, entry) => {
-      const parsed = parseDate(entry.date);
-      if (!parsed) counts.undated += 1;
-      else if (parsed.precision === "day") counts.day += 1;
-      else if (parsed.precision === "month") counts.month += 1;
-      else counts.year += 1;
-      return counts;
-    }, { day: 0, month: 0, year: 0, undated: 0 });
+    return entries.reduce(
+      (counts, entry) => {
+        const parsed = parseDate(entry.date);
+        if (!parsed) counts.undated += 1;
+        else if (parsed.precision === "day") counts.day += 1;
+        else if (parsed.precision === "month") counts.month += 1;
+        else counts.year += 1;
+        return counts;
+      },
+      { day: 0, month: 0, year: 0, undated: 0 },
+    );
   }
 
   function renderYear(year, entries, latestYear) {
-    const preciseEntries = entries.filter((entry) => entry.parsed.precision !== "year");
+    const preciseEntries = entries.filter(
+      (entry) => entry.parsed.precision !== "year",
+    );
     const yearOnlyEntries = ordered(
-      entries.filter((entry) => entry.parsed.precision === "year").map((entry) => entry.item),
+      entries
+        .filter((entry) => entry.parsed.precision === "year")
+        .map((entry) => entry.item),
     );
     const buckets = new Map();
     preciseEntries.forEach((entry) => {
@@ -161,15 +199,20 @@
     let records = "";
     const months = [...buckets.keys()].sort((a, b) => Number(b) - Number(a));
     months.forEach((key) => {
-      const monthEntries = buckets.get(key).sort((a, b) =>
-        b.parsed.day - a.parsed.day ||
-        String(a.item.title || "").localeCompare(String(b.item.title || "")),
-      );
+      const monthEntries = buckets
+        .get(key)
+        .sort(
+          (a, b) =>
+            b.parsed.day - a.parsed.day ||
+            String(a.item.title || "").localeCompare(
+              String(b.item.title || ""),
+            ),
+        );
       const label = MONTHS[Number(key) - 1];
       records +=
         '<section class="temporal-month"><header class="temporal-month-header"><h3>' +
         label +
-        '</h3><small>' +
+        "</h3><small>" +
         monthEntries.length +
         (monthEntries.length === 1 ? " record" : " records") +
         "</small></header>" +
@@ -198,19 +241,23 @@
       year +
       '</span><span class="temporal-year-meta"><strong>' +
       entries.length +
-      (entries.length === 1 ? " record</strong><small>Open year</small>" : " records</strong><small>Open year</small>") +
+      (entries.length === 1
+        ? " record</strong><small>Open year</small>"
+        : " records</strong><small>Open year</small>") +
       "</span></summary>" +
       '<div class="temporal-year-body"><div class="temporal-year-stamp" aria-hidden="true">' +
       String(year).slice(-2) +
       '</div><div class="temporal-year-months">' +
-      (records || '<p class="temporal-empty">No records at this date precision.</p>') +
+      (records ||
+        '<p class="temporal-empty">No records at this date precision.</p>') +
       "</div></div></details>"
     );
   }
 
   function render() {
     const all = catalogue();
-    const dated = [], unplaced = [];
+    const dated = [],
+      unplaced = [];
     all.forEach((item) => {
       const parsed = parseDate(item.date);
       if (parsed) dated.push({ item, parsed });
@@ -233,7 +280,9 @@
       : "No dated records";
 
     const chronology = yearNumbers.length
-      ? yearNumbers.map((year) => renderYear(year, years.get(year), latestYear)).join("")
+      ? yearNumbers
+          .map((year) => renderYear(year, years.get(year), latestYear))
+          .join("")
       : '<p class="temporal-empty">No dated records yet.</p>';
 
     const unplacedMarkup = unplaced.length
@@ -241,7 +290,9 @@
         unplaced.length +
         "</small></summary>" +
         '<div class="temporal-contact-sheet">' +
-        ordered(unplaced).map((item) => recordButton(item)).join("") +
+        ordered(unplaced)
+          .map((item) => recordButton(item))
+          .join("") +
         "</div></details>"
       : "";
 
@@ -296,7 +347,9 @@
         ...precisionCounts(all),
         images: all.filter((item) => !!localAsset(item)).length,
         years: [
-          ...new Set(all.map((item) => parseDate(item.date)?.year).filter(Boolean)),
+          ...new Set(
+            all.map((item) => parseDate(item.date)?.year).filter(Boolean),
+          ),
         ].sort((a, b) => a - b),
       };
     },

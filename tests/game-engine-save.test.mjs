@@ -142,7 +142,8 @@ test("persistence snapshot reports save-load recovery diagnostics", async () => 
   assert.equal(freshDiagnostics.available, true);
   assert.equal(freshDiagnostics.readOnly, false);
   assert.equal(
-    JSON.parse(corruptOnlyStorage.getItem("jihanki.game-engine.recovery.v1")).raw,
+    JSON.parse(corruptOnlyStorage.getItem("jihanki.game-engine.recovery.v1"))
+      .raw,
     "{broken",
   );
 
@@ -164,9 +165,8 @@ test("persistence snapshot reports save-load recovery diagnostics", async () => 
     "invalid-backup-corrupt-json",
   );
   assert.equal(
-    JSON.parse(
-      invalidBackupStorage.getItem("jihanki.game-engine.recovery.v1"),
-    ).raw,
+    JSON.parse(invalidBackupStorage.getItem("jihanki.game-engine.recovery.v1"))
+      .raw,
     "{broken-backup",
   );
 
@@ -278,7 +278,10 @@ test("storage denial falls back to volatile memory without breaking interactions
   assert.equal(engine.getSnapshot().persistence.available, false);
   assert.equal(engine.getSnapshot().persistence.loadedFrom, "new");
   assert.equal(engine.getSnapshot().persistence.recovered, false);
-  assert.equal(engine.getSnapshot().persistence.loadWarning, "storage-unavailable");
+  assert.equal(
+    engine.getSnapshot().persistence.loadWarning,
+    "storage-unavailable",
+  );
   assert.equal(engine.collect("paper").accepted, true);
   assert.deepEqual(plain(engine.getSnapshot().inventoryObjectIds), ["paper"]);
   assert.equal(engine.save().accepted, false);

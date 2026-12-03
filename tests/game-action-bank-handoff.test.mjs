@@ -46,8 +46,24 @@ test("the eight new game-action controls have a complete design mapping matching
     ["button_2", 282, 883, "PHOTO", "photo-two", "PIPE", "return-pipe"],
     ["button_3", 437, 883, "LISTEN", "forecourt-hum", "USE SLIP", "slip-slot"],
     ["button_4", 593, 883, "SEAM", "service-seam", "COOLING", "cooling-switch"],
-    ["button_5", 126, 1213, "COMPARE", "available in Return Channel", "COMPARE", "three-cut-marks"],
-    ["button_6", 282, 1213, "STATUS", "Status panel", "CYCLE", "pulse-cycle-selector"],
+    [
+      "button_5",
+      126,
+      1213,
+      "COMPARE",
+      "available in Return Channel",
+      "COMPARE",
+      "three-cut-marks",
+    ],
+    [
+      "button_6",
+      282,
+      1213,
+      "STATUS",
+      "Status panel",
+      "CYCLE",
+      "pulse-cycle-selector",
+    ],
     [
       "button_7",
       437,
@@ -109,12 +125,20 @@ test("the active world and control grammar contain no inert WAIT action", async 
   const schema = JSON.parse(await readProjectFile("data/game/schemas.json"));
   const legacyCore = await readProjectFile("js/game/core.mjs");
   const activeEngine = await readProjectFile("js/game-engine.js");
-  assert.ok(world.scenes.every((scene) =>
-    (scene.spots || []).every((spot) =>
-      spot.action !== "wait" && spot.id !== "forecourt-wait" && spot.id !== "channel-wait",
+  assert.ok(
+    world.scenes.every((scene) =>
+      (scene.spots || []).every(
+        (spot) =>
+          spot.action !== "wait" &&
+          spot.id !== "forecourt-wait" &&
+          spot.id !== "channel-wait",
+      ),
     ),
-  ));
-  assert.equal(schema.$defs.spot.properties.action.enum.includes("wait"), false);
+  );
+  assert.equal(
+    schema.$defs.spot.properties.action.enum.includes("wait"),
+    false,
+  );
   assert.doesNotMatch(legacyCore, /"wait"|spot\.action === "wait"/);
   assert.doesNotMatch(activeEngine, /"wait"|action === "wait"/);
 });
@@ -155,9 +179,7 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
   for (let index = 1; index <= 8; index += 1) {
     const id = "game-action-" + index;
     const control = "button_" + index;
-    const buttonStart = bank.search(
-      new RegExp("<button\\s+id=\"" + id + "\""),
-    );
+    const buttonStart = bank.search(new RegExp('<button\\s+id="' + id + '"'));
     assert.ok(buttonStart >= 0, id + " must be present in the action bank");
     const buttonEnd = bank.indexOf("</button>", buttonStart);
     assert.ok(
@@ -191,9 +213,18 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
   );
   const mapping = host.slice(mappingStart, mappingEnd);
   const forecourtCompareStart = mapping.indexOf('label: "COMPARE"');
-  const forecourtCompareEnd = mapping.indexOf('label: "STATUS"', forecourtCompareStart);
-  const forecourtCompare = mapping.slice(forecourtCompareStart, forecourtCompareEnd);
-  assert.match(forecourtCompare, /accessibleName: "Compare the three marks \(available in Return Channel\)"/);
+  const forecourtCompareEnd = mapping.indexOf(
+    'label: "STATUS"',
+    forecourtCompareStart,
+  );
+  const forecourtCompare = mapping.slice(
+    forecourtCompareStart,
+    forecourtCompareEnd,
+  );
+  assert.match(
+    forecourtCompare,
+    /accessibleName: "Compare the three marks \(available in Return Channel\)"/,
+  );
   assert.match(forecourtCompare, /glyph: "compare"/);
   assert.match(forecourtCompare, /disabled: true/);
   assert.doesNotMatch(mapping, /WAIT|forecourt-wait/);
@@ -313,7 +344,10 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
     "the service worker must cache the action-bank stylesheet",
   );
   assert.match(serviceWorker, /importScripts\(["']\.\/sw-shell\.js["']\)/);
-  assert.match(serviceWorker, /const SHELL_CACHE = "jihanki-shell-" \+ self\.JIHANKI_SHELL_VERSION/);
+  assert.match(
+    serviceWorker,
+    /const SHELL_CACHE = "jihanki-shell-" \+ self\.JIHANKI_SHELL_VERSION/,
+  );
   assert.match(css, /:focus-visible/);
   assert.match(
     css,
@@ -379,10 +413,7 @@ test("the eight round controls use decorative SVG glyphs and full scene-specific
   const bankMatch = index.match(
     /<div\s+id="game-action-buttons"[\s\S]*?<\/div>/,
   );
-  assert.ok(
-    bankMatch,
-    "the icon bank must remain in the original cabinet",
-  );
+  assert.ok(bankMatch, "the icon bank must remain in the original cabinet");
   const bank = bankMatch[0];
 
   const iconSlots = [
@@ -565,8 +596,13 @@ test("compact CRT panels route long-form content through the existing machine-ow
     /crt-game-item-detail|INSPECT OBJECT/,
     "the superseded inline object-details disclosure must not return",
   );
-  assert.ok(pocketDialog.includes("function renderPocketDetailsDialog(objectId)"));
-  assert.match(pocketDialog, /item\.description\s*\|\|\s*"No description available\."/);
+  assert.ok(
+    pocketDialog.includes("function renderPocketDetailsDialog(objectId)"),
+  );
+  assert.match(
+    pocketDialog,
+    /item\.description\s*\|\|\s*"No description available\."/,
+  );
   assert.match(pocketDialog, /item\.inspectText/);
   assert.match(pocketDialog, /truthLayer/);
   assert.match(
@@ -663,7 +699,10 @@ test("compact CRT panels route long-form content through the existing machine-ow
     "the host must use the public machine-owned dialog API",
   );
   const dialogMapStart = host.indexOf("const dialogs = {");
-  const dialogMapEnd = host.indexOf("        let dialog = dialogs[id]", dialogMapStart);
+  const dialogMapEnd = host.indexOf(
+    "        let dialog = dialogs[id]",
+    dialogMapStart,
+  );
   const fixedDialogs = host.slice(dialogMapStart, dialogMapEnd);
   assert.ok(
     dialogMapStart >= 0 && dialogMapEnd > dialogMapStart,
@@ -676,8 +715,14 @@ test("compact CRT panels route long-form content through the existing machine-ow
   );
 
   const pocketRouteBranchStart = host.indexOf('if (id === "pocket-details")');
-  const pocketRouteBranchEnd = host.indexOf("if (dialog) openMachineGameDialog", pocketRouteBranchStart);
-  const pocketRouteBranch = host.slice(pocketRouteBranchStart, pocketRouteBranchEnd);
+  const pocketRouteBranchEnd = host.indexOf(
+    "if (dialog) openMachineGameDialog",
+    pocketRouteBranchStart,
+  );
+  const pocketRouteBranch = host.slice(
+    pocketRouteBranchStart,
+    pocketRouteBranchEnd,
+  );
   assert.ok(
     pocketRouteBranchStart >= 0 &&
       pocketRouteBranchEnd > pocketRouteBranchStart &&

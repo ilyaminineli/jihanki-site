@@ -946,11 +946,16 @@
   }
 }
 
-
 /* Pocket list actions stay attached to the object they describe. */
-#screen-content .crt-game-pocket-item { display: grid; gap: 7px; }
-#screen-content .crt-game-pocket-examine { justify-self: start; min-width: 116px; min-height: 34px; }
-
+#screen-content .crt-game-pocket-item {
+  display: grid;
+  gap: 7px;
+}
+#screen-content .crt-game-pocket-examine {
+  justify-self: start;
+  min-width: 116px;
+  min-height: 34px;
+}
 
 /* Return Channel causal mechanism readout; labels are explicit, not colour-only. */
 #screen-content .crt-game-mechanism-state {

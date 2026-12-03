@@ -86,11 +86,23 @@
     "photo-97": ["Lake Saiko", "Yamanashi"],
     "photo-233": ["Lake Saiko", "Yamanashi"],
     "eli-texture-aoki-birds-and-crow": ["Lake Saiko–Kawaguchiko shrine route"],
-    "eli-texture-aoki-birds-and-people": ["Lake Saiko–Kawaguchiko shrine route"],
+    "eli-texture-aoki-birds-and-people": [
+      "Lake Saiko–Kawaguchiko shrine route",
+    ],
     "eli-texture-aoki-birds-dialogue": ["Lake Saiko–Kawaguchiko shrine route"],
     "eli-texture-aoki-rain": ["Lake Saiko", "Yamanashi"],
-    "sound-03": ["Fujisan Dragon Tower", "Tagonoura Minato Park", "Fuji City", "Shizuoka"],
-    "sound-04": ["Fujisan Dragon Tower", "Tagonoura Minato Park", "Fuji City", "Shizuoka"],
+    "sound-03": [
+      "Fujisan Dragon Tower",
+      "Tagonoura Minato Park",
+      "Fuji City",
+      "Shizuoka",
+    ],
+    "sound-04": [
+      "Fujisan Dragon Tower",
+      "Tagonoura Minato Park",
+      "Fuji City",
+      "Shizuoka",
+    ],
     "eli-melody-drums-energetic-1": ["Lake Saiko", "Yamanashi"],
     "eli-melody-drums-energetic-2": ["Lake Saiko", "Yamanashi"],
     "sound-10": ["Lake Saiko–Kawaguchiko bicycle route"],
@@ -237,8 +249,10 @@
     "Mount Fuji": "Mountain and surrounding landscape records",
     Aokigahara: "Forest walks, photographs and the Aokigahara pentalogy",
     "Lake Saiko": "Our stay at SAIKONEON, lakeside walks and field recordings",
-    "Lake Saiko–Kawaguchiko shrine route": "A Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko; the shrine name is not recalled.",
-    "Lake Saiko–Kawaguchiko bicycle route": "The bicycle route from Lake Saiko toward Kawaguchiko, where the Nagasaki remembrance siren was heard and recorded.",
+    "Lake Saiko–Kawaguchiko shrine route":
+      "A Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko; the shrine name is not recalled.",
+    "Lake Saiko–Kawaguchiko bicycle route":
+      "The bicycle route from Lake Saiko toward Kawaguchiko, where the Nagasaki remembrance siren was heard and recorded.",
     "Lake Kawaguchi":
       "The separate lake identified in the 2026 lantern-floating photographs",
     "Oishi Park":
@@ -278,8 +292,7 @@
       "Road tunnel around Lake Shōji, identified by the portal sign 宇の岬トンネル and photographed during the 25 July visit.",
     "Lake Yamanaka":
       "Named by the addition_5 national-park sign and navigation display; exact photographic camera position is not established",
-    "Lake Shōji":
-      "精進湖, displayed on the addition_5 car navigation screen.",
+    "Lake Shōji": "精進湖, displayed on the addition_5 car navigation screen.",
     Katori: "The town locality visible in street and station signage",
     "Katori Station":
       "JR Katori Station, identified by the かとり station sign and matching station interior photographs",
@@ -331,8 +344,7 @@
     Osaka: "Kansai road journey; no concert attendance is recorded",
     "Osaka Castle":
       "Osaka-jo; shown from the opposite bank and in the nearby boat photograph",
-    "Ueno Castle (Iga-Ueno)":
-      "Ueno Castle in Iga City, Mie Prefecture.",
+    "Ueno Castle (Iga-Ueno)": "Ueno Castle in Iga City, Mie Prefecture.",
     Tokyo: "Urban expedition notes",
     "Ryugu Cave": "Expedition notes",
     Koyodai: "Expedition notes",
@@ -349,8 +361,7 @@
       "Ueno-ebisumachi, the place name used in the source note; separate from Ueno Castle.",
     Gokodai:
       "Gokodai lookout on Mount Ashiwada, Yamanashi; clouds move through the viewpoint.",
-    "Mount Ashiwada":
-      "Mountain on which the Gokodai lookout stands.",
+    "Mount Ashiwada": "Mountain on which the Gokodai lookout stands.",
     Fujikawaguchiko:
       "Town containing the Lake Kawaguchi sightseeing-boat landing.",
     "McDonald’s 139 Fujiyoshida":
@@ -359,7 +370,8 @@
       "Mt. Fuji Station area; exact camera position is not geotagged",
     "Otsuki–Fujiyoshida junction":
       "Junction between Otsuki and Fujiyoshida; no exact camera point is assigned.",
-    "Niikura Tunnel": "新倉河口湖トンネル, the 2.48 km tunnel with a pedestrian and cycling path.",
+    "Niikura Tunnel":
+      "新倉河口湖トンネル, the 2.48 km tunnel with a pedestrian and cycling path.",
     "Yokosawa Sabo":
       "横沢砂防堰堤, associated with the Lake Saiko area; exact position is not recorded.",
     "Fugaku Wind Cave":

@@ -51,16 +51,16 @@ Fiction is a thin connective membrane between real materials, not a competing my
 
 Keep the physical positions of the eight round buttons fixed. Prefer one stable verb per position; change the target for the active scene, not the basic meaning of the control.
 
-| Button | Stable verb | Cabinet Forecourt example | Return Channel example |
-|---:|---|---|---|
-| 1 | INSPECT | Inspect cabinet face | Inspect relay plate |
-| 2 | TRACE | Open linked photograph | Follow a pipe signal or linked record |
-| 3 | LISTEN | Listen to forecourt signal | Listen at return pipe |
-| 4 | OPERATE | Operate service seam / enter channel | Operate cooling relay |
-| 5 | COMPARE | Compare scene and source photograph | Compare slip, marks and pulse pattern |
-| 6 | STATUS | Read machine / investigation state | Read mechanism state and known conditions |
-| 7 | POCKET | Open game objects | Open game objects |
-| 8 | NOTEBOOK | Review findings | Review findings |
+| Button | Stable verb | Cabinet Forecourt example            | Return Channel example                    |
+| -----: | ----------- | ------------------------------------ | ----------------------------------------- |
+|      1 | INSPECT     | Inspect cabinet face                 | Inspect relay plate                       |
+|      2 | TRACE       | Open linked photograph               | Follow a pipe signal or linked record     |
+|      3 | LISTEN      | Listen to forecourt signal           | Listen at return pipe                     |
+|      4 | OPERATE     | Operate service seam / enter channel | Operate cooling relay                     |
+|      5 | COMPARE     | Compare scene and source photograph  | Compare slip, marks and pulse pattern     |
+|      6 | STATUS      | Read machine / investigation state   | Read mechanism state and known conditions |
+|      7 | POCKET      | Open game objects                    | Open game objects                         |
+|      8 | NOTEBOOK    | Review findings                      | Review findings                           |
 
 This is the preferred grammar, not an instruction to force every scene to expose eight actions. An unavailable action should be visibly unavailable or explain why it has no target. It must not silently become a different verb. Test this mapping on the real cabinet before freezing it; if ENTER and OPERATE cannot be distinguished at the physical panel, keep button 4 as OPERATE and make scene entry an in-CRT transition.
 
@@ -164,16 +164,16 @@ Quest completion alone is not success. The visitor should feel that they discove
 
 ### Risk register
 
-| Risk | Mitigation / gate |
-|---|---|
-| Mechanism becomes another checklist | Assert causal state transitions and test wrong, correct, repeated, reversed and reload paths |
-| Stable button grammar makes a scene feel forced | Expose only meaningful actions; test on the actual cabinet and retain complete accessible names |
-| CRT becomes cramped | Keep short orientation/feedback in CRT; move long-form inspection into the existing window |
-| Fiction is mistaken for documentation | Preserve truth-layer labels and source provenance at every transition |
-| Sound becomes an inaccessible gate | Written/visual clue remains authoritative; use shared audio only as optional enrichment |
-| Save migration loses work | Versioned migration plus backup/restore tests; never reset user state silently |
-| Archive relationship is inferred without evidence | Verify source records and label interpretive associations explicitly |
-| Architecture expands faster than gameplay | Freeze new systems until the first slice passes unfamiliar-player testing |
+| Risk                                              | Mitigation / gate                                                                               |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Mechanism becomes another checklist               | Assert causal state transitions and test wrong, correct, repeated, reversed and reload paths    |
+| Stable button grammar makes a scene feel forced   | Expose only meaningful actions; test on the actual cabinet and retain complete accessible names |
+| CRT becomes cramped                               | Keep short orientation/feedback in CRT; move long-form inspection into the existing window      |
+| Fiction is mistaken for documentation             | Preserve truth-layer labels and source provenance at every transition                           |
+| Sound becomes an inaccessible gate                | Written/visual clue remains authoritative; use shared audio only as optional enrichment         |
+| Save migration loses work                         | Versioned migration plus backup/restore tests; never reset user state silently                  |
+| Archive relationship is inferred without evidence | Verify source records and label interpretive associations explicitly                            |
+| Architecture expands faster than gameplay         | Freeze new systems until the first slice passes unfamiliar-player testing                       |
 
 ## 12. Implementation order
 

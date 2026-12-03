@@ -136,18 +136,27 @@ test("Three Marks requires the live slip, evidence and relay mechanism state bef
   state = applySpotAction(state, "return-pipe", world, archive).state;
 
   let progress = getQuestProgress(world, state, "quest-three-marks");
-  assert.deepEqual([progress.completed, progress.total, progress.ready], [3, 5, false]);
+  assert.deepEqual(
+    [progress.completed, progress.total, progress.ready],
+    [3, 5, false],
+  );
 
   const unseated = applySpotAction(state, "three-cut-marks", world, archive);
   assert.equal(unseated.accepted, false);
-  assert.equal(unseated.state.questStates["quest-three-marks"].status, "active");
+  assert.equal(
+    unseated.state.questStates["quest-three-marks"].status,
+    "active",
+  );
 
   state = applySpotAction(unseated.state, "slip-slot", world, archive).state;
   assert.equal(state.flags["carbon-slip-seated"], true);
   state = applySpotAction(state, "cooling-switch", world, archive).state;
   assert.equal(state.flags["cooling-relay-on"], true);
   progress = getQuestProgress(world, state, "quest-three-marks");
-  assert.deepEqual([progress.completed, progress.total, progress.ready], [5, 5, true]);
+  assert.deepEqual(
+    [progress.completed, progress.total, progress.ready],
+    [5, 5, true],
+  );
 
   // A previously ready comparison must become unavailable when the live relay state changes.
   state = applySpotAction(state, "cooling-switch", world, archive).state;
@@ -156,9 +165,17 @@ test("Three Marks requires the live slip, evidence and relay mechanism state bef
   assert.equal(progress.ready, false);
   const relayOff = applySpotAction(state, "three-cut-marks", world, archive);
   assert.equal(relayOff.accepted, false);
-  assert.equal(relayOff.state.questStates["quest-three-marks"].status, "active");
+  assert.equal(
+    relayOff.state.questStates["quest-three-marks"].status,
+    "active",
+  );
 
-  state = applySpotAction(relayOff.state, "cooling-switch", world, archive).state;
+  state = applySpotAction(
+    relayOff.state,
+    "cooling-switch",
+    world,
+    archive,
+  ).state;
   assert.equal(state.flags["cooling-relay-on"], true);
   assert.equal(getQuestProgress(world, state, "quest-three-marks").ready, true);
 
@@ -170,14 +187,24 @@ test("Three Marks requires the live slip, evidence and relay mechanism state bef
     "2026-12-01T10:05:00.000Z",
   );
   assert.equal(completed.accepted, true);
-  assert.equal(completed.state.questStates["quest-three-marks"].status, "complete");
+  assert.equal(
+    completed.state.questStates["quest-three-marks"].status,
+    "complete",
+  );
   assert.ok(completed.state.inventoryObjectIds.includes("obj-return-rubbing"));
   assert.equal(completed.state.flags["return-channel-pattern-read"], true);
 
-  const repeated = applySpotAction(completed.state, "three-cut-marks", world, archive);
+  const repeated = applySpotAction(
+    completed.state,
+    "three-cut-marks",
+    world,
+    archive,
+  );
   assert.equal(repeated.accepted, true);
   assert.equal(
-    repeated.state.inventoryObjectIds.filter((id) => id === "obj-return-rubbing").length,
+    repeated.state.inventoryObjectIds.filter(
+      (id) => id === "obj-return-rubbing",
+    ).length,
     1,
   );
 });

@@ -93,7 +93,8 @@ try {
     "data/relationships/record-links.js",
     "data/relationships/place-links.js",
     "data/relationships/trails.js",
-  ]) vm.runInContext(read(file), context, { filename: file });
+  ])
+    vm.runInContext(read(file), context, { filename: file });
   vm.runInContext(read("js/relationships.js"), context, {
     filename: "js/relationships.js",
   });
@@ -1571,9 +1572,18 @@ if (documentText) {
             ["eli-texture-aoki-birds-and-crickets", "Aokigahara"],
             ["eli-texture-aoki-birds-intensive", "Aokigahara"],
             ["eli-texture-aoki-cricket", "Aokigahara"],
-            ["eli-texture-aoki-birds-and-crow", "Lake Saiko–Kawaguchiko shrine route"],
-            ["eli-texture-aoki-birds-and-people", "Lake Saiko–Kawaguchiko shrine route"],
-            ["eli-texture-aoki-birds-dialogue", "Lake Saiko–Kawaguchiko shrine route"],
+            [
+              "eli-texture-aoki-birds-and-crow",
+              "Lake Saiko–Kawaguchiko shrine route",
+            ],
+            [
+              "eli-texture-aoki-birds-and-people",
+              "Lake Saiko–Kawaguchiko shrine route",
+            ],
+            [
+              "eli-texture-aoki-birds-dialogue",
+              "Lake Saiko–Kawaguchiko shrine route",
+            ],
             ["eli-texture-aoki-rain", "Lake Saiko"],
           ],
           ...[

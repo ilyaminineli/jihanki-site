@@ -6,7 +6,9 @@
   const PLACE_LINKS = definitions.placeLinks;
   const TRAILS = definitions.trails;
   if (!LINKS || !Array.isArray(PLACE_LINKS) || !Array.isArray(TRAILS)) {
-    throw new Error("JIHANKI relationship definitions must load before js/relationships.js");
+    throw new Error(
+      "JIHANKI relationship definitions must load before js/relationships.js",
+    );
   }
 
   function allRecords() {

@@ -85,7 +85,10 @@ test("the Satyam 1 trace uses existing, source-backed archive records and media"
     .filter((block) => block.type === "paragraph")
     .map((block) => block.text)
     .join("\n");
-  assert.match(sourceText, /Koba-san drove us to the former Kamikuishiki compound/i);
+  assert.match(
+    sourceText,
+    /Koba-san drove us to the former Kamikuishiki compound/i,
+  );
   assert.match(sourceText, /Satyam No\. 7 is separate from the Satyam 1 site/i);
 
   const imageSources = visitSection.blocks

@@ -526,7 +526,6 @@ test("the active cabinet host exposes visitor impressions through the physical b
   }
 });
 
-
 test("the CRT exposes current Three Marks mechanism state and explicit missing-step feedback", async () => {
   const host = await readFile(
     new URL("../js/game/cabinet-host.mjs", import.meta.url),
@@ -577,7 +576,9 @@ test("the production game engine rechecks the live relay state before comparison
   const completed = engine.performAction("three-cut-marks");
   assert.equal(completed.accepted, true);
   assert.equal(
-    engine.getSnapshot().quests.find((quest) => quest.id === "quest-three-marks").progress.status,
+    engine
+      .getSnapshot()
+      .quests.find((quest) => quest.id === "quest-three-marks").progress.status,
     "complete",
   );
 });

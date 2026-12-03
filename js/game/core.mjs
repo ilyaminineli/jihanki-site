@@ -253,7 +253,8 @@ export function validateWorld(world, archiveRecords = []) {
       quest.completionConditions.length > 8
     )
       errors.push(
-        path + ".completionConditions must contain between two and eight conditions",
+        path +
+          ".completionConditions must contain between two and eight conditions",
       );
     for (const [conditionIndex, condition] of (Array.isArray(
       quest.startConditions,

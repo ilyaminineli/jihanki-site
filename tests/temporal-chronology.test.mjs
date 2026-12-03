@@ -80,7 +80,10 @@ test("chronology sorts month/day precision newest-first and separates year-only/
   assert.match(html, /The archive records the year only/);
   assert.match(html, /Year-only A/);
   assert.match(html, /Year-only B/);
-  assert.doesNotMatch(html, /Selected now|Local time|temporal-gap|No dated records for this year/);
+  assert.doesNotMatch(
+    html,
+    /Selected now|Local time|temporal-gap|No dated records for this year/,
+  );
 });
 
 test("records without image assets render as text rows rather than invented thumbnail tiles", () => {

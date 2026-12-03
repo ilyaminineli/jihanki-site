@@ -32,22 +32,22 @@ docs/README.md already links to the audit/report and remains the only documentat
 
 ## 3. Reconciled implementation facts
 
-| Area | Current fact | Verdict |
-| --- | --- | --- |
-| Architecture | index.html remains canonical; game.html is a redirect; scenes mount in #screen-content. | Architecture invariant satisfied in source. |
-| Archive selectors | Eight original tall physical selectors remain distinct from the round game-action bank. | Implemented; browser pending. |
-| Game action controls | Eight native round controls map to different actions in each of two scenes (16 scene/control mappings). | Implemented; JH-UI-001 C2 open. |
-| Entry | PHOTO → canonical photo-02 → FOLLOW RETURN TRACE. | Implemented; discoverability/resume browser checks pending. |
-| Scenes | Cabinet Forecourt and Return Channel are both CRT content within the same cabinet. | Implemented; C3 visual acceptance pending. |
-| HOME / BACK TO TRACE | HOME exits machine game mode and preserves game save; BACK TO TRACE restores prior game view after temporary archive browse. | Source path implemented; C1 browser acceptance pending. |
-| MEMORY / PICK UP | Carbon Slip pickup is guarded by archive transaction and maintenance state; pickup is repeat-safe; Return Channel opens game Pocket. | Source path implemented; physical interaction pending. |
-| Machine window | Public openGameDialog/closeGameDialog adapter reuses the existing artifact window for selected Pocket details, full Notebook history and Save Tools. | Implemented; C4 browser/AT acceptance pending. |
-| Three Marks | Current world/engine/design contract validates five live conditions, including slip seated and cooling relay active at compare time. | Implemented in source; test suite has a stale three-condition test failure. |
-| Save | Game save, backup/recovery/import/export/reset remain game-local; archive credits/receipts/Collection are separate. | Implemented; browser storage/recovery test pending. |
-| Field Impression | Optional 500-character interpretive form writes game-local entries, not canonical Notes. | Implemented; JH-OWN-001 scope decision blocked. |
-| Sound | Shared JIHANKI_AUDIO owns playback and mute; soundscape JSON supplies event/profile metadata. | Source mapping present; actual audible/mute test pending. |
-| Offline cache | Generated content-fingerprinted shell manifest and bounded runtime cache replace manual-only cache management. | Source present; exact-head generator and browser lifecycle validation pending. |
-| Archive relationships | Record links, place links and trails are separate authored files loaded before the relationship query API; Satyam 1 trace checks a three-record journey. | Source/data/test present; do not infer browser completion. |
+| Area                  | Current fact                                                                                                                                             | Verdict                                                                        |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Architecture          | index.html remains canonical; game.html is a redirect; scenes mount in #screen-content.                                                                  | Architecture invariant satisfied in source.                                    |
+| Archive selectors     | Eight original tall physical selectors remain distinct from the round game-action bank.                                                                  | Implemented; browser pending.                                                  |
+| Game action controls  | Eight native round controls map to different actions in each of two scenes (16 scene/control mappings).                                                  | Implemented; JH-UI-001 C2 open.                                                |
+| Entry                 | PHOTO → canonical photo-02 → FOLLOW RETURN TRACE.                                                                                                        | Implemented; discoverability/resume browser checks pending.                    |
+| Scenes                | Cabinet Forecourt and Return Channel are both CRT content within the same cabinet.                                                                       | Implemented; C3 visual acceptance pending.                                     |
+| HOME / BACK TO TRACE  | HOME exits machine game mode and preserves game save; BACK TO TRACE restores prior game view after temporary archive browse.                             | Source path implemented; C1 browser acceptance pending.                        |
+| MEMORY / PICK UP      | Carbon Slip pickup is guarded by archive transaction and maintenance state; pickup is repeat-safe; Return Channel opens game Pocket.                     | Source path implemented; physical interaction pending.                         |
+| Machine window        | Public openGameDialog/closeGameDialog adapter reuses the existing artifact window for selected Pocket details, full Notebook history and Save Tools.     | Implemented; C4 browser/AT acceptance pending.                                 |
+| Three Marks           | Current world/engine/design contract validates five live conditions, including slip seated and cooling relay active at compare time.                     | Implemented in source; test suite has a stale three-condition test failure.    |
+| Save                  | Game save, backup/recovery/import/export/reset remain game-local; archive credits/receipts/Collection are separate.                                      | Implemented; browser storage/recovery test pending.                            |
+| Field Impression      | Optional 500-character interpretive form writes game-local entries, not canonical Notes.                                                                 | Implemented; JH-OWN-001 scope decision blocked.                                |
+| Sound                 | Shared JIHANKI_AUDIO owns playback and mute; soundscape JSON supplies event/profile metadata.                                                            | Source mapping present; actual audible/mute test pending.                      |
+| Offline cache         | Generated content-fingerprinted shell manifest and bounded runtime cache replace manual-only cache management.                                           | Source present; exact-head generator and browser lifecycle validation pending. |
+| Archive relationships | Record links, place links and trails are separate authored files loaded before the relationship query API; Satyam 1 trace checks a three-record journey. | Source/data/test present; do not infer browser completion.                     |
 
 ## 4. Exact-current-head QA disposition
 
@@ -63,6 +63,7 @@ The failing tests remain a real release blocker even though they do not establis
 [Archive workflow #46956603734](https://github.com/ilyaminineli/jihanki-site/actions/runs/46956603734) ran on the same source HEAD. The Archive/reference-integrity job passed JavaScript syntax, sitemap generation, SEO metadata/routes and Cabinet Forecourt world/game-core checks. The legacy diagnostic suite produced the same 118/120 result. It then failed scripts/build-service-worker-shell.mjs --check with “Offline shell manifest is incomplete or stale”, recommending node scripts/build-service-worker-shell.mjs --write. The log did not identify the stale path. Interface hierarchy/geometry, archive relationships/local assets and media-manifest steps were skipped. Regenerate and inspect sw-shell.js, then rerun --check and the full Archive workflow.
 
 The Chromium job in the same run **passed** on desktop 1440×960 and mobile 390×844. Artifact jihanki-browser-qa-1626 contains Playwright screenshots, report.json and 12 axe reports. Findings:
+
 - Zero axe violations across 12 scans; 14 axe-incomplete checks remain for human review.
 - No horizontal overflow, page errors or failed local requests.
 - All eight round controls have accessible names; desktop Tab reaches each with a visible 2 px outline; mobile tap activation is exercised on relevant controls.
@@ -78,13 +79,13 @@ The earlier workflow #46949251942 on ee15f900 failed a validator regex and had b
 
 No specialist canonical handoff or specialist-owned runtime/test file was changed by the Integration Coordinator.
 
-| Role | Handoff discrepancy / next action |
-| --- | --- |
+| Role             | Handoff discrepancy / next action                                                                                                                                                                          |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Systems Engineer | Refresh own handoff against the public dialog adapter, current HOME transition, live engine/save API and five-condition quest. Review older compact-CRT fallback wording in the Systems integration guide. |
-| Game Designer | Refresh own handoff/checklist: older three-condition wording conflicts with current five-condition design/runtime. Keep Field Impression scope explicitly pending owner approval. |
-| Web Developer | Refresh own handoff: C4 public adapter now exists and is consumed by host. Supply C1–C4 real-browser desktop/mobile evidence. |
-| Sound Designer | Refresh own handoff to exact audio source and current host call sites; audition actual playback/mute and describe any one-shot tail. |
-| QA Engineer | Refresh QA report/playtest guide/handoff; repair the two exact-head failing assertions and run current-head QA, archive integrity and Chromium/axe. Preserve previous round reports. |
+| Game Designer    | Refresh own handoff/checklist: older three-condition wording conflicts with current five-condition design/runtime. Keep Field Impression scope explicitly pending owner approval.                          |
+| Web Developer    | Refresh own handoff: C4 public adapter now exists and is consumed by host. Supply C1–C4 real-browser desktop/mobile evidence.                                                                              |
+| Sound Designer   | Refresh own handoff to exact audio source and current host call sites; audition actual playback/mute and describe any one-shot tail.                                                                       |
+| QA Engineer      | Refresh QA report/playtest guide/handoff; repair the two exact-head failing assertions and run current-head QA, archive integrity and Chromium/axe. Preserve previous round reports.                       |
 
 The Integration Coordinator alone owns the Feature Registry and Work Board. Specialist agents must not edit those coordinator-owned files. The original JH-UI-001 brief remains the single correction-resolution ledger.
 

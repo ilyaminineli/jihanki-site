@@ -1,7 +1,7 @@
 # Field-recording locations and listening notes
 
 **Updated:** 2 December 2026  
-**Source:** *Comments on the project's audio samples — recording 130* (four-page source commentary).  
+**Source:** _Comments on the project's audio samples — recording 130_ (four-page source commentary).  
 **Media paths:** Original filenames are retained. Corrected names, descriptions and place associations are stored in the archive catalogue.
 
 ## Festival and vending-machine recordings
@@ -61,6 +61,7 @@ The official commemorations took place on 6 August in Hiroshima and 9 August in 
 ## Listening and mastering notes
 
 The source comments suggest reviewing a modest gain increase for:
+
 - Birds and dialogue, especially the faint dialogue.
 - Aokigahara cricket.
 - Long cricket.
