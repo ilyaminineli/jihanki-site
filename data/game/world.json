@@ -28,7 +28,8 @@
       "orientation": "Open PHOTO / photo-02, then select FOLLOW RETURN TRACE to enter or resume this view. HOME returns to JIHANKI home without deleting your game save. Select BACK TO TRACE after browsing an archive record.",
       "entryConditions": [],
       "exits": [
-        "machine-interior"
+        "machine-interior",
+        "memory-weave"
       ],
       "spots": [
         {
