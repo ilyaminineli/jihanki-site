@@ -715,7 +715,7 @@ function renderNotebook() {
 
 function renderGameSaveToolsDialog() {
   const saveScope =
-    "A game save contains your scenes, Pocket items, quest progress and Field Notebook entries. It does not include machine credits, purchase receipts or your archive collection.";
+    "A game save contains game scenes, inventory, quest progress and Field Notebook entries. It does not include machine credits, purchase receipts or your archive collection.";
   return (
     '<section class="game-dialog-panel"><p>' +
     escapeHTML(saveScope) +
