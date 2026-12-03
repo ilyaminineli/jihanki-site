@@ -457,6 +457,87 @@ async function runViewport(browser, spec) {
         ": game-action controls retain a transition longer than 1 ms under reduced motion.",
     );
 
+  const visibleHotspotSelector =
+    "#screen-content .crt-game-stage .crt-game-hotspot[data-game-hotspot]";
+  const visibleHotspotOrder = await page
+    .locator(visibleHotspotSelector)
+    .evaluateAll((buttons) =>
+      buttons
+        .filter(
+          (button) =>
+            !button.disabled &&
+            button.getAttribute("aria-hidden") !== "true" &&
+            button.getClientRects().length > 0 &&
+            getComputedStyle(button).visibility !== "hidden",
+        )
+        .map((button) => button.getAttribute("data-game-hotspot")),
+    );
+  const arrowHotspotNavigation = {
+    tested: visibleHotspotOrder.length >= 2,
+    order: visibleHotspotOrder,
+    rightFocus: null,
+    leftFocus: null,
+    leftWrapFocus: null,
+    rightWrapFocus: null,
+  };
+  if (visibleHotspotOrder.length < 2) {
+    fail(
+      spec.name +
+        ": CRT does not expose at least two visible, enabled hotspots for arrow navigation.",
+    );
+  } else {
+    const hotspotById = (id) =>
+      page.locator(
+        visibleHotspotSelector +
+          '[data-game-hotspot="' +
+          id.replaceAll('"', '\\"') +
+          '"]',
+      );
+    await hotspotById(visibleHotspotOrder[0]).focus();
+    await page.keyboard.press("ArrowRight");
+    arrowHotspotNavigation.rightFocus = await page.evaluate(
+      () => document.activeElement?.getAttribute("data-game-hotspot") || null,
+    );
+    if (arrowHotspotNavigation.rightFocus !== visibleHotspotOrder[1])
+      fail(
+        spec.name +
+          ": ArrowRight did not move CRT hotspot focus to the next visible hotspot.",
+      );
+
+    await page.keyboard.press("ArrowLeft");
+    arrowHotspotNavigation.leftFocus = await page.evaluate(
+      () => document.activeElement?.getAttribute("data-game-hotspot") || null,
+    );
+    if (arrowHotspotNavigation.leftFocus !== visibleHotspotOrder[0])
+      fail(
+        spec.name +
+          ": ArrowLeft did not return CRT hotspot focus to the previous hotspot.",
+      );
+
+    await page.keyboard.press("ArrowLeft");
+    arrowHotspotNavigation.leftWrapFocus = await page.evaluate(
+      () => document.activeElement?.getAttribute("data-game-hotspot") || null,
+    );
+    if (
+      arrowHotspotNavigation.leftWrapFocus !==
+      visibleHotspotOrder[visibleHotspotOrder.length - 1]
+    )
+      fail(
+        spec.name +
+          ": ArrowLeft on the first CRT hotspot did not wrap focus to the last hotspot.",
+      );
+
+    await page.keyboard.press("ArrowRight");
+    arrowHotspotNavigation.rightWrapFocus = await page.evaluate(
+      () => document.activeElement?.getAttribute("data-game-hotspot") || null,
+    );
+    if (arrowHotspotNavigation.rightWrapFocus !== visibleHotspotOrder[0])
+      fail(
+        spec.name +
+          ": ArrowRight on the last CRT hotspot did not wrap focus to the first hotspot.",
+      );
+  }
+
   const actionBankTargets = await page
     .locator("#game-action-buttons button[data-game-control]")
     .evaluateAll((buttons) =>
@@ -1575,6 +1656,7 @@ async function runViewport(browser, spec) {
     forecourt,
     forecourtMetrics,
     forecourtAxe,
+    arrowHotspotNavigation,
     reducedMotion,
     actionBankTargets,
     actionBankKeyboard,
