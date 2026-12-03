@@ -49,7 +49,9 @@
           "type": "string"
         }
       },
-      "required": ["ambient"]
+      "required": [
+        "ambient"
+      ]
     },
     "scenes": {
       "type": "array",
@@ -69,15 +71,70 @@
       "items": {
         "$ref": "#/$defs/quest"
       }
+    },
+    "archiveConnections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "relationKind",
+          "endpointRecordIds",
+          "truthLayer",
+          "discoveryText"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relationKind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "endpointRecordIds": {
+            "type": "array",
+            "minItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "truthLayer": {
+            "$ref": "#/$defs/truthLayer"
+          },
+          "discoveryText": {
+            "type": "string",
+            "minLength": 1
+          },
+          "response": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
     }
   },
   "$defs": {
     "truthLayer": {
-      "enum": ["documentary", "interpretive", "fictional"]
+      "enum": [
+        "documentary",
+        "interpretive",
+        "fictional"
+      ]
     },
     "position": {
       "type": "object",
-      "required": ["x", "y"],
+      "required": [
+        "x",
+        "y"
+      ],
       "properties": {
         "x": {
           "type": "number",
@@ -117,7 +174,12 @@
           "type": "string"
         },
         "layer": {
-          "enum": ["surface", "operation", "internal", "threshold"]
+          "enum": [
+            "surface",
+            "operation",
+            "internal",
+            "threshold"
+          ]
         },
         "truthLayer": {
           "$ref": "#/$defs/truthLayer"
@@ -154,7 +216,12 @@
     },
     "spot": {
       "type": "object",
-      "required": ["id", "label", "action", "position"],
+      "required": [
+        "id",
+        "label",
+        "action",
+        "position"
+      ],
       "properties": {
         "id": {
           "type": "string",
@@ -173,7 +240,8 @@
             "compare",
             "operate",
             "archive-record",
-            "enter"
+            "enter",
+            "connect"
           ]
         },
         "position": {
@@ -201,6 +269,9 @@
           "type": "string"
         },
         "flagOnUse": {
+          "type": "string"
+        },
+        "connectionId": {
           "type": "string"
         }
       },
@@ -259,7 +330,9 @@
     },
     "condition": {
       "type": "object",
-      "required": ["type"],
+      "required": [
+        "type"
+      ],
       "properties": {
         "type": {
           "enum": [
@@ -314,10 +387,18 @@
           "type": "string"
         },
         "status": {
-          "enum": ["draft", "approved", "retired"]
+          "enum": [
+            "draft",
+            "approved",
+            "retired"
+          ]
         },
         "visibility": {
-          "enum": ["hidden", "discoverable", "visible"]
+          "enum": [
+            "hidden",
+            "discoverable",
+            "visible"
+          ]
         },
         "truthLayer": {
           "$ref": "#/$defs/truthLayer"
