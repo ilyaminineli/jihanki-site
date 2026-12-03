@@ -16,7 +16,7 @@ function cssRule(source, selector) {
 
 function value(block, property) {
   const match = block.match(
-    new RegExp("(?:^|\\n)\\s*" + property + ":\\s*([^;]+);"),
+    new RegExp("\\b" + property + ":\\s*([^;]+);"),
   );
   assert.ok(match, "expected CSS property " + property);
   return match[1].trim();
@@ -70,13 +70,13 @@ test("Interaction Zone Map is the sole production physical layout source", async
   near(px(content, "left"), 22, 0.01, "safe content local x");
   near(px(content, "top"), 20, 0.01, "safe content local y");
   near(
-    Number(mapping.match(/--jhk-crt-content-width:\\s*([0-9.]+)px/)?.[1]),
+    Number(mapping.match(/--jhk-crt-content-width:\s*([0-9.]+)px/)?.[1]),
     466 / 2.307479,
     0.02,
     "safe content unscaled width",
   );
   near(
-    Number(mapping.match(/--jhk-crt-content-height:\\s*([0-9.]+)px/)?.[1]),
+    Number(mapping.match(/--jhk-crt-content-height:\s*([0-9.]+)px/)?.[1]),
     336 / 2.436441,
     0.02,
     "safe content unscaled height",
@@ -161,9 +161,9 @@ test("the eight round physical buttons are a separate game-mode action bank", as
   const common = cssRule(mapping, "#game-action-buttons .game-action-button");
   for (const [id, className] of buttonMap) {
     const live = cssRule(mapping, "#" + id);
-    const figma = figmaClassRule(figma, className);
+    const figmaGeometry = figmaClassRule(figma, className);
     for (const property of ["left", "top", "width", "height"]) {
-      near(px(live, property), px(figma, property), 0.01, id + " " + property);
+      near(px(live, property), px(figmaGeometry, property), 0.01, id + " " + property);
     }
   }
   near(px(common, "width"), 74, 0.01, "round control target width");
