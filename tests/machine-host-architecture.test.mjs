@@ -97,9 +97,9 @@ test("the canonical index entry preserves the original physical JIHANKI cabinet"
     "the physical pickup control must remain present",
   );
 
-  const selectorBank = html.match(/<div id="products">([\s\S]*?)<\/div>/);
+  const selectorBank = html.match(/<div id="products"[^>]*>([\\s\\S]*?)<\\/div>/);
   assert.ok(selectorBank, "the selector bank must have a stable container");
-  const selectorCount = [...selectorBank[1].matchAll(/class="product"/g)]
+  const selectorCount = [...selectorBank[1].matchAll(/class="product memory-slot"/g)]
     .length;
   assert.equal(
     selectorCount,
@@ -362,13 +362,13 @@ test("the eight physical selectors preserve archive navigation inside game mode"
   for (const row of selectorRows) {
     assert.match(design, row, "Game Design §5 must preserve " + row);
   }
-  const bank = html.match(/<div id="products">([\s\S]*?)<\/div>/);
+  const bank = html.match(/<div id="products"[^>]*>([\\s\\S]*?)<\\/div>/);
   assert.ok(
     bank,
     "the original physical selector bank must remain in index.html",
   );
   assert.equal(
-    [...bank[1].matchAll(/class="product"/g)].length,
+    [...bank[1].matchAll(/class="product memory-slot"/g)].length,
     8,
     "all eight original physical selectors must remain",
   );
@@ -383,26 +383,15 @@ test("the eight physical selectors preserve archive navigation inside game mode"
     ["other", "performance", "PERF"],
   ];
   for (const [id, category, label] of htmlSelectors) {
-    const opening =
-      '<button class="product" id="' +
-      id +
-      '" data-category="' +
-      category +
-      '">';
-    const buttonStart = bank[1].indexOf(opening);
-    assert.ok(
-      buttonStart >= 0,
-      "selector #" + id + " must preserve its archive category",
-    );
-    const buttonEnd = bank[1].indexOf("</button>", buttonStart);
-    assert.ok(
-      buttonEnd > buttonStart,
-      "selector #" + id + " must remain a physical button",
-    );
-    const buttonMarkup = bank[1].slice(buttonStart, buttonEnd);
-    assert.ok(
-      buttonMarkup.includes('<span class="product-label">' + label + "</span>"),
-      "selector #" + id + " must preserve its visible label",
+    const button = bank[1].match(
+      new RegExp('<button[^>]*id="' + id + '"[^>]*>[\\s\\S]*?</button>'),
+    )?.[0];
+    assert.ok(button, "slot #" + id + " must remain a native navigation button");
+    assert.match(button, new RegExp('data-category="' + category + '"'));
+    assert.match(
+      button,
+      new RegExp('<strong class="memory-ticket-title">' + label + '</strong>'),
+      "slot #" + id + " must show its true archive category",
     );
   }
 
