@@ -113,3 +113,46 @@ test("date parsing rejects impossible calendar dates and retains partial precisi
   assert.equal(temporal.parseDate("2026-08").precision, "month");
   assert.equal(temporal.parseDate("2026").precision, "year");
 });
+
+
+test("minute-precision photo dates render capture times and sort newest-first within a day", () => {
+  const timed = [
+    {
+      id: "earlier-capture",
+      title: "Earlier capture",
+      date: "2026-08-02T14:05",
+      type: "image",
+      category: "photo",
+      file: "media/photo/earlier.jpg",
+    },
+    {
+      id: "later-capture",
+      title: "Later capture",
+      date: "2026-08-02T16:38",
+      type: "image",
+      category: "photo",
+      file: "media/photo/later.jpg",
+    },
+    {
+      id: "day-only-capture",
+      title: "Day precision only",
+      date: "2026-08-02",
+      type: "image",
+      category: "photo",
+      file: "media/photo/day-only.jpg",
+    },
+  ];
+  const temporal = loadTemporal(timed);
+  const html = temporal.render();
+  const later = html.indexOf('data-temporal-date="2026-08-02T16:38"');
+  const earlier = html.indexOf('data-temporal-date="2026-08-02T14:05"');
+
+  assert.ok(later >= 0 && earlier > later);
+  assert.match(html, /2 Aug 2026, 16:38/);
+  assert.match(html, /2 Aug 2026, 14:05/);
+  assert.equal(temporal.stats().minute, 2);
+  assert.equal(temporal.stats().day, 1);
+  assert.equal(temporal.parseDate("2026-08-02T16:38").precision, "minute");
+  assert.equal(temporal.parseDate("2026-08-02T24:00"), null);
+  assert.equal(temporal.parseDate("2026-08-02T16:60"), null);
+});
