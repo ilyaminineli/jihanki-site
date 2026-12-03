@@ -4668,7 +4668,7 @@
             },
             {
               "type": "flow",
-              "text": "small action\n    ↓\nmachine responds\n    ↓\na memory appears\n    ↓\nthe visitor chooses another memory"
+              "text": "small action\n    \nmachine responds\n    \na memory appears\n    \nthe visitor chooses another memory"
             },
             {
               "type": "paragraph",
