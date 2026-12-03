@@ -562,8 +562,8 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
   "photo-206": [
     {
       id: "photo-251",
-      kind: "same-tunnel-visit",
-      label: "UNO-MISAKI / SAME 25 JULY VISIT",
+      kind: "same-tunnel-location-different-date",
+      label: "UNO-MISAKI / 25 JULY INTERIOR; 3 AUGUST PORTAL",
     },
     {
       id: "tunnel",
@@ -574,8 +574,8 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
   "photo-251": [
     {
       id: "photo-206",
-      kind: "same-tunnel-visit",
-      label: "UNO-MISAKI / INTERIOR VIEW",
+      kind: "same-tunnel-location-different-date",
+      label: "UNO-MISAKI / INTERIOR CAPTURED 25 JULY",
     },
     {
       id: "tunnel",
@@ -768,40 +768,32 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       label: "KYOTO VISIT / AUGUST 2026",
     },
   ],
+  "daily-2026-08-02": [
+    {
+      id: "photo-179",
+      kind: "dated-photo-context",
+      label: "LAKE SAIKO / 2 AUGUST 2026 · 16:38",
+    },
+  ],
   "photo-179": [
     {
-      id: "photo-180",
-      kind: "same-event-photo-sequence",
-      label: "SAME FESTIVAL / SECOND FRAME",
-    },
-    {
-      id: "event-2026-08-15-nagahama-furusato-festival",
-      kind: "event-documentation",
-      label: "NAGAHAMA FURUSATO FESTIVAL",
+      id: "daily-2026-08-02",
+      kind: "dated-photo-context",
+      label: "2 AUGUST 2026 / LAKE SAIKO",
     },
   ],
   "photo-180": [
     {
-      id: "photo-179",
-      kind: "same-event-photo-sequence",
-      label: "SAME FESTIVAL / FIRST FRAME",
-    },
-    {
       id: "event-2026-08-15-nagahama-furusato-festival",
       kind: "event-documentation",
-      label: "NAGAHAMA FURUSATO FESTIVAL",
+      label: "NAGAHAMA FURUSATO FESTIVAL / 15 AUGUST",
     },
   ],
   "event-2026-08-15-nagahama-furusato-festival": [
     {
-      id: "photo-179",
-      kind: "event-photograph",
-      label: "FIREWORKS / FIRST EVENT FRAME",
-    },
-    {
       id: "photo-180",
       kind: "event-photograph",
-      label: "FIREWORKS / SECOND EVENT FRAME",
+      label: "FIREWORKS / 15 AUGUST EVENT FRAME",
     },
     {
       id: "nagahama-vox-song_1",
