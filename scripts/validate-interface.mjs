@@ -520,14 +520,27 @@ if (/new Intl\.DateTimeFormat\(undefined/.test(temporal)) {
 }
 requireText(
   temporal,
-  /new Intl\.DateTimeFormat\(\s*["']en-GB["']\s*,\s*\{\s*weekday:/,
-  "Chronology visitor-local date must use the explicit English locale.",
+  /new Intl\.DateTimeFormat\(\s*["']en-GB["']\s*,\s*\{\s*day:/,
+  "Archive date labels must use an explicit English locale.",
 );
 requireText(
   temporal,
-  /new Intl\.DateTimeFormat\(\s*["']en-GB["']\s*,\s*\{\s*hour:/,
-  "Chronology visitor-local time must use the explicit English locale.",
+  /timeZone:\s*["']UTC["']/,
+  "Full-day archive dates must be formatted without viewer-timezone shifts.",
 );
+requireText(
+  temporal,
+  /Year known \/ sequence unknown/,
+  "Year-only records must be separated from records with a month or day.",
+);
+requireText(
+  temporal,
+  /order within that year is not documented/,
+  "Chronology must disclose that year-only records have no verified internal order.",
+);
+if (/temporal-gap|temporal-record-placeholder|Selected now|Local time|temporal-echo/.test(temporal)) {
+  issues.push("Chronology must not invent empty-year cards, fake thumbnails or a pseudo-current record.");
+}
 
 const crtScaleX = Number.parseFloat(
   tokenCss.match(/--jhk-crt-scale-x:\s*([\d.]+)/)?.[1] || "NaN",
