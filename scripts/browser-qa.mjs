@@ -1879,6 +1879,36 @@ async function runViewport(browser, spec) {
         );
       });
       const legend = canvas?.closest(".memory-map-panel")?.querySelector(".map-legend");
+      const matchingFontRules = (element) => {
+        const matches = [];
+        const inspect = (rules, href) => {
+          for (const rule of rules || []) {
+            if (rule.selectorText && element.matches(rule.selectorText)) {
+              const style = rule.style;
+              const declarations = ["font", "font-size", "line-height"]
+                .map((property) => ({
+                  property,
+                  value: style?.getPropertyValue(property) || "",
+                  important: style?.getPropertyPriority(property) || "",
+                }))
+                .filter((item) => item.value);
+              if (declarations.length)
+                matches.push({
+                  href: href || "",
+                  selector: rule.selectorText,
+                  declarations,
+                });
+            }
+            if (rule.cssRules) inspect(rule.cssRules, href);
+          }
+        };
+        for (const sheet of document.styleSheets) {
+          try {
+            inspect(sheet.cssRules, sheet.href);
+          } catch (_) {}
+        }
+        return matches;
+      };
       const wideSheet = [...document.styleSheets].find((sheet) =>
         sheet.href?.endsWith("/css/artifact-wide.css"),
       );
@@ -1886,6 +1916,9 @@ async function runViewport(browser, spec) {
       const legendRule = wideRules.find((rule) =>
         rule.selectorText?.includes(".map-legend"),
       );
+      const locationButton = document.querySelector("#artifact-content .artifact-locations .location-link");
+      const legendMatchingFontRules = matchingFontRules(legend);
+      const locationMatchingFontRules = matchingFontRules(locationButton);
       return {
         pinCount: pins.length,
         outsideCount: overflow.length,
@@ -1901,6 +1934,12 @@ async function runViewport(browser, spec) {
         legendSpanFontSize: legend?.firstElementChild
           ? parseFloat(getComputedStyle(legend.firstElementChild).fontSize)
           : 0,
+        legendMatchingFontRules,
+        locationFontSize: locationButton
+          ? parseFloat(getComputedStyle(locationButton).fontSize)
+          : 0,
+        locationInlineStyle: locationButton?.getAttribute("style") || "",
+        locationMatchingFontRules,
         legendText: canvas?.closest(".memory-map-panel")?.querySelector(".map-legend")?.innerText || "",
       };
     });
