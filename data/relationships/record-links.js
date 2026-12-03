@@ -1806,11 +1806,45 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       label: "KAWAGUCHIKO / ROPEWAY AREA",
     },
   ],
+  "daily-2026-07-31": [
+    {
+      id: "photo-229",
+      kind: "birthday-eve-documentation",
+      label: "EVE OF GAKUPO BIRTHDAY / SHARED REFRIGERATOR",
+    },
+    {
+      id: "photo-233",
+      kind: "first-person-account-photograph",
+      label: "TAKISMANA / BIRTHDAY FOOD PREPARATION",
+    },
+    {
+      id: "daily-2026-07-25",
+      kind: "later-return-to-place",
+      label: "UNO-MISAKI TUNNEL / RETURN VISIT AFTER THE BIRTHDAY",
+    },
+  ],
   "photo-229": [
+    {
+      id: "daily-2026-07-31",
+      kind: "birthday-eve-documentation",
+      label: "31 JULY / GAKUPO BIRTHDAY ACCOUNT",
+    },
     {
       id: "photo-233",
       kind: "same-birthday-preparation",
       label: "GAKUPO BIRTHDAY / FOOD PREPARATION",
+    },
+  ],
+  "photo-233": [
+    {
+      id: "daily-2026-07-31",
+      kind: "first-person-account-photograph",
+      label: "31 JULY / TAKISMANA'S BIRTHDAY RECOLLECTION",
+    },
+    {
+      id: "photo-229",
+      kind: "same-birthday-preparation",
+      label: "EVE OF GAKUPO BIRTHDAY / REFRIGERATOR",
     },
   ],
   "photo-54": [
