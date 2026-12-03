@@ -1,6 +1,6 @@
 # JIHANKI — Stabilization, Validation and World Expansion Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (\`- [ ]\`) syntax for tracking. Each implementation task uses test-first verification and a separate commit. Do not switch branches or integrate to main.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox syntax for tracking. Each implementation task uses test-first verification and a separate commit. Do not switch branches or integrate to main.
 
 **Goal:** Stabilize the current machine-hosted JIHANKI game, evaluate the existing three-scene experience with unfamiliar visitors, improve only demonstrated problems, and then implement only individually approved new mechanics.
 
@@ -30,6 +30,21 @@
 - No backend by implication. Local state is not an account or cloud save.
 - Quietness is deliberate. Do not add motion, sound or a machine response to every event.
 - Do not merge, create a PR, release or deploy without explicit owner direction.
+
+## Execution Preflight
+
+Before the first source change, re-read the controlling project documents and the owner-correction ledger at the current branch head:
+
+- docs/project/JIHANKI_ART_GAME_DESIGN_BIBLE.md
+- docs/project/ART_GAME_DIRECTION.md
+- docs/project/MACHINE_WORLD_MODEL.md
+- docs/project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md
+- docs/project/DEVELOPMENT_MILESTONES.md
+- docs/design/JIHANKI_GAMEPLAY_DIRECTION.md
+- docs/implementation/FRONTEND_OWNERSHIP_MAP.md
+- docs/implementation/owner-correction-briefs/README.md and every brief relevant to the files or visitor flow being changed
+
+Confirm the target ref is game-design before every write. Check for newer commits before updating a file and use its latest content SHA. Keep implementation commits separate from generated-output and documentation reconciliations.
 
 ## Review Focus
 
