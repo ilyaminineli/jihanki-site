@@ -1,4 +1,107 @@
-## Current implementation reconciliation — 3 December 2026
+# QA Engineer — Live Handoff
+
+**Updated:** 3 December 2026  
+**Repository:** ilyaminineli/jihanki-site  
+**Locked write branch:** game-design only  
+**Role:** QA Engineer  
+**Task IDs:** JH-QA-001 (exact-head regression and integrated browser/device QA); JH-QA-003 (QA evidence/report and role handoff refresh). JH-QA-002 remains accepted; workflow path filters were not changed.  
+**Feature IDs:** broad current game coverage JH-FTR-001–022; focused Memory Weave coverage JH-FTR-020, JH-FTR-021 and JH-FTR-022.  
+**Starting live remote HEAD:** 99e8e63d39f69bacb3163cfcf468314e62b6b332.  
+**Latest inspected/tested HEAD:** 1c3afc5ffbe2c8a6b9194025a941763d42f80faf.  
+**QA implementation commits:** e366c43da23d3d004361e6af6e4280b073d0e0b7; 807565139881374d71944d840901eeca3ff6ed20; 9a9bf68c64ba2c214c2285b434ee8ac3d865aac5; bbe03c3191a0dfea9759b4e9560a05260da84d12; 1c3afc5ffbe2c8a6b9194025a941763d42f80faf. Concurrent Game Designer, Systems, Sound and Web changes were preserved.  
+**QA documentation commit:** record the resulting SHA after this report/guide/handoff update is pushed.  
+**Local checkout:** unavailable. No local working-tree cleanliness, git status or local Node execution is claimed. Remote GitHub reads/writes used exact game-design refs and expected-HEAD guards.  
+**PR/release:** no PR creation/merge, deployment, release or write to main/another branch was performed.
+
+## Current responsibility and status
+
+Independent QA for the existing cabinet route from photo-02 through Cabinet Forecourt, Three Marks / Return Channel and Memory Weave, including its five canonical source records, two gated relationships, game Field Notebook, persistence, BACK TO TRACE, HOME and re-entry. QA also maintains independent browser regression and verifies Web-owned keyboard navigation. No new game system or player-facing UI control was created. No production runtime file was modified by QA.
+
+**Exact-head result:** archive/reference validation and desktop/mobile Chromium pass on 1c3afc5. The archive job reports 133/133 full regression tests and 14/14 game-core tests; all validation steps pass. Chromium reports two viewports, zero errors and zero warnings.
+
+## Ownership and allowed paths
+
+QA-owned paths changed:
+- scripts/browser-qa.mjs — integrated Playwright coverage for Memory Weave, Notebook/re-entry and ArrowLeft/ArrowRight focus navigation between CRT hotspots.
+- tests/cabinet-layout-reference.test.mjs — corrected a brittle source matcher to accept the valid multiline setAttribute call.
+- docs/qa/CABINET_FORECOURT_QA_REPORT.md — exact-head evidence, results and limitations.
+- docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md — technical preflight and link to the moderator-only participant protocol.
+- docs/agents/handoffs/qa-engineer.md — this current handoff.
+
+Not edited by QA: runtime engine/state/save, js/machine.js, js/game/cabinet-host.mjs, world/scene/archive data, HTML, CSS, audio, scripts/build-service-worker-shell.mjs, sw-shell.js, Work Board, Feature Registry, owner-correction index or originating owner-correction ledger. Shared boards and cross-agent integration reports remain Integration-Coordinator-owned.
+
+## Owner-correction research
+
+Reviewed docs/implementation/owner-correction-briefs/README.md and the full applicable JH-UI-001 brief. Its C1–C4 items remain IN_PROGRESS; C5 remains BLOCKED. No item was marked SOLVED or DEFERRED and no originating ledger was edited. The index lists JH-UI-001 as the only detailed correction brief; no other indexed brief applies to this QA task.
+
+## Actual visitor route and state-dependent controls
+
+The only player-facing environment remains index.html and the existing machine-owned surfaces:
+1. Ordinary JIHANKI home → #photo → canonical archive record photo-02 → existing data-game-trace-action="follow".
+2. Forecourt is rendered inside #screen-content. Forecourt action #game-action-5 opens THREADS / Memory Weave.
+3. Memory Weave actions #game-action-1 through #game-action-5 open photo-251, photo-206, daily-2026-07-25, sound-12 and tunnel. Each opens the existing #artifact archive viewer; data-game-trace-action="back" returns through BACK TO TRACE.
+4. Memory Weave action #game-action-6 attempts documentary connection uno-misaki-two-views; confirmation is gated until both photo records are viewed.
+5. Memory Weave action #game-action-7 attempts interpretive connection uno-misaki-field-to-work; confirmation is gated until the diary, sound record and TUNNEL record are viewed.
+6. Memory Weave action #game-action-8 returns to Forecourt. Forecourt action #game-action-8 opens the Field Notebook. data-game-dialog="notebook-history" opens history through the existing JIHANKI_MACHINE.openGameDialog adapter in the machine-owned #artifact window; closing returns focus to the opener.
+7. Physical HOME #home-button exits game mode to ordinary JIHANKI home. #game-action-buttons becomes hidden, aria-hidden="true" and its action buttons are disabled; the game save remains.
+8. Reload then PHOTO → photo-02 → FOLLOW RETURN TRACE resumes the saved investigation.
+
+No new control was added by QA. The Web Developer's keyboard behavior applies to .crt-game-stage .crt-game-hotspot[data-game-hotspot]: document keydown handler moveHotspotFocus(event) moves focus to the next/previous visible enabled hotspot in deterministic rendered order on ArrowRight/ArrowLeft and wraps at either end. QA tests focus only; this does not activate hotspots.
+
+## Exact verification evidence
+
+### Archive/reference workflow
+- Actions run #47125530253, job 144320751745, exact HEAD 1c3afc5: **PASS all steps**.
+- JavaScript syntax, public sitemap, SEO routes/metadata: PASS.
+- Game-core/world validation: 14/14 passed.
+- Full legacy regression diagnostic: 133/133 passed, zero failures/skips/TODO.
+- Generated offline shell, interface hierarchy/shell geometry, archive/relationships/local assets and media manifest: PASS.
+
+### Integrated desktop/mobile Chromium
+- Actions run #47125530253, job 144320752198, exact HEAD 1c3afc5: **PASS**.
+- Desktop 1440 × 960; mobile/touch emulation 390 × 844.
+- Browser artifact jihanki-browser-qa-1788, ID 15732740454: https://github.com/ilyaminineli/jihanki-site/actions/runs/47125530253/artifacts/15732740454
+- Artifact report: two viewports, errors empty, warnings empty.
+- Memory Weave source opening and BACK TO TRACE; documentary/interpretive gating; idempotency; persisted connection IDs; exactly two Notebook entries, sourceRecordIds, truth layers and caveats; Notebook history first visit and after reload; HOME hidden/aria-hidden/disabled state; PHOTO re-entry; RETURN to Forecourt.
+- ArrowLeft/ArrowRight focus navigation tests all four transitions on both viewports: next, previous, first-to-last wrap, last-to-first wrap. This is browser keyboard-focus evidence, not a physical keyboard or assistive-technology session.
+- No horizontal overflow; axe-core zero violations in tested Memory Weave, Notebook and Notebook-history contexts. Automated axe is not a full WCAG or screen-reader acceptance.
+- Round action targets measured 36.38 × 34.92 CSS px desktop and 27.07 × 25.99 CSS px mobile emulation. Physical touch comfort remains unverified.
+
+### Memory Weave source semantics
+- Documentary connection uno-misaki-two-views: source IDs photo-251 and photo-206; caveat: records do not establish exact route/order.
+- Interpretive connection uno-misaki-field-to-work: source IDs daily-2026-07-25, sound-12 and tunnel; caveat: does not prove that the bicycle bell is audible in the finished video.
+- Global world.archiveRecordIds contains six IDs: Forecourt entry photo-02 and five Memory Weave endpoints. Global status becomes 6 / 6; the thread itself still has five endpoints. QA asserts the five exact endpoint IDs separately. Do not explain the fraction to an unfamiliar participant before observing their interpretation.
+
+## Dependencies on other agents
+
+- **Game Designer:** run the moderator-led, uncoached evaluation using docs/design/INVESTIGATION_COMPREHENSION_PLAYTEST.md; it covers Three Marks and Memory Weave. No unfamiliar participant session has happened yet.
+- **Web Developer:** keyboard focus cycling is covered by QA. The previous offline-shell mismatch was resolved by Web; current archive steps pass. Continue JH-UI-001 desktop reading/visual review, physical touch, wide artifact window, screen-reader and responsive-device acceptance.
+- **Systems Engineer:** no current runtime dependency blocks this QA route. Preserve engine/save provenance and machine-dialog contracts.
+- **Sound Designer:** latest source-boundary/mute documentation was preserved. QA has not performed audible playback or device mute acceptance.
+- **Integration Coordinator:** reconcile QA task/feature evidence in WORK_BOARD.md and FEATURE_REGISTRY.md. QA intentionally did not edit either shared file.
+
+## Remaining work in priority order
+
+1. Complete an uncoached participant evaluation of Three Marks and Memory Weave on the latest exact candidate. Record THREADS discovery, five-source comprehension, global 6 / 6 interpretation, both relationship explanations/caveats, Notebook revisit value and spontaneous route behavior. Record browser/device/input, viewport, timing and verbatim responses. Do not expose moderator reference answers.
+2. Complete physical-device checks: touch comfort, reading, responsive layout and machine-owned dialog behavior.
+3. Complete real screen-reader/assistive-technology and manual keyboard/focus/reading checks; automated axe and Playwright focus do not prove these.
+4. Verify actual archive audio playback, global mute versus record-local mute, and audio transitions on an output device.
+5. Keep JH-UI-001 C1–C4 IN_PROGRESS and C5 BLOCKED until the originating brief's evidence and owner acceptance requirements are met.
+
+## Important continuation instructions
+
+- Write only to game-design. Fetch latest remote HEAD and owned paths before each write; expected-HEAD guard every update. Abort and refresh if another agent advances the branch.
+- Preserve all other agents' work. No force push, reset, commit rewrite, PR branch, main write or separate game page.
+- Preserve three scenes, five Memory Weave endpoints, both authored links and their provenance caveats. Do not add another thread or room before the uncoached evaluation.
+- Preserve global counter semantics: 6 / 6 includes photo-02 and the five thread records.
+- Keep tests within QA-owned scripts/tests; do not edit runtime, world/record, CSS, audio or service-worker files.
+- Do not edit another agent's handoff, Work Board, Feature Registry, integration report or owner-correction ledger.
+- No local checkout was available. Do not claim local command execution or a clean local working tree.
+- Automated desktop/mobile emulation, axe-core, CI and the moderator protocol are not substitutes for unfamiliar-player, physical-device, real screen-reader or audible-output acceptance.
+
+---
+
+## Historical implementation reconciliation — 3 December 2026 (superseded by the current QA handoff above)
 
 > This snapshot supersedes older handoff passages below wherever they say only two CRT scenes exist, photo-02 is the only archive anchor, or the first archive-led connection thread remains unimplemented.
 
@@ -15,7 +118,7 @@
 
 **QA Engineer:** verify the full three-scene path and both archive connections; distinguish CI/browser evidence from player, physical-device, screen-reader and audible-output acceptance. The current green workflows are not sign-off for those gates.
 
-# QA Engineer — Current Handoff
+## Earlier QA handoff snapshot — retained as history
 
 **Current status:** **READY WITH KNOWN LIMITATIONS** for a focused, uncoached player session. Exact-head automated regression, archive/integrity and desktop/mobile Chromium checks pass on `a73e51100bc29dc9e071e24ec30618351299b7f2`; 121/121 tests passed. The new Three Marks CYCLE sequence is browser-tested, including wrong-result recovery, Pocket reward and HOME/reload/re-entry. This is not player-experience acceptance or release sign-off. Physical device, screen reader, manual axe incomplete-check review, audible playback and unfamiliar-player acceptance remain pending.
 **Repository:** `ilyaminineli/jihanki-site`
@@ -29,7 +132,7 @@
 **Local checkout:** unavailable; no local `git status`, local Node command or clean-working-tree claim is made.
 **PR / release:** no merge, deployment or release action taken; Integration Coordinator owns PR/release reconciliation.
 
-## Current rescue verification — 3 December 2026
+## Historical rescue verification — 3 December 2026 (superseded by current QA handoff above)
 
 This block supersedes the earlier QA-run status in the historical continuation below.
 

@@ -1,40 +1,75 @@
 # JIHANKI — Current QA Report
 
-**Date:** 3 December 2026
-**Role:** QA Engineer
-**Status:** **M2 automated verification passed; ready for an unfamiliar-player session.** Exact-head regression, archive/integrity and desktop/mobile Chromium checks passed at `a73e51100bc29dc9e071e24ec30618351299b7f2`. This is not a player-experience sign-off or release approval. Physical-device, screen-reader, full manual accessibility, audible-playback and unfamiliar-player acceptance remain open.
-**Repository:** `ilyaminineli/jihanki-site`
-**Locked branch:** `game-design` only
-**Current tested candidate:** `a73e51100bc29dc9e071e24ec30618351299b7f2`; earlier QA report base/snapshots remain historical below.
-**Latest completed QA baseline:** [#389 / `46983691955`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46983691955) on `a73e51100bc29dc9e071e24ec30618351299b7f2`: **121 tests, 121 passed, 0 failed**.
-**Latest completed browser/archive workflow:** [#1668 / `46983691808`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46983691808) on the same M2 candidate: archive/reference job `143831477920` and desktop/mobile Chromium job `143831477384` both passed; artifact `jihanki-browser-qa-1668` / `15658559190`.
-**Latest M2 implementation/test changes:** `69917e9986abdebb1066579b0e83eedc4b3e91e4` (pulse-cycle mechanism); follow-up test/browser corrections `cf9b0157c2309cd823b23a0fa9e540daa05712a9`, `b075cc8ffcd1cfa22ae1b9f4b723df4b99be4eee`, `bfde73dcae1830d926b12e2a834420a60197115b`; explicit reversibility test `a73e51100bc29dc9e071e24ec30618351299b7f2`.
-**Canonical player-facing application:** `index.html`; game host inside `#screen-content`.
-**Local checkout:** unavailable. No local `git status`, local Node execution or clean-working-tree claim is made; verification below is remote source/Actions evidence.
+**Date:** 3 December 2026  
+**Role:** QA Engineer  
+**Status:** **Current automated QA, full archive/reference integrity and desktop/mobile Chromium verification passed.** This is not unfamiliar-player acceptance, physical-device acceptance, assistive-technology acceptance or audible-playback approval.  
+**Repository:** ilyaminineli/jihanki-site  
+**Locked write branch:** game-design only  
+**Starting live remote HEAD for this QA continuation:** 99e8e63d39f69bacb3163cfcf468314e62b6b332  
+**Latest exact-head candidate inspected and tested:** 1c3afc5ffbe2c8a6b9194025a941763d42f80faf  
+**QA implementation commits:** e366c43da23d3d004361e6af6e4280b073d0e0b7; 807565139881374d71944d840901eeca3ff6ed20; 9a9bf68c64ba2c214c2285b434ee8ac3d865aac5; bbe03c3191a0dfea9759b4e9560a05260da84d12; 1c3afc5ffbe2c8a6b9194025a941763d42f80faf.  
+**Latest exact-head workflow:** [Actions run #47125530253](https://github.com/ilyaminineli/jihanki-site/actions/runs/47125530253) on 1c3afc5. Archive/reference job 144320751745 **passed all 12 steps**; desktop/mobile Chromium job 144320752198 **passed**.  
+**Exact-head archive regression:** job 144320751745 reports **133/133 full legacy regression tests passed**, plus **14/14 game-core tests passed**.  
+**Browser artifact:** [jihanki-browser-qa-1788](https://github.com/ilyaminineli/jihanki-site/actions/runs/47125530253/artifacts/15732740454), ID 15732740454. It records two viewports, errors empty and warnings empty.  
+**Most recent standalone QA baseline:** [run #47125315581](https://github.com/ilyaminineli/jihanki-site/actions/runs/47125315581), job 144319985188 — 133/133 passed on parent 53dd28c; the exact-head archive run above reran the full 133-test diagnostic after the subsequent browser-coverage addition.  
+**Canonical player-facing application:** index.html; game CRT is #screen-content; existing machine-owned #artifact remains the only expanded dialog surface.  
+**Local checkout:** unavailable. No local git status, local Node execution or clean-working-tree claim is made.  
 **Release state:** no merge, deployment or release approval performed.
 
-## Current M2 verification — 3 December 2026
+## Current exact-head verification — 3 December 2026
 
-**Exact source/test candidate:** `a73e51100bc29dc9e071e24ec30618351299b7f2`.
+### Automated regression and integration
+- Full legacy regression diagnostic on exact HEAD 1c3afc5: **133 tests, 133 passed, 0 failed, 0 skipped, 0 TODO**.
+- Cabinet Forecourt game-core validation on exact HEAD: **14/14 passed**.
+- QA-owned selector-layout matcher accepts the existing multiline setAttribute call; no production selector behavior was changed.
+- scripts/browser-qa.mjs covers Memory Weave and the latest Web-owned CRT hotspot arrow-navigation behavior. No production runtime module, scene data, archive record, CSS, service-worker manifest or machine markup was changed by QA.
 
-### Automated regression
+### Integrated desktop/mobile Chromium
+- Chromium job 144320752198 in workflow #47125530253: **PASS** on exact HEAD 1c3afc5.
+- Desktop viewport: **1440 × 960**. Mobile/touch emulation: **390 × 844**.
+- Browser artifact 15732740454 records two viewports, zero page errors and zero warnings.
+- Forecourt stage hotspot keyboard navigation is tested in each viewport: ArrowRight advances to the next visible/enabled hotspot; ArrowLeft returns to the previous; ArrowLeft from the first wraps to the last; ArrowRight from the last wraps to the first. The test verifies focus only and does not activate a hotspot.
+- The current Three Marks/Return Channel and Memory Weave route runs inside the original JIHANKI application. Memory Weave opens all five canonical investigation endpoints: photo-251, photo-206, daily-2026-07-25, sound-12 and tunnel.
+- Each source is opened in the existing archive viewer and returned to the in-CRT investigation through BACK TO TRACE.
+- The documentary connection remains gated until photo-251 and photo-206 have both been viewed. The interpretive connection remains gated until daily-2026-07-25, sound-12 and tunnel have all been viewed.
+- Both confirmed connection IDs persist: uno-misaki-two-views and uno-misaki-field-to-work. Repeated confirmation does not duplicate the two discovery entries.
+- Notebook persistence checks verify exactly two connection-discovery entries, their truth layers, exact sourceRecordIds arrays and caveats:
+  - Documentary: photo-251 and photo-206; the photographs do not establish the exact order or route.
+  - Interpretive: daily-2026-07-25, sound-12 and tunnel; the field-to-work interpretation does not prove that the bicycle bell is audible in the finished video.
+- The Field Notebook and history dialog are opened through the existing Forecourt NOTEBOOK action and machine-owned dialog adapter. Both entries and caveats are checked on first visit and after reload.
+- Physical HOME returns to ordinary machine home; the game action bank becomes hidden, aria-hidden and disabled. Re-entry through PHOTO → photo-02 → FOLLOW RETURN TRACE restores Memory Weave with viewed record IDs and both confirmed connections.
+- The evidence-table counter is **6 / 6 SOURCES READ**. This is the game-wide six-record register: Forecourt entry photograph photo-02 plus the five Memory Weave endpoints. It is not a sixth Memory Weave endpoint; the five thread endpoints are asserted separately by exact ID.
+- The browser run reports no horizontal page overflow and zero axe-core violations in the tested Memory Weave scene, Notebook panel and Notebook history dialog at both viewports. Axe-core is automated scanning, not a full WCAG audit or assistive-technology acceptance.
+- The eight round action targets measured 36.38 × 34.92 CSS px at 1440 × 960 and 27.07 × 25.99 CSS px at 390 × 844 emulation. These are browser measurements, not physical-touch acceptance.
 
-- QA baseline [#389 / `46983691955`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46983691955), Node.js 22: **121 tests, 121 passed, 0 failed**.
-- Engine coverage distinguishes incomplete prerequisites, a ready but misaligned STEADY comparison and successful THREE / REST completion. It verifies no reward on the wrong result, reversibility (toggle to THREE / REST and back), cooling-off invalidation, duplicate-safe completion, and save export/import of the cooling and cycle flags.
+### Full archive/reference and generated-shell validation
+All steps passed in workflow #47125530253, archive job 144320751745:
+1. JavaScript syntax check.
+2. Public sitemap generation/check.
+3. SEO metadata and public route validation.
+4. Cabinet Forecourt world/game-core tests — 14/14.
+5. Full legacy regression diagnostic — 133/133.
+6. Generated offline-shell validation.
+7. Interface hierarchy and shell geometry.
+8. Archive, relationships and local assets.
+9. Media manifest.
 
-### Archive, schema and generated-shell integrity
+The previous generated offline-shell blocker was resolved by the Web-owned update that regenerated sw-shell.js and removed the manifest mismatch. QA did not edit the service-worker generator or generated shell. The full archive run now passes.
 
-- Archive workflow [#1668 / `46983691808`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46983691808), integrity job `143831477920`: **PASS**. Game/schema validation, core and full regression tests, generated offline shell, interface geometry, archive relationships/local assets and media manifest all passed.
+## Current task and owner-correction status
+- QA task scope: JH-QA-001 (exact-head regression and integrated browser/device QA) and JH-QA-003 (QA evidence/report/handoff refresh). JH-QA-002 remains accepted and was not changed.
+- Feature coverage: JH-FTR-020 Memory Weave; JH-FTR-021 evidence-gated archive connections; JH-FTR-022 source-linked Field Notebook discoveries; broader current game and machine regression.
+- Reviewed docs/implementation/owner-correction-briefs/README.md and the full applicable JH-UI-001 brief. C1–C4 remain IN_PROGRESS; C5 remains BLOCKED. No correction was marked SOLVED or DEFERRED. QA does not own the originating resolution ledger.
+- Reviewed the Game Designer's moderator-only docs/design/INVESTIGATION_COMPREHENSION_PLAYTEST.md. It is an uncoached participant protocol for Three Marks and Memory Weave; no participant session has yet been conducted.
 
-### Integrated browser verification
+## Remaining acceptance gates
+1. Conduct the moderator-led, uncoached evaluation of Three Marks and Memory Weave using the Game Designer's protocol. Record exact tested HEAD, participant familiarity, browser/device/input, viewport, spontaneous actions, verbatim explanations, observed friction and timing. Do not coach or show the moderator-only reference section.
+2. Complete physical-device checks; 390 × 844 is Chromium/touch emulation, not a physical handset.
+3. Complete actual screen-reader/assistive-technology and manual keyboard/focus/reading checks. Zero axe violations does not prove these.
+4. Verify audible playback, mute behavior and audio transitions on hardware with an output device. No audible-playback acceptance is claimed.
+5. Keep JH-UI-001 C1–C4 IN_PROGRESS and C5 BLOCKED until the original brief's acceptance criteria and owner evidence are satisfied.
 
-- Desktop/mobile Chromium job `143831477384` in #1668: **PASS**.
-- The browser script exercised the wrong STEADY comparison, the CYCLE action and accessible name, the THREE / REST state readout, successful recorded discovery, the Return-Channel Rubbing in Pocket, and HOME/reload/PHOTO re-entry persistence.
-- Two viewports were exercised; the workflow output reported no page errors or warnings. Artifact [`jihanki-browser-qa-1668`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46983691808/artifacts/15658559190) / ID `15658559190` contains screenshots and accessibility reports.
-
-### QA interpretation and limitations
-
-The automated candidate is suitable for a focused unfamiliar-player test, not release sign-off. Playwright desktop/mobile emulation does not establish physical-device ergonomics, screen-reader behavior with real assistive technology, full human review of any incomplete axe checks, audible output or player curiosity/comprehension. The non-spoiler protocol in the updated playtest guide remains to be run. The game is not marked rescued.
+---
 
 ## Historical gameplay stabilization before M2 — superseded by current M2 verification
 

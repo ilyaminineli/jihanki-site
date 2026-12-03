@@ -1,115 +1,41 @@
 # JIHANKI — Cabinet Forecourt Collaborator Playtest Guide
 
-## Gameplay change and exact-head verification — 3 December 2026
+## Current QA status and participant protocol — 3 December 2026
 
-M2 replaces the Return Channel's no-op WAIT control with CYCLE. The five evidence/preparation prerequisites remain, but they only make COMPARE ready to test; the selected cycle is a separate solution condition. The fictional mechanism has two independent controls: cooling relay power/vibration and cycle rhythm. STEADY produces a blurred, non-completing comparison; THREE / REST produces three separate impressions and a release gap. This is fictional game design, not a historical machine or archive claim.
+**Current branch:** game-design  
+**Current exact-head candidate:** 1c3afc5ffbe2c8a6b9194025a941763d42f80faf  
+**Latest exact-head workflow:** [#47125530253](https://github.com/ilyaminineli/jihanki-site/actions/runs/47125530253): Archive/reference job 144320751745 and desktop/mobile Chromium job 144320752198 both passed. The archive job includes 133/133 full legacy tests and 14/14 game-core tests.  
+**Browser artifact:** [jihanki-browser-qa-1788](https://github.com/ilyaminineli/jihanki-site/actions/runs/47125530253/artifacts/15732740454) / ID 15732740454 — two viewports, zero errors and zero warnings.
 
-**Status:** Automated regression, archive-integrity and desktop/mobile Chromium checks pass at `a73e51100bc29dc9e071e24ec30618351299b7f2`. The M2 test sequence includes wrong comparison, reversible cycle selection, completion, Pocket reward, HOME/reload/re-entry. An uncoached unfamiliar-player session has not yet been performed. Physical-device, screen-reader, full manual accessibility, audible-playback and owner acceptance remain open.
+The integrated browser path covers the original cabinet in index.html, photo-02 trace entry, Forecourt, Three Marks / Return Channel, Memory Weave, five canonical investigation records, both gated connections, the game Field Notebook and history dialog, BACK TO TRACE, HOME, reload and PHOTO re-entry. It also exercises ArrowLeft/ArrowRight focus movement across visible Forecourt CRT hotspots, including wraparound. Desktop is 1440 × 960; mobile is 390 × 844 Chromium/touch emulation, not a physical phone.
 
-**Exact verification:** QA baseline #389 / `46983691955` — 121/121 tests; Archive #1668 / `46983691808` — all stages passed; Chromium job `143831477384` — desktop and mobile passed, two viewports, no page errors/warnings. Artifact `jihanki-browser-qa-1668` / ID `15658559190`.
-**Target session:** 5–10 minutes
-**Audience:** Collaborators unfamiliar with the archive and its design documents
+**Uncoached player evaluation is still pending.** Use the Game Designer's moderator-only [Three Marks and Memory Weave Investigation Comprehension Playtest](../design/INVESTIGATION_COMPREHENSION_PLAYTEST.md) for the combined unfamiliar-player session. This protocol is moderator-only and must not be shown to the participant; keep intended interpretations, reference answers and source caveats hidden until uncoached observations are complete. This QA guide remains authoritative for technical preflight, save/reset safety, browser/device checks, regression and issue recording. It does not report a completed participant session.
 
-This is a test protocol, not a walkthrough. Do not explain the machine-world model, reveal the discovery conditions or tell the participant which object to inspect before the session. The goal is to see what the build communicates on its own.
+The Memory Weave scene has five investigation endpoints: photo-251, photo-206, daily-2026-07-25, sound-12 and tunnel. The displayed **6 / 6 SOURCES READ** counter is game-wide because it also includes photo-02, the Forecourt entry anchor. Do not explain the counter to the participant before observing whether they distinguish the global register from the five investigation endpoints. Opening a source is not proof that the participant understood it.
+
+**Evidence boundary:** no physical-device, actual screen-reader, audible-playback or uncoached-player acceptance is claimed. Automated axe-core reports are not a complete accessibility audit. JH-UI-001 C1–C4 remain IN_PROGRESS and C5 remains BLOCKED.
 
 ## 0. Owner quick start
 
-**Branch:** `game-design`
-**Current exact-head candidate:** `a73e51100bc29dc9e071e24ec30618351299b7f2`.
-**Latest QA baseline:** [#389 / `46983691955`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46983691955) — 121 tests, 121 passed, 0 failed.
-**Latest archive/browser workflow:** [#1668 / `46983691808`](https://github.com/ilyaminineli/jihanki-site/actions/runs/46983691808); archive/reference job `143831477920` passed; desktop/mobile job `143831477384` passed; artifact [jihanki-browser-qa-1668](https://github.com/ilyaminineli/jihanki-site/actions/runs/46983691808/artifacts/15658559190) / ID `15658559190`.
-**Entry point:** `index.html` served from the repository root. Do not open `game.html` as the game entry.
+**Repository:** ilyaminineli/jihanki-site  
+**Write branch:** game-design only  
+**Current tested candidate:** 1c3afc5ffbe2c8a6b9194025a941763d42f80faf  
+**Player entry point:** index.html in the original cabinet. Do not open game.html or use a separate game shell.
 
-**Browser flow actually exercised:** Playwright Chromium completed PHOTO → `photo-02` → FOLLOW RETURN TRACE → Forecourt → Carbon Slip pickup → Pocket/details dialog → Return Channel → physical HOME → reload and PHOTO re-entry on desktop **1440×960** and mobile/touch emulation **390×844**. The Carbon Slip persisted in the game-local Pocket; no page errors, failed local requests or horizontal overflow were reported.
+**Current automated result:** full archive/reference validation and desktop/mobile Chromium both pass on the tested candidate. The QA browser artifact records two viewports, zero errors and zero warnings. It includes screenshots, axe-core reports and per-viewport JSON. This does not replace human comprehension, physical-device, screen-reader or audio acceptance.
 
-**Keyboard and target results:** desktop Tab reached all eight physical game-action buttons in order with visible 2px focus rings; Enter activated Return Channel. Target rectangles: **36.38×34.92 CSS px** desktop and **27.07×25.99 CSS px** mobile emulation. Reduced-motion was active with **0.01ms** button transition. Pocket details close restored focus to its opener; after HOME the action bank was hidden, `aria-hidden="true"` and disabled.
+**For the participant session:** begin at ordinary JIHANKI home in a clean disposable profile with only the game save reset. Allow the participant to find PHOTO → photo-02 → FOLLOW RETURN TRACE without naming that route. Do not instruct them to open THREADS, list the five records or use the Notebook. Follow the moderator-only protocol for observing both investigations; do not show it to them.
 
-**Current automated result:** the exact-head #1668 Chromium run completed the M2 interaction sequence at both configured viewports and uploaded screenshots/accessibility reports. Archive/reference and media-manifest validation passed on the same candidate. Review the artifact's axe/incomplete-check details manually; a passing automated job is not full WCAG or assistive-technology acceptance.
+**Existing controls covered by automation:**
+- Forecourt action 5 opens THREADS / Memory Weave.
+- Memory Weave actions 1–5 open the five canonical archive records; the existing archive viewer provides BACK TO TRACE.
+- Memory Weave action 6 attempts the documentary connection (two photographs); action 7 attempts the interpretive connection (diary, bicycle-bell record and TUNNEL). The engine gates each until its endpoint records have been viewed.
+- Memory Weave action 8 returns to Cabinet Forecourt.
+- Forecourt action 8 opens the game Field Notebook; its history uses the existing machine-owned #artifact dialog.
+- Physical HOME exits to ordinary JIHANKI home without deleting the game save.
+- ArrowLeft and ArrowRight move focus between visible/enabled stage hotspots in rendered order, including wraparound. This is QA-tested keyboard focus behavior; it does not establish screen-reader support.
 
-**Verification boundary:** Chromium was headless desktop and mobile/touch emulation, not a physical handset. It does not establish screen-reader, audible playback/mute, or owner playtest acceptance.
-
-This is a static HTML/CSS/JavaScript application. No package install or build step is required for the owner playtest.
-
-**Verification boundary:** the current Node and browser evidence is recorded above. Chromium desktop/mobile emulation is not physical-device acceptance. Complete the owner’s physical-device, screen-reader and audible-playback matrix on the current shared branch and record browser/device, viewport and evidence before marking any UI correction solved.
-
-1. Check out or update the shared branch:
-   `git checkout game-design`
-   `git pull`
-2. Open a terminal in the repository root and start the server:
-   `python -m http.server 8000`
-   On Windows, use `py -m http.server 8000` if that is the installed Python launcher.
-3. Open `http://localhost:8000/`. Do not open `game.html` as the game entry.
-4. In the original machine, select PHOTO, open canonical record `photo-02`, then activate **FOLLOW RETURN TRACE** inside the record viewer. Only the CRT content should change.
-
-The application registers its service worker on `localhost`. After switching to a newer commit, use a hard reload. If the previous app shell persists, unregister only the JIHANKI service worker in the browser's Application/Storage developer panel and reload. Do not clear all site data or local storage as a cache troubleshooting step.
-
-### Reset only the game save
-
-Preferred method: while the game is active, open **SAVE / STATUS** inside the CRT, choose **RESET GAME SAVE**, and confirm. This uses the engine reset API and clears only the game-specific save state.
-
-For technical recovery only, the game save uses these three local-storage keys:
-
-- `jihanki.game-engine.save.v1`
-- `jihanki.game-engine.backup.v1`
-- `jihanki.game-engine.recovery.v1`
-
-Those exact keys can be removed from the local JIHANKI origin's DevTools Console:
-
-```js
-[
-  "jihanki.game-engine.save.v1",
-  "jihanki.game-engine.backup.v1",
-  "jihanki.game-engine.recovery.v1",
-].forEach((key) => localStorage.removeItem(key));
-```
-
-Do not call `localStorage.clear()`, use broad “Clear site data”, or remove archive/collection/receipt keys. Prefer the in-game Reset control because it resets in-memory engine state as well.
-
-### Supplied cabinet layout measurements
-
-The supplied `css/layout/jihanki_layout.css` is a measurement export, not the stylesheet loaded by the application. It includes unscoped measurement declarations and a placeholder image URL; do not link it directly from `index.html`. The Web Developer translated the measurements into the live machine CSS and the separate `css/game-action-buttons.css`.
-
-| Surface / control              | Position and dimensions on the 904 × 1656 machine canvas            |
-| ------------------------------ | ------------------------------------------------------------------- |
-| Cabinet artwork                | x=3, y=8; 899 × 1646                                                |
-| CRT                            | x=176.91, y=134.87; 549.18 × 431.25                                 |
-| COIN                           | x=776.12, y=774.88; 62.76 × 60.24                                   |
-| HOME                           | x=750.1, y=1234.22; 114.8 × 73.57                                   |
-| MEMORY / PICK UP               | x=174.92, y=1354.35; 553.15 × 172.3                                 |
-| Original archive slots         | Eight `.product` buttons; 143.13 × 246.5 each                       |
-| Additional game-action buttons | Eight buttons; 62.76 × 60.24 each; x=126/282/437/593 and y=883/1213 |
-
-The eight tall archive selectors and the eight smaller game-action buttons are separate banks. The original selectors keep VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF. The additional buttons have this source-level mapping:
-
-| Button     | Forecourt                        | Return Channel                 |
-| ---------- | -------------------------------- | ------------------------------ |
-| `button_1` | FACE — `cabinet-face`            | RELAY — `relay-plate`          |
-| `button_2` | PHOTO — `photo-two` / `photo-02` | PIPE — `return-pipe`           |
-| `button_3` | LISTEN — `forecourt-hum`         | USE SLIP — `slip-slot`         |
-| `button_4` | SEAM — `service-seam`            | COOLING — `cooling-switch`     |
-| `button_5` | WAIT — `forecourt-wait`          | COMPARE — `three-cut-marks`    |
-| `button_6` | STATUS — game Status panel       | CYCLE — `pulse-cycle-selector` |
-| `button_7` | POCKET — game inventory          | POCKET — game inventory        |
-| `button_8` | NOTEBOOK — game Field Notebook   | NOTEBOOK — game Field Notebook |
-
-The live bank is in the original `#viewport` and uses the same responsive `--scale` transform as the cabinet. It is hidden and disabled outside active game-mode CRT scenes. The `#game-action-buttons` container is a named semantic group (`role="group"`, `aria-label="Cabinet game actions"`); its existing children remain the eight scene-mapped native buttons. Each circular face displays a decorative inline SVG pictogram only; the full action wording remains in each button's `aria-label` and `title`. Do not expect visible microtext. QA commit `9d2bc97ed719bf2fd56e356421eded93a2afb14f` asserts the group role; exact QA run #189 includes that test. Source/automated checks do not prove actual visual clarity, group/button announcement quality or physical touch response.
-
-### Pictogram appearance and accessible names
-
-Verify the pictogram is visible, the circular hit area remains transparent, and the button has the exact scene-specific accessible name and title:
-
-| Button | Cabinet Forecourt `aria-label` / title | Return Channel `aria-label` / title                          |
-| ------ | -------------------------------------- | ------------------------------------------------------------ |
-| 1      | Inspect cabinet face                   | Inspect the relay plate                                      |
-| 2      | Open the documentary photograph        | Listen at the return pipe                                    |
-| 3      | Listen to the forecourt signal         | Use the Carbon Slip at the slot                              |
-| 4      | Enter the Return Channel               | Operate the cooling relay                                    |
-| 5      | Wait at the Forecourt                  | Compare the three marks                                      |
-| 6      | Open game status                       | Toggle the return-pipe cycle between STEADY and THREE / REST |
-| 7      | Open the game Pocket                   | Open the game Pocket                                         |
-| 8      | Open the game Field Notebook           | Open the game Field Notebook                                 |
-
-The SVG itself should be decorative (`aria-hidden="true"`, `focusable="false"`); accessible wording belongs to the native button. Verify that the face has no small visible text, that focus is visible, and that switching scenes updates both the accessible name and `title`. In a screen reader, verify that the container is announced as the labelled “Cabinet game actions” group and that tabbing through it exposes the eight current scene-specific button names without duplicate SVG descriptions. The automated role assertion is not a substitute for this listening test.
+**Browser matrix:** desktop Chromium 1440 × 960 and mobile/touch emulation 390 × 844. The latter is not physical-device evidence.
 
 ## Mandatory architecture and machine-control gate
 
@@ -182,24 +108,19 @@ The game remains inside the original `#screen-content` CRT. Long-form content us
 
 Do not invent an action mapping. Use the authored mappings above. Missing labels, incorrect dispatch, a hidden return path, or control ownership conflicts are integration blockers.
 
-## 1. Build and test record
+## 1. Current build and test record
 
-Complete before each session:
+- **Exact-head CI:** workflow #47125530253, archive job 144320751745 and Chromium job 144320752198, on 1c3afc5ffbe2c8a6b9194025a941763d42f80faf — both PASS.
+- **Archive regression:** 133/133 full legacy tests and 14/14 game-core tests passed; syntax, sitemap, SEO, generated offline shell, interface hierarchy, archive/relationships/local assets and media-manifest checks all passed.
+- **Chromium:** desktop 1440 × 960 and mobile/touch emulation 390 × 844; both pass, two viewport reports, zero page errors and zero warnings.
+- **Artifact:** jihanki-browser-qa-1788 / ID 15732740454. Contains screenshots, per-viewport JSON and axe-core reports.
+- **Memory Weave:** five canonical source records opened through the archive viewer; both connections remained gated until their required endpoints were read; every viewer returned through BACK TO TRACE; exactly two source-linked Notebook discoveries persisted with source IDs, truth layers and caveats.
+- **Notebook/recovery:** Field Notebook and history dialog checked on first visit and after reload; HOME hid, aria-hid and disabled the game action bank; PHOTO → photo-02 → FOLLOW RETURN TRACE resumed the saved Memory Weave state.
+- **Hotspot keyboard:** ArrowRight advances, ArrowLeft moves back, and both ends wrap, tested against visible/enabled Forecourt hotspots at both browser viewports.
+- **Accessibility/layout automation:** zero axe-core violations in tested Memory Weave, Notebook and Notebook-history contexts; no horizontal page overflow. This is not full WCAG or assistive-technology acceptance.
+- **Not run / not accepted:** no local checkout or local Node execution, no physical handset, no screen-reader session, no actual audible-playback test and no unfamiliar-player session.
 
-| Field                           | Record                      |
-| ------------------------------- | --------------------------- |
-| Branch / commit                 |                             |
-| Build date                      |                             |
-| Browser and version             |                             |
-| Device / operating system       |                             |
-| Viewport / orientation          |                             |
-| Input                           | Keyboard / touch / both     |
-| Save state                      | Fresh / existing / imported |
-| Audio                           | Available / blocked / muted |
-| Reduced motion                  | On / off                    |
-| Tester familiarity with JIHANKI | None / some / familiar      |
-
-Use a fresh browser profile for the first-run path. Do not clear a participant's existing collection or machine data to create a test state. Keep test profiles separate from the creator's everyday archive.
+For the unfamiliar-player session, use the moderator-only Game Designer protocol linked above. Keep intended answers and reference interpretations hidden. The procedures below remain technical setup, reset, regression and recovery guidance; they are not a coaching script.
 
 ## 2. Participant instructions
 
