@@ -312,7 +312,7 @@ const ARCHIVE = {
       id: "photo-12",
       title: "The temple bell beside the rock garden",
       description:
-        "A temple bell stands beside a carefully maintained rock garden at a large village shrine. A cemetery is nearby. This is the same village shown in a linked companion photograph, where Mount Fuji and a white lily frame a stone lantern. The village name is not recalled.",
+        "A temple bell stands beside a carefully maintained rock garden at a large village shrine. A cemetery is nearby. Near Nahagama",
       date: "2026",
       type: "image",
       category: "photo",
@@ -606,7 +606,7 @@ const ARCHIVE = {
       group: "Katori Jingu / Shrine",
       file: "media/photo/photos_from_japan/addition_1/addition_1 (9).jpg",
       description:
-        "The vermilion tower gate and forested approach match Katori Jingu; nearby photographs in the group carry Katori street and station signs.",
+        "The vermilion tower gate, Katori Jingu.",
       metadata: {
         locations: ["Katori Jingu", "Katori"],
       },
@@ -1403,7 +1403,7 @@ const ARCHIVE = {
       author: "taki",
       file: "media/photo/photos_from_japan/taki_photos (1).png",
       description:
-        "A monochrome night view looks across a rough shoreline and a rock breakwater. Julia remembers this as a second night-time sea outing after a visit to Odawara Castle; the beach name may have begun with “M”. The separate Miyukihama / MIYUKI BEACH sign in another linked photograph makes that a possible connection, but the exact beach remains unconfirmed.",
+        "A monochrome night view looks across a rough shoreline and a rock breakwater. Julia remembers this as a second night-time sea outing after a visit to Odawara Castle.",
       metadata: {
         related: ["photo-92", "photo-133", "photo-250"],
       },
@@ -1594,7 +1594,7 @@ const ARCHIVE = {
       author: "taki",
       file: "media/photo/photos_from_japan/taki_photos (15).png",
       description:
-        "A forest road climbs beneath dense trees toward an amber streetlamp, with a dark-blue evening sky above. Julia identifies this as the road photograph she took directly from her bicycle during the week when they did not yet have a car. She says it was simply a fleeting visual moment: the contrast between the golden lamp and blue sky caught her eye, with no larger event behind it.",
+        "A forest road climbs beneath dense trees toward an amber streetlamp, with a dark-blue evening sky above. The photograph Takismana took directly from her bicycle during the week when they we not yet have a car.",
       metadata: {
         related: ["photo-102"],
       },
@@ -1649,7 +1649,7 @@ const ARCHIVE = {
       author: "taki",
       file: "media/photo/photos_from_japan/taki_photos (22).png",
       description:
-        "A can of rainbow-coloured BOSS coffee. Julia remembers buying several from a vending machine because the packaging amused them; she jokingly called it “forbidden coffee”. The phrase is her joke, not a product or legal description.",
+        "A can of rainbow-coloured BOSS coffee. Julia remembers buying several from a vending machine because the packaging amused them; she jokingly called it “forbidden coffee”. ",
       metadata: {
         related: ["photo-01", "photo-02", "photo-113", "photo-131"],
       },
@@ -1914,7 +1914,7 @@ const ARCHIVE = {
       group: "Koba-san cave visit / tunnel interior",
       file: "media/photo/photos_from_japan/taki_photos (45).png",
       description:
-        "A dark, circular rock passage with a bright light near its centre. This is a tunnel-like interior in the cave Koba-san took the group to, not moonlight reflected on water. The exact cave name is not supplied.",
+        "A dark, circular rock passage with a bright light near its centre. This is a tunnel-like interior in the cave Koba-san took us to, not moonlight reflected on water. The exact cave name is not supplied.",
     },
     {
       id: "photo-126",
@@ -4854,7 +4854,7 @@ const ARCHIVE = {
       group: "Musical fragments / Eli",
       file: "media/sound/eli/melodies/steel_tongue_drum.opus",
       description:
-        "Steel tongue-drum recording from a shared session. The player was not remembered, so the performance remains attributed to the group.",
+        "Steel tongue-drum recording from a shared session. The player was not remembered, so the performance remains attributed to us.",
       metadata: {
         sourceSet: "eli-melodies",
         role: "musical-fragment",
