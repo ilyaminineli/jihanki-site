@@ -212,7 +212,7 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
     "the game host must define both scene action maps",
   );
   const mapping = host.slice(mappingStart, mappingEnd);
-  const forecourtCompareStart = mapping.indexOf('label: "COMPARE"');
+  const forecourtCompareStart = mapping.indexOf('label: "THREADS"');
   const forecourtCompareEnd = mapping.indexOf(
     'label: "STATUS"',
     forecourtCompareStart,
@@ -230,6 +230,7 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
     ["PHOTO", "photo-two"],
     ["LISTEN", "forecourt-hum"],
     ["SEAM", "service-seam"],
+    ["THREADS", "archive-thread-entry"],
     ["STATUS", "status"],
     ["POCKET", "pocket"],
     ["NOTEBOOK", "notebook"],
@@ -497,10 +498,18 @@ test("the eight round controls use decorative SVG glyphs and full scene-specific
       "Open the documentary photograph",
       "Listen to the forecourt signal",
       "Enter the Return Channel",
-      "Compare the three marks (available in Return Channel)",
+      "Open the Uno-Misaki archive relationship table",
       "Open game status",
       "Open the game Pocket",
       "Open the game Field Notebook",
+      "Open the Uno-Misaki portal photograph",
+      "Open the Uno-Misaki interior photograph",
+      "Open the 25 July field diary",
+      "Open the bicycle-bell recording",
+      "Open the TUNNEL audiovisual work",
+      "Connect the portal and interior photographs",
+      "Connect the diary, bicycle bell, and audiovisual work",
+      "Return to Cabinet Forecourt",
       "Inspect the relay plate",
       "Listen at the return pipe",
       "Use the Carbon Slip at the slot",
@@ -510,7 +519,7 @@ test("the eight round controls use decorative SVG glyphs and full scene-specific
       "Open the game Pocket",
       "Open the game Field Notebook",
     ],
-    "each of the 16 scene-specific actions must retain its complete accessible wording",
+    "each scene-specific action must retain its complete accessible wording",
   );
 
   const glyphReferences = [...mapping.matchAll(/glyph:\s*"([^"]+)"/g)].map(
@@ -518,8 +527,8 @@ test("the eight round controls use decorative SVG glyphs and full scene-specific
   );
   assert.equal(
     glyphReferences.length,
-    16,
-    "each scene action must select a pictogram",
+    24,
+    "all 24 scene actions across the three CRT scenes must select a pictogram",
   );
   assert.ok(
     glyphReferences.every((name) => glyphNames.includes(name)),
@@ -569,7 +578,7 @@ test("compact CRT panels route long-form content through the existing machine-ow
   const pocketDialog = host.slice(pocketDialogStart, notebookDialogStart);
   const notebookDialog = host.slice(notebookDialogStart, notebookDialogEnd);
 
-  assert.match(scene, /class="crt-game crt-game-scene"/);
+  assert.match(scene, /class="crt-game crt-game-scene/);
   assert.match(
     scene,
     /<details class="crt-game-orientation"><summary>READ ORIENTATION<\/summary>/,
