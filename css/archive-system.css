@@ -2813,7 +2813,7 @@ select {
   min-width: 0;
   min-height: 26px;
   padding: 4px 1px;
-  font-size: 5.8px;
+  font-size: 7px;
   line-height: 1.15;
   letter-spacing: 0.01em;
   white-space: nowrap;
@@ -2825,9 +2825,9 @@ select {
   min-width: 0;
   min-height: 26px;
   padding: 4px 2px;
-  font-size: 5.8px;
+  font-size: 7px;
   line-height: 1.15;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   border-color: var(--jhk-color-gray-220-a-3600);
   background: var(--jhk-color-gray-255-a-0600);
