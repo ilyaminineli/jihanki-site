@@ -619,7 +619,7 @@ test("compact CRT panels route long-form content through the existing machine-ow
   // Notebook keeps two recent entries and an optional collapsed interpretive composer.
   assert.match(notebook, /entries\.slice\(0,\s*2\)/);
   assert.match(notebook, /data-game-dialog="notebook-history"/);
-  assert.match(notebook, /OPEN FULL FIELD NOTEBOOK/);
+  assert.match(notebook, /OPEN FIELD NOTEBOOK HISTORY/);
   assert.doesNotMatch(
     notebook,
     /crt-game-history|EARLIER ENTRIES/,
