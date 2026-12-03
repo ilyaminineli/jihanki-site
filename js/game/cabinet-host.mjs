@@ -77,10 +77,10 @@ const GAME_ACTIONS_BY_SCENE = Object.freeze({
       hotspot: "service-seam",
     },
     {
-      label: "COMPARE",
-      accessibleName: "Compare the three marks (available in Return Channel)",
+      label: "THREADS",
+      accessibleName: "Open the Uno-Misaki archive relationship table",
       glyph: "compare",
-      disabled: true,
+      hotspot: "archive-thread-entry",
     },
     {
       label: "STATUS",
@@ -151,6 +151,16 @@ const GAME_ACTIONS_BY_SCENE = Object.freeze({
       glyph: "notebook",
       panel: "notebook",
     },
+  ],
+  "memory-weave": [
+    { label: "PORTAL", accessibleName: "Open the Uno-Misaki portal photograph", glyph: "photograph", hotspot: "thread-photo-portal" },
+    { label: "INTERIOR", accessibleName: "Open the Uno-Misaki interior photograph", glyph: "photograph", hotspot: "thread-photo-interior" },
+    { label: "DIARY", accessibleName: "Open the 25 July field diary", glyph: "notebook", hotspot: "thread-diary" },
+    { label: "BELL", accessibleName: "Open the bicycle-bell recording", glyph: "soundWaves", hotspot: "thread-bell" },
+    { label: "WORK", accessibleName: "Open the TUNNEL audiovisual work", glyph: "compare", hotspot: "thread-work" },
+    { label: "LINK / VIEWS", accessibleName: "Connect the portal and interior photographs", glyph: "compare", hotspot: "connect-tunnel-views" },
+    { label: "LINK / FIELD", accessibleName: "Connect the diary, bicycle bell, and audiovisual work", glyph: "compare", hotspot: "connect-field-work" },
+    { label: "RETURN", accessibleName: "Return to Cabinet Forecourt", glyph: "threshold", hotspot: "return-from-memory-weave" },
   ],
 });
 
@@ -369,6 +379,31 @@ function threeMarksGuidance(data) {
     : "READY TO COMPARE / SELECT THE CYCLE: STEADY OR THREE / REST.";
 }
 
+function renderArchiveConnectionState(data) {
+  if (data.machineDisplay?.sceneId !== "memory-weave") return "";
+  const viewed = new Set(data.viewedArchiveRecordIds || []);
+  const connected = new Set(data.confirmedArchiveConnectionIds || []);
+  const connections = world?.archiveConnections || [];
+  const rows = connections.map((connection) => {
+    const missing = (connection.endpointRecordIds || []).filter((id) => !viewed.has(id));
+    const done = connected.has(connection.id);
+    const status = done
+      ? "CONNECTED / NOTE PRESERVED"
+      : missing.length
+        ? "READ " + ((connection.endpointRecordIds || []).length - missing.length) + " / " + (connection.endpointRecordIds || []).length + " SOURCES"
+        : "READY TO CONNECT";
+    return '<li class="crt-game-thread-row' + (done ? ' is-connected' : '') + '"><strong>' +
+      escapeHTML(connection.title || connection.id) + '</strong><span>' +
+      escapeHTML(status) + '</span></li>';
+  }).join("");
+  const viewedCount = (data.viewedArchiveRecordIds || []).filter((id) =>
+    (world?.archiveRecordIds || []).includes(id),
+  ).length;
+  return '<section class="crt-game-thread-state" aria-label="Archive connection status"><div class="crt-game-thread-summary"><strong>UNO-MISAKI / EVIDENCE TABLE</strong><span>' +
+    viewedCount + ' / ' + (world?.archiveRecordIds || []).length + ' SOURCES READ</span></div><ul>' +
+    rows + '</ul><p>Open the source records before connecting them. The archive remains unchanged.</p></section>';
+}
+
 function questSummary(snapshotValue) {
   const quest = (snapshotValue.quests || []).find(
     (item) => item.id === "quest-three-marks",
@@ -394,11 +429,12 @@ function renderScene() {
   const interior = display.sceneId === "machine-interior";
   const inventoryCount = (data.inventory || []).length;
   const noteCount = (data.notebookEntries || []).length;
-  const stage = interior ? "crt-return-channel" : "crt-forecourt";
+  const weave = display.sceneId === "memory-weave";
+  const stage = weave ? "crt-memory-weave" : interior ? "crt-return-channel" : "crt-forecourt";
   const truth = String(display.truthLayer || "fictional").toUpperCase();
   const description = String(display.description || "").trim();
   return (
-    '<main class="crt-game crt-game-scene" aria-label="JIHANKI machine display / game-world state">' +
+    '<main class="crt-game crt-game-scene' + (weave ? " crt-game-memory-weave" : "") + '" aria-label="JIHANKI machine display / game-world state">' +
     '<header class="crt-game-header"><div><span class="crt-game-kicker">JIHANKI / MACHINE DISPLAY</span>' +
     "<h1>" +
     escapeHTML(display.title || "CABINET FORECOURT") +
@@ -420,11 +456,12 @@ function renderScene() {
     '" aria-label="Interactive machine-world view">' +
     '<div class="crt-game-stage-grid" aria-hidden="true"></div>' +
     '<span class="crt-game-stage-label" aria-hidden="true">' +
-    (interior ? "RETURN / INTERNAL" : "SURFACE / FORECOURT") +
+    (weave ? "ARCHIVE / RELATIONSHIPS" : interior ? "RETURN / INTERNAL" : "SURFACE / FORECOURT") +
     "</span>" +
     renderHotspots(display) +
     "</section>" +
     renderMechanismState(data) +
+    renderArchiveConnectionState(data) +
     '<div class="crt-game-status"><span>' +
     escapeHTML(questSummary(data)) +
     "</span><span>POCKET " +
@@ -886,7 +923,9 @@ function performHotspot(spotId) {
   const result = engine.performAction(spotId);
   if (!result.accepted) {
     notice =
-      result.reason === "quest-conditions-not-met" &&
+      result.reason === "connection-evidence-not-reviewed"
+        ? spot.incompleteText || "OPEN THE REQUIRED SOURCE RECORDS BEFORE CONNECTING THIS THREAD."
+        : result.reason === "quest-conditions-not-met" &&
       spot.id === "three-cut-marks"
         ? threeMarksGuidance(data)
         : result.reason === "quest-conditions-not-met"
@@ -986,6 +1025,13 @@ window.addEventListener("jihanki:event", (event) => {
   const entry = event.detail;
   if (entry?.type !== "memory-opened") return;
   currentRecordId = String(entry.detail?.itemId || "");
+  if (gameMode && engine && currentRecordId) {
+    const viewed = engine.viewArchiveRecord(currentRecordId);
+    if (viewed.accepted && !viewed.result?.alreadyViewed) {
+      const record = recordById(currentRecordId);
+      notice = "EVIDENCE OPENED / " + String(record?.title || currentRecordId).toUpperCase();
+    }
+  }
   queueMicrotask(ensureArtifactTraceAction);
 });
 
