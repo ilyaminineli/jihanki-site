@@ -309,7 +309,7 @@ requireText(
 requireText(home, /aria-pressed=/, "Sound control has no pressed state.");
 requireText(
   home,
-  /data-home-action="temporal">CHRONOLOGY/,
+  /data-home-action="temporal">ARCHIVE TIMELINE/,
   "Chronology action is missing from archive tools.",
 );
 const collectionPosition = home.indexOf('data-home-action="collection"');

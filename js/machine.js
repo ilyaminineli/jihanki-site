@@ -441,7 +441,7 @@
       '">' +
       soundLabel +
       "</button></div>" +
-      '<div class="home-archive-tools"><span></span><button type="button" data-home-action="temporal">CHRONOLOGY</button></div></div>';
+      '<div class="home-archive-tools"><span></span><button type="button" data-home-action="temporal">ARCHIVE TIMELINE</button></div></div>';
     announce(
       "JIHANKI home. Memory Map, collection, Sound Lab, search and archive chronology. " +
         collectionCount +

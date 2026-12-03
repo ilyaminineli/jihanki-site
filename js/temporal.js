@@ -247,7 +247,7 @@
 
     return (
       '<section class="temporal-archive" aria-label="Archive timeline">' +
-      '<nav class="temporal-nav" aria-label="Chronology tools">' +
+      '<nav class="temporal-nav" aria-label="Archive timeline tools">' +
       '<button type="button" data-temporal-map>Map</button>' +
       '<button type="button" data-temporal-random>Random record</button>' +
       '<button type="button" data-temporal-scroll>Jump to dates</button>' +
