@@ -389,15 +389,15 @@
 }
 #screen-content .crt-game-layout .crt-game-stage {
   flex: 0 0 auto;
-  height: calc(70px / var(--jhk-crt-scale-y));
-  min-height: calc(70px / var(--jhk-crt-scale-y));
+  height: calc(110px / var(--jhk-crt-scale-y));
+  min-height: calc(110px / var(--jhk-crt-scale-y));
   margin: 1px 0 2px;
   border: 1px solid rgba(166, 239, 198, 0.27);
   background: #0d1d14;
 }
 #screen-content .crt-game-layout .crt-game-stage.crt-memory-weave {
-  height: calc(88px / var(--jhk-crt-scale-y));
-  min-height: calc(88px / var(--jhk-crt-scale-y));
+  height: calc(110px / var(--jhk-crt-scale-y));
+  min-height: calc(110px / var(--jhk-crt-scale-y));
 }
 #screen-content .crt-game-layout .crt-game-stage-label {
   top: 2px;
@@ -505,7 +505,7 @@
 #screen-content .crt-game-layout .crt-game-hotspot {
   min-width: 22px;
   max-width: 34px;
-  min-height: 16px;
+  min-height: 19px;
   padding: 2px;
 }
 #screen-content .crt-game-layout .crt-game-hotspot-label {
