@@ -676,3 +676,68 @@ test("bounded notebook history uses unique IDs after its oldest entry rolls off"
   assert.equal(entries[0].text, "Observation 2");
   assert.equal(new Set(entries.map((entry) => entry.id)).size, 100);
 });
+
+
+test("canonical archive save validation rejects unknown evidence and Notebook provenance", async () => {
+  const api = await loadApi();
+  const world = JSON.parse(
+    await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
+  );
+  const engine = api.create({ world });
+  const makeSave = () => JSON.parse(engine.exportSave());
+  const assertRejected = (envelope) => {
+    const result = engine.importSave(JSON.stringify(envelope));
+    assert.equal(result.accepted, false);
+    assert.equal(result.reason, "invalid-save");
+    assert.deepEqual(plain(engine.getSnapshot().viewedArchiveRecordIds), []);
+    assert.deepEqual(
+      plain(engine.getSnapshot().confirmedArchiveConnectionIds),
+      [],
+    );
+  };
+
+  const unknownViewedRecord = makeSave();
+  unknownViewedRecord.state.viewedArchiveRecordIds.push(
+    "archive-record-not-in-world",
+  );
+  assertRejected(unknownViewedRecord);
+
+  const unknownNotebookSource = makeSave();
+  unknownNotebookSource.state.notebookEntries.push({
+    id: "game-note-invalid-001",
+    kind: "connection-discovery",
+    truthLayer: "documentary",
+    text: "A forged source reference.",
+    sourceRecordIds: ["archive-record-not-in-world"],
+    createdAt: "2026-12-03T00:00:00.000Z",
+  });
+  assertRejected(unknownNotebookSource);
+
+  const duplicateNotebookSources = makeSave();
+  duplicateNotebookSources.state.notebookEntries.push({
+    id: "game-note-invalid-002",
+    kind: "connection-discovery",
+    truthLayer: "documentary",
+    text: "Duplicated provenance must be rejected.",
+    sourceRecordIds: ["photo-251", "photo-251"],
+    createdAt: "2026-12-03T00:00:00.000Z",
+  });
+  assertRejected(duplicateNotebookSources);
+
+  const invalidNotebookTruthLayer = makeSave();
+  invalidNotebookTruthLayer.state.notebookEntries.push({
+    id: "game-note-invalid-003",
+    kind: "connection-discovery",
+    truthLayer: "unverified",
+    text: "An unsupported truth layer must be rejected.",
+    sourceRecordIds: ["photo-251"],
+    createdAt: "2026-12-03T00:00:00.000Z",
+  });
+  assertRejected(invalidNotebookTruthLayer);
+
+  const unreviewedConfirmedConnection = makeSave();
+  unreviewedConfirmedConnection.state.confirmedArchiveConnectionIds.push(
+    "uno-misaki-two-views",
+  );
+  assertRejected(unreviewedConfirmedConnection);
+});

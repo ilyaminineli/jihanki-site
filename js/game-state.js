@@ -102,6 +102,15 @@
       errors.push("state.schemaVersion is unsupported");
 
     const world = definition.world;
+    const canonicalArchiveIds = Array.isArray(world.archiveRecordIds)
+      ? new Set(world.archiveRecordIds)
+      : null;
+    const archiveConnections = Array.isArray(world.archiveConnections)
+      ? world.archiveConnections
+      : [];
+    const archiveConnectionsById = new Map(
+      archiveConnections.map((connection) => [connection.id, connection]),
+    );
     const sceneIds = new Set(world.scenes.map((scene) => scene.id));
     const objectIds = new Set(definition.objects.map((object) => object.id));
     const questMap = new Map(
@@ -145,6 +154,14 @@
           "state." + field + " must contain unique non-empty strings",
         );
       }
+    }
+
+    if (
+      canonicalArchiveIds &&
+      Array.isArray(state.viewedArchiveRecordIds) &&
+      state.viewedArchiveRecordIds.some((id) => !canonicalArchiveIds.has(id))
+    ) {
+      errors.push("viewedArchiveRecordIds contains an unknown archive record");
     }
 
     if (Array.isArray(state.visitedSceneIds)) {
@@ -263,23 +280,52 @@
           errors.push("notebookEntries contains an invalid entry");
           break;
         }
+        if (!uniqueStrings(entry.sourceRecordIds)) {
+          errors.push(
+            "notebookEntries sourceRecordIds must contain unique non-empty strings",
+          );
+          break;
+        }
+        if (
+          canonicalArchiveIds &&
+          entry.sourceRecordIds.some((id) => !canonicalArchiveIds.has(id))
+        ) {
+          errors.push("notebookEntries contains an unknown source archive record");
+          break;
+        }
       }
     }
     // Added in the archive-thread update. Older version-1 saves may omit it.
     if (state.confirmedArchiveConnectionIds != null) {
-      const connectionIds = new Set(
-        (definition.world.archiveConnections || []).map((item) => item.id),
-      );
-      if (!uniqueStrings(state.confirmedArchiveConnectionIds))
+      if (!uniqueStrings(state.confirmedArchiveConnectionIds)) {
         errors.push(
           "confirmedArchiveConnectionIds must contain unique non-empty strings",
         );
-      else if (
-        state.confirmedArchiveConnectionIds.some((id) => !connectionIds.has(id))
-      )
-        errors.push(
-          "confirmedArchiveConnectionIds contains an unknown archive connection",
+      } else {
+        const unknownConnection = state.confirmedArchiveConnectionIds.some(
+          (id) => !archiveConnectionsById.has(id),
         );
+        if (unknownConnection) {
+          errors.push(
+            "confirmedArchiveConnectionIds contains an unknown archive connection",
+          );
+        } else {
+          const viewedRecordIds = Array.isArray(state.viewedArchiveRecordIds)
+            ? state.viewedArchiveRecordIds
+            : [];
+          const unviewedEndpoint = state.confirmedArchiveConnectionIds.some(
+            (id) =>
+              (archiveConnectionsById.get(id).endpointRecordIds || []).some(
+                (recordId) => !viewedRecordIds.includes(recordId),
+              ),
+          );
+          if (unviewedEndpoint) {
+            errors.push(
+              "confirmedArchiveConnectionIds contains a connection with unviewed endpoints",
+            );
+          }
+        }
+      }
     }
     if (Array.isArray(state.eventLog) && state.eventLog.length > EVENT_LIMIT)
       errors.push("eventLog exceeds the configured limit");

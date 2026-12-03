@@ -209,11 +209,14 @@ Contract:
 - Opening captures the current shared audio state, then uses the existing browsing state and suppressForPanel("artifact-panel", true). Closing uses the existing media cleanup and audio suppression release, then restores the captured game-scene or game-panel audio state. No second audio owner or mute preference is introduced.
 - getState() exposes activeGameDialogId for diagnostics and state-dependent host behaviour. It is null when no game dialog is active.
 - content must be trusted local host markup. The caller must escape dynamic archive or visitor-supplied values before interpolation; do not pass untrusted raw HTML. The game host remains responsible for rendering content and deciding when long-form content should use this adapter.
-- The adapter is a machine API, not a new visitor-facing control. Until the Web host calls it for a specific long-form panel, the current compact CRT disclosures remain the active visitor presentation.
+- The adapter is a machine API, not a new visitor-facing control. The current Web host consumes it for full Pocket object details, complete game Field Notebook history and Save Tools; concise previews/status remain in the CRT while long-form content uses the existing artifact window. This is the integrated presentation, not a pending fallback.
 
 The machine owns the overlay lifecycle; the game engine remains unaware of DOM, machine dialogs, focus or audio. The Web host consumes the public API and must not call private functions or manipulate #artifact directly.
 
 ## 7. Persistence and state ownership
+
+
+State validation also checks archive provenance on import: viewed IDs and Notebook source IDs must resolve to the world's canonical archive ID list; Notebook source IDs must be unique; and a confirmed authored connection is valid only when every configured endpoint is present in the viewed-record state. This prevents an imported save from bypassing the same endpoint-evidence gate used by the live action. Older version-1 saves without the optional confirmed-connection field remain compatible.
 
 The engine save is kept under its own keys:
 
@@ -405,7 +408,7 @@ The game engine's returnToStart() returns to the engine's starting scene; it is 
 
 When physical HOME is pressed during game mode, the Web host must call the existing machine-owned window.JIHANKI_MACHINE.exitGameMode(). On success, it synchronises its host flags, hides/disables the game-action bank and lets the original machine showHome() render the normal JIHANKI home. The game save must remain intact. Re-entry through FOLLOW RETURN TRACE resumes saved game progress. BACK TO TRACE remains a distinct in-mode return after archive browsing.
 
-The existing #artifact dialog remains the only large machine window. The public JIHANKI_MACHINE.openGameDialog() / closeGameDialog() adapter now provides a game-mode entry into that machine-owned window while keeping currentView="game" and the underlying CRT content intact. Map, Collection, Search, Sound Lab, Chronology, Archaeology and archive media must continue reusing their existing modules. Do not implement duplicate game-only versions. The Web host must consume the public adapter for any long-form game panel; until it does, compact CRT disclosures remain the visitor-facing fallback.
+The existing #artifact dialog remains the only large machine window. The public JIHANKI_MACHINE.openGameDialog() / closeGameDialog() adapter provides a game-mode entry into that machine-owned window while keeping currentView="game" and the underlying CRT content intact. The Web host now consumes this adapter for full Pocket object details, complete game Field Notebook history and Save Tools. Concise previews/status remain in the CRT; long-form content uses the existing artifact window. Map, Collection, Search, Sound Lab, Chronology, Archaeology and archive media continue reusing their existing modules. Do not implement duplicate game-only versions.
 
 This is the latest owner correction and supersedes earlier statements in this handoff that physical HOME calls engine.returnToStart(). See [JH-UI-001](owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md).
 
