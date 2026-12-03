@@ -463,10 +463,38 @@ async function runViewport(browser, spec) {
   const photoRecord = page.locator('[data-archive-id="photo-02"]');
   await photoRecord.waitFor({ state: "visible", timeout: 10000 });
   await activate(photoRecord);
-  const traceAction = page.locator(
-    '#artifact [data-game-trace-action="follow"]',
+  const traceEntryPanel = page.locator(
+    '#artifact-content .trace-navigation-panel[data-trace-navigation="entry"]',
+  );
+  await traceEntryPanel.waitFor({ state: "visible", timeout: 10000 });
+  const traceEntryContent = await traceEntryPanel.innerText();
+  if (
+    !/RETURN CHANNEL/i.test(traceEntryContent) ||
+    !/fictional/i.test(traceEntryContent) ||
+    !/photo-02/i.test(traceEntryContent)
+  )
+    fail(
+      spec.name +
+        ": the photo-02 trace entry must explain its fictional context and canonical source.",
+    );
+  if (
+    (await page
+      .locator('#artifact-content .artifact-actions [data-game-trace-action]')
+      .count()) !== 0
+  )
+    fail(
+      spec.name +
+        ": the contextual trace entry must not be mixed into generic archive actions.",
+    );
+  const traceAction = traceEntryPanel.locator(
+    '[data-game-trace-action="follow"]',
   );
   await traceAction.waitFor({ state: "visible", timeout: 10000 });
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-return-trace-entry.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
   await activate(traceAction);
   await page.locator("#screen-content .crt-game").waitFor({
     state: "visible",
@@ -763,6 +791,35 @@ async function runViewport(browser, spec) {
   });
 
   const forecourtActionCoverage = [];
+
+  // Temporary archive browsing during game mode must use the same deliberate
+  // trace-navigation treatment, in document flow rather than as a floating chip.
+  await activate(page.locator("#photo"));
+  await page
+    .locator('#screen-content .archive .trace-navigation-panel[data-trace-navigation="archive-return"]')
+    .waitFor({ state: "visible", timeout: 10000 });
+  if (
+    (await page.locator("#screen-content .crt-game-context-actions").count()) !== 0
+  )
+    fail(
+      spec.name +
+        ": archive browsing must not use the previous floating return-control strip.",
+    );
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-return-trace-category.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await activate(
+    page.locator(
+      '#screen-content .trace-navigation-panel [data-back-to-trace]',
+    ),
+  );
+  await page.locator("#screen-content .crt-game-scene").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+
   await activate(page.locator("#game-action-1"));
   await page.waitForFunction(
     () =>
@@ -779,13 +836,32 @@ async function runViewport(browser, spec) {
   await page
     .locator("#artifact.open")
     .waitFor({ state: "visible", timeout: 10000 });
-  await page
-    .locator('#artifact [data-game-trace-action="back"]')
-    .waitFor({ state: "visible", timeout: 10000 });
+  const recordReturnPanel = page.locator(
+    '#artifact-content .trace-navigation-panel[data-trace-navigation="archive-return"]',
+  );
+  await recordReturnPanel.waitFor({ state: "visible", timeout: 10000 });
+  const recordReturnAction = recordReturnPanel.locator(
+    '[data-game-trace-action="back"]',
+  );
+  await recordReturnAction.waitFor({ state: "visible", timeout: 10000 });
+  if (
+    (await page
+      .locator('#artifact-content .artifact-actions [data-game-trace-action]')
+      .count()) !== 0
+  )
+    fail(
+      spec.name +
+        ": the in-game archive return must use the dedicated trace-navigation panel.",
+    );
   const openedPhotoText = await page.locator("#artifact-content").innerText();
   if (!/A single machine under shelter/i.test(openedPhotoText))
     fail(spec.name + ": Forecourt PHOTO did not open canonical photo-02.");
-  await activate(page.locator('#artifact [data-game-trace-action="back"]'));
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-return-trace-record.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await activate(recordReturnAction);
   await page
     .locator("#screen-content .crt-game-scene")
     .waitFor({ state: "visible", timeout: 10000 });
@@ -1150,8 +1226,12 @@ async function runViewport(browser, spec) {
         spec.name +
           ": the Field Notebook source action did not open canonical sound-12.",
       );
-    const backToNotebook = page.locator(
-      '#artifact-content [data-game-trace-action="notebook"]',
+    const notebookReturnPanel = page.locator(
+      '#artifact-content .trace-navigation-panel[data-trace-navigation="notebook-return"]',
+    );
+    await notebookReturnPanel.waitFor({ state: "visible", timeout: 10000 });
+    const backToNotebook = notebookReturnPanel.locator(
+      '[data-game-trace-action="notebook"]',
     );
     await backToNotebook.waitFor({ state: "visible", timeout: 10000 });
     if (!/BACK TO FIELD NOTEBOOK/i.test(await backToNotebook.innerText()))
