@@ -1,6 +1,6 @@
 # JIHANKI map, Trails and Timeline navigation
 
-Status: UX direction and first implementation pass  
+Status: Partially implemented; remaining work documented for the next stage  
 Target branch: `game-design`  
 Scope: existing JIHANKI application; no new standalone game or replacement map.
 
@@ -39,6 +39,17 @@ Places and Memory can share the same map artboard, geographic anchors, pan/zoom 
 
 The current map renderer already separates these modes at data level. The first implementation pass adds an explanatory sentence below the mode selector so the distinction is visible instead of implicit. This does not rename any view or change the underlying data.
 
+### Memory connections: two related but distinct layers
+
+The archive already contains two relationship systems that should not be conflated:
+
+- **Place Relationships** (`data/relationships/place-links.js`) connect geographic entities with typed edges such as `within`, `near`, `overlooks`, and `transit-corridor`. The current map's `geographicLines()` uses these edges for the Memory overlay when both endpoint places are in the rendered place set.
+- **Record Relationships** (`data/relationships/record-links.js`, together with supported metadata links) connect archive records: diary entries, photographs, sound recordings, works, and other memory objects. These are currently exposed through record-level related links and the `OPEN CONNECTION MAP` / discovery graph, rather than being comprehensively drawn on the geographic map.
+
+The Uno-Misaki Tunnel example illustrates the distinction: the tunnel has geographic edges to Lake Shōji and Yamanashi, while the visit, its sound/photo records, and the audiovisual work form a separate record-level memory thread. A future Memory presentation may make both layers easier to explore, but must label them separately. Do not draw record relationships as if they were geographic routes, and do not invent missing coordinates or links.
+
+A possible future interaction is to select a place or record and reveal its immediate connections, with a small legend and clear edge labels. This is a design direction, not implemented behaviour.
+
 ## Trail discovery and route selection
 
 The Trails view should make route selection explicit. Present a compact Trail Index before or alongside route details. Selecting an entry should focus that route's overview and its stop sequence, rather than requiring the visitor to infer that cities in the general place index are route selectors.
@@ -69,6 +80,25 @@ The return context should be captured only when opening a record from the timeli
 8. X continues to close the artifact as before.
 9. Existing archive records, relationships, and trail IDs remain canonical; no duplicate route or place records are created.
 10. All work remains on `game-design`; do not merge to `main` or publish/deploy as part of this task.
+
+## Implementation status and remaining work
+
+### Implemented in this stage
+
+- Added mode-specific explanatory copy below the map mode selector in `js/map.js` for Places, Memory, Trails, and Pins.
+- Added this specification, including the distinction between geographic Place Relationships and archive Record Relationships.
+- Preserved existing mode names, IDs, route data, and relationship data.
+
+### Not implemented yet — carry forward
+
+1. **Memory relationship visualization:** improve visibility and legibility of geographic edges; add a clear legend and edge labels. Explore a selected-node/local-neighbourhood view rather than displaying an unreadable full network.
+2. **Record relationship exploration:** make the existing record graph easier to discover from Memory without pretending record edges are geographic. Keep `OPEN CONNECTION MAP` semantics and existing relationship data intact.
+3. **Trail Index:** add explicit route selection and a focused route overview with ordered stops and Open on Map.
+4. **Timeline return:** add contextual BACK TO TIMELINE with restoration of scroll position and expanded year/month state; preserve X close behaviour.
+5. **Home-button delay:** the reported Home delay was transient and could not be reproduced; the button subsequently worked. No handler or transition logic was changed. If it recurs, record the originating view, visible state, and whether the delay resolves on its own before diagnosing event loops, repeated rendering, or transition guards.
+6. **Validation:** automated tests and desktop/mobile browser QA for these changes have not been run in this stage. Run them after the deferred navigation and Memory/Trails work is implemented.
+
+No claim is made that the deferred items above are complete.
 
 ## Implementation notes
 
