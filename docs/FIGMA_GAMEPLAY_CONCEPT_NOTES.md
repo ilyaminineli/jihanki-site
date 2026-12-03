@@ -1,6 +1,6 @@
 # JIHANKI — Figma Gameplay Concept Notes
 
-**Status:** Concept reference only. Not a production layout specification.  
+**Status:** Concept reference only. Not a production layout specification. Reconciled against the implemented game on 3 December 2026.  
 **Production branch:** `game-design`
 
 ## Purpose
@@ -12,6 +12,16 @@ The Figma frames **JIHANKI / Interaction zone map** and **JIHANKI / Game UI dire
 
 Do not copy coordinates, measurements, mock screen partitions, ticket artwork, colour tokens, sample labels, or placeholder controls from these frames into production CSS or HTML.
 
+## What the current Figma boards contribute
+
+The Interaction zone map (node 2:2) inventories proposed cabinet hit zones and possible control affordances. The Game UI direction board (node 4:2) explores several CRT states and a machine-integrated presentation. The current selection labelled “Live machine / selected memory 03” is part of that concept board, not a verified production screen.
+
+Use these boards to discuss player intent, possible state transitions, and which information belongs on the CRT versus an expanded reading surface. They do not authorize a new cabinet geometry, a new control, or a dense grid of fixed CRT sub-panels. The production CRT is still the existing viewport; the existing machine-owned artifact window is the expanded surface.
+
+The game already has a minimal implementation of the most useful interaction ideas: source browsing, evidence comparison, authored connection confirmation, source-linked Notebook preservation, and return to the previous machine context. Review and improve these existing interactions before designing additional ones.
+
+Do not implement concept-board proposals for Refund, Archive access, a return lever, a service lock, a second audio toggle, extra coin/credit indicators, or alternative pickup/transaction behaviour. Do not import A1–A4 coordinates, B1–B8 slot cards, sample text, measurement overlays, or proposed colour coding.
+
 ## Gameplay ideas worth retaining
 
 The concepts may be useful when designing what the player does inside the game:
@@ -20,8 +30,8 @@ The concepts may be useful when designing what the player does inside the game:
 - inspect a source record;
 - compare evidence from multiple records;
 - confirm or leave a relationship unresolved;
-- preserve a source-linked discovery;
-- return to a previously encountered place or record.
+- preserve a source-linked discovery in the game Field Notebook;
+- revisit the saved source endpoints and return to the previous cabinet context.
 
 These are interaction ideas, not requirements for a new cabinet layout. Every game state must fit the existing application and its existing CRT without changing the cabinet's established geometry.
 

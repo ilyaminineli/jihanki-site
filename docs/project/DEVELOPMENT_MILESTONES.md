@@ -1,6 +1,6 @@
 # JIHANKI — Development Milestones
 
-**Planning baseline:** 2 December 2026  
+**Planning baseline:** 3 December 2026  
 **Status:** Owner-directed integrated art-game roadmap  
 **Primary target:** Mobile browser, with desktop parity  
 **Canonical working branch:** game-design  
@@ -15,6 +15,20 @@ The project should feel like one continuous work: a visitor operates JIHANKI, en
 **Experience invariant:** archive and game must not feel like two products or two navigation systems. They may have different presentation states and interaction rhythms, but they share the same world, controls, record identities, geography, chronology, sound system, visitor history and return logic. A scene should lead naturally into source material; source material should be able to lead naturally into scenes, connections and investigations.
 
 **Owner-correction invariant:** read docs/implementation/owner-correction-briefs/README.md and all relevant briefs before every affected task. JH-UI-001 is currently open and remains binding. Physical HOME returns from game mode to ordinary JIHANKI home while preserving game progress; BACK TO TRACE is the separate in-context return from an archive view to the saved game scene. These are machine states within one work, not evidence of separate products.
+
+## Current implementation snapshot — 3 December 2026
+
+The roadmap must be read against the live implementation, not as a list of unbuilt concepts. At branch HEAD 3bf9d7203d68b009e094d5cab5f69e799808533d, the active game world contains three in-CRT scenes: Cabinet Forecourt, Return Channel, and Memory Weave.
+
+- Three Marks is an implemented fictional mechanism investigation with distinct power/vibration and cycle/rhythm conditions, recoverable wrong-state feedback, a game-local Carbon Slip and Return-Channel Rubbing. It is not documentary material.
+- Memory Weave is an implemented archive-led investigation using photo-251, photo-206, daily-2026-07-25, sound-12, and tunnel.
+- Two curated connections are implemented: uno-misaki-two-views (documentary) and uno-misaki-field-to-work (interpretive). The active engine requires every endpoint to be viewed, confirms idempotently, and creates source-linked game Field Notebook entries. The caveats in data/game/world.json are part of the design contract.
+- tests/game-archive-connections.test.mjs covers endpoint prerequisites, multi-record provenance, idempotency, persistence/export-import and legacy save compatibility.
+- QA run 47025417854 and Archive/Browser run 47025417915 both passed at the snapshot HEAD. The latter includes desktop/mobile Chromium QA and archive/reference validation.
+
+**Current development priority:** do not add more rooms or another archive cluster yet. Run an uncoached evaluation of both existing investigations, verify that the Memory Weave route is discoverable and understandable, and correct only evidenced UX or gameplay friction. CI is not unfamiliar-player, physical-device, screen-reader, or owner acceptance.
+
+This snapshot supersedes older statements in this roadmap that only photo-02 is a documentary anchor, that Memory Weave is not implemented, or that a second archive thread still needs to be created. The archive/game architecture and branch lock remain unchanged.
 
 ---
 
@@ -283,7 +297,7 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
   - **Audiovisual:** listen to field recordings, recognize a sound, compare audio with photographs/video, or use Sound Lab to examine source families.
   - **Archival:** compare dates, records, testimony, documents, related works and source provenance.
 - Treat a quest as an authored path through material, not a checklist of tasks. Each condition must have a reason grounded in the machine-world or archive.
-- Complete and polish the first vertical slice around Cabinet Forecourt, Return Channel and Three Marks. Use the current scene and state work as a base; do not restart the engine or create a parallel application.
+- Treat Cabinet Forecourt, Return Channel and Memory Weave as the current integrated three-scene slice. Preserve the existing source-to-scene and machine-world implementations; do not rebuild the host or create a parallel application.
 - Treat Three Marks as the P0 design task: replace checklist-like completion with a causal mechanism interaction. Meaningful slip placement and relay operation must affect the outcome when they are central to the puzzle.
 - Define the exact slip / relay / pipe relationship before coding. Make correct and incorrect states deterministic, visibly different, informative and reversible.
 - Show mechanism state in the CRT diagram and provide an equivalent written/visual clue. Actual sound playback remains optional; the sound-heard event is not proof of audible playback.
@@ -291,7 +305,7 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
 - Preserve game saves through state/schema migration. Add tests for correct, incorrect, repeated, reversed, reload, exit and resume paths.
 - Use existing object-use, action-performed and flag conditions before proposing new engine condition types.
 - Treat 5–10 minutes as the target for an unfamiliar-player session, not a mandatory or verified runtime. This target remains unmeasured until playtesting.
-- Only after the mechanism works, choose one source-verified archive relationship cluster for a second short trace. The Ueno Castle cluster in the supplied review is a candidate, not an approved factual link until source records are verified.
+- Memory Weave and the two Uno-Misaki connections are already implemented as the current archive-led trace. Validate this thread before choosing another cluster. The Ueno Castle cluster remains only a possible future candidate and is not an approved factual link.
 - Record visitor-path signals only from actual browser-local events. Receipts and machine signals must remain truthful, deterministic and revisitable.
 - Make the first investigation connect an actual archive record, an internal machine interaction, a discovered object, a typed relationship and a visitor-facing result.
 - Ensure the first ten to fifteen minutes are understandable without a lengthy tutorial. Provide clear affordances while leaving the machine's larger purpose open.
@@ -456,12 +470,12 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
 2. Reconcile the bible, artistic direction, machine-world model, integration contract and this roadmap around the unified experience.
    2a. Use `docs/design/JIHANKI_GAMEPLAY_DIRECTION.md` as the current gameplay decision record and `docs/implementation/FRONTEND_OWNERSHIP_MAP.md` as the front-end/CSS refactor contract.
 3. Complete the JH-UI-001 machine lifecycle, icon controls, CRT parity, module reuse and real-browser verification.
-4. Define a source-to-scene integration map for a small number of high-value archive clusters.
-5. Complete the first investigation using existing records and machine systems.
-6. Integrate personal path, receipts, game Pocket, archive Collection and notebook without data overlap.
-7. Complete one sound-led investigation and connect Sound Lab / Archive Listening to the same machine state.
-8. Expand scenes and authored content only after playtesting proves the core loop.
-9. Run integrated QA, document evidence and prepare a release candidate.
+4. Run uncoached playtests of the existing Three Marks and Memory Weave investigations; record comprehension and friction separately.
+5. Correct only demonstrated problems in source inspection, endpoint prerequisites, connection feedback, Notebook revisiting, and return navigation.
+6. Verify that visitor path, receipts, game Pocket, archive Collection and Notebook remain distinct and accurately described.
+7. Evaluate whether a sound-led investigation is justified by an actual archive relationship; keep sound optional and use the shared audio owner.
+8. Add further scenes or authored content only after the current loop is understood and accepted by players.
+9. Run integrated QA, document exact-head evidence and prepare an owner-reviewed release candidate.
 
 This sequence prioritizes coherence over feature count. The first successful release should be a small but convincing world in which archive and game are already inseparable.
 

@@ -1,3 +1,20 @@
+## Current implementation reconciliation — 3 December 2026
+
+> This snapshot supersedes older handoff passages below wherever they say only two CRT scenes exist, photo-02 is the only archive anchor, or the first archive-led connection thread remains unimplemented.
+
+- Reviewed branch HEAD: 3bf9d7203d68b009e094d5cab5f69e799808533d (game-design).
+- The active world has three in-CRT scenes: cabinet-forecourt, machine-interior / Return Channel, and memory-weave.
+- Three Marks is implemented as a fictional mechanism investigation.
+- Memory Weave is implemented as an archive-led Uno-Misaki investigation using photo-251, photo-206, daily-2026-07-25, sound-12 and tunnel.
+- Two authored connections exist: uno-misaki-two-views (documentary) and uno-misaki-field-to-work (interpretive). Their evidence caveats are binding.
+- The active engine gates confirmation on all canonical endpoint records being viewed; successful confirmation is idempotent, persists and creates a source-linked game Field Notebook entry. Focused tests cover prerequisites, persistence/export-import, provenance, repeated confirmation and old-save compatibility.
+- Exact-head QA workflow 47025417854 and Archive/Browser workflow 47025417915 passed; the latter includes desktop/mobile Chromium and archive/reference validation.
+- These automated results do not establish unfamiliar-player comprehension, physical-device ergonomics, actual screen-reader behaviour, or audible-playback acceptance.
+
+**Next project gate:** conduct an uncoached evaluation of Three Marks and Memory Weave, then correct only demonstrated friction. Follow docs/ARCHIVE_DRIVEN_GAMEPLAY_EXECUTION_PLAN.md and current owner-correction briefs. Do not add another archive cluster or room before this gate.
+
+**QA Engineer:** verify the full three-scene path and both archive connections; distinguish CI/browser evidence from player, physical-device, screen-reader and audible-output acceptance. The current green workflows are not sign-off for those gates.
+
 # QA Engineer — Current Handoff
 
 **Current status:** **READY WITH KNOWN LIMITATIONS** for a focused, uncoached player session. Exact-head automated regression, archive/integrity and desktop/mobile Chromium checks pass on `a73e51100bc29dc9e071e24ec30618351299b7f2`; 121/121 tests passed. The new Three Marks CYCLE sequence is browser-tested, including wrong-result recovery, Pocket reward and HOME/reload/re-entry. This is not player-experience acceptance or release sign-off. Physical device, screen reader, manual axe incomplete-check review, audible playback and unfamiliar-player acceptance remain pending.

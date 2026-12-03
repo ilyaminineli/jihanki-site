@@ -29,6 +29,8 @@ Before accepting work, each agent must read:
 - `docs/project/MACHINE_WORLD_MODEL.md`;
 - `docs/project/DEVELOPMENT_MILESTONES.md`;
 - `docs/project/EXPERIENCE_TERMINOLOGY.md`;
+- `docs/ARCHIVE_DRIVEN_GAMEPLAY_VISION.md` and `docs/ARCHIVE_DRIVEN_GAMEPLAY_EXECUTION_PLAN.md`;
+- `docs/design/JIHANKI_GAMEPLAY_DIRECTION.md` and `docs/FIGMA_GAMEPLAY_CONCEPT_NOTES.md`;
 - `docs/implementation/owner-correction-briefs/README.md` and every owner-correction brief relevant to the assigned scope;
 - its specific task brief and relevant current code.
 
@@ -79,7 +81,7 @@ Before editing, read `docs/README.md`, `docs/agents/WORK_BOARD.md`, `docs/agents
 
 ### B. Game designer / vertical-slice designer
 
-**Purpose:** Turn the Bible into a playable 5–10 minute Cabinet Forecourt design.
+**Purpose:** Evaluate and improve the implemented Cabinet Forecourt / Return Channel / Memory Weave slice; design the next smallest correction from player evidence.
 
 **Allowed work:** Design documents assigned by the lead; scene flow, interaction list, quest conditions, clue fairness, object affordances, rewards, return paths and playtest script.
 
@@ -89,13 +91,13 @@ Before editing, read `docs/README.md`, `docs/agents/WORK_BOARD.md`, `docs/agents
 
 - scene beat sheet;
 - interaction and state table;
-- one optional discovery chain with 2–3 conditions;
+- a no-spoiler playtest script covering Three Marks and the two source-qualified Memory Weave connections;
 - object lifecycle;
 - success/failure and recovery behaviour;
 - mobile and accessibility notes;
 - testable acceptance criteria.
 
-**Acceptance:** A new player can infer what to do from environmental cues and interface feedback; mystery does not conceal controls or arbitrary designer intent.
+**Acceptance:** An uncoached player can discover the current routes, explain the fictional mechanism separately from the documentary/interpretive archive connections, and understand what the Notebook preserves. Do not design another chain until this is evaluated.
 
 ### C. World / environment designer
 
@@ -156,7 +158,7 @@ Before editing, read `docs/README.md`, `docs/agents/WORK_BOARD.md`, `docs/agents
 
 ### F. Game systems engineer
 
-**Purpose:** Implement a modular game engine/logic layer that is mounted into the existing JIHANKI cabinet application after the lead has approved its interface. Isolation refers only to code responsibility, never to a separate player-facing game.
+**Purpose:** Maintain and extend the existing modular game engine already mounted in the JIHANKI cabinet; preserve the current scene, archive-connection and save contracts. Isolation refers only to code responsibility, never to a separate player-facing game.
 
 **Allowed work:** Only assigned modules and tests, such as a condition evaluator, scene graph, object lifecycle or versioned state helper.
 
@@ -194,7 +196,7 @@ Before editing, read `docs/README.md`, `docs/agents/WORK_BOARD.md`, `docs/agents
 
 ### H. QA / test engineer
 
-**Purpose:** Independently test the game slice and archive regression.
+**Purpose:** Independently test the three-scene integrated slice, the two archive connections, machine/archive regressions and owner acceptance gates.
 
 **Allowed work:** Test plans, fixtures, isolated test files and test scripts assigned by the lead.
 
@@ -209,7 +211,7 @@ Before editing, read `docs/README.md`, `docs/agents/WORK_BOARD.md`, `docs/agents
 - validation output;
 - accessibility and viewport findings.
 
-**Acceptance:** Tests include expected failure paths, local-storage recovery, keyboard/touch, reduced motion, mute and regression of existing archive functions.
+**Acceptance:** Tests include archive endpoint prerequisites, connection persistence/idempotency/provenance, save migration, return paths, local-storage recovery, keyboard/touch, reduced motion, mute and regression of existing archive functions; manual player and device acceptance are reported separately.
 
 ### I. Research / editorial collaborator
 

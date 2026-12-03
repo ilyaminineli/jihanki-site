@@ -1,3 +1,20 @@
+## Current implementation reconciliation — 3 December 2026
+
+> This snapshot supersedes older handoff passages below wherever they say only two CRT scenes exist, photo-02 is the only archive anchor, or the first archive-led connection thread remains unimplemented.
+
+- Reviewed branch HEAD: 3bf9d7203d68b009e094d5cab5f69e799808533d (game-design).
+- The active world has three in-CRT scenes: cabinet-forecourt, machine-interior / Return Channel, and memory-weave.
+- Three Marks is implemented as a fictional mechanism investigation.
+- Memory Weave is implemented as an archive-led Uno-Misaki investigation using photo-251, photo-206, daily-2026-07-25, sound-12 and tunnel.
+- Two authored connections exist: uno-misaki-two-views (documentary) and uno-misaki-field-to-work (interpretive). Their evidence caveats are binding.
+- The active engine gates confirmation on all canonical endpoint records being viewed; successful confirmation is idempotent, persists and creates a source-linked game Field Notebook entry. Focused tests cover prerequisites, persistence/export-import, provenance, repeated confirmation and old-save compatibility.
+- Exact-head QA workflow 47025417854 and Archive/Browser workflow 47025417915 passed; the latter includes desktop/mobile Chromium and archive/reference validation.
+- These automated results do not establish unfamiliar-player comprehension, physical-device ergonomics, actual screen-reader behaviour, or audible-playback acceptance.
+
+**Next project gate:** conduct an uncoached evaluation of Three Marks and Memory Weave, then correct only demonstrated friction. Follow docs/ARCHIVE_DRIVEN_GAMEPLAY_EXECUTION_PLAN.md and current owner-correction briefs. Do not add another archive cluster or room before this gate.
+
+**Game Designer:** prioritize clue fairness, player understanding of the separate fictional and archive-led strands, relationship labels/caveats, and the Notebook revisit value. No new quest or cluster before player evidence.
+
 ## 1.0 Final integration round — owner playtest preparation (2 December 2026)
 
 > **Current M2 implementation correction — 3 December 2026:** This status note supersedes the Three Marks, Return Channel control and source/test statements in the older handoff text below. Exact candidate: `a73e51100bc29dc9e071e24ec30618351299b7f2`. The current `quest-three-marks` keeps five readiness prerequisites (collect Carbon Slip; inspect relay plate; select LISTEN at return pipe; seat slip; cooling relay on at comparison), plus a separate solution condition `three-pulse-cycle-selected`. Return Channel button_6 is CYCLE, replacing the former `channel-wait` no-op. Cooling relay is power/vibration; CYCLE selects STEADY or THREE / REST. The fictional mechanism's STEADY result is a blurred band and no reward; THREE / REST produces three contacts and a release gap. The invented mechanism is explicitly fictional, not archive provenance or historical hardware fact.

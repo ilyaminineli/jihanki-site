@@ -1,251 +1,187 @@
 # JIHANKI — Archive-Driven Gameplay Execution Plan
 
-**Branch:** `game-design` (locked working branch)  
+**Status snapshot:** 3 December 2026  
+**Locked working branch:** game-design  
+**Snapshot HEAD:** 3bf9d7203d68b009e094d5cab5f69e799808533d  
+**Application:** the existing JIHANKI application in index.html only  
 **Vision:** [ARCHIVE_DRIVEN_GAMEPLAY_VISION.md](./ARCHIVE_DRIVEN_GAMEPLAY_VISION.md)  
-**Strategic audit:** [GAME_MECHANICS_RESCUE_STRATEGY.md](./GAME_MECHANICS_RESCUE_STRATEGY.md)  
-**Execution ledger:** [GAME_RESCUE_EXECUTION_ROADMAP.md](./GAME_RESCUE_EXECUTION_ROADMAP.md)  
-**Application:** Existing `index.html` cabinet only
+**Gameplay decisions:** [JIHANKI_GAMEPLAY_DIRECTION.md](./design/JIHANKI_GAMEPLAY_DIRECTION.md)  
+**Main roadmap:** [DEVELOPMENT_MILESTONES.md](./project/DEVELOPMENT_MILESTONES.md)  
+**Rescue evidence ledger:** [GAME_RESCUE_EXECUTION_ROADMAP.md](./GAME_RESCUE_EXECUTION_ROADMAP.md)
 
-> This is a milestone plan and implementation ledger, not a substitute for the gameplay vision. Update evidence and commit SHAs after each milestone. Do not merge to `main`.
+> This document is the current execution plan, not a speculative feature wishlist. Its baseline is the committed source at the snapshot SHA. Re-read the live game-design branch before every implementation round; a newer branch head supersedes this snapshot.
 
-## Objective
+## 1. Objective
 
-Replace shallow screen-unlock progression with archive-led memory archaeology. Every meaningful discovery must arise from a typed relationship between canonical records: photographs, locations, dates, recordings, documents, works, and people.
+Make JIHANKI a coherent archive-driven art game in which a visitor encounters actual records, inspects their source context, compares evidence, makes a qualified connection, and preserves a discovery that can be revisited.
 
-## Current baseline
+The discovery unit is the relationship, not the number of records opened, scenes visited, buttons pressed, or items collected.
 
-The active production path is the existing cabinet runtime:
+The game already has two complementary playable strands that must not be conflated:
 
-1. `index.html` loads the archive and relationship data.
-2. `js/game-conditions.js`, `js/game-state.js`, `js/game-save.js`, and `js/game-engine.js` provide the deterministic engine and persistence.
-3. `js/game/cabinet-host.mjs` mounts the game in the original CRT.
-4. `js/machine.js` owns machine mode, HOME, artifact viewing, and game dialogs.
-5. Canonical archive data is in `data/archive.js` and `data/documents.json`; curated edges are in `data/relationships/record-links.js`.
+1. **Three Marks / Return Channel** is an authored fictional mechanism puzzle. Its internal logic and objects are fictional. It must never be presented as a fact about a real vending machine or as archive evidence.
+2. **Memory Weave / Uno-Misaki** is an archive-led investigation built from canonical source records and curated, qualified relationships. Its records remain documentary material; the relationships carry explicit truth-layer labels and limits.
 
-Do not use the retired standalone game runtime as proof that the active host works.
+Do not restart either strand or create a parallel game. The next phase is to evaluate and improve the integrated experience that already exists.
 
-## Milestone sequence
+## 2. Verified implementation baseline
 
-### M0 — Protect the existing project
+At 3bf9d7203d68b009e094d5cab5f69e799808533d, the active source contains:
 
-**Goal:** Preserve the branch and the source archive.
-
-Tasks:
-- Work only on `game-design`.
-- Read the current branch head before every write batch.
-- Do not edit, merge, reset, or force-push `main`.
-- Keep canonical archive records and receipts independent from game save state.
-- Record the exact base SHA used for a batch.
-
-Acceptance:
-- All changes are committed to `game-design`.
-- No archive content or source media is overwritten by gameplay code.
-- The ordinary JIHANKI home experience still works.
-
-### M1 — Establish the archive graph as the gameplay substrate
-
-**Goal:** Make archive relationships queryable and typed.
-
-Tasks:
-- Treat `data/relationships/record-links.js` as the authoritative curated adjacency data.
-- Define the graph vocabulary: same visit, same location/different view, diary context, field recording, source work, collaborator, later return, separate account, uncertain association.
-- Preserve source record IDs on every connection and every notebook discovery.
-- Validate endpoint IDs against the canonical archive.
-- Preserve documentary / interpretive / uncertain / fictional distinctions.
-
-Acceptance:
-- No connection references a missing archive record.
-- Every authored connection names its relation and evidence endpoints.
-- Unknown or uncertain data is not silently upgraded to fact.
-
-### M2 — Engine support for evidence inspection and confirmed connections
-
-**Goal:** Model a connection as a persistent player action, not a Boolean screen unlock.
-
-Tasks:
-- Record canonical archive records viewed while the player browses from game mode.
-- Add a version-tolerant `confirmedArchiveConnectionIds` field to game state.
-- Add a deterministic engine action for confirming an authored connection.
-- Require every endpoint record to have been viewed first.
-- On confirmation, add a source-linked Field Notebook entry with the connection's explanation and its limits.
-- Keep old version-1 saves readable; missing connection arrays should default to empty.
-- Make repeated confirmation idempotent and prevent duplicate notebook rewards.
-
-Acceptance:
-- A connection cannot be confirmed before its evidence endpoints have been opened.
-- Correct confirmation persists after reload and save export/import.
-- Repeating a confirmed connection does not duplicate the note.
-- The game save never changes archive records, collection, credits, receipts, or machine transaction state.
-
-### M3 — First playable thread: Uno-Misaki Tunnel
-
-**Goal:** Prove the loop against real archive material.
-
-Sources:
-- `photo-251` — named tunnel portal.
-- `photo-206` — illuminated tunnel interior.
-- `daily-2026-07-25` — dated field diary.
-- `sound-12` — bicycle-bell recording.
-- `tunnel` — audiovisual work.
-
-Connections:
-1. Portal + interior = two views of the same named tunnel.
-2. Diary + sound recording + audiovisual work = a field visit connected to its recording and later creative treatment.
-
-Tasks:
-- Add a route from Cabinet Forecourt to an in-CRT Thread Table.
-- Open all five sources using the existing archive viewer.
-- Present two distinct connection actions with precise prerequisites.
-- Show the evidence status and confirmation state in the CRT.
-- Write discoveries into the Field Notebook with endpoint IDs and truth-layer labels.
-- Explain what the relationship establishes and what it does not establish.
-
-Acceptance:
-- The player can inspect all five records without any gameplay prerequisite.
-- Both connections are only confirmable after all endpoints have been viewed.
-- Each confirmation creates one durable source-linked discovery.
-- The player can return to the cabinet and resume the same state.
-- The interface does not create a separate game page or change original archive records.
-
-### M4 — Reusable connection browser
-
-**Goal:** Remove one-off quest logic from the long-term game.
-
-Tasks:
-- Build a reusable archive thread renderer from authored graph data.
-- Let players browse outgoing and incoming relationships from any viewed record.
-- Show connection type, evidence strength, provenance, and unresolved questions.
-- Use readable, responsive cards/list rows rather than a tiny network diagram alone.
-- Support multi-node relationships and distinguish reciprocal edges from one-way editorial links.
-
-Acceptance:
-- One implementation can render multiple threads without hardcoded scene IDs.
-- Relationship labels and endpoints are read from data.
-- Mobile, standard CRT, and wide CRT layouts remain legible.
-
-### M5 — Player-authored hypotheses and reversible linking
-
-**Goal:** Make comparison an actual player decision.
-
-Tasks:
-- Allow the player to select two or more viewed records and propose a relationship type.
-- Compare the proposal with curated relationships without pretending that every inference has one right answer.
-- Distinguish confirmed source-backed edges, player hypotheses, rejected/unsupported claims, and unresolved edges.
-- Let players revise or annotate their own hypotheses without rewriting archive metadata.
-- Record why a hypothesis was accepted, qualified, or left open.
-
-Acceptance:
-- Players can construct and revise their own evidence chains.
-- Personal hypotheses never appear as canonical archive facts.
-- There is no arbitrary penalty for an uncertain but clearly labelled interpretation.
-
-### M6 — Cross-domain threads
-
-**Goal:** Use the archive's full potential.
-
-Build investigations that intentionally cross:
-- photographs ↔ locations ↔ visit dates;
-- photographs ↔ diary passages ↔ documents;
-- field recordings ↔ visit context ↔ audiovisual works;
-- people ↔ credited roles ↔ collaborative works;
-- repeated locations ↔ separate dates ↔ changing views;
-- companion accounts ↔ shared places but distinct visits.
-
-Acceptance:
-- At least three distinct thread patterns exist.
-- Each thread uses real source material and contains a meaningful inference.
-- No thread requires players to grind through unrelated records.
-
-### M7 — Narrative and machine response
-
-**Goal:** Make the cabinet feel perceptive without turning it into an unreliable narrator.
-
-Tasks:
-- Add sparse machine responses triggered by meaningful connections, not every click.
-- Preserve a clear documentary/interpretive/fictional boundary.
-- Use recurring motifs, omissions, and contradictions as atmosphere only where source material supports them.
-- Allow a connection to change the player's understanding of an earlier record.
-- Avoid fake characters, invented diary extracts, or false attribution.
-
-Acceptance:
-- Every machine response is clearly authored fiction.
-- No machine response introduces a documentary claim.
-- The tone is restrained, strange, and consistent with JIHANKI's existing archive aesthetic.
-
-### M8 — UX, accessibility, and playtesting
-
-**Goal:** Make the new loop understandable and comfortable to use.
-
-Tasks:
-- Fix microscopic technical labels, durations, metadata, and tags.
-- Preserve standard/wide display preference across reloads.
-- Ensure visible focus, useful accessible names, keyboard traversal, and screen-reader status feedback.
-- Test at desktop, narrow desktop, and mobile viewport sizes.
-- Test reduced motion and muted audio. Sound must never be a required clue.
-- Run an unfamiliar-player test: observe where the player misunderstands the archive graph or cannot tell what an action will do.
-
-Acceptance:
-- No clipped or microscopic primary gameplay text.
-- Every interactive action is keyboard accessible.
-- The player understands why a connection is available and what changed after confirming it.
-- First-time players can complete the first thread without agent explanation.
-
-### M9 — Release gate
-
-**Goal:** Verify the exact branch head before treating the rescue as complete.
-
-Required checks:
-- `npm test` (or the repository's canonical test command).
-- `npm run validate:game` (or current canonical validation command).
-- active-host integration tests, not only legacy module tests.
-- save migration and export/import tests.
-- archive relationship integrity checks.
-- browser smoke test of the real `index.html` cabinet.
-- accessibility and responsive checks.
-- exact branch-head SHA recorded here and in the rescue roadmap.
-
-No merge or deployment is implied by passing this gate.
-
-## First implementation batch — M2 / M3
-
-The first batch should deliver:
-- `archiveConnections` as small authored definitions that reference canonical IDs and relationship kinds;
-- engine support for viewed records and confirmed connections;
-- backward-compatible save defaults;
-- an in-CRT Uno-Misaki Thread Table;
-- Field Notebook notes that describe what each connection means and what it does not prove;
-- tests for prerequisites, idempotency, persistence, and source ID preservation.
-
-This first batch is intentionally curated. It does **not** claim to be the final free-form graph builder. M4 and M5 generalise the graph browser and add player-authored hypotheses only after this core loop has been tested.
-
-## Progress ledger
-
-| Milestone | Status | Evidence |
+| Area | Current implementation | Evidence / boundary |
 | --- | --- | --- |
-| M0 — branch protection | Baseline inspected | Active branch: `game-design`; no writes to `main` |
-| M1 — archive graph | Baseline inspected | Existing curated edges include Uno-Misaki photo, diary, work, and recording links |
-| M2 — connection engine | In progress | Implement and test before marking complete |
-| M3 — Uno-Misaki thread | In progress | In-CRT first playable slice |
-| M4–M9 | Not started | Start only after prior acceptance gates pass |
+| Player-facing host | Existing JIHANKI cabinet in index.html; game renders inside the original CRT. The existing machine-owned artifact window is the expanded reading surface. | No standalone game page or replacement shell is approved. |
+| World scenes | cabinet-forecourt, machine-interior (Return Channel), and memory-weave. | Three authored in-CRT scene states, not separate applications. |
+| Fictional mechanism | quest-three-marks, Carbon Slip, Return-Channel Rubbing, cooling/power state, and STEADY / THREE-REST cycle selection. | Fictional game rules and objects; not canonical archive claims. |
+| Archive substrate | memory-weave references photo-251, photo-206, daily-2026-07-25, sound-12, and tunnel. | The scene opens canonical records through the existing archive viewer; it does not duplicate their media or source text. |
+| Curated relationships | uno-misaki-two-views (documentary) and uno-misaki-field-to-work (interpretive). | Each connection names its endpoints, relation, discovery text, truth layer, and explicit limit. |
+| Evidence gating | Every endpoint record must be viewed before its authored connection can be confirmed. | Engine action connectArchiveRecords rejects incomplete evidence with connection-evidence-not-reviewed. |
+| Discovery persistence | Confirmed IDs and source-linked connection-discovery Field Notebook entries persist through save/export/import. Repeated confirmation is idempotent. | tests/game-archive-connections.test.mjs covers endpoint gating, multi-record provenance, idempotency, persistence, and legacy version-1 save compatibility. |
+| Cabinet integration | Existing physical controls, HOME/BACK TO TRACE lifecycle, CRT host, and machine-owned dialog adapter remain the presentation boundary. | Do not replace the cabinet, add a second modal, or duplicate the physical control bank. |
 
-## Change log
+### Current archive connections and their limits
 
-- 2026-12-03 — Established archive-driven direction, the Uno-Misaki first thread, and milestone gates. Update this file after each verified implementation batch.
+**uno-misaki-two-views** links photo-251 and photo-206 as two photographs of the same named Uno-Misaki Tunnel during the same 25 July 2026 visit. It does not establish the exact order of capture or a frame-by-frame route through the tunnel.
 
+**uno-misaki-field-to-work** links daily-2026-07-25, sound-12, and tunnel as a dated field visit, a bicycle-bell recording, and a later audiovisual work. It does not prove that the bicycle bell is audible in the finished video.
 
-## Visual integration — preserve the original cabinet
+Do not weaken these caveats, change an interpretive connection to documentary, or infer a more specific relationship from shared geography alone.
 
-The Figma frames are concept references only. Their geometry, coordinate measurements, ticket artwork, fixed screen partitions, colours and speculative physical controls are not production requirements. See [FIGMA_GAMEPLAY_CONCEPT_NOTES.md](./FIGMA_GAMEPLAY_CONCEPT_NOTES.md) for the permitted gameplay ideas and explicit exclusions.
+### Exact-head automated evidence
 
-Production layout ownership stays with the original cabinet files:
+At the snapshot SHA:
 
-- `assets/jihanki_main.png` — cabinet artwork.
-- `css/machine-shell.css` — the original eight dark archive bays and physical cabinet controls.
-- `css/machine-screen.css` and `css/modular-style.css` — the original CRT frame and content scaling.
-- `css/game-action-buttons.css` — the separate round game-action hit areas.
-- `js/machine-layout.js` — responsive scaling of the existing 904 × 1656 cabinet canvas.
-- `index.html` — existing controls and archive navigation.
+- QA baseline workflow run 47025417854 completed successfully.
+- Archive validation workflow run 47025417915 completed successfully.
+- The archive validation run includes successful desktop and mobile Chromium QA and the archive/reference integrity job.
+- Browser screenshots and accessibility reports were uploaded as artifact jihanki-browser-qa-1754 (artifact ID 15681191389).
 
-Keep the eight rectangular category bays exactly as the original plain black slots with centred labels. Do not add ticket cards, B1–B8 badges, barcodes, mint outlines, mock contents, or alternate selector circles. Keep the eight round controls separate and reveal their game-action bank only during active gameplay. Keep the original CRT size and position; game content must adapt to it rather than resize the CRT to a concept-board measurement.
+These results establish committed-source and automated-browser checks at the snapshot SHA. They do **not** establish unfamiliar-player comprehension, physical-device ergonomics, actual assistive-technology acceptance, or audible playback behaviour.
 
-COIN, HOME and MEMORY / PICK UP keep their current behaviour. Do not add speculative refund, archive-access, physical-audio, lever, service-lock or other controls from the Figma frames. If a concept conflicts with the established cabinet, discard the concept rather than modifying the cabinet.
+## 3. Experience and interaction model
+
+The shared loop is:
+
+**Orient → Encounter → Inspect / Listen → Compare → Connect or leave unresolved → Preserve → Revisit.**
+
+The machine-operation loop may add a physical action where the archive or fictional mechanism gives that action a reason:
+
+**Select → Observe → Connect → Operate → Compare → Preserve → Revisit.**
+
+Rules:
+
+- Open the canonical record, not a paraphrased substitute.
+- Show the source relationship and each endpoint's contribution.
+- Preserve distinctions between documentary, recollection, interpretive, uncertain, and fictional material.
+- A confirmed curated relationship is a player action acknowledging an authored, sourced interpretation; it is not permission to invent a new historical fact.
+- Unconfirmed and unresolved relationships remain visible as unresolved where useful; browsing a record is never locked behind a quest.
+- A Field Notebook discovery identifies its canonical source IDs and truth layer.
+- The machine's fictional voice may frame a discovery, but may not add documentary claims.
+- No XP, streaks, arbitrary waiting, artificial scarcity, compulsory collection, or completion percentage.
+- Sound is optional enrichment. No essential clue may depend on audible playback.
+- The CRT stays concise. Use the existing machine-owned artifact window for longer source reading, comparison, and notebook content.
+
+## 4. Execution milestones
+
+These AD milestones are the archive-game workstream and cross-reference the project's M0-M9 milestones. They do not replace the main roadmap.
+
+| ID | Focus | Current status | Next gate |
+| --- | --- | --- | --- |
+| AD0 | Branch, architecture, source integrity, and baseline | VERIFIED at snapshot HEAD | Re-read live branch and owner-correction briefs before each new batch. |
+| AD1 | Three Marks causal mechanism | IMPLEMENTED; READY FOR UNCOACHED PLAYER VERIFICATION | Observe whether a first-time player understands independent power and cycle controls, predicts the result, and recovers from STEADY without coaching. |
+| AD2 | Typed archive relationship contract | IMPLEMENTED; AUTOMATED VALIDATION PASS | Preserve stable canonical IDs, unique endpoints, relation labels, truth layers, and source caveats. Expand only when the source proves the connection. |
+| AD3 | Memory Weave / Uno-Misaki thread | IMPLEMENTED; READY FOR PLAYER-EXPERIENCE VERIFICATION | Test discovery, source viewing, connection prerequisites, Notebook result, and return navigation as one uninterrupted experience. |
+| AD4 | Integrated first-time-player evaluation | NOT STARTED; REQUIRED NEXT | Run an uncoached session covering both Three Marks and Memory Weave. Record actions, questions, misunderstandings, and the player's explanation verbatim. |
+| AD5 | Consequence, persistence, and revisiting | PARTIALLY IMPLEMENTED; NEEDS EXPERIENCE REVIEW | Verify that the Notebook entry is understandable and useful on return, not merely a completion token. Improve only the specific friction observed. |
+| AD6 | Accessibility and cabinet acceptance | AUTOMATED CHECKS PASS; MANUAL ACCEPTANCE OPEN | Verify real desktop/mobile interaction, physical controls where available, keyboard/focus, assistive technology, text scaling, mute, and return behaviour. |
+| AD7 | Further archive clusters or player-authored hypotheses | DEFERRED | Do not build a free-form graph editor or add another cluster until the current two investigations pass player testing and source review. |
+| AD8 | Release gate | NOT STARTED | Exact-head tests, source/archive integrity, responsive/accessible browser evidence, owner acceptance, and resolved blockers. |
+
+### Crosswalk to the main Development Milestones
+
+- **Main M0–M2:** preserve branch, unify product/creative rules, and keep the cabinet/CRT/dialog integration stable.
+- **Main M3:** archive identity, place/date/relationship navigation. Memory Weave is an implemented vertical slice of this milestone, not an unstarted concept.
+- **Main M4:** visitor path, game Pocket, archive Collection, receipts, and Notebook remain distinct. The connection discovery is source-linked in the game Field Notebook; full visitor-history integration remains a separate acceptance concern.
+- **Main M5:** Three Marks and Memory Weave are the current two investigations. Improve their clarity and consequences before adding spaces.
+- **Main M6:** sound remains part of the shared JIHANKI audio owner; design a new sound-led investigation only after the current experience is validated.
+- **Main M8–M9:** independent playtesting, integrated QA, and release acceptance remain open.
+
+## 5. Next implementation round — do not add content first
+
+### P0 — Validate the existing player journey
+
+Use the actual current route:
+
+1. Load the normal JIHANKI home.
+2. Open PHOTO and inspect canonical record photo-02.
+3. Choose FOLLOW RETURN TRACE to enter or resume Cabinet Forecourt.
+4. Inspect the Forecourt and enter the Return Channel / Three Marks investigation.
+5. Return to Forecourt and enter THREADS / Memory Weave.
+6. Open the five canonical Uno-Misaki records using the current cabinet action bank and existing archive viewer.
+7. Try each connection before all endpoints are viewed; confirm the interface explains the missing evidence.
+8. Open all required endpoints and confirm each connection.
+9. Open the Field Notebook and inspect the resulting source IDs, truth layers, explanation, and caveat.
+10. Leave through HOME, return through the normal machine navigation, and verify that progress and context are preserved.
+
+Do not coach the participant. Ask them to explain, in their own words, what they think each connection establishes and what it does not establish. Record where they hesitate, where they misread a label, and whether the machine's feedback makes the next action understandable.
+
+### P0 — Fix only evidenced friction
+
+Prioritize:
+- unclear entry or return path;
+- missing indication that a source record has been opened;
+- unclear reason a connection is unavailable or ready;
+- unclear distinction between the documentary connection and interpretive connection;
+- unreadable CRT labels or dense source metadata;
+- Notebook content that is difficult to revisit or interpret;
+- loss of scene, focus, or save context when the archive viewer or machine window closes.
+
+Do not redesign the cabinet or add a new control bank to solve an in-CRT content problem.
+
+### P1 — Strengthen revisiting
+
+After observation, improve the path between a saved Notebook discovery and its original canonical records. A discovery should let the visitor reopen its evidence endpoints and re-read the relationship's limits. Do not add scores, rarity, streaks, or a forced reward economy.
+
+### Deferred work
+
+A free-form hypothesis system, user-created graph edges, another archive investigation, extra machine-world rooms, additional collectible categories, and a new sound-led puzzle are deferred until the existing vertical slice has been tested.
+
+## 6. Agent responsibilities for the next round
+
+- **Game Designer:** own the playtest questions, clue fairness, relationship explanation, uncertainty, and design correction proposals. Do not create new quests before the current thread is evaluated.
+- **Systems Engineer:** preserve deterministic evidence gating, idempotency, save migration, source provenance, and data validation. Fix only defects demonstrated by tests or playtest.
+- **Web Developer:** preserve the original shell, CRT and machine-owned dialog lifecycle. Make the current record/thread/notebook route legible and recoverable without copying Figma geometry.
+- **QA Engineer:** verify exact branch-head regressions, the full record-to-connection-to-Notebook route, export/import, HOME/BACK TO TRACE, keyboard/focus, narrow viewport, and desktop/mobile browser acceptance. Distinguish automated checks from owner/manual acceptance.
+- **Sound Designer:** audit only current shared audio behaviour relevant to this slice. Do not introduce essential sound clues or a parallel audio system.
+- **Integration Coordinator:** reconcile the Work Board, Feature Registry, task ownership, cross-role handoffs, exact SHAs, and open owner-correction items. Do not let specialists concurrently edit coordinator-owned registries.
+
+## 7. Non-negotiable implementation rules
+
+- Work exclusively on the existing locked game-design branch. Never write to main, create a feature branch, force-push, reset, or rewrite shared history.
+- Re-fetch the branch head before a write batch and use a non-force, expected-SHA update.
+- The existing JIHANKI cabinet in index.html is the only player-facing application.
+- The eight archive selectors retain VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF. The round game-action bank remains separate.
+- COIN, HOME, and MEMORY / PICK UP retain their existing machine ownership and behaviour. HOME exits to normal JIHANKI home without deleting game progress; BACK TO TRACE is the in-context game return.
+- The existing #artifact machine window is the approved expanded reading/interaction surface. Do not create another modal or a second page.
+- Canonical records remain in data/archive.js and source documents remain in data/documents.json. Game-world content references stable canonical IDs; it does not clone source records.
+- Confirmed connection IDs and game Notebook entries are game-save data, not archive record mutations.
+- Read docs/implementation/owner-correction-briefs/README.md and every relevant owner brief before each task. JH-UI-001 remains the governing machine/CRT/control acceptance reference; do not mark an item solved from documentation or CI alone.
+- Treat Figma as a concept reference. Never copy its cabinet coordinates, CRT partitions, mock slots, colours, ticket artwork, or proposed Refund/Archive/lever/service-lock controls.
+
+## 8. Evidence and status discipline
+
+A feature can be designed, implemented, integrated, discoverable, automated-tested, browser-tested, owner-accepted, or playtested. Those are separate states. Do not collapse them into “done”.
+
+Record:
+- exact branch and base/resulting SHAs;
+- changed paths and feature/task IDs;
+- automated tests and workflow run IDs;
+- browser viewport/device, screenshots and accessibility artifacts;
+- whether the source was inspected by a player;
+- unresolved physical-device, screen-reader, audible-playback, and owner-acceptance limitations.
+
+No local working-tree cleanliness claim is allowed when only the remote repository was inspected.
+
+## 9. Change log
+
+- 2026-12-03 — Reconciled the archive-driven plan with the live Memory Weave implementation, connection engine, save state, tests, and exact-head CI at 3bf9d7203d68b009e094d5cab5f69e799808533d. Supersedes the earlier M2/M3 “first implementation batch” and “thread not started” statements.

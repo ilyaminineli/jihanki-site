@@ -67,6 +67,25 @@ Track each correction item in its original brief; do not create a duplicate issu
 - Partial work remains `IN_PROGRESS`; an unresolved dependency is `BLOCKED`. `DEFERRED` is not `SOLVED`.
 - Mark the overall brief `SOLVED` only when every required correction item is solved and its acceptance evidence is recorded. Do not mark it solved merely to close a task.
 
+## Current implementation and next workstream — 3 December 2026
+
+The live implementation is beyond the older two-scene prototype description. The reviewed snapshot (3bf9d7203d68b009e094d5cab5f69e799808533d) contains Cabinet Forecourt, Return Channel, and Memory Weave inside the original JIHANKI CRT.
+
+- Three Marks is already implemented as a fictional causal mechanism with separate power/vibration and STEADY versus THREE / REST cycle logic.
+- Memory Weave is already implemented as an archive-led investigation using photo-251, photo-206, daily-2026-07-25, sound-12, and tunnel.
+- Its two authored connections are uno-misaki-two-views (documentary) and uno-misaki-field-to-work (interpretive). Preserve their caveats.
+- The active engine requires every endpoint record to be viewed before confirmation; confirmation is idempotent, persists in game save and creates a source-linked game Field Notebook entry. Focused tests cover prerequisites, provenance, save/import, repeated confirmation and older save compatibility.
+- The original JIHANKI application in index.html remains the only player-facing host. The existing CRT and machine-owned #artifact window are the approved content surfaces.
+- At this snapshot, QA run 47025417854 and Archive/Browser run 47025417915 passed. The archive run includes desktop/mobile Chromium and archive/reference checks. These results do not replace unfamiliar-player, physical-device, screen-reader or audible-playback acceptance.
+
+**The next phase is validation, not reimplementation.** Evaluate both investigations with an uncoached player and fix only evidenced friction. Do not rebuild the engine or connection graph, add another archive cluster, invent a free-form hypothesis editor, or add rooms before this evaluation.
+
+Read docs/ARCHIVE_DRIVEN_GAMEPLAY_EXECUTION_PLAN.md, docs/ARCHIVE_DRIVEN_GAMEPLAY_VISION.md, docs/design/JIHANKI_GAMEPLAY_DIRECTION.md, docs/project/DEVELOPMENT_MILESTONES.md, docs/FIGMA_GAMEPLAY_CONCEPT_NOTES.md, the Machine Integration Contract and relevant owner-correction briefs before assigning work. Re-fetch the live branch head before editing.
+
+Figma is conceptual only: do not copy coordinates, CRT partitions, slot cards, sample labels, colours, mock artwork, or proposed Refund/Archive/lever/service-lock controls. Preserve the original cabinet geometry and minimal presentation.
+
+**Lead agent:** own the uncoached evaluation plan and bounded correction scope. Do not authorize new features unless the owner explicitly changes the feature freeze or player evidence makes the need clear.
+
 ## 2. Read the authoritative sources
 
 Read these documents in full before implementation:

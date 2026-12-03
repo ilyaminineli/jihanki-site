@@ -1,6 +1,6 @@
 # JIHANKI — Archive-Driven Gameplay Vision
 
-**Status:** Active gameplay direction  
+**Status:** Active gameplay direction; implemented baseline reconciled 3 December 2026  
 **Branch:** `game-design`  
 **Application constraint:** All play remains inside the existing JIHANKI cabinet and CRT. This is not a separate game page.
 
@@ -160,6 +160,16 @@ The target is a non-linear **memory archaeology game** inside JIHANKI.
 Players should gradually learn the grammar of the archive: a date can connect several media; a place can recur in photographs, diaries, and field recordings; a sound can lead to the person who made it and to a later work; a relationship can distinguish shared authorship from a separate account; an uncertain location can remain unresolved without being treated as a failure.
 
 The game should reward careful reading, comparison, and reinterpretation. It should make the archive feel larger and more alive with every meaningful connection, while preserving the original archive's integrity.
+
+## 11. Current implementation reference — 3 December 2026
+
+The source now contains three in-CRT scene states: Cabinet Forecourt, Return Channel, and Memory Weave. The first two support the fictional Three Marks mechanism; Memory Weave is the archive-led Uno-Misaki investigation described in section 5.
+
+The two curated connections are implemented in data/game/world.json and confirmed through the active engine. Their canonical endpoints must be opened first. A successful confirmation records the connection ID and creates one game Field Notebook entry containing the endpoint record IDs, truth-layer label, explanation, and stated limits. This is a visitor-local game discovery, not a mutation of the canonical archive.
+
+The current implementation is not a free-form graph editor. Players confirm two authored, evidence-qualified relationships. Player-authored hypotheses, additional archive clusters, and any wider relationship-construction system remain future proposals and must be justified by playtesting rather than assumed from this vision.
+
+The current next gate is an uncoached player evaluation of both Three Marks and Memory Weave, followed by targeted correction of demonstrated friction. The current exact-head automated/browser verification is recorded in ARCHIVE_DRIVEN_GAMEPLAY_EXECUTION_PLAN.md; it does not replace owner or unfamiliar-player acceptance.
 
 ## 10. Definition of a successful slice
 

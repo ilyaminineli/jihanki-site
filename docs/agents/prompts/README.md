@@ -28,6 +28,12 @@ Track each correction item in its original brief; do not create a duplicate issu
 - Partial work remains `IN_PROGRESS`; an unresolved dependency is `BLOCKED`. `DEFERRED` is not `SOLVED`.
 - Mark the overall brief `SOLVED` only when every required correction item is solved and its acceptance evidence is recorded. Do not mark it solved merely to close a task.
 
+## Current implementation baseline — 3 December 2026
+
+The prompt files below are reusable role instructions, not a substitute for checking the live repository. The current branch contains three in-CRT scenes and two distinct investigations: fictional Three Marks and archive-led Memory Weave. The Uno-Misaki source browsing, endpoint-gated connection confirmation, source-linked Field Notebook persistence and focused automated tests are already implemented. Do not issue tasks to build them again.
+
+Before assigning a new task, use docs/ARCHIVE_DRIVEN_GAMEPLAY_EXECUTION_PLAN.md to identify the open player-evaluation and acceptance gates. The immediate next work is an uncoached evaluation and targeted correction, not additional rooms or a generic free-form hypothesis system. The exact-head automated evidence and its limitations are recorded in that plan.
+
 ## Recommended sequence
 
 1. **Before parallel work:** the project owner or lead prepares a task brief using [the task brief template](../templates/AGENT_TASK_BRIEF_TEMPLATE.md), creates task rows in [the Work Board](../WORK_BOARD.md), and confirms Feature IDs in [the Feature Registry](../FEATURE_REGISTRY.md).

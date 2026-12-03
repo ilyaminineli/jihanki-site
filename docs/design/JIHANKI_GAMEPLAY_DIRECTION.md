@@ -6,9 +6,9 @@
 
 ## 1. Decision
 
-Do not expand the game with more rooms, quests, lore, collectible categories or interface systems yet. Rework the current Cabinet Forecourt / Return Channel vertical slice first.
+Do not expand the game with more rooms, quests, lore, collectible categories or interface systems yet. The current playable slice now includes Cabinet Forecourt, Return Channel and Memory Weave. Three Marks has been revised into a causal fictional mechanism, and the Uno-Misaki archive relationship thread is implemented. The immediate task is to evaluate these existing loops together, not to restart them or design a third investigation.
 
-The current implementation has a suitable in-cabinet host and a workable data-driven engine. Its playable structure is still too thin: the central Three Marks investigation can be completed by recording three interactions without requiring the paper slip to be seated or the cooling relay to be operated. The player is shown possible operations, but those operations do not yet produce enough consequential feedback.
+The current baseline includes source inspection, typed archive connections, endpoint prerequisites, source-linked Notebook discoveries, a separate fictional mechanism, persistent game state and the existing cabinet host. The remaining uncertainty is experiential: whether a new visitor discovers the relevant actions, understands each relationship and its limits, and finds the machine's responses meaningful without coaching.
 
 The intended identity is **JIHANKI as a memory instrument**. The archive is the material, the cabinet is the instrument, the player operates it, and the machine reveals relationships between fragments through changed states, traces, receipts and returns.
 
@@ -104,9 +104,12 @@ Pocket objects should be individually examinable. The detail view should identif
 
 ## 7. Archive-led follow-up
 
-After the first mechanism slice works, create one short trace from an existing typed archive relationship cluster. Candidate material in the supplied review includes the Ueno Castle road-trip chapter and the “Night Approach” / “Illuminated Keep” photographs, plus the associated account/context.
+The Uno-Misaki Memory Weave thread is now the implemented archive-led follow-up. It uses five canonical endpoints and two curated connections:
 
-That cluster is a candidate, not an approved factual relationship for new gameplay until the linked source records and provenance are checked. Use the existing relationship, map, chronology, record-viewer and listening systems. Do not duplicate records or create a parallel relationship graph.
+- uno-misaki-two-views — photo-251 + photo-206; documentary same-named tunnel / same visit, without claiming capture order or exact route.
+- uno-misaki-field-to-work — daily-2026-07-25 + sound-12 + tunnel; interpretive visit/recording/work relationship, without claiming that the bicycle bell is audible in the finished video.
+
+The active engine gates each connection on all required records being viewed, then writes a source-linked game Field Notebook entry. This is the current implementation, not a proposal. The Ueno Castle cluster remains a possible future candidate only; do not implement it until its source records and typed provenance have been rechecked and the current Memory Weave experience has been playtested.
 
 The archive should cause the next action to exist. If a mechanic could be moved unchanged into an unrelated fantasy game, it is probably not distinctive enough for JIHANKI.
 
@@ -131,7 +134,7 @@ Do not build:
 
 The next work should make the existing small world consequential before making it larger.
 
-## 10. Current implementation status — 2 December 2026
+## 10. Current implementation status — 3 December 2026
 
 The following code slices are now present on `game-design`:
 
@@ -142,7 +145,13 @@ The following code slices are now present on `game-design`:
 - The responsive artboard scaler has been extracted from `machine.js`; game dialog content has a distinct stylesheet owner.
 - Three Marks now requires pickup, relay inspection, reading the pipe pattern, seating the slip and the cooling relay being active at comparison time. The live engine rechecks that relay state, and the CRT shows a text-first mechanism readout plus missing-step guidance.
 
-**Verification boundary:** code and test changes are committed, but a fresh GitHub Actions run and real browser/physical-device QA have not yet reported against the current branch HEAD. Do not mark visual, assistive-technology or unfamiliar-player acceptance as passed until that evidence exists. The round-button grammar remains a preferred design proposal pending real cabinet testing. The remaining `machine.js` extraction stages are documented but not yet performed.
+- The active world contains three scenes: cabinet-forecourt, machine-interior / Return Channel, and memory-weave.
+- The Memory Weave scene includes all five Uno-Misaki source records and the two curated connections above.
+- The engine implements connectArchiveRecords with endpoint-view prerequisites, idempotent confirmation, confirmedArchiveConnectionIds, and source-linked connection-discovery Notebook entries. Older version-1 saves receive an empty connection list when the field is absent.
+- tests/game-archive-connections.test.mjs covers endpoint gating, persistence/export-import, idempotency, source provenance, truth layers, caveats, and old-save compatibility.
+- Exact-head QA run 47025417854 and Archive/Browser run 47025417915 passed on 3bf9d7203d68b009e094d5cab5f69e799808533d, including desktop/mobile Chromium and archive/reference integrity.
+
+**Verification boundary:** automated checks are green, but they do not replace an uncoached playtest, physical-device ergonomics, actual screen-reader testing, or audible-output checks. Do not mark those acceptance gates passed without their own evidence.
 
 ## 11. Acceptance and risks
 
@@ -177,12 +186,12 @@ Quest completion alone is not success. The visitor should feel that they discove
 
 ## 12. Implementation order
 
-1. Finish the Pocket/dialog and front-end ownership improvements already started.
-2. Rework Three Marks as a causal mechanism interaction; add focused engine/state tests.
-3. Decide and physically test the stable round-button grammar.
-4. Complete the unfamiliar-player playtest and prioritise what is actually confusing or inert.
-5. Build one archive-led trace from verified existing relationships.
-6. Improve revisitable visitor path and small machine signals only where actual local events support them.
-7. Complete owner-correction, accessibility, responsive, audio, save and archive-integrity gates on one exact commit.
+1. Run an uncoached, non-spoiler evaluation of Three Marks and Memory Weave using the current owner playtest guide; do not coach or narrate solutions.
+2. Record whether players discover the THREADS entry, inspect each source, understand the two relationship types, and explain the truth-layer/caveat correctly.
+3. Verify the full source-to-connection-to-Notebook-to-revisit flow, including reload, HOME, BACK TO TRACE, and archive viewer return.
+4. Fix only the evidenced problems in the existing CRT and machine-owned artifact window; preserve the original cabinet's restrained, minimal treatment.
+5. Recheck the physical round-button grammar and accessibility on intended devices; automated Chromium success is not physical acceptance.
+6. Revisit Pocket/Notebook consequences only where playtest evidence shows a discovery is not meaningful or retrievable.
+7. Reassess further archive threads or sound-led mechanics only after these gates pass; then complete owner-correction, responsive, audio, save and archive-integrity verification.
 
 **Final design test:** could this interaction only exist in JIHANKI because it emerges from this archive, this cabinet and its specific ways of storing and returning memory?
