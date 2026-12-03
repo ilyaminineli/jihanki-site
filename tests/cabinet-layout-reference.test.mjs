@@ -49,8 +49,8 @@ test("the Figma CRT bounds and safe content geometry are the active machine mapp
   const content = cssRule(mapping, "#screen-content");
   near(px(content, "left"), 22, 0.01, "CRT safe inset left");
   near(px(content, "top"), 20, 0.01, "CRT safe inset top");
-  const tokens = mapping.match(/--jhk-crt-content-width:\\s*([0-9.]+)px/)?.[1];
-  const height = mapping.match(/--jhk-crt-content-height:\\s*([0-9.]+)px/)?.[1];
+  const tokens = mapping.match(/--jhk-crt-content-width:\s*([0-9.]+)px/)?.[1];
+  const height = mapping.match(/--jhk-crt-content-height:\s*([0-9.]+)px/)?.[1];
   near(Number(tokens), 201.96, 0.01, "unscaled CRT content width");
   near(Number(height), 137.91, 0.01, "unscaled CRT content height");
   assert.match(mapping, /calc\(44px \/ var\(--jhk-crt-scale-y\)\)/);
