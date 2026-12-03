@@ -848,21 +848,26 @@ async function runViewport(browser, spec) {
   });
 
   const inspectMemoryWeaveNotebook = async (label) => {
-    await activate(page.locator("#text"));
+    // The game's own NOTEBOOK round control keeps the machine in game mode,
+    // allowing the history panel to use the machine-owned #artifact dialog.
+    await activate(page.locator("#game-action-8"));
     await page.waitForFunction(
-      () => {
-        const category =
-          window.JIHANKI_MACHINE?.getState?.().activeCategory || "";
-        return category === "notes" || category === "text-index";
-      },
+      () =>
+        /CABINET FORECOURT/i.test(
+          document.getElementById("screen-content")?.innerText || "",
+        ),
       null,
       { timeout: 10000 },
     );
-    const notebookNavigation = page.locator(
-      "#screen-content [data-open-game-notebook]",
-    );
-    await notebookNavigation.waitFor({ state: "visible", timeout: 10000 });
-    await activate(notebookNavigation);
+    const notebookActionName = await page
+      .locator("#game-action-8")
+      .getAttribute("aria-label");
+    if (!/Open the game Field Notebook/i.test(notebookActionName || ""))
+      fail(
+        spec.name +
+          ": Forecourt action 8 does not expose the Field Notebook panel.",
+      );
+    await activate(page.locator("#game-action-8"));
     await page.waitForFunction(
       () =>
         /FIELD NOTEBOOK/i.test(
@@ -871,7 +876,9 @@ async function runViewport(browser, spec) {
       null,
       { timeout: 10000 },
     );
-    const notebookText = await page.locator("#screen-content").innerText();
+    const notebookText = await page
+      .locator("#screen-content")
+      .innerText();
     if (!/2 ENTRIES/i.test(notebookText))
       fail(
         spec.name +
@@ -887,6 +894,17 @@ async function runViewport(browser, spec) {
       page,
       spec.name + " Memory Weave Field Notebook " + label,
     );
+    await page.screenshot({
+      path: resolve(
+        outputDir,
+        spec.name +
+          "-game-memory-weave-notebook-" +
+          label.toLowerCase().replace(/[^a-z0-9]+/g, "-") +
+          ".png",
+      ),
+      fullPage: true,
+      animations: "disabled",
+    });
     const historyOpener = page.locator(
       '#screen-content [data-game-dialog="notebook-history"]',
     );
@@ -929,7 +947,7 @@ async function runViewport(browser, spec) {
       path: resolve(
         outputDir,
         spec.name +
-          "-game-memory-weave-notebook-" +
+          "-game-memory-weave-notebook-history-" +
           label.toLowerCase().replace(/[^a-z0-9]+/g, "-") +
           ".png",
       ),
@@ -956,16 +974,12 @@ async function runViewport(browser, spec) {
     await activate(
       page.locator("#screen-content [data-game-notebook-return]"),
     );
-    await page
-      .locator("#screen-content [data-back-to-trace]")
-      .waitFor({ state: "visible", timeout: 10000 });
-    await activate(page.locator("#screen-content [data-back-to-trace]"));
-    await page.locator("#screen-content .crt-game-memory-weave").waitFor({
+    await page.locator("#screen-content .crt-game-scene").waitFor({
       state: "visible",
       timeout: 10000,
     });
     memoryWeaveActionCoverage.push(
-      "FIELD NOTEBOOK / " + label + " / caveats / BACK TO TRACE",
+      "FIELD NOTEBOOK / " + label + " / machine dialog / provenance caveats",
     );
     return {
       notebookMetrics,
@@ -980,6 +994,13 @@ async function runViewport(browser, spec) {
   const memoryWeaveNotebookAxe = memoryWeaveNotebook.notebookAxe;
   const memoryWeaveNotebookDialogAxe =
     memoryWeaveNotebook.notebookDialogAxe;
+
+  // Re-enter Memory Weave before the HOME/reload test.
+  await activate(page.locator("#game-action-5"));
+  await page.locator("#screen-content .crt-game-memory-weave").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
 
   // Physical HOME exits to normal machine home without deleting the saved trace.
   await activate(page.locator("#home-button"));
@@ -1079,30 +1100,7 @@ async function runViewport(browser, spec) {
   const memoryWeaveNotebookAfterReload =
     await inspectMemoryWeaveNotebook("after reload");
 
-  const memoryReturnName = await page
-    .locator("#game-action-8")
-    .getAttribute("aria-label");
-  if (!/return to Cabinet Forecourt/i.test(memoryReturnName || ""))
-    fail(
-      spec.name +
-        ": Memory Weave RETURN action does not expose its destination.",
-    );
-  await activate(page.locator("#game-action-8"));
-  await page.locator("#screen-content .crt-game-scene").waitFor({
-    state: "visible",
-    timeout: 10000,
-  });
-  if (
-    !/CABINET FORECOURT/i.test(
-      await page.locator("#screen-content").innerText(),
-    )
-  )
-    fail(
-      spec.name +
-        ": Memory Weave RETURN did not restore Cabinet Forecourt.",
-    );
-  memoryWeaveActionCoverage.push("RETURN / Cabinet Forecourt");
-
+  // The notebook helper returns to Forecourt; continue with its scene actions.
   await activate(page.locator("#game-action-3"));
   await page.waitForFunction(
     () =>
