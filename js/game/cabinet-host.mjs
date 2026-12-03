@@ -612,7 +612,7 @@ function renderNotebookHistoryDialog() {
     ? entries.map((entry) => renderNotebookEntry(entry, false)).join("")
     : '<li class="crt-game-empty-item">NO ENTRIES YET.</li>';
   return (
-    '<section class="game-dialog-panel"><p>This notebook keeps discoveries from the game and notes you add. These entries stay in your game save; they are not added to the archive.</p>' +
+    '<section class="game-dialog-panel"><p>This notebook stores discoveries from the game and notes you add here. It does not change archive records or receipts. These entries stay in your game save and are never uploaded or added to canonical Notes.</p>' +
     '<ul class="crt-game-list">' +
     list +
     "</ul></section>"
