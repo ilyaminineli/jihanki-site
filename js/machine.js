@@ -9,6 +9,8 @@
   const artifactWindow = artifact?.querySelector(".artifact-window");
   const creditDisplay = document.getElementById("credit-display");
   const announcer = document.getElementById("machine-announcer");
+  const productSelectorBank = document.getElementById("product-selectors");
+  const coinButton = document.getElementById("coin-button");
   const esc = (value) => window.JIHANKI_MARKDOWN.escape(value);
   const allItems = () => window.JIHANKI_ARCHIVE || [];
   const byId = (id) => {
@@ -34,6 +36,52 @@
   let controlSequence = [];
   let currentView = interactionState.view;
   let activeArtifact = null;
+
+  function syncArchiveSelectorState() {
+    const inGameMode = currentView === "game";
+    if (productSelectorBank) {
+      productSelectorBank.hidden = inGameMode;
+      productSelectorBank.setAttribute("aria-hidden", String(inGameMode));
+    }
+    const selectors = productSelectorBank?.querySelectorAll(".product") || [];
+    selectors.forEach((button) => {
+      const rawCategory = String(button.dataset.category || "");
+      const category = rawCategory === "text-index" ? "notes" : rawCategory;
+      let records = [];
+      try {
+        records = window.JIHANKI_CATEGORIES?.items?.(category) || [];
+      } catch (_) {
+        records = [];
+      }
+      const count = Array.isArray(records) ? records.length : 0;
+      const unavailable = count === 0;
+      const selected = activeCategory === category;
+      button.disabled = inGameMode || unavailable;
+      button.setAttribute("aria-pressed", String(selected));
+      button.setAttribute(
+        "aria-label",
+        unavailable
+          ? "Archive category unavailable: " + (button.dataset.category || "unknown") + " has no records"
+          : "Browse " + (button.dataset.category || "archive") + " archive, " + count + " records",
+      );
+      button.title = unavailable
+        ? "UNAVAILABLE / NO RECORDS"
+        : count + " records / SELECT SLOT " + (button.dataset.slotKey || "");
+      const bay = document.querySelector(
+        '[data-memory-bay="' + rawCategory + '"]',
+      );
+      if (!bay) return;
+      bay.classList.toggle("is-unavailable", unavailable);
+      bay.classList.toggle("is-selected", selected);
+      const status = bay.querySelector("[data-memory-ticket-status]");
+      if (status) {
+        status.textContent = unavailable
+          ? "UNAVAILABLE / NO RECORDS"
+          : String(count).padStart(2, "0") + " RECORDS / SELECT " + (button.dataset.slotKey || "");
+      }
+    });
+  }
+
   let lastFocusedElement = null;
   let artifactRenderToken = 0;
   let museumTab = "overview";
@@ -405,6 +453,8 @@
 
   function showHome() {
     mapReturnContext = null;
+    activeCategory = null;
+    syncArchiveSelectorState();
     applyTransition("NAVIGATE_HOME");
     window.JIHANKI_AUDIO.setState("idle");
     updateCreditDisplay();
@@ -687,6 +737,7 @@
     applyTransition("BROWSE_CATEGORY");
     window.JIHANKI_AUDIO.setState("browsing");
     activeCategory = category === "text-index" ? "notes" : category;
+    syncArchiveSelectorState();
     const list = window.JIHANKI_CATEGORIES.items(activeCategory);
     const groups = new Map();
     list.forEach((item) => {
@@ -1943,7 +1994,8 @@
     }
   });
 
-  document.querySelectorAll(".product").forEach((button) => {
+  syncArchiveSelectorState();
+  document.querySelectorAll("#product-selectors .product").forEach((button) => {
     button.addEventListener("click", () => {
       window.JIHANKI_AUDIO.start();
       window.JIHANKI_AUDIO.sfx("button");
@@ -2546,6 +2598,35 @@
   });
 
   document.addEventListener("keydown", (event) => {
+    const target = event.target;
+    const editingTarget = Boolean(
+      target?.isContentEditable ||
+      target?.closest?.('input, textarea, select, [contenteditable="true"]'),
+    );
+    if (
+      !event.defaultPrevented &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.altKey &&
+      !editingTarget &&
+      !artifact.classList.contains("open")
+    ) {
+      if (currentView !== "game" && /^[1-8]$/.test(event.key)) {
+        const selector = productSelectorBank?.querySelector(
+          '[data-slot-key="' + event.key + '"]',
+        );
+        if (selector && !selector.disabled) {
+          event.preventDefault();
+          selector.click();
+          return;
+        }
+      }
+      if (currentView !== "game" && event.key.toLowerCase() === "i" && coinButton) {
+        event.preventDefault();
+        coinButton.click();
+        return;
+      }
+    }
     if (artifact.classList.contains("open") && event.key === "Tab") {
       const focusable = [
         ...artifact.querySelectorAll(
@@ -2599,7 +2680,7 @@
       !event.metaKey &&
       !event.altKey &&
       !artifact.classList.contains("open") &&
-      !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)
+      !editingTarget
     ) {
       const muted = window.JIHANKI_AUDIO.toggleMute();
       window.JIHANKI_EVENTS.record("ambient-control", {
@@ -2625,6 +2706,7 @@
     if (outcome.accepted) {
       activeCategory = null;
       mapReturnContext = null;
+      syncArchiveSelectorState();
       window.JIHANKI_AUDIO.setState("idle");
     }
     return outcome;
