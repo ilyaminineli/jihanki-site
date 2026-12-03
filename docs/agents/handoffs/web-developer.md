@@ -1,3 +1,64 @@
+## Current Web implementation handoff — parallel round (3 December 2026)
+
+> This is the authoritative Web status for the current shared branch. Older sections below are retained as historical implementation records; this update supersedes their statements that the machine-owned game-dialog adapter is unavailable, that arrow-key hotspot navigation is still unimplemented, or that the current source baseline is `3bf9d72`.
+
+**Role:** Web Developer  
+**Repository:** `ilyaminineli/jihanki-site`  
+**Locked write branch:** `game-design` only  
+**Starting remote HEAD for this Web change:** `9896db69a5da2664e9f31a75e7514fb1e05745ae`  
+**Web implementation commit:** `24b21c19d42d50efc5d87b4e3bdcde55e4b7cc9f`  
+**Reviewed branch HEAD for this handoff:** `24b21c19d42d50efc5d87b4e3bdcde55e4b7cc9f`  
+**Local checkout:** unavailable. Work was inspected and committed through the remote GitHub repository API. No local `git status`, local Node test run, or clean-working-tree claim is made.
+
+### 1. Scope and owner corrections
+
+- Continued as **Web Developer** under JH-WEB-001; no role change.
+- Re-read `docs/README.md`, the Work Board, Feature Registry, the owner-correction index and the complete applicable `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md` brief, alongside the current machine integration contract, execution plan, gameplay vision/direction, milestones and role handoffs.
+- JH-UI-001 remains binding. Its C1–C4 items remain **IN_PROGRESS** and C5 remains **BLOCKED**; no owner-correction item was marked SOLVED or DEFERRED.
+- The Systems-owned public `JIHANKI_MACHINE.openGameDialog/closeGameDialog` adapter is present in `js/machine.js`. The Web host consumes it for Pocket object details, full Field Notebook history and Save / Status tools. Those surfaces reuse the original machine-owned `#artifact`; this round did not alter the Systems API, shared focus trap, Escape/close lifecycle or audio suppression.
+- The canonical player-facing host remains `index.html` and the original cabinet/CRT. No second game shell, route, iframe, physical control or Figma-derived geometry was added.
+
+### 2. Web implementation committed
+
+**Changed paths (Web-owned):**
+
+- `js/game/cabinet-host.mjs`
+- `sw-shell.js` (generated offline dependency manifest)
+
+**CRT hotspot keyboard navigation**
+
+- Added left/right focus cycling between visible, enabled `[data-game-hotspot]` buttons in the active CRT stage.
+- The cycle follows the renderer's deterministic DOM order: upper/lower spatial band, then left-to-right; both directions wrap at the ends.
+- It only engages when a CRT hotspot is already focused, the game scene is displayed, the machine is not in maintenance, and the artifact dialog is closed.
+- Inputs, textareas, selects and content-editable controls retain their normal arrow-key behaviour. Arrow keys outside a focused CRT hotspot are not intercepted.
+- Existing Enter/Space button activation, numeric round-control shortcuts, Escape/HOME lifecycle, hotspot dispatch and archive selector semantics are unchanged.
+
+**Offline shell**
+
+- Regenerated `sw-shell.js` with shell version `v-0d23fd98`.
+- Removed the trailing comma in the generated array so `scripts/build-service-worker-shell.mjs --check` can parse and validate the manifest. The exact-head archive workflow now passes the generated offline-shell check.
+- No new runtime dependency or service-worker cache policy was introduced.
+
+### 3. Exact-commit verification
+
+All evidence below is for implementation commit `24b21c19d42d50efc5d87b4e3bdcde55e4b7cc9f`.
+
+- **QA baseline #492 / Actions run `47124759714`:** `node --test tests/*.test.mjs`, Node.js 22 — **133 passed, 0 failed, 0 skipped, 0 TODO**. [Run](https://github.com/ilyaminineli/jihanki-site/actions/runs/47124759714)
+- **Archive / Browser workflow #1786 / Actions run `47124759716`:** passed. Archive/reference integrity completed successfully, including syntax, sitemap/SEO, world/game-core, the full regression diagnostic, generated offline shell, interface hierarchy/shell geometry, archive/reference/local-asset integrity and media-manifest checks. [Run](https://github.com/ilyaminineli/jihanki-site/actions/runs/47124759716)
+- **Desktop/mobile Chromium QA:** passed at two viewports; browser report recorded **0 errors and 0 warnings**. The run uploaded 53 files as artifact `jihanki-browser-qa-1786` (artifact ID `15728974888`). [Artifact](https://github.com/ilyaminineli/jihanki-site/actions/runs/47124759716/artifacts/15728974888)
+- The current browser script verifies general keyboard focus, the round-action Tab sequence and dialog focus restoration, but it does **not yet exercise ArrowLeft/ArrowRight hotspot cycling**. Therefore the new arrow behaviour is implemented and included in the exact-head regression/browser build, but does not yet have a dedicated automated interaction assertion. QA owns `scripts/browser-qa.mjs` and `tests/`; request a focused test there rather than editing QA-owned files from Web.
+- No physical-device touch test, actual screen-reader session, audible device audition or unfamiliar-player playtest is claimed. CI Chromium emulation is not physical-device or owner acceptance.
+
+### 4. Remaining work and coordination
+
+- **QA Engineer:** add a focused browser assertion for ArrowLeft/ArrowRight movement and wrap between visible CRT hotspots, plus guards showing that arrow keys in text inputs and outside focused hotspots retain native behaviour.
+- **Project owner / QA:** complete the uncoached Three Marks and Memory Weave playtest and physical-device, assistive-technology and audio acceptance. Correct only friction demonstrated by that evaluation; do not add another archive cluster before the gate.
+- **Integration Coordinator:** reconcile the Work Board and Feature Registry against this exact implementation/CI evidence. Web has not edited those coordinator-owned files.
+- **JH-UI-001:** C1–C4 remain IN_PROGRESS pending their complete browser/device/owner acceptance; C5 remains BLOCKED. The passing Actions runs do not solve those corrections by themselves.
+- **No other agent-owned files were edited.** Systems machine/dialog implementation, QA tests/reports/workflows, Game Designer content/world data and Sound audio definitions remain outside this Web change.
+
+---
+
 ## Current implementation reconciliation — 3 December 2026
 
 > This snapshot supersedes older handoff passages below wherever they say only two CRT scenes exist, photo-02 is the only archive anchor, or the first archive-led connection thread remains unimplemented.
