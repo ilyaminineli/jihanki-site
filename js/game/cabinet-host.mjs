@@ -444,7 +444,7 @@ function renderScene() {
   const persistence = data.persistence?.available
     ? "LOCAL SAVE / ARCHIVE UNCHANGED"
     : "SESSION ONLY / ARCHIVE UNCHANGED";
-  const orientation = display.currentScene?.orientation || "";
+  const orientation = data.currentScene?.orientation || description;
   return (
     '<main class="crt-game crt-game-scene crt-game-layout' +
     (weave ? " crt-game-memory-weave" : "") +
