@@ -761,7 +761,7 @@
     artifact.classList.remove("open");
     // Flush any action-aware CRT status to the underlying HOME screen after the overlay closes.
     window.JIHANKI_BOOT_STATUS?.flush?.();
-remove close-time width reset    artifact.setAttribute("aria-hidden", "true");
+    artifact.setAttribute("aria-hidden", "true");
     artifact.removeAttribute("aria-labelledby");
     if (artifactContent.querySelector(".sound-installation")) {
       window.JIHANKI_SOUNDSCAPE.dispose(artifactContent);
