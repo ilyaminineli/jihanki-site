@@ -383,6 +383,166 @@
   text-align: center;
   cursor: pointer;
 }
+
+/* Return Trace is a contextual bridge between archive evidence and the
+   machine-world. It is separate from generic purchase/collection actions and
+   stays in the flow of both the artifact window and CRT archive list. */
+.trace-navigation-panel {
+  display: grid;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  margin: 18px 0 14px;
+  padding: 15px 16px;
+  border: 1px solid var(--jhk-color-gray-255-a-2600);
+  background:
+    linear-gradient(
+      125deg,
+      var(--jhk-color-gray-255-a-0450),
+      var(--jhk-color-gray-0-a-2400) 58%,
+      var(--jhk-color-gray-255-a-0250)
+    );
+  color: var(--jhk-color-gray-221);
+  box-sizing: border-box;
+}
+.trace-navigation-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.trace-navigation-panel__kicker,
+.trace-navigation-panel__marker {
+  color: var(--jhk-color-gray-255-a-6200);
+  font: 9px/1.3 var(--jhk-font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.trace-navigation-panel__marker {
+  flex: 0 0 auto;
+  color: var(--jhk-color-gray-255-a-3600);
+  font-size: 8px;
+}
+.trace-navigation-panel__title {
+  margin: 0;
+  color: var(--jhk-color-gray-235);
+  font: 400 16px/1.2 var(--jhk-font-display);
+  letter-spacing: 0.1em;
+  overflow-wrap: anywhere;
+}
+.trace-navigation-panel__copy {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--jhk-color-gray-255-a-7600);
+  font: 12px/1.6 var(--jhk-font-body);
+  overflow-wrap: anywhere;
+}
+.trace-navigation-panel__context {
+  margin: 0;
+  padding-top: 7px;
+  border-top: 1px solid var(--jhk-color-gray-255-a-1600);
+  color: var(--jhk-color-gray-255-a-5000);
+  font: 8px/1.4 var(--jhk-font-mono);
+  letter-spacing: 0.09em;
+  overflow-wrap: anywhere;
+}
+.trace-navigation-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 2px;
+}
+.trace-navigation-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+  min-height: 42px;
+  margin: 0;
+  padding: 10px 15px;
+  border: 1px solid var(--jhk-color-gray-255-a-4600);
+  background: var(--jhk-color-gray-17);
+  color: var(--jhk-color-gray-235);
+  font: 700 10px/1.3 var(--jhk-font-mono);
+  letter-spacing: 0.095em;
+  text-align: left;
+  cursor: pointer;
+}
+.trace-navigation-action::after {
+  content: "→";
+  margin-left: 14px;
+  color: var(--jhk-color-gray-255-a-6200);
+}
+.trace-navigation-action:hover,
+.trace-navigation-action:focus-visible {
+  border-color: var(--jhk-color-gray-255-a-7600);
+  background: var(--jhk-color-gray-34);
+}
+.trace-navigation-action:focus-visible {
+  outline: 2px solid var(--jhk-color-gray-221);
+  outline-offset: 3px;
+}
+.trace-navigation-action--secondary {
+  background: transparent;
+  color: var(--jhk-color-gray-255-a-6800);
+  font-size: 9px;
+  font-weight: 400;
+}
+#screen-content .archive .trace-navigation-panel {
+  gap: 6px;
+  margin: 14px 0 5px;
+  padding: 10px;
+  background: var(--jhk-color-gray-0-a-3000);
+}
+#screen-content .archive .trace-navigation-panel__kicker {
+  font-size: 7px;
+}
+#screen-content .archive .trace-navigation-panel__marker {
+  font-size: 6px;
+}
+#screen-content .archive .trace-navigation-panel__title {
+  font-size: 12px;
+}
+#screen-content .archive .trace-navigation-panel__copy {
+  font-size: 8px;
+  line-height: 1.5;
+}
+#screen-content .archive .trace-navigation-panel__context {
+  font-size: 6.5px;
+}
+#screen-content .archive .trace-navigation-action {
+  min-width: 0;
+  min-height: 30px;
+  padding: 6px 10px;
+  font-size: 7.5px;
+}
+#screen-content .archive .trace-navigation-action::after {
+  margin-left: 8px;
+}
+@media (max-width: 560px) {
+  #artifact-content .trace-navigation-panel {
+    gap: 8px;
+    margin: 14px 0 12px;
+    padding: 12px;
+  }
+  #artifact-content .trace-navigation-panel__copy {
+    font-size: 11px;
+  }
+  #artifact-content .trace-navigation-action {
+    width: 100%;
+    min-width: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trace-navigation-panel,
+  .trace-navigation-panel * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
 @media (max-width: 560px) {
   #screen-content .crt-game {
     padding: 9px 10px 7px;

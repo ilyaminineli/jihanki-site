@@ -1067,21 +1067,102 @@ function performHotspot(spotId) {
   });
 }
 
+function currentTraceSceneLabel() {
+  const sceneId = snapshot().machineDisplay?.sceneId;
+  return (
+    {
+      "cabinet-forecourt": "CABINET FORECOURT",
+      "machine-interior": "RETURN CHANNEL",
+      "memory-weave": "MEMORY WEAVE",
+    }[sceneId] || "SAVED SCENE"
+  );
+}
+
+function createTraceNavigationPanel({
+  kind,
+  kicker,
+  title,
+  description,
+  context,
+  action,
+  actionLabel,
+  actionName,
+}) {
+  const panel = document.createElement("section");
+  panel.className = "trace-navigation-panel";
+  panel.dataset.traceNavigation = kind;
+  panel.setAttribute("aria-labelledby", "trace-navigation-title");
+
+  const header = document.createElement("div");
+  header.className = "trace-navigation-panel__header";
+
+  const kickerNode = document.createElement("span");
+  kickerNode.className = "trace-navigation-panel__kicker";
+  kickerNode.textContent = kicker;
+  header.append(kickerNode);
+
+  const marker = document.createElement("span");
+  marker.className = "trace-navigation-panel__marker";
+  marker.setAttribute("aria-hidden", "true");
+  marker.textContent = "JH / TRACE";
+  header.append(marker);
+
+  const heading = document.createElement("h2");
+  heading.className = "trace-navigation-panel__title";
+  heading.id = "trace-navigation-title";
+  heading.textContent = title;
+
+  const copy = document.createElement("p");
+  copy.className = "trace-navigation-panel__copy";
+  copy.textContent = description;
+
+  panel.append(header, heading, copy);
+
+  if (context) {
+    const contextLine = document.createElement("p");
+    contextLine.className = "trace-navigation-panel__context";
+    contextLine.textContent = context;
+    panel.append(contextLine);
+  }
+
+  const actions = document.createElement("div");
+  actions.className = "trace-navigation-panel__actions";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "trace-navigation-action";
+  button.textContent = actionLabel;
+  button.setAttribute("aria-label", actionName || actionLabel);
+  if (action === "follow" || action === "back" || action === "notebook") {
+    button.dataset.gameTraceAction = action;
+  } else if (action === "back-to-trace") {
+    button.dataset.backToTrace = "true";
+  } else if (action === "open-notebook") {
+    button.dataset.openGameNotebook = "true";
+    button.classList.add("trace-navigation-action--secondary");
+  }
+  actions.append(button);
+  panel.append(actions);
+  return panel;
+}
+
 function addScreenReturnControl() {
   if (!gameMode || !screen || gameViewDisplayed || machineInMaintenance())
     return;
   if (screen.querySelector("[data-back-to-trace]")) return;
-  let group = screen.querySelector(".crt-game-context-actions");
-  if (!group) {
-    group = document.createElement("div");
-    group.className = "crt-game-context-actions";
-    screen.append(group);
-  }
-  const back = document.createElement("button");
-  back.type = "button";
-  back.dataset.backToTrace = "true";
-  back.textContent = "BACK TO TRACE";
-  group.append(back);
+
+  const sceneLabel = currentTraceSceneLabel();
+  const panel = createTraceNavigationPanel({
+    kind: "archive-list-return",
+    kicker: "MACHINE / ACTIVE TRACE",
+    title: "RETURN TO YOUR TRACE",
+    description:
+      "Archive browsing is temporary. Your saved scene remains open in the machine.",
+    context: "CURRENT SCENE / " + sceneLabel,
+    action: "back-to-trace",
+    actionLabel: "BACK TO TRACE",
+    actionName: "Back to the active game trace at " + sceneLabel,
+  });
+
   const machineState = window.JIHANKI_MACHINE?.getState?.();
   if (
     machineState?.activeCategory === "text-index" ||
@@ -1089,10 +1170,16 @@ function addScreenReturnControl() {
   ) {
     const notebook = document.createElement("button");
     notebook.type = "button";
+    notebook.className =
+      "trace-navigation-action trace-navigation-action--secondary";
     notebook.dataset.openGameNotebook = "true";
     notebook.textContent = "GAME FIELD NOTEBOOK";
-    group.append(notebook);
+    notebook.setAttribute("aria-label", "Open the game Field Notebook");
+    panel.querySelector(".trace-navigation-panel__actions")?.append(notebook);
   }
+
+  const archive = screen.querySelector(".archive");
+  (archive || screen).append(panel);
 }
 
 function ensureArchiveReturnControls() {
@@ -1109,23 +1196,54 @@ function ensureArtifactTraceAction() {
   if (!artifact || !artifact.classList.contains("open") || !currentRecordId)
     return;
   const actions = artifactContent?.querySelector(".artifact-actions");
-  if (!actions || actions.querySelector("[data-game-trace-action]")) return;
+  if (
+    !actions ||
+    artifactContent.querySelector("[data-trace-navigation]")
+  )
+    return;
   if (!gameMode && currentRecordId !== "photo-02") return;
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "crt-game-record-action";
+
   const notebookReturn = gameMode && currentPanel === "notebook";
-  button.dataset.gameTraceAction = gameMode
-    ? notebookReturn
-      ? "notebook"
-      : "back"
-    : "follow";
-  button.textContent = !gameMode
-    ? "FOLLOW RETURN TRACE"
+  const sceneLabel = currentTraceSceneLabel();
+  const panel = !gameMode
+    ? createTraceNavigationPanel({
+        kind: "entry",
+        kicker: "ARCHIVE / FICTIONAL TRACE",
+        title: "RETURN CHANNEL",
+        description:
+          "This documentary photograph remains part of the archive. Follow its associated fictional trace into the machine's interior.",
+        context: "SOURCE RECORD / PHOTO-02",
+        action: "follow",
+        actionLabel: "FOLLOW RETURN TRACE",
+        actionName:
+          "Follow the fictional Return Channel trace from archive record photo-02",
+      })
     : notebookReturn
-      ? "BACK TO FIELD NOTEBOOK"
-      : "BACK TO TRACE";
-  actions.append(button);
+      ? createTraceNavigationPanel({
+          kind: "notebook-return",
+          kicker: "FIELD NOTEBOOK / SOURCE RETURN",
+          title: "RETURN TO THE FIELD NOTEBOOK",
+          description:
+            "You opened this source from a saved discovery. Return to the same Notebook entry and its source list.",
+          context: "RETURN TARGET / FIELD NOTEBOOK",
+          action: "notebook",
+          actionLabel: "BACK TO FIELD NOTEBOOK",
+          actionName:
+            "Back to the Field Notebook and restore the saved entry context",
+        })
+      : createTraceNavigationPanel({
+          kind: "archive-return",
+          kicker: "GAME / TEMPORARY ARCHIVE VIEW",
+          title: "YOUR TRACE IS STILL OPEN",
+          description:
+            "This archive record is open temporarily. Return to your saved scene without losing your place.",
+          context: "SAVED POSITION / " + sceneLabel,
+          action: "back",
+          actionLabel: "BACK TO TRACE",
+          actionName: "Back to the saved game scene, " + sceneLabel,
+        });
+
+  actions.parentNode.insertBefore(panel, actions);
 }
 function handleTraceAction(action) {
   if (artifact?.classList.contains("open")) artifactClose?.click();
