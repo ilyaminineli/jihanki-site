@@ -417,6 +417,7 @@ async function runViewport(browser, spec) {
       fullPage: true,
       animations: "disabled",
     });
+    wideRelationAudit = { tested: true, ...wideRelationMetrics };
     await activate(page.locator("#artifact-width-toggle"));
   }
   await activate(page.locator("#artifact-close"));
@@ -425,10 +426,9 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 5000 },
   );
-  wideRelationAudit = {
-    tested: !spec.mobile,
-    reason: spec.mobile ? "desktop-only wide mode" : null,
-  };
+  if (spec.mobile) {
+    wideRelationAudit = { tested: false, reason: "desktop-only wide mode" };
+  }
 
   // Enter the game from the canonical PHOTO record; the cabinet remains the page.
   const cabinetUrl = page.url();
@@ -1879,16 +1879,28 @@ async function runViewport(browser, spec) {
         );
       });
       const legend = canvas?.closest(".memory-map-panel")?.querySelector(".map-legend");
+      const wideSheet = [...document.styleSheets].find((sheet) =>
+        sheet.href?.endsWith("/css/artifact-wide.css"),
+      );
+      const wideRules = wideSheet ? [...wideSheet.cssRules] : [];
+      const legendRule = wideRules.find((rule) =>
+        rule.selectorText?.includes(".map-legend"),
+      );
       return {
         pinCount: pins.length,
         outsideCount: overflow.length,
         wideClass: Boolean(document.querySelector("#artifact .artifact-window--wide")),
         wideSelectorMatches: Boolean(document.querySelector("#artifact .artifact-window.artifact-window--wide #artifact-content .memory-map-panel .map-legend")),
+        wideStylesheetLoaded: Boolean(wideSheet),
+        wideLegendRule: legendRule?.style?.getPropertyValue("font-size") || "",
+        wideLegendRuleImportant: legendRule?.style?.getPropertyPriority("font-size") || "",
         legendTextCount: legend?.querySelectorAll("span").length || 0,
         scale: Number(layer?.dataset.panScale || 0),
-        legendFontSize: parseFloat(
-          getComputedStyle(legend).fontSize,
-        ),
+        legendFontSize: parseFloat(getComputedStyle(legend).fontSize),
+        legendInlineStyle: legend?.getAttribute("style") || "",
+        legendSpanFontSize: legend?.firstElementChild
+          ? parseFloat(getComputedStyle(legend.firstElementChild).fontSize)
+          : 0,
         legendText: canvas?.closest(".memory-map-panel")?.querySelector(".map-legend")?.innerText || "",
       };
     });
