@@ -150,7 +150,7 @@ The layout file gives positions but no labels or gameplay semantics. The followi
 | `button_2`    | **PHOTO** — open canonical `photo-02` via `photo-two`               | **PIPE** — select LISTEN at `return-pipe`                                 |
 | `button_3`    | **LISTEN** — select `forecourt-hum`                                 | **USE SLIP** — use `slip-slot`                                            |
 | `button_4`    | **SEAM** — enter Return Channel via `service-seam`                  | **COOLING** — toggle `cooling-switch`                                     |
-| `button_5`    | **THREADS** — open the Uno-Misaki archive relationship table | **COMPARE** — invoke `three-cut-marks`                                    |
+| `button_5`    | **THREADS** — open the Uno-Misaki archive relationship table via `archive-thread-entry` | **COMPARE** — invoke `three-cut-marks`                                    |
 | `button_6`    | **STATUS** — open the game-local Status panel                       | **CYCLE** — toggle `pulse-cycle-selector` between STEADY and THREE / REST |
 | `button_7`    | **POCKET** — open game inventory                                    | **POCKET** — open game inventory                                          |
 | `button_8`    | **NOTEBOOK** — open game Field Notebook                             | **NOTEBOOK** — open game Field Notebook                                   |
@@ -167,7 +167,7 @@ The following icon metaphors are design guidance for the Web Developer. They ide
 | `button_2` | Framed photograph (PHOTO)                                              | Short pipe with three pulse arcs (PIPE)      |
 | `button_3` | Sound waves (LISTEN)                                                   | Paper slip entering a narrow slot (USE SLIP) |
 | `button_4` | Split threshold / seam (SEAM)                                          | Four-blade cooling fan / vent (COOLING)      |
-| `button_5` | Three marks brought into alignment (COMPARE; unavailable in Forecourt) | Three marks brought into alignment (COMPARE) |
+| `button_5` | Linked archive records / relationship threads (THREADS) | Three marks brought into alignment (COMPARE) |
 | `button_6` | Small status display / meter (STATUS)                                  | Three contacts and a release gap (CYCLE)     |
 | `button_7` | Open pocket / shallow tray (POCKET)                                    | Open pocket / shallow tray (POCKET)          |
 | `button_8` | Folded field notebook (NOTEBOOK)                                       | Folded field notebook (NOTEBOOK)             |

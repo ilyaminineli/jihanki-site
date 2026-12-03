@@ -722,7 +722,7 @@ test("compact CRT panels route long-form content through the existing machine-ow
 
   const pocketRouteBranchStart = host.indexOf('if (id === "pocket-details")');
   const pocketRouteBranchEnd = host.indexOf(
-    "if (dialog) openMachineGameDialog",
+    "openMachineGameDialog(dialog[0]",
     pocketRouteBranchStart,
   );
   const pocketRouteBranch = host.slice(
