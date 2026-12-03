@@ -3,10 +3,10 @@
 **Date:** 4 December 2026  
 **Repository:** [ilyaminineli/jihanki-site](https://github.com/ilyaminineli/jihanki-site)  
 **Locked branch:** game-design only  
-**Branch HEAD before this coordinator documentation refresh:** 6131e1f11bc747e02c74a66d2df611a550b8de03  
+**Latest fully verified branch tree before this final evidence update:** 4a5539cfe9a581830f2cd3cb08a177d1ccfd6062  
 **Exact tested application/source candidate:** 3a4fb6deb1d289655d710e7a98d3b241c57253b7  
 **main HEAD at comparison:** 1181d5e0b69ae85c5ecdcd88d4ea28fa51c29706  
-**Branch comparison:** 69 ahead / 0 behind main  
+**Branch comparison:** 70 ahead / 0 behind main at the recorded pre-update snapshot  
 **Canonical host:** index.html
 
 ## 1. Outcome
@@ -47,19 +47,18 @@ No second registry, board or owner-correction tracker was created. The existing 
 
 ## 4. Verified automated and browser evidence
 
-The exact application/source candidate 3a4fb6deb1d289655d710e7a98d3b241c57253b7 on game-design was tested by both current workflows.
+The latest fully verified branch tree is 4a5539cfe9a581830f2cd3cb08a177d1ccfd6062 on game-design. The application/source candidate in that tree remains 3a4fb6de; subsequent commits update workflow checks and coordinator documentation.
 
-[QA baseline 47212614199](https://github.com/ilyaminineli/jihanki-site/actions/runs/47212614199) completed successfully: **139 tests, 139 passed, 0 failed, 0 skipped, 0 TODO**.
+QA baseline 47214568147 completed successfully: **139 tests, 139 passed, 0 failed, 0 skipped, 0 TODO**.
 
-[Archive/Browser run 47212614197](https://github.com/ilyaminineli/jihanki-site/actions/runs/47212614197) completed successfully:
+Archive/Browser run 47214567643 completed successfully:
 
-- Archive/reference integrity job 144633719723 passed all stages: JavaScript syntax, sitemap generation/check (2 public canonical routes), SEO/public routes, game/world validation, 14/14 game-core tests, full 139-test regression diagnostic, generated offline-shell validation (69 discovered dependencies), interface hierarchy/shell geometry, archive/relationships/local assets, and media manifest (341 assets).
-- Desktop/mobile Chromium job 144633720394 passed at 1440 × 960 and 390 × 844 emulation.
+- Archive/reference job 144640532666 passed all stages: JavaScript syntax, sitemap generation/check (2 public routes), SEO/public routes, game/world validation, 14/14 game-core, full 139-test regression diagnostic, generated offline-shell validation, interface hierarchy/shell geometry, archive/relationships/local assets, and media manifest (341 assets).
+- The workflow ran the real repository --write; it wrote 69 dependencies, git diff --exit-code -- sw-shell.js succeeded, and subsequent --check confirmed all 69 dependencies.
+- Archive validation checked 361 runtime archive records, relationships and local paths.
+- Desktop/mobile Chromium job 144640533139 passed at 1440 × 960 and 390 × 844 emulation.
 - Browser report: two viewports, zero reported page errors and zero warnings.
-- The current QA route covers the cabinet-hosted Three Marks and Memory Weave slice, source/provenance and caveat checks, Notebook recent/history source-reopen route, canonical archive item opening and return, HOME/re-entry and keyboard hotspot focus coverage.
-- Browser artifact: [jihanki-browser-qa-1835](https://github.com/ilyaminineli/jihanki-site/actions/runs/47212614197/artifacts/15777396685).
-
-The offline-shell regression was test-first: the test-only run failed on legal trailing-comma parsing and non-string entries before the production parser correction. The parser fix, refreshed fingerprint and canonical generated-array formatting then passed the exact-candidate workflows above. A subsequent workflow-only update executes the real repository --write command and checks for a zero diff before running --check.
+- Browser artifact: jihanki-browser-qa-1837, artifact ID 15778252556.
 
 These are automated/browser-emulated results. They do not establish unfamiliar-player comprehension, physical device operation, actual screen-reader behaviour, owner visual acceptance or audible playback. No human session is claimed.
 
@@ -67,25 +66,25 @@ These are automated/browser-emulated results. They do not establish unfamiliar-p
 
 ### Systems Engineer
 
-The canonical engine/state/save implementation includes source-ID validation, confirmation ID validation, viewed-endpoint requirements and save/import validation. The public machine dialog adapter and exitGameMode path exist and are used by the host. Systems' current top handoff section still foregrounds an older 132/133 QA result and should be refreshed to 1c3af / run 47125530253. The Systems integration guide should be checked for stale compact-CRT fallback wording. No Systems-owned source was changed by the Coordinator.
+The canonical engine/state/save implementation includes source-ID validation, confirmation ID validation, viewed-endpoint requirements and save/import validation. The public machine dialog adapter and exitGameMode path exist and are used by the host. Systems' current top handoff section still foregrounds an older 132/133 result. Refresh the Systems handoff and integration guide to exact branch tree 4a5539cf and QA run 47214568147; check for stale compact-CRT fallback wording. No Systems-owned source was changed by the Coordinator.
 
 ### Game Designer
 
-The design and world contract accurately represent Three Marks and the two Memory Weave relationship types. The moderator-only protocol has now been corrected to describe SOURCE RECORDS buttons in recent entries and full history, canonical archive opening and the BACK TO FIELD NOTEBOOK return path. The Game Designer owns the role-handoff refresh. The protocol remains prepared, not played; conduct the real uncoached session before proposing B changes or new content.
+The design and world contract accurately represent Three Marks and the two Memory Weave relationship types. The coordinator-owned moderator protocol has been corrected to describe SOURCE RECORDS buttons in recent entries and full history, canonical archive opening and the BACK TO FIELD NOTEBOOK return path. The Game Designer owns the role-handoff refresh. The protocol remains prepared, not played; conduct the real uncoached session before proposing B changes or new content.
 
 ### Web Developer
 
-The live host retains scene-specific button maps, dialog adapter consumption and original cabinet geometry. Commit 24b21c1 implements ArrowLeft/ArrowRight hotspot focus cycling and fixes the generated offline shell; QA commit 1c3af adds browser assertions for its movement and wrap behavior. The Web handoff still says the feature lacks a dedicated assertion. Refresh the handoff to current evidence. No new control bank or Figma geometry was introduced.
+The live host retains scene-specific button maps, dialog adapter consumption and original cabinet geometry. Current exact browser run 47214567643 verifies keyboard hotspot focus, Notebook source-reopen and return. The Web handoff should be refreshed to current exact evidence. No new control bank or Figma geometry was introduced.
 
 ### Sound Designer
 
-The single machine audio owner remains authoritative. sound-12 is the Uno-Misaki bicycle-bell archive record, not a machine cue; the interpretive relationship does not establish that the bell is audible in TUNNEL. The Sound handoff still cites the earlier failed shell-validation run. Refresh to current archive validation, then separately audition actual playback, global versus local mute, machine cues and interruption/recovery on an output device.
+The single machine audio owner remains authoritative. sound-12 is the Uno-Misaki bicycle-bell archive record, not a machine cue; the interpretive relationship does not establish that the bell is audible in TUNNEL. The Sound handoff still cites an earlier shell failure. Refresh it to archive run 47214567643, then separately audition actual playback, global versus local mute, machine cues and interruption/recovery on an output device.
 
 ### QA Engineer
 
-The current QA handoff, QA report and playtest guide document the exact candidate and current successful workflow. The browser tests include hotspot focus movement/wrap, Memory Weave, provenance, Notebook/history and HOME/re-entry. QA's automation does not claim an unfamiliar player, physical device, real screen reader or audible-output session. No further QA handoff correction is assigned here.
+QA's browser tests cover hotspot focus movement/wrap, Memory Weave, provenance, Notebook/history and HOME/re-entry. The QA role handoff, report and playtest guide still need an owner refresh to tree 4a5539cf and current source-reopen behaviour. QA automation does not claim an unfamiliar player, physical device, real screen reader or audible-output session.
 
-Specialists own their handoffs. The shared Work Board and Feature Registry remain Integration-Coordinator-owned and were updated here.
+Specialists own their handoffs. The shared Work Board and Feature Registry remain Integration-Coordinator-owned and were updated separately.
 
 ## 6. Important limitations and unresolved design questions
 
@@ -113,8 +112,8 @@ Specialists own their handoffs. The shared Work Board and Feature Registry remai
 
 ## A → B → C execution status
 
-- **A1–A2 — Technical stabilization/verification:** passed on application/source candidate 3a4fb6de; both exact-candidate workflows are green.
-- **A3–A4 — Coordinator evidence and moderator protocol:** updated in this reconciliation. Specialist-owned handoffs and QA-owned guide/report remain assigned to their respective owners.
+- **A1–A2 — Technical stabilization/verification:** passed. Latest verified tree 4a5539cf has 139/139 QA, full archive/reference validation, reproducible root shell generation and successful Chromium at two viewports.
+- **A3–A4 — Coordinator evidence and moderator protocol:** passed; current shared records and moderator protocol are reconciled. Specialist handoffs and QA-owned guide/report remain assigned to their respective owners.
 - **B1 — Existing-game evaluation:** not conducted. It requires an actual unfamiliar participant and owner/moderator-led session with consent and device/browser details. No participant data is invented.
 - **B2–B3 — Evidence-driven proposal and implementation:** blocked until B1 produces evidence and the owner approves a bounded proposal.
 - **C — New mechanics:** remains gated behind B. Each proposed mechanic requires its own source-grounded brief and explicit owner approval before implementation.

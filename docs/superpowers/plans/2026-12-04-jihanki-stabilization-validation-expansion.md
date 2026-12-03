@@ -226,15 +226,15 @@ Confirm the target ref is game-design before every write. Check for newer commit
 - Consumes: passing parser regression, clean generated shell, exact-head CI evidence, reconciled coordinator records and current moderator protocol.
 - Produces: an auditable A-completion decision and explicit remaining human-acceptance gaps.
 
-- [ ] **Step 1: Re-read the A acceptance and gate criteria in the spec.**
-- [ ] **Step 2: Build a line-by-line evidence checklist.**
+- [x] **Step 1: Re-read the A acceptance and gate criteria in the spec.**
+- [x] **Step 2: Build a line-by-line evidence checklist.**
   - Verify generator determinism; shell coverage; workflow exact-SHA identity; browser artifact; reconciled tracking documents; current Notebook protocol; runtime graph and ownership inventory.
-- [ ] **Step 3: Confirm no prohibited scope slipped in.**
+- [x] **Step 3: Confirm no prohibited scope slipped in.**
   - Expected: no new game content, no new engine, no separate shell, no unapproved owner-correction closure, no merge, no PR and no deployment.
-- [ ] **Step 4: Record A's status.**
-  - Mark A complete only if every A acceptance item is met.
-  - Keep human/device/audio/owner gaps open even if A's technical gate passes; never imply those gaps have been accepted.
-  - Commit the final A gate note with the coordinator records if it adds a durable fact not already recorded.
+- [x] **Step 4: Record A's status.**
+  - Milestone A's technical and coordinator-evidence gates are complete on the recorded evidence.
+  - JH-UI-001 C1–C4 remain IN_PROGRESS and C5 remains BLOCKED. No human/device/audio/owner acceptance is implied.
+  - The final A gate note is committed with this plan update.
 
 ## Task 6: Conduct the existing-game uncoached evaluation (Milestone B1)
 
