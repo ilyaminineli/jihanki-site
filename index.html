@@ -112,7 +112,6 @@
     <link rel="stylesheet" href="css/memory-map.css" />
     <link rel="stylesheet" href="css/sound-lab.css" />
     <link rel="stylesheet" href="css/crt-game.css" />
-    <link rel="stylesheet" href="css/machine-ui-mapping.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -171,96 +170,16 @@
         </div>
       </div>
 
-      <!-- Eight archive slots remain the primary category-navigation controls. -->
-      <div id="products" role="group" aria-label="Eight archive categories"> 
-        <button class="product memory-slot" id="video" type="button" data-category="video" aria-label="Browse video archive" aria-pressed="false">
-          <span class="memory-slot-code" aria-hidden="true">B1</span>
-          <span class="memory-ticket" aria-hidden="true">
-            <span class="memory-ticket-index">JIHANKI / ARCHIVE 01</span>
-            <strong class="memory-ticket-title">VIDEO</strong>
-            <span class="memory-ticket-subtitle">MOVING IMAGE</span>
-            <span class="memory-ticket-rule"></span>
-            <span class="memory-ticket-status" data-memory-ticket-status>OPEN / 01</span>
-            <span class="memory-ticket-barcode"></span>
-          </span>
-        </button>
-        <button class="product memory-slot" id="photo" type="button" data-category="photo" aria-label="Browse photo archive" aria-pressed="false">
-          <span class="memory-slot-code" aria-hidden="true">B2</span>
-          <span class="memory-ticket" aria-hidden="true">
-            <span class="memory-ticket-index">JIHANKI / ARCHIVE 02</span>
-            <strong class="memory-ticket-title">PHOTO</strong>
-            <span class="memory-ticket-subtitle">PHOTOGRAPHS</span>
-            <span class="memory-ticket-rule"></span>
-            <span class="memory-ticket-status" data-memory-ticket-status>OPEN / 02</span>
-            <span class="memory-ticket-barcode"></span>
-          </span>
-        </button>
-        <button class="product memory-slot" id="note" type="button" data-category="utau" aria-label="Browse utau archive" aria-pressed="false">
-          <span class="memory-slot-code" aria-hidden="true">B3</span>
-          <span class="memory-ticket" aria-hidden="true">
-            <span class="memory-ticket-index">JIHANKI / ARCHIVE 03</span>
-            <strong class="memory-ticket-title">UTAU</strong>
-            <span class="memory-ticket-subtitle">VOICEBANKS</span>
-            <span class="memory-ticket-rule"></span>
-            <span class="memory-ticket-status" data-memory-ticket-status>OPEN / 03</span>
-            <span class="memory-ticket-barcode"></span>
-          </span>
-        </button>
-        <button class="product memory-slot" id="yokai" type="button" data-category="text" aria-label="Browse docs archive" aria-pressed="false">
-          <span class="memory-slot-code" aria-hidden="true">B4</span>
-          <span class="memory-ticket" aria-hidden="true">
-            <span class="memory-ticket-index">JIHANKI / ARCHIVE 04</span>
-            <strong class="memory-ticket-title">DOCS</strong>
-            <span class="memory-ticket-subtitle">DOCUMENTS</span>
-            <span class="memory-ticket-rule"></span>
-            <span class="memory-ticket-status" data-memory-ticket-status>OPEN / 04</span>
-            <span class="memory-ticket-barcode"></span>
-          </span>
-        </button>
-        <button class="product memory-slot" id="music" type="button" data-category="music" aria-label="Browse music archive" aria-pressed="false">
-          <span class="memory-slot-code" aria-hidden="true">B5</span>
-          <span class="memory-ticket" aria-hidden="true">
-            <span class="memory-ticket-index">JIHANKI / ARCHIVE 05</span>
-            <strong class="memory-ticket-title">MUSIC</strong>
-            <span class="memory-ticket-subtitle">AUDIO WORKS</span>
-            <span class="memory-ticket-rule"></span>
-            <span class="memory-ticket-status" data-memory-ticket-status>OPEN / 05</span>
-            <span class="memory-ticket-barcode"></span>
-          </span>
-        </button>
-        <button class="product memory-slot" id="sound" type="button" data-category="sound" aria-label="Browse sound archive" aria-pressed="false">
-          <span class="memory-slot-code" aria-hidden="true">B6</span>
-          <span class="memory-ticket" aria-hidden="true">
-            <span class="memory-ticket-index">JIHANKI / ARCHIVE 06</span>
-            <strong class="memory-ticket-title">SOUND</strong>
-            <span class="memory-ticket-subtitle">FIELD RECORDINGS</span>
-            <span class="memory-ticket-rule"></span>
-            <span class="memory-ticket-status" data-memory-ticket-status>OPEN / 06</span>
-            <span class="memory-ticket-barcode"></span>
-          </span>
-        </button>
-        <button class="product memory-slot" id="text" type="button" data-category="text-index" aria-label="Browse notes archive" aria-pressed="false">
-          <span class="memory-slot-code" aria-hidden="true">B7</span>
-          <span class="memory-ticket" aria-hidden="true">
-            <span class="memory-ticket-index">JIHANKI / ARCHIVE 07</span>
-            <strong class="memory-ticket-title">NOTES</strong>
-            <span class="memory-ticket-subtitle">WRITTEN RECORDS</span>
-            <span class="memory-ticket-rule"></span>
-            <span class="memory-ticket-status" data-memory-ticket-status>OPEN / 07</span>
-            <span class="memory-ticket-barcode"></span>
-          </span>
-        </button>
-        <button class="product memory-slot" id="other" type="button" data-category="performance" aria-label="Browse perf archive" aria-pressed="false">
-          <span class="memory-slot-code" aria-hidden="true">B8</span>
-          <span class="memory-ticket" aria-hidden="true">
-            <span class="memory-ticket-index">JIHANKI / ARCHIVE 08</span>
-            <strong class="memory-ticket-title">PERF</strong>
-            <span class="memory-ticket-subtitle">LIVE / INTERACTIVE</span>
-            <span class="memory-ticket-rule"></span>
-            <span class="memory-ticket-status" data-memory-ticket-status>OPEN / 08</span>
-            <span class="memory-ticket-barcode"></span>
-          </span>
-        </button>
+      <!-- Eight original rectangular archive bays: category navigation only. -->
+      <div id="products" role="group" aria-label="Eight archive categories">
+        <button class="product" id="video" type="button" data-category="video" aria-label="Browse video archive" aria-pressed="false"><span class="product-label">VIDEO</span></button>
+        <button class="product" id="photo" type="button" data-category="photo" aria-label="Browse photo archive" aria-pressed="false"><span class="product-label">PHOTO</span></button>
+        <button class="product" id="note" type="button" data-category="utau" aria-label="Browse UTAU archive" aria-pressed="false"><span class="product-label">UTAU</span></button>
+        <button class="product" id="yokai" type="button" data-category="text" aria-label="Browse documents archive" aria-pressed="false"><span class="product-label">DOCS</span></button>
+        <button class="product" id="music" type="button" data-category="music" aria-label="Browse music archive" aria-pressed="false"><span class="product-label">MUSIC</span></button>
+        <button class="product" id="sound" type="button" data-category="sound" aria-label="Browse sound archive" aria-pressed="false"><span class="product-label">SOUND</span></button>
+        <button class="product" id="text" type="button" data-category="text-index" aria-label="Browse notes archive" aria-pressed="false"><span class="product-label">NOTES</span></button>
+        <button class="product" id="other" type="button" data-category="performance" aria-label="Browse performance archive" aria-pressed="false"><span class="product-label">PERF</span></button>
       </div>
 
       <!-- Secondary eight-button game-action bank; enabled only during active CRT gameplay. -->
@@ -397,13 +316,8 @@
           HOME
         </button>
 
-        <!-- Future-only controls from the Interaction Zone Map. Kept inert until their roles are approved. -->
-        <button id="refund-credit-placeholder" class="mapping-placeholder" type="button" hidden disabled aria-hidden="true" tabindex="-1"></button>
-        <button id="archive-access-placeholder" class="mapping-placeholder" type="button" hidden disabled aria-hidden="true" tabindex="-1"></button>
-        <button id="audio-toggle-placeholder" class="mapping-placeholder" type="button" hidden disabled aria-hidden="true" tabindex="-1"></button>
-        <div id="return-lever-placeholder" class="mapping-placeholder" hidden aria-hidden="true"></div>
-        <div id="service-lock-placeholder" class="mapping-placeholder" hidden aria-hidden="true"></div>
-        <div id="credit-indicator-placeholder" class="mapping-placeholder" hidden aria-hidden="true"></div>
+        <!-- Original COIN and HOME controls only; no speculative concept-board controls. -->
+
       </div>
 
       <!-- Pick-up slot -->

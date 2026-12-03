@@ -441,10 +441,10 @@ function renderScene() {
     : "SESSION ONLY / ARCHIVE UNCHANGED";
   const orientation = data.currentScene?.orientation || description;
   return (
-    '<main class="crt-game crt-game-scene crt-game-layout' +
+    '<main class="crt-game crt-game-scene crt-game-shell' +
     (weave ? " crt-game-memory-weave" : "") +
     '" aria-label="JIHANKI machine display / game-world state">' +
-    '<header class="crt-game-zone-a1"><span>JIHANKI / ' +
+    '<header class="crt-game-header"><span>JIHANKI / ' +
     subtitle +
     '</span><span class="crt-game-system-status">' +
     summary +
@@ -453,7 +453,7 @@ function renderScene() {
     " / NOTES " +
     noteCount +
     "</span></header>" +
-    '<section class="crt-game-zone-a2" aria-label="Machine display and interactions">' +
+    '<section class="crt-game-main" aria-label="Machine display and interactions">' +
     '<div class="crt-game-heading"><span class="crt-game-kicker">' +
     escapeHTML(String(display.layer || "TRACE").toUpperCase()) +
     " / " +
@@ -476,10 +476,10 @@ function renderScene() {
     renderMechanismState(data) +
     renderArchiveConnectionState(data) +
     "</section>" +
-    '<nav class="crt-game-zone-a3" aria-label="Cabinet interaction instructions"><span>USE THE ROUND CABINET CONTROLS TO OPERATE THIS DISPLAY</span><span>' +
+    '<nav class="crt-game-controls-hint" aria-label="Cabinet interaction instructions"><span>USE THE ROUND CABINET CONTROLS TO OPERATE THIS DISPLAY</span><span>' +
     (weave ? "1–5 / OPEN · 6–7 / CONNECT · 8 / RETURN" : "1–8 / MACHINE ACTIONS · ESC / EXIT TRACE") +
     "</span></nav>" +
-    '<footer class="crt-game-zone-a4"><p class="crt-game-notice" role="status" aria-live="polite">' +
+    '<footer class="crt-game-status"><p class="crt-game-notice" role="status" aria-live="polite">' +
     escapeHTML(notice || "SELECT A ROUND BUTTON TO INSPECT OR OPERATE THE MACHINE.") +
     '</p><p class="crt-game-footnote">' +
     escapeHTML(persistence) +

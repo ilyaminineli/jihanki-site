@@ -233,8 +233,19 @@ This first batch is intentionally curated. It does **not** claim to be the final
 - 2026-12-03 — Established archive-driven direction, the Uno-Misaki first thread, and milestone gates. Update this file after each verified implementation batch.
 
 
-## Parallel UI foundation — Figma cabinet mapping
+## Visual integration — preserve the original cabinet
 
-The machine's measured geometry is defined by [MACHINE_UI_MAPPING_SPEC.md](./MACHINE_UI_MAPPING_SPEC.md), sourced primarily from the Figma **Interaction zone map**. The eight rectangular archive slots remain the clickable category-navigation controls. The eight round physical buttons are a separate bank used for scene-specific game actions. The two systems must never be conflated. The CRT uses the mapped 466 × 336 safe area and A1–A4 zones.
+The Figma frames are concept references only. Their geometry, coordinate measurements, ticket artwork, fixed screen partitions, colours and speculative physical controls are not production requirements. See [FIGMA_GAMEPLAY_CONCEPT_NOTES.md](./FIGMA_GAMEPLAY_CONCEPT_NOTES.md) for the permitted gameplay ideas and explicit exclusions.
 
-The Figma **Game UI direction** frame is brainstorming material only. Its browse/inspect/confirm/dispense/collect/revisit ideas may inspire future game modes, but its mock data, example prices, and speculative control roles are not production requirements. HOME remains live; Archive, Refund and physical audio remain hidden/disabled placeholders until their control ownership is resolved.
+Production layout ownership stays with the original cabinet files:
+
+- `assets/jihanki_main.png` — cabinet artwork.
+- `css/machine-shell.css` — the original eight dark archive bays and physical cabinet controls.
+- `css/machine-screen.css` and `css/modular-style.css` — the original CRT frame and content scaling.
+- `css/game-action-buttons.css` — the separate round game-action hit areas.
+- `js/machine-layout.js` — responsive scaling of the existing 904 × 1656 cabinet canvas.
+- `index.html` — existing controls and archive navigation.
+
+Keep the eight rectangular category bays exactly as the original plain black slots with centred labels. Do not add ticket cards, B1–B8 badges, barcodes, mint outlines, mock contents, or alternate selector circles. Keep the eight round controls separate and reveal their game-action bank only during active gameplay. Keep the original CRT size and position; game content must adapt to it rather than resize the CRT to a concept-board measurement.
+
+COIN, HOME and MEMORY / PICK UP keep their current behaviour. Do not add speculative refund, archive-access, physical-audio, lever, service-lock or other controls from the Figma frames. If a concept conflicts with the established cabinet, discard the concept rather than modifying the cabinet.

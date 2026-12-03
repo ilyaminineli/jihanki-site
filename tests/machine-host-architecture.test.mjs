@@ -98,7 +98,7 @@ test("the canonical index entry preserves the original physical JIHANKI cabinet"
   );
 
   assert.match(html, /<div id="products"[^>]*>/, "the archive slot bank must have a stable container");
-  const selectorCount = [...html.matchAll(/class="product memory-slot"/g)].length;
+  const selectorCount = [...html.matchAll(/class="product"/g)].length;
   assert.equal(
     selectorCount,
     8,
@@ -362,7 +362,7 @@ test("the eight physical selectors preserve archive navigation inside game mode"
   }
   assert.match(html, /<div id="products"[^>]*>/, "the original archive slot bank must remain in index.html");
   assert.equal(
-    [...html.matchAll(/class="product memory-slot"/g)].length,
+    [...html.matchAll(/class="product"/g)].length,
     8,
     "all eight original archive slots must remain",
   );
@@ -384,7 +384,7 @@ test("the eight physical selectors preserve archive navigation inside game mode"
     const button = html.slice(buttonStart, buttonEnd);
     assert.match(button, new RegExp('data-category="' + category + '"'));
     assert.ok(
-      button.includes('<strong class="memory-ticket-title">' + label + '</strong>'),
+      button.includes('<span class="product-label">' + label + '</span>'),
       "slot #" + id + " must show its true archive category",
     );
   }

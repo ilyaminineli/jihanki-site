@@ -40,17 +40,7 @@
       const category = button.dataset.category === "text-index"
         ? "notes"
         : button.dataset.category;
-      const selected = activeCategory === category;
-      const records = window.JIHANKI_CATEGORIES?.items?.(category) || [];
-      const status = button.querySelector("[data-memory-ticket-status]");
-      button.setAttribute("aria-pressed", String(selected));
-      button.classList.toggle("is-selected", selected);
-      button.classList.toggle("is-empty", records.length === 0);
-      if (status) {
-        status.textContent = records.length
-          ? String(records.length).padStart(2, "0") + " RECORDS / OPEN"
-          : "NO RECORDS / OPEN";
-      }
+      button.setAttribute("aria-pressed", String(activeCategory === category));
     });
   }
   let lastFocusedElement = null;
