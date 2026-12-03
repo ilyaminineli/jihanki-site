@@ -3,10 +3,10 @@
 **Audit date:** 3 December 2026  
 **Repository:** [ilyaminineli/jihanki-site](https://github.com/ilyaminineli/jihanki-site)  
 **Locked branch:** game-design only  
-**Branch HEAD at start of coordinator reconciliation:** 3c7da7fbf178353ae28cb6b79ca2ccc263e3fe02  
-**Exact tested application/source candidate:** 1c3afc5ffbe2c8a6b9194025a941763d42f80faf  
+**Branch HEAD at start of coordinator reconciliation:** 4ac0f233d6b94db4a3ce2c048771a5ed903ed4c6  
+**Exact tested application/source candidate:** 4ac0f233d6b94db4a3ce2c048771a5ed903ed4c6  
 **Current main HEAD at comparison:** 1181d5e0b69ae85c5ecdcd88d4ea28fa51c29706  
-**Branch comparison:** 26 commits ahead / 0 behind main; merge base equals main HEAD  
+**Branch comparison:** 29 commits ahead / 0 behind main; merge base equals main HEAD  
 **Canonical player-facing application:** index.html
 
 The two commits after the tested source candidate and before this reconciliation changed only QA-owned documentation: the QA handoff, playtest guide and QA report. No runtime, test, world-data, CSS, HTML, service-worker or media path changed in those two commits. This audit is based on remote GitHub source and Actions evidence; no local checkout or working-tree status was available.
@@ -23,7 +23,7 @@ Three Marks and Memory Weave are existing implemented investigations, not propos
 - The active engine requires each connection's endpoints to have been viewed before confirmation. Confirmation is idempotent, saved in game-local state and recorded as a source-provenance-bearing Field Notebook entry.
 - The ordinary machine HOME exits game mode while preserving game progress. BACK TO TRACE is the separate in-mode return from a temporary archive view.
 
-**Automated integration verification is green at the exact tested source candidate.** GitHub Actions run [47125530253](https://github.com/ilyaminineli/jihanki-site/actions/runs/47125530253), on 1c3afc5, passed both the archive/reference integrity job and the desktop/mobile Chromium job. The archive job reports 133/133 full regression tests, 14/14 game-core tests, and every archive/reference step passing. Chromium passed at 1440×960 and 390×844 emulation with zero page errors and warnings. It exercises the Memory Weave route, evidence gates, saved provenance, Notebook, HOME/re-entry and ArrowLeft/ArrowRight hotspot focus cycling.
+**Automated integration verification is green at the exact tested branch HEAD.** QA baseline [47135111407](https://github.com/ilyaminineli/jihanki-site/actions/runs/47135111407) on 4ac0f23 reports 133/133 regression tests with zero failures, skips or TODOs. Archive/Browser run [47135111374](https://github.com/ilyaminineli/jihanki-site/actions/runs/47135111374) passed 14/14 game-core tests, all archive/reference stages, and desktop/mobile Chromium at 1440×960 and 390×844 emulation with zero reported page errors or warnings. The browser flow includes both Memory Weave connection gates, Notebook persistence/caveats, reopening canonical sources from recent Notebook entries and full history, returning to the exact Notebook context with opener focus restored, HOME/re-entry and ArrowLeft/ArrowRight hotspot focus cycling.
 
 **This is ready for owner testing, not release approval.** No uncoached participant session has occurred. Physical-device ergonomics, real assistive-technology use, owner visual acceptance and audible playback remain outstanding. The original JH-UI-001 ledger remains C1–C4 IN_PROGRESS and C5 BLOCKED. No correction is marked SOLVED or DEFERRED.
 
@@ -76,7 +76,7 @@ The canonical registry is expanded in [FEATURE_REGISTRY.md](../agents/FEATURE_RE
 | JH-FTR-019 — Standalone game page | game.html redirects to index.html; there is no supported separate-game route. | Rejected as player-facing architecture. | Keep rejected; do not restore a separate shell, launcher or iframe. |
 | JH-FTR-020 — Memory Weave / Uno-Misaki scene | Forecourt THREADS opens the in-CRT table; five canonical records open in the ordinary archive viewer and return through BACK TO TRACE. | Implemented and browser-verified. | Uncoached discovery and source comprehension remain open. |
 | JH-FTR-021 — Evidence-gated archive relationships | Two authored connections require all endpoints to be viewed; confirm is repeat-safe and persistent. | Implemented and browser-verified; focused tests pass. | Player must understand the two evidence types and their caveats without coaching. |
-| JH-FTR-022 — Source-linked game Field Notebook discoveries | Confirmed connection ID, endpoint sourceRecordIds, truth layer and caveat persist in the game Notebook entry. | Partially implemented at the visitor-presentation layer. | Data provenance is stored and tested, but current Notebook rendering does not visibly list sourceRecordIds or provide direct endpoint-reopen links. The playtest must check whether the visitor can meaningfully revisit evidence through Memory Weave/archive navigation. |
+| JH-FTR-022 — Source-linked game Field Notebook discoveries | Connection ID, endpoint sourceRecordIds, truth layer and caveat persist in the game Notebook entry. Recent CRT entries and full history in the existing #artifact window now show canonical source actions. | Implemented and verified at automated/browser level. | QA 133/133 and Archive/Browser run 47135111374 verify source actions from recent entries and full history, canonical archive record opening, Notebook-specific return, and opener focus restoration. Uncoached understanding/value remains untested. |
 
 ### Memory Weave source and caveat integrity
 
@@ -145,30 +145,29 @@ Specialists own their own handoffs. The Integration Coordinator updates only the
 | Web dialog adapter | Historical Web handoff passages say the public machine adapter does not exist. | Current Systems contract and machine.js expose openGameDialog/closeGameDialog; active host uses them. The latest Web handoff acknowledges this; preserve that implementation. |
 | Arrow-key hotspot evidence | Web's latest implementation handoff says the new behavior lacks a dedicated assertion. | QA commit 1c3af and browser workflow 47125530253 cover left/right movement and both wrap directions. Web handoff needs owner refresh. |
 | Sound and archive validation | Sound handoff cites archive workflow 1783 failing at the generated shell check. | Web regenerated sw-shell.js; current archive workflow 1788 passes shell, interface, archive/relationships/local assets and media manifest. Audible playback remains untested. |
-| Field Notebook “source-linked” presentation | Stored Notebook entry contains sourceRecordIds, truth layer and caveat; terminology can imply these are visibly linked in the UI. | Moderator protocol records that current renderer does not visibly list sourceRecordIds or expose direct endpoint-reopen links. Registry says partially implemented at the visitor-presentation layer; test the revisit route rather than assuming it exists. |
+| Field Notebook source revisit | Engine data previously stored sourceRecordIds without visitor-facing navigation. | Commit 32c839c2 adds source buttons to recent and full-history Notebook entries; run 47135111374 verifies opening canonical records via the existing archive viewer, returning to the Notebook context and restoring focus. The Game Designer's moderator protocol and Web/QA role handoffs must be refreshed; unfamiliar-player comprehension remains open. |
 | Global source count | A global 6 / 6 display can be mistaken for six Memory Weave endpoints. | The game-wide list is photo-02 plus the five Memory Weave endpoints; each connection has its own 2- or 3-endpoint prerequisite list. |
 | Field Impression scope | Existing optional UI/API can be misread as owner-approved frozen-slice scope. | JH-OWN-001 is still blocked. Feature exists as optional game-local interpretive state, not a required quest or canonical archive note. |
 | PR/release metadata | Historical audit describes branch divergence and PR #18 as if it were a game-design review path. | Current branch is 26 ahead / 0 behind. PR #18 is closed, draft, unmerged and points from docs/art-game-direction-and-milestones, not game-design. No merge/deploy approval is implied. |
 
 ## 8. Exact verification evidence
 
-### Exact tested source candidate
+### Exact tested branch head
 
-[GitHub Actions run 47125530253](https://github.com/ilyaminineli/jihanki-site/actions/runs/47125530253) tested 1c3afc5ffbe2c8a6b9194025a941763d42f80faf on game-design. The run is completed with success.
+[QA baseline 47135111407](https://github.com/ilyaminineli/jihanki-site/actions/runs/47135111407) and [Archive/Browser workflow 47135111374](https://github.com/ilyaminineli/jihanki-site/actions/runs/47135111374) both tested `4ac0f233d6b94db4a3ce2c048771a5ed903ed4c6` on `game-design` and completed successfully.
 
-- Archive/reference integrity job 144320751745: PASS all 12 workflow steps, including JavaScript syntax, public sitemap, SEO/routes, world/game-core validation, full regression diagnostic, generated offline shell, interface hierarchy/shell geometry, archive/relationships/local assets and media manifest.
-- Game-core tests: 14/14.
-- Full regression diagnostic: 133/133 passed, zero failed, skipped or TODO.
-- Desktop/mobile Chromium job 144320752198: PASS at desktop 1440 × 960 and mobile/touch emulation 390 × 844.
-- Browser report: two viewports, no page errors, no warnings and no horizontal overflow.
-- The tested route covers Forecourt/Three Marks and Memory Weave source opening, the two connection gates, confirmations, stored IDs/provenance/truth layers/caveats, Notebook and history, HOME hidden/aria-hidden/disabled action bank state, PHOTO re-entry and return to Forecourt.
-- ArrowLeft/ArrowRight hotspot focus checks include next, previous, first-to-last and last-to-first wrap. They check focus only; arrow keys do not activate a hotspot.
-- Axe-core reported zero violations in tested Memory Weave, Notebook and Notebook-history contexts at both viewports. This is automated scanning, not a full WCAG audit or assistive-technology acceptance.
-- Browser artifact: [jihanki-browser-qa-1788](https://github.com/ilyaminineli/jihanki-site/actions/runs/47125530253/artifacts/15732740454), artifact ID 15732740454.
+- QA baseline: 133 tests, 133 passed, 0 failed, 0 skipped, 0 TODO.
+- Archive/reference integrity job `144354985839`: PASS all stages, including syntax, sitemap, SEO/routes, 14/14 game-core, full 133-test regression diagnostic, offline-shell manifest, interface hierarchy/shell geometry, archive/relationships/local assets and media manifest.
+- Offline shell: all 68 discovered dependencies covered.
+- Archive validation: 361 runtime archive records/relationships/local paths validated; media manifest covers 341 assets.
+- Desktop/mobile Chromium job `144354984888`: PASS at desktop 1440 × 960 and mobile/touch emulation 390 × 844. Browser report: two viewports, zero reported errors, zero warnings.
+- The tested route covers Forecourt/Three Marks, both Memory Weave connection gates, confirmations, saved IDs/provenance/truth layers/caveats, Notebook and full history, HOME hidden/aria-hidden/disabled action bank state, PHOTO re-entry and return to Forecourt.
+- Notebook revisit checks: recent entries expose their own canonical source records; activating sound-12 opens the canonical archive viewer; BACK TO FIELD NOTEBOOK restores the same CRT Notebook panel and returns focus to the source action. Full history repeats this with photo-251 and restores focus to the history opener.
+- ArrowLeft/ArrowRight hotspot focus checks include next, previous and wrap at both ends. They move focus only; they do not activate a hotspot.
+- Axe-core reported zero violations in the tested Memory Weave, Notebook and Notebook-history contexts at both viewports. This is automated scanning, not a full WCAG audit or assistive-technology acceptance.
+- Browser artifact: [jihanki-browser-qa-1793](https://github.com/ilyaminineli/jihanki-site/actions/runs/47135111374/artifacts/15738372364), artifact ID `15738372364`.
 
-The previous generated offline-shell blocker is resolved. The current successful workflow verifies the generated shell and proceeds through interface and archive-reference validation.
-
-The branch head 3c7da7f is two documentation-only commits beyond 1c3afc5: QA handoff, playtest guide and QA report updates. No executable code changed in those two commits. The coordinator documentation commit associated with this audit is also documentation-only and has not been claimed as CI-tested source.
+The Notebook revisit implementation was committed as `32c839c2704ef4eb012725482fe6f184008b7619`; the generated offline-shell fingerprint refresh was committed as `4ac0f233d6b94db4a3ce2c048771a5ed903ed4c6`. The final tested branch head is `4ac0f23`. This audit update is coordinator-owned documentation only and is not represented as application source.
 
 ### Verification that is not complete
 
@@ -176,16 +175,16 @@ No unfamiliar-player session; physical device; real screen-reader/assistive-tech
 
 ## 9. Prioritised remaining work
 
-1. **P0 — Uncoached player evaluation.** Run the prepared Game Designer protocol for both Three Marks and Memory Weave on the exact source candidate. Record unprompted route discovery, participant wording, hypotheses, five-source comprehension, the documentary/interpretive distinction and caveats, the global 6 / 6 interpretation, Notebook revisiting, browser/device/input, viewport, timing and reproducible friction. Do not show moderator answers.
+1. **P0 — Uncoached player evaluation.** Refresh the Game Designer's moderator protocol to the new Notebook source-reopen path, then test both Three Marks and Memory Weave without coaching. Record unprompted route discovery, participant wording, hypotheses, five-source comprehension, documentary/interpretive caveats, global 6 / 6 understanding, whether source actions make Notebook discoveries genuinely revisitable, browser/device/input, viewport, timing and reproducible friction. Do not show moderator answers.
 2. **P0 — Owner correction acceptance.** Keep JH-UI-001 C1–C4 IN_PROGRESS and C5 BLOCKED until original item criteria are met with the exact commit and relevant browser/device evidence. Complete the remaining HOME, control recognition, visual parity, artifact-window wide/readability and integrated acceptance matrix.
 3. **P1 — Physical and assistive technology.** Test physical touch ergonomics and real keyboard/focus/reading paths on intended devices; conduct actual screen-reader/assistive-technology review. Axe/Playwright are not substitutes.
 4. **P1 — Sound acceptance.** Audition actual record playback and verify global machine mute, record-local mute, media binding, cue interruption/recovery and sound transitions through the single shared audio owner.
 5. **P1 — Resolve owner decision.** Obtain explicit JH-OWN-001 include/defer decision for optional Field Impression before expanding its scope.
-6. **P2 — Revisit usability.** Use player observations to decide whether the Field Notebook needs a clearer visible source-provenance/revisit path. Do not add direct source links or a new panel in advance of evidence.
+6. **P2 — Revisit usability.** The direct source-reopen path is now implemented in the existing Notebook views. Use player observations to decide whether its labels, placement and return context are understandable and useful; make no further UI expansion without evidence.
 7. **Deferred.** No additional archive cluster, room, quest, player-authored hypothesis editor, collectible type or sound-led puzzle until the two current investigations pass player testing and source review.
 
 ## 10. Git, branch and release boundary
 
-All coordinator writes are constrained to game-design. The branch currently fast-forwards main and is 26 commits ahead / 0 behind; this is repository comparison evidence, not merge approval. PR #18 is closed, draft and unmerged, and does not target game-design. No alternate branch, merge, deployment, reset, force-push, history rewrite or change to main was performed. Re-fetch and compare the remote branch head before every subsequent write.
+Notebook source-revisit implementation commit: `32c839c2704ef4eb012725482fe6f184008b7619`. Generated offline-shell fingerprint refresh commit: `4ac0f233d6b94db4a3ce2c048771a5ed903ed4c6`. All coordinator writes are constrained to game-design. The branch fast-forwards main and is 29 commits ahead / 0 behind; this is repository comparison evidence, not merge approval. PR #18 is closed, draft and unmerged, and does not target game-design. No alternate branch, merge, deployment, reset, force-push, history rewrite or change to main was performed.
 
 **Recommendation: READY FOR OWNER TESTING.** Automated integration, archive/reference integrity and the current desktop/mobile Chromium candidate pass. This recommendation authorises the next human-validation phase only; it is not release, merge or deployment approval.

@@ -3,10 +3,10 @@
 **Date:** 3 December 2026  
 **Repository:** [ilyaminineli/jihanki-site](https://github.com/ilyaminineli/jihanki-site)  
 **Locked branch:** game-design only  
-**Branch HEAD before this coordinator documentation commit:** 3c7da7fbf178353ae28cb6b79ca2ccc263e3fe02  
-**Exact tested application/source candidate:** 1c3afc5ffbe2c8a6b9194025a941763d42f80faf  
+**Branch HEAD before this coordinator documentation refresh:** 4ac0f233d6b94db4a3ce2c048771a5ed903ed4c6  
+**Exact tested application/source candidate:** 4ac0f233d6b94db4a3ce2c048771a5ed903ed4c6  
 **main HEAD at comparison:** 1181d5e0b69ae85c5ecdcd88d4ea28fa51c29706  
-**Branch comparison:** 26 ahead / 0 behind main  
+**Branch comparison:** 29 ahead / 0 behind main  
 **Canonical host:** index.html
 
 ## 1. Outcome
@@ -15,7 +15,7 @@ The cross-agent work is integrated into one JIHANKI cabinet experience. The exis
 
 The prior coordinator audit and board were materially stale. They cited an older runtime snapshot, superseded CI failures and an obsolete branch comparison. The canonical Feature Registry contained only JH-FTR-020–022 even though the Work Board tracked JH-FTR-001–022. Those coordinator-owned records have now been reconciled against the current source, handoffs and exact-source workflow.
 
-**Current recommendation: READY FOR OWNER TESTING.** Exact-candidate automated regression, archive/reference integrity and desktop/mobile Chromium checks pass. This is not an overall release, merge or deployment approval. Uncoached-player comprehension and physical-device, assistive-technology, owner visual and audible-playback acceptance remain open.
+**Current recommendation: READY FOR OWNER TESTING.** The exact tested branch head passes regression, archive/reference integrity and desktop/mobile Chromium, including the full Notebook source-revisit journey. This is not an overall release, merge or deployment approval. Uncoached-player comprehension and physical-device, assistive-technology, owner visual and audible-playback acceptance remain open.
 
 ## 2. Coordinator-owned records updated
 
@@ -38,7 +38,7 @@ No second registry, board or owner-correction tracker was created. The documenta
 | Return Channel / Three Marks | Implemented as a second in-CRT scene; five setup conditions plus a separate rhythm solution condition. | Enter from Forecourt through SEAM; operate relay, pipe, slip, cooling and cycle controls. |
 | Memory Weave | Implemented as a third in-CRT archive-led scene. | Forecourt THREADS; open the five canonical archive endpoints in the ordinary archive viewer. |
 | Evidence-gated connections | Two authored relationship IDs, each with its own required endpoints and truth layer. | Documentary two-view link and interpretive field-to-work link; each remains gated until its own endpoint list has been opened. |
-| Field Notebook | Connection discoveries are saved with sourceRecordIds, truth-layer classification and caveat. | Open Notebook using its scene-specific round control; full history uses the existing machine window. |
+| Field Notebook | Connection discoveries are saved with sourceRecordIds, truth-layer classification and caveat. | Recent CRT entries and full-history entries in the existing machine window expose each canonical endpoint as a reopen action; opening a record returns to the exact Notebook context. |
 | Cabinet controls | Eight rectangular archive selectors and eight separate round game controls coexist. | Archive selectors retain their category routes; round controls expose current scene actions and are hidden outside valid game display. |
 | HOME and BACK TO TRACE | Distinct return semantics are implemented. | HOME exits game mode to normal home without resetting the game save; BACK TO TRACE returns from temporary archive browsing. |
 | Machine dialog | Systems-owned openGameDialog/closeGameDialog adapter is present and used by the host. | Pocket details, Notebook history and Save / Status tools use the existing #artifact. |
@@ -47,23 +47,22 @@ No second registry, board or owner-correction tracker was created. The documenta
 
 ## 4. Verified automated and browser evidence
 
-Current exact candidate is 1c3afc5ffbe2c8a6b9194025a941763d42f80faf on game-design.
+Current exact branch HEAD is `4ac0f233d6b94db4a3ce2c048771a5ed903ed4c6` on game-design.
 
-[GitHub Actions run 47125530253](https://github.com/ilyaminineli/jihanki-site/actions/runs/47125530253) completed successfully:
+[QA baseline 47135111407](https://github.com/ilyaminineli/jihanki-site/actions/runs/47135111407) completed successfully: **133 tests, 133 passed, 0 failed, 0 skipped, 0 TODO**.
 
-- Archive/reference integrity job 144320751745 passed all 12 steps.
-- Full regression diagnostic: 133/133 passed; zero failures, skips or TODOs.
-- Game-core tests: 14/14 passed.
-- Syntax, sitemap, SEO/public routes, generated offline shell, interface hierarchy/shell geometry, archive relationships/local assets and media-manifest validation passed.
-- Desktop/mobile Chromium job 144320752198 passed at 1440 × 960 and 390 × 844 emulation.
-- Browser artifact 15732740454 records two viewports, zero browser errors/warnings and no horizontal overflow.
-- The test covers the active Memory Weave route, five endpoint views, relationship gating/confirmation, persisted connection/source provenance, Notebook/history, HOME, saved re-entry and return to Forecourt.
-- ArrowLeft/ArrowRight focus navigation is checked for next/previous movement and wrap at both ends. This is focus movement, not activation of a hotspot.
-- Axe-core reported zero violations in tested Memory Weave, Notebook and Notebook-history contexts. This remains automated accessibility scanning, not a full WCAG or assistive-technology assessment.
+[Archive/Browser run 47135111374](https://github.com/ilyaminineli/jihanki-site/actions/runs/47135111374) completed successfully:
 
-[Browser artifact](https://github.com/ilyaminineli/jihanki-site/actions/runs/47125530253/artifacts/15732740454).
+- Archive/reference integrity job `144354985839` passed all stages, including syntax, sitemap, SEO/public routes, 14/14 game-core tests, full 133/133 regression diagnostic, generated offline shell (68 dependencies), interface hierarchy/shell geometry, archive/relationships/local assets (361 runtime records) and media manifest (341 assets).
+- Desktop/mobile Chromium job `144354984888` passed at 1440 × 960 and 390 × 844 emulation.
+- Browser report: two viewports, zero reported page errors and zero warnings.
+- The browser flow tests both Memory Weave connections, stored endpoint provenance and caveats, Notebook and full history, source reopening from recent entries and full history, canonical archive rendering, Notebook-specific return and focus restoration, plus HOME/re-entry.
+- ArrowLeft/ArrowRight hotspot focus movement and wrap remain browser-tested. Focus movement does not activate hotspots.
+- Axe-core reports zero violations in the tested Memory Weave, Notebook and Notebook-history contexts; this remains automated scanning, not full assistive-technology acceptance.
 
-The branch HEAD 3c7da7f was two documentation-only commits beyond this tested candidate; their changed files were qa-engineer.md, CABINET_FORECOURT_PLAYTEST_GUIDE.md and CABINET_FORECOURT_QA_REPORT.md. No application or test source changed. This coordinator update is documentation-only; no claim is made that the new docs commit itself has been through CI.
+[Browser artifact jihanki-browser-qa-1793](https://github.com/ilyaminineli/jihanki-site/actions/runs/47135111374/artifacts/15738372364).
+
+Notebook source-revisit implementation commit: `32c839c2704ef4eb012725482fe6f184008b7619`. Generated offline-shell fingerprint refresh: `4ac0f233d6b94db4a3ce2c048771a5ed903ed4c6`. The tested code/QA candidate is 32c839c2 with the generated shell refresh at 4ac0f23; the final exact branch head is 4ac0f23.
 
 ## 5. Cross-agent reconciliation
 
@@ -91,7 +90,7 @@ Specialists own their handoffs. The shared Work Board and Feature Registry remai
 
 ## 6. Important limitations and unresolved design questions
 
-1. **Notebook revisit visibility:** the engine stores canonical endpoint sourceRecordIds and QA asserts them. The current Notebook renderer does not visibly display that list or give direct endpoint-reopen links. The playtest protocol correctly treats this as an observation question. Do not promise source links in the UI or implement a new revisit affordance before evidence.
+1. **Notebook revisit visibility:** the engine stores canonical endpoint sourceRecordIds and QA asserts them. Recent CRT Notebook entries and full-history entries now list their stored canonical sourceRecordIds as buttons. The tested browser flow confirms that these buttons reopen records in the canonical archive viewer, then return to the exact Notebook panel/history and restore focus to the initiating source action. This is implementation and automated-browser evidence; player comprehension and revisit usefulness still need the uncoached session.
 2. **Global 6 / 6 count:** it counts photo-02 plus the five Memory Weave endpoints. The Memory Weave investigation still contains five endpoints, not six.
 3. **Field Impression:** its optional game-local composer/API exists, but JH-OWN-001 remains blocked. It is not a required game mechanic or canonical archive Note.
 4. **Evidence caveats:** the documentary relationship does not prove capture order or route sequence; the interpretive relationship does not prove bicycle-bell audibility in the finished TUNNEL work.
@@ -103,7 +102,7 @@ Specialists own their handoffs. The shared Work Board and Feature Registry remai
 
 | Priority | Owner | Required action | Status |
 | --- | --- | --- | --- |
-| P0 | Game Designer + Project Owner / moderator | Run the no-spoiler uncoached Three Marks and Memory Weave session; record spontaneous discovery, verbatim reasoning, caveats, global source count understanding and Notebook revisit. | Not started |
+| P0 | Game Designer + Project Owner / moderator | Refresh the moderator protocol to reflect visible Notebook source actions, then run the no-spoiler uncoached Three Marks and Memory Weave session; record spontaneous discovery, verbatim reasoning, caveats, global source-count understanding and whether Notebook discoveries are genuinely revisitable. | Not started |
 | P0 | Systems Engineer | Refresh the canonical Systems handoff and integration guide to the current machine-dialog/save-provenance implementation and exact QA result. | Handoff refresh needed |
 | P0 | Web Developer | Refresh the canonical Web handoff to include QA's 1c3af ArrowLeft/ArrowRight browser assertion and current offline-shell result. | Handoff refresh needed |
 | P0 | Game Designer | Refresh the canonical design handoff to the current passing archive/browser result and keep playtest protocol explicitly unplayed. | Handoff refresh needed |
@@ -111,7 +110,7 @@ Specialists own their handoffs. The shared Work Board and Feature Registry remai
 | P1 | Project Owner / QA | Physical-device touch/readability, assistive technology, visual and full keyboard acceptance. | Not started |
 | P1 | Project Owner / Sound Designer | Audition archive audio, shared mute, per-record mute, machine cues and audio recovery. | Not started |
 | P1 | Project Owner | Decide JH-OWN-001 Field Impression include/defer. | Blocked |
-| P2 | Game Designer / Web / Systems | Reassess Notebook source revisit only if uncoached observations show a real friction point. | Deferred pending evidence |
+| P2 | Game Designer / Web / Systems | Observe whether the new Notebook source actions are discoverable, clearly labelled and useful; make further changes only from demonstrated friction. | Pending playtest evidence |
 
 ## 8. Git and release boundary
 
