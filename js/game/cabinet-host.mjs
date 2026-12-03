@@ -1249,7 +1249,12 @@ function ensureArtifactTraceAction() {
           actionName: "Back to the saved game scene, " + sceneLabel,
         });
 
-  actions.parentNode.insertBefore(panel, actions);
+  const metadata = artifactContent.querySelector(".artifact-meta");
+  if (metadata?.parentNode) {
+    metadata.insertAdjacentElement("afterend", panel);
+  } else {
+    actions.parentNode.insertBefore(panel, actions);
+  }
 }
 function handleTraceAction(action) {
   if (artifact?.classList.contains("open")) artifactClose?.click();
