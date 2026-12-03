@@ -668,6 +668,31 @@ function renderNotebookEntry(entry, preview = false) {
   const text = String(entry.text || "");
   const shown =
     preview && text.length > 180 ? text.slice(0, 177).trimEnd() + "…" : text;
+  const sourceRecords = Array.isArray(entry.sourceRecordIds)
+    ? [...new Set(entry.sourceRecordIds.map(String))]
+        .map(recordById)
+        .filter(Boolean)
+    : [];
+  const sourceMarkup = sourceRecords.length
+    ? '<div class="crt-game-notebook-sources"><span class="crt-game-notebook-sources-label">SOURCE RECORDS</span><div class="crt-game-notebook-source-list">' +
+      sourceRecords
+        .map((record) => {
+          const title = String(record.title || record.id);
+          return (
+            '<button type="button" class="crt-game-notebook-source" data-game-notebook-source="' +
+            escapeHTML(record.id) +
+            '" title="' +
+            escapeHTML(record.id) +
+            '" aria-label="Open canonical archive source: ' +
+            escapeHTML(title) +
+            '">' +
+            escapeHTML(title) +
+            "</button>"
+          );
+        })
+        .join("") +
+      "</div></div>"
+    : "";
   return (
     '<li><div class="crt-game-list-heading"><strong>' +
     escapeHTML(String(entry.truthLayer || "interpretive").toUpperCase()) +
@@ -675,7 +700,9 @@ function renderNotebookEntry(entry, preview = false) {
     escapeHTML(entry.kind || entry.type || "NOTE") +
     "</span></div><p>" +
     escapeHTML(shown) +
-    "</p></li>"
+    "</p>" +
+    sourceMarkup +
+    "</li>"
   );
 }
 
@@ -1087,14 +1114,38 @@ function ensureArtifactTraceAction() {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "crt-game-record-action";
-  button.dataset.gameTraceAction = gameMode ? "back" : "follow";
-  button.textContent = gameMode ? "BACK TO TRACE" : "FOLLOW RETURN TRACE";
+  const notebookReturn = gameMode && currentPanel === "notebook";
+  button.dataset.gameTraceAction = gameMode
+    ? notebookReturn
+      ? "notebook"
+      : "back"
+    : "follow";
+  button.textContent = !gameMode
+    ? "FOLLOW RETURN TRACE"
+    : notebookReturn
+      ? "BACK TO FIELD NOTEBOOK"
+      : "BACK TO TRACE";
   actions.append(button);
 }
 function handleTraceAction(action) {
   if (artifact?.classList.contains("open")) artifactClose?.click();
   if (action === "follow") enterGameMode();
+  else if (action === "notebook") announce("BACK IN THE FIELD NOTEBOOK.");
   else restoreGameDisplay("BACK TO THE SAME MACHINE SCENE.");
+}
+function openNotebookSourceRecord(button) {
+  const record = recordById(button?.dataset.gameNotebookSource || "");
+  if (!record) {
+    announce("THIS NOTEBOOK SOURCE IS NO LONGER AVAILABLE IN THE ARCHIVE.");
+    return false;
+  }
+  if (!gameMode || currentPanel !== "notebook" || machineInMaintenance()) {
+    announce("THE FIELD NOTEBOOK SOURCE CANNOT BE OPENED RIGHT NOW.");
+    return false;
+  }
+  announce("OPENING NOTEBOOK SOURCE / " + String(record.title || record.id) + ".");
+  window.JIHANKI_MACHINE?.openItem?.(record);
+  return true;
 }
 
 window.addEventListener("jihanki:event", (event) => {
@@ -1168,6 +1219,7 @@ if (screen) {
   screen.addEventListener(
     "click",
     (event) => {
+      const notebookSource = event.target.closest("[data-game-notebook-source]");
       const traceAction = event.target.closest("[data-game-hotspot]");
       const dialogButton = event.target.closest("[data-game-dialog]");
       const back = event.target.closest("[data-back-to-trace]");
@@ -1175,6 +1227,12 @@ if (screen) {
       const panel = event.target.closest("[data-game-panel]");
       const gameBack = event.target.closest("[data-game-return]");
       const notebookBack = event.target.closest("[data-game-notebook-return]");
+      if (notebookSource) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        openNotebookSourceRecord(notebookSource);
+        return;
+      }
       if (dialogButton) {
         event.preventDefault();
         event.stopImmediatePropagation();
@@ -1332,9 +1390,16 @@ if (artifactContent) {
   artifactContent.addEventListener(
     "click",
     (event) => {
+      const notebookSource = event.target.closest("[data-game-notebook-source]");
       const action = event.target.closest("[data-game-trace-action]");
       const exportButton = event.target.closest("[data-game-export]");
       const resetButton = event.target.closest("[data-game-reset]");
+      if (notebookSource) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        openNotebookSourceRecord(notebookSource);
+        return;
+      }
       if (exportButton) {
         event.preventDefault();
         event.stopImmediatePropagation();

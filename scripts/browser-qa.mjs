@@ -986,6 +986,85 @@ async function runViewport(browser, spec) {
       fullPage: true,
       animations: "disabled",
     });
+    const notebookSourceIds = await page
+      .locator("#screen-content [data-game-notebook-source]")
+      .evaluateAll((buttons) =>
+        buttons.map((button) => button.dataset.gameNotebookSource || ""),
+      );
+    const expectedNotebookSourceIds = [
+      "daily-2026-07-25",
+      "sound-12",
+      "tunnel",
+      "photo-251",
+      "photo-206",
+    ];
+    if (
+      notebookSourceIds.length !== expectedNotebookSourceIds.length ||
+      expectedNotebookSourceIds.some((id) => !notebookSourceIds.includes(id))
+    )
+      fail(
+        spec.name +
+          ": recent Field Notebook discoveries do not expose all five canonical source records.",
+      );
+
+    // A source reopened from the recent Notebook entry must use the canonical
+    // archive viewer and return to the same Notebook panel, not the scene.
+    const recentNotebookSource = page.locator(
+      '#screen-content [data-game-notebook-source="sound-12"]',
+    );
+    const expectedSoundTitle = await page.evaluate(
+      () =>
+        window.JIHANKI_ARCHIVE?.find((record) => record.id === "sound-12")
+          ?.title || "",
+    );
+    await activate(recentNotebookSource);
+    await page.locator("#artifact.open .artifact-title").waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
+    const reopenedSoundTitle = await page
+      .locator("#artifact-content .artifact-title")
+      .innerText();
+    if (!expectedSoundTitle || reopenedSoundTitle !== expectedSoundTitle)
+      fail(
+        spec.name +
+          ": the Field Notebook source action did not open canonical sound-12.",
+      );
+    const backToNotebook = page.locator(
+      '#artifact-content [data-game-trace-action="notebook"]',
+    );
+    await backToNotebook.waitFor({ state: "visible", timeout: 10000 });
+    if (!/BACK TO FIELD NOTEBOOK/i.test(await backToNotebook.innerText()))
+      fail(
+        spec.name +
+          ": a record opened from the Notebook does not offer a Notebook-specific return.",
+      );
+    await activate(backToNotebook);
+    await page.waitForFunction(
+      () => !document.getElementById("artifact")?.classList.contains("open"),
+      null,
+      { timeout: 5000 },
+    );
+    if (
+      !/FIELD NOTEBOOK/i.test(
+        await page.locator("#screen-content .crt-game-panel h2").innerText(),
+      )
+    )
+      fail(
+        spec.name +
+          ": returning from a recent Notebook source lost the Field Notebook panel.",
+      );
+    const recentSourceFocusReturned = await page.evaluate(() =>
+      document.activeElement?.matches(
+        '#screen-content [data-game-notebook-source="sound-12"]',
+      ) || false,
+    );
+    if (!recentSourceFocusReturned)
+      fail(
+        spec.name +
+          ": closing a recent Notebook source did not restore focus to its opener.",
+      );
+
     const historyOpener = page.locator(
       '#screen-content [data-game-dialog="notebook-history"]',
     );
@@ -1034,6 +1113,61 @@ async function runViewport(browser, spec) {
       ),
       fullPage: true,
       animations: "disabled",
+    });
+
+    // The full history uses the same canonical source action inside the
+    // machine-owned window. Replacing the history panel with a record must
+    // still return to the exact Notebook context and its history opener.
+    const historySource = page.locator(
+      '#artifact-content [data-game-notebook-source="photo-251"]',
+    );
+    await historySource.waitFor({ state: "visible", timeout: 10000 });
+    const expectedPortalTitle = await page.evaluate(
+      () =>
+        window.JIHANKI_ARCHIVE?.find((record) => record.id === "photo-251")
+          ?.title || "",
+    );
+    await activate(historySource);
+    await page.locator("#artifact.open .artifact-title").waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
+    const reopenedPortalTitle = await page
+      .locator("#artifact-content .artifact-title")
+      .innerText();
+    if (!expectedPortalTitle || reopenedPortalTitle !== expectedPortalTitle)
+      fail(
+        spec.name +
+          ": Field Notebook history did not open canonical photo-251.",
+      );
+    const historyBackToNotebook = page.locator(
+      '#artifact-content [data-game-trace-action="notebook"]',
+    );
+    await historyBackToNotebook.waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
+    await activate(historyBackToNotebook);
+    await page.waitForFunction(
+      () => !document.getElementById("artifact")?.classList.contains("open"),
+      null,
+      { timeout: 5000 },
+    );
+    const historyFocusRestored = await page.evaluate(() =>
+      document.activeElement?.matches(
+        '#screen-content [data-game-dialog="notebook-history"]',
+      ) || false,
+    );
+    if (!historyFocusRestored)
+      fail(
+        spec.name +
+          ": a source opened from Notebook history did not restore focus to the history opener.",
+      );
+
+    await activate(historyOpener);
+    await page.locator("#artifact.open").waitFor({
+      state: "visible",
+      timeout: 10000,
     });
     await activate(page.locator("#artifact-close"));
     await page.waitForFunction(

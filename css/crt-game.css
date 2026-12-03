@@ -291,6 +291,43 @@
 #screen-content .crt-game-list p {
   margin: 4px 0 0;
 }
+#screen-content .crt-game-notebook-sources {
+  display: grid;
+  gap: 3px;
+  margin-top: 5px;
+  padding-top: 4px;
+  border-top: 1px solid var(--jhk-color-gray-255-a-1400);
+}
+#screen-content .crt-game-notebook-sources-label {
+  color: var(--jhk-color-gray-255-a-6500);
+  font: 5px/1.3 var(--jhk-font-mono);
+  letter-spacing: 0.08em;
+}
+#screen-content .crt-game-notebook-source-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+#screen-content .crt-game-notebook-source {
+  min-width: 0;
+  min-height: 19px;
+  margin: 0;
+  padding: 3px 5px;
+  border: 1px solid var(--jhk-color-gray-255-a-2400);
+  background: var(--jhk-color-gray-0-a-5200);
+  color: var(--jhk-color-gray-221);
+  font: 5.5px/1.3 var(--jhk-font-mono);
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+#screen-content .crt-game-notebook-source:hover {
+  background: var(--jhk-color-gray-0-a-8800);
+}
+#screen-content .crt-game-notebook-source:focus-visible {
+  outline: 2px solid var(--jhk-color-gray-221);
+  outline-offset: 2px;
+}
 #screen-content .crt-game-empty-item {
   color: var(--jhk-color-gray-255-a-5600);
   font: 7px/1.5 var(--jhk-font-mono);
