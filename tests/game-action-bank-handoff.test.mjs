@@ -800,6 +800,27 @@ test("the existing home CRT and canonical PHOTO record route remain unchanged", 
     "the established CRT styling must not be redesigned for the trace",
   );
 
+  const openItemStart = machine.indexOf("function openItem(item, receipt)");
+  const purchaseStart = machine.indexOf("function purchase(item)", openItemStart);
+  assert.ok(
+    openItemStart >= 0 && purchaseStart > openItemStart,
+    "the canonical archive record renderer remains machine-owned",
+  );
+  const openItem = machine.slice(openItemStart, purchaseStart);
+  const titlePosition = openItem.indexOf('<h1 class="artifact-title">');
+  const metadataPosition = openItem.indexOf('<div class="artifact-meta">');
+  const bodyPosition = openItem.indexOf('<div id="artifact-body">');
+  const relationsPosition = openItem.indexOf("renderRelations(item)");
+  const actionsPosition = openItem.indexOf('<div class="artifact-actions"></div>');
+  assert.ok(
+    titlePosition >= 0 &&
+      metadataPosition > titlePosition &&
+      bodyPosition > metadataPosition &&
+      relationsPosition > bodyPosition &&
+      actionsPosition > relationsPosition,
+    "the machine-owned canonical record keeps its title, metadata, body, relations and generic action structure",
+  );
+
   assert.match(
     host,
     /currentRecordId !== "photo-02"/,
@@ -807,13 +828,18 @@ test("the existing home CRT and canonical PHOTO record route remain unchanged", 
   );
   assert.match(
     host,
-    /actions\.append\(button\)/,
-    "the existing record action area retains FOLLOW RETURN TRACE",
+    /artifactContent\.querySelector\("\.artifact-meta"\)/,
+    "the trace UI must attach to the source record metadata boundary",
   );
-  assert.doesNotMatch(
+  assert.match(
     host,
-    /metadata\.insertAdjacentElement/,
-    "the archive record layout must not be rearranged by the game host",
+    /metadata\.insertAdjacentElement\("afterend", panel\)/,
+    "the contextual trace panel must sit directly after metadata and before the archive body",
+  );
+  assert.match(
+    host,
+    /artifactContent\.querySelector\("\[data-trace-navigation\]"\)/,
+    "the host must prevent duplicate trace panels when archive content changes",
   );
 });
 
