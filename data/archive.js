@@ -3662,10 +3662,10 @@ const ARCHIVE = {
       group: "Gakupo birthday / 31 July",
       file: "media/photo/photos_from_japan/addition_5/31.7.26.15.19-3.jpg",
       description:
-        "Julia preparing aubergines with mushrooms in the small SAIKONEON kitchen for the Gakupo birthday celebration on 31 July. She describes this as a touching story and says she will provide a longer first-person account separately; that account is not reconstructed here.",
+        "Takismana (Julia) preparing aubergines and mushrooms in the small SAIKONEON kitchen for Gakupo's birthday meal on 31 July. Transcript 133 now supplies the first-person account linked from this photograph.",
       metadata: {
-        locations: ["Lake Saiko", "Yamanashi"],
-        related: ["daily-2026-07-31"],
+        locations: ["Lake Saiko", "SAIKONEON", "Yamanashi"],
+        related: ["daily-2026-07-31", "photo-229"],
       },
     },
     {
@@ -5356,8 +5356,12 @@ const ARCHIVE = {
       project: "japan-expedition",
       group: "DAILY EXPEDITION",
       description:
-        "A small celebration for Gakupo's birthday during the Japan stay.",
+        "Takismana's first-person account of the 31 July Gakupo birthday at SAIKONEON: the previous-evening supermarket trip, shared cooking, candles and sparklers, a deer call, a return visit to Uno-Misaki Tunnel, and the birthday greeting video.",
       documentId: "daily-2026-07-31",
+      metadata: {
+        locations: ["Lake Saiko", "SAIKONEON", "Yamanashi", "Uno-Misaki Tunnel"],
+        related: ["photo-229", "photo-233", "daily-2026-07-25"],
+      },
     },
     {
       id: "daily-2026-08-01",
