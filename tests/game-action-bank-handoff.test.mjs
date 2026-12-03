@@ -221,12 +221,9 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
     forecourtCompareStart,
     forecourtCompareEnd,
   );
-  assert.match(
-    forecourtCompare,
-    /accessibleName: "Compare the three marks \(available in Return Channel\)"/,
-  );
-  assert.match(forecourtCompare, /glyph: "compare"/);
-  assert.match(forecourtCompare, /disabled: true/);
+  assert.match(forecourtCompare, /label: "THREADS"/);
+  assert.match(forecourtCompare, /hotspot: "archive-thread-entry"/);
+  assert.doesNotMatch(forecourtCompare, /disabled: true/);
   assert.doesNotMatch(mapping, /WAIT|forecourt-wait/);
   const expectedActions = [
     ["FACE", "cabinet-face"],
