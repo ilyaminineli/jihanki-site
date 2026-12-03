@@ -1471,11 +1471,52 @@ if (pickupButton) {
   );
 }
 
+function moveHotspotFocus(event) {
+  const active = event.target?.closest?.(
+    ".crt-game-stage .crt-game-hotspot[data-game-hotspot]",
+  );
+  if (!active || !screen?.contains(active)) return false;
+
+  // Follow the renderer's deterministic DOM order (upper/lower band, then
+  // left-to-right). Only visible, enabled hotspots participate in the cycle.
+  const hotspots = Array.from(
+    screen.querySelectorAll(
+      ".crt-game-stage .crt-game-hotspot[data-game-hotspot]",
+    ),
+  ).filter(
+    (button) =>
+      !button.disabled &&
+      button.getAttribute("aria-hidden") !== "true" &&
+      button.getClientRects().length > 0 &&
+      window.getComputedStyle(button).visibility !== "hidden",
+  );
+  const index = hotspots.indexOf(active);
+  if (index < 0 || hotspots.length < 2) return false;
+
+  const step = event.key === "ArrowRight" ? 1 : -1;
+  const next = (index + step + hotspots.length) % hotspots.length;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  hotspots[next].focus();
+  return true;
+}
+
 document.addEventListener(
   "keydown",
   (event) => {
     if (!gameMode || event.ctrlKey || event.metaKey || event.altKey) return;
     const target = event.target;
+    if (
+      (event.key === "ArrowLeft" || event.key === "ArrowRight") &&
+      gameViewDisplayed &&
+      !artifact?.classList.contains("open") &&
+      !machineInMaintenance() &&
+      !target?.isContentEditable &&
+      !target?.closest?.('input, textarea, select, [contenteditable="true"]') &&
+      moveHotspotFocus(event)
+    ) {
+      return;
+    }
     if (
       !artifact?.classList.contains("open") &&
       !machineInMaintenance() &&
