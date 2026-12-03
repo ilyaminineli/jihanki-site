@@ -240,54 +240,65 @@ try {
       item.type === "image" &&
       item.category === "photo",
   );
-  if (festivalPhotos.length !== 2)
-    report("Nagahama Furusato Festival must retain its two event photographs.");
-  const expectedFestivalPhotoIds = ["photo-179", "photo-180"];
+  const expectedFestivalPhotoIds = ["photo-180"];
   const actualFestivalPhotoIds = festivalPhotos.map((item) => item.id).sort();
   if (
     JSON.stringify(actualFestivalPhotoIds) !==
     JSON.stringify(expectedFestivalPhotoIds)
   ) {
     report(
-      "Nagahama festival photographs must remain the confirmed photo-179/photo-180 pair.",
+      "Nagahama event documentation must reference photo-180 only; photo-179 is dated 2 August.",
     );
   }
-  const festivalPhotoById = new Map(
-    festivalPhotos.map((item) => [item.id, item]),
-  );
-  for (const [id, otherId] of [
-    ["photo-179", "photo-180"],
-    ["photo-180", "photo-179"],
-  ]) {
-    const record = festivalPhotoById.get(id);
-    if (!record) continue;
-    if (
-      !record.file?.endsWith(
-        id === "photo-179" ? "2.8.26.16.38.jpg" : "addition_4 (8).jpg",
-      )
-    ) {
-      report(
-        "Nagahama festival photograph has an unexpected source path: " + id,
-      );
-    }
-    if (
-      record.date !== "2026-08-15" ||
-      record.metadata?.locations?.length !== 1 ||
-      record.metadata.locations[0] !== "Nagahama"
-    ) {
-      report(
-        "Nagahama festival photograph must retain its confirmed date and canonical locality: " +
-          id,
-      );
-    }
-    const related = record.metadata?.related || [];
-    if (!related.includes(otherId) || !related.includes(festivalEventId)) {
-      report(
-        "Nagahama festival photograph must retain its pair and event metadata links: " +
-          id,
-      );
-    }
+  const festivalPhoto = festivalPhotos.find((item) => item.id === "photo-180");
+  if (
+    !festivalPhoto?.file?.endsWith("addition_4 (8).jpg") ||
+    festivalPhoto.date !== "2026-08-15" ||
+    festivalPhoto.metadata?.locations?.length !== 1 ||
+    festivalPhoto.metadata.locations[0] !== "Nagahama" ||
+    !(festivalPhoto.metadata?.related || []).includes(festivalEventId) ||
+    (festivalPhoto.metadata?.related || []).includes("photo-179")
+  ) {
+    report(
+      "Nagahama festival photograph photo-180 must retain its confirmed 15 August date and canonical locality without the 2 August photo-179 link.",
+    );
   }
+  const separateHanabiPhoto = archive.find((item) => item.id === "photo-179");
+  if (
+    separateHanabiPhoto?.date !== "2026-08-02T16:38" ||
+    separateHanabiPhoto?.metadata?.eventId === festivalEventId ||
+    !(separateHanabiPhoto?.metadata?.related || []).includes("daily-2026-08-02")
+  ) {
+    report(
+      "photo-179 must remain a separate 2 August 2026 capture linked to the 2 August daily chapter.",
+    );
+  }
+  const captureTimestampPattern =
+    /(?:^|\/)(\d{1,2})\.(\d{1,2})\.(\d{2})\.(\d{2})\.(\d{2})(?:-\d+)?\.[^.]+$/;
+  archive.forEach((record) => {
+    const match = String(record.file || "").match(captureTimestampPattern);
+    if (!match) return;
+    const [, day, month, shortYear, hour, minute] = match;
+    const expected =
+      "20" +
+      shortYear +
+      "-" +
+      String(month).padStart(2, "0") +
+      "-" +
+      String(day).padStart(2, "0") +
+      "T" +
+      String(hour).padStart(2, "0") +
+      ":" +
+      String(minute).padStart(2, "0");
+    if (record.date !== expected) {
+      report(
+        "Timestamped photo date must match its source filename: " +
+          record.id +
+          " -> " +
+          expected,
+      );
+    }
+  });
   const relationAudit = context.window.JIHANKI_RELATIONSHIPS?.validate?.();
   if (relationAudit?.unresolvedSources?.length) {
     report(
@@ -1064,7 +1075,6 @@ if (documentText) {
         } else {
           for (const id of [
             festivalEventId,
-            "photo-179",
             "photo-180",
             "nagahama-vox-song_1",
             "nagahama-vox-song_2",
@@ -1084,8 +1094,8 @@ if (documentText) {
           ) || "";
         if (
           !festivalSearchText.includes("nagahama furusato festival") ||
-          !festivalSearchText.includes("photo-179") ||
-          !festivalSearchText.includes("photo-180")
+          !festivalSearchText.includes("photo-180") ||
+          festivalSearchText.includes("photo-179")
         ) {
           report(
             "Nagahama event material must remain discoverable through the structured document full-text index.",
@@ -1525,7 +1535,6 @@ if (documentText) {
           {
             source: "event-2026-08-15-nagahama-furusato-festival",
             targets: [
-              "photo-179",
               "photo-180",
               "nagahama-vox-song_1",
               "nagahama-vox-song_2",
@@ -1603,7 +1612,7 @@ if (documentText) {
             ["nagahama-vox-song_1", "Nagahama"],
             ["nagahama-vox-song_2", "Nagahama"],
             ["nagahama-vox-story", "Nagahama"],
-            ["photo-179", "Nagahama"],
+            ["photo-179", "Lake Saiko"],
             ["photo-180", "Nagahama"],
           ],
         ];
