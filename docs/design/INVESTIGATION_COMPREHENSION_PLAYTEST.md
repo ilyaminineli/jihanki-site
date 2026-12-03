@@ -5,7 +5,7 @@
 **Registered task:** JH-DES-001 — Game Designer handoff and implementation-checklist reconciliation  
 **Feature scope:** JH-FTR-020 (Memory Weave), JH-FTR-021 (evidence-gated archive connections), JH-FTR-022 (source-linked game Field Notebook discoveries)  
 **Player-facing surface:** Not player-facing. This document is for the moderator only.  
-**Current branch inspected:** game-design — b16a75a3040b8f352b3354b2f06b3a435741d2d8
+**Current application/source candidate inspected:** game-design — 3a4fb6deb1d289655d710e7a98d3b241c57253b7
 
 This document fills the Game Designer's playtest-design gap for the two existing investigations. It supplements, and does not replace, the QA-owned [Cabinet Forecourt Playtest Guide](../qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md). QA's guide remains authoritative for technical setup, save/reset safety, device/accessibility checks, archive regression and bug recording. The [Archive-Driven Gameplay Execution Plan](../ARCHIVE_DRIVEN_GAMEPLAY_EXECUTION_PLAN.md) remains the implementation-order authority.
 
@@ -126,7 +126,9 @@ After they have had a chance to inspect the Notebook naturally, ask:
 - “Can you find the material you would want to inspect again?”
 - “What is still kept in the archive, and what belongs only to this game?”
 
-Do not imply that every Notebook entry contains clickable links or a direct source-reopen control. Record the actual path the participant can find: Notebook → scene/thread → source record, or any point where they cannot continue.
+Recent Notebook entries and the full-history view expose a SOURCE RECORDS list when an entry's stored source IDs resolve to canonical archive records. Each source is a native button labelled with the record title. Observe whether the participant discovers these controls without prompting, understands that they open archive evidence, and can choose the source they intended to revisit. Do not point the controls out before the unprompted observation window has ended.
+
+When a participant activates a source button, the existing machine archive viewer opens the canonical record. Its existing BACK TO FIELD NOTEBOOK action returns to the game Notebook context. Observe recent-entry and full-history routes separately: record which source action they used, whether the correct record opened, whether the expected Notebook view/context was restored, and whether focus returned to the initiating control. Do not assume the participant noticed the return action merely because the record opened. Entries with no resolvable canonical source IDs do not show source-reopen buttons.
 
 If they do not open the Notebook, record that as a discoverability observation. A moderator may invite a Notebook review only after the unprompted observation window has ended; label the resulting evidence **prompted**, not discovered.
 
@@ -187,7 +189,7 @@ Do not silently upgrade the interpretive relationship to a documentary claim. Do
 
 The engine records a confirmed connection ID and creates a game-local Notebook entry containing the discovery text, truth-layer label, connection-discovery kind and canonical endpoint IDs (sourceRecordIds). Confirmation is idempotent: repeating the same confirmation should not create a duplicate discovery. Save/export/import and legacy-save handling belong to the Systems/QA verification path.
 
-**Important current presentation boundary:** at the inspected branch HEAD, the Notebook renderer visibly presents the entry's truth-layer label, entry kind and text. The renderer does not visibly print the stored sourceRecordIds or render endpoint-reopen links in the entry itself. Do not tell a participant that the entry contains a visible source-link list. Test whether they can find the related sources again through the existing Memory Weave/archive navigation, and record any friction between the source-linked saved data and what the Notebook visibly exposes.
+**Current presentation:** recent entries and the full-history view use the same source-linked entry presentation. When canonical records resolve, a SOURCE RECORDS block contains native buttons with accessible names identifying each canonical archive record. Activating a button opens that record through the existing machine archive viewer; the existing BACK TO FIELD NOTEBOOK action returns to the same Notebook context. The browser regression route covers a recent entry and a full-history entry, including source opening, Notebook-context return and focus restoration. This is implementation/automated-browser evidence, not proof that an unfamiliar visitor will find, understand or value the controls. Observe the full loop unprompted and record any mismatch between the intended source, the opened record, the restored Notebook view and focus. A source button is shown only when its stored ID resolves to a canonical archive record.
 
 The game Field Notebook is separate from canonical Notes, archive Collection and transaction receipts. It is visitor-local game state; it does not rewrite archive records.
 
@@ -240,7 +242,7 @@ Do not turn every hesitation into a defect. Productive uncertainty is part of th
 1. **Do not add content first.** No extra room, archive cluster, quest, lore, collectible category, sound-led puzzle or free-form graph mechanic is authorised by this playtest.
 2. **Separate observation from diagnosis.** A participant's interpretation is evidence about comprehension, not permission to rewrite canonical archive material.
 3. **Preserve truth layers and caveats.** Any correction must keep the documentary two-view relationship distinct from the interpretive field-to-work relationship and retain both explicit limits.
-4. **Treat revisitability as a real question.** The engine's stored endpoint provenance is not proof that the visitor can visibly open those endpoints from the Notebook. Any future improvement to that route must be based on observed friction and handed to the owner of the relevant host/engine interface.
+4. **Treat revisitability as a comprehension question, not an existence question.** Recent entries and full history now visibly expose canonical source-reopen buttons. Observe whether visitors discover and understand them; whether the intended canonical record opens; whether BACK TO FIELD NOTEBOOK restores the expected recent/history context and focus; and whether the source actions make a saved discovery genuinely useful to revisit. Any further improvement must be based on observed friction and handed to the owner of the relevant host/engine interface.
 5. **Use the correct role boundary.** Game Design records clue/explanation/interaction-design proposals. Web owns the host/rendering/CSS; Systems owns state, persistence and engine APIs; QA owns independent verification; the Integration Coordinator owns shared task and feature tracking.
 6. **Do not infer owner approval.** Field Impression remains outside this task's required participant path pending JH-OWN-001. It is optional and must not be made a condition of either investigation.
 7. **Keep acceptance honest.** A prepared protocol is not a completed playtest. Record participant count, device, exact build, results and limitations only after a real session has occurred.

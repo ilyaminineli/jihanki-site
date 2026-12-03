@@ -1,12 +1,12 @@
 # JIHANKI — Cross-Agent Integration Audit
 
-**Audit date:** 3 December 2026  
+**Audit date:** 4 December 2026  
 **Repository:** [ilyaminineli/jihanki-site](https://github.com/ilyaminineli/jihanki-site)  
 **Locked branch:** game-design only  
-**Branch HEAD at start of coordinator reconciliation:** 4ac0f233d6b94db4a3ce2c048771a5ed903ed4c6  
-**Exact tested application/source candidate:** 4ac0f233d6b94db4a3ce2c048771a5ed903ed4c6  
+**Branch HEAD before this coordinator documentation refresh:** 6131e1f11bc747e02c74a66d2df611a550b8de03  
+**Exact tested application/source candidate:** 3a4fb6deb1d289655d710e7a98d3b241c57253b7  
 **Current main HEAD at comparison:** 1181d5e0b69ae85c5ecdcd88d4ea28fa51c29706  
-**Branch comparison:** 29 commits ahead / 0 behind main; merge base equals main HEAD  
+**Branch comparison:** 69 commits ahead / 0 behind main; merge base equals main HEAD  
 **Canonical player-facing application:** index.html
 
 The two commits after the tested source candidate and before this reconciliation changed only QA-owned documentation: the QA handoff, playtest guide and QA report. No runtime, test, world-data, CSS, HTML, service-worker or media path changed in those two commits. This audit is based on remote GitHub source and Actions evidence; no local checkout or working-tree status was available.
@@ -23,7 +23,7 @@ Three Marks and Memory Weave are existing implemented investigations, not propos
 - The active engine requires each connection's endpoints to have been viewed before confirmation. Confirmation is idempotent, saved in game-local state and recorded as a source-provenance-bearing Field Notebook entry.
 - The ordinary machine HOME exits game mode while preserving game progress. BACK TO TRACE is the separate in-mode return from a temporary archive view.
 
-**Automated integration verification is green at the exact tested branch HEAD.** QA baseline [47135111407](https://github.com/ilyaminineli/jihanki-site/actions/runs/47135111407) on 4ac0f23 reports 133/133 regression tests with zero failures, skips or TODOs. Archive/Browser run [47135111374](https://github.com/ilyaminineli/jihanki-site/actions/runs/47135111374) passed 14/14 game-core tests, all archive/reference stages, and desktop/mobile Chromium at 1440×960 and 390×844 emulation with zero reported page errors or warnings. The browser flow includes both Memory Weave connection gates, Notebook persistence/caveats, reopening canonical sources from recent Notebook entries and full history, returning to the exact Notebook context with opener focus restored, HOME/re-entry and ArrowLeft/ArrowRight hotspot focus cycling.
+**Automated integration verification is green on the exact application/source candidate.** QA baseline [47212614199](https://github.com/ilyaminineli/jihanki-site/actions/runs/47212614199) on 3a4fb6de reports 139/139 regression tests with zero failures, skips or TODOs. Archive/Browser run [47212614197](https://github.com/ilyaminineli/jihanki-site/actions/runs/47212614197) passed 14/14 game-core tests, all archive/reference stages, the 69-dependency offline shell, interface hierarchy/shell geometry, the 341-asset media manifest, and desktop/mobile Chromium at 1440×960 and 390×844 emulation with zero reported page errors or warnings. The tested browser route covers the existing cabinet and three-scene game slice, including source-linked Notebook navigation and return behaviours.
 
 **This is ready for owner testing, not release approval.** No uncoached participant session has occurred. Physical-device ergonomics, real assistive-technology use, owner visual acceptance and audible playback remain outstanding. The original JH-UI-001 ledger remains C1–C4 IN_PROGRESS and C5 BLOCKED. No correction is marked SOLVED or DEFERRED.
 
@@ -49,6 +49,22 @@ The binding architecture decision is satisfied in source:
 
 Relevant sources: [index.html](https://github.com/ilyaminineli/jihanki-site/blob/game-design/index.html), [cabinet-host.mjs](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/game/cabinet-host.mjs), [machine.js](https://github.com/ilyaminineli/jihanki-site/blob/game-design/js/machine.js), [JIHANKI Machine Integration Contract](https://github.com/ilyaminineli/jihanki-site/blob/game-design/docs/project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md).
 
+### Active runtime and ownership map
+
+The player route was traced from the actual script elements in index.html. The page loads archive/machine scripts in dependency order, followed by the cabinet game host as the final script entry; cabinet-host.mjs has no static ESM imports. This is the active application path, not a second app shell.
+
+| Runtime boundary | Active entry/source | Responsibility and ownership |
+| --- | --- | --- |
+| Canonical page and physical cabinet | index.html | Owns the one public application, original cabinet/CRT, eight archive selectors, eight round game actions, COIN, HOME, MEMORY / PICK UP, #screen-content, shared #artifact window and machine announcer. |
+| Archive/source data and services | data/archive.js, data/relationships/record-links.js, place-links.js, trails.js; js/archive-documents.js, categories.js, relationships.js, geography.js, temporal.js, collection.js, receipts.js, inventory.js and existing map/museum/media/discovery modules | Canonical archive records and their relationships stay archive-owned. Browsing, Collection, receipts and map/chronology services remain part of the existing cabinet rather than being reimplemented inside the game. |
+| Shared audio | js/audio.js with the existing soundscape/listening-room integration | JIHANKI_AUDIO remains the single machine audio owner. Game scene profiles use that boundary; no second game player or independent mute state is introduced. |
+| Responsive cabinet layout and machine orchestration | js/machine-layout.js then js/machine.js | Layout geometry and cabinet interactions are established before game mode. The machine owns normal archive presentation, the shared artifact lifecycle, public game-dialog adapter and HOME exit transition. |
+| Game conditions, state, persistence and engine | js/game-conditions.js → js/game-state.js → js/game-save.js → js/game-engine.js | Ordered classic-script dependencies. The public engine header explicitly excludes DOM rendering and audio playback; state/conditions/save stay separate from host presentation and archive data. |
+| Game host/presentation adapter | js/game/cabinet-host.mjs, last script loaded by index.html | Mounts game presentation into the existing #screen-content, maps physical controls and CRT actions to the engine, and invokes the machine's existing archive/dialog/audio owners. It is not a new page or application root. |
+| World and machine data | data/game/world.json and existing game data/contracts | Authored scene, hotspot, object, connection and presentation definitions consumed by the existing game runtime. They remain game data and do not rewrite canonical archive records. |
+| Offline shell | sw.js imports generated sw-shell.js; scripts/build-service-worker-shell.mjs is the generator | Service worker owns install/activate/fetch and bounded runtime cache policy. sw-shell.js is generated output; current manifest covers 69 discovered dependencies and fingerprints dependency content. Cache cleanup remains separate from local game-save storage. |
+
+game.html was verified as a redirect-only compatibility endpoint (meta refresh and window.location.replace to index.html). It is not a second playable destination. The host uses the existing machine artifact window for expanded Notebook history and object/save views; no second dialog or reader is introduced.
 ## 4. Feature inventory and verdict
 
 The canonical registry is expanded in [FEATURE_REGISTRY.md](../agents/FEATURE_REGISTRY.md). The following is the cross-agent integration verdict, not a claim that every manual acceptance gate has passed.
@@ -152,22 +168,19 @@ Specialists own their own handoffs. The Integration Coordinator updates only the
 
 ## 8. Exact verification evidence
 
-### Exact tested branch head
+### Exact tested application/source candidate
 
-[QA baseline 47135111407](https://github.com/ilyaminineli/jihanki-site/actions/runs/47135111407) and [Archive/Browser workflow 47135111374](https://github.com/ilyaminineli/jihanki-site/actions/runs/47135111374) both tested `4ac0f233d6b94db4a3ce2c048771a5ed903ed4c6` on `game-design` and completed successfully.
+[QA baseline 47212614199](https://github.com/ilyaminineli/jihanki-site/actions/runs/47212614199) and [Archive/Browser workflow 47212614197](https://github.com/ilyaminineli/jihanki-site/actions/runs/47212614197) both tested 3a4fb6deb1d289655d710e7a98d3b241c57253b7 on game-design and completed successfully.
 
-- QA baseline: 133 tests, 133 passed, 0 failed, 0 skipped, 0 TODO.
-- Archive/reference integrity job `144354985839`: PASS all stages, including syntax, sitemap, SEO/routes, 14/14 game-core, full 133-test regression diagnostic, offline-shell manifest, interface hierarchy/shell geometry, archive/relationships/local assets and media manifest.
-- Offline shell: all 68 discovered dependencies covered.
-- Archive validation: 361 runtime archive records/relationships/local paths validated; media manifest covers 341 assets.
-- Desktop/mobile Chromium job `144354984888`: PASS at desktop 1440 × 960 and mobile/touch emulation 390 × 844. Browser report: two viewports, zero reported errors, zero warnings.
-- The tested route covers Forecourt/Three Marks, both Memory Weave connection gates, confirmations, saved IDs/provenance/truth layers/caveats, Notebook and full history, HOME hidden/aria-hidden/disabled action bank state, PHOTO re-entry and return to Forecourt.
-- Notebook revisit checks: recent entries expose their own canonical source records; activating sound-12 opens the canonical archive viewer; BACK TO FIELD NOTEBOOK restores the same CRT Notebook panel and returns focus to the source action. Full history repeats this with photo-251 and restores focus to the history opener.
-- ArrowLeft/ArrowRight hotspot focus checks include next, previous and wrap at both ends. They move focus only; they do not activate a hotspot.
-- Axe-core reported zero violations in the tested Memory Weave, Notebook and Notebook-history contexts at both viewports. This is automated scanning, not a full WCAG audit or assistive-technology acceptance.
-- Browser artifact: [jihanki-browser-qa-1793](https://github.com/ilyaminineli/jihanki-site/actions/runs/47135111374/artifacts/15738372364), artifact ID `15738372364`.
+- QA baseline job 144633719761: 139 tests, 139 passed, 0 failed, 0 skipped, 0 TODO.
+- Archive/reference job 144633719723: PASS all stages, including JavaScript syntax, sitemap generation/check (2 public routes), SEO/public routes, game/world validation, 14/14 game-core, full 139-test regression diagnostic, offline-shell validation, interface hierarchy/shell geometry, archive/relationships/local assets and media-manifest validation.
+- Offline shell: all 69 discovered dependencies covered. Regression tests exercise dependency discovery, legacy trailing-comma parsing, canonical deterministic generation, content fingerprint changes and direct malformed-manifest diagnostics.
+- Media manifest: current at 341 assets.
+- Desktop/mobile Chromium job 144633720394: PASS at desktop 1440 × 960 and mobile/touch emulation 390 × 844. Browser report: two viewports, zero reported page errors, zero warnings.
+- The browser route exercises the existing cabinet-hosted game slice and current Notebook source-reopen route, including return behaviours covered by the active browser QA script.
+- Browser artifact: [jihanki-browser-qa-1835](https://github.com/ilyaminineli/jihanki-site/actions/runs/47212614197/artifacts/15777396685), artifact ID 15777396685.
 
-The Notebook revisit implementation was committed as `32c839c2704ef4eb012725482fe6f184008b7619`; the generated offline-shell fingerprint refresh was committed as `4ac0f233d6b94db4a3ce2c048771a5ed903ed4c6`. The final tested branch head is `4ac0f23`. This audit update is coordinator-owned documentation only and is not represented as application source.
+The parser regression test was committed before the production fix. The test-only candidate failed on trailing-comma parsing and non-string entries; the production correction was committed at 657c271f0cc447240a3584eaf2643388f8f71921. The shell fingerprint was refreshed and generated array formatting canonicalized; the exact source candidate tested above is 3a4fb6de. A later workflow-only commit adds a real --write plus git diff --exit-code check before --check, and its archive job has passed the regeneration and integrity steps. These are remote GitHub Actions results; no local checkout or local test execution is claimed.
 
 ### Verification that is not complete
 
@@ -175,7 +188,7 @@ No unfamiliar-player session; physical device; real screen-reader/assistive-tech
 
 ## 9. Prioritised remaining work
 
-1. **P0 — Uncoached player evaluation.** Refresh the Game Designer's moderator protocol to the new Notebook source-reopen path, then test both Three Marks and Memory Weave without coaching. Record unprompted route discovery, participant wording, hypotheses, five-source comprehension, documentary/interpretive caveats, global 6 / 6 understanding, whether source actions make Notebook discoveries genuinely revisitable, browser/device/input, viewport, timing and reproducible friction. Do not show moderator answers.
+1. **P0 — Uncoached player evaluation.** The moderator protocol now reflects the existing Notebook source-reopen controls. Arrange and run a real uncoached session for Three Marks and Memory Weave without coaching. Record unprompted route discovery, participant wording, hypotheses, five-source comprehension, documentary/interpretive caveats, global 6 / 6 understanding, whether source actions make Notebook discoveries genuinely revisitable, browser/device/input, viewport, timing and reproducible friction. Do not show moderator answers.
 2. **P0 — Owner correction acceptance.** Keep JH-UI-001 C1–C4 IN_PROGRESS and C5 BLOCKED until original item criteria are met with the exact commit and relevant browser/device evidence. Complete the remaining HOME, control recognition, visual parity, artifact-window wide/readability and integrated acceptance matrix.
 3. **P1 — Physical and assistive technology.** Test physical touch ergonomics and real keyboard/focus/reading paths on intended devices; conduct actual screen-reader/assistive-technology review. Axe/Playwright are not substitutes.
 4. **P1 — Sound acceptance.** Audition actual record playback and verify global machine mute, record-local mute, media binding, cue interruption/recovery and sound transitions through the single shared audio owner.
@@ -185,6 +198,7 @@ No unfamiliar-player session; physical device; real screen-reader/assistive-tech
 
 ## 10. Git, branch and release boundary
 
-Notebook source-revisit implementation commit: `32c839c2704ef4eb012725482fe6f184008b7619`. Generated offline-shell fingerprint refresh commit: `4ac0f233d6b94db4a3ce2c048771a5ed903ed4c6`. All coordinator writes are constrained to game-design. The branch fast-forwards main and is 29 commits ahead / 0 behind; this is repository comparison evidence, not merge approval. PR #18 is closed, draft and unmerged, and does not target game-design. No alternate branch, merge, deployment, reset, force-push, history rewrite or change to main was performed.
+The exact tested application/source candidate is 3a4fb6deb1d289655d710e7a98d3b241c57253b7; main remains 1181d5e0b69ae85c5ecdcd88d4ea28fa51c29706. GitHub comparison at the start of this coordinator documentation refresh reports 69 commits ahead / 0 behind, with merge base equal to main. This is repository comparison evidence, not merge approval. PR #18 remains closed, draft, unmerged and unrelated to game-design. Coordinator-owned documentation/protocol changes are committed only to game-design; no write is made to main, no branch is created, and no merge, PR action, release or deployment is implied.
 
-**Recommendation: READY FOR OWNER TESTING.** Automated integration, archive/reference integrity and the current desktop/mobile Chromium candidate pass. This recommendation authorises the next human-validation phase only; it is not release, merge or deployment approval.
+**Recommendation: READY FOR THE UNCOACHED OWNER-ARRANGED EVALUATION.** Automated technical integration is green. This is not a claim that human evaluation, physical-device acceptance, assistive-technology acceptance, visual owner review or sound audition has occurred, and it is not release/merge approval.
+
