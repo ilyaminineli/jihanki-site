@@ -851,6 +851,15 @@
       '>Trails</button><button type="button" data-map-mode="pins" ' +
       (selected === "pins" ? 'aria-pressed="true"' : "") +
       ">Pins</button></div></div>" +
+      '<p class="map-mode-description">' +
+      (selected === "memory"
+        ? "Memory shows geographic relationships between remembered places. It is an overlay of connections, not a second place directory."
+        : selected === "trails"
+          ? "Trails are documented journeys: follow the recorded order of stops. A line is shown only where the journey sequence is sufficiently supported; it is not a GPS track."
+          : selected === "pins"
+            ? "Pins preserve source map links whose exact place names may be unknown."
+            : "Places is the geographic index: browse where archive records are located. Connections belong to Memory; journey sequences belong to Trails.") +
+      "</p>" +
       (selected === "pins"
         ? '<div class="map-pin-references">' + pinsMarkup() + "</div>"
         : '<div class="map-legend">' +
