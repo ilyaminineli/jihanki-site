@@ -50,8 +50,8 @@ test("the eight new game-action controls have a complete design mapping matching
       "button_5",
       126,
       1213,
-      "COMPARE",
-      "available in Return Channel",
+      "THREADS",
+      "archive-thread-entry",
       "COMPARE",
       "three-cut-marks",
     ],
@@ -732,7 +732,7 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.ok(
     pocketRouteBranchStart >= 0 &&
       pocketRouteBranchEnd > pocketRouteBranchStart &&
-      pocketRouteBranch.includes('dialog = ["pocket-object-details"') &&
+      /dialog\s*=\s*\[\s*"pocket-object-details"/.test(pocketRouteBranch) &&
       pocketRouteBranch.includes("renderPocketDetailsDialog(objectId)"),
     "Pocket details must resolve the selected object and use its stable machine-dialog ID",
   );

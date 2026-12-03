@@ -299,7 +299,7 @@ function renderHotspots(display) {
         y +
         '"' +
         ' aria-label="' +
-        escapeHTML(spot.label || spot.id) +
+        escapeHTML((spot.shortLabel ? spot.shortLabel + " — " : "") + (spot.label || spot.id)) +
         '" title="' +
         escapeHTML(spot.label || spot.id) +
         '">' +

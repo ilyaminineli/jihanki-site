@@ -150,7 +150,7 @@ The layout file gives positions but no labels or gameplay semantics. The followi
 | `button_2`    | **PHOTO** — open canonical `photo-02` via `photo-two`               | **PIPE** — select LISTEN at `return-pipe`                                 |
 | `button_3`    | **LISTEN** — select `forecourt-hum`                                 | **USE SLIP** — use `slip-slot`                                            |
 | `button_4`    | **SEAM** — enter Return Channel via `service-seam`                  | **COOLING** — toggle `cooling-switch`                                     |
-| `button_5`    | **COMPARE** — unavailable in Forecourt; available in Return Channel | **COMPARE** — invoke `three-cut-marks`                                    |
+| `button_5`    | **THREADS** — open the Uno-Misaki archive relationship table | **COMPARE** — invoke `three-cut-marks`                                    |
 | `button_6`    | **STATUS** — open the game-local Status panel                       | **CYCLE** — toggle `pulse-cycle-selector` between STEADY and THREE / REST |
 | `button_7`    | **POCKET** — open game inventory                                    | **POCKET** — open game inventory                                          |
 | `button_8`    | **NOTEBOOK** — open game Field Notebook                             | **NOTEBOOK** — open game Field Notebook                                   |
@@ -178,7 +178,7 @@ The following icon metaphors are design guidance for the Web Developer. They ide
 | 2 / Forecourt      | Open the documentary photograph                                                   |
 | 3 / Forecourt      | Listen to the forecourt signal                                                    |
 | 4 / Forecourt      | Enter the Return Channel                                                          |
-| 5 / Forecourt      | Compare the three marks (available in Return Channel)                             |
+| 5 / Forecourt      | Open the Uno-Misaki archive relationship table                                    |
 | 6 / Forecourt      | Open game status                                                                  |
 | 7 / Forecourt      | Open the game Pocket                                                              |
 | 8 / Forecourt      | Open the game Field Notebook                                                      |
@@ -555,4 +555,4 @@ The selector and cooling state are separate saved flags. A wrong comparison does
 
 ### Action-bank dependency adjustment
 
-The Return Channel's button_6 is CYCLE, replacing the earlier inert control mapping so the new mechanism can be operated through the existing physical game-action bank. Button_5 retains COMPARE semantics in both scenes: it invokes the Three Marks comparison in Return Channel and is natively disabled in Forecourt, where its accessible name explains that the action is available in Return Channel. The active world, schema and engine no longer expose WAIT. All eight original archive selectors and the measured round-control geometry remain unchanged. Automated control-state and browser checks cover this mapping; physical-device ergonomics and assistive-technology acceptance remain open.
+The Return Channel's button_6 is CYCLE, replacing the earlier inert control mapping so the new mechanism can be operated through the existing physical game-action bank. Button_5 is scene-specific: THREADS opens the Uno-Misaki archive relationship table in Forecourt, while COMPARE invokes the Three Marks comparison in Return Channel. Both actions remain available only in the scene where they have an authored destination. The active world, schema and engine no longer expose WAIT. All eight original archive selectors and the measured round-control geometry remain unchanged. Automated control-state and browser checks cover this mapping; physical-device ergonomics and assistive-technology acceptance remain open.

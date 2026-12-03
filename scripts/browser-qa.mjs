@@ -532,18 +532,22 @@ async function runViewport(browser, spec) {
             " has no visible keyboard focus indicator.",
         );
     }
-    const compareDisabled = await page
-      .locator("#game-action-5")
-      .evaluate((button) => button.disabled);
-    if (!compareDisabled)
+    const threadsAction = await page.locator("#game-action-5").evaluate((button) => ({
+      disabled: button.disabled,
+      accessibleName: button.getAttribute("aria-label") || "",
+    }));
+    if (
+      threadsAction.disabled ||
+      !/Uno-Misaki archive relationship table/i.test(threadsAction.accessibleName)
+    )
       fail(
         spec.name +
-          ": Forecourt COMPARE should be disabled and omitted from keyboard traversal.",
+          ": Forecourt button 5 must expose the enabled THREADS archive-entry action.",
       );
     actionBankKeyboard = {
       tested: true,
       tabSequence,
-      skippedDisabledCompare: true,
+      enabledThreadsEntry: true,
     };
   }
 
