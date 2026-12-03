@@ -2784,21 +2784,20 @@ const ARCHIVE = {
     {
       id: "photo-180",
       title:
-        "Nagahama Furusato Festival — second fireworks frame over Lake Saiko",
+        "Nagahama Furusato Festival — fireworks over the lake",
       date: "2026-08-15",
       type: "image",
       category: "photo",
-      group: "Nagahama Furusato Festival / Lake Saiko fireworks",
+      group: "Nagahama Furusato Festival / 15 August 2026",
       file: "media/photo/photos_from_japan/addition_4/addition_4 (8).jpg",
       description:
-        "Second fireworks frame from the Nagahama Furusato Festival on 15 August 2026. It records a different moment from the first frame. The companion corrects the previous lake attribution: the fireworks are over Lake Saiko, where the travellers were staying, rather than Lake Kawaguchi.",
+        "Fireworks photographed at the Nagahama Furusato Festival on 15 August 2026. This is the retained event photograph; the separate lakeshore image is dated 2 August and is not an earlier frame in this sequence.",
       metadata: {
         eventId: "event-2026-08-15-nagahama-furusato-festival",
         locations: ["Nagahama"],
-        related: ["photo-179", "event-2026-08-15-nagahama-furusato-festival"],
+        related: ["event-2026-08-15-nagahama-furusato-festival"],
         editorialSource: "docs/notes/photo_comments_record_129_en.md",
-        locationAttribution:
-          "Lake Saiko; contributor correction to previous Lake Kawaguchi label",
+        locationAttribution: "Nagahama; no more precise camera position assigned",
       },
     },
     {
@@ -5626,7 +5625,7 @@ const ARCHIVE = {
       project: "japan-expedition",
       group: "EVENT / LAKE KAWAGUCHI",
       description:
-        "Fireworks above Lake Kawaguchi on 15 August 2026. photo-180 is the retained event photograph.",
+        "Fireworks above Lake Kawaguchi on 15 August 2026. One photograph is retained in the event collection.",
       documentId: "event-2026-08-15-nagahama-furusato-festival",
       metadata: {
         eventId: "event-2026-08-15-nagahama-furusato-festival",
