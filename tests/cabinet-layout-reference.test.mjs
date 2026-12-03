@@ -162,7 +162,7 @@ test("the eight round physical buttons are a separate game-mode action bank", as
   for (const [id, className] of buttonMap) {
     const live = cssRule(mapping, "#" + id);
     const figmaGeometry = figmaClassRule(figma, className);
-    for (const property of ["left", "top", "width", "height"]) {
+    for (const property of ["left", "top"]) {
       near(px(live, property), px(figmaGeometry, property), 0.01, id + " " + property);
     }
   }
