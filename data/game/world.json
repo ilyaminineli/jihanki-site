@@ -4,7 +4,14 @@
   "title": "Cabinet Forecourt — CRT Trace",
   "description": "An optional fictional machine-world trace reached through the canonical PHOTO archive and rendered entirely inside the original JIHANKI CRT. The physical cabinet remains the persistent world and interface.",
   "startingSceneId": "cabinet-forecourt",
-  "archiveRecordIds": ["photo-02"],
+  "archiveRecordIds": [
+    "photo-02",
+    "photo-251",
+    "photo-206",
+    "daily-2026-07-25",
+    "sound-12",
+    "tunnel"
+  ],
   "audio": {
     "ambient": "media/sound/jihanki-sfx/jihanki-music-loop.opus",
     "description": "Use only the original window.JIHANKI_AUDIO owner and shared mute preference. Ambient sound is optional and never carries an essential clue."
@@ -20,7 +27,9 @@
       "description": "The display shows a vending machine beneath a roadside shelter. Its CRT is on, but there is no clear instruction on the screen.",
       "orientation": "Open PHOTO / photo-02, then select FOLLOW RETURN TRACE to enter or resume this view. HOME returns to JIHANKI home without deleting your game save. Select BACK TO TRACE after browsing an archive record.",
       "entryConditions": [],
-      "exits": ["machine-interior"],
+      "exits": [
+        "machine-interior"
+      ],
       "spots": [
         {
           "id": "cabinet-face",
@@ -74,6 +83,18 @@
             "y": 57
           },
           "response": "The CRT switches to a diagram of the machine's return channel."
+        },
+        {
+          "id": "archive-thread-entry",
+          "label": "Open the archive relationship table",
+          "shortLabel": "THREADS",
+          "action": "enter",
+          "targetSceneId": "memory-weave",
+          "position": {
+            "x": 50,
+            "y": 52
+          },
+          "response": "THE CRT SWITCHES TO A SMALL INDEX OF PHOTOGRAPHS, VISIT NOTES, SOUND, AND A WORK. THE ARCHIVE RECORDS REMAIN UNCHANGED."
         }
       ]
     },
@@ -87,7 +108,9 @@
       "description": "A small service diagram shows a relay plate, a return pipe and a paper slot. Three marks are stamped beside the relay.",
       "orientation": "Select BACK TO TRACE to return here after archive browsing. MEMORY / PICK UP opens your Pocket. HOME returns to JIHANKI home without deleting your game save. Select RETURN TO CABINET FORECOURT to leave this view.",
       "entryConditions": [],
-      "exits": ["cabinet-forecourt"],
+      "exits": [
+        "cabinet-forecourt"
+      ],
       "spots": [
         {
           "id": "relay-plate",
@@ -169,6 +192,126 @@
           "offText": "CYCLE SELECTED / STEADY. Pressure remains across the marks instead of releasing between contacts."
         }
       ]
+    },
+    {
+      "id": "memory-weave",
+      "title": "Memory Weave",
+      "subtitle": "ARCHIVE / UNO-MISAKI THREAD",
+      "layer": "internal",
+      "truthLayer": "fictional",
+      "environment": "crt-memory-weave",
+      "description": "A working table for one documented visit. Open the canonical archive sources first, then confirm the relationships they establish together. No source is hidden behind this scene.",
+      "orientation": "Open each of the five archive records with the cabinet controls. The two connection actions become available when their source records have been viewed. RETURN takes you back to the Cabinet Forecourt. The archive itself remains browsable at all times.",
+      "exits": [
+        "cabinet-forecourt"
+      ],
+      "archiveRecordIds": [
+        "photo-251",
+        "photo-206",
+        "daily-2026-07-25",
+        "sound-12",
+        "tunnel"
+      ],
+      "spots": [
+        {
+          "id": "thread-photo-portal",
+          "label": "Open the named tunnel portal photograph",
+          "shortLabel": "PHOTO / PORTAL",
+          "action": "archive-record",
+          "archiveRecordId": "photo-251",
+          "position": {
+            "x": 11,
+            "y": 48
+          },
+          "response": "THE PORTAL SIGN READS 宇の岬トンネル. OPEN THE RECORD AND CHECK ITS LOCATION AND DATE CONTEXT."
+        },
+        {
+          "id": "thread-photo-interior",
+          "label": "Open the illuminated tunnel interior photograph",
+          "shortLabel": "PHOTO / INTERIOR",
+          "action": "archive-record",
+          "archiveRecordId": "photo-206",
+          "position": {
+            "x": 30,
+            "y": 48
+          },
+          "response": "THE INTERIOR IMAGE IS CATALOGUED TO UNO-MISAKI TUNNEL. COMPARE IT WITH THE NAMED PORTAL."
+        },
+        {
+          "id": "thread-diary",
+          "label": "Open the 25 July field diary",
+          "shortLabel": "DIARY / 25 JUL",
+          "action": "archive-record",
+          "archiveRecordId": "daily-2026-07-25",
+          "position": {
+            "x": 50,
+            "y": 48
+          },
+          "response": "THE DATED ENTRY DESCRIBES THE NIGHT VISIT, PHOTOGRAPHS, AND SOUND RECORDING."
+        },
+        {
+          "id": "thread-bell",
+          "label": "Open the bicycle-bell recording",
+          "shortLabel": "SOUND / BELL",
+          "action": "archive-record",
+          "archiveRecordId": "sound-12",
+          "position": {
+            "x": 70,
+            "y": 48
+          },
+          "response": "THE RECORD IDENTIFIES THIS AS THE BICYCLE BELL RUNG DURING THE UNO-MISAKI VISIT."
+        },
+        {
+          "id": "thread-work",
+          "label": "Open the TUNNEL audiovisual work",
+          "shortLabel": "WORK / TUNNEL",
+          "action": "archive-record",
+          "archiveRecordId": "tunnel",
+          "position": {
+            "x": 89,
+            "y": 48
+          },
+          "response": "THE WORK TREATS UNO-MISAKI TUNNEL AS A SPACE OF RECORDED TRACES. FOLLOW ITS SOURCE RELATIONSHIPS."
+        },
+        {
+          "id": "connect-tunnel-views",
+          "label": "Connect the two tunnel views",
+          "shortLabel": "CONNECT / VIEWS",
+          "action": "connect",
+          "connectionId": "uno-misaki-two-views",
+          "position": {
+            "x": 25,
+            "y": 83
+          },
+          "response": "COMPARE THE PORTAL AND INTERIOR RECORDS AS TWO VIEWS OF ONE NAMED PLACE.",
+          "incompleteText": "OPEN BOTH PHOTO / PORTAL AND PHOTO / INTERIOR BEFORE CONFIRMING THIS CONNECTION."
+        },
+        {
+          "id": "connect-field-work",
+          "label": "Connect the visit, recording, and work",
+          "shortLabel": "CONNECT / FIELD",
+          "action": "connect",
+          "connectionId": "uno-misaki-field-to-work",
+          "position": {
+            "x": 68,
+            "y": 83
+          },
+          "response": "COMPARE THE DATED DIARY, BICYCLE-BELL RECORDING, AND TUNNEL AUDIOVISUAL WORK.",
+          "incompleteText": "OPEN DIARY / 25 JUL, SOUND / BELL, AND WORK / TUNNEL BEFORE CONFIRMING THIS CONNECTION."
+        },
+        {
+          "id": "return-from-memory-weave",
+          "label": "Return to Cabinet Forecourt",
+          "shortLabel": "RETURN / HOME",
+          "action": "enter",
+          "targetSceneId": "cabinet-forecourt",
+          "position": {
+            "x": 92,
+            "y": 83
+          },
+          "response": "THE CRT RETURNS TO CABINET FORECOURT. THE CONFIRMED CONNECTIONS REMAIN IN YOUR GAME SAVE."
+        }
+      ]
     }
   ],
   "objects": [
@@ -182,8 +325,12 @@
       "sourceRecordIds": [],
       "stackable": false,
       "persistent": true,
-      "useTargets": ["slip-slot"],
-      "availableSceneIds": ["cabinet-forecourt"]
+      "useTargets": [
+        "slip-slot"
+      ],
+      "availableSceneIds": [
+        "cabinet-forecourt"
+      ]
     },
     {
       "id": "obj-return-rubbing",
@@ -256,6 +403,33 @@
         }
       ],
       "solutionFailureText": "STEADY leaves one blurred band across all three contacts. The pipe's three pulses are separated by a pause; the pause releases the paper. Select THREE / REST and compare again."
+    }
+  ],
+  "archiveConnections": [
+    {
+      "id": "uno-misaki-two-views",
+      "title": "Two views of one passage",
+      "relationKind": "same-named-location / two photographic viewpoints",
+      "endpointRecordIds": [
+        "photo-251",
+        "photo-206"
+      ],
+      "truthLayer": "documentary",
+      "discoveryText": "The portal photograph names 宇の岬トンネル (Uno-Misaki Tunnel); the illuminated interior photograph is catalogued to that same tunnel and the same 25 July 2026 visit. Together they establish two views of one named passage. They do not establish the exact order in which the photographs were taken or a frame-by-frame route through the tunnel.",
+      "response": "CONNECTION CONFIRMED / THE NAMED PORTAL AND ILLUMINATED INTERIOR BELONG TO THE SAME DOCUMENTED TUNNEL VISIT."
+    },
+    {
+      "id": "uno-misaki-field-to-work",
+      "title": "A visit becomes a work",
+      "relationKind": "dated field observation / recording / audiovisual work",
+      "endpointRecordIds": [
+        "daily-2026-07-25",
+        "sound-12",
+        "tunnel"
+      ],
+      "truthLayer": "interpretive",
+      "discoveryText": "The 25 July diary says photographs and sounds were made during the Uno-Misaki Tunnel visit. The sound record identifies sound-12 as the bicycle bell rung there; the audiovisual work TUNNEL is linked to the same field encounter and treats the tunnel as a space that preserves recorded traces. Read together, the records connect a dated visit, a specific sound object, and a later audiovisual work. This does not prove that the bicycle bell is audible in the finished video.",
+      "response": "CONNECTION CONFIRMED / A DATED VISIT, ITS BICYCLE-BELL RECORDING, AND THE TUNNEL AUDIOVISUAL WORK FORM ONE FIELD-MEMORY THREAD."
     }
   ]
 }
