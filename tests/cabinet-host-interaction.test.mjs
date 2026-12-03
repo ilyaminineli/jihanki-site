@@ -326,7 +326,7 @@ test("the active cabinet host exposes visitor impressions through the physical b
       "Open the documentary photograph",
       "Listen to the forecourt signal",
       "Enter the Return Channel",
-      "Compare the three marks (available in Return Channel)",
+      "Open the Uno-Misaki archive relationship table",
       "Open game status",
       "Open the game Pocket",
       "Open the game Field Notebook",
@@ -344,16 +344,14 @@ test("the active cabinet host exposes visitor impressions through the physical b
 
     assert.equal(
       bank.buttons[4].disabled,
-      true,
-      "COMPARE must be present but natively unavailable outside the Return Channel",
+      false,
+      "THREADS must be available from the Cabinet Forecourt",
     );
-    const beforeUnavailableCompare = screen.innerHTML;
-    const cuesBeforeUnavailableCompare = audio.cues.length;
     bank.dispatch("click", {
       target: makeTarget({ "[data-game-control]": bank.buttons[4] }),
     });
-    assert.equal(screen.innerHTML, beforeUnavailableCompare);
-    assert.equal(audio.cues.length, cuesBeforeUnavailableCompare);
+    assert.match(screen.innerHTML, /MEMORY WEAVE/i);
+    assert.equal(bank.buttons[7].disabled, false);
     for (const button of bank.buttons) {
       assert.match(
         button.label.innerHTML,
