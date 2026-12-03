@@ -6,6 +6,18 @@
 
 **Current integration snapshot — 3 December 2026:** This design contract remains focused on Cabinet Forecourt and its fictional Three Marks mechanism, but the current world also contains the separate Memory Weave archive investigation. The current playable world therefore has three in-CRT scenes: cabinet-forecourt, machine-interior / Return Channel, and memory-weave. See the current archive integration appendix at the end of this document and the Archive-Driven Gameplay Execution Plan for the verified source and save contract. The Forecourt's photo-02 anchor does not imply that it is the only canonical record used by the game as a whole.
 
+## Latest Memory Weave verification — 3 December 2026
+
+The Memory Weave browser path has now passed its latest automated desktop/mobile retest. QA commit `bbe03c3191a0dfea9759b4e9560a05260da84d12` adjusted the browser assertion to expect the **game-wide** source register at `6 / 6 SOURCES READ`, which includes the Forecourt entry record `photo-02` and the five Memory Weave endpoints. The scene-specific investigation still has exactly five endpoints: `photo-251`, `photo-206`, `daily-2026-07-25`, `sound-12` and `tunnel`. No sixth connection endpoint was added.
+
+**Archive workflow #1778 / Actions run `47122508902`** on QA script HEAD `bbe03c3191a0dfea9759b4e9560a05260da84d12` reports the desktop/mobile Chromium job passed at two configured viewports with **zero reported errors and zero warnings**. The updated script tests the five canonical source openings, both evidence-gated connections, their saved IDs/provenance/caveats, Field Notebook history via the in-game NOTEBOOK control, and save-preserving re-entry. Browser artifact: [jihanki-browser-qa-1778](https://github.com/ilyaminineli/jihanki-site/actions/runs/47122508902/artifacts/15729173131). This is automated browser verification, not a human comprehension test, physical-device acceptance, screen-reader assessment, audible-playback audition or owner sign-off.
+
+The same Archive workflow's archive/reference job **failed** at `node scripts/build-service-worker-shell.mjs --check`: the generated offline-shell manifest is reported incomplete/stale and the required local dependencies are listed as missing. The separate media-manifest check passed with **341 assets**. This is a Systems/Web integration issue, not a Game Designer content issue; do not edit the generated shell or service-worker/runtime files from this role.
+
+The exact-head QA baseline result **#482 / Actions `47120640181` (133/133)** belongs to the earlier source/test HEAD `e366c43`, not the later QA browser-script commits. Do not combine that baseline with #1778 into a same-SHA all-green claim. No uncoached participant session has occurred; the moderator protocol remains prepared rather than playtested.
+
+---
+
 ## Latest parallel-round status — 3 December 2026 (Game Designer)
 
 **Registered task:** JH-DES-001 — Game Designer handoff and implementation checklist  
