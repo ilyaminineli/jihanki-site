@@ -8,6 +8,7 @@ const machineAnnouncer = document.getElementById("machine-announcer");
 const homeButton = document.getElementById("home-button");
 const pickupButton = document.getElementById("memory-button");
 const gameActionBank = document.getElementById("game-action-buttons");
+const productSelectorBank = document.getElementById("product-selectors");
 const gameActionButtons = Array.from(
   gameActionBank?.querySelectorAll("[data-game-control]") || [],
 );
@@ -214,6 +215,10 @@ function machineInMaintenance() {
 }
 
 function syncGameActionButtons() {
+  if (productSelectorBank) {
+    productSelectorBank.hidden = Boolean(gameMode);
+    productSelectorBank.setAttribute("aria-hidden", String(Boolean(gameMode)));
+  }
   if (!gameActionBank) return;
   const display =
     lastSnapshot?.machineDisplay ||
@@ -373,7 +378,7 @@ function threeMarksGuidance(data) {
       "read the pipe's three-pulse / pause clue with LISTEN",
     );
   if (state.relay !== "VIBRATING")
-    missing.push("turn on the cooling relay");
+    missing.push("operate the cooling relay until it is vibrating");
   return missing.length
     ? "NOT READY TO COMPARE / " + missing.join(" · ") + "."
     : "READY TO COMPARE / SELECT THE CYCLE: STEADY OR THREE / REST.";
@@ -433,24 +438,37 @@ function renderScene() {
   const stage = weave ? "crt-memory-weave" : interior ? "crt-return-channel" : "crt-forecourt";
   const truth = String(display.truthLayer || "fictional").toUpperCase();
   const description = String(display.description || "").trim();
+  const title = escapeHTML(display.title || "CABINET FORECOURT");
+  const subtitle = escapeHTML(display.subtitle || display.layer || "CRT TRACE");
+  const summary = escapeHTML(questSummary(data));
+  const persistence = data.persistence?.available
+    ? "LOCAL SAVE / ARCHIVE UNCHANGED"
+    : "SESSION ONLY / ARCHIVE UNCHANGED";
+  const orientation = display.currentScene?.orientation || "";
   return (
-    '<main class="crt-game crt-game-scene' + (weave ? " crt-game-memory-weave" : "") + '" aria-label="JIHANKI machine display / game-world state">' +
-    '<header class="crt-game-header"><div><span class="crt-game-kicker">JIHANKI / MACHINE DISPLAY</span>' +
-    "<h1>" +
-    escapeHTML(display.title || "CABINET FORECOURT") +
-    "</h1>" +
-    '<p class="crt-game-subtitle">' +
-    escapeHTML(display.subtitle || display.layer || "CRT TRACE") +
-    "</p></div>" +
-    '<span class="crt-game-truth">' +
-    escapeHTML(truth) +
+    '<main class="crt-game crt-game-scene crt-game-layout' +
+    (weave ? " crt-game-memory-weave" : "") +
+    '" aria-label="JIHANKI machine display / game-world state">' +
+    '<header class="crt-game-zone-a1"><span>JIHANKI / ' +
+    subtitle +
+    '</span><span class="crt-game-system-status">' +
+    summary +
+    " · POCKET " +
+    inventoryCount +
+    " / NOTES " +
+    noteCount +
     "</span></header>" +
-    (description
-      ? '<details class="crt-game-orientation"><summary>READ ORIENTATION</summary>' +
-        '<p class="crt-game-description">' +
-        escapeHTML(description) +
-        "</p></details>"
-      : "") +
+    '<section class="crt-game-zone-a2" aria-label="Machine display and interactions">' +
+    '<div class="crt-game-heading"><span class="crt-game-kicker">' +
+    escapeHTML(String(display.layer || "TRACE").toUpperCase()) +
+    " / " +
+    escapeHTML(truth) +
+    "</span><h1>" +
+    title +
+    "</h1></div>" +
+    '<details class="crt-game-orientation"><summary>READ ORIENTATION</summary><p class="crt-game-description">' +
+    escapeHTML(orientation || description) +
+    "</p></details>" +
     '<section class="crt-game-stage ' +
     stage +
     '" aria-label="Interactive machine-world view">' +
@@ -462,25 +480,15 @@ function renderScene() {
     "</section>" +
     renderMechanismState(data) +
     renderArchiveConnectionState(data) +
-    '<div class="crt-game-status"><span>' +
-    escapeHTML(questSummary(data)) +
-    "</span><span>POCKET " +
-    inventoryCount +
-    " / NOTES " +
-    noteCount +
-    "</span></div>" +
-    '<p class="crt-game-notice" role="status" aria-live="polite">' +
-    escapeHTML(
-      notice || "SELECT A ROUND BUTTON TO INSPECT OR OPERATE THE MACHINE.",
-    ) +
-    "</p>" +
-    '<p class="crt-game-footnote">' +
-    escapeHTML(
-      data.persistence?.available
-        ? "GAME SAVE / LOCAL AND VERSIONED"
-        : "SESSION ONLY / CHANGES WILL NOT BE SAVED",
-    ) +
-    " &nbsp; · &nbsp; ARCHIVE RECORDS ARE UNCHANGED</p></main>"
+    "</section>" +
+    '<nav class="crt-game-zone-a3" aria-label="Cabinet interaction instructions"><span>USE THE ROUND CABINET CONTROLS TO OPERATE THIS DISPLAY</span><span>' +
+    (weave ? "1–5 / OPEN · 6–7 / CONNECT · 8 / RETURN" : "1–8 / MACHINE ACTIONS · ESC / EXIT TRACE") +
+    "</span></nav>" +
+    '<footer class="crt-game-zone-a4"><p class="crt-game-notice" role="status" aria-live="polite">' +
+    escapeHTML(notice || "SELECT A ROUND BUTTON TO INSPECT OR OPERATE THE MACHINE.") +
+    '</p><p class="crt-game-footnote">' +
+    escapeHTML(persistence) +
+    "</p></footer></main>"
   );
 }
 
@@ -1399,6 +1407,22 @@ document.addEventListener(
   "keydown",
   (event) => {
     if (!gameMode || event.ctrlKey || event.metaKey || event.altKey) return;
+    const target = event.target;
+    if (
+      !artifact?.classList.contains("open") &&
+      !machineInMaintenance() &&
+      !target?.isContentEditable &&
+      !target?.closest?.('input, textarea, select, [contenteditable="true"]') &&
+      /^[1-8]$/.test(event.key)
+    ) {
+      const button = gameActionButtons[Number(event.key) - 1];
+      if (button && !button.disabled) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        button.click();
+        return;
+      }
+    }
     if (
       event.key === "Escape" &&
       gameViewDisplayed &&
