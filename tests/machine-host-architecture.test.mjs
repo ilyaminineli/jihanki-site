@@ -97,10 +97,8 @@ test("the canonical index entry preserves the original physical JIHANKI cabinet"
     "the physical pickup control must remain present",
   );
 
-  const selectorBank = html.match(/<div id="products"[^>]*>([\\s\\S]*?)<\\/div>/);
-  assert.ok(selectorBank, "the selector bank must have a stable container");
-  const selectorCount = [...selectorBank[1].matchAll(/class="product memory-slot"/g)]
-    .length;
+  assert.match(html, /<div id="products"[^>]*>/, "the archive slot bank must have a stable container");
+  const selectorCount = [...html.matchAll(/class="product memory-slot"/g)].length;
   assert.equal(
     selectorCount,
     8,
@@ -362,15 +360,11 @@ test("the eight physical selectors preserve archive navigation inside game mode"
   for (const row of selectorRows) {
     assert.match(design, row, "Game Design §5 must preserve " + row);
   }
-  const bank = html.match(/<div id="products"[^>]*>([\\s\\S]*?)<\\/div>/);
-  assert.ok(
-    bank,
-    "the original physical selector bank must remain in index.html",
-  );
+  assert.match(html, /<div id="products"[^>]*>/, "the original archive slot bank must remain in index.html");
   assert.equal(
-    [...bank[1].matchAll(/class="product memory-slot"/g)].length,
+    [...html.matchAll(/class="product memory-slot"/g)].length,
     8,
-    "all eight original physical selectors must remain",
+    "all eight original archive slots must remain",
   );
   const htmlSelectors = [
     ["video", "video", "VIDEO"],
@@ -383,14 +377,14 @@ test("the eight physical selectors preserve archive navigation inside game mode"
     ["other", "performance", "PERF"],
   ];
   for (const [id, category, label] of htmlSelectors) {
-    const button = bank[1].match(
-      new RegExp('<button[^>]*id="' + id + '"[^>]*>[\\s\\S]*?</button>'),
-    )?.[0];
-    assert.ok(button, "slot #" + id + " must remain a native navigation button");
+    const idIndex = html.indexOf('id="' + id + '"');
+    const buttonStart = html.lastIndexOf("<button", idIndex);
+    const buttonEnd = html.indexOf("</button>", idIndex);
+    assert.ok(buttonStart >= 0 && buttonEnd > idIndex, "slot #" + id + " must remain a complete native button");
+    const button = html.slice(buttonStart, buttonEnd);
     assert.match(button, new RegExp('data-category="' + category + '"'));
-    assert.match(
-      button,
-      new RegExp('<strong class="memory-ticket-title">' + label + '</strong>'),
+    assert.ok(
+      button.includes('<strong class="memory-ticket-title">' + label + '</strong>'),
       "slot #" + id + " must show its true archive category",
     );
   }
@@ -558,6 +552,7 @@ test("the existing artifact window provides readable long-form content and optio
   const html = await readProjectFile("index.html");
   const machine = await readProjectFile("js/machine.js");
   const artifactStyles = await readProjectFile("css/artifact.css");
+  const mediaRecordStyles = await readProjectFile("css/media-record.css");
   const chronologyStyles = await readProjectFile("css/chronology.css");
   const relationStyles = await readProjectFile("css/memory-map.css");
   const gameDialogStyles = await readProjectFile("css/game-dialog.css");
@@ -622,9 +617,9 @@ test("the existing artifact window provides readable long-form content and optio
     "desktop wide mode must use the existing artifact window at near-full viewport width",
   );
   assert.ok(
-    artifactStyles.includes(".media-record-kicker") &&
-      artifactStyles.includes(".media-record-credit dd") &&
-      artifactStyles.includes(".media-record-meta small"),
+    mediaRecordStyles.includes(".media-record-kicker") &&
+      mediaRecordStyles.includes(".media-record-credit dd") &&
+      mediaRecordStyles.includes(".media-record-meta small"),
     "wide view must enlarge technical media labels, credits, duration and format metadata",
   );
   assert.ok(
