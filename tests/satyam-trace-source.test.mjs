@@ -9,6 +9,9 @@ const manifestUrl = new URL("../data/media-manifest.json", import.meta.url);
 test("the Satyam 1 trace uses existing, source-backed archive records and media", async () => {
   const harness = createBrowserHarness();
   await harness.load("data/archive.js");
+  await harness.load("data/relationships/record-links.js");
+  await harness.load("data/relationships/place-links.js");
+  await harness.load("data/relationships/trails.js");
   await harness.load("js/relationships.js");
 
   const archive = harness.window.JIHANKI_ARCHIVE;
@@ -82,7 +85,10 @@ test("the Satyam 1 trace uses existing, source-backed archive records and media"
     .filter((block) => block.type === "paragraph")
     .map((block) => block.text)
     .join("\n");
-  assert.match(sourceText, /Koba-san drove us to an interesting place/i);
+  assert.match(
+    sourceText,
+    /Koba-san drove us to the former Kamikuishiki compound/i,
+  );
   assert.match(sourceText, /Satyam No\. 7 is separate from the Satyam 1 site/i);
 
   const imageSources = visitSection.blocks
@@ -113,6 +119,9 @@ test("the optional Satyam 1 trace completes only after all three stable records 
   const harness = createBrowserHarness({ window });
 
   await harness.load("data/archive.js");
+  await harness.load("data/relationships/record-links.js");
+  await harness.load("data/relationships/place-links.js");
+  await harness.load("data/relationships/trails.js");
   await harness.load("js/relationships.js");
   await harness.load("js/memory-traces.js");
 
@@ -146,6 +155,9 @@ test("the optional Satyam 1 trace completes only after all three stable records 
 test("the Satyam 1 trace keeps its authored relationship edges", async () => {
   const harness = createBrowserHarness();
   await harness.load("data/archive.js");
+  await harness.load("data/relationships/record-links.js");
+  await harness.load("data/relationships/place-links.js");
+  await harness.load("data/relationships/trails.js");
   await harness.load("js/relationships.js");
 
   const definitions = harness.window.JIHANKI_RELATIONSHIPS.linkDefinitions;

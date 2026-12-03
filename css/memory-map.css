@@ -2108,3 +2108,76 @@
 
   backdrop-filter: none;
 }
+
+/* Related records without a real image are text-first, not filled with a generic RECORD tile. */
+.artifact-relations .relation-card--text-only {
+  grid-template-columns: minmax(0, 1fr) 18px;
+  padding: 11px 12px;
+}
+.artifact-relations .relation-card--text-only .relation-copy {
+  grid-column: 1;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .artifact-section-label {
+  font-size: 12px;
+  line-height: 1.5;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .artifact-relations
+  .relation-card {
+  gap: 14px;
+  padding: 11px 14px;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .artifact-relations
+  .relation-card-preview {
+  width: 76px;
+  height: 88px;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .artifact-relations
+  .relation-copy
+  small {
+  font-size: 12px;
+  line-height: 1.5;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .artifact-relations
+  .relation-copy
+  strong {
+  font-size: 16px;
+  line-height: 1.4;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .artifact-relations
+  .relation-copy
+  em {
+  font-size: 12px;
+  line-height: 1.5;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .relation-place-edge {
+  font-size: 13px;
+  line-height: 1.6;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .relation-place-edge
+  small {
+  font-size: 11px;
+}

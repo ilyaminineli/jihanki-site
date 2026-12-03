@@ -1,16 +1,6 @@
 /* Cabinet and archive viewer controller. */
 (function () {
   "use strict";
-  const MACHINE = Object.freeze({ width: 904, height: 1656 });
-  const SCREEN_UI_SCALE = (() => {
-    const tokens = getComputedStyle(document.documentElement);
-    const x = Number.parseFloat(tokens.getPropertyValue("--jhk-crt-scale-x"));
-    const y = Number.parseFloat(tokens.getPropertyValue("--jhk-crt-scale-y"));
-    return Object.freeze({
-      x: Number.isFinite(x) && x > 0 ? x : 1,
-      y: Number.isFinite(y) && y > 0 ? y : 1,
-    });
-  })();
   const screen = document.getElementById("screen-content");
   const artifact = document.getElementById("artifact");
   const artifactContent = document.getElementById("artifact-content");
@@ -44,6 +34,21 @@
   let controlSequence = [];
   let currentView = interactionState.view;
   let activeArtifact = null;
+
+  function syncArchiveSlotState() {
+    document
+      .querySelectorAll("#products .product[data-category]")
+      .forEach((button) => {
+        const category =
+          button.dataset.category === "text-index"
+            ? "notes"
+            : button.dataset.category;
+        button.setAttribute(
+          "aria-pressed",
+          String(activeCategory === category),
+        );
+      });
+  }
   let lastFocusedElement = null;
   let artifactRenderToken = 0;
   let museumTab = "overview";
@@ -54,27 +59,65 @@
   function announce(message) {
     if (announcer) announcer.textContent = String(message || "");
   }
+  const ARTIFACT_WIDTH_MODE_KEY = "jihanki.artifact-width-mode.v1";
   const desktopArtifactMedia = window.matchMedia("(min-width: 761px)");
-  function setArtifactWideMode(enabled, announceChange = false) {
-    const wide = Boolean(enabled) && desktopArtifactMedia.matches;
+
+  function readArtifactWidePreference() {
+    try {
+      return window.sessionStorage?.getItem(ARTIFACT_WIDTH_MODE_KEY) === "wide";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  // Keep this preference for the current tab session, including between records.
+  let artifactWidePreference = readArtifactWidePreference();
+
+  function applyArtifactWideMode(announceChange = false) {
+    const wide = artifactWidePreference && desktopArtifactMedia.matches;
     artifactWindow?.classList.toggle("artifact-window--wide", wide);
     if (artifactWidthToggle) {
       artifactWidthToggle.setAttribute("aria-pressed", String(wide));
       artifactWidthToggle.textContent = wide ? "STANDARD WIDTH" : "WIDE VIEW";
+      artifactWidthToggle.setAttribute(
+        "aria-label",
+        wide
+          ? "STANDARD WIDTH — switch to standard view"
+          : "WIDE VIEW — switch to wide layout",
+      );
+      artifactWidthToggle.title = wide
+        ? "Switch this record window to standard width"
+        : "Use wide reading layout for this tab session";
     }
     if (announceChange) {
       announce(
         wide
-          ? "Expanded machine window. Reading text remains centred for comfortable line length."
-          : "Machine window returned to standard width.",
+          ? "Wide machine window enabled for this tab session."
+          : "Machine window returned to standard width for this tab session.",
       );
     }
   }
+
+  function setArtifactWideMode(enabled, announceChange = false) {
+    artifactWidePreference = Boolean(enabled);
+    try {
+      window.sessionStorage?.setItem(
+        ARTIFACT_WIDTH_MODE_KEY,
+        artifactWidePreference ? "wide" : "standard",
+      );
+    } catch (_) {
+      // The in-memory preference still works if browser storage is unavailable.
+    }
+    applyArtifactWideMode(announceChange);
+  }
+
   function syncArtifactWidthToggle() {
     if (!artifactWidthToggle) return;
     artifactWidthToggle.hidden = !desktopArtifactMedia.matches;
-    if (!desktopArtifactMedia.matches) setArtifactWideMode(false);
+    // Temporarily hiding the control on a narrow screen must not erase the preference.
+    applyArtifactWideMode();
   }
+
   syncArtifactWidthToggle();
   if (typeof desktopArtifactMedia.addEventListener === "function") {
     desktopArtifactMedia.addEventListener("change", syncArtifactWidthToggle);
@@ -375,63 +418,10 @@
     return false;
   }
 
-  function resizeJihanki() {
-    const width = Math.max(
-      1,
-      document.documentElement.clientWidth ||
-        window.innerWidth ||
-        MACHINE.width,
-    );
-    const height = Math.max(
-      1,
-      window.visualViewport?.height || window.innerHeight || MACHINE.height,
-    );
-    const narrowPhone = width <= 560;
-    const shortLandscape = width > height && height < 620;
-    const widthScale = Math.min(width / MACHINE.width, 1);
-    const fitScale = Math.min(
-      width / MACHINE.width,
-      height / MACHINE.height,
-      1,
-    );
-    const scrollable =
-      (narrowPhone || shortLandscape) &&
-      MACHINE.height * widthScale + 24 > height;
-    const scale = scrollable ? widthScale : fitScale;
-    document.documentElement.classList.toggle("machine-scroll", scrollable);
-    document.body.classList.toggle("compact-canvas", scrollable);
-    document.documentElement.style.setProperty("--scale", String(scale));
-    document.documentElement.style.setProperty(
-      "--sound-hit-width",
-      Math.max(26, 44 / (scale * SCREEN_UI_SCALE.x)) + "px",
-    );
-    document.documentElement.style.setProperty(
-      "--sound-hit-height",
-      Math.max(26, 44 / (scale * SCREEN_UI_SCALE.y)) + "px",
-    );
-    const viewport = document.getElementById("viewport");
-    if (scrollable) {
-      viewport.style.position = "absolute";
-      viewport.style.top = "12px";
-      viewport.style.transform = "translateX(-50%) scale(" + scale + ")";
-      viewport.style.transformOrigin = "top center";
-      document.body.style.minHeight =
-        Math.ceil(MACHINE.height * scale + 24) + "px";
-    } else {
-      viewport.style.position = "";
-      viewport.style.top = "";
-      viewport.style.transform = "";
-      viewport.style.transformOrigin = "";
-      document.body.style.minHeight = "";
-    }
-  }
-  window.addEventListener("resize", resizeJihanki);
-  window.addEventListener("orientationchange", resizeJihanki);
-  window.visualViewport?.addEventListener("resize", resizeJihanki);
-  resizeJihanki();
-
   function showHome() {
     mapReturnContext = null;
+    activeCategory = null;
+    syncArchiveSlotState();
     applyTransition("NAVIGATE_HOME");
     window.JIHANKI_AUDIO.setState("idle");
     updateCreditDisplay();
@@ -470,7 +460,7 @@
       '">' +
       soundLabel +
       "</button></div>" +
-      '<div class="home-archive-tools"><span></span><button type="button" data-home-action="temporal">CHRONOLOGY</button></div></div>';
+      '<div class="home-archive-tools"><span></span><button type="button" data-home-action="temporal">ARCHIVE TIMELINE</button></div></div>';
     announce(
       "JIHANKI home. Memory Map, collection, Sound Lab, search and archive chronology. " +
         collectionCount +
@@ -524,7 +514,7 @@
     activeArtifact = null;
     lastFocusedElement = document.activeElement;
     artifactContent.innerHTML =
-      '<div class="exploration-panel"><div class="exploration-heading"><span></span><h1>' +
+      '<div class="exploration-panel"><div class="exploration-heading"><span></span><h1 id="artifact-dialog-title">' +
       esc(title) +
       "</h1></div>" +
       content +
@@ -532,6 +522,7 @@
     artifactContent.querySelectorAll("img").forEach(bindImageFallback);
     artifact.classList.add("open");
     artifact.setAttribute("aria-hidden", "false");
+    artifact.setAttribute("aria-labelledby", "artifact-dialog-title");
     artifactClose?.focus();
     announce(title + " opened.");
   }
@@ -689,7 +680,7 @@
   function openTemporalArchive() {
     if (!window.JIHANKI_TEMPORAL) return;
     openSystemPanel(
-      "CHRONOLOGY / 2026",
+      "ARCHIVE TIMELINE",
       window.JIHANKI_TEMPORAL.render(),
       "idle",
       "temporal",
@@ -713,6 +704,7 @@
     applyTransition("BROWSE_CATEGORY");
     window.JIHANKI_AUDIO.setState("browsing");
     activeCategory = category === "text-index" ? "notes" : category;
+    syncArchiveSlotState();
     const list = window.JIHANKI_CATEGORIES.items(activeCategory);
     const groups = new Map();
     list.forEach((item) => {
@@ -789,15 +781,8 @@
     artifact.classList.remove("open");
     // Flush any action-aware CRT status to the underlying HOME screen after the overlay closes.
     window.JIHANKI_BOOT_STATUS?.flush?.();
-    // Keep closeArtifact self-contained for the machine's existing dialog lifecycle.
-    const wideWindow = artifact.querySelector?.(".artifact-window");
-    wideWindow?.classList.remove("artifact-window--wide");
-    const widthToggle = artifact.querySelector?.("#artifact-width-toggle");
-    if (widthToggle) {
-      widthToggle.setAttribute("aria-pressed", "false");
-      widthToggle.textContent = "WIDE VIEW";
-    }
     artifact.setAttribute("aria-hidden", "true");
+    artifact.removeAttribute("aria-labelledby");
     if (artifactContent.querySelector(".sound-installation")) {
       window.JIHANKI_SOUNDSCAPE.dispose(artifactContent);
     }
@@ -1052,10 +1037,10 @@
               ? target.image || target.file || ""
               : "";
           const preview = imagePath
-            ? '<span class="relation-media"><img src="' +
+            ? '<span class="relation-card-preview"><span class="relation-media"><img src="' +
               esc(imagePath) +
-              '" alt="" loading="lazy" decoding="async"></span>'
-            : '<span class="relation-media relation-media-empty" aria-hidden="true">RECORD</span>';
+              '" alt="" loading="lazy" decoding="async"></span></span>'
+            : "";
           const category = String(
             target.machineCategory ||
               target.category ||
@@ -1065,13 +1050,14 @@
           return (
             '<button type="button" class="relation-link relation-card ' +
             relationClass(link.kind) +
+            (imagePath ? "" : " relation-card--text-only") +
             '" data-related-id="' +
             esc(target.id) +
             '" aria-label="Open related archive record: ' +
             esc(target.title) +
-            '"><span class="relation-card-preview">' +
+            '">' +
             preview +
-            '</span><span class="relation-copy"><small>' +
+            '<span class="relation-copy"><small>' +
             esc(link.label || link.kind) +
             "</small><strong>" +
             esc(target.title) +

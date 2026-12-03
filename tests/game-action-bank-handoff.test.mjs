@@ -50,12 +50,20 @@ test("the eight new game-action controls have a complete design mapping matching
       "button_5",
       126,
       1213,
-      "WAIT",
-      "forecourt-wait",
+      "THREADS",
+      "archive-thread-entry",
       "COMPARE",
       "three-cut-marks",
     ],
-    ["button_6", 282, 1213, "STATUS", "Status panel", "WAIT", "channel-wait"],
+    [
+      "button_6",
+      282,
+      1213,
+      "STATUS",
+      "Status panel",
+      "CYCLE",
+      "pulse-cycle-selector",
+    ],
     [
       "button_7",
       437,
@@ -112,24 +120,49 @@ test("the eight new game-action controls have a complete design mapping matching
   }
 });
 
+test("the active world and control grammar contain no inert WAIT action", async () => {
+  const world = JSON.parse(await readProjectFile("data/game/world.json"));
+  const schema = JSON.parse(await readProjectFile("data/game/schemas.json"));
+  const legacyCore = await readProjectFile("js/game/core.mjs");
+  const activeEngine = await readProjectFile("js/game-engine.js");
+  assert.ok(
+    world.scenes.every((scene) =>
+      (scene.spots || []).every(
+        (spot) =>
+          spot.action !== "wait" &&
+          spot.id !== "forecourt-wait" &&
+          spot.id !== "channel-wait",
+      ),
+    ),
+  );
+  assert.equal(
+    schema.$defs.spot.properties.action.enum.includes("wait"),
+    false,
+  );
+  assert.doesNotMatch(legacyCore, /"wait"|spot\.action === "wait"/);
+  assert.doesNotMatch(activeEngine, /"wait"|action === "wait"/);
+});
+
 test("the new physical game-action bank is rendered, scene-mapped and isolated from archive selectors", async () => {
   const html = await readProjectFile("index.html");
   const css = await readProjectFile("css/game-action-buttons.css");
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   const machine = await readProjectFile("js/machine.js");
   const serviceWorker = await readProjectFile("sw.js");
+  const serviceWorkerShell = await readProjectFile("sw-shell.js");
 
   assert.ok(
     html.includes('href="css/game-action-buttons.css"'),
     "the original application must load the action-bank stylesheet",
   );
-  const bankStart = html.indexOf('<div id="game-action-buttons"');
-  const bankEnd = html.indexOf("</div>", bankStart);
+  const bankMatch = html.match(
+    /<div\s+id="game-action-buttons"[\s\S]*?<\/div>/,
+  );
   assert.ok(
-    bankStart >= 0 && bankEnd > bankStart,
+    bankMatch,
     "the eight-button action bank must be a separate cabinet element",
   );
-  const bank = html.slice(bankStart, bankEnd + 6);
+  const bank = bankMatch[0];
   assert.match(
     bank,
     /role="group"/,
@@ -146,8 +179,7 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
   for (let index = 1; index <= 8; index += 1) {
     const id = "game-action-" + index;
     const control = "button_" + index;
-    const openingTag = '<button id="' + id + '"';
-    const buttonStart = bank.indexOf(openingTag);
+    const buttonStart = bank.search(new RegExp('<button\\s+id="' + id + '"'));
     assert.ok(buttonStart >= 0, id + " must be present in the action bank");
     const buttonEnd = bank.indexOf("</button>", buttonStart);
     assert.ok(
@@ -180,12 +212,25 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
     "the game host must define both scene action maps",
   );
   const mapping = host.slice(mappingStart, mappingEnd);
+  const forecourtCompareStart = mapping.indexOf('label: "THREADS"');
+  const forecourtCompareEnd = mapping.indexOf(
+    'label: "STATUS"',
+    forecourtCompareStart,
+  );
+  const forecourtCompare = mapping.slice(
+    forecourtCompareStart,
+    forecourtCompareEnd,
+  );
+  assert.match(forecourtCompare, /label: "THREADS"/);
+  assert.match(forecourtCompare, /hotspot: "archive-thread-entry"/);
+  assert.doesNotMatch(forecourtCompare, /disabled: true/);
+  assert.doesNotMatch(mapping, /WAIT|forecourt-wait/);
   const expectedActions = [
     ["FACE", "cabinet-face"],
     ["PHOTO", "photo-two"],
     ["LISTEN", "forecourt-hum"],
     ["SEAM", "service-seam"],
-    ["WAIT", "forecourt-wait"],
+    ["THREADS", "archive-thread-entry"],
     ["STATUS", "status"],
     ["POCKET", "pocket"],
     ["NOTEBOOK", "notebook"],
@@ -194,7 +239,7 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
     ["USE SLIP", "slip-slot"],
     ["COOLING", "cooling-switch"],
     ["COMPARE", "three-cut-marks"],
-    ["WAIT", "channel-wait"],
+    ["CYCLE", "pulse-cycle-selector"],
   ];
   for (const [label, action] of expectedActions) {
     assert.ok(
@@ -221,7 +266,7 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
     'artifact?.classList.contains("open")',
     "gameActionBank.hidden = !visible",
     'gameActionBank.setAttribute("aria-hidden", String(!visible))',
-    "button.disabled = !visible || !action",
+    "button.disabled = !visible || !action || action.disabled === true",
     'button.setAttribute("aria-label"',
     "button.title = label",
   ]) {
@@ -253,6 +298,11 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
     /GAME_ACTIONS_BY_SCENE\[snapshot\(\)\.machineDisplay\.sceneId\]/,
     "the current scene must select the right button map",
   );
+  assert.match(
+    handler,
+    /if \(!action \|\| action\.disabled\) return;/,
+    "native disabled controls must also guard direct/synthetic dispatch",
+  );
   assert.match(handler, /renderGame\(action\.panel\)/);
   assert.match(
     handler,
@@ -260,7 +310,7 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
     "buttons must reuse the existing engine hotspot and panel paths",
   );
 
-  const archiveStart = html.indexOf('<div id="products">');
+  const archiveStart = html.indexOf('<div id="products"');
   const archiveEnd = html.indexOf("</div>", archiveStart);
   assert.ok(
     archiveStart >= 0 && archiveEnd > archiveStart,
@@ -288,13 +338,13 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
     "the game-action bank must not take ownership of COIN",
   );
   assert.ok(
-    serviceWorker.includes("./css/game-action-buttons.css"),
+    serviceWorkerShell.includes("./css/game-action-buttons.css"),
     "the service worker must cache the action-bank stylesheet",
   );
+  assert.match(serviceWorker, /importScripts\(["']\.\/sw-shell\.js["']\)/);
   assert.match(
     serviceWorker,
-    /jihanki-shell-v\d+/,
-    "the updated service-worker shell must have a versioned cache",
+    /const SHELL_CACHE = "jihanki-shell-" \+ self\.JIHANKI_SHELL_VERSION/,
   );
   assert.match(css, /:focus-visible/);
   assert.match(
@@ -358,17 +408,15 @@ test("physical round-button activation uses one shared button cue without duplic
 test("the eight round controls use decorative SVG glyphs and full scene-specific accessible names", async () => {
   const index = await readProjectFile("index.html");
   const host = await readProjectFile("js/game/cabinet-host.mjs");
-  const bankStart = index.indexOf('<div id="game-action-buttons"');
-  const bankEnd = index.indexOf("</div>", bankStart);
-  assert.ok(
-    bankStart >= 0 && bankEnd > bankStart,
-    "the icon bank must remain in the original cabinet",
+  const bankMatch = index.match(
+    /<div\s+id="game-action-buttons"[\s\S]*?<\/div>/,
   );
-  const bank = index.slice(bankStart, bankEnd + 6);
+  assert.ok(bankMatch, "the icon bank must remain in the original cabinet");
+  const bank = bankMatch[0];
 
   const iconSlots = [
     ...bank.matchAll(
-      /<span class="game-action-icon" data-game-action-label aria-hidden="true"><\/span>/g,
+      /<span\s+class="game-action-icon"\s+data-game-action-label\s+aria-hidden="true"\s*>\s*<\/span>/g,
     ),
   ];
   assert.equal(
@@ -394,17 +442,17 @@ test("the eight round controls use decorative SVG glyphs and full scene-specific
       "photograph",
       "soundWaves",
       "threshold",
-      "pause",
       "status",
       "pocket",
       "notebook",
       "relay",
       "pipe",
+      "pulseCycle",
       "slip",
       "coolingFan",
       "compare",
     ],
-    "the shared glyph bank must contain all 13 authored pictograms",
+    "the shared glyph bank must contain all 14 authored pictograms",
   );
 
   const svgTemplates = [
@@ -450,7 +498,7 @@ test("the eight round controls use decorative SVG glyphs and full scene-specific
       "Open the documentary photograph",
       "Listen to the forecourt signal",
       "Enter the Return Channel",
-      "Wait at the Forecourt",
+      "Open the Uno-Misaki archive relationship table",
       "Open game status",
       "Open the game Pocket",
       "Open the game Field Notebook",
@@ -459,11 +507,19 @@ test("the eight round controls use decorative SVG glyphs and full scene-specific
       "Use the Carbon Slip at the slot",
       "Operate the cooling relay",
       "Compare the three marks",
-      "Wait by the return pipe",
+      "Toggle the return-pipe cycle between STEADY and THREE / REST",
       "Open the game Pocket",
       "Open the game Field Notebook",
+      "Open the Uno-Misaki portal photograph",
+      "Open the Uno-Misaki interior photograph",
+      "Open the 25 July field diary",
+      "Open the bicycle-bell recording",
+      "Open the TUNNEL audiovisual work",
+      "Connect the portal and interior photographs",
+      "Connect the diary, bicycle bell, and audiovisual work",
+      "Return to Cabinet Forecourt",
     ],
-    "each of the 16 scene-specific actions must retain its complete accessible wording",
+    "each scene-specific action must retain its complete accessible wording",
   );
 
   const glyphReferences = [...mapping.matchAll(/glyph:\s*"([^"]+)"/g)].map(
@@ -471,8 +527,8 @@ test("the eight round controls use decorative SVG glyphs and full scene-specific
   );
   assert.equal(
     glyphReferences.length,
-    16,
-    "each scene action must select a pictogram",
+    24,
+    "all 24 scene actions across the three CRT scenes must select a pictogram",
   );
   assert.ok(
     glyphReferences.every((name) => glyphNames.includes(name)),
@@ -509,7 +565,7 @@ test("compact CRT panels route long-form content through the existing machine-ow
   );
   const saveTools = host.slice(saveToolsStart, saveToolsEnd);
   const pocketDialogStart = host.indexOf(
-    "function renderPocketDetailsDialog()",
+    "function renderPocketDetailsDialog(objectId)",
   );
   const notebookDialogStart = host.indexOf(
     "function renderNotebookHistoryDialog()",
@@ -522,7 +578,7 @@ test("compact CRT panels route long-form content through the existing machine-ow
   const pocketDialog = host.slice(pocketDialogStart, notebookDialogStart);
   const notebookDialog = host.slice(notebookDialogStart, notebookDialogEnd);
 
-  assert.match(scene, /class="crt-game crt-game-scene"/);
+  assert.match(scene, /class="crt-game crt-game-scene/);
   assert.match(
     scene,
     /<details class="crt-game-orientation"><summary>READ ORIENTATION<\/summary>/,
@@ -538,25 +594,32 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.match(pocket, /description\.length > 120/);
   assert.match(pocket, /description\.slice\(0,\s*117\)/);
   assert.match(pocket, /data-game-dialog="pocket-details"/);
-  assert.match(pocket, /VIEW OBJECT DETAILS/);
+  assert.match(pocket, /EXAMINE OBJECT/);
+  assert.match(pocket, /data-game-object=/);
   assert.match(pocket, /data-game-return/);
   assert.doesNotMatch(
     pocket,
     /crt-game-item-detail|INSPECT OBJECT/,
     "the superseded inline object-details disclosure must not return",
   );
-  assert.match(pocketDialog, /function renderPocketDetailsDialog/);
-  assert.match(pocketDialog, /item\.description \|\| item\.inspectText/);
+  assert.ok(
+    pocketDialog.includes("function renderPocketDetailsDialog(objectId)"),
+  );
+  assert.match(
+    pocketDialog,
+    /item\.description\s*\|\|\s*"No description available\."/,
+  );
+  assert.match(pocketDialog, /item\.inspectText/);
   assert.match(pocketDialog, /truthLayer/);
   assert.match(
     pocketDialog,
-    /separate from archive collection and purchase receipts/i,
+    /does not alter canonical archive records, archive Collection or transaction receipts/i,
   );
 
   // Notebook keeps two recent entries and an optional collapsed interpretive composer.
   assert.match(notebook, /entries\.slice\(0,\s*2\)/);
   assert.match(notebook, /data-game-dialog="notebook-history"/);
-  assert.match(notebook, /OPEN FULL FIELD NOTEBOOK/);
+  assert.match(notebook, /OPEN FIELD NOTEBOOK HISTORY/);
   assert.doesNotMatch(
     notebook,
     /crt-game-history|EARLIER ENTRIES/,
@@ -564,25 +627,21 @@ test("compact CRT panels route long-form content through the existing machine-ow
   );
   assert.match(
     notebook,
-    /<details class="crt-game-composer"><summary>LEAVE A FIELD IMPRESSION \/ INTERPRETIVE<\/summary>/,
+    /<details class="crt-game-composer"><summary>ADD A FIELD IMPRESSION<\/summary>/,
   );
   assert.match(notebook, /maxlength="500"/);
   assert.match(notebook, /never uploaded or added to canonical Notes/i);
   assert.match(notebook, /data-game-notebook-return/);
   assert.match(notebookDialog, /function renderNotebookHistoryDialog/);
-  assert.match(
-    notebookDialog,
-    /GAME-LOCAL DISCOVERIES AND INTERPRETIVE ENTRIES/,
-  );
   assert.match(notebookDialog, /notebookEntries/);
   assert.match(
     notebookDialog,
-    /GAME-LOCAL DISCOVERIES AND INTERPRETIVE ENTRIES/,
+    /This notebook stores discoveries from the game and notes you add here/i,
   );
   assert.match(
     notebookDialog,
-    /NOT CANONICAL ARCHIVE NOTES OR RECEIPTS|KEPT IN THIS GAME SAVE/i,
-    "the full history dialog must distinguish game-local entries from canonical archive notes and receipts",
+    /It does not change archive records or receipts/i,
+    "the full history dialog must distinguish game-local entries from canonical archive records and receipts",
   );
 
   // Save scope, export, import and reset are in the same machine-owned dialog.
@@ -645,10 +704,37 @@ test("compact CRT panels route long-form content through the existing machine-ow
     /function openMachineGameDialog[\s\S]*?window\.JIHANKI_MACHINE\?\.openGameDialog\?\.\(\{/,
     "the host must use the public machine-owned dialog API",
   );
-  assert.match(
-    host,
-    /const dialogs = \{[\s\S]*?"pocket-details"[\s\S]*?"notebook-history"[\s\S]*?"save-tools"/,
-    "the three long-form panels must map to stable dialog IDs",
+  const dialogMapStart = host.indexOf("const dialogs = {");
+  const dialogMapEnd = host.indexOf(
+    "        let dialog = dialogs[id]",
+    dialogMapStart,
+  );
+  const fixedDialogs = host.slice(dialogMapStart, dialogMapEnd);
+  assert.ok(
+    dialogMapStart >= 0 && dialogMapEnd > dialogMapStart,
+    "fixed machine dialogs must have a central mapping",
+  );
+  assert.ok(
+    fixedDialogs.includes('"notebook-history"') &&
+      fixedDialogs.includes('"save-tools"'),
+    "Notebook history and Save Tools must use stable dialog IDs",
+  );
+
+  const pocketRouteBranchStart = host.indexOf('if (id === "pocket-details")');
+  const pocketRouteBranchEnd = host.indexOf(
+    "openMachineGameDialog(dialog[0]",
+    pocketRouteBranchStart,
+  );
+  const pocketRouteBranch = host.slice(
+    pocketRouteBranchStart,
+    pocketRouteBranchEnd,
+  );
+  assert.ok(
+    pocketRouteBranchStart >= 0 &&
+      pocketRouteBranchEnd > pocketRouteBranchStart &&
+      /dialog\s*=\s*\[\s*"pocket-object-details"/.test(pocketRouteBranch) &&
+      pocketRouteBranch.includes("renderPocketDetailsDialog(objectId)"),
+    "Pocket details must resolve the selected object and use its stable machine-dialog ID",
   );
   assert.match(
     host,
@@ -662,7 +748,7 @@ test("compact CRT panels route long-form content through the existing machine-ow
   );
   assert.match(
     host,
-    /if \(gameViewDisplayed && !machineState\?\.activeGameDialogId\) renderGame\(currentPanel\)/,
+    /if\s*\(\s*gameViewDisplayed\s*&&\s*!machineState\?\.activeGameDialogId\s*\)\s*renderGame\(currentPanel\)/,
     "engine notifications must not replace the connected opener while a machine dialog is active",
   );
   assert.doesNotMatch(
@@ -778,7 +864,7 @@ test("the eight game actions map to the measured existing round cabinet buttons"
 });
 
 test("the cabinet and future action bank share the existing responsive 904 by 1656 viewport scale", async () => {
-  const index = await readProjectFile("index.html");
+  const layout = await readProjectFile("js/machine-layout.js");
   const shell = await readProjectFile("css/machine-shell.css");
   const viewport = rule(shell, "#viewport");
 
@@ -790,23 +876,23 @@ test("the cabinet and future action bank share the existing responsive 904 by 16
     "the full cabinet is scaled as one coordinate system",
   );
   assert.match(
-    index,
-    /widthScale\s*=\s*Math\.min\(width\s*\/\s*904,\s*1\)/,
+    layout,
+    /widthScale\s*=\s*Math\.min\(\s*width\s*\/\s*MACHINE\.width,\s*1\s*\)/,
     "the existing viewport width scale must remain authoritative",
   );
   assert.match(
-    index,
-    /heightScale\s*=\s*Math\.min\(height\s*\/\s*1656,\s*1\)/,
+    layout,
+    /fitScale\s*=\s*Math\.min\(\s*width\s*\/\s*MACHINE\.width,\s*height\s*\/\s*MACHINE\.height,\s*1,\s*\)/,
     "the existing viewport height scale must remain authoritative",
   );
   assert.match(
-    index,
-    /root\.style\.setProperty\(["']--scale["']/,
+    layout,
+    /document\.documentElement\.style\.setProperty\(["']--scale["']/,
     "the live application must set the shared machine scale",
   );
   assert.match(
-    index,
-    /machine-scroll/,
+    layout,
+    /classList\.toggle\(["']machine-scroll["'],\s*scrollable\)/,
     "short/narrow viewports must use the existing scrollable machine mode",
   );
 });
@@ -845,6 +931,9 @@ function createGameDialogHarness(machineSource, options = {}) {
     },
     setAttribute(name, value) {
       calls.artifactAttributes[name] = String(value);
+    },
+    removeAttribute(name) {
+      delete calls.artifactAttributes[name];
     },
   };
   function focusTarget(name) {
@@ -1158,12 +1247,12 @@ test("existing machine close, backdrop and Escape routes close game dialogs thro
 
   assert.match(
     machineSource,
-    /getElementById\(["']artifact-close["']\)\.addEventListener\(["']click["'],\s*closeArtifact\)/,
+    /document\s*\.getElementById\(["']artifact-close["']\)\s*\.addEventListener\(["']click["'],\s*closeArtifact\)/,
     "the existing close button must use the machine-owned close function",
   );
   assert.match(
     machineSource,
-    /artifact\.addEventListener\(["']click["'],\s*event\s*=>\s*\{\s*if\s*\(event\.target\s*===\s*artifact\)\s*closeArtifact\(\)/,
+    /artifact\.addEventListener\(["']click["'],\s*\(?\s*event\s*\)?\s*=>\s*\{\s*if\s*\(event\.target\s*===\s*artifact\)\s*closeArtifact\(\)/,
     "backdrop dismissal must use the same close function",
   );
   const keydownStart = machineSource.indexOf(

@@ -10,11 +10,11 @@ The project began during the July 2026 stay of Eli Minin Eli and Takismana at SA
 
 ## The experience
 
-The eight physical selectors open photographs, video, music, sound, UTAU, documents, notes and performances. Memory Map, Chronology, Search, relationships, the artifact viewer, Collection, receipts, Sound Lab, Archive Listening, Memory Traces and Maintenance are not separate products around the game: they are the interconnected systems through which JIHANKI is played.
+The eight physical selectors open photographs, video, music, sound, UTAU, documents, notes and performances. Other parts of the cabinet provide the Memory Map, Chronology, Search, record relationships, Collection, receipts, Sound Lab, Archive Listening, Memory Traces and Maintenance.
 
-**JIHANKI itself is the game.** The original cabinet is the persistent player-facing environment; the CRT presents source records, internal machine spaces, clues, investigations and service views. Visitors move between archive encounters and authored exploration without leaving the machine or abandoning their context. `game.html` is a historical standalone prototype, not the approved player-facing destination. See [the Machine Integration Contract](./docs/project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md) and [Development Milestones](./docs/project/DEVELOPMENT_MILESTONES.md).
+**JIHANKI itself is the game.** The original cabinet remains on screen while the CRT shows archive records, machine interiors, clues, investigations and service views. Visitors explore within that cabinet; they do not enter a separate game page. `game.html` is a historical standalone prototype, not the player-facing entry point. See [the Machine Integration Contract](./docs/project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md) and [Development Milestones](./docs/project/DEVELOPMENT_MILESTONES.md).
 
-My Collection, saved works, shelves, receipts and visitor history stay in the browser. Sound Lab is an instrument for field textures and effects; event-specific voice recordings retain their dated context; Archive Listening remains the catalogue for composed musical works. These distinctions are part of one integrated experience, not separate applications.
+Saved works, shelves, receipts and visitor history stay in the browser. Sound Lab is for working with field textures and effects. Event recordings keep their dates and context; Archive Listening lists composed musical works.
 
 ## Repository map
 

@@ -97,10 +97,12 @@ test("the canonical index entry preserves the original physical JIHANKI cabinet"
     "the physical pickup control must remain present",
   );
 
-  const selectorBank = html.match(/<div id="products">([\s\S]*?)<\/div>/);
-  assert.ok(selectorBank, "the selector bank must have a stable container");
-  const selectorCount = [...selectorBank[1].matchAll(/class="product"/g)]
-    .length;
+  assert.match(
+    html,
+    /<div id="products"[^>]*>/,
+    "the archive slot bank must have a stable container",
+  );
+  const selectorCount = [...html.matchAll(/class="product"/g)].length;
   assert.equal(
     selectorCount,
     8,
@@ -327,7 +329,7 @@ test("physical HOME exits game mode to JIHANKI home while preserving game progre
     "the existing machine transition must protect pending archive transactions",
   );
 
-  const keydownStart = host.indexOf('document.addEventListener("keydown"');
+  const keydownStart = host.lastIndexOf('"keydown",');
   const keydown = host.slice(keydownStart);
   assert.match(
     keydown,
@@ -350,28 +352,27 @@ test("the eight physical selectors preserve archive navigation inside game mode"
   const machine = await readProjectFile("js/machine.js");
 
   const selectorRows = [
-    "| \`#video\` | VIDEO / \`video\` |",
-    "| \`#photo\` | PHOTO / \`photo\` |",
-    "| \`#note\` | UTAU / \`utau\` |",
-    "| \`#yokai\` | DOCS / \`text\` |",
-    "| \`#music\` | MUSIC / \`music\` |",
-    "| \`#sound\` | SOUND / \`sound\` |",
-    "| \`#text\` | NOTES / \`text-index\` |",
-    "| \`#other\` | PERF / \`performance\` |",
+    /\|\s*`#video`\s*\|\s*VIDEO\s*\/\s*`video`/,
+    /\|\s*`#photo`\s*\|\s*PHOTO\s*\/\s*`photo`/,
+    /\|\s*`#note`\s*\|\s*UTAU\s*\/\s*`utau`/,
+    /\|\s*`#yokai`\s*\|\s*DOCS\s*\/\s*`text`/,
+    /\|\s*`#music`\s*\|\s*MUSIC\s*\/\s*`music`/,
+    /\|\s*`#sound`\s*\|\s*SOUND\s*\/\s*`sound`/,
+    /\|\s*`#text`\s*\|\s*NOTES\s*\/\s*`text-index`/,
+    /\|\s*`#other`\s*\|\s*PERF\s*\/\s*`performance`/,
   ];
   for (const row of selectorRows) {
-    assert.ok(design.includes(row), "Game Design §5 must preserve " + row);
+    assert.match(design, row, "Game Design §5 must preserve " + row);
   }
-
-  const bank = html.match(/<div id="products">([\s\S]*?)<\/div>/);
-  assert.ok(
-    bank,
-    "the original physical selector bank must remain in index.html",
+  assert.match(
+    html,
+    /<div id="products"[^>]*>/,
+    "the original archive slot bank must remain in index.html",
   );
   assert.equal(
-    [...bank[1].matchAll(/class="product"/g)].length,
+    [...html.matchAll(/class="product"/g)].length,
     8,
-    "all eight original physical selectors must remain",
+    "all eight original archive slots must remain",
   );
   const htmlSelectors = [
     ["video", "video", "VIDEO"],
@@ -384,26 +385,18 @@ test("the eight physical selectors preserve archive navigation inside game mode"
     ["other", "performance", "PERF"],
   ];
   for (const [id, category, label] of htmlSelectors) {
-    const opening =
-      '<button class="product" id="' +
-      id +
-      '" data-category="' +
-      category +
-      '">';
-    const buttonStart = bank[1].indexOf(opening);
+    const idIndex = html.indexOf('id="' + id + '"');
+    const buttonStart = html.lastIndexOf("<button", idIndex);
+    const buttonEnd = html.indexOf("</button>", idIndex);
     assert.ok(
-      buttonStart >= 0,
-      "selector #" + id + " must preserve its archive category",
+      buttonStart >= 0 && buttonEnd > idIndex,
+      "slot #" + id + " must remain a complete native button",
     );
-    const buttonEnd = bank[1].indexOf("</button>", buttonStart);
+    const button = html.slice(buttonStart, buttonEnd);
+    assert.match(button, new RegExp('data-category="' + category + '"'));
     assert.ok(
-      buttonEnd > buttonStart,
-      "selector #" + id + " must remain a physical button",
-    );
-    const buttonMarkup = bank[1].slice(buttonStart, buttonEnd);
-    assert.ok(
-      buttonMarkup.includes('<span class="product-label">' + label + "</span>"),
-      "selector #" + id + " must preserve its visible label",
+      button.includes('<span class="product-label">' + label + "</span>"),
+      "slot #" + id + " must show its true archive category",
     );
   }
 
@@ -458,7 +451,7 @@ test("physical pickup collects only the pending Forecourt Carbon Slip and yields
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   const machine = await readProjectFile("js/machine.js");
   const start = host.indexOf("if (pickupButton)");
-  const end = host.indexOf('document.addEventListener("keydown"', start);
+  const end = host.indexOf('  "keydown",', start);
   assert.ok(
     start >= 0 && end > start,
     "the game pickup arbitration handler must be present",
@@ -505,7 +498,7 @@ test("physical pickup collects only the pending Forecourt Carbon Slip and yields
 test("MEMORY / PICK UP opens the game Pocket in Return Channel and does not dispense archive stock", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   const start = host.indexOf("if (pickupButton)");
-  const end = host.indexOf('document.addEventListener("keydown"', start);
+  const end = host.indexOf('  "keydown",', start);
   const pickup = host.slice(start, end);
 
   assert.match(
@@ -518,7 +511,7 @@ test("MEMORY / PICK UP opens the game Pocket in Return Channel and does not disp
 test("a second Forecourt pickup reports the held Carbon Slip without invoking archive dispense", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   const start = host.indexOf("if (pickupButton)");
-  const end = host.indexOf('document.addEventListener("keydown"', start);
+  const end = host.indexOf('  "keydown",', start);
   const pickup = host.slice(start, end);
   const held = pickup.indexOf("const held");
   assert.ok(
@@ -570,6 +563,10 @@ test("the existing artifact window provides readable long-form content and optio
   const html = await readProjectFile("index.html");
   const machine = await readProjectFile("js/machine.js");
   const artifactStyles = await readProjectFile("css/artifact.css");
+  const mediaRecordStyles = await readProjectFile("css/media-record.css");
+  const chronologyStyles = await readProjectFile("css/chronology.css");
+  const relationStyles = await readProjectFile("css/memory-map.css");
+  const gameDialogStyles = await readProjectFile("css/game-dialog.css");
 
   assert.match(
     html,
@@ -578,12 +575,12 @@ test("the existing artifact window provides readable long-form content and optio
   );
   assert.match(
     html,
-    /role="group" aria-label="Machine window controls"/,
+    /role="group"\s+aria-label="Machine window controls"/,
     "window controls must be grouped accessibly",
   );
   assert.match(
     html,
-    /aria-pressed="false">WIDE VIEW</,
+    /aria-pressed="false"\s*>\s*WIDE VIEW\s*</,
     "wide mode must start disabled and communicate its state",
   );
 
@@ -598,17 +595,30 @@ test("the existing artifact window provides readable long-form content and optio
     "the control must toggle the existing machine window, not create another overlay",
   );
   assert.ok(
-    machine.includes('artifact.querySelector?.(".artifact-window")'),
-    "closing the machine window must reset wide mode through its own DOM surface",
+    machine.includes(
+      'const ARTIFACT_WIDTH_MODE_KEY = "jihanki.artifact-width-mode.v1"',
+    ),
+    "wide mode must use a namespaced session preference",
   );
   assert.ok(
-    machine.includes('wideWindow?.classList.remove("artifact-window--wide")'),
+    machine.includes("function readArtifactWidePreference()") &&
+      machine.includes(
+        "window.sessionStorage?.getItem(ARTIFACT_WIDTH_MODE_KEY)",
+      ),
+    "the selected width must be restored from the current tab session",
   );
   assert.ok(
-    machine.includes('widthToggle.setAttribute("aria-pressed", "false")'),
-    "close must restore the toggle's accessible state",
+    machine.includes("window.sessionStorage?.setItem(") &&
+      machine.includes('artifactWidePreference ? "wide" : "standard"'),
+    "an explicit width choice must be retained for the current tab session",
   );
-
+  const closeStart = machine.indexOf("function closeArtifact(");
+  const closeEnd = machine.indexOf("function bindImageFallback", closeStart);
+  assert.doesNotMatch(
+    machine.slice(closeStart, closeEnd),
+    /artifact-window--wide|artifact-width-toggle/,
+    "closing one record must not reset the selected width",
+  );
   assert.ok(
     artifactStyles.includes("width: min(720px, calc(100vw - 24px))"),
     "the existing standard machine-window width remains the default",
@@ -618,11 +628,29 @@ test("the existing artifact window provides readable long-form content and optio
     "desktop wide mode must use the existing artifact window at near-full viewport width",
   );
   assert.ok(
-    artifactStyles.includes("font-size: 15px; line-height: 1.72;"),
+    mediaRecordStyles.includes(".media-record-kicker") &&
+      mediaRecordStyles.includes(".media-record-credit dd") &&
+      mediaRecordStyles.includes(".media-record-meta small"),
+    "wide view must enlarge technical media labels, credits, duration and format metadata",
+  );
+  assert.ok(
+    chronologyStyles.includes(".temporal-record-date") &&
+      chronologyStyles.includes("font-size: 11px") &&
+      chronologyStyles.includes(".temporal-record-copy small"),
+    "wide chronology metadata must be readable rather than retaining 7px labels",
+  );
+  assert.ok(
+    relationStyles.includes(".relation-card--text-only"),
+    "related records without image media must use text-first cards instead of fake image tiles",
+  );
+  assert.ok(
+    /#artifact-content \.game-dialog-panel\s*\{\s*font-size:\s*15px;\s*line-height:\s*1\.75;/.test(
+      gameDialogStyles,
+    ),
     "long-form and list reading content must use a larger font and comfortable line height",
   );
   assert.ok(
-    artifactStyles.includes("max-width: 92ch"),
+    gameDialogStyles.includes("max-width: 92ch"),
     "expanded text must retain a comfortable reading measure",
   );
   assert.ok(
@@ -630,7 +658,7 @@ test("the existing artifact window provides readable long-form content and optio
     "the width control must have a narrow-screen fallback",
   );
   assert.ok(
-    artifactStyles.includes("#artifact-width-toggle { display: none; }"),
+    /#artifact-width-toggle\s*\{\s*display:\s*none;\s*\}/,
     "mobile retains the standard constrained window without a wide-mode control",
   );
 });

@@ -15,11 +15,11 @@
     "enter",
     "listen",
     "operate",
-    "wait",
     "collect",
     "use",
     "compare",
     "archive-record",
+    "connect",
     "action",
   ]);
   const TRUTH_LAYERS = stateApi.TRUTH_LAYERS;
@@ -91,6 +91,55 @@
     ) {
       errors.push("world.archiveRecordIds must contain stable archive IDs");
     }
+    const archiveConnections = Array.isArray(world.archiveConnections)
+      ? world.archiveConnections
+      : [];
+    const archiveConnectionIds = new Set();
+    const canonicalArchiveIds = new Set(world.archiveRecordIds || []);
+    for (const [connectionIndex, connection] of archiveConnections.entries()) {
+      const connectionPath =
+        "world.archiveConnections[" + connectionIndex + "]";
+      if (
+        !connection ||
+        typeof connection !== "object" ||
+        Array.isArray(connection)
+      ) {
+        errors.push(connectionPath + " must be an object");
+        continue;
+      }
+      if (!text(connection.id)) errors.push(connectionPath + ".id is required");
+      else if (archiveConnectionIds.has(connection.id))
+        errors.push(connectionPath + ".id is duplicated");
+      else archiveConnectionIds.add(connection.id);
+      if (
+        !Array.isArray(connection.endpointRecordIds) ||
+        connection.endpointRecordIds.length < 2
+      )
+        errors.push(
+          connectionPath +
+            ".endpointRecordIds must contain at least two record IDs",
+        );
+      else {
+        if (
+          new Set(connection.endpointRecordIds).size !==
+          connection.endpointRecordIds.length
+        )
+          errors.push(connectionPath + ".endpointRecordIds must be unique");
+        if (
+          connection.endpointRecordIds.some(
+            (id) => !canonicalArchiveIds.has(id),
+          )
+        )
+          errors.push(
+            connectionPath +
+              ".endpointRecordIds must reference world.archiveRecordIds",
+          );
+      }
+      if (!TRUTH_LAYERS.includes(connection.truthLayer))
+        errors.push(connectionPath + ".truthLayer is invalid");
+      if (!text(connection.discoveryText))
+        errors.push(connectionPath + ".discoveryText is required");
+    }
 
     const sceneIds = new Set();
     const objectIds = new Set();
@@ -148,6 +197,17 @@
           errors.push(spotPath + ".targetSceneId is required");
         if (action === "collect" && !text(hotspot.objectId))
           errors.push(spotPath + ".objectId is required");
+        if (action === "connect" && !text(hotspot.connectionId))
+          errors.push(spotPath + ".connectionId is required");
+        if (
+          action === "connect" &&
+          !(world.archiveConnections || []).some(
+            (item) => item.id === hotspot.connectionId,
+          )
+        )
+          errors.push(
+            spotPath + ".connectionId references an unknown archive connection",
+          );
         if (
           action === "archive-record" &&
           !text(hotspot.archiveRecordId || hotspot.recordId)
@@ -317,6 +377,33 @@
           ),
         );
       }
+      if (quest.solutionConditions != null) {
+        if (
+          !Array.isArray(quest.solutionConditions) ||
+          quest.solutionConditions.length === 0
+        ) {
+          errors.push(path + ".solutionConditions must be a non-empty array");
+        } else {
+          for (const [
+            conditionIndex,
+            condition,
+          ] of quest.solutionConditions.entries()) {
+            errors.push(
+              ...conditionApi.validateCondition(
+                condition,
+                refs,
+                path + ".solutionConditions[" + conditionIndex + "]",
+              ),
+            );
+          }
+        }
+      }
+      if (
+        quest.solutionFailureText != null &&
+        typeof quest.solutionFailureText !== "string"
+      ) {
+        errors.push(path + ".solutionFailureText must be a string");
+      }
       for (const [rewardIndex, reward] of (Array.isArray(quest.rewards)
         ? quest.rewards
         : []
@@ -394,12 +481,23 @@
     }
 
     let loaded = saveApi.load(storage, definition, now());
+    let loadSource = loaded.source || "new";
+    let loadRecovered = Boolean(loaded.recovered);
+    let loadWarning = loaded.warning || null;
     if (loaded.warning === "storage-unavailable") {
       storage = saveApi.createMemoryStorage();
       storageAvailable = false;
       loaded = saveApi.load(storage, definition, now());
+      // The in-memory retry is a new empty session, but the reason the
+      // persistent session was unavailable must remain visible to the host.
+      loadSource = loaded.source || "new";
+      loadRecovered = Boolean(loaded.recovered);
+      loadWarning = "storage-unavailable";
     }
     let state = loaded.state;
+    // Version-1 saves created before archive threads omit this optional field.
+    if (!Array.isArray(state.confirmedArchiveConnectionIds))
+      state.confirmedArchiveConnectionIds = [];
     let readOnly = Boolean(loaded.readOnly);
     let preservedFutureSave = null;
     if (readOnly) {
@@ -408,7 +506,10 @@
       } catch (_) {}
     } else if (loaded.migrated) {
       const migrated = saveApi.save(storage, state, definition, now());
-      if (!migrated.ok) storageAvailable = false;
+      if (!migrated.ok) {
+        storageAvailable = false;
+        loadWarning = migrated.reason || "storage-unavailable";
+      }
     }
     const listeners = new Set();
 
@@ -454,7 +555,13 @@
           completedStages: progress?.completedStageIds?.length || 0,
         };
       });
-      snapshot.persistence = { available: storageAvailable, readOnly };
+      snapshot.persistence = {
+        available: storageAvailable,
+        readOnly,
+        loadedFrom: loadSource,
+        recovered: loadRecovered,
+        loadWarning,
+      };
       return snapshot;
     }
 
@@ -840,6 +947,86 @@
       });
     }
 
+    function viewArchiveRecord(recordId) {
+      const id = text(recordId);
+      if (!id || !(definition.world.archiveRecordIds || []).includes(id))
+        return failure("unknown-archive-record");
+      if (state.viewedArchiveRecordIds.includes(id)) {
+        return {
+          accepted: true,
+          reason: null,
+          snapshot: makeSnapshot(),
+          result: { recordId: id, alreadyViewed: true },
+        };
+      }
+      return commit(
+        "archive-record-viewed",
+        { recordId: id, source: "archive-viewer" },
+        (next) => {
+          if (!next.viewedArchiveRecordIds.includes(id))
+            next.viewedArchiveRecordIds.push(id);
+          return { accepted: true, result: { recordId: id } };
+        },
+      );
+    }
+
+    function connectArchiveRecords(connectionId) {
+      const id = text(connectionId);
+      const connection = (definition.world.archiveConnections || []).find(
+        (item) => item.id === id,
+      );
+      if (!connection) return failure("unknown-archive-connection");
+      if (state.confirmedArchiveConnectionIds.includes(id)) {
+        return {
+          accepted: true,
+          reason: null,
+          snapshot: makeSnapshot(),
+          result: {
+            connectionId: id,
+            alreadyConnected: true,
+            response: connection.response || connection.title,
+          },
+        };
+      }
+      const endpoints = connection.endpointRecordIds || [];
+      const missing = endpoints.filter(
+        (recordId) => !state.viewedArchiveRecordIds.includes(recordId),
+      );
+      if (missing.length) return failure("connection-evidence-not-reviewed");
+      return commit(
+        "archive-connection-confirmed",
+        {
+          connectionId: id,
+          endpointRecordIds: endpoints,
+          relationKind: connection.relationKind || "",
+        },
+        (next, events) => {
+          if (!Array.isArray(next.confirmedArchiveConnectionIds))
+            next.confirmedArchiveConnectionIds = [];
+          if (!next.confirmedArchiveConnectionIds.includes(id))
+            next.confirmedArchiveConnectionIds.push(id);
+          addNote(
+            next,
+            {
+              text: connection.discoveryText,
+              truthLayer: connection.truthLayer || "interpretive",
+              kind: "connection-discovery",
+              sourceRecordIds: endpoints,
+            },
+            events,
+          );
+          return {
+            accepted: true,
+            result: {
+              connectionId: id,
+              endpointRecordIds: endpoints,
+              response: connection.response || connection.title,
+            },
+          };
+        },
+      );
+    }
+
     function performAction(actionId) {
       const current = getCurrentScene();
       const hotspot =
@@ -877,15 +1064,45 @@
             result: { alreadyCompleted: true },
           };
         }
-        if (progress?.status !== "ready")
+        const completionConditions = conditionList(quest.completionConditions);
+        if (
+          progress?.status !== "ready" ||
+          !conditionApi.evaluateConditions(completionConditions, state)
+        ) {
           return failure("quest-conditions-not-met");
+        }
+        const solutionConditions = conditionList(quest.solutionConditions);
+        if (
+          solutionConditions.length &&
+          !conditionApi.evaluateConditions(solutionConditions, state)
+        ) {
+          return {
+            accepted: true,
+            reason: null,
+            snapshot: makeSnapshot(),
+            result: {
+              questId: quest.id,
+              comparison: "misaligned",
+              response:
+                text(quest.solutionFailureText) ||
+                "The current configuration does not align. Change the mechanism and compare again.",
+            },
+          };
+        }
         return commit(
           "quest-comparison-confirmed",
           { questId: quest.id, actionId: canonicalActionId },
           (next, events) => {
             const nextProgress = next.questProgress[quest.id];
-            if (!nextProgress || nextProgress.status !== "ready")
+            if (
+              !nextProgress ||
+              nextProgress.status !== "ready" ||
+              !conditionApi.evaluateConditions(completionConditions, next) ||
+              (solutionConditions.length &&
+                !conditionApi.evaluateConditions(solutionConditions, next))
+            ) {
               return { accepted: false, reason: "quest-conditions-not-met" };
+            }
             nextProgress.completedStageIds = questStages(quest).map(
               (stage) => stage.id,
             );
@@ -896,6 +1113,9 @@
           },
         );
       }
+
+      if (action === "connect")
+        return connectArchiveRecords(hotspot.connectionId);
 
       if (action === "archive-record") {
         const recordId = hotspot.archiveRecordId || hotspot.recordId;
@@ -949,7 +1169,7 @@
       }
 
       return commit(
-        action === "wait" ? "waited" : "action-performed",
+        "action-performed",
         {
           actionId: canonicalActionId,
           hotspotId: hotspot.id,
@@ -1021,6 +1241,8 @@
       if (!imported.ok)
         return failure(imported.reason || "save-import-rejected");
       state = imported.state;
+      if (!Array.isArray(state.confirmedArchiveConnectionIds))
+        state.confirmedArchiveConnectionIds = [];
       notify({
         type: "save-imported",
         detail: {},
@@ -1068,6 +1290,8 @@
       collect: (objectId) => collectObject(objectId, null),
       useObject: (objectId, targetId) => useObject(objectId, targetId, null),
       performAction,
+      viewArchiveRecord,
+      connectArchiveRecords,
       recordImpression,
       save,
       exportSave,

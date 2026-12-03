@@ -29,7 +29,14 @@ const world = JSON.parse(
 const schemas = JSON.parse(
   await readFile(new URL("../data/game/schemas.json", import.meta.url), "utf8"),
 );
-const archive = [{ id: "photo-02", title: "A single machine under shelter" }];
+const archive = [
+  { id: "photo-02", title: "A single machine under shelter" },
+  { id: "photo-251", title: "Uno-Misaki Tunnel — named portal" },
+  { id: "photo-206", title: "Uno-Misaki Tunnel — illuminated interior" },
+  { id: "daily-2026-07-25", title: "Water / Uno-Misaki — 25 July 2026" },
+  { id: "sound-12", title: "Uno-Misaki — bicycle bell" },
+  { id: "tunnel", title: "TUNNEL — UNO-MISAKI" },
+];
 
 class MemoryStorage {
   constructor() {
@@ -128,24 +135,56 @@ test("collecting and using a game object is idempotent and separate from archive
   assert.ok(inspected.state.inspectedObjectIds.includes("obj-carbon-slip"));
 });
 
-test("optional discovery requires all three authored conditions before comparison", () => {
+test("Three Marks requires the live slip, evidence and relay mechanism state before comparison", () => {
   let state = createInitialState(world);
   state = applySpotAction(state, "pickup-tray", world, archive).state;
   state = applySpotAction(state, "service-seam", world, archive).state;
-  const early = applySpotAction(state, "three-cut-marks", world, archive);
-  assert.equal(early.accepted, false);
-  assert.equal(
-    getQuestProgress(world, early.state, "quest-three-marks").ready,
-    false,
-  );
-
-  state = applySpotAction(early.state, "relay-plate", world, archive).state;
+  state = applySpotAction(state, "relay-plate", world, archive).state;
   state = applySpotAction(state, "return-pipe", world, archive).state;
-  const progress = getQuestProgress(world, state, "quest-three-marks");
+
+  let progress = getQuestProgress(world, state, "quest-three-marks");
   assert.deepEqual(
     [progress.completed, progress.total, progress.ready],
-    [3, 3, true],
+    [3, 5, false],
   );
+
+  const unseated = applySpotAction(state, "three-cut-marks", world, archive);
+  assert.equal(unseated.accepted, false);
+  assert.equal(
+    unseated.state.questStates["quest-three-marks"].status,
+    "active",
+  );
+
+  state = applySpotAction(unseated.state, "slip-slot", world, archive).state;
+  assert.equal(state.flags["carbon-slip-seated"], true);
+  state = applySpotAction(state, "cooling-switch", world, archive).state;
+  assert.equal(state.flags["cooling-relay-on"], true);
+  progress = getQuestProgress(world, state, "quest-three-marks");
+  assert.deepEqual(
+    [progress.completed, progress.total, progress.ready],
+    [5, 5, true],
+  );
+
+  // A previously ready comparison must become unavailable when the live relay state changes.
+  state = applySpotAction(state, "cooling-switch", world, archive).state;
+  assert.equal(state.flags["cooling-relay-on"], false);
+  progress = getQuestProgress(world, state, "quest-three-marks");
+  assert.equal(progress.ready, false);
+  const relayOff = applySpotAction(state, "three-cut-marks", world, archive);
+  assert.equal(relayOff.accepted, false);
+  assert.equal(
+    relayOff.state.questStates["quest-three-marks"].status,
+    "active",
+  );
+
+  state = applySpotAction(
+    relayOff.state,
+    "cooling-switch",
+    world,
+    archive,
+  ).state;
+  assert.equal(state.flags["cooling-relay-on"], true);
+  assert.equal(getQuestProgress(world, state, "quest-three-marks").ready, true);
 
   const completed = applySpotAction(
     state,
@@ -168,6 +207,7 @@ test("optional discovery requires all three authored conditions before compariso
     world,
     archive,
   );
+  assert.equal(repeated.accepted, true);
   assert.equal(
     repeated.state.inventoryObjectIds.filter(
       (id) => id === "obj-return-rubbing",
@@ -185,8 +225,8 @@ test("listen and operate use explicit, repeatable state rather than random progr
   assert.equal(state.flags["cooling-relay-on"], true);
   state = applySpotAction(state, "cooling-switch", world, archive).state;
   assert.equal(state.flags["cooling-relay-on"], false);
-  state = applySpotAction(state, "channel-wait", world, archive).state;
-  assert.ok(state.waitedSpotIds.includes("channel-wait"));
+  state = applySpotAction(state, "pulse-cycle-selector", world, archive).state;
+  assert.equal(state.flags["three-pulse-cycle-selected"], true);
 });
 
 test("field impressions are local interpretive notes and settings are independent", () => {

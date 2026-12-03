@@ -986,8 +986,7 @@
         },
         {
           "id": "kadoya-shared-place",
-          "statement": "The exterior photograph, the old shop counter and Takismana's Performance fragment 02 are identified as the same shop.",
-          "status": "traveller-confirmed",
+          "statement": "The exterior photograph, the old shop counter and Takismana's Performance fragment 02 are all from Kadoya Shoten.",
           "recordIds": ["photo-183", "photo-29", "dance-2"]
         }
       ],
@@ -1050,7 +1049,31 @@
         "takismana-fujisan",
         "takismana-katori",
         "voice-iirai",
-        "voice-spider"
+        "voice-spider",
+        "photo-179",
+        "photo-180",
+        "photo-252",
+        "photo-253",
+        "photo-254",
+        "photo-255",
+        "photo-256",
+        "photo-257",
+        "photo-258",
+        "photo-259",
+        "sound-03",
+        "sound-04",
+        "sound-13",
+        "sound-14",
+        "sound-15",
+        "sound-16",
+        "sound-17",
+        "eli-texture-aoki-birds-and-crow",
+        "eli-texture-aoki-birds-and-people",
+        "eli-texture-aoki-birds-dialogue",
+        "eli-texture-aoki-rain",
+        "eli-texture-aoki-wind",
+        "eli-texture-long-cricket",
+        "eli-texture-aoki-cricket"
       ],
       "tags": [
         "Japan",
@@ -1218,7 +1241,7 @@
             },
             {
               "type": "paragraph",
-              "text": "[unverified lead · 28 July 2026] A possible Tokyu Hands branch with a Teto shop was thought to be somewhere around Takeshita-dori in Harajuku. The exact branch, shop identity, address, stock and any visit remain unconfirmed. There may also have been a discussion about how difficult it was to find Teto-related items, but that part of the recollection is uncertain."
+              "text": "[unverified lead · 28 July 2026] A possible Tokyu Hands branch with a Teto shop was thought to be somewhere around Takeshita-dori in Harajuku. There may also have been a discussion about how difficult it was to find Teto-related items, but that part of the recollection is uncertain."
             },
             {
               "type": "paragraph",
@@ -2308,12 +2331,12 @@
           ]
         },
         {
-          "id": "confirmed-visits-second-pass-correction",
-          "title": "Confirmed visits — second-pass correction",
+          "id": "visited-places",
+          "title": "Places visited",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Several places first appeared here as recommendations from Koba-san. **Iyashi no Sato** and **Fujisan Museum** were later visited and should appear in the Memory Map as visited places, not unfulfilled suggestions."
+              "text": "We later visited **Saiko Iyashi no Sato Nenba** and the **Fujisan Museum**. Both are part of the itinerary and belong on the Memory Map as visited places."
             },
             {
               "type": "paragraph",
@@ -2321,7 +2344,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Some places first appear as map pins or suggestions in the date-stamped material. The visit history here is kept separate from those suggestions; a map pin alone is not treated as proof of a visit."
+              "text": "The guide also contains map pins for additional places. These remain useful route references; a pin without a matching visit record does not add a stop to the itinerary."
             }
           ]
         },
@@ -2374,8 +2397,8 @@
           ]
         },
         {
-          "id": "map-pins-confirmed-named-stops",
-          "title": "Map-pin register — Confirmed named stops",
+          "id": "map-pins-named-stops",
+          "title": "Map-pin register — named stops",
           "blocks": [
             {
               "type": "paragraph",
@@ -2426,14 +2449,9 @@
         "photo-204",
         "eli-texture-aoki-bird-1",
         "eli-texture-aoki-birds-and-crickets",
-        "eli-texture-aoki-birds-and-crow",
-        "eli-texture-aoki-birds-and-people",
-        "eli-texture-aoki-birds-dialogue",
         "eli-texture-aoki-birds-intensive",
         "eli-texture-aoki-cricket",
-        "eli-texture-aoki-long-japanese-cricket",
-        "eli-texture-aoki-rain",
-        "eli-texture-aoki-wind"
+        "eli-texture-aoki-long-japanese-cricket"
       ],
       "tags": ["Japan", "Tokyo", "Akihabara", "Aokigahara", "Mount Fuji"],
       "sections": [
@@ -2976,7 +2994,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "We drove to a local village and then Arakura Shrine."
+              "text": "We had originally hoped to explore abandoned villages, but the nearby village we found was still active, with craft production and shops for tourists. Julia then searched the map and noticed a temple higher up, reached by a winding road. We drove partway up the switchbacks and walked the remaining stretch."
             },
             {
               "type": "paragraph",
@@ -2984,7 +3002,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Arakura Shrine was 20–30 minutes away by car, high in the mountains and completely empty. The view included Fuji, an almost full Moon, and the lights of local towns and villages."
+              "text": "Arakura Shrine was 20–30 minutes away by car, high in the mountains and completely empty. We reached it under a full Moon. The view included Fuji and the lights of local towns and villages; the town and trains could be heard far below, while the mountain itself felt completely quiet."
             },
             {
               "type": "paragraph",
@@ -2992,7 +3010,7 @@
             },
             {
               "type": "paragraph",
-              "text": "We learned that the centre of a shrine should not be photographed. Later Koba-san told us that shrines should not be visited after sunset because the protective spirits are sleeping."
+              "text": "We learned that the centre of a shrine should not be photographed. We did not yet know the local belief that benevolent spirits who guard shrines sleep at night, leaving a night-time visitor vulnerable to malicious spirits. Koba-san later explained the belief to us. It is preserved here as local folklore, not as a factual claim about spirits."
             },
             {
               "type": "heading",
@@ -3561,7 +3579,7 @@
       "status": "source-derived",
       "languages": ["en"],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-08-02"],
+      "recordIds": ["daily-2026-08-02", "eli-texture-aoki-rain"],
       "tags": ["Japan", "Hanabi", "fireworks", "ritual"],
       "sections": [
         {
@@ -3840,8 +3858,7 @@
       "claims": [
         {
           "id": "satyam1-traveller-photo-identification",
-          "statement": "The present-day clearing and the earlier ridge/lookout photograph show the Satyam 1 site in the former Kamikuishiki area.",
-          "status": "traveller-confirmed",
+          "statement": "photo-173 shows the present-day clearing at Satyam 1; photo-127 shows the earlier ridge/lookout view of the same site in former Kamikuishiki.",
           "citationIds": []
         },
         {
@@ -3974,7 +3991,7 @@
     },
     {
       "id": "daily-2026-08-road-trip",
-      "title": "Kawaguchiko / Kyoto / Osaka / Kawaguchiko — August 2026",
+      "title": "Kawaguchiko — Kyoto — Osaka — Kawaguchiko: Two-day road journey",
       "documentType": "travel-diary",
       "date": "2026-08",
       "status": "source-derived",
@@ -3984,7 +4001,26 @@
         "daily-2026-08-road-trip",
         "photo-22",
         "photo-167",
-        "photo-172"
+        "photo-172",
+        "photo-137",
+        "photo-138",
+        "photo-139",
+        "photo-140",
+        "photo-195",
+        "photo-196",
+        "photo-197",
+        "photo-198",
+        "photo-199",
+        "photo-200",
+        "photo-201",
+        "photo-252",
+        "photo-253",
+        "photo-254",
+        "photo-255",
+        "photo-256",
+        "photo-257",
+        "photo-258",
+        "photo-259"
       ],
       "tags": [
         "Japan",
@@ -3992,16 +4028,25 @@
         "Kyoto",
         "Osaka",
         "Genko-an",
-        "Banbutsu Sōzō-bō"
+        "Banbutsu Sōzō-bō",
+        "Fuji Motor & Air Museum",
+        "Narusawa",
+        "Japan Kanji Museum & Library",
+        "Nintendo Museum",
+        "Amerikamura",
+        "Osaka record shop",
+        "car park",
+        "travel recollection",
+        "companion account"
       ],
       "sections": [
         {
           "id": "overview",
-          "title": "Kawaguchiko / Kyoto / Osaka / Kawaguchiko — August 2026",
+          "title": "Kawaguchiko — Kyoto — Osaka — Kawaguchiko: Two-day road journey",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "We left the lakes, drove to Kyoto and Osaka, then came back to Kawaguchiko. Some parts of the road are gone from memory; the places remain."
+              "text": "Two days on the road from the Lake Saiko / Kawaguchiko area through Kyoto to Osaka and back. The companion account preserves the lived sequence: a pre-dawn departure, sunrise drive, Kyoto temples and shops, the closed Nintendo Museum, Osaka Castle and Amerikamura, an underground car-park search, and a long, exhausting night drive home. The exact motorway sequence, intermediate stops and timings are not reconstructed where they are not recorded."
             }
           ]
         },
@@ -4085,7 +4130,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "**Osaka Castle (Osaka-jō / 大阪城)** and **Ueno Castle (Iga-Ueno Castle / 伊賀上野城, Iga City, Mie Prefecture)** were separate visits. Two photographs show Osaka Castle's moat, stone ramparts and sightseeing boat; they are kept together as a short sequence."
+              "text": "**Osaka Castle (Osaka-jō / 大阪城)** and **Ueno Castle (Iga-Ueno Castle / 伊賀上野城, Iga City, Mie Prefecture)** were separate visits. Julia's photo review corrects the two Osaka Castle captions: photo-196 is a view from the opposite bank, not a photograph taken aboard a sightseeing boat and with no boat visible in that frame; photo-197 is the frame in which the boat appears beside the castle's stone ramparts. Julia also rejects the previous moat label for the boat frame, so the waterway in photo-197 is not called a moat here."
             },
             {
               "type": "paragraph",
@@ -4122,10 +4167,194 @@
               "text": "The journey returned to Kawaguchiko by car. No precise departure times, motorway sequence, stops, overnight schedule or mileage are reconstructed here because the available public-facing source does not establish them."
             }
           ]
+        },
+        {
+          "id": "fuji-motor-air-museum",
+          "title": "Kawaguchiko Motor and Aviation Museum — the hangar and its atmosphere",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "[visited · around 3 August 2026] Koba-san brought the travellers to the Kawaguchiko Motor and Aviation Museum, officially styled FUJI Retromobile Museum & Air Museum HIKO KAN (河口湖自動車博物館・飛行館). The museum complex is in Narusawa, Yamanashi Prefecture. The companion remembers buying tickets and being surprised with Koba-san by the admission price. The aviation hall felt like a provincial museum housed in a large hangar, with part of the exhibition extending into the yard."
+            },
+            {
+              "type": "paragraph",
+              "text": "[companion recollection] The hall contained aircraft of several sizes, mostly military aircraft, including reconnaissance planes, bombers and aircraft parts. Some stood on the floor and others were suspended overhead near the ceiling. The photographs document aircraft and historical displays, but this personal impression is not a complete inventory of the museum."
+            },
+            {
+              "type": "paragraph",
+              "text": "[subjective_observation] The companion describes feeling melancholy around complex old machinery, even when it is carefully maintained and displayed. The machines seemed to possess a personality or memory, as though they knew something and watched the visitors in return. This is a personal response, not a factual claim about the objects."
+            },
+            {
+              "type": "paragraph",
+              "text": "[subjective_observation] The companion also wondered how Japanese people relate to the country's Second World War history and perceived the museum's presentation as calm and relatively neutral. This is the visitor's impression of this particular museum visit, not a generalisation about Japanese people or national memory."
+            },
+            {
+              "type": "link",
+              "label": "FUJI Retromobile Museum & Air Museum HIKO KAN — official information",
+              "href": "https://www.car-airmuseum.com/en/guidance/index.html"
+            }
+          ]
+        },
+        {
+          "id": "kyoto-road-and-golden-pavilion",
+          "title": "The road to Kyoto and Kinkaku-ji",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "[companion recollection · August 2026] The travellers left their Lake Saiko base at about 04:00 (the companion had hoped to leave at 03:00) to avoid traffic. They watched the sunrise from the car while travelling through port towns, bridges, mountain tunnels and coastal stretches. The companion compares Kyoto to an enlarged Saint Petersburg: a former capital with a preserved atmosphere and an idiosyncratic character. This is a personal analogy, not a geographic or historical equivalence."
+            },
+            {
+              "type": "paragraph",
+              "text": "[visited] After leaving their bags at a small central Kyoto hotel, they went to McDonald's for breakfast and worked out local transport. They then visited Kinkaku-ji, commonly known as the Golden Pavilion; the temple's formal name is Rokuon-ji (鹿苑寺). The companion recalls a very hot, crowded visit and an approximately one-hour walk from the final metro stop, having underestimated the distance. They bought small souvenirs and added calligraphic inscriptions to their goshuin books."
+            },
+            {
+              "type": "paragraph",
+              "text": "[source limit] The one-hour walk is a remembered estimate, not a measured route."
+            },
+            {
+              "type": "link",
+              "label": "Kyoto Travel — Kinkaku-ji Temple",
+              "href": "https://kyoto.travel/en/destinations/kinkakuji-temple-the-golden-pavilion/"
+            }
+          ]
+        },
+        {
+          "id": "genko-an-visit-and-memory",
+          "title": "Genko-an — windows, garden and ceiling story",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "[visited · 8 August 2026] The companion remembers Genko-an (源光庵) as a modest, carefully arranged temple with incense, several rooms, a central hall with a shrine, statues and flowers, and two famous garden-facing windows. The round window is Satori no Mado (悟りの窓, “Window of Enlightenment”); the square one is Mayoi no Mado (迷いの窓, “Window of Delusion”). The companion read the round window as peaceful and the square as restless, then sat in front of them for a long time, simply looking and thinking. This was contemplation, not meditation."
+            },
+            {
+              "type": "paragraph",
+              "text": "[companion recollection] Visitors walked through the building barefoot on its wooden floors and were not allowed into the garden. The companion remembers only a few other visitors at the time and later adding another entry to the goshuin books."
+            },
+            {
+              "type": "paragraph",
+              "text": "[historical context — checked separately] Genko-an's famous bloodstained ceiling is associated with floorboards from Fushimi Castle after the siege of 1600. The boards were reused as ceiling material in several Kyoto temples. The companion's original estimates of the number of defenders, the siege duration and the proportion of boards at Genko-an are recollection, not verified figures. The archive does not repeat a precise casualty count for the specific room or claim that Genko-an received the largest share."
+            },
+            {
+              "type": "paragraph",
+              "text": "Sources: [Japan National Tourism Organization — Genko-an](https://www.japan.travel/en/spot/1155/); [Kyoto Travel — Genko-an Temple](https://kyoto.travel/en/destinations/genkoan-temple/); [Japan Tourism Agency — Fushimi Castle bloodstained ceiling](https://www.mlit.go.jp/tagengo-db/en/R1-01714.html)."
+            }
+          ]
+        },
+        {
+          "id": "kanji-museum-and-banbutsu",
+          "title": "Japan Kanji Museum, Banbutsu Sōzō-bō and music exchange",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "[visited] Between Genko-an and the shop, the travellers visited the Japan Kanji Museum & Library in Kyoto's Gion district. The companion found it large and educational but was already tired and began taking in the characters as visual objects rather than studying their meanings and writing systems. A hoped-for daruma was not available in the museum shop; one was found elsewhere later. Bus stops nearby were remembered as crowded and noisy."
+            },
+            {
+              "type": "link",
+              "label": "Japan Kanji Museum & Library — official website",
+              "href": "https://www.kanjimuseum.kyoto/"
+            },
+            {
+              "type": "paragraph",
+              "text": "[visited · name as heard] The small shop called Banbutsu in the spoken account is 万物創造房 (Banbutsu Sōzō-bō). An American friend of Eli had recommended it because he knew the owner. The owner recognised the visitors and welcomed them. The shop held antiques, old toys, electronics and glassware. The travellers exchanged music: they left CDs, cassettes and a comic book; the owner shared music and videos he had made."
+            },
+            {
+              "type": "paragraph",
+              "text": "[purchase] The companion bought a Nintendo DS, remembered as a 2000s model, perhaps from around 2010, for approximately ¥10,000. The purchase was motivated by music-making rather than gaming. The owner suggested using a Korg cartridge as a synthesizer, but did not have one in stock; the cartridge was ordered separately on Amazon and later delivered to SAIKONEON. The model year and price remain approximate recollections."
+            },
+            {
+              "type": "paragraph",
+              "text": "[purchase / source uncertainty] The companion also bought a small gold-coloured tongue drum, or tank drum, during the Kyoto–Osaka trip. The city and exact maker are not remembered; “Sonic” is a tentative brand recollection that requires checking."
+            }
+          ]
+        },
+        {
+          "id": "kyoto-evening-walk",
+          "title": "Kyoto — the evening walk",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "[companion recollection] After returning to the hotel to rest and unpack, the travellers later decided to go out again. They dressed up, took the metro and walked through lively streets, taking photographs and carrying a rainbow BOSS coffee. They saw Kyoto Tower in the distance; Eli remembered first encountering its image in a childhood game, possibly Monopoly. The companion remembers seagulls settling on bicycles parked on small bridges. They returned to the hotel exhausted."
+            }
+          ]
+        },
+        {
+          "id": "nintendo-museum-and-osaka-drive",
+          "title": "Nintendo Museum — closed visit and onward drive",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "[visited / no entry] The next day, the travellers intended to visit the Nintendo Museum before continuing to Osaka. They had checked ticket information the previous evening and believed advance lottery arrangements were required. They found the museum but could not enter: the entrances were closed, and a security guard indicated there were no visitors that day. They photographed the building and gates before leaving. A family with a teenage daughter arrived during the same period and also took a photograph outside."
+            },
+            {
+              "type": "paragraph",
+              "text": "[travel] The drive from Kyoto to Osaka was remembered as relatively short and passed through suburban shopping centres, cafés and petrol stations. The travellers stopped at a vintage / second-hand electronics shop and believe they bought game cartridges. The precise store is not identified."
+            }
+          ]
+        },
+        {
+          "id": "osaka-castle-and-amerikamura",
+          "title": "Osaka Castle and Amerikamura",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "[visited] The travellers visited Osaka Castle (大阪城), walked around its perimeter, looked at the city panorama and photographed the stone ramparts and surrounding water. They chose not to go inside. The corrected photo records distinguish the opposite-bank castle view from the separate frame in which a boat is visible; do not describe the visitors as being aboard the boat or call the latter waterway a moat."
+            },
+            {
+              "type": "paragraph",
+              "text": "[visited] They then explored Amerikamura / Amemura, a youth-oriented district west of Shinsaibashi with galleries, clothing shops, souvenirs and music shops. The companion found its organisation and atmosphere more appealing than Akihabara and compared Osaka's businesslike character to Frankfurt. These are subjective impressions."
+            },
+            {
+              "type": "paragraph",
+              "text": "[music distribution] The travellers hoped to distribute music albums and comics. After visiting several galleries without making new contacts, they found a shop-gallery / record shop with a turntable. They shared their work, exchanged contact details, gave the shop one of Eli's records, and heard it played. The shop is not named in the source and should remain unidentified."
+            },
+            {
+              "type": "paragraph",
+              "text": "[purchase] The companion bought two key rings bearing the syllables “Ta” and “Ki”, which are still kept in the hallway."
+            }
+          ]
+        },
+        {
+          "id": "osaka-car-park-and-return",
+          "title": "The underground car park and the return to Saiko",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "[companion recollection] At the end of the Osaka visit, the car was parked in a large underground car park near Shinsaibashi. The companion could not remember the parking level; the corridors and levels looked similar, and the travellers spent a long time searching for the vehicle and then finding the exit. The space felt disorienting and frightening, and reaching the road brought relief. Photos 198–201 document this Shinsaibashi-area parking and urban context."
+            },
+            {
+              "type": "paragraph",
+              "text": "[return drive] The travellers chose to drive back rather than stay another night. The companion remembers drizzle and an estimated eight hours of driving. During the return they saw an illuminated castle from the road and diverted to walk around the closed park at night. The castle was probably Iga-Ueno Castle, but the identification is based on a photo-commentary clue and remains a probable identification, not a detail explicitly named in the narrative."
+            },
+            {
+              "type": "paragraph",
+              "text": "[return drive / companion recollection] After buying water and sweets at 7-Eleven, they continued toward Saiko. The driver remembers severe fatigue, particularly during the final fifty kilometres, and reaching the accommodation around 03:00–04:00. Koba-san was relieved to see them and said he had been worried. The trip is remembered as exactly two days, but individual stops and intermediate timings are not reconstructed."
+            }
+          ]
+        },
+        {
+          "id": "trip-source-limits",
+          "title": "Source limits and unresolved details",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "The exact calendar dates for each section of the two-day road journey are not established in the source.",
+                "The motorway sequence, route mileage, intermediate towns and stop schedule are not established.",
+                "The exact commercial identity of Banbutsu Sōzō-bō is not asserted beyond the spoken name 万物創造房.",
+                "The tongue-drum manufacturer is remembered tentatively as Sonic and needs checking.",
+                "The nighttime castle on the return journey is probably Iga-Ueno Castle; this remains a probable identification based on linked photo context.",
+                "The Osaka record shop and the second-hand electronics shop between Kyoto and Osaka are not named.",
+                "The Nintendo Museum visit was a failed entry attempt, not a completed museum visit.",
+                "The narrator's impressions of Japanese historical memory, Kyoto, Osaka and the museum atmosphere are subjective first-person observations."
+              ]
+            }
+          ]
         }
       ],
       "notes": [
-        "The date is retained at month precision only. Unrecorded departure times, motorway sequence, stop schedule and mileage are not reconstructed."
+        "The date is retained at month precision only. Unrecorded departure times, motorway sequence, stop schedule and mileage are not reconstructed.",
+        "Expanded using the companion's Records 131–132 commentary. This is a source-derived recollection, not an independently verified itinerary."
       ],
       "sourceProvenance": [
         {
@@ -4135,7 +4364,12 @@
           "migrationStatus": "migrated-to-json; source-file-removed",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "companionAccountProvenance": {
+        "sourcePath": "docs/notes/records_131_132_kawaguchiko_kyoto_osaka_en.md",
+        "sourceRecordIds": [131, 132],
+        "integrationNote": "Contributor first-person experiences and estimates remain attributed recollections; external reference identifications are labelled separately; unresolved details remain unresolved."
+      }
     },
     {
       "id": "first-jihanki-note",
@@ -4206,6 +4440,10 @@
             {
               "type": "paragraph",
               "text": "That encounter became the starting point for the JIHANKI archive."
+            },
+            {
+              "type": "paragraph",
+              "text": "Julia later described the jihanki as a kind of save point on the road: an illuminated island of refuge in a dark forest or beneath the blazing sun. Stopping to buy water turned the machine into a checkpoint. If something went wrong, the imagined respawn point was the last jihanki where we had stopped. This is a shared recollection about the machines, not a claim tied to one specific photograph."
             }
           ]
         },
@@ -4250,7 +4488,7 @@
             },
             {
               "type": "flow",
-              "text": "small action\n    ↓\nmachine responds\n    ↓\na memory appears\n    ↓\nthe visitor chooses another memory"
+              "text": "small action\n    \nmachine responds\n    \na memory appears\n    \nthe visitor chooses another memory"
             },
             {
               "type": "paragraph",
@@ -4675,7 +4913,7 @@
       ],
       "notes": [
         "Internal curation data only. This document is deliberately not attached to a catalogue record and is not a visitor-facing archive entry.",
-        "The former cross-collection photo register has been retired as a public document. Photo descriptions, confirmed locations and curated connections remain in the individual archive records."
+        "The former cross-collection photo register has been retired as a public document. Photo descriptions, place names and curated connections remain in the individual archive records."
       ],
       "sections": [
         {
@@ -4684,7 +4922,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The two fireworks photographs are traveller-confirmed as different moments from the Nagahama Furusato Festival on 15 August 2026, beside Lake Kawaguchi. Their canonical descriptions and location metadata remain on the individual photograph records."
+              "text": "The two photographs show different moments from the Nagahama Furusato Festival on 15 August 2026. Their individual archive records carry the Nagahama locality and event date."
             },
             {
               "type": "image",
@@ -4728,8 +4966,7 @@
       "claims": [
         {
           "id": "nagahama-photo-event-identification",
-          "statement": "photo-179 and photo-180 are traveller-confirmed photographs from the Nagahama Furusato Festival on 15 August 2026; the exact camera position is not asserted.",
-          "status": "traveller-confirmed",
+          "statement": "photo-179 and photo-180 show different moments from the Nagahama Furusato Festival on 15 August 2026; no more precise camera position is assigned.",
           "recordIds": ["photo-179", "photo-180"],
           "citationIds": [
             "fujikawaguchiko-nagahama-festival",
@@ -4937,7 +5174,7 @@
                 "photo-105 — A regional bus ticket office [revise]: This is a bus station on our route to Mount Fuji. Judging by the time of day, I think the photograph was taken after the climb. The rain and the bus seemed very genuinely Japanese to us, so we photographed them. We both took pictures, and I do not remember whose particular frame made it into the selection. Context: Keep the exact station and photographer unknown.",
                 "photo-107 — BOSS coffee — a drink carried into the landscape [revise]: This is rainbow-coloured BOSS coffee. We picked up quite a lot of it from one of the jihanki because we thought it was cute and funny that in Japan we could drink “forbidden coffee”. Context: Preserve Julia's joke in quotation marks; do not turn “forbidden” into a factual product or legal claim.",
                 "photo-108 — Rain on the city drive [revise]: This was on the return journey, either from Tokyo or from Osaka. I think it was Osaka after all: it was already getting dark, rain was beginning, and Kasane Teto was sitting on the dashboard. Hatsune Miku had travelled with us from Tokyo. We joked that we were travelling as three with Miku then, and now as three with Teto. Context: Route origin remains uncertain, with Osaka considered more likely.",
-                "photo-109 — A beam crossing the night lake [revise]: Of course it sounds very mysterious to say that neither the light source nor the lake was identified, but it was not so mystical. It was one of the lakes nearest to us: either Saiko or Shōji Lake. It was summer, and there were tents along the shore where holidaymakers had switched on spotlights. This is the light from one of those tents. Context: The likely lake is Lake Saiko or Lake Shōji; spotlight source is a nearby campsite tent. Keep exact lake unconfirmed.",
+                "photo-109 — A beam crossing the night lake [revise]: Of course it sounds very mysterious to say that neither the light source nor the lake was identified, but it was not so mystical. It was one of the lakes nearest to us: either Saiko or Shōji Lake. It was summer, and there were tents along the shore where holidaymakers had switched on spotlights. This is the light from one of those tents. Context: The likely lake is Lake Saiko or Lake Shōji; spotlight source is a nearby campsite tent.",
                 "photo-110 — Red signals around a road bend [unavailable]: The photograph did not load. Context: No further description provided; do not overwrite existing visual description based solely on a failed load.",
                 "photo-111 — A wall of Japanese record sleeves [revise]: As far as I remember, this is from the nostalgic toy museum, Kawaguchiko Nostalgic City. What I liked most was the symmetrical arrangement of the compact discs. Context: Julia says “Kawaguchiko Nostalgic City”; existing archive calls it Kawaguchiko Nostalgic Toys Museum. Preserve the alias discrepancy for review.",
                 "photo-112 — A flower held in a glass [revise-title]: This was the first flower I brought back from my first run around Lake Saiko. I wanted to bring a flower home and make Eli-san happy, but I felt bad about picking a large flower that had taken a long time to grow or that someone might be looking after. Near the end of the run I found a field bindweed (Convolvulus). I had to go almost down to the water to reach it, and I scratched my legs a little. But I brought it back, put it in water, and it made us happy for several days.",
@@ -4968,7 +5205,7 @@
                 "photo-198 — Underground parking near Shinsaibashi, Osaka [revise]: This car park made me nervous. It was gigantic — I do not know how far it extended, but it was very long and went several floors underground. I already felt uneasy when we parked the car and walked toward the exit. When we returned, we could not find our parking space for a long time. We ran through completely identical corridors and could not remember which floor we had parked on or which lift we had used. The tunnel exit was also complicated and unintuitive. When we finally drove out, I breathed a huge sigh of relief: thank goodness the car park was behind us. Context: Retain as first-person experience, not a technical measurement of the facility.",
                 "photo-199 — Osaka high-rise near Shinsaibashi [revise]: The building is notable for its earthquake resistance. I do not know whether it is among the most earthquake-resistant buildings in Japan or in the world, but its construction impressed me: it widens toward the bottom. I immediately thought of old Japanese samurai castles, which have the same characteristic silhouette, wide at the base and narrowing toward the top. I wondered whether that shape also helped the castles withstand earthquakes. Context: The comparison is Julia's impression, not a verified engineering claim about this building or castle design.",
                 "photo-217 — Spillway beside the rope trail [revise]: This is not the Rope Trail. The place was very close to the ropeway in Kawaguchiko. When we first came there, it was raining and the ascent was closed. We photographed the water flowing through a metal mesh fence. The image shows ordinary chain-link fencing. We managed to go up on our second attempt, on another day. Context: Rename group/description to avoid Rope Trail attribution; retain as near the Kawaguchiko ropeway, but precise spot remains to verify.",
-                "photo-222 — First summit near Saiko — bridge and mountain view [verify-location]: I very much doubt that this is near Saiko. I do not remember crossing a bridge like this near our lakes. We need to check it. Perhaps it is a bridge from one of our other trips, for example on the way to Kyoto. Context: Do not keep a confirmed Lake Saiko attribution without reviewing the photograph and trip sequence.",
+                "photo-222 — Bridge and mountain view: this photograph is separate from the 27 July first-summit outing. Julia does not place it near Lake Saiko and suggests it may belong to another journey, perhaps toward Kyoto. The exact locality is not named.",
                 "photo-229 — Shared refrigerator — Eli and Takismana [revise]: It is funny that this photograph was taken on the eve of Gakupo's birthday. I can tell from the leek, which symbolises Miku, and the bread, which is associated with Teto. The aubergines are probably at the back; they are not very visible, but they are definitely there. The mushrooms were cooked together with the aubergines. Context: Recollective object-symbol interpretation; correct title fragment may mention refrigerator contents on the eve of Gakupo's birthday.",
                 "photo-230 — Kawaguchiko Music Forest Museum — hall and instruments [revise]: This one is worth highlighting. An organ was playing there, and we arrived for the last ten minutes of the concert. From the explanation I heard, the organ had been made in Japan specifically for the Titanic. It was supposed to be sent on the ship, but at some point the decision was made to take five musicians aboard instead of the organ. The organ remained on shore, and their fate was tragic: all five musicians died, while the organ survived. Such are the twists of fate. Context: Keep the story attributed to what Julia recalls hearing at the museum; externally verify the Titanic claim before presenting as fact.",
                 "photo-233 — Gakupo birthday — food preparation [revise]: This is a wonderful, very touching story, and I will write a separate long account of Gakupo's birthday. Here you can see that I am preparing to fry aubergines with mushrooms. You can also see our little kitchen at SAIKONEON. Context: This is an explicit indication that a longer first-person event account will be supplied later; do not invent it now.",
@@ -4977,7 +5214,9 @@
                 "photo-241 — Akihabara — city view [contextualise]: Akihabara was a strange place. I did not really like it. Imagine Moscow's Gorbushka, but fifty times larger and with a crowd fifty times denser. I followed Eli-san because it had become difficult for me to look at things, choose and search. It was probably worth seeing once, but once was enough. Context: Shared visit context.",
                 "photo-242 — Akihabara — shopping street [contextualise]: Akihabara was a strange place. I did not really like it. Imagine Moscow's Gorbushka, but fifty times larger and with a crowd fifty times denser. I followed Eli-san because it had become difficult for me to look at things, choose and search. It was probably worth seeing once, but once was enough. Context: Shared visit context.",
                 "photo-243 — Akihabara — club interior [delete-candidate]: Visual comparison identifies the image as the same blue-lit fighting-game arcade aisle already catalogued as photo-99. The former “club interior” title was incorrect. Both files remain pending the owner's choice; do not delete either automatically.",
-                "photo-244 — Akihabara — night district scene [contextualise]: Akihabara was a strange place. I did not really like it. Imagine Moscow's Gorbushka, but fifty times larger and with a crowd fifty times denser. I followed Eli-san because it had become difficult for me to look at things, choose and search. It was probably worth seeing once, but once was enough. Context: Shared visit context. May not be an individual caption."
+                "photo-244 — Akihabara — night district scene [contextualise]: Akihabara was a strange place. I did not really like it. Imagine Moscow's Gorbushka, but fifty times larger and with a crowd fifty times denser. I followed Eli-san because it had become difficult for me to look at things, choose and search. It was probably worth seeing once, but once was enough. Context: Shared visit context. May not be an individual caption.",
+                "photo-21 — Handheld LCD games at the nostalgic toy museum [revise-context / orientation check]: Julia remembers the handheld LCD games as nostalgic because their format reminded her of Soviet electronic games from childhood. She recalls a wolf catching sausages that fell from the sky into a frying pan. She had assumed this kind of game was Soviet in origin; learning that the format came from Japan brought back the familiar construction and colours in a new way. She suspects the photograph may be upside down, but do not rotate it until the original image orientation is checked.",
+                "photo-24–photo-28 — Lantern floating at Lake Kawaguchi [revise-context]: Julia recalls this as an Obon memorial observance. In her understanding, the spirits of the dead draw closer to the living during a period of roughly two weeks and are guided back by lanterns released on the water in the evening. Families write names and wishes on the lanterns. The two travellers were given one lantern for their family and wrote everything they wanted to say on that single lantern. Preserve this as Julia's recollection of the observance, not as an independently verified description of all Obon practice."
               ]
             }
           ]
@@ -5001,14 +5240,14 @@
                 "“Tsuki Kagome Kagome” — an intentional reference to Eli's song, not a factual location description.",
                 "“Boss Cat and friends collected in a bag” — the bag photograph is matched to photo-59. The second copy Julia remembers has not yet been found. photo-107 is a separate single BOSS coffee can, not the duplicate bag image.",
                 "Repeated Jihanki and telephone-booth set — direct comparison shows photo-03 and photo-56 are near-duplicate views of the same empty telephone booth and vending machine; photo-54 shows a person using the telephone at that stop and is a distinct moment. photo-04 is a closer view inside a green phone booth, while photo-98 is another forest-edge booth. No files were deleted.",
-                "“A figure at the foggy lookout” — photo-06 is the leading ID match; Julia says the visible cloud is cloud passing through the Gokodai lookout, not fog.",
+                "“A figure at the foggy lookout” — matched to photo-06. Julia confirms that this is the Gokodai lookout; the visible cloud is cloud passing through the viewpoint, not fog. The catalogue now names Gokodai and links the related lookout photographs.",
                 "The bicycle-period road recollection is matched to photo-103. The description remains a brief visual memory rather than an event or named route.",
                 "“Regional bus ticket office” — photo-105 likely; both Julia and the archive leave the exact station and photographer unidentified.",
                 "“A ship beside the rope fence shore” — photo-133 likely; Julia places it a few hundred metres from Dragon Tower, facing the other direction.",
                 "“Ueno Ebisumachi” — photo-140 is a locality sign and must not be conflated with Ueno Castle. The castle recollection instead belongs to the Iga-Ueno castle photo set / Osaka-to-Saiko return sequence.",
                 "“The road back through the back street” — photo-19 is an existing Taki record; Julia identifies it as Kyoto.",
-                "“Osaka Castle and sightseeing boat” / “Osaka Castle stone ramparts and moat” — likely photo-196 and photo-197, but descriptions are swapped/corrected; view both images before changing titles.",
-                "“First Summit near Saiko and Mountain View” — photo-222 is the leading candidate; Julia disputes the Saiko attribution. Keep location unresolved until route/photo evidence checked.",
+                "“Osaka Castle and sightseeing boat” / “Osaka Castle stone ramparts and moat” — corrected from Julia's direct review: photo-196 is the view from the opposite bank without a boat; photo-197 is the frame with the boat beside the stone ramparts. The catalogue titles and descriptions have been corrected; the photo-197 waterway is not called a moat.",
+                "photo-222 — Bridge and mountain view belongs outside the 27 July first-summit group. The image shows a road bridge and mountain; Julia associates it with another journey, possibly toward Kyoto.",
                 "“Nagahama Furusato Festival Fireworks over Lake Kawaguchi” — current photo-179 is named exactly this, but Julia says the referenced fireworks image is Lake Saiko. This may be a wrong image correspondence; do not retag the existing event until comparing files.",
                 "“Shinjuku bus terminal” — the arrival transfer recollection may enrich photo-79, but verify the precise intended image.",
                 "“A ship beside the rope fence shore”, the boat images near Osaka Castle, and other image/title pairs — use visible content and file identity rather than order in the PDF."
@@ -5270,7 +5509,7 @@
                 "Unamisaki Tunnel — matched to photo-251 (portal with 宇の岬トンネル sign) and photo-206 (yellow-lit interior), both already linked to the 25 July Uno-Misaki Tunnel record. This is not Niikura Tunnel.",
                 "Kira Kira Star Night — matched to photo-213, the TV screen displaying the game. The old console is visible with the television.",
                 "Lake Saiko Running Route — Julia's recollection is a routine, not a specific photo. Do not assign a photograph unless one actually documents her running route.",
-                "First Summit / bridge — photo-222 remains location-unconfirmed; Julia doubts it is near Saiko.",
+                "photo-222 — Bridge and mountain view is separate from the Lake Saiko first-summit outing. Julia suggests another journey, perhaps toward Kyoto; the exact locality is not named.",
                 "Gakupo birthday — photo-233 is the food-preparation frame, and the fuller account will be supplied later by Julia.",
                 "Nagahama festival vs Lake Saiko fireworks — conflicting recollections remain unresolved. Keep the current Nagahama event assignment until the exact fireworks image is compared."
               ]

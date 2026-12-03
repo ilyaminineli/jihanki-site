@@ -11,8 +11,8 @@ export const SPOT_ACTIONS = Object.freeze([
   "compare",
   "operate",
   "archive-record",
+  "connect",
   "enter",
-  "wait",
 ]);
 export const CONDITION_TYPES = Object.freeze([
   "scene-visited",
@@ -90,6 +90,55 @@ export function validateWorld(world, archiveRecords = []) {
     new Set(world.archiveRecordIds).size !== world.archiveRecordIds.length
   )
     errors.push("world.archiveRecordIds must be a unique array");
+  const archiveConnectionIds = new Set();
+  const archiveConnections = Array.isArray(world.archiveConnections)
+    ? world.archiveConnections
+    : [];
+  for (const [index, connection] of archiveConnections.entries()) {
+    const path = "world.archiveConnections[" + index + "]";
+    if (
+      !connection ||
+      typeof connection !== "object" ||
+      Array.isArray(connection)
+    ) {
+      errors.push(path + " must be an object");
+      continue;
+    }
+    if (!asText(connection.id)) errors.push(path + ".id is required");
+    else if (archiveConnectionIds.has(connection.id))
+      errors.push(path + ".id is duplicated");
+    else archiveConnectionIds.add(connection.id);
+    if (
+      !Array.isArray(connection.endpointRecordIds) ||
+      connection.endpointRecordIds.length < 2
+    )
+      errors.push(
+        path + ".endpointRecordIds must contain at least two records",
+      );
+    else {
+      if (!uniqueStrings(connection.endpointRecordIds))
+        errors.push(path + ".endpointRecordIds must contain unique record IDs");
+      if (
+        connection.endpointRecordIds.some(
+          (id) => !(world.archiveRecordIds || []).includes(id),
+        )
+      )
+        errors.push(
+          path + ".endpointRecordIds must reference world.archiveRecordIds",
+        );
+      if (
+        archiveIds.size &&
+        connection.endpointRecordIds.some((id) => !archiveIds.has(id))
+      )
+        errors.push(
+          path + ".endpointRecordIds contains an unknown canonical archive ID",
+        );
+    }
+    if (!TRUTH_LAYERS.includes(connection.truthLayer))
+      errors.push(path + ".truthLayer is invalid");
+    if (!asText(connection.discoveryText))
+      errors.push(path + ".discoveryText is required");
+  }
   if (
     archiveIds.size &&
     (world.archiveRecordIds || []).some((id) => !archiveIds.has(id))
@@ -161,6 +210,15 @@ export function validateWorld(world, archiveRecords = []) {
         errors.push(spotPath + ".requiredObjectId is required");
       if (spot.action === "operate" && !asText(spot.flagId))
         errors.push(spotPath + ".flagId is required");
+      if (spot.action === "connect" && !asText(spot.connectionId))
+        errors.push(spotPath + ".connectionId is required");
+      if (
+        spot.action === "connect" &&
+        !archiveConnectionIds.has(spot.connectionId)
+      )
+        errors.push(
+          spotPath + ".connectionId is not a known archive connection",
+        );
     }
   }
 
@@ -251,10 +309,11 @@ export function validateWorld(world, archiveRecords = []) {
     if (
       !Array.isArray(quest.completionConditions) ||
       quest.completionConditions.length < 2 ||
-      quest.completionConditions.length > 3
+      quest.completionConditions.length > 8
     )
       errors.push(
-        path + ".completionConditions must contain two or three conditions",
+        path +
+          ".completionConditions must contain between two and eight conditions",
       );
     for (const [conditionIndex, condition] of (Array.isArray(
       quest.startConditions,
@@ -403,7 +462,9 @@ function conditionMet(state, condition) {
     case "archive-record-viewed":
       return state.viewedArchiveRecordIds.includes(condition.recordId);
     case "flag-set":
-      return state.flags[condition.flag] === true;
+      return Object.prototype.hasOwnProperty.call(condition, "value")
+        ? state.flags[condition.flag] === condition.value
+        : state.flags[condition.flag] === true;
     default:
       return false;
   }
@@ -658,18 +719,6 @@ export function applySpotAction(
       message: !current
         ? spot.onText || "The mechanism changes state."
         : spot.offText || "The mechanism returns to rest.",
-    };
-  }
-
-  if (spot.action === "wait") {
-    if (!state.waitedSpotIds.includes(spot.id))
-      state.waitedSpotIds.push(spot.id);
-    addEvent(state, "waited", { sceneId: scene.id, spotId: spot.id }, now);
-    return {
-      state,
-      accepted: true,
-      message:
-        spot.response || "A little time passes. Nothing is demanded of you.",
     };
   }
 

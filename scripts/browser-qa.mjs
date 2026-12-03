@@ -147,6 +147,10 @@ async function runViewport(browser, spec) {
     reducedMotion: "reduce",
   });
   const page = await context.newPage();
+  const activate = async (locator) => {
+    if (spec.mobile) await locator.tap({ timeout: 10000 });
+    else await locator.click({ timeout: 10000 });
+  };
   const pageErrors = [];
   const failedLocalRequests = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
@@ -240,8 +244,87 @@ async function runViewport(browser, spec) {
     animations: "disabled",
   });
 
+  let artifactWidthAudit = {
+    tested: false,
+    reason: "desktop-only width control",
+  };
+  if (!spec.mobile) {
+    await activate(page.locator("#sound"));
+    await page.waitForFunction(
+      () => window.JIHANKI_MACHINE?.getState?.().activeCategory === "sound",
+      null,
+      { timeout: 5000 },
+    );
+    const firstSoundRecord = page.locator(
+      '[data-archive-id="eli-fx-garagara-and-voice"]',
+    );
+    await firstSoundRecord.waitFor({ state: "visible", timeout: 10000 });
+    await activate(firstSoundRecord);
+    const widthToggle = page.locator("#artifact-width-toggle");
+    await widthToggle.waitFor({ state: "visible", timeout: 5000 });
+    await activate(widthToggle);
+    await page
+      .locator("#artifact .artifact-window--wide")
+      .waitFor({ state: "visible", timeout: 5000 });
+    const afterSelection = await page.evaluate(() => ({
+      pressed: document
+        .getElementById("artifact-width-toggle")
+        ?.getAttribute("aria-pressed"),
+      stored: sessionStorage.getItem("jihanki.artifact-width-mode.v1"),
+    }));
+    if (afterSelection.pressed !== "true" || afterSelection.stored !== "wide")
+      fail(
+        spec.name +
+          ": selecting wide view did not save the tab-session preference.",
+      );
+    await activate(page.locator("#artifact-close"));
+    await page.waitForFunction(
+      () => !document.getElementById("artifact")?.classList.contains("open"),
+      null,
+      { timeout: 5000 },
+    );
+
+    const secondSoundRecord = page.locator(
+      '[data-archive-id="eli-fx-open-can"]',
+    );
+    await secondSoundRecord.waitFor({ state: "visible", timeout: 10000 });
+    await activate(secondSoundRecord);
+    const reopenedWidth = await page.evaluate(() => ({
+      wide: document
+        .querySelector("#artifact .artifact-window")
+        ?.classList.contains("artifact-window--wide"),
+      pressed: document
+        .getElementById("artifact-width-toggle")
+        ?.getAttribute("aria-pressed"),
+      stored: sessionStorage.getItem("jihanki.artifact-width-mode.v1"),
+    }));
+    if (
+      !reopenedWidth.wide ||
+      reopenedWidth.pressed !== "true" ||
+      reopenedWidth.stored !== "wide"
+    )
+      fail(
+        spec.name +
+          ": wide view was lost when another archive record was opened.",
+      );
+    await activate(page.locator("#artifact-width-toggle"));
+    const standardStored = await page.evaluate(() =>
+      sessionStorage.getItem("jihanki.artifact-width-mode.v1"),
+    );
+    if (standardStored !== "standard")
+      fail(
+        spec.name + ": explicitly returning to standard width was not saved.",
+      );
+    await activate(page.locator("#artifact-close"));
+    artifactWidthAudit = {
+      tested: true,
+      retainedAcrossRecords: true,
+      resetByExplicitChoice: true,
+    };
+  }
+
   // Exercise the actual photo slot and the physical HOME control.
-  await page.locator("#photo").click();
+  await activate(page.locator("#photo"));
   await page.waitForFunction(
     () => window.JIHANKI_MACHINE?.getState?.().activeCategory === "photo",
     null,
@@ -255,12 +338,660 @@ async function runViewport(browser, spec) {
     fullPage: true,
     animations: "disabled",
   });
-  await page.locator("#home-button").click();
+  // Enter the game from the canonical PHOTO record; the cabinet remains the page.
+  const cabinetUrl = page.url();
+  const photoRecord = page.locator('[data-archive-id="photo-02"]');
+  await photoRecord.waitFor({ state: "visible", timeout: 10000 });
+  await activate(photoRecord);
+  const traceAction = page.locator(
+    '#artifact [data-game-trace-action="follow"]',
+  );
+  await traceAction.waitFor({ state: "visible", timeout: 10000 });
+  await activate(traceAction);
+  await page.locator("#screen-content .crt-game").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  await page.waitForFunction(
+    () => window.JIHANKI_MACHINE?.getState?.().currentView === "game",
+    null,
+    { timeout: 10000 },
+  );
+
+  const forecourt = await page.evaluate(() => {
+    const bank = document.getElementById("game-action-buttons");
+    const buttons = [
+      ...(bank?.querySelectorAll("button[data-game-control]") || []),
+    ];
+    return {
+      path: location.pathname,
+      currentView: window.JIHANKI_MACHINE?.getState?.().currentView || null,
+      screenText: document.getElementById("screen-content")?.innerText || "",
+      bankHidden: Boolean(bank?.hidden),
+      bankAriaHidden: bank?.getAttribute("aria-hidden"),
+      bankRole: bank?.getAttribute("role"),
+      bankLabel: bank?.getAttribute("aria-label"),
+      buttonCount: buttons.length,
+      enabledButtons: buttons.filter((button) => !button.disabled).length,
+      threadsEnabled: Boolean(buttons[4] && !buttons[4].disabled),
+      threadsName: buttons[4]?.getAttribute("aria-label") || "",
+      missingNames: buttons
+        .filter((button) => !button.getAttribute("aria-label")?.trim())
+        .map((button) => button.id),
+    };
+  });
+  if (
+    page.url() !== cabinetUrl ||
+    forecourt.path !== new URL(cabinetUrl).pathname
+  )
+    fail(
+      spec.name +
+        ": game entry navigated away from the original JIHANKI cabinet.",
+    );
+  if (
+    forecourt.currentView !== "game" ||
+    !/CABINET FORECOURT/i.test(forecourt.screenText)
+  )
+    fail(
+      spec.name +
+        ": canonical PHOTO did not open the Cabinet Forecourt in the CRT.",
+    );
+  if (forecourt.bankHidden || forecourt.bankAriaHidden !== "false")
+    fail(
+      spec.name +
+        ": the game-action bank did not become visible to assistive technology.",
+    );
+  if (
+    forecourt.bankRole !== "group" ||
+    forecourt.bankLabel !== "Cabinet game actions"
+  )
+    fail(spec.name + ": the action bank lost its accessible group semantics.");
+  if (
+    forecourt.buttonCount !== 8 ||
+    forecourt.enabledButtons !== 8 ||
+    !forecourt.threadsEnabled
+  )
+    fail(
+      spec.name +
+        ": Forecourt must expose eight enabled actions, including THREADS.",
+    );
+  if (!/Uno-Misaki archive relationship table/i.test(forecourt.threadsName))
+    fail(
+      spec.name +
+        ": Forecourt THREADS does not describe its archive-investigation destination.",
+    );
+  if (forecourt.missingNames.length)
+    fail(
+      spec.name +
+        ": action controls are missing accessible names: " +
+        forecourt.missingNames.join(", "),
+    );
+  const forecourtMetrics = await inspectOverflow(
+    page,
+    spec.name + " Cabinet Forecourt",
+  );
+  const forecourtAxe = await scanAxe(page, spec.name + " Cabinet Forecourt");
+  const reducedMotion = await page.evaluate(() => {
+    const preference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const control = document.querySelector(".game-action-button");
+    const duration = control
+      ? getComputedStyle(control).transitionDuration
+      : "";
+    return { preference, actionButtonTransitionDuration: duration };
+  });
+  if (!reducedMotion.preference)
+    fail(
+      spec.name +
+        ": browser context did not honour prefers-reduced-motion: reduce.",
+    );
+  if (
+    reducedMotion.actionButtonTransitionDuration &&
+    reducedMotion.actionButtonTransitionDuration
+      .split(",")
+      .some((value) => Number.parseFloat(value) > 0.001)
+  )
+    fail(
+      spec.name +
+        ": game-action controls retain a transition longer than 1 ms under reduced motion.",
+    );
+
+  const actionBankTargets = await page
+    .locator("#game-action-buttons button[data-game-control]")
+    .evaluateAll((buttons) =>
+      buttons.map((button) => {
+        const rect = button.getBoundingClientRect();
+        return {
+          id: button.id,
+          width: Number(rect.width.toFixed(2)),
+          height: Number(rect.height.toFixed(2)),
+        };
+      }),
+    );
+  for (const target of actionBankTargets) {
+    if (target.width < 24 || target.height < 24)
+      fail(
+        spec.name +
+          ": " +
+          target.id +
+          " touch/focus target is below 24 CSS px (" +
+          target.width +
+          "×" +
+          target.height +
+          ").",
+      );
+  }
+
+  let actionBankKeyboard = { tested: false, reason: "mobile/touch viewport" };
+  if (!spec.mobile) {
+    const firstAction = page.locator("#game-action-1");
+    await firstAction.focus();
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Tab");
+    const tabSequence = [];
+    const expectedControlNumbers = [1, 2, 3, 4, 5, 6, 7, 8];
+    for (let index = 0; index < expectedControlNumbers.length; index += 1) {
+      if (index > 0) await page.keyboard.press("Tab");
+      const focused = await page.evaluate(() => ({
+        id: document.activeElement?.id || "",
+        visible: Boolean(document.activeElement?.getClientRects().length),
+        focusVisible: Boolean(
+          document.activeElement?.matches(":focus-visible"),
+        ),
+        outlineStyle: getComputedStyle(document.activeElement).outlineStyle,
+        outlineWidth: getComputedStyle(document.activeElement).outlineWidth,
+      }));
+      tabSequence.push(focused);
+      const expectedId = "game-action-" + expectedControlNumbers[index];
+      if (focused.id !== expectedId)
+        fail(
+          spec.name +
+            ": game-action Tab order expected " +
+            expectedId +
+            " but focused " +
+            (focused.id || "(no id)") +
+            ".",
+        );
+      if (!focused.visible)
+        fail(
+          spec.name +
+            ": " +
+            expectedId +
+            " is not visibly rendered when focused.",
+        );
+      if (
+        !focused.focusVisible ||
+        focused.outlineStyle === "none" ||
+        focused.outlineWidth === "0px"
+      )
+        fail(
+          spec.name +
+            ": " +
+            expectedId +
+            " has no visible keyboard focus indicator.",
+        );
+    }
+    const threadsAction = await page
+      .locator("#game-action-5")
+      .evaluate((button) => ({
+        disabled: button.disabled,
+        accessibleName: button.getAttribute("aria-label") || "",
+      }));
+    if (
+      threadsAction.disabled ||
+      !/Uno-Misaki archive relationship table/i.test(
+        threadsAction.accessibleName,
+      )
+    )
+      fail(
+        spec.name +
+          ": Forecourt button 5 must expose the enabled THREADS archive-entry action.",
+      );
+    actionBankKeyboard = {
+      tested: true,
+      tabSequence,
+      enabledThreadsEntry: true,
+    };
+  }
+
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-game-forecourt.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+
+  const forecourtActionCoverage = [];
+  await activate(page.locator("#game-action-1"));
+  await page.waitForFunction(
+    () =>
+      /display is on/i.test(
+        document.querySelector("#screen-content .crt-game-notice")
+          ?.textContent || "",
+      ),
+    null,
+    { timeout: 10000 },
+  );
+  forecourtActionCoverage.push("FACE / inspect cabinet");
+
+  await activate(page.locator("#game-action-2"));
+  await page
+    .locator("#artifact.open")
+    .waitFor({ state: "visible", timeout: 10000 });
+  await page
+    .locator('#artifact [data-game-trace-action="back"]')
+    .waitFor({ state: "visible", timeout: 10000 });
+  const openedPhotoText = await page.locator("#artifact-content").innerText();
+  if (!/A single machine under shelter/i.test(openedPhotoText))
+    fail(spec.name + ": Forecourt PHOTO did not open canonical photo-02.");
+  await activate(page.locator('#artifact [data-game-trace-action="back"]'));
+  await page
+    .locator("#screen-content .crt-game-scene")
+    .waitFor({ state: "visible", timeout: 10000 });
+  forecourtActionCoverage.push("PHOTO / open photo-02 and return");
+
+  await activate(page.locator("#game-action-3"));
+  await page.waitForFunction(
+    () =>
+      /low electrical hum/i.test(
+        document.querySelector("#screen-content .crt-game-notice")
+          ?.textContent || "",
+      ),
+    null,
+    { timeout: 10000 },
+  );
+  forecourtActionCoverage.push("LISTEN / forecourt signal");
+
+  await activate(page.locator("#game-action-6"));
+  await page.waitForFunction(
+    () =>
+      /SAVE \/ STATUS/i.test(
+        document.getElementById("screen-content")?.innerText || "",
+      ),
+    null,
+    { timeout: 10000 },
+  );
+  await activate(page.locator("#screen-content [data-game-return]"));
+  await page
+    .locator("#screen-content .crt-game-scene")
+    .waitFor({ state: "visible", timeout: 10000 });
+  forecourtActionCoverage.push("STATUS / open and return");
+
+  await activate(page.locator("#game-action-8"));
+  await page.waitForFunction(
+    () =>
+      /FIELD NOTEBOOK/i.test(
+        document.getElementById("screen-content")?.innerText || "",
+      ),
+    null,
+    { timeout: 10000 },
+  );
+  await activate(page.locator("#screen-content [data-game-notebook-return]"));
+  await page
+    .locator("#screen-content .crt-game-scene")
+    .waitFor({ state: "visible", timeout: 10000 });
+  forecourtActionCoverage.push("NOTEBOOK / open and return");
+
+  // Use the physical MEMORY / PICK UP control, then verify Pocket and dialog focus.
+  await activate(page.locator("#memory-button"));
+  await activate(page.locator("#game-action-7"));
+  await page.waitForFunction(
+    () =>
+      /CARBON SLIP/i.test(
+        document.getElementById("screen-content")?.innerText || "",
+      ),
+    null,
+    { timeout: 10000 },
+  );
+  const pocketOpener = page.locator(
+    '#screen-content [data-game-dialog="pocket-details"]',
+  );
+  await pocketOpener.waitFor({ state: "visible", timeout: 10000 });
+  const pocketAxe = await scanAxe(page, spec.name + " Pocket panel");
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-game-pocket.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await activate(pocketOpener);
+  await page
+    .locator("#artifact.open")
+    .waitFor({ state: "visible", timeout: 10000 });
+  await page.waitForFunction(
+    () =>
+      /CARBON SLIP/i.test(
+        document.getElementById("artifact-content")?.innerText || "",
+      ),
+    null,
+    { timeout: 10000 },
+  );
+  const pocketDialogAxe = await scanAxe(
+    page,
+    spec.name + " Pocket details dialog",
+  );
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-game-pocket-dialog.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await activate(page.locator("#artifact-close"));
+  await page.waitForFunction(
+    () => !document.getElementById("artifact")?.classList.contains("open"),
+    null,
+    { timeout: 5000 },
+  );
+  const pocketFocusReturned = await page.evaluate(
+    () =>
+      document.activeElement?.matches('[data-game-dialog="pocket-details"]') ||
+      false,
+  );
+  if (!pocketFocusReturned)
+    fail(
+      spec.name +
+        ": closing Pocket details did not return focus to its initiating control.",
+    );
+
+  // The fourth round control crosses into Return Channel without leaving the cabinet.
+  if (spec.mobile) {
+    await activate(page.locator("#game-action-4"));
+  } else {
+    await page.locator("#game-action-4").focus();
+    await page.keyboard.press("Enter");
+  }
+  await page.waitForFunction(
+    () =>
+      /RETURN CHANNEL/i.test(
+        document.getElementById("screen-content")?.innerText || "",
+      ),
+    null,
+    { timeout: 10000 },
+  );
+  const returnChannel = await page.evaluate(() => ({
+    path: location.pathname,
+    currentView: window.JIHANKI_MACHINE?.getState?.().currentView || null,
+    screenText: document.getElementById("screen-content")?.innerText || "",
+    actionFourName:
+      document.getElementById("game-action-4")?.getAttribute("aria-label") ||
+      "",
+  }));
+  if (
+    returnChannel.path !== new URL(cabinetUrl).pathname ||
+    returnChannel.currentView !== "game"
+  )
+    fail(
+      spec.name +
+        ": Return Channel did not remain in the original cabinet CRT.",
+    );
+  if (!/OPERATE THE COOLING RELAY/i.test(returnChannel.actionFourName))
+    fail(
+      spec.name +
+        ": the fourth physical control did not update to the Return Channel mapping.",
+    );
+
+  // Complete the authored mechanism prerequisites, then test the initial STEADY hypothesis.
+  await activate(page.locator("#game-action-1")); // inspect three contacts
+  await activate(page.locator("#game-action-2")); // read three pulses / pause
+  await activate(page.locator("#game-action-3")); // seat the Carbon Slip
+  await activate(page.locator("#game-action-4")); // power the cooling relay
+  const returnChannelActionCoverage = [
+    "RELAY / inspect",
+    "PIPE / listen",
+    "USE SLIP / seat Carbon Slip",
+    "COOLING / power relay",
+  ];
+  await activate(page.locator("#game-action-5")); // compare STEADY: must be wrong, not incomplete
+  const wrongCycleText = await page.locator("#screen-content").innerText();
+  if (!/blurred band/i.test(wrongCycleText))
+    fail(
+      spec.name +
+        ": STEADY comparison did not explain the blurred, misaligned result.",
+    );
+  if (/THREE MARKS \/ RECORDED/i.test(wrongCycleText))
+    fail(
+      spec.name +
+        ": the incorrect STEADY cycle incorrectly completed Three Marks.",
+    );
+  returnChannelActionCoverage.push("COMPARE / reject STEADY");
+
+  const cycleControlName = await page
+    .locator("#game-action-6")
+    .getAttribute("aria-label");
+  if (!/STEADY AND THREE \/ REST/i.test(cycleControlName || ""))
+    fail(
+      spec.name +
+        ": the sixth Return Channel control does not expose the CYCLE action accessibly.",
+    );
+  await activate(page.locator("#game-action-6")); // select THREE / REST
+  const selectedCycleText = await page.locator("#screen-content").innerText();
+  if (!/THREE \/ REST/.test(selectedCycleText))
+    fail(
+      spec.name +
+        ": selecting CYCLE did not expose THREE / REST in the CRT state.",
+    );
+  returnChannelActionCoverage.push("CYCLE / select THREE / REST");
+  await activate(page.locator("#game-action-5"));
+  await page.waitForFunction(
+    () =>
+      /THREE MARKS \/ RECORDED/i.test(
+        document.getElementById("screen-content")?.innerText || "",
+      ),
+    null,
+    { timeout: 10000 },
+  );
+  const completedMechanismText = await page
+    .locator("#screen-content")
+    .innerText();
+  if (!/THREE MARKS \/ RECORDED/i.test(completedMechanismText))
+    fail(
+      spec.name +
+        ": the successful THREE / REST comparison did not record the discovery.",
+    );
+
+  // Rewards belong in Pocket, not as duplicate prose in the CRT status line.
+  await activate(page.locator("#game-action-7"));
+  await page.waitForFunction(
+    () =>
+      /RETURN-CHANNEL RUBBING/i.test(
+        document.getElementById("screen-content")?.innerText || "",
+      ),
+    null,
+    { timeout: 10000 },
+  );
+  returnChannelActionCoverage.push("POCKET / inspect reward");
+  const immediatePocketText = await page.locator("#screen-content").innerText();
+  if (!/CARBON SLIP/i.test(immediatePocketText))
+    fail(
+      spec.name + ": the Pocket lost the source Carbon Slip after discovery.",
+    );
+  if (!/RETURN-CHANNEL RUBBING/i.test(immediatePocketText))
+    fail(
+      spec.name +
+        ": the successful THREE / REST comparison did not preserve the fictional rubbing in Pocket.",
+    );
+  await activate(page.locator("#screen-content [data-game-return]"));
+  await page.waitForFunction(
+    () =>
+      /RETURN CHANNEL/i.test(
+        document.getElementById("screen-content")?.innerText || "",
+      ),
+    null,
+    { timeout: 10000 },
+  );
+
+  const returnChannelMetrics = await inspectOverflow(
+    page,
+    spec.name + " Return Channel",
+  );
+  const returnChannelAxe = await scanAxe(page, spec.name + " Return Channel");
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-game-return-channel.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+
+  await activate(page.locator("#game-action-8"));
+  await page.waitForFunction(
+    () =>
+      /FIELD NOTEBOOK/i.test(
+        document.getElementById("screen-content")?.innerText || "",
+      ),
+    null,
+    { timeout: 10000 },
+  );
+  await activate(page.locator("#screen-content [data-game-notebook-return]"));
+  await page
+    .locator("#screen-content .crt-game-scene")
+    .waitFor({ state: "visible", timeout: 10000 });
+  returnChannelActionCoverage.push("NOTEBOOK / open and return");
+
+  // HOME must preserve the game save. Reload and re-enter through the same PHOTO record.
+  await activate(page.locator("#home-button"));
+  await page.waitForFunction(
+    () =>
+      window.JIHANKI_MACHINE?.getState?.().currentView !== "game" &&
+      window.JIHANKI_MACHINE?.getState?.().activeCategory === null,
+    null,
+    { timeout: 10000 },
+  );
+  const inactiveActionBank = await page
+    .locator("#game-action-buttons")
+    .evaluate((element) => ({
+      hidden: element.hidden,
+      ariaHidden: element.getAttribute("aria-hidden"),
+      allDisabled: [
+        ...element.querySelectorAll("button[data-game-control]"),
+      ].every((button) => button.disabled),
+    }));
+  if (
+    !inactiveActionBank.hidden ||
+    inactiveActionBank.ariaHidden !== "true" ||
+    !inactiveActionBank.allDisabled
+  )
+    fail(
+      spec.name +
+        ": the game-action bank was not fully hidden, aria-hidden and disabled after physical HOME.",
+    );
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page
+    .locator("#machine-image")
+    .waitFor({ state: "visible", timeout: 15000 });
+  await page.waitForFunction(
+    () => Boolean(window.JIHANKI_MACHINE && window.JIHANKI_ARCHIVE?.length),
+    null,
+    { timeout: 15000 },
+  );
+  await activate(page.locator("#photo"));
+  const reentryRecord = page.locator('[data-archive-id="photo-02"]');
+  await reentryRecord.waitFor({ state: "visible", timeout: 10000 });
+  await activate(reentryRecord);
+  const reentryTraceAction = page.locator(
+    '#artifact [data-game-trace-action="follow"]',
+  );
+  await reentryTraceAction.waitFor({ state: "visible", timeout: 10000 });
+  await activate(reentryTraceAction);
+  await page.locator("#screen-content .crt-game").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  await page.waitForFunction(
+    () => window.JIHANKI_MACHINE?.getState?.().currentView === "game",
+    null,
+    { timeout: 10000 },
+  );
+  await activate(page.locator("#game-action-7"));
+  await page.waitForFunction(
+    () =>
+      /CARBON SLIP/i.test(
+        document.getElementById("screen-content")?.innerText || "",
+      ),
+    null,
+    { timeout: 10000 },
+  );
+  const reentry = await page.evaluate(() => ({
+    currentView: window.JIHANKI_MACHINE?.getState?.().currentView || null,
+    pocketText: document.getElementById("screen-content")?.innerText || "",
+    url: location.pathname,
+  }));
+  if (
+    reentry.currentView !== "game" ||
+    !/CARBON SLIP/i.test(reentry.pocketText)
+  )
+    fail(
+      spec.name +
+        ": HOME/reload/PHOTO re-entry did not preserve the collected Carbon Slip.",
+    );
+  if (!/RETURN-CHANNEL RUBBING/i.test(reentry.pocketText))
+    fail(
+      spec.name +
+        ": HOME/reload/PHOTO re-entry did not preserve the completed Return-Channel Rubbing.",
+    );
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-game-reentry-pocket.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await activate(page.locator("#home-button"));
   await page.waitForFunction(
     () => window.JIHANKI_MACHINE?.getState?.().activeCategory === null,
     null,
     { timeout: 5000 },
   );
+
+  await activate(page.locator('[data-home-action="temporal"]'));
+  await page
+    .locator("#artifact .temporal-archive")
+    .waitFor({ state: "visible", timeout: 10000 });
+  const chronologyAudit = await page.evaluate(() => {
+    const root = document.querySelector("#artifact .temporal-archive");
+    const records = [...(root?.querySelectorAll(".temporal-record") || [])];
+    const dayDates = records
+      .map((button) => button.dataset.temporalDate || "")
+      .filter((value) => /^\d{4}-\d{2}-\d{2}$/.test(value));
+    return {
+      recordCards: records.length,
+      dayDates,
+      yearOnlyNote: Boolean(root?.querySelector(".temporal-year-only-note")),
+      fakeTiles:
+        root?.querySelectorAll(
+          ".temporal-record-placeholder, .temporal-gap, .temporal-echo",
+        ).length || 0,
+      stats: window.JIHANKI_TEMPORAL?.stats?.() || null,
+      purpose: root?.querySelector(".temporal-purpose")?.textContent || "",
+    };
+  });
+  if (!chronologyAudit.recordCards || !chronologyAudit.stats?.total)
+    fail(
+      spec.name + ": archive timeline did not render the catalogue records.",
+    );
+  const sortedDayDates = chronologyAudit.dayDates
+    .slice()
+    .sort((a, b) => b.localeCompare(a));
+  if (
+    JSON.stringify(chronologyAudit.dayDates) !== JSON.stringify(sortedDayDates)
+  )
+    fail(spec.name + ": exact-date chronology records are not newest-first.");
+  if (chronologyAudit.fakeTiles)
+    fail(
+      spec.name +
+        ": chronology still contains empty-year or fake-thumbnail placeholders.",
+    );
+  if (chronologyAudit.stats?.year && !chronologyAudit.yearOnlyNote)
+    fail(
+      spec.name + ": year-only records do not explain their unknown sequence.",
+    );
+  if (
+    !/order within that year is not documented/i.test(chronologyAudit.purpose)
+  )
+    fail(
+      spec.name +
+        ": chronology does not explain the limits of year-only dates.",
+    );
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-archive-timeline.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await activate(page.locator("#artifact-close"));
 
   // Aokigahara standalone page: real image, section navigation and internal links.
   await page.goto(new URL("/projects/aokigahara/", baseUrl).toString(), {
@@ -328,6 +1059,24 @@ async function runViewport(browser, spec) {
     cabinetLinks,
     cabinetAxe,
     keyboardFocus,
+    artifactWidthAudit,
+    chronologyAudit,
+    forecourt,
+    forecourtMetrics,
+    forecourtAxe,
+    reducedMotion,
+    actionBankTargets,
+    actionBankKeyboard,
+    forecourtActionCoverage,
+    returnChannelActionCoverage,
+    inactiveActionBank,
+    pocketAxe,
+    pocketDialogAxe,
+    pocketFocusReturned,
+    returnChannel,
+    returnChannelMetrics,
+    returnChannelAxe,
+    reentry,
     project,
     projectMetrics,
     projectLinks,

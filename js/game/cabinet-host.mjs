@@ -32,8 +32,6 @@ const GAME_ACTION_GLYPHS = Object.freeze({
     '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10h3l4-3v10l-4-3H4zM14 9c2 2 2 4 0 6M17 6c4 3 4 9 0 12"/></svg>',
   threshold:
     '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5v17M17 3.5v17M7 12h4M17 12h-4M11 8v8M13 8v8"/></svg>',
-  pause:
-    '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14"/></svg>',
   status:
     '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx=".6"/><path d="M7 15v-3M11 15V9M15 15v-5M19 15v-2M6 17h12"/></svg>',
   pocket:
@@ -43,6 +41,8 @@ const GAME_ACTION_GLYPHS = Object.freeze({
   relay:
     '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7h14M7 12h10M9 17h6"/></svg>',
   pipe: '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V9a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2h2M14 14c1.3-1.3 2.7-1.3 4 0M13 17c2.1-2.2 4.9-2.2 7 0"/></svg>',
+  pulseCycle:
+    '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h3v5H3zM9 6h3v5H9zM15 6h3v5h-3zM20 7v3M3 16h15M15 13l3 3-3 3"/></svg>',
   slip: '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h8l4 4v8H7zM15 3.5v4h4M10 11h6M10 14h4M3.5 19h17"/></svg>',
   coolingFan:
     '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="1.7"/><path d="M11 10c-2.7-1.2-3.4-4-1.4-5.7 1.7-1.5 4.7.2 3.9 3.2L12 11M14 12c1.2-2.7 4-3.4 5.7-1.4 1.5 1.7-.2 4.7-3.2 3.9L13 13M12 14c2.7 1.2 3.4 4 1.4 5.7-1.7 1.5-4.7-.2-3.9-3.2L11 13M10 12c-1.2 2.7-4 3.4-5.7 1.4-1.5-1.7.2-4.7 3.2-3.9L11 11"/></svg>',
@@ -77,10 +77,10 @@ const GAME_ACTIONS_BY_SCENE = Object.freeze({
       hotspot: "service-seam",
     },
     {
-      label: "WAIT",
-      accessibleName: "Wait at the Forecourt",
-      glyph: "pause",
-      hotspot: "forecourt-wait",
+      label: "THREADS",
+      accessibleName: "Open the Uno-Misaki archive relationship table",
+      glyph: "compare",
+      hotspot: "archive-thread-entry",
     },
     {
       label: "STATUS",
@@ -133,10 +133,11 @@ const GAME_ACTIONS_BY_SCENE = Object.freeze({
       hotspot: "three-cut-marks",
     },
     {
-      label: "WAIT",
-      accessibleName: "Wait by the return pipe",
-      glyph: "pause",
-      hotspot: "channel-wait",
+      label: "CYCLE",
+      accessibleName:
+        "Toggle the return-pipe cycle between STEADY and THREE / REST",
+      glyph: "pulseCycle",
+      hotspot: "pulse-cycle-selector",
     },
     {
       label: "POCKET",
@@ -149,6 +150,56 @@ const GAME_ACTIONS_BY_SCENE = Object.freeze({
       accessibleName: "Open the game Field Notebook",
       glyph: "notebook",
       panel: "notebook",
+    },
+  ],
+  "memory-weave": [
+    {
+      label: "PORTAL",
+      accessibleName: "Open the Uno-Misaki portal photograph",
+      glyph: "photograph",
+      hotspot: "thread-photo-portal",
+    },
+    {
+      label: "INTERIOR",
+      accessibleName: "Open the Uno-Misaki interior photograph",
+      glyph: "photograph",
+      hotspot: "thread-photo-interior",
+    },
+    {
+      label: "DIARY",
+      accessibleName: "Open the 25 July field diary",
+      glyph: "notebook",
+      hotspot: "thread-diary",
+    },
+    {
+      label: "BELL",
+      accessibleName: "Open the bicycle-bell recording",
+      glyph: "soundWaves",
+      hotspot: "thread-bell",
+    },
+    {
+      label: "WORK",
+      accessibleName: "Open the TUNNEL audiovisual work",
+      glyph: "compare",
+      hotspot: "thread-work",
+    },
+    {
+      label: "LINK / VIEWS",
+      accessibleName: "Connect the portal and interior photographs",
+      glyph: "compare",
+      hotspot: "connect-tunnel-views",
+    },
+    {
+      label: "LINK / FIELD",
+      accessibleName: "Connect the diary, bicycle bell, and audiovisual work",
+      glyph: "compare",
+      hotspot: "connect-field-work",
+    },
+    {
+      label: "RETURN",
+      accessibleName: "Return to Cabinet Forecourt",
+      glyph: "threshold",
+      hotspot: "return-from-memory-weave",
     },
   ],
 });
@@ -224,7 +275,7 @@ function syncGameActionButtons() {
     const icon = button.querySelector("[data-game-action-label]");
     if (icon)
       icon.innerHTML = action ? GAME_ACTION_GLYPHS[action.glyph] || "" : "";
-    button.disabled = !visible || !action;
+    button.disabled = !visible || !action || action.disabled === true;
     if (label) {
       button.setAttribute("aria-label", label);
       button.title = label;
@@ -288,7 +339,10 @@ function renderHotspots(display) {
         y +
         '"' +
         ' aria-label="' +
-        escapeHTML(spot.label || spot.id) +
+        escapeHTML(
+          (spot.shortLabel ? spot.shortLabel + " — " : "") +
+            (spot.label || spot.id),
+        ) +
         '" title="' +
         escapeHTML(spot.label || spot.id) +
         '">' +
@@ -300,6 +354,117 @@ function renderHotspots(display) {
     .join("");
 }
 
+function threeMarksMechanismState(data) {
+  const inventory = data.inventory || [];
+  const hasSlip = inventory.some((item) => item.id === "obj-carbon-slip");
+  return {
+    slip: !hasSlip
+      ? "NOT RETRIEVED"
+      : data.flags?.["carbon-slip-seated"]
+        ? "SEATED"
+        : "IN POCKET / UNSEATED",
+    plate: (data.inspectedHotspotIds || []).includes("relay-plate")
+      ? "MARKS INSPECTED"
+      : "NOT INSPECTED",
+    pipe: (data.heardHotspotIds || []).includes("return-pipe")
+      ? "3 PULSES / PAUSE"
+      : "NOT READ",
+    relay: data.flags?.["cooling-relay-on"] ? "VIBRATING" : "IDLE",
+    cycle: data.flags?.["three-pulse-cycle-selected"]
+      ? "THREE / REST"
+      : "STEADY",
+  };
+}
+
+function renderMechanismState(data) {
+  if (data.machineDisplay?.sceneId !== "machine-interior") return "";
+  const state = threeMarksMechanismState(data);
+  const rows = [
+    ["SLIP", state.slip],
+    ["PLATE", state.plate],
+    ["PIPE", state.pipe],
+    ["RELAY", state.relay],
+    ["CYCLE", state.cycle],
+  ];
+  return (
+    '<section class="crt-game-mechanism-state" aria-label="Return Channel mechanism state">' +
+    rows
+      .map(
+        ([label, value]) =>
+          '<div class="crt-game-mechanism-item"><span class="crt-game-mechanism-label">' +
+          escapeHTML(label) +
+          '</span><span class="crt-game-mechanism-value">' +
+          escapeHTML(value) +
+          "</span></div>",
+      )
+      .join("") +
+    "</section>"
+  );
+}
+
+function threeMarksGuidance(data) {
+  const state = threeMarksMechanismState(data);
+  const missing = [];
+  if (state.slip === "NOT RETRIEVED")
+    missing.push("retrieve the Carbon Slip with MEMORY / PICK UP");
+  else if (state.slip !== "SEATED")
+    missing.push("seat the Carbon Slip in the slot");
+  if (state.plate !== "MARKS INSPECTED")
+    missing.push("inspect the relay plate");
+  if (state.pipe !== "3 PULSES / PAUSE")
+    missing.push("read the pipe's three-pulse / pause clue with LISTEN");
+  if (state.relay !== "VIBRATING")
+    missing.push("operate the cooling relay until it is vibrating");
+  return missing.length
+    ? "NOT READY TO COMPARE / " + missing.join(" · ") + "."
+    : "READY TO COMPARE / SELECT THE CYCLE: STEADY OR THREE / REST.";
+}
+
+function renderArchiveConnectionState(data) {
+  if (data.machineDisplay?.sceneId !== "memory-weave") return "";
+  const viewed = new Set(data.viewedArchiveRecordIds || []);
+  const connected = new Set(data.confirmedArchiveConnectionIds || []);
+  const connections = world?.archiveConnections || [];
+  const rows = connections
+    .map((connection) => {
+      const missing = (connection.endpointRecordIds || []).filter(
+        (id) => !viewed.has(id),
+      );
+      const done = connected.has(connection.id);
+      const status = done
+        ? "CONNECTED / NOTE PRESERVED"
+        : missing.length
+          ? "READ " +
+            ((connection.endpointRecordIds || []).length - missing.length) +
+            " / " +
+            (connection.endpointRecordIds || []).length +
+            " SOURCES"
+          : "READY TO CONNECT";
+      return (
+        '<li class="crt-game-thread-row' +
+        (done ? " is-connected" : "") +
+        '"><strong>' +
+        escapeHTML(connection.title || connection.id) +
+        "</strong><span>" +
+        escapeHTML(status) +
+        "</span></li>"
+      );
+    })
+    .join("");
+  const viewedCount = (data.viewedArchiveRecordIds || []).filter((id) =>
+    (world?.archiveRecordIds || []).includes(id),
+  ).length;
+  return (
+    '<section class="crt-game-thread-state" aria-label="Archive connection status"><div class="crt-game-thread-summary"><strong>UNO-MISAKI / EVIDENCE TABLE</strong><span>' +
+    viewedCount +
+    " / " +
+    (world?.archiveRecordIds || []).length +
+    " SOURCES READ</span></div><ul>" +
+    rows +
+    "</ul><p>Open the source records before connecting them. The archive remains unchanged.</p></section>"
+  );
+}
+
 function questSummary(snapshotValue) {
   const quest = (snapshotValue.quests || []).find(
     (item) => item.id === "quest-three-marks",
@@ -307,9 +472,16 @@ function questSummary(snapshotValue) {
   if (!quest) return "NO ACTIVE DISCOVERY";
   const status = quest.progress?.status;
   if (status === "complete") return "THREE MARKS / RECORDED";
-  if (status === "ready") return "THREE MARKS / READY TO COMPARE";
-  if (status === "locked") return "OPTIONAL DISCOVERY / NOT YET OPEN";
-  return "OPTIONAL DISCOVERY / IN PROGRESS";
+  if (status === "ready") {
+    const mechanism = threeMarksMechanismState(snapshotValue);
+    if (mechanism.slip !== "SEATED" || mechanism.relay !== "VIBRATING")
+      return "THREE MARKS / MECHANISM CHANGED";
+    if (mechanism.cycle !== "THREE / REST")
+      return "THREE MARKS / TEST THE CYCLE";
+    return "THREE MARKS / READY TO COMPARE";
+  }
+  if (status === "locked") return "THREE MARKS / NOT STARTED";
+  return "THREE MARKS / IN PROGRESS";
 }
 
 function renderScene() {
@@ -318,55 +490,73 @@ function renderScene() {
   const interior = display.sceneId === "machine-interior";
   const inventoryCount = (data.inventory || []).length;
   const noteCount = (data.notebookEntries || []).length;
-  const stage = interior ? "crt-return-channel" : "crt-forecourt";
+  const weave = display.sceneId === "memory-weave";
+  const stage = weave
+    ? "crt-memory-weave"
+    : interior
+      ? "crt-return-channel"
+      : "crt-forecourt";
   const truth = String(display.truthLayer || "fictional").toUpperCase();
   const description = String(display.description || "").trim();
+  const title = escapeHTML(display.title || "CABINET FORECOURT");
+  const subtitle = escapeHTML(display.subtitle || display.layer || "CRT TRACE");
+  const summary = escapeHTML(questSummary(data));
+  const persistence = data.persistence?.available
+    ? "LOCAL SAVE / ARCHIVE UNCHANGED"
+    : "SESSION ONLY / ARCHIVE UNCHANGED";
+  const orientation = data.currentScene?.orientation || description;
   return (
-    '<main class="crt-game crt-game-scene" aria-label="JIHANKI machine display / game-world state">' +
-    '<header class="crt-game-header"><div><span class="crt-game-kicker">JIHANKI / MACHINE DISPLAY</span>' +
-    "<h1>" +
-    escapeHTML(display.title || "CABINET FORECOURT") +
-    "</h1>" +
-    '<p class="crt-game-subtitle">' +
-    escapeHTML(display.subtitle || display.layer || "CRT TRACE") +
-    "</p></div>" +
-    '<span class="crt-game-truth">' +
-    escapeHTML(truth) +
+    '<main class="crt-game crt-game-scene crt-game-shell' +
+    (weave ? " crt-game-memory-weave" : "") +
+    '" aria-label="JIHANKI machine display / game-world state">' +
+    '<header class="crt-game-header"><span>JIHANKI / ' +
+    subtitle +
+    '</span><span class="crt-game-system-status">' +
+    summary +
+    " · POCKET " +
+    inventoryCount +
+    " / NOTES " +
+    noteCount +
     "</span></header>" +
-    (description
-      ? '<details class="crt-game-orientation"><summary>READ ORIENTATION</summary>' +
-        '<p class="crt-game-description">' +
-        escapeHTML(description) +
-        "</p></details>"
-      : "") +
+    '<section class="crt-game-main" aria-label="Machine display and interactions">' +
+    '<div class="crt-game-heading"><span class="crt-game-kicker">' +
+    escapeHTML(String(display.layer || "TRACE").toUpperCase()) +
+    " / " +
+    escapeHTML(truth) +
+    "</span><h1>" +
+    title +
+    "</h1></div>" +
+    '<details class="crt-game-orientation"><summary>READ ORIENTATION</summary><p class="crt-game-description">' +
+    escapeHTML(orientation || description) +
+    "</p></details>" +
     '<section class="crt-game-stage ' +
     stage +
     '" aria-label="Interactive machine-world view">' +
     '<div class="crt-game-stage-grid" aria-hidden="true"></div>' +
     '<span class="crt-game-stage-label" aria-hidden="true">' +
-    (interior ? "RETURN / INTERNAL" : "SURFACE / FORECOURT") +
+    (weave
+      ? "ARCHIVE / RELATIONSHIPS"
+      : interior
+        ? "RETURN / INTERNAL"
+        : "SURFACE / FORECOURT") +
     "</span>" +
     renderHotspots(display) +
     "</section>" +
-    '<div class="crt-game-status"><span>' +
-    escapeHTML(questSummary(data)) +
-    "</span><span>POCKET " +
-    inventoryCount +
-    " / NOTES " +
-    noteCount +
-    "</span></div>" +
-    '<p class="crt-game-notice" role="status" aria-live="polite">' +
+    renderMechanismState(data) +
+    renderArchiveConnectionState(data) +
+    "</section>" +
+    '<nav class="crt-game-controls-hint" aria-label="Cabinet interaction instructions"><span>USE THE ROUND CABINET CONTROLS TO OPERATE THIS DISPLAY</span><span>' +
+    (weave
+      ? "1–5 / OPEN · 6–7 / CONNECT · 8 / RETURN"
+      : "1–8 / MACHINE ACTIONS · ESC / EXIT TRACE") +
+    "</span></nav>" +
+    '<footer class="crt-game-status"><p class="crt-game-notice" role="status" aria-live="polite">' +
     escapeHTML(
-      notice || "USE THE ROUND CABINET CONTROLS TO OPERATE THIS DISPLAY.",
+      notice || "SELECT A ROUND BUTTON TO INSPECT OR OPERATE THE MACHINE.",
     ) +
-    "</p>" +
-    '<p class="crt-game-footnote">' +
-    escapeHTML(
-      data.persistence?.available
-        ? "GAME SAVE / LOCAL AND VERSIONED"
-        : "SESSION ONLY / BROWSER STORAGE UNAVAILABLE",
-    ) +
-    " &nbsp; · &nbsp; PHOTO AND ARCHIVE DATA REMAIN CANONICAL</p></main>"
+    '</p><p class="crt-game-footnote">' +
+    escapeHTML(persistence) +
+    "</p></footer></main>"
   );
 }
 
@@ -381,9 +571,9 @@ function openMachineGameDialog(id, title, content, returnFocus) {
     const reason = String(result?.reason || "dialog-unavailable");
     const message =
       reason === "transaction-busy"
-        ? "MACHINE WINDOW UNAVAILABLE / FINISH OR CANCEL THE PENDING ARCHIVE TRANSACTION FIRST."
+        ? "CAN'T OPEN THIS WINDOW WHILE AN ARCHIVE TRANSACTION IS PENDING. FINISH OR CANCEL IT FIRST."
         : reason === "machine-in-service"
-          ? "MACHINE WINDOW UNAVAILABLE / THE MACHINE IS IN SERVICE."
+          ? "CAN'T OPEN THIS WINDOW WHILE THE MACHINE IS IN SERVICE."
           : "MACHINE WINDOW UNAVAILABLE / " +
             reason.replace(/-/g, " ").toUpperCase();
     notice = message;
@@ -402,31 +592,75 @@ function setGameDialogStatus(message) {
   announce(message);
 }
 
-function renderPocketDetailsDialog() {
+function renderPocketDetailsDialog(objectId) {
   const inventory = snapshot().inventory || [];
-  const list = inventory.length
-    ? inventory
+  const item = inventory.find((candidate) => candidate.id === objectId);
+  if (!item)
+    return '<section class="game-dialog-panel game-pocket-detail"><p>THIS ITEM IS NO LONGER IN YOUR POCKET.</p></section>';
+  const description = String(item.description || "No description available.");
+  const inspection = String(item.inspectText || "");
+  const targetIds = new Set(
+    Array.isArray(item.useTargets) ? item.useTargets : [],
+  );
+  const targetDetails = (world?.scenes || []).flatMap((scene) =>
+    (scene.spots || [])
+      .filter((spot) => targetIds.has(spot.id))
+      .map((spot) => ({ scene: scene.title, label: spot.label })),
+  );
+  const sourceRecords = (
+    Array.isArray(item.sourceRecordIds) ? item.sourceRecordIds : []
+  )
+    .map(recordById)
+    .filter(Boolean);
+  const useMarkup = targetDetails.length
+    ? '<section class="game-pocket-section"><h3>WHERE IT CAN BE USED</h3><ul>' +
+      targetDetails
         .map(
-          (item) =>
-            '<li><div class="crt-game-list-heading"><strong>' +
-            escapeHTML(item.name) +
+          (target) =>
+            "<li><strong>" +
+            escapeHTML(target.scene) +
             "</strong><span>" +
-            escapeHTML(String(item.truthLayer || "fictional").toUpperCase()) +
-            "</span></div><p>" +
-            escapeHTML(
-              item.description ||
-                item.inspectText ||
-                "No description available.",
-            ) +
-            "</p></li>",
+            escapeHTML(target.label) +
+            "</span></li>",
         )
-        .join("")
-    : '<li class="crt-game-empty-item">NOTHING HAS BEEN RETRIEVED YET.</li>';
+        .join("") +
+      "</ul></section>"
+    : "";
+  const sourceMarkup = sourceRecords.length
+    ? '<section class="game-pocket-section"><h3>LINKED ARCHIVE RECORDS</h3><ul>' +
+      sourceRecords
+        .map(
+          (record) => "<li>" + escapeHTML(record.title || record.id) + "</li>",
+        )
+        .join("") +
+      "</ul></section>"
+    : "";
+  const inspectionMarkup =
+    inspection && inspection !== description
+      ? '<section class="game-pocket-section"><h3>INSPECTION DETAILS</h3><p>' +
+        escapeHTML(inspection) +
+        "</p></section>"
+      : "";
   return (
-    '<section class="game-dialog-panel"><p>These objects belong to this game. They are not part of your archive collection or receipts.</p>' +
-    '<ul class="crt-game-list">' +
-    list +
-    "</ul></section>"
+    '<section class="game-dialog-panel game-pocket-detail" data-pocket-object="' +
+    escapeHTML(item.id) +
+    '">' +
+    '<p class="game-pocket-kicker">GAME OBJECT / ' +
+    escapeHTML(String(item.truthLayer || "fictional").toUpperCase()) +
+    '</p><h2 class="game-pocket-title">' +
+    escapeHTML(item.name) +
+    "</h2>" +
+    '<p class="game-pocket-description">' +
+    escapeHTML(description) +
+    "</p>" +
+    '<dl class="game-pocket-facts"><div><dt>TYPE</dt><dd>' +
+    escapeHTML(item.kind || "OBJECT") +
+    "</dd></div><div><dt>STATUS</dt><dd>IN POCKET</dd></div></dl>" +
+    inspectionMarkup +
+    useMarkup +
+    sourceMarkup +
+    '<p class="game-pocket-boundary">This item belongs to your game save. It does not alter canonical archive records, archive Collection or transaction receipts.</p>' +
+    "</section>"
   );
 }
 
@@ -449,9 +683,9 @@ function renderNotebookHistoryDialog() {
   const entries = (snapshot().notebookEntries || []).slice().reverse();
   const list = entries.length
     ? entries.map((entry) => renderNotebookEntry(entry, false)).join("")
-    : '<li class="crt-game-empty-item">THE FIELD NOTEBOOK IS EMPTY.</li>';
+    : '<li class="crt-game-empty-item">NO ENTRIES YET.</li>';
   return (
-    '<section class="game-dialog-panel"><p>This notebook stores discoveries from the game and notes you add here. It does not change archive records or receipts.</p>' +
+    '<section class="game-dialog-panel"><p>This notebook stores discoveries from the game and notes you add here. It does not change archive records or receipts. These entries stay in your game save and are never uploaded or added to canonical Notes.</p>' +
     '<ul class="crt-game-list">' +
     list +
     "</ul></section>"
@@ -471,32 +705,33 @@ function renderPocket() {
             description.length > 120
               ? description.slice(0, 117).trimEnd() + "…"
               : description;
+          const name = escapeHTML(item.name);
           return (
-            '<li><div class="crt-game-list-heading"><strong>' +
-            escapeHTML(item.name) +
+            '<li class="crt-game-pocket-item"><div class="crt-game-list-heading"><strong>' +
+            name +
             "</strong><span>" +
             escapeHTML(String(item.truthLayer || "fictional").toUpperCase()) +
             '</span></div><p class="crt-game-item-preview">' +
             escapeHTML(preview) +
-            "</p></li>"
+            '</p><button type="button" class="crt-game-dialog-open crt-game-pocket-examine" data-game-dialog="pocket-details" data-game-object="' +
+            escapeHTML(item.id) +
+            '" aria-label="EXAMINE OBJECT: ' +
+            name +
+            '">EXAMINE OBJECT</button></li>'
           );
         })
         .join("")
-    : '<li class="crt-game-empty-item">NOTHING HAS BEEN RETRIEVED YET.</li>';
-  const detailsAction = inventory.length
-    ? '<button type="button" class="crt-game-dialog-open" data-game-dialog="pocket-details">VIEW OBJECT DETAILS</button>'
-    : "";
+    : '<li class="crt-game-empty-item">YOUR POCKET IS EMPTY.</li>';
   return (
     '<main class="crt-game crt-game-panel">' +
-    '<header class="crt-game-panel-header"><div><div class="crt-game-kicker">MACHINE / GAME INVENTORY</div>' +
-    '<h2>POCKET</h2></div><span class="crt-game-panel-count">' +
+    '<header class="crt-game-panel-header"><div><div class="crt-game-kicker">MACHINE / GAME INVENTORY</div><h2>POCKET</h2></div>' +
+    '<span class="crt-game-panel-count">' +
     inventory.length +
     " OBJECTS</span></header>" +
-    '<p class="crt-game-panel-summary">Objects collected here belong to your game save. They do not change your archive collection or receipts.</p>' +
-    '<ul class="crt-game-list">' +
+    '<p class="crt-game-panel-summary">Select an item to read its description and check where it can be used. Game items are separate from your archive collection and purchase receipts.</p>' +
+    '<ul class="crt-game-list crt-game-pocket-list">' +
     list +
     "</ul>" +
-    detailsAction +
     '<button type="button" class="crt-game-back" data-game-return>BACK TO MACHINE DISPLAY</button></main>'
   );
 }
@@ -507,29 +742,29 @@ function renderNotebook() {
   const visibleEntries = entries.slice(0, 2);
   const recentMarkup = visibleEntries.length
     ? visibleEntries.map((entry) => renderNotebookEntry(entry, true)).join("")
-    : '<li class="crt-game-empty-item">THE FIELD NOTEBOOK IS EMPTY. DISCOVERIES AND YOUR OWN FIELD IMPRESSIONS WILL APPEAR HERE.</li>';
+    : '<li class="crt-game-empty-item">NO ENTRIES YET. GAME DISCOVERIES AND YOUR FIELD NOTES WILL APPEAR HERE.</li>';
   const historyAction = entries.length
-    ? '<button type="button" class="crt-game-dialog-open" data-game-dialog="notebook-history">OPEN FULL FIELD NOTEBOOK / ' +
+    ? '<button type="button" class="crt-game-dialog-open" data-game-dialog="notebook-history">OPEN FIELD NOTEBOOK HISTORY / ' +
       entries.length +
       "</button>"
     : "";
   const canWrite = !data.persistence?.readOnly;
   const storageLabel = data.persistence?.available
-    ? "SAVED TO THIS BROWSER ONLY"
-    : "SESSION ONLY / BROWSER STORAGE UNAVAILABLE";
+    ? "SAVED IN THIS BROWSER"
+    : "SESSION ONLY / CHANGES WILL NOT BE SAVED";
   const composer = canWrite
-    ? '<details class="crt-game-composer"><summary>LEAVE A FIELD IMPRESSION / INTERPRETIVE</summary>' +
+    ? '<details class="crt-game-composer"><summary>ADD A FIELD IMPRESSION</summary>' +
       '<form class="crt-game-impression-form" data-game-impression-form>' +
       '<label for="crt-game-impression"><span>' +
       storageLabel +
       "</span></label>" +
       '<textarea id="crt-game-impression" name="impression" rows="3" maxlength="500" required ' +
-      'aria-describedby="crt-game-impression-help" placeholder="What did you notice, remember or connect?"></textarea>' +
-      '<p class="crt-game-impression-help" id="crt-game-impression-help">Up to 500 characters. This note stays in the game save; it is never uploaded or added to canonical Notes.</p>' +
-      '<div class="crt-game-impression-actions"><button type="submit">RECORD IMPRESSION</button></div>' +
+      'aria-describedby="crt-game-impression-help" placeholder="What do you want to remember about this scene?"></textarea>' +
+      '<p class="crt-game-impression-help" id="crt-game-impression-help">Up to 500 characters. This note stays in your game save; it is never uploaded or added to canonical Notes.</p>' +
+      '<div class="crt-game-impression-actions"><button type="submit">SAVE FIELD IMPRESSION</button></div>' +
       '<p class="crt-game-impression-status" data-game-impression-status role="status" aria-live="polite"></p>' +
       "</form></details>"
-    : '<p class="crt-game-muted">THIS GAME SAVE IS READ-ONLY. EXPORT IT BEFORE RESETTING TO RECORD NEW IMPRESSIONS.</p>';
+    : '<p class="crt-game-muted">THIS SAVE IS READ-ONLY. EXPORT IT BEFORE RESETTING TO KEEP A COPY.</p>';
   const returnLabel = notebookReturnMarkup
     ? "BACK TO NOTES ARCHIVE"
     : "BACK TO MACHINE DISPLAY";
@@ -539,7 +774,7 @@ function renderNotebook() {
     '<h2>FIELD NOTEBOOK</h2></div><span class="crt-game-panel-count">' +
     entries.length +
     " ENTRIES</span></header>" +
-    '<p class="crt-game-panel-summary">Recent discoveries and your own interpretive impressions. Never canonical archive Notes or receipts.</p>' +
+    '<p class="crt-game-panel-summary">Recent game discoveries and notes you add. These entries stay in your game save and are not added to the archive.</p>' +
     '<ul class="crt-game-list">' +
     recentMarkup +
     "</ul>" +
@@ -553,7 +788,7 @@ function renderNotebook() {
 
 function renderGameSaveToolsDialog() {
   const saveScope =
-    "This save contains game scenes, inventory, quest progress and Field Notebook entries only. It does not contain machine credits, purchase receipts, archive collections or canonical archive records.";
+    "A game save contains game scenes, inventory, quest progress and Field Notebook entries. It does not include machine credits, purchase receipts or your archive collection.";
   return (
     '<section class="game-dialog-panel"><p>' +
     escapeHTML(saveScope) +
@@ -577,7 +812,7 @@ function exportGameSave() {
     link.click();
     URL.revokeObjectURL(url);
     setGameDialogStatus(
-      "GAME SAVE EXPORTED. YOUR ARCHIVE COLLECTION, RECEIPTS AND CREDITS ARE NOT IN THE FILE.",
+      "GAME SAVE EXPORTED. MACHINE CREDITS, PURCHASE RECEIPTS AND YOUR ARCHIVE COLLECTION ARE NOT INCLUDED.",
     );
     window.JIHANKI_BOOT_STATUS?.signal("gameSave", { operation: "EXPORTED" });
   } catch (_) {
@@ -661,15 +896,15 @@ function renderStatus() {
   const storage = data.persistence?.readOnly
     ? "READ-ONLY / SAVE FROM A NEWER VERSION"
     : data.persistence?.available
-      ? "LOCAL VERSIONED SAVE AVAILABLE"
-      : "LOCAL STORAGE UNAVAILABLE / SESSION ONLY";
+      ? "SAVED IN THIS BROWSER"
+      : "SESSION ONLY / CHANGES WILL NOT BE SAVED";
   return (
     '<main class="crt-game crt-game-panel">' +
     '<header class="crt-game-panel-header"><div><div class="crt-game-kicker">MACHINE / GAME STATE</div>' +
     '<h2>SAVE / STATUS</h2></div><span class="crt-game-panel-state">' +
     escapeHTML(storage) +
     "</span></header>" +
-    '<p class="crt-game-panel-summary">Your scenes, Pocket and Field Notebook are saved in this browser. They do not change the archive or your receipts.</p>' +
+    '<p class="crt-game-panel-summary">Your game progress is saved in this browser. It is separate from archive records, your collection and purchase receipts.</p>' +
     '<button type="button" class="crt-game-dialog-open" data-game-dialog="save-tools">BACKUP / IMPORT / RESET</button>' +
     '<button type="button" class="crt-game-back" data-game-return>BACK TO MACHINE DISPLAY</button></main>'
   );
@@ -717,9 +952,7 @@ function enterGameMode() {
   if (!engine) return false;
   const result = window.JIHANKI_MACHINE?.enterGameMode?.();
   if (!result?.accepted) {
-    announce(
-      "THE RETURN CHANNEL COULD NOT BE OPENED. TRY AGAIN FROM THE PHOTO RECORD.",
-    );
+    announce("OPEN PHOTO AND SELECT FOLLOW RETURN TRACE.");
     return false;
   }
   gameMode = true;
@@ -764,10 +997,17 @@ function performHotspot(spotId) {
   const result = engine.performAction(spotId);
   if (!result.accepted) {
     notice =
-      result.reason === "quest-conditions-not-met"
-        ? spot.incompleteText || "THE THREE-MARK COMPARISON IS NOT READY YET."
-        : spot.missingObjectText ||
-          "ACTION NOT COMPLETED. CHECK THE OBJECT OR SCENE.";
+      result.reason === "connection-evidence-not-reviewed"
+        ? spot.incompleteText ||
+          "OPEN THE REQUIRED SOURCE RECORDS BEFORE CONNECTING THIS THREAD."
+        : result.reason === "quest-conditions-not-met" &&
+            spot.id === "three-cut-marks"
+          ? threeMarksGuidance(data)
+          : result.reason === "quest-conditions-not-met"
+            ? spot.incompleteText ||
+              "THE THREE-MARK COMPARISON IS NOT READY YET."
+            : spot.missingObjectText ||
+              "ACTION NOT COMPLETED. CHECK THE OBJECT OR SCENE.";
     renderGame();
     window.JIHANKI_BOOT_STATUS?.signal("gameHint");
     return;
@@ -854,13 +1094,22 @@ function ensureArtifactTraceAction() {
 function handleTraceAction(action) {
   if (artifact?.classList.contains("open")) artifactClose?.click();
   if (action === "follow") enterGameMode();
-  else restoreGameDisplay("RETURNED TO THE SAVED MACHINE-WORLD TRACE.");
+  else restoreGameDisplay("BACK TO THE SAME MACHINE SCENE.");
 }
 
 window.addEventListener("jihanki:event", (event) => {
   const entry = event.detail;
   if (entry?.type !== "memory-opened") return;
   currentRecordId = String(entry.detail?.itemId || "");
+  if (gameMode && engine && currentRecordId) {
+    const viewed = engine.viewArchiveRecord(currentRecordId);
+    if (viewed.accepted && !viewed.result?.alreadyViewed) {
+      const record = recordById(currentRecordId);
+      notice =
+        "EVIDENCE OPENED / " +
+        String(record?.title || currentRecordId).toUpperCase();
+    }
+  }
   queueMicrotask(ensureArtifactTraceAction);
 });
 
@@ -906,7 +1155,7 @@ if (gameActionBank) {
         ) - 1;
       const action =
         GAME_ACTIONS_BY_SCENE[snapshot().machineDisplay.sceneId]?.[index];
-      if (!action) return;
+      if (!action || action.disabled) return;
       if (action.panel) renderGame(action.panel);
       else if (action.hotspot) performHotspot(action.hotspot);
     },
@@ -931,11 +1180,6 @@ if (screen) {
         event.stopImmediatePropagation();
         const id = dialogButton.dataset.gameDialog;
         const dialogs = {
-          "pocket-details": [
-            "pocket-object-details",
-            "POCKET / OBJECT DETAILS",
-            renderPocketDetailsDialog(),
-          ],
           "notebook-history": [
             "field-notebook-history",
             "FIELD NOTEBOOK / FULL HISTORY",
@@ -947,7 +1191,22 @@ if (screen) {
             renderGameSaveToolsDialog(),
           ],
         };
-        const dialog = dialogs[id];
+        let dialog = dialogs[id];
+        if (id === "pocket-details") {
+          const objectId = String(dialogButton.dataset.gameObject || "");
+          const item = (snapshot().inventory || []).find(
+            (candidate) => candidate.id === objectId,
+          );
+          if (!item) {
+            announce("THAT ITEM IS NO LONGER IN YOUR POCKET.");
+            return;
+          }
+          dialog = [
+            "pocket-object-details",
+            "POCKET / " + String(item.name || "OBJECT").toUpperCase(),
+            renderPocketDetailsDialog(objectId),
+          ];
+        }
         if (dialog)
           openMachineGameDialog(dialog[0], dialog[1], dialog[2], dialogButton);
         return;
@@ -962,9 +1221,7 @@ if (screen) {
       if (back) {
         event.preventDefault();
         event.stopImmediatePropagation();
-        restoreGameDisplay(
-          "RETURNED FROM THE ARCHIVE VIEW TO THE SAME MACHINE SCENE.",
-        );
+        restoreGameDisplay("BACK IN THE SAME MACHINE SCENE.");
         return;
       }
       if (openNotebook) {
@@ -986,7 +1243,7 @@ if (screen) {
       if (gameBack) {
         event.preventDefault();
         event.stopImmediatePropagation();
-        restoreGameDisplay("RETURNED TO THE MACHINE DISPLAY.");
+        restoreGameDisplay("BACK TO THE MACHINE DISPLAY.");
         return;
       }
       if (notebookBack) {
@@ -1005,7 +1262,7 @@ if (screen) {
             window.JIHANKI_AUDIO.setState(
               gameViewDisplayed ? audioProfileForScene() : "browsing",
             );
-        } else restoreGameDisplay("RETURNED TO THE MACHINE DISPLAY.");
+        } else restoreGameDisplay("BACK TO THE MACHINE DISPLAY.");
         return;
       }
       const exportButton = event.target.closest("[data-game-export]");
@@ -1206,7 +1463,7 @@ if (pickupButton) {
           window.JIHANKI_AUDIO.eventSequence(["takeOff", "pickupClose"]);
         renderGame();
       } else {
-        notice = "PICKUP NOT AVAILABLE. CHECK YOUR POCKET.";
+        notice = "THE SLIP COULD NOT BE RETRIEVED. CHECK YOUR POCKET.";
         renderGame();
       }
     },
@@ -1218,6 +1475,22 @@ document.addEventListener(
   "keydown",
   (event) => {
     if (!gameMode || event.ctrlKey || event.metaKey || event.altKey) return;
+    const target = event.target;
+    if (
+      !artifact?.classList.contains("open") &&
+      !machineInMaintenance() &&
+      !target?.isContentEditable &&
+      !target?.closest?.('input, textarea, select, [contenteditable="true"]') &&
+      /^[1-8]$/.test(event.key)
+    ) {
+      const button = gameActionButtons[Number(event.key) - 1];
+      if (button && !button.disabled) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        button.click();
+        return;
+      }
+    }
     if (
       event.key === "Escape" &&
       gameViewDisplayed &&

@@ -1,0 +1,115 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import vm from "node:vm";
+
+const source = await readFile(
+  new URL("../js/temporal.js", import.meta.url),
+  "utf8",
+);
+
+function loadTemporal(records) {
+  const window = { JIHANKI_ARCHIVE: records };
+  const context = vm.createContext({ window });
+  vm.runInContext(source, context, { filename: "js/temporal.js" });
+  return window.JIHANKI_TEMPORAL;
+}
+
+const fixture = [
+  {
+    id: "older-day",
+    title: "Earlier dated recording",
+    date: "2026-05-02",
+    type: "audio",
+    category: "sound",
+    file: "media/sound/earlier.opus",
+  },
+  {
+    id: "newer-day",
+    title: "Later dated photograph",
+    date: "2026-08-02",
+    type: "image",
+    category: "photo",
+    file: "media/photo/later.jpg",
+  },
+  {
+    id: "month-only",
+    title: "Month precision record",
+    date: "2026-08",
+    type: "audio",
+    category: "sound",
+    file: "media/sound/month.opus",
+  },
+  {
+    id: "year-only-b",
+    title: "Year-only B",
+    date: "2026",
+    type: "audio",
+    category: "sound",
+    file: "media/sound/year-b.opus",
+  },
+  {
+    id: "year-only-a",
+    title: "Year-only A",
+    date: "2026",
+    type: "audio",
+    category: "sound",
+    file: "media/sound/year-a.opus",
+  },
+  {
+    id: "no-date",
+    title: "Date not supplied",
+    type: "document",
+    category: "text",
+  },
+];
+
+test("chronology sorts month/day precision newest-first and separates year-only/undated records", () => {
+  const temporal = loadTemporal(fixture);
+  const html = temporal.render();
+
+  const latest = html.indexOf('data-temporal-date="2026-08-02"');
+  const month = html.indexOf('data-temporal-date="2026-08"');
+  const older = html.indexOf('data-temporal-date="2026-05-02"');
+  const yearOnly = html.indexOf("Year known / sequence unknown");
+  const undated = html.indexOf("<span>Date not recorded</span>");
+
+  assert.ok(latest >= 0 && month > latest && older > month);
+  assert.ok(yearOnly > older);
+  assert.ok(undated > yearOnly);
+  assert.match(html, /The archive records the year only/);
+  assert.match(html, /Year-only A/);
+  assert.match(html, /Year-only B/);
+  assert.doesNotMatch(
+    html,
+    /Selected now|Local time|temporal-gap|No dated records for this year/,
+  );
+});
+
+test("records without image assets render as text rows rather than invented thumbnail tiles", () => {
+  const html = loadTemporal(fixture).render();
+
+  assert.match(html, /temporal-record--text/);
+  assert.match(html, /temporal-record--image/);
+  assert.doesNotMatch(html, /temporal-record-placeholder|>JHK</);
+  assert.doesNotMatch(html, /temporal-echo/);
+});
+
+test("chronology statistics report date precision without inventing dates", () => {
+  const stats = loadTemporal(fixture).stats();
+  assert.equal(stats.total, 6);
+  assert.equal(stats.day, 2);
+  assert.equal(stats.month, 1);
+  assert.equal(stats.year, 2);
+  assert.equal(stats.undated, 1);
+  assert.equal(stats.images, 1);
+  assert.deepEqual(Array.from(stats.years), [2026]);
+});
+
+test("date parsing rejects impossible calendar dates and retains partial precision", () => {
+  const temporal = loadTemporal(fixture);
+  assert.equal(temporal.parseDate("2026-02-30"), null);
+  assert.equal(temporal.parseDate("2026-13-10"), null);
+  assert.equal(temporal.parseDate("2026-08").precision, "month");
+  assert.equal(temporal.parseDate("2026").precision, "year");
+});

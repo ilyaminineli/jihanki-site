@@ -4,7 +4,14 @@
   "title": "Cabinet Forecourt — CRT Trace",
   "description": "An optional fictional machine-world trace reached through the canonical PHOTO archive and rendered entirely inside the original JIHANKI CRT. The physical cabinet remains the persistent world and interface.",
   "startingSceneId": "cabinet-forecourt",
-  "archiveRecordIds": ["photo-02"],
+  "archiveRecordIds": [
+    "photo-02",
+    "photo-251",
+    "photo-206",
+    "daily-2026-07-25",
+    "sound-12",
+    "tunnel"
+  ],
   "audio": {
     "ambient": "media/sound/jihanki-sfx/jihanki-music-loop.opus",
     "description": "Use only the original window.JIHANKI_AUDIO owner and shared mute preference. Ambient sound is optional and never carries an essential clue."
@@ -18,9 +25,9 @@
       "truthLayer": "fictional",
       "environment": "crt-forecourt",
       "description": "The display shows a vending machine beneath a roadside shelter. Its CRT is on, but there is no clear instruction on the screen.",
-      "orientation": "PHOTO opens canonical photo-02; FOLLOW RETURN TRACE enters or resumes this CRT view. Physical HOME exits to ordinary JIHANKI home without clearing the game save; BACK TO TRACE restores the saved game view after archive browsing.",
+      "orientation": "Open PHOTO / photo-02, then select FOLLOW RETURN TRACE to enter or resume this view. HOME returns to JIHANKI home without deleting your game save. Select BACK TO TRACE after browsing an archive record.",
       "entryConditions": [],
-      "exits": ["machine-interior"],
+      "exits": ["machine-interior", "memory-weave"],
       "spots": [
         {
           "id": "cabinet-face",
@@ -28,7 +35,7 @@
           "action": "inspect",
           "position": {
             "x": 48,
-            "y": 18
+            "y": 20
           },
           "response": "The display is on. No instruction appears beneath the JIHANKI name."
         },
@@ -38,8 +45,8 @@
           "action": "archive-record",
           "archiveRecordId": "photo-02",
           "position": {
-            "x": 20,
-            "y": 39
+            "x": 18,
+            "y": 50
           },
           "response": "The photograph opens in the archive. It shows a single machine beneath a roadside canopy—the image that led to this scene."
         },
@@ -50,7 +57,7 @@
           "objectId": "obj-carbon-slip",
           "position": {
             "x": 50,
-            "y": 83
+            "y": 88
           },
           "response": "A paper slip with three shallow cuts is caught behind the pickup shutter. Press MEMORY / PICK UP to retrieve it."
         },
@@ -59,8 +66,8 @@
           "label": "Listen to the idle signal",
           "action": "listen",
           "position": {
-            "x": 81,
-            "y": 24
+            "x": 82,
+            "y": 20
           },
           "response": "A low electrical hum sits beneath the roadside air."
         },
@@ -70,20 +77,22 @@
           "action": "enter",
           "targetSceneId": "machine-interior",
           "position": {
-            "x": 81,
-            "y": 57
+            "x": 82,
+            "y": 50
           },
           "response": "The CRT switches to a diagram of the machine's return channel."
         },
         {
-          "id": "forecourt-wait",
-          "label": "Wait a moment",
-          "action": "wait",
+          "id": "archive-thread-entry",
+          "label": "Open the archive relationship table",
+          "shortLabel": "THREADS",
+          "action": "enter",
+          "targetSceneId": "memory-weave",
           "position": {
-            "x": 18,
-            "y": 83
+            "x": 50,
+            "y": 52
           },
-          "response": "The display holds on the same quiet scene. Nothing changes while you wait."
+          "response": "THE CRT SWITCHES TO A SMALL INDEX OF PHOTOGRAPHS, VISIT NOTES, SOUND, AND A WORK. THE ARCHIVE RECORDS REMAIN UNCHANGED."
         }
       ]
     },
@@ -95,7 +104,7 @@
       "truthLayer": "fictional",
       "environment": "crt-return-channel",
       "description": "A small service diagram shows a relay plate, a return pipe and a paper slot. Three marks are stamped beside the relay.",
-      "orientation": "BACK TO TRACE restores this view after archive browsing; MEMORY / PICK UP opens the game Pocket. Physical HOME exits to ordinary JIHANKI home without clearing the game save; use the channel-return hotspot to return to Forecourt.",
+      "orientation": "Select BACK TO TRACE to return here after archive browsing. MEMORY / PICK UP opens your Pocket. HOME returns to JIHANKI home without deleting your game save. Select RETURN TO CABINET FORECOURT to leave this view.",
       "entryConditions": [],
       "exits": ["cabinet-forecourt"],
       "spots": [
@@ -104,44 +113,44 @@
           "label": "Inspect the three relay marks",
           "action": "inspect",
           "position": {
-            "x": 25,
-            "y": 35
+            "x": 20,
+            "y": 20
           },
-          "response": "Three shallow marks sit beside the relay. There is no label to explain them."
+          "response": "Three shallow contact marks sit beside the relay. The blank Carbon Slip has three cuts at the same spacing."
         },
         {
           "id": "return-pipe",
           "label": "Listen at the return pipe",
           "action": "listen",
           "position": {
-            "x": 75,
-            "y": 39
+            "x": 80,
+            "y": 20
           },
-          "response": "Three soft pulses pass through the pipe, followed by a pause."
+          "response": "Three soft pulses pass through the pipe, followed by a pause before the pattern repeats."
         },
         {
           "id": "slip-slot",
           "label": "Seat the paper slip",
           "action": "use",
           "requiredObjectId": "obj-carbon-slip",
-          "missingObjectText": "A hand cannot reach the slot. Retrieve the Carbon Slip with MEMORY / PICK UP first.",
+          "missingObjectText": "The slot is out of reach. Retrieve the Carbon Slip with MEMORY / PICK UP first.",
           "position": {
-            "x": 59,
-            "y": 74
+            "x": 20,
+            "y": 82
           },
           "flagOnUse": "carbon-slip-seated",
-          "response": "The slip rests beside the relay plate. Its three cuts line up with the marks."
+          "response": "The paper's three cuts settle over the relay's three marks. The slip is held in place for the comparison."
         },
         {
           "id": "cooling-switch",
           "label": "Operate the cooling relay",
           "action": "operate",
           "flagId": "cooling-relay-on",
-          "onText": "The relay starts to vibrate steadily.",
-          "offText": "The vibration stops; the relay returns to idle.",
+          "onText": "The cooling relay starts vibrating. It can press the paper against the contact plate, but you still need to choose a cycle.",
+          "offText": "The relay stops vibrating. The contact plate cannot register an impression until you turn the relay back on.",
           "position": {
-            "x": 86,
-            "y": 73
+            "x": 55,
+            "y": 82
           }
         },
         {
@@ -149,10 +158,10 @@
           "label": "Compare the three marks",
           "action": "compare",
           "questId": "quest-three-marks",
-          "incompleteText": "To compare the marks, retrieve the Carbon Slip, inspect the relay plate and select LISTEN at the return pipe. Seating the slip in the slot and operating the cooling relay are optional.",
+          "incompleteText": "The comparison is not ready. Seat the Carbon Slip, inspect the relay plate, read the pipe's three-pulse / pause clue with LISTEN, and turn on the cooling relay. Once those are in place, choose a cycle to test.",
           "position": {
-            "x": 49,
-            "y": 53
+            "x": 80,
+            "y": 50
           }
         },
         {
@@ -161,20 +170,140 @@
           "action": "enter",
           "targetSceneId": "cabinet-forecourt",
           "position": {
-            "x": 20,
+            "x": 90,
             "y": 82
           },
           "response": "The display returns to Cabinet Forecourt. Your Pocket and discovery progress are unchanged."
         },
         {
-          "id": "channel-wait",
-          "label": "Wait by the pipe",
-          "action": "wait",
+          "id": "pulse-cycle-selector",
+          "label": "Change the return-pipe cycle",
+          "action": "operate",
+          "flagId": "three-pulse-cycle-selected",
           "position": {
-            "x": 86,
-            "y": 27
+            "x": 50,
+            "y": 20
           },
-          "response": "The pipe cools against the surrounding air. Nothing else happens."
+          "onText": "CYCLE SELECTED / THREE / REST. Three separate contacts are followed by a release during the pause.",
+          "offText": "CYCLE SELECTED / STEADY. Pressure remains across the marks instead of releasing between contacts."
+        }
+      ]
+    },
+    {
+      "id": "memory-weave",
+      "title": "Memory Weave",
+      "subtitle": "ARCHIVE / UNO-MISAKI THREAD",
+      "layer": "internal",
+      "truthLayer": "fictional",
+      "environment": "crt-memory-weave",
+      "description": "A working table for one documented visit. Open the canonical archive sources first, then confirm the relationships they establish together. No source is hidden behind this scene.",
+      "orientation": "Open each of the five archive records with the cabinet controls. The two connection actions become available when their source records have been viewed. RETURN takes you back to the Cabinet Forecourt. The archive itself remains browsable at all times.",
+      "exits": ["cabinet-forecourt"],
+      "archiveRecordIds": [
+        "photo-251",
+        "photo-206",
+        "daily-2026-07-25",
+        "sound-12",
+        "tunnel"
+      ],
+      "spots": [
+        {
+          "id": "thread-photo-portal",
+          "label": "Open the named tunnel portal photograph",
+          "shortLabel": "PHOTO / PORTAL",
+          "action": "archive-record",
+          "archiveRecordId": "photo-251",
+          "position": {
+            "x": 11,
+            "y": 22
+          },
+          "response": "THE PORTAL SIGN READS 宇の岬トンネル. OPEN THE RECORD AND CHECK ITS LOCATION AND DATE CONTEXT."
+        },
+        {
+          "id": "thread-photo-interior",
+          "label": "Open the illuminated tunnel interior photograph",
+          "shortLabel": "PHOTO / INTERIOR",
+          "action": "archive-record",
+          "archiveRecordId": "photo-206",
+          "position": {
+            "x": 30,
+            "y": 22
+          },
+          "response": "THE INTERIOR IMAGE IS CATALOGUED TO UNO-MISAKI TUNNEL. COMPARE IT WITH THE NAMED PORTAL."
+        },
+        {
+          "id": "thread-diary",
+          "label": "Open the 25 July field diary",
+          "shortLabel": "DIARY / 25 JUL",
+          "action": "archive-record",
+          "archiveRecordId": "daily-2026-07-25",
+          "position": {
+            "x": 50,
+            "y": 22
+          },
+          "response": "THE DATED ENTRY DESCRIBES THE NIGHT VISIT, PHOTOGRAPHS, AND SOUND RECORDING."
+        },
+        {
+          "id": "thread-bell",
+          "label": "Open the bicycle-bell recording",
+          "shortLabel": "SOUND / BELL",
+          "action": "archive-record",
+          "archiveRecordId": "sound-12",
+          "position": {
+            "x": 70,
+            "y": 22
+          },
+          "response": "THE RECORD IDENTIFIES THIS AS THE BICYCLE BELL RUNG DURING THE UNO-MISAKI VISIT."
+        },
+        {
+          "id": "thread-work",
+          "label": "Open the TUNNEL audiovisual work",
+          "shortLabel": "WORK / TUNNEL",
+          "action": "archive-record",
+          "archiveRecordId": "tunnel",
+          "position": {
+            "x": 89,
+            "y": 22
+          },
+          "response": "THE WORK TREATS UNO-MISAKI TUNNEL AS A SPACE OF RECORDED TRACES. FOLLOW ITS SOURCE RELATIONSHIPS."
+        },
+        {
+          "id": "connect-tunnel-views",
+          "label": "Connect the two tunnel views",
+          "shortLabel": "CONNECT / VIEWS",
+          "action": "connect",
+          "connectionId": "uno-misaki-two-views",
+          "position": {
+            "x": 25,
+            "y": 80
+          },
+          "response": "COMPARE THE PORTAL AND INTERIOR RECORDS AS TWO VIEWS OF ONE NAMED PLACE.",
+          "incompleteText": "OPEN BOTH PHOTO / PORTAL AND PHOTO / INTERIOR BEFORE CONFIRMING THIS CONNECTION."
+        },
+        {
+          "id": "connect-field-work",
+          "label": "Connect the visit, recording, and work",
+          "shortLabel": "CONNECT / FIELD",
+          "action": "connect",
+          "connectionId": "uno-misaki-field-to-work",
+          "position": {
+            "x": 68,
+            "y": 80
+          },
+          "response": "COMPARE THE DATED DIARY, BICYCLE-BELL RECORDING, AND TUNNEL AUDIOVISUAL WORK.",
+          "incompleteText": "OPEN DIARY / 25 JUL, SOUND / BELL, AND WORK / TUNNEL BEFORE CONFIRMING THIS CONNECTION."
+        },
+        {
+          "id": "return-from-memory-weave",
+          "label": "Return to Cabinet Forecourt",
+          "shortLabel": "RETURN / HOME",
+          "action": "enter",
+          "targetSceneId": "cabinet-forecourt",
+          "position": {
+            "x": 92,
+            "y": 80
+          },
+          "response": "THE CRT RETURNS TO CABINET FORECOURT. THE CONFIRMED CONNECTIONS REMAIN IN YOUR GAME SAVE."
         }
       ]
     }
@@ -198,8 +327,8 @@
       "name": "Return-Channel Rubbing",
       "kind": "interpretive-artifact",
       "truthLayer": "fictional",
-      "description": "A paper rubbing of the three-mark alignment. It is kept in the game Field Notebook.",
-      "inspectText": "The impression is incomplete at one edge, as though the paper had been lifted before the mechanism finished moving.",
+      "description": "A paper rubbing of three separate contact impressions, with a gap where the pressure released. It is kept in the game Field Notebook.",
+      "inspectText": "Three distinct impressions line up with the cuts, followed by a clear gap. The pattern matches the pipe's pulses and pause.",
       "sourceRecordIds": [],
       "stackable": false,
       "persistent": true,
@@ -210,7 +339,7 @@
     {
       "id": "quest-three-marks",
       "title": "The Three Marks",
-      "summary": "Compare the three marks on the relay plate with the pulses from the return pipe.",
+      "summary": "Compare the Carbon Slip's three cuts with the relay plate's three contacts. The pipe's three pulses and pause describe the fictional contact cycle; relay power and cycle rhythm are separate controls.",
       "status": "approved",
       "visibility": "discoverable",
       "truthLayer": "fictional",
@@ -232,9 +361,17 @@
         {
           "type": "sound-heard",
           "spotId": "return-pipe"
+        },
+        {
+          "type": "flag-set",
+          "flag": "carbon-slip-seated"
+        },
+        {
+          "type": "flag-set",
+          "flag": "cooling-relay-on"
         }
       ],
-      "completionText": "The three marks match the three pulses. A rubbing of their alignment is added to the Field Notebook.",
+      "completionText": "Three separate impressions appear on the Carbon Slip, followed by a clear gap. A rubbing of the marks has been added to the Field Notebook.",
       "rewards": [
         {
           "type": "add-object",
@@ -246,8 +383,36 @@
         }
       ],
       "sourceRecordIds": [],
-      "notes": "Optional and fictional. The three deterministic conditions are retrieving the Carbon Slip through the physical MEMORY / PICK UP control, inspecting the relay plate and selecting LISTEN at the return pipe. The sound-heard condition records the accepted Listen interaction, not successful playback; the written response carries the clue. Seating the slip in the slot and operating the cooling relay are optional. The game object, reward and discovery note remain in game-local state and do not alter credits, stock, purchase receipts, archive records or archive collections.",
-      "optional": true
+      "notes": "Optional and fictional. The five deterministic completion conditions establish the evidence and preparation: retrieve the Carbon Slip, inspect the relay plate, read the pipe's written three-pulse / pause pattern with LISTEN, seat the slip, and power the cooling relay. Those conditions only make the mechanism ready to test. A separate solution condition requires the THREE / REST cycle. In this fictional mechanism, each pulse presses one of the three matching cuts against a contact mark; the pause releases the paper. STEADY pressure produces one blurred band and no reward. The wrong result is reversible: switch to THREE / REST and compare again. Cooling power is separate from rhythm. LISTEN records selection of the written/visual clue, not proof of audible playback; sound is optional. The game object, reward and discovery note remain game-local and do not alter credits, stock, purchase receipts, archive records or archive collections.",
+      "optional": true,
+      "solutionConditions": [
+        {
+          "type": "flag-set",
+          "flag": "three-pulse-cycle-selected",
+          "value": true
+        }
+      ],
+      "solutionFailureText": "STEADY leaves one blurred band across all three contacts. The pipe's three pulses are separated by a pause; the pause releases the paper. Select THREE / REST and compare again."
+    }
+  ],
+  "archiveConnections": [
+    {
+      "id": "uno-misaki-two-views",
+      "title": "Two views of one passage",
+      "relationKind": "same-named-location / two photographic viewpoints",
+      "endpointRecordIds": ["photo-251", "photo-206"],
+      "truthLayer": "documentary",
+      "discoveryText": "The portal photograph names 宇の岬トンネル (Uno-Misaki Tunnel); the illuminated interior photograph is catalogued to that same tunnel and the same 25 July 2026 visit. Together they establish two views of one named passage. They do not establish the exact order in which the photographs were taken or a frame-by-frame route through the tunnel.",
+      "response": "CONNECTION CONFIRMED / THE NAMED PORTAL AND ILLUMINATED INTERIOR BELONG TO THE SAME DOCUMENTED TUNNEL VISIT."
+    },
+    {
+      "id": "uno-misaki-field-to-work",
+      "title": "A visit becomes a work",
+      "relationKind": "dated field observation / recording / audiovisual work",
+      "endpointRecordIds": ["daily-2026-07-25", "sound-12", "tunnel"],
+      "truthLayer": "interpretive",
+      "discoveryText": "The 25 July diary says photographs and sounds were made during the Uno-Misaki Tunnel visit. The sound record identifies sound-12 as the bicycle bell rung there; the audiovisual work TUNNEL is linked to the same field encounter and treats the tunnel as a space that preserves recorded traces. Read together, the records connect a dated visit, a specific sound object, and a later audiovisual work. This does not prove that the bicycle bell is audible in the finished video.",
+      "response": "CONNECTION CONFIRMED / A DATED VISIT, ITS BICYCLE-BELL RECORDING, AND THE TUNNEL AUDIOVISUAL WORK FORM ONE FIELD-MEMORY THREAD."
     }
   ]
 }

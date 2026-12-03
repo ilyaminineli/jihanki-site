@@ -18,6 +18,7 @@ on:
       - "sitemap.xml"
       - "tests/**"
       - "sw.js"
+      - "sw-shell.js"
       - "projects/aokigahara/**"
       - "scripts/**"
       - ".github/workflows/validate-archive.yml"
@@ -38,6 +39,7 @@ on:
       - "sitemap.xml"
       - "tests/**"
       - "sw.js"
+      - "sw-shell.js"
       - "projects/aokigahara/**"
       - "scripts/**"
       - ".github/workflows/validate-archive.yml"
@@ -63,7 +65,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for source in js/*.js js/game/*.mjs projects/aokigahara/*.js sw.js scripts/*.mjs; do
+          for source in js/*.js js/game/*.mjs projects/aokigahara/*.js sw.js sw-shell.js scripts/*.mjs; do
             node --check "$source"
           done
 
@@ -84,6 +86,9 @@ jobs:
         continue-on-error: true
         run: node --test tests/*.test.mjs
 
+      - name: Validate generated offline shell
+        run: node scripts/build-service-worker-shell.mjs --check
+
       - name: Validate interface hierarchy and shell geometry
         run: node scripts/validate-interface.mjs
 
@@ -91,6 +96,7 @@ jobs:
         run: node scripts/validate-archive.mjs
 
       - name: Validate media manifest
+        if: always()
         run: node scripts/build-media-manifest.mjs --check
 
   browser-qa:

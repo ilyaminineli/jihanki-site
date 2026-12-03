@@ -69,6 +69,54 @@
       "items": {
         "$ref": "#/$defs/quest"
       }
+    },
+    "archiveConnections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "relationKind",
+          "endpointRecordIds",
+          "truthLayer",
+          "discoveryText"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relationKind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "endpointRecordIds": {
+            "type": "array",
+            "minItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "truthLayer": {
+            "$ref": "#/$defs/truthLayer"
+          },
+          "discoveryText": {
+            "type": "string",
+            "minLength": 1
+          },
+          "response": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
     }
   },
   "$defs": {
@@ -173,8 +221,8 @@
             "compare",
             "operate",
             "archive-record",
-            "enter",
-            "wait"
+            "connect",
+            "enter"
           ]
         },
         "position": {
@@ -202,6 +250,9 @@
           "type": "string"
         },
         "flagOnUse": {
+          "type": "string"
+        },
+        "connectionId": {
           "type": "string"
         }
       },
@@ -286,6 +337,9 @@
         },
         "flag": {
           "type": "string"
+        },
+        "value": {
+          "type": "boolean"
         }
       }
     },
@@ -330,7 +384,7 @@
         "completionConditions": {
           "type": "array",
           "minItems": 2,
-          "maxItems": 3,
+          "maxItems": 8,
           "items": {
             "$ref": "#/$defs/condition"
           }
@@ -351,6 +405,16 @@
           }
         },
         "notes": {
+          "type": "string"
+        },
+        "solutionConditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "solutionFailureText": {
           "type": "string"
         }
       }

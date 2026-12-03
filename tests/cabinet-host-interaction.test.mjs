@@ -326,7 +326,7 @@ test("the active cabinet host exposes visitor impressions through the physical b
       "Open the documentary photograph",
       "Listen to the forecourt signal",
       "Enter the Return Channel",
-      "Wait at the Forecourt",
+      "Open the Uno-Misaki archive relationship table",
       "Open game status",
       "Open the game Pocket",
       "Open the game Field Notebook",
@@ -341,6 +341,21 @@ test("the active cabinet host exposes visitor impressions through the physical b
       forecourtAccessibleNames,
       "the Forecourt pictograms must retain complete title text",
     );
+
+    assert.equal(
+      bank.buttons[4].disabled,
+      false,
+      "THREADS must be available from the Cabinet Forecourt",
+    );
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[4] }),
+    });
+    assert.match(screen.innerHTML, /MEMORY WEAVE/i);
+    assert.equal(bank.buttons[7].disabled, false);
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[7] }),
+    });
+    assert.match(screen.innerHTML, /CABINET FORECOURT/i);
     for (const button of bank.buttons) {
       assert.match(
         button.label.innerHTML,
@@ -373,7 +388,7 @@ test("the active cabinet host exposes visitor impressions through the physical b
       "Use the Carbon Slip at the slot",
       "Operate the cooling relay",
       "Compare the three marks",
-      "Wait by the return pipe",
+      "Toggle the return-pipe cycle between STEADY and THREE / REST",
       "Open the game Pocket",
       "Open the game Field Notebook",
     ];
@@ -381,6 +396,11 @@ test("the active cabinet host exposes visitor impressions through the physical b
       bank.buttons.map((button) => button.getAttribute("aria-label")),
       returnChannelAccessibleNames,
       "the Return Channel must replace icon names with its full scene-specific accessible names",
+    );
+    assert.equal(
+      bank.buttons[4].disabled,
+      false,
+      "COMPARE becomes available in the Return Channel",
     );
     for (const button of bank.buttons) {
       assert.match(
@@ -506,4 +526,61 @@ test("the active cabinet host exposes visitor impressions through the physical b
   } finally {
     restore.reverse().forEach((undo) => undo());
   }
+});
+
+test("the CRT exposes current Three Marks mechanism state and explicit missing-step feedback", async () => {
+  const host = await readFile(
+    new URL("../js/game/cabinet-host.mjs", import.meta.url),
+    "utf8",
+  );
+  const world = JSON.parse(
+    await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
+  );
+  assert.ok(host.includes("function renderMechanismState(data)"));
+  assert.match(host, /SLIP/);
+  assert.match(host, /MARKS INSPECTED/);
+  assert.ok(host.includes("3 PULSES / PAUSE"));
+  assert.match(host, /VIBRATING/);
+  assert.ok(host.includes("function threeMarksGuidance(data)"));
+  assert.match(host, /seat the Carbon Slip in the slot/);
+  assert.match(host, /operate the cooling relay until it is vibrating/);
+  assert.match(
+    world.quests.find((quest) => quest.id === "quest-three-marks").notes,
+    /LISTEN records selection of the written\/visual clue, not proof of audible playback/i,
+  );
+});
+
+test("the production game engine rechecks the live relay state before comparison", async () => {
+  const world = JSON.parse(
+    await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
+  );
+  const storage = memoryStorage();
+  const api = await loadProductionEngine(storage);
+  const engine = api.create({ world, storage });
+
+  assert.equal(engine.collect("obj-carbon-slip").accepted, true);
+  assert.equal(engine.performAction("service-seam").accepted, true);
+  assert.equal(engine.performAction("relay-plate").accepted, true);
+  assert.equal(engine.performAction("return-pipe").accepted, true);
+  assert.equal(engine.useObject("obj-carbon-slip", "slip-slot").accepted, true);
+  assert.equal(engine.performAction("cooling-switch").accepted, true);
+  assert.equal(engine.getSnapshot().flags["cooling-relay-on"], true);
+  assert.equal(engine.performAction("pulse-cycle-selector").accepted, true);
+
+  assert.equal(engine.performAction("cooling-switch").accepted, true);
+  assert.equal(engine.getSnapshot().flags["cooling-relay-on"], false);
+  const blocked = engine.performAction("three-cut-marks");
+  assert.equal(blocked.accepted, false);
+  assert.equal(blocked.reason, "quest-conditions-not-met");
+
+  assert.equal(engine.performAction("cooling-switch").accepted, true);
+  assert.equal(engine.getSnapshot().flags["cooling-relay-on"], true);
+  const completed = engine.performAction("three-cut-marks");
+  assert.equal(completed.accepted, true);
+  assert.equal(
+    engine
+      .getSnapshot()
+      .quests.find((quest) => quest.id === "quest-three-marks").progress.status,
+    "complete",
+  );
 });

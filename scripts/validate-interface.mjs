@@ -27,6 +27,7 @@ const index = read("index.html");
 const shellCss = read("css/machine-shell.css");
 const screenCss = read("css/machine-screen.css");
 const artifactCss = read("css/artifact.css");
+const gameDialogCss = read("css/game-dialog.css");
 const crtGameCss = read("css/crt-game.css");
 const gameActionCss = read("css/game-action-buttons.css");
 const bootStatus = read("js/boot-status.js");
@@ -44,7 +45,9 @@ const collectionCss = read("css/collection.css");
 const aokigaharaCss = read("css/aokigahara.css");
 const aokigaharaIndex = read("projects/aokigahara/index.html");
 const serviceWorker = read("sw.js");
+const serviceWorkerShell = read("sw-shell.js");
 const machine = read("js/machine.js");
+const machineLayout = read("js/machine-layout.js");
 const robots = read("robots.txt");
 const sitemap = read("sitemap.xml");
 const gamePage = read("game.html");
@@ -66,18 +69,61 @@ const styleLinks = [
 ].map((match) => match[1]);
 if (!styleLinks.length)
   issues.push("No linked stylesheets found in index.html.");
-const shellArray = serviceWorker.match(/const SHELL\s*=\s*\[([\s\S]*?)\];/);
-const cachedPaths = shellArray
-  ? [...shellArray[1].matchAll(/["']([^"']+)["']/g)].map((match) => match[1])
-  : [];
-if (!shellArray)
-  issues.push("Service-worker SHELL asset list could not be parsed.");
+const shellArray = serviceWorkerShell.match(
+  /self\.JIHANKI_SHELL\s*=\s*Object\.freeze\((\[[\s\S]*?\])\);/,
+);
+let cachedPaths = [];
+if (shellArray) {
+  try {
+    cachedPaths = JSON.parse(shellArray[1]);
+  } catch (_) {
+    issues.push("Generated service-worker shell is not valid JSON.");
+  }
+} else {
+  issues.push("Generated service-worker shell asset list could not be parsed.");
+}
+requireText(
+  serviceWorker,
+  /importScripts\(["']\.\/sw-shell\.js["']\)/,
+  "Service worker must import its generated dependency manifest.",
+);
+requireText(
+  serviceWorker,
+  /const RUNTIME_CACHE = ["']jihanki-runtime-["'] \+ self\.JIHANKI_SHELL_VERSION/,
+  "Runtime cache namespace must follow the same content fingerprint as the shell.",
+);
+requireText(
+  serviceWorker,
+  /MAX_RUNTIME_CACHE_ENTRIES\s*=\s*40/,
+  "Runtime cache must have an explicit entry bound.",
+);
+requireText(
+  serviceWorker,
+  /MAX_RUNTIME_CACHE_BYTES\s*=\s*48\s*\*\s*1024\s*\*\s*1024/,
+  "Runtime cache must have an explicit byte budget.",
+);
+requireText(
+  serviceWorker,
+  /async function trimRuntimeCache[\s\S]*?MAX_RUNTIME_CACHE_BYTES/,
+  "Runtime cache must evict entries when count or byte budget is exceeded.",
+);
 for (const href of styleLinks) {
   if (/^https?:\/\//i.test(href)) continue;
   if (!existsSync(path.join(root, href)))
     issues.push("Stylesheet link does not resolve: " + href);
   if (!cachedPaths.includes("./" + href.replace(/^\.\//, "")))
     issues.push("Stylesheet missing from service-worker shell cache: " + href);
+}
+
+requireText(
+  gameDialogCss,
+  /\.game-dialog-panel/,
+  "Expanded game dialog content must have its own stylesheet owner.",
+);
+if (/\.game-dialog-panel|\.game-pocket-detail/.test(artifactCss)) {
+  issues.push(
+    "Game dialog content belongs in css/game-dialog.css, not css/artifact.css.",
+  );
 }
 
 const viewport = blockFor(shellCss, "#viewport");
@@ -265,7 +311,7 @@ requireText(
 requireText(home, /aria-pressed=/, "Sound control has no pressed state.");
 requireText(
   home,
-  /data-home-action="temporal">CHRONOLOGY/,
+  /data-home-action="temporal">ARCHIVE TIMELINE/,
   "Chronology action is missing from archive tools.",
 );
 const collectionPosition = home.indexOf('data-home-action="collection"');
@@ -476,14 +522,33 @@ if (/new Intl\.DateTimeFormat\(undefined/.test(temporal)) {
 }
 requireText(
   temporal,
-  /new Intl\.DateTimeFormat\(\s*["']en-GB["']\s*,\s*\{\s*weekday:/,
-  "Chronology visitor-local date must use the explicit English locale.",
+  /new Intl\.DateTimeFormat\(\s*["']en-GB["']\s*,\s*\{\s*day:/,
+  "Archive date labels must use an explicit English locale.",
 );
 requireText(
   temporal,
-  /new Intl\.DateTimeFormat\(\s*["']en-GB["']\s*,\s*\{\s*hour:/,
-  "Chronology visitor-local time must use the explicit English locale.",
+  /timeZone:\s*["']UTC["']/,
+  "Full-day archive dates must be formatted without viewer-timezone shifts.",
 );
+requireText(
+  temporal,
+  /Year known \/ sequence unknown/,
+  "Year-only records must be separated from records with a month or day.",
+);
+requireText(
+  temporal,
+  /order within that year is not documented/,
+  "Chronology must disclose that year-only records have no verified internal order.",
+);
+if (
+  /temporal-gap|temporal-record-placeholder|Selected now|Local time|temporal-echo/.test(
+    temporal,
+  )
+) {
+  issues.push(
+    "Chronology must not invent empty-year cards, fake thumbnails or a pseudo-current record.",
+  );
+}
 
 const crtScaleX = Number.parseFloat(
   tokenCss.match(/--jhk-crt-scale-x:\s*([\d.]+)/)?.[1] || "NaN",
@@ -1089,14 +1154,14 @@ if (/^#screen-content\s*\{/m.test(analogCss)) {
   );
 }
 requireText(
-  machine,
+  machineLayout,
   /getPropertyValue\("--jhk-crt-scale-x"\)/,
-  "Machine hit-target calculations must read the shared horizontal CRT scale.",
+  "Machine layout hit-target calculations must read the shared horizontal CRT scale.",
 );
 requireText(
-  machine,
+  machineLayout,
   /getPropertyValue\("--jhk-crt-scale-y"\)/,
-  "Machine hit-target calculations must read the shared vertical CRT scale.",
+  "Machine layout hit-target calculations must read the shared vertical CRT scale.",
 );
 if (/2\.307479|2\.436441/.test(machine)) {
   issues.push(
@@ -1296,6 +1361,7 @@ const expectedStyleOrder = [
   "css/machine-shell.css",
   "css/machine-screen.css",
   "css/artifact.css",
+  "css/game-dialog.css",
   "css/media-record.css",
   "css/collection.css",
   "css/chronology.css",

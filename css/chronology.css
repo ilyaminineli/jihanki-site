@@ -534,3 +534,174 @@
 .temporal-echo > p {
   font-family: var(--jhk-font-body);
 }
+
+/* No image means no thumbnail placeholder. Keep title/date/category readable as an index row. */
+.temporal-record--text {
+  display: grid;
+  grid-column: 1 / -1;
+  min-height: 0;
+  border-top: 1px solid var(--jhk-line-soft);
+  border-bottom: 1px solid var(--jhk-line-soft);
+}
+.temporal-record--text .temporal-record-copy {
+  display: grid;
+  grid-template-columns: minmax(115px, 0.55fr) minmax(0, 2fr) minmax(
+      120px,
+      0.75fr
+    );
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 10px;
+}
+.temporal-year-only-note {
+  margin: 0 0 9px;
+  color: var(--jhk-text-muted);
+  font: 11px/1.55 var(--jhk-font-body);
+}
+@media (max-width: 680px) {
+  .temporal-record--text .temporal-record-copy {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 10px 8px;
+  }
+}
+
+/* The wide viewer uses its extra width for more useful cards and larger archive metadata. */
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .temporal-archive {
+  width: 100%;
+  max-width: none;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .temporal-nav
+  button {
+  min-height: 48px;
+  font-size: 14px;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .temporal-section-label,
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .temporal-locality
+  > span {
+  font-size: 12px;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .temporal-now
+  > strong {
+  font-size: clamp(34px, 3vw, 52px);
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .temporal-now
+  p,
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .temporal-purpose {
+  font-size: 16px;
+  line-height: 1.65;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .temporal-locality
+  > strong {
+  font-size: 30px;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .temporal-locality
+  > small,
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .temporal-summary,
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .temporal-timeline-heading
+  > small {
+  font-size: 12px;
+  line-height: 1.55;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .temporal-timeline-heading
+  > strong {
+  font-size: 30px;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .temporal-year-meta
+  strong {
+  font-size: 14px;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .temporal-year-meta
+  small,
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .temporal-month-header
+  small {
+  font-size: 11px;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .temporal-month-header
+  h3 {
+  font-size: 20px;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .temporal-contact-sheet {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .temporal-record-date {
+  font-size: 11px;
+  line-height: 1.5;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .temporal-record-copy
+  strong {
+  font-size: 16px;
+  line-height: 1.45;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .temporal-record-copy
+  small {
+  font-size: 11px;
+  line-height: 1.5;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .temporal-year-only-note {
+  font-size: 13px;
+}

@@ -596,12 +596,12 @@ function bindUI() {
     )
       return;
     if (
-      ["ArrowRight", "ArrowDown", "d", "s"].includes(event.key.toLowerCase())
+      ["arrowright", "arrowdown", "d", "s"].includes(event.key.toLowerCase())
     ) {
       event.preventDefault();
       cycleHotspots(1);
     } else if (
-      ["ArrowLeft", "ArrowUp", "a", "w"].includes(event.key.toLowerCase())
+      ["arrowleft", "arrowup", "a", "w"].includes(event.key.toLowerCase())
     ) {
       event.preventDefault();
       cycleHotspots(-1);

@@ -50,6 +50,7 @@ test("Cabinet Forecourt discovery logic and save flow remain covered by the lega
     assert.equal(
       ui["hotspot-layer"].querySelectorAll("button.game-hotspot").length,
       6,
+      "the inert WAIT hotspot is removed and the archive-thread entry is available",
     );
     assert.equal(
       browser.audio.startCalls,
@@ -106,21 +107,15 @@ test("Cabinet Forecourt discovery logic and save flow remain covered by the lega
     clickSpot(browser, "service-seam");
     assert.equal(ui["scene-title"].textContent, "Return Channel");
     assert.equal(browser.audio.states.at(-1), "service");
-    assert.match(ui["quest-status"].textContent, /0 of 3|1 of 3/);
+    assert.match(ui["quest-status"].textContent, /1 of 5/);
 
     clickSpot(browser, "three-cut-marks");
-    assert.match(
-      ui["interaction-message"].textContent,
-      /marks are not ready to compare yet/,
-    );
+    assert.match(ui["interaction-message"].textContent, /1 of 5/);
     assert.doesNotMatch(ui["quest-status"].textContent, /recorded/);
 
     clickSpot(browser, "relay-plate");
     clickSpot(browser, "three-cut-marks");
-    assert.match(
-      ui["interaction-message"].textContent,
-      /marks are not ready to compare yet \(2 of 3\)/,
-    );
+    assert.match(ui["interaction-message"].textContent, /2 of 5/);
 
     const beforeListening = JSON.parse(storage.getItem("jihanki.game.save.v1"));
     assert.ok(beforeListening.inspectedSpotIds.includes("relay-plate"));
@@ -128,14 +123,39 @@ test("Cabinet Forecourt discovery logic and save flow remain covered by the lega
     assert.ok(!beforeListening.heardSpotIds.includes("return-pipe"));
     assert.ok(
       !beforeListening.usedSpotIds.includes("slip-slot"),
-      "seating the slip is optional, not a quest condition",
+      "the Carbon Slip must still be seated before the marks can be compared",
     );
 
     clickSpot(browser, "return-pipe");
     assert.match(ui["interaction-message"].textContent, /three soft pulses/i);
     const afterListening = JSON.parse(storage.getItem("jihanki.game.save.v1"));
     assert.ok(afterListening.heardSpotIds.includes("return-pipe"));
+    clickSpot(browser, "three-cut-marks");
+    assert.match(ui["interaction-message"].textContent, /3 of 5/);
 
+    clickSpot(browser, "slip-slot");
+    const afterSeating = JSON.parse(storage.getItem("jihanki.game.save.v1"));
+    assert.ok(afterSeating.usedSpotIds.includes("slip-slot"));
+    assert.equal(afterSeating.flags["carbon-slip-seated"], true);
+    clickSpot(browser, "three-cut-marks");
+    assert.match(ui["interaction-message"].textContent, /4 of 5/);
+
+    clickSpot(browser, "cooling-switch");
+    const relayOn = JSON.parse(storage.getItem("jihanki.game.save.v1"));
+    assert.equal(relayOn.flags["cooling-relay-on"], true);
+    assert.match(ui["quest-status"].textContent, /5 of 5/);
+
+    // Comparison readiness is live: switching the cooling relay off invalidates it.
+    clickSpot(browser, "cooling-switch");
+    const relayOff = JSON.parse(storage.getItem("jihanki.game.save.v1"));
+    assert.equal(relayOff.flags["cooling-relay-on"], false);
+    clickSpot(browser, "three-cut-marks");
+    assert.match(ui["interaction-message"].textContent, /4 of 5/);
+    assert.doesNotMatch(ui["quest-status"].textContent, /recorded/);
+
+    clickSpot(browser, "cooling-switch");
+    const relayRestored = JSON.parse(storage.getItem("jihanki.game.save.v1"));
+    assert.equal(relayRestored.flags["cooling-relay-on"], true);
     clickSpot(browser, "three-cut-marks");
     assert.match(ui["quest-status"].textContent, /recorded/);
     assert.equal(ui["inventory-count"].textContent, "2");
@@ -237,7 +257,6 @@ test("Cabinet Forecourt discovery logic and save flow remain covered by the lega
   }
 });
 
-
 test("the retired standalone URL redirects to the single canonical cabinet interface", async () => {
   const [gameHtml, archiveHtml] = await Promise.all([
     readFile(new URL("../game.html", import.meta.url), "utf8"),
@@ -245,18 +264,23 @@ test("the retired standalone URL redirects to the single canonical cabinet inter
   ]);
 
   assert.match(gameHtml, /<meta name="robots" content="noindex, nofollow"/);
-  assert.match(gameHtml, /<meta http-equiv="refresh" content="0; url=\.\/index\.html"/);
+  assert.match(
+    gameHtml,
+    /<meta http-equiv="refresh" content="0; url=\.\/index\.html"/,
+  );
   assert.match(gameHtml, /window\.location\.replace\("\.\/index\.html"\)/);
   assert.match(archiveHtml, /id="game-action-buttons"/);
   assert.match(archiveHtml, /type="module" src="js\/game\/cabinet-host\.mjs"/);
 });
 
-test("ArrowLeft and ArrowRight cycle focus between visible hotspots", { todo: "Keyboard arrow navigation remains a tracked Web Developer defect pending host-renderer integration." }, async () => {
+test("ArrowLeft and ArrowRight cycle focus between visible hotspots", async () => {
   const browser = createFakeGameBrowser({ world, archive });
   try {
     await browser.loadApp();
     browser.elements["begin-game"].click();
-    const hotspots = browser.elements["hotspot-layer"].querySelectorAll("button.game-hotspot");
+    const hotspots = browser.elements["hotspot-layer"].querySelectorAll(
+      "button.game-hotspot",
+    );
     hotspots[0].focus();
     browser.document.dispatch("keydown", { key: "ArrowRight" });
     assert.equal(browser.document.activeElement, hotspots[1]);
@@ -265,13 +289,32 @@ test("ArrowLeft and ArrowRight cycle focus between visible hotspots", { todo: "K
   }
 });
 
-test("the agreed JIHANKI_GAME_ENGINE factory API is exposed to the renderer", { todo: "The current renderer imports pure functions directly; the shared factory API remains a separately tracked architecture task." }, async () => {
-  const browser = createFakeGameBrowser({ world, archive });
-  try {
-    await browser.loadApp();
-    assert.equal(typeof browser.window.JIHANKI_GAME_ENGINE?.create, "function");
-  } finally {
-    browser.cleanup();
-  }
-});
+test("the canonical cabinet host creates its engine through the exported factory API", async () => {
+  const [archiveHtml, engineSource, hostSource] = await Promise.all([
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+    readFile(new URL("../js/game-engine.js", import.meta.url), "utf8"),
+    readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8"),
+  ]);
 
+  const engineScript = archiveHtml.indexOf(
+    '<script src="js/game-engine.js"></script>',
+  );
+  const hostModule = archiveHtml.indexOf(
+    '<script type="module" src="js/game/cabinet-host.mjs"></script>',
+  );
+  assert.ok(engineScript >= 0, "canonical cabinet must load the game engine");
+  assert.ok(
+    hostModule > engineScript,
+    "cabinet host module must load after the engine factory",
+  );
+  assert.match(
+    engineSource,
+    /root\.JIHANKI_GAME_ENGINE\s*=\s*Object\.freeze\(\{\s*API_VERSION:\s*1,\s*create,\s*validateDefinition,/s,
+    "the public engine global must expose API_VERSION 1 and create()",
+  );
+  assert.match(
+    hostSource,
+    /engine\s*=\s*window\.JIHANKI_GAME_ENGINE\.create\(\{\s*world,\s*objects:\s*world\.objects,\s*quests:\s*world\.quests,/s,
+    "the active CRT host must instantiate its world through the public factory",
+  );
+});

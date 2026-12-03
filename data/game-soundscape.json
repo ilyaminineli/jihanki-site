@@ -420,7 +420,7 @@
     "actualLimitations": [
       "The current host subscription renders from snapshots and does not route event payloads to audio. The cue map names the corresponding Systems event types (machine-operated and object-collected), while the live Web host emits the one-shot directly after the accepted action result.",
       "The declarative soundscape JSON is not imported by the runtime; direct calls to the shared JIHANKI_AUDIO API remain the runtime source of truth.",
-      "Real-browser playback, audible mix balance and mute-tail behaviour remain unverified."
+      "Real-browser playback, audible mix balance, stop latency and browser/device mute-preference persistence remain unverified. Active one-shot cancellation and queued eventSequence invalidation on mute are implemented and covered by automated QA."
     ],
     "legacySeparatePage": {
       "page": "game.html",
@@ -468,7 +468,7 @@
     "noHoverOnlyFeedback": true,
     "silentFallback": "Missing, blocked or muted audio does not block any game action or progression.",
     "soundNotRequiredForComprehension": true,
-    "currentMuteLimitation": "The shared toggleMute() preference mutes the ambient loop and prevents new sfx(), eventCue() and eventSequence() audio instances from being created. The current runtime does not retain handles to already-playing one-shot Audio objects, so an active clip may continue until its ended or error event. eventSequence() checks muted before starting each item: if mute is still active when the current clip ends, the remaining queue is suppressed; if sound is re-enabled before the current clip ends, the sequence may continue. This is source-observed behaviour, not an audible-device measurement."
+    "currentMuteLimitation": "The shared toggleMute() preference is owned by the original js/audio.js / JIHANKI_AUDIO subsystem. When mute changes from off to on, toggleMute() increments the event-sequence generation, pauses and rewinds active one-shot Audio instances, and invalidates the remainder of any in-progress eventSequence(). Re-enabling sound does not resume a sequence cancelled by mute. QA tests verify this source-level behaviour; real-browser playback, audible stop latency and physical-device mute persistence still require audition."
   },
   "architectureStatus": "original-cabinet-crt-host-integrated-real-browser-audio-verification-pending",
   "cabinetHostProfiles": {

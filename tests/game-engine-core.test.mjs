@@ -150,6 +150,21 @@ function definition() {
   };
 }
 
+test("the active engine rejects the removed WAIT action", async () => {
+  const api = await loadApi();
+  const config = definition();
+  config.world.scenes[0].hotspots.push({
+    id: "forecourt-wait",
+    actionId: "forecourt-wait",
+    action: "wait",
+    label: "Wait a moment",
+  });
+  assert.throws(
+    () => api.create(config),
+    /world\.scenes\[0\]\.hotspots\[4\]\.action is unsupported/,
+  );
+});
+
 test("Systems-owned JSON schemas are valid and version the data contracts", async () => {
   const world = JSON.parse(
     await readFile(
@@ -194,19 +209,117 @@ test("the engine accepts the current composite Cabinet Forecourt data without ed
   engine.enterScene("machine-interior");
   engine.inspect("relay-plate");
   engine.performAction("return-pipe");
+  assert.equal(engine.useObject("obj-carbon-slip", "slip-slot").accepted, true);
+  assert.equal(engine.performAction("cooling-switch").accepted, true);
   assert.equal(
     engine.getSnapshot().questProgress["quest-three-marks"].status,
     "ready",
   );
-  engine.performAction("three-cut-marks");
+  const wrong = engine.performAction("three-cut-marks");
+  assert.equal(wrong.accepted, true);
+  assert.equal(wrong.result.comparison, "misaligned");
+  assert.match(wrong.result.response, /blurred band/i);
   assert.equal(
-    engine.getSnapshot().questProgress["quest-three-marks"].status,
+    wrong.snapshot.questProgress["quest-three-marks"].status,
+    "ready",
+  );
+  assert.ok(!wrong.snapshot.inventoryObjectIds.includes("obj-return-rubbing"));
+  assert.equal(engine.performAction("pulse-cycle-selector").accepted, true);
+  assert.equal(engine.getSnapshot().flags["three-pulse-cycle-selected"], true);
+  const correct = engine.performAction("three-cut-marks");
+  assert.equal(correct.accepted, true);
+  assert.equal(correct.result.questId, "quest-three-marks");
+  assert.equal(
+    correct.snapshot.questProgress["quest-three-marks"].status,
     "complete",
   );
   assert.ok(
     engine.getSnapshot().inventoryObjectIds.includes("obj-return-rubbing"),
   );
   assert.deepEqual(world.scenes[0].spots[0].id, "cabinet-face");
+});
+
+test("Three Marks distinguishes incomplete, misaligned and correct states and preserves both mechanism controls through save import", async () => {
+  const api = await loadApi();
+  const world = JSON.parse(
+    await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
+  );
+  const engine = api.create({ world });
+  assert.equal(engine.collect("obj-carbon-slip").accepted, true);
+  assert.equal(engine.enterScene("machine-interior").accepted, true);
+
+  const incomplete = engine.performAction("three-cut-marks");
+  assert.equal(incomplete.accepted, false);
+  assert.equal(incomplete.reason, "quest-conditions-not-met");
+
+  assert.equal(engine.inspect("relay-plate").accepted, true);
+  assert.equal(engine.performAction("return-pipe").accepted, true);
+  assert.equal(engine.useObject("obj-carbon-slip", "slip-slot").accepted, true);
+  assert.equal(engine.performAction("cooling-switch").accepted, true);
+
+  const readyWrong = engine.performAction("three-cut-marks");
+  assert.equal(readyWrong.accepted, true);
+  assert.equal(readyWrong.result.comparison, "misaligned");
+  assert.equal(
+    readyWrong.snapshot.questProgress["quest-three-marks"].status,
+    "ready",
+  );
+  assert.ok(
+    !readyWrong.snapshot.inventoryObjectIds.includes("obj-return-rubbing"),
+  );
+
+  // Prove the cycle choice is reversible before a successful comparison.
+  assert.equal(engine.performAction("pulse-cycle-selector").accepted, true);
+  assert.equal(engine.getSnapshot().flags["three-pulse-cycle-selected"], true);
+  assert.equal(engine.performAction("pulse-cycle-selector").accepted, true);
+  assert.notEqual(
+    engine.getSnapshot().flags["three-pulse-cycle-selected"],
+    true,
+  );
+  const reversibleWrong = engine.performAction("three-cut-marks");
+  assert.equal(reversibleWrong.accepted, true);
+  assert.equal(reversibleWrong.result.comparison, "misaligned");
+
+  const steadySave = engine.exportSave();
+  const restoredSteady = api.create({ world });
+  const importedSteady = restoredSteady.importSave(steadySave);
+  assert.equal(importedSteady.accepted, true);
+  assert.equal(importedSteady.snapshot.flags["cooling-relay-on"], true);
+  assert.notEqual(
+    importedSteady.snapshot.flags["three-pulse-cycle-selected"],
+    true,
+  );
+  assert.equal(
+    restoredSteady.performAction("three-cut-marks").result.comparison,
+    "misaligned",
+  );
+
+  assert.equal(
+    restoredSteady.performAction("pulse-cycle-selector").accepted,
+    true,
+  );
+  const cycleSave = restoredSteady.exportSave();
+  const restoredCycle = api.create({ world });
+  const importedCycle = restoredCycle.importSave(cycleSave);
+  assert.equal(importedCycle.accepted, true);
+  assert.equal(
+    importedCycle.snapshot.flags["three-pulse-cycle-selected"],
+    true,
+  );
+
+  const complete = restoredCycle.performAction("three-cut-marks");
+  assert.equal(complete.accepted, true);
+  assert.equal(
+    complete.snapshot.questProgress["quest-three-marks"].status,
+    "complete",
+  );
+  assert.ok(
+    complete.snapshot.inventoryObjectIds.includes("obj-return-rubbing"),
+  );
+  assert.equal(
+    restoredCycle.performAction("three-cut-marks").result.alreadyCompleted,
+    true,
+  );
 });
 
 test("the public API is exposed and creates an isolated initial state", async () => {
@@ -436,6 +549,14 @@ test("invalid content and unknown condition references are rejected before engin
   const invalidCondition = definition();
   invalidCondition.quests[0].stages[0].conditions[0].objectId = "missing";
   assert.throws(() => api.create(invalidCondition), /unknown object/);
+  const invalidSolution = definition();
+  invalidSolution.quests[0].solutionConditions = [
+    { type: "unsupported-solution" },
+  ];
+  assert.throws(
+    () => api.create(invalidSolution),
+    /solutionConditions.*unsupported/,
+  );
 });
 
 test("a malformed save state is never accepted by the runtime validator", async () => {
