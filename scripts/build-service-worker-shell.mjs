@@ -72,12 +72,25 @@ const versionMatch = current.match(
   /self\.JIHANKI_SHELL_VERSION\s*=\s*["']([^"']+)["']/,
 );
 let urls = [];
-if (match) {
+let manifestError = null;
+if (!match) {
+  manifestError = new Error("JIHANKI_SHELL array assignment was not found.");
+} else {
   try {
-    urls = JSON.parse(match[1]);
-  } catch (_) {}
+    // A JavaScript array may legally include a trailing comma. Accept that
+    // syntax while keeping the manifest data non-executable and JSON-parsed.
+    const parsed = JSON.parse(match[1].replace(/,\s*\]/g, "]"));
+    if (!Array.isArray(parsed) || parsed.some((value) => typeof value !== "string")) {
+      throw new TypeError("JIHANKI_SHELL must be an array of strings.");
+    }
+    urls = parsed;
+  } catch (error) {
+    manifestError = error;
+  }
 }
-const missing = [...required].filter((p) => !urls.includes(p));
+const missing = manifestError
+  ? []
+  : [...required].filter((p) => !urls.includes(p));
 const fnv = (list) => {
   let h = 2166136261;
   const input = JSON.stringify(list);
@@ -115,10 +128,12 @@ const expectedVersion = await versionFor(expectedUrls);
 const stale =
   JSON.stringify(urls) !== JSON.stringify(expectedUrls) ||
   versionMatch?.[1] !== expectedVersion;
-for (const p of urls) {
-  if (p === "./") continue;
-  if (!existsSync(path.join(root, p.slice(2))))
-    throw new Error("Shell manifest points to missing file: " + p);
+if (!manifestError) {
+  for (const p of urls) {
+    if (p === "./") continue;
+    if (!existsSync(path.join(root, p.slice(2))))
+      throw new Error("Shell manifest points to missing file: " + p);
+  }
 }
 if (process.argv.includes("--write")) {
   const sorted = expectedUrls;
@@ -132,11 +147,15 @@ if (process.argv.includes("--write")) {
     ");\n";
   await writeFile(output, outputText);
   console.log("Wrote sw-shell.js (" + sorted.length + " dependencies).");
-} else if (missing.length || stale || !versionMatch || !match) {
+} else if (manifestError || missing.length || stale || !versionMatch || !match) {
   console.error(
     "Offline shell manifest is incomplete or stale. Run node scripts/build-service-worker-shell.mjs --write",
   );
-  for (const p of missing) console.error(" - missing: " + p);
+  if (manifestError) {
+    console.error(" - Invalid JIHANKI_SHELL manifest: " + manifestError.message);
+  } else {
+    for (const p of missing) console.error(" - missing: " + p);
+  }
   process.exit(1);
 } else {
   console.log(
