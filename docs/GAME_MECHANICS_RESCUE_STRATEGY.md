@@ -10,6 +10,14 @@
 
 ---
 
+## Post-audit implementation update — 3 December 2026
+
+This document is a historical design audit of source snapshot 1551c612be32327cabba9b2bd7f425d32442f9a6 (2 December 2026). Its statements that the game contained only two fictional scenes, used photo-02 as its sole archive anchor, and lacked a playable archive-led relationship thread describe that audited snapshot; they are not current branch status.
+
+Since that audit, the live branch has added Memory Weave inside the existing CRT, with five canonical Uno-Misaki records, two authored and truth-layered connections, endpoint-view gating, idempotent confirmation, and source-linked game Field Notebook persistence. Three Marks has also been revised into a causal fictional mechanism. Exact-head CI/browser evidence is recorded in docs/ARCHIVE_DRIVEN_GAMEPLAY_EXECUTION_PLAN.md.
+
+The audit's structural caution remains relevant: a working source graph is not proof of compelling play. The current problem is now whether a first-time visitor discovers and understands the existing mechanism and archive thread, interprets the truth layers correctly, and wants to revisit the resulting Notebook discovery. The recommended next step is uncoached player evaluation and targeted correction, not immediate expansion into another trace or more scenes.
+
 ## 1. Executive verdict
 
 ### The blunt assessment

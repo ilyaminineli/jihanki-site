@@ -4,6 +4,8 @@
 **Status:** Design contract refreshed against current `game-design` source; remaining owner UI corrections and real-browser acceptance are explicitly outstanding  
 **Branch:** `game-design`
 
+**Current integration snapshot — 3 December 2026:** This design contract remains focused on Cabinet Forecourt and its fictional Three Marks mechanism, but the current world also contains the separate Memory Weave archive investigation. The current playable world therefore has three in-CRT scenes: cabinet-forecourt, machine-interior / Return Channel, and memory-weave. See the current archive integration appendix at the end of this document and the Archive-Driven Gameplay Execution Plan for the verified source and save contract. The Forecourt's photo-02 anchor does not imply that it is the only canonical record used by the game as a whole.
+
 ## 1. Binding design decision
 
 **JIHANKI itself is the game. The original vending machine is the world and the only player-facing host.**
@@ -457,7 +459,7 @@ The active authored payload is the consolidated `data/game/world.json`. The live
 - Two fictional CRT scene states: `cabinet-forecourt` (six hotspots) and `machine-interior` / Return Channel (seven hotspots).
 - Two fictional game-local objects: `obj-carbon-slip` and `obj-return-rubbing`; both have empty canonical source-record ID lists.
 - One optional/discoverable fictional quest: `quest-three-marks`, completed by collecting Carbon Slip, inspecting `relay-plate` and selecting LISTEN at `return-pipe`. The `sound-heard` condition records the accepted interaction, not proof of audible playback; the written pulse response preserves clue accessibility.
-- The only canonical record in the world payload is `photo-02`, “A single machine under shelter”. It remains a documentary anchor, not evidence for the fictional internal machine mechanism.
+- In the Forecourt scene, `photo-02` (“A single machine under shelter”) remains the documentary entry anchor. The full game world also registers the five canonical Uno-Misaki records used by Memory Weave: `photo-251`, `photo-206`, `daily-2026-07-25`, `sound-12` and `tunnel`. None of those records is evidence for the fictional Three Marks mechanism.
 - The live host's `GAME_ACTIONS_BY_SCENE` mapping in `js/game/cabinet-host.mjs` matches the design and owner playtest guide: eight Forecourt actions and eight Return Channel actions, with Pocket and Notebook available in both scenes. Stable hotspot, object and quest IDs remain unchanged.
 
 No scene, object, quest, archive record, world-data or runtime change was needed in this Game Designer continuation. The feature freeze remains in force.
@@ -556,3 +558,23 @@ The selector and cooling state are separate saved flags. A wrong comparison does
 ### Action-bank dependency adjustment
 
 The Return Channel's button_6 is CYCLE, replacing the earlier inert control mapping so the new mechanism can be operated through the existing physical game-action bank. Button_5 is scene-specific: THREADS opens the Uno-Misaki archive relationship table in Forecourt, while COMPARE invokes the Three Marks comparison in Return Channel. Both actions remain available only in the scene where they have an authored destination. The active world, schema and engine no longer expose WAIT. All eight original archive selectors and the measured round-control geometry remain unchanged. Automated control-state and browser checks cover this mapping; physical-device ergonomics and assistive-technology acceptance remain open.
+
+## Current archive integration appendix — Memory Weave (3 December 2026)
+
+The active world now contains the separate `memory-weave` scene inside the existing CRT. It is entered from Cabinet Forecourt through the THREADS action. This scene is not a new browser page, cabinet panel, physical-control bank, or replacement for Forecourt / Return Channel.
+
+It references five canonical records through stable IDs:
+- `photo-251` — Uno-Misaki Tunnel portal photograph;
+- `photo-206` — illuminated tunnel interior photograph;
+- `daily-2026-07-25` — dated field diary;
+- `sound-12` — bicycle-bell recording;
+- `tunnel` — audiovisual work.
+
+Two authored connections are available after the player has opened every endpoint:
+
+1. `uno-misaki-two-views` — documentary connection between `photo-251` and `photo-206`, establishing two views of the same named tunnel during the same visit. It does not establish capture order or an exact route.
+2. `uno-misaki-field-to-work` — interpretive connection between `daily-2026-07-25`, `sound-12` and `tunnel`. It connects a dated visit, a specific bicycle-bell recording and a later audiovisual work; it does not prove the bell is audible in the finished video.
+
+The active engine gates connection confirmation on viewed canonical endpoints, makes repeat confirmation idempotent, persists the confirmed ID, and creates a game Field Notebook entry with sourceRecordIds and the connection's truth layer. This is game-local visitor state. It does not alter the canonical archive, archive Collection, credits, stock, or transaction receipts.
+
+This implementation is now the baseline for design review. The remaining acceptance is whether a first-time visitor can discover the THREADS route, understand why each source is required, explain the documentary/interpretive distinction and its caveats, and revisit the resulting Notebook entry. Do not design another archive thread until this has been tested.

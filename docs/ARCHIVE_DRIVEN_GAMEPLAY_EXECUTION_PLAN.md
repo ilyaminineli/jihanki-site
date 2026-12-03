@@ -32,7 +32,7 @@ At 3bf9d7203d68b009e094d5cab5f69e799808533d, the active source contains:
 | --- | --- | --- |
 | Player-facing host | Existing JIHANKI cabinet in index.html; game renders inside the original CRT. The existing machine-owned artifact window is the expanded reading surface. | No standalone game page or replacement shell is approved. |
 | World scenes | cabinet-forecourt, machine-interior (Return Channel), and memory-weave. | Three authored in-CRT scene states, not separate applications. |
-| Fictional mechanism | quest-three-marks, Carbon Slip, Return-Channel Rubbing, cooling/power state, and STEADY / THREE-REST cycle selection. | Fictional game rules and objects; not canonical archive claims. |
+| Fictional mechanism | quest-three-marks, Carbon Slip, Return-Channel Rubbing, cooling/power state, and STEADY / THREE / REST cycle selection. | Fictional game rules and objects; not canonical archive claims. |
 | Archive substrate | memory-weave references photo-251, photo-206, daily-2026-07-25, sound-12, and tunnel. | The scene opens canonical records through the existing archive viewer; it does not duplicate their media or source text. |
 | Curated relationships | uno-misaki-two-views (documentary) and uno-misaki-field-to-work (interpretive). | Each connection names its endpoints, relation, discovery text, truth layer, and explicit limit. |
 | Evidence gating | Every endpoint record must be viewed before its authored connection can be confirmed. | Engine action connectArchiveRecords rejects incomplete evidence with connection-evidence-not-reviewed. |
