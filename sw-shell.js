@@ -61,7 +61,7 @@ self.JIHANKI_SHELL = Object.freeze([
   "./js/soundscape.js",
   "./js/temporal.js",
   "./js/video.js",
-  "./media/photo/photos_from_japan/taki_photos (24).png",
+  "./media/photo/photos_from_japan/9.8.26.20.29.png",
   "./media/sound/jihanki-sfx/additional/coin_drop.opus",
   "./media/sound/jihanki-sfx/additional/obtain_ticket.opus",
   "./media/sound/jihanki-sfx/additional/pickup_close.opus",

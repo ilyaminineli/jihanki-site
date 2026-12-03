@@ -33,7 +33,7 @@ test("the Satyam 1 trace uses existing, source-backed archive records and media"
   assert.equal(earlier.type, "image");
   assert.equal(
     earlier.file,
-    "media/photo/photos_from_japan/taki_photos (47).png",
+    "media/photo/photos_from_japan/3.8.26.12.19-2.png",
   );
   assert.match(earlier.description, /earlier ridge\/lookout photograph/i);
 

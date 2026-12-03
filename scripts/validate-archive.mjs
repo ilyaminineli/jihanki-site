@@ -263,7 +263,7 @@ try {
     if (!record) continue;
     if (
       !record.file?.endsWith(
-        id === "photo-179" ? "addition_4 (7).jpg" : "addition_4 (8).jpg",
+        id === "photo-179" ? "2.8.26.16.38.jpg" : "addition_4 (8).jpg",
       )
     ) {
       report(

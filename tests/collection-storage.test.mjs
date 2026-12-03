@@ -12,7 +12,7 @@ const archiveRecord = {
   type: "image",
   category: "photo",
   author: "taki",
-  file: "media/photo/photos_from_japan/taki_photos (47).png",
+  file: "media/photo/photos_from_japan/3.8.26.12.19-2.png",
   metadata: { locations: ["Satyam 1"], related: ["photo-173"] },
 };
 

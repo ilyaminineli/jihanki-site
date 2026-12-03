@@ -16,7 +16,7 @@ const core = [
   "data/game/world.json",
   "data/game/schemas.json",
   "assets/maps/japan-prefectures.svg",
-  "media/photo/photos_from_japan/taki_photos (24).png",
+  "media/photo/photos_from_japan/9.8.26.20.29.png",
 ];
 function localUrl(value, base) {
   const v = String(value || "")
