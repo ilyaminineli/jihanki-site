@@ -352,6 +352,10 @@ test("the active cabinet host exposes visitor impressions through the physical b
     });
     assert.match(screen.innerHTML, /MEMORY WEAVE/i);
     assert.equal(bank.buttons[7].disabled, false);
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[7] }),
+    });
+    assert.match(screen.innerHTML, /CABINET FORECOURT/i);
     for (const button of bank.buttons) {
       assert.match(
         button.label.innerHTML,
