@@ -238,6 +238,9 @@ Confirm the target ref is game-design before every write. Check for newer commit
 
 ## Task 6: Conduct the existing-game uncoached evaluation (Milestone B1)
 
+**Execution status — 4 December 2026:** B1 is now the active next milestone. The current moderator protocol and QA playtest guide have been reviewed. The exact `game-design` branch head `4131d7e1da1f936b299866d6379d327e9de6f1dd` passes QA baseline run 47220743954 and Archive/Browser run 47220743932; the application/source candidate is 4a6ec9dcd1dc67728358e1988a24e72567d36967. This confirms the technical baseline only. No unfamiliar participant or owner-led session environment is available in this execution context, so no session was conducted. B1 remains blocked at the human-session dependency: owner/moderator must provide an unfamiliar participant, device/browser/input context, clean game-save context and consent. Do not create or describe participant findings, quotations, recording, or an evaluation report until a real session occurs. All Task 6 steps below remain unchecked.
+
+
 **Files:**
 - Use: docs/design/INVESTIGATION_COMPREHENSION_PLAYTEST.md
 - Use: docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md
