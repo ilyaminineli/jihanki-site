@@ -1,3 +1,79 @@
+## Latest continuation — uncoached investigation playtest prepared (3 December 2026)
+
+**Role:** Game Designer only. This continuation advances the registered Game Designer task **JH-DES-001** and its feature scope **JH-FTR-020 (Memory Weave), JH-FTR-021 (evidence-gated archive connections), and JH-FTR-022 (source-linked Field Notebook discoveries)**. It does not implement runtime changes or claim that a participant playtest has happened.
+
+### 1. Live repository and branch reconstruction
+
+- **Repository:** ilyaminineli/jihanki-site.
+- **Locked remote write branch:** game-design only.
+- **Starting shared HEAD for this continuation:** b16a75a3040b8f352b3354b2f06b3a435741d2d8.
+- **Current shared HEAD before this handoff refresh:** 55c9727c3a8a87ff8922faa0e3273eca0f76ce2d.
+- **Game Designer design-document commit:** 1cc710bb4cf03122313ecd2b4bd942fb41c93b21 — added docs/design/INVESTIGATION_COMPREHENSION_PLAYTEST.md.
+- Intervening shared commits were preserved: Sound-owned docs/handoff commits 3c1dac966ec41d71ca3a4fdb9790eb2f4bb4c3a1 and b16a75a3040b8f352b3354b2f06b3a435741d2d8; then Systems commit 55c9727c3a8a87ff8922faa0e3273eca0f76ce2d. The Systems commit modifies js/game-state.js, tests/game-engine-core.test.mjs and docs/implementation/JIHANKI_GAME_ENGINE_INTEGRATION.md; none is Game Designer-owned, and all were preserved.
+- Current source blob SHAs at HEAD 55c9727: data/game/world.json — 33f5cce100c68855f440498e1777a09f42d682d1; js/game/cabinet-host.mjs — f2ad597d515d3a676ac1b6faec9db4f715b7aaea; js/game-engine.js — 4893c8f5daf9cd45bf9202fd7ff6d0b8603e693c; js/game-state.js — 6f9389dc015e81b82ce279131b269a545461962a.
+- These source blobs differ from the earlier 3bf9d7203d68b009e094d5cab5f69e799808533d snapshot hashes. The live branch files were inspected directly; the earlier snapshot's test claims are not relabelled as tests of these current blobs.
+- **Local checkout:** unavailable. Inspection and writes used the remote GitHub repository API with an explicit game-design target. No local git status, clean-working-tree statement or local test execution is claimed.
+- **PR/release:** no PR was created or merged and no deployment/release action was taken in this continuation.
+
+### 2. Task, feature and owner-correction research
+
+Re-read docs/README.md, docs/agents/WORK_BOARD.md, docs/agents/FEATURE_REGISTRY.md, docs/implementation/owner-correction-briefs/README.md, the full relevant JH-UI-001 brief, the current Game Designer handoff, and the QA, Systems, Web and Sound handoffs. Reviewed the current art-game bible, artistic direction, machine-world model, machine integration contract, development milestones, terminology, liminal reference study, mechanic-design template, Archive-Driven Gameplay Vision and Execution Plan, Figma concept notes, Game Designer specification/review, QA playtest guide/report, active world data, cabinet host and engine connection/Notebook code.
+
+- **Task:** JH-DES-001 remains the existing Game Designer task and is still listed as in-review on the shared Work Board. No separate docs/agents/tasks directory or standalone task-brief file exists on the live branch; scope is taken from the registered board item, the delegation guide's Game Designer work package, and the project-owner prompt.
+- **Features:** JH-FTR-020/021/022 are already implemented in the current world/engine/host source. Player comprehension and the useful revisiting of a Notebook discovery remain experience-acceptance questions, not accepted outcomes.
+- **Related owner-correction brief:** JH-UI-001, including C1–C5, was reviewed. Its current ledger remains C1–C4 IN_PROGRESS and C5 BLOCKED. These are principally Web/QA/Systems integration corrections; this Game Designer continuation made no UI correction and changed no ledger status.
+- **Separate owner dependency:** JH-OWN-001 remains unresolved; JH-DES-002 stays BLOCKED. Field Impression is not a required task in either investigation and must not be made compulsory.
+- Shared Work Board, Feature Registry, correction index, QA guide/report and other agents' handoffs were not edited.
+
+### 3. Game Designer work completed
+
+Created **docs/design/INVESTIGATION_COMPREHENSION_PLAYTEST.md** in commit **1cc710bb4cf03122313ecd2b4bd942fb41c93b21**.
+
+The document is a moderator-only companion protocol for an uncoached evaluation of both existing investigations. It:
+
+- uses the ordinary JIHANKI home and current in-cabinet route; it does not introduce a new player-facing surface;
+- checks the Three Marks player's reasoning about the marks/cuts/pulse-pause clue, independent relay power/vibration and cycle rhythm, and recoverable wrong-result feedback without disclosing the solution;
+- tests natural discovery of THREADS and Memory Weave, source inspection, endpoint-view gating and the participant's explanation of each existing relationship;
+- preserves the documentary two-view caveat (no capture order or exact route) and interpretive field-to-work caveat (no claim that the bicycle bell is audible in the finished video);
+- tests what the game Field Notebook visibly preserves and whether the participant can revisit relevant evidence, without promising a source-link list or endpoint-reopen buttons that are not currently shown;
+- separates unprompted discoveries from later moderator-assisted diagnostic walkthroughs and includes observation/comprehension/friction records.
+
+The document supplements the QA-owned docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md. It does not replace QA's technical setup, save-safety, device/accessibility, audio or archive regression work. The new document is **not player-facing** and adds no control, DOM ID, selector, runtime API or visitor route.
+
+### 4. Current implementation findings relevant to the next design decision
+
+- The live world data contains three in-CRT scenes: Cabinet Forecourt, Return Channel and Memory Weave; the five Uno-Misaki records and both authored connections are present.
+- The current engine gates each connection on every endpoint being viewed, stores the confirmed connection ID, creates a game-local connection-discovery Notebook entry with its endpoint IDs, and is idempotent on repeat confirmation.
+- The current Memory Weave state table shows per-connection progress (READ x/y SOURCES), READY TO CONNECT, or CONNECTED / NOTE PRESERVED. A source being marked viewed must not be treated as proof that the player read or understood it.
+- The current Systems commit adds validation of Notebook sourceRecordIds against canonical archive IDs and confirmed connections against known connections and viewed endpoints. This strengthens save provenance validation; Systems owns the implementation and its tests.
+- **Notebook presentation limitation to test:** the current cabinet host's Notebook renderer visibly outputs the truth-layer label, entry kind and text; it does not render the stored source IDs or endpoint-reopen links in that entry itself. This is not changed here. The protocol asks whether players can return through existing Memory Weave/archive navigation and records where that path breaks down.
+- Three Marks remains an authored fictional mechanism. Relay state is power/vibration; CYCLE is rhythm. STEADY produces a reversible blurred band; THREE / REST produces three impressions and a release gap. Written/visual clues are authoritative; audible playback is optional.
+- No source record, provenance assertion, truth layer, connection relationship, caveat, scene, quest, object or world-data field was changed.
+
+### 5. CI and verification boundary
+
+Remote GitHub Actions were inspected; no local tests were run.
+
+- On the prior shared HEAD 99e8e63d39f69bacb3163cfcf468314e62b6b332, QA baseline #474 (run 47031691852) failed at tests/cabinet-layout-reference.test.mjs:54:1. The assertion requires a single-line regex for setAttribute("aria-pressed", String(activeCategory === category)), while the current machine code formats the equivalent call over multiple lines. The archive workflow #1765 (run 47031691754) failed on the same assertion in its archive/reference job; its desktop/mobile Chromium job passed.
+- For the Game Designer documentation commit 1cc710bb4cf03122313ecd2b4bd942fb41c93b21, QA baseline #477 (run 47119063692) again failed at the same test and regex. Archive workflow #1768 (run 47119063543) had its archive/reference job fail at the same assertion; its desktop/mobile Chromium job 144297870623 was still in progress at the last check.
+- After the intervening Systems commit, QA baseline #478 (run 47119318281) again failed in the same test. Archive workflow #1769 (run 47119318476) had its archive/reference job fail on the same assertion; its desktop/mobile Chromium job 144298759986 was still in progress at the last check.
+- The failure appears to be a source-format-sensitive QA matcher issue rather than evidence that the category state is wrong: the live machine source contains the equivalent multiline setAttribute call. QA owns the matcher and Web owns machine runtime; do not change either from this Game Designer task.
+- The protocol itself has been reviewed against the current source and documents, but no dedicated Markdown lint was run. CI checks were still running at the last check.
+- No unfamiliar-player session, physical handset, screen-reader session, audible-playback audition, or owner acceptance was performed. The protocol is PREPARED, not PLAYTESTED or ACCEPTED.
+
+### 6. Task state, dependencies and next action
+
+- **Current milestone:** AD4 — integrated first-time-player evaluation is NOT STARTED until a real uncoached session occurs. AD5 — consequence, persistence and revisiting is PARTIALLY IMPLEMENTED and needs experience review.
+- **Next Game Designer action:** use the new moderator protocol with an unfamiliar participant; record the exact branch HEAD, browser/device, timings, unprompted actions, verbatim interpretations, confidence and observed friction. Do not tell participants the answer or reveal the moderator key.
+- If the participant does not discover THREADS or the Notebook naturally, record non-discovery; a later guided walkthrough is diagnostic evidence only, not proof of discoverability.
+- After observations, propose the smallest correction supported by repeated or clearly reproducible evidence. Route Notebook rendering/reopen-link changes to Web/Systems ownership; route independent test assertions and browser regressions to QA; ask the Integration Coordinator to reconcile shared task/feature tracking.
+- Do not add another archive thread, room, quest, free-form graph builder, collectible category or sound-led puzzle before the current investigations pass the comprehension gate.
+- Do not redo the existing archive connection engine or Three Marks implementation.
+
+**Continuation:** Game Designer handoff refreshed in this commit sequence. The persistent handoff remains this file; earlier historical entries below are retained rather than overwritten.
+
+---
+
 ## Current implementation reconciliation — 3 December 2026
 
 > This snapshot supersedes older handoff passages below wherever they say only two CRT scenes exist, photo-02 is the only archive anchor, or the first archive-led connection thread remains unimplemented.
