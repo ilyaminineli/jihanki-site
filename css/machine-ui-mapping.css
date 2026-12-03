@@ -316,6 +316,7 @@
     calc(52px / var(--jhk-crt-scale-y))
     calc(32px / var(--jhk-crt-scale-y));
   gap: 0;
+  row-gap: calc(8px / var(--jhk-crt-scale-y));
   box-sizing: border-box;
   width: 100%;
   height: 100%;
