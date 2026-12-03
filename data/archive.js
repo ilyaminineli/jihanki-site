@@ -160,7 +160,7 @@ const ARCHIVE = {
       title: "The vending machine glow",
       description:
         "A row of illuminated machines interrupts the surrounding darkness. Julia remembers the Japanese vending machines as small refuges on the road, whether in a dark forest or under the blazing sun. Stopping at one for water became a kind of save point: if something happened, the last machine where they had stopped was the imagined respawn point.",
-      date: "2026",
+      date: "2026-07-29T22:26",
       type: "image",
       category: "photo",
       group: "Machines after dark",
@@ -175,7 +175,7 @@ const ARCHIVE = {
       title: "A single machine under shelter",
       description:
         "One bright machine sits alone beneath an empty roadside canopy.",
-      date: "2026",
+      date: "2026-08-09T20:29",
       type: "image",
       category: "photo",
       group: "Machines after dark",
@@ -190,7 +190,7 @@ const ARCHIVE = {
       title: "Phone booth / vending machine",
       description:
         "A public telephone booth and vending machine occupy the same dark roadside clearing. Julia connects this image to the first evening walk around Lake Saiko: the illuminated phone, its machine voice and the surrounding darkness felt like a call to or from a parallel world. This is shared project context for the telephone-booth photographs, not a claim that every frame shows the same booth.",
-      date: "2026",
+      date: "2026-08-05T20:54",
       type: "image",
       category: "photo",
       group: "Machines after dark",
@@ -203,7 +203,7 @@ const ARCHIVE = {
       title: "Telephone in the greenery",
       description:
         "A green public telephone is almost absorbed by the surrounding foliage. Julia connects it to the first evening walk around Lake Saiko, when an illuminated public phone and its machine voice felt like contact with a parallel world. This is shared telephone-booth context, not a frame-specific account of this exact booth.",
-      date: "2026",
+      date: "2026-08-17T21:01",
       type: "image",
       category: "photo",
       group: "Machines after dark",
@@ -216,7 +216,7 @@ const ARCHIVE = {
       title: "A derelict hut above the forest path",
       description:
         "A small abandoned shed with a damaged corrugated roof stands above a rough stone retaining wall under dense trees. Its exact site is not established.",
-      date: "2026",
+      date: "2026-07-29T21:34",
       type: "image",
       category: "photo",
       group: "Forest boundaries",
@@ -228,7 +228,7 @@ const ARCHIVE = {
       title: "A figure at the cloud-covered Gokodai lookout",
       description:
         "A solitary figure stands beside benches and a raised timber structure at Gokodai on Mount Ashiwada. Julia confirms this is the same lookout described in her memory of the long, hot walk, strong wind and clouds moving through the viewpoint — clouds, not fog. She found a sheltered place between the rocks to rest out of the wind before photographing the surroundings.",
-      date: "2026",
+      date: "2026-07-27T12:32",
       type: "image",
       category: "photo",
       group: "Gokodai / Mount Ashiwada",
@@ -244,7 +244,7 @@ const ARCHIVE = {
       title: "Forest floor near Arakurayama Sengen Park",
       description:
         "Forested ground photographed near Arakurayama Sengen Park. The exact path is unknown; this is not Aokigahara.",
-      date: "2026",
+      date: "2026-07-29T10:42",
       type: "image",
       category: "photo",
       group: "Arakurayama Sengen Park / nearby forest",
@@ -259,7 +259,7 @@ const ARCHIVE = {
       title: "The old forest building",
       description:
         "A small weathered building sits against a mossy forest wall.",
-      date: "2026",
+      date: "2026-08-10T12:02",
       type: "image",
       category: "photo",
       group: "Forest boundaries",
@@ -271,7 +271,7 @@ const ARCHIVE = {
       title: "Torii at the waterline",
       description:
         "A torii and roadside convex mirror frame the green landscape behind Katori Jingu. The photograph was made on the return walk for Eli, who liked torii gates and round roadside mirrors.",
-      date: "2026",
+      date: "2026-08-19T13:26",
       type: "image",
       category: "photo",
       group: "Ritual and reflection",
@@ -286,7 +286,7 @@ const ARCHIVE = {
       title: "Fujisan Sengen Shrine — water and vermilion torii",
       description:
         "A vermilion torii, shrine flags, stone edging and a clear water channel identify this as the first shrine visit recorded on 26 July: Fujisan Sengen Shrine.",
-      date: "2026-07-26",
+      date: "2026-07-26T11:22",
       type: "image",
       category: "photo",
       group: "Ritual and reflection",
@@ -301,7 +301,7 @@ const ARCHIVE = {
       id: "photo-11",
       title: "Red gates after dusk",
       description: "A line of vermilion torii recedes into the night.",
-      date: "2026",
+      date: "2026-08-05T20:02",
       type: "image",
       category: "photo",
       group: "Ritual and reflection",
@@ -313,7 +313,7 @@ const ARCHIVE = {
       title: "The temple bell beside the rock garden",
       description:
         "A temple bell stands beside a carefully maintained rock garden at a large village shrine. A cemetery is nearby. Near Nahagama",
-      date: "2026",
+      date: "2026-08-07T11:09",
       type: "image",
       category: "photo",
       group: "Fuji Five Lakes / village shrine and rock garden",
@@ -329,7 +329,7 @@ const ARCHIVE = {
       title: "Arakurayama — Fuji beneath the near-full Moon",
       description:
         "Mount Fuji and the town lights are framed by a vermilion shrine gate beneath the Moon. The 26 July Arakura Shrine field note matches this night viewpoint. Julia remembers finding the mountain shrine after an initial search for abandoned villages led them to a still-active village with tourist craft production; a map search revealed the temple above, reached by a winding road. They drove partway and walked the rest under the full Moon, hearing the town and trains below while the mountain remained quiet. She later learned a local belief that the guardian spirits of shrines sleep at night; this is preserved as a belief she heard, not as a factual supernatural claim.",
-      date: "2026-07-26",
+      date: "2026-07-26T19:35",
       type: "image",
       category: "photo",
       group: "Arakurayama / moonlit Fuji",
@@ -351,7 +351,7 @@ const ARCHIVE = {
       title: "Mount Fuji through a wooden lattice window",
       description:
         "Mount Fuji is framed by the multi-pane wooden lattice of an old building. The composition is rectangular, unlike the circular garden window.",
-      date: "2026",
+      date: "2026-07-29T12:12",
       type: "image",
       category: "photo",
       group: "Framed views / traditional interiors",
@@ -366,7 +366,7 @@ const ARCHIVE = {
       title: "Ash and cloud",
       description:
         "The exposed volcanic slope disappears into the cloud above the summit.",
-      date: "2026",
+      date: "2026-08-01T09:04",
       type: "image",
       category: "photo",
       group: "Mountain and water",
@@ -377,7 +377,7 @@ const ARCHIVE = {
       id: "photo-16",
       title: "The lakes from above",
       description: "A broad view opens over the Fuji Five Lakes region.",
-      date: "2026",
+      date: "2026-08-10T13:38",
       type: "image",
       category: "photo",
       group: "Mountain and water",
@@ -388,7 +388,7 @@ const ARCHIVE = {
       id: "photo-17",
       title: "The empty platform",
       description: "A deserted station platform recedes into shadow.",
-      date: "2026",
+      date: "2026-08-11T18:44",
       type: "image",
       category: "photo",
       group: "Passage and transit",
@@ -400,7 +400,7 @@ const ARCHIVE = {
       title: "Niikura Tunnel (新倉河口湖トンネル)",
       description:
         "Photograph of Niikura Tunnel (新倉河口湖トンネル), a separate location from Uno-Misaki Tunnel.",
-      date: "2026",
+      date: "2026-08-08T15:49",
       type: "image",
       category: "photo",
       group: "Niikura Tunnel / passage and transit",
@@ -416,7 +416,7 @@ const ARCHIVE = {
       title: "Returning through the backstreet",
       description:
         "A lone silhouette moves through a narrow Japanese street at night.",
-      date: "2026",
+      date: "2026-08-11T20:03",
       type: "image",
       category: "photo",
       group: "Passage and transit",
@@ -428,7 +428,7 @@ const ARCHIVE = {
       title: "The old railcar",
       description:
         "A preserved railcar sits beneath the mountain at a small station.",
-      date: "2026",
+      date: "2026-08-09T08:22",
       type: "image",
       category: "photo",
       group: "Passage and transit",
@@ -456,7 +456,7 @@ const ARCHIVE = {
       title: "Banbutsu Sōzō-bō — Kyoto shop interior",
       description:
         "An interior photograph of 万物創造房 (Banbutsu Sōzō-bō), the Kyoto shop run by Banbutsu-san. It is catalogued with the August road-trip record; it is not treated as a photograph of DYNAKYRIS’s separate earlier visit.",
-      date: "2026",
+      date: "2026-08-11T13:41",
       type: "image",
       category: "photo",
       group: "Kyoto / found objects and independent shops",
@@ -472,7 +472,7 @@ const ARCHIVE = {
       title: "Self-published sound",
       description:
         "CDs and a cassette preserve the physical side of independent music exchange.",
-      date: "2026",
+      date: "2026-08-11T16:44",
       type: "image",
       category: "photo",
       group: "Found media and machines",
@@ -482,7 +482,7 @@ const ARCHIVE = {
     {
       id: "photo-24",
       title: "Lanterns floating across Lake Kawaguchi",
-      date: "2026",
+      date: "2026-08-16T16:09",
       type: "image",
       category: "photo",
       group: "Festival / Oishi Park",
@@ -557,7 +557,7 @@ const ARCHIVE = {
     {
       id: "photo-29",
       title: "The old shop counter — Kadoya Shoten (かどや商店)",
-      date: "2026",
+      date: "2026-08-18T09:18",
       type: "image",
       category: "photo",
       group: "Kadoya Shoten / shop interior",
@@ -577,7 +577,7 @@ const ARCHIVE = {
     {
       id: "photo-30",
       title: "Saizeriya and Kappa Sushi signs",
-      date: "2026",
+      date: "2026-08-18T11:08",
       type: "image",
       category: "photo",
       group: "Fujiyoshida / restaurant signs",
@@ -589,7 +589,7 @@ const ARCHIVE = {
     {
       id: "photo-31",
       title: "Torii at a small water garden",
-      date: "2026",
+      date: "2026-08-19T13:26",
       type: "image",
       category: "photo",
       group: "Unidentified shrine fragments",
@@ -600,7 +600,7 @@ const ARCHIVE = {
     {
       id: "photo-32",
       title: "Katori Jingu — the vermilion approach gate",
-      date: "2026",
+      date: "2026-08-19T13:17",
       type: "image",
       category: "photo",
       group: "Katori Jingu / Shrine",
@@ -613,7 +613,7 @@ const ARCHIVE = {
     {
       id: "photo-33",
       title: "Katori Jingu — the main gate",
-      date: "2026",
+      date: "2026-08-19T13:03",
       type: "image",
       category: "photo",
       group: "Katori Jingu / Shrine",
@@ -627,7 +627,7 @@ const ARCHIVE = {
     {
       id: "photo-34",
       title: "Katori Jingu — gate detail",
-      date: "2026",
+      date: "2026-08-19T12:55",
       type: "image",
       category: "photo",
       group: "Katori Jingu / Shrine",
@@ -641,7 +641,7 @@ const ARCHIVE = {
     {
       id: "photo-35",
       title: "Katori Jingu — the stone torii and grounds",
-      date: "2026",
+      date: "2026-08-19T12:46",
       type: "image",
       category: "photo",
       group: "Katori Jingu / Shrine",
@@ -655,7 +655,7 @@ const ARCHIVE = {
     {
       id: "photo-36",
       title: "Katori — street sign",
-      date: "2026",
+      date: "2026-08-19T12:30",
       type: "image",
       category: "photo",
       group: "Katori / Railway and streets",
@@ -669,7 +669,7 @@ const ARCHIVE = {
     {
       id: "photo-37",
       title: "Katori Station sign",
-      date: "2026",
+      date: "2026-08-19T12:14",
       type: "image",
       category: "photo",
       group: "Katori / Railway and streets",
@@ -683,7 +683,7 @@ const ARCHIVE = {
     {
       id: "photo-38",
       title: "Haneda — Japan Airlines at the terminal",
-      date: "2026",
+      date: "2026-08-19T18:27",
       type: "image",
       category: "photo",
       group: "Haneda / Airport",
@@ -697,7 +697,7 @@ const ARCHIVE = {
     {
       id: "photo-39",
       title: "Haneda — wider view of the Japan Airlines apron",
-      date: "2026",
+      date: "2026-08-19T18:27",
       type: "image",
       category: "photo",
       group: "Haneda / Airport",
@@ -712,7 +712,7 @@ const ARCHIVE = {
     {
       id: "photo-40",
       title: "Haneda — ANA at the terminal",
-      date: "2026",
+      date: "2026-08-19T18:26",
       type: "image",
       category: "photo",
       group: "Haneda / Airport",
@@ -726,7 +726,7 @@ const ARCHIVE = {
     {
       id: "photo-41",
       title: "Tokyo International Airport",
-      date: "2026",
+      date: "2026-08-19T18:34",
       type: "image",
       category: "photo",
       group: "Haneda / Airport",
@@ -787,7 +787,7 @@ const ARCHIVE = {
     {
       id: "photo-46",
       title: "Chureito Pagoda silhouetted against the Moon",
-      date: "2026-07-26",
+      date: "2026-07-26T20:02",
       type: "image",
       category: "photo",
       group: "Arakurayama / Chureito Pagoda",
@@ -802,7 +802,7 @@ const ARCHIVE = {
     {
       id: "photo-47",
       title: "A Japanese grocery shelf",
-      date: "2026",
+      date: "2026-07-30T19:49",
       type: "image",
       category: "photo",
       group: "Unidentified everyday fragments",
@@ -827,7 +827,7 @@ const ARCHIVE = {
     {
       id: "photo-49",
       title: "Vending machines in the dark",
-      date: "2026",
+      date: "2026-07-29T22:26",
       type: "image",
       category: "photo",
       group: "Vending machines / unplaced",
@@ -838,7 +838,7 @@ const ARCHIVE = {
     {
       id: "photo-50",
       title: "Vending machines beneath a hillside",
-      date: "2026",
+      date: "2026-07-26T18:24",
       type: "image",
       category: "photo",
       group: "Vending machines / unplaced",
@@ -849,7 +849,7 @@ const ARCHIVE = {
     {
       id: "photo-51",
       title: "Welcome to Yamanashi — roadside vending machine",
-      date: "2026",
+      date: "2026-07-22T11:35",
       type: "image",
       category: "photo",
       group: "Yamanashi / Roadside machines",
@@ -863,7 +863,7 @@ const ARCHIVE = {
     {
       id: "photo-52",
       title: "A Yamanashi vending machine at night",
-      date: "2026",
+      date: "2026-07-21T23:01",
       type: "image",
       category: "photo",
       group: "Yamanashi / Roadside machines",
@@ -877,7 +877,7 @@ const ARCHIVE = {
     {
       id: "photo-53",
       title: "A lit Yamanashi vending machine",
-      date: "2026",
+      date: "2026-07-21T23:01",
       type: "image",
       category: "photo",
       group: "Yamanashi / Roadside machines",
@@ -891,7 +891,7 @@ const ARCHIVE = {
     {
       id: "photo-54",
       title: "Public telephone beside a Yamanashi machine",
-      date: "2026",
+      date: "2026-08-05T21:01",
       type: "image",
       category: "photo",
       group: "Yamanashi / Roadside machines",
@@ -917,7 +917,7 @@ const ARCHIVE = {
     {
       id: "photo-56",
       title: "Telephone booth and vending machine at night",
-      date: "2026",
+      date: "2026-08-05T20:54",
       type: "image",
       category: "photo",
       group: "Yamanashi / Roadside machines",
@@ -932,7 +932,7 @@ const ARCHIVE = {
     {
       id: "photo-57",
       title: "Two machines outside a shop",
-      date: "2026",
+      date: "2026-08-04T14:04",
       type: "image",
       category: "photo",
       group: "Unidentified roadside fragments",
@@ -943,7 +943,7 @@ const ARCHIVE = {
     {
       id: "photo-58",
       title: "Vending machine behind leaves",
-      date: "2026",
+      date: "2026-08-03T20:02",
       type: "image",
       category: "photo",
       group: "Unidentified roadside fragments",
@@ -954,7 +954,7 @@ const ARCHIVE = {
     {
       id: "photo-59",
       title: "Boss cans collected in a bag",
-      date: "2026",
+      date: "2026-08-08T15:21",
       type: "image",
       category: "photo",
       group: "Jihanki / collected drinks",
@@ -994,7 +994,7 @@ const ARCHIVE = {
     {
       id: "photo-62",
       title: "A small sleeping room",
-      date: "2026",
+      date: "2026-07-21T22:55",
       type: "image",
       category: "photo",
       group: "Accommodation interiors / possible SAIKONEON sequence",
@@ -1019,7 +1019,7 @@ const ARCHIVE = {
     {
       id: "photo-64",
       title: "Keikyu bus ticket machine",
-      date: "2026-07-21",
+      date: "2026-07-21T17:43",
       type: "image",
       category: "photo",
       group: "Kanto / Transit fragment",
@@ -1161,7 +1161,7 @@ const ARCHIVE = {
     {
       id: "photo-75",
       title: "A raincoat beneath the night sky",
-      date: "2026",
+      date: "2026-08-09T20:24",
       type: "image",
       category: "photo",
       group: "Fuji City / Dragon Tower coastal outing",
@@ -1181,7 +1181,7 @@ const ARCHIVE = {
     {
       id: "photo-76",
       title: "Illustrated banners above a narrow street",
-      date: "2026",
+      date: "2026-08-11T14:44",
       type: "image",
       category: "photo",
       group: "Kyoto / illustrated-banner shopping street",
@@ -1197,7 +1197,7 @@ const ARCHIVE = {
     {
       id: "photo-77",
       title: "Red pedestrian signal at a quiet crossing",
-      date: "2026",
+      date: "2026-08-11T15:06",
       type: "image",
       category: "photo",
       group: "Urban street fragments",
@@ -1225,7 +1225,7 @@ const ARCHIVE = {
     {
       id: "photo-79",
       title: "LUMINE 2 and the Shinjuku bus terminal",
-      date: "2026-07-21",
+      date: "2026-07-21T19:04",
       type: "image",
       category: "photo",
       group: "Shinjuku / transit",
@@ -1256,7 +1256,7 @@ const ARCHIVE = {
     {
       id: "photo-81",
       title: "Caution on the road",
-      date: "2026",
+      date: "2026-07-22T19:13",
       type: "image",
       category: "photo",
       group: "Road signs / field details",
@@ -1268,7 +1268,7 @@ const ARCHIVE = {
     {
       id: "photo-82",
       title: "Saiko Iyashi no Sato Nenba — welcome sign",
-      date: "2026",
+      date: "2026-07-22T18:04",
       type: "image",
       category: "photo",
       group: "Saiko Iyashi no Sato / village",
@@ -1284,7 +1284,7 @@ const ARCHIVE = {
     {
       id: "photo-83",
       title: "Otsuki / Fujiyoshida road junction",
-      date: "2026",
+      date: "2026-07-23T14:17",
       type: "image",
       category: "photo",
       group: "Yamanashi / Otsuki–Fujiyoshida junction",
@@ -1299,7 +1299,7 @@ const ARCHIVE = {
     {
       id: "photo-84",
       title: "Mitsuba-tsutsuji — the botanical label",
-      date: "2026",
+      date: "2026-07-23T11:13",
       type: "image",
       category: "photo",
       group: "Botany / forest details",
@@ -1311,7 +1311,7 @@ const ARCHIVE = {
     {
       id: "photo-85",
       title: "Chureito Pagoda at night",
-      date: "2026-07-26",
+      date: "2026-07-26T19:44",
       type: "image",
       category: "photo",
       group: "Arakurayama / Chureito Pagoda",
@@ -1327,7 +1327,7 @@ const ARCHIVE = {
     {
       id: "photo-86",
       title: "Mount Fuji behind a stone lantern",
-      date: "2026",
+      date: "2026-07-29T12:11",
       type: "image",
       category: "photo",
       group: "Fuji Five Lakes / village shrine and rock garden",
@@ -1341,7 +1341,7 @@ const ARCHIVE = {
     {
       id: "photo-87",
       title: "The bend in the wooded road",
-      date: "2026",
+      date: "2026-07-29T21:22",
       type: "image",
       category: "photo",
       group: "Forest roads / night passages",
@@ -1380,7 +1380,7 @@ const ARCHIVE = {
     {
       id: "photo-90",
       title: "Steam stacks above an industrial waterway",
-      date: "2026",
+      date: "2026-08-09T20:24",
       type: "image",
       category: "photo",
       group: "Industrial water / steam",
@@ -1395,7 +1395,7 @@ const ARCHIVE = {
     {
       id: "photo-91",
       title: "The storm edge at the coast",
-      date: "2026",
+      date: "2026-08-14T18:27",
       type: "image",
       category: "photo",
       group: "Coast / night boundary",
@@ -1410,7 +1410,7 @@ const ARCHIVE = {
     {
       id: "photo-92",
       title: "Red harbour beacon at the end of the jetty",
-      date: "2026",
+      date: "2026-08-14T18:55",
       type: "image",
       category: "photo",
       group: "Coast / navigation lights",
@@ -1425,7 +1425,7 @@ const ARCHIVE = {
     {
       id: "photo-93",
       title: "Odawara Castle walls reflected after dark",
-      date: "2026",
+      date: "2026-08-14T19:29",
       type: "image",
       category: "photo",
       group: "Odawara Castle / illuminated moat",
@@ -1441,7 +1441,7 @@ const ARCHIVE = {
     {
       id: "photo-94",
       title: "Odawara Castle roofline above the moat",
-      date: "2026",
+      date: "2026-08-14T19:31",
       type: "image",
       category: "photo",
       group: "Odawara Castle / illuminated moat",
@@ -1457,7 +1457,7 @@ const ARCHIVE = {
     {
       id: "photo-95",
       title: "Lanterns floating at the Fuji Kawaguchiko event",
-      date: "2026-08-16",
+      date: "2026-08-16T16:09",
       type: "image",
       category: "photo",
       group: "Festival / Oishi Park",
@@ -1489,7 +1489,7 @@ const ARCHIVE = {
     {
       id: "photo-97",
       title: "Lake Saiko on an early evening",
-      date: "2026",
+      date: "2026-07-22T17:47",
       type: "image",
       category: "photo",
       group: "Night lakes / reflections",
@@ -1504,7 +1504,7 @@ const ARCHIVE = {
     {
       id: "photo-98",
       title: "Public telephone at the forest edge",
-      date: "2026-07-22",
+      date: "2026-07-22T18:06",
       type: "image",
       category: "photo",
       group: "Jihanki / forest phone booths",
@@ -1520,7 +1520,7 @@ const ARCHIVE = {
     {
       id: "photo-99",
       title: "Akihabara — blue-lit fighting-game arcade",
-      date: "2026",
+      date: "2026-07-24T15:23",
       type: "image",
       category: "photo",
       group: "Tokyo / Akihabara arcades",
@@ -1542,7 +1542,7 @@ const ARCHIVE = {
     {
       id: "photo-100",
       title: "Monster figures in ordered rows",
-      date: "2026-07-26",
+      date: "2026-07-26T09:37",
       type: "image",
       category: "photo",
       group: "Kawaguchiko / nostalgic toys",
@@ -1558,7 +1558,7 @@ const ARCHIVE = {
     {
       id: "photo-101",
       title: "The Moon over Fuji from Arakurayama",
-      date: "2026-07-26",
+      date: "2026-07-26T19:57",
       type: "image",
       category: "photo",
       group: "Arakurayama / moonlit Fuji",
@@ -1574,7 +1574,7 @@ const ARCHIVE = {
     {
       id: "photo-102",
       title: "A road disappearing into the trees",
-      date: "2026",
+      date: "2026-07-28T21:45",
       type: "image",
       category: "photo",
       group: "Forest roads / night passages",
@@ -1586,7 +1586,7 @@ const ARCHIVE = {
     {
       id: "photo-103",
       title: "The road climbs through the forest",
-      date: "2026",
+      date: "2026-07-28T21:54",
       type: "image",
       category: "photo",
       group: "Forest roads / bicycle period",
@@ -1601,7 +1601,7 @@ const ARCHIVE = {
     {
       id: "photo-104",
       title: "Mount Fuji summit — the crater",
-      date: "2026-08-01",
+      date: "2026-08-01T11:19",
       type: "image",
       category: "photo",
       group: "Mount Fuji / summit climb",
@@ -1617,7 +1617,7 @@ const ARCHIVE = {
     {
       id: "photo-105",
       title: "A regional bus ticket office",
-      date: "2026",
+      date: "2026-08-01T15:51",
       type: "image",
       category: "photo",
       group: "Transit / bus terminals",
@@ -1629,7 +1629,7 @@ const ARCHIVE = {
     {
       id: "photo-106",
       title: "Stone marker beside a mountain road",
-      date: "2026",
+      date: "2026-08-02T16:20",
       type: "image",
       category: "photo",
       group: "Roadside markers / memorials",
@@ -1641,7 +1641,7 @@ const ARCHIVE = {
     {
       id: "photo-107",
       title: "BOSS coffee — a drink carried into the landscape",
-      date: "2026",
+      date: "2026-08-08T15:21",
       type: "image",
       category: "photo",
       group: "Jihanki / vending objects",
@@ -1656,7 +1656,7 @@ const ARCHIVE = {
     {
       id: "photo-108",
       title: "Rain on the city drive",
-      date: "2026",
+      date: "2026-08-12T15:49",
       type: "image",
       category: "photo",
       group: "Rain / roads and transit",
@@ -1668,7 +1668,7 @@ const ARCHIVE = {
     {
       id: "photo-109",
       title: "A beam crossing the night lake",
-      date: "2026",
+      date: "2026-07-25T19:24",
       type: "image",
       category: "photo",
       group: "Night lakes / reflections",
@@ -1680,7 +1680,7 @@ const ARCHIVE = {
     {
       id: "photo-110",
       title: "Red signals around a road bend",
-      date: "2026",
+      date: "2026-07-25T20:01",
       type: "image",
       category: "photo",
       group: "Roads / signals after dark",
@@ -1692,7 +1692,7 @@ const ARCHIVE = {
     {
       id: "photo-111",
       title: "A symmetrical display of compact discs",
-      date: "2026",
+      date: "2026-07-26T09:47",
       type: "image",
       category: "photo",
       group: "Kawaguchiko / nostalgic toys and records",
@@ -1708,7 +1708,7 @@ const ARCHIVE = {
     {
       id: "photo-112",
       title: "A field bindweed brought back from a run",
-      date: "2026",
+      date: "2026-07-26T18:01",
       type: "image",
       category: "photo",
       group: "Flowers / everyday still lifes",
@@ -1720,7 +1720,7 @@ const ARCHIVE = {
     {
       id: "photo-113",
       title: "Vending machines beyond the tree line",
-      date: "2026",
+      date: "2026-07-26T18:24",
       type: "image",
       category: "photo",
       group: "Machines after dark",
@@ -1743,7 +1743,7 @@ const ARCHIVE = {
     {
       id: "photo-114",
       title: "Full Moon above Fuji and the town",
-      date: "2026-07-26",
+      date: "2026-07-26T19:28",
       type: "image",
       category: "photo",
       group: "Arakurayama / moonlit Fuji",
@@ -1759,7 +1759,7 @@ const ARCHIVE = {
     {
       id: "photo-115",
       title: "The tree-canopied approach",
-      date: "2026",
+      date: "2026-07-26T19:50",
       type: "image",
       category: "photo",
       group: "Ritual / forest paths",
@@ -1771,7 +1771,7 @@ const ARCHIVE = {
     {
       id: "photo-116",
       title: "Full Moon over the town from Arakurayama",
-      date: "2026-07-26",
+      date: "2026-07-26T19:57",
       type: "image",
       category: "photo",
       group: "Arakurayama / moonlit Fuji",
@@ -1787,7 +1787,7 @@ const ARCHIVE = {
     {
       id: "photo-117",
       title: "Water channel beneath a bridge",
-      date: "2026",
+      date: "2026-07-28T20:43",
       type: "image",
       category: "photo",
       group: "Water infrastructure / night",
@@ -1802,7 +1802,7 @@ const ARCHIVE = {
     {
       id: "photo-118",
       title: "The stream below the road bridge",
-      date: "2026",
+      date: "2026-07-28T20:56",
       type: "image",
       category: "photo",
       group: "Rivers / bridges and infrastructure",
@@ -1817,7 +1817,7 @@ const ARCHIVE = {
     {
       id: "photo-119",
       title: "Stone lantern at a wooded roadside",
-      date: "2026",
+      date: "2026-07-29T12:39",
       type: "image",
       category: "photo",
       group: "Shrine fragments / roadside ritual",
@@ -1829,7 +1829,7 @@ const ARCHIVE = {
     {
       id: "photo-120",
       title: "Moonlight caught in a reed bed",
-      date: "2026",
+      date: "2026-07-31T18:38",
       type: "image",
       category: "photo",
       group: "Night lakes / reflections",
@@ -1844,7 +1844,7 @@ const ARCHIVE = {
     {
       id: "photo-121",
       title: "Mount Fuji summit — the crater rim",
-      date: "2026-08-01",
+      date: "2026-08-01T11:11",
       type: "image",
       category: "photo",
       group: "Mount Fuji / summit climb",
@@ -1860,7 +1860,7 @@ const ARCHIVE = {
     {
       id: "photo-122",
       title: "Lava ridge above the clouds",
-      date: "2026-08-01",
+      date: "2026-08-01T11:23",
       type: "image",
       category: "photo",
       group: "Mount Fuji / summit climb",
@@ -1876,7 +1876,7 @@ const ARCHIVE = {
     {
       id: "photo-123",
       title: "Torii at the summit of Mount Fuji",
-      date: "2026-08-01",
+      date: "2026-08-01T11:28",
       type: "image",
       category: "photo",
       group: "Mount Fuji / summit climb",
@@ -1892,7 +1892,7 @@ const ARCHIVE = {
     {
       id: "photo-124",
       title: "Boats along a favourite bend of Lake Saiko",
-      date: "2026",
+      date: "2026-08-02T15:31",
       type: "image",
       category: "photo",
       group: "Fuji Five Lakes / waterside views",
@@ -1907,7 +1907,7 @@ const ARCHIVE = {
     {
       id: "photo-125",
       title: "Light inside a cave passage",
-      date: "2026",
+      date: "2026-08-03T10:44",
       type: "image",
       category: "photo",
       group: "Koba-san cave visit / tunnel interior",
@@ -1918,7 +1918,7 @@ const ARCHIVE = {
     {
       id: "photo-126",
       title: "Aircraft preserved at the Kawaguchiko Automobile Museum",
-      date: "2026-08-03",
+      date: "2026-08-03T11:21",
       type: "image",
       category: "photo",
       group: "Kawaguchiko / aviation collection",
@@ -1934,7 +1934,7 @@ const ARCHIVE = {
     {
       id: "photo-127",
       title: "Satyam 1 — former Kamikuishiki compound ridge",
-      date: "2026",
+      date: "2026-08-03T12:19",
       type: "image",
       category: "photo",
       group: "Satyam 1 / former Kamikuishiki compound",
@@ -1961,7 +1961,7 @@ const ARCHIVE = {
     {
       id: "photo-128",
       title: "Fujisan Dragon Tower",
-      date: "2026",
+      date: "2026-08-09T20:03",
       type: "image",
       category: "photo",
       group: "Fujisan Dragon Tower / Tagonoura Minato Park",
@@ -1982,7 +1982,7 @@ const ARCHIVE = {
     {
       id: "photo-129",
       title: "Steam over the industrial waterway",
-      date: "2026",
+      date: "2026-08-09T20:24",
       type: "image",
       category: "photo",
       group: "Industrial water / steam",
@@ -1997,7 +1997,7 @@ const ARCHIVE = {
     {
       id: "photo-130",
       title: "Stairs to Fujisan Dragon Tower",
-      date: "2026",
+      date: "2026-08-09T20:26",
       type: "image",
       category: "photo",
       group: "Fujisan Dragon Tower / Tagonoura Minato Park",
@@ -2018,7 +2018,7 @@ const ARCHIVE = {
     {
       id: "photo-131",
       title: "One vending machine under a shelter",
-      date: "2026",
+      date: "2026-08-09T20:28",
       type: "image",
       category: "photo",
       group: "Machines after dark",
@@ -2033,7 +2033,7 @@ const ARCHIVE = {
     {
       id: "photo-132",
       title: "Flowers beside a roadside rest area",
-      date: "2026",
+      date: "2026-08-09T20:40",
       type: "image",
       category: "photo",
       group: "Roadside gardens / rest stops",
@@ -2045,7 +2045,7 @@ const ARCHIVE = {
     {
       id: "photo-133",
       title: "A ship beside the rope-fenced shore",
-      date: "2026",
+      date: "2026-08-09T20:44",
       type: "image",
       category: "photo",
       group: "Fuji City / Dragon Tower coastal outing",
@@ -2061,7 +2061,7 @@ const ARCHIVE = {
     {
       id: "photo-134",
       title: "View from the Mt. Fuji Panoramic Ropeway",
-      date: "2026",
+      date: "2026-08-10T13:38",
       type: "image",
       category: "photo",
       group: "Fuji Five Lakes / panoramas",
@@ -2082,7 +2082,7 @@ const ARCHIVE = {
     {
       id: "photo-135",
       title: "Lake Kawaguchi sightseeing-boat landing",
-      date: "2026",
+      date: "2026-08-10T14:47",
       type: "image",
       category: "photo",
       group: "Lake Kawaguchi / sightseeing boat landing",
@@ -2097,7 +2097,7 @@ const ARCHIVE = {
     {
       id: "photo-136",
       title: "Last light across the lake",
-      date: "2026",
+      date: "2026-08-10T14:48",
       type: "image",
       category: "photo",
       group: "Fuji Five Lakes / evening water",
@@ -2112,7 +2112,7 @@ const ARCHIVE = {
     {
       id: "photo-137",
       title: "Genko-an — round and square windows",
-      date: "2026",
+      date: "2026-08-11T10:31",
       type: "image",
       category: "photo",
       group: "Kyoto / Genko-an temple interiors",
@@ -2128,7 +2128,7 @@ const ARCHIVE = {
     {
       id: "photo-138",
       title: "Banners above a narrow shopping street",
-      date: "2026",
+      date: "2026-08-11T14:44",
       type: "image",
       category: "photo",
       group: "Kyoto / illustrated-banner shopping street",
@@ -2144,7 +2144,7 @@ const ARCHIVE = {
     {
       id: "photo-139",
       title: "Kamo River with Kyoto Tower beyond",
-      date: "2026",
+      date: "2026-08-11T15:20",
       type: "image",
       category: "photo",
       group: "Kyoto / Kamo River",
@@ -2160,7 +2160,7 @@ const ARCHIVE = {
     {
       id: "photo-140",
       title: "Ueno-ebisumachi",
-      date: "2026",
+      date: "2026-08-12T18:03",
       type: "image",
       category: "photo",
       group: "Ueno-ebisumachi / place fragment",
@@ -2266,7 +2266,7 @@ const ARCHIVE = {
     {
       id: "photo-147",
       title: "Fujisan Dragon Tower — close view",
-      date: "2026",
+      date: "2026-08-09T20:23",
       type: "image",
       category: "photo",
       group: "Fuji City / Tagonoura Minato Park",
@@ -2351,7 +2351,7 @@ const ARCHIVE = {
     {
       id: "photo-152",
       title: "Genko-an — garden-facing engawa",
-      date: "2026",
+      date: "2026-08-11T10:43",
       type: "image",
       category: "photo",
       group: "Kyoto / Genko-an",
@@ -2381,7 +2381,7 @@ const ARCHIVE = {
     {
       id: "photo-154",
       title: "PICA Fuji Saiko sign after dark",
-      date: "2026",
+      date: "2026-07-22T18:14",
       type: "image",
       category: "photo",
       group: "Lake Saiko / residency and campground",
@@ -2471,7 +2471,7 @@ const ARCHIVE = {
     {
       id: "photo-160",
       title: "Environment Agency / Yamanashi Prefecture forest marker",
-      date: "2026",
+      date: "2026-07-23T12:21",
       type: "image",
       category: "photo",
       group: "Yamanashi / forest boundaries",
@@ -2486,7 +2486,7 @@ const ARCHIVE = {
     {
       id: "photo-161",
       title: "An inscribed stone in the forest",
-      date: "2026",
+      date: "2026-07-26T11:24",
       type: "image",
       category: "photo",
       group: "Yamanashi / forest and memory",
@@ -2501,7 +2501,7 @@ const ARCHIVE = {
     {
       id: "photo-162",
       title: "Yokosawa erosion-control structure",
-      date: "2026",
+      date: "2026-07-27T13:16",
       type: "image",
       category: "photo",
       group: "Saiko area / Yokosawa Sabo",
@@ -2596,7 +2596,7 @@ const ARCHIVE = {
     {
       id: "photo-168",
       title: "Rain-slicked street under amber lights",
-      date: "2026",
+      date: "2026-08-14T21:44",
       type: "image",
       category: "photo",
       group: "Night streets / unidentified locality",
@@ -2656,7 +2656,7 @@ const ARCHIVE = {
     {
       id: "photo-172",
       title: "Ueno Castle illuminated at night",
-      date: "2026",
+      date: "2026-08-12T18:04",
       type: "image",
       category: "photo",
       group: "Iga-Ueno / Ueno Castle",
@@ -2737,7 +2737,7 @@ const ARCHIVE = {
     {
       id: "photo-177",
       title: "Saiko East Gate — Green Line bus stop",
-      date: "2026",
+      date: "2026-07-23T08:21",
       type: "image",
       category: "photo",
       group: "Lake Saiko / public transport",
@@ -2766,21 +2766,19 @@ const ARCHIVE = {
     },
     {
       id: "photo-179",
-      title: "Nagahama Furusato Festival — fireworks over Lake Saiko",
-      date: "2026-08-15",
+      title: "Lake Saiko — light over the water",
+      date: "2026-08-02T16:38",
       type: "image",
       category: "photo",
-      group: "Nagahama Furusato Festival / Lake Saiko fireworks",
+      group: "Lake Saiko / 2 August 2026",
       file: "media/photo/photos_from_japan/addition_4/2.8.26.16.38.jpg",
       description:
-        "First fireworks frame from the Nagahama Furusato Festival on 15 August 2026. The companion corrects the earlier lake attribution: this is Lake Saiko, where the travellers were staying, not Lake Kawaguchi. The event remains the Nagahama Furusato Festival; the location wording follows the contributor's correction.",
+        "A bright light and its reflection appear above a lakeshore, with tents and parked cars along the water. The renamed source file records 2 August 2026 at 16:38. This image is no longer assigned to the 15 August Nagahama Furusato Festival; its exact event or camera position is not asserted.",
       metadata: {
-        eventId: "event-2026-08-15-nagahama-furusato-festival",
-        locations: ["Nagahama"],
-        related: ["photo-180", "event-2026-08-15-nagahama-furusato-festival"],
+        locations: ["Lake Saiko", "Yamanashi"],
+        related: ["daily-2026-08-02"],
         editorialSource: "docs/notes/photo_comments_record_129_en.md",
-        locationAttribution:
-          "Lake Saiko; contributor correction to previous Lake Kawaguchi label",
+        locationAttribution: "Lake Saiko; no more precise camera position assigned",
       },
     },
     {
@@ -2891,7 +2889,7 @@ const ARCHIVE = {
     {
       id: "photo-186",
       title: "Tagonoura Port Management Office marker",
-      date: "2026",
+      date: "2026-08-09T20:49",
       type: "image",
       category: "photo",
       group: "Tagonoura Port / Fuji City",
@@ -3223,7 +3221,7 @@ const ARCHIVE = {
     {
       id: "photo-206",
       title: "Uno-Misaki Tunnel — illuminated interior",
-      date: "2026-07-25",
+      date: "2026-07-25T19:41",
       type: "image",
       category: "photo",
       group: "Uno-Misaki Tunnel / passage and field recording",
@@ -3238,7 +3236,7 @@ const ARCHIVE = {
     {
       id: "photo-207",
       title: "Shiki — deer encounter",
-      date: "2026",
+      date: "2026-07-25T20:28",
       type: "image",
       category: "photo",
       group: "Lake Saiko / Shiki encounters",
@@ -3259,7 +3257,7 @@ const ARCHIVE = {
     {
       id: "photo-208",
       title: "Roadside fire-hose cabinet and mailbox",
-      date: "2026",
+      date: "2026-07-26T08:43",
       type: "image",
       category: "photo",
       group: "Japanese infrastructure / unidentified locality",
@@ -3270,7 +3268,7 @@ const ARCHIVE = {
     {
       id: "photo-209",
       title: "Kawaguchiko Retro Toys Museum — entrance figure",
-      date: "2026-07-26",
+      date: "2026-07-26T09:10",
       type: "image",
       category: "photo",
       group: "Kawaguchiko / Retro Toys Museum",
@@ -3327,7 +3325,7 @@ const ARCHIVE = {
     {
       id: "photo-212",
       title: "Framed retro toy and game display",
-      date: "2026-07-26",
+      date: "2026-07-26T09:19",
       type: "image",
       category: "photo",
       group: "Kawaguchiko / Retro Toys Museum",
@@ -3346,7 +3344,7 @@ const ARCHIVE = {
     {
       id: "photo-213",
       title: "Kira Kira Star Night DX — playable museum game",
-      date: "2026-07-26",
+      date: "2026-07-26T09:33",
       type: "image",
       category: "photo",
       group: "Kawaguchiko / Retro Toys Museum",
@@ -3365,7 +3363,7 @@ const ARCHIVE = {
     {
       id: "photo-214",
       title: "Vintage dolls",
-      date: "2026-07-26",
+      date: "2026-07-26T09:44",
       type: "image",
       category: "photo",
       group: "Kawaguchiko / Retro Toys Museum",
@@ -3384,7 +3382,7 @@ const ARCHIVE = {
     {
       id: "photo-215",
       title: "Character and costume figures",
-      date: "2026-07-26",
+      date: "2026-07-26T09:48",
       type: "image",
       category: "photo",
       group: "Kawaguchiko / Retro Toys Museum",
@@ -3403,7 +3401,7 @@ const ARCHIVE = {
     {
       id: "photo-216",
       title: "Plush and character toy display",
-      date: "2026-07-26",
+      date: "2026-07-26T09:45",
       type: "image",
       category: "photo",
       group: "Kawaguchiko / Retro Toys Museum",
@@ -3545,7 +3543,7 @@ const ARCHIVE = {
     {
       id: "photo-226",
       title: "Lake Yamanaka — Fuji-Hakone-Izu National Park sign",
-      date: "2026",
+      date: "2026-07-28T21:44",
       type: "image",
       category: "photo",
       group: "Lake Yamanaka / park signage",
@@ -3560,7 +3558,7 @@ const ARCHIVE = {
     {
       id: "photo-227",
       title: "Car navigation display — Lake Shoji and Lake Yamanaka",
-      date: "2026",
+      date: "2026-07-29T21:54",
       type: "image",
       category: "photo",
       group: "Fuji Five Lakes / navigation display",
@@ -3643,7 +3641,7 @@ const ARCHIVE = {
     {
       id: "photo-232",
       title: "Fruit at a Mount Fuji ascent stop",
-      date: "2026-08-01",
+      date: "2026-08-01T08:52",
       type: "image",
       category: "photo",
       group: "Mount Fuji / ascent stops",
@@ -3658,7 +3656,7 @@ const ARCHIVE = {
     {
       id: "photo-233",
       title: "Gakupo birthday — food preparation",
-      date: "2026-07-31",
+      date: "2026-07-31T15:19",
       type: "image",
       category: "photo",
       group: "Gakupo birthday / 31 July",
@@ -3687,7 +3685,7 @@ const ARCHIVE = {
     {
       id: "photo-235",
       title: "First Tokyo visit — urban street",
-      date: "2026-07-24",
+      date: "2026-07-24T10:11",
       type: "image",
       category: "photo",
       group: "Tokyo / first visit",
@@ -3717,7 +3715,7 @@ const ARCHIVE = {
     {
       id: "photo-237",
       title: "First Tokyo visit — night intersection",
-      date: "2026-07-24",
+      date: "2026-07-24T09:49",
       type: "image",
       category: "photo",
       group: "Tokyo / first visit",
@@ -3732,7 +3730,7 @@ const ARCHIVE = {
     {
       id: "photo-238",
       title: "Shinjuku — descent to the station area",
-      date: "2026-07-24",
+      date: "2026-07-24T10:55",
       type: "image",
       category: "photo",
       group: "Tokyo / transit and descent",
@@ -3747,7 +3745,7 @@ const ARCHIVE = {
     {
       id: "photo-239",
       title: "Akihabara — entrance and arrival",
-      date: "2026-07-24",
+      date: "2026-07-24T11:45",
       type: "image",
       category: "photo",
       group: "Tokyo / Akihabara",
@@ -3762,7 +3760,7 @@ const ARCHIVE = {
     {
       id: "photo-240",
       title: "Akihabara — electronics and retail street",
-      date: "2026-07-24",
+      date: "2026-07-24T11:56",
       type: "image",
       category: "photo",
       group: "Tokyo / Akihabara",
@@ -3792,7 +3790,7 @@ const ARCHIVE = {
     {
       id: "photo-242",
       title: "Akihabara — shopping street",
-      date: "2026-07-24",
+      date: "2026-07-24T15:19",
       type: "image",
       category: "photo",
       group: "Tokyo / Akihabara",
@@ -3807,7 +3805,7 @@ const ARCHIVE = {
     {
       id: "photo-243",
       title: "Akihabara — blue-lit arcade interior (alternate copy)",
-      date: "2026-07-24",
+      date: "2026-07-24T15:23",
       type: "image",
       category: "photo",
       group: "Tokyo / Akihabara arcades",
@@ -3837,7 +3835,7 @@ const ARCHIVE = {
     {
       id: "photo-245",
       title: "Tokyo — NPC 24H parking sign",
-      date: "2026",
+      date: "2026-07-24T17:09",
       type: "image",
       category: "photo",
       group: "Tokyo / parking infrastructure",
@@ -3924,13 +3922,13 @@ const ARCHIVE = {
     {
       id: "photo-251",
       title: "Uno-Misaki Tunnel — named portal",
-      date: "2026-07-25",
+      date: "2026-08-03T20:15",
       type: "image",
       category: "photo",
       group: "Uno-Misaki Tunnel / passage and field recording",
       file: "media/photo/photos_from_japan/addition_5/3.8.26.20.15-3.jpg",
       description:
-        "The portal sign names 宇の岬トンネル, catalogued as Uno-Misaki Tunnel. Julia's review spells the name “Unamisaki”; the sign and 25 July field note support this same tunnel identification. It is not Niikura Tunnel.",
+        "The portal sign names 宇の岬トンネル, catalogued as Uno-Misaki Tunnel. The renamed source file records this photograph on 3 August 2026 at 20:15. The 25 July field note documents an earlier encounter with the same tunnel; this is a later capture, not a photograph dated to that first visit. It is not Niikura Tunnel.",
       metadata: {
         locations: ["Uno-Misaki Tunnel", "Yamanashi"],
         related: ["photo-206", "daily-2026-07-25", "tunnel"],
@@ -5628,12 +5626,12 @@ const ARCHIVE = {
       project: "japan-expedition",
       group: "EVENT / LAKE KAWAGUCHI",
       description:
-        "Fireworks above Lake Kawaguchi on a summer evening. Two frames from the Nagahama festival.",
+        "Fireworks above Lake Kawaguchi on 15 August 2026. photo-180 is the retained event photograph.",
       documentId: "event-2026-08-15-nagahama-furusato-festival",
       metadata: {
         eventId: "event-2026-08-15-nagahama-furusato-festival",
         locations: ["Nagahama"],
-        related: ["photo-179", "photo-180"],
+        related: ["photo-180"],
       },
     },
     {
