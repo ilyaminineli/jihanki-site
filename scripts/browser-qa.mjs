@@ -1122,16 +1122,46 @@ async function runViewport(browser, spec) {
       '#artifact-content [data-game-notebook-source="photo-251"]',
     );
     await historySource.waitFor({ state: "visible", timeout: 10000 });
+    const forcedHistoryScroll = await page.evaluate(() => {
+      const artifactWindow = document.querySelector("#artifact .artifact-window");
+      const content = document.getElementById("artifact-content");
+      const spacer = document.createElement("div");
+      spacer.dataset.qaScrollSpacer = "true";
+      spacer.setAttribute("aria-hidden", "true");
+      spacer.style.height = "900px";
+      content.append(spacer);
+      artifactWindow.scrollTop = artifactWindow.scrollHeight;
+      return {
+        top: artifactWindow.scrollTop,
+        max: artifactWindow.scrollHeight - artifactWindow.clientHeight,
+      };
+    });
+    if (forcedHistoryScroll.max < 100 || forcedHistoryScroll.top < 100)
+      fail(spec.name + ": could not place the artifact window at a meaningful scroll offset.");
     const expectedPortalTitle = await page.evaluate(
       () =>
         window.JIHANKI_ARCHIVE?.find((record) => record.id === "photo-251")
           ?.title || "",
     );
-    await activate(historySource);
+    // Trigger the real delegated source action while the window is still at
+    // its bottom; a replacement article must start at scrollTop 0.
+    await page.evaluate(() => {
+      document
+        .querySelector('#artifact-content [data-game-notebook-source="photo-251"]')
+        ?.click();
+    });
     await page.locator("#artifact.open .artifact-title").waitFor({
       state: "visible",
       timeout: 10000,
     });
+    const articleScrollAfterReplacement = await page.evaluate(
+      () => document.querySelector("#artifact .artifact-window")?.scrollTop ?? -1,
+    );
+    if (articleScrollAfterReplacement !== 0)
+      fail(
+        spec.name +
+          ": opening a canonical record from a scrolled Notebook history did not reset the artifact window to the top.",
+      );
     const reopenedPortalTitle = await page
       .locator("#artifact-content .artifact-title")
       .innerText();

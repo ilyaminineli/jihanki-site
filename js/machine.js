@@ -59,6 +59,24 @@
   function announce(message) {
     if (announcer) announcer.textContent = String(message || "");
   }
+
+  // The artifact window owns its scroll position. Replacing a record or panel
+  // must begin at the top, regardless of the previous document's length.
+  function resetArtifactScroll() {
+    if (artifactWindow) artifactWindow.scrollTop = 0;
+    if (artifactContent) artifactContent.scrollTop = 0;
+  }
+
+  // Focus management must not move the page or machine artboard on mobile.
+  function focusWithoutScroll(target) {
+    if (!target || target.isConnected === false || typeof target.focus !== "function")
+      return;
+    try {
+      target.focus({ preventScroll: true });
+    } catch (_) {
+      target.focus();
+    }
+  }
   const ARTIFACT_WIDTH_MODE_KEY = "jihanki.artifact-width-mode.v1";
   const desktopArtifactMedia = window.matchMedia("(min-width: 761px)");
 
@@ -519,11 +537,12 @@
       "</h1></div>" +
       content +
       "</div>";
+    resetArtifactScroll();
     artifactContent.querySelectorAll("img").forEach(bindImageFallback);
     artifact.classList.add("open");
     artifact.setAttribute("aria-hidden", "false");
     artifact.setAttribute("aria-labelledby", "artifact-dialog-title");
-    artifactClose?.focus();
+    focusWithoutScroll(artifactClose);
     announce(title + " opened.");
   }
 
@@ -806,8 +825,7 @@
       applyTransition("CLOSE_OVERLAY");
     }
     window.JIHANKI_AUDIO.setState(restoreGameAudioState || audioStateForView());
-    if (wasOpen && lastFocusedElement && lastFocusedElement.isConnected)
-      lastFocusedElement.focus();
+    if (wasOpen) focusWithoutScroll(lastFocusedElement);
     lastFocusedElement = null;
     if (wasOpen) announce("Closed record. Returned to " + currentView + ".");
     if (closedGameDialogId) {
@@ -1176,10 +1194,11 @@
       renderRelations(item) +
       '<div class="artifact-feedback" role="status" aria-live="polite"></div>' +
       '<div class="artifact-actions"></div>';
+    resetArtifactScroll();
     artifact.classList.add("open");
     artifact.setAttribute("aria-hidden", "false");
     updateArtifactActions();
-    artifactClose?.focus();
+    focusWithoutScroll(artifactClose);
     announce(
       "Opened record: " +
         (item.title || "Untitled") +
