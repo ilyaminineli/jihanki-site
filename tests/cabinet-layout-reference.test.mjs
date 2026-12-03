@@ -102,7 +102,7 @@ test("the eight original rectangular archive bays remain plain category-navigati
   assert.match(common, /pointer-events: auto/);
   assert.match(
     machine,
-    /setAttribute\("aria-pressed", String\(activeCategory === category\)\)/,
+    /setAttribute\(\s*"aria-pressed"\s*,\s*String\(activeCategory === category\)\s*,?\s*\)/,
   );
   assert.doesNotMatch(machine, /memory-ticket-status|is-empty/);
 });
