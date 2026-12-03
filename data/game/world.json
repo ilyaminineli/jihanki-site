@@ -18,7 +18,7 @@
       "truthLayer": "fictional",
       "environment": "crt-forecourt",
       "description": "The display shows a vending machine beneath a roadside shelter. Its CRT is on, but there is no clear instruction on the screen.",
-      "orientation": "PHOTO opens canonical photo-02; FOLLOW RETURN TRACE enters or resumes this CRT view. Physical HOME exits to ordinary JIHANKI home without clearing the game save; BACK TO TRACE restores the saved game view after archive browsing.",
+      "orientation": "Open PHOTO / photo-02, then select FOLLOW RETURN TRACE to enter or resume this view. HOME returns to JIHANKI home without deleting your game save. Select BACK TO TRACE after browsing an archive record.",
       "entryConditions": [],
       "exits": ["machine-interior"],
       "spots": [
@@ -85,7 +85,7 @@
       "truthLayer": "fictional",
       "environment": "crt-return-channel",
       "description": "A small service diagram shows a relay plate, a return pipe and a paper slot. Three marks are stamped beside the relay.",
-      "orientation": "BACK TO TRACE restores this view after archive browsing; MEMORY / PICK UP opens the game Pocket. Physical HOME exits to ordinary JIHANKI home without clearing the game save; use the channel-return hotspot to return to Forecourt.",
+      "orientation": "Select BACK TO TRACE to return here after archive browsing. MEMORY / PICK UP opens your Pocket. HOME returns to JIHANKI home without deleting your game save. Select RETURN TO CABINET FORECOURT to leave this view.",
       "entryConditions": [],
       "exits": ["cabinet-forecourt"],
       "spots": [
@@ -114,7 +114,7 @@
           "label": "Seat the paper slip",
           "action": "use",
           "requiredObjectId": "obj-carbon-slip",
-          "missingObjectText": "A hand cannot reach the slot. Retrieve the Carbon Slip with MEMORY / PICK UP first.",
+          "missingObjectText": "The slot is out of reach. Retrieve the Carbon Slip with MEMORY / PICK UP first.",
           "position": {
             "x": 59,
             "y": 74
@@ -127,8 +127,8 @@
           "label": "Operate the cooling relay",
           "action": "operate",
           "flagId": "cooling-relay-on",
-          "onText": "The cooling relay starts vibrating. Power is available to press the paper against the contact plate, but the cycle still has to be chosen.",
-          "offText": "The vibration stops. The contact plate cannot register an impression until the cooling relay is powered again.",
+          "onText": "The cooling relay starts vibrating. It can press the paper against the contact plate, but you still need to choose a cycle.",
+          "offText": "The relay stops vibrating. The contact plate cannot register an impression until you turn the relay back on.",
           "position": {
             "x": 86,
             "y": 73
@@ -139,7 +139,7 @@
           "label": "Compare the three marks",
           "action": "compare",
           "questId": "quest-three-marks",
-          "incompleteText": "The comparison is incomplete. Seat the Carbon Slip, inspect the relay plate, read the pipe's written three-pulse / pause clue with LISTEN, and power the cooling relay. The cycle selector is a separate test; choose a rhythm only after the evidence is in place. Audio playback is optional.",
+          "incompleteText": "The comparison is not ready. Seat the Carbon Slip, inspect the relay plate, read the pipe's three-pulse / pause clue with LISTEN, and turn on the cooling relay. Once those are in place, choose a cycle to test.",
           "position": {
             "x": 49,
             "y": 53
@@ -190,8 +190,8 @@
       "name": "Return-Channel Rubbing",
       "kind": "interpretive-artifact",
       "truthLayer": "fictional",
-      "description": "A fictional paper rubbing showing three separate contact impressions and a release gap. It is kept in the game Field Notebook.",
-      "inspectText": "Three distinct impressions align with the three cuts, followed by a clean gap. The repeated pulse-and-release pattern is preserved as a game-world discovery.",
+      "description": "A paper rubbing of three separate contact impressions, with a gap where the pressure released. It is kept in the game Field Notebook.",
+      "inspectText": "Three distinct impressions line up with the cuts, followed by a clear gap. The pattern matches the pipe's pulses and pause.",
       "sourceRecordIds": [],
       "stackable": false,
       "persistent": true,
@@ -234,7 +234,7 @@
           "flag": "cooling-relay-on"
         }
       ],
-      "completionText": "Three separate contacts register on the seated Carbon Slip, followed by a clean release gap. The fictional Return-Channel Rubbing is preserved in the game Field Notebook.",
+      "completionText": "Three separate impressions appear on the Carbon Slip, followed by a clear gap. A rubbing of the marks has been added to the Field Notebook.",
       "rewards": [
         {
           "type": "add-object",
@@ -255,7 +255,7 @@
           "value": true
         }
       ],
-      "solutionFailureText": "The steady setting draws one blurred band across all three contacts. The pipe's three pulses are separated by a pause: that pause is a release, not a continuous hold. Change the cycle to THREE / REST and compare again."
+      "solutionFailureText": "STEADY leaves one blurred band across all three contacts. The pipe's three pulses are separated by a pause; the pause releases the paper. Select THREE / REST and compare again."
     }
   ]
 }
