@@ -8,7 +8,6 @@ const machineAnnouncer = document.getElementById("machine-announcer");
 const homeButton = document.getElementById("home-button");
 const pickupButton = document.getElementById("memory-button");
 const gameActionBank = document.getElementById("game-action-buttons");
-const productSelectorBank = document.getElementById("product-selectors");
 const gameActionButtons = Array.from(
   gameActionBank?.querySelectorAll("[data-game-control]") || [],
 );
@@ -215,10 +214,6 @@ function machineInMaintenance() {
 }
 
 function syncGameActionButtons() {
-  if (productSelectorBank) {
-    productSelectorBank.hidden = Boolean(gameMode);
-    productSelectorBank.setAttribute("aria-hidden", String(Boolean(gameMode)));
-  }
   if (!gameActionBank) return;
   const display =
     lastSnapshot?.machineDisplay ||
