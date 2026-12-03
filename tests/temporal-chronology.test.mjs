@@ -146,8 +146,9 @@ test("minute-precision photo dates render capture times and sort newest-first wi
   const html = temporal.render();
   const later = html.indexOf('data-temporal-date="2026-08-02T16:38"');
   const earlier = html.indexOf('data-temporal-date="2026-08-02T14:05"');
+  const dayOnly = html.indexOf('data-temporal-date="2026-08-02"');
 
-  assert.ok(later >= 0 && earlier > later);
+  assert.ok(later >= 0 && earlier > later && dayOnly > earlier);
   assert.match(html, /2 Aug 2026, 16:38/);
   assert.match(html, /2 Aug 2026, 14:05/);
   assert.equal(temporal.stats().minute, 2);
