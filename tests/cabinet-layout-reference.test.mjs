@@ -147,5 +147,5 @@ test("game scene layout is semantic and fluid inside the original CRT", async ()
   }
   assert.doesNotMatch(host, /crt-game-zone-a[1-4]|crt-game-layout/);
   assert.doesNotMatch(styles, /466px|336px|calc\(44px \/ var\(--jhk-crt-scale-y\)/);
-  assert.match(styles, /\.crt-game-main[\s\S]*overflow-y: auto/);
+  assert.match(styles, /\.crt-game-main[\s\S]*overflow-y:\s*auto/);
 });

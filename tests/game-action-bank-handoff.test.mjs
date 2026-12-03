@@ -318,7 +318,7 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
   );
   const archiveBank = html.slice(archiveStart, archiveEnd);
   assert.equal(
-    [...archiveBank.matchAll(/class="product memory-slot"/g)].length,
+    [...archiveBank.matchAll(/class="product"/g)].length,
     8,
     "all eight original archive selectors must remain present",
   );

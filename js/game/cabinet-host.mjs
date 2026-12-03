@@ -687,7 +687,7 @@ function renderNotebook() {
       "</span></label>" +
       '<textarea id="crt-game-impression" name="impression" rows="3" maxlength="500" required ' +
       'aria-describedby="crt-game-impression-help" placeholder="What do you want to remember about this scene?"></textarea>' +
-      '<p class="crt-game-impression-help" id="crt-game-impression-help">Up to 500 characters. This note stays in your game save and is not added to archive Notes.</p>' +
+      '<p class="crt-game-impression-help" id="crt-game-impression-help">Up to 500 characters. This note stays in your game save; it is never uploaded or added to canonical Notes.</p>' +
       '<div class="crt-game-impression-actions"><button type="submit">SAVE FIELD IMPRESSION</button></div>' +
       '<p class="crt-game-impression-status" data-game-impression-status role="status" aria-live="polite"></p>' +
       "</form></details>"
