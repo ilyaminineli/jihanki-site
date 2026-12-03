@@ -8,9 +8,15 @@
       "documentType": "creative-work",
       "date": "2026",
       "status": "published",
-      "languages": ["ja", "en"],
+      "languages": [
+        "ja",
+        "en"
+      ],
       "projectId": "fuji-six-yokai-video",
-      "recordIds": ["fuji-six-yokai-document", "fuji-six-yokai-video"],
+      "recordIds": [
+        "fuji-six-yokai-document",
+        "fuji-six-yokai-video"
+      ],
       "tags": [
         "Mount Fuji",
         "yōkai",
@@ -149,7 +155,9 @@
       "documentType": "project-dossier",
       "date": "2026",
       "status": "evolving",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "aokigahara-pentalogy",
       "recordIds": [
         "aokigahara-pentalogy",
@@ -888,8 +896,14 @@
       "documentType": "person-place-memory",
       "date": "2026",
       "status": "preserved",
-      "languages": ["ja", "en"],
-      "entityIds": ["person-miura-masashige", "Kadoya Shoten"],
+      "languages": [
+        "ja",
+        "en"
+      ],
+      "entityIds": [
+        "person-miura-masashige",
+        "Kadoya Shoten"
+      ],
       "recordIds": [
         "person-miura-masashige",
         "photo-183",
@@ -982,12 +996,18 @@
           "id": "kadoya-shop-address",
           "statement": "The Fuji Five Lakes tourism listing gives the shop address as Nagahama 1338-7, Fujikawaguchiko.",
           "status": "externally-listed",
-          "citationIds": ["fuji-five-lakes-kadoya-listing"]
+          "citationIds": [
+            "fuji-five-lakes-kadoya-listing"
+          ]
         },
         {
           "id": "kadoya-shared-place",
           "statement": "The exterior photograph, the old shop counter and Takismana's Performance fragment 02 are all from Kadoya Shoten.",
-          "recordIds": ["photo-183", "photo-29", "dance-2"]
+          "recordIds": [
+            "photo-183",
+            "photo-29",
+            "dance-2"
+          ]
         }
       ],
       "citations": [
@@ -996,7 +1016,9 @@
           "type": "regional-tourism-listing",
           "title": "Fuji Five Lakes tourism listing — Kadoya Shoten",
           "url": "https://fujisan.ne.jp/sightseeing/1860/",
-          "supports": ["kadoya-shop-address"],
+          "supports": [
+            "kadoya-shop-address"
+          ],
           "context": "The source note uses this listing for the shop's Nagahama 1338-7 address."
         }
       ],
@@ -1017,7 +1039,10 @@
       "date": "2026",
       "status": "archive",
       "implementationStatus": "migrated",
-      "languages": ["en", "ja"],
+      "languages": [
+        "en",
+        "ja"
+      ],
       "projectId": "japan-trip-2026",
       "recordIds": [
         "daily-2026-07-20",
@@ -1049,7 +1074,31 @@
         "takismana-fujisan",
         "takismana-katori",
         "voice-iirai",
-        "voice-spider"
+        "voice-spider",
+        "photo-179",
+        "photo-180",
+        "photo-252",
+        "photo-253",
+        "photo-254",
+        "photo-255",
+        "photo-256",
+        "photo-257",
+        "photo-258",
+        "photo-259",
+        "sound-03",
+        "sound-04",
+        "sound-13",
+        "sound-14",
+        "sound-15",
+        "sound-16",
+        "sound-17",
+        "eli-texture-aoki-birds-and-crow",
+        "eli-texture-aoki-birds-and-people",
+        "eli-texture-aoki-birds-dialogue",
+        "eli-texture-aoki-rain",
+        "eli-texture-aoki-wind",
+        "eli-texture-long-cricket",
+        "eli-texture-aoki-cricket"
       ],
       "tags": [
         "Japan",
@@ -1577,10 +1626,19 @@
       "documentType": "travel-diary",
       "date": "2026-07-20",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-20"],
-      "tags": ["Japan", "departure", "travel", "chronology"],
+      "recordIds": [
+        "daily-2026-07-20"
+      ],
+      "tags": [
+        "Japan",
+        "departure",
+        "travel",
+        "chronology"
+      ],
       "sections": [
         {
           "id": "overview",
@@ -1663,10 +1721,19 @@
       "documentType": "travel-diary",
       "date": "2026-07-21",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-21"],
-      "tags": ["Japan", "arrival", "transit", "Tokyo"],
+      "recordIds": [
+        "daily-2026-07-21"
+      ],
+      "tags": [
+        "Japan",
+        "arrival",
+        "transit",
+        "Tokyo"
+      ],
       "sections": [
         {
           "id": "overview",
@@ -1785,10 +1852,20 @@
       "documentType": "travel-diary",
       "date": "2026-07-22",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-22"],
-      "tags": ["Japan", "Saiko", "SAIKONEON", "jihanki", "Aokigahara"],
+      "recordIds": [
+        "daily-2026-07-22"
+      ],
+      "tags": [
+        "Japan",
+        "Saiko",
+        "SAIKONEON",
+        "jihanki",
+        "Aokigahara"
+      ],
       "sections": [
         {
           "id": "overview",
@@ -1953,7 +2030,9 @@
             {
               "type": "list",
               "ordered": false,
-              "items": ["Establishing temporary rituals."]
+              "items": [
+                "Establishing temporary rituals."
+              ]
             }
           ]
         },
@@ -2161,10 +2240,20 @@
       "documentType": "travel-diary",
       "date": "2026-07-23",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-23"],
-      "tags": ["Japan", "Saiko", "Koba-san", "map pins", "Fujisan"],
+      "recordIds": [
+        "daily-2026-07-23"
+      ],
+      "tags": [
+        "Japan",
+        "Saiko",
+        "Koba-san",
+        "map pins",
+        "Fujisan"
+      ],
       "sections": [
         {
           "id": "10-18-message-from-koba-san",
@@ -2416,7 +2505,9 @@
       "documentType": "travel-diary",
       "date": "2026-07-24",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
       "recordIds": [
         "daily-2026-07-24",
@@ -2429,7 +2520,13 @@
         "eli-texture-aoki-cricket",
         "eli-texture-aoki-long-japanese-cricket"
       ],
-      "tags": ["Japan", "Tokyo", "Akihabara", "Aokigahara", "Mount Fuji"],
+      "tags": [
+        "Japan",
+        "Tokyo",
+        "Akihabara",
+        "Aokigahara",
+        "Mount Fuji"
+      ],
       "sections": [
         {
           "id": "12-13-kawaguchiko-station",
@@ -2767,7 +2864,9 @@
       "documentType": "travel-diary",
       "date": "2026-07-25",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
       "recordIds": [
         "daily-2026-07-25",
@@ -2784,7 +2883,12 @@
         "eli-fx-uno-misaki-step-1",
         "eli-fx-uno-misaki-step-2"
       ],
-      "tags": ["Japan", "Uno-Misaki Tunnel", "Shiki", "field recording"],
+      "tags": [
+        "Japan",
+        "Uno-Misaki Tunnel",
+        "Shiki",
+        "field recording"
+      ],
       "sections": [
         {
           "id": "15-30-onsen-yurari",
@@ -2897,10 +3001,19 @@
       "documentType": "travel-diary",
       "date": "2026-07-26",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-26"],
-      "tags": ["Japan", "shrines", "ritual", "Kawaguchiko"],
+      "recordIds": [
+        "daily-2026-07-26"
+      ],
+      "tags": [
+        "Japan",
+        "shrines",
+        "ritual",
+        "Kawaguchiko"
+      ],
       "sections": [
         {
           "id": "12-00-extending-car-rental",
@@ -3024,10 +3137,19 @@
       "documentType": "travel-diary",
       "date": "2026-07-27",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-27"],
-      "tags": ["Japan", "Mount Fuji", "Manyōshū", "mountain ascent"],
+      "recordIds": [
+        "daily-2026-07-27"
+      ],
+      "tags": [
+        "Japan",
+        "Mount Fuji",
+        "Manyōshū",
+        "mountain ascent"
+      ],
       "sections": [
         {
           "id": "08-00-morning-dance",
@@ -3237,10 +3359,19 @@
       "documentType": "travel-diary",
       "date": "2026-07-28",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-28"],
-      "tags": ["Japan", "Tokyo", "Harajuku", "independent music"],
+      "recordIds": [
+        "daily-2026-07-28"
+      ],
+      "tags": [
+        "Japan",
+        "Tokyo",
+        "Harajuku",
+        "independent music"
+      ],
       "sections": [
         {
           "id": "second-trip-to-tokyo",
@@ -3354,10 +3485,19 @@
       "documentType": "travel-diary",
       "date": "2026-07-29",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-29"],
-      "tags": ["Japan", "Ryugu Cave", "Mount Koyodai", "yōkai"],
+      "recordIds": [
+        "daily-2026-07-29"
+      ],
+      "tags": [
+        "Japan",
+        "Ryugu Cave",
+        "Mount Koyodai",
+        "yōkai"
+      ],
       "sections": [
         {
           "id": "afternoon-hike",
@@ -3448,10 +3588,19 @@
       "documentType": "travel-diary",
       "date": "2026-07-31",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-31"],
-      "tags": ["Japan", "Gakupo", "birthday", "digital presence"],
+      "recordIds": [
+        "daily-2026-07-31"
+      ],
+      "tags": [
+        "Japan",
+        "Gakupo",
+        "birthday",
+        "digital presence"
+      ],
       "sections": [
         {
           "id": "gakupo-birthday-celebration",
@@ -3497,10 +3646,19 @@
       "documentType": "travel-diary",
       "date": "2026-08-01",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-08-01"],
-      "tags": ["Japan", "Mount Fuji", "climb", "pilgrimage"],
+      "recordIds": [
+        "daily-2026-08-01"
+      ],
+      "tags": [
+        "Japan",
+        "Mount Fuji",
+        "climb",
+        "pilgrimage"
+      ],
       "sections": [
         {
           "id": "climbing-mount-fuji",
@@ -3553,10 +3711,20 @@
       "documentType": "travel-diary",
       "date": "2026-08-02",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-08-02", "eli-texture-aoki-rain"],
-      "tags": ["Japan", "Hanabi", "fireworks", "ritual"],
+      "recordIds": [
+        "daily-2026-08-02",
+        "eli-texture-aoki-rain"
+      ],
+      "tags": [
+        "Japan",
+        "Hanabi",
+        "fireworks",
+        "ritual"
+      ],
       "sections": [
         {
           "id": "hanabi-festival",
@@ -3609,7 +3777,9 @@
       "documentType": "travel-diary",
       "date": "2026-08-03",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
       "recordIds": [
         "daily-2026-08-03",
@@ -3841,31 +4011,41 @@
           "id": "satyam1-museum-place-name",
           "statement": "The Tokyo Photographic Art Museum catalogue uses the Satyam 1 place-name for a 1995 photograph from Kamikuishiki-mura.",
           "status": "externally-listed",
-          "citationIds": ["tokyo-photographic-art-museum"]
+          "citationIds": [
+            "tokyo-photographic-art-museum"
+          ]
         },
         {
           "id": "former-aum-facility-complex",
           "statement": "The former Kamikuishiki compound was a multi-facility complex at Fujigamine; the PSIA location archive describes roughly 45,100 square metres and several groups of facilities called Satyans.",
           "status": "externally-listed",
-          "citationIds": ["psia-location"]
+          "citationIds": [
+            "psia-location"
+          ]
         },
         {
           "id": "satyam-no7-psia-description",
           "statement": "The Ministry of Justice / PSIA archive identifies Satyam No. 7 (第7サティアン) as the chemical plant intended for sarin production and describes it as nearly completed.",
           "status": "externally-listed",
-          "citationIds": ["psia-incident"]
+          "citationIds": [
+            "psia-incident"
+          ]
         },
         {
           "id": "satyam-no7-completion-disagreement",
           "statement": "The cited academic history describes the chemical plant as never completed. This differs from the PSIA archive's near-completed description; the archive preserves the disagreement rather than resolving it.",
           "status": "uncertain",
-          "citationIds": ["academic-history"]
+          "citationIds": [
+            "academic-history"
+          ]
         },
         {
           "id": "memorial-inscription-boundary",
           "statement": "The cited academic history notes that the memorial stone's inscription says only “cenotaph” (慰霊碑) and does not explain its purpose; the archive does not attribute a specific victim dedication to it.",
           "status": "externally-listed",
-          "citationIds": ["academic-history"]
+          "citationIds": [
+            "academic-history"
+          ]
         }
       ],
       "citations": [
@@ -3875,7 +4055,9 @@
           "title": "Japan Public Security Intelligence Agency — Aum archive: location of facilities",
           "url": "https://www.moj.go.jp/psia/aumarchive/location/",
           "context": "Source for the former Fujigamine facility complex, its approximate area and the grouping of facilities called Satyans.",
-          "supports": ["former-aum-facility-complex"]
+          "supports": [
+            "former-aum-facility-complex"
+          ]
         },
         {
           "id": "psia-incident",
@@ -3883,7 +4065,9 @@
           "title": "Japan Public Security Intelligence Agency — Aum archive: incident summaries",
           "url": "https://www.moj.go.jp/psia/aumarchive/incident/",
           "context": "The source describes Satyam No. 7 as the chemical plant intended for sarin production and as nearly completed.",
-          "supports": ["satyam-no7-psia-description"]
+          "supports": [
+            "satyam-no7-psia-description"
+          ]
         },
         {
           "id": "tokyo-photographic-art-museum",
@@ -3891,7 +4075,9 @@
           "title": "Tokyo Photographic Art Museum — Aum Shinrikyo Satyam 1, Kamikuishiki-mura",
           "url": "https://museumcollection.tokyo/en/works/106135/",
           "context": "A 1995 photograph catalogued with the title “Aum Shinrikyo Satyam 1, Kamikuishiki-mura (now Fujikawaguchiko-machi), Yamanashi Prefecture”; it supports the place-name, not identification of Satyam 1 as the sarin plant.",
-          "supports": ["satyam1-museum-place-name"]
+          "supports": [
+            "satyam1-museum-place-name"
+          ]
         },
         {
           "id": "academic-history",
@@ -3921,10 +4107,19 @@
       "documentType": "travel-diary",
       "date": "2026-08-18",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-08-18"],
-      "tags": ["Japan", "SAIKONEON", "morning dance", "residency"],
+      "recordIds": [
+        "daily-2026-08-18"
+      ],
+      "tags": [
+        "Japan",
+        "SAIKONEON",
+        "morning dance",
+        "residency"
+      ],
       "sections": [
         {
           "id": "overview",
@@ -3967,17 +4162,38 @@
     },
     {
       "id": "daily-2026-08-road-trip",
-      "title": "Kawaguchiko / Kyoto / Osaka / Kawaguchiko — August 2026",
+      "title": "Kawaguchiko — Kyoto — Osaka — Kawaguchiko: Two-day road journey",
       "documentType": "travel-diary",
       "date": "2026-08",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
       "recordIds": [
         "daily-2026-08-road-trip",
         "photo-22",
         "photo-167",
-        "photo-172"
+        "photo-172",
+        "photo-137",
+        "photo-138",
+        "photo-139",
+        "photo-140",
+        "photo-195",
+        "photo-196",
+        "photo-197",
+        "photo-198",
+        "photo-199",
+        "photo-200",
+        "photo-201",
+        "photo-252",
+        "photo-253",
+        "photo-254",
+        "photo-255",
+        "photo-256",
+        "photo-257",
+        "photo-258",
+        "photo-259"
       ],
       "tags": [
         "Japan",
@@ -3985,16 +4201,25 @@
         "Kyoto",
         "Osaka",
         "Genko-an",
-        "Banbutsu Sōzō-bō"
+        "Banbutsu Sōzō-bō",
+        "Fuji Motor & Air Museum",
+        "Narusawa",
+        "Japan Kanji Museum & Library",
+        "Nintendo Museum",
+        "Amerikamura",
+        "Osaka record shop",
+        "car park",
+        "travel recollection",
+        "companion account"
       ],
       "sections": [
         {
           "id": "overview",
-          "title": "Kawaguchiko / Kyoto / Osaka / Kawaguchiko — August 2026",
+          "title": "Kawaguchiko — Kyoto — Osaka — Kawaguchiko: Two-day road journey",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "We left the lakes, drove to Kyoto and Osaka, then came back to Kawaguchiko. Some parts of the road are gone from memory; the places remain."
+              "text": "Two days on the road from the Lake Saiko / Kawaguchiko area through Kyoto to Osaka and back. The companion account preserves the lived sequence: a pre-dawn departure, sunrise drive, Kyoto temples and shops, the closed Nintendo Museum, Osaka Castle and Amerikamura, an underground car-park search, and a long, exhausting night drive home. The exact motorway sequence, intermediate stops and timings are not reconstructed where they are not recorded."
             }
           ]
         },
@@ -4115,10 +4340,194 @@
               "text": "The journey returned to Kawaguchiko by car. No precise departure times, motorway sequence, stops, overnight schedule or mileage are reconstructed here because the available public-facing source does not establish them."
             }
           ]
+        },
+        {
+          "id": "fuji-motor-air-museum",
+          "title": "Kawaguchiko Motor and Aviation Museum — the hangar and its atmosphere",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "[visited · around 3 August 2026] Koba-san brought the travellers to the Kawaguchiko Motor and Aviation Museum, officially styled FUJI Retromobile Museum & Air Museum HIKO KAN (河口湖自動車博物館・飛行館). The museum complex is in Narusawa, Yamanashi Prefecture. The companion remembers buying tickets and being surprised with Koba-san by the admission price. The aviation hall felt like a provincial museum housed in a large hangar, with part of the exhibition extending into the yard."
+            },
+            {
+              "type": "paragraph",
+              "text": "[companion recollection] The hall contained aircraft of several sizes, mostly military aircraft, including reconnaissance planes, bombers and aircraft parts. Some stood on the floor and others were suspended overhead near the ceiling. The photographs document aircraft and historical displays, but this personal impression is not a complete inventory of the museum."
+            },
+            {
+              "type": "paragraph",
+              "text": "[subjective_observation] The companion describes feeling melancholy around complex old machinery, even when it is carefully maintained and displayed. The machines seemed to possess a personality or memory, as though they knew something and watched the visitors in return. This is a personal response, not a factual claim about the objects."
+            },
+            {
+              "type": "paragraph",
+              "text": "[subjective_observation] The companion also wondered how Japanese people relate to the country's Second World War history and perceived the museum's presentation as calm and relatively neutral. This is the visitor's impression of this particular museum visit, not a generalisation about Japanese people or national memory."
+            },
+            {
+              "type": "link",
+              "label": "FUJI Retromobile Museum & Air Museum HIKO KAN — official information",
+              "href": "https://www.car-airmuseum.com/en/guidance/index.html"
+            }
+          ]
+        },
+        {
+          "id": "kyoto-road-and-golden-pavilion",
+          "title": "The road to Kyoto and Kinkaku-ji",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "[companion recollection · August 2026] The travellers left their Lake Saiko base at about 04:00 (the companion had hoped to leave at 03:00) to avoid traffic. They watched the sunrise from the car while travelling through port towns, bridges, mountain tunnels and coastal stretches. The companion compares Kyoto to an enlarged Saint Petersburg: a former capital with a preserved atmosphere and an idiosyncratic character. This is a personal analogy, not a geographic or historical equivalence."
+            },
+            {
+              "type": "paragraph",
+              "text": "[visited] After leaving their bags at a small central Kyoto hotel, they went to McDonald's for breakfast and worked out local transport. They then visited Kinkaku-ji, commonly known as the Golden Pavilion; the temple's formal name is Rokuon-ji (鹿苑寺). The companion recalls a very hot, crowded visit and an approximately one-hour walk from the final metro stop, having underestimated the distance. They bought small souvenirs and added calligraphic inscriptions to their goshuin books."
+            },
+            {
+              "type": "paragraph",
+              "text": "[source limit] The one-hour walk is a remembered estimate, not a measured route."
+            },
+            {
+              "type": "link",
+              "label": "Kyoto Travel — Kinkaku-ji Temple",
+              "href": "https://kyoto.travel/en/destinations/kinkakuji-temple-the-golden-pavilion/"
+            }
+          ]
+        },
+        {
+          "id": "genko-an-visit-and-memory",
+          "title": "Genko-an — windows, garden and ceiling story",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "[visited · 8 August 2026] The companion remembers Genko-an (源光庵) as a modest, carefully arranged temple with incense, several rooms, a central hall with a shrine, statues and flowers, and two famous garden-facing windows. The round window is Satori no Mado (悟りの窓, “Window of Enlightenment”); the square one is Mayoi no Mado (迷いの窓, “Window of Delusion”). The companion read the round window as peaceful and the square as restless, then sat in front of them for a long time, simply looking and thinking. This was contemplation, not meditation."
+            },
+            {
+              "type": "paragraph",
+              "text": "[companion recollection] Visitors walked through the building barefoot on its wooden floors and were not allowed into the garden. The companion remembers only a few other visitors at the time and later adding another entry to the goshuin books."
+            },
+            {
+              "type": "paragraph",
+              "text": "[historical context — checked separately] Genko-an's famous bloodstained ceiling is associated with floorboards from Fushimi Castle after the siege of 1600. The boards were reused as ceiling material in several Kyoto temples. The companion's original estimates of the number of defenders, the siege duration and the proportion of boards at Genko-an are recollection, not verified figures. The archive does not repeat a precise casualty count for the specific room or claim that Genko-an received the largest share."
+            },
+            {
+              "type": "paragraph",
+              "text": "Sources: [Japan National Tourism Organization — Genko-an](https://www.japan.travel/en/spot/1155/); [Kyoto Travel — Genko-an Temple](https://kyoto.travel/en/destinations/genkoan-temple/); [Japan Tourism Agency — Fushimi Castle bloodstained ceiling](https://www.mlit.go.jp/tagengo-db/en/R1-01714.html)."
+            }
+          ]
+        },
+        {
+          "id": "kanji-museum-and-banbutsu",
+          "title": "Japan Kanji Museum, Banbutsu Sōzō-bō and music exchange",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "[visited] Between Genko-an and the shop, the travellers visited the Japan Kanji Museum & Library in Kyoto's Gion district. The companion found it large and educational but was already tired and began taking in the characters as visual objects rather than studying their meanings and writing systems. A hoped-for daruma was not available in the museum shop; one was found elsewhere later. Bus stops nearby were remembered as crowded and noisy."
+            },
+            {
+              "type": "link",
+              "label": "Japan Kanji Museum & Library — official website",
+              "href": "https://www.kanjimuseum.kyoto/"
+            },
+            {
+              "type": "paragraph",
+              "text": "[visited · name as heard] The small shop called Banbutsu in the spoken account is 万物創造房 (Banbutsu Sōzō-bō). An American friend of Eli had recommended it because he knew the owner. The owner recognised the visitors and welcomed them. The shop held antiques, old toys, electronics and glassware. The travellers exchanged music: they left CDs, cassettes and a comic book; the owner shared music and videos he had made."
+            },
+            {
+              "type": "paragraph",
+              "text": "[purchase] The companion bought a Nintendo DS, remembered as a 2000s model, perhaps from around 2010, for approximately ¥10,000. The purchase was motivated by music-making rather than gaming. The owner suggested using a Korg cartridge as a synthesizer, but did not have one in stock; the cartridge was ordered separately on Amazon and later delivered to SAIKONEON. The model year and price remain approximate recollections."
+            },
+            {
+              "type": "paragraph",
+              "text": "[purchase / source uncertainty] The companion also bought a small gold-coloured tongue drum, or tank drum, during the Kyoto–Osaka trip. The city and exact maker are not remembered; “Sonic” is a tentative brand recollection that requires checking."
+            }
+          ]
+        },
+        {
+          "id": "kyoto-evening-walk",
+          "title": "Kyoto — the evening walk",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "[companion recollection] After returning to the hotel to rest and unpack, the travellers later decided to go out again. They dressed up, took the metro and walked through lively streets, taking photographs and carrying a rainbow BOSS coffee. They saw Kyoto Tower in the distance; Eli remembered first encountering its image in a childhood game, possibly Monopoly. The companion remembers seagulls settling on bicycles parked on small bridges. They returned to the hotel exhausted."
+            }
+          ]
+        },
+        {
+          "id": "nintendo-museum-and-osaka-drive",
+          "title": "Nintendo Museum — closed visit and onward drive",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "[visited / no entry] The next day, the travellers intended to visit the Nintendo Museum before continuing to Osaka. They had checked ticket information the previous evening and believed advance lottery arrangements were required. They found the museum but could not enter: the entrances were closed, and a security guard indicated there were no visitors that day. They photographed the building and gates before leaving. A family with a teenage daughter arrived during the same period and also took a photograph outside."
+            },
+            {
+              "type": "paragraph",
+              "text": "[travel] The drive from Kyoto to Osaka was remembered as relatively short and passed through suburban shopping centres, cafés and petrol stations. The travellers stopped at a vintage / second-hand electronics shop and believe they bought game cartridges. The precise store is not identified."
+            }
+          ]
+        },
+        {
+          "id": "osaka-castle-and-amerikamura",
+          "title": "Osaka Castle and Amerikamura",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "[visited] The travellers visited Osaka Castle (大阪城), walked around its perimeter, looked at the city panorama and photographed the stone ramparts and surrounding water. They chose not to go inside. The corrected photo records distinguish the opposite-bank castle view from the separate frame in which a boat is visible; do not describe the visitors as being aboard the boat or call the latter waterway a moat."
+            },
+            {
+              "type": "paragraph",
+              "text": "[visited] They then explored Amerikamura / Amemura, a youth-oriented district west of Shinsaibashi with galleries, clothing shops, souvenirs and music shops. The companion found its organisation and atmosphere more appealing than Akihabara and compared Osaka's businesslike character to Frankfurt. These are subjective impressions."
+            },
+            {
+              "type": "paragraph",
+              "text": "[music distribution] The travellers hoped to distribute music albums and comics. After visiting several galleries without making new contacts, they found a shop-gallery / record shop with a turntable. They shared their work, exchanged contact details, gave the shop one of Eli's records, and heard it played. The shop is not named in the source and should remain unidentified."
+            },
+            {
+              "type": "paragraph",
+              "text": "[purchase] The companion bought two key rings bearing the syllables “Ta” and “Ki”, which are still kept in the hallway."
+            }
+          ]
+        },
+        {
+          "id": "osaka-car-park-and-return",
+          "title": "The underground car park and the return to Saiko",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "[companion recollection] At the end of the Osaka visit, the car was parked in a large underground car park near Shinsaibashi. The companion could not remember the parking level; the corridors and levels looked similar, and the travellers spent a long time searching for the vehicle and then finding the exit. The space felt disorienting and frightening, and reaching the road brought relief. Photos 198–201 document this Shinsaibashi-area parking and urban context."
+            },
+            {
+              "type": "paragraph",
+              "text": "[return drive] The travellers chose to drive back rather than stay another night. The companion remembers drizzle and an estimated eight hours of driving. During the return they saw an illuminated castle from the road and diverted to walk around the closed park at night. The castle was probably Iga-Ueno Castle, but the identification is based on a photo-commentary clue and remains a probable identification, not a detail explicitly named in the narrative."
+            },
+            {
+              "type": "paragraph",
+              "text": "[return drive / companion recollection] After buying water and sweets at 7-Eleven, they continued toward Saiko. The driver remembers severe fatigue, particularly during the final fifty kilometres, and reaching the accommodation around 03:00–04:00. Koba-san was relieved to see them and said he had been worried. The trip is remembered as exactly two days, but individual stops and intermediate timings are not reconstructed."
+            }
+          ]
+        },
+        {
+          "id": "trip-source-limits",
+          "title": "Source limits and unresolved details",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "The exact calendar dates for each section of the two-day road journey are not established in the source.",
+                "The motorway sequence, route mileage, intermediate towns and stop schedule are not established.",
+                "The exact commercial identity of Banbutsu Sōzō-bō is not asserted beyond the spoken name 万物創造房.",
+                "The tongue-drum manufacturer is remembered tentatively as Sonic and needs checking.",
+                "The nighttime castle on the return journey is probably Iga-Ueno Castle; this remains a probable identification based on linked photo context.",
+                "The Osaka record shop and the second-hand electronics shop between Kyoto and Osaka are not named.",
+                "The Nintendo Museum visit was a failed entry attempt, not a completed museum visit.",
+                "The narrator's impressions of Japanese historical memory, Kyoto, Osaka and the museum atmosphere are subjective first-person observations."
+              ]
+            }
+          ]
         }
       ],
       "notes": [
-        "The date is retained at month precision only. Unrecorded departure times, motorway sequence, stop schedule and mileage are not reconstructed."
+        "The date is retained at month precision only. Unrecorded departure times, motorway sequence, stop schedule and mileage are not reconstructed.",
+        "Expanded using the companion's Records 131–132 commentary. This is a source-derived recollection, not an independently verified itinerary."
       ],
       "sourceProvenance": [
         {
@@ -4128,7 +4537,15 @@
           "migrationStatus": "migrated-to-json; source-file-removed",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "companionAccountProvenance": {
+        "sourcePath": "docs/notes/records_131_132_kawaguchiko_kyoto_osaka_en.md",
+        "sourceRecordIds": [
+          131,
+          132
+        ],
+        "integrationNote": "Contributor first-person experiences and estimates remain attributed recollections; external reference identifications are labelled separately; unresolved details remain unresolved."
+      }
     },
     {
       "id": "first-jihanki-note",
@@ -4136,9 +4553,13 @@
       "documentType": "field-note",
       "date": "2026-07-22",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["first-jihanki-note"],
+      "recordIds": [
+        "first-jihanki-note"
+      ],
       "tags": [
         "JIHANKI",
         "project origin",
@@ -4308,7 +4729,9 @@
       "documentType": "companion-diary-summary",
       "date": "2026-08",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
       "recordIds": [
         "dynakyris-japan-corroborations",
@@ -4390,7 +4813,9 @@
       "documentType": "event-memory",
       "date": "2026-08-15",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
       "recordIds": [
         "event-2026-08-15-nagahama-furusato-festival",
@@ -4400,7 +4825,12 @@
         "nagahama-vox-song_2",
         "nagahama-vox-story"
       ],
-      "tags": ["Nagahama", "Lake Kawaguchi", "fireworks", "festival"],
+      "tags": [
+        "Nagahama",
+        "Lake Kawaguchi",
+        "fireworks",
+        "festival"
+      ],
       "sections": [
         {
           "id": "overview",
@@ -4433,10 +4863,20 @@
       "documentType": "first-person-account",
       "date": "2026-08-01",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["takismana-fujisan"],
-      "tags": ["Takismana", "Mount Fuji", "climb", "crater", "goshuin"],
+      "recordIds": [
+        "takismana-fujisan"
+      ],
+      "tags": [
+        "Takismana",
+        "Mount Fuji",
+        "climb",
+        "crater",
+        "goshuin"
+      ],
       "sections": [
         {
           "id": "overview",
@@ -4507,9 +4947,13 @@
       "documentType": "first-person-account",
       "date": "2026",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["takismana-katori"],
+      "recordIds": [
+        "takismana-katori"
+      ],
       "tags": [
         "Takismana",
         "Katori Jingū",
@@ -4582,9 +5026,14 @@
       "documentType": "creative-work",
       "date": "2026",
       "status": "published",
-      "languages": ["ja", "en"],
+      "languages": [
+        "ja",
+        "en"
+      ],
       "projectId": "shiawase-ga-kowai",
-      "recordIds": ["shiawase-ga-kowai-document"],
+      "recordIds": [
+        "shiawase-ga-kowai-document"
+      ],
       "tags": [
         "UTAU",
         "original song",
@@ -4663,8 +5112,13 @@
       "date": "2026-11-27",
       "status": "internal",
       "visibility": "internal",
-      "languages": ["en"],
-      "recordIds": ["photo-179", "photo-180"],
+      "languages": [
+        "en"
+      ],
+      "recordIds": [
+        "photo-179",
+        "photo-180"
+      ],
       "tags": [
         "internal curation",
         "photo identification",
@@ -4726,7 +5180,10 @@
         {
           "id": "nagahama-photo-event-identification",
           "statement": "photo-179 and photo-180 show different moments from the Nagahama Furusato Festival on 15 August 2026; no more precise camera position is assigned.",
-          "recordIds": ["photo-179", "photo-180"],
+          "recordIds": [
+            "photo-179",
+            "photo-180"
+          ],
           "citationIds": [
             "fujikawaguchiko-nagahama-festival",
             "walkerplus-nagahama-festival"
@@ -4739,7 +5196,9 @@
           "type": "municipal-event-reference",
           "title": "Fujikawaguchiko Town — Nagahama Furusato Festival",
           "url": "https://www.town.fujikawaguchiko.lg.jp/ka/info.php?if_id=740",
-          "supports": ["nagahama-photo-event-identification"],
+          "supports": [
+            "nagahama-photo-event-identification"
+          ],
           "context": "Public event reference retained as corroboration for the named festival and date; it does not establish a photograph's exact camera position."
         },
         {
@@ -4747,7 +5206,9 @@
           "type": "event-listing",
           "title": "Walkerplus — 2026 Nagahama Furusato Festival listing",
           "url": "https://www.walkerplus.com/event/ar0419e195711/data.html",
-          "supports": ["nagahama-photo-event-identification"],
+          "supports": [
+            "nagahama-photo-event-identification"
+          ],
           "context": "Secondary event listing retained as corroboration for the named festival and date."
         }
       ],
@@ -4768,7 +5229,10 @@
       "date": "2026-12-01",
       "status": "internal",
       "visibility": "internal",
-      "languages": ["ru", "en"],
+      "languages": [
+        "ru",
+        "en"
+      ],
       "tags": [
         "Julia",
         "photo review",
@@ -5069,7 +5533,10 @@
       "date": "2026-12-01",
       "status": "internal",
       "visibility": "internal",
-      "languages": ["ru", "en"],
+      "languages": [
+        "ru",
+        "en"
+      ],
       "tags": [
         "Julia",
         "photo review",

@@ -193,4 +193,23 @@ window.JIHANKI_RELATIONSHIP_DATA.placeLinks = [
     kind: "within",
     label: "IN PREFECTURE",
   },
+  {
+    from: "Kawaguchiko",
+    to: "Kyoto",
+    kind: "documented-travel-sequence",
+    label: "AUGUST 2026 / COMPANION ROAD-JOURNEY ACCOUNT",
+  },
+  {
+    from: "Kyoto",
+    to: "Osaka",
+    kind: "documented-travel-sequence",
+    label: "AUGUST 2026 / COMPANION ROAD-JOURNEY ACCOUNT",
+  },
+  {
+    from: "Osaka",
+    to: "Kawaguchiko",
+    kind: "documented-return-sequence",
+    label: "AUGUST 2026 / COMPANION ROAD-JOURNEY ACCOUNT",
+  },
+
 ];

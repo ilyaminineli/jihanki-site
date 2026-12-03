@@ -2767,34 +2767,36 @@ const ARCHIVE = {
     },
     {
       id: "photo-179",
-      title: "Nagahama Furusato Festival — fireworks over Lake Kawaguchi",
+      title: "Nagahama Furusato Festival — fireworks over Lake Saiko",
       date: "2026-08-15",
       type: "image",
       category: "photo",
-      group: "Nagahama Furusato Festival / fireworks",
+      group: "Nagahama Furusato Festival / Lake Saiko fireworks",
       file: "media/photo/photos_from_japan/addition_4/addition_4 (7).jpg",
-      description:
-        "First fireworks frame from the Nagahama Furusato Festival on 15 August 2026. The event took place in Nagahama; the frame is retained with the festival sequence.",
+      description: "First fireworks frame from the Nagahama Furusato Festival on 15 August 2026. The companion corrects the earlier lake attribution: this is Lake Saiko, where the travellers were staying, not Lake Kawaguchi. The event remains the Nagahama Furusato Festival; the location wording follows the contributor's correction.",
       metadata: {
         eventId: "event-2026-08-15-nagahama-furusato-festival",
         locations: ["Nagahama"],
         related: ["photo-180", "event-2026-08-15-nagahama-furusato-festival"],
+        editorialSource: "docs/notes/photo_comments_record_129_en.md",
+        locationAttribution: "Lake Saiko; contributor correction to previous Lake Kawaguchi label",
       },
     },
     {
       id: "photo-180",
-      title: "Nagahama Furusato Festival — second fireworks frame",
+      title: "Nagahama Furusato Festival — second fireworks frame over Lake Saiko",
       date: "2026-08-15",
       type: "image",
       category: "photo",
-      group: "Nagahama Furusato Festival / fireworks",
+      group: "Nagahama Furusato Festival / Lake Saiko fireworks",
       file: "media/photo/photos_from_japan/addition_4/addition_4 (8).jpg",
-      description:
-        "Second fireworks frame from the Nagahama Furusato Festival on 15 August 2026. It records a different moment from the first linked festival frame at the same event.",
+      description: "Second fireworks frame from the Nagahama Furusato Festival on 15 August 2026. It records a different moment from the first frame. The companion corrects the previous lake attribution: the fireworks are over Lake Saiko, where the travellers were staying, rather than Lake Kawaguchi.",
       metadata: {
         eventId: "event-2026-08-15-nagahama-furusato-festival",
         locations: ["Nagahama"],
         related: ["photo-179", "event-2026-08-15-nagahama-furusato-festival"],
+        editorialSource: "docs/notes/photo_comments_record_129_en.md",
+        locationAttribution: "Lake Saiko; contributor correction to previous Lake Kawaguchi label",
       },
     },
     {
@@ -4362,12 +4364,12 @@ const ARCHIVE = {
       author: "field archive",
       group: "Voices / animal traces",
       file: "media/sound/taki/Shiki 1.opus",
-      description:
-        "Shika 1 field recording. The source reviewer is unsure whether the animal sound is a deer or a bird; the original Shika label is retained without claiming a confirmed species.",
+      description: "Shika 1 field recording. The contributor remains unsure whether the animal sound is a deer or a bird. Retain the established Shika label without asserting a confirmed species.",
       metadata: {
         related: ["sound-09"],
-        animalIdentification: "Unresolved: deer or bird.",
-      },
+        animalIdentification: "Unresolved: deer or bird",
+
+        editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",      },
     },
     {
       id: "sound-09",
@@ -4378,12 +4380,12 @@ const ARCHIVE = {
       author: "field archive",
       group: "Voices / animal traces",
       file: "media/sound/taki/Shiki 2.opus",
-      description:
-        "Second Shika recording from the same source session as Shika 1. The animal identification remains uncertain: deer or bird.",
+      description: "Second Shika recording from the same source session as Shika 1. The contributor remains unsure whether the animal sound is a deer or a bird; retain the established Shika label without asserting a confirmed species.",
       metadata: {
         related: ["sound-08"],
-        animalIdentification: "Unresolved: deer or bird.",
-      },
+        animalIdentification: "Unresolved: deer or bird",
+
+        editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",      },
     },
     {
       id: "sound-10",
@@ -4441,6 +4443,8 @@ const ARCHIVE = {
       metadata: {
         locations: ["Uno-Misaki Tunnel", "Yamanashi"],
         objectIdentification: "Bicycle bell, not a motorbike bell.",
+        editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
+        sourceIdentity: "Bicycle bell; legacy motobell filename is not a motorbike identification",
       },
     },
     {
@@ -4473,13 +4477,14 @@ const ARCHIVE = {
       author: "field archive",
       group: "Kawaguchiko / Clock-tower chime",
       file: "media/sound/taki/Melody (ambience).opus",
-      description:
-        "A melodic chime remembered from a clock tower in Kawaguchiko, which played a melody at a particular hour. A similar chime was also heard in Nagahama. This favourite recording was used in two works.",
+      description: "A favourite melodic chime used in two works. The contributor thinks it most likely came from a clock tower in Kawaguchiko that played a tune at a particular hour, but recalls a similar chime in Nagahama too; the precise source remains likely rather than certain.",
       metadata: {
         related: ["sound-15"],
         locations: ["Kawaguchiko"],
         sourceContext:
           "Clock-tower melody; a similar chime was also heard in Nagahama.",
+        editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
+        sourceConfidence: "Kawaguchiko clock tower likely; Nagahama remains an alternative",
       },
     },
     {
@@ -4491,12 +4496,13 @@ const ARCHIVE = {
       author: "field archive",
       group: "Musical fragments",
       file: "media/sound/taki/Melody (isolated).opus",
-      description:
-        "Cleaned, isolated version of the same melody heard in Melody (ambience).",
+      description: "Cleaned, isolated version of the melody in sound-14. Its source location follows the same tentative attribution: probably a Kawaguchiko clock tower, with a similar chime also remembered in Nagahama.",
       metadata: {
         related: ["sound-14"],
         sourceContext:
           "Cleaned version of sound-14; same Kawaguchiko clock-tower chime source.",
+        editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
+        sourceConfidence: "same source as sound-14; location remains tentative",
       },
     },
     {
@@ -4582,16 +4588,18 @@ const ARCHIVE = {
       type: "audio",
       category: "sound",
       author: "eli",
-      group: "Field textures / Shrine route",
+      group: "Field textures / Unidentified shrine",
       file: "media/sound/eli/textures/aoki_birds_and_crow.opus",
-      description:
-        "Bird activity and a crow recorded at a Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko. The shrine itself is not named.",
+      description: "Bird activity and a crow recorded at an unnamed Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko. The contributor believes the recording was made at this shrine, not in Aokigahara; the shrine itself has not been identified.",
       metadata: {
         sourceSet: "eli-textures",
         role: "soundscape",
         locations: ["Lake Saiko–Kawaguchiko shrine route"],
         locationContext:
           "Shinto shrine on the route from the Lake Saiko settlement toward Kawaguchiko.",
+        editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
+        originalFilenameNote: "Legacy aoki_ filename does not establish Aokigahara provenance",
+        sourceConfidence: "contributor recollection; shrine unnamed",
       },
     },
     {
@@ -4601,16 +4609,17 @@ const ARCHIVE = {
       type: "audio",
       category: "sound",
       author: "eli",
-      group: "Field textures / Shrine route",
+      group: "Field textures / Unidentified shrine",
       file: "media/sound/eli/textures/aoki_birds_and_people.opus",
-      description:
-        "Birds with people audible in the surrounding environment, recorded at the same Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko.",
+      description: "Birds with people audible in the surrounding environment, probably recorded at the same unnamed Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko. The original aoki_ filename does not establish Aokigahara as the recording location.",
       metadata: {
         sourceSet: "eli-textures",
         role: "soundscape",
         locations: ["Lake Saiko–Kawaguchiko shrine route"],
         locationContext:
           "Shinto shrine on the route from the Lake Saiko settlement toward Kawaguchiko.",
+        editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
+        sourceConfidence: "contributor recollection; shrine unnamed",
       },
     },
     {
@@ -4620,10 +4629,9 @@ const ARCHIVE = {
       type: "audio",
       category: "sound",
       author: "eli",
-      group: "Field textures / Shrine route",
+      group: "Field textures / Unidentified shrine",
       file: "media/sound/eli/textures/aoki_birds_dialogue.opus",
-      description:
-        "Birds with nearby dialogue, recorded at the same Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko. The dialogue is faint in the recording.",
+      description: "Birds with nearby dialogue, probably recorded at the same unnamed Shinto shrine on the route from the settlement by Lake Saiko toward Kawaguchiko. The dialogue is faint and difficult to hear. The contributor suggests reviewing a modest gain increase after peak and headroom checks; no mastering change is implied.",
       metadata: {
         sourceSet: "eli-textures",
         role: "soundscape",
@@ -4632,6 +4640,8 @@ const ARCHIVE = {
           "Shinto shrine on the route from the Lake Saiko settlement toward Kawaguchiko.",
         listeningNotes:
           "Source reviewer says the recording is much quieter than the others and the dialogue is almost inaudible; consider a modest mastering lift after level and peak review.",
+        editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
+        sourceConfidence: "contributor recollection; shrine unnamed",
       },
     },
     {
@@ -4659,13 +4669,14 @@ const ARCHIVE = {
       author: "eli",
       group: "Field textures / Aokigahara",
       file: "media/sound/eli/textures/aoki_cricket.opus",
-      description: "Cricket recording from the forest.",
+      description: "Cricket recording from Aokigahara. The contributor considers the level somewhat quiet and suggests reviewing a modest gain increase after peak and headroom checks; no mastering change is implied.",
       metadata: {
         sourceSet: "eli-textures",
         role: "soundscape",
         locations: ["Aokigahara"],
         listeningNotes:
           "Source reviewer finds this recording somewhat quiet; consider a modest mastering lift after level and peak review.",
+        editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
       },
     },
     {
@@ -4677,12 +4688,13 @@ const ARCHIVE = {
       author: "eli",
       group: "Field textures / Insects",
       file: "media/sound/eli/textures/aoki_long_japanese_cricket.opus",
-      description: "Long-form Japanese cricket recording.",
+      description: "Long-form Japanese cricket recording. The contributor considers the level good and the sound particularly interesting; no gain change is requested.",
       metadata: {
         sourceSet: "eli-textures",
         role: "soundscape",
         listeningNotes:
           "Source reviewer considers the level good and the sound particularly interesting; no gain change requested.",
+        editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
       },
     },
     {
@@ -4694,13 +4706,13 @@ const ARCHIVE = {
       author: "eli",
       group: "Lake Saiko / Hanabi and weather",
       file: "media/sound/eli/textures/aoki_rain.opus",
-      description:
-        "Rain recorded during the first Hanabi event at Lake Saiko. The recollection also includes umbrella footage and cars in the mud.",
+      description: "Rain recorded during the first Hanabi (fireworks) event at Lake Saiko. The contributor links it to umbrella footage and photographs of cars in the mud from the same rainy event.",
       metadata: {
         sourceSet: "eli-textures",
         role: "soundscape",
         locations: ["Lake Saiko", "Yamanashi"],
         locationContext: "First Hanabi event at Lake Saiko.",
+        editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
       },
     },
     {
@@ -4712,13 +4724,14 @@ const ARCHIVE = {
       author: "eli",
       group: "Field textures / Roadside",
       file: "media/sound/eli/textures/aoki_wind.opus",
-      description:
-        "Wind recorded somewhere along the road during the trip. No specific stretch of road is named.",
+      description: "Wind recorded somewhere along the road during the trip. The contributor does not remember the exact stretch of road and does not associate this with the Wind Cave; no more precise location is assigned.",
       metadata: {
         sourceSet: "eli-textures",
         role: "soundscape",
         sourceContext:
           "Roadside recording; the exact stretch of road is not recalled.",
+        editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
+        locationConfidence: "unidentified road location",
       },
     },
     {
@@ -4746,12 +4759,13 @@ const ARCHIVE = {
       author: "eli",
       group: "Field textures / Roadside",
       file: "media/sound/eli/textures/long_cricket.opus",
-      description: "Long-form cricket recording.",
+      description: "A separate long-form cricket recording. The contributor considers this recording quiet and suggests reviewing a modest gain increase after peak and headroom checks; no mastering change is implied.",
       metadata: {
         sourceSet: "eli-textures",
         role: "soundscape",
         listeningNotes:
           "Source reviewer finds this recording quiet and recommends a modest level increase.",
+        editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
       },
     },
     {
@@ -4927,14 +4941,15 @@ const ARCHIVE = {
       author: "eli",
       group: "Kawaguchiko / Festival sounds",
       file: "media/sound/eli/fx/garagara_and_voice.opus",
-      description:
-        "Rattling hand-held bells and voices from a festival in the Kawaguchiko area. Small bells on sticks were handed to spectators so they could ring them in support of the performers.",
+      description: "Rattling hand-held bells and voices from a festival in the Kawaguchiko area. The contributor says spectators were given small bells on sticks to ring in support of performers. This is not a tunnel recording; the exact festival is not confirmed.",
       metadata: {
         sourceSet: "eli-fx",
         role: "field-effect",
         locations: ["Kawaguchiko", "Yamanashi"],
         recordingContext:
           "Hand-held bells on sticks distributed to festival spectators; not a tunnel recording.",
+        editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
+        sourceConfidence: "Kawaguchiko-area festival likely; event not confirmed",
       },
     },
     {
@@ -4946,12 +4961,13 @@ const ARCHIVE = {
       author: "eli",
       group: "Jihanki / Purchase sounds",
       file: "media/sound/eli/fx/open_can.opus",
-      description:
-        "Can-opening sound recorded beside a JIHANKI while buying water. The particular vending machine is not identified.",
+      description: "Can-opening sound probably recorded beside a JIHANKI while buying water. The companion identifies the machine context tentatively; the particular vending machine is unknown.",
       metadata: {
         sourceSet: "eli-fx",
         role: "field-effect",
         sourceContext: "A JIHANKI stop while buying water.",
+        editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
+        sourceConfidence: "probable context from companion recollection",
       },
     },
     {
@@ -5050,6 +5066,8 @@ const ARCHIVE = {
         locations: ["Uno-Misaki Tunnel", "Yamanashi"],
         objectIdentification:
           "Bicycle bell; original motorbike label was incorrect.",
+        editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
+        sourceIdentity: "Bicycle bell; legacy motobell filename is not a motorbike identification",
       },
     },
     {
@@ -5069,6 +5087,8 @@ const ARCHIVE = {
         locations: ["Uno-Misaki Tunnel", "Yamanashi"],
         objectIdentification:
           "Bicycle bell; original motorbike label was incorrect.",
+        editorialSource: "docs/notes/sound_sample_comments_record_130_en.md",
+        sourceIdentity: "Bicycle bell; legacy motobell filename is not a motorbike identification",
       },
     },
     {

@@ -921,6 +921,11 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       kind: "same-neighbourhood",
       label: "SHINSAIBASHI AREA / DIFFERENT PLACE",
     },
+    {
+      id: "daily-2026-08-road-trip",
+      kind: "urban-visit-documentation",
+      label: "SHINSAIBASHI / UNDERGROUND CAR PARK",
+    },
   ],
   "photo-199": [
     {
@@ -937,6 +942,11 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       id: "photo-201",
       kind: "same-neighbourhood",
       label: "SHINSAIBASHI AREA / DIFFERENT PLACE",
+    },
+    {
+      id: "daily-2026-08-road-trip",
+      kind: "urban-visit-documentation",
+      label: "SHINSAIBASHI / URBAN CONTEXT",
     },
   ],
   "photo-200": [
@@ -955,6 +965,11 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       kind: "same-neighbourhood",
       label: "SHINSAIBASHI AREA / DIFFERENT PLACE",
     },
+    {
+      id: "daily-2026-08-road-trip",
+      kind: "urban-visit-documentation",
+      label: "SHINSAIBASHI / URBAN CONTEXT",
+    },
   ],
   "photo-201": [
     {
@@ -971,6 +986,11 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       id: "photo-200",
       kind: "same-neighbourhood",
       label: "SHINSAIBASHI AREA / DIFFERENT PLACE",
+    },
+    {
+      id: "daily-2026-08-road-trip",
+      kind: "urban-visit-documentation",
+      label: "CRYSTA NAGAHORI / SHINSAIBASHI",
     },
   ],
   "photo-174": [
@@ -1402,6 +1422,11 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       kind: "same-aviation-collection",
       label: "AVIATION HALL / AIRCRAFT COLLECTION",
     },
+    {
+      id: "daily-2026-08-road-trip",
+      kind: "museum-visit-documentation",
+      label: "KAWAGUCHIKO AVIATION MUSEUM / 3 AUGUST 2026",
+    },
   ],
   "photo-253": [
     {
@@ -1428,6 +1453,11 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       id: "photo-259",
       kind: "shared-historical-display-context",
       label: "MUSEUM / HISTORICAL DISPLAYS",
+    },
+    {
+      id: "daily-2026-08-road-trip",
+      kind: "museum-visit-documentation",
+      label: "KAWAGUCHIKO AVIATION MUSEUM / HISTORICAL DISPLAY",
     },
   ],
   "photo-254": [
@@ -1456,6 +1486,11 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       kind: "same-aviation-collection",
       label: "AVIATION HALL / AIRCRAFT COLLECTION",
     },
+    {
+      id: "daily-2026-08-road-trip",
+      kind: "museum-visit-documentation",
+      label: "KAWAGUCHIKO AVIATION MUSEUM / AIRCRAFT DISPLAY",
+    },
   ],
   "photo-255": [
     {
@@ -1482,6 +1517,11 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       id: "photo-257",
       kind: "same-aviation-collection",
       label: "AVIATION HALL / AIRCRAFT COLLECTION",
+    },
+    {
+      id: "daily-2026-08-road-trip",
+      kind: "museum-visit-documentation",
+      label: "KAWAGUCHIKO AVIATION MUSEUM / AIRCRAFT DISPLAY",
     },
   ],
   "photo-256": [
@@ -1510,6 +1550,11 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       kind: "shared-historical-display-context",
       label: "MUSEUM / HISTORICAL DISPLAYS",
     },
+    {
+      id: "daily-2026-08-road-trip",
+      kind: "museum-visit-documentation",
+      label: "KAWAGUCHIKO AVIATION MUSEUM / HISTORICAL DISPLAY",
+    },
   ],
   "photo-257": [
     {
@@ -1536,6 +1581,11 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       id: "photo-255",
       kind: "same-aviation-collection",
       label: "AVIATION HALL / AIRCRAFT COLLECTION",
+    },
+    {
+      id: "daily-2026-08-road-trip",
+      kind: "museum-visit-documentation",
+      label: "KAWAGUCHIKO AVIATION MUSEUM / AIRCRAFT DISPLAY",
     },
   ],
   "photo-258": [
@@ -1564,6 +1614,11 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       kind: "shared-historical-display-context",
       label: "MUSEUM / HISTORICAL DISPLAYS",
     },
+    {
+      id: "daily-2026-08-road-trip",
+      kind: "museum-visit-documentation",
+      label: "KAWAGUCHIKO AVIATION MUSEUM / HISTORICAL DISPLAY",
+    },
   ],
   "photo-259": [
     {
@@ -1590,6 +1645,11 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       id: "photo-258",
       kind: "shared-historical-display-context",
       label: "MUSEUM / HISTORICAL DISPLAYS",
+    },
+    {
+      id: "daily-2026-08-road-trip",
+      kind: "museum-visit-documentation",
+      label: "KAWAGUCHIKO AVIATION MUSEUM / DISPLAY ASSEMBLY",
     },
   ],
   "photo-03": [
@@ -1864,6 +1924,11 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       id: "photo-76",
       kind: "near-duplicate-kyoto-street-frames",
       label: "KYOTO / NEAR-IDENTICAL BANNER STREET VIEW",
+    },
+    {
+      id: "daily-2026-08-road-trip",
+      kind: "kyoto-visit-documentation",
+      label: "KYOTO / BANNER STREET",
     },
   ],
   "photo-243": [
