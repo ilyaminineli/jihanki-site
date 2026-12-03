@@ -310,7 +310,7 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
     "buttons must reuse the existing engine hotspot and panel paths",
   );
 
-  const archiveStart = html.indexOf('<div id="products">');
+  const archiveStart = html.indexOf('<div id="products"');
   const archiveEnd = html.indexOf("</div>", archiveStart);
   assert.ok(
     archiveStart >= 0 && archiveEnd > archiveStart,
@@ -318,7 +318,7 @@ test("the new physical game-action bank is rendered, scene-mapped and isolated f
   );
   const archiveBank = html.slice(archiveStart, archiveEnd);
   assert.equal(
-    [...archiveBank.matchAll(/class="product"/g)].length,
+    [...archiveBank.matchAll(/class="product(?:\\s|")/g)].length,
     8,
     "all eight original archive selectors must remain present",
   );
@@ -502,14 +502,6 @@ test("the eight round controls use decorative SVG glyphs and full scene-specific
       "Open game status",
       "Open the game Pocket",
       "Open the game Field Notebook",
-      "Open the Uno-Misaki portal photograph",
-      "Open the Uno-Misaki interior photograph",
-      "Open the 25 July field diary",
-      "Open the bicycle-bell recording",
-      "Open the TUNNEL audiovisual work",
-      "Connect the portal and interior photographs",
-      "Connect the diary, bicycle bell, and audiovisual work",
-      "Return to Cabinet Forecourt",
       "Inspect the relay plate",
       "Listen at the return pipe",
       "Use the Carbon Slip at the slot",
@@ -518,6 +510,14 @@ test("the eight round controls use decorative SVG glyphs and full scene-specific
       "Toggle the return-pipe cycle between STEADY and THREE / REST",
       "Open the game Pocket",
       "Open the game Field Notebook",
+      "Open the Uno-Misaki portal photograph",
+      "Open the Uno-Misaki interior photograph",
+      "Open the 25 July field diary",
+      "Open the bicycle-bell recording",
+      "Open the TUNNEL audiovisual work",
+      "Connect the portal and interior photographs",
+      "Connect the diary, bicycle bell, and audiovisual work",
+      "Return to Cabinet Forecourt",
     ],
     "each scene-specific action must retain its complete accessible wording",
   );
