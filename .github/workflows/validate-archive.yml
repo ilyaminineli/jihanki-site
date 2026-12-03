@@ -86,8 +86,11 @@ jobs:
         continue-on-error: true
         run: node --test tests/*.test.mjs
 
-      - name: Validate generated offline shell
-        run: node scripts/build-service-worker-shell.mjs --check
+      - name: Regenerate and validate generated offline shell
+        run: |
+          node scripts/build-service-worker-shell.mjs --write
+          git diff --exit-code -- sw-shell.js
+          node scripts/build-service-worker-shell.mjs --check
 
       - name: Validate interface hierarchy and shell geometry
         run: node scripts/validate-interface.mjs
