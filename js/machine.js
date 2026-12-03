@@ -424,6 +424,7 @@
 
   function showHome() {
     mapReturnContext = null;
+    activeCategory = null;
     syncArchiveSlotState();
     applyTransition("NAVIGATE_HOME");
     window.JIHANKI_AUDIO.setState("idle");
