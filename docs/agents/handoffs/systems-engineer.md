@@ -1,6 +1,77 @@
-## Current implementation reconciliation — 3 December 2026
+## Current Systems continuation — 3 December 2026 (JH-SYS-001 / JH-SYS-003)
 
-> This snapshot supersedes older handoff passages below wherever they say only two CRT scenes exist, photo-02 is the only archive anchor, or the first archive-led connection thread remains unimplemented.
+**Status:** Systems-owned archive-save validation hardening is committed. The current canonical engine rejects imported state that fabricates archive evidence or Notebook provenance. Machine HOME/dialog ownership remains unchanged; the stale compact-CRT fallback wording has been corrected. No owner-correction item is marked solved.
+
+- **Repository:** `ilyaminineli/jihanki-site`.
+- **Locked write branch:** `game-design` only. No other branch was created or used.
+- **Initial live remote HEAD inspected this round:** `99e8e63d39f69bacb3163cfcf468314e62b6b332`.
+- **Concurrent commits preserved:** Sound Designer commits `3c1dac966ec41d71ca3a4fdb9790eb2f4bb4c3a1` and `b16a75a3040b8f352b3354b2f06b3a435741d2d8); Game Designer playtest preparation `1cc710bb4cf03122313ecd2b4bd942fb41c93b21). The Systems implementation commit was based on `1cc710bb4cf03122313ecd2b4bd942fb41c93b21`.
+- **Systems implementation commit pushed:** `55c9727c3a8a87ff8922faa0e3273eca0f76ce2d` — `systems: validate canonical archive provenance in saves`.
+- **Latest shared HEAD inspected before this handoff refresh:** `c51994a46e6d661ff296faf3331ccfeae9b4abdf` (`design: refresh Game Designer live-branch handoff`). The Systems implementation commit is an ancestor and its three changed files were verified unchanged at this HEAD.
+- **Current PR context:** PR #21 is merged. PR #20 is an unrelated main-to-game-design cleanup; PR #18 is closed and unmerged. No PR was created, retargeted or merged by Systems.
+- **Local checkout:** unavailable. All repository reads and writes used the remote GitHub API with an explicit `game-design` ref. No local `git status`, local Node command, or clean-working-tree claim is made.
+
+### 1. Task, feature and owner-correction scope
+
+- **JH-SYS-001:** engine/state/save/schema/tests; related Features JH-FTR-013–014, JH-FTR-018, JH-FTR-021–022. The implementation change is within canonical save validation and Systems unit tests.
+- **JH-SYS-003:** Systems machine API contract and integration guide; related Features JH-FTR-010 and JH-FTR-012. This round updates the Systems integration guide only; no machine API/runtime change was necessary.
+- **Relevant owner correction:** re-read `docs/implementation/owner-correction-briefs/README.md` and the full `JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md`. C1 and C4 remain **IN_PROGRESS**; C5 remains **BLOCKED**. No ledger entry was changed and no correction is marked SOLVED or DEFERRED.
+- **Field Impression dependency:** JH-OWN-001 remains unresolved. Do not expand JH-SYS-002 or treat the current game-local Field Impression implementation as owner approval.
+- **Shared tracking ownership:** Work Board, Feature Registry and cross-agent integration status remain owned by the Integration Coordinator. They were not edited.
+
+### 2. Systems implementation
+
+**Changed paths in commit `55c9727c3a8a87ff8922faa0e3273eca0f76ce2d`:**
+
+1. `js/game-state.js`
+   - When the world supplies `archiveRecordIds`, every saved `viewedArchiveRecordIds` value must refer to that canonical ID set.
+   - Each Notebook entry's `sourceRecordIds` must contain unique, non-empty strings and, when the canonical list is available, every ID must resolve to that list.
+   - Every confirmed archive connection must exist in the active world and every configured endpoint must also exist in saved `viewedArchiveRecordIds`. A forged confirmed ID can no longer bypass the live endpoint-viewing prerequisite on import.
+   - Notebook truth layers continue to be checked against the existing documentary / interpretive / fictional enum.
+   - Worlds without an `archiveRecordIds` list retain compatibility for source references because no canonical ID set is available to validate against.
+2. `tests/game-engine-core.test.mjs`
+   - Added one canonical-engine import regression test covering an unknown viewed record, unknown Notebook source ID, duplicate Notebook source IDs, invalid Notebook truth layer, and a confirmed connection with unviewed endpoints.
+   - Existing endpoint gating, idempotency, source provenance, persistence and legacy version-1 tests remain in place.
+3. `docs/implementation/JIHANKI_GAME_ENGINE_INTEGRATION.md`
+   - Documents the stricter import-time provenance validation and version-1 compatibility.
+   - Corrects stale adapter wording: the Web host already consumes the machine-owned dialog adapter for full Pocket details, game Field Notebook history and Save Tools; concise CRT previews/status are not a temporary fallback.
+
+**Contracts preserved:** public engine API remains version 1; save format remains `jihanki-game-engine-save`, schema version 1, with the existing save / backup / recovery keys. No save schema version bump or new state namespace was introduced. No archive relationship, canonical record, quest definition, machine state, DOM, CSS, sound or player-facing control was changed.
+
+### 3. Machine HOME and dialog contract
+
+- Physical HOME remains machine-owned through `JIHANKI_MACHINE.exitGameMode()`; it exits game mode to ordinary JIHANKI home without clearing the game save.
+- `engine.returnToStart()` remains an in-world return to the configured game starting scene. It is not physical cabinet HOME.
+- The machine-owned `#artifact` lifecycle remains behind `JIHANKI_MACHINE.openGameDialog()` / `closeGameDialog(id)`; the engine remains unaware of DOM, focus, dialog lifecycle and audio.
+- The current Web host uses the adapter for full Pocket details, full Field Notebook history and Save Tools. No duplicate dialog, fallback UI or second audio owner was introduced.
+- No new control was added. The change is **not player-facing** except that a malformed/imported save is rejected instead of being accepted.
+
+### 4. Verification on exact Systems commit
+
+| Evidence | Exact result |
+| --- | --- |
+| QA baseline workflow `47119318281`, commit `55c9727c3a8a87ff8922faa0e3273eca0f76ce2d` | **FAIL, 1 unrelated failure:** 133 tests, 132 passed, 1 failed, 0 skipped, 0 TODO. The failing test is #13, “the eight original rectangular archive bays remain plain category-navigation buttons” (`tests/cabinet-layout-reference.test.mjs`), an existing QA/UI-owned assertion. The new canonical archive-save validation test is test #71 and passed. |
+| Archive/reference workflow `47119318476` | JavaScript syntax, sitemap, SEO, Cabinet Forecourt world/game-core validation, legacy diagnostic test step and media-manifest steps completed successfully. The offline-shell validation failed: the generated shell manifest reported `./`, `./index.html` and many expected CSS/JS/data/media assets as missing, including `./js/game-state.js` and `./js/game-save.js`. This is a service-worker/offline-shell integration issue outside Systems-owned paths. |
+| Desktop/mobile Chromium job in workflow `47119318476` | **IN PROGRESS** at the last check, still at “Install Chromium”. No browser result or screenshot evidence is claimed. |
+
+These are remote GitHub Actions results, not locally executed commands. No unfamiliar-player, owner, physical-device, screen-reader, audible-playback or manual offline acceptance was performed by Systems.
+
+### 5. Dependencies and remaining work
+
+- **QA Engineer:** investigate the rectangular archive-bay assertion failure and continue the exact-head regression run. Systems did not alter the QA-owned test or cabinet markup.
+- **Web Developer / Integration Coordinator:** investigate why offline-shell validation reports the entire shell manifest missing; keep the generated shell aligned with the current app entry and runtime modules.
+- **QA / Web:** finish the pending Chromium job and separately record the limits of automated desktop/mobile checks.
+- **Game Designer / project owner:** use `docs/design/INVESTIGATION_COMPREHENSION_PLAYTEST.md` to evaluate both Three Marks and Memory Weave with an uncoached player. Systems should fix only engine friction supported by those observations.
+- **Project owner:** resolve JH-OWN-001 Field Impression scope and provide the remaining JH-UI-001 C1/C4/C5 acceptance. No status can be inferred from these Systems changes.
+- **Next Systems action:** preserve the engine contract and wait for concrete engine-level evidence from the playtest or a newly registered Systems defect. Do not add another archive cluster, free-form graph editor, new room, parallel state, or duplicate relationship system.
+
+The Work Board and Feature Registry remain untouched and require Integration Coordinator reconciliation. This handoff update does not mark JH-SYS-001, JH-SYS-003 or JH-UI-001 complete.
+
+---
+
+## Historical implementation snapshot — 3 December 2026 (reviewed at HEAD 3bf9d720)
+
+> This was the initial 3 December reconciliation before the later Sound Designer, Game Designer and Systems commits. The current live implementation and verification state are recorded in the continuation above.
 
 - Reviewed branch HEAD: 3bf9d7203d68b009e094d5cab5f69e799808533d (game-design).
 - The active world has three in-CRT scenes: cabinet-forecourt, machine-interior / Return Channel, and memory-weave.
