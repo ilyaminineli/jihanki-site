@@ -248,6 +248,12 @@ async function runViewport(browser, spec) {
     tested: false,
     reason: "desktop-only width control",
   };
+  let wideRelationAudit = {
+    tested: false,
+    reason: "desktop-only wide mode",
+  };
+  let mapFitAudit = [];
+
   if (!spec.mobile) {
     await activate(page.locator("#sound"));
     await page.waitForFunction(
@@ -338,6 +344,84 @@ async function runViewport(browser, spec) {
     fullPage: true,
     animations: "disabled",
   });
+  // Check the wide reading window against a record with both related image
+  // cards and a Location Index. The preview must not intrude into its copy.
+  const locationRecord = page.locator('[data-archive-id="photo-06"]');
+  await locationRecord.waitFor({ state: "visible", timeout: 10000 });
+  await activate(locationRecord);
+  await page.locator("#artifact-content .artifact-title").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  if (!spec.mobile) {
+    await activate(page.locator("#artifact-width-toggle"));
+    await page.locator("#artifact .artifact-window--wide").waitFor({
+      state: "visible",
+      timeout: 5000,
+    });
+    const wideRelationMetrics = await page.evaluate(() => {
+      const cards = [
+        ...document.querySelectorAll(
+          "#artifact-content .artifact-relations .relation-card:not(.relation-card--text-only)",
+        ),
+      ];
+      const geometry = cards.map((card) => {
+        const preview = card.querySelector(".relation-card-preview");
+        const copy = card.querySelector(".relation-copy");
+        if (!preview || !copy) return null;
+        const image = preview.getBoundingClientRect();
+        const text = copy.getBoundingClientRect();
+        return {
+          gap: Math.round((text.left - image.right) * 100) / 100,
+          previewWidth: Math.round(image.width * 100) / 100,
+        };
+      }).filter(Boolean);
+      const locationSection = document.querySelector(
+        "#artifact-content .artifact-locations",
+      );
+      const locationButtons = [
+        ...(locationSection?.querySelectorAll(".location-link") || []),
+      ];
+      return {
+        imageCards: geometry.length,
+        geometry,
+        locationCount: locationButtons.length,
+        locationFontSize: locationButtons.length
+          ? parseFloat(getComputedStyle(locationButtons[0]).fontSize)
+          : 0,
+        locationMinHeight: locationButtons.length
+          ? Math.min(...locationButtons.map((button) => button.getBoundingClientRect().height))
+          : 0,
+      };
+    });
+    if (!wideRelationMetrics.imageCards)
+      fail(spec.name + ": wide relation layout did not expose image-backed relation cards.");
+    if (wideRelationMetrics.geometry.some((item) => item.gap < 6))
+      fail(spec.name + ": relation-copy overlaps or crowds its thumbnail in wide mode.");
+    if (
+      !wideRelationMetrics.locationCount ||
+      wideRelationMetrics.locationFontSize < 11 ||
+      wideRelationMetrics.locationMinHeight < 40
+    )
+      fail(spec.name + ": wide LOCATION INDEX controls remain too small.");
+    await page.screenshot({
+      path: resolve(outputDir, spec.name + "-artifact-wide-relations.png"),
+      fullPage: true,
+      animations: "disabled",
+    });
+    await activate(page.locator("#artifact-width-toggle"));
+  }
+  await activate(page.locator("#artifact-close"));
+  await page.waitForFunction(
+    () => !document.getElementById("artifact")?.classList.contains("open"),
+    null,
+    { timeout: 5000 },
+  );
+  wideRelationAudit = {
+    tested: !spec.mobile,
+    reason: spec.mobile ? "desktop-only wide mode" : null,
+  };
+
   // Enter the game from the canonical PHOTO record; the cabinet remains the page.
   const cabinetUrl = page.url();
   const photoRecord = page.locator('[data-archive-id="photo-02"]');
@@ -1749,6 +1833,84 @@ async function runViewport(browser, spec) {
   });
   await activate(page.locator("#artifact-close"));
 
+  // Memory, Places and Trails should all fit their visible pins instead of
+  // defaulting to the full, mostly empty map artboard. Test in wide mode too.
+  await activate(page.locator('[data-home-action="map"]'));
+  await page.locator("#artifact .map-canvas").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  if (!spec.mobile) {
+    await activate(page.locator("#artifact-width-toggle"));
+    await page.locator("#artifact .artifact-window--wide").waitFor({
+      state: "visible",
+      timeout: 5000,
+    });
+  }
+  for (const mode of ["memory", "geography", "trails"]) {
+    if (mode !== "memory") await activate(page.locator('[data-map-mode="' + mode + '"]'));
+    const expectedClass =
+      mode === "geography" ? "map-place-mode" : "map-" + mode + "-mode";
+    await page.waitForFunction(
+      (className) => document.querySelector("#artifact .map-canvas")?.classList.contains(className),
+      expectedClass,
+      { timeout: 10000 },
+    );
+    const metrics = await page.evaluate(() => {
+      const canvas = document.querySelector("#artifact .map-canvas");
+      const layer = canvas?.querySelector(".map-pan-layer");
+      const canvasRect = canvas?.getBoundingClientRect();
+      const pins = [...(layer?.querySelectorAll(".map-pin") || [])];
+      const overflow = pins.filter((pin) => {
+        const rect = pin.getBoundingClientRect();
+        return (
+          rect.left < canvasRect.left - 1 ||
+          rect.top < canvasRect.top - 1 ||
+          rect.right > canvasRect.right + 1 ||
+          rect.bottom > canvasRect.bottom + 1
+        );
+      });
+      return {
+        pinCount: pins.length,
+        outsideCount: overflow.length,
+        scale: Number(layer?.dataset.panScale || 0),
+        legendFontSize: parseFloat(
+          getComputedStyle(canvas?.closest(".memory-map-panel")?.querySelector(".map-legend")).fontSize,
+        ),
+        legendText: canvas?.closest(".memory-map-panel")?.querySelector(".map-legend")?.innerText || "",
+      };
+    });
+    if (!metrics.pinCount || !metrics.scale || metrics.outsideCount)
+      fail(spec.name + ": " + mode + " map did not fit its visible pins within the canvas.");
+    if (!spec.mobile && metrics.legendFontSize < 11)
+      fail(spec.name + ": wide map legend is not using the readable wide-view scale.");
+    mapFitAudit.push({ mode, ...metrics });
+    await page.screenshot({
+      path: resolve(outputDir, spec.name + "-map-" + mode + "-fit.png"),
+      fullPage: true,
+      animations: "disabled",
+    });
+  }
+  if (!spec.mobile) {
+    await activate(page.locator('[data-map-mode="geography"]'));
+    const indexSummary = page.locator("#artifact-content .map-place-index > summary");
+    await indexSummary.waitFor({ state: "visible", timeout: 10000 });
+    await activate(indexSummary);
+    const indexMetrics = await page.evaluate(() => {
+      const summary = document.querySelector("#artifact-content .map-place-index > summary");
+      const first = document.querySelector("#artifact-content .map-place-index .map-place-list button");
+      return {
+        summaryFontSize: parseFloat(getComputedStyle(summary).fontSize),
+        itemFontSize: first ? parseFloat(getComputedStyle(first).fontSize) : 0,
+        itemHeight: first ? first.getBoundingClientRect().height : 0,
+      };
+    });
+    if (indexMetrics.summaryFontSize < 12 || indexMetrics.itemFontSize < 11 || indexMetrics.itemHeight < 40)
+      fail(spec.name + ": wide Place Index remains too small to read or select.");
+  }
+  await activate(page.locator("#artifact-close"));
+  mapFitAudit.push({ placeIndexWide: !spec.mobile });
+
   // Aokigahara standalone page: real image, section navigation and internal links.
   await page.goto(new URL("/projects/aokigahara/", baseUrl).toString(), {
     waitUntil: "domcontentloaded",
@@ -1816,6 +1978,8 @@ async function runViewport(browser, spec) {
     cabinetAxe,
     keyboardFocus,
     artifactWidthAudit,
+    wideRelationAudit,
+    mapFitAudit,
     chronologyAudit,
     forecourt,
     forecourtMetrics,

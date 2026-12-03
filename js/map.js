@@ -944,17 +944,10 @@
         bottom: Math.max(...boxes.map((box) => box.bottom)),
       };
     };
-    // Country-level views fit the complete prefecture SVG. Trail view instead
-    // frames only its stops, so a short regional sequence remains readable.
-    const viewBounds = () =>
-      canvas.classList.contains("map-trails-mode")
-        ? contentBounds()
-        : {
-            left: 0,
-            top: 0,
-            right: layer.offsetWidth,
-            bottom: layer.offsetHeight,
-          };
+    // Fit the visible evidence in every mode. The unused margins of the
+    // country-sized map artboard should not dictate the initial zoom; Trails,
+    // Memory and Places all frame their own pins and labels.
+    const viewBounds = () => contentBounds();
     const clampPosition = (x, y, scale) => {
       const bounds = viewBounds();
       const width = bounds.right - bounds.left,

@@ -77,6 +77,11 @@
   function applyArtifactWideMode(announceChange = false) {
     const wide = artifactWidePreference && desktopArtifactMedia.matches;
     artifactWindow?.classList.toggle("artifact-window--wide", wide);
+    // Refit an open memory map after the window changes width so its content
+    // remains centred and uses the available reading surface.
+    artifactContent
+      .querySelector(".map-canvas")
+      ?.__jihankiMapController?.fit?.();
     if (artifactWidthToggle) {
       artifactWidthToggle.setAttribute("aria-pressed", String(wide));
       artifactWidthToggle.textContent = wide ? "STANDARD WIDTH" : "WIDE VIEW";
