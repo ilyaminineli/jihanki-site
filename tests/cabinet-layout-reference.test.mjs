@@ -3,26 +3,14 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const root = new URL("../", import.meta.url);
-
-async function readProjectFile(relativePath) {
-  return readFile(new URL(relativePath, root), "utf8");
-}
-
-function measurementBlock(source, name) {
-  const marker = "/* " + name + " */";
-  const start = source.indexOf(marker);
-  assert.ok(start >= 0, "layout reference must contain " + marker);
-  const bodyStart = start + marker.length;
-  const nextMarker = source.indexOf("\n/*", bodyStart);
-  return source.slice(bodyStart, nextMarker < 0 ? source.length : nextMarker);
-}
+const read = (path) => readFile(new URL(path, root), "utf8");
 
 function cssRule(source, selector) {
   const start = source.indexOf(selector + " {");
-  assert.ok(start >= 0, "live stylesheet must define " + selector);
+  assert.ok(start >= 0, "mapping stylesheet must define " + selector);
   const open = source.indexOf("{", start);
   const close = source.indexOf("}", open);
-  assert.ok(close > open, "live CSS rule must close for " + selector);
+  assert.ok(close > open, "CSS rule must close for " + selector);
   return source.slice(open + 1, close);
 }
 
@@ -30,175 +18,190 @@ function px(block, property) {
   const match = block.match(
     new RegExp("(?:^|\\n)\\s*" + property + ":\\s*([0-9.]+)px\\s*;"),
   );
-  assert.ok(match, "expected a pixel " + property + " declaration");
+  assert.ok(match, "expected pixel " + property + " declaration");
   return Number(match[1]);
 }
 
 function near(actual, expected, tolerance, message) {
   assert.ok(
     Math.abs(actual - expected) <= tolerance,
-    message + " (actual " + actual + ", reference " + expected + ")",
+    message + " (actual " + actual + ", expected " + expected + ")",
   );
 }
 
-test("new cabinet layout measurements match the live artwork, CRT and side-control geometry", async () => {
-  const reference = await readProjectFile("css/layout/jihanki_layout.css");
-  const shell = await readProjectFile("css/machine-shell.css");
-  const screen = await readProjectFile("css/machine-screen.css");
+test("the Figma CRT bounds and safe content geometry are the active machine mapping", async () => {
+  const [html, mapping] = await Promise.all([
+    read("index.html"),
+    read("css/machine-ui-mapping.css"),
+  ]);
+  assert.ok(html.includes('href="css/machine-ui-mapping.css"'));
+  assert.ok(
+    html.indexOf('href="css/machine-ui-mapping.css"') >
+      html.indexOf('href="css/crt-game.css"'),
+    "the measured mapping must load after legacy component styles",
+  );
+  const screen = cssRule(mapping, "#screen");
+  near(px(screen, "left"), 194, 0.01, "CRT left");
+  near(px(screen, "top"), 160, 0.01, "CRT top");
+  near(px(screen, "width"), 510, 0.01, "CRT width");
+  near(px(screen, "height"), 380, 0.01, "CRT height");
 
-  const comparisons = [
-    {
-      label: "cabinet artwork",
-      ref: "jihanki_img",
-      css: shell,
-      selector: "#jihanki",
-    },
-    { label: "CRT", ref: "screen", css: screen, selector: "#screen" },
-    {
-      label: "MEMORY / PICK UP",
-      ref: "pick_up",
-      css: shell,
-      selector: "#memory-button",
-    },
-    { label: "HOME", ref: "home_button", css: shell, selector: "#home-button" },
-    { label: "COIN", ref: "coin_insert", css: shell, selector: "#coin-button" },
+  const content = cssRule(mapping, "#screen-content");
+  near(px(content, "left"), 22, 0.01, "CRT safe inset left");
+  near(px(content, "top"), 20, 0.01, "CRT safe inset top");
+  const tokens = mapping.match(/--jhk-crt-content-width:\\s*([0-9.]+)px/)?.[1];
+  const height = mapping.match(/--jhk-crt-content-height:\\s*([0-9.]+)px/)?.[1];
+  near(Number(tokens), 201.96, 0.01, "unscaled CRT content width");
+  near(Number(height), 137.91, 0.01, "unscaled CRT content height");
+  assert.match(mapping, /calc\(44px \/ var\(--jhk-crt-scale-y\)\)/);
+  assert.match(mapping, /calc\(184px \/ var\(--jhk-crt-scale-y\)\)/);
+  assert.match(mapping, /calc\(52px \/ var\(--jhk-crt-scale-y\)\)/);
+  assert.match(mapping, /calc\(32px \/ var\(--jhk-crt-scale-y\)\)/);
+});
+
+test("the eight printed ticket bays are passive and match the Figma positions", async () => {
+  const [html, mapping] = await Promise.all([
+    read("index.html"),
+    read("css/machine-ui-mapping.css"),
+  ]);
+  const bays = [
+    ["video", 80, 625],
+    ["photo", 240, 625],
+    ["utau", 400, 625],
+    ["text", 560, 625],
+    ["music", 80, 951],
+    ["sound", 240, 951],
+    ["notes", 400, 951],
+    ["performance", 560, 951],
   ];
+  const commonBay = cssRule(mapping, "#products .memory-bay");
+  near(px(commonBay, "width"), 136, 0.01, "preview bay width");
+  near(px(commonBay, "height"), 245, 0.01, "preview bay height");
+  const ticket = cssRule(mapping, "#products .memory-ticket");
+  near(px(ticket, "left"), 12, 0.01, "ticket inset left");
+  near(px(ticket, "top"), 33, 0.01, "ticket inset top");
+  near(px(ticket, "width"), 112, 0.01, "ticket width");
+  near(px(ticket, "height"), 150, 0.01, "ticket height");
 
-  for (const item of comparisons) {
-    const measured = measurementBlock(reference, item.ref);
-    const implemented = cssRule(item.css, item.selector);
-    for (const property of ["left", "top", "width", "height"]) {
-      near(
-        px(implemented, property),
-        px(measured, property),
-        0.01,
-        item.label +
-          " " +
-          property +
-          " must match the supplied layout measurement",
-      );
-    }
+  const productsStart = html.indexOf('<div id="products"');
+  const productsEnd = html.indexOf("</div>", productsStart);
+  const products = html.slice(productsStart, productsEnd);
+  assert.match(products, /aria-hidden="true"/);
+  assert.doesNotMatch(products, /<button\b/);
+  for (const [id, left, top] of bays) {
+    const rule = cssRule(mapping, "#memory-bay-" + id);
+    near(px(rule, "left"), left, 0.01, "memory bay " + id + " left");
+    near(px(rule, "top"), top, 0.01, "memory bay " + id + " top");
+    assert.ok(html.includes('id="memory-bay-' + id + '"'));
   }
 });
 
-test("the existing eight archive selectors align with the supplied eight slot measurements", async () => {
-  const reference = await readProjectFile("css/layout/jihanki_layout.css");
-  const shell = await readProjectFile("css/machine-shell.css");
-
-  const selectors = [
-    ["slot_1", "#video"],
-    ["slot_2", "#photo"],
-    ["slot_3", "#note"],
-    ["slot_4", "#yokai"],
-    ["slot_5", "#music"],
-    ["slot_6", "#sound"],
-    ["slot_7", "#text"],
-    ["slot_8", "#other"],
+test("numbered category selectors replace the old clickable ticket bays", async () => {
+  const [html, mapping] = await Promise.all([
+    read("index.html"),
+    read("css/machine-ui-mapping.css"),
+  ]);
+  const expected = [
+    ["video", 156, 913],
+    ["photo", 313, 913],
+    ["note", 470, 913],
+    ["yokai", 627, 913],
+    ["music", 156, 1248],
+    ["sound", 313, 1248],
+    ["text", 470, 1248],
+    ["other", 627, 1248],
   ];
-  const commonProduct = cssRule(shell, ".product");
-
-  for (const [slot, selector] of selectors) {
-    const measured = measurementBlock(reference, slot);
-    const implemented = cssRule(shell, selector);
-    near(
-      px(commonProduct, "width"),
-      px(measured, "width"),
-      0.01,
-      selector + " slot width",
-    );
-    near(
-      px(commonProduct, "height"),
-      px(measured, "height"),
-      0.01,
-      selector + " slot height",
-    );
-    near(
-      px(implemented, "left"),
-      px(measured, "left"),
-      1.0,
-      selector + " horizontal slot position",
-    );
-    near(
-      px(implemented, "top"),
-      px(measured, "top"),
-      1.0,
-      selector + " vertical slot position",
+  const bankStart = html.indexOf('<div id="product-selectors"');
+  const bankEnd = html.indexOf("</div>", bankStart);
+  const bank = html.slice(bankStart, bankEnd);
+  assert.match(bank, /role="group"/);
+  assert.equal((bank.match(/class="product"/g) || []).length, 8);
+  assert.match(mapping, /width: max\(74px, calc\(44px \/ var\(--scale, 1\)\)\)/);
+  assert.match(mapping, /height: max\(74px, calc\(44px \/ var\(--scale, 1\)\)\)/);
+  assert.match(mapping, /min-width: 44px/);
+  assert.match(mapping, /min-height: 44px/);
+  for (const [id, left, top] of expected) {
+    const rule = cssRule(mapping, "#" + id);
+    near(px(rule, "left"), left, 0.01, id + " selector centre x");
+    near(px(rule, "top"), top, 0.01, id + " selector centre y");
+    assert.ok(
+      bank.includes('id="' + id + '"') &&
+        bank.includes('data-slot-key="' + (expected.findIndex((item) => item[0] === id) + 1) + '"'),
+      id + " must keep its category identity and keyboard number",
     );
   }
 });
 
-test("the measured game-action bank geometry is implemented inside the shared cabinet viewport", async () => {
-  const reference = await readProjectFile("css/layout/jihanki_layout.css");
-  const html = await readProjectFile("index.html");
-  const css = await readProjectFile("css/game-action-buttons.css");
-
-  assert.ok(
-    html.includes('href="css/game-action-buttons.css"'),
-    "the implemented controls must load their dedicated CSS",
-  );
-  assert.equal(
-    html.includes("css/layout/jihanki_layout.css"),
-    false,
-    "the raw measurement export must not be loaded as executable CSS",
-  );
-
-  const bankMatch = html.match(
-    /<div\s+id="game-action-buttons"[\s\S]*?<\/div>/,
-  );
-  assert.ok(
-    bankMatch,
-    "the secondary action bank must exist in the original cabinet DOM",
-  );
-  const bank = bankMatch[0];
-  const container = cssRule(css, "#game-action-buttons");
-  assert.ok(
-    container.includes("left: 0;"),
-    "game-action bank left must be zero on the shared machine canvas",
-  );
-  assert.ok(
-    container.includes("top: 0;"),
-    "game-action bank top must be zero on the shared machine canvas",
-  );
-  near(px(container, "width"), 904, 0.01, "game-action bank canvas width");
-  near(px(container, "height"), 1656, 0.01, "game-action bank canvas height");
-
-  const commonButton = cssRule(css, ".game-action-button");
-  for (let index = 1; index <= 8; index += 1) {
-    const name = "button_" + index;
-    const id = "game-action-" + index;
-    const measured = measurementBlock(reference, name);
-    const buttonRule = cssRule(css, "#" + id);
-    const buttonStart = bank.search(new RegExp('<button\\s+id="' + id + '"'));
-    assert.ok(buttonStart >= 0, id + " must exist in the action bank markup");
-    const buttonEnd = bank.indexOf("</button>", buttonStart);
-    assert.ok(
-      buttonEnd > buttonStart,
-      id + " must be a complete button element",
-    );
-    const buttonMarkup = bank.slice(buttonStart, buttonEnd);
-    assert.ok(
-      buttonMarkup.includes('data-game-control="' + name + '"'),
-      id + " must refer to its measured layout position",
-    );
-
-    near(px(commonButton, "width"), px(measured, "width"), 0.01, id + " width");
-    near(
-      px(commonButton, "height"),
-      px(measured, "height"),
-      0.01,
-      id + " height",
-    );
-    near(
-      px(buttonRule, "left"),
-      px(measured, "left"),
-      0.01,
-      id + " horizontal position",
-    );
-    near(
-      px(buttonRule, "top"),
-      px(measured, "top"),
-      0.01,
-      id + " vertical position",
-    );
+test("the game-action bank reuses the same eight physical selector centres", async () => {
+  const [html, gameCss, mapping] = await Promise.all([
+    read("index.html"),
+    read("css/game-action-buttons.css"),
+    read("css/machine-ui-mapping.css"),
+  ]);
+  assert.ok(html.includes('id="game-action-buttons"'));
+  const expected = [
+    ["game-action-1", 156, 913],
+    ["game-action-2", 313, 913],
+    ["game-action-3", 470, 913],
+    ["game-action-4", 627, 913],
+    ["game-action-5", 156, 1248],
+    ["game-action-6", 313, 1248],
+    ["game-action-7", 470, 1248],
+    ["game-action-8", 627, 1248],
+  ];
+  const common = cssRule(mapping, ".game-action-button");
+  assert.match(common, /width: max\(74px/);
+  assert.match(common, /height: max\(74px/);
+  for (const [id, left, top] of expected) {
+    const rule = cssRule(mapping, "#" + id);
+    near(px(rule, "left"), left, 0.01, id + " centre x");
+    near(px(rule, "top"), top, 0.01, id + " centre y");
   }
+  const container = cssRule(gameCss, "#game-action-buttons");
+  near(px(container, "width"), 904, 0.01, "action bank canvas width");
+  near(px(container, "height"), 1656, 0.01, "action bank canvas height");
+  assert.match(mapping, /#product-selectors \.product/);
+  assert.match(mapping, /#game-action-buttons \{/);
+});
+
+test("live C1, C3 HOME and C4 controls are remapped without activating future placeholders", async () => {
+  const [html, mapping] = await Promise.all([
+    read("index.html"),
+    read("css/machine-ui-mapping.css"),
+  ]);
+  assert.match(mapping, /#coin-button \{[\s\S]*?left: calc\(810px/);
+  assert.match(mapping, /#coin-button \{[\s\S]*?width: max\(58px/);
+  assert.match(mapping, /#memory-button \{[\s\S]*?left: calc\(453\.5px/);
+  assert.match(mapping, /#memory-button \{[\s\S]*?width: 539px/);
+  assert.match(mapping, /#home-button \{[\s\S]*?left: calc\(807\.5px/);
+  for (const id of [
+    "refund-credit-placeholder",
+    "archive-access-placeholder",
+    "audio-toggle-placeholder",
+    "return-lever-placeholder",
+    "service-lock-placeholder",
+    "credit-indicator-placeholder",
+  ]) {
+    assert.match(html, new RegExp('id="' + id + '"[^>]*hidden'));
+    assert.match(mapping, new RegExp("#" + id));
+  }
+  assert.match(
+    html,
+    /id="home-button"[\s\S]*?aria-label="Home"/,
+    "HOME must remain the live cabinet control in the overlapping C3 region",
+  );
+});
+
+test("the six future CRT states share one reusable A1–A4 grid", async () => {
+  const mapping = await read("css/machine-ui-mapping.css");
+  const html = await read("index.html");
+  assert.ok(html.includes('href="css/machine-ui-mapping.css"'));
+  assert.match(mapping, /\.crt-game-zone-a1/);
+  assert.match(mapping, /\.crt-game-zone-a2/);
+  assert.match(mapping, /\.crt-game-zone-a3/);
+  assert.match(mapping, /\.crt-game-zone-a4/);
+  assert.match(mapping, /grid-template-rows:[\s\S]*calc\(44px/);
+  assert.match(mapping, /minmax\(0, calc\(184px/);
+  assert.match(mapping, /calc\(52px/);
+  assert.match(mapping, /calc\(32px/);
 });
