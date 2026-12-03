@@ -37,18 +37,22 @@ const OPTIONAL_STRINGS = [
 function validArchiveDate(value) {
   if (typeof value !== "string") return false;
   if (/^\d{4}$/.test(value)) return true;
-  const match = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(value);
+  const match = /^(\d{4})-(\d{2})(?:-(\d{2})(?:T(\d{2}):(\d{2}))?)?$/.exec(value);
   if (!match) return false;
   const year = Number(match[1]),
     month = Number(match[2]),
-    day = match[3] ? Number(match[3]) : null;
+    day = match[3] ? Number(match[3]) : null,
+    hour = match[4] === undefined ? null : Number(match[4]),
+    minute = match[5] === undefined ? null : Number(match[5]);
   if (month < 1 || month > 12) return false;
-  if (day === null) return true;
+  if (day === null) return hour === null && minute === null;
   const date = new Date(Date.UTC(year, month - 1, day));
   return (
     date.getUTCFullYear() === year &&
     date.getUTCMonth() === month - 1 &&
-    date.getUTCDate() === day
+    date.getUTCDate() === day &&
+    (hour === null || (hour >= 0 && hour <= 23)) &&
+    (minute === null || (minute >= 0 && minute <= 59))
   );
 }
 
@@ -92,7 +96,7 @@ export function validateRecordSchema(record) {
     record.date !== "" &&
     !validArchiveDate(record.date)
   ) {
-    errors.push("date must use YYYY, YYYY-MM or a real YYYY-MM-DD date");
+    errors.push("date must use YYYY, YYYY-MM, a real YYYY-MM-DD date, or YYYY-MM-DDTHH:mm");
   }
 
   if (record.url) {
