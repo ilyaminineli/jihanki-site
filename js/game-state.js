@@ -271,9 +271,15 @@
         (definition.world.archiveConnections || []).map((item) => item.id),
       );
       if (!uniqueStrings(state.confirmedArchiveConnectionIds))
-        errors.push("confirmedArchiveConnectionIds must contain unique non-empty strings");
-      else if (state.confirmedArchiveConnectionIds.some((id) => !connectionIds.has(id)))
-        errors.push("confirmedArchiveConnectionIds contains an unknown archive connection");
+        errors.push(
+          "confirmedArchiveConnectionIds must contain unique non-empty strings",
+        );
+      else if (
+        state.confirmedArchiveConnectionIds.some((id) => !connectionIds.has(id))
+      )
+        errors.push(
+          "confirmedArchiveConnectionIds contains an unknown archive connection",
+        );
     }
     if (Array.isArray(state.eventLog) && state.eventLog.length > EVENT_LIMIT)
       errors.push("eventLog exceeds the configured limit");

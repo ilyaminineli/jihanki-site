@@ -27,10 +27,7 @@
       "description": "The display shows a vending machine beneath a roadside shelter. Its CRT is on, but there is no clear instruction on the screen.",
       "orientation": "Open PHOTO / photo-02, then select FOLLOW RETURN TRACE to enter or resume this view. HOME returns to JIHANKI home without deleting your game save. Select BACK TO TRACE after browsing an archive record.",
       "entryConditions": [],
-      "exits": [
-        "machine-interior",
-        "memory-weave"
-      ],
+      "exits": ["machine-interior", "memory-weave"],
       "spots": [
         {
           "id": "cabinet-face",
@@ -109,9 +106,7 @@
       "description": "A small service diagram shows a relay plate, a return pipe and a paper slot. Three marks are stamped beside the relay.",
       "orientation": "Select BACK TO TRACE to return here after archive browsing. MEMORY / PICK UP opens your Pocket. HOME returns to JIHANKI home without deleting your game save. Select RETURN TO CABINET FORECOURT to leave this view.",
       "entryConditions": [],
-      "exits": [
-        "cabinet-forecourt"
-      ],
+      "exits": ["cabinet-forecourt"],
       "spots": [
         {
           "id": "relay-plate",
@@ -203,9 +198,7 @@
       "environment": "crt-memory-weave",
       "description": "A working table for one documented visit. Open the canonical archive sources first, then confirm the relationships they establish together. No source is hidden behind this scene.",
       "orientation": "Open each of the five archive records with the cabinet controls. The two connection actions become available when their source records have been viewed. RETURN takes you back to the Cabinet Forecourt. The archive itself remains browsable at all times.",
-      "exits": [
-        "cabinet-forecourt"
-      ],
+      "exits": ["cabinet-forecourt"],
       "archiveRecordIds": [
         "photo-251",
         "photo-206",
@@ -326,12 +319,8 @@
       "sourceRecordIds": [],
       "stackable": false,
       "persistent": true,
-      "useTargets": [
-        "slip-slot"
-      ],
-      "availableSceneIds": [
-        "cabinet-forecourt"
-      ]
+      "useTargets": ["slip-slot"],
+      "availableSceneIds": ["cabinet-forecourt"]
     },
     {
       "id": "obj-return-rubbing",
@@ -411,10 +400,7 @@
       "id": "uno-misaki-two-views",
       "title": "Two views of one passage",
       "relationKind": "same-named-location / two photographic viewpoints",
-      "endpointRecordIds": [
-        "photo-251",
-        "photo-206"
-      ],
+      "endpointRecordIds": ["photo-251", "photo-206"],
       "truthLayer": "documentary",
       "discoveryText": "The portal photograph names 宇の岬トンネル (Uno-Misaki Tunnel); the illuminated interior photograph is catalogued to that same tunnel and the same 25 July 2026 visit. Together they establish two views of one named passage. They do not establish the exact order in which the photographs were taken or a frame-by-frame route through the tunnel.",
       "response": "CONNECTION CONFIRMED / THE NAMED PORTAL AND ILLUMINATED INTERIOR BELONG TO THE SAME DOCUMENTED TUNNEL VISIT."
@@ -423,11 +409,7 @@
       "id": "uno-misaki-field-to-work",
       "title": "A visit becomes a work",
       "relationKind": "dated field observation / recording / audiovisual work",
-      "endpointRecordIds": [
-        "daily-2026-07-25",
-        "sound-12",
-        "tunnel"
-      ],
+      "endpointRecordIds": ["daily-2026-07-25", "sound-12", "tunnel"],
       "truthLayer": "interpretive",
       "discoveryText": "The 25 July diary says photographs and sounds were made during the Uno-Misaki Tunnel visit. The sound record identifies sound-12 as the bicycle bell rung there; the audiovisual work TUNNEL is linked to the same field encounter and treats the tunnel as a space that preserves recorded traces. Read together, the records connect a dated visit, a specific sound object, and a later audiovisual work. This does not prove that the bicycle bell is audible in the finished video.",
       "response": "CONNECTION CONFIRMED / A DATED VISIT, ITS BICYCLE-BELL RECORDING, AND THE TUNNEL AUDIOVISUAL WORK FORM ONE FIELD-MEMORY THREAD."

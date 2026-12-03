@@ -97,7 +97,11 @@ test("the canonical index entry preserves the original physical JIHANKI cabinet"
     "the physical pickup control must remain present",
   );
 
-  assert.match(html, /<div id="products"[^>]*>/, "the archive slot bank must have a stable container");
+  assert.match(
+    html,
+    /<div id="products"[^>]*>/,
+    "the archive slot bank must have a stable container",
+  );
   const selectorCount = [...html.matchAll(/class="product"/g)].length;
   assert.equal(
     selectorCount,
@@ -360,7 +364,11 @@ test("the eight physical selectors preserve archive navigation inside game mode"
   for (const row of selectorRows) {
     assert.match(design, row, "Game Design §5 must preserve " + row);
   }
-  assert.match(html, /<div id="products"[^>]*>/, "the original archive slot bank must remain in index.html");
+  assert.match(
+    html,
+    /<div id="products"[^>]*>/,
+    "the original archive slot bank must remain in index.html",
+  );
   assert.equal(
     [...html.matchAll(/class="product"/g)].length,
     8,
@@ -380,11 +388,14 @@ test("the eight physical selectors preserve archive navigation inside game mode"
     const idIndex = html.indexOf('id="' + id + '"');
     const buttonStart = html.lastIndexOf("<button", idIndex);
     const buttonEnd = html.indexOf("</button>", idIndex);
-    assert.ok(buttonStart >= 0 && buttonEnd > idIndex, "slot #" + id + " must remain a complete native button");
+    assert.ok(
+      buttonStart >= 0 && buttonEnd > idIndex,
+      "slot #" + id + " must remain a complete native button",
+    );
     const button = html.slice(buttonStart, buttonEnd);
     assert.match(button, new RegExp('data-category="' + category + '"'));
     assert.ok(
-      button.includes('<span class="product-label">' + label + '</span>'),
+      button.includes('<span class="product-label">' + label + "</span>"),
       "slot #" + id + " must show its true archive category",
     );
   }

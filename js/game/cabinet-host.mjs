@@ -153,14 +153,54 @@ const GAME_ACTIONS_BY_SCENE = Object.freeze({
     },
   ],
   "memory-weave": [
-    { label: "PORTAL", accessibleName: "Open the Uno-Misaki portal photograph", glyph: "photograph", hotspot: "thread-photo-portal" },
-    { label: "INTERIOR", accessibleName: "Open the Uno-Misaki interior photograph", glyph: "photograph", hotspot: "thread-photo-interior" },
-    { label: "DIARY", accessibleName: "Open the 25 July field diary", glyph: "notebook", hotspot: "thread-diary" },
-    { label: "BELL", accessibleName: "Open the bicycle-bell recording", glyph: "soundWaves", hotspot: "thread-bell" },
-    { label: "WORK", accessibleName: "Open the TUNNEL audiovisual work", glyph: "compare", hotspot: "thread-work" },
-    { label: "LINK / VIEWS", accessibleName: "Connect the portal and interior photographs", glyph: "compare", hotspot: "connect-tunnel-views" },
-    { label: "LINK / FIELD", accessibleName: "Connect the diary, bicycle bell, and audiovisual work", glyph: "compare", hotspot: "connect-field-work" },
-    { label: "RETURN", accessibleName: "Return to Cabinet Forecourt", glyph: "threshold", hotspot: "return-from-memory-weave" },
+    {
+      label: "PORTAL",
+      accessibleName: "Open the Uno-Misaki portal photograph",
+      glyph: "photograph",
+      hotspot: "thread-photo-portal",
+    },
+    {
+      label: "INTERIOR",
+      accessibleName: "Open the Uno-Misaki interior photograph",
+      glyph: "photograph",
+      hotspot: "thread-photo-interior",
+    },
+    {
+      label: "DIARY",
+      accessibleName: "Open the 25 July field diary",
+      glyph: "notebook",
+      hotspot: "thread-diary",
+    },
+    {
+      label: "BELL",
+      accessibleName: "Open the bicycle-bell recording",
+      glyph: "soundWaves",
+      hotspot: "thread-bell",
+    },
+    {
+      label: "WORK",
+      accessibleName: "Open the TUNNEL audiovisual work",
+      glyph: "compare",
+      hotspot: "thread-work",
+    },
+    {
+      label: "LINK / VIEWS",
+      accessibleName: "Connect the portal and interior photographs",
+      glyph: "compare",
+      hotspot: "connect-tunnel-views",
+    },
+    {
+      label: "LINK / FIELD",
+      accessibleName: "Connect the diary, bicycle bell, and audiovisual work",
+      glyph: "compare",
+      hotspot: "connect-field-work",
+    },
+    {
+      label: "RETURN",
+      accessibleName: "Return to Cabinet Forecourt",
+      glyph: "threshold",
+      hotspot: "return-from-memory-weave",
+    },
   ],
 });
 
@@ -299,7 +339,10 @@ function renderHotspots(display) {
         y +
         '"' +
         ' aria-label="' +
-        escapeHTML((spot.shortLabel ? spot.shortLabel + " — " : "") + (spot.label || spot.id)) +
+        escapeHTML(
+          (spot.shortLabel ? spot.shortLabel + " — " : "") +
+            (spot.label || spot.id),
+        ) +
         '" title="' +
         escapeHTML(spot.label || spot.id) +
         '">' +
@@ -369,9 +412,7 @@ function threeMarksGuidance(data) {
   if (state.plate !== "MARKS INSPECTED")
     missing.push("inspect the relay plate");
   if (state.pipe !== "3 PULSES / PAUSE")
-    missing.push(
-      "read the pipe's three-pulse / pause clue with LISTEN",
-    );
+    missing.push("read the pipe's three-pulse / pause clue with LISTEN");
   if (state.relay !== "VIBRATING")
     missing.push("operate the cooling relay until it is vibrating");
   return missing.length
@@ -384,24 +425,44 @@ function renderArchiveConnectionState(data) {
   const viewed = new Set(data.viewedArchiveRecordIds || []);
   const connected = new Set(data.confirmedArchiveConnectionIds || []);
   const connections = world?.archiveConnections || [];
-  const rows = connections.map((connection) => {
-    const missing = (connection.endpointRecordIds || []).filter((id) => !viewed.has(id));
-    const done = connected.has(connection.id);
-    const status = done
-      ? "CONNECTED / NOTE PRESERVED"
-      : missing.length
-        ? "READ " + ((connection.endpointRecordIds || []).length - missing.length) + " / " + (connection.endpointRecordIds || []).length + " SOURCES"
-        : "READY TO CONNECT";
-    return '<li class="crt-game-thread-row' + (done ? ' is-connected' : '') + '"><strong>' +
-      escapeHTML(connection.title || connection.id) + '</strong><span>' +
-      escapeHTML(status) + '</span></li>';
-  }).join("");
+  const rows = connections
+    .map((connection) => {
+      const missing = (connection.endpointRecordIds || []).filter(
+        (id) => !viewed.has(id),
+      );
+      const done = connected.has(connection.id);
+      const status = done
+        ? "CONNECTED / NOTE PRESERVED"
+        : missing.length
+          ? "READ " +
+            ((connection.endpointRecordIds || []).length - missing.length) +
+            " / " +
+            (connection.endpointRecordIds || []).length +
+            " SOURCES"
+          : "READY TO CONNECT";
+      return (
+        '<li class="crt-game-thread-row' +
+        (done ? " is-connected" : "") +
+        '"><strong>' +
+        escapeHTML(connection.title || connection.id) +
+        "</strong><span>" +
+        escapeHTML(status) +
+        "</span></li>"
+      );
+    })
+    .join("");
   const viewedCount = (data.viewedArchiveRecordIds || []).filter((id) =>
     (world?.archiveRecordIds || []).includes(id),
   ).length;
-  return '<section class="crt-game-thread-state" aria-label="Archive connection status"><div class="crt-game-thread-summary"><strong>UNO-MISAKI / EVIDENCE TABLE</strong><span>' +
-    viewedCount + ' / ' + (world?.archiveRecordIds || []).length + ' SOURCES READ</span></div><ul>' +
-    rows + '</ul><p>Open the source records before connecting them. The archive remains unchanged.</p></section>';
+  return (
+    '<section class="crt-game-thread-state" aria-label="Archive connection status"><div class="crt-game-thread-summary"><strong>UNO-MISAKI / EVIDENCE TABLE</strong><span>' +
+    viewedCount +
+    " / " +
+    (world?.archiveRecordIds || []).length +
+    " SOURCES READ</span></div><ul>" +
+    rows +
+    "</ul><p>Open the source records before connecting them. The archive remains unchanged.</p></section>"
+  );
 }
 
 function questSummary(snapshotValue) {
@@ -430,7 +491,11 @@ function renderScene() {
   const inventoryCount = (data.inventory || []).length;
   const noteCount = (data.notebookEntries || []).length;
   const weave = display.sceneId === "memory-weave";
-  const stage = weave ? "crt-memory-weave" : interior ? "crt-return-channel" : "crt-forecourt";
+  const stage = weave
+    ? "crt-memory-weave"
+    : interior
+      ? "crt-return-channel"
+      : "crt-forecourt";
   const truth = String(display.truthLayer || "fictional").toUpperCase();
   const description = String(display.description || "").trim();
   const title = escapeHTML(display.title || "CABINET FORECOURT");
@@ -469,7 +534,11 @@ function renderScene() {
     '" aria-label="Interactive machine-world view">' +
     '<div class="crt-game-stage-grid" aria-hidden="true"></div>' +
     '<span class="crt-game-stage-label" aria-hidden="true">' +
-    (weave ? "ARCHIVE / RELATIONSHIPS" : interior ? "RETURN / INTERNAL" : "SURFACE / FORECOURT") +
+    (weave
+      ? "ARCHIVE / RELATIONSHIPS"
+      : interior
+        ? "RETURN / INTERNAL"
+        : "SURFACE / FORECOURT") +
     "</span>" +
     renderHotspots(display) +
     "</section>" +
@@ -477,10 +546,14 @@ function renderScene() {
     renderArchiveConnectionState(data) +
     "</section>" +
     '<nav class="crt-game-controls-hint" aria-label="Cabinet interaction instructions"><span>USE THE ROUND CABINET CONTROLS TO OPERATE THIS DISPLAY</span><span>' +
-    (weave ? "1–5 / OPEN · 6–7 / CONNECT · 8 / RETURN" : "1–8 / MACHINE ACTIONS · ESC / EXIT TRACE") +
+    (weave
+      ? "1–5 / OPEN · 6–7 / CONNECT · 8 / RETURN"
+      : "1–8 / MACHINE ACTIONS · ESC / EXIT TRACE") +
     "</span></nav>" +
     '<footer class="crt-game-status"><p class="crt-game-notice" role="status" aria-live="polite">' +
-    escapeHTML(notice || "SELECT A ROUND BUTTON TO INSPECT OR OPERATE THE MACHINE.") +
+    escapeHTML(
+      notice || "SELECT A ROUND BUTTON TO INSPECT OR OPERATE THE MACHINE.",
+    ) +
     '</p><p class="crt-game-footnote">' +
     escapeHTML(persistence) +
     "</p></footer></main>"
@@ -879,9 +952,7 @@ function enterGameMode() {
   if (!engine) return false;
   const result = window.JIHANKI_MACHINE?.enterGameMode?.();
   if (!result?.accepted) {
-    announce(
-      "OPEN PHOTO AND SELECT FOLLOW RETURN TRACE.",
-    );
+    announce("OPEN PHOTO AND SELECT FOLLOW RETURN TRACE.");
     return false;
   }
   gameMode = true;
@@ -927,14 +998,16 @@ function performHotspot(spotId) {
   if (!result.accepted) {
     notice =
       result.reason === "connection-evidence-not-reviewed"
-        ? spot.incompleteText || "OPEN THE REQUIRED SOURCE RECORDS BEFORE CONNECTING THIS THREAD."
+        ? spot.incompleteText ||
+          "OPEN THE REQUIRED SOURCE RECORDS BEFORE CONNECTING THIS THREAD."
         : result.reason === "quest-conditions-not-met" &&
-      spot.id === "three-cut-marks"
-        ? threeMarksGuidance(data)
-        : result.reason === "quest-conditions-not-met"
-          ? spot.incompleteText || "THE THREE-MARK COMPARISON IS NOT READY YET."
-          : spot.missingObjectText ||
-            "ACTION NOT COMPLETED. CHECK THE OBJECT OR SCENE.";
+            spot.id === "three-cut-marks"
+          ? threeMarksGuidance(data)
+          : result.reason === "quest-conditions-not-met"
+            ? spot.incompleteText ||
+              "THE THREE-MARK COMPARISON IS NOT READY YET."
+            : spot.missingObjectText ||
+              "ACTION NOT COMPLETED. CHECK THE OBJECT OR SCENE.";
     renderGame();
     window.JIHANKI_BOOT_STATUS?.signal("gameHint");
     return;
@@ -1032,7 +1105,9 @@ window.addEventListener("jihanki:event", (event) => {
     const viewed = engine.viewArchiveRecord(currentRecordId);
     if (viewed.accepted && !viewed.result?.alreadyViewed) {
       const record = recordById(currentRecordId);
-      notice = "EVIDENCE OPENED / " + String(record?.title || currentRecordId).toUpperCase();
+      notice =
+        "EVIDENCE OPENED / " +
+        String(record?.title || currentRecordId).toUpperCase();
     }
   }
   queueMicrotask(ensureArtifactTraceAction);
@@ -1146,9 +1221,7 @@ if (screen) {
       if (back) {
         event.preventDefault();
         event.stopImmediatePropagation();
-        restoreGameDisplay(
-          "BACK IN THE SAME MACHINE SCENE.",
-        );
+        restoreGameDisplay("BACK IN THE SAME MACHINE SCENE.");
         return;
       }
       if (openNotebook) {

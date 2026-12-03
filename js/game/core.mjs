@@ -96,7 +96,11 @@ export function validateWorld(world, archiveRecords = []) {
     : [];
   for (const [index, connection] of archiveConnections.entries()) {
     const path = "world.archiveConnections[" + index + "]";
-    if (!connection || typeof connection !== "object" || Array.isArray(connection)) {
+    if (
+      !connection ||
+      typeof connection !== "object" ||
+      Array.isArray(connection)
+    ) {
       errors.push(path + " must be an object");
       continue;
     }
@@ -104,15 +108,31 @@ export function validateWorld(world, archiveRecords = []) {
     else if (archiveConnectionIds.has(connection.id))
       errors.push(path + ".id is duplicated");
     else archiveConnectionIds.add(connection.id);
-    if (!Array.isArray(connection.endpointRecordIds) || connection.endpointRecordIds.length < 2)
-      errors.push(path + ".endpointRecordIds must contain at least two records");
+    if (
+      !Array.isArray(connection.endpointRecordIds) ||
+      connection.endpointRecordIds.length < 2
+    )
+      errors.push(
+        path + ".endpointRecordIds must contain at least two records",
+      );
     else {
       if (!uniqueStrings(connection.endpointRecordIds))
         errors.push(path + ".endpointRecordIds must contain unique record IDs");
-      if (connection.endpointRecordIds.some((id) => !(world.archiveRecordIds || []).includes(id)))
-        errors.push(path + ".endpointRecordIds must reference world.archiveRecordIds");
-      if (archiveIds.size && connection.endpointRecordIds.some((id) => !archiveIds.has(id)))
-        errors.push(path + ".endpointRecordIds contains an unknown canonical archive ID");
+      if (
+        connection.endpointRecordIds.some(
+          (id) => !(world.archiveRecordIds || []).includes(id),
+        )
+      )
+        errors.push(
+          path + ".endpointRecordIds must reference world.archiveRecordIds",
+        );
+      if (
+        archiveIds.size &&
+        connection.endpointRecordIds.some((id) => !archiveIds.has(id))
+      )
+        errors.push(
+          path + ".endpointRecordIds contains an unknown canonical archive ID",
+        );
     }
     if (!TRUTH_LAYERS.includes(connection.truthLayer))
       errors.push(path + ".truthLayer is invalid");
@@ -192,8 +212,13 @@ export function validateWorld(world, archiveRecords = []) {
         errors.push(spotPath + ".flagId is required");
       if (spot.action === "connect" && !asText(spot.connectionId))
         errors.push(spotPath + ".connectionId is required");
-      if (spot.action === "connect" && !archiveConnectionIds.has(spot.connectionId))
-        errors.push(spotPath + ".connectionId is not a known archive connection");
+      if (
+        spot.action === "connect" &&
+        !archiveConnectionIds.has(spot.connectionId)
+      )
+        errors.push(
+          spotPath + ".connectionId is not a known archive connection",
+        );
     }
   }
 

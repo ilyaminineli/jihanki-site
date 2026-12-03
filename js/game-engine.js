@@ -97,8 +97,13 @@
     const archiveConnectionIds = new Set();
     const canonicalArchiveIds = new Set(world.archiveRecordIds || []);
     for (const [connectionIndex, connection] of archiveConnections.entries()) {
-      const connectionPath = "world.archiveConnections[" + connectionIndex + "]";
-      if (!connection || typeof connection !== "object" || Array.isArray(connection)) {
+      const connectionPath =
+        "world.archiveConnections[" + connectionIndex + "]";
+      if (
+        !connection ||
+        typeof connection !== "object" ||
+        Array.isArray(connection)
+      ) {
         errors.push(connectionPath + " must be an object");
         continue;
       }
@@ -106,13 +111,29 @@
       else if (archiveConnectionIds.has(connection.id))
         errors.push(connectionPath + ".id is duplicated");
       else archiveConnectionIds.add(connection.id);
-      if (!Array.isArray(connection.endpointRecordIds) || connection.endpointRecordIds.length < 2)
-        errors.push(connectionPath + ".endpointRecordIds must contain at least two record IDs");
+      if (
+        !Array.isArray(connection.endpointRecordIds) ||
+        connection.endpointRecordIds.length < 2
+      )
+        errors.push(
+          connectionPath +
+            ".endpointRecordIds must contain at least two record IDs",
+        );
       else {
-        if (new Set(connection.endpointRecordIds).size !== connection.endpointRecordIds.length)
+        if (
+          new Set(connection.endpointRecordIds).size !==
+          connection.endpointRecordIds.length
+        )
           errors.push(connectionPath + ".endpointRecordIds must be unique");
-        if (connection.endpointRecordIds.some((id) => !canonicalArchiveIds.has(id)))
-          errors.push(connectionPath + ".endpointRecordIds must reference world.archiveRecordIds");
+        if (
+          connection.endpointRecordIds.some(
+            (id) => !canonicalArchiveIds.has(id),
+          )
+        )
+          errors.push(
+            connectionPath +
+              ".endpointRecordIds must reference world.archiveRecordIds",
+          );
       }
       if (!TRUTH_LAYERS.includes(connection.truthLayer))
         errors.push(connectionPath + ".truthLayer is invalid");
@@ -178,9 +199,15 @@
           errors.push(spotPath + ".objectId is required");
         if (action === "connect" && !text(hotspot.connectionId))
           errors.push(spotPath + ".connectionId is required");
-        if (action === "connect" &&
-          !(world.archiveConnections || []).some((item) => item.id === hotspot.connectionId))
-          errors.push(spotPath + ".connectionId references an unknown archive connection");
+        if (
+          action === "connect" &&
+          !(world.archiveConnections || []).some(
+            (item) => item.id === hotspot.connectionId,
+          )
+        )
+          errors.push(
+            spotPath + ".connectionId references an unknown archive connection",
+          );
         if (
           action === "archive-record" &&
           !text(hotspot.archiveRecordId || hotspot.recordId)
@@ -932,11 +959,15 @@
           result: { recordId: id, alreadyViewed: true },
         };
       }
-      return commit("archive-record-viewed", { recordId: id, source: "archive-viewer" }, (next) => {
-        if (!next.viewedArchiveRecordIds.includes(id))
-          next.viewedArchiveRecordIds.push(id);
-        return { accepted: true, result: { recordId: id } };
-      });
+      return commit(
+        "archive-record-viewed",
+        { recordId: id, source: "archive-viewer" },
+        (next) => {
+          if (!next.viewedArchiveRecordIds.includes(id))
+            next.viewedArchiveRecordIds.push(id);
+          return { accepted: true, result: { recordId: id } };
+        },
+      );
     }
 
     function connectArchiveRecords(connectionId) {
@@ -950,35 +981,50 @@
           accepted: true,
           reason: null,
           snapshot: makeSnapshot(),
-          result: { connectionId: id, alreadyConnected: true, response: connection.response || connection.title },
+          result: {
+            connectionId: id,
+            alreadyConnected: true,
+            response: connection.response || connection.title,
+          },
         };
       }
       const endpoints = connection.endpointRecordIds || [];
       const missing = endpoints.filter(
         (recordId) => !state.viewedArchiveRecordIds.includes(recordId),
       );
-      if (missing.length)
-        return failure("connection-evidence-not-reviewed");
-      return commit("archive-connection-confirmed", {
-        connectionId: id,
-        endpointRecordIds: endpoints,
-        relationKind: connection.relationKind || "",
-      }, (next, events) => {
-        if (!Array.isArray(next.confirmedArchiveConnectionIds))
-          next.confirmedArchiveConnectionIds = [];
-        if (!next.confirmedArchiveConnectionIds.includes(id))
-          next.confirmedArchiveConnectionIds.push(id);
-        addNote(next, {
-          text: connection.discoveryText,
-          truthLayer: connection.truthLayer || "interpretive",
-          kind: "connection-discovery",
-          sourceRecordIds: endpoints,
-        }, events);
-        return {
-          accepted: true,
-          result: { connectionId: id, endpointRecordIds: endpoints, response: connection.response || connection.title },
-        };
-      });
+      if (missing.length) return failure("connection-evidence-not-reviewed");
+      return commit(
+        "archive-connection-confirmed",
+        {
+          connectionId: id,
+          endpointRecordIds: endpoints,
+          relationKind: connection.relationKind || "",
+        },
+        (next, events) => {
+          if (!Array.isArray(next.confirmedArchiveConnectionIds))
+            next.confirmedArchiveConnectionIds = [];
+          if (!next.confirmedArchiveConnectionIds.includes(id))
+            next.confirmedArchiveConnectionIds.push(id);
+          addNote(
+            next,
+            {
+              text: connection.discoveryText,
+              truthLayer: connection.truthLayer || "interpretive",
+              kind: "connection-discovery",
+              sourceRecordIds: endpoints,
+            },
+            events,
+          );
+          return {
+            accepted: true,
+            result: {
+              connectionId: id,
+              endpointRecordIds: endpoints,
+              response: connection.response || connection.title,
+            },
+          };
+        },
+      );
     }
 
     function performAction(actionId) {
@@ -1068,7 +1114,8 @@
         );
       }
 
-      if (action === "connect") return connectArchiveRecords(hotspot.connectionId);
+      if (action === "connect")
+        return connectArchiveRecords(hotspot.connectionId);
 
       if (action === "archive-record") {
         const recordId = hotspot.archiveRecordId || hotspot.recordId;

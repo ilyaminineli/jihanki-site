@@ -36,12 +36,18 @@
   let activeArtifact = null;
 
   function syncArchiveSlotState() {
-    document.querySelectorAll("#products .product[data-category]").forEach((button) => {
-      const category = button.dataset.category === "text-index"
-        ? "notes"
-        : button.dataset.category;
-      button.setAttribute("aria-pressed", String(activeCategory === category));
-    });
+    document
+      .querySelectorAll("#products .product[data-category]")
+      .forEach((button) => {
+        const category =
+          button.dataset.category === "text-index"
+            ? "notes"
+            : button.dataset.category;
+        button.setAttribute(
+          "aria-pressed",
+          String(activeCategory === category),
+        );
+      });
   }
   let lastFocusedElement = null;
   let artifactRenderToken = 0;

@@ -44,7 +44,7 @@ The canonical archive remains the source of record metadata and media. Existing 
 
 ### Edge types
 
-Relationships must say *how* two records are connected. Examples include:
+Relationships must say _how_ two records are connected. Examples include:
 
 - same documented visit;
 - same named location, different viewpoint;
@@ -94,13 +94,13 @@ A good discovery has four parts:
 
 The first archive-led vertical slice uses an already-connected set in the Japan expedition archive:
 
-| Canonical record | Function in the thread |
-| --- | --- |
-| `photo-251` | Named tunnel portal; sign reads 宇の岬トンネル and identifies Uno-Misaki Tunnel. |
-| `photo-206` | Illuminated tunnel interior, linked to the same named tunnel and visit. |
-| `daily-2026-07-25` | Dated diary chapter describing the night visit, photographs, and sound recording at the tunnel. |
-| `sound-12` | Bicycle bell recording, identified as the bell rung during the Uno-Misaki visit. |
-| `tunnel` | Takismana's audiovisual work exploring Uno-Misaki Tunnel as a recording device and memory-space. |
+| Canonical record   | Function in the thread                                                                           |
+| ------------------ | ------------------------------------------------------------------------------------------------ |
+| `photo-251`        | Named tunnel portal; sign reads 宇の岬トンネル and identifies Uno-Misaki Tunnel.                 |
+| `photo-206`        | Illuminated tunnel interior, linked to the same named tunnel and visit.                          |
+| `daily-2026-07-25` | Dated diary chapter describing the night visit, photographs, and sound recording at the tunnel.  |
+| `sound-12`         | Bicycle bell recording, identified as the bell rung during the Uno-Misaki visit.                 |
+| `tunnel`           | Takismana's audiovisual work exploring Uno-Misaki Tunnel as a recording device and memory-space. |
 
 The first two connections are:
 
@@ -140,12 +140,14 @@ This is an intentionally small prototype of authored connection confirmation. It
 The machine is a strange and poetic interface, not an omniscient narrator.
 
 It may:
+
 - notice repetition, gaps, echoes, and recurring places;
 - ask the player to compare two pieces of evidence;
 - respond in a restrained, uncanny voice;
 - preserve the player's uncertainty.
 
 It may not:
+
 - fabricate documentary evidence;
 - put words into a real person's mouth;
 - claim a connection is proven when it is merely plausible;

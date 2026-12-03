@@ -26,16 +26,15 @@ Source, automated, browser, physical-device, keyboard, screen-reader, audio and 
 
 ## Registry
 
-| Feature ID | Feature | Source of truth | Implementation status at runtime HEAD 3bf9d72 | Remaining acceptance |
-| --- | --- | --- | --- | --- |
-| JH-FTR-020 | Memory Weave / Uno-Misaki archive-led scene | data/game/world.json; js/game/cabinet-host.mjs | Implemented in the original CRT; five canonical records are browsable via existing archive viewer | Uncoached discovery, source-reading clarity, return context and owner review |
-| JH-FTR-021 | Evidence-gated archive relationship confirmation | data/game/world.json; js/game-engine.js; tests/game-archive-connections.test.mjs | Implemented; two authored connections require all endpoints to be viewed before confirmation; repeat confirmation is idempotent | Player comprehension of relationship type, evidence sufficiency and caveats |
-| JH-FTR-022 | Source-linked game Field Notebook connection discoveries | js/game-engine.js; js/game-state.js; tests/game-archive-connections.test.mjs | Implemented; confirmed relationship IDs and provenance-bearing Notebook entries persist through save/export/import | Player understanding and meaningful revisit value; do not merge with canonical archive Notes |
+| Feature ID | Feature                                                  | Source of truth                                                                  | Implementation status at runtime HEAD 3bf9d72                                                                                   | Remaining acceptance                                                                         |
+| ---------- | -------------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| JH-FTR-020 | Memory Weave / Uno-Misaki archive-led scene              | data/game/world.json; js/game/cabinet-host.mjs                                   | Implemented in the original CRT; five canonical records are browsable via existing archive viewer                               | Uncoached discovery, source-reading clarity, return context and owner review                 |
+| JH-FTR-021 | Evidence-gated archive relationship confirmation         | data/game/world.json; js/game-engine.js; tests/game-archive-connections.test.mjs | Implemented; two authored connections require all endpoints to be viewed before confirmation; repeat confirmation is idempotent | Player comprehension of relationship type, evidence sufficiency and caveats                  |
+| JH-FTR-022 | Source-linked game Field Notebook connection discoveries | js/game-engine.js; js/game-state.js; tests/game-archive-connections.test.mjs     | Implemented; confirmed relationship IDs and provenance-bearing Notebook entries persist through save/export/import              | Player understanding and meaningful revisit value; do not merge with canonical archive Notes |
 
 ## Supporting archive integration
 
 Themed relationship data is split into record links, place links and trails and loaded before the relationship query API. The curated Satyam 1 trace is source-backed and checks that photo-127, daily-2026-08-03 and photo-173 have been encountered before awarding its field-pass. The archive relationship/local-asset validator was skipped on the current exact-head run after generated shell validation failed, so this remains source/test-supported but not current-head archive-validator-verified. Supporting source: [relationships.js](../../js/relationships.js), [record-links.js](../../data/relationships/record-links.js), [place-links.js](../../data/relationships/place-links.js), [trails.js](../../data/relationships/trails.js), [memory-traces.js](../../js/memory-traces.js) and [satyam-trace-source.test.mjs](../../tests/satyam-trace-source.test.mjs). This is archive infrastructure, not a second game or extra scene. Visitor-facing/browser verification remains separate from source/test presence.
-
 
 ### Memory Weave archive integration
 

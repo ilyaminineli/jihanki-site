@@ -34,7 +34,10 @@ test("the production CRT retains the original cabinet geometry, not Figma coordi
     read("css/modular-style.css"),
   ]);
   assert.doesNotMatch(html, /machine-ui-mapping\.css/);
-  assert.doesNotMatch(html, /css\/layout\/(?:interaction_zone_map|game_ui_direction)/);
+  assert.doesNotMatch(
+    html,
+    /css\/layout\/(?:interaction_zone_map|game_ui_direction)/,
+  );
   const screen = cssRule(screenCss, "#screen");
   assert.equal(px(screen, "left"), 176.91);
   assert.equal(px(screen, "top"), 134.87);
@@ -42,7 +45,10 @@ test("the production CRT retains the original cabinet geometry, not Figma coordi
   assert.equal(px(screen, "height"), 431.25);
   assert.match(tokens, /--jhk-crt-content-width:\s*238px/);
   assert.match(tokens, /--jhk-crt-content-height:\s*177px/);
-  assert.match(screenCss, /transform: scale\(var\(--jhk-crt-scale-x\), var\(--jhk-crt-scale-y\)\)/);
+  assert.match(
+    screenCss,
+    /transform: scale\(var\(--jhk-crt-scale-x\), var\(--jhk-crt-scale-y\)\)/,
+  );
 });
 
 test("the eight original rectangular archive bays remain plain category-navigation buttons", async () => {
@@ -53,7 +59,10 @@ test("the eight original rectangular archive bays remain plain category-navigati
   ]);
   const start = html.indexOf('<div id="products"');
   const end = html.indexOf('id="game-action-buttons"', start);
-  assert.ok(start >= 0 && end > start, "archive category bank exists before the independent game bank");
+  assert.ok(
+    start >= 0 && end > start,
+    "archive category bank exists before the independent game bank",
+  );
   const slots = html.slice(start, end);
   assert.equal((slots.match(/class="product"/g) || []).length, 8);
   assert.doesNotMatch(slots, /memory-ticket|memory-slot-code|barcode|B[1-8]/i);
@@ -72,10 +81,15 @@ test("the eight original rectangular archive bays remain plain category-navigati
     const idIndex = slots.indexOf('id="' + id + '"');
     const buttonStart = slots.lastIndexOf("<button", idIndex);
     const buttonEnd = slots.indexOf("</button>", idIndex);
-    assert.ok(buttonStart >= 0 && buttonEnd > idIndex, "slot #" + id + " is a complete button");
+    assert.ok(
+      buttonStart >= 0 && buttonEnd > idIndex,
+      "slot #" + id + " is a complete button",
+    );
     const button = slots.slice(buttonStart, buttonEnd);
     assert.match(button, new RegExp('data-category="' + category + '"'));
-    assert.ok(button.includes('<span class="product-label">' + label + '</span>'));
+    assert.ok(
+      button.includes('<span class="product-label">' + label + "</span>"),
+    );
     assert.match(button, /aria-label=/);
     assert.match(button, /aria-pressed="false"/);
     const geometry = cssRule(shell, "#" + id);
@@ -86,7 +100,10 @@ test("the eight original rectangular archive bays remain plain category-navigati
   assert.equal(px(common, "width"), 143.13);
   assert.equal(px(common, "height"), 246.5);
   assert.match(common, /pointer-events: auto/);
-  assert.match(machine, /setAttribute\("aria-pressed", String\(activeCategory === category\)\)/);
+  assert.match(
+    machine,
+    /setAttribute\("aria-pressed", String\(activeCategory === category\)\)/,
+  );
   assert.doesNotMatch(machine, /memory-ticket-status|is-empty/);
 });
 
@@ -146,6 +163,9 @@ test("game scene layout is semantic and fluid inside the original CRT", async ()
     assert.ok(styles.includes("." + cls), "game stylesheet owns " + cls);
   }
   assert.doesNotMatch(host, /crt-game-zone-a[1-4]|crt-game-layout/);
-  assert.doesNotMatch(styles, /466px|336px|calc\(44px \/ var\(--jhk-crt-scale-y\)/);
+  assert.doesNotMatch(
+    styles,
+    /466px|336px|calc\(44px \/ var\(--jhk-crt-scale-y\)/,
+  );
   assert.match(styles, /\.crt-game-main[\s\S]*overflow-y:\s*auto/);
 });

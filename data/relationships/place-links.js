@@ -211,5 +211,4 @@ window.JIHANKI_RELATIONSHIP_DATA.placeLinks = [
     kind: "documented-return-sequence",
     label: "AUGUST 2026 / COMPANION ROAD-JOURNEY ACCOUNT",
   },
-
 ];

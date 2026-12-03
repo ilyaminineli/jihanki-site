@@ -12,7 +12,10 @@ async function setup() {
     "js/game-save.js",
     "js/game-engine.js",
   ]) {
-    const source = await readFile(new URL("../" + path, import.meta.url), "utf8");
+    const source = await readFile(
+      new URL("../" + path, import.meta.url),
+      "utf8",
+    );
     vm.runInContext(source, context, { filename: path });
   }
   const world = JSON.parse(
@@ -20,9 +23,15 @@ async function setup() {
   );
   const values = new Map();
   const storage = {
-    getItem(key) { return values.has(key) ? values.get(key) : null; },
-    setItem(key, value) { values.set(key, String(value)); },
-    removeItem(key) { values.delete(key); },
+    getItem(key) {
+      return values.has(key) ? values.get(key) : null;
+    },
+    setItem(key, value) {
+      values.set(key, String(value));
+    },
+    removeItem(key) {
+      values.delete(key);
+    },
   };
   return { api: context.JIHANKI_GAME_ENGINE, world, storage };
 }
@@ -33,7 +42,10 @@ test("archive connections require their canonical evidence endpoints to be viewe
   const early = engine.connectArchiveRecords("uno-misaki-two-views");
   assert.equal(early.accepted, false);
   assert.equal(early.reason, "connection-evidence-not-reviewed");
-  assert.deepEqual(Array.from(engine.getSnapshot().confirmedArchiveConnectionIds), []);
+  assert.deepEqual(
+    Array.from(engine.getSnapshot().confirmedArchiveConnectionIds),
+    [],
+  );
 
   assert.equal(engine.viewArchiveRecord("photo-251").accepted, true);
   const stillEarly = engine.connectArchiveRecords("uno-misaki-two-views");
@@ -51,7 +63,10 @@ test("archive connections require their canonical evidence endpoints to be viewe
   const note = engine.getSnapshot().notebookEntries.at(-1);
   assert.equal(note.kind, "connection-discovery");
   assert.equal(note.truthLayer, "documentary");
-  assert.deepEqual(Array.from(note.sourceRecordIds), ["photo-251", "photo-206"]);
+  assert.deepEqual(Array.from(note.sourceRecordIds), [
+    "photo-251",
+    "photo-206",
+  ]);
   assert.match(note.text, /do not establish the exact order/i);
 });
 
@@ -81,10 +96,11 @@ test("multi-record field-to-work thread persists, is idempotent, and keeps endpo
     ["uno-misaki-field-to-work"],
   );
   const note = restored.getSnapshot().notebookEntries.at(-1);
-  assert.deepEqual(
-    Array.from(note.sourceRecordIds),
-    ["daily-2026-07-25", "sound-12", "tunnel"],
-  );
+  assert.deepEqual(Array.from(note.sourceRecordIds), [
+    "daily-2026-07-25",
+    "sound-12",
+    "tunnel",
+  ]);
   assert.match(note.text, /does not prove that the bicycle bell is audible/i);
 });
 

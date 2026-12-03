@@ -49,9 +49,7 @@
           "type": "string"
         }
       },
-      "required": [
-        "ambient"
-      ]
+      "required": ["ambient"]
     },
     "scenes": {
       "type": "array",
@@ -123,18 +121,11 @@
   },
   "$defs": {
     "truthLayer": {
-      "enum": [
-        "documentary",
-        "interpretive",
-        "fictional"
-      ]
+      "enum": ["documentary", "interpretive", "fictional"]
     },
     "position": {
       "type": "object",
-      "required": [
-        "x",
-        "y"
-      ],
+      "required": ["x", "y"],
       "properties": {
         "x": {
           "type": "number",
@@ -174,12 +165,7 @@
           "type": "string"
         },
         "layer": {
-          "enum": [
-            "surface",
-            "operation",
-            "internal",
-            "threshold"
-          ]
+          "enum": ["surface", "operation", "internal", "threshold"]
         },
         "truthLayer": {
           "$ref": "#/$defs/truthLayer"
@@ -216,12 +202,7 @@
     },
     "spot": {
       "type": "object",
-      "required": [
-        "id",
-        "label",
-        "action",
-        "position"
-      ],
+      "required": ["id", "label", "action", "position"],
       "properties": {
         "id": {
           "type": "string",
@@ -330,9 +311,7 @@
     },
     "condition": {
       "type": "object",
-      "required": [
-        "type"
-      ],
+      "required": ["type"],
       "properties": {
         "type": {
           "enum": [
@@ -387,18 +366,10 @@
           "type": "string"
         },
         "status": {
-          "enum": [
-            "draft",
-            "approved",
-            "retired"
-          ]
+          "enum": ["draft", "approved", "retired"]
         },
         "visibility": {
-          "enum": [
-            "hidden",
-            "discoverable",
-            "visible"
-          ]
+          "enum": ["hidden", "discoverable", "visible"]
         },
         "truthLayer": {
           "$ref": "#/$defs/truthLayer"

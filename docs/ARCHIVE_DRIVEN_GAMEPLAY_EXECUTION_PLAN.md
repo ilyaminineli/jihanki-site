@@ -28,16 +28,16 @@ Do not restart either strand or create a parallel game. The next phase is to eva
 
 At 3bf9d7203d68b009e094d5cab5f69e799808533d, the active source contains:
 
-| Area | Current implementation | Evidence / boundary |
-| --- | --- | --- |
-| Player-facing host | Existing JIHANKI cabinet in index.html; game renders inside the original CRT. The existing machine-owned artifact window is the expanded reading surface. | No standalone game page or replacement shell is approved. |
-| World scenes | cabinet-forecourt, machine-interior (Return Channel), and memory-weave. | Three authored in-CRT scene states, not separate applications. |
-| Fictional mechanism | quest-three-marks, Carbon Slip, Return-Channel Rubbing, cooling/power state, and STEADY / THREE / REST cycle selection. | Fictional game rules and objects; not canonical archive claims. |
-| Archive substrate | memory-weave references photo-251, photo-206, daily-2026-07-25, sound-12, and tunnel. | The scene opens canonical records through the existing archive viewer; it does not duplicate their media or source text. |
-| Curated relationships | uno-misaki-two-views (documentary) and uno-misaki-field-to-work (interpretive). | Each connection names its endpoints, relation, discovery text, truth layer, and explicit limit. |
-| Evidence gating | Every endpoint record must be viewed before its authored connection can be confirmed. | Engine action connectArchiveRecords rejects incomplete evidence with connection-evidence-not-reviewed. |
-| Discovery persistence | Confirmed IDs and source-linked connection-discovery Field Notebook entries persist through save/export/import. Repeated confirmation is idempotent. | tests/game-archive-connections.test.mjs covers endpoint gating, multi-record provenance, idempotency, persistence, and legacy version-1 save compatibility. |
-| Cabinet integration | Existing physical controls, HOME/BACK TO TRACE lifecycle, CRT host, and machine-owned dialog adapter remain the presentation boundary. | Do not replace the cabinet, add a second modal, or duplicate the physical control bank. |
+| Area                  | Current implementation                                                                                                                                    | Evidence / boundary                                                                                                                                         |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Player-facing host    | Existing JIHANKI cabinet in index.html; game renders inside the original CRT. The existing machine-owned artifact window is the expanded reading surface. | No standalone game page or replacement shell is approved.                                                                                                   |
+| World scenes          | cabinet-forecourt, machine-interior (Return Channel), and memory-weave.                                                                                   | Three authored in-CRT scene states, not separate applications.                                                                                              |
+| Fictional mechanism   | quest-three-marks, Carbon Slip, Return-Channel Rubbing, cooling/power state, and STEADY / THREE / REST cycle selection.                                   | Fictional game rules and objects; not canonical archive claims.                                                                                             |
+| Archive substrate     | memory-weave references photo-251, photo-206, daily-2026-07-25, sound-12, and tunnel.                                                                     | The scene opens canonical records through the existing archive viewer; it does not duplicate their media or source text.                                    |
+| Curated relationships | uno-misaki-two-views (documentary) and uno-misaki-field-to-work (interpretive).                                                                           | Each connection names its endpoints, relation, discovery text, truth layer, and explicit limit.                                                             |
+| Evidence gating       | Every endpoint record must be viewed before its authored connection can be confirmed.                                                                     | Engine action connectArchiveRecords rejects incomplete evidence with connection-evidence-not-reviewed.                                                      |
+| Discovery persistence | Confirmed IDs and source-linked connection-discovery Field Notebook entries persist through save/export/import. Repeated confirmation is idempotent.      | tests/game-archive-connections.test.mjs covers endpoint gating, multi-record provenance, idempotency, persistence, and legacy version-1 save compatibility. |
+| Cabinet integration   | Existing physical controls, HOME/BACK TO TRACE lifecycle, CRT host, and machine-owned dialog adapter remain the presentation boundary.                    | Do not replace the cabinet, add a second modal, or duplicate the physical control bank.                                                                     |
 
 ### Current archive connections and their limits
 
@@ -85,17 +85,17 @@ Rules:
 
 These AD milestones are the archive-game workstream and cross-reference the project's M0-M9 milestones. They do not replace the main roadmap.
 
-| ID | Focus | Current status | Next gate |
-| --- | --- | --- | --- |
-| AD0 | Branch, architecture, source integrity, and baseline | VERIFIED at snapshot HEAD | Re-read live branch and owner-correction briefs before each new batch. |
-| AD1 | Three Marks causal mechanism | IMPLEMENTED; READY FOR UNCOACHED PLAYER VERIFICATION | Observe whether a first-time player understands independent power and cycle controls, predicts the result, and recovers from STEADY without coaching. |
-| AD2 | Typed archive relationship contract | IMPLEMENTED; AUTOMATED VALIDATION PASS | Preserve stable canonical IDs, unique endpoints, relation labels, truth layers, and source caveats. Expand only when the source proves the connection. |
-| AD3 | Memory Weave / Uno-Misaki thread | IMPLEMENTED; READY FOR PLAYER-EXPERIENCE VERIFICATION | Test discovery, source viewing, connection prerequisites, Notebook result, and return navigation as one uninterrupted experience. |
-| AD4 | Integrated first-time-player evaluation | NOT STARTED; REQUIRED NEXT | Run an uncoached session covering both Three Marks and Memory Weave. Record actions, questions, misunderstandings, and the player's explanation verbatim. |
-| AD5 | Consequence, persistence, and revisiting | PARTIALLY IMPLEMENTED; NEEDS EXPERIENCE REVIEW | Verify that the Notebook entry is understandable and useful on return, not merely a completion token. Improve only the specific friction observed. |
-| AD6 | Accessibility and cabinet acceptance | AUTOMATED CHECKS PASS; MANUAL ACCEPTANCE OPEN | Verify real desktop/mobile interaction, physical controls where available, keyboard/focus, assistive technology, text scaling, mute, and return behaviour. |
-| AD7 | Further archive clusters or player-authored hypotheses | DEFERRED | Do not build a free-form graph editor or add another cluster until the current two investigations pass player testing and source review. |
-| AD8 | Release gate | NOT STARTED | Exact-head tests, source/archive integrity, responsive/accessible browser evidence, owner acceptance, and resolved blockers. |
+| ID  | Focus                                                  | Current status                                        | Next gate                                                                                                                                                  |
+| --- | ------------------------------------------------------ | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AD0 | Branch, architecture, source integrity, and baseline   | VERIFIED at snapshot HEAD                             | Re-read live branch and owner-correction briefs before each new batch.                                                                                     |
+| AD1 | Three Marks causal mechanism                           | IMPLEMENTED; READY FOR UNCOACHED PLAYER VERIFICATION  | Observe whether a first-time player understands independent power and cycle controls, predicts the result, and recovers from STEADY without coaching.      |
+| AD2 | Typed archive relationship contract                    | IMPLEMENTED; AUTOMATED VALIDATION PASS                | Preserve stable canonical IDs, unique endpoints, relation labels, truth layers, and source caveats. Expand only when the source proves the connection.     |
+| AD3 | Memory Weave / Uno-Misaki thread                       | IMPLEMENTED; READY FOR PLAYER-EXPERIENCE VERIFICATION | Test discovery, source viewing, connection prerequisites, Notebook result, and return navigation as one uninterrupted experience.                          |
+| AD4 | Integrated first-time-player evaluation                | NOT STARTED; REQUIRED NEXT                            | Run an uncoached session covering both Three Marks and Memory Weave. Record actions, questions, misunderstandings, and the player's explanation verbatim.  |
+| AD5 | Consequence, persistence, and revisiting               | PARTIALLY IMPLEMENTED; NEEDS EXPERIENCE REVIEW        | Verify that the Notebook entry is understandable and useful on return, not merely a completion token. Improve only the specific friction observed.         |
+| AD6 | Accessibility and cabinet acceptance                   | AUTOMATED CHECKS PASS; MANUAL ACCEPTANCE OPEN         | Verify real desktop/mobile interaction, physical controls where available, keyboard/focus, assistive technology, text scaling, mute, and return behaviour. |
+| AD7 | Further archive clusters or player-authored hypotheses | DEFERRED                                              | Do not build a free-form graph editor or add another cluster until the current two investigations pass player testing and source review.                   |
+| AD8 | Release gate                                           | NOT STARTED                                           | Exact-head tests, source/archive integrity, responsive/accessible browser evidence, owner acceptance, and resolved blockers.                               |
 
 ### Crosswalk to the main Development Milestones
 
@@ -128,6 +128,7 @@ Do not coach the participant. Ask them to explain, in their own words, what they
 ### P0 — Fix only evidenced friction
 
 Prioritize:
+
 - unclear entry or return path;
 - missing indication that a source record has been opened;
 - unclear reason a connection is unavailable or ready;
@@ -173,6 +174,7 @@ A free-form hypothesis system, user-created graph edges, another archive investi
 A feature can be designed, implemented, integrated, discoverable, automated-tested, browser-tested, owner-accepted, or playtested. Those are separate states. Do not collapse them into “done”.
 
 Record:
+
 - exact branch and base/resulting SHAs;
 - changed paths and feature/task IDs;
 - automated tests and workflow run IDs;

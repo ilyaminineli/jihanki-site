@@ -39,14 +39,14 @@ These are interaction ideas, not requirements for a new cabinet layout. Every ga
 
 The live cabinet is governed by the original production files:
 
-| Responsibility | Production owner |
-| --- | --- |
-| Physical machine artwork | `assets/jihanki_main.png` |
-| Eight archive-category bay positions and appearance | `css/machine-shell.css` |
+| Responsibility                                        | Production owner                                     |
+| ----------------------------------------------------- | ---------------------------------------------------- |
+| Physical machine artwork                              | `assets/jihanki_main.png`                            |
+| Eight archive-category bay positions and appearance   | `css/machine-shell.css`                              |
 | CRT frame, content scale and original screen geometry | `css/machine-screen.css` and `css/modular-style.css` |
-| Eight independent round game-action hit areas | `css/game-action-buttons.css` |
-| Responsive scale of the 904 × 1656 cabinet canvas | `js/machine-layout.js` |
-| Existing controls and archive navigation markup | `index.html` |
+| Eight independent round game-action hit areas         | `css/game-action-buttons.css`                        |
+| Responsive scale of the 904 × 1656 cabinet canvas     | `js/machine-layout.js`                               |
+| Existing controls and archive navigation markup       | `index.html`                                         |
 
 The established archive controls are the eight dark rectangular bays labelled VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF. Each full bay is one category-navigation button. Their original plain treatment is intentional: no paper ticket insert, B1–B8 badge, barcode, extra card, pale fill, green border, or additional decorative state.
 

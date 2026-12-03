@@ -532,13 +532,17 @@ async function runViewport(browser, spec) {
             " has no visible keyboard focus indicator.",
         );
     }
-    const threadsAction = await page.locator("#game-action-5").evaluate((button) => ({
-      disabled: button.disabled,
-      accessibleName: button.getAttribute("aria-label") || "",
-    }));
+    const threadsAction = await page
+      .locator("#game-action-5")
+      .evaluate((button) => ({
+        disabled: button.disabled,
+        accessibleName: button.getAttribute("aria-label") || "",
+      }));
     if (
       threadsAction.disabled ||
-      !/Uno-Misaki archive relationship table/i.test(threadsAction.accessibleName)
+      !/Uno-Misaki archive relationship table/i.test(
+        threadsAction.accessibleName,
+      )
     )
       fail(
         spec.name +

@@ -146,16 +146,16 @@ The new `button_1`–`button_8` controls are **additional physical game controls
 
 The layout file gives positions but no labels or gameplay semantics. The following is the Game Designer's functional mapping, reusing existing scene hotspots and game panels instead of inventing a second quest/action system.
 
-| Layout button | Forecourt label and action                                          | Return Channel label and action                                           |
-| ------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `button_1`    | **FACE** — inspect `cabinet-face`                                   | **RELAY** — inspect `relay-plate`                                         |
-| `button_2`    | **PHOTO** — open canonical `photo-02` via `photo-two`               | **PIPE** — select LISTEN at `return-pipe`                                 |
-| `button_3`    | **LISTEN** — select `forecourt-hum`                                 | **USE SLIP** — use `slip-slot`                                            |
-| `button_4`    | **SEAM** — enter Return Channel via `service-seam`                  | **COOLING** — toggle `cooling-switch`                                     |
+| Layout button | Forecourt label and action                                                              | Return Channel label and action                                           |
+| ------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `button_1`    | **FACE** — inspect `cabinet-face`                                                       | **RELAY** — inspect `relay-plate`                                         |
+| `button_2`    | **PHOTO** — open canonical `photo-02` via `photo-two`                                   | **PIPE** — select LISTEN at `return-pipe`                                 |
+| `button_3`    | **LISTEN** — select `forecourt-hum`                                                     | **USE SLIP** — use `slip-slot`                                            |
+| `button_4`    | **SEAM** — enter Return Channel via `service-seam`                                      | **COOLING** — toggle `cooling-switch`                                     |
 | `button_5`    | **THREADS** — open the Uno-Misaki archive relationship table via `archive-thread-entry` | **COMPARE** — invoke `three-cut-marks`                                    |
-| `button_6`    | **STATUS** — open the game-local Status panel                       | **CYCLE** — toggle `pulse-cycle-selector` between STEADY and THREE / REST |
-| `button_7`    | **POCKET** — open game inventory                                    | **POCKET** — open game inventory                                          |
-| `button_8`    | **NOTEBOOK** — open game Field Notebook                             | **NOTEBOOK** — open game Field Notebook                                   |
+| `button_6`    | **STATUS** — open the game-local Status panel                                           | **CYCLE** — toggle `pulse-cycle-selector` between STEADY and THREE / REST |
+| `button_7`    | **POCKET** — open game inventory                                                        | **POCKET** — open game inventory                                          |
+| `button_8`    | **NOTEBOOK** — open game Field Notebook                                                 | **NOTEBOOK** — open game Field Notebook                                   |
 
 Buttons 1–4 occupy the upper row; buttons 5–8 occupy the lower row. Their numbers follow the original left-to-right, top-to-bottom layout. The eight archive selectors remain separately mapped as VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF.
 
@@ -163,16 +163,16 @@ The eight controls are not text labels printed on the cabinet buttons. Following
 
 The following icon metaphors are design guidance for the Web Developer. They identify the existing action; they do not create a second action system or change the current hotspot/panel mapping.
 
-| Button     | Forecourt pictogram                                                    | Return Channel pictogram                     |
-| ---------- | ---------------------------------------------------------------------- | -------------------------------------------- |
-| `button_1` | Open frame / inspection aperture (FACE)                                | Three short aligned marks (RELAY)            |
-| `button_2` | Framed photograph (PHOTO)                                              | Short pipe with three pulse arcs (PIPE)      |
-| `button_3` | Sound waves (LISTEN)                                                   | Paper slip entering a narrow slot (USE SLIP) |
-| `button_4` | Split threshold / seam (SEAM)                                          | Four-blade cooling fan / vent (COOLING)      |
+| Button     | Forecourt pictogram                                     | Return Channel pictogram                     |
+| ---------- | ------------------------------------------------------- | -------------------------------------------- |
+| `button_1` | Open frame / inspection aperture (FACE)                 | Three short aligned marks (RELAY)            |
+| `button_2` | Framed photograph (PHOTO)                               | Short pipe with three pulse arcs (PIPE)      |
+| `button_3` | Sound waves (LISTEN)                                    | Paper slip entering a narrow slot (USE SLIP) |
+| `button_4` | Split threshold / seam (SEAM)                           | Four-blade cooling fan / vent (COOLING)      |
 | `button_5` | Linked archive records / relationship threads (THREADS) | Three marks brought into alignment (COMPARE) |
-| `button_6` | Small status display / meter (STATUS)                                  | Three contacts and a release gap (CYCLE)     |
-| `button_7` | Open pocket / shallow tray (POCKET)                                    | Open pocket / shallow tray (POCKET)          |
-| `button_8` | Folded field notebook (NOTEBOOK)                                       | Folded field notebook (NOTEBOOK)             |
+| `button_6` | Small status display / meter (STATUS)                   | Three contacts and a release gap (CYCLE)     |
+| `button_7` | Open pocket / shallow tray (POCKET)                     | Open pocket / shallow tray (POCKET)          |
+| `button_8` | Folded field notebook (NOTEBOOK)                        | Folded field notebook (NOTEBOOK)             |
 
 | Button / scene     | Full accessible name and title                                                    |
 | ------------------ | --------------------------------------------------------------------------------- |
@@ -564,6 +564,7 @@ The Return Channel's button_6 is CYCLE, replacing the earlier inert control mapp
 The active world now contains the separate `memory-weave` scene inside the existing CRT. It is entered from Cabinet Forecourt through the THREADS action. This scene is not a new browser page, cabinet panel, physical-control bank, or replacement for Forecourt / Return Channel.
 
 It references five canonical records through stable IDs:
+
 - `photo-251` — Uno-Misaki Tunnel portal photograph;
 - `photo-206` — illuminated tunnel interior photograph;
 - `daily-2026-07-25` — dated field diary;
