@@ -17,7 +17,7 @@
 - **Manual acceptance remains open:** audible playback of `sound-12`; ambient suppression/recovery; global mute vs per-record mute; machine one-shot stop latency; shared mute persistence after reload; physical keyboard/touch/screen-reader; muted progression. No local checkout, local Node execution, local `git status` or audible audition is claimed.
 - **Coordinator handoff:** Work Board's cue-count coordination note is stale because QA #487 passes the test; Feature Registry still lacks JH-FTR-016. Both are Integration-Coordinator-owned and were not edited by Sound.
 - **Task state:** keep JH-SND-001 `owner-test-needed` pending actual audible browser/device and owner acceptance. No JH-UI-001 item was marked solved.
-- **Commit record:** the Sound audit/content commit and follow-up handoff metadata commit are listed immediately below after creation.
+- **Commit record:** Sound audit/content commit `99b6b391eb0acdbe8a705a91625637eae610f103` (updates `data/game-soundscape.json`, this design document and this handoff); this follow-up commit records that SHA in the persistent handoff.
 
 ---
 
