@@ -477,6 +477,22 @@ async function runViewport(browser, spec) {
       spec.name +
         ": the photo-02 trace entry must explain its fictional context and canonical source.",
     );
+  const traceEntryPlacement = await traceEntryPanel.evaluate((panel) => ({
+    previousClass: panel.previousElementSibling?.className || "",
+    mediaBeforePanel: Boolean(
+      panel.parentElement?.querySelector("#artifact-body") &&
+        panel.parentElement.querySelector("#artifact-body").compareDocumentPosition(panel) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+    ),
+  }));
+  if (
+    traceEntryPlacement.previousClass !== "artifact-meta" ||
+    traceEntryPlacement.mediaBeforePanel
+  )
+    fail(
+      spec.name +
+        ": Return Trace must appear immediately below source metadata and before the archive media body.",
+    );
   if (
     (await page
       .locator('#artifact-content .artifact-actions [data-game-trace-action]')
