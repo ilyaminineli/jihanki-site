@@ -1804,7 +1804,7 @@ async function runViewport(browser, spec) {
     const records = [...(root?.querySelectorAll(".temporal-record") || [])];
     const dayDates = records
       .map((button) => button.dataset.temporalDate || "")
-      .filter((value) => /^\d{4}-\d{2}-\d{2}$/.test(value));
+      .filter((value) => /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2})?$/.test(value));
     return {
       recordCards: records.length,
       dayDates,
