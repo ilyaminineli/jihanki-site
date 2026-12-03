@@ -232,6 +232,8 @@
         .sort(
           (a, b) =>
             b.parsed.day - a.parsed.day ||
+            Number(b.parsed.precision === "minute") -
+              Number(a.parsed.precision === "minute") ||
             (a.parsed.precision === "minute" &&
             b.parsed.precision === "minute"
               ? b.parsed.hour * 60 +
