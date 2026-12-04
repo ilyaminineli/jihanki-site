@@ -57,10 +57,7 @@ async function createFixture(t) {
     'const cues = ["./media/sound/button.ogg"];',
   );
   await writeFixture("media/sound/button.ogg", "button audio fixture");
-  await writeFixture(
-    "media/sound/world-ambience.ogg",
-    "ambient audio fixture",
-  );
+  await writeFixture("media/sound/world-ambience.ogg", "ambient audio fixture");
   await writeFixture(
     "css/main.css",
     [
@@ -159,7 +156,11 @@ test("writes a canonical shell deterministically and passes repeated checks", as
   const secondWrite = fixture.run("--write");
   assert.equal(secondWrite.status, 0, secondWrite.stderr);
   const secondBytes = await fixture.readShell();
-  assert.equal(secondBytes, firstBytes, "repeated generation must be byte-stable");
+  assert.equal(
+    secondBytes,
+    firstBytes,
+    "repeated generation must be byte-stable",
+  );
 
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     const check = fixture.run("--check");
@@ -212,7 +213,11 @@ test("reports a malformed shell array directly instead of treating it as missing
   await writeFile(fixture.shellPath, malformed);
 
   const result = fixture.run("--check");
-  assert.notEqual(result.status, 0, "invalid array entries must fail validation");
+  assert.notEqual(
+    result.status,
+    0,
+    "invalid array entries must fail validation",
+  );
   assert.match(
     result.stderr,
     /JIHANKI_SHELL.*(?:array|strings)|(?:array|strings).*JIHANKI_SHELL/i,

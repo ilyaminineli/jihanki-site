@@ -801,7 +801,10 @@ test("the existing home CRT and canonical PHOTO record route remain unchanged", 
   );
 
   const openItemStart = machine.indexOf("function openItem(item, receipt)");
-  const purchaseStart = machine.indexOf("function purchase(item)", openItemStart);
+  const purchaseStart = machine.indexOf(
+    "function purchase(item)",
+    openItemStart,
+  );
   assert.ok(
     openItemStart >= 0 && purchaseStart > openItemStart,
     "the canonical archive record renderer remains machine-owned",
@@ -811,7 +814,9 @@ test("the existing home CRT and canonical PHOTO record route remain unchanged", 
   const metadataPosition = openItem.indexOf('<div class="artifact-meta">');
   const bodyPosition = openItem.indexOf('<div id="artifact-body">');
   const relationsPosition = openItem.indexOf("renderRelations(item)");
-  const actionsPosition = openItem.indexOf('<div class="artifact-actions"></div>');
+  const actionsPosition = openItem.indexOf(
+    '<div class="artifact-actions"></div>',
+  );
   assert.ok(
     titlePosition >= 0 &&
       metadataPosition > titlePosition &&

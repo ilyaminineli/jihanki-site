@@ -481,8 +481,9 @@ async function runViewport(browser, spec) {
     previousClass: panel.previousElementSibling?.className || "",
     mediaBeforePanel: Boolean(
       panel.parentElement?.querySelector("#artifact-body") &&
-        panel.parentElement.querySelector("#artifact-body").compareDocumentPosition(panel) &
-          Node.DOCUMENT_POSITION_FOLLOWING,
+      panel.parentElement
+        .querySelector("#artifact-body")
+        .compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_FOLLOWING,
     ),
   }));
   if (
@@ -495,7 +496,7 @@ async function runViewport(browser, spec) {
     );
   if (
     (await page
-      .locator('#artifact-content .artifact-actions [data-game-trace-action]')
+      .locator("#artifact-content .artifact-actions [data-game-trace-action]")
       .count()) !== 0
   )
     fail(
@@ -817,10 +818,14 @@ async function runViewport(browser, spec) {
     { timeout: 10000 },
   );
   await page
-    .locator('#screen-content .archive .trace-navigation-panel[data-trace-navigation="archive-list-return"]')
+    .locator(
+      '#screen-content .archive .trace-navigation-panel[data-trace-navigation="archive-list-return"]',
+    )
     .waitFor({ state: "visible", timeout: 10000 });
   if (
-    (await page.locator("#screen-content .crt-game-context-actions").count()) !== 0
+    (await page
+      .locator("#screen-content .crt-game-context-actions")
+      .count()) !== 0
   )
     fail(
       spec.name +
@@ -833,7 +838,7 @@ async function runViewport(browser, spec) {
   });
   await activate(
     page.locator(
-      '#screen-content .trace-navigation-panel [data-back-to-trace]',
+      "#screen-content .trace-navigation-panel [data-back-to-trace]",
     ),
   );
   await page.locator("#screen-content .crt-game-scene").waitFor({
@@ -867,7 +872,7 @@ async function runViewport(browser, spec) {
   await recordReturnAction.waitFor({ state: "visible", timeout: 10000 });
   if (
     (await page
-      .locator('#artifact-content .artifact-actions [data-game-trace-action]')
+      .locator("#artifact-content .artifact-actions [data-game-trace-action]")
       .count()) !== 0
   )
     fail(

@@ -80,7 +80,10 @@ if (!match) {
     // A JavaScript array may legally include a trailing comma. Accept that
     // syntax while keeping the manifest data non-executable and JSON-parsed.
     const parsed = JSON.parse(match[1].replace(/,\s*\]/g, "]"));
-    if (!Array.isArray(parsed) || parsed.some((value) => typeof value !== "string")) {
+    if (
+      !Array.isArray(parsed) ||
+      parsed.some((value) => typeof value !== "string")
+    ) {
       throw new TypeError("JIHANKI_SHELL must be an array of strings.");
     }
     urls = parsed;
@@ -147,12 +150,20 @@ if (process.argv.includes("--write")) {
     ");\n";
   await writeFile(output, outputText);
   console.log("Wrote sw-shell.js (" + sorted.length + " dependencies).");
-} else if (manifestError || missing.length || stale || !versionMatch || !match) {
+} else if (
+  manifestError ||
+  missing.length ||
+  stale ||
+  !versionMatch ||
+  !match
+) {
   console.error(
     "Offline shell manifest is incomplete or stale. Run node scripts/build-service-worker-shell.mjs --write",
   );
   if (manifestError) {
-    console.error(" - Invalid JIHANKI_SHELL manifest: " + manifestError.message);
+    console.error(
+      " - Invalid JIHANKI_SHELL manifest: " + manifestError.message,
+    );
   } else {
     for (const p of missing) console.error(" - missing: " + p);
   }

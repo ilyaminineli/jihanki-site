@@ -1202,10 +1202,7 @@ function ensureArtifactTraceAction() {
   if (!artifact || !artifact.classList.contains("open") || !currentRecordId)
     return;
   const actions = artifactContent?.querySelector(".artifact-actions");
-  if (
-    !actions ||
-    artifactContent.querySelector("[data-trace-navigation]")
-  )
+  if (!actions || artifactContent.querySelector("[data-trace-navigation]"))
     return;
   if (!gameMode && currentRecordId !== "photo-02") return;
 

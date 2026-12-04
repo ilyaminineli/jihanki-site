@@ -395,13 +395,12 @@
   margin: 18px 0 14px;
   padding: 15px 16px;
   border: 1px solid var(--jhk-color-gray-255-a-2200);
-  background:
-    linear-gradient(
-      125deg,
-      var(--jhk-color-gray-255-a-0350),
-      var(--jhk-color-gray-0-a-2000) 58%,
-      var(--jhk-color-gray-255-a-0250)
-    );
+  background: linear-gradient(
+    125deg,
+    var(--jhk-color-gray-255-a-0350),
+    var(--jhk-color-gray-0-a-2000) 58%,
+    var(--jhk-color-gray-255-a-0250)
+  );
   color: var(--jhk-color-gray-221);
   box-sizing: border-box;
 }

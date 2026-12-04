@@ -5359,7 +5359,12 @@ const ARCHIVE = {
         "Takismana's first-person account of the 31 July Gakupo birthday at SAIKONEON: the previous-evening supermarket trip, shared cooking, candles and sparklers, a deer call, a return visit to Uno-Misaki Tunnel, and the birthday greeting video.",
       documentId: "daily-2026-07-31",
       metadata: {
-        locations: ["Lake Saiko", "SAIKONEON", "Yamanashi", "Uno-Misaki Tunnel"],
+        locations: [
+          "Lake Saiko",
+          "SAIKONEON",
+          "Yamanashi",
+          "Uno-Misaki Tunnel",
+        ],
         related: ["photo-229", "photo-233", "daily-2026-07-25"],
       },
     },
