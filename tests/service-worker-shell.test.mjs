@@ -49,7 +49,7 @@ async function createFixture(t) {
   await writeFixture("data/game/schemas.json", "{}");
   await writeFixture("assets/maps/japan-prefectures.svg", "<svg/>");
   await writeFixture(
-    "media/photo/photos_from_japan/9.8.26.20.29.png",
+    "media/photo/photos_from_japan/August/9/9.8.26.20.29.png",
     "photo fixture",
   );
   await writeFixture(
@@ -107,7 +107,7 @@ test("discovers fixed, audio, world and transitive CSS dependencies", async (t) 
     "./data/game/world.json",
     "./data/game/schemas.json",
     "./assets/maps/japan-prefectures.svg",
-    "./media/photo/photos_from_japan/9.8.26.20.29.png",
+    "./media/photo/photos_from_japan/August/9/9.8.26.20.29.png",
     "./media/sound/button.ogg",
     "./media/sound/world-ambience.ogg",
     "./css/main.css",
