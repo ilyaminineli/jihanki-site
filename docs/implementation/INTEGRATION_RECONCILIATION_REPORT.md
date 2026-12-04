@@ -3,10 +3,12 @@
 **Date:** 4 December 2026  
 **Repository:** [ilyaminineli/jihanki-site](https://github.com/ilyaminineli/jihanki-site)  
 **Locked branch:** game-design only  
-**Latest fully verified branch tree:** 4a6ec9dcd1dc67728358e1988a24e72567d36967  
-**Exact tested application/source candidate:** 3a4fb6deb1d289655d710e7a98d3b241c57253b7  
-**main HEAD at comparison:** 1181d5e0b69ae85c5ecdcd88d4ea28fa51c29706  
-**Branch comparison:** 83 ahead / 0 behind main at the pre-documentation comparison snapshot  
+**Current inspected `game-design` HEAD:** `6116ca0e05ca0ce530aadf2a18eee9476e3734db`  
+**Current `main` HEAD:** `6928a7176d47aefb43755e72364b9980c8399ed9`  
+**Branch relation:** 1 ahead / 0 behind main; no merge approval implied.  
+**Last fully verified archive/reference tree:** `4a6ec9dcd1dc67728358e1988a24e72567d36967` (historical).  
+**Current exact-head QA:** 47233897629 — 139/139 passed.  
+**Current Archive/Browser:** 47233897564 — browser passed, archive/reference job stopped at offline-shell reproducibility.  
 **Canonical host:** index.html
 
 ## 1. Outcome
@@ -16,6 +18,28 @@ The cross-agent work is integrated into one JIHANKI cabinet experience. The exis
 The prior coordinator audit and board were materially stale. They cited an older runtime snapshot, superseded CI failures and an obsolete branch comparison. The canonical Feature Registry contained only JH-FTR-020–022 even though the Work Board tracked JH-FTR-001–022. Those coordinator-owned records have now been reconciled against the current source, handoffs and exact-source workflow.
 
 **Current recommendation: READY FOR OWNER VISUAL REVIEW AND THE UNCOACHED EVALUATION.** The Return Trace UI rework is implemented and automated/browser-verified on 4a6ec9dcd1dc67728358e1988a24e72567d36967; both exact workflows pass. Photo-02 entry, archive-list return, archive-record return and Notebook-specific return use separate contextual panels. Owner visual, physical-device, assistive-technology and first-time comprehension acceptance remain open. No human participant session has occurred; B and C remain gated. This is not release, merge or deployment approval.
+
+## 4 December current-head follow-up
+
+
+
+The following section supersedes the older “both exact workflows pass” status for the current branch tip. The prior report's 4a6ec9d evidence remains valid for that historical candidate only.
+
+
+
+- Current locked branch HEAD: `6116ca0e05ca0ce530aadf2a18eee9476e3734db`; `main`: `6928a7176d47aefb43755e72364b9980c8399ed9`; 1 ahead / 0 behind.
+
+- QA run 47233897629 passes 139/139. Archive workflow 47233897564 passes game/world validation and 14/14 game-core tests.
+
+- Archive job 144707813466 fails at generated offline-shell reproducibility. `node scripts/build-service-worker-shell.mjs --write` writes 69 dependencies, then `git diff --exit-code -- sw-shell.js` fails because the generated version changes `v-5275e034` → `v-8897583d` and the trailing comma is removed. The interface and archive/reference steps are skipped. Media manifest validation still passes with 341 assets.
+
+- Desktop/mobile Chromium job 144707814061 passes with 2 viewports, `errors: []`, `warnings: []`; artifact 15787621594.
+
+- **Next owner:** Web Developer/JH-WEB-001 to reconcile the tracked generated shell with the current generator result, preserving ownership boundaries, then rerun the complete Archive workflow. The Integration Coordinator must only update tracking evidence after the exact green rerun.
+
+- **Human gate:** B1 still needs a real unfamiliar participant and owner/moderator environment, consent, fresh save context, device/browser and input details. Automated browser checks do not satisfy this. B2–B3 and C remain blocked/gated.
+
+- No runtime changes, service-worker files, specialist handoffs, owner-correction ledger, merge, PR, release or deployment were made in this coordinator update.
 
 ## 2. Coordinator-owned records updated
 
@@ -134,4 +158,4 @@ The latest fully verified tree is 4a6ec9dcd1dc67728358e1988a24e72567d36967; the 
 
 All changes in this reconciliation are coordinator-owned documentation and moderator-protocol updates on game-design. No specialist handoff, owner-correction ledger, application source, test code, media or design data was edited. No branch was created. No write was made to main. No force-push, reset, history rewrite, merge, PR action or deployment was performed. The branch was 70 commits ahead / 0 behind main at the recorded comparison snapshot, but this is not merge approval. PR #18 remains closed, draft, unmerged and unrelated to game-design.
 
-**Final recommendation: READY FOR THE UNCOACHED EVALUATION.** The protocol and technical baseline are prepared. A real participant session remains outstanding; do not invent results or advance to B fixes/C mechanics without the required evidence and separate approvals.
+**Current recommendation: RESTORE THE EXACT-HEAD ARCHIVE/REFERENCE GATE, THEN ARRANGE THE UNCOACHED EVALUATION.** The browser flow and 139-test QA baseline pass on HEAD 6116ca0e, but offline-shell reproducibility prevents current full archive acceptance. A real participant session remains outstanding. A real participant session remains outstanding; do not invent results or advance to B fixes/C mechanics without the required evidence and separate approvals.

@@ -3,11 +3,11 @@
 **Audit date:** 4 December 2026  
 **Repository:** [ilyaminineli/jihanki-site](https://github.com/ilyaminineli/jihanki-site)  
 **Locked branch:** game-design only  
-**Latest exact tested game-design branch tree:** 4a6ec9dcd1dc67728358e1988a24e72567d36967  
-**Exact tested application/source candidate:** 4a6ec9dcd1dc67728358e1988a24e72567d36967  
-**Current main HEAD at comparison:** 1181d5e0b69ae85c5ecdcd88d4ea28fa51c29706  
-**Branch comparison:** 83 commits ahead / 0 behind main at the recorded pre-documentation comparison; merge base equals main HEAD  
-**Canonical player-facing application:** index.html
+**Current inspected `game-design` HEAD:** `6116ca0e05ca0ce530aadf2a18eee9476e3734db`  
+**Current `main` HEAD:** `6928a7176d47aefb43755e72364b9980c8399ed9`  
+**Branch relation:** 1 ahead / 0 behind main; merge base is current main. This is not merge approval.  
+**Last fully green application/archive candidate:** `4a6ec9dcd1dc67728358e1988a24e72567d36967` (historical baseline).  
+**Canonical player-facing application:** `index.html`
 
 The tested source tree includes the contextual Return Trace UI rework in the machine host and CRT stylesheet, its browser/static regression assertions, and the regenerated offline-shell fingerprint. This audit is based on remote GitHub source and Actions evidence; no local checkout or working-tree status was available.
 
@@ -26,6 +26,30 @@ Three Marks and Memory Weave are existing implemented investigations, not propos
 **Automated integration verification is green on the exact tested branch tree.** QA baseline [47219299341](https://github.com/ilyaminineli/jihanki-site/actions/runs/47219299341) reports 139/139 regression tests. Archive/Browser [47219299410](https://github.com/ilyaminineli/jihanki-site/actions/runs/47219299410) passed 14/14 game-core, 69-dependency reproducible shell, interface hierarchy/shell geometry, 361 archive records/relationships/local paths, 341 media assets, and desktop/mobile Chromium at 1440×960 and 390×844 with zero reported page errors and warnings. It verifies the Return Trace entry after source metadata and before media, archive-list return, archive-record return and Notebook-specific return. Browser artifact 15781530840.
 
 **This is ready for owner testing, not release approval.** No uncoached participant session has occurred. Physical-device ergonomics, real assistive-technology use, owner visual acceptance and audible playback remain outstanding. The original JH-UI-001 ledger remains C1–C4 IN_PROGRESS and C5 BLOCKED. No correction is marked SOLVED or DEFERRED.
+
+## Current-head revalidation — 4 December 2026
+
+
+
+**The earlier green verification above refers to historical candidate `4a6ec9d`, not the current branch tip.** Current `game-design` HEAD is `6116ca0e05ca0ce530aadf2a18eee9476e3734db`; current `main` is `6928a7176d47aefb43755e72364b9980c8399ed9`. The branch is 1 commit ahead / 0 behind main.
+
+
+
+- **Regression:** QA run [47233897629](https://github.com/ilyaminineli/jihanki-site/actions/runs/47233897629) passed **139/139**.
+
+- **Archive workflow:** run [47233897564](https://github.com/ilyaminineli/jihanki-site/actions/runs/47233897564). JavaScript syntax, sitemap, SEO, game/world validation and 14/14 game-core passed. The generated offline-shell step failed after `--write` regenerated 69 dependencies and `git diff --exit-code -- sw-shell.js` detected changes: version token `v-5275e034` → `v-8897583d` and removal of the final trailing comma. The workflow did not reach `--check`, interface hierarchy or archive/relationship validation.
+
+- **Browser:** Chromium job 144707814061 passed at 2 viewports; reported `errors: []` and `warnings: []`. Artifact [jihanki-browser-qa-1874](https://github.com/ilyaminineli/jihanki-site/actions/runs/47233897564/artifacts/15787621594).
+
+- **Media:** media manifest check passed with 341 assets.
+
+- **Verdict:** current runtime route browser checks are green, but the current full archive/reference integrity gate is **not green**. The last fully green full candidate remains 4a6ec9d. Re-run the complete Archive workflow after the Web-owned shell output is reconciled.
+
+- **Ownership:** the service-worker shell is in Web Developer scope; this coordinator audit did not edit runtime files, generator output, specialist handoffs or the JH-UI-001 correction ledger.
+
+- **Human acceptance:** B1 remains unperformed; the unfamiliar participant and owner/moderator session environment are not available. No observations or quotes are claimed. B2–B3 and C remain gated.
+
+- **Coordination note:** the owner-correction index still contains a broad statement that the current branch passes archive workflows. JH-INT-001's allowed paths exclude that index/brief, so it was not changed here; coordinator scope should be extended separately if that index needs a matching correction.
 
 ## 2. Audit method and evidence boundary
 
@@ -212,4 +236,4 @@ No unfamiliar-player session; physical device; real screen-reader/assistive-tech
 
 The exact tested application/source candidate is 4a6ec9dcd1dc67728358e1988a24e72567d36967; main remains 1181d5e0b69ae85c5ecdcd88d4ea28fa51c29706. GitHub comparison at the pre-documentation snapshot reports 83 commits ahead / 0 behind, with merge base equal to main. This is repository comparison evidence, not merge approval. PR #18 remains closed, draft, unmerged and unrelated to game-design. Coordinator-owned documentation/protocol updates remain on game-design; no write is made to main, no merge, PR action, release or deployment is implied.
 
-**Recommendation: READY FOR THE UNCOACHED OWNER-ARRANGED EVALUATION.** Automated technical integration is green. This is not a claim that human evaluation, physical-device acceptance, assistive-technology acceptance, visual owner review or sound audition has occurred, and it is not release/merge approval.
+**Historical recommendation for candidate 4a6ec9d only: READY FOR THE UNCOACHED OWNER-ARRANGED EVALUATION.** Current HEAD 6116ca0e requires the offline-shell archive/reference check to be restored before treating the full technical gate as green. This is not a claim that human evaluation, physical-device acceptance, assistive-technology acceptance, visual owner review or sound audition has occurred, and it is not release/merge approval.
