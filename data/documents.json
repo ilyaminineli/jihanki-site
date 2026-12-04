@@ -8,9 +8,15 @@
       "documentType": "creative-work",
       "date": "2026",
       "status": "published",
-      "languages": ["ja", "en"],
+      "languages": [
+        "ja",
+        "en"
+      ],
       "projectId": "fuji-six-yokai-video",
-      "recordIds": ["fuji-six-yokai-document", "fuji-six-yokai-video"],
+      "recordIds": [
+        "fuji-six-yokai-document",
+        "fuji-six-yokai-video"
+      ],
       "tags": [
         "Mount Fuji",
         "yōkai",
@@ -149,7 +155,9 @@
       "documentType": "project-dossier",
       "date": "2026",
       "status": "evolving",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "aokigahara-pentalogy",
       "recordIds": [
         "aokigahara-pentalogy",
@@ -888,8 +896,14 @@
       "documentType": "person-place-memory",
       "date": "2026",
       "status": "preserved",
-      "languages": ["ja", "en"],
-      "entityIds": ["person-miura-masashige", "Kadoya Shoten"],
+      "languages": [
+        "ja",
+        "en"
+      ],
+      "entityIds": [
+        "person-miura-masashige",
+        "Kadoya Shoten"
+      ],
       "recordIds": [
         "person-miura-masashige",
         "photo-183",
@@ -960,7 +974,7 @@
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/18.8.26.09.18.jpg",
+              "src": "media/photo/photos_from_japan/18.8.26/18.8.26.09.18.jpg",
               "alt": "The old shop counter inside Kadoya Shoten",
               "caption": "The old shop counter · photo-29"
             }
@@ -982,12 +996,18 @@
           "id": "kadoya-shop-address",
           "statement": "The Fuji Five Lakes tourism listing gives the shop address as Nagahama 1338-7, Fujikawaguchiko.",
           "status": "externally-listed",
-          "citationIds": ["fuji-five-lakes-kadoya-listing"]
+          "citationIds": [
+            "fuji-five-lakes-kadoya-listing"
+          ]
         },
         {
           "id": "kadoya-shared-place",
           "statement": "The exterior photograph, the old shop counter and Takismana's Performance fragment 02 are all from Kadoya Shoten.",
-          "recordIds": ["photo-183", "photo-29", "dance-2"]
+          "recordIds": [
+            "photo-183",
+            "photo-29",
+            "dance-2"
+          ]
         }
       ],
       "citations": [
@@ -996,7 +1016,9 @@
           "type": "regional-tourism-listing",
           "title": "Fuji Five Lakes tourism listing — Kadoya Shoten",
           "url": "https://fujisan.ne.jp/sightseeing/1860/",
-          "supports": ["kadoya-shop-address"],
+          "supports": [
+            "kadoya-shop-address"
+          ],
           "context": "The source note uses this listing for the shop's Nagahama 1338-7 address."
         }
       ],
@@ -1017,7 +1039,10 @@
       "date": "2026",
       "status": "archive",
       "implementationStatus": "migrated",
-      "languages": ["en", "ja"],
+      "languages": [
+        "en",
+        "ja"
+      ],
       "projectId": "japan-trip-2026",
       "recordIds": [
         "daily-2026-07-20",
@@ -1601,10 +1626,19 @@
       "documentType": "travel-diary",
       "date": "2026-07-20",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-20"],
-      "tags": ["Japan", "departure", "travel", "chronology"],
+      "recordIds": [
+        "daily-2026-07-20"
+      ],
+      "tags": [
+        "Japan",
+        "departure",
+        "travel",
+        "chronology"
+      ],
       "sections": [
         {
           "id": "overview",
@@ -1687,10 +1721,19 @@
       "documentType": "travel-diary",
       "date": "2026-07-21",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-21"],
-      "tags": ["Japan", "arrival", "transit", "Tokyo"],
+      "recordIds": [
+        "daily-2026-07-21"
+      ],
+      "tags": [
+        "Japan",
+        "arrival",
+        "transit",
+        "Tokyo"
+      ],
       "sections": [
         {
           "id": "overview",
@@ -1809,10 +1852,20 @@
       "documentType": "travel-diary",
       "date": "2026-07-22",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-22"],
-      "tags": ["Japan", "Saiko", "SAIKONEON", "jihanki", "Aokigahara"],
+      "recordIds": [
+        "daily-2026-07-22"
+      ],
+      "tags": [
+        "Japan",
+        "Saiko",
+        "SAIKONEON",
+        "jihanki",
+        "Aokigahara"
+      ],
       "sections": [
         {
           "id": "overview",
@@ -2000,7 +2053,9 @@
             {
               "type": "list",
               "ordered": false,
-              "items": ["Establishing temporary rituals."]
+              "items": [
+                "Establishing temporary rituals."
+              ]
             }
           ]
         },
@@ -2013,17 +2068,17 @@
               "layout": "feature",
               "items": [
                 {
-                  "src": "media/photo/photos_from_japan/22.7.26.17.47-3.png",
+                  "src": "media/photo/photos_from_japan/22.7.26/22.7.26.17.47-3.png",
                   "alt": "Photograph from the first day around Lake Saiko",
                   "caption": "Lake Saiko / field image · 22 July"
                 },
                 {
-                  "src": "media/photo/photos_from_japan/22.7.26.18.04.jpg",
+                  "src": "media/photo/photos_from_japan/22.7.26/22.7.26.18.04.jpg",
                   "alt": "Welcome sign for Saiko Iyashi no Sato Nenba",
                   "caption": "Saiko Iyashi no Sato Nenba · photo-82"
                 },
                 {
-                  "src": "media/photo/photos_from_japan/22.7.26.18.06.png",
+                  "src": "media/photo/photos_from_japan/22.7.26/22.7.26.18.06.png",
                   "alt": "Dated photograph from the Lake Saiko area",
                   "caption": "Evening field record · 22 July"
                 }
@@ -2234,10 +2289,20 @@
       "documentType": "travel-diary",
       "date": "2026-07-23",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-23"],
-      "tags": ["Japan", "Saiko", "Koba-san", "map pins", "Fujisan"],
+      "recordIds": [
+        "daily-2026-07-23"
+      ],
+      "tags": [
+        "Japan",
+        "Saiko",
+        "Koba-san",
+        "map pins",
+        "Fujisan"
+      ],
       "sections": [
         {
           "id": "10-18-message-from-koba-san",
@@ -2394,17 +2459,17 @@
               "layout": "feature",
               "items": [
                 {
-                  "src": "media/photo/photos_from_japan/22.7.26.18.04.jpg",
+                  "src": "media/photo/photos_from_japan/22.7.26/22.7.26.18.04.jpg",
                   "alt": "Illuminated welcome sign for Saiko Iyashi no Sato Nenba",
                   "caption": "Saiko Iyashi no Sato Nenba · photo-82"
                 },
                 {
-                  "src": "media/photo/photos_from_japan/23.7.26.11.13.jpg",
+                  "src": "media/photo/photos_from_japan/23.7.26/23.7.26.11.13.jpg",
                   "alt": "Botanical label photographed in the local forest area",
                   "caption": "Forest botanical detail · photo-84"
                 },
                 {
-                  "src": "media/photo/photos_from_japan/23.7.26.14.17.jpg",
+                  "src": "media/photo/photos_from_japan/23.7.26/23.7.26.14.17.jpg",
                   "alt": "Road junction in the Otsuki–Fujiyoshida area",
                   "caption": "Otsuki–Fujiyoshida junction · photo-83"
                 }
@@ -2521,7 +2586,9 @@
       "documentType": "travel-diary",
       "date": "2026-07-24",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
       "recordIds": [
         "daily-2026-07-24",
@@ -2534,7 +2601,13 @@
         "eli-texture-aoki-cricket",
         "eli-texture-aoki-long-japanese-cricket"
       ],
-      "tags": ["Japan", "Tokyo", "Akihabara", "Aokigahara", "Mount Fuji"],
+      "tags": [
+        "Japan",
+        "Tokyo",
+        "Akihabara",
+        "Aokigahara",
+        "Mount Fuji"
+      ],
       "sections": [
         {
           "id": "12-13-kawaguchiko-station",
@@ -2835,7 +2908,7 @@
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/addition_5 (22).jpg",
+              "src": "media/photo/photos_from_japan/24.7.26/addition_5 (22).jpg",
               "alt": "Bamiyan restaurant sign photographed during the Kawaguchiko to Tokyo journey",
               "caption": "Bamiyan sign · somewhere along Kawaguchiko–Tokyo · photo-224"
             },
@@ -2845,7 +2918,7 @@
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/addition_5 (42).jpg",
+              "src": "media/photo/photos_from_japan/24.7.26/addition_5 (42).jpg",
               "alt": "Night street scene in Akihabara, Tokyo",
               "caption": "Akihabara, Tokyo · photo-244"
             },
@@ -2883,7 +2956,9 @@
       "documentType": "travel-diary",
       "date": "2026-07-25",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
       "recordIds": [
         "daily-2026-07-25",
@@ -2900,7 +2975,12 @@
         "eli-fx-uno-misaki-step-1",
         "eli-fx-uno-misaki-step-2"
       ],
-      "tags": ["Japan", "Uno-Misaki Tunnel", "Shiki", "field recording"],
+      "tags": [
+        "Japan",
+        "Uno-Misaki Tunnel",
+        "Shiki",
+        "field recording"
+      ],
       "sections": [
         {
           "id": "15-30-onsen-yurari",
@@ -2935,12 +3015,12 @@
               "layout": "strip",
               "items": [
                 {
-                  "src": "media/photo/photos_from_japan/25.7.26.19.24.png",
+                  "src": "media/photo/photos_from_japan/25.7.26/25.7.26.19.24.png",
                   "alt": "Photograph from the Shojiko night drive",
                   "caption": "Shojiko night drive · 25 July"
                 },
                 {
-                  "src": "media/photo/photos_from_japan/25.7.26.20.01.png",
+                  "src": "media/photo/photos_from_japan/25.7.26/25.7.26.20.01.png",
                   "alt": "Photograph from the Uno-Misaki tunnel visit",
                   "caption": "Uno-Misaki tunnel encounter · 25 July"
                 }
@@ -3034,10 +3114,19 @@
       "documentType": "travel-diary",
       "date": "2026-07-26",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-26"],
-      "tags": ["Japan", "shrines", "ritual", "Kawaguchiko"],
+      "recordIds": [
+        "daily-2026-07-26"
+      ],
+      "tags": [
+        "Japan",
+        "shrines",
+        "ritual",
+        "Kawaguchiko"
+      ],
       "sections": [
         {
           "id": "12-00-extending-car-rental",
@@ -3116,12 +3205,12 @@
               "layout": "strip",
               "items": [
                 {
-                  "src": "media/photo/photos_from_japan/26.7.26.18.01-3.png",
+                  "src": "media/photo/photos_from_japan/26.7.26/26.7.26.18.01-3.png",
                   "alt": "Night-time photograph from the Arakura Shrine outing",
                   "caption": "Arakura / night approach"
                 },
                 {
-                  "src": "media/photo/photos_from_japan/26.7.26.18.24-4.png",
+                  "src": "media/photo/photos_from_japan/26.7.26/26.7.26.18.24-4.png",
                   "alt": "Night mountain shrine landscape",
                   "caption": "Shrine and mountain at night"
                 }
@@ -3188,10 +3277,19 @@
       "documentType": "travel-diary",
       "date": "2026-07-27",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-27"],
-      "tags": ["Japan", "Mount Fuji", "Manyōshū", "mountain ascent"],
+      "recordIds": [
+        "daily-2026-07-27"
+      ],
+      "tags": [
+        "Japan",
+        "Mount Fuji",
+        "Manyōshū",
+        "mountain ascent"
+      ],
       "sections": [
         {
           "id": "08-00-morning-dance",
@@ -3213,7 +3311,7 @@
           "blocks": [
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/27.7.26.12.32.png",
+              "src": "media/photo/photos_from_japan/27.7.26/27.7.26.12.32.png",
               "alt": "Mountain ascent photograph from 27 July 2026",
               "caption": "The ascent · 27 July 2026"
             },
@@ -3418,10 +3516,19 @@
       "documentType": "travel-diary",
       "date": "2026-07-28",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-28"],
-      "tags": ["Japan", "Tokyo", "Harajuku", "independent music"],
+      "recordIds": [
+        "daily-2026-07-28"
+      ],
+      "tags": [
+        "Japan",
+        "Tokyo",
+        "Harajuku",
+        "independent music"
+      ],
       "sections": [
         {
           "id": "second-trip-to-tokyo",
@@ -3535,10 +3642,19 @@
       "documentType": "travel-diary",
       "date": "2026-07-29",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-29"],
-      "tags": ["Japan", "Ryugu Cave", "Mount Koyodai", "yōkai"],
+      "recordIds": [
+        "daily-2026-07-29"
+      ],
+      "tags": [
+        "Japan",
+        "Ryugu Cave",
+        "Mount Koyodai",
+        "yōkai"
+      ],
       "sections": [
         {
           "id": "afternoon-hike",
@@ -3549,17 +3665,17 @@
               "layout": "feature",
               "items": [
                 {
-                  "src": "media/photo/photos_from_japan/29.7.26.10.42.png",
+                  "src": "media/photo/photos_from_japan/29.7.26/29.7.26.10.42.png",
                   "alt": "Photograph from the Ryugu Cave and Mount Koyodai hike",
                   "caption": "The mountain route · 29 July"
                 },
                 {
-                  "src": "media/photo/photos_from_japan/29.7.26.12.11-13.jpg",
+                  "src": "media/photo/photos_from_japan/29.7.26/29.7.26.12.11-13.jpg",
                   "alt": "Rock passage photographed during the hike",
                   "caption": "The cave passage"
                 },
                 {
-                  "src": "media/photo/photos_from_japan/29.7.26.12.39.png",
+                  "src": "media/photo/photos_from_japan/29.7.26/29.7.26.12.39.png",
                   "alt": "Photograph from the upper mountain route",
                   "caption": "The upper trail"
                 }
@@ -3661,9 +3777,15 @@
       "documentType": "travel-diary",
       "date": "2026-07-31",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-31", "photo-229", "photo-233"],
+      "recordIds": [
+        "daily-2026-07-31",
+        "photo-229",
+        "photo-233"
+      ],
       "tags": [
         "Japan",
         "Gakupo",
@@ -3703,7 +3825,7 @@
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/31.7.26.15.19-3.jpg",
+              "src": "media/photo/photos_from_japan/31.7.26/31.7.26.15.19-3.jpg",
               "alt": "Photograph from the birthday preparations at SAIKONEON",
               "caption": "Birthday preparations · 31 July 2026"
             },
@@ -3814,10 +3936,19 @@
       "documentType": "travel-diary",
       "date": "2026-08-01",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-08-01"],
-      "tags": ["Japan", "Mount Fuji", "climb", "pilgrimage"],
+      "recordIds": [
+        "daily-2026-08-01"
+      ],
+      "tags": [
+        "Japan",
+        "Mount Fuji",
+        "climb",
+        "pilgrimage"
+      ],
       "sections": [
         {
           "id": "climbing-mount-fuji",
@@ -3870,10 +4001,21 @@
       "documentType": "travel-diary",
       "date": "2026-08-02",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-08-02", "eli-texture-aoki-rain", "photo-179"],
-      "tags": ["Japan", "Hanabi", "fireworks", "ritual"],
+      "recordIds": [
+        "daily-2026-08-02",
+        "eli-texture-aoki-rain",
+        "photo-179"
+      ],
+      "tags": [
+        "Japan",
+        "Hanabi",
+        "fireworks",
+        "ritual"
+      ],
       "sections": [
         {
           "id": "hanabi-festival",
@@ -3911,7 +4053,7 @@
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/2.8.26.16.38.jpg",
+              "src": "media/photo/photos_from_japan/2.8.26/2.8.26.16.38.jpg",
               "alt": "A bright light and its reflection above a lakeshore, with tents and parked cars in the foreground",
               "caption": "2 August 2026 · 16:38 · photo-179"
             },
@@ -3943,7 +4085,9 @@
       "documentType": "travel-diary",
       "date": "2026-08-03",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
       "recordIds": [
         "daily-2026-08-03",
@@ -3995,55 +4139,55 @@
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/3.8.26.11.21-2.png",
+              "src": "media/photo/photos_from_japan/3.8.26/3.8.26.11.21-2.png",
               "alt": "Outdoor aircraft display at the Kawaguchiko Motor and Aviation Museum",
               "caption": "Outdoor aircraft display · photo-126"
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (1).jpg",
+              "src": "media/photo/photos_from_japan/3.8.26/kawaguchiko_automobile_museum/kam (1).jpg",
               "alt": "Aircraft displayed together in the aviation hall, including a pale-blue aircraft marked J-BAAI",
               "caption": "Aviation hall / hangar overview · photo-252"
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (2).jpg",
+              "src": "media/photo/photos_from_japan/3.8.26/kawaguchiko_automobile_museum/kam (2).jpg",
               "alt": "Framed photograph captioned Battleship YAMATO on trials, 1941",
               "caption": "Battleship Yamato / trials, 1941 · photo-253"
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (3).jpg",
+              "src": "media/photo/photos_from_japan/3.8.26/kawaguchiko_automobile_museum/kam (3).jpg",
               "alt": "Close view of a dark-green aircraft and its red roundel",
               "caption": "Aircraft fuselage / red roundel · photo-254"
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (4).jpg",
+              "src": "media/photo/photos_from_japan/3.8.26/kawaguchiko_automobile_museum/kam (4).jpg",
               "alt": "Underside of a light-coloured aircraft marked カ-753",
               "caption": "Aircraft marking / カ-753 · photo-255"
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (5).jpg",
+              "src": "media/photo/photos_from_japan/3.8.26/kawaguchiko_automobile_museum/kam (5).jpg",
               "alt": "Display case containing the Pearl Harbor 75 issue and aviation objects",
               "caption": "Pearl Harbor 75 / display case · photo-256"
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (6).jpg",
+              "src": "media/photo/photos_from_japan/3.8.26/kawaguchiko_automobile_museum/kam (6).jpg",
               "alt": "Green aircraft with propeller and exposed engine",
               "caption": "Aircraft engine and propeller · photo-257"
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (7).jpg",
+              "src": "media/photo/photos_from_japan/3.8.26/kawaguchiko_automobile_museum/kam (7).jpg",
               "alt": "Framed image captioned Tokyo air raid, 10 March 1945",
               "caption": "Tokyo air raid / 10 March 1945 · photo-258"
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (8).jpg",
+              "src": "media/photo/photos_from_japan/3.8.26/kawaguchiko_automobile_museum/kam (8).jpg",
               "alt": "Propeller and engine assembly displayed in front of Japanese flags",
               "caption": "Propeller and engine assembly · photo-259"
             }
@@ -4073,7 +4217,7 @@
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/3.8.26.12.19-2.png",
+              "src": "media/photo/photos_from_japan/3.8.26/3.8.26.12.19-2.png",
               "alt": "Earlier ridge and lookout photograph of the Satyam 1 site",
               "caption": "Satyam 1 — earlier ridge / lookout · photo-127"
             },
@@ -4175,31 +4319,41 @@
           "id": "satyam1-museum-place-name",
           "statement": "The Tokyo Photographic Art Museum catalogue uses the Satyam 1 place-name for a 1995 photograph from Kamikuishiki-mura.",
           "status": "externally-listed",
-          "citationIds": ["tokyo-photographic-art-museum"]
+          "citationIds": [
+            "tokyo-photographic-art-museum"
+          ]
         },
         {
           "id": "former-aum-facility-complex",
           "statement": "The former Kamikuishiki compound was a multi-facility complex at Fujigamine; the PSIA location archive describes roughly 45,100 square metres and several groups of facilities called Satyans.",
           "status": "externally-listed",
-          "citationIds": ["psia-location"]
+          "citationIds": [
+            "psia-location"
+          ]
         },
         {
           "id": "satyam-no7-psia-description",
           "statement": "The Ministry of Justice / PSIA archive identifies Satyam No. 7 (第7サティアン) as the chemical plant intended for sarin production and describes it as nearly completed.",
           "status": "externally-listed",
-          "citationIds": ["psia-incident"]
+          "citationIds": [
+            "psia-incident"
+          ]
         },
         {
           "id": "satyam-no7-completion-disagreement",
           "statement": "The cited academic history describes the chemical plant as never completed. This differs from the PSIA archive's near-completed description; the archive preserves the disagreement rather than resolving it.",
           "status": "uncertain",
-          "citationIds": ["academic-history"]
+          "citationIds": [
+            "academic-history"
+          ]
         },
         {
           "id": "memorial-inscription-boundary",
           "statement": "The cited academic history notes that the memorial stone's inscription says only “cenotaph” (慰霊碑) and does not explain its purpose; the archive does not attribute a specific victim dedication to it.",
           "status": "externally-listed",
-          "citationIds": ["academic-history"]
+          "citationIds": [
+            "academic-history"
+          ]
         }
       ],
       "citations": [
@@ -4209,7 +4363,9 @@
           "title": "Japan Public Security Intelligence Agency — Aum archive: location of facilities",
           "url": "https://www.moj.go.jp/psia/aumarchive/location/",
           "context": "Source for the former Fujigamine facility complex, its approximate area and the grouping of facilities called Satyans.",
-          "supports": ["former-aum-facility-complex"]
+          "supports": [
+            "former-aum-facility-complex"
+          ]
         },
         {
           "id": "psia-incident",
@@ -4217,7 +4373,9 @@
           "title": "Japan Public Security Intelligence Agency — Aum archive: incident summaries",
           "url": "https://www.moj.go.jp/psia/aumarchive/incident/",
           "context": "The source describes Satyam No. 7 as the chemical plant intended for sarin production and as nearly completed.",
-          "supports": ["satyam-no7-psia-description"]
+          "supports": [
+            "satyam-no7-psia-description"
+          ]
         },
         {
           "id": "tokyo-photographic-art-museum",
@@ -4225,7 +4383,9 @@
           "title": "Tokyo Photographic Art Museum — Aum Shinrikyo Satyam 1, Kamikuishiki-mura",
           "url": "https://museumcollection.tokyo/en/works/106135/",
           "context": "A 1995 photograph catalogued with the title “Aum Shinrikyo Satyam 1, Kamikuishiki-mura (now Fujikawaguchiko-machi), Yamanashi Prefecture”; it supports the place-name, not identification of Satyam 1 as the sarin plant.",
-          "supports": ["satyam1-museum-place-name"]
+          "supports": [
+            "satyam1-museum-place-name"
+          ]
         },
         {
           "id": "academic-history",
@@ -4255,10 +4415,19 @@
       "documentType": "travel-diary",
       "date": "2026-08-18",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-08-18"],
-      "tags": ["Japan", "SAIKONEON", "morning dance", "residency"],
+      "recordIds": [
+        "daily-2026-08-18"
+      ],
+      "tags": [
+        "Japan",
+        "SAIKONEON",
+        "morning dance",
+        "residency"
+      ],
       "sections": [
         {
           "id": "overview",
@@ -4316,7 +4485,9 @@
       "documentType": "travel-diary",
       "date": "2026-08",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
       "recordIds": [
         "daily-2026-08-road-trip",
@@ -4324,7 +4495,7 @@
         "photo-167",
         "photo-172",
         "photo-137",
-        "photo-138",
+        "photo-76",
         "photo-139",
         "photo-140",
         "photo-195",
@@ -4398,7 +4569,7 @@
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/11.8.26.13.41-2.png",
+              "src": "media/photo/photos_from_japan/11.8.26/11.8.26.13.41-2.png",
               "alt": "Interior photograph of 万物創造房 (Banbutsu Sōzō-bō), the Kyoto shop",
               "caption": "万物創造房 — Kyoto shop interior · photo-22"
             }
@@ -4476,7 +4647,7 @@
                   "caption": "Ueno Castle / approach · photo-167"
                 },
                 {
-                  "src": "media/photo/photos_from_japan/12.8.26.18.04-2.jpg",
+                  "src": "media/photo/photos_from_japan/12.8.26/12.8.26.18.04-2.jpg",
                   "alt": "Ueno Castle illuminated at night",
                   "caption": "Ueno Castle / keep · photo-172"
                 }
@@ -4498,7 +4669,7 @@
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/12.8.26.18.04-2.jpg",
+              "src": "media/photo/photos_from_japan/12.8.26/12.8.26.18.04-2.jpg",
               "alt": "Ueno Castle illuminated at night, with its keep and stone rampart",
               "caption": "Ueno Castle — illuminated keep · photo-172"
             },
@@ -4721,14 +4892,17 @@
       ],
       "companionAccountProvenance": {
         "sourcePath": "docs/notes/records_131_132_kawaguchiko_kyoto_osaka_en.md",
-        "sourceRecordIds": [131, 132],
+        "sourceRecordIds": [
+          131,
+          132
+        ],
         "integrationNote": "Contributor first-person experiences and estimates remain attributed recollections; external reference identifications are labelled separately; unresolved details remain unresolved."
       },
       "presentation": {
         "style": "travel-atlas",
         "eyebrow": "TRAVEL ATLAS / TWO-DAY ROAD JOURNEY",
         "subtitle": "Kawaguchiko → Kyoto → Osaka → Kawaguchiko",
-        "hero": "media/photo/photos_from_japan/11.8.26.13.41-2.png"
+        "hero": "media/photo/photos_from_japan/11.8.26/11.8.26.13.41-2.png"
       }
     },
     {
@@ -4737,9 +4911,13 @@
       "documentType": "field-note",
       "date": "2026-07-22",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["first-jihanki-note"],
+      "recordIds": [
+        "first-jihanki-note"
+      ],
       "tags": [
         "JIHANKI",
         "project origin",
@@ -4815,12 +4993,12 @@
               "layout": "feature",
               "items": [
                 {
-                  "src": "media/photo/photos_from_japan/29.7.26.22.26.jpg",
+                  "src": "media/photo/photos_from_japan/29.7.26/29.7.26.22.26.jpg",
                   "alt": "A row of illuminated Japanese vending machines at night",
                   "caption": "Machines after dark · photo-01"
                 },
                 {
-                  "src": "media/photo/photos_from_japan/9.8.26.20.29.png",
+                  "src": "media/photo/photos_from_japan/9.8.26/9.8.26.20.29.png",
                   "alt": "A single vending machine under an empty roadside canopy",
                   "caption": "A single machine under shelter · photo-02"
                 }
@@ -4957,7 +5135,9 @@
       "documentType": "companion-diary-summary",
       "date": "2026-08",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
       "recordIds": [
         "dynakyris-japan-corroborations",
@@ -5039,7 +5219,9 @@
       "documentType": "event-memory",
       "date": "2026-08-15",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
       "recordIds": [
         "event-2026-08-15-nagahama-furusato-festival",
@@ -5048,7 +5230,12 @@
         "nagahama-vox-song_2",
         "nagahama-vox-story"
       ],
-      "tags": ["Nagahama", "Lake Kawaguchi", "fireworks", "festival"],
+      "tags": [
+        "Nagahama",
+        "Lake Kawaguchi",
+        "fireworks",
+        "festival"
+      ],
       "sections": [
         {
           "id": "overview",
@@ -5060,7 +5247,7 @@
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/addition_4 (8).jpg",
+              "src": "media/photo/photos_from_japan/15.8.26/addition_4 (8).jpg",
               "alt": "Fireworks over Lake Kawaguchi during the Nagahama Furusato Festival",
               "caption": "Nagahama Furusato Festival · 15 August 2026 · photo-180"
             },
@@ -5092,10 +5279,20 @@
       "documentType": "first-person-account",
       "date": "2026-08-01",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["takismana-fujisan"],
-      "tags": ["Takismana", "Mount Fuji", "climb", "crater", "goshuin"],
+      "recordIds": [
+        "takismana-fujisan"
+      ],
+      "tags": [
+        "Takismana",
+        "Mount Fuji",
+        "climb",
+        "crater",
+        "goshuin"
+      ],
       "sections": [
         {
           "id": "overview",
@@ -5166,9 +5363,13 @@
       "documentType": "first-person-account",
       "date": "2026",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["takismana-katori"],
+      "recordIds": [
+        "takismana-katori"
+      ],
       "tags": [
         "Takismana",
         "Katori Jingū",
@@ -5241,9 +5442,14 @@
       "documentType": "creative-work",
       "date": "2026",
       "status": "published",
-      "languages": ["ja", "en"],
+      "languages": [
+        "ja",
+        "en"
+      ],
       "projectId": "shiawase-ga-kowai",
-      "recordIds": ["shiawase-ga-kowai-document"],
+      "recordIds": [
+        "shiawase-ga-kowai-document"
+      ],
       "tags": [
         "UTAU",
         "original song",
@@ -5322,8 +5528,13 @@
       "date": "2026-11-27",
       "status": "internal",
       "visibility": "internal",
-      "languages": ["en"],
-      "recordIds": ["photo-179", "photo-180"],
+      "languages": [
+        "en"
+      ],
+      "recordIds": [
+        "photo-179",
+        "photo-180"
+      ],
       "tags": [
         "internal curation",
         "photo identification",
@@ -5344,13 +5555,13 @@
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/2.8.26.16.38.jpg",
+              "src": "media/photo/photos_from_japan/2.8.26/2.8.26.16.38.jpg",
               "alt": "A bright light and its reflection above a lakeshore, with tents and parked cars in the foreground",
               "caption": "Timestamped source: 2 August 2026 · 16:38 · photo-179 · excluded from the 15 August event"
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/addition_4 (8).jpg",
+              "src": "media/photo/photos_from_japan/15.8.26/addition_4 (8).jpg",
               "alt": "Fireworks over the lake during the Nagahama Furusato Festival",
               "caption": "Nagahama Furusato Festival · 15 August 2026 · event photograph · photo-180"
             },
@@ -5385,7 +5596,9 @@
         {
           "id": "nagahama-photo-event-identification",
           "statement": "photo-180 documents the Nagahama Furusato Festival on 15 August 2026; photo-179 is a separate image timestamped 2 August 2026.",
-          "recordIds": ["photo-180"],
+          "recordIds": [
+            "photo-180"
+          ],
           "citationIds": [
             "fujikawaguchiko-nagahama-festival",
             "walkerplus-nagahama-festival"
@@ -5398,7 +5611,9 @@
           "type": "municipal-event-reference",
           "title": "Fujikawaguchiko Town — Nagahama Furusato Festival",
           "url": "https://www.town.fujikawaguchiko.lg.jp/ka/info.php?if_id=740",
-          "supports": ["nagahama-photo-event-identification"],
+          "supports": [
+            "nagahama-photo-event-identification"
+          ],
           "context": "Public event reference retained as corroboration for the named festival and date; it does not establish a photograph's exact camera position."
         },
         {
@@ -5406,7 +5621,9 @@
           "type": "event-listing",
           "title": "Walkerplus — 2026 Nagahama Furusato Festival listing",
           "url": "https://www.walkerplus.com/event/ar0419e195711/data.html",
-          "supports": ["nagahama-photo-event-identification"],
+          "supports": [
+            "nagahama-photo-event-identification"
+          ],
           "context": "Secondary event listing retained as corroboration for the named festival and date."
         }
       ],
@@ -5427,7 +5644,10 @@
       "date": "2026-12-01",
       "status": "internal",
       "visibility": "internal",
-      "languages": ["ru", "en"],
+      "languages": [
+        "ru",
+        "en"
+      ],
       "tags": [
         "Julia",
         "photo review",
@@ -5448,12 +5668,9 @@
         "photo-09",
         "photo-12",
         "photo-30",
-        "photo-31",
         "photo-38",
-        "photo-39",
         "photo-40",
         "photo-41",
-        "photo-56",
         "photo-76",
         "photo-79",
         "photo-96",
@@ -5473,7 +5690,6 @@
         "photo-133",
         "photo-134",
         "photo-137",
-        "photo-138",
         "photo-140",
         "photo-147",
         "photo-148",
@@ -5500,7 +5716,7 @@
         "photo-240",
         "photo-241",
         "photo-242",
-        "photo-243",
+        "photo-99",
         "photo-244",
         "photo-86",
         "photo-103",
@@ -5510,7 +5726,6 @@
         "photo-59",
         "photo-61",
         "photo-62",
-        "photo-99",
         "photo-213",
         "photo-54"
       ],
@@ -5579,12 +5794,12 @@
                 "photo-09 — Torii at the waterline [revise]: This was taken behind Katori Shrine, on the way back. I knew Eli-san liked torii gates and those round convex mirrors. His hands were full because he was carrying heavy bags, so I managed to take this photograph for him.",
                 "photo-12 — The shrine bell [revise]: This was in one of the nearby villages. I cannot remember the exact name; it may have been Nagahama. We rode there by bicycle to see the local shrines. At a fairly large temple, I saw a real rock garden for the first time — not a decorative imitation intended merely to create an atmosphere. Monks maintained it, and it had ritual significance. The bell stood beside the garden. We looked around the temple, garden, bell and cemetery. It was so beautiful that, as we were leaving the village, I simply wanted to sit for a while, take my time and absorb the feeling. Context: Location remains uncertain: possibly Nagahama. Do not assign a named shrine or exact village.",
                 "photo-30 — Saizeriya and Kappa Sushi signs [revise]: Saizeriya was our second-favourite restaurant after McDonald’s 139, and it was nearby. It turned out to be a very tasty and inexpensive pizza place. At first we could not work out how to order or pay, so we turned around and left. But the pizza looked so appetising that a healthy kind of anger kicked in: how could we give up on good pizza so easily? We went back in and tried to figure out how it worked. It worked: someone explained everything to us, and we never regretted going there.",
-                "photo-31 — Torii at a small water garden [verify-upload]: Julia reported that this photograph did not load during her review. She said that photographs after the Torii at a small water garden entry, including the Katori sequence, subsequently opened normally; the failure may have been temporary. Context: Do not infer any new Katori identification for photo-31.",
+                "photo-31 — Torii at a small water garden [merged into photo-09]: The water feature and dense greenery detail is retained in the Katori Jingu torii record photo-09. The earlier unidentified label is superseded by the confirmed companion identification; no separate photo-31 record remains.",
                 "photo-38 — Haneda — aircraft at the terminal [keep]: View from the Haneda Airport observation deck. A Japan Airlines aircraft. It was our last evening in Japan. Context: Julia's reference to the Japan Airlines aircraft indicates this is the frame she wants to retain as the meaningful aircraft shot.",
-                "photo-39 — Haneda — wide apron view [delete-candidate]: Julia calls this a duplicate and recommends deletion. Visual comparison confirms the same JAL aircraft and apron scene as photo-38, but in a wider framing. It is a near-duplicate alternate view, not a byte-identical file. Preserve both until the owner chooses whether the wider framing adds value.",
+                "photo-39 — Haneda wider JAL apron view [removed in favour of photo-38]: The wider frame shows the same JAL aircraft and apron as photo-38. It has been consolidated into the closer, meaningful frame photo-38 and removed as a redundant alternate.",
                 "photo-40 — Haneda — ANA at the terminal [delete-candidate]: I do not think this photograph adds anything either. If there is nothing here that catches your eye, I would delete it. Context: Suggested deletion, not an assertion that the file is an exact duplicate.",
                 "photo-41 — Tokyo International Airport [keep]: This is the exit leading to the observation deck, where we spent a wonderful last evening in Japan. This photograph should definitely stay.",
-                "photo-56 — Telephone booth and vending machine at night [near-duplicate]: Visual comparison shows photo-56 and photo-03 as near-duplicate views of the same empty telephone booth and vending machine. photo-54 records a separate moment with a person using the telephone; photo-04 is a closer phone-booth frame. Keep all until the owner chooses which composition to retain.",
+                "photo-56 — Telephone booth and vending machine at night [merged into photo-03]: This is the near-duplicate empty-kiosk view from the Lake Saiko telephone-booth sequence. Its contextual description is consolidated into photo-03. photo-54 remains a separate moment with a person using the telephone; it is not removed.",
                 "photo-76 — Illustrated banners above a narrow street [revise-context]: This is Kyoto. For Julia, the photograph parodies the familiar Instagram-style Kyoto street image. Visual comparison confirms that photo-138 shows almost the same street, banner arrangement and viewpoint. They are near-duplicate alternate files, not byte-identical copies. Both remain pending the owner's choice.",
                 "photo-79 — LUMINE 2 and the Shinjuku bus terminal [contextualise]: This was our first Tokyo quest: working out how to transfer to the correct bus. We had reached Shinjuku Station from the airport and needed to travel from there to Kawaguchiko. We managed it, but with our heavy suitcases it was not easy. The first time, the whole system felt confusing and not particularly intuitive. Context: This entry supports the Shinjuku arrival/bus-transfer context; the spoken title in the note was “Shinjuku bus terminal”, not necessarily a literal title replacement.",
                 "photo-96 — A pale lily beneath the trees [revise]: This flower opened very close to our little house, almost beside our room. I was surprised because it had not been there, and then one beautiful morning I saw a fully grown, open flower. It is not a spider lily, not higanbana. I can find its exact name if needed; I have already searched for it using this photograph. I read that it is known for appearing suddenly: it stays underground for a long time, then emerges in a single day. Its sap is poisonous, so it must not be chewed, but its pollen is not poisonous. You can admire it, and it has a beautiful, delicate fragrance. Context: Keep species unidentified until Julia supplies the exact name or a reliable source is checked. Explicitly not Lycoris radiata / higanbana.",
@@ -5604,7 +5819,7 @@
                 "photo-133 — A ship beside the rope-fenced shore [revise]: This is in the same place in Fuji City, very close to Dragon Tower. We simply walked a couple of hundred metres away from it and turned in the other direction. Context: Confirm the same Tagonoura Minato Park / Fuji Dragon Tower outing. Exact object description may need visual review.",
                 "photo-134 — Town and lake from a high viewpoint [revise]: This is the view from the ropeway above Lake Kawaguchiko, just as it is approaching the terminal station. You can see Lake Kawaguchiko and, I think, Lake Saiko in the background. Context: Confirmed ropeway viewpoint; Lake Saiko in the distance is Julia's tentative identification.",
                 "photo-137 — Genko-an — round and square windows [revise]: I remember sitting in front of these windows for quite a long time. I do not know how to meditate; that is not my thing. But this is an ideal place to sit, look, and think.",
-                "photo-138 — Banners above a narrow shopping street [delete-candidate]: This is Kyoto. For me, this photograph was a parody of the Kyoto pictures I kept seeing on Instagram. Every city seems to have its own Instagram look: a picture that is supposed to convey the city's inner atmosphere, but has already become completely clichéd. That was my parody of Instagram clichés about Kyoto. I just do not understand why there are two photographs. Perhaps the second one can be removed. Context: The owner says one of the two may be removed. Existing photo-76 and photo-138 are from separate photographers/positions, not shown to be identical files. Retain both pending side-by-side review.",
+                "photo-138 — Kyoto illustrated-banner street [merged into photo-76]: The alternate frame's Kyoto location and Instagram-cliché parody context are retained in photo-76. The duplicate catalogue record and image have been removed.",
                 "photo-140 — Ueno-ebisumachi [keep-context]: A wonderful castle. If I remember correctly, we were returning from a long journey, from Osaka to Saiko. I saw an illuminated castle on a hill from the car window and suggested stopping so we could stretch our legs and rest. We walked up to the castle in complete silence and darkness. It was a little frightening, especially when the illumination went out. We took literally a couple of photographs, went back down, bought water and food at 7-Eleven, and continued the long drive from Osaka to SAIKONEON. Context: Potential mismatch: current record photo-140 is titled Ueno-ebisumachi and explicitly not Ueno Castle. Julia's castle recollection probably maps to other records in the Ueno Castle sequence. Do not overwrite photo-140.",
                 "photo-147 — Fujisan Dragon Tower — close view [contextualise]: This is in Fuji City, on the other side of Mount Fuji from where we were staying, a little over an hour away by car. We drove to the sea, to this port city. What surprised me most was that Dragon Tower was open around the clock: you could go up to the observation deck at any time. It was also lily season, and I loved how the lilies looked in every landscape. Context: Likely shared context for photo-147, photo-148, photo-128 and photo-130.",
                 "photo-148 — Fujisan Dragon Tower — distant view [contextualise]: This is in Fuji City, on the other side of Mount Fuji from where we were staying, a little over an hour away by car. We drove to the sea, to this port city. Dragon Tower was open around the clock, and it was lily season. Context: Shared place memory; the lily reference belongs to the same outing but may be a different frame.",
@@ -5631,7 +5846,7 @@
                 "photo-240 — Akihabara — electronics and retail street [contextualise]: Akihabara was a strange place. I did not really like it. Imagine Moscow's Gorbushka, but fifty times larger and with a crowd fifty times denser. I followed Eli-san because it had become difficult for me to look at things, choose and search. It was probably worth seeing once, but once was enough. Context: Shared visit context; don't paste an identical caption on each street image.",
                 "photo-241 — Akihabara — city view [contextualise]: Akihabara was a strange place. I did not really like it. Imagine Moscow's Gorbushka, but fifty times larger and with a crowd fifty times denser. I followed Eli-san because it had become difficult for me to look at things, choose and search. It was probably worth seeing once, but once was enough. Context: Shared visit context.",
                 "photo-242 — Akihabara — shopping street [contextualise]: Akihabara was a strange place. I did not really like it. Imagine Moscow's Gorbushka, but fifty times larger and with a crowd fifty times denser. I followed Eli-san because it had become difficult for me to look at things, choose and search. It was probably worth seeing once, but once was enough. Context: Shared visit context.",
-                "photo-243 — Akihabara — club interior [delete-candidate]: Visual comparison identifies the image as the same blue-lit fighting-game arcade aisle already catalogued as photo-99. The former “club interior” title was incorrect. Both files remain pending the owner's choice; do not delete either automatically.",
+                "photo-243 — Akihabara arcade [merged into photo-99]: This was the same blue-lit fighting-game arcade aisle, not a club interior. Its corrected identification is retained in photo-99; the alternate record has been removed.",
                 "photo-244 — Akihabara — night district scene [contextualise]: Akihabara was a strange place. I did not really like it. Imagine Moscow's Gorbushka, but fifty times larger and with a crowd fifty times denser. I followed Eli-san because it had become difficult for me to look at things, choose and search. It was probably worth seeing once, but once was enough. Context: Shared visit context. May not be an individual caption.",
                 "photo-21 — Handheld LCD games at the nostalgic toy museum [revise-context / orientation check]: Julia remembers the handheld LCD games as nostalgic because their format reminded her of Soviet electronic games from childhood. She recalls a wolf catching sausages that fell from the sky into a frying pan. She had assumed this kind of game was Soviet in origin; learning that the format came from Japan brought back the familiar construction and colours in a new way. She suspects the photograph may be upside down, but do not rotate it until the original image orientation is checked.",
                 "photo-24–photo-28 — Lantern floating at Lake Kawaguchi [revise-context]: Julia recalls this as an Obon memorial observance. In her understanding, the spirits of the dead draw closer to the living during a period of roughly two weeks and are guided back by lanterns released on the water in the evening. Families write names and wishes on the lanterns. The two travellers were given one lantern for their family and wrote everything they wanted to say on that single lantern. Preserve this as Julia's recollection of the observance, not as an independently verified description of all Obon practice."
@@ -5657,7 +5872,7 @@
                 "“A loft-style room” — matched to photo-61 and retitled “Traditional-style room at SAIKONEON”. photo-62 is a smaller sleeping-room view from the same accommodation sequence and is linked as a supporting interior; photo-60 is a separate tatami room and was not reassigned.",
                 "“Tsuki Kagome Kagome” — an intentional reference to Eli's song, not a factual location description.",
                 "“Boss Cat and friends collected in a bag” — the bag photograph is matched to photo-59. The second copy Julia remembers has not yet been found. photo-107 is a separate single BOSS coffee can, not the duplicate bag image.",
-                "Repeated Jihanki and telephone-booth set — direct comparison shows photo-03 and photo-56 are near-duplicate views of the same empty telephone booth and vending machine; photo-54 shows a person using the telephone at that stop and is a distinct moment. photo-04 is a closer view inside a green phone booth, while photo-98 is another forest-edge booth. No files were deleted.",
+                "Repeated jihanki and telephone-booth set — photo-03 is the canonical empty-booth frame; the near-duplicate photo-56 has been merged into it. photo-54 remains a distinct frame with someone using the telephone, while photo-04 and photo-98 document other phone-booth views.",
                 "“A figure at the foggy lookout” — matched to photo-06. Julia confirms that this is the Gokodai lookout; the visible cloud is cloud passing through the viewpoint, not fog. The catalogue now names Gokodai and links the related lookout photographs.",
                 "The bicycle-period road recollection is matched to photo-103. The description remains a brief visual memory rather than an event or named route.",
                 "“Regional bus ticket office” — photo-105 likely; both Julia and the archive leave the exact station and photographer unidentified.",
@@ -5680,13 +5895,14 @@
             {
               "type": "list",
               "items": [
-                "photo-38 / photo-39 (Haneda JAL apron) — visual comparison confirms the same aircraft and stand in close and wide framings. photo-39 is Julia's deletion candidate; both files remain because the wide framing is not byte-identical and the owner has not chosen a survivor.",
-                "photo-40 (Haneda ANA) — a separate ANA aircraft view, not a duplicate of the JAL pair. Julia's suggestion to remove it is an editorial preference only.",
-                "photo-76 / photo-138 (Kyoto illustrated banners) — visual comparison confirms almost the same street, banner arrangement and viewpoint. They are near-duplicate alternate files, not byte-identical copies. Both remain pending owner choice.",
-                "photo-99 / photo-243 (Akihabara arcade) — confirmed as the same blue-lit fighting-game arcade aisle and composition. photo-243 was incorrectly titled as a club interior; it is now linked to the earlier arcade photograph. Both files remain pending owner choice.",
-                "photo-03 / photo-56 (telephone booth and vending machine) — near-duplicate views of the same empty kiosk composition. photo-54 is a different moment with a person using the phone; photo-04 is a closer phone-booth view. All are retained.",
-                "photo-59 (Boss cans collected in a bag) — matched as the bag photograph Julia described, but the second identical bag image is not yet located. photo-107 is a separate single-can image, not a duplicate.",
-                "No byte-identical files were found among the 259 catalogue photo records in the current media manifest. The groups above are visually repeated or near-duplicate compositions, not hash-identical files."
+                "photo-38 / photo-39 (Haneda JAL apron) — photo-38 is retained as the canonical close view. photo-39, the wider view of the same aircraft and apron, has been removed as a redundant alternate, following Julia's recommendation.",
+                "photo-76 / photo-138 (Kyoto illustrated banners) — the richer, canonical photo-76 entry is retained; the near-identical photo-138 record and file have been consolidated into it.",
+                "photo-99 / photo-243 (Akihabara arcade) — photo-99 is retained. photo-243 was the same blue-lit fighting-game arcade aisle, incorrectly titled as a club interior, and has been consolidated into photo-99.",
+                "photo-03 / photo-56 (Lake Saiko telephone booth) — photo-03 is retained with the shared memory and the empty-kiosk description; photo-56 has been removed. photo-54 remains a different moment with a person using the phone.",
+                "photo-24 / photo-95 (Fuji Kawaguchiko Lantern Floating) — photo-24 is retained with the Oishi Park / Lake Kawaguchi identification and the shared Obon recollection; the same-timestamp photo-95 entry has been consolidated into it.",
+                "photo-09 / photo-31 (Katori Jingu torii and water feature) — photo-09 is retained with the confirmed shrine identification, roadside convex mirror and water-feature details; photo-31 has been consolidated into it.",
+                "addition_2 (3).jpg / addition_2 (8).jpg — byte-identical Git blobs; the copy without an archive record, addition_2 (8).jpg, has been removed. photo-63 continues to use addition_2 (3).jpg.",
+                "photo-59 and photo-107 (BOSS coffee) — both remain. photo-59 shows cans collected in a bag; photo-107 shows a single can carried into the landscape. They are different compositions, not duplicates."
               ]
             }
           ]
@@ -5728,7 +5944,10 @@
       "date": "2026-12-01",
       "status": "internal",
       "visibility": "internal",
-      "languages": ["ru", "en"],
+      "languages": [
+        "ru",
+        "en"
+      ],
       "tags": [
         "Julia",
         "photo review",
@@ -5743,7 +5962,6 @@
       "recordIds": [
         "photo-30",
         "photo-38",
-        "photo-39",
         "photo-40",
         "photo-41",
         "photo-79",
@@ -5758,7 +5976,7 @@
         "photo-240",
         "photo-241",
         "photo-242",
-        "photo-243",
+        "photo-99",
         "photo-244",
         "photo-42",
         "photo-43",
@@ -5767,15 +5985,13 @@
         "photo-62",
         "photo-75",
         "photo-86",
-        "photo-99",
         "photo-103",
         "photo-125",
         "photo-132",
-        "photo-138",
+        "photo-76",
         "photo-213",
         "photo-54",
-        "photo-56",
-        "photo-76",
+        "photo-03",
         "photo-206",
         "photo-251"
       ],
@@ -5794,7 +6010,7 @@
             },
             {
               "type": "paragraph",
-              "text": "**Haneda wide apron view:** Exact duplicate, Julia recommends deleting it. Current leading record: photo-39; compare against retained photo-38."
+              "text": "**Haneda wide apron view:** Julia considered this redundant to photo-38. The wider photo record (photo-39) has been removed; photo-38 remains the canonical Japan Airlines aircraft view."
             },
             {
               "type": "paragraph",
@@ -5858,7 +6074,7 @@
             },
             {
               "type": "paragraph",
-              "text": "**Akihabara Club Interior:** Exact duplicate under another title. Current candidate: photo-243. Identify the earlier counterpart through image comparison before removal."
+              "text": "**Akihabara fighting-game arcade:** The alternate record photo-243 was incorrectly titled as a club interior; it showed the blue-lit arcade aisle already represented by photo-99. The redundant record has been consolidated into photo-99."
             },
             {
               "type": "paragraph",
@@ -5940,7 +6156,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The following matches were made by opening the original image files, comparing the visible frames and checking the dated expedition chapter where available. “Near-duplicate” means a repeated visual composition; the current media manifest contains no byte-identical photo blobs among the 259 catalogue photographs. No source files have been deleted."
+              "text": "The review comparisons identified repeated compositions and one byte-identical orphan copy. The current catalogue now uses one canonical record for each confirmed duplicate scene. Original retained media files were not transcoded; redundant files and records were removed after their descriptions and source notes were consolidated."
             },
             {
               "type": "list",
@@ -5958,11 +6174,11 @@
             },
             {
               "type": "paragraph",
-              "text": "Duplicate comparisons: photo-38/photo-39 are close and wide framings of the same Haneda JAL aircraft scene; photo-76/photo-138 are near-identical views of the same Kyoto banner street; photo-99/photo-243 show the same blue-lit Akihabara arcade aisle; and photo-03/photo-56 show near-duplicate empty frames of one phone-booth/vending-machine stop. photo-54 is a separate moment with someone using the phone. photo-59 is the BOSS cans-in-a-bag image, but the second matching bag photograph has not been located; photo-107 is a different single-can image."
+              "text": "Deduplication resolution: photo-39 was removed in favour of photo-38 (Haneda JAL); photo-56 was merged into photo-03 (Lake Saiko telephone booth); photo-138 into photo-76 (Kyoto banner street); and photo-243 into photo-99 (Akihabara arcade). The same-timestamp photo-95 and photo-31 entries were consolidated into photo-24 (Oishi Park lantern floating) and photo-09 (Katori Jingu torii) respectively. photo-59 (BOSS cans in a bag) and photo-107 (a single can in the landscape) remain distinct. The byte-identical unreferenced addition_2 (8).jpg copy was removed; photo-63 continues to reference addition_2 (3).jpg."
             },
             {
               "type": "paragraph",
-              "text": "All visually matched duplicate candidates remain in the archive. Their relationships and captions now record the comparison, but no image has been deleted and no survivor has been chosen on the owner's behalf."
+              "text": "The catalogue now retains one canonical record for each resolved duplicate scene. The source review notes above preserve the original comparisons and Julia's corrections; they no longer imply that the redundant image records are still present."
             }
           ]
         }

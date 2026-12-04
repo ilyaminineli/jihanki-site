@@ -1248,11 +1248,6 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       label: "TOKYO AIRPORT / TERMINAL CONTEXT; AIRPORT NOT NAMED IN TEXT",
     },
     {
-      id: "photo-39",
-      kind: "airport-context-photograph",
-      label: "TOKYO AIRPORT / TERMINAL CONTEXT; AIRPORT NOT NAMED IN TEXT",
-    },
-    {
       id: "photo-40",
       kind: "airport-context-photograph",
       label: "TOKYO AIRPORT / TERMINAL CONTEXT; AIRPORT NOT NAMED IN TEXT",
@@ -1651,11 +1646,6 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       label: "FIRST EVENING / LAKE SAIKO",
     },
     {
-      id: "photo-56",
-      kind: "near-duplicate-phone-booth-frame",
-      label: "SAME PHONE BOOTH / NEAR-DUPLICATE VIEW",
-    },
-    {
       id: "photo-54",
       kind: "same-phone-booth-stop-different-moment",
       label: "SAME TELEPHONE STOP / PERSON USING THE PHONE",
@@ -1699,11 +1689,6 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       id: "photo-41",
       kind: "same-final-evening",
       label: "HANEDA / FINAL EVENING",
-    },
-    {
-      id: "photo-39",
-      kind: "same-aircraft-scene-wider-frame",
-      label: "SAME HANEDA JAL SCENE / WIDER FRAME",
     },
   ],
   "photo-97": [
@@ -1853,23 +1838,6 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       kind: "same-phone-booth-stop-different-moment",
       label: "SAME TELEPHONE STOP / EMPTY BOOTH FRAME",
     },
-    {
-      id: "photo-56",
-      kind: "same-phone-booth-stop-different-moment",
-      label: "SAME TELEPHONE STOP / EMPTY BOOTH FRAME",
-    },
-  ],
-  "photo-56": [
-    {
-      id: "photo-03",
-      kind: "near-duplicate-phone-booth-frame",
-      label: "SAME PHONE BOOTH / NEAR-DUPLICATE VIEW",
-    },
-    {
-      id: "photo-54",
-      kind: "same-phone-booth-stop-different-moment",
-      label: "SAME TELEPHONE STOP / PERSON USING THE PHONE",
-    },
   ],
   "photo-61": [
     {
@@ -1918,11 +1886,6 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
     },
   ],
   "photo-76": [
-    {
-      id: "photo-138",
-      kind: "near-duplicate-kyoto-street-frames",
-      label: "KYOTO / NEAR-IDENTICAL BANNER STREET VIEW",
-    },
   ],
   "photo-86": [
     {
@@ -1932,43 +1895,12 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
     },
   ],
   "photo-99": [
-    {
-      id: "photo-243",
-      kind: "same-arcade-frame-duplicate",
-      label: "AKIHABARA / SAME BLUE-LIT ARCADE FRAME",
-    },
   ],
   "photo-103": [
     {
       id: "daily-2026-07-22",
       kind: "early-bicycle-period-context",
       label: "EARLY STAY / BICYCLE EXPLORATION",
-    },
-  ],
-  "photo-138": [
-    {
-      id: "photo-76",
-      kind: "near-duplicate-kyoto-street-frames",
-      label: "KYOTO / NEAR-IDENTICAL BANNER STREET VIEW",
-    },
-    {
-      id: "daily-2026-08-road-trip",
-      kind: "kyoto-visit-documentation",
-      label: "KYOTO / BANNER STREET",
-    },
-  ],
-  "photo-243": [
-    {
-      id: "photo-99",
-      kind: "same-arcade-frame-duplicate",
-      label: "AKIHABARA / SAME BLUE-LIT ARCADE FRAME",
-    },
-  ],
-  "photo-39": [
-    {
-      id: "photo-38",
-      kind: "same-aircraft-scene-wider-frame",
-      label: "SAME HANEDA JAL SCENE / CLOSER FRAME",
     },
   ],
   "photo-42": [
