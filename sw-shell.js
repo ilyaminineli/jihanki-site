@@ -1,10 +1,11 @@
 /* Generated from index.html and local CSS/audio dependencies. */
-self.JIHANKI_SHELL_VERSION = "v-94bf81b0";
+self.JIHANKI_SHELL_VERSION = "v-5275e034";
 self.JIHANKI_SHELL = Object.freeze([
   "./",
   "./assets/jihanki_main.png",
   "./assets/maps/japan-prefectures.svg",
   "./css/archive-system.css",
+  "./css/artifact-wide.css",
   "./css/artifact.css",
   "./css/chronology.css",
   "./css/collection.css",
@@ -60,7 +61,7 @@ self.JIHANKI_SHELL = Object.freeze([
   "./js/soundscape.js",
   "./js/temporal.js",
   "./js/video.js",
-  "./media/photo/photos_from_japan/taki_photos (24).png",
+  "./media/photo/photos_from_japan/9.8.26.20.29.png",
   "./media/sound/jihanki-sfx/additional/coin_drop.opus",
   "./media/sound/jihanki-sfx/additional/obtain_ticket.opus",
   "./media/sound/jihanki-sfx/additional/pickup_close.opus",

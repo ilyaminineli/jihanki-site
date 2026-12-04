@@ -248,6 +248,12 @@ async function runViewport(browser, spec) {
     tested: false,
     reason: "desktop-only width control",
   };
+  let wideRelationAudit = {
+    tested: false,
+    reason: "desktop-only wide mode",
+  };
+  let mapFitAudit = [];
+
   if (!spec.mobile) {
     await activate(page.locator("#sound"));
     await page.waitForFunction(
@@ -338,15 +344,174 @@ async function runViewport(browser, spec) {
     fullPage: true,
     animations: "disabled",
   });
+  // Check the wide reading window against a record with both related image
+  // cards and a Location Index. The preview must not intrude into its copy.
+  const locationRecord = page.locator('[data-archive-id="photo-06"]');
+  await locationRecord.waitFor({ state: "visible", timeout: 10000 });
+  await activate(locationRecord);
+  await page.locator("#artifact-content .artifact-title").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  await page
+    .locator("#artifact-content .artifact-relations .relation-card")
+    .first()
+    .waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
+  await page
+    .locator("#artifact-content .artifact-locations .location-link")
+    .first()
+    .waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
+  if (!spec.mobile) {
+    await activate(page.locator("#artifact-width-toggle"));
+    await page.locator("#artifact .artifact-window--wide").waitFor({
+      state: "visible",
+      timeout: 5000,
+    });
+    await page.waitForFunction(
+      () => {
+        const button = document.querySelector(
+          "#artifact-content .artifact-locations .location-link",
+        );
+        return button && parseFloat(getComputedStyle(button).fontSize) >= 12;
+      },
+      null,
+      { timeout: 5000 },
+    );
+    const wideRelationMetrics = await page.evaluate(() => {
+      const cards = [
+        ...document.querySelectorAll(
+          "#artifact-content .artifact-relations .relation-card:not(.relation-card--text-only)",
+        ),
+      ];
+      const geometry = cards
+        .map((card) => {
+          const preview = card.querySelector(".relation-card-preview");
+          const copy = card.querySelector(".relation-copy");
+          if (!preview || !copy) return null;
+          const image = preview.getBoundingClientRect();
+          const text = copy.getBoundingClientRect();
+          return {
+            gap: Math.round((text.left - image.right) * 100) / 100,
+            previewWidth: Math.round(image.width * 100) / 100,
+          };
+        })
+        .filter(Boolean);
+      const locationSection = document.querySelector(
+        "#artifact-content .artifact-locations",
+      );
+      const locationButtons = [
+        ...(locationSection?.querySelectorAll(".location-link") || []),
+      ];
+      return {
+        imageCards: geometry.length,
+        geometry,
+        locationCount: locationButtons.length,
+        locationFontSize: locationButtons.length
+          ? parseFloat(getComputedStyle(locationButtons[0]).fontSize)
+          : 0,
+        locationMinHeight: locationButtons.length
+          ? Math.min(
+              ...locationButtons.map(
+                (button) => button.getBoundingClientRect().height,
+              ),
+            )
+          : 0,
+      };
+    });
+    if (!wideRelationMetrics.imageCards)
+      fail(
+        spec.name +
+          ": wide relation layout did not expose image-backed relation cards.",
+      );
+    if (wideRelationMetrics.geometry.some((item) => item.gap < 6))
+      fail(
+        spec.name +
+          ": relation-copy overlaps or crowds its thumbnail in wide mode.",
+      );
+    if (
+      !wideRelationMetrics.locationCount ||
+      wideRelationMetrics.locationFontSize < 11 ||
+      wideRelationMetrics.locationMinHeight < 40
+    )
+      fail(spec.name + ": wide LOCATION INDEX controls remain too small.");
+    await page.screenshot({
+      path: resolve(outputDir, spec.name + "-artifact-wide-relations.png"),
+      fullPage: true,
+      animations: "disabled",
+    });
+    wideRelationAudit = { tested: true, ...wideRelationMetrics };
+    await activate(page.locator("#artifact-width-toggle"));
+  }
+  await activate(page.locator("#artifact-close"));
+  await page.waitForFunction(
+    () => !document.getElementById("artifact")?.classList.contains("open"),
+    null,
+    { timeout: 5000 },
+  );
+  if (spec.mobile) {
+    wideRelationAudit = { tested: false, reason: "desktop-only wide mode" };
+  }
+
   // Enter the game from the canonical PHOTO record; the cabinet remains the page.
   const cabinetUrl = page.url();
   const photoRecord = page.locator('[data-archive-id="photo-02"]');
   await photoRecord.waitFor({ state: "visible", timeout: 10000 });
   await activate(photoRecord);
-  const traceAction = page.locator(
-    '#artifact [data-game-trace-action="follow"]',
+  const traceEntryPanel = page.locator(
+    '#artifact-content .trace-navigation-panel[data-trace-navigation="entry"]',
+  );
+  await traceEntryPanel.waitFor({ state: "visible", timeout: 10000 });
+  const traceEntryContent = await traceEntryPanel.innerText();
+  if (
+    !/RETURN CHANNEL/i.test(traceEntryContent) ||
+    !/fictional/i.test(traceEntryContent) ||
+    !/photo-02/i.test(traceEntryContent)
+  )
+    fail(
+      spec.name +
+        ": the photo-02 trace entry must explain its fictional context and canonical source.",
+    );
+  const traceEntryPlacement = await traceEntryPanel.evaluate((panel) => ({
+    previousClass: panel.previousElementSibling?.className || "",
+    mediaBeforePanel: Boolean(
+      panel.parentElement?.querySelector("#artifact-body") &&
+      panel.parentElement
+        .querySelector("#artifact-body")
+        .compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ),
+  }));
+  if (
+    traceEntryPlacement.previousClass !== "artifact-meta" ||
+    traceEntryPlacement.mediaBeforePanel
+  )
+    fail(
+      spec.name +
+        ": Return Trace must appear immediately below source metadata and before the archive media body.",
+    );
+  if (
+    (await page
+      .locator("#artifact-content .artifact-actions [data-game-trace-action]")
+      .count()) !== 0
+  )
+    fail(
+      spec.name +
+        ": the contextual trace entry must not be mixed into generic archive actions.",
+    );
+  const traceAction = traceEntryPanel.locator(
+    '[data-game-trace-action="follow"]',
   );
   await traceAction.waitFor({ state: "visible", timeout: 10000 });
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-return-trace-entry.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
   await activate(traceAction);
   await page.locator("#screen-content .crt-game").waitFor({
     state: "visible",
@@ -457,6 +622,87 @@ async function runViewport(browser, spec) {
         ": game-action controls retain a transition longer than 1 ms under reduced motion.",
     );
 
+  const visibleHotspotSelector =
+    "#screen-content .crt-game-stage .crt-game-hotspot[data-game-hotspot]";
+  const visibleHotspotOrder = await page
+    .locator(visibleHotspotSelector)
+    .evaluateAll((buttons) =>
+      buttons
+        .filter(
+          (button) =>
+            !button.disabled &&
+            button.getAttribute("aria-hidden") !== "true" &&
+            button.getClientRects().length > 0 &&
+            getComputedStyle(button).visibility !== "hidden",
+        )
+        .map((button) => button.getAttribute("data-game-hotspot")),
+    );
+  const arrowHotspotNavigation = {
+    tested: visibleHotspotOrder.length >= 2,
+    order: visibleHotspotOrder,
+    rightFocus: null,
+    leftFocus: null,
+    leftWrapFocus: null,
+    rightWrapFocus: null,
+  };
+  if (visibleHotspotOrder.length < 2) {
+    fail(
+      spec.name +
+        ": CRT does not expose at least two visible, enabled hotspots for arrow navigation.",
+    );
+  } else {
+    const hotspotById = (id) =>
+      page.locator(
+        visibleHotspotSelector +
+          '[data-game-hotspot="' +
+          id.replaceAll('"', '\\"') +
+          '"]',
+      );
+    await hotspotById(visibleHotspotOrder[0]).focus();
+    await page.keyboard.press("ArrowRight");
+    arrowHotspotNavigation.rightFocus = await page.evaluate(
+      () => document.activeElement?.getAttribute("data-game-hotspot") || null,
+    );
+    if (arrowHotspotNavigation.rightFocus !== visibleHotspotOrder[1])
+      fail(
+        spec.name +
+          ": ArrowRight did not move CRT hotspot focus to the next visible hotspot.",
+      );
+
+    await page.keyboard.press("ArrowLeft");
+    arrowHotspotNavigation.leftFocus = await page.evaluate(
+      () => document.activeElement?.getAttribute("data-game-hotspot") || null,
+    );
+    if (arrowHotspotNavigation.leftFocus !== visibleHotspotOrder[0])
+      fail(
+        spec.name +
+          ": ArrowLeft did not return CRT hotspot focus to the previous hotspot.",
+      );
+
+    await page.keyboard.press("ArrowLeft");
+    arrowHotspotNavigation.leftWrapFocus = await page.evaluate(
+      () => document.activeElement?.getAttribute("data-game-hotspot") || null,
+    );
+    if (
+      arrowHotspotNavigation.leftWrapFocus !==
+      visibleHotspotOrder[visibleHotspotOrder.length - 1]
+    )
+      fail(
+        spec.name +
+          ": ArrowLeft on the first CRT hotspot did not wrap focus to the last hotspot.",
+      );
+
+    await page.keyboard.press("ArrowRight");
+    arrowHotspotNavigation.rightWrapFocus = await page.evaluate(
+      () => document.activeElement?.getAttribute("data-game-hotspot") || null,
+    );
+    if (arrowHotspotNavigation.rightWrapFocus !== visibleHotspotOrder[0])
+      fail(
+        spec.name +
+          ": ArrowRight on the last CRT hotspot did not wrap focus to the first hotspot.",
+      );
+  }
+
   const actionBankTargets = await page
     .locator("#game-action-buttons button[data-game-control]")
     .evaluateAll((buttons) =>
@@ -562,6 +808,44 @@ async function runViewport(browser, spec) {
   });
 
   const forecourtActionCoverage = [];
+
+  // Temporary archive browsing during game mode must use the same deliberate
+  // trace-navigation treatment, in document flow rather than as a floating chip.
+  await activate(page.locator("#photo"));
+  await page.waitForFunction(
+    () => window.JIHANKI_MACHINE?.getState?.().activeCategory === "photo",
+    null,
+    { timeout: 10000 },
+  );
+  await page
+    .locator(
+      '#screen-content .archive .trace-navigation-panel[data-trace-navigation="archive-list-return"]',
+    )
+    .waitFor({ state: "visible", timeout: 10000 });
+  if (
+    (await page
+      .locator("#screen-content .crt-game-context-actions")
+      .count()) !== 0
+  )
+    fail(
+      spec.name +
+        ": archive browsing must not use the previous floating return-control strip.",
+    );
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-return-trace-category.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await activate(
+    page.locator(
+      "#screen-content .trace-navigation-panel [data-back-to-trace]",
+    ),
+  );
+  await page.locator("#screen-content .crt-game-scene").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+
   await activate(page.locator("#game-action-1"));
   await page.waitForFunction(
     () =>
@@ -578,18 +862,716 @@ async function runViewport(browser, spec) {
   await page
     .locator("#artifact.open")
     .waitFor({ state: "visible", timeout: 10000 });
-  await page
-    .locator('#artifact [data-game-trace-action="back"]')
-    .waitFor({ state: "visible", timeout: 10000 });
+  const recordReturnPanel = page.locator(
+    '#artifact-content .trace-navigation-panel[data-trace-navigation="archive-return"]',
+  );
+  await recordReturnPanel.waitFor({ state: "visible", timeout: 10000 });
+  const recordReturnAction = recordReturnPanel.locator(
+    '[data-game-trace-action="back"]',
+  );
+  await recordReturnAction.waitFor({ state: "visible", timeout: 10000 });
+  if (
+    (await page
+      .locator("#artifact-content .artifact-actions [data-game-trace-action]")
+      .count()) !== 0
+  )
+    fail(
+      spec.name +
+        ": the in-game archive return must use the dedicated trace-navigation panel.",
+    );
   const openedPhotoText = await page.locator("#artifact-content").innerText();
   if (!/A single machine under shelter/i.test(openedPhotoText))
     fail(spec.name + ": Forecourt PHOTO did not open canonical photo-02.");
-  await activate(page.locator('#artifact [data-game-trace-action="back"]'));
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-return-trace-record.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await activate(recordReturnAction);
   await page
     .locator("#screen-content .crt-game-scene")
     .waitFor({ state: "visible", timeout: 10000 });
   forecourtActionCoverage.push("PHOTO / open photo-02 and return");
 
+  const memoryWeaveActionCoverage = [];
+  await activate(page.locator("#game-action-5"));
+  await page.locator("#screen-content .crt-game-memory-weave").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  const memoryWeaveIntro = await page.locator("#screen-content").innerText();
+  if (!/UNO-MISAKI \/ EVIDENCE TABLE/i.test(memoryWeaveIntro))
+    fail(
+      spec.name +
+        ": Forecourt THREADS did not open the Memory Weave evidence table.",
+    );
+
+  const memoryWeaveActionNames = await page
+    .locator("#game-action-buttons button[data-game-control]")
+    .evaluateAll((buttons) =>
+      buttons.map((button) => button.getAttribute("aria-label") || ""),
+    );
+  const expectedMemoryActionNames = [
+    /Uno-Misaki portal photograph/i,
+    /Uno-Misaki interior photograph/i,
+    /25 July field diary/i,
+    /bicycle-bell recording/i,
+    /TUNNEL audiovisual work/i,
+    /portal and interior photographs/i,
+    /diary, bicycle bell, and audiovisual work/i,
+    /return to Cabinet Forecourt/i,
+  ];
+  if (
+    memoryWeaveActionNames.length !== expectedMemoryActionNames.length ||
+    expectedMemoryActionNames.some(
+      (pattern, index) => !pattern.test(memoryWeaveActionNames[index] || ""),
+    )
+  )
+    fail(
+      spec.name +
+        ": Memory Weave action bank does not expose all eight scene-specific accessible names.",
+    );
+
+  const openMemoryWeaveSource = async (buttonNumber, recordId) => {
+    await activate(page.locator("#game-action-" + buttonNumber));
+    await page.locator("#artifact.open").waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
+    await page.locator("#artifact .artifact-title").waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
+    const expectedTitle = await page.evaluate(
+      (id) =>
+        window.JIHANKI_ARCHIVE?.find((record) => record.id === id)?.title || "",
+      recordId,
+    );
+    const displayedTitle = await page
+      .locator("#artifact .artifact-title")
+      .innerText();
+    if (!expectedTitle || displayedTitle !== expectedTitle)
+      fail(
+        spec.name +
+          ": Memory Weave action " +
+          buttonNumber +
+          " did not open canonical source " +
+          recordId +
+          ".",
+      );
+    const backToTrace = page.locator(
+      '#artifact [data-game-trace-action="back"]',
+    );
+    await backToTrace.waitFor({ state: "visible", timeout: 10000 });
+    await activate(backToTrace);
+    await page.locator("#screen-content .crt-game-memory-weave").waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
+    memoryWeaveActionCoverage.push(
+      recordId + " / canonical archive viewer / BACK TO TRACE",
+    );
+  };
+
+  // Documentary relationship: both photographic endpoints must be opened.
+  await activate(page.locator("#game-action-6"));
+  let memoryGateNotice = await page
+    .locator("#screen-content .crt-game-notice")
+    .innerText();
+  if (
+    !/OPEN BOTH PHOTO \/ PORTAL AND PHOTO \/ INTERIOR/i.test(memoryGateNotice)
+  )
+    fail(
+      spec.name +
+        ": documentary connection did not explain its two unread endpoints.",
+    );
+  await openMemoryWeaveSource(1, "photo-251");
+  await activate(page.locator("#game-action-6"));
+  memoryGateNotice = await page
+    .locator("#screen-content .crt-game-notice")
+    .innerText();
+  if (
+    !/OPEN BOTH PHOTO \/ PORTAL AND PHOTO \/ INTERIOR/i.test(memoryGateNotice)
+  )
+    fail(
+      spec.name +
+        ": documentary connection became available after only one endpoint was viewed.",
+    );
+  await openMemoryWeaveSource(2, "photo-206");
+  await activate(page.locator("#game-action-6"));
+  const documentaryConnectionRows = await page
+    .locator("#screen-content .crt-game-thread-row")
+    .evaluateAll((rows) =>
+      rows.map((row) => ({
+        connected: row.classList.contains("is-connected"),
+        text: row.innerText,
+      })),
+    );
+  if (
+    documentaryConnectionRows.length !== 2 ||
+    !documentaryConnectionRows[0].connected ||
+    documentaryConnectionRows[1].connected
+  )
+    fail(
+      spec.name +
+        ": the documentary two-view connection did not unlock only after both photographs were read.",
+    );
+  memoryWeaveActionCoverage.push(
+    "DOCUMENTARY / two-view connection gated and confirmed",
+  );
+
+  // Interpretive relationship: all three endpoints must be opened.
+  await openMemoryWeaveSource(3, "daily-2026-07-25");
+  await activate(page.locator("#game-action-7"));
+  memoryGateNotice = await page
+    .locator("#screen-content .crt-game-notice")
+    .innerText();
+  if (
+    !/OPEN DIARY \/ 25 JUL, SOUND \/ BELL, AND WORK \/ TUNNEL/i.test(
+      memoryGateNotice,
+    )
+  )
+    fail(
+      spec.name +
+        ": interpretive connection did not explain its three unread endpoints.",
+    );
+  await openMemoryWeaveSource(4, "sound-12");
+  await activate(page.locator("#game-action-7"));
+  memoryGateNotice = await page
+    .locator("#screen-content .crt-game-notice")
+    .innerText();
+  if (
+    !/OPEN DIARY \/ 25 JUL, SOUND \/ BELL, AND WORK \/ TUNNEL/i.test(
+      memoryGateNotice,
+    )
+  )
+    fail(
+      spec.name +
+        ": interpretive connection became available before its audiovisual-work endpoint was read.",
+    );
+  await openMemoryWeaveSource(5, "tunnel");
+  await activate(page.locator("#game-action-7"));
+
+  // Repeated confirmation is idempotent and must not duplicate Notebook notes.
+  await activate(page.locator("#game-action-6"));
+  await activate(page.locator("#game-action-7"));
+  const memoryWeaveState = await page.evaluate(() => {
+    const screenText =
+      document.getElementById("screen-content")?.innerText || "";
+    const rows = [
+      ...document.querySelectorAll("#screen-content .crt-game-thread-row"),
+    ].map((row) => ({
+      connected: row.classList.contains("is-connected"),
+      text: row.innerText,
+    }));
+    const envelope = JSON.parse(
+      localStorage.getItem("jihanki.game-engine.save.v1") || "null",
+    );
+    const savedState = envelope?.state || {};
+    const connectionNotes = (savedState.notebookEntries || []).filter(
+      (entry) => entry.kind === "connection-discovery",
+    );
+    return {
+      screenText,
+      rows,
+      confirmedArchiveConnectionIds:
+        savedState.confirmedArchiveConnectionIds || [],
+      notes: connectionNotes.map((entry) => ({
+        truthLayer: entry.truthLayer,
+        sourceRecordIds: entry.sourceRecordIds || [],
+        text: entry.text || "",
+      })),
+    };
+  });
+  if (!/6\s*\/\s*6 SOURCES READ/i.test(memoryWeaveState.screenText))
+    fail(
+      spec.name +
+        ": Memory Weave did not register all five canonical source records as read.",
+    );
+  if (
+    memoryWeaveState.rows.length !== 2 ||
+    memoryWeaveState.rows.some((row) => !row.connected)
+  )
+    fail(
+      spec.name +
+        ": both evidence-gated Memory Weave connections were not confirmed.",
+    );
+  if (
+    !memoryWeaveState.confirmedArchiveConnectionIds.includes(
+      "uno-misaki-two-views",
+    ) ||
+    !memoryWeaveState.confirmedArchiveConnectionIds.includes(
+      "uno-misaki-field-to-work",
+    )
+  )
+    fail(
+      spec.name +
+        ": both confirmed archive connection IDs were not preserved in game save.",
+    );
+  const documentaryNote = memoryWeaveState.notes.find(
+    (entry) => entry.truthLayer === "documentary",
+  );
+  const interpretiveNote = memoryWeaveState.notes.find(
+    (entry) => entry.truthLayer === "interpretive",
+  );
+  if (
+    memoryWeaveState.notes.length !== 2 ||
+    !documentaryNote ||
+    JSON.stringify(documentaryNote.sourceRecordIds) !==
+      JSON.stringify(["photo-251", "photo-206"]) ||
+    !interpretiveNote ||
+    JSON.stringify(interpretiveNote.sourceRecordIds) !==
+      JSON.stringify(["daily-2026-07-25", "sound-12", "tunnel"])
+  )
+    fail(
+      spec.name +
+        ": the two Notebook entries did not retain their canonical sourceRecordIds exactly once.",
+    );
+  if (
+    !/do not establish the exact order/i.test(documentaryNote?.text || "") ||
+    !/does not prove that the bicycle bell is audible in the finished video/i.test(
+      interpretiveNote?.text || "",
+    )
+  )
+    fail(
+      spec.name +
+        ": Notebook persistence did not retain both documentary and interpretive source caveats.",
+    );
+  memoryWeaveActionCoverage.push(
+    "PERSISTENCE / connection IDs, sourceRecordIds, truth layers and caveats",
+  );
+
+  const memoryWeaveMetrics = await inspectOverflow(
+    page,
+    spec.name + " Memory Weave",
+  );
+  const memoryWeaveAxe = await scanAxe(page, spec.name + " Memory Weave");
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-game-memory-weave.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+
+  const inspectMemoryWeaveNotebook = async (label) => {
+    // The game's own NOTEBOOK round control keeps the machine in game mode,
+    // allowing the history panel to use the machine-owned #artifact dialog.
+    await activate(page.locator("#game-action-8"));
+    await page.waitForFunction(
+      () =>
+        /CABINET FORECOURT/i.test(
+          document.getElementById("screen-content")?.innerText || "",
+        ),
+      null,
+      { timeout: 10000 },
+    );
+    const notebookActionName = await page
+      .locator("#game-action-8")
+      .getAttribute("aria-label");
+    if (!/Open the game Field Notebook/i.test(notebookActionName || ""))
+      fail(
+        spec.name +
+          ": Forecourt action 8 does not expose the Field Notebook panel.",
+      );
+    await activate(page.locator("#game-action-8"));
+    await page.waitForFunction(
+      () =>
+        /FIELD NOTEBOOK/i.test(
+          document.getElementById("screen-content")?.innerText || "",
+        ),
+      null,
+      { timeout: 10000 },
+    );
+    const notebookText = await page.locator("#screen-content").innerText();
+    if (!/2 ENTRIES/i.test(notebookText))
+      fail(
+        spec.name +
+          ": " +
+          label +
+          " Field Notebook did not show both connection discoveries.",
+      );
+    const notebookMetrics = await inspectOverflow(
+      page,
+      spec.name + " Memory Weave Field Notebook " + label,
+    );
+    const notebookAxe = await scanAxe(
+      page,
+      spec.name + " Memory Weave Field Notebook " + label,
+    );
+    await page.screenshot({
+      path: resolve(
+        outputDir,
+        spec.name +
+          "-game-memory-weave-notebook-" +
+          label.toLowerCase().replace(/[^a-z0-9]+/g, "-") +
+          ".png",
+      ),
+      fullPage: true,
+      animations: "disabled",
+    });
+    const notebookSourceIds = await page
+      .locator("#screen-content [data-game-notebook-source]")
+      .evaluateAll((buttons) =>
+        buttons.map((button) => button.dataset.gameNotebookSource || ""),
+      );
+    const expectedNotebookSourceIds = [
+      "daily-2026-07-25",
+      "sound-12",
+      "tunnel",
+      "photo-251",
+      "photo-206",
+    ];
+    if (
+      notebookSourceIds.length !== expectedNotebookSourceIds.length ||
+      expectedNotebookSourceIds.some((id) => !notebookSourceIds.includes(id))
+    )
+      fail(
+        spec.name +
+          ": recent Field Notebook discoveries do not expose all five canonical source records.",
+      );
+
+    // A source reopened from the recent Notebook entry must use the canonical
+    // archive viewer and return to the same Notebook panel, not the scene.
+    const recentNotebookSource = page.locator(
+      '#screen-content [data-game-notebook-source="sound-12"]',
+    );
+    const expectedSoundTitle = await page.evaluate(
+      () =>
+        window.JIHANKI_ARCHIVE?.find((record) => record.id === "sound-12")
+          ?.title || "",
+    );
+    await activate(recentNotebookSource);
+    await page.locator("#artifact.open .artifact-title").waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
+    const reopenedSoundTitle = await page
+      .locator("#artifact-content .artifact-title")
+      .innerText();
+    if (!expectedSoundTitle || reopenedSoundTitle !== expectedSoundTitle)
+      fail(
+        spec.name +
+          ": the Field Notebook source action did not open canonical sound-12.",
+      );
+    const notebookReturnPanel = page.locator(
+      '#artifact-content .trace-navigation-panel[data-trace-navigation="notebook-return"]',
+    );
+    await notebookReturnPanel.waitFor({ state: "visible", timeout: 10000 });
+    const backToNotebook = notebookReturnPanel.locator(
+      '[data-game-trace-action="notebook"]',
+    );
+    await backToNotebook.waitFor({ state: "visible", timeout: 10000 });
+    if (!/BACK TO FIELD NOTEBOOK/i.test(await backToNotebook.innerText()))
+      fail(
+        spec.name +
+          ": a record opened from the Notebook does not offer a Notebook-specific return.",
+      );
+    await activate(backToNotebook);
+    await page.waitForFunction(
+      () => !document.getElementById("artifact")?.classList.contains("open"),
+      null,
+      { timeout: 5000 },
+    );
+    if (
+      !/FIELD NOTEBOOK/i.test(
+        await page.locator("#screen-content .crt-game-panel h2").innerText(),
+      )
+    )
+      fail(
+        spec.name +
+          ": returning from a recent Notebook source lost the Field Notebook panel.",
+      );
+    const recentSourceFocusReturned = await page.evaluate(
+      () =>
+        document.activeElement?.matches(
+          '#screen-content [data-game-notebook-source="sound-12"]',
+        ) || false,
+    );
+    if (!recentSourceFocusReturned)
+      fail(
+        spec.name +
+          ": closing a recent Notebook source did not restore focus to its opener.",
+      );
+
+    const historyOpener = page.locator(
+      '#screen-content [data-game-dialog="notebook-history"]',
+    );
+    await historyOpener.waitFor({ state: "visible", timeout: 10000 });
+    await activate(historyOpener);
+    await page.locator("#artifact.open").waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
+    const notebookHistory = await page.locator("#artifact-content").innerText();
+    if (
+      !/DOCUMENTARY/i.test(notebookHistory) ||
+      !/INTERPRETIVE/i.test(notebookHistory)
+    )
+      fail(
+        spec.name +
+          ": Field Notebook history did not preserve both truth-layer labels.",
+      );
+    if (!/do not establish the exact order/i.test(notebookHistory))
+      fail(
+        spec.name +
+          ": documentary Notebook entry lost its source-order caveat.",
+      );
+    if (
+      !/does not prove that the bicycle bell is audible in the finished video/i.test(
+        notebookHistory,
+      )
+    )
+      fail(
+        spec.name +
+          ": interpretive Notebook entry lost its audiovisual-source caveat.",
+      );
+    const notebookDialogAxe = await scanAxe(
+      page,
+      spec.name + " Memory Weave Field Notebook history " + label,
+    );
+    await page.screenshot({
+      path: resolve(
+        outputDir,
+        spec.name +
+          "-game-memory-weave-notebook-history-" +
+          label.toLowerCase().replace(/[^a-z0-9]+/g, "-") +
+          ".png",
+      ),
+      fullPage: true,
+      animations: "disabled",
+    });
+
+    // The full history uses the same canonical source action inside the
+    // machine-owned window. Replacing the history panel with a record must
+    // still return to the exact Notebook context and its history opener.
+    const historySource = page.locator(
+      '#artifact-content [data-game-notebook-source="photo-251"]',
+    );
+    await historySource.waitFor({ state: "visible", timeout: 10000 });
+    const forcedHistoryScroll = await page.evaluate(() => {
+      const artifactWindow = document.querySelector(
+        "#artifact .artifact-window",
+      );
+      const content = document.getElementById("artifact-content");
+      const spacer = document.createElement("div");
+      spacer.dataset.qaScrollSpacer = "true";
+      spacer.setAttribute("aria-hidden", "true");
+      spacer.style.height = "900px";
+      content.append(spacer);
+      artifactWindow.scrollTop = artifactWindow.scrollHeight;
+      return {
+        top: artifactWindow.scrollTop,
+        max: artifactWindow.scrollHeight - artifactWindow.clientHeight,
+      };
+    });
+    if (forcedHistoryScroll.max < 100 || forcedHistoryScroll.top < 100)
+      fail(
+        spec.name +
+          ": could not place the artifact window at a meaningful scroll offset.",
+      );
+    const expectedPortalTitle = await page.evaluate(
+      () =>
+        window.JIHANKI_ARCHIVE?.find((record) => record.id === "photo-251")
+          ?.title || "",
+    );
+    // Trigger the real delegated source action while the window is still at
+    // its bottom; a replacement article must start at scrollTop 0.
+    await page.evaluate(() => {
+      document
+        .querySelector(
+          '#artifact-content [data-game-notebook-source="photo-251"]',
+        )
+        ?.click();
+    });
+    await page.locator("#artifact.open .artifact-title").waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
+    const articleScrollAfterReplacement = await page.evaluate(
+      () =>
+        document.querySelector("#artifact .artifact-window")?.scrollTop ?? -1,
+    );
+    if (articleScrollAfterReplacement !== 0)
+      fail(
+        spec.name +
+          ": opening a canonical record from a scrolled Notebook history did not reset the artifact window to the top.",
+      );
+    const reopenedPortalTitle = await page
+      .locator("#artifact-content .artifact-title")
+      .innerText();
+    if (!expectedPortalTitle || reopenedPortalTitle !== expectedPortalTitle)
+      fail(
+        spec.name +
+          ": Field Notebook history did not open canonical photo-251.",
+      );
+    const historyBackToNotebook = page.locator(
+      '#artifact-content [data-game-trace-action="notebook"]',
+    );
+    await historyBackToNotebook.waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
+    await activate(historyBackToNotebook);
+    await page.waitForFunction(
+      () => !document.getElementById("artifact")?.classList.contains("open"),
+      null,
+      { timeout: 5000 },
+    );
+    const historyFocusRestored = await page.evaluate(
+      () =>
+        document.activeElement?.matches(
+          '#screen-content [data-game-dialog="notebook-history"]',
+        ) || false,
+    );
+    if (!historyFocusRestored)
+      fail(
+        spec.name +
+          ": a source opened from Notebook history did not restore focus to the history opener.",
+      );
+
+    await activate(historyOpener);
+    await page.locator("#artifact.open").waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
+    await activate(page.locator("#artifact-close"));
+    await page.waitForFunction(
+      () => !document.getElementById("artifact")?.classList.contains("open"),
+      null,
+      { timeout: 5000 },
+    );
+    const notebookFocusReturned = await page.evaluate(
+      () =>
+        document.activeElement?.matches(
+          '#screen-content [data-game-dialog="notebook-history"]',
+        ) || false,
+    );
+    if (!notebookFocusReturned)
+      fail(
+        spec.name +
+          ": closing Notebook history did not return focus to its opener.",
+      );
+    await activate(page.locator("#screen-content [data-game-notebook-return]"));
+    await page.locator("#screen-content .crt-game-scene").waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
+    memoryWeaveActionCoverage.push(
+      "FIELD NOTEBOOK / " + label + " / machine dialog / provenance caveats",
+    );
+    return {
+      notebookMetrics,
+      notebookAxe,
+      notebookDialogAxe,
+      entryCount: 2,
+    };
+  };
+
+  const memoryWeaveNotebook = await inspectMemoryWeaveNotebook("first visit");
+  const memoryWeaveNotebookMetrics = memoryWeaveNotebook.notebookMetrics;
+  const memoryWeaveNotebookAxe = memoryWeaveNotebook.notebookAxe;
+  const memoryWeaveNotebookDialogAxe = memoryWeaveNotebook.notebookDialogAxe;
+
+  // Re-enter Memory Weave before the HOME/reload test.
+  await activate(page.locator("#game-action-5"));
+  await page.locator("#screen-content .crt-game-memory-weave").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+
+  // Physical HOME exits to normal machine home without deleting the saved trace.
+  await activate(page.locator("#home-button"));
+  await page.waitForFunction(
+    () =>
+      window.JIHANKI_MACHINE?.getState?.().currentView !== "game" &&
+      window.JIHANKI_MACHINE?.getState?.().activeCategory === null,
+    null,
+    { timeout: 10000 },
+  );
+  const memoryWeaveHomeBank = await page
+    .locator("#game-action-buttons")
+    .evaluate((element) => ({
+      hidden: element.hidden,
+      ariaHidden: element.getAttribute("aria-hidden"),
+      allDisabled: [
+        ...element.querySelectorAll("button[data-game-control]"),
+      ].every((button) => button.disabled),
+    }));
+  if (
+    !memoryWeaveHomeBank.hidden ||
+    memoryWeaveHomeBank.ariaHidden !== "true" ||
+    !memoryWeaveHomeBank.allDisabled
+  )
+    fail(
+      spec.name +
+        ": HOME did not hide, aria-hide and disable the action bank from Memory Weave.",
+    );
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.locator("#machine-image").waitFor({
+    state: "visible",
+    timeout: 15000,
+  });
+  await page.waitForFunction(
+    () => Boolean(window.JIHANKI_MACHINE && window.JIHANKI_ARCHIVE?.length),
+    null,
+    { timeout: 15000 },
+  );
+  await activate(page.locator("#photo"));
+  const memoryReentryRecord = page.locator('[data-archive-id="photo-02"]');
+  await memoryReentryRecord.waitFor({ state: "visible", timeout: 10000 });
+  await activate(memoryReentryRecord);
+  const memoryReentryTrace = page.locator(
+    '#artifact [data-game-trace-action="follow"]',
+  );
+  await memoryReentryTrace.waitFor({ state: "visible", timeout: 10000 });
+  await activate(memoryReentryTrace);
+  await page
+    .locator("#screen-content .crt-game-memory-weave")
+    .waitFor({ state: "visible", timeout: 10000 });
+  const memoryWeaveReentry = await page.evaluate(() => {
+    const envelope = JSON.parse(
+      localStorage.getItem("jihanki.game-engine.save.v1") || "null",
+    );
+    const savedState = envelope?.state || {};
+    return {
+      currentView: window.JIHANKI_MACHINE?.getState?.().currentView || null,
+      screenText: document.getElementById("screen-content")?.innerText || "",
+      url: location.pathname,
+      connectedRows: document.querySelectorAll(
+        "#screen-content .crt-game-thread-row.is-connected",
+      ).length,
+      viewedArchiveRecordIds: savedState.viewedArchiveRecordIds || [],
+      confirmedArchiveConnectionIds:
+        savedState.confirmedArchiveConnectionIds || [],
+    };
+  });
+  if (
+    memoryWeaveReentry.currentView !== "game" ||
+    !/6\s*\/\s*6 SOURCES READ/i.test(memoryWeaveReentry.screenText) ||
+    memoryWeaveReentry.connectedRows !== 2 ||
+    !["photo-251", "photo-206", "daily-2026-07-25", "sound-12", "tunnel"].every(
+      (id) => memoryWeaveReentry.viewedArchiveRecordIds.includes(id),
+    ) ||
+    !memoryWeaveReentry.confirmedArchiveConnectionIds.includes(
+      "uno-misaki-two-views",
+    ) ||
+    !memoryWeaveReentry.confirmedArchiveConnectionIds.includes(
+      "uno-misaki-field-to-work",
+    )
+  )
+    fail(
+      spec.name +
+        ": HOME/reload/PHOTO re-entry did not resume Memory Weave with its five viewed sources and two confirmed connections.",
+    );
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-game-memory-weave-reentry.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  const memoryWeaveNotebookAfterReload =
+    await inspectMemoryWeaveNotebook("after reload");
+
+  // The notebook helper returns to Forecourt; continue with its scene actions.
   await activate(page.locator("#game-action-3"));
   await page.waitForFunction(
     () =>
@@ -946,7 +1928,7 @@ async function runViewport(browser, spec) {
     const records = [...(root?.querySelectorAll(".temporal-record") || [])];
     const dayDates = records
       .map((button) => button.dataset.temporalDate || "")
-      .filter((value) => /^\d{4}-\d{2}-\d{2}$/.test(value));
+      .filter((value) => /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2})?$/.test(value));
     return {
       recordCards: records.length,
       dayDates,
@@ -992,6 +1974,186 @@ async function runViewport(browser, spec) {
     animations: "disabled",
   });
   await activate(page.locator("#artifact-close"));
+
+  // Memory, Places and Trails should all fit their visible pins instead of
+  // defaulting to the full, mostly empty map artboard. Test in wide mode too.
+  await activate(page.locator('[data-home-action="map"]'));
+  await page.locator("#artifact .map-canvas").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  if (!spec.mobile) {
+    await activate(page.locator("#artifact-width-toggle"));
+    await page.locator("#artifact .artifact-window--wide").waitFor({
+      state: "visible",
+      timeout: 5000,
+    });
+    await page.waitForFunction(
+      () => {
+        const legend = document.querySelector(
+          "#artifact-content .memory-map-panel .map-legend",
+        );
+        return legend && parseFloat(getComputedStyle(legend).fontSize) >= 11;
+      },
+      null,
+      { timeout: 5000 },
+    );
+  }
+  for (const mode of ["memory", "geography", "trails"]) {
+    if (mode !== "memory")
+      await activate(page.locator('[data-map-mode="' + mode + '"]'));
+    const expectedClass =
+      mode === "geography" ? "map-place-mode" : "map-" + mode + "-mode";
+    await page.waitForFunction(
+      (className) =>
+        document
+          .querySelector("#artifact .map-canvas")
+          ?.classList.contains(className),
+      expectedClass,
+      { timeout: 10000 },
+    );
+    const metrics = await page.evaluate(() => {
+      const canvas = document.querySelector("#artifact .map-canvas");
+      const layer = canvas?.querySelector(".map-pan-layer");
+      const canvasRect = canvas?.getBoundingClientRect();
+      const pins = [...(layer?.querySelectorAll(".map-pin") || [])];
+      const overflow = pins.filter((pin) => {
+        const rect = pin.getBoundingClientRect();
+        return (
+          rect.left < canvasRect.left - 1 ||
+          rect.top < canvasRect.top - 1 ||
+          rect.right > canvasRect.right + 1 ||
+          rect.bottom > canvasRect.bottom + 1
+        );
+      });
+      const legend = canvas
+        ?.closest(".memory-map-panel")
+        ?.querySelector(".map-legend");
+      const matchingFontRules = (element) => {
+        const matches = [];
+        const inspect = (rules, href) => {
+          for (const rule of rules || []) {
+            if (rule.selectorText && element.matches(rule.selectorText)) {
+              const style = rule.style;
+              const declarations = ["font", "font-size", "line-height"]
+                .map((property) => ({
+                  property,
+                  value: style?.getPropertyValue(property) || "",
+                  important: style?.getPropertyPriority(property) || "",
+                }))
+                .filter((item) => item.value);
+              if (declarations.length)
+                matches.push({
+                  href: href || "",
+                  selector: rule.selectorText,
+                  declarations,
+                });
+            }
+            if (rule.cssRules) inspect(rule.cssRules, href);
+          }
+        };
+        for (const sheet of document.styleSheets) {
+          try {
+            inspect(sheet.cssRules, sheet.href);
+          } catch (_) {}
+        }
+        return matches;
+      };
+      const wideSheet = [...document.styleSheets].find((sheet) =>
+        sheet.href?.endsWith("/css/artifact-wide.css"),
+      );
+      const wideRules = wideSheet ? [...wideSheet.cssRules] : [];
+      const legendRule = wideRules.find((rule) =>
+        rule.selectorText?.includes(".map-legend"),
+      );
+      const locationButton = document.querySelector(
+        "#artifact-content .artifact-locations .location-link",
+      );
+      const legendMatchingFontRules = matchingFontRules(legend);
+      const locationMatchingFontRules = matchingFontRules(locationButton);
+      return {
+        pinCount: pins.length,
+        outsideCount: overflow.length,
+        wideClass: Boolean(
+          document.querySelector("#artifact .artifact-window--wide"),
+        ),
+        wideSelectorMatches: Boolean(
+          document.querySelector(
+            "#artifact .artifact-window.artifact-window--wide #artifact-content .memory-map-panel .map-legend",
+          ),
+        ),
+        wideStylesheetLoaded: Boolean(wideSheet),
+        wideLegendRule: legendRule?.style?.getPropertyValue("font-size") || "",
+        wideLegendRuleImportant:
+          legendRule?.style?.getPropertyPriority("font-size") || "",
+        legendTextCount: legend?.querySelectorAll("span").length || 0,
+        scale: Number(layer?.dataset.panScale || 0),
+        legendFontSize: parseFloat(getComputedStyle(legend).fontSize),
+        legendInlineStyle: legend?.getAttribute("style") || "",
+        legendSpanFontSize: legend?.firstElementChild
+          ? parseFloat(getComputedStyle(legend.firstElementChild).fontSize)
+          : 0,
+        legendMatchingFontRules,
+        locationFontSize: locationButton
+          ? parseFloat(getComputedStyle(locationButton).fontSize)
+          : 0,
+        locationInlineStyle: locationButton?.getAttribute("style") || "",
+        locationMatchingFontRules,
+        legendText:
+          canvas?.closest(".memory-map-panel")?.querySelector(".map-legend")
+            ?.innerText || "",
+      };
+    });
+    if (!metrics.pinCount || !metrics.scale || metrics.outsideCount)
+      fail(
+        spec.name +
+          ": " +
+          mode +
+          " map did not fit its visible pins within the canvas.",
+      );
+    if (!spec.mobile && metrics.legendFontSize < 11)
+      fail(
+        spec.name +
+          ": wide map legend is not using the readable wide-view scale.",
+      );
+    mapFitAudit.push({ mode, ...metrics });
+    await page.screenshot({
+      path: resolve(outputDir, spec.name + "-map-" + mode + "-fit.png"),
+      fullPage: true,
+      animations: "disabled",
+    });
+  }
+  if (!spec.mobile) {
+    await activate(page.locator('[data-map-mode="geography"]'));
+    const indexSummary = page.locator(
+      "#artifact-content .map-place-index > summary",
+    );
+    await indexSummary.waitFor({ state: "visible", timeout: 10000 });
+    await activate(indexSummary);
+    const indexMetrics = await page.evaluate(() => {
+      const summary = document.querySelector(
+        "#artifact-content .map-place-index > summary",
+      );
+      const first = document.querySelector(
+        "#artifact-content .map-place-index .map-place-list button",
+      );
+      return {
+        summaryFontSize: parseFloat(getComputedStyle(summary).fontSize),
+        itemFontSize: first ? parseFloat(getComputedStyle(first).fontSize) : 0,
+        itemHeight: first ? first.getBoundingClientRect().height : 0,
+      };
+    });
+    if (
+      indexMetrics.summaryFontSize < 12 ||
+      indexMetrics.itemFontSize < 11 ||
+      indexMetrics.itemHeight < 40
+    )
+      fail(
+        spec.name + ": wide Place Index remains too small to read or select.",
+      );
+  }
+  await activate(page.locator("#artifact-close"));
+  mapFitAudit.push({ placeIndexWide: !spec.mobile });
 
   // Aokigahara standalone page: real image, section navigation and internal links.
   await page.goto(new URL("/projects/aokigahara/", baseUrl).toString(), {
@@ -1060,14 +2222,26 @@ async function runViewport(browser, spec) {
     cabinetAxe,
     keyboardFocus,
     artifactWidthAudit,
+    wideRelationAudit,
+    mapFitAudit,
     chronologyAudit,
     forecourt,
     forecourtMetrics,
     forecourtAxe,
+    arrowHotspotNavigation,
     reducedMotion,
     actionBankTargets,
     actionBankKeyboard,
     forecourtActionCoverage,
+    memoryWeaveActionCoverage,
+    memoryWeaveMetrics,
+    memoryWeaveAxe,
+    memoryWeaveNotebookMetrics,
+    memoryWeaveNotebookAxe,
+    memoryWeaveNotebookDialogAxe,
+    memoryWeaveHomeBank,
+    memoryWeaveReentry,
+    memoryWeaveNotebookAfterReload,
     returnChannelActionCoverage,
     inactiveActionBank,
     pocketAxe,

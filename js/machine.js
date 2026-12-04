@@ -59,6 +59,7 @@
   function announce(message) {
     if (announcer) announcer.textContent = String(message || "");
   }
+
   const ARTIFACT_WIDTH_MODE_KEY = "jihanki.artifact-width-mode.v1";
   const desktopArtifactMedia = window.matchMedia("(min-width: 761px)");
 
@@ -76,6 +77,11 @@
   function applyArtifactWideMode(announceChange = false) {
     const wide = artifactWidePreference && desktopArtifactMedia.matches;
     artifactWindow?.classList.toggle("artifact-window--wide", wide);
+    // Refit an open memory map after the window changes width so its content
+    // remains centred and uses the available reading surface.
+    artifactContent
+      .querySelector(".map-canvas")
+      ?.__jihankiMapController?.fit?.();
     if (artifactWidthToggle) {
       artifactWidthToggle.setAttribute("aria-pressed", String(wide));
       artifactWidthToggle.textContent = wide ? "STANDARD WIDTH" : "WIDE VIEW";
@@ -519,11 +525,18 @@
       "</h1></div>" +
       content +
       "</div>";
+    if (typeof artifactWindow !== "undefined" && artifactWindow)
+      artifactWindow.scrollTop = 0;
+    if (artifactContent) artifactContent.scrollTop = 0;
     artifactContent.querySelectorAll("img").forEach(bindImageFallback);
     artifact.classList.add("open");
     artifact.setAttribute("aria-hidden", "false");
     artifact.setAttribute("aria-labelledby", "artifact-dialog-title");
-    artifactClose?.focus();
+    try {
+      artifactClose?.focus({ preventScroll: true });
+    } catch (_) {
+      artifactClose?.focus();
+    }
     announce(title + " opened.");
   }
 
@@ -806,8 +819,13 @@
       applyTransition("CLOSE_OVERLAY");
     }
     window.JIHANKI_AUDIO.setState(restoreGameAudioState || audioStateForView());
-    if (wasOpen && lastFocusedElement && lastFocusedElement.isConnected)
-      lastFocusedElement.focus();
+    if (wasOpen && lastFocusedElement && lastFocusedElement.isConnected) {
+      try {
+        lastFocusedElement.focus({ preventScroll: true });
+      } catch (_) {
+        lastFocusedElement.focus();
+      }
+    }
     lastFocusedElement = null;
     if (wasOpen) announce("Closed record. Returned to " + currentView + ".");
     if (closedGameDialogId) {
@@ -1176,10 +1194,17 @@
       renderRelations(item) +
       '<div class="artifact-feedback" role="status" aria-live="polite"></div>' +
       '<div class="artifact-actions"></div>';
+    if (typeof artifactWindow !== "undefined" && artifactWindow)
+      artifactWindow.scrollTop = 0;
+    if (artifactContent) artifactContent.scrollTop = 0;
     artifact.classList.add("open");
     artifact.setAttribute("aria-hidden", "false");
     updateArtifactActions();
-    artifactClose?.focus();
+    try {
+      artifactClose?.focus({ preventScroll: true });
+    } catch (_) {
+      artifactClose?.focus();
+    }
     announce(
       "Opened record: " +
         (item.title || "Untitled") +

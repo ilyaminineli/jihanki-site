@@ -57,6 +57,43 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.game-dialog-panel .crt-game-notebook-sources {
+  display: grid;
+  gap: 7px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--jhk-color-gray-255-a-1800);
+}
+.game-dialog-panel .crt-game-notebook-sources-label {
+  color: var(--jhk-color-gray-170);
+  font: 10px/1.4 var(--jhk-font-mono);
+  letter-spacing: 0.08em;
+}
+.game-dialog-panel .crt-game-notebook-source-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.game-dialog-panel .crt-game-notebook-source {
+  min-width: 0;
+  min-height: 34px;
+  margin: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--jhk-color-gray-255-a-2800);
+  background: var(--jhk-color-gray-0-a-5200);
+  color: var(--jhk-color-gray-221);
+  font: 11px/1.4 var(--jhk-font-mono);
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.game-dialog-panel .crt-game-notebook-source:hover {
+  background: var(--jhk-color-gray-25);
+}
+.game-dialog-panel .crt-game-notebook-source:focus-visible {
+  outline: 2px solid var(--jhk-color-gray-255-a-7200);
+  outline-offset: 3px;
+}
 .game-dialog-panel .crt-game-data-actions {
   display: grid;
   gap: 8px;

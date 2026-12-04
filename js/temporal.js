@@ -66,21 +66,33 @@
         ? { year, month, day: 0, precision: "month", raw }
         : null;
     }
-    match = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    match = raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/);
     if (!match) return null;
     const year = Number(match[1]),
       month = Number(match[2]),
-      day = Number(match[3]);
+      day = Number(match[3]),
+      hour = match[4] === undefined ? null : Number(match[4]),
+      minute = match[5] === undefined ? null : Number(match[5]);
     const check = new Date(0);
     check.setUTCHours(0, 0, 0, 0);
     check.setUTCFullYear(year, month - 1, day);
     if (
       check.getUTCFullYear() !== year ||
       check.getUTCMonth() !== month - 1 ||
-      check.getUTCDate() !== day
+      check.getUTCDate() !== day ||
+      (hour !== null && (hour < 0 || hour > 23)) ||
+      (minute !== null && (minute < 0 || minute > 59))
     )
       return null;
-    return { year, month, day, precision: "day", raw };
+    return {
+      year,
+      month,
+      day,
+      hour,
+      minute,
+      precision: hour === null ? "day" : "minute",
+      raw,
+    };
   }
 
   function dateLabel(parsed) {
@@ -91,12 +103,19 @@
     const date = new Date(0);
     date.setUTCHours(0, 0, 0, 0);
     date.setUTCFullYear(parsed.year, parsed.month - 1, parsed.day);
-    return new Intl.DateTimeFormat("en-GB", {
+    const label = new Intl.DateTimeFormat("en-GB", {
       day: "numeric",
       month: "short",
       year: "numeric",
       timeZone: "UTC",
     }).format(date);
+    return parsed.precision === "minute"
+      ? label +
+          ", " +
+          String(parsed.hour).padStart(2, "0") +
+          ":" +
+          String(parsed.minute).padStart(2, "0")
+      : label;
   }
 
   function catalogue() {
@@ -112,10 +131,16 @@
       const pa = parseDate(a.date),
         pb = parseDate(b.date);
       if (pa && pb) {
-        const ka = pa.year * 10000 + pa.month * 100 + pa.day;
-        const kb = pb.year * 10000 + pb.month * 100 + pb.day;
+        const dayDifference =
+          pb.year - pa.year || pb.month - pa.month || pb.day - pa.day;
+        const timeDifference =
+          pa.precision === "minute" && pb.precision === "minute"
+            ? pb.hour * 60 + pb.minute - (pa.hour * 60 + pa.minute)
+            : 0;
         return (
-          kb - ka || String(a.title || "").localeCompare(String(b.title || ""))
+          dayDifference ||
+          timeDifference ||
+          String(a.title || "").localeCompare(String(b.title || ""))
         );
       }
       if (pa) return -1;
@@ -171,12 +196,13 @@
       (counts, entry) => {
         const parsed = parseDate(entry.date);
         if (!parsed) counts.undated += 1;
+        else if (parsed.precision === "minute") counts.minute += 1;
         else if (parsed.precision === "day") counts.day += 1;
         else if (parsed.precision === "month") counts.month += 1;
         else counts.year += 1;
         return counts;
       },
-      { day: 0, month: 0, year: 0, undated: 0 },
+      { minute: 0, day: 0, month: 0, year: 0, undated: 0 },
     );
   }
 
@@ -204,6 +230,13 @@
         .sort(
           (a, b) =>
             b.parsed.day - a.parsed.day ||
+            Number(b.parsed.precision === "minute") -
+              Number(a.parsed.precision === "minute") ||
+            (a.parsed.precision === "minute" && b.parsed.precision === "minute"
+              ? b.parsed.hour * 60 +
+                b.parsed.minute -
+                (a.parsed.hour * 60 + a.parsed.minute)
+              : 0) ||
             String(a.item.title || "").localeCompare(
               String(b.item.title || ""),
             ),
@@ -307,8 +340,10 @@
       '<section class="temporal-now"><span class="temporal-section-label">ARCHIVE YEARS</span><strong>' +
       escapeHtml(yearSpan) +
       "</strong><p>" +
+      counts.minute +
+      " timestamped / " +
       counts.day +
-      " day-level dates / " +
+      " day-level / " +
       counts.month +
       " month-level dates</p></section>" +
       '<div class="temporal-locality"><span>CATALOGUE</span><strong>' +
@@ -320,6 +355,8 @@
       " undated</small></div></div>" +
       '<p class="temporal-purpose">Dated records are grouped newest to oldest where the recorded precision allows. Year-only records are kept in a separate group because their order within that year is not documented. Records without a usable date remain separate.</p>' +
       '<div class="temporal-summary"><span>' +
+      counts.minute +
+      " timestamped</span><span>" +
       counts.day +
       " day-level</span><span>" +
       counts.month +

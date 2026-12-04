@@ -562,8 +562,8 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
   "photo-206": [
     {
       id: "photo-251",
-      kind: "same-tunnel-visit",
-      label: "UNO-MISAKI / SAME 25 JULY VISIT",
+      kind: "same-tunnel-location-different-date",
+      label: "UNO-MISAKI / 25 JULY INTERIOR; 3 AUGUST PORTAL",
     },
     {
       id: "tunnel",
@@ -574,8 +574,8 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
   "photo-251": [
     {
       id: "photo-206",
-      kind: "same-tunnel-visit",
-      label: "UNO-MISAKI / INTERIOR VIEW",
+      kind: "same-tunnel-location-different-date",
+      label: "UNO-MISAKI / INTERIOR CAPTURED 25 JULY",
     },
     {
       id: "tunnel",
@@ -768,40 +768,32 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       label: "KYOTO VISIT / AUGUST 2026",
     },
   ],
+  "daily-2026-08-02": [
+    {
+      id: "photo-179",
+      kind: "dated-photo-context",
+      label: "LAKE SAIKO / 2 AUGUST 2026 · 16:38",
+    },
+  ],
   "photo-179": [
     {
-      id: "photo-180",
-      kind: "same-event-photo-sequence",
-      label: "SAME FESTIVAL / SECOND FRAME",
-    },
-    {
-      id: "event-2026-08-15-nagahama-furusato-festival",
-      kind: "event-documentation",
-      label: "NAGAHAMA FURUSATO FESTIVAL",
+      id: "daily-2026-08-02",
+      kind: "dated-photo-context",
+      label: "2 AUGUST 2026 / LAKE SAIKO",
     },
   ],
   "photo-180": [
     {
-      id: "photo-179",
-      kind: "same-event-photo-sequence",
-      label: "SAME FESTIVAL / FIRST FRAME",
-    },
-    {
       id: "event-2026-08-15-nagahama-furusato-festival",
       kind: "event-documentation",
-      label: "NAGAHAMA FURUSATO FESTIVAL",
+      label: "NAGAHAMA FURUSATO FESTIVAL / 15 AUGUST",
     },
   ],
   "event-2026-08-15-nagahama-furusato-festival": [
     {
-      id: "photo-179",
-      kind: "event-photograph",
-      label: "FIREWORKS / FIRST EVENT FRAME",
-    },
-    {
       id: "photo-180",
       kind: "event-photograph",
-      label: "FIREWORKS / SECOND EVENT FRAME",
+      label: "FIREWORKS / 15 AUGUST EVENT FRAME",
     },
     {
       id: "nagahama-vox-song_1",
@@ -1814,11 +1806,45 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       label: "KAWAGUCHIKO / ROPEWAY AREA",
     },
   ],
+  "daily-2026-07-31": [
+    {
+      id: "photo-229",
+      kind: "birthday-eve-documentation",
+      label: "EVE OF GAKUPO BIRTHDAY / SHARED REFRIGERATOR",
+    },
+    {
+      id: "photo-233",
+      kind: "first-person-account-photograph",
+      label: "TAKISMANA / BIRTHDAY FOOD PREPARATION",
+    },
+    {
+      id: "daily-2026-07-25",
+      kind: "later-return-to-place",
+      label: "UNO-MISAKI TUNNEL / RETURN VISIT AFTER THE BIRTHDAY",
+    },
+  ],
   "photo-229": [
+    {
+      id: "daily-2026-07-31",
+      kind: "birthday-eve-documentation",
+      label: "31 JULY / GAKUPO BIRTHDAY ACCOUNT",
+    },
     {
       id: "photo-233",
       kind: "same-birthday-preparation",
       label: "GAKUPO BIRTHDAY / FOOD PREPARATION",
+    },
+  ],
+  "photo-233": [
+    {
+      id: "daily-2026-07-31",
+      kind: "first-person-account-photograph",
+      label: "31 JULY / TAKISMANA'S BIRTHDAY RECOLLECTION",
+    },
+    {
+      id: "photo-229",
+      kind: "same-birthday-preparation",
+      label: "EVE OF GAKUPO BIRTHDAY / REFRIGERATOR",
     },
   ],
   "photo-54": [

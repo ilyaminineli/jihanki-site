@@ -960,7 +960,7 @@
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/addition_1/addition_1 (6).jpg",
+              "src": "media/photo/photos_from_japan/addition_1/18.8.26.09.18.jpg",
               "alt": "The old shop counter inside Kadoya Shoten",
               "caption": "The old shop counter · photo-29"
             }
@@ -1540,7 +1540,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The travel chapters are source-derived recollections, not independent historical verification. A suggested theme remains a possible theme; an encounter left unidentified remains unidentified; an approximate date or location is not made more precise without evidence."
+              "text": "These chapters follow the travellers’ notes. Dates and places remain approximate where the notes do not give a precise answer."
             }
           ]
         },
@@ -2984,7 +2984,7 @@
             },
             {
               "type": "paragraph",
-              "text": "This became a turning point: the name became attached to something important within the expedition's ritual life."
+              "text": "The name became part of the rituals we developed during the trip."
             }
           ]
         },
@@ -3015,7 +3015,7 @@
             {
               "type": "heading",
               "level": 3,
-              "text": "Recurring motifs reinforced"
+              "text": "Motifs in the photographs"
             },
             {
               "type": "list",
@@ -3474,8 +3474,18 @@
       "status": "source-derived",
       "languages": ["en"],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-31"],
-      "tags": ["Japan", "Gakupo", "birthday", "digital presence"],
+      "recordIds": ["daily-2026-07-31", "photo-229", "photo-233"],
+      "tags": [
+        "Japan",
+        "Gakupo",
+        "birthday",
+        "digital presence",
+        "Takismana",
+        "first-person recollection",
+        "SAIKONEON",
+        "Lake Saiko",
+        "Uno-Misaki Tunnel"
+      ],
       "sections": [
         {
           "id": "gakupo-birthday-celebration",
@@ -3483,24 +3493,90 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "A small, personal ritual during the expedition."
+              "text": "A first-person recollection by Takismana (Julia) of the celebration at Lake Saiko on 31 July 2026. The preparations began the previous evening at SAIKONEON."
             },
             {
               "type": "paragraph",
-              "text": "Celebrating Gakupo's birthday reconnected us with the digital world that had accompanied us from the beginning of the journey."
+              "text": "The birthday was a small but unusually meaningful celebration: a digital character who had accompanied the expedition became the focus of a real meal, shared preparations, candles, sparklers and a short greeting video."
             },
             {
               "type": "heading",
               "level": 3,
-              "text": "Project motif"
+              "text": "Preparing the day before"
             },
             {
               "type": "paragraph",
-              "text": "**Digital presence crossing into physical travel.**"
+              "text": "After a full day, Takismana found a supermarket on Google Maps that was open until around 10 p.m. She remembered seeing aubergines during an earlier shopping trip with Koba-san. The group had difficulty finding the store and working out how to enter from its car park, but found what they needed once inside."
             },
             {
               "type": "paragraph",
-              "text": "This continues the recurring relationship between digital characters, physical objects, rituals and the landscape."
+              "text": "Takismana chose aubergines, mushrooms and cheese, and noticed green onions that she associated with Hatsune Miku. While she was choosing a cake or pastries, Eli returned with candles, sparklers and a baguette. His explanation was simple: “It's a celebration, after all.” The groceries were put in the refrigerator for the next day."
+            },
+            {
+              "type": "paragraph",
+              "text": "The refrigerator photograph from the eve of the birthday is catalogued as **photo-229**. Takismana's recollection of the leek as a Miku reference and the bread as associated with Teto remains her personal interpretation of the objects."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "The birthday meal"
+            },
+            {
+              "type": "paragraph",
+              "text": "The next morning, an American friend of Eli's remembered Takismana's affection for Gackpo and sent birthday congratulations. She could not remember whether the greeting came through Eli or was posted directly in her channel; she thought the latter was more likely."
+            },
+            {
+              "type": "paragraph",
+              "text": "The group used the kitchen at their accommodation for the only time during the trip. Takismana sliced the aubergines, added mushrooms and cheese, while Eli chopped the onions and baguette. They arranged the food on plates and carried it, together with candles, drinks and pastries, to a small cabin on the lawn behind their main cabin."
+            },
+            {
+              "type": "paragraph",
+              "text": "The existing **photo-233** records Takismana preparing aubergines and mushrooms in the small SAIKONEON kitchen at 15:19 on 31 July. It is now connected to this expanded account rather than serving only as a placeholder for a future story."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Sparklers, the deer and the tunnel"
+            },
+            {
+              "type": "paragraph",
+              "text": "After dinner, they lit sparklers on the lawn. A loud, drawn-out call startled them; Takismana first wondered whether deer had come down from the mountains. They soon realised that the sound really was a deer calling. Seeing the animal more clearly helped them relax. She remembered this as the first evening they heard a deer call."
+            },
+            {
+              "type": "paragraph",
+              "text": "After the sparklers, they drove around the lakes and stopped at Unomisaki Tunnel to film. The transcript uses the phonetic form “Unomisaki”; the expedition archive already identifies the location as **Uno-Misaki Tunnel (宇の岬トンネル)** in the 25 July chapter. This birthday-night stop is therefore treated as a return visit to the existing location, not a new tunnel."
+            },
+            {
+              "type": "paragraph",
+              "text": "At the end of the day, Takismana edited a short birthday greeting video for Gackpo, ending with “Viva Samurai!”."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Why this memory belongs in the archive"
+            },
+            {
+              "type": "paragraph",
+              "text": "The celebration brings together the expedition's everyday domestic life, Takismana's personal relationship with Gackpo, shared creative references, the surrounding wildlife and the recurring practice of recording places through photographs and video. It is a concrete instance of a digital character's birthday becoming a shared physical event during the journey."
+            }
+          ]
+        },
+        {
+          "id": "source-and-editorial-context",
+          "title": "Source and editorial context",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "This chapter is based on Transcript 133, a first-person account by Takismana (Julia). It is not a reconstruction from photographs alone."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "The exact channel or route used for the American friend's birthday greeting remains uncertain in the source.",
+                "The tunnel spelling in the transcript is normalized to the existing Uno-Misaki Tunnel archive identity; “Unomisaki” is retained as the transcript's phonetic variant.",
+                "The character background and eggplant fan association appear in the transcript's accompanying notes and are contextual material, not events witnessed during the birthday."
+              ]
             }
           ]
         }
@@ -3508,9 +3584,9 @@
       "sourceProvenance": [
         {
           "format": "markdown",
-          "gitBlobSha": "02747f57f356f57bfbe96979b76bf5c38a75e533",
-          "role": "date-specific source-derived travel chapter",
-          "migrationStatus": "migrated-to-json; source-file-removed",
+          "path": "documents/notes/transcripts/transcript-133-camui-gackpo-birthday.md",
+          "role": "full first-person event account; Transcript 133",
+          "migrationStatus": "source-retained-in-notes; narrative-integrated-into-canonical-json",
           "runtimeDependency": false
         }
       ]
@@ -3579,7 +3655,7 @@
       "status": "source-derived",
       "languages": ["en"],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-08-02", "eli-texture-aoki-rain"],
+      "recordIds": ["daily-2026-08-02", "eli-texture-aoki-rain", "photo-179"],
       "tags": ["Japan", "Hanabi", "fireworks", "ritual"],
       "sections": [
         {
@@ -3611,8 +3687,14 @@
               ]
             },
             {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/addition_4/2.8.26.16.38.jpg",
+              "alt": "A bright light and its reflection above a lakeshore, with tents and parked cars in the foreground",
+              "caption": "2 August 2026 · 16:38 · photo-179"
+            },
+            {
               "type": "paragraph",
-              "text": "**Archive distinction:** This is the separate, unnamed fireworks night recorded on 2 August. The Nagahama Furusato Festival is a different event, recorded on 15 August and documented in its own photo-identification record."
+              "text": "**Archive distinction:** This chapter now links photo-179, whose renamed source filename records 2 August 2026 at 16:38. The image is retained as date-context material, without assigning it to a specific fireworks display. The Nagahama Furusato Festival is a separate event on 15 August and is documented independently."
             }
           ]
         }
@@ -3685,7 +3767,7 @@
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/taki_photos (46).png",
+              "src": "media/photo/photos_from_japan/3.8.26.11.21-2.png",
               "alt": "Outdoor aircraft display at the Kawaguchiko Motor and Aviation Museum",
               "caption": "Outdoor aircraft display · photo-126"
             },
@@ -3763,7 +3845,7 @@
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/taki_photos (47).png",
+              "src": "media/photo/photos_from_japan/3.8.26.12.19-2.png",
               "alt": "Earlier ridge and lookout photograph of the Satyam 1 site",
               "caption": "Satyam 1 — earlier ridge / lookout · photo-127"
             },
@@ -4060,7 +4142,7 @@
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/taki_photos (63).png",
+              "src": "media/photo/photos_from_japan/11.8.26.13.41-2.png",
               "alt": "Interior photograph of 万物創造房 (Banbutsu Sōzō-bō), the Kyoto shop",
               "caption": "万物創造房 — Kyoto shop interior · photo-22"
             }
@@ -4144,7 +4226,7 @@
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/addition_3/addition_3 (32).jpg",
+              "src": "media/photo/photos_from_japan/addition_3/12.8.26.18.04-2.jpg",
               "alt": "Ueno Castle illuminated at night, with its keep and stone rampart",
               "caption": "Ueno Castle — illuminated keep · photo-172"
             },
@@ -4635,7 +4717,6 @@
       "projectId": "japan-expedition",
       "recordIds": [
         "event-2026-08-15-nagahama-furusato-festival",
-        "photo-179",
         "photo-180",
         "nagahama-vox-song_1",
         "nagahama-vox-song_2",
@@ -4653,7 +4734,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Fireworks opened above the lake that evening. Two photographs remain: different moments from the same festival, taken in Nagahama."
+              "text": "Fireworks opened above the lake that evening. One photograph remains as event evidence: photo-180, a frame from the Nagahama celebration."
             }
           ]
         }
@@ -4922,23 +5003,23 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The two photographs show different moments from the Nagahama Furusato Festival on 15 August 2026. Their individual archive records carry the Nagahama locality and event date."
+              "text": "photo-180 is the supported photograph for the Nagahama Furusato Festival on 15 August 2026. Its archive record carries the event date and Nagahama locality. The other reviewed image, photo-179, has a source filename timestamp of 2 August 2026 at 16:38 and is excluded from this event grouping."
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/addition_4/addition_4 (7).jpg",
-              "alt": "Fireworks over Lake Kawaguchi at the Nagahama Furusato Festival",
-              "caption": "Nagahama Furusato Festival · 15 August 2026 · first frame · photo-179"
+              "src": "media/photo/photos_from_japan/addition_4/2.8.26.16.38.jpg",
+              "alt": "A bright light and its reflection above a lakeshore, with tents and parked cars in the foreground",
+              "caption": "Timestamped source: 2 August 2026 · 16:38 · photo-179 · excluded from the 15 August event"
             },
             {
               "type": "image",
               "src": "media/photo/photos_from_japan/addition_4/addition_4 (8).jpg",
-              "alt": "Second fireworks frame from the Nagahama Furusato Festival",
-              "caption": "Nagahama Furusato Festival · 15 August 2026 · second frame · photo-180"
+              "alt": "Fireworks over the lake during the Nagahama Furusato Festival",
+              "caption": "Nagahama Furusato Festival · 15 August 2026 · event photograph · photo-180"
             },
             {
               "type": "paragraph",
-              "text": "The event document `event-2026-08-15-nagahama-furusato-festival` is connected to both photographs through the structured record graph. The separate 2 August Hanabi memory is not conflated with this named event."
+              "text": "The event document `event-2026-08-15-nagahama-furusato-festival` is connected to photo-180 and the three event voice recordings through the structured record graph. The separate 2 August material is not conflated with this named event."
             },
             {
               "type": "paragraph",
@@ -4966,8 +5047,8 @@
       "claims": [
         {
           "id": "nagahama-photo-event-identification",
-          "statement": "photo-179 and photo-180 show different moments from the Nagahama Furusato Festival on 15 August 2026; no more precise camera position is assigned.",
-          "recordIds": ["photo-179", "photo-180"],
+          "statement": "photo-180 documents the Nagahama Furusato Festival on 15 August 2026; photo-179 is a separate image timestamped 2 August 2026.",
+          "recordIds": ["photo-180"],
           "citationIds": [
             "fujikawaguchiko-nagahama-festival",
             "walkerplus-nagahama-festival"
@@ -5194,8 +5275,8 @@
                 "photo-169 — McDonald’s 139 Fujiyoshida [revise]: Our favourite McDonald’s 139 Fujiyoshida, with a view of Mount Fuji. It is impossible to forget: a rare occasion when you sit in McDonald’s and look at Fuji.",
                 "photo-170 — Gokodai — foggy viewpoint [revise]: Yes, this is the same Gokodai lookout. We walked for a long time to reach the viewpoint in the heat. At the top, a strong wind was blowing and clouds were passing through the lookout. They were clouds, not fog. I became cold and found a small sheltered spot between the rocks where the wind did not reach. After resting there for a while, I began photographing everything happening around me. Context: Clouds, not fog. This is photo-170, potentially the same outing as photo-171; preserve the distinction.",
                 "photo-171 — Gokodai — benches above the clouds [contextualise]: The same recollection applies: the strong wind and clouds passing across the Gokodai lookout, with a sheltered place between the rocks where Julia rested. The visible atmospheric condition was cloud, not fog. Context: Shared event context; don't assert that the exact frame is identical to photo-170.",
-                "photo-179 — Nagahama Furusato Festival — fireworks over Lake Kawaguchi [revise]: I think there is a mistake here: the photograph shows fireworks over Lake Saiko. That is where we had a descent to the water where people put up tents and could even drive down to the shore. We went to several fireworks festivals, but this one was at our lake. Context: Important conflict with current record that places photo-179 at Nagahama on Lake Kawaguchi. Check the actual image and event grouping; Julia may be referring to another fireworks image. Do not change photo-179 eventId until verified.",
-                "photo-180 — Nagahama Furusato Festival — second fireworks frame [review]: Julia did not separately discuss this frame in the source note beyond the broader statement that several fireworks photographs were displayed and appeared to load after the initial failure. Context: No independent attribution or location correction for photo-180.",
+                "photo-179 — Lake Saiko lakeshore image [date and grouping verified]: The renamed source file records 2 August 2026 at 16:38. The image shows a bright light reflected on the water, with tents and parked cars at the shore. It is not the 15 August Nagahama Furusato Festival photograph; retain it as separate date-context material, without asserting a specific fireworks event.",
+                "photo-180 — Nagahama Furusato Festival — event photograph [verified date and grouping]: Retain this photograph as the 15 August 2026 event image. It is not a second frame in a sequence with photo-179, whose source filename records 2 August 2026.",
                 "photo-181 — Niikura Tunnel — hydrant cabinet and R-7 emergency telephone [revise]: An amazing place: a 2.48-kilometre tunnel through the mountain, with a path for pedestrians and cyclists. It is pleasant to walk or ride through, although the feeling is quite liminal. The first time, I was glad I was not alone; I would definitely have been frightened by myself. Together it was great. Later we rode through the tunnel several more times, were no longer afraid, and the route felt like a little adventure. Context: Correct total tunnel length from the remembered 2 km to 2.48 km. The recollection refers to the tunnel generally, not specifically the emergency cabinet frame.",
                 "photo-182 — Niikura Tunnel — R-7 emergency SOS telephone [contextualise]: The same Niikura Tunnel recollection applies: a 2.48-kilometre passage through the mountain with a pedestrian and cycling path, initially frightening but later familiar and enjoyable. Context: Shared tunnel context.",
                 "photo-187 — Lake Kawaguchi from the Mt. Fuji Panoramic Ropeway [contextualise]: This is the view from the ropeway above Lake Kawaguchiko, just as it is approaching the terminal station. You can see Lake Kawaguchiko and, I think, Lake Saiko in the background. Context: Use only if image corresponds to the described viewpoint; likely photo-134 rather than this ropeway photo group. Verify source-image mapping.",
@@ -5248,7 +5329,7 @@
                 "“The road back through the back street” — photo-19 is an existing Taki record; Julia identifies it as Kyoto.",
                 "“Osaka Castle and sightseeing boat” / “Osaka Castle stone ramparts and moat” — corrected from Julia's direct review: photo-196 is the view from the opposite bank without a boat; photo-197 is the frame with the boat beside the stone ramparts. The catalogue titles and descriptions have been corrected; the photo-197 waterway is not called a moat.",
                 "photo-222 — Bridge and mountain view belongs outside the 27 July first-summit group. The image shows a road bridge and mountain; Julia associates it with another journey, possibly toward Kyoto.",
-                "“Nagahama Furusato Festival Fireworks over Lake Kawaguchi” — current photo-179 is named exactly this, but Julia says the referenced fireworks image is Lake Saiko. This may be a wrong image correspondence; do not retag the existing event until comparing files.",
+                "“Nagahama Furusato Festival” — photo-179 was incorrectly grouped with the 15 August event. Its renamed filename dates it to 2 August 2026 at 16:38; photo-180 remains the 15 August event photograph.",
                 "“Shinjuku bus terminal” — the arrival transfer recollection may enrich photo-79, but verify the precise intended image.",
                 "“A ship beside the rope fence shore”, the boat images near Osaka Castle, and other image/title pairs — use visible content and file identity rather than order in the PDF."
               ]
@@ -5506,12 +5587,12 @@
                 "Mount Fuji behind a stone lantern — matched to photo-86 and linked to the same-village bell / rock-garden memory in photo-12; the village name and photographer remain uncertain.",
                 "Tunnel midpoint / 2.48 km Niikura frame — the exact midpoint photograph has not been isolated. photo-181/photo-182 show tunnel infrastructure; do not claim either is the exact midpoint.",
                 "Beach beginning with M — possible relation to the Odawara / Miyukihama outing, but the beach itself remains unidentified pending confirmation.",
-                "Unamisaki Tunnel — matched to photo-251 (portal with 宇の岬トンネル sign) and photo-206 (yellow-lit interior), both already linked to the 25 July Uno-Misaki Tunnel record. This is not Niikura Tunnel.",
+                "Unamisaki Tunnel — photo-206 shows the yellow-lit interior during the 25 July encounter; photo-251 shows the portal sign in a later capture timestamped 3 August 2026 at 20:15. They document the same tunnel at different times, not one photo sequence from 25 July. This is not Niikura Tunnel.",
                 "Kira Kira Star Night — matched to photo-213, the TV screen displaying the game. The old console is visible with the television.",
                 "Lake Saiko Running Route — Julia's recollection is a routine, not a specific photo. Do not assign a photograph unless one actually documents her running route.",
                 "photo-222 — Bridge and mountain view is separate from the Lake Saiko first-summit outing. Julia suggests another journey, perhaps toward Kyoto; the exact locality is not named.",
                 "Gakupo birthday — photo-233 is the food-preparation frame, and the fuller account will be supplied later by Julia.",
-                "Nagahama festival vs Lake Saiko fireworks — conflicting recollections remain unresolved. Keep the current Nagahama event assignment until the exact fireworks image is compared."
+                "Nagahama festival vs Lake Saiko material — the date conflict is resolved: photo-179 is timestamped 2 August 2026 and is separate lakeshore material; photo-180 remains the 15 August Nagahama event photograph."
               ]
             }
           ]
@@ -5527,7 +5608,7 @@
             {
               "type": "list",
               "items": [
-                "Unamisaki / Uno-Misaki Tunnel: photo-251 shows the portal sign 宇の岬トンネル; photo-206 shows the yellow-lit interior. The 25 July chapter independently names Uno-Misaki Tunnel (宇の岬トンネル) on the Lake Shōji night drive. Julia's spoken “Unamisaki” label maps to this existing pair and is not a separate tunnel from Uno-Misaki. Niikura Tunnel remains distinct.",
+                "Unamisaki / Uno-Misaki Tunnel: photo-206 shows the yellow-lit interior during the 25 July 2026 encounter; photo-251 shows the portal sign 宇の岬トンネル in a later capture timestamped 3 August 2026 at 20:15. The 25 July chapter establishes the tunnel's identity, but the two photographs were not taken on the same date. Julia's spoken “Unamisaki” label maps to this existing tunnel, not a separate place. Niikura Tunnel remains distinct.",
                 "SAIKONEON room: photo-61 is the large room Julia called “Traditional-style room”; photo-62 is a smaller sleeping-room view with matching timber roof structure from the same accommodation sequence. The tatami room with the game console is a different image and was not reassigned.",
                 "Dragon Tower raincoat: photo-75 is the yellow-raincoat figure walking along a wet shore-side path. Julia places it in the Fuji City / Dragon Tower outing. The tower itself is not visible in this frame.",
                 "Airport hotel: photo-42 is the long hotel corridor Julia described; photo-43 is a vending machine from the adjacent hotel-photo sequence. The hotel and airport are still unnamed.",

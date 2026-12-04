@@ -35,11 +35,9 @@
   function message(item) {
     const s = status(item);
     if (s === "restocking")
-      return (
-        item.stock?.note || "RESTOCKING IN PROGRESS. PLEASE CHECK BACK LATER."
-      );
+      return item.stock?.note || "RESTOCKING IN PROGRESS. CHECK BACK LATER.";
     if (s === "sold-out")
-      return item.stock?.note || "OUT OF STOCK. PLEASE TRY AGAIN LATER.";
+      return item.stock?.note || "OUT OF STOCK. TRY AGAIN LATER.";
     if (s === "archived" || s === "withdrawn")
       return "NOT AVAILABLE FOR DISPENSING.";
     return "IN STOCK.";

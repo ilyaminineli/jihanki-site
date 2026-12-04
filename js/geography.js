@@ -154,7 +154,7 @@
     ],
     "photo-175": ["Senbon Kitaoji", "Kyoto"],
     "photo-176": ["Tokyo"],
-    "photo-179": ["Nagahama"],
+    "photo-179": ["Lake Saiko", "Yamanashi"],
     "photo-180": ["Nagahama"],
     "nagahama-vox-song_1": ["Nagahama"],
     "nagahama-vox-song_2": ["Nagahama"],

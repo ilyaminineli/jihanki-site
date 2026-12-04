@@ -851,6 +851,15 @@
       '>Trails</button><button type="button" data-map-mode="pins" ' +
       (selected === "pins" ? 'aria-pressed="true"' : "") +
       ">Pins</button></div></div>" +
+      '<p class="map-mode-description">' +
+      (selected === "memory"
+        ? "Memory shows geographic relationships between remembered places. It is an overlay of connections, not a second place directory."
+        : selected === "trails"
+          ? "Trails are documented journeys: follow the recorded order of stops. A line is shown only where the journey sequence is sufficiently supported; it is not a GPS track."
+          : selected === "pins"
+            ? "Pins preserve source map links whose exact place names may be unknown."
+            : "Places is the geographic index: browse where archive records are located. Connections belong to Memory; journey sequences belong to Trails.") +
+      "</p>" +
       (selected === "pins"
         ? '<div class="map-pin-references">' + pinsMarkup() + "</div>"
         : '<div class="map-legend">' +
@@ -944,17 +953,10 @@
         bottom: Math.max(...boxes.map((box) => box.bottom)),
       };
     };
-    // Country-level views fit the complete prefecture SVG. Trail view instead
-    // frames only its stops, so a short regional sequence remains readable.
-    const viewBounds = () =>
-      canvas.classList.contains("map-trails-mode")
-        ? contentBounds()
-        : {
-            left: 0,
-            top: 0,
-            right: layer.offsetWidth,
-            bottom: layer.offsetHeight,
-          };
+    // Fit the visible evidence in every mode. The unused margins of the
+    // country-sized map artboard should not dictate the initial zoom; Trails,
+    // Memory and Places all frame their own pins and labels.
+    const viewBounds = () => contentBounds();
     const clampPosition = (x, y, scale) => {
       const bounds = viewBounds();
       const width = bounds.right - bounds.left,
