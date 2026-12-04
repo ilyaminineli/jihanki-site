@@ -189,7 +189,7 @@ const ARCHIVE = {
       id: "photo-03",
       title: "Phone booth / vending machine",
       description:
-        "A public telephone booth and vending machine occupy the same dark roadside clearing. This is the canonical empty-booth view from the first-evening Lake Saiko sequence. Julia connects the illuminated phone, its machine-generated voice and the surrounding darkness with the feeling of a call to or from a parallel world. A separate linked frame, photo-54, records someone using the telephone; this record does not depict that moment.",
+        "A public telephone booth and vending machine occupy the same dark roadside clearing. This is the canonical empty-booth view from the first-evening Lake Saiko sequence. Julia connects the illuminated phone, its machine-generated voice and the surrounding darkness with the feeling of a call to or from a parallel world. A separate linked frame shows someone using the telephone; this record does not depict that moment.",
       date: "2026-08-05T20:54",
       type: "image",
       category: "photo",
@@ -876,7 +876,6 @@ const ARCHIVE = {
         "A person uses the green public telephone inside a glass booth beside the Yamanashi welcome-sign vending machine. This is a distinct moment at the same telephone-and-vending-machine stop seen in the related night frames, not the empty composition.",
       metadata: {
         locations: ["Lake Saiko", "Yamanashi"],
-        related: ["photo-03", "photo-03"],
       },
     },
     {
@@ -5590,8 +5589,6 @@ const ARCHIVE = {
           "photo-72",
           "photo-73",
           "photo-74",
-          "photo-38",
-          "photo-38",
           "photo-40",
           "photo-41",
         ],

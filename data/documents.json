@@ -6174,7 +6174,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Deduplication resolution: photo-39 was removed in favour of photo-38 (Haneda JAL); photo-56 was merged into photo-03 (Lake Saiko telephone booth); photo-138 into photo-76 (Kyoto banner street); and photo-243 into photo-99 (Akihabara arcade). The same-timestamp photo-95 and photo-31 entries were consolidated into photo-24 (Oishi Park lantern floating) and photo-09 (Katori Jingu torii) respectively. photo-59 (BOSS cans in a bag) and photo-107 (a single can in the landscape) remain distinct. The byte-identical unreferenced addition_2 (3).jpg copy was removed; photo-63 continues to reference addition_2 (3).jpg."
+              "text": "Deduplication resolution: photo-39 was removed in favour of photo-38 (Haneda JAL); photo-56 was merged into photo-03 (Lake Saiko telephone booth); photo-138 into photo-76 (Kyoto banner street); and photo-243 into photo-99 (Akihabara arcade). The same-timestamp photo-95 and photo-31 entries were consolidated into photo-24 (Oishi Park lantern floating) and photo-09 (Katori Jingu torii) respectively. photo-59 (BOSS cans in a bag) and photo-107 (a single can in the landscape) remain distinct. The byte-identical unreferenced copy of the landscaped-garden photograph was removed; the retained catalogue image remains associated with photo-63."
             },
             {
               "type": "paragraph",
