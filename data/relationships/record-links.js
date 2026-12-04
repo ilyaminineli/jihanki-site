@@ -1917,4 +1917,131 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       label: "AIRPORT HOTEL / CORRIDOR",
     },
   ],
+  "photo-23": [
+    {
+      id: "photo-22",
+      kind: "same-shop-and-exchange",
+      label: "BANBUTSU SŌZŌ-BŌ / SHOP AND PHYSICAL MUSIC EXCHANGE",
+    },
+    {
+      id: "daily-2026-08-road-trip",
+      kind: "documented-kyoto-visit",
+      label: "KYOTO / BANBUTSU SŌZŌ-BŌ",
+    },
+  ],
+  "photo-260": [
+    {
+      id: "photo-230",
+      kind: "same-museum-location",
+      label: "KAWAGUCHIKO MUSIC FOREST MUSEUM / DIFFERENT CAPTURE DATE",
+    },
+  ],
+  "photo-262": [
+    {
+      id: "photo-252",
+      kind: "same-museum-visit",
+      label: "KAWAGUCHIKO MOTOR AND AVIATION MUSEUM",
+    },
+    {
+      id: "daily-2026-08-03",
+      kind: "museum-visit-context",
+      label: "3 AUGUST / MUSEUM AND FIELD VISIT",
+    },
+  ],
+  "photo-264": [
+    {
+      id: "photo-134",
+      kind: "same-ropeway-viewpoint",
+      label: "MT. FUJI PANORAMIC ROPEWAY / UPPER TERMINAL",
+    },
+    {
+      id: "photo-16",
+      kind: "same-ropeway-visit",
+      label: "MT. FUJI PANORAMIC ROPEWAY / WIDE PANORAMA",
+    },
+    {
+      id: "photo-187",
+      kind: "same-ropeway-visit",
+      label: "MT. FUJI PANORAMIC ROPEWAY",
+    },
+    {
+      id: "photo-188",
+      kind: "same-ropeway-visit",
+      label: "MT. FUJI PANORAMIC ROPEWAY",
+    },
+  ],
+  "photo-265": [
+    {
+      id: "daily-2026-08-road-trip",
+      kind: "kyoto-stay-context",
+      label: "KYOTO / NIGHT WALK",
+    },
+  ],
+  "photo-266": [
+    {
+      id: "daily-2026-08-road-trip",
+      kind: "departure-context",
+      label: "LEAVING KYOTO / ROAD TRANSIT",
+    },
+  ],
+  "photo-267": [
+    {
+      id: "photo-167",
+      kind: "same-castle-location",
+      label: "IGA-UENO CASTLE / VERMILION BRIDGE APPROACH",
+    },
+    {
+      id: "photo-172",
+      kind: "same-castle-location",
+      label: "IGA-UENO CASTLE / ILLUMINATED KEEP",
+    },
+    {
+      id: "photo-268",
+      kind: "same-night-sequence",
+      label: "IGA-UENO CASTLE / 14 AUGUST",
+    },
+  ],
+  "photo-268": [
+    {
+      id: "photo-167",
+      kind: "same-castle-location",
+      label: "IGA-UENO CASTLE / VERMILION BRIDGE APPROACH",
+    },
+    {
+      id: "photo-172",
+      kind: "same-castle-location",
+      label: "IGA-UENO CASTLE / ILLUMINATED KEEP",
+    },
+    {
+      id: "photo-267",
+      kind: "same-night-sequence",
+      label: "IGA-UENO CASTLE / 14 AUGUST",
+    },
+  ],
+  "photo-269": [
+    {
+      id: "session-tongue-drums",
+      kind: "session-equipment-documentation",
+      label: "TAKISMANA / SESSION WITH TONGUE DRUMS",
+    },
+  ],
+  "session-tongue-drums": [
+    {
+      id: "photo-269",
+      kind: "recording-setup-photograph",
+      label: "TAKISMANA / SESSION EQUIPMENT",
+    },
+  ],
+  "photo-271": [
+    {
+      id: "photo-168",
+      kind: "same-return-drive-different-frame",
+      label: "MIYUKIHAMA TO KAWAGUCHIKO / RAINY ROAD",
+    },
+    {
+      id: "photo-92",
+      kind: "same-day-coastal-and-return-journey",
+      label: "MIYUKIHAMA / LIGHTHOUSE BEFORE THE RETURN DRIVE",
+    },
+  ],
 };

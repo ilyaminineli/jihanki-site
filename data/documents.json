@@ -1098,7 +1098,20 @@
         "eli-texture-aoki-rain",
         "eli-texture-aoki-wind",
         "eli-texture-long-cricket",
-        "eli-texture-aoki-cricket"
+        "eli-texture-aoki-cricket",
+        "photo-23",
+        "photo-260",
+        "photo-261",
+        "photo-262",
+        "photo-263",
+        "photo-264",
+        "photo-265",
+        "photo-266",
+        "photo-267",
+        "photo-268",
+        "photo-269",
+        "photo-270",
+        "photo-271"
       ],
       "tags": [
         "Japan",
@@ -1530,6 +1543,16 @@
             {
               "type": "paragraph",
               "text": "[archive development] A travel diary and the JIHANKI archive concept also took shape during the visit. The first vending-machine encounter and the machine-as-memory-interface idea are preserved in the existing JIHANKI origin record."
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/August/16/takismana_tongue_drum_session/16.8.26.12.10.jpg",
+              "alt": "Takismana's portable recording setup and steel tongue drum",
+              "caption": "Takismana's recording setup for Session with Tongue Drums · photo-269"
+            },
+            {
+              "type": "paragraph",
+              "text": "[recording session] photo-269 documents the portable recording equipment Takismana used for the existing Session with Tongue Drums audio work. The photograph is linked to that audio record; it does not create a separate session."
             }
           ]
         },
@@ -4101,7 +4124,8 @@
         "photo-256",
         "photo-257",
         "photo-258",
-        "photo-259"
+        "photo-259",
+        "photo-262"
       ],
       "tags": [
         "Japan",
@@ -4512,7 +4536,10 @@
         "photo-256",
         "photo-257",
         "photo-258",
-        "photo-259"
+        "photo-259",
+        "photo-23",
+        "photo-265",
+        "photo-266"
       ],
       "tags": [
         "Japan",
@@ -4569,7 +4596,7 @@
             },
             {
               "type": "image",
-              "src": "media/photo/photos_from_japan/August/11/11.8.26.13.41-2.png",
+              "src": "media/photo/photos_from_japan/August/11/banbutsu_sozo_bo_music_exchange/11.8.26.13.41-2.png",
               "alt": "Interior photograph of 万物創造房 (Banbutsu Sōzō-bō), the Kyoto shop",
               "caption": "万物創造房 — Kyoto shop interior · photo-22"
             }
@@ -4780,7 +4807,7 @@
             },
             {
               "type": "paragraph",
-              "text": "[visited · name as heard] The small shop called Banbutsu in the spoken account is 万物創造房 (Banbutsu Sōzō-bō). An American friend of Eli had recommended it because he knew the owner. The owner recognised the visitors and welcomed them. The shop held antiques, old toys, electronics and glassware. The travellers exchanged music: they left CDs, cassettes and a comic book; the owner shared music and videos he had made."
+              "text": "[visited · music exchange] The travellers gifted Banbutsu-san their own physical releases. In return, Banbutsu-san ordered his releases for them. The exchange is documented by the corrected, higher-quality photograph photo-23."
             },
             {
               "type": "paragraph",
@@ -4789,6 +4816,12 @@
             {
               "type": "paragraph",
               "text": "[purchase / source uncertainty] The companion also bought a small gold-coloured tongue drum, or tank drum, during the Kyoto–Osaka trip. The city and exact maker are not remembered; “Sonic” is a tentative brand recollection that requires checking."
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/August/11/banbutsu_sozo_bo_music_exchange/11.8.26.16.44.jpg",
+              "alt": "CDs and cassette from the physical music exchange at Banbutsu Sōzō-bō",
+              "caption": "Banbutsu Sōzō-bō — physical music exchange · photo-23"
             }
           ]
         },
@@ -4902,7 +4935,7 @@
         "style": "travel-atlas",
         "eyebrow": "TRAVEL ATLAS / TWO-DAY ROAD JOURNEY",
         "subtitle": "Kawaguchiko → Kyoto → Osaka → Kawaguchiko",
-        "hero": "media/photo/photos_from_japan/August/11/11.8.26.13.41-2.png"
+        "hero": "media/photo/photos_from_japan/August/11/banbutsu_sozo_bo_music_exchange/11.8.26.13.41-2.png"
       }
     },
     {
@@ -5723,7 +5756,6 @@
         "photo-75",
         "photo-42",
         "photo-43",
-        "photo-59",
         "photo-61",
         "photo-62",
         "photo-213",
@@ -5871,7 +5903,7 @@
                 "“A Raincoat Beneath the Night Sky” — matched to photo-75. The frame shows a person in a yellow raincoat on a wet shore-side path; Julia places it in the Fuji City / Dragon Tower outing. The tower itself is not visible in this frame.",
                 "“A loft-style room” — matched to photo-61 and retitled “Traditional-style room at SAIKONEON”. photo-62 is a smaller sleeping-room view from the same accommodation sequence and is linked as a supporting interior; photo-60 is a separate tatami room and was not reassigned.",
                 "“Tsuki Kagome Kagome” — an intentional reference to Eli's song, not a factual location description.",
-                "“Boss Cat and friends collected in a bag” — the bag photograph is matched to photo-59. The second copy Julia remembers has not yet been found. photo-107 is a separate single BOSS coffee can, not the duplicate bag image.",
+                "BOSS coffee bag photograph — the two catalogue entries referred to the same scene. The higher-quality image is retained as photo-107; the redundant photo-107 record and file have been consolidated into it.",
                 "Repeated jihanki and telephone-booth set — photo-03 is the canonical empty-booth frame; the near-duplicate photo-56 has been merged into it. photo-54 remains a distinct frame with someone using the telephone, while photo-04 and photo-98 document other phone-booth views.",
                 "“A figure at the foggy lookout” — matched to photo-06. Julia confirms that this is the Gokodai lookout; the visible cloud is cloud passing through the viewpoint, not fog. The catalogue now names Gokodai and links the related lookout photographs.",
                 "The bicycle-period road recollection is matched to photo-103. The description remains a brief visual memory rather than an event or named route.",
@@ -5902,7 +5934,7 @@
                 "photo-24 / photo-95 (Fuji Kawaguchiko Lantern Floating) — photo-24 is retained with the Oishi Park / Lake Kawaguchi identification and the shared Obon recollection; the same-timestamp photo-95 entry has been consolidated into it.",
                 "photo-09 / photo-31 (Katori Jingu torii and water feature) — photo-09 is retained with the confirmed shrine identification, roadside convex mirror and water-feature details; photo-31 has been consolidated into it.",
                 "addition_2 (3).jpg / addition_2 (3).jpg — byte-identical Git blobs; the copy without an archive record, addition_2 (3).jpg, has been removed. photo-63 continues to use addition_2 (3).jpg.",
-                "photo-59 and photo-107 (BOSS coffee) — both remain. photo-59 shows cans collected in a bag; photo-107 shows a single can carried into the landscape. They are different compositions, not duplicates."
+                "photo-107 / photo-107 (BOSS coffee) — consolidated into photo-107. The two catalogue entries referred to the same bagged-coffee scene; photo-107 is retained as the canonical image and photo-107 is removed."
               ]
             }
           ]
@@ -5980,7 +6012,7 @@
         "photo-244",
         "photo-42",
         "photo-43",
-        "photo-59",
+        "photo-107",
         "photo-61",
         "photo-62",
         "photo-75",
@@ -6135,7 +6167,7 @@
                 "Airport hotel corridor — matched to photo-42. Adjacent photo-43 shows a vending machine in the same hotel image sequence; the hotel name and airport remain unidentified.",
                 "Traditional-style room at SAIKONEON — matched to photo-61; photo-62 is the linked smaller sleeping-room frame.",
                 "Tsuki Kagome Kagome — intentional reference to Eli's song, not a photograph subject. No song record has been confidently identified from this comment alone; do not attach a guessed music link.",
-                "Boss Cat and friends collected in a bag — the bag photograph is photo-59, but Julia's second identical image has not been found. Do not substitute photo-107, which shows a separate single BOSS can.",
+                "BOSS coffee bag photograph — the two catalogue entries referred to the same scene. The higher-quality image is retained as photo-107; the redundant photo-107 record and file have been consolidated into it.",
                 "Dragon Tower raincoat image — matched to photo-75. It shows the raincoat figure along a wet shore-side path in the Dragon Tower / Fuji City outing; the tower is not in the frame.",
                 "Mount Fuji behind a stone lantern — matched to photo-86 and linked to the same-village bell / rock-garden memory in photo-12; the village name and photographer remain uncertain.",
                 "Tunnel midpoint / 2.48 km Niikura frame — the exact midpoint photograph has not been isolated. photo-181/photo-182 show tunnel infrastructure; do not claim either is the exact midpoint.",
@@ -6174,7 +6206,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Deduplication resolution: photo-39 was removed in favour of photo-38 (Haneda JAL); photo-56 was merged into photo-03 (Lake Saiko telephone booth); photo-138 into photo-76 (Kyoto banner street); and photo-243 into photo-99 (Akihabara arcade). The same-timestamp photo-95 and photo-31 entries were consolidated into photo-24 (Oishi Park lantern floating) and photo-09 (Katori Jingu torii) respectively. photo-59 (BOSS cans in a bag) and photo-107 (a single can in the landscape) remain distinct. The byte-identical unreferenced copy of the landscaped-garden photograph was removed; the retained catalogue image remains associated with photo-63."
+              "text": "Deduplication resolution: photo-39 was removed in favour of photo-38 (Haneda JAL); photo-56 was merged into photo-03 (Lake Saiko telephone booth); photo-138 into photo-76 (Kyoto banner street); and photo-243 into photo-99 (Akihabara arcade). The same-timestamp photo-95 and photo-31 entries were consolidated into photo-24 (Oishi Park lantern floating) and photo-09 (Katori Jingu torii) respectively. The duplicate BOSS coffee entries photo-107 and photo-107 were consolidated into photo-107, retaining the higher-quality image. The byte-identical unreferenced copy of the landscaped-garden photograph was removed; the retained catalogue image remains associated with photo-63."
             },
             {
               "type": "paragraph",
