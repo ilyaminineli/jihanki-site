@@ -8,9 +8,15 @@
       "documentType": "creative-work",
       "date": "2026",
       "status": "published",
-      "languages": ["ja", "en"],
+      "languages": [
+        "ja",
+        "en"
+      ],
       "projectId": "fuji-six-yokai-video",
-      "recordIds": ["fuji-six-yokai-document", "fuji-six-yokai-video"],
+      "recordIds": [
+        "fuji-six-yokai-document",
+        "fuji-six-yokai-video"
+      ],
       "tags": [
         "Mount Fuji",
         "yōkai",
@@ -149,7 +155,9 @@
       "documentType": "project-dossier",
       "date": "2026",
       "status": "evolving",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "aokigahara-pentalogy",
       "recordIds": [
         "aokigahara-pentalogy",
@@ -888,8 +896,14 @@
       "documentType": "person-place-memory",
       "date": "2026",
       "status": "preserved",
-      "languages": ["ja", "en"],
-      "entityIds": ["person-miura-masashige", "Kadoya Shoten"],
+      "languages": [
+        "ja",
+        "en"
+      ],
+      "entityIds": [
+        "person-miura-masashige",
+        "Kadoya Shoten"
+      ],
       "recordIds": [
         "person-miura-masashige",
         "photo-183",
@@ -982,12 +996,18 @@
           "id": "kadoya-shop-address",
           "statement": "The Fuji Five Lakes tourism listing gives the shop address as Nagahama 1338-7, Fujikawaguchiko.",
           "status": "externally-listed",
-          "citationIds": ["fuji-five-lakes-kadoya-listing"]
+          "citationIds": [
+            "fuji-five-lakes-kadoya-listing"
+          ]
         },
         {
           "id": "kadoya-shared-place",
           "statement": "The exterior photograph, the old shop counter and Takismana's Performance fragment 02 are all from Kadoya Shoten.",
-          "recordIds": ["photo-183", "photo-29", "dance-2"]
+          "recordIds": [
+            "photo-183",
+            "photo-29",
+            "dance-2"
+          ]
         }
       ],
       "citations": [
@@ -996,7 +1016,9 @@
           "type": "regional-tourism-listing",
           "title": "Fuji Five Lakes tourism listing — Kadoya Shoten",
           "url": "https://fujisan.ne.jp/sightseeing/1860/",
-          "supports": ["kadoya-shop-address"],
+          "supports": [
+            "kadoya-shop-address"
+          ],
           "context": "The source note uses this listing for the shop's Nagahama 1338-7 address."
         }
       ],
@@ -1017,7 +1039,10 @@
       "date": "2026",
       "status": "archive",
       "implementationStatus": "migrated",
-      "languages": ["en", "ja"],
+      "languages": [
+        "en",
+        "ja"
+      ],
       "projectId": "japan-trip-2026",
       "recordIds": [
         "daily-2026-07-20",
@@ -1601,10 +1626,19 @@
       "documentType": "travel-diary",
       "date": "2026-07-20",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-20"],
-      "tags": ["Japan", "departure", "travel", "chronology"],
+      "recordIds": [
+        "daily-2026-07-20"
+      ],
+      "tags": [
+        "Japan",
+        "departure",
+        "travel",
+        "chronology"
+      ],
       "sections": [
         {
           "id": "overview",
@@ -1687,10 +1721,19 @@
       "documentType": "travel-diary",
       "date": "2026-07-21",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-21"],
-      "tags": ["Japan", "arrival", "transit", "Tokyo"],
+      "recordIds": [
+        "daily-2026-07-21"
+      ],
+      "tags": [
+        "Japan",
+        "arrival",
+        "transit",
+        "Tokyo"
+      ],
       "sections": [
         {
           "id": "overview",
@@ -1809,15 +1852,42 @@
       "documentType": "travel-diary",
       "date": "2026-07-22",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-22"],
-      "tags": ["Japan", "Saiko", "SAIKONEON", "jihanki", "Aokigahara"],
+      "recordIds": [
+        "daily-2026-07-22"
+      ],
+      "tags": [
+        "Japan",
+        "Saiko",
+        "SAIKONEON",
+        "jihanki",
+        "Aokigahara"
+      ],
       "sections": [
         {
           "id": "overview",
           "title": "Entering the Territory — 22 July 2026",
           "blocks": [
+            {
+              "type": "metadata",
+              "items": [
+                {
+                  "label": "DATE",
+                  "value": "22 JULY 2026"
+                },
+                {
+                  "label": "BASE",
+                  "value": "SAIKONEON / LAKE SAIKO"
+                },
+                {
+                  "label": "REGION",
+                  "value": "YAMANASHI, JAPAN"
+                }
+              ]
+            },
             {
               "type": "paragraph",
               "text": "**Phase:** IV — Entering the Territory; V — Orientation; VI — First Signs"
@@ -1863,6 +1933,12 @@
           "id": "02-00-first-night-walk",
           "title": "02:00 — First Night Walk",
           "blocks": [
+            {
+              "type": "callout",
+              "tone": "memory",
+              "label": "THE NIGHT-TIME MOTIF",
+              "text": "The vending machine, the public telephone and the dark road began to feel less like separate objects and more like a small network of presences."
+            },
             {
               "type": "paragraph",
               "text": "The first encounter was with a **jihanki**, a Japanese vending machine. A ghostly view near the hotel and an empty parked bus surrounded it."
@@ -1977,7 +2053,9 @@
             {
               "type": "list",
               "ordered": false,
-              "items": ["Establishing temporary rituals."]
+              "items": [
+                "Establishing temporary rituals."
+              ]
             }
           ]
         },
@@ -1985,6 +2063,27 @@
           "id": "20-55-long-walk-around-lake-saiko",
           "title": "20:55 — Long Walk Around Lake Saiko",
           "blocks": [
+            {
+              "type": "gallery",
+              "layout": "feature",
+              "items": [
+                {
+                  "src": "media/photo/photos_from_japan/22.7.26.17.47-3.png",
+                  "alt": "Photograph from the first day around Lake Saiko",
+                  "caption": "Lake Saiko / field image · 22 July"
+                },
+                {
+                  "src": "media/photo/photos_from_japan/22.7.26.18.04.jpg",
+                  "alt": "Welcome sign for Saiko Iyashi no Sato Nenba",
+                  "caption": "Saiko Iyashi no Sato Nenba · photo-82"
+                },
+                {
+                  "src": "media/photo/photos_from_japan/22.7.26.18.06.png",
+                  "alt": "Dated photograph from the Lake Saiko area",
+                  "caption": "Evening field record · 22 July"
+                }
+              ]
+            },
             {
               "type": "paragraph",
               "text": "Eerie empty roads and more jihankis. They were not all the same: different models, colours, sounds, goods and accepted money."
@@ -2177,7 +2276,12 @@
           "migrationStatus": "migrated-to-json; source-file-removed",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "presentation": {
+        "style": "field-journal",
+        "eyebrow": "FIELD JOURNAL / 22 JULY 2026",
+        "subtitle": "Arrival, the first night walk and a full day around Lake Saiko."
+      }
     },
     {
       "id": "daily-2026-07-23",
@@ -2185,15 +2289,31 @@
       "documentType": "travel-diary",
       "date": "2026-07-23",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-23"],
-      "tags": ["Japan", "Saiko", "Koba-san", "map pins", "Fujisan"],
+      "recordIds": [
+        "daily-2026-07-23"
+      ],
+      "tags": [
+        "Japan",
+        "Saiko",
+        "Koba-san",
+        "map pins",
+        "Fujisan"
+      ],
       "sections": [
         {
           "id": "10-18-message-from-koba-san",
           "title": "10:18 — Message from Koba-san",
           "blocks": [
+            {
+              "type": "callout",
+              "tone": "quote",
+              "label": "A CHANGE OF ORIENTATION",
+              "text": "Until then, the landscape had been discovered by wandering. Koba-san gave it names, paths and context."
+            },
             {
               "type": "paragraph",
               "text": "After discussing our plans, Koba-san sent a detailed guide to the Saiko area and surrounding places."
@@ -2335,6 +2455,27 @@
           "title": "Places visited",
           "blocks": [
             {
+              "type": "gallery",
+              "layout": "feature",
+              "items": [
+                {
+                  "src": "media/photo/photos_from_japan/22.7.26.18.04.jpg",
+                  "alt": "Illuminated welcome sign for Saiko Iyashi no Sato Nenba",
+                  "caption": "Saiko Iyashi no Sato Nenba · photo-82"
+                },
+                {
+                  "src": "media/photo/photos_from_japan/23.7.26.11.13.jpg",
+                  "alt": "Botanical label photographed in the local forest area",
+                  "caption": "Forest botanical detail · photo-84"
+                },
+                {
+                  "src": "media/photo/photos_from_japan/23.7.26.14.17.jpg",
+                  "alt": "Road junction in the Otsuki–Fujiyoshida area",
+                  "caption": "Otsuki–Fujiyoshida junction · photo-83"
+                }
+              ]
+            },
+            {
               "type": "paragraph",
               "text": "We later visited **Saiko Iyashi no Sato Nenba** and the **Fujisan Museum**. Both are part of the itinerary and belong on the Memory Map as visited places."
             },
@@ -2432,7 +2573,12 @@
           "migrationStatus": "migrated-to-json; source-file-removed",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "presentation": {
+        "style": "field-journal",
+        "eyebrow": "FIELD JOURNAL / LOCAL KNOWLEDGE",
+        "subtitle": "The first map was a local person's reading of the landscape, not merely a list of coordinates."
+      }
     },
     {
       "id": "daily-2026-07-24",
@@ -2440,7 +2586,9 @@
       "documentType": "travel-diary",
       "date": "2026-07-24",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
       "recordIds": [
         "daily-2026-07-24",
@@ -2453,7 +2601,13 @@
         "eli-texture-aoki-cricket",
         "eli-texture-aoki-long-japanese-cricket"
       ],
-      "tags": ["Japan", "Tokyo", "Akihabara", "Aokigahara", "Mount Fuji"],
+      "tags": [
+        "Japan",
+        "Tokyo",
+        "Akihabara",
+        "Aokigahara",
+        "Mount Fuji"
+      ],
       "sections": [
         {
           "id": "12-13-kawaguchiko-station",
@@ -2545,6 +2699,12 @@
               "type": "heading",
               "level": 3,
               "text": "The Six Great Yōkai of Mount Fuji"
+            },
+            {
+              "type": "callout",
+              "tone": "concept",
+              "label": "A PROJECT TURNING POINT",
+              "text": "The project shifted from documenting isolated legends to imagining a constellation of contemporary yōkai."
             },
             {
               "type": "paragraph",
@@ -2783,7 +2943,12 @@
           "migrationStatus": "migrated-to-json; source-file-removed",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "presentation": {
+        "style": "field-journal",
+        "eyebrow": "FIELD JOURNAL / CITY & MYTH",
+        "subtitle": "From roadside signs to the first attempt to give the Fuji region a mythology."
+      }
     },
     {
       "id": "daily-2026-07-25",
@@ -2791,7 +2956,9 @@
       "documentType": "travel-diary",
       "date": "2026-07-25",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
       "recordIds": [
         "daily-2026-07-25",
@@ -2808,7 +2975,12 @@
         "eli-fx-uno-misaki-step-1",
         "eli-fx-uno-misaki-step-2"
       ],
-      "tags": ["Japan", "Uno-Misaki Tunnel", "Shiki", "field recording"],
+      "tags": [
+        "Japan",
+        "Uno-Misaki Tunnel",
+        "Shiki",
+        "field recording"
+      ],
       "sections": [
         {
           "id": "15-30-onsen-yurari",
@@ -2838,6 +3010,22 @@
           "id": "22-00-00-00-shojiko-night-drive-walk",
           "title": "22:00–00:00 — Shojiko Night Drive / Walk",
           "blocks": [
+            {
+              "type": "gallery",
+              "layout": "strip",
+              "items": [
+                {
+                  "src": "media/photo/photos_from_japan/25.7.26.19.24.png",
+                  "alt": "Photograph from the Shojiko night drive",
+                  "caption": "Shojiko night drive · 25 July"
+                },
+                {
+                  "src": "media/photo/photos_from_japan/25.7.26.20.01.png",
+                  "alt": "Photograph from the Uno-Misaki tunnel visit",
+                  "caption": "Uno-Misaki tunnel encounter · 25 July"
+                }
+              ]
+            },
             {
               "type": "paragraph",
               "text": "Night drive and walk around Lake Shoji. White lilies appeared after the rain."
@@ -2913,7 +3101,12 @@
           "migrationStatus": "migrated-to-json; source-file-removed",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "presentation": {
+        "style": "field-journal",
+        "eyebrow": "FIELD JOURNAL / WATER & INFRASTRUCTURE",
+        "subtitle": "A night drive, a tunnel recording and the idea that a place might remember sound."
+      }
     },
     {
       "id": "daily-2026-07-26",
@@ -2921,10 +3114,19 @@
       "documentType": "travel-diary",
       "date": "2026-07-26",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-26"],
-      "tags": ["Japan", "shrines", "ritual", "Kawaguchiko"],
+      "recordIds": [
+        "daily-2026-07-26"
+      ],
+      "tags": [
+        "Japan",
+        "shrines",
+        "ritual",
+        "Kawaguchiko"
+      ],
       "sections": [
         {
           "id": "12-00-extending-car-rental",
@@ -2961,6 +3163,12 @@
               "text": "The meaning was not yet clear, but it suggested something like **ordinary monsters**."
             },
             {
+              "type": "callout",
+              "tone": "observation",
+              "label": "A MOTIF TAKING SHAPE",
+              "text": "The toys were ordinary in rows, but strange in their accumulated presence: ordinary monsters."
+            },
+            {
               "type": "paragraph",
               "text": "The eerie feeling of being inside a game continued."
             }
@@ -2992,6 +3200,22 @@
           "id": "22-00-night-drive-arakura-shrine",
           "title": "22:00 — Night Drive / Arakura Shrine",
           "blocks": [
+            {
+              "type": "gallery",
+              "layout": "strip",
+              "items": [
+                {
+                  "src": "media/photo/photos_from_japan/26.7.26.18.01-3.png",
+                  "alt": "Night-time photograph from the Arakura Shrine outing",
+                  "caption": "Arakura / night approach"
+                },
+                {
+                  "src": "media/photo/photos_from_japan/26.7.26.18.24-4.png",
+                  "alt": "Night mountain shrine landscape",
+                  "caption": "Shrine and mountain at night"
+                }
+              ]
+            },
             {
               "type": "paragraph",
               "text": "We had originally hoped to explore abandoned villages, but the nearby village we found was still active, with craft production and shops for tourists. Julia then searched the map and noticed a temple higher up, reached by a winding road. We drove partway up the switchbacks and walked the remaining stretch."
@@ -3040,7 +3264,12 @@
           "migrationStatus": "migrated-to-json; source-file-removed",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "presentation": {
+        "style": "field-journal",
+        "eyebrow": "FIELD JOURNAL / OBJECTS & RITUALS",
+        "subtitle": "Electronic toys, the first shrine visit and a mountain road under the full Moon."
+      }
     },
     {
       "id": "daily-2026-07-27",
@@ -3048,10 +3277,19 @@
       "documentType": "travel-diary",
       "date": "2026-07-27",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-27"],
-      "tags": ["Japan", "Mount Fuji", "Manyōshū", "mountain ascent"],
+      "recordIds": [
+        "daily-2026-07-27"
+      ],
+      "tags": [
+        "Japan",
+        "Mount Fuji",
+        "Manyōshū",
+        "mountain ascent"
+      ],
       "sections": [
         {
           "id": "08-00-morning-dance",
@@ -3072,12 +3310,24 @@
           "title": "13:44 — Going Up to the Mountains",
           "blocks": [
             {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/27.7.26.12.32.png",
+              "alt": "Mountain ascent photograph from 27 July 2026",
+              "caption": "The ascent · 27 July 2026"
+            },
+            {
               "type": "paragraph",
               "text": "We started ascending directly from Saikoneon. It was a challenging route."
             },
             {
               "type": "paragraph",
               "text": "Eli found a metal hook, which became our lucky thing during the day. With the hook he helped Taki climb the sliding ground of the mountain."
+            },
+            {
+              "type": "callout",
+              "tone": "memory",
+              "label": "THE DAY'S OBJECT",
+              "text": "A metal hook became an improvised climbing aid — a small found object that shaped the rest of the day."
             },
             {
               "type": "paragraph",
@@ -3253,7 +3503,12 @@
           "migrationStatus": "migrated-to-json; source-file-removed",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "presentation": {
+        "style": "field-journal",
+        "eyebrow": "FIELD JOURNAL / MOUNTAIN ASCENT",
+        "subtitle": "A difficult climb, a small metal hook and a poem carved into the mountain's memory."
+      }
     },
     {
       "id": "daily-2026-07-28",
@@ -3261,10 +3516,19 @@
       "documentType": "travel-diary",
       "date": "2026-07-28",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-28"],
-      "tags": ["Japan", "Tokyo", "Harajuku", "independent music"],
+      "recordIds": [
+        "daily-2026-07-28"
+      ],
+      "tags": [
+        "Japan",
+        "Tokyo",
+        "Harajuku",
+        "independent music"
+      ],
       "sections": [
         {
           "id": "second-trip-to-tokyo",
@@ -3378,15 +3642,45 @@
       "documentType": "travel-diary",
       "date": "2026-07-29",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-29"],
-      "tags": ["Japan", "Ryugu Cave", "Mount Koyodai", "yōkai"],
+      "recordIds": [
+        "daily-2026-07-29"
+      ],
+      "tags": [
+        "Japan",
+        "Ryugu Cave",
+        "Mount Koyodai",
+        "yōkai"
+      ],
       "sections": [
         {
           "id": "afternoon-hike",
           "title": "Afternoon Hike",
           "blocks": [
+            {
+              "type": "gallery",
+              "layout": "feature",
+              "items": [
+                {
+                  "src": "media/photo/photos_from_japan/29.7.26.10.42.png",
+                  "alt": "Photograph from the Ryugu Cave and Mount Koyodai hike",
+                  "caption": "The mountain route · 29 July"
+                },
+                {
+                  "src": "media/photo/photos_from_japan/29.7.26.12.11-13.jpg",
+                  "alt": "Rock passage photographed during the hike",
+                  "caption": "The cave passage"
+                },
+                {
+                  "src": "media/photo/photos_from_japan/29.7.26.12.39.png",
+                  "alt": "Photograph from the upper mountain route",
+                  "caption": "The upper trail"
+                }
+              ]
+            },
             {
               "type": "paragraph",
               "text": "**Ryugu Cave – Mount Koyodai Loop, Fuji-Hakone-Izu National Park**"
@@ -3437,6 +3731,12 @@
               "text": "They could also represent:"
             },
             {
+              "type": "callout",
+              "tone": "concept",
+              "label": "THE CONCEPTUAL SHIFT",
+              "text": "The yōkai were not found. They were gradually created."
+            },
+            {
               "type": "list",
               "ordered": false,
               "items": [
@@ -3464,7 +3764,12 @@
           "migrationStatus": "migrated-to-json; source-file-removed",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "presentation": {
+        "style": "field-journal",
+        "eyebrow": "FIELD JOURNAL / CAVE & CONCEPT",
+        "subtitle": "A cave, a mountain path and a shift in what the word yōkai could mean."
+      }
     },
     {
       "id": "daily-2026-07-31",
@@ -3472,9 +3777,15 @@
       "documentType": "travel-diary",
       "date": "2026-07-31",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-07-31", "photo-229", "photo-233"],
+      "recordIds": [
+        "daily-2026-07-31",
+        "photo-229",
+        "photo-233"
+      ],
       "tags": [
         "Japan",
         "Gakupo",
@@ -3492,8 +3803,31 @@
           "title": "Gakupo Birthday Celebration",
           "blocks": [
             {
+              "type": "metadata",
+              "items": [
+                {
+                  "label": "DATE",
+                  "value": "31 JULY 2026"
+                },
+                {
+                  "label": "PLACE",
+                  "value": "SAIKONEON / LAKE SAIKO"
+                },
+                {
+                  "label": "ACCOUNT",
+                  "value": "TAKISMANA"
+                }
+              ]
+            },
+            {
               "type": "paragraph",
               "text": "A first-person recollection by Takismana (Julia) of the celebration at Lake Saiko on 31 July 2026. The preparations began the previous evening at SAIKONEON."
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/addition_5/31.7.26.15.19-3.jpg",
+              "alt": "Photograph from the birthday preparations at SAIKONEON",
+              "caption": "Birthday preparations · 31 July 2026"
             },
             {
               "type": "paragraph",
@@ -3589,7 +3923,12 @@
           "migrationStatus": "source-retained-in-notes; narrative-integrated-into-canonical-json",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "presentation": {
+        "style": "memory-record",
+        "eyebrow": "MEMORY RECORD / A SHARED CELEBRATION",
+        "subtitle": "A birthday meal, familiar characters, sparklers and a deer calling in the dark."
+      }
     },
     {
       "id": "daily-2026-08-01",
@@ -3597,10 +3936,19 @@
       "documentType": "travel-diary",
       "date": "2026-08-01",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-08-01"],
-      "tags": ["Japan", "Mount Fuji", "climb", "pilgrimage"],
+      "recordIds": [
+        "daily-2026-08-01"
+      ],
+      "tags": [
+        "Japan",
+        "Mount Fuji",
+        "climb",
+        "pilgrimage"
+      ],
       "sections": [
         {
           "id": "climbing-mount-fuji",
@@ -3653,10 +4001,21 @@
       "documentType": "travel-diary",
       "date": "2026-08-02",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-08-02", "eli-texture-aoki-rain", "photo-179"],
-      "tags": ["Japan", "Hanabi", "fireworks", "ritual"],
+      "recordIds": [
+        "daily-2026-08-02",
+        "eli-texture-aoki-rain",
+        "photo-179"
+      ],
+      "tags": [
+        "Japan",
+        "Hanabi",
+        "fireworks",
+        "ritual"
+      ],
       "sections": [
         {
           "id": "hanabi-festival",
@@ -3665,6 +4024,12 @@
             {
               "type": "paragraph",
               "text": "A night of fireworks."
+            },
+            {
+              "type": "callout",
+              "tone": "memory",
+              "label": "EPHEMERAL RITUAL",
+              "text": "The sky changed for a short time. Then the lights disappeared, leaving only the memory of their presence."
             },
             {
               "type": "paragraph",
@@ -3707,7 +4072,12 @@
           "migrationStatus": "migrated-to-json; source-file-removed",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "presentation": {
+        "style": "memory-record",
+        "eyebrow": "FIELD JOURNAL / HANABI",
+        "subtitle": "A temporary gathering of lights beside the lake."
+      }
     },
     {
       "id": "daily-2026-08-03",
@@ -3715,7 +4085,9 @@
       "documentType": "travel-diary",
       "date": "2026-08-03",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
       "recordIds": [
         "daily-2026-08-03",
@@ -3947,31 +4319,41 @@
           "id": "satyam1-museum-place-name",
           "statement": "The Tokyo Photographic Art Museum catalogue uses the Satyam 1 place-name for a 1995 photograph from Kamikuishiki-mura.",
           "status": "externally-listed",
-          "citationIds": ["tokyo-photographic-art-museum"]
+          "citationIds": [
+            "tokyo-photographic-art-museum"
+          ]
         },
         {
           "id": "former-aum-facility-complex",
           "statement": "The former Kamikuishiki compound was a multi-facility complex at Fujigamine; the PSIA location archive describes roughly 45,100 square metres and several groups of facilities called Satyans.",
           "status": "externally-listed",
-          "citationIds": ["psia-location"]
+          "citationIds": [
+            "psia-location"
+          ]
         },
         {
           "id": "satyam-no7-psia-description",
           "statement": "The Ministry of Justice / PSIA archive identifies Satyam No. 7 (第7サティアン) as the chemical plant intended for sarin production and describes it as nearly completed.",
           "status": "externally-listed",
-          "citationIds": ["psia-incident"]
+          "citationIds": [
+            "psia-incident"
+          ]
         },
         {
           "id": "satyam-no7-completion-disagreement",
           "statement": "The cited academic history describes the chemical plant as never completed. This differs from the PSIA archive's near-completed description; the archive preserves the disagreement rather than resolving it.",
           "status": "uncertain",
-          "citationIds": ["academic-history"]
+          "citationIds": [
+            "academic-history"
+          ]
         },
         {
           "id": "memorial-inscription-boundary",
           "statement": "The cited academic history notes that the memorial stone's inscription says only “cenotaph” (慰霊碑) and does not explain its purpose; the archive does not attribute a specific victim dedication to it.",
           "status": "externally-listed",
-          "citationIds": ["academic-history"]
+          "citationIds": [
+            "academic-history"
+          ]
         }
       ],
       "citations": [
@@ -3981,7 +4363,9 @@
           "title": "Japan Public Security Intelligence Agency — Aum archive: location of facilities",
           "url": "https://www.moj.go.jp/psia/aumarchive/location/",
           "context": "Source for the former Fujigamine facility complex, its approximate area and the grouping of facilities called Satyans.",
-          "supports": ["former-aum-facility-complex"]
+          "supports": [
+            "former-aum-facility-complex"
+          ]
         },
         {
           "id": "psia-incident",
@@ -3989,7 +4373,9 @@
           "title": "Japan Public Security Intelligence Agency — Aum archive: incident summaries",
           "url": "https://www.moj.go.jp/psia/aumarchive/incident/",
           "context": "The source describes Satyam No. 7 as the chemical plant intended for sarin production and as nearly completed.",
-          "supports": ["satyam-no7-psia-description"]
+          "supports": [
+            "satyam-no7-psia-description"
+          ]
         },
         {
           "id": "tokyo-photographic-art-museum",
@@ -3997,7 +4383,9 @@
           "title": "Tokyo Photographic Art Museum — Aum Shinrikyo Satyam 1, Kamikuishiki-mura",
           "url": "https://museumcollection.tokyo/en/works/106135/",
           "context": "A 1995 photograph catalogued with the title “Aum Shinrikyo Satyam 1, Kamikuishiki-mura (now Fujikawaguchiko-machi), Yamanashi Prefecture”; it supports the place-name, not identification of Satyam 1 as the sarin plant.",
-          "supports": ["satyam1-museum-place-name"]
+          "supports": [
+            "satyam1-museum-place-name"
+          ]
         },
         {
           "id": "academic-history",
@@ -4027,10 +4415,19 @@
       "documentType": "travel-diary",
       "date": "2026-08-18",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["daily-2026-08-18"],
-      "tags": ["Japan", "SAIKONEON", "morning dance", "residency"],
+      "recordIds": [
+        "daily-2026-08-18"
+      ],
+      "tags": [
+        "Japan",
+        "SAIKONEON",
+        "morning dance",
+        "residency"
+      ],
       "sections": [
         {
           "id": "overview",
@@ -4055,6 +4452,12 @@
               "text": "On 18 August, she marked the morning as her last dance on the boards."
             },
             {
+              "type": "callout",
+              "tone": "memory",
+              "label": "A SMALL ENDING",
+              "text": "The same simple movement, repeated across the residency, now carrying the weight of a final time."
+            },
+            {
               "type": "paragraph",
               "text": "It is a small closing image rather than a reconstructed itinerary: the same simple movement, repeated across the residency, now carrying the weight of a final time."
             }
@@ -4069,7 +4472,12 @@
           "migrationStatus": "migrated-to-json; source-file-removed",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "presentation": {
+        "style": "memory-record",
+        "eyebrow": "CLOSING FRAGMENT / RESIDENCY",
+        "subtitle": "The repeated morning movement, remembered as a final time."
+      }
     },
     {
       "id": "daily-2026-08-road-trip",
@@ -4077,7 +4485,9 @@
       "documentType": "travel-diary",
       "date": "2026-08",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
       "recordIds": [
         "daily-2026-08-road-trip",
@@ -4126,6 +4536,23 @@
           "id": "overview",
           "title": "Kawaguchiko — Kyoto — Osaka — Kawaguchiko: Two-day road journey",
           "blocks": [
+            {
+              "type": "metadata",
+              "items": [
+                {
+                  "label": "ROUTE",
+                  "value": "KAWAGUCHIKO / KYOTO / OSAKA"
+                },
+                {
+                  "label": "DURATION",
+                  "value": "TWO DAYS"
+                },
+                {
+                  "label": "SOURCE",
+                  "value": "COMPANION RECOLLECTION"
+                }
+              ]
+            },
             {
               "type": "paragraph",
               "text": "Two days on the road from the Lake Saiko / Kawaguchiko area through Kyoto to Osaka and back. The companion account preserves the lived sequence: a pre-dawn departure, sunrise drive, Kyoto temples and shops, the closed Nintendo Museum, Osaka Castle and Amerikamura, an underground car-park search, and a long, exhausting night drive home. The exact motorway sequence, intermediate stops and timings are not reconstructed where they are not recorded."
@@ -4210,6 +4637,22 @@
           "id": "castle-visits-osaka-castle-and-ueno-castle",
           "title": "Castle visits — Osaka Castle and Ueno Castle",
           "blocks": [
+            {
+              "type": "gallery",
+              "layout": "strip",
+              "items": [
+                {
+                  "src": "media/photo/photos_from_japan/addition_3/addition_3 (27).jpg",
+                  "alt": "Night approach to Ueno Castle",
+                  "caption": "Ueno Castle / approach · photo-167"
+                },
+                {
+                  "src": "media/photo/photos_from_japan/addition_3/12.8.26.18.04-2.jpg",
+                  "alt": "Ueno Castle illuminated at night",
+                  "caption": "Ueno Castle / keep · photo-172"
+                }
+              ]
+            },
             {
               "type": "paragraph",
               "text": "**Osaka Castle (Osaka-jō / 大阪城)** and **Ueno Castle (Iga-Ueno Castle / 伊賀上野城, Iga City, Mie Prefecture)** were separate visits. Julia's photo review corrects the two Osaka Castle captions: photo-196 is a view from the opposite bank, not a photograph taken aboard a sightseeing boat and with no boat visible in that frame; photo-197 is the frame in which the boat appears beside the castle's stone ramparts. Julia also rejects the previous moat label for the boat frame, so the waterway in photo-197 is not called a moat here."
@@ -4449,8 +4892,17 @@
       ],
       "companionAccountProvenance": {
         "sourcePath": "docs/notes/records_131_132_kawaguchiko_kyoto_osaka_en.md",
-        "sourceRecordIds": [131, 132],
+        "sourceRecordIds": [
+          131,
+          132
+        ],
         "integrationNote": "Contributor first-person experiences and estimates remain attributed recollections; external reference identifications are labelled separately; unresolved details remain unresolved."
+      },
+      "presentation": {
+        "style": "travel-atlas",
+        "eyebrow": "TRAVEL ATLAS / TWO-DAY ROAD JOURNEY",
+        "subtitle": "Kawaguchiko → Kyoto → Osaka → Kawaguchiko",
+        "hero": "media/photo/photos_from_japan/11.8.26.13.41-2.png"
       }
     },
     {
@@ -4459,9 +4911,13 @@
       "documentType": "field-note",
       "date": "2026-07-22",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["first-jihanki-note"],
+      "recordIds": [
+        "first-jihanki-note"
+      ],
       "tags": [
         "JIHANKI",
         "project origin",
@@ -4475,6 +4931,27 @@
           "id": "overview",
           "title": "First Jihanki — Project Origin",
           "blocks": [
+            {
+              "type": "metadata",
+              "items": [
+                {
+                  "label": "DATE",
+                  "value": "22 JULY 2026"
+                },
+                {
+                  "label": "TIME",
+                  "value": "02:00"
+                },
+                {
+                  "label": "PLACE",
+                  "value": "SAIKONEON / LAKE SAIKO"
+                },
+                {
+                  "label": "FIELD NOTE",
+                  "value": "ELI + TAKISMANA"
+                }
+              ]
+            },
             {
               "type": "paragraph",
               "text": "**Date:** 2026-07-22  \n**Time:** 02:00  \n**Location:** SAIKONEON / Lake Saiko, Yamanashi, Japan  \n**Participants:** Ilya Minin (Eli) & Julia Baranyuk  \n**Type:** Field note  \n**Tags:** jihanki, night, infrastructure, threshold, saikoneon, japan-expedition"
@@ -4510,6 +4987,22 @@
             {
               "type": "paragraph",
               "text": "The first encounter was with a jihanki, a Japanese vending machine."
+            },
+            {
+              "type": "gallery",
+              "layout": "feature",
+              "items": [
+                {
+                  "src": "media/photo/photos_from_japan/29.7.26.22.26.jpg",
+                  "alt": "A row of illuminated Japanese vending machines at night",
+                  "caption": "Machines after dark · photo-01"
+                },
+                {
+                  "src": "media/photo/photos_from_japan/9.8.26.20.29.png",
+                  "alt": "A single vending machine under an empty roadside canopy",
+                  "caption": "A single machine under shelter · photo-02"
+                }
+              ]
             },
             {
               "type": "paragraph",
@@ -4560,6 +5053,12 @@
           "id": "from-encounter-to-archive",
           "title": "From encounter to archive",
           "blocks": [
+            {
+              "type": "callout",
+              "tone": "concept",
+              "label": "THE CENTRAL METAPHOR",
+              "text": "A small action enters the machine. Something remembered comes back."
+            },
             {
               "type": "paragraph",
               "text": "The vending machine became a model for remembering the trip."
@@ -4623,7 +5122,12 @@
           "migrationStatus": "migrated-to-json; source-file-removed",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "presentation": {
+        "style": "origin",
+        "eyebrow": "FIELD NOTE / PROJECT ORIGIN",
+        "subtitle": "A vending machine encountered in the dark became the shape of an archive."
+      }
     },
     {
       "id": "dynakyris-japan-corroborations",
@@ -4631,7 +5135,9 @@
       "documentType": "companion-diary-summary",
       "date": "2026-08",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
       "recordIds": [
         "dynakyris-japan-corroborations",
@@ -4713,7 +5219,9 @@
       "documentType": "event-memory",
       "date": "2026-08-15",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
       "recordIds": [
         "event-2026-08-15-nagahama-furusato-festival",
@@ -4722,7 +5230,12 @@
         "nagahama-vox-song_2",
         "nagahama-vox-story"
       ],
-      "tags": ["Nagahama", "Lake Kawaguchi", "fireworks", "festival"],
+      "tags": [
+        "Nagahama",
+        "Lake Kawaguchi",
+        "fireworks",
+        "festival"
+      ],
       "sections": [
         {
           "id": "overview",
@@ -4731,6 +5244,12 @@
             {
               "type": "paragraph",
               "text": "**15 August 2026 · Lake Kawaguchi**"
+            },
+            {
+              "type": "image",
+              "src": "media/photo/photos_from_japan/addition_4/addition_4 (8).jpg",
+              "alt": "Fireworks over Lake Kawaguchi during the Nagahama Furusato Festival",
+              "caption": "Nagahama Furusato Festival · 15 August 2026 · photo-180"
             },
             {
               "type": "paragraph",
@@ -4747,7 +5266,12 @@
           "migrationStatus": "migrated-to-json; source-file-removed",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "presentation": {
+        "style": "event-record",
+        "eyebrow": "EVENT RECORD / 15 AUGUST 2026",
+        "subtitle": "Nagahama Furusato Festival · Lake Kawaguchi"
+      }
     },
     {
       "id": "takismana-fujisan",
@@ -4755,10 +5279,20 @@
       "documentType": "first-person-account",
       "date": "2026-08-01",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["takismana-fujisan"],
-      "tags": ["Takismana", "Mount Fuji", "climb", "crater", "goshuin"],
+      "recordIds": [
+        "takismana-fujisan"
+      ],
+      "tags": [
+        "Takismana",
+        "Mount Fuji",
+        "climb",
+        "crater",
+        "goshuin"
+      ],
       "sections": [
         {
           "id": "overview",
@@ -4829,9 +5363,13 @@
       "documentType": "first-person-account",
       "date": "2026",
       "status": "source-derived",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "projectId": "japan-expedition",
-      "recordIds": ["takismana-katori"],
+      "recordIds": [
+        "takismana-katori"
+      ],
       "tags": [
         "Takismana",
         "Katori Jingū",
@@ -4904,9 +5442,14 @@
       "documentType": "creative-work",
       "date": "2026",
       "status": "published",
-      "languages": ["ja", "en"],
+      "languages": [
+        "ja",
+        "en"
+      ],
       "projectId": "shiawase-ga-kowai",
-      "recordIds": ["shiawase-ga-kowai-document"],
+      "recordIds": [
+        "shiawase-ga-kowai-document"
+      ],
       "tags": [
         "UTAU",
         "original song",
@@ -4985,8 +5528,13 @@
       "date": "2026-11-27",
       "status": "internal",
       "visibility": "internal",
-      "languages": ["en"],
-      "recordIds": ["photo-179", "photo-180"],
+      "languages": [
+        "en"
+      ],
+      "recordIds": [
+        "photo-179",
+        "photo-180"
+      ],
       "tags": [
         "internal curation",
         "photo identification",
@@ -5048,7 +5596,9 @@
         {
           "id": "nagahama-photo-event-identification",
           "statement": "photo-180 documents the Nagahama Furusato Festival on 15 August 2026; photo-179 is a separate image timestamped 2 August 2026.",
-          "recordIds": ["photo-180"],
+          "recordIds": [
+            "photo-180"
+          ],
           "citationIds": [
             "fujikawaguchiko-nagahama-festival",
             "walkerplus-nagahama-festival"
@@ -5061,7 +5611,9 @@
           "type": "municipal-event-reference",
           "title": "Fujikawaguchiko Town — Nagahama Furusato Festival",
           "url": "https://www.town.fujikawaguchiko.lg.jp/ka/info.php?if_id=740",
-          "supports": ["nagahama-photo-event-identification"],
+          "supports": [
+            "nagahama-photo-event-identification"
+          ],
           "context": "Public event reference retained as corroboration for the named festival and date; it does not establish a photograph's exact camera position."
         },
         {
@@ -5069,7 +5621,9 @@
           "type": "event-listing",
           "title": "Walkerplus — 2026 Nagahama Furusato Festival listing",
           "url": "https://www.walkerplus.com/event/ar0419e195711/data.html",
-          "supports": ["nagahama-photo-event-identification"],
+          "supports": [
+            "nagahama-photo-event-identification"
+          ],
           "context": "Secondary event listing retained as corroboration for the named festival and date."
         }
       ],
@@ -5090,7 +5644,10 @@
       "date": "2026-12-01",
       "status": "internal",
       "visibility": "internal",
-      "languages": ["ru", "en"],
+      "languages": [
+        "ru",
+        "en"
+      ],
       "tags": [
         "Julia",
         "photo review",
@@ -5391,7 +5948,10 @@
       "date": "2026-12-01",
       "status": "internal",
       "visibility": "internal",
-      "languages": ["ru", "en"],
+      "languages": [
+        "ru",
+        "en"
+      ],
       "tags": [
         "Julia",
         "photo review",

@@ -133,6 +133,34 @@
     );
   }
 
+  const NOTE_STYLES = new Set(["origin","field-journal","travel-atlas","memory-record","event-record","dossier","evidence-note"]);
+  const NOTE_TONES = new Set(["concept","memory","quote","observation","record","caution"]);
+  function imageFigure(item, className) {
+    const src = safeURL(item.src); if (src === "#") return "";
+    const caption = item.caption ? '<figcaption class="markdown-image-caption">' + inline(item.caption) + "</figcaption>" : "";
+    return '<figure class="' + className + '"><img class="markdown-image" src="' + esc(src) + '" alt="' + esc(item.alt || "") + '" loading="lazy" decoding="async">' + caption + "</figure>";
+  }
+  function renderMetadata(block) {
+    const items = Array.isArray(block.items) ? block.items : []; if (!items.length) return "";
+    return '<dl class="note-meta-grid">' + items.filter((item) => item && item.value).map((item) => '<div class="note-meta-item"><dt>' + esc(item.label || "DETAIL") + '</dt><dd>' + inline(item.value) + "</dd></div>").join("") + "</dl>";
+  }
+  function renderCallout(block) {
+    const requested = String(block.tone || "record").toLowerCase(); const tone = NOTE_TONES.has(requested) ? requested : "record";
+    if (!String(block.text || "").trim()) return "";
+    return '<aside class="note-callout note-callout--' + tone + '">' + (block.label ? '<span class="note-callout-label">' + esc(block.label) + "</span>" : "") + '<div class="note-callout-copy">' + inline(block.text) + "</div></aside>";
+  }
+  function renderGallery(block) {
+    const items = Array.isArray(block.items) ? block.items : []; const layout = block.layout === "feature" ? "feature" : "strip";
+    const markup = items.slice(0,8).map((item) => item && typeof item === "object" ? imageFigure(item,"note-gallery-figure") : "").join("");
+    return markup ? '<div class="note-gallery note-gallery--' + layout + '">' + markup + "</div>" : "";
+  }
+  function renderDocumentHeader(document) {
+    const p = document.presentation || {}; const style = NOTE_STYLES.has(p.style) ? p.style : "standard";
+    const eyebrow = p.eyebrow ? '<p class="note-document-eyebrow">' + esc(p.eyebrow) + "</p>" : "";
+    const subtitle = p.subtitle ? '<p class="note-document-subtitle">' + inline(p.subtitle) + "</p>" : "";
+    const hero = p.hero ? imageFigure({src:p.hero,alt:p.heroAlt || document.title || "",caption:p.heroCaption || ""},"note-document-hero") : "";
+    return '<header class="note-document-header note-document-header--' + style + '">' + eyebrow + subtitle + hero + "</header>";
+  }
   function sectionIndex(document) {
     return new Map(
       (document.sections || []).map((section) => [section.id, section]),
@@ -172,7 +200,8 @@
             block.alt,
             block.href,
             block.src,
-            ...(Array.isArray(block.items) ? block.items : []),
+            block.label,
+            ...(Array.isArray(block.items) ? block.items.flatMap((item) => item && typeof item === "object" ? [item.label,item.value,item.alt,item.caption,item.src] : [item]) : []),
           ]
             .filter(Boolean)
             .join(" ");
@@ -180,6 +209,14 @@
         switch (block.type) {
           case "paragraph":
             return paragraphBlock(block.text || "");
+          case "lead":
+            return '<p class="note-lead">' + inline(block.text || "") + "</p>";
+          case "metadata":
+            return renderMetadata(block);
+          case "callout":
+            return renderCallout(block);
+          case "gallery":
+            return renderGallery(block);
           case "quote":
             return "<blockquote>" + inline(block.text || "") + "</blockquote>";
           case "heading": {
@@ -337,6 +374,7 @@
   function render(documentId) {
     const document = documents.get(String(documentId || ""));
     if (!document) return "";
+    const header = renderDocumentHeader(document);
     const sections = (document.sections || [])
       .map((section) => {
         const content = expandBlocks(
@@ -431,7 +469,7 @@
         inline(document.fictionNotice) +
         "</p>"
       : "";
-    return notice + credits + testimony + notes + sections + claims + citations;
+    return header + notice + credits + testimony + notes + sections + claims + citations;
   }
 
   const ready = fetch("data/documents.json", { cache: "no-cache" })
