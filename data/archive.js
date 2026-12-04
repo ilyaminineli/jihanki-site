@@ -434,7 +434,7 @@ const ARCHIVE = {
       category: "photo",
       group: "Passage and transit",
       author: "taki",
-      metadata: { locations: ["Kawaguchiko Station", "Fujikawaguchiko", "Yamanashi"] },
+      metadata: { locations: ["Fujikawaguchiko", "Yamanashi"] },
       file: "media/photo/photos_from_japan/August/9/kawaguchiko_station/9.8.26.08.22.jpg",
     },
     {
@@ -1355,7 +1355,7 @@ const ARCHIVE = {
       author: "taki",
       file: "media/photo/photos_from_japan/August/14/miyukihama_coast/14.8.26.18.27.png",
       description:
-        "A monochrome view looks across a rough shoreline and rock breakwater during the 14 August coastal sequence. It is grouped with photo-92, the lighthouse image identified by Eli as being near Miyuki Beach; this frame’s exact shoreline point remains unconfirmed.",
+        "A monochrome view looks across a rough shoreline and rock breakwater during the 14 August Miyukihama coastal sequence. This frame’s exact shoreline point remains unconfirmed.",
       metadata: {
         related: ["photo-92", "photo-133", "photo-250"],
       },
@@ -1372,7 +1372,7 @@ const ARCHIVE = {
       description:
         "A lighthouse / red navigation beacon stands at the end of a concrete jetty near Miyuki Beach (Miyukihama), as identified by Eli. The photograph belongs to the 14 August coastal outing.",
       metadata: {
-        locations: ["Miyuki Beach (Miyukihama)", "Odawara", "Kanagawa"],
+        locations: ["Miyukihama", "Odawara"],
         related: ["photo-91", "photo-133", "photo-250", "photo-247"],
       },
     },
@@ -4005,7 +4005,7 @@ const ARCHIVE = {
       category: "photo",
       group: "Kawaguchiko / Music Forest Museum",
       file: "media/photo/photos_from_japan/July/30/kawaguchiko_music_forest_museum/30.7.26.18.24.jpg",
-      description: "A portable microphone / recorder and several mechanical music boxes photographed inside Kawaguchiko Music Forest Museum. Linked to the museum collection already represented by photo-230.",
+      description: "A portable microphone / recorder and several mechanical music boxes photographed inside Kawaguchiko Music Forest Museum.",
       metadata: { locations: ["Kawaguchiko Music Forest Museum", "Kawaguchiko", "Yamanashi"], related: ["photo-230"] },
     },
     {
@@ -4017,7 +4017,7 @@ const ARCHIVE = {
       group: "Lake Motosu / lakeshore signage",
       file: "media/photo/photos_from_japan/July/31/lake_motosu/31.7.26.17.24.jpg",
       description: "A lakeshore warning sign at Lake Motosu (本栖湖) describing restrictions concerning lake trout. Eli confirms the photograph was taken at Lake Motosu.",
-      metadata: { locations: ["Lake Motosu", "本栖湖", "Yamanashi"] },
+      metadata: { locations: ["Lake Motosuko", "Yamanashi"] },
     },
     {
       id: "photo-262",
@@ -4049,7 +4049,7 @@ const ARCHIVE = {
       category: "photo",
       group: "Mt. Fuji Panoramic Ropeway / upper-terminal panorama",
       file: "media/photo/photos_from_japan/August/10/mt_fuji_panoramic_ropeway/10.8.26.13.37.jpg",
-      description: "A view from the end of the Mt. Fuji Panoramic Ropeway, confirmed by Eli. It belongs to the same viewpoint sequence as photo-134 and photo-16, taken a minute later.",
+      description: "A view from the end of the Mt. Fuji Panoramic Ropeway, confirmed by Eli.",
       metadata: { locations: ["Mt. Fuji Panoramic Ropeway", "Tenjoyama", "Lake Kawaguchi", "Fujikawaguchiko", "Yamanashi"], related: ["photo-134", "photo-16", "photo-187", "photo-188"] },
     },
     {
@@ -4082,7 +4082,7 @@ const ARCHIVE = {
       category: "photo",
       group: "Iga-Ueno / Ueno Castle at night",
       file: "media/photo/photos_from_japan/August/14/iga_ueno_castle_night/14.8.26.19.35.jpg",
-      description: "A vermilion bridge over the castle grounds at night. The bridge and illuminated white walls match the Ueno Castle (Iga-Ueno) approach already catalogued as photo-167.",
+      description: "A vermilion bridge over the castle grounds at night, with illuminated white walls beyond it.",
       metadata: { locations: ["Ueno Castle (Iga-Ueno)", "Iga-Ueno", "Iga City", "Mie"], related: ["photo-167", "photo-172", "photo-268"] },
     },
     {
@@ -4093,7 +4093,7 @@ const ARCHIVE = {
       category: "photo",
       group: "Iga-Ueno / Ueno Castle at night",
       file: "media/photo/photos_from_japan/August/14/iga_ueno_castle_night/14.8.26.19.36.jpg",
-      description: "A closer view up the stone stairway and across the illuminated white castle walls at Ueno Castle (Iga-Ueno). It is part of the same night sequence as photo-267 and matches the location in photo-167.",
+      description: "A closer view up the stone stairway and across the illuminated white castle walls at Ueno Castle (Iga-Ueno).",
       metadata: { locations: ["Ueno Castle (Iga-Ueno)", "Iga-Ueno", "Iga City", "Mie"], related: ["photo-167", "photo-172", "photo-267"] },
     },
     {
@@ -4116,7 +4116,7 @@ const ARCHIVE = {
       group: "Tokyo / expressway and return journey",
       file: "media/photo/photos_from_japan/August/19/tokyo_expressway/19.8.26.09.37-3.jpg",
       description: "An expressway sign marks the Joban and Tohoku expressway directions, with Tokyo Skytree visible in the distance. Eli confirms the photograph is from the Tokyo expressway.",
-      metadata: { locations: ["Tokyo", "Tokyo Expressway"] },
+      metadata: { locations: ["Tokyo"] },
     },
     {
       id: "photo-271",
@@ -4126,8 +4126,8 @@ const ARCHIVE = {
       category: "photo",
       group: "Miyukihama to Kawaguchiko / return drive",
       file: "media/photo/photos_from_japan/August/14/miyukihama_to_kawaguchiko_return/14.8.26.21.44-7.jpg",
-      description: "A second view of the rain-soaked road and intersection during the drive from Miyuki Beach toward Kawaguchiko. It is a distinct angle from photo-168; the exact junction is not remembered.",
-      metadata: { locations: ["Miyuki Beach (Miyukihama)", "Kawaguchiko"], related: ["photo-168", "photo-92"] },
+      description: "A view of a rain-soaked road and intersection during the drive from Miyukihama toward Kawaguchiko. The exact junction is not remembered.",
+      metadata: { locations: ["Miyukihama", "Kawaguchiko"], related: ["photo-168", "photo-92"] },
     },
   ],
   utau: [
