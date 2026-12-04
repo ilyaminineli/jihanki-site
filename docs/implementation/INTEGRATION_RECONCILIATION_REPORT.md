@@ -5,10 +5,10 @@
 **Locked branch:** game-design only  
 **Current inspected `game-design` HEAD:** `e5a1baeb78ef64aa5c252a8d362ee636424bbbb2`  
 **Current `main` HEAD:** `6928a7176d47aefb43755e72364b9980c8399ed9`  
-**Branch relation:** 8 ahead / 0 behind main; no merge approval implied.  
-**Current exact-head QA:** 47337126480 — 139/139 passed.  
-**Current Archive/Browser:** 47337126221 — archive/reference and desktop/mobile Chromium jobs both passed.  
-**Current browser artifact:** `jihanki-browser-qa-1881`, ID `15840639272`.  
+**Branch relation at CI-validated HEAD:** 9 ahead / 0 behind main; no merge approval implied.  
+**Current exact-head QA:** 47338692655 — 139/139 passed.  
+**Current Archive/Browser:** 47338692623 — archive/reference and desktop/mobile Chromium jobs both passed.  
+**Current browser artifact:** `jihanki-browser-qa-1882`, ID `15843440943`.  
 **Canonical host:** index.html
 
 ## 1. Outcome
@@ -21,14 +21,14 @@ The prior coordinator audit and board were materially stale. They cited an older
 
 ## 4 December current-head follow-up — technical gate restored
 
-The earlier 6116ca0 and 2fb43703 failure notes are historical. The current green code/test baseline is exact HEAD `e5a1baeb78ef64aa5c252a8d362ee636424bbbb2`.
+The latest CI-validated branch snapshot is `03507ccbd8dafade90f61af74e2f15aa7693fc0b`, a documentation-only commit on top of implementation/test commit `e5a1baeb78ef64aa5c252a8d362ee636424bbbb2`.
 
-- **Branch:** `game-design`; `main` is `6928a7176d47aefb43755e72364b9980c8399ed9`; 8 ahead / 0 behind. No merge/release/deployment implied.
-- **QA:** [47337126480](https://github.com/ilyaminineli/jihanki-site/actions/runs/47337126480) — 139/139 passed.
-- **Archive/Browser:** [47337126221](https://github.com/ilyaminineli/jihanki-site/actions/runs/47337126221) — both Archive/reference and Desktop/mobile Chromium jobs passed.
+- **Branch:** `game-design`; `main` is `6928a7176d47aefb43755e72364b9980c8399ed9`; 9 ahead / 0 behind at the CI snapshot. No merge/release/deployment implied.
+- **QA:** [47338692655](https://github.com/ilyaminineli/jihanki-site/actions/runs/47338692655) — 139/139 passed.
+- **Archive/Browser:** [47338692623](https://github.com/ilyaminineli/jihanki-site/actions/runs/47338692623) — both Archive/reference and Desktop/mobile Chromium jobs passed.
 - **Archive/reference:** syntax, sitemap (2 public routes), SEO, world validation and 14/14 game-core, the 139-test diagnostic, offline-shell generation/check (69 dependencies), interface hierarchy/shell geometry, archive/reference integrity (361 records, relationships and local paths) and media manifest (341 assets) all passed.
-- **Chromium:** desktop 1440×960 and mobile/touch 390×844; 2 viewports, zero reported errors/warnings. Artifact [jihanki-browser-qa-1881](https://github.com/ilyaminineli/jihanki-site/actions/runs/47337126221/artifacts/15840639272).
-- **JH-ARC-001 accepted:** false SAIKONEON values were removed only from `metadata.locations` on `photo-233` and `daily-2026-07-31`; narrative references remain. Validator now checks every archive record. No new feature or relationship was introduced.
+- **Chromium:** desktop 1440×960 and mobile/touch 390×844; 2 viewports, zero reported errors/warnings. Artifact [jihanki-browser-qa-1882](https://github.com/ilyaminineli/jihanki-site/actions/runs/47338692623/artifacts/15843440943).
+- **JH-ARC-001 accepted:** false SAIKONEON values were removed only from `metadata.locations` on `photo-233` and `daily-2026-07-31`; narrative references remain. Validator checks every archive record. No new feature or relationship was introduced.
 - **Human gate:** B1 remains unperformed. An unfamiliar participant, moderator, consent, fresh save context and device/browser/input details are still required. No participant results are claimed; B2–B3 and C remain gated.
 - **Owner acceptance:** JH-UI-001 C1–C4 remain IN_PROGRESS, C5 BLOCKED. Physical device, actual assistive technology, audible output and owner visual review remain open.
 
@@ -62,18 +62,18 @@ No second registry, board or owner-correction tracker was created. The existing 
 
 ## 4. Verified automated and browser evidence
 
-The latest fully verified code/test tree is `e5a1baeb78ef64aa5c252a8d362ee636424bbbb2` on `game-design`.
+The latest CI-validated snapshot is `03507ccbd8dafade90f61af74e2f15aa7693fc0b`, a documentation-only commit on tested implementation commit `e5a1baeb78ef64aa5c252a8d362ee636424bbbb2`.
 
-QA baseline [47337126480](https://github.com/ilyaminineli/jihanki-site/actions/runs/47337126480) completed successfully: **139 tests, 139 passed, 0 failed, 0 skipped, 0 TODO**.
+QA baseline [47338692655](https://github.com/ilyaminineli/jihanki-site/actions/runs/47338692655) completed successfully: **139 tests, 139 passed, 0 failed, 0 skipped, 0 TODO**.
 
-Archive/Browser run [47337126221](https://github.com/ilyaminineli/jihanki-site/actions/runs/47337126221) completed successfully:
+Archive/Browser run [47338692623](https://github.com/ilyaminineli/jihanki-site/actions/runs/47338692623) completed successfully:
 
-- Archive/reference job 145055258837 passed syntax, sitemap, SEO, game/world validation, 14/14 game-core, the full 139-test diagnostic, generated offline-shell validation, interface hierarchy/shell geometry, archive/relationships/local assets and media manifest.
+- Archive/reference job 145060588328 passed syntax, sitemap, SEO, game/world validation, 14/14 game-core, the full 139-test diagnostic, generated offline-shell validation, interface hierarchy/shell geometry, archive/relationships/local assets and media manifest.
 - Offline shell: repository `--write` generated 69 dependencies; no diff remained; subsequent `--check` passed all 69.
 - Archive validation: 361 runtime archive records, relationships and local paths validated; Markdown relative links/anchors, HTML IDs and script references checked.
 - Media manifest current at 341 assets.
-- Desktop/mobile Chromium job 145055259731 passed at 1440×960 and 390×844; 2 viewports, zero reported page errors and warnings.
-- Browser artifact: [jihanki-browser-qa-1881](https://github.com/ilyaminineli/jihanki-site/actions/runs/47337126221/artifacts/15840639272), artifact ID 15840639272.
+- Desktop/mobile Chromium job 145060587895 passed at 1440×960 and 390×844; 2 viewports, zero reported page errors and warnings.
+- Browser artifact: [jihanki-browser-qa-1882](https://github.com/ilyaminineli/jihanki-site/actions/runs/47338692623/artifacts/15843440943), artifact ID 15843440943.
 
 These are automated/browser-emulated results. They do not establish unfamiliar-player comprehension, physical device operation, actual screen-reader behaviour, audible playback or owner visual acceptance. No human session is claimed.
 
@@ -89,17 +89,17 @@ The design and world contract accurately represent Three Marks and the two Memor
 
 ### Web Developer
 
-The existing cabinet host now renders dedicated Return Trace cards: photo-02 entry below metadata and before media, in-flow return during archive-category browsing, contextual archive-record return, and Notebook-specific return. The original `machine.js` archive rendering and generic action area remain unchanged; no second dialog or floating bottom control is introduced. Exact browser run 47219299410 verifies all routes at two viewports. The Web role handoff remains Web-owned and should be refreshed to current UI and generated-shell commit e5a1baeb; owner visual/device/assistive-technology acceptance remains open.
+The existing cabinet host now renders dedicated Return Trace cards: photo-02 entry below metadata and before media, in-flow return during archive-category browsing, contextual archive-record return, and Notebook-specific return. The original `machine.js` archive rendering and generic action area remain unchanged; no second dialog or floating bottom control is introduced. Exact browser run 47219299410 verifies all routes at two viewports. The Web role handoff remains Web-owned and should be refreshed to the current UI and generated-shell commit e5a1baeb; owner visual/device/assistive-technology acceptance remains open.
 
 The live host retains scene-specific button maps, dialog adapter consumption and original cabinet geometry. Current exact browser run 47214567643 verifies keyboard hotspot focus, Notebook source-reopen and return. The Web handoff should be refreshed to current exact evidence. No new control bank or Figma geometry was introduced.
 
 ### Sound Designer
 
-The single machine audio owner remains authoritative. sound-12 is the Uno-Misaki bicycle-bell archive record, not a machine cue; the interpretive relationship does not establish that the bell is audible in TUNNEL. The Sound handoff still cites an earlier shell failure. Refresh the Sound handoff to Archive/Browser run 47337126221, then separately audition actual playback, global versus local mute, machine cues and interruption/recovery on an output device.
+The single machine audio owner remains authoritative. sound-12 is the Uno-Misaki bicycle-bell archive record, not a machine cue; the interpretive relationship does not establish that the bell is audible in TUNNEL. The Sound handoff still cites an earlier shell failure. Refresh the Sound handoff to Archive/Browser run 47338692623, then separately audition actual playback, global versus local mute, machine cues and interruption/recovery on an output device.
 
 ### QA Engineer
 
-QA browser tests cover Return Trace entry placement, archive-list and record return, Notebook-specific return, and ensure trace controls are separate from generic archive actions and not a floating strip. Exact QA 47337126480 and Archive/Browser 47337126221 pass. QA role handoff, report and playtest guide remain QA-owned and should be refreshed; automated results do not establish owner or human acceptance.
+QA browser tests cover Return Trace entry placement, archive-list and record return, Notebook-specific return, and ensure trace controls are separate from generic archive actions and not a floating strip. Exact QA 47338692655 and Archive/Browser 47338692623 pass. QA role handoff, report and playtest guide remain QA-owned and should be refreshed; automated results do not establish owner or human acceptance.
 
 QA's browser tests cover hotspot focus movement/wrap, Memory Weave, provenance, Notebook/history and HOME/re-entry. The QA role handoff, report and playtest guide still need an owner refresh to tree 4a5539cf and current source-reopen behaviour. QA automation does not claim an unfamiliar player, physical device, real screen reader or audible-output session.
 
@@ -122,14 +122,14 @@ Specialists own their handoffs. The shared Work Board and Feature Registry remai
 | --- | --- | --- | --- |
 | P0 | Project Owner / moderator + Game Designer | Arrange and run the no-spoiler uncoached Three Marks and Memory Weave session; record spontaneous discovery, participant wording, evidence caveats, source-count understanding, Notebook revisit usefulness, timing and device/input context. | Blocked until a real participant session is arranged |
 | P0 | Project Owner / QA + Web Developer | Review Return Trace entry/category/record/Notebook panels, HOME versus BACK TO TRACE, readability, touch, keyboard/focus, portrait/landscape and actual assistive technology on intended devices. | Owner/device acceptance needed |
-| P0 | Systems / Web / QA owners | Refresh each specialist's own persistent handoff/report against exact HEAD `e5a1baeb` and passing CI evidence; do not edit another role's handoff. | Handoff refresh needed |
+| P0 | Systems / Web / QA owners | Refresh each specialist's own persistent handoff/report against exact CI subject `03507cc` (application/test commit `e5a1baeb`) and passing CI evidence; do not edit another role's handoff. | Handoff refresh needed |
 | P1 | Project Owner / Sound Designer | Audition archive playback, shared mute, per-record mute, machine cues, interruption/recovery and audio transitions on an actual output device. | Not started |
 | P1 | Project Owner | Decide JH-OWN-001 Field Impression include/defer. | Blocked |
 | P2 | Game Designer / Web / Systems | Use B1 observations to decide whether Notebook source actions are discoverable, clearly labelled and useful; make further changes only from demonstrated friction. | Pending playtest evidence |
 
 ## A → B → C execution status
 
-- **A1–A2 — Technical stabilization/verification:** PASS on exact code/test HEAD `e5a1baeb`: QA 139/139; game-core 14/14; generated 69-dependency shell reproducible; interface validation passed; archive/reference validation checked 361 records/relationships/local paths; media manifest 341 assets; desktop/mobile Chromium 2 viewports with zero reported errors/warnings.
+- **A1–A2 — Technical stabilization/verification:** PASS on exact CI subject `03507cc` (implementation/test commit `e5a1baeb`): QA 139/139; game-core 14/14; generated 69-dependency shell reproducible; interface validation passed; archive/reference validation checked 361 records/relationships/local paths; media manifest 341 assets; desktop/mobile Chromium 2 viewports with zero reported errors/warnings.
 - **JH-ARC-001 — archive geography maintenance correction:** ACCEPTED. SAIKONEON remains in documentary/narrative context but has been removed from the two false geographic metadata arrays; validator now checks all archive records.
 - **Return Trace UI follow-up:** implementation and automated/browser verification passed; owner visual/device/assistive-technology and first-time comprehension acceptance remain open.
 - **A3–A4 — Coordinator evidence and moderator protocol:** coordinator records reconciled to the current exact-head verification; specialist handoffs remain with their owners.
@@ -139,4 +139,4 @@ Specialists own their handoffs. The shared Work Board and Feature Registry remai
 
 ## 8. Git and release boundary
 
-The inspected locked branch `game-design` is 8 commits ahead / 0 behind `main`, with `6928a7176d47aefb43755e72364b9980c8399ed9` as merge base. Exact code/test HEAD `e5a1baeb78ef64aa5c252a8d362ee636424bbbb2` passed QA 47337126480 and Archive/Browser 47337126221. This coordinator-owned documentation refresh follows the tested candidate. No merge, PR action, release or deployment was performed; no write was made to `main`; no force-push, reset or history rewrite was used. All writes remained on `game-design`.
+The CI-validated locked branch snapshot `03507cc` was 9 commits ahead / 0 behind `main`, with `6928a7176d47aefb43755e72364b9980c8399ed9` as merge base. Exact code/test HEAD `e5a1baeb78ef64aa5c252a8d362ee636424bbbb2` passed QA 47337126480 and Archive/Browser 47337126221. This coordinator-owned documentation refresh follows the tested candidate. No merge, PR action, release or deployment was performed; no write was made to `main`; no force-push, reset or history rewrite was used. All writes remained on `game-design`.
