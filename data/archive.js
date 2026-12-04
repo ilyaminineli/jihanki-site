@@ -2528,7 +2528,7 @@ const ARCHIVE = {
       description:
         "A wet intersection reflects amber streetlights and traffic signals through mist or rain. Eli identifies this as part of the drive from Miyuki Beach toward Kawaguchiko; the exact junction is not remembered.",
       metadata: {
-        locations: ["Miyuki Beach (Miyukihama)", "Kawaguchiko"],
+        locations: ["Miyukihama", "Kawaguchiko"],
         related: ["photo-155", "photo-156"],
       },
     },
