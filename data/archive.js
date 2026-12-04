@@ -3545,7 +3545,7 @@ const ARCHIVE = {
           "Kawaguchiko",
           "Yamanashi",
         ],
-        related: ["daily-2026-07-23"],
+        related: ["daily-2026-07-23", "photo-260"],
       },
     },
     {
