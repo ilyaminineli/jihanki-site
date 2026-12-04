@@ -69,7 +69,7 @@ for (const id of world.archiveRecordIds || []) {
 for (const path of [
   world.audio?.ambient,
   "assets/jihanki_main.png",
-  "media/photo/photos_from_japan/9.8.26.20.29.png",
+  "media/photo/photos_from_japan/August/9/9.8.26.20.29.png",
 ]) {
   if (!path) continue;
   try {
