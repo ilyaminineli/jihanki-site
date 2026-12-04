@@ -3664,7 +3664,7 @@ const ARCHIVE = {
       description:
         "Takismana (Julia) preparing aubergines and mushrooms in the small SAIKONEON kitchen for Gakupo's birthday meal on 31 July. Transcript 133 now supplies the first-person account linked from this photograph.",
       metadata: {
-        locations: ["Lake Saiko", "SAIKONEON", "Yamanashi"],
+        locations: ["Lake Saiko", "Yamanashi"],
         related: ["daily-2026-07-31", "photo-229"],
       },
     },

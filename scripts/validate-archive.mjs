@@ -863,13 +863,17 @@ if (documentText) {
         report(
           "Shizuoka's Japanese prefecture label is missing from the rendered map.",
         );
-      if (
-        context.window.JIHANKI_GEOGRAPHY?.locations(
-          archiveById.get("first-jihanki-note"),
-        ).includes("SAIKONEON")
-      ) {
+      const saikoneonLocationRecords = Array.from(
+        archiveById.values(),
+      ).filter((record) =>
+        context.window.JIHANKI_GEOGRAPHY?.locations(record).includes(
+          "SAIKONEON",
+        ),
+      );
+      if (saikoneonLocationRecords.length) {
         report(
-          "SAIKONEON is a project/persona reference, not a geographic location.",
+          "SAIKONEON is a project/persona reference, not a geographic location; remove it from location metadata for: " +
+            saikoneonLocationRecords.map((record) => record.id).join(", "),
         );
       }
 
