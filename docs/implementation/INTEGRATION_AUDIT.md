@@ -3,10 +3,10 @@
 **Audit date:** 4 December 2026  
 **Repository:** [ilyaminineli/jihanki-site](https://github.com/ilyaminineli/jihanki-site)  
 **Locked branch:** game-design only  
-**Latest CI-validated `game-design` HEAD:** `03507ccbd8dafade90f61af74e2f15aa7693fc0b` (docs-only commit on implementation/test commit `e5a1baeb78ef64aa5c252a8d362ee636424bbbb2`)  
+**Latest CI-validated `game-design` HEAD:** `f92c3901084539662e913e421f06ace4d1b6e8f7` (documentation-only follow-up on implementation/test commit `e5a1baeb78ef64aa5c252a8d362ee636424bbbb2`)  
 **Current `main` HEAD:** `6928a7176d47aefb43755e72364b9980c8399ed9`  
-**Branch relation at CI-validated HEAD:** 9 commits ahead / 0 behind main; merge base is `6928a7176d47aefb43755e72364b9980c8399ed9`. This is not merge approval.  
-**Current exact-head technical verification:** QA 47338692655 and Archive/Browser 47338692623 both pass on `03507cc`.  
+**Branch relation at CI-validated HEAD:** 10 commits ahead / 0 behind main; merge base is `6928a7176d47aefb43755e72364b9980c8399ed9`. This is not merge approval.  
+**Current exact-head technical verification:** QA [47344514641](https://github.com/ilyaminineli/jihanki-site/actions/runs/47344514641) and Archive/Browser [47344514661](https://github.com/ilyaminineli/jihanki-site/actions/runs/47344514661) both pass on `f92c390`.  
 **Canonical player-facing application:** `index.html`
 
 The tested source tree includes the contextual Return Trace UI rework in the machine host and CRT stylesheet, its browser/static regression assertions, and the regenerated offline-shell fingerprint. This audit is based on remote GitHub source and Actions evidence; no local checkout or working-tree status was available.
@@ -23,19 +23,19 @@ Three Marks and Memory Weave are existing implemented investigations, not propos
 - The active engine requires each connection's endpoints to have been viewed before confirmation. Confirmation is idempotent, saved in game-local state and recorded as a source-provenance-bearing Field Notebook entry.
 - The ordinary machine HOME exits game mode while preserving game progress. BACK TO TRACE is the separate in-mode return from a temporary archive view.
 
-**Automated integration verification is green on the exact tested current code/test HEAD `e5a1baeb`.** QA baseline [47338692655](https://github.com/ilyaminineli/jihanki-site/actions/runs/47338692655) reports 139/139 regression tests. Archive/Browser [47338692623](https://github.com/ilyaminineli/jihanki-site/actions/runs/47338692623) passed 14/14 game-core, 69-dependency reproducible shell, interface hierarchy/shell geometry, 361 archive records/relationships/local paths, 341 media assets and desktop/mobile Chromium at 1440×960 and 390×844 with zero reported page errors/warnings. Browser artifact 15843440943.
+**Automated integration verification is green on exact current branch HEAD `f92c390` (the application/data implementation base is `e5a1baeb`).** QA baseline [47344514641](https://github.com/ilyaminineli/jihanki-site/actions/runs/47344514641) reports 139/139 regression tests. Archive/Browser [47344514661](https://github.com/ilyaminineli/jihanki-site/actions/runs/47344514661) passed 14/14 game-core, 69-dependency reproducible shell, interface hierarchy/shell geometry, 361 archive records/relationships/local paths, 341 media assets and desktop/mobile Chromium at 1440×960 and 390×844 with zero reported page errors/warnings. Browser artifact 15847321633.
 
 **This is ready for owner testing, not release approval.** No uncoached participant session has occurred. Physical-device ergonomics, real assistive-technology use, owner visual acceptance and audible playback remain outstanding. The original JH-UI-001 ledger remains C1–C4 IN_PROGRESS and C5 BLOCKED. No correction is marked SOLVED or DEFERRED.
 
 ## Current-head verification — 4 December 2026
 
-The previously reported offline-shell mismatch and SAIKONEON map-location error have both been corrected. The exact CI-validated branch snapshot is `03507ccbd8dafade90f61af74e2f15aa7693fc0b`, a documentation-only commit on implementation/test commit `e5a1baeb78ef64aa5c252a8d362ee636424bbbb2`.
+The previously reported offline-shell mismatch and SAIKONEON map-location error have both been corrected. The exact CI-validated branch snapshot is `f92c3901084539662e913e421f06ace4d1b6e8f7`, a documentation-only commit on implementation/test commit `e5a1baeb78ef64aa5c252a8d362ee636424bbbb2`.
 
-- **Branch:** `game-design`; current `main` `6928a7176d47aefb43755e72364b9980c8399ed9`; comparison at CI snapshot: 9 ahead / 0 behind.
-- **QA:** [47338692655](https://github.com/ilyaminineli/jihanki-site/actions/runs/47338692655), 139/139 passed.
-- **Archive/Browser:** [47338692623](https://github.com/ilyaminineli/jihanki-site/actions/runs/47338692623), both jobs passed.
+- **Branch:** `game-design`; current `main` `6928a7176d47aefb43755e72364b9980c8399ed9`; comparison at CI snapshot: 10 ahead / 0 behind.
+- **QA:** [47344514641](https://github.com/ilyaminineli/jihanki-site/actions/runs/47344514641), 139/139 passed.
+- **Archive/Browser:** [47344514661](https://github.com/ilyaminineli/jihanki-site/actions/runs/47344514661), both jobs passed.
 - **Archive/reference:** syntax, sitemap (2 public routes), SEO, world/game validation and 14/14 game-core passed; full 139-test diagnostic passed; generated shell covered 69 dependencies and `--check` passed; interface hierarchy/shell geometry passed; archive integrity passed for 361 records, relationships, local paths, Markdown links/anchors, HTML IDs and script references; media manifest current at 341 assets.
-- **Browser:** desktop 1440×960 and mobile/touch 390×844; 2 viewports, `errors: []`, `warnings: []`. Artifact [jihanki-browser-qa-1882](https://github.com/ilyaminineli/jihanki-site/actions/runs/47338692623/artifacts/15843440943).
+- **Browser:** desktop 1440×960 and mobile/touch 390×844; 2 viewports, `errors: []`, `warnings: []`. Artifact [jihanki-browser-qa-1883](https://github.com/ilyaminineli/jihanki-site/actions/runs/47344514661/artifacts/15847321633).
 - **JH-ARC-001 accepted:** false SAIKONEON values were removed only from `metadata.locations` on `photo-233` and `daily-2026-07-31`; narrative references remain. The validator checks every archive record. No feature, relationship, coordinate, room or game mechanic was added.
 - **Acceptance boundary:** no unfamiliar-player session, physical device, real assistive technology, audible playback or owner visual acceptance is claimed. B1 remains unperformed; B2–B3 and C remain gated. JH-UI-001 C1–C4 remain IN_PROGRESS and C5 BLOCKED.
 
@@ -186,16 +186,16 @@ Specialists own their handoffs. The Integration Coordinator updates only the sha
 
 ### Latest CI-validated branch snapshot
 
-CI subject `03507ccbd8dafade90f61af74e2f15aa7693fc0b` is a documentation-only commit on implementation/test candidate `e5a1baeb78ef64aa5c252a8d362ee636424bbbb2`.
+CI subject `f92c3901084539662e913e421f06ace4d1b6e8f7` is a documentation-only commit on implementation/test candidate `e5a1baeb78ef64aa5c252a8d362ee636424bbbb2`.
 
-- QA baseline [47338692655](https://github.com/ilyaminineli/jihanki-site/actions/runs/47338692655): 139/139 tests passed.
-- Archive/Browser [47338692623](https://github.com/ilyaminineli/jihanki-site/actions/runs/47338692623): archive/reference and desktop/mobile Chromium jobs both passed.
+- QA baseline [47344514641](https://github.com/ilyaminineli/jihanki-site/actions/runs/47344514641): 139/139 tests passed.
+- Archive/Browser [47344514661](https://github.com/ilyaminineli/jihanki-site/actions/runs/47344514661): archive/reference and desktop/mobile Chromium jobs both passed.
 - Game-core: 14/14. Offline shell: 69 dependencies regenerated with no diff; `--check` passed. Interface hierarchy/shell geometry passed.
 - Archive validation: 361 runtime records, relationships, local paths, Markdown relative links/anchors, HTML IDs and script references validated.
 - Sitemap/SEO: 2 manifest-backed public canonical routes passed.
 - Media manifest: 341 assets, current.
 - Chromium: 1440×960 desktop and 390×844 mobile/touch; 2 viewports, zero page errors and warnings.
-- Browser artifact: [jihanki-browser-qa-1882](https://github.com/ilyaminineli/jihanki-site/actions/runs/47338692623/artifacts/15843440943), ID 15843440943.
+- Browser artifact: [jihanki-browser-qa-1883](https://github.com/ilyaminineli/jihanki-site/actions/runs/47344514661/artifacts/15847321633), ID 15847321633.
 
 ### Archive geography correction
 
@@ -207,7 +207,7 @@ No unfamiliar-player session; physical device; real screen-reader/assistive-tech
 
 ## 9. Prioritised remaining work
 
-1. **P0 — Uncoached player evaluation (B1).** Arrange and run a real uncoached session for Three Marks and Memory Weave with an unfamiliar participant, consent, a fresh game-save context and recorded device/browser/input details. Observe first-discovery, participant reasoning, documentary/interpretive caveats, global 6 / 6 understanding, Notebook source revisiting and return semantics. Do not show moderator answers or invent findings.
+1. **P0 — Uncoached player evaluation (B1).** Arrange and run a real uncoached session for Three Marks and Memory Weave on exact candidate `f92c390`, with an unfamiliar participant, consent, a fresh disposable game-save context and recorded device/browser/input details. Refresh the moderator protocol and QA guide metadata through their role owners first. Observe first-discovery, participant reasoning, documentary/interpretive caveats, global 6 / 6 understanding, Notebook source revisiting and return semantics. Do not show moderator answers or invent findings.
 2. **P0 — Return Trace owner visual/device review.** Review the photo-02 card's archive/fiction distinction, first-view placement, archive-list and record return hierarchy, Notebook return and HOME versus BACK TO TRACE on intended devices, zoom/orientation, keyboard/focus and actual assistive technology.
 3. **P0 — Owner correction acceptance.** Keep JH-UI-001 C1–C4 IN_PROGRESS and C5 BLOCKED until the original HOME, pictogram, CRT parity, artifact-window and integrated acceptance criteria have relevant browser/device and owner evidence.
 4. **P1 — Physical and assistive technology.** Test physical touch ergonomics and actual keyboard/focus/reading paths on intended devices; conduct real screen-reader/assistive-technology review. Axe/Playwright are not substitutes.
@@ -217,4 +217,4 @@ No unfamiliar-player session; physical device; real screen-reader/assistive-tech
 
 ## 10. Git, branch and release boundary
 
-The CI-validated `game-design` snapshot `03507ccbd8dafade90f61af74e2f15aa7693fc0b` is 9 commits ahead / 0 behind `main` (`6928a7176d47aefb43755e72364b9980c8399ed9`). It is a documentation-only commit on implementation/test commit `e5a1baeb`; QA 47338692655 and Archive/Browser 47338692623 both passed. This is not merge approval. No merge, PR action, release or deployment was performed. No write was made to `main`; no force-push, reset or history rewrite was used. This is repository comparison evidence, not merge approval. No merge, PR action, release or deployment was performed. No write was made to `main`, no force-push/reset/history rewrite was used, and the locked write target remained `game-design`.
+The CI-validated `game-design` snapshot `f92c3901084539662e913e421f06ace4d1b6e8f7` is 10 commits ahead / 0 behind `main` (`6928a7176d47aefb43755e72364b9980c8399ed9`). It is a documentation-only commit on implementation/test commit `e5a1baeb`; QA 47344514641 and Archive/Browser 47344514661 both passed. This is not merge approval. No merge, PR action, release or deployment was performed. No write was made to `main`; no force-push, reset or history rewrite was used. This is repository comparison evidence, not merge approval. No merge, PR action, release or deployment was performed. No write was made to `main`, no force-push/reset/history rewrite was used, and the locked write target remained `game-design`.
