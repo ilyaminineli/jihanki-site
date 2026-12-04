@@ -863,12 +863,11 @@ if (documentText) {
         report(
           "Shizuoka's Japanese prefecture label is missing from the rendered map.",
         );
-      const saikoneonLocationRecords = Array.from(
-        archiveById.values(),
-      ).filter((record) =>
-        context.window.JIHANKI_GEOGRAPHY?.locations(record).includes(
-          "SAIKONEON",
-        ),
+      const saikoneonLocationRecords = Array.from(archiveById.values()).filter(
+        (record) =>
+          context.window.JIHANKI_GEOGRAPHY?.locations(record).includes(
+            "SAIKONEON",
+          ),
       );
       if (saikoneonLocationRecords.length) {
         report(

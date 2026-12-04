@@ -486,7 +486,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Festival / Oishi Park",
-      file: "media/photo/photos_from_japan/addition_1/16.8.26.16.09-2.jpg",
+      file: "media/photo/photos_from_japan/16.8.26.16.09-2.jpg",
       description:
         "Night view of the 2026 Fuji Kawaguchiko Lantern Floating event, with lanterns drifting across the lake. Julia remembers this as an Obon observance, a time for remembering the dead. In her understanding, the spirits draw close to the living during a period of roughly two weeks and are guided back by lanterns released on the water; families write names and wishes on them. The two travellers were given one lantern for their family and wrote everything they wanted to say on that single lantern. This is Julia's recollection of the observance, not an independently researched statement of religious doctrine.",
       metadata: {
@@ -501,7 +501,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Festival / Oishi Park",
-      file: "media/photo/photos_from_japan/addition_1/addition_1 (2).jpg",
+      file: "media/photo/photos_from_japan/addition_1 (2).jpg",
       description:
         "Lanterns are prepared along the shore before being set afloat. Julia remembers that each family wrote names and family wishes on its lantern as part of the Obon memorial observance.",
       metadata: {
@@ -516,7 +516,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Festival / Oishi Park",
-      file: "media/photo/photos_from_japan/addition_1/addition_1 (3).jpg",
+      file: "media/photo/photos_from_japan/addition_1 (3).jpg",
       description:
         "The lantern identifies the event as Mt. Fuji Lantern Floating at Lake Kawaguchiko. Julia recalls the gathering as part of Obon, where lights on the water help guide the spirits of the dead back.",
       metadata: {
@@ -531,7 +531,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Festival / Oishi Park",
-      file: "media/photo/photos_from_japan/addition_1/addition_1 (4).jpg",
+      file: "media/photo/photos_from_japan/addition_1 (4).jpg",
       description:
         "A personal message is written on a lantern before it is carried to the water. Julia remembers writing the messages and wishes they shared on the single lantern given to their family.",
       metadata: {
@@ -546,7 +546,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Festival / Oishi Park",
-      file: "media/photo/photos_from_japan/addition_1/addition_1 (5).jpg",
+      file: "media/photo/photos_from_japan/addition_1 (5).jpg",
       description:
         "A close view of a lantern carrying a handwritten message at the lake event, one of the family lanterns used in the Obon observance.",
       metadata: {
@@ -561,7 +561,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kadoya Shoten / shop interior",
-      file: "media/photo/photos_from_japan/addition_1/18.8.26.09.18.jpg",
+      file: "media/photo/photos_from_japan/18.8.26.09.18.jpg",
       description:
         "The old-fashioned counter inside Kadoya Shoten (かどや商店), a Nagahama shop.",
       metadata: {
@@ -581,7 +581,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Fujiyoshida / restaurant signs",
-      file: "media/photo/photos_from_japan/addition_1/18.8.26.11.08-4.jpg",
+      file: "media/photo/photos_from_japan/18.8.26.11.08-4.jpg",
       metadata: { locations: ["Fujiyoshida", "Yamanashi"] },
       description:
         "Roadside signs for Saizeriya and Kappa Sushi in the Fujiyoshida area. Saizeriya was nearby to McDonald’s 139 and became the second-favourite restaurant after McDonald’s: an inexpensive pizza place they first left because they could not work out how to order or pay, then returned to after seeing the pizza.",
@@ -593,7 +593,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Unidentified shrine fragments",
-      file: "media/photo/photos_from_japan/addition_1/19.8.26.13.26.jpg",
+      file: "media/photo/photos_from_japan/19.8.26.13.26.jpg",
       description:
         "A torii stands over a small water feature beneath dense greenery. It is kept separate from named shrine records pending confirmation.",
     },
@@ -604,7 +604,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Katori Jingu / Shrine",
-      file: "media/photo/photos_from_japan/addition_1/19.8.26.13.17.jpg",
+      file: "media/photo/photos_from_japan/19.8.26.13.17.jpg",
       description: "The vermilion tower gate, Katori Jingu.",
       metadata: {
         locations: ["Katori Jingu", "Katori"],
@@ -617,7 +617,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Katori Jingu / Shrine",
-      file: "media/photo/photos_from_japan/addition_1/19.8.26.13.03.jpg",
+      file: "media/photo/photos_from_japan/19.8.26.13.03.jpg",
       description:
         "A frontal view of the large vermilion tower gate at Katori Jingu.",
       metadata: {
@@ -631,7 +631,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Katori Jingu / Shrine",
-      file: "media/photo/photos_from_japan/addition_1/19.8.26.12.55-3.jpg",
+      file: "media/photo/photos_from_japan/19.8.26.12.55-3.jpg",
       description:
         "A closer view of the shrine’s vermilion gate and timber structure.",
       metadata: {
@@ -645,7 +645,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Katori Jingu / Shrine",
-      file: "media/photo/photos_from_japan/addition_1/19.8.26.12.46.jpg",
+      file: "media/photo/photos_from_japan/19.8.26.12.46.jpg",
       description:
         "A stone torii marks the approach to a wooded shrine precinct in the Katori sequence.",
       metadata: {
@@ -659,7 +659,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Katori / Railway and streets",
-      file: "media/photo/photos_from_japan/addition_1/19.8.26.12.30.jpg",
+      file: "media/photo/photos_from_japan/19.8.26.12.30.jpg",
       description:
         "A street sign explicitly reads 香取 / Katori, establishing the locality of this photograph.",
       metadata: {
@@ -673,7 +673,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Katori / Railway and streets",
-      file: "media/photo/photos_from_japan/addition_1/19.8.26.12.14.jpg",
+      file: "media/photo/photos_from_japan/19.8.26.12.14.jpg",
       description:
         "A railway-side pole is marked かとり / Katori, identifying Katori Station.",
       metadata: {
@@ -687,7 +687,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Haneda / Airport",
-      file: "media/photo/photos_from_japan/addition_1/19.8.26.18.27-3.jpg",
+      file: "media/photo/photos_from_japan/19.8.26.18.27-3.jpg",
       description:
         "An aircraft at Haneda Airport seen from the observation-deck area. Julia identifies it as a Japan Airlines aircraft and remembers this as the meaningful aircraft photograph from their final evening in Japan.",
       metadata: {
@@ -701,7 +701,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Haneda / Airport",
-      file: "media/photo/photos_from_japan/addition_1/19.8.26.18.27.jpg",
+      file: "media/photo/photos_from_japan/19.8.26.18.27.jpg",
       description:
         "A wider view of the Haneda night apron. Julia considered it a duplicate of the closer Japan Airlines photograph.",
       metadata: {
@@ -716,7 +716,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Haneda / Airport",
-      file: "media/photo/photos_from_japan/addition_1/19.8.26.18.26-3.jpg",
+      file: "media/photo/photos_from_japan/19.8.26.18.26-3.jpg",
       description:
         "An ANA aircraft and airport terminal seen from the airside window.",
       metadata: {
@@ -730,7 +730,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Haneda / Airport",
-      file: "media/photo/photos_from_japan/addition_1/19.8.26.18.34-2.jpg",
+      file: "media/photo/photos_from_japan/19.8.26.18.34-2.jpg",
       description:
         "The airport exit leading toward the observation deck at Tokyo International Airport. Julia remembers spending a wonderful final evening in Japan there; she explicitly wants this photograph retained.",
       metadata: {
@@ -744,7 +744,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Airport hotel / unidentified location",
-      file: "media/photo/photos_from_japan/addition_1/addition_1 (19).jpg",
+      file: "media/photo/photos_from_japan/addition_1 (19).jpg",
       description:
         "A long hotel corridor with numbered room doors. Julia identifies the setting as an airport hotel reached after a long journey. The photograph does not establish the hotel's name, airport or terminal.",
     },
@@ -755,7 +755,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Airport hotel / unidentified location",
-      file: "media/photo/photos_from_japan/addition_1/addition_1 (20).jpg",
+      file: "media/photo/photos_from_japan/addition_1 (20).jpg",
       description:
         "A vending machine inside the airport-hotel sequence. The adjacent corridor photograph and this frame appear to document the same accommodation, but the hotel name and airport are not identified.",
     },
@@ -766,7 +766,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Unidentified travel retail",
-      file: "media/photo/photos_from_japan/addition_1/addition_1 (21).jpg",
+      file: "media/photo/photos_from_japan/addition_1 (21).jpg",
       description:
         "A retail display for Tokyo Banana souvenirs. No terminal or shop name is visible.",
     },
@@ -777,7 +777,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Lake Saiko / Running",
-      file: "media/photo/photos_from_japan/addition_1/IMG_7969.jpg",
+      file: "media/photo/photos_from_japan/IMG_7969.jpg",
       description:
         "A Garmin activity screen explicitly labels Saiko Lake / 西湖 and records a 9.79 km run on 26 July. Julia remembers this as part of her regular morning running routine around Lake Saiko while staying at SAIKONEON; she ran roughly twice a week, so this is one record of an ordinary recurring practice rather than a one-off expedition.",
       metadata: {
@@ -791,7 +791,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Arakurayama / Chureito Pagoda",
-      file: "media/photo/photos_from_japan/addition_1/26.7.26.20.02.jpg",
+      file: "media/photo/photos_from_japan/26.7.26.20.02.jpg",
       description:
         "The five-storey silhouette is identified as Chureito Pagoda at Arakurayama Sengen Park by the matching night photographs from the 26 July Arakura Shrine visit. The field note records Mount Fuji, an almost full Moon and the lights of the towns below.",
       metadata: {
@@ -806,7 +806,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Unidentified everyday fragments",
-      file: "media/photo/photos_from_japan/addition_1/30.7.26.19.49.jpg",
+      file: "media/photo/photos_from_japan/30.7.26.19.49.jpg",
       description:
         "A close view of juice and beverage cartons in a store; no branch or town is identifiable.",
     },
@@ -817,7 +817,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kyoto / City map",
-      file: "media/photo/photos_from_japan/addition_1/addition_1 (25).jpg",
+      file: "media/photo/photos_from_japan/addition_1 (25).jpg",
       description:
         "A map screenshot explicitly labelled 京都市 / Kyoto City, with a hand-drawn circle around a central area of the city.",
       metadata: {
@@ -831,7 +831,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Vending machines / unplaced",
-      file: "media/photo/photos_from_japan/addition_1/29.7.26.22.26-2.jpg",
+      file: "media/photo/photos_from_japan/29.7.26.22.26-2.jpg",
       description:
         "Four illuminated vending machines stand in a dark roadside or parking area; the exact site is unknown.",
     },
@@ -842,7 +842,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Vending machines / unplaced",
-      file: "media/photo/photos_from_japan/addition_1/26.7.26.18.24-3.jpg",
+      file: "media/photo/photos_from_japan/26.7.26.18.24-3.jpg",
       description:
         "A small group of vending machines and a person are visible at night beneath a wooded slope.",
     },
@@ -853,7 +853,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Yamanashi / Roadside machines",
-      file: "media/photo/photos_from_japan/addition_1/22.7.26.11.35.jpg",
+      file: "media/photo/photos_from_japan/22.7.26.11.35.jpg",
       description:
         "A roadside vending machine carries a prominent WELCOME to YAMANASHI sign.",
       metadata: {
@@ -867,7 +867,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Yamanashi / Roadside machines",
-      file: "media/photo/photos_from_japan/addition_1/21.7.26.23.01.jpg",
+      file: "media/photo/photos_from_japan/21.7.26.23.01.jpg",
       description:
         "A night photograph of a vending machine displaying the WELCOME to YAMANASHI sign.",
       metadata: {
@@ -881,7 +881,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Yamanashi / Roadside machines",
-      file: "media/photo/photos_from_japan/addition_1/21.7.26.23.01-2.jpg",
+      file: "media/photo/photos_from_japan/21.7.26.23.01-2.jpg",
       description:
         "A closer night view of the machine and its Yamanashi welcome placard.",
       metadata: {
@@ -895,7 +895,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Yamanashi / Roadside machines",
-      file: "media/photo/photos_from_japan/addition_1/5.8.26.21.01-2.jpg",
+      file: "media/photo/photos_from_japan/5.8.26.21.01-2.jpg",
       description:
         "A person uses the green public telephone inside a glass booth beside the Yamanashi welcome-sign vending machine. This is a distinct moment at the same telephone-and-vending-machine stop seen in the related night frames, not the empty composition.",
       metadata: {
@@ -910,7 +910,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Unidentified found objects",
-      file: "media/photo/photos_from_japan/addition_1/addition_1 (32).jpg",
+      file: "media/photo/photos_from_japan/addition_1 (32).jpg",
       description:
         "A dramatic horned figure is displayed behind glass. The venue is not identified by the image.",
     },
@@ -921,7 +921,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Yamanashi / Roadside machines",
-      file: "media/photo/photos_from_japan/addition_1/5.8.26.20.54-4.jpg",
+      file: "media/photo/photos_from_japan/5.8.26.20.54-4.jpg",
       description:
         "A public telephone booth and illuminated vending machine at night, from the first-evening Lake Saiko telephone-booth sequence. The empty composition repeats the earlier kiosk view; a linked photograph records a separate moment with a person using the telephone.",
       metadata: {
@@ -936,7 +936,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Unidentified roadside fragments",
-      file: "media/photo/photos_from_japan/addition_1/4.8.26.14.04.jpg",
+      file: "media/photo/photos_from_japan/4.8.26.14.04.jpg",
       description:
         "A pair of outdoor vending machines beside a shopfront; no place name is visible.",
     },
@@ -947,7 +947,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Unidentified roadside fragments",
-      file: "media/photo/photos_from_japan/addition_1/3.8.26.20.02-3.jpg",
+      file: "media/photo/photos_from_japan/3.8.26.20.02-3.jpg",
       description:
         "A vending machine is partly concealed by foliage in a dark roadside setting.",
     },
@@ -958,7 +958,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Jihanki / collected drinks",
-      file: "media/photo/photos_from_japan/addition_1/8.8.26.15.21.jpg",
+      file: "media/photo/photos_from_japan/8.8.26.15.21.jpg",
       description:
         "Several BOSS Rainbow Mountain Blend cans gathered in a travel bag. Julia remembers picking up a number of these drinks from a jihanki because the rainbow-coloured packaging made the joke of drinking “forbidden coffee” in Japan amusing. This is the bagged-can photograph, distinct from a linked landscape photograph showing a single can carried into the landscape.",
       metadata: {
@@ -972,7 +972,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Unidentified accommodation",
-      file: "media/photo/photos_from_japan/addition_1/addition_1 (37).jpg",
+      file: "media/photo/photos_from_japan/addition_1 (37).jpg",
       description:
         "A traditional-style room with a television, console and low table; the accommodation is not identified.",
     },
@@ -983,7 +983,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "SAIKONEON / accommodation interiors",
-      file: "media/photo/photos_from_japan/addition_2/addition_2 (1).jpg",
+      file: "media/photo/photos_from_japan/addition_2 (1).jpg",
       description:
         "The large room at SAIKONEON, with exposed timber roof framing, a timber floor, futons and a shared work table. Julia says the former “loft-style” label was misleading: she remembers this as a traditional-style Japanese room, not an industrial loft.",
       metadata: {
@@ -998,7 +998,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Accommodation interiors / possible SAIKONEON sequence",
-      file: "media/photo/photos_from_japan/addition_2/21.7.26.22.55.jpg",
+      file: "media/photo/photos_from_japan/21.7.26.22.55.jpg",
       description:
         "A smaller sleeping room with the same exposed timber roof structure as the larger room identified by Julia as SAIKONEON. The adjacent source-file sequence and matching interior details suggest it belongs to the same accommodation, but Julia's spoken correction maps specifically to the larger room photograph; this smaller room remains a probable companion view.",
       metadata: {
@@ -1012,7 +1012,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Unidentified garden / roadside",
-      file: "media/photo/photos_from_japan/addition_2/addition_2 (3).jpg",
+      file: "media/photo/photos_from_japan/addition_2 (3).jpg",
       description:
         "A roadside garden with moss, rocks and a convex traffic mirror; the site name is not shown.",
     },
@@ -1023,7 +1023,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kanto / Transit fragment",
-      file: "media/photo/photos_from_japan/addition_2/21.7.26.17.43.jpg",
+      file: "media/photo/photos_from_japan/21.7.26.17.43.jpg",
       description:
         "A Keikyu bus ticket machine with a visible on-screen timestamp of 21 July 2026, 20:42. The exact station is not identifiable.",
     },
@@ -1034,7 +1034,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Unidentified vending machines",
-      file: "media/photo/photos_from_japan/addition_2/addition_2 (5).jpg",
+      file: "media/photo/photos_from_japan/addition_2 (5).jpg",
       description:
         "An outdoor vending machine stands between planters and a shop wall; exact location unknown.",
     },
@@ -1045,7 +1045,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Unidentified road and tunnel",
-      file: "media/photo/photos_from_japan/addition_2/addition_2 (6).jpg",
+      file: "media/photo/photos_from_japan/addition_2 (6).jpg",
       description:
         "A two-lane road enters a tunnel cut through a wooded slope. The sign does not identify it as Uno-Misaki Tunnel.",
     },
@@ -1056,7 +1056,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Unidentified vending machines",
-      file: "media/photo/photos_from_japan/addition_2/addition_2 (7).jpg",
+      file: "media/photo/photos_from_japan/addition_2 (7).jpg",
       description:
         "A cluster of vending machines stands beside a planter and wooden bench, in a hillside setting.",
     },
@@ -1067,7 +1067,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Katori / Railway and streets",
-      file: "media/photo/photos_from_japan/addition_2/addition_2 (9).jpg",
+      file: "media/photo/photos_from_japan/addition_2 (9).jpg",
       description:
         "A station notice says the toilets are to the right after leaving the station building; the red-painted station structure matches the Katori Station sequence.",
       metadata: {
@@ -1081,7 +1081,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Katori / Railway and streets",
-      file: "media/photo/photos_from_japan/addition_2/addition_2 (10).jpg",
+      file: "media/photo/photos_from_japan/addition_2 (10).jpg",
       description:
         "The interior of a small red-painted station building, with the platform and tracks visible through the windows.",
       metadata: {
@@ -1095,7 +1095,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Katori / Local streets",
-      file: "media/photo/photos_from_japan/addition_2/addition_2 (11).jpg",
+      file: "media/photo/photos_from_japan/addition_2 (11).jpg",
       description:
         "A faded 通学路 / school route sign on a residential street in the Katori-area photo sequence.",
       metadata: {
@@ -1109,7 +1109,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Katori / Local streets",
-      file: "media/photo/photos_from_japan/addition_2/addition_2 (12).jpg",
+      file: "media/photo/photos_from_japan/addition_2 (12).jpg",
       description:
         "A traditional Japanese house and hedge beside a quiet local road in the Katori-area sequence.",
       metadata: {
@@ -1123,7 +1123,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Katori / Local streets",
-      file: "media/photo/photos_from_japan/addition_2/addition_2 (13).jpg",
+      file: "media/photo/photos_from_japan/addition_2 (13).jpg",
       description:
         "A rural road runs beside fields and homes on the edge of a wooded area.",
       metadata: {
@@ -1137,7 +1137,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Katori / Local streets",
-      file: "media/photo/photos_from_japan/addition_2/addition_2 (14).jpg",
+      file: "media/photo/photos_from_japan/addition_2 (14).jpg",
       description:
         "A carefully kept roadside garden in a residential part of the Katori-area sequence.",
       metadata: {
@@ -1151,7 +1151,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Katori / Local streets",
-      file: "media/photo/photos_from_japan/addition_2/addition_2 (15).jpg",
+      file: "media/photo/photos_from_japan/addition_2 (15).jpg",
       description:
         "A long stone wall and wooden fence beside the road, photographed in strong afternoon light.",
       metadata: {
@@ -2180,7 +2180,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Mount Fuji / upper ascent",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (1).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (1).jpg",
       description:
         "A mountain toilet and rest facility on the upper Mount Fuji approach. The station is not recalled; it may have been in the upper-middle section. Exact station unknown.",
       metadata: {
@@ -2195,7 +2195,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Unidentified shrine approaches",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (2).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (2).jpg",
       description:
         "A stone stairway rises through dense trees toward a small shrine entrance flanked by guardian figures. No readable shrine name is visible.",
       metadata: {
@@ -2210,7 +2210,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Unidentified temple or shrine architecture",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (3).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (3).jpg",
       description:
         "A large traditional timber building stands above a carefully clipped stone garden. Its architecture is visible, but no sign establishes the institution or exact location.",
       metadata: {
@@ -2225,7 +2225,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Night shrines and thresholds",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (4).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (4).jpg",
       description:
         "A row of red torii glows among trees beside a road at night. The shrine name is not visible.",
       metadata: {
@@ -2240,7 +2240,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Mount Fuji / upper ascent",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (5).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (5).jpg",
       description:
         "Chain-railed volcanic slope on the upper Mount Fuji climb. The exact location on the slope is not recalled and remains unassigned.",
       metadata: {
@@ -2255,7 +2255,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Mount Fuji / upper ascent",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (6).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (6).jpg",
       description:
         "Red volcanic scoria on the Mount Fuji ascent, photographed some kilometres before the summit. The exact station remains unknown.",
       metadata: {
@@ -2270,7 +2270,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Fuji City / Tagonoura Minato Park",
-      file: "media/photo/photos_from_japan/addition_3/9.8.26.20.23.jpg",
+      file: "media/photo/photos_from_japan/9.8.26.20.23.jpg",
       description:
         "A close view of Fujisan Dragon Tower at Tagonoura Minato Park, Fuji City. Julia remembers the seaside outing as a drive of a little over an hour from where they were staying and was surprised that the observation deck was open around the clock. She also remembers it as lily season; the opening-hours detail is preserved as her recollection.",
       metadata: {
@@ -2290,7 +2290,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Fuji City / Tagonoura Minato Park",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (8).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (8).jpg",
       description:
         "A more distant view of Fujisan Dragon Tower at Tagonoura Minato Park, Fuji City. Julia places it in the same seaside outing, a little over an hour by car from their stay, and remembers the tower as accessible around the clock. The lilies she mentions belong to the wider outing, not necessarily to this exact frame.",
       metadata: {
@@ -2310,7 +2310,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kyoto / way to Kinkaku-ji",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (9).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (9).jpg",
       description:
         "Kyoto road sign pointing toward Kinkaku-ji. The road led toward one of the intended destinations; the exact intersection is not recorded.",
       metadata: {
@@ -2325,7 +2325,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kyoto / Kinkaku-ji",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (10).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (10).jpg",
       description:
         "The Golden Pavilion stands above its pond, with the gold-leaf exterior and surrounding garden directly identifying Kinkaku-ji (Rokuon-ji).",
       metadata: {
@@ -2340,7 +2340,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kyoto / Genko-an",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (11).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (11).jpg",
       description:
         "A view across Genko-an’s traditional veranda and planted courtyard.",
       metadata: {
@@ -2355,7 +2355,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kyoto / Genko-an",
-      file: "media/photo/photos_from_japan/addition_3/11.8.26.10.43.jpg",
+      file: "media/photo/photos_from_japan/11.8.26.10.43.jpg",
       description:
         "A broad engawa opens onto Genko-an’s garden, with timber posts, a small tree and carefully arranged stones.",
       metadata: {
@@ -2370,7 +2370,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kyoto / Genko-an",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (13).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (13).jpg",
       description:
         "A tatami-floored corridor connects the temple rooms, with calligraphy panels and shoji screens. Confirmed as Genko-an.",
       metadata: {
@@ -2385,7 +2385,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Lake Saiko / residency and campground",
-      file: "media/photo/photos_from_japan/addition_3/22.7.26.18.14-3.jpg",
+      file: "media/photo/photos_from_japan/22.7.26.18.14-3.jpg",
       description:
         "The illuminated PICA Fuji Saiko sign. Julia remembers passing it on the familiar road and feeling that home was close.",
       metadata: {
@@ -2400,7 +2400,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Night streets / unidentified locality",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (15).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (15).jpg",
       description:
         "A narrow residential street recedes beneath sparse streetlights. No readable sign or landmark establishes the city.",
       metadata: {
@@ -2415,7 +2415,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Urban water and infrastructure",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (16).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (16).jpg",
       description:
         "A lit bridge crosses a broad urban river, with apartment blocks and reflections along the banks. The river and city are not identified from this frame alone.",
       metadata: {
@@ -2430,7 +2430,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Tokyo / municipal systems and night streets",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (17).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (17).jpg",
       description:
         "The Japanese notices name 墨田区すみだ清掃事務所 (Sumida Ward’s cleaning office) and the 本所警察署 / 向島警察署 police stations. The photograph is therefore located in Sumida Ward, Tokyo; the exact street is not established.",
       metadata: {
@@ -2445,7 +2445,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Tokyo / Skytree",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (18).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (18).jpg",
       description:
         "Tokyo Skytree is visible in the distance above a narrow residential street, identifying this as a Tokyo night scene.",
       metadata: {
@@ -2460,7 +2460,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Urban infrastructure / unidentified locality",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (19).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (19).jpg",
       description:
         "An elevated expressway and adjoining pedestrian space are illuminated at night. The exact interchange and city remain unidentified.",
       metadata: {
@@ -2475,7 +2475,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Yamanashi / forest boundaries",
-      file: "media/photo/photos_from_japan/addition_3/23.7.26.12.21-2.jpg",
+      file: "media/photo/photos_from_japan/23.7.26.12.21-2.jpg",
       description:
         "The timber post bears the vertical inscription 環境庁 (Environment Agency) and 山梨県 (Yamanashi Prefecture), indicating a prefectural forest or trail-management marker. The exact forest parcel is not identified.",
       metadata: {
@@ -2490,7 +2490,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Yamanashi / forest and memory",
-      file: "media/photo/photos_from_japan/addition_3/26.7.26.11.24.jpg",
+      file: "media/photo/photos_from_japan/26.7.26.11.24.jpg",
       description:
         "A weathered stone carries a long Japanese inscription in a wooded setting. Its text is not fully legible, so no specific monument is assigned.",
       metadata: {
@@ -2505,7 +2505,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Saiko area / Yokosawa Sabo",
-      file: "media/photo/photos_from_japan/addition_3/27.7.26.13.16-2.jpg",
+      file: "media/photo/photos_from_japan/27.7.26.13.16-2.jpg",
       description:
         "The sign names Yokosawa Sabo (横沢砂防堰堤) and Yamanashi Prefecture’s Tsuru Construction Office. The structure is somewhere near Lake Saiko and the nearest mountain; exact coordinates are unavailable.",
       metadata: {
@@ -2520,7 +2520,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Yamanashi / water landscapes",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (23).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (23).jpg",
       description:
         "A calm reservoir or dammed lake sits below forested hills. It is grouped with the forest and erosion-control photographs, but the individual water body is not named.",
       metadata: {
@@ -2535,7 +2535,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kyoto / found objects",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (24).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (24).jpg",
       description:
         "A Nintendo DS is shown open with a game running. It connects thematically to the Kyoto Banbutsu Sōzō-bō shop visit and the trip note about finding a DS, but the photograph itself does not show the shop.",
       metadata: {
@@ -2550,7 +2550,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kyoto / festival and ritual objects",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (25).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (25).jpg",
       description:
         "A suspended display of Japanese lanterns includes the visible inscription 祇園祭 (Gion Matsuri). The image supports a Gion-festival association, but not a specific event date or venue.",
       metadata: {
@@ -2565,7 +2565,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kyoto / Japan Kanji Museum & Library",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (26).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (26).jpg",
       description:
         "The exhibition sign reads 2025年「今年の漢字」 and the large calligraphy is 熊 (kuma, “bear”), identifying the Japan Kanji Museum & Library in Gion, Kyoto.",
       metadata: {
@@ -2585,7 +2585,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Iga-Ueno / Ueno Castle at night",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (27).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (27).jpg",
       description:
         "Nighttime approach to Ueno Castle (Iga-Ueno), with a lit stairway and vermilion bridge leading toward an illuminated white structure.",
       metadata: {
@@ -2600,7 +2600,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Night streets / unidentified locality",
-      file: "media/photo/photos_from_japan/addition_3/14.8.26.21.44-4.jpg",
+      file: "media/photo/photos_from_japan/14.8.26.21.44-4.jpg",
       description:
         "A wet intersection reflects amber streetlights and traffic signals through mist or rain. No place name is visible.",
       metadata: {
@@ -2615,7 +2615,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Fujiyoshida / roadside food stop",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (29).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (29).jpg",
       description:
         "McDonald’s 139 Fujiyoshida, with Mount Fuji visible through the window. Julia remembers it as their favourite McDonald’s during the stay; Saizeriya, pictured among the roadside signs elsewhere in the archive, was their second-favourite restaurant.",
       metadata: {
@@ -2630,7 +2630,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Gokodai / Mount Ashiwada",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (30).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (30).jpg",
       description:
         "The Gokodai lookout on Mount Ashiwada. Julia remembers a long, hot walk to the viewpoint, strong wind at the top and clouds moving through the lookout — clouds, not fog. She found a sheltered place between the rocks to rest before photographing the view.",
       metadata: {
@@ -2645,7 +2645,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Gokodai / Mount Ashiwada",
-      file: "media/photo/photos_from_japan/addition_3/addition_3 (31).jpg",
+      file: "media/photo/photos_from_japan/addition_3 (31).jpg",
       description:
         "Another view of the Gokodai lookout on Mount Ashiwada. Julia's recollection of this outing describes strong wind and clouds passing through the viewpoint, not fog; she sheltered between the rocks before continuing to photograph the surroundings. This remains a distinct frame from its companion photograph.",
       metadata: {
@@ -2660,7 +2660,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Iga-Ueno / Ueno Castle",
-      file: "media/photo/photos_from_japan/addition_3/12.8.26.18.04-2.jpg",
+      file: "media/photo/photos_from_japan/12.8.26.18.04-2.jpg",
       description:
         "Ueno Castle (Iga-Ueno), with its illuminated keep and massive stone rampart at night.",
       metadata: {
@@ -2675,7 +2675,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Satyam 1 / former Kamikuishiki compound",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (1).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (1).jpg",
       description:
         "Present-day grassy clearing and tree at the Satyam 1 site in former Kamikuishiki. The image does not show the former Satyam No. 7 sarin-production plant.",
       metadata: {
@@ -2696,7 +2696,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Aokigahara / Fugaku Wind Cave",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (2).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (2).jpg",
       description:
         "The sign reads 富岳風穴 / 天然冷蔵庫 (Fugaku Wind Cave / natural refrigerator).",
       metadata: {
@@ -2711,7 +2711,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kyoto / public transport",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (3).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (3).jpg",
       description:
         "Kyoto City Bus stop Senbon Kitaoji (千本北大路). Kyoto City Transport’s official timetable lists the stop.",
       metadata: {
@@ -2726,7 +2726,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Tokyo area / urban infrastructure",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (4).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (4).jpg",
       description:
         "City skyline near Tokyo; the exact city, ward and camera position remain unidentified.",
       metadata: {
@@ -2741,7 +2741,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Lake Saiko / public transport",
-      file: "media/photo/photos_from_japan/addition_4/23.7.26.08.21.jpg",
+      file: "media/photo/photos_from_japan/23.7.26.08.21.jpg",
       description:
         "The sign reads 西湖東口 (Saiko East Gate) and identifies local sightseeing-bus service.",
       metadata: {
@@ -2756,7 +2756,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Arrival / Haneda and Shinjuku",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (6).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (6).jpg",
       description:
         "Ticket records Haneda Airport Terminal 3 to Shinjuku Station West Exit, 21 July 2026, 21:00 departure.",
       metadata: {
@@ -2771,7 +2771,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Lake Saiko / 2 August 2026",
-      file: "media/photo/photos_from_japan/addition_4/2.8.26.16.38.jpg",
+      file: "media/photo/photos_from_japan/2.8.26.16.38.jpg",
       description:
         "A bright light and its reflection appear above a lakeshore, with tents and parked cars along the water. The renamed source file records 2 August 2026 at 16:38. This image is no longer assigned to the 15 August Nagahama Furusato Festival; its exact event or camera position is not asserted.",
       metadata: {
@@ -2789,7 +2789,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Nagahama Furusato Festival / 15 August 2026",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (8).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (8).jpg",
       description:
         "Fireworks photographed at the Nagahama Furusato Festival on 15 August 2026. This is the retained event photograph; the separate lakeshore image is dated 2 August and is not an earlier frame in this sequence.",
       metadata: {
@@ -2808,7 +2808,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Niikura Tunnel / emergency infrastructure",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (9).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (9).jpg",
       description:
         "Fire-hydrant cabinet and R-7 emergency telephone inside Niikura Tunnel (新倉河口湖トンネル). Julia remembers the tunnel as 2.48 kilometres long, with a pedestrian and cycling path. She first found it frightening to enter alone; after several rides, it became familiar.",
       metadata: {
@@ -2823,7 +2823,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Niikura Tunnel / emergency infrastructure",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (10).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (10).jpg",
       description:
         "Close view of the R-7 emergency SOS telephone inside Niikura Tunnel (新倉河口湖トンネル). Julia remembers the full tunnel as 2.48 kilometres long and recalls using its pedestrian and cycling path.",
       metadata: {
@@ -2838,7 +2838,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Nagahama / local shop and contact",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (11).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (11).jpg",
       description:
         "The shop sign reads かどや商店 and 河口湖の地酒. This is the shop of the man contacted in Saiko, who introduced himself in Japanese as: 「山梨県河口湖のかどや商店の三浦正重でさ」. The original wording is retained without assuming a romanized reading for his name. A regional tourism listing gives the address as Nagahama 1338-7, Fujikawaguchiko.",
       metadata: {
@@ -2858,7 +2858,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Fujisan Dragon Tower / Tagonoura Minato Park",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (12).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (12).jpg",
       description:
         "Night waterfront panorama from Fujisan Dragon Tower at Tagonoura Minato Park, Fuji City, Shizuoka.",
       metadata: {
@@ -2878,7 +2878,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Tagonoura Port / Fuji City",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (13).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (13).jpg",
       description:
         "Tsunami-hazard map explicitly identifies 田子の浦港 (Tagonoura Port), Fuji City.",
       metadata: {
@@ -2893,7 +2893,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Tagonoura Port / Fuji City",
-      file: "media/photo/photos_from_japan/addition_4/9.8.26.20.49.jpg",
+      file: "media/photo/photos_from_japan/9.8.26.20.49.jpg",
       description:
         "Marker reads 田子の浦港管理事務所 (Tagonoura Port Management Office).",
       metadata: {
@@ -2908,7 +2908,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Tenjoyama / Mt. Fuji Panoramic Ropeway",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (15).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (15).jpg",
       description:
         "High view of Lake Kawaguchi from the ropeway route; gondola and cableway match Tenjoyama.",
       metadata: {
@@ -2929,7 +2929,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Tenjoyama / Mt. Fuji Panoramic Ropeway",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (16).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (16).jpg",
       description:
         "Ropeway cable and station structure with Lake Kawaguchi beyond.",
       metadata: {
@@ -2950,7 +2950,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Roads and tunnels / unidentified locality",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (17).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (17).jpg",
       description:
         "Tunnel photographed from inside a moving vehicle; route and tunnel name unknown.",
       metadata: {
@@ -2965,7 +2965,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kyoto–Otsu / connecting transit corridor",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (18).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (18).jpg",
       description:
         "Underground stairway/passage in the connecting transit corridor serving Demachiyanagi, Sanjo and Otsu. No exact station entrance or transfer point is assigned.",
       metadata: {
@@ -2987,7 +2987,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kyoto / street infrastructure",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (19).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (19).jpg",
       description:
         "Directional signs include 高野, 堀川北大路 and 千本丸太町; exact camera point unknown.",
       metadata: {
@@ -3002,7 +3002,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kyoto / Genko-an visitor-book memory",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (20).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (20).jpg",
       description:
         "Genko-an guestbook, dated 8 August 2026. The lower entry is signed エリ＆タキスマナ (Eli & Takismana) and thanks the hosts for the visit and the building’s history.",
       metadata: {
@@ -3023,7 +3023,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kyoto / Jihanki and bus-stop area",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (21).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (21).jpg",
       description:
         "An alcohol vending machine marked 酒 beside the Kitaoji Shinmachi bus stop (北大路新町) in Kyoto.",
       metadata: {
@@ -3038,7 +3038,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kyoto–Otsu / connecting transit corridor",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (22).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (22).jpg",
       description:
         "Exit 8 / escalator sign for the connecting passage serving Demachiyanagi, Sanjo and Otsu. This is a Kyoto transit connection; the exact station-level camera position is unassigned.",
       metadata: {
@@ -3060,7 +3060,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kansai / Kyoto–Osaka journey",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (23).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (23).jpg",
       description:
         "Indoor crane/prize-machine arcade somewhere along the journey between Kyoto and Osaka. The exact town and venue are unknown; it is not assigned to a named arcade.",
       metadata: {
@@ -3075,7 +3075,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Osaka / Osaka Castle",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (24).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (24).jpg",
       description:
         "A view of Osaka Castle from the opposite bank. Julia clarifies that they were standing on land across from the castle, not aboard a sightseeing boat; she does not see a boat in this frame. This is the opposite-bank view, not the boat photograph.",
       metadata: {
@@ -3090,7 +3090,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Osaka / Osaka Castle",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (25).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (25).jpg",
       description:
         "A view of Osaka Castle's stone ramparts with the boat visible in this frame. Julia corrects the previous “moat” label for this image and identifies it as the boat photograph; the waterway is not labelled as the moat here.",
       metadata: {
@@ -3105,7 +3105,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Osaka / Shinsaibashi urban infrastructure",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (26).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (26).jpg",
       description:
         "A passage in the underground parking area near Shinsaibashi, Osaka. Julia remembers the car park as enormous, with several underground levels and corridors that looked almost identical. When they returned, they could not find the parked car for a long time, and the exit was confusing; reaching the road again brought a strong feeling of relief. This is her experience, not a measured description of the facility.",
       metadata: {
@@ -3120,7 +3120,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Osaka / Shinsaibashi urban context",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (27).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (27).jpg",
       description:
         "A modern high-rise near Shinsaibashi, Osaka. Julia remembers being impressed by its broad base and how the silhouette reminded her of a traditional Japanese castle. She wondered whether the shape helped with earthquake resistance, but this is her visual impression, not a verified engineering claim about the building.",
       metadata: {
@@ -3135,7 +3135,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Osaka / Shinsaibashi urban context",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (28).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (28).jpg",
       description:
         "Glass-fronted building with a Coca-Cola clock/sign near Shinsaibashi, Osaka. The exact business, street and camera point are unknown.",
       metadata: {
@@ -3150,7 +3150,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Osaka / Shinsaibashi underground mall",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (29).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (29).jpg",
       description:
         "Sign reads CRYSTA 長堀 / 南5エレベーター (South 5 Elevator), identifying CRYSTA Nagahori.",
       metadata: {
@@ -3170,7 +3170,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Odawara / Miyukihama",
-      file: "media/photo/photos_from_japan/addition_4/addition_4 (30).jpg",
+      file: "media/photo/photos_from_japan/addition_4 (30).jpg",
       description:
         "A wet night crossing and school-front sign near Miyukihama, Odawara. The school name is lost in the photograph.",
       metadata: {
@@ -3185,7 +3185,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Yamanashi / Onsen Yurari",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (1).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (1).jpg",
       description:
         "Entrance to Onsen Yurari no Nenba. The vertical sign reads お食事処 ふじざくら (Fuji Zakura dining place).",
       metadata: {
@@ -3200,7 +3200,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Fuji Five Lakes / unidentified lake view",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (2).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (2).jpg",
       description:
         "Misty lake and mountain panorama. Lake Motosu is a tentative recollection, not a confirmed identification; the lake remains unidentified.",
       metadata: {
@@ -3214,7 +3214,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Water / boats and night lights",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (3).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (3).jpg",
       description:
         "A row of illuminated boats on an unidentified stretch of water. The venue and event are unknown.",
     },
@@ -3225,7 +3225,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Uno-Misaki Tunnel / passage and field recording",
-      file: "media/photo/photos_from_japan/addition_5/25.7.26.19.41.jpg",
+      file: "media/photo/photos_from_japan/25.7.26.19.41.jpg",
       description:
         "Interior of the yellow-lit Uno-Misaki Tunnel (宇の岬トンネル), photographed during the 25 July night visit. Julia's spoken review calls this “Unamisaki Tunnel”; the portal sign and dated expedition chapter use the Uno-Misaki reading. This is separate from Niikura Tunnel.",
       metadata: {
@@ -3240,7 +3240,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Lake Saiko / Shiki encounters",
-      file: "media/photo/photos_from_japan/addition_5/25.7.26.20.28.jpg",
+      file: "media/photo/photos_from_japan/25.7.26.20.28.jpg",
       description:
         "Shiki, the deer encountered near Saiko. The photo sequence connects to the first appearance on 22 July and the first close encounter on 24 July; this frame is not individually dated.",
       metadata: {
@@ -3261,7 +3261,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Japanese infrastructure / unidentified locality",
-      file: "media/photo/photos_from_japan/addition_5/26.7.26.08.43.jpg",
+      file: "media/photo/photos_from_japan/26.7.26.08.43.jpg",
       description:
         "A roadside fire-hose cabinet / hydrant installation beside a mailbox. The exact place is unknown.",
     },
@@ -3272,7 +3272,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kawaguchiko / Retro Toys Museum",
-      file: "media/photo/photos_from_japan/addition_5/26.7.26.09.10.jpg",
+      file: "media/photo/photos_from_japan/26.7.26.09.10.jpg",
       description:
         "Blue character/statue at the entrance to Kawaguchiko Retro Toys Museum.",
       metadata: {
@@ -3291,7 +3291,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kawaguchiko / Retro Toys Museum",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (8).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (8).jpg",
       description:
         "Tinplate-car making/assembly display inside Kawaguchiko Retro Toys Museum.",
       metadata: {
@@ -3310,7 +3310,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kawaguchiko / Retro Toys Museum",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (9).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (9).jpg",
       description:
         "Toy figures and dolls displayed inside Kawaguchiko Retro Toys Museum.",
       metadata: {
@@ -3329,7 +3329,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kawaguchiko / Retro Toys Museum",
-      file: "media/photo/photos_from_japan/addition_5/26.7.26.09.19-2.jpg",
+      file: "media/photo/photos_from_japan/26.7.26.09.19-2.jpg",
       description:
         "A framed illustrated game / toy display inside Kawaguchiko Retro Toys Museum.",
       metadata: {
@@ -3348,7 +3348,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kawaguchiko / Retro Toys Museum",
-      file: "media/photo/photos_from_japan/addition_5/26.7.26.09.33-3.jpg",
+      file: "media/photo/photos_from_japan/26.7.26.09.33-3.jpg",
       description:
         "A television screen showing Kirakira Star Night DX on an old game console inside Kawaguchiko Retro Toys Museum. Julia remembers that she could not play at first, but Eli showed her how; she then enjoyed playing for about five to seven minutes. This is the playable game screen from the happy memory, not only a display label.",
       metadata: {
@@ -3367,7 +3367,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kawaguchiko / Retro Toys Museum",
-      file: "media/photo/photos_from_japan/addition_5/26.7.26.09.44-7.jpg",
+      file: "media/photo/photos_from_japan/26.7.26.09.44-7.jpg",
       description:
         "Vintage dolls displayed inside Kawaguchiko Retro Toys Museum.",
       metadata: {
@@ -3386,7 +3386,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kawaguchiko / Retro Toys Museum",
-      file: "media/photo/photos_from_japan/addition_5/26.7.26.09.48.jpg",
+      file: "media/photo/photos_from_japan/26.7.26.09.48.jpg",
       description:
         "A character-costume and figure display, including Star Wars figures, inside Kawaguchiko Retro Toys Museum.",
       metadata: {
@@ -3405,7 +3405,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kawaguchiko / Retro Toys Museum",
-      file: "media/photo/photos_from_japan/addition_5/26.7.26.09.45.jpg",
+      file: "media/photo/photos_from_japan/26.7.26.09.45.jpg",
       description:
         "Plush and character toys displayed inside Kawaguchiko Retro Toys Museum.",
       metadata: {
@@ -3424,7 +3424,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kawaguchiko / ropeway-side spillway",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (15).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (15).jpg",
       description:
         "A spillway beside the Kawaguchiko ropeway. On the first visit it was raining and the lift was closed; water flowed through the metal mesh beside the path. The group returned on another day and rode the lift.",
       metadata: {
@@ -3438,7 +3438,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Small encounters / insects",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (16).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (16).jpg",
       description:
         "A spider photographed on a wall. The exact building, place and date remain unknown.",
     },
@@ -3449,7 +3449,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Saiko / first summit outing",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (17).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (17).jpg",
       description:
         "Red boundary marker in woodland, photographed during the first summit outing near Saiko.",
       metadata: {
@@ -3465,7 +3465,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Saiko / first summit outing",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (18).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (18).jpg",
       description:
         "Weathered wooden direction sign with 山中湖 (Yamanakako) and 明神山 (Myojin-yama) visible. It belongs to the first summit outing near Saiko, but does not establish the summit’s official name.",
       metadata: {
@@ -3480,7 +3480,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Saiko / first summit outing",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (19).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (19).jpg",
       description:
         "A forest clearing with timber steps / a small bridge, part of the first summit outing near Saiko.",
       metadata: {
@@ -3495,7 +3495,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Unplaced landscape photographs",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (20).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (20).jpg",
       description:
         "A road bridge and mountain view. The bridge does not match the Lake Saiko area; the photograph may belong to another journey, possibly the route toward Kyoto. The exact locality is not identified.",
     },
@@ -3507,7 +3507,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Saiko / first summit outing",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (21).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (21).jpg",
       description:
         "A wooden sign attached to a tree reads 足和田山・紅葉台 and includes the English name Mt. Ashiwada. It belongs to the first summit outing; the sign supplies directional context but does not establish which summit was reached or the exact trail.",
       metadata: {
@@ -3522,7 +3522,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "First Tokyo visit / roadside stop",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (22).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (22).jpg",
       description:
         "A Bamiyan restaurant sign photographed somewhere along the first journey from Kawaguchiko to Tokyo. The branch and exact roadside location remain unidentified.",
       metadata: {
@@ -3536,7 +3536,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Unidentified retail and roadside places",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (23).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (23).jpg",
       description:
         "A building with Sports Box signage. The city, exact branch and relationship to the nearby Bamiyan photograph are not established.",
     },
@@ -3547,7 +3547,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Lake Yamanaka / park signage",
-      file: "media/photo/photos_from_japan/addition_5/28.7.26.21.44.jpg",
+      file: "media/photo/photos_from_japan/28.7.26.21.44.jpg",
       description:
         "A park sign naming Lake Yamanaka (山中湖) and Fuji-Hakone-Izu National Park, including the designation 特別保護地区. The exact camera position is not established.",
       metadata: {
@@ -3562,7 +3562,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Fuji Five Lakes / navigation display",
-      file: "media/photo/photos_from_japan/addition_5/29.7.26.21.54.jpg",
+      file: "media/photo/photos_from_japan/29.7.26.21.54.jpg",
       description:
         "The car navigation screen displays Lake Shoji (精進湖) and Lake Yamanaka (山中湖), with 9.1 km shown. This is screen information, not a GPS track or proof of the exact road taken.",
       metadata: {
@@ -3576,7 +3576,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Lake Saiko / Shiki encounters",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (26).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (26).jpg",
       description:
         "Shiki, the deer photographed during the 22–24 July encounters. The exact date of this frame is unknown.",
       metadata: {
@@ -3598,7 +3598,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Saikoneon / shared domestic space",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (27).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (27).jpg",
       description:
         "The shared refrigerator at SAIKONEON, photographed on the eve of Gakupo’s birthday. Julia recognises the leek as a Miku reference and the bread as associated with Teto; she remembers aubergines and mushrooms at the back, later cooked together. The object-symbol reading is her recollection.",
       metadata: {
@@ -3612,7 +3612,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kawaguchiko / Music Forest Museum",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (28).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (28).jpg",
       description:
         "The hall and instruments at Kawaguchiko Music Forest Museum. Julia remembers arriving for the final ten minutes of an organ concert. She recalls the museum explanation as saying that the organ had been made in Japan for the Titanic but remained behind when five musicians were taken aboard instead; she remembers being told that the musicians died and the organ survived. This anecdote is attributed to her recollection of the explanation, not presented here as independently verified history.",
       metadata: {
@@ -3631,7 +3631,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Creative equipment / personal objects",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (29).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (29).jpg",
       description:
         "Eli's new laptop beside a Hatsune Miku figure. It connects to the Nojima Fujiyoshida Store laptop-purchase memory, but is not claimed to have been photographed inside the shop.",
       metadata: {
@@ -3645,7 +3645,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Mount Fuji / ascent stops",
-      file: "media/photo/photos_from_japan/addition_5/1.8.26.08.52.jpg",
+      file: "media/photo/photos_from_japan/1.8.26.08.52.jpg",
       description:
         "Fruit photographed at one of the stops during the Mount Fuji ascent. The exact station / hut / stop is not identified.",
       metadata: {
@@ -3660,7 +3660,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Gakupo birthday / 31 July",
-      file: "media/photo/photos_from_japan/addition_5/31.7.26.15.19-3.jpg",
+      file: "media/photo/photos_from_japan/31.7.26.15.19-3.jpg",
       description:
         "Takismana (Julia) preparing aubergines and mushrooms in the small SAIKONEON kitchen for Gakupo's birthday meal on 31 July. Transcript 133 now supplies the first-person account linked from this photograph.",
       metadata: {
@@ -3675,7 +3675,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kyoto / Kitaoji Shinmachi",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (32).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (32).jpg",
       description: "Kitaoji Shinmachi (北大路新町) bus stop in Kyoto.",
       metadata: {
         locations: ["Kitaoji Shinmachi", "Kyoto"],
@@ -3689,7 +3689,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Tokyo / first visit",
-      file: "media/photo/photos_from_japan/addition_5/24.7.26.10.11-2.jpg",
+      file: "media/photo/photos_from_japan/24.7.26.10.11-2.jpg",
       description:
         "An urban street scene photographed during the first Tokyo visit on 24 July. The exact street is unknown.",
       metadata: {
@@ -3704,7 +3704,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kyoto / street details",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (34).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (34).jpg",
       description:
         "A sticker photographed near a bus stop in Kyoto. The exact stop and sticker wording remain unidentified.",
       metadata: {
@@ -3719,7 +3719,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Tokyo / first visit",
-      file: "media/photo/photos_from_japan/addition_5/24.7.26.09.49.jpg",
+      file: "media/photo/photos_from_japan/24.7.26.09.49.jpg",
       description:
         "A night intersection and local shopfront photographed during the first Tokyo visit on 24 July. The exact street is unknown.",
       metadata: {
@@ -3734,7 +3734,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Tokyo / transit and descent",
-      file: "media/photo/photos_from_japan/addition_5/24.7.26.10.55.jpg",
+      file: "media/photo/photos_from_japan/24.7.26.10.55.jpg",
       description:
         "A stairway / descent toward Shinjuku during the first Tokyo visit. The exact station entrance and stairway are not identified.",
       metadata: {
@@ -3749,7 +3749,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Tokyo / Akihabara",
-      file: "media/photo/photos_from_japan/addition_5/24.7.26.11.45-2.jpg",
+      file: "media/photo/photos_from_japan/24.7.26.11.45-2.jpg",
       description:
         "Arrival in Akihabara, Tokyo, on 24 July. Julia remembers the district as strange and overwhelming and says she did not really enjoy the visit. She compared it to Moscow’s Gorbushka, but vastly larger and much more crowded; after a while she was too tired to keep choosing and searching.",
       metadata: {
@@ -3764,7 +3764,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Tokyo / Akihabara",
-      file: "media/photo/photos_from_japan/addition_5/24.7.26.11.56-2.jpg",
+      file: "media/photo/photos_from_japan/24.7.26.11.56-2.jpg",
       description:
         "Electronics and retail streets in Akihabara. Julia remembers the area as overwhelmingly large and crowded, comparing it to a much bigger, denser version of Moscow’s Gorbushka. The description records her personal impression, not an objective judgement of the district.",
       metadata: {
@@ -3779,7 +3779,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Tokyo / Akihabara",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (39).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (39).jpg",
       description:
         "A city view within Akihabara, Tokyo. Julia remembers feeling overwhelmed by the scale and crowding and eventually following Eli because she was tired of choosing and searching. The exact building and viewpoint remain unidentified.",
       metadata: {
@@ -3794,7 +3794,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Tokyo / Akihabara",
-      file: "media/photo/photos_from_japan/addition_5/24.7.26.15.19.jpg",
+      file: "media/photo/photos_from_japan/24.7.26.15.19.jpg",
       description:
         "A busy shopping street in Akihabara. Julia remembers the visit as strange and tiring rather than enjoyable; she thought it was worth seeing once, but once was enough. The exact street is not identified.",
       metadata: {
@@ -3809,7 +3809,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Tokyo / Akihabara arcades",
-      file: "media/photo/photos_from_japan/addition_5/24.7.26.15.23.jpg",
+      file: "media/photo/photos_from_japan/24.7.26.15.23.jpg",
       description:
         "A blue-lit aisle of fighting-game cabinets in an Akihabara arcade. Direct visual comparison identifies this as the same captured arcade scene as the archive's earlier blue-lit arcade photograph, not a separate club interior. Julia's duplicate note therefore matches this pair; both files remain until the owner chooses whether to remove one.",
       metadata: {
@@ -3824,7 +3824,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Tokyo / Akihabara",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (42).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (42).jpg",
       description:
         "An Akihabara night-district scene from the 24 July visit. Julia remembers the area as unusually crowded and overwhelming, and says she was ready to stop exploring after this one visit. No exact street or venue is identified.",
       metadata: {
@@ -3839,7 +3839,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Tokyo / parking infrastructure",
-      file: "media/photo/photos_from_japan/addition_5/24.7.26.17.09-3.jpg",
+      file: "media/photo/photos_from_japan/24.7.26.17.09-3.jpg",
       description:
         "An NPC 24H coin-parking sign, photographed somewhere in Tokyo. The district and exact car park remain unknown.",
       metadata: {
@@ -3853,7 +3853,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Takismana / music performance equipment",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (44).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (44).jpg",
       description:
         "A Nintendo DS music interface / cartridge used by Takismana for music and a live event already represented in the archive. The precise event record has not yet been matched with confidence.",
       metadata: {
@@ -3867,7 +3867,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Odawara / Miyukihama",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (45).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (45).jpg",
       description:
         "A residential street near Miyukihama, Odawara. The exact street is not identified.",
       metadata: {
@@ -3882,7 +3882,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Yamanashi / Fujiyoshida roadside",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (46).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (46).jpg",
       description: "McDonald’s 139 Fujiyoshida (１３９富士吉田店).",
       metadata: {
         locations: ["McDonald’s 139 Fujiyoshida", "Fujiyoshida", "Yamanashi"],
@@ -3896,7 +3896,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Osaka / Shinsaibashi urban infrastructure",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (47).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (47).jpg",
       description:
         "A poster photographed in an underground parking lot near Shinsaibashi, Osaka. The slogan reads 地球にやさしく、自分にきびしく！ — “Be kind to the Earth, be strict with yourself!” The exact car park is not confirmed.",
       metadata: {
@@ -3911,7 +3911,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Odawara / Miyukihama",
-      file: "media/photo/photos_from_japan/addition_5/addition_5 (48).jpg",
+      file: "media/photo/photos_from_japan/addition_5 (48).jpg",
       description:
         "A wooden MIYUKI BEACH sign from the Miyukihama outing in Odawara.",
       metadata: {
@@ -3926,7 +3926,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Uno-Misaki Tunnel / passage and field recording",
-      file: "media/photo/photos_from_japan/addition_5/3.8.26.20.15-3.jpg",
+      file: "media/photo/photos_from_japan/3.8.26.20.15-3.jpg",
       description:
         "The portal sign names 宇の岬トンネル, catalogued as Uno-Misaki Tunnel. The renamed source file records this photograph on 3 August 2026 at 20:15. The 25 July field note documents an earlier encounter with the same tunnel; this is a later capture, not a photograph dated to that first visit. It is not Niikura Tunnel.",
       metadata: {
@@ -3941,7 +3941,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kawaguchiko / aviation collection",
-      file: "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (1).jpg",
+      file: "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (1).jpg",
       description:
         "Several aircraft are displayed together in the aviation hall. The pale-blue aircraft in the foreground carries the marking J-BAAI; more aircraft and smaller models are visible behind it.",
       metadata: {
@@ -3960,7 +3960,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kawaguchiko / historical displays",
-      file: "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (2).jpg",
+      file: "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (2).jpg",
       description:
         "A framed historical photograph bears the caption “Battleship ‘YAMATO’ on trials, 1941”.",
       metadata: {
@@ -3979,7 +3979,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kawaguchiko / aviation collection",
-      file: "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (3).jpg",
+      file: "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (3).jpg",
       description:
         "Close view of a dark-green aircraft in the aviation hall, showing its large red roundel and glazed cockpit windows. The aircraft model is not identified here.",
       metadata: {
@@ -3998,7 +3998,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kawaguchiko / aviation collection",
-      file: "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (4).jpg",
+      file: "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (4).jpg",
       description:
         "View from below of a light-coloured aircraft with red roundels and the marking カ-753 on its fuselage.",
       metadata: {
@@ -4017,7 +4017,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kawaguchiko / historical displays",
-      file: "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (5).jpg",
+      file: "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (5).jpg",
       description:
         "A display case contains an issue of Smithsonian Air & Space titled “Pearl Harbor 75”, a pair of goggles and other objects.",
       metadata: {
@@ -4036,7 +4036,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kawaguchiko / aviation collection",
-      file: "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (6).jpg",
+      file: "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (6).jpg",
       description:
         "A close view of a green aircraft with its propeller and exposed engine. A yellow stripe runs along the wing.",
       metadata: {
@@ -4055,7 +4055,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kawaguchiko / historical displays",
-      file: "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (7).jpg",
+      file: "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (7).jpg",
       description:
         "A framed image in the museum is captioned 東京大空襲 1945年3月10日 (Tokyo air raid, 10 March 1945). An illustrated Japanese magazine cover hangs above it.",
       metadata: {
@@ -4074,7 +4074,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Kawaguchiko / historical displays",
-      file: "media/photo/photos_from_japan/kawaguchiko_automobile_museum/kam (8).jpg",
+      file: "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (8).jpg",
       description:
         "A large propeller and corroded engine assembly are displayed in front of Japanese flags and printed material. The photograph does not identify the assembly's exact origin.",
       metadata: {

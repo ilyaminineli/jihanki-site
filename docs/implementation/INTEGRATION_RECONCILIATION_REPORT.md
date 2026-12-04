@@ -118,14 +118,14 @@ Specialists own their handoffs. The shared Work Board and Feature Registry remai
 
 ## 7. Follow-up ownership
 
-| Priority | Owner | Required action | Status |
-| --- | --- | --- | --- |
-| P0 | Project Owner / moderator + Game Designer | Arrange and run the no-spoiler uncoached Three Marks and Memory Weave session; record spontaneous discovery, participant wording, evidence caveats, source-count understanding, Notebook revisit usefulness, timing and device/input context. | Blocked until a real participant session is arranged |
-| P0 | Project Owner / QA + Web Developer | Review Return Trace entry/category/record/Notebook panels, HOME versus BACK TO TRACE, readability, touch, keyboard/focus, portrait/landscape and actual assistive technology on intended devices. | Owner/device acceptance needed |
-| P0 | Systems / Web / QA owners | Refresh each specialist's own persistent handoff/report against exact CI subject `b98380f` (application/test commit `e5a1baeb`) and passing CI evidence; do not edit another role's handoff. | Handoff refresh needed |
-| P1 | Project Owner / Sound Designer | Audition archive playback, shared mute, per-record mute, machine cues, interruption/recovery and audio transitions on an actual output device. | Not started |
-| P1 | Project Owner | Decide JH-OWN-001 Field Impression include/defer. | Blocked |
-| P2 | Game Designer / Web / Systems | Use B1 observations to decide whether Notebook source actions are discoverable, clearly labelled and useful; make further changes only from demonstrated friction. | Pending playtest evidence |
+| Priority | Owner                                     | Required action                                                                                                                                                                                                                               | Status                                               |
+| -------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| P0       | Project Owner / moderator + Game Designer | Arrange and run the no-spoiler uncoached Three Marks and Memory Weave session; record spontaneous discovery, participant wording, evidence caveats, source-count understanding, Notebook revisit usefulness, timing and device/input context. | Blocked until a real participant session is arranged |
+| P0       | Project Owner / QA + Web Developer        | Review Return Trace entry/category/record/Notebook panels, HOME versus BACK TO TRACE, readability, touch, keyboard/focus, portrait/landscape and actual assistive technology on intended devices.                                             | Owner/device acceptance needed                       |
+| P0       | Systems / Web / QA owners                 | Refresh each specialist's own persistent handoff/report against exact CI subject `b98380f` (application/test commit `e5a1baeb`) and passing CI evidence; do not edit another role's handoff.                                                  | Handoff refresh needed                               |
+| P1       | Project Owner / Sound Designer            | Audition archive playback, shared mute, per-record mute, machine cues, interruption/recovery and audio transitions on an actual output device.                                                                                                | Not started                                          |
+| P1       | Project Owner                             | Decide JH-OWN-001 Field Impression include/defer.                                                                                                                                                                                             | Blocked                                              |
+| P2       | Game Designer / Web / Systems             | Use B1 observations to decide whether Notebook source actions are discoverable, clearly labelled and useful; make further changes only from demonstrated friction.                                                                            | Pending playtest evidence                            |
 
 ## A → B → C execution status
 

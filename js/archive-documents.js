@@ -133,33 +133,125 @@
     );
   }
 
-  const NOTE_STYLES = new Set(["origin","field-journal","travel-atlas","memory-record","event-record","dossier","evidence-note"]);
-  const NOTE_TONES = new Set(["concept","memory","quote","observation","record","caution"]);
+  const NOTE_STYLES = new Set([
+    "origin",
+    "field-journal",
+    "travel-atlas",
+    "memory-record",
+    "event-record",
+    "dossier",
+    "evidence-note",
+  ]);
+  const NOTE_TONES = new Set([
+    "concept",
+    "memory",
+    "quote",
+    "observation",
+    "record",
+    "caution",
+  ]);
   function imageFigure(item, className) {
-    const src = safeURL(item.src); if (src === "#") return "";
-    const caption = item.caption ? '<figcaption class="markdown-image-caption">' + inline(item.caption) + "</figcaption>" : "";
-    return '<figure class="' + className + '"><img class="markdown-image" src="' + esc(src) + '" alt="' + esc(item.alt || "") + '" loading="lazy" decoding="async">' + caption + "</figure>";
+    const src = safeURL(item.src);
+    if (src === "#") return "";
+    const caption = item.caption
+      ? '<figcaption class="markdown-image-caption">' +
+        inline(item.caption) +
+        "</figcaption>"
+      : "";
+    return (
+      '<figure class="' +
+      className +
+      '"><img class="markdown-image" src="' +
+      esc(src) +
+      '" alt="' +
+      esc(item.alt || "") +
+      '" loading="lazy" decoding="async">' +
+      caption +
+      "</figure>"
+    );
   }
   function renderMetadata(block) {
-    const items = Array.isArray(block.items) ? block.items : []; if (!items.length) return "";
-    return '<dl class="note-meta-grid">' + items.filter((item) => item && item.value).map((item) => '<div class="note-meta-item"><dt>' + esc(item.label || "DETAIL") + '</dt><dd>' + inline(item.value) + "</dd></div>").join("") + "</dl>";
+    const items = Array.isArray(block.items) ? block.items : [];
+    if (!items.length) return "";
+    return (
+      '<dl class="note-meta-grid">' +
+      items
+        .filter((item) => item && item.value)
+        .map(
+          (item) =>
+            '<div class="note-meta-item"><dt>' +
+            esc(item.label || "DETAIL") +
+            "</dt><dd>" +
+            inline(item.value) +
+            "</dd></div>",
+        )
+        .join("") +
+      "</dl>"
+    );
   }
   function renderCallout(block) {
-    const requested = String(block.tone || "record").toLowerCase(); const tone = NOTE_TONES.has(requested) ? requested : "record";
+    const requested = String(block.tone || "record").toLowerCase();
+    const tone = NOTE_TONES.has(requested) ? requested : "record";
     if (!String(block.text || "").trim()) return "";
-    return '<aside class="note-callout note-callout--' + tone + '">' + (block.label ? '<span class="note-callout-label">' + esc(block.label) + "</span>" : "") + '<div class="note-callout-copy">' + inline(block.text) + "</div></aside>";
+    return (
+      '<aside class="note-callout note-callout--' +
+      tone +
+      '">' +
+      (block.label
+        ? '<span class="note-callout-label">' + esc(block.label) + "</span>"
+        : "") +
+      '<div class="note-callout-copy">' +
+      inline(block.text) +
+      "</div></aside>"
+    );
   }
   function renderGallery(block) {
-    const items = Array.isArray(block.items) ? block.items : []; const layout = block.layout === "feature" ? "feature" : "strip";
-    const markup = items.slice(0,8).map((item) => item && typeof item === "object" ? imageFigure(item,"note-gallery-figure") : "").join("");
-    return markup ? '<div class="note-gallery note-gallery--' + layout + '">' + markup + "</div>" : "";
+    const items = Array.isArray(block.items) ? block.items : [];
+    const layout = block.layout === "feature" ? "feature" : "strip";
+    const markup = items
+      .slice(0, 8)
+      .map((item) =>
+        item && typeof item === "object"
+          ? imageFigure(item, "note-gallery-figure")
+          : "",
+      )
+      .join("");
+    return markup
+      ? '<div class="note-gallery note-gallery--' +
+          layout +
+          '">' +
+          markup +
+          "</div>"
+      : "";
   }
   function renderDocumentHeader(document) {
-    const p = document.presentation || {}; const style = NOTE_STYLES.has(p.style) ? p.style : "standard";
-    const eyebrow = p.eyebrow ? '<p class="note-document-eyebrow">' + esc(p.eyebrow) + "</p>" : "";
-    const subtitle = p.subtitle ? '<p class="note-document-subtitle">' + inline(p.subtitle) + "</p>" : "";
-    const hero = p.hero ? imageFigure({src:p.hero,alt:p.heroAlt || document.title || "",caption:p.heroCaption || ""},"note-document-hero") : "";
-    return '<header class="note-document-header note-document-header--' + style + '">' + eyebrow + subtitle + hero + "</header>";
+    const p = document.presentation || {};
+    const style = NOTE_STYLES.has(p.style) ? p.style : "standard";
+    const eyebrow = p.eyebrow
+      ? '<p class="note-document-eyebrow">' + esc(p.eyebrow) + "</p>"
+      : "";
+    const subtitle = p.subtitle
+      ? '<p class="note-document-subtitle">' + inline(p.subtitle) + "</p>"
+      : "";
+    const hero = p.hero
+      ? imageFigure(
+          {
+            src: p.hero,
+            alt: p.heroAlt || document.title || "",
+            caption: p.heroCaption || "",
+          },
+          "note-document-hero",
+        )
+      : "";
+    return (
+      '<header class="note-document-header note-document-header--' +
+      style +
+      '">' +
+      eyebrow +
+      subtitle +
+      hero +
+      "</header>"
+    );
   }
   function sectionIndex(document) {
     return new Map(
@@ -201,7 +293,13 @@
             block.href,
             block.src,
             block.label,
-            ...(Array.isArray(block.items) ? block.items.flatMap((item) => item && typeof item === "object" ? [item.label,item.value,item.alt,item.caption,item.src] : [item]) : []),
+            ...(Array.isArray(block.items)
+              ? block.items.flatMap((item) =>
+                  item && typeof item === "object"
+                    ? [item.label, item.value, item.alt, item.caption, item.src]
+                    : [item],
+                )
+              : []),
           ]
             .filter(Boolean)
             .join(" ");
@@ -469,7 +567,16 @@
         inline(document.fictionNotice) +
         "</p>"
       : "";
-    return header + notice + credits + testimony + notes + sections + claims + citations;
+    return (
+      header +
+      notice +
+      credits +
+      testimony +
+      notes +
+      sections +
+      claims +
+      citations
+    );
   }
 
   const ready = fetch("data/documents.json", { cache: "no-cache" })

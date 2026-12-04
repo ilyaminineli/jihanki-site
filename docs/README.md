@@ -17,6 +17,7 @@ This directory is organised by the purpose of each document. **Keep the document
 - [Stabilization Implementation Plan](superpowers/plans/2026-12-04-jihanki-stabilization-validation-expansion.md) — task-level execution plan for repair/verification, existing-game evaluation, evidence-led improvements and individually approved mechanics.
 
 ## Design and research
+
 - [AI-assisted Source-based Cognitive Walkthrough — 4 December 2026](design/research/2026-12-04-AI-COGNITIVE-WALKTHROUGH.md) — supplemental implementation/source review; candidate friction hypotheses for B1, not a human playtest.
 
 - [Cabinet Forecourt Game Design](design/CABINET_FORECOURT_GAME_DESIGN.md) — current vertical-slice design and control mapping.
