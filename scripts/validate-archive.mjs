@@ -326,11 +326,91 @@ try {
   report("Archive initialisation failed: " + (error?.stack || error));
 }
 
-const documentText = read("data/documents.json");
+const documentManifestText = read("data/documents/index.json");
+const documentSearchIndexText = read("data/documents/search-index.json");
+const documentEventIndexText = read("data/events/index.json");
 const structuredDocumentIds = new Set();
-if (documentText) {
+if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
   try {
-    const payload = JSON.parse(documentText);
+    const manifest = JSON.parse(documentManifestText);
+    const documentSearchIndex = JSON.parse(documentSearchIndexText);
+    const eventIndex = JSON.parse(documentEventIndexText);
+    if (manifest.schemaVersion !== 2 || !Array.isArray(manifest.documents) ||
+        documentSearchIndex.schemaVersion !== 1 || !Array.isArray(documentSearchIndex.documents) ||
+        eventIndex.schemaVersion !== 1 || !Array.isArray(eventIndex.events)) {
+      report("Modular document, search or event index has an invalid schema.");
+    }
+    const editorialFields = new Set(["sourceDocuments", "sourceProvenance", "companionAccountProvenance", "claims", "citations"]);
+    const manifestIds = new Set();
+    const bodyPaths = new Set();
+    const editorialPaths = new Set();
+    const payload = {
+      schemaVersion: 1,
+      documents: manifest.documents.map((entry) => {
+        if (!entry || typeof entry.id !== "string" || !entry.id.trim() || manifestIds.has(entry.id)) {
+          report("Invalid or duplicate modular document manifest ID: " + String(entry?.id));
+          return null;
+        }
+        manifestIds.add(entry.id);
+        if (typeof entry.path !== "string" ||
+            !(entry.path.startsWith("events/") || entry.path.startsWith("documents/")) ||
+            entry.path.split("/").includes("..") || bodyPaths.has(entry.path)) {
+          report("Invalid or duplicate modular document body path: " + entry.id + " -> " + entry.path);
+          return null;
+        }
+        bodyPaths.add(entry.path);
+        let body;
+        try { body = JSON.parse(read("data/" + entry.path)); }
+        catch (error) {
+          report("Invalid modular document body: " + entry.id + " / " + error.message);
+          return null;
+        }
+        if (body.id !== entry.id) report("Manifest/body ID mismatch: " + entry.id + " -> " + body.id);
+        const document = { ...body };
+        if (entry.editorialPath) {
+          if (typeof entry.editorialPath !== "string" ||
+              !entry.editorialPath.startsWith("editorial/documents/") ||
+              entry.editorialPath.split("/").includes("..") ||
+              editorialPaths.has(entry.editorialPath)) {
+            report("Invalid or duplicate editorial sidecar path: " + entry.id + " -> " + entry.editorialPath);
+          } else {
+            editorialPaths.add(entry.editorialPath);
+            try {
+              const sidecar = JSON.parse(read("data/" + entry.editorialPath));
+              if (sidecar.documentId !== entry.id) report("Editorial sidecar ID mismatch: " + entry.id);
+              Object.keys(sidecar)
+                .filter((key) => key !== "documentId" && !editorialFields.has(key))
+                .forEach((key) => report("Unexpected editorial sidecar field: " + entry.id + " / " + key));
+              editorialFields.forEach((field) => {
+                if (Object.prototype.hasOwnProperty.call(sidecar, field)) document[field] = sidecar[field];
+              });
+            } catch (error) {
+              report("Invalid editorial sidecar: " + entry.id + " / " + error.message);
+            }
+          }
+        }
+        return document;
+      }).filter(Boolean),
+    };
+    const publicIds = new Set(manifest.documents.filter((entry) => entry.visibility !== "internal").map((entry) => entry.id));
+    const searchIds = new Set();
+    documentSearchIndex.documents.forEach((entry) => {
+      if (!entry || !publicIds.has(entry.id) || searchIds.has(entry.id) ||
+          !Array.isArray(entry.terms) || entry.terms.some((term) => typeof term !== "string")) {
+        report("Invalid or duplicate public search entry: " + String(entry?.id));
+      } else searchIds.add(entry.id);
+    });
+    for (const id of publicIds) if (!searchIds.has(id)) report("Public document missing from search index: " + id);
+    for (const entry of manifest.documents) {
+      if (entry.visibility === "internal" && searchIds.has(entry.id))
+        report("Internal document leaked into public search index: " + entry.id);
+    }
+    const expectedEventIds = manifest.documents
+      .filter((entry) => entry.path.startsWith("events/") && entry.visibility !== "internal")
+      .map((entry) => entry.id).sort();
+    const actualEventIds = eventIndex.events.map((entry) => entry.id).sort();
+    if (JSON.stringify(expectedEventIds) !== JSON.stringify(actualEventIds))
+      report("Dated event index does not match the modular manifest.");
     if (payload.schemaVersion !== 1 || !Array.isArray(payload.documents)) {
       report(
         "Structured documents must use schemaVersion 1 and contain a documents array.",
@@ -1054,7 +1134,13 @@ if (documentText) {
         window: {},
         URL,
         location: { href: "https://jihanki.invalid/" },
-        fetch: async () => ({ ok: true, json: async () => payload }),
+        fetch: async (resource) => {
+          const relative = String(resource).replace(/^\.\//, "");
+          const target = path.resolve(root, relative);
+          if (!target.startsWith(root + path.sep) || !existsSync(target))
+            return { ok: false, status: 404, json: async () => null };
+          return { ok: true, json: async () => JSON.parse(readFileSync(target, "utf8")) };
+        },
         console: {
           error: (...args) =>
             report("Structured document runtime: " + args.join(" ")),
@@ -1067,7 +1153,7 @@ if (documentText) {
         const loaded = await documentContext.window.JIHANKI_DOCUMENTS_READY;
         if (!loaded)
           report(
-            "Structured document runtime failed to load data/documents.json.",
+            "Structured document runtime failed to load modular document indexes.",
           );
         const festivalEventId = "event-2026-08-15-nagahama-furusato-festival";
         const festivalDocumentForLinks = payload.documents.find(
