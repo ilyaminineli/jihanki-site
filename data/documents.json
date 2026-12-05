@@ -1288,10 +1288,6 @@
         "SPIDER",
         "ガラス蜘蛛"
       ],
-      "notes": [
-        "Related archive records remain canonical for the first vending-machine encounter, the 22 July expedition, the Aokigahara project, the Mount Fuji account, the August road trip, the Nagahama photographs and the Katori account. This document adds trip-wide context without replacing those records.",
-        "Dates and place statuses are stated only where supported. Unidentified locations and unverified historical associations remain unresolved."
-      ],
       "sections": [
         {
           "id": "departure-and-transport",
@@ -1802,7 +1798,7 @@
       "presentation": {
         "style": "travel-atlas",
         "eyebrow": "JAPAN / FIELD ATLAS / JULY–AUGUST 2026",
-        "subtitle": "A trip-wide index of movement, encounters, field recordings and work made around Japan."
+        "subtitle": "A collection of sounds, experiences, and artwork created throughout a journey across Japan."
       }
     },
     {
@@ -3979,22 +3975,7 @@
             },
             {
               "type": "paragraph",
-              "text": "The route incorporated features that had already become integral to the expedition:"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Underground spaces.",
-                "Mountain paths.",
-                "Forests.",
-                "Water sources.",
-                "Hidden locations away from major tourist routes."
-              ]
-            },
-            {
-              "type": "paragraph",
-              "text": "Unlike the crowded caves visited earlier in Aokigahara, this route had a quieter and more intimate atmosphere. The first part was physically demanding and marked a transition from ordinary walking to venturing deeper into the mountains."
+              "text": "This path felt more private than the packed caves we saw before. Getting to the middle of it was tough work, and it really felt like we were leaving normal hiking behind and heading into the deeper mountains."
             },
             {
               "type": "paragraph",
@@ -4035,7 +4016,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Ryugu Cave reinforced a core belief: the most interesting places were often not famous tourist attractions, but locations where nature, history and human imagination overlapped."
+              "text": "Ryugu Cave really hammered home that the most fascinating spots aren't usually the big tourist traps. Instead, they're the places where nature, history, and what people imagine all come together."
             },
             {
               "type": "paragraph",
