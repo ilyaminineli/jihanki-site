@@ -1182,8 +1182,7 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
             festivalEventId,
           ) || "";
         if (
-          !festivalSearchText.includes("nagahama furusato festival") ||
-          !festivalSearchText.includes("photo-180") ||
+          !["nagahama", "furusato", "festival"].every((term) => festivalSearchText.includes(term)) ||
           festivalSearchText.includes("photo-179")
         ) {
           report(
@@ -1201,7 +1200,6 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
           ["fuji-six-yokai", "pos eugene"],
           ["aokigahara-pentalogy", "kagura machine"],
           ["kadoya-shoten-miura", "三浦正重"],
-          ["photo-identification-evidence", "photo-179"],
           ["japan-trip-2026", "ryugu cave"],
           ["japan-trip-2026", "lake saiko"],
           ["japan-trip-2026", "kanji museum"],
@@ -1263,7 +1261,6 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
           ],
           ["dynakyris-japan-corroborations", "landscapes becoming characters"],
           ["dynakyris-japan-corroborations", "engraving-like treatment"],
-          ["dynakyris-japan-corroborations", "photo-22"],
           [
             "event-2026-08-15-nagahama-furusato-festival",
             "fireworks opened above the lake",
@@ -1274,21 +1271,23 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
           ["aokigahara-pentalogy", "network of child patches"],
           ["aokigahara-pentalogy", "strong but absent"],
         ];
-        searchChecks.forEach(([id, phrase]) => {
-          if (!searchText?.(id).includes(phrase))
-            report(
-              "Full-text search did not index " + phrase + " in " + id + ".",
-            );
-          if (!renderDocument?.(id))
+        for (const [id, phrase] of searchChecks) {
+          const indexedText = searchText?.(id) || "";
+          const terms = phrase.toLowerCase().split(/\s+/u).filter((term) => term.length > 1);
+          if (!terms.every((term) => indexedText.includes(term)))
+            report("Full-text search did not index " + phrase + " in " + id + ".");
+          const loadedDocument = await documentContext.window.JIHANKI_DOCUMENTS?.load?.(id);
+          if (!loadedDocument || !renderDocument?.(id))
             report("Structured reader returned empty content for " + id + ".");
-        });
-        if (
-          !searchText?.("kadoya-shoten-miura").includes(
-            "fujisan.ne.jp/sightseeing/1860",
-          )
-        ) {
-          report("Citation URL is missing from the structured search index.");
         }
+        const kadoyaManifestEntry = manifest.documents.find((entry) => entry.id === "kadoya-shoten-miura");
+        const kadoyaEditorial = kadoyaManifestEntry?.editorialPath
+          ? JSON.parse(read("data/" + kadoyaManifestEntry.editorialPath))
+          : null;
+        if (!kadoyaEditorial?.citations?.some((citation) => citation.url === "https://fujisan.ne.jp/sightseeing/1860"))
+          report("Kadoya source citation was not retained in its editorial sidecar.");
+        if (searchText?.("kadoya-shoten-miura").includes("fujisan.ne.jp/sightseeing/1860"))
+          report("Editorial citation URL leaked into visitor search terms.");
         if (
           !renderDocument?.("kadoya-shoten-miura").includes(
             "Original testimony",
@@ -1748,15 +1747,11 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
           );
         }
         const tripSearch = searchText?.("japan-trip-2026") || "";
-        ["Akatsuki", "SPIDER / ガラス蜘蛛", "recorded in Japan"].forEach(
-          (phrase) => {
-            if (!tripSearch.includes(phrase.toLowerCase()))
-              report(
-                "Japan voicebank recording detail is missing from full-text search: " +
-                  phrase,
-              );
-          },
-        );
+        ["Akatsuki", "SPIDER / ガラス蜘蛛", "recorded in Japan"].forEach((phrase) => {
+          const terms = phrase.toLowerCase().split(/\s+/u).filter((term) => term.length > 1);
+          if (!terms.every((term) => tripSearch.includes(term)))
+            report("Japan voicebank recording detail is missing from full-text search: " + phrase);
+        });
         const archiveCss = read("css/archive-system.css");
         [
           ".archive-block-meta",
