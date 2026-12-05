@@ -226,7 +226,7 @@ function renderHotspots(display) {
       left.y - right.y,
   );
 
-  return sorted.map(({ spot }, index) => {
+  return sorted.map(({ spot, x, y, band }, index) => {
     const label = spot.shortLabel || spot.label || spot.id;
     const pickup = spot.id === "pickup-tray";
     const primary = index === 0;
@@ -236,6 +236,12 @@ function renderHotspots(display) {
       (pickup ? " crt-game-hotspot-pickup" : "") +
       '" data-game-hotspot="' +
       escapeHTML(spot.id) +
+      '" data-hotspot-band="' +
+      band +
+      '" data-world-x="' +
+      x +
+      '" data-world-y="' +
+      y +
       '" data-action-priority="' +
       (primary ? "primary" : "secondary") +
       '" aria-label="' +
