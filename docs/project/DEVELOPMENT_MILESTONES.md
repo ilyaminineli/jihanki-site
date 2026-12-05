@@ -478,6 +478,67 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
 
 M10 is a data-architecture milestone, not a content rewrite or a gameplay redesign. Ambiguous records remain ambiguous. The original archive catalogue, dates, media assets, relationship graph, game-world schema and player-facing machine layout remain unchanged unless a separate approved task requires a change.
 
+
+---
+
+## Post-M10 proposal — Gameplay and architecture consolidation
+
+**Status:** Deferred proposal captured 5 December 2026; not started and not owner-approved for implementation.  
+**Review:** [Post-M10 Gameplay and Architecture Review](./POST_M10_GAMEPLAY_AND_ARCHITECTURE_REVIEW.md)
+
+The next development tranche should make the existing game easier to operate, extend and maintain before adding more rooms or investigations. The review identified a dual-runtime risk, a mismatch between the documented stable control grammar and the current scene-specific action mapping, duplicated game schema/condition definitions, and two large stateful coordinators that should be extracted incrementally.
+
+### M11 — Unified Gameplay Runtime
+
+**Status:** Proposed / not started.
+
+Converge the classic-script engine and the parallel ES-module core/app into one authoritative runtime used by the cabinet, validation and tests. Reconcile state contracts, condition vocabulary, save keys and migration behaviour. Move useful coverage from the retired standalone-app test path into real-cabinet integration tests before removing any old runtime or test harness.
+
+**Acceptance:** The production cabinet, validator and gameplay tests use the same domain rules; Three Marks and Memory Weave retain their behaviour; old saves are migrated or preserved safely; archive state, Collection, receipts and machine transactions remain isolated; the standalone runtime is retired only after equivalent coverage exists.
+
+### M12 — Stable Control Grammar
+
+**Status:** Proposed / not started.
+
+Apply the approved stable eight-button grammar consistently across scenes: INSPECT, TRACE, LISTEN, OPERATE, COMPARE, STATUS, POCKET and NOTEBOOK. Scene context changes the target and contextual hint, not the basic meaning of a physical position. Do not force eight actions into every scene.
+
+**Acceptance:** Button positions retain stable meanings; unavailable actions are clearly unavailable; Pocket and Notebook remain reachable; archive selectors, COIN, HOME and MEMORY / PICK UP retain their existing ownership and behaviour; mobile hit areas and accessible names are verified on target devices.
+
+### M13 — Declarative Mechanics
+
+**Status:** Proposed / not started.
+
+Extend the existing validated action/condition model only as needed. Consider all/any/not condition groups, named mechanism states, and explicit state effects so a new investigation can express alternative evidence routes and reversible operations without adding puzzle-specific engine branches.
+
+**Acceptance:** Existing array conditions remain compatible or have a tested migration; structural and referential validation is generic; Three Marks can be expressed through the reusable model without losing its causal design; incorrect states give useful feedback and can be reversed; no arbitrary scripting language or visual quest editor is introduced.
+
+### M14 — Cabinet Host Modularisation
+
+**Status:** Proposed / not started.
+
+Split js/game/cabinet-host.mjs by responsibility—stable controls, CRT rendering, machine panels, archive handoff and save UI—while keeping the host as a thin coordinator. Continue the staged js/machine.js extraction in the existing Front-End Ownership Map: shared artifact-window lifecycle, archive presentation/navigation, transaction/dispense boundary, maintenance orchestration, then a thin compatibility facade.
+
+**Acceptance:** Each behaviour has one state owner and an explicit interface; public machine APIs remain compatible during migration; focus, audio, modal and return-context behaviour is preserved; each extraction is independently tested and shipped in a small commit.
+
+### M15 — Archive Investigation Toolkit
+
+**Status:** Proposed / not started.
+
+Make authored archive investigations easier to compose from canonical archive record IDs and typed relationship IDs. Reuse the existing relationship graph and archive viewer rather than create a parallel graph. Support evidence comparison, qualified discoveries, source-linked Notebook entries, clearly attributed personal hypotheses and return/recurrence patterns where the source material justifies them.
+
+**Acceptance:** A new small investigation can be authored mostly through validated data; documentary, interpretive, fictional and visitor-authored material remain distinct; caveats and provenance are visible; no source records are copied or silently modified; a simple archive link remains preferable whenever a mechanic adds no meaningful value.
+
+### M16 — Player Experience Acceptance
+
+**Status:** Proposed / not started.
+
+Validate the integrated experience with unfamiliar visitors and target devices. Treat desktop/mobile Chromium automation as one evidence source, not as a substitute for physical-device ergonomics, actual assistive-technology use, audible-output checks or uncoached player comprehension.
+
+**Acceptance:** A first-time visitor can enter, inspect, connect, leave, return and resume without coaching; the CRT and machine window have clear complementary roles; wrong states are understandable and reversible; keyboard, touch, screen reader, reduced motion, muted audio, save recovery and archive/transaction isolation are checked on one exact candidate commit.
+
+**Recommended order:** M11 → M12 → M13 → M14 → M15 → M16. Do not start new content expansion until M11–M13 have made the runtime and mechanic model coherent, and the existing investigations have passed uncoached evaluation.
+
+
 ## 4. Cross-cutting rules and implementation gates
 
 - **No direct feature work on main.** Work on game-design or an explicitly approved successor branch. Merge/deploy only after owner review.
