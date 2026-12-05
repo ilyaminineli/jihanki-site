@@ -934,13 +934,15 @@
         : "";
     if (item.documentId) {
       await (window.JIHANKI_DOCUMENTS_READY || Promise.resolve(false));
+      const loadedDocument = await window.JIHANKI_DOCUMENTS?.load?.(item.documentId);
       if (
         renderToken !== artifactRenderToken ||
         !artifact.classList.contains("open")
       )
         return;
-      const structuredHTML =
-        window.JIHANKI_DOCUMENTS?.render(item.documentId) || "";
+      const structuredHTML = loadedDocument
+        ? window.JIHANKI_DOCUMENTS?.render(item.documentId) || ""
+        : "";
       if (!structuredHTML) {
         body.innerHTML =
           '<div class="artifact-text"><strong>ARCHIVE DOCUMENT COULD NOT BE READ.</strong><br><br>' +

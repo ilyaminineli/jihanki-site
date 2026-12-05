@@ -49,7 +49,7 @@ test("opening one public document fetches only its body and caches repeat loads"
   const before = runtime.requested.length;
   const document = await runtime.api.load(entry.id);
   assert.equal(document.id, entry.id);
-  assert.deepEqual(runtime.requested.slice(before), [entry.path]);
+  assert.deepEqual(runtime.requested.slice(before), ["data/" + entry.path]);
   assert.equal(runtime.api.isLoaded(entry.id), true);
   assert.ok(runtime.api.render(entry.id).length > 0);
   const second = await runtime.api.load(entry.id);

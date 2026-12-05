@@ -9,6 +9,9 @@
       .replaceAll('"', "&quot;")
       .replaceAll("'", "&#039;");
   const documents = new Map();
+  const metadata = new Map();
+  const pending = new Map();
+  const searchIndex = new Map();
 
   function safeURL(value) {
     const raw = String(value || "").trim();
@@ -564,53 +567,103 @@
       header +
       notice +
       credits +
-      testimony +
-      notes +
-      sections +
-      claims +
-      citations
-    );
+  async function load(id) {
+    await ready;
+    const key = String(id || "");
+    if (!key) return null;
+    const entry = metadata.get(key);
+    if (!entry || entry.visibility === "internal") return null;
+    if (documents.has(key)) return documents.get(key);
+    if (pending.has(key)) return pending.get(key);
+    const promise = fetch("data/" + entry.path, { cache: "no-cache" })
+      .then((response) => {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json();
+      })
+      .then((document) => {
+        if (!document || document.id !== key || !Array.isArray(document.sections))
+          throw new Error("Invalid document body: " + key);
+        documents.set(key, document);
+        return document;
+      })
+      .catch((error) => {
+        console.error("JIHANKI document could not be loaded:", key, error);
+        return null;
+      })
+      .finally(() => pending.delete(key));
+    pending.set(key, promise);
+    return promise;
   }
 
-  const ready = fetch("data/documents.json", { cache: "no-cache" })
-    .then((response) => {
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      return response.json();
-    })
-    .then((payload) => {
-      if (
-        !payload ||
-        payload.schemaVersion !== 1 ||
-        !Array.isArray(payload.documents)
-      )
-        throw new Error("Unsupported structured document schema");
-      payload.documents.forEach((document) => {
-        if (
-          !document ||
-          typeof document.id !== "string" ||
-          !document.id.trim() ||
-          documents.has(document.id)
-        )
-          throw new Error("Invalid or duplicate structured document ID");
-        if (!Array.isArray(document.sections))
-          throw new Error("Missing sections array: " + document.id);
-        documents.set(document.id, document);
+  function searchText(id) {
+    const key = String(id || "");
+    const entry = metadata.get(key);
+    if (!entry || entry.visibility === "internal") return "";
+    const terms = searchIndex.get(key);
+    return terms ? terms.join(" ") : "";
+  }
+
+  async function search(query, options) {
+    await ready;
+    const queryTerms = String(query || "").toLocaleLowerCase().split(/\\s+/u).filter((term) => term.length > 1);
+    if (!queryTerms.length) return [];
+    const limit = Math.max(1, Math.min(100, Number(options?.limit) || 30));
+    return [...searchIndex.entries()]
+      .filter(([, terms]) => queryTerms.every((queryTerm) => terms.some((term) => term.includes(queryTerm))))
+      .map(([id]) => { const entry = metadata.get(id); return { id, title: entry?.title || id, date: entry?.date || null, documentType: entry?.documentType || null }; })
+      .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))
+      .slice(0, limit);
+  }
+
+  const ready = Promise.all([
+    fetch("data/documents/index.json", { cache: "no-cache" }),
+    fetch("data/documents/search-index.json", { cache: "no-cache" }),
+  ])
+    .then(async ([manifestResponse, searchResponse]) => {
+      if (!manifestResponse.ok || !searchResponse.ok)
+        throw new Error("Document indexes could not be fetched");
+      const [manifest, searchPayload] = await Promise.all([manifestResponse.json(), searchResponse.json()]);
+      if (manifest?.schemaVersion !== 2 || !Array.isArray(manifest.documents) ||
+          searchPayload?.schemaVersion !== 1 || !Array.isArray(searchPayload.documents))
+        throw new Error("Unsupported modular document index");
+      manifest.documents.forEach((entry) => {
+        if (!entry || typeof entry.id !== "string" || !entry.id.trim() || metadata.has(entry.id) ||
+            typeof entry.path !== "string" || !entry.path.startsWith("events/") && !entry.path.startsWith("documents/"))
+          throw new Error("Invalid or duplicate document manifest entry");
+        metadata.set(entry.id, entry);
       });
+      searchPayload.documents.forEach((entry) => {
+        if (!entry || !metadata.has(entry.id) || metadata.get(entry.id).visibility === "internal" ||
+            !Array.isArray(entry.terms) || searchIndex.has(entry.id) ||
+            entry.terms.some((term) => typeof term !== "string"))
+          throw new Error("Invalid or duplicate document search entry");
+        searchIndex.set(entry.id, entry.terms);
+      });
+      for (const [id, entry] of metadata) {
+        if (entry.visibility !== "internal" && !searchIndex.has(id))
+          throw new Error("Missing public search terms: " + id);
+        if (entry.visibility === "internal" && searchIndex.has(id))
+          throw new Error("Internal document leaked into public search: " + id);
+      }
       return true;
     })
     .catch((error) => {
-      console.error("JIHANKI structured documents could not be loaded:", error);
+      console.error("JIHANKI modular document indexes could not be loaded:", error);
       return false;
     });
 
   window.JIHANKI_DOCUMENTS_READY = ready;
   window.JIHANKI_DOCUMENTS = {
-    get(id) {
-      return documents.get(String(id || "")) || null;
-    },
-    searchText(id) {
-      const document = documents.get(String(id || ""));
-      return document ? textFor(document) : "";
+    get(id) { return documents.get(String(id || "")) || null; },
+    load,
+    getAsync: load,
+    searchText,
+    search,
+    render,
+    ids() { return [...metadata.keys()]; },
+    entries() { return [...metadata.values()].filter((entry) => entry.visibility !== "internal"); },
+    isLoaded(id) { return documents.has(String(id || "")); },
+  };cument) : "";
     },
     render,
     ids() {
