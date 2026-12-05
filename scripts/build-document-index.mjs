@@ -93,7 +93,7 @@ export function createTerms(value) {
     terms.add(word);
     for (const part of word.split(/[’'._-]+/u)) if (part.length > 1) terms.add(part);
   }
-  const cjkRuns = text.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]+/gu) || [];
+  const cjkRuns = text.match(/[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaffー]+/gu) || [];
   for (const run of cjkRuns) {
     terms.add(run);
     const chars = [...run];
