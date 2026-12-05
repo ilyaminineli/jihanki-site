@@ -86,8 +86,7 @@ jobs:
         run: node scripts/build-document-index.mjs --root data --check
       - name: Verify modular archive document reader contract
         run: node --test tests/modular-archive-documents.test.mjs
-      - name: Run the full legacy regression suite (diagnostic)
-        continue-on-error: true
+      - name: Run complete regression suite
         run: node --test tests/*.test.mjs
 
       - name: Regenerate and validate generated offline shell
