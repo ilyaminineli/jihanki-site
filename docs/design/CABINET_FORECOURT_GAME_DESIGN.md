@@ -171,81 +171,47 @@ When a selector opens an archive category while game mode is active, the host ke
 
 Scene-specific actions such as inspect, listen, use, operate, compare and enter remain labelled controls inside the CRT content. They do not overwrite the physical selector controls. When game mode is not active, the original archive behaviour remains unchanged.
 
-### Additional eight-button game-action bank
+### Shared eight-button action vocabulary
 
-The new `button_1`–`button_8` controls are **additional physical game controls**, not replacements for the eight archive selectors above:
+The additional physical controls are a **fixed verb bank**, not a second set of scene-specific menu slots. The eight tall .product selectors remain the archive categories; these eight small round overlays remain additional controls in the original cabinet.
 
-- The tall `.product` buttons continue to open the original eight archive categories in every machine mode.
-- The new small buttons operate authored game actions while Cabinet Forecourt is active.
-- `#coin-button`, `#home-button` and `#memory-button` retain their separate machine roles.
+| Physical button | Permanent verb | Meaning |
+| --- | --- | --- |
+| 01 | **INSPECT** | Inspect the current object, mechanism or focused archive record |
+| 02 | **FOLLOW** | Follow the next trace, linked record or route in the current context |
+| 03 | **LISTEN** | Listen to the scene or focused sound object |
+| 04 | **COMPARE** | Compare the current mechanism or confirm an evidence-gated archive relationship |
+| 05 | **LOCATE** | Open the existing geographic Memory Map |
+| 06 | **PRESERVE** | Keep the relevant record in the visitor's personal Museum |
+| 07 | **CONTEXT** | Open Pocket, Field Notebook, Save / Status and scene-specific tools |
+| 08 | **RETURN** | Move back one level; physical HOME remains the machine exit |
 
-The layout file gives positions but no labels or gameplay semantics. The following is the Game Designer's functional mapping, reusing existing scene hotspots and game panels instead of inventing a second quest/action system.
+The verb and its position never change between scenes. The current scene and focused record supply the target. A verb with no meaningful target is visibly disabled; it is never reassigned to an unrelated operation.
 
-| Layout button | Forecourt label and action                                                              | Return Channel label and action                                           |
-| ------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `button_1`    | **FACE** — inspect `cabinet-face`                                                       | **RELAY** — inspect `relay-plate`                                         |
-| `button_2`    | **PHOTO** — open canonical `photo-02` via `photo-two`                                   | **PIPE** — select LISTEN at `return-pipe`                                 |
-| `button_3`    | **LISTEN** — select `forecourt-hum`                                                     | **USE SLIP** — use `slip-slot`                                            |
-| `button_4`    | **SEAM** — enter Return Channel via `service-seam`                                      | **COOLING** — toggle `cooling-switch`                                     |
-| `button_5`    | **THREADS** — open the Uno-Misaki archive relationship table via `archive-thread-entry` | **COMPARE** — invoke `three-cut-marks`                                    |
-| `button_6`    | **STATUS** — open the game-local Status panel                                           | **CYCLE** — toggle `pulse-cycle-selector` between STEADY and THREE / REST |
-| `button_7`    | **POCKET** — open game inventory                                                        | **POCKET** — open game inventory                                          |
-| `button_8`    | **NOTEBOOK** — open game Field Notebook                                                 | **NOTEBOOK** — open game Field Notebook                                   |
+#### Scene resolution
 
-Buttons 1–4 occupy the upper row; buttons 5–8 occupy the lower row. Their numbers follow the original left-to-right, top-to-bottom layout. The eight archive selectors remain separately mapped as VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF.
+| Scene | INSPECT | FOLLOW | LISTEN | COMPARE |
+| --- | --- | --- | --- | --- |
+| Cabinet Forecourt | Inspect cabinet face | Enter Return Channel | Forecourt signal | Open Memory Weave |
+| Return Channel | Inspect relay plate | Follow its linked archive record | Read the return-pipe signal | Test the Three Marks |
+| Memory Weave | Open the next unread source | Follow the next endpoint of the selected connection | Open the bicycle-bell source | Connect only after all endpoints have been read |
 
-The eight controls are not text labels printed on the cabinet buttons. Following owner correction JH-UI-001-C2, each active control should remain a transparent hit area with one restrained, abstract inline SVG pictogram. Do not add connector lines, filled disks, permanent borders or tiny overlaid words. The pictogram is decorative/action recognition only: the button's native accessible name and title must state the complete action in ordinary language. SVGs use `aria-hidden="true"`, `focusable="false"`, a consistent viewBox and stroke weight, simple silhouettes, and no essential information conveyed by colour. Keep a clear visible focus treatment for keyboard use; hidden or inactive controls remain unavailable to assistive technology.
+LOCATE always uses the existing Memory Map. PRESERVE uses the visitor's personal Museum and never mutates canonical archive records, machine credits, purchase receipts or the game save. CONTEXT opens the same utility hub in every scene.
 
-The following icon metaphors are design guidance for the Web Developer. They identify the existing action; they do not create a second action system or change the current hotspot/panel mapping.
+#### Context tools
 
-| Button     | Forecourt pictogram                                     | Return Channel pictogram                     |
-| ---------- | ------------------------------------------------------- | -------------------------------------------- |
-| `button_1` | Open frame / inspection aperture (FACE)                 | Three short aligned marks (RELAY)            |
-| `button_2` | Framed photograph (PHOTO)                               | Short pipe with three pulse arcs (PIPE)      |
-| `button_3` | Sound waves (LISTEN)                                    | Paper slip entering a narrow slot (USE SLIP) |
-| `button_4` | Split threshold / seam (SEAM)                           | Four-blade cooling fan / vent (COOLING)      |
-| `button_5` | Linked archive records / relationship threads (THREADS) | Three marks brought into alignment (COMPARE) |
-| `button_6` | Small status display / meter (STATUS)                   | Three contacts and a release gap (CYCLE)     |
-| `button_7` | Open pocket / shallow tray (POCKET)                     | Open pocket / shallow tray (POCKET)          |
-| `button_8` | Folded field notebook (NOTEBOOK)                        | Folded field notebook (NOTEBOOK)             |
+Pocket, Field Notebook and Save / Status are reached from CONTEXT. In Return Channel, the same Context panel additionally exposes the three existing mechanism tools—seat the Carbon Slip, operate the cooling relay and select the pulse cycle. These remain calls to the existing game-engine hotspot handlers; the quest requirements are not changed.
 
-| Button / scene     | Full accessible name and title                                                    |
-| ------------------ | --------------------------------------------------------------------------------- |
-| 1 / Forecourt      | Inspect cabinet face                                                              |
-| 2 / Forecourt      | Open the documentary photograph                                                   |
-| 3 / Forecourt      | Listen to the forecourt signal                                                    |
-| 4 / Forecourt      | Enter the Return Channel                                                          |
-| 5 / Forecourt      | Open the Uno-Misaki archive relationship table                                    |
-| 6 / Forecourt      | Open game status                                                                  |
-| 7 / Forecourt      | Open the game Pocket                                                              |
-| 8 / Forecourt      | Open the game Field Notebook                                                      |
-| 1 / Return Channel | Inspect the relay plate                                                           |
-| 2 / Return Channel | Listen at the return pipe                                                         |
-| 3 / Return Channel | Use the Carbon Slip at the slot                                                   |
-| 4 / Return Channel | Operate the cooling relay                                                         |
-| 5 / Return Channel | Compare the three marks                                                           |
-| 6 / Return Channel | Toggle the return-pipe cycle between steady contact and three pulses with a pause |
-| 7 / Return Channel | Open the game Pocket                                                              |
-| 8 / Return Channel | Open the game Field Notebook                                                      |
+RETURN unwinds one level at a time: utility panel → Context → current scene. From Memory Weave it returns to Cabinet Forecourt; from Return Channel it returns to Cabinet Forecourt. Physical HOME continues to exit to ordinary JIHANKI home through the machine-owned transition.
 
-Set the native button's `aria-label` and `title` to the full action name above. Do not rely on the pictogram, tooltip alone, a generic numbered button name or tiny visible text as the accessible name.
+#### Physical and accessible presentation
 
-The hit areas retain the supplied 904 × 1656 machine-canvas geometry and inherit the existing `#viewport` scale. Each button must continue to invoke the same engine hotspot or panel action as its corresponding in-CRT control, so pointer, touch and keyboard activation produce the same state change. The original tall archive selectors remain independent and unchanged.
+The hit areas retain the supplied 904 × 1656 cabinet geometry and responsive #viewport scale. Keep the existing round-button artwork transparent and minimal: one restrained inline SVG per control, without added permanent borders, labels or filled backgrounds. Pictograms are decorative (aria-hidden="true", focusable="false"); every physical button receives a stable, human-readable aria-label and matching title from the shared action descriptor. The visible CRT legend repeats all eight numbers and verbs so visitors can learn the bank without hovering.
 
-**Current source status (rechecked against locked remote game-design HEAD 1959907fed5c9fd754d526fdcfe5d609676cef6b):** index.html contains the eight-button game-action bank as a named semantic group (role="group", accessible name "Cabinet game actions"), initially hidden and aria-hidden outside valid game scenes. The eight native controls remain separate from the eight original archive selectors. The host defines 13 inline SVG glyph templates and 16 scene-specific action mappings; each control receives its full native aria-label and title while the icon-only face avoids microtext. Transparent hit areas retain the measured 62.76 × 60.24 px layout and responsive machine-canvas scaling. The buttons remain hidden/disabled outside a supported active game CRT scene, during maintenance, or while an archive record is open.
+The round buttons remain hidden and disabled outside an active supported game CRT, during maintenance, and while a canonical archive record is open. The eight tall archive selectors, COIN, HOME and MEMORY / PICK UP retain their separate machine-owned roles.
 
-The Web host now uses the Systems-owned machine dialog adapter for long-form game content while keeping concise previews in the original CRT. Pocket exposes the object name/truth layer and a short preview in the CRT; VIEW OBJECT DETAILS opens full descriptions in the existing artifact window. Field Notebook shows its recent entries in the CRT; OPEN FULL FIELD NOTEBOOK opens full game-local history in the same window. Save / Status retains compact save state in the CRT; BACKUP / IMPORT / RESET opens the machine-owned save tools window. The underlying CRT DOM remains stable while the dialog is open, allowing the existing machine controller to restore focus to the connected opener. On successful save import or reset, the host closes the machine dialog, refreshes Save Tools and moves focus to the equivalent refreshed opener control. QA has a dedicated source assertion for this close → re-render → focus-transfer path. The existing machine-owned close button, backdrop, Escape, Tab, focus return and shared-audio lifecycle remain authoritative. No second modal or player-facing route has been added.
+The screen may offer the same scene action as a touch target, but it must dispatch through the same existing hotspot handler as its physical verb. There must not be a second scene-specific mapping in the CRT.
 
-Systems publishes JIHANKI_MACHINE.openGameDialog({ id, title, content, returnFocus }), closeGameDialog(id), and getState().activeGameDialogId. The host passes escaped dynamic content and does not call private openSystemPanel() or manipulate #artifact directly. Web styles these long-form panels through the existing artifact window using css/artifact.css; sw.js cache namespaces are v72 after the Save Tools focus-restoration update.
-
-The shared JIHANKI_AUDIO owner remains singular. Web tracks, stops and rewinds active one-shots when mute changes from off to on, and invalidates a queued event sequence so an interrupted pickup sequence does not resume after a later unmute. QA has a deterministic regression for active one-shot interruption, rewind, blocked new cues while muted and permanent cancellation of the queued pickup sequence. This does not establish audible browser/device behavior.
-
-Exact-HEAD automated evidence:
-
-- QA baseline #228 / run 46753989740: 94 tests, 94 passed, 0 failed, 0 skipped, 0 TODO. The run tested source HEAD d87f4330fd7361086179f2b9130b72b1ad441bad (Node.js 22; node --test tests/*.test.mjs). The current branch HEAD 1959907fed5c9fd754d526fdcfe5d609676cef6b adds only a Web-owned handoff documentation update; no runtime or test source changed after d87f433.
-- Archive/reference validator #1471 / run 46753989889: all stages passed on that same tested source HEAD d87f4330fd7361086179f2b9130b72b1ad441bad. Game validation passed for 2 scenes, 2 objects and 1 quest (14/14 focused tests); interface validation passed; archive integrity validated 361 runtime records and the exact local media manifest; media manifest is current at 341 assets.
-
-These are remote GitHub Actions and source/VM-harness checks. No real-browser desktop/mobile session, physical touch-device session, screen-reader test, visual contrast inspection, or audible playback/mute audition is represented by them. Those checks remain open.
 
 ## 6. COIN, HOME and MEMORY / PICK UP
 
