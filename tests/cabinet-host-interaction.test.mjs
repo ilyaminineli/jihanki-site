@@ -731,3 +731,22 @@ test("the Memory Weave next source resolves to an authored endpoint and waits fo
   assert.match(host, /tunnel: "thread-work"/);
   assert.match(host, /thread-photo-portal[\s\S]*thread-photo-interior[\s\S]*thread-diary[\s\S]*thread-bell[\s\S]*thread-work[\s\S]*connect-tunnel-views/);
 });
+
+
+test("Context utility cards stay in document flow above the scene-specific machine tools", async () => {
+  const host = await readFile(
+    new URL("../js/game/cabinet-host.mjs", import.meta.url),
+    "utf8",
+  );
+  const css = await readFile(
+    new URL("../css/crt-game.css", import.meta.url),
+    "utf8",
+  );
+  assert.match(host, /class="crt-game-context-utilities"/);
+  assert.match(css, /#screen-content \.crt-game-context-utilities,[\s\S]*display: grid/);
+  assert.doesNotMatch(
+    css,
+    /#screen-content \.crt-game-context-utilities\s*\{[^}]*position:\s*absolute/,
+    "the Context utility grid must not inherit the legacy floating utility panel layout",
+  );
+});

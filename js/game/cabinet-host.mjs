@@ -982,7 +982,7 @@ function renderContext() {
     escapeHTML(data.machineDisplay?.title || "CURRENT SCENE") +
     "</span></header>" +
     '<p class="crt-game-panel-summary">The same action controls stay in the same positions. Open a utility or use a tool for this scene.</p>' +
-    '<section class="crt-game-context-section"><h3>PERSONAL TOOLS</h3><div class="crt-game-context-actions">' +
+    '<section class="crt-game-context-section"><h3>PERSONAL TOOLS</h3><div class="crt-game-context-utilities">' +
     utilityMarkup +
     "</div></section>" +
     machineTools +
