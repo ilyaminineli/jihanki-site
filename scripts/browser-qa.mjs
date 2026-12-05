@@ -1707,9 +1707,42 @@ async function runViewport(browser, spec) {
     await control.waitFor({ state: "visible", timeout: 10000 });
     await activate(control);
   };
-  await clickContextHotspot("slip-slot");
-  await clickContextHotspot("cooling-switch");
-  returnChannelActionCoverage.push("CONTEXT / seat slip and operate relay");
+  const slipTool = page.locator('#screen-content [data-game-hotspot="slip-slot"]');
+  await slipTool.waitFor({ state: "visible", timeout: 10000 });
+  if (await slipTool.isEnabled()) {
+    await activate(slipTool);
+  } else {
+    const slipState = await slipTool.innerText();
+    if (!/already seated/i.test(slipState))
+      fail(spec.name + ": the Carbon Slip tool was disabled before the slip was seated: " + slipState);
+  }
+
+  const ensureContextFlag = async (target, statePattern, desiredState, label) => {
+    const control = page.locator('#screen-content [data-game-hotspot="' + target + '"]');
+    await control.waitFor({ state: "visible", timeout: 10000 });
+    let current = await control.innerText();
+    if (!statePattern.test(current)) {
+      await activate(control);
+      await control.waitFor({ state: "visible", timeout: 10000 });
+      current = await control.innerText();
+    }
+    if (!desiredState.test(current))
+      fail(spec.name + ": " + label + " did not reach its required Context state: " + current);
+  };
+  await ensureContextFlag(
+    "cooling-switch",
+    /CURRENT STATE \/ VIBRATING/i,
+    /CURRENT STATE \/ VIBRATING/i,
+    "Cooling Relay",
+  );
+  await ensureContextFlag(
+    "pulse-cycle-selector",
+    /CURRENT CYCLE \/ THREE \/ REST/i,
+    /CURRENT CYCLE \/ THREE \/ REST/i,
+    "Pipe Cycle",
+  );
+  returnChannelActionCoverage.push("CONTEXT / seat slip, ensure relay vibrating, ensure THREE / REST");
+
   await activate(page.locator("#game-action-8"));
   await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
 
@@ -1735,12 +1768,17 @@ async function runViewport(browser, spec) {
   await activate(page.locator("#game-action-8"));
   await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
   await activate(page.locator("#game-action-4"));
-  await page.waitForFunction(
-    () =>
-      /THREE MARKS \/ RECORDED/i.test(document.getElementById("screen-content")?.innerText || ""),
-    null,
-    { timeout: 10000 },
-  );
+  try {
+    await page.waitForFunction(
+      () =>
+        /THREE MARKS \/ RECORDED/i.test(document.getElementById("screen-content")?.innerText || ""),
+      null,
+      { timeout: 10000 },
+    );
+  } catch {
+    const stateText = (await page.locator("#screen-content").innerText()).replace(/\s+/g, " ").slice(0, 1400);
+    fail(spec.name + ": THREE / REST comparison did not complete the existing quest. Current CRT state: " + stateText);
+  }
   const completedMechanismText = await page.locator("#screen-content").innerText();
   if (!/THREE MARKS \/ RECORDED/i.test(completedMechanismText))
     fail(spec.name + ": the successful THREE / REST comparison did not record the discovery.");
