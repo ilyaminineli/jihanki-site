@@ -1892,13 +1892,24 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 10000 },
   );
-  await activate(page.locator("#game-action-2"));
-  await page.waitForFunction(
-    () =>
-      /RETURN CHANNEL/i.test(document.getElementById("screen-content")?.innerText || ""),
-    null,
-    { timeout: 10000 },
-  );
+  const restoredSceneText = await page.locator("#screen-content").innerText();
+  if (!/RETURN CHANNEL/i.test(restoredSceneText)) {
+    // A new save starts in the Forecourt; an existing save may restore Return Channel.
+    await activate(page.locator("#game-action-2"));
+    await page.waitForFunction(
+      () =>
+        /RETURN CHANNEL/i.test(document.getElementById("screen-content")?.innerText || ""),
+      null,
+      { timeout: 10000 },
+    );
+  } else {
+    // Re-entry correctly restores the saved Return Channel scene; do not reinterpret FOLLOW as scene entry.
+    await page.waitForFunction(
+      () => window.JIHANKI_MACHINE?.getState?.().currentView === "game",
+      null,
+      { timeout: 10000 },
+    );
+  }
   await activate(page.locator("#game-action-7"));
   await activate(page.locator('#screen-content [data-game-panel="pocket"]'));
   await page.waitForFunction(
