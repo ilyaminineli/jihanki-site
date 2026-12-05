@@ -1614,11 +1614,11 @@ async function runViewport(browser, spec) {
         ": closing Pocket details did not return focus to its initiating control.",
     );
 
-  // The fourth round control crosses into Return Channel without leaving the cabinet.
+  // FOLLOW enters Return Channel from the Forecourt without leaving the cabinet.
   if (spec.mobile) {
-    await activate(page.locator("#game-action-4"));
+    await activate(page.locator("#game-action-2"));
   } else {
-    await page.locator("#game-action-4").focus();
+    await page.locator("#game-action-2").focus();
     await page.keyboard.press("Enter");
   }
   await page.waitForFunction(
@@ -1633,110 +1633,96 @@ async function runViewport(browser, spec) {
     path: location.pathname,
     currentView: window.JIHANKI_MACHINE?.getState?.().currentView || null,
     screenText: document.getElementById("screen-content")?.innerText || "",
-    actionFourName:
-      document.getElementById("game-action-4")?.getAttribute("aria-label") ||
-      "",
+    actionTwoName:
+      document.getElementById("game-action-2")?.getAttribute("aria-label") || "",
   }));
   if (
     returnChannel.path !== new URL(cabinetUrl).pathname ||
     returnChannel.currentView !== "game"
   )
-    fail(
-      spec.name +
-        ": Return Channel did not remain in the original cabinet CRT.",
-    );
-  if (!/OPERATE THE COOLING RELAY/i.test(returnChannel.actionFourName))
-    fail(
-      spec.name +
-        ": the fourth physical control did not update to the Return Channel mapping.",
-    );
+    fail(spec.name + ": Return Channel did not remain in the original cabinet CRT.");
+  if (!/FOLLOW — Follow the next connected trace or record/i.test(returnChannel.actionTwoName))
+    fail(spec.name + ": Return Channel changed the permanent FOLLOW control label.");
 
-  // Complete the authored mechanism prerequisites, then test the initial STEADY hypothesis.
-  await activate(page.locator("#game-action-1")); // inspect three contacts
-  await activate(page.locator("#game-action-2")); // read three pulses / pause
-  await activate(page.locator("#game-action-3")); // seat the Carbon Slip
-  await activate(page.locator("#game-action-4")); // power the cooling relay
   const returnChannelActionCoverage = [
-    "RELAY / inspect",
-    "PIPE / listen",
-    "USE SLIP / seat Carbon Slip",
-    "COOLING / power relay",
+    "INSPECT / inspect relay plate",
+    "LISTEN / read return-pipe pulses",
   ];
-  await activate(page.locator("#game-action-5")); // compare STEADY: must be wrong, not incomplete
+  await activate(page.locator("#game-action-1"));
+  await activate(page.locator("#game-action-3"));
+  await page.waitForFunction(
+    () =>
+      /MARKS INSPECTED/i.test(document.getElementById("screen-content")?.innerText || "") &&
+      /3 PULSES \/ PAUSE/i.test(document.getElementById("screen-content")?.innerText || ""),
+    null,
+    { timeout: 10000 },
+  );
+
+  // Scene-specific puzzle operations are contextual tools, not new meanings for the round bank.
+  await activate(page.locator("#game-action-7"));
+  await page.locator("#screen-content .crt-game-context").waitFor({ state: "visible", timeout: 10000 });
+  const clickContextHotspot = async (id) => {
+    const control = page.locator('#screen-content [data-game-hotspot="' + id + '"]');
+    await control.waitFor({ state: "visible", timeout: 10000 });
+    await activate(control);
+  };
+  await clickContextHotspot("slip-slot");
+  await clickContextHotspot("cooling-switch");
+  returnChannelActionCoverage.push("CONTEXT / seat slip and operate relay");
+  await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
+
+  // Test the initial STEADY hypothesis: it must be wrong, not incomplete.
+  await activate(page.locator("#game-action-4"));
   const wrongCycleText = await page.locator("#screen-content").innerText();
   if (!/blurred band/i.test(wrongCycleText))
-    fail(
-      spec.name +
-        ": STEADY comparison did not explain the blurred, misaligned result.",
-    );
+    fail(spec.name + ": STEADY comparison did not explain the blurred, misaligned result.");
   if (/THREE MARKS \/ RECORDED/i.test(wrongCycleText))
-    fail(
-      spec.name +
-        ": the incorrect STEADY cycle incorrectly completed Three Marks.",
-    );
+    fail(spec.name + ": the incorrect STEADY cycle incorrectly completed Three Marks.");
   returnChannelActionCoverage.push("COMPARE / reject STEADY");
 
-  const cycleControlName = await page
-    .locator("#game-action-6")
-    .getAttribute("aria-label");
-  if (!/STEADY AND THREE \/ REST/i.test(cycleControlName || ""))
-    fail(
-      spec.name +
-        ": the sixth Return Channel control does not expose the CYCLE action accessibly.",
-    );
-  await activate(page.locator("#game-action-6")); // select THREE / REST
-  const selectedCycleText = await page.locator("#screen-content").innerText();
-  if (!/THREE \/ REST/.test(selectedCycleText))
-    fail(
-      spec.name +
-        ": selecting CYCLE did not expose THREE / REST in the CRT state.",
-    );
-  returnChannelActionCoverage.push("CYCLE / select THREE / REST");
-  await activate(page.locator("#game-action-5"));
-  await page.waitForFunction(
-    () =>
-      /THREE MARKS \/ RECORDED/i.test(
-        document.getElementById("screen-content")?.innerText || "",
-      ),
-    null,
-    { timeout: 10000 },
-  );
-  const completedMechanismText = await page
-    .locator("#screen-content")
-    .innerText();
-  if (!/THREE MARKS \/ RECORDED/i.test(completedMechanismText))
-    fail(
-      spec.name +
-        ": the successful THREE / REST comparison did not record the discovery.",
-    );
-
-  // Rewards belong in Pocket, not as duplicate prose in the CRT status line.
+  // CYCLE is a scene tool in CONTEXT; it is not the permanent meaning of control 06.
   await activate(page.locator("#game-action-7"));
+  await clickContextHotspot("pulse-cycle-selector");
   await page.waitForFunction(
     () =>
-      /RETURN-CHANNEL RUBBING/i.test(
-        document.getElementById("screen-content")?.innerText || "",
-      ),
+      /THREE \/ REST/.test(document.getElementById("screen-content")?.innerText || ""),
     null,
     { timeout: 10000 },
   );
-  returnChannelActionCoverage.push("POCKET / inspect reward");
-  const immediatePocketText = await page.locator("#screen-content").innerText();
-  if (!/CARBON SLIP/i.test(immediatePocketText))
-    fail(
-      spec.name + ": the Pocket lost the source Carbon Slip after discovery.",
-    );
-  if (!/RETURN-CHANNEL RUBBING/i.test(immediatePocketText))
-    fail(
-      spec.name +
-        ": the successful THREE / REST comparison did not preserve the fictional rubbing in Pocket.",
-    );
-  await activate(page.locator("#screen-content [data-game-return]"));
+  returnChannelActionCoverage.push("CONTEXT / select THREE / REST");
+  await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
+  await activate(page.locator("#game-action-4"));
   await page.waitForFunction(
     () =>
-      /RETURN CHANNEL/i.test(
-        document.getElementById("screen-content")?.innerText || "",
-      ),
+      /THREE MARKS \/ RECORDED/i.test(document.getElementById("screen-content")?.innerText || ""),
+    null,
+    { timeout: 10000 },
+  );
+  const completedMechanismText = await page.locator("#screen-content").innerText();
+  if (!/THREE MARKS \/ RECORDED/i.test(completedMechanismText))
+    fail(spec.name + ": the successful THREE / REST comparison did not record the discovery.");
+
+  // POCKET is a Context destination; preserve the existing reward and source slip.
+  await activate(page.locator("#game-action-7"));
+  await activate(page.locator('#screen-content [data-game-panel="pocket"]'));
+  await page.waitForFunction(
+    () =>
+      /RETURN-CHANNEL RUBBING/i.test(document.getElementById("screen-content")?.innerText || ""),
+    null,
+    { timeout: 10000 },
+  );
+  returnChannelActionCoverage.push("CONTEXT / inspect Pocket reward");
+  const immediatePocketText = await page.locator("#screen-content").innerText();
+  if (!/CARBON SLIP/i.test(immediatePocketText) || !/RETURN-CHANNEL RUBBING/i.test(immediatePocketText))
+    fail(spec.name + ": Pocket did not preserve the source Carbon Slip and fictional rubbing.");
+  await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-context").waitFor({ state: "visible", timeout: 10000 });
+  await activate(page.locator("#game-action-8"));
+  await page.waitForFunction(
+    () =>
+      /RETURN CHANNEL/i.test(document.getElementById("screen-content")?.innerText || ""),
     null,
     { timeout: 10000 },
   );
@@ -1752,7 +1738,8 @@ async function runViewport(browser, spec) {
     animations: "disabled",
   });
 
-  await activate(page.locator("#game-action-8"));
+  await activate(page.locator("#game-action-7"));
+  await activate(page.locator('#screen-content [data-game-panel="notebook"]'));
   await page.waitForFunction(
     () =>
       /FIELD NOTEBOOK/i.test(
@@ -1762,10 +1749,10 @@ async function runViewport(browser, spec) {
     { timeout: 10000 },
   );
   await activate(page.locator("#screen-content [data-game-notebook-return]"));
-  await page
-    .locator("#screen-content .crt-game-scene")
-    .waitFor({ state: "visible", timeout: 10000 });
-  returnChannelActionCoverage.push("NOTEBOOK / open and return");
+  await page.locator("#screen-content .crt-game-context").waitFor({ state: "visible", timeout: 10000 });
+  await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
+  returnChannelActionCoverage.push("NOTEBOOK / open and return through Context");
 
   // HOME must preserve the game save. Reload and re-enter through the same PHOTO record.
   await activate(page.locator("#home-button"));
@@ -1821,7 +1808,15 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 10000 },
   );
+  await activate(page.locator("#game-action-2"));
+  await page.waitForFunction(
+    () =>
+      /RETURN CHANNEL/i.test(document.getElementById("screen-content")?.innerText || ""),
+    null,
+    { timeout: 10000 },
+  );
   await activate(page.locator("#game-action-7"));
+  await activate(page.locator('#screen-content [data-game-panel="pocket"]'));
   await page.waitForFunction(
     () =>
       /CARBON SLIP/i.test(
@@ -1853,6 +1848,10 @@ async function runViewport(browser, spec) {
     fullPage: true,
     animations: "disabled",
   });
+  await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-context").waitFor({ state: "visible", timeout: 10000 });
+  await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
   await activate(page.locator("#home-button"));
   await page.waitForFunction(
     () => window.JIHANKI_MACHINE?.getState?.().activeCategory === null,
