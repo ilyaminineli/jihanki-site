@@ -567,6 +567,14 @@
       header +
       notice +
       credits +
+      testimony +
+      notes +
+      sections +
+      claims +
+      citations
+    );
+  }
+
   async function load(id) {
     await ready;
     const key = String(id || "");
@@ -605,12 +613,15 @@
 
   async function search(query, options) {
     await ready;
-    const queryTerms = String(query || "").toLocaleLowerCase().split(/\\s+/u).filter((term) => term.length > 1);
+    const queryTerms = String(query || "").toLocaleLowerCase().trim().split(/\s+/u).filter((term) => term.length > 1);
     if (!queryTerms.length) return [];
     const limit = Math.max(1, Math.min(100, Number(options?.limit) || 30));
     return [...searchIndex.entries()]
       .filter(([, terms]) => queryTerms.every((queryTerm) => terms.some((term) => term.includes(queryTerm))))
-      .map(([id]) => { const entry = metadata.get(id); return { id, title: entry?.title || id, date: entry?.date || null, documentType: entry?.documentType || null }; })
+      .map(([id]) => {
+        const entry = metadata.get(id);
+        return { id, title: entry?.title || id, date: entry?.date || null, documentType: entry?.documentType || null };
+      })
       .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))
       .slice(0, limit);
   }
@@ -628,7 +639,7 @@
         throw new Error("Unsupported modular document index");
       manifest.documents.forEach((entry) => {
         if (!entry || typeof entry.id !== "string" || !entry.id.trim() || metadata.has(entry.id) ||
-            typeof entry.path !== "string" || !entry.path.startsWith("events/") && !entry.path.startsWith("documents/"))
+            typeof entry.path !== "string" || (!entry.path.startsWith("events/") && !entry.path.startsWith("documents/")))
           throw new Error("Invalid or duplicate document manifest entry");
         metadata.set(entry.id, entry);
       });
@@ -663,11 +674,5 @@
     ids() { return [...metadata.keys()]; },
     entries() { return [...metadata.values()].filter((entry) => entry.visibility !== "internal"); },
     isLoaded(id) { return documents.has(String(id || "")); },
-  };cument) : "";
-    },
-    render,
-    ids() {
-      return [...documents.keys()];
-    },
   };
 })();
