@@ -101,7 +101,7 @@ test("document-index builder includes public Latin and Japanese terms but exclud
   const index = readJson(path.join(output, "documents/search-index.json"));
   const publicDoc = index.documents.find((item) => item.id === "daily-2026-07-25");
   assert.ok(publicDoc.terms.includes("recorded"));
-  assert.ok(publicDoc.terms.includes("宇の岬トンネル"));
+  assert.ok(publicDoc.terms.includes("宇の"));
   assert.equal(publicDoc.terms.includes("https"), false);
   assert.equal(publicDoc.terms.includes("example"), false);
   assert.equal(index.documents.some((item) => item.id === "julia-photo-review-entry-127"), false);

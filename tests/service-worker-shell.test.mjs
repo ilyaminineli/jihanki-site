@@ -40,7 +40,9 @@ async function createFixture(t) {
       '<script src="./js/audio.js"></script>',
     ].join("\n"),
   );
-  await writeFixture("data/documents.json", "{}");
+  await writeFixture("data/documents/index.json", JSON.stringify({ schemaVersion: 2, documents: [] }));
+  await writeFixture("data/documents/search-index.json", JSON.stringify({ schemaVersion: 1, documents: [] }));
+  await writeFixture("data/events/index.json", JSON.stringify({ schemaVersion: 1, events: [] }));
   await writeFixture("data/media-manifest.json", "{}");
   await writeFixture(
     "data/game/world.json",
@@ -102,7 +104,9 @@ test("discovers fixed, audio, world and transitive CSS dependencies", async (t) 
   for (const dependency of [
     "./",
     "./index.html",
-    "./data/documents.json",
+    "./data/documents/index.json",
+    "./data/documents/search-index.json",
+    "./data/events/index.json",
     "./data/media-manifest.json",
     "./data/game/world.json",
     "./data/game/schemas.json",
