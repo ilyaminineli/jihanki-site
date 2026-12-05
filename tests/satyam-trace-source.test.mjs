@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createBrowserHarness } from "./helpers/browser-harness.mjs";
 
-const documentsIndexUrl = new URL("../data/documents/index.json", import.meta.url);\nconst dataRootUrl = new URL("../data/", import.meta.url);
+const documentsIndexUrl = new URL("../data/documents/index.json", import.meta.url);
+const dataRootUrl = new URL("../data/", import.meta.url);
 const manifestUrl = new URL("../data/media-manifest.json", import.meta.url);
 
 test("the Satyam 1 trace uses existing, source-backed archive records and media", async () => {
