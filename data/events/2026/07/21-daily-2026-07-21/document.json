@@ -1,0 +1,164 @@
+{
+  "id": "daily-2026-07-21",
+  "title": "Transit / Arrival — 21 July 2026",
+  "documentType": "travel-diary",
+  "date": "2026-07-21",
+  "status": "source-derived",
+  "languages": [
+    "en"
+  ],
+  "projectId": "japan-expedition",
+  "recordIds": [
+    "daily-2026-07-21"
+  ],
+  "tags": [
+    "Japan",
+    "arrival",
+    "transit",
+    "Tokyo"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Transit / Arrival — 21 July 2026",
+      "blocks": [
+        {
+          "type": "metadata",
+          "items": [
+            {
+              "label": "DATE",
+              "value": "21 JULY 2026"
+            },
+            {
+              "label": "PHASE",
+              "value": "II / Transit · III / Arrival"
+            },
+            {
+              "label": "ROUTE",
+              "value": "Beijing → Haneda → Shinjuku"
+            },
+            {
+              "label": "SOURCE",
+              "value": "Reconstructed expedition chronology"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Phase:** II — Transit; III — Arrival in Japan"
+        }
+      ]
+    },
+    {
+      "id": "10-28-beijing-airport",
+      "title": "10:28 — Beijing Airport",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Several hours of waiting during the layover. We managed to bypass the Chinese internet restrictions and reconnect to Telegram."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "What happened"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Long period of suspension.",
+            "Last encounter with digital boundaries.",
+            "½ of the *Kwaidan* movie."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "15-31-departure-from-beijing",
+      "title": "15:31 — Departure from Beijing",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Departure from Beijing on the flight to Haneda. The original document notes that this timestamp should be verified later."
+        }
+      ]
+    },
+    {
+      "id": "19-43-haneda-airport",
+      "title": "19:43 — Haneda Airport",
+      "blocks": [
+        {
+          "type": "lead",
+          "text": "Arrival to Japan. One of the first images encountered was a wallpaper featuring Hatsune Miku welcoming us to Tokyo."
+        },
+        {
+          "type": "paragraph",
+          "text": "Before meeting Japan itself, we were welcomed by one of its digital spirits."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Hatsune Miku at Haneda"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Artificial beings.",
+            "Contemporary folklore.",
+            "The first guardian of Japan."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "21-15-haneda-shinjuku",
+      "title": "21:15 — Haneda — Shinjuku",
+      "blocks": [
+        {
+          "type": "gallery",
+          "layout": "strip",
+          "items": [
+            {
+              "src": "media/photo/photos_from_japan/July/21/addition_4 (6).jpg",
+              "alt": "Transit ticket record for Haneda Airport Terminal 3 to Shinjuku Station West Exit",
+              "caption": "Haneda → Shinjuku / ticket record · 21 July · photo-178"
+            },
+            {
+              "src": "media/photo/photos_from_japan/July/21/21.7.26.19.04.jpg",
+              "alt": "LUMINE 2 and the Shinjuku Expressway Bus Terminal area",
+              "caption": "Shinjuku Expressway Bus Terminal · photo-79"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Bus from Haneda toward Shinjuku Station. A transition from the airport into the city."
+        }
+      ]
+    },
+    {
+      "id": "22-12-shinjuku",
+      "title": "22:12 — Shinjuku",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Shinjuku Station was difficult to navigate and very hot. Finding the right bus was challenging."
+        },
+        {
+          "type": "paragraph",
+          "text": "The first struggle with a Japanese smart toilet became the **Tokyo Toilet Incident**: an ordinary object suddenly became unreadable, requiring help from a passerby."
+        },
+        {
+          "type": "paragraph",
+          "text": "Even ordinary infrastructure can become alien when its interface and rules are unfamiliar."
+        }
+      ]
+    }
+  ],
+  "presentation": {
+    "style": "arrival-record",
+    "eyebrow": "EXPEDITION LOG / PHASE II–III",
+    "subtitle": "Transit through Beijing, arrival at Haneda and the first passage through Tokyo."
+  }
+}

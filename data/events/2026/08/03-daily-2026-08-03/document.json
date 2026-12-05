@@ -1,0 +1,270 @@
+{
+  "id": "daily-2026-08-03",
+  "title": "Machines / Memory / The Hidden History — 3 August 2026",
+  "documentType": "travel-diary",
+  "date": "2026-08-03",
+  "status": "source-derived",
+  "languages": [
+    "en"
+  ],
+  "projectId": "japan-expedition",
+  "recordIds": [
+    "daily-2026-08-03",
+    "photo-173",
+    "photo-127",
+    "photo-126",
+    "photo-252",
+    "photo-253",
+    "photo-254",
+    "photo-255",
+    "photo-256",
+    "photo-257",
+    "photo-258",
+    "photo-259",
+    "photo-262"
+  ],
+  "tags": [
+    "Japan",
+    "Satyam 1",
+    "Kamikuishiki",
+    "memory",
+    "historical research",
+    "Kawaguchiko Motor and Aviation Museum",
+    "Narusawa",
+    "aviation",
+    "Battleship Yamato",
+    "Pearl Harbor",
+    "Tokyo air raid"
+  ],
+  "sections": [
+    {
+      "id": "museum-of-military-aircraft",
+      "title": "Kawaguchiko Motor and Aviation Museum",
+      "blocks": [
+        {
+          "type": "metadata",
+          "items": [
+            {
+              "label": "DATE",
+              "value": "3 AUGUST 2026"
+            },
+            {
+              "label": "PLACES",
+              "value": "Narusawa / Kawaguchiko Motor and Aviation Museum · Satyam 1 / Kamikuishiki"
+            },
+            {
+              "label": "MATERIAL",
+              "value": "Aviation displays · site memory · historical records"
+            },
+            {
+              "label": "METHOD",
+              "value": "Personal visit kept distinct from documentary sources"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "We visited the Kawaguchiko Motor and Aviation Museum in Narusawa. The automobile collection and seasonal aviation hall are parts of the same museum complex; these photographs are from the aviation hall."
+        },
+        {
+          "type": "paragraph",
+          "text": "The hall contained several aircraft. The photographs show a pale-blue aircraft marked J-BAAI, a light-coloured aircraft marked カ-753, and close views of other aircraft in the collection."
+        },
+        {
+          "type": "paragraph",
+          "text": "Eli bought a book there."
+        },
+        {
+          "type": "paragraph",
+          "text": "The other displays included a framed photograph labelled “Battleship ‘YAMATO’ on trials, 1941”, an issue of Smithsonian Air & Space titled “Pearl Harbor 75”, and an image captioned 東京大空襲 1945年3月10日 (Tokyo air raid, 10 March 1945)."
+        },
+        {
+          "type": "image",
+          "src": "media/photo/photos_from_japan/August/3/3.8.26.11.21-2.png",
+          "alt": "Outdoor aircraft display at the Kawaguchiko Motor and Aviation Museum",
+          "caption": "Outdoor aircraft display · photo-126"
+        },
+        {
+          "type": "image",
+          "src": "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (1).jpg",
+          "alt": "Aircraft displayed together in the aviation hall, including a pale-blue aircraft marked J-BAAI",
+          "caption": "Aviation hall / hangar overview · photo-252"
+        },
+        {
+          "type": "image",
+          "src": "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (2).jpg",
+          "alt": "Framed photograph captioned Battleship YAMATO on trials, 1941",
+          "caption": "Battleship Yamato / trials, 1941 · photo-253"
+        },
+        {
+          "type": "image",
+          "src": "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (3).jpg",
+          "alt": "Close view of a dark-green aircraft and its red roundel",
+          "caption": "Aircraft fuselage / red roundel · photo-254"
+        },
+        {
+          "type": "image",
+          "src": "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (4).jpg",
+          "alt": "Underside of a light-coloured aircraft marked カ-753",
+          "caption": "Aircraft marking / カ-753 · photo-255"
+        },
+        {
+          "type": "image",
+          "src": "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (5).jpg",
+          "alt": "Display case containing the Pearl Harbor 75 issue and aviation objects",
+          "caption": "Pearl Harbor 75 / display case · photo-256"
+        },
+        {
+          "type": "image",
+          "src": "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (6).jpg",
+          "alt": "Green aircraft with propeller and exposed engine",
+          "caption": "Aircraft engine and propeller · photo-257"
+        },
+        {
+          "type": "image",
+          "src": "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (7).jpg",
+          "alt": "Framed image captioned Tokyo air raid, 10 March 1945",
+          "caption": "Tokyo air raid / 10 March 1945 · photo-258"
+        },
+        {
+          "type": "image",
+          "src": "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/kam (8).jpg",
+          "alt": "Propeller and engine assembly displayed in front of Japanese flags",
+          "caption": "Propeller and engine assembly · photo-259"
+        }
+      ]
+    },
+    {
+      "id": "koba-san-drives-us-to-satyam-1-the-former-kamikuishiki-com",
+      "title": "Koba-san drives us to Satyam 1 — the former Kamikuishiki compound",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Koba-san drove us to the former Kamikuishiki compound. The drive took about half an hour from the Saiko area where Takismana and I were staying."
+        },
+        {
+          "type": "callout",
+          "tone": "caution",
+          "label": "HISTORICAL DISTINCTION",
+          "text": "Satyam 1, the photographed site, must not be conflated with Satyam No. 7, the separate planned / near-completed sarin-production plant described in official records."
+        },
+        {
+          "type": "paragraph",
+          "text": "There was a memorial and a small open field where the former Aum Shinrikyo compound had stood. The buildings had been removed, leaving a very different landscape. We understood the site as part of the organisation's major Kamikuishiki centre and as a place connected with the history of its facilities under Shoko Asahara."
+        },
+        {
+          "type": "paragraph",
+          "text": "The present-day clearing shown here is the Satyam 1 site. The earlier ridge/lookout photograph shows the same place in an earlier state. The two photographs do not establish that the same building or viewpoint survives."
+        },
+        {
+          "type": "image",
+          "src": "media/photo/photos_from_japan/addition_4 (1).jpg",
+          "alt": "Present-day grassy clearing and tree at the Satyam 1 site",
+          "caption": "Satyam 1 — the cleared field today · photo-173"
+        },
+        {
+          "type": "image",
+          "src": "media/photo/photos_from_japan/August/3/3.8.26.12.19-2.png",
+          "alt": "Earlier ridge and lookout photograph of the Satyam 1 site",
+          "caption": "Satyam 1 — earlier ridge / lookout · photo-127"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Historical correction — distinguish Satyam 1 from Satyam No. 7"
+        },
+        {
+          "type": "paragraph",
+          "text": "The wider former compound was not a single factory. Japan's Public Security Intelligence Agency describes a large Aum facility complex at Fujigamine in the former Kamikuishiki Village, covering roughly 45,100 square metres and containing several groups of facilities called Satyans. The Tokyo Photographic Art Museum catalogues a 1995 photograph using the title **“Aum Shinrikyo Satyam 1, Kamikuishiki-mura (now Fujikawaguchiko-machi), Yamanashi Prefecture.”** That supports the archive's Satyam 1 place-name, but it does not make Satyam 1 the sarin plant."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Ministry of Justice's location archive identifies **Satyam No. 7 (第7サティアン)** in the Kamikuishiki compound as the chemical plant intended for sarin production and describes it as nearly completed. An academic history, however, describes the plant as never completed. The archive therefore calls No. 7 the *planned / near-completed sarin plant* and does not claim that sarin was successfully manufactured there. Satyam No. 7 is separate from the Satyam 1 site described above."
+        },
+        {
+          "type": "paragraph",
+          "text": "Aum's earlier sarin history also needs a little precision. The Ministry of Justice chronology records sarin-spraying incidents near associated facilities in late 1993, the Matsumoto sarin attack in June 1994, and the Tokyo subway attack on 20 March 1995. These events belong to the wider history of the organisation; they should not be collapsed into a claim that the Satyam 1 building itself was where all the sarin was produced."
+        },
+        {
+          "type": "paragraph",
+          "text": "Public historical accounts describe the former compound buildings being demolished and the land later becoming a public park. An academic history notes that a memorial was erected there, but the stone itself says only **“cenotaph” (慰霊碑)** and does not explain its purpose. The archive does not attribute a specific victim dedication to the inscription."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Sources**"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "[Japan Public Security Intelligence Agency — Aum archive: location of facilities](https://www.moj.go.jp/psia/aumarchive/location/)",
+            "[Japan Public Security Intelligence Agency — Aum archive: incident summaries](https://www.moj.go.jp/psia/aumarchive/incident/)",
+            "[Tokyo Photographic Art Museum — Aum Shinrikyo Satyam 1, Kamikuishiki-mura](https://museumcollection.tokyo/en/works/106135/)",
+            "[Academic history — Commemorating Crisis: State, Media, and Civil Responses to the Aum Affair](https://academic.oup.com/british-academy-scholarship-online/book/44964/chapter/385185926)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-localised-cloud-above-mount-fuji",
+      "title": "The localised cloud above Mount Fuji",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "One of the most striking things we noticed was a large cloud or mist rising around Mount Fuji. It looked like fog confined to a particular part of the landscape, almost like a localised plume. It was difficult to capture in a photograph."
+        },
+        {
+          "type": "paragraph",
+          "text": "This remains a visual observation and a memory of the weather and landscape that day. The archive does not imply that the cloud was connected to the former Aum facilities, their chemistry or any industrial residue."
+        }
+      ]
+    },
+    {
+      "id": "possible-themes",
+      "title": "Ideas from the Satyam 1 visit",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "The cleared field at the former Kamikuishiki compound",
+            "The memorial and its “cenotaph” inscription",
+            "The difference between Satyam 1 and Satyam No. 7",
+            "How much of a place's history remains visible after its buildings are gone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project-note",
+      "title": "Project note",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "memory",
+          "label": "THE DAY'S QUESTION",
+          "text": "A yōkai might also be a place whose history is difficult to see after its buildings have gone."
+        },
+        {
+          "type": "paragraph",
+          "text": "The expedition began by searching for yōkai as folklore. By the end, the definition had expanded. A yōkai could also be a place whose history is difficult to see after its buildings have gone."
+        },
+        {
+          "type": "divider"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Archive note:** the visit account and external historical sources are kept distinct. Satyam 1 is the former lookout/site shown in the photographs; Satyam No. 7 is the planned / near-completed sarin-production plant in official records. The cloud was an observed atmospheric feature, not a consequence attributed to the site's history."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Traveller recollection and externally sourced historical context remain distinct within this chapter. The cloud/mist observation is not attributed to the former compound or its chemistry."
+  ],
+  "presentation": {
+    "style": "historical-fieldnote",
+    "eyebrow": "FIELD JOURNAL / MACHINES · MEMORY · THE HIDDEN HISTORY",
+    "subtitle": "A museum visit and a former site whose present landscape conceals a complex, carefully distinguished history."
+  }
+}

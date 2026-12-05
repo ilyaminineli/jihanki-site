@@ -1,0 +1,323 @@
+{
+  "id": "julia-photo-review-entry-127",
+  "title": "Julia's photo review — Entry 127",
+  "documentType": "internal-editorial-brief",
+  "date": "2026-12-01",
+  "status": "internal",
+  "visibility": "internal",
+  "languages": [
+    "ru",
+    "en"
+  ],
+  "tags": [
+    "Julia",
+    "photo review",
+    "translation",
+    "editorial corrections",
+    "duplicate review",
+    "Japan expedition"
+  ],
+  "notes": [
+    "Internal editorial task. This record preserves Julia's review as a translation and implementation queue; it does not itself authorise deletion of source media.",
+    "Russian source: user-provided PDF «Комментарии к фотографиям проекта», entry 127–128 and continuation through the Katori/Haneda photo review. Translation prepared from the supplied document; original source wording remains the authority.",
+    "The archive catalogue uses stable photo IDs and media file paths. Titles are not unique identifiers; resolve every edit by ID and path before applying it.",
+    "All translations are editorial translations of Julia's recollection, not independent verification of every remembered fact. Uncertainty markers such as 'I think', 'perhaps', 'probably' and 'I do not remember' are retained."
+  ],
+  "recordIds": [
+    "photo-03",
+    "photo-04",
+    "photo-09",
+    "photo-12",
+    "photo-30",
+    "photo-38",
+    "photo-40",
+    "photo-41",
+    "photo-76",
+    "photo-79",
+    "photo-96",
+    "photo-97",
+    "photo-105",
+    "photo-107",
+    "photo-108",
+    "photo-109",
+    "photo-110",
+    "photo-111",
+    "photo-112",
+    "photo-117",
+    "photo-118",
+    "photo-124",
+    "photo-125",
+    "photo-132",
+    "photo-133",
+    "photo-134",
+    "photo-137",
+    "photo-140",
+    "photo-147",
+    "photo-148",
+    "photo-154",
+    "photo-169",
+    "photo-170",
+    "photo-171",
+    "photo-179",
+    "photo-180",
+    "photo-181",
+    "photo-182",
+    "photo-187",
+    "photo-188",
+    "photo-196",
+    "photo-197",
+    "photo-198",
+    "photo-199",
+    "photo-217",
+    "photo-222",
+    "photo-229",
+    "photo-230",
+    "photo-233",
+    "photo-239",
+    "photo-240",
+    "photo-241",
+    "photo-242",
+    "photo-99",
+    "photo-244",
+    "photo-86",
+    "photo-103",
+    "photo-75",
+    "photo-42",
+    "photo-43",
+    "photo-61",
+    "photo-62",
+    "photo-213",
+    "photo-54"
+  ],
+  "sections": [
+    {
+      "id": "purpose",
+      "title": "Purpose and handling",
+      "blocks": [
+        {
+          "type": "metadata",
+          "items": [
+            {
+              "label": "ACCESS",
+              "value": "INTERNAL / NOT VISITOR-FACING"
+            },
+            {
+              "label": "SOURCE",
+              "value": "User-provided Russian photo-comments PDF"
+            },
+            {
+              "label": "ENTRIES",
+              "value": "127–128"
+            },
+            {
+              "label": "FORM",
+              "value": "Translation and implementation brief"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "caution",
+          "label": "EDITORIAL SAFEGUARD",
+          "text": "Translations preserve Julia's recollections and uncertainty. A review note is not automatic authorisation to delete media or convert an uncertain identification into a verified fact."
+        },
+        {
+          "type": "paragraph",
+          "text": "This document turns Julia's photo-by-photo review into a traceable implementation task. It is a bilingual editorial handoff: preserve the Russian testimony, use the English translation for the English-facing catalogue, and keep uncertain identifications and destructive changes in review status until the image files and metadata have been checked."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Never delete an image solely because a translated comment calls it a duplicate; compare the actual files and confirm the surviving record.",
+            "Never replace an exact or uncertain place with a precise location on the strength of thematic similarity alone.",
+            "Keep separate shared-event context and frame-specific visual descriptions distinct.",
+            "Where Julia reports a photo failed to load, distinguish a temporary interface/load issue from an absent or corrupt media file.",
+            "Do not overwrite an existing record with a recollection that clearly refers to another photo ID."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "source-context-127",
+      "title": "Entry 127 — Jihanki and telephone booths",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Jihanki (自販機 / vending machines).** Julia describes the vending machines as a mysterious refuge on the road: a save point in the dark forest or under the blazing sun. If you reached a machine and stopped to get water, it became a checkpoint; if something happened, your imagined respawn point was the last machine where you had stopped."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Public telephone booths.** Julia recalls the first evening walk around Lake Saiko and the uncanny impression of encountering an illuminated public phone in the dark forest. Picking up the receiver and hearing a machine voice felt like calling a parallel universe, or receiving a call from one."
+        },
+        {
+          "type": "paragraph",
+          "text": "These are project-wide recollections. The source gives no exact English title for either Russian heading; do not invent a canonical title based on the translation alone."
+        }
+      ]
+    },
+    {
+      "id": "source-context-128",
+      "title": "Entry 128 — additional image notes and uncertainties",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The entry contains a sequence of individual image comments; each translation and proposed action is recorded in the photo matrix below. The cloud at Gokodai is explicitly described as cloud, not fog. The light over the lake is described as a campsite spotlight. The supposed moonlit water image may instead be a tunnel in a cave visited with Koba-san; its EXIF/geotag and authorship should be checked."
+        }
+      ]
+    },
+    {
+      "id": "translation-matrix-127",
+      "title": "Catalogue correspondence and translated notes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The following are working ID matches based on the current main-branch catalogue titles, descriptions and source filenames. Items marked as a candidate or verification are not final destructive instructions."
+        },
+        {
+          "type": "list",
+          "items": [
+            "photo-03 — Phone booth / vending machine [contextualise]: We were completely captivated by Japanese public telephones from the very first evening, when we went for a walk around Lake Saiko. They felt like something from the past and, at the same time, from a parallel reality. When you come across an illuminated phone booth in a dark forest beside an empty road, pick up the receiver and hear a machine-generated voice, it feels as though you could call a parallel universe — or someone from there might call you. Context: Julia describes the shared theme of the project's phone-booth photographs. Do not automatically assign this exact wording to every phone-booth frame.",
+            "photo-04 — Telephone in the greenery [contextualise]: The same recollection about Japanese public telephones applies as shared context: the first encounter took place during the first evening walk around Lake Saiko. The phone booth felt like something from the past and from a parallel reality. Context: Shared motif only; not an individual frame-specific caption.",
+            "photo-09 — Torii at the waterline [revise]: This was taken behind Katori Shrine, on the way back. I knew Eli-san liked torii gates and those round convex mirrors. His hands were full because he was carrying heavy bags, so I managed to take this photograph for him.",
+            "photo-12 — The shrine bell [revise]: This was in one of the nearby villages. I cannot remember the exact name; it may have been Nagahama. We rode there by bicycle to see the local shrines. At a fairly large temple, I saw a real rock garden for the first time — not a decorative imitation intended merely to create an atmosphere. Monks maintained it, and it had ritual significance. The bell stood beside the garden. We looked around the temple, garden, bell and cemetery. It was so beautiful that, as we were leaving the village, I simply wanted to sit for a while, take my time and absorb the feeling. Context: Location remains uncertain: possibly Nagahama. Do not assign a named shrine or exact village.",
+            "photo-30 — Saizeriya and Kappa Sushi signs [revise]: Saizeriya was our second-favourite restaurant after McDonald’s 139, and it was nearby. It turned out to be a very tasty and inexpensive pizza place. At first we could not work out how to order or pay, so we turned around and left. But the pizza looked so appetising that a healthy kind of anger kicked in: how could we give up on good pizza so easily? We went back in and tried to figure out how it worked. It worked: someone explained everything to us, and we never regretted going there.",
+            "photo-31 — Torii at a small water garden [merged into photo-09]: The water feature and dense greenery detail is retained in the Katori Jingu torii record photo-09. The earlier unidentified label is superseded by the confirmed companion identification; no separate photo-31 record remains.",
+            "photo-38 — Haneda — aircraft at the terminal [keep]: View from the Haneda Airport observation deck. A Japan Airlines aircraft. It was our last evening in Japan. Context: Julia's reference to the Japan Airlines aircraft indicates this is the frame she wants to retain as the meaningful aircraft shot.",
+            "photo-39 — Haneda wider JAL apron view [removed in favour of photo-38]: The wider frame shows the same JAL aircraft and apron as photo-38. It has been consolidated into the closer, meaningful frame photo-38 and removed as a redundant alternate.",
+            "photo-40 — Haneda — ANA at the terminal [delete-candidate]: I do not think this photograph adds anything either. If there is nothing here that catches your eye, I would delete it. Context: Suggested deletion, not an assertion that the file is an exact duplicate.",
+            "photo-41 — Tokyo International Airport [keep]: This is the exit leading to the observation deck, where we spent a wonderful last evening in Japan. This photograph should definitely stay.",
+            "photo-56 — Telephone booth and vending machine at night [merged into photo-03]: This is the near-duplicate empty-kiosk view from the Lake Saiko telephone-booth sequence. Its contextual description is consolidated into photo-03. photo-54 remains a separate moment with a person using the telephone; it is not removed.",
+            "photo-76 — Illustrated banners above a narrow street [canonical retained]: This is Kyoto. Julia describes the image as a parody of the familiar Instagram-style Kyoto street photograph. The near-identical alternate photo-138 entry has been consolidated into this record and removed; photo-76 is now the sole canonical archive entry for this scene.",
+            "photo-79 — LUMINE 2 and the Shinjuku bus terminal [contextualise]: This was our first Tokyo quest: working out how to transfer to the correct bus. We had reached Shinjuku Station from the airport and needed to travel from there to Kawaguchiko. We managed it, but with our heavy suitcases it was not easy. The first time, the whole system felt confusing and not particularly intuitive. Context: This entry supports the Shinjuku arrival/bus-transfer context; the spoken title in the note was “Shinjuku bus terminal”, not necessarily a literal title replacement.",
+            "photo-96 — A pale lily beneath the trees [revise]: This flower opened very close to our little house, almost beside our room. I was surprised because it had not been there, and then one beautiful morning I saw a fully grown, open flower. It is not a spider lily, not higanbana. I can find its exact name if needed; I have already searched for it using this photograph. I read that it is known for appearing suddenly: it stays underground for a long time, then emerges in a single day. Its sap is poisonous, so it must not be chewed, but its pollen is not poisonous. You can admire it, and it has a beautiful, delicate fragrance. Context: Keep species unidentified until Julia supplies the exact name or a reliable source is checked. Explicitly not Lycoris radiata / higanbana.",
+            "photo-97 — A dark lake beneath the mountain ridge [revise]: This is one of the first photographs, taken on our first or second evening at Lake Saiko. Many of the later photographs of the Moon were used in the video HOTARU. This particular frame was definitely among the images used in the video. Context: Strongly connect to the HOTARU video record, but do not infer that every moon photograph was included.",
+            "photo-105 — A regional bus ticket office [revise]: This is a bus station on our route to Mount Fuji. Judging by the time of day, I think the photograph was taken after the climb. The rain and the bus seemed very genuinely Japanese to us, so we photographed them. We both took pictures, and I do not remember whose particular frame made it into the selection. Context: Keep the exact station and photographer unknown.",
+            "photo-107 — BOSS coffee — a drink carried into the landscape [revise]: This is rainbow-coloured BOSS coffee. We picked up quite a lot of it from one of the jihanki because we thought it was cute and funny that in Japan we could drink “forbidden coffee”. Context: Preserve Julia's joke in quotation marks; do not turn “forbidden” into a factual product or legal claim.",
+            "photo-108 — Rain on the city drive [revise]: This was on the return journey, either from Tokyo or from Osaka. I think it was Osaka after all: it was already getting dark, rain was beginning, and Kasane Teto was sitting on the dashboard. Hatsune Miku had travelled with us from Tokyo. We joked that we were travelling as three with Miku then, and now as three with Teto. Context: Route origin remains uncertain, with Osaka considered more likely.",
+            "photo-109 — A beam crossing the night lake [revise]: Of course it sounds very mysterious to say that neither the light source nor the lake was identified, but it was not so mystical. It was one of the lakes nearest to us: either Saiko or Shōji Lake. It was summer, and there were tents along the shore where holidaymakers had switched on spotlights. This is the light from one of those tents. Context: The likely lake is Lake Saiko or Lake Shōji; spotlight source is a nearby campsite tent.",
+            "photo-110 — Red signals around a road bend [unavailable]: The photograph did not load. Context: No further description provided; do not overwrite existing visual description based solely on a failed load.",
+            "photo-111 — A wall of Japanese record sleeves [revise]: As far as I remember, this is from the nostalgic toy museum, Kawaguchiko Nostalgic City. What I liked most was the symmetrical arrangement of the compact discs. Context: Julia says “Kawaguchiko Nostalgic City”; existing archive calls it Kawaguchiko Nostalgic Toys Museum. Preserve the alias discrepancy for review.",
+            "photo-112 — A flower held in a glass [revise-title]: This was the first flower I brought back from my first run around Lake Saiko. I wanted to bring a flower home and make Eli-san happy, but I felt bad about picking a large flower that had taken a long time to grow or that someone might be looking after. Near the end of the run I found a field bindweed (Convolvulus). I had to go almost down to the water to reach it, and I scratched my legs a little. But I brought it back, put it in water, and it made us happy for several days.",
+            "photo-117 — Water channel beneath a bridge [revise]: I remember this road: we were returning from Tokyo, probably not the first trip but perhaps the second. It was a long drive, and I was very tired after a long day and tense night driving. We stopped in a strange industrial place. It was not really a town; I could not tell whether there were factories, water-treatment facilities or warehouses. I think they were warehouses after all. We walked around the bridges. The river was noisy, and sounds came from the industrial facilities. I walked around and sat for a while, rested my eyes, breathed some fresh air, and felt able to continue driving. Context: Site remains unnamed. “Warehouses” is Julia's best recollection, not a verified identification.",
+            "photo-118 — The stream below the road bridge [revise]: This seems to be from the same place. We stopped at night to rest for a while — or perhaps to wake ourselves up — during the long drive. Context: Strong contextual pairing with photo-117; keep as probable same stop, not a proven exact location.",
+            "photo-124 — Boats at a quiet Fuji lake [revise]: This is our Lake Saiko. The boats were lying here, and I always loved this bend in the shore. A little to the left, around the bend, was SAIKONEON. We passed here many times by bicycle and on foot, and I also ran around the lake. I always wanted to photograph and remember it somehow. This is the frame that remained, taken in overcast weather. Context: Confirmed Lake Saiko; proximity to SAIKONEON belongs in the caption, but do not infer exact coordinates.",
+            "photo-125 — Moonlight rippled across the water [revise]: I very much doubt that this is moonlight, or that the photograph shows water at all. As far as I remember, I photographed a tunnel in the cave where Koba-san took us. This is light inside the tunnel, not the Moon. It would be better to check the geotags if this is my photograph. I definitely remember photographing a tunnel like this in the cave Koba-san took us to, not in one of the caves we visited by ourselves. Context: Major identification correction: possible cave tunnel, not moonlight/water. Requires checking embedded location metadata and confirming photographer before final catalogue rewrite.",
+            "photo-132 — Flowers beside a roadside rest area [revise]: This photograph was taken at night, at the exact moment lightning flashed. There was a thunderstorm and it was raining. This is how a lightning flash illuminates everything around you at night. Context: The lightning is the illumination source; do not describe it as an ordinary flowerbed shot only.",
+            "photo-133 — A ship beside the rope-fenced shore [revise]: This is in the same place in Fuji City, very close to Dragon Tower. We simply walked a couple of hundred metres away from it and turned in the other direction. Context: Confirm the same Tagonoura Minato Park / Fuji Dragon Tower outing. Exact object description may need visual review.",
+            "photo-134 — Town and lake from a high viewpoint [revise]: This is the view from the ropeway above Lake Kawaguchiko, just as it is approaching the terminal station. You can see Lake Kawaguchiko and, I think, Lake Saiko in the background. Context: Confirmed ropeway viewpoint; Lake Saiko in the distance is Julia's tentative identification.",
+            "photo-137 — Genko-an — round and square windows [revise]: I remember sitting in front of these windows for quite a long time. I do not know how to meditate; that is not my thing. But this is an ideal place to sit, look, and think.",
+            "photo-138 — Kyoto illustrated-banner street [merged into photo-76]: The alternate frame's Kyoto location and Instagram-cliché parody context are retained in photo-76. The duplicate catalogue record and image have been removed.",
+            "photo-140 — Ueno-ebisumachi [keep-context]: A wonderful castle. If I remember correctly, we were returning from a long journey, from Osaka to Saiko. I saw an illuminated castle on a hill from the car window and suggested stopping so we could stretch our legs and rest. We walked up to the castle in complete silence and darkness. It was a little frightening, especially when the illumination went out. We took literally a couple of photographs, went back down, bought water and food at 7-Eleven, and continued the long drive from Osaka to SAIKONEON. Context: Potential mismatch: current record photo-140 is titled Ueno-ebisumachi and explicitly not Ueno Castle. Julia's castle recollection probably maps to other records in the Ueno Castle sequence. Do not overwrite photo-140.",
+            "photo-147 — Fujisan Dragon Tower — close view [contextualise]: This is in Fuji City, on the other side of Mount Fuji from where we were staying, a little over an hour away by car. We drove to the sea, to this port city. What surprised me most was that Dragon Tower was open around the clock: you could go up to the observation deck at any time. It was also lily season, and I loved how the lilies looked in every landscape. Context: Likely shared context for photo-147, photo-148, photo-128 and photo-130.",
+            "photo-148 — Fujisan Dragon Tower — distant view [contextualise]: This is in Fuji City, on the other side of Mount Fuji from where we were staying, a little over an hour away by car. We drove to the sea, to this port city. Dragon Tower was open around the clock, and it was lily season. Context: Shared place memory; the lily reference belongs to the same outing but may be a different frame.",
+            "photo-154 — PICA Fuji Saiko sign after dark [revise]: This strange object is probably just a signpost. For me it was always a kind, reassuring sign: we were already very close. The road from there was familiar, and whenever we drove or walked past it, it felt as though we were already home. Context: Preserve the emotional meaning rather than inventing a deeper event.",
+            "photo-169 — McDonald’s 139 Fujiyoshida [revise]: Our favourite McDonald’s 139 Fujiyoshida, with a view of Mount Fuji. It is impossible to forget: a rare occasion when you sit in McDonald’s and look at Fuji.",
+            "photo-170 — Gokodai — foggy viewpoint [revise]: Yes, this is the same Gokodai lookout. We walked for a long time to reach the viewpoint in the heat. At the top, a strong wind was blowing and clouds were passing through the lookout. They were clouds, not fog. I became cold and found a small sheltered spot between the rocks where the wind did not reach. After resting there for a while, I began photographing everything happening around me. Context: Clouds, not fog. This is photo-170, potentially the same outing as photo-171; preserve the distinction.",
+            "photo-171 — Gokodai — benches above the clouds [contextualise]: The same recollection applies: the strong wind and clouds passing across the Gokodai lookout, with a sheltered place between the rocks where Julia rested. The visible atmospheric condition was cloud, not fog. Context: Shared event context; don't assert that the exact frame is identical to photo-170.",
+            "photo-179 — Lake Saiko lakeshore image [date and grouping verified]: The renamed source file records 2 August 2026 at 16:38. The image shows a bright light reflected on the water, with tents and parked cars at the shore. It is not the 15 August Nagahama Furusato Festival photograph; retain it as separate date-context material, without asserting a specific fireworks event.",
+            "photo-180 — Nagahama Furusato Festival — event photograph [verified date and grouping]: Retain this photograph as the 15 August 2026 event image. It is not a second frame in a sequence with photo-179, whose source filename records 2 August 2026.",
+            "photo-181 — Niikura Tunnel — hydrant cabinet and R-7 emergency telephone [revise]: An amazing place: a 2.48-kilometre tunnel through the mountain, with a path for pedestrians and cyclists. It is pleasant to walk or ride through, although the feeling is quite liminal. The first time, I was glad I was not alone; I would definitely have been frightened by myself. Together it was great. Later we rode through the tunnel several more times, were no longer afraid, and the route felt like a little adventure. Context: Correct total tunnel length from the remembered 2 km to 2.48 km. The recollection refers to the tunnel generally, not specifically the emergency cabinet frame.",
+            "photo-182 — Niikura Tunnel — R-7 emergency SOS telephone [contextualise]: The same Niikura Tunnel recollection applies: a 2.48-kilometre passage through the mountain with a pedestrian and cycling path, initially frightening but later familiar and enjoyable. Context: Shared tunnel context.",
+            "photo-187 — Lake Kawaguchi from the Mt. Fuji Panoramic Ropeway [contextualise]: This is the view from the ropeway above Lake Kawaguchiko, just as it is approaching the terminal station. You can see Lake Kawaguchiko and, I think, Lake Saiko in the background. Context: Use only if image corresponds to the described viewpoint; likely photo-134 rather than this ropeway photo group. Verify source-image mapping.",
+            "photo-188 — Ropeway station and Lake Kawaguchi [contextualise]: The ropeway trip above Lake Kawaguchiko is remembered as a view toward the terminal station, with Lake Saiko possibly visible in the distance. Context: Do not force the claim onto this particular station image until visual review.",
+            "photo-196 — Osaka Castle moat and sightseeing boat [revise-title]: Where did you find a sightseeing boat here? I cannot see any boat at all. We were definitely standing on the opposite bank facing the castle, not on a boat. Context: The title itself is questionable only as to whether this frame depicts a boat. This ID should be checked visually.",
+            "photo-197 — Osaka Castle stone ramparts and moat [revise-title]: This is not a moat. This is where the boat is. There is a typo in the title. Context: Correct title should identify the sightseeing boat and remove the false “moat” claim, subject to image review.",
+            "photo-198 — Underground parking near Shinsaibashi, Osaka [revise]: This car park made me nervous. It was gigantic — I do not know how far it extended, but it was very long and went several floors underground. I already felt uneasy when we parked the car and walked toward the exit. When we returned, we could not find our parking space for a long time. We ran through completely identical corridors and could not remember which floor we had parked on or which lift we had used. The tunnel exit was also complicated and unintuitive. When we finally drove out, I breathed a huge sigh of relief: thank goodness the car park was behind us. Context: Retain as first-person experience, not a technical measurement of the facility.",
+            "photo-199 — Osaka high-rise near Shinsaibashi [revise]: The building is notable for its earthquake resistance. I do not know whether it is among the most earthquake-resistant buildings in Japan or in the world, but its construction impressed me: it widens toward the bottom. I immediately thought of old Japanese samurai castles, which have the same characteristic silhouette, wide at the base and narrowing toward the top. I wondered whether that shape also helped the castles withstand earthquakes. Context: The comparison is Julia's impression, not a verified engineering claim about this building or castle design.",
+            "photo-217 — Spillway beside the rope trail [revise]: This is not the Rope Trail. The place was very close to the ropeway in Kawaguchiko. When we first came there, it was raining and the ascent was closed. We photographed the water flowing through a metal mesh fence. The image shows ordinary chain-link fencing. We managed to go up on our second attempt, on another day. Context: Rename group/description to avoid Rope Trail attribution; retain as near the Kawaguchiko ropeway, but precise spot remains to verify.",
+            "photo-222 — Bridge and mountain view: this photograph is separate from the 27 July first-summit outing. Julia does not place it near Lake Saiko and suggests it may belong to another journey, perhaps toward Kyoto. The exact locality is not named.",
+            "photo-229 — Shared refrigerator — Eli and Takismana [revise]: It is funny that this photograph was taken on the eve of Gakupo's birthday. I can tell from the leek, which symbolises Miku, and the bread, which is associated with Teto. The aubergines are probably at the back; they are not very visible, but they are definitely there. The mushrooms were cooked together with the aubergines. Context: Recollective object-symbol interpretation; correct title fragment may mention refrigerator contents on the eve of Gakupo's birthday.",
+            "photo-230 — Kawaguchiko Music Forest Museum — hall and instruments [revise]: This one is worth highlighting. An organ was playing there, and we arrived for the last ten minutes of the concert. From the explanation I heard, the organ had been made in Japan specifically for the Titanic. It was supposed to be sent on the ship, but at some point the decision was made to take five musicians aboard instead of the organ. The organ remained on shore, and their fate was tragic: all five musicians died, while the organ survived. Such are the twists of fate. Context: Keep the story attributed to what Julia recalls hearing at the museum; externally verify the Titanic claim before presenting as fact.",
+            "photo-233 — Gakupo birthday — food preparation [revise]: This is a wonderful, very touching story, and I will write a separate long account of Gakupo's birthday. Here you can see that I am preparing to fry aubergines with mushrooms. You can also see our little kitchen at SAIKONEON. Context: This is an explicit indication that a longer first-person event account will be supplied later; do not invent it now.",
+            "photo-239 — Akihabara — entrance and arrival [contextualise]: Akihabara was a strange place. I did not really like it. Imagine Moscow's Gorbushka, but fifty times larger and with a crowd fifty times denser. I followed Eli-san because it had become difficult for me to look at things, choose and search. It was probably worth seeing once, but once was enough. Context: The description reflects Julia's personal impression, not an objective evaluation.",
+            "photo-240 — Akihabara — electronics and retail street [contextualise]: Akihabara was a strange place. I did not really like it. Imagine Moscow's Gorbushka, but fifty times larger and with a crowd fifty times denser. I followed Eli-san because it had become difficult for me to look at things, choose and search. It was probably worth seeing once, but once was enough. Context: Shared visit context; don't paste an identical caption on each street image.",
+            "photo-241 — Akihabara — city view [contextualise]: Akihabara was a strange place. I did not really like it. Imagine Moscow's Gorbushka, but fifty times larger and with a crowd fifty times denser. I followed Eli-san because it had become difficult for me to look at things, choose and search. It was probably worth seeing once, but once was enough. Context: Shared visit context.",
+            "photo-242 — Akihabara — shopping street [contextualise]: Akihabara was a strange place. I did not really like it. Imagine Moscow's Gorbushka, but fifty times larger and with a crowd fifty times denser. I followed Eli-san because it had become difficult for me to look at things, choose and search. It was probably worth seeing once, but once was enough. Context: Shared visit context.",
+            "photo-243 — Akihabara arcade [merged into photo-99]: This was the same blue-lit fighting-game arcade aisle, not a club interior. Its corrected identification is retained in photo-99; the alternate record has been removed.",
+            "photo-244 — Akihabara — night district scene [contextualise]: Akihabara was a strange place. I did not really like it. Imagine Moscow's Gorbushka, but fifty times larger and with a crowd fifty times denser. I followed Eli-san because it had become difficult for me to look at things, choose and search. It was probably worth seeing once, but once was enough. Context: Shared visit context. May not be an individual caption.",
+            "photo-21 — Handheld LCD games at the nostalgic toy museum [revise-context / orientation check]: Julia remembers the handheld LCD games as nostalgic because their format reminded her of Soviet electronic games from childhood. She recalls a wolf catching sausages that fell from the sky into a frying pan. She had assumed this kind of game was Soviet in origin; learning that the format came from Japan brought back the familiar construction and colours in a new way. She suspects the photograph may be upside down, but do not rotate it until the original image orientation is checked.",
+            "photo-24–photo-28 — Lantern floating at Lake Kawaguchi [revise-context]: Julia recalls this as an Obon memorial observance. In her understanding, the spirits of the dead draw closer to the living during a period of roughly two weeks and are guided back by lanterns released on the water in the evening. Families write names and wishes on the lanterns. The two travellers were given one lantern for their family and wrote everything they wanted to say on that single lantern. Preserve this as Julia's recollection of the observance, not as an independently verified description of all Obon practice."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "additional-notes-128",
+      "title": "Unmapped / requiring separate ID resolution",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Several spoken titles from Julia's review do not map unambiguously to a single current catalogue record and therefore must not be force-matched:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "“The road climbed through the forest” — matched to photo-103. The image shows the amber streetlamp and dark-blue sky Julia described; the file is in the Taki sequence. Julia says she photographed it from her bicycle during the week without a car.",
+            "“Moonlight rippled across the water” — photo-125 visually reads as a dark rock passage with a bright opening, consistent with Julia's recollection of a cave tunnel rather than open water. She associates it with a cave visit led by Koba-san; the exact cave and photographer remain unconfirmed pending original metadata.",
+            "“Flowers beside the roadside rest area” — matched to photo-132. Julia remembers a night-time lightning flash during rain; the flowerbed is visibly overexposed by a sudden bright flash.",
+            "“A Raincoat Beneath the Night Sky” — matched to photo-75. The frame shows a person in a yellow raincoat on a wet shore-side path; Julia places it in the Fuji City / Dragon Tower outing. The tower itself is not visible in this frame.",
+            "“A loft-style room” — matched to photo-61 and retitled “Traditional-style room at SAIKONEON”. photo-62 is a smaller sleeping-room view from the same accommodation sequence and is linked as a supporting interior; photo-60 is a separate tatami room and was not reassigned.",
+            "“Tsuki Kagome Kagome” — an intentional reference to Eli's song, not a factual location description.",
+            "BOSS coffee bag photograph — the two catalogue entries referred to the same scene. The higher-quality image is retained as photo-107; the redundant photo-107 record and file have been consolidated into it.",
+            "Repeated jihanki and telephone-booth set — photo-03 is the canonical empty-booth frame; the near-duplicate photo-56 has been merged into it. photo-54 remains a distinct frame with someone using the telephone, while photo-04 and photo-98 document other phone-booth views.",
+            "“A figure at the foggy lookout” — matched to photo-06. Julia confirms that this is the Gokodai lookout; the visible cloud is cloud passing through the viewpoint, not fog. The catalogue now names Gokodai and links the related lookout photographs.",
+            "The bicycle-period road recollection is matched to photo-103. The description remains a brief visual memory rather than an event or named route.",
+            "“Regional bus ticket office” — photo-105 likely; both Julia and the archive leave the exact station and photographer unidentified.",
+            "“A ship beside the rope fence shore” — photo-133 likely; Julia places it a few hundred metres from Dragon Tower, facing the other direction.",
+            "“Ueno Ebisumachi” — photo-140 is a locality sign and must not be conflated with Ueno Castle. The castle recollection instead belongs to the Iga-Ueno castle photo set / Osaka-to-Saiko return sequence.",
+            "“The road back through the back street” — photo-19 is an existing Taki record; Julia identifies it as Kyoto.",
+            "“Osaka Castle and sightseeing boat” / “Osaka Castle stone ramparts and moat” — corrected from Julia's direct review: photo-196 is the view from the opposite bank without a boat; photo-197 is the frame with the boat beside the stone ramparts. The catalogue titles and descriptions have been corrected; the photo-197 waterway is not called a moat.",
+            "photo-222 — Bridge and mountain view belongs outside the 27 July first-summit group. The image shows a road bridge and mountain; Julia associates it with another journey, possibly toward Kyoto.",
+            "“Nagahama Furusato Festival” — photo-179 was incorrectly grouped with the 15 August event. Its renamed filename dates it to 2 August 2026 at 16:38; photo-180 remains the 15 August event photograph.",
+            "“Shinjuku bus terminal” — the arrival transfer recollection may enrich photo-79, but verify the precise intended image.",
+            "“A ship beside the rope fence shore”, the boat images near Osaka Castle, and other image/title pairs — use visible content and file identity rather than order in the PDF."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "duplicate-actions",
+      "title": "Duplicate and deletion candidates",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "photo-38 / photo-39 (Haneda JAL apron) — photo-38 is retained as the canonical close view. photo-39, the wider view of the same aircraft and apron, has been removed as a redundant alternate, following Julia's recommendation.",
+            "photo-76 / photo-138 (Kyoto illustrated banners) — the richer, canonical photo-76 entry is retained; the near-identical photo-138 record and file have been consolidated into it.",
+            "photo-99 / photo-243 (Akihabara arcade) — photo-99 is retained. photo-243 was the same blue-lit fighting-game arcade aisle, incorrectly titled as a club interior, and has been consolidated into photo-99.",
+            "photo-03 / photo-56 (Lake Saiko telephone booth) — photo-03 is retained with the shared memory and the empty-kiosk description; photo-56 has been removed. photo-54 remains a different moment with a person using the phone.",
+            "photo-24 / photo-95 (Fuji Kawaguchiko Lantern Floating) — photo-24 is retained with the Oishi Park / Lake Kawaguchi identification and the shared Obon recollection; the same-timestamp photo-95 entry has been consolidated into it.",
+            "photo-09 / photo-31 (Katori Jingu torii and water feature) — photo-09 is retained with the confirmed shrine identification, roadside convex mirror and water-feature details; photo-31 has been consolidated into it.",
+            "addition_2 (3).jpg / addition_2 (3).jpg — byte-identical Git blobs; the copy without an archive record, addition_2 (3).jpg, has been removed. photo-63 continues to use addition_2 (3).jpg.",
+            "photo-107 / photo-107 (BOSS coffee) — consolidated into photo-107. The two catalogue entries referred to the same bagged-coffee scene; photo-107 is retained as the canonical image and photo-107 is removed."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-loaded",
+      "title": "Images reported as not loaded",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Julia reported several entries as not loading in the review interface. Some later appeared after she continued browsing. Treat these as load/inspection issues, not automatic missing-file findings."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Red signals around the road bend — reported not loaded.",
+            "Saizeriya, Kappa Sushi and Torii at the small water garden — reported not loaded in entry 127, but the same two signs and torii were subsequently visible/identified in entry 129 or later sequence.",
+            "Haneda group including airport and hotel material — reported not loaded, possibly because too many images had been opened; entry 129 later supplies successful review for key airport items.",
+            "Saizeriya / Kappa Sushi combined signs — photo-30 is present in archive and later described.",
+            "Katori set — later photographs loaded normally; do not diagnose a corrupt archive file without manifest/runtime checks."
+          ]
+        }
+      ]
+    }
+  ],
+  "presentation": {
+    "style": "internal-review",
+    "eyebrow": "INTERNAL EDITORIAL HANDOFF / PHOTO REVIEW 127–128",
+    "subtitle": "Translated source testimony, catalogue correspondence and a traceable implementation queue."
+  }
+}

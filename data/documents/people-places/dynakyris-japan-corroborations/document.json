@@ -1,0 +1,100 @@
+{
+  "id": "dynakyris-japan-corroborations",
+  "title": "DYNAKYRIS — Selected Japan Diary Extracts",
+  "documentType": "companion-diary-summary",
+  "date": "2026-08",
+  "status": "source-derived",
+  "languages": [
+    "en"
+  ],
+  "projectId": "japan-expedition",
+  "recordIds": [
+    "dynakyris-japan-corroborations",
+    "daily-2026-08-road-trip",
+    "photo-22",
+    "mountain-remembers-mv",
+    "voice-takismana",
+    "voice-iirai",
+    "voice-eugene"
+  ],
+  "tags": [
+    "DYNAKYRIS",
+    "Kyoto",
+    "Banbutsu Sōzō-bō",
+    "The Mountain Remembers",
+    "UTAU"
+  ],
+  "sections": [
+    {
+      "id": "13-august-2026-kyoto-banbutsu-sozo-bo",
+      "title": "13 August 2026 — Kyoto / Banbutsu Sōzō-bō",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "caution",
+          "label": "ATTRIBUTION NOTE",
+          "text": "DYNAKYRIS's earlier Banbutsu Sōzō-bō visit is distinct from the separate August road-trip visit recorded elsewhere. The shop photograph is not evidence of his earlier visit."
+        },
+        {
+          "type": "metadata",
+          "items": [
+            {
+              "label": "SOURCE AUTHOR",
+              "value": "DYNAKYRIS"
+            },
+            {
+              "label": "ENTRY DATES",
+              "value": "13 and 17 AUGUST 2026"
+            },
+            {
+              "label": "FORM",
+              "value": "Edited English summaries"
+            },
+            {
+              "label": "HANDLING",
+              "value": "Not verbatim quotations"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "DYNAKYRIS's diary account discusses **万物創造房 (Banbutsu Sōzō-bō)**, the Kyoto shop run by **Banbutsu-san**, including its unusual combination of retail and domestic space and his personal connection with Banbutsu-san. The account also refers to an earlier visit of his own. That earlier visit is distinct from the August road-trip visit documented elsewhere in this archive; the two are not merged into a single event."
+        },
+        {
+          "type": "paragraph",
+          "text": "The same Kyoto entry describes prints and artwork previously shown in Moscow being carried through Japan and shared or left behind. It also mentions a black Nintendo DS Lite and Japanese game software, including **Daigasso! Band Brothers DX**."
+        }
+      ]
+    },
+    {
+      "id": "17-august-2026-the-mountain-remembers",
+      "title": "17 August 2026 — The Mountain Remembers",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "DYNAKYRIS describes *The Mountain Remembers* as a work of memory rather than a travelogue. He associates it with Fuji Five Lakes, Saiko, Aokigahara, roads, shrines, tunnels, vending machines and field recordings, and describes landscapes becoming characters in recollection."
+        },
+        {
+          "type": "paragraph",
+          "text": "He names **Akane Iirai, Eugene and Takismana** among the three UTAU voices and notes that DYNAKYRIS appears in Katakana in the credits. His account also describes source imagery, redrawing, frame-by-frame Photoshop animation, engraving-like treatment and analog distortion."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "The entries below preserve DYNAKYRIS’s perspective alongside the main journey chronology. They are edited English summaries of diary entries, not verbatim quotations. The 13 August and 17 August entries remain separate; archive editorial descriptions are not attributed to DYNAKYRIS.",
+    "Attribution correction: DYNAKYRIS's Banbutsu Sōzō-bō account includes a reference to an earlier visit of his own. That visit must remain distinct from the separate August road-trip visit recorded in the current journey archive. The shop photograph belongs to the road-trip record and is not direct visual evidence of DYNAKYRIS's earlier visit."
+  ],
+  "credits": [
+    {
+      "role": "Author of the source diary entries summarized here",
+      "name": "DYNAKYRIS"
+    }
+  ],
+  "testimony": [],
+  "presentation": {
+    "style": "companion-diary",
+    "eyebrow": "COMPANION DIARY / SELECTED EXTRACTS",
+    "subtitle": "Two entries from DYNAKYRIS, preserved alongside the main journey without merging the authors' experiences."
+  }
+}

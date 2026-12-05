@@ -1,0 +1,12 @@
+{
+  "documentId": "daily-2026-08-02",
+  "sourceProvenance": [
+    {
+      "format": "markdown",
+      "gitBlobSha": "5e03e9f299234a67cb7708c5c51eea54a1e8f3bd",
+      "role": "date-specific source-derived travel chapter",
+      "migrationStatus": "migrated-to-json; source-file-removed",
+      "runtimeDependency": false
+    }
+  ]
+}

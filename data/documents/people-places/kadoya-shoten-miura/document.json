@@ -1,0 +1,138 @@
+{
+  "id": "kadoya-shoten-miura",
+  "title": "三浦正重さん — かどや商店 / Kadoya Shoten",
+  "documentType": "person-place-memory",
+  "date": "2026",
+  "status": "preserved",
+  "languages": [
+    "ja",
+    "en"
+  ],
+  "entityIds": [
+    "person-miura-masashige",
+    "Kadoya Shoten"
+  ],
+  "recordIds": [
+    "person-miura-masashige",
+    "photo-183",
+    "photo-29",
+    "dance-2"
+  ],
+  "tags": [
+    "Kadoya Shoten",
+    "かどや商店",
+    "Nagahama",
+    "Lake Kawaguchi",
+    "Miura",
+    "三浦正重"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "metadata",
+          "items": [
+            {
+              "label": "PLACE",
+              "value": "Nagahama / Lake Kawaguchi"
+            },
+            {
+              "label": "SHOP",
+              "value": "かどや商店 / Kadoya Shoten"
+            },
+            {
+              "label": "PERSON",
+              "value": "三浦正重さん / name reading not confirmed"
+            },
+            {
+              "label": "RELATED RECORDS",
+              "value": "Photo 183 · Photo 29 · Performance fragment 02"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Shop:** かどや商店 / Kadoya Shoten"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Area:** Nagahama, Lake Kawaguchi, Fujikawaguchiko, Yamanashi"
+        },
+        {
+          "type": "gallery",
+          "layout": "feature",
+          "items": [
+            {
+              "src": "media/photo/photos_from_japan/addition_4 (11).jpg",
+              "alt": "Kadoya Shoten (かどや商店), shop-front photograph",
+              "caption": "Kadoya Shoten — shop front · photo-183"
+            },
+            {
+              "src": "media/photo/photos_from_japan/August/18/18.8.26.09.18.jpg",
+              "alt": "The old shop counter inside Kadoya Shoten",
+              "caption": "The old shop counter · photo-29"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The photographed shop is the shop of the man contacted in Saiko. His recorded self-introduction was:"
+        },
+        {
+          "type": "quote",
+          "text": "山梨県河口湖のかどや商店の三浦正重でさ"
+        },
+        {
+          "type": "paragraph",
+          "text": "The sign in the photograph reads `かどや商店` and `河口湖の地酒`. We have not confirmed a romanized reading for the personal name. A regional tourism listing gives the shop's address as Nagahama 1338-7, Fujikawaguchiko: [Fuji Five Lakes tourism listing](https://fujisan.ne.jp/sightseeing/1860/)."
+        }
+      ]
+    },
+    {
+      "id": "connected-archive-records",
+      "title": "Connected archive records",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "**`photo-183` — Kadoya Shoten:** the shop-front photograph shown above.",
+            "**`photo-29` — The old shop counter:** the interior photograph from the same shop.",
+            "**`dance-2` — Performance fragment 02:** Takismana's performance was filmed at the same shop."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memory",
+          "label": "A NOTE OF GRATITUDE",
+          "text": "三浦さん is remembered with gratitude for the poster, the presents and the kindness shown to the travellers in Japan."
+        },
+        {
+          "type": "paragraph",
+          "text": "These are separate records of one place, linked to the person entry for 三浦正重さん."
+        },
+        {
+          "type": "paragraph",
+          "text": "三浦さん is remembered with gratitude for the poster, other presents and good memories from Japan."
+        }
+      ]
+    }
+  ],
+  "testimony": [
+    {
+      "id": "miura-self-introduction",
+      "speaker": "三浦正重さん",
+      "language": "ja",
+      "text": "山梨県河口湖のかどや商店の三浦正重でさ",
+      "context": "Original self-introduction retained as recorded in the source note.",
+      "handling": "No assumed romanized reading is supplied for the personal name."
+    }
+  ],
+  "presentation": {
+    "style": "place-memory",
+    "eyebrow": "PEOPLE / LOCAL CONNECTIONS",
+    "subtitle": "A small shop in Nagahama, remembered through a voice, a counter and an act of hospitality."
+  }
+}

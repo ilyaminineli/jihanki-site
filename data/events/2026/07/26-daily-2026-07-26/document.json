@@ -1,0 +1,154 @@
+{
+  "id": "daily-2026-07-26",
+  "title": "Toys / Rituals / Shrines — 26 July 2026",
+  "documentType": "travel-diary",
+  "date": "2026-07-26",
+  "status": "source-derived",
+  "languages": [
+    "en"
+  ],
+  "projectId": "japan-expedition",
+  "recordIds": [
+    "daily-2026-07-26"
+  ],
+  "tags": [
+    "Japan",
+    "shrines",
+    "ritual",
+    "Kawaguchiko"
+  ],
+  "sections": [
+    {
+      "id": "12-00-extending-car-rental",
+      "title": "12:00 — Extending Car Rental",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The car rental was extended for another week."
+        }
+      ]
+    },
+    {
+      "id": "12-30-kawaguchiko-retro-toys-museum",
+      "title": "12:30 — Kawaguchiko Retro Toys Museum",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The museum contained many simple electronic toys that looked similar to Soviet electronic toys. There was also a simple video game on a Family Computer-like system connected to an old TV."
+        },
+        {
+          "type": "paragraph",
+          "text": "In the souvenir shop Julia found a lace for symbolic charms with kanji, UFO imagery and other motifs. Eli found an opossum."
+        },
+        {
+          "type": "paragraph",
+          "text": "We recorded the sound of the Kawaguchiko tower clock for the first time."
+        },
+        {
+          "type": "paragraph",
+          "text": "There were many monster toy figures aligned in long rows. In this arrangement they did not look scary at all, unlike how frightening they might appear in chaos."
+        },
+        {
+          "type": "paragraph",
+          "text": "The meaning was not yet clear, but it suggested something like **ordinary monsters**."
+        },
+        {
+          "type": "callout",
+          "tone": "observation",
+          "label": "A MOTIF TAKING SHAPE",
+          "text": "The toys were ordinary in rows, but strange in their accumulated presence: ordinary monsters."
+        },
+        {
+          "type": "paragraph",
+          "text": "The eerie feeling of being inside a game continued."
+        }
+      ]
+    },
+    {
+      "id": "14-30-first-shrine-visit",
+      "title": "14:30 — First Shrine Visit",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Fujisan Sengen Shrine.**"
+        },
+        {
+          "type": "paragraph",
+          "text": "We began learning shrine rituals and bought two books for collecting shrine calligraphic pages."
+        },
+        {
+          "type": "paragraph",
+          "text": "They looked completely *onaji*, so we needed to sign them with our names. Julia spent a long time deciding which name to use and finally wrote the obtained name **タキスマナ (Takismana)**."
+        },
+        {
+          "type": "paragraph",
+          "text": "The name became part of the rituals we developed during the trip."
+        }
+      ]
+    },
+    {
+      "id": "22-00-night-drive-arakura-shrine",
+      "title": "22:00 — Night Drive / Arakura Shrine",
+      "blocks": [
+        {
+          "type": "gallery",
+          "layout": "strip",
+          "items": [
+            {
+              "src": "media/photo/photos_from_japan/July/26/26.7.26.18.01-3.png",
+              "alt": "Night-time photograph from the Arakura Shrine outing",
+              "caption": "Arakura / night approach"
+            },
+            {
+              "src": "media/photo/photos_from_japan/July/26/26.7.26.18.24-4.png",
+              "alt": "Night mountain shrine landscape",
+              "caption": "Shrine and mountain at night"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "We had originally hoped to explore abandoned villages, but the nearby village we found was still active, with craft production and shops for tourists. Julia then searched the map and noticed a temple higher up, reached by a winding road. We drove partway up the switchbacks and walked the remaining stretch."
+        },
+        {
+          "type": "paragraph",
+          "text": "The village itself was not impressive; we had already encountered it during the Lake Saiko night walk. What remained in the photographs were three jihankis, combining ordinary and surreal feelings: their lights shining in a completely empty parking area."
+        },
+        {
+          "type": "paragraph",
+          "text": "Arakura Shrine was 20–30 minutes away by car, high in the mountains and completely empty. We reached it under a full Moon. The view included Fuji and the lights of local towns and villages; the town and trains could be heard far below, while the mountain itself felt completely quiet."
+        },
+        {
+          "type": "paragraph",
+          "text": "We recorded train sounds from the town that could be heard from the mountain."
+        },
+        {
+          "type": "paragraph",
+          "text": "We learned that the centre of a shrine should not be photographed. We did not yet know the local belief that benevolent spirits who guard shrines sleep at night, leaving a night-time visitor vulnerable to malicious spirits. Koba-san later explained the belief to us. It is preserved here as local folklore, not as a factual claim about spirits."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Motifs in the photographs"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Jihanki lights.",
+            "Night roads.",
+            "Shrines and ritual.",
+            "Sound travelling across distance.",
+            "The mountain as an active presence.",
+            "Rules and thresholds around sacred spaces."
+          ]
+        }
+      ]
+    }
+  ],
+  "presentation": {
+    "style": "field-journal",
+    "eyebrow": "FIELD JOURNAL / OBJECTS & RITUALS",
+    "subtitle": "Electronic toys, the first shrine visit and a mountain road under the full Moon."
+  }
+}
