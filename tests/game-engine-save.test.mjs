@@ -519,10 +519,17 @@ test("unsupported legacy saves are preserved and never re-imported after reset",
     "preserved-unmigrated",
   );
 
+  const reloadedBeforeReset = api.create({ ...definition(), storage }).getSnapshot();
+  assert.equal(reloadedBeforeReset.persistence.loadWarning, "legacy-save-preserved");
+
   engine.reset();
   const afterReset = api.create({ ...definition(), storage }).getSnapshot();
   assert.equal(afterReset.currentSceneId, "cabinet");
   assert.equal(afterReset.persistence.loadWarning, null);
+  assert.equal(
+    JSON.parse(storage.getItem("jihanki.game-engine.legacy-esm-import.v1")).status,
+    "preserved-after-user-reset",
+  );
   assert.equal(storage.getItem("jihanki.game.save.v1"), future);
 });
 

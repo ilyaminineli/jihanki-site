@@ -925,6 +925,13 @@ function renderStatus() {
     : data.persistence?.available
       ? "SAVED IN THIS BROWSER"
       : "SESSION ONLY / CHANGES WILL NOT BE SAVED";
+  const migrationNotice = data.persistence?.loadWarning === "legacy-save-preserved"
+    ? '<p class="crt-game-panel-summary" role="status">A previous game save was found, but it could not be safely imported. Its original browser data has been left unchanged; this session starts separately.</p>'
+    : data.persistence?.loadWarning === "recovery-available"
+      ? '<p class="crt-game-panel-summary" role="status">A previous game recovery copy is available. It has not been overwritten.</p>'
+      : String(data.persistence?.loadedFrom || "").startsWith("legacy-")
+        ? '<p class="crt-game-panel-summary" role="status">Previous game progress was imported. The original save has been retained as a local rollback copy.</p>'
+        : "";
   return (
     '<main class="crt-game crt-game-panel">' +
     '<header class="crt-game-panel-header"><div><div class="crt-game-kicker">MACHINE / GAME STATE</div>' +
@@ -932,6 +939,7 @@ function renderStatus() {
     escapeHTML(storage) +
     "</span></header>" +
     '<p class="crt-game-panel-summary">Your game progress is saved in this browser. It is separate from archive records, your collection and purchase receipts.</p>' +
+    migrationNotice +
     '<button type="button" class="crt-game-dialog-open" data-game-dialog="save-tools">BACKUP / IMPORT / RESET</button>' +
     '<button type="button" class="crt-game-back" data-game-return>BACK TO MACHINE DISPLAY</button></main>'
   );

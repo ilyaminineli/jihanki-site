@@ -22,7 +22,7 @@
   ]);
   const TERMINAL_RECEIPTS = new Set([
     "migrated",
-    "preserved-unmigrated",
+    "preserved-after-user-reset",
     "skipped-existing-production-save",
     "skipped-existing-production-backup",
     "skipped-existing-production-recovery",
@@ -476,6 +476,15 @@
   function legacyOutcome(storage, definition, now) {
     const freshState = () => stateApi.createInitialState(definition, now);
     const receipt = legacyReceipt(storage);
+    if (receipt?.status === "preserved-unmigrated") {
+      return {
+        state: freshState(),
+        source: "new",
+        recovered: true,
+        warning: "legacy-save-preserved",
+        readOnly: false,
+      };
+    }
     if (receipt && TERMINAL_RECEIPTS.has(receipt.status)) {
       return { state: freshState(), source: "new", recovered: false, warning: null, readOnly: false };
     }
@@ -785,6 +794,17 @@
       storage.removeItem(SAVE_KEY);
       storage.removeItem(BACKUP_KEY);
       storage.removeItem(RECOVERY_KEY);
+      const receipt = legacyReceipt(storage);
+      if (receipt?.status === "preserved-unmigrated" || receipt?.status === "pending") {
+        writeLegacyReceipt(storage, {
+          status: "preserved-after-user-reset",
+          source: receipt.source || null,
+          reason: receipt.reason || "user-reset-new-game",
+          dropped: receipt.dropped || null,
+          attemptedAt: receipt.attemptedAt || new Date().toISOString(),
+          resetAt: new Date().toISOString(),
+        });
+      }
       return { ok: true };
     } catch (_) {
       return { ok: false, reason: "storage-unavailable" };

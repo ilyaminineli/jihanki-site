@@ -5,13 +5,15 @@
 **Registered task:** JH-DES-001 — Game Designer handoff and implementation-checklist reconciliation  
 **Feature scope:** JH-FTR-020 (Memory Weave), JH-FTR-021 (evidence-gated archive connections), JH-FTR-022 (source-linked game Field Notebook discoveries)  
 **Player-facing surface:** Not player-facing. This document is for the moderator only.  
-**Current application/source candidate inspected:** game-design — 3a4fb6deb1d289655d710e7a98d3b241c57253b7
+**Current production runtime:** the classic engine loaded by `index.html`, with `js/game/cabinet-host.mjs` as the CRT adapter. Check the Work Board and Runtime Map for the exact branch head used by a session.
 
-This document fills the Game Designer's playtest-design gap for the two existing investigations. It supplements, and does not replace, the QA-owned [Cabinet Forecourt Playtest Guide](../qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md). QA's guide remains authoritative for technical setup, save/reset safety, device/accessibility checks, archive regression and bug recording. The [Archive-Driven Gameplay Execution Plan](../ARCHIVE_DRIVEN_GAMEPLAY_EXECUTION_PLAN.md) remains the implementation-order authority.
+This document is a secondary, moderator-only diagnostic for the two existing investigations. The primary M11 whole-cabinet evaluation is the [Uncoached Visitor Evaluation](research/2026-12-05-JIHANKI-M11-UNCOACHED-VISITOR-EVALUATION.md), which starts at ordinary JIHANKI home and does not name or direct a participant to either investigation. Use this diagnostic only after the uncoached segment has ended, or when a participant independently reaches these investigations; keep guided observations separate. The QA-owned [Cabinet Forecourt Playtest Guide](../qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md) remains authoritative for technical setup, save/reset safety, device/accessibility checks, archive regression and bug recording. The forward implementation order is the [Living Archive M11–M17 plan](../superpowers/plans/2026-12-05-jihanki-living-archive-plan.md).
 
 ---
 
 ## 1. Purpose and limits
+
+This protocol is not the first or primary exposure to JIHANKI. Do not introduce these two investigation names, the THREADS label or their expected answers during the uncoached whole-cabinet session. If the visitor does not reach them naturally, record that outcome and do not use this diagnostic to overwrite it.
 
 Evaluate the existing experience before changing it. The session asks whether an unfamiliar visitor can:
 

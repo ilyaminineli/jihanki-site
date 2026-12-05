@@ -21,6 +21,8 @@ This directory is organised by the purpose of each document. **Keep the document
 ## Design and research
 
 - [Living Archive and Systemic Experience Research — 5 December 2026](design/research/2026-12-05-JIHANKI-LIVING-ARCHIVE-REINVENTION-RESEARCH.md) — repository-specific design research for a coherent, systemic, human-readable archive-machine; source review, not human playtest evidence.
+- [M11 Uncoached Visitor Evaluation](design/research/2026-12-05-JIHANKI-M11-UNCOACHED-VISITOR-EVALUATION.md) — primary whole-cabinet, moderator-only qualitative evaluation; prepared but not yet run.
+- [M11 Visitor Session Record Template](design/research/2026-12-05-JIHANKI-M11-VISITOR-SESSION-RECORD-TEMPLATE.md) — blank anonymous observation record; duplicate once per participant.
 
 - [AI-assisted Source-based Cognitive Walkthrough — 4 December 2026](design/research/2026-12-04-AI-COGNITIVE-WALKTHROUGH.md) — supplemental implementation/source review; candidate friction hypotheses for B1, not a human playtest.
 
@@ -37,7 +39,7 @@ This directory is organised by the purpose of each document. **Keep the document
 - [Owner-Correction Briefs](implementation/owner-correction-briefs/README.md) — mandatory pre-task research source for owner-approved corrections and acceptance evidence.
 - [QA Report](qa/CABINET_FORECOURT_QA_REPORT.md) — automated evidence, known defects and verification boundaries.
 - [Playtest Guide](qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md) — technical moderator guide and device/browser checks.
-- [Investigation Comprehension Playtest](design/INVESTIGATION_COMPREHENSION_PLAYTEST.md) — moderator-only unfamiliar-player protocol; no participant session is claimed.
+- [Investigation Comprehension Playtest](design/INVESTIGATION_COMPREHENSION_PLAYTEST.md) — secondary moderator-only diagnostic for Three Marks and Memory Weave; use only after the uncoached segment or in a separately labelled diagnostic.
 - [Sound Design](sound/CABINET_FORECOURT_SOUND_DESIGN.md) — source provenance, cue mapping and shared-audio contract.
 - [Field-recording Provenance](sound/RECORDING_PROVENANCE.md) — owner-corrected locations, source confidence and listening notes.
 
