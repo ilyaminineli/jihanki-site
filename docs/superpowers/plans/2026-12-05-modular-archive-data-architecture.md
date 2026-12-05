@@ -64,9 +64,9 @@
 - Consumes: legacy schemaVersion 1 payload from a caller-supplied source file; stable document IDs and exact document objects.
 - Produces: schemaVersion 2 manifest, event projection, per-document bodies, editorial sidecars and a compact search index.
 
-- [ ] Test path mapping for daily date precision, multi-day/month-level accounts, functional document types and internal records.
+- [ ] Create `tests/document-migration.test.mjs` and test path mapping for daily date precision, multi-day/month-level accounts, functional document types and internal records; run to observe the expected missing-script failure.
 - [ ] Test duplicate IDs/path collisions and unsupported date/path inputs fail without overwriting existing files.
-- [ ] Implement a one-time migration command that reads a supplied legacy JSON path, relocates only the approved editorial fields and writes all outputs deterministically.
+- [ ] Implement `node scripts/migrate-legacy-documents.mjs --source <legacy.json> --output-root <data-directory>` only after the migration test is observed failing; it relocates only approved editorial fields and writes outputs deterministically.
 - [ ] Implement index generation from modular bodies and a --check mode that reports stale indexes.
 - [ ] Run the migration against the current 29-document payload without deleting data/documents.json.
 - [ ] Compare original and extracted public objects after removing only the explicitly moved editorial keys; expected: deep equality.

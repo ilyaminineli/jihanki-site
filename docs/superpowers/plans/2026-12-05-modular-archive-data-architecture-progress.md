@@ -14,8 +14,8 @@ Plan: docs/superpowers/plans/2026-12-05-modular-archive-data-architecture.md
 
 ## Task status
 
-- Task 1: in progress — add contract test before production changes and verify its expected red CI result.
-- Task 2: pending.
+- Task 1: RED observed — `modular-archive-documents.test.mjs` failed all 4 new behaviours against the legacy reader; the separate legacy regression run retained 139/139 passes. Archive workflow stopped at the expected reader-contract step.
+- Task 2: in progress — migration/index contract tests added before implementation; expected RED pending CI.
 - Task 3: pending.
 - Task 4: pending.
 - Task 5: pending; gated on exact-head validation.
