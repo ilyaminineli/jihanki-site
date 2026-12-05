@@ -1,34 +1,32 @@
 # M10 execution ledger
 
-Plan: docs/superpowers/plans/2026-12-05-modular-archive-data-architecture.md
+## Result
 
-## Baseline and migration
+- Status: complete; implementation and verification are on the locked `game-design` branch. `main` was not modified.
+- Final verified commit: `90b672b85eae97fd93e6eac783d343d7476c3369`.
+- Legacy aggregate `data/documents.json`: deleted. A production test explicitly fails if it reappears.
+- Source extraction: 29 independent document bodies; 28 editorial sidecars; canonical manifest, compact public search index and date-oriented event index.
+- Public search: 26 public documents / 9,040 generated terms; internal review documents and editorial sidecars are excluded.
+- Event index: 17 dated or month/year-precision event/journal entries; no exact dates were invented.
+- Runtime: boot fetches only document manifest and search index; the selected body is lazy-loaded; existing typed-block renderer and cabinet UI remain in place.
+- Offline: shell precaches the small indexes; individual document bodies are fetched on demand.
 
-- Locked branch: `game-design`; `main` was not modified.
-- Starting commit: `3136f66d26d92996c12520280e71ccb7b9016fc0`.
-- Legacy source at migration: 29 document objects, 339,785 bytes.
-- Extracted 29 independent document bodies, 28 editorial sidecars, a canonical document manifest, a compact public search index and an event index.
-- Public search index: 26 public documents and 9,040 generated terms; internal records and editorial sidecars are excluded.
-- Original date precision was preserved; month/year-level accounts were not assigned invented days.
-- Original typed JSON blocks and renderer were retained. The machine host awaits one body before synchronous rendering.
-- The service-worker shell precaches only the document/search/event indexes; document bodies load on demand.
+## Exact-head verification
 
-## Pre-deletion exact-head verification
+- QA: [run 47468864969](https://github.com/ilyaminineli/jihanki-site/actions/runs/47468864969) — 149/149 tests passed, 0 failed.
+- Archive and browser: [run 47468864990](https://github.com/ilyaminineli/jihanki-site/actions/runs/47468864990) — archive/reference integrity, generated indexes, complete regression suite, generated offline shell, interface validation, archive relationships/local assets, media manifest and desktop/mobile Chromium all passed.
+- Test coverage retains migration fixture tests, live manifest/body/sidecar integrity, lazy reader contract, public/internal boundary and the Satyam trace source checks. The live test no longer needs the retired aggregate file.
 
-- Implementation commit: `d19cb93ceab23fd5aef3c8ac74c177ab9e3e8752`.
-- QA workflow: [run 47466450743](https://github.com/ilyaminineli/jihanki-site/actions/runs/47466450743) — 149/149 tests passed.
-- Archive and browser workflow: [run 47466685475](https://github.com/ilyaminineli/jihanki-site/actions/runs/47466685475) — archive/reference integrity and desktop/mobile Chromium passed.
-- Checks included generated-index reproducibility, modular reader contracts, game-core tests, offline shell, interface validation, archive relationships, local media and media manifest.
-- These results authorised the legacy-source deletion. The deletion commit must repeat every check.
+## Cleanup
 
-## Finalisation
-
-- The production-data test now verifies all 29 manifest entries, body IDs, sidecar associations, public search membership and event-index membership without reading the former aggregate file.
-- Synthetic schemaVersion 1 fixtures remain to test the reusable migration utility; they do not rely on a repository copy of the legacy file.
-- The redundant migration-time production snapshot comparison has been removed.
-- The legacy aggregate file is removed in this dedicated post-validation commit. The manifest, per-document bodies, generated indexes and editorial sidecars are now the sole source of truth. Final post-deletion exact-head CI and Chromium verification remain mandatory.
+- Removed the legacy aggregate file and replaced the final tests that read it with manifest/body/sidecar lookups.
+- Updated README and archive documentation to point to the modular storage layout.
+- Made the full Node regression suite a blocking CI step rather than a continue-on-error diagnostic.
+- Retained the reusable schema-v1 migration utility and its synthetic fixtures as an import tool; it does not run in the visitor application.
+- Retained the M10 specification and completed plan as the implementation record; no temporary scratch or thought files are part of the runtime.
 
 ## Architecture decisions
 
-- JSON typed blocks remain the canonical body format; no Markdown conversion or content rewriting was performed.
-- Editorial sidecars are not security-private. They are excluded from visitor UI and search but remain in the public repository for integrity review.
+- Preserve typed JSON bodies rather than converting the source material to Markdown.
+- Keep stable document and archive-record IDs, original dates, media paths and content order.
+- Editorial sidecars are not security-private; they are excluded from visitor rendering/search but remain in the public repository for validation.

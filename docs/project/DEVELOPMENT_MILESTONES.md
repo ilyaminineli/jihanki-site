@@ -446,6 +446,8 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
 
 ## M10 — Modular Archive Data Architecture
 
+**Status:** Complete on `game-design` after exact-head deletion verification (5 December 2026). QA: 149/149; archive/reference integrity, offline shell, media manifest and desktop/mobile Chromium all passed in [run 47468864990](https://github.com/ilyaminineli/jihanki-site/actions/runs/47468864990); QA baseline [run 47468864969](https://github.com/ilyaminineli/jihanki-site/actions/runs/47468864969).
+
 **Purpose:** Replace the monolithic long-form document payload with independently addressable, date-organised event records and function-organised documents. The archive must remain the canonical source for game content, while document retrieval and editing become narrow, verifiable operations.
 
 ### Work

@@ -125,7 +125,7 @@
 - [x] Confirm the full archive job, 149-test regression suite, game tests, media manifest, offline shell and desktop/mobile Chromium pass on the pre-deletion exact implementation commit.
 - [x] Confirm the runtime, validator, service worker and visitor reader use the modular manifest, indexes and individual bodies.
 - [x] Delete `data/documents.json` only after the pre-deletion exact-head gate; replace the live-monolith test with a production manifest/body/sidecar integrity check.
-- [ ] Rerun every check on the deletion commit and record the exact results.
+- [x] Rerun every check on the deletion commit: QA 149/149; archive/reference integrity, offline shell, media manifest and desktop/mobile Chromium passed at `90b672b85eae97fd93e6eac783d343d7476c3369` (runs 47468864969 and 47468864990).
 
 ## Commit boundaries
 
