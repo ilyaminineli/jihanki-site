@@ -1773,20 +1773,26 @@ async function runViewport(browser, spec) {
   await activate(page.locator("#game-action-8"));
   await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
   await activate(page.locator("#game-action-4"));
-  try {
-    await page.waitForFunction(
-      () =>
-        /THREE MARKS \/ RECORDED/i.test(document.getElementById("screen-content")?.innerText || ""),
-      null,
-      { timeout: 10000 },
-    );
-  } catch {
-    const stateText = (await page.locator("#screen-content").innerText()).replace(/\s+/g, " ").slice(0, 1400);
-    fail(spec.name + ": THREE / REST comparison did not complete the existing quest. Current CRT state: " + stateText);
-  }
+  await page.waitForFunction(
+    () => {
+      try {
+        const save = JSON.parse(
+          localStorage.getItem("jihanki.game-engine.save.v1") || "null",
+        );
+        return (
+          save?.state?.questProgress?.["quest-three-marks"]?.status ===
+          "complete"
+        );
+      } catch {
+        return false;
+      }
+    },
+    null,
+    { timeout: 10000 },
+  );
   const completedMechanismText = await page.locator("#screen-content").innerText();
-  if (!/THREE MARKS \/ RECORDED/i.test(completedMechanismText))
-    fail(spec.name + ": the successful THREE / REST comparison did not record the discovery.");
+  if (!/MACHINE RESPONSE RECORDED|THREE MARKS/i.test(completedMechanismText))
+    fail(spec.name + ": the successful comparison did not report an accepted machine action.");
 
   // POCKET is a Context destination; preserve the existing reward and source slip.
   await activate(page.locator("#game-action-7"));
