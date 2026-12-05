@@ -221,6 +221,10 @@ test("the active cabinet host exposes visitor impressions through the physical b
   let maintenanceActive = false;
   let pendingTransaction = false;
   let exitCalls = 0;
+  const gameDialogs = [];
+  const mapCalls = [];
+  const museumKept = new Set();
+  const museumCalls = [];
   const machine = {
     enterGameMode() {
       currentView = "game";
@@ -235,6 +239,13 @@ test("the active cabinet host exposes visitor impressions through the physical b
       currentView = "home";
       elements["screen-content"].innerHTML =
         '<div class="boot home-boot">JIHANKI HOME</div>';
+      return { accepted: true };
+    },
+    openGameDialog(options) {
+      gameDialogs.push(options);
+      return { accepted: true };
+    },
+    closeGameDialog() {
       return { accepted: true };
     },
     getState() {
@@ -271,6 +282,24 @@ test("the active cabinet host exposes visitor impressions through the physical b
       { id: "photo-02", title: "A single machine under shelter" },
     ],
     JIHANKI_AUDIO: audio,
+    JIHANKI_MAP: {
+      render(mode) {
+        mapCalls.push(["render", mode]);
+        return '<section class="map-canvas"><div class="map-pan-layer"></div></section>';
+      },
+      bind(root) {
+        mapCalls.push(["bind", root?.id || "artifact-content"]);
+      },
+    },
+    JIHANKI_MUSEUM: {
+      isKept(id) { return museumKept.has(id); },
+      toggleKeep(id) {
+        museumCalls.push(id);
+        if (museumKept.has(id)) { museumKept.delete(id); return false; }
+        museumKept.add(id);
+        return true;
+      },
+    },
     confirm: () => true,
     listeners: new Map(),
     addEventListener(type, callback) {
@@ -321,53 +350,46 @@ test("the active cabinet host exposes visitor impressions through the physical b
       "the physical bank becomes active inside the original cabinet CRT",
     );
     assert.equal(bank.buttons[3].disabled, false);
-    const forecourtAccessibleNames = [
-      "Inspect cabinet face",
-      "Open the documentary photograph",
-      "Listen to the forecourt signal",
-      "Enter the Return Channel",
-      "Open the Uno-Misaki archive relationship table",
-      "Open game status",
-      "Open the game Pocket",
-      "Open the game Field Notebook",
+    const stableAccessibleNames = [
+      "INSPECT — Inspect the focused object or record",
+      "FOLLOW — Follow the next connected trace or record",
+      "LISTEN — Listen to the current scene or sound record",
+      "COMPARE — Compare the relevant objects or archive records",
+      "LOCATE — Open the geographic Memory Map",
+      "PRESERVE — Keep the focused record in your personal Museum",
+      "CONTEXT — Open the Pocket, Field Notebook and scene tools",
+      "RETURN — Go back one level in the current machine context",
     ];
-    assert.deepEqual(
-      bank.buttons.map((button) => button.getAttribute("aria-label")),
-      forecourtAccessibleNames,
-      "the Forecourt pictograms must retain complete native accessible names",
-    );
-    assert.deepEqual(
-      bank.buttons.map((button) => button.title),
-      forecourtAccessibleNames,
-      "the Forecourt pictograms must retain complete title text",
-    );
+    const assertStableBank = () => {
+      assert.deepEqual(
+        bank.buttons.map((button) => button.getAttribute("aria-label")),
+        stableAccessibleNames,
+        "the same eight physical verbs must be exposed in every scene",
+      );
+      bank.buttons.forEach((button, index) => {
+        assert.ok(button.title.startsWith(stableAccessibleNames[index]));
+        assert.match(
+          button.label.innerHTML,
+          /^<svg\b[^>]*class="game-action-glyph"[^>]*aria-hidden="true"[^>]*focusable="false"/,
+        );
+        assert.equal(button.label.textContent, "");
+      });
+    };
+    assertStableBank();
 
-    assert.equal(
-      bank.buttons[4].disabled,
-      false,
-      "THREADS must be available from the Cabinet Forecourt",
-    );
+    // COMPARE enters Memory Weave from the Forecourt; RETURN restores the parent scene.
+    assert.equal(bank.buttons[3].disabled, false);
     bank.dispatch("click", {
-      target: makeTarget({ "[data-game-control]": bank.buttons[4] }),
+      target: makeTarget({ "[data-game-control]": bank.buttons[3] }),
     });
     assert.match(screen.innerHTML, /MEMORY WEAVE/i);
+    assertStableBank();
     assert.equal(bank.buttons[7].disabled, false);
     bank.dispatch("click", {
       target: makeTarget({ "[data-game-control]": bank.buttons[7] }),
     });
     assert.match(screen.innerHTML, /CABINET FORECOURT/i);
-    for (const button of bank.buttons) {
-      assert.match(
-        button.label.innerHTML,
-        /^<svg\b[^>]*class="game-action-glyph"[^>]*aria-hidden="true"[^>]*focusable="false"/,
-        "each visible round-control pictogram must be a decorative, non-focusable SVG",
-      );
-      assert.equal(
-        button.label.textContent,
-        "",
-        "the circular faces must not display unreadable microtext labels",
-      );
-    }
+    assertStableBank();
 
     // MEMORY / PICK UP remains the machine's physical object-transfer path.
     const pickup = elements["memory-button"].click();
@@ -375,57 +397,106 @@ test("the active cabinet host exposes visitor impressions through the physical b
     assert.match(screen.innerHTML, /POCKET 1/);
     assert.deepEqual(audio.sequences, [["takeOff", "pickupClose"]]);
 
-    // The fourth small physical control follows the authored SEAM into Return Channel.
-    const seamButton = bank.buttons[3];
+    // FOLLOW enters Return Channel from the Forecourt without changing its position or label.
     bank.dispatch("click", {
-      target: makeTarget({ "[data-game-control]": seamButton }),
+      target: makeTarget({ "[data-game-control]": bank.buttons[1] }),
     });
     assert.match(screen.innerHTML, /RETURN CHANNEL/i);
     assert.equal(audio.states.at(-1), "service");
-    const returnChannelAccessibleNames = [
-      "Inspect the relay plate",
-      "Listen at the return pipe",
-      "Use the Carbon Slip at the slot",
-      "Operate the cooling relay",
-      "Compare the three marks",
-      "Toggle the return-pipe cycle between STEADY and THREE / REST",
-      "Open the game Pocket",
-      "Open the game Field Notebook",
-    ];
-    assert.deepEqual(
-      bank.buttons.map((button) => button.getAttribute("aria-label")),
-      returnChannelAccessibleNames,
-      "the Return Channel must replace icon names with its full scene-specific accessible names",
-    );
-    assert.equal(
-      bank.buttons[4].disabled,
-      false,
-      "COMPARE becomes available in the Return Channel",
-    );
-    for (const button of bank.buttons) {
-      assert.match(
-        button.label.innerHTML,
-        /^<svg\b[^>]*class="game-action-glyph"[^>]*aria-hidden="true"[^>]*focusable="false"/,
-        "each Return Channel action must retain a decorative inline SVG",
-      );
-      assert.equal(
-        button.label.textContent,
-        "",
-        "the Return Channel physical buttons must remain free of microtext",
-      );
-    }
+    assertStableBank();
 
-    // The eighth physical control opens the live Field Notebook inside that same CRT.
-    const notebookButton = bank.buttons[7];
+    // INSPECT and LISTEN retain the machine's authored evidence handlers.
     bank.dispatch("click", {
-      target: makeTarget({ "[data-game-control]": notebookButton }),
+      target: makeTarget({ "[data-game-control]": bank.buttons[0] }),
+    });
+    assert.match(screen.innerHTML, /MARKS INSPECTED/);
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[2] }),
+    });
+    assert.match(screen.innerHTML, /3 PULSES \/ PAUSE/);
+
+    // The initial STEADY cycle is a wrong hypothesis, not a completed discovery.
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[3] }),
+    });
+    assert.doesNotMatch(screen.innerHTML, /THREE MARKS \/ RECORDED/);
+    assert.match(screen.innerHTML, /NOT READY TO COMPARE|blurred band|BLURRED BAND/i);
+
+    // CONTEXT owns the extra mechanism tools without stealing a universal verb slot.
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[6] }),
+    });
+    assert.match(screen.innerHTML, /MACHINE TOOLS/);
+    assert.match(screen.innerHTML, /SEAT THE CARBON SLIP/);
+    assert.match(screen.innerHTML, /OPERATE THE COOLING RELAY/);
+    assert.match(screen.innerHTML, /SELECT THE PIPE CYCLE/);
+
+    const clickContextHotspot = (id) => {
+      const button = new FakeElement("context-" + id);
+      button.dataset.gameHotspot = id;
+      screen.dispatch("click", {
+        target: makeTarget({ "[data-game-hotspot]": button }),
+      });
+    };
+    clickContextHotspot("slip-slot");
+    assert.match(screen.innerHTML, /MACHINE TOOLS/);
+    clickContextHotspot("cooling-switch");
+    assert.match(screen.innerHTML, /MACHINE TOOLS/);
+
+    // RETURN from Context goes to the same Return Channel scene.
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[7] }),
+    });
+    assert.match(screen.innerHTML, /RETURN CHANNEL/i);
+    assertStableBank();
+
+    // COMPARE with STEADY reports a wrong alignment; CYCLE lives only in Context.
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[3] }),
+    });
+    assert.match(screen.innerHTML, /blurred band|BLURRED BAND/i);
+    assert.doesNotMatch(screen.innerHTML, /THREE MARKS \/ RECORDED/);
+
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[6] }),
+    });
+    clickContextHotspot("pulse-cycle-selector");
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[7] }),
+    });
+    assert.match(screen.innerHTML, /RETURN CHANNEL/i);
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[3] }),
+    });
+    assert.match(screen.innerHTML, /THREE MARKS \/ RECORDED/i);
+
+    // PRESERVE uses only the visitor's Museum, and LOCATE uses the existing Memory Map.
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[5] }),
+    });
+    assert.deepEqual(museumCalls, ["photo-02"]);
+    assert.equal(museumKept.has("photo-02"), true);
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[4] }),
+    });
+    assert.deepEqual(mapCalls, [["render", "geography"], ["bind", "artifact-content"]]);
+    assert.equal(gameDialogs.at(-1).id, "cabinet-locate-map");
+
+    // CONTEXT opens the personal utilities; RETURN unwinds Notebook → Context → scene.
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[6] }),
+    });
+    assert.match(screen.innerHTML, /POCKET/);
+    assert.match(screen.innerHTML, /FIELD NOTEBOOK/);
+    assert.match(screen.innerHTML, /SAVE \/ STATUS/);
+    const notebookCard = new FakeElement("notebook-card");
+    notebookCard.dataset.gamePanel = "notebook";
+    screen.dispatch("click", {
+      target: makeTarget({ "[data-game-panel]": notebookCard }),
     });
     assert.match(screen.innerHTML, /data-game-impression-form/);
     assert.match(screen.innerHTML, /maxlength="500"/);
-    assert.doesNotMatch(
-      screen.innerHTML,
-      /VISITOR-WRITTEN IMPRESSIONS ARE NOT AVAILABLE/,
-    );
+    assert.doesNotMatch(screen.innerHTML, /VISITOR-WRITTEN IMPRESSIONS ARE NOT AVAILABLE/);
 
     const textarea = {
       value: "  A quiet pause beside the return pipe.  ",
@@ -441,11 +512,7 @@ test("the active cabinet host exposes visitor impressions through the physical b
     });
     assert.equal(submitted.defaultPrevented, true);
     assert.match(screen.innerHTML, /A quiet pause beside the return pipe\./);
-    assert.match(
-      screen.innerHTML,
-      /data-game-impression-form/,
-      "the Notebook must remain open after saving",
-    );
+    assert.match(screen.innerHTML, /data-game-impression-form/);
 
     const saved = JSON.parse(storage.getItem("jihanki.game-engine.save.v1"));
     const impression = saved.state.notebookEntries.find(
@@ -467,6 +534,15 @@ test("the active cabinet host exposes visitor impressions through the physical b
       storage.getItem("jihanki.machine.v1"),
       "machine-state-untouched",
     );
+
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[7] }),
+    });
+    assert.match(screen.innerHTML, /MACHINE \/ CONTEXT/i);
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[7] }),
+    });
+    assert.match(screen.innerHTML, /RETURN CHANNEL/i);
 
     const saveBeforeExit = storage.getItem("jihanki.game-engine.save.v1");
 
