@@ -11,15 +11,12 @@ This directory is organised by the purpose of each document. **Keep the document
 - [Development Milestones](project/DEVELOPMENT_MILESTONES.md) — staged roadmap and acceptance criteria.
 - [Experience Terminology](project/EXPERIENCE_TERMINOLOGY.md) — shared vocabulary.
 
-## Approved development design
+## Current development design
 
-- [Stabilization, Gameplay Improvement and World Expansion](superpowers/specs/2026-12-04-jihanki-game-stabilization-validation-expansion-design.md) — A → B → C milestone design, exact-head baseline, stage gates and implementation constraints.
-- [Stabilization Implementation Plan](superpowers/plans/2026-12-04-jihanki-stabilization-validation-expansion.md) — task-level execution plan for repair/verification, existing-game evaluation, evidence-led improvements and individually approved mechanics.
-
-- [M10 — Modular Archive Data Architecture](superpowers/specs/2026-12-05-modular-archive-data-architecture-design.md) — modular document/event storage, editorial sidecars, search indexing and lazy retrieval.
-- [M10 Implementation Plan](superpowers/plans/2026-12-05-modular-archive-data-architecture.md) — completed test-first migration sequence and acceptance gates.
-- [Living Archive Experience and System Architecture](superpowers/specs/2026-12-05-jihanki-living-archive-design.md) — current strategic specification for the living archive-machine direction.
-- [Living Archive Reinvention Plan](superpowers/plans/2026-12-05-jihanki-living-archive-plan.md) — M11–M17 execution sequence; planning only until each task is approved.
+- [M10 — Modular Archive Data Architecture](superpowers/specs/2026-12-05-modular-archive-data-architecture-design.md) — completed document/event storage and lazy retrieval architecture.
+- [M10 Implementation Plan](superpowers/plans/2026-12-05-modular-archive-data-architecture.md) — completed migration record.
+- [Living Archive Experience and System Architecture](superpowers/specs/2026-12-05-jihanki-living-archive-design.md) — current product and system specification.
+- [Living Archive Reinvention Plan](superpowers/plans/2026-12-05-jihanki-living-archive-plan.md) — current M11–M17 execution sequence. M11 is active.
 
 ## Design and research
 
@@ -36,16 +33,15 @@ This directory is organised by the purpose of each document. **Keep the document
 
 ## Implementation and verification
 
-- [Game Engine / Machine Integration](implementation/JIHANKI_GAME_ENGINE_INTEGRATION.md) — public engine contract and machine-host integration.
-- [Integration Audit](implementation/INTEGRATION_AUDIT.md) — cross-agent feature inventory, control/geometry audit and release blockers.
-- [Front-End Ownership Map](implementation/FRONTEND_OWNERSHIP_MAP.md) — CSS/JavaScript responsibilities, service-worker ownership and staged machine.js extraction plan.
-- [Integration Reconciliation Report](implementation/INTEGRATION_RECONCILIATION_REPORT.md) — coordinator change record and remaining acceptance gates.
-- [Owner-Correction Briefs](implementation/owner-correction-briefs/README.md) — mandatory pre-task research source for owner-approved corrections, UI findings and implementation acceptance; review relevant briefs before every new or resumed task.
-- [Historical first implementation](implementation/archive/CABINET_FORECOURT_IMPLEMENTATION_HISTORICAL.md) — retained record of the superseded standalone-page first pass; not an architecture guide.
-- [QA Report](qa/CABINET_FORECOURT_QA_REPORT.md) — automated evidence, known defects and verification boundary.
-- [Playtest Guide](qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md) — owner and collaborator manual test protocol.
+- [Runtime and Visitor Experience Map](implementation/RUNTIME_AND_VISITOR_EXPERIENCE_MAP.md) — canonical current map of production boot, visitor routes, state owners, return semantics and runtime divergence.
+- [Machine Integration Contract](project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md) — binding cabinet-host and physical-control rules.
+- [Front-End Ownership Map](implementation/FRONTEND_OWNERSHIP_MAP.md) — CSS/JavaScript responsibilities, service-worker ownership and staged controller extraction.
+- [Owner-Correction Briefs](implementation/owner-correction-briefs/README.md) — mandatory pre-task research source for owner-approved corrections and acceptance evidence.
+- [QA Report](qa/CABINET_FORECOURT_QA_REPORT.md) — automated evidence, known defects and verification boundaries.
+- [Playtest Guide](qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md) — technical moderator guide and device/browser checks.
+- [Investigation Comprehension Playtest](design/INVESTIGATION_COMPREHENSION_PLAYTEST.md) — moderator-only unfamiliar-player protocol; no participant session is claimed.
 - [Sound Design](sound/CABINET_FORECOURT_SOUND_DESIGN.md) — source provenance, cue mapping and shared-audio contract.
-- [Field-recording Provenance](sound/RECORDING_PROVENANCE.md) — owner-corrected locations, source confidence and listening notes for the archive recordings.
+- [Field-recording Provenance](sound/RECORDING_PROVENANCE.md) — owner-corrected locations, source confidence and listening notes.
 
 ## Authoring and content maintenance
 

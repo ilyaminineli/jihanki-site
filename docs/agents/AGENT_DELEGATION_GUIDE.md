@@ -29,10 +29,15 @@ Before accepting work, each agent must read:
 - `docs/project/MACHINE_WORLD_MODEL.md`;
 - `docs/project/DEVELOPMENT_MILESTONES.md`;
 - `docs/project/EXPERIENCE_TERMINOLOGY.md`;
-- `docs/ARCHIVE_DRIVEN_GAMEPLAY_VISION.md` and `docs/ARCHIVE_DRIVEN_GAMEPLAY_EXECUTION_PLAN.md` (historical investigation/reference material; the new M11–M17 plan governs forward work);\n- `docs/design/research/2026-12-05-JIHANKI-LIVING-ARCHIVE-REINVENTION-RESEARCH.md`;\n- `docs/superpowers/specs/2026-12-05-jihanki-living-archive-design.md`;\n- `docs/superpowers/plans/2026-12-05-jihanki-living-archive-plan.md`;\n- `docs/authoring/README.md` and the relevant authoring guide/template;
-- `docs/design/JIHANKI_GAMEPLAY_DIRECTION.md` and `docs/FIGMA_GAMEPLAY_CONCEPT_NOTES.md`;
-- `docs/implementation/owner-correction-briefs/README.md` and every owner-correction brief relevant to the assigned scope;
-- its specific task brief and relevant current code.
+- `docs/project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md`;
+- `docs/design/JIHANKI_GAMEPLAY_DIRECTION.md` and `docs/design/CABINET_FORECOURT_GAME_DESIGN.md`;
+- `docs/design/research/2026-12-05-JIHANKI-LIVING-ARCHIVE-REINVENTION-RESEARCH.md`;
+- `docs/superpowers/specs/2026-12-05-jihanki-living-archive-design.md`;
+- `docs/superpowers/plans/2026-12-05-jihanki-living-archive-plan.md`;
+- `docs/implementation/RUNTIME_AND_VISITOR_EXPERIENCE_MAP.md`;
+- `docs/implementation/FRONTEND_OWNERSHIP_MAP.md`;
+- `docs/authoring/README.md` and the relevant authoring guide/template;
+- `docs/agents/WORK_BOARD.md`, `docs/agents/FEATURE_REGISTRY.md`, the assigned task brief and the specialist's current handoff.
 
 Agents must preserve the central decision: the vending machine is the world itself. They must distinguish documentary, interpretive and fictional content.
 
@@ -344,4 +349,4 @@ Content contributors must distinguish three responsibilities:
 
 Do not create or assume an active `data/experience/` runtime path before M13 establishes the schema, finite handler registry, validator and production reader. Keep one relationship graph. Never invent archive facts or use JSON to store executable code or runtime LLM prompts. When in doubt, propose the profile in a task brief and link the exact canonical entities and relationship evidence.
 
-The older Archive-Driven Gameplay Execution Plan remains useful for its current scenario evidence and constraints, but the new Living Archive Reinvention Plan is the forward task sequence.
+The Living Archive Reinvention Plan is the only forward M11–M17 task sequence. Historical Archive-Driven documents are retained only as short compatibility notes for older handoff links; use the Runtime and Visitor Experience Map for current implementation facts.

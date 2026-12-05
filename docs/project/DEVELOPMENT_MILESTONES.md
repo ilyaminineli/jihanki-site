@@ -16,7 +16,7 @@ The project should feel like one continuous work: a visitor operates JIHANKI, en
 
 **Owner-correction invariant:** read docs/implementation/owner-correction-briefs/README.md and all relevant briefs before every affected task. JH-UI-001 is currently open and remains binding. Physical HOME returns from game mode to ordinary JIHANKI home while preserving game progress; BACK TO TRACE is the separate in-context return from an archive view to the saved game scene. These are machine states within one work, not evidence of separate products.
 
-## Current implementation snapshot — 3 December 2026
+## Current implementation snapshot — 5 December 2026
 
 The roadmap must be read against the live implementation, not as a list of unbuilt concepts. At branch HEAD 3bf9d7203d68b009e094d5cab5f69e799808533d, the active game world contains three in-CRT scenes: Cabinet Forecourt, Return Channel, and Memory Weave.
 
@@ -486,7 +486,7 @@ M10 is a data-architecture milestone, not a content rewrite or a gameplay redesi
 **Binding design specification:** [Living Archive Experience and System Architecture](../superpowers/specs/2026-12-05-jihanki-living-archive-design.md)  
 **Execution plan:** [Living Archive Reinvention Implementation Plan](../superpowers/plans/2026-12-05-jihanki-living-archive-plan.md)
 
-The post-M10 technical review remains valuable as a source-level audit. Its findings about the dual runtime, schema duplication, control mapping and large stateful coordinators are carried forward. Its proposed M11–M16 ordering is superseded by the sequence below because the project now needs to establish the human-facing experience and authoring model alongside runtime consolidation.
+The former post-M10 source findings are consolidated in the [Runtime and Visitor Experience Map](../implementation/RUNTIME_AND_VISITOR_EXPERIENCE_MAP.md). That map records the actual production script path, the unmounted ESM implementation, visitor routes, data owners and remaining M11 risks. The M11–M17 order below is the current forward plan.
 
 The goal is not a larger game layer. It is one **living archive-machine** in which canonical archive entities, relationships, places, dates, machine functions and visitor-local memory coexist. The visitor discovers affordances in context and creates their own route through the archive. The immersive-sim influence is a design philosophy—coherent rules, understandable affordances and interacting systems—not a commitment to a first-person 3D simulation.
 
@@ -627,6 +627,17 @@ The existing cabinet, archive selectors, CRT, shared artifact window, archive vi
 
 **Recommended order:** M11 → M12 → M13 → M14 → M15 → M16 → M17. M11–M12 establish truthful runtime ownership and editable content; M13–M14 establish the shared interaction systems; M15 proves them through one source-led prototype; M16 improves the authoring workflow; M17 validates whether to expand. Milestone completion requires its evidence, not merely its document.
 
+
+## M11 execution status — 5 December 2026
+
+**Status: IN PROGRESS.** This update completes the documentation reconciliation and source-backed visitor/runtime map. It does not claim a completed unfamiliar-player session or completed runtime migration.
+
+- **11.1 — Product documentation:** consolidated the current reading path around the Living Archive research, specification, M11–M17 plan, binding Machine Integration Contract and Runtime and Visitor Experience Map. Superseded long-form reports are reduced to compatibility notes.
+- **11.2 — Visitor experience map:** recorded the actual production boot path, all eight selector routes, map/chronology/search/relationships, archive viewer, sound surfaces, Collection, receipts, Maintenance, memory traces, game scenes, physical controls and distinct return semantics.
+- **11.3 — Human baseline:** still open. The moderator-only protocol exists, but no unfamiliar participant session has been conducted. Automated browser coverage is not human evidence.
+- **11.4 — Runtime truth:** the classic engine loaded by `index.html` is selected as the production authority because `cabinet-host.mjs` calls its public API. The unmounted ESM app/core/save path remains in the repo and is still referenced by `scripts/validate-game.mjs` and `tests/game-core.test.mjs`. Validation/test consolidation and safe disposition of the ESM save namespace are still required before deleting legacy code.
+
+At source baseline `92c5e802bf7e7d6397763abb4a8af531a05814da`, the QA baseline workflow passed; the archive workflow recorded 149/149 Node tests and a passing desktop/mobile Chromium job, but its final archive-link validation failed on two stale relative links in `docs/README.md`. The generated document index, offline-shell check and interface check passed. A later exact-head run is required after this documentation correction; see the [runtime map](../implementation/RUNTIME_AND_VISITOR_EXPERIENCE_MAP.md) for the evidence boundary.
 
 ## 4. Cross-cutting rules and implementation gates
 

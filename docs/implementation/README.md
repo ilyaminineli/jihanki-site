@@ -1,21 +1,21 @@
 # Implementation Documentation
 
-This directory holds implementation contracts, cross-role integration reports and historical engineering records.
+This directory contains the current source-ownership map, machine integration rules and owner-correction requirements.
 
-- [Game Engine / Machine Integration](JIHANKI_GAME_ENGINE_INTEGRATION.md) — engine API and machine-host contract.
-- [Historical first pass](archive/CABINET_FORECOURT_IMPLEMENTATION_HISTORICAL.md) — superseded standalone-page implementation record.
+## Current references
 
-- [Owner-Correction Briefs](owner-correction-briefs/README.md) — owner-approved cross-cutting implementation briefs and corrective milestones.
+- [Runtime and Visitor Experience Map](RUNTIME_AND_VISITOR_EXPERIENCE_MAP.md) — canonical M11 source map for live routes, production runtime, state ownership, save namespaces, return semantics and remaining discrepancies.
+- [Machine Integration Contract](../project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md) — binding rule for the single cabinet host, CRT, machine-owned artifact dialog and physical controls.
+- [Front-End Ownership Map](FRONTEND_OWNERSHIP_MAP.md) — CSS/JavaScript ownership, integration boundaries and safe staged refactoring.
+- [Owner-Correction Briefs](owner-correction-briefs/README.md) — canonical owner decisions and required acceptance evidence.
+- [Historical first implementation](archive/CABINET_FORECOURT_IMPLEMENTATION_HISTORICAL.md) — retained technical record of the superseded standalone-page first pass.
 
-Cross-agent reconciliation outputs belong here:
+## Superseded source reports
 
-- [Integration Audit](INTEGRATION_AUDIT.md) — current cross-agent source inventory, controls, contradictions and verification state.
-- [Integration Reconciliation Report](INTEGRATION_RECONCILIATION_REPORT.md) — current coordinator changes, task ownership and remaining release gates.
-
-The authoritative feature inventory and task state live under `docs/agents/FEATURE_REGISTRY.md` and `docs/agents/WORK_BOARD.md`, not in a second implementation-only registry.
+The former Integration Audit, Integration Reconciliation Report and Game Engine / Machine Integration guide have been reduced to compatibility notes at their original paths. Their current runtime, visitor-route and state-boundary facts are consolidated in the Runtime and Visitor Experience Map. The Work Board and Feature Registry remain the only task and feature status records.
 
 ## Owner-correction workflow
 
-The [Owner-Correction Briefs](owner-correction-briefs/README.md) folder is the canonical collection of project-owner corrections, observed bugs, incorrect UI/design findings and required implementation changes. Read its index before every new or resumed task, then inspect the full briefs relevant to the assigned scope. A relevant brief is an actionable owner requirement and supersedes older conflicting wording in project/design documents, integration contracts, test expectations and agent handoffs.
+Read the [Owner-Correction Briefs](owner-correction-briefs/README.md) index before every new or resumed task, then inspect the full briefs relevant to the assigned scope. A relevant brief is an actionable owner requirement and supersedes older conflicting wording in project/design documents, integration contracts, test expectations and agent handoffs.
 
-Every task brief and specialist handoff must name the relevant correction brief IDs and the unresolved items it addresses. The Integration Coordinator links them to Work Board tasks and keeps the folder index aligned. Track each item in its original brief as OPEN, IN_PROGRESS, BLOCKED, SOLVED or DEFERRED. SOLVED requires the actual requested change plus acceptance evidence at an exact commit SHA; visual/UI corrections also require representative real-browser checks. A commit or documentation edit alone is not proof. The overall brief becomes SOLVED only when every required item is solved and evidence is recorded. Deferred items are not solved.
+Every task brief and specialist handoff must name the relevant correction brief IDs and unresolved items. Track each item in its original brief as OPEN, IN_PROGRESS, BLOCKED, SOLVED or DEFERRED. SOLVED requires the actual requested change plus acceptance evidence at an exact commit SHA; visual/UI corrections also require representative real-browser checks. A commit or documentation edit alone is not proof. The overall brief becomes SOLVED only when every required item is solved and evidence is recorded.
