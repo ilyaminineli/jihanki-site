@@ -226,13 +226,13 @@ export function resolveCabinetGameAction(actionId, context = {}) {
   if (actionId === "context") {
     return currentPanel === "context"
       ? { id: actionId, kind: "noop" }
-      : { id: actionId, kind: "panel", panel: "context" };
+      : { id: actionId, kind: "panel", panel: "context", tools: contextTools(context) };
   }
 
   if (actionId === "return") {
     if (currentPanel) {
       return panelReturnPanel
-        ? { id: actionId, kind: "panel", panel: panelReturnPanel }
+        ? { id: actionId, kind: "return-panel", panel: panelReturnPanel }
         : { id: actionId, kind: "return-scene" };
     }
     if (sceneId === "cabinet-forecourt") {

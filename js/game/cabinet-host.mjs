@@ -1149,9 +1149,9 @@ function performHotspot(spotId) {
   const data = snapshot();
   const returnPanel = currentPanel;
   const display = data.machineDisplay;
-  focusedHotspotId = spotId;
   const spot = (display.hotspots || []).find((item) => item.id === spotId);
   if (!spot) return;
+  focusedHotspotId = spotId;
   if (spot.id === "pickup-tray") {
     announce(
       "A PAPER SLIP IS WAITING AT PICKUP. PRESS MEMORY / PICK UP TO RETRIEVE IT.",
@@ -1202,8 +1202,14 @@ function performHotspot(spotId) {
       result.result?.response || spot.response || "MACHINE RESPONSE RECORDED.";
   }
   const nextSceneId = snapshot().machineDisplay?.sceneId;
-  if (nextSceneId !== display.sceneId) panelHistory = [];
-  renderGame(re
+  const sceneChanged = nextSceneId !== display.sceneId;
+  if (sceneChanged) panelHistory = [];
+  renderGame(sceneChanged ? null : returnPanel);
+  window.JIHANKI_BOOT_STATUS?.signal("gameAction", {
+    action: spot.shortLabel || spot.label || spot.id,
+  });
+}
+
 function openGamePanel(panel) {
   if (!panel || panel === currentPanel) return false;
   panelHistory.push(currentPanel);
@@ -1238,16 +1244,19 @@ function performCabinetAction(actionId, sourceButton) {
       return false;
     }
     focusedRecordId = String(record.id);
-    announce("FOLLOWING ARCHIVE RECORD / " + String(record.title || record.id).toUpperCase() + ".");
+    announce(
+      "FOLLOWING ARCHIVE RECORD / " +
+        String(record.title || record.id).toUpperCase() +
+        ".",
+    );
     window.JIHANKI_MACHINE.openItem(record);
     return true;
   }
   if (resolved.kind === "panel") {
-    if (resolved.panel === "context" && currentPanel === "context") return true;
     openGamePanel(resolved.panel);
     return true;
   }
-  if (resolved.kind === "return-scene") {
+  if (resolved.kind === "return-panel" || resolved.kind === "return-scene") {
     returnGamePanel();
     return true;
   }
@@ -1274,11 +1283,13 @@ function performCabinetAction(actionId, sourceButton) {
       return false;
     }
     if (museum.isKept(record.id)) {
-      notice = "ALREADY PRESERVED / " + String(record.title || record.id).toUpperCase();
+      notice =
+        "ALREADY PRESERVED / " + String(record.title || record.id).toUpperCase();
     } else {
       const kept = museum.toggleKeep(record.id);
       notice = kept
-        ? "PRESERVED IN YOUR MUSEUM / " + String(record.title || record.id).toUpperCase()
+        ? "PRESERVED IN YOUR MUSEUM / " +
+          String(record.title || record.id).toUpperCase()
         : "THIS RECORD COULD NOT BE PRESERVED.";
     }
     announce(notice);
@@ -1290,11 +1301,6 @@ function performCabinetAction(actionId, sourceButton) {
   return false;
 }
 
-turnPanel);
-  window.JIHANKI_BOOT_STATUS?.signal("gameAction", {
-    action: spot.shortLabel || spot.label || spot.id,
-  });
-}
 
 function addScreenReturnControl() {
   if (!gameMode || !screen || gameViewDisplayed || machineInMaintenance())

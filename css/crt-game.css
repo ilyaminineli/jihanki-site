@@ -1538,3 +1538,89 @@
   font-size: 8px;
   font-weight: 500;
 }
+
+/* Stable round-control legend and the shared Context hub. */
+#screen-content .crt-game-controls-hint {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3px;
+  align-items: start;
+  justify-content: start;
+  padding: 5px 6px;
+  font: 6.4px/1.35 var(--jhk-font-mono);
+  letter-spacing: .035em;
+}
+#screen-content .crt-game-controls-home {
+  color: var(--jhk-color-gray-255-a-4300);
+}
+#screen-content .crt-game-context {
+  gap: 7px;
+}
+#screen-content .crt-game-context-section {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  margin: 1px 0;
+}
+#screen-content .crt-game-context-section h3 {
+  margin: 0;
+  color: var(--jhk-color-gray-255-a-6200);
+  font: 6.5px/1.3 var(--jhk-font-mono);
+  letter-spacing: .1em;
+}
+#screen-content .crt-game-context-actions,
+#screen-content .crt-game-context-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+#screen-content .crt-game-context-card,
+#screen-content .crt-game-context-tool {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 3px;
+  min-width: 0;
+  min-height: 39px;
+  padding: 6px 7px;
+  border: 1px solid var(--jhk-color-gray-255-a-2800);
+  background: var(--jhk-color-gray-0-a-2200);
+  color: var(--jhk-color-gray-238);
+  text-align: left;
+}
+#screen-content .crt-game-context-card strong,
+#screen-content .crt-game-context-tool strong {
+  font: 8px/1.25 var(--jhk-font-mono);
+}
+#screen-content .crt-game-context-card span,
+#screen-content .crt-game-context-tool span {
+  color: var(--jhk-color-gray-255-a-6200);
+  font: 6.5px/1.35 var(--jhk-font-reading);
+}
+#screen-content .crt-game-context-tool:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+#screen-content .crt-game-context-return {
+  margin: 1px 0 0;
+  color: var(--jhk-color-gray-255-a-5200);
+  font: 6px/1.35 var(--jhk-font-mono);
+}
+@media (max-width: 560px) {
+  #screen-content .crt-game-controls-hint {
+    font-size: 6.8px;
+  }
+  #screen-content .crt-game-context-card,
+  #screen-content .crt-game-context-tool {
+    min-height: 42px;
+    padding: 7px;
+  }
+  #screen-content .crt-game-context-card strong,
+  #screen-content .crt-game-context-tool strong {
+    font-size: 8.5px;
+  }
+  #screen-content .crt-game-context-card span,
+  #screen-content .crt-game-context-tool span {
+    font-size: 7px;
+  }
+}
