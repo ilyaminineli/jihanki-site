@@ -21,8 +21,6 @@ This directory is organised by the purpose of each document. **Keep the document
 ## Design and research
 
 - [Living Archive and Systemic Experience Research — 5 December 2026](design/research/2026-12-05-JIHANKI-LIVING-ARCHIVE-REINVENTION-RESEARCH.md) — repository-specific design research for a coherent, systemic, human-readable archive-machine; source review, not human playtest evidence.
-- [Archive-Driven Gameplay Vision](../ARCHIVE_DRIVEN_GAMEPLAY_VISION.md) — retained archive relationship/evidence principles; its former overall game loop is refined by the Living Archive direction.
-- [Archive-Driven Gameplay Execution Plan](../ARCHIVE_DRIVEN_GAMEPLAY_EXECUTION_PLAN.md) — historical Three Marks / Memory Weave implementation snapshot, not the forward roadmap.
 
 - [AI-assisted Source-based Cognitive Walkthrough — 4 December 2026](design/research/2026-12-04-AI-COGNITIVE-WALKTHROUGH.md) — supplemental implementation/source review; candidate friction hypotheses for B1, not a human playtest.
 
