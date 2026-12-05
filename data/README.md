@@ -26,7 +26,7 @@ The migration moves only these fields out of visitor-facing document bodies: `so
 
 ## Index generation and validation
 
-Run `node scripts/migrate-legacy-documents.mjs --source data/documents.json --output-root data` only when creating a fresh migration in an empty output tree; it refuses to overwrite existing files.
+The one-time migration utility can import an externally supplied schemaVersion 1 snapshot into a separate empty output directory: `node scripts/migrate-legacy-documents.mjs --source path/to/legacy-schema-v1.json --output-root path/to/empty-data`. It refuses to overwrite existing files. The active archive is already modular; do not rerun the utility against the live `data/` tree.
 
 After editing a document or its metadata, regenerate the derived indexes with:
 

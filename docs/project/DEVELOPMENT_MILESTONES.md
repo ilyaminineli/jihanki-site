@@ -78,7 +78,7 @@ Not every encounter needs a quest, puzzle, object or state change. Do not add a 
 The visitor should experience one world, but the implementation must preserve clear ownership:
 
 - Canonical archive records and stable IDs remain in data/archive.js.
-- Long-form source text, dossiers, claims and citations remain in data/documents.json.
+- Long-form source text remains in independently addressable files under data/documents/ and data/events/. Editorial claims and citations remain in validation sidecars under data/editorial/documents/.
 - Source media and exact file provenance remain unchanged.
 - Typed archive relationships remain evidence-aware; shared geography alone does not prove a relationship.
 - Game scenes, quest conditions, fictional objects and progression remain in the game data/state layer.
@@ -458,7 +458,7 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
 - Generate a compact per-document search-term index from visitor-facing content only. Internal documents and editorial sidecars must not enter public search.
 - Load only the manifest and search index at startup. Fetch one document body when its archive record is opened; deduplicate concurrent requests and preserve the existing synchronous renderer after the requested body is ready.
 - Keep archive records and game scenes linked by stable IDs. Do not copy full catalogue records into event or game files.
-- Keep the old monolith as a migration reference until the modular content, search, reader, validator, service-worker shell and browser routes pass the exact-head checks. Remove it only in a follow-up step after that gate.
+- After the modular content, search, reader, validator, service-worker shell and browser routes pass exact-head checks, delete the legacy monolith. The modular files and indexes become the sole archive document source of truth.
 - Provide deterministic migration/index-build commands, duplicate-ID and path checks, missing-reference checks, and a reproducible check mode for generated search data.
 
 ### Acceptance
@@ -470,7 +470,7 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
 - Full-text archive search continues to find existing public phrases, including Japanese text, while internal records, source paths, provenance and citation proofs are absent from visitor search and document rendering.
 - The integrity validator checks every manifest path, body ID, editorial sidecar, archive documentId, recordIds reference, event index and generated search index.
 - The service-worker shell precaches only the small indexes; individual document bodies use the existing bounded runtime cache.
-- Node syntax checks, modular document tests, game tests, archive validation, generated shell check, media validation and desktop/mobile Chromium QA pass at the exact candidate commit.
+- Node syntax checks, modular document tests, game tests, archive validation, generated shell check, media validation and desktop/mobile Chromium QA pass at the exact candidate commit after legacy-source deletion.
 
 ### Migration boundary
 
