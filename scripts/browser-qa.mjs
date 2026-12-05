@@ -1737,9 +1737,9 @@ async function runViewport(browser, spec) {
   );
   await ensureContextFlag(
     "pulse-cycle-selector",
-    /CURRENT CYCLE \/ THREE \/ REST/i,
-    /CURRENT CYCLE \/ THREE \/ REST/i,
-    "Pipe Cycle",
+    /CURRENT CYCLE \/ STEADY/i,
+    /CURRENT CYCLE \/ STEADY/i,
+    "Pipe Cycle / initial STEADY hypothesis",
   );
   returnChannelActionCoverage.push("CONTEXT / seat slip, ensure relay vibrating, ensure THREE / REST");
 
@@ -1757,10 +1757,15 @@ async function runViewport(browser, spec) {
 
   // CYCLE is a scene tool in CONTEXT; it is not the permanent meaning of control 06.
   await activate(page.locator("#game-action-7"));
-  await clickContextHotspot("pulse-cycle-selector");
+  await ensureContextFlag(
+    "pulse-cycle-selector",
+    /CURRENT CYCLE \/ THREE \/ REST/i,
+    /CURRENT CYCLE \/ THREE \/ REST/i,
+    "Pipe Cycle / solved THREE / REST hypothesis",
+  );
   await page.waitForFunction(
     () =>
-      /THREE \/ REST/.test(document.getElementById("screen-content")?.innerText || ""),
+      /CURRENT CYCLE \/ THREE \/ REST/i.test(document.getElementById("screen-content")?.innerText || ""),
     null,
     { timeout: 10000 },
   );
