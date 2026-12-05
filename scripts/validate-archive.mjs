@@ -1284,7 +1284,7 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
         const kadoyaEditorial = kadoyaManifestEntry?.editorialPath
           ? JSON.parse(read("data/" + kadoyaManifestEntry.editorialPath))
           : null;
-        if (!kadoyaEditorial?.citations?.some((citation) => citation.url === "https://fujisan.ne.jp/sightseeing/1860"))
+        if (!kadoyaEditorial?.citations?.some((citation) => citation.url === "https://fujisan.ne.jp/sightseeing/1860/"))
           report("Kadoya source citation was not retained in its editorial sidecar.");
         if (searchText?.("kadoya-shoten-miura").includes("fujisan.ne.jp/sightseeing/1860"))
           report("Editorial citation URL leaked into visitor search terms.");

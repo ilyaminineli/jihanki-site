@@ -64,7 +64,7 @@ test("editorial proof stays in its sidecar and outside visitor search/rendering"
   const entry = runtime.api.entries().find((item) => item.id === id);
   assert.ok(entry?.editorialPath);
   const editorial = readJson(path.join("data", entry.editorialPath));
-  assert.ok(editorial.citations.some((item) => item.url === "https://fujisan.ne.jp/sightseeing/1860"));
+  assert.ok(editorial.citations.some((item) => item.url === "https://fujisan.ne.jp/sightseeing/1860/"));
   assert.equal(runtime.api.searchText(id).includes("fujisan.ne.jp/sightseeing/1860"), false);
   await runtime.api.load(id);
   const html = runtime.api.render(id);
