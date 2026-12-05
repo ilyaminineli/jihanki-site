@@ -1,5 +1,6 @@
 /* Host adapter: JIHANKI remains the application and the cabinet remains the world.
    This module mounts only the game-world display in the original CRT. */
+import { CABINET_GAME_ACTIONS, resolveCabinetGameAction } from "./action-map.mjs";
 const screen = document.getElementById("screen-content");
 const artifact = document.getElementById("artifact");
 const artifactContent = document.getElementById("artifact-content");
@@ -22,6 +23,9 @@ let notebookReturnMarkup = null;
 let notebookReturnPanel = null;
 let currentPanel = null;
 let lastSnapshot = null;
+let panelHistory = [];
+let focusedHotspotId = null;
+let focusedRecordId = null;
 
 const GAME_ACTION_GLYPHS = Object.freeze({
   aperture:
@@ -48,160 +52,10 @@ const GAME_ACTION_GLYPHS = Object.freeze({
     '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="1.7"/><path d="M11 10c-2.7-1.2-3.4-4-1.4-5.7 1.7-1.5 4.7.2 3.9 3.2L12 11M14 12c1.2-2.7 4-3.4 5.7-1.4 1.5 1.7-.2 4.7-3.2 3.9L13 13M12 14c2.7 1.2 3.4 4 1.4 5.7-1.7 1.5-4.7-.2-3.9-3.2L11 13M10 12c-1.2 2.7-4 3.4-5.7 1.4-1.5-1.7.2-4.7 3.2-3.9L11 11"/></svg>',
   compare:
     '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16M7 5v4M12 10v4M17 15v4"/></svg>',
-});
-
-const GAME_ACTIONS_BY_SCENE = Object.freeze({
-  "cabinet-forecourt": [
-    {
-      label: "FACE",
-      accessibleName: "Inspect cabinet face",
-      glyph: "aperture",
-      hotspot: "cabinet-face",
-    },
-    {
-      label: "PHOTO",
-      accessibleName: "Open the documentary photograph",
-      glyph: "photograph",
-      hotspot: "photo-two",
-    },
-    {
-      label: "LISTEN",
-      accessibleName: "Listen to the forecourt signal",
-      glyph: "soundWaves",
-      hotspot: "forecourt-hum",
-    },
-    {
-      label: "SEAM",
-      accessibleName: "Enter the Return Channel",
-      glyph: "threshold",
-      hotspot: "service-seam",
-    },
-    {
-      label: "THREADS",
-      accessibleName: "Open the Uno-Misaki archive relationship table",
-      glyph: "compare",
-      hotspot: "archive-thread-entry",
-    },
-    {
-      label: "STATUS",
-      accessibleName: "Open game status",
-      glyph: "status",
-      panel: "status",
-    },
-    {
-      label: "POCKET",
-      accessibleName: "Open the game Pocket",
-      glyph: "pocket",
-      panel: "pocket",
-    },
-    {
-      label: "NOTEBOOK",
-      accessibleName: "Open the game Field Notebook",
-      glyph: "notebook",
-      panel: "notebook",
-    },
-  ],
-  "machine-interior": [
-    {
-      label: "RELAY",
-      accessibleName: "Inspect the relay plate",
-      glyph: "relay",
-      hotspot: "relay-plate",
-    },
-    {
-      label: "PIPE",
-      accessibleName: "Listen at the return pipe",
-      glyph: "pipe",
-      hotspot: "return-pipe",
-    },
-    {
-      label: "USE SLIP",
-      accessibleName: "Use the Carbon Slip at the slot",
-      glyph: "slip",
-      hotspot: "slip-slot",
-    },
-    {
-      label: "COOLING",
-      accessibleName: "Operate the cooling relay",
-      glyph: "coolingFan",
-      hotspot: "cooling-switch",
-    },
-    {
-      label: "COMPARE",
-      accessibleName: "Compare the three marks",
-      glyph: "compare",
-      hotspot: "three-cut-marks",
-    },
-    {
-      label: "CYCLE",
-      accessibleName:
-        "Toggle the return-pipe cycle between STEADY and THREE / REST",
-      glyph: "pulseCycle",
-      hotspot: "pulse-cycle-selector",
-    },
-    {
-      label: "POCKET",
-      accessibleName: "Open the game Pocket",
-      glyph: "pocket",
-      panel: "pocket",
-    },
-    {
-      label: "NOTEBOOK",
-      accessibleName: "Open the game Field Notebook",
-      glyph: "notebook",
-      panel: "notebook",
-    },
-  ],
-  "memory-weave": [
-    {
-      label: "PORTAL",
-      accessibleName: "Open the Uno-Misaki portal photograph",
-      glyph: "photograph",
-      hotspot: "thread-photo-portal",
-    },
-    {
-      label: "INTERIOR",
-      accessibleName: "Open the Uno-Misaki interior photograph",
-      glyph: "photograph",
-      hotspot: "thread-photo-interior",
-    },
-    {
-      label: "DIARY",
-      accessibleName: "Open the 25 July field diary",
-      glyph: "notebook",
-      hotspot: "thread-diary",
-    },
-    {
-      label: "BELL",
-      accessibleName: "Open the bicycle-bell recording",
-      glyph: "soundWaves",
-      hotspot: "thread-bell",
-    },
-    {
-      label: "WORK",
-      accessibleName: "Open the TUNNEL audiovisual work",
-      glyph: "compare",
-      hotspot: "thread-work",
-    },
-    {
-      label: "LINK / VIEWS",
-      accessibleName: "Connect the portal and interior photographs",
-      glyph: "compare",
-      hotspot: "connect-tunnel-views",
-    },
-    {
-      label: "LINK / FIELD",
-      accessibleName: "Connect the diary, bicycle bell, and audiovisual work",
-      glyph: "compare",
-      hotspot: "connect-field-work",
-    },
-    {
-      label: "RETURN",
-      accessibleName: "Return to Cabinet Forecourt",
-      glyph: "threshold",
-      hotspot: "return-from-memory-weave",
-    },
-  ],
+  map:
+    '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 6 5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"/></svg>',
+  bookmark:
+    '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4.5h12v15l-6-4-6 4z"/></svg>',
 });
 
 const screenObserver = new MutationObserver(() => {
@@ -253,32 +107,53 @@ function machineInMaintenance() {
   return Boolean(window.JIHANKI_MACHINE?.getState?.().maintenanceActive);
 }
 
+function cabinetActionContext() {
+  const data = snapshot();
+  return {
+    sceneId: data.machineDisplay?.sceneId,
+    currentPanel,
+    panelReturnPanel: panelHistory.length
+      ? panelHistory[panelHistory.length - 1]
+      : null,
+    focusedHotspotId,
+    focusedRecordId,
+    snapshot: data,
+    world,
+  };
+}
+
 function syncGameActionButtons() {
   if (!gameActionBank) return;
-  const display =
-    lastSnapshot?.machineDisplay ||
-    (engine ? engine.getSnapshot().machineDisplay : null);
-  const actions = display ? GAME_ACTIONS_BY_SCENE[display.sceneId] : null;
   const visible = Boolean(
     engine &&
     gameMode &&
     gameViewDisplayed &&
-    actions &&
     !machineInMaintenance() &&
     !artifact?.classList.contains("open"),
   );
   gameActionBank.hidden = !visible;
   gameActionBank.setAttribute("aria-hidden", String(!visible));
+  const context = visible ? cabinetActionContext() : null;
   gameActionButtons.forEach((button, index) => {
-    const action = actions?.[index];
-    const label = action?.accessibleName || action?.label || "";
+    const action = CABINET_GAME_ACTIONS[index];
+    const resolved = action && context
+      ? resolveCabinetGameAction(action.id, context)
+      : null;
     const icon = button.querySelector("[data-game-action-label]");
     if (icon)
       icon.innerHTML = action ? GAME_ACTION_GLYPHS[action.glyph] || "" : "";
-    button.disabled = !visible || !action || action.disabled === true;
-    if (label) {
-      button.setAttribute("aria-label", label);
-      button.title = label;
+    const disabled =
+      !visible ||
+      !action ||
+      !resolved ||
+      resolved.kind === "unavailable" ||
+      resolved.kind === "noop";
+    button.disabled = disabled;
+    if (action) {
+      button.setAttribute("aria-label", action.accessibleName);
+      button.title = resolved?.reason
+        ? action.accessibleName + " / " + resolved.reason
+        : action.accessibleName;
     } else {
       button.removeAttribute("aria-label");
       button.removeAttribute("title");
@@ -650,7 +525,7 @@ function renderScene() {
     renderMechanismState(data) +
     connectionState +
     "</section>" +
-    '<nav class="crt-game-controls-hint" aria-label="Cabinet interaction instructions"><span>ROUND CONTROLS / SCENE ACTIONS</span><span>1–8 / CONTEXT ACTIONS · HOME / EXIT</span></nav>' +
+    renderStableActionLegend() +
     '<footer class="crt-game-status"><p class="crt-game-notice" role="status" aria-live="polite">' +
     escapeHTML(
       notice || "SELECT A ROUND BUTTON OR AN ACTION ON THIS DISPLAY.",
@@ -1046,6 +921,75 @@ function renderStatus() {
   );
 }
 
+function renderStableActionLegend() {
+  return (
+    '<nav class="crt-game-controls-hint" aria-label="Cabinet action guide">' +
+    "<span>01 INSPECT · 02 FOLLOW · 03 LISTEN · 04 COMPARE</span>" +
+    "<span>05 LOCATE · 06 PRESERVE · 07 CONTEXT · 08 RETURN</span>" +
+    '<span class="crt-game-controls-home">HOME / EXIT JIHANKI</span></nav>'
+  );
+}
+
+function renderContext() {
+  const data = snapshot();
+  const sceneId = data.machineDisplay?.sceneId;
+  const resolved = resolveCabinetGameAction("context", {
+    sceneId,
+    currentPanel: null,
+    snapshot: data,
+    world,
+  });
+  const utilities = [
+    ["pocket", "POCKET", "Objects currently carried by the machine"],
+    ["notebook", "FIELD NOTEBOOK", "Game discoveries and visitor impressions"],
+    ["status", "SAVE / STATUS", "Save scope, backup, import and reset"],
+  ];
+  const utilityMarkup = utilities
+    .map(
+      ([panel, label, description]) =>
+        '<button type="button" class="crt-game-context-card" data-game-panel="' +
+        panel +
+        '"><strong>' +
+        label +
+        "</strong><span>" +
+        description +
+        "</span></button>",
+    )
+    .join("");
+  const tools = (resolved.tools || [])
+    .map(
+      (tool) =>
+        '<button type="button" class="crt-game-context-tool" data-game-hotspot="' +
+        escapeHTML(tool.target) +
+        '"' +
+        (tool.disabled ? " disabled" : "") +
+        '><strong>' +
+        escapeHTML(tool.label) +
+        "</strong><span>" +
+        escapeHTML(tool.reason || tool.accessibleName || "Use this machine-world control") +
+        "</span></button>",
+    )
+    .join("");
+  const machineTools = tools
+    ? '<section class="crt-game-context-section"><h3>RETURN CHANNEL / MACHINE TOOLS</h3><div class="crt-game-context-tools">' +
+      tools +
+      "</div></section>"
+    : "";
+  return (
+    '<main class="crt-game crt-game-panel crt-game-context" aria-label="Cabinet context">' +
+    '<header class="crt-game-panel-header"><div><div class="crt-game-kicker">MACHINE / CONTEXT</div><h2>CONTEXT</h2></div>' +
+    '<span class="crt-game-panel-state">' +
+    escapeHTML(data.machineDisplay?.title || "CURRENT SCENE") +
+    "</span></header>" +
+    '<p class="crt-game-panel-summary">The same action controls stay in the same positions. Open a utility or use a tool for this scene.</p>' +
+    '<section class="crt-game-context-section"><h3>PERSONAL TOOLS</h3><div class="crt-game-context-actions">' +
+    utilityMarkup +
+    "</div></section>" +
+    machineTools +
+    '<p class="crt-game-context-return">ROUND CONTROL 08 / RETURN TO THE CURRENT SCENE</p></main>'
+  );
+}
+
 function renderGame(panel) {
   if (!engine || !screen) return;
   currentPanel = panel || null;
@@ -1055,7 +999,10 @@ function renderGame(panel) {
   if (panel === "pocket") html = renderPocket();
   else if (panel === "notebook") html = renderNotebook();
   else if (panel === "status") html = renderStatus();
+  else if (panel === "context") html = renderContext();
   else html = renderScene();
+  if (panel && html.includes("</main>"))
+    html = html.replace("</main>", renderStableActionLegend() + "</main>");
   screen.innerHTML = html;
   if (panel) window.JIHANKI_BOOT_STATUS?.signal("gamePanel", { panel });
   else
@@ -1092,6 +1039,9 @@ function enterGameMode() {
     return false;
   }
   gameMode = true;
+  panelHistory = [];
+  focusedHotspotId = null;
+  focusedRecordId = "photo-02";
   notebookReturnMarkup = null;
   notebookReturnPanel = null;
   notice = "RETURN CHANNEL / OPEN.";
@@ -1197,7 +1147,9 @@ function pendingGameDelivery(data = snapshot()) {
 
 function performHotspot(spotId) {
   const data = snapshot();
+  const returnPanel = currentPanel;
   const display = data.machineDisplay;
+  focusedHotspotId = spotId;
   const spot = (display.hotspots || []).find((item) => item.id === spotId);
   if (!spot) return;
   if (spot.id === "pickup-tray") {
@@ -1208,6 +1160,7 @@ function performHotspot(spotId) {
     pickupButton?.focus();
     return;
   }
+  if (spot.archiveRecordId) focusedRecordId = String(spot.archiveRecordId);
   const result = engine.performAction(spotId);
   if (!result.accepted) {
     notice =
@@ -1222,7 +1175,7 @@ function performHotspot(spotId) {
               "THE THREE-MARK COMPARISON IS NOT READY YET."
             : spot.missingObjectText ||
               "ACTION NOT COMPLETED. CHECK THE OBJECT OR SCENE.";
-    renderGame();
+    renderGame(returnPanel);
     window.JIHANKI_BOOT_STATUS?.signal("gameHint");
     return;
   }
@@ -1248,7 +1201,96 @@ function performHotspot(spotId) {
     notice =
       result.result?.response || spot.response || "MACHINE RESPONSE RECORDED.";
   }
-  renderGame();
+  const nextSceneId = snapshot().machineDisplay?.sceneId;
+  if (nextSceneId !== display.sceneId) panelHistory = [];
+  renderGame(re
+function openGamePanel(panel) {
+  if (!panel || panel === currentPanel) return false;
+  panelHistory.push(currentPanel);
+  renderGame(panel);
+  return true;
+}
+
+function returnGamePanel() {
+  const parent = panelHistory.length ? panelHistory.pop() : null;
+  renderGame(parent);
+  return true;
+}
+
+function performCabinetAction(actionId, sourceButton) {
+  const resolved = resolveCabinetGameAction(actionId, cabinetActionContext());
+  if (resolved.kind === "unavailable") {
+    notice = resolved.reason;
+    announce(notice);
+    syncGameActionButtons();
+    return false;
+  }
+  if (resolved.kind === "noop") return true;
+
+  if (resolved.kind === "hotspot") {
+    performHotspot(resolved.target);
+    return true;
+  }
+  if (resolved.kind === "archive-record") {
+    const record = recordById(resolved.recordId);
+    if (!record || !window.JIHANKI_MACHINE?.openItem) {
+      announce("THE LINKED ARCHIVE RECORD IS NOT AVAILABLE.");
+      return false;
+    }
+    focusedRecordId = String(record.id);
+    announce("FOLLOWING ARCHIVE RECORD / " + String(record.title || record.id).toUpperCase() + ".");
+    window.JIHANKI_MACHINE.openItem(record);
+    return true;
+  }
+  if (resolved.kind === "panel") {
+    if (resolved.panel === "context" && currentPanel === "context") return true;
+    openGamePanel(resolved.panel);
+    return true;
+  }
+  if (resolved.kind === "return-scene") {
+    returnGamePanel();
+    return true;
+  }
+  if (resolved.kind === "locate") {
+    const mapApi = window.JIHANKI_MAP;
+    if (!mapApi?.render || !mapApi?.bind) {
+      announce("THE MEMORY MAP IS NOT AVAILABLE RIGHT NOW.");
+      return false;
+    }
+    const opened = openMachineGameDialog(
+      "cabinet-locate-map",
+      "MEMORY MAP / PLACES",
+      mapApi.render(resolved.mode || "geography"),
+      sourceButton || gameActionButtons[4],
+    );
+    if (opened) mapApi.bind(artifactContent);
+    return opened;
+  }
+  if (resolved.kind === "preserve") {
+    const museum = window.JIHANKI_MUSEUM;
+    const record = recordById(resolved.recordId);
+    if (!record || !museum?.isKept || !museum?.toggleKeep) {
+      announce("THE PERSONAL MUSEUM IS NOT AVAILABLE FOR THIS RECORD.");
+      return false;
+    }
+    if (museum.isKept(record.id)) {
+      notice = "ALREADY PRESERVED / " + String(record.title || record.id).toUpperCase();
+    } else {
+      const kept = museum.toggleKeep(record.id);
+      notice = kept
+        ? "PRESERVED IN YOUR MUSEUM / " + String(record.title || record.id).toUpperCase()
+        : "THIS RECORD COULD NOT BE PRESERVED.";
+    }
+    announce(notice);
+    renderGame(currentPanel);
+    return true;
+  }
+
+  announce("THIS CABINET ACTION IS NOT AVAILABLE.");
+  return false;
+}
+
+turnPanel);
   window.JIHANKI_BOOT_STATUS?.signal("gameAction", {
     action: spot.shortLabel || spot.label || spot.id,
   });
@@ -1389,6 +1431,7 @@ window.addEventListener("jihanki:event", (event) => {
   const entry = event.detail;
   if (entry?.type !== "memory-opened") return;
   currentRecordId = String(entry.detail?.itemId || "");
+  if (currentRecordId) focusedRecordId = currentRecordId;
   if (gameMode && engine && currentRecordId) {
     const viewed = engine.viewArchiveRecord(currentRecordId);
     if (viewed.accepted && !viewed.result?.alreadyViewed) {
@@ -1430,9 +1473,7 @@ if (gameActionBank) {
         return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      // Physical round-button activation uses the original machine's shared
-      // tactile cue. Any accepted operation-specific cue remains in performHotspot()
-      // and is deliberately distinct (and only emitted after engine acceptance).
+      // Every round button uses one stable verb in every scene.
       if (window.JIHANKI_AUDIO) {
         window.JIHANKI_AUDIO.start();
         window.JIHANKI_AUDIO.sfx("button");
@@ -1441,11 +1482,9 @@ if (gameActionBank) {
         Number(
           String(button.dataset.gameControl || "").replace("button_", ""),
         ) - 1;
-      const action =
-        GAME_ACTIONS_BY_SCENE[snapshot().machineDisplay.sceneId]?.[index];
-      if (!action || action.disabled) return;
-      if (action.panel) renderGame(action.panel);
-      else if (action.hotspot) performHotspot(action.hotspot);
+      const action = CABINET_GAME_ACTIONS[index];
+      if (!action) return;
+      performCabinetAction(action.id, button);
     },
     true,
   );
@@ -1526,7 +1565,7 @@ if (screen) {
         event.stopImmediatePropagation();
         notebookReturnMarkup = screen.innerHTML;
         notebookReturnPanel = currentPanel;
-        renderGame("notebook");
+        openGamePanel("notebook");
         return;
       }
       if (panel) {
@@ -1534,13 +1573,13 @@ if (screen) {
         event.stopImmediatePropagation();
         notebookReturnMarkup = null;
         notebookReturnPanel = null;
-        renderGame(panel.dataset.gamePanel);
+        openGamePanel(panel.dataset.gamePanel);
         return;
       }
       if (gameBack) {
         event.preventDefault();
         event.stopImmediatePropagation();
-        restoreGameDisplay("BACK TO THE MACHINE DISPLAY.");
+        returnGamePanel();
         return;
       }
       if (notebookBack) {
@@ -1549,6 +1588,7 @@ if (screen) {
         if (notebookReturnMarkup) {
           const markup = notebookReturnMarkup;
           const returnPanel = notebookReturnPanel;
+          if (panelHistory.length) panelHistory.pop();
           notebookReturnMarkup = null;
           notebookReturnPanel = null;
           screen.innerHTML = markup;
@@ -1559,7 +1599,7 @@ if (screen) {
             window.JIHANKI_AUDIO.setState(
               gameViewDisplayed ? audioProfileForScene() : "browsing",
             );
-        } else restoreGameDisplay("BACK TO THE MACHINE DISPLAY.");
+        } else returnGamePanel();
         return;
       }
       const exportButton = event.target.closest("[data-game-export]");
@@ -1695,6 +1735,8 @@ function exitGameModeFromHost(source) {
   gameViewDisplayed = false;
   currentRecordId = null;
   currentPanel = null;
+  panelHistory = [];
+  focusedHotspotId = null;
   notebookReturnMarkup = null;
   notebookReturnPanel = null;
   if (window.JIHANKI_AUDIO) {
@@ -1740,7 +1782,7 @@ if (pickupButton) {
         event.preventDefault();
         event.stopImmediatePropagation();
         if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.sfx("button");
-        renderGame("pocket");
+        openGamePanel("pocket");
         return;
       }
       if (sceneId !== "cabinet-forecourt") return;
