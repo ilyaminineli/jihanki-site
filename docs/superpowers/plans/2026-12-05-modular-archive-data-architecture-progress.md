@@ -26,7 +26,7 @@ Plan: docs/superpowers/plans/2026-12-05-modular-archive-data-architecture.md
 - The production-data test now verifies all 29 manifest entries, body IDs, sidecar associations, public search membership and event-index membership without reading the former aggregate file.
 - Synthetic schemaVersion 1 fixtures remain to test the reusable migration utility; they do not rely on a repository copy of the legacy file.
 - The redundant migration-time production snapshot comparison has been removed.
-- Legacy monolith deletion and root/documentation cleanup are committed separately from extraction; final post-deletion exact-head CI and Chromium verification remain mandatory.
+- The legacy aggregate file is removed in this dedicated post-validation commit. The manifest, per-document bodies, generated indexes and editorial sidecars are now the sole source of truth. Final post-deletion exact-head CI and Chromium verification remain mandatory.
 
 ## Architecture decisions
 

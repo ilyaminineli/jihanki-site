@@ -40,11 +40,11 @@
 - Consumes: the existing JIHANKI_DOCUMENTS_READY and render interface.
 - Produces: a runnable contract test for index-first boot, load-on-demand, cached repeat loads, editorial exclusion and internal visibility.
 
-- [ ] Add a VM-backed integration test using the real local JSON files and a fetch adapter that records requested paths.
-- [ ] Assert boot fetches only data/documents/index.json and data/documents/search-index.json.
-- [ ] Assert a public load fetches only that document's manifest path and a second load does not fetch again.
-- [ ] Assert editorial citations remain in a sidecar but are absent from visitor renderer/search; internal documents cannot be loaded.
-- [ ] Add the test as a mandatory CI step.
+- [x] Add a VM-backed integration test using the real local JSON files and a fetch adapter that records requested paths.
+- [x] Assert boot fetches only data/documents/index.json and data/documents/search-index.json.
+- [x] Assert a public load fetches only that document's manifest path and a second load does not fetch again.
+- [x] Assert editorial citations remain in a sidecar but are absent from visitor renderer/search; internal documents cannot be loaded.
+- [x] Add the test as a mandatory CI step.
 - [x] Commit the test-only change and observe the expected RED result against the pre-migration reader.
 
 ### Task 2: Add deterministic migration and generated-index tests
@@ -64,12 +64,12 @@
 - Consumes: legacy schemaVersion 1 payload from a caller-supplied source file; stable document IDs and exact document objects.
 - Produces: schemaVersion 2 manifest, event projection, per-document bodies, editorial sidecars and a compact search index.
 
-- [ ] Create `tests/document-migration.test.mjs` and test path mapping for daily date precision, multi-day/month-level accounts, functional document types and internal records; run to observe the expected missing-script failure.
-- [ ] Test duplicate IDs/path collisions and unsupported date/path inputs fail without overwriting existing files.
-- [ ] Implement `node scripts/migrate-legacy-documents.mjs --source <legacy.json> --output-root <data-directory>` only after the migration test is observed failing; it relocates only approved editorial fields and writes outputs deterministically.
-- [ ] Implement index generation from modular bodies and a --check mode that reports stale indexes.
+- [x] Create `tests/document-migration.test.mjs` and test path mapping for daily date precision, multi-day/month-level accounts, functional document types and internal records; run to observe the expected missing-script failure.
+- [x] Test duplicate IDs/path collisions and unsupported date/path inputs fail without overwriting existing files.
+- [x] Implement `node scripts/migrate-legacy-documents.mjs --source <legacy.json> --output-root <data-directory>` only after the migration test is observed failing; it relocates only approved editorial fields and writes outputs deterministically.
+- [x] Implement index generation from modular bodies and a --check mode that reports stale indexes.
 - [x] Run the migration against all 29 source documents and compare visitor-facing fields and sidecar values before retirement of the legacy source.
-- [ ] Compare original and extracted public objects after removing only the explicitly moved editorial keys; expected: deep equality.
+- [x] Compare original and extracted public objects after removing only the explicitly moved editorial keys; expected: deep equality.
 
 ### Task 3: Switch the document runtime to lazy loading
 
@@ -83,12 +83,12 @@
 - Produces: JIHANKI_DOCUMENTS.load(id), get(id), render(id), searchText(id), ids(), entries() and isLoaded(id).
 - load(id) returns Promise<Document|null>; get/render/searchText remain synchronous.
 
-- [ ] Implement the runtime changes only after the Task 1 test is observed failing.
-- [ ] Resolve JIHANKI_DOCUMENTS_READY after the manifest and compact search index load.
-- [ ] Deduplicate in-flight loads and cache successful public documents.
-- [ ] Refuse visitor loads for internal documents and do not expose sidecar data through searchText/render.
-- [ ] Update machine.js so it awaits load(item.documentId) before the existing synchronous render call.
-- [ ] Run the modular reader test and the complete legacy regression suite.
+- [x] Implement the runtime changes only after the Task 1 test is observed failing.
+- [x] Resolve JIHANKI_DOCUMENTS_READY after the manifest and compact search index load.
+- [x] Deduplicate in-flight loads and cache successful public documents.
+- [x] Refuse visitor loads for internal documents and do not expose sidecar data through searchText/render.
+- [x] Update machine.js so it awaits load(item.documentId) before the existing synchronous render call.
+- [x] Run the modular reader test and the complete legacy regression suite.
 
 ### Task 4: Integrate archive validation, data documentation and offline caching
 
@@ -105,12 +105,12 @@
 - Consumes: manifest/body/editorial/event indexes from Task 2 and runtime API from Task 3.
 - Produces: exact ID/path/sidecar integrity checks and offline precaching of indexes only.
 
-- [ ] Keep the current content-level validations by reading each modular body and its sidecar in the validator; do not make the browser load editorial data.
-- [ ] Validate event index pointers, body IDs, sidecar identity, documentId mappings, recordIds, content blocks and local media paths.
-- [ ] Add a CI check for scripts/build-document-index.mjs --check.
-- [ ] Change the service-worker core list to include the small document and event indexes, not document bodies.
-- [ ] Regenerate sw-shell.js and verify --check; this also resolves the pre-existing shell drift at baseline.
-- [ ] Update data documentation and the M10 registry/board status without claiming completion before exact-head CI.
+- [x] Keep the current content-level validations by reading each modular body and its sidecar in the validator; do not make the browser load editorial data.
+- [x] Validate event index pointers, body IDs, sidecar identity, documentId mappings, recordIds, content blocks and local media paths.
+- [x] Add a CI check for scripts/build-document-index.mjs --check.
+- [x] Change the service-worker core list to include the small document and event indexes, not document bodies.
+- [x] Regenerate sw-shell.js and verify --check; this also resolves the pre-existing shell drift at baseline.
+- [x] Update data documentation and the M10 registry/board status without claiming completion before exact-head CI.
 
 ### Task 5: Remove the monolith after exact-head verification
 
