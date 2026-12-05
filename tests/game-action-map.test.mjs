@@ -145,3 +145,14 @@ test("unknown or contextually unavailable actions fail closed", () => {
     "unavailable",
   );
 });
+
+
+test("Context tools expose current relay and pipe-cycle state without leaving the panel", () => {
+  const state = context({ sceneId: "machine-interior", snapshot: {
+    inventory: [{ id: "obj-carbon-slip" }],
+    flags: { "cooling-relay-on": true, "three-pulse-cycle-selected": true },
+  }});
+  const tools = resolveCabinetGameAction("context", state).tools;
+  assert.match(tools.find((tool) => tool.target === "cooling-switch").reason, /VIBRATING/);
+  assert.match(tools.find((tool) => tool.target === "pulse-cycle-selector").reason, /THREE \/ REST/);
+});

@@ -188,6 +188,8 @@ function contextTools(context) {
   const inventory = context.snapshot?.inventory || [];
   const hasSlip = inventory.some((item) => item.id === "obj-carbon-slip");
   const seated = Boolean(context.snapshot?.flags?.["carbon-slip-seated"]);
+  const relayOn = Boolean(context.snapshot?.flags?.["cooling-relay-on"]);
+  const threePulse = Boolean(context.snapshot?.flags?.["three-pulse-cycle-selected"]);
   return [
     {
       target: "slip-slot",
@@ -205,12 +207,18 @@ function contextTools(context) {
       label: "OPERATE THE COOLING RELAY",
       accessibleName: "Toggle the cooling relay",
       disabled: false,
+      reason: relayOn
+        ? "CURRENT STATE / VIBRATING"
+        : "CURRENT STATE / IDLE",
     },
     {
       target: "pulse-cycle-selector",
       label: "SELECT THE PIPE CYCLE",
       accessibleName: "Toggle the return-pipe cycle",
       disabled: false,
+      reason: threePulse
+        ? "CURRENT CYCLE / THREE / REST"
+        : "CURRENT CYCLE / STEADY",
     },
   ];
 }
