@@ -12,7 +12,7 @@ The project began during the July 2026 stay of Eli Minin Eli and Takismana at SA
 
 The eight physical selectors open photographs, video, music, sound, UTAU, documents, notes and performances. Other parts of the cabinet provide the Memory Map, Chronology, Search, record relationships, Collection, receipts, Sound Lab, Archive Listening, Memory Traces and Maintenance.
 
-**JIHANKI itself is the game.** The original cabinet remains on screen while the CRT shows archive records, machine interiors, clues, investigations and service views. Visitors explore within that cabinet; they do not enter a separate game page. `game.html` is a historical standalone prototype, not the player-facing entry point. See [the Machine Integration Contract](./docs/project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md) and [Development Milestones](./docs/project/DEVELOPMENT_MILESTONES.md).
+**JIHANKI itself is the game.** The original cabinet remains on screen while the CRT shows archive records, machine interiors, clues, investigations and service views. Visitors explore within that cabinet.
 
 Saved works, shelves, receipts and visitor history stay in the browser. Sound Lab is for working with field textures and effects. Event recordings keep their dates and context; Archive Listening lists composed musical works.
 
