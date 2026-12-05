@@ -1,6 +1,9 @@
 # JIHANKI — Archive-Driven Gameplay Execution Plan
 
-**Status snapshot:** 3 December 2026  
+> **Planning supersession — 5 December 2026:** This plan is retained as the implementation reference for the current Three Marks / Return Channel and Memory Weave / Uno-Misaki baseline, including their source caveats and test expectations. It is no longer the forward development sequence. The new forward direction is [Living Archive Research](./design/research/2026-12-05-JIHANKI-LIVING-ARCHIVE-REINVENTION-RESEARCH.md), [Living Archive Specification](./superpowers/specs/2026-12-05-jihanki-living-archive-design.md) and [M11–M17 Plan](./superpowers/plans/2026-12-05-jihanki-living-archive-plan.md). Use the new plan for future task registration. Do not infer current branch HEAD or current CI status from this historical snapshot.
+
+
+**Status:** Historical execution snapshot, reconciled with the existing Three Marks / Memory Weave baseline; forward roadmap superseded 5 December 2026  
 **Locked working branch:** game-design  
 **Snapshot HEAD:** 3bf9d7203d68b009e094d5cab5f69e799808533d  
 **Application:** the existing JIHANKI application in index.html only  
@@ -164,7 +167,7 @@ A free-form hypothesis system, user-created graph edges, another archive investi
 - The eight archive selectors retain VIDEO, PHOTO, UTAU, DOCS, MUSIC, SOUND, NOTES and PERF. The round game-action bank remains separate.
 - COIN, HOME, and MEMORY / PICK UP retain their existing machine ownership and behaviour. HOME exits to normal JIHANKI home without deleting game progress; BACK TO TRACE is the in-context game return.
 - The existing #artifact machine window is the approved expanded reading/interaction surface. Do not create another modal or a second page.
-- Canonical records remain in data/archive.js and source documents remain in data/documents.json. Game-world content references stable canonical IDs; it does not clone source records.
+- Canonical records remain in data/archive.js and source documents remain in the modular data/documents/ and data/events/ bodies located by data/documents/index.json. Game-world content references stable canonical IDs; it does not clone source records.
 - Confirmed connection IDs and game Notebook entries are game-save data, not archive record mutations.
 - Read docs/implementation/owner-correction-briefs/README.md and every relevant owner brief before each task. JH-UI-001 remains the governing machine/CRT/control acceptance reference; do not mark an item solved from documentation or CI alone.
 - Treat Figma as a concept reference. Never copy its cabinet coordinates, CRT partitions, mock slots, colours, ticket artwork, or proposed Refund/Archive/lever/service-lock controls.

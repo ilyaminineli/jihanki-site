@@ -29,7 +29,7 @@ Before accepting work, each agent must read:
 - `docs/project/MACHINE_WORLD_MODEL.md`;
 - `docs/project/DEVELOPMENT_MILESTONES.md`;
 - `docs/project/EXPERIENCE_TERMINOLOGY.md`;
-- `docs/ARCHIVE_DRIVEN_GAMEPLAY_VISION.md` and `docs/ARCHIVE_DRIVEN_GAMEPLAY_EXECUTION_PLAN.md`;
+- `docs/ARCHIVE_DRIVEN_GAMEPLAY_VISION.md` and `docs/ARCHIVE_DRIVEN_GAMEPLAY_EXECUTION_PLAN.md` (historical investigation/reference material; the new M11–M17 plan governs forward work);\n- `docs/design/research/2026-12-05-JIHANKI-LIVING-ARCHIVE-REINVENTION-RESEARCH.md`;\n- `docs/superpowers/specs/2026-12-05-jihanki-living-archive-design.md`;\n- `docs/superpowers/plans/2026-12-05-jihanki-living-archive-plan.md`;\n- `docs/authoring/README.md` and the relevant authoring guide/template;
 - `docs/design/JIHANKI_GAMEPLAY_DIRECTION.md` and `docs/FIGMA_GAMEPLAY_CONCEPT_NOTES.md`;
 - `docs/implementation/owner-correction-briefs/README.md` and every owner-correction brief relevant to the assigned scope;
 - its specific task brief and relevant current code.
@@ -331,3 +331,17 @@ If two documents or agents disagree:
 ## 9. Completion standard
 
 A delegated task is not complete because code was written. It is complete when the agreed behaviour is demonstrated, the relevant tests pass, provenance and accessibility requirements are met, the handoff is reproducible and the lead has accepted the work.
+
+
+## Living Archive direction and authoring boundary
+
+For new design or implementation tasks, use the Living Archive research, specification and M11–M17 plan as the strategic direction. The existing machine integration contract, current owner-approved control decisions and owner-correction briefs remain binding until a milestone explicitly changes them with evidence and owner approval.
+
+Content contributors must distinguish three responsibilities:
+- **Canonical source:** archive catalogue records, modular document/event bodies and media provenance.
+- **Editorial validation:** source provenance, citations and maintenance-sidecar values.
+- **Experience definition:** optional future affordance or space profiles that reference canonical IDs without duplicating their content.
+
+Do not create or assume an active `data/experience/` runtime path before M13 establishes the schema, finite handler registry, validator and production reader. Keep one relationship graph. Never invent archive facts or use JSON to store executable code or runtime LLM prompts. When in doubt, propose the profile in a task brief and link the exact canonical entities and relationship evidence.
+
+The older Archive-Driven Gameplay Execution Plan remains useful for its current scenario evidence and constraints, but the new Living Archive Reinvention Plan is the forward task sequence.

@@ -1495,3 +1495,14 @@ If that small experience feels like entering a coherent world—and not browsing
 ## Owner-correction briefs — current owner decisions
 
 Before planning or executing a new task that affects this subject, read the [Owner-Correction Briefs index](../implementation/owner-correction-briefs/README.md) and every relevant brief. These documents record explicit corrections from the project owner's review of the integrated application, including bugs, inaccurate UI/design, interaction problems and implementation requirements. A relevant brief supersedes conflicting older guidance in this document. Link its brief/item IDs in the new task and handoff. Do not mark a correction SOLVED until the actual required change is implemented and verified at an exact commit SHA; UI corrections also require relevant browser/device evidence. The original brief's resolution ledger is the source of truth.
+
+
+## Living Archive Reinvention — 5 December 2026
+
+The new strategic phase develops the same central premise—**the vending machine is the world**—through an explicitly systemic archive experience. Archive records, places, dates, documents, relationships, sound, machine components and visitor-local memory should operate as one coherent environment, not as a separate game layer. The visitor should be able to act on an entity because of its context and affordances, not because they have entered a mini-game with a new instruction set.
+
+This direction does not require a full first-person 3D immersive sim. It borrows the design principles of coherent rules, meaningful affordances, interacting systems and multiple understandable ways to proceed. It prioritises human curiosity and source material over quest count, generated machine personality, random anomalies or completion metrics.
+
+The governing documents are the [Living Archive Research](../design/research/2026-12-05-JIHANKI-LIVING-ARCHIVE-REINVENTION-RESEARCH.md), [Living Archive System Specification](../superpowers/specs/2026-12-05-jihanki-living-archive-design.md) and [M11–M17 Implementation Plan](../superpowers/plans/2026-12-05-jihanki-living-archive-plan.md). They refine this bible's direction; they do not authorise changing existing cabinet geometry, deleting mechanics, mutating archive facts or migrating saves without their milestone gates and owner review.
+
+M10 modular documents remain the current authoring precedent. Future mechanics should reference stable canonical IDs through optional profiles, with one typed relationship graph and a finite deterministic handler registry. The proposed profile format is not yet a runtime contract.

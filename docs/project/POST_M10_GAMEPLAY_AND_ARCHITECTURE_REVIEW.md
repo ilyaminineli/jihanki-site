@@ -6,6 +6,8 @@
 **Scope:** Existing integrated JIHANKI art-game, gameplay runtime, cabinet controls, authoring data, front-end module ownership and future mechanics  
 **Implementation status:** No runtime, gameplay, UI or archive changes are authorised by this document. M11–M16 are proposals for a later review.
 
+**Strategic supersession — 5 December 2026:** This document remains the source-level technical audit for the dual-runtime risk, schema duplication, control mapping and stateful coordinators. Its proposed M11–M16 sequence is superseded by the Living Archive direction and M11–M17 roadmap in [Development Milestones](./DEVELOPMENT_MILESTONES.md), [the new design specification](../superpowers/specs/2026-12-05-jihanki-living-archive-design.md) and [the new implementation plan](../superpowers/plans/2026-12-05-jihanki-living-archive-plan.md). The dual-runtime consolidation finding is retained and carried into M11. Do not treat the previous milestone order as current.
+
 > This document consolidates the follow-up review suggestions. It supplements, and does not silently replace, the owner-approved gameplay direction, machine integration contract, machine-world model or existing front-end ownership map. Any conflict must be resolved against the latest explicit owner decision before implementation.
 
 ## 1. Executive recommendation

@@ -51,3 +51,19 @@ The eight physical selectors and their aliases are defined in `js/categories.js`
 Japan travel photographs use calendar folders under `media/photo/photos_from_japan/`: `July/<day>/` and `August/<day>/`. Filenames retain their capture-date naming (`d.M.yy.HH.mm` with an optional collision suffix); folders describe the calendar date and do not replace the filename. Do not infer an exact capture day from a broad year-only catalogue date.
 
 `data/media-manifest.json` records every file under `media/` with its byte size and Git blob SHA. After changing media files, regenerate it with `node scripts/build-media-manifest.mjs`; use `node scripts/build-media-manifest.mjs --check` to verify it.
+
+
+## Future experience authoring (planned, not yet implemented)
+
+The long-term direction is to attach optional contextual affordances to canonical archive entities without copying the source record into a game file. This is planned for M13 and is not an active data contract yet.
+
+The proposed model is:
+
+- Canonical archive record remains in `data/archive.js` until the M12 catalogue migration is designed, tested and accepted.
+- Existing long-form bodies remain in `data/documents/` and `data/events/` through the M10 manifest/index model.
+- Typed relationships remain in `data/relationships/`; there must be one authoritative graph.
+- A future experience profile may reference an entity ID and declare optional visitor actions, finite handler IDs, availability, feedback, state effects and persistence scope.
+- A future space definition may compose canonical entity IDs without duplicating their content.
+- Runtime behavior remains deterministic JavaScript. JSON describes data and finite operations; it does not embed executable code, generated factual claims or arbitrary LLM prompts.
+
+Do not create production files under a proposed `data/experience/` directory until M13 provides a versioned schema, validator, handler registry, runtime reader, migration plan and a tested pilot. For current editing tasks, use [docs/authoring/README.md](../docs/authoring/README.md) and [docs/authoring/EDITING_ARCHIVE_ENTITIES.md](../docs/authoring/EDITING_ARCHIVE_ENTITIES.md).

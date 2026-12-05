@@ -479,62 +479,154 @@ M10 is a data-architecture milestone, not a content rewrite or a gameplay redesi
 
 ---
 
-## Post-M10 proposal — Gameplay and architecture consolidation
+## M11–M17 — Living Archive Reinvention
 
-**Status:** Deferred proposal captured 5 December 2026; not started and not owner-approved for implementation.  
-**Review:** [Post-M10 Gameplay and Architecture Review](./POST_M10_GAMEPLAY_AND_ARCHITECTURE_REVIEW.md)
+**Status:** Owner-directed strategic direction; planning and documentation accepted, runtime work not yet authorised by this roadmap alone.  
+**North star:** [Living Archive and Systemic Experience Research](../design/research/2026-12-05-JIHANKI-LIVING-ARCHIVE-REINVENTION-RESEARCH.md)  
+**Binding design specification:** [Living Archive Experience and System Architecture](../superpowers/specs/2026-12-05-jihanki-living-archive-design.md)  
+**Execution plan:** [Living Archive Reinvention Implementation Plan](../superpowers/plans/2026-12-05-jihanki-living-archive-plan.md)
 
-The next development tranche should make the existing game easier to operate, extend and maintain before adding more rooms or investigations. The review identified a dual-runtime risk, a mismatch between the documented stable control grammar and the current scene-specific action mapping, duplicated game schema/condition definitions, and two large stateful coordinators that should be extracted incrementally.
+The post-M10 technical review remains valuable as a source-level audit. Its findings about the dual runtime, schema duplication, control mapping and large stateful coordinators are carried forward. Its proposed M11–M16 ordering is superseded by the sequence below because the project now needs to establish the human-facing experience and authoring model alongside runtime consolidation.
 
-### M11 — Unified Gameplay Runtime
+The goal is not a larger game layer. It is one **living archive-machine** in which canonical archive entities, relationships, places, dates, machine functions and visitor-local memory coexist. The visitor discovers affordances in context and creates their own route through the archive. The immersive-sim influence is a design philosophy—coherent rules, understandable affordances and interacting systems—not a commitment to a first-person 3D simulation.
 
-**Status:** Proposed / not started.
+The existing cabinet, archive selectors, CRT, shared artifact window, archive viewer, map, chronology, Search, typed relationship graph, Collection, receipts, Sound Lab, Archive Listening and Maintenance remain the shared environment and subsystem owners. No duplicate map, archive graph, media viewer, collection, audio engine or parallel navigation should be introduced.
 
-Converge the classic-script engine and the parallel ES-module core/app into one authoritative runtime used by the cabinet, validation and tests. Reconcile state contracts, condition vocabulary, save keys and migration behaviour. Move useful coverage from the retired standalone-app test path into real-cabinet integration tests before removing any old runtime or test harness.
+### M11 — Experience rebaseline and runtime truth
 
-**Acceptance:** The production cabinet, validator and gameplay tests use the same domain rules; Three Marks and Memory Weave retain their behaviour; old saves are migrated or preserved safely; archive state, Collection, receipts and machine transactions remain isolated; the standalone runtime is retired only after equivalent coverage exists.
+**Purpose:** Establish what visitors actually experience and ensure the tested gameplay rules are the production rules.
 
-### M12 — Stable Control Grammar
+**Work**
+- Map the real visitor paths through home, eight archive selectors, Memory Map, Chronology, Search, record viewer, relationships, audio/listening, Collection, receipts, Maintenance and existing game scenes.
+- Identify mode boundaries, context loss, duplicate controls, hard-to-discover actions and unexplained responses using both source evidence and human observation.
+- Run an uncoached human baseline using the existing playtest protocol as a starting point. Expand it beyond puzzle completion to cover browsing, transitions, affordances, return paths and the perceived connection between the archive and machine.
+- Re-audit the classic runtime used by the live cabinet and the parallel ES-module path. Reconcile state, condition/action contracts, persistence keys and save migrations before declaring one authoritative runtime.
+- Preserve the current public machine APIs and existing saves through adapters until production-path tests cover equivalent behaviour.
 
-**Status:** Proposed / not started.
+**Acceptance**
+- The visitor journey and principal friction points are mapped against the live branch.
+- Human baseline observations are recorded separately from AI walkthroughs and automated tests.
+- The production cabinet, validator and tests use one authoritative runtime, or a documented compatibility migration is approved and tested.
+- HOME, BACK TO TRACE, archive-view return context, Collection, receipts, transactions and game state retain their separate responsibilities.
+- No existing mechanic is silently removed.
 
-Apply the approved stable eight-button grammar consistently across scenes: INSPECT, TRACE, LISTEN, OPERATE, COMPARE, STATUS, POCKET and NOTEBOOK. Scene context changes the target and contextual hint, not the basic meaning of a physical position. Do not force eight actions into every scene.
+### M12 — Modular catalogue and authoring foundation
 
-**Acceptance:** Button positions retain stable meanings; unavailable actions are clearly unavailable; Pocket and Notebook remain reachable; archive selectors, COIN, HOME and MEMORY / PICK UP retain their existing ownership and behaviour; mobile hit areas and accessible names are verified on target devices.
+**Purpose:** Make canonical archive entities easier to locate, edit, validate and reference.
 
-### M13 — Declarative Mechanics
+**Work**
+- Inventory stable IDs and canonical owners for archive records, documents, events, places, projects, works, relationships and existing machine/game entities.
+- Generate a content registry/dependency report from existing canonical sources. It should report entity ID, type, path, references and visibility; it must not become a second manually maintained feature registry.
+- Design and test a migration of the large catalogue in data/archive.js into independently editable record files and a compact manifest. M10's modular documents/events work is the precedent, not a reason to change formats without tests.
+- Preserve every record ID, media path, date precision, category, documentId, relationship pointer and metadata value. Do not merge possible duplicates or rewrite facts automatically.
+- Maintain a backwards-compatible archive API while callers migrate incrementally.
+- Add focused CLI commands for listing, inspecting, referencing and validating entities. Generated indexes must have deterministic build and check modes.
 
-**Status:** Proposed / not started.
+**Acceptance**
+- Each canonical entity has one authoritative source and a stable ID.
+- The modular catalogue produces equivalent site behaviour through one compatibility API.
+- Search, map, chronology, category browsing, record opening, media loading and relationship queries remain equivalent.
+- Validators find duplicate IDs, missing references, stale generated indexes and unused/orphaned content without rewriting it.
+- A human contributor can locate and edit a single record without searching a monolithic file.
 
-Extend the existing validated action/condition model only as needed. Consider all/any/not condition groups, named mechanism states, and explicit state effects so a new investigation can express alternative evidence routes and reversible operations without adding puzzle-specific engine branches.
+### M13 — Entity affordances and shared interaction runtime
 
-**Acceptance:** Existing array conditions remain compatible or have a tested migration; structural and referential validation is generic; Three Marks can be expressed through the reusable model without losing its causal design; incorrect states give useful feedback and can be reversed; no arbitrary scripting language or visual quest editor is introduced.
+**Purpose:** Let mechanics attach to existing entities as optional, context-specific affordances.
 
-### M14 — Cabinet Host Modularisation
+**Work**
+- Prove the model on a small cluster of verified records before broad migration.
+- Store optional interaction profiles separately from canonical source records. Profiles reference stable entity IDs and describe a human-readable action, target, finite handler, availability, feedback, effects and persistence scope.
+- Use a finite handler registry for operations such as inspect, follow, compare, listen, locate, preserve and operate. The exact list is selected by the pilot, not assumed universal.
+- Reuse the existing archive viewer, relationship graph, map, chronology, audio, Sound Lab, Collection and receipts through explicit adapters.
+- Reject unknown handlers, broken references and unsupported state changes during validation.
+- Keep content data declarative; no executable JavaScript, runtime LLM prompts or unrestricted expression language in JSON.
 
-**Status:** Proposed / not started.
+**Acceptance**
+- A canonical entity remains directly accessible and can expose an optional contextual action without being duplicated.
+- Different entity types expose only actions with meaningful targets.
+- Multiple authored interactions reuse the same finite handlers.
+- Unavailable actions explain why and provide a safe return path.
+- An ordinary link remains preferable where a mechanic adds no useful agency or understanding.
 
-Split js/game/cabinet-host.mjs by responsibility—stable controls, CRT rendering, machine panels, archive handoff and save UI—while keeping the host as a thin coordinator. Continue the staged js/machine.js extraction in the existing Front-End Ownership Map: shared artifact-window lifecycle, archive presentation/navigation, transaction/dispense boundary, maintenance orchestration, then a thin compatibility facade.
+### M14 — Coherent machine and environmental systems
 
-**Acceptance:** Each behaviour has one state owner and an explicit interface; public machine APIs remain compatible during migration; focus, audio, modal and return-context behaviour is preserved; each extraction is independently tested and shipped in a small commit.
+**Purpose:** Make the cabinet feel responsive through consistent, authored and understandable system state.
 
-### M15 — Archive Investigation Toolkit
+**Work**
+- Audit current personality, anomalies, Quiet Signals, memory traces, field impressions, inventory, receipts, maintenance, soundscape, temporal and geography modules before refactoring or deleting anything.
+- For each system, document purpose, call sites, triggers, state owner, visibility, persistence/reset, accessibility, dependencies and actual visitor value.
+- Prefer deterministic responses grounded in a visitor action, archive relationship, documented place/date, local visit history or declared machine state.
+- Reuse one shared audio owner and mute setting. Sound remains optional and foreground media retains priority.
+- Demote, disable by default or remove opaque/random behaviour only after confirming it has no required callers, save-state dependency or owner-approved artistic purpose.
+- Preserve quiet and inactive states; not every action needs an animation, sound or notification.
 
-**Status:** Proposed / not started.
+**Acceptance**
+- Every responsive effect has an explicit trigger, state owner, frequency/cooldown, persistence and reset behaviour.
+- Visitors can understand the relationship between an action and its response.
+- The system does not imply fake live activity, global stock changes or generated factual knowledge.
+- Audio, mute, foreground playback, keyboard, reduced motion and non-audio alternatives remain coherent.
 
-Make authored archive investigations easier to compose from canonical archive record IDs and typed relationship IDs. Reuse the existing relationship graph and archive viewer rather than create a parallel graph. Support evidence comparison, qualified discoveries, source-linked Notebook entries, clearly attributed personal hypotheses and return/recurrence patterns where the source material justifies them.
+### M15 — Integrated systemic archive prototype
 
-**Acceptance:** A new small investigation can be authored mostly through validated data; documentary, interpretive, fictional and visitor-authored material remain distinct; caveats and provenance are visible; no source records are copied or silently modified; a simple archive link remains preferable whenever a mechanic adds no meaningful value.
+**Purpose:** Prove the new experience through one real archive cluster, not a new detached quest layer.
 
-### M16 — Player Experience Acceptance
+**Work**
+- Select a pilot using verified canonical material with meaningful relationships across several media or document types.
+- Validate every connection, source limit, date, place and truth layer before designing interactions.
+- Start from ordinary JIHANKI navigation and provide multiple supported ways to continue, such as map, chronology, typed relationship, comparison or listening.
+- Let an individual record encounter be worthwhile without requiring investigation completion.
+- Rework Memory Weave to preserve its evidence and source caveats while reducing checklist-style progress gates.
+- Re-evaluate Three Marks as optional authored fiction. Keep it only if unfamiliar visitors understand the causal relationship between slip, relay, signal and machine response without coaching; otherwise plan a reviewed retirement/save migration.
+- Do not add more rooms, another archive cluster or new collectible types as substitutes for testing the integrated loop.
 
-**Status:** Proposed / not started.
+**Acceptance**
+- The prototype runs entirely inside the existing cabinet and uses canonical entity IDs.
+- Visitors can reach meaningful outcomes through more than one supported route.
+- Archive, map, chronology, media and machine responses feel like parts of one world.
+- Quiet browsing/listening remains a valid complete visit.
+- Documentary material, recollection, interpretation, uncertainty, fiction and visitor-authored notes remain distinct.
 
-Validate the integrated experience with unfamiliar visitors and target devices. Treat desktop/mobile Chromium automation as one evidence source, not as a substitute for physical-device ergonomics, actual assistive-technology use, audible-output checks or uncoached player comprehension.
+### M16 — Contributor authoring workflow and workbench evaluation
 
-**Acceptance:** A first-time visitor can enter, inspect, connect, leave, return and resume without coaching; the CRT and machine window have clear complementary roles; wrong states are understandable and reversible; keyboard, touch, screen reader, reduced motion, muted audio, save recovery and archive/transaction isolation are checked on one exact candidate commit.
+**Purpose:** Make the growing archive and interaction system practical to maintain for humans and LLM-assisted contributors.
 
-**Recommended order:** M11 → M12 → M13 → M14 → M15 → M16. Do not start new content expansion until M11–M13 have made the runtime and mechanic model coherent, and the existing investigations have passed uncoached evaluation.
+**Work**
+- Stabilise the registry, schemas, templates, validators and CLI before considering a graphical editor.
+- Provide commands to list, inspect, create from template, validate, find references, inspect dependencies and preview an entity/profile in the existing cabinet.
+- Generate derived indexes and registries; do not hand-edit build outputs.
+- Report affected IDs, dependencies, truth-layer and persistence implications before applying a change.
+- Evaluate a local-only editing workbench only if repeated human authoring tasks show that CLI/file editing is insufficient.
+- Keep source files in Git as the canonical content. Do not add a hosted CMS, backend, account system or cloud save without a separate architecture decision.
+
+**Acceptance**
+- A contributor can locate, edit, validate and preview one entity and its optional experience profile using a documented workflow.
+- The authoring tools distinguish canonical facts, editorial sidecars and visitor-facing experience metadata.
+- A change report identifies linked entities and affected subsystems.
+- The edit is reviewable as a normal Git diff and safe for static-site deployment.
+
+### M17 — Human acceptance and careful expansion
+
+**Purpose:** Establish that the new direction is more understandable and interesting to real visitors before scaling content or mechanics.
+
+**Work**
+- Run uncoached playtests with visitors unfamiliar with the repository, machine metaphor and game vocabulary.
+- Test mobile first, then desktop parity, keyboard-only, screen reader, muted audio and reduced-motion paths.
+- Observe exploration, not only task completion: what attracts attention, why visitors continue, what they understand, what feels artificial, what they remember and what they revisit.
+- Distinguish deliberate wandering from confusion, and accessibility friction from lack of interest.
+- Remove or redesign mechanics that visitors cannot understand, do not value or cannot connect to the actual material.
+- Expand entity profiles and systemic interactions only after the pilot is accepted.
+- Reconcile documentation, task ownership, feature registry, QA and owner-correction evidence at the exact accepted commit.
+
+**Acceptance**
+- A first-time visitor can begin and understand a useful action without a long tutorial.
+- Visitors perceive one coherent machine/archive rather than a website plus detached game.
+- Visitors can explain at least one meaningful relationship or consequence in their own words.
+- The experience is worthwhile without solving a puzzle or enabling sound.
+- Documentary integrity, local privacy, accessibility and return paths are preserved.
+- Automated, browser, physical-device, assistive-technology, human and owner evidence are reported separately.
+
+**Recommended order:** M11 → M12 → M13 → M14 → M15 → M16 → M17. M11–M12 establish truthful runtime ownership and editable content; M13–M14 establish the shared interaction systems; M15 proves them through one source-led prototype; M16 improves the authoring workflow; M17 validates whether to expand. Milestone completion requires its evidence, not merely its document.
+
 
 ## 4. Cross-cutting rules and implementation gates
 

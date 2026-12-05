@@ -17,9 +17,15 @@ This directory is organised by the purpose of each document. **Keep the document
 - [Stabilization Implementation Plan](superpowers/plans/2026-12-04-jihanki-stabilization-validation-expansion.md) — task-level execution plan for repair/verification, existing-game evaluation, evidence-led improvements and individually approved mechanics.
 
 - [M10 — Modular Archive Data Architecture](superpowers/specs/2026-12-05-modular-archive-data-architecture-design.md) — modular document/event storage, editorial sidecars, search indexing and lazy retrieval.
-- [M10 Implementation Plan](superpowers/plans/2026-12-05-modular-archive-data-architecture.md) — test-first migration sequence and acceptance gates.
+- [M10 Implementation Plan](superpowers/plans/2026-12-05-modular-archive-data-architecture.md) — completed test-first migration sequence and acceptance gates.
+- [Living Archive Experience and System Architecture](superpowers/specs/2026-12-05-jihanki-living-archive-design.md) — current strategic specification for the living archive-machine direction.
+- [Living Archive Reinvention Plan](superpowers/plans/2026-12-05-jihanki-living-archive-plan.md) — M11–M17 execution sequence; planning only until each task is approved.
 
 ## Design and research
+
+- [Living Archive and Systemic Experience Research — 5 December 2026](design/research/2026-12-05-JIHANKI-LIVING-ARCHIVE-REINVENTION-RESEARCH.md) — repository-specific design research for a coherent, systemic, human-readable archive-machine; source review, not human playtest evidence.
+- [Archive-Driven Gameplay Vision](../ARCHIVE_DRIVEN_GAMEPLAY_VISION.md) — retained archive relationship/evidence principles; its former overall game loop is refined by the Living Archive direction.
+- [Archive-Driven Gameplay Execution Plan](../ARCHIVE_DRIVEN_GAMEPLAY_EXECUTION_PLAN.md) — historical Three Marks / Memory Weave implementation snapshot, not the forward roadmap.
 
 - [AI-assisted Source-based Cognitive Walkthrough — 4 December 2026](design/research/2026-12-04-AI-COGNITIVE-WALKTHROUGH.md) — supplemental implementation/source review; candidate friction hypotheses for B1, not a human playtest.
 
@@ -40,6 +46,12 @@ This directory is organised by the purpose of each document. **Keep the document
 - [Playtest Guide](qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md) — owner and collaborator manual test protocol.
 - [Sound Design](sound/CABINET_FORECOURT_SOUND_DESIGN.md) — source provenance, cue mapping and shared-audio contract.
 - [Field-recording Provenance](sound/RECORDING_PROVENANCE.md) — owner-corrected locations, source confidence and listening notes for the archive recordings.
+
+## Authoring and content maintenance
+
+- [Authoring Guide](authoring/README.md) — current source-of-truth map, safe editing workflow and future experience-profile direction.
+- [Editing Archive Entities](authoring/EDITING_ARCHIVE_ENTITIES.md) — practical record/document/relationship editing and validation guide.
+- [Experience Profile Authoring Template](authoring/EXPERIENCE_PROFILE_TEMPLATE.md) — proposal template for M13; not an active runtime schema.
 
 ## Editorial and archive research
 

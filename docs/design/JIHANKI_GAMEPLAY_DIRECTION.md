@@ -195,3 +195,14 @@ Quest completion alone is not success. The visitor should feel that they discove
 7. Reassess further archive threads or sound-led mechanics only after these gates pass; then complete owner-correction, responsive, audio, save and archive-integrity verification.
 
 **Final design test:** could this interaction only exist in JIHANKI because it emerges from this archive, this cabinet and its specific ways of storing and returning memory?
+
+
+## Strategic direction update — Living Archive Machine (5 December 2026)
+
+This document remains the binding reference for the **current** cabinet and control implementation. Its present control mapping, archive selector ownership, HOME/BACK TO TRACE lifecycle, COIN and pickup constraints must not be silently changed by a strategy document.
+
+The longer-term visitor experience is now framed by the [Living Archive Research](../design/research/2026-12-05-JIHANKI-LIVING-ARCHIVE-REINVENTION-RESEARCH.md) and [Living Archive System Specification](../superpowers/specs/2026-12-05-jihanki-living-archive-design.md). The objective is to make actions emerge from shared archive entities and machine systems, rather than asking visitors to enter a separate game mode and learn unrelated mini-game controls.
+
+This is a strategic transition, not permission to immediately remap the eight round controls, alter cabinet geometry, remove Three Marks, rewrite Memory Weave or change the archive selectors. M11 establishes the live UX/runtime baseline; M15 prototypes a new integrated interaction; M17 gathers human acceptance. Until those gates, the existing UI/control contract and relevant owner-correction briefs remain binding.
+
+Future entity-affordance profiles are proposals only. They must reference canonical archive IDs, call a finite approved handler and preserve the source truth, existing machine subsystem ownership and visitor return context.

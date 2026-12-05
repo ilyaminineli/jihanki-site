@@ -25,7 +25,10 @@ Saved works, shelves, receipts and visitor history stay in the browser. Sound La
 | `game.html`                                                                  | Historical standalone prototype; not an approved game entry point and to be retired after reusable logic/content is integrated into the cabinet |
 | `assets/`                                                                    | Cabinet artwork, placeholder and geographic reference artwork                                                                                   |
 | `data/archive.js`                                                            | Stable visitor-facing catalogue records and media references                                                                                    |
-| `data/documents/index.json`                                                  | Canonical manifest mapping stable document IDs to individual bodies and editorial sidecars                                                      | \n  | `data/documents/` and `data/events/` | Function-organised documents and date-organised event accounts | \n  | `data/documents/search-index.json` / `data/events/index.json` | Generated visitor search terms and event/date projection | \n  | `data/editorial/documents/` | Source provenance, claims and citation sidecars used for integrity checks, not visitor rendering |
+| `data/documents/index.json` | Canonical manifest mapping stable document IDs to individual bodies and editorial sidecars |
+| `data/documents/` and `data/events/` | Function-organised documents and date-organised event accounts |
+| `data/documents/search-index.json` / `data/events/index.json` | Generated visitor search terms and event/date projection |
+| `data/editorial/documents/` | Source provenance, claims and citation sidecars used for integrity checks, not visitor rendering |
 | `data/media-manifest.json`                                                   | Exact inventory of files under `media/`                                                                                                         |
 | `data/game/`                                                                 | Structured world, scene, object and quest definitions                                                                                           |
 | `data/game-soundscape.json`                                                  | Shared-audio soundscape handoff for the first game scene                                                                                        |
@@ -34,7 +37,7 @@ Saved works, shelves, receipts and visitor history stay in the browser. Sound La
 | `js/game/`                                                                   | Modular game-state and scene logic to be integrated into the existing cabinet/CRT; not a separate player-facing application                     |
 | `css/`                                                                       | Active machine/archive styles and retained view-specific CSS extraction sources                                                                 |
 | `projects/aokigahara/`                                                       | Standalone FUJI SONIC PI / AOKIGAHARA dossier                                                                                                   |
-| `docs/`                                                                      | Art-game direction, the binding machine-integration contract, agent prompts, collaborator handoffs and implementation records                   |
+| `docs/`                                                                      | Artistic direction, living-archive research/specification, milestones, authoring guides, agent workflow and implementation records                   |
 | `scripts/`                                                                   | Media-manifest generation and integrity/interface validators                                                                                    |
 | `tests/game-core.test.mjs`                                                   | Deterministic game-state and save tests                                                                                                         |
 | `docs/implementation/archive/CABINET_FORECOURT_IMPLEMENTATION_HISTORICAL.md` | Game architecture decisions, save model and implementation notes                                                                                |
@@ -48,3 +51,8 @@ Saved works, shelves, receipts and visitor history stay in the browser. Sound La
 `data/archive.js` defines catalogue records and their stable IDs. Long-form visitor content lives in one JSON body per document under `data/documents/` or `data/events/`, located by `data/documents/index.json`. The visitor reader loads a body only when its record is opened; public search uses the compact `data/documents/search-index.json`. Source provenance, claims and citations are retained in editorial sidecars under `data/editorial/documents/` and excluded from visitor rendering and search.
 
 **Status:** Experimental and actively maintained.
+
+
+## Project documentation
+
+Start with the [documentation index](docs/README.md). The current experience direction is the [Living Archive and Systemic Experience Research](docs/design/research/2026-12-05-JIHANKI-LIVING-ARCHIVE-REINVENTION-RESEARCH.md), its [design specification](docs/superpowers/specs/2026-12-05-jihanki-living-archive-design.md), and the [M11–M17 implementation plan](docs/superpowers/plans/2026-12-05-jihanki-living-archive-plan.md). Content contributors should begin with the [authoring guide](docs/authoring/README.md).

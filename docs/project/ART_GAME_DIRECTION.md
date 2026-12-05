@@ -484,3 +484,25 @@ If these questions have no clear answer, simplify the feature or do not build it
 ## Owner-correction briefs — current owner decisions
 
 Before planning or executing a new task that affects this subject, read the [Owner-Correction Briefs index](../implementation/owner-correction-briefs/README.md) and every relevant brief. These documents record explicit corrections from the project owner's review of the integrated application, including bugs, inaccurate UI/design, interaction problems and implementation requirements. A relevant brief supersedes conflicting older guidance in this document. Link its brief/item IDs in the new task and handoff. Do not mark a correction SOLVED until the actual required change is implemented and verified at an exact commit SHA; UI corrections also require relevant browser/device evidence. The original brief's resolution ledger is the source of truth.
+
+
+## 29. Living archive-machine direction — 5 December 2026
+
+The next design phase reframes JIHANKI as a **living archive-machine**. This does not replace the existing artistic foundations: the prepared rhizome, one machine-world, multiple entry points, source-led interpretation and quiet liminality remain. It sharpens how the visitor acts within that world.
+
+The archive should not sit behind a game mode, and game mechanics should not behave like unrelated mini-games. A visitor can arrive through a selector, map pin, chronology, search result, recording, relationship, Collection item, receipt or maintenance surface. They use contextual actions on the same canonical entities and machine systems, then follow the consequences through the same cabinet.
+
+The long-term interaction grammar is:
+
+**Notice → Inspect → Follow / Compare / Listen → Operate where meaningful → Observe → Preserve or leave → Return**
+
+This is an optional grammar, not a mandatory quest. A record may be a complete encounter. An interaction is justified only when it offers a meaningful action or way of understanding beyond a simple link or caption.
+
+“Lifelike” means coherence and continuity: places recur, dates create sequence, sounds point to their sources when supported, machine systems have consistent states, and visitors can preserve and revisit their own paths. It does not mean fake live activity, random AI narration, generated facts or a simulated online world.
+
+The new research and design direction are recorded in:
+- [Living Archive Research](../design/research/2026-12-05-JIHANKI-LIVING-ARCHIVE-REINVENTION-RESEARCH.md)
+- [Living Archive System Specification](../superpowers/specs/2026-12-05-jihanki-living-archive-design.md)
+- [M11–M17 Implementation Plan](../superpowers/plans/2026-12-05-jihanki-living-archive-plan.md)
+
+These documents are the current strategic direction. They do not by themselves authorise deleting current mechanics, changing cabinet geometry, editing archive source material or migrating saves. The existing owner-correction briefs and machine integration contract remain binding.

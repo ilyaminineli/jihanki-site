@@ -2,7 +2,7 @@
 
 ## Assignment
 
-- **Task ID:**
+- **Task ID:**\n- **Milestone ID (M11–M17):**
 - **Agent role:**
 - **Accountable lead:**
 - **Priority:**
@@ -72,7 +72,7 @@ Describe one independently deliverable outcome. State why it matters to the Cabi
 
 - [ ] Observable behaviour is implemented or documented as specified.
 - [ ] No unapproved archive/media mutation.
-- [ ] Stable IDs and schemas are respected.
+- [ ] Stable IDs and schemas are respected.\n- [ ] Canonical source content is not duplicated into game/experience data.\n- [ ] Any proposed affordance references canonical entity/relationship IDs and a finite approved handler; no executable content is embedded in data.\n- [ ] Date precision, provenance, uncertainty and truth-layer boundaries are preserved.
 - [ ] Mobile and keyboard behaviour is addressed.
 - [ ] Failure, back and recovery paths are defined.
 - [ ] Relevant tests or evidence are supplied.

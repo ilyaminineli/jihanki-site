@@ -1,6 +1,9 @@
 # JIHANKI — Archive-Driven Gameplay Vision
 
-**Status:** Active gameplay direction; implemented baseline reconciled 3 December 2026  
+> **Direction update — 5 December 2026:** The archive-relationship and evidence-integrity principles below remain active. The overall visitor model is now refined by the [Living Archive Research](./design/research/2026-12-05-JIHANKI-LIVING-ARCHIVE-REINVENTION-RESEARCH.md), [Living Archive System Specification](./superpowers/specs/2026-12-05-jihanki-living-archive-design.md) and [M11–M17 Plan](./superpowers/plans/2026-12-05-jihanki-living-archive-plan.md). Use the older encounter/inspect/follow/compare/connect sequence as one possible investigation pattern, not a compulsory gameplay loop. Future interactions should arise from contextual entity affordances and shared machine/archive systems. Existing source caveats and truth-layer distinctions remain binding; runtime/UI changes are gated by milestones and owner review.
+
+
+**Status:** Active archive relationship/evidence model; overall visitor direction refined by the Living Archive strategy (5 December 2026)  
 **Branch:** `game-design`  
 **Application constraint:** All play remains inside the existing JIHANKI cabinet and CRT. This is not a separate game page.
 
