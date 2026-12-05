@@ -2,25 +2,33 @@
 
 Plan: docs/superpowers/plans/2026-12-05-modular-archive-data-architecture.md
 
-## Baseline
+## Baseline and migration
 
-- Locked branch: game-design.
-- Starting commit: 3136f66d26d92996c12520280e71ccb7b9016fc0.
-- Source monolith: data/documents.json, 29 document objects, 339,785 bytes.
-- QA run 47459423783: 139/139 passed.
-- Archive/Browser run 47459423793: Chromium job passed; archive job failed before archive validation because generated sw-shell.js was stale (tracked v-b28bd10c, builder output v-38d8ac92).
-- A local clone was unavailable because the execution environment could not resolve github.com; exact validation will be performed by the repository's GitHub Actions workflows.
-- The existing game-design branch is the authorised isolated branch; main will not be modified.
+- Locked branch: `game-design`; `main` was not modified.
+- Starting commit: `3136f66d26d92996c12520280e71ccb7b9016fc0`.
+- Legacy source at migration: 29 document objects, 339,785 bytes.
+- Extracted 29 independent document bodies, 28 editorial sidecars, a canonical document manifest, a compact public search index and an event index.
+- Public search index: 26 public documents and 9,040 generated terms; internal records and editorial sidecars are excluded.
+- Original date precision was preserved; month/year-level accounts were not assigned invented days.
+- Original typed JSON blocks and renderer were retained. The machine host awaits one body before synchronous rendering.
+- The service-worker shell precaches only the document/search/event indexes; document bodies load on demand.
 
-## Task status
+## Pre-deletion exact-head verification
 
-- Task 1: RED observed — `modular-archive-documents.test.mjs` failed all 4 new behaviours against the legacy reader; the separate legacy regression run retained 139/139 passes. Archive workflow stopped at the expected reader-contract step.
-- Task 2: in progress — migration/index contract tests added before implementation; expected RED pending CI.
-- Task 3: pending.
-- Task 4: pending.
-- Task 5: pending; gated on exact-head validation.
+- Implementation commit: `d19cb93ceab23fd5aef3c8ac74c177ab9e3e8752`.
+- QA workflow: [run 47466450743](https://github.com/ilyaminineli/jihanki-site/actions/runs/47466450743) — 149/149 tests passed.
+- Archive and browser workflow: [run 47466685475](https://github.com/ilyaminineli/jihanki-site/actions/runs/47466685475) — archive/reference integrity and desktop/mobile Chromium passed.
+- Checks included generated-index reproducibility, modular reader contracts, game-core tests, offline shell, interface validation, archive relationships, local media and media manifest.
+- These results authorised the legacy-source deletion. The deletion commit must repeat every check.
 
-## Rulings
+## Finalisation
 
-- Preserve JSON typed blocks in the first migration rather than converting them to Markdown. This minimises renderer and relative-media-link risk; independently editable per-document files solve the monolith problem without a content-format rewrite.
-- Editorial sidecars are not security-private. They are excluded from visitor UI and search while retained in the public repository for integrity review.
+- The production-data test now verifies all 29 manifest entries, body IDs, sidecar associations, public search membership and event-index membership without reading the former aggregate file.
+- Synthetic schemaVersion 1 fixtures remain to test the reusable migration utility; they do not rely on a repository copy of the legacy file.
+- The redundant migration-time production snapshot comparison has been removed.
+- Legacy monolith deletion and root/documentation cleanup are committed separately from extraction; final post-deletion exact-head CI and Chromium verification remain mandatory.
+
+## Architecture decisions
+
+- JSON typed blocks remain the canonical body format; no Markdown conversion or content rewriting was performed.
+- Editorial sidecars are not security-private. They are excluded from visitor UI and search but remain in the public repository for integrity review.

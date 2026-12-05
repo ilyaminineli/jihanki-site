@@ -17,7 +17,7 @@
 - Do not invent exact dates from year/month precision or infer new events and relationships.
 - Keep the original renderer's typed block contract and current JIHANKI cabinet host.
 - Editorial sidecars are validation/maintenance data and must not enter visitor rendering or search.
-- Keep the old monolith until new files and runtime pass exact-head validation; remove it only in the final migration task.
+- Keep the legacy source only through first exact-head validation; remove it in Task 5, then repeat all checks on the deletion commit.
 - No new dependency or backend.
 
 ## Review Focus
@@ -45,7 +45,7 @@
 - [ ] Assert a public load fetches only that document's manifest path and a second load does not fetch again.
 - [ ] Assert editorial citations remain in a sidecar but are absent from visitor renderer/search; internal documents cannot be loaded.
 - [ ] Add the test as a mandatory CI step.
-- [ ] Commit the test-only change and inspect the CI failure. Expected: the current reader requests data/documents.json and does not expose load/isLoaded.
+- [x] Commit the test-only change and observe the expected RED result against the pre-migration reader.
 
 ### Task 2: Add deterministic migration and generated-index tests
 
@@ -68,7 +68,7 @@
 - [ ] Test duplicate IDs/path collisions and unsupported date/path inputs fail without overwriting existing files.
 - [ ] Implement `node scripts/migrate-legacy-documents.mjs --source <legacy.json> --output-root <data-directory>` only after the migration test is observed failing; it relocates only approved editorial fields and writes outputs deterministically.
 - [ ] Implement index generation from modular bodies and a --check mode that reports stale indexes.
-- [ ] Run the migration against the current 29-document payload without deleting data/documents.json.
+- [x] Run the migration against all 29 source documents and compare visitor-facing fields and sidecar values before retirement of the legacy source.
 - [ ] Compare original and extracted public objects after removing only the explicitly moved editorial keys; expected: deep equality.
 
 ### Task 3: Switch the document runtime to lazy loading
@@ -122,9 +122,9 @@
 - Consumes: fully validated modular indexes, all document bodies and editorial sidecars.
 - Produces: modular-only runtime and source-of-truth layout.
 
-- [ ] Confirm the full archive job, 139-test legacy suite, game tests, media manifest, offline shell and desktop/mobile browser QA pass on the exact implementation commit.
-- [ ] Confirm no runtime script or validator depends on data/documents.json.
-- [ ] Delete the monolith in a separate commit; do not delete or rewrite its contents in the same commit as the first extraction.
+- [x] Confirm the full archive job, 149-test regression suite, game tests, media manifest, offline shell and desktop/mobile Chromium pass on the pre-deletion exact implementation commit.
+- [x] Confirm the runtime, validator, service worker and visitor reader use the modular manifest, indexes and individual bodies.
+- [x] Delete `data/documents.json` only after the pre-deletion exact-head gate; replace the live-monolith test with a production manifest/body/sidecar integrity check.
 - [ ] Rerun every check on the deletion commit and record the exact results.
 
 ## Commit boundaries

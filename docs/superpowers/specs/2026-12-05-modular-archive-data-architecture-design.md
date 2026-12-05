@@ -2,7 +2,7 @@
 
 ## Intent
 
-The archive currently stores 29 long-form documents in one large data/documents.json payload (339,785 bytes in the inspected branch snapshot). The browser loads that entire payload during startup, while the archive search path repeatedly asks the document reader for each record's full text. This makes a single-note edit touch a large shared file, couples search to full document bodies, and gives the game a weakly separated content model.
+At the design baseline, the archive stored 29 long-form documents in one data/documents.json payload (339,785 bytes in the inspected snapshot), loaded in full during startup. M10 replaces that baseline with independently addressable bodies, a small manifest, a compact public search index and editorial sidecars. The monolith motivated this milestone but is not part of the target architecture.
 
 M10 separates storage and retrieval without changing the archive's stable identities or rewriting historical material. The goal is a maintainable content system that can support later archive-driven game systems with less accidental coupling.
 
@@ -29,7 +29,7 @@ M10 separates storage and retrieval without changing the archive's stable identi
 ## Existing behaviour and constraints
 
 - data/archive.js is the canonical media/catalogue layer; archive entries link to long-form content using documentId.
-- js/archive-documents.js currently fetches data/documents.json at boot, stores every document in a Map and exposes synchronous get/searchText/render/ids methods.
+- Before M10, js/archive-documents.js fetched data/documents.json at boot and stored every document in a Map. The M10 reader fetches the indexes at boot and loads an individual body on demand.
 - js/discovery.js performs synchronous record search and calls searchText for each archive record.
 - js/machine.js waits for JIHANKI_DOCUMENTS_READY, then synchronously renders item.documentId. The new load operation must be awaited before this render call.
 - index.html loads classic scripts in dependency order; the static GitHub Pages architecture has no backend.
