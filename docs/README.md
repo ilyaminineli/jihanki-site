@@ -16,6 +16,9 @@ This directory is organised by the purpose of each document. **Keep the document
 - [Stabilization, Gameplay Improvement and World Expansion](superpowers/specs/2026-12-04-jihanki-game-stabilization-validation-expansion-design.md) — A → B → C milestone design, exact-head baseline, stage gates and implementation constraints.
 - [Stabilization Implementation Plan](superpowers/plans/2026-12-04-jihanki-stabilization-validation-expansion.md) — task-level execution plan for repair/verification, existing-game evaluation, evidence-led improvements and individually approved mechanics.
 
+- [M10 — Modular Archive Data Architecture](superpowers/specs/2026-12-05-modular-archive-data-architecture-design.md) — modular document/event storage, editorial sidecars, search indexing and lazy retrieval.
+- [M10 Implementation Plan](superpowers/plans/2026-12-05-modular-archive-data-architecture.md) — test-first migration sequence and acceptance gates.
+
 ## Design and research
 
 - [AI-assisted Source-based Cognitive Walkthrough — 4 December 2026](design/research/2026-12-04-AI-COGNITIVE-WALKTHROUGH.md) — supplemental implementation/source review; candidate friction hypotheses for B1, not a human playtest.

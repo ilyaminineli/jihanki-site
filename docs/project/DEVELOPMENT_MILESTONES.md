@@ -1,6 +1,6 @@
 # JIHANKI — Development Milestones
 
-**Planning baseline:** 3 December 2026  
+**Planning baseline:** 5 December 2026  
 **Status:** Owner-directed integrated art-game roadmap  
 **Primary target:** Mobile browser, with desktop parity  
 **Canonical working branch:** game-design  
@@ -442,6 +442,39 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
 - The project can be maintained by collaborators using the current docs, schemas, tests and work ownership model.
 
 ---
+
+
+## M10 — Modular Archive Data Architecture
+
+**Purpose:** Replace the monolithic long-form document payload with independently addressable, date-organised event records and function-organised documents. The archive must remain the canonical source for game content, while document retrieval and editing become narrow, verifiable operations.
+
+### Work
+
+- Extract every current structured document without rewriting its prose, dates, record IDs, section IDs, typed blocks, media paths or ordering.
+- Store dated travel/event accounts in calendar folders under data/events/YYYY/MM/DD/. Keep multi-day or month-level accounts at their supported date precision; do not invent a more exact date or event.
+- Store non-event documents by function under data/documents/ (projects, creative works, people and places, journeys, field notes, first-person accounts, research and internal editorial material).
+- Keep each document's stable ID. Use a small canonical manifest to map IDs to titles, dates, document types, visibility, content paths and optional editorial sidecar paths.
+- Move source provenance, source-document pointers, companion-account provenance, claims and citations into separate editorial sidecars. Retain their exact values for maintainers and validation; do not render or index them as visitor-facing prose.
+- Generate a compact per-document search-term index from visitor-facing content only. Internal documents and editorial sidecars must not enter public search.
+- Load only the manifest and search index at startup. Fetch one document body when its archive record is opened; deduplicate concurrent requests and preserve the existing synchronous renderer after the requested body is ready.
+- Keep archive records and game scenes linked by stable IDs. Do not copy full catalogue records into event or game files.
+- Keep the old monolith as a migration reference until the modular content, search, reader, validator, service-worker shell and browser routes pass the exact-head checks. Remove it only in a follow-up step after that gate.
+- Provide deterministic migration/index-build commands, duplicate-ID and path checks, missing-reference checks, and a reproducible check mode for generated search data.
+
+### Acceptance
+
+- All 29 current document IDs resolve to one modular document file; no ID is renamed, merged, invented or dropped.
+- Each extracted visitor-facing document preserves its original content and order apart from the explicit relocation of editorial-only fields to its sidecar.
+- Event paths reflect the precision already present in the source date. Year-only and month-only records are not assigned fabricated days.
+- The application does not fetch document bodies during initial boot. Opening one document requests only that document body.
+- Full-text archive search continues to find existing public phrases, including Japanese text, while internal records, source paths, provenance and citation proofs are absent from visitor search and document rendering.
+- The integrity validator checks every manifest path, body ID, editorial sidecar, archive documentId, recordIds reference, event index and generated search index.
+- The service-worker shell precaches only the small indexes; individual document bodies use the existing bounded runtime cache.
+- Node syntax checks, modular document tests, game tests, archive validation, generated shell check, media validation and desktop/mobile Chromium QA pass at the exact candidate commit.
+
+### Migration boundary
+
+M10 is a data-architecture milestone, not a content rewrite or a gameplay redesign. Ambiguous records remain ambiguous. The original archive catalogue, dates, media assets, relationship graph, game-world schema and player-facing machine layout remain unchanged unless a separate approved task requires a change.
 
 ## 4. Cross-cutting rules and implementation gates
 
