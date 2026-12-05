@@ -373,9 +373,6 @@ function renderHotspots(display) {
       '</span><span class="crt-game-hotspot-label">' +
       escapeHTML(label) +
       "</span>" +
-      (primary
-        ? '<span class="crt-game-hotspot-hint">NEXT</span>'
-        : "") +
       "</button>"
     );
   }).join("");
