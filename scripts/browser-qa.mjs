@@ -1098,26 +1098,17 @@ async function runViewport(browser, spec) {
   });
 
   const inspectMemoryWeaveNotebook = async (label) => {
-    // The game's own NOTEBOOK round control keeps the machine in game mode,
-    // allowing the history panel to use the machine-owned #artifact dialog.
-    await activate(page.locator("#game-action-8"));
+    // CONTEXT remains control 07; the Notebook is a utility inside that shared hub.
+    await activate(page.locator("#game-action-7"));
     await page.waitForFunction(
       () =>
-        /CABINET FORECOURT/i.test(
+        /MACHINE \/ CONTEXT/i.test(
           document.getElementById("screen-content")?.innerText || "",
         ),
       null,
       { timeout: 10000 },
     );
-    const notebookActionName = await page
-      .locator("#game-action-8")
-      .getAttribute("aria-label");
-    if (!/Open the game Field Notebook/i.test(notebookActionName || ""))
-      fail(
-        spec.name +
-          ": Forecourt action 8 does not expose the Field Notebook panel.",
-      );
-    await activate(page.locator("#game-action-8"));
+    await activate(page.locator('#screen-content [data-game-panel="notebook"]'));
     await page.waitForFunction(
       () =>
         /FIELD NOTEBOOK/i.test(
@@ -1396,7 +1387,12 @@ async function runViewport(browser, spec) {
           ": closing Notebook history did not return focus to its opener.",
       );
     await activate(page.locator("#screen-content [data-game-notebook-return]"));
-    await page.locator("#screen-content .crt-game-scene").waitFor({
+    await page.locator("#screen-content .crt-game-context").waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
+    await activate(page.locator("#game-action-8"));
+    await page.locator("#screen-content .crt-game-memory-weave").waitFor({
       state: "visible",
       timeout: 10000,
     });
@@ -1416,12 +1412,7 @@ async function runViewport(browser, spec) {
   const memoryWeaveNotebookAxe = memoryWeaveNotebook.notebookAxe;
   const memoryWeaveNotebookDialogAxe = memoryWeaveNotebook.notebookDialogAxe;
 
-  // Re-enter Memory Weave before the HOME/reload test.
-  await activate(page.locator("#game-action-5"));
-  await page.locator("#screen-content .crt-game-memory-weave").waitFor({
-    state: "visible",
-    timeout: 10000,
-  });
+  // The Notebook helper returns to the same Memory Weave scene before the HOME/reload test.
 
   // Physical HOME exits to normal machine home without deleting the saved trace.
   await activate(page.locator("#home-button"));
@@ -1516,7 +1507,9 @@ async function runViewport(browser, spec) {
   const memoryWeaveNotebookAfterReload =
     await inspectMemoryWeaveNotebook("after reload");
 
-  // The notebook helper returns to Forecourt; continue with its scene actions.
+  // Return from Memory Weave to Forecourt before checking Forecourt actions.
+  await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
   await activate(page.locator("#game-action-3"));
   await page.waitForFunction(
     () =>
@@ -1529,7 +1522,8 @@ async function runViewport(browser, spec) {
   );
   forecourtActionCoverage.push("LISTEN / forecourt signal");
 
-  await activate(page.locator("#game-action-6"));
+  await activate(page.locator("#game-action-7"));
+  await activate(page.locator('#screen-content [data-game-panel="status"]'));
   await page.waitForFunction(
     () =>
       /SAVE \/ STATUS/i.test(
@@ -1539,12 +1533,13 @@ async function runViewport(browser, spec) {
     { timeout: 10000 },
   );
   await activate(page.locator("#screen-content [data-game-return]"));
-  await page
-    .locator("#screen-content .crt-game-scene")
-    .waitFor({ state: "visible", timeout: 10000 });
-  forecourtActionCoverage.push("STATUS / open and return");
-
+  await page.locator("#screen-content .crt-game-context").waitFor({ state: "visible", timeout: 10000 });
   await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
+  forecourtActionCoverage.push("STATUS / open and return through Context");
+
+  await activate(page.locator("#game-action-7"));
+  await activate(page.locator('#screen-content [data-game-panel="notebook"]'));
   await page.waitForFunction(
     () =>
       /FIELD NOTEBOOK/i.test(
@@ -1554,14 +1549,15 @@ async function runViewport(browser, spec) {
     { timeout: 10000 },
   );
   await activate(page.locator("#screen-content [data-game-notebook-return]"));
-  await page
-    .locator("#screen-content .crt-game-scene")
-    .waitFor({ state: "visible", timeout: 10000 });
-  forecourtActionCoverage.push("NOTEBOOK / open and return");
+  await page.locator("#screen-content .crt-game-context").waitFor({ state: "visible", timeout: 10000 });
+  await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
+  forecourtActionCoverage.push("NOTEBOOK / open and return through Context");
 
-  // Use the physical MEMORY / PICK UP control, then verify Pocket and dialog focus.
+  // MEMORY / PICK UP remains machine-owned; Pocket is reached through CONTEXT.
   await activate(page.locator("#memory-button"));
   await activate(page.locator("#game-action-7"));
+  await activate(page.locator('#screen-content [data-game-panel="pocket"]'));
   await page.waitForFunction(
     () =>
       /CARBON SLIP/i.test(
