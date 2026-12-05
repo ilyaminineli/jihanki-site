@@ -1,0 +1,301 @@
+const actions = [
+  {
+    id: "inspect",
+    label: "INSPECT",
+    glyph: "aperture",
+    accessibleName: "INSPECT — Inspect the focused object or record",
+  },
+  {
+    id: "follow",
+    label: "FOLLOW",
+    glyph: "threshold",
+    accessibleName: "FOLLOW — Follow the next connected trace or record",
+  },
+  {
+    id: "listen",
+    label: "LISTEN",
+    glyph: "soundWaves",
+    accessibleName: "LISTEN — Listen to the current scene or sound record",
+  },
+  {
+    id: "compare",
+    label: "COMPARE",
+    glyph: "compare",
+    accessibleName: "COMPARE — Compare the relevant objects or archive records",
+  },
+  {
+    id: "locate",
+    label: "LOCATE",
+    glyph: "map",
+    accessibleName: "LOCATE — Open the geographic Memory Map",
+  },
+  {
+    id: "preserve",
+    label: "PRESERVE",
+    glyph: "bookmark",
+    accessibleName: "PRESERVE — Keep the focused record in your personal Museum",
+  },
+  {
+    id: "context",
+    label: "CONTEXT",
+    glyph: "notebook",
+    accessibleName: "CONTEXT — Open the Pocket, Field Notebook and scene tools",
+  },
+  {
+    id: "return",
+    label: "RETURN",
+    glyph: "threshold",
+    accessibleName: "RETURN — Go back one level in the current machine context",
+  },
+];
+
+export const CABINET_GAME_ACTIONS = Object.freeze(
+  actions.map((action) => Object.freeze({ ...action })),
+);
+
+const SOURCE_HOTSPOTS = Object.freeze({
+  "photo-251": "thread-photo-portal",
+  "photo-206": "thread-photo-interior",
+  "daily-2026-07-25": "thread-diary",
+  "sound-12": "thread-bell",
+  tunnel: "thread-work",
+});
+
+const RETURN_HOTSPOTS = Object.freeze({
+  "machine-interior": "channel-return",
+  "memory-weave": "return-from-memory-weave",
+});
+
+function unavailable(id, reason) {
+  return { id, kind: "unavailable", reason };
+}
+
+function activeConnections(snapshot = {}, world = {}) {
+  const confirmed = new Set(snapshot.confirmedArchiveConnectionIds || []);
+  return (world.archiveConnections || []).filter(
+    (connection) => !confirmed.has(connection.id),
+  );
+}
+
+function viewedRecordIds(snapshot = {}) {
+  return new Set(snapshot.viewedArchiveRecordIds || []);
+}
+
+function nextUnreadEndpoint(connection, viewed) {
+  return (connection?.endpointRecordIds || []).find((id) => !viewed.has(id)) || null;
+}
+
+function connectionForFocusedRecord(recordId, connections) {
+  if (!recordId) return null;
+  return connections.find((connection) =>
+    (connection.endpointRecordIds || []).includes(recordId),
+  ) || null;
+}
+
+function connectionHotspot(connectionId) {
+  if (connectionId === "uno-misaki-two-views") return "connect-tunnel-views";
+  if (connectionId === "uno-misaki-field-to-work") return "connect-field-work";
+  return null;
+}
+
+function sourceHotspot(recordId) {
+  return SOURCE_HOTSPOTS[recordId] || null;
+}
+
+function resolveMemoryWeave(actionId, context) {
+  const snapshot = context.snapshot || {};
+  const world = context.world || {};
+  const viewed = viewedRecordIds(snapshot);
+  const connections = activeConnections(snapshot, world);
+  const active = connections[0] || null;
+  const focusedRecordId = context.focusedRecordId || null;
+
+  if (actionId === "inspect") {
+    const focusedConnection = connectionForFocusedRecord(focusedRecordId, connections);
+    const recordId = focusedConnection?.endpointRecordIds?.includes(focusedRecordId)
+      ? focusedRecordId
+      : nextUnreadEndpoint(active, viewed);
+    const target = sourceHotspot(recordId);
+    return target
+      ? { id: actionId, kind: "hotspot", target }
+      : unavailable(actionId, "There are no unread source records to inspect.");
+  }
+
+  if (actionId === "follow") {
+    const connection = connectionForFocusedRecord(focusedRecordId, connections);
+    if (!connection) {
+      return unavailable(
+        actionId,
+        "Open a source record first. FOLLOW continues from that source to the next connected record.",
+      );
+    }
+    const endpoints = connection.endpointRecordIds || [];
+    const index = endpoints.indexOf(focusedRecordId);
+    const nextRecordId = index >= 0 ? endpoints[index + 1] : null;
+    const target = sourceHotspot(nextRecordId);
+    return target
+      ? { id: actionId, kind: "hotspot", target }
+      : unavailable(actionId, "The current source has no further unread record in this connection.");
+  }
+
+  if (actionId === "compare") {
+    if (!active) {
+      return unavailable(actionId, "All available archive relationships have been recorded.");
+    }
+    const missing = (active.endpointRecordIds || []).filter((id) => !viewed.has(id));
+    if (missing.length) {
+      return unavailable(
+        actionId,
+        "Read all " + missing.length + " remaining source record" +
+          (missing.length === 1 ? "" : "s") + " before connecting this relationship.",
+      );
+    }
+    const target = connectionHotspot(active.id);
+    return target
+      ? { id: actionId, kind: "hotspot", target }
+      : unavailable(actionId, "This archive relationship has no connection action.");
+  }
+
+  if (actionId === "listen") {
+    return { id: actionId, kind: "hotspot", target: "thread-bell" };
+  }
+
+  return null;
+}
+
+function preserveRecordId(context) {
+  const sceneId = context.sceneId;
+  const snapshot = context.snapshot || {};
+  const world = context.world || {};
+  const focusedRecordId = context.focusedRecordId;
+  if (sceneId !== "memory-weave") return "photo-02";
+
+  const allEndpoints = new Set(
+    (world.archiveConnections || []).flatMap(
+      (connection) => connection.endpointRecordIds || [],
+    ),
+  );
+  if (focusedRecordId && allEndpoints.has(focusedRecordId)) return focusedRecordId;
+
+  const viewed = viewedRecordIds(snapshot);
+  const active = activeConnections(snapshot, world)[0];
+  const visited = (active?.endpointRecordIds || []).find((id) => viewed.has(id));
+  return visited || active?.endpointRecordIds?.[0] || null;
+}
+
+function contextTools(context) {
+  if (context.sceneId !== "machine-interior") return [];
+  const inventory = context.snapshot?.inventory || [];
+  const hasSlip = inventory.some((item) => item.id === "obj-carbon-slip");
+  const seated = Boolean(context.snapshot?.flags?.["carbon-slip-seated"]);
+  const relayOn = Boolean(context.snapshot?.flags?.["cooling-relay-on"]);
+  const threePulse = Boolean(context.snapshot?.flags?.["three-pulse-cycle-selected"]);
+  return [
+    {
+      target: "slip-slot",
+      label: "SEAT THE CARBON SLIP",
+      accessibleName: "Use the Carbon Slip at the slot",
+      disabled: !hasSlip || seated,
+      reason: !hasSlip
+        ? "Retrieve the Carbon Slip with MEMORY / PICK UP first."
+        : seated
+          ? "The Carbon Slip is already seated."
+          : "",
+    },
+    {
+      target: "cooling-switch",
+      label: "OPERATE THE COOLING RELAY",
+      accessibleName: "Toggle the cooling relay",
+      disabled: false,
+      reason: relayOn
+        ? "CURRENT STATE / VIBRATING"
+        : "CURRENT STATE / IDLE",
+    },
+    {
+      target: "pulse-cycle-selector",
+      label: "SELECT THE PIPE CYCLE",
+      accessibleName: "Toggle the return-pipe cycle",
+      disabled: false,
+      reason: threePulse
+        ? "CURRENT CYCLE / THREE / REST"
+        : "CURRENT CYCLE / STEADY",
+    },
+  ];
+}
+
+export function resolveCabinetGameAction(actionId, context = {}) {
+  const definition = CABINET_GAME_ACTIONS.find((action) => action.id === actionId);
+  if (!definition) return unavailable(String(actionId || ""), "Unknown cabinet action.");
+
+  const sceneId = context.sceneId || "cabinet-forecourt";
+  const currentPanel = context.currentPanel || null;
+  const panelReturnPanel = context.panelReturnPanel || null;
+
+  if (actionId === "context") {
+    return currentPanel === "context"
+      ? { id: actionId, kind: "noop" }
+      : { id: actionId, kind: "panel", panel: "context", tools: contextTools(context) };
+  }
+
+  if (actionId === "return") {
+    if (currentPanel) {
+      return panelReturnPanel
+        ? { id: actionId, kind: "return-panel", panel: panelReturnPanel }
+        : { id: actionId, kind: "return-scene" };
+    }
+    if (sceneId === "cabinet-forecourt") {
+      return unavailable(actionId, "This is the entry scene. Use physical HOME to leave JIHANKI.");
+    }
+    const target = RETURN_HOTSPOTS[sceneId];
+    return target
+      ? { id: actionId, kind: "hotspot", target }
+      : unavailable(actionId, "There is no previous machine scene.");
+  }
+
+  if (actionId === "locate") {
+    return { id: actionId, kind: "locate", mode: "geography" };
+  }
+
+  if (actionId === "preserve") {
+    const recordId = preserveRecordId(context);
+    return recordId
+      ? { id: actionId, kind: "preserve", recordId, storage: "visitor-museum" }
+      : unavailable(actionId, "There is no related archive record to preserve yet.");
+  }
+
+  if (currentPanel) {
+    return unavailable(actionId, "Open a scene before using this action.");
+  }
+
+  if (sceneId === "cabinet-forecourt") {
+    const targets = {
+      inspect: "cabinet-face",
+      follow: "service-seam",
+      listen: "forecourt-hum",
+      compare: "archive-thread-entry",
+    };
+    return targets[actionId]
+      ? { id: actionId, kind: "hotspot", target: targets[actionId] }
+      : unavailable(actionId, "This action is not available in the Forecourt.");
+  }
+
+  if (sceneId === "machine-interior") {
+    const targets = {
+      inspect: "relay-plate",
+      listen: "return-pipe",
+      compare: "three-cut-marks",
+    };
+    if (targets[actionId]) return { id: actionId, kind: "hotspot", target: targets[actionId] };
+    if (actionId === "follow") {
+      return { id: actionId, kind: "archive-record", recordId: "photo-02" };
+    }
+    return unavailable(actionId, "This action is not available in the Return Channel.");
+  }
+
+  if (sceneId === "memory-weave") {
+    return resolveMemoryWeave(actionId, context) ||
+      unavailable(actionId, "This action is not available in Memory Weave.");
+  }
+
+  return unavailable(actionId, "Unknown machine scene.");
+}

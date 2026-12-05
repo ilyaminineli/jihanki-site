@@ -17,6 +17,7 @@ const core = [
   "data/media-manifest.json",
   "data/game/world.json",
   "data/game/schemas.json",
+  "js/game/action-map.mjs",
   "assets/maps/japan-prefectures.svg",
   "media/photo/photos_from_japan/August/9/9.8.26.20.29.png",
 ];

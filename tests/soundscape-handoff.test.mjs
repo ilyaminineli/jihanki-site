@@ -395,7 +395,7 @@ test("cabinet host emits exactly one button cue only for accepted flagged operat
     "utf8",
   );
   const start = hostSource.indexOf("function performHotspot(spotId) {");
-  const end = hostSource.indexOf("\nfunction addScreenReturnControl()", start);
+  const end = hostSource.indexOf("\nfunction openGamePanel(", start);
   assert.ok(
     start >= 0 && end > start,
     "the active cabinet host must retain the production performHotspot() boundary",
@@ -422,6 +422,9 @@ test("cabinet host emits exactly one button cue only for accepted flagged operat
       snapshot() {
         return state;
       },
+      currentPanel: null,
+      focusedHotspotId: null,
+      focusedRecordId: null,
       engine: {
         performAction(id) {
           actionCalls.push(id);

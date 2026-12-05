@@ -538,8 +538,9 @@ async function runViewport(browser, spec) {
       bankLabel: bank?.getAttribute("aria-label"),
       buttonCount: buttons.length,
       enabledButtons: buttons.filter((button) => !button.disabled).length,
-      threadsEnabled: Boolean(buttons[4] && !buttons[4].disabled),
-      threadsName: buttons[4]?.getAttribute("aria-label") || "",
+      compareEnabled: Boolean(buttons[3] && !buttons[3].disabled),
+      compareName: buttons[3]?.getAttribute("aria-label") || "",
+      returnDisabled: Boolean(buttons[7]?.disabled),
       missingNames: buttons
         .filter((button) => !button.getAttribute("aria-label")?.trim())
         .map((button) => button.id),
@@ -573,18 +574,16 @@ async function runViewport(browser, spec) {
     fail(spec.name + ": the action bank lost its accessible group semantics.");
   if (
     forecourt.buttonCount !== 8 ||
-    forecourt.enabledButtons !== 8 ||
-    !forecourt.threadsEnabled
+    forecourt.enabledButtons !== 7 ||
+    !forecourt.compareEnabled ||
+    !forecourt.returnDisabled
   )
     fail(
       spec.name +
-        ": Forecourt must expose eight enabled actions, including THREADS.",
+        ": Forecourt must expose seven enabled verbs and keep entry-scene RETURN disabled.",
     );
-  if (!/Uno-Misaki archive relationship table/i.test(forecourt.threadsName))
-    fail(
-      spec.name +
-        ": Forecourt THREADS does not describe its archive-investigation destination.",
-    );
+  if (!/COMPARE — Compare the relevant objects or archive records/i.test(forecourt.compareName))
+    fail(spec.name + ": Forecourt button 4 must expose the permanent COMPARE verb.");
   if (forecourt.missingNames.length)
     fail(
       spec.name +
@@ -736,7 +735,7 @@ async function runViewport(browser, spec) {
     await page.keyboard.press("Shift+Tab");
     await page.keyboard.press("Tab");
     const tabSequence = [];
-    const expectedControlNumbers = [1, 2, 3, 4, 5, 6, 7, 8];
+    const expectedControlNumbers = [1, 2, 3, 4, 5, 6, 7];
     for (let index = 0; index < expectedControlNumbers.length; index += 1) {
       if (index > 0) await page.keyboard.press("Tab");
       const focused = await page.evaluate(() => ({
@@ -778,26 +777,26 @@ async function runViewport(browser, spec) {
             " has no visible keyboard focus indicator.",
         );
     }
-    const threadsAction = await page
-      .locator("#game-action-5")
+    const compareAction = await page
+      .locator("#game-action-4")
       .evaluate((button) => ({
         disabled: button.disabled,
         accessibleName: button.getAttribute("aria-label") || "",
       }));
+    const returnAction = await page
+      .locator("#game-action-8")
+      .evaluate((button) => ({ disabled: button.disabled }));
     if (
-      threadsAction.disabled ||
-      !/Uno-Misaki archive relationship table/i.test(
-        threadsAction.accessibleName,
-      )
+      compareAction.disabled ||
+      !/COMPARE — Compare/i.test(compareAction.accessibleName) ||
+      !returnAction.disabled
     )
-      fail(
-        spec.name +
-          ": Forecourt button 5 must expose the enabled THREADS archive-entry action.",
-      );
+      fail(spec.name + ": Forecourt must expose COMPARE and keep RETURN disabled at entry.");
     actionBankKeyboard = {
       tested: true,
       tabSequence,
-      enabledThreadsEntry: true,
+      enabledCompare: true,
+      returnDisabledAtEntry: true,
     };
   }
 
@@ -858,7 +857,7 @@ async function runViewport(browser, spec) {
   );
   forecourtActionCoverage.push("FACE / inspect cabinet");
 
-  await activate(page.locator("#game-action-2"));
+  await activate(page.locator('#screen-content .crt-game-hotspot[data-game-hotspot="photo-two"]'));
   await page
     .locator("#artifact.open")
     .waitFor({ state: "visible", timeout: 10000 });
@@ -894,17 +893,14 @@ async function runViewport(browser, spec) {
   forecourtActionCoverage.push("PHOTO / open photo-02 and return");
 
   const memoryWeaveActionCoverage = [];
-  await activate(page.locator("#game-action-5"));
+  await activate(page.locator("#game-action-4"));
   await page.locator("#screen-content .crt-game-memory-weave").waitFor({
     state: "visible",
     timeout: 10000,
   });
   const memoryWeaveIntro = await page.locator("#screen-content").innerText();
   if (!/UNO-MISAKI \/ EVIDENCE TABLE/i.test(memoryWeaveIntro))
-    fail(
-      spec.name +
-        ": Forecourt THREADS did not open the Memory Weave evidence table.",
-    );
+    fail(spec.name + ": COMPARE from Forecourt did not open the Memory Weave.");
 
   const memoryWeaveActionNames = await page
     .locator("#game-action-buttons button[data-game-control]")
@@ -912,14 +908,14 @@ async function runViewport(browser, spec) {
       buttons.map((button) => button.getAttribute("aria-label") || ""),
     );
   const expectedMemoryActionNames = [
-    /Uno-Misaki portal photograph/i,
-    /Uno-Misaki interior photograph/i,
-    /25 July field diary/i,
-    /bicycle-bell recording/i,
-    /TUNNEL audiovisual work/i,
-    /portal and interior photographs/i,
-    /diary, bicycle bell, and audiovisual work/i,
-    /return to Cabinet Forecourt/i,
+    /^INSPECT — /i,
+    /^FOLLOW — /i,
+    /^LISTEN — /i,
+    /^COMPARE — /i,
+    /^LOCATE — /i,
+    /^PRESERVE — /i,
+    /^CONTEXT — /i,
+    /^RETURN — /i,
   ];
   if (
     memoryWeaveActionNames.length !== expectedMemoryActionNames.length ||
@@ -927,10 +923,7 @@ async function runViewport(browser, spec) {
       (pattern, index) => !pattern.test(memoryWeaveActionNames[index] || ""),
     )
   )
-    fail(
-      spec.name +
-        ": Memory Weave action bank does not expose all eight scene-specific accessible names.",
-    );
+    fail(spec.name + ": Memory Weave does not keep the shared eight-button verb vocabulary.");
 
   const openMemoryWeaveSource = async (buttonNumber, recordId) => {
     await activate(page.locator("#game-action-" + buttonNumber));
@@ -947,21 +940,10 @@ async function runViewport(browser, spec) {
         window.JIHANKI_ARCHIVE?.find((record) => record.id === id)?.title || "",
       recordId,
     );
-    const displayedTitle = await page
-      .locator("#artifact .artifact-title")
-      .innerText();
+    const displayedTitle = await page.locator("#artifact .artifact-title").innerText();
     if (!expectedTitle || displayedTitle !== expectedTitle)
-      fail(
-        spec.name +
-          ": Memory Weave action " +
-          buttonNumber +
-          " did not open canonical source " +
-          recordId +
-          ".",
-      );
-    const backToTrace = page.locator(
-      '#artifact [data-game-trace-action="back"]',
-    );
+      fail(spec.name + ": Memory Weave verb " + buttonNumber + " did not open canonical source " + recordId + ".");
+    const backToTrace = page.locator('#artifact [data-game-trace-action="back"]');
     await backToTrace.waitFor({ state: "visible", timeout: 10000 });
     await activate(backToTrace);
     await page.locator("#screen-content .crt-game-memory-weave").waitFor({
@@ -973,32 +955,23 @@ async function runViewport(browser, spec) {
     );
   };
 
-  // Documentary relationship: both photographic endpoints must be opened.
-  await activate(page.locator("#game-action-6"));
-  let memoryGateNotice = await page
-    .locator("#screen-content .crt-game-notice")
-    .innerText();
-  if (
-    !/OPEN BOTH PHOTO \/ PORTAL AND PHOTO \/ INTERIOR/i.test(memoryGateNotice)
-  )
-    fail(
-      spec.name +
-        ": documentary connection did not explain its two unread endpoints.",
-    );
+  const initialEvidenceControls = await page.evaluate(() => ({
+    followDisabled: document.getElementById("game-action-2")?.disabled,
+    compareDisabled: document.getElementById("game-action-4")?.disabled,
+  }));
+  if (!initialEvidenceControls.followDisabled || !initialEvidenceControls.compareDisabled)
+    fail(spec.name + ": Memory Weave exposed FOLLOW/COMPARE before a source was inspected.");
+
+  // Documentary relationship: INSPECT then FOLLOW opens both photographic endpoints.
   await openMemoryWeaveSource(1, "photo-251");
-  await activate(page.locator("#game-action-6"));
-  memoryGateNotice = await page
-    .locator("#screen-content .crt-game-notice")
-    .innerText();
-  if (
-    !/OPEN BOTH PHOTO \/ PORTAL AND PHOTO \/ INTERIOR/i.test(memoryGateNotice)
-  )
-    fail(
-      spec.name +
-        ": documentary connection became available after only one endpoint was viewed.",
-    );
+  if (await page.locator("#game-action-4").isEnabled())
+    fail(spec.name + ": COMPARE became available after only one documentary endpoint.");
+  if (!(await page.locator("#game-action-2").isEnabled()))
+    fail(spec.name + ": FOLLOW did not unlock the next endpoint after INSPECT.");
   await openMemoryWeaveSource(2, "photo-206");
-  await activate(page.locator("#game-action-6"));
+  if (!(await page.locator("#game-action-4").isEnabled()))
+    fail(spec.name + ": COMPARE did not unlock after both documentary endpoints were read.");
+  await activate(page.locator("#game-action-4"));
   const documentaryConnectionRows = await page
     .locator("#screen-content .crt-game-thread-row")
     .evaluateAll((rows) =>
@@ -1012,49 +985,21 @@ async function runViewport(browser, spec) {
     !documentaryConnectionRows[0].connected ||
     documentaryConnectionRows[1].connected
   )
-    fail(
-      spec.name +
-        ": the documentary two-view connection did not unlock only after both photographs were read.",
-    );
-  memoryWeaveActionCoverage.push(
-    "DOCUMENTARY / two-view connection gated and confirmed",
-  );
+    fail(spec.name + ": COMPARE did not confirm only the ready documentary relationship.");
+  memoryWeaveActionCoverage.push("DOCUMENTARY / INSPECT, FOLLOW and gated COMPARE");
 
-  // Interpretive relationship: all three endpoints must be opened.
-  await openMemoryWeaveSource(3, "daily-2026-07-25");
-  await activate(page.locator("#game-action-7"));
-  memoryGateNotice = await page
-    .locator("#screen-content .crt-game-notice")
-    .innerText();
-  if (
-    !/OPEN DIARY \/ 25 JUL, SOUND \/ BELL, AND WORK \/ TUNNEL/i.test(
-      memoryGateNotice,
-    )
-  )
-    fail(
-      spec.name +
-        ": interpretive connection did not explain its three unread endpoints.",
-    );
-  await openMemoryWeaveSource(4, "sound-12");
-  await activate(page.locator("#game-action-7"));
-  memoryGateNotice = await page
-    .locator("#screen-content .crt-game-notice")
-    .innerText();
-  if (
-    !/OPEN DIARY \/ 25 JUL, SOUND \/ BELL, AND WORK \/ TUNNEL/i.test(
-      memoryGateNotice,
-    )
-  )
-    fail(
-      spec.name +
-        ": interpretive connection became available before its audiovisual-work endpoint was read.",
-    );
-  await openMemoryWeaveSource(5, "tunnel");
-  await activate(page.locator("#game-action-7"));
+  // Interpretive relationship: INSPECT starts the next connection; FOLLOW traverses its remaining endpoints.
+  await openMemoryWeaveSource(1, "daily-2026-07-25");
+  await openMemoryWeaveSource(2, "sound-12");
+  await openMemoryWeaveSource(2, "tunnel");
+  if (!(await page.locator("#game-action-4").isEnabled()))
+    fail(spec.name + ": COMPARE did not unlock after all three interpretive endpoints were read.");
+  await activate(page.locator("#game-action-4"));
 
-  // Repeated confirmation is idempotent and must not duplicate Notebook notes.
-  await activate(page.locator("#game-action-6"));
-  await activate(page.locator("#game-action-7"));
+  const repeatedCompareDisabled = await page.locator("#game-action-4").isDisabled();
+  if (!repeatedCompareDisabled)
+    fail(spec.name + ": COMPARE remained active after all archive connections were recorded.");
+
   const memoryWeaveState = await page.evaluate(() => {
     const screenText =
       document.getElementById("screen-content")?.innerText || "";
@@ -1153,26 +1098,17 @@ async function runViewport(browser, spec) {
   });
 
   const inspectMemoryWeaveNotebook = async (label) => {
-    // The game's own NOTEBOOK round control keeps the machine in game mode,
-    // allowing the history panel to use the machine-owned #artifact dialog.
-    await activate(page.locator("#game-action-8"));
+    // CONTEXT remains control 07; the Notebook is a utility inside that shared hub.
+    await activate(page.locator("#game-action-7"));
     await page.waitForFunction(
       () =>
-        /CABINET FORECOURT/i.test(
+        /MACHINE \/ CONTEXT/i.test(
           document.getElementById("screen-content")?.innerText || "",
         ),
       null,
       { timeout: 10000 },
     );
-    const notebookActionName = await page
-      .locator("#game-action-8")
-      .getAttribute("aria-label");
-    if (!/Open the game Field Notebook/i.test(notebookActionName || ""))
-      fail(
-        spec.name +
-          ": Forecourt action 8 does not expose the Field Notebook panel.",
-      );
-    await activate(page.locator("#game-action-8"));
+    await activate(page.locator('#screen-content [data-game-panel="notebook"]'));
     await page.waitForFunction(
       () =>
         /FIELD NOTEBOOK/i.test(
@@ -1451,7 +1387,12 @@ async function runViewport(browser, spec) {
           ": closing Notebook history did not return focus to its opener.",
       );
     await activate(page.locator("#screen-content [data-game-notebook-return]"));
-    await page.locator("#screen-content .crt-game-scene").waitFor({
+    await page.locator("#screen-content .crt-game-context").waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
+    await activate(page.locator("#game-action-8"));
+    await page.locator("#screen-content .crt-game-memory-weave").waitFor({
       state: "visible",
       timeout: 10000,
     });
@@ -1471,12 +1412,7 @@ async function runViewport(browser, spec) {
   const memoryWeaveNotebookAxe = memoryWeaveNotebook.notebookAxe;
   const memoryWeaveNotebookDialogAxe = memoryWeaveNotebook.notebookDialogAxe;
 
-  // Re-enter Memory Weave before the HOME/reload test.
-  await activate(page.locator("#game-action-5"));
-  await page.locator("#screen-content .crt-game-memory-weave").waitFor({
-    state: "visible",
-    timeout: 10000,
-  });
+  // The Notebook helper returns to the same Memory Weave scene before the HOME/reload test.
 
   // Physical HOME exits to normal machine home without deleting the saved trace.
   await activate(page.locator("#home-button"));
@@ -1571,7 +1507,9 @@ async function runViewport(browser, spec) {
   const memoryWeaveNotebookAfterReload =
     await inspectMemoryWeaveNotebook("after reload");
 
-  // The notebook helper returns to Forecourt; continue with its scene actions.
+  // Return from Memory Weave to Forecourt before checking Forecourt actions.
+  await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
   await activate(page.locator("#game-action-3"));
   await page.waitForFunction(
     () =>
@@ -1584,7 +1522,37 @@ async function runViewport(browser, spec) {
   );
   forecourtActionCoverage.push("LISTEN / forecourt signal");
 
+  // LOCATE opens the existing geographic Memory Map through the machine-owned dialog.
+  await activate(page.locator("#game-action-5"));
+  await page.locator("#artifact.open").waitFor({ state: "visible", timeout: 10000 });
+  await page.locator("#artifact-content .map-canvas").waitFor({ state: "visible", timeout: 10000 });
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-game-locate-map.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await activate(page.locator("#artifact-close"));
+  await page.waitForFunction(
+    () => !document.getElementById("artifact")?.classList.contains("open"),
+    null,
+    { timeout: 5000 },
+  );
+  forecourtActionCoverage.push("LOCATE / open geographic Memory Map");
+
+  // PRESERVE writes only to the visitor's Museum and leaves canonical archive data untouched.
+  const museumBeforePreserve = await page.evaluate(
+    () => window.JIHANKI_MUSEUM?.isKept?.("photo-02") || false,
+  );
   await activate(page.locator("#game-action-6"));
+  const museumAfterPreserve = await page.evaluate(
+    () => window.JIHANKI_MUSEUM?.isKept?.("photo-02") || false,
+  );
+  if (museumBeforePreserve || !museumAfterPreserve)
+    fail(spec.name + ": PRESERVE did not add photo-02 to the visitor Museum.");
+  forecourtActionCoverage.push("PRESERVE / save canonical source to personal Museum");
+
+  await activate(page.locator("#game-action-7"));
+  await activate(page.locator('#screen-content [data-game-panel="status"]'));
   await page.waitForFunction(
     () =>
       /SAVE \/ STATUS/i.test(
@@ -1594,12 +1562,13 @@ async function runViewport(browser, spec) {
     { timeout: 10000 },
   );
   await activate(page.locator("#screen-content [data-game-return]"));
-  await page
-    .locator("#screen-content .crt-game-scene")
-    .waitFor({ state: "visible", timeout: 10000 });
-  forecourtActionCoverage.push("STATUS / open and return");
-
+  await page.locator("#screen-content .crt-game-context").waitFor({ state: "visible", timeout: 10000 });
   await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
+  forecourtActionCoverage.push("STATUS / open and return through Context");
+
+  await activate(page.locator("#game-action-7"));
+  await activate(page.locator('#screen-content [data-game-panel="notebook"]'));
   await page.waitForFunction(
     () =>
       /FIELD NOTEBOOK/i.test(
@@ -1609,14 +1578,15 @@ async function runViewport(browser, spec) {
     { timeout: 10000 },
   );
   await activate(page.locator("#screen-content [data-game-notebook-return]"));
-  await page
-    .locator("#screen-content .crt-game-scene")
-    .waitFor({ state: "visible", timeout: 10000 });
-  forecourtActionCoverage.push("NOTEBOOK / open and return");
+  await page.locator("#screen-content .crt-game-context").waitFor({ state: "visible", timeout: 10000 });
+  await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
+  forecourtActionCoverage.push("NOTEBOOK / open and return through Context");
 
-  // Use the physical MEMORY / PICK UP control, then verify Pocket and dialog focus.
+  // MEMORY / PICK UP remains machine-owned; Pocket is reached through CONTEXT.
   await activate(page.locator("#memory-button"));
   await activate(page.locator("#game-action-7"));
+  await activate(page.locator('#screen-content [data-game-panel="pocket"]'));
   await page.waitForFunction(
     () =>
       /CARBON SLIP/i.test(
@@ -1673,11 +1643,23 @@ async function runViewport(browser, spec) {
         ": closing Pocket details did not return focus to its initiating control.",
     );
 
-  // The fourth round control crosses into Return Channel without leaving the cabinet.
+  // Leave Pocket, then Context, before FOLLOW is used on the Forecourt scene.
+  await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-context").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-scene").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+
+  // FOLLOW enters Return Channel from the Forecourt without leaving the cabinet.
   if (spec.mobile) {
-    await activate(page.locator("#game-action-4"));
+    await activate(page.locator("#game-action-2"));
   } else {
-    await page.locator("#game-action-4").focus();
+    await page.locator("#game-action-2").focus();
     await page.keyboard.press("Enter");
   }
   await page.waitForFunction(
@@ -1692,110 +1674,145 @@ async function runViewport(browser, spec) {
     path: location.pathname,
     currentView: window.JIHANKI_MACHINE?.getState?.().currentView || null,
     screenText: document.getElementById("screen-content")?.innerText || "",
-    actionFourName:
-      document.getElementById("game-action-4")?.getAttribute("aria-label") ||
-      "",
+    actionTwoName:
+      document.getElementById("game-action-2")?.getAttribute("aria-label") || "",
   }));
   if (
     returnChannel.path !== new URL(cabinetUrl).pathname ||
     returnChannel.currentView !== "game"
   )
-    fail(
-      spec.name +
-        ": Return Channel did not remain in the original cabinet CRT.",
-    );
-  if (!/OPERATE THE COOLING RELAY/i.test(returnChannel.actionFourName))
-    fail(
-      spec.name +
-        ": the fourth physical control did not update to the Return Channel mapping.",
-    );
+    fail(spec.name + ": Return Channel did not remain in the original cabinet CRT.");
+  if (!/FOLLOW — Follow the next connected trace or record/i.test(returnChannel.actionTwoName))
+    fail(spec.name + ": Return Channel changed the permanent FOLLOW control label.");
 
-  // Complete the authored mechanism prerequisites, then test the initial STEADY hypothesis.
-  await activate(page.locator("#game-action-1")); // inspect three contacts
-  await activate(page.locator("#game-action-2")); // read three pulses / pause
-  await activate(page.locator("#game-action-3")); // seat the Carbon Slip
-  await activate(page.locator("#game-action-4")); // power the cooling relay
   const returnChannelActionCoverage = [
-    "RELAY / inspect",
-    "PIPE / listen",
-    "USE SLIP / seat Carbon Slip",
-    "COOLING / power relay",
+    "INSPECT / inspect relay plate",
+    "LISTEN / read return-pipe pulses",
   ];
-  await activate(page.locator("#game-action-5")); // compare STEADY: must be wrong, not incomplete
+  await activate(page.locator("#game-action-1"));
+  await activate(page.locator("#game-action-3"));
+  await page.waitForFunction(
+    () =>
+      /MARKS INSPECTED/i.test(document.getElementById("screen-content")?.innerText || "") &&
+      /3 PULSES \/ PAUSE/i.test(document.getElementById("screen-content")?.innerText || ""),
+    null,
+    { timeout: 10000 },
+  );
+
+  // Scene-specific puzzle operations are contextual tools, not new meanings for the round bank.
+  await activate(page.locator("#game-action-7"));
+  await page.locator("#screen-content .crt-game-context").waitFor({ state: "visible", timeout: 10000 });
+  const clickContextHotspot = async (id) => {
+    const control = page.locator('#screen-content [data-game-hotspot="' + id + '"]');
+    await control.waitFor({ state: "visible", timeout: 10000 });
+    await activate(control);
+  };
+  const slipTool = page.locator('#screen-content [data-game-hotspot="slip-slot"]');
+  await slipTool.waitFor({ state: "visible", timeout: 10000 });
+  if (await slipTool.isEnabled()) {
+    await activate(slipTool);
+  } else {
+    const slipState = await slipTool.innerText();
+    if (!/already seated/i.test(slipState))
+      fail(spec.name + ": the Carbon Slip tool was disabled before the slip was seated: " + slipState);
+  }
+
+  const ensureContextFlag = async (target, statePattern, desiredState, label) => {
+    const control = page.locator('#screen-content [data-game-hotspot="' + target + '"]');
+    await control.waitFor({ state: "visible", timeout: 10000 });
+    let current = await control.innerText();
+    if (!statePattern.test(current)) {
+      await activate(control);
+      await control.waitFor({ state: "visible", timeout: 10000 });
+      current = await control.innerText();
+    }
+    if (!desiredState.test(current))
+      fail(spec.name + ": " + label + " did not reach its required Context state: " + current);
+  };
+  await ensureContextFlag(
+    "cooling-switch",
+    /CURRENT STATE \/ VIBRATING/i,
+    /CURRENT STATE \/ VIBRATING/i,
+    "Cooling Relay",
+  );
+  await ensureContextFlag(
+    "pulse-cycle-selector",
+    /CURRENT CYCLE \/ STEADY/i,
+    /CURRENT CYCLE \/ STEADY/i,
+    "Pipe Cycle / initial STEADY hypothesis",
+  );
+  returnChannelActionCoverage.push("CONTEXT / seat slip, ensure relay vibrating, ensure THREE / REST");
+
+  await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
+
+  // Test the initial STEADY hypothesis: it must be wrong, not incomplete.
+  await activate(page.locator("#game-action-4"));
   const wrongCycleText = await page.locator("#screen-content").innerText();
   if (!/blurred band/i.test(wrongCycleText))
-    fail(
-      spec.name +
-        ": STEADY comparison did not explain the blurred, misaligned result.",
-    );
+    fail(spec.name + ": STEADY comparison did not explain the blurred, misaligned result.");
   if (/THREE MARKS \/ RECORDED/i.test(wrongCycleText))
-    fail(
-      spec.name +
-        ": the incorrect STEADY cycle incorrectly completed Three Marks.",
-    );
+    fail(spec.name + ": the incorrect STEADY cycle incorrectly completed Three Marks.");
   returnChannelActionCoverage.push("COMPARE / reject STEADY");
 
-  const cycleControlName = await page
-    .locator("#game-action-6")
-    .getAttribute("aria-label");
-  if (!/STEADY AND THREE \/ REST/i.test(cycleControlName || ""))
-    fail(
-      spec.name +
-        ": the sixth Return Channel control does not expose the CYCLE action accessibly.",
-    );
-  await activate(page.locator("#game-action-6")); // select THREE / REST
-  const selectedCycleText = await page.locator("#screen-content").innerText();
-  if (!/THREE \/ REST/.test(selectedCycleText))
-    fail(
-      spec.name +
-        ": selecting CYCLE did not expose THREE / REST in the CRT state.",
-    );
-  returnChannelActionCoverage.push("CYCLE / select THREE / REST");
-  await activate(page.locator("#game-action-5"));
-  await page.waitForFunction(
-    () =>
-      /THREE MARKS \/ RECORDED/i.test(
-        document.getElementById("screen-content")?.innerText || "",
-      ),
-    null,
-    { timeout: 10000 },
-  );
-  const completedMechanismText = await page
-    .locator("#screen-content")
-    .innerText();
-  if (!/THREE MARKS \/ RECORDED/i.test(completedMechanismText))
-    fail(
-      spec.name +
-        ": the successful THREE / REST comparison did not record the discovery.",
-    );
-
-  // Rewards belong in Pocket, not as duplicate prose in the CRT status line.
+  // CYCLE is a scene tool in CONTEXT; it is not the permanent meaning of control 06.
   await activate(page.locator("#game-action-7"));
+  await ensureContextFlag(
+    "pulse-cycle-selector",
+    /CURRENT CYCLE \/ THREE \/ REST/i,
+    /CURRENT CYCLE \/ THREE \/ REST/i,
+    "Pipe Cycle / solved THREE / REST hypothesis",
+  );
   await page.waitForFunction(
     () =>
-      /RETURN-CHANNEL RUBBING/i.test(
-        document.getElementById("screen-content")?.innerText || "",
-      ),
+      /CURRENT CYCLE \/ THREE \/ REST/i.test(document.getElementById("screen-content")?.innerText || ""),
     null,
     { timeout: 10000 },
   );
-  returnChannelActionCoverage.push("POCKET / inspect reward");
-  const immediatePocketText = await page.locator("#screen-content").innerText();
-  if (!/CARBON SLIP/i.test(immediatePocketText))
-    fail(
-      spec.name + ": the Pocket lost the source Carbon Slip after discovery.",
-    );
-  if (!/RETURN-CHANNEL RUBBING/i.test(immediatePocketText))
-    fail(
-      spec.name +
-        ": the successful THREE / REST comparison did not preserve the fictional rubbing in Pocket.",
-    );
-  await activate(page.locator("#screen-content [data-game-return]"));
+  returnChannelActionCoverage.push("CONTEXT / select THREE / REST");
+  await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
+  await activate(page.locator("#game-action-4"));
+  await page.waitForFunction(
+    () => {
+      try {
+        const save = JSON.parse(
+          localStorage.getItem("jihanki.game-engine.save.v1") || "null",
+        );
+        return (
+          save?.state?.questProgress?.["quest-three-marks"]?.status ===
+          "complete"
+        );
+      } catch {
+        return false;
+      }
+    },
+    null,
+    { timeout: 10000 },
+  );
+  const completedMechanismText = await page.locator("#screen-content").innerText();
+  if (!/MACHINE RESPONSE RECORDED|THREE MARKS/i.test(completedMechanismText))
+    fail(spec.name + ": the successful comparison did not report an accepted machine action.");
+
+  // POCKET is a Context destination; preserve the existing reward and source slip.
+  await activate(page.locator("#game-action-7"));
+  await activate(page.locator('#screen-content [data-game-panel="pocket"]'));
   await page.waitForFunction(
     () =>
-      /RETURN CHANNEL/i.test(
-        document.getElementById("screen-content")?.innerText || "",
-      ),
+      /RETURN-CHANNEL RUBBING/i.test(document.getElementById("screen-content")?.innerText || ""),
+    null,
+    { timeout: 10000 },
+  );
+  returnChannelActionCoverage.push("CONTEXT / inspect Pocket reward");
+  const immediatePocketText = await page.locator("#screen-content").innerText();
+  if (!/CARBON SLIP/i.test(immediatePocketText) || !/RETURN-CHANNEL RUBBING/i.test(immediatePocketText))
+    fail(spec.name + ": Pocket did not preserve the source Carbon Slip and fictional rubbing.");
+  await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-context").waitFor({ state: "visible", timeout: 10000 });
+  await activate(page.locator("#game-action-8"));
+  await page.waitForFunction(
+    () =>
+      /RETURN CHANNEL/i.test(document.getElementById("screen-content")?.innerText || ""),
     null,
     { timeout: 10000 },
   );
@@ -1811,7 +1828,8 @@ async function runViewport(browser, spec) {
     animations: "disabled",
   });
 
-  await activate(page.locator("#game-action-8"));
+  await activate(page.locator("#game-action-7"));
+  await activate(page.locator('#screen-content [data-game-panel="notebook"]'));
   await page.waitForFunction(
     () =>
       /FIELD NOTEBOOK/i.test(
@@ -1821,10 +1839,10 @@ async function runViewport(browser, spec) {
     { timeout: 10000 },
   );
   await activate(page.locator("#screen-content [data-game-notebook-return]"));
-  await page
-    .locator("#screen-content .crt-game-scene")
-    .waitFor({ state: "visible", timeout: 10000 });
-  returnChannelActionCoverage.push("NOTEBOOK / open and return");
+  await page.locator("#screen-content .crt-game-context").waitFor({ state: "visible", timeout: 10000 });
+  await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
+  returnChannelActionCoverage.push("NOTEBOOK / open and return through Context");
 
   // HOME must preserve the game save. Reload and re-enter through the same PHOTO record.
   await activate(page.locator("#home-button"));
@@ -1880,7 +1898,26 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 10000 },
   );
+  const restoredSceneText = await page.locator("#screen-content").innerText();
+  if (!/RETURN CHANNEL/i.test(restoredSceneText)) {
+    // A new save starts in the Forecourt; an existing save may restore Return Channel.
+    await activate(page.locator("#game-action-2"));
+    await page.waitForFunction(
+      () =>
+        /RETURN CHANNEL/i.test(document.getElementById("screen-content")?.innerText || ""),
+      null,
+      { timeout: 10000 },
+    );
+  } else {
+    // Re-entry correctly restores the saved Return Channel scene; do not reinterpret FOLLOW as scene entry.
+    await page.waitForFunction(
+      () => window.JIHANKI_MACHINE?.getState?.().currentView === "game",
+      null,
+      { timeout: 10000 },
+    );
+  }
   await activate(page.locator("#game-action-7"));
+  await activate(page.locator('#screen-content [data-game-panel="pocket"]'));
   await page.waitForFunction(
     () =>
       /CARBON SLIP/i.test(
@@ -1912,6 +1949,10 @@ async function runViewport(browser, spec) {
     fullPage: true,
     animations: "disabled",
   });
+  await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-context").waitFor({ state: "visible", timeout: 10000 });
+  await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
   await activate(page.locator("#home-button"));
   await page.waitForFunction(
     () => window.JIHANKI_MACHINE?.getState?.().activeCategory === null,
