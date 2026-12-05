@@ -159,7 +159,10 @@ async function writeOrCheck(root, mode) {
   ];
   for (const [relative, value] of files) {
     const target = path.join(path.resolve(root), relative);
-    const expected = JSON.stringify(value, null, 2) + "\n";
+    const expected =
+      relative === "documents/search-index.json"
+        ? JSON.stringify(value) + "\n"
+        : JSON.stringify(value, null, 2) + "\n";
     if (mode === "write") {
       await mkdir(path.dirname(target), { recursive: true });
       await writeFile(target, expected);

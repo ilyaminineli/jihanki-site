@@ -11,7 +11,9 @@ const origin = "https://jihanki.invalid/";
 const required = new Set(["./", "./index.html"]);
 const cssQueue = [];
 const core = [
-  "data/documents.json",
+  "data/documents/index.json",
+  "data/documents/search-index.json",
+  "data/events/index.json",
   "data/media-manifest.json",
   "data/game/world.json",
   "data/game/schemas.json",
