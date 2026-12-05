@@ -381,13 +381,7 @@ function legacySnapshot(overrides = {}) {
     waitedSpotIds: [],
     viewedArchiveRecordIds: [],
     flags: { "paper-seated": true },
-    questStates: {
-      "three-marks": {
-        status: "active",
-        completedAt: null,
-        rewardGranted: false,
-      },
-    },
+    questStates: {},
     notebookEntries: [
       {
         id: "field-001",
@@ -447,28 +441,44 @@ test("compatible legacy ESM saves migrate once and keep the original keys untouc
 test("legacy completed prerequisite state is downgraded to ready when the current solution condition is unproven", async () => {
   const api = await apiPromise;
   const storage = new MemoryStorage();
-  const config = definition();
-  config.quests[0].solutionConditions = [
-    { type: "flag-set", flag: "cycle-selected", value: true },
-  ];
-  const legacy = legacySnapshot({
-    inventoryObjectIds: ["paper", "rubbing"],
+  const world = JSON.parse(
+    await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
+  );
+  const legacy = {
+    schemaVersion: 1,
+    currentSceneId: "machine-interior",
+    visitedSceneIds: ["cabinet-forecourt", "machine-interior"],
+    inventoryObjectIds: ["obj-carbon-slip", "obj-return-rubbing"],
+    inspectedObjectIds: [],
+    inspectedSpotIds: ["relay-plate"],
+    heardSpotIds: ["return-pipe"],
+    usedSpotIds: ["slip-slot"],
+    waitedSpotIds: [],
+    viewedArchiveRecordIds: [],
+    flags: {
+      "carbon-slip-seated": true,
+      "cooling-relay-on": true,
+    },
     questStates: {
-      "three-marks": {
+      "quest-three-marks": {
         status: "complete",
         completedAt: "2026-12-01T11:02:00.000Z",
         rewardGranted: true,
       },
     },
-  });
+    notebookEntries: [],
+    settings: { reducedMotion: false },
+    eventLog: [],
+  };
   storage.setItem("jihanki.game.save.v1", JSON.stringify(legacy));
 
-  const engine = api.create({ ...config, storage });
+  const engine = api.create({ world, storage });
   const snapshot = engine.getSnapshot();
-  assert.equal(snapshot.questProgress["three-marks"].status, "ready");
-  assert.equal(snapshot.questProgress["three-marks"].rewardGranted, false);
-  assert.equal(snapshot.questProgress["three-marks"].completedAt, null);
+  assert.equal(snapshot.questProgress["quest-three-marks"].status, "ready");
+  assert.equal(snapshot.questProgress["quest-three-marks"].rewardGranted, false);
+  assert.equal(snapshot.questProgress["quest-three-marks"].completedAt, null);
   assert.ok(snapshot.inventoryObjectIds.includes("obj-return-rubbing"));
+  assert.notEqual(snapshot.flags["three-pulse-cycle-selected"], true);
   assert.equal(snapshot.persistence.loadedFrom, "legacy-primary");
 });
 
