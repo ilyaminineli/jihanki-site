@@ -22,50 +22,78 @@ async function readJson(file) {
 }
 
 function safeRelative(relative) {
-  return typeof relative === "string" &&
+  return (
+    typeof relative === "string" &&
     relative.length > 0 &&
     !path.isAbsolute(relative) &&
-    !relative.split("/").includes("..");
+    !relative.split("/").includes("..")
+  );
 }
 
 function blockText(blocks, document, seen = new Set()) {
-  const sectionMap = new Map((document.sections || []).map((section) => [section.id, section]));
-  return (blocks || []).map((block) => {
-    if (!block || typeof block !== "object") return "";
-    if (block.type === "include-fragment") {
-      const key = "fragment:" + block.fragmentId;
-      if (seen.has(key)) return "";
-      const next = new Set(seen);
-      next.add(key);
-      return blockText(document.sharedFragments?.[block.fragmentId] || [], document, next);
-    }
-    if (block.type === "include-section") {
-      const key = "section:" + block.sectionId;
-      if (seen.has(key)) return "";
-      const next = new Set(seen);
-      next.add(key);
-      return blockText(sectionMap.get(block.sectionId)?.blocks || [], document, next);
-    }
-    const values = [block.text, block.label, block.alt, block.caption];
-    if (Array.isArray(block.items)) {
-      for (const item of block.items) {
-        if (typeof item === "string") values.push(item);
-        else if (item && typeof item === "object")
-          values.push(item.label, item.value, item.alt, item.caption);
+  const sectionMap = new Map(
+    (document.sections || []).map((section) => [section.id, section]),
+  );
+  return (blocks || [])
+    .map((block) => {
+      if (!block || typeof block !== "object") return "";
+      if (block.type === "include-fragment") {
+        const key = "fragment:" + block.fragmentId;
+        if (seen.has(key)) return "";
+        const next = new Set(seen);
+        next.add(key);
+        return blockText(
+          document.sharedFragments?.[block.fragmentId] || [],
+          document,
+          next,
+        );
       }
-    }
-    return values.filter((value) => typeof value === "string" && value.trim()).join(" ");
-  }).filter(Boolean).join(" ");
+      if (block.type === "include-section") {
+        const key = "section:" + block.sectionId;
+        if (seen.has(key)) return "";
+        const next = new Set(seen);
+        next.add(key);
+        return blockText(
+          sectionMap.get(block.sectionId)?.blocks || [],
+          document,
+          next,
+        );
+      }
+      const values = [block.text, block.label, block.alt, block.caption];
+      if (Array.isArray(block.items)) {
+        for (const item of block.items) {
+          if (typeof item === "string") values.push(item);
+          else if (item && typeof item === "object")
+            values.push(item.label, item.value, item.alt, item.caption);
+        }
+      }
+      return values
+        .filter((value) => typeof value === "string" && value.trim())
+        .join(" ");
+    })
+    .filter(Boolean)
+    .join(" ");
 }
 
 function publicText(document) {
-  const sections = (document.sections || []).map((section) => [
-    section.title,
-    blockText(section.blocks, document),
-  ].filter(Boolean).join(" "));
-  const fragments = Object.values(document.sharedFragments || {}).map((blocks) => blockText(blocks, document));
-  const credits = (document.credits || []).flatMap((item) => [item.role, item.name]);
-  const testimony = (document.testimony || []).flatMap((item) => [item.speaker, item.text, item.context, item.handling]);
+  const sections = (document.sections || []).map((section) =>
+    [section.title, blockText(section.blocks, document)]
+      .filter(Boolean)
+      .join(" "),
+  );
+  const fragments = Object.values(document.sharedFragments || {}).map(
+    (blocks) => blockText(blocks, document),
+  );
+  const credits = (document.credits || []).flatMap((item) => [
+    item.role,
+    item.name,
+  ]);
+  const testimony = (document.testimony || []).flatMap((item) => [
+    item.speaker,
+    item.text,
+    item.context,
+    item.handling,
+  ]);
   const presentation = document.presentation || {};
   return [
     document.id,
@@ -85,25 +113,33 @@ function publicText(document) {
     ...testimony,
     ...sections,
     ...fragments,
-  ].filter((value) => typeof value === "string" && value.trim()).join(" ");
+  ]
+    .filter((value) => typeof value === "string" && value.trim())
+    .join(" ");
 }
 
 export function createTerms(value) {
-  const text = String(value || "").normalize("NFC").toLocaleLowerCase();
+  const text = String(value || "")
+    .normalize("NFC")
+    .toLocaleLowerCase();
   const terms = new Set();
   const words = text.match(/[\p{L}\p{N}]+(?:[’'._-][\p{L}\p{N}]+)*/gu) || [];
   for (const word of words) {
     terms.add(word);
-    for (const part of word.split(/[’'._-]+/u)) if (part.length > 1) terms.add(part);
+    for (const part of word.split(/[’'._-]+/u))
+      if (part.length > 1) terms.add(part);
   }
-  const cjkRuns = text.match(/[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaffー]+/gu) || [];
+  const cjkRuns =
+    text.match(/[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaffー]+/gu) || [];
   for (const run of cjkRuns) {
     terms.add(run);
     const chars = [...run];
     for (let i = 0; i < chars.length - 1; i += 1)
       terms.add(chars.slice(i, i + 2).join(""));
   }
-  return [...terms].filter((term) => term.length > 1).sort((a, b) => a.localeCompare(b));
+  return [...terms]
+    .filter((term) => term.length > 1)
+    .sort((a, b) => a.localeCompare(b));
 }
 
 export async function buildIndexes(root) {
@@ -118,8 +154,10 @@ export async function buildIndexes(root) {
   for (const entry of manifest.documents) {
     if (!entry || typeof entry.id !== "string" || ids.has(entry.id))
       throw new Error("Invalid or duplicate manifest ID: " + String(entry?.id));
-    if (!safeRelative(entry.path)) throw new Error("Unsafe document path for " + entry.id);
-    if (paths.has(entry.path)) throw new Error("Duplicate document body path: " + entry.path);
+    if (!safeRelative(entry.path))
+      throw new Error("Unsafe document path for " + entry.id);
+    if (paths.has(entry.path))
+      throw new Error("Duplicate document body path: " + entry.path);
     ids.add(entry.id);
     paths.add(entry.path);
     const target = path.resolve(dataRoot, entry.path);
@@ -130,7 +168,10 @@ export async function buildIndexes(root) {
       throw new Error("Manifest/body mismatch: " + entry.id);
     const visibility = entry.visibility || "public";
     if (visibility !== "internal")
-      searchDocuments.push({ id: entry.id, terms: createTerms(publicText(document)) });
+      searchDocuments.push({
+        id: entry.id,
+        terms: createTerms(publicText(document)),
+      });
     if (entry.path.startsWith("events/") && visibility !== "internal")
       events.push({
         id: entry.id,
@@ -140,9 +181,10 @@ export async function buildIndexes(root) {
         path: entry.path,
       });
   }
-  events.sort((a, b) =>
-    String(a.date || "").localeCompare(String(b.date || "")) ||
-    a.id.localeCompare(b.id)
+  events.sort(
+    (a, b) =>
+      String(a.date || "").localeCompare(String(b.date || "")) ||
+      a.id.localeCompare(b.id),
   );
   searchDocuments.sort((a, b) => a.id.localeCompare(b.id));
   return {
@@ -171,11 +213,14 @@ async function writeOrCheck(root, mode) {
       try {
         actual = await readFile(target, "utf8");
       } catch (error) {
-        if (error.code === "ENOENT") throw new Error("Missing generated index: " + relative);
+        if (error.code === "ENOENT")
+          throw new Error("Missing generated index: " + relative);
         throw error;
       }
       if (actual !== expected)
-        throw new Error("Stale generated index: " + relative + " (run with --write)");
+        throw new Error(
+          "Stale generated index: " + relative + " (run with --write)",
+        );
     }
   }
   return {
@@ -184,22 +229,36 @@ async function writeOrCheck(root, mode) {
   };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
+) {
   try {
     const args = parseArgs(process.argv.slice(2));
     if (args.help)
-      process.stdout.write("Usage: node scripts/build-document-index.mjs --root <data-directory> --write|--check\n");
+      process.stdout.write(
+        "Usage: node scripts/build-document-index.mjs --root <data-directory> --write|--check\n",
+      );
     else {
       if (!args.root || !args.mode)
-        throw new Error("Provide --root and exactly one of --write or --check.");
+        throw new Error(
+          "Provide --root and exactly one of --write or --check.",
+        );
       const result = await writeOrCheck(args.root, args.mode);
       process.stdout.write(
-        "Document indexes " + (args.mode === "write" ? "written" : "checked") +
-        ": " + result.documents + " public documents, " + result.events + " dated events.\n"
+        "Document indexes " +
+          (args.mode === "write" ? "written" : "checked") +
+          ": " +
+          result.documents +
+          " public documents, " +
+          result.events +
+          " dated events.\n",
       );
     }
   } catch (error) {
-    process.stderr.write("Document index build failed: " + error.message + "\n");
+    process.stderr.write(
+      "Document index build failed: " + error.message + "\n",
+    );
     process.exitCode = 1;
   }
 }

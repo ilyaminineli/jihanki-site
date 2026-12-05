@@ -4,19 +4,10 @@
   "documentType": "travel-diary",
   "date": "2026-08-01",
   "status": "source-derived",
-  "languages": [
-    "en"
-  ],
+  "languages": ["en"],
   "projectId": "japan-expedition",
-  "recordIds": [
-    "daily-2026-08-01"
-  ],
-  "tags": [
-    "Japan",
-    "Mount Fuji",
-    "climb",
-    "pilgrimage"
-  ],
+  "recordIds": ["daily-2026-08-01"],
+  "tags": ["Japan", "Mount Fuji", "climb", "pilgrimage"],
   "sections": [
     {
       "id": "climbing-mount-fuji",

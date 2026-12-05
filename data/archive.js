@@ -376,7 +376,8 @@ const ARCHIVE = {
     {
       id: "photo-16",
       title: "The lakes from above",
-      description: "A broad elevated view over the Fuji Five Lakes region from the end of the Mt. Fuji Panoramic Ropeway.",
+      description:
+        "A broad elevated view over the Fuji Five Lakes region from the end of the Mt. Fuji Panoramic Ropeway.",
       date: "2026-08-10T13:38",
       type: "image",
       category: "photo",
@@ -1468,12 +1469,7 @@ const ARCHIVE = {
       description:
         "A blue-lit aisle of fighting-game cabinets inside an Akihabara arcade. This is the canonical archive image for the arcade scene; the alternate catalogue entry, previously titled as a club interior, has been consolidated here.",
       metadata: {
-        related: [
-          "photo-21",
-          "photo-22",
-          "photo-100",
-          "daily-2026-07-24",
-        ],
+        related: ["photo-21", "photo-22", "photo-100", "daily-2026-07-24"],
         locations: ["Akihabara", "Tokyo"],
       },
     },
@@ -3999,14 +3995,23 @@ const ARCHIVE = {
 
     {
       id: "photo-260",
-      title: "Microphone and mechanical music boxes at Kawaguchiko Music Forest Museum",
+      title:
+        "Microphone and mechanical music boxes at Kawaguchiko Music Forest Museum",
       date: "2026-07-30T18:24",
       type: "image",
       category: "photo",
       group: "Kawaguchiko / Music Forest Museum",
       file: "media/photo/photos_from_japan/July/30/kawaguchiko_music_forest_museum/30.7.26.18.24.jpg",
-      description: "A portable microphone / recorder and several mechanical music boxes photographed inside Kawaguchiko Music Forest Museum.",
-      metadata: { locations: ["Kawaguchiko Music Forest Museum", "Kawaguchiko", "Yamanashi"], related: ["photo-230"] },
+      description:
+        "A portable microphone / recorder and several mechanical music boxes photographed inside Kawaguchiko Music Forest Museum.",
+      metadata: {
+        locations: [
+          "Kawaguchiko Music Forest Museum",
+          "Kawaguchiko",
+          "Yamanashi",
+        ],
+        related: ["photo-230"],
+      },
     },
     {
       id: "photo-261",
@@ -4016,19 +4021,29 @@ const ARCHIVE = {
       category: "photo",
       group: "Lake Motosu / lakeshore signage",
       file: "media/photo/photos_from_japan/July/31/lake_motosu/31.7.26.17.24.jpg",
-      description: "A lakeshore warning sign at Lake Motosu (本栖湖) describing restrictions concerning lake trout. Eli confirms the photograph was taken at Lake Motosu.",
+      description:
+        "A lakeshore warning sign at Lake Motosu (本栖湖) describing restrictions concerning lake trout. Eli confirms the photograph was taken at Lake Motosu.",
       metadata: { locations: ["Lake Motosuko", "Yamanashi"] },
     },
     {
       id: "photo-262",
-      title: "Four-engine transport aircraft at Kawaguchiko Motor and Aviation Museum",
+      title:
+        "Four-engine transport aircraft at Kawaguchiko Motor and Aviation Museum",
       date: "2026-08-03T11:03",
       type: "image",
       category: "photo",
       group: "Kawaguchiko / aviation collection",
       file: "media/photo/photos_from_japan/August/3/kawaguchiko_automobile_museum/3.8.26.11.03-2.jpg",
-      description: "A large four-engine transport aircraft on outdoor display at Kawaguchiko Motor and Aviation Museum. The orange nose and number 27 are visible; the museum location is confirmed by Eli.",
-      metadata: { locations: ["Kawaguchiko Motor and Aviation Museum", "Narusawa", "Yamanashi"], related: ["photo-252", "daily-2026-08-03"] },
+      description:
+        "A large four-engine transport aircraft on outdoor display at Kawaguchiko Motor and Aviation Museum. The orange nose and number 27 are visible; the museum location is confirmed by Eli.",
+      metadata: {
+        locations: [
+          "Kawaguchiko Motor and Aviation Museum",
+          "Narusawa",
+          "Yamanashi",
+        ],
+        related: ["photo-252", "daily-2026-08-03"],
+      },
     },
     {
       id: "photo-263",
@@ -4038,7 +4053,8 @@ const ARCHIVE = {
       category: "photo",
       group: "Mount Fuji / unidentified viewpoint",
       file: "media/photo/photos_from_japan/August/4/unidentified_location/4.8.26.09.40-5.jpg",
-      description: "Mount Fuji rises above a dense bank of clouds across a lakeside foreground. The exact viewpoint and lake are not remembered; no more specific locality is assigned.",
+      description:
+        "Mount Fuji rises above a dense bank of clouds across a lakeside foreground. The exact viewpoint and lake are not remembered; no more specific locality is assigned.",
       metadata: { locations: ["Mount Fuji"] },
     },
     {
@@ -4049,8 +4065,18 @@ const ARCHIVE = {
       category: "photo",
       group: "Mt. Fuji Panoramic Ropeway / upper-terminal panorama",
       file: "media/photo/photos_from_japan/August/10/mt_fuji_panoramic_ropeway/10.8.26.13.37.jpg",
-      description: "A view from the end of the Mt. Fuji Panoramic Ropeway, confirmed by Eli.",
-      metadata: { locations: ["Mt. Fuji Panoramic Ropeway", "Tenjoyama", "Lake Kawaguchi", "Fujikawaguchiko", "Yamanashi"], related: ["photo-134", "photo-16", "photo-187", "photo-188"] },
+      description:
+        "A view from the end of the Mt. Fuji Panoramic Ropeway, confirmed by Eli.",
+      metadata: {
+        locations: [
+          "Mt. Fuji Panoramic Ropeway",
+          "Tenjoyama",
+          "Lake Kawaguchi",
+          "Fujikawaguchiko",
+          "Yamanashi",
+        ],
+        related: ["photo-134", "photo-16", "photo-187", "photo-188"],
+      },
     },
     {
       id: "photo-265",
@@ -4060,7 +4086,8 @@ const ARCHIVE = {
       category: "photo",
       group: "Kyoto / night walk",
       file: "media/photo/photos_from_japan/August/11/kyoto_night_walk/11.8.26.20.02.jpg",
-      description: "A narrow residential lane with bicycles and warm street lighting, photographed during the Kyoto stay. The exact street is not identified.",
+      description:
+        "A narrow residential lane with bicycles and warm street lighting, photographed during the Kyoto stay. The exact street is not identified.",
       metadata: { locations: ["Kyoto"], related: ["daily-2026-08-road-trip"] },
     },
     {
@@ -4071,7 +4098,8 @@ const ARCHIVE = {
       category: "photo",
       group: "Kyoto / departure and transit",
       file: "media/photo/photos_from_japan/August/12/kyoto_departure/12.8.26.07.34.jpg",
-      description: "An urban intersection photographed as the travellers were leaving Kyoto. The exact locality and route segment are not remembered.",
+      description:
+        "An urban intersection photographed as the travellers were leaving Kyoto. The exact locality and route segment are not remembered.",
       metadata: { locations: ["Kyoto"], related: ["daily-2026-08-road-trip"] },
     },
     {
@@ -4082,8 +4110,12 @@ const ARCHIVE = {
       category: "photo",
       group: "Iga-Ueno / Ueno Castle at night",
       file: "media/photo/photos_from_japan/August/14/iga_ueno_castle_night/14.8.26.19.35.jpg",
-      description: "A vermilion bridge over the castle grounds at night, with illuminated white walls beyond it.",
-      metadata: { locations: ["Ueno Castle (Iga-Ueno)", "Iga-Ueno", "Iga City", "Mie"], related: ["photo-167", "photo-172", "photo-268"] },
+      description:
+        "A vermilion bridge over the castle grounds at night, with illuminated white walls beyond it.",
+      metadata: {
+        locations: ["Ueno Castle (Iga-Ueno)", "Iga-Ueno", "Iga City", "Mie"],
+        related: ["photo-167", "photo-172", "photo-268"],
+      },
     },
     {
       id: "photo-268",
@@ -4093,8 +4125,12 @@ const ARCHIVE = {
       category: "photo",
       group: "Iga-Ueno / Ueno Castle at night",
       file: "media/photo/photos_from_japan/August/14/iga_ueno_castle_night/14.8.26.19.36.jpg",
-      description: "A closer view up the stone stairway and across the illuminated white castle walls at Ueno Castle (Iga-Ueno).",
-      metadata: { locations: ["Ueno Castle (Iga-Ueno)", "Iga-Ueno", "Iga City", "Mie"], related: ["photo-167", "photo-172", "photo-267"] },
+      description:
+        "A closer view up the stone stairway and across the illuminated white castle walls at Ueno Castle (Iga-Ueno).",
+      metadata: {
+        locations: ["Ueno Castle (Iga-Ueno)", "Iga-Ueno", "Iga City", "Mie"],
+        related: ["photo-167", "photo-172", "photo-267"],
+      },
     },
     {
       id: "photo-269",
@@ -4104,7 +4140,8 @@ const ARCHIVE = {
       category: "photo",
       group: "Takismana / Session with Tongue Drums",
       file: "media/photo/photos_from_japan/August/16/takismana_tongue_drum_session/16.8.26.12.10.jpg",
-      description: "Takismana's portable recording setup, including a recorder, microphones and a steel tongue drum. Eli confirms this is the equipment she used for her existing Session with Tongue Drums audio recording; this photograph documents the session setup rather than creating a second session record.",
+      description:
+        "Takismana's portable recording setup, including a recorder, microphones and a steel tongue drum. Eli confirms this is the equipment she used for her existing Session with Tongue Drums audio recording; this photograph documents the session setup rather than creating a second session record.",
       metadata: { related: ["session-tongue-drums"] },
     },
     {
@@ -4115,7 +4152,8 @@ const ARCHIVE = {
       category: "photo",
       group: "Tokyo / expressway and return journey",
       file: "media/photo/photos_from_japan/August/19/tokyo_expressway/19.8.26.09.37-3.jpg",
-      description: "An expressway sign marks the Joban and Tohoku expressway directions, with Tokyo Skytree visible in the distance. Eli confirms the photograph is from the Tokyo expressway.",
+      description:
+        "An expressway sign marks the Joban and Tohoku expressway directions, with Tokyo Skytree visible in the distance. Eli confirms the photograph is from the Tokyo expressway.",
       metadata: { locations: ["Tokyo"] },
     },
     {
@@ -4126,8 +4164,12 @@ const ARCHIVE = {
       category: "photo",
       group: "Miyukihama to Kawaguchiko / return drive",
       file: "media/photo/photos_from_japan/August/14/miyukihama_to_kawaguchiko_return/14.8.26.21.44-7.jpg",
-      description: "A view of a rain-soaked road and intersection during the drive from Miyukihama toward Kawaguchiko. The exact junction is not remembered.",
-      metadata: { locations: ["Miyukihama", "Kawaguchiko"], related: ["photo-168", "photo-92"] },
+      description:
+        "A view of a rain-soaked road and intersection during the drive from Miyukihama toward Kawaguchiko. The exact junction is not remembered.",
+      metadata: {
+        locations: ["Miyukihama", "Kawaguchiko"],
+        related: ["photo-168", "photo-92"],
+      },
     },
   ],
   utau: [

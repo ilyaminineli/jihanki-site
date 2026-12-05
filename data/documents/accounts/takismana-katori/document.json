@@ -4,13 +4,9 @@
   "documentType": "first-person-account",
   "date": "2026",
   "status": "source-derived",
-  "languages": [
-    "en"
-  ],
+  "languages": ["en"],
   "projectId": "japan-expedition",
-  "recordIds": [
-    "takismana-katori"
-  ],
+  "recordIds": ["takismana-katori"],
   "tags": [
     "Takismana",
     "Katori Jingū",

@@ -4,9 +4,7 @@
   "documentType": "travel-diary",
   "date": "2026-07-25",
   "status": "source-derived",
-  "languages": [
-    "en"
-  ],
+  "languages": ["en"],
   "projectId": "japan-expedition",
   "recordIds": [
     "daily-2026-07-25",
@@ -23,12 +21,7 @@
     "eli-fx-uno-misaki-step-1",
     "eli-fx-uno-misaki-step-2"
   ],
-  "tags": [
-    "Japan",
-    "Uno-Misaki Tunnel",
-    "Shiki",
-    "field recording"
-  ],
+  "tags": ["Japan", "Uno-Misaki Tunnel", "Shiki", "field recording"],
   "sections": [
     {
       "id": "15-30-onsen-yurari",
@@ -45,12 +38,7 @@
         {
           "type": "list",
           "ordered": false,
-          "items": [
-            "Lake Saiko.",
-            "Lake Motosuko.",
-            "Cave springs.",
-            "Onsen."
-          ]
+          "items": ["Lake Saiko.", "Lake Motosuko.", "Cave springs.", "Onsen."]
         }
       ]
     },

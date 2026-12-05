@@ -5,10 +5,7 @@
   "date": "2026-12-01",
   "status": "internal",
   "visibility": "internal",
-  "languages": [
-    "ru",
-    "en"
-  ],
+  "languages": ["ru", "en"],
   "tags": [
     "Julia",
     "photo review",

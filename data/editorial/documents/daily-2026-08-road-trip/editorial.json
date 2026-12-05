@@ -11,10 +11,7 @@
   ],
   "companionAccountProvenance": {
     "sourcePath": "docs/notes/records_131_132_kawaguchiko_kyoto_osaka_en.md",
-    "sourceRecordIds": [
-      131,
-      132
-    ],
+    "sourceRecordIds": [131, 132],
     "integrationNote": "Contributor first-person experiences and estimates remain attributed recollections; external reference identifications are labelled separately; unresolved details remain unresolved."
   }
 }

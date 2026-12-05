@@ -4,9 +4,7 @@
   "documentType": "companion-diary-summary",
   "date": "2026-08",
   "status": "source-derived",
-  "languages": [
-    "en"
-  ],
+  "languages": ["en"],
   "projectId": "japan-expedition",
   "recordIds": [
     "dynakyris-japan-corroborations",

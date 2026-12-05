@@ -14,18 +14,12 @@
       "id": "kadoya-shop-address",
       "statement": "The Fuji Five Lakes tourism listing gives the shop address as Nagahama 1338-7, Fujikawaguchiko.",
       "status": "externally-listed",
-      "citationIds": [
-        "fuji-five-lakes-kadoya-listing"
-      ]
+      "citationIds": ["fuji-five-lakes-kadoya-listing"]
     },
     {
       "id": "kadoya-shared-place",
       "statement": "The exterior photograph, the old shop counter and Takismana's Performance fragment 02 are all from Kadoya Shoten.",
-      "recordIds": [
-        "photo-183",
-        "photo-29",
-        "dance-2"
-      ]
+      "recordIds": ["photo-183", "photo-29", "dance-2"]
     }
   ],
   "citations": [
@@ -34,9 +28,7 @@
       "type": "regional-tourism-listing",
       "title": "Fuji Five Lakes tourism listing — Kadoya Shoten",
       "url": "https://fujisan.ne.jp/sightseeing/1860/",
-      "supports": [
-        "kadoya-shop-address"
-      ],
+      "supports": ["kadoya-shop-address"],
       "context": "The source note uses this listing for the shop's Nagahama 1338-7 address."
     }
   ]

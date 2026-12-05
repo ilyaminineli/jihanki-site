@@ -4,20 +4,10 @@
   "documentType": "travel-diary",
   "date": "2026-07-22",
   "status": "source-derived",
-  "languages": [
-    "en"
-  ],
+  "languages": ["en"],
   "projectId": "japan-expedition",
-  "recordIds": [
-    "daily-2026-07-22"
-  ],
-  "tags": [
-    "Japan",
-    "Saiko",
-    "SAIKONEON",
-    "jihanki",
-    "Aokigahara"
-  ],
+  "recordIds": ["daily-2026-07-22"],
+  "tags": ["Japan", "Saiko", "SAIKONEON", "jihanki", "Aokigahara"],
   "sections": [
     {
       "id": "overview",
@@ -205,9 +195,7 @@
         {
           "type": "list",
           "ordered": false,
-          "items": [
-            "Establishing temporary rituals."
-          ]
+          "items": ["Establishing temporary rituals."]
         }
       ]
     },

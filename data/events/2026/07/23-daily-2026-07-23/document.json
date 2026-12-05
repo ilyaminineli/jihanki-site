@@ -4,20 +4,10 @@
   "documentType": "travel-diary",
   "date": "2026-07-23",
   "status": "source-derived",
-  "languages": [
-    "en"
-  ],
+  "languages": ["en"],
   "projectId": "japan-expedition",
-  "recordIds": [
-    "daily-2026-07-23"
-  ],
-  "tags": [
-    "Japan",
-    "Saiko",
-    "Koba-san",
-    "map pins",
-    "Fujisan"
-  ],
+  "recordIds": ["daily-2026-07-23"],
+  "tags": ["Japan", "Saiko", "Koba-san", "map pins", "Fujisan"],
   "sections": [
     {
       "id": "10-18-message-from-koba-san",

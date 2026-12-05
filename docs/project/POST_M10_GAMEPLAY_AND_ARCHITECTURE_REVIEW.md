@@ -60,15 +60,15 @@ The ESM work is a useful starting point, but it should not automatically be decl
 docs/design/JIHANKI_GAMEPLAY_DIRECTION.md describes the preferred stable physical grammar:
 
 | Position | Stable meaning |
-|---:|---|
-| 1 | INSPECT |
-| 2 | TRACE |
-| 3 | LISTEN |
-| 4 | OPERATE |
-| 5 | COMPARE |
-| 6 | STATUS |
-| 7 | POCKET |
-| 8 | NOTEBOOK |
+| -------: | -------------- |
+|        1 | INSPECT        |
+|        2 | TRACE          |
+|        3 | LISTEN         |
+|        4 | OPERATE        |
+|        5 | COMPARE        |
+|        6 | STATUS         |
+|        7 | POCKET         |
+|        8 | NOTEBOOK       |
 
 The current GAME_ACTIONS_BY_SCENE table in js/game/cabinet-host.mjs maps different actions to positions in each scene. The first position is FACE, RELAY or PORTAL depending on the scene; Memory Weave uses several positions for endpoint-specific archive actions and a return action, displacing the stable Pocket/Notebook positions.
 
@@ -93,10 +93,10 @@ The current validator also contains scenario-specific assertions for Three Marks
 
 Approximate source sizes at the audit baseline:
 
-| File | Approximate size | Main responsibilities |
-|---|---:|---|
-| js/machine.js | 96 KB / 2,725 lines | Machine transitions, transactions, archive rendering/navigation, artifact window, map return, museum, collection and maintenance coordination |
-| js/game/cabinet-host.mjs | 62 KB / 1,777 lines | Game host, input/action mapping, CRT rendering, Pocket, Notebook, dialogs, archive handoff, save tools and machine integration |
+| File                     |    Approximate size | Main responsibilities                                                                                                                         |
+| ------------------------ | ------------------: | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| js/machine.js            | 96 KB / 2,725 lines | Machine transitions, transactions, archive rendering/navigation, artifact window, map return, museum, collection and maintenance coordination |
+| js/game/cabinet-host.mjs | 62 KB / 1,777 lines | Game host, input/action mapping, CRT rendering, Pocket, Notebook, dialogs, archive handoff, save tools and machine integration                |
 
 A large file is not automatically a defect. The problem is when multiple responsibilities share mutable state without a clear owner, or when a behaviour is implemented in more than one place.
 
@@ -118,16 +118,16 @@ Keep one player-facing application: the existing JIHANKI cabinet in index.html. 
 
 Target responsibilities:
 
-| Component | Responsibility | Must not own |
-|---|---|---|
-| Canonical game data | Scenes, objects, investigations, typed archive references, authored text and mechanism definitions | Runtime DOM or visitor save |
-| Game domain runtime | State transitions, condition evaluation, actions, effects, progression and event emission | Cabinet geometry, archive transaction state or DOM |
-| Persistence | Versioned game save, backup, import, recovery and migration | Collection, credits, receipts or canonical archive mutation |
-| Cabinet host | Connect game state and actions to the original cabinet controls and machine APIs | A second copy of game rules or machine transaction arbitration |
-| CRT renderer | Concise scene state, orientation, mechanism display and immediate feedback | Long-form archive reading or persistence |
-| Machine panels | Expanded evidence, object details, Notebook history and save tools in the existing artifact window | A second modal/window lifecycle |
-| Archive bridge | Open canonical archive records and restore the saved trace context | Duplicated archive source text or media |
-| Shared machine systems | Existing audio, transactions, Collection, map, chronology, maintenance and artifact lifecycle | Parallel game-only replacements |
+| Component              | Responsibility                                                                                     | Must not own                                                   |
+| ---------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Canonical game data    | Scenes, objects, investigations, typed archive references, authored text and mechanism definitions | Runtime DOM or visitor save                                    |
+| Game domain runtime    | State transitions, condition evaluation, actions, effects, progression and event emission          | Cabinet geometry, archive transaction state or DOM             |
+| Persistence            | Versioned game save, backup, import, recovery and migration                                        | Collection, credits, receipts or canonical archive mutation    |
+| Cabinet host           | Connect game state and actions to the original cabinet controls and machine APIs                   | A second copy of game rules or machine transaction arbitration |
+| CRT renderer           | Concise scene state, orientation, mechanism display and immediate feedback                         | Long-form archive reading or persistence                       |
+| Machine panels         | Expanded evidence, object details, Notebook history and save tools in the existing artifact window | A second modal/window lifecycle                                |
+| Archive bridge         | Open canonical archive records and restore the saved trace context                                 | Duplicated archive source text or media                        |
+| Shared machine systems | Existing audio, transactions, Collection, map, chronology, maintenance and artifact lifecycle      | Parallel game-only replacements                                |
 
 A high-level flow:
 
@@ -139,14 +139,14 @@ The runtime owns game state. The machine owns physical controls and machine inte
 
 Split js/game/cabinet-host.mjs incrementally into focused modules:
 
-| Suggested module | Responsibility |
-|---|---|
-| js/game/game-controls.mjs | Stable eight-button grammar and scene target binding |
-| js/game/game-renderer.mjs | CRT scene, hotspot and concise state rendering |
-| js/game/game-panels.mjs | Status, Pocket and Notebook presentation |
+| Suggested module                | Responsibility                                          |
+| ------------------------------- | ------------------------------------------------------- |
+| js/game/game-controls.mjs       | Stable eight-button grammar and scene target binding    |
+| js/game/game-renderer.mjs       | CRT scene, hotspot and concise state rendering          |
+| js/game/game-panels.mjs         | Status, Pocket and Notebook presentation                |
 | js/game/game-archive-bridge.mjs | Canonical record open, trace context and return handoff |
-| js/game/game-save-ui.mjs | Save export/import/recovery/reset presentation |
-| js/game/cabinet-host.mjs | Thin lifecycle coordinator |
+| js/game/game-save-ui.mjs        | Save export/import/recovery/reset presentation          |
+| js/game/cabinet-host.mjs        | Thin lifecycle coordinator                              |
 
 Names and exact interfaces are proposals for the later design/implementation plan. Preserve a single state owner; do not extract a function while copying its mutable state into another module.
 
@@ -303,14 +303,14 @@ A personal hypothesis must not automatically become a canonical archive relation
 
 The following milestones are proposed additions after M10. The milestone roadmap contains the short descriptions and acceptance gates. All statuses remain **proposed / not started** until separately reviewed.
 
-| Milestone | Priority | Outcome |
-|---|---|---|
-| M11 — Unified Gameplay Runtime | P0 | One authoritative engine, state contract, condition vocabulary and save/migration path |
-| M12 — Stable Control Grammar | P0 | Stable eight-button meanings and contextual targets |
-| M13 — Declarative Mechanics | P1 | Reusable validated conditions, mechanism state, actions and effects |
-| M14 — Cabinet Host Modularisation | P1 | Focused host modules and staged machine coordinator extraction |
-| M15 — Archive Investigation Toolkit | P2 | Reusable authored investigations using canonical record and relationship IDs |
-| M16 — Player Experience Acceptance | P2 | Uncoached visitor tests, physical-device usability and complete acceptance evidence |
+| Milestone                           | Priority | Outcome                                                                                |
+| ----------------------------------- | -------- | -------------------------------------------------------------------------------------- |
+| M11 — Unified Gameplay Runtime      | P0       | One authoritative engine, state contract, condition vocabulary and save/migration path |
+| M12 — Stable Control Grammar        | P0       | Stable eight-button meanings and contextual targets                                    |
+| M13 — Declarative Mechanics         | P1       | Reusable validated conditions, mechanism state, actions and effects                    |
+| M14 — Cabinet Host Modularisation   | P1       | Focused host modules and staged machine coordinator extraction                         |
+| M15 — Archive Investigation Toolkit | P2       | Reusable authored investigations using canonical record and relationship IDs           |
+| M16 — Player Experience Acceptance  | P2       | Uncoached visitor tests, physical-device usability and complete acceptance evidence    |
 
 ### Recommended order
 
@@ -371,4 +371,4 @@ Before starting any milestone:
 
 ---
 
-*End of deferred review. No implementation is implied by this document.*
+_End of deferred review. No implementation is implied by this document._

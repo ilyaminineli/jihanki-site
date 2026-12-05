@@ -443,7 +443,6 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
 
 ---
 
-
 ## M10 — Modular Archive Data Architecture
 
 **Status:** Complete on `game-design` after exact-head deletion verification (5 December 2026). QA: 149/149; archive/reference integrity, offline shell, media manifest and desktop/mobile Chromium all passed in [run 47468864990](https://github.com/ilyaminineli/jihanki-site/actions/runs/47468864990); QA baseline [run 47468864969](https://github.com/ilyaminineli/jihanki-site/actions/runs/47468864969).
@@ -477,7 +476,6 @@ Milestones describe outcomes, not dates. Work may overlap where dependencies all
 ### Migration boundary
 
 M10 is a data-architecture milestone, not a content rewrite or a gameplay redesign. Ambiguous records remain ambiguous. The original archive catalogue, dates, media assets, relationship graph, game-world schema and player-facing machine layout remain unchanged unless a separate approved task requires a change.
-
 
 ---
 
@@ -537,7 +535,6 @@ Validate the integrated experience with unfamiliar visitors and target devices. 
 **Acceptance:** A first-time visitor can enter, inspect, connect, leave, return and resume without coaching; the CRT and machine window have clear complementary roles; wrong states are understandable and reversible; keyboard, touch, screen reader, reduced motion, muted audio, save recovery and archive/transaction isolation are checked on one exact candidate commit.
 
 **Recommended order:** M11 → M12 → M13 → M14 → M15 → M16. Do not start new content expansion until M11–M13 have made the runtime and mechanic model coherent, and the existing investigations have passed uncoached evaluation.
-
 
 ## 4. Cross-cutting rules and implementation gates
 

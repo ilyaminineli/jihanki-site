@@ -4,20 +4,10 @@
   "documentType": "first-person-account",
   "date": "2026-08-01",
   "status": "source-derived",
-  "languages": [
-    "en"
-  ],
+  "languages": ["en"],
   "projectId": "japan-expedition",
-  "recordIds": [
-    "takismana-fujisan"
-  ],
-  "tags": [
-    "Takismana",
-    "Mount Fuji",
-    "climb",
-    "crater",
-    "goshuin"
-  ],
+  "recordIds": ["takismana-fujisan"],
+  "tags": ["Takismana", "Mount Fuji", "climb", "crater", "goshuin"],
   "sections": [
     {
       "id": "overview",

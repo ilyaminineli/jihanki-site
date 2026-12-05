@@ -6,7 +6,8 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const readJson = (relative) => JSON.parse(readFileSync(path.join(root, relative), "utf8"));
+const readJson = (relative) =>
+  JSON.parse(readFileSync(path.join(root, relative), "utf8"));
 
 function createRuntime() {
   const requested = [];
@@ -21,13 +22,25 @@ function createRuntime() {
       const target = path.resolve(root, relative);
       if (!target.startsWith(root + path.sep) || !existsSync(target))
         return { ok: false, status: 404, json: async () => null };
-      return { ok: true, json: async () => JSON.parse(readFileSync(target, "utf8")) };
+      return {
+        ok: true,
+        json: async () => JSON.parse(readFileSync(target, "utf8")),
+      };
     },
     console: { error: (...args) => errors.push(args.join(" ")) },
   });
-  const source = readFileSync(path.join(root, "js/archive-documents.js"), "utf8");
+  const source = readFileSync(
+    path.join(root, "js/archive-documents.js"),
+    "utf8",
+  );
   vm.runInContext(source, context, { filename: "js/archive-documents.js" });
-  return { api: context.window.JIHANKI_DOCUMENTS, ready: context.window.JIHANKI_DOCUMENTS_READY, requested, errors, context };
+  return {
+    api: context.window.JIHANKI_DOCUMENTS,
+    ready: context.window.JIHANKI_DOCUMENTS_READY,
+    requested,
+    errors,
+    context,
+  };
 }
 
 test("document boot fetches indexes only and leaves every body unloaded", async () => {
@@ -44,7 +57,9 @@ test("document boot fetches indexes only and leaves every body unloaded", async 
 test("opening one public document fetches only its body and caches repeat loads", async () => {
   const runtime = createRuntime();
   assert.equal(await runtime.ready, true);
-  const entry = runtime.api.entries().find((item) => item.id === "daily-2026-07-25");
+  const entry = runtime.api
+    .entries()
+    .find((item) => item.id === "daily-2026-07-25");
   assert.ok(entry);
   const before = runtime.requested.length;
   const document = await runtime.api.load(entry.id);
@@ -64,8 +79,15 @@ test("editorial proof stays in its sidecar and outside visitor search/rendering"
   const entry = runtime.api.entries().find((item) => item.id === id);
   assert.ok(entry?.editorialPath);
   const editorial = readJson(path.join("data", entry.editorialPath));
-  assert.ok(editorial.citations.some((item) => item.url === "https://fujisan.ne.jp/sightseeing/1860/"));
-  assert.equal(runtime.api.searchText(id).includes("fujisan.ne.jp/sightseeing/1860"), false);
+  assert.ok(
+    editorial.citations.some(
+      (item) => item.url === "https://fujisan.ne.jp/sightseeing/1860/",
+    ),
+  );
+  assert.equal(
+    runtime.api.searchText(id).includes("fujisan.ne.jp/sightseeing/1860"),
+    false,
+  );
   await runtime.api.load(id);
   const html = runtime.api.render(id);
   assert.equal(html.includes("Sources and citations"), false);

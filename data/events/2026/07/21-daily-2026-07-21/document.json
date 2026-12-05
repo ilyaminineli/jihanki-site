@@ -4,19 +4,10 @@
   "documentType": "travel-diary",
   "date": "2026-07-21",
   "status": "source-derived",
-  "languages": [
-    "en"
-  ],
+  "languages": ["en"],
   "projectId": "japan-expedition",
-  "recordIds": [
-    "daily-2026-07-21"
-  ],
-  "tags": [
-    "Japan",
-    "arrival",
-    "transit",
-    "Tokyo"
-  ],
+  "recordIds": ["daily-2026-07-21"],
+  "tags": ["Japan", "arrival", "transit", "Tokyo"],
   "sections": [
     {
       "id": "overview",

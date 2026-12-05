@@ -4,19 +4,10 @@
   "documentType": "travel-diary",
   "date": "2026-08-18",
   "status": "source-derived",
-  "languages": [
-    "en"
-  ],
+  "languages": ["en"],
   "projectId": "japan-expedition",
-  "recordIds": [
-    "daily-2026-08-18"
-  ],
-  "tags": [
-    "Japan",
-    "SAIKONEON",
-    "morning dance",
-    "residency"
-  ],
+  "recordIds": ["daily-2026-08-18"],
+  "tags": ["Japan", "SAIKONEON", "morning dance", "residency"],
   "sections": [
     {
       "id": "overview",

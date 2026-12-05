@@ -4,15 +4,9 @@
   "documentType": "creative-work",
   "date": "2026",
   "status": "published",
-  "languages": [
-    "ja",
-    "en"
-  ],
+  "languages": ["ja", "en"],
   "projectId": "fuji-six-yokai-video",
-  "recordIds": [
-    "fuji-six-yokai-document",
-    "fuji-six-yokai-video"
-  ],
+  "recordIds": ["fuji-six-yokai-document", "fuji-six-yokai-video"],
   "tags": [
     "Mount Fuji",
     "yōkai",
@@ -48,14 +42,7 @@
       {
         "type": "list",
         "ordered": true,
-        "items": [
-          "上葉山",
-          "水好鬼",
-          "須賀山",
-          "江花師",
-          "下津賀",
-          "保外神"
-        ]
+        "items": ["上葉山", "水好鬼", "須賀山", "江花師", "下津賀", "保外神"]
       }
     ]
   },
@@ -107,14 +94,7 @@
         {
           "type": "list",
           "ordered": false,
-          "items": [
-            "上葉山",
-            "水好鬼",
-            "須賀山",
-            "江花師",
-            "下津賀",
-            "保外神"
-          ]
+          "items": ["上葉山", "水好鬼", "須賀山", "江花師", "下津賀", "保外神"]
         },
         {
           "type": "paragraph",

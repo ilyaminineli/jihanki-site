@@ -4,19 +4,10 @@
   "documentType": "travel-diary",
   "date": "2026-07-27",
   "status": "source-derived",
-  "languages": [
-    "en"
-  ],
+  "languages": ["en"],
   "projectId": "japan-expedition",
-  "recordIds": [
-    "daily-2026-07-27"
-  ],
-  "tags": [
-    "Japan",
-    "Mount Fuji",
-    "Manyōshū",
-    "mountain ascent"
-  ],
+  "recordIds": ["daily-2026-07-27"],
+  "tags": ["Japan", "Mount Fuji", "Manyōshū", "mountain ascent"],
   "sections": [
     {
       "id": "08-00-morning-dance",

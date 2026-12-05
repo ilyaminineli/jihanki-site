@@ -33,10 +33,12 @@
 ### Task 1: Lock the modular reader contract with failing tests
 
 **Files:**
+
 - Create: tests/modular-archive-documents.test.mjs
 - Modify: .github/workflows/validate-archive.yml
 
 **Interfaces:**
+
 - Consumes: the existing JIHANKI_DOCUMENTS_READY and render interface.
 - Produces: a runnable contract test for index-first boot, load-on-demand, cached repeat loads, editorial exclusion and internal visibility.
 
@@ -50,6 +52,7 @@
 ### Task 2: Add deterministic migration and generated-index tests
 
 **Files:**
+
 - Create: scripts/migrate-legacy-documents.mjs
 - Create: scripts/build-document-index.mjs
 - Create: tests/document-index-build.test.mjs
@@ -61,6 +64,7 @@
 - Create: data/editorial/documents/**/editorial.json
 
 **Interfaces:**
+
 - Consumes: legacy schemaVersion 1 payload from a caller-supplied source file; stable document IDs and exact document objects.
 - Produces: schemaVersion 2 manifest, event projection, per-document bodies, editorial sidecars and a compact search index.
 
@@ -74,12 +78,14 @@
 ### Task 3: Switch the document runtime to lazy loading
 
 **Files:**
+
 - Modify: js/archive-documents.js
 - Modify: js/machine.js
 - Modify: js/discovery.js only if compact search terms require a compatibility adjustment.
 - Test: tests/modular-archive-documents.test.mjs
 
 **Interfaces:**
+
 - Produces: JIHANKI_DOCUMENTS.load(id), get(id), render(id), searchText(id), ids(), entries() and isLoaded(id).
 - load(id) returns Promise<Document|null>; get/render/searchText remain synchronous.
 
@@ -93,6 +99,7 @@
 ### Task 4: Integrate archive validation, data documentation and offline caching
 
 **Files:**
+
 - Modify: scripts/validate-archive.mjs
 - Modify: scripts/build-service-worker-shell.mjs
 - Modify: sw-shell.js (generated output only)
@@ -102,6 +109,7 @@
 - Modify: docs/agents/WORK_BOARD.md
 
 **Interfaces:**
+
 - Consumes: manifest/body/editorial/event indexes from Task 2 and runtime API from Task 3.
 - Produces: exact ID/path/sidecar integrity checks and offline precaching of indexes only.
 
@@ -115,10 +123,12 @@
 ### Task 5: Remove the monolith after exact-head verification
 
 **Files:**
+
 - Delete: data/documents.json
 - Modify: scripts/validate-archive.mjs, data/README.md and .github/workflows/validate-archive.yml only if a legacy reference remains.
 
 **Interfaces:**
+
 - Consumes: fully validated modular indexes, all document bodies and editorial sidecars.
 - Produces: modular-only runtime and source-of-truth layout.
 

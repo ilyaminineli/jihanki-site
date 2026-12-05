@@ -4,13 +4,9 @@
   "documentType": "field-note",
   "date": "2026-07-22",
   "status": "source-derived",
-  "languages": [
-    "en"
-  ],
+  "languages": ["en"],
   "projectId": "japan-expedition",
-  "recordIds": [
-    "first-jihanki-note"
-  ],
+  "recordIds": ["first-jihanki-note"],
   "tags": [
     "JIHANKI",
     "project origin",

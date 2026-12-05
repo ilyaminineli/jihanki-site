@@ -4,14 +4,9 @@
   "documentType": "creative-work",
   "date": "2026",
   "status": "published",
-  "languages": [
-    "ja",
-    "en"
-  ],
+  "languages": ["ja", "en"],
   "projectId": "shiawase-ga-kowai",
-  "recordIds": [
-    "shiawase-ga-kowai-document"
-  ],
+  "recordIds": ["shiawase-ga-kowai-document"],
   "tags": [
     "UTAU",
     "original song",

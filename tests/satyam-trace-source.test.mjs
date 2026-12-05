@@ -3,7 +3,10 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createBrowserHarness } from "./helpers/browser-harness.mjs";
 
-const documentsIndexUrl = new URL("../data/documents/index.json", import.meta.url);
+const documentsIndexUrl = new URL(
+  "../data/documents/index.json",
+  import.meta.url,
+);
 const dataRootUrl = new URL("../data/", import.meta.url);
 const manifestUrl = new URL("../data/media-manifest.json", import.meta.url);
 
@@ -54,17 +57,37 @@ test("the Satyam 1 trace uses existing, source-backed archive records and media"
   );
 
   const index = JSON.parse(await readFile(documentsIndexUrl, "utf8"));
-  const documentEntry = index.documents.find((entry) => entry.id === visit.documentId);
-  assert.ok(documentEntry, "the visit record must resolve through the canonical manifest");
-  const chapter = JSON.parse(await readFile(new URL(documentEntry.path, dataRootUrl), "utf8"));
+  const documentEntry = index.documents.find(
+    (entry) => entry.id === visit.documentId,
+  );
+  assert.ok(
+    documentEntry,
+    "the visit record must resolve through the canonical manifest",
+  );
+  const chapter = JSON.parse(
+    await readFile(new URL(documentEntry.path, dataRootUrl), "utf8"),
+  );
   const editorial = documentEntry.editorialPath
-    ? JSON.parse(await readFile(new URL(documentEntry.editorialPath, dataRootUrl), "utf8"))
+    ? JSON.parse(
+        await readFile(
+          new URL(documentEntry.editorialPath, dataRootUrl),
+          "utf8",
+        ),
+      )
     : null;
   assert.equal(chapter.id, visit.documentId);
   assert.equal(chapter.status, "source-derived");
   assert.equal(Object.hasOwn(chapter, "sourceProvenance"), false);
-  assert.ok(Array.isArray(editorial?.sourceProvenance) && editorial.sourceProvenance.length > 0);
-  assert.ok(editorial.sourceProvenance.some((entry) => entry.migrationStatus === "migrated-to-json; source-file-removed"));
+  assert.ok(
+    Array.isArray(editorial?.sourceProvenance) &&
+      editorial.sourceProvenance.length > 0,
+  );
+  assert.ok(
+    editorial.sourceProvenance.some(
+      (entry) =>
+        entry.migrationStatus === "migrated-to-json; source-file-removed",
+    ),
+  );
 
   const visitSection = chapter.sections.find(
     (section) =>

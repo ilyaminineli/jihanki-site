@@ -30,7 +30,9 @@ function safeId(value) {
 
 function parseDatePrecision(value) {
   if (typeof value !== "string") return null;
-  const match = /^(\d{4})(?:-(\d{2})(?:-(\d{2})(?:T\d{2}:\d{2})?)?)?$/.exec(value);
+  const match = /^(\d{4})(?:-(\d{2})(?:-(\d{2})(?:T\d{2}:\d{2})?)?)?$/.exec(
+    value,
+  );
   if (!match) return null;
   const year = Number(match[1]);
   const month = match[2] ? Number(match[2]) : null;
@@ -43,7 +45,8 @@ function parseDatePrecision(value) {
       parsed.getUTCFullYear() !== year ||
       parsed.getUTCMonth() !== month - 1 ||
       parsed.getUTCDate() !== day
-    ) throw new Error("Invalid calendar date: " + value);
+    )
+      throw new Error("Invalid calendar date: " + value);
   }
   return { year, month, day };
 }
@@ -55,7 +58,9 @@ function eventSlug(document) {
 }
 
 function bodyPath(document) {
-  const isEvent = ["travel-diary", "event-memory"].includes(document.documentType);
+  const isEvent = ["travel-diary", "event-memory"].includes(
+    document.documentType,
+  );
   if (isEvent) {
     const precision = parseDatePrecision(document.date);
     if (!precision) return "events/undated/" + document.id + "/document.json";
@@ -64,28 +69,53 @@ function bodyPath(document) {
       return "events/" + year + "/undated/" + document.id + "/document.json";
     const month = String(precision.month).padStart(2, "0");
     if (precision.day === null)
-      return "events/" + year + "/" + month + "/" + eventSlug(document) + "/document.json";
+      return (
+        "events/" +
+        year +
+        "/" +
+        month +
+        "/" +
+        eventSlug(document) +
+        "/document.json"
+      );
     const dailyId = /^daily-(\d{4})-(\d{2})-(\d{2})$/.exec(document.id);
     if (
       dailyId &&
       (Number(dailyId[1]) !== precision.year ||
         Number(dailyId[2]) !== precision.month ||
         Number(dailyId[3]) !== precision.day)
-    ) throw new Error("Daily document ID/date mismatch: " + document.id + " / " + document.date);
+    )
+      throw new Error(
+        "Daily document ID/date mismatch: " +
+          document.id +
+          " / " +
+          document.date,
+      );
     const day = String(precision.day).padStart(2, "0");
-    return "events/" + year + "/" + month + "/" + day + "-" + document.id + "/document.json";
+    return (
+      "events/" +
+      year +
+      "/" +
+      month +
+      "/" +
+      day +
+      "-" +
+      document.id +
+      "/document.json"
+    );
   }
-  const directory = {
-    "creative-work": "creative",
-    "project-dossier": "projects",
-    "person-place-memory": "people-places",
-    "travel-journal": "journeys",
-    "field-note": "field-notes",
-    "companion-diary-summary": "people-places",
-    "first-person-account": "accounts",
-    "internal-research-note": "research/internal",
-    "internal-editorial-brief": "editorial/internal",
-  }[document.documentType] || "misc";
+  const directory =
+    {
+      "creative-work": "creative",
+      "project-dossier": "projects",
+      "person-place-memory": "people-places",
+      "travel-journal": "journeys",
+      "field-note": "field-notes",
+      "companion-diary-summary": "people-places",
+      "first-person-account": "accounts",
+      "internal-research-note": "research/internal",
+      "internal-editorial-brief": "editorial/internal",
+    }[document.documentType] || "misc";
   return "documents/" + directory + "/" + document.id + "/document.json";
 }
 
@@ -108,7 +138,11 @@ function extractDocument(document) {
 }
 
 export function planMigration(payload) {
-  if (!payload || payload.schemaVersion !== 1 || !Array.isArray(payload.documents))
+  if (
+    !payload ||
+    payload.schemaVersion !== 1 ||
+    !Array.isArray(payload.documents)
+  )
     throw new Error("Expected schemaVersion 1 with a documents array.");
   const seenIds = new Set();
   const seenPaths = new Set();
@@ -124,11 +158,17 @@ export function planMigration(payload) {
       throw new Error("Missing sections array: " + document.id);
     const relativePath = bodyPath(document);
     const extracted = extractDocument(document);
-    const editorialRelativePath = extracted.editorial ? sidecarPath(document.id) : null;
-    for (const relative of [relativePath, ...(editorialRelativePath ? [editorialRelativePath] : [])]) {
+    const editorialRelativePath = extracted.editorial
+      ? sidecarPath(document.id)
+      : null;
+    for (const relative of [
+      relativePath,
+      ...(editorialRelativePath ? [editorialRelativePath] : []),
+    ]) {
       if (path.isAbsolute(relative) || relative.split("/").includes(".."))
         throw new Error("Unsafe generated path: " + relative);
-      if (seenPaths.has(relative)) throw new Error("Output path collision: " + relative);
+      if (seenPaths.has(relative))
+        throw new Error("Output path collision: " + relative);
       seenPaths.add(relative);
     }
     return {
@@ -155,10 +195,18 @@ export function planMigration(payload) {
   const outputs = plans.flatMap((entry) => [
     { path: entry.path, content: JSON.stringify(entry.body, null, 2) + "\n" },
     ...(entry.editorial
-      ? [{ path: entry.editorialPath, content: JSON.stringify(entry.editorial, null, 2) + "\n" }]
+      ? [
+          {
+            path: entry.editorialPath,
+            content: JSON.stringify(entry.editorial, null, 2) + "\n",
+          },
+        ]
       : []),
   ]);
-  outputs.push({ path: "documents/index.json", content: JSON.stringify(manifest, null, 2) + "\n" });
+  outputs.push({
+    path: "documents/index.json",
+    content: JSON.stringify(manifest, null, 2) + "\n",
+  });
   return { manifest, outputs };
 }
 
@@ -175,27 +223,46 @@ async function ensureAbsent(outputRoot, relativePaths) {
 
 export async function migrate({ source, outputRoot }) {
   if (!source || !outputRoot)
-    throw new Error("Usage: node scripts/migrate-legacy-documents.mjs --source <legacy.json> --output-root <data-directory>");
+    throw new Error(
+      "Usage: node scripts/migrate-legacy-documents.mjs --source <legacy.json> --output-root <data-directory>",
+    );
   const payload = JSON.parse(await readFile(path.resolve(source), "utf8"));
   const plan = planMigration(payload);
   const root = path.resolve(outputRoot);
-  await ensureAbsent(root, plan.outputs.map((item) => item.path));
+  await ensureAbsent(
+    root,
+    plan.outputs.map((item) => item.path),
+  );
   for (const item of plan.outputs) {
     const target = path.join(root, item.path);
     await mkdir(path.dirname(target), { recursive: true });
     await writeFile(target, item.content, { flag: "wx" });
   }
-  return { documents: plan.manifest.documents.length, files: plan.outputs.length };
+  return {
+    documents: plan.manifest.documents.length,
+    files: plan.outputs.length,
+  };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
+) {
   try {
     const args = parseArgs(process.argv.slice(2));
     if (args.help) {
-      process.stdout.write("Usage: node scripts/migrate-legacy-documents.mjs --source <legacy.json> --output-root <data-directory>\n");
+      process.stdout.write(
+        "Usage: node scripts/migrate-legacy-documents.mjs --source <legacy.json> --output-root <data-directory>\n",
+      );
     } else {
       const result = await migrate(args);
-      process.stdout.write("Extracted " + result.documents + " documents into " + result.files + " files.\n");
+      process.stdout.write(
+        "Extracted " +
+          result.documents +
+          " documents into " +
+          result.files +
+          " files.\n",
+      );
     }
   } catch (error) {
     process.stderr.write("Document migration failed: " + error.message + "\n");

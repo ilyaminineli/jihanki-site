@@ -1885,8 +1885,7 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       label: "TAGONOURA / VIEW FROM THE TOWER",
     },
   ],
-  "photo-76": [
-  ],
+  "photo-76": [],
   "photo-86": [
     {
       id: "photo-12",
@@ -1894,8 +1893,7 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       label: "SAME VILLAGE / BELL AND ROCK GARDEN",
     },
   ],
-  "photo-99": [
-  ],
+  "photo-99": [],
   "photo-103": [
     {
       id: "daily-2026-07-22",

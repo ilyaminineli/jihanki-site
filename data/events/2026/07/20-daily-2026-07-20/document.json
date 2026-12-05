@@ -4,19 +4,10 @@
   "documentType": "travel-diary",
   "date": "2026-07-20",
   "status": "source-derived",
-  "languages": [
-    "en"
-  ],
+  "languages": ["en"],
   "projectId": "japan-expedition",
-  "recordIds": [
-    "daily-2026-07-20"
-  ],
-  "tags": [
-    "Japan",
-    "departure",
-    "travel",
-    "chronology"
-  ],
+  "recordIds": ["daily-2026-07-20"],
+  "tags": ["Japan", "departure", "travel", "chronology"],
   "sections": [
     {
       "id": "overview",

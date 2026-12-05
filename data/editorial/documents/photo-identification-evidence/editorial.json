@@ -13,9 +13,7 @@
     {
       "id": "nagahama-photo-event-identification",
       "statement": "photo-180 documents the Nagahama Furusato Festival on 15 August 2026; photo-179 is a separate image timestamped 2 August 2026.",
-      "recordIds": [
-        "photo-180"
-      ],
+      "recordIds": ["photo-180"],
       "citationIds": [
         "fujikawaguchiko-nagahama-festival",
         "walkerplus-nagahama-festival"
@@ -28,9 +26,7 @@
       "type": "municipal-event-reference",
       "title": "Fujikawaguchiko Town — Nagahama Furusato Festival",
       "url": "https://www.town.fujikawaguchiko.lg.jp/ka/info.php?if_id=740",
-      "supports": [
-        "nagahama-photo-event-identification"
-      ],
+      "supports": ["nagahama-photo-event-identification"],
       "context": "Public event reference retained as corroboration for the named festival and date; it does not establish a photograph's exact camera position."
     },
     {
@@ -38,9 +34,7 @@
       "type": "event-listing",
       "title": "Walkerplus — 2026 Nagahama Furusato Festival listing",
       "url": "https://www.walkerplus.com/event/ar0419e195711/data.html",
-      "supports": [
-        "nagahama-photo-event-identification"
-      ],
+      "supports": ["nagahama-photo-event-identification"],
       "context": "Secondary event listing retained as corroboration for the named festival and date."
     }
   ]

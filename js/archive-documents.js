@@ -136,7 +136,28 @@
     );
   }
 
-  const NOTE_STYLES = new Set(["origin","field-journal","travel-atlas","memory-record","event-record","dossier","evidence-note","broadcast-fiction","sonic-dossier","place-memory","departure-record","arrival-record","city-fieldnote","historical-fieldnote","summit-fieldnote","companion-diary","first-person-account","music-work","internal-casefile","internal-review"]);
+  const NOTE_STYLES = new Set([
+    "origin",
+    "field-journal",
+    "travel-atlas",
+    "memory-record",
+    "event-record",
+    "dossier",
+    "evidence-note",
+    "broadcast-fiction",
+    "sonic-dossier",
+    "place-memory",
+    "departure-record",
+    "arrival-record",
+    "city-fieldnote",
+    "historical-fieldnote",
+    "summit-fieldnote",
+    "companion-diary",
+    "first-person-account",
+    "music-work",
+    "internal-casefile",
+    "internal-review",
+  ]);
   const NOTE_TONES = new Set([
     "concept",
     "memory",
@@ -437,7 +458,14 @@
       document.id,
       document.projectId,
       document.cover,
-      ...(document.presentation ? [document.presentation.style,document.presentation.eyebrow,document.presentation.subtitle,document.presentation.heroCaption] : []),
+      ...(document.presentation
+        ? [
+            document.presentation.style,
+            document.presentation.eyebrow,
+            document.presentation.subtitle,
+            document.presentation.heroCaption,
+          ]
+        : []),
       ...(document.recordIds || []),
       ...(document.entityIds || []),
       ...(document.languages || []),
@@ -589,7 +617,11 @@
         return response.json();
       })
       .then((document) => {
-        if (!document || document.id !== key || !Array.isArray(document.sections))
+        if (
+          !document ||
+          document.id !== key ||
+          !Array.isArray(document.sections)
+        )
           throw new Error("Invalid document body: " + key);
         documents.set(key, document);
         return document;
@@ -613,14 +645,27 @@
 
   async function search(query, options) {
     await ready;
-    const queryTerms = String(query || "").toLocaleLowerCase().trim().split(/\s+/u).filter((term) => term.length > 1);
+    const queryTerms = String(query || "")
+      .toLocaleLowerCase()
+      .trim()
+      .split(/\s+/u)
+      .filter((term) => term.length > 1);
     if (!queryTerms.length) return [];
     const limit = Math.max(1, Math.min(100, Number(options?.limit) || 30));
     return [...searchIndex.entries()]
-      .filter(([, terms]) => queryTerms.every((queryTerm) => terms.some((term) => term.includes(queryTerm))))
+      .filter(([, terms]) =>
+        queryTerms.every((queryTerm) =>
+          terms.some((term) => term.includes(queryTerm)),
+        ),
+      )
       .map(([id]) => {
         const entry = metadata.get(id);
-        return { id, title: entry?.title || id, date: entry?.date || null, documentType: entry?.documentType || null };
+        return {
+          id,
+          title: entry?.title || id,
+          date: entry?.date || null,
+          documentType: entry?.documentType || null,
+        };
       })
       .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))
       .slice(0, limit);
@@ -633,20 +678,39 @@
     .then(async ([manifestResponse, searchResponse]) => {
       if (!manifestResponse.ok || !searchResponse.ok)
         throw new Error("Document indexes could not be fetched");
-      const [manifest, searchPayload] = await Promise.all([manifestResponse.json(), searchResponse.json()]);
-      if (manifest?.schemaVersion !== 2 || !Array.isArray(manifest.documents) ||
-          searchPayload?.schemaVersion !== 1 || !Array.isArray(searchPayload.documents))
+      const [manifest, searchPayload] = await Promise.all([
+        manifestResponse.json(),
+        searchResponse.json(),
+      ]);
+      if (
+        manifest?.schemaVersion !== 2 ||
+        !Array.isArray(manifest.documents) ||
+        searchPayload?.schemaVersion !== 1 ||
+        !Array.isArray(searchPayload.documents)
+      )
         throw new Error("Unsupported modular document index");
       manifest.documents.forEach((entry) => {
-        if (!entry || typeof entry.id !== "string" || !entry.id.trim() || metadata.has(entry.id) ||
-            typeof entry.path !== "string" || (!entry.path.startsWith("events/") && !entry.path.startsWith("documents/")))
+        if (
+          !entry ||
+          typeof entry.id !== "string" ||
+          !entry.id.trim() ||
+          metadata.has(entry.id) ||
+          typeof entry.path !== "string" ||
+          (!entry.path.startsWith("events/") &&
+            !entry.path.startsWith("documents/"))
+        )
           throw new Error("Invalid or duplicate document manifest entry");
         metadata.set(entry.id, entry);
       });
       searchPayload.documents.forEach((entry) => {
-        if (!entry || !metadata.has(entry.id) || metadata.get(entry.id).visibility === "internal" ||
-            !Array.isArray(entry.terms) || searchIndex.has(entry.id) ||
-            entry.terms.some((term) => typeof term !== "string"))
+        if (
+          !entry ||
+          !metadata.has(entry.id) ||
+          metadata.get(entry.id).visibility === "internal" ||
+          !Array.isArray(entry.terms) ||
+          searchIndex.has(entry.id) ||
+          entry.terms.some((term) => typeof term !== "string")
+        )
           throw new Error("Invalid or duplicate document search entry");
         searchIndex.set(entry.id, entry.terms);
       });
@@ -659,20 +723,33 @@
       return true;
     })
     .catch((error) => {
-      console.error("JIHANKI modular document indexes could not be loaded:", error);
+      console.error(
+        "JIHANKI modular document indexes could not be loaded:",
+        error,
+      );
       return false;
     });
 
   window.JIHANKI_DOCUMENTS_READY = ready;
   window.JIHANKI_DOCUMENTS = {
-    get(id) { return documents.get(String(id || "")) || null; },
+    get(id) {
+      return documents.get(String(id || "")) || null;
+    },
     load,
     getAsync: load,
     searchText,
     search,
     render,
-    ids() { return [...metadata.keys()]; },
-    entries() { return [...metadata.values()].filter((entry) => entry.visibility !== "internal"); },
-    isLoaded(id) { return documents.has(String(id || "")); },
+    ids() {
+      return [...metadata.keys()];
+    },
+    entries() {
+      return [...metadata.values()].filter(
+        (entry) => entry.visibility !== "internal",
+      );
+    },
+    isLoaded(id) {
+      return documents.has(String(id || ""));
+    },
   };
 })();

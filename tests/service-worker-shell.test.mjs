@@ -40,9 +40,18 @@ async function createFixture(t) {
       '<script src="./js/audio.js"></script>',
     ].join("\n"),
   );
-  await writeFixture("data/documents/index.json", JSON.stringify({ schemaVersion: 2, documents: [] }));
-  await writeFixture("data/documents/search-index.json", JSON.stringify({ schemaVersion: 1, documents: [] }));
-  await writeFixture("data/events/index.json", JSON.stringify({ schemaVersion: 1, events: [] }));
+  await writeFixture(
+    "data/documents/index.json",
+    JSON.stringify({ schemaVersion: 2, documents: [] }),
+  );
+  await writeFixture(
+    "data/documents/search-index.json",
+    JSON.stringify({ schemaVersion: 1, documents: [] }),
+  );
+  await writeFixture(
+    "data/events/index.json",
+    JSON.stringify({ schemaVersion: 1, events: [] }),
+  );
   await writeFixture("data/media-manifest.json", "{}");
   await writeFixture(
     "data/game/world.json",
