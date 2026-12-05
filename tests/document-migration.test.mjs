@@ -138,3 +138,41 @@ test("migration rejects duplicate IDs and refuses to overwrite existing document
   assert.notEqual(overwrite.status, 0);
   assert.equal(readFileSync(sentinel, "utf8"), "keep-existing");
 });
+
+test("all existing archive documents migrate without changing visitor fields or stable identities", (t) => {
+  const temp = mkdtempSync(path.join(os.tmpdir(), "jihanki-full-document-migration-"));
+  t.after(() => rmSync(temp, { recursive: true, force: true }));
+  const legacyFile = path.join(repoRoot, "data/documents.json");
+  const legacy = readFileSync(legacyFile, "utf8");
+  const original = JSON.parse(legacy);
+  const output = path.join(temp, "data");
+  const result = run(migrationScript, ["--source", legacyFile, "--output-root", output]);
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+  const manifest = readJson(path.join(output, "documents/index.json"));
+  assert.equal(manifest.documents.length, original.documents.length);
+  const ids = new Set(manifest.documents.map((entry) => entry.id));
+  assert.equal(ids.size, original.documents.length);
+  for (const document of original.documents) {
+    const entry = manifest.documents.find((item) => item.id === document.id);
+    assert.ok(entry, "missing manifest entry: " + document.id);
+    const body = readJson(path.join(output, entry.path));
+    const editorialFields = ["sourceDocuments", "sourceProvenance", "companionAccountProvenance", "claims", "citations"];
+    const expectedBody = { ...document };
+    const expectedEditorial = { documentId: document.id };
+    let hasEditorial = false;
+    for (const field of editorialFields) {
+      if (Object.prototype.hasOwnProperty.call(expectedBody, field)) {
+        expectedEditorial[field] = expectedBody[field];
+        delete expectedBody[field];
+        hasEditorial = true;
+      }
+    }
+    assert.deepEqual(body, expectedBody, "visitor document changed: " + document.id);
+    if (hasEditorial) {
+      assert.ok(entry.editorialPath, "editorial sidecar missing: " + document.id);
+      assert.deepEqual(readJson(path.join(output, entry.editorialPath)), expectedEditorial);
+    } else {
+      assert.equal(entry.editorialPath, undefined);
+    }
+  }
+});
