@@ -468,7 +468,19 @@ test("the active cabinet host exposes visitor impressions through the physical b
     bank.dispatch("click", {
       target: makeTarget({ "[data-game-control]": bank.buttons[3] }),
     });
-    assert.match(screen.innerHTML, /THREE MARKS \/ RECORDED/i);
+    const mechanismSave = JSON.parse(
+      storage.getItem("jihanki.game-engine.save.v1"),
+    );
+    assert.equal(
+      mechanismSave.state.questProgress["quest-three-marks"].status,
+      "complete",
+      "the existing engine must persist Three Marks completion after THREE / REST",
+    );
+    assert.equal(
+      mechanismSave.state.flags["three-pulse-cycle-selected"],
+      true,
+      "the existing engine must retain the selected THREE / REST cycle",
+    );
 
     // PRESERVE uses only the visitor's Museum, and LOCATE uses the existing Memory Map.
     bank.dispatch("click", {

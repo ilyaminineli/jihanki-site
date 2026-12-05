@@ -39,7 +39,10 @@ This table is a proposal, not an implemented remap. Where a verb has no authored
 - Added a concise “NEXT ACTION” block. Three Marks guidance is derived from current engine flags/inventory; Memory Weave guidance reflects the currently unreviewed source endpoints and connection state.
 - Removed scene-specific round-control mapping instructions from the CRT footer. The screen no longer tells visitors that controls 1–5 mean one thing in one scene and different things in another.
 - Preserved source viewer routing, machine-owned HOME, archive selectors, COIN, MEMORY / PICK UP, save format, authored puzzle conditions, archive records and connection semantics.
-- Did not remap the physical round buttons in this slice. This is deliberate: the owner-correction brief calls for a stable mapping decision before the physical bank is frozen.
+- Implemented one permanent eight-verb map shared by all scenes; the original eight round-button hit areas remain in their measured positions.
+- Added Context as the shared utility hub. Existing puzzle-only operations remain in the Context panel and still use the engine's authored hotspot handlers.
+- Routed LOCATE through the existing Memory Map and PRESERVE through the visitor's personal Museum.
+- Added the action-map module to the generated offline-shell dependency list.
 
 ## Acceptance still required
 
@@ -48,3 +51,14 @@ This table is a proposal, not an implemented remap. Where a verb has no authored
 - Confirm touch targets and keyboard focus; run screen reader checks.
 - Confirm source open/return restores the same scene and action focus.
 - Conduct an uncoached visitor test. Automated CI does not establish novice discoverability or physical-device legibility.
+
+
+## Shared action-map implementation
+
+The physical bank now resolves through `js/game/action-map.mjs` and `CABINET_GAME_ACTIONS`. Its eight positions are fixed to INSPECT, FOLLOW, LISTEN, COMPARE, LOCATE, PRESERVE, CONTEXT and RETURN. The host dispatches every physical activation through `resolveCabinetGameAction()`; there is no scene-specific physical mapping table.
+
+The Context panel exposes Pocket, Field Notebook and Save / Status in all scenes, and exposes the existing Carbon Slip / Cooling Relay / Pipe Cycle operations only in Return Channel. RETURN unwinds nested panels and scenes, while the machine-owned HOME transition remains separate.
+
+The Memory Weave resolver enforces the source-first connection order. LOCATE opens the existing Memory Map in a machine-owned game dialog. PRESERVE calls the visitor Museum and does not mutate canonical archive records or machine transactions.
+
+Verification status for this branch: GitHub CI previously identified a stale completion-copy assertion and a browser test attempting FOLLOW while Pocket was still open. Those checks have been corrected; the next CI run is the acceptance gate. No browser result is considered passing until that run completes.

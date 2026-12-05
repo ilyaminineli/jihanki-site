@@ -152,6 +152,7 @@ test("the physical game-action bank uses one shared verb map and stays isolated 
   assert.doesNotMatch(host,/querySelectorAll\(["']\.product["']\)|addEventListener\(["']click["'][\s\S]*?\.product/);
   assert.doesNotMatch(host,/coin-button|coinButton/);
   assert.ok(serviceWorkerShell.includes("./css/game-action-buttons.css"));
+  assert.ok(serviceWorkerShell.includes("./js/game/action-map.mjs"));
   assert.match(serviceWorker,/importScripts\(["']\.\/sw-shell\.js["']\)/);
   assert.match(serviceWorker,/const SHELL_CACHE = "jihanki-shell-" \+ self\.JIHANKI_SHELL_VERSION/);
   assert.match(css,/:focus-visible/);

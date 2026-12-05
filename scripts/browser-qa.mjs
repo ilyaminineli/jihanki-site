@@ -1643,6 +1643,18 @@ async function runViewport(browser, spec) {
         ": closing Pocket details did not return focus to its initiating control.",
     );
 
+  // Leave Pocket, then Context, before FOLLOW is used on the Forecourt scene.
+  await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-context").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-scene").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+
   // FOLLOW enters Return Channel from the Forecourt without leaving the cabinet.
   if (spec.mobile) {
     await activate(page.locator("#game-action-2"));
