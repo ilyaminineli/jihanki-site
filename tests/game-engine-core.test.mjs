@@ -740,3 +740,28 @@ test("canonical archive save validation rejects unknown evidence and Notebook pr
   );
   assertRejected(unreviewedConfirmedConnection);
 });
+
+test("repository game validation uses the same classic engine loaded by the cabinet", async () => {
+  const validator = await readFile(
+    new URL("../scripts/validate-game.mjs", import.meta.url),
+    "utf8",
+  );
+  const productionScripts = [
+    "js/game-conditions.js",
+    "js/game-state.js",
+    "js/game-save.js",
+    "js/game-engine.js",
+  ];
+  for (const path of productionScripts) {
+    assert.ok(
+      validator.includes(path),
+      "repository validator must load " + path,
+    );
+  }
+  assert.doesNotMatch(
+    validator,
+    /from\s+["']\.\.\/js\/game\/core\.mjs["']/,
+    "the unmounted ESM engine must not be the production data validator",
+  );
+});
+
