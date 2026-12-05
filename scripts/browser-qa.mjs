@@ -580,7 +580,7 @@ async function runViewport(browser, spec) {
   )
     fail(
       spec.name +
-        ": Forecourt must expose eight enabled actions, including THREADS.",
+        ": Forecourt must expose seven enabled verbs and keep entry-scene RETURN disabled.",
     );
   if (!/COMPARE — Compare the relevant objects or archive records/i.test(forecourt.compareName))
     fail(spec.name + ": Forecourt button 4 must expose the permanent COMPARE verb.");
@@ -777,26 +777,26 @@ async function runViewport(browser, spec) {
             " has no visible keyboard focus indicator.",
         );
     }
-    const threadsAction = await page
-      .locator("#game-action-5")
+    const compareAction = await page
+      .locator("#game-action-4")
       .evaluate((button) => ({
         disabled: button.disabled,
         accessibleName: button.getAttribute("aria-label") || "",
       }));
+    const returnAction = await page
+      .locator("#game-action-8")
+      .evaluate((button) => ({ disabled: button.disabled }));
     if (
-      threadsAction.disabled ||
-      !/Uno-Misaki archive relationship table/i.test(
-        threadsAction.accessibleName,
-      )
+      compareAction.disabled ||
+      !/COMPARE — Compare/i.test(compareAction.accessibleName) ||
+      !returnAction.disabled
     )
-      fail(
-        spec.name +
-          ": Forecourt button 5 must expose the enabled THREADS archive-entry action.",
-      );
+      fail(spec.name + ": Forecourt must expose COMPARE and keep RETURN disabled at entry.");
     actionBankKeyboard = {
       tested: true,
       tabSequence,
-      enabledThreadsEntry: true,
+      enabledCompare: true,
+      returnDisabledAtEntry: true,
     };
   }
 
@@ -1521,6 +1521,35 @@ async function runViewport(browser, spec) {
     { timeout: 10000 },
   );
   forecourtActionCoverage.push("LISTEN / forecourt signal");
+
+  // LOCATE opens the existing geographic Memory Map through the machine-owned dialog.
+  await activate(page.locator("#game-action-5"));
+  await page.locator("#artifact.open").waitFor({ state: "visible", timeout: 10000 });
+  await page.locator("#artifact-content .map-canvas").waitFor({ state: "visible", timeout: 10000 });
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-game-locate-map.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await activate(page.locator("#artifact-close"));
+  await page.waitForFunction(
+    () => !document.getElementById("artifact")?.classList.contains("open"),
+    null,
+    { timeout: 5000 },
+  );
+  forecourtActionCoverage.push("LOCATE / open geographic Memory Map");
+
+  // PRESERVE writes only to the visitor's Museum and leaves canonical archive data untouched.
+  const museumBeforePreserve = await page.evaluate(
+    () => window.JIHANKI_MUSEUM?.isKept?.("photo-02") || false,
+  );
+  await activate(page.locator("#game-action-6"));
+  const museumAfterPreserve = await page.evaluate(
+    () => window.JIHANKI_MUSEUM?.isKept?.("photo-02") || false,
+  );
+  if (museumBeforePreserve || !museumAfterPreserve)
+    fail(spec.name + ": PRESERVE did not add photo-02 to the visitor Museum.");
+  forecourtActionCoverage.push("PRESERVE / save canonical source to personal Museum");
 
   await activate(page.locator("#game-action-7"));
   await activate(page.locator('#screen-content [data-game-panel="status"]'));
