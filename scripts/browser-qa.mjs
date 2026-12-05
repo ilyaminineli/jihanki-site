@@ -538,8 +538,9 @@ async function runViewport(browser, spec) {
       bankLabel: bank?.getAttribute("aria-label"),
       buttonCount: buttons.length,
       enabledButtons: buttons.filter((button) => !button.disabled).length,
-      threadsEnabled: Boolean(buttons[4] && !buttons[4].disabled),
-      threadsName: buttons[4]?.getAttribute("aria-label") || "",
+      compareEnabled: Boolean(buttons[3] && !buttons[3].disabled),
+      compareName: buttons[3]?.getAttribute("aria-label") || "",
+      returnDisabled: Boolean(buttons[7]?.disabled),
       missingNames: buttons
         .filter((button) => !button.getAttribute("aria-label")?.trim())
         .map((button) => button.id),
@@ -573,18 +574,16 @@ async function runViewport(browser, spec) {
     fail(spec.name + ": the action bank lost its accessible group semantics.");
   if (
     forecourt.buttonCount !== 8 ||
-    forecourt.enabledButtons !== 8 ||
-    !forecourt.threadsEnabled
+    forecourt.enabledButtons !== 7 ||
+    !forecourt.compareEnabled ||
+    !forecourt.returnDisabled
   )
     fail(
       spec.name +
         ": Forecourt must expose eight enabled actions, including THREADS.",
     );
-  if (!/Uno-Misaki archive relationship table/i.test(forecourt.threadsName))
-    fail(
-      spec.name +
-        ": Forecourt THREADS does not describe its archive-investigation destination.",
-    );
+  if (!/COMPARE — Compare the relevant objects or archive records/i.test(forecourt.compareName))
+    fail(spec.name + ": Forecourt button 4 must expose the permanent COMPARE verb.");
   if (forecourt.missingNames.length)
     fail(
       spec.name +
@@ -736,7 +735,7 @@ async function runViewport(browser, spec) {
     await page.keyboard.press("Shift+Tab");
     await page.keyboard.press("Tab");
     const tabSequence = [];
-    const expectedControlNumbers = [1, 2, 3, 4, 5, 6, 7, 8];
+    const expectedControlNumbers = [1, 2, 3, 4, 5, 6, 7];
     for (let index = 0; index < expectedControlNumbers.length; index += 1) {
       if (index > 0) await page.keyboard.press("Tab");
       const focused = await page.evaluate(() => ({
@@ -858,7 +857,7 @@ async function runViewport(browser, spec) {
   );
   forecourtActionCoverage.push("FACE / inspect cabinet");
 
-  await activate(page.locator("#game-action-2"));
+  await activate(page.locator('#screen-content .crt-game-hotspot[data-game-hotspot="photo-two"]'));
   await page
     .locator("#artifact.open")
     .waitFor({ state: "visible", timeout: 10000 });
@@ -894,17 +893,14 @@ async function runViewport(browser, spec) {
   forecourtActionCoverage.push("PHOTO / open photo-02 and return");
 
   const memoryWeaveActionCoverage = [];
-  await activate(page.locator("#game-action-5"));
+  await activate(page.locator("#game-action-4"));
   await page.locator("#screen-content .crt-game-memory-weave").waitFor({
     state: "visible",
     timeout: 10000,
   });
   const memoryWeaveIntro = await page.locator("#screen-content").innerText();
   if (!/UNO-MISAKI \/ EVIDENCE TABLE/i.test(memoryWeaveIntro))
-    fail(
-      spec.name +
-        ": Forecourt THREADS did not open the Memory Weave evidence table.",
-    );
+    fail(spec.name + ": COMPARE from Forecourt did not open the Memory Weave.");
 
   const memoryWeaveActionNames = await page
     .locator("#game-action-buttons button[data-game-control]")
@@ -912,14 +908,14 @@ async function runViewport(browser, spec) {
       buttons.map((button) => button.getAttribute("aria-label") || ""),
     );
   const expectedMemoryActionNames = [
-    /Uno-Misaki portal photograph/i,
-    /Uno-Misaki interior photograph/i,
-    /25 July field diary/i,
-    /bicycle-bell recording/i,
-    /TUNNEL audiovisual work/i,
-    /portal and interior photographs/i,
-    /diary, bicycle bell, and audiovisual work/i,
-    /return to Cabinet Forecourt/i,
+    /^INSPECT — /i,
+    /^FOLLOW — /i,
+    /^LISTEN — /i,
+    /^COMPARE — /i,
+    /^LOCATE — /i,
+    /^PRESERVE — /i,
+    /^CONTEXT — /i,
+    /^RETURN — /i,
   ];
   if (
     memoryWeaveActionNames.length !== expectedMemoryActionNames.length ||
@@ -927,10 +923,7 @@ async function runViewport(browser, spec) {
       (pattern, index) => !pattern.test(memoryWeaveActionNames[index] || ""),
     )
   )
-    fail(
-      spec.name +
-        ": Memory Weave action bank does not expose all eight scene-specific accessible names.",
-    );
+    fail(spec.name + ": Memory Weave does not keep the shared eight-button verb vocabulary.");
 
   const openMemoryWeaveSource = async (buttonNumber, recordId) => {
     await activate(page.locator("#game-action-" + buttonNumber));
@@ -947,21 +940,10 @@ async function runViewport(browser, spec) {
         window.JIHANKI_ARCHIVE?.find((record) => record.id === id)?.title || "",
       recordId,
     );
-    const displayedTitle = await page
-      .locator("#artifact .artifact-title")
-      .innerText();
+    const displayedTitle = await page.locator("#artifact .artifact-title").innerText();
     if (!expectedTitle || displayedTitle !== expectedTitle)
-      fail(
-        spec.name +
-          ": Memory Weave action " +
-          buttonNumber +
-          " did not open canonical source " +
-          recordId +
-          ".",
-      );
-    const backToTrace = page.locator(
-      '#artifact [data-game-trace-action="back"]',
-    );
+      fail(spec.name + ": Memory Weave verb " + buttonNumber + " did not open canonical source " + recordId + ".");
+    const backToTrace = page.locator('#artifact [data-game-trace-action="back"]');
     await backToTrace.waitFor({ state: "visible", timeout: 10000 });
     await activate(backToTrace);
     await page.locator("#screen-content .crt-game-memory-weave").waitFor({
@@ -973,32 +955,23 @@ async function runViewport(browser, spec) {
     );
   };
 
-  // Documentary relationship: both photographic endpoints must be opened.
-  await activate(page.locator("#game-action-6"));
-  let memoryGateNotice = await page
-    .locator("#screen-content .crt-game-notice")
-    .innerText();
-  if (
-    !/OPEN BOTH PHOTO \/ PORTAL AND PHOTO \/ INTERIOR/i.test(memoryGateNotice)
-  )
-    fail(
-      spec.name +
-        ": documentary connection did not explain its two unread endpoints.",
-    );
+  const initialEvidenceControls = await page.evaluate(() => ({
+    followDisabled: document.getElementById("game-action-2")?.disabled,
+    compareDisabled: document.getElementById("game-action-4")?.disabled,
+  }));
+  if (!initialEvidenceControls.followDisabled || !initialEvidenceControls.compareDisabled)
+    fail(spec.name + ": Memory Weave exposed FOLLOW/COMPARE before a source was inspected.");
+
+  // Documentary relationship: INSPECT then FOLLOW opens both photographic endpoints.
   await openMemoryWeaveSource(1, "photo-251");
-  await activate(page.locator("#game-action-6"));
-  memoryGateNotice = await page
-    .locator("#screen-content .crt-game-notice")
-    .innerText();
-  if (
-    !/OPEN BOTH PHOTO \/ PORTAL AND PHOTO \/ INTERIOR/i.test(memoryGateNotice)
-  )
-    fail(
-      spec.name +
-        ": documentary connection became available after only one endpoint was viewed.",
-    );
+  if (await page.locator("#game-action-4").isEnabled())
+    fail(spec.name + ": COMPARE became available after only one documentary endpoint.");
+  if (!(await page.locator("#game-action-2").isEnabled()))
+    fail(spec.name + ": FOLLOW did not unlock the next endpoint after INSPECT.");
   await openMemoryWeaveSource(2, "photo-206");
-  await activate(page.locator("#game-action-6"));
+  if (!(await page.locator("#game-action-4").isEnabled()))
+    fail(spec.name + ": COMPARE did not unlock after both documentary endpoints were read.");
+  await activate(page.locator("#game-action-4"));
   const documentaryConnectionRows = await page
     .locator("#screen-content .crt-game-thread-row")
     .evaluateAll((rows) =>
@@ -1012,49 +985,21 @@ async function runViewport(browser, spec) {
     !documentaryConnectionRows[0].connected ||
     documentaryConnectionRows[1].connected
   )
-    fail(
-      spec.name +
-        ": the documentary two-view connection did not unlock only after both photographs were read.",
-    );
-  memoryWeaveActionCoverage.push(
-    "DOCUMENTARY / two-view connection gated and confirmed",
-  );
+    fail(spec.name + ": COMPARE did not confirm only the ready documentary relationship.");
+  memoryWeaveActionCoverage.push("DOCUMENTARY / INSPECT, FOLLOW and gated COMPARE");
 
-  // Interpretive relationship: all three endpoints must be opened.
-  await openMemoryWeaveSource(3, "daily-2026-07-25");
-  await activate(page.locator("#game-action-7"));
-  memoryGateNotice = await page
-    .locator("#screen-content .crt-game-notice")
-    .innerText();
-  if (
-    !/OPEN DIARY \/ 25 JUL, SOUND \/ BELL, AND WORK \/ TUNNEL/i.test(
-      memoryGateNotice,
-    )
-  )
-    fail(
-      spec.name +
-        ": interpretive connection did not explain its three unread endpoints.",
-    );
-  await openMemoryWeaveSource(4, "sound-12");
-  await activate(page.locator("#game-action-7"));
-  memoryGateNotice = await page
-    .locator("#screen-content .crt-game-notice")
-    .innerText();
-  if (
-    !/OPEN DIARY \/ 25 JUL, SOUND \/ BELL, AND WORK \/ TUNNEL/i.test(
-      memoryGateNotice,
-    )
-  )
-    fail(
-      spec.name +
-        ": interpretive connection became available before its audiovisual-work endpoint was read.",
-    );
-  await openMemoryWeaveSource(5, "tunnel");
-  await activate(page.locator("#game-action-7"));
+  // Interpretive relationship: INSPECT starts the next connection; FOLLOW traverses its remaining endpoints.
+  await openMemoryWeaveSource(1, "daily-2026-07-25");
+  await openMemoryWeaveSource(2, "sound-12");
+  await openMemoryWeaveSource(2, "tunnel");
+  if (!(await page.locator("#game-action-4").isEnabled()))
+    fail(spec.name + ": COMPARE did not unlock after all three interpretive endpoints were read.");
+  await activate(page.locator("#game-action-4"));
 
-  // Repeated confirmation is idempotent and must not duplicate Notebook notes.
-  await activate(page.locator("#game-action-6"));
-  await activate(page.locator("#game-action-7"));
+  const repeatedCompareDisabled = await page.locator("#game-action-4").isDisabled();
+  if (!repeatedCompareDisabled)
+    fail(spec.name + ": COMPARE remained active after all archive connections were recorded.");
+
   const memoryWeaveState = await page.evaluate(() => {
     const screenText =
       document.getElementById("screen-content")?.innerText || "";
