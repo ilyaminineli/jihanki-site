@@ -584,3 +584,33 @@ test("the production game engine rechecks the live relay state before comparison
     "complete",
   );
 });
+
+
+test("the CRT uses a focused action hierarchy and keeps authored hotspot handlers", async () => {
+  const host = await readFile(
+    new URL("../js/game/cabinet-host.mjs", import.meta.url),
+    "utf8",
+  );
+  assert.match(host, /crt-game-next-action/);
+  assert.match(host, /crt-game-orientation-visible/);
+  assert.match(host, /data-game-hotspot/);
+  assert.match(host, /actionPriority/);
+  assert.match(host, /NEXT ACTION/);
+  assert.match(host, /HOME \/ EXIT/);
+  assert.doesNotMatch(host, /1–5 \/ OPEN · 6–7 \/ CONNECT · 8 \/ RETURN/);
+  assert.ok(host.includes('"connect-tunnel-views"'));
+  assert.ok(host.includes('"connect-field-work"'));
+  assert.ok(host.includes('"thread-photo-portal"'));
+  assert.ok(host.includes('"three-cut-marks"'));
+});
+
+test("the CRT action layout provides a full-width primary action and readable supporting rows", async () => {
+  const css = await readFile(
+    new URL("../css/crt-game.css", import.meta.url),
+    "utf8",
+  );
+  assert.match(css, /\.crt-game-hotspot\.is-primary/);
+  assert.match(css, /\.crt-game-next-action/);
+  assert.match(css, /grid-column: 1 \/ -1/);
+  assert.match(css, /@media \(max-width: 560px\)/);
+});

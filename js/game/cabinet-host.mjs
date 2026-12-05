@@ -312,46 +312,73 @@ function renderHotspots(display) {
     return { spot, x, y, band: y < 50 ? "upper" : "lower" };
   });
 
-  // Preserve authored coordinates as metadata, but place text controls in
-  // non-overlapping spatial bands and a stable left-to-right order.
-  positioned.sort(
+  // Keep the original hotspot IDs and engine handlers, but present a focused
+  // action list instead of a miniature field of equally weighted buttons.
+  const actionPriority = {
+    "machine-interior": [
+      "slip-slot",
+      "relay-plate",
+      "return-pipe",
+      "cooling-switch",
+      "pulse-cycle-selector",
+      "three-cut-marks",
+      "channel-return",
+    ],
+    "memory-weave": [
+      "connect-tunnel-views",
+      "connect-field-work",
+      "thread-photo-portal",
+      "thread-photo-interior",
+      "thread-diary",
+      "thread-bell",
+      "thread-work",
+      "return-from-memory-weave",
+    ],
+    "cabinet-forecourt": [
+      "photo-two",
+      "forecourt-hum",
+      "service-seam",
+      "archive-thread-entry",
+      "cabinet-face",
+      "pickup-tray",
+    ],
+  }[display.sceneId] || [];
+  const rank = new Map(actionPriority.map((id, index) => [id, index]));
+  const sorted = positioned.sort(
     (left, right) =>
-      (left.band === right.band ? 0 : left.band === "upper" ? -1 : 1) ||
+      (rank.get(left.spot.id) ?? 999) - (rank.get(right.spot.id) ?? 999) ||
       left.x - right.x ||
-      left.y - right.y ||
-      String(left.spot.id).localeCompare(String(right.spot.id)),
+      left.y - right.y,
   );
 
-  return positioned
-    .map(({ spot, x, y, band }) => {
-      const label = spot.shortLabel || spot.label || spot.id;
-      const pickup = spot.id === "pickup-tray";
-      return (
-        '<button type="button" class="crt-game-hotspot' +
-        (pickup ? " crt-game-hotspot-pickup" : "") +
-        '" data-game-hotspot="' +
-        escapeHTML(spot.id) +
-        '" data-hotspot-band="' +
-        band +
-        '" data-world-x="' +
-        x +
-        '" data-world-y="' +
-        y +
-        '"' +
-        ' aria-label="' +
-        escapeHTML(
-          (spot.shortLabel ? spot.shortLabel + " — " : "") +
-            (spot.label || spot.id),
-        ) +
-        '" title="' +
-        escapeHTML(spot.label || spot.id) +
-        '">' +
-        '<span class="crt-game-hotspot-label">' +
-        escapeHTML(label) +
-        "</span></button>"
-      );
-    })
-    .join("");
+  return sorted.map(({ spot }, index) => {
+    const label = spot.shortLabel || spot.label || spot.id;
+    const pickup = spot.id === "pickup-tray";
+    const primary = index === 0;
+    return (
+      '<button type="button" class="crt-game-hotspot' +
+      (primary ? " is-primary" : " is-secondary") +
+      (pickup ? " crt-game-hotspot-pickup" : "") +
+      '" data-game-hotspot="' +
+      escapeHTML(spot.id) +
+      '" data-action-priority="' +
+      (primary ? "primary" : "secondary") +
+      '" aria-label="' +
+      escapeHTML(spot.label || label) +
+      '" title="' +
+      escapeHTML(spot.label || label) +
+      '">' +
+      '<span class="crt-game-hotspot-index" aria-hidden="true">' +
+      String(index + 1).padStart(2, "0") +
+      '</span><span class="crt-game-hotspot-label">' +
+      escapeHTML(label) +
+      "</span>" +
+      (primary
+        ? '<span class="crt-game-hotspot-hint">NEXT</span>'
+        : "") +
+      "</button>"
+    );
+  }).join("");
 }
 
 function threeMarksMechanismState(data) {
@@ -500,11 +527,69 @@ function renderScene() {
   const description = String(display.description || "").trim();
   const title = escapeHTML(display.title || "CABINET FORECOURT");
   const subtitle = escapeHTML(display.subtitle || display.layer || "CRT TRACE");
-  const summary = escapeHTML(questSummary(data));
   const persistence = data.persistence?.available
     ? "LOCAL SAVE / ARCHIVE UNCHANGED"
     : "SESSION ONLY / ARCHIVE UNCHANGED";
   const orientation = data.currentScene?.orientation || description;
+  const mechanism = threeMarksMechanismState(data);
+  const guidance = interior
+    ? threeMarksGuidance(data)
+    : weave
+      ? (() => {
+          const viewed = new Set(data.viewedArchiveRecordIds || []);
+          const candidate = (world?.archiveConnections || []).find(
+            (connection) =>
+              !(data.confirmedArchiveConnectionIds || []).includes(connection.id),
+          );
+          if (!candidate) return "ALL AVAILABLE RELATIONSHIPS HAVE BEEN RECORDED.";
+          const count = (candidate.endpointRecordIds || []).filter((id) =>
+            viewed.has(id),
+          ).length;
+          const total = (candidate.endpointRecordIds || []).length;
+          return count === total
+            ? "NEXT / SELECT THE CONNECTION ACTION TO PRESERVE THIS RELATIONSHIP."
+            : "NEXT / OPEN " + (total - count) + " REMAINING SOURCE" +
+                (total - count === 1 ? "" : "S") + " BEFORE CONNECTING.";
+        })()
+      : "INSPECT THE CABINET, OPEN THE PHOTO TRACE, OR LISTEN TO THE FORECOURT SIGNAL.";
+  const actionLabel = interior
+    ? mechanism.slip === "NOT RETRIEVED"
+      ? "COLLECT THE CARBON SLIP"
+      : mechanism.slip !== "SEATED"
+        ? "SEAT THE CARBON SLIP"
+        : mechanism.plate !== "MARKS INSPECTED"
+          ? "INSPECT THE RELAY MARKS"
+          : mechanism.pipe !== "3 PULSES / PAUSE"
+            ? "LISTEN AT THE RETURN PIPE"
+            : mechanism.relay !== "VIBRATING"
+              ? "OPERATE THE COOLING RELAY"
+              : "COMPARE THE THREE MARKS"
+    : weave
+      ? "OPEN REQUIRED SOURCES, THEN CONNECT THE RELATIONSHIP"
+      : "OPEN THE PHOTO TRACE";
+  const actionControl = interior
+    ? mechanism.slip === "NOT RETRIEVED"
+      ? "MEMORY / PICK UP"
+      : mechanism.slip !== "SEATED"
+        ? "USE SLIP"
+        : mechanism.plate !== "MARKS INSPECTED"
+          ? "RELAY"
+          : mechanism.pipe !== "3 PULSES / PAUSE"
+            ? "PIPE"
+            : mechanism.relay !== "VIBRATING"
+              ? "COOLING"
+              : "COMPARE"
+    : weave
+      ? "INSPECT / COMPARE"
+      : "PHOTO / FOLLOW TRACE";
+  const headerStatus = weave
+    ? "ARCHIVE / DOCUMENTARY"
+    : interior
+      ? "MACHINE / FICTION"
+      : "MACHINE / FICTION";
+  const connectionState = weave
+    ? renderArchiveConnectionState(data)
+    : "";
   return (
     '<main class="crt-game crt-game-scene crt-game-shell' +
     (weave ? " crt-game-memory-weave" : "") +
@@ -512,7 +597,7 @@ function renderScene() {
     '<header class="crt-game-header"><span>JIHANKI / ' +
     subtitle +
     '</span><span class="crt-game-system-status">' +
-    summary +
+    headerStatus +
     " · POCKET " +
     inventoryCount +
     " / NOTES " +
@@ -526,12 +611,12 @@ function renderScene() {
     "</span><h1>" +
     title +
     "</h1></div>" +
-    '<details class="crt-game-orientation"><summary>READ ORIENTATION</summary><p class="crt-game-description">' +
+    '<p class="crt-game-description crt-game-orientation-visible">' +
     escapeHTML(orientation || description) +
-    "</p></details>" +
+    "</p>" +
     '<section class="crt-game-stage ' +
     stage +
-    '" aria-label="Interactive machine-world view">' +
+    '" aria-label="Current scene actions">' +
     '<div class="crt-game-stage-grid" aria-hidden="true"></div>' +
     '<span class="crt-game-stage-label" aria-hidden="true">' +
     (weave
@@ -542,17 +627,24 @@ function renderScene() {
     "</span>" +
     renderHotspots(display) +
     "</section>" +
+    '<section class="crt-game-next-action" aria-label="Suggested next action">' +
+    '<span class="crt-game-next-kicker">NEXT ACTION</span>' +
+    '<strong class="crt-game-next-title">' +
+    escapeHTML(actionLabel) +
+    "</strong>" +
+    '<span class="crt-game-next-control">' +
+    escapeHTML(actionControl) +
+    "</span>" +
+    '<p class="crt-game-next-guidance">' +
+    escapeHTML(guidance) +
+    "</p></section>" +
     renderMechanismState(data) +
-    renderArchiveConnectionState(data) +
+    connectionState +
     "</section>" +
-    '<nav class="crt-game-controls-hint" aria-label="Cabinet interaction instructions"><span>USE THE ROUND CABINET CONTROLS TO OPERATE THIS DISPLAY</span><span>' +
-    (weave
-      ? "1–5 / OPEN · 6–7 / CONNECT · 8 / RETURN"
-      : "1–8 / MACHINE ACTIONS · ESC / EXIT TRACE") +
-    "</span></nav>" +
+    '<nav class="crt-game-controls-hint" aria-label="Cabinet interaction instructions"><span>ROUND CONTROLS / SCENE ACTIONS</span><span>1–8 / CONTEXT ACTIONS · HOME / EXIT</span></nav>' +
     '<footer class="crt-game-status"><p class="crt-game-notice" role="status" aria-live="polite">' +
     escapeHTML(
-      notice || "SELECT A ROUND BUTTON TO INSPECT OR OPERATE THE MACHINE.",
+      notice || "SELECT A ROUND BUTTON OR AN ACTION ON THIS DISPLAY.",
     ) +
     '</p><p class="crt-game-footnote">' +
     escapeHTML(persistence) +
