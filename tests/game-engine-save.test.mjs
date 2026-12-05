@@ -41,7 +41,16 @@ function definition() {
           title: "Interior",
           truthLayer: "fictional",
           exits: ["cabinet"],
-          hotspots: [],
+          hotspots: [
+            { id: "relay-plate", action: "inspect", label: "Relay plate" },
+            { id: "return-pipe", action: "listen", label: "Return pipe" },
+            {
+              id: "paper-slot",
+              action: "use",
+              requiredObjectId: "paper",
+              label: "Paper slot",
+            },
+          ],
         },
       ],
     },
@@ -54,7 +63,7 @@ function definition() {
         sourceRecordIds: [],
         inspectionText: "A slip.",
         persistent: true,
-        useTargets: [],
+        useTargets: ["paper-slot"],
         sceneId: "cabinet",
       },
     ],
@@ -364,8 +373,8 @@ function legacySnapshot(overrides = {}) {
     schemaVersion: 1,
     currentSceneId: "interior",
     visitedSceneIds: ["cabinet", "interior"],
-    inventoryObjectIds: ["carbon-slip"],
-    inspectedObjectIds: ["carbon-slip"],
+    inventoryObjectIds: ["paper"],
+    inspectedObjectIds: ["paper"],
     inspectedSpotIds: ["relay-plate"],
     heardSpotIds: ["return-pipe"],
     usedSpotIds: ["paper-slot"],
@@ -393,7 +402,7 @@ function legacySnapshot(overrides = {}) {
     eventLog: [
       {
         type: "object-used",
-        detail: { objectId: "carbon-slip", spotId: "paper-slot" },
+        detail: { objectId: "paper", spotId: "paper-slot" },
         at: "2026-12-01T11:01:00.000Z",
       },
     ],
@@ -411,11 +420,11 @@ test("compatible legacy ESM saves migrate once and keep the original keys untouc
   const snapshot = engine.getSnapshot();
   assert.equal(snapshot.currentSceneId, "interior");
   assert.deepEqual(plain(snapshot.visitedSceneIds), ["cabinet", "interior"]);
-  assert.deepEqual(plain(snapshot.inventoryObjectIds), ["carbon-slip"]);
+  assert.deepEqual(plain(snapshot.inventoryObjectIds), ["paper"]);
   assert.ok(snapshot.inspectedHotspotIds.includes("relay-plate"));
   assert.ok(snapshot.heardHotspotIds.includes("return-pipe"));
   assert.deepEqual(plain(snapshot.usedObjectTargets), [
-    { objectId: "carbon-slip", targetId: "paper-slot" },
+    { objectId: "paper", targetId: "paper-slot" },
   ]);
   assert.equal(snapshot.notebookEntries[0].kind, "visitor-impression");
   assert.equal(snapshot.notebookEntries[0].text, "The return channel seems to remember pressure.");
@@ -443,7 +452,7 @@ test("legacy completed prerequisite state is downgraded to ready when the curren
     { type: "flag-set", flag: "cycle-selected", value: true },
   ];
   const legacy = legacySnapshot({
-    inventoryObjectIds: ["carbon-slip", "rubbing"],
+    inventoryObjectIds: ["paper", "rubbing"],
     questStates: {
       "three-marks": {
         status: "complete",
@@ -459,7 +468,7 @@ test("legacy completed prerequisite state is downgraded to ready when the curren
   assert.equal(snapshot.questProgress["three-marks"].status, "ready");
   assert.equal(snapshot.questProgress["three-marks"].rewardGranted, false);
   assert.equal(snapshot.questProgress["three-marks"].completedAt, null);
-  assert.ok(snapshot.inventoryObjectIds.includes("rubbing"));
+  assert.ok(snapshot.inventoryObjectIds.includes("obj-return-rubbing"));
   assert.equal(snapshot.persistence.loadedFrom, "legacy-primary");
 });
 
@@ -511,7 +520,7 @@ test("an existing production save always wins over a legacy ESM save", async () 
   const api = await apiPromise;
   const storage = new MemoryStorage();
   const current = api.create({ ...definition(), storage });
-  current.collect("carbon-slip");
+  current.collect("paper");
   const currentRaw = storage.getItem("jihanki.game-engine.save.v1");
   const legacy = JSON.stringify(
     legacySnapshot({ currentSceneId: "interior", visitedSceneIds: ["cabinet", "interior"] }),
