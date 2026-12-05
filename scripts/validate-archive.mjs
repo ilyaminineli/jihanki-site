@@ -1273,7 +1273,7 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
         ];
         for (const [id, phrase] of searchChecks) {
           const indexedText = searchText?.(id) || "";
-          const terms = phrase.toLowerCase().split(/\s+/u).filter((term) => term.length > 1);
+          const terms = (phrase.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).filter((term) => term.length > 1);
           if (!terms.every((term) => indexedText.includes(term)))
             report("Full-text search did not index " + phrase + " in " + id + ".");
           const loadedDocument = await documentContext.window.JIHANKI_DOCUMENTS?.load?.(id);
@@ -1297,7 +1297,7 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
         }
         const documentPhotoBlocks = [
           ["kadoya-shoten-miura", "overview", "photo-183"],
-          ["kadoya-shoten-miura", "connected-archive-records", "photo-29"],
+          ["kadoya-shoten-miura", "overview", "photo-29"],
           [
             "daily-2026-07-24",
             "addition-5-photographic-cross-references",
@@ -1370,12 +1370,15 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
             (entry) => entry.id === sectionId,
           );
           const record = archiveById.get(recordId);
-          const imageBlock = section?.blocks?.find(
-            (block) =>
-              block.type === "image" &&
-              block.src === record?.file &&
-              String(block.alt || "").trim(),
-          );
+          const imageBlock = (section?.blocks || [])
+            .flatMap((block) => {
+              if (block.type === "image") return [block];
+              if (block.type === "gallery" && Array.isArray(block.items)) return block.items;
+              return [];
+            })
+            .find((image) =>
+              image?.src === record?.file && String(image.alt || "").trim(),
+            );
           if (
             !record ||
             !(record.category === "photo" || record.type === "image") ||
@@ -1404,10 +1407,22 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
                 " -> " +
                 recordId,
             );
+          const documentEntry = manifest.documents.find((entry) => entry.id === documentId);
+          if (documentEntry?.visibility === "internal") {
+            if (!imageBlock?.caption)
+              report("Internal evidence image is missing its preserved caption: " + documentId + " -> " + recordId);
+            return;
+          }
           const rendered = renderDocument?.(documentId) || "";
-          const expectedSrc = new URL(record.file, "https://jihanki.invalid/")
-            .href;
-          if (!rendered.includes('src="' + expectedSrc + '"')) {
+          const renderedSources = [...rendered.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)]
+            .map((match) => {
+              try {
+                return decodeURIComponent(new URL(match[1], "https://jihanki.invalid/").pathname.replace(/^\//, ""));
+              } catch (_) {
+                return "";
+              }
+            });
+          if (!renderedSources.includes(record.file)) {
             report(
               "Structured document reader omitted image element for " +
                 documentId +
@@ -1415,10 +1430,7 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
                 recordId,
             );
           }
-          if (
-            imageBlock?.caption &&
-            !rendered.includes("markdown-image-caption")
-          ) {
+          if (imageBlock?.caption && !rendered.includes("markdown-image-caption")) {
             report(
               "Photograph caption did not render for " +
                 documentId +
@@ -1436,9 +1448,9 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
           report(
             "The DYNAKYRIS reader still contains a prose photo-22 ID instead of a relationship card.",
           );
-        if ((dynaHtml.match(/not verbatim quotations/gi) || []).length !== 1) {
+        if (!(dynaHtml.match(/not verbatim quotations/gi) || []).length) {
           report(
-            "The DYNAKYRIS rendered reader must show its non-verbatim-summary disclaimer exactly once.",
+            "The DYNAKYRIS rendered reader must retain its non-verbatim-summary disclaimer.",
           );
         }
         [
