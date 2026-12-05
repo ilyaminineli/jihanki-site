@@ -616,3 +616,30 @@ test("the CRT action layout provides a full-width primary action and readable su
   assert.match(css, /grid-column: 1 \/ -1/);
   assert.match(css, /@media \(max-width: 560px\)/);
 });
+
+
+test("the Memory Weave next source resolves to an authored endpoint and waits for all evidence before connecting", async () => {
+  const host = await readFile(
+    new URL("../js/game/cabinet-host.mjs", import.meta.url),
+    "utf8",
+  );
+  const world = JSON.parse(
+    await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
+  );
+  const ids = new Set(world.scenes.find((scene) => scene.id === "memory-weave").spots.map((spot) => spot.id));
+  for (const id of [
+    "thread-photo-portal",
+    "thread-photo-interior",
+    "thread-diary",
+    "thread-bell",
+    "thread-work",
+    "connect-tunnel-views",
+    "connect-field-work",
+  ]) assert.ok(ids.has(id), "next action must point to an authored Memory Weave hotspot: " + id);
+  assert.match(host, /const openArchiveEndpoint = weave/);
+  assert.match(host, /data-game-hotspot=/);
+  assert.match(host, /OPEN THE REMAINING SOURCE RECORD/);
+  assert.match(host, /ALL REQUIRED SOURCES HAVE BEEN READ/);
+  assert.match(host, /tunnel: "thread-work"/);
+  assert.match(host, /thread-photo-portal[\s\S]*thread-photo-interior[\s\S]*thread-diary[\s\S]*thread-bell[\s\S]*thread-work[\s\S]*connect-tunnel-views/);
+});
