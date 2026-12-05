@@ -1,7 +1,7 @@
 # JIHANKI — Runtime and Visitor Experience Map
 
-**Status:** M11 source audit; current production path documented  
-**Audit baseline:** `game-design`, commit `92c5e802bf7e7d6397763abb4a8af531a05814da`  
+**Status:** M11 runtime/visitor map; production validator aligned with the mounted engine  
+**Audit baseline:** `game-design`, commit `d020a9c9cac17c8988cae0c8c657ca61b7bce05a`  
 **Purpose:** One current reference for the live visitor routes, code owners, persistence boundaries and known runtime divergence. This is an implementation map, not a replacement for the binding [Machine Integration Contract](../project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md), the [Living Archive specification](../superpowers/specs/2026-12-05-jihanki-living-archive-design.md) or the [M11–M17 plan](../superpowers/plans/2026-12-05-jihanki-living-archive-plan.md).
 
 ## 1. The production application
@@ -106,25 +106,26 @@ The classic runtime has direct test coverage in:
 
 ### Unmounted ESM implementation
 
-A second implementation remains in `js/game/core.mjs`, `js/game/save.mjs`, `js/game/app.mjs` and `js/game/entry.mjs`. The current `index.html` does not load its app; `game.html` redirects to the cabinet. However, `scripts/validate-game.mjs` imports validation from `core.mjs`, and `tests/game-core.test.mjs` exercises its state/action/save contracts. The old fake browser helper in `tests/helpers/fake-game-browser.mjs` is also tied to that app.
+A second implementation remains in `js/game/core.mjs`, `js/game/save.mjs`, `js/game/app.mjs` and `js/game/entry.mjs`. The current `index.html` does not load its app; `game.html` redirects to the cabinet. `scripts/validate-game.mjs` has now been reconciled: it loads the four classic runtime scripts in the same order as `index.html` and calls `JIHANKI_GAME_ENGINE.validateDefinition()` against the real world definition. The legacy `tests/game-core.test.mjs` still exercises the ESM state/action/save contract, and `tests/helpers/fake-game-browser.mjs` remains tied to that unmounted app.
 
-The two paths have different state models and save namespaces. Treat the ESM path as legacy/unmounted, not as a second production game. Do not switch production to it because it is already used by a validator or test. Conversely, do not delete it or its save keys until the old save format and remaining test coverage have an explicit, tested disposition.
+The two paths have different state models and save namespaces. Treat the ESM path as legacy/unmounted, not as a second production game. It is no longer the repository's production data validator, but its regression tests and old save keys are deliberately retained. Do not delete, reset or overwrite those keys until the previous visitor-save format has an explicit, tested preservation/import disposition.
 
 ### M11 runtime resolution
 
 **Production authority selected: the classic engine currently mounted by the cabinet.** This choice follows the actual production entry point and host contract, not source file age or syntax preference.
 
-The remaining M11 work is to make validation and tests exercise that same contract, decide how old ESM-format saves are preserved/imported, then retire redundant ESM runtime/app code only after the cabinet host, connections, save recovery, import/export, HOME/BACK TO TRACE, Notebook returns and archive isolation have exact-head regression coverage. No runtime migration or ESM deletion is claimed in this M11 documentation pass.
+Repository validation now exercises the production classic engine. The remaining M11 work is to distinguish production-runtime tests from retained ESM legacy/save-format tests, decide whether old ESM-format saves need an explicit import path, and only then retire unmounted ESM code. Do not remove the old save namespace until the preservation decision and tests are recorded. Cabinet host, archive connections, save recovery, import/export, HOME/BACK TO TRACE, Notebook returns and archive isolation remain regression gates. No player save migration or ESM deletion is claimed.
 
 ## 7. Verification evidence and limits
 
-At source baseline `92c5e802bf7e7d6397763abb4a8af531a05814da`:
+At exact source baseline `d020a9c9cac17c8988cae0c8c657ca61b7bce05a`:
 
-- QA baseline workflow [47552489659](https://github.com/ilyaminineli/jihanki-site/actions/runs/47552489659) completed successfully.
-- Archive workflow [47552489666](https://github.com/ilyaminineli/jihanki-site/actions/runs/47552489666) executed the full Node regression suite (**149/149 passed**), deterministic document-index check, generated offline-shell check and interface validation. The archive integrity step then stopped on two incorrect relative links in `docs/README.md` to the old Archive-Driven files. The media manifest check passed.
-- The desktop/mobile Chromium job in that same archive workflow passed. It is automated browser evidence, not physical-device or human evidence.
+- Archive/Browser workflow [47553781271](https://github.com/ilyaminineli/jihanki-site/actions/runs/47553781271) completed **all jobs successfully**.
+- The full Node regression suite passed **150/150**. The game validator reported `JIHANKI game validation passed using production cabinet engine API v1`, with 3 scenes, 2 objects, 1 quest and 6 canonical archive references.
+- Deterministic document-index validation, the 71-dependency offline shell check, interface validation and the 345-asset media-manifest check all passed.
+- Desktop and mobile Chromium QA both passed in the same workflow. These are automated browser results, not physical-device, assistive-technology or human-playtest evidence.
 
-The workflow failure is a documentation-link failure, not a demonstrated game-runtime failure. A corrected documentation index must be validated at a later exact branch head; the evidence above must not be relabelled as a fully green archive workflow.
+A preceding red test-first commit (`a093a0d`) demonstrated that the validator still depended on the unmounted ESM core; the follow-up implementation commit (`d020a9c`) made that regression test and the complete suite pass.
 
 **Not established by automation:** uncoached player comprehension, physical-device behavior, real screen-reader support, audible playback quality and project-owner visual acceptance. The moderator-only [Investigation Comprehension Playtest](../design/INVESTIGATION_COMPREHENSION_PLAYTEST.md), [Cabinet Forecourt QA guide](../qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md) and [JH-UI-001 owner brief](owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md) remain required references. The owner-correction brief still records C1–C4 IN_PROGRESS and C5 BLOCKED.
 
@@ -135,7 +136,7 @@ The workflow failure is a documentation-link failure, not a demonstrated game-ru
 - [x] Production runtime distinguished from the unmounted ESM implementation.
 - [x] Active runtime decision recorded: classic engine is the production authority.
 - [ ] Whole-cabinet uncoached human baseline conducted and recorded.
-- [ ] Runtime validator and remaining tests reconciled to the production engine.
-- [ ] Legacy ESM save preservation/import disposition tested before removing duplicate code.
-- [ ] New exact-head archive/reference, regression and desktop/mobile browser workflows green after the documentation-link correction.
+- [x] Repository validator uses the production classic engine; exact-head 150/150 regression and desktop/mobile browser workflows are green.
+- [ ] Production tests and retained ESM legacy/save-format tests are clearly separated, with the old-save preservation/import decision recorded.
+- [x] Exact-head archive/reference, generated-index, offline-shell, interface, media-manifest and desktop/mobile browser workflows are green.
 - [ ] Physical-device, assistive-technology and owner acceptance handled separately from automated QA.

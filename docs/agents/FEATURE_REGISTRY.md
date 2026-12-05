@@ -3,9 +3,8 @@
 **Registry owner:** Integration Coordinator  
 **Repository:** ilyaminineli/jihanki-site  
 **Locked branch:** game-design only  
-**Latest runtime verification snapshot:** `92c5e802bf7e7d6397763abb4a8af531a05814da` (before the current documentation consolidation).  
-**QA baseline:** [run 47552489659](https://github.com/ilyaminineli/jihanki-site/actions/runs/47552489659) succeeded on that snapshot.  
-**Archive/Browser workflow:** [run 47552489666](https://github.com/ilyaminineli/jihanki-site/actions/runs/47552489666) completed 149/149 Node tests and passed the document-index, offline-shell, interface and desktop/mobile Chromium checks; the archive-integrity step failed only on stale links in `docs/README.md`. The media-manifest check passed. This was not a fully green archive workflow.  
+**Latest runtime verification snapshot:** `d020a9c9cac17c8988cae0c8c657ca61b7bce05a`.  
+**Exact-head Archive/Browser:** [run 47553781271](https://github.com/ilyaminineli/jihanki-site/actions/runs/47553781271) — all jobs passed; 150/150 Node tests, production classic-engine validation, generated indexes, offline shell, interface, media and desktop/mobile Chromium.  
 **Canonical application:** `index.html`
 
 This is the only implementation/feature registry. Stable IDs JH-FTR-001–022 are retained. The status field distinguishes source implementation from browser evidence, manual acceptance and owner decisions.
