@@ -103,7 +103,7 @@ test("RETURN takes a user one level back from panels before leaving the active s
   const child = context({ sceneId: "machine-interior", currentPanel: "notebook", panelReturnPanel: "context" });
   assert.deepEqual(resolveCabinetGameAction("return", child), {
     id: "return",
-    kind: "panel",
+    kind: "return-panel",
     panel: "context",
   });
   const hub = context({ sceneId: "machine-interior", currentPanel: "context" });
