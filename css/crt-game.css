@@ -1510,3 +1510,32 @@
     font-size: 8px;
   }
 }
+
+
+/* A single dedicated next-action control is the primary call to action. */
+#screen-content .crt-game-next-trigger {
+  display: grid;
+  gap: 3px;
+  justify-items: start;
+  width: 100%;
+  min-height: 38px;
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+#screen-content .crt-game-next-trigger:focus-visible {
+  outline: 1px solid var(--jhk-color-gray-255-a-8200);
+  outline-offset: 3px;
+}
+#screen-content .crt-game-shell .crt-game-stage .crt-game-hotspot.is-primary {
+  grid-column: auto;
+  min-height: 36px;
+  background: var(--jhk-color-gray-0-a-8800);
+}
+#screen-content .crt-game-shell .crt-game-stage .crt-game-hotspot.is-primary .crt-game-hotspot-label {
+  font-size: 8px;
+  font-weight: 500;
+}
+#screen-content .crt-game-hotspot-hint { display: none; }

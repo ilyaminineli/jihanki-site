@@ -325,13 +325,13 @@ function renderHotspots(display) {
       "channel-return",
     ],
     "memory-weave": [
-      "connect-tunnel-views",
-      "connect-field-work",
       "thread-photo-portal",
       "thread-photo-interior",
       "thread-diary",
       "thread-bell",
       "thread-work",
+      "connect-tunnel-views",
+      "connect-field-work",
       "return-from-memory-weave",
     ],
     "cabinet-forecourt": [
@@ -532,56 +532,65 @@ function renderScene() {
     : "SESSION ONLY / ARCHIVE UNCHANGED";
   const orientation = data.currentScene?.orientation || description;
   const mechanism = threeMarksMechanismState(data);
+  const viewedArchive = new Set(data.viewedArchiveRecordIds || []);
+  const nextConnection = (world?.archiveConnections || []).find(
+    (connection) =>
+      !(data.confirmedArchiveConnectionIds || []).includes(connection.id),
+  );
+  const openArchiveEndpoint = weave
+    ? (nextConnection?.endpointRecordIds || []).find(
+        (id) => !viewedArchive.has(id),
+      )
+    : null;
   const guidance = interior
     ? threeMarksGuidance(data)
     : weave
-      ? (() => {
-          const viewed = new Set(data.viewedArchiveRecordIds || []);
-          const candidate = (world?.archiveConnections || []).find(
-            (connection) =>
-              !(data.confirmedArchiveConnectionIds || []).includes(connection.id),
-          );
-          if (!candidate) return "ALL AVAILABLE RELATIONSHIPS HAVE BEEN RECORDED.";
-          const count = (candidate.endpointRecordIds || []).filter((id) =>
-            viewed.has(id),
-          ).length;
-          const total = (candidate.endpointRecordIds || []).length;
-          return count === total
-            ? "NEXT / SELECT THE CONNECTION ACTION TO PRESERVE THIS RELATIONSHIP."
-            : "NEXT / OPEN " + (total - count) + " REMAINING SOURCE" +
-                (total - count === 1 ? "" : "S") + " BEFORE CONNECTING.";
-        })()
-      : "INSPECT THE CABINET, OPEN THE PHOTO TRACE, OR LISTEN TO THE FORECOURT SIGNAL.";
-  const actionLabel = interior
+      ? openArchiveEndpoint
+        ? "OPEN THE REMAINING SOURCE RECORD IN THE CANONICAL ARCHIVE VIEWER."
+        : nextConnection
+          ? "ALL REQUIRED SOURCES HAVE BEEN READ. THE RELATIONSHIP CAN NOW BE CONNECTED."
+          : "ALL AVAILABLE RELATIONSHIPS HAVE BEEN RECORDED."
+      : "THE CABINET TRACE STARTS WITH ITS DOCUMENTARY PHOTO. LISTEN OR INSPECT OTHER DETAILS.";
+  const primaryAction = interior
     ? mechanism.slip === "NOT RETRIEVED"
-      ? "COLLECT THE CARBON SLIP"
+      ? { id: "pickup-tray", label: "COLLECT THE CARBON SLIP", control: "MEMORY / PICK UP" }
       : mechanism.slip !== "SEATED"
-        ? "SEAT THE CARBON SLIP"
+        ? { id: "slip-slot", label: "SEAT THE CARBON SLIP", control: "USE SLIP" }
         : mechanism.plate !== "MARKS INSPECTED"
-          ? "INSPECT THE RELAY MARKS"
+          ? { id: "relay-plate", label: "INSPECT THE RELAY MARKS", control: "RELAY" }
           : mechanism.pipe !== "3 PULSES / PAUSE"
-            ? "LISTEN AT THE RETURN PIPE"
+            ? { id: "return-pipe", label: "LISTEN AT THE RETURN PIPE", control: "PIPE" }
             : mechanism.relay !== "VIBRATING"
-              ? "OPERATE THE COOLING RELAY"
-              : "COMPARE THE THREE MARKS"
+              ? { id: "cooling-switch", label: "OPERATE THE COOLING RELAY", control: "COOLING" }
+              : { id: "three-cut-marks", label: "COMPARE THE THREE MARKS", control: "COMPARE" }
     : weave
-      ? "OPEN REQUIRED SOURCES, THEN CONNECT THE RELATIONSHIP"
-      : "OPEN THE PHOTO TRACE";
-  const actionControl = interior
-    ? mechanism.slip === "NOT RETRIEVED"
-      ? "MEMORY / PICK UP"
-      : mechanism.slip !== "SEATED"
-        ? "USE SLIP"
-        : mechanism.plate !== "MARKS INSPECTED"
-          ? "RELAY"
-          : mechanism.pipe !== "3 PULSES / PAUSE"
-            ? "PIPE"
-            : mechanism.relay !== "VIBRATING"
-              ? "COOLING"
-              : "COMPARE"
-    : weave
-      ? "INSPECT / COMPARE"
-      : "PHOTO / FOLLOW TRACE";
+      ? openArchiveEndpoint
+        ? {
+            id: {
+              "photo-251": "thread-photo-portal",
+              "photo-206": "thread-photo-interior",
+              "daily-2026-07-25": "thread-diary",
+              "sound-12": "thread-bell",
+              tunnel: "thread-work",
+            }[openArchiveEndpoint],
+            label: "OPEN NEXT SOURCE / " + openArchiveEndpoint.toUpperCase(),
+            control: "INSPECT SOURCE",
+          }
+        : nextConnection
+          ? {
+              id:
+                nextConnection.id === "uno-misaki-two-views"
+                  ? "connect-tunnel-views"
+                  : "connect-field-work",
+              label: "CONNECT THE DOCUMENTARY THREAD",
+              control: "COMPARE",
+            }
+          : {
+              id: "return-from-memory-weave",
+              label: "RETURN TO CABINET FORECOURT",
+              control: "RETURN",
+            }
+      : { id: "photo-two", label: "OPEN THE PHOTO TRACE", control: "PHOTO / FOLLOW TRACE" };
   const headerStatus = weave
     ? "ARCHIVE / DOCUMENTARY"
     : interior
@@ -629,12 +638,15 @@ function renderScene() {
     "</section>" +
     '<section class="crt-game-next-action" aria-label="Suggested next action">' +
     '<span class="crt-game-next-kicker">NEXT ACTION</span>' +
+    '<button type="button" class="crt-game-next-trigger" data-game-hotspot="' +
+    escapeHTML(primaryAction.id) +
+    '">' +
     '<strong class="crt-game-next-title">' +
-    escapeHTML(actionLabel) +
+    escapeHTML(primaryAction.label) +
     "</strong>" +
     '<span class="crt-game-next-control">' +
-    escapeHTML(actionControl) +
-    "</span>" +
+    escapeHTML(primaryAction.control) +
+    "</span></button>" +
     '<p class="crt-game-next-guidance">' +
     escapeHTML(guidance) +
     "</p></section>" +

@@ -601,6 +601,8 @@ test("the CRT uses a focused action hierarchy and keeps authored hotspot handler
   assert.ok(host.includes('"connect-tunnel-views"'));
   assert.ok(host.includes('"connect-field-work"'));
   assert.ok(host.includes('"thread-photo-portal"'));
+  assert.match(host, /crt-game-next-trigger/);
+  assert.match(host, /openArchiveEndpoint/);
   assert.ok(host.includes('"three-cut-marks"'));
 });
 
