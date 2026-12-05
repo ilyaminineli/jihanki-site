@@ -81,7 +81,34 @@
           "title": "Project",
           "blocks": [
             {
-              "type": "paragraph",
+              "type": "metadata",
+              "items": [
+                {
+                  "label": "WORK",
+                  "value": "富士山六大妖怪 / Six Yokai of Mount Fuji"
+                },
+                {
+                  "label": "FORM",
+                  "value": "Fictional yōkai documentary"
+                },
+                {
+                  "label": "SETTING",
+                  "value": "Mount Fuji foothills"
+                },
+                {
+                  "label": "STATUS",
+                  "value": "Published creative work"
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "caution",
+              "label": "FICTION NOTICE",
+              "text": "The six beings, their attributed oral traditions and the historical records described in the film are inventions created for this artwork. They are not documented Japanese folklore."
+            },
+            {
+              "type": "lead",
               "text": "富士山六大妖怪 — Six Yokai of Mount Fuji is a fictional yokai documentary made as an homage to Japanese folklore programmes, kaidan broadcasts and the slightly uncanny style of old educational television."
             },
             {
@@ -147,7 +174,12 @@
           "status": "explicit-editorial-disclaimer"
         }
       ],
-      "citations": []
+      "citations": [],
+      "presentation": {
+        "style": "broadcast-fiction",
+        "eyebrow": "YŌKAI ARCHIVE / FICTIONAL BROADCAST",
+        "subtitle": "A deliberately straight-faced folklore programme, staged as an archival record."
+      }
     },
     {
       "id": "aokigahara-pentalogy",
@@ -211,9 +243,25 @@
           "title": "Overview",
           "blocks": [
             {
-              "type": "image",
-              "alt": "Aokigahara / Fuji Sonic Pi album cover",
-              "src": "media/photo/releases/aokigahara_pentalogy.jpg"
+              "type": "metadata",
+              "items": [
+                {
+                  "label": "FORMAT",
+                  "value": "Five-part ambient work"
+                },
+                {
+                  "label": "ENGINE",
+                  "value": "Sonic Pi / parallel processes"
+                },
+                {
+                  "label": "ENVIRONMENTS",
+                  "value": "Fujisan · Aokigahara · Saiko · Village · Shrine"
+                },
+                {
+                  "label": "RENDER STATUS",
+                  "value": "Four public renders / Shrine pending"
+                }
+              ]
             },
             {
               "type": "paragraph",
@@ -235,8 +283,14 @@
           "title": "PROJECT STATEMENT",
           "blocks": [
             {
-              "type": "paragraph",
+              "type": "lead",
               "text": "FUJI SONIC PI — AOKIGAHARA PENTALOGY is a five-part ambient work made in Sonic Pi. It began with a recording in Aokigahara. We left a recorder in the forest while we walked away to explore. Listening back, we heard the place from somewhere we had not stood. That recording became the starting point."
+            },
+            {
+              "type": "callout",
+              "tone": "concept",
+              "label": "THE COMPOSITIONAL PREMISE",
+              "text": "The work follows what happens to sound after it has been recorded, stored, repeated and changed. It keeps traces rather than exact copies."
             },
             {
               "type": "paragraph",
@@ -259,6 +313,12 @@
             {
               "type": "paragraph",
               "text": "Words such as **state**, **event**, **probability** and **decay** are used here in a practical compositional sense. They describe what the Sonic Pi patches do; they are not measurements of the forest, and the project is not a scientific simulation of an ecosystem or a human brain."
+            },
+            {
+              "type": "callout",
+              "tone": "caution",
+              "label": "LANGUAGE AND SCOPE",
+              "text": "Terms such as state, event, probability and decay describe the behaviour of the Sonic Pi patches. They are not measurements of the forest or a scientific model of an ecosystem or brain."
             },
             {
               "type": "paragraph",
@@ -888,7 +948,15 @@
         "The locations are real starting points; the relationships between the sounds are fictional.",
         "Shrine is the fifth environment, but its public render is still pending."
       ],
-      "citations": []
+      "citations": [],
+      "presentation": {
+        "style": "sonic-dossier",
+        "eyebrow": "FUJI SONIC PI / PROJECT DOSSIER",
+        "subtitle": "Five environments, field recordings and a generative composition built around sound memory.",
+        "hero": "media/photo/releases/aokigahara_pentalogy.jpg",
+        "heroCaption": "FUJI SONIC PI — AOKIGAHARA PENTALOGY / release artwork",
+        "heroAlt": "Album cover for the Aokigahara Pentalogy"
+      }
     },
     {
       "id": "kadoya-shoten-miura",
@@ -924,6 +992,27 @@
           "title": "Overview",
           "blocks": [
             {
+              "type": "metadata",
+              "items": [
+                {
+                  "label": "PLACE",
+                  "value": "Nagahama / Lake Kawaguchi"
+                },
+                {
+                  "label": "SHOP",
+                  "value": "かどや商店 / Kadoya Shoten"
+                },
+                {
+                  "label": "PERSON",
+                  "value": "三浦正重さん / name reading not confirmed"
+                },
+                {
+                  "label": "RELATED RECORDS",
+                  "value": "Photo 183 · Photo 29 · Performance fragment 02"
+                }
+              ]
+            },
+            {
               "type": "paragraph",
               "text": "**Shop:** かどや商店 / Kadoya Shoten"
             },
@@ -932,10 +1021,20 @@
               "text": "**Area:** Nagahama, Lake Kawaguchi, Fujikawaguchiko, Yamanashi"
             },
             {
-              "type": "image",
-              "src": "media/photo/photos_from_japan/addition_4 (11).jpg",
-              "alt": "Kadoya Shoten (かどや商店), shop-front photograph",
-              "caption": "Kadoya Shoten — shop front · photo-183"
+              "type": "gallery",
+              "layout": "feature",
+              "items": [
+                {
+                  "src": "media/photo/photos_from_japan/addition_4 (11).jpg",
+                  "alt": "Kadoya Shoten (かどや商店), shop-front photograph",
+                  "caption": "Kadoya Shoten — shop front · photo-183"
+                },
+                {
+                  "src": "media/photo/photos_from_japan/August/18/18.8.26.09.18.jpg",
+                  "alt": "The old shop counter inside Kadoya Shoten",
+                  "caption": "The old shop counter · photo-29"
+                }
+              ]
             },
             {
               "type": "paragraph",
@@ -965,18 +1064,18 @@
               ]
             },
             {
+              "type": "callout",
+              "tone": "memory",
+              "label": "A NOTE OF GRATITUDE",
+              "text": "三浦さん is remembered with gratitude for the poster, the presents and the kindness shown to the travellers in Japan."
+            },
+            {
               "type": "paragraph",
               "text": "These are separate records of one place, linked to the person entry for 三浦正重さん."
             },
             {
               "type": "paragraph",
               "text": "三浦さん is remembered with gratitude for the poster, other presents and good memories from Japan."
-            },
-            {
-              "type": "image",
-              "src": "media/photo/photos_from_japan/August/18/18.8.26.09.18.jpg",
-              "alt": "The old shop counter inside Kadoya Shoten",
-              "caption": "The old shop counter · photo-29"
             }
           ]
         }
@@ -1030,7 +1129,12 @@
           "migrationStatus": "historical-source-not-present-on-redesign-branch",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "presentation": {
+        "style": "place-memory",
+        "eyebrow": "PEOPLE / LOCAL CONNECTIONS",
+        "subtitle": "A small shop in Nagahama, remembered through a voice, a counter and an act of hospitality."
+      }
     },
     {
       "id": "japan-trip-2026",
@@ -1193,6 +1297,53 @@
           "id": "departure-and-transport",
           "title": "20–24 July — Arrival, base and transport",
           "blocks": [
+            {
+              "type": "metadata",
+              "items": [
+                {
+                  "label": "COVERAGE",
+                  "value": "July–August 2026"
+                },
+                {
+                  "label": "REGION",
+                  "value": "Japan"
+                },
+                {
+                  "label": "SCOPE",
+                  "value": "Travel · place memories · sound · creative work"
+                },
+                {
+                  "label": "ARCHIVE STATUS",
+                  "value": "Context index; linked records remain canonical"
+                }
+              ]
+            },
+            {
+              "type": "gallery",
+              "layout": "feature",
+              "items": [
+                {
+                  "src": "media/photo/photos_from_japan/July/21/21.7.26.19.04.jpg",
+                  "alt": "LUMINE 2 and the Shinjuku Expressway Bus Terminal area",
+                  "caption": "Arrival / Shinjuku transfer · 21 July · photo-79"
+                },
+                {
+                  "src": "media/photo/photos_from_japan/August/1/1.8.26.11.23.png",
+                  "alt": "A steep volcanic ridge and rough lava field above a bank of cloud on Mount Fuji",
+                  "caption": "Mount Fuji / summit ridge · 1 August · photo-122"
+                },
+                {
+                  "src": "media/photo/photos_from_japan/August/3/3.8.26.11.21-2.png",
+                  "alt": "Outdoor aircraft display at Kawaguchiko Motor and Aviation Museum",
+                  "caption": "Narusawa / aviation collection · 3 August · photo-126"
+                },
+                {
+                  "src": "media/photo/photos_from_japan/August/15/addition_4 (8).jpg",
+                  "alt": "Fireworks over the lake during the Nagahama Furusato Festival",
+                  "caption": "Nagahama Furusato Festival · 15 August · photo-180"
+                }
+              ]
+            },
             {
               "type": "paragraph",
               "text": "[visited · 20 July 2026] The journey to Japan began on 20 July. Arrival at Haneda Airport followed on 21 July, with an initial, brief passage through Tokyo before continuing toward the Fuji Five Lakes area."
@@ -1575,6 +1726,12 @@
           "title": "Chronology and source limits",
           "blocks": [
             {
+              "type": "callout",
+              "tone": "caution",
+              "label": "CHRONOLOGY POLICY",
+              "text": "The trip index does not invent a chapter for every day. Dates, place names and routes remain approximate or unresolved wherever the source material does not support a more precise claim."
+            },
+            {
               "type": "paragraph",
               "text": "The date-specific archive does not invent a chapter for every calendar day. There is no standalone 30 July 2026 chapter in the source material."
             },
@@ -1641,7 +1798,12 @@
           "migrationStatus": "migrated-to-json; source-file-removed",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "presentation": {
+        "style": "travel-atlas",
+        "eyebrow": "JAPAN / FIELD ATLAS / JULY–AUGUST 2026",
+        "subtitle": "A trip-wide index of movement, encounters, field recordings and work made around Japan."
+      }
     },
     {
       "id": "daily-2026-07-20",
@@ -1667,6 +1829,27 @@
           "id": "overview",
           "title": "Departure — 20 July 2026",
           "blocks": [
+            {
+              "type": "metadata",
+              "items": [
+                {
+                  "label": "DATE",
+                  "value": "20 JULY 2026"
+                },
+                {
+                  "label": "PHASE",
+                  "value": "I / Departure"
+                },
+                {
+                  "label": "ORIGIN",
+                  "value": "Sheremetyevo Airport / Moscow"
+                },
+                {
+                  "label": "DEPARTURE",
+                  "value": "20:39"
+                }
+              ]
+            },
             {
               "type": "paragraph",
               "text": "**Phase:** I — Departure"
@@ -1702,7 +1885,7 @@
           "title": "20:39 — Takeoff",
           "blocks": [
             {
-              "type": "paragraph",
+              "type": "lead",
               "text": "Takeoff on the Chinese flight."
             },
             {
@@ -1736,7 +1919,12 @@
           "migrationStatus": "migrated-to-json; source-file-removed",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "presentation": {
+        "style": "departure-record",
+        "eyebrow": "EXPEDITION LOG / PHASE I",
+        "subtitle": "The departure point: registration, waiting and the first long movement toward Japan."
+      }
     },
     {
       "id": "daily-2026-07-21",
@@ -1762,6 +1950,27 @@
           "id": "overview",
           "title": "Transit / Arrival — 21 July 2026",
           "blocks": [
+            {
+              "type": "metadata",
+              "items": [
+                {
+                  "label": "DATE",
+                  "value": "21 JULY 2026"
+                },
+                {
+                  "label": "PHASE",
+                  "value": "II / Transit · III / Arrival"
+                },
+                {
+                  "label": "ROUTE",
+                  "value": "Beijing → Haneda → Shinjuku"
+                },
+                {
+                  "label": "SOURCE",
+                  "value": "Reconstructed expedition chronology"
+                }
+              ]
+            },
             {
               "type": "paragraph",
               "text": "**Phase:** II — Transit; III — Arrival in Japan"
@@ -1807,7 +2016,7 @@
           "title": "19:43 — Haneda Airport",
           "blocks": [
             {
-              "type": "paragraph",
+              "type": "lead",
               "text": "Arrival to Japan. One of the first images encountered was a wallpaper featuring Hatsune Miku welcoming us to Tokyo."
             },
             {
@@ -1834,6 +2043,22 @@
           "id": "21-15-haneda-shinjuku",
           "title": "21:15 — Haneda — Shinjuku",
           "blocks": [
+            {
+              "type": "gallery",
+              "layout": "strip",
+              "items": [
+                {
+                  "src": "media/photo/photos_from_japan/July/21/addition_4 (6).jpg",
+                  "alt": "Transit ticket record for Haneda Airport Terminal 3 to Shinjuku Station West Exit",
+                  "caption": "Haneda → Shinjuku / ticket record · 21 July · photo-178"
+                },
+                {
+                  "src": "media/photo/photos_from_japan/July/21/21.7.26.19.04.jpg",
+                  "alt": "LUMINE 2 and the Shinjuku Expressway Bus Terminal area",
+                  "caption": "Shinjuku Expressway Bus Terminal · photo-79"
+                }
+              ]
+            },
             {
               "type": "paragraph",
               "text": "Bus from Haneda toward Shinjuku Station. A transition from the airport into the city."
@@ -1867,7 +2092,12 @@
           "migrationStatus": "migrated-to-json; source-file-removed",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "presentation": {
+        "style": "arrival-record",
+        "eyebrow": "EXPEDITION LOG / PHASE II–III",
+        "subtitle": "Transit through Beijing, arrival at Haneda and the first passage through Tokyo."
+      }
     },
     {
       "id": "daily-2026-07-22",
@@ -3558,6 +3788,27 @@
           "title": "Second Trip to Tokyo",
           "blocks": [
             {
+              "type": "metadata",
+              "items": [
+                {
+                  "label": "DATE",
+                  "value": "28 JULY 2026"
+                },
+                {
+                  "label": "CITY",
+                  "value": "Tokyo / Harajuku"
+                },
+                {
+                  "label": "FOCUS",
+                  "value": "Independent music · exchange · atmosphere"
+                },
+                {
+                  "label": "IMAGE NOTE",
+                  "value": "One skyline location remains unidentified"
+                }
+              ]
+            },
+            {
               "type": "paragraph",
               "text": "The second trip was more organized than the first. We already knew the rules of the game: roads, parking, transportation, where to eat and what we wanted to do."
             },
@@ -3618,6 +3869,12 @@
               "text": "The way back from Tokyo was long and difficult as always."
             },
             {
+              "type": "callout",
+              "tone": "memory",
+              "label": "A MOTIF TAKING SHAPE",
+              "text": "By the return journey, the vending machines were beginning to feel like characters in the trip. The reason for that feeling became clearer the following day."
+            },
+            {
               "type": "paragraph",
               "text": "This time we stopped several times near jihankis and rivers to regain concentration."
             },
@@ -3657,7 +3914,15 @@
           "migrationStatus": "migrated-to-json; source-file-removed",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "presentation": {
+        "style": "city-fieldnote",
+        "eyebrow": "FIELD JOURNAL / TOKYO · HARAJUKU",
+        "subtitle": "A second passage through the city, looking for independent music, conversation and places willing to receive the work.",
+        "hero": "media/photo/photos_from_japan/addition_4 (4).jpg",
+        "heroCaption": "Urban skyline near Tokyo · exact district and camera position remain unidentified",
+        "heroAlt": "Urban skyline near Tokyo"
+      }
     },
     {
       "id": "daily-2026-07-29",
@@ -3978,6 +4243,54 @@
           "title": "Climbing Mount Fuji",
           "blocks": [
             {
+              "type": "metadata",
+              "items": [
+                {
+                  "label": "DATE",
+                  "value": "1 AUGUST 2026"
+                },
+                {
+                  "label": "PLACE",
+                  "value": "Mount Fuji / Yamanashi"
+                },
+                {
+                  "label": "EVENT",
+                  "value": "Ascent · summit · crater"
+                },
+                {
+                  "label": "ARCHIVE FOCUS",
+                  "value": "Fuji as the central subject"
+                }
+              ]
+            },
+            {
+              "type": "gallery",
+              "layout": "feature",
+              "items": [
+                {
+                  "src": "media/photo/photos_from_japan/August/1/1.8.26.11.11.png",
+                  "alt": "Jagged crater edge and dark volcanic ground at the Mount Fuji summit",
+                  "caption": "Summit crater rim · 11:11 · photo-121"
+                },
+                {
+                  "src": "media/photo/photos_from_japan/August/1/1.8.26.11.23.png",
+                  "alt": "Steep volcanic ridge and rough lava field above a bank of cloud",
+                  "caption": "Lava ridge above the clouds · 11:23 · photo-122"
+                },
+                {
+                  "src": "media/photo/photos_from_japan/August/1/1.8.26.11.28-8.png",
+                  "alt": "Wooden torii beside the summit building and exposed volcanic ground",
+                  "caption": "Torii at the Mount Fuji summit · 11:28 · photo-123"
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "concept",
+              "label": "SHIFT IN PERSPECTIVE",
+              "text": "Until the climb, Fuji had mostly existed as an omnipresent backdrop. The ascent made the mountain itself the territory being entered."
+            },
+            {
               "type": "paragraph",
               "text": "The central mountain of the expedition was finally approached directly."
             },
@@ -4016,7 +4329,12 @@
           "migrationStatus": "migrated-to-json; source-file-removed",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "presentation": {
+        "style": "summit-fieldnote",
+        "eyebrow": "FIELD JOURNAL / ENTERING FUJI",
+        "subtitle": "The mountain shifts from omnipresent background to the territory being entered."
+      }
     },
     {
       "id": "daily-2026-08-02",
@@ -4146,6 +4464,27 @@
           "title": "Kawaguchiko Motor and Aviation Museum",
           "blocks": [
             {
+              "type": "metadata",
+              "items": [
+                {
+                  "label": "DATE",
+                  "value": "3 AUGUST 2026"
+                },
+                {
+                  "label": "PLACES",
+                  "value": "Narusawa / Kawaguchiko Motor and Aviation Museum · Satyam 1 / Kamikuishiki"
+                },
+                {
+                  "label": "MATERIAL",
+                  "value": "Aviation displays · site memory · historical records"
+                },
+                {
+                  "label": "METHOD",
+                  "value": "Personal visit kept distinct from documentary sources"
+                }
+              ]
+            },
+            {
               "type": "paragraph",
               "text": "We visited the Kawaguchiko Motor and Aviation Museum in Narusawa. The automobile collection and seasonal aviation hall are parts of the same museum complex; these photographs are from the aviation hall."
             },
@@ -4224,6 +4563,12 @@
             {
               "type": "paragraph",
               "text": "Koba-san drove us to the former Kamikuishiki compound. The drive took about half an hour from the Saiko area where Takismana and I were staying."
+            },
+            {
+              "type": "callout",
+              "tone": "caution",
+              "label": "HISTORICAL DISTINCTION",
+              "text": "Satyam 1, the photographed site, must not be conflated with Satyam No. 7, the separate planned / near-completed sarin-production plant described in official records."
             },
             {
               "type": "paragraph",
@@ -4316,6 +4661,12 @@
           "id": "project-note",
           "title": "Project note",
           "blocks": [
+            {
+              "type": "callout",
+              "tone": "memory",
+              "label": "THE DAY'S QUESTION",
+              "text": "A yōkai might also be a place whose history is difficult to see after its buildings have gone."
+            },
             {
               "type": "paragraph",
               "text": "The expedition began by searching for yōkai as folklore. By the end, the definition had expanded. A yōkai could also be a place whose history is difficult to see after its buildings have gone."
@@ -4431,7 +4782,12 @@
           "migrationStatus": "migrated-to-json; source-file-removed",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "presentation": {
+        "style": "historical-fieldnote",
+        "eyebrow": "FIELD JOURNAL / MACHINES · MEMORY · THE HIDDEN HISTORY",
+        "subtitle": "A museum visit and a former site whose present landscape conceals a complex, carefully distinguished history."
+      }
     },
     {
       "id": "daily-2026-08-18",
@@ -5194,6 +5550,33 @@
           "title": "13 August 2026 — Kyoto / Banbutsu Sōzō-bō",
           "blocks": [
             {
+              "type": "callout",
+              "tone": "caution",
+              "label": "ATTRIBUTION NOTE",
+              "text": "DYNAKYRIS's earlier Banbutsu Sōzō-bō visit is distinct from the separate August road-trip visit recorded elsewhere. The shop photograph is not evidence of his earlier visit."
+            },
+            {
+              "type": "metadata",
+              "items": [
+                {
+                  "label": "SOURCE AUTHOR",
+                  "value": "DYNAKYRIS"
+                },
+                {
+                  "label": "ENTRY DATES",
+                  "value": "13 and 17 AUGUST 2026"
+                },
+                {
+                  "label": "FORM",
+                  "value": "Edited English summaries"
+                },
+                {
+                  "label": "HANDLING",
+                  "value": "Not verbatim quotations"
+                }
+              ]
+            },
+            {
               "type": "paragraph",
               "text": "DYNAKYRIS's diary account discusses **万物創造房 (Banbutsu Sōzō-bō)**, the Kyoto shop run by **Banbutsu-san**, including its unusual combination of retail and domestic space and his personal connection with Banbutsu-san. The account also refers to an earlier visit of his own. That earlier visit is distinct from the August road-trip visit documented elsewhere in this archive; the two are not merged into a single event."
             },
@@ -5244,7 +5627,12 @@
           "role": "original companion-diary source for the two edited English summaries; source wording is not quoted verbatim"
         }
       ],
-      "testimony": []
+      "testimony": [],
+      "presentation": {
+        "style": "companion-diary",
+        "eyebrow": "COMPANION DIARY / SELECTED EXTRACTS",
+        "subtitle": "Two entries from DYNAKYRIS, preserved alongside the main journey without merging the authors' experiences."
+      }
     },
     {
       "id": "event-2026-08-15-nagahama-furusato-festival",
@@ -5332,6 +5720,48 @@
           "title": "Fujisan",
           "blocks": [
             {
+              "type": "metadata",
+              "items": [
+                {
+                  "label": "DATE",
+                  "value": "1 AUGUST 2026"
+                },
+                {
+                  "label": "NARRATOR",
+                  "value": "Takismana"
+                },
+                {
+                  "label": "SUBJECT",
+                  "value": "Mount Fuji ascent and descent"
+                },
+                {
+                  "label": "FORM",
+                  "value": "First-person recollection"
+                }
+              ]
+            },
+            {
+              "type": "gallery",
+              "layout": "feature",
+              "items": [
+                {
+                  "src": "media/photo/photos_from_japan/August/1/1.8.26.11.11.png",
+                  "alt": "Jagged crater edge and dark volcanic ground at the Mount Fuji summit",
+                  "caption": "The crater rim · photo-121"
+                },
+                {
+                  "src": "media/photo/photos_from_japan/August/1/1.8.26.11.23.png",
+                  "alt": "A steep volcanic ridge and rough lava field rising above cloud",
+                  "caption": "The upper ridge · photo-122"
+                },
+                {
+                  "src": "media/photo/photos_from_japan/August/1/1.8.26.11.28-8.png",
+                  "alt": "A wooden torii beside a summit building on Mount Fuji",
+                  "caption": "Summit torii · photo-123"
+                }
+              ]
+            },
+            {
               "type": "paragraph",
               "text": "I knew climbing Mount Fuji would be an unusual experience. But what surprised me most wasn’t how hard it was to get up there. It was how differently I saw the same mountain over the course of a single day."
             },
@@ -5354,6 +5784,10 @@
             {
               "type": "paragraph",
               "text": "That was where I first felt that Fuji-san had a personality of her own. Until then, the day had been all stations, bottles of water, gravel underfoot, and people on the trail. At the crater, none of it seemed to matter anymore. I felt the presence of a woman of immense strength. That day, she’d been kind to us. And I realized how much I loved her."
+            },
+            {
+              "type": "quote",
+              "text": "That was where I first felt that Fuji-san had a personality of her own."
             },
             {
               "type": "paragraph",
@@ -5388,7 +5822,12 @@
           "migrationStatus": "migrated-to-json; source-file-removed",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "presentation": {
+        "style": "first-person-account",
+        "eyebrow": "FIRST-PERSON ACCOUNT / TAKISMANA",
+        "subtitle": "A climb from the bus and volcanic gravel to the crater, then a long descent and a quiet return."
+      }
     },
     {
       "id": "takismana-katori",
@@ -5415,6 +5854,48 @@
           "id": "overview",
           "title": "Katori",
           "blocks": [
+            {
+              "type": "metadata",
+              "items": [
+                {
+                  "label": "DATE IN SOURCE",
+                  "value": "2026 / exact day not specified"
+                },
+                {
+                  "label": "NARRATOR",
+                  "value": "Takismana"
+                },
+                {
+                  "label": "ROUTE",
+                  "value": "Kawaguchiko → Tokyo → Kashima → Katori"
+                },
+                {
+                  "label": "SUBJECT",
+                  "value": "Katori Jingū / final-day account"
+                }
+              ]
+            },
+            {
+              "type": "gallery",
+              "layout": "feature",
+              "items": [
+                {
+                  "src": "media/photo/photos_from_japan/August/19/19.8.26.13.03.jpg",
+                  "alt": "Frontal view of the large vermilion tower gate at Katori Jingu",
+                  "caption": "Katori Jingū / main gate · photo-33"
+                },
+                {
+                  "src": "media/photo/photos_from_japan/August/19/19.8.26.12.46.jpg",
+                  "alt": "A stone torii marking the approach to a wooded shrine precinct",
+                  "caption": "Katori Jingū / stone torii · photo-35"
+                },
+                {
+                  "src": "media/photo/photos_from_japan/August/19/19.8.26.12.14.jpg",
+                  "alt": "A railway-side pole marked かとり / Katori",
+                  "caption": "Katori Station sign · photo-37"
+                }
+              ]
+            },
             {
               "type": "paragraph",
               "text": "I left Katori until our last day in Japan, even though it was one of the places I’d wanted to visit from the start. I practice a Japanese martial art that takes its name from Katori, where it began, and I wanted to see the place for myself. I thought it was somewhere near Tokyo. I was sure we had time."
@@ -5446,6 +5927,10 @@
             {
               "type": "paragraph",
               "text": "Back in Kashima, there was a bus to Tokyo every half hour. The trouble was, we couldn’t buy a ticket by card, and there wasn’t enough money on our transport cards. I ran all over Kashima trying to find a way to buy that ticket. At 7-Eleven I learned that I could top up a transport card, but only with cash. We asked the driver if we could pay when we got to Tokyo. He said no.\nThe sun was sinking, and the last bus would leave soon. I kept picturing us stranded there without any money while our plane took off without us. We noticed a taxi. I knew it would be expensive, but we had to make that flight or risk overstaying our visas. I prayed the payment would go through. It did. Converted to rubles, the fare came to about twenty-five thousand.\nBy the time we got into the taxi, I were absolutely nervous. Eli-san held my hand the whole way. He fell asleep without letting go. I still couldn’t quite believe we were actually on our way to the airport.\nThat taxi felt like a portal into another world. Two hours earlier, I’d been afraid we’d have nowhere to sleep but a bench at a small-town railway station. Now we were in a Tokyo airport that looked like the future, with a cool, comfortable room waiting for us and our suitcases already there. We had time to eat, rest, and go up to the observation deck. For the first time all day I felt completely at ease.\nWe found a few coins in one of our bags and spent them on one last drink from a jihanki. I’d always thought of jihanki as respawn points. If anything happened to us on the way, I thought, it would be a good place to respawn right here, on a Tokyo airport observation deck after dark, with a jihanki beside me."
+            },
+            {
+              "type": "quote",
+              "text": "That taxi felt like a portal into another world."
             }
           ]
         }
@@ -5467,7 +5952,12 @@
           "migrationStatus": "migrated-to-json; source-file-removed",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "presentation": {
+        "style": "first-person-account",
+        "eyebrow": "FIRST-PERSON ACCOUNT / TAKISMANA",
+        "subtitle": "A day of pilgrimage, rail connections, a cash problem and the return to Haneda."
+      }
     },
     {
       "id": "shiawase-ga-kowai",
@@ -5515,6 +6005,33 @@
           "title": "Song",
           "blocks": [
             {
+              "type": "metadata",
+              "items": [
+                {
+                  "label": "TITLE",
+                  "value": "しあわせがこわい / I'm Afraid of Happiness"
+                },
+                {
+                  "label": "VOICE",
+                  "value": "友人 (Eugene)"
+                },
+                {
+                  "label": "ENGINE",
+                  "value": "UTAU"
+                },
+                {
+                  "label": "FORM",
+                  "value": "Original song"
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "memory",
+              "label": "VOICE AS MEMORY",
+              "text": "The song presents the voice as unfinished, still trying to remember itself."
+            },
+            {
               "type": "paragraph",
               "text": "しあわせがこわい (I’m Afraid of Happiness) is an original UTAU song featuring 友人 (Eugene), an androgynous voicebank built from restored fragments, preserved phonemes and heavily processed memory."
             },
@@ -5552,7 +6069,15 @@
             }
           ]
         }
-      ]
+      ],
+      "presentation": {
+        "style": "music-work",
+        "eyebrow": "UTAU / ORIGINAL SONG / 2026",
+        "subtitle": "A voice searches for warmth, freedom, a name — perhaps happiness itself.",
+        "hero": "media/photo/voicebanks/eugene.jpg",
+        "heroCaption": "友人 (Eugene) / voicebank portrait",
+        "heroAlt": "Portrait artwork for the Eugene UTAU voicebank"
+      }
     },
     {
       "id": "photo-identification-evidence",
@@ -5582,6 +6107,33 @@
           "id": "nagahama-furusato-event-evidence",
           "title": "Nagahama Furusato Festival — 15 August 2026",
           "blocks": [
+            {
+              "type": "metadata",
+              "items": [
+                {
+                  "label": "DATE",
+                  "value": "27 NOVEMBER 2026"
+                },
+                {
+                  "label": "ACCESS",
+                  "value": "INTERNAL / NOT VISITOR-FACING"
+                },
+                {
+                  "label": "SCOPE",
+                  "value": "Photo identification · event and location checks"
+                },
+                {
+                  "label": "RULE",
+                  "value": "No inferred camera GPS or exact viewpoint"
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "caution",
+              "label": "EVIDENCE HANDLING",
+              "text": "A supported event association does not establish an exact camera position. The 2 August photograph remains separate from the 15 August festival grouping."
+            },
             {
               "type": "paragraph",
               "text": "photo-180 is the supported photograph for the Nagahama Furusato Festival on 15 August 2026. Its archive record carries the event date and Nagahama locality. The other reviewed image, photo-179, has a source filename timestamp of 2 August 2026 at 16:38 and is excluded from this event grouping."
@@ -5668,7 +6220,12 @@
           "migrationStatus": "source material condensed into this internal-only evidence note; no visitor-facing catalogue entry",
           "runtimeDependency": false
         }
-      ]
+      ],
+      "presentation": {
+        "style": "internal-casefile",
+        "eyebrow": "INTERNAL CASE FILE / PHOTO IDENTIFICATION",
+        "subtitle": "Cross-checks for event dates, image assignments and unresolved camera positions."
+      }
     },
     {
       "id": "julia-photo-review-entry-127",
@@ -5766,6 +6323,33 @@
           "id": "purpose",
           "title": "Purpose and handling",
           "blocks": [
+            {
+              "type": "metadata",
+              "items": [
+                {
+                  "label": "ACCESS",
+                  "value": "INTERNAL / NOT VISITOR-FACING"
+                },
+                {
+                  "label": "SOURCE",
+                  "value": "User-provided Russian photo-comments PDF"
+                },
+                {
+                  "label": "ENTRIES",
+                  "value": "127–128"
+                },
+                {
+                  "label": "FORM",
+                  "value": "Translation and implementation brief"
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "caution",
+              "label": "EDITORIAL SAFEGUARD",
+              "text": "Translations preserve Julia's recollections and uncertainty. A review note is not automatic authorisation to delete media or convert an uncertain identification into a verified fact."
+            },
             {
               "type": "paragraph",
               "text": "This document turns Julia's photo-by-photo review into a traceable implementation task. It is a bilingual editorial handoff: preserve the Russian testimony, use the English translation for the English-facing catalogue, and keep uncertain identifications and destructive changes in review status until the image files and metadata have been checked."
@@ -5967,7 +6551,12 @@
           "role": "Julia's review, entry 127 and continuation",
           "handling": "Russian source retained by user; translated into this internal editorial brief."
         }
-      ]
+      ],
+      "presentation": {
+        "style": "internal-review",
+        "eyebrow": "INTERNAL EDITORIAL HANDOFF / PHOTO REVIEW 127–128",
+        "subtitle": "Translated source testimony, catalogue correspondence and a traceable implementation queue."
+      }
     },
     {
       "id": "julia-photo-review-entry-129",
@@ -6032,6 +6621,27 @@
           "id": "entry-129-translation",
           "title": "Entry 129 — translated review",
           "blocks": [
+            {
+              "type": "metadata",
+              "items": [
+                {
+                  "label": "ACCESS",
+                  "value": "INTERNAL / NOT VISITOR-FACING"
+                },
+                {
+                  "label": "SOURCE",
+                  "value": "User-provided Russian photo-comments PDF"
+                },
+                {
+                  "label": "ENTRY",
+                  "value": "129"
+                },
+                {
+                  "label": "HANDLING",
+                  "value": "Original recollection remains attributed to Julia"
+                }
+              ]
+            },
             {
               "type": "paragraph",
               "text": "**Saizeriya and Kappa Sushi signs:** Saizeriya was our second-favourite restaurant after McDonald’s 139, nearby. It turned out to be a delicious and inexpensive pizza place. At first we could not figure out the ordering and payment process and walked out, but the pizza looked so good that we went back to learn how it worked. We never regretted returning."
@@ -6143,6 +6753,12 @@
           "title": "Specific corrections and identity safeguards",
           "blocks": [
             {
+              "type": "callout",
+              "tone": "caution",
+              "label": "IDENTITY AND UNCERTAINTY",
+              "text": "Do not silently merge personal recollections into verified public facts. Keep unresolved species, locations, duplicate matches and event assignments explicit."
+            },
+            {
               "type": "list",
               "items": [
                 "SAIKONEON room — matched to photo-61 and retitled “Traditional-style room at SAIKONEON”; photo-62 is a linked smaller sleeping-room view in the same accommodation sequence.",
@@ -6222,7 +6838,12 @@
           "role": "Julia's review, entry 129",
           "handling": "Translated into English. Source document remains authoritative for the original wording."
         }
-      ]
+      ],
+      "presentation": {
+        "style": "internal-review",
+        "eyebrow": "INTERNAL EDITORIAL HANDOFF / PHOTO REVIEW 129",
+        "subtitle": "A second translated review, with corrections, unresolved identifiers and media comparison results."
+      }
     }
   ]
 }

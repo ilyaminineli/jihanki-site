@@ -133,15 +133,7 @@
     );
   }
 
-  const NOTE_STYLES = new Set([
-    "origin",
-    "field-journal",
-    "travel-atlas",
-    "memory-record",
-    "event-record",
-    "dossier",
-    "evidence-note",
-  ]);
+  const NOTE_STYLES = new Set(["origin","field-journal","travel-atlas","memory-record","event-record","dossier","evidence-note","broadcast-fiction","sonic-dossier","place-memory","departure-record","arrival-record","city-fieldnote","historical-fieldnote","summit-fieldnote","companion-diary","first-person-account","music-work","internal-casefile","internal-review"]);
   const NOTE_TONES = new Set([
     "concept",
     "memory",
@@ -442,6 +434,7 @@
       document.id,
       document.projectId,
       document.cover,
+      ...(document.presentation ? [document.presentation.style,document.presentation.eyebrow,document.presentation.subtitle,document.presentation.heroCaption] : []),
       ...(document.recordIds || []),
       ...(document.entityIds || []),
       ...(document.languages || []),

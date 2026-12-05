@@ -866,3 +866,80 @@
     max-width: 1100px;
   }
 }
+
+
+/* Editorial identity variants: each note is composed as a different kind of archive artefact. */
+#artifact-content .note-document-header--broadcast-fiction {
+  padding-bottom: 22px;
+  border-bottom-style: dashed;
+}
+#artifact-content .note-document-header--broadcast-fiction .note-document-eyebrow {
+  letter-spacing: .24em;
+}
+#artifact-content .note-document-header--sonic-dossier {
+  padding-top: 10px;
+  border-bottom-width: 2px;
+}
+#artifact-content .note-document-header--sonic-dossier .note-document-hero img {
+  max-height: 350px;
+  object-fit: contain;
+  object-position: left center;
+}
+#artifact-content .note-document-header--place-memory {
+  border-bottom-style: double;
+}
+#artifact-content .note-document-header--departure-record,
+#artifact-content .note-document-header--arrival-record {
+  border-bottom-style: double;
+}
+#artifact-content .note-document-header--departure-record .note-document-eyebrow,
+#artifact-content .note-document-header--arrival-record .note-document-eyebrow {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .2em;
+}
+#artifact-content .note-document-header--city-fieldnote {
+  border-bottom-style: dotted;
+}
+#artifact-content .note-document-header--historical-fieldnote {
+  border-bottom: 3px double var(--jhk-color-gray-255-a-1800);
+}
+#artifact-content .note-document-header--summit-fieldnote {
+  padding-top: 8px;
+  border-bottom-width: 2px;
+}
+#artifact-content .note-document-header--companion-diary {
+  border-bottom-style: double;
+}
+#artifact-content .note-document-header--first-person-account .note-document-subtitle {
+  max-width: 56ch;
+  font-style: italic;
+}
+#artifact-content .note-document-header--music-work {
+  border-bottom-style: double;
+}
+#artifact-content .note-document-header--music-work .note-document-hero img {
+  width: min(100%, 440px);
+  max-height: 440px;
+  object-fit: contain;
+  object-position: left center;
+}
+#artifact-content .note-document-header--internal-casefile,
+#artifact-content .note-document-header--internal-review {
+  padding: 13px 15px 18px;
+  border: 1px dashed var(--jhk-color-gray-255-a-1800);
+  background: var(--jhk-color-gray-17);
+}
+#artifact-content .note-document-header--internal-casefile .note-document-eyebrow,
+#artifact-content .note-document-header--internal-review .note-document-eyebrow {
+  letter-spacing: .2em;
+}
+#artifact-content .note-document-header--internal-casefile .note-document-subtitle,
+#artifact-content .note-document-header--internal-review .note-document-subtitle {
+  font-size: clamp(16px, 1rem + .25vw, 19px);
+}
+@media (max-width: 600px) {
+  #artifact-content .note-document-header--internal-casefile,
+  #artifact-content .note-document-header--internal-review {
+    padding: 11px 12px 14px;
+  }
+}
