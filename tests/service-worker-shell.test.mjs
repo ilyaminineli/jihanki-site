@@ -58,6 +58,7 @@ async function createFixture(t) {
     JSON.stringify({ audio: { ambient: "./media/sound/world-ambience.ogg" } }),
   );
   await writeFixture("data/game/schemas.json", "{}");
+  await writeFixture("js/game/action-map.mjs", "export const actions = [];");
   await writeFixture("assets/maps/japan-prefectures.svg", "<svg/>");
   await writeFixture(
     "media/photo/photos_from_japan/August/9/9.8.26.20.29.png",

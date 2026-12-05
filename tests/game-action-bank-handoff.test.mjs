@@ -272,7 +272,8 @@ test("compact CRT panels route long-form content through the existing machine-ow
     scene,
     /<p class="crt-game-description crt-game-orientation-visible">/,
   );
-  assert.match(scene, /01 INSPECT · 02 FOLLOW · 03 LISTEN · 04 COMPARE/);\n  assert.match(scene, /05 LOCATE · 06 PRESERVE · 07 CONTEXT · 08 RETURN/);
+  assert.match(scene, /01 INSPECT · 02 FOLLOW · 03 LISTEN · 04 COMPARE/);
+  assert.match(scene, /05 LOCATE · 06 PRESERVE · 07 CONTEXT · 08 RETURN/);
   assert.doesNotMatch(
     scene,
     /crt-game-tools|data-game-panel=/,
