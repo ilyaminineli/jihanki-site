@@ -140,7 +140,8 @@ test("migration rejects duplicate IDs and refuses to overwrite existing document
 });
 
 test("the active archive is fully modular and the legacy aggregate file is absent", () => {
-  assert.equal(existsSync(path.join(repoRoot, "data/documents.json")), false, "legacy aggregate file must remain deleted");\n  const manifest = readJson(path.join(repoRoot, "data/documents/index.json"));
+  assert.equal(existsSync(path.join(repoRoot, "data/documents.json")), false, "legacy aggregate file must remain deleted");
+  const manifest = readJson(path.join(repoRoot, "data/documents/index.json"));
   const searchIndex = readJson(path.join(repoRoot, "data/documents/search-index.json"));
   const eventIndex = readJson(path.join(repoRoot, "data/events/index.json"));
   assert.equal(manifest.schemaVersion, 2);
