@@ -581,7 +581,7 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.match(scene, /class="crt-game crt-game-scene/);
   assert.match(
     scene,
-    /<details class="crt-game-orientation"><summary>READ ORIENTATION<\/summary>/,
+    /<p class="crt-game-description crt-game-orientation-visible">/,
   );
   assert.match(scene, /USE THE ROUND CABINET CONTROLS TO OPERATE THIS DISPLAY/);
   assert.doesNotMatch(
