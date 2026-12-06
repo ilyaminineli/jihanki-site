@@ -1271,12 +1271,18 @@ async function runViewport(browser, spec) {
     )
       fail(spec.name + ": the Field Impression disclosure is below the 44px mobile touch target.");
     const notebookText = await page.locator("#screen-content").innerText();
-    if (!/2 ENTRIES/i.test(notebookText))
+    const notebookRows = page.locator(
+      "#screen-content .crt-game-panel .crt-game-list > li",
+    );
+    if (
+      (await notebookRows.count()) !== 2 ||
+      /\\b2 ENTRIES\\b/i.test(notebookText)
+    )
       fail(
         spec.name +
           ": " +
           label +
-          " Field Notebook did not show both connection discoveries.",
+          " Field Notebook must show both connection entries without an aggregate counter.",
       );
     const notebookMetrics = await inspectOverflow(
       page,
