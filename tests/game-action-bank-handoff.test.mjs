@@ -285,11 +285,12 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.match(css, /\.game-action-verb\s*\{\s*display:\s*none/s);
   assert.match(css, /\.game-action-caption/);
   assert.ok(host.includes('[visibleLabel, accessibleDescription].filter(Boolean).join(". ")'));
-  assert.ok(host.includes('[visibleLabel, evidenceText, progressText, accessibleDescription]'));
+  assert.match(host, /querySelectorAll\("\\.product-game-evidence, \\.product-game-progress"\)[\\s\\S]*?node\\.remove\\(\\)/);
+  assert.ok(host.includes('button.classList.toggle("is-game-source", hasSources);'));
+  assert.ok(host.includes('button.classList.toggle("is-game-selected"'));
+  assert.doesNotMatch(host, /const evidenceText = hasSources|const progressText = hasSources/);
   for (const label of ["VIDEO", "PHOTO", "UTAU", "DOCS", "MUSIC", "SOUND", "NOTES", "PERF"])
     assert.ok(html.includes('aria-label="' + label + ' — '), "bay accessible name must start with visible label " + label);
-  assert.ok(host.includes("const evidenceText = hasSources"));
-  assert.ok(host.includes("const progressText = hasSources"));
   assert.match(host, /action === "slot"/, "the shared trace-navigation button must expose the archive-slot return action");
   assert.ok(host.includes('button.querySelector("[data-game-action-icon]")'));
   assert.ok(host.includes('button.querySelector("[data-game-action-label]")'));
