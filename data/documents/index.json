@@ -42,6 +42,25 @@
       "editorialPath": "editorial/documents/japan-trip-2026/editorial.json"
     },
     {
+      "id": "takismana-katori",
+      "title": "Katori",
+      "date": "2026",
+      "documentType": "first-person-account",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "documents/accounts/takismana-katori/document.json",
+      "editorialPath": "editorial/documents/takismana-katori/editorial.json"
+    },
+    {
+      "id": "shiawase-ga-kowai",
+      "title": "しあわせがこわい / I’m Afraid of Happiness",
+      "date": "2026",
+      "documentType": "creative-work",
+      "status": "published",
+      "visibility": "public",
+      "path": "documents/creative/shiawase-ga-kowai/document.json"
+    },
+    {
       "id": "daily-2026-07-20",
       "title": "Departure — 20 July 2026",
       "date": "2026-07-20",
@@ -70,6 +89,16 @@
       "visibility": "public",
       "path": "events/2026/07/22-daily-2026-07-22/document.json",
       "editorialPath": "editorial/documents/daily-2026-07-22/editorial.json"
+    },
+    {
+      "id": "first-jihanki-note",
+      "title": "First Jihanki — Project Origin",
+      "date": "2026-07-22",
+      "documentType": "field-note",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "documents/field-notes/first-jihanki-note/document.json",
+      "editorialPath": "editorial/documents/first-jihanki-note/editorial.json"
     },
     {
       "id": "daily-2026-07-23",
@@ -152,6 +181,26 @@
       "editorialPath": "editorial/documents/daily-2026-07-31/editorial.json"
     },
     {
+      "id": "daily-2026-08-road-trip",
+      "title": "Kawaguchiko — Kyoto — Osaka — Kawaguchiko: Two-day road journey",
+      "date": "2026-08",
+      "documentType": "travel-diary",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "events/2026/08/road-trip/document.json",
+      "editorialPath": "editorial/documents/daily-2026-08-road-trip/editorial.json"
+    },
+    {
+      "id": "dynakyris-japan-corroborations",
+      "title": "DYNAKYRIS — Selected Japan Diary Extracts",
+      "date": "2026-08",
+      "documentType": "companion-diary-summary",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "documents/people-places/dynakyris-japan-corroborations/document.json",
+      "editorialPath": "editorial/documents/dynakyris-japan-corroborations/editorial.json"
+    },
+    {
       "id": "daily-2026-08-01",
       "title": "Entering Fuji — 1 August 2026",
       "date": "2026-08-01",
@@ -160,6 +209,16 @@
       "visibility": "public",
       "path": "events/2026/08/01-daily-2026-08-01/document.json",
       "editorialPath": "editorial/documents/daily-2026-08-01/editorial.json"
+    },
+    {
+      "id": "takismana-fujisan",
+      "title": "Fujisan",
+      "date": "2026-08-01",
+      "documentType": "first-person-account",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "documents/accounts/takismana-fujisan/document.json",
+      "editorialPath": "editorial/documents/takismana-fujisan/editorial.json"
     },
     {
       "id": "daily-2026-08-02",
@@ -182,46 +241,6 @@
       "editorialPath": "editorial/documents/daily-2026-08-03/editorial.json"
     },
     {
-      "id": "daily-2026-08-18",
-      "title": "Last Morning on the Boards — 18 August 2026",
-      "date": "2026-08-18",
-      "documentType": "travel-diary",
-      "status": "source-derived",
-      "visibility": "public",
-      "path": "events/2026/08/18-daily-2026-08-18/document.json",
-      "editorialPath": "editorial/documents/daily-2026-08-18/editorial.json"
-    },
-    {
-      "id": "daily-2026-08-road-trip",
-      "title": "Kawaguchiko — Kyoto — Osaka — Kawaguchiko: Two-day road journey",
-      "date": "2026-08",
-      "documentType": "travel-diary",
-      "status": "source-derived",
-      "visibility": "public",
-      "path": "events/2026/08/road-trip/document.json",
-      "editorialPath": "editorial/documents/daily-2026-08-road-trip/editorial.json"
-    },
-    {
-      "id": "first-jihanki-note",
-      "title": "First Jihanki — Project Origin",
-      "date": "2026-07-22",
-      "documentType": "field-note",
-      "status": "source-derived",
-      "visibility": "public",
-      "path": "documents/field-notes/first-jihanki-note/document.json",
-      "editorialPath": "editorial/documents/first-jihanki-note/editorial.json"
-    },
-    {
-      "id": "dynakyris-japan-corroborations",
-      "title": "DYNAKYRIS — Selected Japan Diary Extracts",
-      "date": "2026-08",
-      "documentType": "companion-diary-summary",
-      "status": "source-derived",
-      "visibility": "public",
-      "path": "documents/people-places/dynakyris-japan-corroborations/document.json",
-      "editorialPath": "editorial/documents/dynakyris-japan-corroborations/editorial.json"
-    },
-    {
       "id": "event-2026-08-15-nagahama-furusato-festival",
       "title": "Nagahama Furusato Festival",
       "date": "2026-08-15",
@@ -232,33 +251,23 @@
       "editorialPath": "editorial/documents/event-2026-08-15-nagahama-furusato-festival/editorial.json"
     },
     {
-      "id": "takismana-fujisan",
-      "title": "Fujisan",
-      "date": "2026-08-01",
-      "documentType": "first-person-account",
+      "id": "event-2026-08-16-mt-fuji-lantern-floating",
+      "title": "Mt. Fuji Lantern Floating",
+      "date": "2026-08-16",
+      "documentType": "event-memory",
       "status": "source-derived",
       "visibility": "public",
-      "path": "documents/accounts/takismana-fujisan/document.json",
-      "editorialPath": "editorial/documents/takismana-fujisan/editorial.json"
+      "path": "events/2026/08/16-event-2026-08-16-mt-fuji-lantern-floating/document.json"
     },
     {
-      "id": "takismana-katori",
-      "title": "Katori",
-      "date": "2026",
-      "documentType": "first-person-account",
+      "id": "daily-2026-08-18",
+      "title": "Last Morning on the Boards — 18 August 2026",
+      "date": "2026-08-18",
+      "documentType": "travel-diary",
       "status": "source-derived",
       "visibility": "public",
-      "path": "documents/accounts/takismana-katori/document.json",
-      "editorialPath": "editorial/documents/takismana-katori/editorial.json"
-    },
-    {
-      "id": "shiawase-ga-kowai",
-      "title": "しあわせがこわい / I’m Afraid of Happiness",
-      "date": "2026",
-      "documentType": "creative-work",
-      "status": "published",
-      "visibility": "public",
-      "path": "documents/creative/shiawase-ga-kowai/document.json"
+      "path": "events/2026/08/18-daily-2026-08-18/document.json",
+      "editorialPath": "editorial/documents/daily-2026-08-18/editorial.json"
     },
     {
       "id": "photo-identification-evidence",

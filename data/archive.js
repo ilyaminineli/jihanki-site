@@ -519,7 +519,7 @@ const ARCHIVE = {
     {
       id: "photo-26",
       title: "Mt. Fuji Lantern Floating",
-      date: "2026-08-16T16:03",
+      date: "2026-08-16",
       type: "image",
       category: "photo",
       group: "Festival / Oishi Park",
@@ -549,7 +549,7 @@ const ARCHIVE = {
     {
       id: "photo-28",
       title: "A lantern held before release",
-      date: "2026-08-16T15:55",
+      date: "2026-08-16",
       type: "image",
       category: "photo",
       group: "Festival / Oishi Park",
@@ -723,7 +723,7 @@ const ARCHIVE = {
     {
       id: "photo-42",
       title: "Airport hotel corridor",
-      date: "2026-08-19T17:25",
+      date: "2026-08-19",
       type: "image",
       category: "photo",
       group: "Airport hotel / unidentified location",
@@ -745,7 +745,7 @@ const ARCHIVE = {
     {
       id: "photo-44",
       title: "Tokyo Banana display",
-      date: "2026-08-19T17:30",
+      date: "2026-08-19",
       type: "image",
       category: "photo",
       group: "Unidentified travel retail",
@@ -923,7 +923,7 @@ const ARCHIVE = {
     {
       id: "photo-60",
       title: "A tatami room with a game console",
-      date: "2026-08-13T08:17",
+      date: "2026-08-13",
       type: "image",
       category: "photo",
       group: "Unidentified accommodation",
@@ -996,7 +996,7 @@ const ARCHIVE = {
     {
       id: "photo-66",
       title: "A road tunnel in a wooded hillside",
-      date: "2026-07-22T13:03",
+      date: "2026-07-22",
       type: "image",
       category: "photo",
       group: "Unidentified road and tunnel",
@@ -1046,7 +1046,7 @@ const ARCHIVE = {
     {
       id: "photo-70",
       title: "Katori — school-route sign",
-      date: "2026-08-19T13:43",
+      date: "2026-08-19",
       type: "image",
       category: "photo",
       group: "Katori / Local streets",
@@ -1074,7 +1074,7 @@ const ARCHIVE = {
     {
       id: "photo-72",
       title: "Katori — fields and wooded edge",
-      date: "2026-08-19T13:34",
+      date: "2026-08-19",
       type: "image",
       category: "photo",
       group: "Katori / Local streets",
@@ -1102,7 +1102,7 @@ const ARCHIVE = {
     {
       id: "photo-74",
       title: "Katori — stone boundary wall",
-      date: "2026-08-19T13:30",
+      date: "2026-08-19",
       type: "image",
       category: "photo",
       group: "Katori / Local streets",
@@ -1163,7 +1163,7 @@ const ARCHIVE = {
     {
       id: "photo-78",
       title: "Odawara Castle above the illuminated moat",
-      date: "2026-08-14T19:20",
+      date: "2026-08-14",
       type: "image",
       category: "photo",
       group: "Odawara Castle / illuminated moat",
@@ -1307,7 +1307,7 @@ const ARCHIVE = {
     {
       id: "photo-88",
       title: "Mt. Fuji Station junction",
-      date: "2026-08-08T14:40",
+      date: "2026-08-08",
       type: "image",
       category: "photo",
       group: "Fujiyoshida / Mt. Fuji Station",
@@ -2451,7 +2451,7 @@ const ARCHIVE = {
     {
       id: "photo-164",
       title: "Nintendo DS and a found game",
-      date: "2026-08-11T21:16",
+      date: "2026-08-11",
       type: "image",
       category: "photo",
       group: "Kyoto / found objects",
@@ -2481,7 +2481,7 @@ const ARCHIVE = {
     {
       id: "photo-166",
       title: "The 2025 Kanji of the Year at Kanji Museum",
-      date: "2026-08-11T12:09",
+      date: "2026-08-11",
       type: "image",
       category: "photo",
       group: "Kyoto / Japan Kanji Museum & Library",
@@ -2739,7 +2739,7 @@ const ARCHIVE = {
     {
       id: "photo-182",
       title: "Niikura Tunnel — R-7 emergency SOS telephone",
-      date: "2026-08-08T15:47",
+      date: "2026-08-08",
       type: "image",
       category: "photo",
       group: "Niikura Tunnel / emergency infrastructure",
@@ -2774,7 +2774,7 @@ const ARCHIVE = {
     {
       id: "photo-184",
       title: "Suruga Bay waterfront seen from Fujisan Dragon Tower",
-      date: "2026-08-09T20:09",
+      date: "2026-08-09",
       type: "image",
       category: "photo",
       group: "Fujisan Dragon Tower / Tagonoura Minato Park",
@@ -2845,7 +2845,7 @@ const ARCHIVE = {
     {
       id: "photo-188",
       title: "Ropeway station and Lake Kawaguchi",
-      date: "2026-08-10T13:39",
+      date: "2026-08-10",
       type: "image",
       category: "photo",
       group: "Tenjoyama / Mt. Fuji Panoramic Ropeway",
@@ -2881,7 +2881,7 @@ const ARCHIVE = {
     {
       id: "photo-190",
       title: "Keihan corridor passage — Demachiyanagi, Sanjo and Otsu",
-      date: "2026-08-11T06:37",
+      date: "2026-08-11",
       type: "image",
       category: "photo",
       group: "Kyoto–Otsu / connecting transit corridor",
@@ -2954,7 +2954,7 @@ const ARCHIVE = {
     {
       id: "photo-194",
       title: "Keihan corridor sign — Demachiyanagi, Sanjo and Otsu",
-      date: "2026-08-11T18:53",
+      date: "2026-08-11",
       type: "image",
       category: "photo",
       group: "Kyoto–Otsu / connecting transit corridor",
@@ -2991,7 +2991,7 @@ const ARCHIVE = {
     {
       id: "photo-196",
       title: "Osaka Castle from the opposite bank",
-      date: "2026-08-12T11:35",
+      date: "2026-08-12",
       type: "image",
       category: "photo",
       group: "Osaka / Osaka Castle",
@@ -3021,7 +3021,7 @@ const ARCHIVE = {
     {
       id: "photo-198",
       title: "Underground parking near Shinsaibashi, Osaka",
-      date: "2026-08-12T13:13",
+      date: "2026-08-12",
       type: "image",
       category: "photo",
       group: "Osaka / Shinsaibashi urban infrastructure",
@@ -3086,7 +3086,7 @@ const ARCHIVE = {
     {
       id: "photo-202",
       title: "School sign near Miyukihama, Odawara",
-      date: "2026-08-14T19:16",
+      date: "2026-08-14",
       type: "image",
       category: "photo",
       group: "Odawara / Miyukihama",
@@ -3354,7 +3354,7 @@ const ARCHIVE = {
     {
       id: "photo-218",
       title: "Spider on an interior wall",
-      date: "2026-07-26T17:45",
+      date: "2026-07-26",
       type: "image",
       category: "photo",
       group: "Small encounters / insects",
@@ -3411,7 +3411,7 @@ const ARCHIVE = {
     {
       id: "photo-222",
       title: "Bridge and mountain view",
-      date: "2026-07-28T07:21",
+      date: "2026-07-28",
       type: "image",
       category: "photo",
       group: "Unplaced landscape photographs",
@@ -3591,7 +3591,7 @@ const ARCHIVE = {
     {
       id: "photo-234",
       title: "Kitaoji Shinmachi — bus stop",
-      date: "2026-08-11T11:14",
+      date: "2026-08-11",
       type: "image",
       category: "photo",
       group: "Kyoto / Kitaoji Shinmachi",
@@ -3620,7 +3620,7 @@ const ARCHIVE = {
     {
       id: "photo-236",
       title: "Kyoto — sticker near a bus stop",
-      date: "2026-08-11T09:55",
+      date: "2026-08-11",
       type: "image",
       category: "photo",
       group: "Kyoto / street details",
@@ -3769,7 +3769,7 @@ const ARCHIVE = {
     {
       id: "photo-247",
       title: "Near Miyukihama — residential street",
-      date: "2026-08-14T19:12",
+      date: "2026-08-14",
       type: "image",
       category: "photo",
       group: "Odawara / Miyukihama",
@@ -3798,7 +3798,7 @@ const ARCHIVE = {
     {
       id: "photo-249",
       title: "Shinsaibashi underground parking — environmental poster",
-      date: "2026-08-12T15:21",
+      date: "2026-08-12",
       type: "image",
       category: "photo",
       group: "Osaka / Shinsaibashi urban infrastructure",
