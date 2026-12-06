@@ -287,6 +287,7 @@ test("the active cabinet host exposes visitor impressions through the physical b
   let currentView = "archive";
   elements["artifact-close"].click = () => {
     elements["artifact"].classList.remove("open");
+    currentView = "game";
     return { defaultPrevented: false };
   };
   let maintenanceActive = false;
