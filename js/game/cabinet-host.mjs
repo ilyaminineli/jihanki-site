@@ -872,7 +872,7 @@ function renderPocket() {
           return (
             '<li class="crt-game-pocket-item"><div class="crt-game-list-heading"><strong>' +
             name +
-            "</strong></div><p class="crt-game-item-preview">' +
+            '</strong></div><p class="crt-game-item-preview">' +
             escapeHTML(preview) +
             '</p><button type="button" class="crt-game-dialog-open crt-game-pocket-examine" data-game-dialog="pocket-details" data-game-object="' +
             escapeHTML(item.id) +
