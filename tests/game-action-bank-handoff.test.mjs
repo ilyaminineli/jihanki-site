@@ -303,6 +303,9 @@ test("compact CRT panels route long-form content through the existing machine-ow
   const context = host.slice(contextStart, contextEnd);
   assert.doesNotMatch(context, /ROUND CONTROL 08|crt-game-context-return/);
   assert.match(css, /#screen-content \.crt-game-context-utilities,[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+  assert.match(css, /#screen-content \.crt-game-panel \.crt-game-back\s*\{[^}]*position:\s*static/);
+  assert.match(css, /#screen-content \.crt-game-composer > summary\s*\{[^}]*min-height:\s*44px/);
+  assert.match(css, /#screen-content \.crt-game-header > span:first-child\s*\{[^}]*max-width:\s*calc\(100% - 88px\)/);
   assert.match(css, /#screen-content \.crt-game-system-status\s*\{[^}]*flex:\s*0 0 100%/);
   assert.match(css, /#game-action-buttons \.game-action-caption\[data-game-action-caption="button_1"\]\s*\{\s*left:\s*82px;\s*top:\s*832px;/);
   assert.ok(host.includes('"is-game-selected"'));
@@ -350,6 +353,7 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.match(notebook, /entries\.slice\(0,\s*2\)/);
   assert.match(notebook, /data-game-dialog="notebook-history"/);
   assert.match(notebook, /OPEN ALL FIELD NOTES/);
+  assert.match(host, /entry\.truthLayer \|\| "INTERPRETIVE"/);
   assert.doesNotMatch(
     notebook,
     /crt-game-history|EARLIER ENTRIES/,
