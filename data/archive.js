@@ -930,6 +930,7 @@ const ARCHIVE = {
       file: "media/photo/photos_from_japan/August/13/13.8.26.08.17.jpg",
       description:
         "A traditional-style room with a television, game console and low table at SAIKONEON. The accommodation is identified by the travel memory; the exact room or building within the site is not specified.",
+      metadata: { locations: ["Lake Saiko"] },
     },
     {
       id: "photo-61",
