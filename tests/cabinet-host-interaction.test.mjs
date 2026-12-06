@@ -425,7 +425,8 @@ test("the active cabinet host exposes visitor impressions through the physical b
     // MEMORY / PICK UP remains the machine's physical object-transfer path.
     const pickup = elements["memory-button"].click();
     assert.equal(pickup.defaultPrevented, true);
-    assert.match(screen.innerHTML, /POCKET 1/);
+    assert.match(screen.innerHTML, /POCKET/i);
+    assert.match(screen.innerHTML, /crt-game-pocket-item/);
     assert.deepEqual(audio.sequences, [["takeOff", "pickupClose"]]);
 
     // FOLLOW enters Return Channel from the Forecourt without changing its position or label.
@@ -715,7 +716,9 @@ test("the CRT uses a focused action hierarchy and keeps authored hotspot handler
   assert.match(host, /data-game-hotspot/);
   assert.match(host, /actionPriority/);
   assert.match(host, /NEXT ACTION/);
-  assert.match(host, /HOME \/ EXIT/);
+  assert.match(host, /function exitGameModeFromHost/);
+  assert.match(host, /homeButton\.addEventListener/);
+  assert.doesNotMatch(host, /crt-game-exit-hint/);
   assert.doesNotMatch(host, /1–5 \/ OPEN · 6–7 \/ CONNECT · 8 \/ RETURN/);
   assert.ok(host.includes('"connect-tunnel-views"'));
   assert.ok(host.includes('"connect-field-work"'));
@@ -763,14 +766,15 @@ test("scene hotspots are a horizontal scroll-snap rail with accessible targets",
   assert.match(host, /aria-label="Horizontal scene trace actions"/);
 });
 
-test("CRT status absorbs the former control hint into one compact footer", async () => {
+test("CRT status keeps one live message and omits duplicate physical control labels", async () => {
   const [host, styles] = await Promise.all([
     readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8"),
     readFile(new URL("../css/crt-game.css", import.meta.url), "utf8"),
   ]);
   assert.match(host, /aria-label="Game status and navigation"/);
-  assert.match(host, /HOME \/ EXIT/);
+  assert.doesNotMatch(host, /crt-game-footnote|crt-game-exit-hint|HOME \/ EXIT/);
   assert.match(styles, /\.crt-game-controls-hint\s*\{\s*display:\s*none/s);
+  assert.match(styles, /#screen-content \.crt-game-status\s*\{[^}]*display:\s*block/);
 });
 
 test("the Memory Weave next source resolves to an authored endpoint and waits for all evidence before connecting", async () => {
