@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { resolveCabinetTraceActions } from "../js/game/action-map.mjs";
+import { resolveCabinetTraceActions, resolveCabinetTraceLabel } from "../js/game/action-map.mjs";
 
 const world = JSON.parse(
   await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
@@ -97,5 +97,32 @@ test("unknown scenes still receive a stable spatial order and no more than eight
       "centre",
       "right",
     ],
+  );
+});
+
+test("physical B1–B8 labels are compact uppercase names and preserve full world descriptions", () => {
+  const labels = [
+    ["photo-two", "PHOTO-02"], ["forecourt-hum", "IDLE SIGNAL"],
+    ["service-seam", "RETURN SEAM"], ["archive-thread-entry", "ARCHIVE LINK"],
+    ["cabinet-face", "CABINET FACE"], ["pickup-tray", "PICKUP TRAY"],
+    ["slip-slot", "CARBON SLIP"], ["relay-plate", "RELAY PLATE"],
+    ["return-pipe", "RETURN PIPE"], ["cooling-switch", "COOL RELAY"],
+    ["pulse-cycle-selector", "PIPE CYCLE"], ["three-cut-marks", "THREE MARKS"],
+    ["channel-return", "RETURN"], ["thread-photo-portal", "PORTAL PHOTO"],
+    ["thread-photo-interior", "INNER PHOTO"], ["thread-diary", "FIELD DIARY"],
+    ["thread-bell", "BELL AUDIO"], ["thread-work", "TUNNEL WORK"],
+    ["connect-tunnel-views", "LINK VIEWS"], ["connect-field-work", "FIELD LINK"],
+    ["return-from-memory-weave", "RETURN"],
+  ];
+  for (const [id, label] of labels) {
+    assert.equal(resolveCabinetTraceLabel({ id }), label);
+    assert.equal(label, label.toUpperCase());
+    assert.ok(label.length <= 12, id + " must fit the wider physical bay field");
+  }
+  assert.equal(resolveCabinetTraceLabel({ id: "future-hotspot", shortLabel: "new clue" }), "NEW CLUE");
+  assert.equal(
+    scene("cabinet-forecourt").spots.find((spot) => spot.id === "photo-two").label,
+    "Open the documentary photograph",
+    "the authored description remains unchanged for reading and accessible descriptions",
   );
 });
