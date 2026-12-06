@@ -95,7 +95,7 @@
 - [x] Confirm no stale scene-specific action mapping remains in the current QA path.
 - [x] Confirm JH-UI-001 remains C1–C4 IN_PROGRESS and C5 BLOCKED.
 - [x] Confirm PR base is still `game-design` and the PR is still a draft.
-- [ ] Run exact-head GitHub Actions validation for the new commit.
+- [x] Run exact-head GitHub Actions validation for the new documentation head: PR Archive/Browser workflow [47589483000](https://github.com/ilyaminineli/jihanki-site/actions/runs/47589483000) passed on `3b8b8c6feaef85ab841982bfdf567395ff748b78` (both archive/reference integrity and desktop/mobile Chromium jobs).
 
 ### Task 5: Conduct the human evaluation (future gate)
 
@@ -114,7 +114,7 @@
 
 ## Implementation status
 
-**Current session preparation:** study protocol, spec and blank participant template are created; milestone, README, QA guide, feature registry, work board and design records are reconciled. Relative-link audit passed after correcting two paths. Exact-head CI for the latest documentation commit remains pending.
+**Current session preparation:** study protocol, spec and blank participant template are created; milestone, README, QA guide, feature registry, work board and design records are reconciled. Relative-link audit passed after correcting two paths. Exact-head Archive/Browser workflow 47589483000 passed on documentation commit 3b8b8c6feaef85ab841982bfdf567395ff748b78; both jobs completed successfully.
 
 **Human evaluation:** NOT STARTED. No participant has been recruited or tested. This remains a separate acceptance gate.
 
