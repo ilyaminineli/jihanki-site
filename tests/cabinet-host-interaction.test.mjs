@@ -948,7 +948,7 @@ test("physical bays show scene actions only during gameplay and restore archive 
   assert.match(host, /data-game-hotspot/);
   assert.match(host, /RETURN TO YOUR TRACE/);
   assert.equal((html.match(/class="product-label"/g) || []).length, 8);
-  assert.equal((html.match(/data-game-action-caption="button_\\d"/g) || []).length, 8);
+  assert.equal(html.split('data-game-action-caption="button_').length - 1, 8);
   assert.match(css, /#products\[data-game-mode="true"\]/);
   assert.match(css, /\.product-label/);
 });
