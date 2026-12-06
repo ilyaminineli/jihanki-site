@@ -187,8 +187,10 @@ test("the eight round controls use stable accessible verbs and decorative SVG gl
   const actionMap=await readProjectFile("js/game/action-map.mjs");
   const bankMatch=index.match(/<div\s+id="game-action-buttons"[\s\S]*?<\/div>/);
   assert.ok(bankMatch);
-  const iconSlots=[...bankMatch[0].matchAll(/<span\s+class="game-action-icon"\s+data-game-action-label\s+aria-hidden="true"\s*>\s*<\/span>/g)];
+  const iconSlots=[...bankMatch[0].matchAll(/<span\s+class="game-action-icon"\s+data-game-action-icon\s+aria-hidden="true"\s*>\s*<\/span>/g)];
+  const verbSlots=[...bankMatch[0].matchAll(/<span\s+class="game-action-verb"\s+data-game-action-label\s*>\s*<\/span>/g)];
   assert.equal(iconSlots.length,8);
+  assert.equal(verbSlots.length,8);
   const glyphStart=host.indexOf("const GAME_ACTION_GLYPHS = Object.freeze({");
   const observerStart=host.indexOf("const screenObserver",glyphStart);
   assert.ok(glyphStart>=0&&observerStart>glyphStart);
@@ -223,6 +225,8 @@ test("the eight round controls use stable accessible verbs and decorative SVG gl
   }
   assert.doesNotMatch(host,/const GAME_ACTIONS_BY_SCENE/);
   assert.match(host,/button\.setAttribute\("aria-label", action\.accessibleName\)/);
+  assert.match(host,/button\.querySelector\("\[data-game-action-icon\]"\)/);
+  assert.match(host,/button\.querySelector\("\[data-game-action-label\]"\)/);
 });
 
 test("compact CRT panels route long-form content through the existing machine-owned dialog", async () => {

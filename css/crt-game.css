@@ -1749,24 +1749,25 @@
   color: var(--jhk-color-gray-255-a-9000);
 }
 
-/* Pictogram + fixed verb on each existing round control. */
-.game-action-icon {
+/* A decorative pictogram sits above the visible and accessible fixed verb. */
+#game-action-buttons .game-action-button {
   flex-direction: column;
   gap: 2px;
-  width: 52px;
-  height: 34px;
 }
-.game-action-glyph {
-  flex: 0 0 17px;
-  width: 17px;
-  height: 17px;
+#game-action-buttons .game-action-icon {
+  width: 19px;
+  height: 19px;
 }
-.game-action-verb {
+#game-action-buttons .game-action-glyph {
+  width: 100%;
+  height: 100%;
+}
+#game-action-buttons .game-action-verb {
   display: block;
   max-width: 100%;
   color: currentColor;
-  font: 700 8px/1 var(--jhk-font-mono);
-  letter-spacing: -.025em;
+  font: 700 10px/1 var(--jhk-font-mono);
+  letter-spacing: -.04em;
   white-space: nowrap;
 }
 .game-action-button:disabled {

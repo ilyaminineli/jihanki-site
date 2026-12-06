@@ -147,14 +147,11 @@ function syncGameActionButtons() {
     const resolved = action && context
       ? resolveCabinetGameAction(action.id, context)
       : null;
-    const icon = button.querySelector("[data-game-action-label]");
+    const icon = button.querySelector("[data-game-action-icon]");
+    const verb = button.querySelector("[data-game-action-label]");
     if (icon)
-      icon.innerHTML = action
-        ? (GAME_ACTION_GLYPHS[action.glyph] || "") +
-          '<span class="game-action-verb">' +
-          escapeHTML(action.label) +
-          "</span>"
-        : "";
+      icon.innerHTML = action ? GAME_ACTION_GLYPHS[action.glyph] || "" : "";
+    if (verb) verb.textContent = action ? action.label : "";
     const disabled =
       !visible ||
       !action ||

@@ -16,6 +16,7 @@ class FakeElement {
     this.files = [];
     this._innerHTML = "";
     this.label = new FakeElementLabel();
+    this.icon = new FakeElementLabel();
     this.classList = { contains: () => false };
   }
   set innerHTML(value) {
@@ -75,6 +76,7 @@ class FakeElement {
     if (selector === "[data-open-game-notebook]")
       return this._innerHTML.includes("data-open-game-notebook") ? {} : null;
     if (selector === ".artifact-actions") return null;
+    if (selector === "[data-game-action-icon]") return this.icon;
     if (selector === "[data-game-action-label]") return this.label;
     return null;
   }
@@ -87,6 +89,7 @@ class FakeElement {
 class FakeElementLabel {
   constructor() {
     this.textContent = "";
+    this.innerHTML = "";
   }
 }
 class FakeMutationObserver {
@@ -368,17 +371,16 @@ test("the active cabinet host exposes visitor impressions through the physical b
       );
       bank.buttons.forEach((button, index) => {
         assert.ok(button.title.startsWith(stableAccessibleNames[index]));
-        assert.ok(
-          button.label.innerHTML.includes('<span class="game-action-verb">' +
-            stableAccessibleNames[index].split(" — ")[0] +
-            "</span>"),
-          "the fixed verb must be visible on the physical control",
+        assert.equal(
+          button.label.textContent,
+          stableAccessibleNames[index].split(" — ")[0],
+          "the visible verb must be exposed as real button content",
         );
         assert.match(
-          button.label.innerHTML,
+          button.icon.innerHTML,
           /^<svg\b[^>]*class="game-action-glyph"[^>]*aria-hidden="true"[^>]*focusable="false"/,
         );
-        assert.equal(button.label.textContent, "");
+        assert.equal(button.icon.textContent, "");
       });
     };
     assertStableBank();
