@@ -2447,6 +2447,7 @@
   margin: 0;
   padding: 0;
   border: 0;
+  width: max-content;
   max-width: calc(100% - 58px);
   font: 700 6.1px/8px var(--jhk-font-mono);
   letter-spacing: .055em;
