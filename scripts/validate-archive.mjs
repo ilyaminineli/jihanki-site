@@ -252,7 +252,7 @@ try {
   }
   const festivalPhoto = festivalPhotos.find((item) => item.id === "photo-180");
   if (
-    !festivalPhoto?.file?.endsWith("addition_4 (8).jpg") ||
+    !festivalPhoto?.file?.endsWith("2.8.26.16.44.jpg") ||
     festivalPhoto.date !== "2026-08-15" ||
     festivalPhoto.metadata?.locations?.length !== 1 ||
     festivalPhoto.metadata.locations[0] !== "Nagahama" ||

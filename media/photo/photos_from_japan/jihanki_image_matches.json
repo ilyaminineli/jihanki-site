@@ -1,0 +1,2176 @@
+{
+  "version": 1,
+  "website_assets_root": "F:\\Ierarchy\\ELI_LAB STUDIO\\9. Sites\\jihanki-site\\media\\photo\\photos_from_japan",
+  "iphone_backup_root": "E:\\4. Sources\\Taki Japan\\eli",
+  "confirmed_mappings": [
+    {
+      "website_filename": "addition_5 (23).jpg",
+      "website_relative_path": "addition_5 (23).jpg",
+      "original_filename": "28.7.26.08.09-3.JPG",
+      "original_relative_path": "28.7.26.08.09-3.JPG",
+      "match_category": "AMBIGUOUS",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_5 (23).jpg",
+      "replacement_filename": "28.7.26.08.09-3.jpg",
+      "replacement_relative_path": "28.7.26.08.09-3.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "eli_photos (20).jpg",
+      "website_relative_path": "eli_photos (20).jpg",
+      "original_filename": "8.8.26.15.49.JPG",
+      "original_relative_path": "8.8.26.15.49.JPG",
+      "match_category": "AMBIGUOUS",
+      "phash_distance": 0,
+      "dhash_distance": 5,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/eli_photos (20).jpg",
+      "replacement_filename": "8.8.26.15.49.jpg",
+      "replacement_relative_path": "8.8.26.15.49.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_2 (3).jpg",
+      "website_relative_path": "addition_2 (3).jpg",
+      "original_filename": "22.7.26.13.00.JPG",
+      "original_relative_path": "22.7.26.13.00.JPG",
+      "match_category": "REVIEW",
+      "phash_distance": 10,
+      "dhash_distance": 3,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_2 (3).jpg",
+      "replacement_filename": "22.7.26.13.00.jpg",
+      "replacement_relative_path": "22.7.26.13.00.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_4 (9).jpg",
+      "website_relative_path": "addition_4 (9).jpg",
+      "original_filename": "8.8.26.15.46.JPG",
+      "original_relative_path": "8.8.26.15.46.JPG",
+      "match_category": "REVIEW",
+      "phash_distance": 6,
+      "dhash_distance": 9,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_4 (9).jpg",
+      "replacement_filename": "8.8.26.15.46.jpg",
+      "replacement_relative_path": "8.8.26.15.46.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "11.8.26.21.16.jpg",
+      "website_relative_path": "11.8.26.21.16.jpg",
+      "original_filename": "11.8.26.21.16.JPG",
+      "original_relative_path": "11.8.26.21.16.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/11.8.26.21.16.jpg",
+      "replacement_filename": "11.8.26.21.16.jpg",
+      "replacement_relative_path": "11.8.26.21.16.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_1 (19).jpg",
+      "website_relative_path": "addition_1 (19).jpg",
+      "original_filename": "19.8.26.17.25.JPG",
+      "original_relative_path": "19.8.26.17.25.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_1 (19).jpg",
+      "replacement_filename": "19.8.26.17.25.jpg",
+      "replacement_relative_path": "19.8.26.17.25.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_1 (2).jpg",
+      "website_relative_path": "addition_1 (2).jpg",
+      "original_filename": "16.8.26.16.05.JPG",
+      "original_relative_path": "16.8.26.16.05.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_1 (2).jpg",
+      "replacement_filename": "16.8.26.16.05.jpg",
+      "replacement_relative_path": "16.8.26.16.05.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_1 (21).jpg",
+      "website_relative_path": "addition_1 (21).jpg",
+      "original_filename": "19.8.26.17.30.JPG",
+      "original_relative_path": "19.8.26.17.30.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 1,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_1 (21).jpg",
+      "replacement_filename": "19.8.26.17.30.jpg",
+      "replacement_relative_path": "19.8.26.17.30.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_1 (3).jpg",
+      "website_relative_path": "addition_1 (3).jpg",
+      "original_filename": "16.8.26.16.03.JPG",
+      "original_relative_path": "16.8.26.16.03.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_1 (3).jpg",
+      "replacement_filename": "16.8.26.16.03.jpg",
+      "replacement_relative_path": "16.8.26.16.03.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_1 (37).jpg",
+      "website_relative_path": "addition_1 (37).jpg",
+      "original_filename": "13.8.26.08.17.JPG",
+      "original_relative_path": "13.8.26.08.17.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 2,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_1 (37).jpg",
+      "replacement_filename": "13.8.26.08.17.jpg",
+      "replacement_relative_path": "13.8.26.08.17.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_1 (4).jpg",
+      "website_relative_path": "addition_1 (4).jpg",
+      "original_filename": "16.8.26.15.55-2.JPG",
+      "original_relative_path": "16.8.26.15.55-2.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_1 (4).jpg",
+      "replacement_filename": "16.8.26.15.55-2.jpg",
+      "replacement_relative_path": "16.8.26.15.55-2.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_1 (5).jpg",
+      "website_relative_path": "addition_1 (5).jpg",
+      "original_filename": "16.8.26.15.55.JPG",
+      "original_relative_path": "16.8.26.15.55.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 1,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_1 (5).jpg",
+      "replacement_filename": "16.8.26.15.55.jpg",
+      "replacement_relative_path": "16.8.26.15.55.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_2 (1).jpg",
+      "website_relative_path": "addition_2 (1).jpg",
+      "original_filename": "21.7.26.22.54.JPG",
+      "original_relative_path": "21.7.26.22.54.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 1,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_2 (1).jpg",
+      "replacement_filename": "21.7.26.22.54.jpg",
+      "replacement_relative_path": "21.7.26.22.54.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_2 (10).jpg",
+      "website_relative_path": "addition_2 (10).jpg",
+      "original_filename": "19.8.26.13.50.JPG",
+      "original_relative_path": "19.8.26.13.50.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_2 (10).jpg",
+      "replacement_filename": "19.8.26.13.50.jpg",
+      "replacement_relative_path": "19.8.26.13.50.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_2 (11).jpg",
+      "website_relative_path": "addition_2 (11).jpg",
+      "original_filename": "19.8.26.13.43.JPG",
+      "original_relative_path": "19.8.26.13.43.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 1,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_2 (11).jpg",
+      "replacement_filename": "19.8.26.13.43.jpg",
+      "replacement_relative_path": "19.8.26.13.43.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_2 (12).jpg",
+      "website_relative_path": "addition_2 (12).jpg",
+      "original_filename": "19.8.26.13.42.JPG",
+      "original_relative_path": "19.8.26.13.42.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 2,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_2 (12).jpg",
+      "replacement_filename": "19.8.26.13.42.jpg",
+      "replacement_relative_path": "19.8.26.13.42.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_2 (13).jpg",
+      "website_relative_path": "addition_2 (13).jpg",
+      "original_filename": "19.8.26.13.34.JPG",
+      "original_relative_path": "19.8.26.13.34.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_2 (13).jpg",
+      "replacement_filename": "19.8.26.13.34.jpg",
+      "replacement_relative_path": "19.8.26.13.34.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_2 (15).jpg",
+      "website_relative_path": "addition_2 (15).jpg",
+      "original_filename": "19.8.26.13.30.JPG",
+      "original_relative_path": "19.8.26.13.30.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_2 (15).jpg",
+      "replacement_filename": "19.8.26.13.30.jpg",
+      "replacement_relative_path": "19.8.26.13.30.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_2 (5).jpg",
+      "website_relative_path": "addition_2 (5).jpg",
+      "original_filename": "22.7.26.12.45.JPG",
+      "original_relative_path": "22.7.26.12.45.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 2,
+      "dhash_distance": 1,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_2 (5).jpg",
+      "replacement_filename": "22.7.26.12.45.jpg",
+      "replacement_relative_path": "22.7.26.12.45.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_2 (6).jpg",
+      "website_relative_path": "addition_2 (6).jpg",
+      "original_filename": "22.7.26.13.03.JPG",
+      "original_relative_path": "22.7.26.13.03.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 2,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_2 (6).jpg",
+      "replacement_filename": "22.7.26.13.03.jpg",
+      "replacement_relative_path": "22.7.26.13.03.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_3 (1).jpg",
+      "website_relative_path": "addition_3 (1).jpg",
+      "original_filename": "1.8.26.09.58.JPG",
+      "original_relative_path": "1.8.26.09.58.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 2,
+      "dhash_distance": 2,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_3 (1).jpg",
+      "replacement_filename": "1.8.26.09.58.jpg",
+      "replacement_relative_path": "1.8.26.09.58.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_3 (27).jpg",
+      "website_relative_path": "addition_3 (27).jpg",
+      "original_filename": "14.8.26.19.36.JPG",
+      "original_relative_path": "14.8.26.19.36.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 2,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_3 (27).jpg",
+      "replacement_filename": "14.8.26.19.36.jpg",
+      "replacement_relative_path": "14.8.26.19.36.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_4 (10).jpg",
+      "website_relative_path": "addition_4 (10).jpg",
+      "original_filename": "8.8.26.15.47-2.JPG",
+      "original_relative_path": "8.8.26.15.47-2.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 2,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_4 (10).jpg",
+      "replacement_filename": "8.8.26.15.47-2.jpg",
+      "replacement_relative_path": "8.8.26.15.47-2.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_4 (11).jpg",
+      "website_relative_path": "addition_4 (11).jpg",
+      "original_filename": "8.8.26.16.37.JPG",
+      "original_relative_path": "8.8.26.16.37.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 2,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_4 (11).jpg",
+      "replacement_filename": "8.8.26.16.37.jpg",
+      "replacement_relative_path": "8.8.26.16.37.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_4 (12).jpg",
+      "website_relative_path": "addition_4 (12).jpg",
+      "original_filename": "9.8.26.20.09.JPG",
+      "original_relative_path": "9.8.26.20.09.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_4 (12).jpg",
+      "replacement_filename": "9.8.26.20.09.jpg",
+      "replacement_relative_path": "9.8.26.20.09.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_4 (13).jpg",
+      "website_relative_path": "addition_4 (13).jpg",
+      "original_filename": "9.8.26.20.39.JPG",
+      "original_relative_path": "9.8.26.20.39.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 1,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_4 (13).jpg",
+      "replacement_filename": "9.8.26.20.39.jpg",
+      "replacement_relative_path": "9.8.26.20.39.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_4 (15).jpg",
+      "website_relative_path": "addition_4 (15).jpg",
+      "original_filename": "10.8.26.13.37.JPG",
+      "original_relative_path": "10.8.26.13.37.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 2,
+      "dhash_distance": 2,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_4 (15).jpg",
+      "replacement_filename": "10.8.26.13.37.jpg",
+      "replacement_relative_path": "10.8.26.13.37.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_4 (16).jpg",
+      "website_relative_path": "addition_4 (16).jpg",
+      "original_filename": "10.8.26.13.39.JPG",
+      "original_relative_path": "10.8.26.13.39.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_4 (16).jpg",
+      "replacement_filename": "10.8.26.13.39.jpg",
+      "replacement_relative_path": "10.8.26.13.39.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_4 (17).jpg",
+      "website_relative_path": "addition_4 (17).jpg",
+      "original_filename": "11.8.26.04.49.JPG",
+      "original_relative_path": "11.8.26.04.49.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 1,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_4 (17).jpg",
+      "replacement_filename": "11.8.26.04.49.jpg",
+      "replacement_relative_path": "11.8.26.04.49.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_4 (18).jpg",
+      "website_relative_path": "addition_4 (18).jpg",
+      "original_filename": "11.8.26.06.37.JPG",
+      "original_relative_path": "11.8.26.06.37.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_4 (18).jpg",
+      "replacement_filename": "11.8.26.06.37.jpg",
+      "replacement_relative_path": "11.8.26.06.37.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_4 (19).jpg",
+      "website_relative_path": "addition_4 (19).jpg",
+      "original_filename": "11.8.26.09.49.JPG",
+      "original_relative_path": "11.8.26.09.49.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_4 (19).jpg",
+      "replacement_filename": "11.8.26.09.49.jpg",
+      "replacement_relative_path": "11.8.26.09.49.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_4 (21).jpg",
+      "website_relative_path": "addition_4 (21).jpg",
+      "original_filename": "11.8.26.11.13.JPG",
+      "original_relative_path": "11.8.26.11.13.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_4 (21).jpg",
+      "replacement_filename": "11.8.26.11.13.jpg",
+      "replacement_relative_path": "11.8.26.11.13.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_4 (22).jpg",
+      "website_relative_path": "addition_4 (22).jpg",
+      "original_filename": "11.8.26.18.53.JPG",
+      "original_relative_path": "11.8.26.18.53.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_4 (22).jpg",
+      "replacement_filename": "11.8.26.18.53.jpg",
+      "replacement_relative_path": "11.8.26.18.53.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_4 (23).jpg",
+      "website_relative_path": "addition_4 (23).jpg",
+      "original_filename": "12.8.26.09.23.JPG",
+      "original_relative_path": "12.8.26.09.23.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_4 (23).jpg",
+      "replacement_filename": "12.8.26.09.23.jpg",
+      "replacement_relative_path": "12.8.26.09.23.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_4 (24).jpg",
+      "website_relative_path": "addition_4 (24).jpg",
+      "original_filename": "12.8.26.11.35.JPG",
+      "original_relative_path": "12.8.26.11.35.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_4 (24).jpg",
+      "replacement_filename": "12.8.26.11.35.jpg",
+      "replacement_relative_path": "12.8.26.11.35.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_4 (25).jpg",
+      "website_relative_path": "addition_4 (25).jpg",
+      "original_filename": "12.8.26.11.54.JPG",
+      "original_relative_path": "12.8.26.11.54.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_4 (25).jpg",
+      "replacement_filename": "12.8.26.11.54.jpg",
+      "replacement_relative_path": "12.8.26.11.54.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_4 (26).jpg",
+      "website_relative_path": "addition_4 (26).jpg",
+      "original_filename": "12.8.26.13.13.JPG",
+      "original_relative_path": "12.8.26.13.13.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_4 (26).jpg",
+      "replacement_filename": "12.8.26.13.13.jpg",
+      "replacement_relative_path": "12.8.26.13.13.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_4 (27).jpg",
+      "website_relative_path": "addition_4 (27).jpg",
+      "original_filename": "12.8.26.13.24.JPG",
+      "original_relative_path": "12.8.26.13.24.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 1,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_4 (27).jpg",
+      "replacement_filename": "12.8.26.13.24.jpg",
+      "replacement_relative_path": "12.8.26.13.24.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_4 (29).jpg",
+      "website_relative_path": "addition_4 (29).jpg",
+      "original_filename": "12.8.26.15.33.JPG",
+      "original_relative_path": "12.8.26.15.33.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 1,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_4 (29).jpg",
+      "replacement_filename": "12.8.26.15.33.jpg",
+      "replacement_relative_path": "12.8.26.15.33.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_4 (30).jpg",
+      "website_relative_path": "addition_4 (30).jpg",
+      "original_filename": "14.8.26.19.16.JPG",
+      "original_relative_path": "14.8.26.19.16.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 1,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_4 (30).jpg",
+      "replacement_filename": "14.8.26.19.16.jpg",
+      "replacement_relative_path": "14.8.26.19.16.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_5 (20).jpg",
+      "website_relative_path": "addition_5 (20).jpg",
+      "original_filename": "28.7.26.07.21.JPG",
+      "original_relative_path": "28.7.26.07.21.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_5 (20).jpg",
+      "replacement_filename": "28.7.26.07.21.jpg",
+      "replacement_relative_path": "28.7.26.07.21.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_5 (32).jpg",
+      "website_relative_path": "addition_5 (32).jpg",
+      "original_filename": "11.8.26.11.14.JPG",
+      "original_relative_path": "11.8.26.11.14.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_5 (32).jpg",
+      "replacement_filename": "11.8.26.11.14.jpg",
+      "replacement_relative_path": "11.8.26.11.14.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_5 (34).jpg",
+      "website_relative_path": "addition_5 (34).jpg",
+      "original_filename": "11.8.26.09.55.JPG",
+      "original_relative_path": "11.8.26.09.55.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 2,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_5 (34).jpg",
+      "replacement_filename": "11.8.26.09.55.jpg",
+      "replacement_relative_path": "11.8.26.09.55.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_5 (45).jpg",
+      "website_relative_path": "addition_5 (45).jpg",
+      "original_filename": "14.8.26.19.12.JPG",
+      "original_relative_path": "14.8.26.19.12.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 2,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_5 (45).jpg",
+      "replacement_filename": "14.8.26.19.12.jpg",
+      "replacement_relative_path": "14.8.26.19.12.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_5 (46).jpg",
+      "website_relative_path": "addition_5 (46).jpg",
+      "original_filename": "14.8.26.15.58.JPG",
+      "original_relative_path": "14.8.26.15.58.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_5 (46).jpg",
+      "replacement_filename": "14.8.26.15.58.jpg",
+      "replacement_relative_path": "14.8.26.15.58.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_5 (47).jpg",
+      "website_relative_path": "addition_5 (47).jpg",
+      "original_filename": "12.8.26.15.21.JPG",
+      "original_relative_path": "12.8.26.15.21.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 1,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_5 (47).jpg",
+      "replacement_filename": "12.8.26.15.21.jpg",
+      "replacement_relative_path": "12.8.26.15.21.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_5 (48).jpg",
+      "website_relative_path": "addition_5 (48).jpg",
+      "original_filename": "14.8.26.19.11.JPG",
+      "original_relative_path": "14.8.26.19.11.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/addition_5 (48).jpg",
+      "replacement_filename": "14.8.26.19.11.jpg",
+      "replacement_relative_path": "14.8.26.19.11.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "3.8.26.11.08.jpg",
+      "website_relative_path": "August/3/kawaguchiko_automobile_museum/3.8.26.11.08.jpg",
+      "original_filename": "3.8.26.11.08.JPG",
+      "original_relative_path": "3.8.26.11.08.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/August/3/kawaguchiko_automobile_museum/3.8.26.11.08.jpg",
+      "replacement_filename": "3.8.26.11.08.jpg",
+      "replacement_relative_path": "August/3/kawaguchiko_automobile_museum/3.8.26.11.08.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "eli_photos (19).jpg",
+      "website_relative_path": "eli_photos (19).jpg",
+      "original_filename": "8.8.26.14.40.JPG",
+      "original_relative_path": "8.8.26.14.40.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 1,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/eli_photos (19).jpg",
+      "replacement_filename": "8.8.26.14.40.jpg",
+      "replacement_relative_path": "8.8.26.14.40.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "eli_photos (5).jpg",
+      "website_relative_path": "eli_photos (5).jpg",
+      "original_filename": "14.8.26.19.20.JPG",
+      "original_relative_path": "14.8.26.19.20.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 3,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/eli_photos (5).jpg",
+      "replacement_filename": "14.8.26.19.20.jpg",
+      "replacement_relative_path": "14.8.26.19.20.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_5 (28).jpg",
+      "website_relative_path": "July/23/addition_5 (28).jpg",
+      "original_filename": "30.7.26.11.35.JPG",
+      "original_relative_path": "30.7.26.11.35.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/July/23/addition_5 (28).jpg",
+      "replacement_filename": "30.7.26.11.35.jpg",
+      "replacement_relative_path": "July/23/30.7.26.11.35.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "addition_5 (22).jpg",
+      "website_relative_path": "July/24/addition_5 (22).jpg",
+      "original_filename": "28.7.26.08.09.JPG",
+      "original_relative_path": "28.7.26.08.09.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 0,
+      "dhash_distance": 0,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/July/24/addition_5 (22).jpg",
+      "replacement_filename": "28.7.26.08.09.jpg",
+      "replacement_relative_path": "July/24/28.7.26.08.09.jpg",
+      "migration_status": "migrated"
+    },
+    {
+      "website_filename": "taki_photos (28).png",
+      "website_relative_path": "taki_photos (28).png",
+      "original_filename": "26.7.26.09.27.JPG",
+      "original_relative_path": "26.7.26.09.27.JPG",
+      "match_category": "HIGH",
+      "phash_distance": 4,
+      "dhash_distance": 4,
+      "replacement_backup_relative_path": ".jihanki-reconciler-backups/taki_photos (28).png",
+      "replacement_filename": "26.7.26.09.27.png",
+      "replacement_relative_path": "26.7.26.09.27.png",
+      "migration_status": "migrated"
+    }
+  ],
+  "pending_suggestions": [
+    {
+      "website_filename": "11.8.26.12.09.jpg",
+      "website_relative_path": "11.8.26.12.09.jpg",
+      "original_filename": "14.8.26.19.11.JPG",
+      "original_relative_path": "14.8.26.19.11.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "11.8.26.12.35.jpg",
+      "website_relative_path": "11.8.26.12.35.jpg",
+      "original_filename": "12.8.26.11.54.JPG",
+      "original_relative_path": "12.8.26.11.54.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.17.45.jpg",
+      "website_relative_path": "26.7.26.17.45.jpg",
+      "original_filename": "8.8.26.15.47-2.JPG",
+      "original_relative_path": "8.8.26.15.47-2.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_1 (20).jpg",
+      "website_relative_path": "addition_1 (20).jpg",
+      "original_filename": "IMG_6294.JPG",
+      "original_relative_path": "IMG_6294.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_1 (25).jpg",
+      "website_relative_path": "addition_1 (25).jpg",
+      "original_filename": "11.8.26.09.49.JPG",
+      "original_relative_path": "11.8.26.09.49.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_1 (32).jpg",
+      "website_relative_path": "addition_1 (32).jpg",
+      "original_filename": "12.8.26.11.54.JPG",
+      "original_relative_path": "12.8.26.11.54.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_2 (14).jpg",
+      "website_relative_path": "addition_2 (14).jpg",
+      "original_filename": "19.8.26.13.33.JPG",
+      "original_relative_path": "19.8.26.13.33.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_2 (7).jpg",
+      "website_relative_path": "addition_2 (7).jpg",
+      "original_filename": "22.7.26.12.45-2.JPG",
+      "original_relative_path": "22.7.26.12.45-2.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_2 (9).jpg",
+      "website_relative_path": "addition_2 (9).jpg",
+      "original_filename": "12.8.26.15.21.JPG",
+      "original_relative_path": "12.8.26.15.21.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_3 (10).jpg",
+      "website_relative_path": "addition_3 (10).jpg",
+      "original_filename": "12.8.26.13.26.JPG",
+      "original_relative_path": "12.8.26.13.26.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_3 (11).jpg",
+      "website_relative_path": "addition_3 (11).jpg",
+      "original_filename": "12.8.26.15.33.JPG",
+      "original_relative_path": "12.8.26.15.33.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_3 (13).jpg",
+      "website_relative_path": "addition_3 (13).jpg",
+      "original_filename": "11.8.26.21.16.JPG",
+      "original_relative_path": "11.8.26.21.16.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_3 (15).jpg",
+      "website_relative_path": "addition_3 (15).jpg",
+      "original_filename": "11.8.26.06.37.JPG",
+      "original_relative_path": "11.8.26.06.37.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_3 (16).jpg",
+      "website_relative_path": "addition_3 (16).jpg",
+      "original_filename": "12.8.26.11.35.JPG",
+      "original_relative_path": "12.8.26.11.35.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_3 (17).jpg",
+      "website_relative_path": "addition_3 (17).jpg",
+      "original_filename": "8.8.26.15.49.JPG",
+      "original_relative_path": "8.8.26.15.49.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_3 (18).jpg",
+      "website_relative_path": "addition_3 (18).jpg",
+      "original_filename": "11.8.26.21.16.JPG",
+      "original_relative_path": "11.8.26.21.16.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_3 (19).jpg",
+      "website_relative_path": "addition_3 (19).jpg",
+      "original_filename": "8.8.26.16.37.JPG",
+      "original_relative_path": "8.8.26.16.37.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_3 (2).jpg",
+      "website_relative_path": "addition_3 (2).jpg",
+      "original_filename": "12.8.26.15.21.JPG",
+      "original_relative_path": "12.8.26.15.21.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_3 (23).jpg",
+      "website_relative_path": "addition_3 (23).jpg",
+      "original_filename": "11.8.26.11.13.JPG",
+      "original_relative_path": "11.8.26.11.13.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_3 (29).jpg",
+      "website_relative_path": "addition_3 (29).jpg",
+      "original_filename": "11.8.26.11.13.JPG",
+      "original_relative_path": "11.8.26.11.13.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_3 (3).jpg",
+      "website_relative_path": "addition_3 (3).jpg",
+      "original_filename": "12.8.26.13.24.JPG",
+      "original_relative_path": "12.8.26.13.24.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_3 (30).jpg",
+      "website_relative_path": "addition_3 (30).jpg",
+      "original_filename": "14.8.26.19.11.JPG",
+      "original_relative_path": "14.8.26.19.11.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_3 (31).jpg",
+      "website_relative_path": "addition_3 (31).jpg",
+      "original_filename": "12.8.26.13.26.JPG",
+      "original_relative_path": "12.8.26.13.26.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_3 (4).jpg",
+      "website_relative_path": "addition_3 (4).jpg",
+      "original_filename": "26.7.26.19.27.JPG",
+      "original_relative_path": "26.7.26.19.27.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_3 (5).jpg",
+      "website_relative_path": "addition_3 (5).jpg",
+      "original_filename": "28.7.26.07.21.JPG",
+      "original_relative_path": "28.7.26.07.21.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_3 (6).jpg",
+      "website_relative_path": "addition_3 (6).jpg",
+      "original_filename": "1.8.26.09.58.JPG",
+      "original_relative_path": "1.8.26.09.58.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_3 (8).jpg",
+      "website_relative_path": "addition_3 (8).jpg",
+      "original_filename": "14.8.26.19.11.JPG",
+      "original_relative_path": "14.8.26.19.11.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_3 (9).jpg",
+      "website_relative_path": "addition_3 (9).jpg",
+      "original_filename": "28.7.26.07.21.JPG",
+      "original_relative_path": "28.7.26.07.21.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_4 (1).jpg",
+      "website_relative_path": "addition_4 (1).jpg",
+      "original_filename": "8.8.26.15.47.JPG",
+      "original_relative_path": "8.8.26.15.47.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_4 (2).jpg",
+      "website_relative_path": "addition_4 (2).jpg",
+      "original_filename": "IMG_6294.JPG",
+      "original_relative_path": "IMG_6294.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_4 (28).jpg",
+      "website_relative_path": "addition_4 (28).jpg",
+      "original_filename": "11.8.26.09.55.JPG",
+      "original_relative_path": "11.8.26.09.55.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_4 (3).jpg",
+      "website_relative_path": "addition_4 (3).jpg",
+      "original_filename": "12.8.26.15.21.JPG",
+      "original_relative_path": "12.8.26.15.21.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_4 (4).jpg",
+      "website_relative_path": "addition_4 (4).jpg",
+      "original_filename": "19.8.26.13.42.JPG",
+      "original_relative_path": "19.8.26.13.42.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_5 (15).jpg",
+      "website_relative_path": "addition_5 (15).jpg",
+      "original_filename": "19.8.26.13.50-2.JPG",
+      "original_relative_path": "19.8.26.13.50-2.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_5 (2).jpg",
+      "website_relative_path": "addition_5 (2).jpg",
+      "original_filename": "16.8.26.16.03.JPG",
+      "original_relative_path": "16.8.26.16.03.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_5 (26).jpg",
+      "website_relative_path": "addition_5 (26).jpg",
+      "original_filename": "12.8.26.15.21.JPG",
+      "original_relative_path": "12.8.26.15.21.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_5 (27).jpg",
+      "website_relative_path": "addition_5 (27).jpg",
+      "original_filename": "14.8.26.19.36.JPG",
+      "original_relative_path": "14.8.26.19.36.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_5 (29).jpg",
+      "website_relative_path": "addition_5 (29).jpg",
+      "original_filename": "8.8.26.15.47-2.JPG",
+      "original_relative_path": "8.8.26.15.47-2.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_5 (3).jpg",
+      "website_relative_path": "addition_5 (3).jpg",
+      "original_filename": "8.8.26.15.49.JPG",
+      "original_relative_path": "8.8.26.15.49.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "addition_5 (44).jpg",
+      "website_relative_path": "addition_5 (44).jpg",
+      "original_filename": "11.8.26.21.16.JPG",
+      "original_relative_path": "11.8.26.21.16.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "10.8.26.12.02.png",
+      "website_relative_path": "August/10/10.8.26.12.02.png",
+      "original_filename": "11.8.26.11.14.JPG",
+      "original_relative_path": "11.8.26.11.14.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "10.8.26.14.47-3.png",
+      "website_relative_path": "August/10/10.8.26.14.47-3.png",
+      "original_filename": "14.8.26.15.58.JPG",
+      "original_relative_path": "14.8.26.15.58.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "10.8.26.14.48.png",
+      "website_relative_path": "August/10/10.8.26.14.48.png",
+      "original_filename": "19.8.26.13.50-2.JPG",
+      "original_relative_path": "19.8.26.13.50-2.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "10.8.26.13.37.jpg",
+      "website_relative_path": "August/10/mt_fuji_panoramic_ropeway/10.8.26.13.37.jpg",
+      "original_filename": "26.7.26.19.27.JPG",
+      "original_relative_path": "26.7.26.19.27.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "10.8.26.13.38-6.png",
+      "website_relative_path": "August/10/mt_fuji_panoramic_ropeway/10.8.26.13.38-6.png",
+      "original_filename": "8.8.26.15.47-2.JPG",
+      "original_relative_path": "8.8.26.15.47-2.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "10.8.26.13.38-8.png",
+      "website_relative_path": "August/10/mt_fuji_panoramic_ropeway/10.8.26.13.38-8.png",
+      "original_filename": "21.7.26.22.54.JPG",
+      "original_relative_path": "21.7.26.22.54.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "11.8.26.10.31-3.png",
+      "website_relative_path": "August/11/11.8.26.10.31-3.png",
+      "original_filename": "IMG_6294.JPG",
+      "original_relative_path": "IMG_6294.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "11.8.26.10.43.jpg",
+      "website_relative_path": "August/11/11.8.26.10.43.jpg",
+      "original_filename": "12.8.26.09.23.JPG",
+      "original_relative_path": "12.8.26.09.23.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "11.8.26.14.44.jpg",
+      "website_relative_path": "August/11/11.8.26.14.44.jpg",
+      "original_filename": "19.8.26.17.25.JPG",
+      "original_relative_path": "19.8.26.17.25.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "11.8.26.15.06.jpg",
+      "website_relative_path": "August/11/11.8.26.15.06.jpg",
+      "original_filename": "9.8.26.20.39.JPG",
+      "original_relative_path": "9.8.26.20.39.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "11.8.26.18.44-2.jpg",
+      "website_relative_path": "August/11/11.8.26.18.44-2.jpg",
+      "original_filename": "22.7.26.13.00.JPG",
+      "original_relative_path": "22.7.26.13.00.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "11.8.26.20.03-5.png",
+      "website_relative_path": "August/11/11.8.26.20.03-5.png",
+      "original_filename": "12.8.26.11.54.JPG",
+      "original_relative_path": "12.8.26.11.54.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "11.8.26.13.41-2.png",
+      "website_relative_path": "August/11/banbutsu_sozo_bo_music_exchange/11.8.26.13.41-2.png",
+      "original_filename": "11.8.26.04.49.JPG",
+      "original_relative_path": "11.8.26.04.49.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "11.8.26.16.44.jpg",
+      "website_relative_path": "August/11/banbutsu_sozo_bo_music_exchange/11.8.26.16.44.jpg",
+      "original_filename": "14.8.26.19.16.JPG",
+      "original_relative_path": "14.8.26.19.16.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "11.8.26.15.20.jpg",
+      "website_relative_path": "August/11/kamo_river_kyoto/11.8.26.15.20.jpg",
+      "original_filename": "14.8.26.19.11.JPG",
+      "original_relative_path": "14.8.26.19.11.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "11.8.26.20.02.jpg",
+      "website_relative_path": "August/11/kyoto_night_walk/11.8.26.20.02.jpg",
+      "original_filename": "19.8.26.17.25.JPG",
+      "original_relative_path": "19.8.26.17.25.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "12.8.26.15.49.png",
+      "website_relative_path": "August/12/12.8.26.15.49.png",
+      "original_filename": "11.8.26.04.49.JPG",
+      "original_relative_path": "11.8.26.04.49.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "12.8.26.18.03-5.png",
+      "website_relative_path": "August/12/12.8.26.18.03-5.png",
+      "original_filename": "11.8.26.11.14.JPG",
+      "original_relative_path": "11.8.26.11.14.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "12.8.26.18.04-2.jpg",
+      "website_relative_path": "August/12/12.8.26.18.04-2.jpg",
+      "original_filename": "28.7.26.08.09-2.JPG",
+      "original_relative_path": "28.7.26.08.09-2.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "12.8.26.07.34.jpg",
+      "website_relative_path": "August/12/kyoto_departure/12.8.26.07.34.jpg",
+      "original_filename": "19.8.26.17.25.JPG",
+      "original_relative_path": "19.8.26.17.25.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "14.8.26.19.35.jpg",
+      "website_relative_path": "August/14/iga_ueno_castle_night/14.8.26.19.35.jpg",
+      "original_filename": "12.8.26.11.54.JPG",
+      "original_relative_path": "12.8.26.11.54.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "14.8.26.19.36.jpg",
+      "website_relative_path": "August/14/iga_ueno_castle_night/14.8.26.19.36.jpg",
+      "original_filename": "12.8.26.09.23.JPG",
+      "original_relative_path": "12.8.26.09.23.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "14.8.26.18.27.png",
+      "website_relative_path": "August/14/miyukihama_coast/14.8.26.18.27.png",
+      "original_filename": "19.8.26.17.30.JPG",
+      "original_relative_path": "19.8.26.17.30.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "14.8.26.18.55.jpg",
+      "website_relative_path": "August/14/miyukihama_coast/14.8.26.18.55.jpg",
+      "original_filename": "8.8.26.15.49-2.JPG",
+      "original_relative_path": "8.8.26.15.49-2.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "14.8.26.21.44-4.jpg",
+      "website_relative_path": "August/14/miyukihama_to_kawaguchiko_return/14.8.26.21.44-4.jpg",
+      "original_filename": "19.8.26.13.50.JPG",
+      "original_relative_path": "19.8.26.13.50.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "14.8.26.21.44-7.jpg",
+      "website_relative_path": "August/14/miyukihama_to_kawaguchiko_return/14.8.26.21.44-7.jpg",
+      "original_filename": "14.8.26.19.16.JPG",
+      "original_relative_path": "14.8.26.19.16.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "14.8.26.19.29.png",
+      "website_relative_path": "August/14/odawara_castle_night/14.8.26.19.29.png",
+      "original_filename": "19.8.26.17.25.JPG",
+      "original_relative_path": "19.8.26.17.25.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "14.8.26.19.31.png",
+      "website_relative_path": "August/14/odawara_castle_night/14.8.26.19.31.png",
+      "original_filename": "14.8.26.19.36.JPG",
+      "original_relative_path": "14.8.26.19.36.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "2.8.26.16.44.jpg",
+      "website_relative_path": "August/15/2.8.26.16.44.jpg",
+      "original_filename": "1.8.26.09.58.JPG",
+      "original_relative_path": "1.8.26.09.58.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "16.8.26.16.09-2.jpg",
+      "website_relative_path": "August/16/16.8.26.16.09-2.jpg",
+      "original_filename": "12.8.26.13.13.JPG",
+      "original_relative_path": "12.8.26.13.13.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "16.8.26.12.10.jpg",
+      "website_relative_path": "August/16/takismana_tongue_drum_session/16.8.26.12.10.jpg",
+      "original_filename": "10.8.26.13.39.JPG",
+      "original_relative_path": "10.8.26.13.39.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "17.8.26.21.01-4.png",
+      "website_relative_path": "August/17/17.8.26.21.01-4.png",
+      "original_filename": "11.8.26.21.16.JPG",
+      "original_relative_path": "11.8.26.21.16.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "18.8.26.09.18.jpg",
+      "website_relative_path": "August/18/18.8.26.09.18.jpg",
+      "original_filename": "16.8.26.16.03.JPG",
+      "original_relative_path": "16.8.26.16.03.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "18.8.26.11.08-4.jpg",
+      "website_relative_path": "August/18/18.8.26.11.08-4.jpg",
+      "original_filename": "22.7.26.13.00.JPG",
+      "original_relative_path": "22.7.26.13.00.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "19.8.26.12.14.jpg",
+      "website_relative_path": "August/19/19.8.26.12.14.jpg",
+      "original_filename": "28.7.26.09.17.JPG",
+      "original_relative_path": "28.7.26.09.17.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "19.8.26.12.30.jpg",
+      "website_relative_path": "August/19/19.8.26.12.30.jpg",
+      "original_filename": "14.8.26.15.58.JPG",
+      "original_relative_path": "14.8.26.15.58.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "19.8.26.12.46.jpg",
+      "website_relative_path": "August/19/19.8.26.12.46.jpg",
+      "original_filename": "19.8.26.13.43.JPG",
+      "original_relative_path": "19.8.26.13.43.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "19.8.26.12.55-3.jpg",
+      "website_relative_path": "August/19/19.8.26.12.55-3.jpg",
+      "original_filename": "28.7.26.09.17.JPG",
+      "original_relative_path": "28.7.26.09.17.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "19.8.26.13.03.jpg",
+      "website_relative_path": "August/19/19.8.26.13.03.jpg",
+      "original_filename": "12.8.26.11.35.JPG",
+      "original_relative_path": "12.8.26.11.35.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "19.8.26.13.17.jpg",
+      "website_relative_path": "August/19/19.8.26.13.17.jpg",
+      "original_filename": "23.7.26.13.06.JPG",
+      "original_relative_path": "23.7.26.13.06.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "19.8.26.13.26.png",
+      "website_relative_path": "August/19/19.8.26.13.26.png",
+      "original_filename": "12.8.26.11.35.JPG",
+      "original_relative_path": "12.8.26.11.35.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "19.8.26.18.26-3.jpg",
+      "website_relative_path": "August/19/19.8.26.18.26-3.jpg",
+      "original_filename": "14.8.26.19.11.JPG",
+      "original_relative_path": "14.8.26.19.11.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "19.8.26.18.27-3.jpg",
+      "website_relative_path": "August/19/19.8.26.18.27-3.jpg",
+      "original_filename": "14.8.26.19.36.JPG",
+      "original_relative_path": "14.8.26.19.36.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "19.8.26.18.34-2.jpg",
+      "website_relative_path": "August/19/19.8.26.18.34-2.jpg",
+      "original_filename": "19.8.26.13.34.JPG",
+      "original_relative_path": "19.8.26.13.34.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "19.8.26.09.37-3.jpg",
+      "website_relative_path": "August/19/tokyo_expressway/19.8.26.09.37-3.jpg",
+      "original_filename": "8.8.26.14.40.JPG",
+      "original_relative_path": "8.8.26.14.40.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "1.8.26.08.52.jpg",
+      "website_relative_path": "August/1/1.8.26.08.52.jpg",
+      "original_filename": "8.8.26.15.49-2.JPG",
+      "original_relative_path": "8.8.26.15.49-2.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "1.8.26.09.04.png",
+      "website_relative_path": "August/1/1.8.26.09.04.png",
+      "original_filename": "9.8.26.20.09.JPG",
+      "original_relative_path": "9.8.26.20.09.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "1.8.26.11.11.png",
+      "website_relative_path": "August/1/1.8.26.11.11.png",
+      "original_filename": "10.8.26.13.39.JPG",
+      "original_relative_path": "10.8.26.13.39.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "1.8.26.11.19-4.png",
+      "website_relative_path": "August/1/1.8.26.11.19-4.png",
+      "original_filename": "22.7.26.12.45-2.JPG",
+      "original_relative_path": "22.7.26.12.45-2.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "1.8.26.11.23.png",
+      "website_relative_path": "August/1/1.8.26.11.23.png",
+      "original_filename": "11.8.26.09.55.JPG",
+      "original_relative_path": "11.8.26.09.55.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "1.8.26.11.28-8.png",
+      "website_relative_path": "August/1/1.8.26.11.28-8.png",
+      "original_filename": "16.8.26.15.55-2.JPG",
+      "original_relative_path": "16.8.26.15.55-2.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "1.8.26.15.51.png",
+      "website_relative_path": "August/1/1.8.26.15.51.png",
+      "original_filename": "11.8.26.11.14.JPG",
+      "original_relative_path": "11.8.26.11.14.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "2.8.26.16.20.png",
+      "website_relative_path": "August/2/2.8.26.16.20.png",
+      "original_filename": "12.8.26.13.24.JPG",
+      "original_relative_path": "12.8.26.13.24.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "2.8.26.16.38.jpg",
+      "website_relative_path": "August/2/2.8.26.16.38.jpg",
+      "original_filename": "21.7.26.22.54.JPG",
+      "original_relative_path": "21.7.26.22.54.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "2.8.26.15.31.jpg",
+      "website_relative_path": "August/2/lake_saiko/2.8.26.15.31.jpg",
+      "original_filename": "11.8.26.21.16.JPG",
+      "original_relative_path": "11.8.26.21.16.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "3.8.26.10.44-5.png",
+      "website_relative_path": "August/3/3.8.26.10.44-5.png",
+      "original_filename": "8.8.26.16.37.JPG",
+      "original_relative_path": "8.8.26.16.37.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "3.8.26.11.21-2.png",
+      "website_relative_path": "August/3/3.8.26.11.21-2.png",
+      "original_filename": "IMG_6294.JPG",
+      "original_relative_path": "IMG_6294.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "3.8.26.12.19-2.png",
+      "website_relative_path": "August/3/3.8.26.12.19-2.png",
+      "original_filename": "12.8.26.15.33.JPG",
+      "original_relative_path": "12.8.26.15.33.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "3.8.26.20.02-3.jpg",
+      "website_relative_path": "August/3/3.8.26.20.02-3.jpg",
+      "original_filename": "10.8.26.13.37.JPG",
+      "original_relative_path": "10.8.26.13.37.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "3.8.26.20.15-3.jpg",
+      "website_relative_path": "August/3/3.8.26.20.15-3.jpg",
+      "original_filename": "22.7.26.12.45.JPG",
+      "original_relative_path": "22.7.26.12.45.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "3.8.26.11.03-2.jpg",
+      "website_relative_path": "August/3/kawaguchiko_automobile_museum/3.8.26.11.03-2.jpg",
+      "original_filename": "19.8.26.17.25.JPG",
+      "original_relative_path": "19.8.26.17.25.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "3.8.26.11.07.jpg",
+      "website_relative_path": "August/3/kawaguchiko_automobile_museum/3.8.26.11.07.jpg",
+      "original_filename": "9.8.26.20.39.JPG",
+      "original_relative_path": "9.8.26.20.39.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "3.8.26.11.08-2.jpg",
+      "website_relative_path": "August/3/kawaguchiko_automobile_museum/3.8.26.11.08-2.jpg",
+      "original_filename": "11.8.26.09.55.JPG",
+      "original_relative_path": "11.8.26.09.55.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "3.8.26.11.09.jpg",
+      "website_relative_path": "August/3/kawaguchiko_automobile_museum/3.8.26.11.09.jpg",
+      "original_filename": "10.8.26.13.39.JPG",
+      "original_relative_path": "10.8.26.13.39.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "3.8.26.11.10.jpg",
+      "website_relative_path": "August/3/kawaguchiko_automobile_museum/3.8.26.11.10.jpg",
+      "original_filename": "22.7.26.12.45.JPG",
+      "original_relative_path": "22.7.26.12.45.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "3.8.26.11.11-2.jpg",
+      "website_relative_path": "August/3/kawaguchiko_automobile_museum/3.8.26.11.11-2.jpg",
+      "original_filename": "11.8.26.09.55.JPG",
+      "original_relative_path": "11.8.26.09.55.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "3.8.26.11.11.jpg",
+      "website_relative_path": "August/3/kawaguchiko_automobile_museum/3.8.26.11.11.jpg",
+      "original_filename": "19.8.26.17.30.JPG",
+      "original_relative_path": "19.8.26.17.30.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "3.8.26.11.13.jpg",
+      "website_relative_path": "August/3/kawaguchiko_automobile_museum/3.8.26.11.13.jpg",
+      "original_filename": "11.8.26.21.16.JPG",
+      "original_relative_path": "11.8.26.21.16.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "4.8.26.14.04.jpg",
+      "website_relative_path": "August/4/4.8.26.14.04.jpg",
+      "original_filename": "10.8.26.13.39.JPG",
+      "original_relative_path": "10.8.26.13.39.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "4.8.26.09.40-5.jpg",
+      "website_relative_path": "August/4/unidentified_location/4.8.26.09.40-5.jpg",
+      "original_filename": "22.7.26.12.45.JPG",
+      "original_relative_path": "22.7.26.12.45.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "5.8.26.20.02.png",
+      "website_relative_path": "August/5/5.8.26.20.02.png",
+      "original_filename": "12.8.26.13.26.JPG",
+      "original_relative_path": "12.8.26.13.26.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "5.8.26.20.54-4.png",
+      "website_relative_path": "August/5/5.8.26.20.54-4.png",
+      "original_filename": "9.8.26.20.09.JPG",
+      "original_relative_path": "9.8.26.20.09.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "5.8.26.21.01-2.jpg",
+      "website_relative_path": "August/5/5.8.26.21.01-2.jpg",
+      "original_filename": "19.8.26.13.43.JPG",
+      "original_relative_path": "19.8.26.13.43.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "7.8.26.11.09.png",
+      "website_relative_path": "August/7/7.8.26.11.09.png",
+      "original_filename": "3.8.26.11.08.JPG",
+      "original_relative_path": "3.8.26.11.08.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "11.8.26.10.40.jpg",
+      "website_relative_path": "August/8/11.8.26.10.40.jpg",
+      "original_filename": "11.8.26.09.49.JPG",
+      "original_relative_path": "11.8.26.09.49.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "8.8.26.15.49.png",
+      "website_relative_path": "August/8/8.8.26.15.49.png",
+      "original_filename": "12.8.26.13.13.JPG",
+      "original_relative_path": "12.8.26.13.13.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "8.8.26.15.21-2.png",
+      "website_relative_path": "August/8/boss_coffee/8.8.26.15.21-2.png",
+      "original_filename": "19.8.26.13.34.JPG",
+      "original_relative_path": "19.8.26.13.34.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "9.8.26.20.03.png",
+      "website_relative_path": "August/9/9.8.26.20.03.png",
+      "original_filename": "28.7.26.07.21.JPG",
+      "original_relative_path": "28.7.26.07.21.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "9.8.26.20.23.jpg",
+      "website_relative_path": "August/9/9.8.26.20.23.jpg",
+      "original_filename": "10.8.26.13.37.JPG",
+      "original_relative_path": "10.8.26.13.37.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "9.8.26.20.24-2.png",
+      "website_relative_path": "August/9/9.8.26.20.24-2.png",
+      "original_filename": "16.8.26.16.03.JPG",
+      "original_relative_path": "16.8.26.16.03.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "9.8.26.20.24-3.jpg",
+      "website_relative_path": "August/9/9.8.26.20.24-3.jpg",
+      "original_filename": "14.8.26.19.20.JPG",
+      "original_relative_path": "14.8.26.19.20.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "9.8.26.20.24.jpg",
+      "website_relative_path": "August/9/9.8.26.20.24.jpg",
+      "original_filename": "26.7.26.19.27.JPG",
+      "original_relative_path": "26.7.26.19.27.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "9.8.26.20.26.png",
+      "website_relative_path": "August/9/9.8.26.20.26.png",
+      "original_filename": "8.8.26.16.37.JPG",
+      "original_relative_path": "8.8.26.16.37.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "9.8.26.20.28-3.png",
+      "website_relative_path": "August/9/9.8.26.20.28-3.png",
+      "original_filename": "11.8.26.21.16.JPG",
+      "original_relative_path": "11.8.26.21.16.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "9.8.26.20.29.png",
+      "website_relative_path": "August/9/9.8.26.20.29.png",
+      "original_filename": "14.8.26.19.36.JPG",
+      "original_relative_path": "14.8.26.19.36.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "9.8.26.20.40-2.png",
+      "website_relative_path": "August/9/9.8.26.20.40-2.png",
+      "original_filename": "26.7.26.19.27.JPG",
+      "original_relative_path": "26.7.26.19.27.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "9.8.26.20.44.png",
+      "website_relative_path": "August/9/9.8.26.20.44.png",
+      "original_filename": "21.7.26.22.54.JPG",
+      "original_relative_path": "21.7.26.22.54.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "9.8.26.20.49.jpg",
+      "website_relative_path": "August/9/9.8.26.20.49.jpg",
+      "original_filename": "16.8.26.16.03.JPG",
+      "original_relative_path": "16.8.26.16.03.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "9.8.26.08.22.jpg",
+      "website_relative_path": "August/9/kawaguchiko_station/9.8.26.08.22.jpg",
+      "original_filename": "14.8.26.19.12.JPG",
+      "original_relative_path": "14.8.26.19.12.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "camphoto_1483920592.png",
+      "website_relative_path": "camphoto_1483920592.png",
+      "original_filename": "12.8.26.15.33.JPG",
+      "original_relative_path": "12.8.26.15.33.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "eli_photos (7).jpg",
+      "website_relative_path": "eli_photos (7).jpg",
+      "original_filename": "12.8.26.13.26.JPG",
+      "original_relative_path": "12.8.26.13.26.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "21.7.26.17.43.jpg",
+      "website_relative_path": "July/21/21.7.26.17.43.jpg",
+      "original_filename": "19.8.26.13.50.JPG",
+      "original_relative_path": "19.8.26.13.50.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "21.7.26.18.15.jpg",
+      "website_relative_path": "July/21/21.7.26.18.15.jpg",
+      "original_filename": "14.8.26.15.58.JPG",
+      "original_relative_path": "14.8.26.15.58.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "21.7.26.19.04.jpg",
+      "website_relative_path": "July/21/21.7.26.19.04.jpg",
+      "original_filename": "19.8.26.13.30.JPG",
+      "original_relative_path": "19.8.26.13.30.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "21.7.26.22.55.jpg",
+      "website_relative_path": "July/21/21.7.26.22.55.jpg",
+      "original_filename": "14.8.26.15.58.JPG",
+      "original_relative_path": "14.8.26.15.58.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "21.7.26.23.01-2.jpg",
+      "website_relative_path": "July/21/21.7.26.23.01-2.jpg",
+      "original_filename": "8.8.26.16.37.JPG",
+      "original_relative_path": "8.8.26.16.37.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "21.7.26.23.01.jpg",
+      "website_relative_path": "July/21/21.7.26.23.01.jpg",
+      "original_filename": "21.7.26.22.54.JPG",
+      "original_relative_path": "21.7.26.22.54.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "22.7.26.11.35.jpg",
+      "website_relative_path": "July/22/22.7.26.11.35.jpg",
+      "original_filename": "19.8.26.13.42.JPG",
+      "original_relative_path": "19.8.26.13.42.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "22.7.26.17.47-3.png",
+      "website_relative_path": "July/22/22.7.26.17.47-3.png",
+      "original_filename": "19.8.26.13.43.JPG",
+      "original_relative_path": "19.8.26.13.43.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "22.7.26.18.04.jpg",
+      "website_relative_path": "July/22/22.7.26.18.04.jpg",
+      "original_filename": "28.7.26.07.21.JPG",
+      "original_relative_path": "28.7.26.07.21.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "22.7.26.18.06.png",
+      "website_relative_path": "July/22/22.7.26.18.06.png",
+      "original_filename": "8.8.26.16.37.JPG",
+      "original_relative_path": "8.8.26.16.37.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "22.7.26.18.14-3.jpg",
+      "website_relative_path": "July/22/22.7.26.18.14-3.jpg",
+      "original_filename": "14.8.26.19.20.JPG",
+      "original_relative_path": "14.8.26.19.20.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "22.7.26.19.13.jpg",
+      "website_relative_path": "July/22/22.7.26.19.13.jpg",
+      "original_filename": "19.8.26.17.30.JPG",
+      "original_relative_path": "19.8.26.17.30.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "23.7.26.08.21.jpg",
+      "website_relative_path": "July/23/23.7.26.08.21.jpg",
+      "original_filename": "11.8.26.11.13.JPG",
+      "original_relative_path": "11.8.26.11.13.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "23.7.26.11.13.jpg",
+      "website_relative_path": "July/23/23.7.26.11.13.jpg",
+      "original_filename": "16.8.26.16.05.JPG",
+      "original_relative_path": "16.8.26.16.05.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "23.7.26.12.21-2.jpg",
+      "website_relative_path": "July/23/23.7.26.12.21-2.jpg",
+      "original_filename": "11.8.26.06.37.JPG",
+      "original_relative_path": "11.8.26.06.37.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "23.7.26.14.17.jpg",
+      "website_relative_path": "July/23/23.7.26.14.17.jpg",
+      "original_filename": "16.8.26.15.55-2.JPG",
+      "original_relative_path": "16.8.26.15.55-2.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "24.7.26.09.49.jpg",
+      "website_relative_path": "July/24/24.7.26.09.49.jpg",
+      "original_filename": "12.8.26.13.26.JPG",
+      "original_relative_path": "12.8.26.13.26.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "24.7.26.10.11-2.jpg",
+      "website_relative_path": "July/24/24.7.26.10.11-2.jpg",
+      "original_filename": "12.8.26.15.33.JPG",
+      "original_relative_path": "12.8.26.15.33.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "24.7.26.10.55.jpg",
+      "website_relative_path": "July/24/24.7.26.10.55.jpg",
+      "original_filename": "22.7.26.13.00.JPG",
+      "original_relative_path": "22.7.26.13.00.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "24.7.26.11.45-2.jpg",
+      "website_relative_path": "July/24/24.7.26.11.45-2.jpg",
+      "original_filename": "19.8.26.13.42.JPG",
+      "original_relative_path": "19.8.26.13.42.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "24.7.26.11.56-2.jpg",
+      "website_relative_path": "July/24/24.7.26.11.56-2.jpg",
+      "original_filename": "14.8.26.19.16.JPG",
+      "original_relative_path": "14.8.26.19.16.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "24.7.26.14.55.jpg",
+      "website_relative_path": "July/24/24.7.26.14.55.jpg",
+      "original_filename": "19.8.26.17.30.JPG",
+      "original_relative_path": "19.8.26.17.30.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "24.7.26.15.19.jpg",
+      "website_relative_path": "July/24/24.7.26.15.19.jpg",
+      "original_filename": "22.7.26.12.45-2.JPG",
+      "original_relative_path": "22.7.26.12.45-2.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "24.7.26.15.23.png",
+      "website_relative_path": "July/24/24.7.26.15.23.png",
+      "original_filename": "14.8.26.19.36.JPG",
+      "original_relative_path": "14.8.26.19.36.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "24.7.26.16.28.jpg",
+      "website_relative_path": "July/24/24.7.26.16.28.jpg",
+      "original_filename": "12.8.26.11.35.JPG",
+      "original_relative_path": "12.8.26.11.35.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "24.7.26.17.09-3.jpg",
+      "website_relative_path": "July/24/24.7.26.17.09-3.jpg",
+      "original_filename": "14.8.26.19.16.JPG",
+      "original_relative_path": "14.8.26.19.16.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "25.7.26.14.51.jpg",
+      "website_relative_path": "July/25/25.7.26.14.51.jpg",
+      "original_filename": "13.8.26.08.17.JPG",
+      "original_relative_path": "13.8.26.08.17.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "25.7.26.19.24.png",
+      "website_relative_path": "July/25/25.7.26.19.24.png",
+      "original_filename": "14.8.26.19.20.JPG",
+      "original_relative_path": "14.8.26.19.20.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "25.7.26.19.41.jpg",
+      "website_relative_path": "July/25/25.7.26.19.41.jpg",
+      "original_filename": "14.8.26.19.20.JPG",
+      "original_relative_path": "14.8.26.19.20.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "25.7.26.20.01.png",
+      "website_relative_path": "July/25/25.7.26.20.01.png",
+      "original_filename": "22.7.26.12.45-2.JPG",
+      "original_relative_path": "22.7.26.12.45-2.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "25.7.26.20.28.jpg",
+      "website_relative_path": "July/25/25.7.26.20.28.jpg",
+      "original_filename": "8.8.26.15.49.JPG",
+      "original_relative_path": "8.8.26.15.49.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.08.43.jpg",
+      "website_relative_path": "July/26/26.7.26.08.43.jpg",
+      "original_filename": "8.8.26.15.46.JPG",
+      "original_relative_path": "8.8.26.15.46.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.09.10.jpg",
+      "website_relative_path": "July/26/26.7.26.09.10.jpg",
+      "original_filename": "22.7.26.12.45.JPG",
+      "original_relative_path": "22.7.26.12.45.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.09.19-2.jpg",
+      "website_relative_path": "July/26/26.7.26.09.19-2.jpg",
+      "original_filename": "22.7.26.13.00.JPG",
+      "original_relative_path": "22.7.26.13.00.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.09.19.jpg",
+      "website_relative_path": "July/26/26.7.26.09.19.jpg",
+      "original_filename": "10.8.26.13.39.JPG",
+      "original_relative_path": "10.8.26.13.39.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.09.20.jpg",
+      "website_relative_path": "July/26/26.7.26.09.20.jpg",
+      "original_filename": "12.8.26.09.23.JPG",
+      "original_relative_path": "12.8.26.09.23.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.09.33-3.jpg",
+      "website_relative_path": "July/26/26.7.26.09.33-3.jpg",
+      "original_filename": "30.7.26.11.35.JPG",
+      "original_relative_path": "30.7.26.11.35.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.09.37-2.png",
+      "website_relative_path": "July/26/26.7.26.09.37-2.png",
+      "original_filename": "14.8.26.19.36.JPG",
+      "original_relative_path": "14.8.26.19.36.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.09.44-7.jpg",
+      "website_relative_path": "July/26/26.7.26.09.44-7.jpg",
+      "original_filename": "8.8.26.14.40.JPG",
+      "original_relative_path": "8.8.26.14.40.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.09.45.jpg",
+      "website_relative_path": "July/26/26.7.26.09.45.jpg",
+      "original_filename": "9.8.26.20.09.JPG",
+      "original_relative_path": "9.8.26.20.09.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.09.47-4.png",
+      "website_relative_path": "July/26/26.7.26.09.47-4.png",
+      "original_filename": "14.8.26.15.58.JPG",
+      "original_relative_path": "14.8.26.15.58.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.09.48.jpg",
+      "website_relative_path": "July/26/26.7.26.09.48.jpg",
+      "original_filename": "19.8.26.13.50-2.JPG",
+      "original_relative_path": "19.8.26.13.50-2.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.11.22-2.jpg",
+      "website_relative_path": "July/26/26.7.26.11.22-2.jpg",
+      "original_filename": "26.7.26.09.27.JPG",
+      "original_relative_path": "26.7.26.09.27.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.11.24.jpg",
+      "website_relative_path": "July/26/26.7.26.11.24.jpg",
+      "original_filename": "19.8.26.17.30.JPG",
+      "original_relative_path": "19.8.26.17.30.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.18.01-3.png",
+      "website_relative_path": "July/26/26.7.26.18.01-3.png",
+      "original_filename": "12.8.26.11.35.JPG",
+      "original_relative_path": "12.8.26.11.35.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.18.24-3.jpg",
+      "website_relative_path": "July/26/26.7.26.18.24-3.jpg",
+      "original_filename": "9.8.26.20.39.JPG",
+      "original_relative_path": "9.8.26.20.39.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.18.24-4.png",
+      "website_relative_path": "July/26/26.7.26.18.24-4.png",
+      "original_filename": "9.8.26.20.39.JPG",
+      "original_relative_path": "9.8.26.20.39.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.19.28-2.png",
+      "website_relative_path": "July/26/26.7.26.19.28-2.png",
+      "original_filename": "19.8.26.13.43.JPG",
+      "original_relative_path": "19.8.26.13.43.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.19.35-2.jpg",
+      "website_relative_path": "July/26/26.7.26.19.35-2.jpg",
+      "original_filename": "11.8.26.11.13.JPG",
+      "original_relative_path": "11.8.26.11.13.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.19.44-3.jpg",
+      "website_relative_path": "July/26/26.7.26.19.44-3.jpg",
+      "original_filename": "14.8.26.19.16.JPG",
+      "original_relative_path": "14.8.26.19.16.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.19.50.png",
+      "website_relative_path": "July/26/26.7.26.19.50.png",
+      "original_filename": "19.8.26.17.25.JPG",
+      "original_relative_path": "19.8.26.17.25.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.19.57-2.png",
+      "website_relative_path": "July/26/26.7.26.19.57-2.png",
+      "original_filename": "9.8.26.20.39.JPG",
+      "original_relative_path": "9.8.26.20.39.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.19.57-3.png",
+      "website_relative_path": "July/26/26.7.26.19.57-3.png",
+      "original_filename": "10.8.26.13.37.JPG",
+      "original_relative_path": "10.8.26.13.37.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "26.7.26.20.02.jpg",
+      "website_relative_path": "July/26/26.7.26.20.02.jpg",
+      "original_filename": "28.7.26.07.21.JPG",
+      "original_relative_path": "28.7.26.07.21.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "IMG_7969.jpg",
+      "website_relative_path": "July/26/IMG_7969.jpg",
+      "original_filename": "28.7.26.08.09-2.JPG",
+      "original_relative_path": "28.7.26.08.09-2.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "27.7.26.11.43.jpg",
+      "website_relative_path": "July/27/27.7.26.11.43.jpg",
+      "original_filename": "19.8.26.17.25.JPG",
+      "original_relative_path": "19.8.26.17.25.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "27.7.26.12.06.jpg",
+      "website_relative_path": "July/27/27.7.26.12.06.jpg",
+      "original_filename": "12.8.26.13.13.JPG",
+      "original_relative_path": "12.8.26.13.13.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "27.7.26.12.18.jpg",
+      "website_relative_path": "July/27/27.7.26.12.18.jpg",
+      "original_filename": "26.7.26.09.27.JPG",
+      "original_relative_path": "26.7.26.09.27.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "27.7.26.12.32.png",
+      "website_relative_path": "July/27/27.7.26.12.32.png",
+      "original_filename": "11.8.26.11.13.JPG",
+      "original_relative_path": "11.8.26.11.13.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "27.7.26.13.13.jpg",
+      "website_relative_path": "July/27/27.7.26.13.13.jpg",
+      "original_filename": "30.7.26.11.35.JPG",
+      "original_relative_path": "30.7.26.11.35.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "27.7.26.13.16-2.jpg",
+      "website_relative_path": "July/27/27.7.26.13.16-2.jpg",
+      "original_filename": "12.8.26.13.26.JPG",
+      "original_relative_path": "12.8.26.13.26.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "28.7.26.20.43-2.png",
+      "website_relative_path": "July/28/28.7.26.20.43-2.png",
+      "original_filename": "14.8.26.19.11.JPG",
+      "original_relative_path": "14.8.26.19.11.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "28.7.26.20.56-3.png",
+      "website_relative_path": "July/28/28.7.26.20.56-3.png",
+      "original_filename": "28.7.26.08.09.JPG",
+      "original_relative_path": "28.7.26.08.09.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "28.7.26.21.44.jpg",
+      "website_relative_path": "July/28/28.7.26.21.44.jpg",
+      "original_filename": "26.7.26.09.27.JPG",
+      "original_relative_path": "26.7.26.09.27.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "28.7.26.21.45-2.png",
+      "website_relative_path": "July/28/28.7.26.21.45-2.png",
+      "original_filename": "11.8.26.09.55.JPG",
+      "original_relative_path": "11.8.26.09.55.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "28.7.26.21.54-2.png",
+      "website_relative_path": "July/28/28.7.26.21.54-2.png",
+      "original_filename": "8.8.26.16.37.JPG",
+      "original_relative_path": "8.8.26.16.37.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "29.7.26.10.42.png",
+      "website_relative_path": "July/29/29.7.26.10.42.png",
+      "original_filename": "11.8.26.11.13.JPG",
+      "original_relative_path": "11.8.26.11.13.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "29.7.26.12.11.jpg",
+      "website_relative_path": "July/29/29.7.26.12.11.jpg",
+      "original_filename": "12.8.26.15.33.JPG",
+      "original_relative_path": "12.8.26.15.33.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "29.7.26.12.12.jpg",
+      "website_relative_path": "July/29/29.7.26.12.12.jpg",
+      "original_filename": "14.8.26.15.58.JPG",
+      "original_relative_path": "14.8.26.15.58.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "29.7.26.12.39.png",
+      "website_relative_path": "July/29/29.7.26.12.39.png",
+      "original_filename": "14.8.26.19.16.JPG",
+      "original_relative_path": "14.8.26.19.16.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "29.7.26.21.22.jpg",
+      "website_relative_path": "July/29/29.7.26.21.22.jpg",
+      "original_filename": "12.8.26.11.35.JPG",
+      "original_relative_path": "12.8.26.11.35.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "29.7.26.21.34.png",
+      "website_relative_path": "July/29/29.7.26.21.34.png",
+      "original_filename": "14.8.26.19.16.JPG",
+      "original_relative_path": "14.8.26.19.16.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "29.7.26.21.54.jpg",
+      "website_relative_path": "July/29/29.7.26.21.54.jpg",
+      "original_filename": "26.7.26.19.27.JPG",
+      "original_relative_path": "26.7.26.19.27.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "29.7.26.22.26-2.jpg",
+      "website_relative_path": "July/29/29.7.26.22.26-2.jpg",
+      "original_filename": "26.7.26.19.27.JPG",
+      "original_relative_path": "26.7.26.19.27.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "29.7.26.22.26.jpg",
+      "website_relative_path": "July/29/29.7.26.22.26.jpg",
+      "original_filename": "8.8.26.16.37.JPG",
+      "original_relative_path": "8.8.26.16.37.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "30.7.26.19.49.jpg",
+      "website_relative_path": "July/30/30.7.26.19.49.jpg",
+      "original_filename": "26.7.26.19.27.JPG",
+      "original_relative_path": "26.7.26.19.27.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "30.7.26.18.24.jpg",
+      "website_relative_path": "July/30/kawaguchiko_music_forest_museum/30.7.26.18.24.jpg",
+      "original_filename": "12.8.26.15.21.JPG",
+      "original_relative_path": "12.8.26.15.21.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "31.7.26.15.19-3.jpg",
+      "website_relative_path": "July/31/31.7.26.15.19-3.jpg",
+      "original_filename": "14.8.26.15.58.JPG",
+      "original_relative_path": "14.8.26.15.58.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "31.7.26.18.38.png",
+      "website_relative_path": "July/31/31.7.26.18.38.png",
+      "original_filename": "28.7.26.08.09.JPG",
+      "original_relative_path": "28.7.26.08.09.JPG",
+      "match_category": "NO MATCH"
+    },
+    {
+      "website_filename": "31.7.26.17.24.jpg",
+      "website_relative_path": "July/31/lake_motosu/31.7.26.17.24.jpg",
+      "original_filename": "14.8.26.19.36.JPG",
+      "original_relative_path": "14.8.26.19.36.JPG",
+      "match_category": "NO MATCH"
+    }
+  ],
+  "marked_unmatched": []
+}
