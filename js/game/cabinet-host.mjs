@@ -32,6 +32,13 @@ let panelHistory = [];
 let focusedHotspotId = null;
 let focusedRecordId = null;
 let currentArchiveSlotCategory = null;
+const GAME_SCROLL_REGION_SELECTORS = Object.freeze([
+  ".crt-game",
+  ".crt-game-main",
+  ".crt-game-trace-rail",
+]);
+const gameScrollPositions = new Map();
+let activeGameScrollKey = null;
 
 const GAME_ACTION_GLYPHS = Object.freeze({
   aperture:
@@ -1138,10 +1145,44 @@ function renderContext() {
   );
 }
 
+function gameViewScrollKey(panel, data) {
+  const sceneId = String(data?.machineDisplay?.sceneId || "unknown");
+  return (panel ? "panel:" + panel : "scene") + ":" + sceneId;
+}
+
+function rememberActiveGameScroll() {
+  if (!screen || !activeGameScrollKey) return;
+  const positions = {};
+  for (const selector of GAME_SCROLL_REGION_SELECTORS) {
+    const region = screen.querySelector(selector);
+    if (!region) continue;
+    positions[selector] = {
+      top: Number(region.scrollTop) || 0,
+      left: Number(region.scrollLeft) || 0,
+    };
+  }
+  gameScrollPositions.set(activeGameScrollKey, positions);
+}
+
+function restoreGameScroll(viewKey) {
+  activeGameScrollKey = viewKey;
+  const positions = gameScrollPositions.get(viewKey);
+  if (!screen || !positions) return;
+  for (const selector of GAME_SCROLL_REGION_SELECTORS) {
+    const region = screen.querySelector(selector);
+    const position = positions[selector];
+    if (!region || !position) continue;
+    region.scrollTop = position.top;
+    region.scrollLeft = position.left;
+  }
+}
+
 function renderGame(panel) {
   if (!engine || !screen) return;
-  currentPanel = panel || null;
+  rememberActiveGameScroll();
   const data = snapshot();
+  currentPanel = panel || null;
+  const viewKey = gameViewScrollKey(currentPanel, data);
   gameViewDisplayed = true;
   let html;
   if (panel === "pocket") html = renderPocket();
@@ -1152,6 +1193,7 @@ function renderGame(panel) {
   if (panel && html.includes("</main>"))
     html = html.replace("</main>", renderStableActionLegend() + "</main>");
   screen.innerHTML = html;
+  restoreGameScroll(viewKey);
   if (panel) window.JIHANKI_BOOT_STATUS?.signal("gamePanel", { panel });
   else
     window.JIHANKI_BOOT_STATUS?.signal("gameScene", {
@@ -1787,10 +1829,13 @@ if (screen) {
           if (panelHistory.length) panelHistory.pop();
           notebookReturnMarkup = null;
           notebookReturnPanel = null;
+          rememberActiveGameScroll();
+          const returnViewKey = gameViewScrollKey(returnPanel, snapshot());
           screen.innerHTML = markup;
           ensureArchiveReturnControls();
           gameViewDisplayed = Boolean(screen.querySelector(".crt-game"));
           currentPanel = gameViewDisplayed ? returnPanel : null;
+          restoreGameScroll(returnViewKey);
           if (window.JIHANKI_AUDIO)
             window.JIHANKI_AUDIO.setState(
               gameViewDisplayed ? audioProfileForScene() : "browsing",
@@ -1927,6 +1972,8 @@ function exitGameModeFromHost(source) {
 
   // The machine owns the normal-home renderer and the EXIT_GAME_MODE transition.
   // Only clear transient game-host presentation state; the engine save remains intact.
+  rememberActiveGameScroll();
+  activeGameScrollKey = null;
   gameMode = false;
   gameViewDisplayed = false;
   currentArchiveSlotCategory = null;
