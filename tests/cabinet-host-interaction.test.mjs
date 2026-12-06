@@ -528,6 +528,35 @@ test("the active cabinet host exposes visitor impressions through the physical b
     );
     assert.equal(products.buttons[0].dataset.gameHotspot, "photo-two");
 
+    // The two Forecourt scene-link bays must work through the physical upper fields.
+    assert.equal(products.buttons[2].dataset.gameHotspot, "service-seam");
+    assert.equal(products.buttons[2].productLabel.textContent, "↪");
+    assert.match(products.buttons[2].getAttribute("aria-label"), /^↪ RETURN SEAM — B3 \/ Follow the return channel$/);
+    products.dispatch("click", {
+      target: makeTarget({ ".product[data-category]": products.buttons[2] }),
+    });
+    assert.match(screen.innerHTML, /RETURN CHANNEL/i);
+    assert.equal(products.buttons[6].dataset.gameHotspot, "channel-return");
+    assert.equal(products.buttons[6].productLabel.textContent, "↩");
+    products.dispatch("click", {
+      target: makeTarget({ ".product[data-category]": products.buttons[6] }),
+    });
+    assert.match(screen.innerHTML, /CABINET FORECOURT/i);
+
+    assert.equal(products.buttons[3].dataset.gameHotspot, "archive-thread-entry");
+    assert.equal(products.buttons[3].productLabel.textContent, "⛓");
+    assert.match(products.buttons[3].getAttribute("aria-label"), /^⛓ ARCHIVE LINK — B4 \/ Open the archive relationship table$/);
+    products.dispatch("click", {
+      target: makeTarget({ ".product[data-category]": products.buttons[3] }),
+    });
+    assert.match(screen.innerHTML, /MEMORY WEAVE/i);
+    assert.equal(products.buttons[7].dataset.gameHotspot, "return-from-memory-weave");
+    assert.equal(products.buttons[7].productLabel.textContent, "↩");
+    products.dispatch("click", {
+      target: makeTarget({ ".product[data-category]": products.buttons[7] }),
+    });
+    assert.match(screen.innerHTML, /CABINET FORECOURT/i);
+
     // A same-scene LISTEN update must preserve the current vertical CRT reading position.
     bank.dispatch("click", {
       target: makeTarget({ "[data-game-control]": bank.buttons[2] }),
