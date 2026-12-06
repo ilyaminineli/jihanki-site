@@ -539,10 +539,17 @@ async function runViewport(browser, spec) {
       buttonCount: buttons.length,
       enabledButtons: buttons.filter((button) => !button.disabled).length,
       compareEnabled: Boolean(buttons[3] && !buttons[3].disabled),
-      compareName: buttons[3]?.getAttribute("aria-label") || "",
+      compareName: (() => {
+        const id = buttons[3]?.getAttribute("aria-labelledby");
+        return id ? document.getElementById(id)?.textContent?.trim() || "" : "";
+      })(),
+      compareDescription: (() => {
+        const id = buttons[3]?.getAttribute("aria-describedby");
+        return id ? document.getElementById(id)?.textContent?.trim() || "" : "";
+      })(),
       returnDisabled: Boolean(buttons[7]?.disabled),
       missingNames: buttons
-        .filter((button) => !button.getAttribute("aria-label")?.trim())
+        .filter((button) => !button.getAttribute("aria-labelledby")?.trim())
         .map((button) => button.id),
     };
   });
@@ -582,8 +589,11 @@ async function runViewport(browser, spec) {
       spec.name +
         ": Forecourt must expose seven enabled verbs and keep entry-scene RETURN disabled.",
     );
-  if (!/COMPARE — Compare the relevant objects or archive records/i.test(forecourt.compareName))
-    fail(spec.name + ": Forecourt button 4 must expose the permanent COMPARE verb.");
+  if (
+    !/^COMPARE$/i.test(forecourt.compareName) ||
+    !/Compare the relevant objects or archive records/i.test(forecourt.compareDescription)
+  )
+    fail(spec.name + ": Forecourt button 4 must expose the visible COMPARE name and its accessible description.");
   if (forecourt.missingNames.length)
     fail(
       spec.name +
@@ -622,7 +632,7 @@ async function runViewport(browser, spec) {
     );
 
   const visibleHotspotSelector =
-    "#screen-content .crt-game-stage .crt-game-hotspot[data-game-hotspot]";
+    "#screen-content .crt-game-trace-rail .crt-game-hotspot[data-game-hotspot]";
   const visibleHotspotOrder = await page
     .locator(visibleHotspotSelector)
     .evaluateAll((buttons) =>
