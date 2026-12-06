@@ -152,10 +152,17 @@ function syncGameActionButtons() {
     const caption = gameActionBank.querySelector(
       '[data-game-action-caption="' + button.dataset.gameControl + '"]',
     );
+    const description = gameActionBank.querySelector(
+      '[data-game-action-description="' + button.dataset.gameControl + '"]',
+    );
     if (icon)
       icon.innerHTML = action ? GAME_ACTION_GLYPHS[action.glyph] || "" : "";
     if (verb) verb.textContent = action ? action.label : "";
     if (caption) caption.textContent = action ? action.label : "";
+    if (description)
+      description.textContent = action
+        ? action.accessibleName.replace(action.label + " — ", "")
+        : "";
     const disabled =
       !visible ||
       !action ||
@@ -163,13 +170,17 @@ function syncGameActionButtons() {
       resolved.kind === "unavailable" ||
       resolved.kind === "noop";
     button.disabled = disabled;
-    if (action) {
-      button.setAttribute("aria-label", action.accessibleName);
+    if (action && caption && description) {
+      // The visible caption is the button's accessible name; the longer
+      // instruction is exposed as its description, avoiding a label mismatch.
+      button.setAttribute("aria-labelledby", caption.id);
+      button.setAttribute("aria-describedby", description.id);
       button.title = resolved?.reason
         ? action.accessibleName + " / " + resolved.reason
         : action.accessibleName;
     } else {
-      button.removeAttribute("aria-label");
+      button.removeAttribute("aria-labelledby");
+      button.removeAttribute("aria-describedby");
       button.removeAttribute("title");
     }
   });
@@ -434,8 +445,6 @@ function renderHotspots(display) {
       y +
       '" data-action-priority="' +
       (primary ? "primary" : "secondary") +
-      '" aria-label="' +
-      escapeHTML(spot.label || label) +
       '" title="' +
       escapeHTML(spot.label || label) +
       '">' +
