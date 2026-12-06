@@ -18,6 +18,7 @@ class FakeElement {
     this.label = new FakeElementLabel();
     this.icon = new FakeElementLabel();
     this.classList = { contains: () => false };
+    this.scrollRegions = new Map();
   }
   set innerHTML(value) {
     this._innerHTML = String(value);
@@ -66,7 +67,12 @@ class FakeElement {
   }
   querySelector(selector) {
     if (selector === ".crt-game")
-      return /class="crt-game(?:\s|")/.test(this._innerHTML) ? {} : null;
+      return (
+        this.scrollRegions.get(selector) ||
+        (/class="crt-game(?:\s|")/.test(this._innerHTML) ? {} : null)
+      );
+    if (selector === ".crt-game-main" || selector === ".crt-game-trace-rail")
+      return this.scrollRegions.get(selector) || null;
     if (selector === ".crt-game-context-actions")
       return this._innerHTML.includes('class="crt-game-context-actions"')
         ? {}
@@ -219,6 +225,12 @@ test("the active cabinet host exposes visitor impressions through the physical b
     ids.map((id) => [id, new FakeElement(id)]),
   );
   const bank = elements["game-action-buttons"];
+  const screenElement = elements["screen-content"];
+  screenElement.scrollRegions = new Map([
+    [".crt-game", { scrollTop: 18, scrollLeft: 0 }],
+    [".crt-game-main", { scrollTop: 74, scrollLeft: 0 }],
+    [".crt-game-trace-rail", { scrollTop: 0, scrollLeft: 32 }],
+  ]);
   bank.captions = new Map();
   bank.descriptions = new Map();
   bank.buttons = Array.from({ length: 8 }, (_, index) => {
@@ -407,6 +419,14 @@ test("the active cabinet host exposes visitor impressions through the physical b
       });
     };
     assertStableBank();
+
+    // A same-scene LISTEN update must preserve the current vertical and horizontal reading positions.
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[2] }),
+    });
+    assert.equal(screenElement.scrollRegions.get(".crt-game").scrollTop, 18);
+    assert.equal(screenElement.scrollRegions.get(".crt-game-main").scrollTop, 74);
+    assert.equal(screenElement.scrollRegions.get(".crt-game-trace-rail").scrollLeft, 32);
 
     // COMPARE enters Memory Weave from the Forecourt; RETURN restores the parent scene.
     assert.equal(bank.buttons[3].disabled, false);
