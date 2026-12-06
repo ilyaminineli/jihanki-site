@@ -4,7 +4,7 @@
 **Study ID:** JH-UX-001  
 **Milestone:** M11 — Experience rebaseline and runtime truth  
 **Focus:** First-time understanding of the eight round game-action controls  
-**Runtime under evaluation:** Existing JIHANKI cabinet in \`index.html\`; candidate navigation implementation in PR #23  
+**Runtime under evaluation:** Existing JIHANKI cabinet in `index.html`; candidate navigation implementation in PR #23  
 **Protocol owner:** Integration Coordinator, with Game Designer and QA support
 
 This study evaluates the current stable eight-verb action bank as an interaction candidate. It does not approve the mapping, establish novice comprehension, or authorise a visual redesign. Findings must come from unfamiliar participants using the exact recorded build.
@@ -99,7 +99,7 @@ Participants should:
 - be able to use the device/input method being tested, with any requested accommodation provided;
 - represent a practical range of everyday touch, mouse and keyboard familiarity.
 
-Do not recruit by age, gender or other demographic categories unless a specific accessibility research requirement is approved separately. Do not collect names, account details, diagnoses or unrelated personal information. Use anonymous session labels such as \`JH-UX-P01\`.
+Do not recruit by age, gender or other demographic categories unless a specific accessibility research requirement is approved separately. Do not collect names, account details, diagnoses or unrelated personal information. Use anonymous session labels such as `JH-UX-P01`.
 
 Ask only:
 - “Have you used JIHANKI before?”
@@ -119,7 +119,7 @@ Use one of these modes per session and label results accordingly.
 |---|---|---|
 | **In-person, actual cabinet hardware** | Button placement, reach, tactile distinction, force/travel, visual legibility, CRT-to-control attention shifts and task performance | General population acceptance from a small sample |
 | **In-person, on-screen round-button overlays** | Touch-target visibility, reach, hit-area comfort and on-device interaction | Mechanical switch feel or physical button travel if no hardware exists |
-| **Remote live \`index.html\`** | Real UI behaviour, navigation, action prediction, keyboard/mouse/touch where available | Tactile response or physical reach |
+| **Remote live `index.html`** | Real UI behaviour, navigation, action prediction, keyboard/mouse/touch where available | Tactile response or physical reach |
 | **Remote first-click / static prototype** | First click, visual discovery, perceived grouping and label interpretation | Runtime result, state feedback, actual navigation, focus, screen-reader support, touch ergonomics or tactile response |
 
 Do not call touchscreen overlays “physical hardware”. If the actual buttons have not been fabricated, record tactile mechanics as **not tested**. Remote first-click results must be reported separately from live-task results.
@@ -134,7 +134,7 @@ Plan approximately **35–45 minutes**. This is a preparation target, not a time
 
 ### Phase A — Uncoached first encounter (8–12 minutes)
 
-Start from ordinary JIHANKI home in \`index.html\`. Read the introduction from the existing [M11 Uncoached Visitor Evaluation](2026-12-05-JIHANKI-M11-UNCOACHED-VISITOR-EVALUATION.md):
+Start from ordinary JIHANKI home in `index.html`. Read the introduction from the existing [M11 Uncoached Visitor Evaluation](2026-12-05-JIHANKI-M11-UNCOACHED-VISITOR-EVALUATION.md):
 
 > Please spend some time with this cabinet as you normally would. Explore whatever catches your attention. Say what you’re noticing and what you expect to happen when you interact. There is no goal to complete, and you may stop whenever you like.
 

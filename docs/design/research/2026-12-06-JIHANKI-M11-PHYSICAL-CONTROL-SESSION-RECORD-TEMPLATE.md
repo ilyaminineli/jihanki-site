@@ -36,7 +36,7 @@ Use anonymous participant IDs only. Do not record names, account identifiers, di
 - [ ] Participant was told that the interface is being evaluated, not them.
 - [ ] Participant knows they may stop, pause or skip a task.
 - [ ] Recording was made only with explicit consent.
-- [ ] Original \`index.html\` cabinet was used; no separate game shell or harness.
+- [ ] Original `index.html` cabinet was used; no separate game shell or harness.
 - [ ] Exact branch and commit SHA were recorded.
 - [ ] Only the game-specific save was reset; archive Collection, receipts, credits, preferences and unrelated site data were preserved.
 - [ ] No solved puzzle or pre-confirmed Memory Weave connection was seeded.

@@ -8,7 +8,7 @@
 
 Evaluate the candidate eight-verb map with unfamiliar visitors before making additional interface changes. The study is an extension of the active M11 experience rebaseline, not a new product feature or a reason to expand the game.
 
-The candidate fixed vocabulary is INSPECT, FOLLOW, LISTEN, COMPARE, LOCATE, PRESERVE, CONTEXT and RETURN. The tested surface is the original JIHANKI cabinet in \`index.html\`. The eight tall archive selectors and machine-owned COIN, HOME and MEMORY / PICK UP remain separate.
+The candidate fixed vocabulary is INSPECT, FOLLOW, LISTEN, COMPARE, LOCATE, PRESERVE, CONTEXT and RETURN. The tested surface is the original JIHANKI cabinet in `index.html`. The eight tall archive selectors and machine-owned COIN, HOME and MEMORY / PICK UP remain separate.
 
 ## Why this is a separate study module
 
@@ -23,7 +23,7 @@ The existing M11 Uncoached Visitor Evaluation measures the whole cabinet and beg
 
 - Recruit 6–8 unfamiliar participants for the focused control round.
 - Use one anonymous record per session.
-- Keep a live \`index.html\` session as the primary method.
+- Keep a live `index.html` session as the primary method.
 - An in-person physical-hardware session is preferred for reach and tactile evaluation where real hardware exists.
 - A touchscreen overlay may assess target size and tap comfort, but not switch force/travel.
 - Remote first-click is a limited supplement for visual discovery and prediction, not equivalent to full interaction testing.
@@ -83,4 +83,4 @@ Keyboard, touch, screen-reader, muted-audio and reduced-motion checks are record
 
 ## Deliverables
 
-The moderator protocol, anonymous session-record template, updated QA guide, feature registry and M11 milestone record are maintained in the paths linked from \`docs/README.md\`. After real sessions, add a dated anonymised synthesis and a retest decision; do not overwrite raw session records.
+The moderator protocol, anonymous session-record template, updated QA guide, feature registry and M11 milestone record are maintained in the paths linked from `docs/README.md`. After real sessions, add a dated anonymised synthesis and a retest decision; do not overwrite raw session records.
