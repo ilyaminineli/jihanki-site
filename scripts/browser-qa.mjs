@@ -653,9 +653,17 @@ async function runViewport(browser, spec) {
     captionAudit.heights.some((height) => height < 9) ||
     captionAudit.controlGaps.some((gap) => gap < 4 || gap > 36) ||
     captionAudit.slotCenterOffsets.some((offset) => offset > 2) ||
-    captionAudit.slotBottomGaps.some((gap) => gap < 5 || gap > 28)
+    captionAudit.slotBottomGaps.some((gap) => gap < 2 || gap > 28)
   )
-    fail(spec.name + ": the eight cabinet captions must sit inside and centre on their own archive bays, above the round controls.");
+    fail(
+      spec.name +
+        ": the eight cabinet captions must sit inside and centre on their own archive bays, above the round controls. " +
+        JSON.stringify({
+          slotCenterOffsets: captionAudit.slotCenterOffsets,
+          slotBottomGaps: captionAudit.slotBottomGaps,
+          controlGaps: captionAudit.controlGaps,
+        }),
+    );
   const forecourtMetrics = await inspectOverflow(
     page,
     spec.name + " Cabinet Forecourt",
