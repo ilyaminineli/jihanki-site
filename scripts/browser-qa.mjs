@@ -1040,7 +1040,8 @@ async function runViewport(browser, spec) {
       const statusInsideReader = contains(readerRect, statusBand);
       const tickerInsideA4 = contains(statusBand, notice);
       const readerKeepsA4OutsideScroll = Boolean(
-        main && statusBand && main.bottom <= statusBand.top + 1
+        main && statusBand &&
+        main.top + main.height <= statusBand.top + 1
       );
       const credit = read("#screen .credit-display");
       const headerText = read("#screen-content .crt-game-header > span:first-child");
