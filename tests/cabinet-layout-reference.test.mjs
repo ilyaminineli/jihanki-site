@@ -117,6 +117,7 @@ test("round physical buttons remain a separate game-only action bank", async () 
   const bankEnd = html.indexOf("</div>", bankStart);
   const bank = html.slice(bankStart, bankEnd);
   assert.equal((html.match(/id="game-action-[1-8]"/g) || []).length, 8);
+  assert.equal((html.match(/class="game-action-caption"/g) || []).length, 8);
   assert.match(bank, /aria-hidden="true"/);
   assert.match(bank, /hidden/);
   assert.equal((html.match(/class="product"/g) || []).length, 8);
