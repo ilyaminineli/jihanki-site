@@ -285,7 +285,8 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.match(css, /\.game-action-verb\s*\{\s*display:\s*none/s);
   assert.match(css, /\.game-action-caption/);
   assert.ok(host.includes('[visibleLabel, accessibleDescription].filter(Boolean).join(". ")'));
-  assert.match(host, /querySelectorAll\("\\.product-game-evidence, \\.product-game-progress"\)[\\s\\S]*?node\\.remove\\(\\)/);
+  assert.ok(host.includes('querySelectorAll(".product-game-evidence, .product-game-progress")'));
+  assert.ok(host.includes(".forEach((node) => node.remove());"));
   assert.ok(host.includes('button.classList.toggle("is-game-source", hasSources);'));
   assert.ok(host.includes('button.classList.toggle("is-game-selected"'));
   assert.doesNotMatch(host, /const evidenceText = hasSources|const progressText = hasSources/);
