@@ -35,33 +35,31 @@
         },
         {
           "type": "paragraph",
-          "text": "The archive identifies this gathering as the 2026 Mt. Fuji Lantern Floating event at Oishi Park on Lake Kawaguchi. Lanterns carrying family messages were prepared at the shore and released onto the water. The photographs in this record document the family lantern and the later scene at the lake."
+          "text": "The archive identifies this gathering as the 2026 Mt. Fuji Lantern Floating event at Oishi Park on Lake Kawaguchi. Lanterns carrying family messages were prepared at the shore and released onto the water. These photographs document the family lantern and the later scene at the lake."
         },
         {
-          "type": "gallery",
-          "layout": "strip",
-          "items": [
-            {
-              "src": "media/photo/photos_from_japan/August/16/16.8.26.15.55.jpg",
-              "alt": "A lantern with a handwritten family message before release",
-              "caption": "A lantern held before release · photo-28"
-            },
-            {
-              "src": "media/photo/photos_from_japan/August/16/16.8.26.15.55-2.jpg",
-              "alt": "Close view of the handwritten lantern message",
-              "caption": "A written lantern message · photo-27"
-            },
-            {
-              "src": "media/photo/photos_from_japan/August/16/16.8.26.16.03.jpg",
-              "alt": "Lantern at the Lake Kawaguchi lantern-floating event",
-              "caption": "Mt. Fuji Lantern Floating · photo-26"
-            },
-            {
-              "src": "media/photo/photos_from_japan/August/16/16.8.26.16.05.jpg",
-              "alt": "Lanterns gathered at the lakeshore before release",
-              "caption": "Lanterns at the water's edge · photo-25"
-            }
-          ]
+          "type": "image",
+          "src": "media/photo/photos_from_japan/August/16/16.8.26.15.55.jpg",
+          "alt": "A lantern with a handwritten family message before release",
+          "caption": "A lantern held before release · photo-28"
+        },
+        {
+          "type": "image",
+          "src": "media/photo/photos_from_japan/August/16/16.8.26.15.55-2.jpg",
+          "alt": "Close view of the handwritten lantern message",
+          "caption": "A written lantern message · photo-27"
+        },
+        {
+          "type": "image",
+          "src": "media/photo/photos_from_japan/August/16/16.8.26.16.03.jpg",
+          "alt": "Lantern at the Lake Kawaguchi lantern-floating event",
+          "caption": "Mt. Fuji Lantern Floating · photo-26"
+        },
+        {
+          "type": "image",
+          "src": "media/photo/photos_from_japan/August/16/16.8.26.16.05.jpg",
+          "alt": "Lanterns gathered at the lakeshore before release",
+          "caption": "Lanterns at the water's edge · photo-25"
         },
         {
           "type": "paragraph",

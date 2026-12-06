@@ -257,7 +257,8 @@
       "documentType": "event-memory",
       "status": "source-derived",
       "visibility": "public",
-      "path": "events/2026/08/16-event-2026-08-16-mt-fuji-lantern-floating/document.json"
+      "path": "events/2026/08/16-event-2026-08-16-mt-fuji-lantern-floating/document.json",
+      "editorialPath": "editorial/documents/event-2026-08-16-mt-fuji-lantern-floating/editorial.json"
     },
     {
       "id": "daily-2026-08-18",
