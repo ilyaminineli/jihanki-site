@@ -17,8 +17,21 @@ class FakeElement {
     this._innerHTML = "";
     this.label = new FakeElementLabel();
     this.icon = new FakeElementLabel();
-    this.classList = { contains: () => false };
+    this._classes = new Set();
+    this.classList = {
+      contains: (name) => this._classes.has(name),
+      add: (name) => this._classes.add(name),
+      remove: (name) => this._classes.delete(name),
+      toggle: (name, force) => {
+        const next = force === undefined ? !this._classes.has(name) : Boolean(force);
+        if (next) this._classes.add(name);
+        else this._classes.delete(name);
+        return next;
+      },
+    };
     this.scrollRegions = new Map();
+    this.productLabel = null;
+    this.productGameActionLabel = null;
   }
   set innerHTML(value) {
     this._innerHTML = String(value);
@@ -66,6 +79,8 @@ class FakeElement {
     delete this.attributes[name];
   }
   querySelector(selector) {
+    if (selector === ".product-label") return this.productLabel;
+    if (selector === ".product-game-action-label") return this.productGameActionLabel;
     if (selector === ".crt-game")
       return (
         this.scrollRegions.get(selector) ||
@@ -92,6 +107,7 @@ class FakeElement {
   }
   querySelectorAll(selector) {
     if (selector === "[data-game-control]") return this.buttons || [];
+    if (selector === ".product-game-evidence, .product-game-progress") return [];
     return [];
   }
   append() {}
@@ -117,6 +133,11 @@ class FakeDocument {
   }
   getElementById(id) {
     return this.elements[id] || null;
+  }
+  querySelectorAll(selector) {
+    if (selector === "#products .product[data-category]")
+      return this.elements.products?.buttons || [];
+    return [];
   }
   addEventListener(type, callback) {
     const list = this.listeners.get(type) || [];
@@ -219,12 +240,35 @@ test("the active cabinet host exposes visitor impressions through the physical b
     "machine-announcer",
     "home-button",
     "memory-button",
+    "products",
     "game-action-buttons",
   ];
   const elements = Object.fromEntries(
     ids.map((id) => [id, new FakeElement(id)]),
   );
   const bank = elements["game-action-buttons"];
+  const products = elements["products"];
+  const productDefinitions = [
+    ["video", "VIDEO", "VIDEO — Browse video archive"],
+    ["photo", "PHOTO", "PHOTO — Browse photo archive"],
+    ["utau", "UTAU", "UTAU — Browse UTAU archive"],
+    ["text", "DOCS", "DOCS — Browse documents archive"],
+    ["music", "MUSIC", "MUSIC — Browse music archive"],
+    ["sound", "SOUND", "SOUND — Browse sound archive"],
+    ["text-index", "NOTES", "NOTES — Browse notes archive"],
+    ["performance", "PERF", "PERF — Browse performance archive"],
+  ];
+  products.buttons = productDefinitions.map(([category, label, accessible], index) => {
+    const slot = new FakeElement("slot-" + (index + 1));
+    slot.dataset.category = category;
+    slot.productLabel = new FakeElementLabel("product-label-" + (index + 1));
+    slot.productLabel.textContent = label;
+    slot.productGameActionLabel = new FakeElementLabel("product-game-action-" + (index + 1));
+    slot.productGameActionLabel.hidden = true;
+    slot.setAttribute("aria-label", accessible);
+    slot.title = accessible;
+    return slot;
+  });
   const screenElement = elements["screen-content"];
   screenElement.scrollRegions = new Map([
     [".crt-game", { scrollTop: 18, scrollLeft: 0 }],
@@ -243,6 +287,10 @@ test("the active cabinet host exposes visitor impressions through the physical b
   });
   const document = new FakeDocument(elements);
   let currentView = "archive";
+  elements["artifact-close"].click = () => {
+    elements["artifact"].classList.remove("open");
+    return { defaultPrevented: false };
+  };
   let maintenanceActive = false;
   let pendingTransaction = false;
   let exitCalls = 0;
@@ -264,6 +312,23 @@ test("the active cabinet host exposes visitor impressions through the physical b
       currentView = "home";
       elements["screen-content"].innerHTML =
         '<div class="boot home-boot">JIHANKI HOME</div>';
+      return { accepted: true };
+    },
+    openItem(record) {
+      currentView = "archive";
+      elements["artifact"].classList.add("open");
+      elements["artifact-content"].innerHTML =
+        '<article class="archive-record-reader"><h1>' +
+        String(record.title || record.id) +
+        '</h1><p>CANONICAL ARCHIVE RECORD CONTENT.</p></article>';
+      for (const callback of window.listeners.get("jihanki:event") || []) {
+        callback({
+          detail: {
+            type: "memory-opened",
+            detail: { itemId: String(record.id) },
+          },
+        });
+      }
       return { accepted: true };
     },
     openGameDialog(options) {
@@ -420,13 +485,42 @@ test("the active cabinet host exposes visitor impressions through the physical b
     };
     assertStableBank();
 
-    // A same-scene LISTEN update must preserve the current vertical and horizontal reading positions.
+    // The scene-specific trace rail is now the upper field of B1–B8. Fixed round-action verbs stay on their lower plaques.
+    assert.equal(products.buttons[0].dataset.gameHotspot, "photo-two");
+    assert.equal(products.buttons[1].dataset.gameHotspot, "forecourt-hum");
+    assert.equal(products.buttons[0].productLabel.textContent, "Open the documentary photograph");
+    assert.deepEqual(
+      products.buttons.slice(0, 6).map((slot) => slot.productGameActionLabel.textContent),
+      ["INSPECT", "FOLLOW", "LISTEN", "COMPARE", "LOCATE", "PRESERVE"],
+    );
+    assert.equal(products.buttons[6].disabled, true);
+    products.dispatch("click", {
+      target: makeTarget({ ".product[data-category]": products.buttons[0] }),
+    });
+    assert.equal(elements["artifact"].classList.contains("open"), true);
+    assert.match(elements["artifact-content"].innerHTML, /A single machine under shelter/);
+    assert.deepEqual(
+      products.buttons.map((slot) => slot.productLabel.textContent),
+      Array(8).fill("RETURN TO YOUR TRACE"),
+    );
+    products.dispatch("click", {
+      target: makeTarget({ ".product[data-category]": products.buttons[3] }),
+    });
+    assert.equal(elements["artifact"].classList.contains("open"), false);
+    assert.match(screen.innerHTML, /CABINET FORECOURT/i);
+    const readTraceSave = JSON.parse(storage.getItem("jihanki.game-engine.save.v1"));
+    assert.ok(
+      readTraceSave.state.viewedArchiveRecordIds.includes("photo-02"),
+      "returning from the archive reader must preserve the viewed source record",
+    );
+    assert.equal(products.buttons[0].dataset.gameHotspot, "photo-two");
+
+    // A same-scene LISTEN update must preserve the current vertical CRT reading position.
     bank.dispatch("click", {
       target: makeTarget({ "[data-game-control]": bank.buttons[2] }),
     });
     assert.equal(screenElement.scrollRegions.get(".crt-game").scrollTop, 18);
     assert.equal(screenElement.scrollRegions.get(".crt-game-main").scrollTop, 74);
-    assert.equal(screenElement.scrollRegions.get(".crt-game-trace-rail").scrollLeft, 32);
 
     // COMPARE enters Memory Weave from the Forecourt; RETURN restores the parent scene.
     assert.equal(bank.buttons[3].disabled, false);
@@ -732,43 +826,20 @@ test("the production game engine rechecks the live relay state before comparison
 });
 
 
-test("the CRT uses a focused action hierarchy and keeps authored hotspot handlers", async () => {
+test("the CRT is a trace reader and leaves scene-specific actions on the physical cabinet", async () => {
   const host = await readFile(
     new URL("../js/game/cabinet-host.mjs", import.meta.url),
     "utf8",
   );
-  assert.match(host, /crt-game-next-action/);
   assert.match(host, /crt-game-orientation-visible/);
-  assert.match(host, /data-game-hotspot/);
-  assert.match(host, /actionPriority/);
   assert.match(host, /A2 \/ Selected memory preview/);
-  assert.match(host, /A3 \/ Choose, confirm, or back/);
   assert.match(host, /A4 \/ Captions, errors, and feedback/);
-  assert.match(host, /NEXT/);
+  assert.match(host, /resolveCabinetTraceActions/);
   assert.match(host, /function exitGameModeFromHost/);
   assert.match(host, /homeButton\.addEventListener/);
-  assert.doesNotMatch(host, /crt-game-exit-hint/);
-  assert.doesNotMatch(host, /1–5 \/ OPEN · 6–7 \/ CONNECT · 8 \/ RETURN/);
-  assert.ok(host.includes('"connect-tunnel-views"'));
-  assert.ok(host.includes('"connect-field-work"'));
-  assert.ok(host.includes('"thread-photo-portal"'));
-  assert.match(host, /crt-game-next-trigger/);
-  assert.match(host, /openArchiveEndpoint/);
-  assert.ok(host.includes('"three-cut-marks"'));
+  assert.doesNotMatch(host, /crt-game-trace-rail|crt-game-next-action|crt-game-actions-zone/);
+  assert.doesNotMatch(host, /openArchiveEndpoint|crt-game-next-trigger/);
 });
-
-test("the CRT action layout provides a full-width primary action and readable supporting rows", async () => {
-  const css = await readFile(
-    new URL("../css/crt-game.css", import.meta.url),
-    "utf8",
-  );
-  assert.match(css, /\.crt-game-hotspot\.is-primary/);
-  assert.match(css, /\.crt-game-next-action/);
-  assert.match(css, /grid-column: 1 \/ -1/);
-  assert.match(css, /@media \(max-width: 560px\)/);
-});
-
-
 
 test("game action verbs are separate captions, leaving the round buttons icon-only", async () => {
   const [html, host, styles] = await Promise.all([
@@ -782,19 +853,21 @@ test("game action verbs are separate captions, leaving the round buttons icon-on
   assert.match(styles, /\.game-action-caption/);
 });
 
-test("scene hotspots are a horizontal scroll-snap rail with accessible targets", async () => {
-  const [host, styles] = await Promise.all([
+test("scene trace actions are mapped to the eight cabinet bays, not duplicated in the CRT", async () => {
+  const [host, html, css] = await Promise.all([
     readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8"),
-    readFile(new URL("../css/crt-game.css", import.meta.url), "utf8"),
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+    readFile(new URL("../css/machine-shell.css", import.meta.url), "utf8"),
   ]);
-  assert.match(host, /class="crt-game-trace-rail"/);
-  assert.match(host, /crt-game-trace-rail \.crt-game-hotspot\[data-game-hotspot\]/);
-  assert.match(styles, /\.crt-game-trace-rail\s*\{[\s\S]*overflow-x:\s*auto/);
-  assert.match(styles, /scroll-snap-type:\s*x proximity/);
-  assert.match(styles, /#screen-content \.crt-game-scene \.crt-game-trace-rail \.crt-game-hotspot\s*\{[^}]*min-height:\s*18\.5px/);
-  assert.match(host, /aria-label="Other scene trace actions"/);
-  assert.match(host, /class="crt-game-actions-zone"/);
-  assert.match(host, /aria-label="A3 \/ Choose, confirm, or back"/);
+  assert.match(host, /resolveCabinetTraceActions/);
+  assert.match(host, /products\.addEventListener/);
+  assert.match(host, /performHotspot\(spotId\)/);
+  assert.match(host, /RETURN TO YOUR TRACE/);
+  assert.doesNotMatch(host, /class="crt-game-trace-rail"|crt-game-next-action|crt-game-actions-zone/);
+  assert.equal((html.match(/class="product-game-action-label"/g) || []).length, 8);
+  assert.match(css, /#products\[data-game-mode="true"\]/);
+  assert.match(css, /\.product-game-action-label/);
+  assert.equal((html.match(/data-game-control="button_\d"/g) || []).length, 8);
 });
 
 test("CRT status keeps one live message and omits duplicate physical control labels", async () => {
@@ -808,16 +881,20 @@ test("CRT status keeps one live message and omits duplicate physical control lab
   assert.match(styles, /#screen-content \.crt-game-status\s*\{[^}]*display:\s*block/);
 });
 
-test("the Memory Weave next source resolves to an authored endpoint and waits for all evidence before connecting", async () => {
+test("Memory Weave exposes all documentary and relationship entries in its eight trace slots", async () => {
   const host = await readFile(
     new URL("../js/game/cabinet-host.mjs", import.meta.url),
+    "utf8",
+  );
+  const actionMap = await readFile(
+    new URL("../js/game/action-map.mjs", import.meta.url),
     "utf8",
   );
   const world = JSON.parse(
     await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
   );
-  const ids = new Set(world.scenes.find((scene) => scene.id === "memory-weave").spots.map((spot) => spot.id));
-  for (const id of [
+  const ids = world.scenes.find((scene) => scene.id === "memory-weave").spots.map((spot) => spot.id);
+  assert.deepEqual(ids, [
     "thread-photo-portal",
     "thread-photo-interior",
     "thread-diary",
@@ -825,15 +902,14 @@ test("the Memory Weave next source resolves to an authored endpoint and waits fo
     "thread-work",
     "connect-tunnel-views",
     "connect-field-work",
-  ]) assert.ok(ids.has(id), "next action must point to an authored Memory Weave hotspot: " + id);
-  assert.match(host, /const openArchiveEndpoint = weave/);
-  assert.match(host, /data-game-hotspot=/);
-  assert.match(host, /OPEN THE REMAINING SOURCE RECORD/);
-  assert.match(host, /ALL REQUIRED SOURCES HAVE BEEN READ/);
-  assert.match(host, /tunnel: "thread-work"/);
-  assert.match(host, /thread-photo-portal[\s\S]*thread-photo-interior[\s\S]*thread-diary[\s\S]*thread-bell[\s\S]*thread-work[\s\S]*connect-tunnel-views/);
+    "return-from-memory-weave",
+  ]);
+  assert.match(actionMap, /SCENE_TRACE_ACTION_PRIORITY/);
+  assert.match(host, /resolveCabinetTraceActions/);
+  assert.match(host, /data-game-hotspot/);
+  assert.match(host, /performHotspot\(spotId\)/);
+  assert.doesNotMatch(host, /openArchiveEndpoint/);
 });
-
 
 test("Context utility cards stay in document flow above the scene-specific machine tools", async () => {
   const host = await readFile(
