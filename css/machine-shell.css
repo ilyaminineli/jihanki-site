@@ -480,19 +480,26 @@ button {
 #products[data-game-mode="true"] .product .product-label {
   left: 50%;
   top: 42%;
-  width: calc(100% - 36px);
-  max-width: calc(100% - 36px);
-  white-space: normal;
+  width: calc(100% - 12px);
+  max-width: calc(100% - 12px);
+  white-space: nowrap;
   text-align: center;
-  font-size: 16px;
-  line-height: 1.25;
-  letter-spacing: 0.02em;
-  overflow-wrap: anywhere;
-  word-break: normal;
+  font-family: var(--jhk-font-terminal);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  overflow: visible;
 }
 #products[data-game-mode="true"] .product.is-game-trace-return .product-label {
   top: 50%;
-  font-size: 17px;
+  width: calc(100% - 14px);
+  max-width: calc(100% - 14px);
+  font-size: 18px;
+  line-height: 1.1;
+  white-space: normal;
+  text-wrap: balance;
 }
 #products[data-game-active="true"] .product.is-game-trace-empty {
   opacity: 0.38;
@@ -509,10 +516,11 @@ button {
 }
 @media (max-width: 560px) {
   #products[data-game-mode="true"] .product .product-label {
-    font-size: 14px;
-    line-height: 1.2;
+    font-size: 19px;
+    line-height: 1.05;
+    letter-spacing: 0.005em;
   }
   #products[data-game-mode="true"] .product.is-game-trace-return .product-label {
-    font-size: 14px;
+    font-size: 16px;
   }
 }
