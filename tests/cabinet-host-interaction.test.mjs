@@ -746,7 +746,7 @@ test("CRT status absorbs the former control hint into one compact footer", async
     readFile(new URL("../css/crt-game.css", import.meta.url), "utf8"),
   ]);
   assert.match(host, /aria-label="Game status and navigation"/);
-  assert.match(styles, /HOME: EXIT/);
+  assert.match(host, /HOME \/ EXIT/);
   assert.match(styles, /\.crt-game-controls-hint\s*\{\s*display:\s*none/s);
 });
 
