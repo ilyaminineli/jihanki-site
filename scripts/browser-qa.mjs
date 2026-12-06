@@ -870,7 +870,7 @@ async function runViewport(browser, spec) {
     "#screen-content .crt-game-slot-evidence__sources li",
   );
   if (
-    new RegExp("\\d+\\s*/\\s*\\d+").test(initialSlotEvidence)
+    !/TRACE SOURCES/i.test(initialSlotEvidence) ||
     (await initialSourceRows.count()) !== 3 ||
     (await page.locator("#screen-content .crt-game-slot-evidence__sources li.is-unread").count()) !== 3 ||
     new RegExp("\\d+\\s*/\\s*\\d+").test(initialSlotEvidence)
