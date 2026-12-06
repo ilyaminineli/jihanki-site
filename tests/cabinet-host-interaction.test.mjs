@@ -425,8 +425,14 @@ test("the active cabinet host exposes visitor impressions through the physical b
     // MEMORY / PICK UP remains the machine's physical object-transfer path.
     const pickup = elements["memory-button"].click();
     assert.equal(pickup.defaultPrevented, true);
-    assert.match(screen.innerHTML, /POCKET/i);
-    assert.match(screen.innerHTML, /crt-game-pocket-item/);
+    assert.match(screen.innerHTML, /CABINET FORECOURT/i);
+    const pickupSave = JSON.parse(
+      storage.getItem("jihanki.game-engine.save.v1"),
+    );
+    assert.ok(
+      pickupSave.state.inventory.some((item) => item.id === "obj-carbon-slip"),
+      "the physical MEMORY control must transfer the Carbon Slip into game inventory",
+    );
     assert.deepEqual(audio.sequences, [["takeOff", "pickupClose"]]);
 
     // FOLLOW enters Return Channel from the Forecourt without changing its position or label.
