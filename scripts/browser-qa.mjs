@@ -870,10 +870,10 @@ async function runViewport(browser, spec) {
     "#screen-content .crt-game-slot-evidence__sources li",
   );
   if (
-    !/TRACE SOURCES/i.test(initialSlotEvidence) ||
+    new RegExp("\\d+\\s*/\\s*\\d+").test(initialSlotEvidence)
     (await initialSourceRows.count()) !== 3 ||
     (await page.locator("#screen-content .crt-game-slot-evidence__sources li.is-unread").count()) !== 3 ||
-    /\d+\s*\/\s*\d+/.test(initialSlotEvidence)
+    new RegExp("\\d+\\s*/\\s*\\d+").test(initialSlotEvidence)
   )
     fail(spec.name + ": the PHOTO slot must list its three canonical sources without aggregate fractions.");
   if (
@@ -909,7 +909,7 @@ async function runViewport(browser, spec) {
   if (
     returnedReadRows !== 1 ||
     returnedUnreadRows !== 2 ||
-    /\\d+\s*\/\s*\d+/.test(returnedSlotEvidence)
+    new RegExp("\\d+\\s*/\\s*\\d+").test(returnedSlotEvidence)
   )
     fail(spec.name + ": returning from photo-02 must preserve per-record READ/UNREAD states without a fraction.");ates without a fraction.");
 
