@@ -1,0 +1,409 @@
+{
+  "id": "daily-2026-07-22",
+  "title": "Entering the Territory — 22 July 2026",
+  "documentType": "travel-diary",
+  "date": "2026-07-22",
+  "status": "source-derived",
+  "languages": ["en"],
+  "projectId": "japan-expedition",
+  "recordIds": ["daily-2026-07-22"],
+  "tags": ["Japan", "Saiko", "SAIKONEON", "jihanki", "Aokigahara"],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Entering the Territory — 22 July 2026",
+      "blocks": [
+        {
+          "type": "metadata",
+          "items": [
+            {
+              "label": "DATE",
+              "value": "22 JULY 2026"
+            },
+            {
+              "label": "BASE",
+              "value": "SAIKONEON / LAKE SAIKO"
+            },
+            {
+              "label": "REGION",
+              "value": "YAMANASHI, JAPAN"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Phase:** IV — Entering the Territory; V — Orientation; VI — First Signs"
+        }
+      ]
+    },
+    {
+      "id": "01-30-arrival-near-lake-saiko",
+      "title": "01:30 — Arrival near Lake Saiko",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Meeting with the mysterious Koba-san, who picked us up by car and drove us to the apartments in Saikoneon."
+        },
+        {
+          "type": "paragraph",
+          "text": "First visit to conbini 7/11: semi-automatic cash desk, tasty noodles, zundamon and Kagome Kagome juice."
+        },
+        {
+          "type": "paragraph",
+          "text": "We put together CDs, cassettes and microcassettes and photographed the materials."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Our first evening at Saikoneon"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Guide.",
+            "Gatekeeper.",
+            "The first local figure.",
+            "Smart cash machine.",
+            "Reference to previous works.",
+            "CDs, cassettes, printed materials."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02-00-first-night-walk",
+      "title": "02:00 — First Night Walk",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "memory",
+          "label": "THE NIGHT-TIME MOTIF",
+          "text": "The vending machine, the public telephone and the dark road began to feel less like separate objects and more like a small network of presences."
+        },
+        {
+          "type": "paragraph",
+          "text": "The first encounter was with a **jihanki**, a Japanese vending machine. A ghostly view near the hotel and an empty parked bus surrounded it."
+        },
+        {
+          "type": "paragraph",
+          "text": "We had to learn how the machine worked. It would not accept paper money, and it rejected some coins."
+        },
+        {
+          "type": "paragraph",
+          "text": "At night, the vending machine felt less like a shop than an illuminated object existing alone in darkness."
+        }
+      ]
+    },
+    {
+      "id": "14-00-discussion-with-koba-san",
+      "title": "14:00 — Discussion with Koba-san",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Discussion about our plans and first exploration of the surrounding area."
+        }
+      ]
+    },
+    {
+      "id": "15-00-bicycle-ride-around-kawaguchiko",
+      "title": "15:00 — Bicycle Ride Around Kawaguchiko",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We explored tunnels and discovered that every tunnel has its own name."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other events:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "First purchase of Seven Stars cigarettes as another checkpoint.",
+            "Meeting the owner of a small local shop.",
+            "The shopkeeper unexpectedly gave us a local juice that we immediately loved."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "15-45-three-jihanki",
+      "title": "15:45 — Three Jihanki",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "During the bike ride we came across three vending machines. One was working. Two sold cigarettes and alcohol. Another alcohol vending machine no longer functioned and stood nearby, partially hidden behind flower pots."
+        },
+        {
+          "type": "paragraph",
+          "text": "We wondered whether someone had tried to hide the inactive machine behind the flower pots, or whether it had simply been left there."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Working and unused machines"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Machines with different states of life.",
+            "Objects that slowly disappear from use without disappearing from the landscape."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "16-36-the-wooden-recording-room",
+      "title": "16:36 — The Wooden Recording Room",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We discovered a small detached wooden room that seemed to exist purely as an enclosed space. We immediately decided to use it as a recording location."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "The room's unknown purpose"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "It was unclear who had built it or for what purpose.",
+            "It felt like an accidental studio waiting to be used.",
+            "Architecture without an obvious function."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "18-22-supermarket-dinner",
+      "title": "18:22 — Supermarket / Dinner",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Trip to the larger supermarket with Koba-san. Dinner outdoors in nature. Purchased Orion beer, recommended by a friend back in Moscow."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Dinner with Koba-san"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": ["Establishing temporary rituals."]
+        }
+      ]
+    },
+    {
+      "id": "20-55-long-walk-around-lake-saiko",
+      "title": "20:55 — Long Walk Around Lake Saiko",
+      "blocks": [
+        {
+          "type": "gallery",
+          "layout": "feature",
+          "items": [
+            {
+              "src": "media/photo/photos_from_japan/July/22/22.7.26.17.47-3.png",
+              "alt": "Photograph from the first day around Lake Saiko",
+              "caption": "Lake Saiko / field image · 22 July"
+            },
+            {
+              "src": "media/photo/photos_from_japan/July/22/22.7.26.18.04.jpg",
+              "alt": "Welcome sign for Saiko Iyashi no Sato Nenba",
+              "caption": "Saiko Iyashi no Sato Nenba · photo-82"
+            },
+            {
+              "src": "media/photo/photos_from_japan/July/22/22.7.26.18.06.png",
+              "alt": "Dated photograph from the Lake Saiko area",
+              "caption": "Evening field record · 22 July"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Eerie empty roads and more jihankis. They were not all the same: different models, colours, sounds, goods and accepted money."
+        },
+        {
+          "type": "paragraph",
+          "text": "During the walk we fully realised how close we were living to Aokigahara Forest."
+        },
+        {
+          "type": "paragraph",
+          "text": "Inside the forest we discovered an old public telephone booth."
+        },
+        {
+          "type": "paragraph",
+          "text": "We first saw Shiki, the local deer, that night. We would see Shiki almost every night afterwards."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "The telephone booth in the forest"
+        },
+        {
+          "type": "paragraph",
+          "text": "The old public telephone booth stood alone among the trees."
+        }
+      ]
+    },
+    {
+      "id": "23-00-jihanki-in-the-darkness",
+      "title": "23:00 — Jihanki in the Darkness",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Later that night we came across more vending machines standing alone in total darkness. Their glow transformed the surrounding landscape completely."
+        },
+        {
+          "type": "paragraph",
+          "text": "That night, we began talking about the vending machines as characters in the project."
+        },
+        {
+          "type": "paragraph",
+          "text": "Julia remembered an old poem, **“Hibangana”**, about the red spider lily, and decided to find the original text and create a song based on it. White lilies were also growing freely along the roads, giving the night air a strong fragrance."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Vending machines and lilies after dark"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Vending machines as contemporary yōkai.",
+            "Islands of light.",
+            "Autonomous presences in the night landscape.",
+            "Flowers, especially lilies."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "00-39-first-communal-washing-room-encounter",
+      "title": "00:39 — First Communal Washing Room Encounter",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Encounter with an enormous spider and cricket."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Spider and cricket in the washing room"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Insects as night guardians.",
+            "Telephone booth with strange sounds as a portal."
+          ]
+        },
+        {
+          "type": "divider"
+        },
+        {
+          "type": "paragraph",
+          "text": "We started treating vending machines, phone booths and other everyday objects as characters in the project."
+        }
+      ]
+    },
+    {
+      "id": "later-development-gonshan-higanbana-6-8-august",
+      "title": "GONSHAN / Higanbana — development, 6–8 August",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On 6 August, Julia returned to the red spider lily poem and shared its Japanese text with a Russian reading. She then sent visual references for the flower. On 7–8 August, messages record the exchange of vocal takes, caption/subtitle material and UST project files."
+        },
+        {
+          "type": "paragraph",
+          "text": "These messages document work on **GONSHAN — 彼岸花 / Higanbana** during the residency. They show that vocal and visual production was underway, but do not establish a completion or release date."
+        }
+      ]
+    },
+    {
+      "id": "expedition-overview",
+      "title": "Expedition note — 22 July 2026",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Date:** 2026-07-22  \n**Location:** Kawaguchiko / Saiko  \n**Type:** Expedition note  \n**Tags:** tunnels, jihanki, telephone booth, deer, infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "expedition-14-00-orientation",
+      "title": "Expedition note — 14:00 — Orientation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Discussion with Koba-san about our plans."
+        }
+      ]
+    },
+    {
+      "id": "expedition-15-00-bicycle-ride",
+      "title": "Expedition note — 15:00 — Bicycle ride",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Exploration of tunnels and the discovery that every tunnel has its own name."
+        },
+        {
+          "type": "paragraph",
+          "text": "We also encountered several vending machines."
+        }
+      ]
+    },
+    {
+      "id": "expedition-20-55-lake-saiko",
+      "title": "Expedition note — 20:55 — Lake Saiko",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A long walk around the entire Lake Saiko."
+        },
+        {
+          "type": "paragraph",
+          "text": "Eerie empty roads."
+        },
+        {
+          "type": "paragraph",
+          "text": "More jihankis appeared on the way. They were not the same: different models, colours, sounds, goods and accepted money."
+        },
+        {
+          "type": "paragraph",
+          "text": "Inside the forest we discovered an old public telephone booth."
+        }
+      ]
+    },
+    {
+      "id": "expedition-possible-themes",
+      "title": "Expedition note — Places and objects from 22 July",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Vending machines around Saikoneon and Lake Saiko",
+            "The public telephone booth in Aokigahara",
+            "Tunnels on the bicycle route",
+            "The detached wooden room used for recording"
+          ]
+        }
+      ]
+    }
+  ],
+  "presentation": {
+    "style": "field-journal",
+    "eyebrow": "FIELD JOURNAL / 22 JULY 2026",
+    "subtitle": "Arrival, the first night walk and a full day around Lake Saiko."
+  }
+}

@@ -117,6 +117,7 @@ test("round physical buttons remain a separate game-only action bank", async () 
   const bankEnd = html.indexOf("</div>", bankStart);
   const bank = html.slice(bankStart, bankEnd);
   assert.equal((html.match(/id="game-action-[1-8]"/g) || []).length, 8);
+  assert.equal((html.match(/class="game-action-caption"/g) || []).length, 8);
   assert.match(bank, /aria-hidden="true"/);
   assert.match(bank, /hidden/);
   assert.equal((html.match(/class="product"/g) || []).length, 8);
@@ -147,7 +148,7 @@ test("speculative Figma controls are not inserted into the production cabinet", 
     assert.match(html, new RegExp('id="' + id + '"'));
 });
 
-test("game scene layout is semantic and fluid inside the original CRT", async () => {
+test("game scene is a readable CRT reader while trace actions live in the physical cabinet slots", async () => {
   const [host, styles] = await Promise.all([
     read("js/game/cabinet-host.mjs"),
     read("css/crt-game.css"),
@@ -155,17 +156,29 @@ test("game scene layout is semantic and fluid inside the original CRT", async ()
   for (const cls of [
     "crt-game-shell",
     "crt-game-header",
+    "crt-game-reader",
     "crt-game-main",
-    "crt-game-controls-hint",
     "crt-game-status",
   ]) {
     assert.ok(host.includes(cls), "active game host uses " + cls);
     assert.ok(styles.includes("." + cls), "game stylesheet owns " + cls);
   }
-  assert.doesNotMatch(host, /crt-game-zone-a[1-4]|crt-game-layout/);
+  assert.ok(host.includes("resolveCabinetTraceActions"));
+  assert.ok(host.includes("products.addEventListener"));
+  assert.ok(host.includes("performHotspot(spotId)"));
+  assert.ok(host.includes("RETURN TO YOUR TRACE"));
   assert.doesNotMatch(
-    styles,
-    /466px|336px|calc\(44px \/ var\(--jhk-crt-scale-y\)/,
+    host,
+    /crt-game-actions-zone|crt-game-trace-rail|crt-game-next-action/,
   );
+  assert.doesNotMatch(host, /A3 \/ Choose, confirm, or back/);
+  assert.match(host, /A2 and A3 \/ Expanded scene reader/);
+  assert.match(host, /aria-label="Machine notice ticker"/);
+  assert.doesNotMatch(host, /A4 \/ MACHINE NOTICE|crt-game-notice-label/);
   assert.match(styles, /\.crt-game-main[\s\S]*overflow-y:\s*auto/);
+  assert.match(
+    styles,
+    /\.crt-game-reader\s*\{[\s\S]*?grid-template-rows:\s*minmax\(0,\s*1fr\)\s+24px/,
+  );
+  assert.match(host, /class="crt-game-reader"/);
 });

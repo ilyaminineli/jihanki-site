@@ -9,6 +9,9 @@
       .replaceAll('"', "&quot;")
       .replaceAll("'", "&#039;");
   const documents = new Map();
+  const metadata = new Map();
+  const pending = new Map();
+  const searchIndex = new Map();
 
   function safeURL(value) {
     const raw = String(value || "").trim();
@@ -133,6 +136,139 @@
     );
   }
 
+  const NOTE_STYLES = new Set([
+    "origin",
+    "field-journal",
+    "travel-atlas",
+    "memory-record",
+    "event-record",
+    "dossier",
+    "evidence-note",
+    "broadcast-fiction",
+    "sonic-dossier",
+    "place-memory",
+    "departure-record",
+    "arrival-record",
+    "city-fieldnote",
+    "historical-fieldnote",
+    "summit-fieldnote",
+    "companion-diary",
+    "first-person-account",
+    "music-work",
+    "internal-casefile",
+    "internal-review",
+  ]);
+  const NOTE_TONES = new Set([
+    "concept",
+    "memory",
+    "quote",
+    "observation",
+    "record",
+    "caution",
+  ]);
+  function imageFigure(item, className) {
+    const src = safeURL(item.src);
+    if (src === "#") return "";
+    const caption = item.caption
+      ? '<figcaption class="markdown-image-caption">' +
+        inline(item.caption) +
+        "</figcaption>"
+      : "";
+    return (
+      '<figure class="' +
+      className +
+      '"><img class="markdown-image" src="' +
+      esc(src) +
+      '" alt="' +
+      esc(item.alt || "") +
+      '" loading="lazy" decoding="async">' +
+      caption +
+      "</figure>"
+    );
+  }
+  function renderMetadata(block) {
+    const items = Array.isArray(block.items) ? block.items : [];
+    if (!items.length) return "";
+    return (
+      '<dl class="note-meta-grid">' +
+      items
+        .filter((item) => item && item.value)
+        .map(
+          (item) =>
+            '<div class="note-meta-item"><dt>' +
+            esc(item.label || "DETAIL") +
+            "</dt><dd>" +
+            inline(item.value) +
+            "</dd></div>",
+        )
+        .join("") +
+      "</dl>"
+    );
+  }
+  function renderCallout(block) {
+    const requested = String(block.tone || "record").toLowerCase();
+    const tone = NOTE_TONES.has(requested) ? requested : "record";
+    if (!String(block.text || "").trim()) return "";
+    return (
+      '<aside class="note-callout note-callout--' +
+      tone +
+      '">' +
+      (block.label
+        ? '<span class="note-callout-label">' + esc(block.label) + "</span>"
+        : "") +
+      '<div class="note-callout-copy">' +
+      inline(block.text) +
+      "</div></aside>"
+    );
+  }
+  function renderGallery(block) {
+    const items = Array.isArray(block.items) ? block.items : [];
+    const layout = block.layout === "feature" ? "feature" : "strip";
+    const markup = items
+      .slice(0, 8)
+      .map((item) =>
+        item && typeof item === "object"
+          ? imageFigure(item, "note-gallery-figure")
+          : "",
+      )
+      .join("");
+    return markup
+      ? '<div class="note-gallery note-gallery--' +
+          layout +
+          '">' +
+          markup +
+          "</div>"
+      : "";
+  }
+  function renderDocumentHeader(document) {
+    const p = document.presentation || {};
+    const style = NOTE_STYLES.has(p.style) ? p.style : "standard";
+    const eyebrow = p.eyebrow
+      ? '<p class="note-document-eyebrow">' + esc(p.eyebrow) + "</p>"
+      : "";
+    const subtitle = p.subtitle
+      ? '<p class="note-document-subtitle">' + inline(p.subtitle) + "</p>"
+      : "";
+    const hero = p.hero
+      ? imageFigure(
+          {
+            src: p.hero,
+            alt: p.heroAlt || document.title || "",
+            caption: p.heroCaption || "",
+          },
+          "note-document-hero",
+        )
+      : "";
+    return (
+      '<header class="note-document-header note-document-header--' +
+      style +
+      '">' +
+      eyebrow +
+      subtitle +
+      hero +
+      "</header>"
+    );
+  }
   function sectionIndex(document) {
     return new Map(
       (document.sections || []).map((section) => [section.id, section]),
@@ -172,7 +308,14 @@
             block.alt,
             block.href,
             block.src,
-            ...(Array.isArray(block.items) ? block.items : []),
+            block.label,
+            ...(Array.isArray(block.items)
+              ? block.items.flatMap((item) =>
+                  item && typeof item === "object"
+                    ? [item.label, item.value, item.alt, item.caption, item.src]
+                    : [item],
+                )
+              : []),
           ]
             .filter(Boolean)
             .join(" ");
@@ -180,6 +323,14 @@
         switch (block.type) {
           case "paragraph":
             return paragraphBlock(block.text || "");
+          case "lead":
+            return '<p class="note-lead">' + inline(block.text || "") + "</p>";
+          case "metadata":
+            return renderMetadata(block);
+          case "callout":
+            return renderCallout(block);
+          case "gallery":
+            return renderGallery(block);
           case "quote":
             return "<blockquote>" + inline(block.text || "") + "</blockquote>";
           case "heading": {
@@ -307,6 +458,14 @@
       document.id,
       document.projectId,
       document.cover,
+      ...(document.presentation
+        ? [
+            document.presentation.style,
+            document.presentation.eyebrow,
+            document.presentation.subtitle,
+            document.presentation.heroCaption,
+          ]
+        : []),
       ...(document.recordIds || []),
       ...(document.entityIds || []),
       ...(document.languages || []),
@@ -337,6 +496,7 @@
   function render(documentId) {
     const document = documents.get(String(documentId || ""));
     if (!document) return "";
+    const header = renderDocumentHeader(document);
     const sections = (document.sections || [])
       .map((section) => {
         const content = expandBlocks(
@@ -431,37 +591,142 @@
         inline(document.fictionNotice) +
         "</p>"
       : "";
-    return notice + credits + testimony + notes + sections + claims + citations;
+    return (
+      header +
+      notice +
+      credits +
+      testimony +
+      notes +
+      sections +
+      claims +
+      citations
+    );
   }
 
-  const ready = fetch("data/documents.json", { cache: "no-cache" })
-    .then((response) => {
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      return response.json();
-    })
-    .then((payload) => {
-      if (
-        !payload ||
-        payload.schemaVersion !== 1 ||
-        !Array.isArray(payload.documents)
-      )
-        throw new Error("Unsupported structured document schema");
-      payload.documents.forEach((document) => {
+  async function load(id) {
+    await ready;
+    const key = String(id || "");
+    if (!key) return null;
+    const entry = metadata.get(key);
+    if (!entry || entry.visibility === "internal") return null;
+    if (documents.has(key)) return documents.get(key);
+    if (pending.has(key)) return pending.get(key);
+    const promise = fetch("data/" + entry.path, { cache: "no-cache" })
+      .then((response) => {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json();
+      })
+      .then((document) => {
         if (
           !document ||
-          typeof document.id !== "string" ||
-          !document.id.trim() ||
-          documents.has(document.id)
+          document.id !== key ||
+          !Array.isArray(document.sections)
         )
-          throw new Error("Invalid or duplicate structured document ID");
-        if (!Array.isArray(document.sections))
-          throw new Error("Missing sections array: " + document.id);
-        documents.set(document.id, document);
+          throw new Error("Invalid document body: " + key);
+        documents.set(key, document);
+        return document;
+      })
+      .catch((error) => {
+        console.error("JIHANKI document could not be loaded:", key, error);
+        return null;
+      })
+      .finally(() => pending.delete(key));
+    pending.set(key, promise);
+    return promise;
+  }
+
+  function searchText(id) {
+    const key = String(id || "");
+    const entry = metadata.get(key);
+    if (!entry || entry.visibility === "internal") return "";
+    const terms = searchIndex.get(key);
+    return terms ? terms.join(" ") : "";
+  }
+
+  async function search(query, options) {
+    await ready;
+    const queryTerms = String(query || "")
+      .toLocaleLowerCase()
+      .trim()
+      .split(/\s+/u)
+      .filter((term) => term.length > 1);
+    if (!queryTerms.length) return [];
+    const limit = Math.max(1, Math.min(100, Number(options?.limit) || 30));
+    return [...searchIndex.entries()]
+      .filter(([, terms]) =>
+        queryTerms.every((queryTerm) =>
+          terms.some((term) => term.includes(queryTerm)),
+        ),
+      )
+      .map(([id]) => {
+        const entry = metadata.get(id);
+        return {
+          id,
+          title: entry?.title || id,
+          date: entry?.date || null,
+          documentType: entry?.documentType || null,
+        };
+      })
+      .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))
+      .slice(0, limit);
+  }
+
+  const ready = Promise.all([
+    fetch("data/documents/index.json", { cache: "no-cache" }),
+    fetch("data/documents/search-index.json", { cache: "no-cache" }),
+  ])
+    .then(async ([manifestResponse, searchResponse]) => {
+      if (!manifestResponse.ok || !searchResponse.ok)
+        throw new Error("Document indexes could not be fetched");
+      const [manifest, searchPayload] = await Promise.all([
+        manifestResponse.json(),
+        searchResponse.json(),
+      ]);
+      if (
+        manifest?.schemaVersion !== 2 ||
+        !Array.isArray(manifest.documents) ||
+        searchPayload?.schemaVersion !== 1 ||
+        !Array.isArray(searchPayload.documents)
+      )
+        throw new Error("Unsupported modular document index");
+      manifest.documents.forEach((entry) => {
+        if (
+          !entry ||
+          typeof entry.id !== "string" ||
+          !entry.id.trim() ||
+          metadata.has(entry.id) ||
+          typeof entry.path !== "string" ||
+          (!entry.path.startsWith("events/") &&
+            !entry.path.startsWith("documents/"))
+        )
+          throw new Error("Invalid or duplicate document manifest entry");
+        metadata.set(entry.id, entry);
       });
+      searchPayload.documents.forEach((entry) => {
+        if (
+          !entry ||
+          !metadata.has(entry.id) ||
+          metadata.get(entry.id).visibility === "internal" ||
+          !Array.isArray(entry.terms) ||
+          searchIndex.has(entry.id) ||
+          entry.terms.some((term) => typeof term !== "string")
+        )
+          throw new Error("Invalid or duplicate document search entry");
+        searchIndex.set(entry.id, entry.terms);
+      });
+      for (const [id, entry] of metadata) {
+        if (entry.visibility !== "internal" && !searchIndex.has(id))
+          throw new Error("Missing public search terms: " + id);
+        if (entry.visibility === "internal" && searchIndex.has(id))
+          throw new Error("Internal document leaked into public search: " + id);
+      }
       return true;
     })
     .catch((error) => {
-      console.error("JIHANKI structured documents could not be loaded:", error);
+      console.error(
+        "JIHANKI modular document indexes could not be loaded:",
+        error,
+      );
       return false;
     });
 
@@ -470,13 +735,21 @@
     get(id) {
       return documents.get(String(id || "")) || null;
     },
-    searchText(id) {
-      const document = documents.get(String(id || ""));
-      return document ? textFor(document) : "";
-    },
+    load,
+    getAsync: load,
+    searchText,
+    search,
     render,
     ids() {
-      return [...documents.keys()];
+      return [...metadata.keys()];
+    },
+    entries() {
+      return [...metadata.values()].filter(
+        (entry) => entry.visibility !== "internal",
+      );
+    },
+    isLoaded(id) {
+      return documents.has(String(id || ""));
     },
   };
 })();

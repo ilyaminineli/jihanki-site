@@ -40,16 +40,28 @@ async function createFixture(t) {
       '<script src="./js/audio.js"></script>',
     ].join("\n"),
   );
-  await writeFixture("data/documents.json", "{}");
+  await writeFixture(
+    "data/documents/index.json",
+    JSON.stringify({ schemaVersion: 2, documents: [] }),
+  );
+  await writeFixture(
+    "data/documents/search-index.json",
+    JSON.stringify({ schemaVersion: 1, documents: [] }),
+  );
+  await writeFixture(
+    "data/events/index.json",
+    JSON.stringify({ schemaVersion: 1, events: [] }),
+  );
   await writeFixture("data/media-manifest.json", "{}");
   await writeFixture(
     "data/game/world.json",
     JSON.stringify({ audio: { ambient: "./media/sound/world-ambience.ogg" } }),
   );
   await writeFixture("data/game/schemas.json", "{}");
+  await writeFixture("js/game/action-map.mjs", "export const actions = [];");
   await writeFixture("assets/maps/japan-prefectures.svg", "<svg/>");
   await writeFixture(
-    "media/photo/photos_from_japan/9.8.26.20.29.png",
+    "media/photo/photos_from_japan/August/9/9.8.26.20.29.png",
     "photo fixture",
   );
   await writeFixture(
@@ -102,12 +114,14 @@ test("discovers fixed, audio, world and transitive CSS dependencies", async (t) 
   for (const dependency of [
     "./",
     "./index.html",
-    "./data/documents.json",
+    "./data/documents/index.json",
+    "./data/documents/search-index.json",
+    "./data/events/index.json",
     "./data/media-manifest.json",
     "./data/game/world.json",
     "./data/game/schemas.json",
     "./assets/maps/japan-prefectures.svg",
-    "./media/photo/photos_from_japan/9.8.26.20.29.png",
+    "./media/photo/photos_from_japan/August/9/9.8.26.20.29.png",
     "./media/sound/button.ogg",
     "./media/sound/world-ambience.ogg",
     "./css/main.css",

@@ -1,0 +1,95 @@
+{
+  "id": "photo-identification-evidence",
+  "title": "Internal photo identification evidence — event and location checks",
+  "documentType": "internal-research-note",
+  "date": "2026-11-27",
+  "status": "internal",
+  "visibility": "internal",
+  "languages": ["en"],
+  "recordIds": ["photo-179", "photo-180"],
+  "tags": ["internal curation", "photo identification", "event corroboration"],
+  "notes": [
+    "Internal curation data only. This document is deliberately not attached to a catalogue record and is not a visitor-facing archive entry.",
+    "The former cross-collection photo register has been retired as a public document. Photo descriptions, place names and curated connections remain in the individual archive records."
+  ],
+  "sections": [
+    {
+      "id": "nagahama-furusato-event-evidence",
+      "title": "Nagahama Furusato Festival — 15 August 2026",
+      "blocks": [
+        {
+          "type": "metadata",
+          "items": [
+            {
+              "label": "DATE",
+              "value": "27 NOVEMBER 2026"
+            },
+            {
+              "label": "ACCESS",
+              "value": "INTERNAL / NOT VISITOR-FACING"
+            },
+            {
+              "label": "SCOPE",
+              "value": "Photo identification · event and location checks"
+            },
+            {
+              "label": "RULE",
+              "value": "No inferred camera GPS or exact viewpoint"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "caution",
+          "label": "EVIDENCE HANDLING",
+          "text": "A supported event association does not establish an exact camera position. The 2 August photograph remains separate from the 15 August festival grouping."
+        },
+        {
+          "type": "paragraph",
+          "text": "photo-180 is the supported photograph for the Nagahama Furusato Festival on 15 August 2026. Its archive record carries the event date and Nagahama locality. The other reviewed image, photo-179, has a source filename timestamp of 2 August 2026 at 16:38 and is excluded from this event grouping."
+        },
+        {
+          "type": "image",
+          "src": "media/photo/photos_from_japan/August/2/2.8.26.16.38.jpg",
+          "alt": "A bright light and its reflection above a lakeshore, with tents and parked cars in the foreground",
+          "caption": "Timestamped source: 2 August 2026 · 16:38 · photo-179 · excluded from the 15 August event"
+        },
+        {
+          "type": "image",
+          "src": "media/photo/photos_from_japan/August/15/addition_4 (8).jpg",
+          "alt": "Fireworks over the lake during the Nagahama Furusato Festival",
+          "caption": "Nagahama Furusato Festival · 15 August 2026 · event photograph · photo-180"
+        },
+        {
+          "type": "paragraph",
+          "text": "The event document `event-2026-08-15-nagahama-furusato-festival` is connected to photo-180 and the three event voice recordings through the structured record graph. The separate 2 August material is not conflated with this named event."
+        },
+        {
+          "type": "paragraph",
+          "text": "The register records corroborating public event references, not proof of camera GPS or a more precise viewpoint. The archive keeps the supported locality and event date without inventing a camera position."
+        }
+      ]
+    },
+    {
+      "id": "supporting-sources",
+      "title": "Supporting public references",
+      "blocks": [
+        {
+          "type": "link",
+          "label": "Fujikawaguchiko Town — Nagahama Furusato Festival",
+          "href": "https://www.town.fujikawaguchiko.lg.jp/ka/info.php?if_id=740"
+        },
+        {
+          "type": "link",
+          "label": "Walkerplus — 2026 Nagahama Furusato Festival listing",
+          "href": "https://www.walkerplus.com/event/ar0419e195711/data.html"
+        }
+      ]
+    }
+  ],
+  "presentation": {
+    "style": "internal-casefile",
+    "eyebrow": "INTERNAL CASE FILE / PHOTO IDENTIFICATION",
+    "subtitle": "Cross-checks for event dates, image assignments and unresolved camera positions."
+  }
+}

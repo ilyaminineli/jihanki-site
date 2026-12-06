@@ -1,0 +1,86 @@
+{
+  "documentId": "daily-2026-08-03",
+  "sourceProvenance": [
+    {
+      "format": "markdown",
+      "gitBlobSha": "e817dc423b5c4945c2f75908e2542f96bf0f7710",
+      "role": "date-specific source-derived travel chapter",
+      "migrationStatus": "migrated-to-json; source-file-removed",
+      "runtimeDependency": false
+    }
+  ],
+  "claims": [
+    {
+      "id": "satyam1-traveller-photo-identification",
+      "statement": "photo-173 shows the present-day clearing at Satyam 1; photo-127 shows the earlier ridge/lookout view of the same site in former Kamikuishiki.",
+      "citationIds": []
+    },
+    {
+      "id": "satyam1-museum-place-name",
+      "statement": "The Tokyo Photographic Art Museum catalogue uses the Satyam 1 place-name for a 1995 photograph from Kamikuishiki-mura.",
+      "status": "externally-listed",
+      "citationIds": ["tokyo-photographic-art-museum"]
+    },
+    {
+      "id": "former-aum-facility-complex",
+      "statement": "The former Kamikuishiki compound was a multi-facility complex at Fujigamine; the PSIA location archive describes roughly 45,100 square metres and several groups of facilities called Satyans.",
+      "status": "externally-listed",
+      "citationIds": ["psia-location"]
+    },
+    {
+      "id": "satyam-no7-psia-description",
+      "statement": "The Ministry of Justice / PSIA archive identifies Satyam No. 7 (第7サティアン) as the chemical plant intended for sarin production and describes it as nearly completed.",
+      "status": "externally-listed",
+      "citationIds": ["psia-incident"]
+    },
+    {
+      "id": "satyam-no7-completion-disagreement",
+      "statement": "The cited academic history describes the chemical plant as never completed. This differs from the PSIA archive's near-completed description; the archive preserves the disagreement rather than resolving it.",
+      "status": "uncertain",
+      "citationIds": ["academic-history"]
+    },
+    {
+      "id": "memorial-inscription-boundary",
+      "statement": "The cited academic history notes that the memorial stone's inscription says only “cenotaph” (慰霊碑) and does not explain its purpose; the archive does not attribute a specific victim dedication to it.",
+      "status": "externally-listed",
+      "citationIds": ["academic-history"]
+    }
+  ],
+  "citations": [
+    {
+      "id": "psia-location",
+      "type": "institutional-archive",
+      "title": "Japan Public Security Intelligence Agency — Aum archive: location of facilities",
+      "url": "https://www.moj.go.jp/psia/aumarchive/location/",
+      "context": "Source for the former Fujigamine facility complex, its approximate area and the grouping of facilities called Satyans.",
+      "supports": ["former-aum-facility-complex"]
+    },
+    {
+      "id": "psia-incident",
+      "type": "institutional-archive",
+      "title": "Japan Public Security Intelligence Agency — Aum archive: incident summaries",
+      "url": "https://www.moj.go.jp/psia/aumarchive/incident/",
+      "context": "The source describes Satyam No. 7 as the chemical plant intended for sarin production and as nearly completed.",
+      "supports": ["satyam-no7-psia-description"]
+    },
+    {
+      "id": "tokyo-photographic-art-museum",
+      "type": "museum-collection",
+      "title": "Tokyo Photographic Art Museum — Aum Shinrikyo Satyam 1, Kamikuishiki-mura",
+      "url": "https://museumcollection.tokyo/en/works/106135/",
+      "context": "A 1995 photograph catalogued with the title “Aum Shinrikyo Satyam 1, Kamikuishiki-mura (now Fujikawaguchiko-machi), Yamanashi Prefecture”; it supports the place-name, not identification of Satyam 1 as the sarin plant.",
+      "supports": ["satyam1-museum-place-name"]
+    },
+    {
+      "id": "academic-history",
+      "type": "academic-publication",
+      "title": "Commemorating Crisis: State, Media, and Civil Responses to the Aum Affair",
+      "url": "https://academic.oup.com/british-academy-scholarship-online/book/44964/chapter/385185926",
+      "context": "The cited chapter describes the chemical plant as never completed and notes the memorial stone's inscription as “cenotaph” (慰霊碑) without explaining its purpose.",
+      "supports": [
+        "satyam-no7-completion-disagreement",
+        "memorial-inscription-boundary"
+      ]
+    }
+  ]
+}

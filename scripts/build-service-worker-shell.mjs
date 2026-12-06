@@ -11,12 +11,15 @@ const origin = "https://jihanki.invalid/";
 const required = new Set(["./", "./index.html"]);
 const cssQueue = [];
 const core = [
-  "data/documents.json",
+  "data/documents/index.json",
+  "data/documents/search-index.json",
+  "data/events/index.json",
   "data/media-manifest.json",
   "data/game/world.json",
   "data/game/schemas.json",
+  "js/game/action-map.mjs",
   "assets/maps/japan-prefectures.svg",
-  "media/photo/photos_from_japan/9.8.26.20.29.png",
+  "media/photo/photos_from_japan/August/9/9.8.26.20.29.png",
 ];
 function localUrl(value, base) {
   const v = String(value || "")

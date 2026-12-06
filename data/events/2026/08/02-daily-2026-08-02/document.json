@@ -1,0 +1,64 @@
+{
+  "id": "daily-2026-08-02",
+  "title": "Hanabi — 2 August 2026",
+  "documentType": "travel-diary",
+  "date": "2026-08-02",
+  "status": "source-derived",
+  "languages": ["en"],
+  "projectId": "japan-expedition",
+  "recordIds": ["daily-2026-08-02", "eli-texture-aoki-rain", "photo-179"],
+  "tags": ["Japan", "Hanabi", "fireworks", "ritual"],
+  "sections": [
+    {
+      "id": "hanabi-festival",
+      "title": "Hanabi Festival",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A night of fireworks."
+        },
+        {
+          "type": "callout",
+          "tone": "memory",
+          "label": "EPHEMERAL RITUAL",
+          "text": "The sky changed for a short time. Then the lights disappeared, leaving only the memory of their presence."
+        },
+        {
+          "type": "paragraph",
+          "text": "The festival created another temporary ritual: a crowd of cars gathered, lights appeared in the darkness, the sky changed for a short time, and then everything disappeared just as suddenly."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Project motifs"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Temporary ritual.",
+            "Lights appearing in darkness.",
+            "Collective gathering.",
+            "Ephemeral events.",
+            "Memory of something that disappears almost immediately."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/photo/photos_from_japan/August/2/2.8.26.16.38.jpg",
+          "alt": "A bright light and its reflection above a lakeshore, with tents and parked cars in the foreground",
+          "caption": "2 August 2026 · 16:38 · photo-179"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Archive distinction:** This chapter now links photo-179, whose renamed source filename records 2 August 2026 at 16:38. The image is retained as date-context material, without assigning it to a specific fireworks display. The Nagahama Furusato Festival is a separate event on 15 August and is documented independently."
+        }
+      ]
+    }
+  ],
+  "presentation": {
+    "style": "memory-record",
+    "eyebrow": "FIELD JOURNAL / HANABI",
+    "subtitle": "A temporary gathering of lights beside the lake."
+  }
+}

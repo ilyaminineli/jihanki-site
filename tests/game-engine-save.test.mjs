@@ -41,7 +41,16 @@ function definition() {
           title: "Interior",
           truthLayer: "fictional",
           exits: ["cabinet"],
-          hotspots: [],
+          hotspots: [
+            { id: "relay-plate", action: "inspect", label: "Relay plate" },
+            { id: "return-pipe", action: "listen", label: "Return pipe" },
+            {
+              id: "paper-slot",
+              action: "use",
+              requiredObjectId: "paper",
+              label: "Paper slot",
+            },
+          ],
         },
       ],
     },
@@ -54,7 +63,7 @@ function definition() {
         sourceRecordIds: [],
         inspectionText: "A slip.",
         persistent: true,
-        useTargets: [],
+        useTargets: ["paper-slot"],
         sceneId: "cabinet",
       },
     ],
@@ -357,4 +366,214 @@ test("a save for another world is rejected without replacing current progress", 
   assert.equal(result.accepted, false);
   assert.equal(storage.getItem("jihanki.game-engine.save.v1"), before);
   assert.deepEqual(plain(engine.getSnapshot().inventoryObjectIds), ["paper"]);
+});
+
+function legacySnapshot(overrides = {}) {
+  return {
+    schemaVersion: 1,
+    currentSceneId: "interior",
+    visitedSceneIds: ["cabinet", "interior"],
+    inventoryObjectIds: ["paper"],
+    inspectedObjectIds: ["paper"],
+    inspectedSpotIds: ["relay-plate"],
+    heardSpotIds: ["return-pipe"],
+    usedSpotIds: ["paper-slot"],
+    waitedSpotIds: [],
+    viewedArchiveRecordIds: [],
+    flags: { "paper-seated": true },
+    questStates: {},
+    notebookEntries: [
+      {
+        id: "field-001",
+        type: "visitor-impression",
+        truthLayer: "interpretive",
+        text: "The return channel seems to remember pressure.",
+        sourceRecordIds: [],
+        createdAt: "2026-12-01T11:00:00.000Z",
+      },
+    ],
+    settings: { reducedMotion: true },
+    eventLog: [
+      {
+        type: "object-used",
+        detail: { objectId: "paper", spotId: "paper-slot" },
+        at: "2026-12-01T11:01:00.000Z",
+      },
+    ],
+    ...overrides,
+  };
+}
+
+test("compatible legacy ESM saves migrate once and keep the original keys untouched", async () => {
+  const api = await apiPromise;
+  const storage = new MemoryStorage();
+  const legacy = JSON.stringify(legacySnapshot());
+  storage.setItem("jihanki.game.save.v1", legacy);
+
+  const engine = api.create({ ...definition(), storage });
+  const snapshot = engine.getSnapshot();
+  assert.equal(snapshot.currentSceneId, "interior");
+  assert.deepEqual(plain(snapshot.visitedSceneIds), ["cabinet", "interior"]);
+  assert.deepEqual(plain(snapshot.inventoryObjectIds), ["paper"]);
+  assert.ok(snapshot.inspectedHotspotIds.includes("relay-plate"));
+  assert.ok(snapshot.heardHotspotIds.includes("return-pipe"));
+  assert.deepEqual(plain(snapshot.usedObjectTargets), [
+    { objectId: "paper", targetId: "paper-slot" },
+  ]);
+  assert.equal(snapshot.notebookEntries[0].kind, "visitor-impression");
+  assert.equal(
+    snapshot.notebookEntries[0].text,
+    "The return channel seems to remember pressure.",
+  );
+  assert.equal(snapshot.settings.reducedMotion, true);
+  assert.equal(snapshot.persistence.loadedFrom, "legacy-primary");
+  assert.equal(storage.getItem("jihanki.game.save.v1"), legacy);
+  assert.ok(storage.getItem("jihanki.game-engine.save.v1"));
+  const receipt = JSON.parse(
+    storage.getItem("jihanki.game-engine.legacy-esm-import.v1"),
+  );
+  assert.equal(receipt.status, "migrated");
+  assert.equal(receipt.source, "primary");
+  assert.equal(receipt.dropped.inspectedObjectIds, 1);
+
+  engine.reset();
+  const afterReset = api.create({ ...definition(), storage }).getSnapshot();
+  assert.equal(afterReset.currentSceneId, "cabinet");
+  assert.equal(afterReset.persistence.loadedFrom, "new");
+  assert.equal(storage.getItem("jihanki.game.save.v1"), legacy);
+});
+
+test("legacy completed prerequisite state is downgraded to ready when the current solution condition is unproven", async () => {
+  const api = await apiPromise;
+  const storage = new MemoryStorage();
+  const world = JSON.parse(
+    await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
+  );
+  const legacy = {
+    schemaVersion: 1,
+    currentSceneId: "machine-interior",
+    visitedSceneIds: ["cabinet-forecourt", "machine-interior"],
+    inventoryObjectIds: ["obj-carbon-slip", "obj-return-rubbing"],
+    inspectedObjectIds: [],
+    inspectedSpotIds: ["relay-plate"],
+    heardSpotIds: ["return-pipe"],
+    usedSpotIds: ["slip-slot"],
+    waitedSpotIds: [],
+    viewedArchiveRecordIds: [],
+    flags: {
+      "carbon-slip-seated": true,
+      "cooling-relay-on": true,
+    },
+    questStates: {
+      "quest-three-marks": {
+        status: "complete",
+        completedAt: "2026-12-01T11:02:00.000Z",
+        rewardGranted: true,
+      },
+    },
+    notebookEntries: [],
+    settings: { reducedMotion: false },
+    eventLog: [],
+  };
+  storage.setItem("jihanki.game.save.v1", JSON.stringify(legacy));
+
+  const engine = api.create({ world, storage });
+  const snapshot = engine.getSnapshot();
+  assert.equal(snapshot.questProgress["quest-three-marks"].status, "ready");
+  assert.equal(
+    snapshot.questProgress["quest-three-marks"].rewardGranted,
+    false,
+  );
+  assert.equal(snapshot.questProgress["quest-three-marks"].completedAt, null);
+  assert.ok(snapshot.inventoryObjectIds.includes("obj-return-rubbing"));
+  assert.notEqual(snapshot.flags["three-pulse-cycle-selected"], true);
+  assert.equal(snapshot.persistence.loadedFrom, "legacy-primary");
+});
+
+test("legacy backup is used when its primary is corrupt and both legacy keys remain unchanged", async () => {
+  const api = await apiPromise;
+  const storage = new MemoryStorage();
+  const corrupt = "{broken-legacy-primary";
+  const backup = JSON.stringify(
+    legacySnapshot({ currentSceneId: "cabinet", visitedSceneIds: ["cabinet"] }),
+  );
+  storage.setItem("jihanki.game.save.v1", corrupt);
+  storage.setItem("jihanki.game.save.backup.v1", backup);
+
+  const engine = api.create({ ...definition(), storage });
+  assert.equal(engine.getSnapshot().currentSceneId, "cabinet");
+  assert.equal(engine.getSnapshot().persistence.loadedFrom, "legacy-backup");
+  assert.equal(engine.getSnapshot().persistence.recovered, true);
+  assert.equal(storage.getItem("jihanki.game.save.v1"), corrupt);
+  assert.equal(storage.getItem("jihanki.game.save.backup.v1"), backup);
+  assert.equal(
+    JSON.parse(storage.getItem("jihanki.game-engine.legacy-esm-import.v1"))
+      .source,
+    "backup",
+  );
+});
+
+test("unsupported legacy saves are preserved and never re-imported after reset", async () => {
+  const api = await apiPromise;
+  const storage = new MemoryStorage();
+  const future = JSON.stringify(legacySnapshot({ schemaVersion: 9 }));
+  storage.setItem("jihanki.game.save.v1", future);
+
+  const engine = api.create({ ...definition(), storage });
+  assert.equal(
+    engine.getSnapshot().persistence.loadWarning,
+    "legacy-save-preserved",
+  );
+  assert.equal(engine.getSnapshot().currentSceneId, "cabinet");
+  assert.equal(storage.getItem("jihanki.game.save.v1"), future);
+  assert.equal(
+    JSON.parse(storage.getItem("jihanki.game-engine.legacy-esm-import.v1"))
+      .status,
+    "preserved-unmigrated",
+  );
+
+  const reloadedBeforeReset = api
+    .create({ ...definition(), storage })
+    .getSnapshot();
+  assert.equal(
+    reloadedBeforeReset.persistence.loadWarning,
+    "legacy-save-preserved",
+  );
+
+  engine.reset();
+  const afterReset = api.create({ ...definition(), storage }).getSnapshot();
+  assert.equal(afterReset.currentSceneId, "cabinet");
+  assert.equal(afterReset.persistence.loadWarning, null);
+  assert.equal(
+    JSON.parse(storage.getItem("jihanki.game-engine.legacy-esm-import.v1"))
+      .status,
+    "preserved-after-user-reset",
+  );
+  assert.equal(storage.getItem("jihanki.game.save.v1"), future);
+});
+
+test("an existing production save always wins over a legacy ESM save", async () => {
+  const api = await apiPromise;
+  const storage = new MemoryStorage();
+  const current = api.create({ ...definition(), storage });
+  current.collect("paper");
+  const currentRaw = storage.getItem("jihanki.game-engine.save.v1");
+  const legacy = JSON.stringify(
+    legacySnapshot({
+      currentSceneId: "interior",
+      visitedSceneIds: ["cabinet", "interior"],
+    }),
+  );
+  storage.setItem("jihanki.game.save.v1", legacy);
+
+  const reloaded = api.create({ ...definition(), storage });
+  assert.equal(reloaded.getSnapshot().currentSceneId, "cabinet");
+  assert.equal(reloaded.getSnapshot().persistence.loadedFrom, "primary");
+  assert.equal(storage.getItem("jihanki.game-engine.save.v1"), currentRaw);
+  assert.equal(storage.getItem("jihanki.game.save.v1"), legacy);
+  assert.equal(
+    JSON.parse(storage.getItem("jihanki.game-engine.legacy-esm-import.v1"))
+      .status,
+    "skipped-existing-production-save",
+  );
 });

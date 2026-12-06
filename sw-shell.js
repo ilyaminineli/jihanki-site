@@ -1,5 +1,5 @@
 /* Generated from index.html and local CSS/audio dependencies. */
-self.JIHANKI_SHELL_VERSION = "v-5275e034";
+self.JIHANKI_SHELL_VERSION = "v-53a2d9a0";
 self.JIHANKI_SHELL = Object.freeze([
   "./",
   "./assets/jihanki_main.png",
@@ -20,7 +20,9 @@ self.JIHANKI_SHELL = Object.freeze([
   "./css/modular-style.css",
   "./css/sound-lab.css",
   "./data/archive.js",
-  "./data/documents.json",
+  "./data/documents/index.json",
+  "./data/documents/search-index.json",
+  "./data/events/index.json",
   "./data/game/schemas.json",
   "./data/game/world.json",
   "./data/media-manifest.json",
@@ -41,6 +43,7 @@ self.JIHANKI_SHELL = Object.freeze([
   "./js/game-engine.js",
   "./js/game-save.js",
   "./js/game-state.js",
+  "./js/game/action-map.mjs",
   "./js/game/cabinet-host.mjs",
   "./js/geography.js",
   "./js/interaction-model.js",
@@ -61,7 +64,7 @@ self.JIHANKI_SHELL = Object.freeze([
   "./js/soundscape.js",
   "./js/temporal.js",
   "./js/video.js",
-  "./media/photo/photos_from_japan/9.8.26.20.29.png",
+  "./media/photo/photos_from_japan/August/9/9.8.26.20.29.png",
   "./media/sound/jihanki-sfx/additional/coin_drop.opus",
   "./media/sound/jihanki-sfx/additional/obtain_ticket.opus",
   "./media/sound/jihanki-sfx/additional/pickup_close.opus",

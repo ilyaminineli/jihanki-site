@@ -165,36 +165,28 @@ test("the active engine rejects the removed WAIT action", async () => {
   );
 });
 
-test("Systems-owned JSON schemas are valid and version the data contracts", async () => {
-  const world = JSON.parse(
+test("the active modular world schema matches the production engine vocabulary", async () => {
+  const schema = JSON.parse(
     await readFile(
-      new URL("../schemas/game-world.schema.json", import.meta.url),
+      new URL("../data/game/schemas.json", import.meta.url),
       "utf8",
     ),
   );
-  const objects = JSON.parse(
-    await readFile(
-      new URL("../schemas/game-objects.schema.json", import.meta.url),
-      "utf8",
+  assert.equal(schema.$schema, "https://json-schema.org/draft/2020-12/schema");
+  assert.equal(schema.properties.schemaVersion.const, 1);
+  assert.deepEqual(schema.$defs.truthLayer.enum, [
+    "documentary",
+    "interpretive",
+    "fictional",
+  ]);
+  assert.ok(schema.$defs.spot.properties.action.enum.includes("connect"));
+  assert.ok(schema.$defs.spot.properties.action.enum.includes("operate"));
+  assert.ok(
+    schema.$defs.condition.properties.type.enum.includes(
+      "archive-record-viewed",
     ),
   );
-  const quests = JSON.parse(
-    await readFile(
-      new URL("../schemas/game-quest.schema.json", import.meta.url),
-      "utf8",
-    ),
-  );
-  const save = JSON.parse(
-    await readFile(
-      new URL("../schemas/game-save.schema.json", import.meta.url),
-      "utf8",
-    ),
-  );
-  assert.equal(world.$schema, "https://json-schema.org/draft/2020-12/schema");
-  assert.equal(objects.type, "array");
-  assert.equal(quests.items.properties.status.enum.includes("optional"), true);
-  assert.equal(save.properties.schemaVersion.const, 1);
-  assert.equal(save.properties.format.const, "jihanki-game-engine-save");
+  assert.ok(schema.$defs.quest.properties.status.enum.includes("approved"));
 });
 
 test("the engine accepts the current composite Cabinet Forecourt data without editing it", async () => {
@@ -739,4 +731,28 @@ test("canonical archive save validation rejects unknown evidence and Notebook pr
     "uno-misaki-two-views",
   );
   assertRejected(unreviewedConfirmedConnection);
+});
+
+test("repository game validation uses the same classic engine loaded by the cabinet", async () => {
+  const validator = await readFile(
+    new URL("../scripts/validate-game.mjs", import.meta.url),
+    "utf8",
+  );
+  const productionScripts = [
+    "js/game-conditions.js",
+    "js/game-state.js",
+    "js/game-save.js",
+    "js/game-engine.js",
+  ];
+  for (const path of productionScripts) {
+    assert.ok(
+      validator.includes(path),
+      "repository validator must load " + path,
+    );
+  }
+  assert.doesNotMatch(
+    validator,
+    /from\s+["']\.\.\/js\/game\/core\.mjs["']/,
+    "the unmounted ESM engine must not be the production data validator",
+  );
 });

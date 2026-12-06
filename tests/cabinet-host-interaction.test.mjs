@@ -16,7 +16,23 @@ class FakeElement {
     this.files = [];
     this._innerHTML = "";
     this.label = new FakeElementLabel();
-    this.classList = { contains: () => false };
+    this.icon = new FakeElementLabel();
+    this._classes = new Set();
+    this.classList = {
+      contains: (name) => this._classes.has(name),
+      add: (name) => this._classes.add(name),
+      remove: (name) => this._classes.delete(name),
+      toggle: (name, force) => {
+        const next =
+          force === undefined ? !this._classes.has(name) : Boolean(force);
+        if (next) this._classes.add(name);
+        else this._classes.delete(name);
+        return next;
+      },
+    };
+    this.scrollRegions = new Map();
+    this.productLabel = null;
+    this.productGameActionLabel = null;
   }
   set innerHTML(value) {
     this._innerHTML = String(value);
@@ -62,10 +78,19 @@ class FakeElement {
   }
   removeAttribute(name) {
     delete this.attributes[name];
+    if (name === "data-game-hotspot") delete this.dataset.gameHotspot;
   }
   querySelector(selector) {
+    if (selector === ".product-label") return this.productLabel;
+    if (selector === ".product-game-action-label")
+      return this.productGameActionLabel;
     if (selector === ".crt-game")
-      return /class="crt-game(?:\s|")/.test(this._innerHTML) ? {} : null;
+      return (
+        this.scrollRegions.get(selector) ||
+        (/class="crt-game(?:\s|")/.test(this._innerHTML) ? {} : null)
+      );
+    if (selector === ".crt-game-main" || selector === ".crt-game-trace-rail")
+      return this.scrollRegions.get(selector) || null;
     if (selector === ".crt-game-context-actions")
       return this._innerHTML.includes('class="crt-game-context-actions"')
         ? {}
@@ -75,18 +100,29 @@ class FakeElement {
     if (selector === "[data-open-game-notebook]")
       return this._innerHTML.includes("data-open-game-notebook") ? {} : null;
     if (selector === ".artifact-actions") return null;
+    if (selector === "[data-game-action-icon]") return this.icon;
     if (selector === "[data-game-action-label]") return this.label;
+    const caption = selector.match(/^\[data-game-action-caption="([^"]+)"\]$/);
+    if (caption) return this.captions?.get(caption[1]) || null;
+    const description = selector.match(
+      /^\[data-game-action-description="([^"]+)"\]$/,
+    );
+    if (description) return this.descriptions?.get(description[1]) || null;
     return null;
   }
   querySelectorAll(selector) {
     if (selector === "[data-game-control]") return this.buttons || [];
+    if (selector === ".product-game-evidence, .product-game-progress")
+      return [];
     return [];
   }
   append() {}
 }
 class FakeElementLabel {
-  constructor() {
+  constructor(id = "") {
+    this.id = id;
     this.textContent = "";
+    this.innerHTML = "";
   }
 }
 class FakeMutationObserver {
@@ -103,6 +139,11 @@ class FakeDocument {
   }
   getElementById(id) {
     return this.elements[id] || null;
+  }
+  querySelectorAll(selector) {
+    if (selector === "#products .product[data-category]")
+      return this.elements.products?.buttons || [];
+    return [];
   }
   addEventListener(type, callback) {
     const list = this.listeners.get(type) || [];
@@ -205,22 +246,70 @@ test("the active cabinet host exposes visitor impressions through the physical b
     "machine-announcer",
     "home-button",
     "memory-button",
+    "products",
     "game-action-buttons",
   ];
   const elements = Object.fromEntries(
     ids.map((id) => [id, new FakeElement(id)]),
   );
   const bank = elements["game-action-buttons"];
+  const products = elements["products"];
+  const productDefinitions = [
+    ["video", "VIDEO", "VIDEO — Browse video archive"],
+    ["photo", "PHOTO", "PHOTO — Browse photo archive"],
+    ["utau", "UTAU", "UTAU — Browse UTAU archive"],
+    ["text", "DOCS", "DOCS — Browse documents archive"],
+    ["music", "MUSIC", "MUSIC — Browse music archive"],
+    ["sound", "SOUND", "SOUND — Browse sound archive"],
+    ["text-index", "NOTES", "NOTES — Browse notes archive"],
+    ["performance", "PERF", "PERF — Browse performance archive"],
+  ];
+  products.buttons = productDefinitions.map(
+    ([category, label, accessible], index) => {
+      const slot = new FakeElement("slot-" + (index + 1));
+      slot.dataset.category = category;
+      slot.productLabel = new FakeElementLabel("product-label-" + (index + 1));
+      slot.productLabel.textContent = label;
+      slot.setAttribute("aria-label", accessible);
+      slot.title = accessible;
+      return slot;
+    },
+  );
+  const screenElement = elements["screen-content"];
+  screenElement.scrollRegions = new Map([
+    [".crt-game", { scrollTop: 18, scrollLeft: 0 }],
+    [".crt-game-main", { scrollTop: 74, scrollLeft: 0 }],
+  ]);
+  bank.captions = new Map();
+  bank.descriptions = new Map();
   bank.buttons = Array.from({ length: 8 }, (_, index) => {
     const button = new FakeElement("game-action-" + (index + 1));
     button.dataset.gameControl = "button_" + (index + 1);
+    const control = button.dataset.gameControl;
+    bank.captions.set(
+      control,
+      new FakeElementLabel("game-action-caption-" + control),
+    );
+    bank.descriptions.set(
+      control,
+      new FakeElementLabel("game-action-description-" + control),
+    );
     return button;
   });
   const document = new FakeDocument(elements);
   let currentView = "archive";
+  elements["artifact-close"].click = () => {
+    elements["artifact"].classList.remove("open");
+    currentView = "game";
+    return { defaultPrevented: false };
+  };
   let maintenanceActive = false;
   let pendingTransaction = false;
   let exitCalls = 0;
+  const gameDialogs = [];
+  const mapCalls = [];
+  const museumKept = new Set();
+  const museumCalls = [];
   const machine = {
     enterGameMode() {
       currentView = "game";
@@ -235,6 +324,30 @@ test("the active cabinet host exposes visitor impressions through the physical b
       currentView = "home";
       elements["screen-content"].innerHTML =
         '<div class="boot home-boot">JIHANKI HOME</div>';
+      return { accepted: true };
+    },
+    openItem(record) {
+      currentView = "archive";
+      elements["artifact"].classList.add("open");
+      elements["artifact-content"].innerHTML =
+        '<article class="archive-record-reader"><h1>' +
+        String(record.title || record.id) +
+        "</h1><p>CANONICAL ARCHIVE RECORD CONTENT.</p></article>";
+      for (const callback of window.listeners.get("jihanki:event") || []) {
+        callback({
+          detail: {
+            type: "memory-opened",
+            detail: { itemId: String(record.id) },
+          },
+        });
+      }
+      return { accepted: true };
+    },
+    openGameDialog(options) {
+      gameDialogs.push(options);
+      return { accepted: true };
+    },
+    closeGameDialog() {
       return { accepted: true };
     },
     getState() {
@@ -271,6 +384,29 @@ test("the active cabinet host exposes visitor impressions through the physical b
       { id: "photo-02", title: "A single machine under shelter" },
     ],
     JIHANKI_AUDIO: audio,
+    JIHANKI_MAP: {
+      render(mode) {
+        mapCalls.push(["render", mode]);
+        return '<section class="map-canvas"><div class="map-pan-layer"></div></section>';
+      },
+      bind(root) {
+        mapCalls.push(["bind", root?.id || "artifact-content"]);
+      },
+    },
+    JIHANKI_MUSEUM: {
+      isKept(id) {
+        return museumKept.has(id);
+      },
+      toggleKeep(id) {
+        museumCalls.push(id);
+        if (museumKept.has(id)) {
+          museumKept.delete(id);
+          return false;
+        }
+        museumKept.add(id);
+        return true;
+      },
+    },
     confirm: () => true,
     listeners: new Map(),
     addEventListener(type, callback) {
@@ -321,104 +457,316 @@ test("the active cabinet host exposes visitor impressions through the physical b
       "the physical bank becomes active inside the original cabinet CRT",
     );
     assert.equal(bank.buttons[3].disabled, false);
-    const forecourtAccessibleNames = [
-      "Inspect cabinet face",
-      "Open the documentary photograph",
-      "Listen to the forecourt signal",
-      "Enter the Return Channel",
-      "Open the Uno-Misaki archive relationship table",
-      "Open game status",
-      "Open the game Pocket",
-      "Open the game Field Notebook",
+    const stableAccessibleNames = [
+      "INSPECT — Inspect the focused object or record",
+      "FOLLOW — Follow the next connected trace or record",
+      "LISTEN — Listen to the current scene or sound record",
+      "COMPARE — Compare the relevant objects or archive records",
+      "LOCATE — Open the geographic Memory Map",
+      "PRESERVE — Keep the focused record in your personal Museum",
+      "CONTEXT — Open the Pocket, Field Notebook and scene tools",
+      "RETURN — Go back one level in the current machine context",
     ];
-    assert.deepEqual(
-      bank.buttons.map((button) => button.getAttribute("aria-label")),
-      forecourtAccessibleNames,
-      "the Forecourt pictograms must retain complete native accessible names",
+    const stableVisibleNames = stableAccessibleNames.map(
+      (name) => name.split(" — ")[0],
+    );
+    const stableDescriptions = stableAccessibleNames.map(
+      (name) => name.split(" — ")[1],
+    );
+    const assertStableBank = () => {
+      assert.deepEqual(
+        bank.buttons.map((button) => {
+          const id = button.getAttribute("aria-labelledby");
+          return (
+            [...bank.captions.values()].find((caption) => caption.id === id)
+              ?.textContent || null
+          );
+        }),
+        stableVisibleNames,
+        "the visible action caption must be the physical button's accessible name",
+      );
+      assert.deepEqual(
+        bank.buttons.map((button) => {
+          const id = button.getAttribute("aria-describedby");
+          return (
+            [...bank.descriptions.values()].find(
+              (description) => description.id === id,
+            )?.textContent || null
+          );
+        }),
+        stableDescriptions,
+        "the longer action explanation must remain available as its accessible description",
+      );
+      bank.buttons.forEach((button, index) => {
+        assert.ok(button.title.startsWith(stableAccessibleNames[index]));
+        assert.equal(
+          button.label.textContent,
+          stableVisibleNames[index],
+          "the action label span stays synchronized with its caption",
+        );
+        assert.match(
+          button.icon.innerHTML,
+          /^<svg\b[^>]*class="game-action-glyph"[^>]*aria-hidden="true"[^>]*focusable="false"/,
+        );
+        assert.equal(button.icon.textContent, "");
+      });
+    };
+    assertStableBank();
+
+    // The scene-specific trace rail is now the upper field of B1–B8. Fixed round-action verbs stay on their lower plaques.
+    assert.equal(products.buttons[0].dataset.gameHotspot, "photo-two");
+    assert.equal(products.buttons[1].dataset.gameHotspot, "forecourt-hum");
+    assert.equal(products.buttons[0].productLabel.textContent, "PHOTO-02");
+    assert.match(
+      products.buttons[0].getAttribute("aria-label"),
+      /^PHOTO-02 — B1 \/ Open the documentary photograph$/,
+      "the visible name is concise while the full authored description remains accessible",
     );
     assert.deepEqual(
-      bank.buttons.map((button) => button.title),
-      forecourtAccessibleNames,
-      "the Forecourt pictograms must retain complete title text",
+      [...bank.captions.values()].map((caption) => caption.textContent),
+      [
+        "INSPECT",
+        "FOLLOW",
+        "LISTEN",
+        "COMPARE",
+        "LOCATE",
+        "PRESERVE",
+        "CONTEXT",
+        "RETURN",
+      ],
+      "the eight fixed round-action captions remain unchanged below the physical bay slots",
     );
+    assert.equal(products.buttons[6].disabled, true);
+    products.dispatch("click", {
+      target: makeTarget({ ".product[data-category]": products.buttons[0] }),
+    });
+    assert.equal(elements["artifact"].classList.contains("open"), true);
+    assert.match(
+      elements["artifact-content"].innerHTML,
+      /A single machine under shelter/,
+    );
+    assert.equal(
+      products.buttons[0].dataset.gameHotspot,
+      "photo-two",
+      "the physical trace slot stays mapped while the modal archive reader overlays the cabinet",
+    );
+    assert.equal(
+      products.buttons[1].dataset.gameHotspot,
+      "forecourt-hum",
+      "the second bay retains its authored scene action while the record reader is open",
+    );
+    assert.equal(
+      bank.hidden,
+      true,
+      "the fixed round-action bank is temporarily unavailable while the record reader is open",
+    );
+    elements["artifact-close"].click();
+    assert.equal(elements["artifact"].classList.contains("open"), false);
+    products.dispatch("click", {
+      target: makeTarget({ ".product[data-category]": products.buttons[1] }),
+    });
+    assert.match(screen.innerHTML, /CABINET FORECOURT/i);
+    const readTraceSave = JSON.parse(
+      storage.getItem("jihanki.game-engine.save.v1"),
+    );
+    assert.ok(
+      readTraceSave.state.viewedArchiveRecordIds.includes("photo-02"),
+      "returning from the archive reader must preserve the viewed source record",
+    );
+    assert.equal(products.buttons[0].dataset.gameHotspot, "photo-two");
+
+    // The two Forecourt scene-link bays must work through the physical upper fields.
+    assert.equal(products.buttons[2].dataset.gameHotspot, "service-seam");
+    assert.equal(products.buttons[2].productLabel.textContent, "↪");
+    assert.match(
+      products.buttons[2].getAttribute("aria-label"),
+      /^↪ RETURN SEAM — B3 \/ Follow the return channel$/,
+    );
+    products.dispatch("click", {
+      target: makeTarget({ ".product[data-category]": products.buttons[2] }),
+    });
+    assert.match(screen.innerHTML, /RETURN CHANNEL/i);
+    assert.equal(products.buttons[6].dataset.gameHotspot, "channel-return");
+    assert.equal(products.buttons[6].productLabel.textContent, "↩");
+    products.dispatch("click", {
+      target: makeTarget({ ".product[data-category]": products.buttons[6] }),
+    });
+    assert.match(screen.innerHTML, /CABINET FORECOURT/i);
 
     assert.equal(
-      bank.buttons[4].disabled,
-      false,
-      "THREADS must be available from the Cabinet Forecourt",
+      products.buttons[3].dataset.gameHotspot,
+      "archive-thread-entry",
     );
-    bank.dispatch("click", {
-      target: makeTarget({ "[data-game-control]": bank.buttons[4] }),
+    assert.equal(products.buttons[3].productLabel.textContent, "⛓");
+    assert.match(
+      products.buttons[3].getAttribute("aria-label"),
+      /^⛓ ARCHIVE LINK — B4 \/ Open the archive relationship table$/,
+    );
+    products.dispatch("click", {
+      target: makeTarget({ ".product[data-category]": products.buttons[3] }),
     });
     assert.match(screen.innerHTML, /MEMORY WEAVE/i);
+    assert.equal(
+      products.buttons[7].dataset.gameHotspot,
+      "return-from-memory-weave",
+    );
+    assert.equal(products.buttons[7].productLabel.textContent, "↩");
+    products.dispatch("click", {
+      target: makeTarget({ ".product[data-category]": products.buttons[7] }),
+    });
+    assert.match(screen.innerHTML, /CABINET FORECOURT/i);
+
+    // A same-scene LISTEN update must preserve the current vertical CRT reading position.
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[2] }),
+    });
+    assert.equal(screenElement.scrollRegions.get(".crt-game").scrollTop, 18);
+    assert.equal(
+      screenElement.scrollRegions.get(".crt-game-main").scrollTop,
+      74,
+    );
+
+    // COMPARE enters Memory Weave from the Forecourt; RETURN restores the parent scene.
+    assert.equal(bank.buttons[3].disabled, false);
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[3] }),
+    });
+    assert.match(screen.innerHTML, /MEMORY WEAVE/i);
+    assertStableBank();
     assert.equal(bank.buttons[7].disabled, false);
     bank.dispatch("click", {
       target: makeTarget({ "[data-game-control]": bank.buttons[7] }),
     });
     assert.match(screen.innerHTML, /CABINET FORECOURT/i);
-    for (const button of bank.buttons) {
-      assert.match(
-        button.label.innerHTML,
-        /^<svg\b[^>]*class="game-action-glyph"[^>]*aria-hidden="true"[^>]*focusable="false"/,
-        "each visible round-control pictogram must be a decorative, non-focusable SVG",
-      );
-      assert.equal(
-        button.label.textContent,
-        "",
-        "the circular faces must not display unreadable microtext labels",
-      );
-    }
+    assertStableBank();
 
     // MEMORY / PICK UP remains the machine's physical object-transfer path.
     const pickup = elements["memory-button"].click();
     assert.equal(pickup.defaultPrevented, true);
-    assert.match(screen.innerHTML, /POCKET 1/);
+    assert.match(screen.innerHTML, /CABINET FORECOURT/i);
+    const pickupSave = JSON.parse(
+      storage.getItem("jihanki.game-engine.save.v1"),
+    );
+    assert.ok(
+      pickupSave.state.inventoryObjectIds.includes("obj-carbon-slip"),
+      "the physical MEMORY control must transfer the Carbon Slip into game inventory",
+    );
     assert.deepEqual(audio.sequences, [["takeOff", "pickupClose"]]);
 
-    // The fourth small physical control follows the authored SEAM into Return Channel.
-    const seamButton = bank.buttons[3];
+    // FOLLOW enters Return Channel from the Forecourt without changing its position or label.
     bank.dispatch("click", {
-      target: makeTarget({ "[data-game-control]": seamButton }),
+      target: makeTarget({ "[data-game-control]": bank.buttons[1] }),
     });
     assert.match(screen.innerHTML, /RETURN CHANNEL/i);
     assert.equal(audio.states.at(-1), "service");
-    const returnChannelAccessibleNames = [
-      "Inspect the relay plate",
-      "Listen at the return pipe",
-      "Use the Carbon Slip at the slot",
-      "Operate the cooling relay",
-      "Compare the three marks",
-      "Toggle the return-pipe cycle between STEADY and THREE / REST",
-      "Open the game Pocket",
-      "Open the game Field Notebook",
-    ];
-    assert.deepEqual(
-      bank.buttons.map((button) => button.getAttribute("aria-label")),
-      returnChannelAccessibleNames,
-      "the Return Channel must replace icon names with its full scene-specific accessible names",
+    assertStableBank();
+
+    // INSPECT and LISTEN retain the machine's authored evidence handlers.
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[0] }),
+    });
+    assert.match(screen.innerHTML, /MARKS INSPECTED/);
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[2] }),
+    });
+    assert.match(screen.innerHTML, /3 PULSES \/ PAUSE/);
+
+    // The initial STEADY cycle is a wrong hypothesis, not a completed discovery.
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[3] }),
+    });
+    assert.doesNotMatch(screen.innerHTML, /THREE MARKS \/ RECORDED/);
+    assert.match(
+      screen.innerHTML,
+      /NOT READY TO COMPARE|blurred band|BLURRED BAND/i,
+    );
+
+    // CONTEXT owns the extra mechanism tools without stealing a universal verb slot.
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[6] }),
+    });
+    assert.match(screen.innerHTML, /MACHINE TOOLS/);
+    assert.match(screen.innerHTML, /SEAT THE CARBON SLIP/);
+    assert.match(screen.innerHTML, /OPERATE THE COOLING RELAY/);
+    assert.match(screen.innerHTML, /SELECT THE PIPE CYCLE/);
+
+    const clickContextHotspot = (id) => {
+      const button = new FakeElement("context-" + id);
+      button.dataset.gameHotspot = id;
+      screen.dispatch("click", {
+        target: makeTarget({ "[data-game-hotspot]": button }),
+      });
+    };
+    clickContextHotspot("slip-slot");
+    assert.match(screen.innerHTML, /MACHINE TOOLS/);
+    clickContextHotspot("cooling-switch");
+    assert.match(screen.innerHTML, /MACHINE TOOLS/);
+
+    // RETURN from Context goes to the same Return Channel scene.
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[7] }),
+    });
+    assert.match(screen.innerHTML, /RETURN CHANNEL/i);
+    assertStableBank();
+
+    // COMPARE with STEADY reports a wrong alignment; CYCLE lives only in Context.
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[3] }),
+    });
+    assert.match(screen.innerHTML, /blurred band|BLURRED BAND/i);
+    assert.doesNotMatch(screen.innerHTML, /THREE MARKS \/ RECORDED/);
+
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[6] }),
+    });
+    clickContextHotspot("pulse-cycle-selector");
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[7] }),
+    });
+    assert.match(screen.innerHTML, /RETURN CHANNEL/i);
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[3] }),
+    });
+    const mechanismSave = JSON.parse(
+      storage.getItem("jihanki.game-engine.save.v1"),
     );
     assert.equal(
-      bank.buttons[4].disabled,
-      false,
-      "COMPARE becomes available in the Return Channel",
+      mechanismSave.state.questProgress["quest-three-marks"].status,
+      "complete",
+      "the existing engine must persist Three Marks completion after THREE / REST",
     );
-    for (const button of bank.buttons) {
-      assert.match(
-        button.label.innerHTML,
-        /^<svg\b[^>]*class="game-action-glyph"[^>]*aria-hidden="true"[^>]*focusable="false"/,
-        "each Return Channel action must retain a decorative inline SVG",
-      );
-      assert.equal(
-        button.label.textContent,
-        "",
-        "the Return Channel physical buttons must remain free of microtext",
-      );
-    }
+    assert.equal(
+      mechanismSave.state.flags["three-pulse-cycle-selected"],
+      true,
+      "the existing engine must retain the selected THREE / REST cycle",
+    );
 
-    // The eighth physical control opens the live Field Notebook inside that same CRT.
-    const notebookButton = bank.buttons[7];
+    // PRESERVE uses only the visitor's Museum, and LOCATE uses the existing Memory Map.
     bank.dispatch("click", {
-      target: makeTarget({ "[data-game-control]": notebookButton }),
+      target: makeTarget({ "[data-game-control]": bank.buttons[5] }),
+    });
+    assert.deepEqual(museumCalls, ["photo-02"]);
+    assert.equal(museumKept.has("photo-02"), true);
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[4] }),
+    });
+    assert.deepEqual(mapCalls, [
+      ["render", "geography"],
+      ["bind", "artifact-content"],
+    ]);
+    assert.equal(gameDialogs.at(-1).id, "cabinet-locate-map");
+
+    // CONTEXT opens the personal utilities; RETURN unwinds Notebook → Context → scene.
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[6] }),
+    });
+    assert.match(screen.innerHTML, /POCKET/);
+    assert.match(screen.innerHTML, /FIELD NOTEBOOK/);
+    assert.match(screen.innerHTML, /SAVE \/ STATUS/);
+    const notebookCard = new FakeElement("notebook-card");
+    notebookCard.dataset.gamePanel = "notebook";
+    screen.dispatch("click", {
+      target: makeTarget({ "[data-game-panel]": notebookCard }),
     });
     assert.match(screen.innerHTML, /data-game-impression-form/);
     assert.match(screen.innerHTML, /maxlength="500"/);
@@ -441,11 +789,7 @@ test("the active cabinet host exposes visitor impressions through the physical b
     });
     assert.equal(submitted.defaultPrevented, true);
     assert.match(screen.innerHTML, /A quiet pause beside the return pipe\./);
-    assert.match(
-      screen.innerHTML,
-      /data-game-impression-form/,
-      "the Notebook must remain open after saving",
-    );
+    assert.match(screen.innerHTML, /data-game-impression-form/);
 
     const saved = JSON.parse(storage.getItem("jihanki.game-engine.save.v1"));
     const impression = saved.state.notebookEntries.find(
@@ -467,6 +811,15 @@ test("the active cabinet host exposes visitor impressions through the physical b
       storage.getItem("jihanki.machine.v1"),
       "machine-state-untouched",
     );
+
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[7] }),
+    });
+    assert.match(screen.innerHTML, /MACHINE \/ CONTEXT/i);
+    bank.dispatch("click", {
+      target: makeTarget({ "[data-game-control]": bank.buttons[7] }),
+    });
+    assert.match(screen.innerHTML, /RETURN CHANNEL/i);
 
     const saveBeforeExit = storage.getItem("jihanki.game-engine.save.v1");
 
@@ -499,6 +852,13 @@ test("the active cabinet host exposes visitor impressions through the physical b
     assert.equal(currentView, "home");
     assert.equal(bank.hidden, true);
     assert.match(elements["screen-content"].innerHTML, /JIHANKI HOME/);
+    assert.equal(products.buttons[0].productLabel.textContent, "VIDEO");
+    assert.equal(products.buttons[0].dataset.gameHotspot, undefined);
+    assert.equal(
+      products.buttons[0].getAttribute("aria-label"),
+      "VIDEO — Browse video archive",
+      "outside game mode the original archive category label and accessible name return",
+    );
     assert.equal(
       storage.getItem("jihanki.game-engine.save.v1"),
       saveBeforeExit,
@@ -583,4 +943,190 @@ test("the production game engine rechecks the live relay state before comparison
       .quests.find((quest) => quest.id === "quest-three-marks").progress.status,
     "complete",
   );
+});
+
+test("the CRT is a trace reader and leaves scene-specific actions on the physical cabinet", async () => {
+  const host = await readFile(
+    new URL("../js/game/cabinet-host.mjs", import.meta.url),
+    "utf8",
+  );
+  assert.match(host, /crt-game-orientation-visible/);
+  assert.match(host, /A2 and A3 \/ Expanded scene reader/);
+  assert.match(host, /aria-label="Machine notice ticker"/);
+  assert.doesNotMatch(host, /A4 \/ MACHINE NOTICE|crt-game-notice-label/);
+  assert.match(host, /resolveCabinetTraceActions/);
+  assert.match(host, /function exitGameModeFromHost/);
+  assert.match(host, /homeButton\.addEventListener/);
+  assert.doesNotMatch(
+    host,
+    /crt-game-trace-rail|crt-game-next-action|crt-game-actions-zone/,
+  );
+  assert.doesNotMatch(host, /openArchiveEndpoint|crt-game-next-trigger/);
+  assert.match(host, /resolveCabinetTraceSymbol/);
+  assert.match(host, /crt-game-notice-track/);
+  assert.match(
+    host,
+    /crt-game-notice" tabindex="0" role="status" aria-live="polite"/,
+  );
+  assert.match(host, /crt-game-reader/);
+  assert.match(host, /syncSceneNoticeTicker/);
+  assert.match(host, /jihanki:machine-notice/);
+  const css = await readFile(
+    new URL("../css/crt-game.css", import.meta.url),
+    "utf8",
+  );
+  assert.match(css, /grid-template-rows:\s*24px\s+minmax\(0,\s*1fr\)/);
+  assert.match(
+    css,
+    /\.crt-game-reader\s*\{[^}]*grid-template-rows:\s*minmax\(0,\s*1fr\)\s+24px/s,
+  );
+  assert.match(css, /crt-notice-marquee/);
+  assert.match(
+    css,
+    /\.crt-game-scene \.crt-game-main\s*\{[^}]*overflow-y:\s*auto/s,
+  );
+  assert.doesNotMatch(host, /crt-game-notice-panel/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+});
+
+test("game action verbs are separate captions, leaving the round buttons icon-only", async () => {
+  const [html, host, styles] = await Promise.all([
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+    readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../css/crt-game.css", import.meta.url), "utf8"),
+  ]);
+  assert.equal((html.match(/class="game-action-caption"/g) || []).length, 8);
+  assert.match(host, /data-game-action-caption=/);
+  assert.match(styles, /\.game-action-verb\s*\{\s*display:\s*none/s);
+  assert.match(styles, /\.game-action-caption/);
+});
+
+test("scene trace actions are mapped to the eight cabinet bays while fixed round captions remain in place", async () => {
+  const [host, html, shell, actionStyles] = await Promise.all([
+    readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+    readFile(new URL("../css/machine-shell.css", import.meta.url), "utf8"),
+    readFile(new URL("../css/crt-game.css", import.meta.url), "utf8"),
+  ]);
+  assert.ok(host.includes("resolveCabinetTraceActions"));
+  assert.ok(host.includes("products.addEventListener"));
+  assert.ok(host.includes("performHotspot(spotId)"));
+  assert.ok(host.includes("RETURN TO YOUR TRACE"));
+  assert.match(host, /symbol \? symbol \+ " " \+ visibleLabel/);
+  assert.doesNotMatch(
+    host,
+    /crt-game-trace-rail|crt-game-next-action|crt-game-actions-zone/,
+  );
+  assert.ok(shell.includes('#products[data-game-mode="true"]'));
+  assert.equal(html.split('data-game-action-caption="button_').length - 1, 8);
+  assert.ok(actionStyles.includes("#game-action-buttons .game-action-caption"));
+  assert.equal(html.split('data-game-control="button_').length - 1, 8);
+});
+
+test("CRT status keeps A4 inside the integrated reader frame and omits duplicate physical control labels", async () => {
+  const [host, machine, styles] = await Promise.all([
+    readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
+    readFile(new URL("../css/crt-game.css", import.meta.url), "utf8"),
+  ]);
+  assert.match(host, /aria-label="Machine notice ticker"/);
+  assert.doesNotMatch(host, /A4 \/ MACHINE NOTICE|crt-game-notice-label/);
+  assert.match(host, /crt-game-notice-track/);
+  assert.match(
+    host,
+    /crt-game-notice" tabindex="0" role="status" aria-live="polite"/,
+  );
+  assert.doesNotMatch(host, /crt-game-notice-panel/);
+  assert.match(host, /'<section class="crt-game-reader"/);
+  assert.ok(
+    host.indexOf('class="crt-game-main"') <
+      host.indexOf('class="crt-game-status"'),
+  );
+  assert.match(machine, /screen\?\.querySelector\("\.crt-game-scene"\)/);
+  assert.match(machine, /jihanki:machine-notice/);
+  assert.match(styles, /\.crt-game-reader/);
+  assert.match(
+    styles,
+    /\.crt-game-status\s*\{[^}]*grid-template-rows:\s*minmax\(0,\s*1fr\)/s,
+  );
+  assert.match(styles, /\.crt-game-status\s*\{[^}]*height:\s*24px/s);
+  assert.doesNotMatch(
+    host,
+    /crt-game-footnote|crt-game-exit-hint|HOME \/ EXIT/,
+  );
+  assert.match(styles, /\.crt-game-controls-hint\s*\{\s*display:\s*none/s);
+  assert.match(
+    styles,
+    /\.crt-game-notice\.is-scrolling \.crt-game-notice-track/,
+  );
+  assert.match(styles, /crt-notice-marquee/);
+  assert.match(styles, /prefers-reduced-motion:\s*reduce/);
+});
+
+test("Memory Weave exposes all documentary and relationship entries in its eight trace slots", async () => {
+  const host = await readFile(
+    new URL("../js/game/cabinet-host.mjs", import.meta.url),
+    "utf8",
+  );
+  const actionMap = await readFile(
+    new URL("../js/game/action-map.mjs", import.meta.url),
+    "utf8",
+  );
+  const world = JSON.parse(
+    await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
+  );
+  const ids = world.scenes
+    .find((scene) => scene.id === "memory-weave")
+    .spots.map((spot) => spot.id);
+  assert.deepEqual(ids, [
+    "thread-photo-portal",
+    "thread-photo-interior",
+    "thread-diary",
+    "thread-bell",
+    "thread-work",
+    "connect-tunnel-views",
+    "connect-field-work",
+    "return-from-memory-weave",
+  ]);
+  assert.match(actionMap, /SCENE_TRACE_ACTION_PRIORITY/);
+  assert.match(host, /resolveCabinetTraceActions/);
+  assert.match(host, /data-game-hotspot/);
+  assert.match(host, /performHotspot\(spotId\)/);
+  assert.doesNotMatch(host, /openArchiveEndpoint/);
+});
+
+test("Context utility cards stay in document flow above the scene-specific machine tools", async () => {
+  const host = await readFile(
+    new URL("../js/game/cabinet-host.mjs", import.meta.url),
+    "utf8",
+  );
+  const css = await readFile(
+    new URL("../css/crt-game.css", import.meta.url),
+    "utf8",
+  );
+  assert.match(host, /class="crt-game-context-utilities"/);
+  assert.match(
+    css,
+    /#screen-content \.crt-game-context-utilities,[\s\S]*display: grid/,
+  );
+  assert.doesNotMatch(
+    css,
+    /#screen-content \.crt-game-context-utilities\s*\{[^}]*position:\s*absolute/,
+    "the Context utility grid must not inherit the legacy floating utility panel layout",
+  );
+});
+
+test("physical bays show scene actions only during gameplay and restore archive categories after exit", async () => {
+  const [host, html, css] = await Promise.all([
+    readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+    readFile(new URL("../css/machine-shell.css", import.meta.url), "utf8"),
+  ]);
+  assert.match(host, /resolveCabinetTraceActions/);
+  assert.match(host, /data-game-hotspot/);
+  assert.match(host, /RETURN TO YOUR TRACE/);
+  assert.equal((html.match(/class="product-label"/g) || []).length, 8);
+  assert.equal(html.split('data-game-action-caption="button_').length - 1, 8);
+  assert.match(css, /#products\[data-game-mode="true"\]/);
+  assert.match(css, /\.product-label/);
 });

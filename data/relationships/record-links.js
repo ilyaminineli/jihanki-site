@@ -1248,11 +1248,6 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       label: "TOKYO AIRPORT / TERMINAL CONTEXT; AIRPORT NOT NAMED IN TEXT",
     },
     {
-      id: "photo-39",
-      kind: "airport-context-photograph",
-      label: "TOKYO AIRPORT / TERMINAL CONTEXT; AIRPORT NOT NAMED IN TEXT",
-    },
-    {
       id: "photo-40",
       kind: "airport-context-photograph",
       label: "TOKYO AIRPORT / TERMINAL CONTEXT; AIRPORT NOT NAMED IN TEXT",
@@ -1651,11 +1646,6 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       label: "FIRST EVENING / LAKE SAIKO",
     },
     {
-      id: "photo-56",
-      kind: "near-duplicate-phone-booth-frame",
-      label: "SAME PHONE BOOTH / NEAR-DUPLICATE VIEW",
-    },
-    {
       id: "photo-54",
       kind: "same-phone-booth-stop-different-moment",
       label: "SAME TELEPHONE STOP / PERSON USING THE PHONE",
@@ -1699,11 +1689,6 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       id: "photo-41",
       kind: "same-final-evening",
       label: "HANEDA / FINAL EVENING",
-    },
-    {
-      id: "photo-39",
-      kind: "same-aircraft-scene-wider-frame",
-      label: "SAME HANEDA JAL SCENE / WIDER FRAME",
     },
   ],
   "photo-97": [
@@ -1853,23 +1838,6 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       kind: "same-phone-booth-stop-different-moment",
       label: "SAME TELEPHONE STOP / EMPTY BOOTH FRAME",
     },
-    {
-      id: "photo-56",
-      kind: "same-phone-booth-stop-different-moment",
-      label: "SAME TELEPHONE STOP / EMPTY BOOTH FRAME",
-    },
-  ],
-  "photo-56": [
-    {
-      id: "photo-03",
-      kind: "near-duplicate-phone-booth-frame",
-      label: "SAME PHONE BOOTH / NEAR-DUPLICATE VIEW",
-    },
-    {
-      id: "photo-54",
-      kind: "same-phone-booth-stop-different-moment",
-      label: "SAME TELEPHONE STOP / PERSON USING THE PHONE",
-    },
   ],
   "photo-61": [
     {
@@ -1917,13 +1885,7 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       label: "TAGONOURA / VIEW FROM THE TOWER",
     },
   ],
-  "photo-76": [
-    {
-      id: "photo-138",
-      kind: "near-duplicate-kyoto-street-frames",
-      label: "KYOTO / NEAR-IDENTICAL BANNER STREET VIEW",
-    },
-  ],
+  "photo-76": [],
   "photo-86": [
     {
       id: "photo-12",
@@ -1931,44 +1893,12 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       label: "SAME VILLAGE / BELL AND ROCK GARDEN",
     },
   ],
-  "photo-99": [
-    {
-      id: "photo-243",
-      kind: "same-arcade-frame-duplicate",
-      label: "AKIHABARA / SAME BLUE-LIT ARCADE FRAME",
-    },
-  ],
+  "photo-99": [],
   "photo-103": [
     {
       id: "daily-2026-07-22",
       kind: "early-bicycle-period-context",
       label: "EARLY STAY / BICYCLE EXPLORATION",
-    },
-  ],
-  "photo-138": [
-    {
-      id: "photo-76",
-      kind: "near-duplicate-kyoto-street-frames",
-      label: "KYOTO / NEAR-IDENTICAL BANNER STREET VIEW",
-    },
-    {
-      id: "daily-2026-08-road-trip",
-      kind: "kyoto-visit-documentation",
-      label: "KYOTO / BANNER STREET",
-    },
-  ],
-  "photo-243": [
-    {
-      id: "photo-99",
-      kind: "same-arcade-frame-duplicate",
-      label: "AKIHABARA / SAME BLUE-LIT ARCADE FRAME",
-    },
-  ],
-  "photo-39": [
-    {
-      id: "photo-38",
-      kind: "same-aircraft-scene-wider-frame",
-      label: "SAME HANEDA JAL SCENE / CLOSER FRAME",
     },
   ],
   "photo-42": [
@@ -1983,6 +1913,133 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       id: "photo-42",
       kind: "same-airport-hotel-sequence",
       label: "AIRPORT HOTEL / CORRIDOR",
+    },
+  ],
+  "photo-23": [
+    {
+      id: "photo-22",
+      kind: "same-shop-and-exchange",
+      label: "BANBUTSU SŌZŌ-BŌ / SHOP AND PHYSICAL MUSIC EXCHANGE",
+    },
+    {
+      id: "daily-2026-08-road-trip",
+      kind: "documented-kyoto-visit",
+      label: "KYOTO / BANBUTSU SŌZŌ-BŌ",
+    },
+  ],
+  "photo-260": [
+    {
+      id: "photo-230",
+      kind: "same-museum-location",
+      label: "KAWAGUCHIKO MUSIC FOREST MUSEUM / DIFFERENT CAPTURE DATE",
+    },
+  ],
+  "photo-262": [
+    {
+      id: "photo-252",
+      kind: "same-museum-visit",
+      label: "KAWAGUCHIKO MOTOR AND AVIATION MUSEUM",
+    },
+    {
+      id: "daily-2026-08-03",
+      kind: "museum-visit-context",
+      label: "3 AUGUST / MUSEUM AND FIELD VISIT",
+    },
+  ],
+  "photo-264": [
+    {
+      id: "photo-134",
+      kind: "same-ropeway-viewpoint",
+      label: "MT. FUJI PANORAMIC ROPEWAY / UPPER TERMINAL",
+    },
+    {
+      id: "photo-16",
+      kind: "same-ropeway-visit",
+      label: "MT. FUJI PANORAMIC ROPEWAY / WIDE PANORAMA",
+    },
+    {
+      id: "photo-187",
+      kind: "same-ropeway-visit",
+      label: "MT. FUJI PANORAMIC ROPEWAY",
+    },
+    {
+      id: "photo-188",
+      kind: "same-ropeway-visit",
+      label: "MT. FUJI PANORAMIC ROPEWAY",
+    },
+  ],
+  "photo-265": [
+    {
+      id: "daily-2026-08-road-trip",
+      kind: "kyoto-stay-context",
+      label: "KYOTO / NIGHT WALK",
+    },
+  ],
+  "photo-266": [
+    {
+      id: "daily-2026-08-road-trip",
+      kind: "departure-context",
+      label: "LEAVING KYOTO / ROAD TRANSIT",
+    },
+  ],
+  "photo-267": [
+    {
+      id: "photo-167",
+      kind: "same-castle-location",
+      label: "IGA-UENO CASTLE / VERMILION BRIDGE APPROACH",
+    },
+    {
+      id: "photo-172",
+      kind: "same-castle-location",
+      label: "IGA-UENO CASTLE / ILLUMINATED KEEP",
+    },
+    {
+      id: "photo-268",
+      kind: "same-night-sequence",
+      label: "IGA-UENO CASTLE / 14 AUGUST",
+    },
+  ],
+  "photo-268": [
+    {
+      id: "photo-167",
+      kind: "same-castle-location",
+      label: "IGA-UENO CASTLE / VERMILION BRIDGE APPROACH",
+    },
+    {
+      id: "photo-172",
+      kind: "same-castle-location",
+      label: "IGA-UENO CASTLE / ILLUMINATED KEEP",
+    },
+    {
+      id: "photo-267",
+      kind: "same-night-sequence",
+      label: "IGA-UENO CASTLE / 14 AUGUST",
+    },
+  ],
+  "photo-269": [
+    {
+      id: "session-tongue-drums",
+      kind: "session-equipment-documentation",
+      label: "TAKISMANA / SESSION WITH TONGUE DRUMS",
+    },
+  ],
+  "session-tongue-drums": [
+    {
+      id: "photo-269",
+      kind: "recording-setup-photograph",
+      label: "TAKISMANA / SESSION EQUIPMENT",
+    },
+  ],
+  "photo-271": [
+    {
+      id: "photo-168",
+      kind: "same-return-drive-different-frame",
+      label: "MIYUKIHAMA TO KAWAGUCHIKO / RAINY ROAD",
+    },
+    {
+      id: "photo-92",
+      kind: "same-day-coastal-and-return-journey",
+      label: "MIYUKIHAMA / LIGHTHOUSE BEFORE THE RETURN DRIVE",
     },
   ],
 };

@@ -1,0 +1,44 @@
+{
+  "id": "event-2026-08-15-nagahama-furusato-festival",
+  "title": "Nagahama Furusato Festival",
+  "documentType": "event-memory",
+  "date": "2026-08-15",
+  "status": "source-derived",
+  "languages": ["en"],
+  "projectId": "japan-expedition",
+  "recordIds": [
+    "event-2026-08-15-nagahama-furusato-festival",
+    "photo-180",
+    "nagahama-vox-song_1",
+    "nagahama-vox-song_2",
+    "nagahama-vox-story"
+  ],
+  "tags": ["Nagahama", "Lake Kawaguchi", "fireworks", "festival"],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Nagahama Furusato Festival",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**15 August 2026 · Lake Kawaguchi**"
+        },
+        {
+          "type": "image",
+          "src": "media/photo/photos_from_japan/August/15/addition_4 (8).jpg",
+          "alt": "Fireworks over Lake Kawaguchi during the Nagahama Furusato Festival",
+          "caption": "Nagahama Furusato Festival · 15 August 2026 · photo-180"
+        },
+        {
+          "type": "paragraph",
+          "text": "Fireworks opened above the lake that evening. One photograph remains as event evidence: photo-180, a frame from the Nagahama celebration."
+        }
+      ]
+    }
+  ],
+  "presentation": {
+    "style": "event-record",
+    "eyebrow": "EVENT RECORD / 15 AUGUST 2026",
+    "subtitle": "Nagahama Furusato Festival · Lake Kawaguchi"
+  }
+}

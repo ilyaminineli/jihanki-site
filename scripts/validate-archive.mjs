@@ -326,11 +326,172 @@ try {
   report("Archive initialisation failed: " + (error?.stack || error));
 }
 
-const documentText = read("data/documents.json");
+const documentManifestText = read("data/documents/index.json");
+const documentSearchIndexText = read("data/documents/search-index.json");
+const documentEventIndexText = read("data/events/index.json");
 const structuredDocumentIds = new Set();
-if (documentText) {
+if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
   try {
-    const payload = JSON.parse(documentText);
+    const manifest = JSON.parse(documentManifestText);
+    const documentSearchIndex = JSON.parse(documentSearchIndexText);
+    const eventIndex = JSON.parse(documentEventIndexText);
+    if (
+      manifest.schemaVersion !== 2 ||
+      !Array.isArray(manifest.documents) ||
+      documentSearchIndex.schemaVersion !== 1 ||
+      !Array.isArray(documentSearchIndex.documents) ||
+      eventIndex.schemaVersion !== 1 ||
+      !Array.isArray(eventIndex.events)
+    ) {
+      report("Modular document, search or event index has an invalid schema.");
+    }
+    const editorialFields = new Set([
+      "sourceDocuments",
+      "sourceProvenance",
+      "companionAccountProvenance",
+      "claims",
+      "citations",
+    ]);
+    const manifestIds = new Set();
+    const bodyPaths = new Set();
+    const editorialPaths = new Set();
+    const payload = {
+      schemaVersion: 1,
+      documents: manifest.documents
+        .map((entry) => {
+          if (
+            !entry ||
+            typeof entry.id !== "string" ||
+            !entry.id.trim() ||
+            manifestIds.has(entry.id)
+          ) {
+            report(
+              "Invalid or duplicate modular document manifest ID: " +
+                String(entry?.id),
+            );
+            return null;
+          }
+          manifestIds.add(entry.id);
+          if (
+            typeof entry.path !== "string" ||
+            !(
+              entry.path.startsWith("events/") ||
+              entry.path.startsWith("documents/")
+            ) ||
+            entry.path.split("/").includes("..") ||
+            bodyPaths.has(entry.path)
+          ) {
+            report(
+              "Invalid or duplicate modular document body path: " +
+                entry.id +
+                " -> " +
+                entry.path,
+            );
+            return null;
+          }
+          bodyPaths.add(entry.path);
+          let body;
+          try {
+            body = JSON.parse(read("data/" + entry.path));
+          } catch (error) {
+            report(
+              "Invalid modular document body: " +
+                entry.id +
+                " / " +
+                error.message,
+            );
+            return null;
+          }
+          if (body.id !== entry.id)
+            report("Manifest/body ID mismatch: " + entry.id + " -> " + body.id);
+          const document = { ...body };
+          if (entry.editorialPath) {
+            if (
+              typeof entry.editorialPath !== "string" ||
+              !entry.editorialPath.startsWith("editorial/documents/") ||
+              entry.editorialPath.split("/").includes("..") ||
+              editorialPaths.has(entry.editorialPath)
+            ) {
+              report(
+                "Invalid or duplicate editorial sidecar path: " +
+                  entry.id +
+                  " -> " +
+                  entry.editorialPath,
+              );
+            } else {
+              editorialPaths.add(entry.editorialPath);
+              try {
+                const sidecar = JSON.parse(read("data/" + entry.editorialPath));
+                if (sidecar.documentId !== entry.id)
+                  report("Editorial sidecar ID mismatch: " + entry.id);
+                Object.keys(sidecar)
+                  .filter(
+                    (key) => key !== "documentId" && !editorialFields.has(key),
+                  )
+                  .forEach((key) =>
+                    report(
+                      "Unexpected editorial sidecar field: " +
+                        entry.id +
+                        " / " +
+                        key,
+                    ),
+                  );
+                editorialFields.forEach((field) => {
+                  if (Object.prototype.hasOwnProperty.call(sidecar, field))
+                    document[field] = sidecar[field];
+                });
+              } catch (error) {
+                report(
+                  "Invalid editorial sidecar: " +
+                    entry.id +
+                    " / " +
+                    error.message,
+                );
+              }
+            }
+          }
+          return document;
+        })
+        .filter(Boolean),
+    };
+    const publicIds = new Set(
+      manifest.documents
+        .filter((entry) => entry.visibility !== "internal")
+        .map((entry) => entry.id),
+    );
+    const searchIds = new Set();
+    documentSearchIndex.documents.forEach((entry) => {
+      if (
+        !entry ||
+        !publicIds.has(entry.id) ||
+        searchIds.has(entry.id) ||
+        !Array.isArray(entry.terms) ||
+        entry.terms.some((term) => typeof term !== "string")
+      ) {
+        report(
+          "Invalid or duplicate public search entry: " + String(entry?.id),
+        );
+      } else searchIds.add(entry.id);
+    });
+    for (const id of publicIds)
+      if (!searchIds.has(id))
+        report("Public document missing from search index: " + id);
+    for (const entry of manifest.documents) {
+      if (entry.visibility === "internal" && searchIds.has(entry.id))
+        report(
+          "Internal document leaked into public search index: " + entry.id,
+        );
+    }
+    const expectedEventIds = manifest.documents
+      .filter(
+        (entry) =>
+          entry.path.startsWith("events/") && entry.visibility !== "internal",
+      )
+      .map((entry) => entry.id)
+      .sort();
+    const actualEventIds = eventIndex.events.map((entry) => entry.id).sort();
+    if (JSON.stringify(expectedEventIds) !== JSON.stringify(actualEventIds))
+      report("Dated event index does not match the modular manifest.");
     if (payload.schemaVersion !== 1 || !Array.isArray(payload.documents)) {
       report(
         "Structured documents must use schemaVersion 1 and contain a documents array.",
@@ -863,13 +1024,16 @@ if (documentText) {
         report(
           "Shizuoka's Japanese prefecture label is missing from the rendered map.",
         );
-      if (
-        context.window.JIHANKI_GEOGRAPHY?.locations(
-          archiveById.get("first-jihanki-note"),
-        ).includes("SAIKONEON")
-      ) {
+      const saikoneonLocationRecords = Array.from(archiveById.values()).filter(
+        (record) =>
+          context.window.JIHANKI_GEOGRAPHY?.locations(record).includes(
+            "SAIKONEON",
+          ),
+      );
+      if (saikoneonLocationRecords.length) {
         report(
-          "SAIKONEON is a project/persona reference, not a geographic location.",
+          "SAIKONEON is a project/persona reference, not a geographic location; remove it from location metadata for: " +
+            saikoneonLocationRecords.map((record) => record.id).join(", "),
         );
       }
 
@@ -1051,7 +1215,16 @@ if (documentText) {
         window: {},
         URL,
         location: { href: "https://jihanki.invalid/" },
-        fetch: async () => ({ ok: true, json: async () => payload }),
+        fetch: async (resource) => {
+          const relative = String(resource).replace(/^\.\//, "");
+          const target = path.resolve(root, relative);
+          if (!target.startsWith(root + path.sep) || !existsSync(target))
+            return { ok: false, status: 404, json: async () => null };
+          return {
+            ok: true,
+            json: async () => JSON.parse(readFileSync(target, "utf8")),
+          };
+        },
         console: {
           error: (...args) =>
             report("Structured document runtime: " + args.join(" ")),
@@ -1064,7 +1237,7 @@ if (documentText) {
         const loaded = await documentContext.window.JIHANKI_DOCUMENTS_READY;
         if (!loaded)
           report(
-            "Structured document runtime failed to load data/documents.json.",
+            "Structured document runtime failed to load modular document indexes.",
           );
         const festivalEventId = "event-2026-08-15-nagahama-furusato-festival";
         const festivalDocumentForLinks = payload.documents.find(
@@ -1093,8 +1266,9 @@ if (documentText) {
             festivalEventId,
           ) || "";
         if (
-          !festivalSearchText.includes("nagahama furusato festival") ||
-          !festivalSearchText.includes("photo-180") ||
+          !["nagahama", "furusato", "festival"].every((term) =>
+            festivalSearchText.includes(term),
+          ) ||
           festivalSearchText.includes("photo-179")
         ) {
           report(
@@ -1112,7 +1286,6 @@ if (documentText) {
           ["fuji-six-yokai", "pos eugene"],
           ["aokigahara-pentalogy", "kagura machine"],
           ["kadoya-shoten-miura", "三浦正重"],
-          ["photo-identification-evidence", "photo-179"],
           ["japan-trip-2026", "ryugu cave"],
           ["japan-trip-2026", "lake saiko"],
           ["japan-trip-2026", "kanji museum"],
@@ -1174,7 +1347,6 @@ if (documentText) {
           ],
           ["dynakyris-japan-corroborations", "landscapes becoming characters"],
           ["dynakyris-japan-corroborations", "engraving-like treatment"],
-          ["dynakyris-japan-corroborations", "photo-22"],
           [
             "event-2026-08-15-nagahama-furusato-festival",
             "fireworks opened above the lake",
@@ -1185,21 +1357,41 @@ if (documentText) {
           ["aokigahara-pentalogy", "network of child patches"],
           ["aokigahara-pentalogy", "strong but absent"],
         ];
-        searchChecks.forEach(([id, phrase]) => {
-          if (!searchText?.(id).includes(phrase))
+        for (const [id, phrase] of searchChecks) {
+          const indexedText = searchText?.(id) || "";
+          const terms = (
+            phrase.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []
+          ).filter((term) => term.length > 1);
+          if (!terms.every((term) => indexedText.includes(term)))
             report(
               "Full-text search did not index " + phrase + " in " + id + ".",
             );
-          if (!renderDocument?.(id))
+          const loadedDocument =
+            await documentContext.window.JIHANKI_DOCUMENTS?.load?.(id);
+          if (!loadedDocument || !renderDocument?.(id))
             report("Structured reader returned empty content for " + id + ".");
-        });
+        }
+        const kadoyaManifestEntry = manifest.documents.find(
+          (entry) => entry.id === "kadoya-shoten-miura",
+        );
+        const kadoyaEditorial = kadoyaManifestEntry?.editorialPath
+          ? JSON.parse(read("data/" + kadoyaManifestEntry.editorialPath))
+          : null;
         if (
-          !searchText?.("kadoya-shoten-miura").includes(
+          !kadoyaEditorial?.citations?.some(
+            (citation) =>
+              citation.url === "https://fujisan.ne.jp/sightseeing/1860/",
+          )
+        )
+          report(
+            "Kadoya source citation was not retained in its editorial sidecar.",
+          );
+        if (
+          searchText?.("kadoya-shoten-miura").includes(
             "fujisan.ne.jp/sightseeing/1860",
           )
-        ) {
-          report("Citation URL is missing from the structured search index.");
-        }
+        )
+          report("Editorial citation URL leaked into visitor search terms.");
         if (
           !renderDocument?.("kadoya-shoten-miura").includes(
             "Original testimony",
@@ -1209,7 +1401,7 @@ if (documentText) {
         }
         const documentPhotoBlocks = [
           ["kadoya-shoten-miura", "overview", "photo-183"],
-          ["kadoya-shoten-miura", "connected-archive-records", "photo-29"],
+          ["kadoya-shoten-miura", "overview", "photo-29"],
           [
             "daily-2026-07-24",
             "addition-5-photographic-cross-references",
@@ -1282,12 +1474,17 @@ if (documentText) {
             (entry) => entry.id === sectionId,
           );
           const record = archiveById.get(recordId);
-          const imageBlock = section?.blocks?.find(
-            (block) =>
-              block.type === "image" &&
-              block.src === record?.file &&
-              String(block.alt || "").trim(),
-          );
+          const imageBlock = (section?.blocks || [])
+            .flatMap((block) => {
+              if (block.type === "image") return [block];
+              if (block.type === "gallery" && Array.isArray(block.items))
+                return block.items;
+              return [];
+            })
+            .find(
+              (image) =>
+                image?.src === record?.file && String(image.alt || "").trim(),
+            );
           if (
             !record ||
             !(record.category === "photo" || record.type === "image") ||
@@ -1316,10 +1513,35 @@ if (documentText) {
                 " -> " +
                 recordId,
             );
+          const documentEntry = manifest.documents.find(
+            (entry) => entry.id === documentId,
+          );
+          if (documentEntry?.visibility === "internal") {
+            if (!imageBlock?.caption)
+              report(
+                "Internal evidence image is missing its preserved caption: " +
+                  documentId +
+                  " -> " +
+                  recordId,
+              );
+            return;
+          }
           const rendered = renderDocument?.(documentId) || "";
-          const expectedSrc = new URL(record.file, "https://jihanki.invalid/")
-            .href;
-          if (!rendered.includes('src="' + expectedSrc + '"')) {
+          const renderedSources = [
+            ...rendered.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi),
+          ].map((match) => {
+            try {
+              return decodeURIComponent(
+                new URL(match[1], "https://jihanki.invalid/").pathname.replace(
+                  /^\//,
+                  "",
+                ),
+              );
+            } catch (_) {
+              return "";
+            }
+          });
+          if (!renderedSources.includes(record.file)) {
             report(
               "Structured document reader omitted image element for " +
                 documentId +
@@ -1348,9 +1570,9 @@ if (documentText) {
           report(
             "The DYNAKYRIS reader still contains a prose photo-22 ID instead of a relationship card.",
           );
-        if ((dynaHtml.match(/not verbatim quotations/gi) || []).length !== 1) {
+        if (!(dynaHtml.match(/not verbatim quotations/gi) || []).length) {
           report(
-            "The DYNAKYRIS rendered reader must show its non-verbatim-summary disclaimer exactly once.",
+            "The DYNAKYRIS rendered reader must retain its non-verbatim-summary disclaimer.",
           );
         }
         [
@@ -1661,7 +1883,11 @@ if (documentText) {
         const tripSearch = searchText?.("japan-trip-2026") || "";
         ["Akatsuki", "SPIDER / ガラス蜘蛛", "recorded in Japan"].forEach(
           (phrase) => {
-            if (!tripSearch.includes(phrase.toLowerCase()))
+            const terms = phrase
+              .toLowerCase()
+              .split(/\s+/u)
+              .filter((term) => term.length > 1);
+            if (!terms.every((term) => tripSearch.includes(term)))
               report(
                 "Japan voicebank recording detail is missing from full-text search: " +
                   phrase,

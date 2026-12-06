@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 2,
+  "documents": [
+    {
+      "id": "fuji-six-yokai",
+      "title": "富士山六大妖怪 / Six Yokai of Mount Fuji",
+      "date": "2026",
+      "documentType": "creative-work",
+      "status": "published",
+      "visibility": "public",
+      "path": "documents/creative/fuji-six-yokai/document.json",
+      "editorialPath": "editorial/documents/fuji-six-yokai/editorial.json"
+    },
+    {
+      "id": "aokigahara-pentalogy",
+      "title": "FUJI SONIC PI — AOKIGAHARA PENTALOGY",
+      "date": "2026",
+      "documentType": "project-dossier",
+      "status": "evolving",
+      "visibility": "public",
+      "path": "documents/projects/aokigahara-pentalogy/document.json",
+      "editorialPath": "editorial/documents/aokigahara-pentalogy/editorial.json"
+    },
+    {
+      "id": "kadoya-shoten-miura",
+      "title": "三浦正重さん — かどや商店 / Kadoya Shoten",
+      "date": "2026",
+      "documentType": "person-place-memory",
+      "status": "preserved",
+      "visibility": "public",
+      "path": "documents/people-places/kadoya-shoten-miura/document.json",
+      "editorialPath": "editorial/documents/kadoya-shoten-miura/editorial.json"
+    },
+    {
+      "id": "japan-trip-2026",
+      "title": "Japan / Field Notes, July–August 2026",
+      "date": "2026",
+      "documentType": "travel-journal",
+      "status": "archive",
+      "visibility": "public",
+      "path": "documents/journeys/japan-trip-2026/document.json",
+      "editorialPath": "editorial/documents/japan-trip-2026/editorial.json"
+    },
+    {
+      "id": "daily-2026-07-20",
+      "title": "Departure — 20 July 2026",
+      "date": "2026-07-20",
+      "documentType": "travel-diary",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "events/2026/07/20-daily-2026-07-20/document.json",
+      "editorialPath": "editorial/documents/daily-2026-07-20/editorial.json"
+    },
+    {
+      "id": "daily-2026-07-21",
+      "title": "Transit / Arrival — 21 July 2026",
+      "date": "2026-07-21",
+      "documentType": "travel-diary",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "events/2026/07/21-daily-2026-07-21/document.json",
+      "editorialPath": "editorial/documents/daily-2026-07-21/editorial.json"
+    },
+    {
+      "id": "daily-2026-07-22",
+      "title": "Entering the Territory — 22 July 2026",
+      "date": "2026-07-22",
+      "documentType": "travel-diary",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "events/2026/07/22-daily-2026-07-22/document.json",
+      "editorialPath": "editorial/documents/daily-2026-07-22/editorial.json"
+    },
+    {
+      "id": "daily-2026-07-23",
+      "title": "The Local Map — 23 July 2026",
+      "date": "2026-07-23",
+      "documentType": "travel-diary",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "events/2026/07/23-daily-2026-07-23/document.json",
+      "editorialPath": "editorial/documents/daily-2026-07-23/editorial.json"
+    },
+    {
+      "id": "daily-2026-07-24",
+      "title": "Tokyo / The Invisible City — 24 July 2026",
+      "date": "2026-07-24",
+      "documentType": "travel-diary",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "events/2026/07/24-daily-2026-07-24/document.json",
+      "editorialPath": "editorial/documents/daily-2026-07-24/editorial.json"
+    },
+    {
+      "id": "daily-2026-07-25",
+      "title": "Water / Uno-Misaki — 25 July 2026",
+      "date": "2026-07-25",
+      "documentType": "travel-diary",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "events/2026/07/25-daily-2026-07-25/document.json",
+      "editorialPath": "editorial/documents/daily-2026-07-25/editorial.json"
+    },
+    {
+      "id": "daily-2026-07-26",
+      "title": "Toys / Rituals / Shrines — 26 July 2026",
+      "date": "2026-07-26",
+      "documentType": "travel-diary",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "events/2026/07/26-daily-2026-07-26/document.json",
+      "editorialPath": "editorial/documents/daily-2026-07-26/editorial.json"
+    },
+    {
+      "id": "daily-2026-07-27",
+      "title": "Manyō / Mountain Ascent — 27 July 2026",
+      "date": "2026-07-27",
+      "documentType": "travel-diary",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "events/2026/07/27-daily-2026-07-27/document.json",
+      "editorialPath": "editorial/documents/daily-2026-07-27/editorial.json"
+    },
+    {
+      "id": "daily-2026-07-28",
+      "title": "Tokyo / Accepted & Rejected Places — 28 July 2026",
+      "date": "2026-07-28",
+      "documentType": "travel-diary",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "events/2026/07/28-daily-2026-07-28/document.json",
+      "editorialPath": "editorial/documents/daily-2026-07-28/editorial.json"
+    },
+    {
+      "id": "daily-2026-07-29",
+      "title": "Ryugu Cave / Koyodai — 29 July 2026",
+      "date": "2026-07-29",
+      "documentType": "travel-diary",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "events/2026/07/29-daily-2026-07-29/document.json",
+      "editorialPath": "editorial/documents/daily-2026-07-29/editorial.json"
+    },
+    {
+      "id": "daily-2026-07-31",
+      "title": "Gakupo Birthday — 31 July 2026",
+      "date": "2026-07-31",
+      "documentType": "travel-diary",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "events/2026/07/31-daily-2026-07-31/document.json",
+      "editorialPath": "editorial/documents/daily-2026-07-31/editorial.json"
+    },
+    {
+      "id": "daily-2026-08-01",
+      "title": "Entering Fuji — 1 August 2026",
+      "date": "2026-08-01",
+      "documentType": "travel-diary",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "events/2026/08/01-daily-2026-08-01/document.json",
+      "editorialPath": "editorial/documents/daily-2026-08-01/editorial.json"
+    },
+    {
+      "id": "daily-2026-08-02",
+      "title": "Hanabi — 2 August 2026",
+      "date": "2026-08-02",
+      "documentType": "travel-diary",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "events/2026/08/02-daily-2026-08-02/document.json",
+      "editorialPath": "editorial/documents/daily-2026-08-02/editorial.json"
+    },
+    {
+      "id": "daily-2026-08-03",
+      "title": "Machines / Memory / The Hidden History — 3 August 2026",
+      "date": "2026-08-03",
+      "documentType": "travel-diary",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "events/2026/08/03-daily-2026-08-03/document.json",
+      "editorialPath": "editorial/documents/daily-2026-08-03/editorial.json"
+    },
+    {
+      "id": "daily-2026-08-18",
+      "title": "Last Morning on the Boards — 18 August 2026",
+      "date": "2026-08-18",
+      "documentType": "travel-diary",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "events/2026/08/18-daily-2026-08-18/document.json",
+      "editorialPath": "editorial/documents/daily-2026-08-18/editorial.json"
+    },
+    {
+      "id": "daily-2026-08-road-trip",
+      "title": "Kawaguchiko — Kyoto — Osaka — Kawaguchiko: Two-day road journey",
+      "date": "2026-08",
+      "documentType": "travel-diary",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "events/2026/08/road-trip/document.json",
+      "editorialPath": "editorial/documents/daily-2026-08-road-trip/editorial.json"
+    },
+    {
+      "id": "first-jihanki-note",
+      "title": "First Jihanki — Project Origin",
+      "date": "2026-07-22",
+      "documentType": "field-note",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "documents/field-notes/first-jihanki-note/document.json",
+      "editorialPath": "editorial/documents/first-jihanki-note/editorial.json"
+    },
+    {
+      "id": "dynakyris-japan-corroborations",
+      "title": "DYNAKYRIS — Selected Japan Diary Extracts",
+      "date": "2026-08",
+      "documentType": "companion-diary-summary",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "documents/people-places/dynakyris-japan-corroborations/document.json",
+      "editorialPath": "editorial/documents/dynakyris-japan-corroborations/editorial.json"
+    },
+    {
+      "id": "event-2026-08-15-nagahama-furusato-festival",
+      "title": "Nagahama Furusato Festival",
+      "date": "2026-08-15",
+      "documentType": "event-memory",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "events/2026/08/15-event-2026-08-15-nagahama-furusato-festival/document.json",
+      "editorialPath": "editorial/documents/event-2026-08-15-nagahama-furusato-festival/editorial.json"
+    },
+    {
+      "id": "takismana-fujisan",
+      "title": "Fujisan",
+      "date": "2026-08-01",
+      "documentType": "first-person-account",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "documents/accounts/takismana-fujisan/document.json",
+      "editorialPath": "editorial/documents/takismana-fujisan/editorial.json"
+    },
+    {
+      "id": "takismana-katori",
+      "title": "Katori",
+      "date": "2026",
+      "documentType": "first-person-account",
+      "status": "source-derived",
+      "visibility": "public",
+      "path": "documents/accounts/takismana-katori/document.json",
+      "editorialPath": "editorial/documents/takismana-katori/editorial.json"
+    },
+    {
+      "id": "shiawase-ga-kowai",
+      "title": "しあわせがこわい / I’m Afraid of Happiness",
+      "date": "2026",
+      "documentType": "creative-work",
+      "status": "published",
+      "visibility": "public",
+      "path": "documents/creative/shiawase-ga-kowai/document.json"
+    },
+    {
+      "id": "photo-identification-evidence",
+      "title": "Internal photo identification evidence — event and location checks",
+      "date": "2026-11-27",
+      "documentType": "internal-research-note",
+      "status": "internal",
+      "visibility": "internal",
+      "path": "documents/research/internal/photo-identification-evidence/document.json",
+      "editorialPath": "editorial/documents/photo-identification-evidence/editorial.json"
+    },
+    {
+      "id": "julia-photo-review-entry-127",
+      "title": "Julia's photo review — Entry 127",
+      "date": "2026-12-01",
+      "documentType": "internal-editorial-brief",
+      "status": "internal",
+      "visibility": "internal",
+      "path": "documents/editorial/internal/julia-photo-review-entry-127/document.json",
+      "editorialPath": "editorial/documents/julia-photo-review-entry-127/editorial.json"
+    },
+    {
+      "id": "julia-photo-review-entry-129",
+      "title": "Julia's photo review — Entry 129",
+      "date": "2026-12-01",
+      "documentType": "internal-editorial-brief",
+      "status": "internal",
+      "visibility": "internal",
+      "path": "documents/editorial/internal/julia-photo-review-entry-129/document.json",
+      "editorialPath": "editorial/documents/julia-photo-review-entry-129/editorial.json"
+    }
+  ]
+}

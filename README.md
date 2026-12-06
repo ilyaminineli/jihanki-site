@@ -12,39 +12,46 @@ The project began during the July 2026 stay of Eli Minin Eli and Takismana at SA
 
 The eight physical selectors open photographs, video, music, sound, UTAU, documents, notes and performances. Other parts of the cabinet provide the Memory Map, Chronology, Search, record relationships, Collection, receipts, Sound Lab, Archive Listening, Memory Traces and Maintenance.
 
-**JIHANKI itself is the game.** The original cabinet remains on screen while the CRT shows archive records, machine interiors, clues, investigations and service views. Visitors explore within that cabinet; they do not enter a separate game page. `game.html` is a historical standalone prototype, not the player-facing entry point. See [the Machine Integration Contract](./docs/project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md) and [Development Milestones](./docs/project/DEVELOPMENT_MILESTONES.md).
+**JIHANKI itself is the game.** The original cabinet remains on screen while the CRT shows archive records, machine interiors, clues, investigations and service views. Visitors explore within that cabinet.
 
 Saved works, shelves, receipts and visitor history stay in the browser. Sound Lab is for working with field textures and effects. Event recordings keep their dates and context; Archive Listening lists composed musical works.
 
 ## Repository map
 
-| Path                                                                         | Contents                                                                                                                                        |
-| ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `index.html`                                                                 | Sole player-facing JIHANKI application: persistent cabinet, physical hit areas, CRT, archive and machine-hosted gameplay                        |
-| `robots.txt` / `sitemap.xml`                                                 | Crawler access and canonical public-page discovery                                                                                              |
-| `game.html`                                                                  | Historical standalone prototype; not an approved game entry point and to be retired after reusable logic/content is integrated into the cabinet |
-| `assets/`                                                                    | Cabinet artwork, placeholder and geographic reference artwork                                                                                   |
-| `data/archive.js`                                                            | Stable visitor-facing catalogue records and media references                                                                                    |
-| `data/documents.json`                                                        | Long-form archive documents, project dossiers, claims and citations                                                                             |
-| `data/media-manifest.json`                                                   | Exact inventory of files under `media/`                                                                                                         |
-| `data/game/`                                                                 | Structured world, scene, object and quest definitions                                                                                           |
-| `data/game-soundscape.json`                                                  | Shared-audio soundscape handoff for the first game scene                                                                                        |
-| `media/`                                                                     | Source photographs, audio, music and video                                                                                                      |
-| `js/`                                                                        | Archive, map, collection, audio, relationship and navigation modules                                                                            |
-| `js/game/`                                                                   | Modular game-state and scene logic to be integrated into the existing cabinet/CRT; not a separate player-facing application                     |
-| `css/`                                                                       | Active machine/archive styles and retained view-specific CSS extraction sources                                                                 |
-| `projects/aokigahara/`                                                       | Standalone FUJI SONIC PI / AOKIGAHARA dossier                                                                                                   |
-| `docs/`                                                                      | Art-game direction, the binding machine-integration contract, agent prompts, collaborator handoffs and implementation records                   |
-| `scripts/`                                                                   | Media-manifest generation and integrity/interface validators                                                                                    |
-| `tests/game-core.test.mjs`                                                   | Deterministic game-state and save tests                                                                                                         |
-| `docs/implementation/archive/CABINET_FORECOURT_IMPLEMENTATION_HISTORICAL.md` | Game architecture decisions, save model and implementation notes                                                                                |
-| `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`                                | Collaborator playtest protocol                                                                                                                  |
-| `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md`                               | Audio provenance, shared mute contract and sound cues                                                                                           |
-| `.github/workflows/validate-archive.yml`                                     | Automated Node syntax and archive validation                                                                                                    |
-| `sw.js`                                                                      | Offline app-shell and runtime caching                                                                                                           |
+| Path                                                                         | Contents                                                                                                                           |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `index.html`                                                                 | Sole player-facing JIHANKI application: persistent cabinet, physical hit areas, CRT, archive and machine-hosted gameplay           |
+| `robots.txt` / `sitemap.xml`                                                 | Crawler access and canonical public-page discovery                                                                                 |
+| `game.html`                                                                  | Compatibility redirect to `index.html`; not a playable game destination                                                            |
+| `assets/`                                                                    | Cabinet artwork, placeholder and geographic reference artwork                                                                      |
+| `data/archive.js`                                                            | Stable visitor-facing catalogue records and media references                                                                       |
+| `data/documents/index.json`                                                  | Canonical manifest mapping stable document IDs to individual bodies and editorial sidecars                                         |
+| `data/documents/` and `data/events/`                                         | Function-organised documents and date-organised event accounts                                                                     |
+| `data/documents/search-index.json` / `data/events/index.json`                | Generated visitor search terms and event/date projection                                                                           |
+| `data/editorial/documents/`                                                  | Source provenance, claims and citation sidecars used for integrity checks, not visitor rendering                                   |
+| `data/media-manifest.json`                                                   | Exact inventory of files under `media/`                                                                                            |
+| `data/game/`                                                                 | Structured world, scene, object and quest definitions                                                                              |
+| `data/game-soundscape.json`                                                  | Shared-audio soundscape handoff for the first game scene                                                                           |
+| `media/`                                                                     | Source photographs, audio, music and video                                                                                         |
+| `js/`                                                                        | Archive, map, collection, audio, relationship and navigation modules                                                               |
+| `js/game/`                                                                   | Cabinet host adapter plus an unmounted legacy ESM app/core/save path; see the M11 runtime map                                      |
+| `css/`                                                                       | Active machine/archive styles and retained view-specific CSS extraction sources                                                    |
+| `projects/aokigahara/`                                                       | Standalone FUJI SONIC PI / AOKIGAHARA dossier                                                                                      |
+| `docs/`                                                                      | Artistic direction, living-archive research/specification, milestones, authoring guides, agent workflow and implementation records |
+| `scripts/`                                                                   | Media-manifest generation and integrity/interface validators                                                                       |
+| `tests/game-core.test.mjs`                                                   | Legacy ESM state/save regression tests retained pending M11 runtime/save consolidation                                             |
+| `docs/implementation/archive/CABINET_FORECOURT_IMPLEMENTATION_HISTORICAL.md` | Game architecture decisions, save model and implementation notes                                                                   |
+| `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`                                | Collaborator playtest protocol                                                                                                     |
+| `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md`                               | Audio provenance, shared mute contract and sound cues                                                                              |
+| `.github/workflows/validate-archive.yml`                                     | Automated Node syntax and archive validation                                                                                       |
+| `sw.js`                                                                      | Offline app-shell and runtime caching                                                                                              |
 
 ## Structured archive content
 
-`data/archive.js` defines catalogue records and their stable IDs. Long-form visitor content, creative writing, research claims, testimony and source citations are stored in `data/documents.json`. Catalogue records open that content through `documentId`, and full-text search indexes the same structured documents.
+`data/archive.js` defines catalogue records and their stable IDs. Long-form visitor content lives in one JSON body per document under `data/documents/` or `data/events/`, located by `data/documents/index.json`. The visitor reader loads a body only when its record is opened; public search uses the compact `data/documents/search-index.json`. Source provenance, claims and citations are retained in editorial sidecars under `data/editorial/documents/` and excluded from visitor rendering and search.
 
 **Status:** Experimental and actively maintained.
+
+## Project documentation
+
+Start with the [documentation index](docs/README.md). The current experience direction is the [Living Archive and Systemic Experience Research](docs/design/research/2026-12-05-JIHANKI-LIVING-ARCHIVE-REINVENTION-RESEARCH.md), its [design specification](docs/superpowers/specs/2026-12-05-jihanki-living-archive-design.md), and the [M11–M17 implementation plan](docs/superpowers/plans/2026-12-05-jihanki-living-archive-plan.md). For current boot/runtime ownership and visitor navigation, use the [Runtime and Visitor Experience Map](docs/implementation/RUNTIME_AND_VISITOR_EXPERIENCE_MAP.md). Content contributors should begin with the [authoring guide](docs/authoring/README.md).

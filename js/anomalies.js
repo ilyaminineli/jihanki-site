@@ -1,4 +1,5 @@
 /* Rare authored machine responses. */
+/* Do not modify their contents */
 (function () {
   const RESPONSES = [
     ["UNREGISTERED MEMORY DETECTED", "SOURCE RECORD NOT FOUND"],

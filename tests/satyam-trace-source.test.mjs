@@ -3,7 +3,11 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createBrowserHarness } from "./helpers/browser-harness.mjs";
 
-const documentsUrl = new URL("../data/documents.json", import.meta.url);
+const documentsIndexUrl = new URL(
+  "../data/documents/index.json",
+  import.meta.url,
+);
+const dataRootUrl = new URL("../data/", import.meta.url);
 const manifestUrl = new URL("../data/media-manifest.json", import.meta.url);
 
 test("the Satyam 1 trace uses existing, source-backed archive records and media", async () => {
@@ -33,7 +37,7 @@ test("the Satyam 1 trace uses existing, source-backed archive records and media"
   assert.equal(earlier.type, "image");
   assert.equal(
     earlier.file,
-    "media/photo/photos_from_japan/3.8.26.12.19-2.png",
+    "media/photo/photos_from_japan/August/3/3.8.26.12.19-2.png",
   );
   assert.match(earlier.description, /earlier ridge\/lookout photograph/i);
 
@@ -44,7 +48,7 @@ test("the Satyam 1 trace uses existing, source-backed archive records and media"
   assert.equal(present.type, "image");
   assert.equal(
     present.file,
-    "media/photo/photos_from_japan/addition_4/addition_4 (1).jpg",
+    "media/photo/photos_from_japan/addition_4 (1).jpg",
   );
   assert.match(present.description, /present-day grassy clearing/i);
   assert.match(
@@ -52,21 +56,34 @@ test("the Satyam 1 trace uses existing, source-backed archive records and media"
     /does not show the former Satyam No\. 7 sarin-production plant/i,
   );
 
-  const documents = JSON.parse(await readFile(documentsUrl, "utf8"));
-  const chapter = documents.documents.find(
-    (document) => document.id === visit.documentId,
+  const index = JSON.parse(await readFile(documentsIndexUrl, "utf8"));
+  const documentEntry = index.documents.find(
+    (entry) => entry.id === visit.documentId,
   );
   assert.ok(
-    chapter,
-    "the visit record must resolve to its canonical structured document",
+    documentEntry,
+    "the visit record must resolve through the canonical manifest",
   );
+  const chapter = JSON.parse(
+    await readFile(new URL(documentEntry.path, dataRootUrl), "utf8"),
+  );
+  const editorial = documentEntry.editorialPath
+    ? JSON.parse(
+        await readFile(
+          new URL(documentEntry.editorialPath, dataRootUrl),
+          "utf8",
+        ),
+      )
+    : null;
+  assert.equal(chapter.id, visit.documentId);
   assert.equal(chapter.status, "source-derived");
+  assert.equal(Object.hasOwn(chapter, "sourceProvenance"), false);
   assert.ok(
-    Array.isArray(chapter.sourceProvenance) &&
-      chapter.sourceProvenance.length > 0,
+    Array.isArray(editorial?.sourceProvenance) &&
+      editorial.sourceProvenance.length > 0,
   );
   assert.ok(
-    chapter.sourceProvenance.some(
+    editorial.sourceProvenance.some(
       (entry) =>
         entry.migrationStatus === "migrated-to-json; source-file-removed",
     ),

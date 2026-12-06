@@ -1,0 +1,12 @@
+{
+  "documentId": "event-2026-08-15-nagahama-furusato-festival",
+  "sourceProvenance": [
+    {
+      "format": "markdown",
+      "gitBlobSha": "ff35b0fab4b436cfeee0d4d3c47511a2de4b553b",
+      "role": "brief source-derived event memory",
+      "migrationStatus": "migrated-to-json; source-file-removed",
+      "runtimeDependency": false
+    }
+  ]
+}

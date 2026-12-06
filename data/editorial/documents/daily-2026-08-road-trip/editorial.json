@@ -1,0 +1,17 @@
+{
+  "documentId": "daily-2026-08-road-trip",
+  "sourceProvenance": [
+    {
+      "format": "markdown",
+      "gitBlobSha": "b8d5e99521075fc45026a29f6a609e4f41a7daa3",
+      "role": "date-specific source-derived travel chapter",
+      "migrationStatus": "migrated-to-json; source-file-removed",
+      "runtimeDependency": false
+    }
+  ],
+  "companionAccountProvenance": {
+    "sourcePath": "docs/notes/records_131_132_kawaguchiko_kyoto_osaka_en.md",
+    "sourceRecordIds": [131, 132],
+    "integrationNote": "Contributor first-person experiences and estimates remain attributed recollections; external reference identifications are labelled separately; unresolved details remain unresolved."
+  }
+}

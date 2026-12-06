@@ -1,18 +1,14 @@
 import { readFile, access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
-import {
-  validateWorld,
-  TRUTH_LAYERS,
-  SPOT_ACTIONS,
-  CONDITION_TYPES,
-} from "../js/game/core.mjs";
+import vm from "node:vm";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const json = async (path) =>
   JSON.parse(await readFile(resolve(root, path), "utf8"));
 const errors = [];
 let world, schema, archiveSource;
+
 try {
   [world, schema, archiveSource] = await Promise.all([
     json("data/game/world.json"),
@@ -24,21 +20,98 @@ try {
   process.exit(1);
 }
 
+// Load exactly the classic global engine stack used by index.html. This keeps
+// repository validation aligned with the runtime mounted by cabinet-host.mjs.
+const runtime = vm.createContext({ console });
+runtime.window = runtime;
+const productionScripts = [
+  "js/game-conditions.js",
+  "js/game-state.js",
+  "js/game-save.js",
+  "js/game-engine.js",
+];
+try {
+  for (const path of productionScripts) {
+    const source = await readFile(resolve(root, path), "utf8");
+    vm.runInContext(source, runtime, { filename: path });
+  }
+} catch (error) {
+  console.error("Production game runtime could not be loaded:", error.message);
+  process.exit(1);
+}
+
+const engineApi = runtime.JIHANKI_GAME_ENGINE;
+const stateApi = runtime.JIHANKI_GAME_STATE;
+if (
+  engineApi?.API_VERSION !== 1 ||
+  typeof engineApi?.validateDefinition !== "function" ||
+  !Array.isArray(stateApi?.TRUTH_LAYERS)
+) {
+  console.error("The production cabinet game engine API is unavailable.");
+  process.exit(1);
+}
+
+const definition = engineApi.validateDefinition(
+  world,
+  world.objects,
+  world.quests,
+);
+if (Array.isArray(definition)) errors.push(...definition);
+
+// The engine validates stable game references against the definition. This
+// separate check proves those IDs also resolve to real canonical archive rows.
 const archiveIds = [
   ...archiveSource.matchAll(/(?:["']id["']|\bid)\s*:\s*["']([^"']+)["']/g),
 ].map((match) => match[1]);
 const knownIds = new Set(archiveIds);
-const archiveRecords = [...knownIds].map((id) => ({ id }));
-errors.push(...validateWorld(world, archiveRecords));
-
-if (
-  (world.scenes || []).some((scene) =>
-    (scene.spots || []).some((spot) => spot.action === "wait"),
-  )
-) {
-  errors.push("game scenes must not expose the inert WAIT action");
+for (const id of world.archiveRecordIds || []) {
+  if (!knownIds.has(id)) {
+    errors.push(
+      "world.archiveRecordIds references missing archive record: " + id,
+    );
+  }
+}
+for (const connection of world.archiveConnections || []) {
+  for (const id of connection.endpointRecordIds || []) {
+    if (!knownIds.has(id)) {
+      errors.push(
+        "archive connection " +
+          connection.id +
+          " references missing archive record: " +
+          id,
+      );
+    }
+  }
+}
+for (const scene of world.scenes || []) {
+  for (const id of scene.archiveRecordIds || []) {
+    if (!knownIds.has(id))
+      errors.push(
+        "scene " + scene.id + " references missing archive record: " + id,
+      );
+  }
+  for (const spot of scene.spots || scene.hotspots || []) {
+    const id = spot.archiveRecordId || spot.recordId;
+    if (id && !knownIds.has(id)) {
+      errors.push(
+        "hotspot " + spot.id + " references missing archive record: " + id,
+      );
+    }
+  }
+}
+for (const group of [...(world.objects || []), ...(world.quests || [])]) {
+  for (const id of group.sourceRecordIds || []) {
+    if (!knownIds.has(id)) {
+      errors.push(
+        group.id + " references missing source archive record: " + id,
+      );
+    }
+  }
 }
 
+// Schema enums describe the data vocabulary that can be authored. The active
+// engine is authoritative for whether used actions/conditions can execute;
+// schema validation ensures those authored values are representable.
 if (
   schema?.$schema !== "https://json-schema.org/draft/2020-12/schema" ||
   !schema?.$defs
@@ -47,29 +120,68 @@ if (
 }
 if (schema?.properties?.schemaVersion?.const !== 1)
   errors.push("the world schema must require schemaVersion 1");
-const enums = [
-  ["truthLayer", schema?.$defs?.truthLayer?.enum, TRUTH_LAYERS],
-  ["spot action", schema?.$defs?.spot?.properties?.action?.enum, SPOT_ACTIONS],
-  [
-    "condition type",
-    schema?.$defs?.condition?.properties?.type?.enum,
-    CONDITION_TYPES,
-  ],
-];
-for (const [name, actual, expected] of enums) {
-  if (JSON.stringify(actual) !== JSON.stringify(expected))
-    errors.push("schema vocabulary mismatch: " + name);
+if (
+  JSON.stringify(schema?.$defs?.truthLayer?.enum) !==
+  JSON.stringify(stateApi.TRUTH_LAYERS)
+) {
+  errors.push("schema vocabulary mismatch: truthLayer");
 }
-for (const id of world.archiveRecordIds || []) {
-  if (!knownIds.has(id))
-    errors.push(
-      "world.archiveRecordIds references missing archive record: " + id,
-    );
+const actionEnum = schema?.$defs?.spot?.properties?.action?.enum;
+if (!Array.isArray(actionEnum))
+  errors.push("schema vocabulary is missing the spot action enum");
+const usedActions = new Set(
+  (world.scenes || []).flatMap((scene) =>
+    (scene.spots || scene.hotspots || []).map((spot) => spot.action),
+  ),
+);
+for (const action of usedActions) {
+  if (!actionEnum?.includes(action))
+    errors.push("schema spot action enum is missing used action: " + action);
+}
+const conditionEnum = schema?.$defs?.condition?.properties?.type?.enum;
+if (!Array.isArray(conditionEnum))
+  errors.push("schema vocabulary is missing the condition type enum");
+
+function collectConditionTypes(value, target = new Set()) {
+  if (Array.isArray(value)) {
+    for (const item of value) collectConditionTypes(item, target);
+  } else if (value && typeof value === "object") {
+    if (typeof value.type === "string") target.add(value.type);
+  }
+  return target;
+}
+const authoredConditions = [];
+for (const quest of world.quests || []) {
+  authoredConditions.push(
+    quest.startConditions,
+    quest.completionConditions,
+    quest.solutionConditions,
+  );
+}
+for (const scene of world.scenes || []) {
+  for (const exit of scene.exits || [])
+    authoredConditions.push(exit?.conditions);
+  for (const spot of scene.spots || scene.hotspots || [])
+    authoredConditions.push(spot.conditions);
+}
+for (const type of collectConditionTypes(authoredConditions)) {
+  if (!conditionEnum?.includes(type))
+    errors.push("schema condition enum is missing used type: " + type);
+}
+
+if (
+  (world.scenes || []).some((scene) =>
+    (scene.spots || scene.hotspots || []).some(
+      (spot) => spot.action === "wait",
+    ),
+  )
+) {
+  errors.push("game scenes must not expose the inert WAIT action");
 }
 for (const path of [
   world.audio?.ambient,
   "assets/jihanki_main.png",
-  "media/photo/photos_from_japan/9.8.26.20.29.png",
+  "media/photo/photos_from_japan/August/9/9.8.26.20.29.png",
 ]) {
   if (!path) continue;
   try {
@@ -85,6 +197,7 @@ if (
   "fictional"
 )
   errors.push("machine-interior must be explicitly fictional");
+
 const threeMarks = world.quests?.find(
   (quest) => quest.id === "quest-three-marks",
 );
@@ -119,7 +232,11 @@ if (errors.length) {
   for (const error of errors) console.error(" - " + error);
   process.exit(1);
 }
-console.log("JIHANKI game validation passed.");
+console.log(
+  "JIHANKI game validation passed using production cabinet engine API v" +
+    engineApi.API_VERSION +
+    ".",
+);
 console.log(
   "Scenes: " +
     world.scenes.length +
