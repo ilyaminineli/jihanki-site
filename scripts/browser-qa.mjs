@@ -903,10 +903,10 @@ async function runViewport(browser, spec) {
 
   await activate(page.locator("#video"));
   await page.locator("#artifact.open").waitFor({ state: "visible", timeout: 10000 });
-  const recordReturnPanel = page.locator(
+  const temporaryRecordReturnPanel = page.locator(
     '#artifact-content .trace-navigation-panel[data-trace-navigation="archive-return"]',
   );
-  await recordReturnPanel.waitFor({ state: "visible", timeout: 10000 });
+  await temporaryRecordReturnPanel.waitFor({ state: "visible", timeout: 10000 });
   const openRecordText = await page.locator("#artifact-content").innerText();
   if (!/A single machine under shelter/i.test(openRecordText))
     fail(spec.name + ": B1 did not open the canonical PHOTO-02 archive record.");
