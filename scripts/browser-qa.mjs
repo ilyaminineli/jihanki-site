@@ -872,8 +872,8 @@ async function runViewport(browser, spec) {
   if (
     !/TRACE SOURCES/i.test(initialSlotEvidence) ||
     (await initialSourceRows.count()) !== 3 ||
-    (await initialSourceRows.locator(".is-unread").count()) !== 3 ||
-    /\\b\\d+\\s*\\/\\s*\\d+\\b/.test(initialSlotEvidence)
+    (await page.locator("#screen-content .crt-game-slot-evidence__sources li.is-unread").count()) !== 3 ||
+    /\d+\s*\/\s*\d+/.test(initialSlotEvidence)
   )
     fail(spec.name + ": the PHOTO slot must list its three canonical sources without aggregate fractions.");
   if (
@@ -894,23 +894,24 @@ async function runViewport(browser, spec) {
   await slotReturnPanel.waitFor({ state: "visible", timeout: 10000 });
   await activate(slotReturnPanel.locator('[data-game-trace-action="slot"]'));
   await page.locator("#screen-content .crt-game-slot-evidence").waitFor({
-    state: "visible",
-    timeout: 10000,
-  });
-  const returnedSlotEvidence = await page
+    state: "visible",  const returnedSlotEvidence = await page
     .locator("#screen-content .crt-game-slot-evidence")
     .innerText();
   const returnedSourceRows = page.locator(
     "#screen-content .crt-game-slot-evidence__sources li",
   );
-  const returnedReadRows = await returnedSourceRows.locator(".is-read").count();
-  const returnedUnreadRows = await returnedSourceRows.locator(".is-unread").count();
+  const returnedReadRows = await page.locator(
+    "#screen-content .crt-game-slot-evidence__sources li.is-read",
+  ).count();
+  const returnedUnreadRows = await page.locator(
+    "#screen-content .crt-game-slot-evidence__sources li.is-unread",
+  ).count();
   if (
     returnedReadRows !== 1 ||
     returnedUnreadRows !== 2 ||
-    /\\b\\d+\\s*\\/\\s*\\d+\\b/.test(returnedSlotEvidence)
+    /\\d+\s*\/\s*\d+/.test(returnedSlotEvidence)
   )
-    fail(spec.name + ": returning from photo-02 must preserve per-record READ/UNREAD states without a fraction.");
+    fail(spec.name + ": returning from photo-02 must preserve per-record READ/UNREAD states without a fraction.");ates without a fraction.");
 
   if (
     (await page
@@ -1125,11 +1126,8 @@ async function runViewport(browser, spec) {
       })),
     };
   });
-  if (!/6\s*\/\s*6 SOURCES READ/i.test(memoryWeaveState.screenText))
-    fail(
-      spec.name +
-        ": Memory Weave did not register all five canonical source records as read.",
-    );
+  if (/\d+\s*\/\s*\d+|SOURCES READ/i.test(memoryWeaveState.screenText))
+    fail(spec.name + ": Memory Weave must show relationship states without a small aggregate source count.");
   if (
     memoryWeaveState.rows.length !== 2 ||
     memoryWeaveState.rows.some((row) => !row.connected)
@@ -1580,7 +1578,7 @@ async function runViewport(browser, spec) {
   });
   if (
     memoryWeaveReentry.currentView !== "game" ||
-    !/6\s*\/\s*6 SOURCES READ/i.test(memoryWeaveReentry.screenText) ||
+    /\d+\s*\/\s*\d+|SOURCES READ/i.test(memoryWeaveReentry.screenText) ||
     memoryWeaveReentry.connectedRows !== 2 ||
     !["photo-251", "photo-206", "daily-2026-07-25", "sound-12", "tunnel"].every(
       (id) => memoryWeaveReentry.viewedArchiveRecordIds.includes(id),
