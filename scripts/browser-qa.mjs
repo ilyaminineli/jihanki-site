@@ -969,6 +969,41 @@ async function runViewport(browser, spec) {
     fail(spec.name + ": the Memory Weave return pictogram did not restore Cabinet Forecourt.");
   forecourtActionCoverage.push("B3–B4 / pictogram links / return routing");
 
+  // Physical COIN must update the existing A4 marquee without replacing the active CRT.
+  await page.evaluate(() => {
+    if (window.JIHANKI_ANOMALIES)
+      window.JIHANKI_ANOMALIES.maybe = () => false;
+  });
+  await activate(page.locator("#coin-button"));
+  await page.waitForFunction(
+    () =>
+      Boolean(document.querySelector("#screen-content .crt-game-scene")) &&
+      /COIN ACCEPTED/i.test(
+        document.querySelector("#screen-content .crt-game-notice-copy")
+          ?.textContent || "",
+      ),
+    null,
+    { timeout: 10000 },
+  );
+  const coinFeedbackState = await page.evaluate(() => ({
+    sceneVisible: Boolean(document.querySelector("#screen-content .crt-game-scene")),
+    readerVisible: Boolean(document.querySelector("#screen-content .crt-game-reader")),
+    notice: document.querySelector("#screen-content .crt-game-notice-copy")?.textContent || "",
+    fallbackInserted: Boolean(document.querySelector("#screen-content [data-back-to-trace]")),
+    title: document.querySelector("#screen-content .crt-game-heading h1")?.textContent || "",
+    activeSlot: document.querySelector("#products .product[data-game-hotspot='photo-two']") !== null,
+  }));
+  if (
+    !coinFeedbackState.sceneVisible ||
+    !coinFeedbackState.readerVisible ||
+    !/COIN ACCEPTED/i.test(coinFeedbackState.notice) ||
+    coinFeedbackState.fallbackInserted ||
+    !/CABINET FORECOURT/i.test(coinFeedbackState.title) ||
+    !coinFeedbackState.activeSlot
+  )
+    fail(spec.name + ": pressing COIN must preserve the active trace and report through A4. " + JSON.stringify(coinFeedbackState));
+  forecourtActionCoverage.push("COIN / A4 feedback / preserve live scene");
+
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-return-trace-slots.png"),
     fullPage: true,
@@ -989,17 +1024,23 @@ async function runViewport(browser, spec) {
       if (!screenRect) return null;
       const actual = [
         "#screen-content .crt-game-header",
-        "#screen-content .crt-game-main",
-        "#screen-content .crt-game-status",
+        "#screen-content .crt-game-reader",
       ].map((selector) => ({ selector, rect: read(selector) }));
+      const readerRect = actual[1]?.rect;
+      const main = read("#screen-content .crt-game-main");
+      const statusBand = read("#screen-content .crt-game-status");
       const notice = read("#screen-content .crt-game-notice");
-      const statusBand = actual[2]?.rect;
-      const tickerInsideA4 = Boolean(
-        notice && statusBand &&
-        notice.left >= statusBand.left - 1 &&
-        notice.top >= statusBand.top - 1 &&
-        notice.left + notice.width <= statusBand.left + statusBand.width + 1 &&
-        notice.top + notice.height <= statusBand.top + statusBand.height + 1
+      const contains = (outer, inner) =>
+        Boolean(outer && inner &&
+          inner.left >= outer.left - 1 &&
+          inner.top >= outer.top - 1 &&
+          inner.left + inner.width <= outer.left + outer.width + 1 &&
+          inner.top + inner.height <= outer.top + outer.height + 1);
+      const mainInsideReader = contains(readerRect, main);
+      const statusInsideReader = contains(readerRect, statusBand);
+      const tickerInsideA4 = contains(statusBand, notice);
+      const readerKeepsA4OutsideScroll = Boolean(
+        main && statusBand && main.bottom <= statusBand.top + 1
       );
       const credit = read("#screen .credit-display");
       const headerText = read("#screen-content .crt-game-header > span:first-child");
@@ -1015,8 +1056,14 @@ async function runViewport(browser, spec) {
           bottom: screenRect.bottom,
         },
         actual,
+        readerRect,
+        main,
+        statusBand,
         notice,
+        mainInsideReader,
+        statusInsideReader,
         tickerInsideA4,
+        readerKeepsA4OutsideScroll,
         credit,
         creditOverlapsHeaderText: intersects(credit, headerText),
         creditOverlapsHeaderStatus: intersects(credit, headerStatus),
@@ -1026,7 +1073,7 @@ async function runViewport(browser, spec) {
   const initialInteractionZones = await readInteractionZoneGeometry();
   const zones = initialInteractionZones?.actual || [];
   if (
-    zones.length !== 3 ||
+    zones.length !== 2 ||
     zones.some(({ rect }) => !rect || rect.width <= 0 || rect.height <= 0) ||
     zones.some(({ rect }) =>
       rect.left < initialInteractionZones.screen.left ||
@@ -1035,13 +1082,21 @@ async function runViewport(browser, spec) {
       rect.top + rect.height > initialInteractionZones.screen.bottom
     ) ||
     zones[0].rect.top + zones[0].rect.height > zones[1].rect.top + 2 ||
-    zones[1].rect.top + zones[1].rect.height > zones[2].rect.top + 2 ||
-    !initialInteractionZones.tickerInsideA4
+    !initialInteractionZones.mainInsideReader ||
+    !initialInteractionZones.statusInsideReader ||
+    !initialInteractionZones.tickerInsideA4 ||
+    !initialInteractionZones.readerKeepsA4OutsideScroll
   )
     fail(
       spec.name +
-        ": A2/A3 must share one reader while A4 remains a separate visible ticker within the screen safe area. " +
-        JSON.stringify({ zones, notice: initialInteractionZones.notice }),
+        ": A2/A3 and A4 must share one CRT reader frame, with A4 fixed outside the scrolling text region. " +
+        JSON.stringify({
+          zones,
+          reader: initialInteractionZones.readerRect,
+          main: initialInteractionZones.main,
+          status: initialInteractionZones.statusBand,
+          notice: initialInteractionZones.notice,
+        }),
     );
   if (
     !initialInteractionZones?.credit ||
