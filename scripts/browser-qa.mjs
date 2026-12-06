@@ -1014,8 +1014,19 @@ async function runViewport(browser, spec) {
         },
       }));
       const credit = read("#screen .credit-display");
-      const header = read("#screen-content .crt-game-header");
-      return { actual, credit, header };
+      const headerText = read("#screen-content .crt-game-header > span:first-child");
+      const headerStatus = read("#screen-content .crt-game-system-status");
+      const intersects = (a, b) =>
+        Boolean(a && b && a.left < b.left + b.width && a.left + a.width > b.left &&
+          a.top < b.top + b.height && a.top + a.height > b.top);
+      return {
+        actual,
+        credit,
+        headerText,
+        headerStatus,
+        creditOverlapsHeaderText: intersects(credit, headerText),
+        creditOverlapsHeaderStatus: intersects(credit, headerStatus),
+      };
     });
   const initialInteractionZones = await readInteractionZoneGeometry();
   if (
@@ -1033,6 +1044,12 @@ async function runViewport(browser, spec) {
         ": the CRT bands do not match the Figma A1/A2/A3/A4 safe-zone coordinates. " +
         JSON.stringify(initialInteractionZones?.actual || {}),
     );
+  if (
+    !initialInteractionZones?.credit ||
+    initialInteractionZones.creditOverlapsHeaderText ||
+    initialInteractionZones.creditOverlapsHeaderStatus
+  )
+    fail(spec.name + ": the A1 machine credit display overlaps its system label.");
 
   await activate(page.locator("#game-action-1"));
   await page.waitForFunction(
