@@ -507,6 +507,8 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.match(css, /#screen-content \.crt-game-scene \.crt-game-status\s*\{[^}]*height:\s*13\.13px/);
   assert.match(css, /#screen-content \.crt-game-scene \.crt-game-header\s*\{[^}]*width:\s*100%/);
   assert.match(css, /#screen-content \.crt-game-scene \.crt-game-heading h1\s*\{[^}]*-webkit-line-clamp:\s*2/);
+  assert.match(host, /class="crt-game-main" aria-label="A2 \/ Selected memory preview" tabindex="0"/);
+  assert.match(css, /\.crt-game-scene \.crt-game-main:focus-visible\s*\{/);
   assert.match(css, /#screen-content \.crt-game-scene \.crt-game-description\s*\{[^}]*-webkit-line-clamp:\s*3/);
   assert.match(css, /#screen-content \.crt-game-scene \.crt-game-stage\s*\{[^}]*height:\s*7px/);
   assert.match(css, /#screen \.credit-display\s*\{[^}]*top:\s*18\.53px/);
