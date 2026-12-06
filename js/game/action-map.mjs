@@ -460,3 +460,16 @@ export function resolveCabinetTraceLabel(spot = {}) {
   const label = TRACE_SLOT_LABELS[id] || spot?.shortLabel || spot?.label || id || "TRACE";
   return String(label).trim().replace(/\s+/g, " ").toUpperCase();
 }
+
+
+const TRACE_SLOT_SYMBOLS = Object.freeze({
+  "service-seam": "↪",
+  "archive-thread-entry": "⛓",
+  "channel-return": "↩",
+  "return-from-memory-weave": "↩",
+});
+
+/** Return a restrained pictogram for actions whose meaning is conventional. */
+export function resolveCabinetTraceSymbol(spot = {}) {
+  return TRACE_SLOT_SYMBOLS[String(spot?.id || "")] || "";
+}
