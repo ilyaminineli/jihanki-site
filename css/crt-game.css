@@ -1969,3 +1969,323 @@
   white-space: nowrap;
   border: 0;
 }
+
+
+/* JH-UI-002 / Mobile hierarchy pass.
+   Keep the cabinet verbs inside the lower bay strip and align them to the
+   measured centres of the existing round controls. */
+#game-action-buttons .game-action-caption {
+  width: 150px;
+  min-height: 32px;
+  text-align: center;
+}
+#game-action-buttons .game-action-caption[data-game-action-caption="button_1"] { left: 82px; top: 832px; }
+#game-action-buttons .game-action-caption[data-game-action-caption="button_2"] { left: 238px; top: 832px; }
+#game-action-buttons .game-action-caption[data-game-action-caption="button_3"] { left: 393px; top: 832px; }
+#game-action-buttons .game-action-caption[data-game-action-caption="button_4"] { left: 549px; top: 832px; }
+#game-action-buttons .game-action-caption[data-game-action-caption="button_5"] { left: 82px; top: 1154px; }
+#game-action-buttons .game-action-caption[data-game-action-caption="button_6"] { left: 238px; top: 1154px; }
+#game-action-buttons .game-action-caption[data-game-action-caption="button_7"] { left: 393px; top: 1154px; }
+#game-action-buttons .game-action-caption[data-game-action-caption="button_8"] { left: 549px; top: 1154px; }
+
+/* Two distinct header rows prevent the machine state from colliding with the
+   long JIHANKI / CRT label on narrow screens. */
+#screen-content .crt-game-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 5px 8px;
+  padding-bottom: 7px;
+}
+#screen-content .crt-game-header > span:first-child {
+  flex: 0 0 100%;
+  max-width: 100%;
+  font-size: 9px;
+  line-height: 1.3;
+}
+#screen-content .crt-game-system-status {
+  flex: 0 0 100%;
+  max-width: 100%;
+  padding-top: 5px;
+  border-top: 1px solid var(--jhk-color-gray-255-a-1800);
+  color: var(--jhk-color-gray-255-a-7000);
+  font: 9px/1.35 var(--jhk-font-mono);
+  text-align: left;
+}
+
+/* Raise the CRT reading scale. The main scene scrolls as one surface when
+   the larger touch cards or copy need additional height. */
+#screen-content .crt-game-main {
+  gap: 8px;
+}
+#screen-content .crt-game-heading h1,
+#screen-content .crt-game-main h1 {
+  font-size: 19px;
+  line-height: 1.2;
+}
+#screen-content .crt-game-orientation-visible {
+  margin: 5px 0 7px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+#screen-content .crt-game-stage-label {
+  font-size: 9px;
+}
+#screen-content .crt-game-trace-rail {
+  gap: 9px;
+  padding-bottom: 7px;
+}
+#screen-content .crt-game-trace-rail .crt-game-hotspot {
+  min-height: 76px;
+  padding: 10px 12px;
+  gap: 8px;
+}
+#screen-content .crt-game-trace-rail .crt-game-hotspot-index {
+  font-size: 9px;
+}
+#screen-content .crt-game-trace-rail .crt-game-hotspot-label {
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+#screen-content .crt-game-trace-rail-hint {
+  margin: 0 0 4px;
+  font: 9px/1.35 var(--jhk-font-mono);
+  letter-spacing: .025em;
+}
+#screen-content .crt-game-next-action {
+  gap: 6px;
+  margin: 4px 0;
+  padding: 10px 11px;
+}
+#screen-content .crt-game-next-kicker {
+  font-size: 9px;
+}
+#screen-content .crt-game-next-title {
+  font-size: 14px;
+  line-height: 1.35;
+}
+#screen-content .crt-game-next-control {
+  font-size: 10px;
+}
+#screen-content .crt-game-next-guidance {
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+/* Archive source rows remain detailed, but are no longer microscopic. */
+#screen-content .crt-game-slot-evidence {
+  gap: 8px;
+  margin: 10px 0 12px;
+  padding: 10px 11px;
+}
+#screen-content .crt-game-slot-evidence__header {
+  gap: 5px 10px;
+  font-size: 10px;
+  line-height: 1.4;
+}
+#screen-content .crt-game-slot-evidence > p {
+  font-size: 10px;
+  line-height: 1.5;
+}
+#screen-content .crt-game-slot-evidence__sources {
+  gap: 6px;
+}
+#screen-content .crt-game-slot-evidence__sources li {
+  gap: 10px;
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+#screen-content .crt-game-slot-evidence__sources li strong {
+  font-size: 9px;
+}
+
+/* Personal tools use full-width rows with one clear title and one readable
+   explanation. The empty fourth grid cell is removed. */
+#screen-content .crt-game-context-utilities,
+#screen-content .crt-game-context-tools {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+#screen-content .crt-game-context-card,
+#screen-content .crt-game-context-tool {
+  min-height: 76px;
+  padding: 11px 13px;
+  gap: 6px;
+  border-color: var(--jhk-color-gray-255-a-3400);
+}
+#screen-content .crt-game-context-card strong,
+#screen-content .crt-game-context-tool strong {
+  font: 700 13px/1.3 var(--jhk-font-mono);
+}
+#screen-content .crt-game-context-card span,
+#screen-content .crt-game-context-tool span {
+  font: 10.5px/1.4 var(--jhk-font-reading);
+}
+#screen-content .crt-game-context-return {
+  display: none;
+}
+
+/* Pocket and Field Notebook: remove counters and low-value metadata; keep the
+   object title, note type and source links as the visible hierarchy. */
+#screen-content .crt-game-panel {
+  gap: 9px;
+}
+#screen-content .crt-game-panel-header {
+  align-items: flex-start;
+  gap: 8px;
+}
+#screen-content .crt-game-panel-header h2 {
+  margin: 4px 0;
+  font-size: 17px;
+  line-height: 1.2;
+}
+#screen-content .crt-game-panel-count {
+  display: none !important;
+}
+#screen-content .crt-game-panel-summary {
+  margin: 3px 0 7px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+#screen-content .crt-game-list {
+  gap: 8px;
+}
+#screen-content .crt-game-list li {
+  padding: 10px 11px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+#screen-content .crt-game-list-heading {
+  justify-content: flex-start;
+  gap: 0;
+}
+#screen-content .crt-game-list-heading strong {
+  font-size: 11px;
+  line-height: 1.35;
+}
+#screen-content .crt-game-list li > p,
+#screen-content .crt-game-list p {
+  margin: 6px 0 0;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+#screen-content .crt-game-empty-item {
+  font-size: 10px;
+  line-height: 1.5;
+}
+#screen-content .crt-game-pocket-item {
+  gap: 9px;
+}
+#screen-content .crt-game-pocket-examine {
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  padding: 10px 12px;
+  font-size: 10px;
+}
+#screen-content .crt-game-notebook-sources {
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 7px;
+}
+#screen-content .crt-game-notebook-sources-label {
+  font-size: 9px;
+  line-height: 1.4;
+}
+#screen-content .crt-game-notebook-source-list {
+  gap: 6px;
+}
+#screen-content .crt-game-notebook-source {
+  min-height: 36px;
+  padding: 7px 9px;
+  font-size: 9px;
+  line-height: 1.35;
+}
+#screen-content .crt-game-composer > summary {
+  font-size: 10px;
+  line-height: 1.4;
+}
+#screen-content .crt-game-impression-form {
+  gap: 8px;
+  margin: 8px 0;
+  padding: 10px;
+}
+#screen-content .crt-game-impression-form label {
+  font-size: 10px;
+  line-height: 1.4;
+}
+#screen-content .crt-game-impression-form label span,
+#screen-content .crt-game-impression-help {
+  font-size: 9px;
+  line-height: 1.45;
+}
+#screen-content .crt-game-impression-form textarea {
+  min-height: 72px;
+  max-height: 120px;
+  padding: 9px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+#screen-content .crt-game-impression-form button {
+  min-height: 44px;
+  padding: 9px 13px;
+  font-size: 10px;
+}
+#screen-content .crt-game-panel-state {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 6px 0 4px;
+  padding: 8px 10px;
+  border-left: 2px solid var(--jhk-color-gray-255-a-6200);
+  background: var(--jhk-color-gray-0-a-2200);
+  color: var(--jhk-color-gray-238);
+  font: 10px/1.4 var(--jhk-font-mono);
+  text-align: left;
+}
+
+/* The footer carries only the live machine message; Home/Exit is already a
+   physical control and the save scope lives under Personal Tools. */
+#screen-content .crt-game-status {
+  display: block;
+  padding: 7px 0 2px;
+  font: 9px/1.4 var(--jhk-font-mono);
+}
+#screen-content .crt-game-status .crt-game-notice {
+  min-height: 0;
+  margin: 0;
+  overflow: visible;
+  font: 9px/1.45 var(--jhk-font-mono);
+  white-space: normal;
+  text-overflow: clip;
+}
+
+@media (max-width: 560px) {
+  #game-action-buttons .game-action-caption {
+    width: 150px;
+    min-height: 34px;
+    font-size: 26px;
+    line-height: 1;
+  }
+  #screen-content .crt-game-header > span:first-child {
+    font-size: 9.5px;
+  }
+  #screen-content .crt-game-system-status {
+    font-size: 9.5px;
+  }
+  #screen-content .crt-game-trace-rail .crt-game-hotspot {
+    flex-basis: 84%;
+    min-height: 76px;
+    padding: 11px 13px;
+  }
+  #screen-content .crt-game-trace-rail .crt-game-hotspot-label {
+    font-size: 12px;
+  }
+  #screen-content .crt-game-context-card,
+  #screen-content .crt-game-context-tool {
+    min-height: 76px;
+  }
+  #screen-content .crt-game-panel-summary {
+    font-size: 11.5px;
+  }
+}
