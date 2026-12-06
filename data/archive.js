@@ -3438,7 +3438,7 @@ const ARCHIVE = {
     {
       id: "photo-224",
       title: "Bamiyan restaurant sign on the Kawaguchiko–Tokyo journey",
-      date: "2026-07-24",
+      date: "2026-07-28T08:09",
       type: "image",
       category: "photo",
       group: "First Tokyo visit / roadside stop",
@@ -3452,7 +3452,7 @@ const ARCHIVE = {
     {
       id: "photo-225",
       title: "Sports Box building",
-      date: "2026",
+      date: "2026-07-28T08:09",
       type: "image",
       category: "photo",
       group: "Unidentified retail and roadside places",
