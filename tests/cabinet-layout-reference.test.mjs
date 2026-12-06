@@ -163,7 +163,7 @@ test("game scene is a readable CRT reader while trace actions live in the physic
   assert.ok(host.includes("RETURN TO YOUR TRACE"));
   assert.doesNotMatch(host, /crt-game-actions-zone|crt-game-trace-rail|crt-game-next-action/);
   assert.doesNotMatch(host, /A3 \/ Choose, confirm, or back/);
-  assert.match(host, /A2 \/ Selected memory preview/);
+  assert.match(host, /A2 and A3 \/ Expanded scene reader/);
   assert.match(host, /A4 \/ Captions, errors, and feedback/);
   assert.match(styles, /\.crt-game-main[\s\S]*overflow-y:\s*auto/);
 });
