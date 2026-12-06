@@ -206,3 +206,11 @@ The longer-term visitor experience is now framed by the [Living Archive Research
 This is a strategic transition, not permission to immediately remap the eight round controls, alter cabinet geometry, remove Three Marks, rewrite Memory Weave or change the archive selectors. M11 establishes the live UX/runtime baseline; M15 prototypes a new integrated interaction; M17 gathers human acceptance. Until those gates, the existing UI/control contract and relevant owner-correction briefs remain binding.
 
 Future entity-affordance profiles are proposals only. They must reference canonical archive IDs, call a finite approved handler and preserve the source truth, existing machine subsystem ownership and visitor return context.
+
+## M11.5 control-comprehension gate — 6 December 2026
+
+The earlier preferred-direction table remains an owner-approved design reference, not a claim that every proposed label was implemented unchanged. The current code candidate in PR #23 uses the fixed verbs **INSPECT, FOLLOW, LISTEN, COMPARE, LOCATE, PRESERVE, CONTEXT and RETURN**. It is implemented through the shared resolver but has not yet been accepted by first-time visitors or physical-device review.
+
+Before further renaming or remapping, conduct the [M11 Physical-Control Comprehension Study](research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-COMPREHENSION.md). The study must observe a natural first visit before revealing the moderator's action map, then test control-neutral tasks across all three scenes. Preserve the separation between the round action bank, the eight archive selectors and machine-owned COIN, HOME and MEMORY / PICK UP.
+
+**Current status:** protocol prepared; no participants tested. Automated CI is not human acceptance. JH-UI-001 C1–C4 remain IN_PROGRESS and C5 remains BLOCKED.

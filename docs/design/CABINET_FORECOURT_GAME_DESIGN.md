@@ -560,6 +560,16 @@ The selector and cooling state are separate saved flags. A wrong comparison does
 
 The Return Channel's button_6 is CYCLE, replacing the earlier inert control mapping so the new mechanism can be operated through the existing physical game-action bank. Button_5 is scene-specific: THREADS opens the Uno-Misaki archive relationship table in Forecourt, while COMPARE invokes the Three Marks comparison in Return Channel. Both actions remain available only in the scene where they have an authored destination. The active world, schema and engine no longer expose WAIT. All eight original archive selectors and the measured round-control geometry remain unchanged. Automated control-state and browser checks cover this mapping; physical-device ergonomics and assistive-technology acceptance remain open.
 
+## M11.5 — First-time physical-control comprehension
+
+The fixed eight-verb bank is implemented as a candidate on PR #23. Its human-facing acceptance is not inferred from source or browser automation. Run the dedicated [M11 Physical-Control Comprehension Study](research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-COMPREHENSION.md) and use its [anonymous session record](research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-SESSION-RECORD-TEMPLATE.md) before proposing another remap or visual treatment.
+
+The study covers round-bank discovery and grouping, all eight verbs in Cabinet Forecourt, Return Channel and Memory Weave, Context hub findability, disabled-state feedback, RETURN / HOME / BACK TO TRACE distinctions, input accessibility and actual physical ergonomics where real hardware exists. It is a protocol only; no participant result is recorded here.
+
+Do not show moderator-only target mappings before the uncoached phase. Preserve the original eight archive selectors and machine-owned COIN, HOME and MEMORY / PICK UP. The current PR candidate and automated evidence do not close outstanding owner/physical-device gates in JH-UI-001.
+
+---
+
 ## Current archive integration appendix — Memory Weave (3 December 2026)
 
 The active world now contains the separate `memory-weave` scene inside the existing CRT. It is entered from Cabinet Forecourt through the THREADS action. This scene is not a new browser page, cabinet panel, physical-control bank, or replacement for Forecourt / Return Channel.

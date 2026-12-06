@@ -1,7 +1,7 @@
 # JIHANKI — Unified Cabinet Navigation
 
 **Date:** 5 December 2026  
-**Status:** First implementation slice on `fix/unified-cabinet-navigation`; browser/device acceptance pending.
+**Status:** Unified navigation implementation is present on `fix/unified-cabinet-navigation` PR #23; automated Archive/Browser CI passed on candidate `c039a1e`. Human comprehension and physical-device acceptance remain pending.
 
 ## Diagnosis
 
@@ -15,9 +15,9 @@ Three layers remain distinct:
 
 1. **Machine:** HOME exits to ordinary JIHANKI home; COIN keeps its transaction owner; MEMORY / PICK UP remains the physical transfer control.
 2. **Archive:** the eight tall selectors remain stable archive categories in every machine state.
-3. **Context:** the eight round buttons retain their existing scene-defined handlers in this first safe slice; the CRT is simplified to show a visible orientation, one primary next action and supporting scene actions. Full records still open in the canonical archive viewer.
+3. **Context:** the eight round buttons use one fixed verb per position across the three scenes, resolved by `js/game/action-map.mjs`; scene-specific puzzle operations remain in the Context panel. The CRT shows the visible action legend and concise current context. Full records still open in the canonical archive viewer.
 
-The next approved mapping work should settle stable physical meanings across the whole world before remapping the existing round-button slots. Proposed vocabulary for owner review:
+The implemented PR candidate settles one stable physical meaning per round-button slot across the whole world. This vocabulary is the current code candidate for first-time visitor evaluation, not a declaration of owner or user acceptance:
 
 | # | Verb | Intended meaning |
 |---|---|---|
@@ -30,7 +30,7 @@ The next approved mapping work should settle stable physical meanings across the
 | 07 | CONTEXT | Open Pocket, Field Notebook or status |
 | 08 | RETURN | Return one level within the current context; never supersede HOME |
 
-This table is a proposal, not an implemented remap. Where a verb has no authored action in a scene, its control must be inactive rather than repurposed.
+This table describes the current implemented candidate. Where the resolver has no authored action in a scene, the control must be unavailable rather than repurposed. Whether visitors understand and predict this mapping remains an M11.5 human-testing question.
 
 ## First implementation slice
 
@@ -62,3 +62,9 @@ The Context panel exposes Pocket, Field Notebook and Save / Status in all scenes
 The Memory Weave resolver enforces the source-first connection order. LOCATE opens the existing Memory Map in a machine-owned game dialog. PRESERVE calls the visitor Museum and does not mutate canonical archive records or machine transactions.
 
 Verification status for this branch: GitHub CI previously identified a stale completion-copy assertion and a browser test attempting FOLLOW while Pocket was still open. Those checks have been corrected; the next CI run is the acceptance gate. No browser result is considered passing until that run completes.
+
+## M11.5 — First-time control comprehension
+
+The next acceptance step is the [M11 Physical-Control Comprehension Study](../design/research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-COMPREHENSION.md), with its blank [participant session record](../design/research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-SESSION-RECORD-TEMPLATE.md). This study is separate from automated browser QA and the broader M11 cold-start evaluation. It measures whether unfamiliar visitors notice the round bank, distinguish it from tall archive selectors, predict each verb, discover CONTEXT and distinguish RETURN from machine-owned HOME.
+
+The exact candidate \`c039a1e1899da9e0cdb4df594716bb066a3c81b8\` passed Archive/Browser workflow [47569388131](https://github.com/ilyaminineli/jihanki-site/actions/runs/47569388131). This is automated validation only. No participant test, actual physical-hardware test or screen-reader acceptance is claimed. PR #23 remains a draft against \`game-design\`.

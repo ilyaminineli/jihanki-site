@@ -40,10 +40,10 @@
 - `CABINET_GAME_ACTIONS`: ordered immutable descriptors for INSPECT, FOLLOW, LISTEN, COMPARE, LOCATE, PRESERVE, CONTEXT, RETURN.
 - `resolveCabinetGameAction(actionId, context)`: returns a stable action descriptor with `kind`, `target`, `label` and `reason` when unavailable; it does not mutate game state.
 
-- [ ] Write resolver tests for stable verb order, Forecourt and Return Channel targets, Memory Weave source-before-connection progression, unavailable actions and parent-context return.
-- [ ] Run the new tests and verify they fail because the module is missing.
-- [ ] Implement the pure map and resolver.
-- [ ] Run the new tests to green.
+- [x] Write resolver tests for stable verb order, Forecourt and Return Channel targets, Memory Weave source-before-connection progression, unavailable actions and parent-context return.
+- [x] Run the new tests and verify they fail because the module is missing.
+- [x] Implement the pure map and resolver.
+- [x] Run the new tests to green.
 
 ### Task 2: Connect the physical bank and Context surface
 
@@ -51,12 +51,12 @@
 - Modify: `js/game/cabinet-host.mjs`
 - Modify: `css/crt-game.css`
 
-- [ ] Replace scene-specific physical action mappings with the shared eight action descriptors.
-- [ ] Route descriptors through existing hotspot, panel, machine-dialog and Museum handlers.
-- [ ] Add a Context panel with Pocket, Field Notebook, Status and the Return Channel-only slip / relay / cycle tools.
-- [ ] Make physical RETURN navigate one level back, independently from HOME.
-- [ ] Keep a visible one-line legend for all eight verbs in scenes and compact panels.
-- [ ] Run host and existing game tests.
+- [x] Replace scene-specific physical action mappings with the shared eight action descriptors.
+- [x] Route descriptors through existing hotspot, panel, machine-dialog and Museum handlers.
+- [x] Add a Context panel with Pocket, Field Notebook, Status and the Return Channel-only slip / relay / cycle tools.
+- [x] Make physical RETURN navigate one level back, independently from HOME.
+- [x] Keep a visible one-line legend for all eight verbs in scenes and compact panels.
+- [x] Run host and existing game tests.
 
 ### Task 3: Regression and browser acceptance
 
@@ -66,9 +66,16 @@
 - Modify: `scripts/browser-qa.mjs`
 - Modify: `docs/superpowers/specs/2026-12-05-jihanki-unified-navigation-design.md`
 
-- [ ] Assert the same eight accessible names and positions in every scene.
-- [ ] Assert archive selectors, COIN, HOME and pickup ownership is unchanged.
-- [ ] Assert Context-only mechanism tools still complete the existing Three Marks puzzle.
-- [ ] Update desktop/mobile QA to the stable action map and new Context return flow.
-- [ ] Update the design record and PR description.
-- [ ] Run the complete GitHub Actions regression and desktop/mobile browser-QA workflows.
+- [x] Assert the same eight accessible names and positions in every scene.
+- [x] Assert archive selectors, COIN, HOME and pickup ownership is unchanged.
+- [x] Assert Context-only mechanism tools still complete the existing Three Marks puzzle.
+- [x] Update desktop/mobile QA to the stable action map and new Context return flow.
+- [x] Update the design record and PR description.
+- [x] Run the complete GitHub Actions regression and desktop/mobile browser-QA workflows.
+
+
+## Completion record — 6 December 2026
+
+Implementation tasks 1–3 and automated verification are complete on the PR candidate. PR #23 head \`c039a1e1899da9e0cdb4df594716bb066a3c81b8\` passed Archive/Browser workflow [47569388131](https://github.com/ilyaminineli/jihanki-site/actions/runs/47569388131), including regression and desktop/mobile Chromium. This does not close human comprehension, physical ergonomics, actual screen-reader or owner acceptance.
+
+The follow-up M11.5 human-control study is maintained separately in [the physical-control comprehension plan](2026-12-06-jihanki-physical-control-comprehension-plan.md).

@@ -1,40 +1,56 @@
 # JIHANKI — Cabinet Forecourt Collaborator Playtest Guide
 
-## Current QA status and participant protocol — 3 December 2026
+## Current candidate and participant protocol — 6 December 2026
 
-**Current branch:** game-design  
-**Current exact-head candidate:** 1c3afc5ffbe2c8a6b9194025a941763d42f80faf  
-**Latest exact-head workflow:** [#47125530253](https://github.com/ilyaminineli/jihanki-site/actions/runs/47125530253): Archive/reference job 144320751745 and desktop/mobile Chromium job 144320752198 both passed. The archive job includes 133/133 full legacy tests and 14/14 game-core tests.  
-**Browser artifact:** [jihanki-browser-qa-1788](https://github.com/ilyaminineli/jihanki-site/actions/runs/47125530253/artifacts/15732740454) / ID 15732740454 — two viewports, zero errors and zero warnings.
+**Repository:** ilyaminineli/jihanki-site  
+**Protected base:** `game-design`  
+**Review candidate:** `fix/unified-cabinet-navigation`, PR [#23](https://github.com/ilyaminineli/jihanki-site/pull/23), commit `c039a1e1899da9e0cdb4df594716bb066a3c81b8`  
+**Exact-head automated workflow:** [#47569388131](https://github.com/ilyaminineli/jihanki-site/actions/runs/47569388131) — Archive/Browser workflow completed successfully on the same SHA, including archive regression and desktop/mobile Chromium. This is automated evidence only.  
+**PR state at this baseline:** draft, not merged. Later documentation commits require their own exact-head CI result.
 
-The integrated browser path covers the original cabinet in index.html, photo-02 trace entry, Forecourt, Three Marks / Return Channel, Memory Weave, five canonical investigation records, both gated connections, the game Field Notebook and history dialog, BACK TO TRACE, HOME, reload and PHOTO re-entry. It also exercises ArrowLeft/ArrowRight focus movement across visible Forecourt CRT hotspots, including wraparound. Desktop is 1440 × 960; mobile is 390 × 844 Chromium/touch emulation, not a physical phone.
+The browser flow on this candidate covers the original cabinet in `index.html`, the photo-02 trace entry, Forecourt, Three Marks / Return Channel, Memory Weave, canonical investigation records, gated connections, Field Notebook, HOME, reload and PHOTO re-entry. Desktop/mobile Chromium emulation is not physical-device evidence.
 
-**Uncoached player evaluation is still pending.** The primary moderator script is now the [M11 Uncoached Visitor Evaluation](../design/research/2026-12-05-JIHANKI-M11-UNCOACHED-VISITOR-EVALUATION.md), with a blank [Visitor Session Record Template](../design/research/2026-12-05-JIHANKI-M11-VISITOR-SESSION-RECORD-TEMPLATE.md). Start at ordinary JIHANKI home and do not name or direct the participant to Three Marks, THREADS or Memory Weave. This QA guide remains the technical preflight and device-check reference; the investigation-specific protocol is only a separate diagnostic after uncoached observation. Use the Game Designer's moderator-only [Three Marks and Memory Weave Investigation Comprehension Playtest](../design/INVESTIGATION_COMPREHENSION_PLAYTEST.md) for the combined unfamiliar-player session. This protocol is moderator-only and must not be shown to the participant; keep intended interpretations, reference answers and source caveats hidden until uncoached observations are complete. This QA guide remains authoritative for technical preflight, save/reset safety, browser/device checks, regression and issue recording. It does not report a completed participant session.
+**Human evaluation is still pending.** The whole-cabinet [M11 Uncoached Visitor Evaluation](../design/research/2026-12-05-JIHANKI-M11-UNCOACHED-VISITOR-EVALUATION.md) remains the primary cold-start protocol. The new [M11 Physical-Control Comprehension Study](../design/research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-COMPREHENSION.md) adds a separate controlled task phase for the eight stable verbs across all three scenes. Use its [control session record](../design/research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-SESSION-RECORD-TEMPLATE.md). Do not name or explain controls before the uncoached phase ends. No participant session is claimed.
 
 The Memory Weave scene has five investigation endpoints: photo-251, photo-206, daily-2026-07-25, sound-12 and tunnel. The displayed **6 / 6 SOURCES READ** counter is game-wide because it also includes photo-02, the Forecourt entry anchor. Do not explain the counter to the participant before observing whether they distinguish the global register from the five investigation endpoints. Opening a source is not proof that the participant understood it.
 
-**Evidence boundary:** no physical-device, actual screen-reader, audible-playback or uncoached-player acceptance is claimed. Automated axe-core reports are not a complete accessibility audit. JH-UI-001 C1–C4 remain IN_PROGRESS and C5 remains BLOCKED.
+**Evidence boundary:** no physical-button hardware, physical-device ergonomics, actual screen-reader, audible-playback or unfamiliar-player acceptance is claimed by CI. Automated axe-core reports are not a complete accessibility audit. JH-UI-001 C1–C4 remain IN_PROGRESS and C5 remains BLOCKED.
 
 ## 0. Owner quick start
 
-**Repository:** ilyaminineli/jihanki-site  
-**Write branch:** game-design only  
-**Current tested candidate:** 1c3afc5ffbe2c8a6b9194025a941763d42f80faf  
-**Player entry point:** index.html in the original cabinet. Do not open game.html or use a separate game shell.
+**Protected shared branch:** `game-design`  
+**Current candidate write branch:** `fix/unified-cabinet-navigation` (PR #23; draft)  
+**Candidate baseline:** `c039a1e1899da9e0cdb4df594716bb066a3c81b8`  
+**Player entry point:** `index.html` in the original cabinet. Do not open `game.html` or use a separate game shell.
 
-**Current automated result:** full archive/reference validation and desktop/mobile Chromium both pass on the tested candidate. The QA browser artifact records two viewports, zero errors and zero warnings. It includes screenshots, axe-core reports and per-viewport JSON. This does not replace human comprehension, physical-device, screen-reader or audio acceptance.
+**Automated baseline:** [Archive/Browser run 47569388131](https://github.com/ilyaminineli/jihanki-site/actions/runs/47569388131) passed on the candidate SHA above. The new documentation commit requires a fresh exact-head validation. Automated tests do not establish novice comprehension, physical feel or assistive-technology acceptance.
 
-**For the participant session:** begin at ordinary JIHANKI home in a clean disposable profile with only the game save reset. Allow the participant to find PHOTO → photo-02 → FOLLOW RETURN TRACE without naming that route. Do not instruct them to open THREADS, list the five records or use the Notebook. Follow the moderator-only protocol for observing both investigations; do not show it to them.
+**Participant flow:** begin at ordinary JIHANKI home in a clean disposable profile with only the game save reset. Run the general M11 uncoached segment before the control-specific diagnostic. The detailed control tasks live in the [M11 Physical-Control Comprehension Study](../design/research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-COMPREHENSION.md).
 
-**Existing controls covered by automation:**
+**Stable eight-button action bank in the current candidate:**
 
-- Forecourt action 5 opens THREADS / Memory Weave.
-- Memory Weave actions 1–5 open the five canonical archive records; the existing archive viewer provides BACK TO TRACE.
-- Memory Weave action 6 attempts the documentary connection (two photographs); action 7 attempts the interpretive connection (diary, bicycle-bell record and TUNNEL). The engine gates each until its endpoint records have been viewed.
-- Memory Weave action 8 returns to Cabinet Forecourt.
-- Forecourt action 8 opens the game Field Notebook; its history uses the existing machine-owned #artifact dialog.
-- Physical HOME exits to ordinary JIHANKI home without deleting the game save.
-- ArrowLeft and ArrowRight move focus between visible/enabled stage hotspots in rendered order, including wraparound. This is QA-tested keyboard focus behavior; it does not establish screen-reader support.
+| Button | Fixed label | Candidate role |
+|---:|---|---|
+| 1 | INSPECT | Inspect focused object / record |
+| 2 | FOLLOW | Follow the next trace / connected record |
+| 3 | LISTEN | Listen to current scene / sound record |
+| 4 | COMPARE | Compare relevant objects / archive records |
+| 5 | LOCATE | Open the geographic Memory Map |
+| 6 | PRESERVE | Keep the focused source in the visitor Museum |
+| 7 | CONTEXT | Open Pocket, Field Notebook and scene tools |
+| 8 | RETURN | Unwind one level in the current machine context |
+
+The verb labels and accessible names remain stable across scenes; only the contextual target and enabled state change. The resolver covers Cabinet Forecourt, Return Channel and Memory Weave. See the moderator study for the exact target matrix. Do not present that matrix to participants before their unprompted tasks.
+
+**Other controls remain separate:**
+- The eight tall selectors continue to open archive categories.
+- COIN remains the archive credit / transaction control.
+- Physical HOME exits game mode to ordinary JIHANKI home while preserving game progress.
+- MEMORY / PICK UP remains the physical transfer / pickup control.
+- BACK TO TRACE restores the active game scene after temporary archive browsing.
+- In-world RETURN is not a synonym for HOME or BACK TO TRACE.
+
+**Existing automation:** the browser path checks the integrated cabinet, game scenes, archive viewer and return routes. It is not a human-comprehension result, physical-button test or actual screen-reader acceptance.
 
 **Browser matrix:** desktop Chromium 1440 × 960 and mobile/touch emulation 390 × 844. The latter is not physical-device evidence.
 
@@ -61,22 +77,31 @@ For each selector, confirm the original label/category, open the canonical archi
 
 ### Additional physical game-action bank
 
-The eight smaller buttons are separate from the archive selectors. Verify the pictogram-only face, full accessible name/title and action in both game scenes. The exact wording is listed in the Pictogram appearance and accessible names table above:
+The eight smaller round controls are a **fixed verb bank** and remain separate from the eight tall archive selectors. Their visible legend, labels and accessible names retain the same eight positions in every game scene. Targets resolve through `js/game/action-map.mjs`; do not substitute scene-specific labels or meanings.
 
-| Button | Cabinet Forecourt                 | Return Channel                        |
-| ------ | --------------------------------- | ------------------------------------- |
-| 1      | FACE — inspect `cabinet-face`     | RELAY — inspect `relay-plate`         |
-| 2      | PHOTO — open canonical `photo-02` | PIPE — select Listen at `return-pipe` |
-| 3      | LISTEN — `forecourt-hum`          | USE SLIP — `slip-slot`                |
-| 4      | SEAM — enter via `service-seam`   | COOLING — `cooling-switch`            |
-| 5      | WAIT — `forecourt-wait`           | COMPARE — `three-cut-marks`           |
-| 6      | STATUS — game Status panel        | CYCLE — `pulse-cycle-selector`        |
-| 7      | POCKET — game inventory           | POCKET — game inventory               |
-| 8      | NOTEBOOK — game Field Notebook    | NOTEBOOK — game Field Notebook        |
+| Button | Fixed label | Cabinet Forecourt | Return Channel | Memory Weave |
+|---:|---|---|---|---|
+| 1 | INSPECT | Inspect cabinet face | Inspect relay plate | Open next unread / focused source |
+| 2 | FOLLOW | Continue through service seam | Follow linked photo-02 record | Follow next endpoint in selected relationship |
+| 3 | LISTEN | Inspect Forecourt hum | Listen at return pipe | Open sound-12 interaction |
+| 4 | COMPARE | Open archive-thread entry | Compare Three Marks | Confirm available connection after source prerequisites |
+| 5 | LOCATE | Open Memory Map | Open Memory Map | Open Memory Map |
+| 6 | PRESERVE | Preserve Forecourt source anchor | Preserve relevant source context | Preserve focused / related source |
+| 7 | CONTEXT | Open utility hub | Open utility hub and mechanism tools | Open utility hub |
+| 8 | RETURN | Unavailable at entry scene | Unwind nested panel / return to Forecourt | Unwind nested panel / return to Forecourt |
 
-For each scene, test pointer/touch and keyboard activation. Confirm the physical button and the matching in-CRT hotspot/panel produce the same state change, without duplicate rewards or quest transitions. Confirm the label and accessible name change when switching scenes.
+The fixed accessible names do not change by scene; only the contextual target and enabled state may change. Return Channel Context tools include SEAT THE CARBON SLIP, OPERATE THE COOLING RELAY and SELECT THE PIPE CYCLE. These are contextual CRT controls, not extra permanent verbs.
 
-Outside active game-mode CRT scenes, the action bank must be hidden, `aria-hidden`, and disabled. Verify it remains unavailable while ordinary archive content or a record dialog occupies the CRT, and during maintenance/service. The bank must never intercept the original archive selectors, COIN, HOME, MEMORY / PICK UP, archive purchases or maintenance long-hold.
+Test:
+- the legend and round bank are visually distinct from the eight tall archive selectors;
+- pointer, touch and keyboard activation dispatch the same action target;
+- visible label, accessible name, title, disabled state and focus remain understandable;
+- participants can tell a deliberately unavailable action from a broken button;
+- the action bank does not alter archive selectors, COIN, HOME, MEMORY / PICK UP, purchases, dispensing or maintenance.
+
+Outside active supported game CRT scenes, while ordinary archive content or a record dialog occupies the CRT, and during maintenance/service, the action bank remains hidden, `aria-hidden` and disabled.
+
+**Human acceptance:** follow the [M11 Physical-Control Comprehension Study](../design/research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-COMPREHENSION.md). Automated mapping tests do not prove first-time comprehension or comfortable real-device operation.
 
 ### Compact CRT scene and machine-owned secondary dialogs
 

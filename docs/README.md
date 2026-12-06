@@ -17,12 +17,16 @@ This directory is organised by the purpose of each document. **Keep the document
 - [M10 Implementation Plan](superpowers/plans/2026-12-05-modular-archive-data-architecture.md) — completed migration record.
 - [Living Archive Experience and System Architecture](superpowers/specs/2026-12-05-jihanki-living-archive-design.md) — current product and system specification.
 - [Living Archive Reinvention Plan](superpowers/plans/2026-12-05-jihanki-living-archive-plan.md) — current M11–M17 execution sequence. M11 is active.
+- [M11 Physical-Control Comprehension Design](superpowers/specs/2026-12-06-jihanki-physical-control-comprehension-design.md) — study scope, action coverage, measures and evidence boundaries.
+- [M11 Physical-Control Study Implementation Plan](superpowers/plans/2026-12-06-jihanki-physical-control-comprehension-plan.md) — documentation preparation, QA reconciliation and later human-study acceptance gate.
 
 ## Design and research
 
 - [Living Archive and Systemic Experience Research — 5 December 2026](design/research/2026-12-05-JIHANKI-LIVING-ARCHIVE-REINVENTION-RESEARCH.md) — repository-specific design research for a coherent, systemic, human-readable archive-machine; source review, not human playtest evidence.
 - [M11 Uncoached Visitor Evaluation](design/research/2026-12-05-JIHANKI-M11-UNCOACHED-VISITOR-EVALUATION.md) — primary whole-cabinet, moderator-only qualitative evaluation; prepared but not yet run.
 - [M11 Visitor Session Record Template](design/research/2026-12-05-JIHANKI-M11-VISITOR-SESSION-RECORD-TEMPLATE.md) — blank anonymous observation record; duplicate once per participant.
+- [M11 Physical-Control Comprehension Study](design/research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-COMPREHENSION.md) — moderator-only protocol for first-time understanding of the eight round action controls; prepared, not yet run.
+- [M11 Physical-Control Session Record](design/research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-SESSION-RECORD-TEMPLATE.md) — blank anonymous per-participant record for control predictions, task outcomes and input/accessibility observations.
 
 - [AI-assisted Source-based Cognitive Walkthrough — 4 December 2026](design/research/2026-12-04-AI-COGNITIVE-WALKTHROUGH.md) — supplemental implementation/source review; candidate friction hypotheses for B1, not a human playtest.
 
