@@ -6,6 +6,7 @@ import {
   resolveCabinetGameAction,
   resolveCabinetSlotEvidence,
   resolveCabinetTraceActions,
+  resolveCabinetTraceLabel,
 } from "./action-map.mjs";
 const screen = document.getElementById("screen-content");
 const products = document.getElementById("products");
@@ -275,7 +276,7 @@ function syncCabinetSlotIndicators() {
       return;
     }
 
-    const visibleLabel = String(spot.shortLabel || spot.label || spot.id);
+    const visibleLabel = resolveCabinetTraceLabel(spot);
     if (label) label.textContent = visibleLabel;
     button.dataset.gameHotspot = String(spot.id);
     button.disabled = false;
