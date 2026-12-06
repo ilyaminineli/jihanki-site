@@ -66,7 +66,7 @@ class FakeElement {
   }
   querySelector(selector) {
     if (selector === ".crt-game")
-      return /class="crt-game(?:\\s|")/.test(this._innerHTML) ? {} : null;
+      return /class="crt-game(?:\s|")/.test(this._innerHTML) ? {} : null;
     if (selector === ".crt-game-context-actions")
       return this._innerHTML.includes('class="crt-game-context-actions"')
         ? {}
@@ -78,9 +78,9 @@ class FakeElement {
     if (selector === ".artifact-actions") return null;
     if (selector === "[data-game-action-icon]") return this.icon;
     if (selector === "[data-game-action-label]") return this.label;
-    const caption = selector.match(/^\\[data-game-action-caption="([^"]+)"\\]$/);
+    const caption = selector.match(/^\[data-game-action-caption="([^"]+)"\]$/);
     if (caption) return this.captions?.get(caption[1]) || null;
-    const description = selector.match(/^\\[data-game-action-description="([^"]+)"\\]$/);
+    const description = selector.match(/^\[data-game-action-description="([^"]+)"\]$/);
     if (description) return this.descriptions?.get(description[1]) || null;
     return null;
   }
@@ -401,11 +401,12 @@ test("the active cabinet host exposes visitor impressions through the physical b
         );
         assert.match(
           button.icon.innerHTML,
-          /^<svg\\b[^>]*class="game-action-glyph"[^>]*aria-hidden="true"[^>]*focusable="false"/,
+          /^<svg\b[^>]*class="game-action-glyph"[^>]*aria-hidden="true"[^>]*focusable="false"/,
         );
         assert.equal(button.icon.textContent, "");
       });
-    };    assertStableBank();
+    };
+    assertStableBank();
 
     // COMPARE enters Memory Weave from the Forecourt; RETURN restores the parent scene.
     assert.equal(bank.buttons[3].disabled, false);
