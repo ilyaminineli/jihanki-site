@@ -1,5 +1,5 @@
 /* Generated from index.html and local CSS/audio dependencies. */
-self.JIHANKI_SHELL_VERSION = "v-2bca5ae1";
+self.JIHANKI_SHELL_VERSION = "v-f40373d9";
 self.JIHANKI_SHELL = Object.freeze([
   "./",
   "./assets/jihanki_main.png",
