@@ -2350,3 +2350,44 @@
     font-size: 10px;
   }
 }
+
+
+/* JH-UI-004 / action captions belong to the archive bays, not the round controls.
+   Use the measured 143.13px bay width and the actual left edges of each slot. */
+#game-action-buttons .game-action-caption {
+  width: 143.13px;
+  min-width: 143.13px;
+  max-width: 143.13px;
+  text-align: center;
+}
+#game-action-buttons .game-action-caption[data-game-action-caption="button_1"] { left: 80.44px; top: 832px; }
+#game-action-buttons .game-action-caption[data-game-action-caption="button_2"] { left: 239.44px; top: 832px; }
+#game-action-buttons .game-action-caption[data-game-action-caption="button_3"] { left: 398.44px; top: 832px; }
+#game-action-buttons .game-action-caption[data-game-action-caption="button_4"] { left: 557.44px; top: 832px; }
+#game-action-buttons .game-action-caption[data-game-action-caption="button_5"] { left: 81.44px; top: 1154px; }
+#game-action-buttons .game-action-caption[data-game-action-caption="button_6"] { left: 240.44px; top: 1154px; }
+#game-action-buttons .game-action-caption[data-game-action-caption="button_7"] { left: 399.44px; top: 1154px; }
+#game-action-buttons .game-action-caption[data-game-action-caption="button_8"] { left: 558.44px; top: 1154px; }
+
+/* The metal round controls are textured and low-contrast. Give the SVG marks
+   a clean light stroke and a subtle halo without adding a background disc. */
+#game-action-buttons .game-action-button {
+  color: var(--jhk-color-gray-255);
+  text-shadow: 0 0 3px var(--jhk-color-gray-255-a-4200);
+}
+#game-action-buttons .game-action-icon {
+  opacity: 1;
+  filter: drop-shadow(0 0 2px var(--jhk-color-gray-255-a-4200));
+}
+#game-action-buttons .game-action-glyph {
+  stroke: currentColor;
+  stroke-width: 2.15;
+}
+#game-action-buttons .game-action-button:disabled {
+  opacity: 0.86;
+}
+#game-action-buttons .game-action-button:hover,
+#game-action-buttons .game-action-button:focus-visible {
+  color: var(--jhk-color-gray-255);
+  text-shadow: 0 0 5px var(--jhk-color-gray-255-a-7000);
+}
