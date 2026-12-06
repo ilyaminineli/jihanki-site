@@ -164,7 +164,8 @@ test("game scene is a readable CRT reader while trace actions live in the physic
   assert.doesNotMatch(host, /crt-game-actions-zone|crt-game-trace-rail|crt-game-next-action/);
   assert.doesNotMatch(host, /A3 \/ Choose, confirm, or back/);
   assert.match(host, /A2 and A3 \/ Expanded scene reader/);
-  assert.match(host, /A4 \/ Captions, errors, and feedback/);
+  assert.match(host, /aria-label="Machine notice ticker"/);
+  assert.doesNotMatch(host, /A4 \/ MACHINE NOTICE|crt-game-notice-label/);
   assert.match(styles, /\.crt-game-main[\s\S]*overflow-y:\s*auto/);
   assert.match(styles, /\.crt-game-reader\s*\{[\s\S]*?grid-template-rows:\s*minmax\(0,\s*1fr\)\s+24px/);
   assert.match(host, /class="crt-game-reader"/);
