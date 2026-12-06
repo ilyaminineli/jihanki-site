@@ -733,7 +733,7 @@ test("scene hotspots are a horizontal scroll-snap rail with accessible targets",
     readFile(new URL("../css/crt-game.css", import.meta.url), "utf8"),
   ]);
   assert.match(host, /class="crt-game-trace-rail"/);
-  assert.match(host, /crt-game-trace-rail \\.crt-game-hotspot\\[data-game-hotspot\\]/);
+  assert.match(host, /crt-game-trace-rail \.crt-game-hotspot\[data-game-hotspot\]/);
   assert.match(styles, /\.crt-game-trace-rail\s*\{[\s\S]*overflow-x:\s*auto/);
   assert.match(styles, /scroll-snap-type:\s*x mandatory/);
   assert.match(styles, /min-height:\s*48px/);
@@ -746,7 +746,7 @@ test("CRT status absorbs the former control hint into one compact footer", async
     readFile(new URL("../css/crt-game.css", import.meta.url), "utf8"),
   ]);
   assert.match(host, /aria-label="Game status and navigation"/);
-  assert.match(host, /HOME: EXIT/);
+  assert.match(styles, /HOME: EXIT/);
   assert.match(styles, /\.crt-game-controls-hint\s*\{\s*display:\s*none/s);
 });
 
