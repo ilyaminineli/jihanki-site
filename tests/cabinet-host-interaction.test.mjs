@@ -714,6 +714,42 @@ test("the CRT action layout provides a full-width primary action and readable su
 });
 
 
+
+test("game action verbs are separate captions, leaving the round buttons icon-only", async () => {
+  const [html, host, styles] = await Promise.all([
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+    readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../css/crt-game.css", import.meta.url), "utf8"),
+  ]);
+  assert.equal((html.match(/class="game-action-caption"/g) || []).length, 8);
+  assert.match(host, /data-game-action-caption=/);
+  assert.match(styles, /\.game-action-verb\s*\{\s*display:\s*none/s);
+  assert.match(styles, /\.game-action-caption/);
+});
+
+test("scene hotspots are a horizontal scroll-snap rail with accessible targets", async () => {
+  const [host, styles] = await Promise.all([
+    readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../css/crt-game.css", import.meta.url), "utf8"),
+  ]);
+  assert.match(host, /class="crt-game-trace-rail"/);
+  assert.match(host, /\.crt-game-trace-rail \.crt-game-hotspot\[data-game-hotspot\]/);
+  assert.match(styles, /\.crt-game-trace-rail\s*\{[\s\S]*overflow-x:\s*auto/);
+  assert.match(styles, /scroll-snap-type:\s*x mandatory/);
+  assert.match(styles, /min-height:\s*48px/);
+  assert.match(host, /aria-label="Horizontal scene trace actions"/);
+});
+
+test("CRT status absorbs the former control hint into one compact footer", async () => {
+  const [host, styles] = await Promise.all([
+    readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../css/crt-game.css", import.meta.url), "utf8"),
+  ]);
+  assert.match(host, /aria-label="Game status and navigation"/);
+  assert.match(host, /HOME: EXIT/);
+  assert.match(styles, /\.crt-game-controls-hint\s*\{\s*display:\s*none/s);
+});
+
 test("the Memory Weave next source resolves to an authored endpoint and waits for all evidence before connecting", async () => {
   const host = await readFile(
     new URL("../js/game/cabinet-host.mjs", import.meta.url),
