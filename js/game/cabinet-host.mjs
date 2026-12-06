@@ -221,20 +221,12 @@ function syncCabinetSlotIndicators() {
     if (button.dataset.originalTitle === undefined)
       button.dataset.originalTitle = originalTitle;
 
-    let evidenceNode = button.querySelector(".product-game-evidence");
-    let progressNode = button.querySelector(".product-game-progress");
-    if (visible && !evidenceNode) {
-      evidenceNode = document.createElement("span");
-      evidenceNode.className = "product-game-evidence";
-      evidenceNode.setAttribute("aria-hidden", "true");
-      button.append(evidenceNode);
-    }
-    if (visible && !progressNode) {
-      progressNode = document.createElement("span");
-      progressNode.className = "product-game-progress";
-      progressNode.setAttribute("aria-hidden", "true");
-      button.append(progressNode);
-    }
+    // Counts are removed from the physical bays; source detail remains inside
+    // the selected archive view where record names and READ / UNREAD states fit.
+    button
+      .querySelectorAll(".product-game-evidence, .product-game-progress")
+      .forEach((node) => node.remove());
+
     if (!visible) {
       button.classList.remove("is-game-source", "is-game-selected");
       button.setAttribute(
@@ -254,29 +246,16 @@ function syncCabinetSlotIndicators() {
       label,
     });
     const hasSources = model.sourceCount > 0;
-    const evidenceText = hasSources
-      ? model.sourceCount + " TRACE " + (model.sourceCount === 1 ? "SOURCE" : "SOURCES")
-      : "ARCHIVE SLOT";
-    const progressText = hasSources
-      ? model.readCount + " / " + model.sourceCount + " READ"
-      : model.recordCount + " RECORDS";
-    if (evidenceNode) evidenceNode.textContent = evidenceText;
-    if (progressNode) progressNode.textContent = progressText;
     button.classList.toggle("is-game-source", hasSources);
     button.classList.toggle(
       "is-game-selected",
       Boolean(activeCategory && activeCategory === model.category),
     );
-    // The accessible name repeats every visible bay label in the same order.
     button.setAttribute(
       "aria-label",
-      [visibleLabel, evidenceText, progressText, accessibleDescription]
-        .filter(Boolean)
-        .join(". "),
+      [visibleLabel, accessibleDescription].filter(Boolean).join(". "),
     );
-    button.title = hasSources
-      ? model.label + " / " + model.readCount + " OF " + model.sourceCount + " TRACE SOURCES READ"
-      : model.label + " / " + model.recordCount + " ARCHIVE RECORDS";
+    button.title = originalTitle;
   });
 }
 
@@ -327,10 +306,8 @@ function updateArchiveSlotEvidence() {
     '<div class="crt-game-slot-evidence__header"><span>SLOT / ' +
     escapeHTML(model.label) +
     '</span><strong>' +
-    (model.sourceCount
-      ? model.readCount + " / " + model.sourceCount + " SOURCES READ"
-      : "NO CURRENT GAME SOURCES") +
-    '</strong></div><p>' +
+    (model.sourceCount ? "TRACE SOURCES" : "NO CURRENT GAME SOURCES") +
+    '</strong></div><p>'
     (model.sourceCount
       ? "Open a trace source below. Closing its record returns to this slot."
       : "This bay remains a normal archive selector; no current investigation uses its records.") +
@@ -538,11 +515,7 @@ function renderArchiveConnectionState(data) {
       const status = done
         ? "CONNECTED / NOTE PRESERVED"
         : missing.length
-          ? "READ " +
-            ((connection.endpointRecordIds || []).length - missing.length) +
-            " / " +
-            (connection.endpointRecordIds || []).length +
-            " SOURCES"
+          ? "SOURCE RECORDS TO REVIEW"
           : "READY TO CONNECT";
       return (
         '<li class="crt-game-thread-row' +
@@ -555,15 +528,8 @@ function renderArchiveConnectionState(data) {
       );
     })
     .join("");
-  const viewedCount = (data.viewedArchiveRecordIds || []).filter((id) =>
-    (world?.archiveRecordIds || []).includes(id),
-  ).length;
   return (
-    '<section class="crt-game-thread-state" aria-label="Archive connection status"><div class="crt-game-thread-summary"><strong>UNO-MISAKI / EVIDENCE TABLE</strong><span>' +
-    viewedCount +
-    " / " +
-    (world?.archiveRecordIds || []).length +
-    " SOURCES READ</span></div><ul>" +
+    '<section class="crt-game-thread-state" aria-label="Archive connection status"><div class="crt-game-thread-summary"><strong>UNO-MISAKI / EVIDENCE TABLE</strong></div><ul>' +
     rows +
     "</ul><p>Open the source records before connecting them. The archive remains unchanged.</p></section>"
   );
