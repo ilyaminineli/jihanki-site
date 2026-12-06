@@ -821,6 +821,41 @@ async function runViewport(browser, spec) {
       '#screen-content .archive .trace-navigation-panel[data-trace-navigation="archive-list-return"]',
     )
     .waitFor({ state: "visible", timeout: 10000 });
+  await page.locator("#screen-content .crt-game-slot-evidence").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  const initialSlotEvidence = await page
+    .locator("#screen-content .crt-game-slot-evidence")
+    .innerText();
+  if (!/0\\s*\\/\\s*3 SOURCES READ/i.test(initialSlotEvidence))
+    fail(spec.name + ": the PHOTO bay did not expose its three canonical game sources.");
+  const photoBayIndicator = await page.locator("#photo .product-game-progress").innerText();
+  if (!/0\\s*\\/\\s*3 READ/i.test(photoBayIndicator))
+    fail(spec.name + ": the physical PHOTO bay did not show its source progress.");
+
+  await activate(
+    page.locator('#screen-content .archive-item[data-archive-id="photo-02"]'),
+  );
+  await page.locator("#artifact.open").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  const slotReturnPanel = page.locator(
+    '#artifact-content .trace-navigation-panel[data-trace-navigation="archive-slot-return"]',
+  );
+  await slotReturnPanel.waitFor({ state: "visible", timeout: 10000 });
+  await activate(slotReturnPanel.locator('[data-game-trace-action="slot"]'));
+  await page.locator("#screen-content .crt-game-slot-evidence").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  const returnedSlotEvidence = await page
+    .locator("#screen-content .crt-game-slot-evidence")
+    .innerText();
+  if (!/1\\s*\\/\\s*3 SOURCES READ/i.test(returnedSlotEvidence))
+    fail(spec.name + ": returning from photo-02 did not preserve its source-read state.");
+
   if (
     (await page
       .locator("#screen-content .crt-game-context-actions")

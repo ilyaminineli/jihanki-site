@@ -590,3 +590,32 @@ Two authored connections are available after the player has opened every endpoin
 The active engine gates connection confirmation on viewed canonical endpoints, makes repeat confirmation idempotent, persists the confirmed ID, and creates a game Field Notebook entry with sourceRecordIds and the connection's truth layer. This is game-local visitor state. It does not alter the canonical archive, archive Collection, credits, stock, or transaction receipts.
 
 This implementation is now the baseline for design review. The remaining acceptance is whether a first-time visitor can discover the THREADS route, understand why each source is required, explain the documentary/interpretive distinction and its caveats, and revisit the resulting Notebook entry. Do not design another archive thread until this has been tested.
+
+
+## Physical archive bays as investigation surfaces — unified navigation extension
+
+The eight rectangular archive bays remain the canonical category selectors; the eight round controls remain the fixed game verbs. The two sets have different jobs and must not be remapped into one another.
+
+During an active game trace, the archive bays also expose a small **evidence-tray layer**:
+
+- PHOTO carries the Return Channel entry photograph and the two Uno-Misaki tunnel photographs.
+- NOTES carries the 25 July field diary.
+- SOUND carries the Uno-Misaki bicycle-bell recording.
+- VIDEO carries the TUNNEL audiovisual work.
+- UTAU, DOCS/TEXT and MUSIC/PERF remain ordinary archive bays unless a future authored investigation explicitly references canonical records in those categories.
+
+The bay's small physical label reports its relevant source count and read progress. Selecting a bay opens its normal archive category list, augmented with a compact trace summary and READ / UNREAD markers on the relevant canonical records. Opening a record uses the existing artifact viewer; its return control goes back to the same physical bay, not directly to the CRT scene. The bay's progress updates from the game save's viewed-record IDs.
+
+This is a navigation and evidence-discovery layer, not a second archive. It does not duplicate records, add a credit cost, change stock, create synthetic source IDs or alter the canonical archive, Collection, Museum, receipts or transaction ledger. Bays with no source records for the current world continue to browse normally.
+
+The round controls carry their permanent verb text directly beneath their pictograms. The CRT no longer spends two small lines repeating all eight verbs; it gives a short reminder that the labelled round controls are the action bank. This keeps the hierarchy physical and gives the CRT more room for scene-specific evidence, progress and next-action guidance.
+
+The expected return path is:
+
+1. Select a physical archive bay (for example PHOTO).
+2. Choose a relevant canonical source from that bay's ordinary archive list.
+3. Read it in the existing artifact window.
+4. Use BACK TO PHOTO SLOT to continue with the same category and its updated evidence state.
+5. Use the separate BACK TO TRACE control to return to the current game scene.
+
+The browser regression exercises this return chain and checks that the PHOTO tray advances from 0/3 to 1/3 after opening photo-02. This automated coverage is not a substitute for first-time-player comprehension or physical-device ergonomics testing.
