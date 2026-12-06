@@ -504,7 +504,7 @@ const ARCHIVE = {
     {
       id: "photo-25",
       title: "The lanterns gather at the water’s edge",
-      date: "2026-08-16",
+      date: "2026-08-16T16:05",
       type: "image",
       category: "photo",
       group: "Festival / Oishi Park",
@@ -519,7 +519,7 @@ const ARCHIVE = {
     {
       id: "photo-26",
       title: "Mt. Fuji Lantern Floating",
-      date: "2026-08-16",
+      date: "2026-08-16T16:03",
       type: "image",
       category: "photo",
       group: "Festival / Oishi Park",
@@ -534,7 +534,7 @@ const ARCHIVE = {
     {
       id: "photo-27",
       title: "A written lantern message",
-      date: "2026-08-16",
+      date: "2026-08-16T15:55",
       type: "image",
       category: "photo",
       group: "Festival / Oishi Park",
@@ -549,7 +549,7 @@ const ARCHIVE = {
     {
       id: "photo-28",
       title: "A lantern held before release",
-      date: "2026-08-16",
+      date: "2026-08-16T15:55",
       type: "image",
       category: "photo",
       group: "Festival / Oishi Park",
@@ -723,7 +723,7 @@ const ARCHIVE = {
     {
       id: "photo-42",
       title: "Airport hotel corridor",
-      date: "2026-08-19",
+      date: "2026-08-19T17:25",
       type: "image",
       category: "photo",
       group: "Airport hotel / unidentified location",
@@ -745,7 +745,7 @@ const ARCHIVE = {
     {
       id: "photo-44",
       title: "Tokyo Banana display",
-      date: "2026-08-19",
+      date: "2026-08-19T17:30",
       type: "image",
       category: "photo",
       group: "Unidentified travel retail",
@@ -923,7 +923,7 @@ const ARCHIVE = {
     {
       id: "photo-60",
       title: "A tatami room with a game console",
-      date: "2026-08-13",
+      date: "2026-08-13T08:17",
       type: "image",
       category: "photo",
       group: "Unidentified accommodation",
@@ -996,7 +996,7 @@ const ARCHIVE = {
     {
       id: "photo-66",
       title: "A road tunnel in a wooded hillside",
-      date: "2026-07-22",
+      date: "2026-07-22T13:03",
       type: "image",
       category: "photo",
       group: "Unidentified road and tunnel",
@@ -1046,7 +1046,7 @@ const ARCHIVE = {
     {
       id: "photo-70",
       title: "Katori — school-route sign",
-      date: "2026-08-19",
+      date: "2026-08-19T13:43",
       type: "image",
       category: "photo",
       group: "Katori / Local streets",
@@ -1074,7 +1074,7 @@ const ARCHIVE = {
     {
       id: "photo-72",
       title: "Katori — fields and wooded edge",
-      date: "2026-08-19",
+      date: "2026-08-19T13:34",
       type: "image",
       category: "photo",
       group: "Katori / Local streets",
@@ -1102,7 +1102,7 @@ const ARCHIVE = {
     {
       id: "photo-74",
       title: "Katori — stone boundary wall",
-      date: "2026-08-19",
+      date: "2026-08-19T13:30",
       type: "image",
       category: "photo",
       group: "Katori / Local streets",
@@ -1163,7 +1163,7 @@ const ARCHIVE = {
     {
       id: "photo-78",
       title: "Odawara Castle above the illuminated moat",
-      date: "2026-08-14",
+      date: "2026-08-14T19:20",
       type: "image",
       category: "photo",
       group: "Odawara Castle / illuminated moat",
@@ -1307,7 +1307,7 @@ const ARCHIVE = {
     {
       id: "photo-88",
       title: "Mt. Fuji Station junction",
-      date: "2026-08-08",
+      date: "2026-08-08T14:40",
       type: "image",
       category: "photo",
       group: "Fujiyoshida / Mt. Fuji Station",
@@ -2451,7 +2451,7 @@ const ARCHIVE = {
     {
       id: "photo-164",
       title: "Nintendo DS and a found game",
-      date: "2026-08-11",
+      date: "2026-08-11T21:16",
       type: "image",
       category: "photo",
       group: "Kyoto / found objects",
@@ -2481,7 +2481,7 @@ const ARCHIVE = {
     {
       id: "photo-166",
       title: "The 2025 Kanji of the Year at Kanji Museum",
-      date: "2026-08-11",
+      date: "2026-08-11T12:09",
       type: "image",
       category: "photo",
       group: "Kyoto / Japan Kanji Museum & Library",
@@ -2672,7 +2672,7 @@ const ARCHIVE = {
     {
       id: "photo-178",
       title: "Haneda–Shinjuku airport limousine ticket",
-      date: "2026-07-21",
+      date: "2026-07-21T18:15",
       type: "image",
       category: "photo",
       group: "Arrival / Haneda and Shinjuku",
@@ -2739,7 +2739,7 @@ const ARCHIVE = {
     {
       id: "photo-182",
       title: "Niikura Tunnel — R-7 emergency SOS telephone",
-      date: "2026-08-08",
+      date: "2026-08-08T15:47",
       type: "image",
       category: "photo",
       group: "Niikura Tunnel / emergency infrastructure",
@@ -2774,7 +2774,7 @@ const ARCHIVE = {
     {
       id: "photo-184",
       title: "Suruga Bay waterfront seen from Fujisan Dragon Tower",
-      date: "2026-08-09",
+      date: "2026-08-09T20:09",
       type: "image",
       category: "photo",
       group: "Fujisan Dragon Tower / Tagonoura Minato Park",
@@ -2845,7 +2845,7 @@ const ARCHIVE = {
     {
       id: "photo-188",
       title: "Ropeway station and Lake Kawaguchi",
-      date: "2026-08-10",
+      date: "2026-08-10T13:39",
       type: "image",
       category: "photo",
       group: "Tenjoyama / Mt. Fuji Panoramic Ropeway",
@@ -2881,7 +2881,7 @@ const ARCHIVE = {
     {
       id: "photo-190",
       title: "Keihan corridor passage — Demachiyanagi, Sanjo and Otsu",
-      date: "2026-08-11",
+      date: "2026-08-11T06:37",
       type: "image",
       category: "photo",
       group: "Kyoto–Otsu / connecting transit corridor",
@@ -2954,7 +2954,7 @@ const ARCHIVE = {
     {
       id: "photo-194",
       title: "Keihan corridor sign — Demachiyanagi, Sanjo and Otsu",
-      date: "2026-08-11",
+      date: "2026-08-11T18:53",
       type: "image",
       category: "photo",
       group: "Kyoto–Otsu / connecting transit corridor",
@@ -2991,7 +2991,7 @@ const ARCHIVE = {
     {
       id: "photo-196",
       title: "Osaka Castle from the opposite bank",
-      date: "2026-08-12",
+      date: "2026-08-12T11:35",
       type: "image",
       category: "photo",
       group: "Osaka / Osaka Castle",
@@ -3021,7 +3021,7 @@ const ARCHIVE = {
     {
       id: "photo-198",
       title: "Underground parking near Shinsaibashi, Osaka",
-      date: "2026-08-12",
+      date: "2026-08-12T13:13",
       type: "image",
       category: "photo",
       group: "Osaka / Shinsaibashi urban infrastructure",
@@ -3086,7 +3086,7 @@ const ARCHIVE = {
     {
       id: "photo-202",
       title: "School sign near Miyukihama, Odawara",
-      date: "2026-08-14",
+      date: "2026-08-14T19:16",
       type: "image",
       category: "photo",
       group: "Odawara / Miyukihama",
@@ -3101,7 +3101,7 @@ const ARCHIVE = {
     {
       id: "photo-203",
       title: "Onsen Yurari no Nenba — entrance",
-      date: "2026-07-25",
+      date: "2026-07-25T14:51",
       type: "image",
       category: "photo",
       group: "Yamanashi / Onsen Yurari",
@@ -3207,7 +3207,7 @@ const ARCHIVE = {
     {
       id: "photo-210",
       title: "Tinplate-car making display",
-      date: "2026-07-26",
+      date: "2026-07-26T09:19",
       type: "image",
       category: "photo",
       group: "Kawaguchiko / Retro Toys Museum",
@@ -3226,7 +3226,7 @@ const ARCHIVE = {
     {
       id: "photo-211",
       title: "Toy figures and dolls",
-      date: "2026-07-26",
+      date: "2026-07-26T09:20",
       type: "image",
       category: "photo",
       group: "Kawaguchiko / Retro Toys Museum",
@@ -3354,7 +3354,7 @@ const ARCHIVE = {
     {
       id: "photo-218",
       title: "Spider on an interior wall",
-      date: "2026-07-26",
+      date: "2026-07-26T17:45",
       type: "image",
       category: "photo",
       group: "Small encounters / insects",
@@ -3365,7 +3365,7 @@ const ARCHIVE = {
     {
       id: "photo-219",
       title: "First summit near Saiko — boundary marker",
-      date: "2026-07-27",
+      date: "2026-07-27T11:43",
       type: "image",
       category: "photo",
       group: "Saiko / first summit outing",
@@ -3381,7 +3381,7 @@ const ARCHIVE = {
       id: "photo-220",
       title:
         "First summit near Saiko — Yamanakako and Myojin-yama direction sign",
-      date: "2026-07-27",
+      date: "2026-07-27T12:06",
       type: "image",
       category: "photo",
       group: "Saiko / first summit outing",
@@ -3396,7 +3396,7 @@ const ARCHIVE = {
     {
       id: "photo-221",
       title: "First summit near Saiko — forest steps and clearing",
-      date: "2026-07-27",
+      date: "2026-07-27T12:18",
       type: "image",
       category: "photo",
       group: "Saiko / first summit outing",
@@ -3411,7 +3411,7 @@ const ARCHIVE = {
     {
       id: "photo-222",
       title: "Bridge and mountain view",
-      date: "2026-07-28",
+      date: "2026-07-28T07:21",
       type: "image",
       category: "photo",
       group: "Unplaced landscape photographs",
@@ -3423,7 +3423,7 @@ const ARCHIVE = {
       id: "photo-223",
       title:
         "First summit near Saiko — Mount Ashiwada / Koyodai direction sign",
-      date: "2026-07-27",
+      date: "2026-07-27T13:13",
       type: "image",
       category: "photo",
       group: "Saiko / first summit outing",
@@ -3591,7 +3591,7 @@ const ARCHIVE = {
     {
       id: "photo-234",
       title: "Kitaoji Shinmachi — bus stop",
-      date: "2026-08-11",
+      date: "2026-08-11T11:14",
       type: "image",
       category: "photo",
       group: "Kyoto / Kitaoji Shinmachi",
@@ -3620,7 +3620,7 @@ const ARCHIVE = {
     {
       id: "photo-236",
       title: "Kyoto — sticker near a bus stop",
-      date: "2026-08-11",
+      date: "2026-08-11T09:55",
       type: "image",
       category: "photo",
       group: "Kyoto / street details",
@@ -3695,7 +3695,7 @@ const ARCHIVE = {
     {
       id: "photo-241",
       title: "Akihabara — city view",
-      date: "2026-07-24",
+      date: "2026-07-24T14:55",
       type: "image",
       category: "photo",
       group: "Tokyo / Akihabara",
@@ -3726,7 +3726,7 @@ const ARCHIVE = {
     {
       id: "photo-244",
       title: "Akihabara — night district scene",
-      date: "2026-07-24",
+      date: "2026-07-24T16:28",
       type: "image",
       category: "photo",
       group: "Tokyo / Akihabara",
@@ -3769,7 +3769,7 @@ const ARCHIVE = {
     {
       id: "photo-247",
       title: "Near Miyukihama — residential street",
-      date: "2026-08-14",
+      date: "2026-08-14T19:12",
       type: "image",
       category: "photo",
       group: "Odawara / Miyukihama",
@@ -3798,7 +3798,7 @@ const ARCHIVE = {
     {
       id: "photo-249",
       title: "Shinsaibashi underground parking — environmental poster",
-      date: "2026-08-12",
+      date: "2026-08-12T15:21",
       type: "image",
       category: "photo",
       group: "Osaka / Shinsaibashi urban infrastructure",
@@ -3843,7 +3843,7 @@ const ARCHIVE = {
     {
       id: "photo-252",
       title: "Kawaguchiko Motor and Aviation Museum — hangar overview",
-      date: "2026-08-03",
+      date: "2026-08-03T11:13",
       type: "image",
       category: "photo",
       group: "Kawaguchiko / aviation collection",
@@ -3862,7 +3862,7 @@ const ARCHIVE = {
     {
       id: "photo-253",
       title: "Battleship Yamato — trials photograph, 1941",
-      date: "2026-08-03",
+      date: "2026-08-03T11:11",
       type: "image",
       category: "photo",
       group: "Kawaguchiko / historical displays",
@@ -3881,7 +3881,7 @@ const ARCHIVE = {
     {
       id: "photo-254",
       title: "Aircraft fuselage and red roundel",
-      date: "2026-08-03",
+      date: "2026-08-03T11:07",
       type: "image",
       category: "photo",
       group: "Kawaguchiko / aviation collection",
@@ -3900,7 +3900,7 @@ const ARCHIVE = {
     {
       id: "photo-255",
       title: "Aircraft marked カ-753",
-      date: "2026-08-03",
+      date: "2026-08-03T11:08",
       type: "image",
       category: "photo",
       group: "Kawaguchiko / aviation collection",
@@ -3919,7 +3919,7 @@ const ARCHIVE = {
     {
       id: "photo-256",
       title: "Pearl Harbor 75 — display case",
-      date: "2026-08-03",
+      date: "2026-08-03T11:10",
       type: "image",
       category: "photo",
       group: "Kawaguchiko / historical displays",
@@ -3938,7 +3938,7 @@ const ARCHIVE = {
     {
       id: "photo-257",
       title: "Aircraft propeller and engine — green aircraft",
-      date: "2026-08-03",
+      date: "2026-08-03T11:08",
       type: "image",
       category: "photo",
       group: "Kawaguchiko / aviation collection",
@@ -3957,7 +3957,7 @@ const ARCHIVE = {
     {
       id: "photo-258",
       title: "Tokyo air raid — 10 March 1945",
-      date: "2026-08-03",
+      date: "2026-08-03T11:11",
       type: "image",
       category: "photo",
       group: "Kawaguchiko / historical displays",
@@ -3976,7 +3976,7 @@ const ARCHIVE = {
     {
       id: "photo-259",
       title: "Propeller and engine assembly on display",
-      date: "2026-08-03",
+      date: "2026-08-03T11:09",
       type: "image",
       category: "photo",
       group: "Kawaguchiko / historical displays",
