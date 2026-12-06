@@ -940,13 +940,34 @@ async function runViewport(browser, spec) {
     restoredTraceSlots[0].action !== "photo-two" ||
     restoredTraceSlots[1].action !== "forecourt-hum" ||
     restoredTraceSlots[0].label !== "PHOTO-02" ||
-    restoredTraceSlots[1].label !== "IDLE SIGNAL"
+    restoredTraceSlots[1].label !== "IDLE SIGNAL" ||
+    restoredTraceSlots[2].label !== "↪" ||
+    restoredTraceSlots[3].label !== "⛓"
   )
     fail(spec.name + ": BACK TO TRACE must restore B1–B8 in the same scene order.");
 
   if (await page.locator("#game-action-buttons").evaluate((bank) => bank.hidden))
     fail(spec.name + ": the fixed round-action bank did not return with the scene.");
   forecourtActionCoverage.push("B1 / PHOTO-02 / BACK TO TRACE / restore B1–B8");
+
+  await activate(page.locator("#products .product[data-game-hotspot='service-seam']"));
+  const returnChannelText = await page.locator("#screen-content .crt-game-scene").innerText();
+  if (!/RETURN CHANNEL/i.test(returnChannelText))
+    fail(spec.name + ": B3 / RETURN SEAM did not enter Return Channel.");
+  await activate(page.locator("#products .product[data-game-hotspot='channel-return']"));
+  const forecourtTextAfterSeam = await page.locator("#screen-content .crt-game-scene").innerText();
+  if (!/CABINET FORECOURT/i.test(forecourtTextAfterSeam))
+    fail(spec.name + ": the Return Channel pictogram did not return to Cabinet Forecourt.");
+
+  await activate(page.locator("#products .product[data-game-hotspot='archive-thread-entry']"));
+  const memoryWeaveText = await page.locator("#screen-content .crt-game-scene").innerText();
+  if (!/MEMORY WEAVE/i.test(memoryWeaveText))
+    fail(spec.name + ": B4 / ARCHIVE LINK did not enter Memory Weave.");
+  await activate(page.locator("#products .product[data-game-hotspot='return-from-memory-weave']"));
+  const forecourtTextAfterWeave = await page.locator("#screen-content .crt-game-scene").innerText();
+  if (!/CABINET FORECOURT/i.test(forecourtTextAfterWeave))
+    fail(spec.name + ": the Memory Weave return pictogram did not restore Cabinet Forecourt.");
+  forecourtActionCoverage.push("B3–B4 / pictogram links / return routing");
 
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-return-trace-slots.png"),
