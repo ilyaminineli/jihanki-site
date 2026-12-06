@@ -1310,7 +1310,12 @@ function createTraceNavigationPanel({
   button.className = "trace-navigation-action";
   button.textContent = actionLabel;
   button.setAttribute("aria-label", actionName || actionLabel);
-  if (action === "follow" || action === "back" || action === "notebook") {
+  if (
+    action === "follow" ||
+    action === "back" ||
+    action === "notebook" ||
+    action === "slot"
+  ) {
     button.dataset.gameTraceAction = action;
   } else if (action === "back-to-trace") {
     button.dataset.backToTrace = "true";

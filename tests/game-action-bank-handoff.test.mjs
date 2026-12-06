@@ -273,6 +273,7 @@ test("compact CRT panels route long-form content through the existing machine-ow
     /<p class="crt-game-description crt-game-orientation-visible">/,
   );
   assert.ok(host.includes("ROUND BUTTONS / USE THE LABELS ON THE CABINET"));
+  assert.match(host, /action === "slot"/, "the shared trace-navigation button must expose the archive-slot return action");
   assert.match(host, /class="game-action-verb"/);
   assert.match(host, /escapeHTML\(action.label\)/);
   assert.doesNotMatch(
