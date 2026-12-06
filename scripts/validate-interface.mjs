@@ -916,8 +916,14 @@ requireText(
   /RETURN TO YOUR TRACE/,
   "Every bay must provide a return path while a game record or utility is open.",
 );
-if (/crt-game-trace-rail|crt-game-next-action|crt-game-actions-zone/.test(gameHost)) {
-  issues.push("The CRT must not duplicate the scene-specific trace rail or NEXT action card.");
+if (
+  /crt-game-trace-rail|crt-game-next-action|crt-game-actions-zone/.test(
+    gameHost,
+  )
+) {
+  issues.push(
+    "The CRT must not duplicate the scene-specific trace rail or NEXT action card.",
+  );
 }
 requireText(
   shellCss,

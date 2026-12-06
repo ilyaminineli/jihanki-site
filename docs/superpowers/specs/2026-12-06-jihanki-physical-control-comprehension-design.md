@@ -31,16 +31,16 @@ The existing M11 Uncoached Visitor Evaluation measures the whole cabinet and beg
 
 ## Fixed actions and test coverage
 
-| Verb | Expected resolver coverage | Required observation |
-|---|---|---|
-| INSPECT | Forecourt cabinet face; Return Channel relay plate; Memory Weave source endpoint | Does the participant know what object/record will be inspected? |
-| FOLLOW | Forecourt service seam; Return Channel linked record; selected Memory Weave connection endpoint | Does the participant understand “continue along a trace” and the target context? |
-| LISTEN | Forecourt hum; Return Channel pipe; Memory Weave sound interaction | Can they infer listening and continue when muted? |
-| COMPARE | Forecourt archive thread entry; Return Channel Three Marks; Memory Weave evidence-gated connections | Do they understand comparison and why the action may be unavailable? |
-| LOCATE | Memory Map | Do they expect geographic context and understand how to return? |
-| PRESERVE | Visitor Museum, with source selection dependent on scene/focus | Do they distinguish personal Museum from archive Collection, Pocket and receipts? |
-| CONTEXT | Pocket, Field Notebook, Status and Return Channel tools | Is the hub discovered without prompting and is its grouping clear? |
-| RETURN | Unwind nested panel or return to prior scene; unavailable at Forecourt entry | Do they understand one-level in-context navigation and distinguish it from HOME? |
+| Verb     | Expected resolver coverage                                                                          | Required observation                                                              |
+| -------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| INSPECT  | Forecourt cabinet face; Return Channel relay plate; Memory Weave source endpoint                    | Does the participant know what object/record will be inspected?                   |
+| FOLLOW   | Forecourt service seam; Return Channel linked record; selected Memory Weave connection endpoint     | Does the participant understand “continue along a trace” and the target context?  |
+| LISTEN   | Forecourt hum; Return Channel pipe; Memory Weave sound interaction                                  | Can they infer listening and continue when muted?                                 |
+| COMPARE  | Forecourt archive thread entry; Return Channel Three Marks; Memory Weave evidence-gated connections | Do they understand comparison and why the action may be unavailable?              |
+| LOCATE   | Memory Map                                                                                          | Do they expect geographic context and understand how to return?                   |
+| PRESERVE | Visitor Museum, with source selection dependent on scene/focus                                      | Do they distinguish personal Museum from archive Collection, Pocket and receipts? |
+| CONTEXT  | Pocket, Field Notebook, Status and Return Channel tools                                             | Is the hub discovered without prompting and is its grouping clear?                |
+| RETURN   | Unwind nested panel or return to prior scene; unavailable at Forecourt entry                        | Do they understand one-level in-context navigation and distinguish it from HOME?  |
 
 Do not interpret this table as proof that a visitor ought to infer the exact underlying engine target. It is the expected product behaviour to compare against participant prediction and experience.
 
@@ -53,6 +53,7 @@ The moderator protocol supplies the exact prompts. No task prompt names an actio
 For each task: first action, predicted outcome, actual outcome, success, time to first meaningful action, wrong activations, retries, backtracking, feedback comprehension, help code and recovery.
 
 Use U0–U3:
+
 - U0 = unprompted.
 - U1 = neutral non-directive question.
 - U2 = procedural help.
@@ -63,6 +64,7 @@ Keep U1–U3 separate from unprompted discovery. Moderator scene setup is record
 ## Decision thresholds
 
 This is formative qualitative research (n=6–8), so report raw counts. Initial targets:
+
 - ≥80% completion of each core task without U2/U3.
 - ≥75% spontaneous bank discovery among participants who reach a game scene.
 - ≥75% find CONTEXT without U2/U3.

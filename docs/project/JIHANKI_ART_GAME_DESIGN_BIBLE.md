@@ -1496,7 +1496,6 @@ If that small experience feels like entering a coherent world—and not browsing
 
 Before planning or executing a new task that affects this subject, read the [Owner-Correction Briefs index](../implementation/owner-correction-briefs/README.md) and every relevant brief. These documents record explicit corrections from the project owner's review of the integrated application, including bugs, inaccurate UI/design, interaction problems and implementation requirements. A relevant brief supersedes conflicting older guidance in this document. Link its brief/item IDs in the new task and handoff. Do not mark a correction SOLVED until the actual required change is implemented and verified at an exact commit SHA; UI corrections also require relevant browser/device evidence. The original brief's resolution ledger is the source of truth.
 
-
 ## Living Archive Reinvention — 5 December 2026
 
 The new strategic phase develops the same central premise—**the vending machine is the world**—through an explicitly systemic archive experience. Archive records, places, dates, documents, relationships, sound, machine components and visitor-local memory should operate as one coherent environment, not as a separate game layer. The visitor should be able to act on an entity because of its context and affordances, not because they have entered a mini-game with a new instruction set.

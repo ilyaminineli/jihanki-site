@@ -421,12 +421,17 @@ test("compatible legacy ESM saves migrate once and keep the original keys untouc
     { objectId: "paper", targetId: "paper-slot" },
   ]);
   assert.equal(snapshot.notebookEntries[0].kind, "visitor-impression");
-  assert.equal(snapshot.notebookEntries[0].text, "The return channel seems to remember pressure.");
+  assert.equal(
+    snapshot.notebookEntries[0].text,
+    "The return channel seems to remember pressure.",
+  );
   assert.equal(snapshot.settings.reducedMotion, true);
   assert.equal(snapshot.persistence.loadedFrom, "legacy-primary");
   assert.equal(storage.getItem("jihanki.game.save.v1"), legacy);
   assert.ok(storage.getItem("jihanki.game-engine.save.v1"));
-  const receipt = JSON.parse(storage.getItem("jihanki.game-engine.legacy-esm-import.v1"));
+  const receipt = JSON.parse(
+    storage.getItem("jihanki.game-engine.legacy-esm-import.v1"),
+  );
   assert.equal(receipt.status, "migrated");
   assert.equal(receipt.source, "primary");
   assert.equal(receipt.dropped.inspectedObjectIds, 1);
@@ -475,7 +480,10 @@ test("legacy completed prerequisite state is downgraded to ready when the curren
   const engine = api.create({ world, storage });
   const snapshot = engine.getSnapshot();
   assert.equal(snapshot.questProgress["quest-three-marks"].status, "ready");
-  assert.equal(snapshot.questProgress["quest-three-marks"].rewardGranted, false);
+  assert.equal(
+    snapshot.questProgress["quest-three-marks"].rewardGranted,
+    false,
+  );
   assert.equal(snapshot.questProgress["quest-three-marks"].completedAt, null);
   assert.ok(snapshot.inventoryObjectIds.includes("obj-return-rubbing"));
   assert.notEqual(snapshot.flags["three-pulse-cycle-selected"], true);
@@ -499,7 +507,8 @@ test("legacy backup is used when its primary is corrupt and both legacy keys rem
   assert.equal(storage.getItem("jihanki.game.save.v1"), corrupt);
   assert.equal(storage.getItem("jihanki.game.save.backup.v1"), backup);
   assert.equal(
-    JSON.parse(storage.getItem("jihanki.game-engine.legacy-esm-import.v1")).source,
+    JSON.parse(storage.getItem("jihanki.game-engine.legacy-esm-import.v1"))
+      .source,
     "backup",
   );
 });
@@ -511,23 +520,33 @@ test("unsupported legacy saves are preserved and never re-imported after reset",
   storage.setItem("jihanki.game.save.v1", future);
 
   const engine = api.create({ ...definition(), storage });
-  assert.equal(engine.getSnapshot().persistence.loadWarning, "legacy-save-preserved");
+  assert.equal(
+    engine.getSnapshot().persistence.loadWarning,
+    "legacy-save-preserved",
+  );
   assert.equal(engine.getSnapshot().currentSceneId, "cabinet");
   assert.equal(storage.getItem("jihanki.game.save.v1"), future);
   assert.equal(
-    JSON.parse(storage.getItem("jihanki.game-engine.legacy-esm-import.v1")).status,
+    JSON.parse(storage.getItem("jihanki.game-engine.legacy-esm-import.v1"))
+      .status,
     "preserved-unmigrated",
   );
 
-  const reloadedBeforeReset = api.create({ ...definition(), storage }).getSnapshot();
-  assert.equal(reloadedBeforeReset.persistence.loadWarning, "legacy-save-preserved");
+  const reloadedBeforeReset = api
+    .create({ ...definition(), storage })
+    .getSnapshot();
+  assert.equal(
+    reloadedBeforeReset.persistence.loadWarning,
+    "legacy-save-preserved",
+  );
 
   engine.reset();
   const afterReset = api.create({ ...definition(), storage }).getSnapshot();
   assert.equal(afterReset.currentSceneId, "cabinet");
   assert.equal(afterReset.persistence.loadWarning, null);
   assert.equal(
-    JSON.parse(storage.getItem("jihanki.game-engine.legacy-esm-import.v1")).status,
+    JSON.parse(storage.getItem("jihanki.game-engine.legacy-esm-import.v1"))
+      .status,
     "preserved-after-user-reset",
   );
   assert.equal(storage.getItem("jihanki.game.save.v1"), future);
@@ -540,7 +559,10 @@ test("an existing production save always wins over a legacy ESM save", async () 
   current.collect("paper");
   const currentRaw = storage.getItem("jihanki.game-engine.save.v1");
   const legacy = JSON.stringify(
-    legacySnapshot({ currentSceneId: "interior", visitedSceneIds: ["cabinet", "interior"] }),
+    legacySnapshot({
+      currentSceneId: "interior",
+      visitedSceneIds: ["cabinet", "interior"],
+    }),
   );
   storage.setItem("jihanki.game.save.v1", legacy);
 
@@ -550,8 +572,8 @@ test("an existing production save always wins over a legacy ESM save", async () 
   assert.equal(storage.getItem("jihanki.game-engine.save.v1"), currentRaw);
   assert.equal(storage.getItem("jihanki.game.save.v1"), legacy);
   assert.equal(
-    JSON.parse(storage.getItem("jihanki.game-engine.legacy-esm-import.v1")).status,
+    JSON.parse(storage.getItem("jihanki.game-engine.legacy-esm-import.v1"))
+      .status,
     "skipped-existing-production-save",
   );
 });
-

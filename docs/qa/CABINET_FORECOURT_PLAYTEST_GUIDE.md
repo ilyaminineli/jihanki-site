@@ -29,20 +29,21 @@ The Memory Weave scene has five investigation endpoints: photo-251, photo-206, d
 
 **Stable eight-button action bank in the current candidate:**
 
-| Button | Fixed label | Candidate role |
-|---:|---|---|
-| 1 | INSPECT | Inspect focused object / record |
-| 2 | FOLLOW | Follow the next trace / connected record |
-| 3 | LISTEN | Listen to current scene / sound record |
-| 4 | COMPARE | Compare relevant objects / archive records |
-| 5 | LOCATE | Open the geographic Memory Map |
-| 6 | PRESERVE | Keep the focused source in the visitor Museum |
-| 7 | CONTEXT | Open Pocket, Field Notebook and scene tools |
-| 8 | RETURN | Unwind one level in the current machine context |
+| Button | Fixed label | Candidate role                                  |
+| -----: | ----------- | ----------------------------------------------- |
+|      1 | INSPECT     | Inspect focused object / record                 |
+|      2 | FOLLOW      | Follow the next trace / connected record        |
+|      3 | LISTEN      | Listen to current scene / sound record          |
+|      4 | COMPARE     | Compare relevant objects / archive records      |
+|      5 | LOCATE      | Open the geographic Memory Map                  |
+|      6 | PRESERVE    | Keep the focused source in the visitor Museum   |
+|      7 | CONTEXT     | Open Pocket, Field Notebook and scene tools     |
+|      8 | RETURN      | Unwind one level in the current machine context |
 
 The verb labels and accessible names remain stable across scenes; only the contextual target and enabled state change. The resolver covers Cabinet Forecourt, Return Channel and Memory Weave. See the moderator study for the exact target matrix. Do not present that matrix to participants before their unprompted tasks.
 
 **Other controls remain separate:**
+
 - The eight tall selectors continue to open archive categories.
 - COIN remains the archive credit / transaction control.
 - Physical HOME exits game mode to ordinary JIHANKI home while preserving game progress.
@@ -79,20 +80,21 @@ For each selector, confirm the original label/category, open the canonical archi
 
 The eight smaller round controls are a **fixed verb bank** and remain separate from the eight tall archive selectors. Their visible legend, labels and accessible names retain the same eight positions in every game scene. Targets resolve through `js/game/action-map.mjs`; do not substitute scene-specific labels or meanings.
 
-| Button | Fixed label | Cabinet Forecourt | Return Channel | Memory Weave |
-|---:|---|---|---|---|
-| 1 | INSPECT | Inspect cabinet face | Inspect relay plate | Open next unread / focused source |
-| 2 | FOLLOW | Continue through service seam | Follow linked photo-02 record | Follow next endpoint in selected relationship |
-| 3 | LISTEN | Inspect Forecourt hum | Listen at return pipe | Open sound-12 interaction |
-| 4 | COMPARE | Open archive-thread entry | Compare Three Marks | Confirm available connection after source prerequisites |
-| 5 | LOCATE | Open Memory Map | Open Memory Map | Open Memory Map |
-| 6 | PRESERVE | Preserve Forecourt source anchor | Preserve relevant source context | Preserve focused / related source |
-| 7 | CONTEXT | Open utility hub | Open utility hub and mechanism tools | Open utility hub |
-| 8 | RETURN | Unavailable at entry scene | Unwind nested panel / return to Forecourt | Unwind nested panel / return to Forecourt |
+| Button | Fixed label | Cabinet Forecourt                | Return Channel                            | Memory Weave                                            |
+| -----: | ----------- | -------------------------------- | ----------------------------------------- | ------------------------------------------------------- |
+|      1 | INSPECT     | Inspect cabinet face             | Inspect relay plate                       | Open next unread / focused source                       |
+|      2 | FOLLOW      | Continue through service seam    | Follow linked photo-02 record             | Follow next endpoint in selected relationship           |
+|      3 | LISTEN      | Inspect Forecourt hum            | Listen at return pipe                     | Open sound-12 interaction                               |
+|      4 | COMPARE     | Open archive-thread entry        | Compare Three Marks                       | Confirm available connection after source prerequisites |
+|      5 | LOCATE      | Open Memory Map                  | Open Memory Map                           | Open Memory Map                                         |
+|      6 | PRESERVE    | Preserve Forecourt source anchor | Preserve relevant source context          | Preserve focused / related source                       |
+|      7 | CONTEXT     | Open utility hub                 | Open utility hub and mechanism tools      | Open utility hub                                        |
+|      8 | RETURN      | Unavailable at entry scene       | Unwind nested panel / return to Forecourt | Unwind nested panel / return to Forecourt               |
 
 The fixed accessible names do not change by scene; only the contextual target and enabled state may change. Return Channel Context tools include SEAT THE CARBON SLIP, OPERATE THE COOLING RELAY and SELECT THE PIPE CYCLE. These are contextual CRT controls, not extra permanent verbs.
 
 Test:
+
 - the legend and round bank are visually distinct from the eight tall archive selectors;
 - pointer, touch and keyboard activation dispatch the same action target;
 - visible label, accessible name, title, disabled state and focus remain understandable;

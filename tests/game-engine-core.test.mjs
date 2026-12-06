@@ -181,7 +181,11 @@ test("the active modular world schema matches the production engine vocabulary",
   ]);
   assert.ok(schema.$defs.spot.properties.action.enum.includes("connect"));
   assert.ok(schema.$defs.spot.properties.action.enum.includes("operate"));
-  assert.ok(schema.$defs.condition.properties.type.enum.includes("archive-record-viewed"));
+  assert.ok(
+    schema.$defs.condition.properties.type.enum.includes(
+      "archive-record-viewed",
+    ),
+  );
   assert.ok(schema.$defs.quest.properties.status.enum.includes("approved"));
 });
 
@@ -752,4 +756,3 @@ test("repository game validation uses the same classic engine loaded by the cabi
     "the unmounted ESM engine must not be the production data validator",
   );
 });
-

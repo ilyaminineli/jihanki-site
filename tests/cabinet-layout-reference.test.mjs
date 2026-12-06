@@ -153,7 +153,13 @@ test("game scene is a readable CRT reader while trace actions live in the physic
     read("js/game/cabinet-host.mjs"),
     read("css/crt-game.css"),
   ]);
-  for (const cls of ["crt-game-shell", "crt-game-header", "crt-game-reader", "crt-game-main", "crt-game-status"]) {
+  for (const cls of [
+    "crt-game-shell",
+    "crt-game-header",
+    "crt-game-reader",
+    "crt-game-main",
+    "crt-game-status",
+  ]) {
     assert.ok(host.includes(cls), "active game host uses " + cls);
     assert.ok(styles.includes("." + cls), "game stylesheet owns " + cls);
   }
@@ -161,13 +167,18 @@ test("game scene is a readable CRT reader while trace actions live in the physic
   assert.ok(host.includes("products.addEventListener"));
   assert.ok(host.includes("performHotspot(spotId)"));
   assert.ok(host.includes("RETURN TO YOUR TRACE"));
-  assert.doesNotMatch(host, /crt-game-actions-zone|crt-game-trace-rail|crt-game-next-action/);
+  assert.doesNotMatch(
+    host,
+    /crt-game-actions-zone|crt-game-trace-rail|crt-game-next-action/,
+  );
   assert.doesNotMatch(host, /A3 \/ Choose, confirm, or back/);
   assert.match(host, /A2 and A3 \/ Expanded scene reader/);
   assert.match(host, /aria-label="Machine notice ticker"/);
   assert.doesNotMatch(host, /A4 \/ MACHINE NOTICE|crt-game-notice-label/);
   assert.match(styles, /\.crt-game-main[\s\S]*overflow-y:\s*auto/);
-  assert.match(styles, /\.crt-game-reader\s*\{[\s\S]*?grid-template-rows:\s*minmax\(0,\s*1fr\)\s+24px/);
+  assert.match(
+    styles,
+    /\.crt-game-reader\s*\{[\s\S]*?grid-template-rows:\s*minmax\(0,\s*1fr\)\s+24px/,
+  );
   assert.match(host, /class="crt-game-reader"/);
 });
-

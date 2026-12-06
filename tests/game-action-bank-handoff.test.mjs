@@ -37,27 +37,49 @@ function rule(source, selector) {
 
 test("the eight round controls retain their measured cabinet positions and fixed verb order", async () => {
   const reference = await readProjectFile("css/layout/jihanki_layout.css");
-  const design = await readProjectFile("docs/design/CABINET_FORECOURT_GAME_DESIGN.md");
+  const design = await readProjectFile(
+    "docs/design/CABINET_FORECOURT_GAME_DESIGN.md",
+  );
   const actionMap = await readProjectFile("js/game/action-map.mjs");
   const positions = [
-    ["button_1",126,883],["button_2",282,883],["button_3",437,883],["button_4",593,883],
-    ["button_5",126,1213],["button_6",282,1213],["button_7",437,1213],["button_8",593,1213],
+    ["button_1", 126, 883],
+    ["button_2", 282, 883],
+    ["button_3", 437, 883],
+    ["button_4", 593, 883],
+    ["button_5", 126, 1213],
+    ["button_6", 282, 1213],
+    ["button_7", 437, 1213],
+    ["button_8", 593, 1213],
   ];
   const verbs = [
-    ["inspect","INSPECT"],["follow","FOLLOW"],["listen","LISTEN"],["compare","COMPARE"],
-    ["locate","LOCATE"],["preserve","PRESERVE"],["context","CONTEXT"],["return","RETURN"],
+    ["inspect", "INSPECT"],
+    ["follow", "FOLLOW"],
+    ["listen", "LISTEN"],
+    ["compare", "COMPARE"],
+    ["locate", "LOCATE"],
+    ["preserve", "PRESERVE"],
+    ["context", "CONTEXT"],
+    ["return", "RETURN"],
   ];
   assert.ok(design.includes("### Shared eight-button action vocabulary"));
-  for (let index=0; index<positions.length; index+=1) {
-    const [id,left,top] = positions[index];
-    const measured = measurementBlock(reference,id);
-    assert.equal(px(measured,"left"),left,id+" horizontal position");
-    assert.equal(px(measured,"top"),top,id+" vertical position");
-    assert.equal(px(measured,"width"),62.76,id+" width");
-    assert.equal(px(measured,"height"),60.24,id+" height");
-    assert.ok(actionMap.includes('id: "'+verbs[index][0]+'"'));
-    assert.ok(actionMap.includes('label: "'+verbs[index][1]+'"'));
-    assert.ok(design.includes("| "+String(index+1).padStart(2,"0")+" | **"+verbs[index][1]+"** |"));
+  for (let index = 0; index < positions.length; index += 1) {
+    const [id, left, top] = positions[index];
+    const measured = measurementBlock(reference, id);
+    assert.equal(px(measured, "left"), left, id + " horizontal position");
+    assert.equal(px(measured, "top"), top, id + " vertical position");
+    assert.equal(px(measured, "width"), 62.76, id + " width");
+    assert.equal(px(measured, "height"), 60.24, id + " height");
+    assert.ok(actionMap.includes('id: "' + verbs[index][0] + '"'));
+    assert.ok(actionMap.includes('label: "' + verbs[index][1] + '"'));
+    assert.ok(
+      design.includes(
+        "| " +
+          String(index + 1).padStart(2, "0") +
+          " | **" +
+          verbs[index][1] +
+          "** |",
+      ),
+    );
   }
 });
 
@@ -85,150 +107,226 @@ test("the active world and control grammar contain no inert WAIT action", async 
 });
 
 test("the physical game-action bank uses one shared verb map and stays isolated from machine/archive controls", async () => {
-  const html=await readProjectFile("index.html");
-  const css=await readProjectFile("css/game-action-buttons.css");
-  const host=await readProjectFile("js/game/cabinet-host.mjs");
-  const actionMapSource=await readProjectFile("js/game/action-map.mjs");
-  const machine=await readProjectFile("js/machine.js");
-  const serviceWorker=await readProjectFile("sw.js");
-  const serviceWorkerShell=await readProjectFile("sw-shell.js");
+  const html = await readProjectFile("index.html");
+  const css = await readProjectFile("css/game-action-buttons.css");
+  const host = await readProjectFile("js/game/cabinet-host.mjs");
+  const actionMapSource = await readProjectFile("js/game/action-map.mjs");
+  const machine = await readProjectFile("js/machine.js");
+  const serviceWorker = await readProjectFile("sw.js");
+  const serviceWorkerShell = await readProjectFile("sw-shell.js");
   assert.ok(html.includes('href="css/game-action-buttons.css"'));
-  const bankMatch=html.match(/<div\s+id="game-action-buttons"[\s\S]*?<\/div>/);
+  const bankMatch = html.match(
+    /<div\s+id="game-action-buttons"[\s\S]*?<\/div>/,
+  );
   assert.ok(bankMatch);
-  const bank=bankMatch[0];
-  assert.match(bank,/role="group"/);
-  assert.match(bank,/aria-label="Cabinet game actions"/);
-  assert.match(bank,/aria-hidden="true"/);
-  assert.match(bank,/\shidden(?:\s|>)/);
-  for(let index=1;index<=8;index+=1){
-    const id="game-action-"+index, control="button_"+index;
-    const buttonStart=bank.search(new RegExp('<button\\s+id="'+id+'"'));
-    assert.ok(buttonStart>=0,id);
-    const buttonEnd=bank.indexOf("</button>",buttonStart);
-    const markup=bank.slice(buttonStart,buttonEnd);
-    assert.ok(markup.includes('data-game-control="'+control+'"'));
+  const bank = bankMatch[0];
+  assert.match(bank, /role="group"/);
+  assert.match(bank, /aria-label="Cabinet game actions"/);
+  assert.match(bank, /aria-hidden="true"/);
+  assert.match(bank, /\shidden(?:\s|>)/);
+  for (let index = 1; index <= 8; index += 1) {
+    const id = "game-action-" + index,
+      control = "button_" + index;
+    const buttonStart = bank.search(new RegExp('<button\\s+id="' + id + '"'));
+    assert.ok(buttonStart >= 0, id);
+    const buttonEnd = bank.indexOf("</button>", buttonStart);
+    const markup = bank.slice(buttonStart, buttonEnd);
+    assert.ok(markup.includes('data-game-control="' + control + '"'));
     assert.ok(markup.includes("disabled"));
     assert.ok(markup.includes("data-game-action-label"));
-    assert.ok(css.includes("#"+id+" {"));
+    assert.ok(css.includes("#" + id + " {"));
   }
-  const expected=[
-    ["inspect","INSPECT","aperture"],["follow","FOLLOW","threshold"],
-    ["listen","LISTEN","soundWaves"],["compare","COMPARE","compare"],
-    ["locate","LOCATE","map"],["preserve","PRESERVE","bookmark"],
-    ["context","CONTEXT","notebook"],["return","RETURN","threshold"],
+  const expected = [
+    ["inspect", "INSPECT", "aperture"],
+    ["follow", "FOLLOW", "threshold"],
+    ["listen", "LISTEN", "soundWaves"],
+    ["compare", "COMPARE", "compare"],
+    ["locate", "LOCATE", "map"],
+    ["preserve", "PRESERVE", "bookmark"],
+    ["context", "CONTEXT", "notebook"],
+    ["return", "RETURN", "threshold"],
   ];
-  for(const [id,label,glyph] of expected){
-    assert.match(actionMapSource,new RegExp('id: "'+id+'"[\\s\\S]*?label: "'+label+'"[\\s\\S]*?glyph: "'+glyph+'"'));
+  for (const [id, label, glyph] of expected) {
+    assert.match(
+      actionMapSource,
+      new RegExp(
+        'id: "' +
+          id +
+          '"[\\s\\S]*?label: "' +
+          label +
+          '"[\\s\\S]*?glyph: "' +
+          glyph +
+          '"',
+      ),
+    );
   }
-  assert.doesNotMatch(host,/const GAME_ACTIONS_BY_SCENE/);
-  assert.match(host,/CABINET_GAME_ACTIONS\[index\]/);
-  assert.match(host,/performCabinetAction\(action\.id, button\)/);
-  const syncStart=host.indexOf("function syncGameActionButtons()");
-  const syncEnd=host.indexOf("\nfunction recordById",syncStart);
-  assert.ok(syncStart>=0&&syncEnd>syncStart);
-  const sync=host.slice(syncStart,syncEnd);
-  for(const contract of [
-    "gameMode","gameViewDisplayed","machineInMaintenance()",
+  assert.doesNotMatch(host, /const GAME_ACTIONS_BY_SCENE/);
+  assert.match(host, /CABINET_GAME_ACTIONS\[index\]/);
+  assert.match(host, /performCabinetAction\(action\.id, button\)/);
+  const syncStart = host.indexOf("function syncGameActionButtons()");
+  const syncEnd = host.indexOf("\nfunction recordById", syncStart);
+  assert.ok(syncStart >= 0 && syncEnd > syncStart);
+  const sync = host.slice(syncStart, syncEnd);
+  for (const contract of [
+    "gameMode",
+    "gameViewDisplayed",
+    "machineInMaintenance()",
     'artifact?.classList.contains("open")',
     "gameActionBank.hidden = !visible",
     'gameActionBank.setAttribute("aria-hidden", String(!visible))',
-    "CABINET_GAME_ACTIONS[index]","resolveCabinetGameAction",
+    "CABINET_GAME_ACTIONS[index]",
+    "resolveCabinetGameAction",
     'button.setAttribute("aria-labelledby", caption.id)',
     'button.setAttribute("aria-describedby", description.id)',
-  ]) assert.ok(sync.includes(contract),"missing sync contract "+contract);
-  assert.match(sync,/resolved\.kind === "unavailable"/);
-  const handlerStart=host.indexOf("if (gameActionBank) {");
-  const handlerEnd=host.indexOf("\n\nif (screen)",handlerStart);
-  assert.ok(handlerStart>=0&&handlerEnd>handlerStart);
-  const handler=host.slice(handlerStart,handlerEnd);
-  assert.match(handler,/!gameMode[\s\S]*!gameViewDisplayed[\s\S]*machineInMaintenance\(\)/);
-  assert.match(handler,/artifact\?\.classList\.contains\("open"\)/);
-  assert.match(handler,/CABINET_GAME_ACTIONS\[index\]/);
-  assert.match(handler,/performCabinetAction\(action\.id, button\)/);
-  const archiveStart=html.indexOf('<div id="products"');
-  const archiveEnd=html.indexOf("</div>",archiveStart);
-  const archiveBank=html.slice(archiveStart,archiveEnd);
-  assert.equal([...archiveBank.matchAll(/class="product"/g)].length,8);
-  assert.match(machine,/querySelectorAll\(["']\.product["']\)[\s\S]*showCategory\(category\)/);
-  assert.doesNotMatch(host,/querySelectorAll\(["']\.product["']\)|addEventListener\(["']click["'][\s\S]*?\.product/);
-  assert.doesNotMatch(host,/coin-button|coinButton/);
+  ])
+    assert.ok(sync.includes(contract), "missing sync contract " + contract);
+  assert.match(sync, /resolved\.kind === "unavailable"/);
+  const handlerStart = host.indexOf("if (gameActionBank) {");
+  const handlerEnd = host.indexOf("\n\nif (screen)", handlerStart);
+  assert.ok(handlerStart >= 0 && handlerEnd > handlerStart);
+  const handler = host.slice(handlerStart, handlerEnd);
+  assert.match(
+    handler,
+    /!gameMode[\s\S]*!gameViewDisplayed[\s\S]*machineInMaintenance\(\)/,
+  );
+  assert.match(handler, /artifact\?\.classList\.contains\("open"\)/);
+  assert.match(handler, /CABINET_GAME_ACTIONS\[index\]/);
+  assert.match(handler, /performCabinetAction\(action\.id, button\)/);
+  const archiveStart = html.indexOf('<div id="products"');
+  const archiveEnd = html.indexOf("</div>", archiveStart);
+  const archiveBank = html.slice(archiveStart, archiveEnd);
+  assert.equal([...archiveBank.matchAll(/class="product"/g)].length, 8);
+  assert.match(
+    machine,
+    /querySelectorAll\(["']\.product["']\)[\s\S]*showCategory\(category\)/,
+  );
+  assert.doesNotMatch(
+    host,
+    /querySelectorAll\(["']\.product["']\)|addEventListener\(["']click["'][\s\S]*?\.product/,
+  );
+  assert.doesNotMatch(host, /coin-button|coinButton/);
   assert.ok(serviceWorkerShell.includes("./css/game-action-buttons.css"));
   assert.ok(serviceWorkerShell.includes("./js/game/action-map.mjs"));
-  assert.match(serviceWorker,/importScripts\(["']\.\/sw-shell\.js["']\)/);
-  assert.match(serviceWorker,/const SHELL_CACHE = "jihanki-shell-" \+ self\.JIHANKI_SHELL_VERSION/);
-  assert.match(css,/:focus-visible/);
-  assert.match(css,/border-radius:\s*50%/);
-  assert.match(css,/@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+  assert.match(serviceWorker, /importScripts\(["']\.\/sw-shell\.js["']\)/);
+  assert.match(
+    serviceWorker,
+    /const SHELL_CACHE = "jihanki-shell-" \+ self\.JIHANKI_SHELL_VERSION/,
+  );
+  assert.match(css, /:focus-visible/);
+  assert.match(css, /border-radius:\s*50%/);
+  assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
 });
 
 test("physical round-button activation uses one shared button cue and dispatches the shared action descriptor", async () => {
-  const host=await readProjectFile("js/game/cabinet-host.mjs");
-  const start=host.indexOf("if (gameActionBank)");
-  const end=host.indexOf("if (screen)",start);
-  assert.ok(start>=0&&end>start);
-  const handler=host.slice(start,end);
+  const host = await readProjectFile("js/game/cabinet-host.mjs");
+  const start = host.indexOf("if (gameActionBank)");
+  const end = host.indexOf("if (screen)", start);
+  assert.ok(start >= 0 && end > start);
+  const handler = host.slice(start, end);
   assert.ok(handler.includes("window.JIHANKI_AUDIO.start();"));
   assert.ok(handler.includes('window.JIHANKI_AUDIO.sfx("button");'));
   assert.ok(handler.includes("const action = CABINET_GAME_ACTIONS[index]"));
   assert.ok(handler.includes("performCabinetAction(action.id, button)"));
-  assert.doesNotMatch(handler,/GAME_ACTIONS_BY_SCENE/);
-  const actionStart=host.indexOf("function performHotspot(spotId) {");
-  const actionEnd=host.indexOf("function addScreenReturnControl()",actionStart);
-  const performHotspot=host.slice(actionStart,actionEnd);
-  const operationResult=performHotspot.indexOf("const result = engine.performAction(spotId)");
-  const operationCue=performHotspot.indexOf('window.JIHANKI_AUDIO.sfx("button")');
-  assert.ok(operationResult>=0&&operationCue>operationResult);
+  assert.doesNotMatch(handler, /GAME_ACTIONS_BY_SCENE/);
+  const actionStart = host.indexOf("function performHotspot(spotId) {");
+  const actionEnd = host.indexOf(
+    "function addScreenReturnControl()",
+    actionStart,
+  );
+  const performHotspot = host.slice(actionStart, actionEnd);
+  const operationResult = performHotspot.indexOf(
+    "const result = engine.performAction(spotId)",
+  );
+  const operationCue = performHotspot.indexOf(
+    'window.JIHANKI_AUDIO.sfx("button")',
+  );
+  assert.ok(operationResult >= 0 && operationCue > operationResult);
   assert.ok(performHotspot.includes('spot.action === "operate"'));
   assert.ok(performHotspot.includes("spot.flagId"));
 });
 
 test("the eight round controls use stable accessible verbs and decorative SVG glyphs", async () => {
-  const index=await readProjectFile("index.html");
-  const host=await readProjectFile("js/game/cabinet-host.mjs");
-  const actionMap=await readProjectFile("js/game/action-map.mjs");
-  const bankMatch=index.match(/<div\s+id="game-action-buttons"[\s\S]*?<\/div>/);
+  const index = await readProjectFile("index.html");
+  const host = await readProjectFile("js/game/cabinet-host.mjs");
+  const actionMap = await readProjectFile("js/game/action-map.mjs");
+  const bankMatch = index.match(
+    /<div\s+id="game-action-buttons"[\s\S]*?<\/div>/,
+  );
   assert.ok(bankMatch);
-  const iconSlots=[...bankMatch[0].matchAll(/<span\s+class="game-action-icon"\s+data-game-action-icon\s+aria-hidden="true"\s*>\s*<\/span>/g)];
-  const verbSlots=[...bankMatch[0].matchAll(/<span\s+class="game-action-verb"\s+data-game-action-label\s*>\s*<\/span>/g)];
-  assert.equal(iconSlots.length,8);
-  assert.equal(verbSlots.length,8);
-  const glyphStart=host.indexOf("const GAME_ACTION_GLYPHS = Object.freeze({");
-  const observerStart=host.indexOf("const screenObserver",glyphStart);
-  assert.ok(glyphStart>=0&&observerStart>glyphStart);
-  const glyphBlock=host.slice(glyphStart,observerStart);
-  const glyphNames=[...glyphBlock.matchAll(/^\s{2}([A-Za-z][A-Za-z0-9]*):\s*'<svg\b/gm)].map(match=>match[1]);
-  assert.deepEqual(glyphNames,[
-    "aperture","photograph","soundWaves","threshold","status","pocket","notebook",
-    "relay","pipe","pulseCycle","slip","coolingFan","compare","map","bookmark",
-  ]);
-  const svgTemplates=[...glyphBlock.matchAll(/^\s{2}[A-Za-z][A-Za-z0-9]*:\s*'(<svg[\s\S]*?<\/svg>)',?$/gm)].map(match=>match[1]);
-  assert.equal(svgTemplates.length,15);
-  for(const svg of svgTemplates){
-    assert.match(svg,/class="game-action-glyph"/);
-    assert.match(svg,/viewBox="0 0 24 24"/);
-    assert.match(svg,/aria-hidden="true"/);
-    assert.match(svg,/focusable="false"/);
-    assert.doesNotMatch(svg,/<title\b|aria-label=/i);
-  }
-  const expected=[
-    ["inspect","INSPECT","Inspect the focused object or record"],
-    ["follow","FOLLOW","Follow the next connected trace or record"],
-    ["listen","LISTEN","Listen to the current scene or sound record"],
-    ["compare","COMPARE","Compare the relevant objects or archive records"],
-    ["locate","LOCATE","Open the geographic Memory Map"],
-    ["preserve","PRESERVE","Keep the focused record in your personal Museum"],
-    ["context","CONTEXT","Open the Pocket, Field Notebook and scene tools"],
-    ["return","RETURN","Go back one level in the current machine context"],
+  const iconSlots = [
+    ...bankMatch[0].matchAll(
+      /<span\s+class="game-action-icon"\s+data-game-action-icon\s+aria-hidden="true"\s*>\s*<\/span>/g,
+    ),
   ];
-  for(const [id,label,description] of expected){
-    assert.match(actionMap,new RegExp('id: "'+id+'"[\\s\\S]*?label: "'+label+'"'));
-    assert.ok(actionMap.includes(label+" — "+description));
+  const verbSlots = [
+    ...bankMatch[0].matchAll(
+      /<span\s+class="game-action-verb"\s+data-game-action-label\s*>\s*<\/span>/g,
+    ),
+  ];
+  assert.equal(iconSlots.length, 8);
+  assert.equal(verbSlots.length, 8);
+  const glyphStart = host.indexOf("const GAME_ACTION_GLYPHS = Object.freeze({");
+  const observerStart = host.indexOf("const screenObserver", glyphStart);
+  assert.ok(glyphStart >= 0 && observerStart > glyphStart);
+  const glyphBlock = host.slice(glyphStart, observerStart);
+  const glyphNames = [
+    ...glyphBlock.matchAll(/^\s{2}([A-Za-z][A-Za-z0-9]*):\s*'<svg\b/gm),
+  ].map((match) => match[1]);
+  assert.deepEqual(glyphNames, [
+    "aperture",
+    "photograph",
+    "soundWaves",
+    "threshold",
+    "status",
+    "pocket",
+    "notebook",
+    "relay",
+    "pipe",
+    "pulseCycle",
+    "slip",
+    "coolingFan",
+    "compare",
+    "map",
+    "bookmark",
+  ]);
+  const svgTemplates = [
+    ...glyphBlock.matchAll(
+      /^\s{2}[A-Za-z][A-Za-z0-9]*:\s*'(<svg[\s\S]*?<\/svg>)',?$/gm,
+    ),
+  ].map((match) => match[1]);
+  assert.equal(svgTemplates.length, 15);
+  for (const svg of svgTemplates) {
+    assert.match(svg, /class="game-action-glyph"/);
+    assert.match(svg, /viewBox="0 0 24 24"/);
+    assert.match(svg, /aria-hidden="true"/);
+    assert.match(svg, /focusable="false"/);
+    assert.doesNotMatch(svg, /<title\b|aria-label=/i);
   }
-  assert.doesNotMatch(host,/const GAME_ACTIONS_BY_SCENE/);
-  assert.match(host,/button\.setAttribute\("aria-labelledby", caption\.id\)/);
-  assert.match(host,/button\.setAttribute\("aria-describedby", description\.id\)/);
-  assert.match(host,/button\.querySelector\("\[data-game-action-icon\]"\)/);
-  assert.match(host,/button\.querySelector\("\[data-game-action-label\]"\)/);
+  const expected = [
+    ["inspect", "INSPECT", "Inspect the focused object or record"],
+    ["follow", "FOLLOW", "Follow the next connected trace or record"],
+    ["listen", "LISTEN", "Listen to the current scene or sound record"],
+    ["compare", "COMPARE", "Compare the relevant objects or archive records"],
+    ["locate", "LOCATE", "Open the geographic Memory Map"],
+    ["preserve", "PRESERVE", "Keep the focused record in your personal Museum"],
+    ["context", "CONTEXT", "Open the Pocket, Field Notebook and scene tools"],
+    ["return", "RETURN", "Go back one level in the current machine context"],
+  ];
+  for (const [id, label, description] of expected) {
+    assert.match(
+      actionMap,
+      new RegExp('id: "' + id + '"[\\s\\S]*?label: "' + label + '"'),
+    );
+    assert.ok(actionMap.includes(label + " — " + description));
+  }
+  assert.doesNotMatch(host, /const GAME_ACTIONS_BY_SCENE/);
+  assert.match(host, /button\.setAttribute\("aria-labelledby", caption\.id\)/);
+  assert.match(
+    host,
+    /button\.setAttribute\("aria-describedby", description\.id\)/,
+  );
+  assert.match(host, /button\.querySelector\("\[data-game-action-icon\]"\)/);
+  assert.match(host, /button\.querySelector\("\[data-game-action-label\]"\)/);
 });
 
 test("compact CRT panels route long-form content through the existing machine-owned dialog", async () => {
@@ -279,19 +377,34 @@ test("compact CRT panels route long-form content through the existing machine-ow
     scene,
     /<p class="crt-game-description crt-game-orientation-visible" title="/,
   );
-  const actionBank = html.match(/<div\s+id="game-action-buttons"[\s\S]*?<\/div>/)?.[0] || "";
-  assert.equal((actionBank.match(/class="game-action-caption"/g) || []).length, 8);
-  assert.ok(host.includes("caption.textContent = action ? action.label : \"\";"));
+  const actionBank =
+    html.match(/<div\s+id="game-action-buttons"[\s\S]*?<\/div>/)?.[0] || "";
+  assert.equal(
+    (actionBank.match(/class="game-action-caption"/g) || []).length,
+    8,
+  );
+  assert.ok(host.includes('caption.textContent = action ? action.label : "";'));
   assert.match(css, /\.game-action-verb\s*\{\s*display:\s*none/s);
   assert.match(css, /\.game-action-caption/);
   const traceSlotStart = host.indexOf("function syncCabinetSlotIndicators()");
-  const traceSlotEnd = host.indexOf("function updateArchiveSlotEvidence()", traceSlotStart);
+  const traceSlotEnd = host.indexOf(
+    "function updateArchiveSlotEvidence()",
+    traceSlotStart,
+  );
   const traceSlotSync = host.slice(traceSlotStart, traceSlotEnd);
   assert.ok(traceSlotStart >= 0 && traceSlotEnd > traceSlotStart);
   assert.ok(traceSlotSync.includes("resolveCabinetTraceActions"));
   assert.ok(traceSlotSync.includes("RETURN TO YOUR TRACE"));
-  assert.ok(traceSlotSync.includes('button.classList.toggle("is-game-trace-slot", traceSceneActive);'));
-  assert.ok(traceSlotSync.includes('button.setAttribute("aria-label", originalAriaLabel);'));
+  assert.ok(
+    traceSlotSync.includes(
+      'button.classList.toggle("is-game-trace-slot", traceSceneActive);',
+    ),
+  );
+  assert.ok(
+    traceSlotSync.includes(
+      'button.setAttribute("aria-label", originalAriaLabel);',
+    ),
+  );
   assert.ok(host.includes("products.addEventListener"));
   assert.ok(host.includes("performHotspot(spotId)"));
   assert.doesNotMatch(
@@ -303,37 +416,93 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.match(pocket, /PERSONAL TOOLS/);
   assert.doesNotMatch(pocket, /crt-game-panel-count|OBJECTS<\/span>/);
   assert.match(notebook, /PERSONAL TOOLS/);
-  assert.doesNotMatch(notebook, /crt-game-panel-count| ENTRIES<\/span>|OPEN FIELD NOTEBOOK HISTORY \/ /);
+  assert.doesNotMatch(
+    notebook,
+    /crt-game-panel-count| ENTRIES<\/span>|OPEN FIELD NOTEBOOK HISTORY \/ /,
+  );
   const contextStart = host.indexOf("function renderContext()");
   const contextEnd = host.indexOf("function renderGame(panel)", contextStart);
   const context = host.slice(contextStart, contextEnd);
   assert.doesNotMatch(context, /ROUND CONTROL 08|crt-game-context-return/);
-  assert.match(css, /#screen-content \.crt-game-context-utilities,[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)/);
-  assert.match(css, /#screen-content \.crt-game-panel \.crt-game-back\s*\{[^}]*position:\s*static/);
-  assert.match(css, /#screen-content \.crt-game-composer > summary\s*\{[^}]*min-height:\s*44px/);
-  assert.match(css, /#screen-content \.crt-game-header > span:first-child\s*\{[^}]*max-width:\s*calc\(100% - 88px\)/);
-  assert.match(css, /#screen-content \.crt-game-system-status\s*\{[^}]*flex:\s*0 0 100%/);
-  assert.match(css, /#game-action-buttons \.game-action-caption\s*\{[^}]*width:\s*143\.13px/);
-  assert.match(css, /#game-action-buttons \.game-action-caption\[data-game-action-caption="button_1"\]\s*\{\s*left:\s*80\.44px;\s*top:\s*832px;/);
-  assert.match(css, /#game-action-buttons \.game-action-caption\[data-game-action-caption="button_5"\]\s*\{\s*left:\s*81\.44px;\s*top:\s*1154px;/);
-  assert.match(css, /#game-action-buttons \.game-action-glyph\s*\{[^}]*stroke-width:\s*2\.15/);
-  assert.match(css, /#game-action-buttons \.game-action-icon\s*\{[^}]*opacity:\s*1/);
-  const scrollSelectorsStart = host.indexOf("const GAME_SCROLL_REGION_SELECTORS = Object.freeze([");
+  assert.match(
+    css,
+    /#screen-content \.crt-game-context-utilities,[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)/,
+  );
+  assert.match(
+    css,
+    /#screen-content \.crt-game-panel \.crt-game-back\s*\{[^}]*position:\s*static/,
+  );
+  assert.match(
+    css,
+    /#screen-content \.crt-game-composer > summary\s*\{[^}]*min-height:\s*44px/,
+  );
+  assert.match(
+    css,
+    /#screen-content \.crt-game-header > span:first-child\s*\{[^}]*max-width:\s*calc\(100% - 88px\)/,
+  );
+  assert.match(
+    css,
+    /#screen-content \.crt-game-system-status\s*\{[^}]*flex:\s*0 0 100%/,
+  );
+  assert.match(
+    css,
+    /#game-action-buttons \.game-action-caption\s*\{[^}]*width:\s*143\.13px/,
+  );
+  assert.match(
+    css,
+    /#game-action-buttons \.game-action-caption\[data-game-action-caption="button_1"\]\s*\{\s*left:\s*80\.44px;\s*top:\s*832px;/,
+  );
+  assert.match(
+    css,
+    /#game-action-buttons \.game-action-caption\[data-game-action-caption="button_5"\]\s*\{\s*left:\s*81\.44px;\s*top:\s*1154px;/,
+  );
+  assert.match(
+    css,
+    /#game-action-buttons \.game-action-glyph\s*\{[^}]*stroke-width:\s*2\.15/,
+  );
+  assert.match(
+    css,
+    /#game-action-buttons \.game-action-icon\s*\{[^}]*opacity:\s*1/,
+  );
+  const scrollSelectorsStart = host.indexOf(
+    "const GAME_SCROLL_REGION_SELECTORS = Object.freeze([",
+  );
   const scrollSelectorsEnd = host.indexOf("]);", scrollSelectorsStart);
   const scrollSelectors = host.slice(scrollSelectorsStart, scrollSelectorsEnd);
   assert.ok(scrollSelectors.includes(".crt-game"));
   assert.ok(scrollSelectors.includes(".crt-game-main"));
   assert.ok(!scrollSelectors.includes("crt-game-trace-rail"));
-  assert.match(host, /gameScrollPositions\.set\(activeGameScrollKey, positions\)/);
+  assert.match(
+    host,
+    /gameScrollPositions\.set\(activeGameScrollKey, positions\)/,
+  );
   assert.match(host, /region\.scrollTop = position\.top/);
   assert.match(host, /region\.scrollLeft = position\.left/);
   assert.match(host, /restoreGameScroll\(viewKey\)/);
   assert.match(host, /restoreGameScroll\(returnViewKey\)/);
   assert.ok(host.includes('"is-game-trace-slot"'));
-  assert.doesNotMatch(host, /const evidenceText = hasSources|const progressText = hasSources/);
-  for (const label of ["VIDEO", "PHOTO", "UTAU", "DOCS", "MUSIC", "SOUND", "NOTES", "PERF"])
-    assert.ok(html.includes('aria-label="' + label + ' — '), "bay accessible name must start with visible label " + label);
-  assert.ok(host.includes('action: "back"'), "game archive records must offer a saved-scene return action");
+  assert.doesNotMatch(
+    host,
+    /const evidenceText = hasSources|const progressText = hasSources/,
+  );
+  for (const label of [
+    "VIDEO",
+    "PHOTO",
+    "UTAU",
+    "DOCS",
+    "MUSIC",
+    "SOUND",
+    "NOTES",
+    "PERF",
+  ])
+    assert.ok(
+      html.includes('aria-label="' + label + " — "),
+      "bay accessible name must start with visible label " + label,
+    );
+  assert.ok(
+    host.includes('action: "back"'),
+    "game archive records must offer a saved-scene return action",
+  );
   assert.ok(host.includes('actionLabel: "BACK TO TRACE"'));
   assert.ok(host.includes('button.querySelector("[data-game-action-icon]")'));
   assert.ok(host.includes('button.querySelector("[data-game-action-label]")'));
@@ -513,18 +682,51 @@ test("compact CRT panels route long-form content through the existing machine-ow
     "the Web host must not call private machine functions or own dialog lifecycle",
   );
 
-  assert.match(css, /#screen-content \.crt-game-scene\s*\{[^}]*grid-template-rows:\s*18\.06px 75\.52px 21\.35px 13\.13px/);
-  assert.match(css, /#screen-content \.crt-game-scene\s*\{[^}]*padding:\s*18\.53px 19\.11px 20\.54px 16\.94px/);
-  assert.match(css, /#screen-content \.crt-game-scene \.crt-game-actions-zone\s*\{[^}]*height:\s*21\.35px/);
-  assert.match(css, /#screen-content \.crt-game-scene \.crt-game-status\s*\{[^}]*height:\s*13\.13px/);
-  assert.match(css, /#screen-content \.crt-game-scene \.crt-game-header\s*\{[^}]*width:\s*100%/);
-  assert.match(css, /#screen-content \.crt-game-scene \.crt-game-heading h1\s*\{[^}]*-webkit-line-clamp:\s*2/);
-  assert.match(host, /class="crt-game-main" aria-label="A2 and A3 \/ Expanded scene reader" tabindex="0"/);
+  assert.match(
+    css,
+    /#screen-content \.crt-game-scene\s*\{[^}]*grid-template-rows:\s*18\.06px 75\.52px 21\.35px 13\.13px/,
+  );
+  assert.match(
+    css,
+    /#screen-content \.crt-game-scene\s*\{[^}]*padding:\s*18\.53px 19\.11px 20\.54px 16\.94px/,
+  );
+  assert.match(
+    css,
+    /#screen-content \.crt-game-scene \.crt-game-actions-zone\s*\{[^}]*height:\s*21\.35px/,
+  );
+  assert.match(
+    css,
+    /#screen-content \.crt-game-scene \.crt-game-status\s*\{[^}]*height:\s*13\.13px/,
+  );
+  assert.match(
+    css,
+    /#screen-content \.crt-game-scene \.crt-game-header\s*\{[^}]*width:\s*100%/,
+  );
+  assert.match(
+    css,
+    /#screen-content \.crt-game-scene \.crt-game-heading h1\s*\{[^}]*-webkit-line-clamp:\s*2/,
+  );
+  assert.match(
+    host,
+    /class="crt-game-main" aria-label="A2 and A3 \/ Expanded scene reader" tabindex="0"/,
+  );
   assert.match(css, /\.crt-game-scene \.crt-game-main:focus-visible\s*\{/);
-  assert.match(css, /#screen-content \.crt-game-scene \.crt-game-description\s*\{[^}]*-webkit-line-clamp:\s*3/);
-  assert.match(css, /#screen-content \.crt-game-scene \.crt-game-stage\s*\{[^}]*height:\s*7px/);
-  assert.match(css, /#screen-content \.crt-game-scene \.crt-game-trace-rail \.crt-game-hotspot-label\s*\{[^}]*-webkit-line-clamp:\s*2/);
-  assert.match(css, /#screen-content \.crt-game-scene \.crt-game-trace-rail \.crt-game-hotspot-label\s*\{[^}]*height:\s*11\.2px/);
+  assert.match(
+    css,
+    /#screen-content \.crt-game-scene \.crt-game-description\s*\{[^}]*-webkit-line-clamp:\s*3/,
+  );
+  assert.match(
+    css,
+    /#screen-content \.crt-game-scene \.crt-game-stage\s*\{[^}]*height:\s*7px/,
+  );
+  assert.match(
+    css,
+    /#screen-content \.crt-game-scene \.crt-game-trace-rail \.crt-game-hotspot-label\s*\{[^}]*-webkit-line-clamp:\s*2/,
+  );
+  assert.match(
+    css,
+    /#screen-content \.crt-game-scene \.crt-game-trace-rail \.crt-game-hotspot-label\s*\{[^}]*height:\s*11\.2px/,
+  );
   assert.match(css, /#screen \.credit-display\s*\{[^}]*top:\s*18\.53px/);
 
   assert.match(

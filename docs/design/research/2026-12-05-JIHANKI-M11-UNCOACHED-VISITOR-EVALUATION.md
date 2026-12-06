@@ -136,12 +136,12 @@ Do not say “Have you tried the map?”, “Open the Notebook”, “Look for T
 
 Record every intervention. Use these help codes:
 
-| Code | Meaning |
-| --- | --- |
-| U0 | Unprompted: visitor found and used it independently |
-| U1 | Neutral prompt: visitor continued after a non-directive question |
-| U2 | Procedural help: moderator explained how to operate a control |
-| U3 | Direct instruction: moderator named the control, destination or action |
+| Code | Meaning                                                                |
+| ---- | ---------------------------------------------------------------------- |
+| U0   | Unprompted: visitor found and used it independently                    |
+| U1   | Neutral prompt: visitor continued after a non-directive question       |
+| U2   | Procedural help: moderator explained how to operate a control          |
+| U3   | Direct instruction: moderator named the control, destination or action |
 
 Only U0 counts as spontaneous discovery. U1–U3 are useful observations, but report them separately. If a visitor fails to discover a feature organically, do not later describe it as “discovered” merely because they used it after prompting.
 
@@ -193,9 +193,9 @@ After the first round, compare sessions by recurring friction and consequential 
 
 A useful M11 output is a short findings table:
 
-| Finding | Sessions / evidence | Severity | Confidence | Product implication | Suggested next test |
-| --- | --- | --- | --- | --- | --- |
-| | | Blocker / high / medium / low | Emerging / repeated / confirmed | | |
+| Finding | Sessions / evidence | Severity                      | Confidence                      | Product implication | Suggested next test |
+| ------- | ------------------- | ----------------------------- | ------------------------------- | ------------------- | ------------------- |
+|         |                     | Blocker / high / medium / low | Emerging / repeated / confirmed |                     |                     |
 
 Do not move directly from one comment to a feature request. First state what happened, why it matters and whether the issue is in the interface, content, machine response, architecture or simply the visitor’s preference.
 

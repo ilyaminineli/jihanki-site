@@ -50,29 +50,29 @@ Do not alter wording, geometry, iconography or action targets before the first r
 
 The following table is the implemented candidate on the PR branch. It is the moderator's reference, not an explanation to show participants before the uncoached tasks.
 
-| Position | Fixed verb | Candidate intent |
-|---:|---|---|
-| 01 | INSPECT | Inspect the focused object or record |
-| 02 | FOLLOW | Follow the next connected trace or record |
-| 03 | LISTEN | Listen to the current scene or sound record |
-| 04 | COMPARE | Compare relevant objects or archive records |
-| 05 | LOCATE | Open the geographic Memory Map |
-| 06 | PRESERVE | Keep a focused record in the visitor's personal Museum |
-| 07 | CONTEXT | Open Pocket, Field Notebook and scene tools |
-| 08 | RETURN | Go back one level in the current machine context |
+| Position | Fixed verb | Candidate intent                                       |
+| -------: | ---------- | ------------------------------------------------------ |
+|       01 | INSPECT    | Inspect the focused object or record                   |
+|       02 | FOLLOW     | Follow the next connected trace or record              |
+|       03 | LISTEN     | Listen to the current scene or sound record            |
+|       04 | COMPARE    | Compare relevant objects or archive records            |
+|       05 | LOCATE     | Open the geographic Memory Map                         |
+|       06 | PRESERVE   | Keep a focused record in the visitor's personal Museum |
+|       07 | CONTEXT    | Open Pocket, Field Notebook and scene tools            |
+|       08 | RETURN     | Go back one level in the current machine context       |
 
 ### Scene resolution in the current code
 
-| Verb | Cabinet Forecourt | Return Channel | Memory Weave |
-|---|---|---|---|
-| INSPECT | Inspect cabinet face | Inspect relay plate | Open next unread source / inspect focused source |
-| FOLLOW | Continue through the service seam | Follow the linked photo-02 record | Continue to the next endpoint in the selected relationship |
-| LISTEN | Inspect the Forecourt hum | Listen at the return pipe | Open the bicycle-bell source interaction |
-| COMPARE | Open the archive-thread entry | Compare the Three Marks evidence | Confirm an available archive connection after its required endpoints are read |
-| LOCATE | Open Memory Map | Open Memory Map | Open Memory Map |
-| PRESERVE | Save the Forecourt source anchor in the visitor Museum | Save the relevant source context in the visitor Museum | Save the focused/related canonical source in the visitor Museum |
-| CONTEXT | Open shared utility hub | Open utility hub plus Carbon Slip / relay / cycle tools | Open shared utility hub |
-| RETURN | Unavailable at the entry scene; HOME remains the machine exit | Return from Return Channel to Forecourt, or unwind a nested panel first | Return from Memory Weave to Forecourt, or unwind a nested panel first |
+| Verb     | Cabinet Forecourt                                             | Return Channel                                                          | Memory Weave                                                                  |
+| -------- | ------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| INSPECT  | Inspect cabinet face                                          | Inspect relay plate                                                     | Open next unread source / inspect focused source                              |
+| FOLLOW   | Continue through the service seam                             | Follow the linked photo-02 record                                       | Continue to the next endpoint in the selected relationship                    |
+| LISTEN   | Inspect the Forecourt hum                                     | Listen at the return pipe                                               | Open the bicycle-bell source interaction                                      |
+| COMPARE  | Open the archive-thread entry                                 | Compare the Three Marks evidence                                        | Confirm an available archive connection after its required endpoints are read |
+| LOCATE   | Open Memory Map                                               | Open Memory Map                                                         | Open Memory Map                                                               |
+| PRESERVE | Save the Forecourt source anchor in the visitor Museum        | Save the relevant source context in the visitor Museum                  | Save the focused/related canonical source in the visitor Museum               |
+| CONTEXT  | Open shared utility hub                                       | Open utility hub plus Carbon Slip / relay / cycle tools                 | Open shared utility hub                                                       |
+| RETURN   | Unavailable at the entry scene; HOME remains the machine exit | Return from Return Channel to Forecourt, or unwind a nested panel first | Return from Memory Weave to Forecourt, or unwind a nested panel first         |
 
 The action resolver also uses the Context hub to expose existing Return Channel operations: seat the Carbon Slip, operate the Cooling Relay and select the Pipe Cycle. Their current state is represented in text. These are contextual tools in the existing CRT, not additional permanent round-button verbs.
 
@@ -94,6 +94,7 @@ A participant misunderstanding one of these ownership boundaries is a meaningful
 Recruit **6–8 people unfamiliar with JIHANKI** for this focused qualitative round. This is a formative sample for identifying repeated friction, not a statistically representative sample. Report raw counts (for example, 5 of 7) and avoid claims of statistical significance.
 
 Participants should:
+
 - have no role in the development, design or prior testing of JIHANKI;
 - not have read the control map, study protocol, source code or expected puzzle solution;
 - be able to use the device/input method being tested, with any requested accommodation provided;
@@ -102,6 +103,7 @@ Participants should:
 Do not recruit by age, gender or other demographic categories unless a specific accessibility research requirement is approved separately. Do not collect names, account details, diagnoses or unrelated personal information. Use anonymous session labels such as `JH-UX-P01`.
 
 Ask only:
+
 - “Have you used JIHANKI before?”
 - “Have you seen this project or its controls during development?”
 - “Which input method would you normally prefer for this kind of interface?”
@@ -115,12 +117,12 @@ Participation is voluntary. Participants may stop, pause or skip any task. Obtai
 
 Use one of these modes per session and label results accordingly.
 
-| Mode | What it tests | What it cannot establish |
-|---|---|---|
-| **In-person, actual cabinet hardware** | Button placement, reach, tactile distinction, force/travel, visual legibility, CRT-to-control attention shifts and task performance | General population acceptance from a small sample |
-| **In-person, on-screen round-button overlays** | Touch-target visibility, reach, hit-area comfort and on-device interaction | Mechanical switch feel or physical button travel if no hardware exists |
-| **Remote live `index.html`** | Real UI behaviour, navigation, action prediction, keyboard/mouse/touch where available | Tactile response or physical reach |
-| **Remote first-click / static prototype** | First click, visual discovery, perceived grouping and label interpretation | Runtime result, state feedback, actual navigation, focus, screen-reader support, touch ergonomics or tactile response |
+| Mode                                           | What it tests                                                                                                                       | What it cannot establish                                                                                              |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **In-person, actual cabinet hardware**         | Button placement, reach, tactile distinction, force/travel, visual legibility, CRT-to-control attention shifts and task performance | General population acceptance from a small sample                                                                     |
+| **In-person, on-screen round-button overlays** | Touch-target visibility, reach, hit-area comfort and on-device interaction                                                          | Mechanical switch feel or physical button travel if no hardware exists                                                |
+| **Remote live `index.html`**                   | Real UI behaviour, navigation, action prediction, keyboard/mouse/touch where available                                              | Tactile response or physical reach                                                                                    |
+| **Remote first-click / static prototype**      | First click, visual discovery, perceived grouping and label interpretation                                                          | Runtime result, state feedback, actual navigation, focus, screen-reader support, touch ergonomics or tactile response |
 
 Do not call touchscreen overlays “physical hardware”. If the actual buttons have not been fabricated, record tactile mechanics as **not tested**. Remote first-click results must be reported separately from live-task results.
 
@@ -139,6 +141,7 @@ Start from ordinary JIHANKI home in `index.html`. Read the introduction from the
 > Please spend some time with this cabinet as you normally would. Explore whatever catches your attention. Say what you’re noticing and what you expect to happen when you interact. There is no goal to complete, and you may stop whenever you like.
 
 Do not mention:
+
 - the round action bank or its number of controls;
 - any of the eight verb labels;
 - the existence or name of the Context hub;
@@ -244,6 +247,7 @@ Observe the first action separately from the second. The expected first result i
 Only after all behavioural tasks, show or read the eight verb labels. Ask the participant to explain each one in their own words and predict an example result in another scene.
 
 Ask:
+
 - “What did you think the round buttons were for when you first noticed them?”
 - “How are these different from the tall archive selectors?”
 - “What would you expect each of these eight labels to do?”
@@ -272,12 +276,12 @@ Never say “press button 1”, “use CONTEXT”, “try RETURN”, or “the m
 
 Record every moderator intervention using these codes:
 
-| Code | Meaning | How it is counted |
-|---|---|---|
-| U0 | Participant acts without moderator prompt | Unprompted evidence |
-| U1 | Neutral, non-directive prompt | Prompt-assisted; report separately |
-| U2 | Procedural hint about how to operate something | Assisted; not a discoverability pass |
-| U3 | Direct instruction naming a control, location or answer | Guided; excluded from unprompted success |
+| Code | Meaning                                                 | How it is counted                        |
+| ---- | ------------------------------------------------------- | ---------------------------------------- |
+| U0   | Participant acts without moderator prompt               | Unprompted evidence                      |
+| U1   | Neutral, non-directive prompt                           | Prompt-assisted; report separately       |
+| U2   | Procedural hint about how to operate something          | Assisted; not a discoverability pass     |
+| U3   | Direct instruction naming a control, location or answer | Guided; excluded from unprompted success |
 
 Scene placement by the moderator in Phase B should be marked **SETUP**, not scored as a participant control action. All subsequent actions in that scene still receive their own U0–U3 code.
 
@@ -288,6 +292,7 @@ Do not praise correct choices, correct a wrong interpretation mid-task or reveal
 ## 7. Observation rubric and measures
 
 For every task, record:
+
 - task and scene;
 - first control selected and any alternative considered;
 - participant's expected outcome, in their own words;
@@ -302,13 +307,13 @@ For every task, record:
 
 ### Comprehension scale
 
-| Score | Interpretation |
-|---:|---|
-| 0 | Did not notice the control or could not identify a plausible action |
-| 1 | Noticed it but predicted an unrelated or materially incorrect result |
-| 2 | Predicted a broadly related action, but missed its target or important consequence |
-| 3 | Predicted the intended action and target in the current scene |
-| 4 | Predicted the intended action and explained how it fits the wider cabinet/navigation model |
+| Score | Interpretation                                                                             |
+| ----: | ------------------------------------------------------------------------------------------ |
+|     0 | Did not notice the control or could not identify a plausible action                        |
+|     1 | Noticed it but predicted an unrelated or materially incorrect result                       |
+|     2 | Predicted a broadly related action, but missed its target or important consequence         |
+|     3 | Predicted the intended action and target in the current scene                              |
+|     4 | Predicted the intended action and explained how it fits the wider cabinet/navigation model |
 
 Do not average away a critical misunderstanding. Keep the exact quote and classify the issue separately.
 
@@ -333,16 +338,17 @@ Do not classify preference as a usability failure by itself. Do not dismiss a bl
 
 Because 6–8 participants is a small qualitative sample, thresholds are **decision aids**, not statistical claims. Always publish the raw numerator and denominator.
 
-| Measure | Initial target | Response if below target |
-|---|---|---|
-| Core task completed on the first meaningful control attempt without U2/U3 | At least 80% of participants per core task | Inspect task wording, target visibility, label, and action feedback; test the smallest correction |
-| Round bank found spontaneously during first visit | At least 75% of participants who reach a game scene | Improve group distinction / legend hierarchy only after identifying the specific point of failure |
-| CONTEXT found without U2/U3 | At least 75% | Rework affordance/discoverability, not the utility content by default |
-| RETURN vs HOME correctly explained after use | At least 75% | Clarify the one-level return and machine-exit distinction without merging their ownership |
-| Correct prediction for every verb across its tested contexts | No repeated confusion for the same verb across two or more participants | Review the specific verb/target pairing and check if the same label is overloaded |
-| Accessibility / input | No participant is blocked from an essential task by the tested input method | Treat any blocker as a high-priority investigation; do not average it away |
+| Measure                                                                   | Initial target                                                              | Response if below target                                                                          |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Core task completed on the first meaningful control attempt without U2/U3 | At least 80% of participants per core task                                  | Inspect task wording, target visibility, label, and action feedback; test the smallest correction |
+| Round bank found spontaneously during first visit                         | At least 75% of participants who reach a game scene                         | Improve group distinction / legend hierarchy only after identifying the specific point of failure |
+| CONTEXT found without U2/U3                                               | At least 75%                                                                | Rework affordance/discoverability, not the utility content by default                             |
+| RETURN vs HOME correctly explained after use                              | At least 75%                                                                | Clarify the one-level return and machine-exit distinction without merging their ownership         |
+| Correct prediction for every verb across its tested contexts              | No repeated confusion for the same verb across two or more participants     | Review the specific verb/target pairing and check if the same label is overloaded                 |
+| Accessibility / input                                                     | No participant is blocked from an essential task by the tested input method | Treat any blocker as a high-priority investigation; do not average it away                        |
 
 Additional decision rules:
+
 1. Any data loss, accidental irreversible reset, inaccessible essential navigation, or trapped participant is a blocker even if observed once.
 2. The same comprehension failure reported by two or more participants is a repeated issue and should receive a prioritised design response.
 3. A single low-severity preference is recorded but does not trigger a redesign.
@@ -359,30 +365,36 @@ Do not change the whole action vocabulary from one participant's preference. Pre
 Run these checks as separate evidence categories. They are not replaced by a good usability score.
 
 ### Keyboard and focus
+
 - Navigate to and through all eight controls with keyboard only.
 - Confirm visible focus, logical order, activation, disabled-state announcement and return focus after nested panels.
 - Confirm the round bank does not trap focus or steal focus from machine/archive controls.
 - Test RETURN, HOME, Escape and machine dialog close as distinct operations.
 
 ### Touch and visual legibility
+
 - Test on the intended mobile device, not only Chromium emulation.
 - Confirm targets are comfortably operable at the actual display scale and do not overlap nearby controls.
 - Test portrait, landscape, zoom and a range of screen brightness / glare conditions where practical.
 - Ask the participant whether the pictogram and fixed legend are readable from their normal viewing position.
 
 ### Screen reader and other assistive technology
+
 - Test with at least one real supported screen reader/browser combination separately from the main task sample where possible.
 - Confirm each action has a useful accessible name, role and state; verify the decorative SVG glyph is not announced as a second control.
 - Check Context sections, disabled explanations and focus restoration.
 - Record actual browser, OS, assistive technology and test path.
 
 ### Sound and reduced sensory load
+
 - Repeat LISTEN and the relevant Return Channel task with audio muted.
 - Essential task information must remain available in text or visual form.
 - Record motion, flashing, contrast and sound issues as observations rather than assuming every participant perceives them equally.
 
 ### Physical control hardware
+
 Only when actual physical switches or buttons exist, record:
+
 - button dimensions and spacing;
 - reach and hand position from normal standing / seated positions;
 - force, travel, tactile distinction and accidental activation;
@@ -398,6 +410,7 @@ If the current implementation is a touchscreen overlay, do not claim tactile, me
 Create one [session record](2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-SESSION-RECORD-TEMPLATE.md) per participant. Keep raw observations and exact wording separate from moderator interpretation.
 
 After the sessions, produce:
+
 1. an anonymised participant summary (P01–P08 only);
 2. raw per-task success and help-code counts;
 3. an eight-verb comprehension matrix by scene;
@@ -415,6 +428,7 @@ After the sessions, produce:
 - **P3 — low:** preference, cosmetic detail or isolated non-blocking friction.
 
 For every finding state:
+
 - what happened (observable fact);
 - which participants and task IDs show it;
 - what the participant expected;

@@ -269,12 +269,11 @@
   }
 }
 
-
 /* Pocket detail and notebook overlays: favour the object/note over secondary
    micro-facts. Reading text and source links keep generous touch targets. */
 .game-pocket-kicker {
   font-size: 12px;
-  letter-spacing: .07em;
+  letter-spacing: 0.07em;
 }
 .game-pocket-title {
   margin: 0;

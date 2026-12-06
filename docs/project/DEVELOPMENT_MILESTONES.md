@@ -497,6 +497,7 @@ The existing cabinet, archive selectors, CRT, shared artifact window, archive vi
 **Purpose:** Establish what visitors actually experience and ensure the tested gameplay rules are the production rules.
 
 **Work**
+
 - Map the real visitor paths through home, eight archive selectors, Memory Map, Chronology, Search, record viewer, relationships, audio/listening, Collection, receipts, Maintenance and existing game scenes.
 - Identify mode boundaries, context loss, duplicate controls, hard-to-discover actions and unexplained responses using both source evidence and human observation.
 - Run an uncoached human baseline using the existing playtest protocol as a starting point. Expand it beyond puzzle completion to cover browsing, transitions, affordances, return paths and the perceived connection between the archive and machine.
@@ -507,6 +508,7 @@ The existing cabinet, archive selectors, CRT, shared artifact window, archive vi
 - Keep actual-hardware ergonomics, touchscreen-overlay comfort, remote-live interaction and first-click prototype findings as separate evidence classes. Do not add telemetry or remote behavioural tracking.
 
 **Acceptance**
+
 - The visitor journey and principal friction points are mapped against the live branch.
 - Human baseline observations are recorded separately from AI walkthroughs and automated tests.
 - The production cabinet, validator and tests use one authoritative runtime, or a documented compatibility migration is approved and tested.
@@ -520,6 +522,7 @@ The existing cabinet, archive selectors, CRT, shared artifact window, archive vi
 **Purpose:** Make canonical archive entities easier to locate, edit, validate and reference.
 
 **Work**
+
 - Inventory stable IDs and canonical owners for archive records, documents, events, places, projects, works, relationships and existing machine/game entities.
 - Generate a content registry/dependency report from existing canonical sources. It should report entity ID, type, path, references and visibility; it must not become a second manually maintained feature registry.
 - Design and test a migration of the large catalogue in data/archive.js into independently editable record files and a compact manifest. M10's modular documents/events work is the precedent, not a reason to change formats without tests.
@@ -528,6 +531,7 @@ The existing cabinet, archive selectors, CRT, shared artifact window, archive vi
 - Add focused CLI commands for listing, inspecting, referencing and validating entities. Generated indexes must have deterministic build and check modes.
 
 **Acceptance**
+
 - Each canonical entity has one authoritative source and a stable ID.
 - The modular catalogue produces equivalent site behaviour through one compatibility API.
 - Search, map, chronology, category browsing, record opening, media loading and relationship queries remain equivalent.
@@ -539,6 +543,7 @@ The existing cabinet, archive selectors, CRT, shared artifact window, archive vi
 **Purpose:** Let mechanics attach to existing entities as optional, context-specific affordances.
 
 **Work**
+
 - Prove the model on a small cluster of verified records before broad migration.
 - Store optional interaction profiles separately from canonical source records. Profiles reference stable entity IDs and describe a human-readable action, target, finite handler, availability, feedback, effects and persistence scope.
 - Use a finite handler registry for operations such as inspect, follow, compare, listen, locate, preserve and operate. The exact list is selected by the pilot, not assumed universal.
@@ -547,6 +552,7 @@ The existing cabinet, archive selectors, CRT, shared artifact window, archive vi
 - Keep content data declarative; no executable JavaScript, runtime LLM prompts or unrestricted expression language in JSON.
 
 **Acceptance**
+
 - A canonical entity remains directly accessible and can expose an optional contextual action without being duplicated.
 - Different entity types expose only actions with meaningful targets.
 - Multiple authored interactions reuse the same finite handlers.
@@ -558,6 +564,7 @@ The existing cabinet, archive selectors, CRT, shared artifact window, archive vi
 **Purpose:** Make the cabinet feel responsive through consistent, authored and understandable system state.
 
 **Work**
+
 - Audit current personality, anomalies, Quiet Signals, memory traces, field impressions, inventory, receipts, maintenance, soundscape, temporal and geography modules before refactoring or deleting anything.
 - For each system, document purpose, call sites, triggers, state owner, visibility, persistence/reset, accessibility, dependencies and actual visitor value.
 - Prefer deterministic responses grounded in a visitor action, archive relationship, documented place/date, local visit history or declared machine state.
@@ -566,6 +573,7 @@ The existing cabinet, archive selectors, CRT, shared artifact window, archive vi
 - Preserve quiet and inactive states; not every action needs an animation, sound or notification.
 
 **Acceptance**
+
 - Every responsive effect has an explicit trigger, state owner, frequency/cooldown, persistence and reset behaviour.
 - Visitors can understand the relationship between an action and its response.
 - The system does not imply fake live activity, global stock changes or generated factual knowledge.
@@ -576,6 +584,7 @@ The existing cabinet, archive selectors, CRT, shared artifact window, archive vi
 **Purpose:** Prove the new experience through one real archive cluster, not a new detached quest layer.
 
 **Work**
+
 - Select a pilot using verified canonical material with meaningful relationships across several media or document types.
 - Validate every connection, source limit, date, place and truth layer before designing interactions.
 - Start from ordinary JIHANKI navigation and provide multiple supported ways to continue, such as map, chronology, typed relationship, comparison or listening.
@@ -585,6 +594,7 @@ The existing cabinet, archive selectors, CRT, shared artifact window, archive vi
 - Do not add more rooms, another archive cluster or new collectible types as substitutes for testing the integrated loop.
 
 **Acceptance**
+
 - The prototype runs entirely inside the existing cabinet and uses canonical entity IDs.
 - Visitors can reach meaningful outcomes through more than one supported route.
 - Archive, map, chronology, media and machine responses feel like parts of one world.
@@ -596,6 +606,7 @@ The existing cabinet, archive selectors, CRT, shared artifact window, archive vi
 **Purpose:** Make the growing archive and interaction system practical to maintain for humans and LLM-assisted contributors.
 
 **Work**
+
 - Stabilise the registry, schemas, templates, validators and CLI before considering a graphical editor.
 - Provide commands to list, inspect, create from template, validate, find references, inspect dependencies and preview an entity/profile in the existing cabinet.
 - Generate derived indexes and registries; do not hand-edit build outputs.
@@ -604,6 +615,7 @@ The existing cabinet, archive selectors, CRT, shared artifact window, archive vi
 - Keep source files in Git as the canonical content. Do not add a hosted CMS, backend, account system or cloud save without a separate architecture decision.
 
 **Acceptance**
+
 - A contributor can locate, edit, validate and preview one entity and its optional experience profile using a documented workflow.
 - The authoring tools distinguish canonical facts, editorial sidecars and visitor-facing experience metadata.
 - A change report identifies linked entities and affected subsystems.
@@ -614,6 +626,7 @@ The existing cabinet, archive selectors, CRT, shared artifact window, archive vi
 **Purpose:** Establish that the new direction is more understandable and interesting to real visitors before scaling content or mechanics.
 
 **Work**
+
 - Run uncoached playtests with visitors unfamiliar with the repository, machine metaphor and game vocabulary.
 - Test mobile first, then desktop parity, keyboard-only, screen reader, muted audio and reduced-motion paths.
 - Observe exploration, not only task completion: what attracts attention, why visitors continue, what they understand, what feels artificial, what they remember and what they revisit.
@@ -623,6 +636,7 @@ The existing cabinet, archive selectors, CRT, shared artifact window, archive vi
 - Reconcile documentation, task ownership, feature registry, QA and owner-correction evidence at the exact accepted commit.
 
 **Acceptance**
+
 - A first-time visitor can begin and understand a useful action without a long tutorial.
 - Visitors perceive one coherent machine/archive rather than a website plus detached game.
 - Visitors can explain at least one meaningful relationship or consequence in their own words.
@@ -631,7 +645,6 @@ The existing cabinet, archive selectors, CRT, shared artifact window, archive vi
 - Automated, browser, physical-device, assistive-technology, human and owner evidence are reported separately.
 
 **Recommended order:** M11 → M12 → M13 → M14 → M15 → M16 → M17. M11–M12 establish truthful runtime ownership and editable content; M13–M14 establish the shared interaction systems; M15 proves them through one source-led prototype; M16 improves the authoring workflow; M17 validates whether to expand. Milestone completion requires its evidence, not merely its document.
-
 
 ## M11 execution status — 5 December 2026
 

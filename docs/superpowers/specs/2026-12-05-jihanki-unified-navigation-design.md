@@ -19,16 +19,16 @@ Three layers remain distinct:
 
 The implemented PR candidate settles one stable physical meaning per round-button slot across the whole world. This vocabulary is the current code candidate for first-time visitor evaluation, not a declaration of owner or user acceptance:
 
-| # | Verb | Intended meaning |
-|---|---|---|
-| 01 | INSPECT | Inspect current object or record |
-| 02 | FOLLOW | Follow the selected relationship or trace |
-| 03 | LISTEN | Listen to a sound / inspect its accessible description |
-| 04 | COMPARE | Compare selected entities or confirm an authored connection |
-| 05 | LOCATE | Open geographic or temporal context |
-| 06 | PRESERVE | Keep an item or route using an existing collection/trace owner |
-| 07 | CONTEXT | Open Pocket, Field Notebook or status |
-| 08 | RETURN | Return one level within the current context; never supersede HOME |
+| #   | Verb     | Intended meaning                                                  |
+| --- | -------- | ----------------------------------------------------------------- |
+| 01  | INSPECT  | Inspect current object or record                                  |
+| 02  | FOLLOW   | Follow the selected relationship or trace                         |
+| 03  | LISTEN   | Listen to a sound / inspect its accessible description            |
+| 04  | COMPARE  | Compare selected entities or confirm an authored connection       |
+| 05  | LOCATE   | Open geographic or temporal context                               |
+| 06  | PRESERVE | Keep an item or route using an existing collection/trace owner    |
+| 07  | CONTEXT  | Open Pocket, Field Notebook or status                             |
+| 08  | RETURN   | Return one level within the current context; never supersede HOME |
 
 This table describes the current implemented candidate. Where the resolver has no authored action in a scene, the control must be unavailable rather than repurposed. Whether visitors understand and predict this mapping remains an M11.5 human-testing question.
 
@@ -51,7 +51,6 @@ This table describes the current implemented candidate. Where the resolver has n
 - Confirm touch targets and keyboard focus; run screen reader checks.
 - Confirm source open/return restores the same scene and action focus.
 - Conduct an uncoached visitor test. Automated CI does not establish novice discoverability or physical-device legibility.
-
 
 ## Shared action-map implementation
 

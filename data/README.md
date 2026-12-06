@@ -52,7 +52,6 @@ Japan travel photographs use calendar folders under `media/photo/photos_from_jap
 
 `data/media-manifest.json` records every file under `media/` with its byte size and Git blob SHA. After changing media files, regenerate it with `node scripts/build-media-manifest.mjs`; use `node scripts/build-media-manifest.mjs --check` to verify it.
 
-
 ## Future experience authoring (planned, not yet implemented)
 
 The long-term direction is to attach optional contextual affordances to canonical archive entities without copying the source record into a game file. This is planned for M13 and is not an active data contract yet.

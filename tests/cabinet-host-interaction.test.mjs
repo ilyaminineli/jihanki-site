@@ -23,7 +23,8 @@ class FakeElement {
       add: (name) => this._classes.add(name),
       remove: (name) => this._classes.delete(name),
       toggle: (name, force) => {
-        const next = force === undefined ? !this._classes.has(name) : Boolean(force);
+        const next =
+          force === undefined ? !this._classes.has(name) : Boolean(force);
         if (next) this._classes.add(name);
         else this._classes.delete(name);
         return next;
@@ -81,7 +82,8 @@ class FakeElement {
   }
   querySelector(selector) {
     if (selector === ".product-label") return this.productLabel;
-    if (selector === ".product-game-action-label") return this.productGameActionLabel;
+    if (selector === ".product-game-action-label")
+      return this.productGameActionLabel;
     if (selector === ".crt-game")
       return (
         this.scrollRegions.get(selector) ||
@@ -102,13 +104,16 @@ class FakeElement {
     if (selector === "[data-game-action-label]") return this.label;
     const caption = selector.match(/^\[data-game-action-caption="([^"]+)"\]$/);
     if (caption) return this.captions?.get(caption[1]) || null;
-    const description = selector.match(/^\[data-game-action-description="([^"]+)"\]$/);
+    const description = selector.match(
+      /^\[data-game-action-description="([^"]+)"\]$/,
+    );
     if (description) return this.descriptions?.get(description[1]) || null;
     return null;
   }
   querySelectorAll(selector) {
     if (selector === "[data-game-control]") return this.buttons || [];
-    if (selector === ".product-game-evidence, .product-game-progress") return [];
+    if (selector === ".product-game-evidence, .product-game-progress")
+      return [];
     return [];
   }
   append() {}
@@ -259,15 +264,17 @@ test("the active cabinet host exposes visitor impressions through the physical b
     ["text-index", "NOTES", "NOTES — Browse notes archive"],
     ["performance", "PERF", "PERF — Browse performance archive"],
   ];
-  products.buttons = productDefinitions.map(([category, label, accessible], index) => {
-    const slot = new FakeElement("slot-" + (index + 1));
-    slot.dataset.category = category;
-    slot.productLabel = new FakeElementLabel("product-label-" + (index + 1));
-    slot.productLabel.textContent = label;
-    slot.setAttribute("aria-label", accessible);
-    slot.title = accessible;
-    return slot;
-  });
+  products.buttons = productDefinitions.map(
+    ([category, label, accessible], index) => {
+      const slot = new FakeElement("slot-" + (index + 1));
+      slot.dataset.category = category;
+      slot.productLabel = new FakeElementLabel("product-label-" + (index + 1));
+      slot.productLabel.textContent = label;
+      slot.setAttribute("aria-label", accessible);
+      slot.title = accessible;
+      return slot;
+    },
+  );
   const screenElement = elements["screen-content"];
   screenElement.scrollRegions = new Map([
     [".crt-game", { scrollTop: 18, scrollLeft: 0 }],
@@ -279,8 +286,14 @@ test("the active cabinet host exposes visitor impressions through the physical b
     const button = new FakeElement("game-action-" + (index + 1));
     button.dataset.gameControl = "button_" + (index + 1);
     const control = button.dataset.gameControl;
-    bank.captions.set(control, new FakeElementLabel("game-action-caption-" + control));
-    bank.descriptions.set(control, new FakeElementLabel("game-action-description-" + control));
+    bank.captions.set(
+      control,
+      new FakeElementLabel("game-action-caption-" + control),
+    );
+    bank.descriptions.set(
+      control,
+      new FakeElementLabel("game-action-description-" + control),
+    );
     return button;
   });
   const document = new FakeDocument(elements);
@@ -319,7 +332,7 @@ test("the active cabinet host exposes visitor impressions through the physical b
       elements["artifact-content"].innerHTML =
         '<article class="archive-record-reader"><h1>' +
         String(record.title || record.id) +
-        '</h1><p>CANONICAL ARCHIVE RECORD CONTENT.</p></article>';
+        "</h1><p>CANONICAL ARCHIVE RECORD CONTENT.</p></article>";
       for (const callback of window.listeners.get("jihanki:event") || []) {
         callback({
           detail: {
@@ -381,10 +394,15 @@ test("the active cabinet host exposes visitor impressions through the physical b
       },
     },
     JIHANKI_MUSEUM: {
-      isKept(id) { return museumKept.has(id); },
+      isKept(id) {
+        return museumKept.has(id);
+      },
       toggleKeep(id) {
         museumCalls.push(id);
-        if (museumKept.has(id)) { museumKept.delete(id); return false; }
+        if (museumKept.has(id)) {
+          museumKept.delete(id);
+          return false;
+        }
         museumKept.add(id);
         return true;
       },
@@ -449,13 +467,20 @@ test("the active cabinet host exposes visitor impressions through the physical b
       "CONTEXT — Open the Pocket, Field Notebook and scene tools",
       "RETURN — Go back one level in the current machine context",
     ];
-    const stableVisibleNames = stableAccessibleNames.map((name) => name.split(" — ")[0]);
-    const stableDescriptions = stableAccessibleNames.map((name) => name.split(" — ")[1]);
+    const stableVisibleNames = stableAccessibleNames.map(
+      (name) => name.split(" — ")[0],
+    );
+    const stableDescriptions = stableAccessibleNames.map(
+      (name) => name.split(" — ")[1],
+    );
     const assertStableBank = () => {
       assert.deepEqual(
         bank.buttons.map((button) => {
           const id = button.getAttribute("aria-labelledby");
-          return [...bank.captions.values()].find((caption) => caption.id === id)?.textContent || null;
+          return (
+            [...bank.captions.values()].find((caption) => caption.id === id)
+              ?.textContent || null
+          );
         }),
         stableVisibleNames,
         "the visible action caption must be the physical button's accessible name",
@@ -463,7 +488,11 @@ test("the active cabinet host exposes visitor impressions through the physical b
       assert.deepEqual(
         bank.buttons.map((button) => {
           const id = button.getAttribute("aria-describedby");
-          return [...bank.descriptions.values()].find((description) => description.id === id)?.textContent || null;
+          return (
+            [...bank.descriptions.values()].find(
+              (description) => description.id === id,
+            )?.textContent || null
+          );
         }),
         stableDescriptions,
         "the longer action explanation must remain available as its accessible description",
@@ -495,7 +524,16 @@ test("the active cabinet host exposes visitor impressions through the physical b
     );
     assert.deepEqual(
       [...bank.captions.values()].map((caption) => caption.textContent),
-      ["INSPECT", "FOLLOW", "LISTEN", "COMPARE", "LOCATE", "PRESERVE", "CONTEXT", "RETURN"],
+      [
+        "INSPECT",
+        "FOLLOW",
+        "LISTEN",
+        "COMPARE",
+        "LOCATE",
+        "PRESERVE",
+        "CONTEXT",
+        "RETURN",
+      ],
       "the eight fixed round-action captions remain unchanged below the physical bay slots",
     );
     assert.equal(products.buttons[6].disabled, true);
@@ -503,7 +541,10 @@ test("the active cabinet host exposes visitor impressions through the physical b
       target: makeTarget({ ".product[data-category]": products.buttons[0] }),
     });
     assert.equal(elements["artifact"].classList.contains("open"), true);
-    assert.match(elements["artifact-content"].innerHTML, /A single machine under shelter/);
+    assert.match(
+      elements["artifact-content"].innerHTML,
+      /A single machine under shelter/,
+    );
     assert.equal(
       products.buttons[0].dataset.gameHotspot,
       "photo-two",
@@ -514,14 +555,20 @@ test("the active cabinet host exposes visitor impressions through the physical b
       "forecourt-hum",
       "the second bay retains its authored scene action while the record reader is open",
     );
-    assert.equal(bank.hidden, true, "the fixed round-action bank is temporarily unavailable while the record reader is open");
+    assert.equal(
+      bank.hidden,
+      true,
+      "the fixed round-action bank is temporarily unavailable while the record reader is open",
+    );
     elements["artifact-close"].click();
     assert.equal(elements["artifact"].classList.contains("open"), false);
     products.dispatch("click", {
       target: makeTarget({ ".product[data-category]": products.buttons[1] }),
     });
     assert.match(screen.innerHTML, /CABINET FORECOURT/i);
-    const readTraceSave = JSON.parse(storage.getItem("jihanki.game-engine.save.v1"));
+    const readTraceSave = JSON.parse(
+      storage.getItem("jihanki.game-engine.save.v1"),
+    );
     assert.ok(
       readTraceSave.state.viewedArchiveRecordIds.includes("photo-02"),
       "returning from the archive reader must preserve the viewed source record",
@@ -531,7 +578,10 @@ test("the active cabinet host exposes visitor impressions through the physical b
     // The two Forecourt scene-link bays must work through the physical upper fields.
     assert.equal(products.buttons[2].dataset.gameHotspot, "service-seam");
     assert.equal(products.buttons[2].productLabel.textContent, "↪");
-    assert.match(products.buttons[2].getAttribute("aria-label"), /^↪ RETURN SEAM — B3 \/ Follow the return channel$/);
+    assert.match(
+      products.buttons[2].getAttribute("aria-label"),
+      /^↪ RETURN SEAM — B3 \/ Follow the return channel$/,
+    );
     products.dispatch("click", {
       target: makeTarget({ ".product[data-category]": products.buttons[2] }),
     });
@@ -543,14 +593,23 @@ test("the active cabinet host exposes visitor impressions through the physical b
     });
     assert.match(screen.innerHTML, /CABINET FORECOURT/i);
 
-    assert.equal(products.buttons[3].dataset.gameHotspot, "archive-thread-entry");
+    assert.equal(
+      products.buttons[3].dataset.gameHotspot,
+      "archive-thread-entry",
+    );
     assert.equal(products.buttons[3].productLabel.textContent, "⛓");
-    assert.match(products.buttons[3].getAttribute("aria-label"), /^⛓ ARCHIVE LINK — B4 \/ Open the archive relationship table$/);
+    assert.match(
+      products.buttons[3].getAttribute("aria-label"),
+      /^⛓ ARCHIVE LINK — B4 \/ Open the archive relationship table$/,
+    );
     products.dispatch("click", {
       target: makeTarget({ ".product[data-category]": products.buttons[3] }),
     });
     assert.match(screen.innerHTML, /MEMORY WEAVE/i);
-    assert.equal(products.buttons[7].dataset.gameHotspot, "return-from-memory-weave");
+    assert.equal(
+      products.buttons[7].dataset.gameHotspot,
+      "return-from-memory-weave",
+    );
     assert.equal(products.buttons[7].productLabel.textContent, "↩");
     products.dispatch("click", {
       target: makeTarget({ ".product[data-category]": products.buttons[7] }),
@@ -562,7 +621,10 @@ test("the active cabinet host exposes visitor impressions through the physical b
       target: makeTarget({ "[data-game-control]": bank.buttons[2] }),
     });
     assert.equal(screenElement.scrollRegions.get(".crt-game").scrollTop, 18);
-    assert.equal(screenElement.scrollRegions.get(".crt-game-main").scrollTop, 74);
+    assert.equal(
+      screenElement.scrollRegions.get(".crt-game-main").scrollTop,
+      74,
+    );
 
     // COMPARE enters Memory Weave from the Forecourt; RETURN restores the parent scene.
     assert.equal(bank.buttons[3].disabled, false);
@@ -614,7 +676,10 @@ test("the active cabinet host exposes visitor impressions through the physical b
       target: makeTarget({ "[data-game-control]": bank.buttons[3] }),
     });
     assert.doesNotMatch(screen.innerHTML, /THREE MARKS \/ RECORDED/);
-    assert.match(screen.innerHTML, /NOT READY TO COMPARE|blurred band|BLURRED BAND/i);
+    assert.match(
+      screen.innerHTML,
+      /NOT READY TO COMPARE|blurred band|BLURRED BAND/i,
+    );
 
     // CONTEXT owns the extra mechanism tools without stealing a universal verb slot.
     bank.dispatch("click", {
@@ -685,7 +750,10 @@ test("the active cabinet host exposes visitor impressions through the physical b
     bank.dispatch("click", {
       target: makeTarget({ "[data-game-control]": bank.buttons[4] }),
     });
-    assert.deepEqual(mapCalls, [["render", "geography"], ["bind", "artifact-content"]]);
+    assert.deepEqual(mapCalls, [
+      ["render", "geography"],
+      ["bind", "artifact-content"],
+    ]);
     assert.equal(gameDialogs.at(-1).id, "cabinet-locate-map");
 
     // CONTEXT opens the personal utilities; RETURN unwinds Notebook → Context → scene.
@@ -702,7 +770,10 @@ test("the active cabinet host exposes visitor impressions through the physical b
     });
     assert.match(screen.innerHTML, /data-game-impression-form/);
     assert.match(screen.innerHTML, /maxlength="500"/);
-    assert.doesNotMatch(screen.innerHTML, /VISITOR-WRITTEN IMPRESSIONS ARE NOT AVAILABLE/);
+    assert.doesNotMatch(
+      screen.innerHTML,
+      /VISITOR-WRITTEN IMPRESSIONS ARE NOT AVAILABLE/,
+    );
 
     const textarea = {
       value: "  A quiet pause beside the return pipe.  ",
@@ -874,7 +945,6 @@ test("the production game engine rechecks the live relay state before comparison
   );
 });
 
-
 test("the CRT is a trace reader and leaves scene-specific actions on the physical cabinet", async () => {
   const host = await readFile(
     new URL("../js/game/cabinet-host.mjs", import.meta.url),
@@ -887,11 +957,17 @@ test("the CRT is a trace reader and leaves scene-specific actions on the physica
   assert.match(host, /resolveCabinetTraceActions/);
   assert.match(host, /function exitGameModeFromHost/);
   assert.match(host, /homeButton\.addEventListener/);
-  assert.doesNotMatch(host, /crt-game-trace-rail|crt-game-next-action|crt-game-actions-zone/);
+  assert.doesNotMatch(
+    host,
+    /crt-game-trace-rail|crt-game-next-action|crt-game-actions-zone/,
+  );
   assert.doesNotMatch(host, /openArchiveEndpoint|crt-game-next-trigger/);
   assert.match(host, /resolveCabinetTraceSymbol/);
   assert.match(host, /crt-game-notice-track/);
-  assert.match(host, /crt-game-notice" tabindex="0" role="status" aria-live="polite"/);
+  assert.match(
+    host,
+    /crt-game-notice" tabindex="0" role="status" aria-live="polite"/,
+  );
   assert.match(host, /crt-game-reader/);
   assert.match(host, /syncSceneNoticeTicker/);
   assert.match(host, /jihanki:machine-notice/);
@@ -900,9 +976,15 @@ test("the CRT is a trace reader and leaves scene-specific actions on the physica
     "utf8",
   );
   assert.match(css, /grid-template-rows:\s*24px\s+minmax\(0,\s*1fr\)/);
-  assert.match(css, /\.crt-game-reader\s*\{[^}]*grid-template-rows:\s*minmax\(0,\s*1fr\)\s+24px/s);
+  assert.match(
+    css,
+    /\.crt-game-reader\s*\{[^}]*grid-template-rows:\s*minmax\(0,\s*1fr\)\s+24px/s,
+  );
   assert.match(css, /crt-notice-marquee/);
-  assert.match(css, /\.crt-game-scene \.crt-game-main\s*\{[^}]*overflow-y:\s*auto/s);
+  assert.match(
+    css,
+    /\.crt-game-scene \.crt-game-main\s*\{[^}]*overflow-y:\s*auto/s,
+  );
   assert.doesNotMatch(host, /crt-game-notice-panel/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
 });
@@ -931,7 +1013,10 @@ test("scene trace actions are mapped to the eight cabinet bays while fixed round
   assert.ok(host.includes("performHotspot(spotId)"));
   assert.ok(host.includes("RETURN TO YOUR TRACE"));
   assert.match(host, /symbol \? symbol \+ " " \+ visibleLabel/);
-  assert.doesNotMatch(host, /crt-game-trace-rail|crt-game-next-action|crt-game-actions-zone/);
+  assert.doesNotMatch(
+    host,
+    /crt-game-trace-rail|crt-game-next-action|crt-game-actions-zone/,
+  );
   assert.ok(shell.includes('#products[data-game-mode="true"]'));
   assert.equal(html.split('data-game-action-caption="button_').length - 1, 8);
   assert.ok(actionStyles.includes("#game-action-buttons .game-action-caption"));
@@ -947,18 +1032,33 @@ test("CRT status keeps A4 inside the integrated reader frame and omits duplicate
   assert.match(host, /aria-label="Machine notice ticker"/);
   assert.doesNotMatch(host, /A4 \/ MACHINE NOTICE|crt-game-notice-label/);
   assert.match(host, /crt-game-notice-track/);
-  assert.match(host, /crt-game-notice" tabindex="0" role="status" aria-live="polite"/);
+  assert.match(
+    host,
+    /crt-game-notice" tabindex="0" role="status" aria-live="polite"/,
+  );
   assert.doesNotMatch(host, /crt-game-notice-panel/);
   assert.match(host, /'<section class="crt-game-reader"/);
-  assert.ok(host.indexOf('class="crt-game-main"') < host.indexOf('class="crt-game-status"'));
+  assert.ok(
+    host.indexOf('class="crt-game-main"') <
+      host.indexOf('class="crt-game-status"'),
+  );
   assert.match(machine, /screen\?\.querySelector\("\.crt-game-scene"\)/);
   assert.match(machine, /jihanki:machine-notice/);
   assert.match(styles, /\.crt-game-reader/);
-  assert.match(styles, /\.crt-game-status\s*\{[^}]*grid-template-rows:\s*minmax\(0,\s*1fr\)/s);
+  assert.match(
+    styles,
+    /\.crt-game-status\s*\{[^}]*grid-template-rows:\s*minmax\(0,\s*1fr\)/s,
+  );
   assert.match(styles, /\.crt-game-status\s*\{[^}]*height:\s*24px/s);
-  assert.doesNotMatch(host, /crt-game-footnote|crt-game-exit-hint|HOME \/ EXIT/);
+  assert.doesNotMatch(
+    host,
+    /crt-game-footnote|crt-game-exit-hint|HOME \/ EXIT/,
+  );
   assert.match(styles, /\.crt-game-controls-hint\s*\{\s*display:\s*none/s);
-  assert.match(styles, /\.crt-game-notice\.is-scrolling \.crt-game-notice-track/);
+  assert.match(
+    styles,
+    /\.crt-game-notice\.is-scrolling \.crt-game-notice-track/,
+  );
   assert.match(styles, /crt-notice-marquee/);
   assert.match(styles, /prefers-reduced-motion:\s*reduce/);
 });
@@ -975,7 +1075,9 @@ test("Memory Weave exposes all documentary and relationship entries in its eight
   const world = JSON.parse(
     await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
   );
-  const ids = world.scenes.find((scene) => scene.id === "memory-weave").spots.map((spot) => spot.id);
+  const ids = world.scenes
+    .find((scene) => scene.id === "memory-weave")
+    .spots.map((spot) => spot.id);
   assert.deepEqual(ids, [
     "thread-photo-portal",
     "thread-photo-interior",
@@ -1003,14 +1105,16 @@ test("Context utility cards stay in document flow above the scene-specific machi
     "utf8",
   );
   assert.match(host, /class="crt-game-context-utilities"/);
-  assert.match(css, /#screen-content \.crt-game-context-utilities,[\s\S]*display: grid/);
+  assert.match(
+    css,
+    /#screen-content \.crt-game-context-utilities,[\s\S]*display: grid/,
+  );
   assert.doesNotMatch(
     css,
     /#screen-content \.crt-game-context-utilities\s*\{[^}]*position:\s*absolute/,
     "the Context utility grid must not inherit the legacy floating utility panel layout",
   );
 });
-
 
 test("physical bays show scene actions only during gameplay and restore archive categories after exit", async () => {
   const [host, html, css] = await Promise.all([
@@ -1026,4 +1130,3 @@ test("physical bays show scene actions only during gameplay and restore archive 
   assert.match(css, /#products\[data-game-mode="true"\]/);
   assert.match(css, /\.product-label/);
 });
-

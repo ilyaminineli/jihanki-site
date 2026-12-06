@@ -34,10 +34,12 @@
 ### Task 1: Record the study design and moderator protocol
 
 **Files:**
+
 - Create: `docs/design/research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-COMPREHENSION.md`
 - Create: `docs/superpowers/specs/2026-12-06-jihanki-physical-control-comprehension-design.md`
 
 **Interfaces:**
+
 - Consumes: existing M11 uncoached protocol; `js/game/action-map.mjs`; unified navigation design.
 - Produces: exact moderator tasks, control coverage, success thresholds and evidence boundaries.
 
@@ -50,9 +52,11 @@
 ### Task 2: Create the anonymous participant capture sheet
 
 **Files:**
+
 - Create: `docs/design/research/2026-12-06-JIHANKI-M11-PHYSICAL-CONTROL-SESSION-RECORD-TEMPLATE.md`
 
 **Interfaces:**
+
 - Consumes: moderator protocol from Task 1.
 - Produces: one blank, duplicable session record per participant.
 
@@ -65,6 +69,7 @@
 ### Task 3: Reconcile existing project documents and ownership
 
 **Files:**
+
 - Modify: `docs/project/DEVELOPMENT_MILESTONES.md`
 - Modify: `docs/README.md`
 - Modify: `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`
@@ -76,6 +81,7 @@
 - Modify: `docs/agents/WORK_BOARD.md`
 
 **Interfaces:**
+
 - Consumes: study protocol and template from Tasks 1–2; current action-map module and PR #23 CI evidence.
 - Produces: one canonical study entry in M11, accessible through Docs index and Work Board, with accurate feature status and QA mapping.
 
@@ -89,6 +95,7 @@
 ### Task 4: Validate the documentation change
 
 **Files:**
+
 - Test: repository Markdown link checker and GitHub archive/browser workflow.
 
 - [x] Confirm every new relative Markdown link resolves.
@@ -100,6 +107,7 @@
 ### Task 5: Conduct the human evaluation (future gate)
 
 **Files:**
+
 - Create later: anonymised dated synthesis under `docs/design/research/`.
 - Create later: prioritised issue/retest log based on actual observations.
 

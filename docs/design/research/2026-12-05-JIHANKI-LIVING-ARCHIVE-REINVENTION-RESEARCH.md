@@ -13,7 +13,7 @@
 
 JIHANKI should move away from a discrete game layer that asks visitors to enter a separate play mode, learn a scene-specific set of actions, complete a prescribed investigation and then return to the archive. The stronger direction is an **immersive, systemic archive**: the archive, cabinet, map, chronology, records, sound, collection, receipts, maintenance and visitor history coexist as parts of one environment. Visitors create their own routes by acting on real archive material and on the machine systems that already frame it.
 
-The phrase *immersive sim* is useful here as a design philosophy, not as a promise to recreate a large first-person 3D simulation. JIHANKI does not need physics, combat, NPC schedules or an expensive world simulator. It needs a small number of coherent rules that make the existing website feel like a place and a machine whose parts respond to one another. The visitor should be able to ask, “What happens if I inspect this, compare it with that, listen here, follow this route, preserve this item or return later?” and receive a comprehensible response grounded in the archive or in clearly authored machine fiction.
+The phrase _immersive sim_ is useful here as a design philosophy, not as a promise to recreate a large first-person 3D simulation. JIHANKI does not need physics, combat, NPC schedules or an expensive world simulator. It needs a small number of coherent rules that make the existing website feel like a place and a machine whose parts respond to one another. The visitor should be able to ask, “What happens if I inspect this, compare it with that, listen here, follow this route, preserve this item or return later?” and receive a comprehensible response grounded in the archive or in clearly authored machine fiction.
 
 The central design shift is:
 
@@ -166,16 +166,16 @@ This is not a compulsory sequence. The visitor can enter, stop, wander or return
 
 Use canonical IDs for the things the archive already contains:
 
-| Entity type | Examples | Existing owner to reuse |
-| --- | --- | --- |
-| Archive record | Photograph, audio recording, video, music, performance, note | Archive catalogue and record viewer |
-| Document | Diary, field note, research, project dossier, companion account | Modular document reader |
-| Event / visit | Dated day, festival, expedition, visit sequence | Event index and chronology |
-| Place | Site, town, route, region, unresolved location | Geography and Memory Map |
-| Work / project | Video artwork, composition, performance, research project | Archive catalogue and document links |
-| Relationship | Same visit, same location, source material, later work, companion account | Typed relationship graph |
-| Machine component | Selector, CRT, pickup, receipt printer metaphor, maintenance panel | Machine interaction model |
-| Visitor trace | Viewed, compared, saved, listened, personal note | Local history, Collection, receipts and game save |
+| Entity type       | Examples                                                                  | Existing owner to reuse                           |
+| ----------------- | ------------------------------------------------------------------------- | ------------------------------------------------- |
+| Archive record    | Photograph, audio recording, video, music, performance, note              | Archive catalogue and record viewer               |
+| Document          | Diary, field note, research, project dossier, companion account           | Modular document reader                           |
+| Event / visit     | Dated day, festival, expedition, visit sequence                           | Event index and chronology                        |
+| Place             | Site, town, route, region, unresolved location                            | Geography and Memory Map                          |
+| Work / project    | Video artwork, composition, performance, research project                 | Archive catalogue and document links              |
+| Relationship      | Same visit, same location, source material, later work, companion account | Typed relationship graph                          |
+| Machine component | Selector, CRT, pickup, receipt printer metaphor, maintenance panel        | Machine interaction model                         |
+| Visitor trace     | Viewed, compared, saved, listened, personal note                          | Local history, Collection, receipts and game save |
 
 Do not copy the same record into a scene or a quest. A scene, route or composition references the canonical entity ID.
 
@@ -196,16 +196,16 @@ Not every entity should have all actions. The profile exists to describe real af
 
 Prefer a small set of human-readable actions, with the target and result provided by context:
 
-| Verb | Visitor meaning | Typical result |
-| --- | --- | --- |
-| Inspect | Look closer at this thing | Canonical source or focused detail |
-| Follow | Continue along a stated relationship | Another record, place, event or work |
-| Compare | Put two or more things alongside one another | A difference, recurrence or shared context becomes visible |
-| Listen | Hear the source or a documented relation | Audio playback or an accessible transcript/visual equivalent |
-| Locate | See where this belongs | Map, route or geographic context |
-| Operate | Change a machine or mechanism state | Deterministic, understandable response |
-| Preserve | Keep this for later | Visitor-local collection, path or receipt |
-| Reflect | Add a personal interpretation | Attributed visitor note, never a canonical fact |
+| Verb     | Visitor meaning                              | Typical result                                               |
+| -------- | -------------------------------------------- | ------------------------------------------------------------ |
+| Inspect  | Look closer at this thing                    | Canonical source or focused detail                           |
+| Follow   | Continue along a stated relationship         | Another record, place, event or work                         |
+| Compare  | Put two or more things alongside one another | A difference, recurrence or shared context becomes visible   |
+| Listen   | Hear the source or a documented relation     | Audio playback or an accessible transcript/visual equivalent |
+| Locate   | See where this belongs                       | Map, route or geographic context                             |
+| Operate  | Change a machine or mechanism state          | Deterministic, understandable response                       |
+| Preserve | Keep this for later                          | Visitor-local collection, path or receipt                    |
+| Reflect  | Add a personal interpretation                | Attributed visitor note, never a canonical fact              |
 
 The existing eight round controls may remain part of the current cabinet contract during the transition. This research does not authorize changing their geometry or handlers before a new interaction prototype and owner review. The goal is to avoid making visitors learn a separate, scene-specific action system as the long-term interaction model.
 
@@ -214,6 +214,7 @@ The existing eight round controls may remain part of the current cabinet contrac
 The relationship graph is the connective tissue. Keep the existing distinction between typed archive relationships and geographic co-location. A shared place alone does not prove that two records document the same event or visit.
 
 Every curated connection should explain:
+
 - What kind of relationship exists.
 - Which canonical entities support it.
 - Whether it is documentary, recollected, interpretive, uncertain or fictional.
@@ -223,21 +224,21 @@ Visitor-created hypotheses should be stored as personal interpretations, not add
 
 ## 6. What to retain, transform or demote
 
-| Current system / mechanic | Direction | Reason |
-| --- | --- | --- |
-| Original cabinet, CRT, archive selectors and shared artifact window | Retain | Core identity and the strongest diegetic interface |
-| Memory Map and Chronology | Retain and connect more deeply | Give the archive spatial and temporal structure |
-| Search and canonical record viewer | Retain | Preserve direct access and source integrity |
-| Typed record relationships | Retain and expose contextually | Already support evidence-based exploration |
-| Collection and receipts | Retain, clarify their roles | Useful memory and return mechanisms; keep separate from game inventory |
-| Sound Lab and Archive Listening | Retain and contextualise | Let real recordings and works become instruments of exploration |
-| Maintenance and stock/availability | Retain, but make operational state legible | Machine systems can create meaningful consequences when grounded |
-| Memory Traces and field impressions | Transform | Turn fixed trails into optional contextual pathways and visitor history, not mandatory quests |
-| Memory Weave | Redesign | Preserve the archive relationships, remove checklist-like progression and make following/ comparing sources a natural action |
-| Three Marks | Re-evaluate as optional authored fiction | Keep only if the causal relation between objects and machine response is understandable without coaching |
-| Personality / anomalies / quiet signals | Demote, disable by default or remove after usage audit | Opaque or random reactions can feel like synthetic “AI behaviour” rather than meaningful archive responses |
-| Generic game inventory / quest flags | Minimise | Retain only state that gives a specific object or system a real purpose |
-| Scene-specific action banks and separate puzzle mode | Retire as the long-term model, subject to control migration | They encourage a separate game mental model and make the visitor learn a new interface |
+| Current system / mechanic                                           | Direction                                                   | Reason                                                                                                                       |
+| ------------------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Original cabinet, CRT, archive selectors and shared artifact window | Retain                                                      | Core identity and the strongest diegetic interface                                                                           |
+| Memory Map and Chronology                                           | Retain and connect more deeply                              | Give the archive spatial and temporal structure                                                                              |
+| Search and canonical record viewer                                  | Retain                                                      | Preserve direct access and source integrity                                                                                  |
+| Typed record relationships                                          | Retain and expose contextually                              | Already support evidence-based exploration                                                                                   |
+| Collection and receipts                                             | Retain, clarify their roles                                 | Useful memory and return mechanisms; keep separate from game inventory                                                       |
+| Sound Lab and Archive Listening                                     | Retain and contextualise                                    | Let real recordings and works become instruments of exploration                                                              |
+| Maintenance and stock/availability                                  | Retain, but make operational state legible                  | Machine systems can create meaningful consequences when grounded                                                             |
+| Memory Traces and field impressions                                 | Transform                                                   | Turn fixed trails into optional contextual pathways and visitor history, not mandatory quests                                |
+| Memory Weave                                                        | Redesign                                                    | Preserve the archive relationships, remove checklist-like progression and make following/ comparing sources a natural action |
+| Three Marks                                                         | Re-evaluate as optional authored fiction                    | Keep only if the causal relation between objects and machine response is understandable without coaching                     |
+| Personality / anomalies / quiet signals                             | Demote, disable by default or remove after usage audit      | Opaque or random reactions can feel like synthetic “AI behaviour” rather than meaningful archive responses                   |
+| Generic game inventory / quest flags                                | Minimise                                                    | Retain only state that gives a specific object or system a real purpose                                                      |
+| Scene-specific action banks and separate puzzle mode                | Retire as the long-term model, subject to control migration | They encourage a separate game mental model and make the visitor learn a new interface                                       |
 
 These are design directions, not proof that a particular runtime module is dead or safe to delete. Before removal, inspect all callers, persistence keys, public APIs and regression tests.
 
@@ -283,6 +284,7 @@ JSON defines content, state names, permitted handlers and conditions. JavaScript
 ### 7.4 Editing should become narrow and verifiable
 
 A contributor should be able to:
+
 1. Find the canonical entity by stable ID.
 2. Edit its source metadata or document in its existing owner.
 3. Add or change an optional interaction profile that references the entity.

@@ -337,12 +337,12 @@ If two documents or agents disagree:
 
 A delegated task is not complete because code was written. It is complete when the agreed behaviour is demonstrated, the relevant tests pass, provenance and accessibility requirements are met, the handoff is reproducible and the lead has accepted the work.
 
-
 ## Living Archive direction and authoring boundary
 
 For new design or implementation tasks, use the Living Archive research, specification and M11–M17 plan as the strategic direction. The existing machine integration contract, current owner-approved control decisions and owner-correction briefs remain binding until a milestone explicitly changes them with evidence and owner approval.
 
 Content contributors must distinguish three responsibilities:
+
 - **Canonical source:** archive catalogue records, modular document/event bodies and media provenance.
 - **Editorial validation:** source provenance, citations and maintenance-sidecar values.
 - **Experience definition:** optional future affordance or space profiles that reference canonical IDs without duplicating their content.

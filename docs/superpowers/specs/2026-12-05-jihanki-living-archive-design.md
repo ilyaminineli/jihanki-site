@@ -36,6 +36,7 @@ The desired result is not an archive decorated with game badges, nor a puzzle ga
 “Living” means coherent response and revisitable context, not artificial intelligence or a simulated online world.
 
 JIHANKI feels lifelike when:
+
 - A place can be encountered through several genuine records and visits.
 - A sound can be followed to its source event, place or later work when that relation is supported.
 - A date changes the visitor's understanding of a sequence.
@@ -76,6 +77,7 @@ Every referenced archive entity must resolve to a stable ID. Scene and space def
 An affordance is an available, meaningful action on an entity in its current context. It is not a generic list of buttons.
 
 Examples:
+
 - A photograph may expose inspect, compare, locate, follow-to-visit and preserve.
 - A field recording may expose listen, compare-with-place, open-in-Sound-Lab and follow-to-work.
 - A diary may expose read, inspect-date, follow-mentioned-records and compare-with-recording.
@@ -90,12 +92,12 @@ Profiles are optional. If an action adds no new meaning beyond opening a canonic
 
 The target has four layers:
 
-| Layer | Owns | Does not own |
-| --- | --- | --- |
-| Canonical archive | Stable IDs, source media, public catalogue metadata, document/event bodies and source truth | Visitor progression or game logic |
-| Experience definitions | Entity affordances, space compositions, mechanism definitions, contextual presentation and authored transitions | Source-record facts or executable code |
-| Runtime and subsystem adapters | Deterministic conditions, actions, state changes and calls to existing machine/archive owners | Duplicated source data or parallel viewer/map/audio/collection systems |
-| Visitor-local state | Encounter history, saved path, personal notes, game-local mechanism states and optional discoveries | Canonical archive truth, shared stock or source relationships |
+| Layer                          | Owns                                                                                                            | Does not own                                                           |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Canonical archive              | Stable IDs, source media, public catalogue metadata, document/event bodies and source truth                     | Visitor progression or game logic                                      |
+| Experience definitions         | Entity affordances, space compositions, mechanism definitions, contextual presentation and authored transitions | Source-record facts or executable code                                 |
+| Runtime and subsystem adapters | Deterministic conditions, actions, state changes and calls to existing machine/archive owners                   | Duplicated source data or parallel viewer/map/audio/collection systems |
+| Visitor-local state            | Encounter history, saved path, personal notes, game-local mechanism states and optional discoveries             | Canonical archive truth, shared stock or source relationships          |
 
 The visitor should experience one world; the implementation preserves these ownership boundaries.
 
@@ -120,6 +122,7 @@ Do not create empty directories or placeholder runtime files before the correspo
 ### 5.3 Interaction profile contract
 
 A record or place profile should eventually contain:
+
 - schemaVersion and stable profile ID;
 - canonical entity type and entity ID;
 - optional truth layer for authored framing, without overriding the source record's layer;
@@ -133,6 +136,7 @@ No arbitrary JavaScript, expression strings, eval-like conditions, LLM prompt ex
 ### 5.4 Finite handler registry
 
 The runtime exposes an explicit finite set of handlers. Initial candidates for M13 proof are:
+
 - open canonical record;
 - follow canonical relationship;
 - open place on map;
@@ -150,6 +154,7 @@ These are design candidates, not existing API names. M13 must map each approved 
 ### 5.5 Mechanism contract
 
 A mechanism definition should express:
+
 - named state variables with explicit types/defaults;
 - permitted inputs and input targets;
 - transitions with readable preconditions;
@@ -165,6 +170,7 @@ Mechanism data describes permitted behaviour. The runtime executes it. A special
 ### 6.1 Allowed sources of change
 
 A system may respond to:
+
 - a visitor action;
 - a known archive relation;
 - a documented place/date/sequence;
@@ -177,6 +183,7 @@ It must not invent facts or imply a live shared world when no server exists.
 ### 6.2 Ambient and machine behaviour
 
 Sound, display and machine state should follow the existing shared owners:
+
 - One audio engine and one mute/volume preference.
 - Foreground media should suppress or duck ambience appropriately.
 - Quiet states and silence are valid.
@@ -187,6 +194,7 @@ Sound, display and machine state should follow the existing shared owners:
 ### 6.3 Truth and authorship
 
 Every interaction must preserve the distinction between:
+
 - documentary source;
 - recollection or testimony;
 - interpretive association;
@@ -210,18 +218,18 @@ A visitor-created hypothesis remains private/local unless explicitly exported an
 
 ## 8. Disposition of current mechanics
 
-| Current mechanic/system | Target treatment |
-| --- | --- |
-| Cabinet, CRT, archive selectors, record viewer | Retain as core world and access system |
-| Memory Map, Chronology, Search, typed relationships | Retain and connect through shared entity IDs |
-| Collection, receipts, visitor history | Retain with distinct data ownership and clearer contextual use |
-| Sound Lab and Archive Listening | Retain; connect actual source audio and work relationships |
-| Maintenance and stock states | Retain where behaviour is operationally meaningful and honest |
-| Memory Traces and field impressions | Convert from fixed trigger-driven trails into optional, contextual paths |
-| Memory Weave | Preserve its archive evidence and caveats; redesign its interaction to avoid checklist progression |
-| Three Marks | Re-evaluate as optional authored fiction; retain only if uncoached participants understand its causal mechanism |
-| Personality, anomalies, Quiet Signals | Restrain, make opt-in, or remove after call-site and persistence audit if they do not add meaningful archive or machine context |
-| Scene-specific action mapping and separate puzzle flow | Treat as transitional implementation, not the long-term visitor interaction model |
+| Current mechanic/system                                | Target treatment                                                                                                                |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| Cabinet, CRT, archive selectors, record viewer         | Retain as core world and access system                                                                                          |
+| Memory Map, Chronology, Search, typed relationships    | Retain and connect through shared entity IDs                                                                                    |
+| Collection, receipts, visitor history                  | Retain with distinct data ownership and clearer contextual use                                                                  |
+| Sound Lab and Archive Listening                        | Retain; connect actual source audio and work relationships                                                                      |
+| Maintenance and stock states                           | Retain where behaviour is operationally meaningful and honest                                                                   |
+| Memory Traces and field impressions                    | Convert from fixed trigger-driven trails into optional, contextual paths                                                        |
+| Memory Weave                                           | Preserve its archive evidence and caveats; redesign its interaction to avoid checklist progression                              |
+| Three Marks                                            | Re-evaluate as optional authored fiction; retain only if uncoached participants understand its causal mechanism                 |
+| Personality, anomalies, Quiet Signals                  | Restrain, make opt-in, or remove after call-site and persistence audit if they do not add meaningful archive or machine context |
+| Scene-specific action mapping and separate puzzle flow | Treat as transitional implementation, not the long-term visitor interaction model                                               |
 
 No code or data deletion is implied by this table. Each removal requires call-site, save-key, test and migration review.
 
@@ -230,6 +238,7 @@ No code or data deletion is implied by this table. Each removal requires call-si
 The post-M10 review identified two runtime paths with non-identical contracts. M11 must establish one authoritative production domain runtime before new systemic mechanics are implemented.
 
 Migration requirements:
+
 - Map all live cabinet calls and test calls to the production runtime.
 - Preserve the current archive and cabinet APIs through adapters during migration.
 - Version and migrate or preserve existing save data.
@@ -255,6 +264,7 @@ The first editing interface should be a documented file/manifest workflow and a 
 ## 11. Non-goals and anti-patterns
 
 Do not introduce:
+
 - a second application, page, fullscreen shell or duplicate navigation;
 - a general-purpose AI character or runtime LLM narrator;
 - random clues, unexplained delayed messages or fake system activity;
@@ -268,6 +278,7 @@ Do not introduce:
 ## 12. Acceptance gates
 
 The direction is ready to progress from documentation to implementation when:
+
 - The research, artistic direction, roadmap, authoring guide and agent workflow all point to this specification.
 - Existing owner-correction briefs are reviewed and no design conflict is hidden.
 - The current archive and subsystem owners are mapped to one source of truth.

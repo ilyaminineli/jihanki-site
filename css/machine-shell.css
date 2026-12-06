@@ -472,7 +472,6 @@ button {
   transform: scale(0.98);
 }
 
-
 /* Game mode reassigns the eight physical archive bays to scene-specific trace actions. */
 #products[data-game-mode="true"] .product {
   overflow: hidden;
@@ -520,11 +519,12 @@ button {
     line-height: 1.05;
     letter-spacing: 0.005em;
   }
-  #products[data-game-mode="true"] .product.is-game-trace-return .product-label {
+  #products[data-game-mode="true"]
+    .product.is-game-trace-return
+    .product-label {
     font-size: 16px;
   }
 }
-
 
 /* Selected trace actions with conventional meanings use pictograms rather than
    repeating a full verb in the upper bay; the button keeps its spoken label. */
@@ -537,7 +537,9 @@ button {
   text-transform: none;
 }
 @media (max-width: 560px) {
-  #products[data-game-mode="true"] .product.is-game-trace-symbol .product-label {
+  #products[data-game-mode="true"]
+    .product.is-game-trace-symbol
+    .product-label {
     font-size: 34px;
   }
 }

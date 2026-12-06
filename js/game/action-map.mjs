@@ -33,7 +33,8 @@ const actions = [
     id: "preserve",
     label: "PRESERVE",
     glyph: "bookmark",
-    accessibleName: "PRESERVE — Keep the focused record in your personal Museum",
+    accessibleName:
+      "PRESERVE — Keep the focused record in your personal Museum",
   },
   {
     id: "context",
@@ -82,14 +83,18 @@ function viewedRecordIds(snapshot = {}) {
 }
 
 function nextUnreadEndpoint(connection, viewed) {
-  return (connection?.endpointRecordIds || []).find((id) => !viewed.has(id)) || null;
+  return (
+    (connection?.endpointRecordIds || []).find((id) => !viewed.has(id)) || null
+  );
 }
 
 function connectionForFocusedRecord(recordId, connections) {
   if (!recordId) return null;
-  return connections.find((connection) =>
-    (connection.endpointRecordIds || []).includes(recordId),
-  ) || null;
+  return (
+    connections.find((connection) =>
+      (connection.endpointRecordIds || []).includes(recordId),
+    ) || null
+  );
 }
 
 function connectionHotspot(connectionId) {
@@ -111,8 +116,13 @@ function resolveMemoryWeave(actionId, context) {
   const focusedRecordId = context.focusedRecordId || null;
 
   if (actionId === "inspect") {
-    const focusedConnection = connectionForFocusedRecord(focusedRecordId, connections);
-    const recordId = focusedConnection?.endpointRecordIds?.includes(focusedRecordId)
+    const focusedConnection = connectionForFocusedRecord(
+      focusedRecordId,
+      connections,
+    );
+    const recordId = focusedConnection?.endpointRecordIds?.includes(
+      focusedRecordId,
+    )
       ? focusedRecordId
       : nextUnreadEndpoint(active, viewed);
     const target = sourceHotspot(recordId);
@@ -135,25 +145,39 @@ function resolveMemoryWeave(actionId, context) {
     const target = sourceHotspot(nextRecordId);
     return target
       ? { id: actionId, kind: "hotspot", target }
-      : unavailable(actionId, "The current source has no further unread record in this connection.");
+      : unavailable(
+          actionId,
+          "The current source has no further unread record in this connection.",
+        );
   }
 
   if (actionId === "compare") {
     if (!active) {
-      return unavailable(actionId, "All available archive relationships have been recorded.");
+      return unavailable(
+        actionId,
+        "All available archive relationships have been recorded.",
+      );
     }
-    const missing = (active.endpointRecordIds || []).filter((id) => !viewed.has(id));
+    const missing = (active.endpointRecordIds || []).filter(
+      (id) => !viewed.has(id),
+    );
     if (missing.length) {
       return unavailable(
         actionId,
-        "Read all " + missing.length + " remaining source record" +
-          (missing.length === 1 ? "" : "s") + " before connecting this relationship.",
+        "Read all " +
+          missing.length +
+          " remaining source record" +
+          (missing.length === 1 ? "" : "s") +
+          " before connecting this relationship.",
       );
     }
     const target = connectionHotspot(active.id);
     return target
       ? { id: actionId, kind: "hotspot", target }
-      : unavailable(actionId, "This archive relationship has no connection action.");
+      : unavailable(
+          actionId,
+          "This archive relationship has no connection action.",
+        );
   }
 
   if (actionId === "listen") {
@@ -175,11 +199,14 @@ function preserveRecordId(context) {
       (connection) => connection.endpointRecordIds || [],
     ),
   );
-  if (focusedRecordId && allEndpoints.has(focusedRecordId)) return focusedRecordId;
+  if (focusedRecordId && allEndpoints.has(focusedRecordId))
+    return focusedRecordId;
 
   const viewed = viewedRecordIds(snapshot);
   const active = activeConnections(snapshot, world)[0];
-  const visited = (active?.endpointRecordIds || []).find((id) => viewed.has(id));
+  const visited = (active?.endpointRecordIds || []).find((id) =>
+    viewed.has(id),
+  );
   return visited || active?.endpointRecordIds?.[0] || null;
 }
 
@@ -189,7 +216,9 @@ function contextTools(context) {
   const hasSlip = inventory.some((item) => item.id === "obj-carbon-slip");
   const seated = Boolean(context.snapshot?.flags?.["carbon-slip-seated"]);
   const relayOn = Boolean(context.snapshot?.flags?.["cooling-relay-on"]);
-  const threePulse = Boolean(context.snapshot?.flags?.["three-pulse-cycle-selected"]);
+  const threePulse = Boolean(
+    context.snapshot?.flags?.["three-pulse-cycle-selected"],
+  );
   return [
     {
       target: "slip-slot",
@@ -207,9 +236,7 @@ function contextTools(context) {
       label: "OPERATE THE COOLING RELAY",
       accessibleName: "Toggle the cooling relay",
       disabled: false,
-      reason: relayOn
-        ? "CURRENT STATE / VIBRATING"
-        : "CURRENT STATE / IDLE",
+      reason: relayOn ? "CURRENT STATE / VIBRATING" : "CURRENT STATE / IDLE",
     },
     {
       target: "pulse-cycle-selector",
@@ -224,8 +251,11 @@ function contextTools(context) {
 }
 
 export function resolveCabinetGameAction(actionId, context = {}) {
-  const definition = CABINET_GAME_ACTIONS.find((action) => action.id === actionId);
-  if (!definition) return unavailable(String(actionId || ""), "Unknown cabinet action.");
+  const definition = CABINET_GAME_ACTIONS.find(
+    (action) => action.id === actionId,
+  );
+  if (!definition)
+    return unavailable(String(actionId || ""), "Unknown cabinet action.");
 
   const sceneId = context.sceneId || "cabinet-forecourt";
   const currentPanel = context.currentPanel || null;
@@ -234,7 +264,12 @@ export function resolveCabinetGameAction(actionId, context = {}) {
   if (actionId === "context") {
     return currentPanel === "context"
       ? { id: actionId, kind: "noop" }
-      : { id: actionId, kind: "panel", panel: "context", tools: contextTools(context) };
+      : {
+          id: actionId,
+          kind: "panel",
+          panel: "context",
+          tools: contextTools(context),
+        };
   }
 
   if (actionId === "return") {
@@ -244,7 +279,10 @@ export function resolveCabinetGameAction(actionId, context = {}) {
         : { id: actionId, kind: "return-scene" };
     }
     if (sceneId === "cabinet-forecourt") {
-      return unavailable(actionId, "This is the entry scene. Use physical HOME to leave JIHANKI.");
+      return unavailable(
+        actionId,
+        "This is the entry scene. Use physical HOME to leave JIHANKI.",
+      );
     }
     const target = RETURN_HOTSPOTS[sceneId];
     return target
@@ -260,7 +298,10 @@ export function resolveCabinetGameAction(actionId, context = {}) {
     const recordId = preserveRecordId(context);
     return recordId
       ? { id: actionId, kind: "preserve", recordId, storage: "visitor-museum" }
-      : unavailable(actionId, "There is no related archive record to preserve yet.");
+      : unavailable(
+          actionId,
+          "There is no related archive record to preserve yet.",
+        );
   }
 
   if (currentPanel) {
@@ -285,21 +326,26 @@ export function resolveCabinetGameAction(actionId, context = {}) {
       listen: "return-pipe",
       compare: "three-cut-marks",
     };
-    if (targets[actionId]) return { id: actionId, kind: "hotspot", target: targets[actionId] };
+    if (targets[actionId])
+      return { id: actionId, kind: "hotspot", target: targets[actionId] };
     if (actionId === "follow") {
       return { id: actionId, kind: "archive-record", recordId: "photo-02" };
     }
-    return unavailable(actionId, "This action is not available in the Return Channel.");
+    return unavailable(
+      actionId,
+      "This action is not available in the Return Channel.",
+    );
   }
 
   if (sceneId === "memory-weave") {
-    return resolveMemoryWeave(actionId, context) ||
-      unavailable(actionId, "This action is not available in Memory Weave.");
+    return (
+      resolveMemoryWeave(actionId, context) ||
+      unavailable(actionId, "This action is not available in Memory Weave.")
+    );
   }
 
   return unavailable(actionId, "Unknown machine scene.");
 }
-
 
 const CABINET_SLOT_CATEGORY_ALIASES = Object.freeze({
   "text-index": "notes",
@@ -308,7 +354,9 @@ const CABINET_SLOT_CATEGORY_ALIASES = Object.freeze({
 });
 
 export function normalizeCabinetSlotCategory(category) {
-  const key = String(category || "").trim().toLowerCase();
+  const key = String(category || "")
+    .trim()
+    .toLowerCase();
   return CABINET_SLOT_CATEGORY_ALIASES[key] || key;
 }
 
@@ -358,7 +406,6 @@ export function resolveCabinetSlotEvidence(category, context = {}) {
   };
 }
 
-
 const SCENE_TRACE_ACTION_PRIORITY = Object.freeze({
   "machine-interior": Object.freeze([
     "slip-slot",
@@ -400,27 +447,26 @@ export function resolveCabinetTraceActions(display = {}) {
     : Array.isArray(display?.spots)
       ? display.spots
       : [];
-  const positioned = sourceSpots
-    .map((spot, index) => {
-      const position = spot?.position || {};
-      const x = Number.isFinite(Number(position.x))
-        ? Math.min(96, Math.max(4, Number(position.x)))
-        : 50;
-      const y = Number.isFinite(Number(position.y))
-        ? Math.min(91, Math.max(8, Number(position.y)))
-        : 50;
-      return { spot, index, x, y };
-    });
+  const positioned = sourceSpots.map((spot, index) => {
+    const position = spot?.position || {};
+    const x = Number.isFinite(Number(position.x))
+      ? Math.min(96, Math.max(4, Number(position.x)))
+      : 50;
+    const y = Number.isFinite(Number(position.y))
+      ? Math.min(91, Math.max(8, Number(position.y)))
+      : 50;
+    return { spot, index, x, y };
+  });
   const rank = new Map(
-    (SCENE_TRACE_ACTION_PRIORITY[display?.sceneId] || []).map(
-      (id, index) => [id, index],
-    ),
+    (SCENE_TRACE_ACTION_PRIORITY[display?.sceneId] || []).map((id, index) => [
+      id,
+      index,
+    ]),
   );
   return positioned
     .sort(
       (left, right) =>
-        (rank.get(left.spot.id) ?? 999) -
-          (rank.get(right.spot.id) ?? 999) ||
+        (rank.get(left.spot.id) ?? 999) - (rank.get(right.spot.id) ?? 999) ||
         left.x - right.x ||
         left.y - right.y ||
         left.index - right.index,
@@ -428,7 +474,6 @@ export function resolveCabinetTraceActions(display = {}) {
     .slice(0, 8)
     .map(({ spot }) => spot);
 }
-
 
 const TRACE_SLOT_LABELS = Object.freeze({
   "photo-two": "PHOTO-02",
@@ -457,10 +502,10 @@ const TRACE_SLOT_LABELS = Object.freeze({
 /** Resolve a compact uppercase physical-slot label without mutating world data. */
 export function resolveCabinetTraceLabel(spot = {}) {
   const id = String(spot?.id || "");
-  const label = TRACE_SLOT_LABELS[id] || spot?.shortLabel || spot?.label || id || "TRACE";
+  const label =
+    TRACE_SLOT_LABELS[id] || spot?.shortLabel || spot?.label || id || "TRACE";
   return String(label).trim().replace(/\s+/g, " ").toUpperCase();
 }
-
 
 const TRACE_SLOT_SYMBOLS = Object.freeze({
   "service-seam": "↪",

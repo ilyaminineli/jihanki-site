@@ -68,8 +68,7 @@ const GAME_ACTION_GLYPHS = Object.freeze({
     '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="1.7"/><path d="M11 10c-2.7-1.2-3.4-4-1.4-5.7 1.7-1.5 4.7.2 3.9 3.2L12 11M14 12c1.2-2.7 4-3.4 5.7-1.4 1.5 1.7-.2 4.7-3.2 3.9L13 13M12 14c2.7 1.2 3.4 4 1.4 5.7-1.7 1.5-4.7-.2-3.9-3.2L11 13M10 12c-1.2 2.7-4 3.4-5.7 1.4-1.5-1.7.2-4.7 3.2-3.9L11 11"/></svg>',
   compare:
     '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16M7 5v4M12 10v4M17 15v4"/></svg>',
-  map:
-    '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 6 5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"/></svg>',
+  map: '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 6 5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"/></svg>',
   bookmark:
     '<svg class="game-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4.5h12v15l-6-4-6 4z"/></svg>',
 });
@@ -125,7 +124,9 @@ function updateSceneNotice() {
   const status = screen?.querySelector(".crt-game-notice");
   const copies = status?.querySelectorAll?.(".crt-game-notice-copy") || [];
   if (!status || !copies.length) return;
-  copies.forEach((copy) => { copy.textContent = notice; });
+  copies.forEach((copy) => {
+    copy.textContent = notice;
+  });
   status.title = notice;
   syncSceneNoticeTicker();
 }
@@ -187,9 +188,8 @@ function syncGameActionButtons() {
   const context = visible ? cabinetActionContext() : null;
   gameActionButtons.forEach((button, index) => {
     const action = CABINET_GAME_ACTIONS[index];
-    const resolved = action && context
-      ? resolveCabinetGameAction(action.id, context)
-      : null;
+    const resolved =
+      action && context ? resolveCabinetGameAction(action.id, context) : null;
     const icon = button.querySelector("[data-game-action-icon]");
     const verb = button.querySelector("[data-game-action-label]");
     const caption = gameActionBank.querySelector(
@@ -239,9 +239,7 @@ function syncCabinetSlotIndicators() {
   const buttons = cabinetSlotButtons();
   const gameActive = Boolean(gameMode && engine && !machineInMaintenance());
   const traceSceneActive = Boolean(
-    gameActive &&
-    gameViewDisplayed &&
-    !currentPanel,
+    gameActive && gameViewDisplayed && !currentPanel,
   );
   products?.setAttribute("data-game-mode", String(gameActive));
   products?.setAttribute("data-game-active", String(traceSceneActive));
@@ -273,7 +271,10 @@ function syncCabinetSlotIndicators() {
       button.dataset.originalTitle = originalTitle;
 
     button.classList.toggle("is-game-trace-slot", traceSceneActive);
-    button.classList.toggle("is-game-trace-return", gameActive && !traceSceneActive);
+    button.classList.toggle(
+      "is-game-trace-return",
+      gameActive && !traceSceneActive,
+    );
     button.classList.remove("is-game-trace-empty");
     button.classList.remove("is-game-trace-symbol");
     button.removeAttribute("data-game-hotspot");
@@ -292,7 +293,9 @@ function syncCabinetSlotIndicators() {
       button.disabled = false;
       button.setAttribute(
         "aria-label",
-        "B" + (index + 1) + " / RETURN TO YOUR TRACE. Restore the same scene and keep your progress.",
+        "B" +
+          (index + 1) +
+          " / RETURN TO YOUR TRACE. Restore the same scene and keep your progress.",
       );
       button.title = "RETURN TO YOUR TRACE";
       return;
@@ -321,7 +324,10 @@ function syncCabinetSlotIndicators() {
     button.setAttribute(
       "aria-label",
       (symbol ? symbol + " " + visibleLabel : visibleLabel) +
-        " — B" + (index + 1) + " / " + String(spot.label || visibleLabel),
+        " — B" +
+        (index + 1) +
+        " / " +
+        String(spot.label || visibleLabel),
     );
     button.title = String(spot.label || visibleLabel);
   });
@@ -373,9 +379,9 @@ function updateArchiveSlotEvidence() {
   const panelHTML =
     '<div class="crt-game-slot-evidence__header"><span>SLOT / ' +
     escapeHTML(model.label) +
-    '</span><strong>' +
+    "</span><strong>" +
     (model.sourceCount ? "TRACE SOURCES" : "NO CURRENT GAME SOURCES") +
-    '</strong></div><p>' +
+    "</strong></div><p>" +
     (model.sourceCount
       ? "Open a trace source below. Closing its record returns to this slot."
       : "This bay remains a normal archive selector; no current investigation uses its records.") +
@@ -398,7 +404,9 @@ function updateArchiveSlotEvidence() {
     const badge = existing || document.createElement("small");
     badge.className = "archive-game-evidence";
     badge.setAttribute("data-game-evidence-status", "");
-    const labelText = record.read ? "TRACE SOURCE / READ" : "TRACE SOURCE / UNREAD";
+    const labelText = record.read
+      ? "TRACE SOURCE / READ"
+      : "TRACE SOURCE / UNREAD";
     if (badge.textContent !== labelText) badge.textContent = labelText;
     if (!existing) item.append(badge);
     item.classList.toggle("has-game-evidence", true);
@@ -448,35 +456,64 @@ function renderMechanismState(data) {
   const state = threeMarksMechanismState(data);
   const rows = [
     ["SLIP", state.slip, state.slip === "SEATED" ? "complete" : "pending"],
-    ["PLATE", state.plate, state.plate === "MARKS INSPECTED" ? "complete" : "pending"],
-    ["PIPE", state.pipe, state.pipe === "3 PULSES / PAUSE" ? "complete" : "pending"],
+    [
+      "PLATE",
+      state.plate,
+      state.plate === "MARKS INSPECTED" ? "complete" : "pending",
+    ],
+    [
+      "PIPE",
+      state.pipe,
+      state.pipe === "3 PULSES / PAUSE" ? "complete" : "pending",
+    ],
     ["RELAY", state.relay, state.relay === "VIBRATING" ? "active" : "pending"],
   ];
-  const completeCount = rows.filter(([, , status]) => status === "complete" || status === "active").length;
+  const completeCount = rows.filter(
+    ([, , status]) => status === "complete" || status === "active",
+  ).length;
   const cycleSelected = state.cycle === "THREE / REST";
   return (
     '<section class="crt-game-mechanism-state" aria-label="Return Channel mechanism state">' +
-      '<div class="crt-game-mechanism-heading">' +
-        '<span class="crt-game-mechanism-title">RETURN CHANNEL / STATUS</span>' +
-        '<span class="crt-game-mechanism-progress">' + completeCount + ' OF 4 READY</span>' +
-      '</div>' +
-      '<div class="crt-game-mechanism-list">' +
-        rows.map(([label, value, status], index) =>
-          '<div class="crt-game-mechanism-row is-' + status + '">' +
-            '<span class="crt-game-mechanism-index">0' + (index + 1) + '</span>' +
-            '<span class="crt-game-mechanism-label">' + escapeHTML(label) + '</span>' +
-            '<span class="crt-game-mechanism-value">' + escapeHTML(value) + '</span>' +
-            '<span class="crt-game-mechanism-mark" aria-hidden="true">' + (status === "complete" ? "OK" : status === "active" ? "ON" : "--") + '</span>' +
-          '</div>'
-        ).join("") +
-      '</div>' +
-      '<div class="crt-game-cycle-row">' +
-        '<span class="crt-game-cycle-label">CYCLE</span>' +
-        '<span class="crt-game-cycle-option' + (!cycleSelected ? ' is-selected' : '') + '">STEADY</span>' +
-        '<span class="crt-game-cycle-divider">/</span>' +
-        '<span class="crt-game-cycle-option' + (cycleSelected ? ' is-selected' : '') + '">THREE / REST</span>' +
-      '</div>' +
-    '</section>'
+    '<div class="crt-game-mechanism-heading">' +
+    '<span class="crt-game-mechanism-title">RETURN CHANNEL / STATUS</span>' +
+    '<span class="crt-game-mechanism-progress">' +
+    completeCount +
+    " OF 4 READY</span>" +
+    "</div>" +
+    '<div class="crt-game-mechanism-list">' +
+    rows
+      .map(
+        ([label, value, status], index) =>
+          '<div class="crt-game-mechanism-row is-' +
+          status +
+          '">' +
+          '<span class="crt-game-mechanism-index">0' +
+          (index + 1) +
+          "</span>" +
+          '<span class="crt-game-mechanism-label">' +
+          escapeHTML(label) +
+          "</span>" +
+          '<span class="crt-game-mechanism-value">' +
+          escapeHTML(value) +
+          "</span>" +
+          '<span class="crt-game-mechanism-mark" aria-hidden="true">' +
+          (status === "complete" ? "OK" : status === "active" ? "ON" : "--") +
+          "</span>" +
+          "</div>",
+      )
+      .join("") +
+    "</div>" +
+    '<div class="crt-game-cycle-row">' +
+    '<span class="crt-game-cycle-label">CYCLE</span>' +
+    '<span class="crt-game-cycle-option' +
+    (!cycleSelected ? " is-selected" : "") +
+    '">STEADY</span>' +
+    '<span class="crt-game-cycle-divider">/</span>' +
+    '<span class="crt-game-cycle-option' +
+    (cycleSelected ? " is-selected" : "") +
+    '">THREE / REST</span>' +
+    "</div>" +
+    "</section>"
   );
 }
 
@@ -567,9 +604,7 @@ function renderScene() {
   const subtitle = escapeHTML(display.subtitle || display.layer || "CRT TRACE");
   const orientation = data.currentScene?.orientation || description;
   const connectionState = weave ? renderArchiveConnectionState(data) : "";
-  const headerStatus = weave
-    ? "ARCHIVE / DOCUMENTARY"
-    : "MACHINE / FICTION";
+  const headerStatus = weave ? "ARCHIVE / DOCUMENTARY" : "MACHINE / FICTION";
   return (
     '<main class="crt-game crt-game-scene crt-game-shell' +
     (weave ? " crt-game-memory-weave" : "") +
@@ -585,9 +620,9 @@ function renderScene() {
     escapeHTML(String(display.layer || "TRACE").toUpperCase()) +
     " / " +
     escapeHTML(truth) +
-    "</span><h1 title=\"" +
+    '</span><h1 title="' +
     title +
-    "\">" +
+    '">' +
     title +
     "</h1></div>" +
     '<p class="crt-game-description crt-game-orientation-visible" title="' +
@@ -977,13 +1012,14 @@ function renderStatus() {
     : data.persistence?.available
       ? "SAVED IN THIS BROWSER"
       : "SESSION ONLY / CHANGES WILL NOT BE SAVED";
-  const migrationNotice = data.persistence?.loadWarning === "legacy-save-preserved"
-    ? '<p class="crt-game-panel-summary" role="status">A previous game save was found, but it could not be safely imported. Its original browser data has been left unchanged; this session starts separately.</p>'
-    : data.persistence?.loadWarning === "recovery-available"
-      ? '<p class="crt-game-panel-summary" role="status">A previous game recovery copy is available. It has not been overwritten.</p>'
-      : String(data.persistence?.loadedFrom || "").startsWith("legacy-")
-        ? '<p class="crt-game-panel-summary" role="status">Previous game progress was imported. The original save has been retained as a local rollback copy.</p>'
-        : "";
+  const migrationNotice =
+    data.persistence?.loadWarning === "legacy-save-preserved"
+      ? '<p class="crt-game-panel-summary" role="status">A previous game save was found, but it could not be safely imported. Its original browser data has been left unchanged; this session starts separately.</p>'
+      : data.persistence?.loadWarning === "recovery-available"
+        ? '<p class="crt-game-panel-summary" role="status">A previous game recovery copy is available. It has not been overwritten.</p>'
+        : String(data.persistence?.loadedFrom || "").startsWith("legacy-")
+          ? '<p class="crt-game-panel-summary" role="status">Previous game progress was imported. The original save has been retained as a local rollback copy.</p>'
+          : "";
   return (
     '<main class="crt-game crt-game-panel">' +
     '<header class="crt-game-panel-header"><div><div class="crt-game-kicker">PERSONAL TOOLS</div>' +
@@ -1036,10 +1072,14 @@ function renderContext() {
         escapeHTML(tool.target) +
         '"' +
         (tool.disabled ? " disabled" : "") +
-        '><strong>' +
+        "><strong>" +
         escapeHTML(tool.label) +
         "</strong><span>" +
-        escapeHTML(tool.reason || tool.accessibleName || "Use this machine-world control") +
+        escapeHTML(
+          tool.reason ||
+            tool.accessibleName ||
+            "Use this machine-world control",
+        ) +
         "</span></button>",
     )
     .join("");
@@ -1402,7 +1442,8 @@ function performCabinetAction(actionId, sourceButton) {
     }
     if (museum.isKept(record.id)) {
       notice =
-        "ALREADY PRESERVED / " + String(record.title || record.id).toUpperCase();
+        "ALREADY PRESERVED / " +
+        String(record.title || record.id).toUpperCase();
     } else {
       const kept = museum.toggleKeep(record.id);
       notice = kept
@@ -1418,7 +1459,6 @@ function performCabinetAction(actionId, sourceButton) {
   announce("THIS CABINET ACTION IS NOT AVAILABLE.");
   return false;
 }
-
 
 function addScreenReturnControl() {
   if (!gameMode || !screen || gameViewDisplayed || machineInMaintenance())
@@ -1473,9 +1513,10 @@ function ensureArchiveReturnControls() {
   gameViewDisplayed = false;
   currentPanel = null;
   const machineState = window.JIHANKI_MACHINE?.getState?.();
-  currentArchiveSlotCategory = gameMode && machineState?.activeCategory
-    ? normalizeCabinetSlotCategory(machineState.activeCategory)
-    : null;
+  currentArchiveSlotCategory =
+    gameMode && machineState?.activeCategory
+      ? normalizeCabinetSlotCategory(machineState.activeCategory)
+      : null;
   addScreenReturnControl();
   updateArchiveSlotEvidence();
 }
@@ -1628,7 +1669,6 @@ if (gameActionBank) {
   );
 }
 
-
 if (products) {
   products.addEventListener(
     "click",
@@ -1659,7 +1699,6 @@ if (products) {
     true,
   );
 }
-
 
 if (screen) {
   screenObserver.observe(screen, { childList: true, subtree: true });

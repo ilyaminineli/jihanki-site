@@ -16,54 +16,54 @@ The active game host is `js/game/cabinet-host.mjs`. It mounts the game presentat
 
 The script order in `index.html` is significant: the classic game engine dependencies load before the module host.
 
-| Responsibility | Current owner | Canonical input / boundary |
-| --- | --- | --- |
-| Archive catalogue | `data/archive.js` | Canonical stable record IDs and public catalogue fields |
-| Long-form documents and events | `data/documents/index.json`, `data/documents/`, `data/events/`, `js/archive-documents.js` | Manifest and generated indexes are derived; document/event bodies remain individually addressable |
-| Typed relationships | `data/relationships/{record-links,place-links,trails}.js`, `js/relationships.js` | One relationship graph; no second game-only graph |
-| Category and stock rules | `js/categories.js`, `js/inventory.js` | The eight tall selectors remain archive navigation |
-| Machine navigation and transactions | `js/machine.js`, `js/interaction-model.js` | The machine controller owns top-level view, overlay and transaction lifecycle |
-| Places and chronology | `js/geography.js`, `js/map.js`, `js/temporal.js` | Map, place records, trails and date precision refer back to canonical archive records |
-| Search and relationship exploration | `js/discovery.js`, `js/relationships.js`, `js/archive-documents.js` | Search and graph views open canonical records rather than copied records |
-| Collection and receipts | `js/collection.js`, `js/museum.js`, `js/receipts.js` | Collection/objects and purchase receipts are separate local data domains |
-| Audio | `js/audio.js`, `js/soundscape.js`, `js/listening-room.js` | Shared audio owner; field-recording mixer and curated music player are distinct interfaces |
-| Service and machine responses | `js/maintenance.js`, `js/anomalies.js`, `js/personality.js`, `js/quiet-signals.js`, `js/events.js` | Hidden maintenance, deterministic/curated responses and local event journal; not an online simulation |
-| Memory traces | `js/field-impressions.js`, `js/memory-traces.js` | Curated additions derived from typed archive paths and local visit history |
-| Game conditions/state/save/engine | `js/game-conditions.js`, `js/game-state.js`, `js/game-save.js`, `js/game-engine.js` | Active production gameplay domain runtime |
-| Cabinet game host | `js/game/cabinet-host.mjs` | Adapts the active engine to the CRT, physical action bank, machine dialogs and archive viewer |
-| Game content | `data/game/world.json`, `data/game/schemas.json` | Three current scenes and their stable record references; content does not own source archive facts |
+| Responsibility                      | Current owner                                                                                      | Canonical input / boundary                                                                            |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Archive catalogue                   | `data/archive.js`                                                                                  | Canonical stable record IDs and public catalogue fields                                               |
+| Long-form documents and events      | `data/documents/index.json`, `data/documents/`, `data/events/`, `js/archive-documents.js`          | Manifest and generated indexes are derived; document/event bodies remain individually addressable     |
+| Typed relationships                 | `data/relationships/{record-links,place-links,trails}.js`, `js/relationships.js`                   | One relationship graph; no second game-only graph                                                     |
+| Category and stock rules            | `js/categories.js`, `js/inventory.js`                                                              | The eight tall selectors remain archive navigation                                                    |
+| Machine navigation and transactions | `js/machine.js`, `js/interaction-model.js`                                                         | The machine controller owns top-level view, overlay and transaction lifecycle                         |
+| Places and chronology               | `js/geography.js`, `js/map.js`, `js/temporal.js`                                                   | Map, place records, trails and date precision refer back to canonical archive records                 |
+| Search and relationship exploration | `js/discovery.js`, `js/relationships.js`, `js/archive-documents.js`                                | Search and graph views open canonical records rather than copied records                              |
+| Collection and receipts             | `js/collection.js`, `js/museum.js`, `js/receipts.js`                                               | Collection/objects and purchase receipts are separate local data domains                              |
+| Audio                               | `js/audio.js`, `js/soundscape.js`, `js/listening-room.js`                                          | Shared audio owner; field-recording mixer and curated music player are distinct interfaces            |
+| Service and machine responses       | `js/maintenance.js`, `js/anomalies.js`, `js/personality.js`, `js/quiet-signals.js`, `js/events.js` | Hidden maintenance, deterministic/curated responses and local event journal; not an online simulation |
+| Memory traces                       | `js/field-impressions.js`, `js/memory-traces.js`                                                   | Curated additions derived from typed archive paths and local visit history                            |
+| Game conditions/state/save/engine   | `js/game-conditions.js`, `js/game-state.js`, `js/game-save.js`, `js/game-engine.js`                | Active production gameplay domain runtime                                                             |
+| Cabinet game host                   | `js/game/cabinet-host.mjs`                                                                         | Adapts the active engine to the CRT, physical action bank, machine dialogs and archive viewer         |
+| Game content                        | `data/game/world.json`, `data/game/schemas.json`                                                   | Three current scenes and their stable record references; content does not own source archive facts    |
 
 The rest of the application modules loaded by `index.html` include boot status, Markdown rendering, video/media record presentation, machine layout and the shared sound/listening surfaces. They are not alternate game runtimes.
 
 ## 3. Visitor route map
 
-| Visitor entry or activity | What happens | Return / continuity route |
-| --- | --- | --- |
-| Ordinary home | The cabinet presents archive navigation and entry points for map, chronology, search, collection and sound experiences | Physical HOME returns to ordinary JIHANKI home |
-| Eight tall archive selectors | VIDEO → `video`; PHOTO → `photo`; UTAU → `utau`; DOCS → `text`; MUSIC → `music`; SOUND → `sound`; NOTES → `text-index`; PERF → `performance` | A category view remains inside the same CRT; while a game trace is active, the host adds BACK TO TRACE |
-| Memory Map and place trails | `JIHANKI_MAP` and geography resolve places and their associated archive records | Place/archive return controls restore the prior map context |
-| Chronology | `JIHANKI_TEMPORAL` groups records by date while retaining the available date precision | Map and record actions lead back to the chronology context where applicable |
-| Search and relationships | `JIHANKI_DISCOVERY` searches canonical catalogue/document text and renders typed relationships | Selecting a result opens the canonical archive record; the graph remains anchored to that record |
-| Archive record and media | `js/machine.js` opens a record in the machine-owned `#artifact` window | Close returns to the previous CRT view; contextual actions can return to a map, active trace or Notebook |
-| Sound Lab | `JIHANKI_SOUNDSCAPE` mixes archive field recordings in shared audio channels | Shared mute and audio ownership remain in `js/audio.js` |
-| Archive Listening | `JIHANKI_LISTENING_ROOM` presents curated musical works from the music archive | Uses the same shared audio engine; it is not a second copy of Sound Lab |
-| Collection / Museum | `JIHANKI_COLLECTION` and `js/museum.js` present collected works, objects, shelves, saved works and visit trail | Collection data can be exported/imported separately from receipts and game saves |
-| COIN and dispensing | The machine controller arbitrates the physical credit and purchase flow; successful purchases use receipt/collection owners | COIN is not game currency; receipts are not Notebook entries or game objects |
-| Maintenance | The existing pickup control can enter the hidden service gesture only when armed; `js/maintenance.js` owns the service presentation | Exiting service returns to ordinary machine home; maintenance does not become a separate application |
-| Memory traces / field impressions | Curated checks use the local visit trail and typed archive relationships, then add a field pass/trace to Collection | These are optional archive responses, not global quest progression or claims about other visitors |
-| Game entry | From canonical archive record `photo-02`, the contextual FOLLOW RETURN TRACE action enters the Cabinet Forecourt in the same CRT | The source photograph remains a documentary archive record |
-| Game scenes | `data/game/world.json` currently defines `cabinet-forecourt`, `machine-interior` (Return Channel) and `memory-weave` | In-world exits and `engine.returnToStart()` preserve game-local progress |
-| Game evidence and Notebook | Memory Weave opens canonical records in the ordinary archive viewer; the Field Notebook stores game-local discoveries and links back to source records | BACK TO TRACE restores the active scene; BACK TO FIELD NOTEBOOK restores the Notebook context |
+| Visitor entry or activity         | What happens                                                                                                                                           | Return / continuity route                                                                                |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| Ordinary home                     | The cabinet presents archive navigation and entry points for map, chronology, search, collection and sound experiences                                 | Physical HOME returns to ordinary JIHANKI home                                                           |
+| Eight tall archive selectors      | VIDEO → `video`; PHOTO → `photo`; UTAU → `utau`; DOCS → `text`; MUSIC → `music`; SOUND → `sound`; NOTES → `text-index`; PERF → `performance`           | A category view remains inside the same CRT; while a game trace is active, the host adds BACK TO TRACE   |
+| Memory Map and place trails       | `JIHANKI_MAP` and geography resolve places and their associated archive records                                                                        | Place/archive return controls restore the prior map context                                              |
+| Chronology                        | `JIHANKI_TEMPORAL` groups records by date while retaining the available date precision                                                                 | Map and record actions lead back to the chronology context where applicable                              |
+| Search and relationships          | `JIHANKI_DISCOVERY` searches canonical catalogue/document text and renders typed relationships                                                         | Selecting a result opens the canonical archive record; the graph remains anchored to that record         |
+| Archive record and media          | `js/machine.js` opens a record in the machine-owned `#artifact` window                                                                                 | Close returns to the previous CRT view; contextual actions can return to a map, active trace or Notebook |
+| Sound Lab                         | `JIHANKI_SOUNDSCAPE` mixes archive field recordings in shared audio channels                                                                           | Shared mute and audio ownership remain in `js/audio.js`                                                  |
+| Archive Listening                 | `JIHANKI_LISTENING_ROOM` presents curated musical works from the music archive                                                                         | Uses the same shared audio engine; it is not a second copy of Sound Lab                                  |
+| Collection / Museum               | `JIHANKI_COLLECTION` and `js/museum.js` present collected works, objects, shelves, saved works and visit trail                                         | Collection data can be exported/imported separately from receipts and game saves                         |
+| COIN and dispensing               | The machine controller arbitrates the physical credit and purchase flow; successful purchases use receipt/collection owners                            | COIN is not game currency; receipts are not Notebook entries or game objects                             |
+| Maintenance                       | The existing pickup control can enter the hidden service gesture only when armed; `js/maintenance.js` owns the service presentation                    | Exiting service returns to ordinary machine home; maintenance does not become a separate application     |
+| Memory traces / field impressions | Curated checks use the local visit trail and typed archive relationships, then add a field pass/trace to Collection                                    | These are optional archive responses, not global quest progression or claims about other visitors        |
+| Game entry                        | From canonical archive record `photo-02`, the contextual FOLLOW RETURN TRACE action enters the Cabinet Forecourt in the same CRT                       | The source photograph remains a documentary archive record                                               |
+| Game scenes                       | `data/game/world.json` currently defines `cabinet-forecourt`, `machine-interior` (Return Channel) and `memory-weave`                                   | In-world exits and `engine.returnToStart()` preserve game-local progress                                 |
+| Game evidence and Notebook        | Memory Weave opens canonical records in the ordinary archive viewer; the Field Notebook stores game-local discoveries and links back to source records | BACK TO TRACE restores the active scene; BACK TO FIELD NOTEBOOK restores the Notebook context            |
 
 ### B1–B8 trace rail and the fixed round-action bank
 
 During an active game scene, the eight upper rectangular cabinet slots become the scene-specific TRACE ACTIONS rail. The slot order is the same authored priority plus spatial fallback formerly used by the horizontal CRT snap rail. The first through eighth trace entries map directly to B1–B8; unused bays are disabled. Each slot dispatches its existing world hotspot through the same game engine path.
 
-| Scene | B1–B8 trace-action labels |
-| --- | --- |
-| Cabinet Forecourt | PHOTO-02 · IDLE SIGNAL · ↪ RETURN SEAM · ⛓ ARCHIVE LINK · CABINET FACE · PICKUP TRAY |
-| Return Channel | CARBON SLIP · RELAY PLATE · RETURN PIPE · COOL RELAY · PIPE CYCLE · THREE MARKS · ↩ |
-| Memory Weave | PORTAL PHOTO · INNER PHOTO · FIELD DIARY · BELL AUDIO · TUNNEL WORK · LINK VIEWS · FIELD LINK · ↩ |
+| Scene             | B1–B8 trace-action labels                                                                         |
+| ----------------- | ------------------------------------------------------------------------------------------------- |
+| Cabinet Forecourt | PHOTO-02 · IDLE SIGNAL · ↪ RETURN SEAM · ⛓ ARCHIVE LINK · CABINET FACE · PICKUP TRAY              |
+| Return Channel    | CARBON SLIP · RELAY PLATE · RETURN PIPE · COOL RELAY · PIPE CYCLE · THREE MARKS · ↩               |
+| Memory Weave      | PORTAL PHOTO · INNER PHOTO · FIELD DIARY · BELL AUDIO · TUNNEL WORK · LINK VIEWS · FIELD LINK · ↩ |
 
 Physical bay labels are short, uppercase and limited to twelve characters. Full authored hotspot descriptions remain unchanged in the game data and are preserved in accessible descriptions.
 
@@ -83,28 +83,28 @@ When a canonical archive record or a game utility is open, B1–B8 switch to **R
 
 ## 4. Return semantics
 
-| Action | Meaning | What it must preserve |
-| --- | --- | --- |
-| Physical HOME | Exit game mode or close the current machine view and return to ordinary home | The game save, archive Collection, receipts and archive records |
-| BACK TO TRACE | Return from temporary archive browsing to the active game scene | Current scene, object inventory, flags, Notebook and quest/connection progress |
-| BACK TO FIELD NOTEBOOK | Return after opening a source record from a saved Notebook entry | The same Notebook context and source list |
-| In-world scene return | A declared scene transition or engine `returnToStart()` | All valid game-local progression |
-| Artifact close | Close the machine-owned expanded window | The underlying CRT view/panel and appropriate focus-return target |
-| BACK TO MAP / chronology return | Restore the relevant archive navigation context | The map or chronology state the visitor came from |
+| Action                          | Meaning                                                                      | What it must preserve                                                          |
+| ------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Physical HOME                   | Exit game mode or close the current machine view and return to ordinary home | The game save, archive Collection, receipts and archive records                |
+| BACK TO TRACE                   | Return from temporary archive browsing to the active game scene              | Current scene, object inventory, flags, Notebook and quest/connection progress |
+| BACK TO FIELD NOTEBOOK          | Return after opening a source record from a saved Notebook entry             | The same Notebook context and source list                                      |
+| In-world scene return           | A declared scene transition or engine `returnToStart()`                      | All valid game-local progression                                               |
+| Artifact close                  | Close the machine-owned expanded window                                      | The underlying CRT view/panel and appropriate focus-return target              |
+| BACK TO MAP / chronology return | Restore the relevant archive navigation context                              | The map or chronology state the visitor came from                              |
 
 Do not use one of these labels to mean another. The host, machine controller and engine own different parts of the transition.
 
 ## 5. Local state and persistence owners
 
-| Data domain | Current owner / known storage | Boundary |
-| --- | --- | --- |
-| Canonical archive, documents, events and relationships | Tracked source files under `data/` | Never mutate canonical archive truth as a side effect of a game action |
-| Machine view/overlay/transaction state | `js/interaction-model.js` and `js/machine.js` | Machine lifecycle; not a parallel game progression store |
-| Purchase receipts | `jihanki.receipts.v1`, `jihanki.receipt-sequence.v1` via `js/receipts.js` | Remain separate from Collection objects and game-local inventory |
-| Collection and collectible objects | `jihanki.collection.v1`, `jihanki.collectibles.v1` via `js/collection.js` | Game reset must not clear archive Collection |
-| Local machine event journal | `jihanki.events.v1` via `js/events.js` | Anonymous, bounded browser-local history; no remote visitor-presence claim |
-| Active classic game save | `jihanki.game-engine.save.v1`, `jihanki.game-engine.backup.v1`, `jihanki.game-engine.recovery.v1` via `js/game-save.js` | Current production game namespace; must not overwrite archive keys |
-| Legacy ESM game save | `jihanki.game.save.v1`, `jihanki.game.save.backup.v1`, `jihanki.game.save.recovery.v1` in `js/game/save.mjs` | Separate old namespace; do not delete, reset or silently overwrite while migration is unresolved |
+| Data domain                                            | Current owner / known storage                                                                                           | Boundary                                                                                         |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Canonical archive, documents, events and relationships | Tracked source files under `data/`                                                                                      | Never mutate canonical archive truth as a side effect of a game action                           |
+| Machine view/overlay/transaction state                 | `js/interaction-model.js` and `js/machine.js`                                                                           | Machine lifecycle; not a parallel game progression store                                         |
+| Purchase receipts                                      | `jihanki.receipts.v1`, `jihanki.receipt-sequence.v1` via `js/receipts.js`                                               | Remain separate from Collection objects and game-local inventory                                 |
+| Collection and collectible objects                     | `jihanki.collection.v1`, `jihanki.collectibles.v1` via `js/collection.js`                                               | Game reset must not clear archive Collection                                                     |
+| Local machine event journal                            | `jihanki.events.v1` via `js/events.js`                                                                                  | Anonymous, bounded browser-local history; no remote visitor-presence claim                       |
+| Active classic game save                               | `jihanki.game-engine.save.v1`, `jihanki.game-engine.backup.v1`, `jihanki.game-engine.recovery.v1` via `js/game-save.js` | Current production game namespace; must not overwrite archive keys                               |
+| Legacy ESM game save                                   | `jihanki.game.save.v1`, `jihanki.game.save.backup.v1`, `jihanki.game.save.recovery.v1` in `js/game/save.mjs`            | Separate old namespace; do not delete, reset or silently overwrite while migration is unresolved |
 
 Credit/transaction state, machine view state and game-local save state are not substitutes for one another. Any future migration must be explicit, versioned, reversible where practical and covered by import/recovery tests before old data is retired.
 

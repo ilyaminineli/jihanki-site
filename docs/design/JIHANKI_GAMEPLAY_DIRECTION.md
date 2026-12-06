@@ -196,7 +196,6 @@ Quest completion alone is not success. The visitor should feel that they discove
 
 **Final design test:** could this interaction only exist in JIHANKI because it emerges from this archive, this cabinet and its specific ways of storing and returning memory?
 
-
 ## Strategic direction update — Living Archive Machine (5 December 2026)
 
 This document remains the binding reference for the **current** cabinet and control implementation. Its present control mapping, archive selector ownership, HOME/BACK TO TRACE lifecycle, COIN and pickup constraints must not be silently changed by a strategy document.

@@ -23,7 +23,11 @@ const archiveRecords = [
   { id: "daily-2026-07-25", title: "Field diary", machineCategory: "notes" },
   { id: "sound-12", title: "Bicycle bell", machineCategory: "sound" },
   { id: "tunnel", title: "TUNNEL audiovisual work", machineCategory: "video" },
-  { id: "unrelated-photo", title: "Unrelated photograph", machineCategory: "photo" },
+  {
+    id: "unrelated-photo",
+    title: "Unrelated photograph",
+    machineCategory: "photo",
+  },
   { id: "music-01", title: "Unrelated music", machineCategory: "music" },
 ];
 

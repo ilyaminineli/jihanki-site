@@ -134,7 +134,6 @@
   }
 }
 
-
 /* Brighten the line-art controls against the worn metal cabinet surface. */
 #game-action-buttons .game-action-button {
   color: var(--jhk-color-gray-255);

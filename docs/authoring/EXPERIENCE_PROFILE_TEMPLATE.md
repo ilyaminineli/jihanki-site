@@ -31,20 +31,20 @@ The profile does not override the source record's truth or provenance. If the pr
 
 For each proposed action:
 
-| Field | Description |
-| --- | --- |
-| Stable affordance ID | Unique within the profile |
-| Visitor verb | Plain-language action such as Inspect, Follow, Compare, Listen, Locate, Preserve or Operate |
-| Contextual label | Action + target, understandable without internal game vocabulary |
-| Target | Canonical entity, relationship, place or machine component ID |
-| Handler | Proposed finite handler ID; do not invent runtime code |
-| Availability | Readable conditions and required references |
-| Result | Observable response or navigation result |
-| State effect | Specific state that changes, if any |
-| Persistence | transient / encounter-local / visitor-local / authored |
-| Truth boundary | What the result may and may not claim |
-| Accessibility | Keyboard/touch route, accessible name and non-audio alternative |
-| Return path | How to return to the source or previous context |
+| Field                | Description                                                                                 |
+| -------------------- | ------------------------------------------------------------------------------------------- |
+| Stable affordance ID | Unique within the profile                                                                   |
+| Visitor verb         | Plain-language action such as Inspect, Follow, Compare, Listen, Locate, Preserve or Operate |
+| Contextual label     | Action + target, understandable without internal game vocabulary                            |
+| Target               | Canonical entity, relationship, place or machine component ID                               |
+| Handler              | Proposed finite handler ID; do not invent runtime code                                      |
+| Availability         | Readable conditions and required references                                                 |
+| Result               | Observable response or navigation result                                                    |
+| State effect         | Specific state that changes, if any                                                         |
+| Persistence          | transient / encounter-local / visitor-local / authored                                      |
+| Truth boundary       | What the result may and may not claim                                                       |
+| Accessibility        | Keyboard/touch route, accessible name and non-audio alternative                             |
+| Return path          | How to return to the source or previous context                                             |
 
 ## Human value test
 

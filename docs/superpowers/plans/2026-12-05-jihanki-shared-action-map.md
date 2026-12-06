@@ -33,10 +33,12 @@
 ### Task 1: Pure shared action map
 
 **Files:**
+
 - Create: `js/game/action-map.mjs`
 - Create: `tests/game-action-map.test.mjs`
 
 **Interface:**
+
 - `CABINET_GAME_ACTIONS`: ordered immutable descriptors for INSPECT, FOLLOW, LISTEN, COMPARE, LOCATE, PRESERVE, CONTEXT, RETURN.
 - `resolveCabinetGameAction(actionId, context)`: returns a stable action descriptor with `kind`, `target`, `label` and `reason` when unavailable; it does not mutate game state.
 
@@ -48,6 +50,7 @@
 ### Task 2: Connect the physical bank and Context surface
 
 **Files:**
+
 - Modify: `js/game/cabinet-host.mjs`
 - Modify: `css/crt-game.css`
 
@@ -61,6 +64,7 @@
 ### Task 3: Regression and browser acceptance
 
 **Files:**
+
 - Modify: `tests/cabinet-host-interaction.test.mjs`
 - Modify: `tests/game-action-bank-handoff.test.mjs`
 - Modify: `scripts/browser-qa.mjs`
@@ -72,7 +76,6 @@
 - [x] Update desktop/mobile QA to the stable action map and new Context return flow.
 - [x] Update the design record and PR description.
 - [x] Run the complete GitHub Actions regression and desktop/mobile browser-QA workflows.
-
 
 ## Completion record — 6 December 2026
 

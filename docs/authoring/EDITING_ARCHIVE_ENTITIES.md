@@ -40,14 +40,14 @@ Use `data/editorial/documents/<document-id>/editorial.json` for the validation/m
 
 Every authored change must preserve the distinction between:
 
-| Layer | What it means | Example wording |
-| --- | --- | --- |
-| Documentary | Directly supported by source material | “The sign reads …” |
-| Recollection / testimony | A person's account or memory | “The visitor remembers …” |
-| Interpretive | A reading formed by comparing material | “The two views suggest …” |
-| Uncertain | A tentative identification or relation | “Possibly the same route; not yet confirmed” |
-| Fictional | Invented machine-world content | “The Return Channel is an authored fictional space” |
-| Visitor-authored | A visitor's own hypothesis or note | “My impression was …” |
+| Layer                    | What it means                          | Example wording                                     |
+| ------------------------ | -------------------------------------- | --------------------------------------------------- |
+| Documentary              | Directly supported by source material  | “The sign reads …”                                  |
+| Recollection / testimony | A person's account or memory           | “The visitor remembers …”                           |
+| Interpretive             | A reading formed by comparing material | “The two views suggest …”                           |
+| Uncertain                | A tentative identification or relation | “Possibly the same route; not yet confirmed”        |
+| Fictional                | Invented machine-world content         | “The Return Channel is an authored fictional space” |
+| Visitor-authored         | A visitor's own hypothesis or note     | “My impression was …”                               |
 
 Do not promote a tentative location, relation or capture date into a documentary fact. Do not let game completion set canonical archive metadata.
 

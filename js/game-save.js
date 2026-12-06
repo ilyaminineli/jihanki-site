@@ -4,7 +4,9 @@
   const stateApi = root.JIHANKI_GAME_STATE;
   const conditionApi = root.JIHANKI_GAME_CONDITIONS;
   if (!stateApi || !conditionApi)
-    throw new Error("Load game-conditions.js and game-state.js before game-save.js.");
+    throw new Error(
+      "Load game-conditions.js and game-state.js before game-save.js.",
+    );
 
   const VERSION = 1;
   const FORMAT = "jihanki-game-engine-save";
@@ -196,24 +198,34 @@
     if (Array.isArray(quest.stages)) return quest.stages;
     if (Array.isArray(quest.orderedStages)) return quest.orderedStages;
     if (Array.isArray(quest.completionConditions)) {
-      return [{
-        id: "completion",
-        conditions: quest.completionConditions,
-      }];
+      return [
+        {
+          id: "completion",
+          conditions: quest.completionConditions,
+        },
+      ];
     }
     return [];
   }
 
   function legacyEnvelopeToState(rawSnapshot, definition, now) {
-    if (!rawSnapshot || typeof rawSnapshot !== "object" || Array.isArray(rawSnapshot))
+    if (
+      !rawSnapshot ||
+      typeof rawSnapshot !== "object" ||
+      Array.isArray(rawSnapshot)
+    )
       return { ok: false, reason: "invalid-save-shape" };
 
     const envelope = rawSnapshot;
     const rawState =
-      envelope.state && typeof envelope.state === "object" && !Array.isArray(envelope.state)
+      envelope.state &&
+      typeof envelope.state === "object" &&
+      !Array.isArray(envelope.state)
         ? envelope.state
         : envelope;
-    const sourceVersion = Number(envelope.schemaVersion ?? rawState.schemaVersion);
+    const sourceVersion = Number(
+      envelope.schemaVersion ?? rawState.schemaVersion,
+    );
     if (!Number.isInteger(sourceVersion) || sourceVersion < 0)
       return { ok: false, reason: "missing-save-version" };
     if (sourceVersion > VERSION) return { ok: false, reason: "future-version" };
@@ -243,8 +255,11 @@
     }
     if (
       rawState.flags != null &&
-      (!rawState.flags || typeof rawState.flags !== "object" || Array.isArray(rawState.flags))
-    ) return { ok: false, reason: "invalid-legacy-flags" };
+      (!rawState.flags ||
+        typeof rawState.flags !== "object" ||
+        Array.isArray(rawState.flags))
+    )
+      return { ok: false, reason: "invalid-legacy-flags" };
 
     const fresh = stateApi.createInitialState(
       definition,
@@ -280,7 +295,9 @@
       viewedArchiveRecordIds: Array.isArray(rawState.viewedArchiveRecordIds)
         ? [...rawState.viewedArchiveRecordIds]
         : [],
-      confirmedArchiveConnectionIds: Array.isArray(rawState.confirmedArchiveConnectionIds)
+      confirmedArchiveConnectionIds: Array.isArray(
+        rawState.confirmedArchiveConnectionIds,
+      )
         ? [...rawState.confirmedArchiveConnectionIds]
         : [],
       flags: rawState.flags ? stateApi.clone(rawState.flags) : {},
@@ -319,7 +336,9 @@
       if (!entry || typeof entry !== "object" || typeof entry.text !== "string")
         return { ok: false, reason: "invalid-legacy-notebook-entry" };
       state.notebookEntries.push({
-        id: String(entry.id || "legacy-note-" + (state.notebookEntries.length + 1)),
+        id: String(
+          entry.id || "legacy-note-" + (state.notebookEntries.length + 1),
+        ),
         kind: String(entry.kind || entry.type || "observation"),
         truthLayer: stateApi.TRUTH_LAYERS.includes(entry.truthLayer)
           ? entry.truthLayer
@@ -337,15 +356,20 @@
         return { ok: false, reason: "invalid-legacy-event-log" };
       state.eventLog.push({
         type: entry.type,
-        detail: entry.detail && typeof entry.detail === "object" && !Array.isArray(entry.detail)
-          ? stateApi.clone(entry.detail)
-          : {},
+        detail:
+          entry.detail &&
+          typeof entry.detail === "object" &&
+          !Array.isArray(entry.detail)
+            ? stateApi.clone(entry.detail)
+            : {},
         at: String(entry.at || entry.createdAt || now),
       });
     }
 
     const legacyQuestStates =
-      rawState.questStates && typeof rawState.questStates === "object" && !Array.isArray(rawState.questStates)
+      rawState.questStates &&
+      typeof rawState.questStates === "object" &&
+      !Array.isArray(rawState.questStates)
         ? rawState.questStates
         : {};
     const knownQuestIds = new Set(definition.quests.map((quest) => quest.id));
@@ -373,20 +397,25 @@
             Array.isArray(stage.conditions) ? stage.conditions : [],
             state,
           )
-        ) break;
+        )
+          break;
         progress.completedStageIds.push(stage.id);
       }
-      const allStagesReady = stages.length > 0 &&
+      const allStagesReady =
+        stages.length > 0 &&
         progress.completedStageIds.length === stages.length;
       const hasCompareAction = definition.world.scenes.some((scene) =>
-        (scene.hotspots || scene.spots || []).some((spot) =>
-          (spot.action || spot.type) === "compare" && spot.questId === quest.id,
+        (scene.hotspots || scene.spots || []).some(
+          (spot) =>
+            (spot.action || spot.type) === "compare" &&
+            spot.questId === quest.id,
         ),
       );
       const solutionConditions = Array.isArray(quest.solutionConditions)
         ? quest.solutionConditions
         : [];
-      const solutionProven = solutionConditions.length === 0 ||
+      const solutionProven =
+        solutionConditions.length === 0 ||
         conditionApi.evaluateConditions(solutionConditions, state);
       const legacyClaimedComplete =
         legacy.status === "complete" || legacy.rewardGranted === true;
@@ -408,18 +437,21 @@
         progress.rewardGranted = false;
         progress.completedAt = null;
       } else {
-        progress.status = allStagesReady && !hasCompareAction ? "complete" : "active";
-        progress.rewardGranted = Boolean(legacy.rewardGranted && allStagesReady);
+        progress.status =
+          allStagesReady && !hasCompareAction ? "complete" : "active";
+        progress.rewardGranted = Boolean(
+          legacy.rewardGranted && allStagesReady,
+        );
         progress.completedAt =
-          progress.status === "complete" && typeof legacy.completedAt === "string"
+          progress.status === "complete" &&
+          typeof legacy.completedAt === "string"
             ? legacy.completedAt
             : null;
       }
     }
 
     const errors = stateApi.validateGameState(state, definition);
-    if (errors.length)
-      return { ok: false, reason: "invalid-save", errors };
+    if (errors.length) return { ok: false, reason: "invalid-save", errors };
     return {
       ok: true,
       state,
@@ -465,7 +497,11 @@
     try {
       storage.setItem(
         LEGACY_IMPORT_KEY,
-        JSON.stringify({ schemaVersion: 1, attemptedAt: receipt.attemptedAt, ...receipt }),
+        JSON.stringify({
+          schemaVersion: 1,
+          attemptedAt: receipt.attemptedAt,
+          ...receipt,
+        }),
       );
       return true;
     } catch (_) {
@@ -486,20 +522,34 @@
       };
     }
     if (receipt && TERMINAL_RECEIPTS.has(receipt.status)) {
-      return { state: freshState(), source: "new", recovered: false, warning: null, readOnly: false };
+      return {
+        state: freshState(),
+        source: "new",
+        recovered: false,
+        warning: null,
+        readOnly: false,
+      };
     }
     if (!hasLegacyData(storage)) {
-      return { state: freshState(), source: "new", recovered: false, warning: null, readOnly: false };
+      return {
+        state: freshState(),
+        source: "new",
+        recovered: false,
+        warning: null,
+        readOnly: false,
+      };
     }
 
     const attemptedAt = now;
-    if (!writeLegacyReceipt(storage, {
-      status: "pending",
-      source: null,
-      reason: null,
-      dropped: null,
-      attemptedAt,
-    })) {
+    if (
+      !writeLegacyReceipt(storage, {
+        status: "pending",
+        source: null,
+        reason: null,
+        dropped: null,
+        attemptedAt,
+      })
+    ) {
       return {
         state: freshState(),
         source: "new",
@@ -566,7 +616,8 @@
 
     writeLegacyReceipt(storage, {
       status: "preserved-unmigrated",
-      source: candidates.length === 1 ? candidates[0].source : "primary-and-backup",
+      source:
+        candidates.length === 1 ? candidates[0].source : "primary-and-backup",
       reason: lastReason,
       dropped: null,
       attemptedAt,
@@ -795,7 +846,10 @@
       storage.removeItem(BACKUP_KEY);
       storage.removeItem(RECOVERY_KEY);
       const receipt = legacyReceipt(storage);
-      if (receipt?.status === "preserved-unmigrated" || receipt?.status === "pending") {
+      if (
+        receipt?.status === "preserved-unmigrated" ||
+        receipt?.status === "pending"
+      ) {
         writeLegacyReceipt(storage, {
           status: "preserved-after-user-reset",
           source: receipt.source || null,

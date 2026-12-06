@@ -24,7 +24,9 @@ async function collectModuleGraph(relativePath, visited = new Set()) {
     const specifier = match[1];
     if (!specifier.startsWith(".")) continue;
     const dependencyUrl = new URL(specifier, fileUrl);
-    const relative = decodeURIComponent(dependencyUrl.pathname.slice(root.pathname.length));
+    const relative = decodeURIComponent(
+      dependencyUrl.pathname.slice(root.pathname.length),
+    );
     dependencies.push(await collectModuleGraph(relative, visited));
   }
   return ["MODULE: " + relativePath, source, ...dependencies].join("\n");

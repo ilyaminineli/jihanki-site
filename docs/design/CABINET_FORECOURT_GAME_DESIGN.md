@@ -175,26 +175,26 @@ Scene-specific actions such as inspect, listen, use, operate, compare and enter 
 
 The additional physical controls are a **fixed verb bank**, not a second set of scene-specific menu slots. The eight tall .product selectors remain the archive categories; these eight small round overlays remain additional controls in the original cabinet.
 
-| Physical button | Permanent verb | Meaning |
-| --- | --- | --- |
-| 01 | **INSPECT** | Inspect the current object, mechanism or focused archive record |
-| 02 | **FOLLOW** | Follow the next trace, linked record or route in the current context |
-| 03 | **LISTEN** | Listen to the scene or focused sound object |
-| 04 | **COMPARE** | Compare the current mechanism or confirm an evidence-gated archive relationship |
-| 05 | **LOCATE** | Open the existing geographic Memory Map |
-| 06 | **PRESERVE** | Keep the relevant record in the visitor's personal Museum |
-| 07 | **CONTEXT** | Open Pocket, Field Notebook, Save / Status and scene-specific tools |
-| 08 | **RETURN** | Move back one level; physical HOME remains the machine exit |
+| Physical button | Permanent verb | Meaning                                                                         |
+| --------------- | -------------- | ------------------------------------------------------------------------------- |
+| 01              | **INSPECT**    | Inspect the current object, mechanism or focused archive record                 |
+| 02              | **FOLLOW**     | Follow the next trace, linked record or route in the current context            |
+| 03              | **LISTEN**     | Listen to the scene or focused sound object                                     |
+| 04              | **COMPARE**    | Compare the current mechanism or confirm an evidence-gated archive relationship |
+| 05              | **LOCATE**     | Open the existing geographic Memory Map                                         |
+| 06              | **PRESERVE**   | Keep the relevant record in the visitor's personal Museum                       |
+| 07              | **CONTEXT**    | Open Pocket, Field Notebook, Save / Status and scene-specific tools             |
+| 08              | **RETURN**     | Move back one level; physical HOME remains the machine exit                     |
 
 The verb and its position never change between scenes. The current scene and focused record supply the target. A verb with no meaningful target is visibly disabled; it is never reassigned to an unrelated operation.
 
 #### Scene resolution
 
-| Scene | INSPECT | FOLLOW | LISTEN | COMPARE |
-| --- | --- | --- | --- | --- |
-| Cabinet Forecourt | Inspect cabinet face | Enter Return Channel | Forecourt signal | Open Memory Weave |
-| Return Channel | Inspect relay plate | Follow its linked archive record | Read the return-pipe signal | Test the Three Marks |
-| Memory Weave | Open the next unread source | Follow the next endpoint of the selected connection | Open the bicycle-bell source | Connect only after all endpoints have been read |
+| Scene             | INSPECT                     | FOLLOW                                              | LISTEN                       | COMPARE                                         |
+| ----------------- | --------------------------- | --------------------------------------------------- | ---------------------------- | ----------------------------------------------- |
+| Cabinet Forecourt | Inspect cabinet face        | Enter Return Channel                                | Forecourt signal             | Open Memory Weave                               |
+| Return Channel    | Inspect relay plate         | Follow its linked archive record                    | Read the return-pipe signal  | Test the Three Marks                            |
+| Memory Weave      | Open the next unread source | Follow the next endpoint of the selected connection | Open the bicycle-bell source | Connect only after all endpoints have been read |
 
 LOCATE always uses the existing Memory Map. PRESERVE uses the visitor's personal Museum and never mutates canonical archive records, machine credits, purchase receipts or the game save. CONTEXT opens the same utility hub in every scene.
 
@@ -211,7 +211,6 @@ The hit areas retain the supplied 904 × 1656 cabinet geometry and responsive #v
 The round buttons remain hidden and disabled outside an active supported game CRT, during maintenance, and while a canonical archive record is open. The eight tall archive selectors, COIN, HOME and MEMORY / PICK UP retain their separate machine-owned roles.
 
 The screen may offer the same scene action as a touch target, but it must dispatch through the same existing hotspot handler as its physical verb. There must not be a second scene-specific mapping in the CRT.
-
 
 ## 6. COIN, HOME and MEMORY / PICK UP
 
@@ -590,7 +589,6 @@ Two authored connections are available after the player has opened every endpoin
 The active engine gates connection confirmation on viewed canonical endpoints, makes repeat confirmation idempotent, persists the confirmed ID, and creates a game Field Notebook entry with sourceRecordIds and the connection's truth layer. This is game-local visitor state. It does not alter the canonical archive, archive Collection, credits, stock, or transaction receipts.
 
 This implementation is now the baseline for design review. The remaining acceptance is whether a first-time visitor can discover the THREADS route, understand why each source is required, explain the documentary/interpretive distinction and its caveats, and revisit the resulting Notebook entry. Do not design another archive thread until this has been tested.
-
 
 ## Physical archive bays as investigation surfaces — unified navigation extension
 

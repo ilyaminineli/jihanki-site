@@ -66,15 +66,19 @@ const archiveIds = [
 const knownIds = new Set(archiveIds);
 for (const id of world.archiveRecordIds || []) {
   if (!knownIds.has(id)) {
-    errors.push("world.archiveRecordIds references missing archive record: " + id);
+    errors.push(
+      "world.archiveRecordIds references missing archive record: " + id,
+    );
   }
 }
 for (const connection of world.archiveConnections || []) {
   for (const id of connection.endpointRecordIds || []) {
     if (!knownIds.has(id)) {
       errors.push(
-        "archive connection " + connection.id +
-          " references missing archive record: " + id,
+        "archive connection " +
+          connection.id +
+          " references missing archive record: " +
+          id,
       );
     }
   }
@@ -82,19 +86,25 @@ for (const connection of world.archiveConnections || []) {
 for (const scene of world.scenes || []) {
   for (const id of scene.archiveRecordIds || []) {
     if (!knownIds.has(id))
-      errors.push("scene " + scene.id + " references missing archive record: " + id);
+      errors.push(
+        "scene " + scene.id + " references missing archive record: " + id,
+      );
   }
   for (const spot of scene.spots || scene.hotspots || []) {
     const id = spot.archiveRecordId || spot.recordId;
     if (id && !knownIds.has(id)) {
-      errors.push("hotspot " + spot.id + " references missing archive record: " + id);
+      errors.push(
+        "hotspot " + spot.id + " references missing archive record: " + id,
+      );
     }
   }
 }
 for (const group of [...(world.objects || []), ...(world.quests || [])]) {
   for (const id of group.sourceRecordIds || []) {
     if (!knownIds.has(id)) {
-      errors.push(group.id + " references missing source archive record: " + id);
+      errors.push(
+        group.id + " references missing source archive record: " + id,
+      );
     }
   }
 }
@@ -149,7 +159,8 @@ for (const quest of world.quests || []) {
   );
 }
 for (const scene of world.scenes || []) {
-  for (const exit of scene.exits || []) authoredConditions.push(exit?.conditions);
+  for (const exit of scene.exits || [])
+    authoredConditions.push(exit?.conditions);
   for (const spot of scene.spots || scene.hotspots || [])
     authoredConditions.push(spot.conditions);
 }
@@ -160,7 +171,9 @@ for (const type of collectConditionTypes(authoredConditions)) {
 
 if (
   (world.scenes || []).some((scene) =>
-    (scene.spots || scene.hotspots || []).some((spot) => spot.action === "wait"),
+    (scene.spots || scene.hotspots || []).some(
+      (spot) => spot.action === "wait",
+    ),
   )
 ) {
   errors.push("game scenes must not expose the inert WAIT action");
@@ -203,7 +216,8 @@ const requiredThreeMarksConditions = [
 ];
 if (
   !threeMarks ||
-  threeMarks.completionConditions?.length !== requiredThreeMarksConditions.length ||
+  threeMarks.completionConditions?.length !==
+    requiredThreeMarksConditions.length ||
   !requiredThreeMarksConditions.every((matches) =>
     threeMarks.completionConditions.some(matches),
   )

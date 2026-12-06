@@ -591,9 +591,14 @@ async function runViewport(browser, spec) {
     );
   if (
     !/^COMPARE$/i.test(forecourt.compareName) ||
-    !/Compare the relevant objects or archive records/i.test(forecourt.compareDescription)
+    !/Compare the relevant objects or archive records/i.test(
+      forecourt.compareDescription,
+    )
   )
-    fail(spec.name + ": Forecourt button 4 must expose the visible COMPARE name and its accessible description.");
+    fail(
+      spec.name +
+        ": Forecourt button 4 must expose the visible COMPARE name and its accessible description.",
+    );
   if (forecourt.missingNames.length)
     fail(
       spec.name +
@@ -602,18 +607,27 @@ async function runViewport(browser, spec) {
     );
 
   const creditHeaderAudit = await page.evaluate(() => {
-    const title = document.querySelector("#screen-content .crt-game-header > span:first-child");
+    const title = document.querySelector(
+      "#screen-content .crt-game-header > span:first-child",
+    );
     const credit = document.getElementById("credit-display");
     if (!title || !credit) return { overlaps: false, available: false };
     const a = title.getBoundingClientRect();
     const b = credit.getBoundingClientRect();
     return {
       available: true,
-      overlaps: a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom,
+      overlaps:
+        a.right > b.left &&
+        a.left < b.right &&
+        a.bottom > b.top &&
+        a.top < b.bottom,
     };
   });
   if (creditHeaderAudit.available && creditHeaderAudit.overlaps)
-    fail(spec.name + ": the game header overlaps the independent machine credit display.");
+    fail(
+      spec.name +
+        ": the game header overlaps the independent machine credit display.",
+    );
 
   const captionAudit = await page.evaluate(() => {
     const captions = [
@@ -627,7 +641,9 @@ async function runViewport(browser, spec) {
       count: captions.length,
       labels: captions.map((node) => node.textContent.trim()),
       heights: captions.map((node) => node.getBoundingClientRect().height),
-      fontSizes: captions.map((node) => parseFloat(getComputedStyle(node).fontSize)),
+      fontSizes: captions.map((node) =>
+        parseFloat(getComputedStyle(node).fontSize),
+      ),
       controlGaps: captions.map((node, index) => {
         const caption = node.getBoundingClientRect();
         const control = controls[index]?.getBoundingClientRect();
@@ -637,7 +653,9 @@ async function runViewport(browser, spec) {
         const caption = node.getBoundingClientRect();
         const slot = slots[index]?.getBoundingClientRect();
         return slot
-          ? Math.abs((caption.left + caption.right) / 2 - (slot.left + slot.right) / 2)
+          ? Math.abs(
+              (caption.left + caption.right) / 2 - (slot.left + slot.right) / 2,
+            )
           : Infinity;
       }),
       slotBottomGaps: captions.map((node, index) => {
@@ -871,10 +889,15 @@ async function runViewport(browser, spec) {
     if (
       compareAction.disabled ||
       !/^COMPARE$/i.test(compareAction.accessibleName) ||
-      !/Compare the relevant objects or archive records/i.test(compareAction.accessibleDescription) ||
+      !/Compare the relevant objects or archive records/i.test(
+        compareAction.accessibleDescription,
+      ) ||
       !returnAction.disabled
     )
-      fail(spec.name + ": Forecourt must expose COMPARE and keep RETURN disabled at entry.");
+      fail(
+        spec.name +
+          ": Forecourt must expose COMPARE and keep RETURN disabled at entry.",
+      );
     actionBankKeyboard = {
       tested: true,
       tabSequence,
@@ -897,44 +920,73 @@ async function runViewport(browser, spec) {
     state: "visible",
     timeout: 10000,
   });
-  const firstTraceAction = await page.locator("#video .product-label").innerText();
+  const firstTraceAction = await page
+    .locator("#video .product-label")
+    .innerText();
   if (firstTraceAction !== "PHOTO-02")
     fail(spec.name + ": B1 must use the concise PHOTO-02 trace label.");
 
   await activate(page.locator("#video"));
-  await page.locator("#artifact.open").waitFor({ state: "visible", timeout: 10000 });
+  await page
+    .locator("#artifact.open")
+    .waitFor({ state: "visible", timeout: 10000 });
   const temporaryRecordReturnPanel = page.locator(
     '#artifact-content .trace-navigation-panel[data-trace-navigation="archive-return"]',
   );
-  await temporaryRecordReturnPanel.waitFor({ state: "visible", timeout: 10000 });
+  await temporaryRecordReturnPanel.waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
   const openRecordText = await page.locator("#artifact-content").innerText();
   if (!/A single machine under shelter/i.test(openRecordText))
-    fail(spec.name + ": B1 did not open the canonical PHOTO-02 archive record.");
+    fail(
+      spec.name + ": B1 did not open the canonical PHOTO-02 archive record.",
+    );
 
-  const coveredTraceActions = await page.locator("#products .product").evaluateAll((buttons) =>
-    buttons.map((button) => ({
-      label: button.querySelector(".product-label")?.textContent.trim() || "",
-      action: button.dataset.gameHotspot || "",
-    })),
-  );
+  const coveredTraceActions = await page
+    .locator("#products .product")
+    .evaluateAll((buttons) =>
+      buttons.map((button) => ({
+        label: button.querySelector(".product-label")?.textContent.trim() || "",
+        action: button.dataset.gameHotspot || "",
+      })),
+    );
   if (
     coveredTraceActions.length !== 8 ||
     coveredTraceActions[0].action !== "photo-two" ||
     coveredTraceActions[1].action !== "forecourt-hum"
   )
-    fail(spec.name + ": the trace bay mapping must remain attached to the saved scene while the archive reader is open.");
-  if (!(await page.locator("#game-action-buttons").evaluate((bank) => bank.hidden)))
-    fail(spec.name + ": the fixed round-action bank must yield while the canonical record reader is open.");
+    fail(
+      spec.name +
+        ": the trace bay mapping must remain attached to the saved scene while the archive reader is open.",
+    );
+  if (
+    !(await page
+      .locator("#game-action-buttons")
+      .evaluate((bank) => bank.hidden))
+  )
+    fail(
+      spec.name +
+        ": the fixed round-action bank must yield while the canonical record reader is open.",
+    );
 
-  await activate(temporaryRecordReturnPanel.locator('[data-game-trace-action="back"]'));
-  await page.locator("#artifact.open").waitFor({ state: "hidden", timeout: 10000 });
-  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
-  const restoredTraceSlots = await page.locator("#products .product").evaluateAll((buttons) =>
-    buttons.map((button) => ({
-      label: button.querySelector(".product-label")?.textContent.trim() || "",
-      action: button.dataset.gameHotspot || "",
-    })),
+  await activate(
+    temporaryRecordReturnPanel.locator('[data-game-trace-action="back"]'),
   );
+  await page
+    .locator("#artifact.open")
+    .waitFor({ state: "hidden", timeout: 10000 });
+  await page
+    .locator("#screen-content .crt-game-scene")
+    .waitFor({ state: "visible", timeout: 10000 });
+  const restoredTraceSlots = await page
+    .locator("#products .product")
+    .evaluateAll((buttons) =>
+      buttons.map((button) => ({
+        label: button.querySelector(".product-label")?.textContent.trim() || "",
+        action: button.dataset.gameHotspot || "",
+      })),
+    );
   if (
     restoredTraceSlots.length !== 8 ||
     restoredTraceSlots[0].action !== "photo-two" ||
@@ -944,35 +996,67 @@ async function runViewport(browser, spec) {
     restoredTraceSlots[2].label !== "↪" ||
     restoredTraceSlots[3].label !== "⛓"
   )
-    fail(spec.name + ": BACK TO TRACE must restore B1–B8 in the same scene order.");
+    fail(
+      spec.name + ": BACK TO TRACE must restore B1–B8 in the same scene order.",
+    );
 
-  if (await page.locator("#game-action-buttons").evaluate((bank) => bank.hidden))
-    fail(spec.name + ": the fixed round-action bank did not return with the scene.");
+  if (
+    await page.locator("#game-action-buttons").evaluate((bank) => bank.hidden)
+  )
+    fail(
+      spec.name +
+        ": the fixed round-action bank did not return with the scene.",
+    );
   forecourtActionCoverage.push("B1 / PHOTO-02 / BACK TO TRACE / restore B1–B8");
 
-  await activate(page.locator("#products .product[data-game-hotspot='service-seam']"));
-  const returnChannelText = await page.locator("#screen-content .crt-game-scene").innerText();
+  await activate(
+    page.locator("#products .product[data-game-hotspot='service-seam']"),
+  );
+  const returnChannelText = await page
+    .locator("#screen-content .crt-game-scene")
+    .innerText();
   if (!/RETURN CHANNEL/i.test(returnChannelText))
     fail(spec.name + ": B3 / RETURN SEAM did not enter Return Channel.");
-  await activate(page.locator("#products .product[data-game-hotspot='channel-return']"));
-  const forecourtTextAfterSeam = await page.locator("#screen-content .crt-game-scene").innerText();
+  await activate(
+    page.locator("#products .product[data-game-hotspot='channel-return']"),
+  );
+  const forecourtTextAfterSeam = await page
+    .locator("#screen-content .crt-game-scene")
+    .innerText();
   if (!/CABINET FORECOURT/i.test(forecourtTextAfterSeam))
-    fail(spec.name + ": the Return Channel pictogram did not return to Cabinet Forecourt.");
+    fail(
+      spec.name +
+        ": the Return Channel pictogram did not return to Cabinet Forecourt.",
+    );
 
-  await activate(page.locator("#products .product[data-game-hotspot='archive-thread-entry']"));
-  const memoryWeaveText = await page.locator("#screen-content .crt-game-scene").innerText();
+  await activate(
+    page.locator(
+      "#products .product[data-game-hotspot='archive-thread-entry']",
+    ),
+  );
+  const memoryWeaveText = await page
+    .locator("#screen-content .crt-game-scene")
+    .innerText();
   if (!/MEMORY WEAVE/i.test(memoryWeaveText))
     fail(spec.name + ": B4 / ARCHIVE LINK did not enter Memory Weave.");
-  await activate(page.locator("#products .product[data-game-hotspot='return-from-memory-weave']"));
-  const forecourtTextAfterWeave = await page.locator("#screen-content .crt-game-scene").innerText();
+  await activate(
+    page.locator(
+      "#products .product[data-game-hotspot='return-from-memory-weave']",
+    ),
+  );
+  const forecourtTextAfterWeave = await page
+    .locator("#screen-content .crt-game-scene")
+    .innerText();
   if (!/CABINET FORECOURT/i.test(forecourtTextAfterWeave))
-    fail(spec.name + ": the Memory Weave return pictogram did not restore Cabinet Forecourt.");
+    fail(
+      spec.name +
+        ": the Memory Weave return pictogram did not restore Cabinet Forecourt.",
+    );
   forecourtActionCoverage.push("B3–B4 / pictogram links / return routing");
 
   // Physical COIN must update the existing A4 marquee without replacing the active CRT.
   await page.evaluate(() => {
-    if (window.JIHANKI_ANOMALIES)
-      window.JIHANKI_ANOMALIES.maybe = () => false;
+    if (window.JIHANKI_ANOMALIES) window.JIHANKI_ANOMALIES.maybe = () => false;
   });
   await activate(page.locator("#coin-button"));
   await page.waitForFunction(
@@ -986,12 +1070,25 @@ async function runViewport(browser, spec) {
     { timeout: 10000 },
   );
   const coinFeedbackState = await page.evaluate(() => ({
-    sceneVisible: Boolean(document.querySelector("#screen-content .crt-game-scene")),
-    readerVisible: Boolean(document.querySelector("#screen-content .crt-game-reader")),
-    notice: document.querySelector("#screen-content .crt-game-notice-copy")?.textContent || "",
-    fallbackInserted: Boolean(document.querySelector("#screen-content [data-back-to-trace]")),
-    title: document.querySelector("#screen-content .crt-game-heading h1")?.textContent || "",
-    activeSlot: document.querySelector("#products .product[data-game-hotspot='photo-two']") !== null,
+    sceneVisible: Boolean(
+      document.querySelector("#screen-content .crt-game-scene"),
+    ),
+    readerVisible: Boolean(
+      document.querySelector("#screen-content .crt-game-reader"),
+    ),
+    notice:
+      document.querySelector("#screen-content .crt-game-notice-copy")
+        ?.textContent || "",
+    fallbackInserted: Boolean(
+      document.querySelector("#screen-content [data-back-to-trace]"),
+    ),
+    title:
+      document.querySelector("#screen-content .crt-game-heading h1")
+        ?.textContent || "",
+    activeSlot:
+      document.querySelector(
+        "#products .product[data-game-hotspot='photo-two']",
+      ) !== null,
   }));
   if (
     !coinFeedbackState.sceneVisible ||
@@ -1001,7 +1098,11 @@ async function runViewport(browser, spec) {
     !/CABINET FORECOURT/i.test(coinFeedbackState.title) ||
     !coinFeedbackState.activeSlot
   )
-    fail(spec.name + ": pressing COIN must preserve the active trace and report through A4. " + JSON.stringify(coinFeedbackState));
+    fail(
+      spec.name +
+        ": pressing COIN must preserve the active trace and report through A4. " +
+        JSON.stringify(coinFeedbackState),
+    );
   forecourtActionCoverage.push("COIN / A4 feedback / preserve live scene");
 
   await page.screenshot({
@@ -1018,7 +1119,12 @@ async function runViewport(browser, spec) {
         const element = document.querySelector(selector);
         const rect = element?.getBoundingClientRect();
         return rect
-          ? { left: rect.left, top: rect.top, width: rect.width, height: rect.height }
+          ? {
+              left: rect.left,
+              top: rect.top,
+              width: rect.width,
+              height: rect.height,
+            }
           : null;
       };
       if (!screenRect) return null;
@@ -1031,24 +1137,34 @@ async function runViewport(browser, spec) {
       const statusBand = read("#screen-content .crt-game-status");
       const notice = read("#screen-content .crt-game-notice");
       const contains = (outer, inner) =>
-        Boolean(outer && inner &&
+        Boolean(
+          outer &&
+          inner &&
           inner.left >= outer.left - 1 &&
           inner.top >= outer.top - 1 &&
           inner.left + inner.width <= outer.left + outer.width + 1 &&
-          inner.top + inner.height <= outer.top + outer.height + 1);
+          inner.top + inner.height <= outer.top + outer.height + 1,
+        );
       const mainInsideReader = contains(readerRect, main);
       const statusInsideReader = contains(readerRect, statusBand);
       const tickerInsideA4 = contains(statusBand, notice);
       const readerKeepsA4OutsideScroll = Boolean(
-        main && statusBand &&
-        main.top + main.height <= statusBand.top + 1
+        main && statusBand && main.top + main.height <= statusBand.top + 1,
       );
       const credit = read("#screen .credit-display");
-      const headerText = read("#screen-content .crt-game-header > span:first-child");
+      const headerText = read(
+        "#screen-content .crt-game-header > span:first-child",
+      );
       const headerStatus = read("#screen-content .crt-game-system-status");
       const intersects = (a, b) =>
-        Boolean(a && b && a.left < b.left + b.width && a.left + a.width > b.left &&
-          a.top < b.top + b.height && a.top + a.height > b.top);
+        Boolean(
+          a &&
+          b &&
+          a.left < b.left + b.width &&
+          a.left + a.width > b.left &&
+          a.top < b.top + b.height &&
+          a.top + a.height > b.top,
+        );
       return {
         screen: {
           left: screenRect.left,
@@ -1076,11 +1192,12 @@ async function runViewport(browser, spec) {
   if (
     zones.length !== 2 ||
     zones.some(({ rect }) => !rect || rect.width <= 0 || rect.height <= 0) ||
-    zones.some(({ rect }) =>
-      rect.left < initialInteractionZones.screen.left ||
-      rect.top < initialInteractionZones.screen.top ||
-      rect.left + rect.width > initialInteractionZones.screen.right ||
-      rect.top + rect.height > initialInteractionZones.screen.bottom
+    zones.some(
+      ({ rect }) =>
+        rect.left < initialInteractionZones.screen.left ||
+        rect.top < initialInteractionZones.screen.top ||
+        rect.left + rect.width > initialInteractionZones.screen.right ||
+        rect.top + rect.height > initialInteractionZones.screen.bottom,
     ) ||
     zones[0].rect.top + zones[0].rect.height > zones[1].rect.top + 2 ||
     !initialInteractionZones.mainInsideReader ||
@@ -1101,7 +1218,8 @@ async function runViewport(browser, spec) {
           mainInsideReader: initialInteractionZones.mainInsideReader,
           statusInsideReader: initialInteractionZones.statusInsideReader,
           tickerInsideA4: initialInteractionZones.tickerInsideA4,
-          readerKeepsA4OutsideScroll: initialInteractionZones.readerKeepsA4OutsideScroll,
+          readerKeepsA4OutsideScroll:
+            initialInteractionZones.readerKeepsA4OutsideScroll,
         }),
     );
   if (
@@ -1109,7 +1227,9 @@ async function runViewport(browser, spec) {
     initialInteractionZones.creditOverlapsHeaderText ||
     initialInteractionZones.creditOverlapsHeaderStatus
   )
-    fail(spec.name + ": the A1 machine credit display overlaps its system label.");
+    fail(
+      spec.name + ": the A1 machine credit display overlaps its system label.",
+    );
 
   await activate(page.locator("#game-action-1"));
   await page.waitForFunction(
@@ -1127,16 +1247,23 @@ async function runViewport(browser, spec) {
     !updatedInteractionZones ||
     initialInteractionZones.actual.some((zone, index) => {
       const next = updatedInteractionZones.actual[index]?.rect;
-      return !next ||
+      return (
+        !next ||
         Math.abs(zone.rect.top - next.top) > 1 ||
         Math.abs(zone.rect.height - next.height) > 1 ||
         Math.abs(zone.rect.left - next.left) > 1 ||
-        Math.abs(zone.rect.width - next.width) > 1;
+        Math.abs(zone.rect.width - next.width) > 1
+      );
     })
   )
-    fail(spec.name + ": executing INSPECT moved one or more fixed CRT interaction zones.");
+    fail(
+      spec.name +
+        ": executing INSPECT moved one or more fixed CRT interaction zones.",
+    );
 
-  await activate(page.locator('#products .product[data-game-hotspot="photo-two"]'));
+  await activate(
+    page.locator('#products .product[data-game-hotspot="photo-two"]'),
+  );
   await page
     .locator("#artifact.open")
     .waitFor({ state: "visible", timeout: 10000 });
@@ -1198,8 +1325,14 @@ async function runViewport(browser, spec) {
       }),
     );
   const expectedMemoryActionNames = [
-    "INSPECT", "FOLLOW", "LISTEN", "COMPARE",
-    "LOCATE", "PRESERVE", "CONTEXT", "RETURN",
+    "INSPECT",
+    "FOLLOW",
+    "LISTEN",
+    "COMPARE",
+    "LOCATE",
+    "PRESERVE",
+    "CONTEXT",
+    "RETURN",
   ];
   if (
     memoryWeaveActionNames.length !== expectedMemoryActionNames.length ||
@@ -1208,7 +1341,10 @@ async function runViewport(browser, spec) {
     ) ||
     memoryWeaveActionDescriptions.some((description) => !description)
   )
-    fail(spec.name + ": Memory Weave must keep the shared eight visible verb names and accessible descriptions.");
+    fail(
+      spec.name +
+        ": Memory Weave must keep the shared eight visible verb names and accessible descriptions.",
+    );
 
   const openMemoryWeaveSource = async (buttonNumber, recordId) => {
     await activate(page.locator("#game-action-" + buttonNumber));
@@ -1225,10 +1361,21 @@ async function runViewport(browser, spec) {
         window.JIHANKI_ARCHIVE?.find((record) => record.id === id)?.title || "",
       recordId,
     );
-    const displayedTitle = await page.locator("#artifact .artifact-title").innerText();
+    const displayedTitle = await page
+      .locator("#artifact .artifact-title")
+      .innerText();
     if (!expectedTitle || displayedTitle !== expectedTitle)
-      fail(spec.name + ": Memory Weave verb " + buttonNumber + " did not open canonical source " + recordId + ".");
-    const backToTrace = page.locator('#artifact [data-game-trace-action="back"]');
+      fail(
+        spec.name +
+          ": Memory Weave verb " +
+          buttonNumber +
+          " did not open canonical source " +
+          recordId +
+          ".",
+      );
+    const backToTrace = page.locator(
+      '#artifact [data-game-trace-action="back"]',
+    );
     await backToTrace.waitFor({ state: "visible", timeout: 10000 });
     await activate(backToTrace);
     await page.locator("#screen-content .crt-game-memory-weave").waitFor({
@@ -1244,27 +1391,45 @@ async function runViewport(browser, spec) {
     followDisabled: document.getElementById("game-action-2")?.disabled,
     compareDisabled: document.getElementById("game-action-4")?.disabled,
   }));
-  if (!initialEvidenceControls.followDisabled || !initialEvidenceControls.compareDisabled)
-    fail(spec.name + ": Memory Weave exposed FOLLOW/COMPARE before a source was inspected.");
+  if (
+    !initialEvidenceControls.followDisabled ||
+    !initialEvidenceControls.compareDisabled
+  )
+    fail(
+      spec.name +
+        ": Memory Weave exposed FOLLOW/COMPARE before a source was inspected.",
+    );
 
   // Documentary relationship: INSPECT then FOLLOW opens both photographic endpoints.
   await openMemoryWeaveSource(1, "photo-251");
   if (await page.locator("#game-action-4").isEnabled())
-    fail(spec.name + ": COMPARE became available after only one documentary endpoint.");
+    fail(
+      spec.name +
+        ": COMPARE became available after only one documentary endpoint.",
+    );
   if (!(await page.locator("#game-action-2").isEnabled()))
-    fail(spec.name + ": FOLLOW did not unlock the next endpoint after INSPECT.");
+    fail(
+      spec.name + ": FOLLOW did not unlock the next endpoint after INSPECT.",
+    );
   await openMemoryWeaveSource(2, "photo-206");
   if (!(await page.locator("#game-action-4").isEnabled()))
-    fail(spec.name + ": COMPARE did not unlock after both documentary endpoints were read.");
+    fail(
+      spec.name +
+        ": COMPARE did not unlock after both documentary endpoints were read.",
+    );
   const scrollBeforeThreadConnect = await page.evaluate(() => {
     const main = document.querySelector("#screen-content .crt-game-main");
-    const mainMax = Math.max(0, (main?.scrollHeight || 0) - (main?.clientHeight || 0));
+    const mainMax = Math.max(
+      0,
+      (main?.scrollHeight || 0) - (main?.clientHeight || 0),
+    );
     if (main) main.scrollTop = Math.min(64, mainMax);
     return { mainTop: main?.scrollTop ?? 0, mainMax };
   });
   await activate(page.locator("#game-action-4"));
-  const scrollAfterThreadConnect = await page.evaluate(() =>
-    document.querySelector("#screen-content .crt-game-main")?.scrollTop ?? 0,
+  const scrollAfterThreadConnect = await page.evaluate(
+    () =>
+      document.querySelector("#screen-content .crt-game-main")?.scrollTop ?? 0,
   );
   if (
     scrollBeforeThreadConnect.mainMax > 12 &&
@@ -1284,20 +1449,33 @@ async function runViewport(browser, spec) {
     !documentaryConnectionRows[0].connected ||
     documentaryConnectionRows[1].connected
   )
-    fail(spec.name + ": COMPARE did not confirm only the ready documentary relationship.");
-  memoryWeaveActionCoverage.push("DOCUMENTARY / INSPECT, FOLLOW and gated COMPARE");
+    fail(
+      spec.name +
+        ": COMPARE did not confirm only the ready documentary relationship.",
+    );
+  memoryWeaveActionCoverage.push(
+    "DOCUMENTARY / INSPECT, FOLLOW and gated COMPARE",
+  );
 
   // Interpretive relationship: INSPECT starts the next connection; FOLLOW traverses its remaining endpoints.
   await openMemoryWeaveSource(1, "daily-2026-07-25");
   await openMemoryWeaveSource(2, "sound-12");
   await openMemoryWeaveSource(2, "tunnel");
   if (!(await page.locator("#game-action-4").isEnabled()))
-    fail(spec.name + ": COMPARE did not unlock after all three interpretive endpoints were read.");
+    fail(
+      spec.name +
+        ": COMPARE did not unlock after all three interpretive endpoints were read.",
+    );
   await activate(page.locator("#game-action-4"));
 
-  const repeatedCompareDisabled = await page.locator("#game-action-4").isDisabled();
+  const repeatedCompareDisabled = await page
+    .locator("#game-action-4")
+    .isDisabled();
   if (!repeatedCompareDisabled)
-    fail(spec.name + ": COMPARE remained active after all archive connections were recorded.");
+    fail(
+      spec.name +
+        ": COMPARE remained active after all archive connections were recorded.",
+    );
 
   const memoryWeaveState = await page.evaluate(() => {
     const screenText =
@@ -1328,7 +1506,10 @@ async function runViewport(browser, spec) {
     };
   });
   if (/\d+\s*\/\s*\d+|SOURCES READ/i.test(memoryWeaveState.screenText))
-    fail(spec.name + ": Memory Weave must show relationship states without a small aggregate source count.");
+    fail(
+      spec.name +
+        ": Memory Weave must show relationship states without a small aggregate source count.",
+    );
   if (
     memoryWeaveState.rows.length !== 2 ||
     memoryWeaveState.rows.some((row) => !row.connected)
@@ -1397,7 +1578,10 @@ async function runViewport(browser, spec) {
     // Preserve a non-zero position while temporarily entering Personal Tools.
     const scrollBeforePersonalTools = await page.evaluate(() => {
       const main = document.querySelector("#screen-content .crt-game-main");
-      const mainMax = Math.max(0, (main?.scrollHeight || 0) - (main?.clientHeight || 0));
+      const mainMax = Math.max(
+        0,
+        (main?.scrollHeight || 0) - (main?.clientHeight || 0),
+      );
       if (main) main.scrollTop = Math.min(72, mainMax);
       return { mainTop: main?.scrollTop ?? 0, mainMax };
     });
@@ -1411,7 +1595,9 @@ async function runViewport(browser, spec) {
       null,
       { timeout: 10000 },
     );
-    await activate(page.locator('#screen-content [data-game-panel="notebook"]'));
+    await activate(
+      page.locator('#screen-content [data-game-panel="notebook"]'),
+    );
     await page.waitForFunction(
       () =>
         /FIELD NOTEBOOK/i.test(
@@ -1424,15 +1610,19 @@ async function runViewport(browser, spec) {
       const panel = document.querySelector("#screen-content .crt-game-panel");
       const back = panel?.querySelector(".crt-game-back");
       const lastEntry = panel?.querySelector(".crt-game-list li:last-child");
-      const composerSummary = panel?.querySelector(".crt-game-composer > summary");
+      const composerSummary = panel?.querySelector(
+        ".crt-game-composer > summary",
+      );
       const backRect = back?.getBoundingClientRect();
       const entryRect = lastEntry?.getBoundingClientRect();
       return {
         backPosition: back ? getComputedStyle(back).position : "",
         backTop: backRect?.top ?? -1,
         entryBottom: entryRect?.bottom ?? -1,
-        composerSummaryHeight: composerSummary?.getBoundingClientRect().height ?? 0,
-        composerSummaryWidth: composerSummary?.getBoundingClientRect().width ?? 0,
+        composerSummaryHeight:
+          composerSummary?.getBoundingClientRect().height ?? 0,
+        composerSummaryWidth:
+          composerSummary?.getBoundingClientRect().width ?? 0,
       };
     });
     if (
@@ -1441,12 +1631,18 @@ async function runViewport(browser, spec) {
         personalPanelAudit.backTop >= 0 &&
         personalPanelAudit.backTop < personalPanelAudit.entryBottom - 1)
     )
-      fail(spec.name + ": the Personal Tools return control overlaps the Notebook entries.");
+      fail(
+        spec.name +
+          ": the Personal Tools return control overlaps the Notebook entries.",
+      );
     if (
       personalPanelAudit.composerSummaryHeight < 44 ||
       personalPanelAudit.composerSummaryWidth < 24
     )
-      fail(spec.name + ": the Field Impression disclosure is below the 44px mobile touch target.");
+      fail(
+        spec.name +
+          ": the Field Impression disclosure is below the 44px mobile touch target.",
+      );
     const notebookText = await page.locator("#screen-content").innerText();
     const notebookRows = page.locator(
       "#screen-content .crt-game-panel .crt-game-list > li",
@@ -1732,14 +1928,19 @@ async function runViewport(browser, spec) {
       state: "visible",
       timeout: 10000,
     });
-    const scrollAfterPersonalTools = await page.evaluate(() =>
-      document.querySelector("#screen-content .crt-game-main")?.scrollTop ?? 0,
+    const scrollAfterPersonalTools = await page.evaluate(
+      () =>
+        document.querySelector("#screen-content .crt-game-main")?.scrollTop ??
+        0,
     );
     if (
       scrollBeforePersonalTools.mainMax > 12 &&
       Math.abs(scrollAfterPersonalTools - scrollBeforePersonalTools.mainTop) > 2
     )
-      fail(spec.name + ": returning from Personal Tools lost the previous THREADS reading position.");
+      fail(
+        spec.name +
+          ": returning from Personal Tools lost the previous THREADS reading position.",
+      );
     memoryWeaveActionCoverage.push(
       "FIELD NOTEBOOK / " + label + " / machine dialog / provenance caveats",
     );
@@ -1853,7 +2054,9 @@ async function runViewport(browser, spec) {
 
   // Return from Memory Weave to Forecourt before checking Forecourt actions.
   await activate(page.locator("#game-action-8"));
-  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
+  await page
+    .locator("#screen-content .crt-game-scene")
+    .waitFor({ state: "visible", timeout: 10000 });
   await activate(page.locator("#game-action-3"));
   await page.waitForFunction(
     () =>
@@ -1868,8 +2071,12 @@ async function runViewport(browser, spec) {
 
   // LOCATE opens the existing geographic Memory Map through the machine-owned dialog.
   await activate(page.locator("#game-action-5"));
-  await page.locator("#artifact.open").waitFor({ state: "visible", timeout: 10000 });
-  await page.locator("#artifact-content .map-canvas").waitFor({ state: "visible", timeout: 10000 });
+  await page
+    .locator("#artifact.open")
+    .waitFor({ state: "visible", timeout: 10000 });
+  await page
+    .locator("#artifact-content .map-canvas")
+    .waitFor({ state: "visible", timeout: 10000 });
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-game-locate-map.png"),
     fullPage: true,
@@ -1893,7 +2100,9 @@ async function runViewport(browser, spec) {
   );
   if (museumBeforePreserve || !museumAfterPreserve)
     fail(spec.name + ": PRESERVE did not add photo-02 to the visitor Museum.");
-  forecourtActionCoverage.push("PRESERVE / save canonical source to personal Museum");
+  forecourtActionCoverage.push(
+    "PRESERVE / save canonical source to personal Museum",
+  );
 
   await activate(page.locator("#game-action-7"));
   await activate(page.locator('#screen-content [data-game-panel="status"]'));
@@ -1906,9 +2115,13 @@ async function runViewport(browser, spec) {
     { timeout: 10000 },
   );
   await activate(page.locator("#screen-content [data-game-return]"));
-  await page.locator("#screen-content .crt-game-context").waitFor({ state: "visible", timeout: 10000 });
+  await page
+    .locator("#screen-content .crt-game-context")
+    .waitFor({ state: "visible", timeout: 10000 });
   await activate(page.locator("#game-action-8"));
-  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
+  await page
+    .locator("#screen-content .crt-game-scene")
+    .waitFor({ state: "visible", timeout: 10000 });
   forecourtActionCoverage.push("STATUS / open and return through Context");
 
   await activate(page.locator("#game-action-7"));
@@ -1922,9 +2135,13 @@ async function runViewport(browser, spec) {
     { timeout: 10000 },
   );
   await activate(page.locator("#screen-content [data-game-notebook-return]"));
-  await page.locator("#screen-content .crt-game-context").waitFor({ state: "visible", timeout: 10000 });
+  await page
+    .locator("#screen-content .crt-game-context")
+    .waitFor({ state: "visible", timeout: 10000 });
   await activate(page.locator("#game-action-8"));
-  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
+  await page
+    .locator("#screen-content .crt-game-scene")
+    .waitFor({ state: "visible", timeout: 10000 });
   forecourtActionCoverage.push("NOTEBOOK / open and return through Context");
 
   // MEMORY / PICK UP remains machine-owned; Pocket is reached through CONTEXT.
@@ -2028,9 +2245,15 @@ async function runViewport(browser, spec) {
     returnChannel.path !== new URL(cabinetUrl).pathname ||
     returnChannel.currentView !== "game"
   )
-    fail(spec.name + ": Return Channel did not remain in the original cabinet CRT.");
+    fail(
+      spec.name +
+        ": Return Channel did not remain in the original cabinet CRT.",
+    );
   if (!/^FOLLOW$/i.test(returnChannel.actionTwoName))
-    fail(spec.name + ": Return Channel changed the permanent FOLLOW control label.");
+    fail(
+      spec.name +
+        ": Return Channel changed the permanent FOLLOW control label.",
+    );
 
   const returnChannelActionCoverage = [
     "INSPECT / inspect relay plate",
@@ -2040,32 +2263,53 @@ async function runViewport(browser, spec) {
   await activate(page.locator("#game-action-3"));
   await page.waitForFunction(
     () =>
-      /MARKS INSPECTED/i.test(document.getElementById("screen-content")?.innerText || "") &&
-      /3 PULSES \/ PAUSE/i.test(document.getElementById("screen-content")?.innerText || ""),
+      /MARKS INSPECTED/i.test(
+        document.getElementById("screen-content")?.innerText || "",
+      ) &&
+      /3 PULSES \/ PAUSE/i.test(
+        document.getElementById("screen-content")?.innerText || "",
+      ),
     null,
     { timeout: 10000 },
   );
 
   // Scene-specific puzzle operations are contextual tools, not new meanings for the round bank.
   await activate(page.locator("#game-action-7"));
-  await page.locator("#screen-content .crt-game-context").waitFor({ state: "visible", timeout: 10000 });
+  await page
+    .locator("#screen-content .crt-game-context")
+    .waitFor({ state: "visible", timeout: 10000 });
   const clickContextHotspot = async (id) => {
-    const control = page.locator('#screen-content [data-game-hotspot="' + id + '"]');
+    const control = page.locator(
+      '#screen-content [data-game-hotspot="' + id + '"]',
+    );
     await control.waitFor({ state: "visible", timeout: 10000 });
     await activate(control);
   };
-  const slipTool = page.locator('#screen-content [data-game-hotspot="slip-slot"]');
+  const slipTool = page.locator(
+    '#screen-content [data-game-hotspot="slip-slot"]',
+  );
   await slipTool.waitFor({ state: "visible", timeout: 10000 });
   if (await slipTool.isEnabled()) {
     await activate(slipTool);
   } else {
     const slipState = await slipTool.innerText();
     if (!/already seated/i.test(slipState))
-      fail(spec.name + ": the Carbon Slip tool was disabled before the slip was seated: " + slipState);
+      fail(
+        spec.name +
+          ": the Carbon Slip tool was disabled before the slip was seated: " +
+          slipState,
+      );
   }
 
-  const ensureContextFlag = async (target, statePattern, desiredState, label) => {
-    const control = page.locator('#screen-content [data-game-hotspot="' + target + '"]');
+  const ensureContextFlag = async (
+    target,
+    statePattern,
+    desiredState,
+    label,
+  ) => {
+    const control = page.locator(
+      '#screen-content [data-game-hotspot="' + target + '"]',
+    );
     await control.waitFor({ state: "visible", timeout: 10000 });
     let current = await control.innerText();
     if (!statePattern.test(current)) {
@@ -2074,7 +2318,13 @@ async function runViewport(browser, spec) {
       current = await control.innerText();
     }
     if (!desiredState.test(current))
-      fail(spec.name + ": " + label + " did not reach its required Context state: " + current);
+      fail(
+        spec.name +
+          ": " +
+          label +
+          " did not reach its required Context state: " +
+          current,
+      );
   };
   await ensureContextFlag(
     "cooling-switch",
@@ -2088,18 +2338,28 @@ async function runViewport(browser, spec) {
     /CURRENT CYCLE \/ STEADY/i,
     "Pipe Cycle / initial STEADY hypothesis",
   );
-  returnChannelActionCoverage.push("CONTEXT / seat slip, ensure relay vibrating, ensure THREE / REST");
+  returnChannelActionCoverage.push(
+    "CONTEXT / seat slip, ensure relay vibrating, ensure THREE / REST",
+  );
 
   await activate(page.locator("#game-action-8"));
-  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
+  await page
+    .locator("#screen-content .crt-game-scene")
+    .waitFor({ state: "visible", timeout: 10000 });
 
   // Test the initial STEADY hypothesis: it must be wrong, not incomplete.
   await activate(page.locator("#game-action-4"));
   const wrongCycleText = await page.locator("#screen-content").innerText();
   if (!/blurred band/i.test(wrongCycleText))
-    fail(spec.name + ": STEADY comparison did not explain the blurred, misaligned result.");
+    fail(
+      spec.name +
+        ": STEADY comparison did not explain the blurred, misaligned result.",
+    );
   if (/THREE MARKS \/ RECORDED/i.test(wrongCycleText))
-    fail(spec.name + ": the incorrect STEADY cycle incorrectly completed Three Marks.");
+    fail(
+      spec.name +
+        ": the incorrect STEADY cycle incorrectly completed Three Marks.",
+    );
   returnChannelActionCoverage.push("COMPARE / reject STEADY");
 
   // CYCLE is a scene tool in CONTEXT; it is not the permanent meaning of control 06.
@@ -2112,13 +2372,17 @@ async function runViewport(browser, spec) {
   );
   await page.waitForFunction(
     () =>
-      /CURRENT CYCLE \/ THREE \/ REST/i.test(document.getElementById("screen-content")?.innerText || ""),
+      /CURRENT CYCLE \/ THREE \/ REST/i.test(
+        document.getElementById("screen-content")?.innerText || "",
+      ),
     null,
     { timeout: 10000 },
   );
   returnChannelActionCoverage.push("CONTEXT / select THREE / REST");
   await activate(page.locator("#game-action-8"));
-  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
+  await page
+    .locator("#screen-content .crt-game-scene")
+    .waitFor({ state: "visible", timeout: 10000 });
   await activate(page.locator("#game-action-4"));
   await page.waitForFunction(
     () => {
@@ -2137,29 +2401,46 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 10000 },
   );
-  const completedMechanismText = await page.locator("#screen-content").innerText();
+  const completedMechanismText = await page
+    .locator("#screen-content")
+    .innerText();
   if (!/MACHINE RESPONSE RECORDED|THREE MARKS/i.test(completedMechanismText))
-    fail(spec.name + ": the successful comparison did not report an accepted machine action.");
+    fail(
+      spec.name +
+        ": the successful comparison did not report an accepted machine action.",
+    );
 
   // POCKET is a Context destination; preserve the existing reward and source slip.
   await activate(page.locator("#game-action-7"));
   await activate(page.locator('#screen-content [data-game-panel="pocket"]'));
   await page.waitForFunction(
     () =>
-      /RETURN-CHANNEL RUBBING/i.test(document.getElementById("screen-content")?.innerText || ""),
+      /RETURN-CHANNEL RUBBING/i.test(
+        document.getElementById("screen-content")?.innerText || "",
+      ),
     null,
     { timeout: 10000 },
   );
   returnChannelActionCoverage.push("CONTEXT / inspect Pocket reward");
   const immediatePocketText = await page.locator("#screen-content").innerText();
-  if (!/CARBON SLIP/i.test(immediatePocketText) || !/RETURN-CHANNEL RUBBING/i.test(immediatePocketText))
-    fail(spec.name + ": Pocket did not preserve the source Carbon Slip and fictional rubbing.");
+  if (
+    !/CARBON SLIP/i.test(immediatePocketText) ||
+    !/RETURN-CHANNEL RUBBING/i.test(immediatePocketText)
+  )
+    fail(
+      spec.name +
+        ": Pocket did not preserve the source Carbon Slip and fictional rubbing.",
+    );
   await activate(page.locator("#game-action-8"));
-  await page.locator("#screen-content .crt-game-context").waitFor({ state: "visible", timeout: 10000 });
+  await page
+    .locator("#screen-content .crt-game-context")
+    .waitFor({ state: "visible", timeout: 10000 });
   await activate(page.locator("#game-action-8"));
   await page.waitForFunction(
     () =>
-      /RETURN CHANNEL/i.test(document.getElementById("screen-content")?.innerText || ""),
+      /RETURN CHANNEL/i.test(
+        document.getElementById("screen-content")?.innerText || "",
+      ),
     null,
     { timeout: 10000 },
   );
@@ -2186,10 +2467,16 @@ async function runViewport(browser, spec) {
     { timeout: 10000 },
   );
   await activate(page.locator("#screen-content [data-game-notebook-return]"));
-  await page.locator("#screen-content .crt-game-context").waitFor({ state: "visible", timeout: 10000 });
+  await page
+    .locator("#screen-content .crt-game-context")
+    .waitFor({ state: "visible", timeout: 10000 });
   await activate(page.locator("#game-action-8"));
-  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
-  returnChannelActionCoverage.push("NOTEBOOK / open and return through Context");
+  await page
+    .locator("#screen-content .crt-game-scene")
+    .waitFor({ state: "visible", timeout: 10000 });
+  returnChannelActionCoverage.push(
+    "NOTEBOOK / open and return through Context",
+  );
 
   // HOME must preserve the game save. Reload and re-enter through the same PHOTO record.
   await activate(page.locator("#home-button"));
@@ -2251,7 +2538,9 @@ async function runViewport(browser, spec) {
     await activate(page.locator("#game-action-2"));
     await page.waitForFunction(
       () =>
-        /RETURN CHANNEL/i.test(document.getElementById("screen-content")?.innerText || ""),
+        /RETURN CHANNEL/i.test(
+          document.getElementById("screen-content")?.innerText || "",
+        ),
       null,
       { timeout: 10000 },
     );
@@ -2297,9 +2586,13 @@ async function runViewport(browser, spec) {
     animations: "disabled",
   });
   await activate(page.locator("#game-action-8"));
-  await page.locator("#screen-content .crt-game-context").waitFor({ state: "visible", timeout: 10000 });
+  await page
+    .locator("#screen-content .crt-game-context")
+    .waitFor({ state: "visible", timeout: 10000 });
   await activate(page.locator("#game-action-8"));
-  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
+  await page
+    .locator("#screen-content .crt-game-scene")
+    .waitFor({ state: "visible", timeout: 10000 });
   await activate(page.locator("#home-button"));
   await page.waitForFunction(
     () => window.JIHANKI_MACHINE?.getState?.().activeCategory === null,

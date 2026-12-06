@@ -1,7 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { resolveCabinetTraceActions, resolveCabinetTraceLabel, resolveCabinetTraceSymbol } from "../js/game/action-map.mjs";
+import {
+  resolveCabinetTraceActions,
+  resolveCabinetTraceLabel,
+  resolveCabinetTraceSymbol,
+} from "../js/game/action-map.mjs";
 import vm from "node:vm";
 
 const world = JSON.parse(
@@ -21,7 +25,9 @@ function sceneDisplay(id) {
 
 test("Cabinet Forecourt trace actions fill B1–B6 in the authored priority order", () => {
   assert.deepEqual(
-    resolveCabinetTraceActions(sceneDisplay("cabinet-forecourt")).map((spot) => spot.id),
+    resolveCabinetTraceActions(sceneDisplay("cabinet-forecourt")).map(
+      (spot) => spot.id,
+    ),
     [
       "photo-two",
       "forecourt-hum",
@@ -35,7 +41,9 @@ test("Cabinet Forecourt trace actions fill B1–B6 in the authored priority orde
 
 test("Return Channel trace actions fill B1–B7 in the authored priority order", () => {
   assert.deepEqual(
-    resolveCabinetTraceActions(sceneDisplay("machine-interior")).map((spot) => spot.id),
+    resolveCabinetTraceActions(sceneDisplay("machine-interior")).map(
+      (spot) => spot.id,
+    ),
     [
       "slip-slot",
       "relay-plate",
@@ -50,7 +58,9 @@ test("Return Channel trace actions fill B1–B7 in the authored priority order",
 
 test("Memory Weave trace actions fill all eight physical slots in the authored priority order", () => {
   assert.deepEqual(
-    resolveCabinetTraceActions(sceneDisplay("memory-weave")).map((spot) => spot.id),
+    resolveCabinetTraceActions(sceneDisplay("memory-weave")).map(
+      (spot) => spot.id,
+    ),
     [
       "thread-photo-portal",
       "thread-photo-interior",
@@ -68,7 +78,10 @@ test("trace action ordering does not mutate the scene definition", () => {
   const value = scene("memory-weave");
   const before = value.spots.map((spot) => spot.id);
   resolveCabinetTraceActions({ ...value, sceneId: value.id });
-  assert.deepEqual(value.spots.map((spot) => spot.id), before);
+  assert.deepEqual(
+    value.spots.map((spot) => spot.id),
+    before,
+  );
 });
 
 test("unknown scenes still receive a stable spatial order and no more than eight slots", () => {
@@ -103,42 +116,68 @@ test("unknown scenes still receive a stable spatial order and no more than eight
 
 test("physical B1–B8 labels are compact uppercase names and preserve full world descriptions", () => {
   const labels = [
-    ["photo-two", "PHOTO-02"], ["forecourt-hum", "IDLE SIGNAL"],
-    ["service-seam", "RETURN SEAM"], ["archive-thread-entry", "ARCHIVE LINK"],
-    ["cabinet-face", "CABINET FACE"], ["pickup-tray", "PICKUP TRAY"],
-    ["slip-slot", "CARBON SLIP"], ["relay-plate", "RELAY PLATE"],
-    ["return-pipe", "RETURN PIPE"], ["cooling-switch", "COOL RELAY"],
-    ["pulse-cycle-selector", "PIPE CYCLE"], ["three-cut-marks", "THREE MARKS"],
-    ["channel-return", "RETURN"], ["thread-photo-portal", "PORTAL PHOTO"],
-    ["thread-photo-interior", "INNER PHOTO"], ["thread-diary", "FIELD DIARY"],
-    ["thread-bell", "BELL AUDIO"], ["thread-work", "TUNNEL WORK"],
-    ["connect-tunnel-views", "LINK VIEWS"], ["connect-field-work", "FIELD LINK"],
+    ["photo-two", "PHOTO-02"],
+    ["forecourt-hum", "IDLE SIGNAL"],
+    ["service-seam", "RETURN SEAM"],
+    ["archive-thread-entry", "ARCHIVE LINK"],
+    ["cabinet-face", "CABINET FACE"],
+    ["pickup-tray", "PICKUP TRAY"],
+    ["slip-slot", "CARBON SLIP"],
+    ["relay-plate", "RELAY PLATE"],
+    ["return-pipe", "RETURN PIPE"],
+    ["cooling-switch", "COOL RELAY"],
+    ["pulse-cycle-selector", "PIPE CYCLE"],
+    ["three-cut-marks", "THREE MARKS"],
+    ["channel-return", "RETURN"],
+    ["thread-photo-portal", "PORTAL PHOTO"],
+    ["thread-photo-interior", "INNER PHOTO"],
+    ["thread-diary", "FIELD DIARY"],
+    ["thread-bell", "BELL AUDIO"],
+    ["thread-work", "TUNNEL WORK"],
+    ["connect-tunnel-views", "LINK VIEWS"],
+    ["connect-field-work", "FIELD LINK"],
     ["return-from-memory-weave", "RETURN"],
   ];
   for (const [id, label] of labels) {
     assert.equal(resolveCabinetTraceLabel({ id }), label);
     assert.equal(label, label.toUpperCase());
-    assert.ok(label.length <= 12, id + " must fit the wider physical bay field");
+    assert.ok(
+      label.length <= 12,
+      id + " must fit the wider physical bay field",
+    );
   }
-  assert.equal(resolveCabinetTraceLabel({ id: "future-hotspot", shortLabel: "new clue" }), "NEW CLUE");
   assert.equal(
-    scene("cabinet-forecourt").spots.find((spot) => spot.id === "photo-two").label,
+    resolveCabinetTraceLabel({ id: "future-hotspot", shortLabel: "new clue" }),
+    "NEW CLUE",
+  );
+  assert.equal(
+    scene("cabinet-forecourt").spots.find((spot) => spot.id === "photo-two")
+      .label,
     "Open the documentary photograph",
     "the authored description remains unchanged for reading and accessible descriptions",
   );
   assert.equal(resolveCabinetTraceSymbol({ id: "service-seam" }), "↪");
   assert.equal(resolveCabinetTraceSymbol({ id: "archive-thread-entry" }), "⛓");
   assert.equal(resolveCabinetTraceSymbol({ id: "channel-return" }), "↩");
-  assert.equal(resolveCabinetTraceSymbol({ id: "return-from-memory-weave" }), "↩");
+  assert.equal(
+    resolveCabinetTraceSymbol({ id: "return-from-memory-weave" }),
+    "↩",
+  );
   assert.equal(resolveCabinetTraceSymbol({ id: "photo-two" }), "");
 });
 
 test("Return Seam and Archive Link both enter their declared scenes and return without losing visits", async () => {
   const values = new Map();
   const storage = {
-    getItem(key) { return values.has(key) ? values.get(key) : null; },
-    setItem(key, value) { values.set(key, String(value)); },
-    removeItem(key) { values.delete(key); },
+    getItem(key) {
+      return values.has(key) ? values.get(key) : null;
+    },
+    setItem(key, value) {
+      values.set(key, String(value));
+    },
+    removeItem(key) {
+      values.delete(key);
+    },
   };
   const context = vm.createContext({ console, localStorage: storage });
   context.window = context;
@@ -148,20 +187,34 @@ test("Return Seam and Archive Link both enter their declared scenes and return w
     "js/game-save.js",
     "js/game-engine.js",
   ]) {
-    const source = await readFile(new URL("../" + path, import.meta.url), "utf8");
+    const source = await readFile(
+      new URL("../" + path, import.meta.url),
+      "utf8",
+    );
     vm.runInContext(source, context, { filename: path });
   }
   const engine = context.JIHANKI_GAME_ENGINE.create({ world, storage });
 
   const seam = engine.performAction("service-seam");
-  assert.equal(seam.accepted, true, "B3 / RETURN SEAM must enter Return Channel");
+  assert.equal(
+    seam.accepted,
+    true,
+    "B3 / RETURN SEAM must enter Return Channel",
+  );
   assert.equal(engine.getSnapshot().machineDisplay.sceneId, "machine-interior");
   const seamReturn = engine.performAction("channel-return");
   assert.equal(seamReturn.accepted, true);
-  assert.equal(engine.getSnapshot().machineDisplay.sceneId, "cabinet-forecourt");
+  assert.equal(
+    engine.getSnapshot().machineDisplay.sceneId,
+    "cabinet-forecourt",
+  );
 
   const archiveLink = engine.performAction("archive-thread-entry");
-  assert.equal(archiveLink.accepted, true, "B4 / ARCHIVE LINK must enter Memory Weave");
+  assert.equal(
+    archiveLink.accepted,
+    true,
+    "B4 / ARCHIVE LINK must enter Memory Weave",
+  );
   assert.equal(engine.getSnapshot().machineDisplay.sceneId, "memory-weave");
   const archiveReturn = engine.performAction("return-from-memory-weave");
   assert.equal(archiveReturn.accepted, true);

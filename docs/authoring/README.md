@@ -13,15 +13,15 @@ This folder explains how to find, edit, validate and extend JIHANKI's canonical 
 
 ## Current source-of-truth map
 
-| Content | Canonical owner now | Editing rule |
-| --- | --- | --- |
-| Catalogue records and stable archive IDs | `data/archive.js` | Edit source metadata in place; do not duplicate a record in a game scene |
-| Long-form visitor documents | Individual files referenced by `data/documents/index.json` | Edit the body file; do not edit generated indexes by hand |
-| Dated diaries and event accounts | Individual files referenced by `data/events/index.json` | Preserve the date precision actually supported by the source |
-| Editorial provenance, claims and citations | `data/editorial/documents/<id>/editorial.json` | Maintenance/validation data; not visitor-facing copy and not secret |
-| Record relationships | `data/relationships/` | Keep one typed graph; relationships need an evidence basis and qualified wording |
-| Game world / current investigations | `data/game/world.json` and `data/game/schemas.json` | Existing implementation contract; do not add a parallel world database |
-| Machine behavior and presentation | Existing owning modules under `js/` and `js/game/` | Change only through a task brief and explicit owner/API boundary |
+| Content                                    | Canonical owner now                                        | Editing rule                                                                     |
+| ------------------------------------------ | ---------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Catalogue records and stable archive IDs   | `data/archive.js`                                          | Edit source metadata in place; do not duplicate a record in a game scene         |
+| Long-form visitor documents                | Individual files referenced by `data/documents/index.json` | Edit the body file; do not edit generated indexes by hand                        |
+| Dated diaries and event accounts           | Individual files referenced by `data/events/index.json`    | Preserve the date precision actually supported by the source                     |
+| Editorial provenance, claims and citations | `data/editorial/documents/<id>/editorial.json`             | Maintenance/validation data; not visitor-facing copy and not secret              |
+| Record relationships                       | `data/relationships/`                                      | Keep one typed graph; relationships need an evidence basis and qualified wording |
+| Game world / current investigations        | `data/game/world.json` and `data/game/schemas.json`        | Existing implementation contract; do not add a parallel world database           |
+| Machine behavior and presentation          | Existing owning modules under `js/` and `js/game/`         | Change only through a task brief and explicit owner/API boundary                 |
 
 M10's modular document system is complete. The archive catalogue is not yet migrated into per-entity files. Do not pretend the proposed modular catalogue already exists.
 
