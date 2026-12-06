@@ -299,3 +299,61 @@ export function resolveCabinetGameAction(actionId, context = {}) {
 
   return unavailable(actionId, "Unknown machine scene.");
 }
+
+
+const CABINET_SLOT_CATEGORY_ALIASES = Object.freeze({
+  "text-index": "notes",
+  image: "photo",
+  voicebank: "utau",
+});
+
+export function normalizeCabinetSlotCategory(category) {
+  const key = String(category || "").trim().toLowerCase();
+  return CABINET_SLOT_CATEGORY_ALIASES[key] || key;
+}
+
+export function resolveCabinetSlotEvidence(category, context = {}) {
+  const normalizedCategory = normalizeCabinetSlotCategory(category);
+  const archiveRecords = Array.isArray(context.archiveRecords)
+    ? context.archiveRecords
+    : [];
+  const worldRecordIds = Array.isArray(context.world?.archiveRecordIds)
+    ? context.world.archiveRecordIds.map(String)
+    : [];
+  const archiveById = new Map(
+    archiveRecords.map((record) => [String(record?.id || ""), record]),
+  );
+  const categoryRecords = archiveRecords.filter((record) => {
+    const recordCategory = normalizeCabinetSlotCategory(
+      record?.machineCategory || record?.category || record?.type,
+    );
+    return recordCategory === normalizedCategory;
+  });
+  const viewed = new Set(
+    (context.snapshot?.viewedArchiveRecordIds || []).map(String),
+  );
+  const sourceRecords = worldRecordIds
+    .map((id) => archiveById.get(id))
+    .filter((record) => {
+      if (!record) return false;
+      const recordCategory = normalizeCabinetSlotCategory(
+        record.machineCategory || record.category || record.type,
+      );
+      return recordCategory === normalizedCategory;
+    })
+    .map((record) => ({
+      id: String(record.id),
+      title: String(record.title || record.id),
+      read: viewed.has(String(record.id)),
+    }));
+  const readCount = sourceRecords.filter((record) => record.read).length;
+  return {
+    category: normalizedCategory,
+    label: String(context.label || normalizedCategory.toUpperCase()),
+    recordCount: categoryRecords.length,
+    sourceRecords,
+    sourceCount: sourceRecords.length,
+    readCount,
+    allRead: sourceRecords.length > 0 && readCount === sourceRecords.length,
+  };
+}

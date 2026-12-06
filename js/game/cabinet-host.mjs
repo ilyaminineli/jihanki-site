@@ -1,6 +1,11 @@
 /* Host adapter: JIHANKI remains the application and the cabinet remains the world.
    This module mounts only the game-world display in the original CRT. */
-import { CABINET_GAME_ACTIONS, resolveCabinetGameAction } from "./action-map.mjs";
+import {
+  CABINET_GAME_ACTIONS,
+  normalizeCabinetSlotCategory,
+  resolveCabinetGameAction,
+  resolveCabinetSlotEvidence,
+} from "./action-map.mjs";
 const screen = document.getElementById("screen-content");
 const artifact = document.getElementById("artifact");
 const artifactContent = document.getElementById("artifact-content");
@@ -26,6 +31,7 @@ let lastSnapshot = null;
 let panelHistory = [];
 let focusedHotspotId = null;
 let focusedRecordId = null;
+let currentArchiveSlotCategory = null;
 
 const GAME_ACTION_GLYPHS = Object.freeze({
   aperture:
@@ -63,11 +69,13 @@ const screenObserver = new MutationObserver(() => {
     gameViewDisplayed = Boolean(screen.querySelector(".crt-game"));
     if (!gameViewDisplayed) ensureArchiveReturnControls();
   }
+  syncCabinetSlotIndicators();
   syncGameActionButtons();
 });
 const artifactObserver = new MutationObserver(() => {
   if (!artifact?.classList.contains("open")) currentRecordId = null;
   else ensureArtifactTraceAction();
+  syncCabinetSlotIndicators();
   syncGameActionButtons();
 });
 
@@ -141,7 +149,12 @@ function syncGameActionButtons() {
       : null;
     const icon = button.querySelector("[data-game-action-label]");
     if (icon)
-      icon.innerHTML = action ? GAME_ACTION_GLYPHS[action.glyph] || "" : "";
+      icon.innerHTML = action
+        ? (GAME_ACTION_GLYPHS[action.glyph] || "") +
+          '<span class="game-action-verb">' +
+          escapeHTML(action.label) +
+          "</span>"
+        : "";
     const disabled =
       !visible ||
       !action ||
@@ -159,6 +172,173 @@ function syncGameActionButtons() {
       button.removeAttribute("title");
     }
   });
+}
+
+function cabinetSlotButtons() {
+  return Array.from(
+    document.querySelectorAll?.("#products .product[data-category]") || [],
+  );
+}
+
+function syncCabinetSlotIndicators() {
+  const products = document.getElementById("products");
+  const buttons = cabinetSlotButtons();
+  const visible = Boolean(gameMode && engine && !machineInMaintenance());
+  products?.setAttribute("data-game-active", String(visible));
+  const machineState = window.JIHANKI_MACHINE?.getState?.();
+  const activeCategory = normalizeCabinetSlotCategory(
+    machineState?.activeCategory || currentArchiveSlotCategory,
+  );
+  const data = visible ? snapshot() : null;
+
+  buttons.forEach((button) => {
+    const originalLabel =
+      button.dataset.originalAriaLabel ||
+      button.getAttribute("aria-label") ||
+      button.textContent.trim();
+    if (!button.dataset.originalAriaLabel)
+      button.dataset.originalAriaLabel = originalLabel;
+    const originalTitle = button.dataset.originalTitle || button.title || "";
+    if (button.dataset.originalTitle === undefined)
+      button.dataset.originalTitle = originalTitle;
+
+    let evidenceNode = button.querySelector(".product-game-evidence");
+    let progressNode = button.querySelector(".product-game-progress");
+    if (visible && !evidenceNode) {
+      evidenceNode = document.createElement("span");
+      evidenceNode.className = "product-game-evidence";
+      evidenceNode.setAttribute("aria-hidden", "true");
+      button.append(evidenceNode);
+    }
+    if (visible && !progressNode) {
+      progressNode = document.createElement("span");
+      progressNode.className = "product-game-progress";
+      progressNode.setAttribute("aria-hidden", "true");
+      button.append(progressNode);
+    }
+    if (!visible) {
+      button.classList.remove("is-game-source", "is-game-selected");
+      button.setAttribute("aria-label", originalLabel);
+      button.title = originalTitle;
+      return;
+    }
+
+    const category = normalizeCabinetSlotCategory(button.dataset.category);
+    const label =
+      button.querySelector(".product-label")?.textContent || category.toUpperCase();
+    const model = resolveCabinetSlotEvidence(category, {
+      archiveRecords: window.JIHANKI_ARCHIVE || [],
+      snapshot: data,
+      world,
+      label,
+    });
+    const hasSources = model.sourceCount > 0;
+    if (evidenceNode)
+      evidenceNode.textContent = hasSources
+        ? model.sourceCount + " TRACE " + (model.sourceCount === 1 ? "SOURCE" : "SOURCES")
+        : "ARCHIVE SLOT";
+    if (progressNode)
+      progressNode.textContent = hasSources
+        ? model.readCount + " / " + model.sourceCount + " READ"
+        : model.recordCount + " RECORDS";
+    button.classList.toggle("is-game-source", hasSources);
+    button.classList.toggle(
+      "is-game-selected",
+      Boolean(activeCategory && activeCategory === model.category),
+    );
+    button.setAttribute(
+      "aria-label",
+      originalLabel +
+        (hasSources
+          ? ". Game trace sources: " + model.readCount + " of " + model.sourceCount + " read."
+          : ". Archive contains " + model.recordCount + " records."),
+    );
+    button.title = hasSources
+      ? model.label + " / " + model.readCount + " OF " + model.sourceCount + " TRACE SOURCES READ"
+      : model.label + " / " + model.recordCount + " ARCHIVE RECORDS";
+  });
+}
+
+function updateArchiveSlotEvidence() {
+  if (!gameMode || !currentArchiveSlotCategory || gameViewDisplayed) return;
+  const archive = screen?.querySelector(".archive");
+  if (!archive) return;
+  const data = snapshot();
+  const button = cabinetSlotButtons().find(
+    (item) =>
+      normalizeCabinetSlotCategory(item.dataset.category) ===
+      currentArchiveSlotCategory,
+  );
+  const label =
+    button?.querySelector?.(".product-label")?.textContent ||
+    currentArchiveSlotCategory.toUpperCase();
+  const model = resolveCabinetSlotEvidence(currentArchiveSlotCategory, {
+    archiveRecords: window.JIHANKI_ARCHIVE || [],
+    snapshot: data,
+    world,
+    label,
+  });
+
+  let panel = archive.querySelector("[data-game-slot-evidence]");
+  if (!panel) {
+    panel = document.createElement("section");
+    panel.className = "crt-game-slot-evidence";
+    panel.setAttribute("data-game-slot-evidence", "");
+    panel.setAttribute("aria-label", "Archive slot investigation status");
+    const firstRecord = archive.querySelector(".archive-group, .archive-item");
+    if (firstRecord) archive.insertBefore(panel, firstRecord);
+    else archive.append(panel);
+  }
+
+  const sourceRows = model.sourceRecords
+    .map(
+      (record) =>
+        '<li class="' +
+        (record.read ? "is-read" : "is-unread") +
+        '"><span>' +
+        escapeHTML(record.title) +
+        "</span><strong>" +
+        (record.read ? "READ" : "UNREAD") +
+        "</strong></li>",
+    )
+    .join("");
+  const panelHTML =
+    '<div class="crt-game-slot-evidence__header"><span>SLOT / ' +
+    escapeHTML(model.label) +
+    '</span><strong>' +
+    (model.sourceCount
+      ? model.readCount + " / " + model.sourceCount + " SOURCES READ"
+      : "NO CURRENT GAME SOURCES") +
+    '</strong></div><p>' +
+    (model.sourceCount
+      ? "Open a trace source below. Closing its record returns to this slot."
+      : "This bay remains a normal archive selector; no current investigation uses its records.") +
+    "</p>" +
+    (sourceRows
+      ? '<ul class="crt-game-slot-evidence__sources">' + sourceRows + "</ul>"
+      : "");
+  if (panel.innerHTML !== panelHTML) panel.innerHTML = panelHTML;
+
+  const evidenceById = new Map(
+    model.sourceRecords.map((record) => [record.id, record]),
+  );
+  archive.querySelectorAll(".archive-item[data-archive-id]").forEach((item) => {
+    const record = evidenceById.get(String(item.dataset.archiveId));
+    const existing = item.querySelector("[data-game-evidence-status]");
+    if (!record) {
+      existing?.remove();
+      return;
+    }
+    const badge = existing || document.createElement("small");
+    badge.className = "archive-game-evidence";
+    badge.setAttribute("data-game-evidence-status", "");
+    const labelText = record.read ? "TRACE SOURCE / READ" : "TRACE SOURCE / UNREAD";
+    if (badge.textContent !== labelText) badge.textContent = labelText;
+    if (!existing) item.append(badge);
+    item.classList.toggle("has-game-evidence", true);
+    item.classList.toggle("is-game-evidence-read", record.read);
+  });
+  syncCabinetSlotIndicators();
 }
 
 function recordById(id) {
@@ -930,8 +1110,7 @@ function renderStatus() {
 function renderStableActionLegend() {
   return (
     '<nav class="crt-game-controls-hint" aria-label="Cabinet action guide">' +
-    "<span>01 INSPECT · 02 FOLLOW · 03 LISTEN · 04 COMPARE</span>" +
-    "<span>05 LOCATE · 06 PRESERVE · 07 CONTEXT · 08 RETURN</span>" +
+    "<span>ROUND BUTTONS / USE THE LABELS ON THE CABINET</span>" +
     '<span class="crt-game-controls-home">HOME / EXIT JIHANKI</span></nav>'
   );
 }
@@ -1015,6 +1194,7 @@ function renderGame(panel) {
     window.JIHANKI_BOOT_STATUS?.signal("gameScene", {
       scene: data.machineDisplay.sceneId,
     });
+  syncCabinetSlotIndicators();
   syncGameActionButtons();
   if (window.JIHANKI_AUDIO) {
     if (panel === "pocket" || panel === "notebook" || panel === "status")
@@ -1045,6 +1225,7 @@ function enterGameMode() {
     return false;
   }
   gameMode = true;
+  currentArchiveSlotCategory = null;
   panelHistory = [];
   focusedHotspotId = null;
   focusedRecordId = "photo-02";
@@ -1056,6 +1237,7 @@ function enterGameMode() {
 }
 
 function restoreGameDisplay(message) {
+  currentArchiveSlotCategory = null;
   notebookReturnMarkup = null;
   notebookReturnPanel = null;
   if (!ensureMachineGameView()) return;
@@ -1354,11 +1536,18 @@ function addScreenReturnControl() {
 function ensureArchiveReturnControls() {
   if (screen.querySelector(".crt-game")) {
     gameViewDisplayed = true;
+    currentArchiveSlotCategory = null;
+    syncCabinetSlotIndicators();
     return;
   }
   gameViewDisplayed = false;
   currentPanel = null;
+  const machineState = window.JIHANKI_MACHINE?.getState?.();
+  currentArchiveSlotCategory = gameMode && machineState?.activeCategory
+    ? normalizeCabinetSlotCategory(machineState.activeCategory)
+    : null;
   addScreenReturnControl();
+  updateArchiveSlotEvidence();
 }
 
 function ensureArtifactTraceAction() {
@@ -1370,6 +1559,7 @@ function ensureArtifactTraceAction() {
   if (!gameMode && currentRecordId !== "photo-02") return;
 
   const notebookReturn = gameMode && currentPanel === "notebook";
+  const slotReturn = gameMode && currentArchiveSlotCategory;
   const sceneLabel = currentTraceSceneLabel();
   const panel = !gameMode
     ? createTraceNavigationPanel({
@@ -1397,7 +1587,19 @@ function ensureArtifactTraceAction() {
           actionName:
             "Back to the Field Notebook and restore the saved entry context",
         })
-      : createTraceNavigationPanel({
+      : slotReturn
+        ? createTraceNavigationPanel({
+            kind: "archive-slot-return",
+            kicker: "ARCHIVE / GAME SOURCE",
+            title: "RETURN TO THE " + slotReturn.toUpperCase() + " SLOT",
+            description:
+              "This source belongs to the current investigation. Return to the same physical archive bay to continue browsing its records.",
+            context: "SLOT / " + slotReturn.toUpperCase(),
+            action: "slot",
+            actionLabel: "BACK TO " + slotReturn.toUpperCase() + " SLOT",
+            actionName: "Return to the " + slotReturn + " physical archive slot",
+          })
+        : createTraceNavigationPanel({
           kind: "archive-return",
           kicker: "GAME / TEMPORARY ARCHIVE VIEW",
           title: "YOUR TRACE IS STILL OPEN",
@@ -1417,10 +1619,14 @@ function ensureArtifactTraceAction() {
   }
 }
 function handleTraceAction(action) {
+  const returnCategory = currentArchiveSlotCategory;
   if (artifact?.classList.contains("open")) artifactClose?.click();
   if (action === "follow") enterGameMode();
   else if (action === "notebook") announce("BACK IN THE FIELD NOTEBOOK.");
-  else restoreGameDisplay("BACK TO THE SAME MACHINE SCENE.");
+  else if (action === "slot" && returnCategory) {
+    window.JIHANKI_MACHINE?.showCategory?.(returnCategory);
+    announce("BACK IN THE " + returnCategory.toUpperCase() + " SLOT.");
+  } else restoreGameDisplay("BACK TO THE SAME MACHINE SCENE.");
 }
 function openNotebookSourceRecord(button) {
   const record = recordById(button?.dataset.gameNotebookSource || "");
@@ -1452,6 +1658,8 @@ window.addEventListener("jihanki:event", (event) => {
         "EVIDENCE OPENED / " +
         String(record?.title || currentRecordId).toUpperCase();
     }
+    syncCabinetSlotIndicators();
+    updateArchiveSlotEvidence();
   }
   queueMicrotask(ensureArtifactTraceAction);
 });
@@ -1745,6 +1953,7 @@ function exitGameModeFromHost(source) {
   // Only clear transient game-host presentation state; the engine save remains intact.
   gameMode = false;
   gameViewDisplayed = false;
+  currentArchiveSlotCategory = null;
   currentRecordId = null;
   currentPanel = null;
   panelHistory = [];
@@ -1755,6 +1964,7 @@ function exitGameModeFromHost(source) {
     window.JIHANKI_AUDIO.sfx("home");
     window.JIHANKI_AUDIO.setState("idle");
   }
+  syncCabinetSlotIndicators();
   syncGameActionButtons();
   announce("GAME CLOSED / BACK AT JIHANKI HOME. PROGRESS SAVED.");
   return true;
