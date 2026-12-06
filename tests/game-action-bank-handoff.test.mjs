@@ -277,7 +277,7 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.match(scene, /class="crt-game crt-game-scene/);
   assert.match(
     scene,
-    /<p class="crt-game-description crt-game-orientation-visible">/,
+    /<p class="crt-game-description crt-game-orientation-visible" title="/,
   );
   const actionBank = html.match(/<div\s+id="game-action-buttons"[\s\S]*?<\/div>/)?.[0] || "";
   assert.equal((actionBank.match(/class="game-action-caption"/g) || []).length, 8);
