@@ -133,7 +133,8 @@ test("the physical game-action bank uses one shared verb map and stays isolated 
     "gameActionBank.hidden = !visible",
     'gameActionBank.setAttribute("aria-hidden", String(!visible))',
     "CABINET_GAME_ACTIONS[index]","resolveCabinetGameAction",
-    'button.setAttribute("aria-label", action.accessibleName)',
+    'button.setAttribute("aria-labelledby", caption.id)',
+    'button.setAttribute("aria-describedby", description.id)',
   ]) assert.ok(sync.includes(contract),"missing sync contract "+contract);
   assert.match(sync,/resolved\.kind === "unavailable"/);
   const handlerStart=host.indexOf("if (gameActionBank) {");
@@ -224,7 +225,8 @@ test("the eight round controls use stable accessible verbs and decorative SVG gl
     assert.ok(actionMap.includes(label+" — "+description));
   }
   assert.doesNotMatch(host,/const GAME_ACTIONS_BY_SCENE/);
-  assert.match(host,/button\.setAttribute\("aria-label", action\.accessibleName\)/);
+  assert.match(host,/button\.setAttribute\("aria-labelledby", caption\.id\)/);
+  assert.match(host,/button\.setAttribute\("aria-describedby", description\.id\)/);
   assert.match(host,/button\.querySelector\("\[data-game-action-icon\]"\)/);
   assert.match(host,/button\.querySelector\("\[data-game-action-label\]"\)/);
 });
