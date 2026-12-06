@@ -59,11 +59,13 @@ The rest of the application modules loaded by `index.html` include boot status, 
 
 During an active game scene, the eight upper rectangular cabinet slots become the scene-specific TRACE ACTIONS rail. The slot order is the same authored priority plus spatial fallback formerly used by the horizontal CRT snap rail. The first through eighth trace entries map directly to B1–B8; unused bays are disabled. Each slot dispatches its existing world hotspot through the same game engine path.
 
-| Scene | B1–B8 trace-action order |
+| Scene | B1–B8 trace-action labels |
 | --- | --- |
-| Cabinet Forecourt | PHOTO-02 · idle signal · return seam · archive thread · cabinet status · pickup |
-| Return Channel | carbon slip · relay plate · return pipe · cooling relay · pipe cycle · three marks · channel return |
-| Memory Weave | portal photo · interior photo · diary · bell · tunnel work · connect views · connect field · return |
+| Cabinet Forecourt | PHOTO-02 · IDLE SIGNAL · RETURN SEAM · ARCHIVE LINK · CABINET FACE · PICKUP TRAY |
+| Return Channel | CARBON SLIP · RELAY PLATE · RETURN PIPE · COOL RELAY · PIPE CYCLE · THREE MARKS · RETURN |
+| Memory Weave | PORTAL PHOTO · INNER PHOTO · FIELD DIARY · BELL AUDIO · TUNNEL WORK · LINK VIEWS · FIELD LINK · RETURN |
+
+Physical bay labels are short, uppercase and limited to twelve characters. Full authored hotspot descriptions remain unchanged in the game data and are preserved in accessible descriptions.
 
 The CRT no longer contains a duplicate horizontal rail or a separate NEXT action card. It is reserved for the current scene title, orientation, machine state, relationship evidence and the selected canonical archive record.
 
