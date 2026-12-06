@@ -1559,7 +1559,15 @@ function ensureArtifactTraceAction() {
   if (!gameMode && currentRecordId !== "photo-02") return;
 
   const notebookReturn = gameMode && currentPanel === "notebook";
-  const slotReturn = gameMode && currentArchiveSlotCategory;
+  const activeMachineCategory =
+    window.JIHANKI_MACHINE?.getState?.().activeCategory || null;
+  const slotReturn = gameMode
+    ? currentArchiveSlotCategory ||
+      (activeMachineCategory
+        ? normalizeCabinetSlotCategory(activeMachineCategory)
+        : null)
+    : null;
+  if (slotReturn) currentArchiveSlotCategory = slotReturn;
   const sceneLabel = currentTraceSceneLabel();
   const panel = !gameMode
     ? createTraceNavigationPanel({
