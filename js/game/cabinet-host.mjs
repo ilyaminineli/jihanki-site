@@ -1957,6 +1957,7 @@ if (artifactContent) {
 
 function exitGameModeFromHost(source) {
   window.JIHANKI_BOOT_STATUS?.signal("gameExit");
+  rememberActiveGameScroll();
   const result = window.JIHANKI_MACHINE?.exitGameMode?.();
   if (!result?.accepted) {
     const reason = String(result?.reason || "machine-transition-unavailable");
@@ -1972,7 +1973,6 @@ function exitGameModeFromHost(source) {
 
   // The machine owns the normal-home renderer and the EXIT_GAME_MODE transition.
   // Only clear transient game-host presentation state; the engine save remains intact.
-  rememberActiveGameScroll();
   activeGameScrollKey = null;
   gameMode = false;
   gameViewDisplayed = false;
