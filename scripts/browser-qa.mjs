@@ -605,19 +605,36 @@ async function runViewport(browser, spec) {
     const captions = [
       ...document.querySelectorAll("#game-action-buttons .game-action-caption"),
     ];
+    const controls = [
+      ...document.querySelectorAll("#game-action-buttons .game-action-button"),
+    ];
     return {
       count: captions.length,
       labels: captions.map((node) => node.textContent.trim()),
       heights: captions.map((node) => node.getBoundingClientRect().height),
       fontSizes: captions.map((node) => parseFloat(getComputedStyle(node).fontSize)),
+      gaps: captions.map((node, index) => {
+        const caption = node.getBoundingClientRect();
+        const control = controls[index]?.getBoundingClientRect();
+        return control ? control.top - caption.bottom : -1;
+      }),
+      centerOffsets: captions.map((node, index) => {
+        const caption = node.getBoundingClientRect();
+        const control = controls[index]?.getBoundingClientRect();
+        return control
+          ? Math.abs((caption.left + caption.right) / 2 - (control.left + control.right) / 2)
+          : Infinity;
+      }),
     };
   });
   if (
     captionAudit.count !== 8 ||
     captionAudit.labels.some((label) => !label) ||
-    captionAudit.heights.some((height) => height < 9)
+    captionAudit.heights.some((height) => height < 9) ||
+    captionAudit.gaps.some((gap) => gap < 4 || gap > 36) ||
+    captionAudit.centerOffsets.some((offset) => offset > 3)
   )
-    fail(spec.name + ": the eight cabinet action captions are missing or too small at the current viewport.");
+    fail(spec.name + ": the eight cabinet captions must be readable, centred on their round controls and separated from them.");
   const forecourtMetrics = await inspectOverflow(
     page,
     spec.name + " Cabinet Forecourt",
