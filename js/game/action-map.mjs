@@ -357,3 +357,69 @@ export function resolveCabinetSlotEvidence(category, context = {}) {
     allRead: sourceRecords.length > 0 && readCount === sourceRecords.length,
   };
 }
+
+
+const SCENE_TRACE_ACTION_PRIORITY = Object.freeze({
+  "machine-interior": Object.freeze([
+    "slip-slot",
+    "relay-plate",
+    "return-pipe",
+    "cooling-switch",
+    "pulse-cycle-selector",
+    "three-cut-marks",
+    "channel-return",
+  ]),
+  "memory-weave": Object.freeze([
+    "thread-photo-portal",
+    "thread-photo-interior",
+    "thread-diary",
+    "thread-bell",
+    "thread-work",
+    "connect-tunnel-views",
+    "connect-field-work",
+    "return-from-memory-weave",
+  ]),
+  "cabinet-forecourt": Object.freeze([
+    "photo-two",
+    "forecourt-hum",
+    "service-seam",
+    "archive-thread-entry",
+    "cabinet-face",
+    "pickup-tray",
+  ]),
+});
+
+/**
+ * Resolve the scene's authored trace actions into the same stable order used
+ * by the former CRT snap rail. The cabinet provides eight physical bays, so
+ * excess actions are intentionally bounded to the first eight entries.
+ */
+export function resolveCabinetTraceActions(display = {}) {
+  const positioned = (Array.isArray(display?.hotspots) ? display.hotspots : [])
+    .map((spot, index) => {
+      const position = spot?.position || {};
+      const x = Number.isFinite(Number(position.x))
+        ? Math.min(96, Math.max(4, Number(position.x)))
+        : 50;
+      const y = Number.isFinite(Number(position.y))
+        ? Math.min(91, Math.max(8, Number(position.y)))
+        : 50;
+      return { spot, index, x, y };
+    });
+  const rank = new Map(
+    (SCENE_TRACE_ACTION_PRIORITY[display?.sceneId] || []).map(
+      (id, index) => [id, index],
+    ),
+  );
+  return positioned
+    .sort(
+      (left, right) =>
+        (rank.get(left.spot.id) ?? 999) -
+          (rank.get(right.spot.id) ?? 999) ||
+        left.x - right.x ||
+        left.y - right.y ||
+        left.index - right.index,
+    )
+    .slice(0, 8)
+    .map(({ spot }) => spot);
+}

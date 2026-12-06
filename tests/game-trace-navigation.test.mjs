@@ -84,13 +84,13 @@ test("unknown scenes still receive a stable spatial order and no more than eight
     resolveCabinetTraceActions(display).map((spot) => spot.id),
     [
       "upper-left",
+      "lower-left",
       "extra-1",
       "extra-2",
       "extra-3",
       "extra-4",
+      "centre",
       "right",
-      "lower-left",
-      "lower-right",
     ],
   );
 });
