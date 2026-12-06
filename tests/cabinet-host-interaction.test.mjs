@@ -66,7 +66,7 @@ class FakeElement {
   }
   querySelector(selector) {
     if (selector === ".crt-game")
-      return /class="crt-game(?:\s|")/.test(this._innerHTML) ? {} : null;
+      return /class="crt-game(?:\\s|")/.test(this._innerHTML) ? {} : null;
     if (selector === ".crt-game-context-actions")
       return this._innerHTML.includes('class="crt-game-context-actions"')
         ? {}
@@ -78,6 +78,10 @@ class FakeElement {
     if (selector === ".artifact-actions") return null;
     if (selector === "[data-game-action-icon]") return this.icon;
     if (selector === "[data-game-action-label]") return this.label;
+    const caption = selector.match(/^\\[data-game-action-caption="([^"]+)"\\]$/);
+    if (caption) return this.captions?.get(caption[1]) || null;
+    const description = selector.match(/^\\[data-game-action-description="([^"]+)"\\]$/);
+    if (description) return this.descriptions?.get(description[1]) || null;
     return null;
   }
   querySelectorAll(selector) {
@@ -87,7 +91,8 @@ class FakeElement {
   append() {}
 }
 class FakeElementLabel {
-  constructor() {
+  constructor(id = "") {
+    this.id = id;
     this.textContent = "";
     this.innerHTML = "";
   }
@@ -214,9 +219,14 @@ test("the active cabinet host exposes visitor impressions through the physical b
     ids.map((id) => [id, new FakeElement(id)]),
   );
   const bank = elements["game-action-buttons"];
+  bank.captions = new Map();
+  bank.descriptions = new Map();
   bank.buttons = Array.from({ length: 8 }, (_, index) => {
     const button = new FakeElement("game-action-" + (index + 1));
     button.dataset.gameControl = "button_" + (index + 1);
+    const control = button.dataset.gameControl;
+    bank.captions.set(control, new FakeElementLabel("game-action-caption-" + control));
+    bank.descriptions.set(control, new FakeElementLabel("game-action-description-" + control));
     return button;
   });
   const document = new FakeDocument(elements);
@@ -363,27 +373,39 @@ test("the active cabinet host exposes visitor impressions through the physical b
       "CONTEXT — Open the Pocket, Field Notebook and scene tools",
       "RETURN — Go back one level in the current machine context",
     ];
+    const stableVisibleNames = stableAccessibleNames.map((name) => name.split(" — ")[0]);
+    const stableDescriptions = stableAccessibleNames.map((name) => name.split(" — ")[1]);
     const assertStableBank = () => {
       assert.deepEqual(
-        bank.buttons.map((button) => button.getAttribute("aria-label")),
-        stableAccessibleNames,
-        "the same eight physical verbs must be exposed in every scene",
+        bank.buttons.map((button) => {
+          const id = button.getAttribute("aria-labelledby");
+          return [...bank.captions.values()].find((caption) => caption.id === id)?.textContent || null;
+        }),
+        stableVisibleNames,
+        "the visible action caption must be the physical button's accessible name",
+      );
+      assert.deepEqual(
+        bank.buttons.map((button) => {
+          const id = button.getAttribute("aria-describedby");
+          return [...bank.descriptions.values()].find((description) => description.id === id)?.textContent || null;
+        }),
+        stableDescriptions,
+        "the longer action explanation must remain available as its accessible description",
       );
       bank.buttons.forEach((button, index) => {
         assert.ok(button.title.startsWith(stableAccessibleNames[index]));
         assert.equal(
           button.label.textContent,
-          stableAccessibleNames[index].split(" — ")[0],
-          "the visible verb must be exposed as real button content",
+          stableVisibleNames[index],
+          "the action label span stays synchronized with its caption",
         );
         assert.match(
           button.icon.innerHTML,
-          /^<svg\b[^>]*class="game-action-glyph"[^>]*aria-hidden="true"[^>]*focusable="false"/,
+          /^<svg\\b[^>]*class="game-action-glyph"[^>]*aria-hidden="true"[^>]*focusable="false"/,
         );
         assert.equal(button.icon.textContent, "");
       });
-    };
-    assertStableBank();
+    };    assertStableBank();
 
     // COMPARE enters Memory Weave from the Forecourt; RETURN restores the parent scene.
     assert.equal(bank.buttons[3].disabled, false);
