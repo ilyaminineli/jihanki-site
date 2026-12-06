@@ -2756,11 +2756,11 @@
 }
 
 
-/* JH-UI-008 / One continuous CRT reader.
-   The scene body and live machine notice share A2; no separate A3/A4 band
-   competes with the text or truncates feedback. */
+/* JH-UI-009 / Merge A2 + A3 into one reader while preserving A4.
+   B1–B8 now own the scene actions, so the old A3 action strip is redundant.
+   A2 expands through that space; A4 remains a distinct running-message band. */
 #screen-content .crt-game-scene {
-  grid-template-rows: 24px minmax(0, 1fr);
+  grid-template-rows: 24px minmax(0, 1fr) 42px;
   align-content: stretch;
   gap: 7px;
   padding: 16px 17px 16px 16px;
@@ -2782,6 +2782,7 @@
   max-width: calc(100% - 76px);
 }
 
+/* A2 + A3 / one continuous reading surface. */
 #screen-content .crt-game-scene .crt-game-main {
   display: flex;
   flex: 1 1 auto;
@@ -2791,6 +2792,7 @@
   height: auto;
   min-width: 0;
   min-height: 0;
+  margin: 0;
   padding: 1px 4px 12px 1px;
   overflow-x: hidden;
   overflow-y: auto;
@@ -2798,7 +2800,6 @@
   scrollbar-width: thin;
   scrollbar-color: var(--jhk-color-gray-255-a-3600) transparent;
 }
-
 #screen-content .crt-game-scene .crt-game-heading {
   display: grid;
   flex: 0 0 auto;
@@ -2826,42 +2827,6 @@
   letter-spacing: .025em;
   overflow-wrap: anywhere;
 }
-
-#screen-content .crt-game-scene .crt-game-notice-panel {
-  display: grid;
-  flex: 0 0 auto;
-  gap: 5px;
-  min-width: 0;
-  margin: 1px 0 2px;
-  padding: 9px 11px 10px;
-  border-top: 1px solid var(--jhk-color-gray-255-a-3800);
-  border-bottom: 1px solid var(--jhk-color-gray-255-a-2200);
-  border-left: 2px solid var(--jhk-color-gray-255-a-5200);
-  background: var(--jhk-color-gray-0-a-2400);
-}
-#screen-content .crt-game-scene .crt-game-notice-label {
-  display: block;
-  color: var(--jhk-color-gray-255-a-6500);
-  font: 8.5px/1.3 var(--jhk-font-mono);
-  letter-spacing: .12em;
-}
-#screen-content .crt-game-scene .crt-game-notice {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  min-height: 0;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  overflow: visible;
-  color: var(--jhk-color-gray-238);
-  font: 13px/1.52 var(--jhk-font-reading);
-  letter-spacing: .01em;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  text-overflow: clip;
-}
-
 #screen-content .crt-game-scene .crt-game-description {
   display: block;
   flex: 0 0 auto;
@@ -2871,11 +2836,13 @@
   max-height: none;
   margin: 0;
   overflow: visible;
+  color: var(--jhk-color-gray-235-a-9000);
   font: 14px/1.62 var(--jhk-font-reading);
   overflow-wrap: anywhere;
 }
 #screen-content .crt-game-scene .crt-game-stage {
   display: block;
+  position: relative;
   flex: 0 0 25px;
   height: 25px;
   min-height: 25px;
@@ -2905,7 +2872,6 @@
   font: 8px/1.6 var(--jhk-font-mono);
   letter-spacing: .08em;
 }
-
 #screen-content .crt-game-scene .crt-game-preview-state {
   display: grid;
   flex: 0 0 auto;
@@ -2955,6 +2921,72 @@
   font: 11px/1.55 var(--jhk-font-reading);
 }
 
+/* A4 / fixed machine notice label plus a continuous horizontal running line. */
+#screen-content .crt-game-scene .crt-game-status {
+  display: grid;
+  grid-template-rows: 10px minmax(0, 1fr);
+  align-content: center;
+  align-items: stretch;
+  gap: 4px;
+  width: 100%;
+  height: 42px;
+  min-width: 0;
+  min-height: 42px;
+  margin: 0;
+  padding: 5px 0 2px;
+  overflow: hidden;
+  border: 0;
+  border-top: 1px solid var(--jhk-color-gray-255-a-3600);
+}
+#screen-content .crt-game-scene .crt-game-notice-label {
+  display: block;
+  color: var(--jhk-color-gray-255-a-6500);
+  font: 8px/10px var(--jhk-font-mono);
+  letter-spacing: .12em;
+}
+#screen-content .crt-game-scene .crt-game-notice {
+  display: block;
+  width: 100%;
+  height: 20px;
+  min-width: 0;
+  min-height: 20px;
+  max-height: 20px;
+  margin: 0;
+  padding: 1px 0 0;
+  overflow: hidden;
+  color: var(--jhk-color-gray-238);
+  font: 11px/18px var(--jhk-font-mono);
+  letter-spacing: .025em;
+  white-space: nowrap;
+  text-overflow: clip;
+}
+#screen-content .crt-game-scene .crt-game-notice-track {
+  display: flex;
+  width: max-content;
+  min-width: max-content;
+  align-items: center;
+  white-space: nowrap;
+}
+#screen-content .crt-game-scene .crt-game-notice-copy {
+  display: block;
+  flex: 0 0 auto;
+  padding-right: 5rem;
+  white-space: nowrap;
+}
+#screen-content .crt-game-scene .crt-game-notice:not(.is-scrolling) .crt-game-notice-copy[aria-hidden="true"] {
+  display: none;
+}
+#screen-content .crt-game-scene .crt-game-notice.is-scrolling .crt-game-notice-track {
+  animation: crt-notice-marquee var(--notice-duration, 24s) linear infinite;
+}
+#screen-content .crt-game-scene .crt-game-notice.is-scrolling:hover .crt-game-notice-track,
+#screen-content .crt-game-scene .crt-game-notice.is-scrolling:focus-within .crt-game-notice-track {
+  animation-play-state: paused;
+}
+@keyframes crt-notice-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
 #screen-content .crt-game-scene .crt-game-main:focus-visible {
   outline: 1px solid var(--jhk-color-gray-255-a-5200);
   outline-offset: -1px;
@@ -2962,7 +2994,7 @@
 
 @media (max-width: 560px) {
   #screen-content .crt-game-scene {
-    grid-template-rows: 24px minmax(0, 1fr);
+    grid-template-rows: 24px minmax(0, 1fr) 42px;
     gap: 6px;
     padding: 13px 13px 14px 12px;
   }
@@ -2988,9 +3020,39 @@
     text-align: left;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  #screen-content .crt-game-scene .crt-game-main {
-    scroll-behavior: auto;
+  #screen-content .crt-game-scene {
+    grid-template-rows: 24px minmax(0, 1fr) 56px;
   }
+  #screen-content .crt-game-scene .crt-game-status {
+    grid-template-rows: 10px minmax(0, 1fr);
+    height: 56px;
+    min-height: 56px;
+  }
+  #screen-content .crt-game-scene .crt-game-notice {
+    height: auto;
+    min-height: 32px;
+    max-height: 32px;
+    overflow: auto;
+    white-space: normal;
+  }
+  #screen-content .crt-game-scene .crt-game-notice-track {
+    display: block;
+    width: auto;
+    min-width: 0;
+  }
+  #screen-content .crt-game-scene .crt-game-notice-copy {
+    padding: 0;
+    white-space: normal;
+  }
+  #screen-content .crt-game-scene .crt-game-notice-copy[aria-hidden="true"] {
+    display: none !important;
+  }
+  #screen-content .crt-game-scene .crt-game-notice.is-scrolling .crt-game-notice-track {
+    animation: none;
+  }
+}
+#screen-content .crt-game-scene .crt-game-notice:focus-visible {
+  outline: 1px solid var(--jhk-color-gray-255-a-6200);
+  outline-offset: -1px;
 }
