@@ -890,6 +890,7 @@ test("the CRT is a trace reader and leaves scene-specific actions on the physica
   assert.doesNotMatch(host, /openArchiveEndpoint|crt-game-next-trigger/);
   assert.match(host, /resolveCabinetTraceSymbol/);
   assert.match(host, /crt-game-notice-track/);
+  assert.match(host, /crt-game-notice" tabindex="0" role="status"/);
   assert.match(host, /syncSceneNoticeTicker/);
   const css = await readFile(
     new URL("../css/crt-game.css", import.meta.url),
