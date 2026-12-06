@@ -230,6 +230,7 @@ test("the eight round controls use stable accessible verbs and decorative SVG gl
 });
 
 test("compact CRT panels route long-form content through the existing machine-owned dialog", async () => {
+  const html = await readProjectFile("index.html");
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   const css = await readProjectFile("css/crt-game.css");
 
@@ -276,7 +277,11 @@ test("compact CRT panels route long-form content through the existing machine-ow
     scene,
     /<p class="crt-game-description crt-game-orientation-visible">/,
   );
-  assert.ok(host.includes("ROUND BUTTONS / USE THE LABELS ON THE CABINET"));
+  const actionBank = html.match(/<div\s+id="game-action-buttons"[\s\S]*?<\/div>/)?.[0] || "";
+  assert.equal((actionBank.match(/class="game-action-caption"/g) || []).length, 8);
+  assert.ok(host.includes("caption.textContent = action ? action.label : \"\";"));
+  assert.match(css, /\.game-action-verb\s*\{\s*display:\s*none/s);
+  assert.match(css, /\.game-action-caption/);
   assert.ok(host.includes('[visibleLabel, accessibleDescription].filter(Boolean).join(". ")'));
   assert.ok(host.includes('[visibleLabel, evidenceText, progressText, accessibleDescription]'));
   for (const label of ["VIDEO", "PHOTO", "UTAU", "DOCS", "MUSIC", "SOUND", "NOTES", "PERF"])
