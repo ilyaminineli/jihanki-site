@@ -1091,11 +1091,16 @@ async function runViewport(browser, spec) {
       spec.name +
         ": A2/A3 and A4 must share one CRT reader frame, with A4 fixed outside the scrolling text region. " +
         JSON.stringify({
+          screen: initialInteractionZones.screen,
           zones,
           reader: initialInteractionZones.readerRect,
           main: initialInteractionZones.main,
           status: initialInteractionZones.statusBand,
           notice: initialInteractionZones.notice,
+          mainInsideReader: initialInteractionZones.mainInsideReader,
+          statusInsideReader: initialInteractionZones.statusInsideReader,
+          tickerInsideA4: initialInteractionZones.tickerInsideA4,
+          readerKeepsA4OutsideScroll: initialInteractionZones.readerKeepsA4OutsideScroll,
         }),
     );
   if (
