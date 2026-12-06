@@ -926,10 +926,10 @@ const ARCHIVE = {
       date: "2026-08-13T08:17",
       type: "image",
       category: "photo",
-      group: "Unidentified accommodation",
+      group: "SAIKONEON / accommodation",
       file: "media/photo/photos_from_japan/August/13/13.8.26.08.17.jpg",
       description:
-        "A traditional-style room with a television, console and low table; the accommodation is not identified.",
+        "A traditional-style room with a television, game console and low table at SAIKONEON. The accommodation is identified by the travel memory; the exact room or building within the site is not specified.",
     },
     {
       id: "photo-61",
@@ -1035,52 +1035,52 @@ const ARCHIVE = {
       date: "2026-08-19T13:50",
       type: "image",
       category: "photo",
-      group: "Katori / Railway and streets",
+      group: "Katori Station / railway and station details",
       file: "media/photo/photos_from_japan/August/19/19.8.26.13.50.jpg",
       description:
-        "The interior of a small red-painted station building, with the platform and tracks visible through the windows.",
+        "The interior of the small red-painted Katori Station building, with the platform and tracks visible through the windows.",
       metadata: {
-        locations: ["Katori Station", "Katori"],
+        locations: ["Katori Station","Katori"],
       },
     },
     {
       id: "photo-70",
-      title: "Katori — school-route sign",
+      title: "Katori Station — nearby school-route sign",
       date: "2026-08-19T13:43",
       type: "image",
       category: "photo",
-      group: "Katori / Local streets",
+      group: "Katori Station / railway and station details",
       file: "media/photo/photos_from_japan/August/19/19.8.26.13.43.jpg",
       description:
-        "A faded 通学路 / school route sign on a residential street in the Katori-area photo sequence.",
+        "A faded 通学路 / school-route sign photographed in the Katori Station sequence. The frame belongs to the station visit, rather than the road leading to Katori Jingu.",
       metadata: {
-        locations: ["Katori"],
+        locations: ["Katori Station","Katori"],
       },
     },
     {
       id: "photo-71",
-      title: "Katori — traditional house behind a hedge",
+      title: "Road to Katori Jingu — traditional house behind a hedge",
       date: "2026-08-19T13:42",
       type: "image",
       category: "photo",
-      group: "Katori / Local streets",
+      group: "Katori Jingu approach / 19 August 2026",
       file: "media/photo/photos_from_japan/August/19/19.8.26.13.42.jpg",
       description:
-        "A traditional Japanese house and hedge beside a quiet local road in the Katori-area sequence.",
+        "A traditional Japanese house and hedge beside the road on the approach to Katori Jingu. Exact street position is not identified.",
       metadata: {
         locations: ["Katori"],
       },
     },
     {
       id: "photo-72",
-      title: "Katori — fields and wooded edge",
+      title: "Road to Katori Jingu — fields and wooded edge",
       date: "2026-08-19T13:34",
       type: "image",
       category: "photo",
-      group: "Katori / Local streets",
+      group: "Katori Jingu approach / 19 August 2026",
       file: "media/photo/photos_from_japan/August/19/19.8.26.13.34.jpg",
       description:
-        "A rural road runs beside fields and homes on the edge of a wooded area.",
+        "A rural road beside fields and homes on the approach to Katori Jingu, at the edge of a wooded area. Exact street position is not identified.",
       metadata: {
         locations: ["Katori"],
       },
@@ -1101,14 +1101,14 @@ const ARCHIVE = {
     },
     {
       id: "photo-74",
-      title: "Katori — stone boundary wall",
+      title: "Road to Katori Jingu — stone boundary wall",
       date: "2026-08-19T13:30",
       type: "image",
       category: "photo",
-      group: "Katori / Local streets",
+      group: "Katori Jingu approach / 19 August 2026",
       file: "media/photo/photos_from_japan/August/19/19.8.26.13.30.jpg",
       description:
-        "A long stone wall and wooden fence beside the road, photographed in strong afternoon light.",
+        "A long stone wall and wooden fence beside the road on the approach to Katori Jingu, photographed in strong afternoon light. Exact street position is not identified.",
       metadata: {
         locations: ["Katori"],
       },
@@ -2099,13 +2099,13 @@ const ARCHIVE = {
       date: "2026-08-01T09:58",
       type: "image",
       category: "photo",
-      group: "Mount Fuji / upper ascent",
+      group: "Mount Fuji / 1 August climb",
       file: "media/photo/photos_from_japan/August/1/1.8.26.09.58.jpg",
       description:
-        "A mountain toilet and rest facility on the upper Mount Fuji approach. The station is not recalled; it may have been in the upper-middle section. Exact station unknown.",
+        "A mountain toilet and rest facility photographed during the 1 August Mount Fuji climb. The particular station is not recalled, so the record remains at the mountain-wide level.",
       metadata: {
         locations: ["Mount Fuji"],
-        related: ["photo-145", "photo-146"],
+        related: ["photo-145","photo-146","daily-2026-08-01"],
       },
     },
     {
@@ -3414,10 +3414,10 @@ const ARCHIVE = {
       date: "2026-07-28T07:21",
       type: "image",
       category: "photo",
-      group: "Unplaced landscape photographs",
+      group: "28 July / possible Kawaguchiko–Tokyo road journey",
       file: "media/photo/photos_from_japan/July/28/28.7.26.07.21.jpg",
       description:
-        "A road bridge and mountain view. The bridge does not match the Lake Saiko area; the photograph may belong to another journey, possibly the route toward Kyoto. The exact locality is not identified.",
+        "A road bridge and mountain view. The 28 July diary records the second journey to Tokyo, and Julia now wonders whether this photograph belongs to that road trip. The route attribution is provisional; the exact locality is not identified.",
     },
     {
       id: "photo-223",
