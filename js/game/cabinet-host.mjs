@@ -206,8 +206,7 @@ function syncCabinetSlotIndicators() {
   const traceSceneActive = Boolean(
     gameActive &&
     gameViewDisplayed &&
-    !currentPanel &&
-    !artifact?.classList.contains("open"),
+    !currentPanel,
   );
   products?.setAttribute("data-game-mode", String(gameActive));
   products?.setAttribute("data-game-active", String(traceSceneActive));
@@ -1583,16 +1582,14 @@ if (products) {
     (event) => {
       const slot = event.target.closest(".product[data-category]");
       if (!slot || !gameMode || !engine || machineInMaintenance()) return;
+      // The archive viewer is a machine-owned modal. Use its BACK TO TRACE
+      // control rather than dispatching a bay click underneath the overlay.
+      if (artifact?.classList.contains("open")) return;
 
       event.preventDefault();
       event.stopImmediatePropagation();
 
-      if (
-        artifact?.classList.contains("open") ||
-        !gameViewDisplayed ||
-        currentPanel
-      ) {
-        if (artifact?.classList.contains("open")) artifactClose?.click();
+      if (!gameViewDisplayed || currentPanel) {
         restoreGameDisplay("RETURN TO YOUR TRACE.");
         return;
       }

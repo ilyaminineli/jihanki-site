@@ -498,15 +498,22 @@ test("the active cabinet host exposes visitor impressions through the physical b
     });
     assert.equal(elements["artifact"].classList.contains("open"), true);
     assert.match(elements["artifact-content"].innerHTML, /A single machine under shelter/);
-    assert.deepEqual(
-      products.buttons.map((slot) => slot.productLabel.textContent),
-      Array(8).fill("RETURN TO YOUR TRACE"),
+    assert.equal(
+      products.buttons[0].dataset.gameHotspot,
+      "photo-two",
+      "the physical trace slot stays mapped while the modal archive reader overlays the cabinet",
+    );
+    assert.equal(
+      products.buttons[1].dataset.gameHotspot,
+      "forecourt-hum",
+      "the second bay retains its authored scene action while the record reader is open",
     );
     assert.equal(bank.hidden, true, "the fixed round-action bank is temporarily unavailable while the record reader is open");
-    products.dispatch("click", {
-      target: makeTarget({ ".product[data-category]": products.buttons[3] }),
-    });
+    elements["artifact-close"].click();
     assert.equal(elements["artifact"].classList.contains("open"), false);
+    products.dispatch("click", {
+      target: makeTarget({ ".product[data-category]": products.buttons[1] }),
+    });
     assert.match(screen.innerHTML, /CABINET FORECOURT/i);
     const readTraceSave = JSON.parse(storage.getItem("jihanki.game-engine.save.v1"));
     assert.ok(

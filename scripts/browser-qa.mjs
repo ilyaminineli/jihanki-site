@@ -891,8 +891,8 @@ async function runViewport(browser, spec) {
 
   const forecourtActionCoverage = [];
 
-  // B1–B8 now host the scene-specific trace actions. B1 opens PHOTO-02;
-  // any other bay returns to the same saved scene while the record is open.
+  // B1–B8 host the scene-specific trace actions. B1 opens PHOTO-02;
+  // the modal reader uses its explicit BACK TO TRACE action before the CRT resumes.
   await page.locator("#video[data-game-hotspot='photo-two']").waitFor({
     state: "visible",
     timeout: 10000,
@@ -911,17 +911,22 @@ async function runViewport(browser, spec) {
   if (!/A single machine under shelter/i.test(openRecordText))
     fail(spec.name + ": B1 did not open the canonical PHOTO-02 archive record.");
 
-  const temporarySlotLabels = await page.locator("#products .product-label").allTextContents();
+  const coveredTraceActions = await page.locator("#products .product").evaluateAll((buttons) =>
+    buttons.map((button) => ({
+      label: button.querySelector(".product-label")?.textContent.trim() || "",
+      action: button.dataset.gameHotspot || "",
+    })),
+  );
   if (
-    temporarySlotLabels.length !== 8 ||
-    temporarySlotLabels.some((label) => label.trim() !== "RETURN TO YOUR TRACE")
+    coveredTraceActions.length !== 8 ||
+    coveredTraceActions[0].action !== "photo-two" ||
+    coveredTraceActions[1].action !== "forecourt-hum"
   )
-    fail(spec.name + ": all eight upper bays must become RETURN TO YOUR TRACE while a record is open.");
+    fail(spec.name + ": the trace bay mapping must remain attached to the saved scene while the archive reader is open.");
   if (!(await page.locator("#game-action-buttons").evaluate((bank) => bank.hidden)))
     fail(spec.name + ": the fixed round-action bank must yield while the canonical record reader is open.");
 
-  // B2 is now the return affordance, rather than opening the normal PHOTO category.
-  await activate(page.locator("#photo"));
+  await activate(temporaryRecordReturnPanel.locator('[data-game-trace-action="back"]'));
   await page.locator("#artifact.open").waitFor({ state: "hidden", timeout: 10000 });
   await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
   const restoredTraceSlots = await page.locator("#products .product").evaluateAll((buttons) =>
@@ -937,11 +942,11 @@ async function runViewport(browser, spec) {
     !/documentary photograph/i.test(restoredTraceSlots[0].label) ||
     !/idle signal/i.test(restoredTraceSlots[1].label)
   )
-    fail(spec.name + ": returning from the record must restore B1–B8 in the same scene order.");
+    fail(spec.name + ": BACK TO TRACE must restore B1–B8 in the same scene order.");
 
   if (await page.locator("#game-action-buttons").evaluate((bank) => bank.hidden))
     fail(spec.name + ": the fixed round-action bank did not return with the scene.");
-  forecourtActionCoverage.push("B1 / PHOTO-02 / B2 returns to the same saved trace");
+  forecourtActionCoverage.push("B1 / PHOTO-02 / BACK TO TRACE / restore B1–B8");
 
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-return-trace-slots.png"),
