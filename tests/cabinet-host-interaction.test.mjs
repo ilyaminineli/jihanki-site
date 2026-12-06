@@ -882,7 +882,8 @@ test("the CRT is a trace reader and leaves scene-specific actions on the physica
   );
   assert.match(host, /crt-game-orientation-visible/);
   assert.match(host, /A2 and A3 \/ Expanded scene reader/);
-  assert.match(host, /A4 \/ Captions, errors, and feedback/);
+  assert.match(host, /aria-label="Machine notice ticker"/);
+  assert.doesNotMatch(host, /A4 \/ MACHINE NOTICE|crt-game-notice-label/);
   assert.match(host, /resolveCabinetTraceActions/);
   assert.match(host, /function exitGameModeFromHost/);
   assert.match(host, /homeButton\.addEventListener/);
