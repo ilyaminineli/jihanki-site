@@ -833,7 +833,7 @@ function renderNotebookEntry(entry, preview = false) {
     : "";
   return (
     '<li><div class="crt-game-list-heading"><strong>' +
-    escapeHTML(String(entry.kind || entry.type || "FIELD NOTE").replace(/-/g, " ").toUpperCase()) +
+    escapeHTML(String(entry.truthLayer || "INTERPRETIVE").toUpperCase()) +
     "</strong></div><p>" +
     escapeHTML(shown) +
     "</p>" +
