@@ -2684,12 +2684,17 @@
   display: block;
   min-width: 0;
   max-width: 100%;
-  font: 700 5.1px/1.1 var(--jhk-font-mono);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  height: 11.2px;
+  max-height: 11.2px;
+  font: 700 5.1px/5.6px var(--jhk-font-mono);
   letter-spacing: 0;
   white-space: normal;
   overflow-wrap: anywhere;
   overflow: hidden;
-  text-overflow: clip;
+  text-overflow: ellipsis;
 }
 
 /* A4 / fixed single-line feedback area. Long status copy is retained in the
