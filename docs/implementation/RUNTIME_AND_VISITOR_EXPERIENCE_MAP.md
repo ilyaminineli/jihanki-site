@@ -61,13 +61,17 @@ During an active game scene, the eight upper rectangular cabinet slots become th
 
 | Scene | B1–B8 trace-action labels |
 | --- | --- |
-| Cabinet Forecourt | PHOTO-02 · IDLE SIGNAL · RETURN SEAM · ARCHIVE LINK · CABINET FACE · PICKUP TRAY |
-| Return Channel | CARBON SLIP · RELAY PLATE · RETURN PIPE · COOL RELAY · PIPE CYCLE · THREE MARKS · RETURN |
-| Memory Weave | PORTAL PHOTO · INNER PHOTO · FIELD DIARY · BELL AUDIO · TUNNEL WORK · LINK VIEWS · FIELD LINK · RETURN |
+| Cabinet Forecourt | PHOTO-02 · IDLE SIGNAL · ↪ RETURN SEAM · ⛓ ARCHIVE LINK · CABINET FACE · PICKUP TRAY |
+| Return Channel | CARBON SLIP · RELAY PLATE · RETURN PIPE · COOL RELAY · PIPE CYCLE · THREE MARKS · ↩ |
+| Memory Weave | PORTAL PHOTO · INNER PHOTO · FIELD DIARY · BELL AUDIO · TUNNEL WORK · LINK VIEWS · FIELD LINK · ↩ |
 
 Physical bay labels are short, uppercase and limited to twelve characters. Full authored hotspot descriptions remain unchanged in the game data and are preserved in accessible descriptions.
 
-The CRT no longer contains a duplicate horizontal rail or a separate NEXT action card. It is reserved for the current scene title, orientation, machine state, relationship evidence and the selected canonical archive record.
+The CRT no longer contains a duplicate horizontal rail or a separate NEXT action card. It is reserved for the current scene title, orientation, machine state, relationship evidence and the selected canonical archive record. The active-scene reader now uses a flexible, vertically scrollable A2 region instead of the former short fixed-height preview. Scene titles, orientation, explanatory copy, mechanism state and relationship rows use a larger reading scale; the entire authored text remains available by scrolling.
+
+A4 is now a dedicated machine-notice strip. It has a visible zone label and a larger notice line; lengthy status messages move continuously through the strip rather than being truncated. The full message remains the live-region text, and reduced-motion users receive a wrapped, manually scrollable notice instead of animation. The former A3 rail row is removed from the CRT grid, so A2 expands into that freed space.
+
+The upper slot fields use pictograms for conventional direction/link actions (↪ seam, ⛓ archive link, ↩ return). Their accessible names retain the human-readable action and full authored hotspot description.
 
 The lower plaques and the eight separate round pictogram controls remain unchanged and fixed: INSPECT, FOLLOW, LISTEN, COMPARE, LOCATE, PRESERVE, CONTEXT and RETURN. They continue to use the existing scene-aware action resolver; they are not replaced by trace actions.
 
