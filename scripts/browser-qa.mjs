@@ -622,22 +622,28 @@ async function runViewport(browser, spec) {
     const controls = [
       ...document.querySelectorAll("#game-action-buttons .game-action-button"),
     ];
+    const slots = [...document.querySelectorAll("#products .product")];
     return {
       count: captions.length,
       labels: captions.map((node) => node.textContent.trim()),
       heights: captions.map((node) => node.getBoundingClientRect().height),
       fontSizes: captions.map((node) => parseFloat(getComputedStyle(node).fontSize)),
-      gaps: captions.map((node, index) => {
+      controlGaps: captions.map((node, index) => {
         const caption = node.getBoundingClientRect();
         const control = controls[index]?.getBoundingClientRect();
         return control ? control.top - caption.bottom : -1;
       }),
-      centerOffsets: captions.map((node, index) => {
+      slotCenterOffsets: captions.map((node, index) => {
         const caption = node.getBoundingClientRect();
-        const control = controls[index]?.getBoundingClientRect();
-        return control
-          ? Math.abs((caption.left + caption.right) / 2 - (control.left + control.right) / 2)
+        const slot = slots[index]?.getBoundingClientRect();
+        return slot
+          ? Math.abs((caption.left + caption.right) / 2 - (slot.left + slot.right) / 2)
           : Infinity;
+      }),
+      slotBottomGaps: captions.map((node, index) => {
+        const caption = node.getBoundingClientRect();
+        const slot = slots[index]?.getBoundingClientRect();
+        return slot ? slot.bottom - caption.bottom : -1;
       }),
     };
   });
@@ -645,10 +651,11 @@ async function runViewport(browser, spec) {
     captionAudit.count !== 8 ||
     captionAudit.labels.some((label) => !label) ||
     captionAudit.heights.some((height) => height < 9) ||
-    captionAudit.gaps.some((gap) => gap < 4 || gap > 36) ||
-    captionAudit.centerOffsets.some((offset) => offset > 3)
+    captionAudit.controlGaps.some((gap) => gap < 4 || gap > 36) ||
+    captionAudit.slotCenterOffsets.some((offset) => offset > 2) ||
+    captionAudit.slotBottomGaps.some((gap) => gap < 5 || gap > 28)
   )
-    fail(spec.name + ": the eight cabinet captions must be readable, centred on their round controls and separated from them.");
+    fail(spec.name + ": the eight cabinet captions must sit inside and centre on their own archive bays, above the round controls.");
   const forecourtMetrics = await inspectOverflow(
     page,
     spec.name + " Cabinet Forecourt",
@@ -1100,7 +1107,32 @@ async function runViewport(browser, spec) {
   await openMemoryWeaveSource(2, "photo-206");
   if (!(await page.locator("#game-action-4").isEnabled()))
     fail(spec.name + ": COMPARE did not unlock after both documentary endpoints were read.");
+  const scrollBeforeThreadConnect = await page.evaluate(() => {
+    const main = document.querySelector("#screen-content .crt-game-main");
+    const rail = document.querySelector("#screen-content .crt-game-trace-rail");
+    const mainMax = Math.max(0, (main?.scrollHeight || 0) - (main?.clientHeight || 0));
+    const railMax = Math.max(0, (rail?.scrollWidth || 0) - (rail?.clientWidth || 0));
+    if (main) main.scrollTop = Math.min(64, mainMax);
+    if (rail) rail.scrollLeft = Math.min(48, railMax);
+    return {
+      mainTop: main?.scrollTop ?? 0,
+      mainMax,
+      railLeft: rail?.scrollLeft ?? 0,
+      railMax,
+    };
+  });
   await activate(page.locator("#game-action-4"));
+  const scrollAfterThreadConnect = await page.evaluate(() => ({
+    mainTop: document.querySelector("#screen-content .crt-game-main")?.scrollTop ?? 0,
+    railLeft: document.querySelector("#screen-content .crt-game-trace-rail")?.scrollLeft ?? 0,
+  }));
+  if (
+    (scrollBeforeThreadConnect.mainMax > 12 &&
+      Math.abs(scrollAfterThreadConnect.mainTop - scrollBeforeThreadConnect.mainTop) > 2) ||
+    (scrollBeforeThreadConnect.railMax > 12 &&
+      Math.abs(scrollAfterThreadConnect.railLeft - scrollBeforeThreadConnect.railLeft) > 2)
+  )
+    fail(spec.name + ": connecting a THREAD reset the CRT reading position or horizontal trace position.");
   const documentaryConnectionRows = await page
     .locator("#screen-content .crt-game-thread-row")
     .evaluateAll((rows) =>
@@ -1224,6 +1256,21 @@ async function runViewport(browser, spec) {
   });
 
   const inspectMemoryWeaveNotebook = async (label) => {
+    // Preserve a non-zero position while temporarily entering Personal Tools.
+    const scrollBeforePersonalTools = await page.evaluate(() => {
+      const main = document.querySelector("#screen-content .crt-game-main");
+      const rail = document.querySelector("#screen-content .crt-game-trace-rail");
+      const mainMax = Math.max(0, (main?.scrollHeight || 0) - (main?.clientHeight || 0));
+      const railMax = Math.max(0, (rail?.scrollWidth || 0) - (rail?.clientWidth || 0));
+      if (main) main.scrollTop = Math.min(72, mainMax);
+      if (rail) rail.scrollLeft = Math.min(52, railMax);
+      return {
+        mainTop: main?.scrollTop ?? 0,
+        mainMax,
+        railLeft: rail?.scrollLeft ?? 0,
+        railMax,
+      };
+    });
     // CONTEXT remains control 07; the Notebook is a utility inside that shared hub.
     await activate(page.locator("#game-action-7"));
     await page.waitForFunction(
@@ -1555,6 +1602,17 @@ async function runViewport(browser, spec) {
       state: "visible",
       timeout: 10000,
     });
+    const scrollAfterPersonalTools = await page.evaluate(() => ({
+      mainTop: document.querySelector("#screen-content .crt-game-main")?.scrollTop ?? 0,
+      railLeft: document.querySelector("#screen-content .crt-game-trace-rail")?.scrollLeft ?? 0,
+    }));
+    if (
+      (scrollBeforePersonalTools.mainMax > 12 &&
+        Math.abs(scrollAfterPersonalTools.mainTop - scrollBeforePersonalTools.mainTop) > 2) ||
+      (scrollBeforePersonalTools.railMax > 12 &&
+        Math.abs(scrollAfterPersonalTools.railLeft - scrollBeforePersonalTools.railLeft) > 2)
+    )
+      fail(spec.name + ": returning from Personal Tools lost the previous THREADS reading position.");
     memoryWeaveActionCoverage.push(
       "FIELD NOTEBOOK / " + label + " / machine dialog / provenance caveats",
     );
