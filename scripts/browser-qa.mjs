@@ -828,10 +828,10 @@ async function runViewport(browser, spec) {
   const initialSlotEvidence = await page
     .locator("#screen-content .crt-game-slot-evidence")
     .innerText();
-  if (!/0\\s*\\/\\s*3 SOURCES READ/i.test(initialSlotEvidence))
+  if (!/0\s*\/\s*3 SOURCES READ/i.test(initialSlotEvidence))
     fail(spec.name + ": the PHOTO bay did not expose its three canonical game sources.");
   const photoBayIndicator = await page.locator("#photo .product-game-progress").innerText();
-  if (!/0\\s*\\/\\s*3 READ/i.test(photoBayIndicator))
+  if (!/0\s*\/\s*3 READ/i.test(photoBayIndicator))
     fail(spec.name + ": the physical PHOTO bay did not show its source progress.");
 
   await activate(
@@ -853,7 +853,7 @@ async function runViewport(browser, spec) {
   const returnedSlotEvidence = await page
     .locator("#screen-content .crt-game-slot-evidence")
     .innerText();
-  if (!/1\\s*\\/\\s*3 SOURCES READ/i.test(returnedSlotEvidence))
+  if (!/1\s*\/\s*3 SOURCES READ/i.test(returnedSlotEvidence))
     fail(spec.name + ": returning from photo-02 did not preserve its source-read state.");
 
   if (
