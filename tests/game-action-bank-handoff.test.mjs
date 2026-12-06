@@ -278,8 +278,10 @@ test("compact CRT panels route long-form content through the existing machine-ow
   );
   assert.ok(host.includes("ROUND BUTTONS / USE THE LABELS ON THE CABINET"));
   assert.match(host, /action === "slot"/, "the shared trace-navigation button must expose the archive-slot return action");
-  assert.match(host, /class="game-action-verb"/);
-  assert.match(host, /escapeHTML\(action.label\)/);
+  assert.match(host,/button\.querySelector\("\\[data-game-action-icon\\]"\)/);
+  assert.match(host,/button\.querySelector\("\\[data-game-action-label\\]"\)/);
+  assert.match(host,/verb\.textContent = action \? action\.label : ""/);
+  assert.match(css,/\.game-action-verb\\s*\\{/);
   assert.doesNotMatch(
     scene,
     /crt-game-tools|data-game-panel=/,
