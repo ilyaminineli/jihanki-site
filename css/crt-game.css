@@ -1624,3 +1624,167 @@
     font-size: 7px;
   }
 }
+
+/* Physical game controls carry their own verb labels, leaving the CRT for evidence. */
+#screen-content .crt-game-controls-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px 8px;
+  padding: 3px 5px;
+  font-size: 6.2px;
+  line-height: 1.25;
+}
+#screen-content .crt-game-controls-hint > span:first-child {
+  color: var(--jhk-color-gray-255-a-6500);
+}
+#screen-content .crt-game-controls-home {
+  white-space: nowrap;
+}
+
+/* Existing rectangular archive bays become evidence trays in game mode. */
+#products[data-game-active="true"] .product {
+  position: absolute;
+}
+#products:not([data-game-active="true"]) .product-game-evidence,
+#products:not([data-game-active="true"]) .product-game-progress {
+  display: none;
+}
+#products[data-game-active="true"] .product-game-evidence,
+#products[data-game-active="true"] .product-game-progress {
+  position: absolute;
+  z-index: 1;
+  left: 5px;
+  right: 5px;
+  display: block;
+  color: var(--jhk-color-gray-255-a-6500);
+  font: 700 9px/1.15 var(--jhk-font-mono);
+  letter-spacing: .035em;
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 1px 3px var(--jhk-color-gray-0-a-9000);
+}
+#products[data-game-active="true"] .product-game-evidence {
+  top: 13px;
+}
+#products[data-game-active="true"] .product-game-progress {
+  bottom: 14px;
+  color: var(--jhk-color-gray-255-a-8200);
+  font-size: 10px;
+}
+#products[data-game-active="true"] .product.is-game-source {
+  border-color: var(--jhk-color-gray-255-a-4200);
+  box-shadow:
+    inset 0 0 13px var(--jhk-color-gray-0-a-5500),
+    0 0 7px var(--jhk-color-gray-255-a-0800);
+}
+#products[data-game-active="true"] .product.is-game-selected {
+  outline: 2px solid var(--jhk-color-gray-235-a-7000);
+  outline-offset: 2px;
+}
+#products[data-game-active="true"] .product.is-game-source .product-game-evidence {
+  color: var(--jhk-color-gray-255-a-9000);
+}
+#screen-content .crt-game-slot-evidence {
+  display: grid;
+  gap: 5px;
+  margin: 8px 0 10px;
+  padding: 8px 9px;
+  border: 1px solid var(--jhk-color-gray-255-a-3000);
+  background: var(--jhk-color-gray-0-a-3000);
+  color: var(--jhk-color-gray-235-a-8200);
+}
+#screen-content .crt-game-slot-evidence__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 8px;
+  font: 700 8px/1.35 var(--jhk-font-mono);
+  letter-spacing: .04em;
+}
+#screen-content .crt-game-slot-evidence__header strong {
+  color: var(--jhk-color-gray-255-a-9000);
+}
+#screen-content .crt-game-slot-evidence > p {
+  margin: 0;
+  color: var(--jhk-color-gray-255-a-6500);
+  font: 7px/1.4 var(--jhk-font-reading);
+}
+#screen-content .crt-game-slot-evidence__sources {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#screen-content .crt-game-slot-evidence__sources li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  color: var(--jhk-color-gray-255-a-6800);
+  font: 7px/1.3 var(--jhk-font-mono);
+}
+#screen-content .crt-game-slot-evidence__sources li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#screen-content .crt-game-slot-evidence__sources li strong {
+  flex: 0 0 auto;
+  color: var(--jhk-color-gray-255-a-6200);
+  font-size: 6px;
+}
+#screen-content .crt-game-slot-evidence__sources li.is-read strong {
+  color: var(--jhk-color-gray-255-a-9500);
+}
+#screen-content .archive-item .archive-game-evidence {
+  display: block;
+  margin: 3px 0 0;
+  color: var(--jhk-color-gray-255-a-6200);
+  font: 700 6px/1.25 var(--jhk-font-mono);
+  letter-spacing: .05em;
+}
+#screen-content .archive-item.is-game-evidence-read .archive-game-evidence {
+  color: var(--jhk-color-gray-255-a-9000);
+}
+
+/* Pictogram + fixed verb on each existing round control. */
+.game-action-icon {
+  flex-direction: column;
+  gap: 2px;
+  width: 52px;
+  height: 34px;
+}
+.game-action-glyph {
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+}
+.game-action-verb {
+  display: block;
+  max-width: 100%;
+  color: currentColor;
+  font: 700 8px/1 var(--jhk-font-mono);
+  letter-spacing: -.025em;
+  white-space: nowrap;
+}
+.game-action-button:disabled {
+  opacity: .62;
+}
+@media (max-width: 560px) {
+  #products[data-game-active="true"] .product-game-evidence {
+    top: 10px;
+    font-size: 8px;
+  }
+  #products[data-game-active="true"] .product-game-progress {
+    bottom: 10px;
+    font-size: 9px;
+  }
+  #screen-content .crt-game-slot-evidence {
+    padding: 7px;
+  }
+  #screen-content .crt-game-slot-evidence__header {
+    font-size: 7px;
+  }
+}

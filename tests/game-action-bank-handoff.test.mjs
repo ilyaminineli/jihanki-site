@@ -272,8 +272,10 @@ test("compact CRT panels route long-form content through the existing machine-ow
     scene,
     /<p class="crt-game-description crt-game-orientation-visible">/,
   );
-  assert.ok(host.includes("01 INSPECT · 02 FOLLOW · 03 LISTEN · 04 COMPARE"));
-  assert.ok(host.includes("05 LOCATE · 06 PRESERVE · 07 CONTEXT · 08 RETURN"));
+  assert.ok(host.includes("ROUND BUTTONS / USE THE LABELS ON THE CABINET"));
+  assert.match(host, /class="game-action-verb"/);
+  assert.match(host, /escapeHTML\(action.label\)/);
+  assert.match(actionMapSource, /export function resolveCabinetSlotEvidence/);
   assert.doesNotMatch(
     scene,
     /crt-game-tools|data-game-panel=/,

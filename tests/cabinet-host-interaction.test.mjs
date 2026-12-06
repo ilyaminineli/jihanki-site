@@ -368,6 +368,12 @@ test("the active cabinet host exposes visitor impressions through the physical b
       );
       bank.buttons.forEach((button, index) => {
         assert.ok(button.title.startsWith(stableAccessibleNames[index]));
+        assert.ok(
+          button.label.innerHTML.includes('<span class="game-action-verb">' +
+            stableAccessibleNames[index].split(" — ")[0] +
+            "</span>"),
+          "the fixed verb must be visible on the physical control",
+        );
         assert.match(
           button.label.innerHTML,
           /^<svg\b[^>]*class="game-action-glyph"[^>]*aria-hidden="true"[^>]*focusable="false"/,
