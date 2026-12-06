@@ -288,7 +288,7 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.ok(host.includes('querySelectorAll(".product-game-evidence, .product-game-progress")'));
   assert.ok(host.includes(".forEach((node) => node.remove());"));
   assert.ok(host.includes('button.classList.toggle("is-game-source", hasSources);'));
-  assert.ok(host.includes('button.classList.toggle("is-game-selected"'));
+  assert.match(host, /button\\.classList\\.toggle\\(\\s*"is-game-selected"/);
   assert.doesNotMatch(host, /const evidenceText = hasSources|const progressText = hasSources/);
   for (const label of ["VIDEO", "PHOTO", "UTAU", "DOCS", "MUSIC", "SOUND", "NOTES", "PERF"])
     assert.ok(html.includes('aria-label="' + label + ' — '), "bay accessible name must start with visible label " + label);
