@@ -2754,3 +2754,285 @@
   outline-offset: -1px;
   scrollbar-color: var(--jhk-color-gray-255-a-5200) transparent;
 }
+
+
+/* JH-UI-007 / Expanded CRT reading surface after moving trace actions to B1–B8.
+   The A3 action rail no longer occupies the screen: A2 becomes the document reader
+   and A4 is a dedicated, legible machine-notice ticker. */
+#screen-content .crt-game-scene {
+  grid-template-rows: 24px minmax(0, 1fr) 42px;
+  align-content: stretch;
+  gap: 7px;
+  padding: 16px 17px 18px 16px;
+}
+
+#screen-content .crt-game-scene .crt-game-header {
+  grid-template-rows: 10px 10px;
+  gap: 2px;
+  height: 24px;
+}
+#screen-content .crt-game-scene .crt-game-header > span:first-child {
+  font-size: 8.5px;
+  line-height: 10px;
+  max-width: calc(100% - 76px);
+}
+#screen-content .crt-game-scene .crt-game-system-status {
+  font-size: 7.5px;
+  line-height: 10px;
+  max-width: calc(100% - 76px);
+}
+
+#screen-content .crt-game-scene .crt-game-main {
+  flex: 1 1 auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  gap: 7px;
+  padding: 1px 3px 7px 1px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+#screen-content .crt-game-scene .crt-game-heading {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-rows: auto auto;
+  gap: 4px;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+#screen-content .crt-game-scene .crt-game-heading .crt-game-kicker {
+  height: auto;
+  font: 9px/1.35 var(--jhk-font-mono);
+  letter-spacing: .08em;
+  white-space: normal;
+  overflow: visible;
+}
+#screen-content .crt-game-scene .crt-game-heading h1 {
+  display: block;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  overflow: visible;
+  font: 400 23px/1.18 var(--jhk-font-display);
+  letter-spacing: .025em;
+  overflow-wrap: anywhere;
+}
+#screen-content .crt-game-scene .crt-game-description {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  margin: 2px 0 4px;
+  overflow: visible;
+  font: 14px/1.62 var(--jhk-font-reading);
+  overflow-wrap: anywhere;
+}
+#screen-content .crt-game-scene .crt-game-stage {
+  display: block;
+  flex: 0 0 25px;
+  height: 25px;
+  min-height: 25px;
+  max-height: 25px;
+  margin: 3px 0 2px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-top: 1px solid var(--jhk-color-gray-255-a-2600);
+  border-bottom: 1px solid var(--jhk-color-gray-255-a-1600);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      var(--jhk-color-gray-255-a-0450) 0 1px,
+      transparent 1px 5px
+    ),
+    linear-gradient(90deg, var(--jhk-color-gray-0-a-1800), transparent 72%);
+}
+#screen-content .crt-game-scene .crt-game-stage-grid,
+#screen-content .crt-game-scene .crt-game-stage::before,
+#screen-content .crt-game-scene .crt-game-stage::after {
+  display: none;
+}
+#screen-content .crt-game-scene .crt-game-stage-label {
+  top: 4px;
+  right: 2px;
+  font: 8px/1.6 var(--jhk-font-mono);
+  letter-spacing: .08em;
+}
+#screen-content .crt-game-scene .crt-game-preview-state {
+  display: grid;
+  flex: 0 0 auto;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 3px 0 8px;
+}
+#screen-content .crt-game-scene .crt-game-preview-full-description {
+  margin: 0;
+  color: var(--jhk-color-gray-235-a-8500);
+  font: 13px/1.62 var(--jhk-font-reading);
+  overflow-wrap: anywhere;
+}
+
+#screen-content .crt-game-scene .crt-game-mechanism-state {
+  gap: 8px 14px;
+  margin: 7px 0;
+  padding: 10px 12px;
+}
+#screen-content .crt-game-scene .crt-game-mechanism-label {
+  font: 9px/1.45 var(--jhk-font-mono);
+}
+#screen-content .crt-game-scene .crt-game-mechanism-value {
+  font: 11px/1.5 var(--jhk-font-reading);
+}
+#screen-content .crt-game-scene .crt-game-thread-state {
+  gap: 9px;
+  margin: 7px 0;
+  padding: 12px 13px;
+}
+#screen-content .crt-game-scene .crt-game-thread-summary strong,
+#screen-content .crt-game-scene .crt-game-thread-row strong {
+  font: 700 11px/1.45 var(--jhk-font-mono);
+}
+#screen-content .crt-game-scene .crt-game-thread-summary span,
+#screen-content .crt-game-scene .crt-game-thread-row span {
+  font: 10px/1.45 var(--jhk-font-mono);
+}
+#screen-content .crt-game-scene .crt-game-thread-state ul {
+  gap: 6px;
+}
+#screen-content .crt-game-scene .crt-game-thread-row {
+  gap: 12px;
+  padding: 7px 0;
+}
+#screen-content .crt-game-scene .crt-game-thread-state p {
+  font: 11px/1.55 var(--jhk-font-reading);
+}
+
+#screen-content .crt-game-scene .crt-game-status {
+  display: grid;
+  grid-template-rows: 10px minmax(0, 1fr);
+  align-content: center;
+  align-items: stretch;
+  gap: 4px;
+  width: 100%;
+  height: 42px;
+  min-width: 0;
+  min-height: 42px;
+  margin: 0;
+  padding: 5px 0 2px;
+  overflow: hidden;
+  border: 0;
+  border-top: 1px solid var(--jhk-color-gray-255-a-3600);
+}
+#screen-content .crt-game-scene .crt-game-notice-label {
+  display: block;
+  color: var(--jhk-color-gray-255-a-6200);
+  font: 8px/10px var(--jhk-font-mono);
+  letter-spacing: .12em;
+}
+#screen-content .crt-game-scene .crt-game-notice {
+  display: block;
+  width: 100%;
+  height: 20px;
+  min-width: 0;
+  min-height: 20px;
+  max-height: 20px;
+  margin: 0;
+  padding: 1px 0 0;
+  overflow: hidden;
+  color: var(--jhk-color-gray-238);
+  font: 11px/18px var(--jhk-font-mono);
+  letter-spacing: .025em;
+  white-space: nowrap;
+  text-overflow: clip;
+}
+#screen-content .crt-game-scene .crt-game-notice-track {
+  display: flex;
+  width: max-content;
+  min-width: max-content;
+  align-items: center;
+  white-space: nowrap;
+}
+#screen-content .crt-game-scene .crt-game-notice-copy {
+  display: block;
+  flex: 0 0 auto;
+  padding-right: 5rem;
+  white-space: nowrap;
+}
+#screen-content .crt-game-scene .crt-game-notice:not(.is-scrolling) .crt-game-notice-copy[aria-hidden="true"] {
+  display: none;
+}
+#screen-content .crt-game-scene .crt-game-notice.is-scrolling .crt-game-notice-track {
+  animation: crt-notice-marquee var(--notice-duration, 24s) linear infinite;
+}
+#screen-content .crt-game-scene .crt-game-notice.is-scrolling:hover .crt-game-notice-track,
+#screen-content .crt-game-scene .crt-game-notice.is-scrolling:focus-within .crt-game-notice-track {
+  animation-play-state: paused;
+}
+@keyframes crt-notice-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 560px) {
+  #screen-content .crt-game-scene {
+    grid-template-rows: 24px minmax(0, 1fr) 42px;
+    gap: 6px;
+    padding: 13px 13px 15px 12px;
+  }
+  #screen-content .crt-game-scene .crt-game-heading h1 {
+    font-size: 19px;
+  }
+  #screen-content .crt-game-scene .crt-game-description {
+    font-size: 12px;
+    line-height: 1.58;
+  }
+  #screen-content .crt-game-scene .crt-game-preview-full-description {
+    font-size: 11.5px;
+  }
+  #screen-content .crt-game-scene .crt-game-thread-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+  #screen-content .crt-game-scene .crt-game-thread-row span {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #screen-content .crt-game-scene {
+    grid-template-rows: 24px minmax(0, 1fr) 56px;
+  }
+  #screen-content .crt-game-scene .crt-game-status {
+    grid-template-rows: 10px minmax(0, 1fr);
+    height: 56px;
+    min-height: 56px;
+  }
+  #screen-content .crt-game-scene .crt-game-notice {
+    height: auto;
+    min-height: 32px;
+    max-height: 32px;
+    overflow: auto;
+    white-space: normal;
+  }
+  #screen-content .crt-game-scene .crt-game-notice-track {
+    display: block;
+    width: auto;
+    min-width: 0;
+  }
+  #screen-content .crt-game-scene .crt-game-notice-copy {
+    padding: 0;
+    white-space: normal;
+  }
+  #screen-content .crt-game-scene .crt-game-notice-copy[aria-hidden="true"] {
+    display: none !important;
+  }
+  #screen-content .crt-game-scene .crt-game-notice.is-scrolling .crt-game-notice-track {
+    animation: none;
+  }
+}
