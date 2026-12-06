@@ -888,6 +888,16 @@ test("the CRT is a trace reader and leaves scene-specific actions on the physica
   assert.match(host, /homeButton\.addEventListener/);
   assert.doesNotMatch(host, /crt-game-trace-rail|crt-game-next-action|crt-game-actions-zone/);
   assert.doesNotMatch(host, /openArchiveEndpoint|crt-game-next-trigger/);
+  assert.match(host, /resolveCabinetTraceSymbol/);
+  assert.match(host, /crt-game-notice-track/);
+  assert.match(host, /syncSceneNoticeTicker/);
+  const css = await readFile(
+    new URL("../css/crt-game.css", import.meta.url),
+    "utf8",
+  );
+  assert.match(css, /grid-template-rows:\\s*24px\\s+minmax\\(0,\\s*1fr\\)\\s+42px/);
+  assert.match(css, /crt-notice-marquee/);
+  assert.match(css, /prefers-reduced-motion:\\s*reduce/);
 });
 
 test("game action verbs are separate captions, leaving the round buttons icon-only", async () => {
