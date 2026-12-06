@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { resolveCabinetTraceActions, resolveCabinetTraceLabel } from "../js/game/action-map.mjs";
+import { resolveCabinetTraceActions, resolveCabinetTraceLabel, resolveCabinetTraceSymbol } from "../js/game/action-map.mjs";
+import vm from "node:vm";
 
 const world = JSON.parse(
   await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
@@ -125,4 +126,47 @@ test("physical B1–B8 labels are compact uppercase names and preserve full worl
     "Open the documentary photograph",
     "the authored description remains unchanged for reading and accessible descriptions",
   );
+  assert.equal(resolveCabinetTraceSymbol({ id: "service-seam" }), "↪");
+  assert.equal(resolveCabinetTraceSymbol({ id: "archive-thread-entry" }), "⛓");
+  assert.equal(resolveCabinetTraceSymbol({ id: "channel-return" }), "↩");
+  assert.equal(resolveCabinetTraceSymbol({ id: "return-from-memory-weave" }), "↩");
+  assert.equal(resolveCabinetTraceSymbol({ id: "photo-two" }), "");
+});
+
+test("Return Seam and Archive Link both enter their declared scenes and return without losing visits", async () => {
+  const values = new Map();
+  const storage = {
+    getItem(key) { return values.has(key) ? values.get(key) : null; },
+    setItem(key, value) { values.set(key, String(value)); },
+    removeItem(key) { values.delete(key); },
+  };
+  const context = vm.createContext({ console, localStorage: storage });
+  context.window = context;
+  for (const path of [
+    "js/game-conditions.js",
+    "js/game-state.js",
+    "js/game-save.js",
+    "js/game-engine.js",
+  ]) {
+    const source = await readFile(new URL("../" + path, import.meta.url), "utf8");
+    vm.runInContext(source, context, { filename: path });
+  }
+  const engine = context.JIHANKI_GAME_ENGINE.create({ world, storage });
+
+  const seam = engine.performAction("service-seam");
+  assert.equal(seam.accepted, true, "B3 / RETURN SEAM must enter Return Channel");
+  assert.equal(engine.getSnapshot().machineDisplay.sceneId, "machine-interior");
+  const seamReturn = engine.performAction("channel-return");
+  assert.equal(seamReturn.accepted, true);
+  assert.equal(engine.getSnapshot().machineDisplay.sceneId, "cabinet-forecourt");
+
+  const archiveLink = engine.performAction("archive-thread-entry");
+  assert.equal(archiveLink.accepted, true, "B4 / ARCHIVE LINK must enter Memory Weave");
+  assert.equal(engine.getSnapshot().machineDisplay.sceneId, "memory-weave");
+  const archiveReturn = engine.performAction("return-from-memory-weave");
+  assert.equal(archiveReturn.accepted, true);
+  const finalSnapshot = engine.getSnapshot();
+  assert.equal(finalSnapshot.machineDisplay.sceneId, "cabinet-forecourt");
+  assert.ok(finalSnapshot.visitedSceneIds.includes("machine-interior"));
+  assert.ok(finalSnapshot.visitedSceneIds.includes("memory-weave"));
 });
