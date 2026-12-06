@@ -2391,3 +2391,350 @@
   color: var(--jhk-color-gray-255);
   text-shadow: 0 0 5px var(--jhk-color-gray-255-a-7000);
 }
+
+
+/* JH-UI-006 / CRT interaction zones aligned to the Figma Interaction zone map.
+   Machine-local safe rectangle: x216 y180 w466 h336 inside 904 × 1656.
+   The machine-screen scales this to 201.95 × 137.90 logical CSS pixels:
+   A1 18.06 / A2 75.52 / A3 21.35 / A4 13.13 with 3.28px inter-zone gaps. */
+#screen-content .crt-game-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 18.06px 75.52px 21.35px 13.13px;
+  align-content: start;
+  align-items: stretch;
+  gap: 3.28px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 18.53px 19.11px 20.54px 16.94px;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* A1 / system identity and state. The independent credit display occupies the
+   reserved right-hand column; both header lines remain fixed-height and clipped. */
+#screen .credit-display {
+  top: 18.53px;
+  right: 19.11px;
+  font-size: 6.5px;
+  line-height: 1.05;
+}
+#screen-content .crt-game-scene .crt-game-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 8px 8px;
+  align-content: center;
+  justify-content: start;
+  align-items: center;
+  gap: 1px;
+  width: calc(100% - 58px);
+  min-width: 0;
+  height: 18.06px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+}
+#screen-content .crt-game-scene .crt-game-header > span:first-child,
+#screen-content .crt-game-scene .crt-game-system-status {
+  display: block;
+  grid-column: 1;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: 700 6.1px/8px var(--jhk-font-mono);
+  letter-spacing: .055em;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+#screen-content .crt-game-scene .crt-game-system-status {
+  color: var(--jhk-color-gray-255-a-6200);
+  font-size: 5.8px;
+  font-weight: 400;
+}
+
+/* A2 / memory preview. Fixed band height prevents a longer scene title or
+   description from moving the controls or the status band below it. */
+#screen-content .crt-game-scene .crt-game-main {
+  display: flex;
+  flex: 0 0 75.52px;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  height: 75.52px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0 1px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--jhk-color-gray-255-a-2600) transparent;
+}
+#screen-content .crt-game-scene .crt-game-heading {
+  display: grid;
+  flex: 0 0 28px;
+  grid-template-rows: 7px 19px;
+  align-content: start;
+  gap: 1px;
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  overflow: hidden;
+}
+#screen-content .crt-game-scene .crt-game-heading .crt-game-kicker {
+  height: 7px;
+  min-width: 0;
+  font: 6px/7px var(--jhk-font-mono);
+  letter-spacing: .075em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#screen-content .crt-game-scene .crt-game-heading h1 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  height: 19px;
+  max-height: 19px;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font: 400 10.5px/1.05 var(--jhk-font-display);
+  letter-spacing: .035em;
+  overflow-wrap: anywhere;
+}
+#screen-content .crt-game-scene .crt-game-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  flex: 0 0 auto;
+  width: 100%;
+  height: 29px;
+  min-height: 29px;
+  max-height: 29px;
+  margin: 0;
+  overflow: hidden;
+  color: var(--jhk-color-gray-235-a-8500);
+  font: 7px/1.35 var(--jhk-font-reading);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+#screen-content .crt-game-scene .crt-game-stage {
+  position: relative;
+  flex: 0 0 7px;
+  height: 7px;
+  min-height: 7px;
+  max-height: 7px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-top: 1px solid var(--jhk-color-gray-255-a-2000);
+  background: transparent;
+}
+#screen-content .crt-game-scene .crt-game-stage-grid {
+  display: none;
+}
+#screen-content .crt-game-scene .crt-game-stage::before,
+#screen-content .crt-game-scene .crt-game-stage::after {
+  display: none;
+}
+#screen-content .crt-game-scene .crt-game-stage-label {
+  top: -1px;
+  right: 0;
+  color: var(--jhk-color-gray-255-a-4800);
+  font: 4.8px/6px var(--jhk-font-mono);
+  letter-spacing: .06em;
+}
+#screen-content .crt-game-scene .crt-game-preview-state {
+  display: grid;
+  flex: 0 0 auto;
+  gap: 3px;
+  min-width: 0;
+  margin: 0;
+  padding: 2px 0 0;
+}
+#screen-content .crt-game-scene .crt-game-preview-full-description {
+  margin: 0;
+  color: var(--jhk-color-gray-255-a-5400);
+  font: 6px/1.3 var(--jhk-font-reading);
+  overflow-wrap: anywhere;
+}
+
+/* A3 / one stable action band: recommended action at left, trace choices to
+   its right. No instructions are inserted as extra lines between controls. */
+#screen-content .crt-game-scene .crt-game-actions-zone {
+  display: flex;
+  flex: 0 0 21.35px;
+  align-items: stretch;
+  gap: 3px;
+  width: 100%;
+  height: 21.35px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+#screen-content .crt-game-scene .crt-game-next-action {
+  display: flex;
+  flex: 0 0 61px;
+  align-items: stretch;
+  justify-content: stretch;
+  width: 61px;
+  height: 21.35px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--jhk-color-gray-255-a-3400);
+  background: var(--jhk-color-gray-0-a-5200);
+}
+#screen-content .crt-game-scene .crt-game-next-kicker,
+#screen-content .crt-game-scene .crt-game-next-control,
+#screen-content .crt-game-scene .crt-game-next-guidance {
+  display: none;
+}
+#screen-content .crt-game-scene .crt-game-next-trigger {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 2px 3px;
+  border: 0;
+  background: transparent;
+  text-align: center;
+}
+#screen-content .crt-game-scene .crt-game-next-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  max-width: 100%;
+  max-height: 14px;
+  overflow: hidden;
+  color: var(--jhk-color-gray-238);
+  font: 700 5.5px/1.25 var(--jhk-font-mono);
+  letter-spacing: .015em;
+  overflow-wrap: anywhere;
+}
+#screen-content .crt-game-scene .crt-game-trace-rail {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: stretch;
+  gap: 3px;
+  width: auto;
+  height: 21.35px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--jhk-color-gray-255-a-3200) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+#screen-content .crt-game-scene .crt-game-trace-rail .crt-game-hotspot {
+  position: relative;
+  inset: auto;
+  display: grid;
+  flex: 0 0 56px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  justify-content: start;
+  gap: 3px;
+  width: 56px;
+  height: 18.5px;
+  min-width: 56px;
+  max-width: 56px;
+  min-height: 18.5px;
+  margin: 0;
+  padding: 2px 3px;
+  transform: none;
+  border: 1px solid var(--jhk-color-gray-255-a-3000);
+  background: var(--jhk-color-gray-0-a-8400);
+  color: var(--jhk-color-gray-235-a-9000);
+  text-align: left;
+  scroll-snap-align: start;
+}
+#screen-content .crt-game-scene .crt-game-trace-rail .crt-game-hotspot-index {
+  font: 5px/1 var(--jhk-font-mono);
+}
+#screen-content .crt-game-scene .crt-game-trace-rail .crt-game-hotspot-label {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  font: 700 5.1px/1.1 var(--jhk-font-mono);
+  letter-spacing: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+/* A4 / fixed single-line feedback area. Long status copy is retained in the
+   DOM/title but cannot increase the row height or push the action band. */
+#screen-content .crt-game-scene .crt-game-status {
+  display: flex;
+  flex: 0 0 13.13px;
+  align-items: center;
+  width: 100%;
+  height: 13.13px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-top: 1px solid var(--jhk-color-gray-255-a-2600);
+  color: var(--jhk-color-gray-255-a-7400);
+}
+#screen-content .crt-game-scene .crt-game-notice {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 8px;
+  min-width: 0;
+  min-height: 8px;
+  max-height: 8px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--jhk-color-gray-235-a-9200);
+  font: 5.7px/8px var(--jhk-font-mono);
+  letter-spacing: .02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Prevent unrelated global mobile typography overrides from changing the
+   four fixed bands when the cabinet is scaled down to a phone viewport. */
+@media (max-width: 560px) {
+  #screen-content .crt-game-scene .crt-game-heading h1 {
+    font-size: 10.5px;
+  }
+  #screen-content .crt-game-scene .crt-game-description {
+    font-size: 7px;
+  }
+  #screen-content .crt-game-scene .crt-game-trace-rail .crt-game-hotspot {
+    flex-basis: 56px;
+  }
+}
