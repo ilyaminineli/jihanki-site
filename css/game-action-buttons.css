@@ -133,3 +133,19 @@
     transition: none;
   }
 }
+
+
+/* Brighten the line-art controls against the worn metal cabinet surface. */
+#game-action-buttons .game-action-button {
+  color: var(--jhk-color-gray-255);
+}
+#game-action-buttons .game-action-icon {
+  opacity: 1;
+  filter: drop-shadow(0 0 2px var(--jhk-color-gray-255-a-4200));
+}
+#game-action-buttons .game-action-glyph {
+  stroke-width: 2.15;
+}
+#game-action-buttons .game-action-button:disabled {
+  opacity: 0.86;
+}
