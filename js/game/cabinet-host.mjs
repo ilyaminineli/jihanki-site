@@ -279,9 +279,10 @@ function syncCabinetSlotIndicators() {
     if (label) label.textContent = visibleLabel;
     button.dataset.gameHotspot = String(spot.id);
     button.disabled = false;
+    // The accessible name must contain the exact visible bay label (WCAG 2.5.3).
     button.setAttribute(
       "aria-label",
-      "B" + (index + 1) + " / " + String(spot.label || visibleLabel) + ". Open this trace action.",
+      visibleLabel + " — B" + (index + 1) + " / " + String(spot.label || visibleLabel),
     );
     button.title = String(spot.label || visibleLabel);
   });

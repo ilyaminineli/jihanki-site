@@ -879,6 +879,7 @@ test("scene trace actions are mapped to the eight cabinet bays while fixed round
   assert.ok(host.includes("products.addEventListener"));
   assert.ok(host.includes("performHotspot(spotId)"));
   assert.ok(host.includes("RETURN TO YOUR TRACE"));
+  assert.match(host, /visibleLabel \+ " — B" \+ \(index \+ 1\)/);
   assert.doesNotMatch(host, /crt-game-trace-rail|crt-game-next-action|crt-game-actions-zone/);
   assert.ok(shell.includes('#products[data-game-mode="true"]'));
   assert.equal(html.split('data-game-action-caption="button_').length - 1, 8);
