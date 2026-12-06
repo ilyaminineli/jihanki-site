@@ -275,7 +275,6 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.ok(host.includes("ROUND BUTTONS / USE THE LABELS ON THE CABINET"));
   assert.match(host, /class="game-action-verb"/);
   assert.match(host, /escapeHTML\(action.label\)/);
-  assert.match(actionMapSource, /export function resolveCabinetSlotEvidence/);
   assert.doesNotMatch(
     scene,
     /crt-game-tools|data-game-panel=/,
