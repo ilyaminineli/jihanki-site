@@ -899,7 +899,7 @@ test("the CRT is a trace reader and leaves scene-specific actions on the physica
     "utf8",
   );
   assert.match(css, /grid-template-rows:\s*24px\s+minmax\(0,\s*1fr\)/);
-  assert.match(css, /\.crt-game-reader\s*\{[^}]*grid-template-rows:\s*minmax\(0,\s*1fr\)\s+42px/s);
+  assert.match(css, /\.crt-game-reader\s*\{[^}]*grid-template-rows:\s*minmax\(0,\s*1fr\)\s+24px/s);
   assert.match(css, /crt-notice-marquee/);
   assert.match(css, /\.crt-game-scene \.crt-game-main\s*\{[^}]*overflow-y:\s*auto/s);
   assert.doesNotMatch(host, /crt-game-notice-panel/);
@@ -943,8 +943,8 @@ test("CRT status keeps A4 inside the integrated reader frame and omits duplicate
     readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
     readFile(new URL("../css/crt-game.css", import.meta.url), "utf8"),
   ]);
-  assert.match(host, /aria-label="A4 \/ Captions, errors, and feedback"/);
-  assert.match(host, /A4 \/ MACHINE NOTICE/);
+  assert.match(host, /aria-label="Machine notice ticker"/);
+  assert.doesNotMatch(host, /A4 \/ MACHINE NOTICE|crt-game-notice-label/);
   assert.match(host, /crt-game-notice-track/);
   assert.match(host, /crt-game-notice" tabindex="0" role="status" aria-live="polite"/);
   assert.doesNotMatch(host, /crt-game-notice-panel/);
@@ -953,6 +953,8 @@ test("CRT status keeps A4 inside the integrated reader frame and omits duplicate
   assert.match(machine, /screen\?\.querySelector\("\.crt-game-scene"\)/);
   assert.match(machine, /jihanki:machine-notice/);
   assert.match(styles, /\.crt-game-reader/);
+  assert.match(styles, /\.crt-game-status\s*\{[^}]*grid-template-rows:\s*minmax\(0,\s*1fr\)/s);
+  assert.match(styles, /\.crt-game-status\s*\{[^}]*height:\s*24px/s);
   assert.doesNotMatch(host, /crt-game-footnote|crt-game-exit-hint|HOME \/ EXIT/);
   assert.match(styles, /\.crt-game-controls-hint\s*\{\s*display:\s*none/s);
   assert.match(styles, /\.crt-game-notice\.is-scrolling \.crt-game-notice-track/);
