@@ -487,7 +487,12 @@ test("the active cabinet host exposes visitor impressions through the physical b
     // The scene-specific trace rail is now the upper field of B1–B8. Fixed round-action verbs stay on their lower plaques.
     assert.equal(products.buttons[0].dataset.gameHotspot, "photo-two");
     assert.equal(products.buttons[1].dataset.gameHotspot, "forecourt-hum");
-    assert.equal(products.buttons[0].productLabel.textContent, "Open the documentary photograph");
+    assert.equal(products.buttons[0].productLabel.textContent, "PHOTO-02");
+    assert.match(
+      products.buttons[0].getAttribute("aria-label"),
+      /^PHOTO-02 — B1 \/ Open the documentary photograph$/,
+      "the visible name is concise while the full authored description remains accessible",
+    );
     assert.deepEqual(
       [...bank.captions.values()].map((caption) => caption.textContent),
       ["INSPECT", "FOLLOW", "LISTEN", "COMPARE", "LOCATE", "PRESERVE", "CONTEXT", "RETURN"],
