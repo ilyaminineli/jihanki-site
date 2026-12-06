@@ -264,8 +264,6 @@ test("the active cabinet host exposes visitor impressions through the physical b
     slot.dataset.category = category;
     slot.productLabel = new FakeElementLabel("product-label-" + (index + 1));
     slot.productLabel.textContent = label;
-    slot.productGameActionLabel = new FakeElementLabel("product-game-action-" + (index + 1));
-    slot.productGameActionLabel.hidden = true;
     slot.setAttribute("aria-label", accessible);
     slot.title = accessible;
     return slot;
@@ -855,22 +853,24 @@ test("game action verbs are separate captions, leaving the round buttons icon-on
   assert.match(styles, /\.game-action-caption/);
 });
 
-test("scene trace actions are mapped to the eight cabinet bays, not duplicated in the CRT", async () => {
-  const [host, html, css] = await Promise.all([
+test("scene trace actions are mapped to the eight cabinet bays while fixed round captions remain in place", async () => {
+  const [host, html, shell, actionStyles] = await Promise.all([
     readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8"),
     readFile(new URL("../index.html", import.meta.url), "utf8"),
     readFile(new URL("../css/machine-shell.css", import.meta.url), "utf8"),
+    readFile(new URL("../css/crt-game.css", import.meta.url), "utf8"),
   ]);
   assert.match(host, /resolveCabinetTraceActions/);
-  assert.match(host, /products\.addEventListener/);
-  assert.match(host, /performHotspot\(spotId\)/);
+  assert.match(host, /products\\.addEventListener/);
+  assert.match(host, /performHotspot\\(spotId\\)/);
   assert.match(host, /RETURN TO YOUR TRACE/);
   assert.doesNotMatch(host, /class="crt-game-trace-rail"|crt-game-next-action|crt-game-actions-zone/);
-  assert.equal((html.match(/class="product-game-action-label"/g) || []).length, 8);
-  assert.match(css, /#products\[data-game-mode="true"\]/);
-  assert.match(css, /\.product-game-action-label/);
-  assert.equal((html.match(/data-game-control="button_\d"/g) || []).length, 8);
+  assert.match(shell, /#products\\[data-game-mode="true"\\]/);
+  assert.equal((html.match(/data-game-action-caption="button_\\d"/g) || []).length, 8);
+  assert.match(actionStyles, /#game-action-buttons \\.game-action-caption/);
+  assert.equal((html.match(/data-game-control="button_\\d"/g) || []).length, 8);
 });
+
 
 test("CRT status keeps one live message and omits duplicate physical control labels", async () => {
   const [host, styles] = await Promise.all([
