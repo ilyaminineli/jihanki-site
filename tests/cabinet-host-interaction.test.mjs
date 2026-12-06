@@ -430,7 +430,7 @@ test("the active cabinet host exposes visitor impressions through the physical b
       storage.getItem("jihanki.game-engine.save.v1"),
     );
     assert.ok(
-      pickupSave.state.inventory.some((item) => item.id === "obj-carbon-slip"),
+      pickupSave.state.inventoryObjectIds.includes("obj-carbon-slip"),
       "the physical MEMORY control must transfer the Carbon Slip into game inventory",
     );
     assert.deepEqual(audio.sequences, [["takeOff", "pickupClose"]]);
