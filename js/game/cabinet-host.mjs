@@ -653,15 +653,19 @@ function renderScene() {
     '</span><span class="crt-game-system-status">' +
     headerStatus +
     "</span></header>" +
-    '<section class="crt-game-main" aria-label="Machine display and interactions">' +
+    '<section class="crt-game-main" aria-label="A2 / Selected memory preview">' +
     '<div class="crt-game-heading"><span class="crt-game-kicker">' +
     escapeHTML(String(display.layer || "TRACE").toUpperCase()) +
     " / " +
     escapeHTML(truth) +
-    "</span><h1>" +
+    "</span><h1 title=\"" +
+    title +
+    "\">" +
     title +
     "</h1></div>" +
-    '<p class="crt-game-description crt-game-orientation-visible">' +
+    '<p class="crt-game-description crt-game-orientation-visible" title="' +
+    escapeHTML(orientation || description) +
+    '">' +
     escapeHTML(orientation || description) +
     "</p>" +
     '<section class="crt-game-stage ' +
@@ -675,14 +679,23 @@ function renderScene() {
         ? "RETURN / INTERNAL"
         : "SURFACE / FORECOURT") +
     "</span></section>" +
-    '<nav class="crt-game-trace-rail" aria-label="Horizontal scene trace actions">' +
-    renderHotspots(display) +
-    "</nav>" +
-    '<p class="crt-game-trace-rail-hint" aria-hidden="true">SCROLL OR SWIPE HORIZONTALLY TO FOLLOW THE TRACE · USE TAB TO FOCUS AN ACTION</p>' +
+    '<section class="crt-game-preview-state" aria-label="Additional scene and relationship status">' +
+    '<p class="crt-game-preview-full-description">' +
+    escapeHTML(description) +
+    "</p>" +
+    renderMechanismState(data) +
+    connectionState +
+    "</section>" +
+    "</section>" +
+    '<section class="crt-game-actions-zone" aria-label="A3 / Choose, confirm, or back">' +
     '<section class="crt-game-next-action" aria-label="Suggested next action">' +
-    '<span class="crt-game-next-kicker">NEXT ACTION</span>' +
+    '<span class="crt-game-next-kicker">NEXT</span>' +
     '<button type="button" class="crt-game-next-trigger" data-game-hotspot="' +
     escapeHTML(primaryAction.id) +
+    '" aria-label="' +
+    escapeHTML(primaryAction.label + " / " + primaryAction.control) +
+    '" title="' +
+    escapeHTML(guidance) +
     '">' +
     '<strong class="crt-game-next-title">' +
     escapeHTML(primaryAction.label) +
@@ -693,11 +706,14 @@ function renderScene() {
     '<p class="crt-game-next-guidance">' +
     escapeHTML(guidance) +
     "</p></section>" +
-    renderMechanismState(data) +
-    connectionState +
+    '<nav class="crt-game-trace-rail" aria-label="Other scene trace actions">' +
+    renderHotspots(display) +
+    "</nav>" +
     "</section>" +
     renderStableActionLegend() +
-    '<footer class="crt-game-status" aria-label="Game status and navigation"><p class="crt-game-notice" role="status" aria-live="polite">' +
+    '<footer class="crt-game-status" aria-label="A4 / Captions, errors, and feedback"><p class="crt-game-notice" role="status" aria-live="polite" title="' +
+    escapeHTML(notice || "SELECT A ROUND BUTTON OR A TRACE ACTION.") +
+    '">' +
     escapeHTML(
       notice || "SELECT A ROUND BUTTON OR A TRACE ACTION.",
     ) +
