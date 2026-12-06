@@ -558,8 +558,6 @@ function renderScene() {
   const data = snapshot();
   const display = data.machineDisplay;
   const interior = display.sceneId === "machine-interior";
-  const inventoryCount = (data.inventory || []).length;
-  const noteCount = (data.notebookEntries || []).length;
   const weave = display.sceneId === "memory-weave";
   const stage = weave
     ? "crt-memory-weave"
@@ -570,9 +568,6 @@ function renderScene() {
   const description = String(display.description || "").trim();
   const title = escapeHTML(display.title || "CABINET FORECOURT");
   const subtitle = escapeHTML(display.subtitle || display.layer || "CRT TRACE");
-  const persistence = data.persistence?.available
-    ? "LOCAL SAVE / ARCHIVE UNCHANGED"
-    : "SESSION ONLY / ARCHIVE UNCHANGED";
   const orientation = data.currentScene?.orientation || description;
   const mechanism = threeMarksMechanismState(data);
   const viewedArchive = new Set(data.viewedArchiveRecordIds || []);
@@ -650,10 +645,6 @@ function renderScene() {
     subtitle +
     '</span><span class="crt-game-system-status">' +
     headerStatus +
-    " · POCKET " +
-    inventoryCount +
-    " / NOTES " +
-    noteCount +
     "</span></header>" +
     '<section class="crt-game-main" aria-label="Machine display and interactions">' +
     '<div class="crt-game-heading"><span class="crt-game-kicker">' +
@@ -703,9 +694,7 @@ function renderScene() {
     escapeHTML(
       notice || "SELECT A ROUND BUTTON OR A TRACE ACTION.",
     ) +
-    '</p><p class="crt-game-footnote">' +
-    escapeHTML(persistence) +
-    '</p><span class="crt-game-exit-hint">HOME / EXIT</span></footer></main>'
+    "</p></footer></main>"
   );
 }
 
@@ -844,10 +833,8 @@ function renderNotebookEntry(entry, preview = false) {
     : "";
   return (
     '<li><div class="crt-game-list-heading"><strong>' +
-    escapeHTML(String(entry.truthLayer || "interpretive").toUpperCase()) +
-    "</strong><span>" +
-    escapeHTML(entry.kind || entry.type || "NOTE") +
-    "</span></div><p>" +
+    escapeHTML(String(entry.kind || entry.type || "FIELD NOTE").replace(/-/g, " ").toUpperCase()) +
+    "</strong></div><p>" +
     escapeHTML(shown) +
     "</p>" +
     sourceMarkup +
@@ -885,9 +872,7 @@ function renderPocket() {
           return (
             '<li class="crt-game-pocket-item"><div class="crt-game-list-heading"><strong>' +
             name +
-            "</strong><span>" +
-            escapeHTML(String(item.truthLayer || "fictional").toUpperCase()) +
-            '</span></div><p class="crt-game-item-preview">' +
+            "</strong></div><p class="crt-game-item-preview">' +
             escapeHTML(preview) +
             '</p><button type="button" class="crt-game-dialog-open crt-game-pocket-examine" data-game-dialog="pocket-details" data-game-object="' +
             escapeHTML(item.id) +
@@ -900,10 +885,7 @@ function renderPocket() {
     : '<li class="crt-game-empty-item">YOUR POCKET IS EMPTY.</li>';
   return (
     '<main class="crt-game crt-game-panel">' +
-    '<header class="crt-game-panel-header"><div><div class="crt-game-kicker">MACHINE / GAME INVENTORY</div><h2>POCKET</h2></div>' +
-    '<span class="crt-game-panel-count">' +
-    inventory.length +
-    " OBJECTS</span></header>" +
+    '<header class="crt-game-panel-header"><div><div class="crt-game-kicker">PERSONAL TOOLS</div><h2>POCKET</h2></div></header>' +
     '<p class="crt-game-panel-summary">Select an item to read its description and check where it can be used. Game items are separate from your archive collection and purchase receipts.</p>' +
     '<ul class="crt-game-list crt-game-pocket-list">' +
     list +
@@ -920,9 +902,7 @@ function renderNotebook() {
     ? visibleEntries.map((entry) => renderNotebookEntry(entry, true)).join("")
     : '<li class="crt-game-empty-item">NO ENTRIES YET. GAME DISCOVERIES AND YOUR FIELD NOTES WILL APPEAR HERE.</li>';
   const historyAction = entries.length
-    ? '<button type="button" class="crt-game-dialog-open" data-game-dialog="notebook-history">OPEN FIELD NOTEBOOK HISTORY / ' +
-      entries.length +
-      "</button>"
+    ? '<button type="button" class="crt-game-dialog-open" data-game-dialog="notebook-history">OPEN ALL FIELD NOTES</button>'
     : "";
   const canWrite = !data.persistence?.readOnly;
   const storageLabel = data.persistence?.available
@@ -946,10 +926,8 @@ function renderNotebook() {
     : "BACK TO MACHINE DISPLAY";
   return (
     '<main class="crt-game crt-game-panel">' +
-    '<header class="crt-game-panel-header"><div><div class="crt-game-kicker">MACHINE / GAME NOTES</div>' +
-    '<h2>FIELD NOTEBOOK</h2></div><span class="crt-game-panel-count">' +
-    entries.length +
-    " ENTRIES</span></header>" +
+    '<header class="crt-game-panel-header"><div><div class="crt-game-kicker">PERSONAL TOOLS</div>' +
+    "<h2>FIELD NOTEBOOK</h2></div></header>" +
     '<p class="crt-game-panel-summary">Recent game discoveries and notes you add. These entries stay in your game save and are not added to the archive.</p>' +
     '<ul class="crt-game-list">' +
     recentMarkup +
@@ -1083,10 +1061,11 @@ function renderStatus() {
         : "";
   return (
     '<main class="crt-game crt-game-panel">' +
-    '<header class="crt-game-panel-header"><div><div class="crt-game-kicker">MACHINE / GAME STATE</div>' +
-    '<h2>SAVE / STATUS</h2></div><span class="crt-game-panel-state">' +
+    '<header class="crt-game-panel-header"><div><div class="crt-game-kicker">PERSONAL TOOLS</div>' +
+    "<h2>SAVE / STATUS</h2></div></header>" +
+    '<p class="crt-game-panel-state" role="status">' +
     escapeHTML(storage) +
-    "</span></header>" +
+    "</p>" +
     '<p class="crt-game-panel-summary">Your game progress is saved in this browser. It is separate from archive records, your collection and purchase receipts.</p>' +
     migrationNotice +
     '<button type="button" class="crt-game-dialog-open" data-game-dialog="save-tools">BACKUP / IMPORT / RESET</button>' +
@@ -1109,9 +1088,9 @@ function renderContext() {
     world,
   });
   const utilities = [
-    ["pocket", "POCKET", "Objects currently carried by the machine"],
-    ["notebook", "FIELD NOTEBOOK", "Game discoveries and visitor impressions"],
-    ["status", "SAVE / STATUS", "Save scope, backup, import and reset"],
+    ["pocket", "POCKET", "Inspect carried objects"],
+    ["notebook", "FIELD NOTEBOOK", "Record discoveries and impressions"],
+    ["status", "SAVE / STATUS", "Manage and back up game progress"],
   ];
   const utilityMarkup = utilities
     .map(
@@ -1150,12 +1129,12 @@ function renderContext() {
     '<span class="crt-game-panel-state">' +
     escapeHTML(data.machineDisplay?.title || "CURRENT SCENE") +
     "</span></header>" +
-    '<p class="crt-game-panel-summary">The same action controls stay in the same positions. Open a utility or use a tool for this scene.</p>' +
+    '<p class="crt-game-panel-summary">Personal tools and machine operations for this scene.</p>' +
     '<section class="crt-game-context-section"><h3>PERSONAL TOOLS</h3><div class="crt-game-context-utilities">' +
     utilityMarkup +
     "</div></section>" +
     machineTools +
-    '<p class="crt-game-context-return">ROUND CONTROL 08 / RETURN TO THE CURRENT SCENE</p></main>'
+    "</main>"
   );
 }
 
