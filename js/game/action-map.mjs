@@ -428,3 +428,35 @@ export function resolveCabinetTraceActions(display = {}) {
     .slice(0, 8)
     .map(({ spot }) => spot);
 }
+
+
+const TRACE_SLOT_LABELS = Object.freeze({
+  "photo-two": "PHOTO-02",
+  "forecourt-hum": "IDLE SIGNAL",
+  "service-seam": "RETURN SEAM",
+  "archive-thread-entry": "ARCHIVE LINK",
+  "cabinet-face": "CABINET FACE",
+  "pickup-tray": "PICKUP TRAY",
+  "slip-slot": "CARBON SLIP",
+  "relay-plate": "RELAY PLATE",
+  "return-pipe": "RETURN PIPE",
+  "cooling-switch": "COOL RELAY",
+  "pulse-cycle-selector": "PIPE CYCLE",
+  "three-cut-marks": "THREE MARKS",
+  "channel-return": "RETURN",
+  "thread-photo-portal": "PORTAL PHOTO",
+  "thread-photo-interior": "INNER PHOTO",
+  "thread-diary": "FIELD DIARY",
+  "thread-bell": "BELL AUDIO",
+  "thread-work": "TUNNEL WORK",
+  "connect-tunnel-views": "LINK VIEWS",
+  "connect-field-work": "FIELD LINK",
+  "return-from-memory-weave": "RETURN",
+});
+
+/** Resolve a compact uppercase physical-slot label without mutating world data. */
+export function resolveCabinetTraceLabel(spot = {}) {
+  const id = String(spot?.id || "");
+  const label = TRACE_SLOT_LABELS[id] || spot?.shortLabel || spot?.label || id || "TRACE";
+  return String(label).trim().replace(/\s+/g, " ").toUpperCase();
+}
