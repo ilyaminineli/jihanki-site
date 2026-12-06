@@ -807,16 +807,26 @@ async function runViewport(browser, spec) {
     }
     const compareAction = await page
       .locator("#game-action-4")
-      .evaluate((button) => ({
-        disabled: button.disabled,
-        accessibleName: button.getAttribute("aria-label") || "",
-      }));
+      .evaluate((button) => {
+        const labelledBy = button.getAttribute("aria-labelledby");
+        const describedBy = button.getAttribute("aria-describedby");
+        return {
+          disabled: button.disabled,
+          accessibleName: labelledBy
+            ? document.getElementById(labelledBy)?.textContent?.trim() || ""
+            : "",
+          accessibleDescription: describedBy
+            ? document.getElementById(describedBy)?.textContent?.trim() || ""
+            : "",
+        };
+      });
     const returnAction = await page
       .locator("#game-action-8")
       .evaluate((button) => ({ disabled: button.disabled }));
     if (
       compareAction.disabled ||
-      !/COMPARE — Compare/i.test(compareAction.accessibleName) ||
+      !/^COMPARE$/i.test(compareAction.accessibleName) ||
+      !/Compare the relevant objects or archive records/i.test(compareAction.accessibleDescription) ||
       !returnAction.disabled
     )
       fail(spec.name + ": Forecourt must expose COMPARE and keep RETURN disabled at entry.");
@@ -856,11 +866,20 @@ async function runViewport(browser, spec) {
   const initialSlotEvidence = await page
     .locator("#screen-content .crt-game-slot-evidence")
     .innerText();
-  if (!/0\s*\/\s*3 SOURCES READ/i.test(initialSlotEvidence))
-    fail(spec.name + ": the PHOTO bay did not expose its three canonical game sources.");
-  const photoBayIndicator = await page.locator("#photo .product-game-progress").innerText();
-  if (!/0\s*\/\s*3 READ/i.test(photoBayIndicator))
-    fail(spec.name + ": the physical PHOTO bay did not show its source progress.");
+  const initialSourceRows = page.locator(
+    "#screen-content .crt-game-slot-evidence__sources li",
+  );
+  if (
+    !/TRACE SOURCES/i.test(initialSlotEvidence) ||
+    (await initialSourceRows.count()) !== 3 ||
+    (await initialSourceRows.locator(".is-unread").count()) !== 3 ||
+    /\\b\\d+\\s*\\/\\s*\\d+\\b/.test(initialSlotEvidence)
+  )
+    fail(spec.name + ": the PHOTO slot must list its three canonical sources without aggregate fractions.");
+  if (
+    (await page.locator("#photo .product-game-progress, #photo .product-game-evidence").count()) !== 0
+  )
+    fail(spec.name + ": the physical PHOTO bay must not display tiny record/trace counters.");
 
   await activate(
     page.locator('#screen-content .archive-item[data-archive-id="photo-02"]'),
@@ -881,8 +900,17 @@ async function runViewport(browser, spec) {
   const returnedSlotEvidence = await page
     .locator("#screen-content .crt-game-slot-evidence")
     .innerText();
-  if (!/1\s*\/\s*3 SOURCES READ/i.test(returnedSlotEvidence))
-    fail(spec.name + ": returning from photo-02 did not preserve its source-read state.");
+  const returnedSourceRows = page.locator(
+    "#screen-content .crt-game-slot-evidence__sources li",
+  );
+  const returnedReadRows = await returnedSourceRows.locator(".is-read").count();
+  const returnedUnreadRows = await returnedSourceRows.locator(".is-unread").count();
+  if (
+    returnedReadRows !== 1 ||
+    returnedUnreadRows !== 2 ||
+    /\\b\\d+\\s*\\/\\s*\\d+\\b/.test(returnedSlotEvidence)
+  )
+    fail(spec.name + ": returning from photo-02 must preserve per-record READ/UNREAD states without a fraction.");
 
   if (
     (await page
@@ -968,25 +996,31 @@ async function runViewport(browser, spec) {
   const memoryWeaveActionNames = await page
     .locator("#game-action-buttons button[data-game-control]")
     .evaluateAll((buttons) =>
-      buttons.map((button) => button.getAttribute("aria-label") || ""),
+      buttons.map((button) => {
+        const id = button.getAttribute("aria-labelledby");
+        return id ? document.getElementById(id)?.textContent?.trim() || "" : "";
+      }),
+    );
+  const memoryWeaveActionDescriptions = await page
+    .locator("#game-action-buttons button[data-game-control]")
+    .evaluateAll((buttons) =>
+      buttons.map((button) => {
+        const id = button.getAttribute("aria-describedby");
+        return id ? document.getElementById(id)?.textContent?.trim() || "" : "";
+      }),
     );
   const expectedMemoryActionNames = [
-    /^INSPECT — /i,
-    /^FOLLOW — /i,
-    /^LISTEN — /i,
-    /^COMPARE — /i,
-    /^LOCATE — /i,
-    /^PRESERVE — /i,
-    /^CONTEXT — /i,
-    /^RETURN — /i,
+    "INSPECT", "FOLLOW", "LISTEN", "COMPARE",
+    "LOCATE", "PRESERVE", "CONTEXT", "RETURN",
   ];
   if (
     memoryWeaveActionNames.length !== expectedMemoryActionNames.length ||
     expectedMemoryActionNames.some(
-      (pattern, index) => !pattern.test(memoryWeaveActionNames[index] || ""),
-    )
+      (name, index) => memoryWeaveActionNames[index] !== name,
+    ) ||
+    memoryWeaveActionDescriptions.some((description) => !description)
   )
-    fail(spec.name + ": Memory Weave does not keep the shared eight-button verb vocabulary.");
+    fail(spec.name + ": Memory Weave must keep the shared eight visible verb names and accessible descriptions.");
 
   const openMemoryWeaveSource = async (buttonNumber, recordId) => {
     await activate(page.locator("#game-action-" + buttonNumber));
@@ -1737,15 +1771,18 @@ async function runViewport(browser, spec) {
     path: location.pathname,
     currentView: window.JIHANKI_MACHINE?.getState?.().currentView || null,
     screenText: document.getElementById("screen-content")?.innerText || "",
-    actionTwoName:
-      document.getElementById("game-action-2")?.getAttribute("aria-label") || "",
+    actionTwoName: (() => {
+      const button = document.getElementById("game-action-2");
+      const id = button?.getAttribute("aria-labelledby");
+      return id ? document.getElementById(id)?.textContent?.trim() || "" : "";
+    })(),
   }));
   if (
     returnChannel.path !== new URL(cabinetUrl).pathname ||
     returnChannel.currentView !== "game"
   )
     fail(spec.name + ": Return Channel did not remain in the original cabinet CRT.");
-  if (!/FOLLOW — Follow the next connected trace or record/i.test(returnChannel.actionTwoName))
+  if (!/^FOLLOW$/i.test(returnChannel.actionTwoName))
     fail(spec.name + ": Return Channel changed the permanent FOLLOW control label.");
 
   const returnChannelActionCoverage = [
