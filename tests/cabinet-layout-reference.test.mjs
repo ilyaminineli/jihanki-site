@@ -166,7 +166,7 @@ test("game scene is a readable CRT reader while trace actions live in the physic
   assert.match(host, /A2 and A3 \/ Expanded scene reader/);
   assert.match(host, /A4 \/ Captions, errors, and feedback/);
   assert.match(styles, /\.crt-game-main[\s\S]*overflow-y:\s*auto/);
-  assert.match(styles, /\.crt-game-reader\s*\{[\s\S]*?grid-template-rows:\s*minmax\(0,\s*1fr\)\s+42px/);
+  assert.match(styles, /\.crt-game-reader\s*\{[\s\S]*?grid-template-rows:\s*minmax\(0,\s*1fr\)\s+24px/);
   assert.match(host, /class="crt-game-reader"/);
 });
 
