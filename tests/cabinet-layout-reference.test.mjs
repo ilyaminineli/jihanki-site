@@ -153,7 +153,7 @@ test("game scene is a readable CRT reader while trace actions live in the physic
     read("js/game/cabinet-host.mjs"),
     read("css/crt-game.css"),
   ]);
-  for (const cls of ["crt-game-shell", "crt-game-header", "crt-game-main", "crt-game-status"]) {
+  for (const cls of ["crt-game-shell", "crt-game-header", "crt-game-reader", "crt-game-main", "crt-game-status"]) {
     assert.ok(host.includes(cls), "active game host uses " + cls);
     assert.ok(styles.includes("." + cls), "game stylesheet owns " + cls);
   }
@@ -166,5 +166,7 @@ test("game scene is a readable CRT reader while trace actions live in the physic
   assert.match(host, /A2 and A3 \/ Expanded scene reader/);
   assert.match(host, /A4 \/ Captions, errors, and feedback/);
   assert.match(styles, /\.crt-game-main[\s\S]*overflow-y:\s*auto/);
+  assert.match(styles, /\.crt-game-reader\s*\{[\s\S]*?grid-template-rows:\s*minmax\(0,\s*1fr\)\s+42px/);
+  assert.match(host, /class="crt-game-reader"/);
 });
 
