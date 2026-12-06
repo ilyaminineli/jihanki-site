@@ -739,6 +739,13 @@ test("the active cabinet host exposes visitor impressions through the physical b
     assert.equal(currentView, "home");
     assert.equal(bank.hidden, true);
     assert.match(elements["screen-content"].innerHTML, /JIHANKI HOME/);
+    assert.equal(products.buttons[0].productLabel.textContent, "VIDEO");
+    assert.equal(products.buttons[0].dataset.gameHotspot, undefined);
+    assert.equal(
+      products.buttons[0].getAttribute("aria-label"),
+      "VIDEO — Browse video archive",
+      "outside game mode the original archive category label and accessible name return",
+    );
     assert.equal(
       storage.getItem("jihanki.game-engine.save.v1"),
       saveBeforeExit,
@@ -932,35 +939,18 @@ test("Context utility cards stay in document flow above the scene-specific machi
 });
 
 
-test("cabinet category bays show names rather than tiny record and trace counters", async () => {
-  const host = await readFile(
-    new URL("../js/game/cabinet-host.mjs", import.meta.url),
-    "utf8",
-  );
-  const styles = await readFile(
-    new URL("../css/crt-game.css", import.meta.url),
-    "utf8",
-  );
-  const syncStart = host.indexOf("function syncCabinetSlotIndicators()");
-  const syncEnd = host.indexOf("function updateArchiveSlotEvidence()", syncStart);
-  const sync = host.slice(syncStart, syncEnd);
-  assert.ok(syncStart >= 0 && syncEnd > syncStart);
-  assert.match(sync, /querySelectorAll\("\.product-game-evidence, \.product-game-progress"\)/);
-  assert.match(sync, /node\.remove\(\)/);
-  assert.doesNotMatch(sync, /model\.sourceCount\s*\+|model\.recordCount\s*\+|model\.readCount\s*\+/);
-  assert.doesNotMatch(sync, /TRACE SOURCE|ARCHIVE RECORDS|SOURCES READ/);
-
-  const slotStart = host.indexOf("function updateArchiveSlotEvidence()");
-  const slotEnd = host.indexOf("function recordById()", slotStart);
-  const slot = host.slice(slotStart, slotEnd);
-  assert.doesNotMatch(slot, /model\.readCount\s*\+|model\.sourceCount\s*\+.*SOURCES READ/);
-
-  const connectionStart = host.indexOf("function renderArchiveConnectionState(data)");
-  const connectionEnd = host.indexOf("function questSummary(", connectionStart);
-  const connection = host.slice(connectionStart, connectionEnd);
-  assert.doesNotMatch(connection, /viewedCount|SOURCES READ|READ [\"']\s*\+/);
-  assert.match(connection, /SOURCE RECORDS TO REVIEW/);
-
-  assert.match(styles, /#game-action-buttons \.game-action-caption\s*\{[^}]*font:\s*700 22px/);
-  assert.match(styles, /@media \(max-width: 560px\)[\s\S]*?#game-action-buttons \.game-action-caption\s*\{[^}]*font-size:\s*26px/);
+test("physical bays show scene actions only during gameplay and restore archive categories after exit", async () => {
+  const [host, html, css] = await Promise.all([
+    readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+    readFile(new URL("../css/machine-shell.css", import.meta.url), "utf8"),
+  ]);
+  assert.match(host, /resolveCabinetTraceActions/);
+  assert.match(host, /data-game-hotspot/);
+  assert.match(host, /RETURN TO YOUR TRACE/);
+  assert.equal((html.match(/class="product-label"/g) || []).length, 8);
+  assert.equal((html.match(/data-game-action-caption="button_\\d"/g) || []).length, 8);
+  assert.match(css, /#products\[data-game-mode="true"\]/);
+  assert.match(css, /\.product-label/);
 });
+
