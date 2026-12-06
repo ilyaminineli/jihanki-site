@@ -475,6 +475,19 @@
     );
   }
   function showMessage(title, subtitle, footer) {
+    const message = [title, subtitle, footer].filter(Boolean).join(". ");
+    if (screen?.querySelector(".crt-game-scene")) {
+      // Machine feedback must not replace the active game DOM. The game host
+      // owns the CRT scene and routes this message into its A4 running ticker.
+      announce(message);
+      window.dispatchEvent(
+        new window.CustomEvent("jihanki:machine-notice", {
+          detail: { message },
+        }),
+      );
+      updateCreditDisplay();
+      return;
+    }
     const creditFeedback =
       title === "COIN ACCEPTED"
         ? "accepted"
