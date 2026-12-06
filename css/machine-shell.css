@@ -529,7 +529,7 @@ button {
 /* Selected trace actions with conventional meanings use pictograms rather than
    repeating a full verb in the upper bay; the button keeps its spoken label. */
 #products[data-game-mode="true"] .product.is-game-trace-symbol .product-label {
-  font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", sans-serif;
+  font-family: var(--jhk-font-terminal);
   font-size: 39px;
   font-weight: 400;
   line-height: 1;
