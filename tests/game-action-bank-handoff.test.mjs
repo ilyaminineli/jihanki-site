@@ -307,7 +307,17 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.match(css, /#screen-content \.crt-game-composer > summary\s*\{[^}]*min-height:\s*44px/);
   assert.match(css, /#screen-content \.crt-game-header > span:first-child\s*\{[^}]*max-width:\s*calc\(100% - 88px\)/);
   assert.match(css, /#screen-content \.crt-game-system-status\s*\{[^}]*flex:\s*0 0 100%/);
-  assert.match(css, /#game-action-buttons \.game-action-caption\[data-game-action-caption="button_1"\]\s*\{\s*left:\s*82px;\s*top:\s*832px;/);
+  assert.match(css, /#game-action-buttons \.game-action-caption\s*\{[^}]*width:\s*143\.13px/);
+  assert.match(css, /#game-action-buttons \.game-action-caption\[data-game-action-caption="button_1"\]\s*\{\s*left:\s*80\.44px;\s*top:\s*832px;/);
+  assert.match(css, /#game-action-buttons \.game-action-caption\[data-game-action-caption="button_5"\]\s*\{\s*left:\s*81\.44px;\s*top:\s*1154px;/);
+  assert.match(css, /#game-action-buttons \.game-action-glyph\s*\{[^}]*stroke-width:\s*2\.15/);
+  assert.match(css, /#game-action-buttons \.game-action-icon\s*\{[^}]*opacity:\s*1/);
+  assert.match(host, /GAME_SCROLL_REGION_SELECTORS = Object\.freeze\(\[\s*"\.crt-game",\s*"\.crt-game-main",\s*"\.crt-game-trace-rail"/);
+  assert.match(host, /gameScrollPositions\.set\(activeGameScrollKey, positions\)/);
+  assert.match(host, /region\.scrollTop = position\.top/);
+  assert.match(host, /region\.scrollLeft = position\.left/);
+  assert.match(host, /restoreGameScroll\(viewKey\)/);
+  assert.match(host, /restoreGameScroll\(returnViewKey\)/);
   assert.ok(host.includes('"is-game-selected"'));
   assert.doesNotMatch(host, /const evidenceText = hasSources|const progressText = hasSources/);
   for (const label of ["VIDEO", "PHOTO", "UTAU", "DOCS", "MUSIC", "SOUND", "NOTES", "PERF"])
