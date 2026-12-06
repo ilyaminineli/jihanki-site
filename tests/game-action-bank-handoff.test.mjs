@@ -318,7 +318,8 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.match(css, /#game-action-buttons \.game-action-caption\[data-game-action-caption="button_5"\]\s*\{\s*left:\s*81\.44px;\s*top:\s*1154px;/);
   assert.match(css, /#game-action-buttons \.game-action-glyph\s*\{[^}]*stroke-width:\s*2\.15/);
   assert.match(css, /#game-action-buttons \.game-action-icon\s*\{[^}]*opacity:\s*1/);
-  assert.match(host, /GAME_SCROLL_REGION_SELECTORS = Object\.freeze\(\[\s*"\.crt-game",\s*"\.crt-game-main",\s*"\.crt-game-trace-rail"/);
+  assert.match(host, /GAME_SCROLL_REGION_SELECTORS = Object\.freeze\(\[\s*"\.crt-game",\s*"\.crt-game-main"\s*\]\)/);
+  assert.doesNotMatch(host, /GAME_SCROLL_REGION_SELECTORS[^;]*crt-game-trace-rail/);
   assert.match(host, /gameScrollPositions\.set\(activeGameScrollKey, positions\)/);
   assert.match(host, /region\.scrollTop = position\.top/);
   assert.match(host, /region\.scrollLeft = position\.left/);
