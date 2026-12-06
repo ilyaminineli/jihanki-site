@@ -600,6 +600,24 @@ async function runViewport(browser, spec) {
         ": action controls are missing accessible names: " +
         forecourt.missingNames.join(", "),
     );
+
+  const captionAudit = await page.evaluate(() => {
+    const captions = [
+      ...document.querySelectorAll("#game-action-buttons .game-action-caption"),
+    ];
+    return {
+      count: captions.length,
+      labels: captions.map((node) => node.textContent.trim()),
+      heights: captions.map((node) => node.getBoundingClientRect().height),
+      fontSizes: captions.map((node) => parseFloat(getComputedStyle(node).fontSize)),
+    };
+  });
+  if (
+    captionAudit.count !== 8 ||
+    captionAudit.labels.some((label) => !label) ||
+    captionAudit.heights.some((height) => height < 9)
+  )
+    fail(spec.name + ": the eight cabinet action captions are missing or too small at the current viewport.");
   const forecourtMetrics = await inspectOverflow(
     page,
     spec.name + " Cabinet Forecourt",
