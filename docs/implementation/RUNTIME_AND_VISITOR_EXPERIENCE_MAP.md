@@ -67,9 +67,9 @@ During an active game scene, the eight upper rectangular cabinet slots become th
 
 Physical bay labels are short, uppercase and limited to twelve characters. Full authored hotspot descriptions remain unchanged in the game data and are preserved in accessible descriptions.
 
-The CRT no longer contains a duplicate horizontal rail or a separate NEXT action card. It is reserved for the current scene title, orientation, machine state, relationship evidence and the selected canonical archive record. The active-scene reader now uses a flexible, vertically scrollable A2 region instead of the former short fixed-height preview. Scene titles, orientation, explanatory copy, mechanism state and relationship rows use a larger reading scale; the entire authored text remains available by scrolling.
+The CRT no longer contains a duplicate horizontal rail or a separate NEXT action card. It is reserved for the current scene title, orientation, machine state, relationship evidence and the selected canonical archive record. The active-scene reader is one flexible, vertically scrollable surface beneath the fixed system header. Its scene heading, machine notice, orientation, explanatory copy, mechanism state and relationship rows all live in the same reading flow, with a larger reading scale and no fixed-height text bands.
 
-A4 is now a dedicated machine-notice strip. It has a visible zone label and a larger notice line; lengthy status messages move continuously through the strip rather than being truncated. The full message remains the live-region text, and reduced-motion users receive a wrapped, manually scrollable notice instead of animation. The former A3 rail row is removed from the CRT grid, so A2 expands into that freed space.
+The previous A3 rail and A4 footer are not separate CRT regions. MACHINE NOTICE now appears directly beneath the scene title inside the reader as a live, wrapping text block. Updates replace the current message in place; long notices continue onto additional lines and are read by scrolling the same surface. This removes the separate ticker/footer and gives the scene text the full remaining CRT height.
 
 The upper slot fields use pictograms for conventional direction/link actions (↪ seam, ⛓ archive link, ↩ return). Their accessible names retain the human-readable action and full authored hotspot description.
 
