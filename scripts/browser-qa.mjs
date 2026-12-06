@@ -894,12 +894,12 @@ async function runViewport(browser, spec) {
   await slotReturnPanel.waitFor({ state: "visible", timeout: 10000 });
   await activate(slotReturnPanel.locator('[data-game-trace-action="slot"]'));
   await page.locator("#screen-content .crt-game-slot-evidence").waitFor({
-    state: "visible",  const returnedSlotEvidence = await page
+    state: "visible",
+    timeout: 10000,
+  });
+  const returnedSlotEvidence = await page
     .locator("#screen-content .crt-game-slot-evidence")
     .innerText();
-  const returnedSourceRows = page.locator(
-    "#screen-content .crt-game-slot-evidence__sources li",
-  );
   const returnedReadRows = await page.locator(
     "#screen-content .crt-game-slot-evidence__sources li.is-read",
   ).count();
@@ -911,7 +911,7 @@ async function runViewport(browser, spec) {
     returnedUnreadRows !== 2 ||
     new RegExp("\\d+\\s*/\\s*\\d+").test(returnedSlotEvidence)
   )
-    fail(spec.name + ": returning from photo-02 must preserve per-record READ/UNREAD states without a fraction.");ates without a fraction.");
+    fail(spec.name + ": returning from photo-02 must preserve per-record READ/UNREAD states without a fraction.");
 
   if (
     (await page
