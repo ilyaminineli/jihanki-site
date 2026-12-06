@@ -730,7 +730,7 @@ function renderScene() {
     ) +
     '</p><p class="crt-game-footnote">' +
     escapeHTML(persistence) +
-    "</p></footer></main>"
+    '</p><span class="crt-game-exit-hint">HOME / EXIT</span></footer></main>'
   );
 }
 
