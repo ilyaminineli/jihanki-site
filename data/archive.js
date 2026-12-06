@@ -504,7 +504,7 @@ const ARCHIVE = {
     {
       id: "photo-25",
       title: "The lanterns gather at the water’s edge",
-      date: "2026",
+      date: "2026-08-16",
       type: "image",
       category: "photo",
       group: "Festival / Oishi Park",
@@ -534,7 +534,7 @@ const ARCHIVE = {
     {
       id: "photo-27",
       title: "A written lantern message",
-      date: "2026",
+      date: "2026-08-16",
       type: "image",
       category: "photo",
       group: "Festival / Oishi Park",
