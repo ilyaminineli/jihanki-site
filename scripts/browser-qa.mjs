@@ -990,19 +990,20 @@ async function runViewport(browser, spec) {
       const actual = [
         "#screen-content .crt-game-header",
         "#screen-content .crt-game-main",
+        "#screen-content .crt-game-status",
       ].map((selector) => ({ selector, rect: read(selector) }));
-      const noticePanel = read("#screen-content .crt-game-notice-panel");
+      const notice = read("#screen-content .crt-game-notice");
+      const statusBand = actual[2]?.rect;
+      const tickerInsideA4 = Boolean(
+        notice && statusBand &&
+        notice.left >= statusBand.left - 1 &&
+        notice.top >= statusBand.top - 1 &&
+        notice.left + notice.width <= statusBand.left + statusBand.width + 1 &&
+        notice.top + notice.height <= statusBand.top + statusBand.height + 1
+      );
       const credit = read("#screen .credit-display");
       const headerText = read("#screen-content .crt-game-header > span:first-child");
       const headerStatus = read("#screen-content .crt-game-system-status");
-      const reader = actual[1]?.rect;
-      const noticeInsideReader = Boolean(
-        noticePanel && reader &&
-        noticePanel.left >= reader.left - 1 &&
-        noticePanel.top >= reader.top - 1 &&
-        noticePanel.left + noticePanel.width <= reader.left + reader.width + 1 &&
-        noticePanel.top + noticePanel.height <= reader.top + reader.height + 1
-      );
       const intersects = (a, b) =>
         Boolean(a && b && a.left < b.left + b.width && a.left + a.width > b.left &&
           a.top < b.top + b.height && a.top + a.height > b.top);
@@ -1014,8 +1015,8 @@ async function runViewport(browser, spec) {
           bottom: screenRect.bottom,
         },
         actual,
-        noticePanel,
-        noticeInsideReader,
+        notice,
+        tickerInsideA4,
         credit,
         creditOverlapsHeaderText: intersects(credit, headerText),
         creditOverlapsHeaderStatus: intersects(credit, headerStatus),
@@ -1025,7 +1026,7 @@ async function runViewport(browser, spec) {
   const initialInteractionZones = await readInteractionZoneGeometry();
   const zones = initialInteractionZones?.actual || [];
   if (
-    zones.length !== 2 ||
+    zones.length !== 3 ||
     zones.some(({ rect }) => !rect || rect.width <= 0 || rect.height <= 0) ||
     zones.some(({ rect }) =>
       rect.left < initialInteractionZones.screen.left ||
@@ -1034,12 +1035,13 @@ async function runViewport(browser, spec) {
       rect.top + rect.height > initialInteractionZones.screen.bottom
     ) ||
     zones[0].rect.top + zones[0].rect.height > zones[1].rect.top + 2 ||
-    !initialInteractionZones.noticeInsideReader
+    zones[1].rect.top + zones[1].rect.height > zones[2].rect.top + 2 ||
+    !initialInteractionZones.tickerInsideA4
   )
     fail(
       spec.name +
-        ": the CRT header and unified scroll reader must remain in the screen safe area, with MACHINE NOTICE inside the reader. " +
-        JSON.stringify({ zones, noticePanel: initialInteractionZones.noticePanel }),
+        ": A2/A3 must share one reader while A4 remains a separate visible ticker within the screen safe area. " +
+        JSON.stringify({ zones, notice: initialInteractionZones.notice }),
     );
   if (
     !initialInteractionZones?.credit ||
