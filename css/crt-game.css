@@ -2740,3 +2740,12 @@
     flex-basis: 56px;
   }
 }
+
+
+/* A2 is the only vertically scrollable scene region. Make it keyboard reachable
+   and show a restrained focus cue so the independent reading surface is discoverable. */
+#screen-content .crt-game-scene .crt-game-main:focus-visible {
+  outline: 1px solid var(--jhk-color-gray-255-a-5200);
+  outline-offset: -1px;
+  scrollbar-color: var(--jhk-color-gray-255-a-5200) transparent;
+}
