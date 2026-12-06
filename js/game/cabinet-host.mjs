@@ -136,6 +136,11 @@ function announce(message) {
   updateSceneNotice();
 }
 
+window.addEventListener("jihanki:machine-notice", (event) => {
+  const message = String(event.detail?.message || "").trim();
+  if (message) announce(message);
+});
+
 function snapshot() {
   lastSnapshot = engine.getSnapshot();
   return lastSnapshot;
@@ -563,6 +568,7 @@ function renderScene() {
     '</span><span class="crt-game-system-status">' +
     headerStatus +
     "</span></header>" +
+    '<section class="crt-game-reader" aria-label="CRT reader / A2–A4">' +
     '<section class="crt-game-main" aria-label="A2 and A3 / Expanded scene reader" tabindex="0">' +
     '<div class="crt-game-heading"><span class="crt-game-kicker">' +
     escapeHTML(String(display.layer || "TRACE").toUpperCase()) +
@@ -604,7 +610,7 @@ function renderScene() {
     escapeHTML(notice || "SELECT A TRACE ACTION IN B1–B8.") +
     '</span><span class="crt-game-notice-copy" aria-hidden="true">' +
     escapeHTML(notice || "SELECT A TRACE ACTION IN B1–B8.") +
-    "</span></span></p></footer></main>"
+    "</span></span></p></footer></section></main>"
   );
 }
 
