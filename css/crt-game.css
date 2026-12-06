@@ -2429,7 +2429,7 @@
   justify-content: start;
   align-items: center;
   gap: 1px;
-  width: calc(100% - 58px);
+  width: 100%;
   min-width: 0;
   height: 18.06px;
   min-height: 0;
@@ -2447,6 +2447,7 @@
   margin: 0;
   padding: 0;
   border: 0;
+  max-width: calc(100% - 58px);
   font: 700 6.1px/8px var(--jhk-font-mono);
   letter-spacing: .055em;
   text-align: left;
