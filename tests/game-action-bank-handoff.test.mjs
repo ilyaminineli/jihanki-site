@@ -501,7 +501,13 @@ test("compact CRT panels route long-form content through the existing machine-ow
     "the Web host must not call private machine functions or own dialog lifecycle",
   );
 
-  assert.match(css, /#screen-content \.crt-game-stage\s*\{[^}]*height:\s*78px/);
+  assert.match(css, /#screen-content \.crt-game-scene\s*\{[^}]*grid-template-rows:\s*18\.06px 75\.52px 21\.35px 13\.13px/);
+  assert.match(css, /#screen-content \.crt-game-scene\s*\{[^}]*padding:\s*18\.53px 19\.11px 20\.54px 16\.94px/);
+  assert.match(css, /#screen-content \.crt-game-scene \.crt-game-actions-zone\s*\{[^}]*height:\s*21\.35px/);
+  assert.match(css, /#screen-content \.crt-game-scene \.crt-game-status\s*\{[^}]*height:\s*13\.13px/);
+  assert.match(css, /#screen-content \.crt-game-scene \.crt-game-stage\s*\{[^}]*height:\s*7px/);
+  assert.match(css, /#screen \.credit-display\s*\{[^}]*top:\s*18\.53px/);
+
   assert.match(
     css,
     /#screen-content \.crt-game-orientation summary:focus-visible/,
