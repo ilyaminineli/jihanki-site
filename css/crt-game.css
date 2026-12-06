@@ -2756,11 +2756,11 @@
 }
 
 
-/* JH-UI-009 / Merge A2 + A3 into one reader while preserving A4.
-   B1–B8 now own the scene actions, so the old A3 action strip is redundant.
-   A2 expands through that space; A4 remains a distinct running-message band. */
+/* JH-UI-010 / One integrated CRT reader: expanded A2/A3 plus intact A4.
+   The A4 ticker remains independently legible, but is nested in the same reader
+   frame so it no longer floats as a detached fourth screen zone. */
 #screen-content .crt-game-scene {
-  grid-template-rows: 24px minmax(0, 1fr) 42px;
+  grid-template-rows: 24px minmax(0, 1fr);
   align-content: stretch;
   gap: 7px;
   padding: 16px 17px 16px 16px;
@@ -2782,18 +2782,36 @@
   max-width: calc(100% - 76px);
 }
 
-/* A2 + A3 / one continuous reading surface. */
+/* Integrated A2/A3 reader frame with a separate but visually joined A4 lane. */
+#screen-content .crt-game-scene .crt-game-reader {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 42px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--jhk-color-gray-255-a-2600);
+  background:
+    linear-gradient(180deg, var(--jhk-color-gray-255-a-0250), transparent 26%),
+    var(--jhk-color-gray-0-a-3200);
+  box-shadow:
+    inset 0 0 14px var(--jhk-color-gray-0-a-3200),
+    0 0 1px var(--jhk-color-gray-255-a-1200);
+}
+
+/* A2 + A3 / one scrollable long-form reader. */
 #screen-content .crt-game-scene .crt-game-main {
   display: flex;
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   flex-direction: column;
   gap: 10px;
   width: 100%;
-  height: auto;
+  height: 100%;
   min-width: 0;
   min-height: 0;
   margin: 0;
-  padding: 1px 4px 12px 1px;
+  padding: 10px 12px 12px 11px;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior-y: contain;
@@ -2921,7 +2939,7 @@
   font: 11px/1.55 var(--jhk-font-reading);
 }
 
-/* A4 / fixed machine notice label plus a continuous horizontal running line. */
+/* A4 / fixed machine notice lane remains a continuous horizontal ticker. */
 #screen-content .crt-game-scene .crt-game-status {
   display: grid;
   grid-template-rows: 10px minmax(0, 1fr);
@@ -2933,10 +2951,11 @@
   min-width: 0;
   min-height: 42px;
   margin: 0;
-  padding: 5px 0 2px;
+  padding: 5px 11px 2px;
   overflow: hidden;
   border: 0;
   border-top: 1px solid var(--jhk-color-gray-255-a-3600);
+  background: var(--jhk-color-gray-0-a-1800);
 }
 #screen-content .crt-game-scene .crt-game-notice-label {
   display: block;
@@ -2987,6 +3006,7 @@
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+
 #screen-content .crt-game-scene .crt-game-main:focus-visible {
   outline: 1px solid var(--jhk-color-gray-255-a-5200);
   outline-offset: -1px;
@@ -2994,9 +3014,15 @@
 
 @media (max-width: 560px) {
   #screen-content .crt-game-scene {
-    grid-template-rows: 24px minmax(0, 1fr) 42px;
+    grid-template-rows: 24px minmax(0, 1fr);
     gap: 6px;
     padding: 13px 13px 14px 12px;
+  }
+  #screen-content .crt-game-scene .crt-game-reader {
+    grid-template-rows: minmax(0, 1fr) 42px;
+  }
+  #screen-content .crt-game-scene .crt-game-main {
+    padding: 8px 9px 10px 8px;
   }
   #screen-content .crt-game-scene .crt-game-heading h1 {
     font-size: 19px;
@@ -3020,9 +3046,10 @@
     text-align: left;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  #screen-content .crt-game-scene {
-    grid-template-rows: 24px minmax(0, 1fr) 56px;
+  #screen-content .crt-game-scene .crt-game-reader {
+    grid-template-rows: minmax(0, 1fr) 56px;
   }
   #screen-content .crt-game-scene .crt-game-status {
     grid-template-rows: 10px minmax(0, 1fr);
