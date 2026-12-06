@@ -443,7 +443,7 @@ const ARCHIVE = {
       title: "Handheld LCD games at the nostalgic toy museum",
       description:
         "Rows of portable LCD game units and other small electronic toys are displayed together at the Kawaguchiko nostalgic-toy museum. Julia remembers the designs reminding her of Soviet handheld games from childhood, including a wolf catching sausages that fell from the sky into a frying pan. She had assumed such games were Soviet-made; learning that the familiar format came from Japan brought back a strong sense of nostalgia. Julia also wonders whether this photograph is upside down. Its intended orientation has not been confirmed, so the source image has not been rotated.",
-      date: "2026",
+      date: "2026-07-26T09:27",
       type: "image",
       category: "photo",
       group: "Kawaguchiko / nostalgic toys and games",
@@ -934,7 +934,7 @@ const ARCHIVE = {
     {
       id: "photo-61",
       title: "Traditional-style room at SAIKONEON",
-      date: "2026",
+      date: "2026-07-21T22:54",
       type: "image",
       category: "photo",
       group: "SAIKONEON / accommodation interiors",
@@ -963,7 +963,7 @@ const ARCHIVE = {
     {
       id: "photo-63",
       title: "A landscaped stone garden",
-      date: "2026",
+      date: "2026-07-22T13:00",
       type: "image",
       category: "photo",
       group: "Unidentified garden / roadside",
@@ -985,7 +985,7 @@ const ARCHIVE = {
     {
       id: "photo-65",
       title: "Planters beside an outdoor vending machine",
-      date: "2026",
+      date: "2026-07-22T12:45",
       type: "image",
       category: "photo",
       group: "Unidentified vending machines",
@@ -1032,7 +1032,7 @@ const ARCHIVE = {
     {
       id: "photo-69",
       title: "Katori Station — waiting room",
-      date: "2026",
+      date: "2026-08-19T13:50",
       type: "image",
       category: "photo",
       group: "Katori / Railway and streets",
@@ -1060,7 +1060,7 @@ const ARCHIVE = {
     {
       id: "photo-71",
       title: "Katori — traditional house behind a hedge",
-      date: "2026",
+      date: "2026-08-19T13:42",
       type: "image",
       category: "photo",
       group: "Katori / Local streets",
@@ -1322,7 +1322,7 @@ const ARCHIVE = {
     {
       id: "photo-89",
       title: "Exit marker inside a tunnel",
-      date: "2026",
+      date: "2026-08-08T15:49",
       type: "image",
       category: "photo",
       group: "Tunnels / wayfinding",
@@ -2096,7 +2096,7 @@ const ARCHIVE = {
     {
       id: "photo-141",
       title: "A summit-side rest station",
-      date: "2026",
+      date: "2026-08-01T09:58",
       type: "image",
       category: "photo",
       group: "Mount Fuji / upper ascent",
@@ -2466,7 +2466,7 @@ const ARCHIVE = {
     {
       id: "photo-165",
       title: "Gion festival lantern display",
-      date: "2026",
+      date: "2026-08-11T12:35",
       type: "image",
       category: "photo",
       group: "Kyoto / festival and ritual objects",
@@ -2501,7 +2501,7 @@ const ARCHIVE = {
     {
       id: "photo-167",
       title: "Night approach with a vermilion bridge",
-      date: "2026",
+      date: "2026-08-14T19:36",
       type: "image",
       category: "photo",
       group: "Iga-Ueno / Ueno Castle at night",
@@ -2724,7 +2724,7 @@ const ARCHIVE = {
     {
       id: "photo-181",
       title: "Niikura Tunnel — hydrant cabinet and R-7 emergency telephone",
-      date: "2026",
+      date: "2026-08-08T15:46",
       type: "image",
       category: "photo",
       group: "Niikura Tunnel / emergency infrastructure",
@@ -2754,7 +2754,7 @@ const ARCHIVE = {
     {
       id: "photo-183",
       title: "Kadoya Shoten (かどや商店) — Miura's Lake Kawaguchi shop",
-      date: "2026",
+      date: "2026-08-08T16:37",
       type: "image",
       category: "photo",
       group: "Nagahama / local shop and contact",
@@ -2794,7 +2794,7 @@ const ARCHIVE = {
     {
       id: "photo-185",
       title: "Tagonoura Port tsunami hazard map",
-      date: "2026",
+      date: "2026-08-09T20:39",
       type: "image",
       category: "photo",
       group: "Tagonoura Port / Fuji City",
@@ -2824,7 +2824,7 @@ const ARCHIVE = {
     {
       id: "photo-187",
       title: "Lake Kawaguchi from the Mt. Fuji Panoramic Ropeway",
-      date: "2026",
+      date: "2026-08-10T13:37",
       type: "image",
       category: "photo",
       group: "Tenjoyama / Mt. Fuji Panoramic Ropeway",
@@ -2866,7 +2866,7 @@ const ARCHIVE = {
     {
       id: "photo-189",
       title: "Driving through an unnamed highway tunnel",
-      date: "2026",
+      date: "2026-08-11T04:49",
       type: "image",
       category: "photo",
       group: "Roads and tunnels / unidentified locality",
@@ -2903,7 +2903,7 @@ const ARCHIVE = {
     {
       id: "photo-191",
       title: "Kyoto directional road signs",
-      date: "2026",
+      date: "2026-08-11T09:49",
       type: "image",
       category: "photo",
       group: "Kyoto / street infrastructure",
@@ -2939,7 +2939,7 @@ const ARCHIVE = {
     {
       id: "photo-193",
       title: "Kyoto — alcohol vending machine near Kitaoji Shinmachi",
-      date: "2026",
+      date: "2026-08-11T11:13",
       type: "image",
       category: "photo",
       group: "Kyoto / Jihanki and bus-stop area",
@@ -2976,7 +2976,7 @@ const ARCHIVE = {
     {
       id: "photo-195",
       title: "Prize-machine arcade between Kyoto and Osaka",
-      date: "2026",
+      date: "2026-08-12T09:23",
       type: "image",
       category: "photo",
       group: "Kansai / Kyoto–Osaka journey",
@@ -3006,7 +3006,7 @@ const ARCHIVE = {
     {
       id: "photo-197",
       title: "Osaka Castle stone ramparts and boat",
-      date: "2026",
+      date: "2026-08-12T11:54",
       type: "image",
       category: "photo",
       group: "Osaka / Osaka Castle",
@@ -3036,7 +3036,7 @@ const ARCHIVE = {
     {
       id: "photo-199",
       title: "Osaka high-rise near Shinsaibashi",
-      date: "2026",
+      date: "2026-08-12T13:24",
       type: "image",
       category: "photo",
       group: "Osaka / Shinsaibashi urban context",
@@ -3066,7 +3066,7 @@ const ARCHIVE = {
     {
       id: "photo-201",
       title: "CRYSTA Nagahori — South 5 elevator",
-      date: "2026",
+      date: "2026-08-12T15:33",
       type: "image",
       category: "photo",
       group: "Osaka / Shinsaibashi underground mall",
@@ -3784,7 +3784,7 @@ const ARCHIVE = {
     {
       id: "photo-248",
       title: "McDonald's 139 Fujiyoshida",
-      date: "2026",
+      date: "2026-08-14T15:58",
       type: "image",
       category: "photo",
       group: "Yamanashi / Fujiyoshida roadside",
@@ -3813,7 +3813,7 @@ const ARCHIVE = {
     {
       id: "photo-250",
       title: "Miyukihama — beach sign",
-      date: "2026",
+      date: "2026-08-14T19:11",
       type: "image",
       category: "photo",
       group: "Odawara / Miyukihama",

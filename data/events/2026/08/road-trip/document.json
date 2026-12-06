@@ -4,7 +4,9 @@
   "documentType": "travel-diary",
   "date": "2026-08",
   "status": "source-derived",
-  "languages": ["en"],
+  "languages": [
+    "en"
+  ],
   "projectId": "japan-expedition",
   "recordIds": [
     "daily-2026-08-road-trip",
@@ -32,7 +34,16 @@
     "photo-259",
     "photo-23",
     "photo-265",
-    "photo-266"
+    "photo-266",
+    "photo-165",
+    "photo-166",
+    "photo-189",
+    "photo-190",
+    "photo-191",
+    "photo-193",
+    "photo-194",
+    "photo-234",
+    "photo-236"
   ],
   "tags": [
     "Japan",
