@@ -1952,17 +1952,20 @@
   white-space: nowrap;
 }
 #screen-content .crt-game-status .crt-game-footnote {
-  flex: 0 0 auto;
-  max-width: 42%;
+  flex: 0 1 auto;
+  max-width: 34%;
   margin: 0;
   padding: 0;
+  overflow: hidden;
   color: var(--jhk-color-gray-255-a-6000);
   text-align: right;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
-#screen-content .crt-game-status .crt-game-footnote::after {
-  content: "  /  HOME: EXIT";
+#screen-content .crt-game-status .crt-game-exit-hint {
+  flex: 0 0 auto;
   color: var(--jhk-color-gray-255-a-4600);
+  white-space: nowrap;
 }
 @media (max-width: 560px) {
   #game-action-buttons .game-action-caption {
@@ -1978,6 +1981,6 @@
     font-size: 5.3px;
   }
   #screen-content .crt-game-status .crt-game-footnote {
-    max-width: 38%;
+    max-width: 28%;
   }
 }
