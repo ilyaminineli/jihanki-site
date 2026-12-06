@@ -881,23 +881,23 @@ test("the CRT is a trace reader and leaves scene-specific actions on the physica
     "utf8",
   );
   assert.match(host, /crt-game-orientation-visible/);
-  assert.match(host, /A2 \/ Selected memory preview/);
-  assert.match(host, /A4 \/ Captions, errors, and feedback/);
+  assert.match(host, /CRT reading area \/ scene and notice/);
+  assert.match(host, /aria-label="Machine notice"/);
   assert.match(host, /resolveCabinetTraceActions/);
   assert.match(host, /function exitGameModeFromHost/);
   assert.match(host, /homeButton\.addEventListener/);
   assert.doesNotMatch(host, /crt-game-trace-rail|crt-game-next-action|crt-game-actions-zone/);
   assert.doesNotMatch(host, /openArchiveEndpoint|crt-game-next-trigger/);
   assert.match(host, /resolveCabinetTraceSymbol/);
-  assert.match(host, /crt-game-notice-track/);
-  assert.match(host, /crt-game-notice" tabindex="0" role="status"/);
-  assert.match(host, /syncSceneNoticeTicker/);
+  assert.match(host, /crt-game-notice" role="status" aria-live="polite"/);
+  assert.doesNotMatch(host, /crt-game-notice-track|syncSceneNoticeTicker|A4 \/ Captions/);
   const css = await readFile(
     new URL("../css/crt-game.css", import.meta.url),
     "utf8",
   );
-  assert.match(css, /grid-template-rows:\s*24px\s+minmax\(0,\s*1fr\)\s+42px/);
-  assert.match(css, /crt-notice-marquee/);
+  assert.match(css, /grid-template-rows:\s*24px\s+minmax\(0,\s*1fr\)/);
+  assert.match(css, /\.crt-game-notice-panel/);
+  assert.doesNotMatch(css, /crt-notice-marquee/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
 });
 
@@ -937,10 +937,13 @@ test("CRT status keeps one live message and omits duplicate physical control lab
     readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8"),
     readFile(new URL("../css/crt-game.css", import.meta.url), "utf8"),
   ]);
-  assert.match(host, /aria-label="A4 \/ Captions, errors, and feedback"/);
+  assert.match(host, /aria-label="Machine notice"/);
+  assert.match(host, /crt-game-notice" role="status" aria-live="polite"/);
+  assert.doesNotMatch(host, /A4 \/ MACHINE NOTICE|<footer class="crt-game-status"/);
   assert.doesNotMatch(host, /crt-game-footnote|crt-game-exit-hint|HOME \/ EXIT/);
   assert.match(styles, /\.crt-game-controls-hint\s*\{\s*display:\s*none/s);
-  assert.match(styles, /#screen-content \.crt-game-status\s*\{[^}]*display:\s*block/);
+  assert.match(styles, /#screen-content \.crt-game-scene \.crt-game-notice\s*\{[^}]*white-space:\s*normal/);
+  assert.match(styles, /#screen-content \.crt-game-scene \.crt-game-main\s*\{[^}]*overflow-y:\s*auto/);
 });
 
 test("Memory Weave exposes all documentary and relationship entries in its eight trace slots", async () => {
