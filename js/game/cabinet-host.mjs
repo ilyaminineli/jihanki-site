@@ -307,7 +307,7 @@ function updateArchiveSlotEvidence() {
     escapeHTML(model.label) +
     '</span><strong>' +
     (model.sourceCount ? "TRACE SOURCES" : "NO CURRENT GAME SOURCES") +
-    '</strong></div><p>'
+    '</strong></div><p>' +
     (model.sourceCount
       ? "Open a trace source below. Closing its record returns to this slot."
       : "This bay remains a normal archive selector; no current investigation uses its records.") +
