@@ -653,7 +653,7 @@ function renderScene() {
     '</span><span class="crt-game-system-status">' +
     headerStatus +
     "</span></header>" +
-    '<section class="crt-game-main" aria-label="A2 / Selected memory preview">' +
+    '<section class="crt-game-main" aria-label="A2 / Selected memory preview" tabindex="0">' +
     '<div class="crt-game-heading"><span class="crt-game-kicker">' +
     escapeHTML(String(display.layer || "TRACE").toUpperCase()) +
     " / " +
