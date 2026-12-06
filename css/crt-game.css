@@ -1647,32 +1647,6 @@
 #products[data-game-active="true"] .product {
   position: absolute;
 }
-#products:not([data-game-active="true"]) .product-game-evidence,
-#products:not([data-game-active="true"]) .product-game-progress {
-  display: none;
-}
-#products[data-game-active="true"] .product-game-evidence,
-#products[data-game-active="true"] .product-game-progress {
-  position: absolute;
-  z-index: 1;
-  left: 5px;
-  right: 5px;
-  display: block;
-  color: var(--jhk-color-gray-255-a-6500);
-  font: 700 9px/1.15 var(--jhk-font-mono);
-  letter-spacing: .035em;
-  text-align: center;
-  pointer-events: none;
-  text-shadow: 0 1px 3px var(--jhk-color-gray-0-a-9000);
-}
-#products[data-game-active="true"] .product-game-evidence {
-  top: 13px;
-}
-#products[data-game-active="true"] .product-game-progress {
-  bottom: 14px;
-  color: var(--jhk-color-gray-255-a-8200);
-  font-size: 10px;
-}
 #products[data-game-active="true"] .product.is-game-source {
   border-color: var(--jhk-color-gray-255-a-4200);
   box-shadow:
@@ -1774,14 +1748,6 @@
   opacity: .62;
 }
 @media (max-width: 560px) {
-  #products[data-game-active="true"] .product-game-evidence {
-    top: 10px;
-    font-size: 8px;
-  }
-  #products[data-game-active="true"] .product-game-progress {
-    bottom: 10px;
-    font-size: 9px;
-  }
   #screen-content .crt-game-slot-evidence {
     padding: 7px;
   }
@@ -1806,13 +1772,14 @@
 #game-action-buttons .game-action-caption {
   position: absolute;
   display: block;
-  width: 132px;
-  min-height: 22px;
-  color: var(--jhk-color-gray-235-a-8200);
-  font: 700 10px/1.2 var(--jhk-font-mono);
-  letter-spacing: .035em;
+  width: 150px;
+  min-height: 30px;
+  color: var(--jhk-color-gray-235-a-9000);
+  font: 700 22px/1.05 var(--jhk-font-mono);
+  letter-spacing: 0;
   text-align: center;
   text-shadow: 0 1px 3px var(--jhk-color-gray-0-a-9000);
+  white-space: nowrap;
   pointer-events: none;
 }
 #game-action-buttons .game-action-caption[data-game-action-caption="button_1"] { left: 91px; top: 838px; }
@@ -1969,7 +1936,10 @@
 }
 @media (max-width: 560px) {
   #game-action-buttons .game-action-caption {
-    font-size: 9px;
+    width: 150px;
+    min-height: 32px;
+    font-size: 26px;
+    line-height: 1;
   }
   #screen-content .crt-game-trace-rail .crt-game-hotspot {
     flex-basis: 82%;
