@@ -983,6 +983,57 @@ async function runViewport(browser, spec) {
     timeout: 10000,
   });
 
+  const readInteractionZoneGeometry = async () =>
+    page.evaluate(() => {
+      const screen = document.getElementById("screen");
+      const screenRect = screen?.getBoundingClientRect();
+      const read = (selector) => {
+        const element = document.querySelector(selector);
+        const rect = element?.getBoundingClientRect();
+        return rect
+          ? { left: rect.left, top: rect.top, width: rect.width, height: rect.height }
+          : null;
+      };
+      if (!screenRect) return null;
+      const scaleX = screenRect.width / 549.18;
+      const scaleY = screenRect.height / 431.25;
+      const expected = [
+        { selector: "#screen-content .crt-game-header", x: 39.09, y: 45.13, w: 466, h: 44 },
+        { selector: "#screen-content .crt-game-main", x: 39.09, y: 97.13, w: 466, h: 184 },
+        { selector: "#screen-content .crt-game-actions-zone", x: 39.09, y: 289.13, w: 466, h: 52 },
+        { selector: "#screen-content .crt-game-status", x: 39.09, y: 349.13, w: 466, h: 32 },
+      ];
+      const actual = expected.map((zone) => ({
+        selector: zone.selector,
+        rect: read(zone.selector),
+        expected: {
+          left: screenRect.left + zone.x * scaleX,
+          top: screenRect.top + zone.y * scaleY,
+          width: zone.w * scaleX,
+          height: zone.h * scaleY,
+        },
+      }));
+      const credit = read("#screen .credit-display");
+      const header = read("#screen-content .crt-game-header");
+      return { actual, credit, header };
+    });
+  const initialInteractionZones = await readInteractionZoneGeometry();
+  if (
+    !initialInteractionZones ||
+    initialInteractionZones.actual.some(({ rect, expected }) =>
+      !rect ||
+      Math.abs(rect.left - expected.left) > 2.5 ||
+      Math.abs(rect.top - expected.top) > 2.5 ||
+      Math.abs(rect.width - expected.width) > 2.5 ||
+      Math.abs(rect.height - expected.height) > 2.5
+    )
+  )
+    fail(
+      spec.name +
+        ": the CRT bands do not match the Figma A1/A2/A3/A4 safe-zone coordinates. " +
+        JSON.stringify(initialInteractionZones?.actual || {}),
+    );
+
   await activate(page.locator("#game-action-1"));
   await page.waitForFunction(
     () =>
@@ -994,6 +1045,19 @@ async function runViewport(browser, spec) {
     { timeout: 10000 },
   );
   forecourtActionCoverage.push("FACE / inspect cabinet");
+  const updatedInteractionZones = await readInteractionZoneGeometry();
+  if (
+    !updatedInteractionZones ||
+    initialInteractionZones.actual.some((zone, index) => {
+      const next = updatedInteractionZones.actual[index]?.rect;
+      return !next ||
+        Math.abs(zone.rect.top - next.top) > 1 ||
+        Math.abs(zone.rect.height - next.height) > 1 ||
+        Math.abs(zone.rect.left - next.left) > 1 ||
+        Math.abs(zone.rect.width - next.width) > 1;
+    })
+  )
+    fail(spec.name + ": executing INSPECT moved one or more fixed CRT interaction zones.");
 
   await activate(page.locator('#screen-content .crt-game-hotspot[data-game-hotspot="photo-two"]'));
   await page
