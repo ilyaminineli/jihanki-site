@@ -288,6 +288,23 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.ok(host.includes('querySelectorAll(".product-game-evidence, .product-game-progress")'));
   assert.ok(host.includes(".forEach((node) => node.remove());"));
   assert.ok(host.includes('button.classList.toggle("is-game-source", hasSources);'));
+  assert.doesNotMatch(
+    scene,
+    /POCKET\s+\d+|NOTES\s+\d+|crt-game-footnote|crt-game-exit-hint/,
+    "the main CRT header and footer must not repeat tiny Pocket/Notes totals or physical Home/Exit labels",
+  );
+  assert.ok(host.includes('headerStatus +\n    "</span></header>"'));
+  assert.match(pocket, /PERSONAL TOOLS/);
+  assert.doesNotMatch(pocket, /crt-game-panel-count|OBJECTS<\/span>/);
+  assert.match(notebook, /PERSONAL TOOLS/);
+  assert.doesNotMatch(notebook, /crt-game-panel-count| ENTRIES<\/span>|OPEN FIELD NOTEBOOK HISTORY \/ /);
+  const contextStart = host.indexOf("function renderContext()");
+  const contextEnd = host.indexOf("function renderGame(panel)", contextStart);
+  const context = host.slice(contextStart, contextEnd);
+  assert.doesNotMatch(context, /ROUND CONTROL 08|crt-game-context-return/);
+  assert.match(css, /#screen-content \.crt-game-context-utilities,[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+  assert.match(css, /#screen-content \.crt-game-system-status\s*\{[^}]*flex:\s*0 0 100%/);
+  assert.match(css, /#game-action-buttons \.game-action-caption\[data-game-action-caption="button_1"\]\s*\{\s*left:\s*82px;\s*top:\s*832px;/);
   assert.ok(host.includes('"is-game-selected"'));
   assert.doesNotMatch(host, /const evidenceText = hasSources|const progressText = hasSources/);
   for (const label of ["VIDEO", "PHOTO", "UTAU", "DOCS", "MUSIC", "SOUND", "NOTES", "PERF"])
@@ -332,7 +349,7 @@ test("compact CRT panels route long-form content through the existing machine-ow
   // Notebook keeps two recent entries and an optional collapsed interpretive composer.
   assert.match(notebook, /entries\.slice\(0,\s*2\)/);
   assert.match(notebook, /data-game-dialog="notebook-history"/);
-  assert.match(notebook, /OPEN FIELD NOTEBOOK HISTORY/);
+  assert.match(notebook, /OPEN ALL FIELD NOTES/);
   assert.doesNotMatch(
     notebook,
     /crt-game-history|EARLIER ENTRIES/,
