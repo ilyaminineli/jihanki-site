@@ -451,23 +451,30 @@ function renderMechanismState(data) {
     ["PLATE", state.plate, state.plate === "MARKS INSPECTED" ? "complete" : "pending"],
     ["PIPE", state.pipe, state.pipe === "3 PULSES / PAUSE" ? "complete" : "pending"],
     ["RELAY", state.relay, state.relay === "VIBRATING" ? "active" : "pending"],
-    ["CYCLE", state.cycle, "setting"],
   ];
   const completeCount = rows.filter(([, , status]) => status === "complete" || status === "active").length;
+  const cycleSelected = state.cycle === "THREE / REST";
   return (
     '<section class="crt-game-mechanism-state" aria-label="Return Channel mechanism state">' +
       '<div class="crt-game-mechanism-heading">' +
-        '<span class="crt-game-mechanism-title">MECHANISM / RETURN CHANNEL</span>' +
-        '<span class="crt-game-mechanism-progress">' + completeCount + ' / 4</span>' +
+        '<span class="crt-game-mechanism-title">RETURN CHANNEL / STATUS</span>' +
+        '<span class="crt-game-mechanism-progress">' + completeCount + ' OF 4 READY</span>' +
       '</div>' +
-      '<div class="crt-game-mechanism-grid">' +
+      '<div class="crt-game-mechanism-list">' +
         rows.map(([label, value, status], index) =>
-          '<div class="crt-game-mechanism-item is-' + status + '">' +
+          '<div class="crt-game-mechanism-row is-' + status + '">' +
             '<span class="crt-game-mechanism-index">0' + (index + 1) + '</span>' +
             '<span class="crt-game-mechanism-label">' + escapeHTML(label) + '</span>' +
             '<span class="crt-game-mechanism-value">' + escapeHTML(value) + '</span>' +
+            '<span class="crt-game-mechanism-mark" aria-hidden="true">' + (status === "complete" ? "OK" : status === "active" ? "ON" : "--") + '</span>' +
           '</div>'
         ).join("") +
+      '</div>' +
+      '<div class="crt-game-cycle-row">' +
+        '<span class="crt-game-cycle-label">CYCLE</span>' +
+        '<span class="crt-game-cycle-option' + (!cycleSelected ? ' is-selected' : '') + '">STEADY</span>' +
+        '<span class="crt-game-cycle-divider">/</span>' +
+        '<span class="crt-game-cycle-option' + (cycleSelected ? ' is-selected' : '') + '">THREE / REST</span>' +
       '</div>' +
     '</section>'
   );
