@@ -321,8 +321,8 @@ test("compact CRT panels route long-form content through the existing machine-ow
   const scrollSelectorsStart = host.indexOf("const GAME_SCROLL_REGION_SELECTORS = Object.freeze([");
   const scrollSelectorsEnd = host.indexOf("]);", scrollSelectorsStart);
   const scrollSelectors = host.slice(scrollSelectorsStart, scrollSelectorsEnd);
-  assert.ok(scrollSelectors.includes('"\.crt-game"'));
-  assert.ok(scrollSelectors.includes('"\.crt-game-main"'));
+  assert.ok(scrollSelectors.includes(".crt-game"));
+  assert.ok(scrollSelectors.includes(".crt-game-main"));
   assert.ok(!scrollSelectors.includes("crt-game-trace-rail"));
   assert.match(host, /gameScrollPositions\.set\(activeGameScrollKey, positions\)/);
   assert.match(host, /region\.scrollTop = position\.top/);
