@@ -867,17 +867,16 @@ test("scene trace actions are mapped to the eight cabinet bays while fixed round
     readFile(new URL("../css/machine-shell.css", import.meta.url), "utf8"),
     readFile(new URL("../css/crt-game.css", import.meta.url), "utf8"),
   ]);
-  assert.match(host, /resolveCabinetTraceActions/);
-  assert.match(host, /products\\.addEventListener/);
-  assert.match(host, /performHotspot\\(spotId\\)/);
-  assert.match(host, /RETURN TO YOUR TRACE/);
-  assert.doesNotMatch(host, /class="crt-game-trace-rail"|crt-game-next-action|crt-game-actions-zone/);
-  assert.match(shell, /#products\\[data-game-mode="true"\\]/);
-  assert.equal((html.match(/data-game-action-caption="button_\\d"/g) || []).length, 8);
-  assert.match(actionStyles, /#game-action-buttons \\.game-action-caption/);
-  assert.equal((html.match(/data-game-control="button_\\d"/g) || []).length, 8);
+  assert.ok(host.includes("resolveCabinetTraceActions"));
+  assert.ok(host.includes("products.addEventListener"));
+  assert.ok(host.includes("performHotspot(spotId)"));
+  assert.ok(host.includes("RETURN TO YOUR TRACE"));
+  assert.doesNotMatch(host, /crt-game-trace-rail|crt-game-next-action|crt-game-actions-zone/);
+  assert.ok(shell.includes('#products[data-game-mode="true"]'));
+  assert.equal(html.split('data-game-action-caption="button_').length - 1, 8);
+  assert.ok(actionStyles.includes("#game-action-buttons .game-action-caption"));
+  assert.equal(html.split('data-game-control="button_').length - 1, 8);
 });
-
 
 test("CRT status keeps one live message and omits duplicate physical control labels", async () => {
   const [host, styles] = await Promise.all([
