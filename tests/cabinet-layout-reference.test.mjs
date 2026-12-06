@@ -148,30 +148,23 @@ test("speculative Figma controls are not inserted into the production cabinet", 
     assert.match(html, new RegExp('id="' + id + '"'));
 });
 
-test("game scene layout is semantic and fluid inside the original CRT", async () => {
+test("game scene is a readable CRT reader while trace actions live in the physical cabinet slots", async () => {
   const [host, styles] = await Promise.all([
     read("js/game/cabinet-host.mjs"),
     read("css/crt-game.css"),
   ]);
-  for (const cls of [
-    "crt-game-shell",
-    "crt-game-header",
-    "crt-game-main",
-    "crt-game-actions-zone",
-    "crt-game-trace-rail",
-    "crt-game-status",
-  ]) {
+  for (const cls of ["crt-game-shell", "crt-game-header", "crt-game-main", "crt-game-status"]) {
     assert.ok(host.includes(cls), "active game host uses " + cls);
     assert.ok(styles.includes("." + cls), "game stylesheet owns " + cls);
   }
-  assert.doesNotMatch(host, /crt-game-zone-a[1-4]|crt-game-layout/);
-  assert.match(host, /A3 \/ Choose, confirm, or back/);
+  assert.ok(host.includes("resolveCabinetTraceActions"));
+  assert.ok(host.includes("products.addEventListener"));
+  assert.ok(host.includes("performHotspot(spotId)"));
+  assert.ok(host.includes("RETURN TO YOUR TRACE"));
+  assert.doesNotMatch(host, /crt-game-actions-zone|crt-game-trace-rail|crt-game-next-action/);
+  assert.doesNotMatch(host, /A3 \/ Choose, confirm, or back/);
+  assert.match(host, /A2 \/ Selected memory preview/);
   assert.match(host, /A4 \/ Captions, errors, and feedback/);
-  assert.doesNotMatch(host, /SCROLL OR SWIPE HORIZONTALLY TO FOLLOW THE TRACE/);
-  assert.match(host, /crt-game-trace-rail \.crt-game-hotspot/);
-  assert.doesNotMatch(
-    styles,
-    /466px|336px|calc\(44px \/ var\(--jhk-crt-scale-y\)/,
-  );
   assert.match(styles, /\.crt-game-main[\s\S]*overflow-y:\s*auto/);
 });
+

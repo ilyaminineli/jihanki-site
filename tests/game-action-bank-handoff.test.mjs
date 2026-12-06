@@ -284,10 +284,16 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.ok(host.includes("caption.textContent = action ? action.label : \"\";"));
   assert.match(css, /\.game-action-verb\s*\{\s*display:\s*none/s);
   assert.match(css, /\.game-action-caption/);
-  assert.ok(host.includes('[visibleLabel, accessibleDescription].filter(Boolean).join(". ")'));
-  assert.ok(host.includes('querySelectorAll(".product-game-evidence, .product-game-progress")'));
-  assert.ok(host.includes(".forEach((node) => node.remove());"));
-  assert.ok(host.includes('button.classList.toggle("is-game-source", hasSources);'));
+  const traceSlotStart = host.indexOf("function syncCabinetSlotIndicators()");
+  const traceSlotEnd = host.indexOf("function updateArchiveSlotEvidence()", traceSlotStart);
+  const traceSlotSync = host.slice(traceSlotStart, traceSlotEnd);
+  assert.ok(traceSlotStart >= 0 && traceSlotEnd > traceSlotStart);
+  assert.ok(traceSlotSync.includes("resolveCabinetTraceActions"));
+  assert.ok(traceSlotSync.includes("RETURN TO YOUR TRACE"));
+  assert.ok(traceSlotSync.includes('button.classList.toggle("is-game-trace-slot", traceSceneActive);'));
+  assert.ok(traceSlotSync.includes('button.setAttribute("aria-label", originalAriaLabel);'));
+  assert.ok(host.includes("products.addEventListener"));
+  assert.ok(host.includes("performHotspot(spotId)"));
   assert.doesNotMatch(
     scene,
     /POCKET\s+\d+|NOTES\s+\d+|crt-game-footnote|crt-game-exit-hint/,
@@ -318,11 +324,12 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.match(host, /region\.scrollLeft = position\.left/);
   assert.match(host, /restoreGameScroll\(viewKey\)/);
   assert.match(host, /restoreGameScroll\(returnViewKey\)/);
-  assert.ok(host.includes('"is-game-selected"'));
+  assert.ok(host.includes('"is-game-trace-slot"'));
   assert.doesNotMatch(host, /const evidenceText = hasSources|const progressText = hasSources/);
   for (const label of ["VIDEO", "PHOTO", "UTAU", "DOCS", "MUSIC", "SOUND", "NOTES", "PERF"])
     assert.ok(html.includes('aria-label="' + label + ' — '), "bay accessible name must start with visible label " + label);
-  assert.match(host, /action === "slot"/, "the shared trace-navigation button must expose the archive-slot return action");
+  assert.ok(host.includes('action: "back"'), "game archive records must offer a saved-scene return action");
+  assert.ok(host.includes('actionLabel: "BACK TO TRACE"'));
   assert.ok(host.includes('button.querySelector("[data-game-action-icon]")'));
   assert.ok(host.includes('button.querySelector("[data-game-action-label]")'));
   assert.ok(host.includes('verb.textContent = action ? action.label : "";'));

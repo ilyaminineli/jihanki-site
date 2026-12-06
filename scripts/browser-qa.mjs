@@ -695,8 +695,7 @@ async function runViewport(browser, spec) {
         ": game-action controls retain a transition longer than 1 ms under reduced motion.",
     );
 
-  const visibleHotspotSelector =
-    "#screen-content .crt-game-trace-rail .crt-game-hotspot[data-game-hotspot]";
+  const visibleHotspotSelector = "#products .product[data-game-hotspot]";
   const visibleHotspotOrder = await page
     .locator(visibleHotspotSelector)
     .evaluateAll((buttons) =>
@@ -892,95 +891,62 @@ async function runViewport(browser, spec) {
 
   const forecourtActionCoverage = [];
 
-  // Temporary archive browsing during game mode must use the same deliberate
-  // trace-navigation treatment, in document flow rather than as a floating chip.
+  // B1–B8 now host the scene-specific trace actions. B1 opens PHOTO-02;
+  // any other bay returns to the same saved scene while the record is open.
+  await page.locator("#video[data-game-hotspot='photo-two']").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  const firstTraceAction = await page.locator("#video .product-label").innerText();
+  if (!/documentary photograph/i.test(firstTraceAction))
+    fail(spec.name + ": B1 must carry the first authored Forecourt trace action.");
+
+  await activate(page.locator("#video"));
+  await page.locator("#artifact.open").waitFor({ state: "visible", timeout: 10000 });
+  const recordReturnPanel = page.locator(
+    '#artifact-content .trace-navigation-panel[data-trace-navigation="archive-return"]',
+  );
+  await recordReturnPanel.waitFor({ state: "visible", timeout: 10000 });
+  const openRecordText = await page.locator("#artifact-content").innerText();
+  if (!/A single machine under shelter/i.test(openRecordText))
+    fail(spec.name + ": B1 did not open the canonical PHOTO-02 archive record.");
+
+  const temporarySlotLabels = await page.locator("#products .product-label").allTextContents();
+  if (
+    temporarySlotLabels.length !== 8 ||
+    temporarySlotLabels.some((label) => label.trim() !== "RETURN TO YOUR TRACE")
+  )
+    fail(spec.name + ": all eight upper bays must become RETURN TO YOUR TRACE while a record is open.");
+  if (!(await page.locator("#game-action-buttons").evaluate((bank) => bank.hidden)))
+    fail(spec.name + ": the fixed round-action bank must yield while the canonical record reader is open.");
+
+  // B2 is now the return affordance, rather than opening the normal PHOTO category.
   await activate(page.locator("#photo"));
-  await page.waitForFunction(
-    () => window.JIHANKI_MACHINE?.getState?.().activeCategory === "photo",
-    null,
-    { timeout: 10000 },
-  );
-  await page
-    .locator(
-      '#screen-content .archive .trace-navigation-panel[data-trace-navigation="archive-list-return"]',
-    )
-    .waitFor({ state: "visible", timeout: 10000 });
-  await page.locator("#screen-content .crt-game-slot-evidence").waitFor({
-    state: "visible",
-    timeout: 10000,
-  });
-  const initialSlotEvidence = await page
-    .locator("#screen-content .crt-game-slot-evidence")
-    .innerText();
-  const initialSourceRows = page.locator(
-    "#screen-content .crt-game-slot-evidence__sources li",
+  await page.locator("#artifact.open").waitFor({ state: "hidden", timeout: 10000 });
+  await page.locator("#screen-content .crt-game-scene").waitFor({ state: "visible", timeout: 10000 });
+  const restoredTraceSlots = await page.locator("#products .product").evaluateAll((buttons) =>
+    buttons.map((button) => ({
+      label: button.querySelector(".product-label")?.textContent.trim() || "",
+      action: button.dataset.gameHotspot || "",
+    })),
   );
   if (
-    !/TRACE SOURCES/i.test(initialSlotEvidence) ||
-    (await initialSourceRows.count()) !== 3 ||
-    (await page.locator("#screen-content .crt-game-slot-evidence__sources li.is-unread").count()) !== 3 ||
-    new RegExp("\\d+\\s*/\\s*\\d+").test(initialSlotEvidence)
+    restoredTraceSlots.length !== 8 ||
+    restoredTraceSlots[0].action !== "photo-two" ||
+    restoredTraceSlots[1].action !== "forecourt-hum" ||
+    !/documentary photograph/i.test(restoredTraceSlots[0].label) ||
+    !/idle signal/i.test(restoredTraceSlots[1].label)
   )
-    fail(spec.name + ": the PHOTO slot must list its three canonical sources without aggregate fractions.");
-  if (
-    (await page.locator("#photo .product-game-progress, #photo .product-game-evidence").count()) !== 0
-  )
-    fail(spec.name + ": the physical PHOTO bay must not display tiny record/trace counters.");
+    fail(spec.name + ": returning from the record must restore B1–B8 in the same scene order.");
 
-  await activate(
-    page.locator('#screen-content .archive-item[data-archive-id="photo-02"]'),
-  );
-  await page.locator("#artifact.open").waitFor({
-    state: "visible",
-    timeout: 10000,
-  });
-  const slotReturnPanel = page.locator(
-    '#artifact-content .trace-navigation-panel[data-trace-navigation="archive-slot-return"]',
-  );
-  await slotReturnPanel.waitFor({ state: "visible", timeout: 10000 });
-  await activate(slotReturnPanel.locator('[data-game-trace-action="slot"]'));
-  await page.locator("#screen-content .crt-game-slot-evidence").waitFor({
-    state: "visible",
-    timeout: 10000,
-  });
-  const returnedSlotEvidence = await page
-    .locator("#screen-content .crt-game-slot-evidence")
-    .innerText();
-  const returnedReadRows = await page.locator(
-    "#screen-content .crt-game-slot-evidence__sources li.is-read",
-  ).count();
-  const returnedUnreadRows = await page.locator(
-    "#screen-content .crt-game-slot-evidence__sources li.is-unread",
-  ).count();
-  if (
-    returnedReadRows !== 1 ||
-    returnedUnreadRows !== 2 ||
-    new RegExp("\\d+\\s*/\\s*\\d+").test(returnedSlotEvidence)
-  )
-    fail(spec.name + ": returning from photo-02 must preserve per-record READ/UNREAD states without a fraction.");
+  if (await page.locator("#game-action-buttons").evaluate((bank) => bank.hidden))
+    fail(spec.name + ": the fixed round-action bank did not return with the scene.");
+  forecourtActionCoverage.push("B1 / PHOTO-02 / B2 returns to the same saved trace");
 
-  if (
-    (await page
-      .locator("#screen-content .crt-game-context-actions")
-      .count()) !== 0
-  )
-    fail(
-      spec.name +
-        ": archive browsing must not use the previous floating return-control strip.",
-    );
   await page.screenshot({
-    path: resolve(outputDir, spec.name + "-return-trace-category.png"),
+    path: resolve(outputDir, spec.name + "-return-trace-slots.png"),
     fullPage: true,
     animations: "disabled",
-  });
-  await activate(
-    page.locator(
-      "#screen-content .trace-navigation-panel [data-back-to-trace]",
-    ),
-  );
-  await page.locator("#screen-content .crt-game-scene").waitFor({
-    state: "visible",
-    timeout: 10000,
   });
 
   const readInteractionZoneGeometry = async () =>
@@ -995,24 +961,11 @@ async function runViewport(browser, spec) {
           : null;
       };
       if (!screenRect) return null;
-      const scaleX = screenRect.width / 549.18;
-      const scaleY = screenRect.height / 431.25;
-      const expected = [
-        { selector: "#screen-content .crt-game-header", x: 39.09, y: 45.13, w: 466, h: 44 },
-        { selector: "#screen-content .crt-game-main", x: 39.09, y: 97.13, w: 466, h: 184 },
-        { selector: "#screen-content .crt-game-actions-zone", x: 39.09, y: 289.13, w: 466, h: 52 },
-        { selector: "#screen-content .crt-game-status", x: 39.09, y: 349.13, w: 466, h: 32 },
-      ];
-      const actual = expected.map((zone) => ({
-        selector: zone.selector,
-        rect: read(zone.selector),
-        expected: {
-          left: screenRect.left + zone.x * scaleX,
-          top: screenRect.top + zone.y * scaleY,
-          width: zone.w * scaleX,
-          height: zone.h * scaleY,
-        },
-      }));
+      const actual = [
+        "#screen-content .crt-game-header",
+        "#screen-content .crt-game-main",
+        "#screen-content .crt-game-status",
+      ].map((selector) => ({ selector, rect: read(selector) }));
       const credit = read("#screen .credit-display");
       const headerText = read("#screen-content .crt-game-header > span:first-child");
       const headerStatus = read("#screen-content .crt-game-system-status");
@@ -1020,29 +973,37 @@ async function runViewport(browser, spec) {
         Boolean(a && b && a.left < b.left + b.width && a.left + a.width > b.left &&
           a.top < b.top + b.height && a.top + a.height > b.top);
       return {
+        screen: {
+          left: screenRect.left,
+          top: screenRect.top,
+          right: screenRect.right,
+          bottom: screenRect.bottom,
+        },
         actual,
         credit,
-        headerText,
-        headerStatus,
         creditOverlapsHeaderText: intersects(credit, headerText),
         creditOverlapsHeaderStatus: intersects(credit, headerStatus),
       };
     });
+
   const initialInteractionZones = await readInteractionZoneGeometry();
+  const zones = initialInteractionZones?.actual || [];
   if (
-    !initialInteractionZones ||
-    initialInteractionZones.actual.some(({ rect, expected }) =>
-      !rect ||
-      Math.abs(rect.left - expected.left) > 2.5 ||
-      Math.abs(rect.top - expected.top) > 2.5 ||
-      Math.abs(rect.width - expected.width) > 2.5 ||
-      Math.abs(rect.height - expected.height) > 2.5
-    )
+    zones.length !== 3 ||
+    zones.some(({ rect }) => !rect || rect.width <= 0 || rect.height <= 0) ||
+    zones.some(({ rect }) =>
+      rect.left < initialInteractionZones.screen.left ||
+      rect.top < initialInteractionZones.screen.top ||
+      rect.left + rect.width > initialInteractionZones.screen.right ||
+      rect.top + rect.height > initialInteractionZones.screen.bottom
+    ) ||
+    zones[0].rect.top + zones[0].rect.height > zones[1].rect.top + 2 ||
+    zones[1].rect.top + zones[1].rect.height > zones[2].rect.top + 2
   )
     fail(
       spec.name +
-        ": the CRT bands do not match the Figma A1/A2/A3/A4 safe-zone coordinates. " +
-        JSON.stringify(initialInteractionZones?.actual || {}),
+        ": CRT reader bands must remain in the screen safe area and flow header → selected memory → status. " +
+        JSON.stringify(zones),
     );
   if (
     !initialInteractionZones?.credit ||
@@ -1076,7 +1037,7 @@ async function runViewport(browser, spec) {
   )
     fail(spec.name + ": executing INSPECT moved one or more fixed CRT interaction zones.");
 
-  await activate(page.locator('#screen-content .crt-game-hotspot[data-game-hotspot="photo-two"]'));
+  await activate(page.locator('#products .product[data-game-hotspot="photo-two"]'));
   await page
     .locator("#artifact.open")
     .waitFor({ state: "visible", timeout: 10000 });
@@ -1198,30 +1159,19 @@ async function runViewport(browser, spec) {
     fail(spec.name + ": COMPARE did not unlock after both documentary endpoints were read.");
   const scrollBeforeThreadConnect = await page.evaluate(() => {
     const main = document.querySelector("#screen-content .crt-game-main");
-    const rail = document.querySelector("#screen-content .crt-game-trace-rail");
     const mainMax = Math.max(0, (main?.scrollHeight || 0) - (main?.clientHeight || 0));
-    const railMax = Math.max(0, (rail?.scrollWidth || 0) - (rail?.clientWidth || 0));
     if (main) main.scrollTop = Math.min(64, mainMax);
-    if (rail) rail.scrollLeft = Math.min(48, railMax);
-    return {
-      mainTop: main?.scrollTop ?? 0,
-      mainMax,
-      railLeft: rail?.scrollLeft ?? 0,
-      railMax,
-    };
+    return { mainTop: main?.scrollTop ?? 0, mainMax };
   });
   await activate(page.locator("#game-action-4"));
-  const scrollAfterThreadConnect = await page.evaluate(() => ({
-    mainTop: document.querySelector("#screen-content .crt-game-main")?.scrollTop ?? 0,
-    railLeft: document.querySelector("#screen-content .crt-game-trace-rail")?.scrollLeft ?? 0,
-  }));
+  const scrollAfterThreadConnect = await page.evaluate(() =>
+    document.querySelector("#screen-content .crt-game-main")?.scrollTop ?? 0,
+  );
   if (
-    (scrollBeforeThreadConnect.mainMax > 12 &&
-      Math.abs(scrollAfterThreadConnect.mainTop - scrollBeforeThreadConnect.mainTop) > 2) ||
-    (scrollBeforeThreadConnect.railMax > 12 &&
-      Math.abs(scrollAfterThreadConnect.railLeft - scrollBeforeThreadConnect.railLeft) > 2)
+    scrollBeforeThreadConnect.mainMax > 12 &&
+    Math.abs(scrollAfterThreadConnect - scrollBeforeThreadConnect.mainTop) > 2
   )
-    fail(spec.name + ": connecting a THREAD reset the CRT reading position or horizontal trace position.");
+    fail(spec.name + ": connecting a THREAD reset the CRT reading position.");
   const documentaryConnectionRows = await page
     .locator("#screen-content .crt-game-thread-row")
     .evaluateAll((rows) =>
@@ -1348,17 +1298,9 @@ async function runViewport(browser, spec) {
     // Preserve a non-zero position while temporarily entering Personal Tools.
     const scrollBeforePersonalTools = await page.evaluate(() => {
       const main = document.querySelector("#screen-content .crt-game-main");
-      const rail = document.querySelector("#screen-content .crt-game-trace-rail");
       const mainMax = Math.max(0, (main?.scrollHeight || 0) - (main?.clientHeight || 0));
-      const railMax = Math.max(0, (rail?.scrollWidth || 0) - (rail?.clientWidth || 0));
       if (main) main.scrollTop = Math.min(72, mainMax);
-      if (rail) rail.scrollLeft = Math.min(52, railMax);
-      return {
-        mainTop: main?.scrollTop ?? 0,
-        mainMax,
-        railLeft: rail?.scrollLeft ?? 0,
-        railMax,
-      };
+      return { mainTop: main?.scrollTop ?? 0, mainMax };
     });
     // CONTEXT remains control 07; the Notebook is a utility inside that shared hub.
     await activate(page.locator("#game-action-7"));
@@ -1691,15 +1633,12 @@ async function runViewport(browser, spec) {
       state: "visible",
       timeout: 10000,
     });
-    const scrollAfterPersonalTools = await page.evaluate(() => ({
-      mainTop: document.querySelector("#screen-content .crt-game-main")?.scrollTop ?? 0,
-      railLeft: document.querySelector("#screen-content .crt-game-trace-rail")?.scrollLeft ?? 0,
-    }));
+    const scrollAfterPersonalTools = await page.evaluate(() =>
+      document.querySelector("#screen-content .crt-game-main")?.scrollTop ?? 0,
+    );
     if (
-      (scrollBeforePersonalTools.mainMax > 12 &&
-        Math.abs(scrollAfterPersonalTools.mainTop - scrollBeforePersonalTools.mainTop) > 2) ||
-      (scrollBeforePersonalTools.railMax > 12 &&
-        Math.abs(scrollAfterPersonalTools.railLeft - scrollBeforePersonalTools.railLeft) > 2)
+      scrollBeforePersonalTools.mainMax > 12 &&
+      Math.abs(scrollAfterPersonalTools - scrollBeforePersonalTools.mainTop) > 2
     )
       fail(spec.name + ": returning from Personal Tools lost the previous THREADS reading position.");
     memoryWeaveActionCoverage.push(
