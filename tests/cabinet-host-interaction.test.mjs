@@ -741,7 +741,10 @@ test("the CRT uses a focused action hierarchy and keeps authored hotspot handler
   assert.match(host, /crt-game-orientation-visible/);
   assert.match(host, /data-game-hotspot/);
   assert.match(host, /actionPriority/);
-  assert.match(host, /NEXT ACTION/);
+  assert.match(host, /A2 \/ Selected memory preview/);
+  assert.match(host, /A3 \/ Choose, confirm, or back/);
+  assert.match(host, /A4 \/ Captions, errors, and feedback/);
+  assert.match(host, /NEXT/);
   assert.match(host, /function exitGameModeFromHost/);
   assert.match(host, /homeButton\.addEventListener/);
   assert.doesNotMatch(host, /crt-game-exit-hint/);
@@ -787,9 +790,11 @@ test("scene hotspots are a horizontal scroll-snap rail with accessible targets",
   assert.match(host, /class="crt-game-trace-rail"/);
   assert.match(host, /crt-game-trace-rail \.crt-game-hotspot\[data-game-hotspot\]/);
   assert.match(styles, /\.crt-game-trace-rail\s*\{[\s\S]*overflow-x:\s*auto/);
-  assert.match(styles, /scroll-snap-type:\s*x mandatory/);
-  assert.match(styles, /min-height:\s*48px/);
-  assert.match(host, /aria-label="Horizontal scene trace actions"/);
+  assert.match(styles, /scroll-snap-type:\s*x proximity/);
+  assert.match(styles, /#screen-content \.crt-game-scene \.crt-game-trace-rail \.crt-game-hotspot\s*\{[^}]*min-height:\s*18\.5px/);
+  assert.match(host, /aria-label="Other scene trace actions"/);
+  assert.match(host, /class="crt-game-actions-zone"/);
+  assert.match(host, /aria-label="A3 \/ Choose, confirm, or back"/);
 });
 
 test("CRT status keeps one live message and omits duplicate physical control labels", async () => {
@@ -797,7 +802,7 @@ test("CRT status keeps one live message and omits duplicate physical control lab
     readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8"),
     readFile(new URL("../css/crt-game.css", import.meta.url), "utf8"),
   ]);
-  assert.match(host, /aria-label="Game status and navigation"/);
+  assert.match(host, /aria-label="A4 \/ Captions, errors, and feedback"/);
   assert.doesNotMatch(host, /crt-game-footnote|crt-game-exit-hint|HOME \/ EXIT/);
   assert.match(styles, /\.crt-game-controls-hint\s*\{\s*display:\s*none/s);
   assert.match(styles, /#screen-content \.crt-game-status\s*\{[^}]*display:\s*block/);
