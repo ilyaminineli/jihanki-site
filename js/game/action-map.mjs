@@ -395,7 +395,12 @@ const SCENE_TRACE_ACTION_PRIORITY = Object.freeze({
  * excess actions are intentionally bounded to the first eight entries.
  */
 export function resolveCabinetTraceActions(display = {}) {
-  const positioned = (Array.isArray(display?.hotspots) ? display.hotspots : [])
+  const sourceSpots = Array.isArray(display?.hotspots)
+    ? display.hotspots
+    : Array.isArray(display?.spots)
+      ? display.spots
+      : [];
+  const positioned = sourceSpots
     .map((spot, index) => {
       const position = spot?.position || {};
       const x = Number.isFinite(Number(position.x))
