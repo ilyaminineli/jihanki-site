@@ -195,6 +195,13 @@ function syncCabinetSlotIndicators() {
       button.textContent.trim();
     if (!button.dataset.originalAriaLabel)
       button.dataset.originalAriaLabel = originalLabel;
+    const visibleLabel =
+      button.querySelector(".product-label")?.textContent.trim() ||
+      button.textContent.trim();
+    const labelParts = originalLabel.split("—");
+    const accessibleDescription = labelParts.length > 1
+      ? labelParts.slice(1).join("—").trim()
+      : originalLabel.trim();
     const originalTitle = button.dataset.originalTitle || button.title || "";
     if (button.dataset.originalTitle === undefined)
       button.dataset.originalTitle = originalTitle;
@@ -215,14 +222,16 @@ function syncCabinetSlotIndicators() {
     }
     if (!visible) {
       button.classList.remove("is-game-source", "is-game-selected");
-      button.setAttribute("aria-label", originalLabel);
+      button.setAttribute(
+        "aria-label",
+        [visibleLabel, accessibleDescription].filter(Boolean).join(". "),
+      );
       button.title = originalTitle;
       return;
     }
 
     const category = normalizeCabinetSlotCategory(button.dataset.category);
-    const label =
-      button.querySelector(".product-label")?.textContent || category.toUpperCase();
+    const label = visibleLabel || category.toUpperCase();
     const model = resolveCabinetSlotEvidence(category, {
       archiveRecords: window.JIHANKI_ARCHIVE || [],
       snapshot: data,
@@ -246,7 +255,9 @@ function syncCabinetSlotIndicators() {
     // The accessible name repeats every visible bay label in the same order.
     button.setAttribute(
       "aria-label",
-      [originalLabel, evidenceText, progressText].join(". "),
+      [visibleLabel, evidenceText, progressText, accessibleDescription]
+        .filter(Boolean)
+        .join(". "),
     );
     button.title = hasSources
       ? model.label + " / " + model.readCount + " OF " + model.sourceCount + " TRACE SOURCES READ"
