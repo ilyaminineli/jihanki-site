@@ -601,6 +601,20 @@ async function runViewport(browser, spec) {
         forecourt.missingNames.join(", "),
     );
 
+  const creditHeaderAudit = await page.evaluate(() => {
+    const title = document.querySelector("#screen-content .crt-game-header > span:first-child");
+    const credit = document.getElementById("credit-display");
+    if (!title || !credit) return { overlaps: false, available: false };
+    const a = title.getBoundingClientRect();
+    const b = credit.getBoundingClientRect();
+    return {
+      available: true,
+      overlaps: a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom,
+    };
+  });
+  if (creditHeaderAudit.available && creditHeaderAudit.overlaps)
+    fail(spec.name + ": the game header overlaps the independent machine credit display.");
+
   const captionAudit = await page.evaluate(() => {
     const captions = [
       ...document.querySelectorAll("#game-action-buttons .game-action-caption"),
@@ -1229,6 +1243,33 @@ async function runViewport(browser, spec) {
       null,
       { timeout: 10000 },
     );
+    const personalPanelAudit = await page.evaluate(() => {
+      const panel = document.querySelector("#screen-content .crt-game-panel");
+      const back = panel?.querySelector(".crt-game-back");
+      const lastEntry = panel?.querySelector(".crt-game-list li:last-child");
+      const composerSummary = panel?.querySelector(".crt-game-composer > summary");
+      const backRect = back?.getBoundingClientRect();
+      const entryRect = lastEntry?.getBoundingClientRect();
+      return {
+        backPosition: back ? getComputedStyle(back).position : "",
+        backTop: backRect?.top ?? -1,
+        entryBottom: entryRect?.bottom ?? -1,
+        composerSummaryHeight: composerSummary?.getBoundingClientRect().height ?? 0,
+        composerSummaryWidth: composerSummary?.getBoundingClientRect().width ?? 0,
+      };
+    });
+    if (
+      personalPanelAudit.backPosition === "sticky" ||
+      (personalPanelAudit.entryBottom >= 0 &&
+        personalPanelAudit.backTop >= 0 &&
+        personalPanelAudit.backTop < personalPanelAudit.entryBottom - 1)
+    )
+      fail(spec.name + ": the Personal Tools return control overlaps the Notebook entries.");
+    if (
+      personalPanelAudit.composerSummaryHeight < 44 ||
+      personalPanelAudit.composerSummaryWidth < 24
+    )
+      fail(spec.name + ": the Field Impression disclosure is below the 44px mobile touch target.");
     const notebookText = await page.locator("#screen-content").innerText();
     if (!/2 ENTRIES/i.test(notebookText))
       fail(
