@@ -447,25 +447,29 @@ function renderMechanismState(data) {
   if (data.machineDisplay?.sceneId !== "machine-interior") return "";
   const state = threeMarksMechanismState(data);
   const rows = [
-    ["SLIP", state.slip],
-    ["PLATE", state.plate],
-    ["PIPE", state.pipe],
-    ["RELAY", state.relay],
-    ["CYCLE", state.cycle],
+    ["SLIP", state.slip, state.slip === "SEATED" ? "complete" : "pending"],
+    ["PLATE", state.plate, state.plate === "MARKS INSPECTED" ? "complete" : "pending"],
+    ["PIPE", state.pipe, state.pipe === "3 PULSES / PAUSE" ? "complete" : "pending"],
+    ["RELAY", state.relay, state.relay === "VIBRATING" ? "active" : "pending"],
+    ["CYCLE", state.cycle, "setting"],
   ];
+  const completeCount = rows.filter(([, , status]) => status === "complete" || status === "active").length;
   return (
     '<section class="crt-game-mechanism-state" aria-label="Return Channel mechanism state">' +
-    rows
-      .map(
-        ([label, value]) =>
-          '<div class="crt-game-mechanism-item"><span class="crt-game-mechanism-label">' +
-          escapeHTML(label) +
-          '</span><span class="crt-game-mechanism-value">' +
-          escapeHTML(value) +
-          "</span></div>",
-      )
-      .join("") +
-    "</section>"
+      '<div class="crt-game-mechanism-heading">' +
+        '<span class="crt-game-mechanism-title">MECHANISM / RETURN CHANNEL</span>' +
+        '<span class="crt-game-mechanism-progress">' + completeCount + ' / 4</span>' +
+      '</div>' +
+      '<div class="crt-game-mechanism-grid">' +
+        rows.map(([label, value, status], index) =>
+          '<div class="crt-game-mechanism-item is-' + status + '">' +
+            '<span class="crt-game-mechanism-index">0' + (index + 1) + '</span>' +
+            '<span class="crt-game-mechanism-label">' + escapeHTML(label) + '</span>' +
+            '<span class="crt-game-mechanism-value">' + escapeHTML(value) + '</span>' +
+          '</div>'
+        ).join("") +
+      '</div>' +
+    '</section>'
   );
 }
 
