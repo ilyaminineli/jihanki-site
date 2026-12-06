@@ -891,12 +891,15 @@ test("the CRT is a trace reader and leaves scene-specific actions on the physica
   assert.match(host, /resolveCabinetTraceSymbol/);
   assert.match(host, /crt-game-notice-track/);
   assert.match(host, /crt-game-notice" tabindex="0" role="status" aria-live="polite"/);
+  assert.match(host, /crt-game-reader/);
   assert.match(host, /syncSceneNoticeTicker/);
+  assert.match(host, /jihanki:machine-notice/);
   const css = await readFile(
     new URL("../css/crt-game.css", import.meta.url),
     "utf8",
   );
-  assert.match(css, /grid-template-rows:\s*24px\s+minmax\(0,\s*1fr\)\s+42px/);
+  assert.match(css, /grid-template-rows:\s*24px\s+minmax\(0,\s*1fr\)/);
+  assert.match(css, /\.crt-game-reader\s*\{[^}]*grid-template-rows:\s*minmax\(0,\s*1fr\)\s+42px/s);
   assert.match(css, /crt-notice-marquee/);
   assert.match(css, /\.crt-game-scene \.crt-game-main\s*\{[^}]*overflow-y:\s*auto/s);
   assert.doesNotMatch(host, /crt-game-notice-panel/);
@@ -934,9 +937,10 @@ test("scene trace actions are mapped to the eight cabinet bays while fixed round
   assert.equal(html.split('data-game-control="button_').length - 1, 8);
 });
 
-test("CRT status keeps one live message and omits duplicate physical control labels", async () => {
-  const [host, styles] = await Promise.all([
+test("CRT status keeps A4 inside the integrated reader frame and omits duplicate physical control labels", async () => {
+  const [host, machine, styles] = await Promise.all([
     readFile(new URL("../js/game/cabinet-host.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
     readFile(new URL("../css/crt-game.css", import.meta.url), "utf8"),
   ]);
   assert.match(host, /aria-label="A4 \/ Captions, errors, and feedback"/);
@@ -944,6 +948,11 @@ test("CRT status keeps one live message and omits duplicate physical control lab
   assert.match(host, /crt-game-notice-track/);
   assert.match(host, /crt-game-notice" tabindex="0" role="status" aria-live="polite"/);
   assert.doesNotMatch(host, /crt-game-notice-panel/);
+  assert.match(host, /'<section class="crt-game-reader"/);
+  assert.ok(host.indexOf('class="crt-game-main"') < host.indexOf('class="crt-game-status"'));
+  assert.match(machine, /screen\?\.querySelector\("\.crt-game-scene"\)/);
+  assert.match(machine, /jihanki:machine-notice/);
+  assert.match(styles, /\.crt-game-reader/);
   assert.doesNotMatch(host, /crt-game-footnote|crt-game-exit-hint|HOME \/ EXIT/);
   assert.match(styles, /\.crt-game-controls-hint\s*\{\s*display:\s*none/s);
   assert.match(styles, /\.crt-game-notice\.is-scrolling \.crt-game-notice-track/);
