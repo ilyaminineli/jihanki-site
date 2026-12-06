@@ -604,7 +604,7 @@ function renderScene() {
     "</section>" +
     "</section>" +
     renderStableActionLegend() +
-    '<footer class="crt-game-status" aria-label="A4 / Captions, errors, and feedback"><span class="crt-game-notice-label">A4 / MACHINE NOTICE</span><p class="crt-game-notice" tabindex="0" role="status" aria-live="polite" title="' +
+    '<footer class="crt-game-status" aria-label="Machine notice ticker"><p class="crt-game-notice" tabindex="0" role="status" aria-live="polite" title="' +
     escapeHTML(notice || "SELECT A TRACE ACTION IN B1–B8.") +
     '"><span class="crt-game-notice-track"><span class="crt-game-notice-copy">' +
     escapeHTML(notice || "SELECT A TRACE ACTION IN B1–B8.") +
