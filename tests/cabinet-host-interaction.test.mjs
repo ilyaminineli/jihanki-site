@@ -895,9 +895,9 @@ test("the CRT is a trace reader and leaves scene-specific actions on the physica
     new URL("../css/crt-game.css", import.meta.url),
     "utf8",
   );
-  assert.match(css, /grid-template-rows:\\s*24px\\s+minmax\\(0,\\s*1fr\\)\\s+42px/);
+  assert.match(css, /grid-template-rows:\s*24px\s+minmax\(0,\s*1fr\)\s+42px/);
   assert.match(css, /crt-notice-marquee/);
-  assert.match(css, /prefers-reduced-motion:\\s*reduce/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
 });
 
 test("game action verbs are separate captions, leaving the round buttons icon-only", async () => {
@@ -923,7 +923,7 @@ test("scene trace actions are mapped to the eight cabinet bays while fixed round
   assert.ok(host.includes("products.addEventListener"));
   assert.ok(host.includes("performHotspot(spotId)"));
   assert.ok(host.includes("RETURN TO YOUR TRACE"));
-  assert.match(host, /visibleLabel \+ " — B" \+ \(index \+ 1\)/);
+  assert.match(host, /symbol \? symbol \+ " " \+ visibleLabel/);
   assert.doesNotMatch(host, /crt-game-trace-rail|crt-game-next-action|crt-game-actions-zone/);
   assert.ok(shell.includes('#products[data-game-mode="true"]'));
   assert.equal(html.split('data-game-action-caption="button_').length - 1, 8);
