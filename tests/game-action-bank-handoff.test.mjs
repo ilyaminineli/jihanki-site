@@ -499,7 +499,7 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.match(css, /#screen-content \.crt-game button:focus-visible/);
   assert.match(
     css,
-    /#screen-content \.crt-game-panel \.crt-game-back\s*\{[^}]*position:\s*sticky/,
+    /#screen-content \.crt-game-panel \.crt-game-back\s*\{[^}]*position:\s*static/,
   );
 });
 test("the existing home CRT and canonical PHOTO record route remain unchanged", async () => {
