@@ -720,7 +720,7 @@ async function runViewport(browser, spec) {
   if (visibleHotspotOrder.length < 2) {
     fail(
       spec.name +
-        ": CRT does not expose at least two visible, enabled hotspots for arrow navigation.",
+        ": Physical B1–B8 trace rail does not expose at least two visible, enabled slots for arrow navigation.",
     );
   } else {
     const hotspotById = (id) =>
@@ -738,7 +738,7 @@ async function runViewport(browser, spec) {
     if (arrowHotspotNavigation.rightFocus !== visibleHotspotOrder[1])
       fail(
         spec.name +
-          ": ArrowRight did not move CRT hotspot focus to the next visible hotspot.",
+          ": ArrowRight did not move focus to the next physical trace bay.",
       );
 
     await page.keyboard.press("ArrowLeft");
@@ -748,7 +748,7 @@ async function runViewport(browser, spec) {
     if (arrowHotspotNavigation.leftFocus !== visibleHotspotOrder[0])
       fail(
         spec.name +
-          ": ArrowLeft did not return CRT hotspot focus to the previous hotspot.",
+          ": ArrowLeft did not return focus to the previous physical trace bay.",
       );
 
     await page.keyboard.press("ArrowLeft");
@@ -761,7 +761,7 @@ async function runViewport(browser, spec) {
     )
       fail(
         spec.name +
-          ": ArrowLeft on the first CRT hotspot did not wrap focus to the last hotspot.",
+          ": ArrowLeft on the first physical trace bay did not wrap to the last bay.",
       );
 
     await page.keyboard.press("ArrowRight");
@@ -771,7 +771,7 @@ async function runViewport(browser, spec) {
     if (arrowHotspotNavigation.rightWrapFocus !== visibleHotspotOrder[0])
       fail(
         spec.name +
-          ": ArrowRight on the last CRT hotspot did not wrap focus to the first hotspot.",
+          ": ArrowRight on the last physical trace bay did not wrap to the first bay.",
       );
   }
 
@@ -898,8 +898,8 @@ async function runViewport(browser, spec) {
     timeout: 10000,
   });
   const firstTraceAction = await page.locator("#video .product-label").innerText();
-  if (!/documentary photograph/i.test(firstTraceAction))
-    fail(spec.name + ": B1 must carry the first authored Forecourt trace action.");
+  if (firstTraceAction !== "PHOTO-02")
+    fail(spec.name + ": B1 must use the concise PHOTO-02 trace label.");
 
   await activate(page.locator("#video"));
   await page.locator("#artifact.open").waitFor({ state: "visible", timeout: 10000 });
@@ -939,8 +939,8 @@ async function runViewport(browser, spec) {
     restoredTraceSlots.length !== 8 ||
     restoredTraceSlots[0].action !== "photo-two" ||
     restoredTraceSlots[1].action !== "forecourt-hum" ||
-    !/documentary photograph/i.test(restoredTraceSlots[0].label) ||
-    !/idle signal/i.test(restoredTraceSlots[1].label)
+    restoredTraceSlots[0].label !== "PHOTO-02" ||
+    restoredTraceSlots[1].label !== "IDLE SIGNAL"
   )
     fail(spec.name + ": BACK TO TRACE must restore B1–B8 in the same scene order.");
 
