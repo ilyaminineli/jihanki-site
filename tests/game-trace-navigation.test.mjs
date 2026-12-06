@@ -13,9 +13,14 @@ function scene(id) {
   return value;
 }
 
+function sceneDisplay(id) {
+  const value = scene(id);
+  return { ...value, sceneId: value.id };
+}
+
 test("Cabinet Forecourt trace actions fill B1–B6 in the authored priority order", () => {
   assert.deepEqual(
-    resolveCabinetTraceActions(scene("cabinet-forecourt")).map((spot) => spot.id),
+    resolveCabinetTraceActions(sceneDisplay("cabinet-forecourt")).map((spot) => spot.id),
     [
       "photo-two",
       "forecourt-hum",
@@ -29,7 +34,7 @@ test("Cabinet Forecourt trace actions fill B1–B6 in the authored priority orde
 
 test("Return Channel trace actions fill B1–B7 in the authored priority order", () => {
   assert.deepEqual(
-    resolveCabinetTraceActions(scene("machine-interior")).map((spot) => spot.id),
+    resolveCabinetTraceActions(sceneDisplay("machine-interior")).map((spot) => spot.id),
     [
       "slip-slot",
       "relay-plate",
@@ -44,7 +49,7 @@ test("Return Channel trace actions fill B1–B7 in the authored priority order",
 
 test("Memory Weave trace actions fill all eight physical slots in the authored priority order", () => {
   assert.deepEqual(
-    resolveCabinetTraceActions(scene("memory-weave")).map((spot) => spot.id),
+    resolveCabinetTraceActions(sceneDisplay("memory-weave")).map((spot) => spot.id),
     [
       "thread-photo-portal",
       "thread-photo-interior",
@@ -61,7 +66,7 @@ test("Memory Weave trace actions fill all eight physical slots in the authored p
 test("trace action ordering does not mutate the scene definition", () => {
   const value = scene("memory-weave");
   const before = value.spots.map((spot) => spot.id);
-  resolveCabinetTraceActions(value);
+  resolveCabinetTraceActions({ ...value, sceneId: value.id });
   assert.deepEqual(value.spots.map((spot) => spot.id), before);
 });
 
