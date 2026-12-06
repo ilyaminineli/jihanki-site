@@ -7,6 +7,7 @@ import {
   resolveCabinetSlotEvidence,
   resolveCabinetTraceActions,
   resolveCabinetTraceLabel,
+  resolveCabinetTraceSymbol,
 } from "./action-map.mjs";
 const screen = document.getElementById("screen-content");
 const products = document.getElementById("products");
@@ -102,9 +103,37 @@ function escapeHTML(value) {
   );
 }
 
+function syncSceneNoticeTicker() {
+  const status = screen?.querySelector(".crt-game-notice");
+  const copies = status?.querySelectorAll?.(".crt-game-notice-copy") || [];
+  if (!status || copies.length < 2) return;
+  const copyWidth = Number(
+    copies[0].scrollWidth || copies[0].getBoundingClientRect?.().width || 0,
+  );
+  const availableWidth = Number(status.clientWidth || 0);
+  const overflowing = copyWidth > availableWidth + 4;
+  status.classList.toggle("is-scrolling", overflowing);
+  if (overflowing) {
+    const duration = Math.max(12, Math.min(42, copyWidth / 22));
+    status.style?.setProperty?.("--notice-duration", duration + "s");
+  } else {
+    status.style?.removeProperty?.("--notice-duration");
+  }
+}
+
+function updateSceneNotice() {
+  const status = screen?.querySelector(".crt-game-notice");
+  const copies = status?.querySelectorAll?.(".crt-game-notice-copy") || [];
+  if (!status || !copies.length) return;
+  copies.forEach((copy) => { copy.textContent = notice; });
+  status.title = notice;
+  syncSceneNoticeTicker();
+}
+
 function announce(message) {
   notice = String(message || "");
   if (machineAnnouncer) machineAnnouncer.textContent = notice;
+  updateSceneNotice();
 }
 
 function snapshot() {
@@ -241,6 +270,7 @@ function syncCabinetSlotIndicators() {
     button.classList.toggle("is-game-trace-slot", traceSceneActive);
     button.classList.toggle("is-game-trace-return", gameActive && !traceSceneActive);
     button.classList.remove("is-game-trace-empty");
+    button.classList.remove("is-game-trace-symbol");
     button.removeAttribute("data-game-hotspot");
     delete button.dataset.gameHotspot;
 
@@ -277,13 +307,16 @@ function syncCabinetSlotIndicators() {
     }
 
     const visibleLabel = resolveCabinetTraceLabel(spot);
-    if (label) label.textContent = visibleLabel;
+    const symbol = resolveCabinetTraceSymbol(spot);
+    if (label) label.textContent = symbol || visibleLabel;
+    button.classList.toggle("is-game-trace-symbol", Boolean(symbol));
     button.dataset.gameHotspot = String(spot.id);
     button.disabled = false;
-    // The accessible name must contain the exact visible bay label (WCAG 2.5.3).
+    // Keep the visible pictogram and its plain-language meaning in the accessible name.
     button.setAttribute(
       "aria-label",
-      visibleLabel + " — B" + (index + 1) + " / " + String(spot.label || visibleLabel),
+      (symbol ? symbol + " " + visibleLabel : visibleLabel) +
+        " — B" + (index + 1) + " / " + String(spot.label || visibleLabel),
     );
     button.title = String(spot.label || visibleLabel);
   });
@@ -565,11 +598,13 @@ function renderScene() {
     "</section>" +
     "</section>" +
     renderStableActionLegend() +
-    '<footer class="crt-game-status" aria-label="A4 / Captions, errors, and feedback"><p class="crt-game-notice" role="status" aria-live="polite" title="' +
+    '<footer class="crt-game-status" aria-label="A4 / Captions, errors, and feedback"><span class="crt-game-notice-label">A4 / MACHINE NOTICE</span><p class="crt-game-notice" role="status" aria-live="polite" title="' +
     escapeHTML(notice || "SELECT A TRACE ACTION IN B1–B8.") +
-    '">' +
+    '"><span class="crt-game-notice-track"><span class="crt-game-notice-copy">' +
     escapeHTML(notice || "SELECT A TRACE ACTION IN B1–B8.") +
-    "</p></footer></main>"
+    '</span><span class="crt-game-notice-copy" aria-hidden="true">' +
+    escapeHTML(notice || "SELECT A TRACE ACTION IN B1–B8.") +
+    "</span></span></p></footer></main>"
   );
 }
 
@@ -590,8 +625,6 @@ function openMachineGameDialog(id, title, content, returnFocus) {
           : "MACHINE WINDOW UNAVAILABLE / " +
             reason.replace(/-/g, " ").toUpperCase();
     notice = message;
-    const sceneStatus = screen?.querySelector(".crt-game-notice");
-    if (sceneStatus) sceneStatus.textContent = message;
     announce(message);
     return false;
   }
@@ -1061,6 +1094,7 @@ function renderGame(panel) {
   if (panel && html.includes("</main>"))
     html = html.replace("</main>", renderStableActionLegend() + "</main>");
   screen.innerHTML = html;
+  syncSceneNoticeTicker();
   restoreGameScroll(viewKey);
   if (panel) window.JIHANKI_BOOT_STATUS?.signal("gamePanel", { panel });
   else
