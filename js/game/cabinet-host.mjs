@@ -149,9 +149,13 @@ function syncGameActionButtons() {
       : null;
     const icon = button.querySelector("[data-game-action-icon]");
     const verb = button.querySelector("[data-game-action-label]");
+    const caption = gameActionBank.querySelector(
+      '[data-game-action-caption="' + button.dataset.gameControl + '"]',
+    );
     if (icon)
       icon.innerHTML = action ? GAME_ACTION_GLYPHS[action.glyph] || "" : "";
     if (verb) verb.textContent = action ? action.label : "";
+    if (caption) caption.textContent = action ? action.label : "";
     const disabled =
       !visible ||
       !action ||
@@ -689,7 +693,7 @@ function renderScene() {
     "</p>" +
     '<section class="crt-game-stage ' +
     stage +
-    '" aria-label="Current scene actions">' +
+    '" aria-label="Current scene">' +
     '<div class="crt-game-stage-grid" aria-hidden="true"></div>' +
     '<span class="crt-game-stage-label" aria-hidden="true">' +
     (weave
@@ -697,9 +701,11 @@ function renderScene() {
       : interior
         ? "RETURN / INTERNAL"
         : "SURFACE / FORECOURT") +
-    "</span>" +
+    "</span></section>" +
+    '<nav class="crt-game-trace-rail" aria-label="Horizontal scene trace actions">' +
     renderHotspots(display) +
-    "</section>" +
+    "</nav>" +
+    '<p class="crt-game-trace-rail-hint" aria-hidden="true">SCROLL OR SWIPE HORIZONTALLY TO FOLLOW THE TRACE · USE TAB TO FOCUS AN ACTION</p>' +
     '<section class="crt-game-next-action" aria-label="Suggested next action">' +
     '<span class="crt-game-next-kicker">NEXT ACTION</span>' +
     '<button type="button" class="crt-game-next-trigger" data-game-hotspot="' +
@@ -718,9 +724,9 @@ function renderScene() {
     connectionState +
     "</section>" +
     renderStableActionLegend() +
-    '<footer class="crt-game-status"><p class="crt-game-notice" role="status" aria-live="polite">' +
+    '<footer class="crt-game-status" aria-label="Game status and navigation"><p class="crt-game-notice" role="status" aria-live="polite">' +
     escapeHTML(
-      notice || "SELECT A ROUND BUTTON OR AN ACTION ON THIS DISPLAY.",
+      notice || "SELECT A ROUND BUTTON OR A TRACE ACTION.",
     ) +
     '</p><p class="crt-game-footnote">' +
     escapeHTML(persistence) +
@@ -1114,11 +1120,8 @@ function renderStatus() {
 }
 
 function renderStableActionLegend() {
-  return (
-    '<nav class="crt-game-controls-hint" aria-label="Cabinet action guide">' +
-    "<span>ROUND BUTTONS / USE THE LABELS ON THE CABINET</span>" +
-    '<span class="crt-game-controls-home">HOME / EXIT JIHANKI</span></nav>'
-  );
+  // Action labels live on the cabinet, beside the icon-only physical controls.
+  return "";
 }
 
 function renderContext() {
@@ -2062,7 +2065,7 @@ if (pickupButton) {
 
 function moveHotspotFocus(event) {
   const active = event.target?.closest?.(
-    ".crt-game-stage .crt-game-hotspot[data-game-hotspot]",
+    ".crt-game-trace-rail .crt-game-hotspot[data-game-hotspot]",
   );
   if (!active || !screen?.contains(active)) return false;
 
@@ -2070,7 +2073,7 @@ function moveHotspotFocus(event) {
   // left-to-right). Only visible, enabled hotspots participate in the cycle.
   const hotspots = Array.from(
     screen.querySelectorAll(
-      ".crt-game-stage .crt-game-hotspot[data-game-hotspot]",
+      ".crt-game-trace-rail .crt-game-hotspot[data-game-hotspot]",
     ),
   ).filter(
     (button) =>
