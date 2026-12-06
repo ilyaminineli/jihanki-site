@@ -902,42 +902,32 @@ requireText(
   "Machine-window toolbar controls must retain pointer access and larger hit areas.",
 );
 requireText(
-  crtGameCss,
-  /#screen-content \.crt-game-stage\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/s,
-  "Game-scene hotspot cards must use two readable columns at every viewport size.",
-);
-if (/repeat\(4,\s*minmax\(0,\s*1fr\)\)/.test(crtGameCss)) {
-  issues.push(
-    "Game-scene hotspot cards must not regress to four cramped columns.",
-  );
-}
-requireText(
   gameHost,
-  /function renderHotspots\(display\)[\s\S]*?positioned\.sort\([\s\S]*?\.map\([\s\S]*?crt-game-hotspot-label[\s\S]*?escapeHTML\(label\)/,
-  "Game-scene hotspot markup must omit the decorative dot and keep its text label.",
-);
-if (
-  gameHost.includes("crt-game-hotspot-mark") ||
-  crtGameCss.includes("crt-game-hotspot-mark")
-) {
-  issues.push(
-    "The decorative hotspot dot must be absent from game markup and styles.",
-  );
-}
-requireText(
-  crtGameCss,
-  /#screen-content \.crt-game-hotspot\s*\{[^}]*position:\s*relative[\s\S]*?width:\s*100%/s,
-  "Game-scene hotspot cards must participate in layout rather than overlap at absolute coordinates.",
-);
-requireText(
-  crtGameCss,
-  /#screen-content \.crt-game-hotspot-label\s*\{[^}]*white-space:\s*normal[\s\S]*?overflow-wrap:\s*break-word/s,
-  "Game-scene hotspot labels must wrap between words and only break unusually long tokens when necessary.",
+  /function syncCabinetSlotIndicators\(\)[\s\S]*?resolveCabinetTraceActions[\s\S]*?data-game-hotspot/,
+  "Active game trace actions must populate the physical B1–B8 bays from the shared scene order.",
 );
 requireText(
   gameHost,
-  /function renderHotspots\(display\)[\s\S]*?positioned\.sort\([\s\S]*?left\.x\s*-\s*right\.x[\s\S]*?data-world-x=/,
-  "Game-scene hotspots must retain authored coordinates and render in stable collision-free order.",
+  /products\.addEventListener[\s\S]*?performHotspot\(spotId\)/,
+  "Selecting a physical trace bay must dispatch its authored engine hotspot.",
+);
+requireText(
+  gameHost,
+  /RETURN TO YOUR TRACE/,
+  "Every bay must provide a return path while a game record or utility is open.",
+);
+if (/crt-game-trace-rail|crt-game-next-action|crt-game-actions-zone/.test(gameHost)) {
+  issues.push("The CRT must not duplicate the scene-specific trace rail or NEXT action card.");
+}
+requireText(
+  shellCss,
+  /#products\[data-game-mode="true"\][\s\S]*?\.product-label/,
+  "Game trace labels must use the existing physical archive-bay surface.",
+);
+requireText(
+  index,
+  /data-game-action-caption="button_1"/,
+  "The fixed round-action caption bank must remain present alongside the physical trace slots.",
 );
 if (
   !index.includes(

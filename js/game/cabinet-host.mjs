@@ -5,8 +5,10 @@ import {
   normalizeCabinetSlotCategory,
   resolveCabinetGameAction,
   resolveCabinetSlotEvidence,
+  resolveCabinetTraceActions,
 } from "./action-map.mjs";
 const screen = document.getElementById("screen-content");
+const products = document.getElementById("products");
 const artifact = document.getElementById("artifact");
 const artifactContent = document.getElementById("artifact-content");
 const artifactClose = document.getElementById("artifact-close");
@@ -35,7 +37,6 @@ let currentArchiveSlotCategory = null;
 const GAME_SCROLL_REGION_SELECTORS = Object.freeze([
   ".crt-game",
   ".crt-game-main",
-  ".crt-game-trace-rail",
 ]);
 const gameScrollPositions = new Map();
 let activeGameScrollKey = null;
@@ -200,69 +201,90 @@ function cabinetSlotButtons() {
 }
 
 function syncCabinetSlotIndicators() {
-  const products = document.getElementById("products");
   const buttons = cabinetSlotButtons();
-  const visible = Boolean(gameMode && engine && !machineInMaintenance());
-  products?.setAttribute("data-game-active", String(visible));
-  const machineState = window.JIHANKI_MACHINE?.getState?.();
-  const activeCategory = normalizeCabinetSlotCategory(
-    machineState?.activeCategory || currentArchiveSlotCategory,
+  const gameActive = Boolean(gameMode && engine && !machineInMaintenance());
+  const traceSceneActive = Boolean(
+    gameActive &&
+    gameViewDisplayed &&
+    !currentPanel &&
+    !artifact?.classList.contains("open"),
   );
-  const data = visible ? snapshot() : null;
+  products?.setAttribute("data-game-mode", String(gameActive));
+  products?.setAttribute("data-game-active", String(traceSceneActive));
 
-  buttons.forEach((button) => {
+  const display = traceSceneActive ? snapshot().machineDisplay : null;
+  const traceActions = display ? resolveCabinetTraceActions(display) : [];
+
+  buttons.forEach((button, index) => {
+    const label = button.querySelector(".product-label");
     const originalLabel =
+      button.dataset.originalProductLabel ||
+      label?.textContent.trim() ||
+      button.textContent.trim();
+    if (!button.dataset.originalProductLabel)
+      button.dataset.originalProductLabel = originalLabel;
+
+    const originalAriaLabel =
       button.dataset.originalAriaLabel ||
       button.getAttribute("aria-label") ||
-      button.textContent.trim();
+      originalLabel;
     if (!button.dataset.originalAriaLabel)
-      button.dataset.originalAriaLabel = originalLabel;
-    const visibleLabel =
-      button.querySelector(".product-label")?.textContent.trim() ||
-      button.textContent.trim();
-    const labelParts = originalLabel.split("—");
-    const accessibleDescription = labelParts.length > 1
-      ? labelParts.slice(1).join("—").trim()
-      : originalLabel.trim();
-    const originalTitle = button.dataset.originalTitle || button.title || "";
+      button.dataset.originalAriaLabel = originalAriaLabel;
+
+    const originalTitle =
+      button.dataset.originalTitle !== undefined
+        ? button.dataset.originalTitle
+        : button.title || "";
     if (button.dataset.originalTitle === undefined)
       button.dataset.originalTitle = originalTitle;
 
-    // Counts are removed from the physical bays; source detail remains inside
-    // the selected archive view where record names and READ / UNREAD states fit.
-    button
-      .querySelectorAll(".product-game-evidence, .product-game-progress")
-      .forEach((node) => node.remove());
+    button.classList.toggle("is-game-trace-slot", traceSceneActive);
+    button.classList.toggle("is-game-trace-return", gameActive && !traceSceneActive);
+    button.classList.remove("is-game-trace-empty");
+    button.removeAttribute("data-game-hotspot");
+    delete button.dataset.gameHotspot;
 
-    if (!visible) {
-      button.classList.remove("is-game-source", "is-game-selected");
-      button.setAttribute(
-        "aria-label",
-        [visibleLabel, accessibleDescription].filter(Boolean).join(". "),
-      );
+    if (!gameActive) {
+      if (label) label.textContent = originalLabel;
+      button.disabled = false;
+      button.setAttribute("aria-label", originalAriaLabel);
       button.title = originalTitle;
       return;
     }
 
-    const category = normalizeCabinetSlotCategory(button.dataset.category);
-    const label = visibleLabel || category.toUpperCase();
-    const model = resolveCabinetSlotEvidence(category, {
-      archiveRecords: window.JIHANKI_ARCHIVE || [],
-      snapshot: data,
-      world,
-      label,
-    });
-    const hasSources = model.sourceCount > 0;
-    button.classList.toggle("is-game-source", hasSources);
-    button.classList.toggle(
-      "is-game-selected",
-      Boolean(activeCategory && activeCategory === model.category),
-    );
+    if (!traceSceneActive) {
+      if (label) label.textContent = "RETURN TO YOUR TRACE";
+      button.disabled = false;
+      button.setAttribute(
+        "aria-label",
+        "B" + (index + 1) + " / RETURN TO YOUR TRACE. Restore the same scene and keep your progress.",
+      );
+      button.title = "RETURN TO YOUR TRACE";
+      return;
+    }
+
+    const spot = traceActions[index] || null;
+    if (!spot) {
+      if (label) label.textContent = "NO TRACE ACTION";
+      button.disabled = true;
+      button.classList.add("is-game-trace-empty");
+      button.setAttribute(
+        "aria-label",
+        "B" + (index + 1) + " / No trace action is assigned in this scene.",
+      );
+      button.title = "No trace action is available in this slot.";
+      return;
+    }
+
+    const visibleLabel = String(spot.shortLabel || spot.label || spot.id);
+    if (label) label.textContent = visibleLabel;
+    button.dataset.gameHotspot = String(spot.id);
+    button.disabled = false;
     button.setAttribute(
       "aria-label",
-      [visibleLabel, accessibleDescription].filter(Boolean).join(". "),
+      "B" + (index + 1) + " / " + String(spot.label || visibleLabel) + ". Open this trace action.",
     );
-    button.title = originalTitle;
+    button.title = String(spot.label || visibleLabel);
   });
 }
 
@@ -358,88 +380,6 @@ function audioProfileForScene() {
   const display = machineDisplay();
   if (display.sceneId === "machine-interior") return "service";
   return "idle";
-}
-
-function renderHotspots(display) {
-  const positioned = (display.hotspots || []).map((spot) => {
-    const position = spot.position || {};
-    const x = Number.isFinite(Number(position.x))
-      ? Math.min(96, Math.max(4, Number(position.x)))
-      : 50;
-    const y = Number.isFinite(Number(position.y))
-      ? Math.min(91, Math.max(8, Number(position.y)))
-      : 50;
-    return { spot, x, y, band: y < 50 ? "upper" : "lower" };
-  });
-
-  // Keep the original hotspot IDs and engine handlers, but present a focused
-  // action list instead of a miniature field of equally weighted buttons.
-  const actionPriority = {
-    "machine-interior": [
-      "slip-slot",
-      "relay-plate",
-      "return-pipe",
-      "cooling-switch",
-      "pulse-cycle-selector",
-      "three-cut-marks",
-      "channel-return",
-    ],
-    "memory-weave": [
-      "thread-photo-portal",
-      "thread-photo-interior",
-      "thread-diary",
-      "thread-bell",
-      "thread-work",
-      "connect-tunnel-views",
-      "connect-field-work",
-      "return-from-memory-weave",
-    ],
-    "cabinet-forecourt": [
-      "photo-two",
-      "forecourt-hum",
-      "service-seam",
-      "archive-thread-entry",
-      "cabinet-face",
-      "pickup-tray",
-    ],
-  }[display.sceneId] || [];
-  const rank = new Map(actionPriority.map((id, index) => [id, index]));
-  const sorted = positioned.sort(
-    (left, right) =>
-      (rank.get(left.spot.id) ?? 999) - (rank.get(right.spot.id) ?? 999) ||
-      left.x - right.x ||
-      left.y - right.y,
-  );
-
-  return sorted.map(({ spot, x, y, band }, index) => {
-    const label = spot.shortLabel || spot.label || spot.id;
-    const pickup = spot.id === "pickup-tray";
-    const primary = index === 0;
-    return (
-      '<button type="button" class="crt-game-hotspot' +
-      (primary ? " is-primary" : " is-secondary") +
-      (pickup ? " crt-game-hotspot-pickup" : "") +
-      '" data-game-hotspot="' +
-      escapeHTML(spot.id) +
-      '" data-hotspot-band="' +
-      band +
-      '" data-world-x="' +
-      x +
-      '" data-world-y="' +
-      y +
-      '" data-action-priority="' +
-      (primary ? "primary" : "secondary") +
-      '" title="' +
-      escapeHTML(spot.label || label) +
-      '">' +
-      '<span class="crt-game-hotspot-index" aria-hidden="true">' +
-      String(index + 1).padStart(2, "0") +
-      '</span><span class="crt-game-hotspot-label">' +
-      escapeHTML(label) +
-      "</span>" +
-      "</button>"
-    );
-  }).join("");
 }
 
 function threeMarksMechanismState(data) {
@@ -576,74 +516,10 @@ function renderScene() {
   const title = escapeHTML(display.title || "CABINET FORECOURT");
   const subtitle = escapeHTML(display.subtitle || display.layer || "CRT TRACE");
   const orientation = data.currentScene?.orientation || description;
-  const mechanism = threeMarksMechanismState(data);
-  const viewedArchive = new Set(data.viewedArchiveRecordIds || []);
-  const nextConnection = (world?.archiveConnections || []).find(
-    (connection) =>
-      !(data.confirmedArchiveConnectionIds || []).includes(connection.id),
-  );
-  const openArchiveEndpoint = weave
-    ? (nextConnection?.endpointRecordIds || []).find(
-        (id) => !viewedArchive.has(id),
-      )
-    : null;
-  const guidance = interior
-    ? threeMarksGuidance(data)
-    : weave
-      ? openArchiveEndpoint
-        ? "OPEN THE REMAINING SOURCE RECORD IN THE CANONICAL ARCHIVE VIEWER."
-        : nextConnection
-          ? "ALL REQUIRED SOURCES HAVE BEEN READ. THE RELATIONSHIP CAN NOW BE CONNECTED."
-          : "ALL AVAILABLE RELATIONSHIPS HAVE BEEN RECORDED."
-      : "THE CABINET TRACE STARTS WITH ITS DOCUMENTARY PHOTO. LISTEN OR INSPECT OTHER DETAILS.";
-  const primaryAction = interior
-    ? mechanism.slip === "NOT RETRIEVED"
-      ? { id: "pickup-tray", label: "COLLECT THE CARBON SLIP", control: "MEMORY / PICK UP" }
-      : mechanism.slip !== "SEATED"
-        ? { id: "slip-slot", label: "SEAT THE CARBON SLIP", control: "USE SLIP" }
-        : mechanism.plate !== "MARKS INSPECTED"
-          ? { id: "relay-plate", label: "INSPECT THE RELAY MARKS", control: "RELAY" }
-          : mechanism.pipe !== "3 PULSES / PAUSE"
-            ? { id: "return-pipe", label: "LISTEN AT THE RETURN PIPE", control: "PIPE" }
-            : mechanism.relay !== "VIBRATING"
-              ? { id: "cooling-switch", label: "OPERATE THE COOLING RELAY", control: "COOLING" }
-              : { id: "three-cut-marks", label: "COMPARE THE THREE MARKS", control: "COMPARE" }
-    : weave
-      ? openArchiveEndpoint
-        ? {
-            id: {
-              "photo-251": "thread-photo-portal",
-              "photo-206": "thread-photo-interior",
-              "daily-2026-07-25": "thread-diary",
-              "sound-12": "thread-bell",
-              tunnel: "thread-work",
-            }[openArchiveEndpoint],
-            label: "OPEN NEXT SOURCE / " + openArchiveEndpoint.toUpperCase(),
-            control: "INSPECT SOURCE",
-          }
-        : nextConnection
-          ? {
-              id:
-                nextConnection.id === "uno-misaki-two-views"
-                  ? "connect-tunnel-views"
-                  : "connect-field-work",
-              label: "CONNECT THE DOCUMENTARY THREAD",
-              control: "COMPARE",
-            }
-          : {
-              id: "return-from-memory-weave",
-              label: "RETURN TO CABINET FORECOURT",
-              control: "RETURN",
-            }
-      : { id: "photo-two", label: "OPEN THE PHOTO TRACE", control: "PHOTO / FOLLOW TRACE" };
+  const connectionState = weave ? renderArchiveConnectionState(data) : "";
   const headerStatus = weave
     ? "ARCHIVE / DOCUMENTARY"
-    : interior
-      ? "MACHINE / FICTION"
-      : "MACHINE / FICTION";
-  const connectionState = weave
-    ? renderArchiveConnectionState(data)
-    : "";
+    : "MACHINE / FICTION";
   return (
     '<main class="crt-game crt-game-scene crt-game-shell' +
     (weave ? " crt-game-memory-weave" : "") +
@@ -687,36 +563,11 @@ function renderScene() {
     connectionState +
     "</section>" +
     "</section>" +
-    '<section class="crt-game-actions-zone" aria-label="A3 / Choose, confirm, or back">' +
-    '<section class="crt-game-next-action" aria-label="Suggested next action">' +
-    '<span class="crt-game-next-kicker">NEXT</span>' +
-    '<button type="button" class="crt-game-next-trigger" data-game-hotspot="' +
-    escapeHTML(primaryAction.id) +
-    '" aria-label="' +
-    escapeHTML(primaryAction.label + " / " + primaryAction.control) +
-    '" title="' +
-    escapeHTML(guidance) +
-    '">' +
-    '<strong class="crt-game-next-title">' +
-    escapeHTML(primaryAction.label) +
-    "</strong>" +
-    '<span class="crt-game-next-control">' +
-    escapeHTML(primaryAction.control) +
-    "</span></button>" +
-    '<p class="crt-game-next-guidance">' +
-    escapeHTML(guidance) +
-    "</p></section>" +
-    '<nav class="crt-game-trace-rail" aria-label="Other scene trace actions">' +
-    renderHotspots(display) +
-    "</nav>" +
-    "</section>" +
     renderStableActionLegend() +
     '<footer class="crt-game-status" aria-label="A4 / Captions, errors, and feedback"><p class="crt-game-notice" role="status" aria-live="polite" title="' +
-    escapeHTML(notice || "SELECT A ROUND BUTTON OR A TRACE ACTION.") +
+    escapeHTML(notice || "SELECT A TRACE ACTION IN B1–B8.") +
     '">' +
-    escapeHTML(
-      notice || "SELECT A ROUND BUTTON OR A TRACE ACTION.",
-    ) +
+    escapeHTML(notice || "SELECT A TRACE ACTION IN B1–B8.") +
     "</p></footer></main>"
   );
 }
@@ -1215,8 +1066,8 @@ function renderGame(panel) {
     window.JIHANKI_BOOT_STATUS?.signal("gameScene", {
       scene: data.machineDisplay.sceneId,
     });
-  syncCabinetSlotIndicators();
   syncGameActionButtons();
+  syncCabinetSlotIndicators();
   if (window.JIHANKI_AUDIO) {
     if (panel === "pocket" || panel === "notebook" || panel === "status")
       window.JIHANKI_AUDIO.setState("collection");
@@ -1252,7 +1103,7 @@ function enterGameMode() {
   focusedRecordId = "photo-02";
   notebookReturnMarkup = null;
   notebookReturnPanel = null;
-  notice = "RETURN CHANNEL / OPEN.";
+  notice = "SELECT A TRACE ACTION IN B1–B8.";
   renderGame();
   return true;
 }
@@ -1262,6 +1113,7 @@ function restoreGameDisplay(message) {
   notebookReturnMarkup = null;
   notebookReturnPanel = null;
   if (!ensureMachineGameView()) return;
+  panelHistory = [];
   if (message) notice = message;
   renderGame();
 }
@@ -1585,15 +1437,6 @@ function ensureArtifactTraceAction() {
   if (!gameMode && currentRecordId !== "photo-02") return;
 
   const notebookReturn = gameMode && currentPanel === "notebook";
-  const activeMachineCategory =
-    window.JIHANKI_MACHINE?.getState?.().activeCategory || null;
-  const slotReturn = gameMode
-    ? currentArchiveSlotCategory ||
-      (activeMachineCategory
-        ? normalizeCabinetSlotCategory(activeMachineCategory)
-        : null)
-    : null;
-  if (slotReturn) currentArchiveSlotCategory = slotReturn;
   const sceneLabel = currentTraceSceneLabel();
   const panel = !gameMode
     ? createTraceNavigationPanel({
@@ -1621,28 +1464,16 @@ function ensureArtifactTraceAction() {
           actionName:
             "Back to the Field Notebook and restore the saved entry context",
         })
-      : slotReturn
-        ? createTraceNavigationPanel({
-            kind: "archive-slot-return",
-            kicker: "ARCHIVE / GAME SOURCE",
-            title: "RETURN TO THE " + slotReturn.toUpperCase() + " SLOT",
-            description:
-              "This source belongs to the current investigation. Return to the same physical archive bay to continue browsing its records.",
-            context: "SLOT / " + slotReturn.toUpperCase(),
-            action: "slot",
-            actionLabel: "BACK TO " + slotReturn.toUpperCase() + " SLOT",
-            actionName: "Return to the " + slotReturn + " physical archive slot",
-          })
-        : createTraceNavigationPanel({
+      : createTraceNavigationPanel({
           kind: "archive-return",
           kicker: "GAME / TEMPORARY ARCHIVE VIEW",
-          title: "YOUR TRACE IS STILL OPEN",
+          title: "RETURN TO YOUR TRACE",
           description:
-            "This archive record is open temporarily. Return to your saved scene without losing your place.",
+            "This archive record is open temporarily. Your current scene remains saved; return without losing your place.",
           context: "SAVED POSITION / " + sceneLabel,
           action: "back",
           actionLabel: "BACK TO TRACE",
-          actionName: "Back to the saved game scene, " + sceneLabel,
+          actionName: "Return to your saved game scene, " + sceneLabel,
         });
 
   const metadata = artifactContent.querySelector(".artifact-meta");
@@ -1692,6 +1523,7 @@ window.addEventListener("jihanki:event", (event) => {
         "EVIDENCE OPENED / " +
         String(record?.title || currentRecordId).toUpperCase();
     }
+    syncGameActionButtons();
     syncCabinetSlotIndicators();
     updateArchiveSlotEvidence();
   }
@@ -1743,6 +1575,41 @@ if (gameActionBank) {
     true,
   );
 }
+
+
+if (products) {
+  products.addEventListener(
+    "click",
+    (event) => {
+      const slot = event.target.closest(".product[data-category]");
+      if (!slot || !gameMode || !engine || machineInMaintenance()) return;
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      if (
+        artifact?.classList.contains("open") ||
+        !gameViewDisplayed ||
+        currentPanel
+      ) {
+        if (artifact?.classList.contains("open")) artifactClose?.click();
+        restoreGameDisplay("RETURN TO YOUR TRACE.");
+        return;
+      }
+
+      const spotId = String(slot.dataset.gameHotspot || "");
+      if (!spotId) {
+        announce("NO TRACE ACTION IS AVAILABLE IN THIS BAY.");
+        return;
+      }
+
+      if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.start();
+      performHotspot(spotId);
+    },
+    true,
+  );
+}
+
 
 if (screen) {
   screenObserver.observe(screen, { childList: true, subtree: true });
@@ -2081,32 +1948,16 @@ if (pickupButton) {
 }
 
 function moveHotspotFocus(event) {
-  const active = event.target?.closest?.(
-    ".crt-game-trace-rail .crt-game-hotspot[data-game-hotspot]",
-  );
-  if (!active || !screen?.contains(active)) return false;
-
-  // Follow the renderer's deterministic DOM order (upper/lower band, then
-  // left-to-right). Only visible, enabled hotspots participate in the cycle.
-  const hotspots = Array.from(
-    screen.querySelectorAll(
-      ".crt-game-trace-rail .crt-game-hotspot[data-game-hotspot]",
-    ),
-  ).filter(
-    (button) =>
-      !button.disabled &&
-      button.getAttribute("aria-hidden") !== "true" &&
-      button.getClientRects().length > 0 &&
-      window.getComputedStyle(button).visibility !== "hidden",
-  );
-  const index = hotspots.indexOf(active);
-  if (index < 0 || hotspots.length < 2) return false;
+  const active = event.target?.closest?.("#products .product[data-category]");
+  const slots = cabinetSlotButtons().filter((button) => !button.disabled);
+  const index = slots.indexOf(active);
+  if (index < 0 || slots.length < 2) return false;
 
   const step = event.key === "ArrowRight" ? 1 : -1;
-  const next = (index + step + hotspots.length) % hotspots.length;
+  const next = (index + step + slots.length) % slots.length;
   event.preventDefault();
   event.stopImmediatePropagation();
-  hotspots[next].focus();
+  slots[next].focus();
   return true;
 }
 
@@ -2117,8 +1968,6 @@ document.addEventListener(
     const target = event.target;
     if (
       (event.key === "ArrowLeft" || event.key === "ArrowRight") &&
-      gameViewDisplayed &&
-      !artifact?.classList.contains("open") &&
       !machineInMaintenance() &&
       !target?.isContentEditable &&
       !target?.closest?.('input, textarea, select, [contenteditable="true"]') &&

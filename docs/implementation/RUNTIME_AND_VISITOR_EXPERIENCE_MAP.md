@@ -55,10 +55,22 @@ The rest of the application modules loaded by `index.html` include boot status, 
 | Game scenes | `data/game/world.json` currently defines `cabinet-forecourt`, `machine-interior` (Return Channel) and `memory-weave` | In-world exits and `engine.returnToStart()` preserve game-local progress |
 | Game evidence and Notebook | Memory Weave opens canonical records in the ordinary archive viewer; the Field Notebook stores game-local discoveries and links back to source records | BACK TO TRACE restores the active scene; BACK TO FIELD NOTEBOOK restores the Notebook context |
 
-### Original controls are not interchangeable
+### B1–B8 trace rail and the fixed round-action bank
 
-- The eight tall rectangular selectors are archive category navigation.
-- The separate eight-button round action bank is available only while an active game CRT scene is displayed. It dispatches the scene's existing authored actions/panels.
+During an active game scene, the eight upper rectangular cabinet slots become the scene-specific TRACE ACTIONS rail. The slot order is the same authored priority plus spatial fallback formerly used by the horizontal CRT snap rail. The first through eighth trace entries map directly to B1–B8; unused bays are disabled. Each slot dispatches its existing world hotspot through the same game engine path.
+
+| Scene | B1–B8 trace-action order |
+| --- | --- |
+| Cabinet Forecourt | PHOTO-02 · idle signal · return seam · archive thread · cabinet status · pickup |
+| Return Channel | carbon slip · relay plate · return pipe · cooling relay · pipe cycle · three marks · channel return |
+| Memory Weave | portal photo · interior photo · diary · bell · tunnel work · connect views · connect field · return |
+
+The CRT no longer contains a duplicate horizontal rail or a separate NEXT action card. It is reserved for the current scene title, orientation, machine state, relationship evidence and the selected canonical archive record.
+
+The lower plaques and the eight separate round pictogram controls remain unchanged and fixed: INSPECT, FOLLOW, LISTEN, COMPARE, LOCATE, PRESERVE, CONTEXT and RETURN. They continue to use the existing scene-aware action resolver; they are not replaced by trace actions.
+
+When a canonical archive record or a game utility is open, B1–B8 switch to **RETURN TO YOUR TRACE**. Selecting any bay closes the temporary reader/panel and restores the same game scene without discarding viewed-record or investigation progress. Outside game mode, all eight upper bays return to their original VIDEO / PHOTO / UTAU / DOCS / MUSIC / SOUND / NOTES / PERF archive-category behavior.
+
 - COIN remains the machine transaction control.
 - HOME is the physical cabinet return to ordinary JIHANKI home.
 - MEMORY / PICK UP remains the machine pickup/service surface; the game host arbitrates a pending game delivery only in its approved game context. It is not a generic “interact” button.

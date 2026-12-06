@@ -77,6 +77,7 @@ class FakeElement {
   }
   removeAttribute(name) {
     delete this.attributes[name];
+    if (name === "data-game-hotspot") delete this.dataset.gameHotspot;
   }
   querySelector(selector) {
     if (selector === ".product-label") return this.productLabel;
@@ -273,7 +274,6 @@ test("the active cabinet host exposes visitor impressions through the physical b
   screenElement.scrollRegions = new Map([
     [".crt-game", { scrollTop: 18, scrollLeft: 0 }],
     [".crt-game-main", { scrollTop: 74, scrollLeft: 0 }],
-    [".crt-game-trace-rail", { scrollTop: 0, scrollLeft: 32 }],
   ]);
   bank.captions = new Map();
   bank.descriptions = new Map();
@@ -490,8 +490,9 @@ test("the active cabinet host exposes visitor impressions through the physical b
     assert.equal(products.buttons[1].dataset.gameHotspot, "forecourt-hum");
     assert.equal(products.buttons[0].productLabel.textContent, "Open the documentary photograph");
     assert.deepEqual(
-      products.buttons.slice(0, 6).map((slot) => slot.productGameActionLabel.textContent),
-      ["INSPECT", "FOLLOW", "LISTEN", "COMPARE", "LOCATE", "PRESERVE"],
+      [...bank.captions.values()].map((caption) => caption.textContent),
+      ["INSPECT", "FOLLOW", "LISTEN", "COMPARE", "LOCATE", "PRESERVE", "CONTEXT", "RETURN"],
+      "the eight fixed round-action captions remain unchanged below the physical bay slots",
     );
     assert.equal(products.buttons[6].disabled, true);
     products.dispatch("click", {
@@ -503,6 +504,7 @@ test("the active cabinet host exposes visitor impressions through the physical b
       products.buttons.map((slot) => slot.productLabel.textContent),
       Array(8).fill("RETURN TO YOUR TRACE"),
     );
+    assert.equal(bank.hidden, true, "the fixed round-action bank is temporarily unavailable while the record reader is open");
     products.dispatch("click", {
       target: makeTarget({ ".product[data-category]": products.buttons[3] }),
     });
