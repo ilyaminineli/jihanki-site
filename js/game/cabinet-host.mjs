@@ -103,11 +103,31 @@ function escapeHTML(value) {
   );
 }
 
+function syncSceneNoticeTicker() {
+  const status = screen?.querySelector(".crt-game-notice");
+  const copies = status?.querySelectorAll?.(".crt-game-notice-copy") || [];
+  if (!status || copies.length < 2) return;
+  const copyWidth = Number(
+    copies[0].scrollWidth || copies[0].getBoundingClientRect?.().width || 0,
+  );
+  const availableWidth = Number(status.clientWidth || 0);
+  const overflowing = copyWidth > availableWidth + 4;
+  status.classList.toggle("is-scrolling", overflowing);
+  if (overflowing) {
+    const duration = Math.max(12, Math.min(42, copyWidth / 22));
+    status.style?.setProperty?.("--notice-duration", duration + "s");
+  } else {
+    status.style?.removeProperty?.("--notice-duration");
+  }
+}
+
 function updateSceneNotice() {
   const status = screen?.querySelector(".crt-game-notice");
-  if (!status) return;
-  status.textContent = notice;
+  const copies = status?.querySelectorAll?.(".crt-game-notice-copy") || [];
+  if (!status || !copies.length) return;
+  copies.forEach((copy) => { copy.textContent = notice; });
   status.title = notice;
+  syncSceneNoticeTicker();
 }
 
 function announce(message) {
@@ -543,7 +563,7 @@ function renderScene() {
     '</span><span class="crt-game-system-status">' +
     headerStatus +
     "</span></header>" +
-    '<section class="crt-game-main" aria-label="CRT reading area / scene and notice" tabindex="0">' +
+    '<section class="crt-game-main" aria-label="A2 and A3 / Expanded scene reader" tabindex="0">' +
     '<div class="crt-game-heading"><span class="crt-game-kicker">' +
     escapeHTML(String(display.layer || "TRACE").toUpperCase()) +
     " / " +
@@ -553,11 +573,6 @@ function renderScene() {
     "\">" +
     title +
     "</h1></div>" +
-    '<section class="crt-game-notice-panel" aria-label="Machine notice"><span class="crt-game-notice-label">MACHINE NOTICE</span><p class="crt-game-notice" role="status" aria-live="polite" title="' +
-    escapeHTML(notice || "SELECT A TRACE ACTION IN B1–B8.") +
-    '">' +
-    escapeHTML(notice || "SELECT A TRACE ACTION IN B1–B8.") +
-    "</p></section>" +
     '<p class="crt-game-description crt-game-orientation-visible" title="' +
     escapeHTML(orientation || description) +
     '">' +
@@ -583,7 +598,13 @@ function renderScene() {
     "</section>" +
     "</section>" +
     renderStableActionLegend() +
-    "</main>"
+    '<footer class="crt-game-status" aria-label="A4 / Captions, errors, and feedback"><span class="crt-game-notice-label">A4 / MACHINE NOTICE</span><p class="crt-game-notice" tabindex="0" role="status" aria-live="polite" title="' +
+    escapeHTML(notice || "SELECT A TRACE ACTION IN B1–B8.") +
+    '"><span class="crt-game-notice-track"><span class="crt-game-notice-copy">' +
+    escapeHTML(notice || "SELECT A TRACE ACTION IN B1–B8.") +
+    '</span><span class="crt-game-notice-copy" aria-hidden="true">' +
+    escapeHTML(notice || "SELECT A TRACE ACTION IN B1–B8.") +
+    "</span></span></p></footer></main>"
   );
 }
 
@@ -1073,6 +1094,7 @@ function renderGame(panel) {
   if (panel && html.includes("</main>"))
     html = html.replace("</main>", renderStableActionLegend() + "</main>");
   screen.innerHTML = html;
+  syncSceneNoticeTicker();
   restoreGameScroll(viewKey);
   if (panel) window.JIHANKI_BOOT_STATUS?.signal("gamePanel", { panel });
   else
