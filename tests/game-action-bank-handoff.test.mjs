@@ -277,6 +277,9 @@ test("compact CRT panels route long-form content through the existing machine-ow
     /<p class="crt-game-description crt-game-orientation-visible">/,
   );
   assert.ok(host.includes("ROUND BUTTONS / USE THE LABELS ON THE CABINET"));
+  assert.ok(host.includes('[originalLabel, evidenceText, progressText].join(". ")'));
+  assert.ok(host.includes("const evidenceText = hasSources"));
+  assert.ok(host.includes("const progressText = hasSources"));
   assert.match(host, /action === "slot"/, "the shared trace-navigation button must expose the archive-slot return action");
   assert.ok(host.includes('button.querySelector("[data-game-action-icon]")'));
   assert.ok(host.includes('button.querySelector("[data-game-action-label]")'));

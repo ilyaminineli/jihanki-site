@@ -230,25 +230,23 @@ function syncCabinetSlotIndicators() {
       label,
     });
     const hasSources = model.sourceCount > 0;
-    if (evidenceNode)
-      evidenceNode.textContent = hasSources
-        ? model.sourceCount + " TRACE " + (model.sourceCount === 1 ? "SOURCE" : "SOURCES")
-        : "ARCHIVE SLOT";
-    if (progressNode)
-      progressNode.textContent = hasSources
-        ? model.readCount + " / " + model.sourceCount + " READ"
-        : model.recordCount + " RECORDS";
+    const evidenceText = hasSources
+      ? model.sourceCount + " TRACE " + (model.sourceCount === 1 ? "SOURCE" : "SOURCES")
+      : "ARCHIVE SLOT";
+    const progressText = hasSources
+      ? model.readCount + " / " + model.sourceCount + " READ"
+      : model.recordCount + " RECORDS";
+    if (evidenceNode) evidenceNode.textContent = evidenceText;
+    if (progressNode) progressNode.textContent = progressText;
     button.classList.toggle("is-game-source", hasSources);
     button.classList.toggle(
       "is-game-selected",
       Boolean(activeCategory && activeCategory === model.category),
     );
+    // The accessible name repeats every visible bay label in the same order.
     button.setAttribute(
       "aria-label",
-      originalLabel +
-        (hasSources
-          ? ". Game trace sources: " + model.readCount + " of " + model.sourceCount + " read."
-          : ". Archive contains " + model.recordCount + " records."),
+      [originalLabel, evidenceText, progressText].join(". "),
     );
     button.title = hasSources
       ? model.label + " / " + model.readCount + " OF " + model.sourceCount + " TRACE SOURCES READ"
