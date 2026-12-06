@@ -157,6 +157,7 @@ test("game scene layout is semantic and fluid inside the original CRT", async ()
     "crt-game-shell",
     "crt-game-header",
     "crt-game-main",
+    "crt-game-actions-zone",
     "crt-game-trace-rail",
     "crt-game-status",
   ]) {
@@ -164,8 +165,9 @@ test("game scene layout is semantic and fluid inside the original CRT", async ()
     assert.ok(styles.includes("." + cls), "game stylesheet owns " + cls);
   }
   assert.doesNotMatch(host, /crt-game-zone-a[1-4]|crt-game-layout/);
-  assert.match(host, /Horizontal scene trace actions/);
-  assert.match(host, /SCROLL OR SWIPE HORIZONTALLY TO FOLLOW THE TRACE/);
+  assert.match(host, /A3 \/ Choose, confirm, or back/);
+  assert.match(host, /A4 \/ Captions, errors, and feedback/);
+  assert.doesNotMatch(host, /SCROLL OR SWIPE HORIZONTALLY TO FOLLOW THE TRACE/);
   assert.match(host, /crt-game-trace-rail \.crt-game-hotspot/);
   assert.doesNotMatch(
     styles,
