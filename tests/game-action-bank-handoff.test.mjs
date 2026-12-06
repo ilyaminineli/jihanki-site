@@ -505,6 +505,9 @@ test("compact CRT panels route long-form content through the existing machine-ow
   assert.match(css, /#screen-content \.crt-game-scene\s*\{[^}]*padding:\s*18\.53px 19\.11px 20\.54px 16\.94px/);
   assert.match(css, /#screen-content \.crt-game-scene \.crt-game-actions-zone\s*\{[^}]*height:\s*21\.35px/);
   assert.match(css, /#screen-content \.crt-game-scene \.crt-game-status\s*\{[^}]*height:\s*13\.13px/);
+  assert.match(css, /#screen-content \.crt-game-scene \.crt-game-header\s*\{[^}]*width:\s*100%/);
+  assert.match(css, /#screen-content \.crt-game-scene \.crt-game-heading h1\s*\{[^}]*-webkit-line-clamp:\s*2/);
+  assert.match(css, /#screen-content \.crt-game-scene \.crt-game-description\s*\{[^}]*-webkit-line-clamp:\s*3/);
   assert.match(css, /#screen-content \.crt-game-scene \.crt-game-stage\s*\{[^}]*height:\s*7px/);
   assert.match(css, /#screen \.credit-display\s*\{[^}]*top:\s*18\.53px/);
 
