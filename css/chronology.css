@@ -2,8 +2,8 @@
 .temporal-archive {
   margin: 0;
   padding: 0 0 8px;
-  color: var(--jhk-color-gray-240);
-  background: var(--jhk-ink);
+  color: var(--jhk-text);
+  background: transparent;
   font-family: var(--jhk-font-ui);
   line-height: 1.6;
 }
@@ -238,7 +238,7 @@
   padding-top: 7px;
   color: transparent;
   font: 700 38px/0.9 var(--jhk-font-mono);
-  -webkit-text-stroke: 1px var(--jhk-color-gray-255-a-5500);
+  -webkit-text-stroke: 1px var(--jhk-line);
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   text-align: center;
@@ -260,7 +260,7 @@
   gap: 10px;
   margin: 0 0 7px;
   padding: 7px 0 6px;
-  border-top: 1px solid var(--jhk-color-gray-255-a-3500);
+  border-top: 1px solid var(--jhk-line-soft);
 }
 
 .temporal-month-header h3 {
@@ -294,7 +294,7 @@
   padding: 0;
   overflow: hidden;
   border: 0;
-  border-bottom: 1px solid var(--jhk-color-gray-255-a-2000);
+  border-bottom: 1px solid var(--jhk-line-soft);
   background: transparent;
   color: var(--jhk-text-strong);
   text-align: left;
@@ -309,7 +309,7 @@
   width: 100%;
   aspect-ratio: 4/3;
   overflow: hidden;
-  background: var(--jhk-color-gray-17);
+  background: var(--jhk-panel);
 }
 
 .temporal-record-media img {
@@ -355,7 +355,7 @@
 }
 
 .temporal-record-copy strong {
-  color: var(--jhk-color-gray-241);
+  color: var(--jhk-text-strong);
   font: 500 13px/1.35 var(--jhk-font-ui);
   letter-spacing: 0.035em;
   overflow-wrap: anywhere;
@@ -369,7 +369,7 @@
 }
 
 .temporal-record:hover {
-  border-color: var(--jhk-color-gray-255-a-5500);
+  border-color: var(--jhk-line);
   background: transparent;
 }
 
@@ -728,3 +728,29 @@
   border-color: var(--jhk-focus);
   background: var(--jhk-panel-hover);
 }
+
+
+/* Atlas Chronicle inherits the shared archive palette. */
+.atlas-chronicle .temporal-archive { color: var(--jhk-text); background: transparent; }
+.atlas-chronicle .temporal-nav { border-color: var(--jhk-line-soft); }
+.atlas-chronicle .temporal-nav button,
+.atlas-chronicle .temporal-record,
+.atlas-chronicle .temporal-year,
+.atlas-chronicle .temporal-month { color: var(--jhk-text); }
+.atlas-chronicle .temporal-record:hover,
+.atlas-chronicle .temporal-record:focus-visible,
+.atlas-chronicle .temporal-nav button:hover,
+.atlas-chronicle .temporal-nav button:focus-visible { background: var(--jhk-panel-hover); }
+.atlas-chronicle .temporal-year-number,
+.atlas-chronicle .temporal-timeline-heading > strong,
+.atlas-chronicle .temporal-month-header h3,
+.atlas-chronicle .temporal-record-copy > strong { color: var(--jhk-text-strong); }
+.atlas-chronicle .temporal-record-date,
+.atlas-chronicle .temporal-year-meta,
+.atlas-chronicle .temporal-month-header small,
+.atlas-chronicle .temporal-summary,
+.atlas-chronicle .temporal-purpose,
+.atlas-chronicle .temporal-empty { color: var(--jhk-text-muted); }
+.atlas-chronicle .temporal-contact-sheet,
+.atlas-chronicle .temporal-month,
+.atlas-chronicle .temporal-year-body { border-color: var(--jhk-line-soft); }
