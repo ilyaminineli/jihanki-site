@@ -107,7 +107,6 @@
     "photo-192": ["Genko-an","Kyoto"],
     "photo-269": ["Lake Saiko","Yamanashi"],
 
-    "photo-86": ["Fuji Five Lakes", "Yamanashi"],
     "photo-97": ["Lake Saiko", "Yamanashi"],
     "photo-233": ["Lake Saiko", "Yamanashi"],
     "eli-texture-aoki-birds-and-crow": ["Lake Saiko–Kawaguchiko shrine route"],
