@@ -499,6 +499,13 @@
   #artifact .artifact-window {
     padding: 16px;
   }
+  #artifact:has(.artifact-photo) .artifact-window,
+  #artifact:has(.media-record) .artifact-window,
+  #artifact:has(.note-gallery) .artifact-window {
+    width: calc(100vw - 20px);
+    max-width: 100%;
+    padding: 14px;
+  }
   #artifact #artifact-content .artifact-caption {
     font-size: var(--jhk-type-body);
     line-height: var(--jhk-leading-reading);
@@ -513,6 +520,14 @@
   #artifact #artifact-content .media-record-controls--audio {
     grid-template-columns: 44px minmax(64px,auto) minmax(28px,1fr) minmax(88px,auto);
     gap: 6px;
+  }
+}
+@media (max-width: 480px) {
+  #artifact:has(.artifact-photo) .artifact-window,
+  #artifact:has(.media-record) .artifact-window,
+  #artifact:has(.note-gallery) .artifact-window {
+    width: calc(100vw - 16px);
+    padding: 12px;
   }
 }
 @media (max-width: 400px) {
