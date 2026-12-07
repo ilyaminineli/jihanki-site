@@ -27,6 +27,7 @@ const index = read("index.html");
 const shellCss = read("css/machine-shell.css");
 const screenCss = read("css/machine-screen.css");
 const artifactCss = read("css/artifact.css");
+const artifactWideCss = read("css/artifact-wide.css");
 const gameDialogCss = read("css/game-dialog.css");
 const crtGameCss = read("css/crt-game.css");
 const gameActionCss = read("css/game-action-buttons.css");
@@ -1292,25 +1293,36 @@ requireText(
 const soundTypeScale = soundCss.slice(
   soundCss.indexOf("/* JIHANKI SOUND LAB / ACOUSTIC FIELD"),
 );
+const wideCssForValidation = artifactWideCss;
 requireText(
-  soundTypeScale,
-  /--sound-size-meta:\s*clamp\(\.75rem/,
-  "Sound Lab metadata must start at a readable 12px minimum.",
+  tokenCss,
+  /--jhk-type-meta:\s*clamp\(0\.75rem/,
+  "Shared archive metadata must have a 12px minimum.",
+);
+requireText(
+  tokenCss,
+  /--jhk-type-body:\s*clamp\(0\.9375rem/,
+  "Shared archive body text must have a 15px minimum.",
+);
+requireText(
+  tokenCss,
+  /--jhk-type-panel:\s*clamp\(1rem/,
+  "Shared archive panel headings must use the common responsive scale.",
+);
+requireText(
+  tokenCss,
+  /--jhk-type-display:\s*clamp\(1\.75rem/,
+  "Shared archive display headings must use the common responsive scale.",
 );
 requireText(
   soundTypeScale,
-  /--sound-size-body:\s*clamp\(\.9375rem/,
-  "Sound Lab reading text must start at a comfortable 15px minimum.",
+  /--sound-size-meta:\s*var\(--jhk-type-meta\)/,
+  "Sound Lab metadata must consume the shared archive type scale.",
 );
 requireText(
   soundTypeScale,
-  /--sound-size-panel:\s*clamp\(1rem/,
-  "Sound Lab panel typography must follow the shared body scale.",
-);
-requireText(
-  soundTypeScale,
-  /--sound-size-display:\s*clamp\(1\.75rem/,
-  "Sound Lab display typography must use a responsive heading scale.",
+  /--sound-size-body:\s*var\(--jhk-type-body\)/,
+  "Sound Lab reading text must consume the shared archive type scale.",
 );
 requireText(
   soundTypeScale,
@@ -1336,6 +1348,42 @@ requireText(
   soundTypeScale,
   /#artifact:has\(\.sound-installation\) \.exploration-heading h1\s*\{[^}]*font-size: var\(--sound-size-section\)/,
   "The host artifact title must follow the Sound Lab section heading scale.",
+);
+
+requireText(
+  wideCssForValidation,
+  /#artifact #artifact-body \.artifact-caption\s*\{[^}]*font: var\(--jhk-type-body\)/,
+  "Photograph captions must use the shared readable body size.",
+);
+requireText(
+  wideCssForValidation,
+  /#artifact #artifact-content \.media-record-description p\s*\{[^}]*font-size: var\(--jhk-type-body\)/,
+  "Audio and video descriptions must use the shared readable body size.",
+);
+requireText(
+  wideCssForValidation,
+  /#artifact #artifact-content \.jh-markdown-note\s*\{[^}]*font-size: var\(--jhk-type-body\)/,
+  "Markdown notes must use the shared readable body size.",
+);
+requireText(
+  wideCssForValidation,
+  /#artifact #artifact-content \.museum-intro p,[\s\S]*?font-size: var\(--jhk-type-body\)/,
+  "Collection descriptions must use the shared readable body size.",
+);
+requireText(
+  wideCssForValidation,
+  /#artifact #artifact-content \.temporal-now p,[\s\S]*?font-size: var\(--jhk-type-body\)/,
+  "Chronology descriptions must use the shared readable body size.",
+);
+requireText(
+  wideCssForValidation,
+  /#artifact #artifact-content \.map-trail-card p\s*\{[^}]*font-size: var\(--jhk-type-body\)/,
+  "Memory Map trail descriptions must use the shared readable body size.",
+);
+requireText(
+  wideCssForValidation,
+  /#artifact #artifact-content \.media-record-control\s*\{[^}]*width: 44px;[^}]*height: 44px/s,
+  "Archive media controls must retain comfortable touch targets.",
 );
 if (/font-size:\s*(?:8|9|10|11)px\b/.test(soundTypeScale)) {
   issues.push("Sound Lab must not reintroduce sub-12px text for labels or metadata.");
@@ -1425,6 +1473,7 @@ const fontStylesheets = [
   analogCss,
   chronologyCss,
   soundCss,
+  artifactWideCss,
   mapCss,
   collectionCss,
   aokigaharaCss,
@@ -1464,6 +1513,7 @@ const expectedStyleOrder = [
   "css/chronology.css",
   "css/memory-map.css",
   "css/sound-lab.css",
+  "css/artifact-wide.css",
 ].map((href) => styleLinks.indexOf(href));
 if (
   expectedStyleOrder.some(
