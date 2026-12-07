@@ -56,7 +56,6 @@
   let artifactRenderToken = 0;
   let museumTab = "overview";
   let mapReturnContext = null;
-  let temporalReturnContext = null;
   let atlasReturnContext = null;
   let atlasState = { view: "territory" };
   let activeGameDialogId = null;
@@ -472,7 +471,7 @@
       '">' +
       soundLabel +
       "</button></div>" +
-      '<div class="home-archive-tools"><span></span><button type="button" data-home-action="temporal">ARCHIVE TIMELINE</button></div></div>';
+      '<div class="home-archive-tools"><span>ARCHIVE / ATLAS</span></div></div>';
     announce(
       "JIHANKI home. Atlas of Traces, collection, Sound Lab, search and archive chronology. " +
         collectionCount +
@@ -779,48 +778,6 @@
     window.JIHANKI_LISTENING_ROOM.bind(artifactContent);
     window.JIHANKI_AUDIO.bindMedia(artifactContent);
   }
-  function openTemporalArchive() {
-    if (!window.JIHANKI_TEMPORAL) return;
-    temporalReturnContext = null;
-    openSystemPanel(
-      "ARCHIVE TIMELINE",
-      window.JIHANKI_TEMPORAL.render(),
-      "idle",
-      "temporal",
-    );
-    window.JIHANKI_BOOT_STATUS?.signal("chronology");
-  }
-
-  function rememberTemporalReturn() {
-    if (currentView !== "temporal" || !artifact.classList.contains("open"))
-      return false;
-    const timeline = artifactContent.querySelector(".temporal-archive");
-    if (!timeline) return false;
-    temporalReturnContext = {
-      markup: timeline.outerHTML,
-      windowScrollTop: artifactWindow?.scrollTop || 0,
-      contentScrollTop: artifactContent.scrollTop || 0,
-    };
-    return true;
-  }
-
-  function temporalReturnMarkup() {
-    return temporalReturnContext && currentView === "temporal"
-      ? '<div class="temporal-record-return"><button type="button" data-return-temporal>← BACK TO TIMELINE</button></div>'
-      : "";
-  }
-
-  function returnToTemporal() {
-    const saved = temporalReturnContext;
-    if (!saved) return;
-    temporalReturnContext = null;
-    openSystemPanel("ARCHIVE TIMELINE", saved.markup, "idle", "temporal");
-    if (artifactWindow) artifactWindow.scrollTop = saved.windowScrollTop;
-    artifactContent.scrollTop = saved.contentScrollTop;
-    window.JIHANKI_BOOT_STATUS?.signal("chronology");
-    announce("BACK IN THE ARCHIVE TIMELINE. YOUR PLACE HAS BEEN RESTORED.");
-  }
-
   function stockTag(item) {
     const status = window.JIHANKI_INVENTORY.status(item);
     return (
@@ -936,7 +893,6 @@
         artifactContent.querySelector(".memory-map-panel")
       )
         mapReturnContext = null;
-      temporalReturnContext = null;
       atlasReturnContext = null;
       applyTransition("CLOSE_OVERLAY");
     }
@@ -1265,8 +1221,6 @@
       });
     }
     if (artifact.classList.contains("open")) {
-      if (currentView === "temporal" && artifactContent.querySelector(".temporal-archive"))
-        rememberTemporalReturn();
       artifactContent.querySelectorAll("audio,video").forEach((media) => {
         try {
           media.pause();
@@ -1297,7 +1251,6 @@
     const date = item.date || "Undated";
     const author = item.author || "ARCHIVE";
     artifactContent.innerHTML =
-      temporalReturnMarkup() +
       mapReturnMarkup() +
       atlasReturnMarkup() +
       (receipt ? window.JIHANKI_RECEIPTS.markup(receipt) : "") +
@@ -2242,19 +2195,9 @@
       openAtlas(atlasOpen.dataset.openAtlas || "territory");
       return;
     }
-    const temporalReturn = event.target.closest("[data-return-temporal]");
-    if (temporalReturn) {
-      returnToTemporal();
-      return;
-    }
     const mapReturn = event.target.closest("[data-return-map]");
     if (mapReturn) {
       returnToMap();
-      return;
-    }
-    const temporalMap = event.target.closest("[data-temporal-map]");
-    if (temporalMap) {
-      openAtlas("territory");
       return;
     }
     const temporalRandom = event.target.closest("[data-temporal-random]");
@@ -2681,10 +2624,6 @@
     const homeAction = event.target.closest("[data-home-action]");
     if (homeAction) {
       const action = homeAction.dataset.homeAction;
-      if (action === "temporal") {
-        openTemporalArchive();
-        return;
-      }
       if (action === "collection") {
         showCollection();
         return;
@@ -2933,7 +2872,6 @@
     openArchaeology,
     openSoundscape,
     openMuseum,
-    openTemporalArchive,
     getState() {
       return {
         credits,
