@@ -426,6 +426,24 @@ window.JIHANKI_ARCHIVE_GROUPS.notes = [
     },
   },
   {
+    id: "event-2026-08-16-mt-fuji-lantern-floating",
+    title: "MT. FUJI LANTERN FLOATING — OISHI PARK — 16 AUGUST 2026",
+    date: "2026-08-16",
+    type: "text",
+    category: "notes",
+    author: "archive",
+    project: "japan-expedition",
+    group: "EVENT / LAKE KAWAGUCHI",
+    description:
+      "The Mt. Fuji Lantern Floating gathering at Oishi Park on Lake Kawaguchi, 16 August 2026. The event document preserves the five-photo sequence and Julia's attributed recollection of the Obon observance.",
+    documentId: "event-2026-08-16-mt-fuji-lantern-floating",
+    metadata: {
+      eventId: "event-2026-08-16-mt-fuji-lantern-floating",
+      locations: ["Oishi Park", "Lake Kawaguchi"],
+      related: ["photo-24", "photo-25", "photo-26", "photo-27", "photo-28"],
+    },
+  },
+  {
     id: "takismana-katori",
     title: "KATORI — THE LAST DAY IN JAPAN",
     date: "2026",
@@ -442,7 +460,7 @@ window.JIHANKI_ARCHIVE_GROUPS.notes = [
         "Lake Saiko",
         "Kawaguchiko",
         "Tokyo",
-        "Kashima Jingū",
+        "Kashima",
         "Katori Station",
         "Katori Jingu",
         "Katori",
