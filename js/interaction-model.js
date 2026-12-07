@@ -8,6 +8,7 @@
     "location",
     "exploration",
     "temporal",
+    "atlas",
     "museum",
     "service",
     "game",
