@@ -323,7 +323,7 @@ test("machine registers Atlas as a first-class view and opens it from Home", asy
   );
   assert.match(interactions, /"atlas"/);
   assert.match(machine, /function openAtlas\(/);
-  assert.match(machine, /openSystemPanel\("ATLAS OF TRACES"/);
+  assert.match(machine, /openSystemPanel\(\s*"ATLAS OF TRACES"/);
   assert.match(machine, /if \(action === "map"\)\s*\{\s*openAtlas\("territory"\)/);
 });
 
@@ -354,7 +354,8 @@ test("Atlas source records have a contextual Back action while X remains a close
   assert.match(machine, /atlasReturnMarkup\(\)\s*\+/);
   assert.match(machine, /returnToAtlas\(\)/);
   assert.match(machine, /function closeArtifact\(/);
-  assert.match(machine, /artifactClose.*addEventListener|artifactClose\?\.addEventListener/);
+  assert.match(machine, /document\.getElementById\("artifact-close"\)\s*\.addEventListener\("click", closeArtifact\)/);
+  assert.match(machine, /atlasReturnContext = null;\s*applyTransition\("CLOSE_OVERLAY"\)/);
 });
 
 test("Atlas scripts and styles are registered before the machine controller", async () => {
