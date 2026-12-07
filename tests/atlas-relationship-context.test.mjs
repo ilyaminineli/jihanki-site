@@ -430,3 +430,32 @@ test("M11–M12 relationship projections deep-copy nested provenance arrays", ()
   edge.evidence[0].documentIds.push("mutated");
   assert.deepEqual(Array.from(edgeSource.evidence[0].documentIds), ["daily-2026-08-15"]);
 });
+
+test("Kashima is a transit interchange, not a visited Kashima Jingū location", () => {
+  const context = vm.createContext({ window: {} });
+  for (const file of [
+    "data/archive/collections/videos.js",
+    "data/archive/collections/photos.js",
+    "data/archive/collections/utau.js",
+    "data/archive/collections/music.js",
+    "data/archive/collections/sound.js",
+    "data/archive/collections/field-recordings.js",
+    "data/archive/collections/notes.js",
+    "data/archive/collections/texts.js",
+    "data/archive/collections/performances.js",
+    "data/archive.js",
+    "js/geography.js",
+  ]) {
+    vm.runInContext(await readFile(resolve(process.cwd(), file), "utf8"), context, {
+      filename: file,
+    });
+  }
+
+  const record = context.window.JIHANKI_ARCHIVE.find(
+    (item) => item.id === "takismana-katori",
+  );
+  const places = context.window.JIHANKI_GEOGRAPHY.locations(record);
+  assert.ok(places.includes("Kashima"));
+  assert.ok(places.includes("Katori Station"));
+  assert.ok(!places.includes("Kashima Jingū"));
+});
