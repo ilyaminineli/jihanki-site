@@ -690,3 +690,313 @@
     line-height: 1.45 !important;
   }
 }
+
+
+/* Focused archive context and source-oriented Constellation threads. */
+.atlas-focus-record {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  margin: 0 0 15px;
+  padding: 12px;
+  border: 1px solid var(--jhk-line);
+  border-left: 3px solid var(--jhk-focus);
+  background: var(--jhk-panel);
+}
+
+.atlas-focus-record-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 9px;
+  min-width: 0;
+}
+
+.atlas-focus-record-heading > small,
+.atlas-focus-record-date,
+.atlas-focus-record-places > span {
+  color: var(--jhk-text-muted);
+  font: 9px/1.4 var(--jhk-font-mono);
+  letter-spacing: var(--jhk-label-tracking);
+  overflow-wrap: anywhere;
+}
+
+.atlas-focus-record > strong {
+  color: var(--jhk-text-strong);
+  font: 400 17px/1.25 var(--jhk-font-label);
+  overflow-wrap: anywhere;
+}
+
+.atlas-focus-record-places {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding-top: 7px;
+  border-top: 1px solid var(--jhk-line-soft);
+}
+
+.atlas-focus-record-places > span {
+  flex-basis: 100%;
+}
+
+.atlas-focus-record-places button,
+.atlas-trajectory-focus-item {
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1px solid var(--jhk-line-soft);
+  background: transparent;
+  color: var(--jhk-text);
+  font: 11px/1.25 var(--jhk-font-label);
+  text-align: left;
+  cursor: pointer;
+}
+
+.atlas-focus-record-places > small {
+  color: var(--jhk-text-muted);
+  font: 9px/1.4 var(--jhk-font-mono);
+}
+
+.atlas-focus-date {
+  display: grid;
+  gap: 5px;
+  margin: 0 0 15px;
+  padding: 11px 12px;
+  border: 1px solid var(--jhk-line-soft);
+  background: var(--jhk-panel);
+}
+
+.atlas-focus-date > strong {
+  color: var(--jhk-text-strong);
+  font: 400 16px/1.25 var(--jhk-font-mono);
+}
+
+.atlas-focus-date > small {
+  color: var(--jhk-text-muted);
+  font: 9px/1.3 var(--jhk-font-mono);
+  letter-spacing: var(--jhk-label-tracking);
+}
+
+.atlas-focus-date > p {
+  margin: 2px 0 0;
+  color: var(--jhk-text-soft);
+  font: 12px/1.5 var(--jhk-font-body);
+}
+
+.atlas-connection-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 11px;
+}
+
+.atlas-connection-card {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--jhk-line);
+  background: var(--jhk-panel);
+}
+
+.atlas-connection-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 7px;
+  min-width: 0;
+}
+
+.atlas-connection-node {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid var(--jhk-line-soft);
+  background: var(--jhk-panel-hover);
+}
+
+.atlas-connection-node > span {
+  color: var(--jhk-text-muted);
+  font: 8px/1.35 var(--jhk-font-mono);
+  letter-spacing: var(--jhk-label-tracking);
+  overflow-wrap: anywhere;
+}
+
+.atlas-connection-node > button {
+  min-width: 0;
+  min-height: 42px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--jhk-text-strong);
+  font: 400 13px/1.3 var(--jhk-font-label);
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.atlas-connection-node > small {
+  color: var(--jhk-text-muted);
+  font: 8px/1.35 var(--jhk-font-mono);
+  overflow-wrap: anywhere;
+}
+
+.atlas-connection-arrow,
+.atlas-connection-association {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--jhk-text-soft);
+  font: 19px/1 var(--jhk-font-mono);
+}
+
+.atlas-connection-association {
+  font-size: 8px;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.atlas-connection-card--unspecified {
+  border-style: dashed;
+}
+
+.atlas-connection-card--unspecified .atlas-connection-node {
+  background: transparent;
+}
+
+.atlas-connection-card--unspecified .atlas-connection-association {
+  border-top: 1px dashed var(--jhk-line);
+  border-bottom: 1px dashed var(--jhk-line);
+  color: var(--jhk-text-muted);
+}
+
+.atlas-connection-relationship {
+  display: grid;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--jhk-line-soft);
+}
+
+.atlas-connection-relationship > strong {
+  color: var(--jhk-text-strong);
+  font: 400 13px/1.4 var(--jhk-font-label);
+  overflow-wrap: anywhere;
+}
+
+.atlas-connection-relationship > small {
+  color: var(--jhk-text-muted);
+  font: 9px/1.4 var(--jhk-font-mono);
+  overflow-wrap: anywhere;
+}
+
+.atlas-connection-relationship .atlas-connection-qualification {
+  margin: 3px 0 0;
+  padding-left: 9px;
+  border-left: 2px solid var(--jhk-line);
+  color: var(--jhk-text-soft);
+  font: 11px/1.5 var(--jhk-font-body);
+}
+
+.atlas-connection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.atlas-connection-actions button {
+  flex: 1 1 130px;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid var(--jhk-line);
+  background: var(--jhk-panel-hover);
+  color: var(--jhk-text);
+  font: 9px/1.3 var(--jhk-font-mono);
+  letter-spacing: var(--jhk-label-tracking);
+  text-align: center;
+  cursor: pointer;
+}
+
+.atlas-connection-actions button:first-child {
+  border-color: var(--jhk-focus);
+  color: var(--jhk-text-strong);
+}
+
+.atlas-trajectory-focus {
+  margin: 0 0 15px;
+  padding: 9px 0 12px;
+  border-top: 1px solid var(--jhk-line);
+  border-bottom: 1px solid var(--jhk-line);
+}
+
+.atlas-trajectory-focus-item {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.atlas-trajectory-focus-item > strong {
+  color: var(--jhk-text-strong);
+  font: 400 13px/1.3 var(--jhk-font-label);
+}
+
+.atlas-trajectory-focus-item > small {
+  color: var(--jhk-text-muted);
+  font: 9px/1.3 var(--jhk-font-mono);
+}
+
+.atlas-shell .atlas-focus-record button:hover,
+.atlas-shell .atlas-focus-record button:focus-visible,
+.atlas-shell .atlas-connection-node button:hover,
+.atlas-shell .atlas-connection-node button:focus-visible,
+.atlas-shell .atlas-connection-actions button:hover,
+.atlas-shell .atlas-connection-actions button:focus-visible,
+.atlas-shell .atlas-trajectory-focus-item:hover,
+.atlas-shell .atlas-trajectory-focus-item:focus-visible {
+  border-color: var(--jhk-focus);
+  color: var(--jhk-text-strong);
+  outline-offset: 2px;
+}
+
+@media (max-width: 620px) {
+  .atlas-connection-card {
+    padding: 9px;
+  }
+
+  .atlas-connection-flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  .atlas-connection-node {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 9px 10px;
+  }
+
+  .atlas-connection-node > button {
+    min-height: 38px;
+  }
+
+  .atlas-connection-arrow {
+    min-height: 22px;
+    transform: rotate(90deg);
+  }
+
+  .atlas-connection-association {
+    min-height: 28px;
+    border-top: 1px dashed var(--jhk-line);
+    border-bottom: 1px dashed var(--jhk-line);
+  }
+
+  .atlas-connection-actions button {
+    flex-basis: 100%;
+  }
+
+  .atlas-focus-record-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+}
