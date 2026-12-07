@@ -1,111 +1,106 @@
-# Japan Photo Location and Timeline Reconciliation
+# Japan Photo Location, Chronology and Folder Reconciliation
 
 **Review date:** 7 December 2026  
-**Target branch:** `game-design`  
-**Source inputs:** `photo_locations1.txt` through `photo_locations5.txt` (user-provided EXIF exports)  
-**Canonical archive:** `data/archive.js`  
-**Geographic projection:** `js/geography.js`
+**Branch:** `game-design`  
+**Inputs:** `photo_locations1.txt`–`photo_locations5.txt`, `12.8.26.14.34_location.txt`, `eli1_photo_import_candidates.csv`, the existing Japan photo catalogue, the event and companion accounts, and visible inspection of the two import holds and the key fireworks images.
 
-## Scope and method
+## Result at a glance
 
-The five EXIF exports contain 2,340 photo records covering 21 July–20 August 2026. The combined extracts include 1,299 records with GPS coordinates and 2,324 with `DateTimeOriginal`. The repository photo catalogue contains 264 entries. Locations were matched by the basename of the media file, ignoring file-extension case. The media tree was checked for the referenced files.
+- **282** photo records are now in `data/archive.js`.
+- **18** new timestamped import candidates were catalogued as `photo-272`–`photo-289`.
+- **16** records still have no `metadata.locations`; these are intentionally unresolved rather than assigned guessed places.
+- **63** media files were moved into date or holding folders: 60 images that were at the photo-folder root, plus three pre-existing files whose day folders disagreed with their filename dates.
+- **40** images with no reliable day-level date are held in `unidentified_date/`.
+- The photo-folder root has no loose image files.
+- The media manifest contains **368** media entries and matches the current Git tree by path, file size and blob SHA.
+- No archive catalogue photo path is missing from the repository.
 
-The EXIF files are split by source folders, not in chronological order. Do not interpret export order as travel order. The archive remains the canonical record catalogue; `js/geography.js` provides the geographic lookup used by the map.
+## Filename and EXIF date policy
 
-## Time conventions and chronology
+The `d.M.yy.HH.mm` names are user-applied shot-date labels. The photographs were made across more than one device and some were AirDropped between the user and Takismana. The filename and EXIF `DateTimeOriginal` can therefore disagree; no blanket three-hour timezone conversion has been applied.
 
-The catalogue's date/time values are generally based on the renamed filename (`d.M.yy.HH.mm`). The EXIF `DateTimeOriginal` values are consistently about three hours later than the filename for matching records. For many images the EXIF date rolls into the following calendar day. This review therefore preserves the existing filename-based timestamps and does not rewrite every date from EXIF.
+The practical rule now is:
 
-**Question for the archive owner:** what timezone or clock convention does the filename timestamp represent? Until confirmed, the filename is preserved as the existing archive chronology, while EXIF time remains separate evidence.
+1. Keep the renamed filename as the human shot-date label unless stronger evidence contradicts it.
+2. Preserve EXIF `DateTimeOriginal` as a separate source field; do not silently rewrite it or infer a universal clock offset.
+3. Use event narratives, visible content, GPS and companion accounts to adjudicate a conflict.
+4. Where AirDrop/device provenance could explain a filename mismatch, retain the original filename and document the exception rather than moving the image to the wrong day.
 
-Three explicit catalogue discrepancies were found:
+The five EXIF exports contain 2,340 extracted photo entries, covering 21 July–20 August 2026. The combined extracts include 1,299 entries with GPS coordinates and 2,324 with `DateTimeOriginal`.
 
-| Record | Existing date | Filename-derived date | Action |
-|---|---|---|---|
-| `photo-180` | 15 Aug 2026 | 2 Aug 2026 16:44 | Left unchanged pending image identification; event photo link is marked as a candidate only |
-| `photo-192` | 8 Aug 2026 | 11 Aug 2026 10:40 | Corrected catalogue capture date to 11 Aug 2026 10:40; the guestbook's own written date remains unknown |
-| `photo-230` | 23 Jul 2026 | 30 Jul 2026 11:35 | Corrected catalogue capture date to 30 Jul 2026 11:35 |
+## Location reconciliation
 
-The archive path folders for `photo-192` and `photo-230` still contain the old folder dates (`August/8` and `July/23` respectively). The media files exist at those paths; this review did not move binary files.
+All 282 catalogue photo records were rechecked against existing place metadata, the GPS exports, dated visit accounts, and the newly supplied coordinate text. GPS is treated as valid by default, as requested. Aokigahara remains the one area where a coordinate may be displaced by the forest's volcanic terrain; there the archive uses the closest sensible named area rather than claiming a precise camera point.
 
-## Location updates applied
+### Specific identifications added or clarified
 
-The following 24 catalogue records were given locations based on matching GPS, distinctive archive descriptions, an established venue path, or an existing event/visit record:
+- **5 August torii photograph — `photo-11`: Yamanaka Deguchi Inari Jinja (山中出口稲荷神社).** The supplied GPS is 35.4327861, 138.8428806 (±8.3 m). The shrine is documented by the Yamanakako tourism association: [Yamanaka Deguchi Inari Jinja](https://lake-yamanakako.com/en/see-and-do/10353). It is on the Yamanaka side of the route towards Lake Motosuko, matching the user's recollection.
+- **9 August vending-machine / flower-area photographs — `photo-02` and `photo-132`: Tagonoura Minato Park, Fuji City, Shizuoka.** Their GPS readings are 35.1359750, 138.6925972 (±2.5 m) and 35.1358611, 138.6923972 (±16.1 m), respectively. These are in the park area; the archive uses the park as the closest sensible locality.
+- **1 August bus-ticket-office photograph — `photo-105`: Mt. Fuji Station, Fujiyoshida, Yamanashi.** GPS 35.4838333, 138.7953028 (±7.3 m) is effectively at the station/bus-terminal complex. Nearby station reference: [Mt. Fuji Station](https://mapcarta.com/N243818949).
+- **11 August red pedestrian signal — `photo-77`: Kyoto.** GPS 34.9987806, 135.7682944 (±11.5 m) supports the city-level assignment; the exact crossing is not named.
+- **8 August R-7 SOS-phone close-up — `photo-89`: Niikura Tunnel, Yamanashi.** The time sequence and matching tunnel installation in `photo-181` and `photo-182` establish the same tunnel.
+- **12 August Shinsaibashi sequence — `photo-272`: Shinsaibashi, Osaka.** The supplied `12.8.26.14.34_location.txt` gives 34.6735694, 135.4987194 (±9.9 m), confirming the nearby Shinsaibashi area for the timestamped street sequence.
+- **19 August Katori sequence — `photo-273` and `photo-274`:** the first is the road to Katori Jingu; the second is Katori Station. They match the 19 August filename sequence and the user's description.
 
-| Record(s) | Location metadata |
-|---|---|
-| `photo-08` | Kawaguchiko; Yamanashi |
-| `photo-16` | Mt. Fuji Panoramic Ropeway; Tenjoyama; Lake Kawaguchi; Fujikawaguchiko; Yamanashi |
-| `photo-19` | Kyoto |
-| `photo-50`, `photo-58`, `photo-109`, `photo-110`, `photo-112`, `photo-113`, `photo-119`, `photo-120`, `photo-269` | Lake Saiko; Yamanashi |
-| `photo-57` | Fujikawaguchiko; Yamanashi |
-| `photo-80` | Lake Saiko; Yamanashi |
-| `photo-86` | Fuji Five Lakes; Yamanashi (existing map entry reconciled with catalogue metadata) |
-| `photo-90`, `photo-129`, `photo-131`, `photo-132` | Tagonoura Port; Fuji City; Shizuoka |
-| `photo-91` | Miyukihama; Odawara |
-| `photo-184` | Fujisan Dragon Tower; Tagonoura Minato Park; Fuji City; Shizuoka |
-| `photo-185`, `photo-186` | Tagonoura Port; Fuji City; Shizuoka |
-| `photo-192` | Genko-an; Kyoto |
+Other broad localities were added where the date-specific diary establishes the surrounding area but not the exact camera point. These are explicitly broad contextual assignments, not invented street addresses.
 
-The same IDs were added to or retained in the geographic projection so the map does not depend on unindexed catalogue values. Locations are kept at a broad named-place level where GPS does not establish an exact camera position. No new coordinates were invented.
+## Chronology corrections
 
-## Important evidence and unresolved items
+- **Genko-an guestbook — `photo-192`:** the photographed page bears the written date **8 August 2026** (visible on the page as `2026年8月8日`). The image itself was captured on **11 August 2026 at 10:40**. The catalogue date now describes capture time; the description preserves the inscription date separately.
+- **Kawaguchiko Music Forest Museum — `photo-230`:** corrected capture date to **30 July 2026 at 11:35** and moved the file from `July/23/` to `July/30/`.
+- **Bamiyan restaurant sign — `photo-224`:** corrected the day association from 24 July to **28 July** and moved it to `July/28/`, with a link to the 28 July road-journey chapter.
+- **Takismana's Katori account:** the original prose says “the last day” but does not state a calendar date. The 19 August Katori approach and station photographs corroborate **19 August 2026**; the account and document index now use that date and retain the provenance note.
+- **15 August festival photograph — `photo-180`:** the visible frame is fireworks over Lake Kawaguchi and the internal photo-identification record confirms it for the **Oku-Kawaguchiko / Nagahama Furusato Festival**. Its basename is `2.8.26.16.44.jpg`, which conflicts with the event date. Because the photo came through a mixed-device/AirDrop workflow, the original basename is preserved as provenance; the image remains in the 15 August event folder and is not reassigned to 2 August.
 
-### Nagahama festival
+## Fireworks event cross-check
 
-The event is identified as the **Oku-Kawaguchiko / Nagahama Furusato Festival** (`奥河口湖・長浜ふるさと祭り`) on 15 August 2026, in Nagahama on the western shore of Lake Kawaguchi. Public event listings place the festival at Nagahama Shinsui Park. The current `photo-180` file name is `2.8.26.16.44.jpg`, which does not match 15 August. Its event relationship is retained but the image is labelled as a candidate, not confirmed evidence.
+There are at least two separate fireworks evenings; they must not be merged.
 
-**Question:** is `2.8.26.16.44.jpg` the correct fireworks image for 15 August, or is there another photo from the 15 August sequence that should replace it? The 15 August EXIF export contains geotagged photos around Nagahama during the afternoon/evening, but this file name itself points to 2 August.
+### 2 August — probable Saiko Ryūgū Festival
 
-### Mount Fuji ascent — 1 August
+The 2 August diary describes `Hanabi` by Lake Saiko. The Fuji Five Lakes Tourism Federation's 2026 schedule lists the **Saiko Ryūgū Festival (西湖竜宮祭)** on 2 August with fireworks at Lake Saiko: [2026 festival schedule](https://www.mt-fuji.gr.jp/en/festival-schedule/).
 
-The 1 August GPS ascent points rise through plausible elevations of roughly 2,395–3,700 m on Mount Fuji and support the existing climb entry. The 9:04 ash-and-cloud photo lacks GPS, but its date and visual description fit the climb. The ticket office/return sequence is not a substitute for an exact trailhead or summit-shrine identification.
+The existing `photo-179` shows a bright light and reflection over the lakeshore, with tents and parked cars; it is not itself a fireworks burst. The event name is therefore recorded as **probable**, supported by date and place, not as a fact established by that single frame.
 
-### Kyoto / Genko-an — 11 August
+### 15 August — Oku-Kawaguchiko / Nagahama Furusato Festival
 
-`photo-192` is matched by its filename to 11 August 10:40. Its GPS is absent, but the image title and existing visit relationship identify Genko-an. The archive capture date was corrected; the date written in the visitor book must be read from the image or confirmed independently.
+The 15 August event is a separate festival at Nagahama Shinsui Park on the western shore of Lake Kawaguchi. Sources: [Fuji-Kawaguchiko Town event listing](https://www.town.fujikawaguchiko.lg.jp/ka/info.php?if_id=740) and [Walkerplus 2026 event listing](https://www.walkerplus.com/event/ar0419e195711/data.html). The fireworks-over-the-water photograph `photo-180` remains attached to this event.
 
-### Music Forest Museum — 30 July
+The **16 August Mt. Fuji Lantern Floating** is also a separate record; it has not been merged with either fireworks event.
 
-`photo-230` is a hall/interior image from Kawaguchiko Music Forest Museum. Its filename and EXIF export identify 30 July 11:35, despite its path being under `July/23`. The catalogue date was corrected, but the media file was not physically moved.
+## Folder organisation
 
-### Final-day Katori sequence — 19 August
+All photographs under `media/photo/photos_from_japan/` are now grouped as follows:
 
-The 19 August GPS sequence moves from Tokyo to the Katori area and later toward Haneda. The existing `takismana-katori` photo group contains the Katori Jingu and Katori Station image sequence. This is strong chronology context, but the relationship document is still untimed. Do not insert an exact visit time or reconstruct the complete route from sparse GPS samples alone.
+- Date-stamped files use `July/<day>/` or `August/<day>/`.
+- Older `addition_*`, `eli_photos_*` and camera-named images without a reliable day are held under `unidentified_date/`.
+- The 18 accepted CSV candidates are catalogued; the two CSV hold entries remain outside the public catalogue.
+- Three existing misfiled images were corrected: Genko-an capture `11.8.26.10.40.jpg` to August/11, Music Forest `30.7.26.11.35.jpg` to July/30, and the Bamiyan sign `28.7.26.08.09.jpg` to July/28.
+- **One deliberate folder/name exception remains:** `August/15/2.8.26.16.44.jpg` is the confirmed 15 August Nagahama festival image. Its folder reflects the verified event date; its original basename is retained.
 
-**Question:** should the `takismana-katori` account be explicitly dated 19 August 2026, or does its narrative refer to another day in the last part of the trip?
+The directory contains no loose photo files at its root. The `data/media-manifest.json` contains 368 media entries, matching the current repository tree exactly by path, byte size and Git blob SHA.
 
-### Potential event identification
+## Import holds
 
-- **2 August:** the daily file is titled `Hanabi`; archive notes already retain a fireworks night and link `photo-179` as date-context material. The evidence does not establish a named festival or exact fireworks venue. Keep it as an unnamed fireworks evening.
-- **16 August:** the Mt. Fuji Lantern Floating record at Oishi Park / Lake Kawaguchi is separately documented and should not be merged with the 15 August Nagahama festival.
-- **30 July:** the Music Forest image suggests a museum visit. Existing notes mention the museum among the Kawaguchiko visits, but exact event sequence within the day remains under-documented; the capture photo can stay linked to the museum record without fabricating a new daily narrative.
+- **`26.7.26.09.27.jpg`:** visually compared with the existing `photo-21` PNG. The visible composition is the same, so the JPG is retained in `July/26/` as a duplicate hold and was not added as a second catalogue record.
+- **`IMG_6294.jpg`:** the image shows a vending machine in a dark alcove, but its source filename supplies no date and the image does not uniquely identify the place. It remains in `unidentified_date/` and is not in the public catalogue.
 
-## GPS exclusions and confidence limits
+## Remaining unresolved location fields
 
-Some records carry clearly unreliable GPS:
-- A 21 July point reports altitude about 9,482 m with coordinates in flight corridor; it is not a usable ground location.
-- 20 August points report altitudes around 6,000–6,900 m and/or large horizontal accuracy; they are not usable as place pins.
-- Haneda-adjacent coordinates on 20 August have very poor accuracy (hundreds of metres); keep them at airport/travel context only.
-- GPS points should be grouped spatially and cross-checked with titles, image content and dated notes. One point does not automatically prove a precise named venue.
+The following 16 records remain without `metadata.locations`:
 
-## Photos still requiring human review
+`photo-43`, `photo-47`, `photo-55`, `photo-106`, `photo-107`, `photo-108`, `photo-117`, `photo-118`, `photo-125`, `photo-204`, `photo-205`, `photo-218`, `photo-229`, `photo-231`, `photo-246`, `photo-284`.
 
-The following catalogue entries still have blank `metadata.locations`:
+These are mostly undated images, interiors, generic objects or unnamed roadside/cave/campsite scenes. They stay blank until a place can be named without speculation.
 
-`photo-01`, `photo-02`, `photo-05`, `photo-08`, `photo-11`, `photo-14`, `photo-15`, `photo-17`, `photo-19`, `photo-42`, `photo-43`, `photo-44`, `photo-47`, `photo-49`, `photo-50`, `photo-55`, `photo-57`, `photo-58`, `photo-62`, `photo-63`, `photo-64`, `photo-65`, `photo-66`, `photo-67`, `photo-77`, `photo-81`, `photo-84`, `photo-87`, `photo-89`, `photo-102`, `photo-103`, `photo-105`, `photo-106`, `photo-107`, `photo-108`, `photo-109`, `photo-110`, `photo-112`, `photo-115`, `photo-117`, `photo-118`, `photo-119`, `photo-125`, `photo-132`, `photo-204`, `photo-205`, `photo-208`, `photo-218`, `photo-222`, `photo-224`, `photo-225`, `photo-227`, `photo-229`, `photo-231`, `photo-246`.
+## Repository changes
 
+- Added 18 catalogue records, `photo-272`–`photo-289`.
+- Reconciled date-based locations and map entries; added the supplied GPS coordinate for Yamanaka Deguchi Inari Jinja.
+- Corrected the Genko-an capture/inscription distinction, Music Forest capture date and Bamiyan sign's day association.
+- Updated July 22, 23, 24, 26, 27, 28 and August 2, 15, and the August road-trip documents to include their relevant newly imported photos.
+- Dated the Katori companion account to 19 August based on its matching photo sequence.
+- Updated document, event and search indexes.
+- Rebuilt the complete media manifest from the live repository tree.
 
-These blank values are not all errors. Some images are interiors, generic objects or route fragments without reliable place evidence. Please resolve the questions above and review the images before filling the remaining gaps.
-
-## Repository corrections made
-
-- Added verified location metadata for 24 photo records in `data/archive.js`.
-- Added the corresponding 24 records to `js/geography.js`.
-- Corrected `photo-192` capture date to 11 August 10:40; preserved the uncertainty of the guestbook's own inscription date.
-- Corrected `photo-230` capture date to 30 July 11:35.
-- Removed unrelated 3 August museum images `photo-252`–`photo-259` from the Kyoto–Osaka road-trip `recordIds`; they remain linked to the 3 August museum record.
-- Updated the Nagahama event title and added explicit uncertainty to the `photo-180` event image caption/description.
-- Updated the event index title.
-
-**Not changed:** media filenames and binary locations, `photo-180` date/file relationship, any speculative exact coordinates, the Katori account's day, and unresolved photo locations.
+**Validation scope:** the Git tree, media paths, archive references, manifest path/size/SHA coverage, geography keys and the edited relationship-file structure were checked. The repository's local Node validation scripts were not executed in this connected GitHub session.
