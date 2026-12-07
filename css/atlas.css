@@ -22,6 +22,137 @@
   letter-spacing: var(--jhk-label-tracking);
 }
 
+.atlas-trajectory-evidence,
+.atlas-trajectory-uncertainty {
+  margin-top: 17px;
+  padding-top: 12px;
+  border-top: 1px solid var(--jhk-line-soft);
+}
+
+.atlas-trajectory-evidence > h4,
+.atlas-trajectory-uncertainty > h4 {
+  margin: 0 0 10px;
+  color: var(--jhk-text-muted);
+  font: 9px/1.4 var(--jhk-font-mono);
+  letter-spacing: var(--jhk-label-tracking);
+}
+
+.atlas-trajectory-evidence-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.atlas-trajectory-evidence-item {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--jhk-line-soft);
+}
+
+.atlas-trajectory-evidence-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.atlas-trajectory-evidence-heading strong {
+  color: var(--jhk-text-strong);
+  font: 400 13px/1.35 var(--jhk-font-label);
+  overflow-wrap: anywhere;
+}
+
+.atlas-trajectory-evidence-heading small,
+.atlas-trajectory-references small,
+.atlas-trajectory-limitations > small,
+.atlas-trajectory-uncertainty-grid small {
+  color: var(--jhk-text-muted);
+  font: 9px/1.4 var(--jhk-font-mono);
+  letter-spacing: var(--jhk-label-tracking);
+}
+
+.atlas-trajectory-provenance {
+  margin: 0;
+  color: var(--jhk-text-soft);
+  font: 12px/1.55 var(--jhk-font-body);
+}
+
+.atlas-trajectory-supports,
+.atlas-trajectory-references {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+}
+
+.atlas-trajectory-supports > span {
+  padding: 3px 5px;
+  border: 1px solid var(--jhk-line-soft);
+  color: var(--jhk-text-muted);
+  font: 9px/1.3 var(--jhk-font-mono);
+  text-transform: uppercase;
+}
+
+.atlas-trajectory-references > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.atlas-trajectory-references button {
+  min-height: 28px;
+  padding: 3px 6px;
+  border: 1px solid var(--jhk-line-soft);
+  background: transparent;
+  color: var(--jhk-text);
+  font: 10px/1.3 var(--jhk-font-mono);
+  cursor: pointer;
+}
+
+.atlas-trajectory-references code {
+  padding: 3px 5px;
+  border: 1px solid var(--jhk-line-soft);
+  color: var(--jhk-text-soft);
+  font: 9px/1.3 var(--jhk-font-mono);
+  overflow-wrap: anywhere;
+}
+
+.atlas-trajectory-limitations ul,
+.atlas-trajectory-gaps {
+  display: grid;
+  gap: 5px;
+  margin: 5px 0 0;
+  padding-left: 17px;
+  color: var(--jhk-text-soft);
+  font: 11px/1.5 var(--jhk-font-body);
+}
+
+.atlas-trajectory-uncertainty-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 8px;
+}
+
+.atlas-trajectory-uncertainty-grid > div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--jhk-line-soft);
+}
+
+.atlas-trajectory-uncertainty-grid span {
+  color: var(--jhk-text);
+  font: 11px/1.45 var(--jhk-font-body);
+  overflow-wrap: anywhere;
+}
+
 .atlas-header h1 {
   margin: 7px 0 4px;
   color: var(--jhk-text-strong);
