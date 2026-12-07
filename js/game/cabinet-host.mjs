@@ -661,6 +661,10 @@ function renderScene() {
 }
 
 function openMachineGameDialog(id, title, content, returnFocus) {
+  // The host can restore its saved scene before the machine has completed its
+  // own view transition (notably after HOME/reload). Synchronize the machine
+  // state before asking it to create a game-owned overlay.
+  if (!ensureMachineGameView()) return false;
   const result = window.JIHANKI_MACHINE?.openGameDialog?.({
     id,
     title,
