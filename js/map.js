@@ -847,14 +847,6 @@
             : "geography";
     if (selected === "memory") return renderMemoryNetwork();
 
-    const selected =
-      mode === "memory"
-        ? "memory"
-        : mode === "trails"
-          ? "trails"
-          : mode === "pins"
-            ? "pins"
-            : "geography";
     const places = (window.JIHANKI_GEOGRAPHY?.places() || [])
       .filter(
         (place) => GEO_COORDS[place.name] && place.name !== "Kanji Museum",
