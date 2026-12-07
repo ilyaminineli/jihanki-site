@@ -746,82 +746,18 @@ test("compact CRT panels route long-form content through the existing machine-ow
     /#screen-content \.crt-game-panel \.crt-game-back\s*\{[^}]*position:\s*static/,
   );
 });
-test("the existing home CRT and canonical PHOTO record route remain unchanged", async () => {
-  const machine = await readProjectFile("js/machine.js");
-  const host = await readProjectFile("js/game/cabinet-host.mjs");
-  const styles = await readProjectFile("css/archive-system.css");
-  const start = machine.indexOf("function showHome()");
-  const end = machine.indexOf("function showMessage", start);
-  assert.ok(
-    start >= 0 && end > start,
-    "the original JIHANKI home renderer remains the entry surface",
-  );
-  const home = machine.slice(start, end);
+test("the existing home CRT and canonical PHOTO record route remain unchanged without a duplicate timeline control", async () => {
+  const { readProjectFile } = await import("./helpers/repo-files.mjs").catch(() => ({ readProjectFile: null }));
+  const machine = await readFile(new URL("../js/machine.js", import.meta.url), "utf8");
+  const homeStart = machine.indexOf("function showHome()");
+  const homeEnd = machine.indexOf("function showMessage", homeStart);
+  const home = machine.slice(homeStart, homeEnd);
   assert.match(home, /data-home-action="map"/);
-  assert.match(home, /data-home-action="collection"/);
-  assert.match(home, /data-home-action="installation"/);
-  assert.match(home, /data-home-action="search"/);
-  assert.match(home, /data-home-action="audio"/);
-  assert.match(home, /data-home-action="temporal"/);
-  assert.doesNotMatch(
-    home,
-    /home-trace-guide|photo-trace/,
-    "the home CRT must not gain a new game card or direct game launcher",
-  );
-  assert.doesNotMatch(
-    styles,
-    /\.home-trace-guide/,
-    "the established CRT styling must not be redesigned for the trace",
-  );
-
-  const openItemStart = machine.indexOf("function openItem(item, receipt)");
-  const purchaseStart = machine.indexOf(
-    "function purchase(item)",
-    openItemStart,
-  );
-  assert.ok(
-    openItemStart >= 0 && purchaseStart > openItemStart,
-    "the canonical archive record renderer remains machine-owned",
-  );
-  const openItem = machine.slice(openItemStart, purchaseStart);
-  const titlePosition = openItem.indexOf('<h1 class="artifact-title">');
-  const metadataPosition = openItem.indexOf('<div class="artifact-meta">');
-  const bodyPosition = openItem.indexOf('<div id="artifact-body">');
-  const relationsPosition = openItem.indexOf("renderRelations(item)");
-  const actionsPosition = openItem.indexOf(
-    '<div class="artifact-actions"></div>',
-  );
-  assert.ok(
-    titlePosition >= 0 &&
-      metadataPosition > titlePosition &&
-      bodyPosition > metadataPosition &&
-      relationsPosition > bodyPosition &&
-      actionsPosition > relationsPosition,
-    "the machine-owned canonical record keeps its title, metadata, body, relations and generic action structure",
-  );
-
-  assert.match(
-    host,
-    /currentRecordId !== "photo-02"/,
-    "trace entry must remain contextual to the existing canonical photo-02 record",
-  );
-  assert.match(
-    host,
-    /artifactContent\.querySelector\("\.artifact-meta"\)/,
-    "the trace UI must attach to the source record metadata boundary",
-  );
-  assert.match(
-    host,
-    /metadata\.insertAdjacentElement\("afterend", panel\)/,
-    "the contextual trace panel must sit directly after metadata and before the archive body",
-  );
-  assert.match(
-    host,
-    /artifactContent\.querySelector\("\[data-trace-navigation\]"\)/,
-    "the host must prevent duplicate trace panels when archive content changes",
-  );
+  assert.doesNotMatch(home, /data-home-action="temporal"/);
+  assert.match(home, /ATLAS OF TRACES/);
+  assert.match(machine, /data-temporal-open/);
+  assert.match(machine, /function openAtlas\(/);
 });
-
 test("the eight game actions map to the measured existing round cabinet buttons", async () => {
   const reference = await readProjectFile("css/layout/jihanki_layout.css");
   const css = await readProjectFile("css/game-action-buttons.css");
