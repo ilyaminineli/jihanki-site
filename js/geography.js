@@ -64,7 +64,7 @@
       "Lake Saiko",
       "Kawaguchiko",
       "Tokyo",
-      "Kashima Jingū",
+      "Kashima",
       "Katori Station",
       "Katori Jingu",
       "Katori",
@@ -374,8 +374,10 @@
       "JR Katori Station, identified by the かとり station sign and matching station interior photographs",
     "Katori Jingu":
       "The vermilion tower-gate shrine identified by the Katori photo sequence and described in Takismana’s final-day account",
+    "Kashima":
+      "Transit interchange on the 19 August 2026 final-day journey: the first-person account records a bus from Tokyo and a local-train connection to Katori, not a shrine visit in Kashima.",
     "Kashima Jingū":
-      "Shrine visited during the final-day journey; named alongside Katori Jingū and Ikisu Jinja as one of the Togoku Sansha pilgrimage shrines",
+      "Named in the Togoku Sansha pilgrimage context in the final-day account; the itinerary records Kashima as a transit interchange and does not establish a visit to Kashima Jingū.",
     "Kawaguchiko Music Forest Museum":
       "Museum of music boxes, mechanical instruments and organ performances; visited on 23 July.",
     "Hard Off Kawaguchiko Store":
