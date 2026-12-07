@@ -226,7 +226,7 @@ test("Territory embeds the existing geography map without the legacy map-mode sw
 
   assert.deepEqual(mapCalls, ["geography"]);
   assert.match(html, /class="map-canvas"/);
-  assert.match(html, /class="map-legend"/);
+  assert.match(html, /class="map-legend atlas-map-legend"/);
   assert.match(html, /data-map-place="Uno-Misaki Tunnel"/);
   assert.doesNotMatch(html, /map-mode-switch|data-map-mode=/);
   assert.match(html, /First summit near Saiko/);
