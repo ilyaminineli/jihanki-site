@@ -1057,7 +1057,7 @@ test("CRT status keeps A4 inside the integrated reader frame and omits duplicate
   assert.match(styles, /\.crt-game-controls-hint\s*\{\s*display:\s*none/s);
   assert.match(
     styles,
-    /\.crt-game-notice\.is-scrolling \.crt-game-notice-track/,
+    /\.crt-game-scene\s+\.crt-game-notice\.is-scrolling\s+\.crt-game-notice-track/,
   );
   assert.match(styles, /crt-notice-marquee/);
   assert.match(styles, /prefers-reduced-motion:\s*reduce/);
