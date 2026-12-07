@@ -25,6 +25,15 @@ window.JIHANKI_EVENT_DATA = {
         "event-2026-08-15-nagahama-furusato-festival",
         "japan-trip-2026"
       ],
+      sourceDateConflict: {
+        recordId: "photo-180",
+        sourceFilenameTimestamp: "2026-08-02T16:44",
+        catalogueDate: "2026-08-15",
+        dateSemantics: "event-association",
+        status: "reviewed",
+        evidenceDocumentId: "photo-identification-evidence",
+        reason: "Internal photo-identification review confirms the Nagahama festival association; retain the source basename unchanged.",
+      },
       sourceDocuments: [
         {
           documentId: "event-2026-08-15-nagahama-furusato-festival",
@@ -67,7 +76,7 @@ window.JIHANKI_EVENT_DATA = {
     },
     {
       id: "event-2026-08-16-mt-fuji-lantern-floating",
-      archiveRecordId: "event-2026-08-16-mt-fuji-lantern-floating",
+      archiveRecordId: null,
       title: "Mt. Fuji Lantern Floating",
       date: {
         value: "2026-08-16",
