@@ -30,7 +30,7 @@
   min-height: 42px;
   margin: 4px 6px 4px 0;
   padding: 9px 12px;
-  font-size: 12px !important;
+  font-size: var(--jhk-type-label) !important;
   line-height: 1.45 !important;
   min-height: 42px !important;
   white-space: normal;
@@ -44,7 +44,7 @@
   .map-legend {
   align-items: center;
   gap: 8px 16px;
-  font-size: 11px !important;
+  font-size: var(--jhk-type-meta) !important;
   line-height: 1.55 !important;
 }
 
@@ -55,7 +55,7 @@
   > summary {
   min-height: 44px;
   padding: 9px 2px;
-  font-size: 12px !important;
+  font-size: var(--jhk-type-label) !important;
   line-height: 1.5 !important;
 }
 
@@ -76,7 +76,7 @@
   button {
   min-height: 42px;
   padding: 8px 10px;
-  font-size: 11px !important;
+  font-size: var(--jhk-type-label) !important;
   line-height: 1.45 !important;
 }
 
@@ -85,7 +85,7 @@
   #artifact-content
   .artifact-locations
   .artifact-section-label {
-  font-size: 12px !important;
+  font-size: var(--jhk-type-meta) !important;
 }
 
 #artifact
@@ -93,7 +93,7 @@
   #artifact-content
   .map-legend
   > span {
-  font-size: 11px !important;
+  font-size: var(--jhk-type-meta) !important;
 }
 
 
@@ -273,6 +273,22 @@
   width: 44px;
   min-width: 44px;
   height: 44px;
+}
+#artifact .artifact-window.artifact-window--wide #artifact-content .media-record-control {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+}
+#artifact .artifact-window.artifact-window--wide #artifact-content .media-record-control svg {
+  width: 18px;
+  height: 18px;
+}
+#artifact .artifact-window.artifact-window--wide #artifact-content .media-record-meta small {
+  font-size: var(--jhk-type-meta);
+}
+#artifact .artifact-window.artifact-window--wide #artifact-content .media-record-description p {
+  font-size: var(--jhk-type-body);
+  line-height: var(--jhk-leading-reading);
 }
 #artifact #artifact-content .media-record-control svg {
   width: 18px;
