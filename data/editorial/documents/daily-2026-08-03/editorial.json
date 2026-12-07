@@ -59,28 +59,22 @@
       "id": "owner-recalled-aokigahara-cave-area",
       "statement": "The project owner recalls the cave visit with Koba-san as being somewhere around the Aokigahara area; a more precise identification may be supplied later.",
       "status": "owner-recollection",
-      "citationIds": [
-        "owner-recollection-2026-12-07"
-      ]
+      "citationIds": []
     },
     {
       "id": "koba-san-tainai-cave-context",
       "statement": "A message from Koba-san, supplied by the project owner on 7 December 2026, describes a Tainai shrine/cave near Mount Fuji, its lava tree-mold formation and its womb/rebirth symbolism. This provides contextual evidence for a possible Tainai identification but does not prove the exact cave depicted in photo-125.",
       "status": "uncertain",
       "citationIds": [
-        "koba-san-message-2026-12-07",
         "kawaguchiko-field-center",
         "japan-tourism-agency-funatsu"
       ]
     },
     {
       "id": "koba-san-former-aum-site-context",
-      "statement": "Koba-san's message, supplied by the project owner on 7 December 2026, also describes visiting the site of a former Aum Shinrikyo facility that had become a park. The existing diary identifies the photographed former Kamikuishiki site as Satyam 1, but the message alone does not establish that both references concern the same former facility site.",
+      "statement": "Koba-san's message, supplied by the project owner on 7 December 2026, describes visiting the site of a former Aum Shinrikyo facility that had become a park. The existing diary identifies the photographed former Kamikuishiki site as Satyam 1, but the message alone does not establish that both references concern the same former facility site.",
       "status": "uncertain",
-      "citationIds": [
-        "koba-san-message-2026-12-07",
-        "psia-location"
-      ]
+      "citationIds": []
     }
   ],
   "citations": [
@@ -123,25 +117,6 @@
       "supports": [
         "satyam-no7-completion-disagreement",
         "memorial-inscription-boundary"
-      ]
-    },
-    {
-      "id": "owner-recollection-2026-12-07",
-      "type": "owner-recollection",
-      "title": "Project owner clarification — 7 December 2026",
-      "context": "Owner states the cave visit with Koba-san was somewhere around Aokigahara; exact location will be supplied later.",
-      "supports": [
-        "owner-recalled-aokigahara-cave-area"
-      ]
-    },
-    {
-      "id": "koba-san-message-2026-12-07",
-      "type": "owner-relayed-message",
-      "title": "Koba-san messages supplied by project owner — 7 December 2026",
-      "context": "Owner-relayed message describes a Tainai shrine/cave, lava tree-mold formation and womb/rebirth symbolism, plus a former Aum Shinrikyo facility site that had become a park. The exact places are not named in the supplied message.",
-      "supports": [
-        "koba-san-tainai-cave-context",
-        "koba-san-former-aum-site-context"
       ]
     },
     {
