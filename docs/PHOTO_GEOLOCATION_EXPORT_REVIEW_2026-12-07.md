@@ -162,7 +162,7 @@ Useful references:
 - [Kawaguchiko Field Center — official facility and Tainai description](https://www.fkchannel.jp/facility-02)
 - [Yamanashi Official Travel Guide — Funatsu Lava Tree Molds](https://www.yamanashi-kankou.jp/english/explore-by-area/fujisan-fujigoko/funatsu-lava-tree-molds.html)
 - [Japan Tourism Agency — The Funatsu Tainai](https://www.mlit.go.jp/tagengo-db/en/R2-00114.html)
-- [Yamanashi Prefecture — Mt. Fuji World Heritage component list](https://www.pref.shizuoka.jp/kankosports/kanko/mtfuji/1002809/1002802/1020132.html)
+- [Shizuoka Prefecture — Mt. Fuji World Heritage component list](https://www.pref.shizuoka.jp/kankosports/kanko/mtfuji/1002809/1002802/1020132.html)
 
 There are multiple Tainai sites, including Yoshida Tainai, so do not replace the current unknown with “Funatsu Tainai” until the owner confirms that this is the cave in the photograph.
 
