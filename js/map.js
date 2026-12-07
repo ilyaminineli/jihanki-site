@@ -1105,5 +1105,5 @@
             ? '<div class="map-trail-list">' + trailMarkup() + "</div>"
             : "")) +
       "</section>"
-    ));
+    );
   }
