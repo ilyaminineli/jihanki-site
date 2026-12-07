@@ -2600,7 +2600,21 @@ async function runViewport(browser, spec) {
     { timeout: 5000 },
   );
 
-  await activate(page.locator('[data-home-action="temporal"]'));
+  // Atlas is the single Home archive entry; Chronicle lives inside its WHEN lens.
+  await activate(page.locator('[data-home-action="map"]'));
+  await page.locator("#artifact .atlas-shell").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  await page.locator('#artifact [data-atlas-current-view="territory"]').waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  await page.locator("#artifact .map-canvas").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  await activate(page.locator('#artifact [data-atlas-view="chronicle"]'));
   await page
     .locator("#artifact .temporal-archive")
     .waitFor({ state: "visible", timeout: 10000 });
@@ -2650,26 +2664,17 @@ async function runViewport(browser, spec) {
         ": chronology does not explain the limits of year-only dates.",
     );
   await page.screenshot({
-    path: resolve(outputDir, spec.name + "-archive-timeline.png"),
+    path: resolve(outputDir, spec.name + "-atlas-chronicle.png"),
     fullPage: true,
     animations: "disabled",
   });
-  await activate(page.locator("#artifact-close"));
 
-  // Atlas of Traces: one cabinet panel, four evidence-aware lenses.
-  await activate(page.locator('[data-home-action="map"]'));
-  await page.locator("#artifact .atlas-shell").waitFor({
-    state: "visible",
-    timeout: 10000,
-  });
-  await page.locator('#artifact [data-atlas-current-view="territory"]').waitFor({
-    state: "visible",
-    timeout: 10000,
-  });
+  await activate(page.locator('#artifact [data-atlas-view="territory"]'));
   await page.locator("#artifact .map-canvas").waitFor({
     state: "visible",
     timeout: 10000,
   });
+
   if (await page.locator("#artifact [data-map-mode]").count())
     fail(spec.name + ": Territory still exposes the retired duplicate map-mode switcher.");
 
