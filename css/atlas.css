@@ -665,3 +665,28 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+/* The Atlas map keeps the legacy geography artwork, but not its tiny legend scale. */
+#artifact .artifact-window--wide #artifact-content .atlas-territory .memory-map-panel .map-legend {
+  gap: 9px 17px;
+  font-size: 12px !important;
+  line-height: 1.55 !important;
+}
+
+#artifact .artifact-window--wide #artifact-content .atlas-territory .memory-map-panel .map-legend > span {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+@media (max-width: 620px) {
+  .atlas-territory .memory-map-panel .map-legend {
+    gap: 6px 11px;
+    font-size: 10px !important;
+    line-height: 1.45 !important;
+  }
+
+  .atlas-territory .memory-map-panel .map-legend > span {
+    font-size: 10px !important;
+    line-height: 1.45 !important;
+  }
+}
