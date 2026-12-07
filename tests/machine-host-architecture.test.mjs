@@ -688,7 +688,7 @@ test("timeline record navigation has a local Back path that restores its prior v
 test("Memories uses archive-record relationships rather than geographic place edges", async () => {
   const map = await readProjectFile("js/map.js");
   assert.match(map, /function renderMemoryNetwork\(\)/);
-  assert.match(map, /JIHANKI_RELATIONSHIPS?.links(record)/);
+  assert.match(map, /JIHANKI_RELATIONSHIPS\\?\\.links\\(record\\)/);
   assert.match(map, /data-map-pin-note=/);
   assert.match(map, /Memories \/ Evidence network/);
 });
