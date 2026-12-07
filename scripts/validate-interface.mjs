@@ -253,8 +253,13 @@ requireText(
 );
 requireText(
   home,
-  /data-home-action="map">MEMORY MAP/,
-  "Main home menu must retain Memory Map as its primary action.",
+  /data-home-action="map">ATLAS OF TRACES/,
+  "Main home menu must expose Atlas of Traces as its primary action.",
+);
+requireText(
+  machine,
+  /if \(action === "map"\)\s*\{\s*openAtlas\("territory"\)/,
+  "The primary home action must open Atlas / Territory.",
 );
 requireText(
   home,
@@ -329,7 +334,7 @@ if (!(
   audioPosition < chronologyPosition
 )) {
   issues.push(
-    "Home menu must place Memory Map first and Sound Lab in the secondary action row.",
+    "Home menu must place Atlas of Traces first and Sound Lab in the secondary action row.",
   );
 }
 if (/home-sound-control/.test(home + archiveCss)) {
@@ -353,7 +358,7 @@ const soundButton = blockFor(
 requireText(
   primaryButton,
   /min-height:\s*26px/,
-  "Main Memory Map primary action must use the enlarged 26px target height.",
+  "Main Atlas primary action must use the enlarged 26px target height.",
 );
 requireText(
   primaryButton,
