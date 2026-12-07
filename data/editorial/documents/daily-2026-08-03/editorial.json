@@ -75,6 +75,15 @@
       "statement": "Koba-san's message, supplied by the project owner on 7 December 2026, describes visiting the site of a former Aum Shinrikyo facility that had become a park. The existing diary identifies the photographed former Kamikuishiki site as Satyam 1, but the message alone does not establish that both references concern the same former facility site.",
       "status": "uncertain",
       "citationIds": []
+    },
+    {
+      "id": "funatsu-tainai-candidate",
+      "statement": "Funatsu Tainai Lava Tree Molds, entered through Utsumuro Sengen Shrine at the Kawaguchiko Field Center, is a strong candidate for the cave context associated with photo-125. The 3 August GPS export has a cluster at the Field Center locality, and the official description matches Koba-san's explanation of lava-formed tree cavities and womb-like passages; photo-125 itself has no GPS, so the exact identification remains unconfirmed.",
+      "status": "uncertain",
+      "citationIds": [
+        "kawaguchiko-field-center",
+        "japan-tourism-agency-funatsu"
+      ]
     }
   ],
   "citations": [
@@ -126,7 +135,7 @@
       "url": "https://www.fkchannel.jp/facility-02",
       "context": "Official facility description identifies the cave entrance inside the Funatsu Tainai Shrine and explains the complex lava tree molds and womb-like interior.",
       "supports": [
-        "koba-san-tainai-cave-context"
+        "funatsu-tainai-candidate"
       ]
     },
     {
@@ -136,7 +145,7 @@
       "url": "https://www.mlit.go.jp/tagengo-db/en/R2-00114.html",
       "context": "Official tourism interpretation describes Funatsu Tainai as a group of lava tree molds, their religious history and the shrine built over the tunnel entrance.",
       "supports": [
-        "koba-san-tainai-cave-context"
+        "funatsu-tainai-candidate"
       ]
     }
   ]
