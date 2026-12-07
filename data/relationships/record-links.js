@@ -88,6 +88,11 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       label: "15 AUGUST / NAGAHAMA FURUSATO FESTIVAL",
     },
     {
+      id: "event-2026-08-16-mt-fuji-lantern-floating",
+      kind: "overview-chapter",
+      label: "16 AUGUST / MT. FUJI LANTERN FLOATING",
+    },
+    {
       id: "first-jihanki-note",
       kind: "overview-chapter",
       label: "FIRST JIHANKI / PROJECT ORIGIN",
