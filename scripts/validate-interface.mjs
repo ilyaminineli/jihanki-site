@@ -1332,6 +1332,11 @@ requireText(
   /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*width: min\(1240px/,
   "The desktop Sound Lab must have enough dialog width for its full typographic hierarchy.",
 );
+requireText(
+  soundTypeScale,
+  /#artifact:has\(\.sound-installation\) \.exploration-heading h1\s*\{[^}]*font-size: var\(--sound-size-section\)/,
+  "The host artifact title must follow the Sound Lab section heading scale.",
+);
 if (/font-size:\s*(?:8|9|10|11)px\b/.test(soundTypeScale)) {
   issues.push("Sound Lab must not reintroduce sub-12px text for labels or metadata.");
 }
