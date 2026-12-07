@@ -20,6 +20,20 @@ The reader loads only the document manifest and generated search index at startu
 
 Event documents are placed by their existing date precision. Daily records use `events/YYYY/MM/DD-<stable-document-id>/document.json`. Month-level accounts use `events/YYYY/MM/<slug>/document.json`. Year-only and undated records retain that precision and are not assigned an invented day. `events/index.json` is generated from the canonical manifest; it does not duplicate event prose.
 
+## Notes, event memories and photo evidence folders
+
+Use date-first folders for records whose source date is known, and purpose-first folders for material that belongs to a longer-lived subject:
+
+- **Daily notes and event memories:** `events/YYYY/MM/DD-<stable-document-id>/document.json`. Keep the stable event ID in the folder name. Separate distinct events on the same date into separate folders; do not merge a festival, a travel-day diary and an unrelated recording merely because they share a date.
+- **Month-precision or route notes:** `events/YYYY/MM/<slug>/document.json` when the source only supports a month or a multi-day route. Keep the date at its actual precision in the manifest.
+- **Journeys and companion accounts:** `documents/journeys/<journey-id>/document.json`; use this for a trip-wide account rather than copying daily material into a second file.
+- **Field notes:** `documents/field-notes/<subject-id>/document.json`; use stable subject IDs for notes that are not tied to one exact day.
+- **Research, source reviews and identification work:** keep under the appropriate `documents/research/` or `documents/editorial/` path. Distinguish visitor-facing source-derived notes from internal editorial review.
+- **Photos:** store date-confirmed Japan captures under `media/photo/photos_from_japan/July/<day>/` or `August/<day>/`. Keep uncertain-date files in `unidentified_date/`; keep source filenames and EXIF provenance intact. A photo's catalogue date, capture-time label, event date and inscription date are distinct facts and should not be silently substituted for one another.
+- **Import/reconciliation evidence:** keep machine-readable candidate lists, matching reports and review-session state with the reconciliation/audit materials, not among public photo records. Do not import a candidate as an archive record until its file exists in the canonical media tree, the date/location attribution is reviewed, and the document/record relationships are updated.
+
+After changing document paths or date/title metadata, regenerate both derived indexes with `node scripts/build-document-index.mjs --root data --write`, then verify with `--check`. After moving or adding media, rebuild and check `data/media-manifest.json` with `node scripts/build-media-manifest.mjs` and `--check`. Do not change manifest/index files by hand when their builder is the source of truth.
+
 ## Editorial sidecars
 
 The migration moves only these fields out of visitor-facing document bodies: `sourceDocuments`, `sourceProvenance`, `companionAccountProvenance`, `claims` and `citations`. Their values are retained verbatim in the corresponding sidecar. Visitor-facing disclaimers, testimony, notes and typed sections remain in the document body unless they are explicitly marked as internal-only documents.
