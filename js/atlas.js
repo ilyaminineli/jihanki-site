@@ -213,8 +213,12 @@
   function renderConnectionCard(record, link, index) {
     const related = link.item || byId(link.id);
     if (!related) return "";
-    const metadata = link.origin === "metadata" || link.direction === "unspecified";
-    const outgoing = link.direction === "outgoing";
+    const metadata =
+      link.origin === "metadata" ||
+      link.direction === "unspecified" ||
+      link.kind === "related-record";
+    const outgoing =
+      link.direction === "outgoing" || (!link.direction && !metadata);
     const from = outgoing ? record : related;
     const to = outgoing ? related : record;
     const left = metadata ? record : from;
