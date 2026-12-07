@@ -56,7 +56,7 @@ This directory is organised by the purpose of each document. **Keep the document
 
 - [Authoring Guide](authoring/README.md) — current source-of-truth map, safe editing workflow and future experience-profile direction.
 - [Editing Archive Entities](authoring/EDITING_ARCHIVE_ENTITIES.md) — practical record/document/relationship editing and validation guide.
-- [Experience Profile Authoring Template](authoring/EXPERIENCE_PROFILE_TEMPLATE.md) — proposal template for M13; not an active runtime schema.
+- [Experience Profile Authoring Template](authoring/EXPERIENCE_PROFILE_TEMPLATE.md) — proposal template for M14; not an active runtime schema.
 
 ## Editorial and archive research
 
@@ -70,7 +70,7 @@ This directory is organised by the purpose of each document. **Keep the document
 - [Work Board](agents/WORK_BOARD.md) — task ownership, state and dependencies. Maintained by the Integration Coordinator.
 - [Feature Registry](agents/FEATURE_REGISTRY.md) — the canonical inventory of designed, implemented and verified features. Maintained by the Integration Coordinator.
 - [Agent Task Brief Template](agents/templates/AGENT_TASK_BRIEF_TEMPLATE.md)
-- [Agent Prompts](agents/prompts/) — role, round and coordinator prompts.
+- [Agent Prompts](agents/prompts/README.md) — role, round and coordinator prompts, including the [Archive Event Completion and Owner Confirmation Prompt](agents/prompts/6.archive_event_completion_and_confirmation_prompt.md).
 - [Agent Handoffs](agents/handoffs/) — one persistent current handoff per specialist.
 - [Agent Reports](agents/reports/) — dated or round-specific historical handoffs and reports.
 
