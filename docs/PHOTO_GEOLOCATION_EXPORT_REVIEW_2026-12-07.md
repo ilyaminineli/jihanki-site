@@ -66,6 +66,7 @@ The following are clusters observed in the raw exports. Coordinates are rounded 
 
 ### Other useful clusters
 
+- 13 August: the owner has already identified the day with the event label “Saikoneon”. Keep this event label attributed to the owner; the precise site and which GPS cluster/photos belong to the event still need source review.
 - 22–23 July: multiple groups around the Lake Saiko / Kawaguchiko region. They can be used to cross-check day accounts, but exact locations should follow visible signs, known venues or owner recollection rather than coordinate proximity alone.
 - 26–27 July: several clusters around Kawaguchiko and the Mount Ashiwada / Gokodai area. Existing named assignments should be preserved; unlabelled clusters remain candidate stops.
 - 29–31 July: repeated clusters around the Fuji Five Lakes region. Use as chronology cross-checks, not as automatic venue IDs.
