@@ -1103,7 +1103,7 @@
           "</div></details>" +
           (selected === "trails"
             ? '<div class="map-trail-list">' + trailMarkup() + "</div>"
-            : ""))) +
+            : "")) +
       "</section>"
     );
   }
