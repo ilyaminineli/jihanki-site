@@ -167,19 +167,104 @@
     );
   }
 
+  function focusRecordMarkup(recordId) {
+    if (!recordId) return "";
+    const record = byId(recordId);
+    if (!record)
+      return '<section class="atlas-focus-record"><span class="atlas-eyebrow">ACTIVE TRACE</span><p class="atlas-empty">THE FOCUSED RECORD IS NO LONGER IN THE LIVE CATALOGUE.</p></section>';
+    const places = window.JIHANKI_GEOGRAPHY?.locations?.(record) || [];
+    return (
+      '<section class="atlas-focus-record"><div class="atlas-focus-record-heading"><span class="atlas-eyebrow">ACTIVE TRACE / CANONICAL RECORD</span><small>' +
+      esc(record.id) +
+      '</small></div><strong>' +
+      esc(record.title || record.id) +
+      '</strong><span class="atlas-focus-record-date">' +
+      esc(record.date || "DATE NOT RECORDED") +
+      '</span><div class="atlas-focus-record-places"><span>PLACE MEMBERSHIP / SEPARATE INDEX</span>' +
+      (places.length
+        ? places.map((place) =>
+            '<button type="button" data-atlas-place="' +
+            esc(place) +
+            '">' +
+            esc(place) +
+            '</button>',
+          ).join("")
+        : '<small>NO PLACE MEMBERSHIP RECORDED</small>') +
+      '</div></section>'
+    );
+  }
+
+  function connectionEndpoint(record, relationTo) {
+    return (
+      '<div class="atlas-connection-node"><span>' +
+      esc(relationTo) +
+      '</span><button type="button" data-atlas-open-record="' +
+      esc(record.id) +
+      '">' +
+      esc(record.title || record.id) +
+      '</button><small>' +
+      esc(record.id) +
+      '</small><small>' +
+      esc(record.category || record.type || "ARCHIVE RECORD") +
+      '</small></div>'
+    );
+  }
+
+  function renderConnectionCard(record, link, index) {
+    const related = link.item || byId(link.id);
+    if (!related) return "";
+    const metadata = link.origin === "metadata" || link.direction === "unspecified";
+    const outgoing = link.direction === "outgoing";
+    const from = outgoing ? record : related;
+    const to = outgoing ? related : record;
+    const left = metadata ? record : from;
+    const right = metadata ? related : to;
+    const flow = metadata
+      ? '<div class="atlas-connection-association" aria-label="Association without specified direction">ASSOCIATED WITH</div>'
+      : '<div class="atlas-connection-arrow" aria-hidden="true">→</div>';
+    return (
+      '<article class="atlas-connection-card ' +
+      (metadata ? "atlas-connection-card--unspecified" : "atlas-connection-card--directed") +
+      '"><div class="atlas-connection-flow">' +
+      connectionEndpoint(left, metadata ? "ASSOCIATED RECORD / FOCUSED" : outgoing ? "FROM THIS RECORD" : "FROM RELATED RECORD") +
+      flow +
+      connectionEndpoint(right, metadata ? "ASSOCIATED RECORD / RELATED" : outgoing ? "TO RELATED RECORD" : "TO THIS RECORD") +
+      '</div><div class="atlas-connection-relationship"><span class="atlas-eyebrow">CONNECTION ' +
+      String(index + 1).padStart(2, "0") +
+      '</span><strong>' +
+      esc(link.label || link.kind || "RELATED RECORD") +
+      '</strong><small>' +
+      esc(link.kind || "related-record") +
+      '</small><small class="atlas-connection-origin">' +
+      (metadata
+        ? "ARCHIVE METADATA / RELATED FIELD"
+        : "CURATED RECORD-LINK SOURCE") +
+      '</small>' +
+      (metadata
+        ? '<p class="atlas-connection-qualification">RELATIONSHIP TYPE AND DIRECTION NOT SPECIFIED. This association is not shown as a directed or typed connection.</p>'
+        : "") +
+      '</div><div class="atlas-connection-actions"><button type="button" data-atlas-record="' +
+      esc(related.id) +
+      '">FOLLOW CONNECTION</button><button type="button" data-atlas-open-record="' +
+      esc(related.id) +
+      '">OPEN RELATED SOURCE</button></div></article>'
+    );
+  }
+
   function renderTerritory(state) {
     const place = String(state.place || "").trim();
-    if (place) return renderPlace(place);
+    if (place) return renderPlace(place, state);
     const map = window.JIHANKI_MAP?.render?.("geography") || "";
     return (
-      '<section class="atlas-territory"><p class="atlas-explainer">Territory answers where archive material is located. Map anchors and record counts belong here; record relationships and journeys are explored in their own lenses.</p>' +
+      '<section class="atlas-territory"><p class="atlas-explainer">Territory answers where archive material is located. A pin is a geographic reference, not a record relationship; unplotted or approximate place references remain visible in the index.</p>' +
+      focusRecordMarkup(state.focusRecordId) +
       mapWithoutLegacySwitcher(map) +
       placeIndexMarkup() +
       "</section>"
     );
   }
 
-  function renderPlace(place) {
+  function renderPlace(place, state = {}) {
     const geography = window.JIHANKI_GEOGRAPHY;
     const relationships = window.JIHANKI_RELATIONSHIPS;
     const known = (geography?.places?.() || []).find(
@@ -213,11 +298,13 @@
       })
       .join("");
     return (
-      '<section class="atlas-place-detail"><button type="button" class="atlas-local-back" data-atlas-view="territory">← ALL TERRITORY</button><span class="atlas-eyebrow">PLACE / GEOGRAPHIC CONTEXT</span><h3>' +
+      '<section class="atlas-place-detail"><button type="button" class="atlas-local-back" data-atlas-view="territory" data-atlas-clear-place>← ALL TERRITORY</button><span class="atlas-eyebrow">PLACE / GEOGRAPHIC CONTEXT</span><h3>' +
       esc(place) +
       "</h3><p>" +
       esc(description) +
-      '</p><section class="atlas-place-records"><div class="atlas-section-heading"><span>RECORDS INDEXED TO THIS PLACE</span><small>' +
+      '</p>' +
+      focusRecordMarkup(state.focusRecordId) +
+      '<section class="atlas-place-records"><div class="atlas-section-heading"><span>RECORDS INDEXED TO THIS PLACE</span><small>' +
       records.length +
       '</small></div>' +
       (recordRows ||
@@ -292,12 +379,11 @@
     const links = window.JIHANKI_RELATIONSHIPS?.links?.(record) || [];
     const locations = window.JIHANKI_GEOGRAPHY?.locations?.(record) || [];
     const rows = links
-      .map((link, index) =>
-        recordRow(link.item || byId(link.id), index, link),
-      )
+      .map((link, index) => renderConnectionCard(record, link, index))
+      .filter(Boolean)
       .join("");
     return (
-      '<section class="atlas-constellation-detail"><button type="button" class="atlas-local-back" data-atlas-view="constellations">← CONNECTION SEARCH</button><div class="atlas-record-origin"><span>SELECTED RECORD / ' +
+      '<section class="atlas-constellation-detail"><button type="button" class="atlas-local-back" data-atlas-view="constellations" data-atlas-clear-record>← CONNECTION SEARCH</button><div class="atlas-record-origin"><span>SELECTED RECORD / ' +
       esc(record.category || record.type || "ARCHIVE") +
       '</span><h3>' +
       esc(record.title || record.id) +
@@ -310,9 +396,10 @@
       '">OPEN CANONICAL SOURCE RECORD</button></div>' +
       '<section class="atlas-record-connections"><div class="atlas-section-heading"><span>RECORD CONNECTIONS</span><small>' +
       links.length +
-      '</small></div><p>Each row preserves the relationship label and kind supplied by the archive. The list does not imply a direction or chronological order unless the source label says so.</p>' +
-      (rows ||
-        '<p class="atlas-empty">NO EXPLICIT RECORD CONNECTIONS ARE RECORDED FOR THIS ITEM.</p>') +
+      '</small></div><p>Each connection shows its two canonical endpoints. Curated links retain their authored direction; archive metadata associations stay untyped and undirected. No relationship is inferred from shared place membership.</p>' +
+      (rows
+        ? '<div class="atlas-connection-list">' + rows + "</div>"
+        : '<p class="atlas-empty">NO EXPLICIT RECORD CONNECTIONS ARE RECORDED FOR THIS ITEM.</p>') +
       "</section>" +
       '<section class="atlas-record-locations"><div class="atlas-section-heading"><span>PLACE MEMBERSHIP / SEPARATE INDEX</span><small>' +
       locations.length +
@@ -334,8 +421,8 @@
   }
 
   function renderConstellations(state) {
-    if (state.recordId)
-      return renderConstellationRecord(String(state.recordId));
+    const recordId = state.recordId || state.focusRecordId;
+    if (recordId) return renderConstellationRecord(String(recordId));
     return (
       '<section class="atlas-constellations"><p class="atlas-explainer">A constellation begins with one archive record. Follow only its source-defined record relationships; geographic place membership stays separate.</p>' +
       renderConstellationSearch(state.query) +
@@ -343,13 +430,27 @@
     );
   }
 
-  function renderChronicle() {
+  function renderChronicle(state = {}) {
     const temporal = window.JIHANKI_TEMPORAL;
     if (!temporal)
       return '<p class="atlas-empty">THE CHRONICLE MODULE IS NOT AVAILABLE.</p>';
     const stats = temporal.stats?.() || {};
+    const record = state.focusRecordId ? byId(state.focusRecordId) : null;
+    const parsed = record?.date ? temporal.parseDate?.(record.date) : null;
+    const focusDate = record
+      ? '<section class="atlas-focus-date"><span class="atlas-eyebrow">CATALOGUE DATE FIELD</span><strong>' +
+        esc(record.date || "DATE NOT RECORDED") +
+        "</strong><small>" +
+        (parsed?.precision
+          ? "RECORDED PRECISION / " + esc(parsed.precision.toUpperCase())
+          : "DATE PRECISION NOT PARSED") +
+        '</small><p>This is the current archive record date field. It does not establish capture, event, inscription or import time.</p></section>'
+      : "";
     return (
-      '<section class="atlas-chronicle"><p class="atlas-explainer">Chronicle reuses the archive timeline. Minute, day, month and year precision remain distinct; undated records are not assigned a date.</p><div class="atlas-chronicle-stats"><span><strong>' +
+      '<section class="atlas-chronicle"><p class="atlas-explainer">Chronicle reuses the existing archive date index. The catalogue date field is retained as recorded; it does not by itself identify whether a date is capture, event, inscription or import time. Minute, day, month and year precision remain distinct, and undated records remain separate.</p>' +
+      focusRecordMarkup(state.focusRecordId) +
+      focusDate +
+      '<div class="atlas-chronicle-stats"><span><strong>' +
       Number(stats.total || 0) +
       "</strong> records</span><span><strong>" +
       Number(stats.minute || 0) +
@@ -476,22 +577,63 @@
       : '<div class="atlas-trajectory-index">' +
         trails.map(renderTrajectoryIndex).join("") +
         "</div>";
+    const focusRecord = state.focusRecordId ? byId(state.focusRecordId) : null;
+    const directTrajectories = focusRecord
+      ? trails.filter((trail) => (trail.photoIds || []).includes(focusRecord.id))
+      : [];
+    const focusTrajectories = focusRecord
+      ? '<section class="atlas-trajectory-focus"><div class="atlas-section-heading"><span>DIRECT MEDIA REFERENCE</span><small>' +
+        directTrajectories.length +
+        '</small></div>' +
+        (directTrajectories.length
+          ? directTrajectories.map((trail) =>
+              '<button type="button" class="atlas-trajectory-focus-item" data-atlas-trail="' +
+              esc(trail.id) +
+              '"><strong>' +
+              esc(trail.title || trail.id) +
+              '</strong><small>' +
+              esc(trail.kind || "AUTHORED SEQUENCE") +
+              '</small></button>',
+            ).join("")
+          : '<p class="atlas-empty">NO AUTHORED TRAJECTORY REFERENCES THIS RECORD BY ID. Shared place membership is not used to infer a journey.</p>') +
+        "</section>"
+      : "";
     return (
       '<section class="atlas-trajectories"><p class="atlas-explainer">Trajectories are authored journeys or visit sequences. Stops remain in their recorded order; no route geometry, transfer or exact travel path is inferred.</p>' +
+      focusRecordMarkup(state.focusRecordId) +
+      focusTrajectories +
       (selected
-        ? '<button type="button" class="atlas-local-back" data-atlas-view="trajectories">← ALL TRAJECTORIES</button>'
+        ? '<button type="button" class="atlas-local-back" data-atlas-view="trajectories" data-atlas-clear-trail>← ALL TRAJECTORIES</button>'
         : "") +
       content +
       "</section>"
     );
   }
 
-  function currentViewMarkup(view, state = {}) {
+  function normalizeState(view, state = {}) {
     const selected = validView(view);
     const settings = state && typeof state === "object" ? state : {};
+    const focusRecordId =
+      settings.focusRecordId || settings.recordId || null;
+    return {
+      ...settings,
+      view: selected,
+      focusRecordId,
+      recordId:
+        selected === "constellations"
+          ? settings.recordId || focusRecordId
+          : null,
+      place: selected === "territory" ? settings.place || null : null,
+      trailId: selected === "trajectories" ? settings.trailId || null : null,
+    };
+  }
+
+  function currentViewMarkup(view, state = {}) {
+    const settings = normalizeState(view, state);
+    const selected = settings.view;
     if (selected === "territory") return renderTerritory(settings);
     if (selected === "constellations") return renderConstellations(settings);
-    if (selected === "chronicle") return renderChronicle();
+    if (selected === "chronicle") return renderChronicle(settings);
     return renderTrajectories(settings);
   }
 
@@ -515,5 +657,6 @@
     },
     render,
     currentViewMarkup,
+    normalizeState,
   };
 })();
