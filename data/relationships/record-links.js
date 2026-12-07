@@ -1261,8 +1261,10 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       id: "first-jihanki-note",
       kind: "shared-concept",
       label: "JIHANKI / RESPAWN-POINT MOTIF",
-    },
-  ],
+    },,
+    { id: "photo-273", kind: "journey-photograph", label: "KATORI JINGU APPROACH / 19 AUGUST" },
+    { id: "photo-274", kind: "journey-photograph", label: "KATORI STATION / 19 AUGUST" },
+  ]
   "takismana-fujisan": [
     {
       id: "daily-2026-08-01",
