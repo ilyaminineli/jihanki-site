@@ -5,7 +5,10 @@
   "date": "2026",
   "status": "archive",
   "implementationStatus": "migrated",
-  "languages": ["en", "ja"],
+  "languages": [
+    "en",
+    "ja"
+  ],
   "projectId": "japan-trip-2026",
   "recordIds": [
     "daily-2026-07-20",
@@ -75,7 +78,6 @@
     "photo-269",
     "photo-270",
     "photo-271",
-    "event-2026-08-16-mt-fuji-lantern-floating",
     "photo-24",
     "photo-25",
     "photo-26",
@@ -1986,5 +1988,9 @@
     "style": "travel-atlas",
     "eyebrow": "JAPAN / FIELD ATLAS / JULY–AUGUST 2026",
     "subtitle": "A collection of sounds, experiences, and artwork created throughout a journey across Japan."
-  }
+  },
+  "eventDocumentIds": [
+    "event-2026-08-15-nagahama-furusato-festival",
+    "event-2026-08-16-mt-fuji-lantern-floating"
+  ]
 }
