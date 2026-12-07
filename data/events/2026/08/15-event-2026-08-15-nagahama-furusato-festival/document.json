@@ -4,7 +4,9 @@
   "documentType": "event-memory",
   "date": "2026-08-15",
   "status": "source-derived",
-  "languages": ["en"],
+  "languages": [
+    "en"
+  ],
   "projectId": "japan-expedition",
   "recordIds": [
     "event-2026-08-15-nagahama-furusato-festival",
@@ -13,7 +15,12 @@
     "nagahama-vox-song_2",
     "nagahama-vox-story"
   ],
-  "tags": ["Nagahama", "Lake Kawaguchi", "fireworks", "festival"],
+  "tags": [
+    "Nagahama",
+    "Lake Kawaguchi",
+    "fireworks",
+    "festival"
+  ],
   "sections": [
     {
       "id": "overview",
@@ -26,12 +33,12 @@
         {
           "type": "image",
           "src": "media/photo/photos_from_japan/August/15/2.8.26.16.44.jpg",
-          "alt": "Candidate fireworks image associated with the Nagahama festival; its filename date conflicts with the event date",
-          "caption": "Candidate image · photo-180 · date confirmation required"
+          "alt": "Fireworks over Lake Kawaguchi during the Nagahama Furusato Festival; photo-180 is supported by the archive's photo-identification review",
+          "caption": "Nagahama Furusato Festival · 15 August 2026 · supported event photograph · photo-180"
         },
         {
           "type": "paragraph",
-          "text": "The event is identified as the Oku-Kawaguchiko / Nagahama Furusato Festival on 15 August 2026. Public event listings place it in Nagahama on the western shore of Lake Kawaguchi. The linked photo-180 record currently points to a file named 2.8.26.16.44, which conflicts with the event date; it remains a candidate link, not confirmed event-photo evidence, pending identification of the correct image."
+          "text": "The event is identified as the Oku-Kawaguchiko / Nagahama Furusato Festival on 15 August 2026. Public event listings place it in Nagahama on the western shore of Lake Kawaguchi. The archive's photo-identification review confirms photo-180 as the supported festival photograph. Its source basename, 2.8.26.16.44, conflicts with the event date and is retained unchanged as provenance; it is not reassigned to the 2 August group. The review distinguishes it from photo-179, whose source timestamp is 2 August 2026 at 16:38. The association does not establish an exact camera position."
         }
       ]
     }
@@ -40,5 +47,8 @@
     "style": "event-record",
     "eyebrow": "EVENT RECORD / 15 AUGUST 2026",
     "subtitle": "Nagahama Furusato Festival · Lake Kawaguchi"
-  }
+  },
+  "notes": [
+    "Photo-180's original filename is retained as source provenance. The supported 15 August event association is not an assertion of exact camera GPS or viewpoint."
+  ]
 }
