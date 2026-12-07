@@ -4,10 +4,21 @@
   "documentType": "travel-diary",
   "date": "2026-07-23",
   "status": "source-derived",
-  "languages": ["en"],
+  "languages": [
+    "en"
+  ],
   "projectId": "japan-expedition",
-  "recordIds": ["daily-2026-07-23"],
-  "tags": ["Japan", "Saiko", "Koba-san", "map pins", "Fujisan"],
+  "recordIds": [
+    "daily-2026-07-23",
+    "photo-281"
+  ],
+  "tags": [
+    "Japan",
+    "Saiko",
+    "Koba-san",
+    "map pins",
+    "Fujisan"
+  ],
   "sections": [
     {
       "id": "10-18-message-from-koba-san",
@@ -259,6 +270,23 @@
         {
           "type": "paragraph",
           "text": "A photograph is assigned to a place only when a visible sign, recognisable landmark, dated visit note or reliable place reference supports it. Regional context and thematic similarities alone do not establish an exact location. Map positions remain schematic."
+        }
+      ]
+    },
+    {
+      "id": "additional-forest-path-photograph",
+      "title": "Additional photograph — forest path",
+      "blocks": [
+        {
+          "type": "gallery",
+          "layout": "strip",
+          "items": [
+            {
+              "src": "media/photo/photos_from_japan/July/23/23.7.26.13.06.jpg",
+              "alt": "Root-covered forest footpath; exact stop during the day remains unidentified",
+              "caption": "photo-281"
+            }
+          ]
         }
       ]
     }
