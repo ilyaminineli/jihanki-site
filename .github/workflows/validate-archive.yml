@@ -1,4 +1,5 @@
 name: Validate JIHANKI archive
+# Atlas of Traces adds read-only navigation projections over existing archive owners.
 
 on:
   push:
