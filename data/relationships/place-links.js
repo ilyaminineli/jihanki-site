@@ -179,7 +179,16 @@ window.JIHANKI_RELATIONSHIP_DATA.placeLinks = [
     from: "Kashima Jingū",
     to: "Katori Jingu",
     kind: "connected-to",
-    label: "TOGOKU SANSHA / TWO SHRINES VISITED IN THE ACCOUNT",
+    label: "TOGOKU SANSHA / SHARED PILGRIMAGE CONTEXT",
+    evidence: [
+      {
+        strength: "direct",
+        documentIds: ["takismana-katori"],
+        supports: ["shared-pilgrimage-context"],
+        provenance: "Takismana names Kashima Jingū, Katori Jingū and Ikisu Jinja as the Togoku Sansha; the account describes a visit to Katori Jingū, not Kashima Jingū.",
+        limitations: ["This relationship does not represent a visit to Kashima Jingū or a route between the shrine buildings."]
+      }
+    ],
   },
   {
     from: "Kawaguchiko Motor and Aviation Museum",
@@ -223,4 +232,51 @@ window.JIHANKI_RELATIONSHIP_DATA.placeLinks = [
     kind: "documented-route-context",
     label: "ON THE WAY TO LAKE MOTOSUKO / USER RECOLLECTION",
   },
+  {
+    from: "Kashima",
+    to: "Katori Station",
+    kind: "documented-transit-sequence",
+    label: "BUS TO KASHIMA / LOCAL TRAIN TO KATORI",
+    evidence: [
+      {
+        strength: "direct",
+        documentIds: ["takismana-katori"],
+        supports: ["transit-interchange", "ordered-journey-context"],
+        provenance: "Takismana's 19 August 2026 first-person account describes a bus from Tokyo to Kashima followed by a local train to Katori Station.",
+        limitations: ["No exact bus terminal, train service, timetable or track geometry is established."]
+      }
+    ]
+  },
+  {
+    from: "Nagahama",
+    to: "Lake Kawaguchi",
+    kind: "lakeshore-district",
+    label: "WESTERN SHORE DISTRICT",
+    evidence: [
+      {
+        strength: "corroborating",
+        documentIds: ["event-2026-08-15-nagahama-furusato-festival", "photo-identification-evidence"],
+        recordIds: ["photo-180"],
+        supports: ["event-locality", "district-to-lake-association"],
+        provenance: "The event memory and internal photo-identification review place the 15 August festival in Nagahama on Lake Kawaguchi's western shore.",
+        limitations: ["photo-180's exact camera position is not established."]
+      }
+    ]
+  },
+  {
+    from: "Oishi Park",
+    to: "Lake Kawaguchi",
+    kind: "event-venue-on-shore",
+    label: "LANTERN-FLOATING VENUE",
+    evidence: [
+      {
+        strength: "direct",
+        documentIds: ["event-2026-08-16-mt-fuji-lantern-floating"],
+        recordIds: ["photo-24", "photo-25", "photo-26", "photo-27", "photo-28"],
+        supports: ["event-venue", "lake-association"],
+        provenance: "The 16 August event document identifies Oishi Park on Lake Kawaguchi; the five dated photographs document the lantern event at that venue.",
+        limitations: ["No camera coordinates or precise positions along the shore are assigned."]
+      }
+    ]
+  }
 ];
