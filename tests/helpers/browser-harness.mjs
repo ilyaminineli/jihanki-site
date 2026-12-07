@@ -46,6 +46,26 @@ export function createBrowserHarness({
         new URL("../../" + relativePath, import.meta.url),
         "utf8",
       );
+      if (relativePath === "data/archive.js") {
+        const collectionSource = await readFile(new URL("../../data/archive/collections/videos.js", import.meta.url), "utf8");
+        vm.runInContext(collectionSource, context, { filename: "data/archive/collections/videos.js" });
+        const collectionSource = await readFile(new URL("../../data/archive/collections/photos.js", import.meta.url), "utf8");
+        vm.runInContext(collectionSource, context, { filename: "data/archive/collections/photos.js" });
+        const collectionSource = await readFile(new URL("../../data/archive/collections/utau.js", import.meta.url), "utf8");
+        vm.runInContext(collectionSource, context, { filename: "data/archive/collections/utau.js" });
+        const collectionSource = await readFile(new URL("../../data/archive/collections/music.js", import.meta.url), "utf8");
+        vm.runInContext(collectionSource, context, { filename: "data/archive/collections/music.js" });
+        const collectionSource = await readFile(new URL("../../data/archive/collections/sound.js", import.meta.url), "utf8");
+        vm.runInContext(collectionSource, context, { filename: "data/archive/collections/sound.js" });
+        const collectionSource = await readFile(new URL("../../data/archive/collections/field-recordings.js", import.meta.url), "utf8");
+        vm.runInContext(collectionSource, context, { filename: "data/archive/collections/field-recordings.js" });
+        const collectionSource = await readFile(new URL("../../data/archive/collections/notes.js", import.meta.url), "utf8");
+        vm.runInContext(collectionSource, context, { filename: "data/archive/collections/notes.js" });
+        const collectionSource = await readFile(new URL("../../data/archive/collections/texts.js", import.meta.url), "utf8");
+        vm.runInContext(collectionSource, context, { filename: "data/archive/collections/texts.js" });
+        const collectionSource = await readFile(new URL("../../data/archive/collections/performances.js", import.meta.url), "utf8");
+        vm.runInContext(collectionSource, context, { filename: "data/archive/collections/performances.js" });
+      }
       vm.runInContext(source, context, { filename: relativePath });
       return window;
     },
