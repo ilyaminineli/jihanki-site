@@ -200,7 +200,7 @@ test("Sound Lab mobile stylesheet provides 44px targets and removes nested recor
   ]) {
     assert.ok(mobile.includes(selector), "mobile comfort rule is present for " + selector);
   }
-  assert.match(mobile, /\\.sound-record-strip\\s*\\{[^}]*max-height:\\s*none[^}]*overflow:\\s*visible/s);
-  assert.match(mobile, /\\.sound-layer-controls>button\\s*\\{[^}]*min-height:\\s*44px/s);
-  assert.match(mobile, /\\.sound-field-node\\s*\\{[^}]*width:\\s*44px[^}]*height:\\s*44px/s);
+  assert.match(mobile, /\.sound-record-strip\s*\{[^}]*max-height:\s*none[^}]*overflow:\s*visible/s);
+  assert.match(mobile, /\.sound-layer-controls>button\s*\{[^}]*min-height:\s*44px/s);
+  assert.match(mobile, /\.sound-field-node\s*\{[^}]*width:\s*44px[^}]*height:\s*44px/s);
 });
