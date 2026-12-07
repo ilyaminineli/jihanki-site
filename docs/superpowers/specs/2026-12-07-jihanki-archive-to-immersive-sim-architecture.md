@@ -1,6 +1,6 @@
 # JIHANKI — Archive-to-Immersive-Sim Architecture Blueprint
 
-**Status:** Proposed architecture and execution specification  
+**Status:** Main archive-first architecture v1; pending comparison with the forthcoming Deep Learning Mode strategy  
 **Date:** 7 December 2026  
 **Working branch:** `game-design`  
 **Canonical application:** Existing JIHANKI cabinet in `index.html`  
@@ -29,7 +29,7 @@ The `game-design` tree inspected on 7 December 2026 contains 1,011 entries. Rele
 
 M10 has already established a good pattern: the execution ledger records 29 independent document bodies, 28 editorial sidecars, 26 public documents, 9,040 public search terms and 17 event-index entries. Its exact-head historical CI evidence is recorded in the M10 progress ledger. Do not redo M10 or casually alter its format.
 
-The current roadmap identifies M11 runtime/human validation, M12 catalogue modularisation, M13 entity affordances, M14 machine/environment systems, M15 integrated systemic prototype, M16 authoring workflow and M17 human acceptance. This blueprint elaborates M12–M16 and the archive/content preparation needed to support them.
+The authoritative sequence is now M11 evidence/event reconciliation, M12 event/day/place/route model, M13 modular catalogue and authoring foundation, M14 entity affordances, M15 deterministic machine/environment systems, M16 integrated archive-first immersive-sim slice and M17 human acceptance/stewardship. Use docs/project/DEVELOPMENT_MILESTONES.md and the 7 December execution plan as the current roadmap. The previous milestone roadmap is preserved as a historical copy; its conflicting earlier sequence is not active.
 
 ## 3. Core architectural rule: one canonical owner per fact
 
@@ -129,6 +129,21 @@ Event dossier sections should cover:
 
 Keep editorial completion separate from game readiness. An event can be archival-quality and have no game mechanic. A game-ready event can remain uncertain in explicitly identified areas.
 
+
+## 6A. Geolocation evidence and owner confirmation
+
+The five photo-location exports reviewed on 7 December contain 2,340 entries: 1,299 with GPS coordinates and 2,324 with DateTimeOriginal. The exports contain 2,340 unique filenames. These values are evidence inputs, not canonical place names.
+
+- Preserve the original filename, capture timestamp, raw coordinate, altitude and horizontal accuracy separately.
+- Keep coordinates with weak accuracy or anomalous altitude in an evidence/review state; do not plot them as verified visits by default.
+- A GPS point can support a candidate locality but does not identify the event, participant, venue or purpose by itself.
+- An image without GPS may still have a defensible location from a visible sign, attributed recollection, diary or companion account.
+- Distinguish raw coordinate evidence from a reviewed place assignment and from a visitor-facing place label.
+- Ask the owner targeted questions for high-impact gaps. "I don't remember" is a valid result and should preserve the unknown.
+- Do not add an alternate coordinate database or new production geography registry until M12 approves its contract and relation to existing geography modules.
+
+The companion document docs/PHOTO_GEOLOCATION_EXPORT_REVIEW_2026-12-07.md holds export statistics, candidate date clusters and the owner question queue. It is an editorial review ledger, not a new canonical record store.
+
 ## 7. Event and day directory policy
 
 Retain current M10 conventions:
@@ -190,7 +205,7 @@ The finite initial handler registry should map to existing subsystem owners:
 - operate declared machine mechanism;
 - open maintenance/status context.
 
-These are design capabilities, not assumed existing function names. M13 must map each approved handler to an actual API or explicitly scoped adapter. Unknown handlers fail validation. JSON must not contain executable JavaScript, eval-like expressions, unbounded scripts or runtime prompt instructions.
+These are design capabilities, not assumed existing function names. M14 must map each approved handler to an actual API or explicitly scoped adapter. Unknown handlers fail validation. JSON must not contain executable JavaScript, eval-like expressions, unbounded scripts or runtime prompt instructions.
 
 ## 10. Immersive-sim design constraints
 
@@ -264,35 +279,35 @@ Generated indexes/registries must have deterministic build and check modes. Keep
 
 ## 13. Migration strategy
 
-### M12-A — inventory and parity (no data movement)
+### M13-A — inventory and parity (no data movement)
 1. Extract a report of all record IDs, fields, media paths, dates/precision, locations, document links, relationship references and callsites.
 2. Detect duplicate IDs, near-duplicates, orphan media, missing files, broken document IDs and conflicting metadata without automatic merging.
 3. Identify which callers read which fields.
 4. Define target record schema and legacy-to-target mapping.
 5. Add a compatibility adapter and parity tests.
 
-### M12-B — pilot modular catalogue
+### M13-B — pilot modular catalogue
 1. Choose a small, well-understood event cluster spanning multiple media types and records.
 2. Migrate a sample of 10–20 records (or a smaller bounded cluster where that is safer).
 3. Generate manifest and compare every public field against the legacy catalogue.
 4. Run site/game tests plus map, chronology, search, category and media browser checks.
 5. Verify exact IDs, paths, dates and return flows.
 
-### M12-C — incremental expansion
+### M13-C — incremental expansion
 1. Migrate records by coherent event/day groups.
 2. Keep old API backed by new manifest during transition.
 3. Use generated dependency reports to update references.
 4. Do not delete `archive.js` until every caller, test and generated output uses the compatibility facade and parity is proven.
 5. Delete old source only in a separate reviewed commit after exact-head CI and desktop/mobile browser QA.
 
-### M13 — interaction profile pilot
+### M14 — interaction profile pilot
 1. Select one proven event cluster and one or two record types.
 2. Add schema, strict validator and finite handler map.
 3. Implement only actions with valid subsystem owners.
 4. Test multiple entry routes and return context.
 5. Observe uncoached visitors before broad expansion.
 
-### M14–M16
+### M15–M17
 Audit system ownership and state; integrate deterministic machine/environment responses; prove one systemic archive experience; build CLI authoring/report/preview workflow.
 
 ## 14. QA gates
@@ -317,7 +332,15 @@ Automated tests, browser tests, physical-device tests, assistive-technology test
 
 ## 15. Execution order
 
-Follow the current roadmap: finish M11 runtime truth and human baseline; begin M12 inventory/parity without moving data; pilot modular catalogue; then M13 declarative affordances; M14 deterministic environment systems; M15 integrated systemic prototype; M16 authoring workflow; M17 acceptance and expansion.
+Follow the authoritative main milestones in docs/project/DEVELOPMENT_MILESTONES.md:
+
+1. M11 — reconcile evidence, geolocation exports and event chronology; collect owner confirmations; evaluate the existing gameplay/runtime baseline.
+2. M12 — define day, event, place and route semantics and prove them in a bounded dossier pilot.
+3. M13 — inventory the catalogue, define compatibility/parity and migrate incrementally; establish safe authoring tools.
+4. M14 — add optional entity affordances through a finite handler registry.
+5. M15 — audit and integrate deterministic machine/environment systems.
+6. M16 — prove the integrated immersive-sim experience through one confirmed archive cluster.
+7. M17 — conduct human/device acceptance and expand only after evidence.
 
 Do not start by creating more rooms, mechanics, new file trees or a new engine. First make the information model unambiguous, the source editable and the active runtime trustworthy.
 
