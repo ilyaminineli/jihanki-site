@@ -13,7 +13,7 @@ The lead implementation agent is the integration owner and has final responsibil
 - assigning bounded agent tasks;
 - resolving cross-module dependencies;
 - reviewing evidence, tests and code;
-- integrating contributions on the owner-selected working branch;
+- integrating all contributions on the one locked shared game-design branch;
 - reporting actual implementation status.
 
 Specialist agents are contributors, not independent project owners. They may propose changes but must not silently change the creative direction, data contracts, branch policy or release scope.
