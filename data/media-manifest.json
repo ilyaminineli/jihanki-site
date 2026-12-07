@@ -1253,21 +1253,6 @@
       "gitBlobSha": "f87a2540dc849cc7b3b1a12aba9e10639c066ba7"
     },
     {
-      "path": "media/photo/photos_from_japan/jihanki_image_matches.json",
-      "size": 83872,
-      "gitBlobSha": "b051f3ca3ccf4d91c699b42a62e773d434ed59cb"
-    },
-    {
-      "path": "media/photo/photos_from_japan/jihanki_image_matches.txt",
-      "size": 30191,
-      "gitBlobSha": "d0c8c395d0801e11c98b290f146b607d849e0325"
-    },
-    {
-      "path": "media/photo/photos_from_japan/jihanki_image_review_session.json",
-      "size": 386680,
-      "gitBlobSha": "dc90448712497b972d679c91e94d6903d879efb3"
-    },
-    {
       "path": "media/photo/photos_from_japan/unidentified_date/IMG_6294.jpg",
       "size": 83888,
       "gitBlobSha": "96f1a43436f4785958cac09ed08d6ab7a02d7b90"
