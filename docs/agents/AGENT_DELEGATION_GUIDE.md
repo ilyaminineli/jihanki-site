@@ -40,6 +40,212 @@ The 5 December Living Archive research/design material remains useful context, b
 
 Agents must preserve the central decision: the vending machine is the world itself. They must distinguish documentary, recollection/testimony, supported inference, uncertainty, interpretation, fiction and visitor-authored content.
 
+## 3. Roles and safe work packages
+
+### A. Repository archaeologist / technical auditor
+
+**Purpose:** Establish what exists before anyone designs a replacement.
+
+**Allowed work:** Read-only inspection of repository code, data, scripts, validators, styles, assets and deployment configuration. May produce a report in an assigned audit document.
+
+**Forbidden:** Runtime edits, archive edits, package/dependency changes, deleting files or changing storage keys.
+
+**Deliverables:**
+
+- script/dependency map;
+- existing-feature inventory;
+- state and localStorage key inventory;
+- archive-to-game integration opportunities;
+- mobile and accessibility baseline;
+- actual validation/test commands;
+- risk list with evidence and file paths.
+
+**Acceptance:** Every claim is tied to a file, function, schema or reproducible test. Unknowns are labelled unknown.
+
+### B. Game designer / vertical-slice designer
+
+**Purpose:** Evaluate and improve the implemented Cabinet Forecourt / Return Channel / Memory Weave slice; design the next smallest correction from player evidence.
+
+**Allowed work:** Design documents assigned by the lead; scene flow, interaction list, quest conditions, clue fairness, object affordances, rewards, return paths and playtest script.
+
+**Forbidden:** Runtime implementation, archive data mutation, new lore presented as fact, inventing real-world relationships.
+
+**Deliverables:**
+
+- scene beat sheet;
+- interaction and state table;
+- a no-spoiler playtest script covering Three Marks and the two source-qualified Memory Weave connections;
+- object lifecycle;
+- success/failure and recovery behaviour;
+- mobile and accessibility notes;
+- testable acceptance criteria.
+
+**Acceptance:** An uncoached player can discover the current routes, explain the fictional mechanism separately from the documentary/interpretive archive connections, and understand what the Notebook preserves. Do not design another chain until this is evaluated.
+
+### C. World / environment designer
+
+**Purpose:** Define how the Cabinet Forecourt and one connected space belong to the machine-world.
+
+**Allowed work:** Scene diagrams, hotspot placement, exits, visual hierarchy, navigation landmarks, spatial composition and scene metadata proposals.
+
+**Forbidden:** Changes to the archive schema, core game-state engine, machine transaction logic or source photographs.
+
+**Deliverables:**
+
+- scene map;
+- scene entry/exit table;
+- hotspot and interaction specification;
+- art briefs with documentary/interpretive/fictional classification;
+- mobile composition;
+- fallback layout when spatial assets are unavailable.
+
+**Acceptance:** Every space is part of the same machine-world, has an intelligible orientation model and a reliable return path.
+
+### D. Visual artist / asset researcher
+
+**Purpose:** Propose and create original visual assets for the first slice.
+
+**Allowed work:** New assets in paths assigned by the lead, asset catalogues, visual references and production briefs.
+
+**Forbidden:** Editing source media, copying Yume Nikki/LSD/Garage/Germs sprites or other copyrighted artwork, fabricating documentary photographs, committing over existing assets.
+
+**Deliverables:**
+
+- asset inventory;
+- original scene/object/UI assets;
+- source and licence notes;
+- responsive variants where needed;
+- descriptive alt text;
+- asset dimensions and optimization notes.
+
+**Acceptance:** Assets have clear usage rights, fit the JIHANKI visual language, work on mobile and are distinguishable from documentary source material.
+
+### E. Sound designer / audio researcher
+
+**Purpose:** Design one quiet, optional soundscape and a meaningful sound cue for the slice.
+
+**Allowed work:** Read-only audit of existing audio; new soundscape definitions and original/cleared audio derivatives in assigned paths.
+
+**Forbidden:** Overwriting original recordings, using unverified voice material, autoplay behaviour, changing the core audio engine without a contract.
+
+**Deliverables:**
+
+- existing audio candidate list with IDs and provenance;
+- proposed sound layers and transitions;
+- mix/ducking plan;
+- mute and reduced-motion/accessibility notes;
+- rights and consent status;
+- test cues with deterministic triggers.
+
+**Acceptance:** Sound reinforces place and machine behaviour without becoming mandatory for comprehension; mute is respected.
+
+### F. Game systems engineer
+
+**Purpose:** Maintain and extend the existing modular game engine already mounted in the JIHANKI cabinet; preserve the current scene, archive-connection and save contracts. Isolation refers only to code responsibility, never to a separate player-facing game.
+
+**Allowed work:** Only assigned modules and tests, such as a condition evaluator, scene graph, object lifecycle or versioned state helper.
+
+**Forbidden:** Editing the main machine controller, archive data, unrelated UI, service worker or other agent-owned files unless explicitly assigned.
+
+**Deliverables:**
+
+- documented public API;
+- code and unit tests;
+- deterministic state transitions;
+- schema and validation errors;
+- migration and reset behaviour;
+- integration notes.
+
+**Acceptance:** Pure or testable logic, stable IDs, no arbitrary eval or executable content strings, and no regressions to existing transaction or archive state.
+
+### G. Interface / renderer engineer
+
+**Purpose:** Implement the approved visual interaction surface for the vertical slice inside the existing JIHANKI cabinet, principally within the CRT/screen content area. Do not create a separate game page or shell.
+
+**Allowed work:** Assigned renderer components, game-specific styles and view templates.
+
+**Forbidden:** Changing game rules, archive schema, storage contracts or existing cabinet layout outside the agreed scope.
+
+**Deliverables:**
+
+- responsive scene/view;
+- inspect/focus model;
+- keyboard and touch behaviour;
+- reduced-motion and accessible states;
+- responsive asset loading;
+- screenshots and manual/browser test results.
+
+**Acceptance:** Usable at phone and desktop sizes; clear focus, close, back, mute and return controls; no hover-only interaction.
+
+### H. QA / test engineer
+
+**Purpose:** Independently test the three-scene integrated slice, the two archive connections, machine/archive regressions and owner acceptance gates.
+
+**Allowed work:** Test plans, fixtures, isolated test files and test scripts assigned by the lead.
+
+**Forbidden:** Changing runtime code to make tests pass without coordinating with the owner of that module; changing archive content to fit a test.
+
+**Deliverables:**
+
+- test matrix;
+- automated test cases;
+- manual playtest script;
+- reproducible bug reports;
+- validation output;
+- accessibility and viewport findings.
+
+**Acceptance:** Tests include archive endpoint prerequisites, connection persistence/idempotency/provenance, save migration, return paths, local-storage recovery, keyboard/touch, reduced motion, mute and regression of existing archive functions; manual player and device acceptance are reported separately.
+
+### I. Research / editorial collaborator
+
+**Purpose:** Verify real-world context and maintain the distinction between evidence and interpretation.
+
+**Allowed work:** Research notes, source annotations, language review and content proposals.
+
+**Forbidden:** Uncited factual changes, assigning fictional dialogue to real people, rewriting source records without owner review.
+
+**Deliverables:**
+
+- cited source list with access dates;
+- confidence/uncertainty labels;
+- Japanese-language review notes when qualified;
+- consent and rights flags;
+- proposed documentary/interpretive/fictional classification.
+
+**Acceptance:** Claims are verifiable, uncertainties remain visible, and no cultural generalization is presented as fact without evidence.
+
+## 4. Parallelization plan
+
+### Safe to parallelize immediately
+
+- Repository audit (read-only).
+- Game design beat sheet (document-only).
+- Existing media/audio inventory (read-only).
+- Reference and rights research (research-only).
+- Test and accessibility baseline (read-only).
+
+### Parallelize after architecture contracts are approved
+
+- Condition evaluator and schema/tests.
+- Scene renderer and game-specific styles.
+- Original asset production.
+- Soundscape definitions and new audio assets.
+- Isolated archive integration adapter.
+
+### Keep under lead-agent ownership
+
+- branch and PR management;
+- final architecture and API contracts;
+- script loading order and application entry point;
+- core machine controller integration;
+- localStorage migration and save manager integration;
+- archive schema and stable IDs;
+- final CSS integration across existing cabinet;
+- preservation of one player-facing host application and the persistent cabinet shell;
+- final regression and release decision.
+
+No two agents should edit the same file at the same time. If a shared file must change, the lead assigns one owner and asks all others to provide patches or recommendations instead.
+
 ## 5. Branch, commit and handoff rules
 
 **Locked shared write branch: game-design.** This is a fixed owner instruction for every agent and every workflow stage.
