@@ -657,8 +657,9 @@
   }
   function openMap(mode, snapshot) {
     if (!snapshot) mapReturnContext = null;
-    openSystemPanel("記憶の地図", window.JIHANKI_MAP.render(mode || "memory"));
-    window.JIHANKI_BOOT_STATUS?.signal("map", { mode: mode || "memory" });
+    const selectedMode = mode || "geography";
+    openSystemPanel("記憶の地図", window.JIHANKI_MAP.render(selectedMode));
+    window.JIHANKI_BOOT_STATUS?.signal("map", { mode: selectedMode });
     window.JIHANKI_MAP.bind(artifactContent);
     if (snapshot) window.JIHANKI_MAP.restore(artifactContent, snapshot);
   }
