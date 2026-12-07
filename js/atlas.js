@@ -428,6 +428,39 @@
     );
   }
 
+  function renderTrajectoryIndex(trail) {
+    const stops = (trail.stops || [])
+      .map(
+        (name, index) =>
+          '<li><span>' +
+          String(index + 1).padStart(2, "0") +
+          '</span><button type="button" data-atlas-place="' +
+          esc(name) +
+          '">' +
+          esc(name) +
+          "</button></li>",
+      )
+      .join("");
+    const recordCount = (trail.photoIds || []).length;
+    return (
+      '<article class="atlas-trajectory-index-item"><div class="atlas-trajectory-index-copy"><span class="atlas-eyebrow">' +
+      esc(trail.mode || trail.kind || "DOCUMENTED SEQUENCE") +
+      '</span><h3>' +
+      esc(trail.title || trail.id) +
+      "</h3><p>" +
+      esc(trail.description || "") +
+      '</p><small>' +
+      (trail.stops || []).length +
+      " ordered stops / " +
+      recordCount +
+      " linked media references</small></div><ol class="atlas-trajectory-index-stops">' +
+      stops +
+      '</ol><button type="button" class="atlas-trajectory-open" data-atlas-trail="' +
+      esc(trail.id) +
+      '">FOLLOW THIS SEQUENCE</button></article>'
+    );
+  }
+
   function renderTrajectories(state) {
     const trails = window.JIHANKI_RELATIONSHIPS?.trails?.() || [];
     if (!trails.length)
@@ -437,7 +470,9 @@
       : null;
     const content = selected
       ? renderTrajectory(selected)
-      : trails.map(renderTrajectory).join("");
+      : '<div class="atlas-trajectory-index">' +
+        trails.map(renderTrajectoryIndex).join("") +
+        "</div>";
     return (
       '<section class="atlas-trajectories"><p class="atlas-explainer">Trajectories are authored journeys or visit sequences. Stops remain in their recorded order; no route geometry, transfer or exact travel path is inferred.</p>' +
       (selected
