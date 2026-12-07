@@ -5,7 +5,10 @@
 **Locked branch:** game-design only  
 **Latest runtime verification snapshot:** `d020a9c9cac17c8988cae0c8c657ca61b7bce05a`.  
 **Exact-head Archive/Browser:** [run 47553781271](https://github.com/ilyaminineli/jihanki-site/actions/runs/47553781271) — all jobs passed; 150/150 Node tests, production classic-engine validation, generated indexes, offline shell, interface, media and desktop/mobile Chromium.  
-**Canonical application:** `index.html`
+**Canonical application:** `index.html`  
+**Strategic milestone authority:** [M11–M17 Development Milestones](../project/DEVELOPMENT_MILESTONES.md) — archive-first living-world sequence, with the 7 December [architecture](../superpowers/specs/2026-12-07-jihanki-archive-to-immersive-sim-architecture.md) and [execution plan](../superpowers/plans/2026-12-07-jihanki-archive-authoring-and-modularisation-plan.md).  
+**Current data-reconciliation review:** [EXIF/geolocation export review](../PHOTO_GEOLOCATION_EXPORT_REVIEW_2026-12-07.md). This is editorial evidence review, not a new player-facing feature or canonical location store.
+
 
 This is the only implementation/feature registry. Stable IDs JH-FTR-001–022 are retained. The status field distinguishes source implementation from browser evidence, manual acceptance and owner decisions.
 
