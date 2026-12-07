@@ -376,6 +376,32 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
     ) {
       report("Modular document, search or event index has an invalid schema.");
     }
+    if (manifest.schemaVersion === 2 && Array.isArray(manifest.documents)) {
+      context.window.JIHANKI_DOCUMENTS = {
+        ids: () => manifest.documents.map((entry) => entry.id),
+        entries: () =>
+          manifest.documents.filter((entry) => entry.visibility !== "internal"),
+      };
+      const evidenceAudit =
+        context.window.JIHANKI_RELATIONSHIPS?.validateEvidenceReferences?.();
+      for (const [field, label] of [
+        ["unresolvedEventRecords", "Canonical event archive record is missing"],
+        ["unresolvedEventSources", "Event source archive record is missing"],
+        ["unresolvedEventExclusions", "Excluded event archive record is missing"],
+        ["unresolvedEventPlaces", "Event place reference is unresolved"],
+        ["unresolvedEventDocuments", "Event source document is unresolved"],
+        ["unresolvedEventDailyChapters", "Event daily chapter is unresolved"],
+        ["unresolvedRouteSources", "Route source archive record is missing"],
+        ["unresolvedRouteDocuments", "Route source document is unresolved"],
+        ["unresolvedRoutePlaces", "Route place reference is unresolved"],
+        ["unresolvedPlaceEvidenceDocuments", "Place evidence document is unresolved"],
+        ["unresolvedPlaceEvidenceRecords", "Place evidence archive record is missing"],
+      ]) {
+        (evidenceAudit?.[field] || []).forEach((reference) =>
+          report(label + ": " + JSON.stringify(reference)),
+        );
+      }
+    }
     const editorialFields = new Set([
       "sourceDocuments",
       "sourceProvenance",
