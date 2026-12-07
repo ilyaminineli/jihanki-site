@@ -48,7 +48,7 @@ A catalogue record opens a long-form document through its stable `documentId`. D
 
 The eight physical selectors and their aliases are defined in `js/categories.js`. Supported stock states are `new`, `available`, `low-stock`, `sold-out`, `restocking`, `archived` and `withdrawn`. Purchases and collections remain browser-local because the site has no backend.
 
-Japan travel photographs use calendar folders under `media/photo/photos_from_japan/`: `July/<day>/` and `August/<day>/`. Filenames retain their capture-date naming (`d.M.yy.HH.mm` with an optional collision suffix); folders describe the calendar date and do not replace the filename. Do not infer an exact capture day from a broad year-only catalogue date.
+Japan travel photographs use calendar folders under `media/photo/photos_from_japan/`: `July/<day>/` and `August/<day>/`. Filenames retain their capture-date naming (`d.M.yy.HH.mm` with an optional collision suffix); folders describe the calendar date and do not replace the filename. Do not infer an exact capture day from a broad year-only catalogue date. Photos with no trustworthy day-level date (including legacy `addition_*` files and camera-named imports) are held in `unidentified_date/` until identified; do not assign a guessed day just to empty the holding folder.
 
 `data/media-manifest.json` records every file under `media/` with its byte size and Git blob SHA. After changing media files, regenerate it with `node scripts/build-media-manifest.mjs`; use `node scripts/build-media-manifest.mjs --check` to verify it.
 
