@@ -12,6 +12,15 @@ const manifestUrl = new URL("../data/media-manifest.json", import.meta.url);
 
 test("the Satyam 1 trace uses existing, source-backed archive records and media", async () => {
   const harness = createBrowserHarness();
+  await harness.load("data/archive/collections/videos.js");
+  await harness.load("data/archive/collections/photos.js");
+  await harness.load("data/archive/collections/utau.js");
+  await harness.load("data/archive/collections/music.js");
+  await harness.load("data/archive/collections/sound.js");
+  await harness.load("data/archive/collections/field-recordings.js");
+  await harness.load("data/archive/collections/notes.js");
+  await harness.load("data/archive/collections/texts.js");
+  await harness.load("data/archive/collections/performances.js");
   await harness.load("data/archive.js");
   await harness.load("data/relationships/record-links.js");
   await harness.load("data/relationships/place-links.js");
@@ -135,6 +144,15 @@ test("the optional Satyam 1 trace completes only after all three stable records 
   };
   const harness = createBrowserHarness({ window });
 
+  await harness.load("data/archive/collections/videos.js");
+  await harness.load("data/archive/collections/photos.js");
+  await harness.load("data/archive/collections/utau.js");
+  await harness.load("data/archive/collections/music.js");
+  await harness.load("data/archive/collections/sound.js");
+  await harness.load("data/archive/collections/field-recordings.js");
+  await harness.load("data/archive/collections/notes.js");
+  await harness.load("data/archive/collections/texts.js");
+  await harness.load("data/archive/collections/performances.js");
   await harness.load("data/archive.js");
   await harness.load("data/relationships/record-links.js");
   await harness.load("data/relationships/place-links.js");
@@ -171,6 +189,15 @@ test("the optional Satyam 1 trace completes only after all three stable records 
 
 test("the Satyam 1 trace keeps its authored relationship edges", async () => {
   const harness = createBrowserHarness();
+  await harness.load("data/archive/collections/videos.js");
+  await harness.load("data/archive/collections/photos.js");
+  await harness.load("data/archive/collections/utau.js");
+  await harness.load("data/archive/collections/music.js");
+  await harness.load("data/archive/collections/sound.js");
+  await harness.load("data/archive/collections/field-recordings.js");
+  await harness.load("data/archive/collections/notes.js");
+  await harness.load("data/archive/collections/texts.js");
+  await harness.load("data/archive/collections/performances.js");
   await harness.load("data/archive.js");
   await harness.load("data/relationships/record-links.js");
   await harness.load("data/relationships/place-links.js");
