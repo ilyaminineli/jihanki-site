@@ -119,8 +119,10 @@
   }
 
   function catalogue() {
-    return Array.isArray(window.JIHANKI_ARCHIVE)
-      ? window.JIHANKI_ARCHIVE.filter(
+    const records =
+      window.JIHANKI_ARCHIVE_CATALOGUE?.all?.() || window.JIHANKI_ARCHIVE;
+    return Array.isArray(records)
+      ? records.filter(
           (item) => item && typeof item.id === "string" && item.id,
         )
       : [];

@@ -10,9 +10,13 @@
   const creditDisplay = document.getElementById("credit-display");
   const announcer = document.getElementById("machine-announcer");
   const esc = (value) => window.JIHANKI_MARKDOWN.escape(value);
-  const allItems = () => window.JIHANKI_ARCHIVE || [];
+  const catalogue = () => window.JIHANKI_ARCHIVE_CATALOGUE;
+  const allItems = () =>
+    catalogue()?.all?.() || window.JIHANKI_ARCHIVE || [];
   const byId = (id) => {
-    const live = allItems().find((item) => String(item.id) === String(id));
+    const live =
+      catalogue()?.get?.(id) ||
+      allItems().find((item) => String(item.id) === String(id));
     if (live) return live;
     const collected = window.JIHANKI_COLLECTION?.all().find(
       (record) => String(record.id) === String(id),

@@ -36,7 +36,7 @@
         .toLowerCase()
         .split(/\s+/)
         .filter(Boolean),
-      all = window.JIHANKI_ARCHIVE || [];
+      all = window.JIHANKI_ARCHIVE_CATALOGUE?.all?.() || window.JIHANKI_ARCHIVE || [];
     if (!words.length) return all.slice(0, 24);
     return all
       .map((item) => {
@@ -65,7 +65,7 @@
       .slice(0, 12);
   }
   function graph(id) {
-    const root = (window.JIHANKI_ARCHIVE || []).find((item) => item.id === id);
+    const root = window.JIHANKI_ARCHIVE_CATALOGUE?.get?.(id) || (window.JIHANKI_ARCHIVE || []).find((item) => item.id === id);
     return root ? { root, links: links(root) } : null;
   }
   function renderGraph(id) {

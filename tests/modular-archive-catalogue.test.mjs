@@ -23,6 +23,7 @@ for (const group of groupKeys) {
   vm.runInContext(await readFile(resolve(root, file), "utf8"), context, { filename: file });
 }
 vm.runInContext(await readFile(resolve(root, "data/archive.js"), "utf8"), context, { filename: "data/archive.js" });
+vm.runInContext(await readFile(resolve(root, "js/archive-catalogue.js"), "utf8"), context, { filename: "js/archive-catalogue.js" });
 
 test("all nine canonical groups preserve exact order and counts", () => {
   assert.deepEqual(Object.keys(context.window.ARCHIVE), groupKeys);
@@ -51,4 +52,31 @@ test("migration ledger maps every stable ID to its canonical module", async () =
     assert.equal(row.eventAssociation, null);
     assert.equal(row.zoneAssociation, null);
   }
+});
+
+
+test("read-only catalogue API preserves group order and resolves canonical records", () => {
+  const catalogue = context.window.JIHANKI_ARCHIVE_CATALOGUE;
+  assert.ok(Object.isFrozen(catalogue));
+  assert.deepEqual(Array.from(catalogue.groups), groupKeys);
+  assert.equal(catalogue.count(), 383);
+  assert.equal(catalogue.all().length, 383);
+  assert.equal(catalogue.get("photo-01"), context.window.ARCHIVE.photos[0]);
+  assert.equal(catalogue.get("missing-record-id"), null);
+  assert.equal(catalogue.group("photos").length, 282);
+  assert.deepEqual(catalogue.group("unknown-group"), []);
+});
+
+test("catalogue collection methods return independent arrays without changing canonical data", () => {
+  const catalogue = context.window.JIHANKI_ARCHIVE_CATALOGUE;
+  const all = catalogue.all();
+  const photos = catalogue.group("photos");
+  all.pop();
+  photos.pop();
+  assert.equal(catalogue.all().length, 383);
+  assert.equal(catalogue.group("photos").length, 282);
+  assert.equal(
+    catalogue.byCategory("PHOTO").length,
+    context.window.JIHANKI_ARCHIVE.filter((record) => String(record.category || "").toUpperCase() === "PHOTO").length,
+  );
 });

@@ -73,7 +73,9 @@
     );
 
   function tracks() {
-    return (window.JIHANKI_ARCHIVE || []).filter(
+    const records =
+      window.JIHANKI_ARCHIVE_CATALOGUE?.all?.() || window.JIHANKI_ARCHIVE || [];
+    return records.filter(
       (item) =>
         item &&
         item.type === "audio" &&

@@ -12,10 +12,10 @@
   }
 
   function allRecords() {
-    return window.JIHANKI_ARCHIVE || [];
+    return window.JIHANKI_ARCHIVE_CATALOGUE?.all?.() || window.JIHANKI_ARCHIVE || [];
   }
   function byId(id) {
-    return allRecords().find((record) => record.id === id) || null;
+    return window.JIHANKI_ARCHIVE_CATALOGUE?.get?.(id) || allRecords().find((record) => record.id === id) || null;
   }
   function metadataIds(item) {
     return Array.isArray(item?.metadata?.related) ? item.metadata.related : [];
