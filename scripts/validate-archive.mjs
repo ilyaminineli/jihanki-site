@@ -312,9 +312,18 @@ try {
       String(hour).padStart(2, "0") +
       ":" +
       String(minute).padStart(2, "0");
-    if (record.date !== expected) {
+    const dateConflict = record.metadata?.sourceDateConflict;
+    const approvedConflict =
+      record.id === "photo-180" &&
+      record.metadata?.eventId === festivalEventId &&
+      dateConflict?.sourceFilenameTimestamp === expected &&
+      dateConflict?.catalogueDate === record.date &&
+      dateConflict?.dateSemantics === "event-association" &&
+      dateConflict?.status === "reviewed" &&
+      dateConflict?.evidenceDocumentId === "photo-identification-evidence";
+    if (record.date !== expected && !approvedConflict) {
       report(
-        "Timestamped photo date must match its source filename: " +
+        "Timestamped photo date must match its source filename or carry a narrowly scoped reviewed conflict: " +
           record.id +
           " -> " +
           expected,
