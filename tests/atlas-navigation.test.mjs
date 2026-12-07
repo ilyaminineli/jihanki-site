@@ -246,7 +246,7 @@ test("Constellations separates record links from place membership and preserves 
   assert.match(html, /RELATED RECORD/);
   assert.match(html, /Relationship type not specified/i);
   assert.match(html, /RECORD CONNECTIONS/);
-  assert.match(html, /PLACE MEMBERSHIP / SEPARATE INDEX/);
+  assert.match(html, /PLACE MEMBERSHIP \/ SEPARATE INDEX/);
   assert.match(html, /data-atlas-place="Uno-Misaki Tunnel"/);
   assert.doesNotMatch(html, /<svg|<line|map-connections/);
   assert.doesNotMatch(html, /Lake Shōji/);
