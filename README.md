@@ -24,7 +24,8 @@ Saved works, shelves, receipts and visitor history stay in the browser. Sound La
 | `robots.txt` / `sitemap.xml`                                                 | Crawler access and canonical public-page discovery                                                                                 |
 | `game.html`                                                                  | Compatibility redirect to `index.html`; not a playable game destination                                                            |
 | `assets/`                                                                    | Cabinet artwork, placeholder and geographic reference artwork                                                                      |
-| `data/archive.js`                                                            | Stable visitor-facing catalogue records and media references                                                                       |
+| `data/archive/collections/*.js`                                              | Canonical catalogue records split by the original nine source groups; stable IDs and media references                              |
+| `data/archive.js`                                                            | Compatibility entrypoint exposing the original `window.ARCHIVE` and `window.JIHANKI_ARCHIVE` APIs                                   |
 | `data/documents/index.json`                                                  | Canonical manifest mapping stable document IDs to individual bodies and editorial sidecars                                         |
 | `data/documents/` and `data/events/`                                         | Function-organised documents and date-organised event accounts                                                                     |
 | `data/documents/search-index.json` / `data/events/index.json`                | Generated visitor search terms and event/date projection                                                                           |
@@ -48,7 +49,7 @@ Saved works, shelves, receipts and visitor history stay in the browser. Sound La
 
 ## Structured archive content
 
-`data/archive.js` defines catalogue records and their stable IDs. Long-form visitor content lives in one JSON body per document under `data/documents/` or `data/events/`, located by `data/documents/index.json`. The visitor reader loads a body only when its record is opened; public search uses the compact `data/documents/search-index.json`. Source provenance, claims and citations are retained in editorial sidecars under `data/editorial/documents/` and excluded from visitor rendering and search.
+`data/archive/collections/*.js` contains the canonical catalogue records, separated into the original nine source groups. `index.html` loads those modules before `data/archive.js`, which reconstructs the original stable global APIs for existing consumers. Edit the owning collection module, not the adapter. Long-form visitor content lives in one JSON body per document under `data/documents/` or `data/events/`, located by `data/documents/index.json`. The visitor reader loads a body only when its record is opened; public search uses the compact `data/documents/search-index.json`. Source provenance, claims and citations are retained in editorial sidecars under `data/editorial/documents/` and excluded from visitor rendering and search.
 
 **Status:** Experimental and actively maintained.
 
