@@ -99,6 +99,13 @@ function loadArchiveContext() {
           to: "Lake Shōji",
           kind: "near",
           label: "ROAD AROUND LAKE SHŌJI",
+          evidence: [
+            {
+              documentIds: ["daily-2026-08-15"],
+              supports: ["place-context"],
+              limitations: ["The relation does not establish a route."],
+            },
+          ],
         },
       ],
       trails: [
@@ -109,7 +116,26 @@ function loadArchiveContext() {
           description: "A source-authored visit sequence.",
           stops: ["Uno-Misaki Tunnel"],
           photoIds: ["portal"],
-          evidence: [],
+          evidence: [
+            {
+              id: "daily-source",
+              title: "Daily source chapter",
+              strength: "direct",
+              recordIds: ["portal"],
+              documentIds: ["daily-2026-08-15"],
+              placeIds: ["Uno-Misaki Tunnel"],
+              supports: ["ordered-visit"],
+              provenance: "The daily chapter records the named visit.",
+              limitations: ["No camera position is recorded."],
+            },
+          ],
+          uncertainty: {
+            datePrecision: "day",
+            sequence: "source-derived",
+            stopPrecision: "named-site",
+            geometry: "not-reconstructed",
+            gaps: ["Camera position remains unknown."],
+          },
         },
       ],
     },
@@ -129,6 +155,20 @@ function loadArchiveContext() {
       },
       description(place) {
         return this.places().find((entry) => entry.name === place)?.description || "";
+      },
+    },
+    JIHANKI_DOCUMENTS: {
+      ids() {
+        return ["event-2026-08-15-nagahama-furusato-festival", "daily-2026-08-15"];
+      },
+      entries() {
+        return [
+          { id: "event-2026-08-15-nagahama-furusato-festival", documentType: "event-memory" },
+          { id: "daily-2026-08-15", documentType: "travel-diary" },
+        ];
+      },
+      get() {
+        return null;
       },
     },
     JIHANKI_MAP: {
@@ -161,9 +201,13 @@ function loadArchiveContext() {
   window.JIHANKI_EVENT_DATA = { events: [
     {
       id: "festival-2026-08-15",
-      dayIds: ["daily-2026-08-15"],
+      dailyChapterIds: ["daily-2026-08-15"],
       placeIds: ["Uno-Misaki Tunnel"],
       sourceIds: ["diary"],
+      documentIds: ["event-2026-08-15-nagahama-furusato-festival"],
+      sourceDocuments: [
+        { documentId: "event-2026-08-15-nagahama-furusato-festival", supports: ["event-date"] },
+      ],
       date: { value: "2026-08-15", precision: "day", basis: "owner-confirmed" },
       status: "confirmed",
     },
@@ -316,20 +360,62 @@ test("event evidence preserves date precision, provenance and typed references",
   assert.equal(event.date.basis, "owner-confirmed");
   assert.deepEqual(Array.from(event.sourceIds), ["diary"]);
   assert.deepEqual(Array.from(event.placeIds), ["Uno-Misaki Tunnel"]);
+  assert.deepEqual(Array.from(event.dailyChapterIds), ["daily-2026-08-15"]);
   assert.deepEqual(Array.from(event.documentIds), ["event-2026-08-15-nagahama-furusato-festival"]);
+  assert.equal(event.sourceDocuments[0].documentId, "event-2026-08-15-nagahama-furusato-festival");
   const validation = window.JIHANKI_RELATIONSHIPS.validateEvidenceReferences();
   assert.equal(validation.unresolvedEventSources.length, 0);
   assert.equal(validation.unresolvedEventPlaces.length, 0);
   assert.equal(validation.unresolvedEventDocuments.length, 0);
+  assert.equal(validation.unresolvedEventDailyChapters.length, 0);
   assert.equal(validation.unresolvedRouteSources.length, 0);
+  assert.equal(validation.unresolvedRouteDocuments.length, 0);
+  assert.equal(validation.unresolvedRoutePlaces.length, 0);
+  assert.equal(validation.unresolvedPlaceEvidenceDocuments.length, 0);
 });
 
 test("place and route evidence projections preserve authored content without guessing", () => {
   const { window } = loadArchiveContext();
   const [placeEdge] = window.JIHANKI_RELATIONSHIPS.placeEvidence();
   assert.equal(placeEdge.kind, "near");
-  assert.deepEqual(Array.from(placeEdge.evidence), []);
+  assert.equal(placeEdge.evidence[0].documentIds[0], "daily-2026-08-15");
+  assert.deepEqual(Array.from(placeEdge.evidence[0].limitations), ["The relation does not establish a route."]);
   const [trail] = window.JIHANKI_RELATIONSHIPS.trails();
   assert.deepEqual(Array.from(trail.stops), ["Uno-Misaki Tunnel"]);
-  assert.deepEqual(Array.from(trail.evidence), []);
+  assert.equal(trail.evidence[0].recordIds[0], "portal");
+  assert.equal(trail.uncertainty.geometry, "not-reconstructed");
+});
+
+test("M12 trajectory details render typed provenance and explicit uncertainty", () => {
+  const { atlas } = loadArchiveContext();
+  const html = atlas.render("trajectories", { trailId: "tunnel-visit" });
+
+  assert.match(html, /EVIDENCE AND PROVENANCE/);
+  assert.match(html, /Daily source chapter/);
+  assert.match(html, /daily-2026-08-15/);
+  assert.match(html, /data-atlas-open-record="portal"/);
+  assert.match(html, /PLACE REFERENCES/);
+  assert.match(html, /SOURCE LIMITS/);
+  assert.match(html, /UNCERTAINTY \/ UNRESOLVED DETAILS/);
+  assert.match(html, /not reconstructed/i);
+  assert.match(html, /Camera position remains unknown/);
+  assert.doesNotMatch(html, /<svg|<line|map-connections/);
+});
+
+test("M11–M12 relationship projections deep-copy nested provenance arrays", () => {
+  const { window } = loadArchiveContext();
+  const sourceTrail = window.JIHANKI_RELATIONSHIP_DATA.trails[0];
+  const trail = window.JIHANKI_RELATIONSHIPS.trails()[0];
+  trail.evidence[0].recordIds.push("mutated");
+  trail.evidence[0].limitations.push("mutated");
+  trail.uncertainty.gaps.push("mutated");
+
+  assert.deepEqual(Array.from(sourceTrail.evidence[0].recordIds), ["portal"]);
+  assert.deepEqual(Array.from(sourceTrail.evidence[0].limitations), ["No camera position is recorded."]);
+  assert.deepEqual(Array.from(sourceTrail.uncertainty.gaps), ["Camera position remains unknown."]);
+
+  const edgeSource = window.JIHANKI_RELATIONSHIP_DATA.placeLinks[0];
+  const edge = window.JIHANKI_RELATIONSHIPS.placeEvidence()[0];
+  edge.evidence[0].documentIds.push("mutated");
+  assert.deepEqual(Array.from(edgeSource.evidence[0].documentIds), ["daily-2026-08-15"]);
 });
