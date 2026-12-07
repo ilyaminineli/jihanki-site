@@ -19,31 +19,68 @@
       "id": "satyam1-museum-place-name",
       "statement": "The Tokyo Photographic Art Museum catalogue uses the Satyam 1 place-name for a 1995 photograph from Kamikuishiki-mura.",
       "status": "externally-listed",
-      "citationIds": ["tokyo-photographic-art-museum"]
+      "citationIds": [
+        "tokyo-photographic-art-museum"
+      ]
     },
     {
       "id": "former-aum-facility-complex",
       "statement": "The former Kamikuishiki compound was a multi-facility complex at Fujigamine; the PSIA location archive describes roughly 45,100 square metres and several groups of facilities called Satyans.",
       "status": "externally-listed",
-      "citationIds": ["psia-location"]
+      "citationIds": [
+        "psia-location"
+      ]
     },
     {
       "id": "satyam-no7-psia-description",
       "statement": "The Ministry of Justice / PSIA archive identifies Satyam No. 7 (第7サティアン) as the chemical plant intended for sarin production and describes it as nearly completed.",
       "status": "externally-listed",
-      "citationIds": ["psia-incident"]
+      "citationIds": [
+        "psia-incident"
+      ]
     },
     {
       "id": "satyam-no7-completion-disagreement",
       "statement": "The cited academic history describes the chemical plant as never completed. This differs from the PSIA archive's near-completed description; the archive preserves the disagreement rather than resolving it.",
       "status": "uncertain",
-      "citationIds": ["academic-history"]
+      "citationIds": [
+        "academic-history"
+      ]
     },
     {
       "id": "memorial-inscription-boundary",
       "statement": "The cited academic history notes that the memorial stone's inscription says only “cenotaph” (慰霊碑) and does not explain its purpose; the archive does not attribute a specific victim dedication to it.",
       "status": "externally-listed",
-      "citationIds": ["academic-history"]
+      "citationIds": [
+        "academic-history"
+      ]
+    },
+    {
+      "id": "owner-recalled-aokigahara-cave-area",
+      "statement": "The project owner recalls the cave visit with Koba-san as being somewhere around the Aokigahara area; a more precise identification may be supplied later.",
+      "status": "owner-recollection",
+      "citationIds": [
+        "owner-recollection-2026-12-07"
+      ]
+    },
+    {
+      "id": "koba-san-tainai-cave-context",
+      "statement": "A message from Koba-san, supplied by the project owner on 7 December 2026, describes a Tainai shrine/cave near Mount Fuji, its lava tree-mold formation and its womb/rebirth symbolism. This provides contextual evidence for a possible Tainai identification but does not prove the exact cave depicted in photo-125.",
+      "status": "uncertain",
+      "citationIds": [
+        "koba-san-message-2026-12-07",
+        "kawaguchiko-field-center",
+        "japan-tourism-agency-funatsu"
+      ]
+    },
+    {
+      "id": "koba-san-former-aum-site-context",
+      "statement": "Koba-san's message, supplied by the project owner on 7 December 2026, also describes visiting the site of a former Aum Shinrikyo facility that had become a park. The existing diary identifies the photographed former Kamikuishiki site as Satyam 1, but the message alone does not establish that both references concern the same former facility site.",
+      "status": "uncertain",
+      "citationIds": [
+        "koba-san-message-2026-12-07",
+        "psia-location"
+      ]
     }
   ],
   "citations": [
@@ -53,7 +90,9 @@
       "title": "Japan Public Security Intelligence Agency — Aum archive: location of facilities",
       "url": "https://www.moj.go.jp/psia/aumarchive/location/",
       "context": "Source for the former Fujigamine facility complex, its approximate area and the grouping of facilities called Satyans.",
-      "supports": ["former-aum-facility-complex"]
+      "supports": [
+        "former-aum-facility-complex"
+      ]
     },
     {
       "id": "psia-incident",
@@ -61,7 +100,9 @@
       "title": "Japan Public Security Intelligence Agency — Aum archive: incident summaries",
       "url": "https://www.moj.go.jp/psia/aumarchive/incident/",
       "context": "The source describes Satyam No. 7 as the chemical plant intended for sarin production and as nearly completed.",
-      "supports": ["satyam-no7-psia-description"]
+      "supports": [
+        "satyam-no7-psia-description"
+      ]
     },
     {
       "id": "tokyo-photographic-art-museum",
@@ -69,7 +110,9 @@
       "title": "Tokyo Photographic Art Museum — Aum Shinrikyo Satyam 1, Kamikuishiki-mura",
       "url": "https://museumcollection.tokyo/en/works/106135/",
       "context": "A 1995 photograph catalogued with the title “Aum Shinrikyo Satyam 1, Kamikuishiki-mura (now Fujikawaguchiko-machi), Yamanashi Prefecture”; it supports the place-name, not identification of Satyam 1 as the sarin plant.",
-      "supports": ["satyam1-museum-place-name"]
+      "supports": [
+        "satyam1-museum-place-name"
+      ]
     },
     {
       "id": "academic-history",
@@ -80,6 +123,45 @@
       "supports": [
         "satyam-no7-completion-disagreement",
         "memorial-inscription-boundary"
+      ]
+    },
+    {
+      "id": "owner-recollection-2026-12-07",
+      "type": "owner-recollection",
+      "title": "Project owner clarification — 7 December 2026",
+      "context": "Owner states the cave visit with Koba-san was somewhere around Aokigahara; exact location will be supplied later.",
+      "supports": [
+        "owner-recalled-aokigahara-cave-area"
+      ]
+    },
+    {
+      "id": "koba-san-message-2026-12-07",
+      "type": "owner-relayed-message",
+      "title": "Koba-san messages supplied by project owner — 7 December 2026",
+      "context": "Owner-relayed message describes a Tainai shrine/cave, lava tree-mold formation and womb/rebirth symbolism, plus a former Aum Shinrikyo facility site that had become a park. The exact places are not named in the supplied message.",
+      "supports": [
+        "koba-san-tainai-cave-context",
+        "koba-san-former-aum-site-context"
+      ]
+    },
+    {
+      "id": "kawaguchiko-field-center",
+      "type": "institutional-source",
+      "title": "Kawaguchiko Field Center — Funatsu Tainai",
+      "url": "https://www.fkchannel.jp/facility-02",
+      "context": "Official facility description identifies the cave entrance inside the Funatsu Tainai Shrine and explains the complex lava tree molds and womb-like interior.",
+      "supports": [
+        "koba-san-tainai-cave-context"
+      ]
+    },
+    {
+      "id": "japan-tourism-agency-funatsu",
+      "type": "institutional-source",
+      "title": "Japan Tourism Agency — The Funatsu Tainai",
+      "url": "https://www.mlit.go.jp/tagengo-db/en/R2-00114.html",
+      "context": "Official tourism interpretation describes Funatsu Tainai as a group of lava tree molds, their religious history and the shrine built over the tunnel entrance.",
+      "supports": [
+        "koba-san-tainai-cave-context"
       ]
     }
   ]
