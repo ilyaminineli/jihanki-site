@@ -32,6 +32,7 @@
       id,
       kind: "related-record",
       label: "RELATED RECORD",
+      origin: "metadata",
     }));
     const seen = new Set();
     return [...manual, ...automatic]
@@ -46,7 +47,19 @@
         seen.add(link.id);
         return true;
       })
-      .map((link) => ({ ...link, item: byId(link.id) }));
+      .map((link) => {
+        const origin = link.origin === "metadata" ? "metadata" : "curated";
+        const result = { ...link, item: byId(link.id), origin };
+        if (origin === "metadata") {
+          result.direction = "unspecified";
+          result.recordIds = [item.id, link.id];
+        } else {
+          result.direction = "outgoing";
+          result.fromRecordId = item.id;
+          result.toRecordId = link.id;
+        }
+        return result;
+      });
   }
   function links(item) {
     if (!item) return [];
@@ -61,6 +74,10 @@
           item: source,
           kind: match.kind,
           label: match.label,
+          origin: "curated",
+          direction: "incoming",
+          fromRecordId: sourceId,
+          toRecordId: item.id,
         });
     });
     allRecords().forEach((candidate) => {
@@ -73,6 +90,9 @@
           item: candidate,
           kind: "related-record",
           label: "RELATED RECORD",
+          origin: "metadata",
+          direction: "unspecified",
+          recordIds: [candidate.id, item.id],
         });
       }
     });
