@@ -4,10 +4,21 @@
   "documentType": "travel-diary",
   "date": "2026-08-02",
   "status": "source-derived",
-  "languages": ["en"],
+  "languages": [
+    "en"
+  ],
   "projectId": "japan-expedition",
-  "recordIds": ["daily-2026-08-02", "eli-texture-aoki-rain", "photo-179"],
-  "tags": ["Japan", "Hanabi", "fireworks", "ritual"],
+  "recordIds": [
+    "daily-2026-08-02",
+    "eli-texture-aoki-rain",
+    "photo-179"
+  ],
+  "tags": [
+    "Japan",
+    "Hanabi",
+    "fireworks",
+    "ritual"
+  ],
   "sections": [
     {
       "id": "hanabi-festival",
