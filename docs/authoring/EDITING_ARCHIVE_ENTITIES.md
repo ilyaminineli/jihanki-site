@@ -9,7 +9,7 @@ Before editing, classify the work:
 - **Editorial proof or maintenance note:** update the document's editorial sidecar.
 - **Relationship between entities:** update the existing typed relationship source.
 - **Visitor-local behavior or game progression:** use the existing game state/runtime owner; do not add archive facts.
-- **New contextual interaction:** propose an entity affordance in the design/task brief. Do not add a live profile until the M13 schema/runtime is implemented.
+- **New contextual interaction:** propose an entity affordance in the design/task brief. Do not add a live profile until the M14 schema/runtime is implemented.
 - **Machine response, sound or maintenance behavior:** find the current owner module first; do not create a parallel owner.
 
 One change may touch several layers, but each value still has one canonical owner.
@@ -18,7 +18,7 @@ One change may touch several layers, but each value still has one canonical owne
 
 ### Catalogue record
 
-The current catalogue source is `data/archive.js`. Use the stable `id` field as the identifier. Do not use the media filename as a replacement ID, and do not copy the record into `data/game/world.json` to make it appear in a scene.
+The canonical catalogue sources are the nine modules under `data/archive/collections/` (`videos`, `photos`, `utau`, `music`, `sound`, `field-recordings`, `notes`, `texts`, `performances`). Find the owning group and edit that module. `data/archive.js` is a compatibility adapter that reconstructs the existing global API; do not edit it as a record source. Use the stable `id` field as the identifier. Do not use the media filename as a replacement ID, and do not copy the record into `data/game/world.json` to make it appear in a scene.
 
 ### Long-form document
 
@@ -67,7 +67,7 @@ Do not create a second relationship graph in game data. Game investigations may 
 
 ## 5. Proposed future affordance workflow
 
-M13 may add optional profiles that describe what a visitor can do with an existing entity. A profile would reference the stable entity ID and a finite handler. It would not contain the source record itself.
+M14 may add optional profiles that describe what a visitor can do with an existing entity. A profile would reference the stable entity ID and a finite handler. It would not contain the source record itself.
 
 Example concept only:
 
@@ -77,7 +77,7 @@ Example concept only:
 
 The profile must define a readable action, valid target, availability condition, outcome, persistence scope, truth-layer context, evidence/relationship reference and return path. Unknown handler names and broken IDs must fail validation.
 
-Until M13 is implemented, author these as design proposals and task briefs, not production JSON.
+Until M14 is implemented, author these as design proposals and task briefs, not production JSON.
 
 ## 6. Validation and review
 
