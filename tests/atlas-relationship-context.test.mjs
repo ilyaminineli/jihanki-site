@@ -222,7 +222,8 @@ test("Constellations display metadata associations without inventing direction o
   assert.ok(incoming);
   for (const card of [outgoing, incoming]) {
     assert.match(card, /ASSOCIATED RECORD/);
-    assert.match(card, /RELATIONSHIP TYPE AND DIRECTION NOT SPECIFIED/);
+    assert.match(card, /RELATIONSHIP TYPE NOT SPECIFIED BY SOURCE/);
+    assert.match(card, /DIRECTION NOT SPECIFIED/);
     assert.doesNotMatch(card, /→/);
   }
 });
