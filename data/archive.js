@@ -384,7 +384,8 @@ const ARCHIVE = {
       group: "Mt. Fuji Panoramic Ropeway / upper-terminal panorama",
       author: "taki",
       file: "media/photo/photos_from_japan/August/10/mt_fuji_panoramic_ropeway/10.8.26.13.38-8.png",
-      metadata: { related: ["photo-134", "photo-187", "photo-188"] },
+      metadata: {
+        locations: ["Mt. Fuji Panoramic Ropeway", "Tenjoyama", "Lake Kawaguchi", "Fujikawaguchiko", "Yamanashi"], related: ["photo-134", "photo-187", "photo-188"] },
     },
     {
       id: "photo-17",
@@ -1205,6 +1206,7 @@ const ARCHIVE = {
       description:
         "Bicycles sit inside a room with long windows looking over a lake. It may be an accommodation or residency interior near Lake Saiko, but neither the building nor exact location is confirmed.",
       metadata: {
+        locations: ["Lake Saiko", "Yamanashi"],
         related: ["daily-2026-07-22"],
       },
     },
@@ -1290,6 +1292,7 @@ const ARCHIVE = {
       description:
         "Mount Fuji is framed by a stone lantern, with a white lily flowering beside it. The photograph belongs to the same village outing as the temple bell and rock garden shown in a linked companion photograph. It was taken to capture the lily; the photographer is not recalled.",
       metadata: {
+        locations: ["Fuji Five Lakes", "Yamanashi"],
         related: ["photo-12"],
       },
     },
@@ -1344,6 +1347,7 @@ const ARCHIVE = {
       description:
         "Steam rises from an industrial waterfront and its tall striped stack reflects in the canal. A closely related view appears in the Taki collection; the city and facility remain unidentified.",
       metadata: {
+        locations: ["Tagonoura Port", "Fuji City", "Shizuoka"],
         related: ["photo-129"],
       },
     },
@@ -1359,6 +1363,7 @@ const ARCHIVE = {
       description:
         "A monochrome view looks across a rough shoreline and rock breakwater during the 14 August Miyukihama coastal sequence. This frame’s exact shoreline point remains unconfirmed.",
       metadata: {
+        locations: ["Miyukihama", "Odawara"],
         related: ["photo-92", "photo-133", "photo-250"],
       },
     },
@@ -1664,6 +1669,7 @@ const ARCHIVE = {
       description:
         "Several illuminated vending machines stand apart from the surrounding darkness. Similar machines appear in the photographs from our first night near SAIKONEON.",
       metadata: {
+        locations: ["Lake Saiko", "Yamanashi"],
         related: [
           "photo-01",
           "photo-02",
@@ -1773,6 +1779,7 @@ const ARCHIVE = {
       description:
         "A narrow strip of moonlight glitters across shallow water and reeds. The image is linked thematically to the other lake-at-night photographs, not to a particular lake.",
       metadata: {
+        locations: ["Lake Saiko", "Yamanashi"],
         related: ["photo-97", "photo-109"],
       },
     },
@@ -1926,6 +1933,7 @@ const ARCHIVE = {
       description:
         "A second view shows the same industrial waterfront, striped stack and steam columns reflected in the water. It is paired with the Eli image, but the site remains unidentified.",
       metadata: {
+        locations: ["Tagonoura Port", "Fuji City", "Shizuoka"],
         related: ["photo-90"],
       },
     },
@@ -1962,6 +1970,7 @@ const ARCHIVE = {
       description:
         "A single illuminated machine stands beneath an otherwise empty parking canopy. It extends the Jihanki photographs from forest roads to anonymous rest-stop spaces.",
       metadata: {
+        locations: ["Tagonoura Port", "Fuji City", "Shizuoka"],
         related: ["photo-01", "photo-02", "photo-03", "photo-113"],
       },
     },
@@ -2783,12 +2792,7 @@ const ARCHIVE = {
       description:
         "Night waterfront panorama from Fujisan Dragon Tower at Tagonoura Minato Park, Fuji City, Shizuoka.",
       metadata: {
-        locations: [
-          "Fujisan Dragon Tower",
-          "Tagonoura Minato Park",
-          "Fuji City",
-          "Shizuoka",
-        ],
+        locations: ["Fujisan Dragon Tower", "Tagonoura Minato Park", "Fuji City", "Shizuoka"],
         related: ["photo-128", "photo-130"],
       },
     },
@@ -2919,13 +2923,13 @@ const ARCHIVE = {
     {
       id: "photo-192",
       title: "Genko-an — visitor-book entry signed Eli & Takismana",
-      date: "2026-08-08",
+      date: "2026-08-11T10:40",
       type: "image",
       category: "photo",
       group: "Kyoto / Genko-an visitor-book memory",
       file: "media/photo/photos_from_japan/August/8/11.8.26.10.40.jpg",
       description:
-        "Genko-an guestbook, dated 8 August 2026. The lower entry is signed エリ＆タキスマナ (Eli & Takismana) and thanks the hosts for the visit and the building’s history.",
+        "Genko-an guestbook photographed on 11 August 2026; the guestbook date itself is not established by this capture timestamp. The lower entry is signed エリ＆タキスマナ (Eli & Takismana) and thanks the hosts for the visit and the building’s history.",
       metadata: {
         locations: ["Genko-an", "Kyoto"],
         related: [
@@ -3529,7 +3533,7 @@ const ARCHIVE = {
     {
       id: "photo-230",
       title: "Kawaguchiko Music Forest Museum — hall and instruments",
-      date: "2026-07-23",
+      date: "2026-07-30T11:35",
       type: "image",
       category: "photo",
       group: "Kawaguchiko / Music Forest Museum",
@@ -4143,7 +4147,8 @@ const ARCHIVE = {
       file: "media/photo/photos_from_japan/August/16/takismana_tongue_drum_session/16.8.26.12.10.jpg",
       description:
         "Takismana's portable recording setup, including a recorder, microphones and a steel tongue drum. Eli confirms this is the equipment she used for her existing Session with Tongue Drums audio recording; this photograph documents the session setup rather than creating a second session record.",
-      metadata: { related: ["session-tongue-drums"] },
+      metadata: {
+        locations: ["Lake Saiko", "Yamanashi"], related: ["session-tongue-drums"] },
     },
     {
       id: "photo-270",
