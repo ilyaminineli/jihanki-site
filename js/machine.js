@@ -695,7 +695,7 @@
   }
 
   function atlasReturnMarkup() {
-    return atlasReturnContext && currentView === "atlas"
+    return atlasReturnContext
       ? '<div class="atlas-record-return"><button type="button" data-return-atlas>← BACK TO ATLAS / ' +
         esc(String(atlasReturnContext.previousAtlasState.view || "territory").toUpperCase()) +
         "</button></div>"
