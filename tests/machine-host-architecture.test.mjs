@@ -676,17 +676,16 @@ test("HOME releases game-host presentation state before the machine renders HOME
   assert.match(exit, /if \(!result\?\.accepted\)[\s\S]*gameMode = previousPresentation\.gameMode/);
 });
 
-test("timeline record navigation has a local Back path that restores its prior view", async () => {
+test("Atlas Chronicle owns timeline navigation and preserves direct record opening", async () => {
   const machine = await readProjectFile("js/machine.js");
-  assert.match(machine, /function rememberTemporalReturn\(\)/);
-  assert.match(machine, /function returnToTemporal\(\)/);
-  assert.match(machine, /data-return-temporal/);
-  assert.match(machine, /temporalReturnMarkup\(\)/);
-  assert.match(machine, /saved\.markup/);
+  const atlas = await readProjectFile("js/atlas.js");
+  assert.match(atlas, /temporal\.render\(\)/);
+  assert.match(machine, /function openAtlas\(/);
+  assert.match(machine, /data-temporal-open/);
+  assert.doesNotMatch(machine, /function rememberTemporalReturn\(/);
+  assert.doesNotMatch(machine, /function returnToTemporal\(/);
+  assert.doesNotMatch(machine, /data-return-temporal/);
 });
-
-
-
 test("the machine opens the geographic Places map by default", async () => {
   const machine = await readProjectFile("js/machine.js");
   assert.match(machine, /const selectedMode = mode \|\| "geography"/);
