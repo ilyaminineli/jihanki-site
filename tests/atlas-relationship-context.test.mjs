@@ -149,6 +149,16 @@ function loadArchiveContext() {
     },
   };
 
+  window.JIHANKI_EVENT_DATA = { events: [
+    {
+      id: "festival-2026-08-15",
+      dayIds: ["daily-2026-08-15"],
+      placeIds: ["Nagahama"],
+      sourceIds: ["diary"],
+      date: { value: "2026-08-15", precision: "day", basis: "owner-confirmed" },
+      status: "confirmed",
+    },
+  ] };
   const context = vm.createContext({ window });
   vm.runInContext(relationshipsSource, context, { filename: "js/relationships.js" });
   vm.runInContext(atlasSource, context, { filename: "js/atlas.js" });
@@ -286,4 +296,31 @@ test("Atlas lens normalization preserves the focused record across perspectives"
   assert.equal(territory.focusRecordId, "portal");
   assert.equal(returned.recordId, "portal");
   assert.equal(fresh.focusRecordId, null);
+});
+
+
+test("event evidence preserves date precision, provenance and typed references", () => {
+  const { window } = loadArchiveContext();
+  const [event] = window.JIHANKI_RELATIONSHIPS.eventEvidence();
+  assert.equal(event.id, "festival-2026-08-15");
+  assert.equal(event.date.precision, "day");
+  assert.equal(event.date.basis, "owner-confirmed");
+  assert.deepEqual(Array.from(event.sourceIds), ["diary"]);
+  assert.deepEqual(Array.from(event.placeIds), ["Nagahama"]);
+  assert.deepEqual(Array.from(event.dayIds), ["daily-2026-08-15"]);
+  assert.deepEqual(window.JIHANKI_RELATIONSHIPS.validateEvidenceReferences(), {
+    unresolvedEventSources: [],
+    unresolvedEventPlaces: [],
+    unresolvedRouteSources: [],
+  });
+});
+
+test("place and route evidence projections preserve authored content without guessing", () => {
+  const { window } = loadArchiveContext();
+  const [placeEdge] = window.JIHANKI_RELATIONSHIPS.placeEvidence();
+  assert.equal(placeEdge.kind, "near");
+  assert.deepEqual(Array.from(placeEdge.evidence), []);
+  const [trail] = window.JIHANKI_RELATIONSHIPS.trails();
+  assert.deepEqual(Array.from(trail.stops), ["Uno-Misaki Tunnel"]);
+  assert.deepEqual(Array.from(trail.evidence), []);
 });
