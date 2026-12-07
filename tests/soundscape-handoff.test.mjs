@@ -254,6 +254,8 @@ test("shared machine audio module exposes soundscape APIs, profiles and existing
     "sfx",
     "eventCue",
     "eventSequence",
+    "createSoundLabLayer",
+    "releaseSoundLabLayer",
     "stop",
   ])
     assert.equal(typeof audio[method], "function");

@@ -110,6 +110,10 @@
       localStorage.setItem(MUTE_KEY, muted ? "1" : "0");
     } catch (_) {}
     loop.muted = muted;
+    soundLabMedia.forEach((media) => { media.muted = muted; });
+    if (soundLabBus) {
+      try { soundLabBus.gain.setTargetAtTime(muted ? 0 : 1, soundLabContext.currentTime, 0.02); } catch (_) {}
+    }
     if (!muted) start();
     window.JIHANKI_EVENTS?.record(
       muted ? "ambient-muted" : "ambient-unmuted",
@@ -260,6 +264,92 @@
     } catch (_) {}
   }, 60);
 
+  // Sound Lab layers share one Web Audio context and one master bus.
+  let soundLabContext = null;
+  let soundLabBus = null;
+  const soundLabGraphs = new WeakMap();
+  const soundLabMedia = new Set();
+
+  function createSoundLabLayer(media) {
+    if (!media) return null;
+    soundLabMedia.add(media);
+    media.muted = muted;
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (typeof Context !== "function") return null;
+    if (soundLabGraphs.has(media)) return soundLabGraphs.get(media);
+    try {
+      if (!soundLabContext) {
+        soundLabContext = new Context();
+        soundLabBus = soundLabContext.createGain();
+        soundLabBus.gain.value = muted ? 0 : 1;
+        soundLabBus.connect(soundLabContext.destination);
+      }
+      const context = soundLabContext;
+      const source = context.createMediaElementSource(media);
+      const dry = context.createGain();
+      const delay = context.createDelay(1.5);
+      const feedback = context.createGain();
+      const wet = context.createGain();
+      const gain = context.createGain();
+      const panner = typeof context.createStereoPanner === "function"
+        ? context.createStereoPanner()
+        : null;
+      dry.gain.value = 1;
+      delay.delayTime.value = 0.34;
+      feedback.gain.value = 0.22;
+      wet.gain.value = 0;
+      gain.gain.value = 0.72;
+      source.connect(dry);
+      source.connect(delay);
+      delay.connect(feedback);
+      feedback.connect(delay);
+      delay.connect(wet);
+      dry.connect(gain);
+      wet.connect(gain);
+      if (panner) {
+        gain.connect(panner);
+        panner.connect(soundLabBus);
+      } else gain.connect(soundLabBus);
+
+      const api = Object.freeze({
+        setGain(value) {
+          gain.gain.setTargetAtTime(Math.max(0, Math.min(1, Number(value) || 0)), context.currentTime, 0.025);
+          return true;
+        },
+        setPan(value) {
+          if (!panner) return false;
+          panner.pan.setTargetAtTime(Math.max(-1, Math.min(1, Number(value) || 0)), context.currentTime, 0.025);
+          return true;
+        },
+        setEcho(enabled) {
+          wet.gain.setTargetAtTime(enabled ? 0.22 : 0, context.currentTime, 0.04);
+          return true;
+        },
+        destroy() {
+          [source, dry, delay, feedback, wet, gain, panner].filter(Boolean).forEach((node) => {
+            try { node.disconnect(); } catch (_) {}
+          });
+          soundLabGraphs.delete(media);
+          soundLabMedia.delete(media);
+        },
+      });
+      soundLabGraphs.set(media, api);
+      if (context.state === "suspended" && typeof context.resume === "function")
+        context.resume().catch(() => {});
+      return api;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function releaseSoundLabLayer(media) {
+    if (!media) return;
+    const graph = soundLabGraphs.get(media);
+    graph?.destroy?.();
+    soundLabGraphs.delete(media);
+    soundLabMedia.delete(media);
+  }
+
   window.JIHANKI_AUDIO = {
     start,
     setState,
@@ -281,6 +371,8 @@
     eventCue,
     eventSequence,
     bindMedia,
+    createSoundLabLayer,
+    releaseSoundLabLayer,
     suppressForPanel,
     stop() {
       loop.pause();

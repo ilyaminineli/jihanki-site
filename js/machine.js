@@ -775,7 +775,6 @@
     openSystemPanel("SOUND LAB", window.JIHANKI_SOUNDSCAPE.render(), "reading");
     window.JIHANKI_BOOT_STATUS?.signal("soundlab");
     window.JIHANKI_SOUNDSCAPE.bind(artifactContent);
-    window.JIHANKI_LISTENING_ROOM.bind(artifactContent);
     window.JIHANKI_AUDIO.bindMedia(artifactContent);
   }
   function stockTag(item) {
@@ -875,9 +874,6 @@
     artifact.removeAttribute("aria-labelledby");
     if (artifactContent.querySelector(".sound-installation")) {
       window.JIHANKI_SOUNDSCAPE.dispose(artifactContent);
-    }
-    if (artifactContent.querySelector(".listening-room")) {
-      window.JIHANKI_LISTENING_ROOM.dispose(artifactContent);
     }
     artifactContent.querySelectorAll("audio,video").forEach((media) => {
       try {
@@ -2411,13 +2407,6 @@
       );
       return;
     }
-    const installAction = event.target.closest("[data-install-action]");
-    if (installAction) {
-      if (installAction.dataset.installAction === "start")
-        window.JIHANKI_SOUNDSCAPE.start(artifactContent);
-      else window.JIHANKI_SOUNDSCAPE.stop(artifactContent);
-      return;
-    }
     const retry = event.target.closest("[data-media-retry]");
     if (retry) {
       const imageHost = retry.closest(
@@ -2517,19 +2506,9 @@
       if (list)
         list.innerHTML = museumWorkMarkup(event.target.value, category, sort);
     }
-    if (event.target.matches("[data-install-volume]"))
-      window.JIHANKI_SOUNDSCAPE.setVolume(event.target);
   });
 
   artifactContent.addEventListener("change", async (event) => {
-    if (event.target.matches("[data-install-select]")) {
-      window.JIHANKI_SOUNDSCAPE.setSelection(event.target);
-      return;
-    }
-    if (event.target.matches("[data-install-loop]")) {
-      window.JIHANKI_SOUNDSCAPE.setLoop(event.target);
-      return;
-    }
     if (
       event.target.id === "museum-category" ||
       event.target.id === "museum-sort"
