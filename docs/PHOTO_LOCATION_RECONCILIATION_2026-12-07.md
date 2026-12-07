@@ -50,6 +50,7 @@ Other broad localities were added where the date-specific diary establishes the 
 - **Kawaguchiko Music Forest Museum — `photo-230`:** corrected capture date to **30 July 2026 at 11:35** and moved the file from `July/23/` to `July/30/`.
 - **Bamiyan restaurant sign — `photo-224`:** corrected the day association from 24 July to **28 July** and moved it to `July/28/`, with a link to the 28 July road-journey chapter.
 - **Takismana's Katori account:** the original prose says “the last day” but does not state a calendar date. The 19 August Katori approach and station photographs corroborate **19 August 2026**; the account and document index now use that date and retain the provenance note.
+- **13 August — `Saikoneon`:** the project owner identified 13 August with the event label “Saikoneon”. Preserve that as an owner-provided event/day identification. The exact venue, spelling beyond the owner's label, and which nearby GPS cluster or images belong to it still require source review; do not invent a precise location.
 - **15 August festival photograph — `photo-180`:** the visible frame is fireworks over Lake Kawaguchi and the internal photo-identification record confirms it for the **Oku-Kawaguchiko / Nagahama Furusato Festival**. Its basename is `2.8.26.16.44.jpg`, which conflicts with the event date. Because the photo came through a mixed-device/AirDrop workflow, the original basename is preserved as provenance; the image remains in the 15 August event folder and is not reassigned to 2 August.
 
 ## Fireworks event cross-check
