@@ -4,6 +4,9 @@
 **Source:** Owner-supplied `JIHANKI_GAME_DESIGN_REVIEW(1).md`, 2 December 2026, reconciled with the existing branch implementation  
 **Scope:** Player-facing art-game direction, current vertical slice, cabinet interaction grammar and acceptance gates
 
+
+> **Milestone authority update (7 December 2026):** The owner-approved gameplay constraints and existing-slice evaluation guidance in this document remain binding where compatible. Its historical implementation order does not replace the current [M11–M17 Main Development Milestones](../project/DEVELOPMENT_MILESTONES.md) or the [7 December Execution Plan](../superpowers/plans/2026-12-07-jihanki-archive-authoring-and-modularisation-plan.md). Preserve current owner-correction briefs and the one-cabinet integration contract.
+
 ## 1. Decision
 
 Do not expand the game with more rooms, quests, lore, collectible categories or interface systems yet. The current playable slice now includes Cabinet Forecourt, Return Channel and Memory Weave. Three Marks has been revised into a causal fictional mechanism, and the Uno-Misaki archive relationship thread is implemented. The immediate task is to evaluate these existing loops together, not to restart them or design a third investigation.
