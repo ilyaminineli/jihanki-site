@@ -83,10 +83,10 @@ window.JIHANKI_RELATIONSHIP_DATA.trails = [
       "Katori Station",
       "Tokyo",
     ],
-    mode: "FINAL-DAY / BUS, LOCAL TRAIN AND TAXI",
+    mode: "FINAL-DAY / 19 AUGUST 2026 / BUS, LOCAL TRAIN AND TAXI",
     mapLine: false,
     description:
-      "Takismana’s full account follows an early bus from Kawaguchiko to Tokyo, a bus to Kashima, a local train to Katori and the shrine visit, then the return to Kashima and a taxi back to Tokyo airport. The source calls it the last day in Japan but gives no exact date or airport name. Ordered memory stops only; no road or transit route is plotted.",
+      "Takismana’s full account follows an early bus from Kawaguchiko to Tokyo, a bus to Kashima, a local train to Katori and the shrine visit, then the return to Kashima and a taxi back to Tokyo airport. The source calls it the last day in Japan but does not state a calendar date. The 19 August 2026 photographs of the road to Katori Jingu and Katori Station corroborate that date for the described sequence. The airport name remains unspecified. Ordered memory stops only; no road or transit route is plotted.",
     stages: [
       {
         title: "DEPARTURE / LAKE SAIKO TO TOKYO",
@@ -122,6 +122,8 @@ window.JIHANKI_RELATIONSHIP_DATA.trails = [
       "photo-37",
       "photo-68",
       "photo-69",
+      "photo-273",
+      "photo-274",
     ],
   },
   {
