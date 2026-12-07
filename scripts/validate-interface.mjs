@@ -211,7 +211,7 @@ requireText(
 );
 requireText(
   bootStatus,
-  /location-opened[\s\S]*?museum-opened[\s\S]*?field-mix-started/,
+  /location-opened[\s\S]*?museum-opened[\s\S]*?sound-weave-started/,
   "The CRT status controller must reflect map/location, collection and acoustic-instrument activity.",
 );
 requireText(
