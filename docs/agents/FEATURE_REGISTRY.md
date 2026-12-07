@@ -4,6 +4,7 @@
 **Repository:** ilyaminineli/jihanki-site  
 **Locked branch:** game-design only  
 **Latest runtime verification snapshot:** `d020a9c9cac17c8988cae0c8c657ca61b7bce05a`.  
+**Catalogue parity/stability checkpoint (7 Dec 2026):** candidate `5007a799eb526c3f63ac80ebb070f15aa01d7e63`; 383/383 field parity, 191/191 regression tests, production game validation, generated document indexes, offline shell, interface validation and desktop/mobile Chromium passed. Archive integrity validation still reports 16 unresolved content/reference findings; M13 is not accepted and no additional runtime migration should begin. See [verification report](../superpowers/plans/2026-12-07-jihanki-catalogue-parity-and-stability-report.md).
 **Exact-head Archive/Browser:** [run 47553781271](https://github.com/ilyaminineli/jihanki-site/actions/runs/47553781271) — all jobs passed; 150/150 Node tests, production classic-engine validation, generated indexes, offline shell, interface, media and desktop/mobile Chromium.  
 **Canonical application:** `index.html`  
 **Strategic milestone authority:** [M11–M17 Development Milestones](../project/DEVELOPMENT_MILESTONES.md) — archive-first living-world sequence, with the 7 December [architecture](../superpowers/specs/2026-12-07-jihanki-archive-to-immersive-sim-architecture.md) and [execution plan](../superpowers/plans/2026-12-07-jihanki-archive-authoring-and-modularisation-plan.md).  
