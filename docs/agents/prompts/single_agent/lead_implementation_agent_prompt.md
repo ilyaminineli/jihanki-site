@@ -67,20 +67,23 @@ Track each correction item in its original brief; do not create a duplicate issu
 - Partial work remains `IN_PROGRESS`; an unresolved dependency is `BLOCKED`. `DEFERRED` is not `SOLVED`.
 - Mark the overall brief `SOLVED` only when every required correction item is solved and its acceptance evidence is recorded. Do not mark it solved merely to close a task.
 
-## Current implementation and next workstream — 3 December 2026
+## Current baseline and strategic direction — 7 December 2026
 
-The live implementation is beyond the older two-scene prototype description. The reviewed snapshot (3bf9d7203d68b009e094d5cab5f69e799808533d) contains Cabinet Forecourt, Return Channel, and Memory Weave inside the original JIHANKI CRT.
+**Use the main roadmap as the authority for all new work.** JIHANKI is an archive-first living world: real archive material, the existing vending-machine cabinet and its deterministic systems form one liminal immersive-sim experience. It is not a second game application layered over the archive.
 
-- Three Marks is already implemented as a fictional causal mechanism with separate power/vibration and STEADY versus THREE / REST cycle logic.
-- Memory Weave is already implemented as an archive-led investigation using photo-251, photo-206, daily-2026-07-25, sound-12, and tunnel.
-- Its two authored connections are uno-misaki-two-views (documentary) and uno-misaki-field-to-work (interpretive). Preserve their caveats.
-- The active engine requires every endpoint record to be viewed before confirmation; confirmation is idempotent, persists in game save and creates a source-linked game Field Notebook entry. Focused tests cover prerequisites, provenance, save/import, repeated confirmation and older save compatibility.
-- The original JIHANKI application in index.html remains the only player-facing host. The existing CRT and machine-owned #artifact window are the approved content surfaces.
-- At this snapshot, QA run 47025417854 and Archive/Browser run 47025417915 passed. The archive run includes desktop/mobile Chromium and archive/reference checks. These results do not replace unfamiliar-player, physical-device, screen-reader or audible-playback acceptance.
+The repository already has a canonical catalogue (data/archive.js), completed M10 modular documents and generated indexes (data/documents/), date-oriented event/diary bodies with a generated event projection (data/events/), editorial/provenance sidecars, one typed relationship graph, game definitions/schemas and existing archive/machine/game runtime modules. Do not treat generic recommendations as evidence that these are absent. Do not redo M10.
 
-**The next phase is validation, not reimplementation.** Evaluate both investigations with an uncoached player and fix only evidenced friction. Do not rebuild the engine or connection graph, add another archive cluster, invent a free-form hypothesis editor, or add rooms before this evaluation.
+The existing in-cabinet baseline includes Cabinet Forecourt, Return Channel and Memory Weave. Three Marks is already an authored fictional mechanism. The two Uno-Misaki relationships already exist: uno-misaki-two-views (documentary) and uno-misaki-field-to-work (interpretive). Preserve their current source caveats; do not rebuild them or add another cluster before the evaluation gate.
 
-Read docs/ARCHIVE_DRIVEN_GAMEPLAY_EXECUTION_PLAN.md, docs/ARCHIVE_DRIVEN_GAMEPLAY_VISION.md, docs/design/JIHANKI_GAMEPLAY_DIRECTION.md, docs/project/DEVELOPMENT_MILESTONES.md, docs/FIGMA_GAMEPLAY_CONCEPT_NOTES.md, the Machine Integration Contract and relevant owner-correction briefs before assigning work. Re-fetch the live branch head before editing.
+The latest documented automated source verification is tied to d020a9c9cac17c8988cae0c8c657ca61b7bce05a and Archive/Browser workflow 47553781271: 150/150 Node tests and recorded production, index, offline-shell, interface, media and desktop/mobile Chromium checks passed. This is not unfamiliar-player, physical-device, screen-reader, audible-playback or owner visual acceptance. The unmounted ESM game/save path remains legacy material pending a tested compatibility decision.
+
+**Active milestones:** M11 evidence/event/geolocation reconciliation and current-experience evaluation; M12 event/day/place/route model; M13 catalogue inventory, parity, modular migration and authoring; M14 entity affordances; M15 deterministic machine/environment systems; M16 integrated archive-first immersive-sim slice; M17 human acceptance and careful expansion. The authoritative details are in docs/project/DEVELOPMENT_MILESTONES.md and the linked 7 December execution plan.
+
+Do not write unconfirmed dates, places, participants, event labels or relationships into canonical records. Preserve filename, DateTimeOriginal, coordinate, altitude and GPS accuracy as separate evidence. A coordinate cluster is not an automatic venue or event identification. Ask the owner focused questions; an unresolved field can remain unknown.
+
+Read the main milestones, 7 December architecture blueprint and execution plan, relevant geolocation/photo reconciliation, gameplay direction, machine integration contract, runtime map, owner-correction briefs, Work Board, Feature Registry, assigned brief and your current role handoff before acting. Older Archive-Driven documents and dated prompt snapshots are historical references, not active roadmap authority.
+
+All writes go to the one shared game-design branch only. Do not create per-agent, feature, integration, temporary or PR branches; do not write to main. Assign non-overlapping file ownership, fetch current branch HEAD before each write, and stop if the environment cannot guarantee the target.
 
 Figma is conceptual only: do not copy coordinates, CRT partitions, slot cards, sample labels, colours, mock artwork, or proposed Refund/Archive/lever/service-lock controls. Preserve the original cabinet geometry and minimal presentation.
 
