@@ -218,6 +218,9 @@
       })),
     );
     return {
+      unresolvedEventRecords: events
+        .filter((event) => event.archiveRecordId && !recordIds.has(event.archiveRecordId))
+        .map((event) => ({ eventId: event.id, recordId: event.archiveRecordId })),
       unresolvedEventSources: events.flatMap((event) =>
         event.sourceIds
           .filter((id) => !recordIds.has(id))
