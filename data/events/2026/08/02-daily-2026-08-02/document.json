@@ -17,16 +17,19 @@
     "Japan",
     "Hanabi",
     "fireworks",
-    "ritual"
+    "ritual",
+    "Lake Saiko",
+    "Saiko Ryūgū Festival",
+    "西湖竜宮祭"
   ],
   "sections": [
     {
       "id": "hanabi-festival",
-      "title": "Hanabi Festival",
+      "title": "Likely Saiko Ryūgū Festival (西湖竜宮祭)",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "A night of fireworks."
+          "text": "A night of fireworks by Lake Saiko. The date and lakeside setting match the Saiko Ryūgū Festival (西湖竜宮祭), which the Fuji Five Lakes Tourism Federation lists on 2 August 2026 with fireworks at Lake Saiko. This identification is probable from the date, place and event calendar; the archive does not claim the memory independently names the festival."
         },
         {
           "type": "callout",
@@ -62,7 +65,12 @@
         },
         {
           "type": "paragraph",
-          "text": "**Archive distinction:** This chapter now links photo-179, whose renamed source filename records 2 August 2026 at 16:38. The image is retained as date-context material, without assigning it to a specific fireworks display. The Nagahama Furusato Festival is a separate event on 15 August and is documented independently."
+          "text": "**Photo distinction:** photo-179 records the 2 August 16:38 lakeshore scene with tents and parked cars. It shows a bright light and reflection, not a fireworks burst. It is retained here as contextual evidence for the evening, while the festival identification remains probable rather than proven by this frame."
+        },
+        {
+          "type": "link",
+          "label": "Fuji Five Lakes Tourism Federation — 2026 Festival Schedule",
+          "href": "https://www.mt-fuji.gr.jp/en/festival-schedule/"
         }
       ]
     }
