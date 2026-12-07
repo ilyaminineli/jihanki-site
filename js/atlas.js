@@ -119,7 +119,7 @@
             "</strong><small>" +
             esc(
               place.nonPointReason ||
-                "No map coordinate is assigned in the current geography source.",
+              "No map coordinate is assigned in the current geography source.",
             ) +
             "</small></button>",
         )
@@ -132,10 +132,10 @@
     if (!item) return "";
     const media =
       (item.category === "photo" || item.type === "image") &&
-      (item.image || item.file)
+        (item.image || item.file)
         ? '<span class="atlas-record-media"><img src="' +
-          esc(item.image || item.file) +
-          '" alt="" loading="lazy" decoding="async"></span>'
+        esc(item.image || item.file) +
+        '" alt="" loading="lazy" decoding="async"></span>'
         : '<span class="atlas-record-media atlas-record-media--text" aria-hidden="true">RECORD</span>';
     return (
       '<article class="atlas-record-row">' +
@@ -151,13 +151,13 @@
       "</small>" +
       (relation
         ? '<span class="atlas-relation-label">' +
-          esc(relation.label || relation.kind || "RELATED RECORD") +
-          '</span><small class="atlas-relation-kind">' +
-          esc(relation.kind || "related-record") +
-          "</small>" +
-          (relation.kind === "related-record"
-            ? '<small class="atlas-relation-note">Relationship type not specified by source.</small>'
-            : "")
+        esc(relation.label || relation.kind || "RELATED RECORD") +
+        '</span><small class="atlas-relation-kind">' +
+        esc(relation.kind || "related-record") +
+        "</small>" +
+        (relation.kind === "related-record"
+          ? '<small class="atlas-relation-note">Relationship type not specified by source.</small>'
+          : "")
         : "") +
       '</div><div class="atlas-record-actions"><button type="button" data-atlas-record="' +
       esc(item.id) +
@@ -183,12 +183,12 @@
       '</span><div class="atlas-focus-record-places"><span>PLACE MEMBERSHIP / SEPARATE INDEX</span>' +
       (places.length
         ? places.map((place) =>
-            '<button type="button" data-atlas-place="' +
-            esc(place) +
-            '">' +
-            esc(place) +
-            '</button>',
-          ).join("")
+          '<button type="button" data-atlas-place="' +
+          esc(place) +
+          '">' +
+          esc(place) +
+          '</button>',
+        ).join("")
         : '<small>NO PLACE MEMBERSHIP RECORDED</small>') +
       '</div></section>'
     );
@@ -260,7 +260,7 @@
     if (place) return renderPlace(place, state);
     const map = window.JIHANKI_MAP?.render?.("geography") || "";
     return (
-      '<section class="atlas-territory"><p class="atlas-explainer">Territory answers where archive material is located. A pin is a geographic reference, not a record relationship; unplotted or approximate place references remain visible in the index.</p>' +
+      '<section class="atlas-territory"><p class="atlas-explainer"></p>' +
       focusRecordMarkup(state.focusRecordId) +
       mapWithoutLegacySwitcher(map) +
       placeIndexMarkup() +
@@ -352,24 +352,24 @@
       "</small></div>" +
       (connected.length
         ? '<div class="atlas-record-results">' +
-          connected
-            .map(
-              (entry) =>
-                '<button type="button" class="atlas-record-result" data-atlas-record="' +
-                esc(entry.item.id) +
-                '"><span>' +
-                esc(entry.item.category || entry.item.type || "RECORD") +
-                '</span><strong>' +
-                esc(entry.item.title || entry.item.id) +
-                "</strong><small>" +
-                entry.count +
-                (entry.count === 1 ? " direct connection" : " direct connections") +
-                " / " +
-                esc(entry.item.date || "DATE NOT RECORDED") +
-                "</small></button>",
-            )
-            .join("") +
-          "</div>"
+        connected
+          .map(
+            (entry) =>
+              '<button type="button" class="atlas-record-result" data-atlas-record="' +
+              esc(entry.item.id) +
+              '"><span>' +
+              esc(entry.item.category || entry.item.type || "RECORD") +
+              '</span><strong>' +
+              esc(entry.item.title || entry.item.id) +
+              "</strong><small>" +
+              entry.count +
+              (entry.count === 1 ? " direct connection" : " direct connections") +
+              " / " +
+              esc(entry.item.date || "DATE NOT RECORDED") +
+              "</small></button>",
+          )
+          .join("") +
+        "</div>"
         : '<p class="atlas-empty">NO CONNECTED RECORDS MATCH THIS SEARCH. TRY A DIFFERENT TERM OR OPEN A RECORD FROM THE ARCHIVE.</p>')
     );
   }
@@ -410,15 +410,15 @@
       '</small></div><p>Shared place membership is locational context, not proof that two records describe the same event or are otherwise related.</p>' +
       (locations.length
         ? locations
-            .map(
-              (name) =>
-                '<button type="button" data-atlas-place="' +
-                esc(name) +
-                '">' +
-                esc(name) +
-                "</button>",
-            )
-            .join("")
+          .map(
+            (name) =>
+              '<button type="button" data-atlas-place="' +
+              esc(name) +
+              '">' +
+              esc(name) +
+              "</button>",
+          )
+          .join("")
         : '<p class="atlas-empty">NO PLACE MEMBERSHIP IS RECORDED FOR THIS ITEM.</p>') +
       "</section></section>"
     );
@@ -428,7 +428,7 @@
     const recordId = state.recordId || state.focusRecordId;
     if (recordId) return renderConstellationRecord(String(recordId));
     return (
-      '<section class="atlas-constellations"><p class="atlas-explainer">A constellation begins with one archive record. Follow only its source-defined record relationships; geographic place membership stays separate.</p>' +
+      '<section class="atlas-constellations"><p class="atlas-explainer"></p>' +
       renderConstellationSearch(state.query) +
       "</section>"
     );
@@ -443,15 +443,15 @@
     const parsed = record?.date ? temporal.parseDate?.(record.date) : null;
     const focusDate = record
       ? '<section class="atlas-focus-date"><span class="atlas-eyebrow">CATALOGUE DATE FIELD</span><strong>' +
-        esc(record.date || "DATE NOT RECORDED") +
-        "</strong><small>" +
-        (parsed?.precision
-          ? "RECORDED PRECISION / " + esc(parsed.precision.toUpperCase())
-          : "DATE PRECISION NOT PARSED") +
-        '</small><p>This is the current archive record date field. It does not establish capture, event, inscription or import time.</p></section>'
+      esc(record.date || "DATE NOT RECORDED") +
+      "</strong><small>" +
+      (parsed?.precision
+        ? "RECORDED PRECISION / " + esc(parsed.precision.toUpperCase())
+        : "DATE PRECISION NOT PARSED") +
+      '</small><p>This is the current archive record date field. It does not establish capture, event, inscription or import time.</p></section>'
       : "";
     return (
-      '<section class="atlas-chronicle"><p class="atlas-explainer">Chronicle reuses the existing archive date index. The catalogue date field is retained as recorded; it does not by itself identify whether a date is capture, event, inscription or import time. Minute, day, month and year precision remain distinct, and undated records remain separate.</p>' +
+      '<section class="atlas-chronicle"><p class="atlas-explainer"></p>' +
       focusRecordMarkup(state.focusRecordId) +
       focusDate +
       '<div class="atlas-chronicle-stats"><span><strong>' +
@@ -488,34 +488,34 @@
       .join("");
     const stages = Array.isArray(trail.stages)
       ? trail.stages
-          .map(
-            (stage) =>
-              "<li><strong>" +
-              esc(stage.title || "STAGE") +
-              "</strong><span>" +
-              esc(stage.detail || "") +
-              "</span></li>",
-          )
-          .join("")
+        .map(
+          (stage) =>
+            "<li><strong>" +
+            esc(stage.title || "STAGE") +
+            "</strong><span>" +
+            esc(stage.detail || "") +
+            "</span></li>",
+        )
+        .join("")
       : "";
     const photos = (trail.photoIds || [])
       .map((id) => archive.find((item) => item.id === id) || byId(id))
       .filter((item) => item && item.file);
     const media = photos.length
       ? '<div class="atlas-trajectory-media"><span>CONNECTED SOURCE MEDIA</span><div>' +
-        photos
-          .map(
-            (item) =>
-              '<button type="button" data-atlas-open-record="' +
-              esc(item.id) +
-              '"><img src="' +
-              esc(item.image || item.file) +
-              '" alt="" loading="lazy" decoding="async"><small>' +
-              esc(item.title || item.id) +
-              "</small></button>",
-          )
-          .join("") +
-        "</div></div>"
+      photos
+        .map(
+          (item) =>
+            '<button type="button" data-atlas-open-record="' +
+            esc(item.id) +
+            '"><img src="' +
+            esc(item.image || item.file) +
+            '" alt="" loading="lazy" decoding="async"><small>' +
+            esc(item.title || item.id) +
+            "</small></button>",
+        )
+        .join("") +
+      "</div></div>"
       : "";
     const evidence = (trail.evidence || [])
       .map((entry) => {
@@ -563,8 +563,8 @@
           "</small></div>" +
           (entry.provenance
             ? '<p class="atlas-trajectory-provenance">' +
-              esc(entry.provenance) +
-              "</p>"
+            esc(entry.provenance) +
+            "</p>"
             : "") +
           (supports
             ? '<div class="atlas-trajectory-supports">' + supports + "</div>"
@@ -574,8 +574,8 @@
             : "") +
           (limits
             ? '<div class="atlas-trajectory-limitations"><small>SOURCE LIMITS</small><ul>' +
-              limits +
-              "</ul></div>"
+            limits +
+            "</ul></div>"
             : "") +
           "</li>"
         );
@@ -583,8 +583,8 @@
       .join("");
     const evidenceMarkup = evidence
       ? '<section class="atlas-trajectory-evidence"><h4>EVIDENCE AND PROVENANCE</h4><ol class="atlas-trajectory-evidence-list">' +
-        evidence +
-        "</ol></section>"
+      evidence +
+      "</ol></section>"
       : "";
     const uncertainty = trail.uncertainty || {};
     const uncertaintyRows = [
@@ -609,12 +609,12 @@
     const uncertaintyMarkup =
       uncertaintyRows || gaps
         ? '<section class="atlas-trajectory-uncertainty"><h4>UNCERTAINTY / UNRESOLVED DETAILS</h4><div class="atlas-trajectory-uncertainty-grid">' +
-          uncertaintyRows +
-          "</div>" +
-          (gaps
-            ? '<ul class="atlas-trajectory-gaps">' + gaps + "</ul>"
-            : "") +
-          "</section>"
+        uncertaintyRows +
+        "</div>" +
+        (gaps
+          ? '<ul class="atlas-trajectory-gaps">' + gaps + "</ul>"
+          : "") +
+        "</section>"
         : "";
     return (
       '<article class="atlas-trajectory"><span class="atlas-eyebrow">' +
@@ -686,31 +686,31 @@
     const content = selected
       ? renderTrajectory(selected)
       : '<div class="atlas-trajectory-index">' +
-        trails.map(renderTrajectoryIndex).join("") +
-        "</div>";
+      trails.map(renderTrajectoryIndex).join("") +
+      "</div>";
     const focusRecord = state.focusRecordId ? byId(state.focusRecordId) : null;
     const directTrajectories = focusRecord
       ? trails.filter((trail) => (trail.photoIds || []).includes(focusRecord.id))
       : [];
     const focusTrajectories = focusRecord
       ? '<section class="atlas-trajectory-focus"><div class="atlas-section-heading"><span>DIRECT MEDIA REFERENCE</span><small>' +
-        directTrajectories.length +
-        '</small></div>' +
-        (directTrajectories.length
-          ? directTrajectories.map((trail) =>
-              '<button type="button" class="atlas-trajectory-focus-item" data-atlas-trail="' +
-              esc(trail.id) +
-              '"><strong>' +
-              esc(trail.title || trail.id) +
-              '</strong><small>' +
-              esc(trail.kind || "AUTHORED SEQUENCE") +
-              '</small></button>',
-            ).join("")
-          : '<p class="atlas-empty">NO AUTHORED TRAJECTORY REFERENCES THIS RECORD BY ID. Shared place membership is not used to infer a journey.</p>') +
-        "</section>"
+      directTrajectories.length +
+      '</small></div>' +
+      (directTrajectories.length
+        ? directTrajectories.map((trail) =>
+          '<button type="button" class="atlas-trajectory-focus-item" data-atlas-trail="' +
+          esc(trail.id) +
+          '"><strong>' +
+          esc(trail.title || trail.id) +
+          '</strong><small>' +
+          esc(trail.kind || "AUTHORED SEQUENCE") +
+          '</small></button>',
+        ).join("")
+        : '<p class="atlas-empty">NO AUTHORED TRAJECTORY REFERENCES THIS RECORD BY ID. Shared place membership is not used to infer a journey.</p>') +
+      "</section>"
       : "";
     return (
-      '<section class="atlas-trajectories"><p class="atlas-explainer">Trajectories are authored journeys or visit sequences. Stops remain in their recorded order; no route geometry, transfer or exact travel path is inferred.</p>' +
+      '<section class="atlas-trajectories"><p class="atlas-explainer"></p>' +
       focusRecordMarkup(state.focusRecordId) +
       focusTrajectories +
       (selected
