@@ -4,10 +4,22 @@
   "documentType": "travel-diary",
   "date": "2026-07-26",
   "status": "source-derived",
-  "languages": ["en"],
+  "languages": [
+    "en"
+  ],
   "projectId": "japan-expedition",
-  "recordIds": ["daily-2026-07-26"],
-  "tags": ["Japan", "shrines", "ritual", "Kawaguchiko"],
+  "recordIds": [
+    "daily-2026-07-26",
+    "photo-282",
+    "photo-283",
+    "photo-284"
+  ],
+  "tags": [
+    "Japan",
+    "shrines",
+    "ritual",
+    "Kawaguchiko"
+  ],
   "sections": [
     {
       "id": "12-00-extending-car-rental",
@@ -132,6 +144,33 @@
             "Sound travelling across distance.",
             "The mountain as an active presence.",
             "Rules and thresholds around sacred spaces."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "additional-photographic-records",
+      "title": "Additional photographs — 26 July",
+      "blocks": [
+        {
+          "type": "gallery",
+          "layout": "strip",
+          "items": [
+            {
+              "src": "media/photo/photos_from_japan/July/26/26.7.26.08.52.jpg",
+              "alt": "Roadside stone wall and tiled-roof house",
+              "caption": "photo-282"
+            },
+            {
+              "src": "media/photo/photos_from_japan/July/26/26.7.26.09.18.jpg",
+              "alt": "Robot display at Kawaguchiko Nostalgic Toys Museum",
+              "caption": "photo-283"
+            },
+            {
+              "src": "media/photo/photos_from_japan/July/26/26.7.26.19.27.jpg",
+              "alt": "Campsite quiet-hours and fireworks-prohibition notice",
+              "caption": "photo-284"
+            }
           ]
         }
       ]
