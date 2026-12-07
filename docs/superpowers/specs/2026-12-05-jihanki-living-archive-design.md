@@ -1,6 +1,9 @@
 # JIHANKI — Living Archive Experience and System Architecture
 
 **Status:** Owner-directed strategic specification; documentation approved for planning, runtime implementation remains gated  
+
+
+> **Strategic status (7 December 2026):** This 5 December document remains design research and product-direction context. The authoritative milestone order and implementation architecture are now [Main Development Milestones](../../project/DEVELOPMENT_MILESTONES.md) and the [7 December Archive-to-Immersive-Sim Architecture](2026-12-07-jihanki-archive-to-immersive-sim-architecture.md). Use this document where compatible; do not use its earlier sequencing as the active task plan.
 **Date:** 5 December 2026  
 **Branch:** game-design  
 **Research input:** [Living Archive and Systemic Experience Research](../../design/research/2026-12-05-JIHANKI-LIVING-ARCHIVE-REINVENTION-RESEARCH.md)  
