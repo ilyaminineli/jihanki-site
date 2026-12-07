@@ -307,7 +307,7 @@ test("event evidence preserves date precision, provenance and typed references",
   assert.equal(event.date.precision, "day");
   assert.equal(event.date.basis, "owner-confirmed");
   assert.deepEqual(Array.from(event.sourceIds), ["diary"]);
-  assert.deepEqual(Array.from(event.placeIds), ["Nagahama"]);
+  assert.deepEqual(Array.from(event.placeIds), ["Uno-Misaki Tunnel"]);
   assert.deepEqual(Array.from(event.dayIds), ["daily-2026-08-15"]);
   assert.deepEqual(window.JIHANKI_RELATIONSHIPS.validateEvidenceReferences(), {
     unresolvedEventSources: [],
