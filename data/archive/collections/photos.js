@@ -2724,6 +2724,14 @@ window.JIHANKI_ARCHIVE_GROUPS.photos = [
       "Fireworks photographed over Lake Kawaguchi during the Oku-Kawaguchiko / Nagahama Furusato Festival on 15 August 2026. The image is retained as the confirmed event photograph following the internal photo-identification review. Its basename reads 2.8.26.16.44 despite its 15 August event association; preserve the filename as source provenance and do not move it into the 2 August folder.",
     metadata: {
       eventId: "event-2026-08-15-nagahama-furusato-festival",
+      sourceDateConflict: {
+        sourceFilenameTimestamp: "2026-08-02T16:44",
+        catalogueDate: "2026-08-15",
+        dateSemantics: "event-association",
+        status: "reviewed",
+        evidenceDocumentId: "photo-identification-evidence",
+        reason: "The internal photo-identification review confirms the Nagahama festival association; the original basename is retained unchanged as provenance."
+      },
       locations: ["Nagahama"],
       related: ["event-2026-08-15-nagahama-furusato-festival"],
       editorialSource: "docs/notes/photo_comments_record_129_en.md",
