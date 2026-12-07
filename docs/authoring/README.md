@@ -2,7 +2,7 @@
 
 **Audience:** project owner, editors, designers, engineers and LLM-assisted contributors  
 **Status:** Current authoring workflow plus clearly labelled future direction  
-**Related:** [Development Milestones](../project/DEVELOPMENT_MILESTONES.md) · [Living Archive Design Specification](../superpowers/specs/2026-12-05-jihanki-living-archive-design.md) · [Data Guide](../../data/README.md)
+**Related:** [Main Development Milestones](../project/DEVELOPMENT_MILESTONES.md) · [Archive-first Architecture](../superpowers/specs/2026-12-07-jihanki-archive-to-immersive-sim-architecture.md) · [Execution Plan](../superpowers/plans/2026-12-07-jihanki-archive-authoring-and-modularisation-plan.md) · [Data Guide](../../data/README.md)
 
 This folder explains how to find, edit, validate and extend JIHANKI's canonical content without creating duplicate sources of truth. The archive is the material of the experience; interaction profiles and scene compositions may refer to that material, but must not copy or rewrite it.
 
@@ -29,7 +29,7 @@ M10's modular document system is complete. The archive catalogue is not yet migr
 
 1. **Resolve the entity.** Find its stable ID and canonical source. Search the manifest or the catalogue; never identify an entity by filename alone where a stable ID exists.
 2. **Read its context.** Inspect its document, related IDs, relationship type, date precision, place metadata and any applicable editorial sidecar.
-3. **Choose the owning layer.** Facts belong in the canonical archive/document/event source. Editorial provenance belongs in its sidecar. Typed connections belong in `data/relationships/`. Experience behavior belongs in a future optional profile only after M13 has implemented and validated that contract.
+3. **Choose the owning layer.** Facts belong in the canonical archive/document/event source. Editorial provenance belongs in its sidecar. Typed connections belong in `data/relationships/`. Experience behavior belongs in a future optional profile only after M14 has implemented and validated that contract.
 4. **Make the smallest change.** Do not rewrite unrelated captions, dates, locations, source filenames, media or relations while editing one entity.
 5. **Regenerate derived outputs.** Run the index builder when document bodies or metadata change. Never manually edit generated search/event indexes.
 6. **Validate references.** Run the archive/game validators that apply to the changed content and inspect the exact reported paths/IDs.
@@ -68,8 +68,14 @@ LLM-assisted contributors must:
 - Never introduce an executable JavaScript snippet, LLM prompt, arbitrary expression or natural-language instruction as a machine rule inside JSON.
 - Report unknowns instead of filling gaps with plausible-sounding text.
 
+## Event, day and location authoring
+
+A day is a temporal chapter, not automatically one event. An event may span multiple days, and a day may contain several occurrences. Keep media capture time, event occurrence time, date written inside the media, and document/import time as distinct facts. Use the date precision supported by the source.
+
+When using photo-location exports, preserve filename, DateTimeOriginal, GPS coordinates, altitude and horizontal accuracy separately. A coordinate is evidence, not an automatic place or event label. Do not infer an exact venue from proximity or promote an in-flight GPS sample to a visited place. Use the owner-confirmation queue in [the EXIF Export Review](../PHOTO_GEOLOCATION_EXPORT_REVIEW_2026-12-07.md) before writing uncertain canonical locations.
+
 ## Future authoring direction
 
-M12 is expected to make the catalogue easier to index and edit. M13 may add optional entity-affordance profiles under a separate experience data owner. These are not active source paths yet. Do not create production files under a proposed `data/experience/` structure until the schema, validator, runtime reader and first pilot are approved.
+M12 defines the event/day/place/route model. M13 inventories and modularises the catalogue behind a compatibility contract. M14 may add optional entity-affordance profiles under a separate experience data owner. These are not active source paths yet. Do not create production files under a proposed `data/experience/` structure until the schema, validator, finite handler registry, runtime reader and first pilot are approved.
 
-For the planned authoring system, see [M12–M16 in Development Milestones](../project/DEVELOPMENT_MILESTONES.md) and the [reinvention implementation plan](../superpowers/plans/2026-12-05-jihanki-living-archive-plan.md).
+For the planned workflow, use the [Main Development Milestones](../project/DEVELOPMENT_MILESTONES.md), the [Archive-first Architecture](../superpowers/specs/2026-12-07-jihanki-archive-to-immersive-sim-architecture.md) and the [Archive-first Execution Plan](../superpowers/plans/2026-12-07-jihanki-archive-authoring-and-modularisation-plan.md).
