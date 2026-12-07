@@ -214,12 +214,17 @@ test("Constellations render curated record links as endpoint threads with visibl
 test("Constellations display metadata associations without inventing direction or relation type", () => {
   const { atlas } = loadArchiveContext();
   const html = atlas.render("constellations", { recordId: "portal" });
+  const cards = html.split('class="atlas-connection-card');
+  const outgoing = cards.find((card) => card.includes("metadata-out"));
+  const incoming = cards.find((card) => card.includes("metadata-in"));
 
-  assert.match(html, /metadata-out/);
-  assert.match(html, /metadata-in/);
-  assert.match(html, /ASSOCIATED RECORD/);
-  assert.match(html, /RELATIONSHIP TYPE AND DIRECTION NOT SPECIFIED/);
-  assert.doesNotMatch(html, /metadata-out[\s\S]*?→[\s\S]*?metadata-in/);
+  assert.ok(outgoing);
+  assert.ok(incoming);
+  for (const card of [outgoing, incoming]) {
+    assert.match(card, /ASSOCIATED RECORD/);
+    assert.match(card, /RELATIONSHIP TYPE AND DIRECTION NOT SPECIFIED/);
+    assert.doesNotMatch(card, /→/);
+  }
 });
 
 test("Territory keeps the focused record visible while showing its place membership", () => {
@@ -263,4 +268,21 @@ test("missing focus records and empty relationship sources remain safe", () => {
   window.JIHANKI_RELATIONSHIPS.links = () => [];
   const empty = atlas.render("constellations", { recordId: "portal" });
   assert.match(empty, /NO EXPLICIT RECORD CONNECTIONS ARE RECORDED/);
+});
+
+test("Atlas lens normalization preserves the focused record across perspectives", () => {
+  const { atlas } = loadArchiveContext();
+  const constellation = atlas.normalizeState("constellations", {
+    recordId: "portal",
+  });
+  const chronicle = atlas.normalizeState("chronicle", constellation);
+  const territory = atlas.normalizeState("territory", chronicle);
+  const returned = atlas.normalizeState("constellations", territory);
+  const fresh = atlas.normalizeState("territory", {});
+
+  assert.equal(chronicle.focusRecordId, "portal");
+  assert.equal(chronicle.recordId, null);
+  assert.equal(territory.focusRecordId, "portal");
+  assert.equal(returned.recordId, "portal");
+  assert.equal(fresh.focusRecordId, null);
 });
