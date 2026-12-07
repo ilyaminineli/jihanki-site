@@ -86,7 +86,7 @@ Folders help people author and review material. Stable IDs and typed references 
 
 The following is the inspected repository state, not a proposed greenfield design:
 
-- The existing canonical catalogue is data/archive.js.
+- Canonical catalogue records live in `data/archive/collections/*.js`; `data/archive.js` is a compatibility adapter exposing the original public globals.
 - M10 already moved long-form documents to independent bodies with manifests and generated indexes under data/documents/.
 - data/events/ already contains date-oriented event/diary material and an event index. Treat the index as a generated projection, not as another body store.
 - Editorial/provenance sidecars already exist under data/editorial/.
@@ -162,6 +162,9 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 ## M13 — Modular archive catalogue and authoring foundation
 
 **Purpose:** Make the canonical catalogue safely maintainable and reusable without breaking its existing consumers.
+
+**Current checkpoint — 7 December 2026:** the first bounded source-group pilot has separated the existing nine catalogue groups into `data/archive/collections/*.js`, retained `data/archive.js` as the legacy-global adapter, and added an immutable baseline fixture, 383-row migration ledger and field-for-field parity tests. The 383-record parity test and 191-test regression suite pass; production game validation, generated document indexes, the 81-dependency offline shell, interface checks and desktop/mobile Chromium pass. The archive integrity validator still reports unresolved source/reference inconsistencies (captured in the catalogue parity and stability report). This is not full M13 acceptance. M12 remains the governing gate; do not expand to additional runtime/module decomposition or retire the adapter until the integrity findings are evidence-resolved and exact-head CI is green.
+
 
 **Work**
 - Produce a read-only inventory of record IDs, types, fields, media paths, date precision, place/event/document references, relationships and all runtime call sites.
