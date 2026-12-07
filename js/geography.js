@@ -497,9 +497,17 @@
     "Yamanaka Deguchi Inari Jinja":
       "The small shrine in Yamanaka, identified as 山中出口稲荷神社 by the official Yamanakako tourism association; the 5 August photograph's GPS is 35.4327861, 138.8428806.",
   };
+  const PLACE_EXCLUSIONS_BY_ID = Object.freeze({
+    "takismana-katori": ["Kashima Jingū"],
+  });
   function locations(item) {
+    const excluded = new Set(
+      (PLACE_EXCLUSIONS_BY_ID[item?.id] || []).map(canonicalPlace),
+    );
     const existing = Array.isArray(item?.metadata?.locations)
-      ? item.metadata.locations
+      ? item.metadata.locations.filter(
+          (place) => !excluded.has(canonicalPlace(place)),
+        )
       : [];
     const mapped = PLACE_BY_ID[item?.id] || [];
     const unique = [...new Set([...existing, ...mapped].map(canonicalPlace))];
