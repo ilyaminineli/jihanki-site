@@ -1288,6 +1288,53 @@ requireText(
   /\.sound-lab-header>p\s*\{[^}]*var\(--jhk-font-body\)/s,
   "Acoustic Field introduction must use the shared body typeface.",
 );
+
+const soundTypeScale = soundCss.slice(
+  soundCss.indexOf("/* JIHANKI SOUND LAB / ACOUSTIC FIELD"),
+);
+requireText(
+  soundTypeScale,
+  /--sound-size-meta:\s*clamp\(\.75rem/,
+  "Sound Lab metadata must start at a readable 12px minimum.",
+);
+requireText(
+  soundTypeScale,
+  /--sound-size-body:\s*clamp\(\.9375rem/,
+  "Sound Lab reading text must start at a comfortable 15px minimum.",
+);
+requireText(
+  soundTypeScale,
+  /--sound-size-panel:\s*clamp\(1rem/,
+  "Sound Lab panel typography must follow the shared body scale.",
+);
+requireText(
+  soundTypeScale,
+  /--sound-size-display:\s*clamp\(1\.75rem/,
+  "Sound Lab display typography must use a responsive heading scale.",
+);
+requireText(
+  soundTypeScale,
+  /@container sound-lab \(min-width: 1060px\)[\s\S]*?grid-template-columns:[\s\S]*?minmax\(390px, 1\.3fr\)/,
+  "The desktop Field workspace must use the three-column layout when its actual width allows it.",
+);
+requireText(
+  soundTypeScale,
+  /@container sound-lab \(min-width: 640px\)[\s\S]*?grid-template-columns: minmax\(190px, \.7fr\) minmax\(0, 1\.3fr\)/,
+  "The medium-width Field workspace must use the two-column layout.",
+);
+requireText(
+  soundTypeScale,
+  /@container sound-lab \(max-width: 759px\)[\s\S]*?\.sound-field-layout \{\s*grid-template-columns: minmax\(0, 1fr\)/,
+  "The narrow Field workspace must stack its content in a readable order.",
+);
+requireText(
+  soundTypeScale,
+  /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*width: min\(1240px/,
+  "The desktop Sound Lab must have enough dialog width for its full typographic hierarchy.",
+);
+if (/font-size:\s*(?:8|9|10|11)px\b/.test(soundTypeScale)) {
+  issues.push("Sound Lab must not reintroduce sub-12px text for labels or metadata.");
+}
 if (/html,\s*body\s*\{[^}]*font-family\s*:/s.test(shellCss)) {
   issues.push(
     "Machine shell must not override the global page font; modular-style.css owns the root type.",
