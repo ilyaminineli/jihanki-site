@@ -91,3 +91,19 @@ No date, place, event, relationship or media path was guessed to clear these fai
 6. Remove `data/archive.js` only in a separate reviewed change after every consumer has moved and parity is proven.
 
 **Current stop condition:** no further runtime-module decomposition or catalogue expansion in this pass. Keep the existing application, stable IDs, media paths, machine navigation and compatibility API intact.
+
+
+## Latest exact-head verification — 7 December 2026
+
+**Verified source head:** `d37208a48b21d03667d161bad5b48c45f01e04eb`.
+
+The branch now also includes `js/archive-catalogue.js`, a read-only lookup layer over the original archive globals. It exposes ordered groups, `all()`, `get(id)`, `group(name)`, `byCategory(category)` and `count()`. It does not duplicate catalogue records or change canonical ownership; the nine collection modules remain the record sources and `data/archive.js` remains the compatibility adapter.
+
+Exact-head automated results:
+
+- [QA baseline run 47803462940](https://github.com/ilyaminineli/jihanki-site/actions/runs/47803462940): **193/193 passed**, 0 failures, 0 skipped, 0 TODO.
+- [Archive/Browser run 47803462870](https://github.com/ilyaminineli/jihanki-site/actions/runs/47803462870): desktop and mobile Chromium **passed**; screenshots/accessibility artifact upload completed.
+- Archive/reference job: syntax, sitemap, SEO, Cabinet/game validation, generated document indexes, reader contract, regression suite, offline shell and interface validation **passed**. Offline shell: **82 dependencies**, version `v-00360d08`. Media manifest: **368 assets**, current.
+- The remaining failure is confined to `scripts/validate-archive.mjs`, which still reports the 16 source/content/reference findings enumerated above. No record, media, date, place or relationship was altered to suppress them.
+
+**Current decision unchanged:** the catalogue parity pilot is stable at the data and application-test boundary, but full archive integrity acceptance and M13 acceptance remain open. Do not expand the migration into further runtime modules until the 16 findings have been reviewed and exact-head Archive/Browser validation is green. Keep M12 as the event/day/place/route gate and retain the compatibility adapter.
