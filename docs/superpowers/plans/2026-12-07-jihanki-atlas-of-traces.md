@@ -45,19 +45,19 @@
 - Chronicle reuses the current temporal renderer.
 - Trajectories reads existing trail objects and renders ordered stops/stages/media without line geometry.
 
-- [ ] **Step 1: Write failing tests**
+- [x] **Step 1: Write failing tests**
   - Add `tests/atlas-navigation.test.mjs` with tests for: four view definitions; Territory calls geography-only map rendering and removes the legacy mode switcher; Constellations separates record links from location membership and preserves `kind`/`label`; generic links are explicitly generic; Chronicle delegates to the current temporal module; Trajectories preserves stop order and never draws route geometry; unknown view falls back to Territory; missing records/trails render safe empty states.
-- [ ] **Step 2: Run tests and verify the expected failure**
+- [x] **Step 2: Run tests and verify the expected failure**
   - Run: `node --test tests/atlas-navigation.test.mjs`
   - Expected: FAIL because `js/atlas.js` does not yet exist.
-- [ ] **Step 3: Implement the minimal read-only Atlas projection in `js/atlas.js`**
+- [x] **Step 3: Implement the minimal read-only Atlas projection in `js/atlas.js`**
   - Export `views()` as the four stable lens descriptors.
   - Implement `render(view, state)` as a shared nav shell plus one lens body.
   - Escape all archive-supplied text and media attributes.
   - For relationship rows, show source-authored relation label and kind; do not invent direction or epistemic status.
   - For place context, show only location membership and exact place-edge label/kind.
   - For Trajectories, render ordered stops and existing stages/photos without map lines.
-- [ ] **Step 4: Run the Atlas tests**
+- [x] **Step 4: Run the Atlas tests**
   - Run: `node --test tests/atlas-navigation.test.mjs`
   - Expected: all Atlas unit tests pass.
 
@@ -74,21 +74,21 @@
 - Use the existing `openSystemPanel(title, content, state, view)` with `view="atlas"`.
 - Existing canonical record opening remains `openItem(item)`; Atlas record buttons use a finite data attribute handled by the existing `artifactContent` delegated click listener.
 
-- [ ] **Step 1: Write failing tests**
+- [x] **Step 1: Write failing tests**
   - Assert the machine exposes `openAtlas` and opens the Atlas with `currentView="atlas"`.
   - Assert the delegated handler switches lenses and opens selected place/record/trail details.
   - Assert opening a canonical record from Atlas includes `BACK TO ATLAS` and returning restores the same view/state.
   - Assert the standard artifact X/close path does not become a Back action.
-- [ ] **Step 2: Run the focused tests and verify failure**
+- [x] **Step 2: Run the focused tests and verify failure**
   - Run: `node --test tests/atlas-navigation.test.mjs tests/machine-host-architecture.test.mjs`
   - Expected: FAIL because Atlas machine navigation is not wired.
-- [ ] **Step 3: Implement machine integration**
+- [x] **Step 3: Implement machine integration**
   - Add a small Atlas presentation state and contextual return snapshot.
   - Add Atlas delegated click actions for lens, record, place, trail, search and source-open interactions.
   - When a record opens from Atlas, prepend a contextual Back control; do not change the X button semantics.
   - Route existing map/timeline entry shortcuts that are intended to mean exploration into Atlas / Territory. Keep any lower-level map renderer API intact.
   - Bind the existing map pan/zoom controller when Territory is rendered.
-- [ ] **Step 4: Run focused tests**
+- [x] **Step 4: Run focused tests**
   - Run: `node --test tests/atlas-navigation.test.mjs tests/machine-host-architecture.test.mjs tests/temporal-chronology.test.mjs`
   - Expected: all focused tests pass.
 
@@ -99,17 +99,17 @@
 - Modify: `index.html`
 - Test: `tests/atlas-navigation.test.mjs`
 
-- [ ] **Step 1: Add stylesheet/loader registration assertions**
+- [x] **Step 1: Add stylesheet/loader registration assertions**
   - Assert `index.html` includes `css/atlas.css` and loads `js/atlas.js` after its dependencies but before `js/machine.js`.
   - Expected: FAIL before registration is added.
-- [ ] **Step 2: Implement Atlas CRT styling**
+- [x] **Step 2: Implement Atlas CRT styling**
   - Use the existing CRT visual language, CSS custom properties, restrained line work, readable relationship rows and compact lens navigation.
   - Preserve the existing map and chronology module styles; do not globally restyle their internals.
   - Provide narrow-screen wrapping and adequate touch targets; focus-visible states; reduced-motion fallback.
-- [ ] **Step 3: Register Atlas assets**
+- [x] **Step 3: Register Atlas assets**
   - Add the stylesheet next to the existing chronology/map styles.
   - Load `js/atlas.js` after `map.js`, `temporal.js`, `discovery.js`, `relationships.js`, and `geography.js`, and before `machine.js`.
-- [ ] **Step 4: Run focused tests**
+- [x] **Step 4: Run focused tests**
   - Run: `node --test tests/atlas-navigation.test.mjs tests/machine-host-architecture.test.mjs tests/temporal-chronology.test.mjs`
   - Expected: all focused tests pass.
 
@@ -119,14 +119,24 @@
 - Inspect/update only in-scope failures.
 - Preserve all existing archive/game data.
 
-- [ ] **Step 1: Run the full Node suite**
+- [x] **Step 1: Run the full Node suite**
   - Run: `node --test tests/*.test.mjs`
   - Expected: all tests pass; report any unrelated pre-existing failures by exact test name.
 - [ ] **Step 2: Run GitHub Actions on exact `game-design` head**
   - Confirm the archive regression workflow and desktop/mobile Chromium QA run on the latest commit.
   - Expected: Atlas navigation, map canvas, chronology, record opening, return paths, Home and eight physical controls are not regressed.
-- [ ] **Step 3: Review diff and source invariants**
+- [x] **Step 3: Review diff and source invariants**
   - Confirm no changes to canonical archive, place, record-link, place-link, event or trail data.
   - Confirm no browser navigation, guessed coordinates, generated edges or speculative route geometry.
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
   - Keep each task's test and implementation changes committed on `game-design` with focused messages.
+
+## Verification record — 7 December 2026
+
+**Implementation head:** `5984b438009760686aaafdd7d41b0bf0a22a8aba` (subsequent plan-only documentation update may follow).
+
+- Atlas unit/integration and full Node regression suite: **209 passed, 0 failed**.
+- Desktop/mobile Chromium Atlas browser QA: **passed**. Territory reports 67 placed pins, zero outside map bounds, legend 12px desktop / 10px mobile. The tested constellation exposes 21 direct source relationships, separate place membership and no graph lines. Chronicle uses all 384 canonical records with source date precision. Trajectories preserve authored order without route geometry.
+- Offline-shell generation/check, document indexes, media manifest, sitemap/SEO and interface hierarchy checks: **passed**.
+- The separate archive-content integrity validator remains **failing on canonical source issues outside this implementation**: plain-text photo IDs in descriptions (photo-277, photo-289, photo-272), photo-180 timestamp/filename mismatch, invalid structured-document records (kadoya-shoten-miura, japan-trip-2026), unresolved document media/record references, and incomplete Kadoya connected-record references. Canonical archive/editorial/event/relationship source data was not modified to mask these failures.
+- No merge to `main` and no deployment were performed.
