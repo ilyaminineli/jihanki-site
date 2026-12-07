@@ -4,6 +4,8 @@ The archive is split into independently addressable catalogue, event, document a
 
 - `archive/collections/*.js` contains the canonical media catalogue, split by the original nine catalogue groups. Stable record IDs, media paths, dates, categories and light metadata remain unchanged.
 - `archive.js` is a compatibility adapter only. It reconstructs `window.ARCHIVE` and `window.JIHANKI_ARCHIVE` after the collection scripts have loaded. Do not edit it as a record source.
+- `../js/archive-catalogue.js` publishes `window.JIHANKI_ARCHIVE_CATALOGUE`, a read/query surface with `groups`, `all()`, `get(id)`, `group(name)`, `byCategory(category)` and `count()`. The returned arrays are copies; the record objects remain canonical shared references and must not be mutated by consumers.
+- The catalogue access migration is staged. `machine.js`, `relationships.js`, `discovery.js`, `temporal.js` and `soundscape.js` prefer the new API and retain legacy-global fallbacks. Do not assume every runtime caller has migrated yet.
 - `documents/index.json` maps stable long-form document IDs to individual content files and editorial sidecars.
 - `documents/search-index.json` is generated from visitor-facing document content. It contains per-document search terms, not document prose.
 - `events/index.json` is a generated date-oriented projection of event and diary documents.
@@ -59,7 +61,7 @@ The archive validator reads document bodies and editorial sidecars independently
 
 ## Catalogue records, relationships, geography and media
 
-A catalogue record opens a long-form document through its stable `documentId`. Do not copy document prose into `archive.js`. Stable archive record IDs are used by `js/relationships.js` for typed cross-references; shared geography alone is not a record relationship.
+A catalogue record opens a long-form document through its stable `documentId`. Do not copy document prose into `archive/collections/*.js` or the `archive.js` compatibility adapter. Stable archive record IDs are used by `js/relationships.js` for typed cross-references; shared geography alone is not a record relationship.
 
 The eight physical selectors and their aliases are defined in `js/categories.js`. Supported stock states are `new`, `available`, `low-stock`, `sold-out`, `restocking`, `archived` and `withdrawn`. Purchases and collections remain browser-local because the site has no backend.
 
@@ -73,7 +75,7 @@ The long-term direction is to attach optional contextual affordances to canonica
 
 The proposed model is:
 
-- Canonical archive record remains in `data/archive.js` until the M13 catalogue migration is designed, tested and accepted.
+- Canonical archive records are authored in `data/archive/collections/*.js`; `data/archive.js` reconstructs the legacy global API. `js/archive-catalogue.js` is the current read/query seam. Keep the adapter and legacy globals until every caller has been reviewed and a separately accepted retirement change is justified.
 - Existing long-form bodies remain in `data/documents/` and `data/events/` through the M10 manifest/index model.
 - Typed relationships remain in `data/relationships/`; there must be one authoritative graph.
 - A future experience profile may reference an entity ID and declare optional visitor actions, finite handler IDs, availability, feedback, state effects and persistence scope.
