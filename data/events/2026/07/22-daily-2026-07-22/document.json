@@ -4,10 +4,26 @@
   "documentType": "travel-diary",
   "date": "2026-07-22",
   "status": "source-derived",
-  "languages": ["en"],
+  "languages": [
+    "en"
+  ],
   "projectId": "japan-expedition",
-  "recordIds": ["daily-2026-07-22"],
-  "tags": ["Japan", "Saiko", "SAIKONEON", "jihanki", "Aokigahara"],
+  "recordIds": [
+    "daily-2026-07-22",
+    "photo-275",
+    "photo-276",
+    "photo-277",
+    "photo-278",
+    "photo-279",
+    "photo-280"
+  ],
+  "tags": [
+    "Japan",
+    "Saiko",
+    "SAIKONEON",
+    "jihanki",
+    "Aokigahara"
+  ],
   "sections": [
     {
       "id": "overview",
@@ -195,7 +211,9 @@
         {
           "type": "list",
           "ordered": false,
-          "items": ["Establishing temporary rituals."]
+          "items": [
+            "Establishing temporary rituals."
+          ]
         }
       ]
     },
@@ -396,6 +414,48 @@
             "The public telephone booth in Aokigahara",
             "Tunnels on the bicycle route",
             "The detached wooden room used for recording"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "newly-imported-photo-sequence",
+      "title": "Additional photographs — 22 July",
+      "blocks": [
+        {
+          "type": "gallery",
+          "layout": "strip",
+          "items": [
+            {
+              "src": "media/photo/photos_from_japan/July/22/22.7.26.10.17.jpg",
+              "alt": "Traditional-style tatami room at the first accommodation",
+              "caption": "photo-275"
+            },
+            {
+              "src": "media/photo/photos_from_japan/July/22/22.7.26.10.40.jpg",
+              "alt": "Yamanashi river-area regulations notice near Lake Saiko",
+              "caption": "photo-276"
+            },
+            {
+              "src": "media/photo/photos_from_japan/July/22/22.7.26.12.45-2.jpg",
+              "alt": "Wider view of the outdoor vending-machine stop",
+              "caption": "photo-277"
+            },
+            {
+              "src": "media/photo/photos_from_japan/July/22/22.7.26.13.38.jpg",
+              "alt": "Saiko 16 / Ozuhara debris-flow hazard sign",
+              "caption": "photo-278"
+            },
+            {
+              "src": "media/photo/photos_from_japan/July/22/22.7.26.17.55.jpg",
+              "alt": "National Park Saiko / Aokigahara lodging and boat sign",
+              "caption": "photo-279"
+            },
+            {
+              "src": "media/photo/photos_from_japan/July/22/22.7.26.18.56.jpg",
+              "alt": "Road traffic signs after dark near Lake Saiko",
+              "caption": "photo-280"
+            }
           ]
         }
       ]
