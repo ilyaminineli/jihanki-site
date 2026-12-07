@@ -5,10 +5,7 @@
   "date": "2026",
   "status": "archive",
   "implementationStatus": "migrated",
-  "languages": [
-    "en",
-    "ja"
-  ],
+  "languages": ["en", "ja"],
   "projectId": "japan-trip-2026",
   "recordIds": [
     "daily-2026-07-20",

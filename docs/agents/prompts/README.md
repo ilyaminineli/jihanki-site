@@ -50,7 +50,7 @@ The legacy Archive-Driven Gameplay documents and 5 December milestone snapshots 
 
 ## Recommended sequence
 
-1. **Archive completion first:** use [the archive event and information completion prompt](6.archive_event_completion_and_confirmation_prompt.md) to inventory the current evidence, prepare an event/day review queue and ask the owner specific confirmation questions. It is research/reconciliation work, not permission to invent or write unconfirmed facts.  
+1. **Archive completion first:** use [the archive event and information completion prompt](6.archive_event_completion_and_confirmation_prompt.md) to inventory the current evidence, prepare an event/day review queue and ask the owner specific confirmation questions. It is research/reconciliation work, not permission to invent or write unconfirmed facts.
 2. **Before parallel work:** the project owner or lead prepares a task brief using [the task brief template](../templates/AGENT_TASK_BRIEF_TEMPLATE.md), creates task rows in [the Work Board](../WORK_BOARD.md), and confirms Feature IDs in [the Feature Registry](../FEATURE_REGISTRY.md).
 3. **Specialist assignment:** send exactly one role-specific prompt to each specialist:
    - [Systems Engineer](1.%20first_round_system_engineer_prompt.md)
@@ -66,4 +66,3 @@ The legacy Archive-Driven Gameplay documents and 5 December milestone snapshots 
 6. **Reconciliation:** use [the Integration Coordinator prompt](4.%20integration_coordinator_prompt.md) in a separate coordinator conversation to discover untracked work, reconcile sources, update the registry and prepare the owner review.
 7. **Post-parallel integration:** use [the post-parallel implementation prompt](5.post_parallel_implementation_prompt.md) after the five specialists have contributed, when the task is to connect their code into one functioning application.
 8. **Single lead workflow:** [the lead implementation agent prompt](single_agent/lead_implementation_agent_prompt.md) is for a lead agent who owns an integrated implementation, not a substitute for five separate role assignments.
-

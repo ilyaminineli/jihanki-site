@@ -103,7 +103,6 @@ The first source-group pilot has moved the original nine catalogue groups into `
 
 **Hold point:** `scripts/validate-archive.mjs` still reports 16 content/reference inconsistencies spanning descriptive photo IDs, a capture-time/date conflict, structured-document list/reference/media links and a missing photograph render/search expectation. Those findings must be resolved or explicitly dispositioned against the underlying source evidence. No further catalogue splitting, runtime-module extraction or compatibility-adapter retirement is permitted in this pass. M12 remains the upstream event/day/place/route gate. See [the catalogue parity and stability report](2026-12-07-jihanki-catalogue-parity-and-stability-report.md).
 
-
 ### 13.1 Inventory and dependency analysis
 
 Build a deterministic read-only report from the current archive catalogue and its consumers:

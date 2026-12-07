@@ -37,7 +37,17 @@ function checkUniqueLiteralKeys(source, startMarker, endMarker, label) {
   });
 }
 const archiveSource = read("data/archive.js");
-const archiveTopLevelKeys = ["videos", "photos", "utau", "music", "sound", "fieldSound", "notes", "text", "performance"];
+const archiveTopLevelKeys = [
+  "videos",
+  "photos",
+  "utau",
+  "music",
+  "sound",
+  "fieldSound",
+  "notes",
+  "text",
+  "performance",
+];
 const seenArchiveKeys = new Set(archiveTopLevelKeys);
 const geographySource = read("js/geography.js");
 checkUniqueLiteralKeys(
@@ -54,15 +64,35 @@ checkUniqueLiteralKeys(
 );
 
 try {
-  vm.runInContext(read("data/archive/collections/videos.js"), context, { filename: "data/archive/collections/videos.js" });
-  vm.runInContext(read("data/archive/collections/photos.js"), context, { filename: "data/archive/collections/photos.js" });
-  vm.runInContext(read("data/archive/collections/utau.js"), context, { filename: "data/archive/collections/utau.js" });
-  vm.runInContext(read("data/archive/collections/music.js"), context, { filename: "data/archive/collections/music.js" });
-  vm.runInContext(read("data/archive/collections/sound.js"), context, { filename: "data/archive/collections/sound.js" });
-  vm.runInContext(read("data/archive/collections/field-recordings.js"), context, { filename: "data/archive/collections/field-recordings.js" });
-  vm.runInContext(read("data/archive/collections/notes.js"), context, { filename: "data/archive/collections/notes.js" });
-  vm.runInContext(read("data/archive/collections/texts.js"), context, { filename: "data/archive/collections/texts.js" });
-  vm.runInContext(read("data/archive/collections/performances.js"), context, { filename: "data/archive/collections/performances.js" });
+  vm.runInContext(read("data/archive/collections/videos.js"), context, {
+    filename: "data/archive/collections/videos.js",
+  });
+  vm.runInContext(read("data/archive/collections/photos.js"), context, {
+    filename: "data/archive/collections/photos.js",
+  });
+  vm.runInContext(read("data/archive/collections/utau.js"), context, {
+    filename: "data/archive/collections/utau.js",
+  });
+  vm.runInContext(read("data/archive/collections/music.js"), context, {
+    filename: "data/archive/collections/music.js",
+  });
+  vm.runInContext(read("data/archive/collections/sound.js"), context, {
+    filename: "data/archive/collections/sound.js",
+  });
+  vm.runInContext(
+    read("data/archive/collections/field-recordings.js"),
+    context,
+    { filename: "data/archive/collections/field-recordings.js" },
+  );
+  vm.runInContext(read("data/archive/collections/notes.js"), context, {
+    filename: "data/archive/collections/notes.js",
+  });
+  vm.runInContext(read("data/archive/collections/texts.js"), context, {
+    filename: "data/archive/collections/texts.js",
+  });
+  vm.runInContext(read("data/archive/collections/performances.js"), context, {
+    filename: "data/archive/collections/performances.js",
+  });
   vm.runInContext(read("data/archive.js"), context, {
     filename: "data/archive.js",
   });

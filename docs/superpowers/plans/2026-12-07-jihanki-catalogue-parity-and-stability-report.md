@@ -16,22 +16,23 @@ The first catalogue split is a bounded, reviewable pilot. The nine original cata
 
 The immutable baseline fixture was produced from the original catalogue at base commit `46b706d27787a1e488d52b7bd39bafe61659164f`. The new test executes each collection module and the compatibility adapter, then compares the reconstructed groups and flattened catalogue to that fixture.
 
-| Original group | Records | Canonical source |
-|---|---:|---|
-| videos | 7 | `data/archive/collections/videos.js` |
-| photos | 282 | `data/archive/collections/photos.js` |
-| utau | 4 | `data/archive/collections/utau.js` |
-| music | 6 | `data/archive/collections/music.js` |
-| sound | 17 | `data/archive/collections/sound.js` |
-| fieldSound | 36 | `data/archive/collections/field-recordings.js` |
-| notes | 24 | `data/archive/collections/notes.js` |
-| text | 3 | `data/archive/collections/texts.js` |
-| performance | 4 | `data/archive/collections/performances.js` |
-| **Total** | **383** | |
+| Original group | Records | Canonical source                               |
+| -------------- | ------: | ---------------------------------------------- |
+| videos         |       7 | `data/archive/collections/videos.js`           |
+| photos         |     282 | `data/archive/collections/photos.js`           |
+| utau           |       4 | `data/archive/collections/utau.js`             |
+| music          |       6 | `data/archive/collections/music.js`            |
+| sound          |      17 | `data/archive/collections/sound.js`            |
+| fieldSound     |      36 | `data/archive/collections/field-recordings.js` |
+| notes          |      24 | `data/archive/collections/notes.js`            |
+| text           |       3 | `data/archive/collections/texts.js`            |
+| performance    |       4 | `data/archive/collections/performances.js`     |
+| **Total**      | **383** |                                                |
 
 **Parity result:** 383 records, 383 unique stable IDs, original group order/counts retained, and field-for-field equality with the original snapshot. The migration ledger has one row per ID and records no event/zone association; those associations were not part of this structural move.
 
 Key files:
+
 - `tests/fixtures/archive-catalogue-baseline.json`
 - `tests/modular-archive-catalogue.test.mjs`
 - `data/archive/MIGRATION_LEDGER.json`
@@ -41,22 +42,23 @@ Key files:
 
 At candidate `5007a799eb526c3f63ac80ebb070f15aa01d7e63`:
 
-| Check | Result |
-|---|---|
-| Modular archive field parity | **Passed** |
-| Full Node regression suite | **191 passed; no failing test cases** |
-| Production Cabinet Forecourt/game validation | **Passed** |
-| Sitemap generation and check | **Passed** |
-| SEO metadata and public-route validation | **Passed** |
-| Modular document-index check | **Passed** — 27 public documents indexed; 3 internal documents excluded |
-| Modular document-reader contract tests | **Passed** |
-| Offline service-worker shell | **Passed** — 81 dependencies, generated version `v-b6f9c413` |
-| Interface hierarchy and shell geometry | **Passed** |
-| Media manifest | **Passed** — 368 assets current |
-| Desktop and mobile Chromium QA | **Passed** |
-| Archive, relationship and local-asset integrity | **Not passed** — unresolved findings listed below |
+| Check                                           | Result                                                                  |
+| ----------------------------------------------- | ----------------------------------------------------------------------- |
+| Modular archive field parity                    | **Passed**                                                              |
+| Full Node regression suite                      | **191 passed; no failing test cases**                                   |
+| Production Cabinet Forecourt/game validation    | **Passed**                                                              |
+| Sitemap generation and check                    | **Passed**                                                              |
+| SEO metadata and public-route validation        | **Passed**                                                              |
+| Modular document-index check                    | **Passed** — 27 public documents indexed; 3 internal documents excluded |
+| Modular document-reader contract tests          | **Passed**                                                              |
+| Offline service-worker shell                    | **Passed** — 81 dependencies, generated version `v-b6f9c413`            |
+| Interface hierarchy and shell geometry          | **Passed**                                                              |
+| Media manifest                                  | **Passed** — 368 assets current                                         |
+| Desktop and mobile Chromium QA                  | **Passed**                                                              |
+| Archive, relationship and local-asset integrity | **Not passed** — unresolved findings listed below                       |
 
 CI evidence:
+
 - [QA baseline run 47801022110](https://github.com/ilyaminineli/jihanki-site/actions/runs/47801022110) — passed.
 - [Archive/Browser run 47801022129](https://github.com/ilyaminineli/jihanki-site/actions/runs/47801022129) — desktop/mobile Chromium passed; archive/reference job reached the final integrity validator and failed there.
 
@@ -91,7 +93,6 @@ No date, place, event, relationship or media path was guessed to clear these fai
 6. Remove `data/archive.js` only in a separate reviewed change after every consumer has moved and parity is proven.
 
 **Current stop condition:** no further runtime-module decomposition or catalogue expansion in this pass. Keep the existing application, stable IDs, media paths, machine navigation and compatibility API intact.
-
 
 ## Latest exact-head verification — 7 December 2026
 

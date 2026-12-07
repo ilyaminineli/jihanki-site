@@ -60,17 +60,65 @@ if (Array.isArray(definition)) errors.push(...definition);
 // The engine validates stable game references against the definition. This
 // separate check proves those IDs also resolve to real canonical archive rows.
 const archiveContext = vm.createContext({ window: {} });
-vm.runInContext(await readFile(resolve(root, "data/archive/collections/videos.js"), "utf8"), archiveContext, { filename: "data/archive/collections/videos.js" });
-vm.runInContext(await readFile(resolve(root, "data/archive/collections/photos.js"), "utf8"), archiveContext, { filename: "data/archive/collections/photos.js" });
-vm.runInContext(await readFile(resolve(root, "data/archive/collections/utau.js"), "utf8"), archiveContext, { filename: "data/archive/collections/utau.js" });
-vm.runInContext(await readFile(resolve(root, "data/archive/collections/music.js"), "utf8"), archiveContext, { filename: "data/archive/collections/music.js" });
-vm.runInContext(await readFile(resolve(root, "data/archive/collections/sound.js"), "utf8"), archiveContext, { filename: "data/archive/collections/sound.js" });
-vm.runInContext(await readFile(resolve(root, "data/archive/collections/field-recordings.js"), "utf8"), archiveContext, { filename: "data/archive/collections/field-recordings.js" });
-vm.runInContext(await readFile(resolve(root, "data/archive/collections/notes.js"), "utf8"), archiveContext, { filename: "data/archive/collections/notes.js" });
-vm.runInContext(await readFile(resolve(root, "data/archive/collections/texts.js"), "utf8"), archiveContext, { filename: "data/archive/collections/texts.js" });
-vm.runInContext(await readFile(resolve(root, "data/archive/collections/performances.js"), "utf8"), archiveContext, { filename: "data/archive/collections/performances.js" });
-vm.runInContext(await readFile(resolve(root, "data/archive.js"), "utf8"), archiveContext, { filename: "data/archive.js" });
-const knownIds = new Set((archiveContext.window.JIHANKI_ARCHIVE || []).map(record => record.id));
+vm.runInContext(
+  await readFile(resolve(root, "data/archive/collections/videos.js"), "utf8"),
+  archiveContext,
+  { filename: "data/archive/collections/videos.js" },
+);
+vm.runInContext(
+  await readFile(resolve(root, "data/archive/collections/photos.js"), "utf8"),
+  archiveContext,
+  { filename: "data/archive/collections/photos.js" },
+);
+vm.runInContext(
+  await readFile(resolve(root, "data/archive/collections/utau.js"), "utf8"),
+  archiveContext,
+  { filename: "data/archive/collections/utau.js" },
+);
+vm.runInContext(
+  await readFile(resolve(root, "data/archive/collections/music.js"), "utf8"),
+  archiveContext,
+  { filename: "data/archive/collections/music.js" },
+);
+vm.runInContext(
+  await readFile(resolve(root, "data/archive/collections/sound.js"), "utf8"),
+  archiveContext,
+  { filename: "data/archive/collections/sound.js" },
+);
+vm.runInContext(
+  await readFile(
+    resolve(root, "data/archive/collections/field-recordings.js"),
+    "utf8",
+  ),
+  archiveContext,
+  { filename: "data/archive/collections/field-recordings.js" },
+);
+vm.runInContext(
+  await readFile(resolve(root, "data/archive/collections/notes.js"), "utf8"),
+  archiveContext,
+  { filename: "data/archive/collections/notes.js" },
+);
+vm.runInContext(
+  await readFile(resolve(root, "data/archive/collections/texts.js"), "utf8"),
+  archiveContext,
+  { filename: "data/archive/collections/texts.js" },
+);
+vm.runInContext(
+  await readFile(
+    resolve(root, "data/archive/collections/performances.js"),
+    "utf8",
+  ),
+  archiveContext,
+  { filename: "data/archive/collections/performances.js" },
+);
+vm.runInContext(
+  await readFile(resolve(root, "data/archive.js"), "utf8"),
+  archiveContext,
+  { filename: "data/archive.js" },
+);
+const knownIds = new Set(
+  (archiveContext.window.JIHANKI_ARCHIVE || []).map((record) => record.id),
+);
 for (const id of world.archiveRecordIds || []) {
   if (!knownIds.has(id)) {
     errors.push(

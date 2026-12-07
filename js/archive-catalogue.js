@@ -29,14 +29,20 @@
   GROUPS.forEach((groupName) => {
     const groupRecords = sourceGroups[groupName];
     if (!Array.isArray(groupRecords)) {
-      throw new Error("JIHANKI archive catalogue group is missing: " + groupName);
+      throw new Error(
+        "JIHANKI archive catalogue group is missing: " + groupName,
+      );
     }
     groupRecords.forEach((record) => {
       if (!record || typeof record.id !== "string" || !record.id.trim()) {
-        throw new Error("JIHANKI archive catalogue contains a record without a stable ID");
+        throw new Error(
+          "JIHANKI archive catalogue contains a record without a stable ID",
+        );
       }
       if (byId.has(record.id)) {
-        throw new Error("JIHANKI archive catalogue contains duplicate ID: " + record.id);
+        throw new Error(
+          "JIHANKI archive catalogue contains duplicate ID: " + record.id,
+        );
       }
       byId.set(record.id, record);
     });
@@ -55,10 +61,15 @@
   }
 
   function byCategory(category) {
-    const needle = String(category ?? "").trim().toLowerCase();
+    const needle = String(category ?? "")
+      .trim()
+      .toLowerCase();
     if (!needle) return [];
     return records.filter(
-      (record) => String(record.category || "").trim().toLowerCase() === needle,
+      (record) =>
+        String(record.category || "")
+          .trim()
+          .toLowerCase() === needle,
     );
   }
 

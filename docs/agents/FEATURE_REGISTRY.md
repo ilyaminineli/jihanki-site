@@ -10,7 +10,6 @@
 **Strategic milestone authority:** [M11–M17 Development Milestones](../project/DEVELOPMENT_MILESTONES.md) — archive-first living-world sequence, with the 7 December [architecture](../superpowers/specs/2026-12-07-jihanki-archive-to-immersive-sim-architecture.md) and [execution plan](../superpowers/plans/2026-12-07-jihanki-archive-authoring-and-modularisation-plan.md).  
 **Current data-reconciliation review:** [EXIF/geolocation export review](../PHOTO_GEOLOCATION_EXPORT_REVIEW_2026-12-07.md). This is editorial evidence review, not a new player-facing feature or canonical location store.
 
-
 This is the only implementation/feature registry. Stable IDs JH-FTR-001–022 are retained. The status field distinguishes source implementation from browser evidence, manual acceptance and owner decisions.
 
 Current production source and visitor routes are mapped in the [Runtime and Visitor Experience Map](../implementation/RUNTIME_AND_VISITOR_EXPERIENCE_MAP.md). It distinguishes implemented behavior, automated evidence and still-open human/device acceptance.

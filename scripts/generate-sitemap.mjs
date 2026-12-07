@@ -43,15 +43,57 @@ async function htmlFiles(directory, results = []) {
 
 async function loadPublicWorks() {
   const context = vm.createContext({ window: {} });
-  vm.runInContext(await readFile(join(root, "data/archive/collections/videos.js"), "utf8"), context, { filename: "data/archive/collections/videos.js", timeout: 5000 });
-  vm.runInContext(await readFile(join(root, "data/archive/collections/photos.js"), "utf8"), context, { filename: "data/archive/collections/photos.js", timeout: 5000 });
-  vm.runInContext(await readFile(join(root, "data/archive/collections/utau.js"), "utf8"), context, { filename: "data/archive/collections/utau.js", timeout: 5000 });
-  vm.runInContext(await readFile(join(root, "data/archive/collections/music.js"), "utf8"), context, { filename: "data/archive/collections/music.js", timeout: 5000 });
-  vm.runInContext(await readFile(join(root, "data/archive/collections/sound.js"), "utf8"), context, { filename: "data/archive/collections/sound.js", timeout: 5000 });
-  vm.runInContext(await readFile(join(root, "data/archive/collections/field-recordings.js"), "utf8"), context, { filename: "data/archive/collections/field-recordings.js", timeout: 5000 });
-  vm.runInContext(await readFile(join(root, "data/archive/collections/notes.js"), "utf8"), context, { filename: "data/archive/collections/notes.js", timeout: 5000 });
-  vm.runInContext(await readFile(join(root, "data/archive/collections/texts.js"), "utf8"), context, { filename: "data/archive/collections/texts.js", timeout: 5000 });
-  vm.runInContext(await readFile(join(root, "data/archive/collections/performances.js"), "utf8"), context, { filename: "data/archive/collections/performances.js", timeout: 5000 });
+  vm.runInContext(
+    await readFile(join(root, "data/archive/collections/videos.js"), "utf8"),
+    context,
+    { filename: "data/archive/collections/videos.js", timeout: 5000 },
+  );
+  vm.runInContext(
+    await readFile(join(root, "data/archive/collections/photos.js"), "utf8"),
+    context,
+    { filename: "data/archive/collections/photos.js", timeout: 5000 },
+  );
+  vm.runInContext(
+    await readFile(join(root, "data/archive/collections/utau.js"), "utf8"),
+    context,
+    { filename: "data/archive/collections/utau.js", timeout: 5000 },
+  );
+  vm.runInContext(
+    await readFile(join(root, "data/archive/collections/music.js"), "utf8"),
+    context,
+    { filename: "data/archive/collections/music.js", timeout: 5000 },
+  );
+  vm.runInContext(
+    await readFile(join(root, "data/archive/collections/sound.js"), "utf8"),
+    context,
+    { filename: "data/archive/collections/sound.js", timeout: 5000 },
+  );
+  vm.runInContext(
+    await readFile(
+      join(root, "data/archive/collections/field-recordings.js"),
+      "utf8",
+    ),
+    context,
+    { filename: "data/archive/collections/field-recordings.js", timeout: 5000 },
+  );
+  vm.runInContext(
+    await readFile(join(root, "data/archive/collections/notes.js"), "utf8"),
+    context,
+    { filename: "data/archive/collections/notes.js", timeout: 5000 },
+  );
+  vm.runInContext(
+    await readFile(join(root, "data/archive/collections/texts.js"), "utf8"),
+    context,
+    { filename: "data/archive/collections/texts.js", timeout: 5000 },
+  );
+  vm.runInContext(
+    await readFile(
+      join(root, "data/archive/collections/performances.js"),
+      "utf8",
+    ),
+    context,
+    { filename: "data/archive/collections/performances.js", timeout: 5000 },
+  );
   const javascript = await readFile(join(root, "data/archive.js"), "utf8");
   vm.runInContext(javascript, context, {
     filename: "data/archive.js",

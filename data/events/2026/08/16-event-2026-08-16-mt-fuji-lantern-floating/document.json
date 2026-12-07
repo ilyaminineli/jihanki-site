@@ -4,9 +4,7 @@
   "documentType": "event-memory",
   "date": "2026-08-16",
   "status": "source-derived",
-  "languages": [
-    "en"
-  ],
+  "languages": ["en"],
   "projectId": "japan-expedition",
   "recordIds": [
     "event-2026-08-16-mt-fuji-lantern-floating",

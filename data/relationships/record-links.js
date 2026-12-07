@@ -140,7 +140,11 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       kind: "documented-visit-photograph",
       label: "UENO CASTLE / ILLUMINATED KEEP",
     },
-    { id: "photo-272", kind: "documented-visit-photograph", label: "SHINSAIBASHI / STREET SEQUENCE" },
+    {
+      id: "photo-272",
+      kind: "documented-visit-photograph",
+      label: "SHINSAIBASHI / STREET SEQUENCE",
+    },
   ],
 
   "dynakyris-japan-corroborations": [
@@ -182,12 +186,36 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       kind: "project-origin-memory",
       label: "FIRST JIHANKI / PROJECT ORIGIN",
     },
-    { id: "photo-275", kind: "dated-field-photograph", label: "FIRST ACCOMMODATION / TATAMI ROOM" },
-    { id: "photo-276", kind: "dated-field-photograph", label: "LAKE SAIKO / RIVER NOTICE" },
-    { id: "photo-277", kind: "dated-field-photograph", label: "VENDING MACHINE STOP / WIDE VIEW" },
-    { id: "photo-278", kind: "dated-field-photograph", label: "SAIKO / DEBRIS-FLOW HAZARD SIGN" },
-    { id: "photo-279", kind: "dated-field-photograph", label: "SAIKO / AOKIGAHARA WAYFINDING" },
-    { id: "photo-280", kind: "dated-field-photograph", label: "LAKE SAIKO / NIGHT ROAD SIGNS" },
+    {
+      id: "photo-275",
+      kind: "dated-field-photograph",
+      label: "FIRST ACCOMMODATION / TATAMI ROOM",
+    },
+    {
+      id: "photo-276",
+      kind: "dated-field-photograph",
+      label: "LAKE SAIKO / RIVER NOTICE",
+    },
+    {
+      id: "photo-277",
+      kind: "dated-field-photograph",
+      label: "VENDING MACHINE STOP / WIDE VIEW",
+    },
+    {
+      id: "photo-278",
+      kind: "dated-field-photograph",
+      label: "SAIKO / DEBRIS-FLOW HAZARD SIGN",
+    },
+    {
+      id: "photo-279",
+      kind: "dated-field-photograph",
+      label: "SAIKO / AOKIGAHARA WAYFINDING",
+    },
+    {
+      id: "photo-280",
+      kind: "dated-field-photograph",
+      label: "LAKE SAIKO / NIGHT ROAD SIGNS",
+    },
   ],
 
   "first-jihanki-note": [
@@ -425,7 +453,11 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       kind: "ritual-return",
       label: "LAST RECORDED RITUAL",
     },
-    { id: "photo-285", kind: "ascent-photograph", label: "MOUNT ASHIWADA / TIMBER LOOKOUT" },
+    {
+      id: "photo-285",
+      kind: "ascent-photograph",
+      label: "MOUNT ASHIWADA / TIMBER LOOKOUT",
+    },
   ],
   "daily-2026-08-18": [
     {
@@ -468,7 +500,11 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       kind: "later-visit-by-local-host",
       label: "KOBA-SAN / LATER DRIVE",
     },
-    { id: "photo-281", kind: "field-photograph", label: "YAMANASHI / FOREST FOOTPATH" },
+    {
+      id: "photo-281",
+      kind: "field-photograph",
+      label: "YAMANASHI / FOREST FOOTPATH",
+    },
   ],
   "daily-2026-08-03": [
     {
@@ -831,7 +867,11 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       kind: "same-tunnel-location",
       label: "NIIKURA TUNNEL / EARLIER PHOTOGRAPH",
     },
-    { id: "photo-289", kind: "detail-photograph", label: "NIIKURA TUNNEL / R-7 SOS PHONE CLOSE-UP" },
+    {
+      id: "photo-289",
+      kind: "detail-photograph",
+      label: "NIIKURA TUNNEL / R-7 SOS PHONE CLOSE-UP",
+    },
   ],
   "photo-182": [
     {
@@ -1272,8 +1312,16 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       kind: "shared-concept",
       label: "JIHANKI / RESPAWN-POINT MOTIF",
     },
-    { id: "photo-273", kind: "journey-photograph", label: "KATORI JINGU APPROACH / 19 AUGUST" },
-    { id: "photo-274", kind: "journey-photograph", label: "KATORI STATION / 19 AUGUST" },
+    {
+      id: "photo-273",
+      kind: "journey-photograph",
+      label: "KATORI JINGU APPROACH / 19 AUGUST",
+    },
+    {
+      id: "photo-274",
+      kind: "journey-photograph",
+      label: "KATORI STATION / 19 AUGUST",
+    },
   ],
   "takismana-fujisan": [
     {
@@ -2055,14 +2103,38 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
     },
   ],
   "daily-2026-07-26": [
-    { id: "photo-282", kind: "roadside-photograph", label: "KAWAGUCHIKO / STONE WALL AND HOUSE" },
-    { id: "photo-283", kind: "museum-photograph", label: "NOSTALGIC TOYS MUSEUM / ROBOT DISPLAY" },
-    { id: "photo-284", kind: "campsite-signage", label: "QUIET HOURS / FIREWORKS PROHIBITION" },
+    {
+      id: "photo-282",
+      kind: "roadside-photograph",
+      label: "KAWAGUCHIKO / STONE WALL AND HOUSE",
+    },
+    {
+      id: "photo-283",
+      kind: "museum-photograph",
+      label: "NOSTALGIC TOYS MUSEUM / ROBOT DISPLAY",
+    },
+    {
+      id: "photo-284",
+      kind: "campsite-signage",
+      label: "QUIET HOURS / FIREWORKS PROHIBITION",
+    },
   ],
   "daily-2026-07-28": [
-    { id: "photo-224", kind: "roadside-photograph", label: "BAMIYAN SIGN / KAWAGUCHIKO–TOKYO JOURNEY" },
+    {
+      id: "photo-224",
+      kind: "roadside-photograph",
+      label: "BAMIYAN SIGN / KAWAGUCHIKO–TOKYO JOURNEY",
+    },
     { id: "photo-286", kind: "roadside-photograph", label: "TILED PLANTER" },
-    { id: "photo-287", kind: "roadside-photograph", label: "SPORTS BOX BUILDING" },
-    { id: "photo-288", kind: "roadside-photograph", label: "JA BUILDING / BILLBOARD" },
+    {
+      id: "photo-287",
+      kind: "roadside-photograph",
+      label: "SPORTS BOX BUILDING",
+    },
+    {
+      id: "photo-288",
+      kind: "roadside-photograph",
+      label: "JA BUILDING / BILLBOARD",
+    },
   ],
 };

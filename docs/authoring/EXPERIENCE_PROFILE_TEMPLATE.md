@@ -44,7 +44,7 @@ For each proposed action:
 | Persistence          | transient / encounter-local / visitor-local / authored                                      |
 | Truth boundary       | What the result may and may not claim                                                       |
 | Evidence basis       | Exact source IDs, export filenames, GPS accuracy or owner attribution, where relevant       |
-| Time semantics       | Capture / event occurrence / day chapter / inscription / import, with precision and source |
+| Time semantics       | Capture / event occurrence / day chapter / inscription / import, with precision and source  |
 | Accessibility        | Keyboard/touch route, accessible name and non-audio alternative                             |
 | Return path          | How to return to the source or previous context                                             |
 

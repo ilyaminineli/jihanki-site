@@ -122,9 +122,7 @@
     const records =
       window.JIHANKI_ARCHIVE_CATALOGUE?.all?.() || window.JIHANKI_ARCHIVE;
     return Array.isArray(records)
-      ? records.filter(
-          (item) => item && typeof item.id === "string" && item.id,
-        )
+      ? records.filter((item) => item && typeof item.id === "string" && item.id)
       : [];
   }
 

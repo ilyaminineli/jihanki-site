@@ -25,18 +25,18 @@ The larger runtime remains mixed-responsibility. The largest extraction target i
 
 The nine original catalogue groups are represented by these canonical source modules:
 
-| Original group | Records | Canonical module |
-|---|---:|---|
-| videos | 7 | `data/archive/collections/videos.js` |
-| photos | 282 | `data/archive/collections/photos.js` |
-| utau | 4 | `data/archive/collections/utau.js` |
-| music | 6 | `data/archive/collections/music.js` |
-| sound | 17 | `data/archive/collections/sound.js` |
-| fieldSound | 36 | `data/archive/collections/field-recordings.js` |
-| notes | 24 | `data/archive/collections/notes.js` |
-| text | 3 | `data/archive/collections/texts.js` |
-| performance | 4 | `data/archive/collections/performances.js` |
-| **Total** | **383** | |
+| Original group | Records | Canonical module                               |
+| -------------- | ------: | ---------------------------------------------- |
+| videos         |       7 | `data/archive/collections/videos.js`           |
+| photos         |     282 | `data/archive/collections/photos.js`           |
+| utau           |       4 | `data/archive/collections/utau.js`             |
+| music          |       6 | `data/archive/collections/music.js`            |
+| sound          |      17 | `data/archive/collections/sound.js`            |
+| fieldSound     |      36 | `data/archive/collections/field-recordings.js` |
+| notes          |      24 | `data/archive/collections/notes.js`            |
+| text           |       3 | `data/archive/collections/texts.js`            |
+| performance    |       4 | `data/archive/collections/performances.js`     |
+| **Total**      | **383** |                                                |
 
 Stable IDs, original group order and record order are retained. The parity test compares reconstructed records to `tests/fixtures/archive-catalogue-baseline.json`. `data/archive/MIGRATION_LEDGER.json` contains 383 rows and identifies the original source group and canonical module for every stable ID.
 
@@ -44,15 +44,15 @@ The ledger's event and zone associations are null/unassigned. This is an honest 
 
 ### 2.2 Other data authorities
 
-| Path | Current responsibility | Boundary |
-|---|---|---|
-| `data/documents/` | M10 document manifest, bodies and generated search index | Completed system; do not repeat or reformat the migration |
-| `data/events/` | 18 dated/event document bodies and generated event index | Existing source material; full day/event semantics remain an M12 contract |
-| `data/editorial/` | Provenance, claims, citations and editorial review sidecars | Maintenance/evidence content; not visitor body prose or a second archive |
-| `data/relationships/` | Record links, place links and trails | Single typed relationship authority; do not clone edges into game data |
-| `data/game/` | Existing world definitions and game schemas | Production game data; not a substitute for archive facts |
-| `data/media-manifest.json` | Generated file sizes and Git blob identities beneath `media/` | Generated integrity projection; regenerate with its builder |
-| `media/` | Physical media paths and storage groupings | Preserve paths unless a separately verified reference migration is approved |
+| Path                       | Current responsibility                                        | Boundary                                                                    |
+| -------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `data/documents/`          | M10 document manifest, bodies and generated search index      | Completed system; do not repeat or reformat the migration                   |
+| `data/events/`             | 18 dated/event document bodies and generated event index      | Existing source material; full day/event semantics remain an M12 contract   |
+| `data/editorial/`          | Provenance, claims, citations and editorial review sidecars   | Maintenance/evidence content; not visitor body prose or a second archive    |
+| `data/relationships/`      | Record links, place links and trails                          | Single typed relationship authority; do not clone edges into game data      |
+| `data/game/`               | Existing world definitions and game schemas                   | Production game data; not a substitute for archive facts                    |
+| `data/media-manifest.json` | Generated file sizes and Git blob identities beneath `media/` | Generated integrity projection; regenerate with its builder                 |
+| `media/`                   | Physical media paths and storage groupings                    | Preserve paths unless a separately verified reference migration is approved |
 
 The document manifest currently accounts for 30 body files, with public search excluding three internal documents. The event tree contains 18 dated/event bodies. Their generated indexes remain derived outputs, not separate prose stores.
 
@@ -81,14 +81,14 @@ Do not promote a folder name such as `aokigahara` or `mt_fuji_panoramic_ropeway`
 
 `js/archive-catalogue.js` adds `window.JIHANKI_ARCHIVE_CATALOGUE` with this current contract:
 
-| Method/property | Behavior |
-|---|---|
-| `groups` | Frozen array of the nine original group keys |
-| `all()` | Shallow copy of the flattened canonical record array |
-| `get(id)` | Canonical record object by stable ID, or `null` |
-| `group(name)` | Shallow copy of the selected original group, or an empty array |
-| `byCategory(category)` | Records whose category matches case-insensitively |
-| `count()` | Number of unique indexed IDs |
+| Method/property        | Behavior                                                       |
+| ---------------------- | -------------------------------------------------------------- |
+| `groups`               | Frozen array of the nine original group keys                   |
+| `all()`                | Shallow copy of the flattened canonical record array           |
+| `get(id)`              | Canonical record object by stable ID, or `null`                |
+| `group(name)`          | Shallow copy of the selected original group, or an empty array |
+| `byCategory(category)` | Records whose category matches case-insensitively              |
+| `count()`              | Number of unique indexed IDs                                   |
 
 The facade exposes no write methods. Array results are copies, but individual record objects are shared canonical objects; deep immutability is **not** enforced. Consumers must treat them as read-only. The index is built once during page initialisation, consistent with the static catalogue.
 
@@ -108,28 +108,28 @@ The entry script is loaded after `data/archive.js` and before other archive cons
 
 The following are substantial modules in the current tree. Sizes are approximate byte sizes from the inspected tree; they are useful for locating review effort, not as automatic split criteria.
 
-| Module | Approx. size | Primary responsibility / observation |
-|---|---:|---|
-| `js/machine.js` | 96.7 KB | Cabinet/controller, screen and artifact rendering, navigation, transaction/dispense flows, museum/collection, maintenance and game bridge; highest mixed-responsibility risk |
-| `js/game/cabinet-host.mjs` | 76.5 KB | Mounted browser host adapter, game integration, scene/dialog lifecycle, input/focus and return behavior |
-| `js/game-engine.js` | 46.3 KB | Classic production game engine/API; keep its state contract stable |
-| `js/map.js` | 44.8 KB | Memory Map rendering, layout, viewport/gesture handling and relationship presentation |
-| `js/game/core.mjs` | 31.4 KB | Unmounted legacy ESM game core; not the production authority |
-| `js/game-save.js` | 27.9 KB | Browser-local production save persistence and migration |
-| `js/geography.js` | 24.2 KB | Geographic index/lookups from current archive data |
-| `js/archive-documents.js` | 23.5 KB | M10 document loading, lazy retrieval, rendering and search contract; retain |
-| `js/soundscape.js` | 23.4 KB | Soundscape selection and playback orchestration |
-| `js/game/app.mjs` | 19.9 KB | Unmounted legacy ESM application shell |
-| `js/collection.js` | 16.9 KB | Visitor-local collection and shelves |
-| `js/game/action-map.mjs` | 15.6 KB | Legacy ESM action mapping; preserve pending compatibility decision |
-| `js/media-record.js` | 15.3 KB | Media record presentation helpers |
-| `js/museum.js` | 15.1 KB | Personal collection/museum behavior |
-| `js/temporal.js` | 13.2 KB | Chronology indexing and presentation |
-| `js/game-state.js` | 12.1 KB | Production game state creation/validation |
-| `js/interaction-model.js` | 11.1 KB | Existing machine transaction/view transition contract; already separated |
-| `js/relationships.js` | 5.2 KB | Typed relationship access and validation |
-| `js/discovery.js` | 5.9 KB | Archive evidence/search discovery and relationship traversal |
-| `js/archive-catalogue.js` | 1.9 KB | New read/query facade over canonical catalogue |
+| Module                     | Approx. size | Primary responsibility / observation                                                                                                                                         |
+| -------------------------- | -----------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `js/machine.js`            |      96.7 KB | Cabinet/controller, screen and artifact rendering, navigation, transaction/dispense flows, museum/collection, maintenance and game bridge; highest mixed-responsibility risk |
+| `js/game/cabinet-host.mjs` |      76.5 KB | Mounted browser host adapter, game integration, scene/dialog lifecycle, input/focus and return behavior                                                                      |
+| `js/game-engine.js`        |      46.3 KB | Classic production game engine/API; keep its state contract stable                                                                                                           |
+| `js/map.js`                |      44.8 KB | Memory Map rendering, layout, viewport/gesture handling and relationship presentation                                                                                        |
+| `js/game/core.mjs`         |      31.4 KB | Unmounted legacy ESM game core; not the production authority                                                                                                                 |
+| `js/game-save.js`          |      27.9 KB | Browser-local production save persistence and migration                                                                                                                      |
+| `js/geography.js`          |      24.2 KB | Geographic index/lookups from current archive data                                                                                                                           |
+| `js/archive-documents.js`  |      23.5 KB | M10 document loading, lazy retrieval, rendering and search contract; retain                                                                                                  |
+| `js/soundscape.js`         |      23.4 KB | Soundscape selection and playback orchestration                                                                                                                              |
+| `js/game/app.mjs`          |      19.9 KB | Unmounted legacy ESM application shell                                                                                                                                       |
+| `js/collection.js`         |      16.9 KB | Visitor-local collection and shelves                                                                                                                                         |
+| `js/game/action-map.mjs`   |      15.6 KB | Legacy ESM action mapping; preserve pending compatibility decision                                                                                                           |
+| `js/media-record.js`       |      15.3 KB | Media record presentation helpers                                                                                                                                            |
+| `js/museum.js`             |      15.1 KB | Personal collection/museum behavior                                                                                                                                          |
+| `js/temporal.js`           |      13.2 KB | Chronology indexing and presentation                                                                                                                                         |
+| `js/game-state.js`         |      12.1 KB | Production game state creation/validation                                                                                                                                    |
+| `js/interaction-model.js`  |      11.1 KB | Existing machine transaction/view transition contract; already separated                                                                                                     |
+| `js/relationships.js`      |       5.2 KB | Typed relationship access and validation                                                                                                                                     |
+| `js/discovery.js`          |       5.9 KB | Archive evidence/search discovery and relationship traversal                                                                                                                 |
+| `js/archive-catalogue.js`  |       1.9 KB | New read/query facade over canonical catalogue                                                                                                                               |
 
 The runtime is not uniformly monolithic. Several focused modules already own a coherent concern and should remain intact unless a concrete testable boundary is found.
 
@@ -162,18 +162,18 @@ This order is a hidden dependency graph: most classic modules publish `window.JI
 
 ## 5. Consolidation and deconsolidation risk register
 
-| Risk | Why it matters | Required control |
-|---|---|---|
-| Treating dates/folders as event truth | Capture time, day chapter, occurrence and media folder are different facts | M11 evidence plus M12 typed schema; preserve unknown |
-| Treating folder names as place/zone proof | A path can organise a set without establishing an exact venue or every contained file's location | Keep physical grouping separate from place, event zone and world zone |
-| Removing legacy globals too early | Existing classic scripts and tests still depend on them | Migrate call sites incrementally; retain adapter and fallback until exact-head proof |
-| Splitting `machine.js` mechanically | It coordinates transactions, dialogs, map and game return paths | Build function/call-site/state ownership map and extract one bounded responsibility at a time |
-| Splitting `cabinet-host.mjs` without a host contract | Input, focus, modal, save and return lifecycles cross component boundaries | Preserve public machine host adapter and add direct host tests before moving code |
-| Duplicating relationship data | Different graphs would diverge and invalidate discovery | Keep the existing typed graph as single authority |
-| Reworking M10 documents | Would add risk without solving the current event/zone gap | Keep the current document manifest, lazy loading, sidecars and search index |
-| Conflating machine events with history | Browser-local state is not documentary chronology | Keep `js/events.js` local and `data/events/` archival |
-| Activating the legacy ESM runtime | Could create competing game/save authorities | Maintain current classic production runtime pending a compatibility decision |
-| Generated assets become stale | Service-worker and media manifests affect offline correctness and integrity checks | Always run deterministic builders and their `--check` modes after dependency/media changes |
+| Risk                                                 | Why it matters                                                                                   | Required control                                                                              |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| Treating dates/folders as event truth                | Capture time, day chapter, occurrence and media folder are different facts                       | M11 evidence plus M12 typed schema; preserve unknown                                          |
+| Treating folder names as place/zone proof            | A path can organise a set without establishing an exact venue or every contained file's location | Keep physical grouping separate from place, event zone and world zone                         |
+| Removing legacy globals too early                    | Existing classic scripts and tests still depend on them                                          | Migrate call sites incrementally; retain adapter and fallback until exact-head proof          |
+| Splitting `machine.js` mechanically                  | It coordinates transactions, dialogs, map and game return paths                                  | Build function/call-site/state ownership map and extract one bounded responsibility at a time |
+| Splitting `cabinet-host.mjs` without a host contract | Input, focus, modal, save and return lifecycles cross component boundaries                       | Preserve public machine host adapter and add direct host tests before moving code             |
+| Duplicating relationship data                        | Different graphs would diverge and invalidate discovery                                          | Keep the existing typed graph as single authority                                             |
+| Reworking M10 documents                              | Would add risk without solving the current event/zone gap                                        | Keep the current document manifest, lazy loading, sidecars and search index                   |
+| Conflating machine events with history               | Browser-local state is not documentary chronology                                                | Keep `js/events.js` local and `data/events/` archival                                         |
+| Activating the legacy ESM runtime                    | Could create competing game/save authorities                                                     | Maintain current classic production runtime pending a compatibility decision                  |
+| Generated assets become stale                        | Service-worker and media manifests affect offline correctness and integrity checks               | Always run deterministic builders and their `--check` modes after dependency/media changes    |
 
 ## 6. Target architecture and contracts
 
@@ -197,24 +197,29 @@ A day/event contract must allow multiple events per day, multi-day events, sever
 The following is an implementation sequence, not an authorization to bypass the M11/M12 gates:
 
 ### Gate A — close current evidence and integrity findings
+
 - Review every finding in the catalogue parity/stability report against the actual document body, media asset, EXIF/source record and relationship authority.
 - Fix only structurally unambiguous link/path/render defects. Date, venue, event, participant and relationship claims require supporting evidence or an explicit owner decision.
 - Re-run the full archive workflow and preserve its exact-head output.
 
 ### Gate B — complete M12 event/day/place/route semantics
+
 - Define day, event, place, route and typed reference contracts.
 - Separate source GPS, reviewed place assignment and visitor-facing label.
 - Pilot one source-rich event/day/zone cluster after owner confirmation.
 - Keep unassigned records unassigned when the evidence does not support a link.
 
 ### Gate C — close M13 catalogue/runtime access
+
 - Finish a complete call-site inventory of every `window.ARCHIVE` and `window.JIHANKI_ARCHIVE` read.
 - Migrate each consumer behind the catalogue access contract, with explicit exceptions and compatibility tests.
 - Extend parity and media/document/reference tests to cover every consumer.
 - Keep `data/archive.js` and legacy globals until all consumers and public contracts are proven; retire only in a separately reviewed change.
 
 ### Gate D — deconsolidate mixed runtime responsibilities
+
 Only after gates A–C:
+
 - Split `machine.js` by bounded ownership, likely beginning with archive-viewer/query presentation versus machine transaction/dispense orchestration. Keep DOM/return/focus semantics in the existing host boundary.
 - Evaluate `cabinet-host.mjs` only after its lifecycle and public contracts are covered by direct tests.
 - Split `map.js` only if pure spatial layout, viewport/gesture handling and DOM presentation can be separated without changing the map's visitor behavior.
@@ -222,6 +227,7 @@ Only after gates A–C:
 - Avoid new generic frameworks, unnecessary one-file-per-record layouts and parallel runtime shells.
 
 ### Gate E — prepare M14/M15 without bypassing them
+
 - Specify profile/handler/state contracts and validation.
 - Reuse current machine, inventory, audio, receipt, collection, geography and relationship APIs.
 - Keep production experience profiles gated until the validator, registry, runtime contract and pilot are accepted.

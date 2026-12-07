@@ -13,15 +13,15 @@ This folder explains how to find, edit, validate and extend JIHANKI's canonical 
 
 ## Current source-of-truth map
 
-| Content                                    | Canonical owner now                                        | Editing rule                                                                     |
-| ------------------------------------------ | ---------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Content                                    | Canonical owner now                                        | Editing rule                                                                                                                               |
+| ------------------------------------------ | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | Catalogue records and stable archive IDs   | `data/archive/collections/*.js`                            | Edit the owning source-group module; preserve IDs and metadata; do not edit the compatibility adapter or duplicate records in a game scene |
-| Long-form visitor documents                | Individual files referenced by `data/documents/index.json` | Edit the body file; do not edit generated indexes by hand                        |
-| Dated diaries and event accounts           | Individual files referenced by `data/events/index.json`    | Preserve the date precision actually supported by the source                     |
-| Editorial provenance, claims and citations | `data/editorial/documents/<id>/editorial.json`             | Maintenance/validation data; not visitor-facing copy and not secret              |
-| Record relationships                       | `data/relationships/`                                      | Keep one typed graph; relationships need an evidence basis and qualified wording |
-| Game world / current investigations        | `data/game/world.json` and `data/game/schemas.json`        | Existing implementation contract; do not add a parallel world database           |
-| Machine behavior and presentation          | Existing owning modules under `js/` and `js/game/`         | Change only through a task brief and explicit owner/API boundary                 |
+| Long-form visitor documents                | Individual files referenced by `data/documents/index.json` | Edit the body file; do not edit generated indexes by hand                                                                                  |
+| Dated diaries and event accounts           | Individual files referenced by `data/events/index.json`    | Preserve the date precision actually supported by the source                                                                               |
+| Editorial provenance, claims and citations | `data/editorial/documents/<id>/editorial.json`             | Maintenance/validation data; not visitor-facing copy and not secret                                                                        |
+| Record relationships                       | `data/relationships/`                                      | Keep one typed graph; relationships need an evidence basis and qualified wording                                                           |
+| Game world / current investigations        | `data/game/world.json` and `data/game/schemas.json`        | Existing implementation contract; do not add a parallel world database                                                                     |
+| Machine behavior and presentation          | Existing owning modules under `js/` and `js/game/`         | Change only through a task brief and explicit owner/API boundary                                                                           |
 
 M10's modular document system is complete. The catalogue has a bounded first-stage split into nine source-group modules under `data/archive/collections/`; it is not a per-entity file store and is not yet accepted as the full M13 migration. `data/archive.js` remains a compatibility adapter. Exact field parity has passed, but repository archive-integrity findings remain open; do not extend the migration or remove the adapter until the acceptance gates are satisfied.
 

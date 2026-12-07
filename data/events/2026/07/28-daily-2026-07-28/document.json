@@ -4,20 +4,10 @@
   "documentType": "travel-diary",
   "date": "2026-07-28",
   "status": "source-derived",
-  "languages": [
-    "en"
-  ],
+  "languages": ["en"],
   "projectId": "japan-expedition",
-  "recordIds": [
-    "daily-2026-07-28",
-    "photo-222"
-  ],
-  "tags": [
-    "Japan",
-    "Tokyo",
-    "Harajuku",
-    "independent music"
-  ],
+  "recordIds": ["daily-2026-07-28", "photo-222"],
+  "tags": ["Japan", "Tokyo", "Harajuku", "independent music"],
   "sections": [
     {
       "id": "second-trip-to-tokyo",

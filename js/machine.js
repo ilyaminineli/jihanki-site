@@ -11,8 +11,7 @@
   const announcer = document.getElementById("machine-announcer");
   const esc = (value) => window.JIHANKI_MARKDOWN.escape(value);
   const catalogue = () => window.JIHANKI_ARCHIVE_CATALOGUE;
-  const allItems = () =>
-    catalogue()?.all?.() || window.JIHANKI_ARCHIVE || [];
+  const allItems = () => catalogue()?.all?.() || window.JIHANKI_ARCHIVE || [];
   const byId = (id) => {
     const live =
       catalogue()?.get?.(id) ||

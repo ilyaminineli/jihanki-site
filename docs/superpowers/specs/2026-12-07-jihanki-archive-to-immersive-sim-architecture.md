@@ -35,17 +35,17 @@ The authoritative sequence is now M11 evidence/event reconciliation, M12 event/d
 
 Every entity has one canonical source. Other systems reference its stable ID and store only their own domain-specific information.
 
-| Domain | Owns | Must not own |
-|---|---|---|
-| Archive record | Media identity, source path, type/category, capture metadata and canonical source metadata | Quest progression, visitor history |
-| Document | Long-form body and content blocks | Duplicate media catalogue |
-| Event/day | Temporal chapter, occurrence identity, documented summary and links to participants/material | Copies of every referenced record |
-| Place | Place identity, coordinates/geometry where supported, naming and geographical precision | Unverified photo interpretations |
-| Person/role | Attributed entity and participation/credit context | Unattributed assumptions |
-| Relationship | Typed edge, endpoints, evidence, confidence and epistemic status | Duplicated record facts |
-| Experience profile | Contextual affordances, compositions and authored framing | Documentary facts |
-| Mechanism | Declared states, inputs, preconditions, transitions and feedback | Arbitrary scripting |
-| Visitor state | Local encounters, saved path, notes, collection and game state | Shared archive truth |
+| Domain             | Owns                                                                                         | Must not own                       |
+| ------------------ | -------------------------------------------------------------------------------------------- | ---------------------------------- |
+| Archive record     | Media identity, source path, type/category, capture metadata and canonical source metadata   | Quest progression, visitor history |
+| Document           | Long-form body and content blocks                                                            | Duplicate media catalogue          |
+| Event/day          | Temporal chapter, occurrence identity, documented summary and links to participants/material | Copies of every referenced record  |
+| Place              | Place identity, coordinates/geometry where supported, naming and geographical precision      | Unverified photo interpretations   |
+| Person/role        | Attributed entity and participation/credit context                                           | Unattributed assumptions           |
+| Relationship       | Typed edge, endpoints, evidence, confidence and epistemic status                             | Duplicated record facts            |
+| Experience profile | Contextual affordances, compositions and authored framing                                    | Documentary facts                  |
+| Mechanism          | Declared states, inputs, preconditions, transitions and feedback                             | Arbitrary scripting                |
+| Visitor state      | Local encounters, saved path, notes, collection and game state                               | Shared archive truth               |
 
 Folders organise authoring. IDs and typed edges describe the world. One photograph must not be copied into several event folders to make it appear in several contexts.
 
@@ -109,6 +109,7 @@ Do not introduce empty or misleading fields simply to satisfy a template. Unknow
 ## 6. Temporal/event model
 
 Distinguish:
+
 1. Capture moment: when the media was made, with source and precision.
 2. Event occurrence: when the represented event happened.
 3. Day/chapter: an editorial grouping for a documented date.
@@ -117,6 +118,7 @@ Distinguish:
 An event can span multiple days; a day can contain many occurrences; a record can reference more than one supported event. Keep current `data/events/index.json` as a projection over canonical documents/events rather than a second body store.
 
 Event dossier sections should cover:
+
 - identity/title and date range/precision;
 - short factual summary and source attribution;
 - places and route segments;
@@ -128,7 +130,6 @@ Event dossier sections should cover:
 - optional experience opportunities.
 
 Keep editorial completion separate from game readiness. An event can be archival-quality and have no game mechanic. A game-ready event can remain uncertain in explicitly identified areas.
-
 
 ## 6A. Geolocation evidence and owner confirmation
 
@@ -147,6 +148,7 @@ The companion document docs/PHOTO_GEOLOCATION_EXPORT_REVIEW_2026-12-07.md holds 
 ## 7. Event and day directory policy
 
 Retain current M10 conventions:
+
 - Exact dated diary/event bodies remain date-addressed under `data/events/YYYY/MM/`.
 - Month-level and multi-day material remains at the actual supported precision; never invent a day.
 - Functional documents remain under `data/documents/`.
@@ -161,6 +163,7 @@ For new event types, use a stable event ID independent of its display title and 
 Extend the existing relationship model rather than introducing competing relationship lists.
 
 Candidate relationship vocabulary (reconcile with current code and schema before adding):
+
 - `same-event`
 - `same-place`
 - `depicts`
@@ -183,6 +186,7 @@ Epistemic classes should distinguish documentary, attributed recollection, suppo
 An experience profile references an existing entity and declares optional contextual affordances. Keep source data neutral and reusable.
 
 Potential profile kinds:
+
 - record profiles;
 - event profiles;
 - place profiles;
@@ -193,6 +197,7 @@ Potential profile kinds:
 An affordance should have stable ID, human-readable verb/target, finite handler ID, optional target reference, availability conditions, deterministic effects, immediate feedback, persistence scope, accessible alternative and return context.
 
 The finite initial handler registry should map to existing subsystem owners:
+
 - open canonical record;
 - follow typed relationship;
 - open place on Memory Map;
@@ -210,6 +215,7 @@ These are design capabilities, not assumed existing function names. M14 must map
 ## 10. Immersive-sim design constraints
 
 The visitor should be able to:
+
 - inspect source material;
 - approach it through map, chronology, category, search, relationship, collection or receipt;
 - compare sources;
@@ -219,6 +225,7 @@ The visitor should be able to:
 - return without losing orientation.
 
 A mechanic is justified only if the source material or machine system gives it a reason. Every mechanic brief must specify:
+
 - source entities and evidence;
 - visitor need and observable action;
 - available affordance and target;
@@ -235,6 +242,7 @@ Prefer multiple valid routes to a conclusion. Do not force all visitors through 
 ## 11. Completeness, review and readiness
 
 Track separate dimensions rather than one global percentage:
+
 - media integrity;
 - source/identity confidence;
 - temporal confidence;
@@ -247,12 +255,14 @@ Track separate dimensions rather than one global percentage:
 - implementation/test status.
 
 Suggested editorial workflow:
+
 - `unreviewed`
 - `identified`
 - `corroborated`
 - `developed`
 
 Suggested interaction readiness:
+
 - `not-considered`
 - `candidate`
 - `designed`
@@ -265,6 +275,7 @@ These are proposed controlled vocabularies. Do not overload current fields until
 ## 12. Authoring workflow and generated tools
 
 M16 should build on schemas and validators before a graphical editor:
+
 - list entity by type/date/place/status;
 - inspect one entity and its incoming/outgoing references;
 - show dependent entities and affected subsystems;
@@ -280,6 +291,7 @@ Generated indexes/registries must have deterministic build and check modes. Keep
 ## 13. Migration strategy
 
 ### M13-A — inventory and parity (no data movement)
+
 1. Extract a report of all record IDs, fields, media paths, dates/precision, locations, document links, relationship references and callsites.
 2. Detect duplicate IDs, near-duplicates, orphan media, missing files, broken document IDs and conflicting metadata without automatic merging.
 3. Identify which callers read which fields.
@@ -287,6 +299,7 @@ Generated indexes/registries must have deterministic build and check modes. Keep
 5. Add a compatibility adapter and parity tests.
 
 ### M13-B — pilot modular catalogue
+
 1. Choose a small, well-understood event cluster spanning multiple media types and records.
 2. Migrate a sample of 10–20 records (or a smaller bounded cluster where that is safer).
 3. Generate manifest and compare every public field against the legacy catalogue.
@@ -294,6 +307,7 @@ Generated indexes/registries must have deterministic build and check modes. Keep
 5. Verify exact IDs, paths, dates and return flows.
 
 ### M13-C — incremental expansion
+
 1. Migrate records by coherent event/day groups.
 2. Keep old API backed by new manifest during transition.
 3. Use generated dependency reports to update references.
@@ -301,6 +315,7 @@ Generated indexes/registries must have deterministic build and check modes. Keep
 5. Delete old source only in a separate reviewed commit after exact-head CI and desktop/mobile browser QA.
 
 ### M14 — interaction profile pilot
+
 1. Select one proven event cluster and one or two record types.
 2. Add schema, strict validator and finite handler map.
 3. Implement only actions with valid subsystem owners.
@@ -308,11 +323,13 @@ Generated indexes/registries must have deterministic build and check modes. Keep
 5. Observe uncoached visitors before broad expansion.
 
 ### M15–M17
+
 Audit system ownership and state; integrate deterministic machine/environment responses; prove one systemic archive experience; build CLI authoring/report/preview workflow.
 
 ## 14. QA gates
 
 Every migration or experience-profile update must validate:
+
 - canonical record count and unique stable IDs;
 - legacy/new parity for all retained fields;
 - all local media paths exist;

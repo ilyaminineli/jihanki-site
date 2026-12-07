@@ -15,15 +15,78 @@ const archiveSource = await readFile(
   "utf8",
 );
 const archiveContext = vm.createContext({ window: {} });
-vm.runInContext(await readFile(new URL("../data/archive/collections/videos.js", import.meta.url), "utf8"), archiveContext, { filename: "data/archive/collections/videos.js" });
-vm.runInContext(await readFile(new URL("../data/archive/collections/photos.js", import.meta.url), "utf8"), archiveContext, { filename: "data/archive/collections/photos.js" });
-vm.runInContext(await readFile(new URL("../data/archive/collections/utau.js", import.meta.url), "utf8"), archiveContext, { filename: "data/archive/collections/utau.js" });
-vm.runInContext(await readFile(new URL("../data/archive/collections/music.js", import.meta.url), "utf8"), archiveContext, { filename: "data/archive/collections/music.js" });
-vm.runInContext(await readFile(new URL("../data/archive/collections/sound.js", import.meta.url), "utf8"), archiveContext, { filename: "data/archive/collections/sound.js" });
-vm.runInContext(await readFile(new URL("../data/archive/collections/field-recordings.js", import.meta.url), "utf8"), archiveContext, { filename: "data/archive/collections/field-recordings.js" });
-vm.runInContext(await readFile(new URL("../data/archive/collections/notes.js", import.meta.url), "utf8"), archiveContext, { filename: "data/archive/collections/notes.js" });
-vm.runInContext(await readFile(new URL("../data/archive/collections/texts.js", import.meta.url), "utf8"), archiveContext, { filename: "data/archive/collections/texts.js" });
-vm.runInContext(await readFile(new URL("../data/archive/collections/performances.js", import.meta.url), "utf8"), archiveContext, { filename: "data/archive/collections/performances.js" });
+vm.runInContext(
+  await readFile(
+    new URL("../data/archive/collections/videos.js", import.meta.url),
+    "utf8",
+  ),
+  archiveContext,
+  { filename: "data/archive/collections/videos.js" },
+);
+vm.runInContext(
+  await readFile(
+    new URL("../data/archive/collections/photos.js", import.meta.url),
+    "utf8",
+  ),
+  archiveContext,
+  { filename: "data/archive/collections/photos.js" },
+);
+vm.runInContext(
+  await readFile(
+    new URL("../data/archive/collections/utau.js", import.meta.url),
+    "utf8",
+  ),
+  archiveContext,
+  { filename: "data/archive/collections/utau.js" },
+);
+vm.runInContext(
+  await readFile(
+    new URL("../data/archive/collections/music.js", import.meta.url),
+    "utf8",
+  ),
+  archiveContext,
+  { filename: "data/archive/collections/music.js" },
+);
+vm.runInContext(
+  await readFile(
+    new URL("../data/archive/collections/sound.js", import.meta.url),
+    "utf8",
+  ),
+  archiveContext,
+  { filename: "data/archive/collections/sound.js" },
+);
+vm.runInContext(
+  await readFile(
+    new URL("../data/archive/collections/field-recordings.js", import.meta.url),
+    "utf8",
+  ),
+  archiveContext,
+  { filename: "data/archive/collections/field-recordings.js" },
+);
+vm.runInContext(
+  await readFile(
+    new URL("../data/archive/collections/notes.js", import.meta.url),
+    "utf8",
+  ),
+  archiveContext,
+  { filename: "data/archive/collections/notes.js" },
+);
+vm.runInContext(
+  await readFile(
+    new URL("../data/archive/collections/texts.js", import.meta.url),
+    "utf8",
+  ),
+  archiveContext,
+  { filename: "data/archive/collections/texts.js" },
+);
+vm.runInContext(
+  await readFile(
+    new URL("../data/archive/collections/performances.js", import.meta.url),
+    "utf8",
+  ),
+  archiveContext,
+  { filename: "data/archive/collections/performances.js" },
+);
 vm.runInContext(archiveSource, archiveContext, { filename: "data/archive.js" });
 const archive = Array.from(archiveContext.window.JIHANKI_ARCHIVE, (record) => ({
   ...record,

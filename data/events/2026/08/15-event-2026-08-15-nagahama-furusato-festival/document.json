@@ -4,9 +4,7 @@
   "documentType": "event-memory",
   "date": "2026-08-15",
   "status": "source-derived",
-  "languages": [
-    "en"
-  ],
+  "languages": ["en"],
   "projectId": "japan-expedition",
   "recordIds": [
     "event-2026-08-15-nagahama-furusato-festival",
@@ -15,12 +13,7 @@
     "nagahama-vox-song_2",
     "nagahama-vox-story"
   ],
-  "tags": [
-    "Nagahama",
-    "Lake Kawaguchi",
-    "fireworks",
-    "festival"
-  ],
+  "tags": ["Nagahama", "Lake Kawaguchi", "fireworks", "festival"],
   "sections": [
     {
       "id": "overview",

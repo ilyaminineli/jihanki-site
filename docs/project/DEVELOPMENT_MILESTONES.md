@@ -123,6 +123,7 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 **Purpose:** Establish the trustworthy information baseline from the actual archive, dated accounts, media, EXIF exports and owner recollections before defining more gameplay.
 
 **Work**
+
 - Audit the current archive, event/day bodies, documents, relationships, media manifest and current review notes. Resolve discrepancies against exact source paths and stable IDs.
 - Reconcile the five EXIF exports with existing records. Keep raw filename, DateTimeOriginal, GPS coordinates, horizontal accuracy and altitude distinct.
 - Flag in-flight or implausible coordinate/altitude records, low-accuracy GPS and filename/EXIF conflicts for review. Do not convert them into ground locations automatically.
@@ -132,6 +133,7 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 - Re-run the uncoached evaluation of the existing investigations and maintain the open runtime/save decision from the current M11 record.
 
 **Acceptance**
+
 - Every change is traceable to a canonical source and stable ID.
 - Confirmed facts, attributed memories, supported inferences, uncertain fields and fiction are clearly distinguished.
 - All unresolved/high-impact questions are visible in a review queue with evidence and an owner decision status.
@@ -144,6 +146,7 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 **Purpose:** Make the archive's temporal and geographical structure explicit enough to support navigation, event dossiers and later systemic interactions.
 
 **Work**
+
 - Define and document the schema boundaries for day chapters, event occurrences, place entities and route segments before moving data.
 - Establish stable IDs and typed references. Keep day chapters and event occurrences distinct; support multi-day events and multiple events within one day.
 - Give date and location fields explicit precision/provenance. Support approximate ranges, city/region-only assignments and unresolved positions without pretending to have exact coordinates.
@@ -153,6 +156,7 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 - Pilot the model on one well-documented cluster only after the owner confirmation gate is satisfied.
 
 **Acceptance**
+
 - A contributor can follow an event/day/place reference to its canonical source material.
 - One event can span days and one day can contain multiple events without duplicating media.
 - Event, capture, inscription and import dates are not conflated.
@@ -165,8 +169,8 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 
 **Current checkpoint — 7 December 2026:** the first bounded source-group pilot has separated the existing nine catalogue groups into `data/archive/collections/*.js`, retained `data/archive.js` as the legacy-global adapter, and added an immutable baseline fixture, 383-row migration ledger and field-for-field parity tests. The 383-record parity test and 191-test regression suite pass; production game validation, generated document indexes, the 81-dependency offline shell, interface checks and desktop/mobile Chromium pass. The archive integrity validator still reports unresolved source/reference inconsistencies (captured in the catalogue parity and stability report). This is not full M13 acceptance. M12 remains the governing gate; do not expand to additional runtime/module decomposition or retire the adapter until the integrity findings are evidence-resolved and exact-head CI is green.
 
-
 **Work**
+
 - Produce a read-only inventory of record IDs, types, fields, media paths, date precision, place/event/document references, relationships and all runtime call sites.
 - Identify duplicate IDs, dangling references, absent media, stale paths, malformed or inconsistent metadata and ambiguous ownership. Report candidates; do not auto-merge.
 - Define the target record schema and a field-by-field legacy mapping from the actual catalogue.
@@ -177,6 +181,7 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 - Stabilise schemas, validators, templates, index generation and a documented CLI workflow. Evaluate a graphical workbench only if repeated authoring needs justify it.
 
 **Acceptance**
+
 - No stable ID, source path or visitor-visible field changes unintentionally.
 - Legacy and modular catalogue data are equivalent for every retained field.
 - All existing consumers use one canonical owner and all media/reference checks pass.
@@ -187,6 +192,7 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 **Purpose:** Let canonical archive entities support contextual actions without embedding gameplay logic in the archive record.
 
 **Work**
+
 - Define versioned, optional experience profiles for records, events, places and authored spaces only after the event and catalogue contracts are stable.
 - Each profile references canonical IDs and declares human-readable affordances, finite handler IDs, targets, preconditions, feedback, effects, persistence and return context.
 - Map every approved handler to an existing subsystem API or a deliberately scoped adapter.
@@ -195,6 +201,7 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 - Preserve documentary content as read-only from the game layer. Discoveries may change visitor-local state, never canonical truth.
 
 **Acceptance**
+
 - Multiple entities reuse a small, tested set of deterministic handlers.
 - Actions are context-sensitive and have meaningful targets.
 - Every action has a clear outcome, unavailable state, recovery and return path.
@@ -205,6 +212,7 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 **Purpose:** Make the cabinet and its connected spaces respond coherently through authored, understandable rules.
 
 **Work**
+
 - Audit the current owner of each system: machine state, inventory, receipts, memory traces, field impressions, personality, anomalies, quiet signals, audio, geography, chronology and maintenance.
 - Document triggers, inputs, outputs, state ownership, persistence, cooldowns, reset/recovery, accessibility, save compatibility and dependencies.
 - Consolidate duplicated state or behavior only after caller, storage and test audits.
@@ -213,6 +221,7 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 - Treat local visitor history as local; never imply global activity, server memory or surveillance.
 
 **Acceptance**
+
 - Every systemic response has an explicit trigger, state owner, feedback, persistence and reset rule.
 - A visitor can understand why the machine changed, even if its artistic meaning remains open.
 - Save compatibility, mute, foreground audio, keyboard/touch, reduced motion and recovery paths are preserved.
@@ -222,6 +231,7 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 **Purpose:** Prove that the archive, machine and contextual interactions form one explorable world through a single, well-supported source cluster.
 
 **Work**
+
 - Select a cluster only after its event, date, place and relationship evidence has passed M11–M12 review.
 - Start from the actual records and the visitor's possible approaches: map, chronology, category, search, relationship, comparison, listening, collection or an in-cabinet scene.
 - Design more than one supported way to reach meaningful understanding or change state. Do not force all visitors through one quest chain.
@@ -231,6 +241,7 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 - Rework or retain existing investigations based on M11 evidence; do not presume that more rooms, collectibles, lore or UI are required.
 
 **Acceptance**
+
 - The experience is wholly inside the existing cabinet and uses canonical IDs.
 - Visitors can discover the cluster through multiple legitimate routes.
 - The archive, place, chronology, sound and machine response feel like one coherent world.
@@ -243,6 +254,7 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 **Purpose:** Validate the experience with real visitors and establish the evidence-based process for future additions.
 
 **Work**
+
 - Conduct uncoached sessions with visitors unfamiliar with the project. Observe discovery, comprehension, interest, confusion, memory and voluntary return—not only task completion.
 - Test mobile first and desktop parity, keyboard-only, screen readers, muted audio and reduced motion with actual devices/assistive technology where available.
 - Separate deliberate wandering from disorientation and inaccessible controls from low engagement.
@@ -252,6 +264,7 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 - Maintain a contributor workflow for event dossiers, location review, provenance, relationships, experience profiles and validation. Do not introduce a hosted CMS/backend without a separate decision.
 
 **Acceptance**
+
 - A first-time visitor can begin without a long tutorial and can explain at least one meaningful connection or machine response.
 - Visitors experience one machine/archive, not a website plus a detached game.
 - The experience remains worthwhile without solving a puzzle or enabling audio.
@@ -265,6 +278,7 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 Parallel read-only research and design can happen where it does not make conflicting assumptions. Source migration, new event truth, new relationships and production experience profiles must wait for the relevant schema, evidence and approval gates.
 
 Do not:
+
 - redo completed M10 document modularisation;
 - start a wholesale data/archive.js split before M13 inventory/parity;
 - create a production data/experience/ tree before M14 schema, validator, handler map and pilot;

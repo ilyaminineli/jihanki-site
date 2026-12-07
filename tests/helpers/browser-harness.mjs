@@ -63,7 +63,9 @@ export function createBrowserHarness({
             new URL("../../" + collectionPath, import.meta.url),
             "utf8",
           );
-          vm.runInContext(collectionSource, context, { filename: collectionPath });
+          vm.runInContext(collectionSource, context, {
+            filename: collectionPath,
+          });
         }
       }
       vm.runInContext(source, context, { filename: relativePath });

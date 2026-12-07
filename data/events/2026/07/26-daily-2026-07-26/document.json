@@ -4,22 +4,10 @@
   "documentType": "travel-diary",
   "date": "2026-07-26",
   "status": "source-derived",
-  "languages": [
-    "en"
-  ],
+  "languages": ["en"],
   "projectId": "japan-expedition",
-  "recordIds": [
-    "daily-2026-07-26",
-    "photo-282",
-    "photo-283",
-    "photo-284"
-  ],
-  "tags": [
-    "Japan",
-    "shrines",
-    "ritual",
-    "Kawaguchiko"
-  ],
+  "recordIds": ["daily-2026-07-26", "photo-282", "photo-283", "photo-284"],
+  "tags": ["Japan", "shrines", "ritual", "Kawaguchiko"],
   "sections": [
     {
       "id": "12-00-extending-car-rental",
