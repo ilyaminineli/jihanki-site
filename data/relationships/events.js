@@ -43,7 +43,6 @@ window.JIHANKI_EVENT_DATA = {
       ],
       "sourceIds": [
         "event-2026-08-16-mt-fuji-lantern-floating",
-        "daily-2026-08-16",
         "photo-24",
         "photo-25",
         "photo-26",
