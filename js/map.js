@@ -848,21 +848,15 @@
     if (selected === "memory") return renderMemoryNetwork();
 
     const places = (window.JIHANKI_GEOGRAPHY?.places() || [])
-      .filter(
-        (place) => GEO_COORDS[place.name] && place.name !== "Kanji Museum",
-      )
+      .filter((place) => GEO_COORDS[place.name] && place.name !== "Kanji Museum")
       .sort((a, b) => b.count - a.count);
     const trailNames = [...new Set(TRAILS.flatMap((trail) => trail.stops))];
     const mapPlaces =
       selected === "trails"
-        ? trailNames
-            .map((name) => places.find((place) => place.name === name))
-            .filter(Boolean)
+        ? trailNames.map((name) => places.find((place) => place.name === name)).filter(Boolean)
         : selected === "pins"
           ? []
-          : selected === "memory"
-            ? places.filter((place) => !["Kanji Museum"].includes(place.name))
-            : places.filter((place) => !DETAIL_ONLY.has(place.name));
+          : places.filter((place) => !DETAIL_ONLY.has(place.name));
     const indexPlaces = selected === "trails" ? mapPlaces : places;
     const labelPlaces =
       selected === "trails"
@@ -873,22 +867,20 @@
     const anchorPoint = surfacePoint;
     const hasLabel = (name) => selected === "trails" || MAIN_LABELS.has(name);
     const connections =
-      selected === "memory"
-        ? geographicLines(mapPlaces)
-        : selected === "trails"
-          ? TRAILS.filter((trail) => trail.mapLine !== false).flatMap((trail) =>
-              trail.stops.slice(1).map((stop, index) => ({
-                from: trail.stops[index],
-                to: stop,
-                kind: "chronology",
-                label: trail.kind,
-              })),
-            )
-          : [];
+      selected === "trails"
+        ? TRAILS.filter((trail) => trail.mapLine !== false).flatMap((trail) =>
+            trail.stops.slice(1).map((stop, index) => ({
+              from: trail.stops[index],
+              to: stop,
+              kind: "chronology",
+              label: trail.kind,
+            })),
+          )
+        : [];
     const paths = connections
       .map((edge) => {
-        const a = anchorPoint(edge.from),
-          b = anchorPoint(edge.to);
+        const a = anchorPoint(edge.from);
+        const b = anchorPoint(edge.to);
         if (!a || !b) return "";
         const kind = esc(edge.kind || "within");
         const marker =
@@ -920,8 +912,8 @@
       .join("");
     const leaders = labelPlaces
       .map((place) => {
-        const a = anchorPoint(place.name),
-          p = labelPoint(place.name);
+        const a = anchorPoint(place.name);
+        const p = labelPoint(place.name);
         if (!a || !p || Math.hypot(p[0] - a[0], p[1] - a[1]) < 20) return "";
         return (
           '<line class="map-leader" x1="' +
@@ -938,8 +930,8 @@
       .join("");
     const origins = labelPlaces
       .map((place) => {
-        const a = anchorPoint(place.name),
-          precision = GEO_COORDS[place.name][2];
+        const a = anchorPoint(place.name);
+        const precision = GEO_COORDS[place.name][2];
         return (
           '<span class="map-origin-dot map-origin-precision-' +
           precision +
@@ -953,8 +945,8 @@
       .join("");
     const nodes = mapPlaces
       .map((place) => {
-        const anchor = anchorPoint(place.name),
-          precision = GEO_COORDS[place.name][2];
+        const anchor = anchorPoint(place.name);
+        const precision = GEO_COORDS[place.name][2];
         if (!hasLabel(place.name)) {
           return (
             '<button class="map-pin map-pin-dot-only map-pin-precision-' +
@@ -972,8 +964,8 @@
             '"><span aria-hidden="true"></span></button>'
           );
         }
-        const p = labelPoint(place.name),
-          metric = labelMetrics(place.name, place.count);
+        const p = labelPoint(place.name);
+        const metric = labelMetrics(place.name, place.count);
         return (
           '<button class="map-pin map-pin-place-card map-pin-precision-' +
           precision +
@@ -1020,51 +1012,39 @@
     const precisionLegend =
       '<span><i class="legend-precision-site"></i> Named site</span><span><i class="legend-precision-locality"></i> Locality</span><span><i class="legend-precision-area"></i> Approximate area</span><span><i class="legend-precision-prefecture"></i> Prefecture</span>';
     const legend =
-      selected === "memory"
-        ? '<span><i class="legend-place"></i> Within an administrative area</span><span><i class="legend-near"></i> Near a local reference</span><span><i class="legend-connected"></i> Overlook or connected</span><span><i class="legend-transit"></i> Transit corridor</span>' +
+      selected === "trails"
+        ? '<span><i class="legend-trail"></i> Ordered visit or travel sequence</span><span>Schematic order, not a GPS route</span>'
+        : '<span><i class="legend-place"></i> Map anchor</span>' +
           precisionLegend +
-          "<span>Photo sequences link records, not places</span>"
-        : selected === "trails"
-          ? '<span><i class="legend-trail"></i> Ordered visit or travel sequence</span><span>Schematic order, not a GPS route</span>'
-          : '<span><i class="legend-place"></i> Map anchor</span>' +
-            precisionLegend +
-            "<span>Place names and record counts below</span>";
+          "<span>Place names and record counts below</span>";
     return (
       '<section class="memory-map-panel"><div class="map-toolbar"><div><span class="map-eyebrow"></span><strong>' +
-      (selected === "memory"
-        ? "Memory network"
-        : selected === "trails"
-          ? "Travel trails"
-          : selected === "pins"
-            ? "Source pins"
-            : "Place index") +
+      (selected === "trails"
+        ? "Travel trails"
+        : selected === "pins"
+          ? "Source pins"
+          : "Places / Geographic index") +
       '</strong></div><div class="map-mode-switch"><button type="button" data-map-mode="geography" ' +
       (selected === "geography" ? 'aria-pressed="true"' : "") +
-      '>Places</button><button type="button" data-map-mode="memory" ' +
-      '>Memories</button><button type="button" data-map-mode="trails" ' +
+      '>Places</button><button type="button" data-map-mode="memory">Memories</button>' +
+      '<button type="button" data-map-mode="trails" ' +
       (selected === "trails" ? 'aria-pressed="true"' : "") +
       '>Trails</button><button type="button" data-map-mode="pins" ' +
       (selected === "pins" ? 'aria-pressed="true"' : "") +
       ">Pins</button></div></div>" +
       '<p class="map-mode-description">' +
-      (selected === "memory"
-        ? "Memory shows geographic relationships between remembered places. It is an overlay of connections, not a second place directory."
-        : selected === "trails"
-          ? "Trails are documented journeys: follow the recorded order of stops. A line is shown only where the journey sequence is sufficiently supported; it is not a GPS track."
-          : selected === "pins"
-            ? "Pins preserve source map links whose exact place names may be unknown."
-            : "Places is the geographic index: browse where archive records are located. Connections belong to Memory; journey sequences belong to Trails.") +
+      (selected === "trails"
+        ? "Trails are documented journeys: follow the recorded order of stops. A line is shown only where the journey sequence is sufficiently supported; it is not a GPS track."
+        : selected === "pins"
+          ? "Pins preserve source map links whose exact place names may be unknown."
+          : "Places is the geographic index: browse where archive records are located. Each location opens its archive records. Record-to-record relationships belong to Memories.") +
       "</p>" +
       (selected === "pins"
         ? '<div class="map-pin-references">' + pinsMarkup() + "</div>"
         : '<div class="map-legend">' +
           legend +
           '</div><div class="map-canvas ' +
-          (selected === "memory"
-            ? "map-memory-mode"
-            : selected === "trails"
-              ? "map-trails-mode"
-              : "map-place-mode") +
+          (selected === "trails" ? "map-trails-mode" : "map-place-mode") +
           '"><div class="map-pan-layer" style="width:' +
           MAP_SURFACE.width +
           "px;height:" +
@@ -1072,14 +1052,14 @@
           'px">' +
           '<div class="map-region-label map-label-west">Japan · 47 prefectures</div><div class="map-region-label map-label-east">Approximate WGS84 anchors</div>' +
           '<div class="map-prefecture-backdrop"><img src="assets/maps/japan-prefectures.svg" alt="" aria-hidden="true"></div>' +
-          '<svg class="map-leaders" viewBox="0 0 ' +
+          '<svg class="map-leaders" viewBox="0 ' +
           MAP_SURFACE.width +
           " " +
           MAP_SURFACE.height +
           '" aria-hidden="true">' +
           leaders +
           "</svg>" +
-          '<svg class="map-connections" viewBox="0 0 ' +
+          '<svg class="map-connections" viewBox="0 ' +
           MAP_SURFACE.width +
           " " +
           MAP_SURFACE.height +
@@ -1091,11 +1071,9 @@
           nodes +
           "</div>" +
           '<div class="map-view-controls" role="group" aria-label="Map zoom controls"><button type="button" data-map-zoom="out" aria-label="Zoom out" title="Zoom out">−</button><output data-map-zoom-level>100%</output><button type="button" data-map-zoom="in" aria-label="Zoom in" title="Zoom in">+</button><button type="button" data-map-fit title="Centre all visible places">Centre map</button></div></div><p class="map-disclaimer">' +
-          (selected === "memory"
-            ? "Lines show geographical relationships such as containment, outlook and transit. Photo links are separate."
-            : selected === "trails"
-              ? "Arrows show the recorded order of visits or travel. They are not measured routes."
-              : "Schematic positions, not to scale. Pan to explore.") +
+          (selected === "trails"
+            ? "Arrows show the recorded order of visits or travel. They are not measured routes."
+            : "Schematic positions, not to scale. Pan to explore.") +
           '</p><details class="map-place-index"><summary>Place index · ' +
           indexPlaces.length +
           '</summary><div class="map-place-list" aria-label="地名一覧">' +
@@ -1107,3 +1085,12 @@
       "</section>"
     );
   }
+
+  window.JIHANKI_MAP = {
+    render,
+    bind,
+    snapshot,
+    restore,
+    fit,
+  };
+})();
