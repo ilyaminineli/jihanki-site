@@ -2734,6 +2734,8 @@ async function runViewport(browser, spec) {
     state: "visible",
     timeout: 10000,
   });
+  const focusedRecordId =
+    await constellationResults.first().getAttribute("data-atlas-record");
   await activate(constellationResults.first());
   await page.locator("#artifact .atlas-record-connections").waitFor({
     state: "visible",
@@ -2818,6 +2820,35 @@ async function runViewport(browser, spec) {
     fullPage: true,
     animations: "disabled",
   });
+
+  // The same selected archive record remains the active trace when changing lenses.
+  const chronicleFocusId = await page
+    .locator("#artifact .atlas-focus-record-heading small")
+    .innerText();
+  if (!focusedRecordId || chronicleFocusId.trim() !== focusedRecordId)
+    fail(spec.name + ": Chronicle lost the focused record when switching from Constellations.");
+
+  await activate(page.locator('#artifact [data-atlas-view="territory"]'));
+  await page.locator("#artifact .atlas-focus-record").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  const territoryFocusId = await page
+    .locator("#artifact .atlas-focus-record-heading small")
+    .innerText();
+  if (territoryFocusId.trim() !== focusedRecordId)
+    fail(spec.name + ": Territory lost the focused record when switching lenses.");
+
+  await activate(page.locator('#artifact [data-atlas-view="trajectories"]'));
+  await page.locator("#artifact .atlas-focus-record").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  const trajectoryFocusId = await page
+    .locator("#artifact .atlas-focus-record-heading small")
+    .innerText();
+  if (trajectoryFocusId.trim() !== focusedRecordId)
+    fail(spec.name + ": Trajectories lost the focused record when switching lenses.");
 
   // Trajectories: authored sequence order and no inferred route geometry.
   await activate(page.locator('#artifact [data-atlas-view="trajectories"]'));
