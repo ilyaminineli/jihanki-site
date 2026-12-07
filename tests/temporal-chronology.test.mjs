@@ -156,3 +156,10 @@ test("minute-precision photo dates render capture times and sort newest-first wi
   assert.equal(temporal.parseDate("2026-08-02T24:00"), null);
   assert.equal(temporal.parseDate("2026-08-02T16:60"), null);
 });
+
+
+test("timeline entries provide explicit record drill-down controls", () => {
+  const html = loadTemporal(fixture).render();
+  assert.match(html, /data-temporal-open="newer-day"/);
+  assert.match(html, /aria-label="Open Later dated photograph/);
+});

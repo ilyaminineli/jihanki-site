@@ -705,3 +705,26 @@
   .temporal-year-only-note {
   font-size: 13px;
 }
+
+
+/* Local return control for records opened from the archive timeline. */
+.temporal-record-return {
+  display: flex;
+  justify-content: flex-start;
+  margin: 0 0 12px;
+}
+.temporal-record-return button {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--jhk-line);
+  background: transparent;
+  color: var(--jhk-text-strong);
+  font: 10px/1.2 var(--jhk-font-mono);
+  letter-spacing: var(--jhk-label-tracking);
+  cursor: pointer;
+}
+.temporal-record-return button:hover,
+.temporal-record-return button:focus-visible {
+  border-color: var(--jhk-focus);
+  background: var(--jhk-panel-hover);
+}

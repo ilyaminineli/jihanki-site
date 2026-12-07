@@ -664,3 +664,31 @@ test("the existing artifact window provides readable long-form content and optio
     "mobile retains the standard constrained window without a wide-mode control",
   );
 });
+
+
+test("HOME releases game-host presentation state before the machine renders HOME", async () => {
+  const host = await readProjectFile("js/game/cabinet-host.mjs");
+  const start = host.indexOf("function exitGameModeFromHost(source)");
+  const end = host.indexOf('if (homeButton)', start);
+  const exit = host.slice(start, end);
+  assert.ok(exit.indexOf("gameMode = false") < exit.indexOf("exitGameMode?.()"));
+  assert.match(exit, /previousPresentation/);
+  assert.match(exit, /if \(!result\?\.accepted\)[\s\S]*gameMode = previousPresentation\.gameMode/);
+});
+
+test("timeline record navigation has a local Back path that restores its prior view", async () => {
+  const machine = await readProjectFile("js/machine.js");
+  assert.match(machine, /function rememberTemporalReturn\(\)/);
+  assert.match(machine, /function returnToTemporal\(\)/);
+  assert.match(machine, /data-return-temporal/);
+  assert.match(machine, /temporalReturnMarkup\(\)/);
+  assert.match(machine, /saved\.markup/);
+});
+
+test("Memories uses archive-record relationships rather than geographic place edges", async () => {
+  const map = await readProjectFile("js/map.js");
+  assert.match(map, /function renderMemoryNetwork\(\)/);
+  assert.match(map, /JIHANKI_RELATIONSHIPS?.links(record)/);
+  assert.match(map, /data-map-pin-note=/);
+  assert.match(map, /Memories \/ Evidence network/);
+});
