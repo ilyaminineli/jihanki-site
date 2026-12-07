@@ -235,7 +235,7 @@ The catalogue parity/stability report records the 383-record source split and th
 - QA baseline workflow `47803462940` passed **193/193 Node tests** (0 failures, 0 skipped).
 - Archive workflow `47803462870` generated and validated the offline shell across all **82 discovered dependencies**; interface validation passed; the media manifest check passed with **368 assets**.
 - A later contributor commit `cbbd068cdda4b82933b897c057e96d2594f274cf` aligned the shell fingerprint with the generator's exact output. The archive job reached the final integrity validator without a generated-shell or media-manifest failure.
-- Desktop/mobile Chromium QA was still in progress at the time this report was updated; no final result is claimed here.
+- Desktop/mobile Chromium QA in Archive workflow `47803462870` subsequently completed successfully on the same exact head.
 
 The exact-head archive validator still fails on **16 content/reference findings**:
 
