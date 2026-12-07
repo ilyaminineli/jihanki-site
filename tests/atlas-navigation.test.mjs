@@ -311,3 +311,59 @@ test("empty relationship and trail sources remain empty instead of generating in
   assert.match(trajectories, /NO AUTHORED TRAJECTORIES ARE AVAILABLE/);
   assert.doesNotMatch(constellations + trajectories, /auto-generated|inferred connection/i);
 });
+
+test("machine registers Atlas as a first-class view and opens it from Home", async () => {
+  const machine = await readFile(
+    new URL("../js/machine.js", import.meta.url),
+    "utf8",
+  );
+  const interactions = await readFile(
+    new URL("../js/interaction-model.js", import.meta.url),
+    "utf8",
+  );
+  assert.match(interactions, /"atlas"/);
+  assert.match(machine, /function openAtlas\(/);
+  assert.match(machine, /openSystemPanel\("ATLAS OF TRACES"/);
+  assert.match(machine, /if \(action === "map"\)\s*\{\s*openAtlas\("territory"\)/);
+});
+
+test("Atlas delegated navigation supports lenses, records, places, trails and search", async () => {
+  const machine = await readFile(
+    new URL("../js/machine.js", import.meta.url),
+    "utf8",
+  );
+  assert.match(machine, /data-atlas-view/);
+  assert.match(machine, /data-atlas-record/);
+  assert.match(machine, /data-atlas-place/);
+  assert.match(machine, /data-atlas-trail/);
+  assert.match(machine, /data-atlas-search-form/);
+  assert.match(machine, /data-atlas-open-record/);
+  assert.match(machine, /window\.JIHANKI_ATLAS\.render/);
+});
+
+test("Atlas source records have a contextual Back action while X remains a close action", async () => {
+  const machine = await readFile(
+    new URL("../js/machine.js", import.meta.url),
+    "utf8",
+  );
+  assert.match(machine, /function rememberAtlasReturn\(/);
+  assert.match(machine, /function atlasReturnMarkup\(/);
+  assert.match(machine, /function returnToAtlas\(/);
+  assert.match(machine, /data-return-atlas/);
+  assert.match(machine, /previousAtlasState/);
+  assert.match(machine, /atlasReturnMarkup\(\)\s*\+/);
+  assert.match(machine, /returnToAtlas\(\)/);
+  assert.match(machine, /function closeArtifact\(/);
+  assert.match(machine, /artifactClose.*addEventListener|artifactClose\?\.addEventListener/);
+});
+
+test("Atlas scripts and styles are registered before the machine controller", async () => {
+  const html = await readFile(
+    new URL("../index.html", import.meta.url),
+    "utf8",
+  );
+  assert.match(html, /css\/atlas\.css/);
+  const atlasScript = html.indexOf('src="js/atlas.js"');
+  const machineScript = html.indexOf('src="js/machine.js"');
+  assert.ok(atlasScript >= 0 && machineScript > atlasScript);
+});
