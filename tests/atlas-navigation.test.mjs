@@ -377,3 +377,13 @@ test("Atlas scripts and styles are registered before the machine controller", as
   const machineScript = html.indexOf('src="js/machine.js"');
   assert.ok(atlasScript >= 0 && machineScript > atlasScript);
 });
+
+
+test("Home exposes Atlas as the archive entry and removes the duplicate timeline button", async () => {
+  const machine = await readFile(new URL("../js/machine.js", import.meta.url), "utf8");
+  assert.match(machine, /data-home-action="map"/);
+  assert.doesNotMatch(machine, /data-home-action="temporal"/);
+  assert.doesNotMatch(machine, /function openTemporalArchive\(/);
+  assert.match(machine, /data-temporal-open/);
+  assert.match(machine, /function openAtlas\(/);
+});
