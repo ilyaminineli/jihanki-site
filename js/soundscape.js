@@ -128,7 +128,7 @@
   function recordButton(item, selected) {
     return (
       '<button type="button" class="sound-record-entry' + (selected ? " is-selected" : "") +
-      '" data-sound-record="' + esc(item.id) + '">' +
+      '" data-sound-record="' + esc(item.id) + '" aria-pressed="' + String(selected) + '">' +
       '<span class="sound-record-index">' + esc(item.id) + "</span>" +
       '<span class="sound-record-entry-copy"><strong>' + esc(item.title || "UNTITLED RECORDING") +
       "</strong><small>" + esc(item.group || item.author || "FIELD ARCHIVE") + "</small></span>" +
@@ -167,7 +167,9 @@
       return (
         '<button type="button" class="sound-field-node' + (item.id === selectedId ? " is-selected" : "") +
         '" style="--sound-node-x:' + point.x.toFixed(2) + "%;--sound-node-y:" + point.y.toFixed(2) +
-        '%" data-sound-record="' + esc(item.id) + '" title="' + esc(item.title) + '">' +
+        '%" data-sound-record="' + esc(item.id) + '" title="' + esc(item.title) +
+        '" aria-label="Open recording: ' + esc(item.title || item.id) +
+        '" aria-pressed="' + String(item.id === selectedId) + '">' +
         String(index + 1).padStart(2, "0") + "</button>"
       );
     }).join("");
@@ -225,10 +227,12 @@
     const index = placeIndex();
     const placeButtons =
       '<button type="button" class="sound-place-entry' + (state.placeId === ALL ? " is-selected" : "") +
-      '" data-sound-place="' + ALL + '"><span>ALL RECORDS</span><small>' + tracks().length + "</small></button>" +
+      '" data-sound-place="' + ALL + '" aria-pressed="' + String(state.placeId === ALL) +
+      '"><span>ALL RECORDS</span><small>' + tracks().length + "</small></button>" +
       index.map((place) =>
         '<button type="button" class="sound-place-entry' + (state.placeId === place.id ? " is-selected" : "") +
-        '" data-sound-place="' + esc(place.id) + '"><span>' + esc(place.name) + "</span><small>" +
+        '" data-sound-place="' + esc(place.id) + '" aria-pressed="' + String(state.placeId === place.id) +
+        '"><span>' + esc(place.name) + "</span><small>" +
         place.count + "</small></button>"
       ).join("");
     return (
@@ -323,8 +327,9 @@
           trace.sources.length + " SOURCES</small><span>" +
           trace.sources.map((source) => esc(source.id)).join(" · ") +
           '</span></div><button type="button" data-sound-trace-restore="' + esc(trace.id) +
+          '" aria-label="Restore trace ' + esc(trace.name || trace.id) +
           '">RESTORE</button><button type="button" data-sound-trace-delete="' + esc(trace.id) +
-          '" aria-label="Delete trace">×</button></article>'
+          '" aria-label="Delete trace ' + esc(trace.name || trace.id) + '">×</button></article>'
         ).join("")
       : '<p class="sound-detail-note">No local traces have been preserved in this browser.</p>';
     return (

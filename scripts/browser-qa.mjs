@@ -338,6 +338,157 @@ async function runViewport(browser, spec) {
     };
   }
 
+  // Exercise Acoustic Field as a first-class mobile and desktop cabinet surface.
+  await activate(page.locator("#sound"));
+  await page.waitForFunction(
+    () => window.JIHANKI_MACHINE?.getState?.().activeCategory === "sound",
+    null,
+    { timeout: 5000 },
+  );
+  await page.locator(".sound-field-layout").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+
+  const fieldAudit = await page.evaluate(() => {
+    const visible = (element) => {
+      const rect = element.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0;
+    };
+    const field = document.querySelector(".sound-field-layout");
+    const selectors = [
+      ".sound-lab-nav button",
+      ".sound-place-entry",
+      ".sound-field-node",
+      ".sound-record-entry",
+      ".sound-related-record",
+      ".sound-detail-actions button",
+    ];
+    const targets = selectors.flatMap((selector) =>
+      [...document.querySelectorAll(selector)]
+        .filter(visible)
+        .map((element) => ({
+          selector,
+          width: Math.round(element.getBoundingClientRect().width),
+          height: Math.round(element.getBoundingClientRect().height),
+        })),
+    );
+    return {
+      columns: getComputedStyle(field).gridTemplateColumns.split(" ").length,
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: innerWidth,
+      targets,
+      nodesNamed: [...document.querySelectorAll(".sound-field-node")].every(
+        (button) => Boolean(button.getAttribute("aria-label")),
+      ),
+      recordStates: [...document.querySelectorAll(".sound-record-entry")].every(
+        (button) => button.hasAttribute("aria-pressed"),
+      ),
+      placeStates: [...document.querySelectorAll(".sound-place-entry")].every(
+        (button) => button.hasAttribute("aria-pressed"),
+      ),
+    };
+  });
+  if (fieldAudit.documentWidth > fieldAudit.viewportWidth + 2)
+    fail(spec.name + ": Acoustic Field causes horizontal page overflow.");
+  if (spec.mobile && fieldAudit.columns !== 1)
+    fail(spec.name + ": FIELD panels do not collapse to one readable column.");
+  if (!spec.mobile && fieldAudit.columns < 2)
+    fail(spec.name + ": desktop FIELD does not use its available multi-column layout.");
+  if (!fieldAudit.nodesNamed || !fieldAudit.recordStates || !fieldAudit.placeStates)
+    fail(spec.name + ": FIELD navigation is missing accessible names or selected states.");
+  if (
+    spec.mobile &&
+    fieldAudit.targets.some((target) => target.height < 44 || target.width < 44)
+  ) {
+    const undersized = fieldAudit.targets.filter(
+      (target) => target.height < 44 || target.width < 44,
+    );
+    fail(
+      spec.name + ": FIELD has touch targets below 44px — " +
+      JSON.stringify(undersized.slice(0, 8)),
+    );
+  }
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-sound-field.png"),
+    fullPage: false,
+    animations: "disabled",
+  });
+
+  const firstFieldRecord = page.locator(
+    ".sound-record-strip [data-sound-record]",
+  ).first();
+  await activate(firstFieldRecord);
+  await activate(page.locator("[data-sound-add-layer]"));
+  await page.locator("[data-sound-layer-row]").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+
+  const instrumentAudit = await page.evaluate(() => {
+    const visible = (element) => {
+      const rect = element.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0;
+    };
+    const selectors = [
+      ".sound-layer-controls>button",
+      ".sound-layer-controls select",
+      ".sound-layer-controls input[type=range]",
+      ".sound-layer-remove",
+      ".sound-instrument-actions button",
+    ];
+    const targets = selectors.flatMap((selector) =>
+      [...document.querySelectorAll(selector)]
+        .filter(visible)
+        .map((element) => ({
+          selector,
+          width: Math.round(element.getBoundingClientRect().width),
+          height: Math.round(element.getBoundingClientRect().height),
+        })),
+    );
+    return {
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: innerWidth,
+      targets,
+    };
+  });
+  if (instrumentAudit.documentWidth > instrumentAudit.viewportWidth + 2)
+    fail(spec.name + ": INSTRUMENT causes horizontal page overflow.");
+  if (
+    spec.mobile &&
+    instrumentAudit.targets.some((target) => target.height < 44 || target.width < 44)
+  ) {
+    const undersized = instrumentAudit.targets.filter(
+      (target) => target.height < 44 || target.width < 44,
+    );
+    fail(
+      spec.name + ": INSTRUMENT has touch targets below 44px — " +
+      JSON.stringify(undersized.slice(0, 8)),
+    );
+  }
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-sound-instrument.png"),
+    fullPage: false,
+    animations: "disabled",
+  });
+
+  await activate(page.locator('[data-sound-view="trace"]'));
+  await page.locator("[data-sound-trace-form]").waitFor({
+    state: "visible",
+    timeout: 5000,
+  });
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-sound-trace.png"),
+    fullPage: false,
+    animations: "disabled",
+  });
+  await activate(page.locator("#artifact-close"));
+  await page.waitForFunction(
+    () => !document.getElementById("artifact")?.classList.contains("open"),
+    null,
+    { timeout: 5000 },
+  );
+
   // Exercise the actual photo slot and the physical HOME control.
   await activate(page.locator("#photo"));
   await page.waitForFunction(

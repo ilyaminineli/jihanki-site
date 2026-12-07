@@ -167,3 +167,40 @@ test("the shared audio layer builds and caches a reversed source without changin
   assert.equal(fetchCount, 1);
   layer.destroy();
 });
+
+
+test("Acoustic Field controls expose accessible selected states and named relationship nodes", async () => {
+  const harness = createBrowserHarness();
+  await harness.load("data/archive.js");
+  await harness.load("js/archive-catalogue.js");
+  await harness.load("js/geography.js");
+  await harness.load("js/soundscape.js");
+  const markup = harness.window.JIHANKI_SOUNDSCAPE.render();
+
+  assert.match(markup, /aria-label="Open recording:/);
+  assert.match(markup, /data-sound-record="[^"]+" aria-pressed="(?:true|false)"/);
+  assert.match(markup, /data-sound-place="[^"]+" aria-pressed="(?:true|false)"/);
+});
+
+test("Sound Lab mobile stylesheet provides 44px targets and removes nested record scrolling", async () => {
+  const css = await readFile(new URL("../css/sound-lab.css", import.meta.url), "utf8");
+  const mobile = css.slice(css.lastIndexOf("@media(max-width:650px)"));
+
+  for (const selector of [
+    ".sound-lab-nav button",
+    ".sound-place-entry",
+    ".sound-field-node",
+    ".sound-record-entry",
+    ".sound-related-record",
+    ".sound-layer-controls>button",
+    ".sound-layer-controls input[type=range]",
+    ".sound-layer-remove",
+    ".sound-trace-form input",
+    ".sound-saved-trace button",
+  ]) {
+    assert.ok(mobile.includes(selector), "mobile comfort rule is present for " + selector);
+  }
+  assert.match(mobile, /\\.sound-record-strip\\s*\\{[^}]*max-height:\\s*none[^}]*overflow:\\s*visible/s);
+  assert.match(mobile, /\\.sound-layer-controls>button\\s*\\{[^}]*min-height:\\s*44px/s);
+  assert.match(mobile, /\\.sound-field-node\\s*\\{[^}]*width:\\s*44px[^}]*height:\\s*44px/s);
+});
