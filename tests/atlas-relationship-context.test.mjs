@@ -310,9 +310,9 @@ test("event evidence preserves date precision, provenance and typed references",
   assert.deepEqual(Array.from(event.placeIds), ["Uno-Misaki Tunnel"]);
   assert.deepEqual(Array.from(event.dayIds), ["daily-2026-08-15"]);
   const validation = window.JIHANKI_RELATIONSHIPS.validateEvidenceReferences();
-  assert.deepEqual(Array.from(validation.unresolvedEventSources), []);
-  assert.deepEqual(Array.from(validation.unresolvedEventPlaces), []);
-  assert.deepEqual(Array.from(validation.unresolvedRouteSources), []);
+  assert.equal(validation.unresolvedEventSources.length, 0);
+  assert.equal(validation.unresolvedEventPlaces.length, 0);
+  assert.equal(validation.unresolvedRouteSources.length, 0);
 });
 
 test("place and route evidence projections preserve authored content without guessing", () => {
