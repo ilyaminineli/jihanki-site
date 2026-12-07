@@ -167,6 +167,8 @@ const ARCHIVE = {
       author: "eli",
       file: "media/photo/photos_from_japan/July/29/29.7.26.22.26.jpg",
       metadata: {
+        locations: ["Aokigahara","Yamanashi"],
+        locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded.",
         related: ["photo-02", "first-jihanki-note"],
       },
     },
@@ -224,6 +226,7 @@ const ARCHIVE = {
       group: "Forest boundaries",
       author: "taki",
       file: "media/photo/photos_from_japan/July/29/29.7.26.21.34.png",
+      metadata: { locations: ["Aokigahara","Yamanashi"], locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded." },
     },
     {
       id: "photo-06",
@@ -365,6 +368,8 @@ const ARCHIVE = {
       author: "eli",
       file: "media/photo/photos_from_japan/July/29/29.7.26.12.12.jpg",
       metadata: {
+        locations: ["Koyodai","Yamanashi"],
+        locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded.",
         related: ["photo-137"],
       },
     },
@@ -379,6 +384,7 @@ const ARCHIVE = {
       group: "Mountain and water",
       author: "taki",
       file: "media/photo/photos_from_japan/August/1/1.8.26.09.04.png",
+      metadata: { locations: ["Mount Fuji","Yamanashi"], locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded." },
     },
     {
       id: "photo-16",
@@ -404,6 +410,7 @@ const ARCHIVE = {
       group: "Passage and transit",
       author: "eli",
       file: "media/photo/photos_from_japan/August/11/11.8.26.18.44-2.jpg",
+      metadata: { locations: ["Kyoto"], locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded." },
     },
     {
       id: "photo-18",
@@ -737,6 +744,7 @@ const ARCHIVE = {
       category: "photo",
       group: "Airport hotel / unidentified location",
       file: "media/photo/photos_from_japan/August/19/19.8.26.17.25.jpg",
+      metadata: { locations: ["Tokyo"], locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded." },
       description:
         "A long hotel corridor with numbered room doors. Julia identifies the setting as an airport hotel reached after a long journey. The photograph does not establish the hotel's name, airport or terminal.",
     },
@@ -759,6 +767,7 @@ const ARCHIVE = {
       category: "photo",
       group: "Unidentified travel retail",
       file: "media/photo/photos_from_japan/August/19/19.8.26.17.30.jpg",
+      metadata: { locations: ["Tokyo"], locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded." },
       description:
         "A retail display for Tokyo Banana souvenirs. No terminal or shop name is visible.",
     },
@@ -824,6 +833,7 @@ const ARCHIVE = {
       category: "photo",
       group: "Vending machines / unplaced",
       file: "media/photo/photos_from_japan/July/29/29.7.26.22.26-2.jpg",
+      metadata: { locations: ["Aokigahara","Yamanashi"], locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded." },
       description:
         "Four illuminated vending machines stand in a dark roadside or parking area; the exact site is unknown.",
     },
@@ -970,6 +980,8 @@ const ARCHIVE = {
       description:
         "A smaller sleeping room with the same exposed timber roof structure as the larger room identified by Julia as SAIKONEON. The adjacent source-file sequence and matching interior details suggest it belongs to the same accommodation, but Julia's spoken correction maps specifically to the larger room photograph; this smaller room remains a probable companion view.",
       metadata: {
+        locations: ["Lake Saiko","Yamanashi"],
+        locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded.",
         related: ["photo-61"],
       },
     },
@@ -981,6 +993,7 @@ const ARCHIVE = {
       category: "photo",
       group: "Unidentified garden / roadside",
       file: "media/photo/photos_from_japan/July/22/22.7.26.13.00.jpg",
+      metadata: { locations: ["Lake Saiko","Yamanashi"], locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded." },
       description:
         "A roadside garden with moss, rocks and a convex traffic mirror; the site name is not shown.",
     },
@@ -992,6 +1005,7 @@ const ARCHIVE = {
       category: "photo",
       group: "Kanto / Transit fragment",
       file: "media/photo/photos_from_japan/July/21/21.7.26.17.43.jpg",
+      metadata: { locations: ["Haneda","Tokyo"], locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded." },
       description:
         "A Keikyu bus ticket machine with a visible on-screen timestamp of 21 July 2026, 20:42. The exact station is not identifiable.",
     },
@@ -1003,6 +1017,7 @@ const ARCHIVE = {
       category: "photo",
       group: "Unidentified vending machines",
       file: "media/photo/photos_from_japan/July/22/22.7.26.12.45.jpg",
+      metadata: { locations: ["Lake Saiko","Yamanashi"], locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded." },
       description:
         "An outdoor vending machine stands between planters and a shop wall; exact location unknown.",
     },
@@ -1014,6 +1029,7 @@ const ARCHIVE = {
       category: "photo",
       group: "Unidentified road and tunnel",
       file: "media/photo/photos_from_japan/July/22/22.7.26.13.03.jpg",
+      metadata: { locations: ["Lake Saiko","Yamanashi"], locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded." },
       description:
         "A two-lane road enters a tunnel cut through a wooded slope. The sign does not identify it as Uno-Misaki Tunnel.",
     },
@@ -1025,6 +1041,7 @@ const ARCHIVE = {
       category: "photo",
       group: "Unidentified vending machines",
       file: "media/photo/photos_from_japan/unidentified_date/addition_2 (7).jpg",
+      metadata: { locations: ["Lake Saiko","Yamanashi"], locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded." },
       description:
         "A cluster of vending machines stands beside a planter and wooden bench, in a hillside setting.",
     },
@@ -1231,6 +1248,7 @@ const ARCHIVE = {
       group: "Road signs / field details",
       author: "eli",
       file: "media/photo/photos_from_japan/July/22/22.7.26.19.13.jpg",
+      metadata: { locations: ["Lake Saiko","Yamanashi"], locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded." },
       description:
         "A Japanese caution sign catches the light on a dark road. The surrounding road and signpost have not yet been matched to a named route.",
     },
@@ -1274,6 +1292,7 @@ const ARCHIVE = {
       group: "Botany / forest details",
       author: "eli",
       file: "media/photo/photos_from_japan/July/23/23.7.26.11.13.jpg",
+      metadata: { locations: ["Lake Saiko","Yamanashi"], locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded." },
       description:
         "The plant label reads ミツバツツジ (mitsuba-tsutsuji), an azalea. The botanical clue is clear, although the garden or trail where it was photographed is not named.",
     },
@@ -1317,6 +1336,7 @@ const ARCHIVE = {
       group: "Forest roads / night passages",
       author: "eli",
       file: "media/photo/photos_from_japan/July/29/29.7.26.21.22.jpg",
+      metadata: { locations: ["Aokigahara","Yamanashi"], locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded." },
       description:
         "A quiet road curves beneath dense trees and a single streetlight. It belongs to the expedition's recurring forest-road imagery, but no named tunnel or route is visible.",
     },
@@ -1533,6 +1553,7 @@ const ARCHIVE = {
       group: "Forest roads / night passages",
       author: "taki",
       file: "media/photo/photos_from_japan/July/28/28.7.26.21.45-2.png",
+      metadata: { locations: ["Yamanashi"], locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded." },
       description:
         "A narrow forest road disappears between dense trees at night. The route has not been identified.",
     },
@@ -1548,6 +1569,8 @@ const ARCHIVE = {
       description:
         "A forest road climbs beneath dense trees toward an amber streetlamp, with a dark-blue evening sky above. The photograph Takismana took directly from her bicycle during the week when they we not yet have a car.",
       metadata: {
+        locations: ["Yamanashi"],
+        locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded.",
         related: ["photo-102"],
       },
     },
@@ -1723,6 +1746,7 @@ const ARCHIVE = {
       group: "Ritual / forest paths",
       author: "taki",
       file: "media/photo/photos_from_japan/July/26/26.7.26.19.50.png",
+      metadata: { locations: ["Arakurayama Sengen Park","Fujiyoshida","Yamanashi"], locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded." },
       description:
         "A dark path passes beneath a thick canopy with stone lantern-like fixtures at the side. It suggests a shrine or garden approach, but the place is not named.",
     },
@@ -3206,6 +3230,7 @@ const ARCHIVE = {
       category: "photo",
       group: "Japanese infrastructure / unidentified locality",
       file: "media/photo/photos_from_japan/July/26/26.7.26.08.43.jpg",
+      metadata: { locations: ["Lake Saiko","Yamanashi"], locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded." },
       description:
         "A roadside fire-hose cabinet / hydrant installation beside a mailbox. The exact place is unknown.",
     },
@@ -3440,6 +3465,7 @@ const ARCHIVE = {
       category: "photo",
       group: "28 July / possible Kawaguchiko–Tokyo road journey",
       file: "media/photo/photos_from_japan/July/28/28.7.26.07.21.jpg",
+      metadata: { locations: ["Yamanashi"], locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded." },
       description:
         "A road bridge and mountain view. The 28 July diary records the second journey to Tokyo, and Julia now wonders whether this photograph belongs to that road trip. The route attribution is provisional; the exact locality is not identified.",
     },
@@ -3470,6 +3496,8 @@ const ARCHIVE = {
       description:
         "A Bamiyan restaurant sign photographed somewhere along the 28 July journey from Kawaguchiko toward Tokyo. The branch and exact roadside location remain unidentified.",
       metadata: {
+        locations: ["Yamanashi"],
+        locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded.",
         related: ["daily-2026-07-28"],
       },
     },
@@ -3481,6 +3509,7 @@ const ARCHIVE = {
       category: "photo",
       group: "Unidentified retail and roadside places",
       file: "media/photo/photos_from_japan/July/28/28.7.26.08.09-3.jpg",
+      metadata: { locations: ["Yamanashi"], locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded." },
       description:
         "A building with Sports Box signage. The city, exact branch and relationship to the nearby Bamiyan photograph are not established.",
     },
@@ -3510,6 +3539,8 @@ const ARCHIVE = {
       description:
         "The car navigation screen displays Lake Shoji (精進湖) and Lake Yamanaka (山中湖), with 9.1 km shown. This is screen information, not a GPS track or proof of the exact road taken.",
       metadata: {
+        locations: ["Fuji Five Lakes","Yamanashi"],
+        locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded.",
         related: ["photo-226"],
       },
     },
@@ -4260,7 +4291,9 @@ const ARCHIVE = {
       group: "Lake Saiko / vending machine stop",
       file: "media/photo/photos_from_japan/July/22/22.7.26.12.45-2.jpg",
       description: "A wider view of the outdoor vending-machine stop, showing two machines and the planted area. The ZIP contained two byte-identical names for this image; the duplicate import was collapsed to one file and is related to photo-65.",
-      metadata: {"related":["photo-65","daily-2026-07-22"]},
+      metadata: {
+        locations: ["Lake Saiko","Yamanashi"],
+        locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded.","related":["photo-65","daily-2026-07-22"]},
     },
     {
       id: "photo-278",
@@ -4359,7 +4392,9 @@ const ARCHIVE = {
       group: "28 July / roadside morning sequence",
       file: "media/photo/photos_from_japan/July/28/28.7.26.08.09-2.jpg",
       description: "A small planted bed built into a tiled roadside wall. It is part of the 28 July morning sequence; its precise location is unknown.",
-      metadata: {"related":["daily-2026-07-28"]},
+      metadata: {
+        locations: ["Yamanashi"],
+        locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded.","related":["daily-2026-07-28"]},
     },
     {
       id: "photo-287",
@@ -4370,7 +4405,9 @@ const ARCHIVE = {
       group: "28 July / roadside morning sequence",
       file: "media/photo/photos_from_japan/July/28/28.7.26.08.09-4.jpg",
       description: "A multi-storey building with a visible SPORTS BOX sign. It may be a roadside stop on the second Kawaguchiko–Tokyo journey; the town and exact location remain unconfirmed.",
-      metadata: {"related":["daily-2026-07-28"]},
+      metadata: {
+        locations: ["Yamanashi"],
+        locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded.","related":["daily-2026-07-28"]},
     },
     {
       id: "photo-288",
@@ -4381,7 +4418,9 @@ const ARCHIVE = {
       group: "28 July / roadside morning sequence",
       file: "media/photo/photos_from_japan/July/28/28.7.26.09.17.jpg",
       description: "A roadside building with JA signage and a large local advertisement. Likely part of the 28 July route sequence, but the branch and town are not identified.",
-      metadata: {"related":["daily-2026-07-28"]},
+      metadata: {
+        locations: ["Yamanashi"],
+        locationAttribution: "Broad place assignment from the dated travel sequence; exact camera position not recorded.","related":["daily-2026-07-28"]},
     },
     {
       id: "photo-289",
