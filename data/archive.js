@@ -1288,7 +1288,7 @@ const ARCHIVE = {
       type: "image",
       category: "photo",
       group: "Fuji Five Lakes / village shrine and rock garden",
-      file: "media/photo/photos_from_japan/July/29/29.7.26.12.11-13.jpg",
+      file: "media/photo/photos_from_japan/July/29/29.7.26.12.11.jpg",
       description:
         "Mount Fuji is framed by a stone lantern, with a white lily flowering beside it. The photograph belongs to the same village outing as the temple bell and rock garden shown in a linked companion photograph. It was taken to capture the lily; the photographer is not recalled.",
       metadata: {
