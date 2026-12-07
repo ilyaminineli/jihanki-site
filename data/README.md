@@ -2,7 +2,8 @@
 
 The archive is split into independently addressable catalogue, event, document and relationship layers.
 
-- `archive.js` is the canonical media catalogue: stable record IDs, media paths, dates, categories and light metadata.
+- `archive/collections/*.js` contains the canonical media catalogue, split by the original nine catalogue groups. Stable record IDs, media paths, dates, categories and light metadata remain unchanged.
+- `archive.js` is a compatibility adapter only. It reconstructs `window.ARCHIVE` and `window.JIHANKI_ARCHIVE` after the collection scripts have loaded. Do not edit it as a record source.
 - `documents/index.json` maps stable long-form document IDs to individual content files and editorial sidecars.
 - `documents/search-index.json` is generated from visitor-facing document content. It contains per-document search terms, not document prose.
 - `events/index.json` is a generated date-oriented projection of event and diary documents.
