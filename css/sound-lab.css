@@ -46,6 +46,15 @@
   }
 }
 
+#artifact:has(.sound-installation) .exploration-heading {
+  margin-bottom: clamp(16px, 1.6vw, 22px);
+}
+#artifact:has(.sound-installation) .exploration-heading h1 {
+  font-size: var(--sound-size-section);
+  line-height: 1.2;
+  letter-spacing: .07em;
+}
+
 .sound-lab-header {
   display: grid;
   grid-template-columns: minmax(220px, .82fr) minmax(280px, 1.18fr);
