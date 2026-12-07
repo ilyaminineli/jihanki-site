@@ -1,10 +1,10 @@
 # Proposed Experience Profile — Authoring Template
 
 **Status:** Design template only. No production schema or runtime reader exists yet.  
-**Target milestone:** M13 — Entity affordances and shared interaction runtime  
-**Specification:** [Living Archive Experience and System Architecture](../superpowers/specs/2026-12-05-jihanki-living-archive-design.md)
+**Target milestone:** M14 — Entity affordances and shared interaction runtime  
+**Specification:** [Archive-to-Immersive-Sim Architecture](../superpowers/specs/2026-12-07-jihanki-archive-to-immersive-sim-architecture.md)
 
-Use this template to propose optional interactions attached to a canonical entity. Do not create production JSON from this template until M13 defines the versioned schema, finite handler registry, validator and runtime integration.
+Use this template to propose optional interactions attached to a canonical entity. Do not create production JSON from this template until M14 defines the versioned schema, finite handler registry, validator and runtime integration. M12 defines the event/day/place/route model; M13 establishes catalogue compatibility and modular authoring.
 
 ## Profile identity
 
@@ -18,7 +18,7 @@ Use this template to propose optional interactions attached to a canonical entit
 
 ## Source and truth boundary
 
-- **Truth layer:** documentary / recollection / interpretive / uncertain / fictional / visitor-authored
+- **Truth layer:** documentary / attributed recollection-testimony / supported inference / uncertain / interpretive / fictional / visitor-authored
 - **Evidence or relationship IDs:**
 - **What the source establishes:**
 - **What it does not establish:**
@@ -43,6 +43,8 @@ For each proposed action:
 | State effect         | Specific state that changes, if any                                                         |
 | Persistence          | transient / encounter-local / visitor-local / authored                                      |
 | Truth boundary       | What the result may and may not claim                                                       |
+| Evidence basis       | Exact source IDs, export filenames, GPS accuracy or owner attribution, where relevant       |
+| Time semantics       | Capture / event occurrence / day chapter / inscription / import, with precision and source |
 | Accessibility        | Keyboard/touch route, accessible name and non-audio alternative                             |
 | Return path          | How to return to the source or previous context                                             |
 
