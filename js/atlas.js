@@ -664,7 +664,11 @@
       (trail.stops || []).length +
       " ordered stops / " +
       recordCount +
-      ' linked media references</small></div><ol class="atlas-trajectory-index-stops">' +
+      " linked media / " +
+      evidenceCount +
+      " evidence notes / " +
+      sourceCount +
+      ' source documents</small></div><ol class="atlas-trajectory-index-stops">' +
       stops +
       '</ol><button type="button" class="atlas-trajectory-open" data-atlas-trail="' +
       esc(trail.id) +
