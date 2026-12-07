@@ -382,13 +382,6 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
       report("Modular document, search or event index has an invalid schema.");
     }
     if (manifest.schemaVersion === 2 && Array.isArray(manifest.documents)) {
-      const documentManifestIds = new Set(manifest.documents.map((entry) => entry.id));
-      payload.documents.forEach((document) => {
-        (document.eventDocumentIds || []).forEach((id) => {
-          if (!documentManifestIds.has(id))
-            report("Journey references a missing canonical event document: " + document.id + " -> " + id);
-        });
-      });
       context.window.JIHANKI_DOCUMENTS = {
         ids: () => manifest.documents.map((entry) => entry.id),
         entries: () =>
@@ -926,6 +919,16 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
         (context.window.JIHANKI_ARCHIVE || []).map((record) => record.id),
       );
       payload.documents.forEach((document) => {
+        (document.eventDocumentIds || []).forEach((eventDocumentId) => {
+          if (!structuredDocumentIds.has(eventDocumentId)) {
+            report(
+              "Journey references a missing canonical event document: " +
+                document.id +
+                " -> " +
+                eventDocumentId,
+            );
+          }
+        });
         (document.recordIds || []).forEach((recordId) => {
           if (!runtimeArchiveIds.has(recordId)) {
             report(
