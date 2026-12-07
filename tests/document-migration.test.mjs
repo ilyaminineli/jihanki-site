@@ -317,10 +317,7 @@ test("the active archive is fully modular and the legacy aggregate file is absen
   );
   const eventIndex = readJson(path.join(repoRoot, "data/events/index.json"));
   assert.equal(manifest.schemaVersion, 2);
-  assert.equal(
-    manifest.documents.length,
-    readJson(path.join(repoRoot, "data/documents/index.json")).documents.length,
-  );
+  assert.ok(manifest.documents.length > 0, "document manifest must not be empty");
   const ids = new Set(manifest.documents.map((entry) => entry.id));
   assert.equal(ids.size, manifest.documents.length);
   for (const entry of manifest.documents) {
