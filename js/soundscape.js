@@ -237,9 +237,9 @@
       ).join("");
     return (
       '<div class="sound-field-layout">' +
-      '<aside class="sound-field-locations"><div class="sound-panel-heading"><span>01 / LOCATION INDEX</span><small>' +
+      '<aside class="sound-field-locations" aria-label="Filter recordings by location"><div class="sound-panel-heading"><span>01 / LOCATION INDEX</span><small>' +
       index.length + " REFERENCES</small></div><div class=\"sound-place-list\">" + placeButtons + "</div></aside>" +
-      '<section class="sound-field-main"><div class="sound-panel-heading"><span>02 / ACOUSTIC RELATIONS</span><small>ARCHIVE LINKS</small></div>' +
+      '<section class="sound-field-main" aria-label="Archive relationships"><div class="sound-panel-heading"><span>02 / ACOUSTIC RELATIONS</span><small>ARCHIVE LINKS</small></div>' +
       '<p class="sound-field-context">Positions arrange recordings for navigation. Lines represent declared archive relationships, not inferred geographic routes.</p>' +
       graphMarkup(records, active?.id) +
       '<div class="sound-record-strip"><div class="sound-panel-heading"><span>RECORDINGS / ' +
@@ -248,7 +248,7 @@
       (records.length ? records.map((item) => recordButton(item, item.id === active?.id)).join("") :
         '<p class="sound-detail-note">No recordings are indexed under this place.</p>') +
       "</div></section>" +
-      '<aside class="sound-field-detail"><div class="sound-panel-heading"><span>03 / SOURCE RECORD</span><small>' +
+      '<aside class="sound-field-detail" aria-label="Selected source record"><div class="sound-panel-heading"><span>03 / SOURCE RECORD</span><small>' +
       (active?.metadata?.eventId ? "EVENT RECORD" : "ARCHIVE") + "</small></div>" +
       sourceDetail(active) + "</aside></div>"
     );
@@ -257,25 +257,31 @@
   function renderLayer(layer, index) {
     const item = byId(layer.id);
     if (!item) return "";
+    const title = item.title || item.id;
     return (
       '<article class="sound-layer" data-sound-layer-row="' + esc(layer.id) + '">' +
       '<div class="sound-layer-heading"><span class="sound-layer-number">0' + (index + 1) +
-      '</span><div><strong>' + esc(item.title || item.id) + "</strong><small>" +
+      '</span><div><strong>' + esc(title) + "</strong><small>" +
       esc(item.id) + " / " + esc(item.group || "FIELD ARCHIVE") +
       '</small></div><button type="button" class="sound-layer-remove" data-sound-layer-remove="' +
-      esc(layer.id) + '" aria-label="Remove ' + esc(item.title || item.id) + '">×</button></div>' +
+      esc(layer.id) + '" aria-label="Remove ' + esc(title) + '">×</button></div>' +
       '<div class="sound-layer-signal" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>' +
       '<div class="sound-layer-controls">' +
-      '<button type="button" data-sound-layer-play="' + esc(layer.id) + '" aria-pressed="' + String(!layer.audio.paused) + '">' +
+      '<button type="button" data-sound-layer-play="' + esc(layer.id) + '" aria-label="' +
+      esc((layer.audio.paused ? "Play " : "Pause ") + title) + '" aria-pressed="' + String(!layer.audio.paused) + '">' +
       (layer.audio.paused ? "PLAY" : "PAUSE") + "</button>" +
-      '<button type="button" data-sound-layer-loop="' + esc(layer.id) + '" aria-pressed="' + String(layer.loop) +
-      '" class="' + (layer.loop ? "is-active" : "") + '">LOOP</button>' +
-      '<button type="button" data-sound-layer-reverse="' + esc(layer.id) + '" aria-pressed="' + String(layer.reversed) +
-      '" class="' + (layer.reversed ? "is-active" : "") + '"' +
+      '<button type="button" data-sound-layer-loop="' + esc(layer.id) + '" aria-label="' +
+      esc((layer.loop ? "Disable loop for " : "Enable loop for ") + title) +
+      '" aria-pressed="' + String(layer.loop) + '" class="' + (layer.loop ? "is-active" : "") + '">LOOP</button>' +
+      '<button type="button" data-sound-layer-reverse="' + esc(layer.id) + '" aria-label="' +
+      esc((layer.reversed ? "Disable reverse for " : "Reverse ") + title) +
+      '" aria-pressed="' + String(layer.reversed) + '" class="' + (layer.reversed ? "is-active" : "") + '"' +
       (layer.processor?.getReversedSource ? "" : " disabled") +
       (layer.reversing ? ' aria-busy="true"' : "") + '>REVERSE</button>' +
-      '<button type="button" data-sound-layer-echo="' + esc(layer.id) + '" aria-pressed="' + String(layer.echo) +
-      '" class="' + (layer.echo ? "is-active" : "") + '"' + (layer.processor ? "" : " disabled") + '>ECHO</button>' +
+      '<button type="button" data-sound-layer-echo="' + esc(layer.id) + '" aria-label="' +
+      esc((layer.echo ? "Disable echo for " : "Enable echo for ") + title) +
+      '" aria-pressed="' + String(layer.echo) + '" class="' + (layer.echo ? "is-active" : "") + '"' +
+      (layer.processor ? "" : " disabled") + '>ECHO</button>' +
       '<label class="sound-layer-rate">DRIFT <select data-sound-layer-rate="' + esc(layer.id) +
       '"><option value="0.75"' + (layer.speed === 0.75 ? " selected" : "") +
       '>×0.75</option><option value="1"' + (layer.speed === 1 ? " selected" : "") +
@@ -283,11 +289,14 @@
       '>×1.25</option></select></label>' +
       '<label class="sound-layer-level">LEVEL <input type="range" min="0" max="100" value="' +
       Math.round(layer.volume * 100) + '" data-sound-layer-volume="' + esc(layer.id) +
-      '" aria-label="Layer volume"><output data-sound-layer-level="' + esc(layer.id) + '">' +
+      '" aria-label="' + esc("Volume for " + title) + '" aria-valuetext="' +
+      Math.round(layer.volume * 100) + ' percent"><output data-sound-layer-level="' + esc(layer.id) + '">' +
       Math.round(layer.volume * 100) + "%</output></label>" +
       '<label class="sound-layer-pan">PAN <input type="range" min="-100" max="100" value="' +
       Math.round(layer.pan * 100) + '" data-sound-layer-pan="' + esc(layer.id) +
-      '" aria-label="Stereo position"' + (layer.processor?.supportsPan ? "" : " disabled") + '><output data-sound-layer-pan-value="' + esc(layer.id) + '">' +
+      '" aria-label="' + esc("Pan for " + title) + '" aria-valuetext="' +
+      (layer.pan < -0.05 ? "Left" : layer.pan > 0.05 ? "Right" : "Center") + '"' +
+      (layer.processor?.supportsPan ? "" : " disabled") + '><output data-sound-layer-pan-value="' + esc(layer.id) + '">' +
       (layer.pan < -0.05 ? "L" : layer.pan > 0.05 ? "R" : "C") + "</output></label>" +
       "</div></article>"
     );
@@ -558,19 +567,23 @@
   function updateLayerRow(scope, layer) {
     const row = findNode(scope, "data-sound-layer-row", layer.id);
     if (!row) return;
+    const title = byId(layer.id)?.title || layer.id;
     const play = row.querySelector("[data-sound-layer-play]");
     if (play) {
       play.textContent = layer.audio.paused ? "PLAY" : "PAUSE";
+      play.setAttribute("aria-label", (layer.audio.paused ? "Play " : "Pause ") + title);
       play.setAttribute("aria-pressed", String(!layer.audio.paused));
     }
     const loop = row.querySelector("[data-sound-layer-loop]");
     if (loop) {
       loop.classList.toggle("is-active", layer.loop);
+      loop.setAttribute("aria-label", (layer.loop ? "Disable loop for " : "Enable loop for ") + title);
       loop.setAttribute("aria-pressed", String(layer.loop));
     }
     const reverse = row.querySelector("[data-sound-layer-reverse]");
     if (reverse) {
       reverse.classList.toggle("is-active", layer.reversed);
+      reverse.setAttribute("aria-label", (layer.reversed ? "Disable reverse for " : "Reverse ") + title);
       reverse.setAttribute("aria-pressed", String(layer.reversed));
       reverse.disabled = !layer.processor?.getReversedSource || layer.reversing;
       if (layer.reversing) reverse.setAttribute("aria-busy", "true");
@@ -579,6 +592,7 @@
     const echo = row.querySelector("[data-sound-layer-echo]");
     if (echo) {
       echo.classList.toggle("is-active", layer.echo);
+      echo.setAttribute("aria-label", (layer.echo ? "Disable echo for " : "Enable echo for ") + title);
       echo.setAttribute("aria-pressed", String(layer.echo));
     }
   }
@@ -703,10 +717,10 @@
       '<header class="sound-lab-header"><div class="sound-lab-brand"><span class="sound-lab-kicker">自販機 / JIHANKI</span>' +
       '<h2 id="sound-lab-heading">SOUND LAB</h2><span class="sound-lab-subtitle">音のフィールド / ACOUSTIC FIELD</span></div>' +
       "<p>Navigate JIHANKI through sound. Discover recordings by place and relationship, then experiment with the archive as playable material.</p></header>" +
-      '<nav class="sound-lab-nav" aria-label="Sound Lab views"><button type="button" data-sound-view="field" class="is-active" aria-pressed="true"><span>01</span> FIELD</button>' +
-      '<button type="button" data-sound-view="instrument" aria-pressed="false"><span>02</span> INSTRUMENT</button>' +
-      '<button type="button" data-sound-view="trace" aria-pressed="false"><span>03</span> TRACE</button></nav>' +
-      '<div class="sound-lab-stage" data-sound-stage>' + renderField(initial) + "</div>" +
+      '<nav class="sound-lab-nav" aria-label="Sound Lab views"><button type="button" data-sound-view="field" aria-controls="sound-lab-stage" class="is-active" aria-pressed="true"><span>01</span> FIELD</button>' +
+      '<button type="button" data-sound-view="instrument" aria-controls="sound-lab-stage" aria-pressed="false"><span>02</span> INSTRUMENT</button>' +
+      '<button type="button" data-sound-view="trace" aria-controls="sound-lab-stage" aria-pressed="false"><span>03</span> TRACE</button></nav>' +
+      '<div id="sound-lab-stage" class="sound-lab-stage" data-sound-stage role="region" aria-label="Sound Lab workspace">' + renderField(initial) + "</div>" +
       '<p class="sound-lab-status" data-sound-status role="status" aria-live="polite">' + esc(initial.status) + "</p>" +
       '<div class="sound-lab-audio-bank" data-sound-audio-bank hidden><audio data-sound-preview preload="none"></audio></div>' +
       "</section></div>"
@@ -842,6 +856,7 @@
         else layer.audio.volume = layer.volume;
         const output = findNode(scope, "data-sound-layer-level", layer.id);
         if (output) output.textContent = Math.round(layer.volume * 100) + "%";
+        volume.setAttribute("aria-valuetext", Math.round(layer.volume * 100) + " percent");
         return;
       }
       const pan = event.target.closest?.("[data-sound-layer-pan]");
@@ -850,8 +865,10 @@
         if (!layer) return;
         layer.pan = Math.max(-1, Math.min(1, Number(pan.value) / 100));
         const applied = layer.processor?.setPan?.(layer.pan);
+        const panLabel = layer.pan < -0.05 ? "Left" : layer.pan > 0.05 ? "Right" : "Center";
         const output = findNode(scope, "data-sound-layer-pan-value", layer.id);
-        if (output) output.textContent = layer.pan < -0.05 ? "L" : layer.pan > 0.05 ? "R" : "C";
+        if (output) output.textContent = panLabel === "Left" ? "L" : panLabel === "Right" ? "R" : "C";
+        pan.setAttribute("aria-valuetext", panLabel);
         if (layer.processor && applied === false)
           setStatus(scope, state, "STEREO POSITION IS NOT AVAILABLE IN THIS BROWSER.");
       }
