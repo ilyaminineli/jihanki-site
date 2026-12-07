@@ -15,6 +15,21 @@ const escape = (value) =>
 const window = { JIHANKI_MARKDOWN: { escape } };
 const document = { addEventListener() {} };
 const context = { window, document };
+const archiveCollections = [
+  "videos",
+  "photos",
+  "utau",
+  "music",
+  "sound",
+  "field-recordings",
+  "notes",
+  "texts",
+  "performances",
+];
+for (const collection of archiveCollections) {
+  const path = `../data/archive/collections/${collection}.js`;
+  vm.runInNewContext(await read(path), context, { filename: path });
+}
 vm.runInNewContext(await read("../data/archive.js"), context);
 vm.runInNewContext(await read("../js/video.js"), context);
 vm.runInNewContext(await read("../js/media-record.js"), context);
