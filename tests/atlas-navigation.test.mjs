@@ -297,3 +297,16 @@ test("Atlas escapes archive-controlled labels before rendering", () => {
   assert.doesNotMatch(html, /<img src=x onerror=/);
   assert.match(html, /&lt;img src=x onerror=/);
 });
+
+test("empty relationship and trail sources remain empty instead of generating inferred connections", () => {
+  const { atlas, window } = loadAtlas();
+  window.JIHANKI_RELATIONSHIPS.links = () => [];
+  window.JIHANKI_RELATIONSHIPS.trails = () => [];
+  window.JIHANKI_DISCOVERY.search = () => [];
+  const constellations = atlas.render("constellations");
+  const trajectories = atlas.render("trajectories");
+
+  assert.match(constellations, /NO CONNECTED RECORDS MATCH THIS SEARCH/);
+  assert.match(trajectories, /NO AUTHORED TRAJECTORIES ARE AVAILABLE/);
+  assert.doesNotMatch(constellations + trajectories, /auto-generated|inferred connection/i);
+});
