@@ -309,6 +309,8 @@
       "A whole-expedition grouping rather than one geographic location.",
     "Kyoto–Osaka corridor":
       "A regional travel corridor; the exact venue or camera point is not identified.",
+    Kashima:
+      "A transit interchange identified only by locality in the account; the exact bus terminal or train station position is not recorded, so no point is assigned.",
     Moscow:
       "Departure context outside the Japan-centred map extent; no point is represented on this map.",
     Sheremetyevo:
