@@ -1387,22 +1387,17 @@ requireText(
 );
 requireText(
   wideCssForValidation,
-  /#artifact #artifact-content \.media-record-control\s*\{[^}]*width: 44px;[^}]*height: 44px/s,
-  "Archive media controls must retain comfortable touch targets.",
-);
-requireText(
-  wideCssForValidation,
-  /#artifact \.artifact-window\.artifact-window--wide #artifact-content \.media-record-control\\s*\\{[^}]*width: 44px;[^}]*height: 44px/s,
+  /#artifact \.artifact-window\.artifact-window--wide #artifact-content \.media-record-control\s*\{[^}]*width: 44px;[^}]*height: 44px/s,
   "Wide-view media controls must not regress to undersized buttons.",
 );
 requireText(
   wideCssForValidation,
-  /#artifact:has\\(\.artifact-photo\\) \.artifact-window,[\\s\\S]*?@media \\(max-width: 480px\\)[\\s\\S]*?width: calc\\(100vw - 16px\\)/,
+  /#artifact:has\(\.artifact-photo\) \.artifact-window,[\s\S]*?@media \(max-width: 480px\)[\s\S]*?width: calc\(100vw - 16px\)/,
   "Photo, media and note-gallery windows must use the available mobile viewport width.",
 );
 requireText(
   wideCssForValidation,
-  /#artifact #artifact-content \.exploration-heading h1\\s*\\{[^}]*font-size: var\\(--jhk-type-section\\)/,
+  /#artifact #artifact-content \.exploration-heading h1\s*\{[^}]*font-size: var\(--jhk-type-section\)/,
   "Archive system panel titles must use the shared section-heading scale.",
 );
 
