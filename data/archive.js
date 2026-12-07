@@ -2707,7 +2707,7 @@ const ARCHIVE = {
       group: "Lake Saiko / 2 August 2026",
       file: "media/photo/photos_from_japan/August/2/2.8.26.16.38.jpg",
       description:
-        "A bright light and its reflection appear above a lakeshore, with tents and parked cars along the water. The renamed source file records 2 August 2026 at 16:38. This image is no longer assigned to the 15 August Nagahama Furusato Festival; its exact event or camera position is not asserted.",
+        "A bright light and its reflection appear above a Lake Saiko lakeshore, with tents and parked cars along the water. The renamed source file records 2 August 2026 at 16:38. The date and location align with the Saiko Ryūgū Festival (西湖竜宮祭), which the Fuji Five Lakes Tourism Federation lists for 2 August with fireworks. The photograph is contextual evidence for that evening, not a frame of fireworks itself, so the festival association remains probable rather than confirmed.",
       metadata: {
         locations: ["Lake Saiko", "Yamanashi"],
         related: ["daily-2026-08-02"],
@@ -2725,7 +2725,7 @@ const ARCHIVE = {
       group: "Nagahama Furusato Festival / 15 August 2026",
       file: "media/photo/photos_from_japan/August/15/2.8.26.16.44.jpg",
       description:
-        "Fireworks photographed at the Nagahama Furusato Festival on 15 August 2026. This is the retained event photograph; the separate lakeshore image is dated 2 August and is not an earlier frame in this sequence.",
+        "Fireworks photographed over Lake Kawaguchi during the Oku-Kawaguchiko / Nagahama Furusato Festival on 15 August 2026. The image is retained as the confirmed event photograph following the internal photo-identification review. Its basename reads 2.8.26.16.44 despite its 15 August event association; preserve the filename as source provenance and do not move it into the 2 August folder.",
       metadata: {
         eventId: "event-2026-08-15-nagahama-furusato-festival",
         locations: ["Nagahama"],
