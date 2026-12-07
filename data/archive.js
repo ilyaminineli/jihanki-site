@@ -5970,7 +5970,7 @@ const ARCHIVE = {
     },
     {
       id: "event-2026-08-15-nagahama-furusato-festival",
-      title: "NAGAHAMA FURUSATO FESTIVAL — 15 AUGUST 2026",
+      title: "OKU-KAWAGUCHIKO / NAGAHAMA FURUSATO FESTIVAL — 15 AUGUST 2026",
       date: "2026-08-15",
       type: "text",
       category: "notes",
