@@ -349,6 +349,14 @@ test("Atlas source records have a contextual Back action while X remains a close
   );
   assert.match(machine, /function rememberAtlasReturn\(/);
   assert.match(machine, /function atlasReturnMarkup\(/);
+  assert.match(machine, /return atlasReturnContext\s*\?/);
+  assert.doesNotMatch(
+    machine.slice(
+      machine.indexOf("function atlasReturnMarkup("),
+      machine.indexOf("function returnToAtlas(", machine.indexOf("function atlasReturnMarkup(")),
+    ),
+    /currentView\s*===\s*["']atlas["']/,
+  );
   assert.match(machine, /function returnToAtlas\(/);
   assert.match(machine, /data-return-atlas/);
   assert.match(machine, /previousAtlasState/);
