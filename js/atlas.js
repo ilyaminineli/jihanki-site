@@ -490,7 +490,7 @@
       ? trail.stages
           .map(
             (stage) =>
-              '<li><strong>' +
+              "<li><strong>" +
               esc(stage.title || "STAGE") +
               "</strong><span>" +
               esc(stage.detail || "") +
@@ -517,10 +517,109 @@
           .join("") +
         "</div></div>"
       : "";
+    const evidence = (trail.evidence || [])
+      .map((entry) => {
+        const records = (entry.recordIds || []).map(
+          (id) =>
+            '<button type="button" data-atlas-open-record="' +
+            esc(id) +
+            '">' +
+            esc(id) +
+            "</button>",
+        );
+        const places = (entry.placeIds || []).map(
+          (id) =>
+            '<button type="button" data-atlas-place="' +
+            esc(id) +
+            '">' +
+            esc(id) +
+            "</button>",
+        );
+        const documents = (entry.documentIds || [])
+          .map((id) => "<code>" + esc(id) + "</code>")
+          .join("");
+        const references = [
+          records.length
+            ? '<div><small>ARCHIVE RECORDS</small>' + records.join("") + "</div>"
+            : "",
+          documents
+            ? '<div><small>SOURCE DOCUMENTS</small>' + documents + "</div>"
+            : "",
+          places.length
+            ? '<div><small>PLACE REFERENCES</small>' + places.join("") + "</div>"
+            : "",
+        ].join("");
+        const supports = (entry.supports || [])
+          .map((value) => "<span>" + esc(value.replace(/-/g, " ")) + "</span>")
+          .join("");
+        const limits = (entry.limitations || [])
+          .map((value) => "<li>" + esc(value) + "</li>")
+          .join("");
+        return (
+          '<li class="atlas-trajectory-evidence-item"><div class="atlas-trajectory-evidence-heading"><strong>' +
+          esc(entry.title || entry.id || "SOURCE") +
+          "</strong><small>" +
+          esc(String(entry.strength || "unspecified").toUpperCase()) +
+          "</small></div>" +
+          (entry.provenance
+            ? '<p class="atlas-trajectory-provenance">' +
+              esc(entry.provenance) +
+              "</p>"
+            : "") +
+          (supports
+            ? '<div class="atlas-trajectory-supports">' + supports + "</div>"
+            : "") +
+          (references
+            ? '<div class="atlas-trajectory-references">' + references + "</div>"
+            : "") +
+          (limits
+            ? '<div class="atlas-trajectory-limitations"><small>SOURCE LIMITS</small><ul>' +
+              limits +
+              "</ul></div>"
+            : "") +
+          "</li>"
+        );
+      })
+      .join("");
+    const evidenceMarkup = evidence
+      ? '<section class="atlas-trajectory-evidence"><h4>EVIDENCE AND PROVENANCE</h4><ol class="atlas-trajectory-evidence-list">' +
+        evidence +
+        "</ol></section>"
+      : "";
+    const uncertainty = trail.uncertainty || {};
+    const uncertaintyRows = [
+      ["DATE PRECISION", uncertainty.datePrecision],
+      ["SEQUENCE BASIS", uncertainty.sequence],
+      ["STOP PRECISION", uncertainty.stopPrecision],
+      ["GEOMETRY", uncertainty.geometry],
+    ]
+      .filter(([, value]) => value)
+      .map(
+        ([label, value]) =>
+          "<div><small>" +
+          label +
+          "</small><span>" +
+          esc(String(value).replace(/-/g, " ")) +
+          "</span></div>",
+      )
+      .join("");
+    const gaps = (uncertainty.gaps || [])
+      .map((gap) => "<li>" + esc(gap) + "</li>")
+      .join("");
+    const uncertaintyMarkup =
+      uncertaintyRows || gaps
+        ? '<section class="atlas-trajectory-uncertainty"><h4>UNCERTAINTY / UNRESOLVED DETAILS</h4><div class="atlas-trajectory-uncertainty-grid">' +
+          uncertaintyRows +
+          "</div>" +
+          (gaps
+            ? '<ul class="atlas-trajectory-gaps">' + gaps + "</ul>"
+            : "") +
+          "</section>"
+        : "";
     return (
       '<article class="atlas-trajectory"><span class="atlas-eyebrow">' +
       esc(trail.mode || trail.kind || "DOCUMENTED SEQUENCE") +
-      '</span><h3>' +
+      "</span><h3>" +
       esc(trail.title || trail.id) +
       "</h3><p>" +
       esc(trail.description || "") +
@@ -532,6 +631,8 @@
       stops +
       "</ol>" +
       media +
+      evidenceMarkup +
+      uncertaintyMarkup +
       "</article>"
     );
   }
@@ -550,6 +651,8 @@
       )
       .join("");
     const recordCount = (trail.photoIds || []).length;
+    const evidenceCount = (trail.evidence || []).length;
+    const sourceCount = new Set((trail.evidence || []).flatMap((entry) => entry.documentIds || [])).size;
     return (
       '<article class="atlas-trajectory-index-item"><div class="atlas-trajectory-index-copy"><span class="atlas-eyebrow">' +
       esc(trail.mode || trail.kind || "DOCUMENTED SEQUENCE") +
