@@ -678,7 +678,7 @@ requireText(
 );
 requireText(
   soundResponsiveRules,
-  /\.sound-installation input\[type=range\]\s*\{[^}]*min-height:\s*44px;[^}]*height:\s*44px/s,
+  /\.sound-preview-transport input\[type=range\],\s*\.sound-layer-controls input\[type=range\]\s*\{[^}]*min-height:\s*44px;[^}]*height:\s*44px/s,
   "Sound Lab range controls must retain a 44px interaction area.",
 );
 requireText(
@@ -698,12 +698,12 @@ requireText(
 );
 requireText(
   soundscape,
-  /aria-label="Volume for /,
+  /esc\("Volume for " \+ title\)/,
   "Each instrument level control must have a source-specific accessible name.",
 );
 requireText(
   soundscape,
-  /aria-label="Pan for /,
+  /esc\("Pan for " \+ title\)/,
   "Each instrument pan control must have a source-specific accessible name.",
 );
 requireText(
