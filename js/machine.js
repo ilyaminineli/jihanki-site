@@ -471,7 +471,7 @@
       '">' +
       soundLabel +
       "</button></div>" +
-      '<div class="home-archive-tools"><span>ARCHIVE / ATLAS</span></div></div>';
+      "</div>";
     announce(
       "JIHANKI home. Atlas of Traces, collection, Sound Lab, search and archive chronology. " +
         collectionCount +
