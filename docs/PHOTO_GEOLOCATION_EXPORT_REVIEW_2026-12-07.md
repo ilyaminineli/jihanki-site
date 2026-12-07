@@ -188,7 +188,7 @@ References:
 
 ## 6. Owner confirmation queue
 
-These questions are confirmations, not assumptions. Answers should be attributed to the owner and recorded as recollection unless corroborated by direct source material. Start with the first five; keep the remainder for a later batch.
+These questions are confirmations, not assumptions. Answers should be attributed to the owner and recorded as recollection unless corroborated by direct source material. The first question batch has been answered; the remaining high-impact questions are listed below.
 
 ### Outstanding questions after the 7 December owner responses
 
@@ -198,7 +198,7 @@ These questions are confirmations, not assumptions. Answers should be attributed
 
 The filename-time cause remains unknown; no additional question is needed until further device/timezone evidence appears. The owner has said that more precise cave information may follow later, so do not pressure for an exact name now. “I don't remember” remains a valid answer.
 
-### Later questions — hold until the first batch is answered
+### Other unresolved clusters — next batches after the current confirmations
 
 - **30 July — grocery store (`photo-47`):** Was this shelf photographed near Kawaguchiko/Fujikawaguchiko, or somewhere else? GPS 35.4908917, 138.7430278 (±35.6 m) is available, but it does not identify the exact shop. [Open coordinate](https://www.google.com/maps?q=35.4908917,138.7430278)
 - **24 July — Tokyo stop:** What place or activity does the cluster around 35.702, 139.755 represent? Was it near Tokyo Dome/Korakuen, or somewhere else?
