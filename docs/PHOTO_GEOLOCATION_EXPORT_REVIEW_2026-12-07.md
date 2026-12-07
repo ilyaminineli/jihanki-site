@@ -135,19 +135,26 @@ Google Maps coordinate links from the exports:
 
 ## 6. Owner confirmation queue
 
-These questions are deliberately phrased as confirmations, not assumptions. Answers should be attributed to the owner and recorded as recollection unless corroborated by direct source material.
+These questions are confirmations, not assumptions. Answers should be attributed to the owner and recorded as recollection unless corroborated by direct source material. Start with the first five; keep the remainder for a later batch.
 
-1. **21 July — arrival sequence:** Did the trip include a Beijing stopover before arriving at Haneda/Tokyo? Should the 9,481.9 m points be treated as an in-flight GPS sample, not a visited place?
-2. **24 July — Tokyo stop:** What place or activity does the cluster around 35.702, 139.755 represent? Was it near Tokyo Dome/Korakuen, or somewhere else?
-3. **25 July — event context:** What was the actual place/activity associated with the dense 35.485, 138.605 group? Does it belong to the existing 25 July day account or to a separate event within that day?
-4. **28 July — road sequence:** Do the points around 35.371, 139.025 correspond to the long return drive/road-to-Tokyo sequence? Was there a named rest stop, town or roadside facility?
-5. **3 August — Koba-san cave:** Do you remember the name of the cave Koba-san took you to? If not, can you identify which of the three GPS clusters belongs to the cave visit, or should it remain only "cave visit with Koba-san"?
-6. **11 August — Kyoto:** Which landmarks/events correspond to the 35.039, 135.729, 34.989, 135.768, 34.998, 135.771 and 35.004, 135.763 clusters? Is the northern cluster the Kinkaku-ji visit?
-7. **12 August — Osaka / transit:** Was the 34.687–34.688, 135.525 cluster an Osaka Castle Park visit? What does the separate 34.770, 136.127 sequence represent?
-8. **14 August — unlabelled destination:** What town, coast or venue did you visit around 35.247, 139.161? If the name is forgotten, what was the activity or reason for the stop?
-9. **20 August — departure:** Was 20 August the return flight out of Japan? Should the 6.2–6.9 km altitude sequence be classified as airborne rather than a ground location?
+### First owner-question batch
 
-An answer such as "I don't remember" is valid. In that case, keep the place unknown and preserve the evidence without forcing an identification.
+1. **21 July — flight/arrival sequence:** Did the trip include a Beijing stopover before arriving at Haneda/Tokyo? The exports show coordinate clusters near 40.08, 116.61 and 35.55, 139.77, followed by anomalous points at 34.9543944, 136.7615667 with altitude around 9,481.9 m. Should those high-altitude points be treated as in-flight samples, not ground visits?
+2. **Filename time vs. DateTimeOriginal:** For seven matched records (photo-47, photo-106, photo-108, photo-117, photo-118, photo-125 and photo-284), DateTimeOriginal is consistently about three hours later than the user-applied filename time. Does this correspond to a known device clock/timezone setting, an export convention, or something else? I will preserve both values regardless; this answer only clarifies their provenance.
+3. **25 July — event identity:** What place or activity is represented by the dense cluster around 35.485, 138.605? Does it belong to the existing `daily-2026-07-25` account, or was there a separate event within that day?
+4. **28 July — waterway/bridge stop:** Do `photo-117` and `photo-118` show the same stop on the drive toward Tokyo? Their GPS points (35.3704000, 139.0244917 and 35.3707194, 139.0250083) are about 50 m apart, with ±4.7 m and ±2.0 m accuracy. The coordinates are around the Yamakita area in Kanagawa; do you remember the bridge, roadside facility or reason for stopping? [Open photo-117 point](https://www.google.com/maps?q=35.3704,139.0244917) · [Open photo-118 point](https://www.google.com/maps?q=35.3707194,139.0250083)
+5. **3 August — Koba-san cave:** Do you remember the name or general area of the cave Koba-san took you to? `photo-125` is the interior passage, but its matching EXIF row has no GPS. "A cave visit with Koba-san" is enough if the exact name is forgotten.
+
+### Later questions — hold until the first batch is answered
+
+- **30 July — grocery store (`photo-47`):** Was this shelf photographed near Kawaguchiko/Fujikawaguchiko, or somewhere else? GPS 35.4908917, 138.7430278 (±35.6 m) is available, but it does not identify the exact shop. [Open coordinate](https://www.google.com/maps?q=35.4908917,138.7430278)
+- **24 July — Tokyo stop:** What place or activity does the cluster around 35.702, 139.755 represent? Was it near Tokyo Dome/Korakuen, or somewhere else?
+- **11 August — Kyoto:** Which landmarks/events correspond to the 35.039, 135.729, 34.989, 135.768, 34.998, 135.771 and 35.004, 135.763 clusters? Is the northern cluster the Kinkaku-ji visit?
+- **12 August — Osaka / transit:** Was the 34.687–34.688, 135.525 cluster an Osaka Castle Park visit? What does the separate 34.770, 136.127 sequence represent?
+- **14 August — unlabelled destination:** What town, coast or venue did you visit around 35.247, 139.161? If the name is forgotten, what was the activity or reason for the stop?
+- **20 August — departure:** Was 20 August the return flight out of Japan? Should the 6.2–6.9 km altitude sequence be classified as airborne rather than a ground location?
+
+An answer such as "I don't remember" is valid. Keep the field unknown and preserve the evidence without forcing an identification.
 
 ## 7. Update protocol after confirmation
 
