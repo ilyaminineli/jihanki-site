@@ -856,6 +856,34 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
       label: "SPOKEN STORY / EVENT VOICE RECORDING",
     },
   ],
+  "event-2026-08-16-mt-fuji-lantern-floating": [
+    {
+      id: "photo-24",
+      kind: "event-photograph",
+      label: "LANTERNS / LAKE AT NIGHT",
+    },
+    {
+      id: "photo-25",
+      kind: "event-photograph",
+      label: "LANTERNS / LAKESHORE",
+    },
+    {
+      id: "photo-26",
+      kind: "event-photograph",
+      label: "LANTERN / EVENT DETAIL",
+    },
+    {
+      id: "photo-27",
+      kind: "event-photograph",
+      label: "HANDWRITTEN FAMILY MESSAGE",
+    },
+    {
+      id: "photo-28",
+      kind: "event-photograph",
+      label: "FAMILY LANTERN BEFORE RELEASE",
+    },
+  ],
+
   "photo-181": [
     {
       id: "photo-182",
