@@ -182,6 +182,8 @@ const ARCHIVE = {
       author: "taki",
       file: "media/photo/photos_from_japan/August/9/9.8.26.20.29.png",
       metadata: {
+        locations: ["Tagonoura Minato Park","Fuji City","Shizuoka"],
+        locationAttribution: "GPS match 35.1359750, 138.6925972 (±2.5 m), matching the 9 August Tagonoura park sequence.",
         related: ["photo-01", "first-jihanki-note"],
       },
     },
@@ -1168,6 +1170,7 @@ const ARCHIVE = {
       group: "Urban street fragments",
       author: "eli",
       file: "media/photo/photos_from_japan/August/11/11.8.26.15.06.jpg",
+      metadata: { locations: ["Kyoto"], locationAttribution: "GPS match 34.9987806, 135.7682944 (±11.5 m); exact crossing name remains unidentified." },
       description:
         "A red pedestrian signal glows above a small urban crossing. The surrounding buildings do not provide a reliable city or street name.",
     },
@@ -1341,6 +1344,7 @@ const ARCHIVE = {
       group: "Tunnels / wayfinding",
       author: "eli",
       file: "media/photo/photos_from_japan/August/8/8.8.26.15.49.jpg",
+      metadata: { locations: ["Niikura Tunnel","Yamanashi"], locationAttribution: "Adjacent 8 August frames photo-181 and photo-182 identify the same R-7 emergency-phone tunnel installation." },
       description:
         "A bilingual tunnel sign points toward an exit 1,240 metres away. The image adds a concrete wayfinding detail to the trip's tunnel and passage photographs, but the tunnel name is not legible.",
     },
@@ -1572,6 +1576,7 @@ const ARCHIVE = {
       group: "Transit / bus terminals",
       author: "taki",
       file: "media/photo/photos_from_japan/August/1/1.8.26.15.51.png",
+      metadata: { locations: ["Mt Fuji Station","Fujiyoshida","Yamanashi"], locationAttribution: "GPS 35.4838333, 138.7953028 (±7.3 m) is within metres of Mt. Fuji Station and its bus terminal." },
       description:
         "A bus ticket office and terminal on the route toward Mount Fuji. Julia thinks the photograph may have been taken after the climb, judging by the time of day, but cannot identify the exact station or remember which traveller took this particular frame.",
     },
@@ -1996,6 +2001,7 @@ const ARCHIVE = {
       group: "Roadside gardens / rest stops",
       author: "taki",
       file: "media/photo/photos_from_japan/August/9/9.8.26.20.40-2.png",
+      metadata: { locations: ["Tagonoura Minato Park","Fuji City","Shizuoka"], locationAttribution: "GPS match 35.1358611, 138.6923972 (±16.1 m), in the same Tagonoura park area as photo-02." },
       description:
         "A flowerbed beside a roadside rest area, photographed at night. Julia remembers the exact moment as a lightning flash during a thunderstorm, with rain falling; the sudden flash illuminated the flowers and surrounding area. The rest stop itself remains unidentified.",
     },
