@@ -32,6 +32,14 @@ function loadArchiveContext() {
       locations: ["Uno-Misaki Tunnel"],
     },
     {
+      id: "daily-2026-08-15",
+      title: "15 August day chapter",
+      date: "2026-08-15",
+      category: "text",
+      file: "data/events/2026/08/15-daily-2026-08-15/document.json",
+      locations: ["Uno-Misaki Tunnel"],
+    },
+    {
       id: "diary",
       title: "25 July field note",
       date: "2026-07-25",
@@ -308,10 +316,11 @@ test("event evidence preserves date precision, provenance and typed references",
   assert.equal(event.date.basis, "owner-confirmed");
   assert.deepEqual(Array.from(event.sourceIds), ["diary"]);
   assert.deepEqual(Array.from(event.placeIds), ["Uno-Misaki Tunnel"]);
-  assert.deepEqual(Array.from(event.dayIds), ["daily-2026-08-15"]);
+  assert.deepEqual(Array.from(event.documentIds), ["event-2026-08-15-nagahama-furusato-festival"]);
   const validation = window.JIHANKI_RELATIONSHIPS.validateEvidenceReferences();
   assert.equal(validation.unresolvedEventSources.length, 0);
   assert.equal(validation.unresolvedEventPlaces.length, 0);
+  assert.equal(validation.unresolvedEventDocuments.length, 0);
   assert.equal(validation.unresolvedRouteSources.length, 0);
 });
 
