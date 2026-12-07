@@ -265,6 +265,7 @@ const ARCHIVE = {
       group: "Forest boundaries",
       author: "taki",
       file: "media/photo/photos_from_japan/August/10/10.8.26.12.02.png",
+      metadata: { locations: ["Kawaguchiko","Yamanashi"] },
     },
     {
       id: "photo-09",
@@ -429,6 +430,7 @@ const ARCHIVE = {
       group: "Passage and transit",
       author: "taki",
       file: "media/photo/photos_from_japan/August/11/11.8.26.20.03-5.png",
+      metadata: { locations: ["Kyoto"] },
     },
     {
       id: "photo-20",
@@ -831,6 +833,7 @@ const ARCHIVE = {
       category: "photo",
       group: "Vending machines / unplaced",
       file: "media/photo/photos_from_japan/July/26/26.7.26.18.24-3.jpg",
+      metadata: { locations: ["Lake Saiko","Yamanashi"] },
       description:
         "A small group of vending machines and a person are visible at night beneath a wooded slope.",
     },
@@ -910,6 +913,7 @@ const ARCHIVE = {
       category: "photo",
       group: "Unidentified roadside fragments",
       file: "media/photo/photos_from_japan/August/4/4.8.26.14.04.jpg",
+      metadata: { locations: ["Fujikawaguchiko","Yamanashi"] },
       description:
         "A pair of outdoor vending machines beside a shopfront; no place name is visible.",
     },
@@ -921,6 +925,7 @@ const ARCHIVE = {
       category: "photo",
       group: "Unidentified roadside fragments",
       file: "media/photo/photos_from_japan/August/3/3.8.26.20.02-3.jpg",
+      metadata: { locations: ["Lake Saiko","Yamanashi"] },
       description:
         "A vending machine is partly concealed by foliage in a dark roadside setting.",
     },
@@ -1618,6 +1623,7 @@ const ARCHIVE = {
       group: "Night lakes / reflections",
       author: "taki",
       file: "media/photo/photos_from_japan/July/25/25.7.26.19.24.png",
+      metadata: { locations: ["Lake Saiko","Yamanashi"] },
       description:
         "A bright beam crosses a dark lake. Julia remembers it as a campsite spotlight from a tent on the shore, not an unidentified or supernatural light. The lake was probably either Lake Saiko or Lake Shōji; the exact one is not confirmed.",
     },
@@ -1630,6 +1636,7 @@ const ARCHIVE = {
       group: "Roads / signals after dark",
       author: "taki",
       file: "media/photo/photos_from_japan/July/25/25.7.26.20.01.png",
+      metadata: { locations: ["Lake Saiko","Yamanashi"] },
       description:
         "Red lights and traffic signals mark a bend in the road at night.",
     },
@@ -1658,6 +1665,7 @@ const ARCHIVE = {
       group: "Flowers / everyday still lifes",
       author: "taki",
       file: "media/photo/photos_from_japan/July/26/26.7.26.18.01-3.png",
+      metadata: { locations: ["Lake Saiko","Yamanashi"] },
       description:
         "A small flower placed in a glass of water. Julia identifies it from memory as field bindweed (Convolvulus), the first flower she brought home from a run around Lake Saiko to make Eli happy. She remembers reaching it close to the water and scratching her legs, then keeping it in water for several days. This is a separate flower memory from the pale lily described elsewhere in the archive.",
     },
@@ -1768,6 +1776,7 @@ const ARCHIVE = {
       group: "Shrine fragments / roadside ritual",
       author: "taki",
       file: "media/photo/photos_from_japan/July/29/29.7.26.12.39.png",
+      metadata: { locations: ["Lake Saiko","Yamanashi"] },
       description:
         "A stone lantern or small shrine marker stands beside greenery and a convex traffic mirror. No shrine name or inscription can be read.",
     },
