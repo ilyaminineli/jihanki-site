@@ -2741,8 +2741,13 @@ async function runViewport(browser, spec) {
   });
   const constellationAudit = await page.evaluate(() => {
     const root = document.querySelector("#artifact .atlas-constellation-detail");
+    const cards = [...(root?.querySelectorAll(".atlas-connection-card") || [])];
     return {
-      links: root?.querySelectorAll(".atlas-record-row").length || 0,
+      links: cards.length,
+      directed: root?.querySelectorAll(".atlas-connection-card--directed").length || 0,
+      unspecified: root?.querySelectorAll(".atlas-connection-card--unspecified").length || 0,
+      labelled: root?.querySelectorAll(".atlas-connection-relationship strong").length || 0,
+      endpoints: root?.querySelectorAll(".atlas-connection-node button").length || 0,
       placeMembership: Boolean(
         root?.querySelector(".atlas-record-locations"),
       ),
@@ -2751,8 +2756,16 @@ async function runViewport(browser, spec) {
       hasSourceAction: Boolean(root?.querySelector("[data-atlas-open-record]")),
     };
   });
-  if (!constellationAudit.links || !constellationAudit.placeMembership || !constellationAudit.hasSourceAction || constellationAudit.graphLines)
-    fail(spec.name + ": Constellations did not show labelled record links and separate place context.");
+  if (
+    !constellationAudit.links ||
+    !constellationAudit.directed ||
+    !constellationAudit.labelled ||
+    constellationAudit.endpoints < 2 ||
+    !constellationAudit.placeMembership ||
+    !constellationAudit.hasSourceAction ||
+    constellationAudit.graphLines
+  )
+    fail(spec.name + ": Constellations did not show source-labelled endpoint connections and separate place context.");
   if (!/not proof/i.test(constellationAudit.explanation))
     fail(spec.name + ": Constellations does not explain the limits of shared place membership.");
   await page.screenshot({
