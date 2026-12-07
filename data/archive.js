@@ -306,7 +306,7 @@ const ARCHIVE = {
     {
       id: "photo-11",
       title: "Red gates after dusk",
-      description: "A line of vermilion torii recedes into the night. The GPS point identifies Yamanaka Deguchi Inari Jinja (山中出口稲荷神社), a shrine on the way toward Lake Motosuko, as recalled by the traveller."
+      description: "A line of vermilion torii recedes into the night. The GPS point identifies Yamanaka Deguchi Inari Jinja (山中出口稲荷神社), a shrine on the way toward Lake Motosuko, as recalled by the traveller.",
       date: "2026-08-05T20:02",
       type: "image",
       category: "photo",
