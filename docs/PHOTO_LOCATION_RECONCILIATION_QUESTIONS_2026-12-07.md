@@ -1,9 +1,9 @@
-# Japan EXIF location reconciliation — owner questions
+# Remaining Japan Photo Archive Review
 
-This brief accompanies `PHOTO_LOCATION_RECONCILIATION_2026-12-07.md`.
+The location, event and chronology questions from the first reconciliation have been resolved using the user's clarifications and the supplied EXIF/candidate files.
 
-1. What timezone or clock convention do the renamed `d.M.yy.HH.mm` filenames use? The matching EXIF `DateTimeOriginal` values are generally about three hours later.
-2. Is `2.8.26.16.44.jpg` really the correct fireworks image for the 15 August Nagahama Furusato Festival, or should another 15 August image be used?
-3. Should the `takismana-katori` account be dated 19 August 2026?
-4. Can you visually confirm what `5.8.26.20.02.png` shows/where it was taken? It has a reliable GPS point at 35.4327861, 138.8428806, but this does not match the already obvious Lake Saiko cluster.
-5. Can you confirm whether the Genko-an guestbook entry itself is dated 8 August, even though the photo was captured on 11 August?
+One item remains for later review:
+
+- `IMG_6294.jpg` is currently in `media/photo/photos_from_japan/unidentified_date/`. It shows a vending machine in a dark alcove, but the source name contains no date and the image alone does not establish a unique location. The archive leaves it outside the public catalogue. When the date or approximate place is remembered, it can be moved to the appropriate day folder and catalogued.
+
+The alternate `26.7.26.09.27.jpg` was visually compared with the existing `photo-21` PNG and appears to be the same frame. It remains as a duplicate hold in `July/26/` rather than becoming a second catalogue entry.
