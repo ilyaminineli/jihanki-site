@@ -211,4 +211,16 @@ window.JIHANKI_RELATIONSHIP_DATA.placeLinks = [
     kind: "documented-return-sequence",
     label: "AUGUST 2026 / COMPANION ROAD-JOURNEY ACCOUNT",
   },
+  {
+    from: "Yamanaka Deguchi Inari Jinja",
+    to: "Lake Yamanaka",
+    kind: "near",
+    label: "GPS / YAMANAKAKO AREA",
+  },
+  {
+    from: "Yamanaka Deguchi Inari Jinja",
+    to: "Lake Motosuko",
+    kind: "documented-route-context",
+    label: "ON THE WAY TO LAKE MOTOSUKO / USER RECOLLECTION",
+  },
 ];
