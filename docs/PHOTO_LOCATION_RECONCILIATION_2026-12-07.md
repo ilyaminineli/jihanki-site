@@ -2,7 +2,7 @@
 
 **Review date:** 7 December 2026  
 **Branch:** `game-design`  
-**Inputs:** `photo_locations1.txt`–`photo_locations5.txt`, `12.8.26.14.34_location.txt`, `eli1_photo_import_candidates.csv`, the existing Japan photo catalogue, the event and companion accounts, and visible inspection of the two import holds and the key fireworks images.
+**Inputs:** `photo_locations1.txt`–`photo_locations5.txt`, `12.8.26.14.34_location.txt`, `eli1_photo_import_candidates.csv`, the existing Japan photo catalogue, the event and companion accounts, and visible inspection of the two import holds and the key fireworks images. The later filename-stem cross-match and per-record questions are documented in [the EXIF Geolocation Export Review](PHOTO_GEOLOCATION_EXPORT_REVIEW_2026-12-07.md).
 
 ## Result at a glance
 
@@ -30,7 +30,7 @@ The five EXIF exports contain 2,340 extracted photo entries, covering 21 July–
 
 ## Location reconciliation
 
-All 282 catalogue photo records were rechecked against existing place metadata, the GPS exports, dated visit accounts, and the newly supplied coordinate text. GPS is treated as valid by default, as requested. Aokigahara remains the one area where a coordinate may be displaced by the forest's volcanic terrain; there the archive uses the closest sensible named area rather than claiming a precise camera point.
+All 282 catalogue photo records were rechecked against existing place metadata, the GPS exports, dated visit accounts, and the newly supplied coordinate text. Raw GPS is retained as source evidence; its usefulness for naming a place depends on horizontal accuracy, altitude, terrain, whether the point is on the ground, and corroborating image/account context. A coordinate alone does not establish an exact venue or event. Aokigahara remains the one area where a coordinate may be displaced by the forest's volcanic terrain; there the archive uses the closest sensible named area rather than claiming a precise camera point.
 
 ### Specific identifications added or clarified
 
@@ -87,11 +87,11 @@ The directory contains no loose photo files at its root. The `data/media-manifes
 
 ## Remaining unresolved location fields
 
-The following 16 records remain without `metadata.locations`:
+The following 16 records remain without `metadata.locations` in this reconciliation snapshot:
 
 `photo-43`, `photo-47`, `photo-55`, `photo-106`, `photo-107`, `photo-108`, `photo-117`, `photo-118`, `photo-125`, `photo-204`, `photo-205`, `photo-218`, `photo-229`, `photo-231`, `photo-246`, `photo-284`.
 
-These are mostly undated images, interiors, generic objects or unnamed roadside/cave/campsite scenes. They stay blank until a place can be named without speculation.
+A filename-stem cross-match against the five exports later found GPS rows for `photo-47`, `photo-117` and `photo-118`; DateTimeOriginal without GPS for `photo-106`, `photo-108`, `photo-125` and `photo-284`; and no matching filename stem for the other nine. **The three GPS matches are not yet canonical place assignments.** Their coordinates, accuracy, altitude, timestamps and unresolved questions are recorded in [the EXIF Geolocation Export Review](PHOTO_GEOLOCATION_EXPORT_REVIEW_2026-12-07.md). Keep all 16 unresolved until a place can be named at a defensible precision; a coordinate can justify a broad candidate without proving the exact site.
 
 ## Repository changes
 
