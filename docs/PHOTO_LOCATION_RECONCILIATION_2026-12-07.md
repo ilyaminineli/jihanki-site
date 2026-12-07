@@ -91,9 +91,10 @@ Some records carry clearly unreliable GPS:
 
 ## Photos still requiring human review
 
-The following catalogue entries still have blank `metadata.locations`. This is intentional where the evidence does not identify a specific place, or the media must be visually inspected before attribution:
+The following catalogue entries still have blank `metadata.locations`:
 
-`photo-01`, `photo-02`, `photo-05`, `photo-11`, `photo-14`, `photo-15`, `photo-17`, `photo-42`, `photo-43`, `photo-44`, `photo-47`, `photo-49`, `photo-55`, `photo-62`, `photo-63`, `photo-64`, `photo-65`, `photo-66`, `photo-67`, `photo-77`, `photo-81`, `photo-84`, `photo-87`, `photo-89`, `photo-102`, `photo-103`, `photo-105`, `photo-106`, `photo-107`, `photo-108`, `photo-115`, `photo-117`, `photo-118`, `photo-125`, `photo-132`, `photo-204`, `photo-205`, `photo-208`, `photo-218`, `photo-222`, `photo-224`, `photo-225`, `photo-227`, `photo-229`, `photo-231`, `photo-246`.
+`photo-01`, `photo-02`, `photo-05`, `photo-08`, `photo-11`, `photo-14`, `photo-15`, `photo-17`, `photo-19`, `photo-42`, `photo-43`, `photo-44`, `photo-47`, `photo-49`, `photo-50`, `photo-55`, `photo-57`, `photo-58`, `photo-62`, `photo-63`, `photo-64`, `photo-65`, `photo-66`, `photo-67`, `photo-77`, `photo-81`, `photo-84`, `photo-87`, `photo-89`, `photo-102`, `photo-103`, `photo-105`, `photo-106`, `photo-107`, `photo-108`, `photo-109`, `photo-110`, `photo-112`, `photo-115`, `photo-117`, `photo-118`, `photo-119`, `photo-125`, `photo-132`, `photo-204`, `photo-205`, `photo-208`, `photo-218`, `photo-222`, `photo-224`, `photo-225`, `photo-227`, `photo-229`, `photo-231`, `photo-246`.
+
 
 These blank values are not all errors. Some images are interiors, generic objects or route fragments without reliable place evidence. Please resolve the questions above and review the images before filling the remaining gaps.
 
