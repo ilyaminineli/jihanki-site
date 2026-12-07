@@ -126,6 +126,7 @@
       sourceIds: Array.isArray(event.sourceIds) ? event.sourceIds.slice() : [],
       placeIds: Array.isArray(event.placeIds) ? event.placeIds.slice() : [],
       dayIds: Array.isArray(event.dayIds) ? event.dayIds.slice() : [],
+      documentIds: Array.isArray(event.documentIds) ? event.documentIds.slice() : [],
       date: event.date && typeof event.date === "object" ? { ...event.date } : event.date,
     }));
   }
@@ -142,6 +143,7 @@
     return {
       unresolvedEventSources: events.flatMap((event) => event.sourceIds.filter((id) => !recordIds.has(id)).map((id) => ({ eventId: event.id, sourceId: id }))),
       unresolvedEventPlaces: events.flatMap((event) => event.placeIds.filter((id) => !placeNames.has(id)).map((id) => ({ eventId: event.id, placeId: id }))),
+      unresolvedEventDocuments: events.flatMap((event) => (event.documentIds || []).filter((id) => !window.JIHANKI_DOCUMENTS?.get?.(id) && !window.JIHANKI_EVENT_DOCUMENTS?.get?.(id)).map((id) => ({ eventId: event.id, documentId: id }))),
       unresolvedRouteSources: TRAILS.flatMap((trail) => (trail.evidence || []).flatMap((entry) => (entry.sourceIds || []).filter((id) => !recordIds.has(id)).map((id) => ({ trailId: trail.id, sourceId: id })))),
     };
   }
