@@ -3,13 +3,13 @@
    Colour and type families remain owned by css/modular-style.css. */
 
 .sound-installation {
-  --sound-size-meta: clamp(.75rem, .72rem + .10vw, .8125rem);
-  --sound-size-label: clamp(.8125rem, .78rem + .12vw, .875rem);
-  --sound-size-body: clamp(.9375rem, .90rem + .16vw, 1rem);
-  --sound-size-panel: clamp(1rem, .96rem + .20vw, 1.125rem);
-  --sound-size-section: clamp(1.25rem, 1.16rem + .40vw, 1.5rem);
-  --sound-size-display: clamp(1.75rem, 1.58rem + .72vw, 2.125rem);
-  --sound-leading-body: 1.58;
+  --sound-size-meta: var(--jhk-type-meta);
+  --sound-size-label: var(--jhk-type-label);
+  --sound-size-body: var(--jhk-type-body);
+  --sound-size-panel: var(--jhk-type-panel);
+  --sound-size-section: var(--jhk-type-section);
+  --sound-size-display: var(--jhk-type-display);
+  --sound-leading-body: var(--jhk-leading-reading);
   --sound-space-1: 4px;
   --sound-space-2: 8px;
   --sound-space-3: 12px;
