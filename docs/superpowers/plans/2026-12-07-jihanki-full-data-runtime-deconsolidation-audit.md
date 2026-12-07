@@ -3,7 +3,7 @@
 **Date:** 7 December 2026  
 **Repository:** `ilyaminineli/jihanki-site`  
 **Branch:** `game-design` only  
-**Inspection snapshot:** `8649c2a13e61cad2329ed92c1ccad1bde551c6bf`  
+**Inspection / exact-head CI snapshot:** `cbbd068cdda4b82933b897c057e96d2594f274cf`  
 **Status:** Current-state audit and bounded catalogue-access pilot; **M13 is not accepted**.  
 **Purpose:** Establish the actual ownership and dependency map before wider runtime extraction.
 
@@ -228,15 +228,29 @@ Only after gates A–C:
 
 ## 8. Verification record and outstanding work
 
-The catalogue parity/stability report records the 383-record source split and the earlier exact-head verification. On this implementation pass:
+The catalogue parity/stability report records the 383-record source split and the earlier exact-head verification. On this implementation pass, the exact-head verification at `cbbd068cdda4b82933b897c057e96d2594f274cf` confirms:
 
 - The archive catalogue access API was added in commit `392f7c5520e6aba4bfeaf2f68dc339d2d25ad591`.
 - A cross-realm array assertion in its test was corrected in `7b7242b698c6a98829c2793a2e054606ce9bcbd5`.
-- The corrected QA workflow at that commit passed 193/193 Node tests; desktop and mobile Chromium jobs passed.
-- The offline shell fingerprint was corrected against the exact Git blob identities in `3d488129dee325a737bc6b74f88c7bfd014e6e20`.
-- The media integrity manifest was refreshed after the only changed path was identified as `media/video/README.txt`; all 368 media paths remained present in the same order. This generated update is `8649c2a13e61cad2329ed92c1ccad1bde551c6bf`.
+- QA baseline workflow `47803462940` passed **193/193 Node tests** (0 failures, 0 skipped).
+- Archive workflow `47803462870` generated and validated the offline shell across all **82 discovered dependencies**; interface validation passed; the media manifest check passed with **368 assets**.
+- A later contributor commit `cbbd068cdda4b82933b897c057e96d2594f274cf` aligned the shell fingerprint with the generator's exact output. The archive job reached the final integrity validator without a generated-shell or media-manifest failure.
+- Desktop/mobile Chromium QA was still in progress at the time this report was updated; no final result is claimed here.
 
-**Current acceptance is still open:** the final archive workflow after the generated-output refresh must be reviewed. The previous parity/stability report records 16 archive/reference integrity findings; they must be revalidated and resolved or explicitly dispositioned with evidence. Automated tests and Chromium do not replace owner, unfamiliar-visitor, physical-device or assistive-technology acceptance.
+The exact-head archive validator still fails on **16 content/reference findings**:
+
+1. Plain-text photo IDs in descriptions for `photo-277`, `photo-289` and `photo-272`.
+2. A timestamped source-filename/catalogue-date mismatch for `photo-180` (source filename indicates `2026-08-02T16:44`).
+3. Invalid structured document lists in `kadoya-shoten-miura` (one finding) and `japan-trip-2026` (two findings).
+4. An unresolved media path in `daily-2026-07-24`: `media/photo/photos_from_japan/July/24/28.7.26.08.09.jpg`.
+5. Missing archive references from `japan-trip-2026` to `event-2026-08-16-mt-fuji-lantern-floating`, and a self-reference inside that event document.
+6. Missing Kadoya connected-record links to `photo-183`, `photo-29` and `dance-2`.
+7. The public search expectation for “fireworks opened above the lake” is not satisfied for `event-2026-08-15-nagahama-furusato-festival`.
+8. `daily-2026-07-24` does not render the canonical photograph `photo-224`; the reader check also reports the missing image element.
+
+No dates, places, event identities or relationship facts were guessed to clear these failures. The photo timestamp issue and event/record relationships require evidence review. The media-path, document-list and missing-render issues need inspection against the canonical body, file tree and reader contract before a correction is made.
+
+**Current acceptance is still open:** M13 is not accepted while the M12 event/day/place/route gate and these archive integrity issues remain unresolved. Desktop/mobile browser verification for the latest exact-head run was still pending when this report was updated. Automated tests and Chromium do not replace owner, unfamiliar-visitor, physical-device or assistive-technology acceptance.
 
 ## 9. Explicit non-goals
 
