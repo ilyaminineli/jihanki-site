@@ -5725,7 +5725,7 @@ const ARCHIVE = {
     },
     {
       id: "daily-2026-08-02",
-      title: "HANABI",
+      title: "Hanabi at Lake Saiko — 2 August 2026",
       date: "2026-08-02",
       type: "text",
       category: "notes",
