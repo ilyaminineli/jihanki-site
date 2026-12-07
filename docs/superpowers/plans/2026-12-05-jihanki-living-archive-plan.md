@@ -1,5 +1,8 @@
 # JIHANKI — Living Archive Reinvention Implementation Plan
 
+
+> **Superseded as the active roadmap (7 December 2026):** This is a historical planning snapshot. The authoritative sequence is [M11–M17 Main Development Milestones](../../project/DEVELOPMENT_MILESTONES.md), with implementation details in the [7 December Archive-first Execution Plan](2026-12-07-jihanki-archive-authoring-and-modularisation-plan.md). Keep completed work and still-valid design context as history; do not reopen or assign tasks solely from this older sequence.
+
 > Planning document for the game-design branch. Use the milestone sequence below as the single forward plan for the reinvention direction. Each implementation task must have a task brief, exact allowed paths, owner-correction references and verification evidence.
 
 **Goal:** Rework JIHANKI from a discrete game layer into one coherent, lifelike archive-machine whose gameplay emerges from interactions among canonical archive entities, machine systems and visitor-local memory.
