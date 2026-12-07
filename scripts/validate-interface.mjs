@@ -653,6 +653,59 @@ requireText(
   /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.sound-field-node/,
   "Acoustic Field navigation must respect reduced motion.",
 );
+const soundResponsiveRules = soundCss.slice(
+  soundCss.indexOf("/* Final responsive and accessibility pass."),
+);
+requireText(
+  soundResponsiveRules,
+  /\.sound-layer-controls\s*\{[^}]*grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/s,
+  "Tablet instrument controls must use a four-column action grid.",
+);
+requireText(
+  soundResponsiveRules,
+  /@media\s*\(max-width:\s*650px\)[\s\S]*?\.sound-layer-controls\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/s,
+  "Mobile instrument controls must use a two-column action grid.",
+);
+requireText(
+  soundResponsiveRules,
+  /\.sound-layer-controls\s*label\s*\{[^}]*grid-column:\s*1\s*\/\s*-1/s,
+  "Mobile layer sliders must each occupy a full-width row.",
+);
+requireText(
+  soundResponsiveRules,
+  /\.sound-field-node,\s*\.sound-layer-remove\s*\{[^}]*width:\s*44px;[^}]*height:\s*44px/s,
+  "Field nodes and layer removal controls must retain 44px touch targets.",
+);
+requireText(
+  soundResponsiveRules,
+  /\.sound-installation input\[type=range\]\s*\{[^}]*min-height:\s*44px;[^}]*height:\s*44px/s,
+  "Sound Lab range controls must retain a 44px interaction area.",
+);
+requireText(
+  soundResponsiveRules,
+  /\.sound-lab-nav button,[\s\S]*?min-height:\s*44px/s,
+  "Sound Lab primary controls must meet the 44px touch-target baseline.",
+);
+requireText(
+  soundscape,
+  /aria-controls="sound-lab-stage"/,
+  "Sound Lab view controls must identify the workspace they switch.",
+);
+requireText(
+  soundscape,
+  /id="sound-lab-stage"[^>]*role="region"[^>]*aria-label="Sound Lab workspace"/,
+  "The active Sound Lab view must be exposed as a named workspace region.",
+);
+requireText(
+  soundscape,
+  /aria-label="Volume for /,
+  "Each instrument level control must have a source-specific accessible name.",
+);
+requireText(
+  soundscape,
+  /aria-label="Pan for /,
+  "Each instrument pan control must have a source-specific accessible name.",
+);
 requireText(
   soundscape,
   /item\.category === "sound"/,
