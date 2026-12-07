@@ -149,8 +149,7 @@
     "photo-174": ["Fugaku Wind Cave", "Aokigahara", "Narusawa", "Yamanashi"],
     "photo-177": ["Lake Saiko", "Yamanashi"],
     "photo-183": ["Kadoya Shoten", "Nagahama", "Fujikawaguchiko", "Yamanashi"],
-    "photo-185": ["Tagonoura Port", "Fuji City", "Shizuoka"],
-    "photo-186": ["Tagonoura Port", "Fuji City", "Shizuoka"],
+
     "photo-187": [
       "Mt. Fuji Panoramic Ropeway",
       "Tenjoyama",
@@ -185,12 +184,7 @@
     "nagahama-vox-story": ["Nagahama"],
     "photo-181": ["Niikura Tunnel", "Yamanashi"],
     "photo-182": ["Niikura Tunnel", "Yamanashi"],
-    "photo-184": [
-      "Fujisan Dragon Tower",
-      "Tagonoura Minato Park",
-      "Fuji City",
-      "Shizuoka",
-    ],
+
     "photo-190": [
       "Demachiyanagi–Sanjo–Otsu transit corridor",
       "Demachiyanagi",
@@ -199,7 +193,7 @@
       "Kyoto",
       "Shiga",
     ],
-    "photo-192": ["Genko-an", "Kyoto"],
+
     "photo-193": ["Kitaoji Shinmachi", "Kyoto"],
     "photo-194": [
       "Demachiyanagi–Sanjo–Otsu transit corridor",
