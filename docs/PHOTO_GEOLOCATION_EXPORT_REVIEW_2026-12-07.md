@@ -97,6 +97,42 @@ Additional context from the current record descriptions:
 
 The remaining entries (photo-55, photo-204, photo-205, photo-229, photo-231 and photo-246) also require direct record/image review before proposing a location. Do not infer their locations from unrelated metadata.
 
+## 5A. Filename-stem cross-match against the 16 outstanding catalogue records
+
+I compared the actual current catalogue filenames for the 16 records listed in the earlier reconciliation note against all five exports. The match ignores the extension only; it does not assume two different files with similar names are identical.
+
+| Record | Catalogue filename | Matching export filename(s) | DateTimeOriginal | GPS result | Review implication |
+|---|---|---|---|---|---|
+| photo-43 | addition_1 (20).jpg | — | not in these exports | no matching export row | Still no export evidence for this file |
+| photo-47 | 30.7.26.19.49.jpg | 30.7.26.19.49.JPEG | 2026-07-30 22:49:56 | 35.4908917, 138.7430278; altitude 892.9 m; ±35.6 m | GPS is available; use as a locality clue, not a named shop identification |
+| photo-55 | addition_1 (32).jpg | — | not in these exports | no matching export row | Still no export evidence for this file |
+| photo-106 | 2.8.26.16.20.png | 2.8.26.16.20.JPEG | 2026-08-02 19:20:26 | no GPS | DateTimeOriginal differs from the filename label by about three hours |
+| photo-107 | 8.8.26.15.21-2.png | — | not in these exports | no matching export row | Still no export evidence for this file |
+| photo-108 | 12.8.26.15.49.png | 12.8.26.15.49.JPEG | 2026-08-12 18:49:00 | no GPS | DateTimeOriginal differs from the filename label by exactly three hours |
+| photo-117 | 28.7.26.20.43-2.png | 28.7.26.20.43-2.JPEG | 2026-07-28 23:43:52 | 35.3704000, 139.0244917; altitude 187.8 m; ±4.7 m | High-confidence coordinate near the Yamakita area in Kanagawa; exact stop is not established |
+| photo-118 | 28.7.26.20.56-3.png | 28.7.26.20.56-3.JPEG | 2026-07-28 23:56:04 | 35.3707194, 139.0250083; altitude 185.7 m; ±2.0 m | High-confidence coordinate about 50 m from photo-117; likely the same stop, subject to owner confirmation |
+| photo-125 | 3.8.26.10.44-5.png | 3.8.26.10.44-5.JPEG | 2026-08-03 13:44:29 | no GPS | DateTimeOriginal differs from the filename label by about three hours; cave identity remains unconfirmed |
+| photo-204 | addition_5 (2).jpg | — | not in these exports | no matching export row | Still no export evidence for this file |
+| photo-205 | addition_5 (3).jpg | — | not in these exports | no matching export row | Still no export evidence for this file |
+| photo-218 | 26.7.26.17.45.jpg | — | not in these exports | no matching export row | Still no export evidence for this file |
+| photo-229 | addition_5 (27).jpg | — | not in these exports | no matching export row | Still no export evidence for this file |
+| photo-231 | addition_5 (29).jpg | — | not in these exports | no matching export row | Still no export evidence for this file |
+| photo-246 | addition_5 (44).jpg | — | not in these exports | no matching export row | Still no export evidence for this file |
+| photo-284 | 26.7.26.19.27.jpg | 26.7.26.19.27.JPEG and 26.7.26.19.27.JPG | 2026-07-26 22:27:45 in both entries | no GPS in either entry | Same filename stem appears twice with different extensions in two exports; preserve both export observations until image identity is checked |
+
+### Important reading of this comparison
+
+- **3 of the 16** outstanding records have GPS rows in the supplied exports: photo-47, photo-117 and photo-118. Their canonical `metadata.locations` are still unresolved in the inspected catalogue. The coordinates should be reviewed against the original image and owner recollection before adding a place.
+- **4 more** have a matching DateTimeOriginal but no GPS: photo-106, photo-108, photo-125 and photo-284.
+- **9 records** do not have a matching filename stem in these five exports: photo-43, photo-55, photo-107, photo-204, photo-205, photo-218, photo-229, photo-231 and photo-246. This means the supplied exports do not contain those filenames; it does not prove that no other source can establish their location.
+- For the seven matched dated records (photo-47, photo-106, photo-108, photo-117, photo-118, photo-125 and photo-284), DateTimeOriginal is approximately three hours later than the filename time. Seconds vary by capture. Preserve both values. This repeated pattern may be device/clock/timezone provenance, but the exports alone do not explain it. Do not apply a three-hour correction automatically.
+- The two photo-284 export entries have the same DateTimeOriginal and no GPS, but different file extensions. Do not count them as two distinct photographs or collapse them without checking the underlying images.
+
+Google Maps coordinate links from the exports:
+- [photo-47](https://www.google.com/maps?q=35.4908917,138.7430278)
+- [photo-117](https://www.google.com/maps?q=35.3704,139.0244917)
+- [photo-118](https://www.google.com/maps?q=35.3707194,139.0250083)
+
 ## 6. Owner confirmation queue
 
 These questions are deliberately phrased as confirmations, not assumptions. Answers should be attributed to the owner and recorded as recollection unless corroborated by direct source material.
