@@ -101,6 +101,7 @@ function loadArchiveContext() {
           description: "A source-authored visit sequence.",
           stops: ["Uno-Misaki Tunnel"],
           photoIds: ["portal"],
+          evidence: [],
         },
       ],
     },
@@ -153,7 +154,7 @@ function loadArchiveContext() {
     {
       id: "festival-2026-08-15",
       dayIds: ["daily-2026-08-15"],
-      placeIds: ["Nagahama"],
+      placeIds: ["Uno-Misaki Tunnel"],
       sourceIds: ["diary"],
       date: { value: "2026-08-15", precision: "day", basis: "owner-confirmed" },
       status: "confirmed",
