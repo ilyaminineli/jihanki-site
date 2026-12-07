@@ -232,6 +232,10 @@
     "photo-283": ["Kawaguchiko Nostalgic Toys Museum","Kawaguchiko"],
     "photo-285": ["Mount Ashiwada"],
     "photo-289": ["Niikura Tunnel","Yamanashi"],
+    "photo-02": ["Tagonoura Minato Park","Fuji City","Shizuoka"],
+    "photo-77": ["Kyoto"],
+    "photo-89": ["Niikura Tunnel","Yamanashi"],
+    "photo-105": ["Mt Fuji Station","Fujiyoshida","Yamanashi"],
   };
   const PLACE_ALIASES = Object.freeze({
     "Kawaguchiko Motor and Aviation Museum":
