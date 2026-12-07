@@ -2,7 +2,7 @@
   "id": "takismana-katori",
   "title": "Katori",
   "documentType": "first-person-account",
-  "date": "2026",
+  "date": "2026-08-19",
   "status": "source-derived",
   "languages": [
     "en"
@@ -14,7 +14,9 @@
     "photo-70",
     "photo-71",
     "photo-72",
-    "photo-74"
+    "photo-74",
+    "photo-273",
+    "photo-274"
   ],
   "tags": [
     "Takismana",
@@ -33,7 +35,7 @@
           "items": [
             {
               "label": "DATE IN SOURCE",
-              "value": "2026 / exact day not specified"
+              "value": "19 AUGUST 2026 / corroborated by the dated Katori photo sequence"
             },
             {
               "label": "NARRATOR",
@@ -67,6 +69,16 @@
               "src": "media/photo/photos_from_japan/August/19/19.8.26.12.14.jpg",
               "alt": "A railway-side pole marked かとり / Katori",
               "caption": "Katori Station sign · photo-37"
+            },
+            {
+              "src": "media/photo/photos_from_japan/August/19/19.8.26.13.33.jpg",
+              "alt": "Traditional house and garden photographed on the road to Katori Jingu",
+              "caption": "Road to Katori Jingu · photo-273"
+            },
+            {
+              "src": "media/photo/photos_from_japan/August/19/19.8.26.13.50-2.jpg",
+              "alt": "Hand-drawn safety notices inside Katori Station",
+              "caption": "Katori Station · photo-274"
             }
           ]
         },
@@ -116,7 +128,7 @@
     }
   ],
   "notes": [
-    "The source calls this the last day in Japan but does not state a calendar date; date precision is therefore retained as year-only."
+    "The source account itself does not state the day; 19 August 2026 is assigned from the timestamped Katori Jingu approach and Katori Station photographs that match the described final-day sequence."
   ],
   "presentation": {
     "style": "first-person-account",
