@@ -645,218 +645,31 @@
       ).join("")
     );
   }
-  function renderMemoryNetwork() {
-    const records = window.JIHANKI_ARCHIVE_CATALOGUE?.all?.() || window.JIHANKI_ARCHIVE || [];
-    const byId = new Map(records.map((record) => [String(record.id), record]));
-    const edgeMap = new Map();
-    const adjacency = new Map();
-
-    records.forEach((record) => {
-      (window.JIHANKI_RELATIONSHIPS?.links(record) || []).forEach((link) => {
-        const targetId = String(link.id || link.item?.id || "");
-        if (!targetId || targetId === String(record.id) || !byId.has(targetId)) return;
-        const pair = [String(record.id), targetId].sort();
-        const key = pair.join("|");
-        if (!edgeMap.has(key)) {
-          edgeMap.set(key, {
-            from: pair[0],
-            to: pair[1],
-            label: link.label || link.kind || "RELATED RECORD",
-          });
-        }
-        if (!adjacency.has(pair[0])) adjacency.set(pair[0], new Set());
-        if (!adjacency.has(pair[1])) adjacency.set(pair[1], new Set());
-        adjacency.get(pair[0]).add(pair[1]);
-        adjacency.get(pair[1]).add(pair[0]);
-      });
-    });
-
-    // Separate connected record clusters; do not infer ties from coincident dates or locations.
-    const components = [];
-    const visited = new Set();
-    [...adjacency.keys()].sort().forEach((first) => {
-      if (visited.has(first)) return;
-      const stack = [first];
-      const members = [];
-      visited.add(first);
-      while (stack.length) {
-        const id = stack.pop();
-        members.push(id);
-        (adjacency.get(id) || []).forEach((next) => {
-          if (!visited.has(next)) {
-            visited.add(next);
-            stack.push(next);
-          }
-        });
-      }
-      members.sort((a, b) =>
-        String(byId.get(a)?.title || a).localeCompare(String(byId.get(b)?.title || b)),
-      );
-      components.push(members);
-    });
-    components.sort((a, b) => b.length - a.length || a[0].localeCompare(b[0]));
-
-    const width = 2800, height = 1900, marginX = 260, marginY = 190;
-    const columns = Math.max(1, Math.ceil(Math.sqrt(components.length * (width / height))));
-    const rows = Math.max(1, Math.ceil(components.length / columns));
-    const cellWidth = (width - marginX * 2) / columns;
-    const cellHeight = (height - marginY * 2) / rows;
-    const positions = new Map();
-
-    components.forEach((members, groupIndex) => {
-      const centerX = marginX + cellWidth * ((groupIndex % columns) + 0.5);
-      const centerY = marginY + cellHeight * (Math.floor(groupIndex / columns) + 0.5);
-      const radius = Math.min(cellWidth, cellHeight) * 0.34;
-      members.forEach((id, index) => {
-        const angle = -Math.PI / 2 + (Math.PI * 2 * index) / members.length;
-        const ring = members.length <= 7
-          ? 1
-          : 0.62 + 0.38 * (Math.floor(index / 12) / Math.ceil(members.length / 12));
-        positions.set(id, {
-          x: centerX + Math.cos(angle) * radius * ring,
-          y: centerY + Math.sin(angle) * radius * ring,
-        });
-      });
-    });
-
-    const edges = [...edgeMap.values()].map((edge) => {
-      const from = positions.get(edge.from);
-      const to = positions.get(edge.to);
-      if (!from || !to) return "";
-      return (
-        '<line class="map-edge-record-relation" data-edge-from="' +
-        esc(edge.from) +
-        '" data-edge-to="' +
-        esc(edge.to) +
-        '" x1="' +
-        from.x +
-        '" y1="' +
-        from.y +
-        '" x2="' +
-        to.x +
-        '" y2="' +
-        to.y +
-        '"><title>' +
-        esc(edge.label) +
-        "</title></line>"
-      );
-    }).join("");
-
-    const nodes = [...positions.entries()].map(([id, point]) => {
-      const item = byId.get(id);
-      const degree = adjacency.get(id)?.size || 0;
-      const category = String(item.machineCategory || item.category || item.type || "ARCHIVE")
-        .replace(/[-_]/g, " ")
-        .toUpperCase();
-      const title = String(item.title || "UNTITLED");
-      const widthPx = Math.max(170, Math.min(260, 100 + title.length * 5.8));
-      return (
-        '<button class="map-pin map-memory-node" type="button" data-map-pin-note="' +
-        esc(id) +
-        '" style="left:' +
-        (point.x / width) * 100 +
-        "%;top:" +
-        (point.y / height) * 100 +
-        "%;width:" +
-        widthPx +
-        'px" aria-label="Open memory record ' +
-        esc(title) +
-        ", " +
-        degree +
-        ' connections"><strong>' +
-        esc(title) +
-        "</strong><small>" +
-        esc(category) +
-        " · " +
-        degree +
-        (degree === 1 ? " LINK" : " LINKS") +
-        "</small></button>"
-      );
-    }).join("");
-
-    const index = [...positions.keys()].map((id, row) => {
-      const item = byId.get(id);
-      const degree = adjacency.get(id)?.size || 0;
-      return (
-        '<button type="button" data-map-pin-note="' +
-        esc(id) +
-        '"><span>' +
-        String(row + 1).padStart(2, "0") +
-        "</span><strong>" +
-        esc(item.title || "UNTITLED") +
-        "</strong><small>" +
-        degree +
-        "</small></button>"
-      );
-    }).join("");
-
-    const recordCount = positions.size;
-    const relationshipCount = edgeMap.size;
-    const empty =
-      '<div class="memory-network-empty"><strong>NO CONNECTED RECORDS YET</strong><p>Memories appear here when archive records have a curated or documented relationship. Open a record and follow its related works to explore the evidence.</p></div>';
-
-    return (
-      '<section class="memory-map-panel memory-network-panel" aria-label="Memory network">' +
-      '<div class="map-toolbar"><div><span class="map-eyebrow">ARCHIVE RELATIONSHIPS</span><strong>Memories / Evidence network</strong></div>' +
-      '<div class="map-mode-switch"><button type="button" data-map-mode="geography">Places</button>' +
-      '<button type="button" data-map-mode="memory" aria-pressed="true">Memories</button>' +
-      '<button type="button" data-map-mode="trails">Trails</button><button type="button" data-map-mode="pins">Pins</button></div></div>' +
-      '<p class="map-mode-description">Memories are archive records connected by documented relationships: shared projects, source material, people, events and related works. Each node opens the original record. This is an evidence network, not a geographic map; locations belong to Places.</p>' +
-      '<div class="map-legend"><span><i class="legend-record-node"></i> Archive record</span><span><i class="legend-record-edge"></i> Documented record relationship</span><span>' +
-      recordCount +
-      " records / " +
-      relationshipCount +
-      " relationships</span></div>" +
-      (recordCount
-        ? '<div class="map-canvas map-memory-mode map-record-network"><div class="map-pan-layer" style="width:' +
-          width +
-          "px;height:" +
-          height +
-          'px"><div class="map-region-label map-label-west">CONNECTED ARCHIVE RECORDS</div>' +
-          '<svg class="map-connections" viewBox="0 0 ' +
-          width +
-          " " +
-          height +
-          '" preserveAspectRatio="none" aria-hidden="true">' +
-          edges +
-          "</svg>" +
-          nodes +
-          '</div><div class="map-view-controls" role="group" aria-label="Memory network controls">' +
-          '<button type="button" data-map-zoom="out" aria-label="Zoom out" title="Zoom out">−</button><output data-map-zoom-level>100%</output>' +
-          '<button type="button" data-map-zoom="in" aria-label="Zoom in" title="Zoom in">+</button>' +
-          '<button type="button" data-map-fit title="Centre all connected records">Centre network</button></div></div>' +
-          '<p class="map-disclaimer">Positions group connected records for readability. Lines represent archive relationships, not physical distance or chronology.</p>' +
-          '<details class="map-place-index"><summary>Connected records · ' +
-          recordCount +
-          '</summary><div class="map-place-list" aria-label="Connected archive records">' +
-          index +
-          "</div></details>"
-        : empty) +
-      "</section>"
-    );
-  }
-
   function render(mode) {
     const selected =
-      mode === "memory" || mode === "memories"
+      mode === "memory"
         ? "memory"
         : mode === "trails"
           ? "trails"
           : mode === "pins"
             ? "pins"
             : "geography";
-    if (selected === "memory") return renderMemoryNetwork();
-
     const places = (window.JIHANKI_GEOGRAPHY?.places() || [])
-      .filter((place) => GEO_COORDS[place.name] && place.name !== "Kanji Museum")
+      .filter(
+        (place) => GEO_COORDS[place.name] && place.name !== "Kanji Museum",
+      )
       .sort((a, b) => b.count - a.count);
     const trailNames = [...new Set(TRAILS.flatMap((trail) => trail.stops))];
     const mapPlaces =
       selected === "trails"
-        ? trailNames.map((name) => places.find((place) => place.name === name)).filter(Boolean)
+        ? trailNames
+            .map((name) => places.find((place) => place.name === name))
+            .filter(Boolean)
         : selected === "pins"
           ? []
-          : places.filter((place) => !DETAIL_ONLY.has(place.name));
+          : selected === "memory"
+            ? places.filter((place) => !["Kanji Museum"].includes(place.name))
+            : places.filter((place) => !DETAIL_ONLY.has(place.name));
     const indexPlaces = selected === "trails" ? mapPlaces : places;
     const labelPlaces =
       selected === "trails"
@@ -867,20 +680,22 @@
     const anchorPoint = surfacePoint;
     const hasLabel = (name) => selected === "trails" || MAIN_LABELS.has(name);
     const connections =
-      selected === "trails"
-        ? TRAILS.filter((trail) => trail.mapLine !== false).flatMap((trail) =>
-            trail.stops.slice(1).map((stop, index) => ({
-              from: trail.stops[index],
-              to: stop,
-              kind: "chronology",
-              label: trail.kind,
-            })),
-          )
-        : [];
+      selected === "memory"
+        ? geographicLines(mapPlaces)
+        : selected === "trails"
+          ? TRAILS.filter((trail) => trail.mapLine !== false).flatMap((trail) =>
+              trail.stops.slice(1).map((stop, index) => ({
+                from: trail.stops[index],
+                to: stop,
+                kind: "chronology",
+                label: trail.kind,
+              })),
+            )
+          : [];
     const paths = connections
       .map((edge) => {
-        const a = anchorPoint(edge.from);
-        const b = anchorPoint(edge.to);
+        const a = anchorPoint(edge.from),
+          b = anchorPoint(edge.to);
         if (!a || !b) return "";
         const kind = esc(edge.kind || "within");
         const marker =
@@ -912,8 +727,8 @@
       .join("");
     const leaders = labelPlaces
       .map((place) => {
-        const a = anchorPoint(place.name);
-        const p = labelPoint(place.name);
+        const a = anchorPoint(place.name),
+          p = labelPoint(place.name);
         if (!a || !p || Math.hypot(p[0] - a[0], p[1] - a[1]) < 20) return "";
         return (
           '<line class="map-leader" x1="' +
@@ -930,8 +745,8 @@
       .join("");
     const origins = labelPlaces
       .map((place) => {
-        const a = anchorPoint(place.name);
-        const precision = GEO_COORDS[place.name][2];
+        const a = anchorPoint(place.name),
+          precision = GEO_COORDS[place.name][2];
         return (
           '<span class="map-origin-dot map-origin-precision-' +
           precision +
@@ -945,8 +760,8 @@
       .join("");
     const nodes = mapPlaces
       .map((place) => {
-        const anchor = anchorPoint(place.name);
-        const precision = GEO_COORDS[place.name][2];
+        const anchor = anchorPoint(place.name),
+          precision = GEO_COORDS[place.name][2];
         if (!hasLabel(place.name)) {
           return (
             '<button class="map-pin map-pin-dot-only map-pin-precision-' +
@@ -964,8 +779,8 @@
             '"><span aria-hidden="true"></span></button>'
           );
         }
-        const p = labelPoint(place.name);
-        const metric = labelMetrics(place.name, place.count);
+        const p = labelPoint(place.name),
+          metric = labelMetrics(place.name, place.count);
         return (
           '<button class="map-pin map-pin-place-card map-pin-precision-' +
           precision +
@@ -1012,39 +827,52 @@
     const precisionLegend =
       '<span><i class="legend-precision-site"></i> Named site</span><span><i class="legend-precision-locality"></i> Locality</span><span><i class="legend-precision-area"></i> Approximate area</span><span><i class="legend-precision-prefecture"></i> Prefecture</span>';
     const legend =
-      selected === "trails"
-        ? '<span><i class="legend-trail"></i> Ordered visit or travel sequence</span><span>Schematic order, not a GPS route</span>'
-        : '<span><i class="legend-place"></i> Map anchor</span>' +
+      selected === "memory"
+        ? '<span><i class="legend-place"></i> Within an administrative area</span><span><i class="legend-near"></i> Near a local reference</span><span><i class="legend-connected"></i> Overlook or connected</span><span><i class="legend-transit"></i> Transit corridor</span>' +
           precisionLegend +
-          "<span>Place names and record counts below</span>";
+          "<span>Photo sequences link records, not places</span>"
+        : selected === "trails"
+          ? '<span><i class="legend-trail"></i> Ordered visit or travel sequence</span><span>Schematic order, not a GPS route</span>'
+          : '<span><i class="legend-place"></i> Map anchor</span>' +
+            precisionLegend +
+            "<span>Place names and record counts below</span>";
     return (
       '<section class="memory-map-panel"><div class="map-toolbar"><div><span class="map-eyebrow"></span><strong>' +
-      (selected === "trails"
-        ? "Travel trails"
-        : selected === "pins"
-          ? "Source pins"
-          : "Places / Geographic index") +
+      (selected === "memory"
+        ? "Memory network"
+        : selected === "trails"
+          ? "Travel trails"
+          : selected === "pins"
+            ? "Source pins"
+            : "Place index") +
       '</strong></div><div class="map-mode-switch"><button type="button" data-map-mode="geography" ' +
       (selected === "geography" ? 'aria-pressed="true"' : "") +
-      '>Places</button><button type="button" data-map-mode="memory">Memories</button>' +
-      '<button type="button" data-map-mode="trails" ' +
+      '>Places</button><button type="button" data-map-mode="memory" ' +
+      (selected === "memory" ? 'aria-pressed="true"' : "") +
+      '>Memory</button><button type="button" data-map-mode="trails" ' +
       (selected === "trails" ? 'aria-pressed="true"' : "") +
       '>Trails</button><button type="button" data-map-mode="pins" ' +
       (selected === "pins" ? 'aria-pressed="true"' : "") +
       ">Pins</button></div></div>" +
       '<p class="map-mode-description">' +
-      (selected === "trails"
-        ? "Trails are documented journeys: follow the recorded order of stops. A line is shown only where the journey sequence is sufficiently supported; it is not a GPS track."
-        : selected === "pins"
-          ? "Pins preserve source map links whose exact place names may be unknown."
-          : "Places is the geographic index: browse where archive records are located. Each location opens its archive records. Record-to-record relationships belong to Memories.") +
+      (selected === "memory"
+        ? "Memory shows geographic relationships between remembered places. It is an overlay of connections, not a second place directory."
+        : selected === "trails"
+          ? "Trails are documented journeys: follow the recorded order of stops. A line is shown only where the journey sequence is sufficiently supported; it is not a GPS track."
+          : selected === "pins"
+            ? "Pins preserve source map links whose exact place names may be unknown."
+            : "Places is the geographic index: browse where archive records are located. Connections belong to Memory; journey sequences belong to Trails.") +
       "</p>" +
       (selected === "pins"
         ? '<div class="map-pin-references">' + pinsMarkup() + "</div>"
         : '<div class="map-legend">' +
           legend +
           '</div><div class="map-canvas ' +
-          (selected === "trails" ? "map-trails-mode" : "map-place-mode") +
+          (selected === "memory"
+            ? "map-memory-mode"
+            : selected === "trails"
+              ? "map-trails-mode"
+              : "map-place-mode") +
           '"><div class="map-pan-layer" style="width:' +
           MAP_SURFACE.width +
           "px;height:" +
@@ -1052,14 +880,14 @@
           'px">' +
           '<div class="map-region-label map-label-west">Japan · 47 prefectures</div><div class="map-region-label map-label-east">Approximate WGS84 anchors</div>' +
           '<div class="map-prefecture-backdrop"><img src="assets/maps/japan-prefectures.svg" alt="" aria-hidden="true"></div>' +
-          '<svg class="map-leaders" viewBox="0 ' +
+          '<svg class="map-leaders" viewBox="0 0 ' +
           MAP_SURFACE.width +
           " " +
           MAP_SURFACE.height +
           '" aria-hidden="true">' +
           leaders +
           "</svg>" +
-          '<svg class="map-connections" viewBox="0 ' +
+          '<svg class="map-connections" viewBox="0 0 ' +
           MAP_SURFACE.width +
           " " +
           MAP_SURFACE.height +
@@ -1071,9 +899,11 @@
           nodes +
           "</div>" +
           '<div class="map-view-controls" role="group" aria-label="Map zoom controls"><button type="button" data-map-zoom="out" aria-label="Zoom out" title="Zoom out">−</button><output data-map-zoom-level>100%</output><button type="button" data-map-zoom="in" aria-label="Zoom in" title="Zoom in">+</button><button type="button" data-map-fit title="Centre all visible places">Centre map</button></div></div><p class="map-disclaimer">' +
-          (selected === "trails"
-            ? "Arrows show the recorded order of visits or travel. They are not measured routes."
-            : "Schematic positions, not to scale. Pan to explore.") +
+          (selected === "memory"
+            ? "Lines show geographical relationships such as containment, outlook and transit. Photo links are separate."
+            : selected === "trails"
+              ? "Arrows show the recorded order of visits or travel. They are not measured routes."
+              : "Schematic positions, not to scale. Pan to explore.") +
           '</p><details class="map-place-index"><summary>Place index · ' +
           indexPlaces.length +
           '</summary><div class="map-place-list" aria-label="地名一覧">' +
@@ -1085,12 +915,252 @@
       "</section>"
     );
   }
+  function bind(root) {
+    const canvas = root?.querySelector?.(".map-canvas"),
+      layer = canvas?.querySelector?.(".map-pan-layer");
+    if (!canvas || !layer || canvas.dataset.panBound === "true") return;
+    canvas.dataset.panBound = "true";
+    const zoomReadout = root.querySelector("[data-map-zoom-level]");
+    const MIN_SCALE = 0.06,
+      MAX_SCALE = 3;
+    const clampScale = (value) =>
+      Math.max(MIN_SCALE, Math.min(MAX_SCALE, value));
+    const read = () => ({
+      x: Number(layer.dataset.panX || 0),
+      y: Number(layer.dataset.panY || 0),
+      scale: clampScale(Number(layer.dataset.panScale || 1)),
+    });
+    const contentBounds = () => {
+      const pins = [...layer.querySelectorAll(".map-pin")];
+      if (!pins.length)
+        return {
+          left: 0,
+          top: 0,
+          right: layer.offsetWidth,
+          bottom: layer.offsetHeight,
+        };
+      const boxes = pins.map((pin) => {
+        const cx = (parseFloat(pin.style.left) / 100) * layer.offsetWidth;
+        const cy = (parseFloat(pin.style.top) / 100) * layer.offsetHeight;
+        return {
+          left: cx - pin.offsetWidth / 2,
+          top: cy - pin.offsetHeight / 2,
+          right: cx + pin.offsetWidth / 2,
+          bottom: cy + pin.offsetHeight / 2,
+        };
+      });
+      return {
+        left: Math.min(...boxes.map((box) => box.left)),
+        top: Math.min(...boxes.map((box) => box.top)),
+        right: Math.max(...boxes.map((box) => box.right)),
+        bottom: Math.max(...boxes.map((box) => box.bottom)),
+      };
+    };
+    // Fit the visible evidence in every mode. The unused margins of the
+    // country-sized map artboard should not dictate the initial zoom; Trails,
+    // Memory and Places all frame their own pins and labels.
+    const viewBounds = () => contentBounds();
+    const clampPosition = (x, y, scale) => {
+      const bounds = viewBounds();
+      const width = bounds.right - bounds.left,
+        height = bounds.bottom - bounds.top;
+      const minX =
+        width * scale <= canvas.clientWidth
+          ? (canvas.clientWidth - width * scale) / 2 - bounds.left * scale
+          : canvas.clientWidth - bounds.right * scale;
+      const maxX =
+        width * scale <= canvas.clientWidth ? minX : -bounds.left * scale;
+      const minY =
+        height * scale <= canvas.clientHeight
+          ? (canvas.clientHeight - height * scale) / 2 - bounds.top * scale
+          : canvas.clientHeight - bounds.bottom * scale;
+      const maxY =
+        height * scale <= canvas.clientHeight ? minY : -bounds.top * scale;
+      return {
+        x: Math.max(minX, Math.min(maxX, x)),
+        y: Math.max(minY, Math.min(maxY, y)),
+      };
+    };
+    const write = (x, y, scale) => {
+      scale = clampScale(scale);
+      const bounded = clampPosition(x, y, scale);
+      layer.dataset.panX = String(bounded.x);
+      layer.dataset.panY = String(bounded.y);
+      layer.dataset.panScale = String(scale);
+      layer.style.transformOrigin = "0 0";
+      layer.style.transform =
+        "translate3d(" +
+        bounded.x +
+        "px," +
+        bounded.y +
+        "px,0) scale(" +
+        scale +
+        ")";
+      if (zoomReadout) zoomReadout.textContent = Math.round(scale * 100) + "%";
+    };
+    const fit = () => {
+      const bounds = viewBounds(),
+        width = Math.max(1, bounds.right - bounds.left),
+        height = Math.max(1, bounds.bottom - bounds.top);
+      const padding = Math.min(
+        42,
+        Math.max(
+          18,
+          Math.round(Math.min(canvas.clientWidth, canvas.clientHeight) * 0.055),
+        ),
+      );
+      const scale = clampScale(
+        Math.min(
+          (canvas.clientWidth - padding * 2) / width,
+          (canvas.clientHeight - padding * 2) / height,
+          1.5,
+        ),
+      );
+      const x = (canvas.clientWidth - width * scale) / 2 - bounds.left * scale;
+      const y = (canvas.clientHeight - height * scale) / 2 - bounds.top * scale;
+      write(x, y, scale);
+    };
+    const zoomAt = (
+      nextScale,
+      focusX = canvas.clientWidth / 2,
+      focusY = canvas.clientHeight / 2,
+    ) => {
+      const current = read(),
+        scale = clampScale(nextScale);
+      const mapX = (focusX - current.x) / current.scale,
+        mapY = (focusY - current.y) / current.scale;
+      write(focusX - mapX * scale, focusY - mapY * scale, scale);
+    };
+    root.querySelectorAll("[data-map-zoom]").forEach((button) =>
+      button.addEventListener("click", () => {
+        const current = read();
+        zoomAt(current.scale * (button.dataset.mapZoom === "in" ? 1.25 : 0.8));
+      }),
+    );
+    root.querySelector("[data-map-fit]")?.addEventListener("click", fit);
+    canvas.addEventListener(
+      "wheel",
+      (event) => {
+        event.preventDefault();
+        const rect = canvas.getBoundingClientRect(),
+          current = read();
+        zoomAt(
+          current.scale * Math.exp(-event.deltaY * 0.0015),
+          event.clientX - rect.left,
+          event.clientY - rect.top,
+        );
+      },
+      { passive: false },
+    );
+    const pointers = new Map();
+    let gesture = null;
+    const localPoint = (event) => {
+      const rect = canvas.getBoundingClientRect();
+      return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    };
+    const midpoint = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+    const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+    const beginGesture = () => {
+      const points = Array.from(pointers.values()),
+        current = read();
+      if (points.length >= 2)
+        gesture = {
+          type: "pinch",
+          midpoint: midpoint(points[0], points[1]),
+          distance: Math.max(1, distance(points[0], points[1])),
+          x: current.x,
+          y: current.y,
+          scale: current.scale,
+        };
+      else if (points.length === 1)
+        gesture = {
+          type: "pan",
+          point: points[0],
+          x: current.x,
+          y: current.y,
+          scale: current.scale,
+        };
+      else gesture = null;
+      layer.classList.toggle("is-dragging", points.length > 0);
+    };
+    canvas.addEventListener("pointerdown", (event) => {
+      if (event.target.closest("button,a")) return;
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      pointers.set(event.pointerId, localPoint(event));
+      try {
+        canvas.setPointerCapture(event.pointerId);
+      } catch (_) {}
+      beginGesture();
+      event.preventDefault();
+    });
+    canvas.addEventListener("pointermove", (event) => {
+      if (!pointers.has(event.pointerId)) return;
+      pointers.set(event.pointerId, localPoint(event));
+      const points = Array.from(pointers.values());
+      if (points.length >= 2 && gesture && gesture.type === "pinch") {
+        const center = midpoint(points[0], points[1]);
+        const scale = clampScale(
+          (gesture.scale * distance(points[0], points[1])) / gesture.distance,
+        );
+        const mapX = (gesture.midpoint.x - gesture.x) / gesture.scale;
+        const mapY = (gesture.midpoint.y - gesture.y) / gesture.scale;
+        write(center.x - mapX * scale, center.y - mapY * scale, scale);
+      } else if (points.length === 1 && gesture && gesture.type === "pan") {
+        const point = points[0];
+        write(
+          gesture.x + point.x - gesture.point.x,
+          gesture.y + point.y - gesture.point.y,
+          gesture.scale,
+        );
+      }
+      event.preventDefault();
+    });
+    const finish = (event) => {
+      if (!pointers.has(event.pointerId)) return;
+      pointers.delete(event.pointerId);
+      beginGesture();
+    };
+    canvas.addEventListener("pointerup", finish);
+    canvas.addEventListener("pointercancel", finish);
+    canvas.addEventListener("lostpointercapture", finish);
 
+    canvas.__jihankiMapController = { read, write, fit };
+    fit();
+  }
+  function snapshot(root) {
+    const canvas = root?.querySelector?.(".map-canvas");
+    const layer = canvas?.querySelector?.(".map-pan-layer");
+    if (!canvas || !layer) return null;
+    const mode = canvas.classList.contains("map-memory-mode")
+      ? "memory"
+      : canvas.classList.contains("map-trails-mode")
+        ? "trails"
+        : "geography";
+    return {
+      mode,
+      x: Number(layer.dataset.panX || 0),
+      y: Number(layer.dataset.panY || 0),
+      scale: Number(layer.dataset.panScale || 1),
+    };
+  }
+  function restore(root, state) {
+    const canvas = root?.querySelector?.(".map-canvas");
+    const controller = canvas?.__jihankiMapController;
+    if (!controller || !state) return false;
+    controller.write(
+      Number(state.x) || 0,
+      Number(state.y) || 0,
+      Number(state.scale) || 1,
+    );
+    return true;
+  }
   window.JIHANKI_MAP = {
     render,
     bind,
     snapshot,
     restore,
-    fit,
+    positions: GEO_COORDS,
+    trails: TRAILS,
+    pinReferences: PIN_REFERENCES,
   };
 })();
