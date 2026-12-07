@@ -52,6 +52,6 @@ test("Sound Lab stays inside the existing JIHANKI artifact panel", async () => {
   const markup = harness.window.JIHANKI_SOUNDSCAPE.render();
   assert.match(markup, /class="sound-installation"/);
   assert.match(markup, /data-sound-audio-bank/);
-  assert.match(markup, /PRESERVE TRACE/);
+  assert.match(markup, /data-sound-view="trace"/);
   assert.doesNotMatch(markup, /<iframe|<form[^>]+action=/i);
 });
