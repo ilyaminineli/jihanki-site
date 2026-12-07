@@ -1,5 +1,5 @@
 /* Generated from index.html and local CSS/audio dependencies. */
-self.JIHANKI_SHELL_VERSION = "v-53a2d9a0";
+self.JIHANKI_SHELL_VERSION = "v-92e00aac";
 self.JIHANKI_SHELL = Object.freeze([
   "./",
   "./assets/jihanki_main.png",
@@ -20,6 +20,15 @@ self.JIHANKI_SHELL = Object.freeze([
   "./css/modular-style.css",
   "./css/sound-lab.css",
   "./data/archive.js",
+  "./data/archive/collections/field-recordings.js",
+  "./data/archive/collections/music.js",
+  "./data/archive/collections/notes.js",
+  "./data/archive/collections/performances.js",
+  "./data/archive/collections/photos.js",
+  "./data/archive/collections/sound.js",
+  "./data/archive/collections/texts.js",
+  "./data/archive/collections/utau.js",
+  "./data/archive/collections/videos.js",
   "./data/documents/index.json",
   "./data/documents/search-index.json",
   "./data/events/index.json",
@@ -72,5 +81,5 @@ self.JIHANKI_SHELL = Object.freeze([
   "./media/sound/jihanki-sfx/button-sound.opus",
   "./media/sound/jihanki-sfx/entering-money.opus",
   "./media/sound/jihanki-sfx/homebutton.opus",
-  "./media/sound/jihanki-sfx/jihanki-music-loop.opus",
+  "./media/sound/jihanki-sfx/jihanki-music-loop.opus"
 ]);
