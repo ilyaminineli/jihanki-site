@@ -14,20 +14,8 @@
       "id": "owner-confirms-unomisaki-gps-cluster",
       "statement": "On 7 December 2026, the project owner identified the 25 July dense GPS cluster around 35.485, 138.605 as the Uno-Misaki Tunnel encounter recorded in this diary. This confirms the event-level association but not an exact camera position.",
       "status": "owner-recollection",
-      "citationIds": [
-        "owner-recollection-2026-12-07"
-      ]
+      "citationIds": []
     }
   ],
-  "citations": [
-    {
-      "id": "owner-recollection-2026-12-07",
-      "type": "owner-recollection",
-      "title": "Project owner clarification — 7 December 2026",
-      "context": "Owner identifies the 25 July location cluster and photographs as the Uno-Misaki Tunnel encounter.",
-      "supports": [
-        "owner-confirms-unomisaki-gps-cluster"
-      ]
-    }
-  ]
+  "citations": []
 }
