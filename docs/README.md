@@ -13,11 +13,16 @@ This directory is organised by the purpose of each document. **Keep the document
 
 ## Current development design
 
+- [Main Development Milestones — M11–M17](project/DEVELOPMENT_MILESTONES.md) — authoritative archive-first roadmap, dependency order and acceptance criteria.
+- [Archive-to-Immersive-Sim Architecture](superpowers/specs/2026-12-07-jihanki-archive-to-immersive-sim-architecture.md) — current data, provenance, event/day/place/route and immersive-sim architecture.
+- [Archive-first Event and Catalogue Execution Plan](superpowers/plans/2026-12-07-jihanki-archive-authoring-and-modularisation-plan.md) — active execution sequence for M11–M17.
 - [M10 — Modular Archive Data Architecture](superpowers/specs/2026-12-05-modular-archive-data-architecture-design.md) — completed document/event storage and lazy retrieval architecture.
 - [M10 Implementation Plan](superpowers/plans/2026-12-05-modular-archive-data-architecture.md) — completed migration record.
-- [Living Archive Experience and System Architecture](superpowers/specs/2026-12-05-jihanki-living-archive-design.md) — current product and system specification.
-- [Living Archive Reinvention Plan](superpowers/plans/2026-12-05-jihanki-living-archive-plan.md) — current M11–M17 execution sequence. M11 is active.
-- [M11 Physical-Control Comprehension Design](superpowers/specs/2026-12-06-jihanki-physical-control-comprehension-design.md) — study scope, action coverage, measures and evidence boundaries.
+- [EXIF Geolocation Export Review](PHOTO_GEOLOCATION_EXPORT_REVIEW_2026-12-07.md) — five-export inventory, candidate clusters, per-photo cross-match and owner confirmation questions.
+- [Japan Photo Location, Chronology and Folder Reconciliation](PHOTO_LOCATION_RECONCILIATION_2026-12-07.md) — current photo catalogue/folder work and unresolved location list.
+- [Living Archive Experience and System Architecture — 5 December](superpowers/specs/2026-12-05-jihanki-living-archive-design.md) — earlier design research/specification; reference context only where it does not conflict with the 7 December architecture.
+- [Living Archive Reinvention Plan — 5 December](superpowers/plans/2026-12-05-jihanki-living-archive-plan.md) — historical planning snapshot; superseded as the active M11–M17 task sequence by the 7 December main milestones and execution plan.
+- [M11 Physical-Control Comprehension Design](superpowers/specs/2026-12-06-jihanki-physical-control-comprehension-design.md) — existing M11 human-study protocol, still an open acceptance gate.
 - [M11 Physical-Control Study Implementation Plan](superpowers/plans/2026-12-06-jihanki-physical-control-comprehension-plan.md) — documentation preparation, QA reconciliation and later human-study acceptance gate.
 
 ## Design and research
