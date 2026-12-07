@@ -1923,33 +1923,25 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
             );
         }
 
-        const fieldMixCandidates = (
-          context.window.JIHANKI_ARCHIVE || []
-        ).filter(
+        const eventId = "event-2026-08-15-nagahama-furusato-festival";
+        const eventSources = (context.window.JIHANKI_ARCHIVE || []).filter(
           (item) =>
             item?.type === "audio" &&
             item?.category === "sound" &&
-            !item.metadata?.eventId &&
-            !String(item.group || "").startsWith("JIHANKI /"),
+            item?.metadata?.eventId === eventId,
         );
-        if (
-          fieldMixCandidates.some(
-            (item) =>
-              item.metadata?.eventId ===
-              "event-2026-08-15-nagahama-furusato-festival",
-          )
-        ) {
-          report(
-            "Event-specific Nagahama audio must not enter the automatic field mixer.",
-          );
+        const acousticField = read("js/soundscape.js");
+        if (!eventSources.length) {
+          report("Nagahama event source records must remain in the canonical sound archive.");
         }
-        const festivalPlayer = read("js/soundscape.js");
         if (
-          !festivalPlayer.includes("eventCollectionMarkup") ||
-          !festivalPlayer.includes("metadata?.eventId")
+          !acousticField.includes('item?.type === "audio"') ||
+          !acousticField.includes('item.category === "sound"') ||
+          /!item\.metadata\?\.eventId/.test(acousticField) ||
+          acousticField.includes("eventCollectionMarkup")
         ) {
           report(
-            "Dedicated event listening surface must continue to select recordings by eventId.",
+            "Event recordings must remain browsable in the unified Acoustic Field catalogue, not a separate player.",
           );
         }
         const tripSearch = searchText?.("japan-trip-2026") || "";
