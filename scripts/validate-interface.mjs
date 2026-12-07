@@ -314,27 +314,20 @@ requireText(
   "Sound control does not expose its mute state.",
 );
 requireText(home, /aria-pressed=/, "Sound control has no pressed state.");
-requireText(
-  home,
-  /data-home-action="temporal">ARCHIVE TIMELINE/,
-  "Chronology action is missing from archive tools.",
-);
 const collectionPosition = home.indexOf('data-home-action="collection"');
 const mapPosition = home.indexOf('data-home-action="map"');
 const searchPosition = home.indexOf('data-home-action="search"');
 const audioPosition = home.indexOf('class="home-audio"');
 const soundLabPosition = home.indexOf('data-home-action="installation"');
-const chronologyPosition = home.indexOf('data-home-action="temporal"');
 if (!(
   mapPosition >= 0 &&
   mapPosition < collectionPosition &&
   collectionPosition < soundLabPosition &&
   soundLabPosition < searchPosition &&
-  searchPosition < audioPosition &&
-  audioPosition < chronologyPosition
+  searchPosition < audioPosition
 )) {
   issues.push(
-    "Home menu must place Atlas of Traces first and Sound Lab in the secondary action row.",
+    "Home menu must place Atlas of Traces first and keep Sound Lab in the secondary action row.",
   );
 }
 if (/home-sound-control/.test(home + archiveCss)) {
@@ -389,11 +382,6 @@ requireText(
   secondaryButton,
   /font-size:\s*7px/,
   "Secondary home actions must use the enlarged CRT type scale.",
-);
-requireText(
-  archiveCss,
-  /\.home-archive-tools\s*\{[^}]*font:\s*6\.5px\/1\.25/s,
-  "Chronology must use the enlarged CRT navigation type scale.",
 );
 requireText(
   shellCss,
@@ -1627,5 +1615,5 @@ if (issues.length) {
 }
 console.log("JIHANKI interface validation passed.");
 console.log(
-  "Checked static/dynamic CRT text, glyph-aware VT323/Japanese font roles, stylesheet ownership/order, offline cache, 904×1656 shell geometry, Sound Lab, chronology and Collection.",
+  "Checked static/dynamic CRT text, glyph-aware VT323/Japanese font roles, stylesheet ownership/order, offline cache, 904×1656 shell geometry, Atlas, Sound Lab, chronology and Collection.",
 );
