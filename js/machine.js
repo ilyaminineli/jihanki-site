@@ -773,6 +773,8 @@
   }
   function openSoundscape() {
     openSystemPanel("SOUND LAB", window.JIHANKI_SOUNDSCAPE.render(), "reading");
+    activeCategory = "sound";
+    syncArchiveSlotState();
     window.JIHANKI_BOOT_STATUS?.signal("soundlab");
     window.JIHANKI_SOUNDSCAPE.bind(artifactContent);
     window.JIHANKI_AUDIO.bindMedia(artifactContent);
@@ -2071,7 +2073,8 @@
       window.JIHANKI_AUDIO.sfx("button");
       if (maintenanceActive) exitMaintenance();
       const category = button.dataset.category;
-      showCategory(category);
+      if (category === "sound") openSoundscape();
+      else showCategory(category);
     });
   });
 

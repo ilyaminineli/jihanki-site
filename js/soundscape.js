@@ -279,7 +279,7 @@
       Math.round(layer.volume * 100) + "%</output></label>" +
       '<label class="sound-layer-pan">PAN <input type="range" min="-100" max="100" value="' +
       Math.round(layer.pan * 100) + '" data-sound-layer-pan="' + esc(layer.id) +
-      '" aria-label="Stereo position"><output data-sound-layer-pan-value="' + esc(layer.id) + '">' +
+      '" aria-label="Stereo position"' + (layer.processor?.supportsPan ? "" : " disabled") + '><output data-sound-layer-pan-value="' + esc(layer.id) + '">' +
       (layer.pan < -0.05 ? "L" : layer.pan > 0.05 ? "R" : "C") + "</output></label>" +
       "</div></article>"
     );

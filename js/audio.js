@@ -312,6 +312,7 @@
       } else gain.connect(soundLabBus);
 
       const api = Object.freeze({
+        supportsPan: !!panner,
         setGain(value) {
           gain.gain.setTargetAtTime(Math.max(0, Math.min(1, Number(value) || 0)), context.currentTime, 0.025);
           return true;

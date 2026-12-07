@@ -72,6 +72,7 @@
 .sound-detail-actions button.is-primary:hover,.sound-instrument-actions button:first-child:hover,.sound-trace-form button:hover { background:var(--jhk-text); }
 .sound-preview-transport { display:grid; grid-template-columns:minmax(0,1fr) 72px; align-items:center; gap:8px; font-size:8px; }
 .sound-preview-transport input[type=range],.sound-layer-controls input[type=range] { width:100%; min-width:0; margin:0; accent-color:var(--jhk-text-strong); cursor:pointer; }
+.sound-layer-controls input[type=range]:disabled { opacity:.4; cursor:default; }
 .sound-preview-transport input[type=range] { height:12px; }
 .sound-preview-transport input[type=range]:disabled { opacity:.45; cursor:default; }
 .sound-lab-status { min-height:1.5em; margin:0; padding:7px 0 0; border-top:1px solid var(--jhk-line-soft); color:var(--jhk-text-muted); font-size:9px; }

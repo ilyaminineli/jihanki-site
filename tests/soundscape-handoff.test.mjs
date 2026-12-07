@@ -245,6 +245,16 @@ test("shared machine audio module exposes soundscape APIs, profiles and existing
 
   const audio = harness.window.JIHANKI_AUDIO;
   assert.ok(audio);
+  const soundLayerMedia = { muted: false };
+  assert.equal(audio.createSoundLabLayer(soundLayerMedia), null,
+    "browsers without Web Audio should retain direct-media fallback");
+  audio.toggleMute(true);
+  assert.equal(soundLayerMedia.muted, true,
+    "shared JIHANKI mute should also mute direct Sound Lab media");
+  audio.toggleMute(false);
+  assert.equal(soundLayerMedia.muted, false,
+    "unmuting JIHANKI should restore Sound Lab media");
+  audio.releaseSoundLabLayer(soundLayerMedia);
   for (const method of [
     "start",
     "setState",
