@@ -272,9 +272,10 @@ test("Trajectories preserve authored stop order and do not draw route geometry",
   assert.ok(first >= 0 && second > first && third > second);
   assert.match(html, /The ticket confirms the first leg/);
   assert.match(html, /data-atlas-place="Lake Saiko"/);
-  assert.match(html, /data-atlas-open-record="photo-portal"/);
   assert.match(html, /ordered stops/i);
-  assert.doesNotMatch(html, /<svg|<line|marker-end|map-connections/);
+  const detail = atlas.render("trajectories", { trailId: "arrival" });
+  assert.match(detail, /data-atlas-open-record="photo-portal"/);
+  assert.doesNotMatch(html + detail, /<svg|<line|marker-end|map-connections/);
 });
 
 test("Unknown views and missing selected records fall back safely", () => {
@@ -354,7 +355,7 @@ test("Atlas source records have a contextual Back action while X remains a close
   assert.match(machine, /atlasReturnMarkup\(\)\s*\+/);
   assert.match(machine, /returnToAtlas\(\)/);
   assert.match(machine, /function closeArtifact\(/);
-  assert.match(machine, /document\.getElementById\("artifact-close"\)\s*\.addEventListener\("click", closeArtifact\)/);
+  assert.match(machine, /document\s*\.getElementById\("artifact-close"\)\s*\.addEventListener\("click", closeArtifact\)/);
   assert.match(machine, /atlasReturnContext = null;\s*applyTransition\("CLOSE_OVERLAY"\)/);
 });
 
