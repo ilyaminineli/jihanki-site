@@ -97,7 +97,7 @@
 .sound-layer-signal span:nth-child(7n+3) { height:38%; }
 .sound-layer-signal span:nth-child(9n+4) { height:100%; }
 .sound-layer-signal span:nth-child(11n+5) { height:64%; }
-.sound-layer-controls { display:grid; grid-template-columns:repeat(3,minmax(0,auto)) minmax(80px,.7fr) minmax(100px,1fr) minmax(85px,.8fr); align-items:center; gap:7px; color:var(--jhk-text-muted); font-size:8px; }
+.sound-layer-controls { display:grid; grid-template-columns:repeat(4,minmax(0,auto)) minmax(80px,.7fr) minmax(100px,1fr) minmax(85px,.8fr); align-items:center; gap:7px; color:var(--jhk-text-muted); font-size:8px; }
 .sound-layer-controls>button { min-height:29px; padding:4px 7px; border:1px solid var(--jhk-line); background:transparent; color:var(--jhk-text-soft); font:9px var(--jhk-font-label); cursor:pointer; }
 .sound-layer-controls>button.is-active { border-color:var(--jhk-text-strong); background:var(--jhk-panel-raised); color:var(--jhk-text-strong); }
 .sound-layer-controls>button:disabled,.sound-instrument-actions>button:disabled,.sound-trace-form>button:disabled { opacity:.36; cursor:default; }
@@ -128,7 +128,7 @@
 @media(max-width:980px) {
   .sound-field-layout { grid-template-columns:minmax(145px,.7fr) minmax(0,1.3fr); }
   .sound-field-detail { grid-column:1/-1; }
-  .sound-layer-controls { grid-template-columns:repeat(3,minmax(0,auto)) minmax(95px,.8fr) minmax(110px,1fr); }
+  .sound-layer-controls { grid-template-columns:repeat(4,minmax(0,auto)) minmax(95px,.8fr) minmax(110px,1fr); }
   .sound-layer-controls .sound-layer-pan { grid-column:1/-1; max-width:220px; }
 }
 @media(max-width:650px) {
@@ -138,7 +138,7 @@
   .sound-field-detail { grid-column:auto; }
   .sound-place-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-height:190px; }
   .sound-place-entry { min-height:37px; }
-  .sound-layer-controls { grid-template-columns:repeat(3,minmax(0,auto)); }
+  .sound-layer-controls { grid-template-columns:repeat(4,minmax(0,auto)); }
   .sound-layer-controls label { grid-column:span 1; }
   .sound-layer-controls .sound-layer-pan { grid-column:span 1; }
   .sound-operations-note { grid-template-columns:minmax(0,1fr); gap:4px; }

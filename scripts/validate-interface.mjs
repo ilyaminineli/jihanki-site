@@ -700,7 +700,7 @@ requireText(
 );
 requireText(
   soundscape,
-  /!String\(item\.group \|\| ""\)\.startsWith\("JIHANKI \\/"\)/,
+  /!String\(item\.group \|\| ""\)\.startsWith\("JIHANKI \/"\)/,
   "System-only vending-machine cues must remain outside the field-recording catalogue.",
 );
 if (/Math\.random|function shuffle|data-field-channel|MAKE A MIX|eventCollectionMarkup|listening-room/i.test(soundscape)) {
@@ -1227,12 +1227,12 @@ requireText(
 );
 requireText(
   soundCss,
-  /\.sound-installation h2\s*\{[^}]*var\(--jhk-font-label\)/s,
-  "Field Mix heading must use the VT323 label typeface.",
+  /\.sound-lab-brand h2\s*\{[^}]*var\(--jhk-font-label\)/s,
+  "Acoustic Field heading must use the VT323 label typeface.",
 );
 requireText(
   soundCss,
-  /\.sound-lab-explainer\s*\{[^}]*var\(--jhk-font-body\)/s,
+  /\.sound-lab-header>p\s*\{[^}]*var\(--jhk-font-body\)/s,
   "Acoustic Field introduction must use the shared body typeface.",
 );
 if (/html,\s*body\s*\{[^}]*font-family\s*:/s.test(shellCss)) {
@@ -1484,41 +1484,25 @@ requireText(
 );
 requireText(
   soundscape,
-  /data-festival-play/,
-  "Nagahama festival recordings must have individual playback controls.",
+  /MAX_LAYERS\s*=\s*3/,
+  "The Acoustic Field instrument must be limited to three simultaneous layers.",
 );
 requireText(
   soundscape,
-  /metadata\?\.eventId\s*===\s*"event-2026-08-15-nagahama-furusato-festival"/,
-  "Festival voice recordings must be selected through their dated event relationship.",
+  /data-sound-layer-reverse=/,
+  "The instrument must expose reverse as an individual source operation.",
 );
 requireText(
   soundscape,
-  /Field textures \/ Aokigahara/,
-  "Sound Lab must include the Aokigahara field textures.",
+  /reversed:\s*layer\.reversed/,
+  "Acoustic traces must preserve a layer's reverse state.",
 );
 requireText(
-  soundscape,
-  /Field textures \/ Roadside/,
-  "Sound Lab must include the roadside field textures.",
+  audio,
+  /getReversedSource/,
+  "The shared JIHANKI audio authority must prepare reversed sources.",
 );
-requireText(
-  soundscape,
-  /eventTracks\.length/,
-  "Festival listening must handle an empty event collection.",
-);
-if (
-  !soundscape.includes("!item?.metadata?.eventId") &&
-  !soundscape.includes("!item.metadata?.eventId")
-)
-  issues.push(
-    "Event recordings must remain excluded from automatic Sound Lab mixes.",
-  );
-requireText(
-  soundscape,
-  /eventCollectionMarkup/,
-  "Festival recordings must remain on their dedicated event listening surface.",
-);
+
 requireText(
   machine,
   /eventCue\?\.\("coinDrop"\)/,

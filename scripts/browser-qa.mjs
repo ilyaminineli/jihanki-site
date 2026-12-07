@@ -261,9 +261,13 @@ async function runViewport(browser, spec) {
       null,
       { timeout: 5000 },
     );
+    await page.locator(".sound-field-layout").waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
     const firstSoundRecord = page.locator(
-      '[data-archive-id="eli-fx-garagara-and-voice"]',
-    );
+      ".sound-record-strip [data-sound-record]",
+    ).first();
     await firstSoundRecord.waitFor({ state: "visible", timeout: 10000 });
     await activate(firstSoundRecord);
     const widthToggle = page.locator("#artifact-width-toggle");
@@ -290,9 +294,14 @@ async function runViewport(browser, spec) {
       { timeout: 5000 },
     );
 
+    await activate(page.locator("#sound"));
+    await page.locator(".sound-field-layout").waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
     const secondSoundRecord = page.locator(
-      '[data-archive-id="eli-fx-open-can"]',
-    );
+      ".sound-record-strip [data-sound-record]",
+    ).nth(1);
     await secondSoundRecord.waitFor({ state: "visible", timeout: 10000 });
     await activate(secondSoundRecord);
     const reopenedWidth = await page.evaluate(() => ({

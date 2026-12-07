@@ -270,6 +270,44 @@
   const soundLabGraphs = new WeakMap();
   const soundLabMedia = new Set();
 
+  function encodeReversedWav(decoded) {
+    const channels = decoded.numberOfChannels;
+    const frames = decoded.length;
+    const dataBytes = frames * channels * 2;
+    const buffer = new ArrayBuffer(44 + dataBytes);
+    const view = new DataView(buffer);
+    const write = (offset, value) => {
+      for (let index = 0; index < value.length; index += 1)
+        view.setUint8(offset + index, value.charCodeAt(index));
+    };
+    write(0, "RIFF");
+    view.setUint32(4, 36 + dataBytes, true);
+    write(8, "WAVE");
+    write(12, "fmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, channels, true);
+    view.setUint32(24, decoded.sampleRate, true);
+    view.setUint32(28, decoded.sampleRate * channels * 2, true);
+    view.setUint16(32, channels * 2, true);
+    view.setUint16(34, 16, true);
+    write(36, "data");
+    view.setUint32(40, dataBytes, true);
+    const channelData = Array.from({ length: channels }, (_, index) =>
+      decoded.getChannelData(index),
+    );
+    let offset = 44;
+    for (let frame = 0; frame < frames; frame += 1) {
+      const sourceFrame = frames - frame - 1;
+      for (let channel = 0; channel < channels; channel += 1) {
+        const sample = Math.max(-1, Math.min(1, channelData[channel][sourceFrame]));
+        view.setInt16(offset, sample < 0 ? sample * 32768 : sample * 32767, true);
+        offset += 2;
+      }
+    }
+    return buffer;
+  }
+
   function createSoundLabLayer(media) {
     if (!media) return null;
     soundLabMedia.add(media);
@@ -311,8 +349,29 @@
         panner.connect(soundLabBus);
       } else gain.connect(soundLabBus);
 
+      let reversedSourceUrl = null;
       const api = Object.freeze({
         supportsPan: !!panner,
+        getReversedSource: async () => {
+          if (reversedSourceUrl) return reversedSourceUrl;
+          const originalSrc =
+            media.dataset?.soundLabOriginalSrc || media.currentSrc || media.src;
+          if (!originalSrc || typeof window.fetch !== "function")
+            throw new Error("REVERSE NEEDS A LOADABLE SOURCE FILE.");
+          const response = await window.fetch(originalSrc);
+          if (!response.ok)
+            throw new Error("SOURCE COULD NOT BE READ FOR REVERSE.");
+          const decoded = await context.decodeAudioData(await response.arrayBuffer());
+          const pcmBytes = decoded.length * decoded.numberOfChannels * 2;
+          if (pcmBytes > 32 * 1024 * 1024)
+            throw new Error("REVERSE LIMIT / DECODED SOURCE EXCEEDS 32 MB.");
+          const wav = encodeReversedWav(decoded);
+          const urlApi = window.URL || URL;
+          reversedSourceUrl = urlApi.createObjectURL(
+            new Blob([wav], { type: "audio/wav" }),
+          );
+          return reversedSourceUrl;
+        },
         setGain(value) {
           gain.gain.setTargetAtTime(Math.max(0, Math.min(1, Number(value) || 0)), context.currentTime, 0.025);
           return true;
@@ -332,6 +391,12 @@
           });
           soundLabGraphs.delete(media);
           soundLabMedia.delete(media);
+          if (reversedSourceUrl) {
+            try {
+              (window.URL || URL).revokeObjectURL?.(reversedSourceUrl);
+            } catch (_) {}
+            reversedSourceUrl = null;
+          }
         },
       });
       soundLabGraphs.set(media, api);

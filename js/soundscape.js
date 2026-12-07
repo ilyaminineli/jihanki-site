@@ -266,6 +266,10 @@
       (layer.audio.paused ? "PLAY" : "PAUSE") + "</button>" +
       '<button type="button" data-sound-layer-loop="' + esc(layer.id) + '" aria-pressed="' + String(layer.loop) +
       '" class="' + (layer.loop ? "is-active" : "") + '">LOOP</button>' +
+      '<button type="button" data-sound-layer-reverse="' + esc(layer.id) + '" aria-pressed="' + String(layer.reversed) +
+      '" class="' + (layer.reversed ? "is-active" : "") + '"' +
+      (layer.processor?.getReversedSource ? "" : " disabled") +
+      (layer.reversing ? ' aria-busy="true"' : "") + '>REVERSE</button>' +
       '<button type="button" data-sound-layer-echo="' + esc(layer.id) + '" aria-pressed="' + String(layer.echo) +
       '" class="' + (layer.echo ? "is-active" : "") + '"' + (layer.processor ? "" : " disabled") + '>ECHO</button>' +
       '<label class="sound-layer-rate">DRIFT <select data-sound-layer-rate="' + esc(layer.id) +
@@ -297,7 +301,7 @@
       '<div class="sound-instrument-actions"><button type="button" data-sound-weave' + (count ? "" : " disabled") +
       '>WEAVE / PLAY ALL</button><button type="button" data-sound-stop' + (count ? "" : " disabled") +
       ">STOP ALL</button><button type=\"button\" data-sound-back-field>RETURN TO FIELD</button></div>" +
-      '<div class="sound-operations-note"><span>OPERATIONS</span><p><b>LOOP</b> repeats a source. <b>DRIFT</b> changes playback rate. <b>PAN</b> shifts its stereo position. <b>ECHO</b> applies a short delay when Web Audio is available. <b>WEAVE</b> starts the loaded sources together.</p></div></div>'
+      '<div class="sound-operations-note"><span>OPERATIONS</span><p><b>LOOP</b> repeats a source. <b>REVERSE</b> plays a decoded copy backwards. <b>DRIFT</b> changes playback rate. <b>PAN</b> shifts stereo position. <b>ECHO</b> applies a short delay when Web Audio is available. <b>WEAVE</b> starts loaded sources together.</p></div></div>'
     );
   }
 
@@ -307,7 +311,8 @@
           const item = byId(layer.id);
           return '<div class="sound-trace-source"><span>0' + (index + 1) + " / " +
             esc(item?.title || layer.id) + '</span><small>' +
-            (layer.loop ? "LOOP" : "ONCE") + " · ×" + layer.speed.toFixed(2) + " · " +
+            (layer.loop ? "LOOP" : "ONCE") + (layer.reversed ? " · REVERSE" : "") +
+            " · ×" + layer.speed.toFixed(2) + " · " +
             Math.round(layer.volume * 100) + "% · PAN " + Math.round(layer.pan * 100) + "</small></div>";
         }).join("") + "</div>"
       : '<div class="sound-instrument-empty"><strong>NO TRACE IN PROGRESS</strong><span>Load recordings in INSTRUMENT before preserving an arrangement.</span></div>';
@@ -423,6 +428,64 @@
     updatePreview(scope, state);
   }
 
+  async function setLayerReverse(scope, state, layer, enabled = !layer.reversed) {
+    if (!layer?.processor?.getReversedSource) {
+      setStatus(scope, state, "REVERSE REQUIRES WEB AUDIO SUPPORT IN THIS BROWSER.");
+      return false;
+    }
+    if (layer.reversing || enabled === layer.reversed) return false;
+
+    layer.reversing = true;
+    updateLayerRow(scope, layer);
+    const audio = layer.audio;
+    const wasPlaying = !audio.paused;
+    const previousSource = layer.reversed ? layer.reverseSource : layer.originalSource;
+    try {
+      const nextSource = enabled
+        ? (layer.reverseSource || (layer.reverseSource = await layer.processor.getReversedSource()))
+        : layer.originalSource;
+      const metadataReady = new Promise((resolve, reject) => {
+        const cleanup = () => {
+          audio.removeEventListener("loadedmetadata", onReady);
+          audio.removeEventListener("error", onError);
+        };
+        const onReady = () => { cleanup(); resolve(); };
+        const onError = () => {
+          cleanup();
+          reject(new Error("REVERSED SOURCE COULD NOT BE LOADED."));
+        };
+        audio.addEventListener("loadedmetadata", onReady, { once: true });
+        audio.addEventListener("error", onError, { once: true });
+        audio.pause();
+        audio.src = nextSource;
+        audio.load();
+        if (audio.readyState >= 1) onReady();
+      });
+      await metadataReady;
+      audio.currentTime = 0;
+      layer.reversed = enabled;
+      if (wasPlaying) await audio.play();
+      setStatus(scope, state, (enabled ? "REVERSE APPLIED TO " : "REVERSE REMOVED FROM ") + layer.id + ".");
+      window.JIHANKI_EVENTS?.record?.("sound-layer-reversed", {
+        recordId: layer.id,
+        reversed: enabled,
+      });
+      return true;
+    } catch (error) {
+      if (previousSource && audio.src !== previousSource) {
+        try {
+          audio.src = previousSource;
+          audio.load();
+        } catch (_) {}
+      }
+      setStatus(scope, state, error?.message || "REVERSE COULD NOT BE APPLIED.");
+      return false;
+    } finally {
+      layer.reversing = false;
+      updateLayerRow(scope, layer);
+    }
+  }
+
   function addLayer(scope, state, item, config = {}) {
     if (!item?.file) return null;
     if (state.layers.some((layer) => layer.id === item.id)) {
@@ -437,6 +500,7 @@
     audio.preload = "metadata";
     audio.loop = !!config.loop;
     audio.playbackRate = Number(config.speed) || 1;
+    audio.dataset.soundLabOriginalSrc = item.file;
     audio.src = item.file;
     const bank = scope.querySelector("[data-sound-audio-bank]");
     if (!bank) return null;
@@ -446,6 +510,10 @@
       id: item.id,
       audio,
       processor,
+      originalSource: item.file,
+      reverseSource: null,
+      reversed: false,
+      reversing: false,
       loop: !!config.loop,
       speed: Number(config.speed) || 1,
       volume: Math.max(0, Math.min(1, Number(config.volume ?? 0.72))),
@@ -494,6 +562,14 @@
     if (loop) {
       loop.classList.toggle("is-active", layer.loop);
       loop.setAttribute("aria-pressed", String(layer.loop));
+    }
+    const reverse = row.querySelector("[data-sound-layer-reverse]");
+    if (reverse) {
+      reverse.classList.toggle("is-active", layer.reversed);
+      reverse.setAttribute("aria-pressed", String(layer.reversed));
+      reverse.disabled = !layer.processor?.getReversedSource || layer.reversing;
+      if (layer.reversing) reverse.setAttribute("aria-busy", "true");
+      else reverse.removeAttribute("aria-busy");
     }
     const echo = row.querySelector("[data-sound-layer-echo]");
     if (echo) {
@@ -548,6 +624,7 @@
         volume: layer.volume,
         pan: layer.pan,
         echo: layer.echo,
+        reversed: layer.reversed,
       })),
     };
     const next = [...state.traces, trace].slice(-30);
@@ -564,21 +641,36 @@
     renderStage(scope, state);
   }
 
-  function restoreTrace(scope, state, id) {
+  async function restoreTrace(scope, state, id) {
     const trace = state.traces.find((entry) => entry.id === id);
     if (!trace) return;
     stopAll(scope, state);
     clearLayers(state);
     const unresolved = [];
-    trace.sources.slice(0, MAX_LAYERS).forEach((source) => {
+    const reverseUnavailable = [];
+    for (const source of trace.sources.slice(0, MAX_LAYERS)) {
       const item = byId(source.id);
-      if (item) addLayer(scope, state, item, source);
-      else unresolved.push(source.id);
-    });
+      if (!item) {
+        unresolved.push(source.id);
+        continue;
+      }
+      const layer = addLayer(scope, state, item, source);
+      if (layer && source.reversed && !(await setLayerReverse(scope, state, layer, true)))
+        reverseUnavailable.push(source.id);
+    }
     setView(scope, state, "instrument");
-    setStatus(scope, state, "TRACE RESTORED / " + (trace.name || trace.id) +
-      (unresolved.length ? " / MISSING SOURCES: " + unresolved.join(", ") : "") + ".");
-    window.JIHANKI_EVENTS?.record?.("sound-trace-restored", { traceId: trace.id, sourceIds: state.layers.map((layer) => layer.id) });
+    setStatus(
+      scope,
+      state,
+      "TRACE RESTORED / " + (trace.name || trace.id) +
+        (unresolved.length ? " / MISSING SOURCES: " + unresolved.join(", ") : "") +
+        (reverseUnavailable.length ? " / REVERSE UNAVAILABLE: " + reverseUnavailable.join(", ") : "") +
+        ".",
+    );
+    window.JIHANKI_EVENTS?.record?.("sound-trace-restored", {
+      traceId: trace.id,
+      sourceIds: state.layers.map((layer) => layer.id),
+    });
   }
 
   function deleteTrace(scope, state, id) {
@@ -683,6 +775,13 @@
           updateLayerRow(scope, layer);
           setStatus(scope, state, layer.id + (layer.loop ? " WILL REPEAT." : " WILL PLAY ONCE."));
         }
+        return;
+      }
+
+      const reverse = event.target.closest?.("[data-sound-layer-reverse]");
+      if (reverse) {
+        const layer = state.layers.find((entry) => entry.id === reverse.dataset.soundLayerReverse);
+        if (layer) setLayerReverse(scope, state, layer);
         return;
       }
 
