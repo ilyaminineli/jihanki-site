@@ -93,7 +93,10 @@
     const start = markup.indexOf('<div class="map-toolbar">');
     const end = markup.indexOf('<div class="map-legend">', start);
     if (start < 0 || end <= start) return markup;
-    return markup.slice(0, start) + markup.slice(end);
+    return (markup.slice(0, start) + markup.slice(end)).replace(
+      '<div class="map-legend">',
+      '<div class="map-legend atlas-map-legend">',
+    );
   }
 
   function placeIndexMarkup() {
