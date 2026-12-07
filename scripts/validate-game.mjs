@@ -7,13 +7,12 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const json = async (path) =>
   JSON.parse(await readFile(resolve(root, path), "utf8"));
 const errors = [];
-let world, schema, archiveSource;
+let world, schema;
 
 try {
-  [world, schema, archiveSource] = await Promise.all([
+  [world, schema] = await Promise.all([
     json("data/game/world.json"),
     json("data/game/schemas.json"),
-    readFile(resolve(root, "data/archive.js"), "utf8"),
   ]);
 } catch (error) {
   console.error("Game validation could not load its inputs:", error.message);
@@ -60,10 +59,18 @@ if (Array.isArray(definition)) errors.push(...definition);
 
 // The engine validates stable game references against the definition. This
 // separate check proves those IDs also resolve to real canonical archive rows.
-const archiveIds = [
-  ...archiveSource.matchAll(/(?:["']id["']|\bid)\s*:\s*["']([^"']+)["']/g),
-].map((match) => match[1]);
-const knownIds = new Set(archiveIds);
+const archiveContext = vm.createContext({ window: {} });
+vm.runInContext(await readFile(resolve(root, "data/archive/collections/videos.js"), "utf8"), archiveContext, { filename: "data/archive/collections/videos.js" });
+vm.runInContext(await readFile(resolve(root, "data/archive/collections/photos.js"), "utf8"), archiveContext, { filename: "data/archive/collections/photos.js" });
+vm.runInContext(await readFile(resolve(root, "data/archive/collections/utau.js"), "utf8"), archiveContext, { filename: "data/archive/collections/utau.js" });
+vm.runInContext(await readFile(resolve(root, "data/archive/collections/music.js"), "utf8"), archiveContext, { filename: "data/archive/collections/music.js" });
+vm.runInContext(await readFile(resolve(root, "data/archive/collections/sound.js"), "utf8"), archiveContext, { filename: "data/archive/collections/sound.js" });
+vm.runInContext(await readFile(resolve(root, "data/archive/collections/field-recordings.js"), "utf8"), archiveContext, { filename: "data/archive/collections/field-recordings.js" });
+vm.runInContext(await readFile(resolve(root, "data/archive/collections/notes.js"), "utf8"), archiveContext, { filename: "data/archive/collections/notes.js" });
+vm.runInContext(await readFile(resolve(root, "data/archive/collections/texts.js"), "utf8"), archiveContext, { filename: "data/archive/collections/texts.js" });
+vm.runInContext(await readFile(resolve(root, "data/archive/collections/performances.js"), "utf8"), archiveContext, { filename: "data/archive/collections/performances.js" });
+vm.runInContext(await readFile(resolve(root, "data/archive.js"), "utf8"), archiveContext, { filename: "data/archive.js" });
+const knownIds = new Set((archiveContext.window.JIHANKI_ARCHIVE || []).map(record => record.id));
 for (const id of world.archiveRecordIds || []) {
   if (!knownIds.has(id)) {
     errors.push(
