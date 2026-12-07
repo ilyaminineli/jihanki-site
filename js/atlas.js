@@ -245,7 +245,7 @@
         : "CURATED RECORD-LINK SOURCE") +
       '</small>' +
       (metadata
-        ? '<p class="atlas-connection-qualification">RELATIONSHIP TYPE AND DIRECTION NOT SPECIFIED. This association is not shown as a directed or typed connection.</p>'
+        ? '<p class="atlas-connection-qualification">RELATIONSHIP TYPE NOT SPECIFIED BY SOURCE. DIRECTION NOT SPECIFIED. This association is not shown as a directed or typed connection.</p>'
         : "") +
       '</div><div class="atlas-connection-actions"><button type="button" data-atlas-record="' +
       esc(related.id) +
