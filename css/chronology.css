@@ -706,7 +706,6 @@
   font-size: 13px;
 }
 
-
 /* Local return control for records opened from the archive timeline. */
 .temporal-record-return {
   display: flex;
@@ -729,28 +728,42 @@
   background: var(--jhk-panel-hover);
 }
 
-
 /* Atlas Chronicle inherits the shared archive palette. */
-.atlas-chronicle .temporal-archive { color: var(--jhk-text); background: transparent; }
-.atlas-chronicle .temporal-nav { border-color: var(--jhk-line-soft); }
+.atlas-chronicle .temporal-archive {
+  color: var(--jhk-text);
+  background: transparent;
+}
+.atlas-chronicle .temporal-nav {
+  border-color: var(--jhk-line-soft);
+}
 .atlas-chronicle .temporal-nav button,
 .atlas-chronicle .temporal-record,
 .atlas-chronicle .temporal-year,
-.atlas-chronicle .temporal-month { color: var(--jhk-text); }
+.atlas-chronicle .temporal-month {
+  color: var(--jhk-text);
+}
 .atlas-chronicle .temporal-record:hover,
 .atlas-chronicle .temporal-record:focus-visible,
 .atlas-chronicle .temporal-nav button:hover,
-.atlas-chronicle .temporal-nav button:focus-visible { background: var(--jhk-panel-hover); }
+.atlas-chronicle .temporal-nav button:focus-visible {
+  background: var(--jhk-panel-hover);
+}
 .atlas-chronicle .temporal-year-number,
 .atlas-chronicle .temporal-timeline-heading > strong,
 .atlas-chronicle .temporal-month-header h3,
-.atlas-chronicle .temporal-record-copy > strong { color: var(--jhk-text-strong); }
+.atlas-chronicle .temporal-record-copy > strong {
+  color: var(--jhk-text-strong);
+}
 .atlas-chronicle .temporal-record-date,
 .atlas-chronicle .temporal-year-meta,
 .atlas-chronicle .temporal-month-header small,
 .atlas-chronicle .temporal-summary,
 .atlas-chronicle .temporal-purpose,
-.atlas-chronicle .temporal-empty { color: var(--jhk-text-muted); }
+.atlas-chronicle .temporal-empty {
+  color: var(--jhk-text-muted);
+}
 .atlas-chronicle .temporal-contact-sheet,
 .atlas-chronicle .temporal-month,
-.atlas-chronicle .temporal-year-body { border-color: var(--jhk-line-soft); }
+.atlas-chronicle .temporal-year-body {
+  border-color: var(--jhk-line-soft);
+}

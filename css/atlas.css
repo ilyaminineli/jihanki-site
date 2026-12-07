@@ -822,7 +822,6 @@
   }
 }
 
-
 /* Focused archive context and source-oriented Constellation threads. */
 .atlas-focus-record {
   display: grid;
@@ -1132,13 +1131,26 @@
   }
 }
 
-
 /* Chronicle is one Atlas lens, not a second visual theme. */
-.atlas-chronicle .temporal-archive { margin-top: 18px; padding-top: 0; }
-.atlas-chronicle .temporal-lead-grid { padding-top: 18px; }
-.atlas-chronicle .temporal-now > strong { color: var(--jhk-text-strong); }
+.atlas-chronicle .temporal-archive {
+  margin-top: 18px;
+  padding-top: 0;
+}
+.atlas-chronicle .temporal-lead-grid {
+  padding-top: 18px;
+}
+.atlas-chronicle .temporal-now > strong {
+  color: var(--jhk-text-strong);
+}
 .atlas-chronicle .temporal-locality,
 .atlas-chronicle .temporal-summary,
-.atlas-chronicle .temporal-purpose { color: var(--jhk-text-soft); }
-.atlas-chronicle .temporal-contact-sheet { gap: 10px; }
-.atlas-chronicle .temporal-record { border-color: var(--jhk-line-soft); background: transparent; }
+.atlas-chronicle .temporal-purpose {
+  color: var(--jhk-text-soft);
+}
+.atlas-chronicle .temporal-contact-sheet {
+  gap: 10px;
+}
+.atlas-chronicle .temporal-record {
+  border-color: var(--jhk-line-soft);
+  background: transparent;
+}

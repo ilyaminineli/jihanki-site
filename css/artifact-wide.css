@@ -96,7 +96,6 @@
   font-size: var(--jhk-type-meta) !important;
 }
 
-
 /* SHARED ARCHIVE READING SYSTEM
    This layer is intentionally last in the stylesheet order. It aligns notes,
    photos, media records, Collection, Chronology and Memory Map reading surfaces
@@ -114,9 +113,9 @@
 #artifact #artifact-content .exploration-heading h1 {
   font-size: var(--jhk-type-section);
   line-height: 1.2;
-  letter-spacing: .07em;
+  letter-spacing: 0.07em;
 }
-#artifact #artifact-content .exploration-heading>span,
+#artifact #artifact-content .exploration-heading > span,
 #artifact #artifact-content .artifact-section-label {
   font-size: var(--jhk-type-meta);
   line-height: 1.5;
@@ -141,7 +140,7 @@
 #artifact #artifact-content .archive-document-section p,
 #artifact #artifact-content .archive-document-section li,
 #artifact #artifact-content .archive-document-section blockquote,
-#artifact #artifact-content .archive-document-paragraph--tagged>p,
+#artifact #artifact-content .archive-document-paragraph--tagged > p,
 #artifact #artifact-content .archive-document-credits li,
 #artifact #artifact-content .archive-document-testimony li,
 #artifact #artifact-content .archive-document-testimony blockquote,
@@ -274,19 +273,34 @@
   min-width: 44px;
   height: 44px;
 }
-#artifact .artifact-window.artifact-window--wide #artifact-content .media-record-control {
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .media-record-control {
   width: 44px;
   min-width: 44px;
   height: 44px;
 }
-#artifact .artifact-window.artifact-window--wide #artifact-content .media-record-control svg {
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .media-record-control
+  svg {
   width: 18px;
   height: 18px;
 }
-#artifact .artifact-window.artifact-window--wide #artifact-content .media-record-meta small {
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .media-record-meta
+  small {
   font-size: var(--jhk-type-meta);
 }
-#artifact .artifact-window.artifact-window--wide #artifact-content .media-record-description p {
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .media-record-description
+  p {
   font-size: var(--jhk-type-body);
   line-height: var(--jhk-leading-reading);
 }
@@ -295,11 +309,17 @@
   height: 18px;
 }
 #artifact #artifact-content .media-record-controls--video {
-  grid-template-columns: 44px minmax(68px,auto) minmax(42px,1fr) minmax(100px,auto) 44px;
+  grid-template-columns: 44px minmax(68px, auto) minmax(42px, 1fr) minmax(
+      100px,
+      auto
+    ) 44px;
   gap: 9px;
 }
 #artifact #artifact-content .media-record-controls--audio {
-  grid-template-columns: 44px minmax(68px,auto) minmax(42px,1fr) minmax(100px,auto);
+  grid-template-columns: 44px minmax(68px, auto) minmax(42px, 1fr) minmax(
+      100px,
+      auto
+    );
   gap: 9px;
 }
 #artifact #artifact-content .media-record-range,
@@ -328,7 +348,7 @@
 #artifact #artifact-content .artifact-relations .relation-copy em {
   font-size: var(--jhk-type-meta);
   line-height: 1.45;
-  letter-spacing: .035em;
+  letter-spacing: 0.035em;
 }
 #artifact #artifact-content .artifact-relations .relation-copy strong {
   font-size: var(--jhk-type-body);
@@ -357,7 +377,7 @@
 }
 #artifact #artifact-content .museum-more-item strong,
 #artifact #artifact-content .museum-shelf header strong,
-#artifact #artifact-content .museum-trail-preview>div strong {
+#artifact #artifact-content .museum-trail-preview > div strong {
   font-size: var(--jhk-type-body);
   line-height: 1.4;
 }
@@ -368,14 +388,14 @@
   font-size: var(--jhk-type-body);
   line-height: var(--jhk-leading-reading);
 }
-#artifact #artifact-content .museum-intro>span,
+#artifact #artifact-content .museum-intro > span,
 #artifact #artifact-content .museum-section-heading,
 #artifact #artifact-content .museum-stats span,
 #artifact #artifact-content .museum-row small,
 #artifact #artifact-content .museum-object-row small,
 #artifact #artifact-content .museum-shelf-picker,
 #artifact #artifact-content .museum-shelf-guide strong,
-#artifact #artifact-content .museum-trail-preview>div span {
+#artifact #artifact-content .museum-trail-preview > div span {
   font-size: var(--jhk-type-meta);
   line-height: 1.5;
 }
@@ -385,7 +405,7 @@
   line-height: 1.4;
 }
 #artifact #artifact-content .museum-toolbar label,
-#artifact #artifact-content .museum-create-shelf>label {
+#artifact #artifact-content .museum-create-shelf > label {
   font-size: var(--jhk-type-meta);
   line-height: 1.45;
 }
@@ -403,23 +423,23 @@
 
 /* Chronology */
 #artifact #artifact-content .temporal-nav button,
-#artifact #artifact-content .temporal-unplaced>summary {
+#artifact #artifact-content .temporal-unplaced > summary {
   min-height: 44px;
   font-size: var(--jhk-type-label);
   line-height: 1.35;
 }
 #artifact #artifact-content .temporal-section-label,
-#artifact #artifact-content .temporal-locality>span,
-#artifact #artifact-content .temporal-locality>small,
+#artifact #artifact-content .temporal-locality > span,
+#artifact #artifact-content .temporal-locality > small,
 #artifact #artifact-content .temporal-summary,
-#artifact #artifact-content .temporal-timeline-heading>small,
+#artifact #artifact-content .temporal-timeline-heading > small,
 #artifact #artifact-content .temporal-year-meta small,
 #artifact #artifact-content .temporal-month-header small,
 #artifact #artifact-content .temporal-record-date,
 #artifact #artifact-content .temporal-record-copy small,
 #artifact #artifact-content .temporal-record-placeholder small,
 #artifact #artifact-content .temporal-gap span,
-#artifact #artifact-content .temporal-unplaced>summary small {
+#artifact #artifact-content .temporal-unplaced > summary small {
   font-size: var(--jhk-type-meta);
   line-height: 1.5;
 }
@@ -428,7 +448,7 @@
   font-size: var(--jhk-type-body);
   line-height: var(--jhk-leading-reading);
 }
-#artifact #artifact-content .temporal-echo>p,
+#artifact #artifact-content .temporal-echo > p,
 #artifact #artifact-content .temporal-empty,
 #artifact #artifact-content .temporal-year-only-note {
   font-size: var(--jhk-type-label);
@@ -445,7 +465,7 @@
 /* Memory Map: make the controls, indexes and explanatory copy readable.
    Keep the map's compact pin labels at their cartographic scale. */
 #artifact #artifact-content .map-mode-switch button,
-#artifact #artifact-content .map-place-index>summary {
+#artifact #artifact-content .map-place-index > summary {
   min-height: 44px;
   font-size: var(--jhk-type-label);
   line-height: 1.35;
@@ -464,12 +484,12 @@
 #artifact #artifact-content .map-pin-reference a,
 #artifact #artifact-content .map-trail-stages,
 #artifact #artifact-content .map-trail-stops button span,
-#artifact #artifact-content .map-trail-photo-grid button>span {
+#artifact #artifact-content .map-trail-photo-grid button > span {
   font-size: var(--jhk-type-meta);
   line-height: 1.5;
 }
 #artifact #artifact-content .map-pin-reference strong,
-#artifact #artifact-content .map-trail-card>strong {
+#artifact #artifact-content .map-trail-card > strong {
   font-size: var(--jhk-type-body);
   line-height: 1.45;
 }
@@ -482,7 +502,11 @@
   font-size: var(--jhk-type-label);
   line-height: 1.4;
 }
-#artifact #artifact-content .memory-map-panel .map-view-controls button[data-map-fit] {
+#artifact
+  #artifact-content
+  .memory-map-panel
+  .map-view-controls
+  button[data-map-fit] {
   min-height: 44px;
   font-size: var(--jhk-type-meta);
 }
@@ -514,11 +538,17 @@
     font-size: var(--jhk-type-body);
   }
   #artifact #artifact-content .media-record-controls--video {
-    grid-template-columns: 44px minmax(64px,auto) minmax(28px,1fr) minmax(88px,auto) 44px;
+    grid-template-columns: 44px minmax(64px, auto) minmax(28px, 1fr) minmax(
+        88px,
+        auto
+      ) 44px;
     gap: 6px;
   }
   #artifact #artifact-content .media-record-controls--audio {
-    grid-template-columns: 44px minmax(64px,auto) minmax(28px,1fr) minmax(88px,auto);
+    grid-template-columns: 44px minmax(64px, auto) minmax(28px, 1fr) minmax(
+        88px,
+        auto
+      );
     gap: 6px;
   }
 }
@@ -532,11 +562,11 @@
 }
 @media (max-width: 400px) {
   #artifact #artifact-content .media-record-controls--video {
-    grid-template-columns: 44px minmax(58px,auto) minmax(22px,1fr) 44px 44px;
+    grid-template-columns: 44px minmax(58px, auto) minmax(22px, 1fr) 44px 44px;
     gap: 4px;
   }
   #artifact #artifact-content .media-record-controls--audio {
-    grid-template-columns: 44px minmax(58px,auto) minmax(22px,1fr) 44px;
+    grid-template-columns: 44px minmax(58px, auto) minmax(22px, 1fr) 44px;
     gap: 4px;
   }
   #artifact #artifact-content .media-record-range--volume {

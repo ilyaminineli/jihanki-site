@@ -360,11 +360,11 @@
   /* Shared responsive reading scale for archive and artifact modules.
      Keep the physical CRT interface separate from full-size reading surfaces. */
   --jhk-type-meta: clamp(0.75rem, 0.73rem + 0.08vw, 0.8125rem);
-  --jhk-type-label: clamp(0.8125rem, 0.79rem + 0.10vw, 0.875rem);
+  --jhk-type-label: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
   --jhk-type-body: clamp(0.9375rem, 0.92rem + 0.14vw, 1rem);
   --jhk-type-reading: clamp(1rem, 0.98rem + 0.18vw, 1.0625rem);
-  --jhk-type-panel: clamp(1rem, 0.96rem + 0.20vw, 1.125rem);
-  --jhk-type-section: clamp(1.25rem, 1.16rem + 0.40vw, 1.5rem);
+  --jhk-type-panel: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --jhk-type-section: clamp(1.25rem, 1.16rem + 0.4vw, 1.5rem);
   --jhk-type-display: clamp(1.75rem, 1.58rem + 0.72vw, 2.125rem);
   --jhk-leading-reading: 1.7;
   --jhk-leading-heading: 1.25;

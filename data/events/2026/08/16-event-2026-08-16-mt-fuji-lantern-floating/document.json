@@ -4,17 +4,9 @@
   "documentType": "event-memory",
   "date": "2026-08-16",
   "status": "source-derived",
-  "languages": [
-    "en"
-  ],
+  "languages": ["en"],
   "projectId": "japan-expedition",
-  "recordIds": [
-    "photo-24",
-    "photo-25",
-    "photo-26",
-    "photo-27",
-    "photo-28"
-  ],
+  "recordIds": ["photo-24", "photo-25", "photo-26", "photo-27", "photo-28"],
   "tags": [
     "Japan",
     "Lake Kawaguchi",

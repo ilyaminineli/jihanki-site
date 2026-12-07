@@ -857,7 +857,6 @@ window.JIHANKI_RELATIONSHIP_DATA.recordLinks = {
     },
   ],
 
-
   "photo-181": [
     {
       id: "photo-182",
