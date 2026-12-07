@@ -54,11 +54,11 @@ The following are clusters observed in the raw exports. Coordinates are rounded 
 
 | Date | Observed cluster / evidence | Safe statement now | What remains unconfirmed |
 |---|---|---|---|
-| 21 July | Groups near 40.082, 116.609 and 40.097, 116.592; another group near 35.545, 139.769; two points near 34.954, 136.762 with altitude about 9,481.9 m | The export shows a multi-stage travel sequence with airport-area and anomalous high-altitude points | Whether this was a Beijing stopover before Tokyo/Haneda, and whether the high-altitude points are in-flight metadata |
+| 21 July | Groups near 40.082, 116.609 and 40.097, 116.592; another group near 35.545, 139.769; two points near 34.954, 136.762 with altitude about 9,481.9 m | Owner confirms there was a China stopover before arrival in Japan; the Beijing-area cluster is consistent with the existing Beijing airport diary entry | The exact ownership of each GPS sample and whether the 9,481.9 m points are in-flight metadata remain source-level checks |
 | 24 July | 14 points around 35.702, 139.755, plus smaller Tokyo-area groups | A concentrated Tokyo visit is supported by the coordinate cluster | Exact destination, activity and which records belong to that stop |
-| 25 July | 23 points around 35.485, 138.605, with smaller adjacent groups | There is a concentrated location sequence on the same date as the existing daily-2026-07-25 material | The named locality/venue and its relationship to the day's event account and Memory Weave sources |
-| 28 July | 9 points around 35.371, 139.025 late in the EXIF sequence and separate Tokyo-area points around 35.690, 139.702 earlier | The exports show movement between distinct areas on a day already described as a road journey | Which points correspond to the user's remembered road-to-Tokyo sequence and which are genuine stops rather than travel/GPS samples |
-| 3 August | Separate groups around 35.453, 138.756; 35.454, 138.742; and 35.428, 138.611. One archive image, photo-125, is described as a cave passage visited with Koba-san | Several nearby but distinct coordinate groups exist; the cave visit is supported by the owner's recollection | Which group corresponds to the cave entrance/interior, the cave's name, and whether the other groups represent separate stops |
+| 25 July | 23 points around 35.485, 138.605, with smaller adjacent groups; daily-2026-07-25 records the Shojiko night drive and first Uno-Misaki Tunnel encounter | Owner confirms this cluster/day corresponds to the Uno-Misaki Tunnel encounter; the event is already described in daily-2026-07-25 | Exact photo-to-coordinate matching and the exact camera point inside/around the tunnel remain to be checked |
+| 28 July | 9 points around 35.371, 139.025 late in the EXIF sequence and separate Tokyo-area points around 35.690, 139.702 earlier; photo-117/photo-118 lie near 35.3704, 139.0245 | Owner describes a forest walk beginning at “Saikoneon” and ending at Gokodai summit, but the date/record association is not yet clear | Existing daily-2026-07-28 describes a Tokyo trip/return drive; photo-117/photo-118 GPS is in the Yamakita area, not the Aokigahara/Gokodai area. Do not attach the forest route to 28 July or reassign those photos until the date and GPS conflict are resolved |
+| 3 August | GPS cluster around 35.453, 138.756 matches the geocoded location of Kawaguchiko Field Center / Funatsu Tainai; photo-125 is a cave-interior image at 10:44 without GPS; later museum images begin around 11:07 | Owner says the cave was around Aokigahara and supplied Koba-san’s description of a Tainai shrine/cave; the Funatsu Tainai at Kawaguchiko Field Center is a strong candidate because its official description matches the geology, shrine entrance and womb-like passage | The exact photo-125 identification remains provisional until owner/source confirmation; other nearby 3 August clusters may represent separate stops |
 | 11 August | Several substantial groups in Kyoto, including approximately 35.039, 135.729; 34.989, 135.768; 34.998, 135.771; and 35.004, 135.763 | Kyoto is supported; the day contains multiple geographically distinct clusters | Which landmarks or events correspond to each cluster. The northern group is a Kinkaku-ji-area candidate only, pending confirmation |
 | 12 August | Osaka groups around 34.673–34.674, 135.499 and 34.687–34.688, 135.525; a separate group around 34.770, 136.127 | Shinsaibashi is already established for the relevant street sequence; the exports include another group in Osaka and another point sequence away from the main Osaka groups | Whether the 34.687/135.525 group is an Osaka Castle Park visit; what the 34.770/136.127 group represents |
 | 14 August | Repeated groups around 35.247, 139.161 and 35.249, 139.155–.157 | A coherent visit/stop is likely from repeated high-accuracy positions | The town, landmark, event and whether the cluster represents one stop or several nearby stops |
@@ -134,17 +134,69 @@ Google Maps coordinate links from the exports:
 - [photo-117](https://www.google.com/maps?q=35.3704,139.0244917)
 - [photo-118](https://www.google.com/maps?q=35.3707194,139.0250083)
 
+## 5B. Owner responses received — 7 December 2026
+
+The following answers were supplied by the project owner. They are attributed recollections/identifications, not automatically promoted to documentary metadata.
+
+| Question / date | Owner response | Review treatment |
+|---|---|---|
+| 21 July — China transit | “Yes, we've been in China stopover.” | Mark the China stopover as owner-confirmed recollection. This aligns with the existing `daily-2026-07-21` entry for Beijing Airport and departure to Haneda. Keep the original diary departure timestamp flagged for verification; the answer confirms the stopover, not every GPS timestamp. |
+| Filename time vs. DateTimeOriginal | Owner does not know the cause and suggests it may be a timezone difference. | Preserve both raw values. Record timezone difference as an owner-suggested possibility only, not a verified explanation or correction rule. |
+| 25 July — Uno-Misaki | Owner identifies the encounter as the Uno-Misaki Tunnel encounter. | This agrees with `daily-2026-07-25`, which describes the Shojiko night drive, first encounter with Uno-Misaki Tunnel and recordings made there. The dense 35.485, 138.605 cluster can now be associated with that day's tunnel encounter at event level; do not invent an exact camera point. |
+| Forest route / Gokodai | Owner recalls a walk through the forest, starting at “Saikoneon” and ending at Gokodai summit; “everything was somewhere in that forest locations.” | Record the route as owner recollection with an unassigned date/record set. The owner previously identified 13 August with “Saikoneon”, but the answer was given to the 28 July photo question. Current `daily-2026-07-28` describes Tokyo/Harajuku and a return drive, while photo-117/photo-118 carry GPS near Yamakita, Kanagawa. Do not alter 28 July or relabel those photos until the owner clarifies the date and whether those photos belong to the walk. |
+| 3 August — cave area | Owner says it was somewhere around Aokigahara and will provide more precise information later. | Keep the broad Aokigahara-area recollection, not an exact location. Koba-san’s message provides a strong Tainai-cave lead; see the candidate assessment below. |
+| Koba-san’s itinerary/context message | Owner supplied Koba-san’s description of a Tainai shrine/cave, its tree-mold formation and womb/rebirth symbolism, plus a former Aum Shinrikyo facility site that had become a park and a drive along the Aokigahara side of the forest. | Treat the message as attributed itinerary/context evidence. It is not, by itself, proof of which cave or former Aum facility the photographs show. |
+
+### Funatsu Tainai — strong candidate for photo-125, not yet confirmed
+
+The strongest current match is **Funatsu Tainai Lava Tree Molds (船津胎内樹型)**, entered through **Utsumuro Sengen Shrine / Funatsu Tainai Shrine** at the **Kawaguchiko Field Center, 6603 Funatsu, Fujikawaguchiko, Yamanashi**.
+
+Why this candidate fits:
+- Koba-san’s explanation of tree trunks being engulfed by lava, then leaving hollow forms, matches the official description of lava tree molds.
+- The official Field Center describes the shrine as containing the cave entrance, with rib-like walls, a womb-like interior and a combined passage about 70 metres long.
+- The official tourism information says the Tainai can be visited throughout the year; the Field Center's current information lists June–August as open every day.
+- The 3 August export cluster around 35.453, 138.756 matches the geocoded location of the Field Center (the source address is Funatsu 6603). The export does not yet establish that photo-125 itself was taken there; that image has no GPS and is timestamped 10:44.
+- The existing diary places museum photographs later that morning, from about 11:07 onward, which is compatible with—but does not prove—the candidate sequence.
+
+Useful references:
+- [Kawaguchiko Field Center — official facility and Tainai description](https://www.fkchannel.jp/facility-02)
+- [Yamanashi Official Travel Guide — Funatsu Lava Tree Molds](https://www.yamanashi-kankou.jp/english/explore-by-area/fujisan-fujigoko/funatsu-lava-tree-molds.html)
+- [Japan Tourism Agency — The Funatsu Tainai](https://www.mlit.go.jp/tagengo-db/en/R2-00114.html)
+- [Yamanashi Prefecture — Mt. Fuji World Heritage component list](https://www.pref.shizuoka.jp/kankosports/kanko/mtfuji/1002809/1002802/1020132.html)
+
+There are multiple Tainai sites, including Yoshida Tainai, so do not replace the current unknown with “Funatsu Tainai” until the owner confirms that this is the cave in the photograph.
+
+### Gokodai — geographical meaning of the owner’s route description
+
+The name **Gokodai (五湖台)** is used for the summit/viewpoint on **Mount Ashiwada (足和田山)**. The official Yamanashi tourism guide describes the trail running through Koyodai, Sankodai and Mt. Ashiwada/Gokodai; the Japan Tourism Agency description notes that the Koyodai viewpoint looks across the Aokigahara Jukai forest. This supports the broad forest/ridge geography in the owner’s recollection, but not yet the route date or exact “Saikoneon” starting point.
+
+References:
+- [Yamanashi Official Travel Guide — Mt. Ashiwada / Gokodai](https://www.yamanashi-kankou.jp/kankou/spot/p1_4757.html)
+- [Japan Tourism Agency — Koyodai, Sankodai and Mt. Ashiwada](https://www.mlit.go.jp/tagengo-db/R1-00143.html)
+- [Narusawa official tourism guide — Koyodai, Sankodai and Gokodai](https://narusawa-kanko.jp/koyodai.html)
+
+### Former Aum facility / park — do not conflate sites
+
+The 3 August event body already records a visit with Koba-san to the former Kamikuishiki compound and labels the photographed clearing **Satyam 1** (`photo-173`, with an earlier ridge/lookout view in `photo-127`). Koba-san’s message about a former facility site becoming a park is consistent with the broader Kamikuishiki history, but it does not independently prove that the park in the message is the exact Satyam 1 location.
+
+The Ministry of Justice / Public Security Intelligence Agency archive lists multiple Aum facilities in the Kamikuishiki compound and separately lists Seiryū Seisha in Tomizawa. The academic history describes the former Kamikuishiki commune site becoming a publicly maintained park with a cenotaph, but notes that the park later closed in 2001. Keep the specific place identity separate until the owner confirms which site Koba-san meant and which one was visited.
+
+References:
+- [Japan PSIA — Aum archive: facility locations](https://www.moj.go.jp/psia/aumarchive/location/)
+- [Academic history — Commemorating Crisis: State, Media, and Civil Responses to the Aum Affair](https://academic.oup.com/british-academy-scholarship-online/book/44964/chapter/385185926)
+- [Japan PSIA — Aum archive: incident summaries](https://www.moj.go.jp/psia/aumarchive/incident/)
+
 ## 6. Owner confirmation queue
 
 These questions are confirmations, not assumptions. Answers should be attributed to the owner and recorded as recollection unless corroborated by direct source material. Start with the first five; keep the remainder for a later batch.
 
-### First owner-question batch
+### Outstanding questions after the 7 December owner responses
 
-1. **21 July — flight/arrival sequence:** Did the trip include a Beijing stopover before arriving at Haneda/Tokyo? The exports show coordinate clusters near 40.08, 116.61 and 35.55, 139.77, followed by anomalous points at 34.9543944, 136.7615667 with altitude around 9,481.9 m. Should those high-altitude points be treated as in-flight samples, not ground visits?
-2. **Filename time vs. DateTimeOriginal:** For seven matched records (photo-47, photo-106, photo-108, photo-117, photo-118, photo-125 and photo-284), DateTimeOriginal is consistently about three hours later than the user-applied filename time. Does this correspond to a known device clock/timezone setting, an export convention, or something else? I will preserve both values regardless; this answer only clarifies their provenance.
-3. **25 July — event identity:** What place or activity is represented by the dense cluster around 35.485, 138.605? Does it belong to the existing `daily-2026-07-25` account, or was there a separate event within that day?
-4. **28 July — waterway/bridge stop:** Do `photo-117` and `photo-118` show the same stop on the drive toward Tokyo? Their GPS points (35.3704000, 139.0244917 and 35.3707194, 139.0250083) are about 50 m apart, with ±4.7 m and ±2.0 m accuracy. The coordinates are around the Yamakita area in Kanagawa; do you remember the bridge, roadside facility or reason for stopping? [Open photo-117 point](https://www.google.com/maps?q=35.3704,139.0244917) · [Open photo-118 point](https://www.google.com/maps?q=35.3707194,139.0250083)
-5. **3 August — Koba-san cave:** Do you remember the name or general area of the cave Koba-san took you to? `photo-125` is the interior passage, but its matching EXIF row has no GPS. "A cave visit with Koba-san" is enough if the exact name is forgotten.
+1. **Forest route date and photo assignment:** Is the walk from “Saikoneon” to Gokodai summit the 13 August Saikoneon outing, or was it a separate date? Should any of `photo-117` / `photo-118` be associated with that walk, despite their July 28 timestamps and GPS points around Yamakita?
+2. **Aum-related park:** Was the former facility site Koba-san described the same former Kamikuishiki / Satyam 1 clearing represented by `photo-173` and `photo-127`, or was it a different former Aum site?
+3. **Tainai cave:** Does Funatsu Tainai / Utsumuro Sengen Shrine at the Kawaguchiko Field Center look like the cave in `photo-125` or the place Koba-san took you to? It is a strong candidate, not a confirmed identification.
+
+The filename-time cause remains unknown; no additional question is needed until further device/timezone evidence appears. The owner has said that more precise cave information may follow later, so do not pressure for an exact name now. “I don't remember” remains a valid answer.
 
 ### Later questions — hold until the first batch is answered
 
