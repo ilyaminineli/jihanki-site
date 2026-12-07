@@ -1,5 +1,5 @@
-/* Wide machine-window refinements. Keep expanded media and copy in separate
-   grid tracks, and give location/map navigation the same readable scale. */
+/* Artifact-window refinements and shared archive reading typography.
+   Component styles stay modular; this final layer aligns their readable scale. */
 #artifact
   .artifact-window.artifact-window--wide
   #artifact-content
@@ -107,6 +107,22 @@
   --note-copy: var(--jhk-type-body);
   --note-lead: var(--jhk-type-reading);
   --note-section: var(--jhk-type-section);
+  font-size: var(--jhk-type-body);
+  line-height: var(--jhk-leading-reading);
+}
+#artifact .artifact-title,
+#artifact #artifact-content .exploration-heading h1 {
+  font-size: var(--jhk-type-section);
+  line-height: 1.2;
+  letter-spacing: .07em;
+}
+#artifact #artifact-content .exploration-heading>span,
+#artifact #artifact-content .artifact-section-label {
+  font-size: var(--jhk-type-meta);
+  line-height: 1.5;
+}
+#artifact #artifact-content .voicebank-subtitle,
+#artifact #artifact-content .voicebank-context {
   font-size: var(--jhk-type-body);
   line-height: var(--jhk-leading-reading);
 }
@@ -475,7 +491,7 @@
     font-size: var(--jhk-type-body);
   }
   #artifact #artifact-content .media-record-controls--video {
-    grid-template-columns: 44px minmax(64px,auto) minmax(28px,1fr) 44px 44px;
+    grid-template-columns: 44px minmax(64px,auto) minmax(28px,1fr) minmax(88px,auto) 44px;
     gap: 6px;
   }
   #artifact #artifact-content .media-record-controls--audio {
