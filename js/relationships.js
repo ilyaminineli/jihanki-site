@@ -113,7 +113,37 @@
     );
   }
   function trails() {
-    return TRAILS.map((trail) => ({ ...trail, stops: trail.stops.slice() }));
+    return TRAILS.map((trail) => ({
+      ...trail,
+      stops: Array.isArray(trail.stops) ? trail.stops.slice() : [],
+      evidence: Array.isArray(trail.evidence) ? trail.evidence.map((entry) => ({ ...entry })) : [],
+    }));
+  }
+  function eventEvidence() {
+    const entries = Array.isArray(window.JIHANKI_EVENT_DATA?.events) ? window.JIHANKI_EVENT_DATA.events : [];
+    return entries.map((event) => ({
+      ...event,
+      sourceIds: Array.isArray(event.sourceIds) ? event.sourceIds.slice() : [],
+      placeIds: Array.isArray(event.placeIds) ? event.placeIds.slice() : [],
+      dayIds: Array.isArray(event.dayIds) ? event.dayIds.slice() : [],
+      date: event.date && typeof event.date === "object" ? { ...event.date } : event.date,
+    }));
+  }
+  function placeEvidence() {
+    return PLACE_LINKS.map((edge) => ({
+      ...edge,
+      evidence: Array.isArray(edge.evidence) ? edge.evidence.map((entry) => ({ ...entry })) : [],
+    }));
+  }
+  function validateEvidenceReferences() {
+    const events = eventEvidence();
+    const recordIds = new Set(allRecords().map((record) => record.id));
+    const placeNames = new Set(window.JIHANKI_GEOGRAPHY?.places?.().map((place) => place.name) || []);
+    return {
+      unresolvedEventSources: events.flatMap((event) => event.sourceIds.filter((id) => !recordIds.has(id)).map((id) => ({ eventId: event.id, sourceId: id }))),
+      unresolvedEventPlaces: events.flatMap((event) => event.placeIds.filter((id) => !placeNames.has(id)).map((id) => ({ eventId: event.id, placeId: id }))),
+      unresolvedRouteSources: TRAILS.flatMap((trail) => (trail.evidence || []).flatMap((entry) => (entry.sourceIds || []).filter((id) => !recordIds.has(id)).map((id) => ({ trailId: trail.id, sourceId: id })))),
+    };
   }
   function validate() {
     const ids = new Set(allRecords().map((record) => record.id));
@@ -185,7 +215,10 @@
     related,
     placeEdges,
     placeLinksFor,
+    placeEvidence,
+    eventEvidence,
     trails,
+    validateEvidenceReferences,
     validate,
     forId(id) {
       const item = byId(id);
