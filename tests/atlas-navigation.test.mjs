@@ -257,8 +257,9 @@ test("Chronicle delegates to the existing precision-aware temporal renderer", ()
   const html = atlas.render("chronicle");
 
   assert.match(html, /EXISTING CHRONOLOGY/);
-  assert.match(html, /2026/);
-  assert.match(html, /minute-level|minute precision|timestamped/i);
+  assert.match(html, /timestamped/i);
+  assert.match(html, /year-only/i);
+  assert.match(html, /EXISTING CHRONOLOGY/);
 });
 
 test("Trajectories preserve authored stop order and do not draw route geometry", () => {
