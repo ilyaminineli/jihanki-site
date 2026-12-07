@@ -115,6 +115,7 @@ try {
     "data/relationships/record-links.js",
     "data/relationships/place-links.js",
     "data/relationships/trails.js",
+    "data/relationships/events.js",
   ])
     vm.runInContext(read(file), context, { filename: file });
   vm.runInContext(read("js/relationships.js"), context, {
@@ -312,10 +313,14 @@ try {
       String(hour).padStart(2, "0") +
       ":" +
       String(minute).padStart(2, "0");
-    const dateConflict = record.metadata?.sourceDateConflict;
+    const festivalEvent = context.window.JIHANKI_EVENT_DATA?.events?.find(
+      (event) => event.id === festivalEventId,
+    );
+    const dateConflict = festivalEvent?.sourceDateConflict;
     const approvedConflict =
       record.id === "photo-180" &&
-      record.metadata?.eventId === festivalEventId &&
+      festivalEvent?.sourceIds?.includes(record.id) &&
+      dateConflict?.recordId === record.id &&
       dateConflict?.sourceFilenameTimestamp === expected &&
       dateConflict?.catalogueDate === record.date &&
       dateConflict?.dateSemantics === "event-association" &&
@@ -377,6 +382,13 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
       report("Modular document, search or event index has an invalid schema.");
     }
     if (manifest.schemaVersion === 2 && Array.isArray(manifest.documents)) {
+      const documentManifestIds = new Set(manifest.documents.map((entry) => entry.id));
+      payload.documents.forEach((document) => {
+        (document.eventDocumentIds || []).forEach((id) => {
+          if (!documentManifestIds.has(id))
+            report("Journey references a missing canonical event document: " + document.id + " -> " + id);
+        });
+      });
       context.window.JIHANKI_DOCUMENTS = {
         ids: () => manifest.documents.map((entry) => entry.id),
         entries: () =>
