@@ -51,7 +51,10 @@ test("document boot fetches indexes only and leaves every body unloaded", async 
     "data/documents/search-index.json",
   ]);
   assert.equal(runtime.api.isLoaded("daily-2026-07-25"), false);
-  assert.equal(runtime.api.ids().length, 29);
+  assert.equal(
+    runtime.api.ids().length,
+    readJson("data/documents/index.json").documents.length,
+  );
 });
 
 test("opening one public document fetches only its body and caches repeat loads", async () => {
