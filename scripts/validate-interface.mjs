@@ -39,7 +39,6 @@ const analogCss = read("css/jihanki-analog.css");
 const chronologyCss = read("css/chronology.css");
 const soundCss = read("css/sound-lab.css");
 const soundscape = read("js/soundscape.js");
-const listeningRoom = read("js/listening-room.js");
 const mapCss = read("css/memory-map.css");
 const collectionCss = read("css/collection.css");
 const aokigaharaCss = read("css/aokigahara.css");
@@ -213,7 +212,7 @@ requireText(
 requireText(
   bootStatus,
   /location-opened[\s\S]*?museum-opened[\s\S]*?field-mix-started/,
-  "The CRT status controller must reflect map/location, collection and listening activity.",
+  "The CRT status controller must reflect map/location, collection and acoustic-instrument activity.",
 );
 requireText(
   bootStatus,
@@ -646,109 +645,118 @@ if (/filter:\s*grayscale/.test(artifactMedia))
 
 requireText(
   soundCss,
-  /@media\s*\(max-width:\s*560px\)[\s\S]*?\.field-mix-actions/,
-  "Field mixer controls must retain their narrow-screen layout.",
+  /@media\s*\(max-width:\s*650px\)[\s\S]*?\.sound-field-layout\s*\{\s*grid-template-columns:\s*minmax\(0,1fr\)/,
+  "Acoustic Field must collapse to one column on narrow screens.",
 );
 requireText(
   soundCss,
-  /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.field-source-switch/,
-  "Field source transitions must respect reduced motion.",
+  /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.sound-field-node/,
+  "Acoustic Field navigation must respect reduced motion.",
 );
 requireText(
   soundscape,
   /item\.category === "sound"/,
-  "Sound Lab must use field-recording and sound-fragment sources only.",
+  "Acoustic Field must browse canonical sound archive records.",
 );
 requireText(
   soundscape,
-  /id: "air"[^}]*enabled: true/,
-  "The field mixer must begin with a usable outdoor source.",
+  /const MAX_LAYERS = 3/,
+  "The experimental instrument must be limited to three simultaneous sources.",
 );
 requireText(
   soundscape,
-  /id: "machine"[^}]*enabled: true/,
-  "The field mixer must begin with a usable machine source.",
+  /function graphMarkup\(records, selectedId\)/,
+  "Field navigation must represent archive-record relationships.",
 );
 requireText(
   soundscape,
-  /id: "voices"[^}]*enabled: false/,
-  "The voice source must remain optional at first launch.",
+  /data-sound-view="field"[\s\S]*?data-sound-view="instrument"[\s\S]*?data-sound-view="trace"/,
+  "Sound Lab must expose the Field, Instrument and Trace views in one module.",
 );
 requireText(
   soundscape,
-  /function shuffle\(/,
-  "The field mixer must select recordings automatically.",
+  /data-sound-record=/,
+  "Individual field recordings must be directly selectable.",
 );
 requireText(
   soundscape,
-  /audio\.addEventListener\("ended"/,
-  "Field sources must advance through their shuffled recordings.",
+  /data-sound-trace-form/,
+  "The Trace view must preserve an arrangement.",
 );
 requireText(
   soundscape,
-  /data-field-channel/,
-  "Field mix controls must represent abstract source families.",
+  /jihanki\.acoustic-field\.traces\.v1/,
+  "Acoustic traces must persist locally in the current browser.",
 );
 requireText(
   soundscape,
-  /style="--field-progress:28%"/,
-  "Field Mix sliders must initialize their CRT progress state.",
+  /window\.JIHANKI_RELATIONSHIPS\?\.links/,
+  "Field relations must use the canonical relationship service.",
 );
 requireText(
   soundscape,
-  /style\.setProperty\("--field-progress"/,
-  "Field Mix slider progress must track the selected source level.",
+  /window\.JIHANKI_GEOGRAPHY\?\.locations/,
+  "Location filters must use the canonical geography index.",
 );
 requireText(
-  soundCss,
-  /\.field-source-level input\[type="range"\]\s*\{[^}]*appearance:\s*none/s,
-  "Field Mix sliders must use custom CRT range styling.",
+  soundscape,
+  /!String\(item\.group \|\| ""\)\.startsWith\("JIHANKI \\/"\)/,
+  "System-only vending-machine cues must remain outside the field-recording catalogue.",
+);
+if (/Math\.random|function shuffle|data-field-channel|MAKE A MIX|eventCollectionMarkup|listening-room/i.test(soundscape)) {
+  issues.push("The retired channel shuffle, festival sub-panel or separate Listening Room must not return.");
+}
+requireText(
+  audio,
+  /function createSoundLabLayer\(media\)/,
+  "Instrument audio processing must be owned by the shared JIHANKI audio controller.",
 );
 requireText(
-  soundCss,
-  /\.field-source-level input\[type="range"]::-webkit-slider-runnable-track\s*\{[^}]*height:\s*2px[^}]*border-radius:\s*0/s,
-  "Field Mix progress tracks must be thin and square-edged.",
+  audio,
+  /function releaseSoundLabLayer\(media\)/,
+  "Instrument layers must release shared audio resources when disposed.",
 );
 requireText(
-  soundCss,
-  /\.field-source-level input\[type="range"]::-moz-range-thumb\s*\{[^}]*border-radius:\s*0/s,
-  "Field Mix Firefox handles must remain square.",
+  machine,
+  /if \(category === "sound"\) openSoundscape\(\)/,
+  "The physical SOUND selector must open the integrated Acoustic Field module.",
 );
-if (/data-install-add|data-install-remove|data-install-select/.test(soundscape))
+requireText(
+  machine,
+  /window\.JIHANKI_SOUNDSCAPE\.bind\(artifactContent\)/,
+  "The new Sound Lab must bind inside the existing artifact panel.",
+);
+if (/JIHANKI_LISTENING_ROOM|data-install-action|data-install-volume/.test(machine + index)) {
+  issues.push("The replaced Sound Lab and Listening Room entry points must be removed.");
+}
+if (/box-shadow\s*:|gradient\s*\(/.test(mapCss))
   issues.push(
-    "The field mixer must not expose individual sample selection as track rows.",
+    "Memory Map should use the geographic source artwork, not glow or gradient decoration.",
   );
-if (/sound-suite-tabs|data-sound-suite-mode|Live mix/.test(soundscape))
-  issues.push("The old tabbed Sound Suite must not return.");
-requireText(
-  listeningRoom,
-  /item\.category === "music"/,
-  "Archive Listening must contain musical works rather than field samples.",
-);
-requireText(
-  listeningRoom,
-  /AOKIGAHARA \/ PENTALOGY/,
-  "Archive Listening must preserve the pentalogy as one album.",
-);
-requireText(
-  listeningRoom,
-  /data-listening-play-work/,
-  "Archive Listening must provide work-level playback.",
-);
-requireText(
-  listeningRoom,
-  /JIHANKI_MEDIA_RECORD\?\.controlsMarkup\?\.\("audio"\)/,
-  "Archive Listening must use the shared CRT audio controls.",
-);
-requireText(
-  listeningRoom,
-  /JIHANKI_MEDIA_RECORD\?\.bind\(scope\)/,
-  "Archive Listening must bind the shared media control engine.",
-);
-if (/<audio[^>]*\\bcontrols\\b/.test(listeningRoom))
+if (
+  /drop-shadow\(|text-shadow:\s*[^;]+;|filter:\s*url\(#map-japan-glow\)/.test(
+    mapCss,
+  )
+) {
   issues.push(
-    "Archive Listening must not expose browser-native audio controls.",
+    "Memory Map should not add phosphor glow or artificial text halos.",
   );
+}
+if (
+  /min-height:\s*32px/.test(mapCss) &&
+  /\.memory-map-panel \.map-view-controls button/.test(mapCss)
+) {
+  const mobileMapControls = mapCss.slice(
+    mapCss.lastIndexOf("@media(max-width:560px)"),
+  );
+  if (
+    /\.memory-map-panel \.map-view-controls button\s*\{[^}]*min-height:\s*32px/.test(
+      mobileMapControls,
+    )
+  ) {
+    issues.push("Mobile map zoom controls must not fall back to 32px targets.");
+  }
+}
 
 const artifactVideo = blockFor(
   archiveCss,
@@ -1224,13 +1232,8 @@ requireText(
 );
 requireText(
   soundCss,
-  /\.listening-room h2\s*\{[^}]*var\(--jhk-font-label\)/s,
-  "Archive Listening heading must use the VT323 label typeface.",
-);
-requireText(
-  soundCss,
   /\.sound-lab-explainer\s*\{[^}]*var\(--jhk-font-body\)/s,
-  "Field Mix explanatory text must use the shared body typeface.",
+  "Acoustic Field introduction must use the shared body typeface.",
 );
 if (/html,\s*body\s*\{[^}]*font-family\s*:/s.test(shellCss)) {
   issues.push(
@@ -1376,11 +1379,6 @@ if (
 ) {
   issues.push("Memory Network is an English UI label and must use VT323.");
 }
-requireText(
-  soundCss,
-  /\.field-mix-head\s*\{[^}]*var\(--jhk-font-label\)/s,
-  "Field mixer labels must use VT323 in the modular Sound Lab stylesheet.",
-);
 for (const [selector, label] of [
   [".artifact-section-label", "Artifact section labels"],
 ]) {
@@ -1485,12 +1483,6 @@ requireText(
   "Collection stamps must use VT323.",
 );
 requireText(
-  soundCss,
-  /\.listening-room-intro\s*\{[^}]*var\(--jhk-font-body\)/s,
-  "Listening Room intro must use the shared digital reading font.",
-);
-
-requireText(
   soundscape,
   /data-festival-play/,
   "Nagahama festival recordings must have individual playback controls.",
@@ -1563,12 +1555,6 @@ requireText(
   "Machine audio must reference the additional item-removal recording.",
 );
 requireText(
-  soundCss,
-  /\.festival-audio-track\s*\{/s,
-  "Event recordings must have a dedicated listening layout.",
-);
-
-requireText(
   mapCss,
   /\.map-trail-card p\s*\{[^}]*var\(--jhk-font-body\)/s,
   "Map trail descriptions must use the shared digital reading font.",
@@ -1615,5 +1601,5 @@ if (issues.length) {
 }
 console.log("JIHANKI interface validation passed.");
 console.log(
-  "Checked static/dynamic CRT text, glyph-aware VT323/Japanese font roles, stylesheet ownership/order, offline cache, 904×1656 shell geometry, Atlas, Sound Lab, chronology and Collection.",
+  "Checked static/dynamic CRT text, glyph-aware VT323/Japanese font roles, stylesheet ownership/order, offline cache, 904×1656 shell geometry, Atlas, Acoustic Field, chronology and Collection.",
 );

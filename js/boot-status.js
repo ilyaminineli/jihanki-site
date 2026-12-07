@@ -85,10 +85,25 @@
       "RECORDS / BY DATE",
     ],
     soundlab: [
-      "SOUND LAB / FIELD SOURCES READY",
-      "FIELD RECORDINGS / AVAILABLE",
-      "ARCHIVE LISTENING / READY",
-      "SOUND SOURCES / INDEXED",
+      "SOUND LAB / ACOUSTIC FIELD READY",
+      "FIELD RECORDINGS / INDEXED",
+      "SOURCE RELATIONS / AVAILABLE",
+      "SOUND SOURCES / READY TO EXPLORE",
+    ],
+    soundField: [
+      "ACOUSTIC FIELD / SOURCE SELECTED",
+      "ARCHIVE RECORD / IN FOCUS",
+      "FIELD RELATION / OPEN",
+    ],
+    soundInstrument: [
+      "INSTRUMENT / SOURCES WEAVING",
+      "ACOUSTIC LAYERS / PLAYING",
+      "FIELD SOURCES / IN CONCERT",
+    ],
+    soundTrace: [
+      "ACOUSTIC TRACE / PRESERVED",
+      "SOURCE ARRANGEMENT / SAVED",
+      "TRACE / KEPT IN THIS BROWSER",
     ],
     media: [
       "NOW PLAYING / {value}",
@@ -105,17 +120,6 @@
       "PLAYBACK COMPLETE",
       "END OF RECORDING / CHOOSE ANOTHER TRACK",
       "VIDEO / ENDED",
-    ],
-    fieldmix: [
-      "FIELD MIX / CHANNELS READY",
-      "FIELD MIX / PLAYING",
-      "FIELD MIX / RUNNING",
-      "FIELD RECORDINGS / PLAYING",
-    ],
-    fieldmixStopped: [
-      "FIELD MIX / STOPPED",
-      "FIELD SOURCES / STOPPED",
-      "SOUND LAB / IDLE",
     ],
     archaeology: [
       "CONNECTION MAP / OPEN",
@@ -383,11 +387,14 @@
       case "ambient-unmuted":
         signal("soundEnabled");
         break;
-      case "field-mix-started":
-        signal("fieldmix");
+      case "sound-source-selected":
+        signal("soundField", detail);
         break;
-      case "field-mix-stopped":
-        signal("fieldmixStopped");
+      case "sound-weave-started":
+        signal("soundInstrument", detail);
+        break;
+      case "sound-trace-saved":
+        signal("soundTrace", detail);
         break;
       case "game-dialog-opened":
         signal("gameDialog", detail);
@@ -412,14 +419,10 @@
   }
 
   function mediaTitle(media) {
-    const listening = media.closest?.(".listening-room");
-    if (listening)
-      return (
-        listening.querySelector?.("[data-listening-title]")?.textContent ||
-        "ARCHIVE LISTENING"
-      );
-    if (media.closest?.(".festival-audio")) return "FESTIVAL RECORDING";
-    if (media.closest?.(".sound-installation")) return "FIELD MIX";
+    if (media.closest?.(".sound-installation")) {
+      const detail = document.querySelector(".sound-detail-title")?.textContent;
+      return detail || "ACOUSTIC SOURCE";
+    }
     return (
       document.querySelector(".artifact-title")?.textContent || "ARCHIVE MEDIA"
     );
@@ -434,15 +437,12 @@
         !["AUDIO", "VIDEO"].includes(String(media.tagName || "").toUpperCase())
       )
         return;
-      const context =
-        media.closest?.(".listening-room") || media.closest?.(".festival-audio")
-          ? "listening"
-          : media.closest?.(".sound-installation")
-            ? "fieldmix"
-            : "media";
-      signal(context === "listening" ? "media" : context, {
-        title: mediaTitle(media),
-      });
+      const context = media.closest?.(".sound-installation")
+        ? media.matches?.("[data-sound-preview]")
+          ? "soundField"
+          : "soundInstrument"
+        : "media";
+      signal(context, { title: mediaTitle(media) });
     },
     true,
   );
