@@ -431,7 +431,7 @@ test("M11–M12 relationship projections deep-copy nested provenance arrays", ()
   assert.deepEqual(Array.from(edgeSource.evidence[0].documentIds), ["daily-2026-08-15"]);
 });
 
-test("Kashima is a transit interchange, not a visited Kashima Jingū location", () => {
+test("Kashima is a transit interchange, not a visited Kashima Jingū location", async () => {
   const context = vm.createContext({ window: {} });
   for (const file of [
     "data/archive/collections/videos.js",
