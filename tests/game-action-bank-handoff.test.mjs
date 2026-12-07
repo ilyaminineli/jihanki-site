@@ -71,15 +71,13 @@ test("the eight round controls retain their measured cabinet positions and fixed
     assert.equal(px(measured, "height"), 60.24, id + " height");
     assert.ok(actionMap.includes('id: "' + verbs[index][0] + '"'));
     assert.ok(actionMap.includes('label: "' + verbs[index][1] + '"'));
-    assert.ok(
-      design.includes(
-        "| " +
-          String(index + 1).padStart(2, "0") +
-          " | **" +
-          verbs[index][1] +
-          "** |",
-      ),
-    );
+    const designRow = design
+      .split("\n")
+      .find((line) => line.startsWith("| " + String(index + 1).padStart(2, "0")));
+    assert.ok(designRow, "design document must include action row " + (index + 1));
+    const designCells = designRow.split("|").map((cell) => cell.trim());
+    assert.equal(designCells[1], String(index + 1).padStart(2, "0"));
+    assert.equal(designCells[2], "**" + verbs[index][1] + "**");
   }
 });
 
