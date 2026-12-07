@@ -666,19 +666,21 @@
   }
 
   function openAtlas(view = "territory", state) {
-    const allowed = window.JIHANKI_ATLAS?.views?.().map((entry) => entry.id) || [];
+    const allowed =
+      window.JIHANKI_ATLAS?.views?.().map((entry) => entry.id) || [];
     const selectedView = allowed.includes(view) ? view : "territory";
     const insideAtlas =
       currentView === "atlas" && artifact.classList.contains("open");
-    const requestedState =
-      state && typeof state === "object" ? state : {};
+    const requestedState = state && typeof state === "object" ? state : {};
     const inheritedState = insideAtlas ? atlasState : {};
     const mergedState = { ...inheritedState, ...requestedState };
-    atlasState =
-      window.JIHANKI_ATLAS?.normalizeState?.(selectedView, mergedState) || {
-        ...mergedState,
-        view: selectedView,
-      };
+    atlasState = window.JIHANKI_ATLAS?.normalizeState?.(
+      selectedView,
+      mergedState,
+    ) || {
+      ...mergedState,
+      view: selectedView,
+    };
     openSystemPanel(
       "ATLAS OF TRACES",
       window.JIHANKI_ATLAS.render(selectedView, atlasState),
@@ -709,8 +711,12 @@
   function atlasReturnMarkup() {
     return atlasReturnContext
       ? '<div class="atlas-record-return"><button type="button" data-return-atlas>← BACK TO ATLAS / ' +
-        esc(String(atlasReturnContext.previousAtlasState.view || "territory").toUpperCase()) +
-        "</button></div>"
+          esc(
+            String(
+              atlasReturnContext.previousAtlasState.view || "territory",
+            ).toUpperCase(),
+          ) +
+          "</button></div>"
       : "";
   }
 
@@ -721,10 +727,7 @@
     openAtlas(saved.previousAtlasState.view, saved.previousAtlasState);
     if (artifactWindow) artifactWindow.scrollTop = saved.windowScrollTop;
     artifactContent.scrollTop = saved.contentScrollTop;
-    if (
-      saved.previousAtlasState.view === "territory" &&
-      saved.mapSnapshot
-    )
+    if (saved.previousAtlasState.view === "territory" && saved.mapSnapshot)
       window.JIHANKI_MAP?.restore?.(artifactContent, saved.mapSnapshot);
     window.JIHANKI_BOOT_STATUS?.signal("atlas", {
       view: saved.previousAtlasState.view,

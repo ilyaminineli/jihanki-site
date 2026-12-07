@@ -17,8 +17,16 @@ test("Sound Lab is replaced by the Acoustic Field with FIELD, INSTRUMENT and TRA
   for (const label of ["FIELD", "INSTRUMENT", "TRACE", "ACOUSTIC FIELD"]) {
     assert.match(markup, new RegExp(label), "the replacement exposes " + label);
   }
-  for (const obsolete of ["MAKE A MIX", "FIELD SOURCES", "data-field-channel", "ARCHIVE LISTENING"]) {
-    assert.ok(!markup.includes(obsolete), "the previous Sound Lab approach must be absent: " + obsolete);
+  for (const obsolete of [
+    "MAKE A MIX",
+    "FIELD SOURCES",
+    "data-field-channel",
+    "ARCHIVE LISTENING",
+  ]) {
+    assert.ok(
+      !markup.includes(obsolete),
+      "the previous Sound Lab approach must be absent: " + obsolete,
+    );
   }
 });
 
@@ -39,29 +47,60 @@ test("Acoustic Field navigation is built from canonical archive places and recor
   assert.ok(placeNames.includes("Aokigahara"));
   assert.ok(placeNames.includes("Nagahama"));
   assert.ok(placeNames.includes("LOCATION UNRESOLVED"));
-  assert.ok(!placeNames.some((name) => /^N\\s*35\\./.test(name)), "no synthetic coordinates are exposed as places");
+  assert.ok(
+    !placeNames.some((name) => /^N\\s*35\\./.test(name)),
+    "no synthetic coordinates are exposed as places",
+  );
 });
 
 test("Sound Lab runtime no longer mounts the old Listening Room module", async () => {
-  const index = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  const machine = await readFile(new URL("../js/machine.js", import.meta.url), "utf8");
-  const styles = await readFile(new URL("../css/sound-lab.css", import.meta.url), "utf8");
+  const index = await readFile(
+    new URL("../index.html", import.meta.url),
+    "utf8",
+  );
+  const machine = await readFile(
+    new URL("../js/machine.js", import.meta.url),
+    "utf8",
+  );
+  const styles = await readFile(
+    new URL("../css/sound-lab.css", import.meta.url),
+    "utf8",
+  );
 
-  assert.ok(!index.includes('src="js/listening-room.js"'), "the retired player is not loaded in the visitor runtime");
-  assert.ok(!machine.includes("JIHANKI_LISTENING_ROOM"), "the machine host does not mount or dispose the retired player");
-  assert.match(styles, /--jhk-font-label/, "the replacement inherits the modular JIHANKI typography tokens");
-  assert.match(styles, /--jhk-screen/, "the replacement inherits the modular JIHANKI CRT surface tokens");
+  assert.ok(
+    !index.includes('src="js/listening-room.js"'),
+    "the retired player is not loaded in the visitor runtime",
+  );
+  assert.ok(
+    !machine.includes("JIHANKI_LISTENING_ROOM"),
+    "the machine host does not mount or dispose the retired player",
+  );
+  assert.match(
+    styles,
+    /--jhk-font-label/,
+    "the replacement inherits the modular JIHANKI typography tokens",
+  );
+  assert.match(
+    styles,
+    /--jhk-screen/,
+    "the replacement inherits the modular JIHANKI CRT surface tokens",
+  );
 });
 
 test("shared audio controller exposes one Sound Lab layer processing path", async () => {
-  const source = await readFile(new URL("../js/audio.js", import.meta.url), "utf8");
+  const source = await readFile(
+    new URL("../js/audio.js", import.meta.url),
+    "utf8",
+  );
   assert.match(source, /createSoundLabLayer/);
   assert.match(source, /bindMedia/);
 });
 
-
 test("the Instrument exposes reverse as a per-layer operation and preserves it in traces", async () => {
-  const source = await readFile(new URL("../js/soundscape.js", import.meta.url), "utf8");
+  const source = await readFile(
+    new URL("../js/soundscape.js", import.meta.url),
+    "utf8",
+  );
   assert.match(source, /data-sound-layer-reverse/);
   assert.match(source, /reversed:\s*layer\.reversed/);
 });
@@ -72,7 +111,9 @@ test("the shared audio layer builds and caches a reversed source without changin
 
   class Parameter {
     value = 0;
-    setTargetAtTime(value) { this.value = value; }
+    setTargetAtTime(value) {
+      this.value = value;
+    }
   }
   class AudioNode {
     gain = new Parameter();
@@ -93,25 +134,42 @@ test("the shared audio layer builds and caches a reversed source without changin
       this.playbackRate = 1;
       this.listeners = new Map();
     }
-    canPlayType() { return "probably"; }
+    canPlayType() {
+      return "probably";
+    }
     addEventListener(name, callback) {
       const entries = this.listeners.get(name) || [];
       entries.push(callback);
       this.listeners.set(name, entries);
     }
-    play() { this.paused = false; return Promise.resolve(); }
-    pause() { this.paused = true; }
+    play() {
+      this.paused = false;
+      return Promise.resolve();
+    }
+    pause() {
+      this.paused = true;
+    }
     load() {}
-    removeAttribute(name) { if (name === "src") this.src = ""; }
+    removeAttribute(name) {
+      if (name === "src") this.src = "";
+    }
   }
   class FakeAudioContext {
     currentTime = 0;
     state = "running";
     destination = new AudioNode();
-    createGain() { return new AudioNode(); }
-    createDelay() { return new AudioNode(); }
-    createStereoPanner() { return new AudioNode(); }
-    createMediaElementSource() { return new AudioNode(); }
+    createGain() {
+      return new AudioNode();
+    }
+    createDelay() {
+      return new AudioNode();
+    }
+    createStereoPanner() {
+      return new AudioNode();
+    }
+    createMediaElementSource() {
+      return new AudioNode();
+    }
     async decodeAudioData() {
       const channel = Float32Array.from([0.25, -0.5, 0.75]);
       return {
@@ -119,7 +177,9 @@ test("the shared audio layer builds and caches a reversed source without changin
         length: channel.length,
         sampleRate: 48000,
         duration: channel.length / 48000,
-        getChannelData() { return channel; },
+        getChannelData() {
+          return channel;
+        },
       };
     }
   }
@@ -128,7 +188,9 @@ test("the shared audio layer builds and caches a reversed source without changin
   const harness = createBrowserHarness({
     window: {
       AudioContext: FakeAudioContext,
-      setInterval() { return 1; },
+      setInterval() {
+        return 1;
+      },
       fetch: async () => {
         fetchCount += 1;
         return { ok: true, arrayBuffer: async () => new ArrayBuffer(8) };
@@ -155,19 +217,31 @@ test("the shared audio layer builds and caches a reversed source without changin
 
   const reversed = await layer.getReversedSource();
   assert.equal(reversed, "blob:reversed-source");
-  assert.equal(media.src, original, "preparing reverse must not mutate the live media element");
+  assert.equal(
+    media.src,
+    original,
+    "preparing reverse must not mutate the live media element",
+  );
   assert.equal(fetchCount, 1);
   const wav = new DataView(await capturedBlob.arrayBuffer());
-  assert.equal(String.fromCharCode(...new Uint8Array(await capturedBlob.arrayBuffer()).slice(0, 4)), "RIFF");
+  assert.equal(
+    String.fromCharCode(
+      ...new Uint8Array(await capturedBlob.arrayBuffer()).slice(0, 4),
+    ),
+    "RIFF",
+  );
   assert.equal(wav.getInt16(44, true), Math.round(0.75 * 32767));
   assert.equal(wav.getInt16(46, true), Math.round(-0.5 * 32768));
   assert.equal(wav.getInt16(48, true), Math.round(0.25 * 32767));
 
-  assert.equal(await layer.getReversedSource(), reversed, "reversed sources are cached");
+  assert.equal(
+    await layer.getReversedSource(),
+    reversed,
+    "reversed sources are cached",
+  );
   assert.equal(fetchCount, 1);
   layer.destroy();
 });
-
 
 test("Acoustic Field controls expose accessible selected states and named relationship nodes", async () => {
   const harness = createBrowserHarness();
@@ -178,12 +252,21 @@ test("Acoustic Field controls expose accessible selected states and named relati
   const markup = harness.window.JIHANKI_SOUNDSCAPE.render();
 
   assert.match(markup, /aria-label="Open recording:/);
-  assert.match(markup, /data-sound-record="[^"]+" aria-pressed="(?:true|false)"/);
-  assert.match(markup, /data-sound-place="[^"]+" aria-pressed="(?:true|false)"/);
+  assert.match(
+    markup,
+    /data-sound-record="[^"]+" aria-pressed="(?:true|false)"/,
+  );
+  assert.match(
+    markup,
+    /data-sound-place="[^"]+" aria-pressed="(?:true|false)"/,
+  );
 });
 
 test("Sound Lab mobile stylesheet provides 44px targets and removes nested record scrolling", async () => {
-  const css = await readFile(new URL("../css/sound-lab.css", import.meta.url), "utf8");
+  const css = await readFile(
+    new URL("../css/sound-lab.css", import.meta.url),
+    "utf8",
+  );
   const mobile = css.slice(css.lastIndexOf("@media(max-width:650px)"));
 
   for (const selector of [
@@ -198,9 +281,21 @@ test("Sound Lab mobile stylesheet provides 44px targets and removes nested recor
     ".sound-trace-form input",
     ".sound-saved-trace button",
   ]) {
-    assert.ok(mobile.includes(selector), "mobile comfort rule is present for " + selector);
+    assert.ok(
+      mobile.includes(selector),
+      "mobile comfort rule is present for " + selector,
+    );
   }
-  assert.match(mobile, /\.sound-record-strip\s*\{[^}]*max-height:\s*none[^}]*overflow:\s*visible/s);
-  assert.match(mobile, /\.sound-layer-controls>button\s*\{[^}]*min-height:\s*44px/s);
-  assert.match(mobile, /\.sound-field-node\s*\{[^}]*width:\s*44px[^}]*height:\s*44px/s);
+  assert.match(
+    mobile,
+    /\.sound-record-strip\s*\{[^}]*max-height:\s*none[^}]*overflow:\s*visible/s,
+  );
+  assert.match(
+    mobile,
+    /\.sound-layer-controls>button\s*\{[^}]*min-height:\s*44px/s,
+  );
+  assert.match(
+    mobile,
+    /\.sound-field-node\s*\{[^}]*width:\s*44px[^}]*height:\s*44px/s,
+  );
 });

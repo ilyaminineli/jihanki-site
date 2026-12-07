@@ -1933,9 +1933,16 @@ function exitGameModeFromHost(source) {
   // Relinquish presentation ownership before the machine synchronously renders HOME.
   // This prevents stale game return controls from being reinserted into the new screen.
   const previousPresentation = {
-    gameMode, gameViewDisplayed, currentArchiveSlotCategory, currentRecordId,
-    currentPanel, panelHistory, focusedHotspotId, notebookReturnMarkup,
-    notebookReturnPanel, activeGameScrollKey,
+    gameMode,
+    gameViewDisplayed,
+    currentArchiveSlotCategory,
+    currentRecordId,
+    currentPanel,
+    panelHistory,
+    focusedHotspotId,
+    notebookReturnMarkup,
+    notebookReturnPanel,
+    activeGameScrollKey,
   };
   gameMode = false;
   gameViewDisplayed = false;
@@ -1951,7 +1958,8 @@ function exitGameModeFromHost(source) {
   if (!result?.accepted) {
     gameMode = previousPresentation.gameMode;
     gameViewDisplayed = previousPresentation.gameViewDisplayed;
-    currentArchiveSlotCategory = previousPresentation.currentArchiveSlotCategory;
+    currentArchiveSlotCategory =
+      previousPresentation.currentArchiveSlotCategory;
     currentRecordId = previousPresentation.currentRecordId;
     currentPanel = previousPresentation.currentPanel;
     panelHistory = previousPresentation.panelHistory;

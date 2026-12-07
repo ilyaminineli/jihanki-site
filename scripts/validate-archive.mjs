@@ -392,15 +392,24 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
       for (const [field, label] of [
         ["unresolvedEventRecords", "Canonical event archive record is missing"],
         ["unresolvedEventSources", "Event source archive record is missing"],
-        ["unresolvedEventExclusions", "Excluded event archive record is missing"],
+        [
+          "unresolvedEventExclusions",
+          "Excluded event archive record is missing",
+        ],
         ["unresolvedEventPlaces", "Event place reference is unresolved"],
         ["unresolvedEventDocuments", "Event source document is unresolved"],
         ["unresolvedEventDailyChapters", "Event daily chapter is unresolved"],
         ["unresolvedRouteSources", "Route source archive record is missing"],
         ["unresolvedRouteDocuments", "Route source document is unresolved"],
         ["unresolvedRoutePlaces", "Route place reference is unresolved"],
-        ["unresolvedPlaceEvidenceDocuments", "Place evidence document is unresolved"],
-        ["unresolvedPlaceEvidenceRecords", "Place evidence archive record is missing"],
+        [
+          "unresolvedPlaceEvidenceDocuments",
+          "Place evidence document is unresolved",
+        ],
+        [
+          "unresolvedPlaceEvidenceRecords",
+          "Place evidence archive record is missing",
+        ],
       ]) {
         (evidenceAudit?.[field] || []).forEach((reference) =>
           report(label + ": " + JSON.stringify(reference)),
@@ -1932,7 +1941,9 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
         );
         const acousticField = read("js/soundscape.js");
         if (!eventSources.length) {
-          report("Nagahama event source records must remain in the canonical sound archive.");
+          report(
+            "Nagahama event source records must remain in the canonical sound archive.",
+          );
         }
         if (
           !acousticField.includes('item?.type === "audio"') ||

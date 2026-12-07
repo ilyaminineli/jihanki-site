@@ -747,7 +747,10 @@ test("compact CRT panels route long-form content through the existing machine-ow
   );
 });
 test("the existing home CRT and canonical PHOTO record route remain unchanged without a duplicate timeline control", async () => {
-  const machine = await readFile(new URL("../js/machine.js", import.meta.url), "utf8");
+  const machine = await readFile(
+    new URL("../js/machine.js", import.meta.url),
+    "utf8",
+  );
   const homeStart = machine.indexOf("function showHome()");
   const homeEnd = machine.indexOf("function showMessage", homeStart);
   const home = machine.slice(homeStart, homeEnd);

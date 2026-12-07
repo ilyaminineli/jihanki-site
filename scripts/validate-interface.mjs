@@ -757,8 +757,14 @@ requireText(
   /!String\(item\.group \|\| ""\)\.startsWith\("JIHANKI \/"\)/,
   "System-only vending-machine cues must remain outside the field-recording catalogue.",
 );
-if (/Math\.random|function shuffle|data-field-channel|MAKE A MIX|eventCollectionMarkup|listening-room/i.test(soundscape)) {
-  issues.push("The retired channel shuffle, festival sub-panel or separate Listening Room must not return.");
+if (
+  /Math\.random|function shuffle|data-field-channel|MAKE A MIX|eventCollectionMarkup|listening-room/i.test(
+    soundscape,
+  )
+) {
+  issues.push(
+    "The retired channel shuffle, festival sub-panel or separate Listening Room must not return.",
+  );
 }
 requireText(
   audio,
@@ -780,8 +786,14 @@ requireText(
   /window\.JIHANKI_SOUNDSCAPE\.bind\(artifactContent\)/,
   "The new Sound Lab must bind inside the existing artifact panel.",
 );
-if (/JIHANKI_LISTENING_ROOM|data-install-action|data-install-volume/.test(machine + index)) {
-  issues.push("The replaced Sound Lab and Listening Room entry points must be removed.");
+if (
+  /JIHANKI_LISTENING_ROOM|data-install-action|data-install-volume/.test(
+    machine + index,
+  )
+) {
+  issues.push(
+    "The replaced Sound Lab and Listening Room entry points must be removed.",
+  );
 }
 if (/box-shadow\s*:|gradient\s*\(/.test(mapCss))
   issues.push(
@@ -1402,7 +1414,9 @@ requireText(
 );
 
 if (/font-size:\s*(?:8|9|10|11)px\b/.test(soundTypeScale)) {
-  issues.push("Sound Lab must not reintroduce sub-12px text for labels or metadata.");
+  issues.push(
+    "Sound Lab must not reintroduce sub-12px text for labels or metadata.",
+  );
 }
 if (/html,\s*body\s*\{[^}]*font-family\s*:/s.test(shellCss)) {
   issues.push(

@@ -160,19 +160,29 @@ function loadArchiveContext() {
         return record?.locations || [];
       },
       entries(place) {
-        return records.filter((record) => (record.locations || []).includes(place));
+        return records.filter((record) =>
+          (record.locations || []).includes(place),
+        );
       },
       description(place) {
-        return this.places().find((entry) => entry.name === place)?.description || "";
+        return (
+          this.places().find((entry) => entry.name === place)?.description || ""
+        );
       },
     },
     JIHANKI_DOCUMENTS: {
       ids() {
-        return ["event-2026-08-15-nagahama-furusato-festival", "daily-2026-08-15"];
+        return [
+          "event-2026-08-15-nagahama-furusato-festival",
+          "daily-2026-08-15",
+        ];
       },
       entries() {
         return [
-          { id: "event-2026-08-15-nagahama-furusato-festival", documentType: "event-memory" },
+          {
+            id: "event-2026-08-15-nagahama-furusato-festival",
+            documentType: "event-memory",
+          },
           { id: "daily-2026-08-15", documentType: "travel-diary" },
         ];
       },
@@ -196,7 +206,14 @@ function loadArchiveContext() {
     },
     JIHANKI_TEMPORAL: {
       stats() {
-        return { total: records.length, minute: 2, day: 1, month: 0, year: 1, undated: 1 };
+        return {
+          total: records.length,
+          minute: 2,
+          day: 1,
+          month: 0,
+          year: 1,
+          undated: 1,
+        };
       },
       parseDate(value) {
         return value === "2026-07-25T21:14" ? { precision: "minute" } : null;
@@ -207,23 +224,34 @@ function loadArchiveContext() {
     },
   };
 
-  window.JIHANKI_EVENT_DATA = { events: [
-    {
-      id: "festival-2026-08-15",
-      archiveRecordId: "festival-2026-08-15-record",
-      dailyChapterIds: ["daily-2026-08-15"],
-      placeIds: ["Uno-Misaki Tunnel"],
-      sourceIds: ["diary"],
-      documentIds: ["event-2026-08-15-nagahama-furusato-festival"],
-      sourceDocuments: [
-        { documentId: "event-2026-08-15-nagahama-furusato-festival", supports: ["event-date"] },
-      ],
-      date: { value: "2026-08-15", precision: "day", basis: "owner-confirmed" },
-      status: "confirmed",
-    },
-  ] };
+  window.JIHANKI_EVENT_DATA = {
+    events: [
+      {
+        id: "festival-2026-08-15",
+        archiveRecordId: "festival-2026-08-15-record",
+        dailyChapterIds: ["daily-2026-08-15"],
+        placeIds: ["Uno-Misaki Tunnel"],
+        sourceIds: ["diary"],
+        documentIds: ["event-2026-08-15-nagahama-furusato-festival"],
+        sourceDocuments: [
+          {
+            documentId: "event-2026-08-15-nagahama-furusato-festival",
+            supports: ["event-date"],
+          },
+        ],
+        date: {
+          value: "2026-08-15",
+          precision: "day",
+          basis: "owner-confirmed",
+        },
+        status: "confirmed",
+      },
+    ],
+  };
   const context = vm.createContext({ window });
-  vm.runInContext(relationshipsSource, context, { filename: "js/relationships.js" });
+  vm.runInContext(relationshipsSource, context, {
+    filename: "js/relationships.js",
+  });
   vm.runInContext(atlasSource, context, { filename: "js/atlas.js" });
   return { window, atlas: window.JIHANKI_ATLAS, records };
 }
@@ -317,25 +345,35 @@ test("Chronicle calls the date field a catalogue date and does not assign event 
 
   assert.match(html, /CATALOGUE DATE FIELD/);
   assert.match(html, /2026-07-25T21:14/);
-  assert.match(html, /does not establish capture, event, inscription or import time/i);
+  assert.match(
+    html,
+    /does not establish capture, event, inscription or import time/i,
+  );
   assert.match(html, /EXISTING CHRONOLOGY/);
 });
 
 test("Trajectories only identify direct authored media references, never shared-place guesses", () => {
   const { atlas } = loadArchiveContext();
   const direct = atlas.render("trajectories", { focusRecordId: "portal" });
-  const indirect = atlas.render("trajectories", { focusRecordId: "unconnected" });
+  const indirect = atlas.render("trajectories", {
+    focusRecordId: "unconnected",
+  });
 
   assert.match(direct, /DIRECT MEDIA REFERENCE/);
   assert.match(direct, /tunnel-visit/);
   assert.match(direct, /data-atlas-trail="tunnel-visit"/);
   assert.match(indirect, /NO AUTHORED TRAJECTORY REFERENCES THIS RECORD BY ID/);
-  assert.match(indirect, /Shared place membership is not used to infer a journey/i);
+  assert.match(
+    indirect,
+    /Shared place membership is not used to infer a journey/i,
+  );
 });
 
 test("missing focus records and empty relationship sources remain safe", () => {
   const { atlas, window } = loadArchiveContext();
-  const missing = atlas.render("constellations", { recordId: "not-in-archive" });
+  const missing = atlas.render("constellations", {
+    recordId: "not-in-archive",
+  });
 
   assert.match(missing, /RECORD NOT FOUND IN THE CURRENT ARCHIVE/);
 
@@ -361,7 +399,6 @@ test("Atlas lens normalization preserves the focused record across perspectives"
   assert.equal(fresh.focusRecordId, null);
 });
 
-
 test("event evidence preserves date precision, provenance and typed references", () => {
   const { window } = loadArchiveContext();
   const [event] = window.JIHANKI_RELATIONSHIPS.eventEvidence();
@@ -372,8 +409,13 @@ test("event evidence preserves date precision, provenance and typed references",
   assert.deepEqual(Array.from(event.sourceIds), ["diary"]);
   assert.deepEqual(Array.from(event.placeIds), ["Uno-Misaki Tunnel"]);
   assert.deepEqual(Array.from(event.dailyChapterIds), ["daily-2026-08-15"]);
-  assert.deepEqual(Array.from(event.documentIds), ["event-2026-08-15-nagahama-furusato-festival"]);
-  assert.equal(event.sourceDocuments[0].documentId, "event-2026-08-15-nagahama-furusato-festival");
+  assert.deepEqual(Array.from(event.documentIds), [
+    "event-2026-08-15-nagahama-furusato-festival",
+  ]);
+  assert.equal(
+    event.sourceDocuments[0].documentId,
+    "event-2026-08-15-nagahama-furusato-festival",
+  );
   const validation = window.JIHANKI_RELATIONSHIPS.validateEvidenceReferences();
   assert.equal(validation.unresolvedEventRecords.length, 0);
   assert.equal(validation.unresolvedEventSources.length, 0);
@@ -391,7 +433,9 @@ test("place and route evidence projections preserve authored content without gue
   const [placeEdge] = window.JIHANKI_RELATIONSHIPS.placeEvidence();
   assert.equal(placeEdge.kind, "near");
   assert.equal(placeEdge.evidence[0].documentIds[0], "daily-2026-08-15");
-  assert.deepEqual(Array.from(placeEdge.evidence[0].limitations), ["The relation does not establish a route."]);
+  assert.deepEqual(Array.from(placeEdge.evidence[0].limitations), [
+    "The relation does not establish a route.",
+  ]);
   const [trail] = window.JIHANKI_RELATIONSHIPS.trails();
   assert.deepEqual(Array.from(trail.stops), ["Uno-Misaki Tunnel"]);
   assert.equal(trail.evidence[0].recordIds[0], "portal");
@@ -423,13 +467,19 @@ test("M11–M12 relationship projections deep-copy nested provenance arrays", ()
   trail.uncertainty.gaps.push("mutated");
 
   assert.deepEqual(Array.from(sourceTrail.evidence[0].recordIds), ["portal"]);
-  assert.deepEqual(Array.from(sourceTrail.evidence[0].limitations), ["No camera position is recorded."]);
-  assert.deepEqual(Array.from(sourceTrail.uncertainty.gaps), ["Camera position remains unknown."]);
+  assert.deepEqual(Array.from(sourceTrail.evidence[0].limitations), [
+    "No camera position is recorded.",
+  ]);
+  assert.deepEqual(Array.from(sourceTrail.uncertainty.gaps), [
+    "Camera position remains unknown.",
+  ]);
 
   const edgeSource = window.JIHANKI_RELATIONSHIP_DATA.placeLinks[0];
   const edge = window.JIHANKI_RELATIONSHIPS.placeEvidence()[0];
   edge.evidence[0].documentIds.push("mutated");
-  assert.deepEqual(Array.from(edgeSource.evidence[0].documentIds), ["daily-2026-08-15"]);
+  assert.deepEqual(Array.from(edgeSource.evidence[0].documentIds), [
+    "daily-2026-08-15",
+  ]);
 });
 
 test("Kashima is a transit interchange, not a visited Kashima Jingū location", async () => {
@@ -447,9 +497,13 @@ test("Kashima is a transit interchange, not a visited Kashima Jingū location", 
     "data/archive.js",
     "js/geography.js",
   ]) {
-    vm.runInContext(await readFile(resolve(process.cwd(), file), "utf8"), context, {
-      filename: file,
-    });
+    vm.runInContext(
+      await readFile(resolve(process.cwd(), file), "utf8"),
+      context,
+      {
+        filename: file,
+      },
+    );
   }
 
   const record = context.window.JIHANKI_ARCHIVE.find(

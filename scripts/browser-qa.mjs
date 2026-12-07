@@ -265,9 +265,9 @@ async function runViewport(browser, spec) {
       state: "visible",
       timeout: 10000,
     });
-    const firstSoundRecord = page.locator(
-      ".sound-record-strip [data-sound-record]",
-    ).first();
+    const firstSoundRecord = page
+      .locator(".sound-record-strip [data-sound-record]")
+      .first();
     await firstSoundRecord.waitFor({ state: "visible", timeout: 10000 });
     await activate(firstSoundRecord);
     const widthToggle = page.locator("#artifact-width-toggle");
@@ -299,9 +299,9 @@ async function runViewport(browser, spec) {
       state: "visible",
       timeout: 10000,
     });
-    const secondSoundRecord = page.locator(
-      ".sound-record-strip [data-sound-record]",
-    ).nth(1);
+    const secondSoundRecord = page
+      .locator(".sound-record-strip [data-sound-record]")
+      .nth(1);
     await secondSoundRecord.waitFor({ state: "visible", timeout: 10000 });
     await activate(secondSoundRecord);
     const reopenedWidth = await page.evaluate(() => ({
@@ -394,9 +394,19 @@ async function runViewport(browser, spec) {
   if (spec.mobile && fieldAudit.columns !== 1)
     fail(spec.name + ": FIELD panels do not collapse to one readable column.");
   if (!spec.mobile && fieldAudit.columns < 2)
-    fail(spec.name + ": desktop FIELD does not use its available multi-column layout.");
-  if (!fieldAudit.nodesNamed || !fieldAudit.recordStates || !fieldAudit.placeStates)
-    fail(spec.name + ": FIELD navigation is missing accessible names or selected states.");
+    fail(
+      spec.name +
+        ": desktop FIELD does not use its available multi-column layout.",
+    );
+  if (
+    !fieldAudit.nodesNamed ||
+    !fieldAudit.recordStates ||
+    !fieldAudit.placeStates
+  )
+    fail(
+      spec.name +
+        ": FIELD navigation is missing accessible names or selected states.",
+    );
   if (
     spec.mobile &&
     fieldAudit.targets.some((target) => target.height < 44 || target.width < 44)
@@ -405,8 +415,9 @@ async function runViewport(browser, spec) {
       (target) => target.height < 44 || target.width < 44,
     );
     fail(
-      spec.name + ": FIELD has touch targets below 44px — " +
-      JSON.stringify(undersized.slice(0, 8)),
+      spec.name +
+        ": FIELD has touch targets below 44px — " +
+        JSON.stringify(undersized.slice(0, 8)),
     );
   }
   await page.screenshot({
@@ -415,9 +426,9 @@ async function runViewport(browser, spec) {
     animations: "disabled",
   });
 
-  const firstFieldRecord = page.locator(
-    ".sound-record-strip [data-sound-record]",
-  ).first();
+  const firstFieldRecord = page
+    .locator(".sound-record-strip [data-sound-record]")
+    .first();
   await activate(firstFieldRecord);
   await activate(page.locator("[data-sound-add-layer]"));
   await page.locator("[data-sound-layer-row]").waitFor({
@@ -456,14 +467,17 @@ async function runViewport(browser, spec) {
     fail(spec.name + ": INSTRUMENT causes horizontal page overflow.");
   if (
     spec.mobile &&
-    instrumentAudit.targets.some((target) => target.height < 44 || target.width < 44)
+    instrumentAudit.targets.some(
+      (target) => target.height < 44 || target.width < 44,
+    )
   ) {
     const undersized = instrumentAudit.targets.filter(
       (target) => target.height < 44 || target.width < 44,
     );
     fail(
-      spec.name + ": INSTRUMENT has touch targets below 44px — " +
-      JSON.stringify(undersized.slice(0, 8)),
+      spec.name +
+        ": INSTRUMENT has touch targets below 44px — " +
+        JSON.stringify(undersized.slice(0, 8)),
     );
   }
   await page.screenshot({
@@ -2766,10 +2780,12 @@ async function runViewport(browser, spec) {
     state: "visible",
     timeout: 10000,
   });
-  await page.locator('#artifact [data-atlas-current-view="territory"]').waitFor({
-    state: "visible",
-    timeout: 10000,
-  });
+  await page
+    .locator('#artifact [data-atlas-current-view="territory"]')
+    .waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
   await page.locator("#artifact .map-canvas").waitFor({
     state: "visible",
     timeout: 10000,
@@ -2836,7 +2852,10 @@ async function runViewport(browser, spec) {
   });
 
   if (await page.locator("#artifact [data-map-mode]").count())
-    fail(spec.name + ": Territory still exposes the retired duplicate map-mode switcher.");
+    fail(
+      spec.name +
+        ": Territory still exposes the retired duplicate map-mode switcher.",
+    );
 
   if (!spec.mobile) {
     await activate(page.locator("#artifact-width-toggle"));
@@ -2875,10 +2894,18 @@ async function runViewport(browser, spec) {
       ),
     };
   });
-  if (!territoryMetrics.pinCount || !territoryMetrics.scale || territoryMetrics.outsideCount)
-    fail(spec.name + ": Atlas Territory did not fit its visible geographic pins.");
+  if (
+    !territoryMetrics.pinCount ||
+    !territoryMetrics.scale ||
+    territoryMetrics.outsideCount
+  )
+    fail(
+      spec.name + ": Atlas Territory did not fit its visible geographic pins.",
+    );
   if (!spec.mobile && territoryMetrics.legendFontSize < 11)
-    fail(spec.name + ": Atlas Territory legend is too small in the wide CRT view.");
+    fail(
+      spec.name + ": Atlas Territory legend is too small in the wide CRT view.",
+    );
   mapFitAudit.push({ atlasTerritory: territoryMetrics });
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-atlas-territory.png"),
@@ -2892,34 +2919,41 @@ async function runViewport(browser, spec) {
     state: "visible",
     timeout: 10000,
   });
-  const constellationResults = page.locator(
-    "#artifact .atlas-record-result",
-  );
+  const constellationResults = page.locator("#artifact .atlas-record-result");
   await constellationResults.first().waitFor({
     state: "visible",
     timeout: 10000,
   });
-  const focusedRecordId =
-    await constellationResults.first().getAttribute("data-atlas-record");
+  const focusedRecordId = await constellationResults
+    .first()
+    .getAttribute("data-atlas-record");
   await activate(constellationResults.first());
   await page.locator("#artifact .atlas-record-connections").waitFor({
     state: "visible",
     timeout: 10000,
   });
   const constellationAudit = await page.evaluate(() => {
-    const root = document.querySelector("#artifact .atlas-constellation-detail");
+    const root = document.querySelector(
+      "#artifact .atlas-constellation-detail",
+    );
     const cards = [...(root?.querySelectorAll(".atlas-connection-card") || [])];
     return {
       links: cards.length,
-      directed: root?.querySelectorAll(".atlas-connection-card--directed").length || 0,
-      unspecified: root?.querySelectorAll(".atlas-connection-card--unspecified").length || 0,
-      labelled: root?.querySelectorAll(".atlas-connection-relationship strong").length || 0,
-      endpoints: root?.querySelectorAll(".atlas-connection-node button").length || 0,
-      placeMembership: Boolean(
-        root?.querySelector(".atlas-record-locations"),
-      ),
-      explanation: root?.querySelector(".atlas-record-locations p")?.textContent || "",
-      graphLines: root?.querySelectorAll("svg, line, .map-connections").length || 0,
+      directed:
+        root?.querySelectorAll(".atlas-connection-card--directed").length || 0,
+      unspecified:
+        root?.querySelectorAll(".atlas-connection-card--unspecified").length ||
+        0,
+      labelled:
+        root?.querySelectorAll(".atlas-connection-relationship strong")
+          .length || 0,
+      endpoints:
+        root?.querySelectorAll(".atlas-connection-node button").length || 0,
+      placeMembership: Boolean(root?.querySelector(".atlas-record-locations")),
+      explanation:
+        root?.querySelector(".atlas-record-locations p")?.textContent || "",
+      graphLines:
+        root?.querySelectorAll("svg, line, .map-connections").length || 0,
       hasSourceAction: Boolean(root?.querySelector("[data-atlas-open-record]")),
     };
   });
@@ -2932,9 +2966,15 @@ async function runViewport(browser, spec) {
     !constellationAudit.hasSourceAction ||
     constellationAudit.graphLines
   )
-    fail(spec.name + ": Constellations did not show source-labelled endpoint connections and separate place context.");
+    fail(
+      spec.name +
+        ": Constellations did not show source-labelled endpoint connections and separate place context.",
+    );
   if (!/not proof/i.test(constellationAudit.explanation))
-    fail(spec.name + ": Constellations does not explain the limits of shared place membership.");
+    fail(
+      spec.name +
+        ": Constellations does not explain the limits of shared place membership.",
+    );
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-atlas-constellations.png"),
     fullPage: true,
@@ -2979,7 +3019,10 @@ async function runViewport(browser, spec) {
   if (atlasChronicle.stats.year && !atlasChronicle.hasYearOnlyNote)
     fail(spec.name + ": Atlas Chronicle hides year-only date uncertainty.");
   if (!/order within that year is not documented/i.test(atlasChronicle.purpose))
-    fail(spec.name + ": Atlas Chronicle does not explain limits of year-only dates.");
+    fail(
+      spec.name +
+        ": Atlas Chronicle does not explain limits of year-only dates.",
+    );
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-atlas-chronicle.png"),
     fullPage: true,
@@ -2991,7 +3034,10 @@ async function runViewport(browser, spec) {
     .locator("#artifact .atlas-focus-record-heading small")
     .innerText();
   if (!focusedRecordId || chronicleFocusId.trim() !== focusedRecordId)
-    fail(spec.name + ": Chronicle lost the focused record when switching from Constellations.");
+    fail(
+      spec.name +
+        ": Chronicle lost the focused record when switching from Constellations.",
+    );
 
   await activate(page.locator('#artifact [data-atlas-view="territory"]'));
   await page.locator("#artifact .atlas-focus-record").waitFor({
@@ -3002,7 +3048,9 @@ async function runViewport(browser, spec) {
     .locator("#artifact .atlas-focus-record-heading small")
     .innerText();
   if (territoryFocusId.trim() !== focusedRecordId)
-    fail(spec.name + ": Territory lost the focused record when switching lenses.");
+    fail(
+      spec.name + ": Territory lost the focused record when switching lenses.",
+    );
 
   await activate(page.locator('#artifact [data-atlas-view="trajectories"]'));
   await page.locator("#artifact .atlas-focus-record").waitFor({
@@ -3013,7 +3061,10 @@ async function runViewport(browser, spec) {
     .locator("#artifact .atlas-focus-record-heading small")
     .innerText();
   if (trajectoryFocusId.trim() !== focusedRecordId)
-    fail(spec.name + ": Trajectories lost the focused record when switching lenses.");
+    fail(
+      spec.name +
+        ": Trajectories lost the focused record when switching lenses.",
+    );
 
   // Trajectories: authored sequence order and no inferred route geometry.
   await activate(page.locator('#artifact [data-atlas-view="trajectories"]'));
@@ -3026,14 +3077,19 @@ async function runViewport(browser, spec) {
       "#artifact .atlas-trajectory-index-item",
     );
     return {
-      stops: [...(card?.querySelectorAll(".atlas-trajectory-index-stops li button") || [])]
-        .map((button) => button.textContent.trim()),
+      stops: [
+        ...(card?.querySelectorAll(".atlas-trajectory-index-stops li button") ||
+          []),
+      ].map((button) => button.textContent.trim()),
       routeGeometry: Boolean(card?.querySelector("svg, line, path")),
       summary: card?.innerText || "",
     };
   });
   if (trajectoryIndex.stops.length < 2 || trajectoryIndex.routeGeometry)
-    fail(spec.name + ": Trajectories does not preserve an ordered, non-geometric stop sequence.");
+    fail(
+      spec.name +
+        ": Trajectories does not preserve an ordered, non-geometric stop sequence.",
+    );
   await activate(page.locator("#artifact [data-atlas-trail]").first());
   await page.locator("#artifact .atlas-trajectory-stops").waitFor({
     state: "visible",
@@ -3044,10 +3100,14 @@ async function runViewport(browser, spec) {
       document.querySelector("#artifact .atlas-trajectory")?.innerText || "",
     ),
     hasMediaAction: Boolean(
-      document.querySelector("#artifact .atlas-trajectory [data-atlas-open-record]"),
+      document.querySelector(
+        "#artifact .atlas-trajectory [data-atlas-open-record]",
+      ),
     ),
     routeGeometry: Boolean(
-      document.querySelector("#artifact .atlas-trajectory svg, #artifact .atlas-trajectory line"),
+      document.querySelector(
+        "#artifact .atlas-trajectory svg, #artifact .atlas-trajectory line",
+      ),
     ),
   }));
   if (!trajectoryDetail.hasDisclaimer || trajectoryDetail.routeGeometry)

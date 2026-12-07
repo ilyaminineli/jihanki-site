@@ -34,10 +34,12 @@
 ### Task 1: Relationship endpoint and direction contract
 
 **Files:**
+
 - Modify: `js/relationships.js`
 - Create: `tests/atlas-relationship-context.test.mjs`
 
 **Interfaces:**
+
 - `JIHANKI_RELATIONSHIPS.links(item)` continues returning `id`, `item`, `kind`, `label`; additionally returns:
   - `origin: "curated" | "metadata"`
   - `direction: "outgoing" | "incoming" | "unspecified"` relative to the queried record
@@ -52,11 +54,13 @@
 ### Task 2: Source-oriented Constellation threads
 
 **Files:**
+
 - Modify: `js/atlas.js`
 - Modify: `css/atlas.css`
 - Test: `tests/atlas-relationship-context.test.mjs`
 
 **Interfaces:**
+
 - Add a focused relationship-card renderer that consumes the extended `JIHANKI_RELATIONSHIPS.links(record)` objects.
 - Outgoing cards show focused record → related record.
 - Incoming cards show related record → focused record.
@@ -71,6 +75,7 @@
 ### Task 3: Context-preserving Atlas lenses
 
 **Files:**
+
 - Modify: `js/atlas.js`
 - Modify: `js/machine.js`
 - Modify: `css/atlas.css`
@@ -78,6 +83,7 @@
 - Test: `tests/atlas-navigation.test.mjs`
 
 **Interfaces:**
+
 - The shared Atlas state may carry `focusRecordId`, `place`, `recordId`, `trailId` and `query`.
 - Lens changes preserve the state already in `atlasState`; a fresh open from outside Atlas starts with clean state.
 - Territory shows the focused record's place membership as context.
@@ -94,6 +100,7 @@
 ### Task 4: Full regression and browser verification
 
 **Files:**
+
 - Inspect: `index.html`, `.github/workflows/qa-baseline.yml`
 - Verify: `tests/*.test.mjs`, desktop/mobile Chromium QA
 

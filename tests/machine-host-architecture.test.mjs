@@ -665,15 +665,19 @@ test("the existing artifact window provides readable long-form content and optio
   );
 });
 
-
 test("HOME releases game-host presentation state before the machine renders HOME", async () => {
   const host = await readProjectFile("js/game/cabinet-host.mjs");
   const start = host.indexOf("function exitGameModeFromHost(source)");
-  const end = host.indexOf('if (homeButton)', start);
+  const end = host.indexOf("if (homeButton)", start);
   const exit = host.slice(start, end);
-  assert.ok(exit.indexOf("gameMode = false") < exit.indexOf("exitGameMode?.()"));
+  assert.ok(
+    exit.indexOf("gameMode = false") < exit.indexOf("exitGameMode?.()"),
+  );
   assert.match(exit, /previousPresentation/);
-  assert.match(exit, /if \(!result\?\.accepted\)[\s\S]*gameMode = previousPresentation\.gameMode/);
+  assert.match(
+    exit,
+    /if \(!result\?\.accepted\)[\s\S]*gameMode = previousPresentation\.gameMode/,
+  );
 });
 
 test("Atlas Chronicle owns timeline navigation and preserves direct record opening", async () => {

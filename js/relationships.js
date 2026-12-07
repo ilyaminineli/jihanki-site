@@ -116,12 +116,20 @@
     return Array.isArray(entries)
       ? entries.map((entry) => ({
           ...entry,
-          recordIds: Array.isArray(entry.recordIds) ? entry.recordIds.slice() : [],
-          sourceIds: Array.isArray(entry.sourceIds) ? entry.sourceIds.slice() : [],
-          documentIds: Array.isArray(entry.documentIds) ? entry.documentIds.slice() : [],
+          recordIds: Array.isArray(entry.recordIds)
+            ? entry.recordIds.slice()
+            : [],
+          sourceIds: Array.isArray(entry.sourceIds)
+            ? entry.sourceIds.slice()
+            : [],
+          documentIds: Array.isArray(entry.documentIds)
+            ? entry.documentIds.slice()
+            : [],
           placeIds: Array.isArray(entry.placeIds) ? entry.placeIds.slice() : [],
           supports: Array.isArray(entry.supports) ? entry.supports.slice() : [],
-          limitations: Array.isArray(entry.limitations) ? entry.limitations.slice() : [],
+          limitations: Array.isArray(entry.limitations)
+            ? entry.limitations.slice()
+            : [],
         }))
       : [];
   }
@@ -158,21 +166,30 @@
           ? event.dayIds.slice()
           : [],
       dayIds: Array.isArray(event.dayIds) ? event.dayIds.slice() : [],
-      documentIds: Array.isArray(event.documentIds) ? event.documentIds.slice() : [],
+      documentIds: Array.isArray(event.documentIds)
+        ? event.documentIds.slice()
+        : [],
       excludedRecordIds: Array.isArray(event.excludedRecordIds)
         ? event.excludedRecordIds.slice()
         : [],
-      sourceDateConflict: event.sourceDateConflict ? { ...event.sourceDateConflict } : null,
+      sourceDateConflict: event.sourceDateConflict
+        ? { ...event.sourceDateConflict }
+        : null,
       sourceDocuments: Array.isArray(event.sourceDocuments)
         ? event.sourceDocuments.map((source) => ({
             ...source,
-            supports: Array.isArray(source.supports) ? source.supports.slice() : [],
+            supports: Array.isArray(source.supports)
+              ? source.supports.slice()
+              : [],
             limitations: Array.isArray(source.limitations)
               ? source.limitations.slice()
               : [],
           }))
         : [],
-      date: event.date && typeof event.date === "object" ? { ...event.date } : event.date,
+      date:
+        event.date && typeof event.date === "object"
+          ? { ...event.date }
+          : event.date,
       uncertainty: cloneUncertainty(event.uncertainty),
       notes: Array.isArray(event.notes) ? event.notes.slice() : [],
     }));
@@ -207,7 +224,9 @@
     );
     const eventDocuments = events.flatMap((event) => [
       ...(event.documentIds || []),
-      ...(event.sourceDocuments || []).map((source) => source.documentId).filter(Boolean),
+      ...(event.sourceDocuments || [])
+        .map((source) => source.documentId)
+        .filter(Boolean),
     ]);
     const routeEvidence = routeEntries.flatMap((trail) =>
       (trail.evidence || []).map((entry) => ({ trailId: trail.id, entry })),
@@ -220,8 +239,14 @@
     );
     return {
       unresolvedEventRecords: events
-        .filter((event) => event.archiveRecordId && !recordIds.has(event.archiveRecordId))
-        .map((event) => ({ eventId: event.id, recordId: event.archiveRecordId })),
+        .filter(
+          (event) =>
+            event.archiveRecordId && !recordIds.has(event.archiveRecordId),
+        )
+        .map((event) => ({
+          eventId: event.id,
+          recordId: event.archiveRecordId,
+        })),
       unresolvedEventSources: events.flatMap((event) =>
         event.sourceIds
           .filter((id) => !recordIds.has(id))
@@ -238,8 +263,17 @@
           .map((id) => ({ eventId: event.id, placeId: id })),
       ),
       unresolvedEventDocuments: events.flatMap((event) =>
-        [...new Set(eventDocuments.filter((id) => event.documentIds.includes(id) ||
-          (event.sourceDocuments || []).some((source) => source.documentId === id)))]
+        [
+          ...new Set(
+            eventDocuments.filter(
+              (id) =>
+                event.documentIds.includes(id) ||
+                (event.sourceDocuments || []).some(
+                  (source) => source.documentId === id,
+                ),
+            ),
+          ),
+        ]
           .filter((id) => !documentIds.has(id))
           .map((id) => ({ eventId: event.id, documentId: id })),
       ),
@@ -262,7 +296,11 @@
         ...routeEntries.flatMap((trail) =>
           trail.stops
             .filter((name) => !placeNames.has(name))
-            .map((name) => ({ trailId: trail.id, placeId: name, reference: "stop" })),
+            .map((name) => ({
+              trailId: trail.id,
+              placeId: name,
+              reference: "stop",
+            })),
         ),
         ...routeEvidence.flatMap(({ trailId, entry }) =>
           (entry.placeIds || [])
@@ -270,15 +308,17 @@
             .map((name) => ({ trailId, placeId: name, reference: "evidence" })),
         ),
       ],
-      unresolvedPlaceEvidenceDocuments: placeEvidenceEntries.flatMap(({ edge, entry }) =>
-        (entry.documentIds || [])
-          .filter((id) => !documentIds.has(id))
-          .map((id) => ({ edge, documentId: id })),
+      unresolvedPlaceEvidenceDocuments: placeEvidenceEntries.flatMap(
+        ({ edge, entry }) =>
+          (entry.documentIds || [])
+            .filter((id) => !documentIds.has(id))
+            .map((id) => ({ edge, documentId: id })),
       ),
-      unresolvedPlaceEvidenceRecords: placeEvidenceEntries.flatMap(({ edge, entry }) =>
-        (entry.recordIds || [])
-          .filter((id) => !recordIds.has(id))
-          .map((id) => ({ edge, recordId: id })),
+      unresolvedPlaceEvidenceRecords: placeEvidenceEntries.flatMap(
+        ({ edge, entry }) =>
+          (entry.recordIds || [])
+            .filter((id) => !recordIds.has(id))
+            .map((id) => ({ edge, recordId: id })),
       ),
     };
   }

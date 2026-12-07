@@ -33,10 +33,12 @@
 ### Task 1: Read-only Atlas projection module
 
 **Files:**
+
 - Create: `js/atlas.js`
 - Test: `tests/atlas-navigation.test.mjs`
 
 **Interfaces:**
+
 - Consumes: `JIHANKI_GEOGRAPHY.places()`, `JIHANKI_GEOGRAPHY.entries(place)`, `JIHANKI_GEOGRAPHY.locations(record)`, `JIHANKI_MAP.render(mode)`, `JIHANKI_MAP.positions`, `JIHANKI_DISCOVERY.search(query)`, `JIHANKI_RELATIONSHIPS.links(record)`, `JIHANKI_RELATIONSHIPS.placeEdges()`, `JIHANKI_RELATIONSHIPS.trails()`, `JIHANKI_TEMPORAL.render()` and `.stats()`.
 - Produces: `window.JIHANKI_ATLAS.render(view, state?)`, `window.JIHANKI_ATLAS.views()`, `window.JIHANKI_ATLAS.currentViewMarkup(view, state?)`.
 - State shape: `{ place?: string, recordId?: string, query?: string, trailId?: string }`.
@@ -64,11 +66,13 @@
 ### Task 2: Machine integration and contextual return
 
 **Files:**
+
 - Modify: `js/machine.js`
 - Test: `tests/machine-host-architecture.test.mjs`
 - Test: `tests/atlas-navigation.test.mjs`
 
 **Interfaces:**
+
 - Add machine-owned `openAtlas(view, state?)`, `rememberAtlasReturn()`, `atlasReturnMarkup()`, and `returnToAtlas()`.
 - Atlas state is view-local presentation state only; it does not write to archive storage or game saves.
 - Use the existing `openSystemPanel(title, content, state, view)` with `view="atlas"`.
@@ -95,6 +99,7 @@
 ### Task 3: Atlas styling and production registration
 
 **Files:**
+
 - Create: `css/atlas.css`
 - Modify: `index.html`
 - Test: `tests/atlas-navigation.test.mjs`
@@ -116,6 +121,7 @@
 ### Task 4: Exact-head regression and browser verification
 
 **Files:**
+
 - Inspect/update only in-scope failures.
 - Preserve all existing archive/game data.
 

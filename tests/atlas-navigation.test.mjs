@@ -310,7 +310,10 @@ test("empty relationship and trail sources remain empty instead of generating in
 
   assert.match(constellations, /NO CONNECTED RECORDS MATCH THIS SEARCH/);
   assert.match(trajectories, /NO AUTHORED TRAJECTORIES ARE AVAILABLE/);
-  assert.doesNotMatch(constellations + trajectories, /auto-generated|inferred connection/i);
+  assert.doesNotMatch(
+    constellations + trajectories,
+    /auto-generated|inferred connection/i,
+  );
 });
 
 test("machine registers Atlas as a first-class view and opens it from Home", async () => {
@@ -325,7 +328,10 @@ test("machine registers Atlas as a first-class view and opens it from Home", asy
   assert.match(interactions, /"atlas"/);
   assert.match(machine, /function openAtlas\(/);
   assert.match(machine, /openSystemPanel\(\s*"ATLAS OF TRACES"/);
-  assert.match(machine, /if \(action === "map"\)\s*\{\s*openAtlas\("territory"\)/);
+  assert.match(
+    machine,
+    /if \(action === "map"\)\s*\{\s*openAtlas\("territory"\)/,
+  );
 });
 
 test("Atlas delegated navigation supports lenses, records, places, trails and search", async () => {
@@ -353,7 +359,10 @@ test("Atlas source records have a contextual Back action while X remains a close
   assert.doesNotMatch(
     machine.slice(
       machine.indexOf("function atlasReturnMarkup("),
-      machine.indexOf("function returnToAtlas(", machine.indexOf("function atlasReturnMarkup(")),
+      machine.indexOf(
+        "function returnToAtlas(",
+        machine.indexOf("function atlasReturnMarkup("),
+      ),
     ),
     /currentView\s*===\s*["']atlas["']/,
   );
@@ -363,8 +372,14 @@ test("Atlas source records have a contextual Back action while X remains a close
   assert.match(machine, /atlasReturnMarkup\(\)\s*\+/);
   assert.match(machine, /returnToAtlas\(\)/);
   assert.match(machine, /function closeArtifact\(/);
-  assert.match(machine, /document\s*\.getElementById\("artifact-close"\)\s*\.addEventListener\("click", closeArtifact\)/);
-  assert.match(machine, /atlasReturnContext = null;\s*applyTransition\("CLOSE_OVERLAY"\)/);
+  assert.match(
+    machine,
+    /document\s*\.getElementById\("artifact-close"\)\s*\.addEventListener\("click", closeArtifact\)/,
+  );
+  assert.match(
+    machine,
+    /atlasReturnContext = null;\s*applyTransition\("CLOSE_OVERLAY"\)/,
+  );
 });
 
 test("Atlas scripts and styles are registered before the machine controller", async () => {
@@ -378,9 +393,11 @@ test("Atlas scripts and styles are registered before the machine controller", as
   assert.ok(atlasScript >= 0 && machineScript > atlasScript);
 });
 
-
 test("Home exposes Atlas as the archive entry and removes the duplicate timeline button", async () => {
-  const machine = await readFile(new URL("../js/machine.js", import.meta.url), "utf8");
+  const machine = await readFile(
+    new URL("../js/machine.js", import.meta.url),
+    "utf8",
+  );
   assert.match(machine, /data-home-action="map"/);
   assert.doesNotMatch(machine, /data-home-action="temporal"/);
   assert.doesNotMatch(machine, /function openTemporalArchive\(/);

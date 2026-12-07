@@ -110,9 +110,17 @@
       localStorage.setItem(MUTE_KEY, muted ? "1" : "0");
     } catch (_) {}
     loop.muted = muted;
-    soundLabMedia.forEach((media) => { media.muted = muted; });
+    soundLabMedia.forEach((media) => {
+      media.muted = muted;
+    });
     if (soundLabBus) {
-      try { soundLabBus.gain.setTargetAtTime(muted ? 0 : 1, soundLabContext.currentTime, 0.02); } catch (_) {}
+      try {
+        soundLabBus.gain.setTargetAtTime(
+          muted ? 0 : 1,
+          soundLabContext.currentTime,
+          0.02,
+        );
+      } catch (_) {}
     }
     if (!muted) start();
     window.JIHANKI_EVENTS?.record(
@@ -300,8 +308,15 @@
     for (let frame = 0; frame < frames; frame += 1) {
       const sourceFrame = frames - frame - 1;
       for (let channel = 0; channel < channels; channel += 1) {
-        const sample = Math.max(-1, Math.min(1, channelData[channel][sourceFrame]));
-        view.setInt16(offset, Math.round(sample < 0 ? sample * 32768 : sample * 32767), true);
+        const sample = Math.max(
+          -1,
+          Math.min(1, channelData[channel][sourceFrame]),
+        );
+        view.setInt16(
+          offset,
+          Math.round(sample < 0 ? sample * 32768 : sample * 32767),
+          true,
+        );
         offset += 2;
       }
     }
@@ -329,9 +344,10 @@
       const feedback = context.createGain();
       const wet = context.createGain();
       const gain = context.createGain();
-      const panner = typeof context.createStereoPanner === "function"
-        ? context.createStereoPanner()
-        : null;
+      const panner =
+        typeof context.createStereoPanner === "function"
+          ? context.createStereoPanner()
+          : null;
       dry.gain.value = 1;
       delay.delayTime.value = 0.34;
       feedback.gain.value = 0.22;
@@ -361,7 +377,9 @@
           const response = await window.fetch(originalSrc);
           if (!response.ok)
             throw new Error("SOURCE COULD NOT BE READ FOR REVERSE.");
-          const decoded = await context.decodeAudioData(await response.arrayBuffer());
+          const decoded = await context.decodeAudioData(
+            await response.arrayBuffer(),
+          );
           const pcmBytes = decoded.length * decoded.numberOfChannels * 2;
           if (pcmBytes > 32 * 1024 * 1024)
             throw new Error("REVERSE LIMIT / DECODED SOURCE EXCEEDS 32 MB.");
@@ -373,22 +391,38 @@
           return reversedSourceUrl;
         },
         setGain(value) {
-          gain.gain.setTargetAtTime(Math.max(0, Math.min(1, Number(value) || 0)), context.currentTime, 0.025);
+          gain.gain.setTargetAtTime(
+            Math.max(0, Math.min(1, Number(value) || 0)),
+            context.currentTime,
+            0.025,
+          );
           return true;
         },
         setPan(value) {
           if (!panner) return false;
-          panner.pan.setTargetAtTime(Math.max(-1, Math.min(1, Number(value) || 0)), context.currentTime, 0.025);
+          panner.pan.setTargetAtTime(
+            Math.max(-1, Math.min(1, Number(value) || 0)),
+            context.currentTime,
+            0.025,
+          );
           return true;
         },
         setEcho(enabled) {
-          wet.gain.setTargetAtTime(enabled ? 0.22 : 0, context.currentTime, 0.04);
+          wet.gain.setTargetAtTime(
+            enabled ? 0.22 : 0,
+            context.currentTime,
+            0.04,
+          );
           return true;
         },
         destroy() {
-          [source, dry, delay, feedback, wet, gain, panner].filter(Boolean).forEach((node) => {
-            try { node.disconnect(); } catch (_) {}
-          });
+          [source, dry, delay, feedback, wet, gain, panner]
+            .filter(Boolean)
+            .forEach((node) => {
+              try {
+                node.disconnect();
+              } catch (_) {}
+            });
           soundLabGraphs.delete(media);
           soundLabMedia.delete(media);
           if (reversedSourceUrl) {
