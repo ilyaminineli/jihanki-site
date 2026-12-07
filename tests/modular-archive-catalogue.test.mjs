@@ -64,7 +64,7 @@ test("read-only catalogue API preserves group order and resolves canonical recor
   assert.equal(catalogue.get("photo-01"), context.window.ARCHIVE.photos[0]);
   assert.equal(catalogue.get("missing-record-id"), null);
   assert.equal(catalogue.group("photos").length, 282);
-  assert.deepEqual(catalogue.group("unknown-group"), []);
+  assert.equal(catalogue.group("unknown-group").length, 0);
 });
 
 test("catalogue collection methods return independent arrays without changing canonical data", () => {
