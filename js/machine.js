@@ -666,10 +666,20 @@
     if (snapshot) window.JIHANKI_MAP.restore(artifactContent, snapshot);
   }
 
-  function openAtlas(view = "territory", state = {}) {
+  function openAtlas(view = "territory", state) {
     const allowed = window.JIHANKI_ATLAS?.views?.().map((entry) => entry.id) || [];
     const selectedView = allowed.includes(view) ? view : "territory";
-    atlasState = { ...(state || {}), view: selectedView };
+    const insideAtlas =
+      currentView === "atlas" && artifact.classList.contains("open");
+    const requestedState =
+      state && typeof state === "object" ? state : {};
+    const inheritedState = insideAtlas ? atlasState : {};
+    const mergedState = { ...inheritedState, ...requestedState };
+    atlasState =
+      window.JIHANKI_ATLAS?.normalizeState?.(selectedView, mergedState) || {
+        ...mergedState,
+        view: selectedView,
+      };
     openSystemPanel(
       "ATLAS OF TRACES",
       window.JIHANKI_ATLAS.render(selectedView, atlasState),
@@ -678,7 +688,10 @@
     );
     if (selectedView === "territory")
       window.JIHANKI_MAP?.bind?.(artifactContent);
-    window.JIHANKI_BOOT_STATUS?.signal("atlas", { view: selectedView });
+    window.JIHANKI_BOOT_STATUS?.signal("atlas", {
+      view: selectedView,
+      focusRecordId: atlasState.focusRecordId || null,
+    });
   }
 
   function rememberAtlasReturn() {
@@ -2177,24 +2190,42 @@
     }
     const atlasView = event.target.closest("[data-atlas-view]");
     if (atlasView) {
-      openAtlas(atlasView.dataset.atlasView);
+      const nextState = { ...atlasState };
+      if (atlasView.hasAttribute("data-atlas-clear-record")) {
+        nextState.recordId = null;
+        nextState.focusRecordId = null;
+      }
+      if (atlasView.hasAttribute("data-atlas-clear-place"))
+        nextState.place = null;
+      if (atlasView.hasAttribute("data-atlas-clear-trail"))
+        nextState.trailId = null;
+      openAtlas(atlasView.dataset.atlasView, nextState);
       return;
     }
     const atlasRecord = event.target.closest("[data-atlas-record]");
     if (atlasRecord) {
+      const recordId = atlasRecord.dataset.atlasRecord;
       openAtlas("constellations", {
-        recordId: atlasRecord.dataset.atlasRecord,
+        ...atlasState,
+        recordId,
+        focusRecordId: recordId,
       });
       return;
     }
     const atlasPlace = event.target.closest("[data-atlas-place]");
     if (atlasPlace) {
-      openAtlas("territory", { place: atlasPlace.dataset.atlasPlace });
+      openAtlas("territory", {
+        ...atlasState,
+        place: atlasPlace.dataset.atlasPlace,
+      });
       return;
     }
     const atlasTrail = event.target.closest("[data-atlas-trail]");
     if (atlasTrail) {
-      openAtlas("trajectories", { trailId: atlasTrail.dataset.atlasTrail });
+      openAtlas("trajectories", {
+        ...atlasState,
+        trailId: atlasTrail.dataset.atlasTrail,
+      });
       return;
     }
     const atlasSource = event.target.closest("[data-atlas-open-record]");
@@ -2413,7 +2444,10 @@
     const mapPlace = event.target.closest("[data-map-place]");
     if (mapPlace) {
       if (currentView === "atlas")
-        openAtlas("territory", { place: mapPlace.dataset.mapPlace });
+        openAtlas("territory", {
+          ...atlasState,
+          place: mapPlace.dataset.mapPlace,
+        });
       else openMapLocation(mapPlace.dataset.mapPlace);
       return;
     }
@@ -2512,7 +2546,12 @@
     event.preventDefault();
     const query =
       artifactContent.querySelector("#atlas-record-search")?.value || "";
-    openAtlas("constellations", { query });
+    openAtlas("constellations", {
+      ...atlasState,
+      query,
+      recordId: null,
+      focusRecordId: null,
+    });
   });
 
   artifactContent.addEventListener("input", (event) => {
