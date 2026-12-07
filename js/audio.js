@@ -301,7 +301,7 @@
       const sourceFrame = frames - frame - 1;
       for (let channel = 0; channel < channels; channel += 1) {
         const sample = Math.max(-1, Math.min(1, channelData[channel][sourceFrame]));
-        view.setInt16(offset, sample < 0 ? sample * 32768 : sample * 32767, true);
+        view.setInt16(offset, Math.round(sample < 0 ? sample * 32768 : sample * 32767), true);
         offset += 2;
       }
     }
