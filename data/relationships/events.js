@@ -5,9 +5,6 @@ window.JIHANKI_EVENT_DATA = {
     {
       "id": "event-2026-08-15-nagahama-furusato-festival",
       "title": "Nagahama Furusato Festival",
-      "dayIds": [
-        "daily-2026-08-15"
-      ],
       "date": {
         "value": "2026-08-15",
         "precision": "day",
@@ -17,7 +14,8 @@ window.JIHANKI_EVENT_DATA = {
       "placeIds": [
         "Nagahama"
       ],
-      "sourceIds": [
+      "sourceIds": [],
+      "documentIds": [
         "event-2026-08-15-nagahama-furusato-festival"
       ],
       "status": "source-derived",
@@ -28,9 +26,6 @@ window.JIHANKI_EVENT_DATA = {
     {
       "id": "event-2026-08-16-mt-fuji-lantern-floating",
       "title": "Mt. Fuji Lantern Floating",
-      "dayIds": [
-        "daily-2026-08-16"
-      ],
       "date": {
         "value": "2026-08-16",
         "precision": "day",
@@ -42,12 +37,14 @@ window.JIHANKI_EVENT_DATA = {
         "Lake Kawaguchi"
       ],
       "sourceIds": [
-        "event-2026-08-16-mt-fuji-lantern-floating",
         "photo-24",
         "photo-25",
         "photo-26",
         "photo-27",
         "photo-28"
+      ],
+      "documentIds": [
+        "event-2026-08-16-mt-fuji-lantern-floating"
       ],
       "status": "source-derived",
       "notes": [
