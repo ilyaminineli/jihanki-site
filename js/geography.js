@@ -218,6 +218,20 @@
       "Yamanashi",
       "Mount Fuji",
     ],
+    "photo-11": ["Yamanaka Deguchi Inari Jinja","Lake Yamanaka","Yamanashi"],
+    "photo-272": ["Shinsaibashi","Osaka"],
+    "photo-273": ["Katori"],
+    "photo-274": ["Katori Station","Katori"],
+    "photo-275": ["Lake Saiko"],
+    "photo-276": ["Lake Saiko","Yamanashi"],
+    "photo-278": ["Lake Saiko","Yamanashi"],
+    "photo-279": ["Lake Saiko","Aokigahara"],
+    "photo-280": ["Lake Saiko"],
+    "photo-281": ["Yamanashi"],
+    "photo-282": ["Kawaguchiko"],
+    "photo-283": ["Kawaguchiko Nostalgic Toys Museum","Kawaguchiko"],
+    "photo-285": ["Mount Ashiwada"],
+    "photo-289": ["Niikura Tunnel","Yamanashi"],
   };
   const PLACE_ALIASES = Object.freeze({
     "Kawaguchiko Motor and Aviation Museum":
@@ -432,6 +446,7 @@
       "Kanagawa city containing Odawara Castle and Miyukihama; location of the illuminated moat and ishigaki photographs, plus the school-sign and residential-street sequence",
     "Japan / 2026 expedition":
       "Material whose precise location is not recorded",
+    "Yamanaka Deguchi Inari Jinja": "The small shrine in Yamanaka, identified as 山中出口稲荷神社 by the official Yamanakako tourism association; the 5 August photograph's GPS is 35.4327861, 138.8428806.",
   };
   function locations(item) {
     const existing = Array.isArray(item?.metadata?.locations)
