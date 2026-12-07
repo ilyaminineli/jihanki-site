@@ -4,6 +4,7 @@ window.JIHANKI_EVENT_DATA = {
   events: [
     {
       id: "event-2026-08-15-nagahama-furusato-festival",
+      archiveRecordId: "event-2026-08-15-nagahama-furusato-festival",
       title: "Nagahama Furusato Festival",
       date: {
         value: "2026-08-15",
@@ -66,6 +67,7 @@ window.JIHANKI_EVENT_DATA = {
     },
     {
       id: "event-2026-08-16-mt-fuji-lantern-floating",
+      archiveRecordId: "event-2026-08-16-mt-fuji-lantern-floating",
       title: "Mt. Fuji Lantern Floating",
       date: {
         value: "2026-08-16",
