@@ -48,7 +48,7 @@ test("the Satyam 1 trace uses existing, source-backed archive records and media"
   assert.equal(present.type, "image");
   assert.equal(
     present.file,
-    "media/photo/photos_from_japan/addition_4 (1).jpg",
+    "media/photo/photos_from_japan/unidentified_date/addition_4 (1).jpg",
   );
   assert.match(present.description, /present-day grassy clearing/i);
   assert.match(
