@@ -1,6 +1,6 @@
 # Video and performance archive
 
-The authoritative catalogue titles, IDs and file assignments are maintained in `data/archive.js`. This file preserves supplemental descriptions; it is not a separate runtime catalogue.
+The authoritative catalogue titles, IDs and file assignments are maintained in the owning module under `data/archive/collections/`. `data/archive.js` is a compatibility adapter and is not a record source. This file preserves supplemental descriptions; it is not a separate runtime catalogue.
 
 ## Main video records
 
@@ -244,4 +244,4 @@ A music video by Takismana, made with footage from the Japan trip. The moving im
 - The tunnel's tape-recorder, photographer and artist are images within the work. They are not claims about the tunnel's physical properties.
 - For SHIKI and Endless Road, the present notes support only the credits and details stated above. A fuller synopsis should come from the artists or from a direct review of the videos.
 - Performance fragments 01, 03 and 04 remain unidentified by location and occasion. Do not assign them to a venue or event without evidence.
-- Keep catalogue IDs, titles, authors and file assignments in data/archive.js. Update that file when the authoritative record changes.
+- Keep catalogue IDs, titles, authors and file assignments in the matching data/archive/collections/ module. Do not edit data/archive.js; it is the compatibility adapter for existing consumers.
