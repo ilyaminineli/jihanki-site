@@ -95,7 +95,7 @@ No date, place, event, relationship or media path was guessed to clear these fai
 
 ## Latest exact-head verification — 7 December 2026
 
-**Verified source head:** `d37208a48b21d03667d161bad5b48c45f01e04eb`.
+**Tested implementation head:** `cbbd068cdda4b82933b897c057e96d2594f274cf`. The current branch head advanced afterward to `d37208a48b21d03667d161bad5b48c45f01e04eb` in a documentation-only audit update; no application/test source changed between those heads.
 
 The branch now also includes `js/archive-catalogue.js`, a read-only lookup layer over the original archive globals. It exposes ordered groups, `all()`, `get(id)`, `group(name)`, `byCategory(category)` and `count()`. It does not duplicate catalogue records or change canonical ownership; the nine collection modules remain the record sources and `data/archive.js` remains the compatibility adapter.
 
