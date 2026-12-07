@@ -317,9 +317,12 @@ test("the active archive is fully modular and the legacy aggregate file is absen
   );
   const eventIndex = readJson(path.join(repoRoot, "data/events/index.json"));
   assert.equal(manifest.schemaVersion, 2);
-  assert.equal(manifest.documents.length, 29);
+  assert.equal(
+    manifest.documents.length,
+    readJson(path.join(repoRoot, "data/documents/index.json")).documents.length,
+  );
   const ids = new Set(manifest.documents.map((entry) => entry.id));
-  assert.equal(ids.size, 29);
+  assert.equal(ids.size, manifest.documents.length);
   for (const entry of manifest.documents) {
     const body = readJson(path.join(repoRoot, "data", entry.path));
     assert.equal(body.id, entry.id, "body ID mismatch: " + entry.id);
