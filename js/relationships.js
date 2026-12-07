@@ -162,6 +162,7 @@
       excludedRecordIds: Array.isArray(event.excludedRecordIds)
         ? event.excludedRecordIds.slice()
         : [],
+      sourceDateConflict: event.sourceDateConflict ? { ...event.sourceDateConflict } : null,
       sourceDocuments: Array.isArray(event.sourceDocuments)
         ? event.sourceDocuments.map((source) => ({
             ...source,
