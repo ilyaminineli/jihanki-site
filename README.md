@@ -16,7 +16,7 @@ The eight physical selectors open photographs, video, music, sound, UTAU, docume
 
 Saved works, shelves, receipts, visitor history and acoustic traces stay in the browser. Sound Lab is one integrated Acoustic Field: recordings are navigated by canonical place and archive relationships, loaded into a three-source experimental instrument, and preserved as local traces. Event recordings retain their dates and context; composed musical releases remain in the MUSIC archive.
 
-## Repository map
+<!-- ## Repository map
 
 | Path                                                                         | Contents                                                                                                                           |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -45,7 +45,7 @@ Saved works, shelves, receipts, visitor history and acoustic traces stay in the 
 | `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`                                | Collaborator playtest protocol                                                                                                     |
 | `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md`                               | Audio provenance, shared mute contract and sound cues                                                                              |
 | `.github/workflows/validate-archive.yml`                                     | Automated Node syntax and archive validation                                                                                       |
-| `sw.js`                                                                      | Offline app-shell and runtime caching                                                                                              |
+| `sw.js`                                                                      | Offline app-shell and runtime caching                                                                                              | -->
 
 ## Structured archive content
 
@@ -53,6 +53,6 @@ Saved works, shelves, receipts, visitor history and acoustic traces stay in the 
 
 **Status:** Experimental and actively maintained.
 
-## Project documentation
+<!-- ## Project documentation
 
-Start with the [documentation index](docs/README.md). The current experience direction is the [Living Archive and Systemic Experience Research](docs/design/research/2026-12-05-JIHANKI-LIVING-ARCHIVE-REINVENTION-RESEARCH.md), its [design specification](docs/superpowers/specs/2026-12-05-jihanki-living-archive-design.md), and the [M11–M17 implementation plan](docs/superpowers/plans/2026-12-05-jihanki-living-archive-plan.md). For current boot/runtime ownership and visitor navigation, use the [Runtime and Visitor Experience Map](docs/implementation/RUNTIME_AND_VISITOR_EXPERIENCE_MAP.md). Content contributors should begin with the [authoring guide](docs/authoring/README.md).
+Start with the [documentation index](docs/README.md). The current experience direction is the [Living Archive and Systemic Experience Research](docs/design/research/2026-12-05-JIHANKI-LIVING-ARCHIVE-REINVENTION-RESEARCH.md), its [design specification](docs/superpowers/specs/2026-12-05-jihanki-living-archive-design.md), and the [M11–M17 implementation plan](docs/superpowers/plans/2026-12-05-jihanki-living-archive-plan.md). For current boot/runtime ownership and visitor navigation, use the [Runtime and Visitor Experience Map](docs/implementation/RUNTIME_AND_VISITOR_EXPERIENCE_MAP.md). Content contributors should begin with the [authoring guide](docs/authoring/README.md). -->
