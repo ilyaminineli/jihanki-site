@@ -592,7 +592,7 @@ test("import rejects malformed envelope metadata without changing current save o
   const invalidEnvelopes = [
     { ...valid, format: "other-format" },
     { ...valid, schemaVersion: "not-a-version" },
-    { ...valid, worldId: "" },
+    { ...valid, worldId: "another-world" },
     { ...valid, state: [] },
     { ...valid, state: { ...valid.state, schemaVersion: 99 } },
   ];
