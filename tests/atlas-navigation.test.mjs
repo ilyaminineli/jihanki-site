@@ -374,7 +374,11 @@ test("Atlas source records have a contextual Back action while X remains a close
   assert.match(machine, /function closeArtifact\(/);
   assert.match(
     machine,
-    /document\s*\.getElementById\("artifact-close"\)\s*\.addEventListener\("click",\s*\(\)\s*=>\s*\{\s*playCabinetPressCue\(\);\s*closeArtifact\(\);\s*\}\)/,
+    /document\s*\.getElementById\("artifact-close"\)\s*\.addEventListener\("click", closeArtifact\)/,
+  );
+  assert.match(
+    machine,
+    /artifactClose\?\.addEventListener\("click", playCabinetPressCue\)/,
   );
   assert.match(
     machine,

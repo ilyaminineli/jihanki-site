@@ -2152,22 +2152,20 @@
       window.JIHANKI_ANOMALIES.maybe("pickup");
   });
 
+  artifactClose?.addEventListener("click", playCabinetPressCue);
   document
     .getElementById("artifact-close")
-    .addEventListener("click", () => {
-      playCabinetPressCue();
-      closeArtifact();
-    });
+    .addEventListener("click", closeArtifact);
   artifactWidthToggle?.addEventListener("click", () => {
     if (!desktopArtifactMedia.matches) return;
     const isWide = artifactWindow?.classList.contains("artifact-window--wide");
     setArtifactWideMode(!isWide, true);
   });
   artifact.addEventListener("click", (event) => {
-    if (event.target === artifact) {
-      playCabinetPressCue();
-      closeArtifact();
-    }
+    if (event.target === artifact) playCabinetPressCue();
+  });
+  artifact.addEventListener("click", (event) => {
+    if (event.target === artifact) closeArtifact();
   });
   artifactContent.addEventListener("click", (event) => {
     if (
