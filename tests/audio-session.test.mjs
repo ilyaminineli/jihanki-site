@@ -304,6 +304,12 @@ test("document-level press feedback covers cabinet buttons and preserves bespoke
 
   const firstControl = makeControl();
   const secondControl = makeControl();
+  let publicApiCalls = 0;
+  const originalSfx = audio.sfx;
+  audio.sfx = function (name, sourceControl) {
+    if (name === "button") publicApiCalls += 1;
+    return originalSfx.call(this, name, sourceControl);
+  };
   press(firstControl);
   press(secondControl);
   assert.deepEqual(
@@ -335,6 +341,11 @@ test("document-level press feedback covers cabinet buttons and preserves bespoke
     FakeAudio.playedSources.length,
     4,
     "a new button still sounds immediately after a different cue type",
+  );
+  assert.equal(
+    publicApiCalls,
+    4,
+    "the document listener routes each press through the public audio API",
   );
 
   press(makeControl({ cue: "custom" }));

@@ -755,7 +755,7 @@
         control.getAttribute?.("data-jihanki-sfx") === "custom"
       )
         return;
-      sfx("button", control);
+      window.JIHANKI_AUDIO?.sfx?.("button", control);
     },
     true,
   );
