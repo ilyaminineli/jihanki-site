@@ -267,11 +267,12 @@ test("Sound Lab mobile stylesheet provides 44px targets and removes nested recor
     new URL("../css/sound-lab.css", import.meta.url),
     "utf8",
   );
-  const compact = css.replace(/\\s+/g, "");
+  const compact = css.split(/\s+/).join("");
   const mobileStart = css.lastIndexOf("@container sound-lab (max-width: 759px)");
   const mobile = css
     .slice(mobileStart < 0 ? 0 : mobileStart)
-    .replace(/\\s+/g, "");
+    .split(/\s+/)
+    .join("");
 
   // The current design uses container queries; control target sizing remains
   // shared with desktop rather than duplicated in a viewport-only media query.
@@ -288,7 +289,7 @@ test("Sound Lab mobile stylesheet provides 44px targets and removes nested recor
     ".sound-saved-trace button",
   ]) {
     assert.ok(
-      compact.includes(selector.replace(/\\s+/g, "")),
+      compact.includes(selector.split(/\s+/).join("")),
       "shared control sizing rule is present for " + selector,
     );
   }
