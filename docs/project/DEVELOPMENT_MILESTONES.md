@@ -1,0 +1,317 @@
+# JIHANKI — Main Development Milestones
+
+**Strategic baseline:** 7 December 2026  
+**Direction:** Archive-first living world / liminal immersive sim  
+**Status:** Owner-directed roadmap v1 — awaiting comparison with the forthcoming Deep Learning Mode strategy  
+**Working branch:** **game-design** only  
+**Player-facing application:** Existing JIHANKI cabinet in index.html  
+**Primary target:** Mobile browser, with desktop parity
+
+## 1. Project direction
+
+JIHANKI is a living archive that behaves as a world. It is not an archive website with a game placed on top, nor a separate game that borrows archive assets. Its photographs, films, recordings, documents, dates, places, visits, creative works, relationships and machine states form the material from which exploration is built.
+
+The archive provides what can be encountered and what can be known. The machine provides the world's operating grammar. The visitor discovers how materials relate by moving through them, inspecting, listening, comparing, following routes, operating meaningful mechanisms, collecting traces and returning with context.
+
+The intended result is a liminal, quietly uncanny immersive-sim experience grounded in actual material. Its mystery must come from the arrangement, recurrence, absence, perspective and interaction of real records and clearly labelled fiction—not from invented facts or arbitrary obscurity.
+
+**The main production sequence is:**
+
+1. Reconcile the evidence and confirm the event chronology.
+2. Define the world's event, day, place and relationship structure.
+3. Make the archive catalogue modular without breaking existing visitors or IDs.
+4. Attach a controlled set of contextual interactions to canonical entities.
+5. Make the existing machine and environment respond through understandable rules.
+6. Prove the approach through one source-rich, integrated immersive-sim slice.
+7. Test it with unfamiliar visitors, improve the authoring workflow and expand carefully.
+
+This sequence makes information quality and provenance a design dependency, not a cleanup task performed after gameplay.
+
+## 2. Binding architecture and editorial invariants
+
+### One application, one world
+
+- The existing JIHANKI cabinet is the only player-facing application and persistent frame.
+- Keep scenes and internal spaces inside the existing CRT/cabinet surfaces. Reuse the existing machine-owned artifact window for expanded reading and inspection.
+- Do not create a second game page, app shell, iframe, replacement navigation system or duplicate modal.
+- Code and data should be modular internally while the visitor experiences one continuous machine-world.
+
+### One owner per fact
+
+- Canonical archive records and stable IDs remain in the current archive catalogue until a reviewed migration proves parity.
+- Long-form documents and dated/event bodies remain in their established document/event systems. M10 modular documents are complete; do not redo that migration.
+- Generated indexes are projections, not second source stores. Rebuild them with their existing builders; do not hand-edit them.
+- Typed archive relationships remain in one relationship graph. A shared place or nearby timestamp does not by itself prove that two records belong to the same event.
+- Game scenes and experience definitions reference canonical IDs. They must not duplicate source records or silently alter documentary metadata.
+- Visitor notes, paths, collection, receipts and game progression remain visitor-local and distinct from canonical archive facts and archive stock/transactions.
+
+### Truth, provenance and uncertainty
+
+Every piece of material must be classifiable as one of:
+
+- **Documentary:** directly supported by a source, media item or verifiable record.
+- **Recollection / testimony:** a person's account, memory or identification, attributed to its source.
+- **Supported inference:** a conclusion supported by multiple pieces of evidence but not directly stated by one source.
+- **Uncertain:** plausible but unresolved identification, chronology, location or relationship.
+- **Interpretive:** a deliberately authored reading or association.
+- **Fictional:** invented machine-world content, explicitly framed as fiction.
+- **Visitor-authored:** a visitor's own note, hypothesis or impression.
+
+Do not silently promote any layer into another. Unknown values may remain unknown. Completeness is not a demand to fill every field.
+
+### Keep different kinds of time separate
+
+At minimum, distinguish:
+
+1. Media capture time (DateTimeOriginal, filename label and any verified timezone/clock note).
+2. Event occurrence time (when the represented event happened).
+3. Day or temporal chapter (the editorial grouping for the material).
+4. Document creation, transcription, import or upload time.
+5. Inscriptions or dates depicted inside the media.
+
+These values can differ. Preserve original sources and precision; do not apply a blanket timezone conversion or infer a precise event time from a photo filename.
+
+### Event and place structure
+
+- A **day** is a temporal chapter or grouping, not automatically one event.
+- An **event** is an identifiable occurrence and may span multiple days.
+- A day may contain several events; one record may relate to several events when evidence supports it.
+- A **place** is a separately identifiable geographical entity with its own name, precision and source basis.
+- A **route** is an ordered sequence of supported place/segment references, not simply a line drawn between nearby GPS points.
+- Media and documents are linked to events and places by IDs; they are not copied into event folders as duplicate records.
+
+Folders help people author and review material. Stable IDs and typed references express the world.
+
+## 3. Current repository baseline
+
+The following is the inspected repository state, not a proposed greenfield design:
+
+- Canonical catalogue records live in `data/archive/collections/*.js`; `data/archive.js` is a compatibility adapter exposing the original public globals.
+- M10 already moved long-form documents to independent bodies with manifests and generated indexes under data/documents/.
+- data/events/ already contains date-oriented event/diary material and an event index. Treat the index as a generated projection, not as another body store.
+- Editorial/provenance sidecars already exist under data/editorial/.
+- Typed record/place relationships and trails already exist under data/relationships/.
+- Game definitions and schemas already exist under data/game/.
+- Archive, geography, chronology, discovery, relationship, sound, machine and game runtime modules already exist.
+- The classic game engine loaded by index.html is the production runtime authority. The separate, unmounted ESM game path and its legacy save namespace remain unresolved legacy material; do not delete or migrate them without a tested decision.
+
+### Existing playable material
+
+The latest documented runtime verification snapshot is commit d020a9c9cac17c8988cae0c8c657ca61b7bce05a. At that snapshot, the existing in-cabinet experience includes Cabinet Forecourt, Return Channel and Memory Weave. Three Marks is an implemented fictional mechanism investigation. Memory Weave uses canonical archive material and two source-qualified connections:
+
+- uno-misaki-two-views — documentary connection between photo-251 and photo-206.
+- uno-misaki-field-to-work — interpretive connection involving daily-2026-07-25, sound-12 and tunnel.
+
+The exact-head Archive/Browser workflow recorded in the Work Board passed 150/150 Node tests and its listed production, index, offline-shell, interface, media and desktop/mobile Chromium jobs. That is automated evidence only. It does not establish unfamiliar-player comprehension, physical-device acceptance, real screen-reader acceptance or owner visual acceptance. M11 remains open for those matters and for the legacy-save decision.
+
+Do not rebuild these scenes or connections because an older prompt describes an earlier prototype. Do not expand the room count as a substitute for evaluating the current experience.
+
+### Existing archive reconciliation baseline
+
+The 7 December photo reconciliation records 282 catalogue photo entries, 18 newly imported records (photo-272–photo-289), 63 media-file moves, 40 images held for unidentified dates and a media manifest checked against the Git tree. Its documented 16 unresolved location fields are to be rechecked against the current catalogue before making edits; the note is an audit record, not permission to guess.
+
+The five supplied EXIF exports contain 2,340 photo entries: 1,299 include GPS coordinates, 2,324 include DateTimeOriginal, and 1,041 have no GPS coordinates. The filenames are unique across these exports. These are source observations, not a claim that every coordinate identifies a visit or that every image without GPS lacks a usable place from other evidence.
+
+## 4. Main milestones
+
+Milestones describe outcomes and evidence gates, not calendar deadlines. A milestone is not complete because a document or source file exists; its acceptance evidence must be recorded.
+
+## M11 — Evidence and event reconciliation
+
+**Status: IN PROGRESS**
+
+**Purpose:** Establish the trustworthy information baseline from the actual archive, dated accounts, media, EXIF exports and owner recollections before defining more gameplay.
+
+**Work**
+
+- Audit the current archive, event/day bodies, documents, relationships, media manifest and current review notes. Resolve discrepancies against exact source paths and stable IDs.
+- Reconcile the five EXIF exports with existing records. Keep raw filename, DateTimeOriginal, GPS coordinates, horizontal accuracy and altitude distinct.
+- Flag in-flight or implausible coordinate/altitude records, low-accuracy GPS and filename/EXIF conflicts for review. Do not convert them into ground locations automatically.
+- Reconcile event dates, date ranges, event sequence, participants/credits, places and media links using direct evidence and attributed recollection.
+- Maintain an explicit owner-confirmation queue for uncertain events and locations. Ask specific questions grouped by date/cluster; do not commit the proposed answer until the owner confirms it.
+- Preserve the distinction between a dated diary, an event, a day chapter, a photo capture and a date written inside a photograph.
+- Re-run the uncoached evaluation of the existing investigations and maintain the open runtime/save decision from the current M11 record.
+
+**Acceptance**
+
+- Every change is traceable to a canonical source and stable ID.
+- Confirmed facts, attributed memories, supported inferences, uncertain fields and fiction are clearly distinguished.
+- All unresolved/high-impact questions are visible in a review queue with evidence and an owner decision status.
+- GPS values and accuracy are preserved as supplied; no missing GPS is fabricated.
+- The current investigations, archive viewer, map, chronology, controls and return paths remain intact.
+- Human, browser, automated, assistive-technology and owner evidence are reported separately.
+
+## M12 — Event, day, place and route model
+
+**Purpose:** Make the archive's temporal and geographical structure explicit enough to support navigation, event dossiers and later systemic interactions.
+
+**Work**
+
+- Define and document the schema boundaries for day chapters, event occurrences, place entities and route segments before moving data.
+- Establish stable IDs and typed references. Keep day chapters and event occurrences distinct; support multi-day events and multiple events within one day.
+- Give date and location fields explicit precision/provenance. Support approximate ranges, city/region-only assignments and unresolved positions without pretending to have exact coordinates.
+- Separate raw GPS evidence from a human-reviewed place assignment. Record accuracy, attribution and review state where supported by the eventual schema.
+- Build event/day dossiers from existing sources: summary, date precision, locations, participants/credits, media/documents, sequence, relationship references, evidence, open questions and optional experience opportunities.
+- Keep the current event index generated from canonical sources; do not create a duplicate prose store or hand-edit projections.
+- Pilot the model on one well-documented cluster only after the owner confirmation gate is satisfied.
+
+**Acceptance**
+
+- A contributor can follow an event/day/place reference to its canonical source material.
+- One event can span days and one day can contain multiple events without duplicating media.
+- Event, capture, inscription and import dates are not conflated.
+- Every location assignment carries an appropriate spatial precision and evidence status.
+- The existing chronology, Memory Map, event reader and archive viewer continue to work.
+
+## M13 — Modular archive catalogue and authoring foundation
+
+**Purpose:** Make the canonical catalogue safely maintainable and reusable without breaking its existing consumers.
+
+**Current checkpoint — 7 December 2026:** the first bounded source-group pilot has separated the existing nine catalogue groups into `data/archive/collections/*.js`, retained `data/archive.js` as the legacy-global adapter, and added an immutable baseline fixture, 383-row migration ledger and field-for-field parity tests. The 383-record parity test and 191-test regression suite pass; production game validation, generated document indexes, the 81-dependency offline shell, interface checks and desktop/mobile Chromium pass. The archive integrity validator still reports unresolved source/reference inconsistencies (captured in the catalogue parity and stability report). This is not full M13 acceptance. M12 remains the governing gate; do not expand to additional runtime/module decomposition or retire the adapter until the integrity findings are evidence-resolved and exact-head CI is green.
+
+**Work**
+
+- Produce a read-only inventory of record IDs, types, fields, media paths, date precision, place/event/document references, relationships and all runtime call sites.
+- Identify duplicate IDs, dangling references, absent media, stale paths, malformed or inconsistent metadata and ambiguous ownership. Report candidates; do not auto-merge.
+- Define the target record schema and a field-by-field legacy mapping from the actual catalogue.
+- Add a compatibility facade/adapter and exact parity tests before moving source records.
+- Pilot a small event cluster, compare every public field and verify archive/map/chronology/search/category/media/game behavior.
+- Expand incrementally by coherent event/day groups, retaining stable IDs and the existing API during transition.
+- Keep data/archive.js until every consumer has migrated and parity plus exact-head browser/CI evidence is demonstrated. Remove it only in a separate reviewed change.
+- Stabilise schemas, validators, templates, index generation and a documented CLI workflow. Evaluate a graphical workbench only if repeated authoring needs justify it.
+
+**Acceptance**
+
+- No stable ID, source path or visitor-visible field changes unintentionally.
+- Legacy and modular catalogue data are equivalent for every retained field.
+- All existing consumers use one canonical owner and all media/reference checks pass.
+- A contributor can create or edit one entity, validate it and preview it in the existing cabinet with a reviewable Git diff.
+
+## M14 — Entity affordances and shared interaction runtime
+
+**Purpose:** Let canonical archive entities support contextual actions without embedding gameplay logic in the archive record.
+
+**Work**
+
+- Define versioned, optional experience profiles for records, events, places and authored spaces only after the event and catalogue contracts are stable.
+- Each profile references canonical IDs and declares human-readable affordances, finite handler IDs, targets, preconditions, feedback, effects, persistence and return context.
+- Map every approved handler to an existing subsystem API or a deliberately scoped adapter.
+- Prefer direct archive navigation when a special action does not add meaningful agency, insight or contextual response.
+- Reject unknown handlers, broken references, unbounded expressions, executable content, runtime prompts and unsupported state changes.
+- Preserve documentary content as read-only from the game layer. Discoveries may change visitor-local state, never canonical truth.
+
+**Acceptance**
+
+- Multiple entities reuse a small, tested set of deterministic handlers.
+- Actions are context-sensitive and have meaningful targets.
+- Every action has a clear outcome, unavailable state, recovery and return path.
+- Archive records remain independently accessible and are not duplicated in game data.
+
+## M15 — Deterministic machine and environmental systems
+
+**Purpose:** Make the cabinet and its connected spaces respond coherently through authored, understandable rules.
+
+**Work**
+
+- Audit the current owner of each system: machine state, inventory, receipts, memory traces, field impressions, personality, anomalies, quiet signals, audio, geography, chronology and maintenance.
+- Document triggers, inputs, outputs, state ownership, persistence, cooldowns, reset/recovery, accessibility, save compatibility and dependencies.
+- Consolidate duplicated state or behavior only after caller, storage and test audits.
+- Make responses deterministic and attributable to a real visitor action, archive relationship or declared machine state.
+- Preserve silence and inactivity as valid states. Sound is optional and the shared mute/accessibility setting remains authoritative.
+- Treat local visitor history as local; never imply global activity, server memory or surveillance.
+
+**Acceptance**
+
+- Every systemic response has an explicit trigger, state owner, feedback, persistence and reset rule.
+- A visitor can understand why the machine changed, even if its artistic meaning remains open.
+- Save compatibility, mute, foreground audio, keyboard/touch, reduced motion and recovery paths are preserved.
+
+## M16 — Integrated archive-first immersive-sim slice
+
+**Purpose:** Prove that the archive, machine and contextual interactions form one explorable world through a single, well-supported source cluster.
+
+**Work**
+
+- Select a cluster only after its event, date, place and relationship evidence has passed M11–M12 review.
+- Start from the actual records and the visitor's possible approaches: map, chronology, category, search, relationship, comparison, listening, collection or an in-cabinet scene.
+- Design more than one supported way to reach meaningful understanding or change state. Do not force all visitors through one quest chain.
+- Use spatial composition, objects, sound, mechanism and machine response only where the source material or machine rules justify them.
+- Make an individual record encounter worthwhile without requiring puzzle completion.
+- Keep any authored impossible space or fictional mechanism identifiable as fiction, and ensure its rules remain internally consistent.
+- Rework or retain existing investigations based on M11 evidence; do not presume that more rooms, collectibles, lore or UI are required.
+
+**Acceptance**
+
+- The experience is wholly inside the existing cabinet and uses canonical IDs.
+- Visitors can discover the cluster through multiple legitimate routes.
+- The archive, place, chronology, sound and machine response feel like one coherent world.
+- Quiet browsing and listening remain valid complete experiences.
+- Documentary truth, recollection, inference, uncertainty, interpretation, fiction and visitor notes remain distinguishable.
+- The slice demonstrates understandable state changes and reversible failure/recovery.
+
+## M17 — Human acceptance, stewardship and careful expansion
+
+**Purpose:** Validate the experience with real visitors and establish the evidence-based process for future additions.
+
+**Work**
+
+- Conduct uncoached sessions with visitors unfamiliar with the project. Observe discovery, comprehension, interest, confusion, memory and voluntary return—not only task completion.
+- Test mobile first and desktop parity, keyboard-only, screen readers, muted audio and reduced motion with actual devices/assistive technology where available.
+- Separate deliberate wandering from disorientation and inaccessible controls from low engagement.
+- Remove or redesign actions that visitors cannot discover, understand or connect to source material.
+- Reconcile test evidence, owner corrections, feature registry, milestones and role handoffs at the exact accepted commit.
+- Expand only the content types, event clusters and systems that have passed the relevant gates. Preserve a low-friction path for quiet archive visitors.
+- Maintain a contributor workflow for event dossiers, location review, provenance, relationships, experience profiles and validation. Do not introduce a hosted CMS/backend without a separate decision.
+
+**Acceptance**
+
+- A first-time visitor can begin without a long tutorial and can explain at least one meaningful connection or machine response.
+- Visitors experience one machine/archive, not a website plus a detached game.
+- The experience remains worthwhile without solving a puzzle or enabling audio.
+- Accessibility, local privacy, source integrity and return behavior are verified.
+- Automated, browser, device, assistive-technology, human and owner acceptance are reported as separate evidence classes.
+
+## 5. Execution order and hold points
+
+**Primary order:** M11 → M12 → M13 → M14 → M15 → M16 → M17.
+
+Parallel read-only research and design can happen where it does not make conflicting assumptions. Source migration, new event truth, new relationships and production experience profiles must wait for the relevant schema, evidence and approval gates.
+
+Do not:
+
+- redo completed M10 document modularisation;
+- start a wholesale data/archive.js split before M13 inventory/parity;
+- create a production data/experience/ tree before M14 schema, validator, handler map and pilot;
+- generate missing event dates, GPS, people, routes, chronology or relationships;
+- add more rooms/quests/mechanics to avoid evaluating the current experience;
+- build a second player-facing app or generic simulation engine;
+- treat the Deep Research report as a repository audit (it explicitly lacked repository access).
+
+## 6. Strategic review checkpoint
+
+This is the current owner-directed v1 baseline. The owner intends to provide a separate strategy produced by Deep Learning Mode later. When received:
+
+1. Compare its proposals against this roadmap, current code/data and owner-correction briefs.
+2. Classify each point as compatible, useful refinement, conflicting, unsupported by repository evidence or requiring an owner decision.
+3. Preserve the existing invariants unless the owner explicitly changes them.
+4. Update this roadmap and the architecture/implementation plan together; do not let competing "main" strategies persist.
+5. Record what changed, why, and which milestone gates are affected.
+
+Until that review happens, this roadmap is the active working direction—not a claim that every design proposal is irrevocably frozen.
+
+## 7. Historical roadmap and active references
+
+Milestones M0–M9 describe earlier project phases. M10 (Modular Document Architecture) is complete. These are historical context, not open work to restart. The full pre-archive-first roadmap is preserved in [the historical copy](DEVELOPMENT_MILESTONES_PRE_ARCHIVE_FIRST_2026-12-05.md).
+
+Use the following as the current working set:
+
+- [Archive-to-Immersive-Sim Architecture Blueprint](../superpowers/specs/2026-12-07-jihanki-archive-to-immersive-sim-architecture.md)
+- [Archive-first Event and Catalogue Execution Plan](../superpowers/plans/2026-12-07-jihanki-archive-authoring-and-modularisation-plan.md)
+- [Authoring and Content Maintenance](../authoring/README.md)
+- [Gameplay Direction and Binding Decisions](../design/JIHANKI_GAMEPLAY_DIRECTION.md)
+- [Machine Integration Contract](JIHANKI_MACHINE_INTEGRATION_CONTRACT.md)
+- [Runtime and Visitor Experience Map](../implementation/RUNTIME_AND_VISITOR_EXPERIENCE_MAP.md)
+- [Agent Delegation Guide](../agents/AGENT_DELEGATION_GUIDE.md)
+- [Agent Prompt Library](../agents/prompts/README.md)
+- [Japan Photo Location, Chronology and Folder Reconciliation](../PHOTO_LOCATION_RECONCILIATION_2026-12-07.md)
+- [EXIF Export Review and Owner Questions](../PHOTO_GEOLOCATION_EXPORT_REVIEW_2026-12-07.md)
