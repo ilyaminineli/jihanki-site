@@ -293,15 +293,15 @@ test("Sound Lab mobile stylesheet provides 44px targets and removes nested recor
     );
   }
   assert.ok(
-    mobile.includes(".sound-field-layout{grid-template-columns:minmax(0,1fr)}"),
+    mobile.includes(".sound-field-layout{grid-template-columns:minmax(0,1fr);}"),
     "narrow containers collapse the field layout to one column",
   );
   assert.ok(
-    mobile.includes(".sound-record-strip{max-height:none;overflow:visible}"),
+    mobile.includes(".sound-record-strip{max-height:none;overflow:visible;}"),
     "narrow containers remove nested record scrolling",
   );
   assert.ok(
-    mobile.includes(".sound-layer-controls{grid-template-columns:repeat(2,minmax(0,1fr))}"),
+    mobile.includes(".sound-layer-controls{grid-template-columns:repeat(2,minmax(0,1fr));}"),
     "narrow containers reflow the instrument controls",
   );
   assert.ok(
