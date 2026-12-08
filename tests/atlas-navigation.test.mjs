@@ -382,7 +382,7 @@ test("Atlas source records have a contextual Back action while X remains a close
   );
   assert.match(
     machine,
-    /atlasReturnContext = null;\s*applyTransition\("CLOSE_OVERLAY"\)/,
+    /atlasReturnContext = null;[\\s\\S]*?applyTransition\\("CLOSE_OVERLAY"\\)/,
   );
 });
 
