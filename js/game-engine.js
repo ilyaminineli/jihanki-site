@@ -145,6 +145,7 @@
     if (!Array.isArray(mechanisms))
       errors.push("world.mechanisms must be an array when supplied");
     const mechanismIds = new Set();
+    const mechanismsById = new Map();
     const mechanismFlagOwners = new Map();
     const mechanismInputs = new Map();
     for (const [mechanismIndex, mechanism] of (Array.isArray(mechanisms) ? mechanisms : []).entries()) {
