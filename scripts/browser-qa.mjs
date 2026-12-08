@@ -2717,6 +2717,7 @@ async function runViewport(browser, spec) {
   // One page-wide observer audits the shared press cue across independent modules.
   await page.evaluate(() => {
     window.__jihankiButtonCueCount = 0;
+    window.__jihankiButtonSfxCallCount = 0;
     const originalPlay = HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play = function (...args) {
       const source = String(this.currentSrc || this.src || "");
@@ -2724,6 +2725,13 @@ async function runViewport(browser, spec) {
         window.__jihankiButtonCueCount += 1;
       return originalPlay.apply(this, args);
     };
+    const originalSfx = window.JIHANKI_AUDIO?.sfx;
+    if (typeof originalSfx === "function") {
+      window.JIHANKI_AUDIO.sfx = function (name, ...args) {
+        if (name === "button") window.__jihankiButtonSfxCallCount += 1;
+        return originalSfx.call(this, name, ...args);
+      };
+    }
   });
   const gameCueCountBefore = await page.evaluate(
     () => window.__jihankiButtonCueCount || 0,
@@ -2910,9 +2918,12 @@ async function runViewport(browser, spec) {
 
   // Sound Lab is dynamically rendered into the same artifact window; its view
   // controls must receive the same press feedback as cabinet and game buttons.
-  const soundLabCueCountBefore = await page.evaluate(
-    () => window.__jihankiButtonCueCount || 0,
-  );
+  await page.evaluate(() => window.JIHANKI_AUDIO?.toggleMute?.(false));
+  const soundLabCueBefore = await page.evaluate(() => ({
+    play: window.__jihankiButtonCueCount || 0,
+    calls: window.__jihankiButtonSfxCallCount || 0,
+    muted: window.JIHANKI_AUDIO?.isMuted?.() ?? null,
+  }));
   await activate(page.locator('[data-home-action="installation"]'));
   await page.locator("#artifact .sound-installation").waitFor({
     state: "visible",
@@ -2920,19 +2931,32 @@ async function runViewport(browser, spec) {
   });
   await activate(page.locator('#artifact [data-sound-view="instrument"]'));
   await page.waitForFunction(
-    (before) => (window.__jihankiButtonCueCount || 0) > before,
-    soundLabCueCountBefore,
+    (before) => (window.__jihankiButtonSfxCallCount || 0) > before,
+    soundLabCueBefore.calls,
     { timeout: 5000 },
   );
-  const soundLabCueCountAfter = await page.evaluate(
-    () => window.__jihankiButtonCueCount || 0,
-  );
-  if (soundLabCueCountAfter <= soundLabCueCountBefore)
-    fail(spec.name + ": Sound Lab view buttons did not play the cabinet press cue.");
+  const soundLabCueAfter = await page.evaluate(() => ({
+    play: window.__jihankiButtonCueCount || 0,
+    calls: window.__jihankiButtonSfxCallCount || 0,
+    muted: window.JIHANKI_AUDIO?.isMuted?.() ?? null,
+  }));
+  if (soundLabCueAfter.calls <= soundLabCueBefore.calls)
+    fail(spec.name + ": Sound Lab controls did not call the shared button cue.");
+  if (soundLabCueAfter.muted)
+    fail(spec.name + ": Sound Lab press cue was muted during browser QA.");
+  if (soundLabCueAfter.play <= soundLabCueBefore.play)
+    fail(
+      spec.name +
+        ": Sound Lab called the button SFX API but did not attempt button-sound playback (" +
+        JSON.stringify({ before: soundLabCueBefore, after: soundLabCueAfter }) +
+        ").",
+    );
   mapFitAudit.push({
     soundLabButtonFeedback: {
-      observed: soundLabCueCountAfter > soundLabCueCountBefore,
-      presses: soundLabCueCountAfter - soundLabCueCountBefore,
+      observed: soundLabCueAfter.calls > soundLabCueBefore.calls,
+      sfxCalls: soundLabCueAfter.calls - soundLabCueBefore.calls,
+      playbackAttempts: soundLabCueAfter.play - soundLabCueBefore.play,
+      muted: soundLabCueAfter.muted,
     },
   });
   await activate(page.locator("#home-button"));
