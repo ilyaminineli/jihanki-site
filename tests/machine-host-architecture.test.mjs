@@ -702,7 +702,8 @@ test("the machine exposes a guarded contextual Atlas adapter with an exact sourc
   assert.ok(machine.includes('String(activeArtifact?.item?.id || "") !== id'));
   assert.ok(machine.includes("openAtlasFromRecord,"));
   assert.ok(machine.includes("function returnToExperienceRecord()"));
-  assert.ok(machine.includes("if (!rememberAtlasReturn()) return false;"));\n  assert.ok(machine.includes("openItem(record);"));
+  assert.ok(machine.includes("if (!rememberAtlasReturn()) return false;"));
+  assert.ok(machine.includes("openItem(record);"));
   assert.ok(machine.includes("data-return-experience-record"));
   assert.ok(machine.includes("window.JIHANKI_EXPERIENCE?.renderForRecord?.(item.id)"));
   assert.ok(machine.includes("preserveExperienceReturn: options.preserveExperienceReturn === true"));

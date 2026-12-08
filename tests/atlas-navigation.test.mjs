@@ -380,10 +380,9 @@ test("Atlas source records have a contextual Back action while X remains a close
     machine,
     /artifactClose\?\.addEventListener\("click", playCabinetPressCue\)/,
   );
-  assert.match(
-    machine,
-    /atlasReturnContext = null;[\\s\\S]*?applyTransition\\("CLOSE_OVERLAY"\\)/,
-  );
+  assert.ok(machine.includes("atlasReturnContext = null;"));
+  assert.ok(machine.includes("if (!preserveExperienceReturn) experienceReturnContext = null;"));
+  assert.ok(machine.includes('applyTransition("CLOSE_OVERLAY")'));
 });
 
 test("Atlas scripts and styles are registered before the machine controller", async () => {
