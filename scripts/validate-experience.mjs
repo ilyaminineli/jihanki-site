@@ -50,7 +50,27 @@ const machineState = {
   purchasePending: false,
   transaction: { status: "idle" },
 };
-context.JIHANKI_MACHINE = { getState: () => machineState };
+context.JIHANKI_MACHINE = {
+  getState: () => machineState,
+  // This static validator cannot open a browser artifact window. Model the
+  // machine-owned admission contract for a reviewed canonical source record,
+  // while still requiring its real typed relationship edges to exist.
+  canOpenAtlasFromRecord(view, recordId) {
+    const record = context.JIHANKI_ARCHIVE_CATALOGUE?.get?.(recordId) ||
+      context.JIHANKI_ARCHIVE?.find((item) => item.id === recordId) || null;
+    const hasLinks =
+      record && (context.JIHANKI_RELATIONSHIPS?.links?.(record) || []).length > 0;
+    const allowed = (context.JIHANKI_ATLAS?.views?.() || []).some(
+      (entry) => entry.id === view,
+    );
+    return hasLinks && allowed
+      ? { available: true, reason: null }
+      : {
+          available: false,
+          reason: !record ? "source-record-not-found" : !hasLinks ? "no-source-relationships" : "unsupported-atlas-view",
+        };
+  },
+};
 
 if (!experience || typeof experience.validateProfiles !== "function") {
   console.error("The M14 experience runtime did not register.");
