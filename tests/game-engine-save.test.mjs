@@ -577,3 +577,73 @@ test("an existing production save always wins over a legacy ESM save", async () 
     "skipped-existing-production-save",
   );
 });
+
+
+test("import rejects malformed envelope metadata without changing current save or backup", async () => {
+  const api = await apiPromise;
+  const storage = new MemoryStorage();
+  const engine = api.create({ ...definition(), storage });
+  engine.collect("paper");
+  engine.save();
+  const beforeSave = storage.getItem("jihanki.game-engine.save.v1");
+  const beforeBackup = storage.getItem("jihanki.game-engine.backup.v1");
+  const valid = JSON.parse(engine.exportSave());
+
+  for (const invalid of [
+    { ...valid, format: "other-format" },
+    { ...valid, schemaVersion: "1" },
+    { ...valid, worldId: "" },
+    { ...valid, state: [] },
+    { ...valid, state: { ...valid.state, schemaVersion: 99 } },
+  ]) {
+    const result = engine.importSave(invalid);
+    assert.equal(result.accepted, false);
+    assert.equal(storage.getItem("jihanki.game-engine.save.v1"), beforeSave);
+    assert.equal(storage.getItem("jihanki.game-engine.backup.v1"), beforeBackup);
+    assert.deepEqual(plain(engine.getSnapshot().inventoryObjectIds), ["paper"]);
+  }
+});
+
+test("import validates the persistent projection before commit and preserves the active save on rejection", async () => {
+  const api = await apiPromise;
+  const storage = new MemoryStorage();
+  const engine = api.create({ ...definition(), storage });
+  engine.collect("paper");
+  engine.save();
+  const beforeSave = storage.getItem("jihanki.game-engine.save.v1");
+  const beforeBackup = storage.getItem("jihanki.game-engine.backup.v1");
+  const invalid = JSON.parse(engine.exportSave());
+  invalid.state.visitedSceneIds = ["cabinet", "unknown-scene"];
+  const result = engine.importSave(invalid);
+  assert.equal(result.accepted, false);
+  assert.equal(storage.getItem("jihanki.game-engine.save.v1"), beforeSave);
+  assert.equal(storage.getItem("jihanki.game-engine.backup.v1"), beforeBackup);
+  assert.deepEqual(plain(engine.getSnapshot().inventoryObjectIds), ["paper"]);
+});
+
+test("export includes only persistent inventory and remains importable", async () => {
+  const api = await apiPromise;
+  const storage = new MemoryStorage();
+  const content = definition();
+  content.objects.push({
+    id: "temporary-token",
+    name: "Temporary Token",
+    description: "A short-lived token.",
+    truthLayer: "fictional",
+    sourceRecordIds: [],
+    inspectionText: "It will not persist.",
+    persistent: false,
+    useTargets: [],
+    sceneId: "cabinet",
+  });
+  const engine = api.create({ ...content, storage });
+  engine.collect("paper");
+  engine.collect("temporary-token");
+  const exported = JSON.parse(engine.exportSave());
+  assert.deepEqual(plain(exported.state.inventoryObjectIds), ["paper"]);
+  assert.equal(engine.importSave(exported).accepted, true);
+  assert.deepEqual(
+    plain(engine.getSnapshot().inventoryObjectIds),
+    ["paper"],
+  );
+});
