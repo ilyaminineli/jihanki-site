@@ -10,13 +10,13 @@ The project began during the July 2026 stay of Eli Minin Eli and Takismana at SA
 
 ## The experience
 
-The eight physical selectors open photographs, video, music, sound, UTAU, documents, notes and performances. Other parts of the cabinet provide the Memory Map, Chronology, Search, record relationships, Collection, receipts, Sound Lab, Archive Listening, Memory Traces and Maintenance.
+The eight physical selectors open photographs, video, music, sound, UTAU, documents, notes and performances. Other parts of the cabinet provide the Memory Map, Chronology, Search, record relationships, Collection, receipts, the integrated Acoustic Field Sound Lab, Memory Traces and Maintenance.
 
 **JIHANKI itself is the game.** The original cabinet remains on screen while the CRT shows archive records, machine interiors, clues, investigations and service views. Visitors explore within that cabinet.
 
-Saved works, shelves, receipts and visitor history stay in the browser. Sound Lab is for working with field textures and effects. Event recordings keep their dates and context; Archive Listening lists composed musical works.
+Saved works, shelves, receipts, visitor history and acoustic traces stay in the browser. Sound Lab is one integrated Acoustic Field: recordings are navigated by canonical place and archive relationships, loaded into a three-source experimental instrument, and preserved as local traces. Event recordings retain their dates and context; composed musical releases remain in the MUSIC archive.
 
-## Repository map
+<!-- ## Repository map
 
 | Path                                                                         | Contents                                                                                                                           |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -24,7 +24,8 @@ Saved works, shelves, receipts and visitor history stay in the browser. Sound La
 | `robots.txt` / `sitemap.xml`                                                 | Crawler access and canonical public-page discovery                                                                                 |
 | `game.html`                                                                  | Compatibility redirect to `index.html`; not a playable game destination                                                            |
 | `assets/`                                                                    | Cabinet artwork, placeholder and geographic reference artwork                                                                      |
-| `data/archive.js`                                                            | Stable visitor-facing catalogue records and media references                                                                       |
+| `data/archive/collections/*.js`                                              | Canonical catalogue records split by the original nine source groups; stable IDs and media references                              |
+| `data/archive.js`                                                            | Compatibility entrypoint exposing the original `window.ARCHIVE` and `window.JIHANKI_ARCHIVE` APIs                                  |
 | `data/documents/index.json`                                                  | Canonical manifest mapping stable document IDs to individual bodies and editorial sidecars                                         |
 | `data/documents/` and `data/events/`                                         | Function-organised documents and date-organised event accounts                                                                     |
 | `data/documents/search-index.json` / `data/events/index.json`                | Generated visitor search terms and event/date projection                                                                           |
@@ -44,14 +45,14 @@ Saved works, shelves, receipts and visitor history stay in the browser. Sound La
 | `docs/qa/CABINET_FORECOURT_PLAYTEST_GUIDE.md`                                | Collaborator playtest protocol                                                                                                     |
 | `docs/sound/CABINET_FORECOURT_SOUND_DESIGN.md`                               | Audio provenance, shared mute contract and sound cues                                                                              |
 | `.github/workflows/validate-archive.yml`                                     | Automated Node syntax and archive validation                                                                                       |
-| `sw.js`                                                                      | Offline app-shell and runtime caching                                                                                              |
+| `sw.js`                                                                      | Offline app-shell and runtime caching                                                                                              | -->
 
 ## Structured archive content
 
-`data/archive.js` defines catalogue records and their stable IDs. Long-form visitor content lives in one JSON body per document under `data/documents/` or `data/events/`, located by `data/documents/index.json`. The visitor reader loads a body only when its record is opened; public search uses the compact `data/documents/search-index.json`. Source provenance, claims and citations are retained in editorial sidecars under `data/editorial/documents/` and excluded from visitor rendering and search.
+`data/archive/collections/*.js` contains the canonical catalogue records, separated into the original nine source groups. `index.html` loads those modules before `data/archive.js`, which reconstructs the original stable global APIs for existing consumers. Edit the owning collection module, not the adapter. Long-form visitor content lives in one JSON body per document under `data/documents/` or `data/events/`, located by `data/documents/index.json`. The visitor reader loads a body only when its record is opened; public search uses the compact `data/documents/search-index.json`. Source provenance, claims and citations are retained in editorial sidecars under `data/editorial/documents/` and excluded from visitor rendering and search.
 
 **Status:** Experimental and actively maintained.
 
-## Project documentation
+<!-- ## Project documentation
 
-Start with the [documentation index](docs/README.md). The current experience direction is the [Living Archive and Systemic Experience Research](docs/design/research/2026-12-05-JIHANKI-LIVING-ARCHIVE-REINVENTION-RESEARCH.md), its [design specification](docs/superpowers/specs/2026-12-05-jihanki-living-archive-design.md), and the [M11–M17 implementation plan](docs/superpowers/plans/2026-12-05-jihanki-living-archive-plan.md). For current boot/runtime ownership and visitor navigation, use the [Runtime and Visitor Experience Map](docs/implementation/RUNTIME_AND_VISITOR_EXPERIENCE_MAP.md). Content contributors should begin with the [authoring guide](docs/authoring/README.md).
+Start with the [documentation index](docs/README.md). The current experience direction is the [Living Archive and Systemic Experience Research](docs/design/research/2026-12-05-JIHANKI-LIVING-ARCHIVE-REINVENTION-RESEARCH.md), its [design specification](docs/superpowers/specs/2026-12-05-jihanki-living-archive-design.md), and the [M11–M17 implementation plan](docs/superpowers/plans/2026-12-05-jihanki-living-archive-plan.md). For current boot/runtime ownership and visitor navigation, use the [Runtime and Visitor Experience Map](docs/implementation/RUNTIME_AND_VISITOR_EXPERIENCE_MAP.md). Content contributors should begin with the [authoring guide](docs/authoring/README.md). -->
