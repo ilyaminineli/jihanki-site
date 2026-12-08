@@ -589,15 +589,21 @@ test("import rejects malformed envelope metadata without changing current save o
   const beforeBackup = storage.getItem("jihanki.game-engine.backup.v1");
   const valid = JSON.parse(engine.exportSave());
 
-  for (const invalid of [
+  const invalidEnvelopes = [
     { ...valid, format: "other-format" },
     { ...valid, schemaVersion: "not-a-version" },
     { ...valid, worldId: "" },
     { ...valid, state: [] },
     { ...valid, state: { ...valid.state, schemaVersion: 99 } },
-  ]) {
+  ];
+
+  for (const [index, invalid] of invalidEnvelopes.entries()) {
     const result = engine.importSave(invalid);
-    assert.equal(result.accepted, false);
+    assert.equal(
+      result.accepted,
+      false,
+      "invalid envelope " + index + " must be rejected: " + JSON.stringify(invalid),
+    );
     assert.equal(storage.getItem("jihanki.game-engine.save.v1"), beforeSave);
     assert.equal(storage.getItem("jihanki.game-engine.backup.v1"), beforeBackup);
     assert.deepEqual(plain(engine.getSnapshot().inventoryObjectIds), ["paper"]);
