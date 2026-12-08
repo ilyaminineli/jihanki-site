@@ -433,25 +433,6 @@ test("version-one saves derive mechanism states from the existing persisted flag
     "relay-on-three-rest",
   );
 });
-  assert.equal(first.enterScene("machine-interior").accepted, true);
-  assert.equal(first.performAction("cooling-switch").accepted, true);
-  assert.equal(first.performAction("pulse-cycle-selector").accepted, true);
-  const exported = first.exportSave();
-  const envelope = JSON.parse(exported);
-  assert.equal(envelope.schemaVersion, 1);
-  assert.equal(envelope.state.flags["cooling-relay-on"], true);
-  assert.equal(envelope.state.flags["three-pulse-cycle-selected"], true);
-
-  const restored = api.create({ world });
-  const imported = restored.importSave(exported);
-  assert.equal(imported.accepted, true);
-  assert.equal(
-    imported.snapshot.mechanisms.find(
-      (mechanism) => mechanism.id === "return-channel-three-marks",
-    ).stateId,
-    "relay-on-three-rest",
-  );
-});
 
 test("the public API is exposed and creates an isolated initial state", async () => {
   const api = await loadApi();
