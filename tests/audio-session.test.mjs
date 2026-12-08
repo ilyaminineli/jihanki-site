@@ -232,6 +232,20 @@ test("native media volume changes retain local mute preference across machine-wi
   assert.equal(track.muted, true, "global unmute must preserve the user's local media mute");
 });
 
+test("the ambient loop can be restarted after a panel lifecycle pauses it", async () => {
+  const audio = await loadAudio();
+
+  assert.equal(audio.getState().ambientPlaying, false);
+  audio.start();
+  assert.equal(audio.getState().ambientPlaying, true);
+
+  audio.stop();
+  assert.equal(audio.getState().ambientPlaying, false);
+  audio.start();
+  assert.equal(audio.getState().ambientPlaying, true);
+  assert.equal(audio.getState().ambientRequested, true);
+});
+
 test("the shared audio API exposes explicit ownership and media policy helpers", async () => {
   const audio = await loadAudio();
   for (const method of [

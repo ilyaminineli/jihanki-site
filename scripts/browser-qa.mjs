@@ -358,6 +358,10 @@ async function runViewport(browser, spec) {
     reason: "desktop-only wide mode",
   };
   let mapFitAudit = [];
+  let atlasAudioAudit = {
+    tested: false,
+    reason: "Atlas audio checks not reached",
+  };
 
   if (!spec.mobile) {
     await activate(page.locator("#sound"));
@@ -2895,7 +2899,23 @@ async function runViewport(browser, spec) {
     state: "visible",
     timeout: 10000,
   });
+  await page.evaluate(() => {
+    window.__jihankiButtonCueCount = 0;
+    const originalPlay = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function (...args) {
+      const source = String(this.currentSrc || this.src || "");
+      if (source.includes("button-sound.opus"))
+        window.__jihankiButtonCueCount += 1;
+      return originalPlay.apply(this, args);
+    };
+  });
+  await page.waitForTimeout(60);
   await activate(page.locator('#artifact [data-atlas-view="chronicle"]'));
+  await page.waitForFunction(
+    () => window.__jihankiButtonCueCount > 0,
+    null,
+    { timeout: 5000 },
+  );
   await page
     .locator("#artifact .temporal-archive")
     .waitFor({ state: "visible", timeout: 10000 });
@@ -3223,11 +3243,47 @@ async function runViewport(browser, spec) {
     animations: "disabled",
   });
 
+  // Simulate the ambient loop having stopped while Atlas was open. Closing
+  // the trace must resume it without requiring a HOME press.
+  await page.waitForTimeout(60);
+  const cueCountBeforeClose = await page.evaluate(
+    () => window.__jihankiButtonCueCount || 0,
+  );
+  await page.evaluate(() => window.JIHANKI_AUDIO.stop());
+  const ambientBeforeClose = await page.evaluate(
+    () => window.JIHANKI_AUDIO?.getState?.().ambientPlaying,
+  );
+  if (ambientBeforeClose !== false)
+    fail(spec.name + ": ambient test precondition did not pause the machine loop.");
   await activate(page.locator("#artifact-close"));
+  await page.waitForFunction(
+    () => window.JIHANKI_AUDIO?.getState?.().ambientPlaying === true,
+    null,
+    { timeout: 5000 },
+  );
+  const atlasAudioState = await page.evaluate(() => ({
+    buttonCueCount: window.__jihankiButtonCueCount || 0,
+    ambientPlaying: window.JIHANKI_AUDIO?.getState?.().ambientPlaying ?? false,
+    ambientRequested: window.JIHANKI_AUDIO?.getState?.().ambientRequested ?? false,
+    activeOwners: window.JIHANKI_AUDIO?.getState?.().activeOwners || [],
+  }));
+  if (atlasAudioState.buttonCueCount <= cueCountBeforeClose)
+    fail(spec.name + ": closing Atlas did not play the cabinet press sound.");
+  if (!atlasAudioState.ambientPlaying || !atlasAudioState.ambientRequested)
+    fail(spec.name + ": ambient sound did not resume when Atlas closed.");
+  atlasAudioAudit = {
+    tested: true,
+    atlasButtonCueObserved: atlasAudioState.buttonCueCount > 0,
+    closeButtonCueObserved: atlasAudioState.buttonCueCount > cueCountBeforeClose,
+    ambientWasStoppedBeforeClose: ambientBeforeClose === false,
+    ambientResumedOnClose: atlasAudioState.ambientPlaying,
+    activeOwnersAfterClose: atlasAudioState.activeOwners,
+  };
   mapFitAudit.push({
     atlasConstellations: constellationAudit,
     atlasChronicle: atlasChronicle.stats,
     atlasTrajectories: trajectoryDetail,
+    atlasAudio: atlasAudioAudit,
   });
 
   // Aokigahara standalone page: real image, section navigation and internal links.
@@ -3300,6 +3356,7 @@ async function runViewport(browser, spec) {
     artifactWidthAudit,
     wideRelationAudit,
     mapFitAudit,
+    atlasAudioAudit,
     chronologyAudit,
     forecourt,
     forecourtMetrics,

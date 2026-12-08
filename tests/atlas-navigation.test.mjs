@@ -404,3 +404,27 @@ test("Home exposes Atlas as the archive entry and removes the duplicate timeline
   assert.match(machine, /data-temporal-open/);
   assert.match(machine, /function openAtlas\(/);
 });
+
+
+test("Atlas controls use the cabinet press cue and closing a trace restarts ambient audio", async () => {
+  const machine = await readFile(
+    new URL("../js/machine.js", import.meta.url),
+    "utf8",
+  );
+  assert.match(machine, /function playCabinetPressCue\(\)[\s\S]*?sfx\?\.\(["']button["']\)/);
+  const clickStart = machine.indexOf('artifactContent.addEventListener("click"');
+  const clickEnd = machine.indexOf('artifactContent.addEventListener("submit"', clickStart);
+  assert.ok(clickStart >= 0 && clickEnd > clickStart);
+  assert.match(
+    machine.slice(clickStart, clickEnd),
+    /\.atlas-shell button, \.atlas-record-return button[\s\S]*?playCabinetPressCue\(\)/,
+  );
+
+  const closeStart = machine.indexOf("function closeArtifact(");
+  const closeEnd = machine.indexOf("function bindImageFallback", closeStart);
+  assert.ok(closeStart >= 0 && closeEnd > closeStart);
+  assert.match(
+    machine.slice(closeStart, closeEnd),
+    /setState\(restoreGameAudioState \|\| audioStateForView\(\)\);[\s\S]*?if \(wasOpen\) window\.JIHANKI_AUDIO\.start\(\)/,
+  );
+});

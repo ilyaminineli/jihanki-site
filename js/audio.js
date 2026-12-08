@@ -701,6 +701,8 @@
         muted,
         foregroundCount: activeMedia.size,
         targetVolume: targetVolume(),
+        ambientPlaying: !loop.paused,
+        ambientRequested: requested,
         activeOwners: getSessionState().activeOwners,
       };
     },

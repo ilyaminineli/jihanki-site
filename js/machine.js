@@ -289,6 +289,10 @@
       }[currentView] || "idle"
     );
   }
+
+  function playCabinetPressCue() {
+    window.JIHANKI_AUDIO?.sfx?.("button");
+  }
   function updateArtifactActions() {
     const actions = artifactContent.querySelector(".artifact-actions");
     if (!actions || !activeArtifact) return;
@@ -914,6 +918,9 @@
       applyTransition("CLOSE_OVERLAY");
     }
     window.JIHANKI_AUDIO.setState(restoreGameAudioState || audioStateForView());
+    // Re-request the ambient loop after panel suppression is removed. A loop
+    // paused by the browser while a trace is open must not need HOME to resume.
+    if (wasOpen) window.JIHANKI_AUDIO.start();
     if (wasOpen && lastFocusedElement && lastFocusedElement.isConnected) {
       try {
         lastFocusedElement.focus({ preventScroll: true });
@@ -2147,16 +2154,29 @@
 
   document
     .getElementById("artifact-close")
-    .addEventListener("click", closeArtifact);
+    .addEventListener("click", () => {
+      playCabinetPressCue();
+      closeArtifact();
+    });
   artifactWidthToggle?.addEventListener("click", () => {
     if (!desktopArtifactMedia.matches) return;
     const isWide = artifactWindow?.classList.contains("artifact-window--wide");
     setArtifactWideMode(!isWide, true);
   });
   artifact.addEventListener("click", (event) => {
-    if (event.target === artifact) closeArtifact();
+    if (event.target === artifact) {
+      playCabinetPressCue();
+      closeArtifact();
+    }
   });
   artifactContent.addEventListener("click", (event) => {
+    if (
+      event.target.closest(
+        ".atlas-shell button, .atlas-record-return button",
+      )
+    )
+      playCabinetPressCue();
+
     const atlasReturn = event.target.closest("[data-return-atlas]");
     if (atlasReturn) {
       returnToAtlas();
@@ -2633,6 +2653,7 @@
         return;
       }
       if (action === "map") {
+        playCabinetPressCue();
         openAtlas("territory");
         return;
       }
