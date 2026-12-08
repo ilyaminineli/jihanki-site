@@ -698,12 +698,12 @@ test("the machine opens the geographic Places map by default", async () => {
 
 test("the machine exposes a guarded contextual Atlas adapter with an exact source-record return", async () => {
   const machine = await readProjectFile("js/machine.js");
-  assert.match(machine, /function openAtlasFromRecord\\(view, state, recordId\\)/);
-  assert.match(machine, /String\\(activeArtifact\\?\\.item\\?\\.id \\|\\| \\"\\"\\) !== id/);
-  assert.match(machine, /openAtlasFromRecord,/);
-  assert.match(machine, /function returnToExperienceRecord\\(\\)/);
-  assert.match(machine, /rememberAtlasReturn\\(\\);\\s*openItem\\(record\\)/);
-  assert.match(machine, /data-return-experience-record/);
-  assert.match(machine, /JIHANKI_EXPERIENCE\\?\\.renderForRecord\\?\\.\\(item\\.id\\)/);
-  assert.match(machine, /closeArtifact\\(\\{ preserveExperienceReturn: options\\.preserveExperienceReturn === true \\}\\)/);
+  assert.ok(machine.includes("function openAtlasFromRecord(view, state, recordId)"));
+  assert.ok(machine.includes('String(activeArtifact?.item?.id || "") !== id'));
+  assert.ok(machine.includes("openAtlasFromRecord,"));
+  assert.ok(machine.includes("function returnToExperienceRecord()"));
+  assert.ok(machine.includes("rememberAtlasReturn();\n    openItem(record);"));
+  assert.ok(machine.includes("data-return-experience-record"));
+  assert.ok(machine.includes("window.JIHANKI_EXPERIENCE?.renderForRecord?.(item.id)"));
+  assert.ok(machine.includes("preserveExperienceReturn: options.preserveExperienceReturn === true"));
 });

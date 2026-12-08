@@ -73,7 +73,7 @@ test("the pilot attaches one reusable contextual handler to the five existing Me
   const profiles = window.JIHANKI_EXPERIENCE_PROFILES.profiles;
   assert.equal(profiles.length, 5);
   assert.deepEqual(
-    profiles.map((profile) => profile.entity.id).sort(),
+    Array.from(profiles, (profile) => profile.entity.id).sort(),
     [
       "daily-2026-07-25",
       "photo-206",
@@ -82,7 +82,7 @@ test("the pilot attaches one reusable contextual handler to the five existing Me
       "tunnel",
     ].sort(),
   );
-  assert.deepEqual(api.handlerIds, ["machine.open-record-connections"]);
+  assert.deepEqual(Array.from(api.handlerIds), ["machine.open-record-connections"]);
   assert.ok(
     profiles.every(
       (profile) =>
@@ -90,7 +90,13 @@ test("the pilot attaches one reusable contextual handler to the five existing Me
         profile.affordances[0].handlerId === "machine.open-record-connections",
     ),
   );
-  assert.deepEqual(api.validateProfiles(window.JIHANKI_EXPERIENCE_PROFILES, new Set(profiles.map((p) => p.entity.id))), []);
+  assert.equal(
+    api.validateProfiles(
+      window.JIHANKI_EXPERIENCE_PROFILES,
+      new Set(Array.from(profiles, (profile) => profile.entity.id)),
+    ).length,
+    0,
+  );
 });
 
 test("profile validation rejects unknown records, handlers, preconditions and duplicate identities", () => {
@@ -163,8 +169,9 @@ test("execution rechecks entity identity and preconditions before dispatching th
     "open-source-connections",
     "photo-251",
   );
-  assert.deepEqual(result, { accepted: true, reason: null });
-  assert.deepEqual(calls, [
+  assert.equal(result.accepted, true);
+  assert.equal(result.reason, null);
+  assert.deepEqual(JSON.parse(JSON.stringify(calls)), [
     [
       "constellations",
       { recordId: "photo-251", focusRecordId: "photo-251" },
@@ -203,5 +210,5 @@ test("execution rechecks preconditions immediately before dispatch", () => {
 test("records without profiles receive no injected contextual controls", () => {
   const { api } = fixture();
   assert.equal(api.renderForRecord("photo-999"), "");
-  assert.deepEqual(api.resolveAffordances("photo-999"), []);
+  assert.equal(api.resolveAffordances("photo-999").length, 0);
 });
