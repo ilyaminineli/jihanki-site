@@ -193,9 +193,10 @@
     } catch (_) {}
 
     if (boundMedia.has(media)) return;
+    if (typeof media.addEventListener !== "function") return;
     boundMedia.add(media);
-    const owner = mediaOwners.get(media);
     media.addEventListener("play", () => {
+      const owner = mediaOwners.get(media) || resolveMediaOwner(media);
       if (muted) {
         try {
           media.pause();
@@ -212,7 +213,8 @@
     });
     const releaseActive = () => {
       activeMedia.delete(media);
-      const session = mediaSessions.get(owner);
+      const owner = mediaOwners.get(media);
+      const session = owner ? mediaSessions.get(owner) : null;
       refreshSession(session);
     };
     ["pause", "ended", "emptied", "abort", "error"].forEach((eventName) =>
