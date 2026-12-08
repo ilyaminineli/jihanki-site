@@ -38,6 +38,11 @@
   const activeMedia = new Set();
   const activeOneShots = new Set();
   const boundMedia = new WeakSet();
+  const registeredMedia = new Set();
+  const mediaOwners = new WeakMap();
+  const mediaMutePreferences = new WeakMap();
+  const mediaSessions = new Map();
+  let mediaOwnerSequence = 0;
   const panelSuppression = new Set();
   let eventSequenceGeneration = 0;
 
@@ -98,20 +103,40 @@
     return machineState;
   }
   function toggleMute(forceValue) {
+    const nextMuted =
+      typeof forceValue === "boolean" ? forceValue : !muted;
     const wasMuted = muted;
-    muted = typeof forceValue === "boolean" ? forceValue : !muted;
-    if (muted && !wasMuted) {
-      // Mute interrupts active one-shots and invalidates their queued sequence.
-      // Unmuting later must not resume a pickup sequence the visitor stopped.
+
+    if (nextMuted && !wasMuted) {
+      // Global mute is an interruption, not a pause queue. Foreground media
+      // stays stopped after unmute and can only resume after another gesture.
       eventSequenceGeneration += 1;
       stopActiveOneShots();
+      registeredMedia.forEach((media) => {
+        if (!mediaMutePreferences.has(media))
+          mediaMutePreferences.set(media, !!media.muted);
+        try {
+          media.pause();
+          media.muted = true;
+        } catch (_) {}
+      });
     }
+
+    muted = nextMuted;
     try {
       localStorage.setItem(MUTE_KEY, muted ? "1" : "0");
     } catch (_) {}
+
     loop.muted = muted;
+    registeredMedia.forEach((media) => {
+      try {
+        media.muted = muted || !!mediaMutePreferences.get(media);
+      } catch (_) {}
+    });
     soundLabMedia.forEach((media) => {
-      media.muted = muted;
+      try {
+        media.muted = muted || !!mediaMutePreferences.get(media);
+      } catch (_) {}
     });
     if (soundLabBus) {
       try {
@@ -132,21 +157,184 @@
   function duck(value) {
     manualDuck = !!value;
   }
-  function bindMedia(root) {
-    if (!root) return;
-    root.querySelectorAll("audio,video").forEach((media) => {
-      if (boundMedia.has(media)) return;
-      boundMedia.add(media);
-      const release = () => activeMedia.delete(media);
-      media.addEventListener("play", () => activeMedia.add(media));
-      media.addEventListener("pause", release);
-      media.addEventListener("ended", release);
-      media.addEventListener("emptied", release);
-      media.addEventListener("abort", release);
-      media.addEventListener("error", release);
+  function collectMedia(root) {
+    if (!root) return [...registeredMedia];
+    const media = [];
+    if (root.matches?.("audio,video")) media.push(root);
+    root.querySelectorAll?.("audio,video").forEach((element) => {
+      if (!media.includes(element)) media.push(element);
+    });
+    return media;
+  }
+
+  function resolveMediaOwner(media) {
+    const explicit = media.dataset?.audioSessionOwner;
+    if (explicit) return String(explicit);
+    if (media.closest?.(".sound-installation")) return "acoustic-field";
+    return "foreground-media-" + ++mediaOwnerSequence;
+  }
+
+  function refreshSession(session) {
+    if (!session) return;
+    session.active = [...session.elements].some(
+      (media) => !media.paused && !media.ended,
+    );
+    if (!session.elements.size) mediaSessions.delete(session.owner);
+  }
+
+  function registerMediaElement(media) {
+    if (!media) return;
+    registeredMedia.add(media);
+    if (!mediaOwners.has(media)) mediaOwners.set(media, resolveMediaOwner(media));
+    if (!mediaMutePreferences.has(media))
+      mediaMutePreferences.set(media, !!media.muted);
+    try {
+      media.muted = muted || !!mediaMutePreferences.get(media);
+    } catch (_) {}
+
+    if (boundMedia.has(media)) return;
+    boundMedia.add(media);
+    const owner = mediaOwners.get(media);
+    media.addEventListener("play", () => {
+      if (muted) {
+        try {
+          media.pause();
+          media.muted = true;
+        } catch (_) {}
+        return;
+      }
+      acquire({
+        owner,
+        element: media,
+        mode: owner === "acoustic-field" ? "mix" : "foreground",
+      });
+      activeMedia.add(media);
+    });
+    const releaseActive = () => {
+      activeMedia.delete(media);
+      const session = mediaSessions.get(owner);
+      refreshSession(session);
+    };
+    ["pause", "ended", "emptied", "abort", "error"].forEach((eventName) =>
+      media.addEventListener(eventName, releaseActive),
+    );
+  }
+
+  function acquire({ owner, element, elements, mode = "foreground" } = {}) {
+    const key = String(owner || "").trim();
+    if (!key) throw new TypeError("An audio session owner is required.");
+    const requested = [
+      ...(element ? [element] : []),
+      ...(Array.isArray(elements) ? elements : []),
+    ].filter(Boolean);
+    let session = mediaSessions.get(key);
+    if (!session) {
+      session = { owner: key, mode, elements: new Set(), active: false };
+      mediaSessions.set(key, session);
+    }
+    session.mode = mode === "mix" ? "mix" : "foreground";
+
+    requested.forEach((media) => {
+      registerMediaElement(media);
+      mediaOwners.set(media, key);
+      session.elements.add(media);
+    });
+
+    // Foreground owners are mutually exclusive. A single Acoustic Field owner
+    // may intentionally run all of its three instrument layers together.
+    mediaSessions.forEach((other, otherOwner) => {
+      if (otherOwner === key) return;
+      other.elements.forEach((media) => {
+        if (!media.paused) {
+          try {
+            media.pause();
+          } catch (_) {}
+        }
+      });
+      refreshSession(other);
+    });
+    session.active = [...session.elements].some(
+      (media) => !media.paused && !media.ended,
+    );
+    return Object.freeze({
+      owner: key,
+      release: () => release(key),
     });
   }
-  function clearMedia() {
+
+  function release(owner) {
+    const key = String(owner || "").trim();
+    const session = mediaSessions.get(key);
+    if (!session) return false;
+    [...session.elements].forEach((media) => forgetMediaElement(media, true));
+    mediaSessions.delete(key);
+    return true;
+  }
+
+  function forgetMediaElement(media, resetPlayback = false) {
+    if (!media) return;
+    const owner = mediaOwners.get(media);
+    try {
+      media.pause();
+      if (resetPlayback) media.currentTime = 0;
+    } catch (_) {}
+    activeMedia.delete(media);
+    registeredMedia.delete(media);
+    mediaOwners.delete(media);
+    const session = owner ? mediaSessions.get(owner) : null;
+    if (session) {
+      session.elements.delete(media);
+      refreshSession(session);
+    }
+  }
+
+  function releaseMedia(root) {
+    const targets = collectMedia(root);
+    targets.forEach((media) => forgetMediaElement(media, true));
+    manualDuck = false;
+    return targets.length;
+  }
+
+  function setMediaMuted(media, value) {
+    if (!media) return false;
+    registerMediaElement(media);
+    mediaMutePreferences.set(media, !!value);
+    try {
+      media.muted = muted || !!value;
+    } catch (_) {
+      return false;
+    }
+    return true;
+  }
+
+  function setMediaVolume(media, value) {
+    if (!media) return false;
+    registerMediaElement(media);
+    const next = Math.max(0, Math.min(1, Number(value) || 0));
+    try {
+      media.volume = next;
+      if (next === 0) mediaMutePreferences.set(media, true);
+      else {
+        mediaMutePreferences.set(media, false);
+        media.muted = muted;
+      }
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function bindMedia(root) {
+    collectMedia(root).forEach(registerMediaElement);
+  }
+
+  function clearMedia(root) {
+    if (root) {
+      releaseMedia(root);
+      return;
+    }
+    [...mediaSessions.keys()].forEach(release);
+    [...registeredMedia].forEach((media) => forgetMediaElement(media, true));
     activeMedia.clear();
     manualDuck = false;
   }
@@ -326,7 +514,11 @@
   function createSoundLabLayer(media) {
     if (!media) return null;
     soundLabMedia.add(media);
-    media.muted = muted;
+    if (!mediaMutePreferences.has(media))
+      mediaMutePreferences.set(media, !!media.muted);
+    mediaOwners.set(media, "acoustic-field");
+    registerMediaElement(media);
+    media.muted = muted || !!mediaMutePreferences.get(media);
     const Context = window.AudioContext || window.webkitAudioContext;
     if (typeof Context !== "function") return null;
     if (soundLabGraphs.has(media)) return soundLabGraphs.get(media);
@@ -448,6 +640,7 @@
     graph?.destroy?.();
     soundLabGraphs.delete(media);
     soundLabMedia.delete(media);
+    forgetMediaElement(media, true);
   }
 
   window.JIHANKI_AUDIO = {
@@ -459,6 +652,32 @@
         muted,
         foregroundCount: activeMedia.size,
         targetVolume: targetVolume(),
+        activeOwners: getSessionState().activeOwners,
+      };
+    },
+    acquire,
+    release,
+    releaseMedia,
+    setMediaMuted,
+    setMediaVolume,
+    getSessionState() {
+      const sessions = [...mediaSessions.values()].map((session) => ({
+        owner: session.owner,
+        mode: session.mode,
+        active: [...session.elements].some(
+          (media) => !media.paused && !media.ended,
+        ),
+        elementCount: session.elements.size,
+      }));
+      return {
+        muted,
+        activeOwners: sessions
+          .filter((session) => session.active)
+          .map((session) => session.owner),
+        sessions,
+        activeElementCount: [...registeredMedia].filter(
+          (media) => !media.paused && !media.ended,
+        ).length,
       };
     },
     toggleMute,

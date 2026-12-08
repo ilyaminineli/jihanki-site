@@ -105,6 +105,9 @@
     const extension =
       String(item.file).split(/[?#]/)[0].split(".").pop().toUpperCase() ||
       "FILE";
+    const sessionOwner =
+      "archive-record-" +
+      String(item.id || "media").replace(/[^a-z0-9_-]/gi, "-");
 
     const descriptionMarkup = description
       ? '<div class="media-record-description" id="' +
@@ -148,7 +151,9 @@
           'src="' +
           esc(item.file) +
           '"></video>'
-        : '<audio class="media-record-player media-record-player--audio" controls preload="metadata" tabindex="-1" aria-hidden="true" src="' +
+        : '<audio class="media-record-player media-record-player--audio" controls preload="metadata" tabindex="-1" aria-hidden="true" data-audio-session-owner="' +
+          esc(sessionOwner) +
+          '" src="' +
           esc(item.file) +
           '"></audio>';
 
@@ -224,7 +229,9 @@
   document.addEventListener("fullscreenchange", syncFullscreenButtons);
 
   function bind(root) {
-    const media = root?.querySelector(".media-record-player");
+    if (!root) return;
+    window.JIHANKI_AUDIO?.bindMedia?.(root);
+    const media = root.querySelector(".media-record-player");
     const controls = root?.querySelector(".media-record-controls");
     if (!media || !controls || media.dataset.mediaRecordBound === "1") return;
     media.dataset.mediaRecordBound = "1";
@@ -306,14 +313,48 @@
       }
     }
 
-    function togglePlayback() {
-      if (media.paused || media.ended) {
+    const owner = media.dataset.audioSessionOwner || "archive-media";
+
+    function beginPlayback() {
+      if (window.JIHANKI_AUDIO?.isMuted?.()) {
+        setStatus("SOUND IS OFF. ENABLE JIHANKI SOUND BEFORE PLAYBACK.");
+        return null;
+      }
+      window.JIHANKI_AUDIO?.acquire?.({
+        owner,
+        element: media,
+        mode: "foreground",
+      });
+      try {
         const result = media.play();
         if (result?.catch)
-          result.catch(() => setStatus("PLAYBACK COULD NOT START."));
-      } else {
-        media.pause();
+          result.catch(() => {
+            window.JIHANKI_AUDIO?.release?.(owner);
+            setStatus("PLAYBACK COULD NOT START. CHECK THE MEDIA FILE AND TRY AGAIN.");
+          });
+        return result;
+      } catch (_) {
+        window.JIHANKI_AUDIO?.release?.(owner);
+        setStatus("PLAYBACK COULD NOT START. CHECK THE MEDIA FILE AND TRY AGAIN.");
+        return null;
       }
+    }
+
+    function togglePlayback() {
+      if (media.paused || media.ended) beginPlayback();
+      else media.pause();
+    }
+
+    function retryPlayback() {
+      if (window.JIHANKI_AUDIO?.isMuted?.()) {
+        setStatus("SOUND IS OFF. ENABLE JIHANKI SOUND BEFORE PLAYBACK.");
+        return;
+      }
+      setStatus("RETRYING MEDIA LOAD...");
+      try {
+        media.load();
+      } catch (_) {}
+      beginPlayback();
     }
 
     async function toggleFullscreen() {
@@ -333,19 +374,34 @@
 
     playButton?.addEventListener("click", togglePlayback);
     muteButton?.addEventListener("click", () => {
-      if (media.muted || media.volume === 0) {
-        media.muted = false;
+      const shouldMute = !(media.muted || media.volume === 0);
+      if (shouldMute) lastVolume = media.volume;
+      if (shouldMute) window.JIHANKI_AUDIO?.setMediaMuted?.(media, true);
+      else {
+        if (window.JIHANKI_AUDIO?.isMuted?.()) {
+          setStatus("GLOBAL SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL.");
+          return;
+        }
         media.volume = lastVolume || 0.7;
-      } else {
-        lastVolume = media.volume;
-        media.muted = true;
+        window.JIHANKI_AUDIO?.setMediaMuted?.(media, false);
       }
+      if (!window.JIHANKI_AUDIO?.setMediaMuted)
+        media.muted = shouldMute;
       updateVolume();
     });
     volume?.addEventListener("input", () => {
       const next = Math.max(0, Math.min(1, Number(volume.value)));
-      media.volume = next;
-      media.muted = next === 0;
+      if (window.JIHANKI_AUDIO?.isMuted?.()) {
+        setStatus("GLOBAL SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL.");
+        updateVolume();
+        return;
+      }
+      if (window.JIHANKI_AUDIO?.setMediaVolume)
+        window.JIHANKI_AUDIO.setMediaVolume(media, next);
+      else {
+        media.volume = next;
+        media.muted = next === 0;
+      }
       if (next > 0) lastVolume = next;
       updateVolume();
     });
@@ -396,9 +452,15 @@
       media.addEventListener(name, updateVolume),
     );
     media.addEventListener("loadeddata", () => setStatus(""));
+    media.addEventListener("canplay", () => setStatus(""));
+    status?.addEventListener("click", (event) => {
+      if (event.target?.closest?.("[data-media-retry]")) {
+        event.preventDefault?.();
+        retryPlayback();
+      }
+    });
     media.addEventListener("error", () => {
       updatePosition();
-      setStatus("");
       if (status)
         status.innerHTML =
           'MEDIA COULD NOT BE LOADED. <button type="button" data-media-retry>RETRY</button>';

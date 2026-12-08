@@ -263,6 +263,19 @@
     footer.textContent =
       displayedCredits > 0 ? "PICK UP YOUR ITEM" : "INSERT A COIN TO CONTINUE";
   }
+  function isMediaArtifact(item) {
+    const type = String(item?.type || item?.category || "").toLowerCase();
+    const extension = String(item?.file || "")
+      .split(/[?#]/)[0]
+      .split(".")
+      .pop()
+      .toLowerCase();
+    return (
+      ["audio", "music", "sound", "video"].includes(type) ||
+      /^(mp3|wav|ogg|m4a|aac|flac|opus|mp4|webm|mov)$/.test(extension)
+    );
+  }
+
   function audioStateForView() {
     if (maintenanceActive || currentView === "service") return "service";
     return (
@@ -776,6 +789,9 @@
   }
   function openSoundscape() {
     openSystemPanel("SOUND LAB", window.JIHANKI_SOUNDSCAPE.render(), "reading");
+    // The Sound Lab is silent until a source is played; playback sessions,
+    // not the panel shell, decide when the machine BGM should duck.
+    window.JIHANKI_AUDIO.suppressForPanel("artifact-panel", false);
     activeCategory = "sound";
     syncArchiveSlotState();
     window.JIHANKI_BOOT_STATUS?.signal("soundlab");
@@ -885,7 +901,7 @@
         media.pause();
       } catch (_) {}
     });
-    window.JIHANKI_AUDIO.clearMedia();
+    window.JIHANKI_AUDIO.clearMedia(artifactContent);
     window.JIHANKI_AUDIO.suppressForPanel("artifact-panel", false);
     activeArtifact = null;
     if (wasOpen) {
@@ -1227,8 +1243,11 @@
           media.pause();
         } catch (_) {}
       });
-      window.JIHANKI_AUDIO.clearMedia();
-      window.JIHANKI_AUDIO.suppressForPanel("artifact-panel", true);
+      window.JIHANKI_AUDIO.clearMedia(artifactContent);
+      window.JIHANKI_AUDIO.suppressForPanel(
+        "artifact-panel",
+        !isMediaArtifact(item),
+      );
     } else {
       lastFocusedElement = document.activeElement;
     }
