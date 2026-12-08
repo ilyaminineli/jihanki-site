@@ -730,7 +730,7 @@
     });
   }
 
-  function openAtlasFromRecord(view, state, recordId) {
+  function canOpenAtlasFromRecord(view, recordId) {
     const id = String(recordId || "").trim();
     const record = byId(id);
     if (
@@ -738,21 +738,28 @@
       !artifact.classList.contains("open") ||
       String(activeArtifact?.item?.id || "") !== id
     ) {
-      return { accepted: false, reason: "source-record-not-open" };
+      return { available: false, reason: "source-record-not-open" };
     }
-    if (currentView === "game")
-      return { accepted: false, reason: "game-mode-active" };
     if (maintenanceActive)
-      return { accepted: false, reason: "machine-in-service" };
+      return { available: false, reason: "machine-in-service" };
     if (
       interactionState.purchasePending ||
       interactionState.transaction.status === "pending"
     ) {
-      return { accepted: false, reason: "transaction-busy" };
+      return { available: false, reason: "transaction-busy" };
     }
     const allowed = window.JIHANKI_ATLAS?.views?.().map((entry) => entry.id) || [];
     if (!allowed.includes(view))
-      return { accepted: false, reason: "unsupported-atlas-view" };
+      return { available: false, reason: "unsupported-atlas-view" };
+    return { available: true, reason: null };
+  }
+
+  function openAtlasFromRecord(view, state, recordId) {
+    const id = String(recordId || "").trim();
+    const availability = canOpenAtlasFromRecord(view, id);
+    if (!availability.available)
+      return { accepted: false, reason: availability.reason };
+    const record = byId(id);
     experienceReturnContext = { recordId: id, title: record.title || id };
     openAtlas(
       view,
@@ -2985,6 +2992,7 @@
     exitGameMode,
     openGameDialog,
     closeGameDialog,
+    canOpenAtlasFromRecord,
     openAtlasFromRecord,
     openSearch,
     openMap,

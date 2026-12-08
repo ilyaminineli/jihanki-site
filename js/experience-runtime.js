@@ -30,19 +30,17 @@
             reason: "no-source-relationships",
           };
     },
-    "archive-view-available"() {
-      const state = root.JIHANKI_MACHINE?.getState?.();
-      const available =
-        !!state &&
-        state.currentView !== "game" &&
-        !state.maintenanceActive &&
-        !state.purchasePending &&
-        state.transaction?.status !== "pending";
-      return available
+    "archive-view-available"({ record }) {
+      const machine = root.JIHANKI_MACHINE;
+      const availability = machine?.canOpenAtlasFromRecord?.(
+        "constellations",
+        record?.id,
+      );
+      return availability?.available
         ? { available: true }
         : {
             available: false,
-            reason: "archive-view-unavailable",
+            reason: availability?.reason || "archive-view-unavailable",
           };
     },
   });

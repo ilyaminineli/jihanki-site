@@ -698,6 +698,8 @@ test("the machine opens the geographic Places map by default", async () => {
 
 test("the machine exposes a guarded contextual Atlas adapter with an exact source-record return", async () => {
   const machine = await readProjectFile("js/machine.js");
+  assert.ok(machine.includes("function canOpenAtlasFromRecord(view, recordId)"));
+  assert.ok(machine.includes("canOpenAtlasFromRecord,"));
   assert.ok(machine.includes("function openAtlasFromRecord(view, state, recordId)"));
   assert.ok(machine.includes('String(activeArtifact?.item?.id || "") !== id'));
   assert.ok(machine.includes("openAtlasFromRecord,"));

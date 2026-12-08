@@ -12,7 +12,11 @@ const runtimeSource = await readFile(
   "utf8",
 );
 
-function fixture({ hasRelationships = true, currentView = "idle" } = {}) {
+function fixture({
+  hasRelationships = true,
+  currentView = "idle",
+  sourceRecordOpen = true,
+} = {}) {
   const records = [
     { id: "photo-251", title: "Uno-Misaki Tunnel / Portal" },
     { id: "photo-206", title: "Uno-Misaki Tunnel / Interior" },
@@ -23,6 +27,7 @@ function fixture({ hasRelationships = true, currentView = "idle" } = {}) {
   const calls = [];
   const events = [];
   let relationshipAvailable = hasRelationships;
+  let sourceIsOpen = sourceRecordOpen;
   const window = {
     JIHANKI_EXPERIENCE_PROFILES: null,
     JIHANKI_ARCHIVE_CATALOGUE: {
@@ -43,6 +48,12 @@ function fixture({ hasRelationships = true, currentView = "idle" } = {}) {
           purchasePending: false,
           transaction: { status: "idle" },
         };
+      },
+      canOpenAtlasFromRecord(view, recordId) {
+        if (!sourceIsOpen || recordId !== "photo-251") {
+          return { available: false, reason: "source-record-not-open" };
+        }
+        return { available: true, reason: null };
       },
       openAtlasFromRecord(...args) {
         calls.push(args);
@@ -65,6 +76,7 @@ function fixture({ hasRelationships = true, currentView = "idle" } = {}) {
     calls,
     events,
     setRelationships(value) { relationshipAvailable = value; },
+    setSourceRecordOpen(value) { sourceIsOpen = value; },
   };
 }
 
@@ -144,11 +156,18 @@ test("affordance resolution exposes an explicit unavailable state when its relat
   assert.match(html, /Source connections are unavailable/);
 });
 
-test("archive affordances stay unavailable while game mode owns the machine", () => {
-  const { api } = fixture({ currentView: "game" });
-  const [affordance] = api.resolveAffordances("photo-251");
-  assert.equal(affordance.available, false);
-  assert.equal(affordance.reason, "archive-view-unavailable");
+test("game mode permits a contextual action only while its exact canonical source record is open", () => {
+  const { api, setSourceRecordOpen } = fixture({
+    currentView: "game",
+    sourceRecordOpen: false,
+  });
+  const [closed] = api.resolveAffordances("photo-251");
+  assert.equal(closed.available, false);
+  assert.equal(closed.reason, "source-record-not-open");
+
+  setSourceRecordOpen(true);
+  const [open] = api.resolveAffordances("photo-251");
+  assert.equal(open.available, true);
 });
 
 test("rendering emits a compact accessible action and escapes authored text", () => {
