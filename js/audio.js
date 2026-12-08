@@ -645,6 +645,27 @@
     forgetMediaElement(media, true);
   }
 
+  function getSessionState() {
+    const sessions = [...mediaSessions.values()].map((session) => ({
+      owner: session.owner,
+      mode: session.mode,
+      active: [...session.elements].some(
+        (media) => !media.paused && !media.ended,
+      ),
+      elementCount: session.elements.size,
+    }));
+    return {
+      muted,
+      activeOwners: sessions
+        .filter((session) => session.active)
+        .map((session) => session.owner),
+      sessions,
+      activeElementCount: [...registeredMedia].filter(
+        (media) => !media.paused && !media.ended,
+      ).length,
+    };
+  }
+
   window.JIHANKI_AUDIO = {
     start,
     setState,
@@ -662,26 +683,8 @@
     releaseMedia,
     setMediaMuted,
     setMediaVolume,
-    getSessionState() {
-      const sessions = [...mediaSessions.values()].map((session) => ({
-        owner: session.owner,
-        mode: session.mode,
-        active: [...session.elements].some(
-          (media) => !media.paused && !media.ended,
-        ),
-        elementCount: session.elements.size,
-      }));
-      return {
-        muted,
-        activeOwners: sessions
-          .filter((session) => session.active)
-          .map((session) => session.owner),
-        sessions,
-        activeElementCount: [...registeredMedia].filter(
-          (media) => !media.paused && !media.ended,
-        ).length,
-      };
-    },
+    getSessionState,
+
     toggleMute,
     isMuted() {
       return muted;

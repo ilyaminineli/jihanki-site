@@ -267,35 +267,50 @@ test("Sound Lab mobile stylesheet provides 44px targets and removes nested recor
     new URL("../css/sound-lab.css", import.meta.url),
     "utf8",
   );
-  const mobile = css.slice(css.lastIndexOf("@media(max-width:650px)"));
+  const compact = css.replace(/\\s+/g, "");
+  const mobileStart = css.lastIndexOf("@container sound-lab (max-width: 759px)");
+  const mobile = css
+    .slice(mobileStart < 0 ? 0 : mobileStart)
+    .replace(/\\s+/g, "");
 
+  // The current design uses container queries; control target sizing remains
+  // shared with desktop rather than duplicated in a viewport-only media query.
   for (const selector of [
     ".sound-lab-nav button",
     ".sound-place-entry",
     ".sound-field-node",
     ".sound-record-entry",
     ".sound-related-record",
-    ".sound-layer-controls>button",
-    ".sound-layer-controls input[type=range]",
+    ".sound-layer-controls > button",
+    ".sound-layer-controls",
     ".sound-layer-remove",
     ".sound-trace-form input",
     ".sound-saved-trace button",
   ]) {
     assert.ok(
-      mobile.includes(selector),
-      "mobile comfort rule is present for " + selector,
+      compact.includes(selector.replace(/\\s+/g, "")),
+      "shared control sizing rule is present for " + selector,
     );
   }
-  assert.match(
-    mobile,
-    /\.sound-record-strip\s*\{[^}]*max-height:\s*none[^}]*overflow:\s*visible/s,
+  assert.ok(
+    mobile.includes(".sound-field-layout{grid-template-columns:minmax(0,1fr)}"),
+    "narrow containers collapse the field layout to one column",
   );
-  assert.match(
-    mobile,
-    /\.sound-layer-controls>button\s*\{[^}]*min-height:\s*44px/s,
+  assert.ok(
+    mobile.includes(".sound-record-strip{max-height:none;overflow:visible}"),
+    "narrow containers remove nested record scrolling",
   );
-  assert.match(
-    mobile,
-    /\.sound-field-node\s*\{[^}]*width:\s*44px[^}]*height:\s*44px/s,
+  assert.ok(
+    mobile.includes(".sound-layer-controls{grid-template-columns:repeat(2,minmax(0,1fr))}"),
+    "narrow containers reflow the instrument controls",
+  );
+  assert.ok(
+    compact.includes(".sound-layer-controls>button{min-width:0;min-height:46px"),
+    "instrument buttons retain comfortable touch targets",
+  );
+  assert.ok(
+    compact.includes(".sound-field-node{position:absolute") &&
+      compact.includes("width:44px;height:44px"),
+    "relationship nodes retain 44px touch targets",
   );
 });

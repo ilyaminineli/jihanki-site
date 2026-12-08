@@ -89,22 +89,18 @@ test("foreground audio sessions arbitrate music records and restore ambient supp
 
   await trackA.play();
   assert.equal(audio.getState().foregroundCount, 1);
-  assert.deepEqual(audio.getSessionState().activeOwners, [
-    "archive-record-track-a",
-  ]);
+  assert.equal(audio.getSessionState().activeOwners.join(","), "archive-record-track-a");
   assert.equal(audio.getState().targetVolume, 0);
 
   await trackB.play();
   assert.equal(trackA.paused, true, "starting a second foreground track stops the first");
   assert.equal(trackB.paused, false);
-  assert.deepEqual(audio.getSessionState().activeOwners, [
-    "archive-record-track-b",
-  ]);
+  assert.equal(audio.getSessionState().activeOwners.join(","), "archive-record-track-b");
   assert.equal(audio.getState().foregroundCount, 1);
 
   trackB.pause();
   assert.equal(audio.getState().foregroundCount, 0);
-  assert.deepEqual(audio.getSessionState().activeOwners, []);
+  assert.equal(audio.getSessionState().activeOwners.join(","), "");
   assert.ok(audio.getState().targetVolume > 0);
 });
 
@@ -122,15 +118,13 @@ test("the Acoustic Field may mix its own sources but yields to a foreground arch
   await layerB.play();
   assert.equal(layerA.paused, false);
   assert.equal(layerB.paused, false);
-  assert.deepEqual(audio.getSessionState().activeOwners, ["acoustic-field"]);
+  assert.equal(audio.getSessionState().activeOwners.join(","), "acoustic-field");
 
   await archiveTrack.play();
   assert.equal(layerA.paused, true);
   assert.equal(layerB.paused, true);
   assert.equal(archiveTrack.paused, false);
-  assert.deepEqual(audio.getSessionState().activeOwners, [
-    "archive-record-track",
-  ]);
+  assert.equal(audio.getSessionState().activeOwners.join(","), "archive-record-track");
 });
 
 test("global mute pauses foreground sessions and unmute never restarts their media", async () => {
@@ -168,9 +162,9 @@ test("releasing one Sound Lab layer does not clear another layer in the same mix
   assert.equal(audio.releaseMedia(makeRoot(layerA)), 1);
   assert.equal(layerA.paused, true);
   assert.equal(layerB.paused, false);
-  assert.deepEqual(audio.getSessionState().activeOwners, ["acoustic-field"]);
+  assert.equal(audio.getSessionState().activeOwners.join(","), "acoustic-field");
   audio.releaseMedia(makeRoot(layerB));
-  assert.deepEqual(audio.getSessionState().activeOwners, []);
+  assert.equal(audio.getSessionState().activeOwners.join(","), "");
 });
 
 test("the shared audio API exposes explicit ownership and media policy helpers", async () => {
