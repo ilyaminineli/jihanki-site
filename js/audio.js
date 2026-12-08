@@ -731,6 +731,27 @@
       requested = false;
     },
   };
+  // Cabinet press feedback is delegated at the document level so every
+  // dynamically rendered JIHANKI control receives the same physical cue.
+  // Controls with bespoke transactional audio opt out via data-jihanki-sfx="custom".
+  document.addEventListener(
+    "click",
+    (event) => {
+      const control = event.target?.closest?.(
+        'button, input[type="button"], input[type="submit"], input[type="reset"], [role="button"]',
+      );
+      if (
+        !control ||
+        control.disabled ||
+        control.getAttribute?.("aria-disabled") === "true" ||
+        control.getAttribute?.("data-jihanki-sfx") === "custom"
+      )
+        return;
+      sfx("button");
+    },
+    true,
+  );
+
   document.addEventListener("pointerdown", start, {
     passive: true,
     once: true,

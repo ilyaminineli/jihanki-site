@@ -2714,6 +2714,20 @@ async function runViewport(browser, spec) {
       spec.name +
         ": Pocket did not preserve the source Carbon Slip and fictional rubbing.",
     );
+  // One page-wide observer audits the shared press cue across independent modules.
+  await page.evaluate(() => {
+    window.__jihankiButtonCueCount = 0;
+    const originalPlay = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function (...args) {
+      const source = String(this.currentSrc || this.src || "");
+      if (source.includes("button-sound.opus"))
+        window.__jihankiButtonCueCount += 1;
+      return originalPlay.apply(this, args);
+    };
+  });
+  const gameCueCountBefore = await page.evaluate(
+    () => window.__jihankiButtonCueCount || 0,
+  );
   await activate(page.locator("#game-action-8"));
   await page
     .locator("#screen-content .crt-game-context")
@@ -2876,9 +2890,56 @@ async function runViewport(browser, spec) {
   await page
     .locator("#screen-content .crt-game-scene")
     .waitFor({ state: "visible", timeout: 10000 });
+  const gameCueCountAfter = await page.evaluate(
+    () => window.__jihankiButtonCueCount || 0,
+  );
+  if (gameCueCountAfter <= gameCueCountBefore)
+    fail(spec.name + ": in-CRT game action buttons did not play the cabinet press cue.");
+  mapFitAudit.push({
+    gameButtonFeedback: {
+      observed: gameCueCountAfter > gameCueCountBefore,
+      presses: gameCueCountAfter - gameCueCountBefore,
+    },
+  });
   await activate(page.locator("#home-button"));
   await page.waitForFunction(
     () => window.JIHANKI_MACHINE?.getState?.().activeCategory === null,
+    null,
+    { timeout: 5000 },
+  );
+
+  // Sound Lab is dynamically rendered into the same artifact window; its view
+  // controls must receive the same press feedback as cabinet and game buttons.
+  const soundLabCueCountBefore = await page.evaluate(
+    () => window.__jihankiButtonCueCount || 0,
+  );
+  await activate(page.locator('[data-home-action="installation"]'));
+  await page.locator("#artifact .sound-installation").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  await activate(page.locator('#artifact [data-sound-view="instrument"]'));
+  await page.waitForFunction(
+    (before) => (window.__jihankiButtonCueCount || 0) > before,
+    soundLabCueCountBefore,
+    { timeout: 5000 },
+  );
+  const soundLabCueCountAfter = await page.evaluate(
+    () => window.__jihankiButtonCueCount || 0,
+  );
+  if (soundLabCueCountAfter <= soundLabCueCountBefore)
+    fail(spec.name + ": Sound Lab view buttons did not play the cabinet press cue.");
+  mapFitAudit.push({
+    soundLabButtonFeedback: {
+      observed: soundLabCueCountAfter > soundLabCueCountBefore,
+      presses: soundLabCueCountAfter - soundLabCueCountBefore,
+    },
+  });
+  await activate(page.locator("#home-button"));
+  await page.waitForFunction(
+    () =>
+      !document.getElementById("artifact")?.classList.contains("open") &&
+      Boolean(document.querySelector("#screen-content .home-boot")),
     null,
     { timeout: 5000 },
   );
@@ -2899,21 +2960,14 @@ async function runViewport(browser, spec) {
     state: "visible",
     timeout: 10000,
   });
-  await page.evaluate(() => {
-    window.__jihankiButtonCueCount = 0;
-    const originalPlay = HTMLMediaElement.prototype.play;
-    HTMLMediaElement.prototype.play = function (...args) {
-      const source = String(this.currentSrc || this.src || "");
-      if (source.includes("button-sound.opus"))
-        window.__jihankiButtonCueCount += 1;
-      return originalPlay.apply(this, args);
-    };
-  });
   await page.waitForTimeout(60);
+  const cueCountBeforeAtlasLens = await page.evaluate(
+    () => window.__jihankiButtonCueCount || 0,
+  );
   await activate(page.locator('#artifact [data-atlas-view="chronicle"]'));
   await page.waitForFunction(
-    () => window.__jihankiButtonCueCount > 0,
-    null,
+    (before) => (window.__jihankiButtonCueCount || 0) > before,
+    cueCountBeforeAtlasLens,
     { timeout: 5000 },
   );
   await page

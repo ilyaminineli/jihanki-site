@@ -42,11 +42,16 @@ class FakeMedia {
 }
 
 class FakeAudio extends FakeMedia {
+  static playedSources = [];
   constructor(src = "") {
     super();
     this.src = src;
     this.loop = false;
     this.playbackRate = 1;
+  }
+  play() {
+    FakeAudio.playedSources.push(this.src);
+    return super.play();
   }
   canPlayType() {
     return "probably";
@@ -62,13 +67,24 @@ function makeRoot(...media) {
 }
 
 function makeDocument() {
+  const listeners = new Map();
   return {
     hidden: false,
-    addEventListener() {},
+    addEventListener(name, callback, options) {
+      const callbacks = listeners.get(name) || [];
+      callbacks.push({ callback, options });
+      listeners.set(name, callbacks);
+    },
+    dispatch(name, event) {
+      for (const listener of listeners.get(name) || [])
+        listener.callback(event);
+    },
   };
 }
 
 async function loadAudio() {
+  const document = makeDocument();
+  FakeAudio.playedSources = [];
   const harness = createBrowserHarness({
     window: {
       setInterval() {
@@ -80,11 +96,13 @@ async function loadAudio() {
     },
     globals: {
       Audio: FakeAudio,
-      document: makeDocument(),
+      document,
     },
   });
   await harness.load("js/audio.js");
-  return harness.window.JIHANKI_AUDIO;
+  const audio = harness.window.JIHANKI_AUDIO;
+  Object.defineProperty(audio, "__testDocument", { value: document });
+  return audio;
 }
 
 test("foreground audio sessions arbitrate music records and restore ambient suppression on pause", async () => {
@@ -258,4 +276,53 @@ test("the shared audio API exposes explicit ownership and media policy helpers",
   ]) {
     assert.equal(typeof audio[method], "function", method + " is exposed");
   }
+});
+
+
+test("document-level press feedback covers cabinet buttons and preserves bespoke cues", async () => {
+  const audio = await loadAudio();
+  const document = audio.__testDocument;
+  const buttonSource = "media/sound/jihanki-sfx/button-sound.opus";
+  const makeControl = ({ disabled = false, ariaDisabled = null, cue = null } = {}) => ({
+    disabled,
+    getAttribute(name) {
+      if (name === "aria-disabled") return ariaDisabled;
+      if (name === "data-jihanki-sfx") return cue;
+      return null;
+    },
+  });
+  const press = (control) => {
+    document.dispatch("click", {
+      target: {
+        closest(selector) {
+          assert.match(selector, /button/);
+          return control;
+        },
+      },
+    });
+  };
+
+  press(makeControl());
+  assert.deepEqual(
+    FakeAudio.playedSources,
+    [buttonSource],
+    "a normal button click plays the cabinet press sound",
+  );
+
+  press(makeControl({ cue: "custom" }));
+  press(makeControl({ disabled: true }));
+  press(makeControl({ ariaDisabled: "true" }));
+  assert.equal(
+    FakeAudio.playedSources.length,
+    1,
+    "bespoke, disabled and aria-disabled controls do not get a generic cue",
+  );
+
+  audio.toggleMute(true);
+  press(makeControl());
+  assert.equal(
+    FakeAudio.playedSources.length,
+    1,
+    "global mute continues to suppress button feedback",
+  );
 });
