@@ -315,27 +315,42 @@
 
     const owner = media.dataset.audioSessionOwner || "archive-media";
 
+    function showRetry(message) {
+      if (!status) {
+        setStatus(message);
+        return;
+      }
+      status.innerHTML =
+        message + ' <button type="button" data-media-retry>RETRY</button>';
+    }
+
+    function releaseFailedPlayback() {
+      const audio = window.JIHANKI_AUDIO;
+      if (audio?.releaseMedia) audio.releaseMedia(media);
+      else audio?.release?.(owner);
+    }
+
     function beginPlayback() {
       if (window.JIHANKI_AUDIO?.isMuted?.()) {
         setStatus("SOUND IS OFF. ENABLE JIHANKI SOUND BEFORE PLAYBACK.");
         return null;
       }
-      window.JIHANKI_AUDIO?.acquire?.({
-        owner,
-        element: media,
-        mode: "foreground",
-      });
       try {
+        window.JIHANKI_AUDIO?.acquire?.({
+          owner,
+          element: media,
+          mode: "foreground",
+        });
         const result = media.play();
         if (result?.catch)
           result.catch(() => {
-            window.JIHANKI_AUDIO?.release?.(owner);
-            setStatus("PLAYBACK COULD NOT START. CHECK THE MEDIA FILE AND TRY AGAIN.");
+            releaseFailedPlayback();
+            showRetry("PLAYBACK COULD NOT START. CHECK THE MEDIA FILE AND TRY AGAIN.");
           });
         return result;
       } catch (_) {
-        window.JIHANKI_AUDIO?.release?.(owner);
-        setStatus("PLAYBACK COULD NOT START. CHECK THE MEDIA FILE AND TRY AGAIN.");
+        releaseFailedPlayback();
+        showRetry("PLAYBACK COULD NOT START. CHECK THE MEDIA FILE AND TRY AGAIN.");
         return null;
       }
     }
@@ -453,6 +468,7 @@
     );
     media.addEventListener("loadeddata", () => setStatus(""));
     media.addEventListener("canplay", () => setStatus(""));
+    media.addEventListener("playing", () => setStatus(""));
     status?.addEventListener("click", (event) => {
       if (event.target?.closest?.("[data-media-retry]")) {
         event.preventDefault?.();
@@ -461,9 +477,7 @@
     });
     media.addEventListener("error", () => {
       updatePosition();
-      if (status)
-        status.innerHTML =
-          'MEDIA COULD NOT BE LOADED. <button type="button" data-media-retry>RETRY</button>';
+      showRetry("MEDIA COULD NOT BE LOADED.");
     });
 
     updatePlaybackState();

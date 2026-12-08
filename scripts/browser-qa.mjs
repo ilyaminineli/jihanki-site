@@ -244,6 +244,111 @@ async function runViewport(browser, spec) {
     animations: "disabled",
   });
 
+  let musicPlaybackAudit = {
+    tested: false,
+    reason: "music archive playback check not reached",
+  };
+  await activate(page.locator("#music"));
+  await page.waitForFunction(
+    () => window.JIHANKI_MACHINE?.getState?.().activeCategory === "music",
+    null,
+    { timeout: 5000 },
+  );
+  const musicTrack = page.locator(
+    '.archive-item[data-archive-id="aokigahara-01-fujisan"]',
+  );
+  await musicTrack.waitFor({ state: "visible", timeout: 10000 });
+  await activate(musicTrack);
+  await page.locator(".media-record-player--audio").waitFor({
+    state: "attached",
+    timeout: 10000,
+  });
+  await activate(page.locator("[data-media-play]"));
+  await page.waitForFunction(
+    () => {
+      const player = document.querySelector(".media-record-player--audio");
+      const audioState = window.JIHANKI_AUDIO?.getState?.();
+      return player && !player.paused &&
+        audioState?.foregroundCount === 1 &&
+        audioState.targetVolume === 0;
+    },
+    null,
+    { timeout: 10000 },
+  );
+  await page.waitForFunction(
+    () => {
+      const player = document.querySelector(".media-record-player--audio");
+      return player && player.currentTime > 0.1;
+    },
+    null,
+    { timeout: 10000 },
+  );
+  const musicBeforeMute = await page.evaluate(() => {
+    const player = document.querySelector(".media-record-player--audio");
+    const state = window.JIHANKI_AUDIO?.getState?.();
+    return {
+      playing: Boolean(player && !player.paused),
+      currentTime: player?.currentTime || 0,
+      foregroundCount: state?.foregroundCount || 0,
+      ambientTarget: state?.targetVolume ?? null,
+      activeOwners: state?.activeOwners || [],
+    };
+  });
+  if (
+    !musicBeforeMute.playing ||
+    musicBeforeMute.currentTime <= 0.1 ||
+    musicBeforeMute.foregroundCount !== 1 ||
+    musicBeforeMute.ambientTarget !== 0
+  ) {
+    fail(spec.name + ": MUSIC player did not take foreground audio ownership.");
+  }
+  await page.evaluate(() => window.JIHANKI_AUDIO.toggleMute(true));
+  await page.waitForFunction(
+    () => {
+      const player = document.querySelector(".media-record-player--audio");
+      return player?.paused && player.muted && window.JIHANKI_AUDIO?.isMuted?.();
+    },
+    null,
+    { timeout: 5000 },
+  );
+  await page.evaluate(() => window.JIHANKI_AUDIO.toggleMute(false));
+  const musicAfterUnmute = await page.evaluate(() => {
+    const player = document.querySelector(".media-record-player--audio");
+    const state = window.JIHANKI_AUDIO?.getState?.();
+    return {
+      paused: player?.paused ?? false,
+      muted: player?.muted ?? false,
+      globalMuted: window.JIHANKI_AUDIO?.isMuted?.() ?? true,
+      foregroundCount: state?.foregroundCount ?? -1,
+    };
+  });
+  if (
+    !musicAfterUnmute.paused ||
+    musicAfterUnmute.muted ||
+    musicAfterUnmute.globalMuted ||
+    musicAfterUnmute.foregroundCount !== 0
+  ) {
+    fail(spec.name + ": global unmute restarted or retained the interrupted MUSIC session.");
+  }
+  await activate(page.locator("#artifact-close"));
+  await page.waitForFunction(
+    () =>
+      !document.getElementById("artifact")?.classList.contains("open") &&
+      window.JIHANKI_AUDIO?.getState?.().foregroundCount === 0 &&
+      window.JIHANKI_AUDIO?.getState?.().targetVolume > 0,
+    null,
+    { timeout: 5000 },
+  );
+  musicPlaybackAudit = {
+    tested: true,
+    foregroundAudioAdvanced: musicBeforeMute.currentTime,
+    ambientSuppressedWhilePlaying: musicBeforeMute.ambientTarget === 0,
+    activeOwner: musicBeforeMute.activeOwners.join(","),
+    globalMutePausedPlayer: musicAfterUnmute.paused,
+    unmuteDidNotRestart: musicAfterUnmute.paused,
+    foregroundReleasedOnClose: true,
+  };
+
   let artifactWidthAudit = {
     tested: false,
     reason: "desktop-only width control",
@@ -3191,6 +3296,7 @@ async function runViewport(browser, spec) {
     cabinetLinks,
     cabinetAxe,
     keyboardFocus,
+    musicPlaybackAudit,
     artifactWidthAudit,
     wideRelationAudit,
     mapFitAudit,

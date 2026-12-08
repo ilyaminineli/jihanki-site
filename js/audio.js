@@ -42,7 +42,6 @@
   const mediaOwners = new WeakMap();
   const mediaMutePreferences = new WeakMap();
   const mediaSessions = new Map();
-  let mediaOwnerSequence = 0;
   const panelSuppression = new Set();
   let eventSequenceGeneration = 0;
 
@@ -112,6 +111,7 @@
       // stays stopped after unmute and can only resume after another gesture.
       eventSequenceGeneration += 1;
       stopActiveOneShots();
+      muted = true;
       registeredMedia.forEach((media) => {
         if (!mediaMutePreferences.has(media))
           mediaMutePreferences.set(media, !!media.muted);
@@ -160,7 +160,11 @@
   function collectMedia(root) {
     if (!root) return [...registeredMedia];
     const media = [];
-    if (root.matches?.("audio,video")) media.push(root);
+    if (
+      root.matches?.("audio,video") ||
+      (typeof root.play === "function" && typeof root.pause === "function")
+    )
+      media.push(root);
     root.querySelectorAll?.("audio,video").forEach((element) => {
       if (!media.includes(element)) media.push(element);
     });
@@ -170,8 +174,11 @@
   function resolveMediaOwner(media) {
     const explicit = media.dataset?.audioSessionOwner;
     if (explicit) return String(explicit);
-    if (media.closest?.(".sound-installation")) return "acoustic-field";
-    return "foreground-media-" + ++mediaOwnerSequence;
+    // Source audition is a foreground lane; only instrument layers share a mix owner.
+    if (media.matches?.("[data-sound-preview]")) return "acoustic-field-preview";
+    if (media.closest?.("[data-sound-audio-bank]")) return "acoustic-field";
+    if (media.closest?.(".sound-installation")) return "acoustic-field-preview";
+    return "foreground-media";
   }
 
   function refreshSession(session) {
@@ -220,6 +227,15 @@
     ["pause", "ended", "emptied", "abort", "error"].forEach((eventName) =>
       media.addEventListener(eventName, releaseActive),
     );
+    media.addEventListener("volumechange", () => {
+      // The global machine mute is authoritative; otherwise remember native
+      // media-control mute/zero-volume choices as local preferences.
+      if (muted) {
+        if (!media.muted) media.muted = true;
+        return;
+      }
+      mediaMutePreferences.set(media, !!media.muted || media.volume === 0);
+    });
   }
 
   function acquire({ owner, element, elements, mode = "foreground" } = {}) {
@@ -242,8 +258,18 @@
       session.elements.add(media);
     });
 
-    // Foreground owners are mutually exclusive. A single Acoustic Field owner
-    // may intentionally run all of its three instrument layers together.
+    // Foreground sessions are single-playback lanes even when two archive
+    // records share an owner. The Acoustic Field mix owner is the exception.
+    if (session.mode !== "mix") {
+      session.elements.forEach((media) => {
+        if (requested.includes(media) || media.paused) return;
+        try {
+          media.pause();
+        } catch (_) {}
+      });
+      refreshSession(session);
+    }
+
     mediaSessions.forEach((other, otherOwner) => {
       if (otherOwner === key) return;
       other.elements.forEach((media) => {

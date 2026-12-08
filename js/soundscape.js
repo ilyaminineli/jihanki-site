@@ -717,6 +717,11 @@
     const item = selectedRecord(state);
     const audio = state.preview;
     if (!item || !audio) return;
+    if (window.JIHANKI_AUDIO?.isMuted?.()) {
+      setStatus(scope, state, "SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL.");
+      updatePreview(scope, state);
+      return;
+    }
     if (audio.dataset.recordId !== item.id) {
       audio.src = item.file;
       audio.dataset.recordId = item.id;
@@ -727,9 +732,21 @@
       setStatus(scope, state, "SOURCE PREVIEW PAUSED.");
     } else {
       try {
+        window.JIHANKI_AUDIO?.acquire?.({
+          owner: "acoustic-field-preview",
+          element: audio,
+          mode: "foreground",
+        });
         await audio.play();
-        setStatus(scope, state, "PLAYING SOURCE / " + item.id + ".");
+        setStatus(
+          scope,
+          state,
+          audio.paused
+            ? "SOURCE PREVIEW DID NOT REMAIN ACTIVE."
+            : "PLAYING SOURCE / " + item.id + ".",
+        );
       } catch (_) {
+        window.JIHANKI_AUDIO?.releaseMedia?.(audio);
         setStatus(scope, state, "SOURCE PREVIEW COULD NOT START.");
       }
     }
@@ -937,13 +954,33 @@
   }
 
   function playLayer(scope, state, layer) {
-    const promise = layer.audio.play();
-    if (promise?.catch)
-      promise.catch(() => {
-        setStatus(scope, state, "SOURCE UNAVAILABLE: " + layer.id + ".");
-        updateLayerRow(scope, layer);
+    const manager = window.JIHANKI_AUDIO;
+    if (manager?.isMuted?.()) {
+      setStatus(scope, state, "SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL.");
+      updateLayerRow(scope, layer);
+      return false;
+    }
+    try {
+      manager?.acquire?.({
+        owner: "acoustic-field",
+        element: layer.audio,
+        mode: "mix",
       });
-    updateLayerRow(scope, layer);
+      const promise = layer.audio.play();
+      if (promise?.catch)
+        promise.catch(() => {
+          manager?.releaseMedia?.(layer.audio);
+          setStatus(scope, state, "SOURCE UNAVAILABLE: " + layer.id + ".");
+          updateLayerRow(scope, layer);
+        });
+      updateLayerRow(scope, layer);
+      return true;
+    } catch (_) {
+      manager?.releaseMedia?.(layer.audio);
+      setStatus(scope, state, "SOURCE UNAVAILABLE: " + layer.id + ".");
+      updateLayerRow(scope, layer);
+      return false;
+    }
   }
 
   function weave(scope, state) {
@@ -951,16 +988,23 @@
       setStatus(scope, state, "LOAD AT LEAST ONE RECORDING BEFORE WEAVING.");
       return 0;
     }
-    state.layers.forEach((layer) => playLayer(scope, state, layer));
+    if (window.JIHANKI_AUDIO?.isMuted?.()) {
+      setStatus(scope, state, "SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL.");
+      return 0;
+    }
+    const started = state.layers.filter((layer) =>
+      playLayer(scope, state, layer),
+    );
+    if (!started.length) return 0;
     setStatus(
       scope,
       state,
-      "WEAVING " + state.layers.length + " ARCHIVE SOURCE(S).",
+      "WEAVING " + started.length + " ARCHIVE SOURCE(S).",
     );
     window.JIHANKI_EVENTS?.record?.("sound-weave-started", {
-      sources: state.layers.map((layer) => layer.id),
+      sources: started.map((layer) => layer.id),
     });
-    return state.layers.length;
+    return started.length;
   }
 
   function stopAll(scope, state) {

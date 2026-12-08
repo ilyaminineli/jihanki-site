@@ -17,6 +17,14 @@ class FakeMedia {
     callbacks.push(callback);
     this.listeners.set(name, callbacks);
   }
+  matches(selector) {
+    return selector === "[data-sound-preview]" && this.isAcousticPreview === true;
+  }
+  closest(selector) {
+    if (selector === "[data-sound-audio-bank]" && this.inSoundAudioBank) return {};
+    if (selector === ".sound-installation" && this.inSoundInstallation) return {};
+    return null;
+  }
   emit(name) {
     for (const callback of this.listeners.get(name) || []) callback();
   }
@@ -165,6 +173,63 @@ test("releasing one Sound Lab layer does not clear another layer in the same mix
   assert.equal(audio.getSessionState().activeOwners.join(","), "acoustic-field");
   audio.releaseMedia(makeRoot(layerB));
   assert.equal(audio.getSessionState().activeOwners.join(","), "");
+});
+
+
+test("foreground tracks sharing one owner still arbitrate to a single active element", async () => {
+  const audio = await loadAudio();
+  const trackA = new FakeMedia();
+  const trackB = new FakeMedia();
+  trackA.dataset.audioSessionOwner = "archive-media";
+  trackB.dataset.audioSessionOwner = "archive-media";
+  audio.bindMedia(makeRoot(trackA, trackB));
+
+  await trackA.play();
+  await trackB.play();
+
+  assert.equal(trackA.paused, true, "a second foreground track stops the first even under the same owner");
+  assert.equal(trackB.paused, false);
+  assert.equal(audio.getSessionState().activeOwners.join(","), "archive-media");
+  assert.equal(audio.getState().foregroundCount, 1);
+});
+
+test("Acoustic Field preview yields to the instrument, while instrument layers continue to mix", async () => {
+  const audio = await loadAudio();
+  const preview = new FakeMedia();
+  preview.isAcousticPreview = true;
+  const layerA = new FakeMedia();
+  const layerB = new FakeMedia();
+  layerA.dataset.audioSessionOwner = "acoustic-field";
+  layerB.dataset.audioSessionOwner = "acoustic-field";
+  audio.bindMedia(makeRoot(preview, layerA, layerB));
+
+  await preview.play();
+  await layerA.play();
+  assert.equal(preview.paused, true, "starting an instrument layer stops the source audition");
+
+  await layerB.play();
+  assert.equal(layerA.paused, false, "instrument layer one remains active");
+  assert.equal(layerB.paused, false, "instrument layer two joins the mix");
+  assert.equal(audio.getSessionState().activeOwners.join(","), "acoustic-field");
+
+  await preview.play();
+  assert.equal(layerA.paused, true, "source audition stops instrument layer one");
+  assert.equal(layerB.paused, true, "source audition stops instrument layer two");
+  assert.equal(preview.paused, false);
+  assert.equal(audio.getSessionState().activeOwners.join(","), "acoustic-field-preview");
+});
+
+test("native media volume changes retain local mute preference across machine-wide mute", async () => {
+  const audio = await loadAudio();
+  const track = new FakeMedia();
+  audio.bindMedia(makeRoot(track));
+
+  track.muted = true;
+  track.emit("volumechange");
+  audio.toggleMute(true);
+  audio.toggleMute(false);
+
+  assert.equal(track.muted, true, "global unmute must preserve the user's local media mute");
 });
 
 test("the shared audio API exposes explicit ownership and media policy helpers", async () => {
