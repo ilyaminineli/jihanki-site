@@ -829,15 +829,21 @@
   }
 
   function importSave(input, storage, definition, now) {
+    // Treat imports as a complete replacement transaction. Validate the full
+    // envelope and persistent projection before touching the current save.
     const parsed =
       typeof input === "string" ? parse(input) : { ok: true, value: input };
     if (!parsed.ok) return parsed;
     const imported = migrate(parsed.value, definition);
     if (!imported.ok) return imported;
-    imported.state = persistentState(imported.state, definition);
-    const written = save(storage, imported.state, definition, now);
+    const nextState = persistentState(imported.state, definition);
+    const validation = stateApi.validateGameState(nextState, definition);
+    if (validation.length) {
+      return { ok: false, reason: "invalid-save", errors: validation };
+    }
+    const written = save(storage, nextState, definition, now);
     if (!written.ok) return written;
-    return { ok: true, state: imported.state, migrated: imported.migrated };
+    return { ok: true, state: nextState, migrated: imported.migrated };
   }
 
   function reset(storage) {
