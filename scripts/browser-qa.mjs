@@ -2910,11 +2910,25 @@ async function runViewport(browser, spec) {
     },
   });
   await activate(page.locator("#home-button"));
-  await page.waitForFunction(
-    () => window.JIHANKI_MACHINE?.getState?.().activeCategory === null,
-    null,
-    { timeout: 5000 },
-  );
+  const finalHomeState = await page.evaluate(() => ({
+    machine: window.JIHANKI_MACHINE?.getState?.() || null,
+    homeBootVisible: Boolean(document.querySelector("#screen-content .home-boot")),
+    artifactOpen: Boolean(document.getElementById("artifact")?.classList.contains("open")),
+    actionBankHidden: Boolean(document.getElementById("game-action-buttons")?.hidden),
+    actionBankAriaHidden: document.getElementById("game-action-buttons")?.getAttribute("aria-hidden") || null,
+  }));
+  if (
+    finalHomeState.machine?.currentView !== "idle" ||
+    finalHomeState.machine?.activeCategory !== null ||
+    !finalHomeState.homeBootVisible ||
+    finalHomeState.artifactOpen
+  ) {
+    fail(
+      spec.name +
+        ": final HOME did not restore the ordinary cabinet state: " +
+        JSON.stringify(finalHomeState),
+    );
+  }
 
   // Sound Lab is dynamically rendered into the same artifact window; its view
   // controls must receive the same press feedback as cabinet and game buttons.

@@ -282,6 +282,32 @@ if (
   );
 }
 
+const threeMarksMechanism = world.mechanisms?.find(
+  (mechanism) => mechanism.id === "return-channel-three-marks",
+);
+if (
+  !threeMarksMechanism ||
+  threeMarksMechanism.dimensions?.length !== 2 ||
+  threeMarksMechanism.states?.length !== 4 ||
+  threeMarksMechanism.inputs?.length !== 2
+) {
+  errors.push("Three Marks must declare two mechanism dimensions, four exhaustive states and two inputs.");
+}
+const relayHotspot = world.scenes
+  ?.flatMap((scene) => scene.spots || scene.hotspots || [])
+  .find((hotspot) => hotspot.id === "cooling-switch");
+const cycleHotspot = world.scenes
+  ?.flatMap((scene) => scene.spots || scene.hotspots || [])
+  .find((hotspot) => hotspot.id === "pulse-cycle-selector");
+if (
+  relayHotspot?.mechanismId !== "return-channel-three-marks" ||
+  relayHotspot?.mechanismInputId !== "cooling-relay-toggle" ||
+  cycleHotspot?.mechanismId !== "return-channel-three-marks" ||
+  cycleHotspot?.mechanismInputId !== "pulse-cycle-toggle"
+) {
+  errors.push("Three Marks physical controls must reference their declared mechanism inputs.");
+}
+
 if (errors.length) {
   console.error("JIHANKI game validation failed:");
   for (const error of errors) console.error(" - " + error);

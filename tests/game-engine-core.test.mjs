@@ -181,6 +181,8 @@ test("the active modular world schema matches the production engine vocabulary",
   ]);
   assert.ok(schema.$defs.spot.properties.action.enum.includes("connect"));
   assert.ok(schema.$defs.spot.properties.action.enum.includes("operate"));
+  assert.equal(schema.properties.mechanisms.type, "array");
+  assert.equal(schema.$defs.mechanismInput.properties.operation.const, "toggle");
   assert.ok(
     schema.$defs.condition.properties.type.enum.includes(
       "archive-record-viewed",
@@ -311,6 +313,143 @@ test("Three Marks distinguishes incomplete, misaligned and correct states and pr
   assert.equal(
     restoredCycle.performAction("three-cut-marks").result.alreadyCompleted,
     true,
+  );
+});
+
+
+test("Three Marks resolves a complete four-state mechanism and records every deterministic transition", async () => {
+  const api = await loadApi();
+  const world = JSON.parse(
+    await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
+  );
+  const engine = api.create({ world });
+  const current = () =>
+    engine.getSnapshot().mechanisms.find(
+      (mechanism) => mechanism.id === "return-channel-three-marks",
+    );
+  assert.equal(current().stateId, "relay-off-steady");
+  assert.deepEqual(plain(current().values), {
+    relayPowered: false,
+    threePulseCycle: false,
+  });
+
+  assert.equal(engine.enterScene("machine-interior").accepted, true);
+  const transitions = [
+    ["cooling-switch", "relay-on-steady"],
+    ["pulse-cycle-selector", "relay-on-three-rest"],
+    ["cooling-switch", "relay-off-three-rest"],
+    ["pulse-cycle-selector", "relay-off-steady"],
+  ];
+  for (const [inputId, stateId] of transitions) {
+    const result = engine.performAction(inputId);
+    assert.equal(result.accepted, true);
+    assert.equal(result.result.stateId, stateId);
+    assert.equal(current().stateId, stateId);
+  }
+
+  const recorded = engine.getSnapshot().eventLog.filter(
+    (event) => event.type === "machine-mechanism-transition",
+  );
+  assert.deepEqual(
+    plain(recorded.map((event) => [event.detail.fromStateId, event.detail.toStateId])),
+    [
+      ["relay-off-steady", "relay-on-steady"],
+      ["relay-on-steady", "relay-on-three-rest"],
+      ["relay-on-three-rest", "relay-off-three-rest"],
+      ["relay-off-three-rest", "relay-off-steady"],
+    ],
+  );
+  assert.equal(recorded[0].detail.dimensionId, "relayPowered");
+  assert.equal(recorded[1].detail.dimensionId, "threePulseCycle");
+});
+
+test("mechanism definitions fail closed for incomplete states and mismatched hotspot inputs", async () => {
+  const api = await loadApi();
+  const world = JSON.parse(
+    await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
+  );
+  const missingState = structuredClone(world);
+  missingState.mechanisms[0].states.pop();
+  assert.throws(
+    () => api.create({ world: missingState }),
+    /states must exhaust every boolean dimension combination/,
+  );
+
+  const mismatchedHotspot = structuredClone(world);
+  mismatchedHotspot.scenes[1].spots.find(
+    (hotspot) => hotspot.id === "cooling-switch",
+  ).mechanismInputId = "pulse-cycle-toggle";
+  assert.throws(
+    () => api.create({ world: mismatchedHotspot }),
+    /mechanism references must match in both directions/,
+  );
+});
+
+test("version-one saves derive mechanism states from the existing persisted flag namespace", async () => {
+  const api = await loadApi();
+  const world = JSON.parse(
+    await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
+  );
+  const legacyWorld = structuredClone(world);
+  delete legacyWorld.mechanisms;
+  for (const scene of legacyWorld.scenes) {
+    for (const hotspot of scene.spots || scene.hotspots || []) {
+      delete hotspot.mechanismId;
+      delete hotspot.mechanismInputId;
+    }
+  }
+  const legacyEngine = api.create({ world: legacyWorld });
+  assert.equal(legacyEngine.enterScene("machine-interior").accepted, true);
+  const legacyV1Save = legacyEngine.exportSave();
+  assert.equal(JSON.parse(legacyV1Save).schemaVersion, 1);
+
+  const restoredLegacy = api.create({ world });
+  const legacyImport = restoredLegacy.importSave(legacyV1Save);
+  assert.equal(legacyImport.accepted, true);
+  assert.equal(
+    legacyImport.snapshot.mechanisms.find(
+      (mechanism) => mechanism.id === "return-channel-three-marks",
+    ).stateId,
+    "relay-off-steady",
+  );
+
+  const first = api.create({ world });
+  assert.equal(first.enterScene("machine-interior").accepted, true);
+  assert.equal(first.performAction("cooling-switch").accepted, true);
+  assert.equal(first.performAction("pulse-cycle-selector").accepted, true);
+  const exported = first.exportSave();
+  const envelope = JSON.parse(exported);
+  assert.equal(envelope.schemaVersion, 1);
+  assert.equal(envelope.state.flags["cooling-relay-on"], true);
+  assert.equal(envelope.state.flags["three-pulse-cycle-selected"], true);
+
+  const restored = api.create({ world });
+  const imported = restored.importSave(exported);
+  assert.equal(imported.accepted, true);
+  assert.equal(
+    imported.snapshot.mechanisms.find(
+      (mechanism) => mechanism.id === "return-channel-three-marks",
+    ).stateId,
+    "relay-on-three-rest",
+  );
+});
+  assert.equal(first.enterScene("machine-interior").accepted, true);
+  assert.equal(first.performAction("cooling-switch").accepted, true);
+  assert.equal(first.performAction("pulse-cycle-selector").accepted, true);
+  const exported = first.exportSave();
+  const envelope = JSON.parse(exported);
+  assert.equal(envelope.schemaVersion, 1);
+  assert.equal(envelope.state.flags["cooling-relay-on"], true);
+  assert.equal(envelope.state.flags["three-pulse-cycle-selected"], true);
+
+  const restored = api.create({ world });
+  const imported = restored.importSave(exported);
+  assert.equal(imported.accepted, true);
+  assert.equal(
+    imported.snapshot.mechanisms.find(
+      (mechanism) => mechanism.id === "return-channel-three-marks",
+    ).stateId,
+    "relay-on-three-rest",
   );
 });
 

@@ -115,3 +115,12 @@ M16 is accepted only when the archive, machine state, visitor-local history and 
 Automated game tests at the previous exact branch head passed **246/246**. The same head's broader workflow still reported interface-contract findings and a Chromium timeout in its Sound Lab/return path; those are open integration defects, not waived checks. Real unfamiliar-player, physical-device, screen-reader, audible-output and owner acceptance have not been supplied.
 
 This plan changes the priority of implementation, not the truth status of M11–M13 and not the requirement for M17 acceptance.
+
+ 
+## M15-A implementation checkpoint — deterministic mechanism model
+
+**Implemented on the shared branch:** Three Marks now declares a finite machine mechanism with two boolean dimensions (relay power and cycle rhythm), four exhaustive states and two typed toggle inputs. The engine validates every dimension/state/input reference, derives an immutable mechanism snapshot from the existing save flags, records each transition in the bounded local event log, and keeps the existing quest as a separate evidence/completion/reward layer.
+
+**Save compatibility:** no save schema or namespace change. Existing version-1 flags remain the persisted mechanism inputs; older saves without either flag resolve to the declared initial state. The current Atlas/affordance layer remains independent of mechanism state. New archive facts, canonical record mutations or new content clusters are not part of this work.
+
+**Acceptance in this checkpoint:** source validation and automated transition/save tests are added. Browser HOME diagnostics now record the machine state instead of timing out without context. Real unfamiliar-player, physical-device, screen-reader and audible-output acceptance remain separate and open.

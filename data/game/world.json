@@ -145,6 +145,8 @@
           "id": "cooling-switch",
           "label": "Operate the cooling relay",
           "action": "operate",
+          "mechanismId": "return-channel-three-marks",
+          "mechanismInputId": "cooling-relay-toggle",
           "flagId": "cooling-relay-on",
           "onText": "The cooling relay starts vibrating. It can press the paper against the contact plate, but you still need to choose a cycle.",
           "offText": "The relay stops vibrating. The contact plate cannot register an impression until you turn the relay back on.",
@@ -179,6 +181,8 @@
           "id": "pulse-cycle-selector",
           "label": "Change the return-pipe cycle",
           "action": "operate",
+          "mechanismId": "return-channel-three-marks",
+          "mechanismInputId": "pulse-cycle-toggle",
           "flagId": "three-pulse-cycle-selected",
           "position": {
             "x": 50,
@@ -304,6 +308,61 @@
             "y": 80
           },
           "response": "THE CRT RETURNS TO CABINET FORECOURT. THE CONFIRMED CONNECTIONS REMAIN IN YOUR GAME SAVE."
+        }
+      ]
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "return-channel-three-marks",
+      "title": "Return Channel / Three Marks",
+      "truthLayer": "fictional",
+      "dimensions": [
+        {
+          "id": "relayPowered",
+          "flagId": "cooling-relay-on",
+          "initialValue": false
+        },
+        {
+          "id": "threePulseCycle",
+          "flagId": "three-pulse-cycle-selected",
+          "initialValue": false
+        }
+      ],
+      "states": [
+        {
+          "id": "relay-off-steady",
+          "label": "RELAY OFF / STEADY",
+          "when": { "relayPowered": false, "threePulseCycle": false }
+        },
+        {
+          "id": "relay-off-three-rest",
+          "label": "RELAY OFF / THREE / REST",
+          "when": { "relayPowered": false, "threePulseCycle": true }
+        },
+        {
+          "id": "relay-on-steady",
+          "label": "RELAY ON / STEADY",
+          "when": { "relayPowered": true, "threePulseCycle": false }
+        },
+        {
+          "id": "relay-on-three-rest",
+          "label": "RELAY ON / THREE / REST",
+          "when": { "relayPowered": true, "threePulseCycle": true }
+        }
+      ],
+      "inputs": [
+        {
+          "id": "cooling-relay-toggle",
+          "hotspotId": "cooling-switch",
+          "dimensionId": "relayPowered",
+          "operation": "toggle"
+        },
+        {
+          "id": "pulse-cycle-toggle",
+          "hotspotId": "pulse-cycle-selector",
+          "dimensionId": "threePulseCycle",
+          "operation": "toggle"
         }
       ]
     }
