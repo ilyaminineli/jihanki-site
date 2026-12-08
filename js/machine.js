@@ -920,7 +920,7 @@
     window.JIHANKI_AUDIO.setState(restoreGameAudioState || audioStateForView());
     // Re-request the ambient loop after panel suppression is removed. A loop
     // paused by the browser while a trace is open must not need HOME to resume.
-    if (wasOpen) window.JIHANKI_AUDIO.start();
+    if (wasOpen) window.JIHANKI_AUDIO?.start?.();
     if (wasOpen && lastFocusedElement && lastFocusedElement.isConnected) {
       try {
         lastFocusedElement.focus({ preventScroll: true });

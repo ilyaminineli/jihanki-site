@@ -330,7 +330,7 @@ test("machine registers Atlas as a first-class view and opens it from Home", asy
   assert.match(machine, /openSystemPanel\(\s*"ATLAS OF TRACES"/);
   assert.match(
     machine,
-    /if \(action === "map"\)\s*\{\s*openAtlas\("territory"\)/,
+    /if \(action === "map"\)\s*\{\s*playCabinetPressCue\(\);\s*openAtlas\("territory"\)/,
   );
 });
 
@@ -374,7 +374,7 @@ test("Atlas source records have a contextual Back action while X remains a close
   assert.match(machine, /function closeArtifact\(/);
   assert.match(
     machine,
-    /document\s*\.getElementById\("artifact-close"\)\s*\.addEventListener\("click", closeArtifact\)/,
+    /document\s*\.getElementById\("artifact-close"\)\s*\.addEventListener\("click",\s*\(\)\s*=>\s*\{\s*playCabinetPressCue\(\);\s*closeArtifact\(\);\s*\}\)/,
   );
   assert.match(
     machine,
@@ -425,6 +425,6 @@ test("Atlas controls use the cabinet press cue and closing a trace restarts ambi
   assert.ok(closeStart >= 0 && closeEnd > closeStart);
   assert.match(
     machine.slice(closeStart, closeEnd),
-    /setState\(restoreGameAudioState \|\| audioStateForView\(\)\);[\s\S]*?if \(wasOpen\) window\.JIHANKI_AUDIO\.start\(\)/,
+    /setState\(restoreGameAudioState \|\| audioStateForView\(\)\);[\s\S]*?if \(wasOpen\) window\.JIHANKI_AUDIO\?\.start\?\.\(\)/,
   );
 });
