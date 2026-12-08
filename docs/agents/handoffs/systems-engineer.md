@@ -611,3 +611,28 @@ The Work Board, Feature Registry, owner-correction ledger, QA-owned documents, W
 - Do not mark owner-correction items solved from source presence or unit tests alone.
 - Do not claim tests, CI, browser/device acceptance, clean working tree or a push that was not actually observed.
 - Work only on `game-design`; re-fetch its latest HEAD before each further branch update; never force-push, reset, merge or deploy without the project owner's approval.
+
+---
+
+## Systems continuation — production save import boundary (9 December 2026)
+
+**Scope:** M11 save/recovery assurance; production classic engine only. The unmounted ESM save namespace remains a preserved legacy source and is not deleted or reworked here.
+
+**Branch:** `game-design` only. Starting HEAD: `c85f0f7c02d65c6cb3925fedb2e1891bc407a665`.
+
+### Change
+
+- Hardened `JIHANKI_GAME_SAVE.importSave()` so the candidate state is first projected to persistent data, then explicitly revalidated before the existing save transaction writes anything.
+- Added regression coverage for malformed envelope metadata, wrong format/version/world metadata, non-object state shape, invalid state schema version, invalid referenced scene, unchanged active primary/backup on rejection, and export/import of persistent-only inventory.
+- No production save namespace, schema version, engine API, world definition, canonical archive data, cabinet transaction data, or legacy ESM key is changed.
+
+### Verification boundary
+
+This remote GitHub-only pass could not execute Node locally. The new tests must be run in CI against the exact resulting branch HEAD. Browser/device, assistive-technology, audible-playback and unfamiliar-player acceptance remain separate and open. JH-UI-001 remains C1–C4 IN_PROGRESS and C5 BLOCKED; JH-OWN-001 remains a project-owner decision.
+
+### Follow-up gates
+
+1. Run `node --test tests/game-engine-save.test.mjs` and the complete `node --test tests/*.test.mjs` suite.
+2. Run the production game/archive validator and desktop/mobile Chromium workflow on the exact new HEAD.
+3. Keep the legacy ESM save namespace untouched until a separately reviewed migration decision has a fixture-backed plan.
+
