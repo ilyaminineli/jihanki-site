@@ -695,3 +695,15 @@ test("the machine opens the geographic Places map by default", async () => {
   assert.match(machine, /const selectedMode = mode \|\| "geography"/);
   assert.match(machine, /JIHANKI_MAP\.render\(selectedMode\)/);
 });
+
+test("the machine exposes a guarded contextual Atlas adapter with an exact source-record return", async () => {
+  const machine = await readProjectFile("js/machine.js");
+  assert.match(machine, /function openAtlasFromRecord\\(view, state, recordId\\)/);
+  assert.match(machine, /String\\(activeArtifact\\?\\.item\\?\\.id \\|\\| \\"\\"\\) !== id/);
+  assert.match(machine, /openAtlasFromRecord,/);
+  assert.match(machine, /function returnToExperienceRecord\\(\\)/);
+  assert.match(machine, /rememberAtlasReturn\\(\\);\\s*openItem\\(record\\)/);
+  assert.match(machine, /data-return-experience-record/);
+  assert.match(machine, /JIHANKI_EXPERIENCE\\?\\.renderForRecord\\?\\.\\(item\\.id\\)/);
+  assert.match(machine, /closeArtifact\\(\\{ preserveExperienceReturn: options\\.preserveExperienceReturn === true \\}\\)/);
+});

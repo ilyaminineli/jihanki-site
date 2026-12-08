@@ -57,6 +57,7 @@
   let museumTab = "overview";
   let mapReturnContext = null;
   let atlasReturnContext = null;
+  let experienceReturnContext = null;
   let atlasState = { view: "territory" };
   let activeGameDialogId = null;
   let gameModeOverlayAudioState = null;
@@ -545,8 +546,11 @@
     announce([title, subtitle, footer].filter(Boolean).join(". "));
     updateCreditDisplay();
   }
-  function openSystemPanel(title, content, state, view) {
-    if (artifact.classList.contains("open")) closeArtifact();
+  function openSystemPanel(title, content, state, view, options = {}) {
+    if (artifact.classList.contains("open"))
+      closeArtifact({
+        preserveExperienceReturn: options.preserveExperienceReturn === true,
+      });
     applyTransition("OPEN_PANEL", { view: view || "exploration" });
     activeCategory = null;
     window.JIHANKI_AUDIO.setState(state || "browsing");
@@ -682,7 +686,16 @@
     if (snapshot) window.JIHANKI_MAP.restore(artifactContent, snapshot);
   }
 
-  function openAtlas(view = "territory", state) {
+  function experienceReturnMarkup() {
+    if (!experienceReturnContext) return "";
+    return (
+      '<div class="experience-source-return"><button type="button" data-return-experience-record>← BACK TO SOURCE RECORD / ' +
+      esc(experienceReturnContext.title || experienceReturnContext.recordId) +
+      "</button></div>"
+    );
+  }
+
+  function openAtlas(view = "territory", state, options = {}) {
     const allowed =
       window.JIHANKI_ATLAS?.views?.().map((entry) => entry.id) || [];
     const selectedView = allowed.includes(view) ? view : "territory";
@@ -698,11 +711,16 @@
       ...mergedState,
       view: selectedView,
     };
+    const preserveExperienceReturn =
+      options.preserveExperienceReturn === true ||
+      (insideAtlas && Boolean(experienceReturnContext));
     openSystemPanel(
       "ATLAS OF TRACES",
-      window.JIHANKI_ATLAS.render(selectedView, atlasState),
+      (preserveExperienceReturn ? experienceReturnMarkup() : "") +
+        window.JIHANKI_ATLAS.render(selectedView, atlasState),
       "reading",
       "atlas",
+      { preserveExperienceReturn },
     );
     if (selectedView === "territory")
       window.JIHANKI_MAP?.bind?.(artifactContent);
@@ -710,6 +728,57 @@
       view: selectedView,
       focusRecordId: atlasState.focusRecordId || null,
     });
+  }
+
+  function openAtlasFromRecord(view, state, recordId) {
+    const id = String(recordId || "").trim();
+    const record = byId(id);
+    if (
+      !record ||
+      !artifact.classList.contains("open") ||
+      String(activeArtifact?.item?.id || "") !== id
+    ) {
+      return { accepted: false, reason: "source-record-not-open" };
+    }
+    if (currentView === "game")
+      return { accepted: false, reason: "game-mode-active" };
+    if (maintenanceActive)
+      return { accepted: false, reason: "machine-in-service" };
+    if (
+      interactionState.purchasePending ||
+      interactionState.transaction.status === "pending"
+    ) {
+      return { accepted: false, reason: "transaction-busy" };
+    }
+    const allowed = window.JIHANKI_ATLAS?.views?.().map((entry) => entry.id) || [];
+    if (!allowed.includes(view))
+      return { accepted: false, reason: "unsupported-atlas-view" };
+    experienceReturnContext = { recordId: id, title: record.title || id };
+    openAtlas(
+      view,
+      { ...(state && typeof state === "object" ? state : {}), recordId: id, focusRecordId: id },
+      { preserveExperienceReturn: true },
+    );
+    if (!artifact.classList.contains("open") || currentView !== "atlas") {
+      experienceReturnContext = null;
+      return { accepted: false, reason: "atlas-open-failed" };
+    }
+    return { accepted: true, reason: null };
+  }
+
+  function returnToExperienceRecord() {
+    const saved = experienceReturnContext;
+    if (!saved) return false;
+    const record = byId(saved.recordId);
+    if (!record) {
+      experienceReturnContext = null;
+      announce("THE SOURCE RECORD IS NO LONGER AVAILABLE.");
+      return false;
+    }
+    if (!rememberAtlasReturn()) return false;
+    openItem(record);
+    announce("RETURNED TO SOURCE RECORD: " + (record.title || record.id) + ".");
+    return true;
   }
 
   function rememberAtlasReturn() {
@@ -884,7 +953,7 @@
     updateCreditDisplay();
   }
 
-  function closeArtifact({ preserveMapReturn = false } = {}) {
+  function closeArtifact({ preserveMapReturn = false, preserveExperienceReturn = false } = {}) {
     const wasOpen = artifact.classList.contains("open");
     const closedGameDialogId = wasOpen ? activeGameDialogId : null;
     const restoreGameAudioState =
@@ -915,6 +984,7 @@
       )
         mapReturnContext = null;
       atlasReturnContext = null;
+      if (!preserveExperienceReturn) experienceReturnContext = null;
       applyTransition("CLOSE_OVERLAY");
     }
     window.JIHANKI_AUDIO.setState(restoreGameAudioState || audioStateForView());
@@ -1234,6 +1304,12 @@
 
   async function openItem(item, receipt) {
     if (!item) return;
+    if (
+      experienceReturnContext &&
+      String(experienceReturnContext.recordId) !== String(item.id)
+    ) {
+      experienceReturnContext = null;
+    }
     const stateChange = applyTransition("OPEN_RECORD", { itemId: item.id });
     if (!stateChange.accepted) return;
     if (activeGameDialogId) {
@@ -1293,6 +1369,7 @@
       " / " +
       esc(item.machineCategory || item.category || item.type || "ARCHIVE") +
       "</div>" +
+      (window.JIHANKI_EXPERIENCE?.renderForRecord?.(item.id) || "") +
       '<div id="artifact-body">LOADING RECORD...</div>' +
       (unavailable
         ? '<div class="artifact-unavailable"><strong>' +
@@ -2170,10 +2247,28 @@
   artifactContent.addEventListener("click", (event) => {
     if (
       event.target.closest(
-        ".atlas-shell button, .atlas-record-return button",
+        ".atlas-shell button, .atlas-record-return button, .archive-experience-actions button, .experience-source-return button",
       )
     )
       playCabinetPressCue();
+
+    const experienceReturn = event.target.closest("[data-return-experience-record]");
+    if (experienceReturn) {
+      returnToExperienceRecord();
+      return;
+    }
+    const experienceAction = event.target.closest("[data-experience-action]");
+    if (experienceAction) {
+      const outcome = window.JIHANKI_EXPERIENCE?.execute?.(
+        experienceAction.dataset.experienceProfile,
+        experienceAction.dataset.experienceAffordance,
+        activeArtifact?.item?.id,
+      );
+      if (!outcome?.accepted)
+        announce(outcome?.message || "THIS CONTEXTUAL ACTION IS NOT AVAILABLE.");
+      else announce("OPENED SOURCE CONNECTIONS IN ATLAS.");
+      return;
+    }
 
     const atlasReturn = event.target.closest("[data-return-atlas]");
     if (atlasReturn) {
@@ -2890,6 +2985,7 @@
     exitGameMode,
     openGameDialog,
     closeGameDialog,
+    openAtlasFromRecord,
     openSearch,
     openMap,
     openArchaeology,

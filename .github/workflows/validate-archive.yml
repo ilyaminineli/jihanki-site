@@ -78,10 +78,11 @@ jobs:
       - name: Validate SEO metadata and public routes
         run: node scripts/validate-seo.mjs
 
-      - name: Validate Cabinet Forecourt world and production game tests
+      - name: Validate Cabinet Forecourt world, experience profiles and production tests
         run: |
           node scripts/validate-game.mjs
-          node --test tests/game-engine-core.test.mjs tests/game-engine-save.test.mjs tests/cabinet-host-interaction.test.mjs tests/cabinet-entry.test.mjs
+          node scripts/validate-experience.mjs
+          node --test tests/game-engine-core.test.mjs tests/game-engine-save.test.mjs tests/cabinet-host-interaction.test.mjs tests/cabinet-entry.test.mjs tests/experience-runtime.test.mjs
 
       - name: Check generated modular document indexes
         run: node scripts/build-document-index.mjs --root data --check

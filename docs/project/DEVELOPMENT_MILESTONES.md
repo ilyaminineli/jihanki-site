@@ -273,9 +273,15 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 
 ## 5. Execution order and hold points
 
-**Primary order:** M11 → M12 → M13 → M14 → M15 → M16 → M17.
+**Current execution priority — owner direction, 9 December 2026:** prioritise **M14 → M15 → M16** as the primary mechanics delivery track. Run **M11 → M12 → M13** in parallel as the archive-trust, event/place-model and catalogue-authoring track. M17 visitor acceptance remains a mandatory cross-cutting gate before expansion or release.
 
-Parallel read-only research and design can happen where it does not make conflicting assumptions. Source migration, new event truth, new relationships and production experience profiles must wait for the relevant schema, evidence and approval gates.
+This is a deliberate dependency split, not a waiver of evidence work. M11–M13 gate new factual content, new event/place/route associations, catalogue migration and profiles that depend on unresolved entities. They do **not** block reusable mechanics implemented against already-reviewed, stable canonical IDs and the existing Three Marks / Memory Weave testbed. New content must plug into the mechanics contract; it must not trigger bespoke handlers or a parallel runtime.
+
+- **Mechanics track:** M14 finite affordance schema/registry/validator and machine-owned adapters → M15 deterministic mechanism/state/recovery rules → M16 integration of archive navigation, machine, local visitor state, audio and return context in the existing cabinet.
+- **Archive track:** M11 evidence reconciliation → M12 typed event/day/place/route model → M13 safe catalogue authoring and parity. Keep this active while mechanics work proceeds.
+- **Acceptance:** M17 tests the integrated mechanics with unfamiliar visitors and real devices/assistive technology. Automated checks do not substitute for these sessions.
+
+Parallel research and implementation must not make conflicting assumptions. Source migration, new event truth, new relationships and profiles for unresolved entities still wait for their relevant evidence/schema/approval gates.
 
 Do not:
 
@@ -283,7 +289,7 @@ Do not:
 - start a wholesale data/archive.js split before M13 inventory/parity;
 - create a production data/experience/ tree before M14 schema, validator, handler map and pilot;
 - generate missing event dates, GPS, people, routes, chronology or relationships;
-- add more rooms/quests/mechanics to avoid evaluating the current experience;
+- add more rooms/quests/content clusters to avoid evaluating the current experience; build reusable mechanics against the existing Three Marks and Memory Weave slice first;
 - build a second player-facing app or generic simulation engine;
 - treat the Deep Research report as a repository audit (it explicitly lacked repository access).
 
@@ -306,6 +312,9 @@ Milestones M0–M9 describe earlier project phases. M10 (Modular Document Archit
 Use the following as the current working set:
 
 - [Archive-to-Immersive-Sim Architecture Blueprint](../superpowers/specs/2026-12-07-jihanki-archive-to-immersive-sim-architecture.md)
+- [Mechanics-first M14–M16 Execution Plan](../superpowers/plans/2026-12-09-jihanki-mechanics-first-execution-plan.md)
+- [Contextual Experience Profile Schema](../../schemas/experience-profiles.schema.json)
+- [M11 Evidence Review Queue](../evidence/M11_EVIDENCE_REVIEW_QUEUE.md)
 - [Archive-first Event and Catalogue Execution Plan](../superpowers/plans/2026-12-07-jihanki-archive-authoring-and-modularisation-plan.md)
 - [Authoring and Content Maintenance](../authoring/README.md)
 - [Gameplay Direction and Binding Decisions](../design/JIHANKI_GAMEPLAY_DIRECTION.md)
