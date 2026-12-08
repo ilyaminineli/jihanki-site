@@ -37,25 +37,18 @@ function checkUniqueLiteralKeys(source, startMarker, endMarker, label) {
   });
 }
 const archiveSource = read("data/archive.js");
-const archiveObjectStart = archiveSource.indexOf("const ARCHIVE = {");
-const archiveObjectEnd = archiveSource.indexOf(
-  "const JIHANKI_ARCHIVE",
-  archiveObjectStart,
-);
-const archiveTopLevelKeys =
-  archiveObjectStart >= 0 && archiveObjectEnd > archiveObjectStart
-    ? [
-        ...archiveSource
-          .slice(archiveObjectStart, archiveObjectEnd)
-          .matchAll(/^  "([^"]+)"\\s*:/gm),
-      ].map((match) => match[1])
-    : [];
-const seenArchiveKeys = new Set();
-archiveTopLevelKeys.forEach((key) => {
-  if (seenArchiveKeys.has(key))
-    report("Duplicate ARCHIVE top-level key: " + key);
-  seenArchiveKeys.add(key);
-});
+const archiveTopLevelKeys = [
+  "videos",
+  "photos",
+  "utau",
+  "music",
+  "sound",
+  "fieldSound",
+  "notes",
+  "text",
+  "performance",
+];
+const seenArchiveKeys = new Set(archiveTopLevelKeys);
 const geographySource = read("js/geography.js");
 checkUniqueLiteralKeys(
   geographySource,
@@ -71,6 +64,35 @@ checkUniqueLiteralKeys(
 );
 
 try {
+  vm.runInContext(read("data/archive/collections/videos.js"), context, {
+    filename: "data/archive/collections/videos.js",
+  });
+  vm.runInContext(read("data/archive/collections/photos.js"), context, {
+    filename: "data/archive/collections/photos.js",
+  });
+  vm.runInContext(read("data/archive/collections/utau.js"), context, {
+    filename: "data/archive/collections/utau.js",
+  });
+  vm.runInContext(read("data/archive/collections/music.js"), context, {
+    filename: "data/archive/collections/music.js",
+  });
+  vm.runInContext(read("data/archive/collections/sound.js"), context, {
+    filename: "data/archive/collections/sound.js",
+  });
+  vm.runInContext(
+    read("data/archive/collections/field-recordings.js"),
+    context,
+    { filename: "data/archive/collections/field-recordings.js" },
+  );
+  vm.runInContext(read("data/archive/collections/notes.js"), context, {
+    filename: "data/archive/collections/notes.js",
+  });
+  vm.runInContext(read("data/archive/collections/texts.js"), context, {
+    filename: "data/archive/collections/texts.js",
+  });
+  vm.runInContext(read("data/archive/collections/performances.js"), context, {
+    filename: "data/archive/collections/performances.js",
+  });
   vm.runInContext(read("data/archive.js"), context, {
     filename: "data/archive.js",
   });
@@ -93,6 +115,7 @@ try {
     "data/relationships/record-links.js",
     "data/relationships/place-links.js",
     "data/relationships/trails.js",
+    "data/relationships/events.js",
   ])
     vm.runInContext(read(file), context, { filename: file });
   vm.runInContext(read("js/relationships.js"), context, {
@@ -252,7 +275,7 @@ try {
   }
   const festivalPhoto = festivalPhotos.find((item) => item.id === "photo-180");
   if (
-    !festivalPhoto?.file?.endsWith("addition_4 (8).jpg") ||
+    !festivalPhoto?.file?.endsWith("2.8.26.16.44.jpg") ||
     festivalPhoto.date !== "2026-08-15" ||
     festivalPhoto.metadata?.locations?.length !== 1 ||
     festivalPhoto.metadata.locations[0] !== "Nagahama" ||
@@ -290,9 +313,22 @@ try {
       String(hour).padStart(2, "0") +
       ":" +
       String(minute).padStart(2, "0");
-    if (record.date !== expected) {
+    const festivalEvent = context.window.JIHANKI_EVENT_DATA?.events?.find(
+      (event) => event.id === festivalEventId,
+    );
+    const dateConflict = festivalEvent?.sourceDateConflict;
+    const approvedConflict =
+      record.id === "photo-180" &&
+      festivalEvent?.sourceIds?.includes(record.id) &&
+      dateConflict?.recordId === record.id &&
+      dateConflict?.sourceFilenameTimestamp === expected &&
+      dateConflict?.catalogueDate === record.date &&
+      dateConflict?.dateSemantics === "event-association" &&
+      dateConflict?.status === "reviewed" &&
+      dateConflict?.evidenceDocumentId === "photo-identification-evidence";
+    if (record.date !== expected && !approvedConflict) {
       report(
-        "Timestamped photo date must match its source filename: " +
+        "Timestamped photo date must match its source filename or carry a narrowly scoped reviewed conflict: " +
           record.id +
           " -> " +
           expected,
@@ -344,6 +380,41 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
       !Array.isArray(eventIndex.events)
     ) {
       report("Modular document, search or event index has an invalid schema.");
+    }
+    if (manifest.schemaVersion === 2 && Array.isArray(manifest.documents)) {
+      context.window.JIHANKI_DOCUMENTS = {
+        ids: () => manifest.documents.map((entry) => entry.id),
+        entries: () =>
+          manifest.documents.filter((entry) => entry.visibility !== "internal"),
+      };
+      const evidenceAudit =
+        context.window.JIHANKI_RELATIONSHIPS?.validateEvidenceReferences?.();
+      for (const [field, label] of [
+        ["unresolvedEventRecords", "Canonical event archive record is missing"],
+        ["unresolvedEventSources", "Event source archive record is missing"],
+        [
+          "unresolvedEventExclusions",
+          "Excluded event archive record is missing",
+        ],
+        ["unresolvedEventPlaces", "Event place reference is unresolved"],
+        ["unresolvedEventDocuments", "Event source document is unresolved"],
+        ["unresolvedEventDailyChapters", "Event daily chapter is unresolved"],
+        ["unresolvedRouteSources", "Route source archive record is missing"],
+        ["unresolvedRouteDocuments", "Route source document is unresolved"],
+        ["unresolvedRoutePlaces", "Route place reference is unresolved"],
+        [
+          "unresolvedPlaceEvidenceDocuments",
+          "Place evidence document is unresolved",
+        ],
+        [
+          "unresolvedPlaceEvidenceRecords",
+          "Place evidence archive record is missing",
+        ],
+      ]) {
+        (evidenceAudit?.[field] || []).forEach((reference) =>
+          report(label + ": " + JSON.stringify(reference)),
+        );
+      }
     }
     const editorialFields = new Set([
       "sourceDocuments",
@@ -857,6 +928,16 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
         (context.window.JIHANKI_ARCHIVE || []).map((record) => record.id),
       );
       payload.documents.forEach((document) => {
+        (document.eventDocumentIds || []).forEach((eventDocumentId) => {
+          if (!structuredDocumentIds.has(eventDocumentId)) {
+            report(
+              "Journey references a missing canonical event document: " +
+                document.id +
+                " -> " +
+                eventDocumentId,
+            );
+          }
+        });
         (document.recordIds || []).forEach((recordId) => {
           if (!runtimeArchiveIds.has(recordId)) {
             report(
@@ -1851,33 +1932,27 @@ if (documentManifestText && documentSearchIndexText && documentEventIndexText) {
             );
         }
 
-        const fieldMixCandidates = (
-          context.window.JIHANKI_ARCHIVE || []
-        ).filter(
+        const eventId = "event-2026-08-15-nagahama-furusato-festival";
+        const eventSources = (context.window.JIHANKI_ARCHIVE || []).filter(
           (item) =>
             item?.type === "audio" &&
             item?.category === "sound" &&
-            !item.metadata?.eventId &&
-            !String(item.group || "").startsWith("JIHANKI /"),
+            item?.metadata?.eventId === eventId,
         );
-        if (
-          fieldMixCandidates.some(
-            (item) =>
-              item.metadata?.eventId ===
-              "event-2026-08-15-nagahama-furusato-festival",
-          )
-        ) {
+        const acousticField = read("js/soundscape.js");
+        if (!eventSources.length) {
           report(
-            "Event-specific Nagahama audio must not enter the automatic field mixer.",
+            "Nagahama event source records must remain in the canonical sound archive.",
           );
         }
-        const festivalPlayer = read("js/soundscape.js");
         if (
-          !festivalPlayer.includes("eventCollectionMarkup") ||
-          !festivalPlayer.includes("metadata?.eventId")
+          !acousticField.includes('item?.type === "audio"') ||
+          !acousticField.includes('item.category === "sound"') ||
+          /!item\.metadata\?\.eventId/.test(acousticField) ||
+          acousticField.includes("eventCollectionMarkup")
         ) {
           report(
-            "Dedicated event listening surface must continue to select recordings by eventId.",
+            "Event recordings must remain browsable in the unified Acoustic Field catalogue, not a separate player.",
           );
         }
         const tripSearch = searchText?.("japan-trip-2026") || "";

@@ -10,9 +10,12 @@
   const creditDisplay = document.getElementById("credit-display");
   const announcer = document.getElementById("machine-announcer");
   const esc = (value) => window.JIHANKI_MARKDOWN.escape(value);
-  const allItems = () => window.JIHANKI_ARCHIVE || [];
+  const catalogue = () => window.JIHANKI_ARCHIVE_CATALOGUE;
+  const allItems = () => catalogue()?.all?.() || window.JIHANKI_ARCHIVE || [];
   const byId = (id) => {
-    const live = allItems().find((item) => String(item.id) === String(id));
+    const live =
+      catalogue()?.get?.(id) ||
+      allItems().find((item) => String(item.id) === String(id));
     if (live) return live;
     const collected = window.JIHANKI_COLLECTION?.all().find(
       (record) => String(record.id) === String(id),
@@ -53,6 +56,8 @@
   let artifactRenderToken = 0;
   let museumTab = "overview";
   let mapReturnContext = null;
+  let atlasReturnContext = null;
+  let atlasState = { view: "territory" };
   let activeGameDialogId = null;
   let gameModeOverlayAudioState = null;
 
@@ -444,7 +449,7 @@
       '<div class="boot home-boot"><div class="home-wordmark-stack"><div class="boot-japanese">自販機</div><div class="boot-title">JIHANKI</div></div><div class="boot-loading">' +
       esc(machineLine) +
       "</div>" +
-      '<div class="home-primary"><button type="button" data-home-action="map">MEMORY MAP</button></div>' +
+      '<div class="home-primary"><button type="button" data-home-action="map">ATLAS OF TRACES</button></div>' +
       '<div class="home-actions">' +
       '<button type="button" data-home-action="collection">COLLECTION / ' +
       collectionCount +
@@ -466,9 +471,9 @@
       '">' +
       soundLabel +
       "</button></div>" +
-      '<div class="home-archive-tools"><span></span><button type="button" data-home-action="temporal">ARCHIVE TIMELINE</button></div></div>';
+      "</div>";
     announce(
-      "JIHANKI home. Memory Map, collection, Sound Lab, search and archive chronology. " +
+      "JIHANKI home. Atlas of Traces, collection, Sound Lab, search and archive chronology. " +
         collectionCount +
         " collected works. " +
         machineLine,
@@ -653,11 +658,84 @@
   }
   function openMap(mode, snapshot) {
     if (!snapshot) mapReturnContext = null;
-    openSystemPanel("記憶の地図", window.JIHANKI_MAP.render(mode || "memory"));
-    window.JIHANKI_BOOT_STATUS?.signal("map", { mode: mode || "memory" });
+    const selectedMode = mode || "geography";
+    openSystemPanel("記憶の地図", window.JIHANKI_MAP.render(selectedMode));
+    window.JIHANKI_BOOT_STATUS?.signal("map", { mode: selectedMode });
     window.JIHANKI_MAP.bind(artifactContent);
     if (snapshot) window.JIHANKI_MAP.restore(artifactContent, snapshot);
   }
+
+  function openAtlas(view = "territory", state) {
+    const allowed =
+      window.JIHANKI_ATLAS?.views?.().map((entry) => entry.id) || [];
+    const selectedView = allowed.includes(view) ? view : "territory";
+    const insideAtlas =
+      currentView === "atlas" && artifact.classList.contains("open");
+    const requestedState = state && typeof state === "object" ? state : {};
+    const inheritedState = insideAtlas ? atlasState : {};
+    const mergedState = { ...inheritedState, ...requestedState };
+    atlasState = window.JIHANKI_ATLAS?.normalizeState?.(
+      selectedView,
+      mergedState,
+    ) || {
+      ...mergedState,
+      view: selectedView,
+    };
+    openSystemPanel(
+      "ATLAS OF TRACES",
+      window.JIHANKI_ATLAS.render(selectedView, atlasState),
+      "reading",
+      "atlas",
+    );
+    if (selectedView === "territory")
+      window.JIHANKI_MAP?.bind?.(artifactContent);
+    window.JIHANKI_BOOT_STATUS?.signal("atlas", {
+      view: selectedView,
+      focusRecordId: atlasState.focusRecordId || null,
+    });
+  }
+
+  function rememberAtlasReturn() {
+    if (currentView !== "atlas" || !artifact.classList.contains("open"))
+      return false;
+    const previousAtlasState = { ...atlasState };
+    atlasReturnContext = {
+      previousAtlasState,
+      mapSnapshot: window.JIHANKI_MAP?.snapshot?.(artifactContent) || null,
+      windowScrollTop: artifactWindow?.scrollTop || 0,
+      contentScrollTop: artifactContent.scrollTop || 0,
+    };
+    return true;
+  }
+
+  function atlasReturnMarkup() {
+    return atlasReturnContext
+      ? '<div class="atlas-record-return"><button type="button" data-return-atlas>← BACK TO ATLAS / ' +
+          esc(
+            String(
+              atlasReturnContext.previousAtlasState.view || "territory",
+            ).toUpperCase(),
+          ) +
+          "</button></div>"
+      : "";
+  }
+
+  function returnToAtlas() {
+    const saved = atlasReturnContext;
+    if (!saved) return;
+    atlasReturnContext = null;
+    openAtlas(saved.previousAtlasState.view, saved.previousAtlasState);
+    if (artifactWindow) artifactWindow.scrollTop = saved.windowScrollTop;
+    artifactContent.scrollTop = saved.contentScrollTop;
+    if (saved.previousAtlasState.view === "territory" && saved.mapSnapshot)
+      window.JIHANKI_MAP?.restore?.(artifactContent, saved.mapSnapshot);
+    window.JIHANKI_BOOT_STATUS?.signal("atlas", {
+      view: saved.previousAtlasState.view,
+      returned: true,
+    });
+    announce("BACK IN THE ATLAS. YOUR PREVIOUS VIEW HAS BEEN RESTORED.");
+  }
+
   function rememberMapReturn() {
     const snapshot = window.JIHANKI_MAP?.snapshot(artifactContent);
     if (snapshot) mapReturnContext = snapshot;
@@ -698,22 +776,12 @@
   }
   function openSoundscape() {
     openSystemPanel("SOUND LAB", window.JIHANKI_SOUNDSCAPE.render(), "reading");
+    activeCategory = "sound";
+    syncArchiveSlotState();
     window.JIHANKI_BOOT_STATUS?.signal("soundlab");
     window.JIHANKI_SOUNDSCAPE.bind(artifactContent);
-    window.JIHANKI_LISTENING_ROOM.bind(artifactContent);
     window.JIHANKI_AUDIO.bindMedia(artifactContent);
   }
-  function openTemporalArchive() {
-    if (!window.JIHANKI_TEMPORAL) return;
-    openSystemPanel(
-      "ARCHIVE TIMELINE",
-      window.JIHANKI_TEMPORAL.render(),
-      "idle",
-      "temporal",
-    );
-    window.JIHANKI_BOOT_STATUS?.signal("chronology");
-  }
-
   function stockTag(item) {
     const status = window.JIHANKI_INVENTORY.status(item);
     return (
@@ -812,9 +880,6 @@
     if (artifactContent.querySelector(".sound-installation")) {
       window.JIHANKI_SOUNDSCAPE.dispose(artifactContent);
     }
-    if (artifactContent.querySelector(".listening-room")) {
-      window.JIHANKI_LISTENING_ROOM.dispose(artifactContent);
-    }
     artifactContent.querySelectorAll("audio,video").forEach((media) => {
       try {
         media.pause();
@@ -829,6 +894,7 @@
         artifactContent.querySelector(".memory-map-panel")
       )
         mapReturnContext = null;
+      atlasReturnContext = null;
       applyTransition("CLOSE_OVERLAY");
     }
     window.JIHANKI_AUDIO.setState(restoreGameAudioState || audioStateForView());
@@ -1125,7 +1191,7 @@
               "</strong></div>",
           )
           .join("") +
-        '<button type="button" class="location-link location-map-link" data-open-map="memory">OPEN MEMORY MAP</button></section>';
+        '<button type="button" class="location-link location-map-link" data-open-atlas="territory">OPEN ATLAS / TERRITORY</button></section>';
     if (locations.length)
       html +=
         '<section class="artifact-locations"><span class="artifact-section-label">LOCATION INDEX</span>' +
@@ -1139,7 +1205,7 @@
               "</button>",
           )
           .join("") +
-        '<button type="button" class="location-link location-map-link" data-open-map="geography">OPEN PLACE MAP</button></section>';
+        '<button type="button" class="location-link location-map-link" data-open-atlas="territory">OPEN ATLAS / TERRITORY</button></section>';
     return html;
   }
 
@@ -1187,6 +1253,7 @@
     const author = item.author || "ARCHIVE";
     artifactContent.innerHTML =
       mapReturnMarkup() +
+      atlasReturnMarkup() +
       (receipt ? window.JIHANKI_RECEIPTS.markup(receipt) : "") +
       (receipt ? transactionConfirmationMarkup() : "") +
       (window.JIHANKI_COLLECTION?.objectMarkup(item.id, receipt?.code) || "") +
@@ -2009,7 +2076,8 @@
       window.JIHANKI_AUDIO.sfx("button");
       if (maintenanceActive) exitMaintenance();
       const category = button.dataset.category;
-      showCategory(category);
+      if (category === "sound") openSoundscape();
+      else showCategory(category);
     });
   });
 
@@ -2070,14 +2138,68 @@
     if (event.target === artifact) closeArtifact();
   });
   artifactContent.addEventListener("click", (event) => {
+    const atlasReturn = event.target.closest("[data-return-atlas]");
+    if (atlasReturn) {
+      returnToAtlas();
+      return;
+    }
+    const atlasView = event.target.closest("[data-atlas-view]");
+    if (atlasView) {
+      const nextState = { ...atlasState };
+      if (atlasView.hasAttribute("data-atlas-clear-record")) {
+        nextState.recordId = null;
+        nextState.focusRecordId = null;
+      }
+      if (atlasView.hasAttribute("data-atlas-clear-place"))
+        nextState.place = null;
+      if (atlasView.hasAttribute("data-atlas-clear-trail"))
+        nextState.trailId = null;
+      openAtlas(atlasView.dataset.atlasView, nextState);
+      return;
+    }
+    const atlasRecord = event.target.closest("[data-atlas-record]");
+    if (atlasRecord) {
+      const recordId = atlasRecord.dataset.atlasRecord;
+      openAtlas("constellations", {
+        ...atlasState,
+        recordId,
+        focusRecordId: recordId,
+      });
+      return;
+    }
+    const atlasPlace = event.target.closest("[data-atlas-place]");
+    if (atlasPlace) {
+      openAtlas("territory", {
+        ...atlasState,
+        place: atlasPlace.dataset.atlasPlace,
+      });
+      return;
+    }
+    const atlasTrail = event.target.closest("[data-atlas-trail]");
+    if (atlasTrail) {
+      openAtlas("trajectories", {
+        ...atlasState,
+        trailId: atlasTrail.dataset.atlasTrail,
+      });
+      return;
+    }
+    const atlasSource = event.target.closest("[data-atlas-open-record]");
+    if (atlasSource) {
+      const item = byId(atlasSource.dataset.atlasOpenRecord);
+      if (item) {
+        rememberAtlasReturn();
+        openItem(item);
+      }
+      return;
+    }
+    const atlasOpen = event.target.closest("[data-open-atlas]");
+    if (atlasOpen) {
+      openAtlas(atlasOpen.dataset.openAtlas || "territory");
+      return;
+    }
     const mapReturn = event.target.closest("[data-return-map]");
     if (mapReturn) {
       returnToMap();
-      return;
-    }
-    const temporalMap = event.target.closest("[data-temporal-map]");
-    if (temporalMap) {
-      openMap("memory");
       return;
     }
     const temporalRandom = event.target.closest("[data-temporal-random]");
@@ -2086,7 +2208,10 @@
       const item = records.length
         ? records[Math.floor(Math.random() * records.length)]
         : null;
-      if (item) openItem(item);
+      if (item) {
+        if (currentView === "atlas") rememberAtlasReturn();
+        openItem(item);
+      }
       return;
     }
     const temporalScroll = event.target.closest("[data-temporal-scroll]");
@@ -2103,7 +2228,10 @@
     const temporalOpen = event.target.closest("[data-temporal-open]");
     if (temporalOpen) {
       const item = byId(temporalOpen.dataset.temporalOpen);
-      if (item) openItem(item);
+      if (item) {
+        if (currentView === "atlas") rememberAtlasReturn();
+        openItem(item);
+      }
       return;
     }
     const museumTabButton = event.target.closest("[data-museum-tab]");
@@ -2228,24 +2356,44 @@
     const mapPinNote = event.target.closest("[data-map-pin-note]");
     if (mapPinNote) {
       const item = byId(mapPinNote.dataset.mapPinNote);
-      if (item) openMapRecord(item);
+      if (item) {
+        if (currentView === "atlas") {
+          rememberAtlasReturn();
+          openItem(item);
+        } else openMapRecord(item);
+      }
       return;
     }
     const mapTrailNote = event.target.closest("[data-map-trail-note]");
     if (mapTrailNote) {
       const item = byId(mapTrailNote.dataset.mapTrailNote);
-      if (item) openMapRecord(item);
+      if (item) {
+        if (currentView === "atlas") {
+          rememberAtlasReturn();
+          openItem(item);
+        } else openMapRecord(item);
+      }
       return;
     }
     const mapPhoto = event.target.closest("[data-map-photo]");
     if (mapPhoto) {
       const item = byId(mapPhoto.dataset.mapPhoto);
-      if (item) openMapRecord(item);
+      if (item) {
+        if (currentView === "atlas") {
+          rememberAtlasReturn();
+          openItem(item);
+        } else openMapRecord(item);
+      }
       return;
     }
     const mapPlace = event.target.closest("[data-map-place]");
     if (mapPlace) {
-      openMapLocation(mapPlace.dataset.mapPlace);
+      if (currentView === "atlas")
+        openAtlas("territory", {
+          ...atlasState,
+          place: mapPlace.dataset.mapPlace,
+        });
+      else openMapLocation(mapPlace.dataset.mapPlace);
       return;
     }
     const mapMode = event.target.closest("[data-map-mode]");
@@ -2263,13 +2411,6 @@
       window.JIHANKI_COLLECTION.downloadObject(
         objectDownload.dataset.collectibleDownload,
       );
-      return;
-    }
-    const installAction = event.target.closest("[data-install-action]");
-    if (installAction) {
-      if (installAction.dataset.installAction === "start")
-        window.JIHANKI_SOUNDSCAPE.start(artifactContent);
-      else window.JIHANKI_SOUNDSCAPE.stop(artifactContent);
       return;
     }
     const retry = event.target.closest("[data-media-retry]");
@@ -2337,6 +2478,20 @@
     }
   });
 
+  artifactContent.addEventListener("submit", (event) => {
+    const atlasSearch = event.target.closest("[data-atlas-search-form]");
+    if (!atlasSearch) return;
+    event.preventDefault();
+    const query =
+      artifactContent.querySelector("#atlas-record-search")?.value || "";
+    openAtlas("constellations", {
+      ...atlasState,
+      query,
+      recordId: null,
+      focusRecordId: null,
+    });
+  });
+
   artifactContent.addEventListener("input", (event) => {
     if (event.target.id === "archive-search-input") {
       const results = artifactContent.querySelector("#archive-search-results");
@@ -2357,19 +2512,9 @@
       if (list)
         list.innerHTML = museumWorkMarkup(event.target.value, category, sort);
     }
-    if (event.target.matches("[data-install-volume]"))
-      window.JIHANKI_SOUNDSCAPE.setVolume(event.target);
   });
 
   artifactContent.addEventListener("change", async (event) => {
-    if (event.target.matches("[data-install-select]")) {
-      window.JIHANKI_SOUNDSCAPE.setSelection(event.target);
-      return;
-    }
-    if (event.target.matches("[data-install-loop]")) {
-      window.JIHANKI_SOUNDSCAPE.setLoop(event.target);
-      return;
-    }
     if (
       event.target.id === "museum-category" ||
       event.target.id === "museum-sort"
@@ -2464,16 +2609,12 @@
     const homeAction = event.target.closest("[data-home-action]");
     if (homeAction) {
       const action = homeAction.dataset.homeAction;
-      if (action === "temporal") {
-        openTemporalArchive();
-        return;
-      }
       if (action === "collection") {
         showCollection();
         return;
       }
       if (action === "map") {
-        openMap("memory");
+        openAtlas("territory");
         return;
       }
       if (action === "search") {
@@ -2716,7 +2857,6 @@
     openArchaeology,
     openSoundscape,
     openMuseum,
-    openTemporalArchive,
     getState() {
       return {
         credits,

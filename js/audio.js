@@ -110,6 +110,18 @@
       localStorage.setItem(MUTE_KEY, muted ? "1" : "0");
     } catch (_) {}
     loop.muted = muted;
+    soundLabMedia.forEach((media) => {
+      media.muted = muted;
+    });
+    if (soundLabBus) {
+      try {
+        soundLabBus.gain.setTargetAtTime(
+          muted ? 0 : 1,
+          soundLabContext.currentTime,
+          0.02,
+        );
+      } catch (_) {}
+    }
     if (!muted) start();
     window.JIHANKI_EVENTS?.record(
       muted ? "ambient-muted" : "ambient-unmuted",
@@ -260,6 +272,184 @@
     } catch (_) {}
   }, 60);
 
+  // Sound Lab layers share one Web Audio context and one master bus.
+  let soundLabContext = null;
+  let soundLabBus = null;
+  const soundLabGraphs = new WeakMap();
+  const soundLabMedia = new Set();
+
+  function encodeReversedWav(decoded) {
+    const channels = decoded.numberOfChannels;
+    const frames = decoded.length;
+    const dataBytes = frames * channels * 2;
+    const buffer = new ArrayBuffer(44 + dataBytes);
+    const view = new DataView(buffer);
+    const write = (offset, value) => {
+      for (let index = 0; index < value.length; index += 1)
+        view.setUint8(offset + index, value.charCodeAt(index));
+    };
+    write(0, "RIFF");
+    view.setUint32(4, 36 + dataBytes, true);
+    write(8, "WAVE");
+    write(12, "fmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, channels, true);
+    view.setUint32(24, decoded.sampleRate, true);
+    view.setUint32(28, decoded.sampleRate * channels * 2, true);
+    view.setUint16(32, channels * 2, true);
+    view.setUint16(34, 16, true);
+    write(36, "data");
+    view.setUint32(40, dataBytes, true);
+    const channelData = Array.from({ length: channels }, (_, index) =>
+      decoded.getChannelData(index),
+    );
+    let offset = 44;
+    for (let frame = 0; frame < frames; frame += 1) {
+      const sourceFrame = frames - frame - 1;
+      for (let channel = 0; channel < channels; channel += 1) {
+        const sample = Math.max(
+          -1,
+          Math.min(1, channelData[channel][sourceFrame]),
+        );
+        view.setInt16(
+          offset,
+          Math.round(sample < 0 ? sample * 32768 : sample * 32767),
+          true,
+        );
+        offset += 2;
+      }
+    }
+    return buffer;
+  }
+
+  function createSoundLabLayer(media) {
+    if (!media) return null;
+    soundLabMedia.add(media);
+    media.muted = muted;
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (typeof Context !== "function") return null;
+    if (soundLabGraphs.has(media)) return soundLabGraphs.get(media);
+    try {
+      if (!soundLabContext) {
+        soundLabContext = new Context();
+        soundLabBus = soundLabContext.createGain();
+        soundLabBus.gain.value = muted ? 0 : 1;
+        soundLabBus.connect(soundLabContext.destination);
+      }
+      const context = soundLabContext;
+      const source = context.createMediaElementSource(media);
+      const dry = context.createGain();
+      const delay = context.createDelay(1.5);
+      const feedback = context.createGain();
+      const wet = context.createGain();
+      const gain = context.createGain();
+      const panner =
+        typeof context.createStereoPanner === "function"
+          ? context.createStereoPanner()
+          : null;
+      dry.gain.value = 1;
+      delay.delayTime.value = 0.34;
+      feedback.gain.value = 0.22;
+      wet.gain.value = 0;
+      gain.gain.value = 0.72;
+      source.connect(dry);
+      source.connect(delay);
+      delay.connect(feedback);
+      feedback.connect(delay);
+      delay.connect(wet);
+      dry.connect(gain);
+      wet.connect(gain);
+      if (panner) {
+        gain.connect(panner);
+        panner.connect(soundLabBus);
+      } else gain.connect(soundLabBus);
+
+      let reversedSourceUrl = null;
+      const api = Object.freeze({
+        supportsPan: !!panner,
+        getReversedSource: async () => {
+          if (reversedSourceUrl) return reversedSourceUrl;
+          const originalSrc =
+            media.dataset?.soundLabOriginalSrc || media.currentSrc || media.src;
+          if (!originalSrc || typeof window.fetch !== "function")
+            throw new Error("REVERSE NEEDS A LOADABLE SOURCE FILE.");
+          const response = await window.fetch(originalSrc);
+          if (!response.ok)
+            throw new Error("SOURCE COULD NOT BE READ FOR REVERSE.");
+          const decoded = await context.decodeAudioData(
+            await response.arrayBuffer(),
+          );
+          const pcmBytes = decoded.length * decoded.numberOfChannels * 2;
+          if (pcmBytes > 32 * 1024 * 1024)
+            throw new Error("REVERSE LIMIT / DECODED SOURCE EXCEEDS 32 MB.");
+          const wav = encodeReversedWav(decoded);
+          const urlApi = window.URL || URL;
+          reversedSourceUrl = urlApi.createObjectURL(
+            new Blob([wav], { type: "audio/wav" }),
+          );
+          return reversedSourceUrl;
+        },
+        setGain(value) {
+          gain.gain.setTargetAtTime(
+            Math.max(0, Math.min(1, Number(value) || 0)),
+            context.currentTime,
+            0.025,
+          );
+          return true;
+        },
+        setPan(value) {
+          if (!panner) return false;
+          panner.pan.setTargetAtTime(
+            Math.max(-1, Math.min(1, Number(value) || 0)),
+            context.currentTime,
+            0.025,
+          );
+          return true;
+        },
+        setEcho(enabled) {
+          wet.gain.setTargetAtTime(
+            enabled ? 0.22 : 0,
+            context.currentTime,
+            0.04,
+          );
+          return true;
+        },
+        destroy() {
+          [source, dry, delay, feedback, wet, gain, panner]
+            .filter(Boolean)
+            .forEach((node) => {
+              try {
+                node.disconnect();
+              } catch (_) {}
+            });
+          soundLabGraphs.delete(media);
+          soundLabMedia.delete(media);
+          if (reversedSourceUrl) {
+            try {
+              (window.URL || URL).revokeObjectURL?.(reversedSourceUrl);
+            } catch (_) {}
+            reversedSourceUrl = null;
+          }
+        },
+      });
+      soundLabGraphs.set(media, api);
+      if (context.state === "suspended" && typeof context.resume === "function")
+        context.resume().catch(() => {});
+      return api;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function releaseSoundLabLayer(media) {
+    if (!media) return;
+    const graph = soundLabGraphs.get(media);
+    graph?.destroy?.();
+    soundLabGraphs.delete(media);
+    soundLabMedia.delete(media);
+  }
+
   window.JIHANKI_AUDIO = {
     start,
     setState,
@@ -281,6 +471,8 @@
     eventCue,
     eventSequence,
     bindMedia,
+    createSoundLabLayer,
+    releaseSoundLabLayer,
     suppressForPanel,
     stop() {
       loop.pause();

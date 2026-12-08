@@ -64,7 +64,7 @@
       "Lake Saiko",
       "Kawaguchiko",
       "Tokyo",
-      "Kashima Jingū",
+      "Kashima",
       "Katori Station",
       "Katori Jingu",
       "Katori",
@@ -82,7 +82,42 @@
     "photo-54": ["Lake Saiko", "Yamanashi"],
     "photo-56": ["Lake Saiko", "Yamanashi"],
     "photo-12": ["Fuji Five Lakes", "Yamanashi"],
+    "photo-08": ["Kawaguchiko", "Yamanashi"],
+    "photo-16": [
+      "Mt. Fuji Panoramic Ropeway",
+      "Tenjoyama",
+      "Lake Kawaguchi",
+      "Fujikawaguchiko",
+      "Yamanashi",
+    ],
+    "photo-19": ["Kyoto"],
+    "photo-50": ["Lake Saiko", "Yamanashi"],
+    "photo-57": ["Fujikawaguchiko", "Yamanashi"],
+    "photo-58": ["Lake Saiko", "Yamanashi"],
+    "photo-80": ["Lake Saiko", "Yamanashi"],
     "photo-86": ["Fuji Five Lakes", "Yamanashi"],
+    "photo-90": ["Tagonoura Port", "Fuji City", "Shizuoka"],
+    "photo-91": ["Miyukihama", "Odawara"],
+    "photo-109": ["Lake Saiko", "Yamanashi"],
+    "photo-110": ["Lake Saiko", "Yamanashi"],
+    "photo-112": ["Lake Saiko", "Yamanashi"],
+    "photo-113": ["Lake Saiko", "Yamanashi"],
+    "photo-119": ["Lake Saiko", "Yamanashi"],
+    "photo-120": ["Lake Saiko", "Yamanashi"],
+    "photo-129": ["Tagonoura Port", "Fuji City", "Shizuoka"],
+    "photo-131": ["Tagonoura Port", "Fuji City", "Shizuoka"],
+    "photo-132": ["Tagonoura Port", "Fuji City", "Shizuoka"],
+    "photo-184": [
+      "Fujisan Dragon Tower",
+      "Tagonoura Minato Park",
+      "Fuji City",
+      "Shizuoka",
+    ],
+    "photo-185": ["Tagonoura Port", "Fuji City", "Shizuoka"],
+    "photo-186": ["Tagonoura Port", "Fuji City", "Shizuoka"],
+    "photo-192": ["Genko-an", "Kyoto"],
+    "photo-269": ["Lake Saiko", "Yamanashi"],
+
     "photo-97": ["Lake Saiko", "Yamanashi"],
     "photo-233": ["Lake Saiko", "Yamanashi"],
     "eli-texture-aoki-birds-and-crow": ["Lake Saiko–Kawaguchiko shrine route"],
@@ -125,8 +160,7 @@
     "photo-174": ["Fugaku Wind Cave", "Aokigahara", "Narusawa", "Yamanashi"],
     "photo-177": ["Lake Saiko", "Yamanashi"],
     "photo-183": ["Kadoya Shoten", "Nagahama", "Fujikawaguchiko", "Yamanashi"],
-    "photo-185": ["Tagonoura Port", "Fuji City", "Shizuoka"],
-    "photo-186": ["Tagonoura Port", "Fuji City", "Shizuoka"],
+
     "photo-187": [
       "Mt. Fuji Panoramic Ropeway",
       "Tenjoyama",
@@ -161,12 +195,7 @@
     "nagahama-vox-story": ["Nagahama"],
     "photo-181": ["Niikura Tunnel", "Yamanashi"],
     "photo-182": ["Niikura Tunnel", "Yamanashi"],
-    "photo-184": [
-      "Fujisan Dragon Tower",
-      "Tagonoura Minato Park",
-      "Fuji City",
-      "Shizuoka",
-    ],
+
     "photo-190": [
       "Demachiyanagi–Sanjo–Otsu transit corridor",
       "Demachiyanagi",
@@ -175,7 +204,7 @@
       "Kyoto",
       "Shiga",
     ],
-    "photo-192": ["Genko-an", "Kyoto"],
+
     "photo-193": ["Kitaoji Shinmachi", "Kyoto"],
     "photo-194": [
       "Demachiyanagi–Sanjo–Otsu transit corridor",
@@ -200,6 +229,53 @@
       "Yamanashi",
       "Mount Fuji",
     ],
+    "photo-11": ["Yamanaka Deguchi Inari Jinja", "Lake Yamanaka", "Yamanashi"],
+    "photo-272": ["Shinsaibashi", "Osaka"],
+    "photo-273": ["Katori"],
+    "photo-274": ["Katori Station", "Katori"],
+    "photo-275": ["Lake Saiko"],
+    "photo-276": ["Lake Saiko", "Yamanashi"],
+    "photo-278": ["Lake Saiko", "Yamanashi"],
+    "photo-279": ["Lake Saiko", "Aokigahara"],
+    "photo-280": ["Lake Saiko"],
+    "photo-281": ["Yamanashi"],
+    "photo-282": ["Kawaguchiko"],
+    "photo-283": ["Kawaguchiko Nostalgic Toys Museum", "Kawaguchiko"],
+    "photo-285": ["Mount Ashiwada"],
+    "photo-289": ["Niikura Tunnel", "Yamanashi"],
+    "photo-02": ["Tagonoura Minato Park", "Fuji City", "Shizuoka"],
+    "photo-77": ["Kyoto"],
+    "photo-89": ["Niikura Tunnel", "Yamanashi"],
+    "photo-105": ["Mt Fuji Station", "Fujiyoshida", "Yamanashi"],
+    "photo-01": ["Aokigahara", "Yamanashi"],
+    "photo-05": ["Aokigahara", "Yamanashi"],
+    "photo-14": ["Koyodai", "Yamanashi"],
+    "photo-15": ["Mount Fuji", "Yamanashi"],
+    "photo-17": ["Kyoto"],
+    "photo-42": ["Tokyo"],
+    "photo-44": ["Tokyo"],
+    "photo-49": ["Aokigahara", "Yamanashi"],
+    "photo-62": ["Lake Saiko", "Yamanashi"],
+    "photo-63": ["Lake Saiko", "Yamanashi"],
+    "photo-64": ["Haneda", "Tokyo"],
+    "photo-65": ["Lake Saiko", "Yamanashi"],
+    "photo-66": ["Lake Saiko", "Yamanashi"],
+    "photo-67": ["Lake Saiko", "Yamanashi"],
+    "photo-81": ["Lake Saiko", "Yamanashi"],
+    "photo-84": ["Lake Saiko", "Yamanashi"],
+    "photo-87": ["Aokigahara", "Yamanashi"],
+    "photo-102": ["Yamanashi"],
+    "photo-103": ["Yamanashi"],
+    "photo-115": ["Arakurayama Sengen Park", "Fujiyoshida", "Yamanashi"],
+    "photo-208": ["Lake Saiko", "Yamanashi"],
+    "photo-222": ["Yamanashi"],
+    "photo-224": ["Yamanashi"],
+    "photo-225": ["Yamanashi"],
+    "photo-227": ["Fuji Five Lakes", "Yamanashi"],
+    "photo-277": ["Lake Saiko", "Yamanashi"],
+    "photo-286": ["Yamanashi"],
+    "photo-287": ["Yamanashi"],
+    "photo-288": ["Yamanashi"],
   };
   const PLACE_ALIASES = Object.freeze({
     "Kawaguchiko Motor and Aviation Museum":
@@ -233,6 +309,8 @@
       "A whole-expedition grouping rather than one geographic location.",
     "Kyoto–Osaka corridor":
       "A regional travel corridor; the exact venue or camera point is not identified.",
+    Kashima:
+      "A transit interchange identified only by locality in the account; the exact bus terminal or train station position is not recorded, so no point is assigned.",
     Moscow:
       "Departure context outside the Japan-centred map extent; no point is represented on this map.",
     Sheremetyevo:
@@ -298,8 +376,10 @@
       "JR Katori Station, identified by the かとり station sign and matching station interior photographs",
     "Katori Jingu":
       "The vermilion tower-gate shrine identified by the Katori photo sequence and described in Takismana’s final-day account",
+    Kashima:
+      "Transit interchange on the 19 August 2026 final-day journey: the first-person account records a bus from Tokyo and a local-train connection to Katori, not a shrine visit in Kashima.",
     "Kashima Jingū":
-      "Shrine visited during the final-day journey; named alongside Katori Jingū and Ikisu Jinja as one of the Togoku Sansha pilgrimage shrines",
+      "Named in the Togoku Sansha pilgrimage context in the final-day account; the itinerary records Kashima as a transit interchange and does not establish a visit to Kashima Jingū.",
     "Kawaguchiko Music Forest Museum":
       "Museum of music boxes, mechanical instruments and organ performances; visited on 23 July.",
     "Hard Off Kawaguchiko Store":
@@ -414,10 +494,20 @@
       "Kanagawa city containing Odawara Castle and Miyukihama; location of the illuminated moat and ishigaki photographs, plus the school-sign and residential-street sequence",
     "Japan / 2026 expedition":
       "Material whose precise location is not recorded",
+    "Yamanaka Deguchi Inari Jinja":
+      "The small shrine in Yamanaka, identified as 山中出口稲荷神社 by the official Yamanakako tourism association; the 5 August photograph's GPS is 35.4327861, 138.8428806.",
   };
+  const PLACE_EXCLUSIONS_BY_ID = Object.freeze({
+    "takismana-katori": ["Kashima Jingū"],
+  });
   function locations(item) {
+    const excluded = new Set(
+      (PLACE_EXCLUSIONS_BY_ID[item?.id] || []).map(canonicalPlace),
+    );
     const existing = Array.isArray(item?.metadata?.locations)
-      ? item.metadata.locations
+      ? item.metadata.locations.filter(
+          (place) => !excluded.has(canonicalPlace(place)),
+        )
       : [];
     const mapped = PLACE_BY_ID[item?.id] || [];
     const unique = [...new Set([...existing, ...mapped].map(canonicalPlace))];

@@ -1,0 +1,18 @@
+{
+  "documentId": "event-2026-08-16-mt-fuji-lantern-floating",
+  "sourceProvenance": [
+    {
+      "format": "archive.js",
+      "role": "existing source-derived photo records and event identification",
+      "migrationStatus": "retained-in-canonical-archive; event-record-created",
+      "runtimeDependency": false
+    },
+    {
+      "format": "user-supplied-zip",
+      "sourceFile": "photos_from_japan(1).zip",
+      "role": "additional photographs used to assemble the event photo sequence",
+      "migrationStatus": "photo-files-already-present-in-repository; paths-organised-into-calendar-folders",
+      "runtimeDependency": false
+    }
+  ]
+}

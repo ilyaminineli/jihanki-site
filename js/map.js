@@ -108,6 +108,7 @@
     Yamanashi: [35.6652, 138.571, "prefecture"],
     Shizuoka: [34.9756, 138.3831, "prefecture"],
     "Yokosawa Sabo": [35.501, 138.701, "area"],
+    "Yamanaka Deguchi Inari Jinja": [35.4327861, 138.8428806, "site"],
   };
   const MAIN_LABELS = new Set([
     "Yamanashi",
@@ -145,6 +146,7 @@
     "Banbutsu Sōzō-bō",
     "Kinkaku-ji",
     "Japan Kanji Museum & Library",
+    "Yamanaka Deguchi Inari Jinja",
   ]);
   const surfacePoint = (name) => {
     const value = GEO_COORDS[name];
@@ -255,6 +257,7 @@
     Miyukihama: "みゆき浜",
     "Otsuki–Fujiyoshida junction": "大月・富士吉田接続点",
     "Former Kamikuishiki complex": "旧上九一色",
+    "Yamanaka Deguchi Inari Jinja": "山中出口稲荷神社",
   };
   const labelFor = (name) => name;
   const subLabelFor = (name) => JP_LABELS[name] || "";

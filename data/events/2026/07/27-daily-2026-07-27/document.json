@@ -6,7 +6,7 @@
   "status": "source-derived",
   "languages": ["en"],
   "projectId": "japan-expedition",
-  "recordIds": ["daily-2026-07-27"],
+  "recordIds": ["daily-2026-07-27", "photo-285"],
   "tags": ["Japan", "Mount Fuji", "Manyōshū", "mountain ascent"],
   "sections": [
     {
@@ -205,6 +205,23 @@
           "items": [
             "Don't refuse a tool proposed to you in such a strange game called Life. It may be extremely useful. The metal hook became an example of this.",
             "Death and memory are not always a graveyard. They can be poetic: an impression of admiration that was true a thousand years ago and is still true now."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "additional-ascent-photograph",
+      "title": "Additional photograph — mountain ascent",
+      "blocks": [
+        {
+          "type": "gallery",
+          "layout": "strip",
+          "items": [
+            {
+              "src": "media/photo/photos_from_japan/July/27/27.7.26.12.18-2.jpg",
+              "alt": "Timber lookout structure beside a forest clearing on the Mount Ashiwada ascent",
+              "caption": "photo-285"
+            }
           ]
         }
       ]

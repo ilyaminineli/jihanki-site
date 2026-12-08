@@ -44,6 +44,36 @@
       "statement": "The cited academic history notes that the memorial stone's inscription says only “cenotaph” (慰霊碑) and does not explain its purpose; the archive does not attribute a specific victim dedication to it.",
       "status": "externally-listed",
       "citationIds": ["academic-history"]
+    },
+    {
+      "id": "owner-recalled-aokigahara-cave-area",
+      "statement": "The project owner recalls the cave visit with Koba-san as being somewhere around the Aokigahara area; a more precise identification may be supplied later.",
+      "status": "owner-recollection",
+      "citationIds": []
+    },
+    {
+      "id": "koba-san-tainai-cave-context",
+      "statement": "A message from Koba-san, supplied by the project owner on 7 December 2026, describes a Tainai shrine/cave near Mount Fuji, its lava tree-mold formation and its womb/rebirth symbolism. This provides contextual evidence for a possible Tainai identification but does not prove the exact cave depicted in photo-125.",
+      "status": "uncertain",
+      "citationIds": [
+        "kawaguchiko-field-center",
+        "japan-tourism-agency-funatsu"
+      ]
+    },
+    {
+      "id": "koba-san-former-aum-site-context",
+      "statement": "Koba-san's message, supplied by the project owner on 7 December 2026, describes visiting the site of a former Aum Shinrikyo facility that had become a park. The existing diary identifies the photographed former Kamikuishiki site as Satyam 1, but the message alone does not establish that both references concern the same former facility site.",
+      "status": "uncertain",
+      "citationIds": []
+    },
+    {
+      "id": "funatsu-tainai-candidate",
+      "statement": "Funatsu Tainai Lava Tree Molds, entered through Utsumuro Sengen Shrine at the Kawaguchiko Field Center, is a strong candidate for the cave context associated with photo-125. The 3 August GPS export has a cluster at the Field Center locality, and the official description matches Koba-san's explanation of lava-formed tree cavities and womb-like passages; photo-125 itself has no GPS, so the exact identification remains unconfirmed.",
+      "status": "uncertain",
+      "citationIds": [
+        "kawaguchiko-field-center",
+        "japan-tourism-agency-funatsu"
+      ]
     }
   ],
   "citations": [
@@ -81,6 +111,22 @@
         "satyam-no7-completion-disagreement",
         "memorial-inscription-boundary"
       ]
+    },
+    {
+      "id": "kawaguchiko-field-center",
+      "type": "institutional-source",
+      "title": "Kawaguchiko Field Center — Funatsu Tainai",
+      "url": "https://www.fkchannel.jp/facility-02",
+      "context": "Official facility description identifies the cave entrance inside the Funatsu Tainai Shrine and explains the complex lava tree molds and womb-like interior.",
+      "supports": ["funatsu-tainai-candidate"]
+    },
+    {
+      "id": "japan-tourism-agency-funatsu",
+      "type": "institutional-source",
+      "title": "Japan Tourism Agency — The Funatsu Tainai",
+      "url": "https://www.mlit.go.jp/tagengo-db/en/R2-00114.html",
+      "context": "Official tourism interpretation describes Funatsu Tainai as a group of lava tree molds, their religious history and the shrine built over the tunnel entrance.",
+      "supports": ["funatsu-tainai-candidate"]
     }
   ]
 }

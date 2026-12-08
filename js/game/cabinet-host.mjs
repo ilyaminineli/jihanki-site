@@ -1930,8 +1930,43 @@ if (artifactContent) {
 function exitGameModeFromHost(source) {
   window.JIHANKI_BOOT_STATUS?.signal("gameExit");
   rememberActiveGameScroll();
+  // Relinquish presentation ownership before the machine synchronously renders HOME.
+  // This prevents stale game return controls from being reinserted into the new screen.
+  const previousPresentation = {
+    gameMode,
+    gameViewDisplayed,
+    currentArchiveSlotCategory,
+    currentRecordId,
+    currentPanel,
+    panelHistory,
+    focusedHotspotId,
+    notebookReturnMarkup,
+    notebookReturnPanel,
+    activeGameScrollKey,
+  };
+  gameMode = false;
+  gameViewDisplayed = false;
+  currentArchiveSlotCategory = null;
+  currentRecordId = null;
+  currentPanel = null;
+  panelHistory = [];
+  focusedHotspotId = null;
+  notebookReturnMarkup = null;
+  notebookReturnPanel = null;
+  activeGameScrollKey = null;
   const result = window.JIHANKI_MACHINE?.exitGameMode?.();
   if (!result?.accepted) {
+    gameMode = previousPresentation.gameMode;
+    gameViewDisplayed = previousPresentation.gameViewDisplayed;
+    currentArchiveSlotCategory =
+      previousPresentation.currentArchiveSlotCategory;
+    currentRecordId = previousPresentation.currentRecordId;
+    currentPanel = previousPresentation.currentPanel;
+    panelHistory = previousPresentation.panelHistory;
+    focusedHotspotId = previousPresentation.focusedHotspotId;
+    notebookReturnMarkup = previousPresentation.notebookReturnMarkup;
+    notebookReturnPanel = previousPresentation.notebookReturnPanel;
+    activeGameScrollKey = previousPresentation.activeGameScrollKey;
     const reason = String(result?.reason || "machine-transition-unavailable");
     window.JIHANKI_BOOT_STATUS?.signal("gameBlocked");
     const message =
@@ -1943,18 +1978,8 @@ function exitGameModeFromHost(source) {
     return false;
   }
 
-  // The machine owns the normal-home renderer and the EXIT_GAME_MODE transition.
-  // Only clear transient game-host presentation state; the engine save remains intact.
-  activeGameScrollKey = null;
-  gameMode = false;
-  gameViewDisplayed = false;
-  currentArchiveSlotCategory = null;
-  currentRecordId = null;
-  currentPanel = null;
-  panelHistory = [];
-  focusedHotspotId = null;
-  notebookReturnMarkup = null;
-  notebookReturnPanel = null;
+  // The machine owns the normal-home renderer and EXIT_GAME_MODE transition.
+  // The engine save is intact; transient host state was cleared before rendering.
   if (window.JIHANKI_AUDIO) {
     window.JIHANKI_AUDIO.sfx("home");
     window.JIHANKI_AUDIO.setState("idle");

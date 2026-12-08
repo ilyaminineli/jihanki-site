@@ -1,0 +1,73 @@
+{
+  "id": "event-2026-08-16-mt-fuji-lantern-floating",
+  "title": "Mt. Fuji Lantern Floating",
+  "documentType": "event-memory",
+  "date": "2026-08-16",
+  "status": "source-derived",
+  "languages": ["en"],
+  "projectId": "japan-expedition",
+  "recordIds": ["photo-24", "photo-25", "photo-26", "photo-27", "photo-28"],
+  "tags": [
+    "Japan",
+    "Lake Kawaguchi",
+    "Oishi Park",
+    "Obon",
+    "lantern floating",
+    "family memorial"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Mt. Fuji Lantern Floating — Oishi Park",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**16 August 2026 · Oishi Park · Lake Kawaguchi**"
+        },
+        {
+          "type": "paragraph",
+          "text": "The archive identifies this gathering as the 2026 Mt. Fuji Lantern Floating event at Oishi Park on Lake Kawaguchi. Lanterns carrying family messages were prepared at the shore and released onto the water. These photographs document the family lantern and the later scene at the lake."
+        },
+        {
+          "type": "image",
+          "src": "media/photo/photos_from_japan/August/16/16.8.26.15.55.jpg",
+          "alt": "A lantern with a handwritten family message before release",
+          "caption": "A lantern held before release · photo-28"
+        },
+        {
+          "type": "image",
+          "src": "media/photo/photos_from_japan/August/16/16.8.26.15.55-2.jpg",
+          "alt": "Close view of the handwritten lantern message",
+          "caption": "A written lantern message · photo-27"
+        },
+        {
+          "type": "image",
+          "src": "media/photo/photos_from_japan/August/16/16.8.26.16.03.jpg",
+          "alt": "Lantern at the Lake Kawaguchi lantern-floating event",
+          "caption": "Mt. Fuji Lantern Floating · photo-26"
+        },
+        {
+          "type": "image",
+          "src": "media/photo/photos_from_japan/August/16/16.8.26.16.05.jpg",
+          "alt": "Lanterns gathered at the lakeshore before release",
+          "caption": "Lanterns at the water's edge · photo-25"
+        },
+        {
+          "type": "paragraph",
+          "text": "Julia remembers the gathering as part of Obon and describes the lanterns as carrying names and wishes for remembrance. That explanation is retained as her recollection of the observance, not expanded into a general statement of religious doctrine."
+        },
+        {
+          "type": "image",
+          "src": "media/photo/photos_from_japan/August/16/16.8.26.16.09-2.jpg",
+          "alt": "Lanterns floating across Lake Kawaguchi at night",
+          "caption": "Lanterns floating across Lake Kawaguchi · photo-24"
+        }
+      ]
+    }
+  ],
+  "presentation": {
+    "style": "event-record",
+    "eyebrow": "EVENT RECORD / 16 AUGUST 2026",
+    "subtitle": "Mt. Fuji Lantern Floating · Oishi Park · Lake Kawaguchi"
+  }
+}

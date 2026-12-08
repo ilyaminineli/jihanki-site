@@ -1,5 +1,5 @@
-/* Wide machine-window refinements. Keep expanded media and copy in separate
-   grid tracks, and give location/map navigation the same readable scale. */
+/* Artifact-window refinements and shared archive reading typography.
+   Component styles stay modular; this final layer aligns their readable scale. */
 #artifact
   .artifact-window.artifact-window--wide
   #artifact-content
@@ -30,7 +30,7 @@
   min-height: 42px;
   margin: 4px 6px 4px 0;
   padding: 9px 12px;
-  font-size: 12px !important;
+  font-size: var(--jhk-type-label) !important;
   line-height: 1.45 !important;
   min-height: 42px !important;
   white-space: normal;
@@ -44,7 +44,7 @@
   .map-legend {
   align-items: center;
   gap: 8px 16px;
-  font-size: 11px !important;
+  font-size: var(--jhk-type-meta) !important;
   line-height: 1.55 !important;
 }
 
@@ -55,7 +55,7 @@
   > summary {
   min-height: 44px;
   padding: 9px 2px;
-  font-size: 12px !important;
+  font-size: var(--jhk-type-label) !important;
   line-height: 1.5 !important;
 }
 
@@ -76,7 +76,7 @@
   button {
   min-height: 42px;
   padding: 8px 10px;
-  font-size: 11px !important;
+  font-size: var(--jhk-type-label) !important;
   line-height: 1.45 !important;
 }
 
@@ -85,7 +85,7 @@
   #artifact-content
   .artifact-locations
   .artifact-section-label {
-  font-size: 12px !important;
+  font-size: var(--jhk-type-meta) !important;
 }
 
 #artifact
@@ -93,5 +93,483 @@
   #artifact-content
   .map-legend
   > span {
-  font-size: 11px !important;
+  font-size: var(--jhk-type-meta) !important;
+}
+
+/* SHARED ARCHIVE READING SYSTEM
+   This layer is intentionally last in the stylesheet order. It aligns notes,
+   photos, media records, Collection, Chronology and Memory Map reading surfaces
+   without changing the physical CRT selector interface or cartographic pin labels. */
+
+/* Notes and long-form documents */
+#artifact #artifact-content {
+  --note-copy: var(--jhk-type-body);
+  --note-lead: var(--jhk-type-reading);
+  --note-section: var(--jhk-type-section);
+  font-size: var(--jhk-type-body);
+  line-height: var(--jhk-leading-reading);
+}
+#artifact .artifact-title,
+#artifact #artifact-content .exploration-heading h1 {
+  font-size: var(--jhk-type-section);
+  line-height: 1.2;
+  letter-spacing: 0.07em;
+}
+#artifact #artifact-content .exploration-heading > span,
+#artifact #artifact-content .artifact-section-label {
+  font-size: var(--jhk-type-meta);
+  line-height: 1.5;
+}
+#artifact #artifact-content .voicebank-subtitle,
+#artifact #artifact-content .voicebank-context {
+  font-size: var(--jhk-type-body);
+  line-height: var(--jhk-leading-reading);
+}
+#artifact #artifact-content .artifact-text,
+#artifact #artifact-content .markdown-rendered,
+#artifact #artifact-content .jh-markdown-note {
+  font-size: var(--jhk-type-body);
+  line-height: var(--jhk-leading-reading);
+}
+#artifact #artifact-content .markdown-rendered p,
+#artifact #artifact-content .markdown-rendered li,
+#artifact #artifact-content .markdown-rendered blockquote,
+#artifact #artifact-content .jh-markdown-note p,
+#artifact #artifact-content .jh-markdown-note li,
+#artifact #artifact-content .archive-document-notice,
+#artifact #artifact-content .archive-document-section p,
+#artifact #artifact-content .archive-document-section li,
+#artifact #artifact-content .archive-document-section blockquote,
+#artifact #artifact-content .archive-document-paragraph--tagged > p,
+#artifact #artifact-content .archive-document-credits li,
+#artifact #artifact-content .archive-document-testimony li,
+#artifact #artifact-content .archive-document-testimony blockquote,
+#artifact #artifact-content .archive-document-notes li,
+#artifact #artifact-content .archive-document-evidence li,
+#artifact #artifact-content .archive-document-citations li,
+#artifact #artifact-content .archive-document-citations li p {
+  font-size: var(--jhk-type-body);
+  line-height: var(--jhk-leading-reading);
+}
+#artifact #artifact-content .note-document-eyebrow,
+#artifact #artifact-content .note-meta-item dt,
+#artifact #artifact-content .note-callout-label,
+#artifact #artifact-content .note-gallery-figure figcaption,
+#artifact #artifact-content .note-document-hero figcaption,
+#artifact #artifact-content .markdown-table th {
+  font-size: var(--jhk-type-meta);
+  line-height: 1.5;
+}
+#artifact #artifact-content .note-meta-item dd {
+  font-size: var(--jhk-type-label);
+  line-height: 1.55;
+}
+#artifact #artifact-content .note-callout-copy,
+#artifact #artifact-content .note-callout-copy p {
+  font-size: var(--jhk-type-body);
+  line-height: var(--jhk-leading-reading);
+}
+#artifact #artifact-content .markdown-table {
+  font-size: var(--jhk-type-label);
+  line-height: 1.6;
+}
+#artifact #artifact-content .markdown-table td {
+  font-size: var(--jhk-type-label);
+  line-height: 1.6;
+}
+#artifact #artifact-content .markdown-code,
+#artifact #artifact-content .archive-document-flow {
+  font-size: var(--jhk-type-meta);
+  line-height: 1.65;
+}
+#artifact #artifact-content .artifact-meta,
+#artifact #artifact-content .archive-block-meta,
+#artifact #artifact-content .archive-block-context,
+#artifact #artifact-content .artifact-section-label {
+  font-size: var(--jhk-type-meta);
+  line-height: 1.5;
+}
+#artifact #artifact-content .archive-block-status,
+#artifact #artifact-content .archive-block-date,
+#artifact #artifact-content .archive-block-context {
+  min-height: 24px;
+  align-items: center;
+}
+#artifact #artifact-content .markdown-audio-label {
+  font-size: var(--jhk-type-label);
+  line-height: 1.45;
+}
+
+/* Photographs: larger window on desktop, full image containment, readable captions. */
+#artifact:has(.artifact-photo) .artifact-window,
+#artifact:has(.media-record) .artifact-window,
+#artifact:has(.note-gallery) .artifact-window {
+  width: min(1120px, calc(100vw - 48px));
+  max-width: 100%;
+}
+#artifact #artifact-body .artifact-photo .artifact-media {
+  width: auto;
+  max-width: 100%;
+  max-height: min(74vh, calc(100dvh - 210px));
+  margin-inline: auto;
+  object-fit: contain;
+}
+#artifact #artifact-body .artifact-caption {
+  max-width: 72ch;
+  margin: 14px auto 0;
+  color: var(--jhk-text-soft);
+  font: var(--jhk-type-body)/var(--jhk-leading-reading) var(--jhk-font-body);
+}
+#artifact #artifact-content .note-gallery-figure figcaption,
+#artifact #artifact-content .note-document-hero figcaption {
+  padding-top: 9px;
+  color: var(--jhk-text-soft);
+  font-size: var(--jhk-type-meta);
+  line-height: 1.55;
+}
+#artifact #artifact-content .artifact-media-status,
+#artifact #artifact-content .artifact-media-status button {
+  font-size: var(--jhk-type-meta);
+  line-height: 1.5;
+}
+#artifact #artifact-content .artifact-media-status button {
+  min-height: 40px;
+  padding: 8px 11px;
+}
+
+/* Audio and video records */
+#artifact #artifact-content .media-record-kicker,
+#artifact #artifact-content .media-record-description-label,
+#artifact #artifact-content .media-record-credits-label,
+#artifact #artifact-content .media-record-credit dt,
+#artifact #artifact-content .media-record-meta,
+#artifact #artifact-content .media-record-meta small,
+#artifact #artifact-content .media-load-status,
+#artifact #artifact-content .media-load-status button {
+  font-size: var(--jhk-type-meta);
+  line-height: 1.5;
+}
+#artifact #artifact-content .media-record-description p {
+  font-size: var(--jhk-type-body);
+  line-height: var(--jhk-leading-reading);
+}
+#artifact #artifact-content .media-record-voices {
+  font-size: var(--jhk-type-meta);
+  line-height: 1.55;
+}
+#artifact #artifact-content .media-record-credit dd {
+  font-size: var(--jhk-type-label);
+  line-height: 1.6;
+}
+#artifact #artifact-content .media-record-meta b {
+  font-size: var(--jhk-type-label);
+}
+#artifact #artifact-content .media-record-time {
+  font-size: var(--jhk-type-label);
+  line-height: 1.25;
+}
+#artifact #artifact-content .media-record-control {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .media-record-control {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .media-record-control
+  svg {
+  width: 18px;
+  height: 18px;
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .media-record-meta
+  small {
+  font-size: var(--jhk-type-meta);
+}
+#artifact
+  .artifact-window.artifact-window--wide
+  #artifact-content
+  .media-record-description
+  p {
+  font-size: var(--jhk-type-body);
+  line-height: var(--jhk-leading-reading);
+}
+#artifact #artifact-content .media-record-control svg {
+  width: 18px;
+  height: 18px;
+}
+#artifact #artifact-content .media-record-controls--video {
+  grid-template-columns: 44px minmax(68px, auto) minmax(42px, 1fr) minmax(
+      100px,
+      auto
+    ) 44px;
+  gap: 9px;
+}
+#artifact #artifact-content .media-record-controls--audio {
+  grid-template-columns: 44px minmax(68px, auto) minmax(42px, 1fr) minmax(
+      100px,
+      auto
+    );
+  gap: 9px;
+}
+#artifact #artifact-content .media-record-range,
+#artifact #artifact-content .media-record-range--volume {
+  min-height: 44px;
+  height: 44px;
+}
+#artifact #artifact-content .media-record-range::-webkit-slider-thumb {
+  width: 10px;
+  height: 10px;
+  margin-top: -4px;
+}
+#artifact #artifact-content .media-record-range::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+}
+#artifact #artifact-content .media-record-control:focus-visible,
+#artifact #artifact-content .media-record-range:focus-visible {
+  outline: 2px solid var(--jhk-focus);
+  outline-offset: 2px;
+}
+
+/* Related records and location references */
+#artifact #artifact-content .artifact-relations .relation-link small,
+#artifact #artifact-content .artifact-relations .relation-copy small,
+#artifact #artifact-content .artifact-relations .relation-copy em {
+  font-size: var(--jhk-type-meta);
+  line-height: 1.45;
+  letter-spacing: 0.035em;
+}
+#artifact #artifact-content .artifact-relations .relation-copy strong {
+  font-size: var(--jhk-type-body);
+  line-height: 1.4;
+}
+#artifact #artifact-content .artifact-relations .relation-card {
+  min-height: 68px;
+  padding: 10px 12px;
+}
+#artifact #artifact-content .artifact-locations .location-link {
+  min-height: 44px;
+  font-size: var(--jhk-type-label) !important;
+  line-height: 1.45 !important;
+}
+#artifact #artifact-content .artifact-relations .archaeology-open {
+  min-height: 44px;
+  font-size: var(--jhk-type-label);
+}
+
+/* Collection */
+#artifact #artifact-content .museum-tabs button,
+#artifact #artifact-content .museum-more-nav button {
+  min-height: 44px;
+  font-size: var(--jhk-type-label);
+  line-height: 1.3;
+}
+#artifact #artifact-content .museum-more-item strong,
+#artifact #artifact-content .museum-shelf header strong,
+#artifact #artifact-content .museum-trail-preview > div strong {
+  font-size: var(--jhk-type-body);
+  line-height: 1.4;
+}
+#artifact #artifact-content .museum-more-item span,
+#artifact #artifact-content .museum-intro p,
+#artifact #artifact-content .museum-shelf-guide p,
+#artifact #artifact-content .museum-trail-preview p {
+  font-size: var(--jhk-type-body);
+  line-height: var(--jhk-leading-reading);
+}
+#artifact #artifact-content .museum-intro > span,
+#artifact #artifact-content .museum-section-heading,
+#artifact #artifact-content .museum-stats span,
+#artifact #artifact-content .museum-row small,
+#artifact #artifact-content .museum-object-row small,
+#artifact #artifact-content .museum-shelf-picker,
+#artifact #artifact-content .museum-shelf-guide strong,
+#artifact #artifact-content .museum-trail-preview > div span {
+  font-size: var(--jhk-type-meta);
+  line-height: 1.5;
+}
+#artifact #artifact-content .museum-row,
+#artifact #artifact-content .museum-object-row {
+  font-size: var(--jhk-type-body);
+  line-height: 1.4;
+}
+#artifact #artifact-content .museum-toolbar label,
+#artifact #artifact-content .museum-create-shelf > label {
+  font-size: var(--jhk-type-meta);
+  line-height: 1.45;
+}
+#artifact #artifact-content .museum-toolbar input,
+#artifact #artifact-content .museum-toolbar select,
+#artifact #artifact-content .museum-create-shelf input,
+#artifact #artifact-content .museum-shelf-picker select {
+  font-size: var(--jhk-type-label);
+}
+#artifact #artifact-content .museum-artifact-tools button,
+#artifact #artifact-content .museum-trail-preview button {
+  min-height: 44px;
+  font-size: var(--jhk-type-label);
+}
+
+/* Chronology */
+#artifact #artifact-content .temporal-nav button,
+#artifact #artifact-content .temporal-unplaced > summary {
+  min-height: 44px;
+  font-size: var(--jhk-type-label);
+  line-height: 1.35;
+}
+#artifact #artifact-content .temporal-section-label,
+#artifact #artifact-content .temporal-locality > span,
+#artifact #artifact-content .temporal-locality > small,
+#artifact #artifact-content .temporal-summary,
+#artifact #artifact-content .temporal-timeline-heading > small,
+#artifact #artifact-content .temporal-year-meta small,
+#artifact #artifact-content .temporal-month-header small,
+#artifact #artifact-content .temporal-record-date,
+#artifact #artifact-content .temporal-record-copy small,
+#artifact #artifact-content .temporal-record-placeholder small,
+#artifact #artifact-content .temporal-gap span,
+#artifact #artifact-content .temporal-unplaced > summary small {
+  font-size: var(--jhk-type-meta);
+  line-height: 1.5;
+}
+#artifact #artifact-content .temporal-now p,
+#artifact #artifact-content .temporal-purpose {
+  font-size: var(--jhk-type-body);
+  line-height: var(--jhk-leading-reading);
+}
+#artifact #artifact-content .temporal-echo > p,
+#artifact #artifact-content .temporal-empty,
+#artifact #artifact-content .temporal-year-only-note {
+  font-size: var(--jhk-type-label);
+  line-height: 1.6;
+}
+#artifact #artifact-content .temporal-record-copy strong {
+  font-size: var(--jhk-type-body);
+  line-height: 1.4;
+}
+#artifact #artifact-content .temporal-year-meta strong {
+  font-size: var(--jhk-type-label);
+}
+
+/* Memory Map: make the controls, indexes and explanatory copy readable.
+   Keep the map's compact pin labels at their cartographic scale. */
+#artifact #artifact-content .map-mode-switch button,
+#artifact #artifact-content .map-place-index > summary {
+  min-height: 44px;
+  font-size: var(--jhk-type-label);
+  line-height: 1.35;
+}
+#artifact #artifact-content .map-place-list button {
+  min-height: 44px;
+  font-size: var(--jhk-type-label);
+  line-height: 1.4;
+}
+#artifact #artifact-content .map-place-list small {
+  font-size: var(--jhk-type-meta);
+}
+#artifact #artifact-content .map-disclaimer,
+#artifact #artifact-content .map-legend,
+#artifact #artifact-content .map-pin-reference p,
+#artifact #artifact-content .map-pin-reference a,
+#artifact #artifact-content .map-trail-stages,
+#artifact #artifact-content .map-trail-stops button span,
+#artifact #artifact-content .map-trail-photo-grid button > span {
+  font-size: var(--jhk-type-meta);
+  line-height: 1.5;
+}
+#artifact #artifact-content .map-pin-reference strong,
+#artifact #artifact-content .map-trail-card > strong {
+  font-size: var(--jhk-type-body);
+  line-height: 1.45;
+}
+#artifact #artifact-content .map-trail-card p {
+  font-size: var(--jhk-type-body);
+  line-height: var(--jhk-leading-reading);
+}
+#artifact #artifact-content .map-expedition-return button {
+  min-height: 44px;
+  font-size: var(--jhk-type-label);
+  line-height: 1.4;
+}
+#artifact
+  #artifact-content
+  .memory-map-panel
+  .map-view-controls
+  button[data-map-fit] {
+  min-height: 44px;
+  font-size: var(--jhk-type-meta);
+}
+#artifact #artifact-content .memory-map-panel .map-view-controls output {
+  font-size: var(--jhk-type-meta);
+}
+#artifact #artifact-content .map-place-index .map-place-list button {
+  min-height: 44px;
+  font-size: var(--jhk-type-label) !important;
+  line-height: 1.4 !important;
+}
+
+@media (max-width: 760px) {
+  #artifact .artifact-window {
+    padding: 16px;
+  }
+  #artifact:has(.artifact-photo) .artifact-window,
+  #artifact:has(.media-record) .artifact-window,
+  #artifact:has(.note-gallery) .artifact-window {
+    width: calc(100vw - 20px);
+    max-width: 100%;
+    padding: 14px;
+  }
+  #artifact #artifact-content .artifact-caption {
+    font-size: var(--jhk-type-body);
+    line-height: var(--jhk-leading-reading);
+  }
+  #artifact #artifact-content .media-record-description p {
+    font-size: var(--jhk-type-body);
+  }
+  #artifact #artifact-content .media-record-controls--video {
+    grid-template-columns: 44px minmax(64px, auto) minmax(28px, 1fr) minmax(
+        88px,
+        auto
+      ) 44px;
+    gap: 6px;
+  }
+  #artifact #artifact-content .media-record-controls--audio {
+    grid-template-columns: 44px minmax(64px, auto) minmax(28px, 1fr) minmax(
+        88px,
+        auto
+      );
+    gap: 6px;
+  }
+}
+@media (max-width: 480px) {
+  #artifact:has(.artifact-photo) .artifact-window,
+  #artifact:has(.media-record) .artifact-window,
+  #artifact:has(.note-gallery) .artifact-window {
+    width: calc(100vw - 16px);
+    padding: 12px;
+  }
+}
+@media (max-width: 400px) {
+  #artifact #artifact-content .media-record-controls--video {
+    grid-template-columns: 44px minmax(58px, auto) minmax(22px, 1fr) 44px 44px;
+    gap: 4px;
+  }
+  #artifact #artifact-content .media-record-controls--audio {
+    grid-template-columns: 44px minmax(58px, auto) minmax(22px, 1fr) 44px;
+    gap: 4px;
+  }
+  #artifact #artifact-content .media-record-range--volume {
+    display: none;
+  }
 }
