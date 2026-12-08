@@ -1,5 +1,5 @@
 /* Generated from index.html and local CSS/audio dependencies. */
-self.JIHANKI_SHELL_VERSION = "v-9de80c5d";
+self.JIHANKI_SHELL_VERSION = "v-8cab6ea9";
 self.JIHANKI_SHELL = Object.freeze([
   "./",
   "./assets/jihanki_main.png",
@@ -11,6 +11,7 @@ self.JIHANKI_SHELL = Object.freeze([
   "./css/chronology.css",
   "./css/collection.css",
   "./css/crt-game.css",
+  "./css/experience-affordances.css",
   "./css/game-action-buttons.css",
   "./css/game-dialog.css",
   "./css/jihanki-analog.css",
@@ -33,6 +34,7 @@ self.JIHANKI_SHELL = Object.freeze([
   "./data/documents/index.json",
   "./data/documents/search-index.json",
   "./data/events/index.json",
+  "./data/experience/profiles.js",
   "./data/game/schemas.json",
   "./data/game/world.json",
   "./data/media-manifest.json",
@@ -51,6 +53,7 @@ self.JIHANKI_SHELL = Object.freeze([
   "./js/collection.js",
   "./js/discovery.js",
   "./js/events.js",
+  "./js/experience-runtime.js",
   "./js/field-impressions.js",
   "./js/game-conditions.js",
   "./js/game-engine.js",
