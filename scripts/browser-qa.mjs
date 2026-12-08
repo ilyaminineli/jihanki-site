@@ -1656,6 +1656,40 @@ async function runViewport(browser, spec) {
           recordId +
           ".",
       );
+
+    if (recordId === "photo-251") {
+      const contextualAction = page.locator(
+        '#artifact [data-experience-action][data-experience-profile="memory-weave-photo-251"][data-experience-affordance="open-source-connections"]',
+      );
+      await contextualAction.waitFor({ state: "visible", timeout: 10000 });
+      const contextualDescription =
+        await contextualAction.locator(".archive-experience-action-description").innerText();
+      if (!/canonical record links|Atlas/i.test(contextualDescription)) {
+        fail(spec.name + ": contextual Atlas action lacks a source-specific explanation.");
+      }
+      await activate(contextualAction);
+      const sourceReturn = page.locator(
+        '#artifact [data-return-experience-record]',
+      );
+      await sourceReturn.waitFor({ state: "visible", timeout: 10000 });
+      const atlasTitle = await page.locator("#artifact .artifact-title").innerText();
+      if (!/ATLAS OF TRACES/i.test(atlasTitle)) {
+        fail(spec.name + ": contextual source action did not open the existing Atlas window.");
+      }
+      await activate(sourceReturn);
+      await page.locator("#artifact.open .artifact-title").waitFor({
+        state: "visible",
+        timeout: 10000,
+      });
+      const returnedTitle = await page.locator("#artifact .artifact-title").innerText();
+      if (returnedTitle !== expectedTitle) {
+        fail(spec.name + ": contextual Atlas return did not restore the exact source record.");
+      }
+      memoryWeaveActionCoverage.push(
+        "photo-251 / contextual affordance / Atlas / exact source return",
+      );
+    }
+
     const backToTrace = page.locator(
       '#artifact [data-game-trace-action="back"]',
     );
