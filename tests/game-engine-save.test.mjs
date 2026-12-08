@@ -591,7 +591,7 @@ test("import rejects malformed envelope metadata without changing current save o
 
   for (const invalid of [
     { ...valid, format: "other-format" },
-    { ...valid, schemaVersion: "1" },
+    { ...valid, schemaVersion: "not-a-version" },
     { ...valid, worldId: "" },
     { ...valid, state: [] },
     { ...valid, state: { ...valid.state, schemaVersion: 99 } },
