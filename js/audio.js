@@ -31,7 +31,7 @@
   let requested = false;
   let muted = false;
   let manualDuck = false;
-  let lastSfx = 0;
+  const lastSfxByName = new Map();
   const recentButtonPresses = new WeakMap();
   let machineState = "idle";
   let stableState = "idle";
@@ -397,15 +397,15 @@
   function sfx(name, sourceControl) {
     if (muted) return;
     const now = Date.now();
+    const previousCue = lastSfxByName.get(name) || 0;
     if (name === "button" && sourceControl && typeof sourceControl === "object") {
-      const previous = recentButtonPresses.get(sourceControl) || 0;
-      if (now - previous < 45) return;
+      const previousControl = recentButtonPresses.get(sourceControl) || 0;
+      if (now - previousControl < 45) return;
       recentButtonPresses.set(sourceControl, now);
-      lastSfx = now;
-    } else {
-      if (now - lastSfx < 45) return;
-      lastSfx = now;
+    } else if (now - previousCue < 45) {
+      return;
     }
+    lastSfxByName.set(name, now);
     const src =
       fallback && SOUND[name + "Fallback"]
         ? SOUND[name + "Fallback"]

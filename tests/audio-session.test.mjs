@@ -312,11 +312,29 @@ test("document-level press feedback covers cabinet buttons and preserves bespoke
     "distinct button presses each play a cue, even inside the duplicate guard window",
   );
 
+  audio.sfx("home");
+  assert.deepEqual(
+    FakeAudio.playedSources,
+    [
+      buttonSource,
+      buttonSource,
+      "media/sound/jihanki-sfx/homebutton.opus",
+    ],
+    "a dedicated HOME cue does not suppress a nearby button cue",
+  );
+
   press(firstControl);
   assert.equal(
     FakeAudio.playedSources.length,
-    2,
+    3,
     "repeated callbacks for the same control are deduplicated",
+  );
+
+  press(makeControl());
+  assert.equal(
+    FakeAudio.playedSources.length,
+    4,
+    "a new button still sounds immediately after a different cue type",
   );
 
   press(makeControl({ cue: "custom" }));
@@ -324,7 +342,7 @@ test("document-level press feedback covers cabinet buttons and preserves bespoke
   press(makeControl({ ariaDisabled: "true" }));
   assert.equal(
     FakeAudio.playedSources.length,
-    2,
+    4,
     "bespoke, disabled and aria-disabled controls do not get a generic cue",
   );
 
@@ -332,7 +350,7 @@ test("document-level press feedback covers cabinet buttons and preserves bespoke
   press(makeControl());
   assert.equal(
     FakeAudio.playedSources.length,
-    2,
+    4,
     "global mute continues to suppress button feedback",
   );
 });
