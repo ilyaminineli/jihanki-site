@@ -302,11 +302,21 @@ test("document-level press feedback covers cabinet buttons and preserves bespoke
     });
   };
 
-  press(makeControl());
+  const firstControl = makeControl();
+  const secondControl = makeControl();
+  press(firstControl);
+  press(secondControl);
   assert.deepEqual(
     FakeAudio.playedSources,
-    [buttonSource],
-    "a normal button click plays the cabinet press sound",
+    [buttonSource, buttonSource],
+    "distinct button presses each play a cue, even inside the duplicate guard window",
+  );
+
+  press(firstControl);
+  assert.equal(
+    FakeAudio.playedSources.length,
+    2,
+    "repeated callbacks for the same control are deduplicated",
   );
 
   press(makeControl({ cue: "custom" }));
@@ -314,7 +324,7 @@ test("document-level press feedback covers cabinet buttons and preserves bespoke
   press(makeControl({ ariaDisabled: "true" }));
   assert.equal(
     FakeAudio.playedSources.length,
-    1,
+    2,
     "bespoke, disabled and aria-disabled controls do not get a generic cue",
   );
 
@@ -322,7 +332,7 @@ test("document-level press feedback covers cabinet buttons and preserves bespoke
   press(makeControl());
   assert.equal(
     FakeAudio.playedSources.length,
-    1,
+    2,
     "global mute continues to suppress button feedback",
   );
 });

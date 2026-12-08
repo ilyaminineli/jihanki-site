@@ -32,6 +32,7 @@
   let muted = false;
   let manualDuck = false;
   let lastSfx = 0;
+  const recentButtonPresses = new WeakMap();
   let machineState = "idle";
   let stableState = "idle";
   let stateGeneration = 0;
@@ -393,11 +394,18 @@
       } catch (_) {}
     });
   }
-  function sfx(name) {
+  function sfx(name, sourceControl) {
     if (muted) return;
     const now = Date.now();
-    if (now - lastSfx < 45) return;
-    lastSfx = now;
+    if (name === "button" && sourceControl && typeof sourceControl === "object") {
+      const previous = recentButtonPresses.get(sourceControl) || 0;
+      if (now - previous < 45) return;
+      recentButtonPresses.set(sourceControl, now);
+      lastSfx = now;
+    } else {
+      if (now - lastSfx < 45) return;
+      lastSfx = now;
+    }
     const src =
       fallback && SOUND[name + "Fallback"]
         ? SOUND[name + "Fallback"]
@@ -747,7 +755,7 @@
         control.getAttribute?.("data-jihanki-sfx") === "custom"
       )
         return;
-      sfx("button");
+      sfx("button", control);
     },
     true,
   );
