@@ -236,7 +236,7 @@
       "layer": "internal",
       "truthLayer": "fictional",
       "environment": "crt-memory-weave",
-      "description": "A working table for one documented visit. Open the canonical archive sources first, then confirm the relationships they establish together. No source is hidden behind this scene.",
+      "description": "A working table for the named Uno-Misaki Tunnel and its connected field-memory thread. The canonical sources include two dated captures of the same place: the illuminated interior on 25 July and the named portal on 3 August 2026. Open the source records first, then confirm only the relationships they establish. No source is hidden behind this scene.",
       "orientation": "Open each of the five archive records with the cabinet controls. The two connection actions become available when their source records have been viewed. RETURN takes you back to the Cabinet Forecourt. The archive itself remains browsable at all times.",
       "exits": ["cabinet-forecourt"],
       "archiveRecordIds": [
@@ -323,7 +323,7 @@
             "x": 25,
             "y": 80
           },
-          "response": "COMPARE THE PORTAL AND INTERIOR RECORDS AS TWO VIEWS OF ONE NAMED PLACE.",
+          "response": "COMPARE THE PORTAL AND INTERIOR AS TWO DATED CAPTURES OF THE SAME NAMED PLACE.",
           "incompleteText": "OPEN BOTH PHOTO / PORTAL AND PHOTO / INTERIOR BEFORE CONFIRMING THIS CONNECTION.",
           "traceOrder": 5
         },
@@ -528,11 +528,11 @@
     {
       "id": "uno-misaki-two-views",
       "title": "Two views of one passage",
-      "relationKind": "same-named-location / two photographic viewpoints",
+      "relationKind": "same-named-location / two captures on different dates",
       "endpointRecordIds": ["photo-251", "photo-206"],
       "truthLayer": "documentary",
-      "discoveryText": "The portal photograph names 宇の岬トンネル (Uno-Misaki Tunnel); the illuminated interior photograph is catalogued to that same tunnel and the same 25 July 2026 visit. Together they establish two views of one named passage. They do not establish the exact order in which the photographs were taken or a frame-by-frame route through the tunnel.",
-      "response": "CONNECTION CONFIRMED / THE NAMED PORTAL AND ILLUMINATED INTERIOR BELONG TO THE SAME DOCUMENTED TUNNEL VISIT."
+      "discoveryText": "The portal photograph names 宇の岬トンネル (Uno-Misaki Tunnel). The canonical archive dates the illuminated interior capture to 25 July 2026 at 19:41 and the named portal capture to 3 August 2026 at 20:15. Together they establish that the same named tunnel was photographed on two separate dates. They do not establish a continuous passage or a frame-by-frame route through the tunnel.",
+      "response": "CONNECTION CONFIRMED / THE SAME NAMED TUNNEL WAS PHOTOGRAPHED ON TWO DATES: 25 JULY INTERIOR; 3 AUGUST PORTAL."
     },
     {
       "id": "uno-misaki-field-to-work",

@@ -39,6 +39,20 @@ The acceptance target is the implemented archive/machine relationship, not a pro
 | M16-A08 | Sensory and access paths | The slice remains usable when muted or silent, with reduced motion, keyboard and touch; no clue requires sound or hover. |
 | M16-A09 | Uncoached integrated playtest | A first-time visitor can find a source, understand its relationship to the machine, make or reject an interpretation, and return to the same context without step-by-step coaching. |
 
+### A01 — current source reconciliation checkpoint
+
+The automated source contract now resolves all five Memory Weave IDs against the canonical archive collections and both authored connections against that five-record set. The tunnel relationship is explicitly cross-date: `photo-206` is the illuminated interior captured on 25 July 2026 at 19:41; `photo-251` is the named portal captured on 3 August 2026 at 20:15. Both records identify Uno-Misaki Tunnel. They are not two photographs from the same 25 July visit.
+
+The field-work connection keeps the diary's 25 July date, while `sound-12` and `tunnel` remain year-precision records (`2026`) rather than receiving invented capture/production timestamps. The relationship's own wording also preserves the limitation that the bicycle bell is not proven audible in the finished video.
+
+| A01 automated subcheck | Result |
+| --- | --- |
+| Five scene source IDs resolve to canonical archive records | PASS — regression test |
+| Both authored connection endpoints resolve within the same five-source cluster | PASS — regression test |
+| 25 July interior / 3 August portal dates agree across archive and graph | PASS — regression test |
+| Field sound and audiovisual work retain year-only date precision | PASS — regression test |
+| Human interpretation of source relationships and uncertainty | OPEN — uncoached review still required |
+
 ## 4. Automated evidence already available
 
 The existing suite already exercises the major seams. Keep these tests as regression gates; do not replace them with a new end-to-end architecture:
@@ -46,6 +60,7 @@ The existing suite already exercises the major seams. Keep these tests as regres
 - `tests/atlas-navigation.test.mjs`, `tests/atlas-relationship-context.test.mjs`, `tests/temporal-chronology.test.mjs` — source navigation, relationship context and chronology.
 - `tests/cabinet-host-interaction.test.mjs`, `tests/game-action-bank-handoff.test.mjs`, `tests/game-trace-navigation.test.mjs` — cabinet integration, action ownership and contextual returns.
 - `tests/game-engine-core.test.mjs`, `tests/game-engine-save.test.mjs`, `tests/game-storage-domain-integration.test.mjs` — reversible mechanics, save/reload and persistence boundaries.
+- `tests/m16-source-integrity.test.mjs`, `tests/game-archive-connections.test.mjs` — canonical five-record Memory Weave membership, cross-date tunnel photographs, authored relationship endpoints and year-only sound/work date precision.
 - `tests/audio-session.test.mjs`, `tests/soundscape-handoff.test.mjs`, `tests/pocket-dialog-accessibility.test.mjs` — mute/audio ownership and dialog keyboard/accessibility contracts.
 - `scripts/browser-qa.mjs` — desktop/mobile Chromium, axe checks, responsive and reduced-motion checkpoints.
 

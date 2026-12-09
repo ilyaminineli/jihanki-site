@@ -67,7 +67,11 @@ test("archive connections require their canonical evidence endpoints to be viewe
     "photo-251",
     "photo-206",
   ]);
-  assert.match(note.text, /do not establish the exact order/i);
+  assert.match(note.text, /25 July 2026 at 19:41/i);
+  assert.match(note.text, /3 August 2026 at 20:15/i);
+  assert.match(note.text, /two separate dates/i);
+  assert.doesNotMatch(note.text, /same 25 July 2026 visit/i);
+  assert.match(note.text, /do not establish a continuous passage/i);
 });
 
 test("multi-record field-to-work thread persists, is idempotent, and keeps endpoint provenance", async () => {

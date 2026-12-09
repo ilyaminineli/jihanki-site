@@ -394,3 +394,6 @@ The [M16 Integrated Experience Acceptance brief](../implementation/M16_INTEGRATE
 
 
 **M15 external sign-off protocol prepared — 9 December 2026:** [M15 Physical Device, Recovery and Assistive Acceptance](../implementation/M15_HUMAN_DEVICE_ACCEPTANCE.md) now provides H01–H07 procedures and a NOT RUN evidence register for Escape/focus, save recovery, physical maintenance/transaction transitions, iOS/Android handsets, real screen readers, reduced motion/audio and an uncoached visitor. This is a runnable handoff only; M15 is not marked complete until those sessions are actually performed and evidenced.
+
+
+**M16-A01 source reconciliation — 9 December 2026:** an exact-head comparison found that the Memory Weave description incorrectly grouped the 25 July interior photograph (`photo-206`) and 3 August portal photograph (`photo-251`) into one 25 July visit. The canonical archive and curated record graph agree that these are separate dated captures of the same named Uno-Misaki Tunnel. The game-world connection and scene description now preserve that distinction. A new integration test resolves all five scene IDs to canonical archive records, validates both connection endpoints, and protects year-only date precision for `sound-12` and `tunnel`. Automated A01 subchecks pass; human interpretation and uncoached comprehension remain open.
