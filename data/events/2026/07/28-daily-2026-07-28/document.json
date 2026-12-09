@@ -4,10 +4,20 @@
   "documentType": "travel-diary",
   "date": "2026-07-28",
   "status": "source-derived",
-  "languages": ["en"],
+  "languages": [
+    "en"
+  ],
   "projectId": "japan-expedition",
-  "recordIds": ["daily-2026-07-28", "photo-222"],
-  "tags": ["Japan", "Tokyo", "Harajuku", "independent music"],
+  "recordIds": [
+    "daily-2026-07-28",
+    "photo-222"
+  ],
+  "tags": [
+    "Japan",
+    "Tokyo",
+    "Harajuku",
+    "independent music"
+  ],
   "sections": [
     {
       "id": "second-trip-to-tokyo",
@@ -36,7 +46,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The second trip was more organized than the first. We already knew the rules of the game: roads, parking, transportation, where to eat and what we wanted to do."
+          "text": "The second trip was easier to plan: we knew the roads, where to park, how to get around and where to eat."
         },
         {
           "type": "paragraph",
@@ -44,7 +54,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Suddenly our mood almost synchronously dropped. Something felt wrong, so we left."
+          "text": "Our moods suddenly dropped at almost the same time. Something felt wrong, so we left."
         },
         {
           "type": "paragraph",
@@ -66,7 +76,7 @@
         },
         {
           "type": "paragraph",
-          "text": "This time we were more lucky."
+          "text": "This time we were luckier."
         },
         {
           "type": "paragraph",
@@ -95,22 +105,12 @@
           "text": "The way back from Tokyo was long and difficult as always."
         },
         {
-          "type": "callout",
-          "tone": "memory",
-          "label": "A MOTIF TAKING SHAPE",
-          "text": "By the return journey, the vending machines were beginning to feel like characters in the trip. The reason for that feeling became clearer the following day."
-        },
-        {
           "type": "paragraph",
           "text": "This time we stopped several times near jihankis and rivers to regain concentration."
         },
         {
           "type": "paragraph",
           "text": "By then, the machines were starting to feel like characters in the trip. We had not worked out why yet."
-        },
-        {
-          "type": "paragraph",
-          "text": "That happened the next day."
         },
         {
           "type": "heading",

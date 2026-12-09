@@ -4,10 +4,19 @@
   "documentType": "travel-diary",
   "date": "2026-07-29",
   "status": "source-derived",
-  "languages": ["en"],
+  "languages": [
+    "en"
+  ],
   "projectId": "japan-expedition",
-  "recordIds": ["daily-2026-07-29"],
-  "tags": ["Japan", "Ryugu Cave", "Mount Koyodai", "yōkai"],
+  "recordIds": [
+    "daily-2026-07-29"
+  ],
+  "tags": [
+    "Japan",
+    "Ryugu Cave",
+    "Mount Koyodai",
+    "yōkai"
+  ],
   "sections": [
     {
       "id": "afternoon-hike",
@@ -48,7 +57,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Ryugu Cave reinforced a recurring pattern: a place initially appears as a simple location on a map, then transforms into something else when entered."
+          "text": "The cave's spring shrine and Koba-san's account made us think of a place itself as a yōkai."
         },
         {
           "type": "paragraph",
@@ -85,7 +94,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Ryugu Cave really hammered home that the most fascinating spots aren't usually the big tourist traps. Instead, they're the places where nature, history, and what people imagine all come together."
+          "text": "We preferred this quiet cave to the crowded tourist caves we had visited earlier."
         },
         {
           "type": "paragraph",

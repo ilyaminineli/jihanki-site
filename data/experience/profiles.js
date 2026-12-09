@@ -10,11 +10,11 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           id: "open-source-connections",
           label: "OPEN SOURCE CONNECTIONS",
           description:
-            "Inspect the canonical record links in Atlas. Curated relationships retain their authored type and direction.",
+            "Open this record's links in Atlas to see how it is connected to other records.",
           handlerId: "machine.open-record-connections",
           preconditions: ["record-has-relationships", "archive-view-available"],
           unavailableText:
-            "Source connections are unavailable in the current machine state.",
+            "Source connections cannot be opened right now.",
           persistence: "none",
           returnContext: "source-record",
         },
@@ -22,12 +22,12 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           id: "open-place-in-atlas",
           label: "OPEN PLACE IN ATLAS",
           description:
-            "Open the reviewed place membership in the existing Memory Map. Shared place membership is geographic context, not proof of a shared event.",
+            "Open the places linked to this record on the Memory Map. A shared place does not mean the records describe the same event.",
           handlerId: "machine.open-record-atlas-view",
           view: "territory",
           preconditions: ["record-has-place", "archive-view-available"],
           unavailableText:
-            "A reviewed place view is unavailable for this record or current machine state.",
+            "The Memory Map cannot open this place right now.",
           persistence: "none",
           returnContext: "source-record",
         },
@@ -35,12 +35,12 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           id: "open-date-in-chronicle",
           label: "OPEN DATE IN CHRONICLE",
           description:
-            "Open this record's catalogue date with its recorded precision. The date is not automatically an event date or inscription date.",
+            "View this record's date in Chronology. It may differ from the date of the event or a date written on the source.",
           handlerId: "machine.open-record-atlas-view",
           view: "chronicle",
           preconditions: ["record-has-date", "archive-view-available"],
           unavailableText:
-            "A parseable catalogue date is unavailable for this record or current machine state.",
+            "Chronology cannot open this date right now.",
           persistence: "none",
           returnContext: "source-record",
         },
@@ -54,11 +54,11 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           id: "open-source-connections",
           label: "OPEN SOURCE CONNECTIONS",
           description:
-            "Inspect the canonical record links in Atlas. Curated relationships retain their authored type and direction.",
+            "Open this record's links in Atlas to see how it is connected to other records.",
           handlerId: "machine.open-record-connections",
           preconditions: ["record-has-relationships", "archive-view-available"],
           unavailableText:
-            "Source connections are unavailable in the current machine state.",
+            "Source connections cannot be opened right now.",
           persistence: "none",
           returnContext: "source-record",
         },
@@ -66,12 +66,12 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           id: "open-place-in-atlas",
           label: "OPEN PLACE IN ATLAS",
           description:
-            "Open the reviewed place membership in the existing Memory Map. Shared place membership is geographic context, not proof of a shared event.",
+            "Open the places linked to this record on the Memory Map. A shared place does not mean the records describe the same event.",
           handlerId: "machine.open-record-atlas-view",
           view: "territory",
           preconditions: ["record-has-place", "archive-view-available"],
           unavailableText:
-            "A reviewed place view is unavailable for this record or current machine state.",
+            "The Memory Map cannot open this place right now.",
           persistence: "none",
           returnContext: "source-record",
         },
@@ -79,12 +79,12 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           id: "open-date-in-chronicle",
           label: "OPEN DATE IN CHRONICLE",
           description:
-            "Open this record's catalogue date with its recorded precision. The date is not automatically an event date or inscription date.",
+            "View this record's date in Chronology. It may differ from the date of the event or a date written on the source.",
           handlerId: "machine.open-record-atlas-view",
           view: "chronicle",
           preconditions: ["record-has-date", "archive-view-available"],
           unavailableText:
-            "A parseable catalogue date is unavailable for this record or current machine state.",
+            "Chronology cannot open this date right now.",
           persistence: "none",
           returnContext: "source-record",
         },
@@ -98,11 +98,11 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           id: "open-source-connections",
           label: "OPEN SOURCE CONNECTIONS",
           description:
-            "Inspect the canonical record links in Atlas. Curated relationships retain their authored type and direction.",
+            "Open this record's links in Atlas to see how it is connected to other records.",
           handlerId: "machine.open-record-connections",
           preconditions: ["record-has-relationships", "archive-view-available"],
           unavailableText:
-            "Source connections are unavailable in the current machine state.",
+            "Source connections cannot be opened right now.",
           persistence: "none",
           returnContext: "source-record",
         },
@@ -116,11 +116,11 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           id: "open-source-connections",
           label: "OPEN SOURCE CONNECTIONS",
           description:
-            "Inspect the canonical record links in Atlas. Curated relationships retain their authored type and direction.",
+            "Open this record's links in Atlas to see how it is connected to other records.",
           handlerId: "machine.open-record-connections",
           preconditions: ["record-has-relationships", "archive-view-available"],
           unavailableText:
-            "Source connections are unavailable in the current machine state.",
+            "Source connections cannot be opened right now.",
           persistence: "none",
           returnContext: "source-record",
         },
@@ -134,11 +134,11 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           id: "open-source-connections",
           label: "OPEN SOURCE CONNECTIONS",
           description:
-            "Inspect the canonical record links in Atlas. Curated relationships retain their authored type and direction.",
+            "Open this record's links in Atlas to see how it is connected to other records.",
           handlerId: "machine.open-record-connections",
           preconditions: ["record-has-relationships", "archive-view-available"],
           unavailableText:
-            "Source connections are unavailable in the current machine state.",
+            "Source connections cannot be opened right now.",
           persistence: "none",
           returnContext: "source-record",
         },

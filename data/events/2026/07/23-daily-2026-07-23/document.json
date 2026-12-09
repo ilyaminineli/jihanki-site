@@ -4,10 +4,21 @@
   "documentType": "travel-diary",
   "date": "2026-07-23",
   "status": "source-derived",
-  "languages": ["en"],
+  "languages": [
+    "en"
+  ],
   "projectId": "japan-expedition",
-  "recordIds": ["daily-2026-07-23", "photo-281"],
-  "tags": ["Japan", "Saiko", "Koba-san", "map pins", "Fujisan"],
+  "recordIds": [
+    "daily-2026-07-23",
+    "photo-281"
+  ],
+  "tags": [
+    "Japan",
+    "Saiko",
+    "Koba-san",
+    "map pins",
+    "Fujisan"
+  ],
   "sections": [
     {
       "id": "10-18-message-from-koba-san",
@@ -22,10 +33,6 @@
         {
           "type": "paragraph",
           "text": "After discussing our plans, Koba-san sent a detailed guide to the Saiko area and surrounding places."
-        },
-        {
-          "type": "paragraph",
-          "text": "It was more than a tourist recommendation. It became the first real map of the landscape from someone who lived there. Until then, we had mostly stumbled upon vending machines in the dark, forgotten infrastructure, forest paths and strange encounters. Now we received a local person's interpretation of the mountain."
         }
       ]
     },
@@ -50,7 +57,7 @@
           "type": "list",
           "ordered": false,
           "items": [
-            "Preserved memory.",
+            "Reconstructed buildings and handmade objects.",
             "Artificial reconstruction of the past.",
             "Whether tradition remains alive when recreated."
           ]
@@ -283,6 +290,6 @@
   "presentation": {
     "style": "field-journal",
     "eyebrow": "FIELD JOURNAL / LOCAL KNOWLEDGE",
-    "subtitle": "The first map was a local person's reading of the landscape, not merely a list of coordinates."
+    "subtitle": "Koba-san's guide to Saiko and the surrounding area."
   }
 }

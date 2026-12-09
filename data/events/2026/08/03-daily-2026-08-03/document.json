@@ -4,7 +4,9 @@
   "documentType": "travel-diary",
   "date": "2026-08-03",
   "status": "source-derived",
-  "languages": ["en"],
+  "languages": [
+    "en"
+  ],
   "projectId": "japan-expedition",
   "recordIds": [
     "daily-2026-08-03",
@@ -263,6 +265,6 @@
   "presentation": {
     "style": "historical-fieldnote",
     "eyebrow": "FIELD JOURNAL / MACHINES · MEMORY · THE HIDDEN HISTORY",
-    "subtitle": "A museum visit and a former site whose present landscape conceals a complex, carefully distinguished history."
+    "subtitle": "An aviation museum and a visit to the former Kamikuishiki compound."
   }
 }

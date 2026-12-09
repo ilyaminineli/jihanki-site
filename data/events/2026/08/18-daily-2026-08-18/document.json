@@ -4,10 +4,19 @@
   "documentType": "travel-diary",
   "date": "2026-08-18",
   "status": "source-derived",
-  "languages": ["en"],
+  "languages": [
+    "en"
+  ],
   "projectId": "japan-expedition",
-  "recordIds": ["daily-2026-08-18"],
-  "tags": ["Japan", "SAIKONEON", "morning dance", "residency"],
+  "recordIds": [
+    "daily-2026-08-18"
+  ],
+  "tags": [
+    "Japan",
+    "SAIKONEON",
+    "morning dance",
+    "residency"
+  ],
   "sections": [
     {
       "id": "overview",
@@ -34,12 +43,8 @@
         {
           "type": "callout",
           "tone": "memory",
-          "label": "A SMALL ENDING",
+          "label": "Last dance",
           "text": "The same simple movement, repeated across the residency, now carrying the weight of a final time."
-        },
-        {
-          "type": "paragraph",
-          "text": "It is a small closing image rather than a reconstructed itinerary: the same simple movement, repeated across the residency, now carrying the weight of a final time."
         }
       ]
     }

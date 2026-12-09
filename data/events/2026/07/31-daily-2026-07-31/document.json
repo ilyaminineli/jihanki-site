@@ -4,9 +4,15 @@
   "documentType": "travel-diary",
   "date": "2026-07-31",
   "status": "source-derived",
-  "languages": ["en"],
+  "languages": [
+    "en"
+  ],
   "projectId": "japan-expedition",
-  "recordIds": ["daily-2026-07-31", "photo-229", "photo-233"],
+  "recordIds": [
+    "daily-2026-07-31",
+    "photo-229",
+    "photo-233"
+  ],
   "tags": [
     "Japan",
     "Gakupo",
@@ -52,7 +58,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The birthday was a small but unusually meaningful celebration: a digital character who had accompanied the expedition became the focus of a real meal, shared preparations, candles, sparklers and a short greeting video."
+          "text": "The group marked Gakupo's birthday with a shared meal, candles, sparklers and a short greeting video."
         },
         {
           "type": "heading",
@@ -108,11 +114,11 @@
         {
           "type": "heading",
           "level": 3,
-          "text": "Why this memory belongs in the archive"
+          "text": "Photographs and video"
         },
         {
           "type": "paragraph",
-          "text": "The celebration brings together the expedition's everyday domestic life, Takismana's personal relationship with Gackpo, shared creative references, the surrounding wildlife and the recurring practice of recording places through photographs and video. It is a concrete instance of a digital character's birthday becoming a shared physical event during the journey."
+          "text": "The photographs record the preparations, meal and sparklers. Takismana's account also records the conversations and events around them."
         }
       ]
     },

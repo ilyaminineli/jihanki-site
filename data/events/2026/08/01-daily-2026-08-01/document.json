@@ -4,10 +4,20 @@
   "documentType": "travel-diary",
   "date": "2026-08-01",
   "status": "source-derived",
-  "languages": ["en"],
+  "languages": [
+    "en"
+  ],
   "projectId": "japan-expedition",
-  "recordIds": ["daily-2026-08-01", "photo-141"],
-  "tags": ["Japan", "Mount Fuji", "climb", "pilgrimage"],
+  "recordIds": [
+    "daily-2026-08-01",
+    "photo-141"
+  ],
+  "tags": [
+    "Japan",
+    "Mount Fuji",
+    "climb",
+    "pilgrimage"
+  ],
   "sections": [
     {
       "id": "climbing-mount-fuji",
@@ -59,15 +69,7 @@
           "type": "callout",
           "tone": "concept",
           "label": "SHIFT IN PERSPECTIVE",
-          "text": "Until the climb, Fuji had mostly existed as an omnipresent backdrop. The ascent made the mountain itself the territory being entered."
-        },
-        {
-          "type": "paragraph",
-          "text": "The central mountain of the expedition was finally approached directly."
-        },
-        {
-          "type": "paragraph",
-          "text": "Until this point, Fuji had mostly existed as an omnipresent backdrop. The climb changed the relationship: the mountain itself became the territory being entered."
+          "text": "Until then, we had seen Fuji from the roads and lakes around it. This time, we climbed the mountain itself."
         },
         {
           "type": "heading",
@@ -87,7 +89,7 @@
         },
         {
           "type": "paragraph",
-          "text": "**Project position:** Fuji shifts from background landscape to central subject."
+          "text": "**Project position:** Fuji becomes the main subject of this part of the expedition."
         }
       ]
     }
@@ -95,6 +97,6 @@
   "presentation": {
     "style": "summit-fieldnote",
     "eyebrow": "FIELD JOURNAL / ENTERING FUJI",
-    "subtitle": "The mountain shifts from omnipresent background to the territory being entered."
+    "subtitle": "First ascent of Mount Fuji, after days of seeing it from the surrounding roads and lakes."
   }
 }

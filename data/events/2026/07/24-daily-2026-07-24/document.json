@@ -4,7 +4,9 @@
   "documentType": "travel-diary",
   "date": "2026-07-24",
   "status": "source-derived",
-  "languages": ["en"],
+  "languages": [
+    "en"
+  ],
   "projectId": "japan-expedition",
   "recordIds": [
     "daily-2026-07-24",
@@ -17,7 +19,13 @@
     "eli-texture-aoki-cricket",
     "eli-texture-aoki-long-japanese-cricket"
   ],
-  "tags": ["Japan", "Tokyo", "Akihabara", "Aokigahara", "Mount Fuji"],
+  "tags": [
+    "Japan",
+    "Tokyo",
+    "Akihabara",
+    "Aokigahara",
+    "Mount Fuji"
+  ],
   "sections": [
     {
       "id": "12-13-kawaguchiko-station",
@@ -61,7 +69,7 @@
         },
         {
           "type": "paragraph",
-          "text": "In retrospect, this was one of the first moments when the journey stopped feeling like tourism and started feeling like an expedition."
+          "text": "After visiting the shrines, we began treating the trip as an expedition."
         }
       ]
     },
@@ -103,7 +111,7 @@
         },
         {
           "type": "paragraph",
-          "text": "This coincidence sparked one of the project's first major conceptual ideas:"
+          "text": "The names gave us an idea for a fictional project:"
         },
         {
           "type": "heading",
@@ -114,19 +122,15 @@
           "type": "callout",
           "tone": "concept",
           "label": "A PROJECT TURNING POINT",
-          "text": "The project shifted from documenting isolated legends to imagining a constellation of contemporary yōkai."
+          "text": "We began imagining six fictional yōkai linked to places and infrastructure around Mount Fuji."
         },
         {
           "type": "paragraph",
-          "text": "Instead of documenting isolated legends, we began imagining the Fuji region as a constellation of contemporary yōkai, each connected to a landscape, infrastructure or recurring encounter."
+          "text": "Each yōkai would be tied to a particular place, piece of infrastructure or recurring encounter in the Fuji region."
         },
         {
           "type": "paragraph",
           "text": "Lake Motosuko immediately stood out as a place worth revisiting."
-        },
-        {
-          "type": "paragraph",
-          "text": "**This was the first moment when the project transformed from documentation into mythology.**"
         }
       ]
     },
@@ -304,7 +308,7 @@
         },
         {
           "type": "paragraph",
-          "text": "**Project shift:** the journey began connecting physical landscape, digital spirits, infrastructure and the feeling of navigating a game."
+          "text": "**Project shift:** the six yōkai became a fictional way to connect places and encounters around Mount Fuji."
         }
       ]
     },
