@@ -1168,12 +1168,12 @@ test("artifact windows use the responsive desktop surface without a width-mode t
   assert.ok(soundCss.includes("overflow-y: auto;"));
   assert.ok(soundCss.includes("background: transparent;"));
   assert.ok(soundCss.includes("pointer-events: none !important;"));
-  assert.match(soundCss, /#home-button\\s*\\{\\s*pointer-events: auto !important;/);
-  assert.match(machine, /function setSoundLabBackgroundIsolation\\(enabled\\)/);
-  assert.match(machine, /node\\.inert = true;[\\s\\S]*?node\\.style\\.pointerEvents = "none"/);
-  assert.match(machine, /home\\.style\\.pointerEvents = "auto"/);
-  assert.match(machine, /setSoundLabBackgroundIsolation\\(false\\);[\\s\\S]*?JIHANKI_SOUNDSCAPE\\.dispose/);
-  assert.match(machine, /setSoundLabBackgroundIsolation\\(true\\);[\\s\\S]*?suppressForPanel/);
+  assert.match(soundCss, /#home-button\s*\{\s*pointer-events: auto !important;/);
+  assert.match(machine, /function setSoundLabBackgroundIsolation\(enabled\)/);
+  assert.match(machine, /node\.inert = true;[\s\S]*?node\.style\.pointerEvents = "none"/);
+  assert.match(machine, /home\.style\.pointerEvents = "auto"/);
+  assert.match(machine, /setSoundLabBackgroundIsolation\(false\);[\s\S]*?JIHANKI_SOUNDSCAPE\.dispose/);
+  assert.match(machine, /setSoundLabBackgroundIsolation\(true\);[\s\S]*?suppressForPanel/);
   assert.ok(soundCss.includes("#artifact:has(.sound-installation) .artifact-window"));
   assert.ok(soundCss.includes("width: min(1240px, calc(100vw - 48px))"));
 });

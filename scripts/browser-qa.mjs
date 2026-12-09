@@ -2808,6 +2808,7 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 15000 },
   );
+  await installButtonCueAudit(page);
   await activate(page.locator("#photo"));
   const reentryRecord = page.locator('[data-archive-id="photo-02"]');
   await reentryRecord.waitFor({ state: "visible", timeout: 10000 });
