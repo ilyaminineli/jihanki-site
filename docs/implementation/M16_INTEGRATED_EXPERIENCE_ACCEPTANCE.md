@@ -33,7 +33,7 @@ The acceptance target is the implemented archive/machine relationship, not a pro
 | M16-A02 | Route diversity | Existing Chronicle, category/search, relationship and geographic/chronological routes can reach meaningful source understanding without forcing the game quest. |
 | M16-A03 | Standalone record encounter | A visitor can open and understand an individual archive record without solving Three Marks or completing Memory Weave. |
 | M16-A04 | Three Marks | A wrong alignment gives legible, reversible feedback; the correct existing alignment changes the mechanism deterministically; reload preserves accepted progress. |
-| M16-A05 | Memory Weave | The five existing sources and two evidence-qualified connections are understandable; visitors can follow more than one legitimate path; no new source or connection is required to make the slice work. |
+| M16-A05 | Memory Weave | The five canonical source shortcuts remain independently usable; the two relationship-led encounters show their exact endpoint sets, claim and limitation, preserve independently through explicit COMPARE and never auto-confirm from browsing. Uncoached comprehension remains a separate human gate. |
 | M16-A06 | Notebook and provenance | Visitor impressions remain visibly interpretive and game-local, retain only their actual source IDs and never alter canonical archive text. |
 | M16-A07 | Contextual return and recovery | Record → Atlas/Chronicle/game context → exact prior record/scene returns work; HOME, Escape, dialog close and reload have distinct, predictable effects. |
 | M16-A08 | Sensory and access paths | The slice remains usable when muted or silent, with reduced motion, keyboard and touch; no clue requires sound or hover. |
@@ -109,14 +109,21 @@ The browser script contains two distinct reload scenarios: the earlier Memory We
 
 ### A05 — Memory Weave evidence paths and Notebook provenance (automated source-backed check)
 
-The existing five-source table and two authored links are tested as an evidence-gated system, not a linear quest. The engine integration test now executes two valid source-reading orders:
+Memory Weave now presents the two existing source-qualified relationships as independent encounters rather than a five-record work queue. All five source shortcuts remain in the same CRT and can be opened in any order. The relationship rows expose each authored claim, canonical endpoint titles, and limitation:
 
-- **Visual-first:** portal `photo-251` → illuminated interior `photo-206` → confirm the two-view relationship; then read diary `daily-2026-07-25`, sound `sound-12` and work `tunnel` → confirm the field-to-work relationship.
-- **Field-work-first:** diary → sound → work → confirm the field-to-work relationship; then read illuminated interior → portal → confirm the two-view relationship.
+- **Two views of one passage** — documentary; endpoints `photo-251` and `photo-206`. Claim: the same named tunnel was photographed on two dates. Limitation: the sources do not establish a continuous passage, capture order or route through the tunnel.
+- **A visit becomes a work** — interpretive; endpoints `daily-2026-07-25`, `sound-12` and `tunnel`. Claim: a dated visit, its bicycle-bell recording and the audiovisual work form one field-memory thread. Limitation: the finished work is not proven to contain an audible bicycle-bell passage.
 
-In both routes, attempting to confirm a link before all its own endpoints have been read is rejected. Each path resolves the same five canonical IDs and two confirmed connection IDs. A new engine instance loaded from the resulting save must retain both confirmations and their exact endpoint provenance.
+Each row reports its own state: `AVAILABLE TO EXPLORE`, `READY TO PRESERVE` when every endpoint in that relationship has been opened, and `PRESERVED IN NOTEBOOK` after the visitor explicitly uses COMPARE. The two-photo relation does not require the diary, recording or work; the field-to-work relation does not require either tunnel photograph. Opening all five sources does not confirm either relation or create Notebook entries by itself.
 
-The existing desktop/mobile browser scenario opens all five source records, checks that both links become confirmed, verifies exactly two Notebook connection-discovery entries with the correct documentary/interpretive layers and source IDs, checks the cross-date and audio/video caveats, then exercises the Notebook through Context and verifies persistence after the separate Memory Weave reload. It also protects the responsive layout and axe checks.
+The engine integration test executes two valid source-reading orders:
+
+- **Visual-first:** portal `photo-251` → illuminated interior `photo-206` → explicitly preserve the two-view relationship; then read diary `daily-2026-07-25`, sound `sound-12` and work `tunnel` → explicitly preserve the field-to-work relationship.
+- **Field-work-first:** diary → sound → work → explicitly preserve the field-to-work relationship; then read illuminated interior → portal → explicitly preserve the two-view relationship.
+
+In both routes, premature preservation is rejected until that connection's own complete endpoint set has been viewed. The existing engine remains the authority for review, confirmation and Notebook creation; it retains the same five canonical viewed IDs, two confirmed connection IDs, truth layers, caveats, idempotency and exact endpoint provenance across save/reload. No save migration or new state owner was added.
+
+The desktop/mobile browser scenario verifies the two relationship cards, source titles resolved from the canonical catalogue, claims and limitations, independent readiness, explicit preservation, exactly two Notebook connection-discovery entries, their documentary/interpretive layers and source IDs, the caveats, responsive layout, axe checks, Notebook Context return and persistence after reload. The expanded browser assertions also prove that the second relation remains available while the first is ready or preserved.
 
 | A05 automated subcheck | Result |
 | --- | --- |
@@ -125,7 +132,7 @@ The existing desktop/mobile browser scenario opens all five source records, chec
 | Visual-first and field-work-first source orders reach the same two relationships | PASS — alternate-order engine integration regression |
 | Notebook retains exactly two connection entries with correct truth layers and source IDs | PASS — desktop/mobile browser QA |
 | Notebook entries survive HOME/reload/re-entry and remain accessible | PASS — desktop/mobile browser QA |
-| Visitor comprehension and ability to find more than one path without coaching | OPEN — uncoached participant review required |
+| Visitor comprehension, source choice and ability to explain each relationship's claim/limitation without coaching | OPEN — uncoached participant review required |
 
 ### A06 — visitor Field Impressions and Notebook provenance (automated UI acceptance)
 

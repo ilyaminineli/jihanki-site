@@ -65,6 +65,10 @@ During an active game scene, the eight upper rectangular cabinet slots become th
 | Return Channel    | CARBON SLIP · RELAY PLATE · RETURN PIPE · COOL RELAY · PIPE CYCLE · THREE MARKS · ↩               |
 | Memory Weave      | PORTAL PHOTO · INNER PHOTO · FIELD DIARY · BELL AUDIO · TUNNEL WORK · LINK VIEWS · FIELD LINK · ↩ |
 
+Within Memory Weave, the first five bays are independent shortcuts to the five canonical sources and may be used in any order; they are not a five-step progression. B6 / LINK VIEWS and B7 / FIELD LINK remain explicit preservation actions for the two authored relationships. Their full accessible names now describe the preserve action while the established compact bay labels remain unchanged.
+
+The CRT presents two independent relationship rows. Each row shows its authored claim, canonical endpoint titles, limitation and its own state: AVAILABLE TO EXPLORE, READY TO PRESERVE or PRESERVED IN NOTEBOOK. Readiness uses only that row's endpoint IDs. Opening all five sources never auto-confirms either relationship; the visitor must still choose COMPARE. The existing game save v1 and source-linked Notebook entries remain the only owners of review, confirmation and preserved-note state.
+
 Physical bay labels are short, uppercase and limited to twelve characters. Full authored hotspot descriptions remain unchanged in the game data and are preserved in accessible descriptions.
 
 The CRT no longer contains a duplicate horizontal rail or a separate NEXT action card. It is reserved for the current scene title, orientation, machine state, relationship evidence and the selected canonical archive record. A2 and the former A3 action band are combined into one flexible, vertically scrollable reading surface beneath the fixed system header. Since scene-specific actions now occupy the physical B1–B8 bays, A3 no longer needs its own row; the reader expands into that space. Its scene heading, orientation, explanatory copy, mechanism state and relationship rows use a larger reading scale and remain available through scrolling.

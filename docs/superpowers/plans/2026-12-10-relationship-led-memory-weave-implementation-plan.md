@@ -43,12 +43,12 @@
 - Consumes: current `world.archiveConnections`, `engine.viewArchiveRecord()`, `engine.connectArchiveRecords()`, the existing `.crt-game-thread-row` CRT structure and canonical archive records.
 - Produces: regression coverage for explicit preservation and the relationship-led CRT content contract; no production interface changes.
 
-- [ ] **Step 1: Add the engine invariant test** `reviewing_all_five_memory_weave_sources_does_not_preserve_either_relationship`. Open all five canonical IDs in a fresh engine, then assert `confirmedArchiveConnectionIds` is empty and no `connection-discovery` Notebook entry exists.
-- [ ] **Step 2: Add browser assertions before the first preserve action.** The Memory Weave CRT must show two titled relationship propositions, their claim text, canonical endpoint titles, and their limitation text. It must not display the former five-record instruction or a global source counter.
-- [ ] **Step 3: Assert independent connection status.** Before opening endpoints, each row is independently labelled `AVAILABLE TO EXPLORE`; after its own endpoint set is opened, it is `READY TO PRESERVE`; after the explicit action, it is `PRESERVED IN NOTEBOOK`. Opening one relationship's endpoints must not ready or preserve the other.
-- [ ] **Step 4: Assert the two authored caveats verbatim enough to prevent claim inflation:** the photos do not prove a continuous passage, capture order or route; the field-to-work relation does not prove the bicycle bell is audible in the finished work.
-- [ ] **Step 5: Run the focused regression and full QA workflows.** The new CRT assertions are expected to fail against the current renderer because it has only title/status rows and no claim, source or limitation text. The engine invariant should pass against the current engine; it protects the no-auto-confirm boundary.
-- [ ] **Step 6: Commit the test-first changes** as `test: specify relationship-led Memory Weave presentation`.
+- [x] **Step 1: Add the engine invariant test** `reviewing_all_five_memory_weave_sources_does_not_preserve_either_relationship`. Open all five canonical IDs in a fresh engine, then assert `confirmedArchiveConnectionIds` is empty and no `connection-discovery` Notebook entry exists.
+- [x] **Step 2: Add browser assertions before the first preserve action.** The Memory Weave CRT must show two titled relationship propositions, their claim text, canonical endpoint titles, and their limitation text. It must not display the former five-record instruction or a global source counter.
+- [x] **Step 3: Assert independent connection status.** Before opening endpoints, each row is independently labelled `AVAILABLE TO EXPLORE`; after its own endpoint set is opened, it is `READY TO PRESERVE`; after the explicit action, it is `PRESERVED IN NOTEBOOK`. Opening one relationship's endpoints must not ready or preserve the other.
+- [x] **Step 4: Assert the two authored caveats verbatim enough to prevent claim inflation:** the photos do not prove a continuous passage, capture order or route; the field-to-work relation does not prove the bicycle bell is audible in the finished work.
+- [x] **Step 5: Run the focused regression and full QA workflows.** The new CRT assertions are expected to fail against the current renderer because it has only title/status rows and no claim, source or limitation text. The engine invariant should pass against the current engine; it protects the no-auto-confirm boundary.
+- [x] **Step 6: Commit the test-first changes** as `test: specify relationship-led Memory Weave presentation`.
 
 **Verification:** GitHub Actions QA baseline and Validate JIHANKI archive workflows must run against the test commit. Record the intended CRT assertion failure; do not proceed if failures come from unrelated syntax or fixture errors.
 
@@ -63,13 +63,13 @@
 - Consumes: the existing `archiveConnections` fields `id`, `title`, `endpointRecordIds`, `response`, `discoveryText` and `truthLayer`; `recordById(id)` for canonical endpoint titles; current snapshot arrays for viewed and confirmed IDs.
 - Produces: richer read-only Memory Weave rows. Engine state and connection/save APIs remain unchanged.
 
-- [ ] **Step 1: Add authored `claimText` and `limitationText` to each of the two existing `world.archiveConnections` records.** Keep `endpointRecordIds`, `discoveryText`, `response`, `truthLayer` and IDs unchanged.
-- [ ] **Step 2: Rewrite the Memory Weave scene description and orientation.** Explain that either relationship may be followed first, each has its own source evidence, and the archive remains unchanged. Remove the instruction to open all five records. Retain the same entry, exit and return path.
-- [ ] **Step 3: Replace the host's generic status-only rows.** Render each relation as title, authored claim, canonical endpoint titles, authored limitation and an independent status. Resolve endpoint titles through `recordById`; use the stable ID only as a fallback. Apply `escapeHTML` to every rendered value.
-- [ ] **Step 4: Use connection-specific status language:** `AVAILABLE TO EXPLORE`, `READY TO PRESERVE`, and `PRESERVED IN NOTEBOOK`. Remove `SOURCE RECORDS TO REVIEW` and the global instruction to open source records before connecting. Do not show missing-endpoint names as a global to-do list.
-- [ ] **Step 5: Replace each hotspot's enumerated `incompleteText` with a short relationship-specific explanation.** Keep the engine's exact per-connection endpoint gate and existing response/Notebook content.
-- [ ] **Step 6: Run the focused engine test and full Node regression suite through CI.** Expected: new renderer assertions pass; existing endpoint-gate, valid-order, save/reload, Notebook provenance and idempotency tests remain green.
-- [ ] **Step 7: Commit** as `feat: make Memory Weave relationship-led`.
+- [x] **Step 1: Add authored `claimText` and `limitationText` to each of the two existing `world.archiveConnections` records.** Keep `endpointRecordIds`, `discoveryText`, `response`, `truthLayer` and IDs unchanged.
+- [x] **Step 2: Rewrite the Memory Weave scene description and orientation.** Explain that either relationship may be followed first, each has its own source evidence, and the archive remains unchanged. Remove the instruction to open all five records. Retain the same entry, exit and return path.
+- [x] **Step 3: Replace the host's generic status-only rows.** Render each relation as title, authored claim, canonical endpoint titles, authored limitation and an independent status. Resolve endpoint titles through `recordById`; use the stable ID only as a fallback. Apply `escapeHTML` to every rendered value.
+- [x] **Step 4: Use connection-specific status language:** `AVAILABLE TO EXPLORE`, `READY TO PRESERVE`, and `PRESERVED IN NOTEBOOK`. Remove `SOURCE RECORDS TO REVIEW` and the global instruction to open source records before connecting. Do not show missing-endpoint names as a global to-do list.
+- [x] **Step 5: Replace each hotspot's enumerated `incompleteText` with a short relationship-specific explanation.** Keep the engine's exact per-connection endpoint gate and existing response/Notebook content.
+- [x] **Step 6: Run the focused engine test and full Node regression suite through CI.** Expected: new renderer assertions pass; existing endpoint-gate, valid-order, save/reload, Notebook provenance and idempotency tests remain green.
+- [x] **Step 7: Commit** as `feat: make Memory Weave relationship-led`.
 
 ### Task 3: Reconcile milestone and runtime documentation
 
@@ -82,14 +82,26 @@
 - Consumes: the implemented scene copy, CRT row/status behavior and exact-head workflow results from Task 2.
 - Produces: documentation that distinguishes automated mechanics acceptance from still-open uncoached visitor/device acceptance.
 
-- [ ] **Step 1: Update the runtime map.** Describe the five source buttons as independent archive entry shortcuts and the two CRT relationship rows as independent evidence/preservation encounters. Keep the existing control and state-owner table intact.
-- [ ] **Step 2: Update M16-A05.** Record the two relationship-led propositions, exact source sets, claims/limitations, explicit preservation and no-auto-confirm behavior. Preserve the current open human-comprehension status.
-- [ ] **Step 3: Update the milestone tracker only where required.** Record this as a mechanics implementation checkpoint, not M16 acceptance or completion.
-- [ ] **Step 4: Run final verification on the resulting exact branch head:** `node --test tests/*.test.mjs`, `node scripts/validate-game.mjs`, `node scripts/validate-archive.mjs`, `node scripts/validate-interface.mjs`, `node scripts/build-service-worker-shell.mjs --check`, and the existing desktop/mobile `scripts/browser-qa.mjs` workflow.
-- [ ] **Step 5: Commit** as `docs: record relationship-led Memory Weave acceptance`.
-- [ ] **Step 6: Inspect the final commit range and both workflows at the exact final SHA.** Report any remaining human/device gates separately; do not mark M16 accepted.
+- [x] **Step 1: Update the runtime map.** Describe the five source buttons as independent archive entry shortcuts and the two CRT relationship rows as independent evidence/preservation encounters. Keep the existing control and state-owner table intact.
+- [x] **Step 2: Update M16-A05.** Record the two relationship-led propositions, exact source sets, claims/limitations, explicit preservation and no-auto-confirm behavior. Preserve the current open human-comprehension status.
+- [x] **Step 3: Update the milestone tracker only where required.** Record this as a mechanics implementation checkpoint, not M16 acceptance or completion.
+- [x] **Step 4: Run final verification on the resulting exact branch head:** `node --test tests/*.test.mjs`, `node scripts/validate-game.mjs`, `node scripts/validate-archive.mjs`, `node scripts/validate-interface.mjs`, `node scripts/build-service-worker-shell.mjs --check`, and the existing desktop/mobile `scripts/browser-qa.mjs` workflow.
+- [x] **Step 5: Commit** as `docs: record relationship-led Memory Weave acceptance`.
+- [x] **Step 6: Inspect the final commit range and both workflows at the exact final SHA.** Report any remaining human/device gates separately; do not mark M16 accepted.
 
 ---
+
+
+
+## Execution record — 10 December 2026
+
+- **Task 1 complete:** added the no-auto-confirm engine regression and desktop/mobile CRT acceptance coverage. The old renderer produced the expected browser RED on both viewports; the existing engine invariant passed without changing engine code.
+- **Task 2 complete:** added relationship claim/limitation copy, canonical endpoint-title rendering, independent per-relationship state labels, relationship-specific unavailable feedback and readable CRT layout. Preserved the five stable source IDs, two connection IDs and endpoint arrays, compact B1–B8 labels, documentary/interpretive truth layers, explicit COMPARE action, save v1 and Notebook provenance.
+- **Compatibility corrections:** retained the established `LINK VIEWS` / `FIELD LINK` short slot labels and the 25 July / 3 August date distinction; retained the existing “two dated captures” relationship wording. Updated the offline-shell version fingerprint without changing its 87 dependency URLs.
+- **Task 3 complete:** runtime map, M16-A05 acceptance text and milestone checkpoint now describe the implemented encounter and distinguish automated acceptance from still-open human/device gates.
+- **Automated evidence:** code-and-browser-test HEAD `7b1ad26509f2a2d9770bb829c3107b92d2a972dd` passed Validate JIHANKI archive [#48416807456](https://github.com/ilyaminineli/jihanki-site/actions/runs/48416807456), including archive/reference integrity, all 287 Node tests, production game/experience validation, document-index, offline-shell, interface and media-manifest checks, and desktop/mobile Chromium. The final documentation commit is checked by its own exact-HEAD workflows.
+- **Acceptance boundary:** automated verification does not close M16-A09 or external M15/M16 gates. Uncoached visitor comprehension, physical handset/cabinet behavior, real screen-reader use, full muted playthrough and audible-output audition remain OPEN.
+- **Final review:** self-review (no subagent tool available); an independent reviewer did not run. No merge, deployment or branch change is part of this work.
 
 ## Completion Contract
 
