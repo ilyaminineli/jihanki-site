@@ -65,7 +65,6 @@
 .sound-section-label,
 .sound-panel-heading,
 .sound-place-entry small,
-.sound-record-index,
 .sound-record-entry small,
 .sound-record-kind,
 .sound-detail-id,
@@ -346,7 +345,7 @@
 }
 .sound-record-entry {
   display: grid;
-  grid-template-columns: minmax(86px, auto) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--sound-space-2);
   width: 100%;
@@ -365,10 +364,6 @@
 .sound-record-entry.is-selected {
   background: var(--jhk-panel-raised);
   color: var(--jhk-text-strong);
-}
-.sound-record-index {
-  color: var(--jhk-text-soft);
-  overflow-wrap: anywhere;
 }
 .sound-record-entry-copy {
   display: grid;
