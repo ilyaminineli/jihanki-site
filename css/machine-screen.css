@@ -417,13 +417,16 @@
 #screen-content .home-boot .home-actions > .home-audio {
   display: grid;
   place-items: center;
-  width: 26px;
-  min-width: 26px;
-  max-width: 26px;
-  min-height: 26px;
-  height: 26px;
+  box-sizing: border-box;
+  width: 26px !important;
+  min-width: 26px !important;
+  max-width: 26px !important;
+  min-height: 26px !important;
+  max-height: 26px !important;
+  height: 26px !important;
   aspect-ratio: 1;
   justify-self: end;
+  align-self: center;
   margin: 0;
   padding: 0;
   font-size: 0;

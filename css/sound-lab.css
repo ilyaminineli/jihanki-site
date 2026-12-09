@@ -1128,7 +1128,7 @@ body:has(#artifact.open .sound-installation) #home-button {
   }
   #artifact:has(.sound-installation) .artifact-window {
     width: min(720px, calc(100vw - 16px));
-    height: calc(73dvh - 16px);
+    height: calc(70.5dvh - 16px);
     max-height: calc(100dvh - 16px);
     padding: 14px;
   }

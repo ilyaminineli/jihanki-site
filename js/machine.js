@@ -60,6 +60,45 @@
   let atlasState = { view: "territory" };
   let activeGameDialogId = null;
   let gameModeOverlayAudioState = null;
+  let soundLabIsolationSnapshot = null;
+
+  function setSoundLabBackgroundIsolation(enabled) {
+    if (enabled) {
+      if (soundLabIsolationSnapshot) return;
+      const roots = [
+        document.getElementById("screen"),
+        document.getElementById("products"),
+        document.getElementById("coin-button"),
+        document.getElementById("memory-button"),
+        document.getElementById("game-action-buttons"),
+      ].filter(Boolean);
+      const nodes = [...new Set(
+        roots.flatMap((root) => [root, ...root.querySelectorAll("*")]),
+      )];
+      soundLabIsolationSnapshot = nodes.map((node) => ({
+        node,
+        inert: node.inert,
+        pointerEvents: node.style.pointerEvents,
+      }));
+      nodes.forEach((node) => {
+        node.inert = true;
+        node.style.pointerEvents = "none";
+      });
+      const home = document.getElementById("home-button");
+      if (home) {
+        home.inert = false;
+        home.style.pointerEvents = "auto";
+      }
+      return;
+    }
+    if (!soundLabIsolationSnapshot) return;
+    soundLabIsolationSnapshot.forEach(({ node, inert, pointerEvents }) => {
+      if (!node?.isConnected) return;
+      node.inert = inert;
+      node.style.pointerEvents = pointerEvents;
+    });
+    soundLabIsolationSnapshot = null;
+  }
 
   function announce(message) {
     if (announcer) announcer.textContent = String(message || "");
@@ -795,6 +834,7 @@
   }
   function openSoundscape() {
     openSystemPanel("ACOUSTIC FIELD", window.JIHANKI_SOUNDSCAPE.render(), "reading");
+    setSoundLabBackgroundIsolation(true);
     // The Sound Lab is silent until a source is played; playback sessions,
     // not the panel shell, decide when the machine BGM should duck.
     window.JIHANKI_AUDIO.suppressForPanel("artifact-panel", false);
@@ -901,6 +941,7 @@
     artifact.removeAttribute("aria-labelledby");
     artifact.setAttribute("aria-label", "JIHANKI machine window");
     if (artifactContent.querySelector(".sound-installation")) {
+      setSoundLabBackgroundIsolation(false);
       window.JIHANKI_SOUNDSCAPE.dispose(artifactContent);
     }
     artifactContent.querySelectorAll("audio,video").forEach((media) => {

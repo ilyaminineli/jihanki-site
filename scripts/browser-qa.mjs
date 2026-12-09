@@ -101,6 +101,31 @@ async function inspectOverflow(page, label) {
   return metrics;
 }
 
+async function installButtonCueAudit(page) {
+  await page.evaluate(() => {
+    window.__jihankiButtonCueCount = 0;
+    window.__jihankiButtonSfxCallCount = 0;
+    const originalPlay = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function (...args) {
+      const source = String(this.currentSrc || this.src || "");
+      if (source.includes("button-sound.opus"))
+        window.__jihankiButtonCueCount += 1;
+      return originalPlay.apply(this, args);
+    };
+    const originalSfx = window.JIHANKI_AUDIO?.sfx;
+    if (typeof originalSfx === "function") {
+      Object.defineProperty(window.JIHANKI_AUDIO, "sfx", {
+        configurable: true,
+        writable: true,
+        value: function (name, ...args) {
+          if (name === "button") window.__jihankiButtonSfxCallCount += 1;
+          return originalSfx.call(this, name, ...args);
+        },
+      });
+    }
+  });
+}
+
 async function validateLocalAnchors(page, label) {
   const hrefs = await page
     .locator("a[href]")
@@ -200,6 +225,7 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 15000 },
   );
+  await installButtonCueAudit(page);
   await page.waitForTimeout(300);
 
   const homepage = await page.evaluate(() => {
@@ -2694,25 +2720,8 @@ async function runViewport(browser, spec) {
       spec.name +
         ": Pocket did not preserve the source Carbon Slip and fictional rubbing.",
     );
-  // One page-wide observer audits the shared press cue across independent modules.
-  await page.evaluate(() => {
-    window.__jihankiButtonCueCount = 0;
-    window.__jihankiButtonSfxCallCount = 0;
-    const originalPlay = HTMLMediaElement.prototype.play;
-    HTMLMediaElement.prototype.play = function (...args) {
-      const source = String(this.currentSrc || this.src || "");
-      if (source.includes("button-sound.opus"))
-        window.__jihankiButtonCueCount += 1;
-      return originalPlay.apply(this, args);
-    };
-    const originalSfx = window.JIHANKI_AUDIO?.sfx;
-    if (typeof originalSfx === "function") {
-      window.JIHANKI_AUDIO.sfx = function (name, ...args) {
-        if (name === "button") window.__jihankiButtonSfxCallCount += 1;
-        return originalSfx.call(this, name, ...args);
-      };
-    }
-  });
+  // Instrument the current page realm; page.reload() below replaces it.
+  await installButtonCueAudit(page);
   const gameCueCountBefore = await page.evaluate(
     () => window.__jihankiButtonCueCount || 0,
   );
