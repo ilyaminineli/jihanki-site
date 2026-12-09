@@ -220,7 +220,10 @@ test("soundscape handoff references existing shared audio APIs and archive sourc
 });
 
 test("Sound Lab view tabs use exactly one shared cabinet press cue through their delegated handler", async () => {
-  const source = await readProjectFile("js/soundscape.js");
+  const source = await readFile(
+    new URL("../js/soundscape.js", import.meta.url),
+    "utf8",
+  );
   assert.match(source, /data-jihanki-sfx="custom" data-sound-view="field"/);
   assert.match(source, /data-jihanki-sfx="custom" data-sound-view="instrument"/);
   assert.match(source, /data-jihanki-sfx="custom" data-sound-view="trace"/);
