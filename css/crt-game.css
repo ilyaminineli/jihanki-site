@@ -1304,27 +1304,27 @@
   background: var(--jhk-color-gray-0-a-3000);
 }
 #screen-content .crt-game-thread-summary,
-#screen-content .crt-game-thread-row {
+#screen-content .crt-game-thread-row-heading {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
 }
 #screen-content .crt-game-thread-summary strong,
-#screen-content .crt-game-thread-row strong {
+#screen-content .crt-game-thread-row-heading strong {
   color: var(--jhk-color-gray-235-a-9000);
   font: 700 8px/1.35 var(--jhk-font-mono);
 }
 #screen-content .crt-game-thread-summary span,
-#screen-content .crt-game-thread-row span {
+#screen-content .crt-game-thread-row-heading span {
   color: var(--jhk-color-gray-255-a-6200);
   font: 7px/1.35 var(--jhk-font-mono);
   text-align: right;
 }
-#screen-content .crt-game-thread-row.is-connected span {
+#screen-content .crt-game-thread-row.is-connected .crt-game-thread-status {
   color: var(--jhk-color-gray-255-a-8200);
 }
-#screen-content .crt-game-thread-state ul {
+#screen-content .crt-game-thread-state > ul {
   display: grid;
   gap: 4px;
   margin: 0;
@@ -1332,13 +1332,35 @@
   list-style: none;
 }
 #screen-content .crt-game-thread-row {
-  padding: 4px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  padding: 7px 0;
   border-top: 1px solid var(--jhk-color-gray-255-a-1200);
 }
-#screen-content .crt-game-thread-state p {
+#screen-content .crt-game-thread-row p {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
   margin: 0;
   color: var(--jhk-color-gray-255-a-6800);
   font: 7px/1.4 var(--jhk-font-reading);
+}
+#screen-content .crt-game-thread-row p strong {
+  color: var(--jhk-color-gray-255-a-8200);
+  font: 700 7px/1.4 var(--jhk-font-mono);
+  text-align: left;
+}
+#screen-content .crt-game-thread-row p span {
+  min-width: 0;
+  color: var(--jhk-color-gray-255-a-8200);
+  font: inherit;
+  text-align: left;
+}
+#screen-content .crt-game-thread-sources p span,
+#screen-content .crt-game-thread-sources span {
+  line-height: inherit;
 }
 
 /* Cabinet game content uses semantic, fluid regions inside the original CRT. */
@@ -3088,22 +3110,26 @@
   padding: 12px 13px;
 }
 #screen-content .crt-game-scene .crt-game-thread-summary strong,
-#screen-content .crt-game-scene .crt-game-thread-row strong {
+#screen-content .crt-game-scene .crt-game-thread-row-heading strong {
   font: 700 11px/1.45 var(--jhk-font-mono);
 }
 #screen-content .crt-game-scene .crt-game-thread-summary span,
-#screen-content .crt-game-scene .crt-game-thread-row span {
+#screen-content .crt-game-scene .crt-game-thread-row-heading span {
   font: 10px/1.45 var(--jhk-font-mono);
 }
-#screen-content .crt-game-scene .crt-game-thread-state ul {
+#screen-content .crt-game-scene .crt-game-thread-state > ul {
   gap: 6px;
 }
 #screen-content .crt-game-scene .crt-game-thread-row {
-  gap: 12px;
-  padding: 7px 0;
+  gap: 6px;
+  padding: 9px 0;
 }
-#screen-content .crt-game-scene .crt-game-thread-state p {
+#screen-content .crt-game-scene .crt-game-thread-row p {
+  grid-template-columns: 68px minmax(0, 1fr);
   font: 11px/1.55 var(--jhk-font-reading);
+}
+#screen-content .crt-game-scene .crt-game-thread-row p strong {
+  font: 700 9px/1.55 var(--jhk-font-mono);
 }
 
 /* A4 / fixed machine notice lane remains a continuous horizontal ticker. */
@@ -3215,11 +3241,11 @@
   #screen-content .crt-game-scene .crt-game-preview-full-description {
     font-size: 11.5px;
   }
-  #screen-content .crt-game-scene .crt-game-thread-row {
+  #screen-content .crt-game-scene .crt-game-thread-row-heading {
     flex-direction: column;
     gap: 2px;
   }
-  #screen-content .crt-game-scene .crt-game-thread-row span {
+  #screen-content .crt-game-scene .crt-game-thread-row-heading span {
     text-align: left;
   }
 }

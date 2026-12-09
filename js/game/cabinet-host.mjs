@@ -543,30 +543,59 @@ function renderArchiveConnectionState(data) {
   const connections = world?.archiveConnections || [];
   const rows = connections
     .map((connection) => {
-      const missing = (connection.endpointRecordIds || []).filter(
-        (id) => !viewed.has(id),
-      );
+      const endpoints = (connection.endpointRecordIds || []).map((id) => {
+        const record = recordById(id);
+        return {
+          id,
+          title: String(record?.title || id),
+        };
+      });
+      const ready =
+        endpoints.length > 0 &&
+        endpoints.every((endpoint) => viewed.has(endpoint.id));
       const done = connected.has(connection.id);
       const status = done
-        ? "CONNECTED / NOTE PRESERVED"
-        : missing.length
-          ? "SOURCE RECORDS TO REVIEW"
-          : "READY TO CONNECT";
+        ? "PRESERVED IN NOTEBOOK"
+        : ready
+          ? "READY TO PRESERVE"
+          : "AVAILABLE TO EXPLORE";
+      const sourceMarkup = endpoints
+        .map(
+          (endpoint) =>
+            '<span class="crt-game-thread-source" data-archive-source-id="' +
+            escapeHTML(endpoint.id) +
+            '">' +
+            escapeHTML(endpoint.title) +
+            "</span>",
+        )
+        .join('<span class="crt-game-thread-source-separator" aria-hidden="true"> · </span>');
       return (
         '<li class="crt-game-thread-row' +
         (done ? " is-connected" : "") +
-        '"><strong>' +
+        '" data-connection-id="' +
+        escapeHTML(connection.id) +
+        '">' +
+        '<div class="crt-game-thread-row-heading"><strong>' +
         escapeHTML(connection.title || connection.id) +
-        "</strong><span>" +
+        '</strong><span class="crt-game-thread-status">' +
         escapeHTML(status) +
-        "</span></li>"
+        "</span></div>" +
+        '<p class="crt-game-thread-claim"><strong>CLAIM</strong><span>' +
+        escapeHTML(connection.claimText || connection.title || connection.id) +
+        "</span></p>" +
+        '<p class="crt-game-thread-sources"><strong>SOURCES</strong><span>' +
+        sourceMarkup +
+        "</span></p>" +
+        '<p class="crt-game-thread-limitation"><strong>LIMIT</strong><span>' +
+        escapeHTML(connection.limitationText || "") +
+        "</span></p></li>"
       );
     })
     .join("");
   return (
-    '<section class="crt-game-thread-state" aria-label="Archive connection status"><div class="crt-game-thread-summary"><strong>UNO-MISAKI / EVIDENCE TABLE</strong></div><ul>' +
+    '<section class="crt-game-thread-state" aria-label="Archive relationships"><div class="crt-game-thread-summary"><strong>UNO-MISAKI / RELATIONSHIPS</strong></div><ul>' +
     rows +
-    "</ul><p>Open the source records before connecting them. The archive remains unchanged.</p></section>"
+    "</ul><p>Choose either relationship first. Open its source records, then use COMPARE to preserve an evidence-linked Notebook note. The archive itself remains unchanged.</p></section>"
   );
 }
 
