@@ -1768,6 +1768,54 @@ async function runViewport(browser, spec) {
             ": contextual Atlas return did not restore the exact source record.",
         );
       }
+      const placeAction = page.locator(
+        '#artifact [data-experience-action][data-experience-profile="memory-weave-photo-251"][data-experience-affordance="open-place-in-atlas"]',
+      );
+      await placeAction.waitFor({ state: "visible", timeout: 10000 });
+      if (await placeAction.isDisabled()) {
+        const unavailableReason = await placeAction.getAttribute(
+          "data-experience-unavailable-reason",
+        );
+        fail(
+          spec.name +
+            ": photo-251 reviewed-place action is unavailable: " +
+            String(unavailableReason || "unknown reason"),
+        );
+      }
+      await activate(placeAction);
+      await page.locator("#artifact .atlas-place-detail h3").waitFor({
+        state: "visible",
+        timeout: 10000,
+      });
+      const selectedPlace = await page
+        .locator("#artifact .atlas-place-detail h3")
+        .innerText();
+      if (selectedPlace.trim() !== "Uno-Misaki Tunnel")
+        fail(
+          spec.name +
+            ": the reviewed-place affordance opened the wrong Atlas place: " +
+            selectedPlace,
+        );
+      const placeSourceReturn = page.locator(
+        "#artifact [data-return-experience-record]",
+      );
+      await placeSourceReturn.waitFor({ state: "visible", timeout: 10000 });
+      await activate(placeSourceReturn);
+      await page.locator("#artifact.open .artifact-title").waitFor({
+        state: "visible",
+        timeout: 10000,
+      });
+      const placeReturnedTitle = await page
+        .locator("#artifact .artifact-title")
+        .innerText();
+      if (placeReturnedTitle !== expectedTitle)
+        fail(
+          spec.name +
+            ": place-specific Atlas did not return to the exact source record.",
+        );
+      memoryWeaveActionCoverage.push(
+        "photo-251 / canonical Uno-Misaki Tunnel / Atlas place detail / exact source return",
+      );
       memoryWeaveActionCoverage.push(
         "photo-251 / contextual affordance / Atlas / exact source return",
       );

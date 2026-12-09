@@ -54,6 +54,12 @@ function fixture({
       locations(record) {
         return record?.metadata?.locations || [];
       },
+      places() {
+        return [
+          { name: "Uno-Misaki Tunnel" },
+          { name: "Yamanashi" },
+        ];
+      },
     },
     JIHANKI_TEMPORAL: {
       parseDate(value) {
@@ -193,7 +199,11 @@ test("verified place and catalogue-date affordances use only the finite Atlas vi
   assert.deepEqual(JSON.parse(JSON.stringify(calls.slice(-2))), [
     [
       "territory",
-      { recordId: "photo-251", focusRecordId: "photo-251" },
+      {
+        recordId: "photo-251",
+        focusRecordId: "photo-251",
+        place: "Uno-Misaki Tunnel",
+      },
       "photo-251",
     ],
     [
@@ -216,11 +226,11 @@ test("verified place and catalogue-date affordances use only the finite Atlas vi
   );
 });
 
-test("place and date preconditions keep incomplete source records out of location and chronology actions", () => {
-  const { api, records } = fixture();
+test("place and date preconditions reject missing and unindexed source memberships", () => {
+  const { api, records, window } = fixture();
   records[0].metadata.locations = [];
   records[0].date = "unknown";
-  const resolved = api.resolveAffordances("photo-251");
+  let resolved = api.resolveAffordances("photo-251");
   assert.equal(
     resolved.find((entry) => entry.id === "open-place-in-atlas").reason,
     "no-reviewed-place-membership",
@@ -228,6 +238,14 @@ test("place and date preconditions keep incomplete source records out of locatio
   assert.equal(
     resolved.find((entry) => entry.id === "open-date-in-chronicle").reason,
     "no-parseable-catalogue-date",
+  );
+
+  records[0].metadata.locations = ["Unreviewed / Not Indexed"];
+  window.JIHANKI_GEOGRAPHY.places = () => [];
+  resolved = api.resolveAffordances("photo-251");
+  assert.equal(
+    resolved.find((entry) => entry.id === "open-place-in-atlas").reason,
+    "no-reviewed-place-membership",
   );
 });
 

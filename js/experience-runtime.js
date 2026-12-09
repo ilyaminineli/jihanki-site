@@ -30,14 +30,33 @@
         if (typeof machine?.openAtlasFromRecord !== "function") {
           return { accepted: false, reason: "machine-handler-unavailable" };
         }
-        return machine.openAtlasFromRecord(
-          view,
-          { recordId: record.id, focusRecordId: record.id },
-          record.id,
-        );
+        const state = { recordId: record.id, focusRecordId: record.id };
+        if (view === "territory") {
+          const place = reviewedPlaceForRecord(record);
+          if (!place) {
+            return { accepted: false, reason: "no-reviewed-place-membership" };
+          }
+          state.place = place;
+        }
+        return machine.openAtlasFromRecord(view, state, record.id);
       },
     }),
   });
+
+  function reviewedPlaceForRecord(record) {
+    const geography = root.JIHANKI_GEOGRAPHY;
+    const locations = geography?.locations?.(record) || [];
+    const indexedNames = new Set(
+      (geography?.places?.() || [])
+        .map((place) => String(place?.name || "").trim())
+        .filter(Boolean),
+    );
+    return (
+      locations
+        .map((place) => String(place || "").trim())
+        .find((place) => place && indexedNames.has(place)) || null
+    );
+  }
 
   const PRECONDITIONS = Object.freeze({
     "record-has-relationships"({ record }) {
@@ -50,8 +69,7 @@
           };
     },
     "record-has-place"({ record }) {
-      const places = root.JIHANKI_GEOGRAPHY?.locations?.(record) || [];
-      return places.length
+      return reviewedPlaceForRecord(record)
         ? { available: true }
         : { available: false, reason: "no-reviewed-place-membership" };
     },

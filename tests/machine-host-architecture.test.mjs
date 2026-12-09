@@ -608,6 +608,22 @@ test("HOME releases game-host presentation state before the machine renders HOME
   );
 });
 
+test("the contextual Atlas adapter revalidates requested place membership and index presence", async () => {
+  const machine = await readProjectFile("js/machine.js");
+  const start = machine.indexOf("function canOpenAtlasFromRecord(view, recordId, requestedState = {})");
+  const end = machine.indexOf("function openAtlasFromRecord(view, state, recordId)", start);
+  assert.ok(start >= 0 && end > start);
+  const admission = machine.slice(start, end);
+  assert.match(admission, /requestedState\?\.place/);
+  assert.match(admission, /place-requires-territory-view/);
+  assert.match(admission, /place-not-linked-to-source-record/);
+  assert.match(admission, /place-not-in-geography-index/);
+  assert.match(admission, /JIHANKI_GEOGRAPHY\?\.locations\?\.\(record\)/);
+  assert.match(admission, /JIHANKI_GEOGRAPHY\?\.places\?\.\(\)/);
+  assert.match(machine, /canOpenAtlasFromRecord\(view, id, requestedState\)/);
+  assert.match(machine, /\.\.\.requestedState/);
+});
+
 test("Atlas Chronicle owns timeline navigation and preserves direct record opening", async () => {
   const machine = await readProjectFile("js/machine.js");
   const atlas = await readProjectFile("js/atlas.js");

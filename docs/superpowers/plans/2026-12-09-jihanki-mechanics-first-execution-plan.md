@@ -127,3 +127,12 @@ This plan changes the priority of implementation, not the truth status of M11–
 **Save compatibility:** no save schema or namespace change. Existing version-1 flags remain the persisted mechanism inputs; older saves without either flag resolve to the declared initial state. The current Atlas/affordance layer remains independent of mechanism state. New archive facts, canonical record mutations or new content clusters are not part of this work.
 
 **Acceptance in this checkpoint:** source validation and automated transition/save tests are added. Browser HOME diagnostics now record the machine state instead of timing out without context. Real unfamiliar-player, physical-device, screen-reader and audible-output acceptance remain separate and open.
+
+
+## M14-B checkpoint — place-specific machine adapter (9 December 2026)
+
+The `OPEN PLACE IN ATLAS` affordance resolves the first location in a canonical record's authored location order that is also present in the geography index. For the reviewed Uno-Misaki tunnel photographs, this opens the named `Uno-Misaki Tunnel` detail inside the existing Atlas Territory view, not an unfiltered map.
+
+The runtime uses `JIHANKI_GEOGRAPHY.locations(record)` and `places()`; the machine boundary independently verifies that the requested place is both linked to the currently open canonical source record and present in the geography index. Unknown, unrelated or unsupported place requests fail closed. The Atlas return control restores the exact originating record. No canonical record or relationship is mutated.
+
+Acceptance added: runtime tests for first-place selection and unindexed-place rejection; machine-boundary contract tests; desktop/mobile browser coverage for opening the tunnel detail and returning to the same source record. M14 remains in progress pending exact-head archive/browser CI and human/assistive-technology acceptance.

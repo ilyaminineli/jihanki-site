@@ -667,7 +667,7 @@
     });
   }
 
-  function canOpenAtlasFromRecord(view, recordId) {
+  function canOpenAtlasFromRecord(view, recordId, requestedState = {}) {
     const id = String(recordId || "").trim();
     const record = byId(id);
     if (!record || String(activeArtifact?.item?.id || "") !== id) {
@@ -685,12 +685,35 @@
       window.JIHANKI_ATLAS?.views?.().map((entry) => entry.id) || [];
     if (!allowed.includes(view))
       return { available: false, reason: "unsupported-atlas-view" };
+    const requestedPlace = String(requestedState?.place || "").trim();
+    if (requestedPlace) {
+      if (view !== "territory")
+        return { available: false, reason: "place-requires-territory-view" };
+      const locations = window.JIHANKI_GEOGRAPHY?.locations?.(record) || [];
+      if (
+        !locations.some(
+          (place) => String(place || "").trim() === requestedPlace,
+        )
+      )
+        return {
+          available: false,
+          reason: "place-not-linked-to-source-record",
+        };
+      const indexedPlaces = window.JIHANKI_GEOGRAPHY?.places?.() || [];
+      if (
+        !indexedPlaces.some(
+          (place) => String(place?.name || "").trim() === requestedPlace,
+        )
+      )
+        return { available: false, reason: "place-not-in-geography-index" };
+    }
     return { available: true, reason: null };
   }
 
   function openAtlasFromRecord(view, state, recordId) {
     const id = String(recordId || "").trim();
-    const availability = canOpenAtlasFromRecord(view, id);
+    const requestedState = state && typeof state === "object" ? state : {};
+    const availability = canOpenAtlasFromRecord(view, id, requestedState);
     if (!availability.available)
       return { accepted: false, reason: availability.reason };
     const record = byId(id);
@@ -698,7 +721,7 @@
     openAtlas(
       view,
       {
-        ...(state && typeof state === "object" ? state : {}),
+        ...requestedState,
         recordId: id,
         focusRecordId: id,
       },

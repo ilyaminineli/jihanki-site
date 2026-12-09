@@ -207,6 +207,8 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 - Every action has a clear outcome, unavailable state, recovery and return path.
 - Archive records remain independently accessible and are not duplicated in game data.
 
+**Implementation checkpoint — 9 December 2026:** the versioned profile runtime covers five canonical Memory Weave records with finite connection and Atlas-view handlers. The place handler now opens the first indexed canonical location belonging to the open source record, with machine-boundary validation and exact source return. Automated and browser acceptance is running; this checkpoint does not mark M14 complete.
+
 ## M15 — Deterministic machine and environmental systems
 
 **Purpose:** Make the cabinet and its connected spaces respond coherently through authored, understandable rules.
