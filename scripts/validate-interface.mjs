@@ -352,7 +352,7 @@ const homeTextButtons = blockFor(
 );
 const homeAudioButton = blockFor(
   screenCss,
-  "#screen-content .home-boot .home-actions > .home-audio {",
+  "#screen-content .home-boot .home-actions > button.home-audio {",
 );
 requireText(
   homeActions,
@@ -371,7 +371,7 @@ requireText(
 );
 requireText(
   homeAudioButton,
-  /width:\s*26px;[\s\S]*?height:\s*26px/,
+  /inline-size:\s*26px !important;[\s\S]*?block-size:\s*26px !important;[\s\S]*?aspect-ratio:\s*1 \/ 1;/,
   "The SOUND ON/OFF control must be a compact square pictogram target.",
 );
 requireText(
@@ -531,12 +531,12 @@ requireText(
 );
 requireText(
   temporal,
-  /Year known \/ sequence unknown/,
+  /temporal-year-only[\s\S]*?Year only/,
   "Year-only records must be separated from records with a month or day.",
 );
 requireText(
   temporal,
-  /order within that year is not documented/,
+  /order within a year is unknown/,
   "Chronology must disclose that year-only records have no verified internal order.",
 );
 if (
@@ -707,7 +707,7 @@ requireText(
 );
 requireText(
   soundscape,
-  /sound-record-entry-copy'><strong>/,
+  /sound-record-entry-copy"><strong>/,
   "Sound Lab record rows must present the recording title as their leading content.",
 );
 if (/sound-record-index/.test(soundscape + soundCss)) {
@@ -1318,7 +1318,7 @@ if (/\.exploration-heading h1/.test(archiveCss + soundCss))
   );
 requireText(
   soundCss,
-  /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*height:\s*calc\(73dvh - 20px\);[^}]*overflow-y:\s*auto;/s,
+  /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*height:\s*100%;[^}]*max-height:\s*100%;[^}]*overflow-y:\s*auto;/s,
   "Acoustic Field must retain a sufficiently tall, independently scrollable floating workspace.",
 );
 requireText(
@@ -1388,9 +1388,12 @@ requireText(
 );
 requireText(
   soundTypeScale,
-  /#artifact:has\(\.sound-installation\) \.exploration-heading h1\s*\{[^}]*font-size: var\(--sound-size-section\)/,
-  "The host artifact title must follow the Sound Lab section heading scale.",
+  /\.sound-lab-brand h2\s*\{[^}]*font:\s*400 var\(--sound-size-display\)\/1 var\(--jhk-font-label\)/s,
+  "The single visible Sound Lab module heading must use its display type scale.",
 );
+if (/\.exploration-heading h1/.test(soundTypeScale)) {
+  issues.push("Sound Lab must not reintroduce a generated dialog heading above its own module heading.");
+}
 
 requireText(
   wideCssForValidation,
