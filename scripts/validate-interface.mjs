@@ -903,8 +903,13 @@ requireText(
 );
 requireText(
   artifactCss,
-  /#artifact-close\s*\{[^}]*width:\s*42px;[^}]*height:\s*42px[^}]*pointer-events:\s*auto/s,
-  "The close-only machine-window toolbar must retain pointer access and a 42px hit area.",
+  /#artifact-close\s*\{[^}]*min-height:\s*42px;[^}]*pointer-events:\s*auto/s,
+  "The close-only machine-window toolbar control must retain pointer access and its minimum hit area.",
+);
+requireText(
+  artifactCss,
+  /#artifact-close\s*\{[^}]*flex:\s*0 0 42px;[^}]*width:\s*42px;[^}]*height:\s*42px/s,
+  "The close-only machine-window toolbar control must retain its measured square geometry.",
 );
 requireText(
   gameHost,
