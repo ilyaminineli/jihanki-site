@@ -180,9 +180,9 @@
       esc(record.id) +
       "</small></div><strong>" +
       esc(record.title || record.id) +
-      '</strong><span class="atlas-focus-record-date">' +
+      '</strong><span class="atlas-focus-record-date"><span>CATALOGUE DATE FIELD</span><span>' +
       esc(record.date || "DATE NOT RECORDED") +
-      '</span><div class="atlas-focus-record-places"><span>PLACE MEMBERSHIP / SEPARATE INDEX</span>' +
+      '</span><small>This date does not establish capture, event, inscription or import time.</small></span><div class="atlas-focus-record-places"><span>PLACE MEMBERSHIP / SEPARATE INDEX</span>' +
       (places.length
         ? places
             .map(

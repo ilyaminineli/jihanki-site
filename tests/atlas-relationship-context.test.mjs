@@ -349,6 +349,8 @@ test("Chronicle calls the date field a catalogue date and does not assign event 
     html,
     /does not establish capture, event, inscription or import time/i,
   );
+  assert.equal((html.match(/atlas-focus-record-date/g) || []).length, 1);
+  assert.doesNotMatch(html, /atlas-focus-date/);
   assert.match(html, /EXISTING CHRONOLOGY/);
 });
 

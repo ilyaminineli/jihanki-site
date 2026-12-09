@@ -206,10 +206,6 @@
     );
   }
 
-  function countLabel(count, singular, plural) {
-    return String(count) + " " + (count === 1 ? singular : plural);
-  }
-
   function renderYear(year, entries, latestYear) {
     const preciseEntries = entries.filter(
       (entry) => entry.parsed.precision !== "year",

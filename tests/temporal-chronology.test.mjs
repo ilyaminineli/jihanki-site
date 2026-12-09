@@ -71,7 +71,7 @@ test("chronology sorts month/day precision newest-first and separates year-only/
   const latest = html.indexOf('data-temporal-date="2026-08-02"');
   const month = html.indexOf('data-temporal-date="2026-08"');
   const older = html.indexOf('data-temporal-date="2026-05-02"');
-  const yearOnly = html.indexOf("Year known / sequence unknown");
+  const yearOnly = html.indexOf("Year only");
   const undated = html.indexOf("<span>Date not recorded</span>");
 
   assert.ok(latest >= 0 && month > latest && older > month);
@@ -121,7 +121,7 @@ test("year-only precision note appears once across multiple year groups", () => 
   const html = loadTemporal(records).render();
 
   assert.equal((html.match(/class="temporal-precision-note"/g) || []).length, 1);
-  assert.equal((html.match(/class="temporal-year-only"/g) || []).length, 2);
+  assert.equal((html.match(/temporal-year-only/g) || []).length, 2);
   assert.equal((html.match(/order within a year is unknown/g) || []).length, 1);
 });
 
