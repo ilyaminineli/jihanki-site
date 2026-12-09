@@ -3,7 +3,7 @@
 **Branch:** `game-design` only.  
 **Scope:** close M15 O1/O2 in the existing CRT host; extend QA evidence; resume M16 acceptance without expanding the world.
 
-- Escape now unwinds the existing `panelHistory` one level at a time. It exits game mode only at the game-scene root. The machine-owned `#artifact` dialog keeps its own first-priority Escape close behavior.
+- Escape now unwinds the existing `panelHistory` one level at a time. It exits game mode only at the game-scene root. The machine-owned `#artifact` dialog keeps its own first-priority Escape close behavior. Each panel stores its opener in a parallel host-owned focus stack; opening a CRT panel moves focus to its heading, and return focuses the live opener.
 - HOME now reads the engine's `snapshot().persistence`: durable success is announced only when storage is available and the save is writable; volatile/unavailable storage and future-version read-only state receive distinct notices.
 - Production-engine/host integration coverage exercises Notebook → Context → scene via Escape, root Escape exit, and the three persistence messages. The M15 matrix maps all twelve transition checks to its existing automated suite and names the remaining physical/assistive evidence separately.
 - The M16 acceptance brief freezes scope to the current Chronicle/Atlas, Forecourt/Return Channel, Three Marks, five-source Memory Weave and Notebook slice. New rooms, source records, quests, collectibles or subsystems are explicitly out of scope until A01–A09 pass.

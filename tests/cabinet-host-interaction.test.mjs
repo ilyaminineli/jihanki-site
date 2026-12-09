@@ -857,14 +857,42 @@ test("the active cabinet host exposes visitor impressions through the physical b
     const notebookEscape = document.dispatch("keydown", { key: "Escape" });
     assert.equal(notebookEscape.defaultPrevented, true);
     assert.match(screen.innerHTML, /MACHINE \/ CONTEXT/i);
+    assert.equal(notebookCard.focused, true, "Escape must restore focus to the Notebook opener");
     assert.equal(currentView, "game");
     assert.equal(exitCalls, 0, "Escape from Notebook must not leave game mode");
 
     const contextEscape = document.dispatch("keydown", { key: "Escape" });
     assert.equal(contextEscape.defaultPrevented, true);
     assert.match(screen.innerHTML, /RETURN CHANNEL/i);
+    assert.equal(bank.buttons[6].focused, true, "Escape must restore focus to the Context action");
     assert.equal(currentView, "game");
     assert.equal(exitCalls, 0, "Escape from Context must unwind to the scene root");
+
+    for (const [panelName, panelPattern] of [
+      ["pocket", /POCKET/],
+      ["status", /SAVE \/ STATUS/],
+    ]) {
+      bank.buttons[6].focused = false;
+      bank.dispatch("click", {
+        target: makeTarget({ "[data-game-control]": bank.buttons[6] }),
+      });
+      assert.match(screen.innerHTML, /MACHINE \/ CONTEXT/i);
+      const opener = new FakeElement("open-" + panelName);
+      opener.dataset.gamePanel = panelName;
+      screen.dispatch("click", {
+        target: makeTarget({ "[data-game-panel]": opener }),
+      });
+      assert.match(screen.innerHTML, panelPattern);
+      const panelReturn = document.dispatch("keydown", { key: "Escape" });
+      assert.equal(panelReturn.defaultPrevented, true);
+      assert.match(screen.innerHTML, /MACHINE \/ CONTEXT/i);
+      assert.equal(opener.focused, true, "Escape must restore the in-CRT card that opened " + panelName);
+      const sceneReturn = document.dispatch("keydown", { key: "Escape" });
+      assert.equal(sceneReturn.defaultPrevented, true);
+      assert.match(screen.innerHTML, /RETURN CHANNEL/i);
+      assert.equal(bank.buttons[6].focused, true);
+      assert.equal(exitCalls, 0);
+    }
 
     const saveBeforeExit = storage.getItem("jihanki.game-engine.save.v1");
 

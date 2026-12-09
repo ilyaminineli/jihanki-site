@@ -388,3 +388,6 @@ Use the following as the current working set:
 ## M16 acceptance resumption — scope frozen
 
 The [M16 Integrated Experience Acceptance brief](../implementation/M16_INTEGRATED_EXPERIENCE_ACCEPTANCE.md) now defines A01–A09 against the current Chronicle/Atlas, cabinet Forecourt/Return Channel, Three Marks, five-source Memory Weave and Field Notebook slice. This is an acceptance pass only: no new rooms, records, quests, collectibles, machine systems or UI surfaces are approved before the current slice passes source integrity, route diversity, reversible-state, contextual-return, recovery, sensory/accessibility and uncoached-playtest gates. M16 remains IN PROGRESS pending actual visitor and device evidence.
+
+
+**M15 keyboard-focus refinement — 9 December 2026:** the CRT panel stack now retains the opener associated with each level. Opening a panel moves programmatic focus to its heading; Escape/RETURN restores the invoking control where it still exists. Production integration QA covers Pocket, Notebook, Status and Context returns, and desktop/mobile Chromium asserts the focus destination across Pocket → Context → scene. This remains an automated focus contract; actual screen-reader announcements and physical keyboard/touch ergonomics remain external acceptance.

@@ -3050,17 +3050,28 @@ async function runViewport(browser, spec) {
         ": closing Pocket details did not return focus to its initiating control.",
     );
 
-  // Leave Pocket, then Context, before FOLLOW is used on the Forecourt scene.
-  await activate(page.locator("#game-action-8"));
+  // Escape unwinds Pocket → Context → scene, restoring focus at each level.
+  await page.keyboard.press("Escape");
   await page.locator("#screen-content .crt-game-context").waitFor({
     state: "visible",
     timeout: 10000,
   });
-  await activate(page.locator("#game-action-8"));
+  const pocketEscapeFocusReturned = await page.evaluate(() =>
+    document.activeElement?.matches('[data-game-panel="pocket"]') || false,
+  );
+  if (!pocketEscapeFocusReturned)
+    fail(spec.name + ": Escape from Pocket did not restore focus to its Context card.");
+
+  await page.keyboard.press("Escape");
   await page.locator("#screen-content .crt-game-scene").waitFor({
     state: "visible",
     timeout: 10000,
   });
+  const contextEscapeFocusReturned = await page.evaluate(
+    () => document.activeElement?.id === "game-action-7",
+  );
+  if (!contextEscapeFocusReturned)
+    fail(spec.name + ": Escape from Context did not restore focus to the physical CONTEXT action.");
 
   // FOLLOW enters Return Channel from the Forecourt without leaving the cabinet.
   if (spec.mobile) {

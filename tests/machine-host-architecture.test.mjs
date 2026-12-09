@@ -348,6 +348,9 @@ test("physical HOME exits game mode to JIHANKI home while preserving game progre
     /returnGamePanel\(\)[\s\S]*?exitGameModeFromHost\(["']ESCAPE["']\)/,
     "Escape must unwind one in-CRT level and exit only when the stack is empty",
   );
+  assert.match(host, /panelFocusHistory/);
+  assert.match(host, /restorePanelReturnFocus/);
+  assert.match(host, /focusGamePanelHeading/);
   assert.doesNotMatch(keydown, /engine\.returnToStart\s*\(/);
 });
 test("the eight physical selectors preserve archive navigation inside game mode", async () => {

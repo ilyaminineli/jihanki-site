@@ -41,6 +41,21 @@ The following files were fetched from the named branch at the audit HEAD. These 
 | `js/game-save.js` | `07f2343113be12802bb059f09e948ffab11eaf2e` |
 | `js/audio.js` | `c68b1deddeaa6c599a6c7dd881301eb85737b18d` |
 
+### M15 closure implementation and verification snapshot
+
+The source table above remains the historical snapshot for the initial ownership audit. The following files record the subsequent Web/QA closure work on `game-design`:
+
+| File | Blob SHA |
+| --- | --- |
+| `js/game/cabinet-host.mjs` | `e533afcd4d881c34d4c105576b6687f195e4d7e6` |
+| `tests/cabinet-host-interaction.test.mjs` | `4963c84c0f1b75a25d002f32225e2ea5edfe9658` |
+| `tests/machine-host-architecture.test.mjs` | `a466e5e5862813701f100d31ed448b85a713ee26` |
+| `tests/machine-state-transition-matrix.test.mjs` | `b150fba1c4220a56a50bbbbdc03e4fe21266bb96` |
+| `scripts/browser-qa.mjs` | `1dc9f071a2003991b7cb8044f97626a2c46a884b` |
+| `sw-shell.js` | `c92959c14eb1c1b8c3beb7b5c301d1d4ab432370` |
+
+**Previously verified candidate:** `3e910bb305a5536c25145ceaa674fb402e61ef87`. It passed 277/277 regressions, the 71 game/production tests, four focused game validation tests, generated offline-shell validation (87 dependencies), archive/reference integrity and desktop/mobile Chromium with zero browser errors or warnings. The current focus-return changes require the fresh workflow triggered by this commit. Playwright/axe evidence remains automated, not physical-device or human acceptance.
+
 ## 2. Transition matrix — implemented behaviour
 
 | Current context | Input / trigger | State owner and transition | Expected destination / preserved state |
@@ -107,7 +122,7 @@ The following checks are required before M15 can be accepted. Automated regressi
 | --- | --- | --- | --- | --- |
 | M15-T01 | Fresh game save → game scene → physical HOME → PHOTO → photo-02 → FOLLOW RETURN TRACE | Ordinary home appears; exact game progression returns; no engine reset or duplicate shell. | tests/cabinet-host-interaction.test.mjs; tests/game-engine-save.test.mjs; tests/machine-host-architecture.test.mjs | Uncoached physical-cabinet return/re-entry and save continuity. |
 | M15-T02 | Game-scene root → Escape | Uses the same machine-owned exit as HOME; save is preserved; the host does not reset the engine. | tests/cabinet-host-interaction.test.mjs; tests/machine-host-architecture.test.mjs | Keyboard/focus acceptance on desktop and physical mobile. |
-| M15-T03 | Pocket / Notebook / Status / Context → Escape, one nested level at a time | Escape returns to the parent CRT panel; the next Escape from the scene root exits game mode. The machine-owned artifact dialog still consumes Escape first. | tests/cabinet-host-interaction.test.mjs; tests/machine-host-architecture.test.mjs | Uncoached visitor comprehension and physical keyboard acceptance. |
+| M15-T03 | Pocket / Notebook / Status / Context → Escape, one nested level at a time | Escape returns to the parent CRT panel; focus returns to the control that opened that panel; the next Escape from the scene root exits game mode. The machine-owned artifact dialog still consumes Escape first. | tests/cabinet-host-interaction.test.mjs; tests/machine-host-architecture.test.mjs; scripts/browser-qa.mjs | Uncoached visitor comprehension and physical keyboard acceptance. |
 | M15-T04 | Open the machine-owned artifact dialog from supported CRT panels → Tab / Shift+Tab / close / backdrop / Escape | Focus stays in #artifact; close restores the live opener when it still exists; Escape closes the dialog only and preserves the CRT context. | tests/pocket-dialog-accessibility.test.mjs; tests/cabinet-host-interaction.test.mjs; tests/machine-host-architecture.test.mjs | Real screen-reader and keyboard-only session on desktop/mobile. |
 | M15-T05 | Game → archive category/source → close source / BACK TO TRACE / HOME | Calling context is restored; archive return does not fabricate progression; HOME remains the explicit machine exit. | tests/cabinet-host-interaction.test.mjs; tests/game-trace-navigation.test.mjs; tests/game-archive-connections.test.mjs | Human confirmation that the return affordance is discoverable without coaching. |
 | M15-T06 | Arm and enter maintenance with the physical sequence; exit via HOME, MEMORY and selector | Service owns the cabinet; game controls are suppressed; return is ordinary home/category as documented; game save remains intact. | tests/interaction-model.test.mjs; tests/machine-host-architecture.test.mjs; tests/game-engine-save.test.mjs | Actual physical sequence, held-button timing, selector and control feel on cabinet hardware. |

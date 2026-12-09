@@ -33,6 +33,7 @@ let notebookReturnPanel = null;
 let currentPanel = null;
 let lastSnapshot = null;
 let panelHistory = [];
+let panelFocusHistory = [];
 let focusedHotspotId = null;
 let focusedRecordId = null;
 let currentArchiveSlotCategory = null;
@@ -1191,6 +1192,7 @@ function enterGameMode() {
   gameMode = true;
   currentArchiveSlotCategory = null;
   panelHistory = [];
+  panelFocusHistory = [];
   focusedHotspotId = null;
   focusedRecordId = "photo-02";
   notebookReturnMarkup = null;
@@ -1206,6 +1208,7 @@ function restoreGameDisplay(message) {
   notebookReturnPanel = null;
   if (!ensureMachineGameView()) return;
   panelHistory = [];
+  panelFocusHistory = [];
   if (message) notice = message;
   renderGame();
 }
@@ -1361,23 +1364,90 @@ function performHotspot(spotId) {
   }
   const nextSceneId = snapshot().machineDisplay?.sceneId;
   const sceneChanged = nextSceneId !== display.sceneId;
-  if (sceneChanged) panelHistory = [];
+  if (sceneChanged) {
+    panelHistory = [];
+    panelFocusHistory = [];
+  }
   renderGame(sceneChanged ? null : returnPanel);
   window.JIHANKI_BOOT_STATUS?.signal("gameAction", {
     action: spot.shortLabel || spot.label || spot.id,
   });
 }
 
-function openGamePanel(panel) {
+function describePanelReturnFocus(element) {
+  if (!element) return null;
+  const descriptor = { element };
+  if (element.id) descriptor.id = String(element.id);
+  const gamePanel =
+    element.getAttribute?.("data-game-panel") ?? element.dataset?.gamePanel;
+  if (gamePanel != null) {
+    descriptor.attribute = "data-game-panel";
+    descriptor.value = String(gamePanel);
+  } else {
+    const notebookOpener =
+      element.getAttribute?.("data-open-game-notebook") ??
+      element.dataset?.openGameNotebook;
+    if (notebookOpener != null) {
+      descriptor.attribute = "data-open-game-notebook";
+      descriptor.value = String(notebookOpener);
+    }
+  }
+  return descriptor;
+}
+
+function restorePanelReturnFocus(descriptor) {
+  if (!descriptor) return false;
+  let target = descriptor.id ? document.getElementById(descriptor.id) : null;
+  if (!target && descriptor.attribute && screen?.querySelectorAll) {
+    const candidates = screen.querySelectorAll(
+      "[" + descriptor.attribute + "]",
+    );
+    target =
+      Array.from(candidates).find((candidate) => {
+        const value =
+          candidate.getAttribute?.(descriptor.attribute) ??
+          (descriptor.attribute === "data-game-panel"
+            ? candidate.dataset?.gamePanel
+            : candidate.dataset?.openGameNotebook);
+        return String(value ?? "") === descriptor.value;
+      }) || null;
+  }
+  if (!target && descriptor.element?.isConnected !== false)
+    target = descriptor.element;
+  if (!target || target.disabled || typeof target.focus !== "function")
+    return false;
+  target.focus({ preventScroll: true });
+  return true;
+}
+
+function focusGamePanelHeading() {
+  const heading = screen?.querySelector?.(".crt-game-panel-header h2");
+  if (!heading) return false;
+  heading.setAttribute("tabindex", "-1");
+  heading.focus({ preventScroll: true });
+  return true;
+}
+
+function openGamePanel(panel, returnFocus) {
   if (!panel || panel === currentPanel) return false;
   panelHistory.push(currentPanel);
+  panelFocusHistory.push(describePanelReturnFocus(returnFocus));
   renderGame(panel);
+  focusGamePanelHeading();
   return true;
 }
 
 function returnGamePanel() {
   const parent = panelHistory.length ? panelHistory.pop() : null;
+  const returnFocus = panelFocusHistory.length
+    ? panelFocusHistory.pop()
+    : null;
+  if (currentPanel === "notebook") {
+    notebookReturnMarkup = null;
+    notebookReturnPanel = null;
+  }
   renderGame(parent);
+  restorePanelReturnFocus(returnFocus);
   return true;
 }
 
@@ -1411,7 +1481,7 @@ function performCabinetAction(actionId, sourceButton) {
     return true;
   }
   if (resolved.kind === "panel") {
-    openGamePanel(resolved.panel);
+    openGamePanel(resolved.panel, sourceButton);
     return true;
   }
   if (resolved.kind === "return-panel" || resolved.kind === "return-scene") {
@@ -1775,7 +1845,7 @@ if (screen) {
         event.stopImmediatePropagation();
         notebookReturnMarkup = screen.innerHTML;
         notebookReturnPanel = currentPanel;
-        openGamePanel("notebook");
+        openGamePanel("notebook", openNotebook);
         return;
       }
       if (panel) {
@@ -1783,7 +1853,7 @@ if (screen) {
         event.stopImmediatePropagation();
         notebookReturnMarkup = null;
         notebookReturnPanel = null;
-        openGamePanel(panel.dataset.gamePanel);
+        openGamePanel(panel.dataset.gamePanel, panel);
         return;
       }
       if (gameBack) {
@@ -1798,6 +1868,9 @@ if (screen) {
         if (notebookReturnMarkup) {
           const markup = notebookReturnMarkup;
           const returnPanel = notebookReturnPanel;
+          const returnFocus = panelFocusHistory.length
+            ? panelFocusHistory.pop()
+            : null;
           if (panelHistory.length) panelHistory.pop();
           notebookReturnMarkup = null;
           notebookReturnPanel = null;
@@ -1812,6 +1885,7 @@ if (screen) {
             window.JIHANKI_AUDIO.setState(
               gameViewDisplayed ? audioProfileForScene() : "browsing",
             );
+          restorePanelReturnFocus(returnFocus);
         } else returnGamePanel();
         return;
       }
@@ -1939,6 +2013,7 @@ function exitGameModeFromHost(source) {
     currentRecordId,
     currentPanel,
     panelHistory,
+    panelFocusHistory,
     focusedHotspotId,
     notebookReturnMarkup,
     notebookReturnPanel,
@@ -1950,6 +2025,7 @@ function exitGameModeFromHost(source) {
   currentRecordId = null;
   currentPanel = null;
   panelHistory = [];
+  panelFocusHistory = [];
   focusedHotspotId = null;
   notebookReturnMarkup = null;
   notebookReturnPanel = null;
@@ -1963,6 +2039,7 @@ function exitGameModeFromHost(source) {
     currentRecordId = previousPresentation.currentRecordId;
     currentPanel = previousPresentation.currentPanel;
     panelHistory = previousPresentation.panelHistory;
+    panelFocusHistory = previousPresentation.panelFocusHistory;
     focusedHotspotId = previousPresentation.focusedHotspotId;
     notebookReturnMarkup = previousPresentation.notebookReturnMarkup;
     notebookReturnPanel = previousPresentation.notebookReturnPanel;
@@ -2030,7 +2107,7 @@ if (pickupButton) {
         event.preventDefault();
         event.stopImmediatePropagation();
         if (window.JIHANKI_AUDIO) window.JIHANKI_AUDIO.sfx("button");
-        openGamePanel("pocket");
+        openGamePanel("pocket", pickupButton);
         return;
       }
       if (sceneId !== "cabinet-forecourt") return;
