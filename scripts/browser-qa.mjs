@@ -2561,7 +2561,7 @@ async function runViewport(browser, spec) {
   await activate(page.locator("#game-action-6"));
   const museumAfterPreserve = await page.evaluate(() => ({
     kept: window.JIHANKI_MUSEUM?.keptIds?.() || [],
-    canonicalIds: new Set((window.JIHANKI_ARCHIVE || []).map((record) => record.id)),
+    canonicalIds: (window.JIHANKI_ARCHIVE || []).map((record) => record.id),
     notice: document.getElementById("machine-announcer")?.textContent || "",
   }));
   const newlyKept = museumAfterPreserve.kept.filter(
@@ -2569,7 +2569,7 @@ async function runViewport(browser, spec) {
   );
   if (
     newlyKept.length !== 1 ||
-    !museumAfterPreserve.canonicalIds.has(newlyKept[0]) ||
+    !museumAfterPreserve.canonicalIds.includes(newlyKept[0]) ||
     !/PRESERVED IN YOUR MUSEUM/i.test(museumAfterPreserve.notice)
   )
     fail(
