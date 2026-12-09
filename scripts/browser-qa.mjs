@@ -2346,6 +2346,44 @@ async function runViewport(browser, spec) {
     );
   };
 
+  const openMemoryWeaveSpot = async (spotId, recordId) => {
+    const physicalSlot = page.locator(
+      "#products .product[data-game-hotspot='" + spotId + "']",
+    );
+    await physicalSlot.waitFor({ state: "visible", timeout: 10000 });
+    await activate(physicalSlot);
+    await page.locator("#artifact.open .artifact-title").waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
+    const expectedTitle = await page.evaluate(
+      (id) =>
+        window.JIHANKI_ARCHIVE?.find((record) => record.id === id)?.title || "",
+      recordId,
+    );
+    const displayedTitle = await page
+      .locator("#artifact .artifact-title")
+      .innerText();
+    if (!expectedTitle || displayedTitle !== expectedTitle)
+      fail(
+        spec.name +
+          ": physical Memory Weave source slot " +
+          spotId +
+          " did not open canonical source " +
+          recordId +
+          ".",
+      );
+    const backToTrace = page.locator(
+      '#artifact [data-game-trace-action="back"]',
+    );
+    await backToTrace.waitFor({ state: "visible", timeout: 10000 });
+    await activate(backToTrace);
+    await page.locator("#screen-content .crt-game-memory-weave").waitFor({
+      state: "visible",
+      timeout: 10000,
+    });
+  };
+
   const initialEvidenceControls = await page.evaluate(() => ({
     followDisabled: document.getElementById("game-action-2")?.disabled,
     compareDisabled: document.getElementById("game-action-4")?.disabled,
@@ -2359,25 +2397,83 @@ async function runViewport(browser, spec) {
         ": Memory Weave exposed FOLLOW/COMPARE before a source was inspected.",
     );
 
-  // Documentary relationship: INSPECT then FOLLOW opens both photographic endpoints.
-  await openMemoryWeaveSource(1, "photo-251");
-  const onePhotoEndpointRows = await page
+  // Start with a field-work source directly from its physical source bay.
+  await openMemoryWeaveSpot("thread-diary", "daily-2026-07-25");
+  const oneFieldEndpointRows = await page
     .locator("#screen-content .crt-game-thread-row")
     .evaluateAll((rows) => rows.map((row) => row.innerText));
   if (
-    onePhotoEndpointRows.length !== 2 ||
-    onePhotoEndpointRows.some((row) => !/AVAILABLE TO EXPLORE/.test(row))
+    oneFieldEndpointRows.length !== 2 ||
+    oneFieldEndpointRows.some((row) => !/AVAILABLE TO EXPLORE/.test(row))
   )
-    fail(spec.name + ": a partial source encounter must not ready either unrelated relationship.");
-  if (await page.locator("#game-action-4").isEnabled())
-    fail(
-      spec.name +
-        ": COMPARE became available after only one documentary endpoint.",
-    );
+    fail(spec.name + ": one field-work source must not ready either relationship.");
   if (!(await page.locator("#game-action-2").isEnabled()))
-    fail(
-      spec.name + ": FOLLOW did not unlock the next endpoint after INSPECT.",
+    fail(spec.name + ": FOLLOW did not continue from the visitor's chosen field-work source.");
+
+  // FOLLOW must stay with the relationship represented by the focused source.
+  await openMemoryWeaveSource(2, "sound-12");
+  await openMemoryWeaveSource(2, "tunnel");
+  const fieldWorkReadyRows = await page
+    .locator("#screen-content .crt-game-thread-row")
+    .evaluateAll((rows) => rows.map((row) => row.innerText));
+  if (
+    fieldWorkReadyRows.length !== 2 ||
+    !/AVAILABLE TO EXPLORE/.test(fieldWorkReadyRows[0]) ||
+    !/READY TO PRESERVE/.test(fieldWorkReadyRows[1])
+  )
+    fail(spec.name + ": the field-to-work relationship should become ready independently after its own three sources.");
+  if (!(await page.locator("#game-action-4").isEnabled()))
+    fail(spec.name + ": COMPARE did not select the ready field-to-work relationship.");
+
+  const scrollBeforeFieldWorkConnect = await page.evaluate(() => {
+    const main = document.querySelector("#screen-content .crt-game-main");
+    const mainMax = Math.max(
+      0,
+      (main?.scrollHeight || 0) - (main?.clientHeight || 0),
     );
+    if (main) main.scrollTop = Math.min(64, mainMax);
+    return { mainTop: main?.scrollTop ?? 0, mainMax };
+  });
+  await activate(page.locator("#game-action-4"));
+  const scrollAfterFieldWorkConnect = await page.evaluate(
+    () =>
+      document.querySelector("#screen-content .crt-game-main")?.scrollTop ?? 0,
+  );
+  if (
+    scrollBeforeFieldWorkConnect.mainMax > 12 &&
+    Math.abs(scrollAfterFieldWorkConnect - scrollBeforeFieldWorkConnect.mainTop) > 2
+  )
+    fail(spec.name + ": preserving the field-to-work relationship reset the CRT reading position.");
+  const fieldWorkConnectionRows = await page
+    .locator("#screen-content .crt-game-thread-row")
+    .evaluateAll((rows) =>
+      rows.map((row) => ({
+        connected: row.classList.contains("is-connected"),
+        text: row.innerText,
+      })),
+    );
+  if (
+    fieldWorkConnectionRows.length !== 2 ||
+    fieldWorkConnectionRows[0].connected ||
+    !fieldWorkConnectionRows[1].connected ||
+    !/PRESERVED IN NOTEBOOK/.test(fieldWorkConnectionRows[1].text)
+  )
+    fail(spec.name + ": COMPARE did not preserve only the ready field-to-work relationship.");
+  memoryWeaveActionCoverage.push(
+    "FIELD-WORK-FIRST / physical source bay / FOLLOW and focused COMPARE",
+  );
+
+  // The documentary relationship remains independently available and can be preserved second.
+  await openMemoryWeaveSource(1, "photo-251");
+  const oneDocumentaryEndpointRows = await page
+    .locator("#screen-content .crt-game-thread-row")
+    .evaluateAll((rows) => rows.map((row) => row.innerText));
+  if (
+    oneDocumentaryEndpointRows.length !== 2 ||
+    !/AVAILABLE TO EXPLORE/.test(oneDocumentaryEndpointRows[0]) ||
+    !/PRESERVED IN NOTEBOOK/.test(oneDocumentaryEndpointRows[1])
+  )
+    fail(spec.name + ": the documentary relationship must remain independently available after the field-work note is preserved.");
   await openMemoryWeaveSource(2, "photo-206");
   const documentaryReadyRows = await page
     .locator("#screen-content .crt-game-thread-row")
@@ -2385,14 +2481,12 @@ async function runViewport(browser, spec) {
   if (
     documentaryReadyRows.length !== 2 ||
     !/READY TO PRESERVE/.test(documentaryReadyRows[0]) ||
-    !/AVAILABLE TO EXPLORE/.test(documentaryReadyRows[1])
+    !/PRESERVED IN NOTEBOOK/.test(documentaryReadyRows[1])
   )
     fail(spec.name + ": only the documentary relationship should become ready after its own two sources.");
   if (!(await page.locator("#game-action-4").isEnabled()))
-    fail(
-      spec.name +
-        ": COMPARE did not unlock after both documentary endpoints were read.",
-    );
+    fail(spec.name + ": COMPARE did not unlock for the focused documentary relationship.");
+
   const scrollBeforeThreadConnect = await page.evaluate(() => {
     const main = document.querySelector("#screen-content .crt-game-main");
     const mainMax = Math.max(
@@ -2423,36 +2517,17 @@ async function runViewport(browser, spec) {
   if (
     documentaryConnectionRows.length !== 2 ||
     !documentaryConnectionRows[0].connected ||
-    documentaryConnectionRows[1].connected ||
-    !/PRESERVED IN NOTEBOOK/.test(documentaryConnectionRows[0].text)
+    !documentaryConnectionRows[1].connected ||
+    !/PRESERVED IN NOTEBOOK/.test(documentaryConnectionRows[0].text) ||
+    !/PRESERVED IN NOTEBOOK/.test(documentaryConnectionRows[1].text)
   )
     fail(
       spec.name +
-        ": COMPARE did not confirm only the ready documentary relationship.",
+        ": COMPARE did not preserve the documentary relationship after the field-work relationship.",
     );
   memoryWeaveActionCoverage.push(
-    "DOCUMENTARY / INSPECT, FOLLOW and gated COMPARE",
+    "DOCUMENTARY / INSPECT, FOLLOW and focused COMPARE",
   );
-
-  // Interpretive relationship: INSPECT starts the next connection; FOLLOW traverses its remaining endpoints.
-  await openMemoryWeaveSource(1, "daily-2026-07-25");
-  await openMemoryWeaveSource(2, "sound-12");
-  await openMemoryWeaveSource(2, "tunnel");
-  const fieldWorkReadyRows = await page
-    .locator("#screen-content .crt-game-thread-row")
-    .evaluateAll((rows) => rows.map((row) => row.innerText));
-  if (
-    fieldWorkReadyRows.length !== 2 ||
-    !/PRESERVED IN NOTEBOOK/.test(fieldWorkReadyRows[0]) ||
-    !/READY TO PRESERVE/.test(fieldWorkReadyRows[1])
-  )
-    fail(spec.name + ": the field-to-work relationship should become ready independently after its own three sources.");
-  if (!(await page.locator("#game-action-4").isEnabled()))
-    fail(
-      spec.name +
-        ": COMPARE did not unlock after all three interpretive endpoints were read.",
-    );
-  await activate(page.locator("#game-action-4"));
 
   const repeatedCompareDisabled = await page
     .locator("#game-action-4")
