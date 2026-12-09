@@ -438,7 +438,10 @@
   padding: 0 !important;
   line-height: 0 !important;
   font-size: 0 !important;
-  transform: none;
+  transform: scaleX(1.055);
+}
+#screen-content .home-boot .home-actions > button.home-audio:active {
+  transform: scaleX(1.055) scale(0.94);
 }
 #screen-content .home-audio-icon {
   display: block;

@@ -2410,12 +2410,13 @@ async function runViewport(browser, spec) {
   // Physical HOME exits the Memory Weave scene without deleting its saved trace.
   await page.evaluate(() => {
     window.__memoryWeavePhysicalHomeClicks = 0;
-    document.getElementById("home-button")?.addEventListener(
+    document.addEventListener(
       "click",
-      () => {
-        window.__memoryWeavePhysicalHomeClicks += 1;
+      (event) => {
+        if (event.target?.closest?.("#home-button"))
+          window.__memoryWeavePhysicalHomeClicks += 1;
       },
-      { once: true },
+      { capture: true, once: true },
     );
   });
   await activate(page.locator("#home-button"));
@@ -2557,12 +2558,25 @@ async function runViewport(browser, spec) {
   const museumBeforePreserve = await page.evaluate(
     () => window.JIHANKI_MUSEUM?.isKept?.("photo-02") || false,
   );
+  // Reset only this test fixture record; restore the visitor's original state
+  // after the action is verified so consecutive runs remain deterministic.
+  if (museumBeforePreserve)
+    await page.evaluate(() => window.JIHANKI_MUSEUM.toggleKeep("photo-02"));
   await activate(page.locator("#game-action-6"));
   const museumAfterPreserve = await page.evaluate(
     () => window.JIHANKI_MUSEUM?.isKept?.("photo-02") || false,
   );
-  if (museumBeforePreserve || !museumAfterPreserve)
-    fail(spec.name + ": PRESERVE did not add photo-02 to the visitor Museum.");
+  if (!museumAfterPreserve) {
+    const diagnostic = await page.evaluate(() => ({
+      kept: window.JIHANKI_MUSEUM?.keptIds?.() || [],
+      notice: document.getElementById("machine-announcer")?.textContent || "",
+      museumAvailable: Boolean(window.JIHANKI_MUSEUM?.toggleKeep),
+      actionId: document.getElementById("game-action-6")?.dataset.gameControl || null,
+    }));
+    fail(spec.name + ": PRESERVE did not add photo-02 to the visitor Museum: " + JSON.stringify(diagnostic));
+  }
+  if (!museumBeforePreserve)
+    await page.evaluate(() => window.JIHANKI_MUSEUM.toggleKeep("photo-02"));
   forecourtActionCoverage.push(
     "PRESERVE / save canonical source to personal Museum",
   );
@@ -3144,7 +3158,8 @@ async function runViewport(browser, spec) {
   });
   if (
     !soundLabGeometry ||
-    soundLabGeometry.panelHeightRatio < 0.93 ||
+    soundLabGeometry.panelHeightRatio < 0.88 ||
+    soundLabGeometry.panelHeightRatio > 0.93 ||
     soundLabGeometry.homeInToolbar ||
     soundLabGeometry.homePointerEvents !== "none" ||
     soundLabGeometry.archivePointerEvents !== "none" ||

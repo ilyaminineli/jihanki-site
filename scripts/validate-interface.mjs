@@ -1318,8 +1318,13 @@ if (/\.exploration-heading h1/.test(archiveCss + soundCss))
   );
 requireText(
   soundCss,
-  /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*height:\s*100%;[^}]*max-height:\s*100%;[^}]*overflow-y:\s*auto;/s,
+  /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*height:\s*90dvh;[^}]*max-height:\s*calc\(100dvh - 32px\);[^}]*overflow-y:\s*auto;/s,
   "Acoustic Field must retain a sufficiently tall, independently scrollable floating workspace.",
+);
+requireText(
+  soundCss,
+  /@media \(max-width: 760px\)[\s\S]*?#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*height:\s*92dvh;[^}]*max-height:\s*calc\(100dvh - 16px\);/s,
+  "Mobile Acoustic Field must remain a tall floating workspace without half-screen clipping.",
 );
 requireText(
   soundCss,

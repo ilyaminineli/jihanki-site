@@ -1176,9 +1176,12 @@ test("Sound Lab uses a full-height machine window and exits through the artifact
   assert.doesNotMatch(machine, /artifactWidthToggle|ARTIFACT_WIDTH_MODE_KEY|setArtifactWideMode/);
   assert.ok(artifactCss.includes("width: min(1240px, calc(100vw - 48px))"));
   assert.doesNotMatch(wideCss, /artifact-window--wide|artifact-width-toggle/);
-  assert.match(soundCss, /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*height: 100%;[^}]*max-height: 100%;/s);
+  assert.match(soundCss, /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*height: 90dvh;[^}]*max-height: calc\(100dvh - 32px\);/s);
+  assert.match(soundCss, /@media \(max-width: 760px\)[\s\S]*?#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*height: 92dvh;[^}]*max-height: calc\(100dvh - 16px\);/s);
+  assert.match(soundCss, /align-items: center;/);
   assert.ok(soundCss.includes("overflow-y: auto;"));
   assert.ok(soundCss.includes("background: transparent;"));
+  assert.match(soundCss, /height: 92dvh;/);
   assert.match(soundCss, /body\.sound-lab-open #viewport,[\s\S]*?#viewport \*\s*\{[^}]*pointer-events: none !important;/);
   assert.doesNotMatch(soundCss, /#home-button\.sound-lab-home-action/);
   assert.doesNotMatch(machine, /soundLabHomeControlSnapshot|toolbar\.insertBefore\(home/);
@@ -1190,7 +1193,7 @@ test("Sound Lab uses a full-height machine window and exits through the artifact
   assert.ok(soundCss.includes("#artifact:has(.sound-installation) .artifact-window"));
 });
 
-test("Sound Lab is a full-height close-only overlay with inert cabinet background", async () => {
+test("Sound Lab is a floating close-only window with inert cabinet background", async () => {
   const [machine, soundCss, artifactCss] = await Promise.all([
     readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
     readFile(new URL("../css/sound-lab.css", import.meta.url), "utf8"),
@@ -1199,7 +1202,7 @@ test("Sound Lab is a full-height close-only overlay with inert cabinet backgroun
   assert.match(machine, /function setSoundLabBackgroundIsolation\(enabled\)/);
   assert.match(machine, /setSoundLabBackgroundIsolation\(true\)/);
   assert.match(machine, /setSoundLabBackgroundIsolation\(false\)/);
-  assert.match(soundCss, /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*height: 100%;[^}]*max-height: 100%;/s);
+  assert.match(soundCss, /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*height: 90dvh;[^}]*max-height: calc\(100dvh - 32px\);/s);
   assert.match(soundCss, /body\.sound-lab-open #viewport,[\s\S]*?pointer-events: none !important/);
   assert.match(artifactCss, /#artifact-close/);
 });

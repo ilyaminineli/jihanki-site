@@ -4217,7 +4217,7 @@ window.JIHANKI_ARCHIVE_GROUPS.photos = [
     group: "Osaka / Shinsaibashi street sequence",
     file: "media/photo/photos_from_japan/August/12/12.8.26.13.26.jpg",
     description:
-      "A narrow Osaka street framed by modern office buildings and a round Coca-Cola sign. The timestamp places it between the existing Shinsaibashi-area photographs photo-199 and photo-200; retain Shinsaibashi as a contextual association rather than a precise camera point.",
+      "A narrow Osaka street framed by modern office buildings and a round Coca-Cola sign. Its timestamp places it within the Shinsaibashi-area photograph sequence; retain Shinsaibashi as a contextual association rather than a precise camera point.",
     metadata: {
       locations: ["Shinsaibashi", "Osaka"],
       related: ["photo-199", "photo-200"],
@@ -4292,7 +4292,7 @@ window.JIHANKI_ARCHIVE_GROUPS.photos = [
     group: "Lake Saiko / vending machine stop",
     file: "media/photo/photos_from_japan/July/22/22.7.26.12.45-2.jpg",
     description:
-      "A wider view of the outdoor vending-machine stop, showing two machines and the planted area. The ZIP contained two byte-identical names for this image; the duplicate import was collapsed to one file and is related to photo-65.",
+      "A wider view of the outdoor vending-machine stop, showing two machines and the planted area. The ZIP contained two byte-identical names for this image; the duplicate import was collapsed to one file and is linked through the curated record relationships.",
     metadata: {
       locations: ["Lake Saiko", "Yamanashi"],
       locationAttribution:
@@ -4479,7 +4479,7 @@ window.JIHANKI_ARCHIVE_GROUPS.photos = [
     group: "Niikura Tunnel / emergency telephone detail",
     file: "media/photo/photos_from_japan/August/8/8.8.26.15.47.jpg",
     description:
-      "A close view of the R-7 emergency telephone inside Niikura Tunnel. It is a separate photograph from the existing wider photo-182 frame and can be linked as a detail view.",
+      "A close view of the R-7 emergency telephone inside Niikura Tunnel. It is a separate detail photograph from an existing wider frame and can be linked through the curated record relationships.",
     metadata: {
       locations: ["Niikura Tunnel", "Yamanashi"],
       related: ["photo-181", "photo-182", "photo-18"],
