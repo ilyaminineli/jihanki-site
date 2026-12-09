@@ -3079,6 +3079,7 @@ async function runViewport(browser, spec) {
   const soundLabGeometry = await page.evaluate(() => {
     const panel = document.querySelector("#artifact .artifact-window");
     const home = document.getElementById("home-button");
+    const archiveControl = document.querySelector("#products .product");
     if (!panel || !home) return null;
     const panelRect = panel.getBoundingClientRect();
     const homeRect = home.getBoundingClientRect();
@@ -3088,20 +3089,26 @@ async function runViewport(browser, spec) {
       panelBottom: panelRect.bottom,
       panelHeight: panelRect.height,
       panelHeightRatio: panelRect.height / innerHeight,
-      homeTop: homeRect.top,
-      homeGap: homeRect.top - panelRect.bottom,
+      homeInToolbar: Boolean(home.closest(".artifact-window-tools")),
+      homePointerEvents: getComputedStyle(home).pointerEvents,
+      homeBounds: { width: homeRect.width, height: homeRect.height },
+      archivePointerEvents: archiveControl
+        ? getComputedStyle(archiveControl).pointerEvents
+        : null,
       scrollHeight: panel.scrollHeight,
       clientHeight: panel.clientHeight,
     };
   });
   if (
     !soundLabGeometry ||
-    soundLabGeometry.panelHeightRatio < 0.6 ||
-    soundLabGeometry.homeGap < 4
+    soundLabGeometry.panelHeightRatio < 0.93 ||
+    !soundLabGeometry.homeInToolbar ||
+    soundLabGeometry.homePointerEvents !== "auto" ||
+    soundLabGeometry.archivePointerEvents !== "none"
   )
     fail(
       spec.name +
-        ": Sound Lab floating workspace is clipped or overlaps physical HOME: " +
+        ": Sound Lab must fill the viewport, retain HOME in its toolbar and isolate the cabinet: " +
         JSON.stringify(soundLabGeometry),
     );
   mapFitAudit.push({ soundLabFloatingWorkspace: soundLabGeometry });

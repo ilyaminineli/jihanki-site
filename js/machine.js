@@ -61,22 +61,43 @@
   let activeGameDialogId = null;
   let gameModeOverlayAudioState = null;
   let soundLabIsolationSnapshot = null;
+  let soundLabHomeControlSnapshot = null;
 
   function setSoundLabBackgroundIsolation(enabled) {
     if (enabled) {
-      if (soundLabIsolationSnapshot) return;
-      const roots = [
-        document.getElementById("screen"),
-        document.getElementById("products"),
-        document.getElementById("coin-button"),
-        document.getElementById("memory-button"),
-        document.getElementById("game-action-buttons"),
-      ].filter(Boolean);
-      const nodes = [
-        ...new Set(
-          roots.flatMap((root) => [root, ...root.querySelectorAll("*")]),
-        ),
-      ];
+      if (soundLabIsolationSnapshot || soundLabHomeControlSnapshot) return;
+
+      // Move the existing HOME control into the sticky panel toolbar while the
+      // Sound Lab occupies the cabinet. This keeps the real control and its
+      // original event listener, without reserving the lower third of the view.
+      const home = document.getElementById("home-button");
+      const toolbar = artifact.querySelector(".artifact-window-tools");
+      if (home?.parentNode && toolbar) {
+        const placeholder = document.createComment("JIHANKI HOME control position");
+        const originalParent = home.parentNode;
+        const originalNextSibling = home.nextSibling;
+        originalParent.insertBefore(placeholder, home);
+        soundLabHomeControlSnapshot = {
+          home,
+          placeholder,
+          originalParent,
+          originalNextSibling,
+          className: home.className,
+          styleAttribute: home.getAttribute("style"),
+          inert: home.inert,
+        };
+        toolbar.insertBefore(home, artifactClose || null);
+        home.classList.add("sound-lab-home-action");
+        home.inert = false;
+        home.style.pointerEvents = "auto";
+      }
+
+      const viewport = document.getElementById("viewport");
+      const nodes = viewport
+        ? [viewport, ...viewport.querySelectorAll("*")].filter(
+            (node) => node !== home,
+          )
+        : [];
       soundLabIsolationSnapshot = nodes.map((node) => ({
         node,
         inert: node.inert,
@@ -86,12 +107,29 @@
         node.inert = true;
         node.style.pointerEvents = "none";
       });
-      const home = document.getElementById("home-button");
-      if (home) {
-        home.inert = false;
-        home.style.pointerEvents = "auto";
-      }
+      document.body.classList.add("sound-lab-open");
       return;
+    }
+
+    document.body.classList.remove("sound-lab-open");
+    if (soundLabHomeControlSnapshot) {
+      const saved = soundLabHomeControlSnapshot;
+      if (saved.placeholder?.isConnected) {
+        saved.placeholder.parentNode.insertBefore(saved.home, saved.placeholder);
+        saved.placeholder.remove();
+      } else if (saved.originalParent?.isConnected) {
+        saved.originalParent.insertBefore(
+          saved.home,
+          saved.originalNextSibling?.parentNode === saved.originalParent
+            ? saved.originalNextSibling
+            : null,
+        );
+      }
+      saved.home.className = saved.className;
+      if (saved.styleAttribute === null) saved.home.removeAttribute("style");
+      else saved.home.setAttribute("style", saved.styleAttribute);
+      saved.home.inert = saved.inert;
+      soundLabHomeControlSnapshot = null;
     }
     if (!soundLabIsolationSnapshot) return;
     soundLabIsolationSnapshot.forEach(({ node, inert, pointerEvents }) => {

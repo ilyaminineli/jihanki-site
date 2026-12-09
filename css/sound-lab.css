@@ -1092,18 +1092,23 @@
   }
 }
 
-/* Acoustic Field remains a cabinet-mounted workspace: the panel is interactive,
-   while the underlying machine is inert except for its physical HOME control. */
+/* Acoustic Field is a full-height cabinet workspace. The original physical
+   HOME control moves into the sticky toolbar for this panel only, then returns
+   to its original machine coordinate when the panel closes. */
 #artifact:has(.sound-installation) {
   align-items: flex-start;
+  justify-content: center;
+  padding: 8px;
   background: transparent;
   pointer-events: none;
 }
 #artifact:has(.sound-installation) .artifact-window {
+  display: flex;
+  flex-direction: column;
   width: min(1240px, calc(100vw - 48px));
   max-width: 100%;
-  height: calc(73dvh - 20px);
-  max-height: calc(100dvh - 24px);
+  height: 100%;
+  max-height: 100%;
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
@@ -1111,23 +1116,55 @@
   scrollbar-gutter: stable;
   pointer-events: auto;
 }
-body:has(#artifact.open .sound-installation) #viewport,
-body:has(#artifact.open .sound-installation) #viewport * {
-  pointer-events: none !important;
+#artifact:has(.sound-installation) .artifact-window-tools {
+  flex: 0 0 auto;
+  min-height: 42px;
+  align-items: center;
 }
-body:has(#artifact.open .sound-installation) #home-button {
+#artifact:has(.sound-installation) #artifact-content {
+  flex: 1 0 auto;
+  min-height: 0;
+}
+#home-button.sound-lab-home-action {
+  position: static !important;
+  inset: auto !important;
+  box-sizing: border-box;
+  flex: 0 0 74px;
+  width: 74px !important;
+  min-width: 74px;
+  max-width: 74px;
+  height: 42px !important;
+  min-height: 42px;
+  max-height: 42px;
+  margin: 0;
+  padding: 0 8px;
+  border: 1px solid var(--jhk-color-gray-255-a-1800);
+  background: var(--jhk-color-gray-17);
+  color: var(--jhk-color-gray-221);
+  font: 12px/1 var(--jhk-font-mono);
+  letter-spacing: 0.08em;
+  text-shadow: none;
   pointer-events: auto !important;
+}
+#home-button.sound-lab-home-action:hover,
+#home-button.sound-lab-home-action:focus-visible {
+  border-color: var(--jhk-color-gray-255-a-5200);
+  background: var(--jhk-color-gray-25);
+  color: var(--jhk-color-gray-255);
+}
+body.sound-lab-open #viewport,
+body.sound-lab-open #viewport * {
+  pointer-events: none !important;
 }
 @media (max-width: 760px) {
   #artifact:has(.sound-installation) {
     padding: max(8px, env(safe-area-inset-top))
-      max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom))
       max(8px, env(safe-area-inset-left));
   }
   #artifact:has(.sound-installation) .artifact-window {
     width: min(720px, calc(100vw - 16px));
-    height: calc(70.5dvh - 16px);
-    max-height: calc(100dvh - 16px);
     padding: 14px;
   }
 }

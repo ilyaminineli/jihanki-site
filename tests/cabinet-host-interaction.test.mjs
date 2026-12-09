@@ -1164,7 +1164,7 @@ test("physical bays show scene actions only during gameplay and restore archive 
   assert.match(css, /\.product-label/);
 });
 
-test("artifact windows use the responsive desktop surface without a width-mode toggle", async () => {
+test("Sound Lab uses a full-height workspace and temporarily hosts the real HOME control", async () => {
   const [html, machine, artifactCss, wideCss, soundCss] = await Promise.all([
     readFile(new URL("../index.html", import.meta.url), "utf8"),
     readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
@@ -1173,39 +1173,23 @@ test("artifact windows use the responsive desktop surface without a width-mode t
     readFile(new URL("../css/sound-lab.css", import.meta.url), "utf8"),
   ]);
   assert.doesNotMatch(html, /artifact-width-toggle/);
-  assert.doesNotMatch(
-    machine,
-    /artifactWidthToggle|ARTIFACT_WIDTH_MODE_KEY|setArtifactWideMode/,
-  );
+  assert.doesNotMatch(machine, /artifactWidthToggle|ARTIFACT_WIDTH_MODE_KEY|setArtifactWideMode/);
   assert.ok(artifactCss.includes("width: min(1240px, calc(100vw - 48px))"));
   assert.doesNotMatch(wideCss, /artifact-window--wide|artifact-width-toggle/);
-  assert.ok(soundCss.includes("height: calc(73dvh - 20px)"));
-  assert.ok(soundCss.includes("height: calc(70.5dvh - 16px)"));
-  assert.ok(soundCss.includes("max-height: calc(100dvh - 24px)"));
+  assert.match(soundCss, /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*height: 100%;[^}]*max-height: 100%;/s);
   assert.ok(soundCss.includes("overflow-y: auto;"));
   assert.ok(soundCss.includes("background: transparent;"));
-  assert.ok(soundCss.includes("pointer-events: none !important;"));
-  assert.match(
-    soundCss,
-    /#home-button\s*\{\s*pointer-events: auto !important;/,
-  );
-  assert.match(machine, /function setSoundLabBackgroundIsolation\(enabled\)/);
-  assert.match(
-    machine,
-    /node\.inert = true;[\s\S]*?node\.style\.pointerEvents = "none"/,
-  );
-  assert.match(machine, /home\.style\.pointerEvents = "auto"/);
-  assert.match(
-    machine,
-    /setSoundLabBackgroundIsolation\(false\);[\s\S]*?JIHANKI_SOUNDSCAPE\.dispose/,
-  );
-  assert.match(
-    machine,
-    /setSoundLabBackgroundIsolation\(true\);[\s\S]*?suppressForPanel/,
-  );
-  assert.ok(
-    soundCss.includes("#artifact:has(.sound-installation) .artifact-window"),
-  );
+  assert.ok(soundCss.includes("body.sound-lab-open #viewport"));
+  assert.match(soundCss, /#home-button\.sound-lab-home-action\s*\{[^}]*position: static !important/s);
+  assert.match(machine, /soundLabHomeControlSnapshot/);
+  assert.match(machine, /toolbar\.insertBefore\(home, artifactClose \|\| null\)/);
+  assert.match(machine, /home\.classList\.add\("sound-lab-home-action"\)/);
+  assert.match(machine, /saved\.placeholder\.parentNode\.insertBefore\(saved\.home, saved\.placeholder\)/);
+  assert.match(machine, /document\.body\.classList\.add\("sound-lab-open"\)/);
+  assert.match(machine, /document\.body\.classList\.remove\("sound-lab-open"\)/);
+  assert.match(machine, /setSoundLabBackgroundIsolation\(false\);[\s\S]*?JIHANKI_SOUNDSCAPE\.dispose/);
+  assert.match(machine, /setSoundLabBackgroundIsolation\(true\);[\s\S]*?suppressForPanel/);
+  assert.ok(soundCss.includes("#artifact:has(.sound-installation) .artifact-window"));
   assert.ok(soundCss.includes("width: min(1240px, calc(100vw - 48px))"));
 });
 
