@@ -1,8 +1,8 @@
 # JIHANKI — Editorial language audit
 
-**Scope:** visitor-facing English text on `fix/sound-lab-audio-preview`, reviewed for generic, over-explained or AI-sounding phrasing.  
+**Scope:** editorial guidance and representative visitor-facing English examples, carried forward for the `game-design` branch. This document is a review aid, not a record of a completed audit of the current branch.  
 **Reference:** [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) (used as a diagnostic checklist, not a detector or list of banned words).  
-**Branch:** `fix/sound-lab-audio-preview`
+**Branch reviewed for this update:** `game-design`
 
 ## Editorial direction
 
@@ -29,9 +29,9 @@ The Wikipedia guide itself warns that these are potential signs, not proof; the 
 
 ## Priority 1 — Rewrite first
 
-### 1. `data/documents.json` — repeated editorial scaffolding
+### 1. Long-form archive documents — repeated editorial scaffolding
 
-This is the highest-priority content file. It contains long-form travel chapters, project statements, research notes and several layers of older material. It is also where the site most often slips into abstract summary language.
+The examples below were collected during an earlier review of `data/documents.json`. The current branch stores visitor-facing long-form content in individual files under `data/documents/` and `data/events/`, indexed by `data/documents/index.json`. Treat the examples as leads to verify against those current source files, not as evidence that the old monolithic file still exists.
 
 | Current wording / heading                                                                                                                                                                                                                                                                          | Why it feels generic                                                                                                                            | Direction to take                                                                                                                                                                                                                           |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
