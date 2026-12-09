@@ -27,7 +27,10 @@
       "description": "The display shows a vending machine beneath a roadside shelter. Its CRT is on, but there is no clear instruction on the screen.",
       "orientation": "Open PHOTO / photo-02, then select FOLLOW RETURN TRACE to enter or resume this view. HOME returns to JIHANKI home without deleting your game save. Select BACK TO TRACE after browsing an archive record.",
       "entryConditions": [],
-      "exits": ["machine-interior", "memory-weave"],
+      "exits": [
+        "machine-interior",
+        "memory-weave"
+      ],
       "spots": [
         {
           "id": "cabinet-face",
@@ -37,7 +40,10 @@
             "x": 48,
             "y": 20
           },
-          "response": "The display is on. No instruction appears beneath the JIHANKI name."
+          "response": "The display is on. No instruction appears beneath the JIHANKI name.",
+          "cabinetAction": "inspect",
+          "traceOrder": 4,
+          "shortLabel": "CABINET FACE"
         },
         {
           "id": "photo-two",
@@ -48,7 +54,9 @@
             "x": 18,
             "y": 50
           },
-          "response": "The photograph opens in the archive. It shows a single machine beneath a roadside canopy—the image that led to this scene."
+          "response": "The photograph opens in the archive. It shows a single machine beneath a roadside canopy—the image that led to this scene.",
+          "traceOrder": 0,
+          "shortLabel": "PHOTO / ENTRY"
         },
         {
           "id": "pickup-tray",
@@ -59,7 +67,9 @@
             "x": 50,
             "y": 88
           },
-          "response": "A paper slip with three shallow cuts is caught behind the pickup shutter. Press MEMORY / PICK UP to retrieve it."
+          "response": "A paper slip with three shallow cuts is caught behind the pickup shutter. Press MEMORY / PICK UP to retrieve it.",
+          "traceOrder": 5,
+          "shortLabel": "CARBON SLIP"
         },
         {
           "id": "forecourt-hum",
@@ -69,7 +79,10 @@
             "x": 82,
             "y": 20
           },
-          "response": "A low electrical hum sits beneath the roadside air."
+          "response": "A low electrical hum sits beneath the roadside air.",
+          "cabinetAction": "listen",
+          "traceOrder": 1,
+          "shortLabel": "IDLE SIGNAL"
         },
         {
           "id": "service-seam",
@@ -80,7 +93,11 @@
             "x": 82,
             "y": 50
           },
-          "response": "The CRT switches to a diagram of the machine's return channel."
+          "response": "The CRT switches to a diagram of the machine's return channel.",
+          "cabinetAction": "follow",
+          "traceOrder": 2,
+          "shortLabel": "RETURN SEAM",
+          "symbol": "↪"
         },
         {
           "id": "archive-thread-entry",
@@ -92,7 +109,10 @@
             "x": 50,
             "y": 52
           },
-          "response": "THE CRT SWITCHES TO A SMALL INDEX OF PHOTOGRAPHS, VISIT NOTES, SOUND, AND A WORK. THE ARCHIVE RECORDS REMAIN UNCHANGED."
+          "response": "THE CRT SWITCHES TO A SMALL INDEX OF PHOTOGRAPHS, VISIT NOTES, SOUND, AND A WORK. THE ARCHIVE RECORDS REMAIN UNCHANGED.",
+          "cabinetAction": "compare",
+          "traceOrder": 3,
+          "symbol": "⛓"
         }
       ]
     },
@@ -106,7 +126,9 @@
       "description": "A small service diagram shows a relay plate, a return pipe and a paper slot. Three marks are stamped beside the relay.",
       "orientation": "Select BACK TO TRACE to return here after archive browsing. MEMORY / PICK UP opens your Pocket. HOME returns to JIHANKI home without deleting your game save. Select RETURN TO CABINET FORECOURT to leave this view.",
       "entryConditions": [],
-      "exits": ["cabinet-forecourt"],
+      "exits": [
+        "cabinet-forecourt"
+      ],
       "spots": [
         {
           "id": "relay-plate",
@@ -116,7 +138,10 @@
             "x": 20,
             "y": 20
           },
-          "response": "Three shallow contact marks sit beside the relay. The blank Carbon Slip has three cuts at the same spacing."
+          "response": "Three shallow contact marks sit beside the relay. The blank Carbon Slip has three cuts at the same spacing.",
+          "cabinetAction": "inspect",
+          "traceOrder": 1,
+          "shortLabel": "RELAY PLATE"
         },
         {
           "id": "return-pipe",
@@ -126,7 +151,10 @@
             "x": 80,
             "y": 20
           },
-          "response": "Three soft pulses pass through the pipe, followed by a pause before the pattern repeats."
+          "response": "Three soft pulses pass through the pipe, followed by a pause before the pattern repeats.",
+          "cabinetAction": "listen",
+          "traceOrder": 2,
+          "shortLabel": "RETURN PIPE"
         },
         {
           "id": "slip-slot",
@@ -139,7 +167,9 @@
             "y": 82
           },
           "flagOnUse": "carbon-slip-seated",
-          "response": "The paper's three cuts settle over the relay's three marks. The slip is held in place for the comparison."
+          "response": "The paper's three cuts settle over the relay's three marks. The slip is held in place for the comparison.",
+          "traceOrder": 0,
+          "shortLabel": "CARBON SLIP"
         },
         {
           "id": "cooling-switch",
@@ -153,7 +183,9 @@
           "position": {
             "x": 55,
             "y": 82
-          }
+          },
+          "traceOrder": 3,
+          "shortLabel": "COOL RELAY"
         },
         {
           "id": "three-cut-marks",
@@ -164,7 +196,10 @@
           "position": {
             "x": 80,
             "y": 50
-          }
+          },
+          "cabinetAction": "compare",
+          "traceOrder": 5,
+          "shortLabel": "THREE MARKS"
         },
         {
           "id": "channel-return",
@@ -175,7 +210,11 @@
             "x": 90,
             "y": 82
           },
-          "response": "The display returns to Cabinet Forecourt. Your Pocket and discovery progress are unchanged."
+          "response": "The display returns to Cabinet Forecourt. Your Pocket and discovery progress are unchanged.",
+          "cabinetAction": "return",
+          "traceOrder": 6,
+          "shortLabel": "RETURN",
+          "symbol": "↩"
         },
         {
           "id": "pulse-cycle-selector",
@@ -189,7 +228,9 @@
             "y": 20
           },
           "onText": "CYCLE SELECTED / THREE / REST. Three separate contacts are followed by a release during the pause.",
-          "offText": "CYCLE SELECTED / STEADY. Pressure remains across the marks instead of releasing between contacts."
+          "offText": "CYCLE SELECTED / STEADY. Pressure remains across the marks instead of releasing between contacts.",
+          "traceOrder": 4,
+          "shortLabel": "PIPE CYCLE"
         }
       ]
     },
@@ -202,7 +243,9 @@
       "environment": "crt-memory-weave",
       "description": "A working table for one documented visit. Open the canonical archive sources first, then confirm the relationships they establish together. No source is hidden behind this scene.",
       "orientation": "Open each of the five archive records with the cabinet controls. The two connection actions become available when their source records have been viewed. RETURN takes you back to the Cabinet Forecourt. The archive itself remains browsable at all times.",
-      "exits": ["cabinet-forecourt"],
+      "exits": [
+        "cabinet-forecourt"
+      ],
       "archiveRecordIds": [
         "photo-251",
         "photo-206",
@@ -221,7 +264,8 @@
             "x": 11,
             "y": 22
           },
-          "response": "THE PORTAL SIGN READS 宇の岬トンネル. OPEN THE RECORD AND CHECK ITS LOCATION AND DATE CONTEXT."
+          "response": "THE PORTAL SIGN READS 宇の岬トンネル. OPEN THE RECORD AND CHECK ITS LOCATION AND DATE CONTEXT.",
+          "traceOrder": 0
         },
         {
           "id": "thread-photo-interior",
@@ -233,7 +277,8 @@
             "x": 30,
             "y": 22
           },
-          "response": "THE INTERIOR IMAGE IS CATALOGUED TO UNO-MISAKI TUNNEL. COMPARE IT WITH THE NAMED PORTAL."
+          "response": "THE INTERIOR IMAGE IS CATALOGUED TO UNO-MISAKI TUNNEL. COMPARE IT WITH THE NAMED PORTAL.",
+          "traceOrder": 1
         },
         {
           "id": "thread-diary",
@@ -245,7 +290,8 @@
             "x": 50,
             "y": 22
           },
-          "response": "THE DATED ENTRY DESCRIBES THE NIGHT VISIT, PHOTOGRAPHS, AND SOUND RECORDING."
+          "response": "THE DATED ENTRY DESCRIBES THE NIGHT VISIT, PHOTOGRAPHS, AND SOUND RECORDING.",
+          "traceOrder": 2
         },
         {
           "id": "thread-bell",
@@ -257,7 +303,9 @@
             "x": 70,
             "y": 22
           },
-          "response": "THE RECORD IDENTIFIES THIS AS THE BICYCLE BELL RUNG DURING THE UNO-MISAKI VISIT."
+          "response": "THE RECORD IDENTIFIES THIS AS THE BICYCLE BELL RUNG DURING THE UNO-MISAKI VISIT.",
+          "cabinetAction": "listen",
+          "traceOrder": 3
         },
         {
           "id": "thread-work",
@@ -269,7 +317,8 @@
             "x": 89,
             "y": 22
           },
-          "response": "THE WORK TREATS UNO-MISAKI TUNNEL AS A SPACE OF RECORDED TRACES. FOLLOW ITS SOURCE RELATIONSHIPS."
+          "response": "THE WORK TREATS UNO-MISAKI TUNNEL AS A SPACE OF RECORDED TRACES. FOLLOW ITS SOURCE RELATIONSHIPS.",
+          "traceOrder": 4
         },
         {
           "id": "connect-tunnel-views",
@@ -282,7 +331,8 @@
             "y": 80
           },
           "response": "COMPARE THE PORTAL AND INTERIOR RECORDS AS TWO VIEWS OF ONE NAMED PLACE.",
-          "incompleteText": "OPEN BOTH PHOTO / PORTAL AND PHOTO / INTERIOR BEFORE CONFIRMING THIS CONNECTION."
+          "incompleteText": "OPEN BOTH PHOTO / PORTAL AND PHOTO / INTERIOR BEFORE CONFIRMING THIS CONNECTION.",
+          "traceOrder": 5
         },
         {
           "id": "connect-field-work",
@@ -295,7 +345,8 @@
             "y": 80
           },
           "response": "COMPARE THE DATED DIARY, BICYCLE-BELL RECORDING, AND TUNNEL AUDIOVISUAL WORK.",
-          "incompleteText": "OPEN DIARY / 25 JUL, SOUND / BELL, AND WORK / TUNNEL BEFORE CONFIRMING THIS CONNECTION."
+          "incompleteText": "OPEN DIARY / 25 JUL, SOUND / BELL, AND WORK / TUNNEL BEFORE CONFIRMING THIS CONNECTION.",
+          "traceOrder": 6
         },
         {
           "id": "return-from-memory-weave",
@@ -307,8 +358,16 @@
             "x": 92,
             "y": 80
           },
-          "response": "THE CRT RETURNS TO CABINET FORECOURT. THE CONFIRMED CONNECTIONS REMAIN IN YOUR GAME SAVE."
+          "response": "THE CRT RETURNS TO CABINET FORECOURT. THE CONFIRMED CONNECTIONS REMAIN IN YOUR GAME SAVE.",
+          "cabinetAction": "return",
+          "traceOrder": 7,
+          "symbol": "↩"
         }
+      ],
+      "actionModel": "ordered-archive-connections",
+      "archiveConnectionIds": [
+        "uno-misaki-two-views",
+        "uno-misaki-field-to-work"
       ]
     }
   ],
@@ -333,22 +392,34 @@
         {
           "id": "relay-off-steady",
           "label": "RELAY OFF / STEADY",
-          "when": { "relayPowered": false, "threePulseCycle": false }
+          "when": {
+            "relayPowered": false,
+            "threePulseCycle": false
+          }
         },
         {
           "id": "relay-off-three-rest",
           "label": "RELAY OFF / THREE / REST",
-          "when": { "relayPowered": false, "threePulseCycle": true }
+          "when": {
+            "relayPowered": false,
+            "threePulseCycle": true
+          }
         },
         {
           "id": "relay-on-steady",
           "label": "RELAY ON / STEADY",
-          "when": { "relayPowered": true, "threePulseCycle": false }
+          "when": {
+            "relayPowered": true,
+            "threePulseCycle": false
+          }
         },
         {
           "id": "relay-on-three-rest",
           "label": "RELAY ON / THREE / REST",
-          "when": { "relayPowered": true, "threePulseCycle": true }
+          "when": {
+            "relayPowered": true,
+            "threePulseCycle": true
+          }
         }
       ],
       "inputs": [
@@ -378,8 +449,12 @@
       "sourceRecordIds": [],
       "stackable": false,
       "persistent": true,
-      "useTargets": ["slip-slot"],
-      "availableSceneIds": ["cabinet-forecourt"]
+      "useTargets": [
+        "slip-slot"
+      ],
+      "availableSceneIds": [
+        "cabinet-forecourt"
+      ]
     },
     {
       "id": "obj-return-rubbing",
@@ -459,7 +534,10 @@
       "id": "uno-misaki-two-views",
       "title": "Two views of one passage",
       "relationKind": "same-named-location / two photographic viewpoints",
-      "endpointRecordIds": ["photo-251", "photo-206"],
+      "endpointRecordIds": [
+        "photo-251",
+        "photo-206"
+      ],
       "truthLayer": "documentary",
       "discoveryText": "The portal photograph names 宇の岬トンネル (Uno-Misaki Tunnel); the illuminated interior photograph is catalogued to that same tunnel and the same 25 July 2026 visit. Together they establish two views of one named passage. They do not establish the exact order in which the photographs were taken or a frame-by-frame route through the tunnel.",
       "response": "CONNECTION CONFIRMED / THE NAMED PORTAL AND ILLUMINATED INTERIOR BELONG TO THE SAME DOCUMENTED TUNNEL VISIT."
@@ -468,10 +546,15 @@
       "id": "uno-misaki-field-to-work",
       "title": "A visit becomes a work",
       "relationKind": "dated field observation / recording / audiovisual work",
-      "endpointRecordIds": ["daily-2026-07-25", "sound-12", "tunnel"],
+      "endpointRecordIds": [
+        "daily-2026-07-25",
+        "sound-12",
+        "tunnel"
+      ],
       "truthLayer": "interpretive",
       "discoveryText": "The 25 July diary says photographs and sounds were made during the Uno-Misaki Tunnel visit. The sound record identifies sound-12 as the bicycle bell rung there; the audiovisual work TUNNEL is linked to the same field encounter and treats the tunnel as a space that preserves recorded traces. Read together, the records connect a dated visit, a specific sound object, and a later audiovisual work. This does not prove that the bicycle bell is audible in the finished video.",
       "response": "CONNECTION CONFIRMED / A DATED VISIT, ITS BICYCLE-BELL RECORDING, AND THE TUNNEL AUDIOVISUAL WORK FORM ONE FIELD-MEMORY THREAD."
     }
-  ]
+  ],
+  "entryArchiveRecordId": "photo-02"
 }

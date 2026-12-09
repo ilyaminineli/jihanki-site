@@ -22,6 +22,7 @@
     "connect",
     "action",
   ]);
+  const CABINET_ACTIONS = Object.freeze(["inspect", "follow", "listen", "compare", "return"]);
   const TRUTH_LAYERS = stateApi.TRUTH_LAYERS;
 
   const text = (value) => (typeof value === "string" ? value.trim() : "");
@@ -96,6 +97,12 @@
       : [];
     const archiveConnectionIds = new Set();
     const canonicalArchiveIds = new Set(world.archiveRecordIds || []);
+    if (
+      world.entryArchiveRecordId != null &&
+      (!text(world.entryArchiveRecordId) || !canonicalArchiveIds.has(world.entryArchiveRecordId))
+    ) {
+      errors.push("world.entryArchiveRecordId must reference world.archiveRecordIds");
+    }
     for (const [connectionIndex, connection] of archiveConnections.entries()) {
       const connectionPath =
         "world.archiveConnections[" + connectionIndex + "]";
@@ -258,6 +265,8 @@
 
     for (const [index, scene] of scenes.entries()) {
       const path = "world.scenes[" + index + "]";
+      const cabinetActionIds = new Set();
+      const traceOrders = new Set();
       if (!scene || typeof scene !== "object" || Array.isArray(scene)) {
         errors.push(path + " must be an object");
         continue;
@@ -266,6 +275,16 @@
       else if (sceneIds.has(scene.id)) errors.push(path + ".id is duplicated");
       else sceneIds.add(scene.id);
       if (!text(scene.title)) errors.push(path + ".title is required");
+      if (scene.actionModel != null && scene.actionModel !== "ordered-archive-connections")
+        errors.push(path + ".actionModel is unsupported");
+      if (scene.archiveConnectionIds != null &&
+          (!Array.isArray(scene.archiveConnectionIds) ||
+           scene.archiveConnectionIds.some((id) => typeof id !== "string" || !id.trim()) ||
+           new Set(scene.archiveConnectionIds).size !== scene.archiveConnectionIds.length))
+        errors.push(path + ".archiveConnectionIds must contain unique connection IDs");
+      if (scene.actionModel === "ordered-archive-connections" &&
+          (!Array.isArray(scene.archiveConnectionIds) || scene.archiveConnectionIds.length === 0))
+        errors.push(path + ".actionModel requires a non-empty archiveConnectionIds list");
       if (!TRUTH_LAYERS.includes(scene.truthLayer))
         errors.push(path + ".truthLayer is invalid");
       if (scene.exits != null && !Array.isArray(scene.exits))
@@ -298,6 +317,20 @@
         else if (actionIds.has(actionId))
           errors.push(spotPath + ".actionId must be globally unique");
         else actionIds.add(actionId);
+        if (hotspot.cabinetAction != null) {
+          if (!CABINET_ACTIONS.includes(hotspot.cabinetAction))
+            errors.push(spotPath + ".cabinetAction is unsupported");
+          else if (cabinetActionIds.has(hotspot.cabinetAction))
+            errors.push(spotPath + ".cabinetAction is duplicated in the scene");
+          else cabinetActionIds.add(hotspot.cabinetAction);
+        }
+        if (hotspot.traceOrder != null) {
+          if (!Number.isInteger(hotspot.traceOrder) || hotspot.traceOrder < 0 || hotspot.traceOrder > 99)
+            errors.push(spotPath + ".traceOrder must be an integer from 0 to 99");
+          else if (traceOrders.has(hotspot.traceOrder))
+            errors.push(spotPath + ".traceOrder is duplicated in the scene");
+          else traceOrders.add(hotspot.traceOrder);
+        }
         const action = hotspot.action || hotspot.type || "inspect";
         if (!ACTIONS.includes(action))
           errors.push(spotPath + ".action is unsupported");
@@ -354,6 +387,39 @@
           errors.push("hotspot " + hotspot.id + " has an unknown or mismatched mechanism input");
       }
     }
+
+    for (const scene of scenes) {
+      if (scene.actionModel !== "ordered-archive-connections") continue;
+      const scenePath = "world.scenes[" + scene.id + "]";
+      const sceneConnectionIds = new Set(scene.archiveConnectionIds || []);
+      const sceneConnections = [];
+      for (const connectionId of sceneConnectionIds) {
+        const connection = archiveConnections.find((item) => item.id === connectionId);
+        if (!connection) {
+          errors.push(scenePath + ".archiveConnectionIds references unknown connection " + connectionId);
+          continue;
+        }
+        sceneConnections.push(connection);
+      }
+      const spots = sceneHotspots(scene);
+      for (const connection of sceneConnections) {
+        for (const recordId of connection.endpointRecordIds || []) {
+          if (!spots.some((spot) =>
+            (spot.action || spot.type) === "archive-record" &&
+            String(spot.archiveRecordId || spot.recordId || "") === String(recordId)
+          )) {
+            errors.push(scenePath + " is missing an archive-record hotspot for " + recordId);
+          }
+        }
+        if (!spots.some((spot) =>
+          (spot.action || spot.type) === "connect" &&
+          spot.connectionId === connection.id
+        )) {
+          errors.push(scenePath + " is missing a connect hotspot for " + connection.id);
+        }
+      }
+    }
+
     if (!sceneIds.has(startId))
       errors.push("world.startingSceneId must reference a defined scene");
 

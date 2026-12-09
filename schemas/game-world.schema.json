@@ -3,55 +3,159 @@
   "$id": "https://jihanki.local/schemas/game-world.schema.json",
   "title": "JIHANKI game world",
   "type": "object",
-  "required": ["id", "scenes"],
+  "required": [
+    "id",
+    "scenes"
+  ],
   "oneOf": [
-    { "required": ["startingSceneId"] },
-    { "required": ["startSceneId"] }
+    {
+      "required": [
+        "startingSceneId"
+      ]
+    },
+    {
+      "required": [
+        "startSceneId"
+      ]
+    }
   ],
   "properties": {
-    "schemaVersion": { "const": 1 },
-    "id": { "type": "string", "minLength": 1 },
-    "startingSceneId": { "type": "string", "minLength": 1 },
-    "startSceneId": { "type": "string", "minLength": 1 },
-    "title": { "type": "string" },
-    "description": { "type": "string" },
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "startingSceneId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "startSceneId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
     "archiveRecordIds": {
       "type": "array",
-      "items": { "type": "string" },
+      "items": {
+        "type": "string"
+      },
       "uniqueItems": true
     },
     "scenes": {
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "#/$defs/scene" }
+      "items": {
+        "$ref": "#/$defs/scene"
+      }
+    },
+    "entryArchiveRecordId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "archiveConnections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "endpointRecordIds"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "endpointRecordIds": {
+            "type": "array",
+            "minItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
     }
   },
   "$defs": {
-    "truthLayer": { "enum": ["documentary", "interpretive", "fictional"] },
+    "truthLayer": {
+      "enum": [
+        "documentary",
+        "interpretive",
+        "fictional"
+      ]
+    },
     "scene": {
       "type": "object",
-      "required": ["id", "title", "truthLayer", "exits"],
+      "required": [
+        "id",
+        "title",
+        "truthLayer",
+        "exits"
+      ],
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "title": { "type": "string", "minLength": 1 },
-        "truthLayer": { "$ref": "#/$defs/truthLayer" },
-        "description": { "type": "string" },
-        "visualAsset": { "type": "string" },
-        "visualAssetIds": { "type": "array", "items": { "type": "string" } },
-        "archiveRecordIds": { "type": "array", "items": { "type": "string" } },
-        "soundscapeId": { "type": "string" },
-        "layer": { "type": "string" },
-        "entryNotebookText": { "type": "string" },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "truthLayer": {
+          "$ref": "#/$defs/truthLayer"
+        },
+        "description": {
+          "type": "string"
+        },
+        "visualAsset": {
+          "type": "string"
+        },
+        "visualAssetIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "archiveRecordIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "soundscapeId": {
+          "type": "string"
+        },
+        "layer": {
+          "type": "string"
+        },
+        "entryNotebookText": {
+          "type": "string"
+        },
         "exits": {
           "type": "array",
           "items": {
             "oneOf": [
-              { "type": "string" },
+              {
+                "type": "string"
+              },
               {
                 "type": "object",
-                "required": ["sceneId"],
+                "required": [
+                  "sceneId"
+                ],
                 "properties": {
-                  "sceneId": { "type": "string" },
+                  "sceneId": {
+                    "type": "string"
+                  },
                   "conditions": {
                     "type": "array",
                     "items": {
@@ -63,17 +167,50 @@
             ]
           }
         },
-        "hotspots": { "type": "array", "items": { "$ref": "#/$defs/hotspot" } },
-        "spots": { "type": "array", "items": { "$ref": "#/$defs/hotspot" } }
+        "hotspots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/hotspot"
+          }
+        },
+        "spots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/hotspot"
+          }
+        },
+        "actionModel": {
+          "enum": [
+            "ordered-archive-connections"
+          ]
+        },
+        "archiveConnectionIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
       }
     },
     "hotspot": {
       "type": "object",
-      "required": ["id"],
+      "required": [
+        "id"
+      ],
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "actionId": { "type": "string" },
-        "label": { "type": "string" },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actionId": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
         "action": {
           "enum": [
             "inspect",
@@ -88,28 +225,93 @@
             "action"
           ]
         },
-        "type": { "type": "string" },
-        "targetSceneId": { "type": "string" },
-        "objectId": { "type": "string" },
-        "requiredObjectId": { "type": "string" },
-        "questId": { "type": "string" },
-        "archiveRecordId": { "type": "string" },
-        "recordId": { "type": "string" },
-        "response": { "type": "string" },
-        "description": { "type": "string" },
-        "notebookText": { "type": "string" },
-        "discoveryText": { "type": "string" },
-        "truthLayer": { "$ref": "#/$defs/truthLayer" },
-        "sourceRecordIds": { "type": "array", "items": { "type": "string" } },
-        "flagId": { "type": "string" },
-        "flagValue": { "type": "boolean" },
-        "flagOnUse": { "type": "string" },
+        "type": {
+          "type": "string"
+        },
+        "targetSceneId": {
+          "type": "string"
+        },
+        "objectId": {
+          "type": "string"
+        },
+        "requiredObjectId": {
+          "type": "string"
+        },
+        "questId": {
+          "type": "string"
+        },
+        "archiveRecordId": {
+          "type": "string"
+        },
+        "recordId": {
+          "type": "string"
+        },
+        "response": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "notebookText": {
+          "type": "string"
+        },
+        "discoveryText": {
+          "type": "string"
+        },
+        "truthLayer": {
+          "$ref": "#/$defs/truthLayer"
+        },
+        "sourceRecordIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "flagId": {
+          "type": "string"
+        },
+        "flagValue": {
+          "type": "boolean"
+        },
+        "flagOnUse": {
+          "type": "string"
+        },
         "position": {
           "type": "object",
           "properties": {
-            "x": { "type": "number", "minimum": 0, "maximum": 100 },
-            "y": { "type": "number", "minimum": 0, "maximum": 100 }
+            "x": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
           }
+        },
+        "cabinetAction": {
+          "enum": [
+            "inspect",
+            "follow",
+            "listen",
+            "compare",
+            "return"
+          ]
+        },
+        "traceOrder": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99
+        },
+        "shortLabel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "symbol": {
+          "type": "string",
+          "maxLength": 4
         }
       }
     }
