@@ -165,26 +165,38 @@ function resolveArchiveConnectionAction(actionId, context, scene) {
         );
   }
   if (actionId === "compare") {
-    if (!active) {
+    const focusedConnection = connectionForFocusedRecord(
+      focusedRecordId,
+      connections,
+    );
+    const readyConnection =
+      focusedConnection ||
+      connections.find((connection) => {
+        const endpoints = connection.endpointRecordIds || [];
+        return (
+          endpoints.length > 0 &&
+          endpoints.every((recordId) => viewed.has(recordId))
+        );
+      }) ||
+      null;
+    if (!readyConnection) {
       return unavailable(
         actionId,
-        "All available archive relationships in this investigation have been recorded.",
+        connections.length
+          ? "Open the sources for either relationship first. COMPARE preserves the relationship connected to your current source."
+          : "All available archive relationships in this investigation have been recorded.",
       );
     }
-    const missing = (active.endpointRecordIds || []).filter(
+    const missing = (readyConnection.endpointRecordIds || []).filter(
       (id) => !viewed.has(id),
     );
     if (missing.length) {
       return unavailable(
         actionId,
-        "Read all " +
-          missing.length +
-          " remaining source record" +
-          (missing.length === 1 ? "" : "s") +
-          " before connecting this relationship.",
+        "This relationship is not ready to preserve. Its own source evidence is still incomplete.",
       );
     }
-    const target = connectionHotspot(scene, active.id);
+    const target = connectionHotspot(scene, readyConnection.id);
     return target
       ? { id: actionId, kind: "hotspot", target: target.id }
       : unavailable(
