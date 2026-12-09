@@ -4,9 +4,15 @@
   "documentType": "creative-work",
   "date": "2026",
   "status": "published",
-  "languages": ["ja", "en"],
+  "languages": [
+    "ja",
+    "en"
+  ],
   "projectId": "fuji-six-yokai-video",
-  "recordIds": ["fuji-six-yokai-document", "fuji-six-yokai-video"],
+  "recordIds": [
+    "fuji-six-yokai-document",
+    "fuji-six-yokai-video"
+  ],
   "tags": [
     "Mount Fuji",
     "yōkai",
@@ -16,7 +22,7 @@
     "video"
   ],
   "fictionStatus": "fictional",
-  "fictionNotice": "The six yokai, their attributed oral traditions and the old records described in the film are fictional inventions. They are not real Japanese folklore, historical documents or documented local traditions.",
+  "fictionNotice": "English: The six yokai, their attributed oral traditions and the old records described in the film are fictional inventions. They are not real Japanese folklore, historical documents or documented local traditions. / 日本語：この映像に登場する六体の妖怪や、それぞれにまつわる口承・古い記録は、本作のために創作したものです。実在する日本の民間伝承や歴史資料、地域に伝わる記録ではありません。",
   "credits": [
     {
       "role": "Illustration, script and editing",
@@ -42,7 +48,14 @@
       {
         "type": "list",
         "ordered": true,
-        "items": ["上葉山", "水好鬼", "須賀山", "江花師", "下津賀", "保外神"]
+        "items": [
+          "上葉山",
+          "水好鬼",
+          "須賀山",
+          "江花師",
+          "下津賀",
+          "保外神"
+        ]
       }
     ]
   },
@@ -94,7 +107,14 @@
         {
           "type": "list",
           "ordered": false,
-          "items": ["上葉山", "水好鬼", "須賀山", "江花師", "下津賀", "保外神"]
+          "items": [
+            "上葉山",
+            "水好鬼",
+            "須賀山",
+            "江花師",
+            "下津賀",
+            "保外神"
+          ]
         },
         {
           "type": "paragraph",
