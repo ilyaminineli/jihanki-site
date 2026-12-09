@@ -21,6 +21,33 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           persistence: "none",
           returnContext: "source-record"
         }
+
+        {
+          id: "open-place-in-atlas",
+          label: "OPEN PLACE IN ATLAS",
+          description:
+            "Open the reviewed place membership in the existing Memory Map. Shared place membership is geographic context, not proof of a shared event.",
+          handlerId: "machine.open-record-atlas-view",
+          view: "territory",
+          preconditions: ["record-has-place", "archive-view-available"],
+          unavailableText:
+            "A reviewed place view is unavailable for this record or current machine state.",
+          persistence: "none",
+          returnContext: "source-record"
+        },
+        {
+          id: "open-date-in-chronicle",
+          label: "OPEN DATE IN CHRONICLE",
+          description:
+            "Open this record's catalogue date with its recorded precision. The date is not automatically an event date or inscription date.",
+          handlerId: "machine.open-record-atlas-view",
+          view: "chronicle",
+          preconditions: ["record-has-date", "archive-view-available"],
+          unavailableText:
+            "A parseable catalogue date is unavailable for this record or current machine state.",
+          persistence: "none",
+          returnContext: "source-record"
+        }
       ]
     },
     {
@@ -39,6 +66,33 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           ],
           unavailableText:
             "Source connections are unavailable in the current machine state.",
+          persistence: "none",
+          returnContext: "source-record"
+        }
+
+        {
+          id: "open-place-in-atlas",
+          label: "OPEN PLACE IN ATLAS",
+          description:
+            "Open the reviewed place membership in the existing Memory Map. Shared place membership is geographic context, not proof of a shared event.",
+          handlerId: "machine.open-record-atlas-view",
+          view: "territory",
+          preconditions: ["record-has-place", "archive-view-available"],
+          unavailableText:
+            "A reviewed place view is unavailable for this record or current machine state.",
+          persistence: "none",
+          returnContext: "source-record"
+        },
+        {
+          id: "open-date-in-chronicle",
+          label: "OPEN DATE IN CHRONICLE",
+          description:
+            "Open this record's catalogue date with its recorded precision. The date is not automatically an event date or inscription date.",
+          handlerId: "machine.open-record-atlas-view",
+          view: "chronicle",
+          preconditions: ["record-has-date", "archive-view-available"],
+          unavailableText:
+            "A parseable catalogue date is unavailable for this record or current machine state.",
           persistence: "none",
           returnContext: "source-record"
         }

@@ -27,6 +27,8 @@ const collectionScripts = [
   "data/relationships/trails.js",
   "data/relationships/events.js",
   "js/relationships.js",
+  "js/geography.js",
+  "js/temporal.js",
   "data/experience/profiles.js",
   "js/experience-runtime.js",
 ];
@@ -72,7 +74,7 @@ context.JIHANKI_MACHINE = {
     const allowed = (context.JIHANKI_ATLAS?.views?.() || []).some(
       (entry) => entry.id === view,
     );
-    return hasLinks && allowed
+    return record && allowed && (view !== "constellations" || hasLinks)
       ? { available: true, reason: null }
       : {
           available: false,

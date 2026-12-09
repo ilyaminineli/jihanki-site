@@ -18,8 +18,18 @@ function fixture({
   sourceRecordOpen = true,
 } = {}) {
   const records = [
-    { id: "photo-251", title: "Uno-Misaki Tunnel / Portal" },
-    { id: "photo-206", title: "Uno-Misaki Tunnel / Interior" },
+    {
+      id: "photo-251",
+      title: "Uno-Misaki Tunnel / Portal",
+      date: "2026-08-03T20:15",
+      metadata: { locations: ["Uno-Misaki Tunnel", "Yamanashi"] },
+    },
+    {
+      id: "photo-206",
+      title: "Uno-Misaki Tunnel / Interior",
+      date: "2026-07-25T19:41",
+      metadata: { locations: ["Uno-Misaki Tunnel", "Yamanashi"] },
+    },
     { id: "daily-2026-07-25", title: "Water / Uno-Misaki" },
     { id: "sound-12", title: "Bicycle bell" },
     { id: "tunnel", title: "TUNNEL" },
@@ -40,6 +50,16 @@ function fixture({
         return relationshipAvailable && record?.id ? [{ id: "photo-251" }] : [];
       },
     },
+    JIHANKI_GEOGRAPHY: {
+      locations(record) { return record?.metadata?.locations || []; },
+    },
+    JIHANKI_TEMPORAL: {
+      parseDate(value) {
+        return typeof value === "string" && /^\\d{4}(?:-\\d{2}(?:-\\d{2}(?:T\\d{2}:\\d{2})?)?)?$/.test(value)
+          ? { raw: value, precision: value.length === 4 ? "year" : value.length === 7 ? "month" : value.length === 10 ? "day" : "minute" }
+          : null;
+      },
+    },
     JIHANKI_MACHINE: {
       getState() {
         return {
@@ -50,8 +70,11 @@ function fixture({
         };
       },
       canOpenAtlasFromRecord(view, recordId) {
-        if (!sourceIsOpen || recordId !== "photo-251") {
+        if (!sourceIsOpen || !records.some((record) => record.id === recordId)) {
           return { available: false, reason: "source-record-not-open" };
+        }
+        if (!["constellations", "territory", "chronicle"].includes(view)) {
+          return { available: false, reason: "unsupported-atlas-view" };
         }
         return { available: true, reason: null };
       },
@@ -94,14 +117,16 @@ test("the pilot attaches one reusable contextual handler to the five existing Me
       "tunnel",
     ].sort(),
   );
-  assert.deepEqual(Array.from(api.handlerIds), ["machine.open-record-connections"]);
-  assert.ok(
-    profiles.every(
-      (profile) =>
-        profile.affordances.length === 1 &&
-        profile.affordances[0].handlerId === "machine.open-record-connections",
-    ),
-  );
+  assert.deepEqual(Array.from(api.handlerIds).sort(), [
+    "machine.open-record-atlas-view",
+    "machine.open-record-connections",
+  ]);
+  assert.ok(profiles.every((profile) =>
+    profile.affordances[0].handlerId === "machine.open-record-connections"
+  ));
+  assert.equal(profiles.find((profile) => profile.entity.id === "photo-251").affordances.length, 3);
+  assert.equal(profiles.find((profile) => profile.entity.id === "photo-206").affordances.length, 3);
+  assert.ok(profiles.filter((profile) => !["photo-251", "photo-206"].includes(profile.entity.id)).every((profile) => profile.affordances.length === 1));
   assert.equal(
     api.validateProfiles(
       window.JIHANKI_EXPERIENCE_PROFILES,
@@ -109,6 +134,35 @@ test("the pilot attaches one reusable contextual handler to the five existing Me
     ).length,
     0,
   );
+});
+
+test("verified place and catalogue-date affordances use only the finite Atlas views", () => {
+  const { api, calls, window } = fixture();
+  const portal = window.JIHANKI_EXPERIENCE_PROFILES.profiles.find((profile) => profile.entity.id === "photo-251");
+  const place = portal.affordances.find((affordance) => affordance.id === "open-place-in-atlas");
+  const chronicle = portal.affordances.find((affordance) => affordance.id === "open-date-in-chronicle");
+  assert.equal(place.view, "territory");
+  assert.equal(chronicle.view, "chronicle");
+  assert.ok(api.resolveAffordances("photo-251").every((entry) => entry.available));
+  assert.equal(api.execute(portal.id, place.id, "photo-251").accepted, true);
+  assert.equal(api.execute(portal.id, chronicle.id, "photo-251").accepted, true);
+  assert.deepEqual(JSON.parse(JSON.stringify(calls.slice(-2))), [
+    ["territory", { recordId: "photo-251", focusRecordId: "photo-251" }, "photo-251"],
+    ["chronicle", { recordId: "photo-251", focusRecordId: "photo-251" }, "photo-251"],
+  ]);
+
+  const invalid = structuredClone(portal);
+  invalid.affordances.find((entry) => entry.id === "open-place-in-atlas").view = "map";
+  assert.ok(api.validateProfiles({ schemaVersion: 1, profiles: [invalid] }, new Set(["photo-251"])).some((error) => error.includes("view must be territory or chronicle")));
+});
+
+test("place and date preconditions keep incomplete source records out of location and chronology actions", () => {
+  const { api, records } = fixture();
+  records[0].metadata.locations = [];
+  records[0].date = "unknown";
+  const resolved = api.resolveAffordances("photo-251");
+  assert.equal(resolved.find((entry) => entry.id === "open-place-in-atlas").reason, "no-reviewed-place-membership");
+  assert.equal(resolved.find((entry) => entry.id === "open-date-in-chronicle").reason, "no-parseable-catalogue-date");
 });
 
 test("profile validation rejects unknown records, handlers, preconditions and duplicate identities", () => {

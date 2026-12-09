@@ -18,6 +18,25 @@
         );
       },
     }),
+    "machine.open-record-atlas-view": Object.freeze({
+      persistence: "none",
+      returnContext: "source-record",
+      execute({ record, affordance }) {
+        const view = affordance?.view;
+        if (view !== "territory" && view !== "chronicle") {
+          return { accepted: false, reason: "unsupported-atlas-view" };
+        }
+        const machine = root.JIHANKI_MACHINE;
+        if (typeof machine?.openAtlasFromRecord !== "function") {
+          return { accepted: false, reason: "machine-handler-unavailable" };
+        }
+        return machine.openAtlasFromRecord(
+          view,
+          { recordId: record.id, focusRecordId: record.id },
+          record.id,
+        );
+      },
+    }),
   });
 
   const PRECONDITIONS = Object.freeze({
@@ -30,10 +49,23 @@
             reason: "no-source-relationships",
           };
     },
-    "archive-view-available"({ record }) {
+    "record-has-place"({ record }) {
+      const places = root.JIHANKI_GEOGRAPHY?.locations?.(record) || [];
+      return places.length
+        ? { available: true }
+        : { available: false, reason: "no-reviewed-place-membership" };
+    },
+    "record-has-date"({ record }) {
+      const parsed = root.JIHANKI_TEMPORAL?.parseDate?.(record?.date);
+      return parsed
+        ? { available: true }
+        : { available: false, reason: "no-parseable-catalogue-date" };
+    },
+    "archive-view-available"({ record, affordance }) {
       const machine = root.JIHANKI_MACHINE;
+      const view = affordance?.view || "constellations";
       const availability = machine?.canOpenAtlasFromRecord?.(
-        "constellations",
+        view,
         record?.id,
       );
       return availability?.available
@@ -56,6 +88,7 @@
     "unavailableText",
     "persistence",
     "returnContext",
+    "view",
   ]);
 
   const escapeHTML = (value) =>
@@ -168,6 +201,12 @@
             errors.push(affordancePath + ".returnContext does not match its handler");
           }
         }
+        if (affordance.handlerId === "machine.open-record-atlas-view") {
+          if (affordance.view !== "territory" && affordance.view !== "chronicle")
+            errors.push(affordancePath + ".view must be territory or chronicle for the Atlas-view handler");
+        } else if (affordance.view != null) {
+          errors.push(affordancePath + ".view is only supported by the Atlas-view handler");
+        }
         if (!Array.isArray(affordance.preconditions)) {
           errors.push(affordancePath + ".preconditions must be an array");
         } else {
@@ -203,7 +242,7 @@
         const blocked = (affordance.preconditions || [])
           .map((id) =>
             PRECONDITIONS[id]
-              ? PRECONDITIONS[id]({ record })
+              ? PRECONDITIONS[id]({ record, affordance })
               : { available: false, reason: "unknown-precondition" },
           )
           .find((result) => !result.available);
@@ -214,6 +253,7 @@
           label: affordance.label,
           description: affordance.description,
           handlerId: affordance.handlerId,
+          view: affordance.view || null,
           unavailableText: affordance.unavailableText,
           available: !blocked,
           reason: blocked?.reason || null,
@@ -309,6 +349,7 @@
       entityId: record.id,
       handlerId: affordance.handlerId,
       persistence: affordance.persistence,
+      view: affordance.view || null,
     });
     return { accepted: true, reason: null };
   }
