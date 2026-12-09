@@ -162,14 +162,14 @@ test("physical B1–B8 labels are compact uppercase names and preserve full worl
     "Open the documentary photograph",
     "the authored description remains unchanged for reading and accessible descriptions",
   );
-  assert.equal(resolveCabinetTraceSymbol({ id: "service-seam" }), "↪");
-  assert.equal(resolveCabinetTraceSymbol({ id: "archive-thread-entry" }), "⛓");
-  assert.equal(resolveCabinetTraceSymbol({ id: "channel-return" }), "↩");
+  assert.equal(resolveCabinetTraceSymbol(scene("cabinet-forecourt").spots.find((spot) => spot.id === "service-seam")), "↪");
+  assert.equal(resolveCabinetTraceSymbol(scene("cabinet-forecourt").spots.find((spot) => spot.id === "archive-thread-entry")), "⛓");
+  assert.equal(resolveCabinetTraceSymbol(scene("machine-interior").spots.find((spot) => spot.id === "channel-return")), "↩");
   assert.equal(
-    resolveCabinetTraceSymbol({ id: "return-from-memory-weave" }),
+    resolveCabinetTraceSymbol(scene("memory-weave").spots.find((spot) => spot.id === "return-from-memory-weave")),
     "↩",
   );
-  assert.equal(resolveCabinetTraceSymbol({ id: "photo-two" }), "");
+  assert.equal(resolveCabinetTraceSymbol(scene("cabinet-forecourt").spots.find((spot) => spot.id === "photo-two")), "");
 });
 
 test("Return Seam and Archive Link both enter their declared scenes and return without losing visits", async () => {
