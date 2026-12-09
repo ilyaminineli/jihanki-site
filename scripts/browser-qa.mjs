@@ -226,6 +226,28 @@ async function runViewport(browser, spec) {
   if (!homepage.machineState)
     fail(spec.name + ": machine controller did not initialise.");
 
+  const homeActionAudit = await page.evaluate(() => {
+    const row = document.querySelector("#screen-content .home-actions");
+    const collection = row?.querySelector('[data-home-action="collection"]');
+    const search = row?.querySelector('[data-home-action="search"]');
+    const sound = row?.querySelector(".home-audio");
+    const rect = (element) => {
+      const box = element?.getBoundingClientRect();
+      return box ? { width: Math.round(box.width * 10) / 10, height: Math.round(box.height * 10) / 10 } : null;
+    };
+    return { row: rect(row), collection: rect(collection), search: rect(search), sound: rect(sound) };
+  });
+  if (!homeActionAudit.collection || !homeActionAudit.search || !homeActionAudit.sound)
+    fail(spec.name + ": HOME is missing one of its three secondary controls.");
+  else {
+    if (Math.abs(homeActionAudit.collection.height - homeActionAudit.search.height) > 1)
+      fail(spec.name + ": Collection and Search do not share a consistent button height.");
+    if (Math.abs(homeActionAudit.sound.width - homeActionAudit.sound.height) > 1)
+      fail(spec.name + ": the home sound pictogram is not square.");
+    if (homeActionAudit.sound.height > Math.max(homeActionAudit.collection.height, homeActionAudit.search.height) + 1)
+      fail(spec.name + ": the compact sound pictogram is larger than the adjacent home actions.");
+  }
+
   const cabinetMetrics = await inspectOverflow(page, spec.name + " cabinet");
   const cabinetLinks = await validateLocalAnchors(page, spec.name + " cabinet");
   const cabinetAxe = await scanAxe(page, spec.name + " cabinet home");

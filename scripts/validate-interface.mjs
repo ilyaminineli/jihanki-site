@@ -335,14 +335,16 @@ requireText(
 const homeActions = blockFor(screenCss, "#screen-content .home-boot .home-actions {");
 const homeTextButtons = blockFor(screenCss, "#screen-content .home-boot .home-actions > button:not(.home-audio) {");
 const homeAudioButton = blockFor(screenCss, "#screen-content .home-boot .home-actions > .home-audio {");
-requireText(homeActions, /grid-template-columns:\s*minmax\(0,\s*1fr\)\s+minmax\(0,\s*1fr\)\s+52px/,
-  "The home action row must balance Collection and Search beside the square sound control.");
-requireText(homeTextButtons, /min-height:\s*52px;[\s\S]*?height:\s*52px/,
-  "Collection and Search must share equal, full-height action targets.");
-requireText(homeAudioButton, /width:\s*52px;[\s\S]*?height:\s*52px/,
-  "The SOUND ON/OFF control must be a square pictogram target.");
-requireText(screenCss, /\.home-audio-icon\s*\{[^}]*width:\s*22px;[^}]*height:\s*22px/s,
-  "The square sound control must render a compact 22px speaker pictogram.");
+requireText(homeActions, /grid-template-columns:\s*minmax\(0,\s*1fr\)\s+minmax\(0,\s*1fr\)\s+26px/,
+  "The home action row must balance Collection and Search beside a compact square sound control.");
+requireText(homeActions, /width:\s*min\(100%,\s*214px\)/,
+  "The home action row must align to the primary Atlas button measure.");
+requireText(homeTextButtons, /min-height:\s*26px;[\s\S]*?height:\s*26px/,
+  "Collection and Search must share equal compact CRT-scale action targets.");
+requireText(homeAudioButton, /width:\s*26px;[\s\S]*?height:\s*26px/,
+  "The SOUND ON/OFF control must be a compact square pictogram target.");
+requireText(screenCss, /\.home-audio-icon\s*\{[^}]*width:\s*13px;[^}]*height:\s*13px/s,
+  "The sound control pictogram must remain visually subordinate to the text actions.");
 requireText(machine, /class="home-audio-icon"/,
   "The home sound toggle must render its speaker pictogram.");
 requireText(machine, /home-audio-muted-mark/,
