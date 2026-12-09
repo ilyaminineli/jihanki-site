@@ -380,12 +380,18 @@
         {
           "id": "relayPowered",
           "flagId": "cooling-relay-on",
-          "initialValue": false
+          "initialValue": false,
+          "contextLabel": "STATE",
+          "onLabel": "VIBRATING",
+          "offLabel": "IDLE"
         },
         {
           "id": "threePulseCycle",
           "flagId": "three-pulse-cycle-selected",
-          "initialValue": false
+          "initialValue": false,
+          "contextLabel": "CYCLE",
+          "onLabel": "THREE / REST",
+          "offLabel": "STEADY"
         }
       ],
       "states": [

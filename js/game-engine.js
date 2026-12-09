@@ -194,6 +194,17 @@
         }
         if (typeof dimension.initialValue !== "boolean")
           errors.push(dimensionPath + ".initialValue must be boolean");
+        const contextLabels = [dimension.contextLabel, dimension.onLabel, dimension.offLabel];
+        if (contextLabels.some((value) => value != null)) {
+          if (!contextLabels.every((value) => text(value)))
+            errors.push(dimensionPath + ".contextLabel, onLabel and offLabel must be supplied together");
+          if (dimension.contextLabel && dimension.contextLabel.length > 24)
+            errors.push(dimensionPath + ".contextLabel must be 24 characters or fewer");
+          if (dimension.onLabel && dimension.onLabel.length > 32)
+            errors.push(dimensionPath + ".onLabel must be 32 characters or fewer");
+          if (dimension.offLabel && dimension.offLabel.length > 32)
+            errors.push(dimensionPath + ".offLabel must be 32 characters or fewer");
+        }
       }
       const states = Array.isArray(mechanism.states) ? mechanism.states : [];
       const stateIds = new Set();

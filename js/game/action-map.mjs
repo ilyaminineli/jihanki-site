@@ -200,12 +200,15 @@ function contextTools(context) {
         label: String(spot.shortLabel || spot.label || spot.id).toUpperCase(),
         accessibleName: spot.accessibleName || spot.label || spot.id,
         disabled: input.operation !== "toggle",
-        reason:
-          (currentValue ? spot.onText : spot.offText) ||
-          activeState?.label ||
-          (input.operation !== "toggle"
+        reason: [
+          dimension.contextLabel && (currentValue ? dimension.onLabel : dimension.offLabel)
+            ? "CURRENT " + dimension.contextLabel.toUpperCase() + " / " + (currentValue ? dimension.onLabel : dimension.offLabel)
+            : "",
+          (currentValue ? spot.onText : spot.offText) || activeState?.label || "",
+          input.operation !== "toggle"
             ? "This mechanism input is not supported by the current cabinet controls."
-            : "Current mechanism state is available."),
+            : "",
+        ].filter(Boolean).join(" — ") || "Current mechanism state is available.",
       });
     }
   }

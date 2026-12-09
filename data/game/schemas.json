@@ -198,6 +198,21 @@
         },
         "initialValue": {
           "type": "boolean"
+        },
+        "contextLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "onLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "offLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
         }
       }
     },
