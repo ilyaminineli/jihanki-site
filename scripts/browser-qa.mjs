@@ -3085,13 +3085,13 @@ async function runViewport(browser, spec) {
     timeout: 10000,
   });
   await page.waitForTimeout(60);
-  const cueCountBeforeAtlasLens = await page.evaluate(
-    () => window.__jihankiButtonCueCount || 0,
+  const buttonCallsBeforeAtlasLens = await page.evaluate(
+    () => window.__jihankiButtonSfxCallCount || 0,
   );
   await activate(page.locator('#artifact [data-atlas-view="chronicle"]'));
   await page.waitForFunction(
-    (before) => (window.__jihankiButtonCueCount || 0) > before,
-    cueCountBeforeAtlasLens,
+    (before) => (window.__jihankiButtonSfxCallCount || 0) > before,
+    buttonCallsBeforeAtlasLens,
     { timeout: 5000 },
   );
   await page
