@@ -3577,6 +3577,17 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 5000 },
   );
+  // Keep this baseline HOME transition deterministic without changing the
+  // machine's rare authored anomaly behaviour for the rest of the session.
+  await page.evaluate(() => {
+    const anomalies = window.JIHANKI_ANOMALIES;
+    if (!anomalies?.maybe) return;
+    const originalMaybe = anomalies.maybe;
+    anomalies.maybe = (trigger) => {
+      anomalies.maybe = originalMaybe;
+      return false;
+    };
+  });
   // The physical HOME control becomes available again after X closes the panel.
   await activate(page.locator("#home-button"));
   await page.waitForFunction(
