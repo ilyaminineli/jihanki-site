@@ -53,6 +53,26 @@ The field-work connection keeps the diary's 25 July date, while `sound-12` and `
 | Field sound and audiovisual work retain year-only date precision | PASS — regression test |
 | Human interpretation of source relationships and uncertainty | OPEN — uncoached review still required |
 
+### A02 — alternate archive routes (automated source-backed check)
+
+The canonical portal record is now exercised through the repository's real archive collections and the existing route projections, without loading the game engine:
+
+- PHOTO category still contains `photo-251`.
+- Search for Uno-Misaki Tunnel returns both dated photographs.
+- Atlas / Constellations exposes the curated cross-date link from the portal to the interior.
+- Atlas / Territory resolves the named place and indexes the same canonical records.
+- Atlas / Chronicle exposes both exact catalogue capture dates at minute precision.
+
+The check demonstrates independent route availability at the rendering/API layer; it does not establish that an unfamiliar visitor discovers or understands all routes without coaching.
+
+| A02 automated subcheck | Result |
+| --- | --- |
+| PHOTO category and search return canonical portal/interior records | PASS — real-data integration test |
+| Constellations exposes the source-backed cross-date relationship | PASS — real-data integration test |
+| Territory exposes the shared named-place record index | PASS — real-data integration test |
+| Chronicle retains both minute-precision dates | PASS — real-data integration test |
+| Uncoached visitor route choice and comprehension | OPEN — participant review required |
+
 ## 4. Automated evidence already available
 
 The existing suite already exercises the major seams. Keep these tests as regression gates; do not replace them with a new end-to-end architecture:
@@ -61,6 +81,7 @@ The existing suite already exercises the major seams. Keep these tests as regres
 - `tests/cabinet-host-interaction.test.mjs`, `tests/game-action-bank-handoff.test.mjs`, `tests/game-trace-navigation.test.mjs` — cabinet integration, action ownership and contextual returns.
 - `tests/game-engine-core.test.mjs`, `tests/game-engine-save.test.mjs`, `tests/game-storage-domain-integration.test.mjs` — reversible mechanics, save/reload and persistence boundaries.
 - `tests/m16-source-integrity.test.mjs`, `tests/game-archive-connections.test.mjs` — canonical five-record Memory Weave membership, cross-date tunnel photographs, authored relationship endpoints and year-only sound/work date precision.
+- `tests/m16-route-diversity.test.mjs` — real-data access through PHOTO, search, Atlas / Constellations, Territory and Chronicle without loading the optional game engine.
 - `tests/audio-session.test.mjs`, `tests/soundscape-handoff.test.mjs`, `tests/pocket-dialog-accessibility.test.mjs` — mute/audio ownership and dialog keyboard/accessibility contracts.
 - `scripts/browser-qa.mjs` — desktop/mobile Chromium, axe checks, responsive and reduced-motion checkpoints.
 

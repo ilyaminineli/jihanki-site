@@ -397,3 +397,6 @@ The [M16 Integrated Experience Acceptance brief](../implementation/M16_INTEGRATE
 
 
 **M16-A01 source reconciliation — 9 December 2026:** an exact-head comparison found that the Memory Weave description incorrectly grouped the 25 July interior photograph (`photo-206`) and 3 August portal photograph (`photo-251`) into one 25 July visit. The canonical archive and curated record graph agree that these are separate dated captures of the same named Uno-Misaki Tunnel. The game-world connection and scene description now preserve that distinction. A new integration test resolves all five scene IDs to canonical archive records, validates both connection endpoints, and protects year-only date precision for `sound-12` and `tunnel`. Automated A01 subchecks pass; human interpretation and uncoached comprehension remain open.
+
+
+**M16-A02 alternate-route checkpoint — 9 December 2026:** a new real-data integration test loads the existing canonical archive collections, relationship graph and Atlas/Chronicle modules, then checks that the Uno-Misaki portal/interior sources remain reachable through PHOTO, search, Constellations, Territory and Chronicle without loading the game engine. Automated route availability is covered; first-time visitor route choice and comprehension remain open for uncoached review.
