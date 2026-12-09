@@ -215,6 +215,9 @@ async function runViewport(browser, spec) {
   await page.route("https://fonts.gstatic.com/**", (route) => route.abort());
 
   await context.addInitScript(() => {
+    try {
+      performance.setResourceTimingBufferSize(2000);
+    } catch (_) {}
     const tasks = [];
     window.__jihankiPerformanceTasks = tasks;
     window.__jihankiLongTaskObserverSupported = false;
@@ -3803,60 +3806,6 @@ async function runViewport(browser, spec) {
     atlasAudio: atlasAudioAudit,
   });
 
-  // Aokigahara standalone page: real image, section navigation and internal links.
-  await page.goto(new URL("/projects/aokigahara/", baseUrl).toString(), {
-    waitUntil: "domcontentloaded",
-  });
-  await page
-    .locator("#main-content")
-    .waitFor({ state: "attached", timeout: 10000 });
-  await page.waitForTimeout(250);
-  const project = await page.evaluate(() => {
-    const main = document.querySelector("main");
-    const image = main?.querySelector("img");
-    const nav = document.querySelector('nav[aria-label="Page sections"]');
-    const anchors = [...(nav?.querySelectorAll('a[href^="#"]') || [])];
-    return {
-      title: document.title,
-      heading: main?.querySelector("h1")?.textContent?.trim() || "",
-      imageLoaded: Boolean(image?.complete && image.naturalWidth > 0),
-      sectionLinks: anchors.length,
-      missingAnchors: anchors
-        .map((link) => link.getAttribute("href").slice(1))
-        .filter((id) => !document.getElementById(id)),
-      audioPlayers: main?.querySelectorAll("audio[controls]").length || 0,
-    };
-  });
-  if (!project.heading) fail(spec.name + ": Aokigahara has no main heading.");
-  if (!project.imageLoaded)
-    fail(spec.name + ": Aokigahara cover image did not load.");
-  if (project.missingAnchors.length)
-    fail(
-      spec.name +
-        ": broken Aokigahara section anchors: " +
-        project.missingAnchors.join(", "),
-    );
-  if (!project.audioPlayers)
-    warn(spec.name + ": no native audio players were found on Aokigahara.");
-  const projectMetrics = await inspectOverflow(page, spec.name + " Aokigahara");
-  const projectLinks = await validateLocalAnchors(
-    page,
-    spec.name + " Aokigahara",
-  );
-  const projectAxe = await scanAxe(page, spec.name + " Aokigahara");
-  await page.screenshot({
-    path: resolve(outputDir, spec.name + "-aokigahara.png"),
-    fullPage: true,
-    animations: "disabled",
-  });
-
-  if (pageErrors.length)
-    fail(spec.name + ": browser/page errors: " + pageErrors.join(" | "));
-  if (failedLocalRequests.length)
-    fail(
-      spec.name + ": failed local requests: " + failedLocalRequests.join(" | "),
-    );
-
   const performanceAudit = await page.evaluate(() => {
     const round = (value) =>
       Number.isFinite(value) ? Math.round(value * 100) / 100 : null;
@@ -3948,6 +3897,62 @@ async function runViewport(browser, spec) {
       },
     };
   });
+
+  // Aokigahara standalone page: real image, section navigation and internal links.
+  await page.goto(new URL("/projects/aokigahara/", baseUrl).toString(), {
+    waitUntil: "domcontentloaded",
+  });
+  await page
+    .locator("#main-content")
+    .waitFor({ state: "attached", timeout: 10000 });
+  await page.waitForTimeout(250);
+  const project = await page.evaluate(() => {
+    const main = document.querySelector("main");
+    const image = main?.querySelector("img");
+    const nav = document.querySelector('nav[aria-label="Page sections"]');
+    const anchors = [...(nav?.querySelectorAll('a[href^="#"]') || [])];
+    return {
+      title: document.title,
+      heading: main?.querySelector("h1")?.textContent?.trim() || "",
+      imageLoaded: Boolean(image?.complete && image.naturalWidth > 0),
+      sectionLinks: anchors.length,
+      missingAnchors: anchors
+        .map((link) => link.getAttribute("href").slice(1))
+        .filter((id) => !document.getElementById(id)),
+      audioPlayers: main?.querySelectorAll("audio[controls]").length || 0,
+    };
+  });
+  if (!project.heading) fail(spec.name + ": Aokigahara has no main heading.");
+  if (!project.imageLoaded)
+    fail(spec.name + ": Aokigahara cover image did not load.");
+  if (project.missingAnchors.length)
+    fail(
+      spec.name +
+        ": broken Aokigahara section anchors: " +
+        project.missingAnchors.join(", "),
+    );
+  if (!project.audioPlayers)
+    warn(spec.name + ": no native audio players were found on Aokigahara.");
+  const projectMetrics = await inspectOverflow(page, spec.name + " Aokigahara");
+  const projectLinks = await validateLocalAnchors(
+    page,
+    spec.name + " Aokigahara",
+  );
+  const projectAxe = await scanAxe(page, spec.name + " Aokigahara");
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-aokigahara.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+
+  if (pageErrors.length)
+    fail(spec.name + ": browser/page errors: " + pageErrors.join(" | "));
+  if (failedLocalRequests.length)
+    fail(
+      spec.name + ": failed local requests: " + failedLocalRequests.join(" | "),
+    );
+
+
 
   report.viewports.push({
     name: spec.name,
