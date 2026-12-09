@@ -209,6 +209,8 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 
 **Implementation checkpoint — 9 December 2026:** the versioned profile runtime covers five canonical Memory Weave records with finite connection and Atlas-view handlers. The place handler now opens the first indexed canonical location belonging to the open source record, with machine-boundary validation and exact source return. Automated and browser acceptance is running; this checkpoint does not mark M14 complete.
 
+**Automated implementation checkpoint — 9 December 2026:** the five-record profile runtime and finite connection/Atlas handlers are exercised by the exact-head browser flow. The place affordance opens the first indexed canonical place attached to the open source record; the Chronicle affordance preserves a focused source and returns to that exact source record. Exact-head desktop/mobile browser and archive validation pass at `76802f869140f6c8e93ae0cf066a31cf597918d2`. Human/assistive-technology acceptance is not implied.
+
 ## M15 — Deterministic machine and environmental systems
 
 **Purpose:** Make the cabinet and its connected spaces respond coherently through authored, understandable rules.
@@ -227,6 +229,8 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 - Every systemic response has an explicit trigger, state owner, feedback, persistence and reset rule.
 - A visitor can understand why the machine changed, even if its artistic meaning remains open.
 - Save compatibility, mute, foreground audio, keyboard/touch, reduced motion and recovery paths are preserved.
+
+**Implementation checkpoint — 9 December 2026:** M15-A's Three Marks mechanism remains a four-state, two-input finite model derived from version-one save flags. M15-B now has an integrated production-engine storage test proving that relay/cycle flags survive export/import and reload while Receipt, Collection, Museum and canonical archive data remain separate; reset clears only the game-engine namespace. The exact-head workflow passes 272/272 regression tests plus archive validation and desktop/mobile Chromium. M15 remains in progress for the complete system-owner, feedback, recovery and human/device audit.
 
 ## M16 — Integrated archive-first immersive-sim slice
 
@@ -250,6 +254,31 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 - Quiet browsing and listening remain valid complete experiences.
 - Documentary truth, recollection, inference, uncertainty, interpretation, fiction and visitor notes remain distinguishable.
 - The slice demonstrates understandable state changes and reversible failure/recovery.
+
+## M16 — Integrated archive-first immersive-sim slice
+
+**Purpose:** Prove that the archive, machine and contextual interactions form one explorable world through a single, well-supported source cluster.
+
+**Work**
+
+- Select a cluster only after its event, date, place and relationship evidence has passed M11–M12 review.
+- Start from the actual records and the visitor's possible approaches: map, chronology, category, search, relationship, comparison, listening, collection or an in-cabinet scene.
+- Design more than one supported way to reach meaningful understanding or change state. Do not force all visitors through one quest chain.
+- Use spatial composition, objects, sound, mechanism and machine response only where the source material or machine rules justify them.
+- Make an individual record encounter worthwhile without requiring puzzle completion.
+- Keep any authored impossible space or fictional mechanism identifiable as fiction, and ensure its rules remain internally consistent.
+- Rework or retain existing investigations based on M11 evidence; do not presume that more rooms, collectibles, lore or UI are required.
+
+**Acceptance**
+
+- The experience is wholly inside the existing cabinet and uses canonical IDs.
+- Visitors can discover the cluster through multiple legitimate routes.
+- The archive, place, chronology, sound and machine response feel like one coherent world.
+- Quiet browsing and listening remain valid complete experiences.
+- Documentary truth, recollection, inference, uncertainty, interpretation, fiction and visitor notes remain distinguishable.
+- The slice demonstrates understandable state changes and reversible failure/recovery.
+
+**Automated route checkpoint — 9 December 2026:** the browser suite now verifies Chronicle → canonical `photo-251` → contextual date affordance → focused Atlas Chronicle → exact source return → restored Chronicle. Existing automated coverage also exercises Forecourt, Three Marks reversible failure/success, five Memory Weave sources, two evidence-qualified connections, Notebook provenance/reload, HOME and Atlas lens returns, audio mute and reduced motion. The exact-head archive/browser workflow passes on `76802f869140f6c8e93ae0cf066a31cf597918d2`. M16 remains in progress pending uncoached visitor observations and physical-device, assistive-technology, audible-output and owner acceptance.
 
 ## M17 — Human acceptance, stewardship and careful expansion
 

@@ -114,11 +114,19 @@ The slice uses the existing Forecourt, Return Channel and Memory Weave—not a n
 
 M16 is accepted only when the archive, machine state, visitor-local history and source relationships form one coherent environment. A successful quest flag alone is not enough.
 
-## Current acceptance boundary
+## Current acceptance boundary — exact shared-branch evidence, 9 December 2026
 
-Automated game tests at the previous exact branch head passed **246/246**. The same head's broader workflow still reported interface-contract findings and a Chromium timeout in its Sound Lab/return path; those are open integration defects, not waived checks. Real unfamiliar-player, physical-device, screen-reader, audible-output and owner acceptance have not been supplied.
+**Validated head:** `76802f869140f6c8e93ae0cf066a31cf597918d2` on `game-design`.
 
-This plan changes the priority of implementation, not the truth status of M11–M13 and not the requirement for M17 acceptance.
+- The archive workflow passed 272/272 tests, 71/71 domain checks and 4/4 supplemental checks. Production game validation, interface validation, archive/reference integrity and the 365-asset media manifest passed.
+- Desktop Chromium (1440 × 960) and mobile/touch Chromium (390 × 844) both passed with **zero browser errors and zero warnings**. The route suite covers Forecourt, Three Marks, all five Memory Weave sources, both evidence-qualified connections, Notebook provenance/reload, HOME/re-entry, Atlas place/Chronicle/Constellations/Trajectories, audio ownership/mute and the Chronicle-to-source contextual return.
+- The Chronicle route now explicitly exercises `photo-251` → `OPEN DATE IN CHRONICLE` → focused Atlas Chronicle → exact canonical source return → restoration of the Chronicle view.
+- The Sound Lab captures show the floating window at 90% viewport height on desktop and about 92% on mobile, with its own scroll region, the close control visible and the background cabinet isolated.
+- The M15-B storage integration test carries the Three Marks mechanism flags through export/import and reload, then resets only the game-engine namespace while receipts, archive Collection, Museum state and the canonical record remain unchanged.
+
+Automated evidence does **not** establish unfamiliar-player comprehension, physical-button/device ergonomics, real screen-reader use, audible-output acceptance or owner acceptance. Those remain separate human/device evidence gates for M11/M17; M14, M15 and M16 are not declared complete solely because CI is green.
+
+The performance diagnostics added to Chromium are observational. There is no agreed performance budget yet; use this run as a comparable baseline and investigate the mobile image/resource volume before setting thresholds.
 
 ## M15-A implementation checkpoint — deterministic mechanism model
 
@@ -136,3 +144,37 @@ The `OPEN PLACE IN ATLAS` affordance resolves the first location in a canonical 
 The runtime uses `JIHANKI_GEOGRAPHY.locations(record)` and `places()`; the machine boundary independently verifies that the requested place is both linked to the currently open canonical source record and present in the geography index. Unknown, unrelated or unsupported place requests fail closed. The Atlas return control restores the exact originating record. No canonical record or relationship is mutated.
 
 Acceptance added: runtime tests for first-place selection and unindexed-place rejection; machine-boundary contract tests; desktop/mobile browser coverage for opening the tunnel detail and returning to the same source record. M14 remains in progress pending exact-head archive/browser CI and human/assistive-technology acceptance.
+
+
+## M15-B implementation checkpoint — subsystem persistence and separation
+
+**Validated at exact head `76802f869140f6c8e93ae0cf066a31cf597918d2`.** The storage-domain integration test now carries the production Three Marks mechanism through the same lifecycle as visitor-owned Receipt, Collection and Museum state:
+
+1. Create a real receipt, collect the canonical `photo-02` record and keep it in the visitor Museum.
+2. Enter Return Channel, acquire `obj-carbon-slip`, operate the relay and pulse-cycle selector, and verify `relay-on-three-rest`.
+3. Export/import the version-one game save and reload the production engine; verify the current scene, game inventory and derived mechanism state are restored while all visitor-domain storage keys and the canonical archive record remain unchanged.
+4. Reset the engine and reload; only the three game-engine save/backup/recovery keys are cleared. Receipt, Collection and Museum values survive, while the new engine returns to the declared initial mechanism state.
+
+No save-schema, storage-key, archive-record or mechanism-rule change was required. This closes the cross-domain persistence test gap; M15 remains in progress until the wider owner/feedback/recovery audit and human/device evidence are accepted.
+
+## M16 route checkpoint — Chronicle entry and contextual return
+
+**Browser acceptance added:** from Atlas Chronicle, open canonical `photo-251` (`Uno-Misaki Tunnel — named portal`), invoke its `OPEN DATE IN CHRONICLE` affordance, verify the focused canonical record and the accessible Atlas dialog name, return to the exact source record, then restore the same Chronicle view. The subsequent Constellations search test explicitly uses its own `CONNECTION SEARCH` return control when Atlas has preserved a focused source across lenses.
+
+The exact-head desktop/mobile run passes this route along with the existing Forecourt, Three Marks, five-source Memory Weave, Notebook, HOME/re-entry, Atlas lens, audio/mute and reduced-motion coverage. M16 remains in progress pending the uncoached visitor observations and remaining human/device/assistive-tech evidence; no new room or factual archive relationship was introduced.
+
+## Performance baseline — scripted cabinet session
+
+The browser QA now captures navigation timing, same-origin resource transfer totals, largest assets and main-thread long tasks **before** it navigates to the separate Aokigahara project.
+
+| Diagnostic | Desktop 1440 × 960 | Mobile 390 × 844 |
+| --- | ---: | ---: |
+| DOM content loaded | 195 ms | 151 ms |
+| Load event | 195 ms | 153 ms |
+| Same-origin resources observed over the full scripted cabinet session | 135 | 185 |
+| Cumulative same-origin transfer bytes | 9.76 MB | 22.58 MB |
+| Image resources observed | 27 | 80 |
+| Long tasks observed | 4 | 4 |
+| Long-task total / maximum | 297 ms / 84 ms | 283 ms / 84 ms |
+
+The largest individual transfers include an archive PNG at about 898 KB, the machine image at about 691 KB, the ambient Opus loop at about 597 KB and several other archive images between roughly 0.5 and 0.6 MB. These are **whole scripted-session totals**, not the cost of a cold first paint and not measurements under production network throttling. The next performance slice should separate initial-viewport cost from lazy-loaded archive/session cost, audit responsive image delivery and caching, and preserve original documentary media as canonical sources.
