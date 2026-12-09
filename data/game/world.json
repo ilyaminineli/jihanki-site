@@ -257,7 +257,7 @@
         {
           "id": "thread-photo-portal",
           "label": "Open the named tunnel portal photograph",
-          "shortLabel": "PHOTO / PORTAL",
+          "shortLabel": "PORTAL PHOTO",
           "action": "archive-record",
           "archiveRecordId": "photo-251",
           "position": {
@@ -270,7 +270,7 @@
         {
           "id": "thread-photo-interior",
           "label": "Open the illuminated tunnel interior photograph",
-          "shortLabel": "PHOTO / INTERIOR",
+          "shortLabel": "INNER PHOTO",
           "action": "archive-record",
           "archiveRecordId": "photo-206",
           "position": {
@@ -283,7 +283,7 @@
         {
           "id": "thread-diary",
           "label": "Open the 25 July field diary",
-          "shortLabel": "DIARY / 25 JUL",
+          "shortLabel": "FIELD DIARY",
           "action": "archive-record",
           "archiveRecordId": "daily-2026-07-25",
           "position": {
@@ -296,7 +296,7 @@
         {
           "id": "thread-bell",
           "label": "Open the bicycle-bell recording",
-          "shortLabel": "SOUND / BELL",
+          "shortLabel": "BELL AUDIO",
           "action": "archive-record",
           "archiveRecordId": "sound-12",
           "position": {
@@ -310,7 +310,7 @@
         {
           "id": "thread-work",
           "label": "Open the TUNNEL audiovisual work",
-          "shortLabel": "WORK / TUNNEL",
+          "shortLabel": "TUNNEL WORK",
           "action": "archive-record",
           "archiveRecordId": "tunnel",
           "position": {
@@ -323,7 +323,7 @@
         {
           "id": "connect-tunnel-views",
           "label": "Connect the two tunnel views",
-          "shortLabel": "CONNECT / VIEWS",
+          "shortLabel": "LINK VIEWS",
           "action": "connect",
           "connectionId": "uno-misaki-two-views",
           "position": {
@@ -337,7 +337,7 @@
         {
           "id": "connect-field-work",
           "label": "Connect the visit, recording, and work",
-          "shortLabel": "CONNECT / FIELD",
+          "shortLabel": "FIELD LINK",
           "action": "connect",
           "connectionId": "uno-misaki-field-to-work",
           "position": {
@@ -351,7 +351,7 @@
         {
           "id": "return-from-memory-weave",
           "label": "Return to Cabinet Forecourt",
-          "shortLabel": "RETURN / HOME",
+          "shortLabel": "RETURN",
           "action": "enter",
           "targetSceneId": "cabinet-forecourt",
           "position": {

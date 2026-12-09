@@ -55,7 +55,7 @@ function fixture({
     },
     JIHANKI_TEMPORAL: {
       parseDate(value) {
-        return typeof value === "string" && /^\\d{4}(?:-\\d{2}(?:-\\d{2}(?:T\\d{2}:\\d{2})?)?)?$/.test(value)
+        return typeof value === "string" && /^\d{4}(?:-\d{2}(?:-\d{2}(?:T\d{2}:\d{2})?)?)?$/.test(value)
           ? { raw: value, precision: value.length === 4 ? "year" : value.length === 7 ? "month" : value.length === 10 ? "day" : "minute" }
           : null;
       },

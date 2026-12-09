@@ -2283,6 +2283,8 @@
     }
     const atlasView = event.target.closest("[data-atlas-view]");
     if (atlasView) {
+      window.JIHANKI_AUDIO.start();
+      playCabinetPressCue();
       const nextState = { ...atlasState };
       if (atlasView.hasAttribute("data-atlas-clear-record")) {
         nextState.recordId = null;
