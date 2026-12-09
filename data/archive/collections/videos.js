@@ -107,7 +107,7 @@ window.JIHANKI_ARCHIVE_GROUPS.videos = [
     group: "JAPAN / AUDIOVISUAL WORKS",
     file: "media/video/Tunnel.mp4",
     description:
-      "A video that imagines Uno-Misaki Tunnel as a recording device. In the film, its walls keep sounds of footsteps, coins, engines and bicycles.",
+      "A video that imagines Uno-Misaki Tunnel as a fictional recording device. In the film, its walls keep sounds of footsteps, coins, engines and bicycles.",
   },
   {
     id: "hotaru",

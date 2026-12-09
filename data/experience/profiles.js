@@ -14,7 +14,7 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           handlerId: "machine.open-record-connections",
           preconditions: ["record-has-relationships", "archive-view-available"],
           unavailableText:
-            "Source connections cannot be opened right now.",
+            "Source connections are unavailable right now.",
           persistence: "none",
           returnContext: "source-record",
         },
@@ -58,7 +58,7 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           handlerId: "machine.open-record-connections",
           preconditions: ["record-has-relationships", "archive-view-available"],
           unavailableText:
-            "Source connections cannot be opened right now.",
+            "Source connections are unavailable right now.",
           persistence: "none",
           returnContext: "source-record",
         },
@@ -102,7 +102,7 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           handlerId: "machine.open-record-connections",
           preconditions: ["record-has-relationships", "archive-view-available"],
           unavailableText:
-            "Source connections cannot be opened right now.",
+            "Source connections are unavailable right now.",
           persistence: "none",
           returnContext: "source-record",
         },
@@ -120,7 +120,7 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           handlerId: "machine.open-record-connections",
           preconditions: ["record-has-relationships", "archive-view-available"],
           unavailableText:
-            "Source connections cannot be opened right now.",
+            "Source connections are unavailable right now.",
           persistence: "none",
           returnContext: "source-record",
         },
@@ -138,7 +138,7 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           handlerId: "machine.open-record-connections",
           preconditions: ["record-has-relationships", "archive-view-available"],
           unavailableText:
-            "Source connections cannot be opened right now.",
+            "Source connections are unavailable right now.",
           persistence: "none",
           returnContext: "source-record",
         },
