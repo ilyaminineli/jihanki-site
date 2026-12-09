@@ -7,6 +7,10 @@ import { chromium } from "playwright";
 import { createRequire } from "node:module";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import {
+  analyzeResourceRequestSegments,
+  compareViewportImageRequests,
+} from "./performance-diagnostics.mjs";
 
 const require = createRequire(import.meta.url);
 const axeSource = await readFile(
@@ -27,6 +31,40 @@ const report = {
 };
 const fail = (message) => report.errors.push(message);
 const warn = (message) => report.warnings.push(message);
+
+async function capturePerformanceCheckpoint(page, label) {
+  return page.evaluate((checkpointLabel) => {
+    const resourceEntries = performance
+      .getEntriesByType("resource")
+      .filter((entry) => {
+        try {
+          return new URL(entry.name, location.href).origin === location.origin;
+        } catch (_) {
+          return false;
+        }
+      })
+      .map((entry) => ({
+        url: entry.name,
+        initiatorType: entry.initiatorType || "other",
+        encodedBytes: Number(entry.encodedBodySize || 0),
+        decodedBytes: Number(entry.decodedBodySize || 0),
+        transferBytes: Number(entry.transferSize || 0),
+        durationMs: Number.isFinite(entry.duration) ? entry.duration : 0,
+      }));
+    const checkpoint = {
+      label: checkpointLabel,
+      documentIndex: Number.isFinite(window.__jihankiDocumentIndex)
+        ? window.__jihankiDocumentIndex
+        : 0,
+      documentPath: location.pathname + location.search,
+      capturedAt: new Date().toISOString(),
+      resourceEntries,
+    };
+    // Each named checkpoint owns a disjoint resource-timing interval.
+    performance.clearResourceTimings();
+    return checkpoint;
+  }, label);
+}
 
 async function scanAxe(page, label) {
   await page.addScriptTag({ content: axeSource });
@@ -172,6 +210,7 @@ async function runViewport(browser, spec) {
     reducedMotion: "reduce",
   });
   const page = await context.newPage();
+  const performanceCheckpoints = [];
   const activate = async (locator) => {
     if (spec.mobile) await locator.tap({ timeout: 10000 });
     else await locator.click({ timeout: 10000 });
@@ -216,12 +255,17 @@ async function runViewport(browser, spec) {
 
   await context.addInitScript(() => {
     const performanceSessionKey = "__jihankiBrowserQaPerformanceSegments";
+    let documentIndex = 0;
     try {
       performance.setResourceTimingBufferSize(2000);
       if (!sessionStorage.getItem(performanceSessionKey)) {
         sessionStorage.setItem(performanceSessionKey, "[]");
       }
+      documentIndex = JSON.parse(
+        sessionStorage.getItem(performanceSessionKey) || "[]",
+      ).length;
     } catch (_) {}
+    window.__jihankiDocumentIndex = documentIndex;
     const tasks = [];
     window.__jihankiPerformanceTasks = tasks;
     window.__jihankiLongTaskObserverSupported = false;
@@ -279,6 +323,14 @@ async function runViewport(browser, spec) {
         const byType = {};
         let encodedBytes = 0;
         let transferBytes = 0;
+        const resourceEntries = resources.map((entry) => ({
+          url: entry.name,
+          initiatorType: entry.initiatorType || "other",
+          encodedBytes: Number(entry.encodedBodySize || 0),
+          decodedBytes: Number(entry.decodedBodySize || 0),
+          transferBytes: Number(entry.transferSize || 0),
+          durationMs: round(entry.duration),
+        }));
         for (const entry of resources) {
           const type = String(entry.initiatorType || "other");
           byType[type] = (byType[type] || 0) + 1;
@@ -310,6 +362,8 @@ async function runViewport(browser, spec) {
         const longTaskEntries = tasks.slice();
         const segment = {
           capturedAt: new Date().toISOString(),
+          documentIndex: window.__jihankiDocumentIndex || 0,
+          pagePath: location.pathname + location.search,
           navigation: navigation
             ? {
                 domContentLoadedMs: round(
@@ -325,6 +379,7 @@ async function runViewport(browser, spec) {
             transferBytes,
             byInitiatorType: byType,
             largest,
+            resourceEntries,
           },
           longTasks: {
             supported: Boolean(window.__jihankiLongTaskObserverSupported),
@@ -427,6 +482,14 @@ async function runViewport(browser, spec) {
     const byType = {};
     let encodedBytes = 0;
     let transferBytes = 0;
+    const resourceEntries = sameOrigin.map((entry) => ({
+      url: entry.name,
+      initiatorType: entry.initiatorType || "other",
+      encodedBytes: Number(entry.encodedBodySize || 0),
+      decodedBytes: Number(entry.decodedBodySize || 0),
+      transferBytes: Number(entry.transferSize || 0),
+      durationMs: round(entry.duration),
+    }));
     for (const entry of sameOrigin) {
       const type = String(entry.initiatorType || "other");
       byType[type] = (byType[type] || 0) + 1;
@@ -461,6 +524,11 @@ async function runViewport(browser, spec) {
     return {
       checkpoint: "initial-cabinet-home",
       capturedAtMs: round(performance.now()),
+      documentIndex: Number.isFinite(window.__jihankiDocumentIndex)
+        ? window.__jihankiDocumentIndex
+        : 0,
+      documentPath: location.pathname + location.search,
+      resourceEntries,
       navigation: navigation
         ? {
             domInteractiveMs: round(navigation.domInteractive),
@@ -968,6 +1036,9 @@ async function runViewport(browser, spec) {
       state: "visible",
       timeout: 10000,
     });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "archive-record-related-media"),
+  );
   if (!spec.mobile) {
     const responsiveRelationMetrics = await page.evaluate(() => {
       const cards = [
@@ -2062,6 +2133,12 @@ async function runViewport(browser, spec) {
           spec.name +
             ": place-specific Atlas did not return to the exact source record.",
         );
+      performanceCheckpoints.push(
+        await capturePerformanceCheckpoint(
+          page,
+          "memory-weave-photo-251-atlas-place-return",
+        ),
+      );
       memoryWeaveActionCoverage.push(
         "photo-251 / canonical Uno-Misaki Tunnel / Atlas place detail / exact source return",
       );
@@ -3974,6 +4051,9 @@ async function runViewport(browser, spec) {
   }));
   if (!trajectoryDetail.hasDisclaimer || trajectoryDetail.routeGeometry)
     fail(spec.name + ": Trajectory detail implies unsupported route geometry.");
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "atlas-lens-navigation"),
+  );
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-atlas-trajectories.png"),
     fullPage: true,
@@ -4059,8 +4139,22 @@ async function runViewport(browser, spec) {
       documentSegments: segments.length,
       documentNavigations: segments.map((segment, index) => ({
         index: index + 1,
+        documentIndex: Number.isFinite(segment.documentIndex)
+          ? segment.documentIndex
+          : index,
+        documentPath: segment.pagePath || null,
         capturedAt: segment.capturedAt,
         navigation: segment.navigation,
+      })),
+      resourceSegments: segments.map((segment, index) => ({
+        segmentId: "document-reload-tail-" + (index + 1),
+        label: "document-reload-tail",
+        documentIndex: Number.isFinite(segment.documentIndex)
+          ? segment.documentIndex
+          : index,
+        documentPath: segment.pagePath || null,
+        capturedAt: segment.capturedAt,
+        entries: segment.sameOriginResources?.resourceEntries || [],
       })),
       sameOriginResources: {
         count: resources.reduce((sum, item) => sum + (item.count || 0), 0),
@@ -4116,9 +4210,49 @@ async function runViewport(browser, spec) {
         Number(a.decodedBytes || a.encodedBytes || 0),
     )
     .slice(0, 10);
+  const resourceRequestSegments = [
+    {
+      segmentId: "initial-cabinet-home",
+      label: "initial-cabinet-home",
+      documentIndex: initialPerformanceAudit.documentIndex || 0,
+      documentPath: initialPerformanceAudit.documentPath || "/",
+      capturedAt: initialPerformanceAudit.capturedAt || null,
+      entries: initialPerformanceAudit.resourceEntries || [],
+    },
+    ...performanceCheckpoints.map((checkpoint, index) => ({
+      segmentId: checkpoint.label + "-" + (index + 1),
+      label: checkpoint.label,
+      documentIndex: checkpoint.documentIndex,
+      documentPath: checkpoint.documentPath,
+      capturedAt: checkpoint.capturedAt,
+      entries: checkpoint.resourceEntries || [],
+    })),
+    ...(sessionPerformanceAudit.resourceSegments || []),
+  ];
+  const resourceRequestAnalysis = analyzeResourceRequestSegments(
+    resourceRequestSegments,
+  );
+  const initialPerformanceReport = { ...initialPerformanceAudit };
+  delete initialPerformanceReport.resourceEntries;
+  const sessionPerformanceReport = { ...sessionPerformanceAudit };
+  delete sessionPerformanceReport.resourceSegments;
   const performanceAudit = {
-    initialCabinetRender: initialPerformanceAudit,
-    postInitialSession: sessionPerformanceAudit,
+    initialCabinetRender: initialPerformanceReport,
+    postInitialSession: sessionPerformanceReport,
+    resourceCheckpoints: resourceRequestSegments.map((segment) => ({
+      segmentId: segment.segmentId,
+      label: segment.label,
+      documentIndex: segment.documentIndex,
+      documentPath: segment.documentPath,
+      capturedAt: segment.capturedAt,
+      resourceCount: segment.entries.length,
+      imageRequestCount: segment.entries.filter((entry) => {
+        const url = String(entry.url || "");
+        return /\.(?:avif|bmp|gif|ico|jpe?g|png|svg|webp)(?:$|[?#])/i.test(url) ||
+          ["img", "image"].includes(String(entry.initiatorType || "").toLowerCase());
+      }).length,
+    })),
+    resourceRequestAnalysis,
     cumulative: {
       sameOriginResources: {
         count: initialResources.count + sessionResources.count,
@@ -4264,6 +4398,14 @@ try {
   });
 } finally {
   await browser.close();
+}
+const desktopViewport = report.viewports.find((viewport) => viewport.name === "desktop");
+const mobileViewport = report.viewports.find((viewport) => viewport.name === "mobile");
+if (desktopViewport && mobileViewport) {
+  report.responsiveImageComparison = compareViewportImageRequests(
+    desktopViewport.performanceAudit.resourceRequestAnalysis,
+    mobileViewport.performanceAudit.resourceRequestAnalysis,
+  );
 }
 await writeFile(
   resolve(outputDir, "report.json"),
