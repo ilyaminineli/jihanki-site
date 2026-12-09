@@ -2979,6 +2979,8 @@ async function runViewport(browser, spec) {
       threeMarksRubbingGranted: (savedState.inventoryObjectIds || []).includes(
         "obj-return-rubbing",
       ),
+      savedFlags: savedState.flags || {},
+      savedInventoryObjectIds: savedState.inventoryObjectIds || [],
       viewedArchiveRecordIds: savedState.viewedArchiveRecordIds || [],
       confirmedArchiveConnectionIds:
         savedState.confirmedArchiveConnectionIds || [],
@@ -3004,7 +3006,17 @@ async function runViewport(browser, spec) {
   )
     fail(
       spec.name +
-        ": HOME/reload/PHOTO re-entry did not preserve completed Three Marks, both mechanism inputs, the rubbing, five viewed Memory Weave sources and two confirmed connections.",
+        ": HOME/reload/PHOTO re-entry did not preserve completed Three Marks, both mechanism inputs, the rubbing, five viewed Memory Weave sources and two confirmed connections. " +
+        JSON.stringify({
+          threeMarksStatus: memoryWeaveReentry.threeMarksStatus,
+          threeMarksRelayPowered: memoryWeaveReentry.threeMarksRelayPowered,
+          threeMarksThreePulseCycle: memoryWeaveReentry.threeMarksThreePulseCycle,
+          threeMarksRubbingGranted: memoryWeaveReentry.threeMarksRubbingGranted,
+          savedFlags: memoryWeaveReentry.savedFlags,
+          savedInventoryObjectIds: memoryWeaveReentry.savedInventoryObjectIds,
+          viewedArchiveRecordIds: memoryWeaveReentry.viewedArchiveRecordIds,
+          confirmedArchiveConnectionIds: memoryWeaveReentry.confirmedArchiveConnectionIds,
+        }),
     );
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-game-memory-weave-reentry.png"),
