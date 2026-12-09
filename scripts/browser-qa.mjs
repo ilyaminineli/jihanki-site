@@ -2106,7 +2106,7 @@ async function runViewport(browser, spec) {
     timeout: 10000,
   });
   const memoryWeaveIntro = await page.locator("#screen-content").innerText();
-  if (!/UNO-MISAKI \/ EVIDENCE TABLE/i.test(memoryWeaveIntro))
+  if (!/UNO-MISAKI \/ RELATIONSHIPS/i.test(memoryWeaveIntro))
     fail(spec.name + ": COMPARE from Forecourt did not open the Memory Weave.");
   const initialRelationshipRows = await page
     .locator("#screen-content .crt-game-thread-row")
