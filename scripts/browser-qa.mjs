@@ -1602,8 +1602,8 @@ async function runViewport(browser, spec) {
         '#artifact [data-return-experience-record]',
       );
       await sourceReturn.waitFor({ state: "visible", timeout: 10000 });
-      const atlasTitle = await page.locator("#artifact-dialog-title").innerText();
-      if (!/ATLAS OF TRACES/i.test(atlasTitle)) {
+      const atlasTitle = await page.locator("#artifact").getAttribute("aria-label");
+      if (!/ATLAS OF TRACES/i.test(atlasTitle || "")) {
         fail(spec.name + ": contextual source action did not open the existing Atlas window.");
       }
       await activate(sourceReturn);
