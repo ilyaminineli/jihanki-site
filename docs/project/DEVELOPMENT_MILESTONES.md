@@ -232,6 +232,16 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 
 **Implementation checkpoint — 9 December 2026:** M15-A's Three Marks mechanism remains a four-state, two-input finite model derived from version-one save flags. M15-B now has an integrated production-engine storage test proving that relay/cycle flags survive export/import and reload while Receipt, Collection, Museum and canonical archive data remain separate; reset clears only the game-engine namespace. The exact-head workflow passes 272/272 regression tests plus archive validation and desktop/mobile Chromium. M15 remains in progress for the complete system-owner, feedback, recovery and human/device audit.
 
+
+**Ownership / transition audit checkpoint — 9 December 2026:** the current machine-state audit is consolidated in the [Machine-State Ownership and Transition Matrix](../implementation/MACHINE_STATE_OWNERSHIP_TRANSITION_MATRIX.md). It maps machine view/transaction ownership, the in-cabinet game host, engine/save boundaries, the machine-owned artifact dialog, focus restoration, shared audio/mute, maintenance and reset effects. The Systems handoff now cites the current source snapshot and existing exact-head workflow evidence. No duplicate state machine, save namespace, audio owner or player-facing control was introduced.
+
+**Cross-role findings from the audit — remain open:** (1) Escape from the machine artifact dialog closes only that dialog, but Escape from an in-CRT Pocket / Notebook / Status / Context panel currently exits game mode instead of unwinding the host's panel history; this requires explicit design/owner acceptance and QA coverage. (2) The game HOME success notice says “PROGRESS SAVED” without reflecting the engine's unavailable-storage / read-only state; Web should qualify this copy against actual persistence availability. Neither finding was changed in the Systems layer.
+
+**Verification provenance:** Archive/Browser workflow [#2862](https://github.com/ilyaminineli/jihanki-site/actions/runs/48345449585) completed successfully on runtime/test candidate `f886accc7a5cb9df3ca198f43f9dd9b552a27812`; both Archive/Reference Integrity and Desktop/Mobile Chromium jobs passed, with the recorded regression suite at **276/276** and no Chromium page errors or warnings. This is prior exact-head evidence for the unchanged runtime/test sources, not a test run of the new documentation commits and not physical-device, screen-reader, audible-output, unfamiliar-player or owner acceptance.
+
+M15 remains **IN PROGRESS**. The state ownership and transition map is documented; human/device recovery, accessibility, audible-output and owner acceptance remain separate acceptance gates.
+
+
 ## M16 — Integrated archive-first immersive-sim slice
 
 **Purpose:** Prove that the archive, machine and contextual interactions form one explorable world through a single, well-supported source cluster.
