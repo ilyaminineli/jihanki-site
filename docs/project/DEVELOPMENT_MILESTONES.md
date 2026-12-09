@@ -391,3 +391,6 @@ The [M16 Integrated Experience Acceptance brief](../implementation/M16_INTEGRATE
 
 
 **M15 keyboard-focus refinement — 9 December 2026:** the CRT panel stack now retains the opener associated with each level. Opening a panel moves programmatic focus to its heading; Escape/RETURN restores the invoking control where it still exists. Production integration QA covers Pocket, Notebook, Status and Context returns, and desktop/mobile Chromium asserts the focus destination across Pocket → Context → scene. This remains an automated focus contract; actual screen-reader announcements and physical keyboard/touch ergonomics remain external acceptance.
+
+
+**M15 external sign-off protocol prepared — 9 December 2026:** [M15 Physical Device, Recovery and Assistive Acceptance](../implementation/M15_HUMAN_DEVICE_ACCEPTANCE.md) now provides H01–H07 procedures and a NOT RUN evidence register for Escape/focus, save recovery, physical maintenance/transaction transitions, iOS/Android handsets, real screen readers, reduced motion/audio and an uncoached visitor. This is a runnable handoff only; M15 is not marked complete until those sessions are actually performed and evidenced.

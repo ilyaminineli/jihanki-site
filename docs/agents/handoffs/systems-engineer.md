@@ -8,7 +8,7 @@
 - Production-engine/host integration coverage exercises Notebook → Context → scene via Escape, root Escape exit, and the three persistence messages. The M15 matrix maps all twelve transition checks to its existing automated suite and names the remaining physical/assistive evidence separately.
 - The M16 acceptance brief freezes scope to the current Chronicle/Atlas, Forecourt/Return Channel, Three Marks, five-source Memory Weave and Notebook slice. New rooms, source records, quests, collectibles or subsystems are explicitly out of scope until A01–A09 pass.
 
-This is a Web/QA integration contribution, not a claim of physical-device, real screen-reader, audible-output or uncoached-player acceptance. M15 and M16 remain IN PROGRESS pending those external gates.
+The [M15 Physical Device, Recovery and Assistive Acceptance](../../implementation/M15_HUMAN_DEVICE_ACCEPTANCE.md) protocol now provides explicit H01–H07 procedures and a NOT RUN evidence register. This is a Web/QA integration contribution, not a claim of physical-device, real screen-reader, audible-output or uncoached-player acceptance. M15 and M16 remain IN PROGRESS pending those external gates.
 
 ## Current Systems continuation — M15 machine-state ownership audit (9 December 2026)
 

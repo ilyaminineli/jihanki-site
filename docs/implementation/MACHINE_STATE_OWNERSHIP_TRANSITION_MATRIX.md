@@ -145,7 +145,7 @@ After an accepted machine exit, the host reads the engine persistence snapshot. 
 
 ### O3 — Physical and assistive acceptance remains open
 
-Automated desktop/mobile Chromium is not a physical handset, physical cabinet-control test, real screen-reader session or audible-output audition. JH-UI-001 C1–C4 remain IN_PROGRESS and C5 remains BLOCKED. No item may be marked SOLVED on the strength of this matrix or documentation alone.
+The exact external procedure and evidence register are in [M15 Physical Device, Recovery and Assistive Acceptance](M15_HUMAN_DEVICE_ACCEPTANCE.md). Automated desktop/mobile Chromium is not a physical handset, physical cabinet-control test, real screen-reader session or audible-output audition. JH-UI-001 C1–C4 remain IN_PROGRESS and C5 remains BLOCKED. No item may be marked SOLVED on the strength of this matrix or documentation alone.
 
 ## 8. Current disposition
 
