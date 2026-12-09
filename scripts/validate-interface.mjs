@@ -261,10 +261,13 @@ requireText(
   /if \(action === "map"\)\s*\{[\s\S]*?openAtlas\("territory"\)/,
   "The primary home action must open Atlas / Territory.",
 );
+if (/data-home-action="installation"|SOUND LAB/.test(home)) {
+  issues.push("The duplicate Sound Lab home shortcut must stay removed; SOUND is the single entry point.");
+}
 requireText(
-  home,
-  /data-home-action="installation">SOUND LAB/,
-  "Sound Lab must remain available in the secondary home action row.",
+  machine,
+  /if \(category === "sound"\) openSoundscape\(\)/,
+  "The physical SOUND bay must open the Acoustic Field workspace.",
 );
 requireText(
   home,
@@ -318,17 +321,8 @@ const collectionPosition = home.indexOf('data-home-action="collection"');
 const mapPosition = home.indexOf('data-home-action="map"');
 const searchPosition = home.indexOf('data-home-action="search"');
 const audioPosition = home.indexOf('class="home-audio"');
-const soundLabPosition = home.indexOf('data-home-action="installation"');
-if (!(
-  mapPosition >= 0 &&
-  mapPosition < collectionPosition &&
-  collectionPosition < soundLabPosition &&
-  soundLabPosition < searchPosition &&
-  searchPosition < audioPosition
-)) {
-  issues.push(
-    "Home menu must place Atlas of Traces first and keep Sound Lab in the secondary action row.",
-  );
+if (!(mapPosition >= 0 && mapPosition < collectionPosition && collectionPosition < searchPosition && searchPosition < audioPosition)) {
+  issues.push("Home order must be Atlas first, then Collection and Search, with the square sound pictogram last.");
 }
 if (/home-sound-control/.test(home + archiveCss)) {
   issues.push("The old floating CRT sound-control wrapper must be removed.");
@@ -338,51 +332,21 @@ requireText(
   /homeAction\.dataset\.muted\s*=\s*String\(muted\)/,
   "Sound click handler does not update the mute state.",
 );
-const primaryButton = blockFor(archiveCss, ".home-primary button {");
-const soundActions = blockFor(archiveCss, ".home-boot .home-actions {");
-const secondaryButton = blockFor(
-  archiveCss,
-  ".home-boot .home-actions button {",
-);
-const soundButton = blockFor(
-  archiveCss,
-  ".home-boot .home-actions button.home-audio {",
-);
-requireText(
-  primaryButton,
-  /min-height:\s*26px/,
-  "Main Atlas primary action must use the enlarged 26px target height.",
-);
-requireText(
-  primaryButton,
-  /width:\s*100%/,
-  "Main Sound Lab primary action must use the full row width.",
-);
-requireText(
-  soundActions,
-  /grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/,
-  "The four secondary home actions must remain in the original four-column row.",
-);
-requireText(
-  secondaryButton,
-  /min-height:\s*26px/,
-  "Secondary home actions must use the enlarged 26px target height.",
-);
-requireText(
-  soundButton,
-  /min-height:\s*26px/,
-  "The sound toggle must match the enlarged secondary action row.",
-);
-requireText(
-  primaryButton,
-  /font:\s*700 9\.5px\/1\.2/,
-  "The primary home action label must use the enlarged CRT type scale.",
-);
-requireText(
-  secondaryButton,
-  /font-size:\s*7px/,
-  "Secondary home actions must use the enlarged CRT type scale.",
-);
+const homeActions = blockFor(screenCss, "#screen-content .home-boot .home-actions {");
+const homeTextButtons = blockFor(screenCss, "#screen-content .home-boot .home-actions > button:not(.home-audio) {");
+const homeAudioButton = blockFor(screenCss, "#screen-content .home-boot .home-actions > .home-audio {");
+requireText(homeActions, /grid-template-columns:\s*minmax\(0,\s*1fr\)\s+minmax\(0,\s*1fr\)\s+52px/,
+  "The home action row must balance Collection and Search beside the square sound control.");
+requireText(homeTextButtons, /min-height:\s*52px;[\s\S]*?height:\s*52px/,
+  "Collection and Search must share equal, full-height action targets.");
+requireText(homeAudioButton, /width:\s*52px;[\s\S]*?height:\s*52px/,
+  "The SOUND ON/OFF control must be a square pictogram target.");
+requireText(screenCss, /\.home-audio-icon\s*\{[^}]*width:\s*22px;[^}]*height:\s*22px/s,
+  "The square sound control must render a compact 22px speaker pictogram.");
+requireText(machine, /class="home-audio-icon"/,
+  "The home sound toggle must render its speaker pictogram.");
+requireText(machine, /home-audio-muted-mark/,
+  "The speaker pictogram must provide a visible muted state.");
 requireText(
   shellCss,
   /\.product\s*\{[^}]*font-size:\s*22px/s,
@@ -880,47 +844,14 @@ if (/max-height:\s*9[24]vh/.test(artifactCss))
   issues.push(
     "Artifact viewer must not rely on legacy fixed vh sizing on mobile.",
   );
-const wideToggle = [
-  ...index.matchAll(
-    /<button\b[^>]*id=["']artifact-width-toggle["'][^>]*>([\s\S]*?)<\/button>/gi,
-  ),
-].find(
-  (match) =>
-    /aria-pressed=["']false["']/.test(match[0]) && /WIDE VIEW/.test(match[1]),
-);
-if (!wideToggle) {
-  issues.push(
-    "Wide View must start unpressed and expose its accessible control label.",
-  );
+if (index.includes("artifact-width-toggle") || machine.includes("artifactWidthToggle") || machine.includes("ARTIFACT_WIDTH_MODE_KEY") || machine.includes("setArtifactWideMode") || machine.includes("artifact-window--wide")) {
+  issues.push("The optional width toggle, its preference state and its modifier must remain retired.");
 }
-
-if (
-  !/@media\s*\(max-width:\s*760px\)[\s\S]*?#artifact-width-toggle\s*\{\s*display:\s*none;?\s*\}/.test(
-    artifactCss,
-  )
-) {
-  issues.push(
-    "Wide View must be hidden by the narrow-screen stylesheet before the machine controller runs.",
-  );
+if (!artifactCss.includes("width: min(1240px, calc(100vw - 48px))") || !artifactCss.includes("max-height: calc(100dvh - 24px)")) {
+  issues.push("Artifact windows must use the responsive 1240px desktop surface and remain bounded by the dynamic viewport.");
 }
-
-if (
-  !machine.includes('window.matchMedia("(min-width: 761px)")') ||
-  !machine.includes(
-    "artifactWidthToggle.hidden = !desktopArtifactMedia.matches",
-  )
-) {
-  issues.push(
-    "Wide View must be restricted to the desktop layout and reset when the viewport becomes narrow.",
-  );
-}
-if (
-  !artifactCss.includes("#artifact .artifact-window.artifact-window--wide") ||
-  !artifactCss.includes("width: min(1600px, calc(100vw - 64px))")
-) {
-  issues.push(
-    "Wide View must override the higher-specificity base artifact-window width.",
-  );
+if (artifactCss.includes("artifact-window--wide") || artifactCss.includes("artifact-width-toggle")) {
+  issues.push("The artifact stylesheet must not retain width-toggle selectors or a separate wide mode.");
 }
 if (
   !/#artifact-content\s+\.artifact-text,[\s\S]*?font-size:\s*16px;[\s\S]*?line-height:\s*1\.78;/.test(
@@ -945,16 +876,16 @@ if (
 const normalizedArtifactCss = artifactCss.replace(/\s+/g, " ");
 if (
   !normalizedArtifactCss.includes(
-    "#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-paragraph--tagged",
+    "#artifact .artifact-window #artifact-content .archive-document-paragraph--tagged",
   ) ||
   !normalizedArtifactCss.includes(
-    "#artifact .artifact-window.artifact-window--wide #artifact-content .archive-document-paragraph--tagged > p",
+    "#artifact .artifact-window #artifact-content .archive-document-paragraph--tagged > p",
   ) ||
   !normalizedArtifactCss.includes("max-width: 108ch;") ||
   !normalizedArtifactCss.includes("max-width: none;")
 ) {
   issues.push(
-    "Tagged archive paragraphs and nested reading copy must expand with desktop wide mode.",
+    "Tagged archive paragraphs and nested reading copy must use the responsive default reading measure.",
   );
 }
 
@@ -970,8 +901,8 @@ requireText(
 );
 requireText(
   artifactCss,
-  /#artifact-width-toggle,\s*#artifact-close\s*\{[^}]*min-height:\s*42px[^}]*pointer-events:\s*auto/s,
-  "Machine-window toolbar controls must retain pointer access and larger hit areas.",
+  /#artifact-close\s*\{[^}]*width:\s*42px;[^}]*height:\s*42px[^}]*pointer-events:\s*auto/s,
+  "The close-only machine-window toolbar must retain pointer access and a 42px hit area.",
 );
 requireText(
   gameHost,
@@ -1403,9 +1334,9 @@ requireText(
   "Archive media controls must retain comfortable touch targets.",
 );
 requireText(
-  wideCssForValidation,
-  /#artifact\s+\.artifact-window\.artifact-window--wide\s+#artifact-content\s+\.media-record-control\s*\{[^}]*width:\s*44px;[^}]*height:\s*44px/s,
-  "Wide-view media controls must not regress to undersized buttons.",
+  artifactCss,
+  /#artifact\s+\.artifact-window\s+#artifact-content\s+\.media-record-control\s*\{[^}]*width:\s*44px;[^}]*min-width:\s*44px;[^}]*height:\s*44px/s,
+  "The default responsive archive media controls must retain 44px hit areas.",
 );
 requireText(
   wideCssForValidation,
