@@ -239,6 +239,8 @@
           escapeHTML(affordance.id) +
           '" data-experience-record="' +
           escapeHTML(affordance.entityId) +
+          '" data-experience-unavailable-reason="' +
+          escapeHTML(affordance.reason || "") +
           '" aria-describedby="' +
           descriptionId +
           '"' +

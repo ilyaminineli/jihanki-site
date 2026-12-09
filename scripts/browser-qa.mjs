@@ -1662,6 +1662,16 @@ async function runViewport(browser, spec) {
         '#artifact [data-experience-action][data-experience-profile="memory-weave-photo-251"][data-experience-affordance="open-source-connections"]',
       );
       await contextualAction.waitFor({ state: "visible", timeout: 10000 });
+      if (await contextualAction.isDisabled()) {
+        const unavailableReason = await contextualAction.getAttribute(
+          "data-experience-unavailable-reason",
+        );
+        fail(
+          spec.name +
+            ": photo-251 contextual action is unavailable: " +
+            String(unavailableReason || "unknown reason"),
+        );
+      }
       const contextualDescription =
         await contextualAction.locator(".archive-experience-action-description").innerText();
       if (!/canonical record links|Atlas/i.test(contextualDescription)) {
