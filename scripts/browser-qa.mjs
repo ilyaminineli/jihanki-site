@@ -3859,6 +3859,9 @@ async function runViewport(browser, spec) {
     fullPage: true,
     animations: "disabled",
   });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "atlas-lens-territory-after-screenshot"),
+  );
 
   // Constellations: source-defined record links stay separate from place membership.
   await activate(page.locator('#artifact [data-atlas-view="constellations"]'));
@@ -3934,6 +3937,9 @@ async function runViewport(browser, spec) {
     fullPage: true,
     animations: "disabled",
   });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "atlas-lens-constellations-after-screenshot"),
+  );
 
   // Opening a canonical source record must retain a contextual Back to Atlas action;
   // the normal artifact X remains an independent close action.
@@ -3947,6 +3953,9 @@ async function runViewport(browser, spec) {
     state: "visible",
     timeout: 10000,
   });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "atlas-source-record-return"),
+  );
 
   // Chronicle reuses the existing temporal renderer and its date-precision model.
   await activate(page.locator('#artifact [data-atlas-view="chronicle"]'));
@@ -3973,11 +3982,17 @@ async function runViewport(browser, spec) {
     fail(spec.name + ": Atlas Chronicle does not show the single year-only precision note.");
   if (atlasChronicle.repeatedDashboard || atlasChronicle.atlasStats || atlasChronicle.focusDateDuplicate)
     fail(spec.name + ": Atlas Chronicle repeats chronology statistics or the focused record date.");
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "atlas-lens-chronicle-before-screenshot"),
+  );
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-atlas-chronicle.png"),
     fullPage: true,
     animations: "disabled",
   });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "atlas-lens-chronicle-after-screenshot"),
+  );
 
   // The same selected archive record remains the active trace when changing lenses.
   const chronicleFocusId = await page
@@ -4063,13 +4078,16 @@ async function runViewport(browser, spec) {
   if (!trajectoryDetail.hasDisclaimer || trajectoryDetail.routeGeometry)
     fail(spec.name + ": Trajectory detail implies unsupported route geometry.");
   performanceCheckpoints.push(
-    await capturePerformanceCheckpoint(page, "atlas-lens-navigation"),
+    await capturePerformanceCheckpoint(page, "atlas-lens-trajectories-before-screenshot"),
   );
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-atlas-trajectories.png"),
     fullPage: true,
     animations: "disabled",
   });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "atlas-lens-trajectories-after-screenshot"),
+  );
 
   // Simulate the ambient loop having stopped while Atlas was open. Closing
   // the trace must resume it without requiring a HOME press.
