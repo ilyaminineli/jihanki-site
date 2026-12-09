@@ -9,7 +9,11 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const base = "https://ilyaminineli.github.io/jihanki-site/";
+const siteConfig = JSON.parse(
+  await readFile(join(root, "site.config.json"), "utf8"),
+);
+const base = siteConfig.baseUrl;
+const defaultLanguage = siteConfig.defaultLanguage || "en";
 const errors = [];
 const ignoredDirectories = new Set([
   ".git",
@@ -168,6 +172,39 @@ for (const file of await htmlFiles(root)) {
 countUnique(titles, "page title");
 countUnique(descriptions, "meta description");
 countUnique(canonicals, "canonical URL");
+
+
+const internalPrototypeRoutes = [
+  "css/layout/game_ui_direction/index.html",
+  "css/layout/interaction_zone_map/index.html",
+];
+for (const route of internalPrototypeRoutes) {
+  const file = join(root, route);
+  let html = "";
+  try {
+    html = await readFile(file, "utf8");
+  } catch {
+    report(route + ": internal design prototype is missing.");
+    continue;
+  }
+  const htmlTag = html.match(/<html\b[^>]*>/i)?.[0] || "";
+  if (value(htmlTag, "lang") !== defaultLanguage)
+    report(route + ': internal prototype must declare lang="' + defaultLanguage + '".');
+  const robots = byName(html, "robots");
+  const directives = new Set(
+    value(robots[0] || "", "content")
+      .toLowerCase()
+      .split(",")
+      .map((directive) => directive.trim()),
+  );
+  if (robots.length !== 1 || !directives.has("noindex") || !directives.has("nofollow"))
+    report(route + ": internal prototype must declare robots noindex,nofollow.");
+  if (tags(html, "link").some((tag) => /\brel=["']canonical["']/i.test(tag)))
+    report(route + ": internal prototype must not declare a public canonical URL.");
+  const titleMatches = [...html.matchAll(/<title[^>]*>([\s\S]*?)<\/title>/gi)];
+  if (titleMatches.length !== 1 || !titleMatches[0]?.[1].trim() || titleMatches[0]?.[1].trim() === "Document")
+    report(route + ": internal prototype must have a descriptive document title.");
+}
 
 const sitemap = await readFile(join(root, "sitemap.xml"), "utf8").catch(
   () => "",

@@ -11,7 +11,10 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const productionBase = "https://ilyaminineli.github.io/jihanki-site/";
+const siteConfig = JSON.parse(
+  await readFile(join(root, "site.config.json"), "utf8"),
+);
+const productionBase = siteConfig.baseUrl;
 const outputPath = join(root, "sitemap.xml");
 const ignoredDirectories = new Set([
   ".git",
@@ -22,6 +25,8 @@ const ignoredDirectories = new Set([
   "tests",
   "docs",
   "assets",
+  // Internal design prototypes are not public routes; validate their noindex
+  // declarations explicitly in validate-seo.mjs instead.
   "css",
   "data",
   "js",

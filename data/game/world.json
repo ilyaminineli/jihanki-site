@@ -250,7 +250,7 @@
         {
           "id": "thread-photo-portal",
           "label": "Open the named tunnel portal photograph",
-          "shortLabel": "PORTAL PHOTO",
+          "shortLabel": "PORTAL",
           "action": "archive-record",
           "archiveRecordId": "photo-251",
           "position": {
@@ -263,7 +263,7 @@
         {
           "id": "thread-photo-interior",
           "label": "Open the illuminated tunnel interior photograph",
-          "shortLabel": "INNER PHOTO",
+          "shortLabel": "INTERIOR",
           "action": "archive-record",
           "archiveRecordId": "photo-206",
           "position": {
@@ -276,7 +276,7 @@
         {
           "id": "thread-diary",
           "label": "Open the 25 July field diary",
-          "shortLabel": "FIELD DIARY",
+          "shortLabel": "DIARY",
           "action": "archive-record",
           "archiveRecordId": "daily-2026-07-25",
           "position": {
@@ -289,7 +289,7 @@
         {
           "id": "thread-bell",
           "label": "Open the bicycle-bell recording",
-          "shortLabel": "BELL AUDIO",
+          "shortLabel": "BELL",
           "action": "archive-record",
           "archiveRecordId": "sound-12",
           "position": {
@@ -303,7 +303,7 @@
         {
           "id": "thread-work",
           "label": "Open the TUNNEL audiovisual work",
-          "shortLabel": "TUNNEL WORK",
+          "shortLabel": "TUNNEL",
           "action": "archive-record",
           "archiveRecordId": "tunnel",
           "position": {
@@ -316,7 +316,7 @@
         {
           "id": "connect-tunnel-views",
           "label": "Preserve the two-view relationship",
-          "shortLabel": "LINK VIEWS",
+          "shortLabel": "VIEWS",
           "action": "connect",
           "connectionId": "uno-misaki-two-views",
           "position": {
@@ -330,7 +330,7 @@
         {
           "id": "connect-field-work",
           "label": "Preserve the field-to-work relationship",
-          "shortLabel": "FIELD LINK",
+          "shortLabel": "FIELD",
           "action": "connect",
           "connectionId": "uno-misaki-field-to-work",
           "position": {

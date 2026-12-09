@@ -110,7 +110,39 @@ async function scanAxe(page, label) {
         })),
       })),
       passes: result.passes.length,
-      incomplete: result.incomplete.length,
+      incomplete: result.incomplete.map((item) => ({
+        id: item.id,
+        impact: item.impact,
+        help: item.help,
+        helpUrl: item.helpUrl,
+        nodes: item.nodes.map((node) => ({
+          target: node.target,
+          html: node.html,
+          failureSummary: node.failureSummary,
+          any: (node.any || []).map((check) => ({
+            id: check.id,
+            impact: check.impact,
+            message: check.message,
+            data: check.data,
+            relatedNodes: (check.relatedNodes || []).map((related) => ({
+              target: related.target,
+              html: related.html,
+            })),
+          })),
+          all: (node.all || []).map((check) => ({
+            id: check.id,
+            impact: check.impact,
+            message: check.message,
+            data: check.data,
+          })),
+          none: (node.none || []).map((check) => ({
+            id: check.id,
+            impact: check.impact,
+            message: check.message,
+            data: check.data,
+          })),
+        })),
+      })),
     };
   });
   const fileName = label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -5250,6 +5282,115 @@ async function runViewport(browser, spec) {
   await context.close();
 }
 
+
+async function runResponsiveLayoutViewport(browser, spec) {
+  const context = await browser.newContext({
+    viewport: { width: spec.width, height: spec.height },
+    deviceScaleFactor: 1,
+    isMobile: Boolean(spec.mobile),
+    hasTouch: Boolean(spec.mobile),
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  const pageErrors = [];
+  const failedLocalRequests = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  page.on("requestfailed", (request) => {
+    if (new URL(request.url()).origin === new URL(baseUrl).origin)
+      failedLocalRequests.push(
+        request.url() + " — " + (request.failure()?.errorText || "failed"),
+      );
+  });
+  page.on("response", (response) => {
+    if (
+      new URL(response.url()).origin === new URL(baseUrl).origin &&
+      response.status() >= 400
+    )
+      failedLocalRequests.push(response.status() + " " + response.url());
+  });
+  await page.route("https://fonts.googleapis.com/**", (route) => route.abort());
+  await page.route("https://fonts.gstatic.com/**", (route) => route.abort());
+
+  await page.goto(new URL("/", baseUrl).toString(), {
+    waitUntil: "domcontentloaded",
+  });
+  await page.locator("#machine-image").waitFor({ state: "visible", timeout: 15000 });
+  await page.waitForFunction(
+    () => Boolean(window.JIHANKI_MACHINE && window.JIHANKI_ARCHIVE?.length),
+    null,
+    { timeout: 15000 },
+  );
+  const homepage = await page.evaluate(() => ({
+    title: document.title,
+    imageLoaded: Boolean(
+      document.getElementById("machine-image")?.complete &&
+      document.getElementById("machine-image")?.naturalWidth > 0
+    ),
+    archiveRecords: window.JIHANKI_ARCHIVE?.length || 0,
+  }));
+  if (!homepage.imageLoaded) fail(spec.name + ": cabinet artwork did not load.");
+  if (!homepage.archiveRecords) fail(spec.name + ": archive did not initialise.");
+  const homepageMetrics = await inspectOverflow(page, spec.name + " homepage");
+  const homepageLinks = await validateLocalAnchors(page, spec.name + " homepage");
+  const homepageAxe = await scanAxe(page, spec.name + " homepage");
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-homepage.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+
+  await page.goto(new URL("/projects/aokigahara/", baseUrl).toString(), {
+    waitUntil: "domcontentloaded",
+  });
+  await page.locator("main h1").waitFor({ state: "visible", timeout: 15000 });
+  const cover = page.locator(".release-cover img").first();
+  await cover.waitFor({ state: "visible", timeout: 15000 });
+  await cover.evaluate((image) =>
+    image.complete ? Promise.resolve() : new Promise((resolve) => {
+      image.addEventListener("load", resolve, { once: true });
+      image.addEventListener("error", resolve, { once: true });
+    }),
+  );
+  const project = await page.evaluate(() => {
+    const coverImage = document.querySelector(".release-cover img");
+    return {
+      title: document.title,
+      heading: document.querySelector("main h1")?.textContent?.trim() || "",
+      coverLoaded: Boolean(coverImage?.complete && coverImage.naturalWidth > 0),
+    };
+  });
+  if (!project.heading) fail(spec.name + ": project heading is missing.");
+  if (!project.coverLoaded) fail(spec.name + ": project cover did not load.");
+  const projectMetrics = await inspectOverflow(page, spec.name + " Aokigahara");
+  const projectLinks = await validateLocalAnchors(page, spec.name + " Aokigahara");
+  const projectAxe = await scanAxe(page, spec.name + " Aokigahara");
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-aokigahara.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+
+  if (pageErrors.length) fail(spec.name + ": browser errors: " + pageErrors.join(" | "));
+  if (failedLocalRequests.length)
+    fail(spec.name + ": failed local requests: " + failedLocalRequests.join(" | "));
+  report.viewports.push({
+    name: spec.name,
+    layoutOnly: true,
+    viewport: { width: spec.width, height: spec.height, mobile: Boolean(spec.mobile) },
+    homepage,
+    homepageMetrics,
+    homepageLinks,
+    homepageAxe,
+    project,
+    projectMetrics,
+    projectLinks,
+    projectAxe,
+    pageErrors,
+    failedLocalRequests,
+  });
+  await context.close();
+}
+
 const browser = await chromium.launch({ headless: true });
 try {
   await runViewport(browser, { name: "desktop", width: 1440, height: 960 });
@@ -5257,6 +5398,23 @@ try {
     name: "mobile",
     width: 390,
     height: 844,
+    mobile: true,
+  });
+  await runResponsiveLayoutViewport(browser, {
+    name: "desktop-1440x900",
+    width: 1440,
+    height: 900,
+  });
+  await runResponsiveLayoutViewport(browser, {
+    name: "mobile-360x800",
+    width: 360,
+    height: 800,
+    mobile: true,
+  });
+  await runResponsiveLayoutViewport(browser, {
+    name: "mobile-320x800",
+    width: 320,
+    height: 800,
     mobile: true,
   });
 } finally {

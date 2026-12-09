@@ -17,6 +17,7 @@ on:
       - "game.html"
       - "robots.txt"
       - "sitemap.xml"
+      - "site.config.json"
       - "tests/**"
       - "sw.js"
       - "sw-shell.js"
@@ -38,6 +39,7 @@ on:
       - "game.html"
       - "robots.txt"
       - "sitemap.xml"
+      - "site.config.json"
       - "tests/**"
       - "sw.js"
       - "sw-shell.js"
@@ -70,10 +72,8 @@ jobs:
             node --check "$source"
           done
 
-      - name: Generate and validate the public sitemap
-        run: |
-          node scripts/generate-sitemap.mjs
-          node scripts/generate-sitemap.mjs --check
+      - name: Verify the committed public sitemap
+        run: node scripts/generate-sitemap.mjs --check
 
       - name: Validate SEO metadata and public routes
         run: node scripts/validate-seo.mjs
