@@ -167,6 +167,8 @@ The existing browser and host integration suites exercise the live return contra
 
 The existing Chromium harness creates both viewports with `prefers-reduced-motion: reduce`. It verifies the game action control transition is reduced to at most 1 ms, checks visible focus and the cabinet action-bank Tab order on desktop, checks the touch target floor on mobile, and runs axe scans across the cabinet, CRT scenes, Memory Weave, Notebook, Pocket and machine-owned dialogs.
 
+The dedicated Acoustic Field / Sound Lab surface is now flush to the full viewport rather than presented as a 90–92% floating rectangle. Its desktop width has no 1240px cap; the outer frame has no margin/padding gap; mobile safe-area insets are applied to the workspace's inner content padding. Browser QA measures the actual Sound Lab rectangle against all four viewport edges on desktop and mobile, requiring width and height ratios within 0.5% of the viewport and each edge within 1 CSS pixel. The shared artifact shell retains its original 1240px responsive behavior for all other archive/game dialogs.
+
 The audio regressions cover shared mute ownership, cancellation of foreground media and one-shot/pickup sequences, ambient restoration and the rule that unmute does not replay interrupted foreground media. The engine has no audio input in its progression API; successful game actions are resolved by the engine and state conditions, not by cue playback.
 
 | A08 automated subcheck | Result |

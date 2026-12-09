@@ -1318,13 +1318,18 @@ if (/\.exploration-heading h1/.test(archiveCss + soundCss))
   );
 requireText(
   soundCss,
-  /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*height:\s*90dvh;[^}]*max-height:\s*calc\(100dvh - 32px\);[^}]*overflow-y:\s*auto;/s,
-  "Acoustic Field must retain a sufficiently tall, independently scrollable floating workspace.",
+  /#artifact:has\(\.sound-installation\)\s*\{[^}]*align-items:\s*stretch;[^}]*justify-content:\s*stretch;[^}]*padding:\s*0;/s,
+  "Acoustic Field must remove the floating overlay gutters and stretch to the viewport.",
 );
 requireText(
   soundCss,
-  /@media \(max-width: 760px\)[\s\S]*?#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*height:\s*92dvh;[^}]*max-height:\s*calc\(100dvh - 16px\);/s,
-  "Mobile Acoustic Field must remain a tall floating workspace without half-screen clipping.",
+  /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*width:\s*100%;[^}]*max-width:\s*none;[^}]*height:\s*100dvh;[^}]*max-height:\s*100dvh;[^}]*overflow-y:\s*auto;/s,
+  "Desktop Acoustic Field must fill the viewport in both dimensions and remain independently scrollable.",
+);
+requireText(
+  soundCss,
+  /@media \(max-width: 760px\)[\s\S]*?#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*width:\s*100%;[^}]*height:\s*100dvh;[^}]*max-height:\s*100dvh;[^}]*safe-area-inset-top[\s\S]*?safe-area-inset-left/s,
+  "Mobile Acoustic Field must fill the viewport while respecting device safe areas inside its content.",
 );
 requireText(
   soundCss,
@@ -1388,8 +1393,8 @@ requireText(
 );
 requireText(
   soundTypeScale,
-  /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*width: min\(1240px/,
-  "The desktop Sound Lab must have enough dialog width for its full typographic hierarchy.",
+  /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*width:\s*100%;[^}]*max-width:\s*none;/s,
+  "The desktop Sound Lab must use the complete available viewport width without a desktop width cap.",
 );
 requireText(
   soundTypeScale,
