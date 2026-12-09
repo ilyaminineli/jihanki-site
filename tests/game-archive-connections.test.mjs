@@ -108,6 +108,109 @@ test("multi-record field-to-work thread persists, is idempotent, and keeps endpo
   assert.match(note.text, /does not prove that the bicycle bell is audible/i);
 });
 
+test("Memory Weave supports visual-first and field-work-first routes without lowering either evidence gate", async () => {
+  const routes = [
+    {
+      name: "visual-first",
+      openingOrder: ["photo-251", "photo-206"],
+      firstConnection: "uno-misaki-two-views",
+      firstEndpoints: ["photo-251", "photo-206"],
+      secondConnection: "uno-misaki-field-to-work",
+      secondEndpoints: [
+        "daily-2026-07-25",
+        "sound-12",
+        "tunnel",
+      ],
+      remainingOrder: ["daily-2026-07-25", "sound-12", "tunnel"],
+    },
+    {
+      name: "field-work-first",
+      openingOrder: ["daily-2026-07-25", "sound-12", "tunnel"],
+      firstConnection: "uno-misaki-field-to-work",
+      firstEndpoints: [
+        "daily-2026-07-25",
+        "sound-12",
+        "tunnel",
+      ],
+      secondConnection: "uno-misaki-two-views",
+      secondEndpoints: ["photo-251", "photo-206"],
+      remainingOrder: ["photo-206", "photo-251"],
+    },
+  ];
+
+  for (const route of routes) {
+    const { api, world, storage } = await setup();
+    const engine = api.create({ world, storage });
+
+    const premature = engine.connectArchiveRecords(route.firstConnection);
+    assert.equal(
+      premature.accepted,
+      false,
+      route.name + " cannot confirm a connection before any endpoint is reviewed",
+    );
+    assert.equal(premature.reason, "connection-evidence-not-reviewed");
+
+    for (const id of route.openingOrder) {
+      const viewed = engine.viewArchiveRecord(id);
+      assert.equal(viewed.accepted, true, route.name + " must open " + id);
+    }
+
+    const first = engine.connectArchiveRecords(route.firstConnection);
+    assert.equal(first.accepted, true, route.name + " first relationship should be evidence-ready");
+    assert.equal(first.result.connectionId, route.firstConnection);
+
+    const secondTooEarly = engine.connectArchiveRecords(route.secondConnection);
+    assert.equal(
+      secondTooEarly.accepted,
+      false,
+      route.name + " must not confirm the other relationship before its own endpoints are reviewed",
+    );
+    assert.equal(secondTooEarly.reason, "connection-evidence-not-reviewed");
+
+    for (const id of route.remainingOrder) {
+      const viewed = engine.viewArchiveRecord(id);
+      assert.equal(viewed.accepted, true, route.name + " must open " + id);
+    }
+    const second = engine.connectArchiveRecords(route.secondConnection);
+    assert.equal(second.accepted, true, route.name + " second relationship should be evidence-ready");
+    assert.equal(second.result.connectionId, route.secondConnection);
+
+    const snapshot = engine.getSnapshot();
+    assert.deepEqual(
+      Array.from(snapshot.viewedArchiveRecordIds).sort(),
+      [
+        "daily-2026-07-25",
+        "photo-206",
+        "photo-251",
+        "sound-12",
+        "tunnel",
+      ].sort(),
+      route.name + " must remain within the existing five canonical sources",
+    );
+    assert.deepEqual(
+      Array.from(snapshot.confirmedArchiveConnectionIds).sort(),
+      ["uno-misaki-field-to-work", "uno-misaki-two-views"].sort(),
+      route.name + " must resolve the same two evidence-gated connections",
+    );
+
+    const restored = api.create({ world, storage });
+    const restoredSnapshot = restored.getSnapshot();
+    assert.deepEqual(
+      Array.from(restoredSnapshot.confirmedArchiveConnectionIds).sort(),
+      ["uno-misaki-field-to-work", "uno-misaki-two-views"].sort(),
+      route.name + " must preserve both connection confirmations through a new engine instance",
+    );
+    for (const endpoints of [route.firstEndpoints, route.secondEndpoints]) {
+      const note = restoredSnapshot.notebookEntries.find(
+        (entry) =>
+          entry.kind === "connection-discovery" &&
+          JSON.stringify(Array.from(entry.sourceRecordIds)) === JSON.stringify(endpoints),
+      );
+      assert.ok(note, route.name + " must retain each connection's exact endpoint provenance");
+    }
+  }
+});
+
 test("old version-one saves without archive connection state remain loadable", async () => {
   const { api, world, storage } = await setup();
   const engine = api.create({ world, storage });

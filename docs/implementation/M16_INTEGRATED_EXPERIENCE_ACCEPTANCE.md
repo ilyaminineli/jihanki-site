@@ -107,6 +107,26 @@ The engine unit tests additionally cover incomplete, misaligned and successful s
 
 The browser script contains two distinct reload scenarios: the earlier Memory Weave source/connection return is A05; the later Return Channel completion/recovery sequence is A04. Their assertions must remain separate because Three Marks has not yet been completed during the first scenario.
 
+### A05 — Memory Weave evidence paths and Notebook provenance (automated source-backed check)
+
+The existing five-source table and two authored links are tested as an evidence-gated system, not a linear quest. The engine integration test now executes two valid source-reading orders:
+
+- **Visual-first:** portal `photo-251` → illuminated interior `photo-206` → confirm the two-view relationship; then read diary `daily-2026-07-25`, sound `sound-12` and work `tunnel` → confirm the field-to-work relationship.
+- **Field-work-first:** diary → sound → work → confirm the field-to-work relationship; then read illuminated interior → portal → confirm the two-view relationship.
+
+In both routes, attempting to confirm a link before all its own endpoints have been read is rejected. Each path resolves the same five canonical IDs and two confirmed connection IDs. A new engine instance loaded from the resulting save must retain both confirmations and their exact endpoint provenance.
+
+The existing desktop/mobile browser scenario opens all five source records, checks that both links become confirmed, verifies exactly two Notebook connection-discovery entries with the correct documentary/interpretive layers and source IDs, checks the cross-date and audio/video caveats, then exercises the Notebook through Context and verifies persistence after the separate Memory Weave reload. It also protects the responsive layout and axe checks.
+
+| A05 automated subcheck | Result |
+| --- | --- |
+| All five IDs are canonical and limited to this existing source cluster | PASS — source-integrity regression |
+| Both links require their own complete endpoint evidence | PASS — engine integration regression |
+| Visual-first and field-work-first source orders reach the same two relationships | PASS — alternate-order engine integration regression |
+| Notebook retains exactly two connection entries with correct truth layers and source IDs | PASS — desktop/mobile browser QA |
+| Notebook entries survive HOME/reload/re-entry and remain accessible | PASS — desktop/mobile browser QA |
+| Visitor comprehension and ability to find more than one path without coaching | OPEN — uncoached participant review required |
+
 ## 4. Automated evidence already available
 
 The existing suite already exercises the major seams. Keep these tests as regression gates; do not replace them with a new end-to-end architecture:
@@ -115,7 +135,7 @@ The existing suite already exercises the major seams. Keep these tests as regres
 - `tests/cabinet-host-interaction.test.mjs`, `tests/game-action-bank-handoff.test.mjs`, `tests/game-trace-navigation.test.mjs` — cabinet integration, action ownership and contextual returns.
 - `tests/game-engine-core.test.mjs`, `tests/game-engine-save.test.mjs`, `tests/game-storage-domain-integration.test.mjs` — reversible mechanics, save/reload and persistence boundaries; Three Marks includes wrong/right cycle, save import and four-state transition coverage.
 - `scripts/browser-qa.mjs` — end-to-end Three Marks rejection, accepted solution, HOME, reload and quest/mechanism/reward persistence on desktop and mobile.
-- `tests/m16-source-integrity.test.mjs`, `tests/game-archive-connections.test.mjs` — canonical five-record Memory Weave membership, cross-date tunnel photographs, authored relationship endpoints and year-only sound/work date precision.
+- `tests/m16-source-integrity.test.mjs`, `tests/game-archive-connections.test.mjs` — canonical five-record Memory Weave membership, cross-date tunnel photographs, authored relationship endpoints and year-only sound/work date precision; visual-first and field-work-first evidence-gated route acceptance.
 - `tests/m16-route-diversity.test.mjs` — real-data access through PHOTO, search, Atlas / Constellations, Territory and Chronicle without loading the optional game engine.
 - `scripts/browser-qa.mjs` — standalone `photo-251` read/return acceptance before game-mode entry on desktop and mobile.
 - `tests/audio-session.test.mjs`, `tests/soundscape-handoff.test.mjs`, `tests/pocket-dialog-accessibility.test.mjs` — mute/audio ownership and dialog keyboard/accessibility contracts.
