@@ -328,7 +328,7 @@ test("Memory Weave INSPECT starts at the first unread endpoint and FOLLOW advanc
   );
 });
 
-test("Memory Weave advances to its next connection only after the current one is confirmed", () => {
+test("Memory Weave keeps its other relationship available after one connection is preserved", () => {
   const state = context({
     sceneId: "memory-weave",
     snapshot: {
@@ -341,6 +341,63 @@ test("Memory Weave advances to its next connection only after the current one is
     "thread-diary",
   );
   assert.equal(resolveCabinetGameAction("compare", state).kind, "unavailable");
+
+  const fieldReady = context({
+    sceneId: "memory-weave",
+    focusedRecordId: "tunnel",
+    snapshot: {
+      viewedArchiveRecordIds: [
+        "photo-251",
+        "photo-206",
+        "daily-2026-07-25",
+        "sound-12",
+        "tunnel",
+      ],
+      confirmedArchiveConnectionIds: ["uno-misaki-two-views"],
+    },
+  });
+  assert.equal(
+    resolveCabinetGameAction("compare", fieldReady).target,
+    "connect-field-work",
+  );
+});
+
+test("Memory Weave compares the relationship that contains the focused source regardless of authored connection order", () => {
+  const fieldFirst = context({
+    sceneId: "memory-weave",
+    focusedRecordId: "tunnel",
+    snapshot: {
+      viewedArchiveRecordIds: [
+        "daily-2026-07-25",
+        "sound-12",
+        "tunnel",
+      ],
+      confirmedArchiveConnectionIds: [],
+    },
+  });
+  assert.equal(
+    resolveCabinetGameAction("compare", fieldFirst).target,
+    "connect-field-work",
+  );
+
+  const visualSecond = context({
+    sceneId: "memory-weave",
+    focusedRecordId: "photo-206",
+    snapshot: {
+      viewedArchiveRecordIds: [
+        "daily-2026-07-25",
+        "sound-12",
+        "tunnel",
+        "photo-251",
+        "photo-206",
+      ],
+      confirmedArchiveConnectionIds: [],
+    },
+  });
+  assert.equal(
+    resolveCabinetGameAction("compare", visualSecond).target,
+    "connect-tunnel-views",
+  );
 });
 
 test("RETURN takes a user one level back from panels before leaving the active scene", () => {
