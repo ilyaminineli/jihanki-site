@@ -1088,8 +1088,12 @@ test("Memory Weave exposes all documentary and relationship entries in its eight
     "connect-field-work",
     "return-from-memory-weave",
   ]);
-  assert.match(actionMap, /SCENE_TRACE_ACTION_PRIORITY/);
+  assert.doesNotMatch(actionMap, /SCENE_TRACE_ACTION_PRIORITY/);
+  assert.match(actionMap, /spot\\?\.traceOrder/);
   assert.match(host, /resolveCabinetTraceActions/);
+  assert.ok(world.scenes.find((scene) => scene.id === "memory-weave").spots.every((spot) =>
+    Number.isInteger(spot.traceOrder) && typeof spot.shortLabel === "string"
+  ));
   assert.match(host, /data-game-hotspot/);
   assert.match(host, /performHotspot\(spotId\)/);
   assert.doesNotMatch(host, /openArchiveEndpoint/);
