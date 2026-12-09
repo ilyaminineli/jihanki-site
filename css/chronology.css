@@ -8,32 +8,31 @@
   line-height: 1.6;
 }
 
-.temporal-nav {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0;
+.temporal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 38px;
+  margin: 0 0 8px;
+  padding: 0 0 7px;
   border-bottom: 1px solid var(--jhk-line);
 }
 
-.temporal-nav button {
-  min-width: 0;
-  min-height: 44px;
-  padding: 10px 7px;
-  border: 0;
-  border-right: 1px solid var(--jhk-line-soft);
+.temporal-actions button {
+  min-width: 120px;
+  min-height: 34px;
+  padding: 8px 12px;
+  border: 1px solid var(--jhk-line);
   background: transparent;
   color: var(--jhk-text);
-  font: 400 11px/1.2 var(--jhk-font-ui);
-  letter-spacing: 0.02em;
+  font: 400 10px/1.2 var(--jhk-font-ui);
+  letter-spacing: 0.04em;
+  text-align: center;
   cursor: pointer;
 }
 
-.temporal-nav button:last-child {
-  border-right: 0;
-}
-
-.temporal-nav button:hover,
-.temporal-nav button:focus-visible {
+.temporal-actions button:hover,
+.temporal-actions button:focus-visible {
   background: var(--jhk-panel-hover);
   color: var(--jhk-text-strong);
 }
@@ -438,7 +437,7 @@
 }
 
 @media (max-width: 620px) {
-  .temporal-nav button {
+  .temporal-actions button {
     font-size: 11px;
   }
 
@@ -577,7 +576,7 @@
 #artifact
   .artifact-window.artifact-window--wide
   #artifact-content
-  .temporal-nav
+  .temporal-actions
   button {
   min-height: 48px;
   font-size: 14px;
@@ -733,10 +732,10 @@
   color: var(--jhk-text);
   background: transparent;
 }
-.atlas-chronicle .temporal-nav {
+.atlas-chronicle .temporal-actions {
   border-color: var(--jhk-line-soft);
 }
-.atlas-chronicle .temporal-nav button,
+.atlas-chronicle .temporal-actions button,
 .atlas-chronicle .temporal-record,
 .atlas-chronicle .temporal-year,
 .atlas-chronicle .temporal-month {
@@ -744,8 +743,8 @@
 }
 .atlas-chronicle .temporal-record:hover,
 .atlas-chronicle .temporal-record:focus-visible,
-.atlas-chronicle .temporal-nav button:hover,
-.atlas-chronicle .temporal-nav button:focus-visible {
+.atlas-chronicle .temporal-actions button:hover,
+.atlas-chronicle .temporal-actions button:focus-visible {
   background: var(--jhk-panel-hover);
 }
 .atlas-chronicle .temporal-year-number,
