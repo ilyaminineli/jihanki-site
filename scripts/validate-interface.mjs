@@ -701,6 +701,19 @@ requireText(
   "Sound Lab primary controls must meet the 44px touch-target baseline.",
 );
 requireText(
+  machine,
+  /function setSoundLabBackgroundIsolation\(enabled\)\s*\{\s*document\.body\.classList\.toggle\("sound-lab-open", Boolean\(enabled\)\);\s*\}/,
+  "Sound Lab must not relocate or duplicate the physical HOME control; artifact-close owns dialog dismissal.",
+);
+requireText(
+  soundscape,
+  /sound-record-entry-copy'><strong>/,
+  "Sound Lab record rows must present the recording title as their leading content.",
+);
+if (/sound-record-index/.test(soundscape + soundCss)) {
+  issues.push("Redundant recording ID column must not consume Sound Lab record-list width.");
+}
+requireText(
   soundscape,
   /aria-controls="sound-lab-stage"/,
   "Sound Lab view controls must identify the workspace they switch.",
@@ -798,11 +811,6 @@ requireText(
   soundCss,
   /#artifact:has\(\.sound-installation\)\s*\{[^}]*background:\s*transparent;[^}]*pointer-events:\s*none/s,
   "Acoustic Field must remain a cabinet-mounted overlay rather than blocking the physical machine.",
-);
-requireText(
-  soundCss,
-  /body:has\(#artifact\.open \.sound-installation\) #viewport,[\s\S]*?#home-button\s*\{[^}]*pointer-events:\s*auto !important/s,
-  "The physical HOME control must remain reachable while Acoustic Field is open.",
 );
 requireText(
   machine,
