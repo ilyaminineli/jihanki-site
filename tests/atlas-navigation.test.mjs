@@ -415,10 +415,16 @@ test("Atlas controls use the cabinet press cue and closing a trace restarts ambi
     "utf8",
   );
   assert.match(machine, /function playCabinetPressCue\(sourceControl\)[\s\S]*?sfx\?\.\("button", sourceControl\)/);
+  const cueStart = machine.indexOf('  artifactContent.addEventListener(\n    "click",');
+  const cueEnd = machine.indexOf('  artifactContent.addEventListener("click"', cueStart + 20);
+  assert.ok(cueStart >= 0 && cueEnd > cueStart);
+  const cueHandler = machine.slice(cueStart, cueEnd);
+  assert.match(cueHandler, /\.atlas-shell button/);
+  assert.match(cueHandler, /playCabinetPressCue\(control\)/);
   const atlasViewStart = machine.indexOf('const atlasView = event.target.closest("[data-atlas-view]")');
   const atlasViewEnd = machine.indexOf('const atlasRecord = event.target.closest("[data-atlas-record]")', atlasViewStart);
   assert.ok(atlasViewStart >= 0 && atlasViewEnd > atlasViewStart);
-  assert.match(machine.slice(atlasViewStart, atlasViewEnd), /playCabinetPressCue\(atlasView\)/);
+  assert.doesNotMatch(machine.slice(atlasViewStart, atlasViewEnd), /playCabinetPressCue/);
 
   const closeStart = machine.indexOf("function closeArtifact(");
   const closeEnd = machine.indexOf("function bindImageFallback", closeStart);

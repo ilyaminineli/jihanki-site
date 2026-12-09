@@ -46,15 +46,6 @@
   }
 }
 
-#artifact:has(.sound-installation) .exploration-heading {
-  margin-bottom: clamp(16px, 1.6vw, 22px);
-}
-#artifact:has(.sound-installation) .exploration-heading h1 {
-  font-size: var(--sound-size-section);
-  line-height: 1.2;
-  letter-spacing: 0.07em;
-}
-
 .sound-lab-header {
   display: grid;
   grid-template-columns: minmax(220px, 0.82fr) minmax(280px, 1.18fr);
@@ -1112,7 +1103,13 @@
 #artifact:has(.sound-installation) .artifact-window {
   width: min(1240px, calc(100vw - 48px));
   max-width: 100%;
-  max-height: calc(69dvh - 20px);
+  height: calc(73dvh - 20px);
+  max-height: calc(100dvh - 24px);
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
   pointer-events: auto;
 }
 body:has(#artifact.open .sound-installation) #viewport,
@@ -1131,7 +1128,8 @@ body:has(#artifact.open .sound-installation) #home-button {
   }
   #artifact:has(.sound-installation) .artifact-window {
     width: min(720px, calc(100vw - 16px));
-    max-height: calc(69dvh - 20px);
+    height: calc(73dvh - 16px);
+    max-height: calc(100dvh - 16px);
     padding: 14px;
   }
 }

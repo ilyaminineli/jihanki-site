@@ -2176,13 +2176,10 @@
   artifactContent.addEventListener(
     "click",
     (event) => {
-      if (
-        event.target.closest(
-          ".atlas-shell button, .atlas-record-return button, .archive-experience-actions button, .experience-source-return button",
-        )
-      ) {
-        playCabinetPressCue();
-      }
+      const control = event.target.closest(
+        ".atlas-shell button, .atlas-record-return button, .archive-experience-actions button, .experience-source-return button",
+      );
+      if (control) playCabinetPressCue(control);
     },
     true,
   );
@@ -2212,7 +2209,6 @@
     }
     const atlasView = event.target.closest("[data-atlas-view]");
     if (atlasView) {
-      playCabinetPressCue(atlasView);
       const nextState = { ...atlasState };
       if (atlasView.hasAttribute("data-atlas-clear-record")) {
         nextState.recordId = null;

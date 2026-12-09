@@ -36,6 +36,7 @@ const gameHost = read("js/game/cabinet-host.mjs");
 const mediaRecordCss = read("css/media-record.css");
 const tokenCss = read("css/modular-style.css");
 const archiveCss = read("css/archive-system.css");
+const atlasCss = read("css/atlas.css");
 const analogCss = read("css/jihanki-analog.css");
 const chronologyCss = read("css/chronology.css");
 const soundCss = read("css/sound-lab.css");
@@ -1240,9 +1241,16 @@ requireText(
   "Form controls must retain the terminal typeface.",
 );
 requireText(
-  archiveCss,
-  /\.exploration-heading h1\s*\{[^}]*font-family:\s*var\(--jhk-font-display\)/s,
-  "Exploration and Memory Map panel headings must use the display typeface.",
+  atlasCss,
+  /\.atlas-view-heading h2\s*\{[^}]*font:\s*[^;]*var\(--jhk-font-label\)/s,
+  "Atlas lens headings must retain their own machine-label typography.",
+);
+if (/\.exploration-heading h1/.test(archiveCss + soundCss))
+  issues.push("Removed generated dialog headings must not retain stale shared panel typography.");
+requireText(
+  soundCss,
+  /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*height:\s*calc\(73dvh - 20px\);[^}]*overflow-y:\s*auto;/s,
+  "Acoustic Field must retain a sufficiently tall, independently scrollable floating workspace.",
 );
 requireText(
   soundCss,

@@ -2923,6 +2923,27 @@ async function runViewport(browser, spec) {
     state: "visible",
     timeout: 10000,
   });
+  const soundLabGeometry = await page.evaluate(() => {
+    const panel = document.querySelector("#artifact .artifact-window");
+    const home = document.getElementById("home-button");
+    if (!panel || !home) return null;
+    const panelRect = panel.getBoundingClientRect();
+    const homeRect = home.getBoundingClientRect();
+    return {
+      viewportHeight: innerHeight,
+      panelTop: panelRect.top,
+      panelBottom: panelRect.bottom,
+      panelHeight: panelRect.height,
+      panelHeightRatio: panelRect.height / innerHeight,
+      homeTop: homeRect.top,
+      homeGap: homeRect.top - panelRect.bottom,
+      scrollHeight: panel.scrollHeight,
+      clientHeight: panel.clientHeight,
+    };
+  });
+  if (!soundLabGeometry || soundLabGeometry.panelHeightRatio < 0.60 || soundLabGeometry.homeGap < 4)
+    fail(spec.name + ": Sound Lab floating workspace is clipped or overlaps physical HOME: " + JSON.stringify(soundLabGeometry));
+  mapFitAudit.push({ soundLabFloatingWorkspace: soundLabGeometry });
   await page.evaluate(() => {
     window.__soundLabViewClickCount = 0;
     document.addEventListener(
@@ -3010,14 +3031,14 @@ async function runViewport(browser, spec) {
     timeout: 10000,
   });
   await page.waitForTimeout(60);
-  const buttonCallsBeforeAtlasLens = await page.evaluate(
-    () => window.__jihankiButtonSfxCallCount || 0,
-  );
   await activate(page.locator('#artifact [data-atlas-view="chronicle"]'));
   await page.waitForFunction(
-    (before) => (window.__jihankiButtonSfxCallCount || 0) > before,
-    buttonCallsBeforeAtlasLens,
-    { timeout: 5000 },
+    () =>
+      document.querySelector('#artifact [data-atlas-view="chronicle"]')
+        ?.getAttribute("aria-pressed") === "true" &&
+      Boolean(document.querySelector("#artifact .temporal-archive")),
+    null,
+    { timeout: 10000 },
   );
   await page
     .locator("#artifact .temporal-archive")
