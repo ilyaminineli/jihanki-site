@@ -1,3 +1,17 @@
+test("home navigation does not duplicate the SOUND slot with a separate Sound Lab shortcut", async () => {
+  const source = await readFile(new URL("../js/machine.js", import.meta.url), "utf8");
+  const homeStart = source.indexOf("function showHome()");
+  const homeEnd = source.indexOf("\n  function showMessage", homeStart);
+  assert.ok(homeStart >= 0 && homeEnd > homeStart, "home renderer is available");
+  const homeRenderer = source.slice(homeStart, homeEnd);
+  assert.match(homeRenderer, /data-home-action="collection"/);
+  assert.match(homeRenderer, /data-home-action="search"/);
+  assert.match(homeRenderer, /data-home-action="audio"/);
+  assert.doesNotMatch(homeRenderer, /data-home-action="installation"|SOUND LAB/);
+  assert.match(source, /if \(category === "sound"\) openSoundscape\(\)/);
+  assert.match(source, /function openSoundscape\(\)/);
+});
+
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";

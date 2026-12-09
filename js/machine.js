@@ -472,7 +472,6 @@
       '<button type="button" data-home-action="collection">COLLECTION / ' +
       collectionCount +
       "</button>" +
-      '<button type="button" data-home-action="installation">SOUND LAB</button>' +
       '<button type="button" data-home-action="search">SEARCH</button>' +
       '<button type="button" class="home-audio" data-home-action="audio" data-muted="' +
       soundMuted +
@@ -491,7 +490,7 @@
       "</button></div>" +
       "</div>";
     announce(
-      "JIHANKI home. Atlas of Traces, collection, Sound Lab, search and archive chronology. " +
+      "JIHANKI home. Atlas of Traces, collection, search and archive sound through the SOUND slot. " +
         collectionCount +
         " collected works. " +
         machineLine,
