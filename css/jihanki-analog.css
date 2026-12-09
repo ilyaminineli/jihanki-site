@@ -44,20 +44,20 @@
   border-top: 1px solid var(--jhk-line-soft);
 }
 
-.temporal-nav {
-  border-top: 1px solid var(--jhk-line);
+.temporal-actions {
+  border-top: 0;
 }
 
-.temporal-nav button {
+.temporal-actions button {
   background: var(--jhk-screen);
   color: var(--jhk-text-soft);
-  border-right-color: var(--jhk-line);
+  border: 1px solid var(--jhk-line);
   font: 700 8px/1.2 var(--jhk-font-mono);
   letter-spacing: 0.1em;
 }
 
-.temporal-nav button:hover,
-.temporal-nav button:focus-visible {
+.temporal-actions button:hover,
+.temporal-actions button:focus-visible {
   background: var(--jhk-panel-hover);
   color: var(--jhk-text-strong);
   outline: 1px solid var(--jhk-focus);
