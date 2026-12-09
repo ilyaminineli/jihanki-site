@@ -19,7 +19,7 @@ The design changes how a visitor encounters and works with those relationships. 
 
 ## 2. Goals
 
-- Let a visitor enter from any of the five canonical records through ordinary PHOTO, search, Atlas, chronology or an existing Memory Weave source return.
+- Once inside the existing Memory Weave trace, let the visitor start with any of its five canonical records, in any order. Keep every source independently reachable through ordinary PHOTO, search, Atlas and chronology.
 - Make the selected record—not a global five-item task list—the visitor's current point of attention.
 - Surface only source-backed relationships relevant to that record, using the existing typed relationship API and existing contextual Atlas routes.
 - Let the visitor explore the two authored connections independently and in either order.
@@ -67,7 +67,8 @@ Remove the explicit connection action and rely entirely on existing Atlas relati
 ### 5.1 Entry and orientation
 
 - The five records remain reachable through their normal archive routes and their existing canonical IDs.
-- Any of the five may be the first encounter. The visitor is never told to start at the portal photograph or to read all five before exploring.
+- Once inside Memory Weave, any of the five may be the first source encounter. The visitor is never told to start at the portal photograph or to read all five before exploring.
+- A record opened before game mode is entered remains freely readable, but is not silently credited as reviewed by the game engine. During an active trace, the existing memory-opened host bridge calls the engine's public viewArchiveRecord() API for the canonical source.
 - The Memory Weave CRT introduces the two existing relationships as things that can be examined, with a short statement that the archive remains unchanged.
 - Remove wording such as “Open each of the five archive records” and any aggregate READ x/5 or equivalent progress framing.
 
@@ -129,7 +130,7 @@ No new persistent state is expected. The five existing viewedArchiveRecordIds, t
 
 ### Behavioral
 
-- A visitor can enter from any one of the five canonical records.
+- A visitor inside the trace can start with any one of the five canonical records; pre-entry archive browsing remains available but does not silently satisfy the in-game review gate.
 - Both relationships can be explored independently and in either order.
 - The two-photo relationship requires exactly its two endpoints; the field-to-work relationship requires exactly its three endpoints.
 - An attempt to preserve either relationship before its own endpoints have been opened is rejected without changing state or Notebook.
@@ -161,7 +162,7 @@ No new persistent state is expected. The five existing viewedArchiveRecordIds, t
 - Prefer the smallest change to existing world/host presentation and contextual affordance dispatch. Do not introduce a generic comparison tray or a new state owner.
 - Keep changes within the existing cabinet and branch game-design.
 - Update the runtime map, M14/M16 acceptance notes and feature/agent tracking only where the implemented behavior actually changes.
-- If the current endpoint-view state cannot support the desired contextual entry path without a new state model, stop and revise this design rather than quietly adding a migration.
+- The existing host credits source views to the game engine only while game mode is active. Preserve that boundary unless an explicit later design decision approves a cross-mode encounter-state bridge; do not silently count pre-entry archive browsing or add a new persistent state model.
 
 ## 9. Calls made for this draft
 
