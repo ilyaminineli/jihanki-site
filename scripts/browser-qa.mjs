@@ -3080,21 +3080,21 @@ async function runViewport(browser, spec) {
     const panel = document.querySelector("#artifact .artifact-window");
     const home = document.getElementById("home-button");
     const archiveControl = document.querySelector("#products .product");
-    if (!panel || !home) return null;
+    const close = document.getElementById("artifact-close");
+    if (!panel || !home || !close) return null;
     const panelRect = panel.getBoundingClientRect();
-    const homeRect = home.getBoundingClientRect();
     return {
       viewportHeight: innerHeight,
-      panelTop: panelRect.top,
-      panelBottom: panelRect.bottom,
       panelHeight: panelRect.height,
       panelHeightRatio: panelRect.height / innerHeight,
       homeInToolbar: Boolean(home.closest(".artifact-window-tools")),
       homePointerEvents: getComputedStyle(home).pointerEvents,
-      homeBounds: { width: homeRect.width, height: homeRect.height },
       archivePointerEvents: archiveControl
         ? getComputedStyle(archiveControl).pointerEvents
         : null,
+      closeVisible: close.getBoundingClientRect().height > 0,
+      closeInToolbar: Boolean(close.closest(".artifact-window-tools")),
+      backgroundIsolated: document.body.classList.contains("sound-lab-open"),
       scrollHeight: panel.scrollHeight,
       clientHeight: panel.clientHeight,
     };
@@ -3102,13 +3102,16 @@ async function runViewport(browser, spec) {
   if (
     !soundLabGeometry ||
     soundLabGeometry.panelHeightRatio < 0.93 ||
-    !soundLabGeometry.homeInToolbar ||
-    soundLabGeometry.homePointerEvents !== "auto" ||
-    soundLabGeometry.archivePointerEvents !== "none"
+    soundLabGeometry.homeInToolbar ||
+    soundLabGeometry.homePointerEvents !== "none" ||
+    soundLabGeometry.archivePointerEvents !== "none" ||
+    !soundLabGeometry.closeVisible ||
+    !soundLabGeometry.closeInToolbar ||
+    !soundLabGeometry.backgroundIsolated
   )
     fail(
       spec.name +
-        ": Sound Lab must fill the viewport, retain HOME in its toolbar and isolate the cabinet: " +
+        ": Sound Lab must fill the viewport, use X to close and isolate the cabinet: " +
         JSON.stringify(soundLabGeometry),
     );
   mapFitAudit.push({ soundLabFloatingWorkspace: soundLabGeometry });
@@ -3173,11 +3176,19 @@ async function runViewport(browser, spec) {
       muted: soundLabCueAfter.muted,
     },
   });
-  await activate(page.locator("#home-button"));
+  await activate(page.locator("#artifact-close"));
   await page.waitForFunction(
     () =>
       !document.getElementById("artifact")?.classList.contains("open") &&
+      !document.body.classList.contains("sound-lab-open") &&
       Boolean(document.querySelector("#screen-content .home-boot")),
+    null,
+    { timeout: 5000 },
+  );
+  // The physical HOME control becomes available again after X closes the panel.
+  await activate(page.locator("#home-button"));
+  await page.waitForFunction(
+    () => Boolean(document.querySelector("#screen-content .home-boot")),
     null,
     { timeout: 5000 },
   );
