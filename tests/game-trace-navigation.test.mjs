@@ -129,13 +129,13 @@ test("physical B1–B8 labels are compact uppercase names and preserve full worl
     ["pulse-cycle-selector", "PIPE CYCLE"],
     ["three-cut-marks", "THREE MARKS"],
     ["channel-return", "RETURN"],
-    ["thread-photo-portal", "PORTAL PHOTO"],
-    ["thread-photo-interior", "INNER PHOTO"],
-    ["thread-diary", "FIELD DIARY"],
-    ["thread-bell", "BELL AUDIO"],
-    ["thread-work", "TUNNEL WORK"],
-    ["connect-tunnel-views", "LINK VIEWS"],
-    ["connect-field-work", "FIELD LINK"],
+    ["thread-photo-portal", "PORTAL"],
+    ["thread-photo-interior", "INTERIOR"],
+    ["thread-diary", "DIARY"],
+    ["thread-bell", "BELL"],
+    ["thread-work", "TUNNEL"],
+    ["connect-tunnel-views", "VIEWS"],
+    ["connect-field-work", "FIELD"],
     ["return-from-memory-weave", "RETURN"],
   ];
   for (const [id, label] of labels) {
@@ -151,6 +151,22 @@ test("physical B1–B8 labels are compact uppercase names and preserve full worl
       label.length <= 12,
       id + " must fit the wider physical bay field",
     );
+    if (id.startsWith("thread-") || id.startsWith("connect-")) {
+      assert.ok(label.length <= 8, id + " must fit its Memory Weave slot");
+    }
+  }
+  const memoryWeaveDescriptions = new Map([
+    ["thread-photo-portal", "Open the named tunnel portal photograph"],
+    ["thread-photo-interior", "Open the illuminated tunnel interior photograph"],
+    ["thread-diary", "Open the 25 July field diary"],
+    ["thread-bell", "Open the bicycle-bell recording"],
+    ["thread-work", "Open the TUNNEL audiovisual work"],
+    ["connect-tunnel-views", "Preserve the two-view relationship"],
+    ["connect-field-work", "Preserve the field-to-work relationship"],
+  ]);
+  for (const [id, description] of memoryWeaveDescriptions) {
+    const authoredSpot = scene("memory-weave").spots.find((spot) => spot.id === id);
+    assert.equal(authoredSpot.label, description);
   }
   assert.equal(
     resolveCabinetTraceLabel({ id: "future-hotspot", shortLabel: "new clue" }),
