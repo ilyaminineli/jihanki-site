@@ -3525,6 +3525,13 @@ async function runViewport(browser, spec) {
 
   // Constellations: source-defined record links stay separate from place membership.
   await activate(page.locator('#artifact [data-atlas-view="constellations"]'));
+  // Atlas deliberately preserves a focused canonical record across lenses.
+  // Use its explicit search-return control before testing the unfiltered index.
+  const clearFocusedConstellation = page.locator(
+    '#artifact .atlas-constellation-detail [data-atlas-clear-record]',
+  );
+  if (await clearFocusedConstellation.count())
+    await activate(clearFocusedConstellation);
   await page.locator("#artifact .atlas-constellations").waitFor({
     state: "visible",
     timeout: 10000,
