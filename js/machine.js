@@ -2250,14 +2250,20 @@
   artifact.addEventListener("click", (event) => {
     if (event.target === artifact) closeArtifact();
   });
+  artifactContent.addEventListener(
+    "click",
+    (event) => {
+      if (
+        event.target.closest(
+          ".atlas-shell button, .atlas-record-return button, .archive-experience-actions button, .experience-source-return button",
+        )
+      ) {
+        playCabinetPressCue();
+      }
+    },
+    true,
+  );
   artifactContent.addEventListener("click", (event) => {
-    if (
-      event.target.closest(
-        ".atlas-shell button, .atlas-record-return button, .archive-experience-actions button, .experience-source-return button",
-      )
-    )
-      playCabinetPressCue();
-
     const experienceReturn = event.target.closest("[data-return-experience-record]");
     if (experienceReturn) {
       returnToExperienceRecord();
@@ -2283,8 +2289,6 @@
     }
     const atlasView = event.target.closest("[data-atlas-view]");
     if (atlasView) {
-      window.JIHANKI_AUDIO.start();
-      playCabinetPressCue();
       const nextState = { ...atlasState };
       if (atlasView.hasAttribute("data-atlas-clear-record")) {
         nextState.recordId = null;
