@@ -701,7 +701,10 @@ test("the machine exposes a guarded contextual Atlas adapter with an exact sourc
   assert.ok(machine.includes("function canOpenAtlasFromRecord(view, recordId)"));
   assert.ok(machine.includes("canOpenAtlasFromRecord,"));
   assert.ok(machine.includes('String(activeArtifact?.item?.id || "") !== id'));
-  assert.ok(!machine.includes('!artifact.classList.contains("open") ||'));
+  const admissionStart = machine.indexOf("function canOpenAtlasFromRecord(view, recordId)");
+  const admissionEnd = machine.indexOf("function openAtlasFromRecord(view, state, recordId)", admissionStart);
+  const admissionSource = machine.slice(admissionStart, admissionEnd);
+  assert.ok(!admissionSource.includes('artifact.classList.contains("open")'));
   assert.ok(machine.includes("function openAtlasFromRecord(view, state, recordId)"));
   assert.ok(machine.includes('String(activeArtifact?.item?.id || "") !== id'));
   assert.ok(machine.includes("openAtlasFromRecord,"));
