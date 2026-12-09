@@ -2156,32 +2156,30 @@ select {
   border-top: 1px solid var(--jhk-color-gray-255-a-2500);
 }
 
-.temporal-nav {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0;
-  border-top: 1px solid var(--jhk-color-gray-255-a-7000);
+.temporal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 38px;
+  margin: 0 0 8px;
+  padding: 0 0 7px;
+  border-bottom: 1px solid var(--jhk-color-gray-255-a-2500);
 }
 
-.temporal-nav button {
-  min-width: 0;
-  min-height: 44px;
-  padding: 10px 7px;
-  border: 0;
-  border-right: 1px solid var(--jhk-color-gray-255-a-4500);
+.temporal-actions button {
+  min-width: 120px;
+  min-height: 34px;
+  padding: 8px 12px;
+  border: 1px solid var(--jhk-color-gray-255-a-4500);
   background: var(--jhk-color-gray-8);
   color: var(--jhk-color-gray-238);
-  font: 700 12px/1 var(--jhk-font-mono);
+  font: 700 10px/1.2 var(--jhk-font-mono);
   letter-spacing: 0.08em;
   cursor: pointer;
 }
 
-.temporal-nav button:last-child {
-  border-right: 0;
-}
-
-.temporal-nav button:hover,
-.temporal-nav button:focus-visible {
+.temporal-actions button:hover,
+.temporal-actions button:focus-visible {
   background: var(--jhk-color-gray-238);
   color: var(--jhk-color-gray-5);
 }
@@ -2637,7 +2635,7 @@ select {
     -webkit-text-stroke-width: 1px;
   }
 
-  .temporal-nav button {
+  .temporal-actions button {
     font-size: 11px;
   }
 
