@@ -92,7 +92,7 @@ test("M16 archive sources remain reachable through category, search, relationshi
   const chronicle = window.JIHANKI_ATLAS.render("chronicle", {
     focusRecordId: "photo-251",
   });
-  assert.match(chronicle, /ACTIVE TRACE / CANONICAL RECORD/);
+  assert.ok(chronicle.includes("ACTIVE TRACE / CANONICAL RECORD"));
   assert.match(chronicle, /data-temporal-date="2026-07-25T19:41"/);
   assert.match(chronicle, /data-temporal-date="2026-08-03T20:15"/);
   assert.match(chronicle, /2026-07-25T19:41/);
