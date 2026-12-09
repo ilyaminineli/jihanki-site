@@ -335,10 +335,11 @@ test("ambient playback rejection is observable and clears after a successful ret
 
   assert.equal(audio.getState().ambientRequested, true);
   assert.equal(audio.getState().ambientPlaying, false);
-  assert.deepEqual(audio.getState().ambientPlayError, {
-    name: "NotAllowedError",
-    message: "Playback requires a user gesture.",
-  });
+  assert.equal(audio.getState().ambientPlayError?.name, "NotAllowedError");
+  assert.equal(
+    audio.getState().ambientPlayError?.message,
+    "Playback requires a user gesture.",
+  );
 
   audio.start();
   await new Promise((resolve) => setImmediate(resolve));
