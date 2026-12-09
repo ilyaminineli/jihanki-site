@@ -3690,6 +3690,9 @@ async function runViewport(browser, spec) {
   await page
     .locator("#artifact .temporal-archive")
     .waitFor({ state: "visible", timeout: 10000 });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "atlas-chronicle-initial-mount"),
+  );
   const chronologyAudit = await page.evaluate(() => {
     const root = document.querySelector("#artifact .temporal-archive");
     const records = [...(root?.querySelectorAll(".temporal-record") || [])];
