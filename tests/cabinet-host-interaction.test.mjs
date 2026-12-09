@@ -1160,9 +1160,9 @@ test("artifact windows use the responsive desktop surface without a width-mode t
   ]);
   assert.doesNotMatch(html, /artifact-width-toggle/);
   assert.doesNotMatch(machine, /artifactWidthToggle|ARTIFACT_WIDTH_MODE_KEY|setArtifactWideMode/);
-  assert.match(artifactCss, /width:\\s*min\\(1240px, calc\\(100vw - 48px\\)\\)/);
+  assert.ok(artifactCss.includes("width: min(1240px, calc(100vw - 48px))"));
   assert.doesNotMatch(wideCss, /artifact-window--wide|artifact-width-toggle/);
-  assert.match(soundCss, /max-height:\\s*calc\\(100dvh - 24px\\)/);
+  assert.ok(soundCss.includes("max-height: calc(100dvh - 24px)"));
   assert.doesNotMatch(soundCss, /69dvh|pointer-events:\\s*none !important/);
 });
 

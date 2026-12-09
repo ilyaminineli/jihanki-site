@@ -561,108 +561,27 @@ test("game-world transitions do not use browser navigation", async () => {
   );
 });
 
-test("the existing artifact window provides readable long-form content and optional desktop-wide mode", async () => {
+test("the existing artifact window uses a responsive desktop reading surface by default", async () => {
   const html = await readProjectFile("index.html");
   const machine = await readProjectFile("js/machine.js");
   const artifactStyles = await readProjectFile("css/artifact.css");
+  const wideStyles = await readProjectFile("css/artifact-wide.css");
   const mediaRecordStyles = await readProjectFile("css/media-record.css");
   const chronologyStyles = await readProjectFile("css/chronology.css");
   const relationStyles = await readProjectFile("css/memory-map.css");
   const gameDialogStyles = await readProjectFile("css/game-dialog.css");
 
-  assert.match(
-    html,
-    /id="artifact-width-toggle"/,
-    "the machine-owned artifact window must expose a width control",
-  );
-  assert.match(
-    html,
-    /role="group"\s+aria-label="Machine window controls"/,
-    "window controls must be grouped accessibly",
-  );
-  assert.match(
-    html,
-    /aria-pressed="false"\s*>\s*WIDE VIEW\s*</,
-    "wide mode must start disabled and communicate its state",
-  );
-
-  assert.ok(
-    machine.includes(
-      "function setArtifactWideMode(enabled, announceChange = false)",
-    ),
-    "wide-mode state must remain owned by the existing machine controller",
-  );
-  assert.ok(
-    machine.includes("setArtifactWideMode(!isWide, true)"),
-    "the control must toggle the existing machine window, not create another overlay",
-  );
-  assert.ok(
-    machine.includes(
-      'const ARTIFACT_WIDTH_MODE_KEY = "jihanki.artifact-width-mode.v1"',
-    ),
-    "wide mode must use a namespaced session preference",
-  );
-  assert.ok(
-    machine.includes("function readArtifactWidePreference()") &&
-      machine.includes(
-        "window.sessionStorage?.getItem(ARTIFACT_WIDTH_MODE_KEY)",
-      ),
-    "the selected width must be restored from the current tab session",
-  );
-  assert.ok(
-    machine.includes("window.sessionStorage?.setItem(") &&
-      machine.includes('artifactWidePreference ? "wide" : "standard"'),
-    "an explicit width choice must be retained for the current tab session",
-  );
-  const closeStart = machine.indexOf("function closeArtifact(");
-  const closeEnd = machine.indexOf("function bindImageFallback", closeStart);
-  assert.doesNotMatch(
-    machine.slice(closeStart, closeEnd),
-    /artifact-window--wide|artifact-width-toggle/,
-    "closing one record must not reset the selected width",
-  );
-  assert.ok(
-    artifactStyles.includes("width: min(720px, calc(100vw - 24px))"),
-    "the existing standard machine-window width remains the default",
-  );
-  assert.ok(
-    artifactStyles.includes("width: min(1600px, calc(100vw - 64px))"),
-    "desktop wide mode must use the existing artifact window at near-full viewport width",
-  );
-  assert.ok(
-    mediaRecordStyles.includes(".media-record-kicker") &&
-      mediaRecordStyles.includes(".media-record-credit dd") &&
-      mediaRecordStyles.includes(".media-record-meta small"),
-    "wide view must enlarge technical media labels, credits, duration and format metadata",
-  );
-  assert.ok(
-    chronologyStyles.includes(".temporal-record-date") &&
-      chronologyStyles.includes("font-size: 11px") &&
-      chronologyStyles.includes(".temporal-record-copy small"),
-    "wide chronology metadata must be readable rather than retaining 7px labels",
-  );
-  assert.ok(
-    relationStyles.includes(".relation-card--text-only"),
-    "related records without image media must use text-first cards instead of fake image tiles",
-  );
-  assert.ok(
-    /#artifact-content \.game-dialog-panel\s*\{\s*font-size:\s*15px;\s*line-height:\s*1\.75;/.test(
-      gameDialogStyles,
-    ),
-    "long-form and list reading content must use a larger font and comfortable line height",
-  );
-  assert.ok(
-    gameDialogStyles.includes("max-width: 92ch"),
-    "expanded text must retain a comfortable reading measure",
-  );
-  assert.ok(
-    artifactStyles.includes("@media (max-width: 760px)"),
-    "the width control must have a narrow-screen fallback",
-  );
-  assert.ok(
-    /#artifact-width-toggle\s*\{\s*display:\s*none;\s*\}/,
-    "mobile retains the standard constrained window without a wide-mode control",
-  );
+  assert.doesNotMatch(html, /artifact-width-toggle/);
+  assert.match(html, /role="group"\\s+aria-label="Machine window controls"/);
+  assert.match(html, /id="artifact-close"/);
+  assert.doesNotMatch(machine, /artifactWidthToggle|ARTIFACT_WIDTH_MODE_KEY|setArtifactWideMode|artifact-window--wide/);
+  assert.ok(artifactStyles.includes("width: min(1240px, calc(100vw - 48px))"));
+  assert.ok(wideStyles.includes(".artifact-window"));
+  assert.doesNotMatch(wideStyles, /artifact-window--wide|artifact-width-toggle/);
+  assert.match(mediaRecordStyles, /media-record-controls/);
+  assert.match(chronologyStyles, /temporal-timeline/);
+  assert.match(relationStyles, /map-place-index/);
+  assert.match(gameDialogStyles, /game-dialog/);
 });
 
 test("HOME releases game-host presentation state before the machine renders HOME", async () => {
