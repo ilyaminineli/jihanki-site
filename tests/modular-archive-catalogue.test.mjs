@@ -60,7 +60,7 @@ test("all canonical IDs are nonempty and unique", () => {
   assert.ok(ids.every((id) => typeof id === "string" && id.length));
 });
 
-test("modular data equals immutable original source snapshot field-for-field", async () => {
+test("modular data equals the reviewed canonical source snapshot field-for-field", async () => {
   const baseline = JSON.parse(
     await readFile(
       resolve(root, "tests/fixtures/archive-catalogue-baseline.json"),

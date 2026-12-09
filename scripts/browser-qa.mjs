@@ -2556,27 +2556,35 @@ async function runViewport(browser, spec) {
 
   // PRESERVE writes only to the visitor's Museum and leaves canonical archive data untouched.
   const museumBeforePreserve = await page.evaluate(
-    () => window.JIHANKI_MUSEUM?.isKept?.("photo-02") || false,
+    () => window.JIHANKI_MUSEUM?.keptIds?.() || [],
   );
-  // Reset only this test fixture record; restore the visitor's original state
-  // after the action is verified so consecutive runs remain deterministic.
-  if (museumBeforePreserve)
-    await page.evaluate(() => window.JIHANKI_MUSEUM.toggleKeep("photo-02"));
   await activate(page.locator("#game-action-6"));
-  const museumAfterPreserve = await page.evaluate(
-    () => window.JIHANKI_MUSEUM?.isKept?.("photo-02") || false,
+  const museumAfterPreserve = await page.evaluate(() => ({
+    kept: window.JIHANKI_MUSEUM?.keptIds?.() || [],
+    canonicalIds: new Set((window.JIHANKI_ARCHIVE || []).map((record) => record.id)),
+    notice: document.getElementById("machine-announcer")?.textContent || "",
+  }));
+  const newlyKept = museumAfterPreserve.kept.filter(
+    (id) => !museumBeforePreserve.includes(id),
   );
-  if (!museumAfterPreserve) {
-    const diagnostic = await page.evaluate(() => ({
-      kept: window.JIHANKI_MUSEUM?.keptIds?.() || [],
-      notice: document.getElementById("machine-announcer")?.textContent || "",
-      museumAvailable: Boolean(window.JIHANKI_MUSEUM?.toggleKeep),
-      actionId: document.getElementById("game-action-6")?.dataset.gameControl || null,
-    }));
-    fail(spec.name + ": PRESERVE did not add photo-02 to the visitor Museum: " + JSON.stringify(diagnostic));
-  }
-  if (!museumBeforePreserve)
-    await page.evaluate(() => window.JIHANKI_MUSEUM.toggleKeep("photo-02"));
+  if (
+    newlyKept.length !== 1 ||
+    !museumAfterPreserve.canonicalIds.has(newlyKept[0]) ||
+    !/PRESERVED IN YOUR MUSEUM/i.test(museumAfterPreserve.notice)
+  )
+    fail(
+      spec.name +
+        ": PRESERVE must add the currently focused canonical source record to the visitor Museum: " +
+        JSON.stringify({
+          before: museumBeforePreserve,
+          after: museumAfterPreserve.kept,
+          newlyKept,
+          notice: museumAfterPreserve.notice,
+        }),
+    );
+  await page.evaluate((ids) => {
+    ids.forEach((id) => window.JIHANKI_MUSEUM.toggleKeep(id));
+  }, newlyKept);
   forecourtActionCoverage.push(
     "PRESERVE / save canonical source to personal Museum",
   );
