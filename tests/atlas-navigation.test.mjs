@@ -252,14 +252,16 @@ test("Constellations separates record links from place membership and preserves 
   assert.doesNotMatch(html, /Lake Shōji/);
 });
 
-test("Chronicle delegates to the existing precision-aware temporal renderer", () => {
+test("Chronicle delegates to the existing precision-aware renderer without redundant navigation", async () => {
   const { atlas } = loadAtlas();
   const html = atlas.render("chronicle");
 
   assert.match(html, /EXISTING CHRONOLOGY/);
   assert.match(html, /timestamped/i);
   assert.match(html, /year-only/i);
-  assert.match(html, /EXISTING CHRONOLOGY/);
+  assert.doesNotMatch(html, /data-temporal-map|data-temporal-scroll|Jump to dates/);
+  const machine = await readFile(new URL("../js/machine.js", import.meta.url), "utf8");
+  assert.doesNotMatch(machine, /data-temporal-scroll|#temporal-timeline/);
 });
 
 test("Trajectories preserve authored stop order and do not draw route geometry", () => {
