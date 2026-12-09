@@ -266,22 +266,17 @@ test("the active cabinet host exposes visitor impressions through the physical b
     ...engineApi,
     create(configuration) {
       const instance = originalCreate(configuration);
-      return new Proxy(instance, {
-        get(target, property) {
-          if (property === "getSnapshot") {
-            return () => {
-              const snapshot = target.getSnapshot();
-              snapshot.persistence = {
-                ...snapshot.persistence,
-                ...persistenceStatus,
-              };
-              return snapshot;
-            };
-          }
-          const value = Reflect.get(target, property);
-          return typeof value === "function" ? value.bind(target) : value;
+      return {
+        ...instance,
+        getSnapshot() {
+          const snapshot = instance.getSnapshot();
+          snapshot.persistence = {
+            ...snapshot.persistence,
+            ...persistenceStatus,
+          };
+          return snapshot;
         },
-      });
+      };
     },
   };
 
