@@ -390,7 +390,7 @@
 }
 
 /* Chronology */
-#artifact #artifact-content .temporal-nav button,
+#artifact #artifact-content .temporal-actions button,
 #artifact #artifact-content .temporal-unplaced > summary {
   min-height: 44px;
   font-size: var(--jhk-type-label);
