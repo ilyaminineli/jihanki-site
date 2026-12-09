@@ -211,6 +211,33 @@ test("Memory Weave supports visual-first and field-work-first routes without low
   }
 });
 
+test("reviewing all five Memory Weave sources does not preserve either relationship", async () => {
+  const { api, world, storage } = await setup();
+  const engine = api.create({ world, storage });
+  for (const recordId of [
+    "photo-251",
+    "photo-206",
+    "daily-2026-07-25",
+    "sound-12",
+    "tunnel",
+  ]) {
+    assert.equal(engine.viewArchiveRecord(recordId).accepted, true);
+  }
+  const snapshot = engine.getSnapshot();
+  assert.deepEqual(Array.from(snapshot.viewedArchiveRecordIds).sort(), [
+    "daily-2026-07-25",
+    "photo-206",
+    "photo-251",
+    "sound-12",
+    "tunnel",
+  ]);
+  assert.deepEqual(Array.from(snapshot.confirmedArchiveConnectionIds), []);
+  assert.equal(
+    snapshot.notebookEntries.some((entry) => entry.kind === "connection-discovery"),
+    false,
+  );
+});
+
 test("old version-one saves without archive connection state remain loadable", async () => {
   const { api, world, storage } = await setup();
   const engine = api.create({ world, storage });
