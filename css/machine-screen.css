@@ -413,22 +413,32 @@
   white-space: nowrap;
   overflow-wrap: normal;
 }
-#screen-content .home-boot .home-actions > .home-audio {
+#screen-content .home-boot .home-actions > button.home-audio {
   display: grid;
   place-items: center;
   box-sizing: border-box;
+  flex: 0 0 26px !important;
+  inline-size: 26px !important;
+  min-inline-size: 26px !important;
+  max-inline-size: 26px !important;
+  block-size: 26px !important;
+  min-block-size: 26px !important;
+  max-block-size: 26px !important;
   width: 26px !important;
   min-width: 26px !important;
   max-width: 26px !important;
+  height: 26px !important;
   min-height: 26px !important;
   max-height: 26px !important;
-  height: 26px !important;
-  aspect-ratio: 1;
+  aspect-ratio: 1 / 1;
+  grid-column: 3;
   justify-self: end;
   align-self: center;
-  margin: 0;
-  padding: 0;
-  font-size: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 0 !important;
+  font-size: 0 !important;
+  transform: none;
 }
 #screen-content .home-audio-icon {
   display: block;

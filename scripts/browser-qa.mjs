@@ -259,10 +259,17 @@ async function runViewport(browser, spec) {
     const sound = row?.querySelector(".home-audio");
     const rect = (element) => {
       const box = element?.getBoundingClientRect();
+      const style = element ? getComputedStyle(element) : null;
       return box
         ? {
             width: Math.round(box.width * 10) / 10,
             height: Math.round(box.height * 10) / 10,
+            computedWidth: style?.width || null,
+            computedHeight: style?.height || null,
+            minWidth: style?.minWidth || null,
+            minHeight: style?.minHeight || null,
+            boxSizing: style?.boxSizing || null,
+            transform: style?.transform || null,
           }
         : null;
     };
@@ -292,7 +299,11 @@ async function runViewport(browser, spec) {
     if (
       Math.abs(homeActionAudit.sound.width - homeActionAudit.sound.height) > 1
     )
-      fail(spec.name + ": the home sound pictogram is not square.");
+      fail(
+        spec.name +
+          ": the home sound pictogram is not square: " +
+          JSON.stringify(homeActionAudit.sound),
+      );
     if (
       homeActionAudit.sound.height >
       Math.max(
@@ -2348,7 +2359,38 @@ async function runViewport(browser, spec) {
 
   // The Notebook helper returns to the same Memory Weave scene before the HOME/reload test.
 
-  // Physical HOME exits to normal machine home without deleting the saved trace.
+  // Sound Lab is a full-height, close-only workspace. Its X control dismisses
+  // the overlay; cabinet HOME stays inert until the overlay has closed.
+  const soundLabExitControls = await page.evaluate(() => ({
+    homePointerEvents: getComputedStyle(document.getElementById("home-button"))
+      .pointerEvents,
+    archivePointerEvents: getComputedStyle(
+      document.querySelector("#products .product"),
+    ).pointerEvents,
+    closePointerEvents: getComputedStyle(
+      document.getElementById("artifact-close"),
+    ).pointerEvents,
+    closeInToolbar: Boolean(
+      document.getElementById("artifact-close")?.closest(".artifact-window-tools"),
+    ),
+  }));
+  if (
+    soundLabExitControls.homePointerEvents !== "none" ||
+    soundLabExitControls.archivePointerEvents !== "none" ||
+    soundLabExitControls.closePointerEvents !== "auto" ||
+    !soundLabExitControls.closeInToolbar
+  )
+    fail(
+      spec.name +
+        ": Sound Lab must disable cabinet controls and keep X as its only exit: " +
+        JSON.stringify(soundLabExitControls),
+    );
+  await activate(page.locator("#artifact-close"));
+  await page.waitForFunction(
+    () => !document.getElementById("artifact")?.classList.contains("open"),
+    null,
+    { timeout: 10000 },
+  );
   await page.evaluate(() => {
     window.__soundLabPhysicalHomeClicks = 0;
     document.getElementById("home-button")?.addEventListener(
@@ -2359,27 +2401,11 @@ async function runViewport(browser, spec) {
       { once: true },
     );
   });
-  const soundLabHomeLayer = await page.evaluate(() => ({
-    homePointerEvents: getComputedStyle(document.getElementById("home-button"))
-      .pointerEvents,
-    archivePointerEvents: getComputedStyle(
-      document.querySelector("#products .product"),
-    ).pointerEvents,
-  }));
-  if (
-    soundLabHomeLayer.homePointerEvents !== "auto" ||
-    soundLabHomeLayer.archivePointerEvents !== "none"
-  )
-    fail(
-      spec.name +
-        ": Sound Lab must leave physical HOME reachable while blocking background archive controls: " +
-        JSON.stringify(soundLabHomeLayer),
-    );
   await activate(page.locator("#home-button"));
   if ((await page.evaluate(() => window.__soundLabPhysicalHomeClicks)) !== 1)
     fail(
       spec.name +
-        ": physical HOME did not receive the pointer activation while Sound Lab was open.",
+        ": physical HOME did not receive pointer activation after Sound Lab closed.",
     );
   await page.waitForFunction(
     () =>

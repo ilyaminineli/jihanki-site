@@ -1190,6 +1190,20 @@ test("Sound Lab uses a full-height machine window and exits through the artifact
   assert.ok(soundCss.includes("#artifact:has(.sound-installation) .artifact-window"));
 });
 
+test("Sound Lab is a full-height close-only overlay with inert cabinet background", async () => {
+  const [machine, soundCss, artifactCss] = await Promise.all([
+    readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
+    readFile(new URL("../css/sound-lab.css", import.meta.url), "utf8"),
+    readFile(new URL("../css/artifact.css", import.meta.url), "utf8"),
+  ]);
+  assert.match(machine, /function setSoundLabBackgroundIsolation\(enabled\)/);
+  assert.match(machine, /setSoundLabBackgroundIsolation\(true\)/);
+  assert.match(machine, /setSoundLabBackgroundIsolation\(false\)/);
+  assert.match(soundCss, /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*height: 100%;[^}]*max-height: 100%;/s);
+  assert.match(soundCss, /body\.sound-lab-open #viewport,[\s\S]*?pointer-events: none !important/);
+  assert.match(artifactCss, /#artifact-close/);
+});
+
 test("Sound Lab remains behind the physical SOUND slot and uses a distinct workspace heading", async () => {
   const [machine, soundscape] = await Promise.all([
     readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
