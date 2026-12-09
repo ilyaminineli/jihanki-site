@@ -63,6 +63,12 @@ async function capturePerformanceCheckpoint(page, label) {
         complete: Boolean(image.complete),
         naturalWidth: Number(image.naturalWidth || 0),
         naturalHeight: Number(image.naturalHeight || 0),
+        top: Math.round(rect.top),
+        bottom: Math.round(rect.bottom),
+        withinViewport: rect.bottom >= 0 && rect.top <= window.innerHeight,
+        recordId: image.closest("[data-temporal-open]")?.dataset.temporalOpen || null,
+        temporalYearOpen:
+          image.closest("details.temporal-year")?.open ?? null,
         rendered: rect.width > 0 && rect.height > 0,
         container: artifact ? "artifact" : screenContent ? "screen-content" : "document",
       };
@@ -3769,11 +3775,23 @@ async function runViewport(browser, spec) {
     if (year) year.open = true;
   });
   await chroniclePhoto251.waitFor({ state: "visible", timeout: 10000 });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(
+      page,
+      "chronicle-photo-251-before-scroll-and-open",
+    ),
+  );
   await activate(chroniclePhoto251);
   await page.locator("#artifact .artifact-title").waitFor({
     state: "visible",
     timeout: 10000,
   });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(
+      page,
+      "chronicle-photo-251-after-scroll-and-open",
+    ),
+  );
   const chronicleSourceTitle = await page
     .locator("#artifact .artifact-title")
     .innerText();
