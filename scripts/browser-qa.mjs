@@ -214,6 +214,31 @@ async function runViewport(browser, spec) {
   await page.route("https://fonts.googleapis.com/**", (route) => route.abort());
   await page.route("https://fonts.gstatic.com/**", (route) => route.abort());
 
+  await context.addInitScript(() => {
+    const tasks = [];
+    window.__jihankiPerformanceTasks = tasks;
+    window.__jihankiLongTaskObserverSupported = false;
+    try {
+      const supported =
+        typeof PerformanceObserver === "function" &&
+        Array.isArray(PerformanceObserver.supportedEntryTypes) &&
+        PerformanceObserver.supportedEntryTypes.includes("longtask");
+      if (supported) {
+        const observer = new PerformanceObserver((list) => {
+          list.getEntries().forEach((entry) => {
+            tasks.push({
+              startTime: entry.startTime,
+              duration: entry.duration,
+            });
+          });
+        });
+        observer.observe({ type: "longtask", buffered: true });
+        window.__jihankiLongTaskObserver = observer;
+        window.__jihankiLongTaskObserverSupported = true;
+      }
+    } catch (_) {}
+  });
+
   await page.goto(new URL("/", baseUrl).toString(), {
     waitUntil: "domcontentloaded",
   });
@@ -3832,8 +3857,101 @@ async function runViewport(browser, spec) {
       spec.name + ": failed local requests: " + failedLocalRequests.join(" | "),
     );
 
+  const performanceAudit = await page.evaluate(() => {
+    const round = (value) =>
+      Number.isFinite(value) ? Math.round(value * 100) / 100 : null;
+    const navigation = performance
+      .getEntriesByType("navigation")
+      .find((entry) => entry.entryType === "navigation");
+    const sameOrigin = performance
+      .getEntriesByType("resource")
+      .filter((entry) => {
+        try {
+          return new URL(entry.name, location.href).origin === location.origin;
+        } catch (_) {
+          return false;
+        }
+      });
+    const byType = {};
+    let encodedBytes = 0;
+    let transferBytes = 0;
+    for (const entry of sameOrigin) {
+      const type = String(entry.initiatorType || "other");
+      byType[type] = (byType[type] || 0) + 1;
+      encodedBytes += Number(entry.encodedBodySize || 0);
+      transferBytes += Number(entry.transferSize || 0);
+    }
+    const longTasks = Array.isArray(window.__jihankiPerformanceTasks)
+      ? window.__jihankiPerformanceTasks.slice()
+      : [];
+    const longest = longTasks
+      .slice()
+      .sort((a, b) => b.duration - a.duration)
+      .slice(0, 8)
+      .map((entry) => ({
+        startTimeMs: round(entry.startTime),
+        durationMs: round(entry.duration),
+      }));
+    const largestResources = sameOrigin
+      .slice()
+      .sort(
+        (a, b) =>
+          Number(b.decodedBodySize || b.encodedBodySize || 0) -
+          Number(a.decodedBodySize || a.encodedBodySize || 0),
+      )
+      .slice(0, 10)
+      .map((entry) => ({
+        path: (() => {
+          try {
+            const url = new URL(entry.name, location.href);
+            return url.pathname;
+          } catch (_) {
+            return entry.name;
+          }
+        })(),
+        decodedBytes: Number(entry.decodedBodySize || 0),
+        encodedBytes: Number(entry.encodedBodySize || 0),
+        transferBytes: Number(entry.transferSize || 0),
+        durationMs: round(entry.duration),
+        initiatorType: entry.initiatorType || "other",
+      }));
+    return {
+      navigation: navigation
+        ? {
+            domInteractiveMs: round(navigation.domInteractive),
+            domContentLoadedMs: round(navigation.domContentLoadedEventEnd),
+            loadEventMs: round(navigation.loadEventEnd),
+            responseEndMs: round(navigation.responseEnd),
+            transferBytes: Number(navigation.transferSize || 0),
+          }
+        : null,
+      sameOriginResources: {
+        count: sameOrigin.length,
+        encodedBytes,
+        transferBytes,
+        byInitiatorType: byType,
+        largest: largestResources,
+      },
+      longTasks: {
+        supported: Boolean(window.__jihankiLongTaskObserverSupported),
+        count: longTasks.length,
+        totalDurationMs: round(
+          longTasks.reduce((sum, entry) => sum + entry.duration, 0),
+        ),
+        maxDurationMs: round(
+          longTasks.reduce(
+            (max, entry) => Math.max(max, entry.duration),
+            0,
+          ),
+        ),
+        longest,
+      },
+    };
+  });
+
   report.viewports.push({
     name: spec.name,
+    performanceAudit,
     viewport: {
       width: spec.width,
       height: spec.height,
