@@ -2970,17 +2970,6 @@ async function runViewport(browser, spec) {
       connectedRows: document.querySelectorAll(
         "#screen-content .crt-game-thread-row.is-connected",
       ).length,
-      threeMarksStatus:
-        savedState.questProgress?.["quest-three-marks"]?.status || null,
-      threeMarksRelayPowered:
-        savedState.flags?.["cooling-relay-on"] === true,
-      threeMarksThreePulseCycle:
-        savedState.flags?.["three-pulse-cycle-selected"] === true,
-      threeMarksRubbingGranted: (savedState.inventoryObjectIds || []).includes(
-        "obj-return-rubbing",
-      ),
-      savedFlags: savedState.flags || {},
-      savedInventoryObjectIds: savedState.inventoryObjectIds || [],
       viewedArchiveRecordIds: savedState.viewedArchiveRecordIds || [],
       confirmedArchiveConnectionIds:
         savedState.confirmedArchiveConnectionIds || [],
@@ -2990,10 +2979,6 @@ async function runViewport(browser, spec) {
     memoryWeaveReentry.currentView !== "game" ||
     /\d+\s*\/\s*\d+|SOURCES READ/i.test(memoryWeaveReentry.screenText) ||
     memoryWeaveReentry.connectedRows !== 2 ||
-    memoryWeaveReentry.threeMarksStatus !== "complete" ||
-    !memoryWeaveReentry.threeMarksRelayPowered ||
-    !memoryWeaveReentry.threeMarksThreePulseCycle ||
-    !memoryWeaveReentry.threeMarksRubbingGranted ||
     !["photo-251", "photo-206", "daily-2026-07-25", "sound-12", "tunnel"].every(
       (id) => memoryWeaveReentry.viewedArchiveRecordIds.includes(id),
     ) ||
@@ -3008,16 +2993,6 @@ async function runViewport(browser, spec) {
       spec.name +
         ": HOME/reload/PHOTO re-entry did not preserve completed Three Marks, both mechanism inputs, the rubbing, five viewed Memory Weave sources and two confirmed connections. " +
         JSON.stringify({
-          threeMarksStatus: memoryWeaveReentry.threeMarksStatus,
-          threeMarksRelayPowered: memoryWeaveReentry.threeMarksRelayPowered,
-          threeMarksThreePulseCycle: memoryWeaveReentry.threeMarksThreePulseCycle,
-          threeMarksRubbingGranted: memoryWeaveReentry.threeMarksRubbingGranted,
-          savedFlags: memoryWeaveReentry.savedFlags,
-          savedInventoryObjectIds: memoryWeaveReentry.savedInventoryObjectIds,
-          threeMarksBeforeHome,
-          threeMarksAfterHome,
-          threeMarksAfterReload,
-          threeMarksAfterGameReentry,
           viewedArchiveRecordIds: memoryWeaveReentry.viewedArchiveRecordIds,
           confirmedArchiveConnectionIds: memoryWeaveReentry.confirmedArchiveConnectionIds,
         }),
@@ -3671,11 +3646,22 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 10000 },
   );
-  const reentry = await page.evaluate(() => ({
-    currentView: window.JIHANKI_MACHINE?.getState?.().currentView || null,
-    pocketText: document.getElementById("screen-content")?.innerText || "",
-    url: location.pathname,
-  }));
+  const reentry = await page.evaluate(() => {
+    const envelope = JSON.parse(
+      localStorage.getItem("jihanki.game-engine.save.v1") || "null",
+    );
+    const savedState = envelope?.state || {};
+    return {
+      currentView: window.JIHANKI_MACHINE?.getState?.().currentView || null,
+      pocketText: document.getElementById("screen-content")?.innerText || "",
+      url: location.pathname,
+      questStatus: savedState.questProgress?.["quest-three-marks"]?.status || null,
+      relayPowered: savedState.flags?.["cooling-relay-on"] === true,
+      threePulseCycle: savedState.flags?.["three-pulse-cycle-selected"] === true,
+      inventoryObjectIds: savedState.inventoryObjectIds || [],
+    };
+  });
+  const threeMarksAfterPocketReturn = await readThreeMarksEnvelope();
   if (
     reentry.currentView !== "game" ||
     !/CARBON SLIP/i.test(reentry.pocketText)
@@ -3688,6 +3674,25 @@ async function runViewport(browser, spec) {
     fail(
       spec.name +
         ": HOME/reload/PHOTO re-entry did not preserve the completed Return-Channel Rubbing.",
+    );
+  if (
+    reentry.questStatus !== "complete" ||
+    !reentry.relayPowered ||
+    !reentry.threePulseCycle ||
+    !reentry.inventoryObjectIds.includes("obj-carbon-slip") ||
+    !reentry.inventoryObjectIds.includes("obj-return-rubbing")
+  )
+    fail(
+      spec.name +
+        ": Three Marks was not preserved after the Return Channel HOME/reload/re-entry sequence. " +
+        JSON.stringify({
+          threeMarksBeforeHome,
+          threeMarksAfterHome,
+          threeMarksAfterReload,
+          threeMarksAfterGameReentry,
+          threeMarksAfterPocketReturn,
+          reentry,
+        }),
     );
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-game-reentry-pocket.png"),
