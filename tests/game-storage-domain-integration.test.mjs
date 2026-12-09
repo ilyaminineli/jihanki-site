@@ -76,23 +76,35 @@ test("game save reset and reload preserve real Receipt, Collection and Museum do
   assert.ok(visitorStateBeforeGame["jihanki.museum.v1"]);
   assert.ok(visitorStateBeforeGame["jihanki.museum.preferences.v1"]);
 
+  const archiveSnapshot = structuredClone(visitorRecord);
   const world = JSON.parse(
     await readFile(new URL("../data/game/world.json", import.meta.url), "utf8"),
   );
   const engine = first.window.JIHANKI_GAME_ENGINE.create({ world, storage });
   assert.equal(engine.collect("obj-carbon-slip").accepted, true);
   assert.equal(engine.enterScene("machine-interior").accepted, true);
+
+  // M15's finite mechanism is part of the game save, not a second archive or
+  // visitor-state domain. Carry both dimensions through the same storage test.
+  assert.equal(engine.performAction("cooling-switch").accepted, true);
+  assert.equal(engine.performAction("pulse-cycle-selector").accepted, true);
+  const mechanism = () =>
+    engine.getSnapshot().mechanisms.find(
+      (entry) => entry.id === "return-channel-three-marks",
+    );
+  assert.equal(mechanism().stateId, "relay-on-three-rest");
   assert.equal(engine.save().accepted, true);
   const gameSave = engine.exportSave();
   assert.ok(storage.getItem("jihanki.game-engine.save.v1"));
   assert.deepEqual(readKeys(storage, visitorKeys), visitorStateBeforeGame);
+  assert.deepEqual(visitorRecord, archiveSnapshot);
 
   assert.equal(engine.importSave(gameSave).accepted, true);
-  assert.deepEqual(readKeys(storage, visitorKeys), visitorStateBeforeGame);
-  assert.equal(engine.reset().accepted, true);
-  for (const key of gameKeys) assert.equal(storage.getItem(key), null);
+  assert.equal(mechanism().stateId, "relay-on-three-rest");
   assert.deepEqual(readKeys(storage, visitorKeys), visitorStateBeforeGame);
 
+  // Simulate a full page reload: the canonical world derives its current
+  // mechanism snapshot from the saved version-one flags.
   const reloaded = await loadHostModules(storage);
   assert.equal(reloaded.window.JIHANKI_RECEIPTS.get(receipt.id)?.code, receipt.code);
   assert.equal(reloaded.window.JIHANKI_COLLECTION.contains("photo-02"), true);
@@ -100,9 +112,38 @@ test("game save reset and reload preserve real Receipt, Collection and Museum do
   assert.equal(reloaded.window.JIHANKI_MUSEUM.isKept("photo-02"), true);
   assert.equal(reloaded.window.JIHANKI_MUSEUM.preferences().lastTab, "kept");
 
-  const freshEngine = reloaded.window.JIHANKI_GAME_ENGINE.create({ world, storage });
+  const restoredEngine = reloaded.window.JIHANKI_GAME_ENGINE.create({ world, storage });
+  const restoredMechanism = restoredEngine
+    .getSnapshot()
+    .mechanisms.find((entry) => entry.id === "return-channel-three-marks");
+  assert.equal(restoredEngine.getSnapshot().currentSceneId, "machine-interior");
+  assert.deepEqual(Array.from(restoredEngine.getSnapshot().inventoryObjectIds), [
+    "obj-carbon-slip",
+  ]);
+  assert.equal(restoredMechanism.stateId, "relay-on-three-rest");
+  assert.deepEqual(readKeys(storage, visitorKeys), visitorStateBeforeGame);
+  assert.deepEqual(visitorRecord, archiveSnapshot);
+
+  // Reset affects only the game engine namespace. Receipts, archive Collection
+  // and personal Museum state survive, as does the canonical archive object.
+  assert.equal(restoredEngine.reset().accepted, true);
+  for (const key of gameKeys) assert.equal(storage.getItem(key), null);
+  assert.deepEqual(readKeys(storage, visitorKeys), visitorStateBeforeGame);
+  assert.deepEqual(visitorRecord, archiveSnapshot);
+
+  const afterReset = await loadHostModules(storage);
+  assert.equal(afterReset.window.JIHANKI_RECEIPTS.get(receipt.id)?.code, receipt.code);
+  assert.equal(afterReset.window.JIHANKI_COLLECTION.contains("photo-02"), true);
+  assert.equal(afterReset.window.JIHANKI_MUSEUM.isKept("photo-02"), true);
+  const freshEngine = afterReset.window.JIHANKI_GAME_ENGINE.create({ world, storage });
   assert.equal(freshEngine.getSnapshot().currentSceneId, world.startingSceneId);
   assert.deepEqual(Array.from(freshEngine.getSnapshot().inventoryObjectIds), []);
+  assert.equal(
+    freshEngine.getSnapshot().mechanisms.find(
+      (entry) => entry.id === "return-channel-three-marks",
+    ).stateId,
+    "relay-off-steady",
+  );
   assert.deepEqual(readKeys(storage, visitorKeys), visitorStateBeforeGame);
 
   const nextReceipt = reloaded.window.JIHANKI_RECEIPTS.create(visitorRecord);
