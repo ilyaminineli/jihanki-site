@@ -403,3 +403,6 @@ The [M16 Integrated Experience Acceptance brief](../implementation/M16_INTEGRATE
 
 
 **M16-A03 standalone record encounter — browser acceptance added:** desktop/mobile Chromium now opens canonical `photo-251` directly from the normal PHOTO category before any game-mode transition. It verifies the title, minute-precision catalogue date, loaded source image, archive caption and its explicit date/location caveats, the Uno-Misaki location index, related `photo-206` source link, and exact focus restoration to the PHOTO list on close. This proves the existing standalone record path at the browser level; whether a first-time visitor understands the record without coaching remains open.
+
+
+**M16-A04 Three Marks recovery checkpoint — browser assertions extended:** the browser journey now checks the rejected STEADY state as `ready`, with the relay powered, THREE / REST unset and no rubbing reward; it then checks the correct THREE / REST result as `complete` with both mechanism flags and the existing rubbing. After HOME and full reload/re-entry, the same quest status, both flags and reward must still be present. Existing engine tests already cover the four deterministic mechanism states and save import; the new browser checks bind those mechanics to the actual cabinet and reload path. Human comprehension remains open.

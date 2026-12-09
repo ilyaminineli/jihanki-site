@@ -2970,6 +2970,15 @@ async function runViewport(browser, spec) {
       connectedRows: document.querySelectorAll(
         "#screen-content .crt-game-thread-row.is-connected",
       ).length,
+      threeMarksStatus:
+        savedState.questProgress?.["quest-three-marks"]?.status || null,
+      threeMarksRelayPowered:
+        savedState.flags?.["cooling-relay-on"] === true,
+      threeMarksThreePulseCycle:
+        savedState.flags?.["three-pulse-cycle-selected"] === true,
+      threeMarksRubbingGranted: (savedState.inventoryObjectIds || []).includes(
+        "obj-return-rubbing",
+      ),
       viewedArchiveRecordIds: savedState.viewedArchiveRecordIds || [],
       confirmedArchiveConnectionIds:
         savedState.confirmedArchiveConnectionIds || [],
@@ -2979,6 +2988,10 @@ async function runViewport(browser, spec) {
     memoryWeaveReentry.currentView !== "game" ||
     /\d+\s*\/\s*\d+|SOURCES READ/i.test(memoryWeaveReentry.screenText) ||
     memoryWeaveReentry.connectedRows !== 2 ||
+    memoryWeaveReentry.threeMarksStatus !== "complete" ||
+    !memoryWeaveReentry.threeMarksRelayPowered ||
+    !memoryWeaveReentry.threeMarksThreePulseCycle ||
+    !memoryWeaveReentry.threeMarksRubbingGranted ||
     !["photo-251", "photo-206", "daily-2026-07-25", "sound-12", "tunnel"].every(
       (id) => memoryWeaveReentry.viewedArchiveRecordIds.includes(id),
     ) ||
@@ -2991,7 +3004,7 @@ async function runViewport(browser, spec) {
   )
     fail(
       spec.name +
-        ": HOME/reload/PHOTO re-entry did not resume Memory Weave with its five viewed sources and two confirmed connections.",
+        ": HOME/reload/PHOTO re-entry did not preserve completed Three Marks, both mechanism inputs, the rubbing, five viewed Memory Weave sources and two confirmed connections.",
     );
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-game-memory-weave-reentry.png"),
@@ -3341,6 +3354,32 @@ async function runViewport(browser, spec) {
       spec.name +
         ": the incorrect STEADY cycle incorrectly completed Three Marks.",
     );
+  const rejectedMechanismSave = await page.evaluate(() => {
+    const envelope = JSON.parse(
+      localStorage.getItem("jihanki.game-engine.save.v1") || "null",
+    );
+    const savedState = envelope?.state || {};
+    return {
+      status: savedState.questProgress?.["quest-three-marks"]?.status || null,
+      relayPowered: savedState.flags?.["cooling-relay-on"] === true,
+      threePulseCycle:
+        savedState.flags?.["three-pulse-cycle-selected"] === true,
+      rubbingGranted: (savedState.inventoryObjectIds || []).includes(
+        "obj-return-rubbing",
+      ),
+    };
+  });
+  if (
+    rejectedMechanismSave.status !== "ready" ||
+    !rejectedMechanismSave.relayPowered ||
+    rejectedMechanismSave.threePulseCycle ||
+    rejectedMechanismSave.rubbingGranted
+  )
+    fail(
+      spec.name +
+        ": rejected STEADY alignment must remain ready, retain the powered relay, leave THREE / REST unset and grant no rubbing. " +
+        JSON.stringify(rejectedMechanismSave),
+    );
   returnChannelActionCoverage.push("COMPARE / reject STEADY");
 
   // CYCLE is a scene tool in CONTEXT; it is not the permanent meaning of control 06.
@@ -3385,10 +3424,32 @@ async function runViewport(browser, spec) {
   const completedMechanismText = await page
     .locator("#screen-content")
     .innerText();
-  if (!/MACHINE RESPONSE RECORDED|THREE MARKS/i.test(completedMechanismText))
+  const completedMechanismSave = await page.evaluate(() => {
+    const envelope = JSON.parse(
+      localStorage.getItem("jihanki.game-engine.save.v1") || "null",
+    );
+    const savedState = envelope?.state || {};
+    return {
+      status: savedState.questProgress?.["quest-three-marks"]?.status || null,
+      relayPowered: savedState.flags?.["cooling-relay-on"] === true,
+      threePulseCycle:
+        savedState.flags?.["three-pulse-cycle-selected"] === true,
+      rubbingGranted: (savedState.inventoryObjectIds || []).includes(
+        "obj-return-rubbing",
+      ),
+    };
+  });
+  if (
+    !/MACHINE RESPONSE RECORDED|THREE MARKS/i.test(completedMechanismText) ||
+    completedMechanismSave.status !== "complete" ||
+    !completedMechanismSave.relayPowered ||
+    !completedMechanismSave.threePulseCycle ||
+    !completedMechanismSave.rubbingGranted
+  )
     fail(
       spec.name +
-        ": the successful comparison did not report an accepted machine action.",
+        ": the correct THREE / REST alignment must complete Three Marks and persist both mechanism inputs plus its reward. " +
+        JSON.stringify(completedMechanismSave),
     );
 
   // POCKET is a Context destination; preserve the existing reward and source slip.

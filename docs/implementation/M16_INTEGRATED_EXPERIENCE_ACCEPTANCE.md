@@ -85,13 +85,32 @@ The real desktop/mobile Chromium route now opens canonical `photo-251` directly 
 | Reader close returns focus to the exact PHOTO list item | PASS — desktop/mobile browser QA |
 | Visitor understanding of the record and its uncertainty | OPEN — uncoached participant review required |
 
+### A04 — Three Marks reversible failure and reload recovery (automated source-backed check)
+
+The existing desktop/mobile browser route now asserts the full transition against the real cabinet and save envelope:
+
+1. With the relay powered and the Carbon Slip seated, the initial `STEADY` hypothesis produces explicit blurred-band / misaligned feedback. The quest remains `ready`, the three-pulse flag remains false, and no rubbing reward is granted.
+2. The existing Context cycle control changes the hypothesis to `THREE / REST`; comparison then completes the quest, leaves the relay and cycle flags true, and grants the existing `obj-return-rubbing` reward.
+3. The test exits through HOME, reloads the application, re-enters through the canonical PHOTO / Return Trace path, and verifies the completed quest, both mechanism flags and reward remain in the game save.
+
+The engine unit tests additionally cover incomplete, misaligned and successful states, toggling the cycle back and forth, import of steady/cycle saves, all four deterministic mechanism states and transition logging.
+
+| A04 automated subcheck | Result |
+| --- | --- |
+| Wrong STEADY alignment is legible, reversible and grants no reward | PASS — desktop/mobile browser QA and engine test |
+| Correct THREE / REST alignment completes the quest and grants the existing reward | PASS — desktop/mobile browser QA and engine test |
+| Mechanism inputs and completion survive HOME and full reload | PASS — desktop/mobile browser QA |
+| All four mechanism states are deterministic | PASS — engine test |
+| Visitor comprehension of the clue and reversible failure | OPEN — uncoached participant review required |
+
 ## 4. Automated evidence already available
 
 The existing suite already exercises the major seams. Keep these tests as regression gates; do not replace them with a new end-to-end architecture:
 
 - `tests/atlas-navigation.test.mjs`, `tests/atlas-relationship-context.test.mjs`, `tests/temporal-chronology.test.mjs` — source navigation, relationship context and chronology.
 - `tests/cabinet-host-interaction.test.mjs`, `tests/game-action-bank-handoff.test.mjs`, `tests/game-trace-navigation.test.mjs` — cabinet integration, action ownership and contextual returns.
-- `tests/game-engine-core.test.mjs`, `tests/game-engine-save.test.mjs`, `tests/game-storage-domain-integration.test.mjs` — reversible mechanics, save/reload and persistence boundaries.
+- `tests/game-engine-core.test.mjs`, `tests/game-engine-save.test.mjs`, `tests/game-storage-domain-integration.test.mjs` — reversible mechanics, save/reload and persistence boundaries; Three Marks includes wrong/right cycle, save import and four-state transition coverage.
+- `scripts/browser-qa.mjs` — end-to-end Three Marks rejection, accepted solution, HOME, reload and quest/mechanism/reward persistence on desktop and mobile.
 - `tests/m16-source-integrity.test.mjs`, `tests/game-archive-connections.test.mjs` — canonical five-record Memory Weave membership, cross-date tunnel photographs, authored relationship endpoints and year-only sound/work date precision.
 - `tests/m16-route-diversity.test.mjs` — real-data access through PHOTO, search, Atlas / Constellations, Territory and Chronicle without loading the optional game engine.
 - `scripts/browser-qa.mjs` — standalone `photo-251` read/return acceptance before game-mode entry on desktop and mobile.
