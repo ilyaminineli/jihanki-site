@@ -700,6 +700,8 @@ test("the machine exposes a guarded contextual Atlas adapter with an exact sourc
   const machine = await readProjectFile("js/machine.js");
   assert.ok(machine.includes("function canOpenAtlasFromRecord(view, recordId)"));
   assert.ok(machine.includes("canOpenAtlasFromRecord,"));
+  assert.ok(machine.includes('String(activeArtifact?.item?.id || "") !== id'));
+  assert.ok(!machine.includes('!artifact.classList.contains("open") ||'));
   assert.ok(machine.includes("function openAtlasFromRecord(view, state, recordId)"));
   assert.ok(machine.includes('String(activeArtifact?.item?.id || "") !== id'));
   assert.ok(machine.includes("openAtlasFromRecord,"));

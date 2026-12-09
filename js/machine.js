@@ -735,7 +735,6 @@
     const record = byId(id);
     if (
       !record ||
-      !artifact.classList.contains("open") ||
       String(activeArtifact?.item?.id || "") !== id
     ) {
       return { available: false, reason: "source-record-not-open" };
