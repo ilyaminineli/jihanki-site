@@ -572,7 +572,7 @@ test("the existing artifact window uses a responsive desktop reading surface by 
   const gameDialogStyles = await readProjectFile("css/game-dialog.css");
 
   assert.doesNotMatch(html, /artifact-width-toggle/);
-  assert.match(html, /role="group"\\s+aria-label="Machine window controls"/);
+  assert.ok(html.includes('role="group"') && html.includes('aria-label="Machine window controls"'));
   assert.match(html, /id="artifact-close"/);
   assert.doesNotMatch(machine, /artifactWidthToggle|ARTIFACT_WIDTH_MODE_KEY|setArtifactWideMode|artifact-window--wide/);
   assert.ok(artifactStyles.includes("width: min(1240px, calc(100vw - 48px))"));

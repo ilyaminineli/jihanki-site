@@ -1171,8 +1171,8 @@ test("Sound Lab remains behind the physical SOUND slot and uses a distinct works
     readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
     readFile(new URL("../js/soundscape.js", import.meta.url), "utf8"),
   ]);
-  assert.match(machine, /if \\(category === "sound"\\) openSoundscape\\(\\)/);
-  assert.match(machine, /openSystemPanel\\("ACOUSTIC FIELD", window\\.JIHANKI_SOUNDSCAPE\\.render\\(\\)/);
+  assert.ok(machine.includes('if (category === "sound") openSoundscape()'));
+  assert.ok(machine.includes('openSystemPanel("ACOUSTIC FIELD", window.JIHANKI_SOUNDSCAPE.render()'));
   assert.match(soundscape, /SOUND LAB/);
   assert.match(machine, /class="home-audio-icon"/);
   assert.match(machine, /home-audio-muted-mark/);

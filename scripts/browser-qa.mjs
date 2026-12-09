@@ -351,11 +351,11 @@ async function runViewport(browser, spec) {
 
   let artifactWidthAudit = {
     tested: false,
-    reason: "desktop-only width control",
+    reason: "mobile uses the adaptive artifact surface",
   };
   let wideRelationAudit = {
     tested: false,
-    reason: "desktop-only wide mode",
+    reason: "desktop relation-card geometry is measured separately",
   };
   let mapFitAudit = [];
   let atlasAudioAudit = {
@@ -370,81 +370,31 @@ async function runViewport(browser, spec) {
       null,
       { timeout: 5000 },
     );
-    await page.locator(".sound-field-layout").waitFor({
-      state: "visible",
-      timeout: 10000,
-    });
-    const firstSoundRecord = page
-      .locator(".sound-record-strip [data-sound-record]")
-      .first();
+    await page.locator(".sound-field-layout").waitFor({ state: "visible", timeout: 10000 });
+    const firstSoundRecord = page.locator(".sound-record-strip [data-sound-record]").first();
     await firstSoundRecord.waitFor({ state: "visible", timeout: 10000 });
     await activate(firstSoundRecord);
-    const widthToggle = page.locator("#artifact-width-toggle");
-    await widthToggle.waitFor({ state: "visible", timeout: 5000 });
-    await activate(widthToggle);
-    await page
-      .locator("#artifact .artifact-window--wide")
-      .waitFor({ state: "visible", timeout: 5000 });
-    const afterSelection = await page.evaluate(() => ({
-      pressed: document
-        .getElementById("artifact-width-toggle")
-        ?.getAttribute("aria-pressed"),
-      stored: sessionStorage.getItem("jihanki.artifact-width-mode.v1"),
-    }));
-    if (afterSelection.pressed !== "true" || afterSelection.stored !== "wide")
-      fail(
-        spec.name +
-          ": selecting wide view did not save the tab-session preference.",
-      );
+    const surface = await page.evaluate(() => {
+      const element = document.querySelector("#artifact .artifact-window");
+      const rect = element?.getBoundingClientRect();
+      return {
+        width: Math.round(rect?.width || 0),
+        viewportWidth: innerWidth,
+        widthTogglePresent: Boolean(document.getElementById("artifact-width-toggle")),
+        wideModifierPresent: Boolean(element?.classList.contains("artifact-window--wide")),
+      };
+    });
+    if (surface.widthTogglePresent || surface.wideModifierPresent)
+      fail(spec.name + ": retired artifact-width UI or modifier remains in the rendered page.");
+    if (surface.width < Math.min(900, surface.viewportWidth - 64))
+      fail(spec.name + ": default desktop artifact window is unexpectedly narrow: " + JSON.stringify(surface));
+    artifactWidthAudit = { tested: true, mode: "default-responsive", ...surface };
     await activate(page.locator("#artifact-close"));
     await page.waitForFunction(
       () => !document.getElementById("artifact")?.classList.contains("open"),
       null,
       { timeout: 5000 },
     );
-
-    await activate(page.locator("#sound"));
-    await page.locator(".sound-field-layout").waitFor({
-      state: "visible",
-      timeout: 10000,
-    });
-    const secondSoundRecord = page
-      .locator(".sound-record-strip [data-sound-record]")
-      .nth(1);
-    await secondSoundRecord.waitFor({ state: "visible", timeout: 10000 });
-    await activate(secondSoundRecord);
-    const reopenedWidth = await page.evaluate(() => ({
-      wide: document
-        .querySelector("#artifact .artifact-window")
-        ?.classList.contains("artifact-window--wide"),
-      pressed: document
-        .getElementById("artifact-width-toggle")
-        ?.getAttribute("aria-pressed"),
-      stored: sessionStorage.getItem("jihanki.artifact-width-mode.v1"),
-    }));
-    if (
-      !reopenedWidth.wide ||
-      reopenedWidth.pressed !== "true" ||
-      reopenedWidth.stored !== "wide"
-    )
-      fail(
-        spec.name +
-          ": wide view was lost when another archive record was opened.",
-      );
-    await activate(page.locator("#artifact-width-toggle"));
-    const standardStored = await page.evaluate(() =>
-      sessionStorage.getItem("jihanki.artifact-width-mode.v1"),
-    );
-    if (standardStored !== "standard")
-      fail(
-        spec.name + ": explicitly returning to standard width was not saved.",
-      );
-    await activate(page.locator("#artifact-close"));
-    artifactWidthAudit = {
-      tested: true,
-      retainedAcrossRecords: true,
-      resetByExplicitChoice: true,
-    };
   }
 
   // Exercise Acoustic Field as a first-class mobile and desktop cabinet surface.
@@ -627,7 +577,7 @@ async function runViewport(browser, spec) {
     fullPage: true,
     animations: "disabled",
   });
-  // Check the wide reading window against a record with both related image
+  // Check the responsive reading window against a record with both related image
   // cards and a Location Index. The preview must not intrude into its copy.
   const locationRecord = page.locator('[data-archive-id="photo-06"]');
   await locationRecord.waitFor({ state: "visible", timeout: 10000 });
@@ -651,85 +601,33 @@ async function runViewport(browser, spec) {
       timeout: 10000,
     });
   if (!spec.mobile) {
-    await activate(page.locator("#artifact-width-toggle"));
-    await page.locator("#artifact .artifact-window--wide").waitFor({
-      state: "visible",
-      timeout: 5000,
-    });
-    await page.waitForFunction(
-      () => {
-        const button = document.querySelector(
-          "#artifact-content .artifact-locations .location-link",
-        );
-        return button && parseFloat(getComputedStyle(button).fontSize) >= 12;
-      },
-      null,
-      { timeout: 5000 },
-    );
-    const wideRelationMetrics = await page.evaluate(() => {
-      const cards = [
-        ...document.querySelectorAll(
-          "#artifact-content .artifact-relations .relation-card:not(.relation-card--text-only)",
-        ),
-      ];
-      const geometry = cards
-        .map((card) => {
-          const preview = card.querySelector(".relation-card-preview");
-          const copy = card.querySelector(".relation-copy");
-          if (!preview || !copy) return null;
-          const image = preview.getBoundingClientRect();
-          const text = copy.getBoundingClientRect();
-          return {
-            gap: Math.round((text.left - image.right) * 100) / 100,
-            previewWidth: Math.round(image.width * 100) / 100,
-          };
-        })
-        .filter(Boolean);
-      const locationSection = document.querySelector(
-        "#artifact-content .artifact-locations",
-      );
-      const locationButtons = [
-        ...(locationSection?.querySelectorAll(".location-link") || []),
-      ];
+    const responsiveRelationMetrics = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll("#artifact-content .artifact-relations .relation-card:not(.relation-card--text-only)")];
+      const geometry = cards.map((card) => {
+        const preview = card.querySelector(".relation-card-preview");
+        const copy = card.querySelector(".relation-copy");
+        if (!preview || !copy) return null;
+        const image = preview.getBoundingClientRect();
+        const text = copy.getBoundingClientRect();
+        return { gap: Math.round((text.left - image.right) * 100) / 100, previewWidth: Math.round(image.width * 100) / 100 };
+      }).filter(Boolean);
+      const locationButtons = [...document.querySelectorAll("#artifact-content .artifact-locations .location-link")];
       return {
         imageCards: geometry.length,
         geometry,
         locationCount: locationButtons.length,
-        locationFontSize: locationButtons.length
-          ? parseFloat(getComputedStyle(locationButtons[0]).fontSize)
-          : 0,
-        locationMinHeight: locationButtons.length
-          ? Math.min(
-              ...locationButtons.map(
-                (button) => button.getBoundingClientRect().height,
-              ),
-            )
-          : 0,
+        locationFontSize: locationButtons.length ? parseFloat(getComputedStyle(locationButtons[0]).fontSize) : 0,
+        locationMinHeight: locationButtons.length ? Math.min(...locationButtons.map((button) => button.getBoundingClientRect().height)) : 0,
       };
     });
-    if (!wideRelationMetrics.imageCards)
-      fail(
-        spec.name +
-          ": wide relation layout did not expose image-backed relation cards.",
-      );
-    if (wideRelationMetrics.geometry.some((item) => item.gap < 6))
-      fail(
-        spec.name +
-          ": relation-copy overlaps or crowds its thumbnail in wide mode.",
-      );
-    if (
-      !wideRelationMetrics.locationCount ||
-      wideRelationMetrics.locationFontSize < 11 ||
-      wideRelationMetrics.locationMinHeight < 40
-    )
-      fail(spec.name + ": wide LOCATION INDEX controls remain too small.");
-    await page.screenshot({
-      path: resolve(outputDir, spec.name + "-artifact-wide-relations.png"),
-      fullPage: true,
-      animations: "disabled",
-    });
-    wideRelationAudit = { tested: true, ...wideRelationMetrics };
-    await activate(page.locator("#artifact-width-toggle"));
+    if (!responsiveRelationMetrics.imageCards)
+      fail(spec.name + ": responsive relation layout did not expose image-backed relation cards.");
+    if (responsiveRelationMetrics.geometry.some((item) => item.gap < 6))
+      fail(spec.name + ": relation-copy overlaps or crowds its thumbnail in the default responsive layout.");
+    if (!responsiveRelationMetrics.locationCount || responsiveRelationMetrics.locationFontSize < 11 || responsiveRelationMetrics.locationMinHeight < 40)
+      fail(spec.name + ": default LOCATION INDEX controls remain too small.");
+    await page.screenshot({ path: resolve(outputDir, spec.name + "-artifact-responsive-relations.png"), fullPage: true, animations: "disabled" });
+    wideRelationAudit = { tested: true, mode: "default-responsive", ...responsiveRelationMetrics };
   }
   await activate(page.locator("#artifact-close"));
   await page.waitForFunction(
@@ -738,7 +636,7 @@ async function runViewport(browser, spec) {
     { timeout: 5000 },
   );
   if (spec.mobile) {
-    wideRelationAudit = { tested: false, reason: "desktop-only wide mode" };
+    wideRelationAudit = { tested: false, reason: "mobile responsive layout" };
   }
 
   // Enter the game from the canonical PHOTO record; the cabinet remains the page.
@@ -2998,7 +2896,7 @@ async function runViewport(browser, spec) {
     calls: window.__jihankiButtonSfxCallCount || 0,
     muted: window.JIHANKI_AUDIO?.isMuted?.() ?? null,
   }));
-  await activate(page.locator('[data-home-action="installation"]'));
+  await activate(page.locator("#sound"));
   await page.locator("#artifact .sound-installation").waitFor({
     state: "visible",
     timeout: 10000,
@@ -3159,14 +3057,6 @@ async function runViewport(browser, spec) {
       spec.name +
         ": Territory still exposes the retired duplicate map-mode switcher.",
     );
-
-  if (!spec.mobile) {
-    await activate(page.locator("#artifact-width-toggle"));
-    await page.locator("#artifact .artifact-window--wide").waitFor({
-      state: "visible",
-      timeout: 5000,
-    });
-  }
 
   const territoryMetrics = await page.evaluate(() => {
     const canvas = document.querySelector("#artifact .map-canvas");
