@@ -331,11 +331,9 @@
 
     return (
       '<section class="temporal-archive" aria-label="Archive timeline">' +
-      '<nav class="temporal-nav" aria-label="Archive timeline tools">' +
-      '<button type="button" data-temporal-map>Map</button>' +
+      '<div class="temporal-actions" role="group" aria-label="Chronicle actions">' +
       '<button type="button" data-temporal-random>Random record</button>' +
-      '<button type="button" data-temporal-scroll>Jump to dates</button>' +
-      "</nav>" +
+      "</div>" +
       '<div class="temporal-lead-grid">' +
       '<section class="temporal-now"><span class="temporal-section-label">ARCHIVE YEARS</span><strong>' +
       escapeHtml(yearSpan) +
@@ -350,9 +348,9 @@
       all.length +
       " records</strong><small>" +
       counts.year +
-      " year-only / " +
+      " year-only records / " +
       counts.undated +
-      " undated</small></div></div>" +
+      " records without a usable date</small></div></div>" +
       // '<p class="temporal-purpose">Dated records are grouped newest to oldest where the recorded precision allows. Year-only records are kept in a separate group because their order within that year is not documented. Records without a usable date remain separate.</p>' +
       '<div class="temporal-summary"><span>' +
       counts.minute +
@@ -362,12 +360,12 @@
       counts.month +
       " month-level</span><span>" +
       counts.year +
-      " year-only</span><span>" +
+      " year-only records</span><span>" +
       counts.undated +
-      " no date</span><span>" +
+      " undated records</span><span>" +
       imageCount +
       " image sources</span></div>" +
-      '<div id="temporal-timeline" class="temporal-timeline-heading"><strong>Dated records</strong><small>Newest first where dates allow</small></div>' +
+      '<div class="temporal-timeline-heading"><strong>Dated records</strong><small>Newest first where dates allow</small></div>' +
       chronology +
       unplacedMarkup +
       "</section>"
