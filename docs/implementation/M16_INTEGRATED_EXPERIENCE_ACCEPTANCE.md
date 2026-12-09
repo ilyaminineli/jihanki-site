@@ -1,0 +1,73 @@
+# M16 — Integrated archive-first immersive-sim acceptance
+
+**Status:** Acceptance resumed; scope frozen to the existing source cluster and implemented systems.  
+**Branch:** `game-design` only.  
+**Parent milestone:** M15 deterministic machine and environmental systems.  
+**Related:** [Development milestones](../project/DEVELOPMENT_MILESTONES.md), [Machine-State Ownership and Transition Matrix](MACHINE_STATE_OWNERSHIP_TRANSITION_MATRIX.md).
+
+## 1. Scope lock
+
+M16 is an integration and acceptance milestone, not a content-expansion milestone.
+
+Until the current slice passes its evidence gates, do not add rooms, scenes, objects, collectibles, quests, machine subsystems, lore, UI surfaces or a new application shell. Do not create duplicate archive records to support game progression. Fix only defects in the current route, existing mechanics, source relationships, feedback, recovery or accessibility.
+
+The existing JIHANKI cabinet remains the only player-facing application. The game remains in the original CRT and uses the current machine-owned artifact window for expanded reading.
+
+## 2. Existing slice under test
+
+The acceptance target is the implemented archive/machine relationship, not a proposed larger world:
+
+- The Chronicle route currently reaches canonical `photo-251`, exposes its contextual date affordance, opens the focused Atlas Chronicle and returns to the exact source record.
+- The existing cabinet Forecourt and Return Channel scenes are tested as a connected machine space.
+- Three Marks is tested through reversible failure, mechanism-state feedback and the existing successful three-pulse/rest alignment.
+- Memory Weave remains the existing five-source cluster with its two evidence-qualified connections; this milestone verifies source grounding and route comprehension rather than adding more relationships.
+- The Field Notebook records visitor impressions as interpretive, game-local data, separate from canonical archive truth.
+- Contextual return paths preserve the calling record/scene and do not silently reset progression.
+- Save, mute, silence, reduced motion and ordinary archive browsing remain valid independent paths.
+
+## 3. Acceptance gates
+
+| ID | Evidence required | Pass condition |
+| --- | --- | --- |
+| M16-A01 | Source/relationship audit | Every source is a canonical archive ID; date, place and relationship claims match reviewed evidence; inference and fiction remain labelled. |
+| M16-A02 | Route diversity | Existing Chronicle, category/search, relationship and geographic/chronological routes can reach meaningful source understanding without forcing the game quest. |
+| M16-A03 | Standalone record encounter | A visitor can open and understand an individual archive record without solving Three Marks or completing Memory Weave. |
+| M16-A04 | Three Marks | A wrong alignment gives legible, reversible feedback; the correct existing alignment changes the mechanism deterministically; reload preserves accepted progress. |
+| M16-A05 | Memory Weave | The five existing sources and two evidence-qualified connections are understandable; visitors can follow more than one legitimate path; no new source or connection is required to make the slice work. |
+| M16-A06 | Notebook and provenance | Visitor impressions remain visibly interpretive and game-local, retain only their actual source IDs and never alter canonical archive text. |
+| M16-A07 | Contextual return and recovery | Record → Atlas/Chronicle/game context → exact prior record/scene returns work; HOME, Escape, dialog close and reload have distinct, predictable effects. |
+| M16-A08 | Sensory and access paths | The slice remains usable when muted or silent, with reduced motion, keyboard and touch; no clue requires sound or hover. |
+| M16-A09 | Uncoached integrated playtest | A first-time visitor can find a source, understand its relationship to the machine, make or reject an interpretation, and return to the same context without step-by-step coaching. |
+
+## 4. Automated evidence already available
+
+The existing suite already exercises the major seams. Keep these tests as regression gates; do not replace them with a new end-to-end architecture:
+
+- `tests/atlas-navigation.test.mjs`, `tests/atlas-relationship-context.test.mjs`, `tests/temporal-chronology.test.mjs` — source navigation, relationship context and chronology.
+- `tests/cabinet-host-interaction.test.mjs`, `tests/game-action-bank-handoff.test.mjs`, `tests/game-trace-navigation.test.mjs` — cabinet integration, action ownership and contextual returns.
+- `tests/game-engine-core.test.mjs`, `tests/game-engine-save.test.mjs`, `tests/game-storage-domain-integration.test.mjs` — reversible mechanics, save/reload and persistence boundaries.
+- `tests/audio-session.test.mjs`, `tests/soundscape-handoff.test.mjs`, `tests/pocket-dialog-accessibility.test.mjs` — mute/audio ownership and dialog keyboard/accessibility contracts.
+- `scripts/browser-qa.mjs` — desktop/mobile Chromium, axe checks, responsive and reduced-motion checkpoints.
+
+CI evidence is not a substitute for uncoached visitor observations, a physical handset/cabinet, a real screen reader or audible-output audition.
+
+## 5. Uncoached route protocol
+
+Run the route without explaining the intended puzzle solution or pointing at the next control. Give the visitor only the ordinary machine context. Record:
+
+1. What they chose first and how they reached the source.
+2. Which source/date/place/relationship they understood, and what they considered uncertain.
+3. Whether they found the existing game entry, optional machine investigation and a way back to the same record.
+4. Whether Three Marks failure/success feedback was understood without prompting.
+5. Whether Notebook authorship and the distinction between archive evidence and interpretation were clear.
+6. Any dead end, accidental reset, focus loss, inaccessible control, unexpected audio or misleading save message.
+
+Do not coach during the run. Afterward, ask what they believed happened and why. Preserve the exact route and observed confusion; do not rewrite the experience around one participant's preferred interpretation without checking it against the evidence.
+
+## 6. Evidence record and stop rule
+
+For each run, record date, device/browser, viewport, input mode, assistive technology, audio/mute state, reduced-motion state, exact route, save/reload outcome, observed issues and whether the visitor received coaching.
+
+M16 can be accepted only when A01–A09 have evidence and the external human/device gates are closed. A green CI run alone cannot close this milestone.
+
+**Expansion stop rule:** no new world content until the current slice passes route integrity, reversible-state, contextual-return, recovery, accessibility and uncoached-playtest acceptance. The next implementation should be the smallest correction to an observed failure, not a larger world.

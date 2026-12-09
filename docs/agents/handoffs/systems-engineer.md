@@ -1,3 +1,15 @@
+## Current continuation — Web-owned Escape and persistence fixes (9 December 2026)
+
+**Branch:** `game-design` only.  
+**Scope:** close M15 O1/O2 in the existing CRT host; extend QA evidence; resume M16 acceptance without expanding the world.
+
+- Escape now unwinds the existing `panelHistory` one level at a time. It exits game mode only at the game-scene root. The machine-owned `#artifact` dialog keeps its own first-priority Escape close behavior.
+- HOME now reads the engine's `snapshot().persistence`: durable success is announced only when storage is available and the save is writable; volatile/unavailable storage and future-version read-only state receive distinct notices.
+- Production-engine/host integration coverage exercises Notebook → Context → scene via Escape, root Escape exit, and the three persistence messages. The M15 matrix maps all twelve transition checks to its existing automated suite and names the remaining physical/assistive evidence separately.
+- The M16 acceptance brief freezes scope to the current Chronicle/Atlas, Forecourt/Return Channel, Three Marks, five-source Memory Weave and Notebook slice. New rooms, source records, quests, collectibles or subsystems are explicitly out of scope until A01–A09 pass.
+
+This is a Web/QA integration contribution, not a claim of physical-device, real screen-reader, audible-output or uncoached-player acceptance. M15 and M16 remain IN PROGRESS pending those external gates.
+
 ## Current Systems continuation — M15 machine-state ownership audit (9 December 2026)
 
 **Status:** Current-source transition matrix committed. This is a Systems architecture/handoff contribution, not a runtime change or M15 acceptance sign-off.

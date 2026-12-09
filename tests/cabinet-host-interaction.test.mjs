@@ -260,6 +260,30 @@ test("the active cabinet host exposes visitor impressions through the physical b
   storage.setItem("jihanki.receipts.v1", "archive-receipts-untouched");
   storage.setItem("jihanki.machine.v1", "machine-state-untouched");
   const engineApi = await loadProductionEngine(storage);
+  const persistenceStatus = { available: true, readOnly: false };
+  const originalCreate = engineApi.create.bind(engineApi);
+  const hostEngineApi = {
+    ...engineApi,
+    create(configuration) {
+      const instance = originalCreate(configuration);
+      return new Proxy(instance, {
+        get(target, property) {
+          if (property === "getSnapshot") {
+            return () => {
+              const snapshot = target.getSnapshot();
+              snapshot.persistence = {
+                ...snapshot.persistence,
+                ...persistenceStatus,
+              };
+              return snapshot;
+            };
+          }
+          const value = Reflect.get(target, property);
+          return typeof value === "function" ? value.bind(target) : value;
+        },
+      });
+    },
+  };
 
   const ids = [
     "screen-content",
@@ -401,7 +425,7 @@ test("the active cabinet host exposes visitor impressions through the physical b
     },
   };
   const window = {
-    JIHANKI_GAME_ENGINE: engineApi,
+    JIHANKI_GAME_ENGINE: hostEngineApi,
     JIHANKI_MACHINE: machine,
     JIHANKI_ARCHIVE: [
       { id: "photo-02", title: "A single machine under shelter" },
@@ -835,14 +859,17 @@ test("the active cabinet host exposes visitor impressions through the physical b
       "machine-state-untouched",
     );
 
-    bank.dispatch("click", {
-      target: makeTarget({ "[data-game-control]": bank.buttons[7] }),
-    });
+    const notebookEscape = document.dispatch("keydown", { key: "Escape" });
+    assert.equal(notebookEscape.defaultPrevented, true);
     assert.match(screen.innerHTML, /MACHINE \/ CONTEXT/i);
-    bank.dispatch("click", {
-      target: makeTarget({ "[data-game-control]": bank.buttons[7] }),
-    });
+    assert.equal(currentView, "game");
+    assert.equal(exitCalls, 0, "Escape from Notebook must not leave game mode");
+
+    const contextEscape = document.dispatch("keydown", { key: "Escape" });
+    assert.equal(contextEscape.defaultPrevented, true);
     assert.match(screen.innerHTML, /RETURN CHANNEL/i);
+    assert.equal(currentView, "game");
+    assert.equal(exitCalls, 0, "Escape from Context must unwind to the scene root");
 
     const saveBeforeExit = storage.getItem("jihanki.game-engine.save.v1");
 
@@ -875,6 +902,11 @@ test("the active cabinet host exposes visitor impressions through the physical b
     assert.equal(currentView, "home");
     assert.equal(bank.hidden, true);
     assert.match(elements["screen-content"].innerHTML, /JIHANKI HOME/);
+    assert.match(
+      elements["machine-announcer"].textContent,
+      /PROGRESS SAVED/,
+      "HOME may claim success only when the engine reports writable persistent storage",
+    );
     assert.equal(products.buttons[0].productLabel.textContent, "VIDEO");
     assert.equal(products.buttons[0].dataset.gameHotspot, undefined);
     assert.equal(
@@ -897,14 +929,44 @@ test("the active cabinet host exposes visitor impressions through the physical b
       }),
     });
     assert.match(elements["screen-content"].innerHTML, /CABINET FORECOURT/i);
+    persistenceStatus.available = false;
     const escaped = document.dispatch("keydown", { key: "Escape" });
     assert.equal(escaped.defaultPrevented, true);
     assert.equal(exitCalls, 3);
     assert.equal(currentView, "home");
     assert.equal(bank.hidden, true);
+    assert.match(
+      elements["machine-announcer"].textContent,
+      /SAVE UNAVAILABLE.*MAY NOT SURVIVE RELOAD/,
+      "volatile in-memory state must never be described as durably saved",
+    );
     assert.equal(
       storage.getItem("jihanki.game-engine.save.v1"),
       saveBeforeExit,
+    );
+
+    // A future-version read-only save is a distinct warning, not an unavailable-storage claim.
+    elements["artifact-content"].dispatch("click", {
+      target: makeTarget({
+        "[data-game-trace-action]": Object.assign(follow, {
+          dataset: { gameTraceAction: "follow" },
+        }),
+      }),
+    });
+    persistenceStatus.available = true;
+    persistenceStatus.readOnly = true;
+    const readOnlyHome = elements["home-button"].click();
+    assert.equal(readOnlyHome.defaultPrevented, true);
+    assert.equal(exitCalls, 4);
+    assert.equal(currentView, "home");
+    assert.match(
+      elements["machine-announcer"].textContent,
+      /SAVE IS READ-ONLY.*EXISTING DATA WAS PRESERVED/,
+    );
+    assert.equal(
+      storage.getItem("jihanki.game-engine.save.v1"),
+      saveBeforeExit,
+      "read-only exit must preserve the existing save envelope",
     );
   } finally {
     restore.reverse().forEach((undo) => undo());

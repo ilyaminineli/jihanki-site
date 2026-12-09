@@ -340,8 +340,13 @@ test("physical HOME exits game mode to JIHANKI home while preserving game progre
   );
   assert.match(
     keydown,
-    /exitGameModeFromHost\(["']ESCAPE["']\)/,
-    "Escape from an active game scene must use the same safe mode exit as physical HOME",
+    /currentPanel\s*&&\s*panelHistory\.length/,
+    "Escape must check the in-CRT panel stack before leaving game mode",
+  );
+  assert.match(
+    keydown,
+    /returnGamePanel\(\)[\s\S]*?exitGameModeFromHost\(["']ESCAPE["']\)/,
+    "Escape must unwind one in-CRT level and exit only when the stack is empty",
   );
   assert.doesNotMatch(keydown, /engine\.returnToStart\s*\(/);
 });
@@ -605,6 +610,14 @@ test("HOME releases game-host presentation state before the machine renders HOME
   assert.match(
     exit,
     /if \(!result\?\.accepted\)[\s\S]*gameMode = previousPresentation\.gameMode/,
+  );
+  assert.match(exit, /snapshot\(\)\.persistence/);
+  assert.match(exit, /persistence\.readOnly/);
+  assert.match(exit, /persistence\.available === true/);
+  assert.doesNotMatch(
+    exit,
+    /announce\(["']GAME CLOSED \/ BACK AT JIHANKI HOME\. PROGRESS SAVED\.["']\)/,
+    "successful machine navigation must not unconditionally claim a durable save",
   );
 });
 

@@ -101,34 +101,32 @@ The engine distinguishes durable browser storage from unavailable/volatile stora
 
 ## 6. M15 acceptance matrix
 
-The following checks are required before M15 can be accepted. Automated tests, browser emulation and human/device evidence must be recorded separately.
+The following checks are required before M15 can be accepted. Automated regression evidence is linked per row; Chromium emulation and real human/device evidence remain distinct.
 
-| ID | Setup / action | Required observation |
-| --- | --- | --- |
-| M15-T01 | Fresh game save → game scene → physical HOME → PHOTO → photo-02 → FOLLOW RETURN TRACE | Ordinary home appears; exact game progression returns; no engine reset or duplicate game shell. |
-| M15-T02 | Game scene → Escape | Same exit semantics as HOME; the game save remains; focus lands on a meaningful normal-home control/state. |
-| M15-T03 | Open Pocket / Notebook / Status / Context CRT panel → Escape | Record current behaviour (game exit) and test whether that is the intended, comprehensible back model. Do not count this as accepted until the owner/design decision is explicit. |
-| M15-T04 | Open a game dialog from each supported CRT panel → Tab / Shift+Tab / close / backdrop / Escape | Dialog stays within the existing artifact window; focus is contained and restored to its live opener; close does not exit the game. |
-| M15-T05 | Enter archive category and open a source while game mode remains active → close source / BACK TO TRACE / HOME | Correct calling context is restored; HOME exits game mode; archive return does not silently advance progression. |
-| M15-T06 | Arm and enter maintenance from the supported physical sequence; exit via HOME, MEMORY and selector | Service ownership is clear, no game action leaks through, return destination matches the documented machine behaviour, game save survives. |
-| M15-T07 | Start purchase → attempt game dialog / game exit; then complete, abort and recover | Pending guard is deterministic; matching completion succeeds; abort/recovery refunds once; no receipt/credit enters the game save. |
-| M15-T08 | Open game dialog during an active game audio profile; close it; repeat while muted | Ambient state is restored; global mute remains authoritative; no foreground audio unexpectedly resumes. |
-| M15-T09 | Mute during one-shot and pickup sequence; unmute | Active cue/sequence is cancelled, not queued for later; unmute does not replay the interrupted pickup close cue. |
-| M15-T10 | Export/import/reset game save with non-empty Collection and receipts | Only game-owned state changes; archive records, Collection, receipts and credit remain intact. |
-| M15-T11 | Repeat HOME/return with unavailable storage and with a future-version read-only save | UI does not imply durable persistence when unavailable; future-version data remains recoverable and is not silently overwritten. |
-| M15-T12 | Keyboard, touch, reduced-motion, muted and assistive-technology pass across desktop and physical mobile | All machine and game controls remain operable and understandable; no progression depends on sound or hover. |
+| ID | Setup / action | Required observation | Automated evidence | External acceptance still required |
+| --- | --- | --- | --- | --- |
+| M15-T01 | Fresh game save → game scene → physical HOME → PHOTO → photo-02 → FOLLOW RETURN TRACE | Ordinary home appears; exact game progression returns; no engine reset or duplicate shell. | tests/cabinet-host-interaction.test.mjs; tests/game-engine-save.test.mjs; tests/machine-host-architecture.test.mjs | Uncoached physical-cabinet return/re-entry and save continuity. |
+| M15-T02 | Game-scene root → Escape | Uses the same machine-owned exit as HOME; save is preserved; the host does not reset the engine. | tests/cabinet-host-interaction.test.mjs; tests/machine-host-architecture.test.mjs | Keyboard/focus acceptance on desktop and physical mobile. |
+| M15-T03 | Pocket / Notebook / Status / Context → Escape, one nested level at a time | Escape returns to the parent CRT panel; the next Escape from the scene root exits game mode. The machine-owned artifact dialog still consumes Escape first. | tests/cabinet-host-interaction.test.mjs; tests/machine-host-architecture.test.mjs | Uncoached visitor comprehension and physical keyboard acceptance. |
+| M15-T04 | Open the machine-owned artifact dialog from supported CRT panels → Tab / Shift+Tab / close / backdrop / Escape | Focus stays in #artifact; close restores the live opener when it still exists; Escape closes the dialog only and preserves the CRT context. | tests/pocket-dialog-accessibility.test.mjs; tests/cabinet-host-interaction.test.mjs; tests/machine-host-architecture.test.mjs | Real screen-reader and keyboard-only session on desktop/mobile. |
+| M15-T05 | Game → archive category/source → close source / BACK TO TRACE / HOME | Calling context is restored; archive return does not fabricate progression; HOME remains the explicit machine exit. | tests/cabinet-host-interaction.test.mjs; tests/game-trace-navigation.test.mjs; tests/game-archive-connections.test.mjs | Human confirmation that the return affordance is discoverable without coaching. |
+| M15-T06 | Arm and enter maintenance with the physical sequence; exit via HOME, MEMORY and selector | Service owns the cabinet; game controls are suppressed; return is ordinary home/category as documented; game save remains intact. | tests/interaction-model.test.mjs; tests/machine-host-architecture.test.mjs; tests/game-engine-save.test.mjs | Actual physical sequence, held-button timing, selector and control feel on cabinet hardware. |
+| M15-T07 | Start purchase → attempt game dialog/exit → complete, abort and recover | Pending guard is deterministic; only matching completion succeeds; abort/recovery refunds once; receipt/credit never enters the game save. | tests/interaction-model.test.mjs; tests/cabinet-host-interaction.test.mjs; tests/game-storage-domain-integration.test.mjs | Physical COIN/dispense timing and operator recovery. |
+| M15-T08 | Open artifact dialog during game audio; close; repeat while muted | Shared audio owner restores the requested ambient profile; global mute remains authoritative; foreground media does not unexpectedly resume. | tests/audio-session.test.mjs; tests/soundscape-handoff.test.mjs; tests/cabinet-host-interaction.test.mjs | Audible-output audition with speakers/headphones and cabinet controls. |
+| M15-T09 | Mute during one-shot/pickup sequence; unmute | Active cues/sequences are cancelled, not replayed; unmute is not an implicit play gesture. | tests/audio-session.test.mjs; tests/acoustic-field.test.mjs | Physical mute control and audible-output check. |
+| M15-T10 | Export/import/reset with non-empty Collection and receipts | Only game-owned state changes; canonical archive, Collection, receipts and credit stay separate. | tests/game-engine-save.test.mjs; tests/game-storage-domain-integration.test.mjs | Human review of recovery/export/import instructions and failure feedback. |
+| M15-T11 | HOME/return with unavailable storage and future-version read-only save | HOME does not claim durable success for volatile/read-only state; future-version envelope is not silently overwritten. | tests/game-engine-save.test.mjs; tests/cabinet-host-interaction.test.mjs | Browser reload/restart on real target devices and review of save-status language. |
+| M15-T12 | Keyboard, touch, reduced-motion, mute and assistive-technology pass on desktop/mobile | Controls remain operable and understandable; progression never depends on sound or hover. | tests/pocket-dialog-accessibility.test.mjs; scripts/browser-qa.mjs; all tests/*.test.mjs | Physical handset(s), cabinet controls, screen reader, keyboard-only, touch and audible-output session. |
 
 ## 7. Open findings and decisions
 
-### O1 — Escape from an in-CRT game panel currently exits game mode
+### O1 — Escape hierarchy (RESOLVED IN WEB HOST)
 
-The current host condition checks whether a game view is displayed, not whether `panelHistory` contains an in-CRT parent. Therefore Escape from Pocket, Notebook, Status or Context exits to ordinary JIHANKI home rather than unwinding one in-CRT level. Escape from the machine-owned artifact dialog is different: it closes only that dialog.
+Escape now unwinds one entry from the existing host-owned `panelHistory` whenever an in-CRT panel has a parent. The next Escape from the scene root uses the same guarded machine exit as physical HOME. If the machine-owned `#artifact` dialog is open, its own handler still closes that dialog first; the game host does not also exit. The production-engine/host integration test exercises Notebook → Context → scene → HOME and verifies that the first two Escape presses do not leave game mode.
 
-This distinction is observable in source but has not been accepted in a physical/uncoached session. Recommended next decision: either keep this as an intentional one-key cabinet exit and verify that visitors understand it, or make Escape unwind the in-CRT panel stack before it can exit game mode. Do not silently change the rule in the Systems layer; the host owns that presentation stack and QA must cover the chosen behaviour.
+### O2 — Persistence-aware HOME feedback (RESOLVED IN WEB HOST)
 
-### O2 — HOME success copy is stronger than the storage guarantee
-
-The current host announces “PROGRESS SAVED” after an accepted game-mode exit. The engine separately exposes whether browser persistence is available and whether the save is read-only. When storage falls back to memory, a successful mode exit is not proof of durable persistence. Web should align the status copy with the engine persistence snapshot; until then, treat the message as a navigation message, not persistence evidence.
+After an accepted machine exit, the host reads the engine persistence snapshot. “PROGRESS SAVED” is reserved for `available === true` and `readOnly === false`; volatile/unavailable storage warns that progress may not survive reload; a future-version read-only save reports that the existing data was preserved. The integration test covers all three messages and confirms that the existing save envelope is not replaced by exit.
 
 ### O3 — Physical and assistive acceptance remains open
 
@@ -136,7 +134,7 @@ Automated desktop/mobile Chromium is not a physical handset, physical cabinet-co
 
 ## 8. Current disposition
 
-- **M15 is IN PROGRESS.** Ownership and current transition semantics are now documented; complete human/device recovery and accessibility acceptance remains outstanding.
-- No runtime, save schema, world definition, archive record, CSS, service-worker or player-facing control was changed by this matrix.
-- JH-OWN-001 remains a project-owner decision. This matrix does not approve or expand Field Impression scope.
+- **M15 remains IN PROGRESS.** O1/O2 are implemented and covered by production-engine/host integration assertions. The automated matrix is mapped; physical controls, target-device reload/recovery, real screen-reader use and audible-output acceptance are still external gates.
+- This pass changes only the existing host's Escape navigation and HOME status copy plus regression evidence/documentation. It adds no world content, schema, archive records, CSS, service-worker entries or player-facing controls.
+- JH-OWN-001 remains a project-owner decision. This work does not approve or expand Field Impression scope.
 - Work Board, Feature Registry and cross-agent integration status remain Integration Coordinator-owned and are not updated here.

@@ -1986,7 +1986,13 @@ function exitGameModeFromHost(source) {
   }
   syncCabinetSlotIndicators();
   syncGameActionButtons();
-  announce("GAME CLOSED / BACK AT JIHANKI HOME. PROGRESS SAVED.");
+  const persistence = snapshot().persistence || {};
+  const exitNotice = persistence.readOnly
+    ? "GAME CLOSED / BACK AT JIHANKI HOME. SAVE IS READ-ONLY — EXISTING DATA WAS PRESERVED."
+    : persistence.available === true
+      ? "GAME CLOSED / BACK AT JIHANKI HOME. PROGRESS SAVED."
+      : "GAME CLOSED / BACK AT JIHANKI HOME. SAVE UNAVAILABLE — PROGRESS MAY NOT SURVIVE RELOAD.";
+  announce(exitNotice);
   return true;
 }
 
@@ -2112,6 +2118,22 @@ document.addEventListener(
     ) {
       event.preventDefault();
       event.stopImmediatePropagation();
+      if (currentPanel && panelHistory.length) {
+        const parentPanel = panelHistory[panelHistory.length - 1];
+        const panelLabels = {
+          pocket: "THE POCKET",
+          notebook: "THE FIELD NOTEBOOK",
+          status: "SAVE / STATUS",
+          context: "MACHINE / CONTEXT",
+        };
+        returnGamePanel();
+        announce(
+          currentPanel
+            ? "RETURNED TO " + (panelLabels[parentPanel] || "THE PREVIOUS PANEL") + "."
+            : "RETURNED TO THE GAME SCENE.",
+        );
+        return;
+      }
       exitGameModeFromHost("ESCAPE");
     }
   },

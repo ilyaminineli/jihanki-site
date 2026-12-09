@@ -381,3 +381,10 @@ Use the following as the current working set:
 - [Agent Prompt Library](../agents/prompts/README.md)
 - [Japan Photo Location, Chronology and Folder Reconciliation](../PHOTO_LOCATION_RECONCILIATION_2026-12-07.md)
 - [EXIF Export Review and Owner Questions](../PHOTO_GEOLOCATION_EXPORT_REVIEW_2026-12-07.md)
+
+
+**M15 Web/QA closure pass — 9 December 2026:** the game host now unwinds the existing in-CRT panel stack on Escape and exits only from the scene root. The machine-owned artifact dialog still closes before host-level Escape. HOME status now distinguishes writable persistent storage, unavailable/volatile storage and a future-version read-only save. Production-engine/host integration coverage exercises nested Escape and all three persistence states; the M15 matrix maps all twelve transition rows to automated evidence and leaves physical handset/cabinet, screen-reader and audible-output acceptance open. M15 remains IN PROGRESS until those external gates pass.
+
+## M16 acceptance resumption — scope frozen
+
+The [M16 Integrated Experience Acceptance brief](../implementation/M16_INTEGRATED_EXPERIENCE_ACCEPTANCE.md) now defines A01–A09 against the current Chronicle/Atlas, cabinet Forecourt/Return Channel, Three Marks, five-source Memory Weave and Field Notebook slice. This is an acceptance pass only: no new rooms, records, quests, collectibles, machine systems or UI surfaces are approved before the current slice passes source integrity, route diversity, reversible-state, contextual-return, recovery, sensory/accessibility and uncoached-playtest gates. M16 remains IN PROGRESS pending actual visitor and device evidence.
