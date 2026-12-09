@@ -3005,6 +3005,268 @@ async function runViewport(browser, spec) {
   const memoryWeaveNotebookAfterReload =
     await inspectMemoryWeaveNotebook("after reload");
 
+  // M16-A06 / visitor-authored Field Impression: keep it interpretive, local to the
+  // game save, source-free unless a source is explicitly attached, and safely rendered.
+  await activate(page.locator("#game-action-7"));
+  await page.locator("#screen-content .crt-game-context").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  await activate(
+    page.locator('#screen-content [data-game-panel="notebook"]'),
+  );
+  await page.locator("#screen-content .crt-game-composer > summary").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  const visitorImpressionText =
+    "The return pipe feels like a pause between dates. <b>Not archive truth.</b>";
+  const fieldImpressionAccessibility = await page
+    .locator("#crt-game-impression")
+    .evaluate((input) => ({
+      label: [...(input.labels || [])]
+        .map((label) => label.textContent.trim())
+        .join(" "),
+      describedBy: input.getAttribute("aria-describedby") || "",
+      required: input.required,
+    }));
+  if (
+    !/FIELD IMPRESSION/i.test(fieldImpressionAccessibility.label) ||
+    !fieldImpressionAccessibility.describedBy.includes("crt-game-impression-storage") ||
+    !fieldImpressionAccessibility.describedBy.includes("crt-game-impression-help") ||
+    !fieldImpressionAccessibility.required
+  )
+    fail(
+      spec.name +
+        ": the Field Impression textarea lacks its own accessible label, storage status and help description. " +
+        JSON.stringify(fieldImpressionAccessibility),
+    );
+
+  const fieldImpressionDomainsBefore = await page.evaluate(() => ({
+    canonicalRecords: JSON.stringify(
+      (window.JIHANKI_ARCHIVE || [])
+        .filter((record) => ["photo-251", "photo-206"].includes(record.id))
+        .sort((a, b) => a.id.localeCompare(b.id)),
+    ),
+    collection: localStorage.getItem("jihanki.collection.v1"),
+    receipts: localStorage.getItem("jihanki.receipts.v1"),
+    machine: localStorage.getItem("jihanki.machine.v1"),
+  }));
+  await activate(page.locator("#screen-content .crt-game-composer > summary"));
+  await page.locator("#crt-game-impression").fill(visitorImpressionText);
+  await activate(
+    page.locator('#screen-content .crt-game-impression-form button[type="submit"]'),
+  );
+  await page.waitForFunction(
+    (expected) =>
+      [...document.querySelectorAll("#screen-content .crt-game-list > li")]
+        .some((entry) => entry.textContent.includes(expected)),
+    visitorImpressionText,
+    { timeout: 10000 },
+  );
+  const visitorImpressionBeforeReload = await page.evaluate((expected) => {
+    const envelope = JSON.parse(
+      localStorage.getItem("jihanki.game-engine.save.v1") || "null",
+    );
+    const state = envelope?.state || {};
+    const matching = (state.notebookEntries || []).filter(
+      (entry) =>
+        entry.kind === "visitor-impression" && entry.text === expected,
+    );
+    const visibleEntry = [
+      ...document.querySelectorAll("#screen-content .crt-game-list > li"),
+    ].find((entry) => entry.textContent.includes(expected));
+    const paragraph = visibleEntry?.querySelector("p");
+    return {
+      matchCount: matching.length,
+      entry: matching[0] || null,
+      renderedText: paragraph?.textContent || "",
+      renderedMarkup: paragraph?.innerHTML || "",
+      renderedChildElements: paragraph?.children.length || 0,
+      archiveRecords: JSON.stringify(
+        (window.JIHANKI_ARCHIVE || [])
+          .filter((record) => ["photo-251", "photo-206"].includes(record.id))
+          .sort((a, b) => a.id.localeCompare(b.id)),
+      ),
+      collection: localStorage.getItem("jihanki.collection.v1"),
+      receipts: localStorage.getItem("jihanki.receipts.v1"),
+      machine: localStorage.getItem("jihanki.machine.v1"),
+      duplicateCopiesOutsideGameSave: Object.entries(localStorage)
+        .filter(([key, value]) =>
+          key !== "jihanki.game-engine.save.v1" &&
+          String(value).includes(expected),
+        )
+        .map(([key]) => key),
+    };
+  }, visitorImpressionText);
+  if (
+    visitorImpressionBeforeReload.matchCount !== 1 ||
+    visitorImpressionBeforeReload.entry?.truthLayer !== "interpretive" ||
+    visitorImpressionBeforeReload.entry?.kind !== "visitor-impression" ||
+    JSON.stringify(visitorImpressionBeforeReload.entry?.sourceRecordIds || []) !== "[]" ||
+    visitorImpressionBeforeReload.renderedText !== visitorImpressionText ||
+    visitorImpressionBeforeReload.renderedChildElements !== 0 ||
+    !visitorImpressionBeforeReload.renderedMarkup.includes("&lt;b&gt;") ||
+    visitorImpressionBeforeReload.duplicateCopiesOutsideGameSave.length
+  )
+    fail(
+      spec.name +
+        ": the visitor impression was not stored once as an escaped, source-free interpretive game note. " +
+        JSON.stringify({
+          matchCount: visitorImpressionBeforeReload.matchCount,
+          entry: visitorImpressionBeforeReload.entry,
+          renderedText: visitorImpressionBeforeReload.renderedText,
+          renderedMarkup: visitorImpressionBeforeReload.renderedMarkup,
+          duplicateCopiesOutsideGameSave:
+            visitorImpressionBeforeReload.duplicateCopiesOutsideGameSave,
+        }),
+    );
+  if (
+    visitorImpressionBeforeReload.archiveRecords !== fieldImpressionDomainsBefore.canonicalRecords ||
+    visitorImpressionBeforeReload.collection !== fieldImpressionDomainsBefore.collection ||
+    visitorImpressionBeforeReload.receipts !== fieldImpressionDomainsBefore.receipts ||
+    visitorImpressionBeforeReload.machine !== fieldImpressionDomainsBefore.machine
+  )
+    fail(
+      spec.name +
+        ": saving a visitor impression changed canonical archive records, Collection, receipts or machine state.",
+    );
+
+  const fieldImpressionAxe = await scanAxe(
+    page,
+    spec.name + " Visitor Field Impression",
+  );
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-game-field-impression.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+
+  // The note must survive a second real page reload and return to its saved scene.
+  await activate(page.locator("#home-button"));
+  await page.waitForFunction(
+    () => window.JIHANKI_MACHINE?.getState?.().currentView !== "game",
+    null,
+    { timeout: 10000 },
+  );
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.locator("#machine-image").waitFor({
+    state: "visible",
+    timeout: 15000,
+  });
+  await page.waitForFunction(
+    () => Boolean(window.JIHANKI_MACHINE && window.JIHANKI_ARCHIVE?.length),
+    null,
+    { timeout: 15000 },
+  );
+  await activate(page.locator("#photo"));
+  const visitorNoteReentryRecord = page.locator('[data-archive-id="photo-02"]');
+  await visitorNoteReentryRecord.waitFor({ state: "visible", timeout: 10000 });
+  await activate(visitorNoteReentryRecord);
+  const visitorNoteReentryTrace = page.locator(
+    '#artifact [data-game-trace-action="follow"]',
+  );
+  await visitorNoteReentryTrace.waitFor({ state: "visible", timeout: 10000 });
+  await activate(visitorNoteReentryTrace);
+  await page.locator("#screen-content .crt-game-memory-weave").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  const visitorImpressionAfterReload = await page.evaluate((expected) => {
+    const envelope = JSON.parse(
+      localStorage.getItem("jihanki.game-engine.save.v1") || "null",
+    );
+    const state = envelope?.state || {};
+    const entries = (state.notebookEntries || []).filter(
+      (entry) => entry.kind === "visitor-impression" && entry.text === expected,
+    );
+    return {
+      currentScene: state.currentSceneId || null,
+      matchingEntries: entries.length,
+      entry: entries[0] || null,
+      canonicalRecords: JSON.stringify(
+        (window.JIHANKI_ARCHIVE || [])
+          .filter((record) => ["photo-251", "photo-206"].includes(record.id))
+          .sort((a, b) => a.id.localeCompare(b.id)),
+      ),
+      collection: localStorage.getItem("jihanki.collection.v1"),
+      receipts: localStorage.getItem("jihanki.receipts.v1"),
+      machine: localStorage.getItem("jihanki.machine.v1"),
+    };
+  }, visitorImpressionText);
+  if (
+    visitorImpressionAfterReload.currentScene !== "memory-weave" ||
+    visitorImpressionAfterReload.matchingEntries !== 1 ||
+    visitorImpressionAfterReload.entry?.truthLayer !== "interpretive" ||
+    JSON.stringify(visitorImpressionAfterReload.entry?.sourceRecordIds || []) !== "[]" ||
+    visitorImpressionAfterReload.canonicalRecords !== fieldImpressionDomainsBefore.canonicalRecords ||
+    visitorImpressionAfterReload.collection !== fieldImpressionDomainsBefore.collection ||
+    visitorImpressionAfterReload.receipts !== fieldImpressionDomainsBefore.receipts ||
+    visitorImpressionAfterReload.machine !== fieldImpressionDomainsBefore.machine
+  )
+    fail(
+      spec.name +
+        ": HOME/reload/PHOTO re-entry did not preserve the single interpretive Field Impression and its separate data domains. " +
+        JSON.stringify({
+          currentScene: visitorImpressionAfterReload.currentScene,
+          matchingEntries: visitorImpressionAfterReload.matchingEntries,
+          entry: visitorImpressionAfterReload.entry,
+        }),
+    );
+
+  await activate(page.locator("#game-action-7"));
+  await page.locator("#screen-content .crt-game-context").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  await activate(
+    page.locator('#screen-content [data-game-panel="notebook"]'),
+  );
+  const restoredImpressionRow = page.locator(
+    "#screen-content .crt-game-list > li",
+  ).filter({ hasText: visitorImpressionText });
+  await restoredImpressionRow.waitFor({ state: "visible", timeout: 10000 });
+  const restoredNotebookAxe = await scanAxe(
+    page,
+    spec.name + " Recovered Field Impression Notebook",
+  );
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-game-field-impression-recovered.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await activate(page.locator("#screen-content [data-game-notebook-return]"));
+  await page.locator("#screen-content .crt-game-context").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  await activate(page.locator("#game-action-8"));
+  await page.locator("#screen-content .crt-game-memory-weave").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  memoryWeaveActionCoverage.push(
+    "FIELD IMPRESSION / interpretive provenance / isolated save / HOME-reload recovery",
+  );
+  const visitorImpressionAcceptance = {
+    createdThroughComposer: true,
+    accessibleFieldLabel: fieldImpressionAccessibility.label,
+    truthLayer: visitorImpressionAfterReload.entry?.truthLayer || null,
+    sourceRecordIds: visitorImpressionAfterReload.entry?.sourceRecordIds || [],
+    persistedAfterReload: visitorImpressionAfterReload.matchingEntries === 1,
+    canonicalArchiveUnchanged:
+      visitorImpressionAfterReload.canonicalRecords === fieldImpressionDomainsBefore.canonicalRecords,
+    collectionReceiptsAndMachineUnchanged:
+      visitorImpressionAfterReload.collection === fieldImpressionDomainsBefore.collection &&
+      visitorImpressionAfterReload.receipts === fieldImpressionDomainsBefore.receipts &&
+      visitorImpressionAfterReload.machine === fieldImpressionDomainsBefore.machine,
+    safeTextRendering: visitorImpressionBeforeReload.renderedChildElements === 0,
+    axe: {
+      beforeReload: fieldImpressionAxe.violations?.length || 0,
+      afterReload: restoredNotebookAxe.violations?.length || 0,
+    },
+  };
+
   // Return from Memory Weave to Forecourt before checking Forecourt actions.
   await activate(page.locator("#game-action-8"));
   await page
@@ -4788,6 +5050,7 @@ async function runViewport(browser, spec) {
     memoryWeaveHomeBank,
     memoryWeaveReentry,
     memoryWeaveNotebookAfterReload,
+    visitorImpressionAcceptance,
     returnChannelActionCoverage,
     inactiveActionBank,
     pocketAxe,

@@ -872,11 +872,12 @@ function renderNotebook() {
   const composer = canWrite
     ? '<details class="crt-game-composer"><summary>ADD A FIELD IMPRESSION</summary>' +
       '<form class="crt-game-impression-form" data-game-impression-form>' +
-      '<label for="crt-game-impression"><span>' +
+      '<label for="crt-game-impression">FIELD IMPRESSION</label>' +
+      '<p class="crt-game-impression-storage-status" id="crt-game-impression-storage">' +
       storageLabel +
-      "</span></label>" +
+      "</p>" +
       '<textarea id="crt-game-impression" name="impression" rows="3" maxlength="500" required ' +
-      'aria-describedby="crt-game-impression-help" placeholder="What do you want to remember about this scene?"></textarea>' +
+      'aria-describedby="crt-game-impression-storage crt-game-impression-help" placeholder="What do you want to remember about this scene?"></textarea>' +
       '<p class="crt-game-impression-help" id="crt-game-impression-help">Up to 500 characters. This note stays in your game save; it is never uploaded or added to canonical Notes.</p>' +
       '<div class="crt-game-impression-actions"><button type="submit">SAVE FIELD IMPRESSION</button></div>' +
       '<p class="crt-game-impression-status" data-game-impression-status role="status" aria-live="polite"></p>' +

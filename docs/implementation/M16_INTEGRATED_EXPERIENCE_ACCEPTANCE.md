@@ -127,6 +127,56 @@ The existing desktop/mobile browser scenario opens all five source records, chec
 | Notebook entries survive HOME/reload/re-entry and remain accessible | PASS — desktop/mobile browser QA |
 | Visitor comprehension and ability to find more than one path without coaching | OPEN — uncoached participant review required |
 
+### A06 — visitor Field Impressions and Notebook provenance (automated UI acceptance)
+
+The existing engine test already checks that visitor impressions are bounded, trimmed, interpretive, source-free by default, saved only in the game namespace and kept separate from Collection, receipts and machine state. A new desktop/mobile Chromium path now exercises the actual Notebook composer after the Memory Weave return:
+
+1. It checks that the textarea is labelled **FIELD IMPRESSION**, with storage status and explanatory help in its accessible description.
+2. It submits a visitor note containing literal markup characters, then checks that the text is escaped as text rather than inserted as HTML.
+3. It verifies one `visitor-impression` entry, `truthLayer: interpretive`, and an empty `sourceRecordIds` array. The entry is not copied into other local-storage keys.
+4. It compares the two canonical tunnel records, Collection, receipts and machine storage before and after submission; none may change.
+5. It exits via HOME, reloads the page, re-enters through PHOTO / FOLLOW RETURN TRACE, and checks the same note appears in Notebook exactly once with the same interpretive provenance.
+
+| A06 automated subcheck | Result |
+| --- | --- |
+| Engine enforces bounded interpretive notes and saves in game namespace | PASS — `tests/game-engine-core.test.mjs` |
+| Textarea has a meaningful accessible name and describes save status/help | PASS — desktop/mobile Chromium |
+| Visitor note renders as escaped text, not markup | PASS — desktop/mobile Chromium |
+| Source-free field note remains interpretive and is stored only in game save | PASS — desktop/mobile Chromium |
+| Canonical archive, Collection, receipts and machine state remain unchanged | PASS — desktop/mobile Chromium |
+| Field Impression survives HOME, full reload and contextual re-entry | PASS — desktop/mobile Chromium |
+| Visitor understands the difference between personal impression and archive evidence | OPEN — uncoached participant review required |
+
+### A07 — contextual return and recovery (automated source-backed check)
+
+The existing browser and host integration suites exercise the live return contracts without introducing another navigation owner:
+
+- The standalone `photo-251` record opens from ordinary PHOTO before game entry; closing it returns to the same PHOTO item and restores focus.
+- Memory Weave sources opened from the CRT return to the same scene; recent and history Notebook sources use the canonical archive reader and return to the same Notebook/history context and opener.
+- Pocket details and machine-owned artifact dialogs close without leaving the underlying panel. Escape closes the dialog first, then unwinds one CRT level, and the scene-root Escape is a guarded machine exit.
+- Physical HOME returns to the ordinary cabinet and hides/disables the game action bank. Three Marks and Memory Weave state are verified after full reload and contextual PHOTO re-entry. Save import rejects unknown canonical source IDs and invalid Notebook provenance without replacing the current save.
+
+| A07 automated subcheck | Result |
+| --- | --- |
+| Standalone record, Notebook source, dialog and nested-panel returns preserve exact context/focus | PASS — desktop/mobile browser and host integration tests |
+| HOME/reload/re-entry preserves Memory Weave and Three Marks progress | PASS — desktop/mobile browser and engine save tests |
+| Invalid archive or Notebook provenance is rejected without replacing current state | PASS — engine save/integration tests |
+| Visitor predicts return behavior and recovers without coaching | OPEN — uncoached participant review required |
+
+### A08 — sensory and access paths (automated checkpoints; external audition open)
+
+The existing Chromium harness creates both viewports with `prefers-reduced-motion: reduce`. It verifies the game action control transition is reduced to at most 1 ms, checks visible focus and the cabinet action-bank Tab order on desktop, checks the touch target floor on mobile, and runs axe scans across the cabinet, CRT scenes, Memory Weave, Notebook, Pocket and machine-owned dialogs.
+
+The audio regressions cover shared mute ownership, cancellation of foreground media and one-shot/pickup sequences, ambient restoration and the rule that unmute does not replay interrupted foreground media. The engine has no audio input in its progression API; successful game actions are resolved by the engine and state conditions, not by cue playback.
+
+| A08 automated subcheck | Result |
+| --- | --- |
+| Reduced-motion preference reaches both Chromium viewports; game action transitions are suppressed | PASS — desktop/mobile Chromium |
+| Keyboard focus and Tab order remain visible and predictable; axe scans critical surfaces | PASS — browser and accessibility tests |
+| Mobile Notebook disclosure, Memory Weave, game controls and audio-workspace touch targets are measured | PASS — desktop/mobile Chromium |
+| Global mute and foreground/one-shot cancellation preserve audio ownership | PASS — audio session and soundscape tests |
+| Real screen-reader output, full muted playthrough and physical audible-output quality | OPEN — assistive/device audition required |
+
 ## 4. Automated evidence already available
 
 The existing suite already exercises the major seams. Keep these tests as regression gates; do not replace them with a new end-to-end architecture:
