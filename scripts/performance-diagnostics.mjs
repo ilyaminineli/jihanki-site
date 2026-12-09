@@ -243,8 +243,12 @@ export function compareViewportImageRequests(desktop = {}, mobile = {}) {
   }
   const samePathDifferences = [...byPath.values()]
     .filter((group) =>
-      [...group.desktopUrls].some((url) => !group.mobileUrls.has(url)) ||
-      [...group.mobileUrls].some((url) => !group.desktopUrls.has(url)),
+      group.desktopUrls.size > 0 &&
+      group.mobileUrls.size > 0 &&
+      (
+        [...group.desktopUrls].some((url) => !group.mobileUrls.has(url)) ||
+        [...group.mobileUrls].some((url) => !group.desktopUrls.has(url))
+      ),
     )
     .map((group) => ({
       pathname: group.pathname,
