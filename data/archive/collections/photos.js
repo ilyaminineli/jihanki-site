@@ -1087,7 +1087,7 @@ window.JIHANKI_ARCHIVE_GROUPS.photos = [
     author: "eli",
     file: "media/photo/photos_from_japan/August/11/11.8.26.14.44.jpg",
     description:
-      "Illustrated character banners span a narrow Kyoto shopping street. Julia describes this as her parody of the familiar Instagram-style Kyoto street photograph. This is the selected canonical frame from two near-identical alternate views of the same street, banner arrangement and viewpoint; the redundant catalogue entry has been consolidated here.",
+      "Illustrated character banners span a narrow Kyoto shopping street. Julia describes this as her parody of the familiar Instagram-style Kyoto street photograph.",
     metadata: {
       locations: ["Kyoto"],
     },
@@ -1300,7 +1300,7 @@ window.JIHANKI_ARCHIVE_GROUPS.photos = [
         "Adjacent 8 August frames photo-181 and photo-182 identify the same R-7 emergency-phone tunnel installation.",
     },
     description:
-      "A bilingual tunnel sign points toward an exit 1,240 metres away. The image adds a concrete wayfinding detail to the trip's tunnel and passage photographs, but the tunnel name is not legible.",
+      "A bilingual tunnel sign points toward an exit 1,240 metres away. The tunnel name is not legible.",
   },
   {
     id: "photo-90",
@@ -1837,7 +1837,7 @@ window.JIHANKI_ARCHIVE_GROUPS.photos = [
     author: "taki",
     file: "media/photo/photos_from_japan/August/2/lake_saiko/2.8.26.15.31.jpg",
     description:
-      "Boats rest along a bend of Lake Saiko beside SAIKONEON; the residence lies a little beyond the bend to the left. The shore was passed repeatedly by bicycle and on foot, and it was also part of the morning running route. This is the higher-quality replacement of the same overcast frame, preserving the original Lake Saiko composition.",
+      "Boats rest along a bend of Lake Saiko beside SAIKONEON; the residence lies a little beyond the bend to the left. The shore was passed repeatedly by bicycle and on foot, and it was also part of the morning running route.",
     metadata: {
       locations: ["Lake Saiko", "Yamanashi"],
     },
@@ -1964,7 +1964,7 @@ window.JIHANKI_ARCHIVE_GROUPS.photos = [
     author: "taki",
     file: "media/photo/photos_from_japan/August/9/9.8.26.20.28-3.png",
     description:
-      "A single illuminated machine stands beneath an otherwise empty parking canopy. It extends the Jihanki photographs from forest roads to anonymous rest-stop spaces.",
+      "A single illuminated machine stands beneath an otherwise empty parking canopy.",
     metadata: {
       locations: ["Tagonoura Port", "Fuji City", "Shizuoka"],
       related: ["photo-01", "photo-02", "photo-03", "photo-113"],
@@ -2081,7 +2081,7 @@ window.JIHANKI_ARCHIVE_GROUPS.photos = [
     author: "taki",
     file: "media/photo/photos_from_japan/August/11/kamo_river_kyoto/11.8.26.15.20.jpg",
     description:
-      "White birds stand in the Kamo River below the city bank, with Kyoto Tower visible behind the rooftops. This path now points to the higher-quality replacement of the same frame.",
+      "White birds stand in the Kamo River below the city bank, with Kyoto Tower visible behind the rooftops.",
     metadata: {
       locations: ["Kamo River", "Kyoto"],
       related: ["daily-2026-08-road-trip"],
@@ -3606,7 +3606,7 @@ window.JIHANKI_ARCHIVE_GROUPS.photos = [
     group: "Gakupo birthday / 31 July",
     file: "media/photo/photos_from_japan/July/31/31.7.26.15.19-3.jpg",
     description:
-      "Takismana (Julia) preparing aubergines and mushrooms in the small SAIKONEON kitchen for Gakupo's birthday meal on 31 July. Transcript 133 now supplies the first-person account linked from this photograph.",
+      "Takismana (Julia) preparing aubergines and mushrooms in the small SAIKONEON kitchen for Gakupo's birthday meal on 31 July.",
     metadata: {
       locations: ["Lake Saiko", "Yamanashi"],
       related: ["daily-2026-07-31", "photo-229"],
@@ -4292,7 +4292,7 @@ window.JIHANKI_ARCHIVE_GROUPS.photos = [
     group: "Lake Saiko / vending machine stop",
     file: "media/photo/photos_from_japan/July/22/22.7.26.12.45-2.jpg",
     description:
-      "A wider view of the outdoor vending-machine stop, showing two machines and the planted area. The ZIP contained two byte-identical names for this image; the duplicate import was collapsed to one file and is linked through the curated record relationships.",
+      "A wider view of the outdoor vending-machine stop, showing two machines and the planted area.",
     metadata: {
       locations: ["Lake Saiko", "Yamanashi"],
       locationAttribution:
@@ -4309,7 +4309,7 @@ window.JIHANKI_ARCHIVE_GROUPS.photos = [
     group: "Lake Saiko / forest signage",
     file: "media/photo/photos_from_japan/July/22/22.7.26.13.38.jpg",
     description:
-      "A forest sign identifies 崩壊土砂流出危険地区 (landslide/debris-flow hazard area), 西湖16 小津原地区. Record the visible district text as the identification; avoid assigning an exact trail coordinate.",
+      "A forest sign reads 崩壊土砂流出危険地区 (landslide/debris-flow hazard area), 西湖16 小津原地区. The exact trail position is not established.",
     metadata: {
       locations: ["Lake Saiko", "Yamanashi"],
       related: ["daily-2026-07-22"],
@@ -4479,7 +4479,7 @@ window.JIHANKI_ARCHIVE_GROUPS.photos = [
     group: "Niikura Tunnel / emergency telephone detail",
     file: "media/photo/photos_from_japan/August/8/8.8.26.15.47.jpg",
     description:
-      "A close view of the R-7 emergency telephone inside Niikura Tunnel. It is a separate detail photograph from an existing wider frame and can be linked through the curated record relationships.",
+      "A close view of the R-7 emergency telephone inside Niikura Tunnel.",
     metadata: {
       locations: ["Niikura Tunnel", "Yamanashi"],
       related: ["photo-181", "photo-182", "photo-18"],
