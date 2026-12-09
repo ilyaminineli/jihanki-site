@@ -2407,53 +2407,22 @@ async function runViewport(browser, spec) {
 
   // The Notebook helper returns to the same Memory Weave scene before the HOME/reload test.
 
-  // Sound Lab is a full-height, close-only workspace. Its X control dismisses
-  // the overlay; cabinet HOME stays inert until the overlay has closed.
-  const soundLabExitControls = await page.evaluate(() => ({
-    homePointerEvents: getComputedStyle(document.getElementById("home-button"))
-      .pointerEvents,
-    archivePointerEvents: getComputedStyle(
-      document.querySelector("#products .product"),
-    ).pointerEvents,
-    closePointerEvents: getComputedStyle(
-      document.getElementById("artifact-close"),
-    ).pointerEvents,
-    closeInToolbar: Boolean(
-      document.getElementById("artifact-close")?.closest(".artifact-window-tools"),
-    ),
-  }));
-  if (
-    soundLabExitControls.homePointerEvents !== "none" ||
-    soundLabExitControls.archivePointerEvents !== "none" ||
-    soundLabExitControls.closePointerEvents !== "auto" ||
-    !soundLabExitControls.closeInToolbar
-  )
-    fail(
-      spec.name +
-        ": Sound Lab must disable cabinet controls and keep X as its only exit: " +
-        JSON.stringify(soundLabExitControls),
-    );
-  await activate(page.locator("#artifact-close"));
-  await page.waitForFunction(
-    () => !document.getElementById("artifact")?.classList.contains("open"),
-    null,
-    { timeout: 10000 },
-  );
+  // Physical HOME exits the Memory Weave scene without deleting its saved trace.
   await page.evaluate(() => {
-    window.__soundLabPhysicalHomeClicks = 0;
+    window.__memoryWeavePhysicalHomeClicks = 0;
     document.getElementById("home-button")?.addEventListener(
       "click",
       () => {
-        window.__soundLabPhysicalHomeClicks += 1;
+        window.__memoryWeavePhysicalHomeClicks += 1;
       },
       { once: true },
     );
   });
   await activate(page.locator("#home-button"));
-  if ((await page.evaluate(() => window.__soundLabPhysicalHomeClicks)) !== 1)
+  if ((await page.evaluate(() => window.__memoryWeavePhysicalHomeClicks)) !== 1)
     fail(
       spec.name +
-        ": physical HOME did not receive pointer activation after Sound Lab closed.",
+        ": physical HOME did not receive pointer activation from Memory Weave.",
     );
   await page.waitForFunction(
     () =>
