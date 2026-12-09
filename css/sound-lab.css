@@ -1087,9 +1087,8 @@
   }
 }
 
-/* Acoustic Field is a full-height cabinet workspace. The original physical
-   HOME control moves into the sticky toolbar for this panel only, then returns
-   to its original machine coordinate when the panel closes. */
+/* Acoustic Field is a full-height machine window. The cabinet stays inert
+   behind it; the explicit artifact close control is the exit from this view. */
 #artifact:has(.sound-installation) {
   align-items: flex-start;
   justify-content: center;
@@ -1119,33 +1118,6 @@
 #artifact:has(.sound-installation) #artifact-content {
   flex: 1 0 auto;
   min-height: 0;
-}
-#home-button.sound-lab-home-action {
-  position: static !important;
-  inset: auto !important;
-  box-sizing: border-box;
-  flex: 0 0 74px;
-  width: 74px !important;
-  min-width: 74px;
-  max-width: 74px;
-  height: 42px !important;
-  min-height: 42px;
-  max-height: 42px;
-  margin: 0;
-  padding: 0 8px;
-  border: 1px solid var(--jhk-color-gray-255-a-1800);
-  background: var(--jhk-color-gray-17);
-  color: var(--jhk-color-gray-221);
-  font: 12px/1 var(--jhk-font-mono);
-  letter-spacing: 0.08em;
-  text-shadow: none;
-  pointer-events: auto !important;
-}
-#home-button.sound-lab-home-action:hover,
-#home-button.sound-lab-home-action:focus-visible {
-  border-color: var(--jhk-color-gray-255-a-5200);
-  background: var(--jhk-color-gray-25);
-  color: var(--jhk-color-gray-255);
 }
 body.sound-lab-open #viewport,
 body.sound-lab-open #viewport * {
