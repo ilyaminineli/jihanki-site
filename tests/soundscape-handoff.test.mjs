@@ -219,6 +219,17 @@ test("soundscape handoff references existing shared audio APIs and archive sourc
   );
 });
 
+test("Sound Lab view tabs use exactly one shared cabinet press cue through their delegated handler", async () => {
+  const source = await readProjectFile("js/soundscape.js");
+  assert.match(source, /data-jihanki-sfx="custom" data-sound-view="field"/);
+  assert.match(source, /data-jihanki-sfx="custom" data-sound-view="instrument"/);
+  assert.match(source, /data-jihanki-sfx="custom" data-sound-view="trace"/);
+  assert.match(
+    source,
+    /const view = event\.target\.closest\?\.\("\[data-sound-view\]"\);\s*if \(view\) \{\s*window\.JIHANKI_AUDIO\?\.sfx\?\.\("button", view\);\s*return setView/,
+  );
+});
+
 test("shared machine audio module exposes soundscape APIs, profiles and existing cue keys", async () => {
   FakeAudio.instances = [];
   const document = fakeDocument();
