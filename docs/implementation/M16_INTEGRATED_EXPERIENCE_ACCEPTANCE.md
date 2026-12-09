@@ -73,6 +73,18 @@ The check demonstrates independent route availability at the rendering/API layer
 | Chronicle retains both minute-precision dates | PASS — real-data integration test |
 | Uncoached visitor route choice and comprehension | OPEN — participant review required |
 
+### A03 — standalone record encounter (automated source-backed check)
+
+The real desktop/mobile Chromium route now opens canonical `photo-251` directly from the ordinary PHOTO category, before invoking the Return Trace action or entering game mode. The browser check validates the displayed title, exact catalogue date, loaded source image, archive caption, named location and related `photo-206` source link. It closes the machine-owned artifact window and verifies that focus returns to the same PHOTO list item while the cabinet remains outside game mode.
+
+| A03 automated subcheck | Result |
+| --- | --- |
+| Canonical portal opens directly from PHOTO without a game/quest state | PASS — desktop/mobile browser QA |
+| Title, date, loaded image and factual caption are present | PASS — desktop/mobile browser QA |
+| Uno-Misaki place index and related interior source are visible | PASS — desktop/mobile browser QA |
+| Reader close returns focus to the exact PHOTO list item | PASS — desktop/mobile browser QA |
+| Visitor understanding of the record and its uncertainty | OPEN — uncoached participant review required |
+
 ## 4. Automated evidence already available
 
 The existing suite already exercises the major seams. Keep these tests as regression gates; do not replace them with a new end-to-end architecture:
@@ -82,6 +94,7 @@ The existing suite already exercises the major seams. Keep these tests as regres
 - `tests/game-engine-core.test.mjs`, `tests/game-engine-save.test.mjs`, `tests/game-storage-domain-integration.test.mjs` — reversible mechanics, save/reload and persistence boundaries.
 - `tests/m16-source-integrity.test.mjs`, `tests/game-archive-connections.test.mjs` — canonical five-record Memory Weave membership, cross-date tunnel photographs, authored relationship endpoints and year-only sound/work date precision.
 - `tests/m16-route-diversity.test.mjs` — real-data access through PHOTO, search, Atlas / Constellations, Territory and Chronicle without loading the optional game engine.
+- `scripts/browser-qa.mjs` — standalone `photo-251` read/return acceptance before game-mode entry on desktop and mobile.
 - `tests/audio-session.test.mjs`, `tests/soundscape-handoff.test.mjs`, `tests/pocket-dialog-accessibility.test.mjs` — mute/audio ownership and dialog keyboard/accessibility contracts.
 - `scripts/browser-qa.mjs` — desktop/mobile Chromium, axe checks, responsive and reduced-motion checkpoints.
 

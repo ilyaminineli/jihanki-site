@@ -400,3 +400,6 @@ The [M16 Integrated Experience Acceptance brief](../implementation/M16_INTEGRATE
 
 
 **M16-A02 alternate-route checkpoint — 9 December 2026:** a new real-data integration test loads the existing canonical archive collections, relationship graph and Atlas/Chronicle modules, then checks that the Uno-Misaki portal/interior sources remain reachable through PHOTO, search, Constellations, Territory and Chronicle without loading the game engine. Automated route availability is covered; first-time visitor route choice and comprehension remain open for uncoached review.
+
+
+**M16-A03 standalone record encounter — browser acceptance added:** desktop/mobile Chromium now opens canonical `photo-251` directly from the normal PHOTO category before any game-mode transition. It verifies the title, minute-precision catalogue date, loaded source image, archive caption and its explicit date/location caveats, the Uno-Misaki location index, related `photo-206` source link, and exact focus restoration to the PHOTO list on close. This proves the existing standalone record path at the browser level; whether a first-time visitor understands the record without coaching remains open.

@@ -1143,6 +1143,122 @@ async function runViewport(browser, spec) {
     wideRelationAudit = { tested: false, reason: "mobile responsive layout" };
   }
 
+  // M16-A03: open the actual Memory Weave portal source from ordinary PHOTO,
+  // before following any game-entry affordance or entering the game engine.
+  const standalonePortal = page.locator('[data-archive-id="photo-251"]');
+  await standalonePortal.waitFor({ state: "visible", timeout: 10000 });
+  await activate(standalonePortal);
+  await page.locator("#artifact.open .artifact-title").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  await page.waitForFunction(
+    () => {
+      const image = document.querySelector(
+        "#artifact-content #artifact-body .artifact-photo img",
+      );
+      return Boolean(image && image.complete && image.naturalWidth > 0);
+    },
+    null,
+    { timeout: 10000 },
+  );
+  await page.locator("#artifact-content .artifact-caption").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  const standalonePortalAudit = await page.evaluate(() => {
+    const state = window.JIHANKI_MACHINE?.getState?.();
+    const title =
+      document.querySelector("#artifact-content .artifact-title")?.textContent?.trim() || "";
+    const metadata =
+      document.querySelector("#artifact-content .artifact-meta")?.textContent?.trim() || "";
+    const caption =
+      document.querySelector("#artifact-content #artifact-body .artifact-caption")?.textContent?.trim() || "";
+    const image = document.querySelector(
+      "#artifact-content #artifact-body .artifact-photo img",
+    );
+    const locations = [
+      ...document.querySelectorAll(
+        "#artifact-content .artifact-locations .location-link",
+      ),
+    ].map((node) => node.textContent.trim());
+    const relationTitles = [
+      ...document.querySelectorAll(
+        "#artifact-content .artifact-relations .relation-card",
+      ),
+    ].map((node) => node.innerText.trim());
+    return {
+      currentView: state?.currentView || null,
+      activeCategory: state?.activeCategory || null,
+      gameSceneVisible: Boolean(
+        document.querySelector("#screen-content .crt-game-scene"),
+      ),
+      title,
+      metadata,
+      caption,
+      imageSource: image?.getAttribute("src") || "",
+      imageLoaded: Boolean(image?.complete && image.naturalWidth > 0),
+      locations,
+      relationTitles,
+    };
+  });
+  if (
+    standalonePortalAudit.currentView === "game" ||
+    standalonePortalAudit.activeCategory !== "photo" ||
+    standalonePortalAudit.gameSceneVisible ||
+    standalonePortalAudit.title !== "Uno-Misaki Tunnel — named portal" ||
+    !standalonePortalAudit.metadata.includes("2026-08-03T20:15") ||
+    !standalonePortalAudit.metadata.toLowerCase().includes("photo") ||
+    !standalonePortalAudit.caption.includes("The portal sign names 宇の岬トンネル") ||
+    !standalonePortalAudit.caption.includes("3 August 2026 at 20:15") ||
+    !standalonePortalAudit.caption.includes("a later capture") ||
+    !standalonePortalAudit.caption.includes("It is not Niikura Tunnel") ||
+    !standalonePortalAudit.imageLoaded ||
+    !standalonePortalAudit.imageSource.endsWith("3.8.26.20.15-3.jpg") ||
+    !standalonePortalAudit.locations.includes("Uno-Misaki Tunnel") ||
+    !standalonePortalAudit.relationTitles.some((value) =>
+      /photo-206|illuminated interior/i.test(value),
+    )
+  ) {
+    fail(
+      spec.name +
+        ": standalone PHOTO source encounter was incomplete or relied on game state. " +
+        JSON.stringify(standalonePortalAudit),
+    );
+  }
+  await page.screenshot({
+    path: resolve(outputDir, spec.name + "-m16-standalone-portal-record.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await activate(page.locator("#artifact-close"));
+  await page.waitForFunction(
+    () =>
+      !document.getElementById("artifact")?.classList.contains("open") &&
+      window.JIHANKI_MACHINE?.getState?.().activeCategory === "photo",
+    null,
+    { timeout: 5000 },
+  );
+  const standaloneReturn = await page.evaluate(() => ({
+    focusRestored:
+      document.activeElement?.matches('[data-archive-id="photo-251"]') || false,
+    gameSceneVisible: Boolean(
+      document.querySelector("#screen-content .crt-game-scene"),
+    ),
+    activeCategory: window.JIHANKI_MACHINE?.getState?.().activeCategory || null,
+  }));
+  if (
+    !standaloneReturn.focusRestored ||
+    standaloneReturn.gameSceneVisible ||
+    standaloneReturn.activeCategory !== "photo"
+  ) {
+    fail(
+      spec.name +
+        ": closing the standalone portal reader did not return to the PHOTO list without game state. " +
+        JSON.stringify(standaloneReturn),
+    );
+  }
+
   // Enter the game from the canonical PHOTO record; the cabinet remains the page.
   const cabinetUrl = page.url();
   const photoRecord = page.locator('[data-archive-id="photo-02"]');
