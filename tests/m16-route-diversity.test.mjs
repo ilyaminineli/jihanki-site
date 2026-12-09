@@ -75,8 +75,9 @@ test("M16 archive sources remain reachable through category, search, relationshi
   });
   assert.match(constellation, /Uno-Misaki Tunnel — named portal/);
   assert.match(constellation, /data-atlas-open-record="photo-206"/);
-  assert.match(constellation, /SAME-TUNNEL-LOCATION-DIFFERENT-DATE/i);
-  assert.match(constellation, /25 JULY INTERIOR; 3 AUGUST PORTAL/i);
+  assert.match(constellation, /same-tunnel-location-different-date/i);
+  assert.match(constellation, /INTERIOR CAPTURED 25 JULY/i);
+  assert.match(constellation, /2026-08-03T20:15/);
 
   // Territory is a place index over the same records, not a fabricated travel route.
   const territory = window.JIHANKI_ATLAS.render("territory", {
