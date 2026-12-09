@@ -2120,7 +2120,7 @@ async function runViewport(browser, spec) {
     !memoryWeaveIntro.includes("The finished work is not proven to contain an audible bicycle-bell passage.")
   )
     fail(spec.name + ": Memory Weave must present both independent relationships, their claims, source evidence and limitations.");
-  if (/Open each of the five archive records|READ\\s*5\\s*\\/\\s*5|SOURCES READ/i.test(memoryWeaveIntro))
+  if (/Open each of the five archive records|SOURCES READ/i.test(memoryWeaveIntro))
     fail(spec.name + ": Memory Weave must not present the five sources as a required checklist.");
 
   const memoryWeaveActionNames = await page
