@@ -3378,6 +3378,91 @@ async function runViewport(browser, spec) {
     animations: "disabled",
   });
 
+  // M16 route: Chronicle -> canonical Memory Weave source -> its contextual
+  // date affordance -> Atlas Chronicle -> exact source -> same Atlas view.
+  const chroniclePhoto251 = page.locator(
+    '#artifact .atlas-chronicle .temporal-record[data-temporal-open="photo-251"]',
+  );
+  await chroniclePhoto251.evaluate((element) => {
+    const year = element.closest("details.temporal-year");
+    if (year) year.open = true;
+  });
+  await chroniclePhoto251.waitFor({ state: "visible", timeout: 10000 });
+  await activate(chroniclePhoto251);
+  await page.locator("#artifact .artifact-title").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  const chronicleSourceTitle = await page
+    .locator("#artifact .artifact-title")
+    .innerText();
+  const chronicleDateAction = page.locator(
+    '#artifact [data-experience-profile="memory-weave-photo-251"][data-experience-affordance="open-date-in-chronicle"]',
+  );
+  await chronicleDateAction.waitFor({ state: "visible", timeout: 10000 });
+  if (chronicleSourceTitle.trim() !== "Uno-Misaki Tunnel — named portal")
+    fail(
+      spec.name +
+        ": Chronicle did not open the selected canonical photo-251 source: " +
+        chronicleSourceTitle,
+    );
+  await activate(chronicleDateAction);
+  await page.locator("#artifact .atlas-chronicle .temporal-archive").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  const contextualChronicleReturn = await page.evaluate(() => ({
+    dialogName: document.getElementById("artifact")?.getAttribute("aria-label"),
+    focusedRecordId: document.querySelector(
+      "#artifact .atlas-focus-record-heading small",
+    )?.textContent?.trim() || null,
+    focusedRecordTitle: document.querySelector(
+      "#artifact .atlas-focus-record > strong",
+    )?.textContent?.trim() || null,
+    returnControl: Boolean(
+      document.querySelector("#artifact [data-return-experience-record]"),
+    ),
+  }));
+  if (
+    contextualChronicleReturn.dialogName !== "ATLAS OF TRACES" ||
+    contextualChronicleReturn.focusedRecordId !== "photo-251" ||
+    contextualChronicleReturn.focusedRecordTitle !== "Uno-Misaki Tunnel — named portal" ||
+    !contextualChronicleReturn.returnControl
+  )
+    fail(
+      spec.name +
+        ": Chronicle date affordance lost its canonical focus or exact source-return affordance: " +
+        JSON.stringify(contextualChronicleReturn),
+    );
+  await activate(page.locator("#artifact [data-return-experience-record]"));
+  await page.locator("#artifact .artifact-title").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  const returnedChronicleSource = await page
+    .locator("#artifact .artifact-title")
+    .innerText();
+  if (returnedChronicleSource.trim() !== "Uno-Misaki Tunnel — named portal")
+    fail(
+      spec.name +
+        ": Chronicle date affordance did not return to its exact canonical source record.",
+    );
+  await page.locator("#artifact [data-return-atlas]").waitFor({
+    state: "visible",
+    timeout: 10000,
+  });
+  await activate(page.locator("#artifact [data-return-atlas]"));
+  await page.locator(
+    '#artifact .atlas-chronicle .temporal-record[data-temporal-open="photo-251"]',
+  ).waitFor({ state: "visible", timeout: 10000 });
+  mapFitAudit.push({
+    chronicleToCanonicalRecord: "photo-251",
+    contextualAffordance: "open-date-in-chronicle",
+    focusedRecordId: contextualChronicleReturn.focusedRecordId,
+    exactSourceReturn: returnedChronicleSource.trim(),
+    restoredAtlasView: "chronicle",
+  });
+
   await activate(page.locator('#artifact [data-atlas-view="territory"]'));
   await page.locator("#artifact .map-canvas").waitFor({
     state: "visible",
