@@ -311,7 +311,7 @@ test("Context tools expose current relay and pipe-cycle state without leaving th
   const tools = resolveCabinetGameAction("context", state).tools;
   assert.match(
     tools.find((tool) => tool.target === "cooling-switch").reason,
-    /VIBRATING/,
+    /RELAY ON \/ THREE \/ REST/,
   );
   assert.match(
     tools.find((tool) => tool.target === "pulse-cycle-selector").reason,

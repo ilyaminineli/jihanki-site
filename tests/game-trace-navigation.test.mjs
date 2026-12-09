@@ -139,7 +139,13 @@ test("physical B1–B8 labels are compact uppercase names and preserve full worl
     ["return-from-memory-weave", "RETURN"],
   ];
   for (const [id, label] of labels) {
-    assert.equal(resolveCabinetTraceLabel({ id }), label);
+    const authoredSpot = [
+      ...scene("cabinet-forecourt").spots,
+      ...scene("machine-interior").spots,
+      ...scene("memory-weave").spots,
+    ].find((spot) => spot.id === id);
+    assert.ok(authoredSpot, id + " must exist in world data");
+    assert.equal(resolveCabinetTraceLabel(authoredSpot), label);
     assert.equal(label, label.toUpperCase());
     assert.ok(
       label.length <= 12,

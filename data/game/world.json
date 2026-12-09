@@ -102,7 +102,7 @@
         {
           "id": "archive-thread-entry",
           "label": "Open the archive relationship table",
-          "shortLabel": "THREADS",
+          "shortLabel": "ARCHIVE LINK",
           "action": "enter",
           "targetSceneId": "memory-weave",
           "position": {
