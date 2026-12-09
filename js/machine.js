@@ -2303,17 +2303,6 @@
       }
       return;
     }
-    const temporalScroll = event.target.closest("[data-temporal-scroll]");
-    if (temporalScroll) {
-      artifactContent.querySelector("#temporal-timeline")?.scrollIntoView({
-        behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)")
-          .matches
-          ? "auto"
-          : "smooth",
-        block: "start",
-      });
-      return;
-    }
     const temporalOpen = event.target.closest("[data-temporal-open]");
     if (temporalOpen) {
       const item = byId(temporalOpen.dataset.temporalOpen);
