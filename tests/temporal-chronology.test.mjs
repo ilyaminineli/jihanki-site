@@ -95,6 +95,16 @@ test("records without image assets render as text rows rather than invented thum
   assert.doesNotMatch(html, /temporal-echo/);
 });
 
+test("Chronicle exposes only the random-record action and explains year-only records", () => {
+  const html = loadTemporal(fixture).render();
+
+  assert.equal((html.match(/data-temporal-random/g) || []).length, 1);
+  assert.match(html, /class="temporal-actions" role="group" aria-label="Chronicle actions"/);
+  assert.match(html, /2 records with year only/);
+  assert.match(html, /1 record without a usable date/);
+  assert.doesNotMatch(html, /data-temporal-map|data-temporal-scroll|Jump to dates|>Map</);
+});
+
 test("chronology statistics report date precision without inventing dates", () => {
   const stats = loadTemporal(fixture).stats();
   assert.equal(stats.total, 6);
