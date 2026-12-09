@@ -219,17 +219,25 @@ test("soundscape handoff references existing shared audio APIs and archive sourc
   );
 });
 
-test("Sound Lab view tabs use exactly one shared cabinet press cue through their delegated handler", async () => {
+test("Sound Lab view tabs use the shared document-level cabinet press cue without a duplicate local handler", async () => {
   const source = await readFile(
     new URL("../js/soundscape.js", import.meta.url),
     "utf8",
   );
-  assert.match(source, /data-jihanki-sfx="custom" data-sound-view="field"/);
-  assert.match(source, /data-jihanki-sfx="custom" data-sound-view="instrument"/);
-  assert.match(source, /data-jihanki-sfx="custom" data-sound-view="trace"/);
+  for (const view of ["field", "instrument", "trace"]) {
+    assert.match(source, new RegExp('data-sound-view="' + view + '"'));
+  }
+  assert.doesNotMatch(
+    source,
+    /data-jihanki-sfx="custom" data-sound-view=/,
+  );
   assert.match(
     source,
-    /const view = event\.target\.closest\?\.\("\[data-sound-view\]"\);\s*if \(view\) \{\s*window\.JIHANKI_AUDIO\?\.sfx\?\.\("button", view\);\s*return setView/,
+    /const view = event\.target\.closest\?\.\("\[data-sound-view\]"\);\s*if \(view\) return setView/,
+  );
+  assert.doesNotMatch(
+    source,
+    /const view = event\.target\.closest\?\.\("\[data-sound-view\]"\);[\s\S]{0,160}JIHANKI_AUDIO\?\.sfx/,
   );
 });
 

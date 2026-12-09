@@ -1128,9 +1128,9 @@
       '<header class="sound-lab-header"><div class="sound-lab-brand"><span class="sound-lab-kicker">自販機 / JIHANKI</span>' +
       '<h2 id="sound-lab-heading">SOUND LAB</h2><span class="sound-lab-subtitle">音のフィールド / ACOUSTIC FIELD</span></div>' +
       "<p>Navigate JIHANKI through sound. Discover recordings by place and relationship, then experiment with the archive as playable material.</p></header>" +
-      '<nav class="sound-lab-nav" aria-label="Sound Lab views"><button type="button" data-jihanki-sfx="custom" data-sound-view="field" aria-controls="sound-lab-stage" class="is-active" aria-pressed="true"><span>01</span> FIELD</button>' +
-      '<button type="button" data-jihanki-sfx="custom" data-sound-view="instrument" aria-controls="sound-lab-stage" aria-pressed="false"><span>02</span> INSTRUMENT</button>' +
-      '<button type="button" data-jihanki-sfx="custom" data-sound-view="trace" aria-controls="sound-lab-stage" aria-pressed="false"><span>03</span> TRACE</button></nav>' +
+      '<nav class="sound-lab-nav" aria-label="Sound Lab views"><button type="button" data-sound-view="field" aria-controls="sound-lab-stage" class="is-active" aria-pressed="true"><span>01</span> FIELD</button>' +
+      '<button type="button" data-sound-view="instrument" aria-controls="sound-lab-stage" aria-pressed="false"><span>02</span> INSTRUMENT</button>' +
+      '<button type="button" data-sound-view="trace" aria-controls="sound-lab-stage" aria-pressed="false"><span>03</span> TRACE</button></nav>' +
       '<div id="sound-lab-stage" class="sound-lab-stage" data-sound-stage role="region" aria-label="Sound Lab workspace">' +
       renderField(initial) +
       "</div>" +
@@ -1163,10 +1163,7 @@
 
     scope.addEventListener("click", (event) => {
       const view = event.target.closest?.("[data-sound-view]");
-      if (view) {
-        window.JIHANKI_AUDIO?.sfx?.("button", view);
-        return setView(scope, state, view.dataset.soundView);
-      }
+      if (view) return setView(scope, state, view.dataset.soundView);
 
       const place = event.target.closest?.("[data-sound-place]");
       if (place) {
