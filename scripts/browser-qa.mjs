@@ -4034,9 +4034,17 @@ async function runViewport(browser, spec) {
     if (!panel || !home || !close) return null;
     const panelRect = panel.getBoundingClientRect();
     return {
+      viewportWidth: innerWidth,
       viewportHeight: innerHeight,
+      panelWidth: panelRect.width,
       panelHeight: panelRect.height,
+      panelLeft: panelRect.left,
+      panelTop: panelRect.top,
+      panelRight: panelRect.right,
+      panelBottom: panelRect.bottom,
+      panelWidthRatio: panelRect.width / innerWidth,
       panelHeightRatio: panelRect.height / innerHeight,
+      panelMaxWidth: getComputedStyle(panel).maxWidth,
       homeInToolbar: Boolean(home.closest(".artifact-window-tools")),
       homePointerEvents: getComputedStyle(home).pointerEvents,
       archivePointerEvents: archiveControl
@@ -4051,8 +4059,15 @@ async function runViewport(browser, spec) {
   });
   if (
     !soundLabGeometry ||
-    soundLabGeometry.panelHeightRatio < 0.88 ||
-    soundLabGeometry.panelHeightRatio > 0.93 ||
+    soundLabGeometry.panelWidthRatio < 0.995 ||
+    soundLabGeometry.panelWidthRatio > 1.005 ||
+    soundLabGeometry.panelHeightRatio < 0.995 ||
+    soundLabGeometry.panelHeightRatio > 1.005 ||
+    Math.abs(soundLabGeometry.panelLeft) > 1 ||
+    Math.abs(soundLabGeometry.panelTop) > 1 ||
+    Math.abs(soundLabGeometry.panelRight - soundLabGeometry.viewportWidth) > 1 ||
+    Math.abs(soundLabGeometry.panelBottom - soundLabGeometry.viewportHeight) > 1 ||
+    soundLabGeometry.panelMaxWidth !== "none" ||
     soundLabGeometry.homeInToolbar ||
     soundLabGeometry.homePointerEvents !== "none" ||
     soundLabGeometry.archivePointerEvents !== "none" ||

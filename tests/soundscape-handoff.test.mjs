@@ -238,6 +238,43 @@ test("Sound Lab view tabs use the shared document-level cabinet press cue withou
   );
 });
 
+
+test("Sound Lab owns a flush full-viewport artifact surface on desktop and mobile", async () => {
+  const css = await readFile(
+    new URL("../css/sound-lab.css", import.meta.url),
+    "utf8",
+  );
+  const overlayRules = [
+    ...css.matchAll(/#artifact:has\(\.sound-installation\)\s*\{([^}]*)\}/g),
+  ].map((match) => match[1]);
+  const panelRules = [
+    ...css.matchAll(
+      /#artifact:has\(\.sound-installation\)\s+\.artifact-window\s*\{([^}]*)\}/g,
+    ),
+  ].map((match) => match[1]);
+  const mobileRuleIndex = css.lastIndexOf("@media (max-width: 760px)");
+  assert.ok(overlayRules.length, "Sound Lab must define a dedicated artifact overlay");
+  assert.ok(panelRules.length >= 2, "desktop and mobile need explicit viewport rules");
+  assert.match(overlayRules.at(-1), /align-items:\s*stretch/);
+  assert.match(overlayRules.at(-1), /justify-content:\s*stretch/);
+  assert.match(overlayRules.at(-1), /padding:\s*0/);
+  assert.match(panelRules.at(-2), /width:\s*100%/);
+  assert.match(panelRules.at(-2), /max-width:\s*none/);
+  assert.match(panelRules.at(-2), /height:\s*100dvh/);
+  assert.match(panelRules.at(-2), /max-height:\s*100dvh/);
+  assert.match(panelRules.at(-1), /width:\s*100%/);
+  assert.match(panelRules.at(-1), /height:\s*100dvh/);
+  assert.match(panelRules.at(-1), /max-height:\s*100dvh/);
+  assert.match(
+    panelRules.at(-1),
+    /safe-area-inset-(?:top|right|bottom|left)/,
+    "mobile safe areas belong to internal content padding, not outer frame gutters",
+  );
+  assert.ok(mobileRuleIndex >= 0, "mobile override must remain inside a responsive media query");
+  assert.doesNotMatch(css, /width:\s*min\(1240px,\s*calc\(100vw\s*-\s*48px\)\)/);
+  assert.doesNotMatch(css, /height:\s*(?:90|92)dvh/);
+});
+
 test("shared machine audio module exposes soundscape APIs, profiles and existing cue keys", async () => {
   FakeAudio.instances = [];
   const document = fakeDocument();
