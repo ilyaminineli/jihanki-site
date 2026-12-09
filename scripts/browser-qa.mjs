@@ -3249,6 +3249,11 @@ async function runViewport(browser, spec) {
         root?.querySelectorAll(
           ".temporal-record-placeholder, .temporal-gap, .temporal-echo",
         ).length || 0,
+      actions: [...(root?.querySelectorAll(".temporal-actions button") || [])]
+        .map((button) => button.textContent.trim()),
+      hasMapAction: Boolean(root?.querySelector("[data-temporal-map]")),
+      hasJumpAction: Boolean(root?.querySelector("[data-temporal-scroll]")),
+      localitySummary: root?.querySelector(".temporal-locality > small")?.textContent || "",
       stats: window.JIHANKI_TEMPORAL?.stats?.() || null,
       purpose: root?.querySelector(".temporal-purpose")?.textContent || "",
     };
@@ -3257,6 +3262,16 @@ async function runViewport(browser, spec) {
     fail(
       spec.name + ": archive timeline did not render the catalogue records.",
     );
+  if (
+    chronologyAudit.actions.length !== 1 ||
+    chronologyAudit.actions[0] !== "Random record" ||
+    chronologyAudit.hasMapAction ||
+    chronologyAudit.hasJumpAction
+  )
+    fail(spec.name + ": Chronicle exposes redundant navigation controls: " + JSON.stringify(chronologyAudit));
+  const yearLabel = chronologyAudit.stats.year === 1 ? "record with year only" : "records with year only";
+  if (!String(chronologyAudit.localitySummary).includes(chronologyAudit.stats.year + " " + yearLabel))
+    fail(spec.name + ": Chronicle's year-only count is not labelled as a record count: " + chronologyAudit.localitySummary);
   const sortedDayDates = chronologyAudit.dayDates
     .slice()
     .sort((a, b) => b.localeCompare(a));
