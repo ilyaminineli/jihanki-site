@@ -688,7 +688,7 @@ requireText(
   "Sound Lab range controls must retain a 44px interaction area.",
 );
 requireText(
-  soundResponsiveRules,
+  soundCss,
   /\.sound-lab-nav button\s*\{[^}]*min-height:\s*46px/s,
   "Sound Lab primary controls must meet the 44px touch-target baseline.",
 );
