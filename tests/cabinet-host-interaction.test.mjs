@@ -1199,10 +1199,9 @@ test("Sound Lab remains behind the physical SOUND slot and uses a distinct works
     readFile(new URL("../js/soundscape.js", import.meta.url), "utf8"),
   ]);
   assert.ok(machine.includes('if (category === "sound") openSoundscape()'));
-  assert.ok(
-    machine.includes(
-      'openSystemPanel("ACOUSTIC FIELD", window.JIHANKI_SOUNDSCAPE.render()',
-    ),
+  assert.match(
+    machine,
+    /openSystemPanel\(\s*"ACOUSTIC FIELD",\s*window\.JIHANKI_SOUNDSCAPE\.render\(\)/,
   );
   assert.match(soundscape, /SOUND LAB/);
   assert.match(machine, /class="home-audio-icon"/);

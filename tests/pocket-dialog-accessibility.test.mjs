@@ -35,7 +35,7 @@ test("system panels name the shared dialog without injecting a duplicate visible
   assert.doesNotMatch(machine, /artifact-dialog-title|exploration-heading/);
   assert.match(
     machine,
-    /setAttribute\("aria-label", String\(title \|\| "JIHANKI machine window"\)\)/,
+    /setAttribute\(\s*"aria-label",\s*String\(title \|\| "JIHANKI machine window"\),?\s*\)/,
   );
   assert.match(
     machine,
