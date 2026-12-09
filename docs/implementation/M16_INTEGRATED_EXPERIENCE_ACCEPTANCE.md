@@ -103,6 +103,10 @@ The engine unit tests additionally cover incomplete, misaligned and successful s
 | All four mechanism states are deterministic | PASS — engine test |
 | Visitor comprehension of the clue and reversible failure | OPEN — uncoached participant review required |
 
+**Verified automated candidate:** `52e273509091dc5ae287822436014d2ff411d776` — GitHub Actions archive validation run [#2886](https://github.com/ilyaminineli/jihanki-site/actions/runs/48394113768). Results: 281/281 regression tests, 71/71 production game tests, 4/4 focused game validation tests, archive/reference integrity passed, generated offline shell validated (87 dependencies), media manifest current (365 assets), and desktop/mobile Chromium passed both viewports with zero browser errors or warnings. The Playwright run includes the rejected STEADY → accepted THREE / REST → HOME → full reload → PHOTO / Return Trace path and confirms quest status, both mechanism flags and both persistent game objects after re-entry. Artifact: [browser QA screenshots and accessibility reports](https://github.com/ilyaminineli/jihanki-site/actions/runs/48394113768/artifacts/16328979064).
+
+The browser script contains two distinct reload scenarios: the earlier Memory Weave source/connection return is A05; the later Return Channel completion/recovery sequence is A04. Their assertions must remain separate because Three Marks has not yet been completed during the first scenario.
+
 ## 4. Automated evidence already available
 
 The existing suite already exercises the major seams. Keep these tests as regression gates; do not replace them with a new end-to-end architecture:
