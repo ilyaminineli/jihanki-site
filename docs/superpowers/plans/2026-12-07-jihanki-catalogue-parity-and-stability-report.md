@@ -108,3 +108,19 @@ Exact-head automated results:
 - The remaining failure is confined to `scripts/validate-archive.mjs`, which still reports the 16 source/content/reference findings enumerated above. No record, media, date, place or relationship was altered to suppress them.
 
 **Current decision unchanged:** the catalogue parity pilot is stable at the data and application-test boundary, but full archive integrity acceptance and M13 acceptance remain open. Do not expand the migration into further runtime modules until the 16 findings have been reviewed and exact-head Archive/Browser validation is green. Keep M12 as the event/day/place/route gate and retain the compatibility adapter.
+
+## Current reconciliation update — 9 December 2026
+
+This report records the 7 December candidate and its findings as they stood at that time. The ten grouped M11 archive-validator findings in section 4 have since been source-reviewed and resolved on `game-design`; the original findings above remain as an audit trail, not as a statement of the current branch state. The item-by-item evidence and remaining milestone gates are maintained in [M11 Evidence Review Queue](../../evidence/M11_EVIDENCE_REVIEW_QUEUE.md).
+
+Current verified candidate: [`077d4cf35d3631f27f25436ccbad45f33c8ef998`](https://github.com/ilyaminineli/jihanki-site/commit/077d4cf35d3631f27f25436ccbad45f33c8ef998).
+
+- Archive/Browser workflow [#48404198433](https://github.com/ilyaminineli/jihanki-site/actions/runs/48404198433): Archive/Reference Integrity and desktop/mobile Chromium passed.
+- QA baseline [#48404198293](https://github.com/ilyaminineli/jihanki-site/actions/runs/48404198293): passed.
+- Regression suite: **286/286**; production game tests: **71/71**; focused game validation: **6/6**.
+- Archive validator: **384 runtime-normalized entries**; offline shell: **87 dependencies**, generated fingerprint `v-16de82d9`; media manifest: **365 assets**, current.
+- Chromium: two viewports, zero page errors and zero warnings. Evidence artifact: [jihanki-browser-qa-2897](https://github.com/ilyaminineli/jihanki-site/actions/runs/48404198433/artifacts/16333942196).
+
+The 383-record catalogue parity result remains unchanged. The validator's 384 count is the post-catalogue runtime view after the existing category normalizer adds three derived/pending entries and removes two legacy entries; it does not alter the canonical 383-record source fixture or migration ledger.
+
+**Decision:** the archive/reference integrity blocker represented by the ten historical ARC work items is resolved. This does not complete M11, M12 or M13. Owner confirmation of uncertain event/location questions, the uncoached player baseline, physical-device and assistive-technology acceptance, real audible-output checks, the production-vs-unmounted-ESM save decision, M12 event/day/place/route acceptance and the broader M13 contributor/consumer acceptance remain open. Keep the compatibility adapter and do not begin wholesale runtime deconsolidation on the strength of this validator pass alone.

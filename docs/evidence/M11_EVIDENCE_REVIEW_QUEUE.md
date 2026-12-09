@@ -3,7 +3,7 @@
 **Milestone:** M11 — Evidence and event reconciliation  
 **Branch:** `game-design`  
 **Created against:** `6fe365a6ad583aff12bfef7163d17040aee567a2`  
-**Status:** Open review ledger; no canonical archive fields are changed by this file.
+**Status:** M11-ARC-001–010 are source-reviewed and resolved at 077d4cf35d3631f27f25436ccbad45f33c8ef998; M11 as a whole remains IN PROGRESS because owner, human, device, assistive-technology, audio-output and save-boundary gates remain open.
 
 This queue turns the current archive-integrity and chronology review findings into traceable work items. It is an editorial/engineering aid, not a source of archive truth. A finding remains open until its source evidence is inspected and the disposition is recorded. Do not change catalogue data merely to make a validator pass.
 
@@ -18,22 +18,39 @@ This queue turns the current archive-integrity and chronology review findings in
 
 ## A. Archive validator findings
 
-These items reproduce the unresolved categories from the 7 December catalogue parity/stability report. Their status is deliberately reset to `open` pending a fresh exact-head review; the historical count is not assumed to describe the current branch head.
+These items reproduce the unresolved categories from the 7 December catalogue parity/stability report. The table below records their current 9 December disposition; the 7 December descriptions remain as historical audit context.
 
 | ID          | Canonical target                              | Finding to review                                                                     | Required evidence / safe disposition                                                                                                                                                                 | Status |
 | ----------- | --------------------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| M11-ARC-001 | `photo-277`, `photo-289`, `photo-272`         | Descriptions contain plain-text photo IDs.                                            | Inspect the exact description context and canonical relationship graph. Convert to structured links only where the intended target and relation are unambiguous; otherwise retain prose and explain. | open   |
-| M11-ARC-002 | `photo-180`                                   | Catalogue date differs from timestamped source filename.                              | Compare original media, EXIF DateTimeOriginal, filename provenance, review notes and related event body. Keep capture time distinct from event date; do not choose a value from filename alone.      | open   |
-| M11-ARC-003 | `kadoya-shoten-miura`                         | Structured document-list validation fails.                                            | Inspect document body, manifest and parser contract; repair only malformed structure without changing prose meaning or inventing references.                                                         | open   |
-| M11-ARC-004 | `japan-trip-2026`                             | Two structured document-list validation failures.                                     | Inspect both list locations and their canonical IDs/paths; preserve the original editorial meaning.                                                                                                  | open   |
-| M11-ARC-005 | `daily-2026-07-24`                            | Body references an unresolved image path under `media/photo/photos_from_japan/July/`. | Check Git tree, media manifest, migration ledger and original asset history. Restore/update a path only when a unique canonical asset is proven.                                                     |
-| M11-ARC-006 | `japan-trip-2026`                             | References unresolved archive ID `event-2026-08-16-mt-fuji-lantern-floating`.         | Determine whether this is a document ID, event ID or intended archive-record ID. Do not create a placeholder archive record to satisfy the validator.                                                |
-| M11-ARC-007 | `event-2026-08-16-mt-fuji-lantern-floating`   | Event document self-reference is interpreted as a missing archive record.             | Inspect reference type and validator semantics. Correct the type/validation contract only if the source model proves it is a document self-reference.                                                |
-| M11-ARC-008 | Kadoya connected-record checks                | Reported missing links to `photo-183`, `photo-29` and `dance-2`.                      | Inspect the actual document text and relationship authority. Add only supported typed edges; a missing edge is not permission to invent one.                                                         |
-| M11-ARC-009 | `event-2026-08-15-nagahama-furusato-festival` | Public search expectation for “fireworks opened above the lake” is not met.           | Inspect source body and index-builder tokenisation. Add wording/index terms only when supported by the public source text; keep editorial sidecars out of public search.                             |
-| M11-ARC-010 | `daily-2026-07-24`, `photo-224`               | Expected canonical photograph is absent from reader output.                           | Verify source body reference, media mapping, reader renderer and generated index/manifest. Confirm whether the record belongs in this day before repairing the rendering path.                       |
+| M11-ARC-001 | `photo-277`, `photo-289`, `photo-272`         | Descriptions contain plain-text photo IDs.                                            | Inspect the exact description context and canonical relationship graph. Convert to structured links only where the intended target and relation are unambiguous; otherwise retain prose and explain. | resolved |
+| M11-ARC-002 | `photo-180`                                   | Catalogue date differs from timestamped source filename.                              | Compare original media, EXIF DateTimeOriginal, filename provenance, review notes and related event body. Keep capture time distinct from event date; do not choose a value from filename alone.      | resolved |
+| M11-ARC-003 | `kadoya-shoten-miura`                         | Structured document-list validation fails.                                            | Inspect document body, manifest and parser contract; repair only malformed structure without changing prose meaning or inventing references.                                                         | resolved |
+| M11-ARC-004 | `japan-trip-2026`                             | Two structured document-list validation failures.                                     | Inspect both list locations and their canonical IDs/paths; preserve the original editorial meaning.                                                                                                  | resolved |
+| M11-ARC-005 | `daily-2026-07-24`                            | Body references an unresolved image path under `media/photo/photos_from_japan/July/`. | Check Git tree, media manifest, migration ledger and original asset history. Restore/update a path only when a unique canonical asset is proven.                                                     | resolved |
+| M11-ARC-006 | `japan-trip-2026`                             | References unresolved archive ID `event-2026-08-16-mt-fuji-lantern-floating`.         | Determine whether this is a document ID, event ID or intended archive-record ID. Do not create a placeholder archive record to satisfy the validator.                                                | resolved |
+| M11-ARC-007 | `event-2026-08-16-mt-fuji-lantern-floating`   | Event document self-reference is interpreted as a missing archive record.             | Inspect reference type and validator semantics. Correct the type/validation contract only if the source model proves it is a document self-reference.                                                | resolved |
+| M11-ARC-008 | Kadoya connected-record checks                | Reported missing links to `photo-183`, `photo-29` and `dance-2`.                      | Inspect the actual document text and relationship authority. Add only supported typed edges; a missing edge is not permission to invent one.                                                         | resolved |
+| M11-ARC-009 | `event-2026-08-15-nagahama-furusato-festival` | Public search expectation for “fireworks opened above the lake” is not met.           | Inspect source body and index-builder tokenisation. Add wording/index terms only when supported by the public source text; keep editorial sidecars out of public search.                             | resolved |
+| M11-ARC-010 | `daily-2026-07-24`, `photo-224`               | Expected canonical photograph is absent from reader output.                           | Verify source body reference, media mapping, reader renderer and generated index/manifest. Confirm whether the record belongs in this day before repairing the rendering path.                       | resolved |
 
 **Historical baseline:** the report listed 16 validator messages grouped into the ten work items above. It recorded 383 catalogue records, a 383/383 field-parity pilot and green automated/browser checks at its tested candidate, while the archive validator remained failing. These counts and outcomes are historical evidence only; rerun validation at the current exact branch head before claiming current status.
+
+**Current resolution checkpoint — 9 December 2026:** all ten grouped findings are now resolved by source correction or explicit typed/non-change disposition, and the exact-head archive validator passes. This does not close M11's remaining owner-confirmation or external acceptance work.
+
+| ID | Resolution evidence / disposition |
+| --- | --- |
+| M11-ARC-001 | photo-277, photo-289 and photo-272 descriptions no longer embed stable IDs as prose; existing structured related-record metadata/curated edges remain the reference path. No new edges were inferred. |
+| M11-ARC-002 | photo-180 remains associated with the 15 August Nagahama event only through the reviewed sourceDateConflict entry in data/relationships/events.js. The original filename timestamp and catalogue/event date remain distinct; conflict status is explicitly reviewed, not silently overwritten. |
+| M11-ARC-003 | kadoya-shoten-miura now uses valid string list items. The rendered reader retains the documented connections to photo-183, photo-29 and dance-2. |
+| M11-ARC-004 | japan-trip-2026 structured lists are restored as text arrays and are exercised through the public document reader. |
+| M11-ARC-005 | daily-2026-07-24 now references the existing media/photo/photos_from_japan/July/28/28.7.26.08.09.jpg asset for photo-224. The prior July 24 path is absent from the rendered reader test. |
+| M11-ARC-006 | The Japan-trip document no longer models event-2026-08-16-mt-fuji-lantern-floating as an archive record. It remains a typed event/document reference in data/relationships/events.js. |
+| M11-ARC-007 | The 16 August event document's recordIds contain only its five canonical photo records (photo-24 through photo-28). Its own ID is a document/event identifier, not an archive-record self-link. |
+| M11-ARC-008 | The Kadoya graph already carries curated, reciprocal connections for the shop-contact record, photo-183, photo-29 and dance-2. The validator/read tests confirm the actual graph and reader. |
+| M11-ARC-009 | The public Nagahama event body contains “Fireworks opened above the lake that evening”; the generated public search index includes its terms. A visitor-API test confirms the phrase resolves the 15 August event. |
+| M11-ARC-010 | The July 24 document explicitly references photo-224 and its canonical July 28 asset; a reader-level test confirms the generated image element and source path. |
+
+**Exact-head automated evidence:** Archive/Browser [run #48404198433](https://github.com/ilyaminineli/jihanki-site/actions/runs/48404198433), QA baseline [run #48404198293](https://github.com/ilyaminineli/jihanki-site/actions/runs/48404198293), browser artifact [jihanki-browser-qa-2897](https://github.com/ilyaminineli/jihanki-site/actions/runs/48404198433/artifacts/16333942196).
 
 ## B. Human and runtime acceptance gates
 
@@ -62,19 +79,24 @@ A task may be closed as `deferred-unknown` when evidence is insufficient. Do not
 
 ## D. Next execution order
 
-1. Re-fetch the current branch head and the current validator output.
-2. Inspect M11-ARC-001 through M11-ARC-010 in small groups, beginning with exact canonical source paths and builder/validator behavior.
-3. Keep source edits separate from evidence-ledger edits; rebuild generated indexes and the offline shell using their existing scripts after approved source changes.
-4. Run the complete Archive/Browser and QA workflows on the exact resulting head.
-5. Conduct the human/device/assistive-technology/audio gates separately; do not mark M11 complete on automation alone.
-6. Only after M11 and M12 acceptance should M13 expansion, M14 profiles, M15 systemic expansion or new M16 content clusters proceed.
+1. Complete the remaining M11 owner-confirmation questions in the EXIF/location/event review; preserve unknowns where the evidence does not support a stronger claim.
+2. Resolve the production classic-engine versus retained unmounted ESM/save namespace decision through a tested, reviewed migration plan; preserve both paths until then.
+3. Run the uncoached whole-cabinet / Three Marks / Memory Weave sessions, physical-device recovery, real keyboard/screen-reader and audible-output acceptance using the dedicated protocols.
+4. Record every external result against an exact branch commit. Automated Chromium and CI evidence must remain separately labelled.
+5. Keep M12's event/day/place/route model gated by the remaining source-owner decisions. Do not treat the clean archive validator as blanket acceptance of unresolved geolocation or event chronology.
+6. Keep the M13 adapter and nine-module parity baseline intact until M12 and the full M13 acceptance criteria are satisfied.
 
-## E. Current limitations
+## E. Current limitations and evidence boundary
 
-This file is a queue, not proof that any listed issue persists at the branch head on which it is read. It does not replace the canonical milestone document, Feature Registry, Work Board, QA playtest protocol or originating owner-correction ledger. Specialist-owned files and coordinator-owned tracking were not changed as part of creating this queue.
+The ten ARC rows above are closed for the specific validator/source findings they describe. The exact-head scripts/validate-archive.mjs run is green, but it is not evidence that all historical dates/locations have been independently confirmed or that the project-wide M11 milestone is complete.
 
-**Current implementation follow-up — 9 December 2026**
+Still open:
+- M11-HUM-001 / M11-HUM-002: unfamiliar visitor and investigation comprehension sessions.
+- M11-DEV-001: real physical mobile/desktop device acceptance.
+- M11-A11Y-001: actual keyboard-only and screen-reader sessions.
+- M11-SND-001: audible output and mute behavior on speakers/headphones.
+- M11-SAVE-001: production classic runtime versus retained unmounted ESM/save boundary.
+- M11-OWN-001: owner decision on Field Impression scope.
+- EXIF/location/event owner-confirmation questions retained in the M11 source-review documents.
 
-The latest archive-validation run exposed several concrete source-data defects now under repair. The Kadoya Shoten and Japan trip structured readers had list items serialized as character-indexed objects rather than text strings; their list items are being restored to plain text without altering canonical record IDs or the typed relationship graph. Three photo descriptions contained record IDs inline despite already having curated relationships; the prose is being made readable without changing those edges. The 24 July diary's Bamiyan image source pointed to a July 24 path even though the canonical photograph is dated 28 July and stored under the July 28 folder; the image path is corrected while the diary's travel-sequence wording and the photograph's original capture date remain explicit. The Kadoya reader now renders its three already-curated record connections; no relationship is being invented.
-
-The post-Atlas ambient restart browser check remains open separately. The test intentionally stops the ambient loop before closing the Atlas panel. The audio API reports requested and actually-playing as distinct states; the browser test currently only waits for playing, which can fail if Chromium rejects or delays the media play promise. The next verification must inspect the actual media result and report a bounded, actionable failure rather than silently swallowing the play rejection.
+M15 Escape hierarchy and persistence-aware HOME copy are resolved in the production host and covered by integration tests. Ambient restoration now reports a bounded browser play-rejection diagnostic; headless Chromium confirms the Atlas close/restoration route, but physical audio output is still untested. M16's automated route and Notebook/Field Impression persistence checks do not substitute for the uncoached visitor route or owner acceptance.

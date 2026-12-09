@@ -3,8 +3,8 @@
 **Milestone:** M15 — Deterministic machine and environmental systems  
 **Status:** Current-source audit / working contract; human and device acceptance remains open  
 **Working branch:** game-design only  
-**Audit branch HEAD:** 1d3ecc553c0471301753a693554c6c19023c14c4  
-**Last fully verified runtime/test candidate:** f886accc7a5cb9df3ca198f43f9dd9b552a27812  
+**Initial audit branch HEAD (historical):** 1d3ecc553c0471301753a693554c6c19023c14c4  
+**Latest fully verified runtime/test candidate:** `077d4cf35d3631f27f25436ccbad45f33c8ef998`  
 **Binding architecture:** [Machine-Hosted Gameplay Integration Contract](../project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md)  
 **Related owner correction:** [JH-UI-001](owner-correction-briefs/JH-UI-001_MACHINE_MODE_CRT_AND_CONTROL_INTEGRATION.md)
 
@@ -54,7 +54,19 @@ The source table above remains the historical snapshot for the initial ownership
 | `scripts/browser-qa.mjs` | `1dc9f071a2003991b7cb8044f97626a2c46a884b` |
 | `sw-shell.js` | `c92959c14eb1c1b8c3beb7b5c301d1d4ab432370` |
 
-**Previously verified candidate:** `3e910bb305a5536c25145ceaa674fb402e61ef87`. It passed 277/277 regressions, the 71 game/production tests, four focused game validation tests, generated offline-shell validation (87 dependencies), archive/reference integrity and desktop/mobile Chromium with zero browser errors or warnings. The current focus-return changes require the fresh workflow triggered by this commit. Playwright/axe evidence remains automated, not physical-device or human acceptance.
+**Earlier verification snapshot (superseded):** `3e910bb305a5536c25145ceaa674fb402e61ef87` passed 277/277 regressions, 71 production game tests and four focused game validation tests. The current candidate and evidence are recorded below; automated evidence remains distinct from physical-device and human acceptance.
+
+### Current M15 verification — 9 December 2026
+
+Candidate: [`077d4cf35d3631f27f25436ccbad45f33c8ef998`](https://github.com/ilyaminineli/jihanki-site/commit/077d4cf35d3631f27f25436ccbad45f33c8ef998).
+
+- Archive/Browser workflow [#48404198433](https://github.com/ilyaminineli/jihanki-site/actions/runs/48404198433): Archive/Reference Integrity and Desktop/Mobile Chromium both pass.
+- QA baseline [#48404198293](https://github.com/ilyaminineli/jihanki-site/actions/runs/48404198293): pass.
+- Regression suite: **286/286**; production game tests: **71/71**; focused game validation: **6/6**.
+- Archive validator: **384 runtime-normalized records**; 87 offline-shell dependencies; 365 media-manifest assets current.
+- Chromium: two viewports, zero page errors and zero warnings. Artifact: [jihanki-browser-qa-2897](https://github.com/ilyaminineli/jihanki-site/actions/runs/48404198433/artifacts/16333942196).
+
+The shared audio owner now exposes `ambientPlayError` from `JIHANKI_AUDIO.getState()` when its ambient `play()` request is rejected. The payload is limited to an error name and message; it is cleared on a later start/retry. Browser QA treats either a successful playing state or this diagnostic as the terminal result, then fails with the captured reason if restoration did not succeed. This is improved observability, not a new playback owner or altered mute/foreground-media policy.
 
 ## 2. Transition matrix — implemented behaviour
 
@@ -150,6 +162,6 @@ The exact external procedure and evidence register are in [M15 Physical Device, 
 ## 8. Current disposition
 
 - **M15 remains IN PROGRESS.** O1/O2 are implemented and covered by production-engine/host integration assertions. The automated matrix is mapped; physical controls, target-device reload/recovery, real screen-reader use and audible-output acceptance are still external gates.
-- This pass changes only the existing host's Escape navigation and HOME status copy plus regression evidence/documentation. It adds no world content, schema, archive records, CSS, service-worker entries or player-facing controls.
+- The earlier host-closure pass changed nested Escape navigation and persistence-aware HOME status; this follow-up adds ambient-playback failure observability and regression evidence. It adds no world content, second state/audio owner, new player-facing control or alternate cabinet surface. The offline shell is regenerated for the changed audio module.
 - JH-OWN-001 remains a project-owner decision. This work does not approve or expand Field Impression scope.
 - Work Board, Feature Registry and cross-agent integration status remain Integration Coordinator-owned and are not updated here.

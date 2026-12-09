@@ -10,6 +10,8 @@ CI now covers the production host/engine integration, the 12-row machine-state m
 
 Do not mark M15 SOLVED until every required external case below has a dated result and evidence reference. An unavailable device is a blocker, not a pass. Do not add new game content to work around an untested transition.
 
+**Latest automated candidate — 9 December 2026:** `077d4cf35d3631f27f25436ccbad45f33c8ef998`. Archive/Browser workflow [#48404198433](https://github.com/ilyaminineli/jihanki-site/actions/runs/48404198433) and QA baseline [#48404198293](https://github.com/ilyaminineli/jihanki-site/actions/runs/48404198293) pass. Machine/host, save, audio and integrated browser regressions pass; desktop/mobile Chromium reports two viewports, no page errors and no warnings. This does not change the external evidence register below: none of H01–H07 has been run on physical devices, a real assistive technology, a physical audio output or an unfamiliar visitor.
+
 ## 2. Test setup
 
 Record the candidate commit, device model, operating system, browser and version, viewport/orientation, input method, assistive technology, reduced-motion setting, audio state, and whether the test uses a clean or existing game-save profile.
