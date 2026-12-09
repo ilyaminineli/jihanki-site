@@ -180,9 +180,6 @@
       '" aria-pressed="' +
       String(selected) +
       '">' +
-      '<span class="sound-record-index">' +
-      esc(item.id) +
-      "</span>" +
       '<span class="sound-record-entry-copy"><strong>' +
       esc(item.title || "UNTITLED RECORDING") +
       "</strong><small>" +
