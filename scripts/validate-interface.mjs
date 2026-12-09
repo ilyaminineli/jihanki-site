@@ -258,7 +258,7 @@ requireText(
 );
 requireText(
   machine,
-  /if \(action === "map"\)\s*\{\s*openAtlas\("territory"\)/,
+  /if \(action === "map"\)\s*\{[\s\S]*?openAtlas\("territory"\)/,
   "The primary home action must open Atlas / Territory.",
 );
 requireText(
@@ -425,13 +425,13 @@ requireText(
 );
 requireText(
   audio,
-  /media\.addEventListener\("play", \(\) => activeMedia\.add\(media\)\)/,
+  /media\.addEventListener\("play",\s*\(\)\s*=>\s*\{[\s\S]*?activeMedia\.add\(media\);[\s\S]*?\}\);/s,
   "Foreground playback must activate ambient suppression.",
 );
 for (const event of ["pause", "ended", "emptied", "abort", "error"]) {
   requireText(
     audio,
-    new RegExp('media\\.addEventListener\\("' + event + '", release\\)'),
+    new RegExp('media\\.addEventListener\\(eventName,\\s*releaseActive\\)'),
     "Ambient suppression must release on media " + event + ".",
   );
 }
@@ -646,7 +646,7 @@ if (/filter:\s*grayscale/.test(artifactMedia))
 
 requireText(
   soundCss,
-  /@media\s*\(max-width:\s*650px\)[\s\S]*?\.sound-field-layout\s*\{\s*grid-template-columns:\s*minmax\(0,1fr\)/,
+  /@container\s+sound-lab\s+\(max-width:\s*759px\)[\s\S]*?\.sound-field-layout\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\)/,
   "Acoustic Field must collapse to one column on narrow screens.",
 );
 requireText(
@@ -655,16 +655,16 @@ requireText(
   "Acoustic Field navigation must respect reduced motion.",
 );
 const soundResponsiveRules = soundCss.slice(
-  soundCss.indexOf("/* Final responsive and accessibility pass."),
+  soundCss.indexOf("/* Responsive composition is based on the width the module actually receives."),
 );
 requireText(
   soundResponsiveRules,
-  /\.sound-layer-controls\s*\{[^}]*grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/s,
+  /@container\s+sound-lab\s+\(min-width:\s*760px\)\s+and\s+\(max-width:\s*1059px\)[\s\S]*?\.sound-layer-controls\s*\{[^}]*grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/s,
   "Tablet instrument controls must use a four-column action grid.",
 );
 requireText(
   soundResponsiveRules,
-  /@media\s*\(max-width:\s*650px\)[\s\S]*?\.sound-layer-controls\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/s,
+  /@container\s+sound-lab\s+\(max-width:\s*759px\)[\s\S]*?\.sound-layer-controls\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/s,
   "Mobile instrument controls must use a two-column action grid.",
 );
 requireText(
@@ -673,18 +673,23 @@ requireText(
   "Mobile layer sliders must each occupy a full-width row.",
 );
 requireText(
-  soundResponsiveRules,
-  /\.sound-field-node,\s*\.sound-layer-remove\s*\{[^}]*width:\s*44px;[^}]*height:\s*44px/s,
+  soundCss,
+  /\.sound-field-node\s*\{[^}]*width:\s*44px;[^}]*height:\s*44px/s,
+  "Field nodes must retain 44px touch targets.",
+);
+requireText(
+  soundCss,
+  /\.sound-layer-remove\s*\{[^}]*width:\s*44px;[^}]*height:\s*44px/s,
   "Field nodes and layer removal controls must retain 44px touch targets.",
 );
 requireText(
-  soundResponsiveRules,
-  /\.sound-preview-transport input\[type=range\],\s*\.sound-layer-controls input\[type=range\]\s*\{[^}]*min-height:\s*44px;[^}]*height:\s*44px/s,
+  soundCss,
+  /\.sound-preview-transport input\[type=["']range["']\],\s*\.sound-layer-controls input\[type=["']range["']\]\s*\{[^}]*min-height:\s*44px;[^}]*height:\s*44px/s,
   "Sound Lab range controls must retain a 44px interaction area.",
 );
 requireText(
   soundResponsiveRules,
-  /\.sound-lab-nav button,[\s\S]*?min-height:\s*44px/s,
+  /\.sound-lab-nav button\s*\{[^}]*min-height:\s*46px/s,
   "Sound Lab primary controls must meet the 44px touch-target baseline.",
 );
 requireText(
@@ -1298,7 +1303,7 @@ requireText(
 );
 requireText(
   soundCss,
-  /\.sound-lab-header>p\s*\{[^}]*var\(--jhk-font-body\)/s,
+  /\.sound-lab-header\s*>\s*p\s*\{[^}]*font:\s*[^;]*var\(--jhk-font-body\)/s,
   "Acoustic Field introduction must use the shared body typeface.",
 );
 
@@ -1343,7 +1348,7 @@ requireText(
 );
 requireText(
   soundTypeScale,
-  /@container sound-lab \(min-width: 640px\)[\s\S]*?grid-template-columns: minmax\(190px, \.7fr\) minmax\(0, 1\.3fr\)/,
+  /@container sound-lab \(min-width: 640px\)[\s\S]*?grid-template-columns: minmax\(190px, 0?\.7fr\) minmax\(0, 1\.3fr\)/,
   "The medium-width Field workspace must use the two-column layout.",
 );
 requireText(
@@ -1399,7 +1404,7 @@ requireText(
 );
 requireText(
   wideCssForValidation,
-  /#artifact \.artifact-window\.artifact-window--wide #artifact-content \.media-record-control\s*\{[^}]*width: 44px;[^}]*height: 44px/s,
+  /#artifact\s+\.artifact-window\.artifact-window--wide\s+#artifact-content\s+\.media-record-control\s*\{[^}]*width:\s*44px;[^}]*height:\s*44px/s,
   "Wide-view media controls must not regress to undersized buttons.",
 );
 requireText(

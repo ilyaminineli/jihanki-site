@@ -2287,7 +2287,23 @@ async function runViewport(browser, spec) {
   // The Notebook helper returns to the same Memory Weave scene before the HOME/reload test.
 
   // Physical HOME exits to normal machine home without deleting the saved trace.
+  await page.evaluate(() => {
+    window.__soundLabPhysicalHomeClicks = 0;
+    document.getElementById("home-button")?.addEventListener(
+      "click",
+      () => { window.__soundLabPhysicalHomeClicks += 1; },
+      { once: true },
+    );
+  });
+  const soundLabHomeLayer = await page.evaluate(() => ({
+    homePointerEvents: getComputedStyle(document.getElementById("home-button")).pointerEvents,
+    archivePointerEvents: getComputedStyle(document.querySelector("#products .product")).pointerEvents,
+  }));
+  if (soundLabHomeLayer.homePointerEvents !== "auto" || soundLabHomeLayer.archivePointerEvents !== "none")
+    fail(spec.name + ": Sound Lab must leave physical HOME reachable while blocking background archive controls: " + JSON.stringify(soundLabHomeLayer));
   await activate(page.locator("#home-button"));
+  if (await page.evaluate(() => window.__soundLabPhysicalHomeClicks) !== 1)
+    fail(spec.name + ": physical HOME did not receive the pointer activation while Sound Lab was open.");
   await page.waitForFunction(
     () =>
       window.JIHANKI_MACHINE?.getState?.().currentView !== "game" &&

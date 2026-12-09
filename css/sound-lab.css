@@ -1097,3 +1097,22 @@
     transition: none;
   }
 }
+
+
+/* Keep the cabinet's physical HOME control reachable while Sound Lab is open. */
+#artifact:has(.sound-installation) {
+  align-items: flex-start;
+  background: transparent;
+  pointer-events: none;
+}
+#artifact:has(.sound-installation) .artifact-window {
+  max-height: calc(69dvh - 20px);
+  pointer-events: auto;
+}
+body:has(#artifact.open .sound-installation) #viewport,
+body:has(#artifact.open .sound-installation) #viewport * {
+  pointer-events: none !important;
+}
+body:has(#artifact.open .sound-installation) #home-button {
+  pointer-events: auto !important;
+}
