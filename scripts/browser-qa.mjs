@@ -280,6 +280,102 @@ async function runViewport(browser, spec) {
   if (!homepage.machineState)
     fail(spec.name + ": machine controller did not initialise.");
 
+  // Capture the cabinet's initial usable state before archive/game route
+  // checks fetch additional media. This is a checkpoint, not a cold-paint metric:
+  // it follows DOMContentLoaded, cabinet image load, archive initialisation and
+  // the short visual-settling wait above.
+  const initialPerformanceAudit = await page.evaluate(() => {
+    const round = (value) =>
+      Number.isFinite(value) ? Math.round(value * 100) / 100 : null;
+    const navigation = performance
+      .getEntriesByType("navigation")
+      .find((entry) => entry.entryType === "navigation");
+    const sameOrigin = performance
+      .getEntriesByType("resource")
+      .filter((entry) => {
+        try {
+          return new URL(entry.name, location.href).origin === location.origin;
+        } catch (_) {
+          return false;
+        }
+      });
+    const byType = {};
+    let encodedBytes = 0;
+    let transferBytes = 0;
+    for (const entry of sameOrigin) {
+      const type = String(entry.initiatorType || "other");
+      byType[type] = (byType[type] || 0) + 1;
+      encodedBytes += Number(entry.encodedBodySize || 0);
+      transferBytes += Number(entry.transferSize || 0);
+    }
+    const longTasks = Array.isArray(window.__jihankiPerformanceTasks)
+      ? window.__jihankiPerformanceTasks.slice()
+      : [];
+    const largestResources = sameOrigin
+      .slice()
+      .sort(
+        (a, b) =>
+          Number(b.decodedBodySize || b.encodedBodySize || 0) -
+          Number(a.decodedBodySize || a.encodedBodySize || 0),
+      )
+      .slice(0, 10)
+      .map((entry) => ({
+        path: (() => {
+          try {
+            return new URL(entry.name, location.href).pathname;
+          } catch (_) {
+            return entry.name;
+          }
+        })(),
+        decodedBytes: Number(entry.decodedBodySize || 0),
+        encodedBytes: Number(entry.encodedBodySize || 0),
+        transferBytes: Number(entry.transferSize || 0),
+        durationMs: round(entry.duration),
+        initiatorType: entry.initiatorType || "other",
+      }));
+    return {
+      checkpoint: "initial-cabinet-home",
+      capturedAtMs: round(performance.now()),
+      navigation: navigation
+        ? {
+            domInteractiveMs: round(navigation.domInteractive),
+            domContentLoadedMs: round(navigation.domContentLoadedEventEnd),
+            loadEventMs: round(navigation.loadEventEnd),
+            responseEndMs: round(navigation.responseEnd),
+            transferBytes: Number(navigation.transferSize || 0),
+          }
+        : null,
+      sameOriginResources: {
+        count: sameOrigin.length,
+        encodedBytes,
+        transferBytes,
+        byInitiatorType: byType,
+        largest: largestResources,
+      },
+      longTasks: {
+        supported: Boolean(window.__jihankiLongTaskObserverSupported),
+        count: longTasks.length,
+        totalDurationMs: round(
+          longTasks.reduce((sum, entry) => sum + entry.duration, 0),
+        ),
+        maxDurationMs: round(
+          longTasks.reduce(
+            (max, entry) => Math.max(max, entry.duration),
+            0,
+          ),
+        ),
+      },
+    };
+  });
+  // Start a second resource-timing window for the scripted exploration session.
+  // Keep the navigation entry and long-task observer; only clear their samples.
+  await page.evaluate(() => {
+    performance.clearResourceTimings();
+    if (Array.isArray(window.__jihankiPerformanceTasks)) {
+      window.__jihankiPerformanceTasks.length = 0;
+    }
+  });
+
   const homeActionAudit = await page.evaluate(() => {
     const row = document.querySelector("#screen-content .home-actions");
     const collection = row?.querySelector('[data-home-action="collection"]');
@@ -3806,7 +3902,7 @@ async function runViewport(browser, spec) {
     atlasAudio: atlasAudioAudit,
   });
 
-  const performanceAudit = await page.evaluate(() => {
+  const sessionPerformanceAudit = await page.evaluate(() => {
     const round = (value) =>
       Number.isFinite(value) ? Math.round(value * 100) / 100 : null;
     const navigation = performance
@@ -3897,6 +3993,38 @@ async function runViewport(browser, spec) {
       },
     };
   });
+
+  const initialResources = initialPerformanceAudit.sameOriginResources;
+  const sessionResources = sessionPerformanceAudit.sameOriginResources;
+  const initialTasks = initialPerformanceAudit.longTasks;
+  const sessionTasks = sessionPerformanceAudit.longTasks;
+  const cumulativeByInitiatorType = { ...initialResources.byInitiatorType };
+  for (const [type, count] of Object.entries(sessionResources.byInitiatorType)) {
+    cumulativeByInitiatorType[type] =
+      (cumulativeByInitiatorType[type] || 0) + count;
+  }
+  const performanceAudit = {
+    initialCabinetRender: initialPerformanceAudit,
+    postInitialSession: sessionPerformanceAudit,
+    cumulative: {
+      sameOriginResources: {
+        count: initialResources.count + sessionResources.count,
+        encodedBytes: initialResources.encodedBytes + sessionResources.encodedBytes,
+        transferBytes: initialResources.transferBytes + sessionResources.transferBytes,
+        byInitiatorType: cumulativeByInitiatorType,
+      },
+      longTasks: {
+        supported: initialTasks.supported || sessionTasks.supported,
+        count: initialTasks.count + sessionTasks.count,
+        totalDurationMs:
+          initialTasks.totalDurationMs + sessionTasks.totalDurationMs,
+        maxDurationMs: Math.max(
+          initialTasks.maxDurationMs || 0,
+          sessionTasks.maxDurationMs || 0,
+        ),
+      },
+    },
+  };
 
   // Aokigahara standalone page: real image, section navigation and internal links.
   await page.goto(new URL("/projects/aokigahara/", baseUrl).toString(), {
