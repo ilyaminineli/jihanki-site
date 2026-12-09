@@ -2353,14 +2353,17 @@ async function runViewport(browser, spec) {
         ": the two Notebook entries did not retain their canonical sourceRecordIds exactly once.",
     );
   if (
-    !/do not establish the exact order/i.test(documentaryNote?.text || "") ||
+    !/25 July 2026 at 19:41/i.test(documentaryNote?.text || "") ||
+    !/3 August 2026 at 20:15/i.test(documentaryNote?.text || "") ||
+    !/two separate dates/i.test(documentaryNote?.text || "") ||
+    /same 25 July 2026 visit/i.test(documentaryNote?.text || "") ||
     !/does not prove that the bicycle bell is audible in the finished video/i.test(
       interpretiveNote?.text || "",
     )
   )
     fail(
       spec.name +
-        ": Notebook persistence did not retain both documentary and interpretive source caveats.",
+        ": Notebook persistence did not retain the cross-date documentary and audiovisual source caveats.",
     );
   memoryWeaveActionCoverage.push(
     "PERSISTENCE / connection IDs, sourceRecordIds, truth layers and caveats",
@@ -2581,10 +2584,15 @@ async function runViewport(browser, spec) {
         spec.name +
           ": Field Notebook history did not preserve both truth-layer labels.",
       );
-    if (!/do not establish the exact order/i.test(notebookHistory))
+    if (
+      !/25 July 2026 at 19:41/i.test(notebookHistory) ||
+      !/3 August 2026 at 20:15/i.test(notebookHistory) ||
+      !/two separate dates/i.test(notebookHistory) ||
+      /same 25 July 2026 visit/i.test(notebookHistory)
+    )
       fail(
         spec.name +
-          ": documentary Notebook entry lost its source-order caveat.",
+          ": documentary Notebook entry lost its cross-date source caveat.",
       );
     if (
       !/does not prove that the bicycle bell is audible in the finished video/i.test(
