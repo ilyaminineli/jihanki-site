@@ -4195,14 +4195,56 @@ async function runViewport(browser, spec) {
   const sessionResources = sessionPerformanceAudit.sameOriginResources;
   const initialTasks = initialPerformanceAudit.longTasks;
   const sessionTasks = sessionPerformanceAudit.longTasks;
+  const checkpointResourceEntries = performanceCheckpoints.flatMap(
+    (checkpoint) => checkpoint.resourceEntries || [],
+  );
+  const checkpointByInitiatorType = {};
+  for (const entry of checkpointResourceEntries) {
+    const type = String(entry.initiatorType || "other");
+    checkpointByInitiatorType[type] = (checkpointByInitiatorType[type] || 0) + 1;
+  }
+  const checkpointEncodedBytes = checkpointResourceEntries.reduce(
+    (sum, entry) => sum + Number(entry.encodedBytes || 0),
+    0,
+  );
+  const checkpointTransferBytes = checkpointResourceEntries.reduce(
+    (sum, entry) => sum + Number(entry.transferBytes || 0),
+    0,
+  );
+  const checkpointLargest = checkpointResourceEntries
+    .map((entry) => ({
+      path: (() => {
+        try {
+          return new URL(entry.url, baseUrl).pathname;
+        } catch (_) {
+          return entry.url;
+        }
+      })(),
+      decodedBytes: Number(entry.decodedBytes || 0),
+      encodedBytes: Number(entry.encodedBytes || 0),
+      transferBytes: Number(entry.transferBytes || 0),
+      durationMs: Number(entry.durationMs || 0),
+      initiatorType: entry.initiatorType || "other",
+    }))
+    .sort(
+      (a, b) =>
+        Number(b.decodedBytes || b.encodedBytes || 0) -
+        Number(a.decodedBytes || a.encodedBytes || 0),
+    )
+    .slice(0, 10);
   const cumulativeByInitiatorType = { ...initialResources.byInitiatorType };
   for (const [type, count] of Object.entries(sessionResources.byInitiatorType)) {
+    cumulativeByInitiatorType[type] =
+      (cumulativeByInitiatorType[type] || 0) + count;
+  }
+  for (const [type, count] of Object.entries(checkpointByInitiatorType)) {
     cumulativeByInitiatorType[type] =
       (cumulativeByInitiatorType[type] || 0) + count;
   }
   const cumulativeLargest = [
     ...(initialResources.largest || []),
     ...(sessionResources.largest || []),
+    ...checkpointLargest,
   ]
     .sort(
       (a, b) =>
@@ -4255,11 +4297,18 @@ async function runViewport(browser, spec) {
     resourceRequestAnalysis,
     cumulative: {
       sameOriginResources: {
-        count: initialResources.count + sessionResources.count,
+        count:
+          initialResources.count +
+          sessionResources.count +
+          checkpointResourceEntries.length,
         encodedBytes:
-          initialResources.encodedBytes + sessionResources.encodedBytes,
+          initialResources.encodedBytes +
+          sessionResources.encodedBytes +
+          checkpointEncodedBytes,
         transferBytes:
-          initialResources.transferBytes + sessionResources.transferBytes,
+          initialResources.transferBytes +
+          sessionResources.transferBytes +
+          checkpointTransferBytes,
         byInitiatorType: cumulativeByInitiatorType,
         largest: cumulativeLargest,
       },
