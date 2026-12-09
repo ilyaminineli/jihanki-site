@@ -353,7 +353,7 @@
       " year-only / " +
       counts.undated +
       " undated</small></div></div>" +
-      '<p class="temporal-purpose">Dated records are grouped newest to oldest where the recorded precision allows. Year-only records are kept in a separate group because their order within that year is not documented. Records without a usable date remain separate.</p>' +
+      // '<p class="temporal-purpose">Dated records are grouped newest to oldest where the recorded precision allows. Year-only records are kept in a separate group because their order within that year is not documented. Records without a usable date remain separate.</p>' +
       '<div class="temporal-summary"><span>' +
       counts.minute +
       " timestamped</span><span>" +
