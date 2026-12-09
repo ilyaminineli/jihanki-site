@@ -206,6 +206,10 @@
     );
   }
 
+  function countLabel(count, singular, plural) {
+    return String(count) + " " + (count === 1 ? singular : plural);
+  }
+
   function renderYear(year, entries, latestYear) {
     const preciseEntries = entries.filter(
       (entry) => entry.parsed.precision !== "year",
@@ -347,10 +351,10 @@
       '<div class="temporal-locality"><span>CATALOGUE</span><strong>' +
       all.length +
       " records</strong><small>" +
-      counts.year +
-      " year-only records / " +
-      counts.undated +
-      " records without a usable date</small></div></div>" +
+      countLabel(counts.year, "record with year only", "records with year only") +
+      " / " +
+      countLabel(counts.undated, "record without a usable date", "records without a usable date") +
+      "</small></div></div>" +
       // '<p class="temporal-purpose">Dated records are grouped newest to oldest where the recorded precision allows. Year-only records are kept in a separate group because their order within that year is not documented. Records without a usable date remain separate.</p>' +
       '<div class="temporal-summary"><span>' +
       counts.minute +
@@ -359,10 +363,10 @@
       " day-level</span><span>" +
       counts.month +
       " month-level</span><span>" +
-      counts.year +
-      " year-only records</span><span>" +
-      counts.undated +
-      " undated records</span><span>" +
+      countLabel(counts.year, "year-only record", "year-only records") +
+      "</span><span>" +
+      countLabel(counts.undated, "record without a usable date", "records without a usable date") +
+      "</span><span>" +
       imageCount +
       " image sources</span></div>" +
       '<div class="temporal-timeline-heading"><strong>Dated records</strong><small>Newest first where dates allow</small></div>' +
