@@ -223,14 +223,22 @@ export function compareViewportImageRequests(desktop = {}, mobile = {}) {
   const desktopOnlyUrls = sortStrings([...desktopSet].filter((url) => !mobileSet.has(url)));
   const mobileOnlyUrls = sortStrings([...mobileSet].filter((url) => !desktopSet.has(url)));
   const byPath = new Map();
-  for (const item of [...desktopImages, ...mobileImages]) {
+  for (const item of desktopImages) {
     const group = byPath.get(item.pathname) || {
       pathname: item.pathname,
       desktopUrls: new Set(),
       mobileUrls: new Set(),
     };
-    if (desktopSet.has(item.url)) group.desktopUrls.add(item.url);
-    if (mobileSet.has(item.url)) group.mobileUrls.add(item.url);
+    group.desktopUrls.add(item.url);
+    byPath.set(item.pathname, group);
+  }
+  for (const item of mobileImages) {
+    const group = byPath.get(item.pathname) || {
+      pathname: item.pathname,
+      desktopUrls: new Set(),
+      mobileUrls: new Set(),
+    };
+    group.mobileUrls.add(item.url);
     byPath.set(item.pathname, group);
   }
   const samePathDifferences = [...byPath.values()]

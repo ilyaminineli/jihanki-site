@@ -24,7 +24,7 @@ test("groups exact URLs and distinguishes repeated requests within/across docume
       entries: [
         image("https://jihanki.test/media/photo-01.webp"),
         image("https://jihanki.test/media/photo-01.webp", {
-          encodedBytes: 0,
+          encodedBytes: 1200,
           decodedBytes: 2400,
           transferBytes: 0,
         }),
