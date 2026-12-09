@@ -3609,6 +3609,9 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 5000 },
   );
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "sound-lab-after-close-home-boot"),
+  );
   // Keep this baseline HOME transition deterministic without changing the
   // machine's rare authored anomaly behaviour for the rest of the session.
   await page.evaluate(() => {
@@ -3626,6 +3629,9 @@ async function runViewport(browser, spec) {
     () => Boolean(document.querySelector("#screen-content .home-boot")),
     null,
     { timeout: 5000 },
+  );
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "physical-home-reset"),
   );
 
   // Atlas is the single Home archive entry; Chronicle lives inside its WHEN lens.
@@ -3663,6 +3669,9 @@ async function runViewport(browser, spec) {
       state: "visible",
       timeout: 10000,
     });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "atlas-entry-territory-before-screenshot"),
+  );
   await page.locator("#artifact .map-canvas").waitFor({
     state: "visible",
     timeout: 10000,
