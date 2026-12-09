@@ -48,8 +48,8 @@ const world = {
     {
       id: "return-channel-three-marks",
       dimensions: [
-        { id: "relayPowered", flagId: "cooling-relay-on", initialValue: false },
-        { id: "threePulseCycle", flagId: "three-pulse-cycle-selected", initialValue: false },
+        { id: "relayPowered", flagId: "cooling-relay-on", initialValue: false, contextLabel: "STATE", onLabel: "VIBRATING", offLabel: "IDLE" },
+        { id: "threePulseCycle", flagId: "three-pulse-cycle-selected", initialValue: false, contextLabel: "CYCLE", onLabel: "THREE / REST", offLabel: "STEADY" },
       ],
       states: [
         { id: "relay-off-steady", label: "RELAY OFF / STEADY", when: { relayPowered: false, threePulseCycle: false } },

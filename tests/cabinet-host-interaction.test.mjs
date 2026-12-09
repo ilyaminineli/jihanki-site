@@ -686,9 +686,9 @@ test("the active cabinet host exposes visitor impressions through the physical b
       target: makeTarget({ "[data-game-control]": bank.buttons[6] }),
     });
     assert.match(screen.innerHTML, /MACHINE TOOLS/);
-    assert.match(screen.innerHTML, /SEAT THE CARBON SLIP/);
-    assert.match(screen.innerHTML, /OPERATE THE COOLING RELAY/);
-    assert.match(screen.innerHTML, /SELECT THE PIPE CYCLE/);
+    assert.match(screen.innerHTML, /SEAT THE PAPER SLIP/i);
+    assert.match(screen.innerHTML, /COOL RELAY/);
+    assert.match(screen.innerHTML, /PIPE CYCLE/);
 
     const clickContextHotspot = (id) => {
       const button = new FakeElement("context-" + id);

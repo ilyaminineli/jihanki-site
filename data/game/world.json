@@ -69,7 +69,7 @@
           },
           "response": "A paper slip with three shallow cuts is caught behind the pickup shutter. Press MEMORY / PICK UP to retrieve it.",
           "traceOrder": 5,
-          "shortLabel": "CARBON SLIP"
+          "shortLabel": "PICKUP TRAY"
         },
         {
           "id": "forecourt-hum",

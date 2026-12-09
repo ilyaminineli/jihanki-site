@@ -20,8 +20,7 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
             "Source connections are unavailable in the current machine state.",
           persistence: "none",
           returnContext: "source-record"
-        }
-
+        },
         {
           id: "open-place-in-atlas",
           label: "OPEN PLACE IN ATLAS",
@@ -68,8 +67,7 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
             "Source connections are unavailable in the current machine state.",
           persistence: "none",
           returnContext: "source-record"
-        }
-
+        },
         {
           id: "open-place-in-atlas",
           label: "OPEN PLACE IN ATLAS",
