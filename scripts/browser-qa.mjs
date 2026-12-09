@@ -2108,6 +2108,20 @@ async function runViewport(browser, spec) {
   const memoryWeaveIntro = await page.locator("#screen-content").innerText();
   if (!/UNO-MISAKI \/ EVIDENCE TABLE/i.test(memoryWeaveIntro))
     fail(spec.name + ": COMPARE from Forecourt did not open the Memory Weave.");
+  const initialRelationshipRows = await page
+    .locator("#screen-content .crt-game-thread-row")
+    .evaluateAll((rows) => rows.map((row) => row.innerText));
+  if (
+    initialRelationshipRows.length !== 2 ||
+    initialRelationshipRows.some((row) => !/AVAILABLE TO EXPLORE/.test(row)) ||
+    !memoryWeaveIntro.includes("The same named tunnel was photographed on two dates.") ||
+    !memoryWeaveIntro.includes("A dated visit, its bicycle-bell recording, and the audiovisual work form one field-memory thread.") ||
+    !memoryWeaveIntro.includes("This does not establish a continuous passage, capture order, or a route through the tunnel.") ||
+    !memoryWeaveIntro.includes("The finished work is not proven to contain an audible bicycle-bell passage.")
+  )
+    fail(spec.name + ": Memory Weave must present both independent relationships, their claims, source evidence and limitations.");
+  if (/Open each of the five archive records|READ\\s*5\\s*\\/\\s*5|SOURCES READ/i.test(memoryWeaveIntro))
+    fail(spec.name + ": Memory Weave must not present the five sources as a required checklist.");
 
   const memoryWeaveActionNames = await page
     .locator("#game-action-buttons button[data-game-control]")
@@ -2321,6 +2335,14 @@ async function runViewport(browser, spec) {
 
   // Documentary relationship: INSPECT then FOLLOW opens both photographic endpoints.
   await openMemoryWeaveSource(1, "photo-251");
+  const onePhotoEndpointRows = await page
+    .locator("#screen-content .crt-game-thread-row")
+    .evaluateAll((rows) => rows.map((row) => row.innerText));
+  if (
+    onePhotoEndpointRows.length !== 2 ||
+    onePhotoEndpointRows.some((row) => !/AVAILABLE TO EXPLORE/.test(row))
+  )
+    fail(spec.name + ": a partial source encounter must not ready either unrelated relationship.");
   if (await page.locator("#game-action-4").isEnabled())
     fail(
       spec.name +
@@ -2331,6 +2353,15 @@ async function runViewport(browser, spec) {
       spec.name + ": FOLLOW did not unlock the next endpoint after INSPECT.",
     );
   await openMemoryWeaveSource(2, "photo-206");
+  const documentaryReadyRows = await page
+    .locator("#screen-content .crt-game-thread-row")
+    .evaluateAll((rows) => rows.map((row) => row.innerText));
+  if (
+    documentaryReadyRows.length !== 2 ||
+    !/READY TO PRESERVE/.test(documentaryReadyRows[0]) ||
+    !/AVAILABLE TO EXPLORE/.test(documentaryReadyRows[1])
+  )
+    fail(spec.name + ": only the documentary relationship should become ready after its own two sources.");
   if (!(await page.locator("#game-action-4").isEnabled()))
     fail(
       spec.name +
@@ -2366,7 +2397,8 @@ async function runViewport(browser, spec) {
   if (
     documentaryConnectionRows.length !== 2 ||
     !documentaryConnectionRows[0].connected ||
-    documentaryConnectionRows[1].connected
+    documentaryConnectionRows[1].connected ||
+    !/PRESERVED IN NOTEBOOK/.test(documentaryConnectionRows[0].text)
   )
     fail(
       spec.name +
