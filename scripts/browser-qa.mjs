@@ -2110,10 +2110,36 @@ async function runViewport(browser, spec) {
     fail(spec.name + ": COMPARE from Forecourt did not open the Memory Weave.");
   const initialRelationshipRows = await page
     .locator("#screen-content .crt-game-thread-row")
-    .evaluateAll((rows) => rows.map((row) => row.innerText));
+    .evaluateAll((rows) =>
+      rows.map((row) => ({
+        id: row.getAttribute("data-connection-id"),
+        text: row.innerText,
+        sources: [
+          ...row.querySelectorAll("[data-archive-source-id]"),
+        ].map((source) => {
+          const id = source.getAttribute("data-archive-source-id");
+          return {
+            id,
+            title: source.textContent.trim(),
+            canonicalTitle:
+              window.JIHANKI_ARCHIVE?.find((record) => record.id === id)?.title || "",
+          };
+        }),
+      })),
+    );
   if (
     initialRelationshipRows.length !== 2 ||
-    initialRelationshipRows.some((row) => !/AVAILABLE TO EXPLORE/.test(row)) ||
+    initialRelationshipRows.some((row) => !/AVAILABLE TO EXPLORE/.test(row.text)) ||
+    JSON.stringify(initialRelationshipRows.map((row) => row.id)) !==
+      JSON.stringify(["uno-misaki-two-views", "uno-misaki-field-to-work"]) ||
+    JSON.stringify(initialRelationshipRows.map((row) => row.sources.map((source) => source.id))) !==
+      JSON.stringify([
+        ["photo-251", "photo-206"],
+        ["daily-2026-07-25", "sound-12", "tunnel"],
+      ]) ||
+    initialRelationshipRows.some((row) =>
+      row.sources.some((source) => !source.title || source.title !== source.canonicalTitle),
+    ) ||
     !memoryWeaveIntro.includes("The same named tunnel was photographed on two dates.") ||
     !memoryWeaveIntro.includes("A dated visit, its bicycle-bell recording, and the audiovisual work form one field-memory thread.") ||
     !memoryWeaveIntro.includes("This does not establish a continuous passage, capture order, or a route through the tunnel.") ||
@@ -2412,6 +2438,15 @@ async function runViewport(browser, spec) {
   await openMemoryWeaveSource(1, "daily-2026-07-25");
   await openMemoryWeaveSource(2, "sound-12");
   await openMemoryWeaveSource(2, "tunnel");
+  const fieldWorkReadyRows = await page
+    .locator("#screen-content .crt-game-thread-row")
+    .evaluateAll((rows) => rows.map((row) => row.innerText));
+  if (
+    fieldWorkReadyRows.length !== 2 ||
+    !/PRESERVED IN NOTEBOOK/.test(fieldWorkReadyRows[0]) ||
+    !/READY TO PRESERVE/.test(fieldWorkReadyRows[1])
+  )
+    fail(spec.name + ": the field-to-work relationship should become ready independently after its own three sources.");
   if (!(await page.locator("#game-action-4").isEnabled()))
     fail(
       spec.name +
@@ -2463,7 +2498,9 @@ async function runViewport(browser, spec) {
     );
   if (
     memoryWeaveState.rows.length !== 2 ||
-    memoryWeaveState.rows.some((row) => !row.connected)
+    memoryWeaveState.rows.some(
+      (row) => !row.connected || !/PRESERVED IN NOTEBOOK/.test(row.text),
+    )
   )
     fail(
       spec.name +
