@@ -3014,6 +3014,10 @@ async function runViewport(browser, spec) {
           threeMarksRubbingGranted: memoryWeaveReentry.threeMarksRubbingGranted,
           savedFlags: memoryWeaveReentry.savedFlags,
           savedInventoryObjectIds: memoryWeaveReentry.savedInventoryObjectIds,
+          threeMarksBeforeHome,
+          threeMarksAfterHome,
+          threeMarksAfterReload,
+          threeMarksAfterGameReentry,
           viewedArchiveRecordIds: memoryWeaveReentry.viewedArchiveRecordIds,
           confirmedArchiveConnectionIds: memoryWeaveReentry.confirmedArchiveConnectionIds,
         }),
@@ -3537,7 +3541,49 @@ async function runViewport(browser, spec) {
     "NOTEBOOK / open and return through Context",
   );
 
-  // HOME must preserve the game save. Reload and re-enter through the same PHOTO record.
+  // HOME must preserve the game save. Capture each boundary so a reload regression
+  // can be attributed to the machine exit, browser startup, or game re-entry.
+  const readThreeMarksEnvelope = () => page.evaluate(() => {
+    let envelope = null;
+    let raw = null;
+    try {
+      raw = localStorage.getItem("jihanki.game-engine.save.v1");
+      envelope = raw ? JSON.parse(raw) : null;
+    } catch (error) {
+      return { rawPresent: Boolean(raw), parseError: String(error) };
+    }
+    const savedState = envelope?.state || {};
+    return {
+      rawPresent: Boolean(raw),
+      envelopeFormat: envelope?.format || null,
+      envelopeSchemaVersion: envelope?.schemaVersion ?? null,
+      worldId: envelope?.worldId || savedState.worldId || null,
+      exportedAt: envelope?.exportedAt || null,
+      savedAt: savedState.savedAt || null,
+      questStatus: savedState.questProgress?.["quest-three-marks"]?.status || null,
+      coolingRelayOn: savedState.flags?.["cooling-relay-on"] === true,
+      threePulseCycleSelected:
+        savedState.flags?.["three-pulse-cycle-selected"] === true,
+      inventoryObjectIds: savedState.inventoryObjectIds || [],
+      viewedArchiveRecordIds: savedState.viewedArchiveRecordIds || [],
+      confirmedArchiveConnectionIds:
+        savedState.confirmedArchiveConnectionIds || [],
+    };
+  });
+  const threeMarksBeforeHome = await readThreeMarksEnvelope();
+  if (
+    threeMarksBeforeHome.questStatus !== "complete" ||
+    !threeMarksBeforeHome.coolingRelayOn ||
+    !threeMarksBeforeHome.threePulseCycleSelected ||
+    !threeMarksBeforeHome.inventoryObjectIds.includes("obj-carbon-slip") ||
+    !threeMarksBeforeHome.inventoryObjectIds.includes("obj-return-rubbing")
+  ) {
+    fail(
+      spec.name +
+        ": Three Marks was already absent before HOME; cannot attribute the loss to reload. " +
+        JSON.stringify(threeMarksBeforeHome),
+    );
+  }
   await activate(page.locator("#home-button"));
   await page.waitForFunction(
     () =>
@@ -3564,6 +3610,7 @@ async function runViewport(browser, spec) {
       spec.name +
         ": the game-action bank was not fully hidden, aria-hidden and disabled after physical HOME.",
     );
+  const threeMarksAfterHome = await readThreeMarksEnvelope();
   await page.reload({ waitUntil: "domcontentloaded" });
   await page
     .locator("#machine-image")
@@ -3573,6 +3620,7 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 15000 },
   );
+  const threeMarksAfterReload = await readThreeMarksEnvelope();
   await installButtonCueAudit(page);
   await activate(page.locator("#photo"));
   const reentryRecord = page.locator('[data-archive-id="photo-02"]');
@@ -3592,6 +3640,7 @@ async function runViewport(browser, spec) {
     null,
     { timeout: 10000 },
   );
+  const threeMarksAfterGameReentry = await readThreeMarksEnvelope();
   const restoredSceneText = await page.locator("#screen-content").innerText();
   if (!/RETURN CHANNEL/i.test(restoredSceneText)) {
     // A new save starts in the Forecourt; an existing save may restore Return Channel.
