@@ -5,7 +5,6 @@
   const artifact = document.getElementById("artifact");
   const artifactContent = document.getElementById("artifact-content");
   const artifactClose = document.getElementById("artifact-close");
-  const artifactWidthToggle = document.getElementById("artifact-width-toggle");
   const artifactWindow = artifact?.querySelector(".artifact-window");
   const creditDisplay = document.getElementById("credit-display");
   const announcer = document.getElementById("machine-announcer");
@@ -66,76 +65,6 @@
     if (announcer) announcer.textContent = String(message || "");
   }
 
-  const ARTIFACT_WIDTH_MODE_KEY = "jihanki.artifact-width-mode.v1";
-  const desktopArtifactMedia = window.matchMedia("(min-width: 761px)");
-
-  function readArtifactWidePreference() {
-    try {
-      return window.sessionStorage?.getItem(ARTIFACT_WIDTH_MODE_KEY) === "wide";
-    } catch (_) {
-      return false;
-    }
-  }
-
-  // Keep this preference for the current tab session, including between records.
-  let artifactWidePreference = readArtifactWidePreference();
-
-  function applyArtifactWideMode(announceChange = false) {
-    const wide = artifactWidePreference && desktopArtifactMedia.matches;
-    artifactWindow?.classList.toggle("artifact-window--wide", wide);
-    // Refit an open memory map after the window changes width so its content
-    // remains centred and uses the available reading surface.
-    artifactContent
-      .querySelector(".map-canvas")
-      ?.__jihankiMapController?.fit?.();
-    if (artifactWidthToggle) {
-      artifactWidthToggle.setAttribute("aria-pressed", String(wide));
-      artifactWidthToggle.textContent = wide ? "STANDARD WIDTH" : "WIDE VIEW";
-      artifactWidthToggle.setAttribute(
-        "aria-label",
-        wide
-          ? "STANDARD WIDTH — switch to standard view"
-          : "WIDE VIEW — switch to wide layout",
-      );
-      artifactWidthToggle.title = wide
-        ? "Switch this record window to standard width"
-        : "Use wide reading layout for this tab session";
-    }
-    if (announceChange) {
-      announce(
-        wide
-          ? "Wide machine window enabled for this tab session."
-          : "Machine window returned to standard width for this tab session.",
-      );
-    }
-  }
-
-  function setArtifactWideMode(enabled, announceChange = false) {
-    artifactWidePreference = Boolean(enabled);
-    try {
-      window.sessionStorage?.setItem(
-        ARTIFACT_WIDTH_MODE_KEY,
-        artifactWidePreference ? "wide" : "standard",
-      );
-    } catch (_) {
-      // The in-memory preference still works if browser storage is unavailable.
-    }
-    applyArtifactWideMode(announceChange);
-  }
-
-  function syncArtifactWidthToggle() {
-    if (!artifactWidthToggle) return;
-    artifactWidthToggle.hidden = !desktopArtifactMedia.matches;
-    // Temporarily hiding the control on a narrow screen must not erase the preference.
-    applyArtifactWideMode();
-  }
-
-  syncArtifactWidthToggle();
-  if (typeof desktopArtifactMedia.addEventListener === "function") {
-    desktopArtifactMedia.addEventListener("change", syncArtifactWidthToggle);
-  } else {
-    desktopArtifactMedia.addListener(syncArtifactWidthToggle);
-  }
   function applyTransition(eventName, payload = {}) {
     const outcome = interactionModel.transition(
       interactionState,
@@ -485,9 +414,11 @@
       (soundMuted
         ? "Sound off. Activate to enable."
         : "Sound on. Activate to mute.") +
-      '">' +
-      soundLabel +
-      "</button></div>" +
+      '"><svg class="home-audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path class="home-audio-speaker" d="M4 9h3l5-4v14l-5-4H4z"></path>' +
+      '<path class="home-audio-wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"></path>' +
+      '<path class="home-audio-muted-mark" d="m16 9 5 6m0-6-5 6"></path>' +
+      "</svg><span class=\"sr-only\">" + soundLabel + "</span></button></div>" +
       "</div>";
     announce(
       "JIHANKI home. Atlas of Traces, collection, search and archive sound through the SOUND slot. " +
@@ -866,7 +797,7 @@
       .forEach(bindImageFallback);
   }
   function openSoundscape() {
-    openSystemPanel("SOUND LAB", window.JIHANKI_SOUNDSCAPE.render(), "reading");
+    openSystemPanel("ACOUSTIC FIELD", window.JIHANKI_SOUNDSCAPE.render(), "reading");
     // The Sound Lab is silent until a source is played; playback sessions,
     // not the panel shell, decide when the machine BGM should duck.
     window.JIHANKI_AUDIO.suppressForPanel("artifact-panel", false);
@@ -2238,11 +2169,6 @@
   document
     .getElementById("artifact-close")
     .addEventListener("click", closeArtifact);
-  artifactWidthToggle?.addEventListener("click", () => {
-    if (!desktopArtifactMedia.matches) return;
-    const isWide = artifactWindow?.classList.contains("artifact-window--wide");
-    setArtifactWideMode(!isWide, true);
-  });
   artifact.addEventListener("click", (event) => {
     if (event.target === artifact) playCabinetPressCue();
   });

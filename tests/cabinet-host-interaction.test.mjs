@@ -1148,3 +1148,32 @@ test("physical bays show scene actions only during gameplay and restore archive 
   assert.match(css, /#products\[data-game-mode="true"\]/);
   assert.match(css, /\.product-label/);
 });
+
+
+test("artifact windows use the responsive desktop surface without a width-mode toggle", async () => {
+  const [html, machine, artifactCss, wideCss, soundCss] = await Promise.all([
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+    readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
+    readFile(new URL("../css/artifact.css", import.meta.url), "utf8"),
+    readFile(new URL("../css/artifact-wide.css", import.meta.url), "utf8"),
+    readFile(new URL("../css/sound-lab.css", import.meta.url), "utf8"),
+  ]);
+  assert.doesNotMatch(html, /artifact-width-toggle/);
+  assert.doesNotMatch(machine, /artifactWidthToggle|ARTIFACT_WIDTH_MODE_KEY|setArtifactWideMode/);
+  assert.match(artifactCss, /width:\\s*min\\(1240px, calc\\(100vw - 48px\\)\\)/);
+  assert.doesNotMatch(wideCss, /artifact-window--wide|artifact-width-toggle/);
+  assert.match(soundCss, /max-height:\\s*calc\\(100dvh - 24px\\)/);
+  assert.doesNotMatch(soundCss, /69dvh|pointer-events:\\s*none !important/);
+});
+
+test("Sound Lab remains behind the physical SOUND slot and uses a distinct workspace heading", async () => {
+  const [machine, soundscape] = await Promise.all([
+    readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
+    readFile(new URL("../js/soundscape.js", import.meta.url), "utf8"),
+  ]);
+  assert.match(machine, /if \\(category === "sound"\\) openSoundscape\\(\\)/);
+  assert.match(machine, /openSystemPanel\\("ACOUSTIC FIELD", window\\.JIHANKI_SOUNDSCAPE\\.render\\(\\)/);
+  assert.match(soundscape, /SOUND LAB/);
+  assert.match(machine, /class="home-audio-icon"/);
+  assert.match(machine, /home-audio-muted-mark/);
+});

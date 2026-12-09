@@ -382,3 +382,63 @@
   font-size: 8.5px;
   line-height: 1.5;
 }
+
+
+/* HOME action row: balanced archive actions and a compact sound-source pictogram. */
+#screen-content .home-boot .home-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 52px;
+  align-items: stretch;
+  justify-content: stretch;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+#screen-content .home-boot .home-actions > button:not(.home-audio) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  height: 52px;
+  margin: 0;
+  padding: 6px 8px;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#screen-content .home-boot .home-actions > .home-audio {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  min-width: 52px;
+  max-width: 52px;
+  min-height: 52px;
+  height: 52px;
+  aspect-ratio: 1;
+  justify-self: end;
+  margin: 0;
+  padding: 0;
+}
+#screen-content .home-audio-icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#screen-content .home-audio-wave,
+#screen-content .home-audio-muted-mark {
+  display: none;
+}
+#screen-content .home-audio[data-muted="false"] .home-audio-wave {
+  display: block;
+}
+#screen-content .home-audio[data-muted="true"] .home-audio-muted-mark {
+  display: block;
+}

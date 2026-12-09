@@ -1035,6 +1035,9 @@
   }
 }
 @container sound-lab (max-width: 420px) {
+  .sound-place-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .sound-lab-nav button {
     gap: 5px;
     padding: 7px 5px;
@@ -1099,20 +1102,28 @@
 }
 
 
-/* Keep the cabinet's physical HOME control reachable while Sound Lab is open. */
+/* Acoustic Field is a full artifact workspace, not a floating sub-window. */
 #artifact:has(.sound-installation) {
-  align-items: flex-start;
-  background: transparent;
-  pointer-events: none;
-}
-#artifact:has(.sound-installation) .artifact-window {
-  max-height: calc(69dvh - 20px);
+  align-items: center;
+  background: var(--jhk-color-gray-0-a-9700);
   pointer-events: auto;
 }
-body:has(#artifact.open .sound-installation) #viewport,
-body:has(#artifact.open .sound-installation) #viewport * {
-  pointer-events: none !important;
+#artifact:has(.sound-installation) .artifact-window {
+  width: min(1240px, calc(100vw - 48px));
+  max-width: 100%;
+  max-height: calc(100dvh - 24px);
+  pointer-events: auto;
 }
-body:has(#artifact.open .sound-installation) #home-button {
-  pointer-events: auto !important;
+@media (max-width: 760px) {
+  #artifact:has(.sound-installation) {
+    padding: max(8px, env(safe-area-inset-top))
+      max(8px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left));
+  }
+  #artifact:has(.sound-installation) .artifact-window {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+    padding: 14px;
+  }
 }

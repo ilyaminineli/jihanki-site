@@ -1,7 +1,7 @@
 /* Artifact-window refinements and shared archive reading typography.
    Component styles stay modular; this final layer aligns their readable scale. */
 #artifact
-  .artifact-window.artifact-window--wide
+   .artifact-window
   #artifact-content
   .artifact-relations
   .relation-card:not(.relation-card--text-only) {
@@ -9,7 +9,7 @@
 }
 
 #artifact
-  .artifact-window.artifact-window--wide
+   .artifact-window
   #artifact-content
   .artifact-relations
   .relation-card:not(.relation-card--text-only)
@@ -20,7 +20,7 @@
 }
 
 #artifact
-  .artifact-window.artifact-window--wide
+   .artifact-window
   #artifact-content
   .artifact-locations
   .location-link {
@@ -38,7 +38,7 @@
 }
 
 #artifact
-  .artifact-window.artifact-window--wide
+   .artifact-window
   #artifact-content
   .memory-map-panel
   .map-legend {
@@ -49,7 +49,7 @@
 }
 
 #artifact
-  .artifact-window.artifact-window--wide
+   .artifact-window
   #artifact-content
   .map-place-index
   > summary {
@@ -60,7 +60,7 @@
 }
 
 #artifact
-  .artifact-window.artifact-window--wide
+   .artifact-window
   #artifact-content
   .map-place-index
   .map-place-list {
@@ -69,7 +69,7 @@
 }
 
 #artifact
-  .artifact-window.artifact-window--wide
+   .artifact-window
   #artifact-content
   .map-place-index
   .map-place-list
@@ -81,7 +81,7 @@
 }
 
 #artifact
-  .artifact-window.artifact-window--wide
+   .artifact-window
   #artifact-content
   .artifact-locations
   .artifact-section-label {
@@ -89,7 +89,7 @@
 }
 
 #artifact
-  .artifact-window.artifact-window--wide
+   .artifact-window
   #artifact-content
   .map-legend
   > span {
@@ -274,7 +274,7 @@
   height: 44px;
 }
 #artifact
-  .artifact-window.artifact-window--wide
+   .artifact-window
   #artifact-content
   .media-record-control {
   width: 44px;
@@ -282,7 +282,7 @@
   height: 44px;
 }
 #artifact
-  .artifact-window.artifact-window--wide
+   .artifact-window
   #artifact-content
   .media-record-control
   svg {
@@ -290,14 +290,14 @@
   height: 18px;
 }
 #artifact
-  .artifact-window.artifact-window--wide
+   .artifact-window
   #artifact-content
   .media-record-meta
   small {
   font-size: var(--jhk-type-meta);
 }
 #artifact
-  .artifact-window.artifact-window--wide
+   .artifact-window
   #artifact-content
   .media-record-description
   p {
