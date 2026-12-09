@@ -105,8 +105,9 @@ Do not use one of these labels to mean another. The host, machine controller and
 | Local machine event journal                            | `jihanki.events.v1` via `js/events.js`                                                                                  | Anonymous, bounded browser-local history; no remote visitor-presence claim                       |
 | Active classic game save                               | `jihanki.game-engine.save.v1`, `jihanki.game-engine.backup.v1`, `jihanki.game-engine.recovery.v1` via `js/game-save.js` | Current production game namespace; must not overwrite archive keys                               |
 | Legacy ESM game save                                   | `jihanki.game.save.v1`, `jihanki.game.save.backup.v1`, `jihanki.game.save.recovery.v1` in `js/game/save.mjs`            | Separate old namespace; do not delete, reset or silently overwrite while migration is unresolved |
+| Legacy ESM import receipt                              | `jihanki.game-engine.legacy-esm-import.v1` via `js/game-save.js`                                                        | One-time migration/skip/preserve outcome marker; not game progression state                      |
 
-Credit/transaction state, machine view state and game-local save state are not substitutes for one another. Any future migration must be explicit, versioned, reversible where practical and covered by import/recovery tests before old data is retired.
+Credit/transaction state, machine view state and game-local save state are not substitutes for one another. The legacy import receipt is a separate, bounded compatibility marker: it records whether the old ESM save was migrated, deliberately skipped, or preserved without changing archive, receipt, collection or cabinet state.
 
 ## 6. Runtime truth and M11 decision
 
@@ -114,25 +115,36 @@ Credit/transaction state, machine view state and game-local save state are not s
 
 The actual `index.html` script chain loads `js/game-conditions.js`, `js/game-state.js`, `js/game-save.js` and `js/game-engine.js`, then loads `js/game/cabinet-host.mjs`. The host calls `window.JIHANKI_GAME_ENGINE.create(...)`. The classic global engine therefore owns production game state, action evaluation, persistence and the public API used by the cabinet.
 
-The classic runtime has direct test coverage in:
+The production runtime has direct test coverage in:
 
 - `tests/game-engine-core.test.mjs`
 - `tests/game-engine-save.test.mjs`
 - `tests/cabinet-host-interaction.test.mjs`
 - `tests/game-archive-connections.test.mjs`
-- relevant production-host assertions in `tests/game-integration.test.mjs`
+- production-host assertions in `tests/game-integration.test.mjs`
 
-### Unmounted ESM implementation
+### Unmounted ESM implementation and compatibility boundary
 
-A second implementation remains in `js/game/core.mjs`, `js/game/save.mjs`, `js/game/app.mjs` and `js/game/entry.mjs`. The current `index.html` does not load its app; `game.html` redirects to the cabinet. `scripts/validate-game.mjs` has now been reconciled: it loads the four classic runtime scripts in the same order as `index.html` and calls `JIHANKI_GAME_ENGINE.validateDefinition()` against the real world definition. The legacy `tests/game-core.test.mjs` still exercises the ESM state/action/save contract, and `tests/helpers/fake-game-browser.mjs` remains tied to that unmounted app.
+A second implementation remains in `js/game/core.mjs`, `js/game/save.mjs`, `js/game/app.mjs` and `js/game/entry.mjs`. The current `index.html` does not load its app; `game.html` redirects to the cabinet. `scripts/validate-game.mjs` loads the four classic runtime scripts in the same order as `index.html` and validates the real world through `JIHANKI_GAME_ENGINE.validateDefinition()`. The retained `tests/game-core.test.mjs` exercises the old ESM core contract; it is a compatibility/regression suite, not a production-runtime test. `tests/helpers/fake-game-browser.mjs` remains tied to that unmounted app.
 
-The two paths have different state models and save namespaces. Treat the ESM path as legacy/unmounted, not as a second production game. It is no longer the repository's production data validator, but its regression tests and old save keys are deliberately retained. Do not delete, reset or overwrite those keys until the previous visitor-save format has an explicit, tested preservation/import disposition.
+The two engines have different state models and save namespaces. The ESM app is not a second production game. Its old save keys remain available for the compatibility importer and are never reset or deleted by the current engine.
 
-### M11 runtime resolution
+### M11 runtime/save resolution — 10 December 2026
 
-**Production authority selected: the classic engine currently mounted by the cabinet.** This choice follows the actual production entry point and host contract, not source file age or syntax preference.
+**Production authority:** the classic engine mounted by the existing JIHANKI cabinet. This is determined by the actual `index.html` boot chain and the machine-host contract.
 
-Repository validation now exercises the production classic engine. The remaining M11 work is to distinguish production-runtime tests from retained ESM legacy/save-format tests, decide whether old ESM-format saves need an explicit import path, and only then retire unmounted ESM code. Do not remove the old save namespace until the preservation decision and tests are recorded. Cabinet host, archive connections, save recovery, import/export, HOME/BACK TO TRACE, Notebook returns and archive isolation remain regression gates. No player save migration or ESM deletion is claimed.
+The classic `js/game-save.js` already implements a one-time, non-destructive ESM-save import when—and only when—there is no production primary save, backup or recovery state:
+
+1. It checks the old ESM primary save first, then its backup. It validates the envelope, supported schema version, world identity and state against the current production definition before writing anything.
+2. It maps compatible legacy progress into the classic state model. A legacy used-hotspot is reconstructed as an object/target pair only when the current authored definition makes the pair unambiguous. Quest completion is re-evaluated from current conditions rather than blindly trusting an old completion flag.
+3. It writes the production save and a receipt at `jihanki.game-engine.legacy-esm-import.v1`. The receipt records the source and any explicitly dropped legacy fields.
+4. The original `jihanki.game.save.v1`, `jihanki.game.save.backup.v1` and `jihanki.game.save.recovery.v1` values are retained unchanged. Reset clears only the production save/backup/recovery keys; the terminal receipt prevents a reset from importing the old progress again.
+
+If a production save, backup or recovery already exists, it takes precedence and the old ESM keys are marked skipped. An unsupported, malformed or unresolvable legacy save is preserved as `preserved-unmigrated`; a recovery-only legacy namespace is not treated as playable state. None of these paths silently deletes the original keys. The ESM code and its regression tests are deliberately retained; this reconciliation does not authorise their deletion.
+
+The production save tests cover the successful primary import, quest-state downgrade when a newer solution condition is unproven, backup recovery when the legacy primary is corrupt, preservation of unsupported legacy data, no repeat import after reset, and precedence of an existing production save. The repository's exact-head QA and Archive/Browser workflows both passed at `62db720466067b476d78eff1c21024191b0c0529` on 10 December 2026: [QA baseline #48405687828](https://github.com/ilyaminineli/jihanki-site/actions/runs/48405687828) and [Archive/Browser #48405687553](https://github.com/ilyaminineli/jihanki-site/actions/runs/48405687553).
+
+**Disposition:** M11-SAVE-001's technical reconciliation is resolved through the existing tested importer and preservation boundary. No ESM runtime/file deletion is planned. Human, owner, physical-device, assistive-technology and audible-output acceptance remain separate M11 gates.
 
 ## 7. Verification evidence and limits
 
