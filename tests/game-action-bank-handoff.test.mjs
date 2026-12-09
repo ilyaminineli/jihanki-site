@@ -1029,10 +1029,8 @@ test("machine-owned game dialog opens in game mode and restores the exact connec
   assert.equal(harness.context.activeGameDialogId, "field-notebook-history");
   assert.equal(harness.artifact.classList.contains("open"), true);
   assert.equal(harness.calls.artifactAttributes["aria-hidden"], "false");
-  assert.match(
-    harness.artifactContent.innerHTML,
-    /FIELD NOTEBOOK \/ FULL HISTORY/,
-  );
+  assert.equal(harness.calls.artifactAttributes["aria-label"], "FIELD NOTEBOOK / FULL HISTORY");
+  assert.doesNotMatch(harness.artifactContent.innerHTML, /FIELD NOTEBOOK \/ FULL HISTORY|artifact-dialog-title/);
   assert.match(harness.artifactContent.innerHTML, /Game-local history/);
   assert.equal(harness.context.lastFocusedElement, opener);
   assert.equal(harness.document.activeElement, harness.artifactClose);
@@ -1064,6 +1062,7 @@ test("machine-owned game dialog opens in game mode and restores the exact connec
   assert.equal(harness.context.activeGameDialogId, null);
   assert.equal(harness.artifact.classList.contains("open"), false);
   assert.equal(harness.calls.artifactAttributes["aria-hidden"], "true");
+  assert.equal(harness.calls.artifactAttributes["aria-label"], "JIHANKI machine window");
   assert.equal(opener.focusCalls, 1);
   assert.equal(harness.document.activeElement, opener);
   assert.equal(harness.calls.clearMedia, 1);

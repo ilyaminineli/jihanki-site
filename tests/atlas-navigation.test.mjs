@@ -414,16 +414,11 @@ test("Atlas controls use the cabinet press cue and closing a trace restarts ambi
     new URL("../js/machine.js", import.meta.url),
     "utf8",
   );
-  assert.match(machine, /function playCabinetPressCue\(\)[\s\S]*?sfx\?\.\(["']button["']\)/);
-  const clickStart = machine.indexOf('artifactContent.addEventListener(\n    "click",');
-  const clickEnd = machine.indexOf('artifactContent.addEventListener("click"', clickStart);
-  assert.ok(clickStart >= 0 && clickEnd > clickStart);
-  const pressCueCapture = machine.slice(clickStart, clickEnd);
-  assert.match(
-    pressCueCapture,
-    /\.atlas-shell button, \.atlas-record-return button[\s\S]*?playCabinetPressCue\(\)/,
-  );
-  assert.match(pressCueCapture, /\},\s*true,\s*\);/);
+  assert.match(machine, /function playCabinetPressCue\(sourceControl\)[\s\S]*?sfx\?\.\("button", sourceControl\)/);
+  const atlasViewStart = machine.indexOf('const atlasView = event.target.closest("[data-atlas-view]")');
+  const atlasViewEnd = machine.indexOf('const atlasRecord = event.target.closest("[data-atlas-record]")', atlasViewStart);
+  assert.ok(atlasViewStart >= 0 && atlasViewEnd > atlasViewStart);
+  assert.match(machine.slice(atlasViewStart, atlasViewEnd), /playCabinetPressCue\(atlasView\)/);
 
   const closeStart = machine.indexOf("function closeArtifact(");
   const closeEnd = machine.indexOf("function bindImageFallback", closeStart);
