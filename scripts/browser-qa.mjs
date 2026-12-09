@@ -2994,6 +2994,11 @@ async function runViewport(browser, spec) {
     state: "visible",
     timeout: 10000,
   });
+  const atlasDialogName = await page.locator("#artifact").getAttribute("aria-label");
+  const atlasShellHeadingCount = await page.locator("#artifact .atlas-shell h1").count();
+  const duplicateDialogHeadingCount = await page.locator("#artifact #artifact-dialog-title").count();
+  if (atlasDialogName !== "ATLAS OF TRACES" || duplicateDialogHeadingCount !== 0 || atlasShellHeadingCount < 1)
+    fail(spec.name + ": Atlas dialog naming or single-heading contract failed: " + JSON.stringify({ atlasDialogName, atlasShellHeadingCount, duplicateDialogHeadingCount }));
   await page
     .locator('#artifact [data-atlas-current-view="territory"]')
     .waitFor({

@@ -220,8 +220,8 @@
     );
   }
 
-  function playCabinetPressCue() {
-    window.JIHANKI_AUDIO?.sfx?.("button");
+  function playCabinetPressCue(sourceControl) {
+    window.JIHANKI_AUDIO?.sfx?.("button", sourceControl);
   }
   function updateArtifactActions() {
     const actions = artifactContent.querySelector(".artifact-actions");
@@ -489,18 +489,15 @@
     activeArtifact = null;
     lastFocusedElement = document.activeElement;
     artifactContent.innerHTML =
-      '<div class="exploration-panel"><div class="exploration-heading"><span></span><h1 id="artifact-dialog-title">' +
-      esc(title) +
-      "</h1></div>" +
-      content +
-      "</div>";
+      '<div class="exploration-panel">' + content + "</div>";
     if (typeof artifactWindow !== "undefined" && artifactWindow)
       artifactWindow.scrollTop = 0;
     if (artifactContent) artifactContent.scrollTop = 0;
     artifactContent.querySelectorAll("img").forEach(bindImageFallback);
     artifact.classList.add("open");
     artifact.setAttribute("aria-hidden", "false");
-    artifact.setAttribute("aria-labelledby", "artifact-dialog-title");
+    artifact.removeAttribute("aria-labelledby");
+    artifact.setAttribute("aria-label", String(title || "JIHANKI machine window"));
     try {
       artifactClose?.focus({ preventScroll: true });
     } catch (_) {
@@ -902,6 +899,7 @@
     window.JIHANKI_BOOT_STATUS?.flush?.();
     artifact.setAttribute("aria-hidden", "true");
     artifact.removeAttribute("aria-labelledby");
+    artifact.setAttribute("aria-label", "JIHANKI machine window");
     if (artifactContent.querySelector(".sound-installation")) {
       window.JIHANKI_SOUNDSCAPE.dispose(artifactContent);
     }
@@ -2214,6 +2212,7 @@
     }
     const atlasView = event.target.closest("[data-atlas-view]");
     if (atlasView) {
+      playCabinetPressCue(atlasView);
       const nextState = { ...atlasState };
       if (atlasView.hasAttribute("data-atlas-clear-record")) {
         nextState.recordId = null;

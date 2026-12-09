@@ -21,18 +21,17 @@ test("Pocket inspection is selected per game object", async () => {
   assert.match(host, /item\.useTargets/);
   assert.match(host, /item\.inspectText/);
 });
-test("the shared machine window receives an accessible name from its visible heading", async () => {
+test("system panels name the shared dialog without injecting a duplicate visible heading", async () => {
   const machine = await read("js/machine.js"),
     html = await read("index.html");
   assert.match(
     html,
     /id="artifact"[\s\S]*?role="dialog"[\s\S]*?aria-modal="true"/,
   );
-  assert.match(machine, /id="artifact-dialog-title"/);
-  assert.match(
-    machine,
-    /setAttribute\("aria-labelledby", "artifact-dialog-title"\)/,
-  );
+  assert.match(machine, /artifactContent\.innerHTML =\s*'<div class="exploration-panel">' \+ content/);
+  assert.doesNotMatch(machine, /artifact-dialog-title|exploration-heading/);
+  assert.match(machine, /setAttribute\("aria-label", String\(title \|\| "JIHANKI machine window"\)\)/);
+  assert.match(machine, /setAttribute\("aria-label", "JIHANKI machine window"\)/);
   assert.match(machine, /removeAttribute\("aria-labelledby"\)/);
 });
 test("Pocket truth-layer text meets WCAG AA contrast against the artifact surface", async () => {

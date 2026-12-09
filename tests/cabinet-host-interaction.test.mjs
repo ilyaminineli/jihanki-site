@@ -1164,8 +1164,9 @@ test("artifact windows use the responsive desktop surface without a width-mode t
   assert.doesNotMatch(wideCss, /artifact-window--wide|artifact-width-toggle/);
   assert.ok(soundCss.includes("max-height: calc(69dvh - 20px)"));
   assert.ok(soundCss.includes("background: transparent;"));
+  assert.ok(soundCss.includes("max-height: calc(69dvh - 20px)"));
   assert.ok(soundCss.includes("pointer-events: none !important;"));
-  assert.ok(soundCss.includes("#home-button {\\n  pointer-events: auto !important;"));
+  assert.match(soundCss, /#home-button\s*\{\s*pointer-events:\s*auto !important;/);
   assert.ok(soundCss.includes("#artifact:has(.sound-installation) .artifact-window"));
   assert.ok(soundCss.includes("width: min(1240px, calc(100vw - 48px))"));
 });
