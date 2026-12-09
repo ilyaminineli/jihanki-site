@@ -4,7 +4,9 @@
   "documentType": "travel-diary",
   "date": "2026-07-24",
   "status": "source-derived",
-  "languages": ["en"],
+  "languages": [
+    "en"
+  ],
   "projectId": "japan-expedition",
   "recordIds": [
     "daily-2026-07-24",
@@ -17,7 +19,13 @@
     "eli-texture-aoki-cricket",
     "eli-texture-aoki-long-japanese-cricket"
   ],
-  "tags": ["Japan", "Tokyo", "Akihabara", "Aokigahara", "Mount Fuji"],
+  "tags": [
+    "Japan",
+    "Tokyo",
+    "Akihabara",
+    "Aokigahara",
+    "Mount Fuji"
+  ],
   "sections": [
     {
       "id": "12-13-kawaguchiko-station",
@@ -318,7 +326,7 @@
         },
         {
           "type": "image",
-          "src": "media/photo/photos_from_japan/July/24/28.7.26.08.09.jpg",
+          "src": "media/photo/photos_from_japan/July/28/28.7.26.08.09.jpg",
           "alt": "Bamiyan restaurant sign photographed during the Kawaguchiko to Tokyo journey",
           "caption": "Bamiyan sign · somewhere along Kawaguchiko–Tokyo · photo-224"
         },

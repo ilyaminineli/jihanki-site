@@ -72,3 +72,9 @@ A task may be closed as `deferred-unknown` when evidence is insufficient. Do not
 ## E. Current limitations
 
 This file is a queue, not proof that any listed issue persists at the branch head on which it is read. It does not replace the canonical milestone document, Feature Registry, Work Board, QA playtest protocol or originating owner-correction ledger. Specialist-owned files and coordinator-owned tracking were not changed as part of creating this queue.
+
+**Current implementation follow-up — 9 December 2026**
+
+The latest archive-validation run exposed several concrete source-data defects now under repair. The Kadoya Shoten and Japan trip structured readers had list items serialized as character-indexed objects rather than text strings; their list items are being restored to plain text without altering canonical record IDs or the typed relationship graph. Three photo descriptions contained record IDs inline despite already having curated relationships; the prose is being made readable without changing those edges. The 24 July diary's Bamiyan image source pointed to a July 24 path even though the canonical photograph is dated 28 July and stored under the July 28 folder; the image path is corrected while the diary's travel-sequence wording and the photograph's original capture date remain explicit. The Kadoya reader now renders its three already-curated record connections; no relationship is being invented.
+
+The post-Atlas ambient restart browser check remains open separately. The test intentionally stops the ambient loop before closing the Atlas panel. The audio API reports requested and actually-playing as distinct states; the browser test currently only waits for playing, which can fail if Chromium rejects or delays the media play promise. The next verification must inspect the actual media result and report a bounded, actionable failure rather than silently swallowing the play rejection.
