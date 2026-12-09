@@ -1162,8 +1162,12 @@ test("artifact windows use the responsive desktop surface without a width-mode t
   assert.doesNotMatch(machine, /artifactWidthToggle|ARTIFACT_WIDTH_MODE_KEY|setArtifactWideMode/);
   assert.ok(artifactCss.includes("width: min(1240px, calc(100vw - 48px))"));
   assert.doesNotMatch(wideCss, /artifact-window--wide|artifact-width-toggle/);
-  assert.ok(soundCss.includes("max-height: calc(100dvh - 24px)"));
-  assert.doesNotMatch(soundCss, /69dvh|pointer-events:\\s*none !important/);
+  assert.ok(soundCss.includes("max-height: calc(69dvh - 20px)"));
+  assert.ok(soundCss.includes("background: transparent;"));
+  assert.ok(soundCss.includes("pointer-events: none !important;"));
+  assert.ok(soundCss.includes("#home-button {\\n  pointer-events: auto !important;"));
+  assert.ok(soundCss.includes("#artifact:has(.sound-installation) .artifact-window"));
+  assert.ok(soundCss.includes("width: min(1240px, calc(100vw - 48px))"));
 });
 
 test("Sound Lab remains behind the physical SOUND slot and uses a distinct workspace heading", async () => {

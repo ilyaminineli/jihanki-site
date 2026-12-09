@@ -753,6 +753,16 @@ requireText(
   "The physical SOUND selector must open the integrated Acoustic Field module.",
 );
 requireText(
+  soundCss,
+  /#artifact:has\(\.sound-installation\)\s*\{[^}]*background:\s*transparent;[^}]*pointer-events:\s*none/s,
+  "Acoustic Field must remain a cabinet-mounted overlay rather than blocking the physical machine.",
+);
+requireText(
+  soundCss,
+  /body:has\(#artifact\.open \.sound-installation\) #viewport,[\s\S]*?#home-button\s*\{[^}]*pointer-events:\s*auto !important/s,
+  "The physical HOME control must remain reachable while Acoustic Field is open.",
+);
+requireText(
   machine,
   /window\.JIHANKI_SOUNDSCAPE\.bind\(artifactContent\)/,
   "The new Sound Lab must bind inside the existing artifact panel.",

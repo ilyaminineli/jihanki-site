@@ -1102,17 +1102,25 @@
 }
 
 
-/* Acoustic Field is a full artifact workspace, not a floating sub-window. */
+/* Acoustic Field remains a cabinet-mounted workspace: the panel is interactive,
+   while the underlying machine is inert except for its physical HOME control. */
 #artifact:has(.sound-installation) {
-  align-items: center;
-  background: var(--jhk-color-gray-0-a-9700);
-  pointer-events: auto;
+  align-items: flex-start;
+  background: transparent;
+  pointer-events: none;
 }
 #artifact:has(.sound-installation) .artifact-window {
   width: min(1240px, calc(100vw - 48px));
   max-width: 100%;
-  max-height: calc(100dvh - 24px);
+  max-height: calc(69dvh - 20px);
   pointer-events: auto;
+}
+body:has(#artifact.open .sound-installation) #viewport,
+body:has(#artifact.open .sound-installation) #viewport * {
+  pointer-events: none !important;
+}
+body:has(#artifact.open .sound-installation) #home-button {
+  pointer-events: auto !important;
 }
 @media (max-width: 760px) {
   #artifact:has(.sound-installation) {
@@ -1122,8 +1130,8 @@
       max(8px, env(safe-area-inset-left));
   }
   #artifact:has(.sound-installation) .artifact-window {
-    width: calc(100vw - 16px);
-    max-height: calc(100dvh - 16px);
+    width: min(720px, calc(100vw - 16px));
+    max-height: calc(69dvh - 20px);
     padding: 14px;
   }
 }
