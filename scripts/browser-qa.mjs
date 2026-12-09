@@ -3764,6 +3764,12 @@ async function runViewport(browser, spec) {
     fullPage: true,
     animations: "disabled",
   });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(
+      page,
+      "atlas-chronicle-after-first-fullpage-screenshot",
+    ),
+  );
 
   // M16 route: Chronicle -> canonical Memory Weave source -> its contextual
   // date affordance -> Atlas Chronicle -> exact source -> same Atlas view.
@@ -3774,11 +3780,17 @@ async function runViewport(browser, spec) {
     const year = element.closest("details.temporal-year");
     if (year) year.open = true;
   });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(
+      page,
+      "chronicle-photo-251-after-year-expanded",
+    ),
+  );
   await chroniclePhoto251.waitFor({ state: "visible", timeout: 10000 });
   performanceCheckpoints.push(
     await capturePerformanceCheckpoint(
       page,
-      "chronicle-photo-251-before-scroll-and-open",
+      "chronicle-photo-251-after-year-wait-before-click",
     ),
   );
   await activate(chroniclePhoto251);
