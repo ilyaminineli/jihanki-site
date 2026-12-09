@@ -40,6 +40,15 @@ try {
   process.exit(1);
 }
 
+context.JIHANKI_ATLAS = {
+  views: () => [
+    { id: "territory" },
+    { id: "constellations" },
+    { id: "chronicle" },
+    { id: "trajectories" },
+  ],
+};
+
 const archive = context.JIHANKI_ARCHIVE || [];
 const knownRecordIds = new Set(archive.map((record) => record.id));
 const experience = context.JIHANKI_EXPERIENCE;
