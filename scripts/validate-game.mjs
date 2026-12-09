@@ -291,7 +291,9 @@ if (
   threeMarksMechanism.states?.length !== 4 ||
   threeMarksMechanism.inputs?.length !== 2
 ) {
-  errors.push("Three Marks must declare two mechanism dimensions, four exhaustive states and two inputs.");
+  errors.push(
+    "Three Marks must declare two mechanism dimensions, four exhaustive states and two inputs.",
+  );
 }
 const relayHotspot = world.scenes
   ?.flatMap((scene) => scene.spots || scene.hotspots || [])
@@ -305,7 +307,9 @@ if (
   cycleHotspot?.mechanismId !== "return-channel-three-marks" ||
   cycleHotspot?.mechanismInputId !== "pulse-cycle-toggle"
 ) {
-  errors.push("Three Marks physical controls must reference their declared mechanism inputs.");
+  errors.push(
+    "Three Marks physical controls must reference their declared mechanism inputs.",
+  );
 }
 
 if (errors.length) {

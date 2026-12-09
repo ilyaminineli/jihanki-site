@@ -1092,7 +1092,6 @@
   }
 }
 
-
 /* Acoustic Field remains a cabinet-mounted workspace: the panel is interactive,
    while the underlying machine is inert except for its physical HOME control. */
 #artifact:has(.sound-installation) {
@@ -1122,8 +1121,7 @@ body:has(#artifact.open .sound-installation) #home-button {
 @media (max-width: 760px) {
   #artifact:has(.sound-installation) {
     padding: max(8px, env(safe-area-inset-top))
-      max(8px, env(safe-area-inset-right))
-      max(8px, env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom))
       max(8px, env(safe-area-inset-left));
   }
   #artifact:has(.sound-installation) .artifact-window {

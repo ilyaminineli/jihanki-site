@@ -4,10 +4,7 @@
   "title": "JIHANKI contextual experience profiles",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "schemaVersion",
-    "profiles"
-  ],
+  "required": ["schemaVersion", "profiles"],
   "properties": {
     "schemaVersion": {
       "const": 1
@@ -24,10 +21,7 @@
     "recordReference": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "kind",
-        "id"
-      ],
+      "required": ["kind", "id"],
       "properties": {
         "kind": {
           "const": "record"
@@ -42,11 +36,7 @@
     "profile": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "id",
-        "entity",
-        "affordances"
-      ],
+      "required": ["id", "entity", "affordances"],
       "properties": {
         "id": {
           "type": "string",
@@ -125,10 +115,7 @@
           "const": "source-record"
         },
         "view": {
-          "enum": [
-            "territory",
-            "chronicle"
-          ]
+          "enum": ["territory", "chronicle"]
         }
       },
       "allOf": [
@@ -139,14 +126,10 @@
                 "const": "machine.open-record-atlas-view"
               }
             },
-            "required": [
-              "handlerId"
-            ]
+            "required": ["handlerId"]
           },
           "then": {
-            "required": [
-              "view"
-            ]
+            "required": ["view"]
           }
         },
         {
@@ -156,15 +139,11 @@
                 "const": "machine.open-record-connections"
               }
             },
-            "required": [
-              "handlerId"
-            ]
+            "required": ["handlerId"]
           },
           "then": {
             "not": {
-              "required": [
-                "view"
-              ]
+              "required": ["view"]
             }
           }
         }

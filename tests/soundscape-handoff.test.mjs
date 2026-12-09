@@ -227,10 +227,7 @@ test("Sound Lab view tabs use the shared document-level cabinet press cue withou
   for (const view of ["field", "instrument", "trace"]) {
     assert.match(source, new RegExp('data-sound-view="' + view + '"'));
   }
-  assert.doesNotMatch(
-    source,
-    /data-jihanki-sfx="custom" data-sound-view=/,
-  );
+  assert.doesNotMatch(source, /data-jihanki-sfx="custom" data-sound-view=/);
   assert.match(
     source,
     /const view = event\.target\.closest\?\.\("\[data-sound-view\]"\);\s*if \(view\) return setView/,

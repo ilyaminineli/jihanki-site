@@ -3,20 +3,13 @@
   "$id": "https://jihanki.local/schemas/game-world.schema.json",
   "title": "JIHANKI game world",
   "type": "object",
-  "required": [
-    "id",
-    "scenes"
-  ],
+  "required": ["id", "scenes"],
   "oneOf": [
     {
-      "required": [
-        "startingSceneId"
-      ]
+      "required": ["startingSceneId"]
     },
     {
-      "required": [
-        "startSceneId"
-      ]
+      "required": ["startSceneId"]
     }
   ],
   "properties": {
@@ -63,10 +56,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": [
-          "id",
-          "endpointRecordIds"
-        ],
+        "required": ["id", "endpointRecordIds"],
         "properties": {
           "id": {
             "type": "string",
@@ -87,20 +77,11 @@
   },
   "$defs": {
     "truthLayer": {
-      "enum": [
-        "documentary",
-        "interpretive",
-        "fictional"
-      ]
+      "enum": ["documentary", "interpretive", "fictional"]
     },
     "scene": {
       "type": "object",
-      "required": [
-        "id",
-        "title",
-        "truthLayer",
-        "exits"
-      ],
+      "required": ["id", "title", "truthLayer", "exits"],
       "properties": {
         "id": {
           "type": "string",
@@ -149,9 +130,7 @@
               },
               {
                 "type": "object",
-                "required": [
-                  "sceneId"
-                ],
+                "required": ["sceneId"],
                 "properties": {
                   "sceneId": {
                     "type": "string"
@@ -180,9 +159,7 @@
           }
         },
         "actionModel": {
-          "enum": [
-            "ordered-archive-connections"
-          ]
+          "enum": ["ordered-archive-connections"]
         },
         "archiveConnectionIds": {
           "type": "array",
@@ -197,9 +174,7 @@
     },
     "hotspot": {
       "type": "object",
-      "required": [
-        "id"
-      ],
+      "required": ["id"],
       "properties": {
         "id": {
           "type": "string",
@@ -292,13 +267,7 @@
           }
         },
         "cabinetAction": {
-          "enum": [
-            "inspect",
-            "follow",
-            "listen",
-            "compare",
-            "return"
-          ]
+          "enum": ["inspect", "follow", "listen", "compare", "return"]
         },
         "traceOrder": {
           "type": "integer",

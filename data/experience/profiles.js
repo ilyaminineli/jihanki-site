@@ -12,14 +12,11 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           description:
             "Inspect the canonical record links in Atlas. Curated relationships retain their authored type and direction.",
           handlerId: "machine.open-record-connections",
-          preconditions: [
-            "record-has-relationships",
-            "archive-view-available"
-          ],
+          preconditions: ["record-has-relationships", "archive-view-available"],
           unavailableText:
             "Source connections are unavailable in the current machine state.",
           persistence: "none",
-          returnContext: "source-record"
+          returnContext: "source-record",
         },
         {
           id: "open-place-in-atlas",
@@ -32,7 +29,7 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           unavailableText:
             "A reviewed place view is unavailable for this record or current machine state.",
           persistence: "none",
-          returnContext: "source-record"
+          returnContext: "source-record",
         },
         {
           id: "open-date-in-chronicle",
@@ -45,9 +42,9 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           unavailableText:
             "A parseable catalogue date is unavailable for this record or current machine state.",
           persistence: "none",
-          returnContext: "source-record"
-        }
-      ]
+          returnContext: "source-record",
+        },
+      ],
     },
     {
       id: "memory-weave-photo-206",
@@ -59,14 +56,11 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           description:
             "Inspect the canonical record links in Atlas. Curated relationships retain their authored type and direction.",
           handlerId: "machine.open-record-connections",
-          preconditions: [
-            "record-has-relationships",
-            "archive-view-available"
-          ],
+          preconditions: ["record-has-relationships", "archive-view-available"],
           unavailableText:
             "Source connections are unavailable in the current machine state.",
           persistence: "none",
-          returnContext: "source-record"
+          returnContext: "source-record",
         },
         {
           id: "open-place-in-atlas",
@@ -79,7 +73,7 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           unavailableText:
             "A reviewed place view is unavailable for this record or current machine state.",
           persistence: "none",
-          returnContext: "source-record"
+          returnContext: "source-record",
         },
         {
           id: "open-date-in-chronicle",
@@ -92,9 +86,9 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           unavailableText:
             "A parseable catalogue date is unavailable for this record or current machine state.",
           persistence: "none",
-          returnContext: "source-record"
-        }
-      ]
+          returnContext: "source-record",
+        },
+      ],
     },
     {
       id: "memory-weave-diary-20260725",
@@ -106,16 +100,13 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           description:
             "Inspect the canonical record links in Atlas. Curated relationships retain their authored type and direction.",
           handlerId: "machine.open-record-connections",
-          preconditions: [
-            "record-has-relationships",
-            "archive-view-available"
-          ],
+          preconditions: ["record-has-relationships", "archive-view-available"],
           unavailableText:
             "Source connections are unavailable in the current machine state.",
           persistence: "none",
-          returnContext: "source-record"
-        }
-      ]
+          returnContext: "source-record",
+        },
+      ],
     },
     {
       id: "memory-weave-sound-12",
@@ -127,16 +118,13 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           description:
             "Inspect the canonical record links in Atlas. Curated relationships retain their authored type and direction.",
           handlerId: "machine.open-record-connections",
-          preconditions: [
-            "record-has-relationships",
-            "archive-view-available"
-          ],
+          preconditions: ["record-has-relationships", "archive-view-available"],
           unavailableText:
             "Source connections are unavailable in the current machine state.",
           persistence: "none",
-          returnContext: "source-record"
-        }
-      ]
+          returnContext: "source-record",
+        },
+      ],
     },
     {
       id: "memory-weave-tunnel-work",
@@ -148,16 +136,13 @@ window.JIHANKI_EXPERIENCE_PROFILES = Object.freeze({
           description:
             "Inspect the canonical record links in Atlas. Curated relationships retain their authored type and direction.",
           handlerId: "machine.open-record-connections",
-          preconditions: [
-            "record-has-relationships",
-            "archive-view-available"
-          ],
+          preconditions: ["record-has-relationships", "archive-view-available"],
           unavailableText:
             "Source connections are unavailable in the current machine state.",
           persistence: "none",
-          returnContext: "source-record"
-        }
-      ]
-    }
-  ]
+          returnContext: "source-record",
+        },
+      ],
+    },
+  ],
 });

@@ -263,7 +263,9 @@ requireText(
   "The primary home action must open Atlas / Territory.",
 );
 if (/data-home-action="installation"|SOUND LAB/.test(home)) {
-  issues.push("The duplicate Sound Lab home shortcut must stay removed; SOUND is the single entry point.");
+  issues.push(
+    "The duplicate Sound Lab home shortcut must stay removed; SOUND is the single entry point.",
+  );
 }
 requireText(
   machine,
@@ -322,8 +324,15 @@ const collectionPosition = home.indexOf('data-home-action="collection"');
 const mapPosition = home.indexOf('data-home-action="map"');
 const searchPosition = home.indexOf('data-home-action="search"');
 const audioPosition = home.indexOf('class="home-audio"');
-if (!(mapPosition >= 0 && mapPosition < collectionPosition && collectionPosition < searchPosition && searchPosition < audioPosition)) {
-  issues.push("Home order must be Atlas first, then Collection and Search, with the square sound pictogram last.");
+if (!(
+  mapPosition >= 0 &&
+  mapPosition < collectionPosition &&
+  collectionPosition < searchPosition &&
+  searchPosition < audioPosition
+)) {
+  issues.push(
+    "Home order must be Atlas first, then Collection and Search, with the square sound pictogram last.",
+  );
 }
 if (/home-sound-control/.test(home + archiveCss)) {
   issues.push("The old floating CRT sound-control wrapper must be removed.");
@@ -333,23 +342,53 @@ requireText(
   /homeAction\.dataset\.muted\s*=\s*String\(muted\)/,
   "Sound click handler does not update the mute state.",
 );
-const homeActions = blockFor(screenCss, "#screen-content .home-boot .home-actions {");
-const homeTextButtons = blockFor(screenCss, "#screen-content .home-boot .home-actions > button:not(.home-audio) {");
-const homeAudioButton = blockFor(screenCss, "#screen-content .home-boot .home-actions > .home-audio {");
-requireText(homeActions, /grid-template-columns:\s*minmax\(0,\s*1fr\)\s+minmax\(0,\s*1fr\)\s+26px/,
-  "The home action row must balance Collection and Search beside a compact square sound control.");
-requireText(homeActions, /width:\s*min\(100%,\s*214px\)/,
-  "The home action row must align to the primary Atlas button measure.");
-requireText(homeTextButtons, /min-height:\s*26px;[\s\S]*?height:\s*26px/,
-  "Collection and Search must share equal compact CRT-scale action targets.");
-requireText(homeAudioButton, /width:\s*26px;[\s\S]*?height:\s*26px/,
-  "The SOUND ON/OFF control must be a compact square pictogram target.");
-requireText(screenCss, /\.home-audio-icon\s*\{[^}]*width:\s*13px;[^}]*height:\s*13px/s,
-  "The sound control pictogram must remain visually subordinate to the text actions.");
-requireText(machine, /class="home-audio-icon"/,
-  "The home sound toggle must render its speaker pictogram.");
-requireText(machine, /home-audio-muted-mark/,
-  "The speaker pictogram must provide a visible muted state.");
+const homeActions = blockFor(
+  screenCss,
+  "#screen-content .home-boot .home-actions {",
+);
+const homeTextButtons = blockFor(
+  screenCss,
+  "#screen-content .home-boot .home-actions > button:not(.home-audio) {",
+);
+const homeAudioButton = blockFor(
+  screenCss,
+  "#screen-content .home-boot .home-actions > .home-audio {",
+);
+requireText(
+  homeActions,
+  /grid-template-columns:\s*minmax\(0,\s*1fr\)\s+minmax\(0,\s*1fr\)\s+26px/,
+  "The home action row must balance Collection and Search beside a compact square sound control.",
+);
+requireText(
+  homeActions,
+  /width:\s*min\(100%,\s*214px\)/,
+  "The home action row must align to the primary Atlas button measure.",
+);
+requireText(
+  homeTextButtons,
+  /min-height:\s*26px;[\s\S]*?height:\s*26px/,
+  "Collection and Search must share equal compact CRT-scale action targets.",
+);
+requireText(
+  homeAudioButton,
+  /width:\s*26px;[\s\S]*?height:\s*26px/,
+  "The SOUND ON/OFF control must be a compact square pictogram target.",
+);
+requireText(
+  screenCss,
+  /\.home-audio-icon\s*\{[^}]*width:\s*13px;[^}]*height:\s*13px/s,
+  "The sound control pictogram must remain visually subordinate to the text actions.",
+);
+requireText(
+  machine,
+  /class="home-audio-icon"/,
+  "The home sound toggle must render its speaker pictogram.",
+);
+requireText(
+  machine,
+  /home-audio-muted-mark/,
+  "The speaker pictogram must provide a visible muted state.",
+);
 requireText(
   shellCss,
   /\.product\s*\{[^}]*font-size:\s*22px/s,
@@ -398,7 +437,7 @@ requireText(
 for (const event of ["pause", "ended", "emptied", "abort", "error"]) {
   requireText(
     audio,
-    new RegExp('media\\.addEventListener\\(eventName,\\s*releaseActive\\)'),
+    new RegExp("media\\.addEventListener\\(eventName,\\s*releaseActive\\)"),
     "Ambient suppression must release on media " + event + ".",
   );
 }
@@ -622,7 +661,9 @@ requireText(
   "Acoustic Field navigation must respect reduced motion.",
 );
 const soundResponsiveRules = soundCss.slice(
-  soundCss.indexOf("/* Responsive composition is based on the width the module actually receives."),
+  soundCss.indexOf(
+    "/* Responsive composition is based on the width the module actually receives.",
+  ),
 );
 requireText(
   soundResponsiveRules,
@@ -857,14 +898,32 @@ if (/max-height:\s*9[24]vh/.test(artifactCss))
   issues.push(
     "Artifact viewer must not rely on legacy fixed vh sizing on mobile.",
   );
-if (index.includes("artifact-width-toggle") || machine.includes("artifactWidthToggle") || machine.includes("ARTIFACT_WIDTH_MODE_KEY") || machine.includes("setArtifactWideMode") || machine.includes("artifact-window--wide")) {
-  issues.push("The optional width toggle, its preference state and its modifier must remain retired.");
+if (
+  index.includes("artifact-width-toggle") ||
+  machine.includes("artifactWidthToggle") ||
+  machine.includes("ARTIFACT_WIDTH_MODE_KEY") ||
+  machine.includes("setArtifactWideMode") ||
+  machine.includes("artifact-window--wide")
+) {
+  issues.push(
+    "The optional width toggle, its preference state and its modifier must remain retired.",
+  );
 }
-if (!artifactCss.includes("width: min(1240px, calc(100vw - 48px))") || !artifactCss.includes("max-height: calc(100dvh - 24px)")) {
-  issues.push("Artifact windows must use the responsive 1240px desktop surface and remain bounded by the dynamic viewport.");
+if (
+  !artifactCss.includes("width: min(1240px, calc(100vw - 48px))") ||
+  !artifactCss.includes("max-height: calc(100dvh - 24px)")
+) {
+  issues.push(
+    "Artifact windows must use the responsive 1240px desktop surface and remain bounded by the dynamic viewport.",
+  );
 }
-if (artifactCss.includes("artifact-window--wide") || artifactCss.includes("artifact-width-toggle")) {
-  issues.push("The artifact stylesheet must not retain width-toggle selectors or a separate wide mode.");
+if (
+  artifactCss.includes("artifact-window--wide") ||
+  artifactCss.includes("artifact-width-toggle")
+) {
+  issues.push(
+    "The artifact stylesheet must not retain width-toggle selectors or a separate wide mode.",
+  );
 }
 if (
   !/#artifact-content\s+\.artifact-text,[\s\S]*?font-size:\s*16px;[\s\S]*?line-height:\s*1\.78;/.test(
@@ -1246,7 +1305,9 @@ requireText(
   "Atlas lens headings must retain their own machine-label typography.",
 );
 if (/\.exploration-heading h1/.test(archiveCss + soundCss))
-  issues.push("Removed generated dialog headings must not retain stale shared panel typography.");
+  issues.push(
+    "Removed generated dialog headings must not retain stale shared panel typography.",
+  );
 requireText(
   soundCss,
   /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*height:\s*calc\(73dvh - 20px\);[^}]*overflow-y:\s*auto;/s,

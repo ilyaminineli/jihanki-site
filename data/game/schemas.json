@@ -49,9 +49,7 @@
           "type": "string"
         }
       },
-      "required": [
-        "ambient"
-      ]
+      "required": ["ambient"]
     },
     "scenes": {
       "type": "array",
@@ -182,11 +180,7 @@
     "mechanismDimension": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "id",
-        "flagId",
-        "initialValue"
-      ],
+      "required": ["id", "flagId", "initialValue"],
       "properties": {
         "id": {
           "type": "string",
@@ -219,11 +213,7 @@
     "mechanismState": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "id",
-        "label",
-        "when"
-      ],
+      "required": ["id", "label", "when"],
       "properties": {
         "id": {
           "type": "string",
@@ -245,12 +235,7 @@
     "mechanismInput": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "id",
-        "hotspotId",
-        "dimensionId",
-        "operation"
-      ],
+      "required": ["id", "hotspotId", "dimensionId", "operation"],
       "properties": {
         "id": {
           "type": "string",
@@ -270,18 +255,11 @@
       }
     },
     "truthLayer": {
-      "enum": [
-        "documentary",
-        "interpretive",
-        "fictional"
-      ]
+      "enum": ["documentary", "interpretive", "fictional"]
     },
     "position": {
       "type": "object",
-      "required": [
-        "x",
-        "y"
-      ],
+      "required": ["x", "y"],
       "properties": {
         "x": {
           "type": "number",
@@ -321,12 +299,7 @@
           "type": "string"
         },
         "layer": {
-          "enum": [
-            "surface",
-            "operation",
-            "internal",
-            "threshold"
-          ]
+          "enum": ["surface", "operation", "internal", "threshold"]
         },
         "truthLayer": {
           "$ref": "#/$defs/truthLayer"
@@ -360,9 +333,7 @@
           }
         },
         "actionModel": {
-          "enum": [
-            "ordered-archive-connections"
-          ]
+          "enum": ["ordered-archive-connections"]
         },
         "archiveConnectionIds": {
           "type": "array",
@@ -377,12 +348,7 @@
     },
     "spot": {
       "type": "object",
-      "required": [
-        "id",
-        "label",
-        "action",
-        "position"
-      ],
+      "required": ["id", "label", "action", "position"],
       "properties": {
         "id": {
           "type": "string",
@@ -442,13 +408,7 @@
           "type": "string"
         },
         "cabinetAction": {
-          "enum": [
-            "inspect",
-            "follow",
-            "listen",
-            "compare",
-            "return"
-          ]
+          "enum": ["inspect", "follow", "listen", "compare", "return"]
         },
         "traceOrder": {
           "type": "integer",
@@ -519,9 +479,7 @@
     },
     "condition": {
       "type": "object",
-      "required": [
-        "type"
-      ],
+      "required": ["type"],
       "properties": {
         "type": {
           "enum": [
@@ -576,18 +534,10 @@
           "type": "string"
         },
         "status": {
-          "enum": [
-            "draft",
-            "approved",
-            "retired"
-          ]
+          "enum": ["draft", "approved", "retired"]
         },
         "visibility": {
-          "enum": [
-            "hidden",
-            "discoverable",
-            "visible"
-          ]
+          "enum": ["hidden", "discoverable", "visible"]
         },
         "truthLayer": {
           "$ref": "#/$defs/truthLayer"

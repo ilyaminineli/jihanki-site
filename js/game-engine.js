@@ -22,7 +22,13 @@
     "connect",
     "action",
   ]);
-  const CABINET_ACTIONS = Object.freeze(["inspect", "follow", "listen", "compare", "return"]);
+  const CABINET_ACTIONS = Object.freeze([
+    "inspect",
+    "follow",
+    "listen",
+    "compare",
+    "return",
+  ]);
   const TRUTH_LAYERS = stateApi.TRUTH_LAYERS;
 
   const text = (value) => (typeof value === "string" ? value.trim() : "");
@@ -99,9 +105,12 @@
     const canonicalArchiveIds = new Set(world.archiveRecordIds || []);
     if (
       world.entryArchiveRecordId != null &&
-      (!text(world.entryArchiveRecordId) || !canonicalArchiveIds.has(world.entryArchiveRecordId))
+      (!text(world.entryArchiveRecordId) ||
+        !canonicalArchiveIds.has(world.entryArchiveRecordId))
     ) {
-      errors.push("world.entryArchiveRecordId must reference world.archiveRecordIds");
+      errors.push(
+        "world.entryArchiveRecordId must reference world.archiveRecordIds",
+      );
     }
     for (const [connectionIndex, connection] of archiveConnections.entries()) {
       const connectionPath =
@@ -155,55 +164,92 @@
     const mechanismsById = new Map();
     const mechanismFlagOwners = new Map();
     const mechanismInputs = new Map();
-    for (const [mechanismIndex, mechanism] of (Array.isArray(mechanisms) ? mechanisms : []).entries()) {
+    for (const [mechanismIndex, mechanism] of (Array.isArray(mechanisms)
+      ? mechanisms
+      : []
+    ).entries()) {
       const mechanismPath = "world.mechanisms[" + mechanismIndex + "]";
-      if (!mechanism || typeof mechanism !== "object" || Array.isArray(mechanism)) {
+      if (
+        !mechanism ||
+        typeof mechanism !== "object" ||
+        Array.isArray(mechanism)
+      ) {
         errors.push(mechanismPath + " must be an object");
         continue;
       }
       if (!text(mechanism.id)) errors.push(mechanismPath + ".id is required");
-      else if (mechanismIds.has(mechanism.id)) errors.push(mechanismPath + ".id is duplicated");
+      else if (mechanismIds.has(mechanism.id))
+        errors.push(mechanismPath + ".id is duplicated");
       else {
         mechanismIds.add(mechanism.id);
         mechanismsById.set(mechanism.id, mechanism);
       }
-      if (!text(mechanism.title)) errors.push(mechanismPath + ".title is required");
+      if (!text(mechanism.title))
+        errors.push(mechanismPath + ".title is required");
       if (!TRUTH_LAYERS.includes(mechanism.truthLayer))
         errors.push(mechanismPath + ".truthLayer is invalid");
-      const dimensions = Array.isArray(mechanism.dimensions) ? mechanism.dimensions : [];
+      const dimensions = Array.isArray(mechanism.dimensions)
+        ? mechanism.dimensions
+        : [];
       if (dimensions.length < 1 || dimensions.length > 6)
-        errors.push(mechanismPath + ".dimensions must contain between 1 and 6 entries");
+        errors.push(
+          mechanismPath + ".dimensions must contain between 1 and 6 entries",
+        );
       const dimensionIds = new Set();
       const flagIds = new Set();
       for (const [dimensionIndex, dimension] of dimensions.entries()) {
-        const dimensionPath = mechanismPath + ".dimensions[" + dimensionIndex + "]";
-        if (!dimension || typeof dimension !== "object" || Array.isArray(dimension)) {
+        const dimensionPath =
+          mechanismPath + ".dimensions[" + dimensionIndex + "]";
+        if (
+          !dimension ||
+          typeof dimension !== "object" ||
+          Array.isArray(dimension)
+        ) {
           errors.push(dimensionPath + " must be an object");
           continue;
         }
         if (!text(dimension.id)) errors.push(dimensionPath + ".id is required");
-        else if (dimensionIds.has(dimension.id)) errors.push(dimensionPath + ".id is duplicated");
+        else if (dimensionIds.has(dimension.id))
+          errors.push(dimensionPath + ".id is duplicated");
         else dimensionIds.add(dimension.id);
-        if (!text(dimension.flagId)) errors.push(dimensionPath + ".flagId is required");
-        else if (flagIds.has(dimension.flagId)) errors.push(dimensionPath + ".flagId is duplicated");
+        if (!text(dimension.flagId))
+          errors.push(dimensionPath + ".flagId is required");
+        else if (flagIds.has(dimension.flagId))
+          errors.push(dimensionPath + ".flagId is duplicated");
         else {
           flagIds.add(dimension.flagId);
           const owner = mechanismFlagOwners.get(dimension.flagId);
-          if (owner) errors.push(dimensionPath + ".flagId is already owned by mechanism " + owner);
+          if (owner)
+            errors.push(
+              dimensionPath + ".flagId is already owned by mechanism " + owner,
+            );
           else mechanismFlagOwners.set(dimension.flagId, mechanism.id);
         }
         if (typeof dimension.initialValue !== "boolean")
           errors.push(dimensionPath + ".initialValue must be boolean");
-        const contextLabels = [dimension.contextLabel, dimension.onLabel, dimension.offLabel];
+        const contextLabels = [
+          dimension.contextLabel,
+          dimension.onLabel,
+          dimension.offLabel,
+        ];
         if (contextLabels.some((value) => value != null)) {
           if (!contextLabels.every((value) => text(value)))
-            errors.push(dimensionPath + ".contextLabel, onLabel and offLabel must be supplied together");
+            errors.push(
+              dimensionPath +
+                ".contextLabel, onLabel and offLabel must be supplied together",
+            );
           if (dimension.contextLabel && dimension.contextLabel.length > 24)
-            errors.push(dimensionPath + ".contextLabel must be 24 characters or fewer");
+            errors.push(
+              dimensionPath + ".contextLabel must be 24 characters or fewer",
+            );
           if (dimension.onLabel && dimension.onLabel.length > 32)
-            errors.push(dimensionPath + ".onLabel must be 32 characters or fewer");
+            errors.push(
+              dimensionPath + ".onLabel must be 32 characters or fewer",
+            );
           if (dimension.offLabel && dimension.offLabel.length > 32)
-            errors.push(dimensionPath + ".offLabel must be 32 characters or fewer");
+            errors.push(
+              dimensionPath + ".offLabel must be 32 characters or fewer",
+            );
         }
       }
       const states = Array.isArray(mechanism.states) ? mechanism.states : [];
@@ -216,36 +262,62 @@
           continue;
         }
         if (!text(state.id)) errors.push(statePath + ".id is required");
-        else if (stateIds.has(state.id)) errors.push(statePath + ".id is duplicated");
+        else if (stateIds.has(state.id))
+          errors.push(statePath + ".id is duplicated");
         else stateIds.add(state.id);
         if (!text(state.label)) errors.push(statePath + ".label is required");
         const when = state.when;
         if (!when || typeof when !== "object" || Array.isArray(when)) {
-          errors.push(statePath + ".when must be an object of dimension booleans");
+          errors.push(
+            statePath + ".when must be an object of dimension booleans",
+          );
           continue;
         }
         const keys = Object.keys(when);
-        if (keys.length !== dimensionIds.size || keys.some((key) => !dimensionIds.has(key)))
-          errors.push(statePath + ".when must define every mechanism dimension exactly once");
+        if (
+          keys.length !== dimensionIds.size ||
+          keys.some((key) => !dimensionIds.has(key))
+        )
+          errors.push(
+            statePath +
+              ".when must define every mechanism dimension exactly once",
+          );
         if (keys.some((key) => typeof when[key] !== "boolean"))
           errors.push(statePath + ".when values must be boolean");
-        const signature = [...dimensionIds].sort().map((id) => id + ":" + String(when[id])).join("|");
-        if (stateSignatures.has(signature)) errors.push(statePath + ".when duplicates another state");
+        const signature = [...dimensionIds]
+          .sort()
+          .map((id) => id + ":" + String(when[id]))
+          .join("|");
+        if (stateSignatures.has(signature))
+          errors.push(statePath + ".when duplicates another state");
         else stateSignatures.add(signature);
       }
       if (
         dimensions.length > 0 &&
-        dimensions.every((dimension) => text(dimension.id) && typeof dimension.initialValue === "boolean") &&
+        dimensions.every(
+          (dimension) =>
+            text(dimension.id) && typeof dimension.initialValue === "boolean",
+        ) &&
         !states.some((state) =>
-          dimensions.every((dimension) => state?.when?.[dimension.id] === dimension.initialValue),
+          dimensions.every(
+            (dimension) =>
+              state?.when?.[dimension.id] === dimension.initialValue,
+          ),
         )
       ) {
-        errors.push(mechanismPath + ".states must include the declared initial dimension values");
+        errors.push(
+          mechanismPath +
+            ".states must include the declared initial dimension values",
+        );
       }
       if (states.length !== Math.pow(2, dimensions.length))
-        errors.push(mechanismPath + ".states must exhaust every boolean dimension combination");
+        errors.push(
+          mechanismPath +
+            ".states must exhaust every boolean dimension combination",
+        );
       const inputs = Array.isArray(mechanism.inputs) ? mechanism.inputs : [];
-      if (inputs.length < 1) errors.push(mechanismPath + ".inputs must contain at least one input");
+      if (inputs.length < 1)
+        errors.push(mechanismPath + ".inputs must contain at least one input");
       const inputIds = new Set();
       for (const [inputIndex, input] of inputs.entries()) {
         const inputPath = mechanismPath + ".inputs[" + inputIndex + "]";
@@ -254,16 +326,25 @@
           continue;
         }
         if (!text(input.id)) errors.push(inputPath + ".id is required");
-        else if (inputIds.has(input.id)) errors.push(inputPath + ".id is duplicated");
+        else if (inputIds.has(input.id))
+          errors.push(inputPath + ".id is duplicated");
         else inputIds.add(input.id);
-        if (!text(input.hotspotId)) errors.push(inputPath + ".hotspotId is required");
+        if (!text(input.hotspotId))
+          errors.push(inputPath + ".hotspotId is required");
         else if (mechanismInputs.has(input.hotspotId))
-          errors.push(inputPath + ".hotspotId is assigned to more than one mechanism input");
+          errors.push(
+            inputPath +
+              ".hotspotId is assigned to more than one mechanism input",
+          );
         else mechanismInputs.set(input.hotspotId, { mechanism, input });
         if (!dimensionIds.has(input.dimensionId))
-          errors.push(inputPath + ".dimensionId references an unknown dimension");
+          errors.push(
+            inputPath + ".dimensionId references an unknown dimension",
+          );
         if (input.operation !== "toggle")
-          errors.push(inputPath + ".operation must be the supported toggle operation");
+          errors.push(
+            inputPath + ".operation must be the supported toggle operation",
+          );
       }
     }
 
@@ -286,16 +367,31 @@
       else if (sceneIds.has(scene.id)) errors.push(path + ".id is duplicated");
       else sceneIds.add(scene.id);
       if (!text(scene.title)) errors.push(path + ".title is required");
-      if (scene.actionModel != null && scene.actionModel !== "ordered-archive-connections")
+      if (
+        scene.actionModel != null &&
+        scene.actionModel !== "ordered-archive-connections"
+      )
         errors.push(path + ".actionModel is unsupported");
-      if (scene.archiveConnectionIds != null &&
-          (!Array.isArray(scene.archiveConnectionIds) ||
-           scene.archiveConnectionIds.some((id) => typeof id !== "string" || !id.trim()) ||
-           new Set(scene.archiveConnectionIds).size !== scene.archiveConnectionIds.length))
-        errors.push(path + ".archiveConnectionIds must contain unique connection IDs");
-      if (scene.actionModel === "ordered-archive-connections" &&
-          (!Array.isArray(scene.archiveConnectionIds) || scene.archiveConnectionIds.length === 0))
-        errors.push(path + ".actionModel requires a non-empty archiveConnectionIds list");
+      if (
+        scene.archiveConnectionIds != null &&
+        (!Array.isArray(scene.archiveConnectionIds) ||
+          scene.archiveConnectionIds.some(
+            (id) => typeof id !== "string" || !id.trim(),
+          ) ||
+          new Set(scene.archiveConnectionIds).size !==
+            scene.archiveConnectionIds.length)
+      )
+        errors.push(
+          path + ".archiveConnectionIds must contain unique connection IDs",
+        );
+      if (
+        scene.actionModel === "ordered-archive-connections" &&
+        (!Array.isArray(scene.archiveConnectionIds) ||
+          scene.archiveConnectionIds.length === 0)
+      )
+        errors.push(
+          path + ".actionModel requires a non-empty archiveConnectionIds list",
+        );
       if (!TRUTH_LAYERS.includes(scene.truthLayer))
         errors.push(path + ".truthLayer is invalid");
       if (scene.exits != null && !Array.isArray(scene.exits))
@@ -336,8 +432,14 @@
           else cabinetActionIds.add(hotspot.cabinetAction);
         }
         if (hotspot.traceOrder != null) {
-          if (!Number.isInteger(hotspot.traceOrder) || hotspot.traceOrder < 0 || hotspot.traceOrder > 99)
-            errors.push(spotPath + ".traceOrder must be an integer from 0 to 99");
+          if (
+            !Number.isInteger(hotspot.traceOrder) ||
+            hotspot.traceOrder < 0 ||
+            hotspot.traceOrder > 99
+          )
+            errors.push(
+              spotPath + ".traceOrder must be an integer from 0 to 99",
+            );
           else if (traceOrders.has(hotspot.traceOrder))
             errors.push(spotPath + ".traceOrder is duplicated in the scene");
           else traceOrders.add(hotspot.traceOrder);
@@ -377,7 +479,12 @@
 
     for (const [hotspotId, entry] of mechanismInputs) {
       const target = allHotspots.get(hotspotId);
-      const inputPath = "world.mechanisms[" + entry.mechanism.id + "].inputs[" + entry.input.id + "]";
+      const inputPath =
+        "world.mechanisms[" +
+        entry.mechanism.id +
+        "].inputs[" +
+        entry.input.id +
+        "]";
       if (!target) {
         errors.push(inputPath + ".hotspotId references an unknown hotspot");
         continue;
@@ -385,17 +492,36 @@
       const hotspot = target.hotspot;
       if ((hotspot.action || hotspot.type || "inspect") !== "operate")
         errors.push(inputPath + ".hotspotId must reference an operate hotspot");
-      if (hotspot.mechanismId !== entry.mechanism.id || hotspot.mechanismInputId !== entry.input.id)
-        errors.push(inputPath + " and hotspot mechanism references must match in both directions");
-      const dimension = entry.mechanism.dimensions?.find((item) => item.id === entry.input.dimensionId);
+      if (
+        hotspot.mechanismId !== entry.mechanism.id ||
+        hotspot.mechanismInputId !== entry.input.id
+      )
+        errors.push(
+          inputPath +
+            " and hotspot mechanism references must match in both directions",
+        );
+      const dimension = entry.mechanism.dimensions?.find(
+        (item) => item.id === entry.input.dimensionId,
+      );
       if (dimension && hotspot.flagId !== dimension.flagId)
-        errors.push(inputPath + " flagId must match its dimension flagId for legacy host presentation");
+        errors.push(
+          inputPath +
+            " flagId must match its dimension flagId for legacy host presentation",
+        );
     }
     for (const { hotspot } of allHotspots.values()) {
       if (hotspot.mechanismId || hotspot.mechanismInputId) {
         const entry = mechanismInputs.get(hotspot.id);
-        if (!entry || entry.mechanism.id !== hotspot.mechanismId || entry.input.id !== hotspot.mechanismInputId)
-          errors.push("hotspot " + hotspot.id + " has an unknown or mismatched mechanism input");
+        if (
+          !entry ||
+          entry.mechanism.id !== hotspot.mechanismId ||
+          entry.input.id !== hotspot.mechanismInputId
+        )
+          errors.push(
+            "hotspot " +
+              hotspot.id +
+              " has an unknown or mismatched mechanism input",
+          );
       }
     }
 
@@ -405,9 +531,15 @@
       const sceneConnectionIds = new Set(scene.archiveConnectionIds || []);
       const sceneConnections = [];
       for (const connectionId of sceneConnectionIds) {
-        const connection = archiveConnections.find((item) => item.id === connectionId);
+        const connection = archiveConnections.find(
+          (item) => item.id === connectionId,
+        );
         if (!connection) {
-          errors.push(scenePath + ".archiveConnectionIds references unknown connection " + connectionId);
+          errors.push(
+            scenePath +
+              ".archiveConnectionIds references unknown connection " +
+              connectionId,
+          );
           continue;
         }
         sceneConnections.push(connection);
@@ -415,18 +547,31 @@
       const spots = sceneHotspots(scene);
       for (const connection of sceneConnections) {
         for (const recordId of connection.endpointRecordIds || []) {
-          if (!spots.some((spot) =>
-            (spot.action || spot.type) === "archive-record" &&
-            String(spot.archiveRecordId || spot.recordId || "") === String(recordId)
-          )) {
-            errors.push(scenePath + " is missing an archive-record hotspot for " + recordId);
+          if (
+            !spots.some(
+              (spot) =>
+                (spot.action || spot.type) === "archive-record" &&
+                String(spot.archiveRecordId || spot.recordId || "") ===
+                  String(recordId),
+            )
+          ) {
+            errors.push(
+              scenePath +
+                " is missing an archive-record hotspot for " +
+                recordId,
+            );
           }
         }
-        if (!spots.some((spot) =>
-          (spot.action || spot.type) === "connect" &&
-          spot.connectionId === connection.id
-        )) {
-          errors.push(scenePath + " is missing a connect hotspot for " + connection.id);
+        if (
+          !spots.some(
+            (spot) =>
+              (spot.action || spot.type) === "connect" &&
+              spot.connectionId === connection.id,
+          )
+        ) {
+          errors.push(
+            scenePath + " is missing a connect hotspot for " + connection.id,
+          );
         }
       }
     }
@@ -1385,12 +1530,17 @@
         });
       }
 
-      if (action === "operate" && (hotspot.mechanismId || hotspot.mechanismInputId)) {
+      if (
+        action === "operate" &&
+        (hotspot.mechanismId || hotspot.mechanismInputId)
+      ) {
         const mechanism = (definition.world.mechanisms || []).find(
           (item) => item.id === hotspot.mechanismId,
         );
         const input = mechanism?.inputs?.find(
-          (item) => item.id === hotspot.mechanismInputId && item.hotspotId === hotspot.id,
+          (item) =>
+            item.id === hotspot.mechanismInputId &&
+            item.hotspotId === hotspot.id,
         );
         const dimension = mechanism?.dimensions?.find(
           (item) => item.id === input?.dimensionId,

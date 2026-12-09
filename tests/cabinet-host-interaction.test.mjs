@@ -1,13 +1,22 @@
 test("home navigation does not duplicate the SOUND slot with a separate Sound Lab shortcut", async () => {
-  const source = await readFile(new URL("../js/machine.js", import.meta.url), "utf8");
+  const source = await readFile(
+    new URL("../js/machine.js", import.meta.url),
+    "utf8",
+  );
   const homeStart = source.indexOf("function showHome()");
   const homeEnd = source.indexOf("\n  function showMessage", homeStart);
-  assert.ok(homeStart >= 0 && homeEnd > homeStart, "home renderer is available");
+  assert.ok(
+    homeStart >= 0 && homeEnd > homeStart,
+    "home renderer is available",
+  );
   const homeRenderer = source.slice(homeStart, homeEnd);
   assert.match(homeRenderer, /data-home-action="collection"/);
   assert.match(homeRenderer, /data-home-action="search"/);
   assert.match(homeRenderer, /data-home-action="audio"/);
-  assert.doesNotMatch(homeRenderer, /data-home-action="installation"|SOUND LAB/);
+  assert.doesNotMatch(
+    homeRenderer,
+    /data-home-action="installation"|SOUND LAB/,
+  );
   assert.match(source, /if \(category === "sound"\) openSoundscape\(\)/);
   assert.match(source, /function openSoundscape\(\)/);
 });
@@ -1105,9 +1114,15 @@ test("Memory Weave exposes all documentary and relationship entries in its eight
   assert.doesNotMatch(actionMap, /SCENE_TRACE_ACTION_PRIORITY/);
   assert.match(actionMap, /spot\\?\.traceOrder/);
   assert.match(host, /resolveCabinetTraceActions/);
-  assert.ok(world.scenes.find((scene) => scene.id === "memory-weave").spots.every((spot) =>
-    Number.isInteger(spot.traceOrder) && typeof spot.shortLabel === "string"
-  ));
+  assert.ok(
+    world.scenes
+      .find((scene) => scene.id === "memory-weave")
+      .spots.every(
+        (spot) =>
+          Number.isInteger(spot.traceOrder) &&
+          typeof spot.shortLabel === "string",
+      ),
+  );
   assert.match(host, /data-game-hotspot/);
   assert.match(host, /performHotspot\(spotId\)/);
   assert.doesNotMatch(host, /openArchiveEndpoint/);
@@ -1149,7 +1164,6 @@ test("physical bays show scene actions only during gameplay and restore archive 
   assert.match(css, /\.product-label/);
 });
 
-
 test("artifact windows use the responsive desktop surface without a width-mode toggle", async () => {
   const [html, machine, artifactCss, wideCss, soundCss] = await Promise.all([
     readFile(new URL("../index.html", import.meta.url), "utf8"),
@@ -1159,7 +1173,10 @@ test("artifact windows use the responsive desktop surface without a width-mode t
     readFile(new URL("../css/sound-lab.css", import.meta.url), "utf8"),
   ]);
   assert.doesNotMatch(html, /artifact-width-toggle/);
-  assert.doesNotMatch(machine, /artifactWidthToggle|ARTIFACT_WIDTH_MODE_KEY|setArtifactWideMode/);
+  assert.doesNotMatch(
+    machine,
+    /artifactWidthToggle|ARTIFACT_WIDTH_MODE_KEY|setArtifactWideMode/,
+  );
   assert.ok(artifactCss.includes("width: min(1240px, calc(100vw - 48px))"));
   assert.doesNotMatch(wideCss, /artifact-window--wide|artifact-width-toggle/);
   assert.ok(soundCss.includes("height: calc(73dvh - 20px)"));
@@ -1168,13 +1185,27 @@ test("artifact windows use the responsive desktop surface without a width-mode t
   assert.ok(soundCss.includes("overflow-y: auto;"));
   assert.ok(soundCss.includes("background: transparent;"));
   assert.ok(soundCss.includes("pointer-events: none !important;"));
-  assert.match(soundCss, /#home-button\s*\{\s*pointer-events: auto !important;/);
+  assert.match(
+    soundCss,
+    /#home-button\s*\{\s*pointer-events: auto !important;/,
+  );
   assert.match(machine, /function setSoundLabBackgroundIsolation\(enabled\)/);
-  assert.match(machine, /node\.inert = true;[\s\S]*?node\.style\.pointerEvents = "none"/);
+  assert.match(
+    machine,
+    /node\.inert = true;[\s\S]*?node\.style\.pointerEvents = "none"/,
+  );
   assert.match(machine, /home\.style\.pointerEvents = "auto"/);
-  assert.match(machine, /setSoundLabBackgroundIsolation\(false\);[\s\S]*?JIHANKI_SOUNDSCAPE\.dispose/);
-  assert.match(machine, /setSoundLabBackgroundIsolation\(true\);[\s\S]*?suppressForPanel/);
-  assert.ok(soundCss.includes("#artifact:has(.sound-installation) .artifact-window"));
+  assert.match(
+    machine,
+    /setSoundLabBackgroundIsolation\(false\);[\s\S]*?JIHANKI_SOUNDSCAPE\.dispose/,
+  );
+  assert.match(
+    machine,
+    /setSoundLabBackgroundIsolation\(true\);[\s\S]*?suppressForPanel/,
+  );
+  assert.ok(
+    soundCss.includes("#artifact:has(.sound-installation) .artifact-window"),
+  );
   assert.ok(soundCss.includes("width: min(1240px, calc(100vw - 48px))"));
 });
 
@@ -1184,7 +1215,11 @@ test("Sound Lab remains behind the physical SOUND slot and uses a distinct works
     readFile(new URL("../js/soundscape.js", import.meta.url), "utf8"),
   ]);
   assert.ok(machine.includes('if (category === "sound") openSoundscape()'));
-  assert.ok(machine.includes('openSystemPanel("ACOUSTIC FIELD", window.JIHANKI_SOUNDSCAPE.render()'));
+  assert.ok(
+    machine.includes(
+      'openSystemPanel("ACOUSTIC FIELD", window.JIHANKI_SOUNDSCAPE.render()',
+    ),
+  );
   assert.match(soundscape, /SOUND LAB/);
   assert.match(machine, /class="home-audio-icon"/);
   assert.match(machine, /home-audio-muted-mark/);

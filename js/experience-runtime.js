@@ -64,10 +64,7 @@
     "archive-view-available"({ record, affordance }) {
       const machine = root.JIHANKI_MACHINE;
       const view = affordance?.view || "constellations";
-      const availability = machine?.canOpenAtlasFromRecord?.(
-        view,
-        record?.id,
-      );
+      const availability = machine?.canOpenAtlasFromRecord?.(view, record?.id);
       return availability?.available
         ? { available: true }
         : {
@@ -92,13 +89,17 @@
   ]);
 
   const escapeHTML = (value) =>
-    String(value ?? "").replace(/[&<>"']/g, (character) => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;",
-    })[character]);
+    String(value ?? "").replace(
+      /[&<>"']/g,
+      (character) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;",
+        })[character],
+    );
 
   function allProfiles(value = root.JIHANKI_EXPERIENCE_PROFILES) {
     return value && Array.isArray(value.profiles) ? value.profiles : [];
@@ -136,9 +137,13 @@
         return;
       }
       for (const key of Object.keys(profile)) {
-        if (!PROFILE_KEYS.has(key)) errors.push(path + " has unsupported field " + key);
+        if (!PROFILE_KEYS.has(key))
+          errors.push(path + " has unsupported field " + key);
       }
-      if (typeof profile.id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(profile.id)) {
+      if (
+        typeof profile.id !== "string" ||
+        !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(profile.id)
+      ) {
         errors.push(path + ".id is invalid");
       } else if (profileIds.has(profile.id)) {
         errors.push(path + ".id is duplicated");
@@ -151,34 +156,54 @@
         errors.push(path + ".entity must be a typed reference");
       } else {
         for (const key of Object.keys(entity)) {
-          if (!ENTITY_KEYS.has(key)) errors.push(path + ".entity has unsupported field " + key);
+          if (!ENTITY_KEYS.has(key))
+            errors.push(path + ".entity has unsupported field " + key);
         }
-        if (entity.kind !== "record" || typeof entity.id !== "string" || !entity.id.trim()) {
+        if (
+          entity.kind !== "record" ||
+          typeof entity.id !== "string" ||
+          !entity.id.trim()
+        ) {
           errors.push(path + ".entity must reference a canonical record ID");
         } else {
-          if (entityIds.has(entity.id)) errors.push(path + ".entity has more than one profile");
+          if (entityIds.has(entity.id))
+            errors.push(path + ".entity has more than one profile");
           entityIds.add(entity.id);
           if (knownRecordIds && !knownRecordIds.has(entity.id)) {
-            errors.push(path + " references missing archive record " + entity.id);
+            errors.push(
+              path + " references missing archive record " + entity.id,
+            );
           }
         }
       }
 
-      if (!Array.isArray(profile.affordances) || profile.affordances.length < 1 || profile.affordances.length > 8) {
+      if (
+        !Array.isArray(profile.affordances) ||
+        profile.affordances.length < 1 ||
+        profile.affordances.length > 8
+      ) {
         errors.push(path + ".affordances must contain between 1 and 8 entries");
         return;
       }
       const affordanceIds = new Set();
       profile.affordances.forEach((affordance, affordanceIndex) => {
         const affordancePath = path + ".affordances[" + affordanceIndex + "]";
-        if (!affordance || typeof affordance !== "object" || Array.isArray(affordance)) {
+        if (
+          !affordance ||
+          typeof affordance !== "object" ||
+          Array.isArray(affordance)
+        ) {
           errors.push(affordancePath + " must be an object");
           return;
         }
         for (const key of Object.keys(affordance)) {
-          if (!AFFORDANCE_KEYS.has(key)) errors.push(affordancePath + " has unsupported field " + key);
+          if (!AFFORDANCE_KEYS.has(key))
+            errors.push(affordancePath + " has unsupported field " + key);
         }
-        if (typeof affordance.id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(affordance.id)) {
+        if (
+          typeof affordance.id !== "string" ||
+          !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(affordance.id)
+        ) {
           errors.push(affordancePath + ".id is invalid");
         } else if (affordanceIds.has(affordance.id)) {
           errors.push(affordancePath + ".id is duplicated in its profile");
@@ -186,7 +211,10 @@
           affordanceIds.add(affordance.id);
         }
         for (const field of ["label", "description", "unavailableText"]) {
-          if (typeof affordance[field] !== "string" || !affordance[field].trim()) {
+          if (
+            typeof affordance[field] !== "string" ||
+            !affordance[field].trim()
+          ) {
             errors.push(affordancePath + "." + field + " is required");
           }
         }
@@ -195,17 +223,30 @@
           errors.push(affordancePath + ".handlerId is not registered");
         } else {
           if (affordance.persistence !== handler.persistence) {
-            errors.push(affordancePath + ".persistence does not match its handler");
+            errors.push(
+              affordancePath + ".persistence does not match its handler",
+            );
           }
           if (affordance.returnContext !== handler.returnContext) {
-            errors.push(affordancePath + ".returnContext does not match its handler");
+            errors.push(
+              affordancePath + ".returnContext does not match its handler",
+            );
           }
         }
         if (affordance.handlerId === "machine.open-record-atlas-view") {
-          if (affordance.view !== "territory" && affordance.view !== "chronicle")
-            errors.push(affordancePath + ".view must be territory or chronicle for the Atlas-view handler");
+          if (
+            affordance.view !== "territory" &&
+            affordance.view !== "chronicle"
+          )
+            errors.push(
+              affordancePath +
+                ".view must be territory or chronicle for the Atlas-view handler",
+            );
         } else if (affordance.view != null) {
-          errors.push(affordancePath + ".view is only supported by the Atlas-view handler");
+          errors.push(
+            affordancePath +
+              ".view is only supported by the Atlas-view handler",
+          );
         }
         if (!Array.isArray(affordance.preconditions)) {
           errors.push(affordancePath + ".preconditions must be an array");
@@ -213,10 +254,18 @@
           const seen = new Set();
           for (const precondition of affordance.preconditions) {
             if (!PRECONDITIONS[precondition]) {
-              errors.push(affordancePath + " has unknown precondition " + String(precondition));
+              errors.push(
+                affordancePath +
+                  " has unknown precondition " +
+                  String(precondition),
+              );
             }
             if (seen.has(precondition)) {
-              errors.push(affordancePath + " repeats precondition " + String(precondition));
+              errors.push(
+                affordancePath +
+                  " repeats precondition " +
+                  String(precondition),
+              );
             }
             seen.add(precondition);
           }
@@ -285,11 +334,11 @@
           descriptionId +
           '"' +
           (affordance.available ? "" : " disabled") +
-          "><span class=\"archive-experience-action-label\">" +
+          '><span class="archive-experience-action-label">' +
           escapeHTML(affordance.label) +
-          "</span><small id=\"" +
+          '</span><small id="' +
           descriptionId +
-          "\" class=\"archive-experience-action-description\">" +
+          '" class="archive-experience-action-description">' +
           escapeHTML(
             affordance.available
               ? affordance.description
@@ -341,7 +390,8 @@
       return { accepted: false, reason: "handler-not-registered" };
     }
     const result = handler.execute({ record, profile, affordance });
-    if (!result?.accepted) return result || { accepted: false, reason: "handler-rejected" };
+    if (!result?.accepted)
+      return result || { accepted: false, reason: "handler-rejected" };
     root.JIHANKI_EVENTS?.record?.("experience-affordance-used", {
       profileId,
       affordanceId,

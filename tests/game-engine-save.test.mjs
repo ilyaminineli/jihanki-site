@@ -578,7 +578,6 @@ test("an existing production save always wins over a legacy ESM save", async () 
   );
 });
 
-
 test("import rejects malformed envelope metadata without changing current save or backup", async () => {
   const api = await apiPromise;
   const storage = new MemoryStorage();
@@ -602,10 +601,16 @@ test("import rejects malformed envelope metadata without changing current save o
     assert.equal(
       result.accepted,
       false,
-      "invalid envelope " + index + " must be rejected: " + JSON.stringify(invalid),
+      "invalid envelope " +
+        index +
+        " must be rejected: " +
+        JSON.stringify(invalid),
     );
     assert.equal(storage.getItem("jihanki.game-engine.save.v1"), beforeSave);
-    assert.equal(storage.getItem("jihanki.game-engine.backup.v1"), beforeBackup);
+    assert.equal(
+      storage.getItem("jihanki.game-engine.backup.v1"),
+      beforeBackup,
+    );
     assert.deepEqual(plain(engine.getSnapshot().inventoryObjectIds), ["paper"]);
   }
 });
@@ -648,8 +653,5 @@ test("export includes only persistent inventory and remains importable", async (
   const exported = JSON.parse(engine.exportSave());
   assert.deepEqual(plain(exported.state.inventoryObjectIds), ["paper"]);
   assert.equal(engine.importSave(exported).accepted, true);
-  assert.deepEqual(
-    plain(engine.getSnapshot().inventoryObjectIds),
-    ["paper"],
-  );
+  assert.deepEqual(plain(engine.getSnapshot().inventoryObjectIds), ["paper"]);
 });

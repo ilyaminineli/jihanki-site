@@ -182,7 +182,10 @@ test("the active modular world schema matches the production engine vocabulary",
   assert.ok(schema.$defs.spot.properties.action.enum.includes("connect"));
   assert.ok(schema.$defs.spot.properties.action.enum.includes("operate"));
   assert.equal(schema.properties.mechanisms.type, "array");
-  assert.equal(schema.$defs.mechanismInput.properties.operation.const, "toggle");
+  assert.equal(
+    schema.$defs.mechanismInput.properties.operation.const,
+    "toggle",
+  );
   assert.ok(
     schema.$defs.condition.properties.type.enum.includes(
       "archive-record-viewed",
@@ -316,7 +319,6 @@ test("Three Marks distinguishes incomplete, misaligned and correct states and pr
   );
 });
 
-
 test("Three Marks resolves a complete four-state mechanism and records every deterministic transition", async () => {
   const api = await loadApi();
   const world = JSON.parse(
@@ -324,9 +326,11 @@ test("Three Marks resolves a complete four-state mechanism and records every det
   );
   const engine = api.create({ world });
   const current = () =>
-    engine.getSnapshot().mechanisms.find(
-      (mechanism) => mechanism.id === "return-channel-three-marks",
-    );
+    engine
+      .getSnapshot()
+      .mechanisms.find(
+        (mechanism) => mechanism.id === "return-channel-three-marks",
+      );
   assert.equal(current().stateId, "relay-off-steady");
   assert.deepEqual(plain(current().values), {
     relayPowered: false,
@@ -347,11 +351,16 @@ test("Three Marks resolves a complete four-state mechanism and records every det
     assert.equal(current().stateId, stateId);
   }
 
-  const recorded = engine.getSnapshot().eventLog.filter(
-    (event) => event.type === "machine-mechanism-transition",
-  );
+  const recorded = engine
+    .getSnapshot()
+    .eventLog.filter((event) => event.type === "machine-mechanism-transition");
   assert.deepEqual(
-    plain(recorded.map((event) => [event.detail.fromStateId, event.detail.toStateId])),
+    plain(
+      recorded.map((event) => [
+        event.detail.fromStateId,
+        event.detail.toStateId,
+      ]),
+    ),
     [
       ["relay-off-steady", "relay-on-steady"],
       ["relay-on-steady", "relay-on-three-rest"],

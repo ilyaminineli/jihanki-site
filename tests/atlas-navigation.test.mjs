@@ -381,7 +381,11 @@ test("Atlas source records have a contextual Back action while X remains a close
     /artifactClose\?\.addEventListener\("click", playCabinetPressCue\)/,
   );
   assert.ok(machine.includes("atlasReturnContext = null;"));
-  assert.ok(machine.includes("if (!preserveExperienceReturn) experienceReturnContext = null;"));
+  assert.ok(
+    machine.includes(
+      "if (!preserveExperienceReturn) experienceReturnContext = null;",
+    ),
+  );
   assert.ok(machine.includes('applyTransition("CLOSE_OVERLAY")'));
 });
 
@@ -408,23 +412,38 @@ test("Home exposes Atlas as the archive entry and removes the duplicate timeline
   assert.match(machine, /function openAtlas\(/);
 });
 
-
 test("Atlas controls use the cabinet press cue and closing a trace restarts ambient audio", async () => {
   const machine = await readFile(
     new URL("../js/machine.js", import.meta.url),
     "utf8",
   );
-  assert.match(machine, /function playCabinetPressCue\(sourceControl\)[\s\S]*?sfx\?\.\("button", sourceControl\)/);
-  const cueStart = machine.indexOf('  artifactContent.addEventListener(\n    "click",');
-  const cueEnd = machine.indexOf('  artifactContent.addEventListener("click"', cueStart + 20);
+  assert.match(
+    machine,
+    /function playCabinetPressCue\(sourceControl\)[\s\S]*?sfx\?\.\("button", sourceControl\)/,
+  );
+  const cueStart = machine.indexOf(
+    '  artifactContent.addEventListener(\n    "click",',
+  );
+  const cueEnd = machine.indexOf(
+    '  artifactContent.addEventListener("click"',
+    cueStart + 20,
+  );
   assert.ok(cueStart >= 0 && cueEnd > cueStart);
   const cueHandler = machine.slice(cueStart, cueEnd);
   assert.match(cueHandler, /\.atlas-shell button/);
   assert.match(cueHandler, /playCabinetPressCue\(control\)/);
-  const atlasViewStart = machine.indexOf('const atlasView = event.target.closest("[data-atlas-view]")');
-  const atlasViewEnd = machine.indexOf('const atlasRecord = event.target.closest("[data-atlas-record]")', atlasViewStart);
+  const atlasViewStart = machine.indexOf(
+    'const atlasView = event.target.closest("[data-atlas-view]")',
+  );
+  const atlasViewEnd = machine.indexOf(
+    'const atlasRecord = event.target.closest("[data-atlas-record]")',
+    atlasViewStart,
+  );
   assert.ok(atlasViewStart >= 0 && atlasViewEnd > atlasViewStart);
-  assert.doesNotMatch(machine.slice(atlasViewStart, atlasViewEnd), /playCabinetPressCue/);
+  assert.doesNotMatch(
+    machine.slice(atlasViewStart, atlasViewEnd),
+    /playCabinetPressCue/,
+  );
 
   const closeStart = machine.indexOf("function closeArtifact(");
   const closeEnd = machine.indexOf("function bindImageFallback", closeStart);

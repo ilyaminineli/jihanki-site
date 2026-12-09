@@ -268,7 +268,9 @@ test("Sound Lab mobile stylesheet provides 44px targets and removes nested recor
     "utf8",
   );
   const compact = css.split(/\s+/).join("");
-  const mobileStart = css.lastIndexOf("@container sound-lab (max-width: 759px)");
+  const mobileStart = css.lastIndexOf(
+    "@container sound-lab (max-width: 759px)",
+  );
   const mobile = css
     .slice(mobileStart < 0 ? 0 : mobileStart)
     .split(/\s+/)
@@ -294,7 +296,9 @@ test("Sound Lab mobile stylesheet provides 44px targets and removes nested recor
     );
   }
   assert.ok(
-    mobile.includes(".sound-field-layout{grid-template-columns:minmax(0,1fr);}"),
+    mobile.includes(
+      ".sound-field-layout{grid-template-columns:minmax(0,1fr);}",
+    ),
     "narrow containers collapse the field layout to one column",
   );
   assert.ok(
@@ -302,11 +306,15 @@ test("Sound Lab mobile stylesheet provides 44px targets and removes nested recor
     "narrow containers remove nested record scrolling",
   );
   assert.ok(
-    mobile.includes(".sound-layer-controls{grid-template-columns:repeat(2,minmax(0,1fr));}"),
+    mobile.includes(
+      ".sound-layer-controls{grid-template-columns:repeat(2,minmax(0,1fr));}",
+    ),
     "narrow containers reflow the instrument controls",
   );
   assert.ok(
-    compact.includes(".sound-layer-controls>button{min-width:0;min-height:46px"),
+    compact.includes(
+      ".sound-layer-controls>button{min-width:0;min-height:46px",
+    ),
     "instrument buttons retain comfortable touch targets",
   );
   assert.ok(

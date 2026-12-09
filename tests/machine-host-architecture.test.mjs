@@ -572,12 +572,21 @@ test("the existing artifact window uses a responsive desktop reading surface by 
   const gameDialogStyles = await readProjectFile("css/game-dialog.css");
 
   assert.doesNotMatch(html, /artifact-width-toggle/);
-  assert.ok(html.includes('role="group"') && html.includes('aria-label="Machine window controls"'));
+  assert.ok(
+    html.includes('role="group"') &&
+      html.includes('aria-label="Machine window controls"'),
+  );
   assert.match(html, /id="artifact-close"/);
-  assert.doesNotMatch(machine, /artifactWidthToggle|ARTIFACT_WIDTH_MODE_KEY|setArtifactWideMode|artifact-window--wide/);
+  assert.doesNotMatch(
+    machine,
+    /artifactWidthToggle|ARTIFACT_WIDTH_MODE_KEY|setArtifactWideMode|artifact-window--wide/,
+  );
   assert.ok(artifactStyles.includes("width: min(1240px, calc(100vw - 48px))"));
   assert.ok(wideStyles.includes(".artifact-window"));
-  assert.doesNotMatch(wideStyles, /artifact-window--wide|artifact-width-toggle/);
+  assert.doesNotMatch(
+    wideStyles,
+    /artifact-window--wide|artifact-width-toggle/,
+  );
   assert.match(mediaRecordStyles, /media-record-controls/);
   assert.match(chronologyStyles, /temporal-timeline/);
   assert.match(relationStyles, /map-place-index/);
@@ -617,20 +626,35 @@ test("the machine opens the geographic Places map by default", async () => {
 
 test("the machine exposes a guarded contextual Atlas adapter with an exact source-record return", async () => {
   const machine = await readProjectFile("js/machine.js");
-  assert.ok(machine.includes("function canOpenAtlasFromRecord(view, recordId)"));
+  assert.ok(
+    machine.includes("function canOpenAtlasFromRecord(view, recordId)"),
+  );
   assert.ok(machine.includes("canOpenAtlasFromRecord,"));
   assert.ok(machine.includes('String(activeArtifact?.item?.id || "") !== id'));
-  const admissionStart = machine.indexOf("function canOpenAtlasFromRecord(view, recordId)");
-  const admissionEnd = machine.indexOf("function openAtlasFromRecord(view, state, recordId)", admissionStart);
+  const admissionStart = machine.indexOf(
+    "function canOpenAtlasFromRecord(view, recordId)",
+  );
+  const admissionEnd = machine.indexOf(
+    "function openAtlasFromRecord(view, state, recordId)",
+    admissionStart,
+  );
   const admissionSource = machine.slice(admissionStart, admissionEnd);
   assert.ok(!admissionSource.includes('artifact.classList.contains("open")'));
-  assert.ok(machine.includes("function openAtlasFromRecord(view, state, recordId)"));
+  assert.ok(
+    machine.includes("function openAtlasFromRecord(view, state, recordId)"),
+  );
   assert.ok(machine.includes('String(activeArtifact?.item?.id || "") !== id'));
   assert.ok(machine.includes("openAtlasFromRecord,"));
   assert.ok(machine.includes("function returnToExperienceRecord()"));
   assert.ok(machine.includes("if (!rememberAtlasReturn()) return false;"));
   assert.ok(machine.includes("openItem(record);"));
   assert.ok(machine.includes("data-return-experience-record"));
-  assert.ok(machine.includes("window.JIHANKI_EXPERIENCE?.renderForRecord?.(item.id)"));
-  assert.ok(machine.includes("preserveExperienceReturn: options.preserveExperienceReturn === true"));
+  assert.ok(
+    machine.includes("window.JIHANKI_EXPERIENCE?.renderForRecord?.(item.id)"),
+  );
+  assert.ok(
+    machine.includes(
+      "preserveExperienceReturn: options.preserveExperienceReturn === true",
+    ),
+  );
 });

@@ -28,10 +28,19 @@ test("system panels name the shared dialog without injecting a duplicate visible
     html,
     /id="artifact"[\s\S]*?role="dialog"[\s\S]*?aria-modal="true"/,
   );
-  assert.match(machine, /artifactContent\.innerHTML =\s*'<div class="exploration-panel">' \+ content/);
+  assert.match(
+    machine,
+    /artifactContent\.innerHTML =\s*'<div class="exploration-panel">' \+ content/,
+  );
   assert.doesNotMatch(machine, /artifact-dialog-title|exploration-heading/);
-  assert.match(machine, /setAttribute\("aria-label", String\(title \|\| "JIHANKI machine window"\)\)/);
-  assert.match(machine, /setAttribute\("aria-label", "JIHANKI machine window"\)/);
+  assert.match(
+    machine,
+    /setAttribute\("aria-label", String\(title \|\| "JIHANKI machine window"\)\)/,
+  );
+  assert.match(
+    machine,
+    /setAttribute\("aria-label", "JIHANKI machine window"\)/,
+  );
   assert.match(machine, /removeAttribute\("aria-labelledby"\)/);
 });
 test("Pocket truth-layer text meets WCAG AA contrast against the artifact surface", async () => {

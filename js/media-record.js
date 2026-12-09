@@ -345,12 +345,16 @@
         if (result?.catch)
           result.catch(() => {
             releaseFailedPlayback();
-            showRetry("PLAYBACK COULD NOT START. CHECK THE MEDIA FILE AND TRY AGAIN.");
+            showRetry(
+              "PLAYBACK COULD NOT START. CHECK THE MEDIA FILE AND TRY AGAIN.",
+            );
           });
         return result;
       } catch (_) {
         releaseFailedPlayback();
-        showRetry("PLAYBACK COULD NOT START. CHECK THE MEDIA FILE AND TRY AGAIN.");
+        showRetry(
+          "PLAYBACK COULD NOT START. CHECK THE MEDIA FILE AND TRY AGAIN.",
+        );
         return null;
       }
     }
@@ -394,20 +398,23 @@
       if (shouldMute) window.JIHANKI_AUDIO?.setMediaMuted?.(media, true);
       else {
         if (window.JIHANKI_AUDIO?.isMuted?.()) {
-          setStatus("GLOBAL SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL.");
+          setStatus(
+            "GLOBAL SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL.",
+          );
           return;
         }
         media.volume = lastVolume || 0.7;
         window.JIHANKI_AUDIO?.setMediaMuted?.(media, false);
       }
-      if (!window.JIHANKI_AUDIO?.setMediaMuted)
-        media.muted = shouldMute;
+      if (!window.JIHANKI_AUDIO?.setMediaMuted) media.muted = shouldMute;
       updateVolume();
     });
     volume?.addEventListener("input", () => {
       const next = Math.max(0, Math.min(1, Number(volume.value)));
       if (window.JIHANKI_AUDIO?.isMuted?.()) {
-        setStatus("GLOBAL SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL.");
+        setStatus(
+          "GLOBAL SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL.",
+        );
         updateVolume();
         return;
       }

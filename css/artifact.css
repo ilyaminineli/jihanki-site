@@ -261,26 +261,14 @@
   max-width: 100%;
   padding: clamp(18px, 2.5vw, 36px);
 }
-#artifact
-  .artifact-window
-  #artifact-content
-  .artifact-text,
-#artifact
-  .artifact-window
-  #artifact-content
-  .markdown-rendered {
+#artifact .artifact-window #artifact-content .artifact-text,
+#artifact .artifact-window #artifact-content .markdown-rendered {
   max-width: 108ch;
 }
-#artifact
-  .artifact-window
-  #artifact-content
-  .media-record {
+#artifact .artifact-window #artifact-content .media-record {
   max-width: 1200px;
 }
-#artifact
-  .artifact-window
-  #artifact-content
-  .voicebank-artifact {
+#artifact .artifact-window #artifact-content .voicebank-artifact {
   max-width: 1100px;
 }
 
@@ -303,67 +291,26 @@
   width: 100%;
   max-width: none;
 }
-#artifact
-  .artifact-window
-  #artifact-content
-  .archive-document-notice,
-#artifact
-  .artifact-window
-  #artifact-content
-  .archive-document-section
-  p,
-#artifact
-  .artifact-window
-  #artifact-content
-  .archive-document-section
-  li,
+#artifact .artifact-window #artifact-content .archive-document-notice,
+#artifact .artifact-window #artifact-content .archive-document-section p,
+#artifact .artifact-window #artifact-content .archive-document-section li,
 #artifact
   .artifact-window
   #artifact-content
   .archive-document-section
   blockquote,
-#artifact
-  .artifact-window
-  #artifact-content
-  .archive-document-credits
-  li,
-#artifact
-  .artifact-window
-  #artifact-content
-  .archive-document-testimony
-  li,
+#artifact .artifact-window #artifact-content .archive-document-credits li,
+#artifact .artifact-window #artifact-content .archive-document-testimony li,
 #artifact
   .artifact-window
   #artifact-content
   .archive-document-testimony
   blockquote,
-#artifact
-  .artifact-window
-  #artifact-content
-  .archive-document-testimony
-  li
-  p,
-#artifact
-  .artifact-window
-  #artifact-content
-  .archive-document-notes
-  li,
-#artifact
-  .artifact-window
-  #artifact-content
-  .archive-document-evidence
-  li,
-#artifact
-  .artifact-window
-  #artifact-content
-  .archive-document-citations
-  li,
-#artifact
-  .artifact-window
-  #artifact-content
-  .archive-document-citations
-  li
-  p {
+#artifact .artifact-window #artifact-content .archive-document-testimony li p,
+#artifact .artifact-window #artifact-content .archive-document-notes li,
+#artifact .artifact-window #artifact-content .archive-document-evidence li,
+#artifact .artifact-window #artifact-content .archive-document-citations li,
+#artifact .artifact-window #artifact-content .archive-document-citations li p {
   max-width: 108ch;
 }
 
@@ -408,7 +355,6 @@
   overflow-wrap: anywhere;
 }
 @media (max-width: 760px) {
-  
   #artifact .artifact-window {
     width: min(720px, calc(100vw - 24px));
     max-width: 100%;
@@ -439,114 +385,59 @@
 }
 
 /* Artifact metadata is reading content too; do not leave technical labels at 7–9px. */
-#artifact
-  .artifact-window
-  #artifact-content
-  .artifact-meta {
+#artifact .artifact-window #artifact-content .artifact-meta {
   font-size: 13px;
   line-height: 1.65;
 }
-#artifact
-  .artifact-window
-  #artifact-content
-  .media-record-kicker,
-#artifact
-  .artifact-window
-  #artifact-content
-  .media-record-description-label,
-#artifact
-  .artifact-window
-  #artifact-content
-  .media-record-credits-label {
+#artifact .artifact-window #artifact-content .media-record-kicker,
+#artifact .artifact-window #artifact-content .media-record-description-label,
+#artifact .artifact-window #artifact-content .media-record-credits-label {
   font-size: 12px;
   line-height: 1.5;
   letter-spacing: 0.06em;
 }
-#artifact
-  .artifact-window
-  #artifact-content
-  .media-record-description
-  p {
+#artifact .artifact-window #artifact-content .media-record-description p {
   font-size: 17px;
   line-height: 1.75;
 }
-#artifact
-  .artifact-window
-  #artifact-content
-  .media-record-voices {
+#artifact .artifact-window #artifact-content .media-record-voices {
   font-size: 12px;
   line-height: 1.6;
   letter-spacing: 0.04em;
 }
-#artifact
-  .artifact-window
-  #artifact-content
-  .media-record-credit
-  dt {
+#artifact .artifact-window #artifact-content .media-record-credit dt {
   font-size: 12px;
   line-height: 1.6;
 }
-#artifact
-  .artifact-window
-  #artifact-content
-  .media-record-credit
-  dd {
+#artifact .artifact-window #artifact-content .media-record-credit dd {
   font-size: 14px;
   line-height: 1.65;
 }
-#artifact
-  .artifact-window
-  #artifact-content
-  .media-record-meta {
+#artifact .artifact-window #artifact-content .media-record-meta {
   font-size: 12px;
   line-height: 1.55;
 }
-#artifact
-  .artifact-window
-  #artifact-content
-  .media-record-meta
-  small {
+#artifact .artifact-window #artifact-content .media-record-meta small {
   font-size: 12px;
 }
-#artifact
-  .artifact-window
-  #artifact-content
-  .media-record-meta
-  b {
+#artifact .artifact-window #artifact-content .media-record-meta b {
   font-size: 13px;
 }
-#artifact
-  .artifact-window
-  #artifact-content
-  .media-record-time {
+#artifact .artifact-window #artifact-content .media-record-time {
   font-size: 14px;
   gap: 7px;
 }
-#artifact
-  .artifact-window
-  #artifact-content
-  .media-load-status,
-#artifact
-  .artifact-window
-  #artifact-content
-  .media-load-status
-  button {
+#artifact .artifact-window #artifact-content .media-load-status,
+#artifact .artifact-window #artifact-content .media-load-status button {
   font-size: 12px;
   line-height: 1.5;
 }
-#artifact
-  .artifact-window
-  #artifact-content
-  .media-record-control {
+#artifact .artifact-window #artifact-content .media-record-control {
   width: 44px;
   min-width: 44px;
   height: 44px;
 }
-#artifact
-  .artifact-window
-  #artifact-content
-  .media-record-control
-  svg {
+#artifact .artifact-window #artifact-content .media-record-control svg {
   width: 17px;
   height: 17px;
 }
@@ -835,20 +726,11 @@
   }
 }
 @media (min-width: 761px) {
-  #artifact
-    .artifact-window
-    #artifact-content
-    .note-document-header,
-  #artifact
-    .artifact-window
-    #artifact-content
-    .note-callout {
+  #artifact .artifact-window #artifact-content .note-document-header,
+  #artifact .artifact-window #artifact-content .note-callout {
     max-width: 104ch;
   }
-  #artifact
-    .artifact-window
-    #artifact-content
-    .note-gallery {
+  #artifact .artifact-window #artifact-content .note-gallery {
     max-width: 1100px;
   }
 }

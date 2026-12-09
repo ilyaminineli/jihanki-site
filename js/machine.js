@@ -72,9 +72,11 @@
         document.getElementById("memory-button"),
         document.getElementById("game-action-buttons"),
       ].filter(Boolean);
-      const nodes = [...new Set(
-        roots.flatMap((root) => [root, ...root.querySelectorAll("*")]),
-      )];
+      const nodes = [
+        ...new Set(
+          roots.flatMap((root) => [root, ...root.querySelectorAll("*")]),
+        ),
+      ];
       soundLabIsolationSnapshot = nodes.map((node) => ({
         node,
         inert: node.inert,
@@ -457,7 +459,9 @@
       '<path class="home-audio-speaker" d="M4 9h3l5-4v14l-5-4H4z"></path>' +
       '<path class="home-audio-wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"></path>' +
       '<path class="home-audio-muted-mark" d="m16 9 5 6m0-6-5 6"></path>' +
-      "</svg><span class=\"sr-only\">" + soundLabel + "</span></button></div>" +
+      '</svg><span class="sr-only">' +
+      soundLabel +
+      "</span></button></div>" +
       "</div>";
     announce(
       "JIHANKI home. Atlas of Traces, collection, search and archive sound through the SOUND slot. " +
@@ -536,7 +540,10 @@
     artifact.classList.add("open");
     artifact.setAttribute("aria-hidden", "false");
     artifact.removeAttribute("aria-labelledby");
-    artifact.setAttribute("aria-label", String(title || "JIHANKI machine window"));
+    artifact.setAttribute(
+      "aria-label",
+      String(title || "JIHANKI machine window"),
+    );
     try {
       artifactClose?.focus({ preventScroll: true });
     } catch (_) {
@@ -699,10 +706,7 @@
   function canOpenAtlasFromRecord(view, recordId) {
     const id = String(recordId || "").trim();
     const record = byId(id);
-    if (
-      !record ||
-      String(activeArtifact?.item?.id || "") !== id
-    ) {
+    if (!record || String(activeArtifact?.item?.id || "") !== id) {
       return { available: false, reason: "source-record-not-open" };
     }
     if (maintenanceActive)
@@ -713,7 +717,8 @@
     ) {
       return { available: false, reason: "transaction-busy" };
     }
-    const allowed = window.JIHANKI_ATLAS?.views?.().map((entry) => entry.id) || [];
+    const allowed =
+      window.JIHANKI_ATLAS?.views?.().map((entry) => entry.id) || [];
     if (!allowed.includes(view))
       return { available: false, reason: "unsupported-atlas-view" };
     return { available: true, reason: null };
@@ -728,7 +733,11 @@
     experienceReturnContext = { recordId: id, title: record.title || id };
     openAtlas(
       view,
-      { ...(state && typeof state === "object" ? state : {}), recordId: id, focusRecordId: id },
+      {
+        ...(state && typeof state === "object" ? state : {}),
+        recordId: id,
+        focusRecordId: id,
+      },
       { preserveExperienceReturn: true },
     );
     if (!artifact.classList.contains("open") || currentView !== "atlas") {
@@ -833,7 +842,11 @@
       .forEach(bindImageFallback);
   }
   function openSoundscape() {
-    openSystemPanel("ACOUSTIC FIELD", window.JIHANKI_SOUNDSCAPE.render(), "reading");
+    openSystemPanel(
+      "ACOUSTIC FIELD",
+      window.JIHANKI_SOUNDSCAPE.render(),
+      "reading",
+    );
     setSoundLabBackgroundIsolation(true);
     // The Sound Lab is silent until a source is played; playback sessions,
     // not the panel shell, decide when the machine BGM should duck.
@@ -926,7 +939,10 @@
     updateCreditDisplay();
   }
 
-  function closeArtifact({ preserveMapReturn = false, preserveExperienceReturn = false } = {}) {
+  function closeArtifact({
+    preserveMapReturn = false,
+    preserveExperienceReturn = false,
+  } = {}) {
     const wasOpen = artifact.classList.contains("open");
     const closedGameDialogId = wasOpen ? activeGameDialogId : null;
     const restoreGameAudioState =
@@ -2225,7 +2241,9 @@
     true,
   );
   artifactContent.addEventListener("click", (event) => {
-    const experienceReturn = event.target.closest("[data-return-experience-record]");
+    const experienceReturn = event.target.closest(
+      "[data-return-experience-record]",
+    );
     if (experienceReturn) {
       returnToExperienceRecord();
       return;
@@ -2238,7 +2256,9 @@
         activeArtifact?.item?.id,
       );
       if (!outcome?.accepted)
-        announce(outcome?.message || "THIS CONTEXTUAL ACTION IS NOT AVAILABLE.");
+        announce(
+          outcome?.message || "THIS CONTEXTUAL ACTION IS NOT AVAILABLE.",
+        );
       else announce("OPENED SOURCE CONNECTIONS IN ATLAS.");
       return;
     }

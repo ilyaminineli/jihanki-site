@@ -27,13 +27,13 @@ The implementation priority is therefore **M14 → M15 → M16**, while M11–M1
 
 ### Mechanics delivery — primary
 
-| Stage | Outcome | Required evidence |
-| --- | --- | --- |
-| M14-A — affordance contract | Versioned profile schema, finite handler registry, validator, safe resolver and a first profile pilot on reviewed canonical records. | Schema/runtime parity, known-ID and unknown-handler rejection tests, precondition tests, safe rendering, dispatch and return-context tests. |
-| M14-B — machine-owned adapters | Every handler calls an existing subsystem API or a deliberately scoped machine-owned adapter. No UI module reaches into private machine functions. | Public API tests, source-record return test, exact record/entity argument checks. |
-| M15-A — deterministic machine rules | Explicit state ownership, inputs, preconditions, transitions, feedback, idempotency, reset/recovery and save compatibility for each mechanism. | State-transition table, positive/negative/repeated/reversed/reload tests, old-save migration tests where state changes. |
-| M15-B — subsystem integration | Reconcile machine, archive navigation, inventory/Pocket, game save, shared audio, receipt/collection separation, HOME and temporary record return. | Integrated host tests plus browser assertions for each cross-system transition. |
-| M16 — integrated slice | Prove the current Three Marks and five-record Memory Weave loops work as one machine/archive experience with multiple entry and return paths. | Exact-head regression, desktop/mobile browser evidence, independent visitor observations, muted and reduced-motion routes. |
+| Stage                               | Outcome                                                                                                                                            | Required evidence                                                                                                                           |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| M14-A — affordance contract         | Versioned profile schema, finite handler registry, validator, safe resolver and a first profile pilot on reviewed canonical records.               | Schema/runtime parity, known-ID and unknown-handler rejection tests, precondition tests, safe rendering, dispatch and return-context tests. |
+| M14-B — machine-owned adapters      | Every handler calls an existing subsystem API or a deliberately scoped machine-owned adapter. No UI module reaches into private machine functions. | Public API tests, source-record return test, exact record/entity argument checks.                                                           |
+| M15-A — deterministic machine rules | Explicit state ownership, inputs, preconditions, transitions, feedback, idempotency, reset/recovery and save compatibility for each mechanism.     | State-transition table, positive/negative/repeated/reversed/reload tests, old-save migration tests where state changes.                     |
+| M15-B — subsystem integration       | Reconcile machine, archive navigation, inventory/Pocket, game save, shared audio, receipt/collection separation, HOME and temporary record return. | Integrated host tests plus browser assertions for each cross-system transition.                                                             |
+| M16 — integrated slice              | Prove the current Three Marks and five-record Memory Weave loops work as one machine/archive experience with multiple entry and return paths.      | Exact-head regression, desktop/mobile browser evidence, independent visitor observations, muted and reduced-motion routes.                  |
 
 ### Evidence and content foundation — parallel, non-waived
 
@@ -46,6 +46,7 @@ Do not mark M11 complete from CI alone. Uncoached visitors, physical devices, re
 ### Profile contract
 
 A profile references one canonical entity by typed ID. It declares only:
+
 - a stable profile ID and entity reference;
 - stable affordance IDs;
 - visitor-facing label and short description;
@@ -59,6 +60,7 @@ The profile does not contain JavaScript, branching expressions, selectors, netwo
 ### Handler boundary
 
 The profile runtime resolves a handler ID against a fixed registry. A handler:
+
 1. re-resolves its canonical entity at invocation time;
 2. rechecks preconditions;
 3. validates that the invoking record matches the profile entity;
@@ -82,6 +84,7 @@ The first pilot applies one reusable handler—opening the source record's exist
 Treat each mechanism as a finite state machine with explicit ownership, not a set of unrelated toggles.
 
 For every system, record:
+
 - inputs and triggering actions;
 - current state and owner;
 - legal transitions and rejected transitions;
@@ -100,6 +103,7 @@ Do not change save schema or mechanism semantics merely for architectural tidine
 ## M16 — Integrated archive-first slice
 
 The slice uses the existing Forecourt, Return Channel and Memory Weave—not a new room. Prove these routes and transitions:
+
 - ordinary cabinet → canonical `photo-02` → contextual trace entry;
 - archive/category/Atlas/chronology → canonical record → contextual trace return where applicable;
 - Forecourt → Three Marks → reversible failure/retry → successful trace → Notebook revisit;
@@ -116,7 +120,6 @@ Automated game tests at the previous exact branch head passed **246/246**. The s
 
 This plan changes the priority of implementation, not the truth status of M11–M13 and not the requirement for M17 acceptance.
 
- 
 ## M15-A implementation checkpoint — deterministic mechanism model
 
 **Implemented on the shared branch:** Three Marks now declares a finite machine mechanism with two boolean dimensions (relay power and cycle rhythm), four exhaustive states and two typed toggle inputs. The engine validates every dimension/state/input reference, derives an immutable mechanism snapshot from the existing save flags, records each transition in the bounded local event log, and keeps the existing quest as a separate evidence/completion/reward layer.

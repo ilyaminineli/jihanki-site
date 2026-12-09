@@ -20,26 +20,26 @@ Use this template for optional contextual actions attached to a canonical archiv
 
 Each affordance uses only:
 
-| Field | Contract |
-| --- | --- |
-| `id` | Stable lowercase kebab-case ID, unique within its profile |
-| `label` | Visitor-facing action label |
-| `description` | What the action does, without claiming more than the source supports |
-| `handlerId` | One of the registered finite handler IDs below |
-| `preconditions` | Array of registered condition IDs, rechecked at invocation |
-| `unavailableText` | Plain explanation when preconditions fail |
-| `persistence` | Must match the handler contract; both v1 handlers use `none` |
-| `returnContext` | Must match the handler contract; both v1 handlers use `source-record` |
-| `view` | Required only by `machine.open-record-atlas-view`: `territory` or `chronicle` |
+| Field             | Contract                                                                      |
+| ----------------- | ----------------------------------------------------------------------------- |
+| `id`              | Stable lowercase kebab-case ID, unique within its profile                     |
+| `label`           | Visitor-facing action label                                                   |
+| `description`     | What the action does, without claiming more than the source supports          |
+| `handlerId`       | One of the registered finite handler IDs below                                |
+| `preconditions`   | Array of registered condition IDs, rechecked at invocation                    |
+| `unavailableText` | Plain explanation when preconditions fail                                     |
+| `persistence`     | Must match the handler contract; both v1 handlers use `none`                  |
+| `returnContext`   | Must match the handler contract; both v1 handlers use `source-record`         |
+| `view`            | Required only by `machine.open-record-atlas-view`: `territory` or `chronicle` |
 
 No JavaScript, CSS selectors, raw state paths, expressions, prompts, network calls or arbitrary mutation names belong in a profile.
 
 ## Registered v1 handlers and preconditions
 
-| Handler | Purpose | Required/compatible preconditions |
-| --- | --- | --- |
-| `machine.open-record-connections` | Open the record's existing typed-relationship view in Atlas | `record-has-relationships`, `archive-view-available` |
-| `machine.open-record-atlas-view` | Open a record-focused Territory or Chronicle view in Atlas | `record-has-place` for Territory; `record-has-date` for Chronicle; `archive-view-available` |
+| Handler                           | Purpose                                                     | Required/compatible preconditions                                                           |
+| --------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `machine.open-record-connections` | Open the record's existing typed-relationship view in Atlas | `record-has-relationships`, `archive-view-available`                                        |
+| `machine.open-record-atlas-view`  | Open a record-focused Territory or Chronicle view in Atlas  | `record-has-place` for Territory; `record-has-date` for Chronicle; `archive-view-available` |
 
 Preconditions:
 
@@ -54,7 +54,7 @@ Before proposing an affordance, record:
 
 - what the canonical source directly establishes;
 - what is attributed recollection, supported inference, uncertain or interpretive;
-- what the action deliberately does *not* imply;
+- what the action deliberately does _not_ imply;
 - any rights, consent and attribution requirements;
 - whether date precision and geographic precision support the proposed view.
 

@@ -10,56 +10,172 @@ import {
 
 const world = {
   entryArchiveRecordId: "photo-02",
-  archiveRecordIds: ["photo-02", "photo-251", "photo-206", "daily-2026-07-25", "sound-12", "tunnel"],
+  archiveRecordIds: [
+    "photo-02",
+    "photo-251",
+    "photo-206",
+    "daily-2026-07-25",
+    "sound-12",
+    "tunnel",
+  ],
   archiveConnections: [
-    { id: "uno-misaki-two-views", endpointRecordIds: ["photo-251", "photo-206"] },
-    { id: "uno-misaki-field-to-work", endpointRecordIds: ["daily-2026-07-25", "sound-12", "tunnel"] },
+    {
+      id: "uno-misaki-two-views",
+      endpointRecordIds: ["photo-251", "photo-206"],
+    },
+    {
+      id: "uno-misaki-field-to-work",
+      endpointRecordIds: ["daily-2026-07-25", "sound-12", "tunnel"],
+    },
   ],
   scenes: [
-    { id: "cabinet-forecourt", spots: [
-      { id: "cabinet-face", cabinetAction: "inspect" },
-      { id: "photo-two", action: "archive-record", archiveRecordId: "photo-02" },
-      { id: "pickup-tray", action: "collect", objectId: "obj-carbon-slip" },
-      { id: "forecourt-hum", cabinetAction: "listen" },
-      { id: "service-seam", cabinetAction: "follow" },
-      { id: "archive-thread-entry", cabinetAction: "compare" },
-    ]},
-    { id: "machine-interior", spots: [
-      { id: "relay-plate", cabinetAction: "inspect" },
-      { id: "return-pipe", cabinetAction: "listen" },
-      { id: "slip-slot", action: "use", requiredObjectId: "obj-carbon-slip" },
-      { id: "cooling-switch", action: "operate", mechanismId: "return-channel-three-marks", mechanismInputId: "cooling-relay-toggle", shortLabel: "COOL RELAY" },
-      { id: "three-cut-marks", cabinetAction: "compare" },
-      { id: "channel-return", cabinetAction: "return" },
-      { id: "pulse-cycle-selector", action: "operate", mechanismId: "return-channel-three-marks", mechanismInputId: "pulse-cycle-toggle", shortLabel: "PIPE CYCLE" },
-    ]},
-    { id: "memory-weave", actionModel: "ordered-archive-connections", archiveConnectionIds: ["uno-misaki-two-views", "uno-misaki-field-to-work"], spots: [
-      { id: "thread-photo-portal", action: "archive-record", archiveRecordId: "photo-251" },
-      { id: "thread-photo-interior", action: "archive-record", archiveRecordId: "photo-206" },
-      { id: "thread-diary", action: "archive-record", archiveRecordId: "daily-2026-07-25" },
-      { id: "thread-bell", action: "archive-record", archiveRecordId: "sound-12", cabinetAction: "listen" },
-      { id: "thread-work", action: "archive-record", archiveRecordId: "tunnel" },
-      { id: "connect-tunnel-views", action: "connect", connectionId: "uno-misaki-two-views" },
-      { id: "connect-field-work", action: "connect", connectionId: "uno-misaki-field-to-work" },
-      { id: "return-from-memory-weave", action: "enter", cabinetAction: "return" },
-    ]},
+    {
+      id: "cabinet-forecourt",
+      spots: [
+        { id: "cabinet-face", cabinetAction: "inspect" },
+        {
+          id: "photo-two",
+          action: "archive-record",
+          archiveRecordId: "photo-02",
+        },
+        { id: "pickup-tray", action: "collect", objectId: "obj-carbon-slip" },
+        { id: "forecourt-hum", cabinetAction: "listen" },
+        { id: "service-seam", cabinetAction: "follow" },
+        { id: "archive-thread-entry", cabinetAction: "compare" },
+      ],
+    },
+    {
+      id: "machine-interior",
+      spots: [
+        { id: "relay-plate", cabinetAction: "inspect" },
+        { id: "return-pipe", cabinetAction: "listen" },
+        { id: "slip-slot", action: "use", requiredObjectId: "obj-carbon-slip" },
+        {
+          id: "cooling-switch",
+          action: "operate",
+          mechanismId: "return-channel-three-marks",
+          mechanismInputId: "cooling-relay-toggle",
+          shortLabel: "COOL RELAY",
+        },
+        { id: "three-cut-marks", cabinetAction: "compare" },
+        { id: "channel-return", cabinetAction: "return" },
+        {
+          id: "pulse-cycle-selector",
+          action: "operate",
+          mechanismId: "return-channel-three-marks",
+          mechanismInputId: "pulse-cycle-toggle",
+          shortLabel: "PIPE CYCLE",
+        },
+      ],
+    },
+    {
+      id: "memory-weave",
+      actionModel: "ordered-archive-connections",
+      archiveConnectionIds: [
+        "uno-misaki-two-views",
+        "uno-misaki-field-to-work",
+      ],
+      spots: [
+        {
+          id: "thread-photo-portal",
+          action: "archive-record",
+          archiveRecordId: "photo-251",
+        },
+        {
+          id: "thread-photo-interior",
+          action: "archive-record",
+          archiveRecordId: "photo-206",
+        },
+        {
+          id: "thread-diary",
+          action: "archive-record",
+          archiveRecordId: "daily-2026-07-25",
+        },
+        {
+          id: "thread-bell",
+          action: "archive-record",
+          archiveRecordId: "sound-12",
+          cabinetAction: "listen",
+        },
+        {
+          id: "thread-work",
+          action: "archive-record",
+          archiveRecordId: "tunnel",
+        },
+        {
+          id: "connect-tunnel-views",
+          action: "connect",
+          connectionId: "uno-misaki-two-views",
+        },
+        {
+          id: "connect-field-work",
+          action: "connect",
+          connectionId: "uno-misaki-field-to-work",
+        },
+        {
+          id: "return-from-memory-weave",
+          action: "enter",
+          cabinetAction: "return",
+        },
+      ],
+    },
   ],
   mechanisms: [
     {
       id: "return-channel-three-marks",
       dimensions: [
-        { id: "relayPowered", flagId: "cooling-relay-on", initialValue: false, contextLabel: "STATE", onLabel: "VIBRATING", offLabel: "IDLE" },
-        { id: "threePulseCycle", flagId: "three-pulse-cycle-selected", initialValue: false, contextLabel: "CYCLE", onLabel: "THREE / REST", offLabel: "STEADY" },
+        {
+          id: "relayPowered",
+          flagId: "cooling-relay-on",
+          initialValue: false,
+          contextLabel: "STATE",
+          onLabel: "VIBRATING",
+          offLabel: "IDLE",
+        },
+        {
+          id: "threePulseCycle",
+          flagId: "three-pulse-cycle-selected",
+          initialValue: false,
+          contextLabel: "CYCLE",
+          onLabel: "THREE / REST",
+          offLabel: "STEADY",
+        },
       ],
       states: [
-        { id: "relay-off-steady", label: "RELAY OFF / STEADY", when: { relayPowered: false, threePulseCycle: false } },
-        { id: "relay-off-three-rest", label: "RELAY OFF / THREE / REST", when: { relayPowered: false, threePulseCycle: true } },
-        { id: "relay-on-steady", label: "RELAY ON / STEADY", when: { relayPowered: true, threePulseCycle: false } },
-        { id: "relay-on-three-rest", label: "RELAY ON / THREE / REST", when: { relayPowered: true, threePulseCycle: true } },
+        {
+          id: "relay-off-steady",
+          label: "RELAY OFF / STEADY",
+          when: { relayPowered: false, threePulseCycle: false },
+        },
+        {
+          id: "relay-off-three-rest",
+          label: "RELAY OFF / THREE / REST",
+          when: { relayPowered: false, threePulseCycle: true },
+        },
+        {
+          id: "relay-on-steady",
+          label: "RELAY ON / STEADY",
+          when: { relayPowered: true, threePulseCycle: false },
+        },
+        {
+          id: "relay-on-three-rest",
+          label: "RELAY ON / THREE / REST",
+          when: { relayPowered: true, threePulseCycle: true },
+        },
       ],
       inputs: [
-        { id: "cooling-relay-toggle", hotspotId: "cooling-switch", dimensionId: "relayPowered", operation: "toggle" },
-        { id: "pulse-cycle-toggle", hotspotId: "pulse-cycle-selector", dimensionId: "threePulseCycle", operation: "toggle" },
+        {
+          id: "cooling-relay-toggle",
+          hotspotId: "cooling-switch",
+          dimensionId: "relayPowered",
+          operation: "toggle",
+        },
+        {
+          id: "pulse-cycle-toggle",
+          hotspotId: "pulse-cycle-selector",
+          dimensionId: "threePulseCycle",
+          operation: "toggle",
+        },
       ],
     },
   ],
@@ -329,39 +445,69 @@ test("archive connection routing is driven by scene-scoped authored endpoints an
   });
   scene.archiveConnectionIds.push("newly-authored-connection");
   scene.spots.push(
-    { id: "authored-record-a", action: "archive-record", archiveRecordId: "new-record-a" },
-    { id: "authored-record-b", action: "archive-record", archiveRecordId: "new-record-b" },
-    { id: "authored-connection-confirm", action: "connect", connectionId: "newly-authored-connection" },
+    {
+      id: "authored-record-a",
+      action: "archive-record",
+      archiveRecordId: "new-record-a",
+    },
+    {
+      id: "authored-record-b",
+      action: "archive-record",
+      archiveRecordId: "new-record-b",
+    },
+    {
+      id: "authored-connection-confirm",
+      action: "connect",
+      connectionId: "newly-authored-connection",
+    },
   );
   const initial = context({
     sceneId: "memory-weave",
     world: expanded,
     snapshot: {
       viewedArchiveRecordIds: [],
-      confirmedArchiveConnectionIds: ["uno-misaki-two-views", "uno-misaki-field-to-work"],
+      confirmedArchiveConnectionIds: [
+        "uno-misaki-two-views",
+        "uno-misaki-field-to-work",
+      ],
     },
   });
-  assert.equal(resolveCabinetGameAction("inspect", initial).target, "authored-record-a");
+  assert.equal(
+    resolveCabinetGameAction("inspect", initial).target,
+    "authored-record-a",
+  );
   const afterFirst = context({
     sceneId: "memory-weave",
     world: expanded,
     focusedRecordId: "new-record-a",
     snapshot: {
       viewedArchiveRecordIds: ["new-record-a"],
-      confirmedArchiveConnectionIds: ["uno-misaki-two-views", "uno-misaki-field-to-work"],
+      confirmedArchiveConnectionIds: [
+        "uno-misaki-two-views",
+        "uno-misaki-field-to-work",
+      ],
     },
   });
-  assert.equal(resolveCabinetGameAction("follow", afterFirst).target, "authored-record-b");
+  assert.equal(
+    resolveCabinetGameAction("follow", afterFirst).target,
+    "authored-record-b",
+  );
   const ready = context({
     sceneId: "memory-weave",
     world: expanded,
     focusedRecordId: "new-record-b",
     snapshot: {
       viewedArchiveRecordIds: ["new-record-a", "new-record-b"],
-      confirmedArchiveConnectionIds: ["uno-misaki-two-views", "uno-misaki-field-to-work"],
+      confirmedArchiveConnectionIds: [
+        "uno-misaki-two-views",
+        "uno-misaki-field-to-work",
+      ],
     },
   });
-  assert.equal(resolveCabinetGameAction("compare", ready).target, "authored-connection-confirm");
+  assert.equal(
+    resolveCabinetGameAction("compare", ready).target,
+    "authored-connection-confirm",
+  );
 });
 
 test("Context derives object and mechanism tools from the current scene", () => {
@@ -373,9 +519,18 @@ test("Context derives object and mechanism tools from the current scene", () => 
     },
   });
   const tools = resolveCabinetGameAction("context", state).tools;
-  assert.deepEqual(tools.map((tool) => tool.target), ["slip-slot", "cooling-switch", "pulse-cycle-selector"]);
-  assert.match(tools.find((tool) => tool.target === "cooling-switch").reason, /VIBRATING|RELAY ON/);
-  assert.match(tools.find((tool) => tool.target === "pulse-cycle-selector").reason, /THREE \/ REST/);
+  assert.deepEqual(
+    tools.map((tool) => tool.target),
+    ["slip-slot", "cooling-switch", "pulse-cycle-selector"],
+  );
+  assert.match(
+    tools.find((tool) => tool.target === "cooling-switch").reason,
+    /VIBRATING|RELAY ON/,
+  );
+  assert.match(
+    tools.find((tool) => tool.target === "pulse-cycle-selector").reason,
+    /THREE \/ REST/,
+  );
 });
 
 test("trace-bank order, labels and symbols come from authored hotspot metadata", () => {
@@ -386,7 +541,10 @@ test("trace-bank order, labels and symbols come from authored hotspot metadata",
     ],
   };
   const ordered = resolveCabinetTraceActions(scene);
-  assert.deepEqual(ordered.map((spot) => spot.id), ["first", "second"]);
+  assert.deepEqual(
+    ordered.map((spot) => spot.id),
+    ["first", "second"],
+  );
   assert.equal(resolveCabinetTraceLabel(ordered[0]), "FIRST / TRACE");
   assert.equal(resolveCabinetTraceSymbol(ordered[0]), "↪");
 });

@@ -718,7 +718,11 @@
     const audio = state.preview;
     if (!item || !audio) return;
     if (window.JIHANKI_AUDIO?.isMuted?.()) {
-      setStatus(scope, state, "SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL.");
+      setStatus(
+        scope,
+        state,
+        "SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL.",
+      );
       updatePreview(scope, state);
       return;
     }
@@ -956,7 +960,11 @@
   function playLayer(scope, state, layer) {
     const manager = window.JIHANKI_AUDIO;
     if (manager?.isMuted?.()) {
-      setStatus(scope, state, "SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL.");
+      setStatus(
+        scope,
+        state,
+        "SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL.",
+      );
       updateLayerRow(scope, layer);
       return false;
     }
@@ -989,7 +997,11 @@
       return 0;
     }
     if (window.JIHANKI_AUDIO?.isMuted?.()) {
-      setStatus(scope, state, "SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL.");
+      setStatus(
+        scope,
+        state,
+        "SOUND IS OFF. ENABLE IT FROM THE MACHINE HOME CONTROL.",
+      );
       return 0;
     }
     const started = state.layers.filter((layer) =>

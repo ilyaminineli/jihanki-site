@@ -103,8 +103,7 @@
     return machineState;
   }
   function toggleMute(forceValue) {
-    const nextMuted =
-      typeof forceValue === "boolean" ? forceValue : !muted;
+    const nextMuted = typeof forceValue === "boolean" ? forceValue : !muted;
     const wasMuted = muted;
 
     if (nextMuted && !wasMuted) {
@@ -176,7 +175,8 @@
     const explicit = media.dataset?.audioSessionOwner;
     if (explicit) return String(explicit);
     // Source audition is a foreground lane; only instrument layers share a mix owner.
-    if (media.matches?.("[data-sound-preview]")) return "acoustic-field-preview";
+    if (media.matches?.("[data-sound-preview]"))
+      return "acoustic-field-preview";
     if (media.closest?.("[data-sound-audio-bank]")) return "acoustic-field";
     if (media.closest?.(".sound-installation")) return "acoustic-field-preview";
     return "foreground-media";
@@ -193,7 +193,8 @@
   function registerMediaElement(media) {
     if (!media) return;
     registeredMedia.add(media);
-    if (!mediaOwners.has(media)) mediaOwners.set(media, resolveMediaOwner(media));
+    if (!mediaOwners.has(media))
+      mediaOwners.set(media, resolveMediaOwner(media));
     if (!mediaMutePreferences.has(media))
       mediaMutePreferences.set(media, !!media.muted);
     try {
@@ -398,7 +399,11 @@
     if (muted) return;
     const now = Date.now();
     const previousCue = lastSfxByName.get(name) || 0;
-    if (name === "button" && sourceControl && typeof sourceControl === "object") {
+    if (
+      name === "button" &&
+      sourceControl &&
+      typeof sourceControl === "object"
+    ) {
       const previousControl = recentButtonPresses.get(sourceControl) || 0;
       if (now - previousControl < 45) return;
       recentButtonPresses.set(sourceControl, now);

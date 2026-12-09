@@ -635,4 +635,3 @@ This remote GitHub-only pass could not execute Node locally. The new tests must 
 1. Run `node --test tests/game-engine-save.test.mjs` and the complete `node --test tests/*.test.mjs` suite.
 2. Run the production game/archive validator and desktop/mobile Chromium workflow on the exact new HEAD.
 3. Keep the legacy ESM save namespace untouched until a separately reviewed migration decision has a fixture-backed plan.
-

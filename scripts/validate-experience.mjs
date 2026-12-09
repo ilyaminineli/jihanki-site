@@ -38,7 +38,10 @@ try {
     vm.runInContext(await read(relative), context, { filename: relative });
   }
 } catch (error) {
-  console.error("Experience validation could not load its runtime inputs:", error.message);
+  console.error(
+    "Experience validation could not load its runtime inputs:",
+    error.message,
+  );
   process.exit(1);
 }
 
@@ -67,10 +70,13 @@ context.JIHANKI_MACHINE = {
   // machine-owned admission contract for a reviewed canonical source record,
   // while still requiring its real typed relationship edges to exist.
   canOpenAtlasFromRecord(view, recordId) {
-    const record = context.JIHANKI_ARCHIVE_CATALOGUE?.get?.(recordId) ||
-      context.JIHANKI_ARCHIVE?.find((item) => item.id === recordId) || null;
+    const record =
+      context.JIHANKI_ARCHIVE_CATALOGUE?.get?.(recordId) ||
+      context.JIHANKI_ARCHIVE?.find((item) => item.id === recordId) ||
+      null;
     const hasLinks =
-      record && (context.JIHANKI_RELATIONSHIPS?.links?.(record) || []).length > 0;
+      record &&
+      (context.JIHANKI_RELATIONSHIPS?.links?.(record) || []).length > 0;
     const allowed = (context.JIHANKI_ATLAS?.views?.() || []).some(
       (entry) => entry.id === view,
     );
@@ -78,7 +84,11 @@ context.JIHANKI_MACHINE = {
       ? { available: true, reason: null }
       : {
           available: false,
-          reason: !record ? "source-record-not-found" : !hasLinks ? "no-source-relationships" : "unsupported-atlas-view",
+          reason: !record
+            ? "source-record-not-found"
+            : !hasLinks
+              ? "no-source-relationships"
+              : "unsupported-atlas-view",
         };
   },
 };
@@ -97,7 +107,10 @@ try {
     read("data/game/world.json").then(JSON.parse),
   ]);
 } catch (error) {
-  console.error("Experience schema or current world could not be read:", error.message);
+  console.error(
+    "Experience schema or current world could not be read:",
+    error.message,
+  );
   process.exit(1);
 }
 
@@ -108,16 +121,21 @@ const runtimeHandlers = experience.handlerIds;
 const runtimePreconditions = experience.preconditionIds;
 if (
   !Array.isArray(schemaHandlers) ||
-  JSON.stringify([...schemaHandlers].sort()) !== JSON.stringify([...runtimeHandlers].sort())
+  JSON.stringify([...schemaHandlers].sort()) !==
+    JSON.stringify([...runtimeHandlers].sort())
 ) {
-  errors.push("experience schema handler IDs do not match the runtime registry");
+  errors.push(
+    "experience schema handler IDs do not match the runtime registry",
+  );
 }
 if (
   !Array.isArray(schemaPreconditions) ||
   JSON.stringify([...schemaPreconditions].sort()) !==
     JSON.stringify([...runtimePreconditions].sort())
 ) {
-  errors.push("experience schema preconditions do not match the runtime registry");
+  errors.push(
+    "experience schema preconditions do not match the runtime registry",
+  );
 }
 
 const worldRecordIds = new Set(world.archiveRecordIds || []);
@@ -125,7 +143,8 @@ for (const profile of profiles?.profiles || []) {
   const recordId = profile?.entity?.id;
   if (profile?.entity?.kind !== "record" || !worldRecordIds.has(recordId)) {
     errors.push(
-      "pilot profile " + String(profile?.id) +
+      "pilot profile " +
+        String(profile?.id) +
         " must reference an existing record in the current reviewed game slice",
     );
     continue;
@@ -133,7 +152,8 @@ for (const profile of profiles?.profiles || []) {
   const resolved = experience.resolveAffordances(recordId);
   if (!resolved.length || resolved.some((entry) => !entry.available)) {
     errors.push(
-      "pilot profile " + profile.id +
+      "pilot profile " +
+        profile.id +
         " has an affordance whose source relationship or machine precondition is unavailable",
     );
   }

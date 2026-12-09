@@ -259,19 +259,52 @@ async function runViewport(browser, spec) {
     const sound = row?.querySelector(".home-audio");
     const rect = (element) => {
       const box = element?.getBoundingClientRect();
-      return box ? { width: Math.round(box.width * 10) / 10, height: Math.round(box.height * 10) / 10 } : null;
+      return box
+        ? {
+            width: Math.round(box.width * 10) / 10,
+            height: Math.round(box.height * 10) / 10,
+          }
+        : null;
     };
-    return { row: rect(row), collection: rect(collection), search: rect(search), sound: rect(sound) };
+    return {
+      row: rect(row),
+      collection: rect(collection),
+      search: rect(search),
+      sound: rect(sound),
+    };
   });
-  if (!homeActionAudit.collection || !homeActionAudit.search || !homeActionAudit.sound)
+  if (
+    !homeActionAudit.collection ||
+    !homeActionAudit.search ||
+    !homeActionAudit.sound
+  )
     fail(spec.name + ": HOME is missing one of its three secondary controls.");
   else {
-    if (Math.abs(homeActionAudit.collection.height - homeActionAudit.search.height) > 1)
-      fail(spec.name + ": Collection and Search do not share a consistent button height.");
-    if (Math.abs(homeActionAudit.sound.width - homeActionAudit.sound.height) > 1)
+    if (
+      Math.abs(
+        homeActionAudit.collection.height - homeActionAudit.search.height,
+      ) > 1
+    )
+      fail(
+        spec.name +
+          ": Collection and Search do not share a consistent button height.",
+      );
+    if (
+      Math.abs(homeActionAudit.sound.width - homeActionAudit.sound.height) > 1
+    )
       fail(spec.name + ": the home sound pictogram is not square.");
-    if (homeActionAudit.sound.height > Math.max(homeActionAudit.collection.height, homeActionAudit.search.height) + 1)
-      fail(spec.name + ": the compact sound pictogram is larger than the adjacent home actions.");
+    if (
+      homeActionAudit.sound.height >
+      Math.max(
+        homeActionAudit.collection.height,
+        homeActionAudit.search.height,
+      ) +
+        1
+    )
+      fail(
+        spec.name +
+          ": the compact sound pictogram is larger than the adjacent home actions.",
+      );
   }
 
   const cabinetMetrics = await inspectOverflow(page, spec.name + " cabinet");
@@ -316,9 +349,12 @@ async function runViewport(browser, spec) {
     () => {
       const player = document.querySelector(".media-record-player--audio");
       const audioState = window.JIHANKI_AUDIO?.getState?.();
-      return player && !player.paused &&
+      return (
+        player &&
+        !player.paused &&
         audioState?.foregroundCount === 1 &&
-        audioState.targetVolume === 0;
+        audioState.targetVolume === 0
+      );
     },
     null,
     { timeout: 10000 },
@@ -354,7 +390,9 @@ async function runViewport(browser, spec) {
   await page.waitForFunction(
     () => {
       const player = document.querySelector(".media-record-player--audio");
-      return player?.paused && player.muted && window.JIHANKI_AUDIO?.isMuted?.();
+      return (
+        player?.paused && player.muted && window.JIHANKI_AUDIO?.isMuted?.()
+      );
     },
     null,
     { timeout: 5000 },
@@ -376,7 +414,10 @@ async function runViewport(browser, spec) {
     musicAfterUnmute.globalMuted ||
     musicAfterUnmute.foregroundCount !== 0
   ) {
-    fail(spec.name + ": global unmute restarted or retained the interrupted MUSIC session.");
+    fail(
+      spec.name +
+        ": global unmute restarted or retained the interrupted MUSIC session.",
+    );
   }
   await activate(page.locator("#artifact-close"));
   await page.waitForFunction(
@@ -418,8 +459,12 @@ async function runViewport(browser, spec) {
       null,
       { timeout: 5000 },
     );
-    await page.locator(".sound-field-layout").waitFor({ state: "visible", timeout: 10000 });
-    const firstSoundRecord = page.locator(".sound-record-strip [data-sound-record]").first();
+    await page
+      .locator(".sound-field-layout")
+      .waitFor({ state: "visible", timeout: 10000 });
+    const firstSoundRecord = page
+      .locator(".sound-record-strip [data-sound-record]")
+      .first();
     await firstSoundRecord.waitFor({ state: "visible", timeout: 10000 });
     await activate(firstSoundRecord);
     const surface = await page.evaluate(() => {
@@ -428,15 +473,30 @@ async function runViewport(browser, spec) {
       return {
         width: Math.round(rect?.width || 0),
         viewportWidth: innerWidth,
-        widthTogglePresent: Boolean(document.getElementById("artifact-width-toggle")),
-        wideModifierPresent: Boolean(element?.classList.contains("artifact-window--wide")),
+        widthTogglePresent: Boolean(
+          document.getElementById("artifact-width-toggle"),
+        ),
+        wideModifierPresent: Boolean(
+          element?.classList.contains("artifact-window--wide"),
+        ),
       };
     });
     if (surface.widthTogglePresent || surface.wideModifierPresent)
-      fail(spec.name + ": retired artifact-width UI or modifier remains in the rendered page.");
+      fail(
+        spec.name +
+          ": retired artifact-width UI or modifier remains in the rendered page.",
+      );
     if (surface.width < Math.min(900, surface.viewportWidth - 64))
-      fail(spec.name + ": default desktop artifact window is unexpectedly narrow: " + JSON.stringify(surface));
-    artifactWidthAudit = { tested: true, mode: "default-responsive", ...surface };
+      fail(
+        spec.name +
+          ": default desktop artifact window is unexpectedly narrow: " +
+          JSON.stringify(surface),
+      );
+    artifactWidthAudit = {
+      tested: true,
+      mode: "default-responsive",
+      ...surface,
+    };
     await activate(page.locator("#artifact-close"));
     await page.waitForFunction(
       () => !document.getElementById("artifact")?.classList.contains("open"),
@@ -650,32 +710,74 @@ async function runViewport(browser, spec) {
     });
   if (!spec.mobile) {
     const responsiveRelationMetrics = await page.evaluate(() => {
-      const cards = [...document.querySelectorAll("#artifact-content .artifact-relations .relation-card:not(.relation-card--text-only)")];
-      const geometry = cards.map((card) => {
-        const preview = card.querySelector(".relation-card-preview");
-        const copy = card.querySelector(".relation-copy");
-        if (!preview || !copy) return null;
-        const image = preview.getBoundingClientRect();
-        const text = copy.getBoundingClientRect();
-        return { gap: Math.round((text.left - image.right) * 100) / 100, previewWidth: Math.round(image.width * 100) / 100 };
-      }).filter(Boolean);
-      const locationButtons = [...document.querySelectorAll("#artifact-content .artifact-locations .location-link")];
+      const cards = [
+        ...document.querySelectorAll(
+          "#artifact-content .artifact-relations .relation-card:not(.relation-card--text-only)",
+        ),
+      ];
+      const geometry = cards
+        .map((card) => {
+          const preview = card.querySelector(".relation-card-preview");
+          const copy = card.querySelector(".relation-copy");
+          if (!preview || !copy) return null;
+          const image = preview.getBoundingClientRect();
+          const text = copy.getBoundingClientRect();
+          return {
+            gap: Math.round((text.left - image.right) * 100) / 100,
+            previewWidth: Math.round(image.width * 100) / 100,
+          };
+        })
+        .filter(Boolean);
+      const locationButtons = [
+        ...document.querySelectorAll(
+          "#artifact-content .artifact-locations .location-link",
+        ),
+      ];
       return {
         imageCards: geometry.length,
         geometry,
         locationCount: locationButtons.length,
-        locationFontSize: locationButtons.length ? parseFloat(getComputedStyle(locationButtons[0]).fontSize) : 0,
-        locationMinHeight: locationButtons.length ? Math.min(...locationButtons.map((button) => button.getBoundingClientRect().height)) : 0,
+        locationFontSize: locationButtons.length
+          ? parseFloat(getComputedStyle(locationButtons[0]).fontSize)
+          : 0,
+        locationMinHeight: locationButtons.length
+          ? Math.min(
+              ...locationButtons.map(
+                (button) => button.getBoundingClientRect().height,
+              ),
+            )
+          : 0,
       };
     });
     if (!responsiveRelationMetrics.imageCards)
-      fail(spec.name + ": responsive relation layout did not expose image-backed relation cards.");
+      fail(
+        spec.name +
+          ": responsive relation layout did not expose image-backed relation cards.",
+      );
     if (responsiveRelationMetrics.geometry.some((item) => item.gap < 6))
-      fail(spec.name + ": relation-copy overlaps or crowds its thumbnail in the default responsive layout.");
-    if (!responsiveRelationMetrics.locationCount || responsiveRelationMetrics.locationFontSize < 11 || responsiveRelationMetrics.locationMinHeight < 40)
+      fail(
+        spec.name +
+          ": relation-copy overlaps or crowds its thumbnail in the default responsive layout.",
+      );
+    if (
+      !responsiveRelationMetrics.locationCount ||
+      responsiveRelationMetrics.locationFontSize < 11 ||
+      responsiveRelationMetrics.locationMinHeight < 40
+    )
       fail(spec.name + ": default LOCATION INDEX controls remain too small.");
-    await page.screenshot({ path: resolve(outputDir, spec.name + "-artifact-responsive-relations.png"), fullPage: true, animations: "disabled" });
-    wideRelationAudit = { tested: true, mode: "default-responsive", ...responsiveRelationMetrics };
+    await page.screenshot({
+      path: resolve(
+        outputDir,
+        spec.name + "-artifact-responsive-relations.png",
+      ),
+      fullPage: true,
+      animations: "disabled",
+    });
+    wideRelationAudit = {
+      tested: true,
+      mode: "default-responsive",
+      ...responsiveRelationMetrics,
+    };
   }
   await activate(page.locator("#artifact-close"));
   await page.waitForFunction(
@@ -1618,28 +1720,42 @@ async function runViewport(browser, spec) {
             String(unavailableReason || "unknown reason"),
         );
       }
-      const contextualDescription =
-        await contextualAction.locator(".archive-experience-action-description").innerText();
+      const contextualDescription = await contextualAction
+        .locator(".archive-experience-action-description")
+        .innerText();
       if (!/canonical record links|Atlas/i.test(contextualDescription)) {
-        fail(spec.name + ": contextual Atlas action lacks a source-specific explanation.");
+        fail(
+          spec.name +
+            ": contextual Atlas action lacks a source-specific explanation.",
+        );
       }
       await activate(contextualAction);
       const sourceReturn = page.locator(
-        '#artifact [data-return-experience-record]',
+        "#artifact [data-return-experience-record]",
       );
       await sourceReturn.waitFor({ state: "visible", timeout: 10000 });
-      const atlasTitle = await page.locator("#artifact").getAttribute("aria-label");
+      const atlasTitle = await page
+        .locator("#artifact")
+        .getAttribute("aria-label");
       if (!/ATLAS OF TRACES/i.test(atlasTitle || "")) {
-        fail(spec.name + ": contextual source action did not open the existing Atlas window.");
+        fail(
+          spec.name +
+            ": contextual source action did not open the existing Atlas window.",
+        );
       }
       await activate(sourceReturn);
       await page.locator("#artifact.open .artifact-title").waitFor({
         state: "visible",
         timeout: 10000,
       });
-      const returnedTitle = await page.locator("#artifact .artifact-title").innerText();
+      const returnedTitle = await page
+        .locator("#artifact .artifact-title")
+        .innerText();
       if (returnedTitle !== expectedTitle) {
-        fail(spec.name + ": contextual Atlas return did not restore the exact source record.");
+        fail(
+          spec.name +
+            ": contextual Atlas return did not restore the exact source record.",
+        );
       }
       memoryWeaveActionCoverage.push(
         "photo-251 / contextual affordance / Atlas / exact source return",
@@ -2237,19 +2353,34 @@ async function runViewport(browser, spec) {
     window.__soundLabPhysicalHomeClicks = 0;
     document.getElementById("home-button")?.addEventListener(
       "click",
-      () => { window.__soundLabPhysicalHomeClicks += 1; },
+      () => {
+        window.__soundLabPhysicalHomeClicks += 1;
+      },
       { once: true },
     );
   });
   const soundLabHomeLayer = await page.evaluate(() => ({
-    homePointerEvents: getComputedStyle(document.getElementById("home-button")).pointerEvents,
-    archivePointerEvents: getComputedStyle(document.querySelector("#products .product")).pointerEvents,
+    homePointerEvents: getComputedStyle(document.getElementById("home-button"))
+      .pointerEvents,
+    archivePointerEvents: getComputedStyle(
+      document.querySelector("#products .product"),
+    ).pointerEvents,
   }));
-  if (soundLabHomeLayer.homePointerEvents !== "auto" || soundLabHomeLayer.archivePointerEvents !== "none")
-    fail(spec.name + ": Sound Lab must leave physical HOME reachable while blocking background archive controls: " + JSON.stringify(soundLabHomeLayer));
+  if (
+    soundLabHomeLayer.homePointerEvents !== "auto" ||
+    soundLabHomeLayer.archivePointerEvents !== "none"
+  )
+    fail(
+      spec.name +
+        ": Sound Lab must leave physical HOME reachable while blocking background archive controls: " +
+        JSON.stringify(soundLabHomeLayer),
+    );
   await activate(page.locator("#home-button"));
-  if (await page.evaluate(() => window.__soundLabPhysicalHomeClicks) !== 1)
-    fail(spec.name + ": physical HOME did not receive the pointer activation while Sound Lab was open.");
+  if ((await page.evaluate(() => window.__soundLabPhysicalHomeClicks)) !== 1)
+    fail(
+      spec.name +
+        ": physical HOME did not receive the pointer activation while Sound Lab was open.",
+    );
   await page.waitForFunction(
     () =>
       window.JIHANKI_MACHINE?.getState?.().currentView !== "game" &&
@@ -2892,7 +3023,10 @@ async function runViewport(browser, spec) {
     () => window.__jihankiButtonCueCount || 0,
   );
   if (gameCueCountAfter <= gameCueCountBefore)
-    fail(spec.name + ": in-CRT game action buttons did not play the cabinet press cue.");
+    fail(
+      spec.name +
+        ": in-CRT game action buttons did not play the cabinet press cue.",
+    );
   mapFitAudit.push({
     gameButtonFeedback: {
       observed: gameCueCountAfter > gameCueCountBefore,
@@ -2902,10 +3036,19 @@ async function runViewport(browser, spec) {
   await activate(page.locator("#home-button"));
   const finalHomeState = await page.evaluate(() => ({
     machine: window.JIHANKI_MACHINE?.getState?.() || null,
-    homeBootVisible: Boolean(document.querySelector("#screen-content .home-boot")),
-    artifactOpen: Boolean(document.getElementById("artifact")?.classList.contains("open")),
-    actionBankHidden: Boolean(document.getElementById("game-action-buttons")?.hidden),
-    actionBankAriaHidden: document.getElementById("game-action-buttons")?.getAttribute("aria-hidden") || null,
+    homeBootVisible: Boolean(
+      document.querySelector("#screen-content .home-boot"),
+    ),
+    artifactOpen: Boolean(
+      document.getElementById("artifact")?.classList.contains("open"),
+    ),
+    actionBankHidden: Boolean(
+      document.getElementById("game-action-buttons")?.hidden,
+    ),
+    actionBankAriaHidden:
+      document
+        .getElementById("game-action-buttons")
+        ?.getAttribute("aria-hidden") || null,
   }));
   if (
     finalHomeState.machine?.currentView !== "idle" ||
@@ -2951,8 +3094,16 @@ async function runViewport(browser, spec) {
       clientHeight: panel.clientHeight,
     };
   });
-  if (!soundLabGeometry || soundLabGeometry.panelHeightRatio < 0.60 || soundLabGeometry.homeGap < 4)
-    fail(spec.name + ": Sound Lab floating workspace is clipped or overlaps physical HOME: " + JSON.stringify(soundLabGeometry));
+  if (
+    !soundLabGeometry ||
+    soundLabGeometry.panelHeightRatio < 0.6 ||
+    soundLabGeometry.homeGap < 4
+  )
+    fail(
+      spec.name +
+        ": Sound Lab floating workspace is clipped or overlaps physical HOME: " +
+        JSON.stringify(soundLabGeometry),
+    );
   mapFitAudit.push({ soundLabFloatingWorkspace: soundLabGeometry });
   await page.evaluate(() => {
     window.__soundLabViewClickCount = 0;
@@ -2976,13 +3127,16 @@ async function runViewport(browser, spec) {
     muted: window.JIHANKI_AUDIO?.isMuted?.() ?? null,
     viewClicks: window.__soundLabViewClickCount || 0,
     instrumentPressed:
-      document.querySelector('#artifact [data-sound-view="instrument"]')
+      document
+        .querySelector('#artifact [data-sound-view="instrument"]')
         ?.getAttribute("aria-pressed") || null,
     activeView:
-      document.querySelector('#artifact [data-sound-view].is-active')
+      document
+        .querySelector("#artifact [data-sound-view].is-active")
         ?.getAttribute("data-sound-view") || null,
     customSfxMode:
-      document.querySelector('#artifact [data-sound-view="instrument"]')
+      document
+        .querySelector('#artifact [data-sound-view="instrument"]')
         ?.getAttribute("data-jihanki-sfx") || null,
   }));
   if (soundLabCueAfter.calls <= soundLabCueBefore.calls)
@@ -2992,7 +3146,9 @@ async function runViewport(browser, spec) {
         JSON.stringify({ before: soundLabCueBefore, after: soundLabCueAfter }),
     );
   if (soundLabCueAfter.calls <= soundLabCueBefore.calls)
-    fail(spec.name + ": Sound Lab controls did not call the shared button cue.");
+    fail(
+      spec.name + ": Sound Lab controls did not call the shared button cue.",
+    );
   if (soundLabCueAfter.muted)
     fail(spec.name + ": Sound Lab press cue was muted during browser QA.");
   if (soundLabCueAfter.play <= soundLabCueBefore.play)
@@ -3025,11 +3181,29 @@ async function runViewport(browser, spec) {
     state: "visible",
     timeout: 10000,
   });
-  const atlasDialogName = await page.locator("#artifact").getAttribute("aria-label");
-  const atlasShellHeadingCount = await page.locator("#artifact .atlas-shell h1").count();
-  const duplicateDialogHeadingCount = await page.locator("#artifact #artifact-dialog-title").count();
-  if (atlasDialogName !== "ATLAS OF TRACES" || duplicateDialogHeadingCount !== 0 || atlasShellHeadingCount < 1)
-    fail(spec.name + ": Atlas dialog naming or single-heading contract failed: " + JSON.stringify({ atlasDialogName, atlasShellHeadingCount, duplicateDialogHeadingCount }));
+  const atlasDialogName = await page
+    .locator("#artifact")
+    .getAttribute("aria-label");
+  const atlasShellHeadingCount = await page
+    .locator("#artifact .atlas-shell h1")
+    .count();
+  const duplicateDialogHeadingCount = await page
+    .locator("#artifact #artifact-dialog-title")
+    .count();
+  if (
+    atlasDialogName !== "ATLAS OF TRACES" ||
+    duplicateDialogHeadingCount !== 0 ||
+    atlasShellHeadingCount < 1
+  )
+    fail(
+      spec.name +
+        ": Atlas dialog naming or single-heading contract failed: " +
+        JSON.stringify({
+          atlasDialogName,
+          atlasShellHeadingCount,
+          duplicateDialogHeadingCount,
+        }),
+    );
   await page
     .locator('#artifact [data-atlas-current-view="territory"]')
     .waitFor({
@@ -3044,7 +3218,8 @@ async function runViewport(browser, spec) {
   await activate(page.locator('#artifact [data-atlas-view="chronicle"]'));
   await page.waitForFunction(
     () =>
-      document.querySelector('#artifact [data-atlas-view="chronicle"]')
+      document
+        .querySelector('#artifact [data-atlas-view="chronicle"]')
         ?.getAttribute("aria-pressed") === "true" &&
       Boolean(document.querySelector("#artifact .temporal-archive")),
     null,
@@ -3380,7 +3555,9 @@ async function runViewport(browser, spec) {
     () => window.JIHANKI_AUDIO?.getState?.().ambientPlaying,
   );
   if (ambientBeforeClose !== false)
-    fail(spec.name + ": ambient test precondition did not pause the machine loop.");
+    fail(
+      spec.name + ": ambient test precondition did not pause the machine loop.",
+    );
   await activate(page.locator("#artifact-close"));
   await page.waitForFunction(
     () => window.JIHANKI_AUDIO?.getState?.().ambientPlaying === true,
@@ -3390,7 +3567,8 @@ async function runViewport(browser, spec) {
   const atlasAudioState = await page.evaluate(() => ({
     buttonCueCount: window.__jihankiButtonCueCount || 0,
     ambientPlaying: window.JIHANKI_AUDIO?.getState?.().ambientPlaying ?? false,
-    ambientRequested: window.JIHANKI_AUDIO?.getState?.().ambientRequested ?? false,
+    ambientRequested:
+      window.JIHANKI_AUDIO?.getState?.().ambientRequested ?? false,
     activeOwners: window.JIHANKI_AUDIO?.getState?.().activeOwners || [],
   }));
   if (atlasAudioState.buttonCueCount <= cueCountBeforeClose)
@@ -3400,7 +3578,8 @@ async function runViewport(browser, spec) {
   atlasAudioAudit = {
     tested: true,
     atlasButtonCueObserved: atlasAudioState.buttonCueCount > 0,
-    closeButtonCueObserved: atlasAudioState.buttonCueCount > cueCountBeforeClose,
+    closeButtonCueObserved:
+      atlasAudioState.buttonCueCount > cueCountBeforeClose,
     ambientWasStoppedBeforeClose: ambientBeforeClose === false,
     ambientResumedOnClose: atlasAudioState.ambientPlaying,
     activeOwnersAfterClose: atlasAudioState.activeOwners,
