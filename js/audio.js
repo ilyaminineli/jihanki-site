@@ -29,6 +29,7 @@
   loop.preload = "none";
   let fallback = loop.canPlayType('audio/ogg; codecs="opus"') === "";
   let requested = false;
+  let ambientPlayError = null;
   let muted = false;
   let manualDuck = false;
   const lastSfxByName = new Map();
@@ -71,11 +72,28 @@
   }
   function start() {
     requested = true;
+    ambientPlayError = null;
     if (!loop.paused) return;
     try {
       const promise = loop.play();
-      if (promise?.catch) promise.catch(() => {});
-    } catch (_) {}
+      if (promise?.catch) {
+        promise.catch((error) => {
+          ambientPlayError = {
+            name: String(error?.name || "PlaybackError").slice(0, 80),
+            message: String(
+              error?.message || "Ambient playback was rejected.",
+            ).slice(0, 180),
+          };
+        });
+      }
+    } catch (error) {
+      ambientPlayError = {
+        name: String(error?.name || "PlaybackError").slice(0, 80),
+        message: String(
+          error?.message || "Ambient playback was rejected.",
+        ).slice(0, 180),
+      };
+    }
   }
   function setState(next, durationMs) {
     const state = PROFILES[next] ? next : "idle";
@@ -716,6 +734,7 @@
         targetVolume: targetVolume(),
         ambientPlaying: !loop.paused,
         ambientRequested: requested,
+        ambientPlayError: ambientPlayError ? { ...ambientPlayError } : null,
         activeOwners: getSessionState().activeOwners,
       };
     },

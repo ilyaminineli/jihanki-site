@@ -47,6 +47,7 @@ class FakeMedia {
 
 class FakeAudio extends FakeMedia {
   static playedSources = [];
+  static nextLoopPlayError = null;
   constructor(src = "") {
     super();
     this.src = src;
@@ -55,6 +56,11 @@ class FakeAudio extends FakeMedia {
   }
   play() {
     FakeAudio.playedSources.push(this.src);
+    if (this.loop && FakeAudio.nextLoopPlayError) {
+      const error = FakeAudio.nextLoopPlayError;
+      FakeAudio.nextLoopPlayError = null;
+      return Promise.reject(error);
+    }
     return super.play();
   }
   canPlayType() {
@@ -89,6 +95,7 @@ function makeDocument() {
 async function loadAudio() {
   const document = makeDocument();
   FakeAudio.playedSources = [];
+  FakeAudio.nextLoopPlayError = null;
   const harness = createBrowserHarness({
     window: {
       setInterval() {
@@ -314,6 +321,30 @@ test("the ambient loop can be restarted after a panel lifecycle pauses it", asyn
   audio.start();
   assert.equal(audio.getState().ambientPlaying, true);
   assert.equal(audio.getState().ambientRequested, true);
+});
+
+test("ambient playback rejection is observable and clears after a successful retry", async () => {
+  const audio = await loadAudio();
+  FakeAudio.nextLoopPlayError = Object.assign(
+    new Error("Playback requires a user gesture."),
+    { name: "NotAllowedError" },
+  );
+
+  audio.start();
+  await new Promise((resolve) => setImmediate(resolve));
+
+  assert.equal(audio.getState().ambientRequested, true);
+  assert.equal(audio.getState().ambientPlaying, false);
+  assert.deepEqual(audio.getState().ambientPlayError, {
+    name: "NotAllowedError",
+    message: "Playback requires a user gesture.",
+  });
+
+  audio.start();
+  await new Promise((resolve) => setImmediate(resolve));
+
+  assert.equal(audio.getState().ambientPlaying, true);
+  assert.equal(audio.getState().ambientPlayError, null);
 });
 
 test("the shared audio API exposes explicit ownership and media policy helpers", async () => {

@@ -4718,21 +4718,41 @@ async function runViewport(browser, spec) {
     );
   await activate(page.locator("#artifact-close"));
   await page.waitForFunction(
-    () => window.JIHANKI_AUDIO?.getState?.().ambientPlaying === true,
+    () => {
+      const state = window.JIHANKI_AUDIO?.getState?.();
+      return Boolean(state && (state.ambientPlaying || state.ambientPlayError));
+    },
     null,
     { timeout: 5000 },
   );
-  const atlasAudioState = await page.evaluate(() => ({
-    buttonCueCount: window.__jihankiButtonCueCount || 0,
-    ambientPlaying: window.JIHANKI_AUDIO?.getState?.().ambientPlaying ?? false,
-    ambientRequested:
-      window.JIHANKI_AUDIO?.getState?.().ambientRequested ?? false,
-    activeOwners: window.JIHANKI_AUDIO?.getState?.().activeOwners || [],
-  }));
+  const atlasAudioState = await page.evaluate(() => {
+    const state = window.JIHANKI_AUDIO?.getState?.();
+    return {
+      buttonCueCount: window.__jihankiButtonCueCount || 0,
+      ambientPlaying: state?.ambientPlaying ?? false,
+      ambientRequested: state?.ambientRequested ?? false,
+      ambientPlayError: state?.ambientPlayError ?? null,
+      activeOwners: state?.activeOwners || [],
+    };
+  });
   if (atlasAudioState.buttonCueCount <= cueCountBeforeClose)
     fail(spec.name + ": closing Atlas did not play the cabinet press sound.");
-  if (!atlasAudioState.ambientPlaying || !atlasAudioState.ambientRequested)
-    fail(spec.name + ": ambient sound did not resume when Atlas closed.");
+  if (
+    !atlasAudioState.ambientPlaying ||
+    !atlasAudioState.ambientRequested ||
+    atlasAudioState.ambientPlayError
+  ) {
+    fail(
+      spec.name +
+        ": ambient sound did not resume when Atlas closed: " +
+        JSON.stringify({
+          requested: atlasAudioState.ambientRequested,
+          playing: atlasAudioState.ambientPlaying,
+          playError: atlasAudioState.ambientPlayError,
+          activeOwners: atlasAudioState.activeOwners,
+        }),
+    );
+  }
   atlasAudioAudit = {
     tested: true,
     atlasButtonCueObserved: atlasAudioState.buttonCueCount > 0,
@@ -4740,6 +4760,7 @@ async function runViewport(browser, spec) {
       atlasAudioState.buttonCueCount > cueCountBeforeClose,
     ambientWasStoppedBeforeClose: ambientBeforeClose === false,
     ambientResumedOnClose: atlasAudioState.ambientPlaying,
+    ambientPlayError: atlasAudioState.ambientPlayError,
     activeOwnersAfterClose: atlasAudioState.activeOwners,
   };
   mapFitAudit.push({

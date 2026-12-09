@@ -98,6 +98,73 @@ test("editorial proof stays in its sidecar and outside visitor search/rendering"
   assert.equal(html.includes("Original testimony"), true);
 });
 
+test("resolved M11 references render as canonical lists and the corrected photo-224 image", async () => {
+  const runtime = createRuntime();
+  assert.equal(await runtime.ready, true);
+
+  const kadoya = await runtime.api.load("kadoya-shoten-miura");
+  assert.ok(kadoya);
+  const kadoyaHtml = runtime.api.render(kadoya.id);
+  for (const id of ["photo-183", "photo-29", "dance-2"])
+    assert.ok(kadoyaHtml.includes(id), "Kadoya list retains " + id);
+  assert.equal((kadoyaHtml.match(/<li>/g) || []).length, 3);
+
+  const journey = await runtime.api.load("japan-trip-2026");
+  assert.ok(journey);
+  const journeyHtml = runtime.api.render(journey.id);
+  assert.ok(journeyHtml.includes("Thresholds and transitions."));
+  assert.ok(journeyHtml.includes("The feeling of navigating a game."));
+
+  const day = await runtime.api.load("daily-2026-07-24");
+  assert.ok(day?.recordIds.includes("photo-224"));
+  const dayHtml = runtime.api.render(day.id);
+  assert.ok(dayHtml.includes("media/photo/photos_from_japan/July/28/28.7.26.08.09.jpg"));
+  assert.ok(dayHtml.includes("Bamiyan sign"));
+  assert.equal(
+    dayHtml.includes("media/photo/photos_from_japan/July/24/28.7.26.08.09.jpg"),
+    false,
+    "the stale July 24 path must not return",
+  );
+  assert.ok(dayHtml.includes('<img class="markdown-image"'));
+});
+
+test("Nagahama phrase is publicly searchable and lantern event references stay typed", async () => {
+  const runtime = createRuntime();
+  assert.equal(await runtime.ready, true);
+
+  const results = await runtime.api.search("fireworks opened above the lake");
+  assert.ok(
+    results.some((entry) => entry.id === "event-2026-08-15-nagahama-furusato-festival"),
+    "all public query terms should resolve the Nagahama event",
+  );
+
+  const eventContext = vm.createContext({ window: {} });
+  vm.runInContext(
+    readFileSync(path.join(root, "data/relationships/events.js"), "utf8"),
+    eventContext,
+    { filename: "data/relationships/events.js" },
+  );
+  const event = eventContext.window.JIHANKI_EVENT_DATA.events.find(
+    (entry) => entry.id === "event-2026-08-16-mt-fuji-lantern-floating",
+  );
+  assert.ok(event);
+  assert.equal(event.archiveRecordId, null);
+  assert.ok(event.documentIds.includes(event.id));
+  assert.ok(event.documentIds.includes("japan-trip-2026"));
+
+  const eventDocument = readJson(
+    "data/events/2026/08/16-event-2026-08-16-mt-fuji-lantern-floating/document.json",
+  );
+  assert.deepEqual(eventDocument.recordIds, [
+    "photo-24",
+    "photo-25",
+    "photo-26",
+    "photo-27",
+    "photo-28",
+  ]);
+  assert.equal(eventDocument.recordIds.includes(event.id), false);
+});
+
 test("internal review documents are not loadable or searchable through the visitor API", async () => {
   const runtime = createRuntime();
   assert.equal(await runtime.ready, true);
