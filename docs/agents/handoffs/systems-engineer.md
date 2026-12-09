@@ -1,3 +1,69 @@
+## Current Systems continuation — M15 machine-state ownership audit (9 December 2026)
+
+**Status:** Current-source transition matrix committed. This is a Systems architecture/handoff contribution, not a runtime change or M15 acceptance sign-off.
+
+- **Repository / locked branch:** ilyaminineli/jihanki-site / game-design only.
+- **Branch HEAD at audit start:** 1d3ecc553c0471301753a693554c6c19023c14c4.
+- **Matrix commit:** 7fd128863e59472a73a341c5bdada911d76a93da — `docs: establish M15 machine-state ownership matrix`.
+- **Deliverable:** `docs/implementation/MACHINE_STATE_OWNERSHIP_TRANSITION_MATRIX.md`.
+- **Task scope:** M15; JH-SYS-001 (engine/save boundary), JH-SYS-003 (machine HOME/dialog contract), and JH-UI-001 C1/C4 dependencies.
+- **Relevant binding documents:** `docs/project/JIHANKI_MACHINE_INTEGRATION_CONTRACT.md`, `docs/project/DEVELOPMENT_MILESTONES.md`, and the full JH-UI-001 owner-correction brief.
+- **Source/test provenance:** the reviewed runtime source files and blob SHAs are listed in the matrix. The branch's latest fully verified runtime/test candidate remains `f886accc7a5cb9df3ca198f43f9dd9b552a27812`; the Work Board records the subsequent branch changes as documentation-only with runtime/test sources unchanged.
+
+### 1. Consolidated ownership result
+
+The audit confirms four distinct layers that must remain separate:
+
+1. **Machine controller and interaction model:** current cabinet view/overlay, COIN and purchase transaction, physical HOME, maintenance and machine-owned artifact-window lifecycle.
+2. **Game host:** game-mode presentation inside the CRT, fixed action bank, in-CRT panel history, contextual archive returns, and requests to the machine's public transition/dialog APIs.
+3. **Game engine/save:** game scenes, quest flags, game inventory, viewed canonical source IDs, Notebook entries and the isolated versioned game-save namespace.
+4. **Shared audio owner:** global mute, ambient profiles, foreground media sessions, one-shots, Acoustic Field graph, panel suppression and visibility recovery.
+
+Archive catalogue/provenance, Collection/Museum, receipts/stock and global mute remain separate data domains. The matrix documents ownership, trigger, guard, destination, persistence effect and reset boundary; it does not create another state machine or another storage key.
+
+### 2. Important current transition semantics
+
+- **Physical HOME during game mode:** the host releases transient presentation ownership and calls `JIHANKI_MACHINE.exitGameMode()`. The machine's `EXIT_GAME_MODE` transition owns the actual exit and normal-home render. The engine is not reset and `engine.returnToStart()` is not called.
+- **Escape with the machine artifact dialog open:** the machine closes that dialog only; the underlying game/CRT context remains. Focus/audio restoration belongs to the machine window lifecycle.
+- **Escape with a game CRT view displayed and no artifact dialog:** the host currently exits game mode to ordinary JIHANKI home.
+- **Escape while browsing an archive category/list:** the host does not treat the list as a displayed game scene; BACK TO TRACE or physical HOME is the explicit return path.
+- **Pending purchase:** game mode entry/exit and game-dialog opening are guarded. HOME from game mode can be rejected as transaction-busy; ordinary machine HOME/service transitions use the interaction model's pending-purchase recovery/refund behavior.
+- **Maintenance:** the machine owns the armed physical sequence, service state, terminal and return-to-home behaviour. Entering service closes the machine window, switches the machine view/audio profile and runs the interaction-model recovery path; it does not reset the game engine.
+- **Dialog close:** the machine owns the existing `#artifact` surface, Tab boundary, Escape/backdrop/close action, media cleanup, panel-audio suppression and focus restoration. The game host supplies the dialog content and initiating control through the public adapter.
+- **Save boundary:** game reset/import/export operates only on the engine save namespace. HOME/mode exit does not clear the game save, archive Collection, receipts, credits or global mute preference.
+
+### 3. Open findings raised by the audit
+
+**O1 — Escape from an in-CRT game panel is currently a full game-mode exit.** The host checks whether a game view is displayed; it does not unwind `panelHistory` first. Therefore Escape from Pocket, Notebook, Status or Context exits to normal JIHANKI home, while Escape from the artifact dialog closes only that dialog. This behaviour needs an explicit owner/design acceptance decision and browser coverage. The Systems layer must not silently change the Web-owned host stack.
+
+**O2 — HOME success copy overstates persistence.** The host's accepted-exit notice says “PROGRESS SAVED”, while the engine exposes persistence availability and read-only status separately. With unavailable browser storage, the engine can use volatile in-memory state; a successful navigation transition is not proof of a durable save. Web should make the notice conditional on the engine persistence snapshot. This remains an identified integration follow-up, not a Systems runtime edit.
+
+**O3 — human/device acceptance is not complete.** JH-UI-001 C1–C4 remain IN_PROGRESS and C5 remains BLOCKED. The matrix does not mark any owner correction solved. Physical HOME/Escape, physical mobile/touch, actual screen-reader, audible-output and owner visual acceptance remain separate evidence gates.
+
+### 4. Existing exact-head verification
+
+The latest inspected successful workflow for the runtime/test candidate is Archive/Browser run **#2862** (Actions run `48345449585`) on `f886accc7a5cb9df3ca198f43f9dd9b552a27812`.
+
+- Workflow conclusion: success.
+- Both jobs completed successfully: Archive and Reference Integrity; Desktop and Mobile Chromium QA.
+- The recorded regression suite result is **276/276**.
+- The existing report records archive/reference validation, generated document indexes, offline shell, interface validation, current media manifest and desktop/mobile Chromium success; Chromium reported zero page errors and zero warnings.
+- This is prior exact-head CI evidence for the unchanged runtime/test candidate. It is not a test run of the new documentation commit and is not physical-device, unfamiliar-player, screen-reader, audible-output or owner acceptance.
+
+No local checkout was available in this session. No local Node test, local browser session, local `git status` or clean-working-tree claim is made.
+
+### 5. Systems continuation and role boundaries
+
+- **Systems:** preserve the machine API and save contract; do not add a second machine state store, duplicate audio owner, new save namespace or parallel modal. Revisit engine tests only when a Systems-owned defect or explicit owner decision requires it.
+- **Web:** resolve O1 only after confirming the intended Escape hierarchy; qualify the HOME success message against actual persistence availability; keep machine dialog and focus ownership in the machine adapter.
+- **QA:** exercise the full M15 acceptance matrix in the new document, including Escape from every CRT/dialog/archive context, pending transaction, maintenance, focus restoration, audio/mute and save recovery. Report emulation separately from physical tests.
+- **Game Design / Integration Coordinator:** preserve the uncoached M11 route; record whether Escape's current behaviour is understood without prompting. The Work Board and Feature Registry remain Integration Coordinator-owned and were not edited here.
+- **Project owner:** provide the outstanding physical/device and visual acceptance, and decide JH-OWN-001 Field Impression scope. No decision is inferred by this handoff.
+
+**Disposition:** M15 remains IN PROGRESS. This contribution establishes the current ownership map and makes two cross-role risks explicit; it does not close M15, JH-SYS-001, JH-SYS-003 or any JH-UI-001 correction.
+
+---
+
 ## Current Systems continuation — 3 December 2026 (JH-SYS-001 / JH-SYS-003)
 
 **Status:** Systems-owned archive-save validation hardening is committed. The current canonical engine rejects imported state that fabricates archive evidence or Notebook provenance. Machine HOME/dialog ownership remains unchanged; the stale compact-CRT fallback wording has been corrected. No owner-correction item is marked solved.
