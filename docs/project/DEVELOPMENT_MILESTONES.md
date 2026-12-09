@@ -257,6 +257,26 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 
 **Automated route checkpoint — 9 December 2026:** the browser suite now verifies Chronicle → canonical `photo-251` → contextual date affordance → focused Atlas Chronicle → exact source return → restored Chronicle. Existing automated coverage also exercises Forecourt, Three Marks reversible failure/success, five Memory Weave sources, two evidence-qualified connections, Notebook provenance/reload, HOME and Atlas lens returns, audio mute and reduced motion. The exact-head archive/browser workflow passes on `76802f869140f6c8e93ae0cf066a31cf597918d2`. M16 remains in progress pending uncoached visitor observations and physical-device, assistive-technology, audible-output and owner acceptance.
 
+**Performance checkpoint — 9 December 2026:** browser diagnostics now retain resource and long-task entries across reloads instead of reporting only the final document. Exact-head Archive/Browser workflow [#2850](https://github.com/ilyaminineli/jihanki-site/actions/runs/48326622894) passed on `fe33dd34786e74d7dbc1314ae09f16f5dfa5a1e0`; desktop (1440 × 960) and mobile/touch (390 × 844) Chromium reported zero page errors and zero warnings.
+
+The initial cabinet checkpoint is captured after DOMContentLoaded, the cabinet image load, archive/machine initialisation and a 300 ms settling interval. It is **not** a cold first-paint measurement:
+
+| Diagnostic | Desktop | Mobile |
+| --- | ---: | ---: |
+| Initial checkpoint — same-origin resources | 72 | 72 |
+| Initial checkpoint — transfer bytes | 2.28 MB | 2.28 MB |
+| Initial DOMContentLoaded / load | 174.6 / 178.5 ms | 163.9 / 164.0 ms |
+| Post-checkpoint document segments retained | 3 | 3 |
+| Post-checkpoint resources across those segments | 381 | 431 |
+| Post-checkpoint transfer bytes | 18.99 MB | 31.77 MB |
+| Post-checkpoint image resource entries | 51 | 104 |
+| Post-checkpoint long tasks — count / total / maximum | 3 / 197 ms / 75 ms | 5 / 299 ms / 76 ms |
+| Cumulative transfer bytes, including initial checkpoint | 21.27 MB | 34.05 MB |
+
+The three post-checkpoint segments comprise the remainder of the first document plus two subsequent cabinet document loads in the scripted flow. Transfer totals include repeated resource requests across those reloads; they are not unique-asset sizes. The mobile run recorded roughly twice as many image resource entries as desktop. That is a diagnostic lead, not yet proof of duplicate downloads or a device-performance defect. The largest observed individual resources include an archive PNG at about 898 KB, the cabinet image at about 691 KB and the ambient Opus loop at about 597 KB.
+
+These are local Chromium observations without production-network throttling or a physical handset. Do not set a performance budget or declare performance acceptance from this run. The next measurable investigation is to group image requests by URL and document segment, distinguish repeated requests from responsive variants/cache hits, and inspect initial viewport versus archive/lens navigation while keeping canonical source media unchanged. M16 and M17 human/device acceptance remain open.
+
 ## M17 — Human acceptance, stewardship and careful expansion
 
 **Purpose:** Validate the experience with real visitors and establish the evidence-based process for future additions.
