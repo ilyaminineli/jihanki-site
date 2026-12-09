@@ -255,29 +255,6 @@ Milestones describe outcomes and evidence gates, not calendar deadlines. A miles
 - Documentary truth, recollection, inference, uncertainty, interpretation, fiction and visitor notes remain distinguishable.
 - The slice demonstrates understandable state changes and reversible failure/recovery.
 
-## M16 — Integrated archive-first immersive-sim slice
-
-**Purpose:** Prove that the archive, machine and contextual interactions form one explorable world through a single, well-supported source cluster.
-
-**Work**
-
-- Select a cluster only after its event, date, place and relationship evidence has passed M11–M12 review.
-- Start from the actual records and the visitor's possible approaches: map, chronology, category, search, relationship, comparison, listening, collection or an in-cabinet scene.
-- Design more than one supported way to reach meaningful understanding or change state. Do not force all visitors through one quest chain.
-- Use spatial composition, objects, sound, mechanism and machine response only where the source material or machine rules justify them.
-- Make an individual record encounter worthwhile without requiring puzzle completion.
-- Keep any authored impossible space or fictional mechanism identifiable as fiction, and ensure its rules remain internally consistent.
-- Rework or retain existing investigations based on M11 evidence; do not presume that more rooms, collectibles, lore or UI are required.
-
-**Acceptance**
-
-- The experience is wholly inside the existing cabinet and uses canonical IDs.
-- Visitors can discover the cluster through multiple legitimate routes.
-- The archive, place, chronology, sound and machine response feel like one coherent world.
-- Quiet browsing and listening remain valid complete experiences.
-- Documentary truth, recollection, inference, uncertainty, interpretation, fiction and visitor notes remain distinguishable.
-- The slice demonstrates understandable state changes and reversible failure/recovery.
-
 **Automated route checkpoint — 9 December 2026:** the browser suite now verifies Chronicle → canonical `photo-251` → contextual date affordance → focused Atlas Chronicle → exact source return → restored Chronicle. Existing automated coverage also exercises Forecourt, Three Marks reversible failure/success, five Memory Weave sources, two evidence-qualified connections, Notebook provenance/reload, HOME and Atlas lens returns, audio mute and reduced motion. The exact-head archive/browser workflow passes on `76802f869140f6c8e93ae0cf066a31cf597918d2`. M16 remains in progress pending uncoached visitor observations and physical-device, assistive-technology, audible-output and owner acceptance.
 
 ## M17 — Human acceptance, stewardship and careful expansion
