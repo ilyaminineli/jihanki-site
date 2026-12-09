@@ -61,8 +61,17 @@ These items reproduce the unresolved categories from the 7 December catalogue pa
 | M11-DEV-001  | Physical mobile and desktop device acceptance  | Record device, browser, viewport, touch/keyboard behavior, reading fit, return context and observed defects. Chromium emulation is not physical-device evidence.                            | owner-confirmation |
 | M11-A11Y-001 | Assistive-technology acceptance                | Actual keyboard-only and screen-reader session, with focus order, announcements, dialog return and control names recorded. Automated axe and DOM assertions are not substitutes.            | owner-confirmation |
 | M11-SND-001  | Audible output and mute acceptance             | Confirm real audio output, archive/game transitions, global mute persistence and cancellation of active one-shot cues on an output device.                                                  | owner-confirmation |
-| M11-SAVE-001 | Production save/runtime boundary               | Reconcile the classic production engine with the retained unmounted ESM path; preserve both until a tested, reviewed migration/deletion decision exists.                                    | evidence-review    |
+| M11-SAVE-001 | Production save/runtime boundary               | Verify classic production authority, one-time legacy ESM import, source-key preservation, reset isolation and rejection/recovery behavior.                                                   | resolved           |
 | M11-OWN-001  | Optional Field Impression scope                | Project owner explicitly chooses retain-in-slice or defer. Existing source implementation does not imply approval.                                                                          | owner-confirmation |
+
+
+### M11-SAVE-001 technical resolution — 10 December 2026
+
+The active runtime is the classic engine loaded by `index.html`. The retained ESM app is unmounted; its save format is handled by the classic `js/game-save.js` compatibility importer. The importer runs only when no production primary, backup or recovery state exists; it validates and maps a compatible legacy primary (or backup), writes the production save plus the one-time receipt `jihanki.game-engine.legacy-esm-import.v1`, and leaves all three original ESM keys unchanged. Existing production state wins. Unsupported or unresolvable legacy state is marked `preserved-unmigrated`; reset does not erase legacy values or re-import them after a successful/terminal disposition.
+
+Coverage in `tests/game-engine-save.test.mjs` includes compatible primary migration, current-condition re-evaluation of old quest completion, corrupt-primary/valid-backup migration, unsupported-save preservation, reset/no-repeat behavior and production-save precedence. The legacy ESM core tests remain retained compatibility tests; they are not production-runtime validation. No ESM source or save key is deleted.
+
+At review start, exact branch HEAD `62db720466067b476d78eff1c21024191b0c0529` had green [QA baseline #48405687828](https://github.com/ilyaminineli/jihanki-site/actions/runs/48405687828) and [Archive/Browser #48405687553](https://github.com/ilyaminineli/jihanki-site/actions/runs/48405687553). These workflows preceded this documentation-only reconciliation commit. This resolves the technical save/runtime review only; it does not close the remaining owner or human/device gates.
 
 ## C. Review protocol
 
@@ -80,7 +89,7 @@ A task may be closed as `deferred-unknown` when evidence is insufficient. Do not
 ## D. Next execution order
 
 1. Complete the remaining M11 owner-confirmation questions in the EXIF/location/event review; preserve unknowns where the evidence does not support a stronger claim.
-2. Resolve the production classic-engine versus retained unmounted ESM/save namespace decision through a tested, reviewed migration plan; preserve both paths until then.
+2. Retain the tested one-time ESM-to-classic import and original-key preservation policy; do not delete the unmounted ESM implementation or legacy keys as part of M11.
 3. Run the uncoached whole-cabinet / Three Marks / Memory Weave sessions, physical-device recovery, real keyboard/screen-reader and audible-output acceptance using the dedicated protocols.
 4. Record every external result against an exact branch commit. Automated Chromium and CI evidence must remain separately labelled.
 5. Keep M12's event/day/place/route model gated by the remaining source-owner decisions. Do not treat the clean archive validator as blanket acceptance of unresolved geolocation or event chronology.
@@ -95,7 +104,6 @@ Still open:
 - M11-DEV-001: real physical mobile/desktop device acceptance.
 - M11-A11Y-001: actual keyboard-only and screen-reader sessions.
 - M11-SND-001: audible output and mute behavior on speakers/headphones.
-- M11-SAVE-001: production classic runtime versus retained unmounted ESM/save boundary.
 - M11-OWN-001: owner decision on Field Impression scope.
 - EXIF/location/event owner-confirmation questions retained in the M11 source-review documents.
 
