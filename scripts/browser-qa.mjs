@@ -51,6 +51,22 @@ async function capturePerformanceCheckpoint(page, label) {
         transferBytes: Number(entry.transferSize || 0),
         durationMs: Number.isFinite(entry.duration) ? entry.duration : 0,
       }));
+    const imageElements = [...document.images].map((image) => {
+      const rect = image.getBoundingClientRect();
+      const artifact = image.closest("#artifact");
+      const screenContent = image.closest("#screen-content");
+      return {
+        url: image.currentSrc || image.src,
+        alt: image.alt || "",
+        className: String(image.className || ""),
+        loading: image.loading || "auto",
+        complete: Boolean(image.complete),
+        naturalWidth: Number(image.naturalWidth || 0),
+        naturalHeight: Number(image.naturalHeight || 0),
+        rendered: rect.width > 0 && rect.height > 0,
+        container: artifact ? "artifact" : screenContent ? "screen-content" : "document",
+      };
+    });
     const checkpoint = {
       label: checkpointLabel,
       documentIndex: Number.isFinite(window.__jihankiDocumentIndex)
@@ -59,6 +75,7 @@ async function capturePerformanceCheckpoint(page, label) {
       documentPath: location.pathname + location.search,
       capturedAt: new Date().toISOString(),
       resourceEntries,
+      imageElements,
     };
     // Each named checkpoint owns a disjoint resource-timing interval.
     performance.clearResourceTimings();
@@ -2156,6 +2173,12 @@ async function runViewport(browser, spec) {
       state: "visible",
       timeout: 10000,
     });
+    performanceCheckpoints.push(
+      await capturePerformanceCheckpoint(
+        page,
+        "memory-weave-return-to-trace-" + recordId,
+      ),
+    );
     memoryWeaveActionCoverage.push(
       recordId + " / canonical archive viewer / BACK TO TRACE",
     );
@@ -2727,6 +2750,9 @@ async function runViewport(browser, spec) {
   };
 
   const memoryWeaveNotebook = await inspectMemoryWeaveNotebook("first visit");
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "memory-weave-notebook-return"),
+  );
   const memoryWeaveNotebookMetrics = memoryWeaveNotebook.notebookMetrics;
   const memoryWeaveNotebookAxe = memoryWeaveNotebook.notebookAxe;
   const memoryWeaveNotebookDialogAxe = memoryWeaveNotebook.notebookDialogAxe;
@@ -2734,6 +2760,9 @@ async function runViewport(browser, spec) {
   // The Notebook helper returns to the same Memory Weave scene before the HOME/reload test.
 
   // Physical HOME exits the Memory Weave scene without deleting its saved trace.
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "memory-weave-before-home-reset"),
+  );
   await page.evaluate(() => {
     window.__memoryWeavePhysicalHomeClicks = 0;
     document.addEventListener(
@@ -3568,6 +3597,9 @@ async function runViewport(browser, spec) {
       muted: soundLabCueAfter.muted,
     },
   });
+  performanceCheckpoints.push(
+    await capturePerformanceCheckpoint(page, "sound-lab-before-close"),
+  );
   await activate(page.locator("#artifact-close"));
   await page.waitForFunction(
     () =>
@@ -4297,6 +4329,7 @@ async function runViewport(browser, spec) {
       documentPath: checkpoint.documentPath,
       capturedAt: checkpoint.capturedAt,
       entries: checkpoint.resourceEntries || [],
+      imageElements: checkpoint.imageElements || [],
     })),
     ...(sessionPerformanceAudit.resourceSegments || []),
   ];
@@ -4322,6 +4355,11 @@ async function runViewport(browser, spec) {
         return /\.(?:avif|bmp|gif|ico|jpe?g|png|svg|webp)(?:$|[?#])/i.test(url) ||
           ["img", "image"].includes(String(entry.initiatorType || "").toLowerCase());
       }).length,
+      domImageCount: (segment.imageElements || []).length,
+      loadedDomImageCount: (segment.imageElements || []).filter(
+        (image) => image.complete && image.naturalWidth > 0,
+      ).length,
+      imageElements: segment.imageElements || [],
     })),
     resourceRequestAnalysis,
     cumulative: {
