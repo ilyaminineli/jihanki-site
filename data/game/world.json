@@ -27,7 +27,10 @@
       "description": "The display shows a vending machine beneath a roadside shelter. Its CRT is on, but there is no clear instruction on the screen.",
       "orientation": "Open PHOTO / photo-02, then select FOLLOW RETURN TRACE to enter or resume this view. HOME returns to JIHANKI home without deleting your game save. Select BACK TO TRACE after browsing an archive record.",
       "entryConditions": [],
-      "exits": ["machine-interior", "memory-weave"],
+      "exits": [
+        "machine-interior",
+        "memory-weave"
+      ],
       "spots": [
         {
           "id": "cabinet-face",
@@ -123,7 +126,9 @@
       "description": "A small service diagram shows a relay plate, a return pipe and a paper slot. Three marks are stamped beside the relay.",
       "orientation": "Select BACK TO TRACE to return here after archive browsing. MEMORY / PICK UP opens your Pocket. HOME returns to JIHANKI home without deleting your game save. Select RETURN TO CABINET FORECOURT to leave this view.",
       "entryConditions": [],
-      "exits": ["cabinet-forecourt"],
+      "exits": [
+        "cabinet-forecourt"
+      ],
       "spots": [
         {
           "id": "relay-plate",
@@ -238,7 +243,9 @@
       "environment": "crt-memory-weave",
       "description": "A relationship-led index for the named Uno-Misaki Tunnel and its connected field-memory thread. The canonical sources include two dated captures of the same place: the illuminated interior on 25 July and the named portal on 3 August 2026. Follow either authored relationship first; its source records support a specific claim and limitation. No source is hidden behind this scene.",
       "orientation": "Choose either relationship to explore first. Open the source records that support it, then use COMPARE to preserve its evidence-linked Notebook note. Each relationship is independent. RETURN takes you back to the Cabinet Forecourt; the archive remains browsable at all times.",
-      "exits": ["cabinet-forecourt"],
+      "exits": [
+        "cabinet-forecourt"
+      ],
       "archiveRecordIds": [
         "photo-251",
         "photo-206",
@@ -324,7 +331,7 @@
             "y": 80
           },
           "response": "PRESERVE THE DOCUMENTARY CONNECTION BETWEEN TWO DATED CAPTURES OF THE SAME NAMED PLACE.",
-          "incompleteText": "OPEN THIS RELATIONSHIP\u0027S SOURCE RECORDS BEFORE PRESERVING IT.",
+          "incompleteText": "THE TWO DATED VIEWS ARE NOT BOTH IN CONTEXT YET.",
           "traceOrder": 5
         },
         {
@@ -338,7 +345,7 @@
             "y": 80
           },
           "response": "PRESERVE THE INTERPRETIVE CONNECTION BETWEEN THE VISIT, RECORDING, AND WORK.",
-          "incompleteText": "OPEN THIS RELATIONSHIP\u0027S SOURCE RECORDS BEFORE PRESERVING IT.",
+          "incompleteText": "THE FIELD-MEMORY SOURCES ARE NOT ALL IN CONTEXT YET.",
           "traceOrder": 6
         },
         {
@@ -448,8 +455,12 @@
       "sourceRecordIds": [],
       "stackable": false,
       "persistent": true,
-      "useTargets": ["slip-slot"],
-      "availableSceneIds": ["cabinet-forecourt"]
+      "useTargets": [
+        "slip-slot"
+      ],
+      "availableSceneIds": [
+        "cabinet-forecourt"
+      ]
     },
     {
       "id": "obj-return-rubbing",
@@ -529,7 +540,10 @@
       "id": "uno-misaki-two-views",
       "title": "Two views of one passage",
       "relationKind": "same-named-location / two captures on different dates",
-      "endpointRecordIds": ["photo-251", "photo-206"],
+      "endpointRecordIds": [
+        "photo-251",
+        "photo-206"
+      ],
       "truthLayer": "documentary",
       "discoveryText": "The portal photograph names 宇の岬トンネル (Uno-Misaki Tunnel). The canonical archive dates the illuminated interior capture to 25 July 2026 at 19:41 and the named portal capture to 3 August 2026 at 20:15. Together they establish that the same named tunnel was photographed on two separate dates. They do not establish a continuous passage or a frame-by-frame route through the tunnel.",
       "response": "CONNECTION CONFIRMED / THE SAME NAMED TUNNEL WAS PHOTOGRAPHED ON TWO DATES: 25 JULY INTERIOR; 3 AUGUST PORTAL.",
@@ -540,7 +554,11 @@
       "id": "uno-misaki-field-to-work",
       "title": "A visit becomes a work",
       "relationKind": "dated field observation / recording / audiovisual work",
-      "endpointRecordIds": ["daily-2026-07-25", "sound-12", "tunnel"],
+      "endpointRecordIds": [
+        "daily-2026-07-25",
+        "sound-12",
+        "tunnel"
+      ],
       "truthLayer": "interpretive",
       "discoveryText": "The 25 July diary says photographs and sounds were made during the Uno-Misaki Tunnel visit. The sound record identifies sound-12 as the bicycle bell rung there; the audiovisual work TUNNEL is linked to the same field encounter and treats the tunnel as a space that preserves recorded traces. Read together, the records connect a dated visit, a specific sound object, and a later audiovisual work. This does not prove that the bicycle bell is audible in the finished video.",
       "response": "CONNECTION CONFIRMED / A DATED VISIT, ITS BICYCLE-BELL RECORDING, AND THE TUNNEL AUDIOVISUAL WORK FORM ONE FIELD-MEMORY THREAD.",
