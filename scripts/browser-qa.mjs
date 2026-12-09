@@ -2987,17 +2987,43 @@ async function runViewport(browser, spec) {
     state: "visible",
     timeout: 10000,
   });
-  await activate(page.locator('#artifact [data-sound-view="instrument"]'));
-  await page.waitForFunction(
-    (before) => (window.__jihankiButtonSfxCallCount || 0) > before,
-    soundLabCueBefore.calls,
-    { timeout: 5000 },
+  await page.evaluate(() => {
+    window.__soundLabViewClickCount = 0;
+    document.addEventListener(
+      "click",
+      (event) => {
+        if (event.target?.closest?.('[data-sound-view="instrument"]'))
+          window.__soundLabViewClickCount += 1;
+      },
+      true,
+    );
+  });
+  const instrumentViewButton = page.locator(
+    '#artifact [data-sound-view="instrument"]',
   );
+  await activate(instrumentViewButton);
+  await page.waitForTimeout(150);
   const soundLabCueAfter = await page.evaluate(() => ({
     play: window.__jihankiButtonCueCount || 0,
     calls: window.__jihankiButtonSfxCallCount || 0,
     muted: window.JIHANKI_AUDIO?.isMuted?.() ?? null,
+    viewClicks: window.__soundLabViewClickCount || 0,
+    instrumentPressed:
+      document.querySelector('#artifact [data-sound-view="instrument"]')
+        ?.getAttribute("aria-pressed") || null,
+    activeView:
+      document.querySelector('#artifact [data-sound-view].is-active')
+        ?.getAttribute("data-sound-view") || null,
+    customSfxMode:
+      document.querySelector('#artifact [data-sound-view="instrument"]')
+        ?.getAttribute("data-jihanki-sfx") || null,
   }));
+  if (soundLabCueAfter.calls <= soundLabCueBefore.calls)
+    fail(
+      spec.name +
+        ": Sound Lab press cue diagnostic " +
+        JSON.stringify({ before: soundLabCueBefore, after: soundLabCueAfter }),
+    );
   if (soundLabCueAfter.calls <= soundLabCueBefore.calls)
     fail(spec.name + ": Sound Lab controls did not call the shared button cue.");
   if (soundLabCueAfter.muted)
