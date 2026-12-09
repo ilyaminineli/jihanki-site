@@ -1306,6 +1306,60 @@ function pendingGameDelivery(data = snapshot()) {
   );
 }
 
+function describePanelReturnFocus(element) {
+  if (!element) return null;
+  const descriptor = { element };
+  if (element.id) descriptor.id = String(element.id);
+  const gamePanel =
+    element.getAttribute?.("data-game-panel") ?? element.dataset?.gamePanel;
+  if (gamePanel != null) {
+    descriptor.attribute = "data-game-panel";
+    descriptor.value = String(gamePanel);
+  } else {
+    const notebookOpener =
+      element.getAttribute?.("data-open-game-notebook") ??
+      element.dataset?.openGameNotebook;
+    if (notebookOpener != null) {
+      descriptor.attribute = "data-open-game-notebook";
+      descriptor.value = String(notebookOpener);
+    }
+  }
+  return descriptor;
+}
+
+function restorePanelReturnFocus(descriptor) {
+  if (!descriptor) return false;
+  let target = descriptor.id ? document.getElementById(descriptor.id) : null;
+  if (!target && descriptor.attribute && screen?.querySelectorAll) {
+    const candidates = screen.querySelectorAll(
+      "[" + descriptor.attribute + "]",
+    );
+    target =
+      Array.from(candidates).find((candidate) => {
+        const value =
+          candidate.getAttribute?.(descriptor.attribute) ??
+          (descriptor.attribute === "data-game-panel"
+            ? candidate.dataset?.gamePanel
+            : candidate.dataset?.openGameNotebook);
+        return String(value ?? "") === descriptor.value;
+      }) || null;
+  }
+  if (!target && descriptor.element?.isConnected !== false)
+    target = descriptor.element;
+  if (!target || target.disabled || typeof target.focus !== "function")
+    return false;
+  target.focus({ preventScroll: true });
+  return true;
+}
+
+function focusGamePanelHeading() {
+  const heading = screen?.querySelector?.(".crt-game-panel-header h2");
+  if (!heading) return false;
+  heading.setAttribute("tabindex", "-1");
+  heading.focus({ preventScroll: true });
+  return true;
+}
+
 function performHotspot(spotId) {
   const data = snapshot();
   const returnPanel = currentPanel;
@@ -1372,60 +1426,6 @@ function performHotspot(spotId) {
   window.JIHANKI_BOOT_STATUS?.signal("gameAction", {
     action: spot.shortLabel || spot.label || spot.id,
   });
-}
-
-function describePanelReturnFocus(element) {
-  if (!element) return null;
-  const descriptor = { element };
-  if (element.id) descriptor.id = String(element.id);
-  const gamePanel =
-    element.getAttribute?.("data-game-panel") ?? element.dataset?.gamePanel;
-  if (gamePanel != null) {
-    descriptor.attribute = "data-game-panel";
-    descriptor.value = String(gamePanel);
-  } else {
-    const notebookOpener =
-      element.getAttribute?.("data-open-game-notebook") ??
-      element.dataset?.openGameNotebook;
-    if (notebookOpener != null) {
-      descriptor.attribute = "data-open-game-notebook";
-      descriptor.value = String(notebookOpener);
-    }
-  }
-  return descriptor;
-}
-
-function restorePanelReturnFocus(descriptor) {
-  if (!descriptor) return false;
-  let target = descriptor.id ? document.getElementById(descriptor.id) : null;
-  if (!target && descriptor.attribute && screen?.querySelectorAll) {
-    const candidates = screen.querySelectorAll(
-      "[" + descriptor.attribute + "]",
-    );
-    target =
-      Array.from(candidates).find((candidate) => {
-        const value =
-          candidate.getAttribute?.(descriptor.attribute) ??
-          (descriptor.attribute === "data-game-panel"
-            ? candidate.dataset?.gamePanel
-            : candidate.dataset?.openGameNotebook);
-        return String(value ?? "") === descriptor.value;
-      }) || null;
-  }
-  if (!target && descriptor.element?.isConnected !== false)
-    target = descriptor.element;
-  if (!target || target.disabled || typeof target.focus !== "function")
-    return false;
-  target.focus({ preventScroll: true });
-  return true;
-}
-
-function focusGamePanelHeading() {
-  const heading = screen?.querySelector?.(".crt-game-panel-header h2");
-  if (!heading) return false;
-  heading.setAttribute("tabindex", "-1");
-  heading.focus({ preventScroll: true });
-  return true;
 }
 
 function openGamePanel(panel, returnFocus) {

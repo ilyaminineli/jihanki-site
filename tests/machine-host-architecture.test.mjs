@@ -513,7 +513,7 @@ test("MEMORY / PICK UP opens the game Pocket in Return Channel and does not disp
 
   assert.match(
     pickup,
-    /machine-interior[\s\S]*openGamePanel\(["']pocket["']\)/,
+    /machine-interior[\s\S]*openGamePanel\(["']pocket["'],\s*pickupButton\)/,
     "Return Channel pickup must open the game-local Pocket panel",
   );
 });
