@@ -1164,7 +1164,7 @@ test("physical bays show scene actions only during gameplay and restore archive 
   assert.match(css, /\.product-label/);
 });
 
-test("Sound Lab uses a full-height workspace and temporarily hosts the real HOME control", async () => {
+test("Sound Lab uses a full-height machine window and exits through the artifact close control", async () => {
   const [html, machine, artifactCss, wideCss, soundCss] = await Promise.all([
     readFile(new URL("../index.html", import.meta.url), "utf8"),
     readFile(new URL("../js/machine.js", import.meta.url), "utf8"),
@@ -1179,18 +1179,15 @@ test("Sound Lab uses a full-height workspace and temporarily hosts the real HOME
   assert.match(soundCss, /#artifact:has\(\.sound-installation\) \.artifact-window\s*\{[^}]*height: 100%;[^}]*max-height: 100%;/s);
   assert.ok(soundCss.includes("overflow-y: auto;"));
   assert.ok(soundCss.includes("background: transparent;"));
-  assert.ok(soundCss.includes("body.sound-lab-open #viewport"));
-  assert.match(soundCss, /#home-button\.sound-lab-home-action\s*\{[^}]*position: static !important/s);
-  assert.match(machine, /soundLabHomeControlSnapshot/);
-  assert.match(machine, /toolbar\.insertBefore\(home, artifactClose \|\| null\)/);
-  assert.match(machine, /home\.classList\.add\("sound-lab-home-action"\)/);
-  assert.match(machine, /saved\.placeholder\.parentNode\.insertBefore\(saved\.home, saved\.placeholder\)/);
-  assert.match(machine, /document\.body\.classList\.add\("sound-lab-open"\)/);
-  assert.match(machine, /document\.body\.classList\.remove\("sound-lab-open"\)/);
+  assert.match(soundCss, /body\.sound-lab-open #viewport,[\s\S]*?#viewport \*\s*\{[^}]*pointer-events: none !important;/);
+  assert.doesNotMatch(soundCss, /#home-button\.sound-lab-home-action/);
+  assert.doesNotMatch(machine, /soundLabHomeControlSnapshot|toolbar\.insertBefore\(home/);
+  assert.match(machine, /function setSoundLabBackgroundIsolation\(enabled\)/);
+  assert.match(machine, /document\.body\.classList\.toggle\("sound-lab-open", Boolean\(enabled\)\)/);
   assert.match(machine, /setSoundLabBackgroundIsolation\(false\);[\s\S]*?JIHANKI_SOUNDSCAPE\.dispose/);
   assert.match(machine, /setSoundLabBackgroundIsolation\(true\);[\s\S]*?suppressForPanel/);
+  assert.match(html, /id="artifact-close"[\s\S]*?aria-label="Close"/);
   assert.ok(soundCss.includes("#artifact:has(.sound-installation) .artifact-window"));
-  assert.ok(soundCss.includes("width: min(1240px, calc(100vw - 48px))"));
 });
 
 test("Sound Lab remains behind the physical SOUND slot and uses a distinct workspace heading", async () => {
