@@ -21,8 +21,7 @@
       id: "chronicle",
       label: "Chronicle",
       question: "WHEN",
-      description:
-        "Read dated records without inventing missing precision or sequence.",
+      description: "",
     },
     {
       id: "trajectories",
@@ -84,9 +83,11 @@
       esc(selected.question) +
       "</span><h2>" +
       esc(selected.label) +
-      "</h2><p>" +
-      esc(selected.description) +
-      "</p></header>"
+      "</h2>" +
+      (selected.description
+        ? "<p>" + esc(selected.description) + "</p>"
+        : "") +
+      "</header>"
     );
   }
 
@@ -458,35 +459,9 @@
     const temporal = window.JIHANKI_TEMPORAL;
     if (!temporal)
       return '<p class="atlas-empty">THE CHRONICLE MODULE IS NOT AVAILABLE.</p>';
-    const stats = temporal.stats?.() || {};
-    const record = state.focusRecordId ? byId(state.focusRecordId) : null;
-    const parsed = record?.date ? temporal.parseDate?.(record.date) : null;
-    const focusDate = record
-      ? '<section class="atlas-focus-date"><span class="atlas-eyebrow">CATALOGUE DATE FIELD</span><strong>' +
-        esc(record.date || "DATE NOT RECORDED") +
-        "</strong><small>" +
-        (parsed?.precision
-          ? "RECORDED PRECISION / " + esc(parsed.precision.toUpperCase())
-          : "DATE PRECISION NOT PARSED") +
-        "</small><p>This is the current archive record date field. It does not establish capture, event, inscription or import time.</p></section>"
-      : "";
     return (
-      '<section class="atlas-chronicle"><p class="atlas-explainer"></p>' +
+      '<section class="atlas-chronicle">' +
       focusRecordMarkup(state.focusRecordId) +
-      focusDate +
-      '<div class="atlas-chronicle-stats"><span><strong>' +
-      Number(stats.total || 0) +
-      "</strong> records</span><span><strong>" +
-      Number(stats.minute || 0) +
-      "</strong> timestamped</span><span><strong>" +
-      Number(stats.day || 0) +
-      "</strong> day-level</span><span><strong>" +
-      Number(stats.month || 0) +
-      "</strong> month-level</span><span><strong>" +
-      Number(stats.year || 0) +
-      "</strong> year-only</span><span><strong>" +
-      Number(stats.undated || 0) +
-      "</strong> undated</span></div>" +
       temporal.render() +
       "</section>"
     );

@@ -260,11 +260,10 @@
 
     if (yearOnlyEntries.length) {
       records +=
-        '<section class="temporal-month temporal-year-only"><header class="temporal-month-header"><h3>Year known / sequence unknown</h3><small>' +
+        '<section class="temporal-month temporal-year-only"><header class="temporal-month-header"><h3>Year only</h3><small>' +
         yearOnlyEntries.length +
         (yearOnlyEntries.length === 1 ? " record" : " records") +
         "</small></header>" +
-        '<p class="temporal-year-only-note">The archive records the year only. These items are grouped here without implying an order within the year.</p>' +
         '<div class="temporal-contact-sheet">' +
         yearOnlyEntries.map((item) => recordButton(item)).join("") +
         "</div></section>";
@@ -278,13 +277,9 @@
       year +
       '</span><span class="temporal-year-meta"><strong>' +
       entries.length +
-      (entries.length === 1
-        ? " record</strong><small>Open year</small>"
-        : " records</strong><small>Open year</small>") +
+      (entries.length === 1 ? " record</strong>" : " records</strong>") +
       "</span></summary>" +
-      '<div class="temporal-year-body"><div class="temporal-year-stamp" aria-hidden="true">' +
-      String(year).slice(-2) +
-      '</div><div class="temporal-year-months">' +
+      '<div class="temporal-year-body"><div class="temporal-year-months">' +
       (records ||
         '<p class="temporal-empty">No records at this date precision.</p>') +
       "</div></div></details>"
@@ -309,12 +304,6 @@
     const yearNumbers = [...years.keys()].sort((a, b) => b - a);
     const latestYear = yearNumbers[0] || null;
     const counts = precisionCounts(all);
-    const imageCount = all.filter((item) => !!localAsset(item)).length;
-    const yearSpan = yearNumbers.length
-      ? yearNumbers.length === 1
-        ? String(yearNumbers[0])
-        : yearNumbers[yearNumbers.length - 1] + "–" + yearNumbers[0]
-      : "No dated records";
 
     const chronology = yearNumbers.length
       ? yearNumbers
@@ -333,43 +322,16 @@
         "</div></details>"
       : "";
 
+    const precisionNote = counts.year
+      ? '<p class="temporal-precision-note">Year-only entries are separated because their order within a year is unknown.</p>'
+      : "";
+
     return (
       '<section class="temporal-archive" aria-label="Archive timeline">' +
       '<div class="temporal-actions" role="group" aria-label="Chronicle actions">' +
       '<button type="button" data-temporal-random>Random record</button>' +
       "</div>" +
-      '<div class="temporal-lead-grid">' +
-      '<section class="temporal-now"><span class="temporal-section-label">ARCHIVE YEARS</span><strong>' +
-      escapeHtml(yearSpan) +
-      "</strong><p>" +
-      counts.minute +
-      " timestamped / " +
-      counts.day +
-      " day-level / " +
-      counts.month +
-      " month-level dates</p></section>" +
-      '<div class="temporal-locality"><span>CATALOGUE</span><strong>' +
-      all.length +
-      " records</strong><small>" +
-      countLabel(counts.year, "record with year only", "records with year only") +
-      " / " +
-      countLabel(counts.undated, "record without a usable date", "records without a usable date") +
-      "</small></div></div>" +
-      // '<p class="temporal-purpose">Dated records are grouped newest to oldest where the recorded precision allows. Year-only records are kept in a separate group because their order within that year is not documented. Records without a usable date remain separate.</p>' +
-      '<div class="temporal-summary"><span>' +
-      counts.minute +
-      " timestamped</span><span>" +
-      counts.day +
-      " day-level</span><span>" +
-      counts.month +
-      " month-level</span><span>" +
-      countLabel(counts.year, "year-only record", "year-only records") +
-      "</span><span>" +
-      countLabel(counts.undated, "record without a usable date", "records without a usable date") +
-      "</span><span>" +
-      imageCount +
-      " image sources</span></div>" +
-      '<div class="temporal-timeline-heading"><strong>Dated records</strong><small>Newest first where dates allow</small></div>' +
+      precisionNote +
       chronology +
       unplacedMarkup +
       "</section>"

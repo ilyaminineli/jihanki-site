@@ -257,8 +257,8 @@ test("Chronicle delegates to the existing precision-aware renderer without redun
   const html = atlas.render("chronicle");
 
   assert.match(html, /EXISTING CHRONOLOGY/);
-  assert.match(html, /timestamped/i);
-  assert.match(html, /year-only/i);
+  assert.doesNotMatch(html, /class="atlas-chronicle-stats"|class="atlas-focus-date"/);
+  assert.doesNotMatch(html, /timestamped|day-level|month-level|RECORDED PRECISION/);
   assert.doesNotMatch(html, /data-temporal-map|data-temporal-scroll|Jump to dates/);
   const machine = await readFile(new URL("../js/machine.js", import.meta.url), "utf8");
   assert.doesNotMatch(machine, /data-temporal-scroll|#temporal-timeline/);

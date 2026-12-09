@@ -3255,7 +3255,9 @@ async function runViewport(browser, spec) {
     return {
       recordCards: records.length,
       dayDates,
-      yearOnlyNote: Boolean(root?.querySelector(".temporal-year-only-note")),
+      precisionNoteCount: root?.querySelectorAll(".temporal-precision-note").length || 0,
+      precisionNote: root?.querySelector(".temporal-precision-note")?.textContent || "",
+      yearOnlyBuckets: root?.querySelectorAll(".temporal-year-only").length || 0,
       fakeTiles:
         root?.querySelectorAll(
           ".temporal-record-placeholder, .temporal-gap, .temporal-echo",
@@ -3264,9 +3266,10 @@ async function runViewport(browser, spec) {
         .map((button) => button.textContent.trim()),
       hasMapAction: Boolean(root?.querySelector("[data-temporal-map]")),
       hasJumpAction: Boolean(root?.querySelector("[data-temporal-scroll]")),
-      localitySummary: root?.querySelector(".temporal-locality > small")?.textContent || "",
+      repeatedDashboard: Boolean(root?.querySelector(
+        ".temporal-lead-grid, .temporal-summary, .temporal-locality, .temporal-now, .temporal-timeline-heading, .temporal-year-stamp"
+      )),
       stats: window.JIHANKI_TEMPORAL?.stats?.() || null,
-      purpose: root?.querySelector(".temporal-purpose")?.textContent || "",
     };
   });
   if (!chronologyAudit.recordCards || !chronologyAudit.stats?.total)
@@ -3280,9 +3283,16 @@ async function runViewport(browser, spec) {
     chronologyAudit.hasJumpAction
   )
     fail(spec.name + ": Chronicle exposes redundant navigation controls: " + JSON.stringify(chronologyAudit));
-  const yearLabel = chronologyAudit.stats.year === 1 ? "record with year only" : "records with year only";
-  if (!String(chronologyAudit.localitySummary).includes(chronologyAudit.stats.year + " " + yearLabel))
-    fail(spec.name + ": Chronicle's year-only count is not labelled as a record count: " + chronologyAudit.localitySummary);
+  if (chronologyAudit.repeatedDashboard)
+    fail(spec.name + ": Chronicle repeats catalogue/year statistics in multiple summary blocks.");
+  if (chronologyAudit.stats.year) {
+    if (chronologyAudit.precisionNoteCount !== 1 || !/order within a year is unknown/i.test(chronologyAudit.precisionNote))
+      fail(spec.name + ": Chronicle must explain year-only ordering once, not once per block or year.");
+    if (chronologyAudit.yearOnlyBuckets < 1)
+      fail(spec.name + ": year-only records are not separated from precise chronology entries.");
+  } else if (chronologyAudit.precisionNoteCount) {
+    fail(spec.name + ": Chronicle shows a year-only explanation when no year-only records exist.");
+  }
   const sortedDayDates = chronologyAudit.dayDates
     .slice()
     .sort((a, b) => b.localeCompare(a));
@@ -3295,17 +3305,7 @@ async function runViewport(browser, spec) {
       spec.name +
         ": chronology still contains empty-year or fake-thumbnail placeholders.",
     );
-  if (chronologyAudit.stats?.year && !chronologyAudit.yearOnlyNote)
-    fail(
-      spec.name + ": year-only records do not explain their unknown sequence.",
-    );
-  if (
-    !/order within that year is not documented/i.test(chronologyAudit.purpose)
-  )
-    fail(
-      spec.name +
-        ": chronology does not explain the limits of year-only dates.",
-    );
+
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-atlas-chronicle.png"),
     fullPage: true,
@@ -3459,29 +3459,25 @@ async function runViewport(browser, spec) {
     state: "visible",
     timeout: 10000,
   });
-  const atlasChronicle = await page.evaluate(() => ({
-    stats: window.JIHANKI_TEMPORAL?.stats?.() || null,
-    records: document.querySelectorAll(
-      "#artifact .temporal-archive .temporal-record",
-    ).length,
-    hasYearOnlyNote: Boolean(
-      document.querySelector(
-        "#artifact .temporal-archive .temporal-year-only-note",
-      ),
-    ),
-    purpose:
-      document.querySelector("#artifact .temporal-archive .temporal-purpose")
-        ?.textContent || "",
-  }));
+  const atlasChronicle = await page.evaluate(() => {
+    const root = document.querySelector("#artifact .atlas-chronicle .temporal-archive");
+    return {
+      stats: window.JIHANKI_TEMPORAL?.stats?.() || null,
+      records: root?.querySelectorAll(".temporal-record").length || 0,
+      precisionNoteCount: root?.querySelectorAll(".temporal-precision-note").length || 0,
+      repeatedDashboard: Boolean(root?.querySelector(
+        ".temporal-lead-grid, .temporal-summary, .temporal-locality, .temporal-now"
+      )),
+      atlasStats: Boolean(document.querySelector("#artifact .atlas-chronicle-stats")),
+      focusDateDuplicate: Boolean(document.querySelector("#artifact .atlas-focus-date")),
+    };
+  });
   if (!atlasChronicle.stats?.total || !atlasChronicle.records)
     fail(spec.name + ": Atlas Chronicle did not reuse the canonical timeline.");
-  if (atlasChronicle.stats.year && !atlasChronicle.hasYearOnlyNote)
-    fail(spec.name + ": Atlas Chronicle hides year-only date uncertainty.");
-  if (!/order within that year is not documented/i.test(atlasChronicle.purpose))
-    fail(
-      spec.name +
-        ": Atlas Chronicle does not explain limits of year-only dates.",
-    );
+  if (atlasChronicle.stats.year && atlasChronicle.precisionNoteCount !== 1)
+    fail(spec.name + ": Atlas Chronicle does not show the single year-only precision note.");
+  if (atlasChronicle.repeatedDashboard || atlasChronicle.atlasStats || atlasChronicle.focusDateDuplicate)
+    fail(spec.name + ": Atlas Chronicle repeats chronology statistics or the focused record date.");
   await page.screenshot({
     path: resolve(outputDir, spec.name + "-atlas-chronicle.png"),
     fullPage: true,

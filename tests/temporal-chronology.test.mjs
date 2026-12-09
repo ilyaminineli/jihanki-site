@@ -77,7 +77,7 @@ test("chronology sorts month/day precision newest-first and separates year-only/
   assert.ok(latest >= 0 && month > latest && older > month);
   assert.ok(yearOnly > older);
   assert.ok(undated > yearOnly);
-  assert.match(html, /The archive records the year only/);
+  assert.match(html, /Year-only entries are separated because their order within a year is unknown/);
   assert.match(html, /Year-only A/);
   assert.match(html, /Year-only B/);
   assert.doesNotMatch(
@@ -100,9 +100,29 @@ test("Chronicle exposes only the random-record action and explains year-only rec
 
   assert.equal((html.match(/data-temporal-random/g) || []).length, 1);
   assert.match(html, /class="temporal-actions" role="group" aria-label="Chronicle actions"/);
-  assert.match(html, /2 records with year only/);
-  assert.match(html, /1 record without a usable date/);
-  assert.doesNotMatch(html, /data-temporal-map|data-temporal-scroll|Jump to dates|>Map</);
+  assert.equal((html.match(/class="temporal-precision-note"/g) || []).length, 1);
+  assert.equal((html.match(/Year-only entries are separated/g) || []).length, 1);
+  assert.doesNotMatch(
+    html,
+    /data-temporal-map|data-temporal-scroll|Jump to dates|>Map<|temporal-lead-grid|temporal-summary|temporal-locality|temporal-now|temporal-timeline-heading|temporal-year-stamp|Open year|records with year only|records without a usable date/,
+  );
+});
+
+test("year-only precision note appears once across multiple year groups", () => {
+  const records = fixture.concat([
+    {
+      id: "year-only-older",
+      title: "Earlier year-only record",
+      date: "2025",
+      type: "document",
+      category: "text",
+    },
+  ]);
+  const html = loadTemporal(records).render();
+
+  assert.equal((html.match(/class="temporal-precision-note"/g) || []).length, 1);
+  assert.equal((html.match(/class="temporal-year-only"/g) || []).length, 2);
+  assert.equal((html.match(/order within a year is unknown/g) || []).length, 1);
 });
 
 test("chronology statistics report date precision without inventing dates", () => {

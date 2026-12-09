@@ -224,23 +224,15 @@
 }
 
 .temporal-year-body {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
-  gap: 10px;
+  display: block;
+  min-width: 0;
   padding: 2px 0 16px;
 }
 
-.temporal-year-stamp {
-  align-self: start;
-  position: sticky;
-  top: 8px;
-  padding-top: 7px;
-  color: transparent;
-  font: 700 38px/0.9 var(--jhk-font-mono);
-  -webkit-text-stroke: 1px var(--jhk-line);
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  text-align: center;
+.temporal-precision-note {
+  margin: 0 0 12px;
+  color: var(--jhk-text-muted);
+  font: 11px/1.45 var(--jhk-font-body);
 }
 
 .temporal-year-months {
@@ -458,15 +450,6 @@
 
   .temporal-locality > strong {
     font-size: 21px;
-  }
-
-  .temporal-year-body {
-    grid-template-columns: 22px minmax(0, 1fr);
-    gap: 6px;
-  }
-
-  .temporal-year-stamp {
-    font-size: 24px;
   }
 
   .temporal-contact-sheet,
