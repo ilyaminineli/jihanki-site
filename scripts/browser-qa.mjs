@@ -215,8 +215,12 @@ async function runViewport(browser, spec) {
   await page.route("https://fonts.gstatic.com/**", (route) => route.abort());
 
   await context.addInitScript(() => {
+    const performanceSessionKey = "__jihankiBrowserQaPerformanceSegments";
     try {
       performance.setResourceTimingBufferSize(2000);
+      if (!sessionStorage.getItem(performanceSessionKey)) {
+        sessionStorage.setItem(performanceSessionKey, "[]");
+      }
     } catch (_) {}
     const tasks = [];
     window.__jihankiPerformanceTasks = tasks;
@@ -240,6 +244,127 @@ async function runViewport(browser, spec) {
         window.__jihankiLongTaskObserverSupported = true;
       }
     } catch (_) {}
+
+    // Performance entries belong to one document. Preserve each document's
+    // post-checkpoint measurements in sessionStorage so reloads do not erase
+    // the interaction-session totals.
+    let flushed = false;
+    window.__jihankiFlushPerformanceSegment = () => {
+      if (flushed) return;
+      flushed = true;
+      try {
+        const observer = window.__jihankiLongTaskObserver;
+        if (observer?.takeRecords) {
+          observer.takeRecords().forEach((entry) => {
+            tasks.push({
+              startTime: entry.startTime,
+              duration: entry.duration,
+            });
+          });
+        }
+        const round = (value) =>
+          Number.isFinite(value) ? Math.round(value * 100) / 100 : null;
+        const navigation = performance
+          .getEntriesByType("navigation")
+          .find((entry) => entry.entryType === "navigation");
+        const resources = performance
+          .getEntriesByType("resource")
+          .filter((entry) => {
+            try {
+              return new URL(entry.name, location.href).origin === location.origin;
+            } catch (_) {
+              return false;
+            }
+          });
+        const byType = {};
+        let encodedBytes = 0;
+        let transferBytes = 0;
+        for (const entry of resources) {
+          const type = String(entry.initiatorType || "other");
+          byType[type] = (byType[type] || 0) + 1;
+          encodedBytes += Number(entry.encodedBodySize || 0);
+          transferBytes += Number(entry.transferSize || 0);
+        }
+        const largest = resources
+          .slice()
+          .sort(
+            (a, b) =>
+              Number(b.decodedBodySize || b.encodedBodySize || 0) -
+              Number(a.decodedBodySize || a.encodedBodySize || 0),
+          )
+          .slice(0, 10)
+          .map((entry) => ({
+            path: (() => {
+              try {
+                return new URL(entry.name, location.href).pathname;
+              } catch (_) {
+                return entry.name;
+              }
+            })(),
+            decodedBytes: Number(entry.decodedBodySize || 0),
+            encodedBytes: Number(entry.encodedBodySize || 0),
+            transferBytes: Number(entry.transferSize || 0),
+            durationMs: round(entry.duration),
+            initiatorType: entry.initiatorType || "other",
+          }));
+        const longTaskEntries = tasks.slice();
+        const segment = {
+          capturedAt: new Date().toISOString(),
+          navigation: navigation
+            ? {
+                domContentLoadedMs: round(
+                  navigation.domContentLoadedEventEnd,
+                ),
+                loadEventMs: round(navigation.loadEventEnd),
+                transferBytes: Number(navigation.transferSize || 0),
+              }
+            : null,
+          sameOriginResources: {
+            count: resources.length,
+            encodedBytes,
+            transferBytes,
+            byInitiatorType: byType,
+            largest,
+          },
+          longTasks: {
+            supported: Boolean(window.__jihankiLongTaskObserverSupported),
+            count: longTaskEntries.length,
+            totalDurationMs: round(
+              longTaskEntries.reduce((sum, entry) => sum + entry.duration, 0),
+            ),
+            maxDurationMs: round(
+              longTaskEntries.reduce(
+                (max, entry) => Math.max(max, entry.duration),
+                0,
+              ),
+            ),
+            longest: longTaskEntries
+              .slice()
+              .sort((a, b) => b.duration - a.duration)
+              .slice(0, 8)
+              .map((entry) => ({
+                startTimeMs: round(entry.startTime),
+                durationMs: round(entry.duration),
+              })),
+          },
+        };
+        const segments = JSON.parse(
+          sessionStorage.getItem(performanceSessionKey) || "[]",
+        );
+        segments.push(segment);
+        sessionStorage.setItem(
+          performanceSessionKey,
+          JSON.stringify(segments),
+        );
+      } catch (_) {
+        // Diagnostics must never interrupt the cabinet or its navigation.
+      }
+    };
+    window.addEventListener(
+      "pagehide",
+      () => window.__jihankiFlushPerformanceSegment?.(),
+      { once: true },
+    );
   });
 
   await page.goto(new URL("/", baseUrl).toString(), {
@@ -3905,91 +4030,69 @@ async function runViewport(browser, spec) {
   const sessionPerformanceAudit = await page.evaluate(() => {
     const round = (value) =>
       Number.isFinite(value) ? Math.round(value * 100) / 100 : null;
-    const navigation = performance
-      .getEntriesByType("navigation")
-      .find((entry) => entry.entryType === "navigation");
-    const sameOrigin = performance
-      .getEntriesByType("resource")
-      .filter((entry) => {
-        try {
-          return new URL(entry.name, location.href).origin === location.origin;
-        } catch (_) {
-          return false;
-        }
-      });
+    window.__jihankiFlushPerformanceSegment?.();
+    const segments = JSON.parse(
+      sessionStorage.getItem("__jihankiBrowserQaPerformanceSegments") || "[]",
+    );
+    const resources = segments.map(
+      (segment) => segment.sameOriginResources || {},
+    );
+    const longTasks = segments.map((segment) => segment.longTasks || {});
     const byType = {};
-    let encodedBytes = 0;
-    let transferBytes = 0;
-    for (const entry of sameOrigin) {
-      const type = String(entry.initiatorType || "other");
-      byType[type] = (byType[type] || 0) + 1;
-      encodedBytes += Number(entry.encodedBodySize || 0);
-      transferBytes += Number(entry.transferSize || 0);
+    for (const resource of resources) {
+      for (const [type, count] of Object.entries(
+        resource.byInitiatorType || {},
+      )) {
+        byType[type] = (byType[type] || 0) + count;
+      }
     }
-    const longTasks = Array.isArray(window.__jihankiPerformanceTasks)
-      ? window.__jihankiPerformanceTasks.slice()
-      : [];
-    const longest = longTasks
-      .slice()
-      .sort((a, b) => b.duration - a.duration)
-      .slice(0, 8)
-      .map((entry) => ({
-        startTimeMs: round(entry.startTime),
-        durationMs: round(entry.duration),
-      }));
-    const largestResources = sameOrigin
-      .slice()
+    const largest = resources
+      .flatMap((resource) => resource.largest || [])
       .sort(
         (a, b) =>
-          Number(b.decodedBodySize || b.encodedBodySize || 0) -
-          Number(a.decodedBodySize || a.encodedBodySize || 0),
+          Number(b.decodedBytes || b.encodedBytes || 0) -
+          Number(a.decodedBytes || a.encodedBytes || 0),
       )
-      .slice(0, 10)
-      .map((entry) => ({
-        path: (() => {
-          try {
-            const url = new URL(entry.name, location.href);
-            return url.pathname;
-          } catch (_) {
-            return entry.name;
-          }
-        })(),
-        decodedBytes: Number(entry.decodedBodySize || 0),
-        encodedBytes: Number(entry.encodedBodySize || 0),
-        transferBytes: Number(entry.transferSize || 0),
-        durationMs: round(entry.duration),
-        initiatorType: entry.initiatorType || "other",
-      }));
+      .slice(0, 10);
+    const taskEntries = longTasks.flatMap((entry) => entry.longest || []);
     return {
-      navigation: navigation
-        ? {
-            domInteractiveMs: round(navigation.domInteractive),
-            domContentLoadedMs: round(navigation.domContentLoadedEventEnd),
-            loadEventMs: round(navigation.loadEventEnd),
-            responseEndMs: round(navigation.responseEnd),
-            transferBytes: Number(navigation.transferSize || 0),
-          }
-        : null,
+      documentSegments: segments.length,
+      documentNavigations: segments.map((segment, index) => ({
+        index: index + 1,
+        capturedAt: segment.capturedAt,
+        navigation: segment.navigation,
+      })),
       sameOriginResources: {
-        count: sameOrigin.length,
-        encodedBytes,
-        transferBytes,
+        count: resources.reduce((sum, item) => sum + (item.count || 0), 0),
+        encodedBytes: resources.reduce(
+          (sum, item) => sum + (item.encodedBytes || 0),
+          0,
+        ),
+        transferBytes: resources.reduce(
+          (sum, item) => sum + (item.transferBytes || 0),
+          0,
+        ),
         byInitiatorType: byType,
-        largest: largestResources,
+        largest,
       },
       longTasks: {
-        supported: Boolean(window.__jihankiLongTaskObserverSupported),
-        count: longTasks.length,
+        supported: longTasks.some((entry) => entry.supported),
+        count: longTasks.reduce((sum, item) => sum + (item.count || 0), 0),
         totalDurationMs: round(
-          longTasks.reduce((sum, entry) => sum + entry.duration, 0),
-        ),
-        maxDurationMs: round(
           longTasks.reduce(
-            (max, entry) => Math.max(max, entry.duration),
+            (sum, item) => sum + (item.totalDurationMs || 0),
             0,
           ),
         ),
-        longest,
+        maxDurationMs: round(
+          longTasks.reduce(
+            (max, item) => Math.max(max, item.maxDurationMs || 0),
+            0,
+          ),
+        ),
+        longest: taskEntries
+          .sort((a, b) => b.durationMs - a.durationMs)
+          .slice(0, 8),
       },
     };
   });
@@ -4003,15 +4106,28 @@ async function runViewport(browser, spec) {
     cumulativeByInitiatorType[type] =
       (cumulativeByInitiatorType[type] || 0) + count;
   }
+  const cumulativeLargest = [
+    ...(initialResources.largest || []),
+    ...(sessionResources.largest || []),
+  ]
+    .sort(
+      (a, b) =>
+        Number(b.decodedBytes || b.encodedBytes || 0) -
+        Number(a.decodedBytes || a.encodedBytes || 0),
+    )
+    .slice(0, 10);
   const performanceAudit = {
     initialCabinetRender: initialPerformanceAudit,
     postInitialSession: sessionPerformanceAudit,
     cumulative: {
       sameOriginResources: {
         count: initialResources.count + sessionResources.count,
-        encodedBytes: initialResources.encodedBytes + sessionResources.encodedBytes,
-        transferBytes: initialResources.transferBytes + sessionResources.transferBytes,
+        encodedBytes:
+          initialResources.encodedBytes + sessionResources.encodedBytes,
+        transferBytes:
+          initialResources.transferBytes + sessionResources.transferBytes,
         byInitiatorType: cumulativeByInitiatorType,
+        largest: cumulativeLargest,
       },
       longTasks: {
         supported: initialTasks.supported || sessionTasks.supported,
